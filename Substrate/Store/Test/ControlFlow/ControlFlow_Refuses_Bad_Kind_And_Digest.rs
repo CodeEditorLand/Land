@@ -22,6 +22,7 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Lifecycle::ControlFlow;
-use LibraryStore::Lifecycle::FlowProjection;
+
+use LibraryStore::Lifecycle::{ControlFlow, FlowProjection};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

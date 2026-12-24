@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `advance_refuses_an_invalid_outcome_by_name` case as authored.
+//! - `Fn` pins the `advance_refuses_an_invalid_outcome_by_name` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -19,5 +20,7 @@ fn Fn() {
 	);
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Planned::Fn as Planned;
+use crate::Support::{
+	Interface::Export::Planned::Fn as Planned,
+	Shared::Fixture::Struct as Fixture,
+};

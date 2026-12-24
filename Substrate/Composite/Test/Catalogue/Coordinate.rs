@@ -1,6 +1,7 @@
 //! # Composite::Test::Catalogue::Coordinate: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Coordinate/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Coordinate/`; each leaf owns
+//! one test.
 
 #[path = "Coordinate/Coordinate_Text_Parse_Join_Parent_And_Prefix.rs"]
 pub mod Coordinate_Text_Parse_Join_Parent_And_Prefix;

@@ -4,8 +4,8 @@
 //!
 //! - `Find::Struct`/`Find::Fn`: the located read and its wrap rule.
 //! - `Edit::Struct`/`Edit::Fn::Fn`: validated byte-range edits.
-//! - `Span::Fn`/`Span::Tokens::Fn`/`Span::Delete::Fn`: spans and token ranges as byte
-//!   offsets.
+//! - `Span::Fn`/`Span::Tokens::Fn`/`Span::Delete::Fn`: spans and token ranges
+//!   as byte offsets.
 //! - `Site::Fn`: the index of the first statement that reads the target.
 //!
 //! ## Limits

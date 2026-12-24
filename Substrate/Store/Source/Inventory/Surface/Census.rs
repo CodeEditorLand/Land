@@ -25,11 +25,17 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Census_Row>, String> {
 		Entry.Total += 1;
 
 		match Each.Status.as_str() {
-			crate::Foundation::Vocabulary::Status::Derived => Entry.Derived += 1,
+			crate::Foundation::Vocabulary::Status::Derived => {
+				Entry.Derived += 1
+			},
 
-			crate::Foundation::Vocabulary::Status::Declared => Entry.Declared += 1,
+			crate::Foundation::Vocabulary::Status::Declared => {
+				Entry.Declared += 1
+			},
 
-			crate::Foundation::Vocabulary::Status::Observed => Entry.Observed += 1,
+			crate::Foundation::Vocabulary::Status::Observed => {
+				Entry.Observed += 1
+			},
 
 			crate::Foundation::Vocabulary::Status::Hole => Entry.Hole += 1,
 

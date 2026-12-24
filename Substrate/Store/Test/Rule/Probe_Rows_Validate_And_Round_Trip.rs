@@ -28,9 +28,8 @@ fn Fn() {
 
 	let At = Scratch("rule");
 
-	let Rule_Row = Rule_Row("Not", "Rail/Not", "Not", &["Rail/B"]);
-
-	Rule::Write(&At, &[Rule_Row]).expect("writes rules");
+	Rule::Write(&At, &[Rule_Row("Not", "Rail/Not", "Not", &["Rail/B"])])
+		.expect("writes rules");
 
 	Probe::Write(&At, &[Each]).expect("writes probes");
 
@@ -42,7 +41,10 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Projection::Probe;
-use LibraryStore::Projection::Rule;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Projection::Rule::Rule_Row::Fn as Rule_Row;
+
+use LibraryStore::Projection::{Probe, Rule};
+
+use crate::Support::{
+	Projection::Rule::Rule_Row::Fn as Rule_Row,
+	Shared::Scratch::Fn as Scratch,
+};

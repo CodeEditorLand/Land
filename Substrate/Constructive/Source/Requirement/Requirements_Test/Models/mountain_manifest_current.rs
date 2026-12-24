@@ -12,16 +12,17 @@ fn Fn() {
 
 	let _Guard = B!(Locked(Store_Lock()));
 
-	let Capabilities =
-		Store::Contract::Capability::Read(&Knowledge).expect("reads capabilities");
+	let Capabilities = Store::Contract::Capability::Read(&Knowledge)
+		.expect("reads capabilities");
 
-	let Compositions =
-		Store::Contract::Composition::Read(&Knowledge).expect("reads compositions");
+	let Compositions = Store::Contract::Composition::Read(&Knowledge)
+		.expect("reads compositions");
 
-	let Routes = Store::Contract::Route::Read(&Knowledge).expect("reads routes");
+	let Routes =
+		Store::Contract::Route::Read(&Knowledge).expect("reads routes");
 
-	let Active =
-		Store::Contract::Selection::Active::Fn(&Knowledge).expect("active selection");
+	let Active = Store::Contract::Selection::Active::Fn(&Knowledge)
+		.expect("active selection");
 
 	let Composition = Compositions
 		.iter()
@@ -55,9 +56,13 @@ fn Fn() {
 }
 
 use std::path::{Path, PathBuf};
-use Store::Build::Model;
-use crate::Requirement::Declaration::Records::Fn as Records;
-use crate::Requirement::Declaration::Table::Spec::Const as Spec;
 
-use crate::Requirement::Requirements_Test::Support::StoreLock::Fn as Store_Lock;
-use crate::Requirement::Requirements_Test::Support::Files::Fn as Files;
+use Store::Build::Model;
+
+use crate::Requirement::{
+	Declaration::{Records::Fn as Records, Table::Spec::Const as Spec},
+	Requirements_Test::Support::{
+		Files::Fn as Files,
+		StoreLock::Fn as Store_Lock,
+	},
+};

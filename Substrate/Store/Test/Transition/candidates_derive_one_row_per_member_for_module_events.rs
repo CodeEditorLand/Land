@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `candidates_derive_one_row_per_member_for_module_events` case as authored.
+//! - `Fn` pins the `candidates_derive_one_row_per_member_for_module_events`
+//!   case as authored.
 
 #[test]
 fn Fn() {
@@ -39,9 +40,9 @@ fn Fn() {
 	let _ = std::fs::remove_file(&At);
 }
 
-use LibraryStore::Lifecycle::Event;
-use LibraryStore::Lifecycle::StateFamily;
-use LibraryStore::Lifecycle::Transition;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Lifecycle::Transition::Family::Fn as Family;
-use crate::Support::Lifecycle::Transition::Event_Row::Fn as Event_Row;
+use LibraryStore::Lifecycle::{Event, StateFamily, Transition};
+
+use crate::Support::{
+	Lifecycle::Transition::{Event_Row::Fn as Event_Row, Family::Fn as Family},
+	Shared::Scratch::Fn as Scratch,
+};

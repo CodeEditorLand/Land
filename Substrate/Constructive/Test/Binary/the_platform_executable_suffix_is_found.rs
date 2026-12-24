@@ -8,7 +8,10 @@ fn Fn() {
 
 	let Found = Fixture.Put("debug", &Name);
 
-	assert_eq!(Constructive::Requirement::Binary::Fn("Rest", &Fixture.Root, false), Found);
+	assert_eq!(
+		Constructive::Requirement::Binary::Fn("Rest", &Fixture.Root, false),
+		Found
+	);
 }
 
 use std::path::PathBuf;

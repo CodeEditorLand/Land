@@ -2,15 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `a_procedure_refuses_to_run_inside_a_transaction` case as authored.
+//! - `Fn` pins the `a_procedure_refuses_to_run_inside_a_transaction` case as
+//!   authored.
 
 #[test]
 fn Fn() {
 	let At = Scratch("proc-txn");
 
 	LibraryStore::Foundation::Family::Txn::Fn(&At, || {
-		let Err(Why) = LibraryStore::Workflow::Procedure::Dispatch::Fn(&At, "Key::Collect")
-		else {
+		let Err(Why) = LibraryStore::Workflow::Procedure::Dispatch::Fn(
+			&At,
+			"Key::Collect",
+		) else {
 			panic!("a procedure must not run inside a transaction");
 		};
 
@@ -24,5 +27,7 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
+
 use LibraryStore::Flow::Schedule;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

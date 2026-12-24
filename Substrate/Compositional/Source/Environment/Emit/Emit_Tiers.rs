@@ -29,7 +29,10 @@ use std::path::{Path, PathBuf};
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use quote::quote;
 
-use crate::Build::Build::Struct as Build;
-
-use crate::Environment::Emit::Emit_Tier_Defaults::Fn as Emit_Tier_Defaults;
-use crate::Environment::Emit::Emit_Tier_Features::Fn as Emit_Tier_Features;
+use crate::{
+	Build::Build::Struct as Build,
+	Environment::Emit::{
+		Emit_Tier_Defaults::Fn as Emit_Tier_Defaults,
+		Emit_Tier_Features::Fn as Emit_Tier_Features,
+	},
+};

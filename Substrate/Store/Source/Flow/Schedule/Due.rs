@@ -7,7 +7,9 @@ pub fn Fn(Store:&std::path::Path, Now:&str) -> Result<Vec<Type>, String> {
 		.filter(|Each| Reactive::Schedule::Due::Is_Due::Fn(&Each.At, Now))
 		.collect();
 
-	crate::Foundation::Family::Sort_By::Fn(&mut Out, |Each| (Each.At.clone(), Each.ID.clone()));
+	crate::Foundation::Family::Sort_By::Fn(&mut Out, |Each| {
+		(Each.At.clone(), Each.ID.clone())
+	});
 
 	Ok(Out)
 }

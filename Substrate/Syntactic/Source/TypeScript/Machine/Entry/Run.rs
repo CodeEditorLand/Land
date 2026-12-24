@@ -19,6 +19,7 @@ pub fn Fn(
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -48,5 +49,4 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Entry::Run_At::Fn as Run_At;
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::{Machine::Entry::Run_At::Fn as Run_At, Model};

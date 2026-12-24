@@ -5,14 +5,19 @@ fn Fn() {
 	let Items = vec![
 		Summary::Item::Struct {
 			Kind:String::from("struct"),
+
 			Name:String::from("Beta"),
 		},
-		Summary::Item::Struct { Kind:String::from("fn"), Name:String::from("Epsilon") },
+		Summary::Item::Struct {
+			Kind:String::from("fn"),
+			Name:String::from("Epsilon"),
+		},
 	];
 
 	let Imports = vec![String::from("std::fmt"), String::from("crate::a")];
 
-	let One = Summary::Type::Struct::New("Rust", Items.clone(), Imports.clone(), 42);
+	let One =
+		Summary::Type::Struct::New("Rust", Items.clone(), Imports.clone(), 42);
 
 	assert_eq!(One.Language, "Rust");
 

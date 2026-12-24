@@ -73,9 +73,8 @@ pub(super) fn Fn(
 			None => {},
 		}
 
-		let mut Locator = Locator::Struct {
-			Name:&Name, Init:&Const.expr, Found:None,
-		};
+		let mut Locator =
+			Locator::Struct { Name:&Name, Init:&Const.expr, Found:None };
 
 		Locator.visit_file(AST);
 
@@ -100,12 +99,8 @@ pub(super) fn Fn(
 
 use syn::visit::Visit;
 
-use crate::Contract::Options;
-
-use crate::Transform::Analyze::Safe;
-use crate::Transform::Locate::Span;
-
-use super::Locator;
-use super::Splice;
-
-use super::super::PreservePass::Occurrences;
+use crate::{
+	Contract::Options,
+	Transform::{Analyze::Safe, Locate::Span},
+};
+use super::{super::PreservePass::Occurrences, Locator, Splice};

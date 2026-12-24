@@ -13,9 +13,17 @@ pub fn Fn(Arguments:&[String]) {
 	let Store = super::super::super::Lifecycle::Store_Path::Fn(Arguments);
 
 	let Rows = match Arguments.get(2) {
-		Some(Table) => super::super::super::Lifecycle::Unwrap::Fn(crate::Projection::Column::Columns::Fn(Store, Table)),
+		Some(Table) => {
+			super::super::super::Lifecycle::Unwrap::Fn(
+				crate::Projection::Column::Columns::Fn(Store, Table),
+			)
+		},
 
-		None => super::super::super::Lifecycle::Unwrap::Fn(crate::Projection::Column::Read(Store)),
+		None => {
+			super::super::super::Lifecycle::Unwrap::Fn(
+				crate::Projection::Column::Read(Store),
+			)
+		},
 	};
 
 	for Each in &Rows {

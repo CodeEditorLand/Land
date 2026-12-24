@@ -14,7 +14,11 @@ pub fn Fn(Store:&Path, Row:&[Touch]) -> Result<usize, String> {
 		})
 		.collect::<Result<Vec<_>, String>>()?;
 
-	crate::Foundation::Family::Write_Encoded::Fn(Store, Table::Structure::Flow::Touch::Const, &Encoded)
+	crate::Foundation::Family::Write_Encoded::Fn(
+		Store,
+		Table::Structure::Flow::Touch::Const,
+		&Encoded,
+	)
 }
 
 use super::*;

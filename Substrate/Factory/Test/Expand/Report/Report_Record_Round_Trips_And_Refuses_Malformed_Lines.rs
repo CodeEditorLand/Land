@@ -27,23 +27,35 @@ fn Fn() {
 	assert_eq!(Parts.len(), 8, "{Text}");
 
 	assert_eq!(Parts[0], "expanded");
+
 	assert_eq!(Parts[1], "Texted");
+
 	assert_eq!(Parts[2], "3");
+
 	assert_eq!(Parts[3], "Source/Library.rs:1:1");
+
 	assert_eq!(Parts[4], "Out/Library.rs:1:1");
+
 	assert_eq!(Parts[5], "Provider");
+
 	assert_eq!(Parts[6], "in");
+
 	assert_eq!(Parts[7], "out");
 
 	assert_eq!(Report::Record::Struct::Parse(&Text), Some(One.clone()));
+
 	assert_eq!(One.Text(), Text);
 
 	// Wrong field count.
 	assert_eq!(Report::Record::Struct::Parse(""), None);
+
 	assert_eq!(
-		Report::Record::Struct::Parse("expanded\tTexted\t3\there\tthere\torigin\tin"),
+		Report::Record::Struct::Parse(
+			"expanded\tTexted\t3\there\tthere\torigin\tin"
+		),
 		None
 	);
+
 	assert_eq!(
 		Report::Record::Struct::Parse(
 			"expanded\tTexted\t3\there\tthere\torigin\tin\tout\textra"
@@ -53,15 +65,19 @@ fn Fn() {
 
 	// Unknown word and non-numeric or overflowing ID.
 	assert_eq!(
-		Report::Record::Struct::Parse("bogus\tTexted\t3\there\tthere\torigin\tin\tout"),
+		Report::Record::Struct::Parse(
+			"bogus\tTexted\t3\there\tthere\torigin\tin\tout"
+		),
 		None
 	);
+
 	assert_eq!(
 		Report::Record::Struct::Parse(
 			"expanded\tTexted\tx\there\tthere\torigin\tin\tout"
 		),
 		None
 	);
+
 	assert_eq!(
 		Report::Record::Struct::Parse(
 			"expanded\tTexted\t70000\there\tthere\torigin\tin\tout"
@@ -71,11 +87,16 @@ fn Fn() {
 
 	// A record that fails `Check` is not parsed back.
 	assert_eq!(
-		Report::Record::Struct::Parse("expanded\t\t3\there\tthere\torigin\tin\tout"),
+		Report::Record::Struct::Parse(
+			"expanded\t\t3\there\tthere\torigin\tin\tout"
+		),
 		None
 	);
+
 	assert_eq!(
-		Report::Record::Struct::Parse("expanded\tTexted\t3\t\tthere\torigin\tin\tout"),
+		Report::Record::Struct::Parse(
+			"expanded\tTexted\t3\t\tthere\torigin\tin\tout"
+		),
 		None
 	);
 
@@ -91,6 +112,7 @@ fn Fn() {
 	);
 
 	let Why = No_Shape.Check().expect_err("empty shape must refuse");
+
 	assert!(Why.contains("no shape name"), "{Why}");
 
 	let No_Here = Report::Record::Struct::New(
@@ -105,7 +127,9 @@ fn Fn() {
 	);
 
 	let Why = No_Here.Check().expect_err("empty call site must refuse");
+
 	assert!(Why.contains("no call-site path"), "{Why}");
+
 	assert!(Why.contains("Shape"), "{Why}");
 }
 

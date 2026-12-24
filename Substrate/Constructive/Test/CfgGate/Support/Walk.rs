@@ -1,6 +1,7 @@
 //! # Constructive::Test::CfgGate::Support::Walk: categorized fixture leaves
 //!
-//! Schema index: declares the helper leaves under `Walk/`; each leaf owns one fixture.
+//! Schema index: declares the helper leaves under `Walk/`; each leaf owns one
+//! fixture.
 
 #[path = "Walk/LandRoot.rs"]
 pub mod LandRoot;

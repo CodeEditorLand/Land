@@ -16,7 +16,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Schema drift: a stored projection whose schema no longer matches the
 	// family's current SCHEMA is a migration that has not been written.
-	for (Family, Stored, Current) in crate::Build::Migration::Drift::Fn(Store)? {
+	for (Family, Stored, Current) in crate::Build::Migration::Drift::Fn(Store)?
+	{
 		Out.push(One(
 			"Schema_Migration_Safe",
 			&format!("Schema/{Family}"),
@@ -33,5 +34,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
+use super::super::super::super::{
+	Diagnostic::Struct as Diagnostic,
+	One::Fn as One,
+};

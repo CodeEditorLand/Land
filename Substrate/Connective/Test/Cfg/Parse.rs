@@ -1,6 +1,7 @@
 //! # Connective::Test::Cfg::Parse: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Parse/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Parse/`; each leaf owns one
+//! test.
 
 #[path = "Parse/Cfg_Text_Round_Trips.rs"]
 pub mod Cfg_Text_Round_Trips;

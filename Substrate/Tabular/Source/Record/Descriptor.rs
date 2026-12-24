@@ -9,7 +9,8 @@
 //!
 //! ## Limits
 //!
-//! - Data only; `Family!` and the generic engine stay in `Store::Foundation::Family`.
+//! - Data only; `Family!` and the generic engine stay in
+//!   `Store::Foundation::Family`.
 //! - Functions take `&Path` and return rows/ids/checks; no second declaration.
 
 pub mod Key_Mode;
@@ -25,7 +26,8 @@ pub struct Struct {
 	/// The table the rows live in.
 	pub Table:TableDefinition<'static, &'static str, &'static [u8]>,
 
-	/// The crate path the family belongs to (`Substrate/Store::Foundation::Error`).
+	/// The crate path the family belongs to
+	/// (`Substrate/Store::Foundation::Error`).
 	pub Subject:&'static str,
 
 	/// The tables this family's check reads.
@@ -75,4 +77,5 @@ pub struct Struct {
 }
 
 use std::path::Path;
+
 use redb::TableDefinition;

@@ -18,17 +18,27 @@ fn Fn() {
 	)
 	.expect("write filter");
 
-	let Alice = serde_json::json!({ "draft": false, "sender": "alice" });
-
 	let Bob = serde_json::json!({ "draft": false, "sender": "bob" });
 
-	let Draft = serde_json::json!({ "draft": true, "sender": "alice" });
-
-	assert!(Filter::Permits::Fn(&At, "Message", &Alice).expect("permits"));
+	assert!(
+		Filter::Permits::Fn(
+			&At,
+			"Message",
+			&serde_json::json!({ "draft": false, "sender": "alice" })
+		)
+		.expect("permits")
+	);
 
 	assert!(!Filter::Permits::Fn(&At, "Message", &Bob).expect("permits"));
 
-	assert!(!Filter::Permits::Fn(&At, "Message", &Draft).expect("permits"));
+	assert!(
+		!Filter::Permits::Fn(
+			&At,
+			"Message",
+			&serde_json::json!({ "draft": true, "sender": "alice" })
+		)
+		.expect("permits")
+	);
 
 	assert!(Filter::Permits::Fn(&At, "Other", &Bob).expect("no filters allow"));
 
@@ -36,5 +46,7 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
+
 use LibraryStore::Projection::Filter;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

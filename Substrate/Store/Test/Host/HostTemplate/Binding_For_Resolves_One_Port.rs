@@ -13,9 +13,14 @@ fn Fn() {
 		Some("globalThis.__LAND_HOST__?.Invoke")
 	);
 
-	assert_eq!(Host::Declaration::Template::Binding_For::Fn(&Tauri, "Missing"), None);
+	assert_eq!(
+		Host::Declaration::Template::Binding_For::Fn(&Tauri, "Missing"),
+		None
+	);
 }
 
 use std::path::Path;
+
 use LibraryStore::Interface::Host;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

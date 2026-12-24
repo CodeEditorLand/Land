@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `a_plain_cell_escapes_html_and_when_keeps_comments` case as authored.
+//! - `Fn` pins the `a_plain_cell_escapes_html_and_when_keeps_comments` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -31,4 +32,5 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

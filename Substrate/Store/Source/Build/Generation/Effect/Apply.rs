@@ -9,8 +9,9 @@
 //!   -> Result<bool, String>` removes one path and answers whether it existed.
 //! - `Outcome`: one applied effect: its canonical name, touched path, changed
 //!   answer, receipt identity and producer.
-//! - `Fn(<Effect>, <DryRun>, <Store>, <Stage>) -> Result<Outcome::Struct, String>`:
-//!   validates through `Effect::Enum::Validate`, then maps each effect:
+//! - `Fn(<Effect>, <DryRun>, <Store>, <Stage>) -> Result<Outcome::Struct,
+//!   String>`: validates through `Effect::Enum::Validate`, then maps each
+//!   effect:
 //!   - `Write`: a dry run calls `Stage::Changed`; a real run calls
 //!     `Stage::Write`; the stage stamps provenance, never this module.
 //!   - `Delete`: a dry run checks existence without removing; a real run calls
@@ -29,12 +30,10 @@
 //!   digest or lock digest; the producer survives on the receipt row and on the
 //!   write provenance.
 //! - Does not own the write stage; `Maintain`'s codegen stage forms through
-//!   `Eliminate::Stage::Emit::Form::Checked::Fn` (which gates `.ts` through
-//!   the shared tsrs
-//!   gate), validates `.mts`/`.cts`/`.tsx` through
+//!   `Eliminate::Stage::Emit::Form::Checked::Fn` (which gates `.ts` through the
+//!   shared tsrs gate), validates `.mts`/`.cts`/`.tsx` through
 //!   `Codegen::Engine::Table::ValidateAt::Fn`/`TypeCheck::Gate` and writes
-//!   through
-//!   `Hosted::File`.
+//!   through `Hosted::File`.
 //!
 //! Because: one interpreter maps every generation effect to the same write,
 //! delete, receipt and watch behaviour, so a dry run and a real run differ only
@@ -131,25 +130,23 @@ pub fn Fn(
 					)
 				})?;
 
-				let Row = crate::Workflow::Receipt::Type {
-					Element:Produced_By.clone(),
-
-					Gate:String::from("Generation::Effect::Record"),
-
-					ID:Receipt.clone(),
-
-					Output:Projective::File::Digest_Of::Fn(Receipt),
-
-					Revision:String::from("working-tree"),
-
-					Rule:String::from("generation:record"),
-
-					Verdict:String::from("recorded"),
-				};
-
 				crate::Workflow::Receipt::Write_With(
 					Store,
-					&[Row],
+					&[crate::Workflow::Receipt::Type {
+						Element:Produced_By.clone(),
+
+						Gate:String::from("Generation::Effect::Record"),
+
+						ID:Receipt.clone(),
+
+						Output:Projective::File::Digest_Of::Fn(Receipt),
+
+						Revision:String::from("working-tree"),
+
+						Rule:String::from("generation:record"),
+
+						Verdict:String::from("recorded"),
+					}],
 					"generation:record",
 					"receipts",
 				)?;
@@ -186,6 +183,6 @@ pub fn Fn(
 
 use std::path::Path;
 
-use super::Enum;
-
 use Stage::Trait as _;
+
+use super::Enum;

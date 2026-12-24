@@ -15,7 +15,9 @@ pub fn Fn(Arguments:&[String]) {
 	let After:u64 =
 		Arguments.get(2).and_then(|Each| Each.parse().ok()).unwrap_or(0);
 
-	let Rows = super::super::super::Lifecycle::Unwrap::Fn(crate::Projection::Listener::Read(Store));
+	let Rows = super::super::super::Lifecycle::Unwrap::Fn(
+		crate::Projection::Listener::Read(Store),
+	);
 
 	for Each in &Rows {
 		println!(
@@ -24,7 +26,9 @@ pub fn Fn(Arguments:&[String]) {
 		);
 	}
 
-	let Batch = super::super::super::Lifecycle::Unwrap::Fn(crate::Projection::Listener::Batch::Fn(Store, After));
+	let Batch = super::super::super::Lifecycle::Unwrap::Fn(
+		crate::Projection::Listener::Batch::Fn(Store, After),
+	);
 
 	for Each in &Batch {
 		println!(

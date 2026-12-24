@@ -30,7 +30,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Dialect/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Dialect/`; each leaf owns one
+//! test.
 
 #[path = "Dialect/Dialect_Text_Round_Trips.rs"]
 pub mod Dialect_Text_Round_Trips;

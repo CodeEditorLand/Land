@@ -18,7 +18,6 @@ pub fn Fn(Module:&str, Name:&str) -> Event::Type {
 	}
 }
 
-use LibraryStore::Lifecycle::Event;
-use LibraryStore::Lifecycle::StateFamily;
-use LibraryStore::Lifecycle::Transition;
+use LibraryStore::Lifecycle::{Event, StateFamily, Transition};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

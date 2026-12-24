@@ -1,6 +1,7 @@
 //! # Connective::Test::Match_Arms::Support::Scan: categorized fixture leaves
 //!
-//! Schema index: declares the helper leaves under `Scan/`; each leaf owns one fixture.
+//! Schema index: declares the helper leaves under `Scan/`; each leaf owns one
+//! fixture.
 
 #[path = "Scan/Tokenize.rs"]
 pub mod Tokenize;

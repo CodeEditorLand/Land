@@ -4,7 +4,9 @@
 /// `Kind = Concept`, `Target = concepts`, `Key = Set`, `Value` = the JSON
 /// string of `Set_Digest`) so a `Lock` covers the concepts with the rest of
 /// the variant's freezes.
-pub fn Fn(Store:&std::path::Path) -> Result<crate::Build::Freeze::Type, String> {
+pub fn Fn(
+	Store:&std::path::Path,
+) -> Result<crate::Build::Freeze::Type, String> {
 	let Rows = Read(Store)?;
 
 	let Value = serde_json::to_string(&Set_Digest::Fn(&Rows))

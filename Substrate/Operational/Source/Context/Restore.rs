@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` MUST restore the previous context and draw counter when the
-//!   scope ends, even while unwinding from a panic.
+//! - `Struct` MUST restore the previous context and draw counter when the scope
+//!   ends, even while unwinding from a panic.
 //!
 //! ## Limits
 //!

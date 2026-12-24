@@ -53,6 +53,8 @@ use std::fs;
 
 use Factory::Tree;
 
-use crate::Support::Flags::Struct as Flags;
-use crate::Support::Has::Fn as Has;
-use crate::Support::TempRoot::Fn as Temp_Root;
+use crate::Support::{
+	Flags::Struct as Flags,
+	Has::Fn as Has,
+	TempRoot::Fn as Temp_Root,
+};

@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Piece::Enum` MUST mirror `proc_macro2::TokenTree`; `Piece::Convert::*::Fn`
-//!   MUST round-trip a token stream and keep all three group delimiters.
+//! - `Piece::Enum` MUST mirror `proc_macro2::TokenTree`;
+//!   `Piece::Convert::*::Fn` MUST round-trip a token stream and keep all three
+//!   group delimiters.
 //! - `Piece::Text::*::Fn` MUST trim/normalise trivia and neutralise spans.
 //! - `Render::Text::Fn` MUST render every leaf and group delimiter.
 //! - `Token::*::Fn` MUST split PascalCase, capitalise, compare plural-tolerant

@@ -15,9 +15,9 @@
 pub fn Fn(Row:&serde_json::Value, Field:&str) -> super::Cell::Enum {
 	match Row.get(Field) {
 		Some(serde_json::Value::Array(_))
-		| Some(serde_json::Value::Object(_)) => super::Cell::Enum::Code(
-			super::Text::Value_Of::Fn(Row, Field),
-		),
+		| Some(serde_json::Value::Object(_)) => {
+			super::Cell::Enum::Code(super::Text::Value_Of::Fn(Row, Field))
+		},
 
 		_ => super::Cell::Enum::Auto(super::Text::Value_Of::Fn(Row, Field)),
 	}

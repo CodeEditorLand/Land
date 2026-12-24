@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: `Step(<Fault>)`, `Oscillates { Passes, State }` or
-//!   `Unsettled { Passes, State }`.
+//! - `Enum`: `Step(<Fault>)`, `Oscillates { Passes, State }` or `Unsettled {
+//!   Passes, State }`.
 //!
 //! ## Limits
 //!

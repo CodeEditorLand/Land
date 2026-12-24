@@ -11,7 +11,9 @@
 //! - A field with no value is refused naming the field.
 
 /// Parse comma-separated `Name: value` fields inside the braces.
-pub(super) fn Fn(Pieces:&[Piece]) -> Result<Vec<super::Binding::Struct>, String> {
+pub(super) fn Fn(
+	Pieces:&[Piece],
+) -> Result<Vec<super::Binding::Struct>, String> {
 	let mut Field = Vec::new();
 
 	let mut Index = 0usize;
@@ -65,7 +67,9 @@ pub(super) fn Fn(Pieces:&[Piece]) -> Result<Vec<super::Binding::Struct>, String>
 					}
 				}
 
-				let Text = Lexical::Lexeme::Render::Text::Fn(&Value).trim().to_string();
+				let Text = Lexical::Lexeme::Render::Text::Fn(&Value)
+					.trim()
+					.to_string();
 
 				if Text.is_empty() {
 					return Err(format!(

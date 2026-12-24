@@ -9,24 +9,26 @@
 /// generated file when the compiler reports an error or a non-success status,
 /// and when the checker cannot run.
 pub fn Fn(Label:&str, Source:&str, Path:&Path) -> Result<(), String> {
-	let Arguments = vec![
-		"--noEmit".to_string(),
-		"--pretty".to_string(),
-		"false".to_string(),
-		"--skipLibCheck".to_string(),
-		"--target".to_string(),
-		"esnext".to_string(),
-		"--module".to_string(),
-		"esnext".to_string(),
-		"--moduleResolution".to_string(),
-		"bundler".to_string(),
-		"--jsx".to_string(),
-		"preserve".to_string(),
-		"--ignoreConfig".to_string(),
-	];
-
-	let Report = Run_Overlay(Source, Path, Arguments)
-		.map_err(|Cause| format!("{Label}: tsrs type-check failed: {Cause}"))?;
+	let Report = Run_Overlay(
+		Source,
+		Path,
+		vec![
+			"--noEmit".to_string(),
+			"--pretty".to_string(),
+			"false".to_string(),
+			"--skipLibCheck".to_string(),
+			"--target".to_string(),
+			"esnext".to_string(),
+			"--module".to_string(),
+			"esnext".to_string(),
+			"--moduleResolution".to_string(),
+			"bundler".to_string(),
+			"--jsx".to_string(),
+			"preserve".to_string(),
+			"--ignoreConfig".to_string(),
+		],
+	)
+	.map_err(|Cause| format!("{Label}: tsrs type-check failed: {Cause}"))?;
 
 	let Name = Path
 		.file_name()
@@ -87,6 +89,7 @@ use std::{
 	sync::{Arc, Mutex},
 	time::{Duration, Instant},
 };
+
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;
 use tsrs_core::P;
 use tsrs_diagnostics::Category;
@@ -96,6 +99,7 @@ use tsrs_execute::{
 };
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
-use crate::TypeScript::Validate::Report::Struct as Report;
-use crate::TypeScript::Validate::Support::Run_Overlay::Fn as Run_Overlay;
-use crate::TypeScript::Validate::Support::Arguments::Fn as Arguments;
+use crate::TypeScript::Validate::{
+	Report::Struct as Report,
+	Support::{Arguments::Fn as Arguments, Run_Overlay::Fn as Run_Overlay},
+};

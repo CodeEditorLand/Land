@@ -12,6 +12,7 @@
 /// The value of the first row whose key matches, or `None`.
 pub fn Fn<'a, T:super::super::Row::Keyed_Row::Trait>(
 	Rows:&'a [T],
+
 	Key:&str,
 ) -> Option<&'a str> {
 	Rows.iter().find(|Each| Each.Key() == Key).map(|Each| Each.Value())

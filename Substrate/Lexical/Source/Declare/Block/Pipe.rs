@@ -1,7 +1,9 @@
 //! # Lexical::Declare::Block::Pipe: Pipe
 
 /// Parse a pipe of steps separated by `|>` or `Then`.
-pub(in crate::Declare::Block) fn Fn(Cursor:&mut Cursor::Struct) -> Result<Vec<Step>, String> {
+pub(in crate::Declare::Block) fn Fn(
+	Cursor:&mut Cursor::Struct,
+) -> Result<Vec<Step>, String> {
 	let mut Output = Vec::new();
 
 	loop {
@@ -18,7 +20,8 @@ pub(in crate::Declare::Block) fn Fn(Cursor:&mut Cursor::Struct) -> Result<Vec<St
 		if let Some(Group) = Cursor.Eat_Group() {
 			match Group.Delimiter {
 				crate::Lexeme::Piece::Token::Delimiter::Enum::Parenthesis => {
-					Argument = crate::Declare::Block::Argument::Fn(&Group.Pieces);
+					Argument =
+						crate::Declare::Block::Argument::Fn(&Group.Pieces);
 				},
 
 				_ => {
@@ -47,7 +50,7 @@ pub(in crate::Declare::Block) fn Fn(Cursor:&mut Cursor::Struct) -> Result<Vec<St
 	Ok(Output)
 }
 
-use crate::Declare::Block::Step::Struct as Step;
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Declare::Cursor as Cursor;
+use crate::{
+	Declare::{Block::Step::Struct as Step, Cursor},
+	Lexeme::Piece::{Enum as Piece, Token::Kind::Enum as Kind},
+};

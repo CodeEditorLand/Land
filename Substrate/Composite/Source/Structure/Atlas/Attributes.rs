@@ -7,5 +7,7 @@ pub fn Fn(Node:&Node) -> BTreeMap<String, String> {
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use crate::Structure::Atlas::Node::Struct as Node;
-use crate::Structure::Atlas::Attributes::Fn as Attributes;
+use crate::Structure::Atlas::{
+	Attributes::Fn as Attributes,
+	Node::Struct as Node,
+};

@@ -23,7 +23,6 @@
 //! - HTTP only; the collector owns data.
 //! - The POST runs on its own thread with short timeouts.
 
-
 pub mod State;
 
 pub mod Control;

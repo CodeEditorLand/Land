@@ -12,7 +12,9 @@ fn Fn() {
 
 	Each.Digest = Host::Declaration::Template::Digest_For::Fn(&Each);
 
-	assert!(Host::Declaration::Template::Validate(Path::new(""), &Each).is_err());
+	assert!(
+		Host::Declaration::Template::Validate(Path::new(""), &Each).is_err()
+	);
 
 	let mut Each = Host::Declaration::Template::Defaults().remove(0);
 
@@ -20,15 +22,21 @@ fn Fn() {
 
 	Each.Digest = Host::Declaration::Template::Digest_For::Fn(&Each);
 
-	assert!(Host::Declaration::Template::Validate(Path::new(""), &Each).is_err());
+	assert!(
+		Host::Declaration::Template::Validate(Path::new(""), &Each).is_err()
+	);
 
 	let mut Each = Host::Declaration::Template::Defaults().remove(0);
 
 	Each.Digest = String::from("0000");
 
-	assert!(Host::Declaration::Template::Validate(Path::new(""), &Each).is_err());
+	assert!(
+		Host::Declaration::Template::Validate(Path::new(""), &Each).is_err()
+	);
 }
 
 use std::path::Path;
+
 use LibraryStore::Interface::Host;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

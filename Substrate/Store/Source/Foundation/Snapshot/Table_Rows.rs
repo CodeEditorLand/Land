@@ -8,12 +8,13 @@ pub(super) fn Fn<T:serde::de::DeserializeOwned + Send>(
 
 	Name:&str,
 ) -> Result<Vec<T>, String> {
-	let Row = Tabular::Storage::Row::Bytes::Fn(Read, At)?;
-
-	Tabular::Storage::Row::Parse::Fn(Row, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("{Name} `{Key}`: {Problem}"))
-	})
+	Tabular::Storage::Row::Parse::Fn(
+		Tabular::Storage::Row::Bytes::Fn(Read, At)?,
+		|Key, Bytes| {
+			serde_json::from_slice(Bytes)
+				.map_err(|Problem| format!("{Name} `{Key}`: {Problem}"))
+		},
+	)
 }
 
 use super::*;

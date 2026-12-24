@@ -25,6 +25,7 @@ pub fn Fn(Name:&str, Primary:bool, Unique:bool) -> Column::Type {
 }
 
 use std::path::PathBuf;
-use LibraryStore::Projection::Column;
-use LibraryStore::Projection::Index;
+
+use LibraryStore::Projection::{Column, Index};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

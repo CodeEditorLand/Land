@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `Provider_Refuses_Bad_Kind_State_Mock_And_Digest` case as authored.
+//! - `Fn` pins the `Provider_Refuses_Bad_Kind_State_Mock_And_Digest` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -43,7 +44,10 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Inventory::Provider;
-use LibraryStore::Lifecycle::Transition;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Inventory::Provider::Native::Fn as Native;
+
+use LibraryStore::{Inventory::Provider, Lifecycle::Transition};
+
+use crate::Support::{
+	Inventory::Provider::Native::Fn as Native,
+	Shared::Scratch::Fn as Scratch,
+};

@@ -17,7 +17,4 @@ pub fn Fn(Name:&str) -> PathBuf {
 	Root
 }
 
-use std::{
-	fs,
-	path::PathBuf,
-};
+use std::{fs, path::PathBuf};

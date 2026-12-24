@@ -6,9 +6,9 @@
 //!   `Every:<seconds>@<instant>` and MUST refuse a missing prefix or a
 //!   non-numeric interval (mechanism: `Option`).
 //! - `Due::Is_Due::Fn` MUST be true for an `Every:<seconds>` with no `@`, MUST
-//!   compare an `Every:<seconds>@<instant>` and a bare instant as `<= Now`,
-//!   and MUST compare parsed instants so offsets are honoured rather than
-//!   compared as raw text.
+//!   compare an `Every:<seconds>@<instant>` and a bare instant as `<= Now`, and
+//!   MUST compare parsed instants so offsets are honoured rather than compared
+//!   as raw text.
 //! - `Calendar::Convert::Epoch::Fn` and `Calendar::Convert::Stamp::Fn` MUST
 //!   round-trip ISO-8601 UTC instants, MUST honour positive and negative
 //!   `+HH:MM`/`-HH:MM` offsets, and MUST refuse invalid calendar fields, clock

@@ -32,7 +32,13 @@ pub fn Fn(
 		})
 		.collect();
 
-	super::super::Cells::Render_Cells::Fn(Element, Family.Title, Revision, &Headers, &Table)
+	super::super::Cells::Render_Cells::Fn(
+		Element,
+		Family.Title,
+		Revision,
+		&Headers,
+		&Table,
+	)
 }
 
 use Tabular::Record::Descriptor::Struct as Descriptor;

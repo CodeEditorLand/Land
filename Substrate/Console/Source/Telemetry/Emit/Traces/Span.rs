@@ -33,5 +33,7 @@ use std::{
 	time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-use crate::Telemetry::Runtime::Session::End::Fn as End;
-use crate::Telemetry::Emit::Traces::Span_Gated::Fn as Span_Gated;
+use crate::Telemetry::{
+	Emit::Traces::Span_Gated::Fn as Span_Gated,
+	Runtime::Session::End::Fn as End,
+};

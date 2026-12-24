@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Declares the shared helpers used by the Lexeme test leaves: expansion to
-//!   a string, expansion to a result, pipeline expansion and the deterministic
+//! - Declares the shared helpers used by the Lexeme test leaves: expansion to a
+//!   string, expansion to a result, pipeline expansion and the deterministic
 //!   malformed-input generator.
 //!
 //! ## Limits

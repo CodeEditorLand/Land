@@ -1,9 +1,7 @@
 //! # LibraryStore::Knowledge::Concept::Families_Without_Concept
 
 /// The families that have no `Concept` row naming them.
-pub fn Fn(
-	Store:&std::path::Path,
-) -> Result<Vec<String>, String> {
+pub fn Fn(Store:&std::path::Path) -> Result<Vec<String>, String> {
 	let Covered:Vec<String> =
 		Read(Store)?.into_iter().map(|Each| Each.Family).collect();
 

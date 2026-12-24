@@ -2,12 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Compile::All::Fn`/`Compile::Fn::Fn`/`Compile::Body::Fn` MUST read `L!` blocks, refuse unlexable or
-//!   grammar-broken source and name a missing block.
+//! - `Compile::All::Fn`/`Compile::Fn::Fn`/`Compile::Body::Fn` MUST read `L!`
+//!   blocks, refuse unlexable or grammar-broken source and name a missing
+//!   block.
 //! - `Table::From_Block::Fn` MUST build atom/shape rows, refuse duplicates and
-//!   panic tokens, and `Table::Struct::Reference`/`Neutral`/`Merge` MUST preserve rows.
-//! - `Table::Struct::Expand` MUST expand calls and pipes and refuse unknown steps,
-//!   wrong arity, zero-parameter pipe shapes and trailing tokens.
+//!   panic tokens, and `Table::Struct::Reference`/`Neutral`/`Merge` MUST
+//!   preserve rows.
+//! - `Table::Struct::Expand` MUST expand calls and pipes and refuse unknown
+//!   steps, wrong arity, zero-parameter pipe shapes and trailing tokens.
 //!
 //! ## Limits
 //!
@@ -15,7 +17,8 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-//! Schema index: declares the test leaves under `Table/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Table/`; each leaf owns one
+//! test.
 
 #[path = "Table/Compile_All_And_Fn_Read_Blocks_In_Source_Order.rs"]
 pub mod Compile_All_And_Fn_Read_Blocks_In_Source_Order;

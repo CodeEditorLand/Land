@@ -19,7 +19,10 @@ use Lexical::{
 	},
 	Lexeme::{
 		Piece::{
-			Convert::{From_Stream::Fn as From_Stream, Group_Of::Fn as Group_Of},
+			Convert::{
+				From_Stream::Fn as From_Stream,
+				Group_Of::Fn as Group_Of,
+			},
 			Enum as Piece,
 			Token::{
 				Delimiter::Enum as Delimiter,

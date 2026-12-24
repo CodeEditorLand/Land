@@ -13,17 +13,20 @@ pub fn Fn(One:&crate::Workflow::Port::Type) -> Result<String, String> {
 	let Hooks:Vec<proc_macro2::TokenStream> =
 		One.Hooks.iter().map(|Each| quote! { #Each }).collect();
 
-	let Transition:Vec<proc_macro2::TokenStream> = crate::Workflow::Port::Lifecycle::Fn(One)
-		.iter()
-		.map(|Each| {
-			let (From, Event, To, Guard) =
-				(&Each.From, &Each.Event, &Each.To, &Each.Guard);
+	let Transition:Vec<proc_macro2::TokenStream> =
+		crate::Workflow::Port::Lifecycle::Fn(One)
+			.iter()
+			.map(|Each| {
+				let (From, Event, To, Guard) =
+					(&Each.From, &Each.Event, &Each.To, &Each.Guard);
 
-			quote! { (#From, #Event, #To, #Guard) }
-		})
-		.collect();
+				quote! { (#From, #Event, #To, #Guard) }
+			})
+			.collect();
 
-	let Tokens = quote! {
+	use quote::quote;
+
+	Render::Fn(quote! {
 		pub const PORT:&str = #ID;
 
 		pub const LIFECYCLE:&str = #Lifecycle;
@@ -31,11 +34,7 @@ pub fn Fn(One:&crate::Workflow::Port::Type) -> Result<String, String> {
 		pub const HOOKS:&[&str] = &[ #(#Hooks),* ];
 
 		pub const TRANSITION:&[(&str, &str, &str, &str)] = &[ #(#Transition),* ];
-	};
-
-	use quote::quote;
-
-	Render::Fn(Tokens)
+	})
 }
 
 use super::*;

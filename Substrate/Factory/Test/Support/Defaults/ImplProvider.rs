@@ -6,6 +6,6 @@
 
 impl Provider::Trait for Struct {}
 
-use super::Struct;
-
 use Factory::Provider::Provider;
+
+use super::Struct;

@@ -4,10 +4,11 @@
 //!
 //! - `Family!` MUST expand a family declaration to `Type`, `Key`, `Defaults`,
 //!   `Validate`, `Write`, `Read`, `Consistent` and a `Descriptor` row.
-//! - `Family::All::Fn` MUST be the registry checks, keys and renderers read instead
-//!   of naming families by hand.
-//! - `Family::Write_With::Fn` MUST replace one family table through its generated
-//!   `Write` and record the scan counters in the projection's metadata row.
+//! - `Family::All::Fn` MUST be the registry checks, keys and renderers read
+//!   instead of naming families by hand.
+//! - `Family::Write_With::Fn` MUST replace one family table through its
+//!   generated `Write` and record the scan counters in the projection's
+//!   metadata row.
 //! - `Family::Set_Digest::Fn` MUST seal a row set as SHA-256 over sorted
 //!   `ID|Digest` lines.
 //! - A row failing validation MUST be refused at write and reported by

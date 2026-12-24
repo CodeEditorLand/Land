@@ -30,6 +30,4 @@ pub fn Fn(
 	))
 }
 
-use super::*;
-
-use super::Producer::Trait as _;
+use super::{Producer::Trait as _, *};

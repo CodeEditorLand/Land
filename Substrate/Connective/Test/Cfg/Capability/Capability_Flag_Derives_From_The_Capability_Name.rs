@@ -2,7 +2,10 @@
 
 #[test]
 fn Fn() {
-	assert_eq!(Compositional::Cfg::Capability::Capability_Feature::Fn("Window"), "window");
+	assert_eq!(
+		Compositional::Cfg::Capability::Capability_Feature::Fn("Window"),
+		"window"
+	);
 
 	assert_eq!(
 		Compositional::Cfg::Capability::Capability_Feature::Fn("CommandRelay"),
@@ -10,7 +13,9 @@ fn Fn() {
 	);
 
 	assert_eq!(
-		Compositional::Cfg::Capability::Capability_Feature::Fn("DocumentService"),
+		Compositional::Cfg::Capability::Capability_Feature::Fn(
+			"DocumentService"
+		),
 		"document_service"
 	);
 
@@ -30,11 +35,16 @@ fn Fn() {
 	);
 
 	assert_eq!(
-		Compositional::Cfg::Capability::Feature_From_Flag::Fn("land_cap_window"),
+		Compositional::Cfg::Capability::Feature_From_Flag::Fn(
+			"land_cap_window"
+		),
 		"window"
 	);
 
-	assert_eq!(Compositional::Cfg::Capability::Feature_From_Flag::Fn("feature"), "feature");
+	assert_eq!(
+		Compositional::Cfg::Capability::Feature_From_Flag::Fn("feature"),
+		"feature"
+	);
 }
 
 use Compositional::Cfg::Cfg::Struct as Cfg;

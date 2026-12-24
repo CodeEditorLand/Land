@@ -17,6 +17,6 @@ fn Fn() {
 	);
 }
 
-use LibraryStore::Flow::Rail;
-use LibraryStore::Projection::Rule;
+use LibraryStore::{Flow::Rail, Projection::Rule};
+
 use crate::Support::Projection::Rule::Rule_Row::Fn as Rule_Row;

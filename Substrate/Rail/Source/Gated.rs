@@ -23,6 +23,4 @@ pub(crate) fn Fn(Item:TokenStream) -> TokenStream {
 use proc_macro::TokenStream;
 use proc_macro2::TokenStream as TokenStream2;
 
-use crate::At_Call_Site::Fn as At_Call_Site;
-
-use crate::Rewrite::Fn as Rewrite;
+use crate::{At_Call_Site::Fn as At_Call_Site, Rewrite::Fn as Rewrite};

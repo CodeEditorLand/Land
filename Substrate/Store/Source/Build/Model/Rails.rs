@@ -1,7 +1,11 @@
 //! # LibraryStore::Build::Model::Rails
 
 /// Render the Rail projection.
-pub fn Fn(Element:&str, Revision:&str, Rows:&[crate::Flow::Rail::Type]) -> String {
+pub fn Fn(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Flow::Rail::Type],
+) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {

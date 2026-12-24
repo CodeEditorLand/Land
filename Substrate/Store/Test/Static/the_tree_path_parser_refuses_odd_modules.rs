@@ -30,7 +30,10 @@ fn Fn() {
 	);
 
 	assert!(
-		LibraryStore::Knowledge::Tree::Of::Fn("vs/platform/files/common/files.ts").is_some()
+		LibraryStore::Knowledge::Tree::Of::Fn(
+			"vs/platform/files/common/files.ts"
+		)
+		.is_some()
 	);
 
 	assert!(LibraryStore::Knowledge::Tree::Of::Fn("").is_none());
@@ -39,7 +42,10 @@ fn Fn() {
 
 	assert!(LibraryStore::Knowledge::Tree::Of::Fn("vs/workbench").is_none());
 
-	assert!(LibraryStore::Knowledge::Tree::Of::Fn("vs/workbench/contrib/").is_none());
+	assert!(
+		LibraryStore::Knowledge::Tree::Of::Fn("vs/workbench/contrib/")
+			.is_none()
+	);
 }
 
 use crate::Support::Shared::Fixture::Struct as Fixture;

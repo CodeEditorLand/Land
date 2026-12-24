@@ -63,6 +63,7 @@ fn Fn() {
 
 			At.insert(
 				Tabular::Storage::Table::Foundation::Identity::MetadataKey::Const,
+
 				br#"{"Schema":"Other/0"}"#.as_slice(),
 			)
 			.expect("insert");
@@ -87,14 +88,21 @@ fn Fn() {
 
 	let Read = Inner.begin_read().expect("read");
 
-	let At = Read.open_table(Tabular::Storage::Table::Foundation::Identity::Metadata::Const).expect("table");
+	let At = Read
+		.open_table(
+			Tabular::Storage::Table::Foundation::Identity::Metadata::Const,
+		)
+		.expect("table");
 
-	let Other = At
-		.get(Tabular::Storage::Table::Foundation::Identity::MetadataKey::Const)
+	assert_eq!(
+		At.get(
+			Tabular::Storage::Table::Foundation::Identity::MetadataKey::Const
+		)
 		.expect("reads")
-		.expect("other projection's metadata survives");
-
-	assert_eq!(Other.value(), br#"{"Schema":"Other/0"}"#);
+		.expect("other projection's metadata survives")
+		.value(),
+		br#"{"Schema":"Other/0"}"#
+	);
 
 	assert!(
 		At.get(Tabular::Storage::Table::Metadata_For::Fn("services").as_str())
@@ -105,5 +113,7 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use redb::{ReadableDatabase, ReadableTable};
+
 use crate::Support::Shared::Fixture::Struct as Fixture;

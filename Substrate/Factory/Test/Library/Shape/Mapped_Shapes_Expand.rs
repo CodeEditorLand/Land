@@ -19,5 +19,4 @@ fn Fn() {
 	assert!(Has(&Out, ".into_iter().map(|Each| Each + 1).collect()"), "{Out}");
 }
 
-use crate::Support::Expand_Only::Fn as Expand_Only;
-use crate::Support::Has::Fn as Has;
+use crate::Support::{Expand_Only::Fn as Expand_Only, Has::Fn as Has};

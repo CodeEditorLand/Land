@@ -2,12 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Open::Access::Write::Fn(<Store>)` MUST create an absent store and reopen an existing
-//!   store without truncating its rows, both in `SingleWriter` mode.
-//! - `Open::Access::Read::Fn(<Store>)` MUST open an existing store read-only and see the
-//!   rows committed by a writer.
-//! - `Open::Access::Read::Fn(<Store>)` MUST refuse an absent store and MUST NOT create the
-//!   file (mechanism: `Result`).
+//! - `Open::Access::Write::Fn(<Store>)` MUST create an absent store and reopen
+//!   an existing store without truncating its rows, both in `SingleWriter`
+//!   mode.
+//! - `Open::Access::Read::Fn(<Store>)` MUST open an existing store read-only
+//!   and see the rows committed by a writer.
+//! - `Open::Access::Read::Fn(<Store>)` MUST refuse an absent store and MUST NOT
+//!   create the file (mechanism: `Result`).
 //!
 //! ## Limits
 //!
@@ -38,7 +39,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Open/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Open/`; each leaf owns one
+//! test.
 
 #[path = "Open/Write_Creates_An_Absent_Store_And_Reopens_Existing_Rows.rs"]
 pub mod Write_Creates_An_Absent_Store_And_Reopens_Existing_Rows;

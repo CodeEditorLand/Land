@@ -28,7 +28,8 @@ pub fn Fn(Source:&str, Path:&Path) -> String {
 		false => return Source.to_string(),
 	}
 
-	let mut Collector = super::Script_Collector::Struct { Source, Containers:Vec::new() };
+	let mut Collector =
+		super::Script_Collector::Struct { Source, Containers:Vec::new() };
 
 	oxc_ast_visit::Visit::visit_program(&mut Collector, &Parsed.program);
 

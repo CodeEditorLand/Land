@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Transform::Apply::Preserve::Fn(<Input>, <Options>) -> Result<Option<String>>`:
-//!   returns replacement text when a single-use binding is inlined and `None`
-//!   when nothing changes.
+//! - `Transform::Apply::Preserve::Fn(<Input>, <Options>) ->
+//!   Result<Option<String>>`: returns replacement text when a single-use
+//!   binding is inlined and `None` when nothing changes.
 //! - `MUST` inline single-use bindings whose initialiser is pure, or an impure
 //!   initialiser evaluated first in the following statement and safe to splice
 //!   (no escaping borrow, no macro DSL, no free-variable collision), carrying a
@@ -46,7 +46,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Syntactic/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Syntactic/`; each leaf owns
+//! one test.
 
 #[path = "Syntactic/Inlined.rs"]
 pub mod Inlined;

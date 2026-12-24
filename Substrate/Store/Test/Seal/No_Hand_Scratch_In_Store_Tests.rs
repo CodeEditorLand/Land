@@ -11,7 +11,6 @@ fn Fn() {
 	let mut Bad:Vec<String> = Vec::new();
 
 	for At in Hosted::Walk::FilesAny::Fn(&Dir, &["rs"]) {
-
 		let Some(Name) = At.file_name().and_then(|Each| Each.to_str()) else {
 			continue;
 		};
@@ -21,7 +20,9 @@ fn Fn() {
 		}
 
 		if Name == "Support.rs"
-			|| At.components().any(|Each| Each.as_os_str().to_str() == Some("Support"))
+			|| At
+				.components()
+				.any(|Each| Each.as_os_str().to_str() == Some("Support"))
 		{
 			continue;
 		}
@@ -29,15 +30,11 @@ fn Fn() {
 		let Text = std::fs::read_to_string(&At).unwrap_or_default();
 
 		for (Index, Line) in Text.lines().enumerate() {
-			let Trim = Line.trim_start();
-
-			if Trim.starts_with("//") {
+			if Line.trim_start().starts_with("//") {
 				continue;
 			}
 
-			let Needle = ["std::env::", "temp_dir"].concat();
-
-			if Line.contains(&Needle) {
+			if Line.contains(&["std::env::", "temp_dir"].concat()) {
 				Bad.push(format!("{}:{}", At.display(), Index + 1));
 			}
 		}
@@ -51,6 +48,7 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Inventory::Mechanism;
-use LibraryStore::Foundation::Seal;
+
+use LibraryStore::{Foundation::Seal, Inventory::Mechanism};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

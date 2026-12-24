@@ -6,7 +6,9 @@
 
 pub fn Fn(
 	ID:&str,
+
 	Symbol:&str,
+
 	Module:&str,
 ) -> LibraryStore::Contract::Service::Type {
 	LibraryStore::Contract::Service::Type {

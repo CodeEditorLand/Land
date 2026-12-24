@@ -10,8 +10,9 @@ fn Fn() {
 		let Write = DB.begin_write().expect("begin write");
 
 		{
-			let mut Source =
-				Write.open_table(Table::Structure::Record::Source::Const).expect("open table");
+			let mut Source = Write
+				.open_table(Table::Structure::Record::Source::Const)
+				.expect("open table");
 
 			Source.insert("c", b"{\"n\":3}".as_slice()).expect("insert c");
 
@@ -30,7 +31,8 @@ fn Fn() {
 	let Read = DB.begin_read().expect("begin read");
 
 	assert_eq!(
-		Row::Bytes::Fn(&Read, Table::Structure::Record::Source::Const).expect("read rows"),
+		Row::Bytes::Fn(&Read, Table::Structure::Record::Source::Const)
+			.expect("read rows"),
 		vec![
 			(String::from("a"), b"{\"n\":1}".to_vec()),
 			(String::from("b"), b"{\"n\":2}".to_vec()),
@@ -38,7 +40,11 @@ fn Fn() {
 		]
 	);
 
-	assert!(Row::Bytes::Fn(&Read, Table::Structure::Record::Route::Const).unwrap().is_empty());
+	assert!(
+		Row::Bytes::Fn(&Read, Table::Structure::Record::Route::Const)
+			.unwrap()
+			.is_empty()
+	);
 
 	let _ = std::fs::remove_file(&At);
 }
@@ -47,5 +53,4 @@ use redb::{ReadableDatabase, ReadableTable};
 use serde::Serialize;
 use Tabular::Storage::{Open, Row, Table};
 
-use crate::Support::Scratch::Fn as Scratch;
-use crate::Support::Item::Struct as Item;
+use crate::Support::{Item::Struct as Item, Scratch::Fn as Scratch};

@@ -23,7 +23,9 @@ pub fn Fn(
 
 		for Each in &Rows {
 			let Outcome = Operational::Context::With::Fn(
-				Operational::Context::For_Lifecycle::Fn(Which, Owner, Connection),
+				Operational::Context::For_Lifecycle::Fn(
+					Which, Owner, Connection,
+				),
 				|| Run(Store, &Each.ID),
 			)?;
 

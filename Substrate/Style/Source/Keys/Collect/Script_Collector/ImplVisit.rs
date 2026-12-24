@@ -18,7 +18,8 @@ impl<'a> oxc_ast_visit::Visit<'a> for super::Struct<'a> {
 		Node:&oxc_ast::ast::ObjectExpression<'a>,
 	) {
 		if Node.properties.len() >= 2 {
-			let mut Entries:Vec<super::super::super::Entry::Struct> = Vec::new();
+			let mut Entries:Vec<super::super::super::Entry::Struct> =
+				Vec::new();
 
 			let mut Valid = true;
 
@@ -65,9 +66,11 @@ impl<'a> oxc_ast_visit::Visit<'a> for super::Struct<'a> {
 			}
 
 			match Valid && Entries.len() >= 2 {
-				true => self
-					.Containers
-					.push(super::super::super::Container::Struct { Entries }),
+				true => {
+					self.Containers.push(
+						super::super::super::Container::Struct { Entries },
+					)
+				},
 
 				false => {},
 			}

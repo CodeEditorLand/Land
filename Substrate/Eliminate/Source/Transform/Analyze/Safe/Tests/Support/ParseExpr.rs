@@ -5,7 +5,9 @@ pub fn Fn(Source:&str) -> Expr {
 }
 
 use syn::{Expr, Stmt};
-use crate::Transform::Analyze::Safe::Fn;
-use crate::Transform::Analyze::Safe::Support::Measure::NodeCount;
 
-use crate::Transform::Analyze::Safe::Tests::Support::ParseStmts::Fn as ParseStmts;
+use crate::Transform::Analyze::Safe::{
+	Fn,
+	Support::Measure::NodeCount,
+	Tests::Support::ParseStmts::Fn as ParseStmts,
+};

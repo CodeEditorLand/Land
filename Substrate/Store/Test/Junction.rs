@@ -9,9 +9,9 @@
 //!   variant MUST accept any published variant.
 //! - `Junction::All` and `LibraryStore::Runtime::Poll::Fn` MUST agree on need
 //!   satisfaction, with `Ready` false when any need waits.
-//! - `Junction::Close::Fn(<Store>, <Need>, <Producer>)` MUST call the producer only
-//!   for a waiting junction and MUST refuse a producer that leaves it waiting
-//!   (mechanism: `Result`).
+//! - `Junction::Close::Fn(<Store>, <Need>, <Producer>)` MUST call the producer
+//!   only for a waiting junction and MUST refuse a producer that leaves it
+//!   waiting (mechanism: `Result`).
 //!
 //! ## Limits
 //!

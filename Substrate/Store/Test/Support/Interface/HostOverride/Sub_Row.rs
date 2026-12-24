@@ -6,8 +6,11 @@
 
 pub fn Fn(
 	ID:&str,
+
 	From:&str,
+
 	To:&str,
+
 	State:&str,
 ) -> Host::Dispersion::Substitution::Type {
 	let mut Each = Host::Dispersion::Substitution::Type {
@@ -32,5 +35,7 @@ pub fn Fn(
 }
 
 use std::path::Path;
+
 use LibraryStore::Interface::Host;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

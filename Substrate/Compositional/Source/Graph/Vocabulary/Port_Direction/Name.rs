@@ -5,7 +5,9 @@ impl Port_Direction {
 	pub fn Name(&self) -> &'static str {
 		match self {
 			Self::In => "in",
+
 			Self::Out => "out",
+
 			Self::InOut => "inout",
 		}
 	}

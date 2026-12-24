@@ -23,8 +23,10 @@ fn Fn() {
 	);
 
 	// The refusal happened before the transaction: nothing was written.
-	let Readiness =
-		LibraryStore::Runtime::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")]);
+	let Readiness = LibraryStore::Runtime::Poll::Fn(
+		&Fixture.Store(),
+		&[Need("Rest", "Tree", "")],
+	);
 
 	assert!(
 		Readiness.is_err() || Readiness.unwrap().Published == 0,
@@ -33,6 +35,7 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use redb::{ReadableDatabase, ReadableTable};
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Need::Fn as Need;
+
+use crate::Support::Shared::{Fixture::Struct as Fixture, Need::Fn as Need};

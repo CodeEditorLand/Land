@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `a_tree_changed_after_publish_does_not_satisfy_a_need` case as authored.
+//! - `Fn` pins the `a_tree_changed_after_publish_does_not_satisfy_a_need` case
+//!   as authored.
 
 #[test]
 fn Fn() {
@@ -63,6 +64,7 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use redb::{ReadableDatabase, ReadableTable};
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Need::Fn as Need;
+
+use crate::Support::Shared::{Fixture::Struct as Fixture, Need::Fn as Need};

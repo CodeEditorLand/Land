@@ -11,7 +11,9 @@ pub fn Fn(Source:&str) -> Vec<Stmt> {
 }
 
 use syn::{Expr, Stmt};
-use crate::Transform::Analyze::Safe::Fn;
-use crate::Transform::Analyze::Safe::Support::Measure::NodeCount;
 
-use crate::Transform::Analyze::Safe::Tests::Support::ParseExpr::Fn as ParseExpr;
+use crate::Transform::Analyze::Safe::{
+	Fn,
+	Support::Measure::NodeCount,
+	Tests::Support::ParseExpr::Fn as ParseExpr,
+};

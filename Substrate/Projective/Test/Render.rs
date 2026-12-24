@@ -26,7 +26,8 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-//! Schema index: declares the test leaves under `Render/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Render/`; each leaf owns one
+//! test.
 
 #[path = "Render/Render_Emits_Deterministic_Header_And_Digest.rs"]
 pub mod Render_Emits_Deterministic_Header_And_Digest;

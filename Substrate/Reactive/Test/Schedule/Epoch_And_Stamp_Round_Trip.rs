@@ -28,6 +28,7 @@ fn Fn() {
 	}
 }
 
-use Reactive::Schedule::Calendar::Convert::Epoch::Fn as Epoch;
-
-use Reactive::Schedule::Calendar::Convert::Stamp::Fn as Stamp;
+use Reactive::Schedule::Calendar::Convert::{
+	Epoch::Fn as Epoch,
+	Stamp::Fn as Stamp,
+};

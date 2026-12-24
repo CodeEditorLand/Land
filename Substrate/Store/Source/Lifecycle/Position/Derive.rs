@@ -9,7 +9,8 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	let Services = S!(crate::Contract::Service::Read(Store) |> Default).len();
 
-	let Capabilities = S!(crate::Contract::Capability::Read(Store) |> Default).len();
+	let Capabilities =
+		S!(crate::Contract::Capability::Read(Store) |> Default).len();
 
 	let Channels = S!(crate::Contract::Channel::Read(Store) |> Default).len();
 
@@ -19,7 +20,8 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	let Machines = S!(crate::Lifecycle::Machine::Read(Store) |> Default).len();
 
-	let StateFamilies = S!(crate::Lifecycle::StateFamily::Read(Store) |> Default).len();
+	let StateFamilies =
+		S!(crate::Lifecycle::StateFamily::Read(Store) |> Default).len();
 
 	let Events = S!(crate::Lifecycle::Event::Read(Store) |> Default).len();
 

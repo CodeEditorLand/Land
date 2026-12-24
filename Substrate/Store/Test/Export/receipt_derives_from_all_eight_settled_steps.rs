@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `receipt_derives_from_all_eight_settled_steps` case as authored.
+//! - `Fn` pins the `receipt_derives_from_all_eight_settled_steps` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -15,8 +16,8 @@ fn Fn() {
 		"every step is Settled"
 	);
 
-	let Receipt =
-		LibraryStore::Workflow::Procedure::Receipt::Fn(&Steps).expect("derives the receipt");
+	let Receipt = LibraryStore::Workflow::Procedure::Receipt::Fn(&Steps)
+		.expect("derives the receipt");
 
 	assert_eq!(Receipt.Element, "Maintain");
 
@@ -24,7 +25,10 @@ fn Fn() {
 
 	assert_eq!(Receipt.Revision, "input-abc");
 
-	assert_eq!(Receipt.Output, LibraryStore::Workflow::Procedure::Plan_Digest::Fn(&Steps));
+	assert_eq!(
+		Receipt.Output,
+		LibraryStore::Workflow::Procedure::Plan_Digest::Fn(&Steps)
+	);
 
 	assert_eq!(Receipt.Gate, "Every_Settled_Step_Has_A_Receipt");
 
@@ -35,5 +39,7 @@ fn Fn() {
 	assert_eq!(Receipt.ID, format!("debug-mountain-{Prefix}"));
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Settled::Fn as Settled;
+use crate::Support::{
+	Interface::Export::Settled::Fn as Settled,
+	Shared::Fixture::Struct as Fixture,
+};

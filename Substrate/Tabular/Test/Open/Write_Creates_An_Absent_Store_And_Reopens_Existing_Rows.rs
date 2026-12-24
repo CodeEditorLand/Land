@@ -14,8 +14,9 @@ fn Fn() {
 		let Write = DB.begin_write().expect("begin write");
 
 		{
-			let mut Source =
-				Write.open_table(Table::Structure::Record::Source::Const).expect("open table");
+			let mut Source = Write
+				.open_table(Table::Structure::Record::Source::Const)
+				.expect("open table");
 
 			Source
 				.insert("Element/File", b"{\"Path\":\"a.rs\"}".as_slice())

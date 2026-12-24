@@ -18,7 +18,8 @@ pub fn Fn(Arguments:&[String]) {
 
 	let Key = &Arguments[2];
 
-	match crate::Projection::Consumer::Read(std::path::Path::new(&Arguments[1])) {
+	match crate::Projection::Consumer::Read(std::path::Path::new(&Arguments[1]))
+	{
 		Ok(Rows) => {
 			let Owned:Vec<&crate::Projection::Consumer::Type> =
 				Rows.iter().filter(|Each| &Each.Service == Key).collect();

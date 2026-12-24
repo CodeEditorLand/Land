@@ -4,7 +4,8 @@
 //!
 //! - `From_Expression::Fn`, `Is_Const::Fn`, `From_Type::Fn`, `From_Array::Fn`
 //!   and `From_Object::Fn` MUST convert OXC expressions and types into the
-//!   typed `Model::Value::Enum` and `Model::Type::Enum` trees for round-trip checks.
+//!   typed `Model::Value::Enum` and `Model::Type::Enum` trees for round-trip
+//!   checks.
 //!
 //! ## Limits
 //!

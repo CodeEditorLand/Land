@@ -48,11 +48,11 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Build/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Build/`; each leaf owns one
+//! test.
 
 #[path = "Build/Parse.rs"]
 pub mod Parse;
 
 #[path = "Build/Emit.rs"]
 pub mod Emit;
-

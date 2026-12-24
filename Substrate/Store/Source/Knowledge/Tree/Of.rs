@@ -13,15 +13,13 @@ pub fn Fn(Module:&str) -> Option<(String, String, String)> {
 		return None;
 	}
 
-	let Found = match Parts[1] {
+	(match Parts[1] {
 		"workbench" => {
 			if Parts.len() >= 4 && Parts[2] == "contrib" {
 				let Raw = Parts[3];
 
-				let ID = Raw.trim_end_matches("Contrib").to_string();
-
 				Some((
-					ID,
+					Raw.trim_end_matches("Contrib").to_string(),
 					format!("vs/workbench/contrib/{Raw}"),
 					String::from("Sky"),
 				))
@@ -95,9 +93,8 @@ pub fn Fn(Module:&str) -> Option<(String, String, String)> {
 		},
 
 		_ => None,
-	};
-
-	Found.filter(|(ID, Prefix, _)| !ID.is_empty() && !Prefix.ends_with('/'))
+	})
+	.filter(|(ID, Prefix, _)| !ID.is_empty() && !Prefix.ends_with('/'))
 }
 
 use super::*;

@@ -17,7 +17,8 @@ fn Fn() {
 
 	assert_eq!(
 		One,
-		Row::Digest::Fn(&Second, |Each| Each.ID.clone()).expect("digest second")
+		Row::Digest::Fn(&Second, |Each| Each.ID.clone())
+			.expect("digest second")
 	);
 
 	assert_eq!(One.len(), 64);
@@ -58,5 +59,4 @@ use redb::{ReadableDatabase, ReadableTable};
 use serde::Serialize;
 use Tabular::Storage::{Open, Row, Table};
 
-use crate::Support::Scratch::Fn as Scratch;
-use crate::Support::Item::Struct as Item;
+use crate::Support::{Item::Struct as Item, Scratch::Fn as Scratch};

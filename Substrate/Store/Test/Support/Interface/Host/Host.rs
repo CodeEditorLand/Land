@@ -5,7 +5,11 @@
 //! - `Fn` provides the `Host` fixture.
 
 /// One host row.
-pub fn Fn(ID:&str, Root:&str, FrontendDist:&str) -> LibraryStore::Interface::Host::Type {
+pub fn Fn(
+	ID:&str,
+	Root:&str,
+	FrontendDist:&str,
+) -> LibraryStore::Interface::Host::Type {
 	LibraryStore::Interface::Host::Type {
 		FrontendDist:String::from(FrontendDist),
 

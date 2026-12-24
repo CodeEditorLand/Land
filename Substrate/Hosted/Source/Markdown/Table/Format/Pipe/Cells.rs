@@ -4,8 +4,8 @@
 //!
 //! - `Fn(<Line>) -> Option<Vec<String>>`: the cells of one row, or none when
 //!   the line holds no separator.
-//! - `MUST` treat a bar behind a backslash or inside a code span as part of
-//!   the cell (mechanism: the backtick-run fence scan).
+//! - `MUST` treat a bar behind a backslash or inside a code span as part of the
+//!   cell (mechanism: the backtick-run fence scan).
 //!
 //! ## Limits
 //!

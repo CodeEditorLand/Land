@@ -5,13 +5,13 @@
 //! - `Address::Root::Fn(<Store>)` MUST return the nearest ancestor holding
 //!   `Element` and `Substrate`; outside the workspace it MUST fall back to the
 //!   store's parent directory.
-//! - `Address::Resolve::Fn(<Store>, <At>)` MUST return the normalised absolute path
-//!   and repo-relative `/` text, resolving a relative address against the Land
-//!   root, and MUST refuse an empty address, the root itself, or a path outside
-//!   the root (mechanism: `Result`).
-//! - `Address::Locate::Fn(<Store>, <Relative>)` MUST return the path under the Land
-//!   root and MUST refuse an empty, absolute, parent-traversing or root-naming
-//!   stored address (mechanism: `Result`).
+//! - `Address::Resolve::Fn(<Store>, <At>)` MUST return the normalised absolute
+//!   path and repo-relative `/` text, resolving a relative address against the
+//!   Land root, and MUST refuse an empty address, the root itself, or a path
+//!   outside the root (mechanism: `Result`).
+//! - `Address::Locate::Fn(<Store>, <Relative>)` MUST return the path under the
+//!   Land root and MUST refuse an empty, absolute, parent-traversing or
+//!   root-naming stored address (mechanism: `Result`).
 //!
 //! ## Limits
 //!
@@ -42,7 +42,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Address/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Address/`; each leaf owns one
+//! test.
 
 #[path = "Address/Root_Finds_Nearest_Land_Ancestor_And_Falls_Back_Outside.rs"]
 pub mod Root_Finds_Nearest_Land_Ancestor_And_Falls_Back_Outside;

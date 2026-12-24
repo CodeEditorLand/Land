@@ -12,6 +12,7 @@
 /// Rows whose path cell lies inside `Cell`.
 pub fn Fn<'a, T:super::super::Row::Path_Row::Trait>(
 	Rows:&'a [T],
+
 	Cell:u64,
 ) -> Vec<&'a T> {
 	Rows.iter()

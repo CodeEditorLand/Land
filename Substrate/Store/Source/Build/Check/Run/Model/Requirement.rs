@@ -15,7 +15,9 @@
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
-	for Requirement in S!(crate::Projection::Requirement::Read(Store) |> Default) {
+	for Requirement in
+		S!(crate::Projection::Requirement::Read(Store) |> Default)
+	{
 		if [
 			&Requirement.Element,
 			&Requirement.ID,
@@ -55,5 +57,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
+use super::super::super::super::{
+	Diagnostic::Struct as Diagnostic,
+	One::Fn as One,
+};

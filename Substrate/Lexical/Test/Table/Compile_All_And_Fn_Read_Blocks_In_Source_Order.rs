@@ -19,10 +19,15 @@ fn Fn() {
 
 	assert_eq!(All[1].Shape[0].Name, "S");
 
-	assert_eq!(Compile::Fn::Fn(Source).expect("first block").Atom[0].Name, "First");
+	assert_eq!(
+		Compile::Fn::Fn(Source).expect("first block").Atom[0].Name,
+		"First"
+	);
 
 	assert!(
-		Compile::All::Fn("fn Nothing() {}").expect("no blocks is fine").is_empty()
+		Compile::All::Fn("fn Nothing() {}")
+			.expect("no blocks is fine")
+			.is_empty()
 	);
 
 	let Why = Compile::Fn::Fn("fn Nothing() {}").expect_err("must refuse");
@@ -46,5 +51,7 @@ use Lexical::{
 	Pipeline::{Compile, Expand, Table},
 };
 
-use crate::Support::Pieces::Fn as Pieces;
-use crate::Support::CompileSource::Fn as Compile_Source;
+use crate::Support::{
+	CompileSource::Fn as Compile_Source,
+	Pieces::Fn as Pieces,
+};

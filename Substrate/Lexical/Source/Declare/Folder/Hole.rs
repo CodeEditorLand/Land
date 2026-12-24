@@ -15,5 +15,4 @@ pub fn Fn(Name:&str) -> Vec<Piece> {
 	vec![Piece::Leaf(Leaf::Punct("#")), Piece::Leaf(Leaf::Ident(Name))]
 }
 
-use crate::Lexeme::Piece::Token::Leaf::Struct as Leaf;
-use crate::Lexeme::Piece::Enum as Piece;
+use crate::Lexeme::Piece::{Enum as Piece, Token::Leaf::Struct as Leaf};

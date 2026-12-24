@@ -18,7 +18,10 @@ fn Fn() {
 		assert_eq!(Outcome::Enum::Parse(Each.Name()), Some(Each));
 	}
 
-	assert_eq!(Outcome::Enum::Parse("Completed"), Some(Outcome::Enum::Completed));
+	assert_eq!(
+		Outcome::Enum::Parse("Completed"),
+		Some(Outcome::Enum::Completed)
+	);
 
 	assert_eq!(Outcome::Enum::Parse("missing"), None);
 }

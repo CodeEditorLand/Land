@@ -2,11 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Convert::From_Stream::Fn`/`Convert::To_Stream::Fn` MUST round-trip proc-macro token trees and keep
-//!   all three group delimiters.
-//! - `Text::Trim::Fn`/`Text::Normalize::Fn` MUST drop outer trivia and collapse internal whitespace
-//!   only where two adjacent pieces need a space.
-//! - `Text::Is_Punct::Fn`/`Text::Neutralize::Fn`/`Token::Leaf::Struct` constructors MUST agree on kinds and text.
+//! - `Convert::From_Stream::Fn`/`Convert::To_Stream::Fn` MUST round-trip
+//!   proc-macro token trees and keep all three group delimiters.
+//! - `Text::Trim::Fn`/`Text::Normalize::Fn` MUST drop outer trivia and collapse
+//!   internal whitespace only where two adjacent pieces need a space.
+//! - `Text::Is_Punct::Fn`/`Text::Neutralize::Fn`/`Token::Leaf::Struct`
+//!   constructors MUST agree on kinds and text.
 //!
 //! ## Limits
 //!
@@ -14,7 +15,8 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-//! Schema index: declares the test leaves under `Piece/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Piece/`; each leaf owns one
+//! test.
 
 #[path = "Piece/Stream_Round_Trips_And_Keeps_All_Delimiters.rs"]
 pub mod Stream_Round_Trips_And_Keeps_All_Delimiters;

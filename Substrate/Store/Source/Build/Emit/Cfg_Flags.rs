@@ -14,11 +14,16 @@ pub fn Fn(
 			continue;
 		}
 
-		let Name = Compositional::Cfg::Capability::Capability_Name::Fn(&Capability.Feature);
+		let Name = Compositional::Cfg::Capability::Capability_Name::Fn(
+			&Capability.Feature,
+		);
 
 		Declared.Flag(&Name);
 
-		if crate::Contract::Composition::Provides_Capability::Fn(Composition, Capability) {
+		if crate::Contract::Composition::Provides_Capability::Fn(
+			Composition,
+			Capability,
+		) {
 			Provided.Flag(&Name);
 		}
 	}

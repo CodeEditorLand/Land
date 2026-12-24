@@ -44,7 +44,8 @@ impl<'a> Struct<'a> {
 				},
 
 				TokenTree::Literal(Literal) => {
-					match Live::Captures::Fn(&Literal.to_string(), self.Target) {
+					match Live::Captures::Fn(&Literal.to_string(), self.Target)
+					{
 						true => {
 							// A `{Name}` format capture accepts only a bare
 							// identifier: a literal would be read as a
@@ -98,10 +99,5 @@ impl<'a> Struct<'a> {
 use proc_macro2::{TokenStream, TokenTree};
 use syn::Expr;
 
-use crate::Transform::Analyze::Live;
-use crate::Transform::Decide::Paren;
-
-use super::super::Struct as Located;
-
-use super::Borrowed;
-use super::Struct;
+use crate::Transform::{Analyze::Live, Decide::Paren};
+use super::{super::Struct as Located, Borrowed, Struct};

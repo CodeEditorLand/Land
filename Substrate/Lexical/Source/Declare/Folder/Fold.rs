@@ -7,5 +7,7 @@ impl<'a> super::Struct<'a> {
 	}
 }
 
-use crate::Declare::Block::Declaration::Struct as Declaration;
-use crate::Lexeme::Piece::Enum as Piece;
+use crate::{
+	Declare::Block::Declaration::Struct as Declaration,
+	Lexeme::Piece::Enum as Piece,
+};

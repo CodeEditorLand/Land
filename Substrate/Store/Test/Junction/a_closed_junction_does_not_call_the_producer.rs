@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `a_closed_junction_does_not_call_the_producer` case as authored.
+//! - `Fn` pins the `a_closed_junction_does_not_call_the_producer` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -19,18 +20,30 @@ fn Fn() {
 
 	let Producer = Realize::New(Fixture.Tree());
 
-	let One =
-		Junction::Close::Fn(&Fixture.Store(), &Need("Rest", "Tree", ""), &Producer)
-			.expect("closes");
-
-	assert_eq!(One.State, State::Enum::Closed);
+	assert_eq!(
+		Junction::Close::Fn(
+			&Fixture.Store(),
+			&Need("Rest", "Tree", ""),
+			&Producer
+		)
+		.expect("closes")
+		.State,
+		State::Enum::Closed
+	);
 
 	assert_eq!(Producer.Calls.get(), 0);
 }
 
 use std::{cell::Cell, path::Path};
-use LibraryStore::Runtime::Junction::{self, Producer, State};
-use LibraryStore::Runtime::Junction::Producer::Trait as Producer_Trait;
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Need::Fn as Need;
-use crate::Support::Runtime::Junction::Realize::Struct as Realize;
+
+use LibraryStore::Runtime::Junction::{
+	self,
+	Producer,
+	Producer::Trait as Producer_Trait,
+	State,
+};
+
+use crate::Support::{
+	Runtime::Junction::Realize::Struct as Realize,
+	Shared::{Fixture::Struct as Fixture, Need::Fn as Need},
+};

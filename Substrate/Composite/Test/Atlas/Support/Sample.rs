@@ -20,4 +20,7 @@ pub fn Fn() -> Atlas {
 	.expect("sample atlas")
 }
 
-use Composite::Structure::Atlas::{Atlas::Struct as Atlas, Node::Struct as Node};
+use Composite::Structure::Atlas::{
+	Atlas::Struct as Atlas,
+	Node::Struct as Node,
+};

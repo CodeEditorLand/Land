@@ -41,5 +41,7 @@ pub fn Fn(
 	}
 }
 
-use crate::Contract::{Options, Result};
-use crate::Transform::Apply::PreservePass;
+use crate::{
+	Contract::{Options, Result},
+	Transform::Apply::PreservePass,
+};

@@ -6,8 +6,8 @@
 //!
 //! ## Categories
 //!
-//! - `Records` groups the record readers: `Host`, `Hosts`, `Key`,
-//!   `Schema_Show` and `Services`.
+//! - `Records` groups the record readers: `Host`, `Hosts`, `Key`, `Schema_Show`
+//!   and `Services`.
 //! - `Observations` groups the runtime observations: `Listeners`, `Steps`,
 //!   `Subscriptions`, `Surface` and `Touches`.
 //!
@@ -19,5 +19,4 @@ pub mod Records;
 pub mod Observations;
 
 pub use Records::*;
-
 pub use Observations::*;

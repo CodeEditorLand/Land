@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Stream>, <Local>, <Global>, <Path>, <Provider>) ->
-//!   Result<Stream, String>`: rewrites every lexeme call in a token stream.
+//! - `Fn(<Stream>, <Local>, <Global>, <Path>, <Provider>) -> Result<Stream,
+//!   String>`: rewrites every lexeme call in a token stream.
 //!
 //! ## Limits
 //!

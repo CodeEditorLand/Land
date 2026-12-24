@@ -2,8 +2,8 @@
 //!
 //! ## Categories
 //!
-//! - `Surface` groups the surface inventory recipes: `Capabilities`, `Channels`,
-//!   `Compositions`, `Proxies`, `Routes` and `Services`.
+//! - `Surface` groups the surface inventory recipes: `Capabilities`,
+//!   `Channels`, `Compositions`, `Proxies`, `Routes` and `Services`.
 //! - `Catalog` groups the manifest recipes: `Manifest`, `Manifests` and
 //!   `Rails`.
 //!
@@ -19,5 +19,4 @@ pub mod Surface;
 pub mod Catalog;
 
 pub use Surface::*;
-
 pub use Catalog::*;

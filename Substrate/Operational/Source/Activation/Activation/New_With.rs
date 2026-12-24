@@ -13,8 +13,11 @@ impl super::Struct {
 	/// Build an activation from its four parts.
 	pub fn New_With(
 		Cue:super::super::Cue::Struct,
+
 		Guard:super::super::Guard::Struct,
+
 		State:super::super::State::Enum,
+
 		Reason:super::super::Reason::Enum,
 	) -> Self {
 		Self { Cue, Guard, Reason, State }

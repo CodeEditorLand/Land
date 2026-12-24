@@ -47,7 +47,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Activation/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Activation/`; each leaf owns
+//! one test.
 #[path = "Activation/Vocabulary_Names_Round_Trip.rs"]
 pub mod Vocabulary_Names_Round_Trip;
 

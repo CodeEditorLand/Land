@@ -40,6 +40,4 @@ pub(in super::super::super) fn Fn(E:&Expr) -> bool {
 
 use syn::Expr;
 
-use super::MacroAllowed;
-
-use super::super::super::PureMethod;
+use super::{super::super::PureMethod, MacroAllowed};

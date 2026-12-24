@@ -38,6 +38,10 @@ impl Connective {
 }
 
 use super::Struct as Connective;
-use crate::Graph::Vocabulary::Node::Enum as Node;
-use crate::Graph::Structure::Connection::Struct as Connection;
-use crate::Graph::Structure::Fold_Error::Enum as Fold_Error;
+use crate::Graph::{
+	Structure::{
+		Connection::Struct as Connection,
+		Fold_Error::Enum as Fold_Error,
+	},
+	Vocabulary::Node::Enum as Node,
+};

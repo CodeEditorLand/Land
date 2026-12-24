@@ -4,18 +4,20 @@
 //!
 //! - `Fn::Fn(<Path>)` MUST parse TypeScript with OXC and Rust with syn and
 //!   return declarations/imports in one shape.
-//! - `TypeScript::SourceType::Fn::Fn`/`From_Extension::Fn` MUST be the one extension-to-`SourceType`
-//!   mapping, and `TypeScript::Parse::Fn::Fn`/`File::Fn`/`Tokens::Fn` the one OXC parse boundary and `Parse::Diagnostics::Fn` the one diagnostic boundary
-//!   every Element calls.
+//! - `TypeScript::SourceType::Fn::Fn`/`From_Extension::Fn` MUST be the one
+//!   extension-to-`SourceType` mapping, and
+//!   `TypeScript::Parse::Fn::Fn`/`File::Fn`/`Tokens::Fn` the one OXC parse
+//!   boundary and `Parse::Diagnostics::Fn` the one diagnostic boundary every
+//!   Element calls.
 //! - An unknown extension MUST be refused, never guessed.
 //! - A file that does not parse or is missing MUST be reported, never treated
 //!   as empty source.
 //!
 //! ## Limits
 //!
-//! - `Fn::Fn` reads source only; no type checking, no execution, no
-//!   project graph. `TypeScript::Validate` is the one shared tsrs type-check
-//!   gate for generated TypeScript.
+//! - `Fn::Fn` reads source only; no type checking, no execution, no project
+//!   graph. `TypeScript::Validate` is the one shared tsrs type-check gate for
+//!   generated TypeScript.
 //! - Two parsers, one summary; each Element depends on this crate rather than
 //!   rolling its own scan.
 

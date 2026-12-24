@@ -1,6 +1,7 @@
 //! # Eliminate::Stage::TypeScript::Tests::Bindings: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Bindings/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Bindings/`; each leaf owns one
+//! test.
 
 #[path = "Bindings/LoaderLoopKept.rs"]
 pub mod LoaderLoopKept;

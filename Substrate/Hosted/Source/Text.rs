@@ -7,8 +7,8 @@
 //!   replacement).
 //! - Owns the `Builder::Struct` accumulator: `Builder::Struct::New()`,
 //!   `Builder::Struct::Text(<Value>)`, `Builder::Struct::Line(<Value>)`,
-//!   `Builder::Struct::Char(<Value>)` and
-//!   `Builder::Struct::Finish() -> String`.
+//!   `Builder::Struct::Char(<Value>)` and `Builder::Struct::Finish() ->
+//!   String`.
 //! - `MUST` refuse overlapping or out-of-range splice spans (mechanism:
 //!   `Splice::Fn`).
 //!

@@ -3,12 +3,9 @@
 #[test]
 fn Fn() {
 	assert!(
-		Run("function F(): number {\n	return 1;\n}\nexport { F };\n")
-			.is_none(),
+		Run("function F(): number {\n	return 1;\n}\nexport { F };\n").is_none(),
 		"exported name must not inline"
 	);
 }
 
-use crate::Stage::TypeScript::*;
-
-use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;
+use crate::Stage::TypeScript::{Tests::Support::Run::Fn as Run, *};

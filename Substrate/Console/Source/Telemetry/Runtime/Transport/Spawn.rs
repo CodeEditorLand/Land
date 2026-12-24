@@ -25,5 +25,7 @@ use std::{
 	time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-use crate::Telemetry::State::Session::PENDING::Const as PENDING;
-use crate::Telemetry::Control::Flush::Fn as Flush;
+use crate::Telemetry::{
+	Control::Flush::Fn as Flush,
+	State::Session::PENDING::Const as PENDING,
+};

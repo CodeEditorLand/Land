@@ -20,8 +20,12 @@ fn Fn() {
 	assert!(Text.ends_with('\n'), "header must end with one newline");
 }
 
-use LibraryStore::Contract::Capability::Type as Capability;
-use LibraryStore::Contract::Composition::Type as Composition;
-use LibraryStore::Build::Emit;
-use LibraryStore::Flow::Rail::Type as Rail;
-use LibraryStore::Projection::Subscription::Type as Subscription;
+use LibraryStore::{
+	Build::Emit,
+	Contract::{
+		Capability::Type as Capability,
+		Composition::Type as Composition,
+	},
+	Flow::Rail::Type as Rail,
+	Projection::Subscription::Type as Subscription,
+};

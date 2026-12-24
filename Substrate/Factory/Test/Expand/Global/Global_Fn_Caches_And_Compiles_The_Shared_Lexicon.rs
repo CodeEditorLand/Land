@@ -13,7 +13,10 @@ fn Fn() {
 	let First = Factory::Global::Load::Fn().expect("global lexicon compiles");
 
 	assert!(
-		Rc::ptr_eq(&First, &Factory::Global::Load::Fn().expect("cached lexicon")),
+		Rc::ptr_eq(
+			&First,
+			&Factory::Global::Load::Fn().expect("cached lexicon")
+		),
 		"second call must reuse the cached table"
 	);
 
@@ -26,7 +29,8 @@ fn Fn() {
 	assert!(Expected.iter().any(|(_, Name)| Name == "Or"));
 
 	// Compile is uncached, deterministic and matches the cached table's rows.
-	let Compiled = Factory::Global::Compile::Fn().expect("compile shared lexicon");
+	let Compiled =
+		Factory::Global::Compile::Fn().expect("compile shared lexicon");
 
 	assert_eq!(Shape_Rows(&Compiled), Expected);
 

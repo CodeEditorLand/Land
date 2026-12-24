@@ -10,7 +10,9 @@ pub fn Fn(Store:&std::path::Path, Target:&str) -> Result<String, String> {
 		));
 	}
 
-	crate::Foundation::Family::Txn::Fn(Store, || crate::Flow::Reducer::Run(Store, Target))
+	crate::Foundation::Family::Txn::Fn(Store, || {
+		crate::Flow::Reducer::Run(Store, Target)
+	})
 }
 
 use super::*;

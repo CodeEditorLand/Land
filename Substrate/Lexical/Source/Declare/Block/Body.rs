@@ -10,6 +10,7 @@ pub enum Enum {
 	Pipe(Vec<Step>),
 }
 
-use crate::Declare::Block::Step::Struct as Step;
-use crate::Declare::Block::Pipe::Fn as Pipe;
-use crate::Lexeme::Piece::Enum as Piece;
+use crate::{
+	Declare::Block::{Pipe::Fn as Pipe, Step::Struct as Step},
+	Lexeme::Piece::Enum as Piece,
+};

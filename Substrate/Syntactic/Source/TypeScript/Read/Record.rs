@@ -1,7 +1,10 @@
 //! # Syntactic::TypeScript::Read::Record: Record
 
 /// Record one declaration, whatever kind it is.
-pub(in crate::TypeScript) fn Fn(One:&Declaration<'_>, Into:&mut Vec<Summary::Item::Struct>) {
+pub(in crate::TypeScript) fn Fn(
+	One:&Declaration<'_>,
+	Into:&mut Vec<Summary::Item::Struct>,
+) {
 	match One {
 		Declaration::FunctionDeclaration(Each) => {
 			if let Some(ID) = &Each.id {
@@ -43,5 +46,4 @@ use oxc_allocator::Allocator;
 use oxc_ast::ast::{Declaration, Statement};
 use oxc_span::SourceType as OxcSourceType;
 
-use crate::TypeScript::Read::Push::Fn as Push;
-use crate::Summary as Summary;
+use crate::{Summary, TypeScript::Read::Push::Fn as Push};

@@ -2,9 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Named, lossy, control-flow, mapped and counted shapes, old macro
-//!   examples and nested or qualified lexeme calls MUST expand to ordinary
-//!   Rust.
+//! - Named, lossy, control-flow, mapped and counted shapes, old macro examples
+//!   and nested or qualified lexeme calls MUST expand to ordinary Rust.
 //!
 //! ## Limits
 //!

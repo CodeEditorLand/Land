@@ -51,15 +51,14 @@ impl Atlas {
 		let Text =
 			Nodes.iter().map(Node::Text).collect::<Vec<String>>().join("\n");
 
-		let Digest = crate::Foundation::Seal::Digest_Of::Fn(&Text);
-
-		Ok(Self { Nodes, Digest })
+		Ok(Self { Nodes, Digest:crate::Foundation::Seal::Digest_Of::Fn(&Text) })
 	}
 }
 
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::Struct as Atlas;
-use crate::Structure::Atlas::Node::Struct as Node;
-use crate::Foundation::Seal::Digest::Type as Digest;
-use crate::Foundation::Seal::Digest_Of::Fn as Digest_Of;
+use crate::{
+	Foundation::Seal::{Digest::Type as Digest, Digest_Of::Fn as Digest_Of},
+	Structure::Atlas::Node::Struct as Node,
+};

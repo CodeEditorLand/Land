@@ -103,5 +103,4 @@ use std::path::Path;
 
 use rayon::prelude::*;
 
-use super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::One::Fn as One;
+use super::super::super::{Diagnostic::Struct as Diagnostic, One::Fn as One};

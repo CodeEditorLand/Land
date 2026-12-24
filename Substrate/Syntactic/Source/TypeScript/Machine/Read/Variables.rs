@@ -1,7 +1,10 @@
 //! # Syntactic::TypeScript::Machine::Read::Variables: Variables
 
 /// Collect every declarator of one variable declaration.
-pub(in crate::TypeScript::Machine) fn Fn(Decl:&VariableDeclaration<'_>, Model:&mut Model::Source::Struct) {
+pub(in crate::TypeScript::Machine) fn Fn(
+	Decl:&VariableDeclaration<'_>,
+	Model:&mut Model::Source::Struct,
+) {
 	for Each in &Decl.declarations {
 		let Some(ID) = Each.id.get_identifier_name() else {
 			continue;
@@ -9,16 +12,16 @@ pub(in crate::TypeScript::Machine) fn Fn(Decl:&VariableDeclaration<'_>, Model:&m
 
 		let Name = ID.to_string();
 
-		let Kind = match &Each.init {
-			Some(Init) => Expression_Kind(Init),
-
-			None => Model::Declare::Kind::Enum::Const,
-		};
-
 		let Kind = match Name.ends_with("Diagram") {
 			true => Model::Declare::Kind::Enum::Diagram,
 
-			false => Kind,
+			false => {
+				match &Each.init {
+					Some(Init) => Expression_Kind(Init),
+
+					None => Model::Declare::Kind::Enum::Const,
+				}
+			},
 		};
 
 		Push(Model, &Name, Kind);
@@ -26,6 +29,7 @@ pub(in crate::TypeScript::Machine) fn Fn(Decl:&VariableDeclaration<'_>, Model:&m
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -55,6 +59,7 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Read::Expression_Kind::Fn as Expression_Kind;
-use crate::TypeScript::Machine::Read::Push::Fn as Push;
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::{
+	Machine::Read::{Expression_Kind::Fn as Expression_Kind, Push::Fn as Push},
+	Model,
+};

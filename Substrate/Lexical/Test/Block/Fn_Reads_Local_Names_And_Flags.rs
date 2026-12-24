@@ -2,8 +2,9 @@
 
 #[test]
 fn Fn() {
-	let Named = Block_Module::Fn::Fn(&Pieces("local V atom A() = quote { x };"))
-		.expect("named local parses");
+	let Named =
+		Block_Module::Fn::Fn(&Pieces("local V atom A() = quote { x };"))
+			.expect("named local parses");
 
 	assert!(Named.Local);
 
@@ -13,8 +14,9 @@ fn Fn() {
 
 	assert!(Named.Entry[0].Is_Atom);
 
-	let Unnamed = Block_Module::Fn::Fn(&Pieces("local shape S(X) = quote { x };"))
-		.expect("unnamed local parses");
+	let Unnamed =
+		Block_Module::Fn::Fn(&Pieces("local shape S(X) = quote { x };"))
+			.expect("unnamed local parses");
 
 	assert!(Unnamed.Local);
 
@@ -41,7 +43,10 @@ use Lexical::{
 	},
 	Lexeme::{
 		Piece::{
-			Convert::{From_Stream::Fn as From_Stream, Group_Of::Fn as Group_Of},
+			Convert::{
+				From_Stream::Fn as From_Stream,
+				Group_Of::Fn as Group_Of,
+			},
 			Enum as Piece,
 			Token::{
 				Delimiter::Enum as Delimiter,
@@ -53,5 +58,4 @@ use Lexical::{
 	},
 };
 
-use crate::Support::Pieces::Fn as Pieces;
-use crate::Support::GroupPieces::Fn as Group_Pieces;
+use crate::Support::{GroupPieces::Fn as Group_Pieces, Pieces::Fn as Pieces};

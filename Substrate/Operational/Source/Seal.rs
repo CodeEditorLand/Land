@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Digest::Fn(<Parts>) -> <Digest>`: join `<Parts>` with `|` and hash
-//!   through `Kernel::Identity::DigestParts::Fn`; `Digest_Rows::Fn` delegates to
-//!   `Kernel::Identity::DigestRows::Fn`.
+//!   through `Kernel::Identity::DigestParts::Fn`; `Digest_Rows::Fn` delegates
+//!   to `Kernel::Identity::DigestRows::Fn`.
 //! - `Require::Fn`, `One_Of::Fn` and `Sealed::Fn` MUST delegate to
 //!   `Kernel::Identity` and refuse with the named subject/id/field.
 //!

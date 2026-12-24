@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `hosts_and_entries_round_trip_on_a_scratch_store` case as authored.
+//! - `Fn` pins the `hosts_and_entries_round_trip_on_a_scratch_store` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -10,8 +11,11 @@ fn Fn() {
 
 	let Store = Fixture.Store();
 
-	LibraryStore::Interface::Host::Write(&Store, &LibraryStore::Interface::Host::Defaults())
-		.expect("writes hosts");
+	LibraryStore::Interface::Host::Write(
+		&Store,
+		&LibraryStore::Interface::Host::Defaults(),
+	)
+	.expect("writes hosts");
 
 	LibraryStore::Interface::Host::Declaration::Entry::Write(
 		&Store,
@@ -19,7 +23,8 @@ fn Fn() {
 	)
 	.expect("writes host entries");
 
-	let Hosts = LibraryStore::Interface::Host::Read(&Store).expect("reads hosts");
+	let Hosts =
+		LibraryStore::Interface::Host::Read(&Store).expect("reads hosts");
 
 	assert_eq!(Hosts.len(), 5, "five host adapters");
 
@@ -46,7 +51,8 @@ fn Fn() {
 	);
 
 	let Entries =
-		LibraryStore::Interface::Host::Declaration::Entry::Read(&Store).expect("reads host entries");
+		LibraryStore::Interface::Host::Declaration::Entry::Read(&Store)
+			.expect("reads host entries");
 
 	assert!(Entries.len() > 10, "entries for every host");
 
@@ -67,6 +73,7 @@ fn Fn() {
 	}
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Host::Host::Fn as Host;
-use crate::Support::Interface::Host::Entry::Fn as Entry;
+use crate::Support::{
+	Interface::Host::{Entry::Fn as Entry, Host::Fn as Host},
+	Shared::Fixture::Struct as Fixture,
+};

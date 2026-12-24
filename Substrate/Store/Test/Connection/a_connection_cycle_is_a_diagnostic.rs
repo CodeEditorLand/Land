@@ -19,10 +19,11 @@ fn Fn() {
 
 	Seed_Selection(&At);
 
-	let Diagnostics = LibraryStore::Build::Check::Run::Fn(&At).expect("check run");
-
 	assert!(
-		Diagnostics.iter().any(|Each| Each.Check == "Connection_Acyclic"),
+		LibraryStore::Build::Check::Run::Fn(&At)
+			.expect("check run")
+			.iter()
+			.any(|Each| Each.Check == "Connection_Acyclic"),
 		"cycle is reported"
 	);
 
@@ -30,7 +31,10 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
+
 use LibraryStore::Flow::Connection;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Connection::Row::Fn as Row;
-use crate::Support::Flow::Connection::Seed_Selection::Fn as Seed_Selection;
+
+use crate::Support::{
+	Flow::Connection::{Row::Fn as Row, Seed_Selection::Fn as Seed_Selection},
+	Shared::Scratch::Fn as Scratch,
+};

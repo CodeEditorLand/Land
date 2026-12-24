@@ -14,7 +14,9 @@ pub fn Fn(Arguments:&[String]) {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
 
-	match crate::Knowledge::Change::Normalise::Fn(std::path::Path::new(&Arguments[1])) {
+	match crate::Knowledge::Change::Normalise::Fn(std::path::Path::new(
+		&Arguments[1],
+	)) {
 		Ok(Count) => println!("normalise\t{Count} change record(s) rewritten"),
 
 		Err(Why) => {

@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `follow_runs_compose_and_after_edges_in_order` case as authored.
+//! - `Fn` pins the `follow_runs_compose_and_after_edges_in_order` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -23,19 +24,26 @@ fn Fn() {
 
 	assert_eq!(Ran[0].0, "A");
 
-	let Keys = LibraryStore::Inventory::Key::Read(&At).expect("keys");
+	assert!(
+		!LibraryStore::Inventory::Key::Read(&At).expect("keys").is_empty(),
+		"the Compose target ran"
+	);
 
-	assert!(!Keys.is_empty(), "the Compose target ran");
-
-	let Before =
-		Connection::Of_Kind::Fn(&At, "Freeze::Run", "Before").expect("before");
-
-	assert_eq!(Before.len(), 1);
+	assert_eq!(
+		Connection::Of_Kind::Fn(&At, "Freeze::Run", "Before")
+			.expect("before")
+			.len(),
+		1
+	);
 
 	let _ = std::fs::remove_file(&At);
 }
 
 use std::path::PathBuf;
+
 use LibraryStore::Flow::Connection;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Connection::Row::Fn as Row;
+
+use crate::Support::{
+	Flow::Connection::Row::Fn as Row,
+	Shared::Scratch::Fn as Scratch,
+};

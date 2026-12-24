@@ -6,25 +6,41 @@
 
 #[test]
 fn Fn() {
-	let Each = Rule_Row("R", "Rail/T", "Maybe", &["Rail/A"]);
+	assert!(
+		Rule::Validate::Fn(
+			Path::new(""),
+			&Rule_Row("R", "Rail/T", "Maybe", &["Rail/A"])
+		)
+		.is_err()
+	);
 
-	assert!(Rule::Validate::Fn(Path::new(""), &Each).is_err());
+	assert!(
+		Rule::Validate::Fn(
+			Path::new(""),
+			&Rule_Row("R", "Rail/T", "Not", &["Rail/A", "Rail/B"])
+		)
+		.is_err()
+	);
 
-	let Each = Rule_Row("R", "Rail/T", "Not", &["Rail/A", "Rail/B"]);
+	assert!(
+		Rule::Validate::Fn(
+			Path::new(""),
+			&Rule_Row("R", "Rail/T", "Implies", &["Rail/A"])
+		)
+		.is_err()
+	);
 
-	assert!(Rule::Validate::Fn(Path::new(""), &Each).is_err());
-
-	let Each = Rule_Row("R", "Rail/T", "Implies", &["Rail/A"]);
-
-	assert!(Rule::Validate::Fn(Path::new(""), &Each).is_err());
-
-	let Each = Rule_Row("R", "Rail/T", "All", &[]);
-
-	assert!(Rule::Validate::Fn(Path::new(""), &Each).is_err());
+	assert!(
+		Rule::Validate::Fn(Path::new(""), &Rule_Row("R", "Rail/T", "All", &[]))
+			.is_err()
+	);
 }
 
 use std::path::Path;
-use LibraryStore::Projection::Probe;
-use LibraryStore::Projection::Rule;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Projection::Rule::Rule_Row::Fn as Rule_Row;
+
+use LibraryStore::Projection::{Probe, Rule};
+
+use crate::Support::{
+	Projection::Rule::Rule_Row::Fn as Rule_Row,
+	Shared::Scratch::Fn as Scratch,
+};

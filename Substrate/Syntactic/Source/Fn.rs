@@ -28,7 +28,4 @@ pub fn Fn(Path:&Path) -> Result<Summary::Type::Struct, Fault> {
 
 use std::{fmt, path::Path};
 
-use crate::Fault::Enum as Fault;
-use crate::Rust as Rust;
-use crate::Summary as Summary;
-use crate::TypeScript as TypeScript;
+use crate::{Fault::Enum as Fault, Rust, Summary, TypeScript};

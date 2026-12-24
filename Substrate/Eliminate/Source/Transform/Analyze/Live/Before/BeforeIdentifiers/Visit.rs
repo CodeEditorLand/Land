@@ -44,10 +44,7 @@ impl<'ast> Visit<'ast> for Struct {
 	}
 }
 
-use syn::spanned::Spanned;
-use syn::visit::Visit;
+use syn::{spanned::Spanned, visit::Visit};
 
 use crate::Transform::Analyze::Live::Collect::PushName;
-
-use super::super::CollectBefore;
-use super::Struct;
+use super::{super::CollectBefore, Struct};

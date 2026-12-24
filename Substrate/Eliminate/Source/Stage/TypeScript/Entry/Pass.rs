@@ -223,7 +223,8 @@ pub(in crate::Stage::TypeScript) fn Fn(
 			true => {
 				let ContainerID = Nodes.parent_id(DeclParent.id());
 
-				let Some(Spans) = Statements::Fn(&Nodes.kind(ContainerID)) else {
+				let Some(Spans) = Statements::Fn(&Nodes.kind(ContainerID))
+				else {
 					continue;
 				};
 
@@ -376,12 +377,27 @@ use oxc_ast_visit::Visit;
 use oxc_semantic::{AstNode, AstNodes, NodeId, SemanticBuilder, SymbolId};
 use oxc_span::{GetSpan, SourceType, Span};
 
-use crate::Contract::Options;
-use crate::Stage::TypeScript::Support::Analysis::{
-	CollectHazards, Counter, EnclosingStatement, FreeNames, Scan, Statements,
+use crate::{
+	Contract::Options,
+	Stage::TypeScript::Support::{
+		Analysis::{
+			CollectHazards,
+			Counter,
+			EnclosingStatement,
+			FreeNames,
+			Scan,
+			Statements,
+		},
+		Binding::{
+			Escapes,
+			Exported,
+			Movable,
+			NeedsParens,
+			Pure,
+			Safe,
+			Stable,
+		},
+		Edit::{Apply, DeclaratorRange, Leading, LineRange},
+		Function::Inline,
+	},
 };
-use crate::Stage::TypeScript::Support::Binding::{
-	Escapes, Exported, Movable, NeedsParens, Pure, Safe, Stable,
-};
-use crate::Stage::TypeScript::Support::Edit::{Apply, DeclaratorRange, Leading, LineRange};
-use crate::Stage::TypeScript::Support::Function::Inline;

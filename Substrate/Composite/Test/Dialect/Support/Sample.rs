@@ -4,6 +4,9 @@ pub fn Fn() -> Dialect {
 	Dialect::New("rest.assembly", "0.1", &["capability", "material"])
 }
 
-use Composite::Vocabulary::{Dialect::Dialect::Struct as Dialect, Version::Version::Struct as Version};
+use Composite::Vocabulary::{
+	Dialect::Dialect::Struct as Dialect,
+	Version::Version::Struct as Version,
+};
 
 use crate::Support::Expected::Fn as Expected;

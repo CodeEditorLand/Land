@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Name>, <Seed>) -> Type::Struct` MUST build an anonymous context
-//!   named for the test with `Database = "store-owner"` and the given seed.
+//! - `Fn(<Name>, <Seed>) -> Type::Struct` MUST build an anonymous context named
+//!   for the test with `Database = "store-owner"` and the given seed.
 //!
 //! ## Limits
 //!

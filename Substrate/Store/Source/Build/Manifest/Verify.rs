@@ -24,9 +24,7 @@ pub fn Fn(
 
 	for Item in &Manifest.Included {
 		if let Some(Rest) = Item.strip_prefix("route:") {
-			let Command = S!(Or(Rest.split('|').next(), ""));
-
-			if !Contains::Fn(&Bytes, Command) {
+			if !Contains::Fn(&Bytes, S!(Or(Rest.split('|').next(), ""))) {
 				Missing_Included.push(Item.clone());
 			}
 		}
@@ -35,12 +33,11 @@ pub fn Fn(
 	let mut Missing_Tokens:Vec<String> = Vec::new();
 
 	for Capability in Capabilities {
-		let Included = Manifest
+		if !Manifest
 			.Included
 			.iter()
-			.any(|Each| *Each == format!("cap:{}", Capability.ID));
-
-		if !Included {
+			.any(|Each| *Each == format!("cap:{}", Capability.ID))
+		{
 			continue;
 		}
 

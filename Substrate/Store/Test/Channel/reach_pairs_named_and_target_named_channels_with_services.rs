@@ -2,35 +2,41 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `reach_pairs_named_and_target_named_channels_with_services` case as authored.
+//! - `Fn` pins the `reach_pairs_named_and_target_named_channels_with_services`
+//!   case as authored.
 
 #[test]
 fn Fn() {
-	let Services = vec![
-		Service_Row("downloadService", "IDownloadService", "vs/download.ts"),
-		Service_Row("checksumService", "IChecksumService", "vs/checksum.ts"),
-		Service_Row(
-			"encryptionService",
-			"IEncryptionService",
-			"vs/encryption.ts",
-		),
-	];
-
-	let Channels = vec![
-		Channel_Row(
-			"download",
-			"",
-			"new DownloadServiceChannel(downloadService)",
-		),
-		Channel_Row("checksum", "IChecksumService", "checksumChannel"),
-		Channel_Row("encryption", "", "encryptionChannel"),
-		Channel_Row("other", "", "nothing"),
-	];
-
-	let Pairs = LibraryStore::Contract::Channel::Reach::Fn(&Channels, &Services);
-
 	assert_eq!(
-		Pairs,
+		LibraryStore::Contract::Channel::Reach::Fn(
+			&vec![
+				Channel_Row(
+					"download",
+					"",
+					"new DownloadServiceChannel(downloadService)",
+				),
+				Channel_Row("checksum", "IChecksumService", "checksumChannel"),
+				Channel_Row("encryption", "", "encryptionChannel"),
+				Channel_Row("other", "", "nothing"),
+			],
+			&vec![
+				Service_Row(
+					"downloadService",
+					"IDownloadService",
+					"vs/download.ts"
+				),
+				Service_Row(
+					"checksumService",
+					"IChecksumService",
+					"vs/checksum.ts"
+				),
+				Service_Row(
+					"encryptionService",
+					"IEncryptionService",
+					"vs/encryption.ts",
+				),
+			]
+		),
 		vec![
 			(
 				String::from("checksum@vs/x.ts"),
@@ -50,5 +56,7 @@ fn Fn() {
 	);
 }
 
-use crate::Support::Contract::Channel::Channel_Row::Fn as Channel_Row;
-use crate::Support::Contract::Channel::Service_Row::Fn as Service_Row;
+use crate::Support::Contract::Channel::{
+	Channel_Row::Fn as Channel_Row,
+	Service_Row::Fn as Service_Row,
+};

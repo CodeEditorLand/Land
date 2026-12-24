@@ -5,11 +5,17 @@ impl Port_Kind {
 	pub fn Name(&self) -> &'static str {
 		match self {
 			Self::Fact => "fact",
+
 			Self::Token => "token",
+
 			Self::Env => "env",
+
 			Self::Path => "path",
+
 			Self::Attribute => "attribute",
+
 			Self::Error => "error",
+
 			Self::Telemetry => "telemetry",
 		}
 	}

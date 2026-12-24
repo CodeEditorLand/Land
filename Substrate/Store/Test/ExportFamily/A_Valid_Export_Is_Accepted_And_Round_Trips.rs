@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `A_Valid_Export_Is_Accepted_And_Round_Trips` case as authored.
+//! - `Fn` pins the `A_Valid_Export_Is_Accepted_And_Round_Trips` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -14,14 +15,16 @@ fn Fn() {
 
 	Export::Write(&At, &[Each.clone()]).expect("write");
 
-	let Read = Export::Read(&At).expect("read");
-
-	assert_eq!(Read, vec![Each]);
+	assert_eq!(Export::Read(&At).expect("read"), vec![Each]);
 
 	let _ = std::fs::remove_file(&At);
 }
 
 use std::path::Path;
+
 use LibraryStore::Interface::Export;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::ExportFamily::Row::Fn as Row;
+
+use crate::Support::{
+	Interface::ExportFamily::Row::Fn as Row,
+	Shared::Scratch::Fn as Scratch,
+};

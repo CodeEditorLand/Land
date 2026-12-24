@@ -33,14 +33,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				continue;
 			};
 
-			let Hand = Text
-				.contains("\npub fn Write(Store:&Path, Rows:&[Type])")
+			if Text.contains("\npub fn Write(Store:&Path, Rows:&[Type])")
+				|| Text.contains("\npub fn Write(Store:&Path, Changes:&[Type])")
 				|| Text
-					.contains("\npub fn Write(Store:&Path, Changes:&[Type])")
-				|| Text
-					.contains("\npub fn Read(Store:&Path) -> Result<Vec<Type>");
-
-			if Hand {
+					.contains("\npub fn Read(Store:&Path) -> Result<Vec<Type>")
+			{
 				Out.push(One(
 					"Every_Family_Is_Converted",
 					&Name,
@@ -56,5 +53,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
+use super::super::super::super::{
+	Diagnostic::Struct as Diagnostic,
+	One::Fn as One,
+};

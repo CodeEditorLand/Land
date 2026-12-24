@@ -34,8 +34,7 @@ pub(super) fn Fn(At:&Path, Text:String, Producer:&str, Code:bool) -> String {
 		false => {
 			match At.extension().and_then(|Each| Each.to_str()) {
 				Some("md") => {
-					let Banner =
-						Hosted::Provenance::Markdown::Fn(Producer);
+					let Banner = Hosted::Provenance::Markdown::Fn(Producer);
 
 					format!("{Banner}\n\n{Text}")
 				},

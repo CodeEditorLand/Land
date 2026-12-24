@@ -48,5 +48,7 @@ pub struct Struct<'a> {
 	pub Lookup:Index<'a>,
 }
 
-use crate::Declare::Block::Declaration::Struct as Declaration;
-use crate::Declare::Index::Struct as Index;
+use crate::Declare::{
+	Block::Declaration::Struct as Declaration,
+	Index::Struct as Index,
+};

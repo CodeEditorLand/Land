@@ -37,7 +37,10 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 			String::from("Capability"),
 			crate::Foundation::Family::Table_Digest::Fn(Store, "Capability")?,
 		),
-		(String::from("Route"), crate::Foundation::Family::Table_Digest::Fn(Store, "Route")?),
+		(
+			String::from("Route"),
+			crate::Foundation::Family::Table_Digest::Fn(Store, "Route")?,
+		),
 	];
 
 	Ok(Value {

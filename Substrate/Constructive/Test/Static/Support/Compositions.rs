@@ -17,6 +17,8 @@ use Store::{
 	Projection::Subscription,
 };
 
-use crate::Support::Capabilities::Fn as Capabilities;
-use crate::Support::Routes::Fn as Routes;
-use crate::Support::Subscriptions::Fn as Subscriptions;
+use crate::Support::{
+	Capabilities::Fn as Capabilities,
+	Routes::Fn as Routes,
+	Subscriptions::Fn as Subscriptions,
+};

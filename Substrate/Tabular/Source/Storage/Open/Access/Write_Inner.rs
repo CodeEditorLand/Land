@@ -52,10 +52,15 @@ use std::{
 	path::{Path, PathBuf},
 	sync::{Mutex, OnceLock},
 };
+
 use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};
 
-use crate::Storage::Open::Access::Write_Db::Struct as Write_Db;
-use crate::Storage::Open::Lock::Open_Set::Fn as Open_Set;
-use crate::Storage::Open::Lock::Canonical::Fn as Canonical;
-use crate::Storage::Open::Lock::Locked::Fn as Locked;
-use crate::Storage::Open::Lock::Lock_Attempts::Const as Lock_Attempts;
+use crate::Storage::Open::{
+	Access::Write_Db::Struct as Write_Db,
+	Lock::{
+		Canonical::Fn as Canonical,
+		Lock_Attempts::Const as Lock_Attempts,
+		Locked::Fn as Locked,
+		Open_Set::Fn as Open_Set,
+	},
+};

@@ -1,6 +1,7 @@
 //! # Syntactic::Test::Library::Parse: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Parse/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Parse/`; each leaf owns one
+//! test.
 
 #[path = "Parse/rust_file_summarises_items_and_imports.rs"]
 pub mod rust_file_summarises_items_and_imports;

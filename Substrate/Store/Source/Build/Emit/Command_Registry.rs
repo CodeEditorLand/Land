@@ -2,9 +2,7 @@
 
 /// The command registry as generated Rust: `DIGEST`, `COUNT`, `ALL`, `Known`,
 /// `ID::*`.
-pub fn Fn(
-	Rows:&[crate::Contract::Command::Type],
-) -> Result<String, String> {
+pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 	let mut IDs:Vec<(String, String)> =
 		Rows.iter().map(|Each| (Each.ID.clone(), Each.Side.clone())).collect();
 
@@ -68,28 +66,29 @@ pub fn Fn(
 		})
 		.collect();
 
-	let Tokens = quote! {
-		pub const DIGEST:&str = #Digest;
+	Render_Header::Fn(
+		quote! {
+			pub const DIGEST:&str = #Digest;
 
-		pub const COUNT:usize = #Count;
+			pub const COUNT:usize = #Count;
 
-		pub const ALL:&[(&str, &str)] = &[ #(#Pairs),* ];
+			pub const ALL:&[(&str, &str)] = &[ #(#Pairs),* ];
 
-		/// Returns `true` when any row's first field equals `ID`.
-		pub fn Known(ID:&str) -> bool {
-			ALL.iter().any(|(Each, _)| *Each == ID)
-		}
+			/// Returns `true` when any row's first field equals `ID`.
+			pub fn Known(ID:&str) -> bool {
+				ALL.iter().any(|(Each, _)| *Each == ID)
+			}
 
-		/// Command ids as constants, named from the id with non-alphanumeric
-		/// characters replaced by `_`; colliding names receive a numeric suffix
-		/// so identifiers stay unique on case-insensitive filesystems.
-		#[allow(non_upper_case_globals)]
-		pub mod ID {
-			#(#Consts)*
-		}
-	};
-
-	Render_Header::Fn(Tokens, &Header_Asset::Fn(Command_Header_Text::Const))
+			/// Command ids as constants, named from the id with non-alphanumeric
+			/// characters replaced by `_`; colliding names receive a numeric suffix
+			/// so identifiers stay unique on case-insensitive filesystems.
+			#[allow(non_upper_case_globals)]
+			pub mod ID {
+				#(#Consts)*
+			}
+		},
+		&Header_Asset::Fn(Command_Header_Text::Const),
+	)
 }
 
 use super::*;

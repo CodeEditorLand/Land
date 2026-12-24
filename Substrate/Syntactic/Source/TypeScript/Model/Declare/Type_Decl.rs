@@ -19,5 +19,7 @@ pub struct Struct {
 
 use std::collections::BTreeSet;
 
-use crate::TypeScript::Model::Type::Enum as Type;
-use crate::TypeScript::Model::Declare::Type_Member::Struct as Type_Member;
+use crate::TypeScript::Model::{
+	Declare::Type_Member::Struct as Type_Member,
+	Type::Enum as Type,
+};

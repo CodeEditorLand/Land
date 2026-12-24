@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `Invocations_In_Follows_Their_Sequence_Cell` case as authored.
+//! - `Fn` pins the `Invocations_In_Follows_Their_Sequence_Cell` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -16,7 +17,9 @@ fn Fn() {
 		LibraryStore::Inventory::Surface::Type {
 			Derivation:String::from("test"),
 
-			ID:LibraryStore::Inventory::Surface::Id_Of::Fn(&Plane, &Mechanism, &Key, ""),
+			ID:LibraryStore::Inventory::Surface::Id_Of::Fn(
+				&Plane, &Mechanism, &Key, "",
+			),
 
 			Key,
 
@@ -44,9 +47,15 @@ fn Fn() {
 		Row("RendererExtHost", "vscode-api", "workspace.openTextDocument"),
 	]);
 
-	let Cell = Spatial::Cell::Embed::Cell_Of_Path::Fn(&["Plane", "RendererMain"]).unwrap();
+	let Cell =
+		Spatial::Cell::Embed::Cell_Of_Path::Fn(&["Plane", "RendererMain"])
+			.unwrap();
 
-	let Main = S2::Address::Query::Invocations_In::Fn(&S2.Invocations, &S2.Sequences, Cell);
+	let Main = S2::Address::Query::Invocations_In::Fn(
+		&S2.Invocations,
+		&S2.Sequences,
+		Cell,
+	);
 
 	assert_eq!(Main.len(), 2);
 
@@ -56,15 +65,17 @@ fn Fn() {
 		Main.iter().map(|Each| &Each.Sequence).collect::<Vec<_>>()
 	);
 
-	let Sequences = S2::Address::Query::Sequences_In::Fn(&S2.Sequences, Cell);
+	assert_eq!(
+		S2::Address::Query::Sequences_In::Fn(&S2.Sequences, Cell).len(),
+		1
+	);
 
-	assert_eq!(Sequences.len(), 1);
-
-	let Flows = LibraryStore::Inventory::Join::Flows_From_Sequences::Fn(&S2.Sequences);
+	let Flows =
+		LibraryStore::Inventory::Join::Flows_From_Sequences::Fn(&S2.Sequences);
 
 	assert_eq!(S2::Address::Query::Flows_In::Fn(&Flows, Cell).len(), 1);
 }
 
-use LibraryStore::Inventory::S2;
-use LibraryStore::Contract::Schema;
+use LibraryStore::{Contract::Schema, Inventory::S2};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

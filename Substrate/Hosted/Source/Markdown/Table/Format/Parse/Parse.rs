@@ -2,15 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Source>) -> Option<Markup::Node::Struct>`: the tree one `<table>` block
-//!   parses into, or none when it has no root.
+//! - `Fn(<Source>) -> Option<Markup::Node::Struct>`: the tree one `<table>`
+//!   block parses into, or none when it has no root.
 //!
 //! ## Limits
 //!
 //! - Tolerant scan; no validation of nesting beyond the stack.
 
 /// The tree one `<table>` block parses into, or none when it has no root.
-pub(in crate::Markdown::Table::Format) fn Fn(Source:&str) -> Option<super::super::Markup::Node::Struct> {
+pub(in crate::Markdown::Table::Format) fn Fn(
+	Source:&str,
+) -> Option<super::super::Markup::Node::Struct> {
 	let mut Root:Option<super::super::Markup::Node::Struct> = None;
 
 	let mut Stack:Vec<super::super::Markup::Node::Struct> = Vec::new();

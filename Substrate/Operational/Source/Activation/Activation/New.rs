@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `New(<Cue>, <Guard>) -> Self` MUST build a new activation after
-//!   evaluating its guard.
+//! - `New(<Cue>, <Guard>) -> Self` MUST build a new activation after evaluating
+//!   its guard.
 //!
 //! ## Limits
 //!
@@ -14,6 +14,7 @@ impl super::Struct {
 	/// Build a new activation after evaluating its guard.
 	pub fn New(
 		Cue:super::super::Cue::Struct,
+
 		Guard:super::super::Guard::Struct,
 	) -> Self {
 		let State = match Guard.Allow {

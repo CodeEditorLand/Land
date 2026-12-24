@@ -49,5 +49,7 @@ pub mod Parse;
 
 pub mod Text;
 
-use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use crate::Vocabulary::Version::Version::Struct as Version;
+use crate::Vocabulary::{
+	Dialect::Dialect::Struct as Dialect,
+	Version::Version::Struct as Version,
+};

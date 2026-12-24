@@ -12,8 +12,9 @@ pub fn Fn(Source:&str) -> Result<Vec<Table>, String> {
 	let mut Output = Vec::new();
 
 	for Group in Groups {
-		Output
-			.push(From_Block(Parse_Block(&Piece::Convert::From_Group::Fn(&Group).Pieces)?)?);
+		Output.push(From_Block(Parse_Block(
+			&Piece::Convert::From_Group::Fn(&Group).Pieces,
+		)?)?);
 	}
 
 	Ok(Output)
@@ -21,8 +22,11 @@ pub fn Fn(Source:&str) -> Result<Vec<Table>, String> {
 
 use proc_macro2::{Group as Pm_Group, TokenStream as Stream, TokenTree};
 
-use crate::Pipeline::Compile::Collect::Fn as Collect;
-use crate::Declare::Block::Fn::Fn as Parse_Block;
-use crate::Pipeline::Table::From_Block::Fn as From_Block;
-use crate::Pipeline::Table::Struct as Table;
-use crate::Lexeme::Piece as Piece;
+use crate::{
+	Declare::Block::Fn::Fn as Parse_Block,
+	Lexeme::Piece,
+	Pipeline::{
+		Compile::Collect::Fn as Collect,
+		Table::{From_Block::Fn as From_Block, Struct as Table},
+	},
+};

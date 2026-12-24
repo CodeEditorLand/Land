@@ -9,8 +9,11 @@
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let Stored = crate::Flow::Reducer::Read(Store)?;
 
-	let Reducers =
-		if Stored.is_empty() { crate::Flow::Reducer::Defaults() } else { Stored };
+	let Reducers = if Stored.is_empty() {
+		crate::Flow::Reducer::Defaults()
+	} else {
+		Stored
+	};
 
 	let Defaults = crate::Flow::Reducer::Defaults();
 
@@ -38,9 +41,7 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 				continue;
 			}
 
-			let Overlap = A.Writes.iter().any(|Write| B.Reads.contains(Write));
-
-			if !Overlap {
+			if !A.Writes.iter().any(|Write| B.Reads.contains(Write)) {
 				continue;
 			}
 

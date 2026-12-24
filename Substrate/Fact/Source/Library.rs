@@ -59,9 +59,10 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 		return syn::Error::new(Path.span(), Why).to_compile_error().into();
 	}));
 
-	let Snapshot = F!(Take_Ok(Store::Foundation::Snapshot::Load::Fn(&At), Each, Why, {
-		return syn::Error::new(Path.span(), Why).to_compile_error().into();
-	}));
+	let Snapshot =
+		F!(Take_Ok(Store::Foundation::Snapshot::Load::Fn(&At), Each, Why, {
+			return syn::Error::new(Path.span(), Why).to_compile_error().into();
+		}));
 
 	let IDs:Vec<String> = F!(
 		Snapshot.Services
@@ -93,7 +94,6 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 
 #[cfg(test)]
 mod Requirements_Test {
-
 	/// What is required of the Fact macros, each with the gate that decides
 	/// it.
 	const Spec:&[(&str, &str, &str, &str, &str)] = &[
@@ -144,11 +144,8 @@ mod Requirements_Test {
 
 		let Rows = Records();
 
-		let Text = Store::Build::Model::Requirement::Fn(
-			"Fact",
-			"working-tree",
-			&Rows,
-		);
+		let Text =
+			Store::Build::Model::Requirement::Fn("Fact", "working-tree", &Rows);
 
 		Projective::File::Write::Fn(CrateDir, "Requirement.md", &Text)
 			.expect("writes");
@@ -162,5 +159,4 @@ mod Requirements_Test {
 
 use proc_macro::TokenStream;
 use quote::quote;
-
 use syn::LitStr;

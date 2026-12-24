@@ -3,8 +3,7 @@
 //! ## Contract
 //!
 //! - `Fn()` returns one `Store::Projection::Requirement::Type` per declared
-//!   spec with a
-//!   non-empty subject and gate, in declaration order.
+//!   spec with a non-empty subject and gate, in declaration order.
 
 /// The requirement records for this declaration.
 pub fn Fn() -> Vec<Requirement::Type> {

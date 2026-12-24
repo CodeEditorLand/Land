@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `An_Absent_Sequence_Step_Flow_Or_Cell_Is_An_Issue` case as authored.
+//! - `Fn` pins the `An_Absent_Sequence_Step_Flow_Or_Cell_Is_An_Issue` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -78,4 +79,5 @@ fn Fn() {
 }
 
 use LibraryStore::Inventory::S2;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

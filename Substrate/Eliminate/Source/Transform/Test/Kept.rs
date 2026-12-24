@@ -1,6 +1,7 @@
 //! # Eliminate::Transform::Test::Kept: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Kept/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Kept/`; each leaf owns one
+//! test.
 
 #[path = "Kept/MacroAndExprMultiUseKept.rs"]
 pub mod MacroAndExprMultiUseKept;

@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Descriptor::Struct` MUST describe one family; `Key_Mode::Enum` drives
-//!   key collection.
+//! - `Descriptor::Struct` MUST describe one family; `Key_Mode::Enum` drives key
+//!   collection.
 //! - `JSON::Decode::Parse::Fn`/`Parse_Optional::Fn` MUST parse JSON text;
 //!   `Encode::*::Fn` MUST render it; `Field::*::Fn` MUST extract string fields
 //!   without panicking on a missing or mistyped field.

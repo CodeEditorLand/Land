@@ -14,9 +14,7 @@ pub fn Fn(Arguments:&[String]) {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
 
-	let Store = std::path::Path::new(&Arguments[1]);
-
-	match crate::Lifecycle::Machine::Read(Store) {
+	match crate::Lifecycle::Machine::Read(std::path::Path::new(&Arguments[1])) {
 		Ok(Rows) => {
 			match crate::Lifecycle::Machine::Advance::Fn(
 				&Rows,

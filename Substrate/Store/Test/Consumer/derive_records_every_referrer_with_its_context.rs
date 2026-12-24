@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `derive_records_every_referrer_with_its_context` case as authored.
+//! - `Fn` pins the `derive_records_every_referrer_with_its_context` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -52,7 +53,8 @@ fn Fn() {
 
 	References.insert(String::from("ITerminalService"), Files);
 
-	let Rows = LibraryStore::Projection::Consumer::Derive::Fn(&[One], &References);
+	let Rows =
+		LibraryStore::Projection::Consumer::Derive::Fn(&[One], &References);
 
 	assert_eq!(Rows.len(), 2, "the declaring module is not its own consumer");
 

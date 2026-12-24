@@ -1,6 +1,7 @@
 //! # Eliminate::Test::Syntactic::Mountain::Field: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Field/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Field/`; each leaf owns one
+//! test.
 
 #[path = "Field/FieldReadNotMovedPastBaseMove.rs"]
 pub mod FieldReadNotMovedPastBaseMove;

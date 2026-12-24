@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `two_service_rows_sharing_an_id_derive_two_boundaries` case as authored.
+//! - `Fn` pins the `two_service_rows_sharing_an_id_derive_two_boundaries` case
+//!   as authored.
 
 #[test]
 fn Fn() {
@@ -22,8 +23,11 @@ fn Fn() {
 	)
 	.expect("writes compositions");
 
-	LibraryStore::Contract::Route::Write(&Store, &LibraryStore::Contract::Route::Defaults())
-		.expect("writes routes");
+	LibraryStore::Contract::Route::Write(
+		&Store,
+		&LibraryStore::Contract::Route::Defaults(),
+	)
+	.expect("writes routes");
 
 	LibraryStore::Contract::Selection::Write(
 		&Store,
@@ -44,8 +48,8 @@ fn Fn() {
 	)
 	.expect("writes services");
 
-	let Derived =
-		LibraryStore::Interface::Boundary::Derive(&Store).expect("derives boundaries");
+	let Derived = LibraryStore::Interface::Boundary::Derive(&Store)
+		.expect("derives boundaries");
 
 	assert_eq!(Derived.len(), 2, "one boundary per service row");
 
@@ -68,7 +72,8 @@ fn Fn() {
 		"the second row key is a boundary: {Keys:?}"
 	);
 
-	LibraryStore::Interface::Boundary::Write(&Store, &Derived).expect("writes boundaries");
+	LibraryStore::Interface::Boundary::Write(&Store, &Derived)
+		.expect("writes boundaries");
 
 	let Diagnostics =
 		LibraryStore::Build::Check::Run::Fn(&Store).expect("runs checks");
@@ -84,5 +89,7 @@ fn Fn() {
 	assert!(Bad.is_empty(), "boundary checks must pass: {Bad:?}");
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Boundary::Row::Fn as Row;
+use crate::Support::{
+	Interface::Boundary::Row::Fn as Row,
+	Shared::Fixture::Struct as Fixture,
+};

@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `a_committed_write_appends_a_commitlog_row` case as authored.
+//! - `Fn` pins the `a_committed_write_appends_a_commitlog_row` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -35,6 +36,10 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
+
 use LibraryStore::Flow::Commitlog;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Commitlog::Entry::Fn as Entry;
+
+use crate::Support::{
+	Flow::Commitlog::Entry::Fn as Entry,
+	Shared::Scratch::Fn as Scratch,
+};

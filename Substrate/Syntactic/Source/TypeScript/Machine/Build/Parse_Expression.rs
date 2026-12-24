@@ -8,7 +8,8 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 ) -> Result<Expression<'a>, String> {
 	let Stub = Allocator.alloc_str(&format!("const __Raw = {Text};"));
 
-	let Parsed = crate::TypeScript::Parse::Fn::Fn(Allocator, Stub, SourceType::ts());
+	let Parsed =
+		crate::TypeScript::Parse::Fn::Fn(Allocator, Stub, SourceType::ts());
 
 	if !Parsed.diagnostics.is_empty() {
 		let Messages = Parsed
@@ -37,6 +38,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{

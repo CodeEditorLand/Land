@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - A lens is `Copy`: setting through the copy is visible through the
-//!   original lens.
+//! - A lens is `Copy`: setting through the copy is visible through the original
+//!   lens.
 
 #[test]
 fn Fn() {
@@ -16,7 +16,4 @@ fn Fn() {
 	assert_eq!(Age.Get(&Who), 40);
 }
 
-use crate::Support::Lens::{
-	AgeLens::Fn as Age_Lens,
-	Person::Struct as Person,
-};
+use crate::Support::Lens::{AgeLens::Fn as Age_Lens, Person::Struct as Person};

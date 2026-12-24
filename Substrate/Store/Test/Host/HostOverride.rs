@@ -2,18 +2,19 @@
 //!
 //! ## Contract
 //!
-//! - `Host::Dispersion::Override::Validate` and `Host::Dispersion::Substitution::Validate` MUST accept
-//!   complete rows and MUST refuse bad precedence, unknown port/host/provider,
-//!   identical `From`/`To`, unknown state, or stale digest (mechanism:
+//! - `Host::Dispersion::Override::Validate` and
+//!   `Host::Dispersion::Substitution::Validate` MUST accept complete rows and
+//!   MUST refuse bad precedence, unknown port/host/provider, identical
+//!   `From`/`To`, unknown state, or stale digest (mechanism: `Result`).
+//! - `Host::Dispersion::Override::Resolve(<Contract>, <Port>, <Overrides>,
+//!   <Providers>)` MUST pick the highest-precedence override, MUST fall back to
+//!   the provider when none applies, and MUST refuse ties or a retired provider
+//!   (mechanism: `Result`).
+//! - `Host::Dispersion::Substitution::Swap(<Row>)` MUST reverse `From`/`To`
+//!   into a `Rollback` row with a matching digest.
+//! - `Host::Dispersion::Substitution::Current(<Contract>, <Rows>)` MUST return
+//!   the single `Active` swap and MUST refuse two active swaps (mechanism:
 //!   `Result`).
-//! - `Host::Dispersion::Override::Resolve(<Contract>, <Port>, <Overrides>, <Providers>)`
-//!   MUST pick the highest-precedence override, MUST fall back to the provider
-//!   when none applies, and MUST refuse ties or a retired provider (mechanism:
-//!   `Result`).
-//! - `Host::Dispersion::Substitution::Swap(<Row>)` MUST reverse `From`/`To` into a
-//!   `Rollback` row with a matching digest.
-//! - `Host::Dispersion::Substitution::Current(<Contract>, <Rows>)` MUST return the single
-//!   `Active` swap and MUST refuse two active swaps (mechanism: `Result`).
 //!
 //! ## Limits
 //!

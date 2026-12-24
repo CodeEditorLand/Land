@@ -14,10 +14,12 @@ pub fn Fn(Arguments:&[String]) {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
 
-	let Snapshot = super::super::super::Lifecycle::Unwrap::Fn(crate::Projection::View::Refresh::Fn(
-		super::super::super::Lifecycle::Store_Path::Fn(Arguments),
-		&Arguments[2],
-	));
+	let Snapshot = super::super::super::Lifecycle::Unwrap::Fn(
+		crate::Projection::View::Refresh::Fn(
+			super::super::super::Lifecycle::Store_Path::Fn(Arguments),
+			&Arguments[2],
+		),
+	);
 
 	for (Table, Digest) in &Snapshot.Reads {
 		println!("refresh	read {Table} {Digest}");

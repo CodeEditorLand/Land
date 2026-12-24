@@ -11,8 +11,8 @@
 //! - `Markdown::Block::CodeBlock::Fn(<Language>, <Code>)` MUST fence the code
 //!   with triple backticks, trim trailing blank lines and label the fence with
 //!   `<Language>`.
-//! - `Markdown::Block::Document::Fn(<Blocks>)` MUST join non-empty blocks with a
-//!   blank line and end with a newline.
+//! - `Markdown::Block::Document::Fn(<Blocks>)` MUST join non-empty blocks with
+//!   a blank line and end with a newline.
 
 /// Heading, paragraph, bullet, code block and document composition render the
 /// expected text.

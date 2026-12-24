@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `the_tree_groups_modules_and_folds_contributions` case as authored.
+//! - `Fn` pins the `the_tree_groups_modules_and_folds_contributions` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -71,7 +72,8 @@ fn Fn() {
 	)
 	.expect("writes services");
 
-	let Trees = LibraryStore::Knowledge::Tree::Derive::Fn(&Store).expect("derives trees");
+	let Trees = LibraryStore::Knowledge::Tree::Derive::Fn(&Store)
+		.expect("derives trees");
 
 	let Terminal =
 		Trees.iter().find(|Each| Each.ID == "terminal").expect("terminal tree");

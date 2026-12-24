@@ -33,7 +33,4 @@ fn Fn() {
 	assert_eq!(Record.Text(), Expected.join("\n"));
 }
 
-use Compositional::{
-	Build::Build::Struct as Build,
-	Cfg::Cfg::Struct as Cfg,
-};
+use Compositional::{Build::Build::Struct as Build, Cfg::Cfg::Struct as Cfg};

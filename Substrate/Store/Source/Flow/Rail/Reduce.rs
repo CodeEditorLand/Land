@@ -22,8 +22,10 @@ pub fn Fn(
 	let mut Desired:Vec<Type> = Vec::new();
 
 	for Capability in Capabilities {
-		let Present =
-			crate::Contract::Composition::Provides_Capability::Fn(Composition, Capability);
+		let Present = crate::Contract::Composition::Provides_Capability::Fn(
+			Composition,
+			Capability,
+		);
 
 		Desired.push(Rail_Of::Fn(
 			&format!("Capability/{}", Capability.ID),

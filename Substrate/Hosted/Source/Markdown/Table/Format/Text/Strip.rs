@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Text>) -> String`: the text without the whitespace around it,
-//!   keeping the em quad.
+//! - `Fn(<Text>) -> String`: the text without the whitespace around it, keeping
+//!   the em quad.
 //!
 //! ## Limits
 //!

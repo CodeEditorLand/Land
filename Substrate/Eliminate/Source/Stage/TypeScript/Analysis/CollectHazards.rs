@@ -1,7 +1,9 @@
 //! # Eliminate::Stage::TypeScript::Analysis::CollectHazards: collect every write target and binding declaration
 
 /// Collect every write target and every binding declaration in the program.
-pub(in crate::Stage::TypeScript) fn Fn(Semantic:&Semantic<'_>) -> Hazards::Struct {
+pub(in crate::Stage::TypeScript) fn Fn(
+	Semantic:&Semantic<'_>,
+) -> Hazards::Struct {
 	let Scoping = Semantic.scoping();
 
 	let Nodes = Semantic.nodes();

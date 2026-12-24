@@ -11,8 +11,8 @@
 //!
 //! ## Limits
 //!
-//! - Rust Elements call `LibraryStore::Runtime::Action::Publish::Fn` in-process; this binary
-//!   serves shell-driven Elements.
+//! - Rust Elements call `LibraryStore::Runtime::Action::Publish::Fn`
+//!   in-process; this binary serves shell-driven Elements.
 //! - The per-verb helpers below still read an argv-shaped `Arguments` slice
 //!   built by `Fn` from the typed `CLI::Verb` fields.
 //!
@@ -54,7 +54,9 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 
 	match Verb {
 		Some(Enum::Publish { Store, Element, Kind, At, Variant }) => {
-			Action::Publish::Fn(&Args!("publish", Store, Element, Kind, At, Variant));
+			Action::Publish::Fn(&Args!(
+				"publish", Store, Element, Kind, At, Variant
+			));
 		},
 
 		Some(Enum::Ask { Store }) => Query::Ask::Fn(&Args!("ask", Store)),
@@ -81,7 +83,9 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Query::Channels::Fn(&Arguments);
 		},
 
-		Some(Enum::Changes { Store }) => Query::Changes::Fn(&Args!("changes", Store)),
+		Some(Enum::Changes { Store }) => {
+			Query::Changes::Fn(&Args!("changes", Store))
+		},
 
 		Some(Enum::Machines { Store }) => {
 			Table::Machines::Fn(&Args!("machines", Store))
@@ -93,7 +97,9 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Table::Plan_Show::Fn(&Args!("plan-show", Store, ID))
 		},
 
-		Some(Enum::Hosts { Store }) => Inspect::Hosts::Fn(&Args!("hosts", Store)),
+		Some(Enum::Hosts { Store }) => {
+			Inspect::Hosts::Fn(&Args!("hosts", Store))
+		},
 
 		Some(Enum::Consumers { Store, Context }) => {
 			let mut Arguments = Args!("consumers", Store);
@@ -109,7 +115,9 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Query::Consumer_Show::Fn(&Args!("consumer", Store, Service))
 		},
 
-		Some(Enum::Surface { Store }) => Inspect::Surface::Fn(&Args!("surface", Store)),
+		Some(Enum::Surface { Store }) => {
+			Inspect::Surface::Fn(&Args!("surface", Store))
+		},
 
 		Some(Enum::Reach { Store, Filter }) => {
 			let mut Arguments = Args!("reach", Store);
@@ -151,9 +159,13 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Action::Boundary_Show::Fn(&Arguments);
 		},
 
-		Some(Enum::Host { Store, ID }) => Inspect::Host::Fn(&Args!("host", Store, ID)),
+		Some(Enum::Host { Store, ID }) => {
+			Inspect::Host::Fn(&Args!("host", Store, ID))
+		},
 
-		Some(Enum::Routes { Store }) => Table::Routes::Fn(&Args!("routes", Store)),
+		Some(Enum::Routes { Store }) => {
+			Table::Routes::Fn(&Args!("routes", Store))
+		},
 
 		Some(Enum::Rails { Store }) => Table::Rails::Fn(&Args!("rails", Store)),
 
@@ -173,7 +185,9 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Inspect::Subscriptions::Fn(&Args!("subscriptions", Store))
 		},
 
-		Some(Enum::Touches { Store }) => Inspect::Touches::Fn(&Args!("touches", Store)),
+		Some(Enum::Touches { Store }) => {
+			Inspect::Touches::Fn(&Args!("touches", Store))
+		},
 
 		Some(Enum::Manifests { Store }) => {
 			Table::Manifests::Fn(&Args!("manifests", Store))
@@ -203,19 +217,25 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Inspect::Key::Fn(&Arguments);
 		},
 
-		Some(Enum::Checks { Store }) => Query::Checks::Fn(&Args!("checks", Store)),
+		Some(Enum::Checks { Store }) => {
+			Query::Checks::Fn(&Args!("checks", Store))
+		},
 
 		Some(Enum::Reducers { Store }) => {
 			Table::Reducers::Fn(&Args!("reducers", Store))
 		},
 
-		Some(Enum::Freeze { Store }) => Table::Freeze::Fn(&Args!("freeze", Store)),
+		Some(Enum::Freeze { Store }) => {
+			Table::Freeze::Fn(&Args!("freeze", Store))
+		},
 
 		Some(Enum::Concepts { Store }) => {
 			Query::Concepts::Fn(&Args!("concepts", Store))
 		},
 
-		Some(Enum::Fanout { Store }) => Table::Fanout::Fn(&Args!("fanout", Store)),
+		Some(Enum::Fanout { Store }) => {
+			Table::Fanout::Fn(&Args!("fanout", Store))
+		},
 
 		Some(Enum::Columns { Store, Table }) => {
 			let mut Arguments = Args!("columns", Store);
@@ -242,20 +262,30 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 		},
 
 		Some(Enum::Migrate { Store, Projection, Declared, Change }) => {
-			Lifecycle::Migrate::Fn(&Args!("migrate", Store, Projection, Declared, Change))
+			Lifecycle::Migrate::Fn(&Args!(
+				"migrate", Store, Projection, Declared, Change
+			))
 		},
 
-		Some(Enum::Check { Store }) => Action::Check::Fn(&Args!("check", Store)),
+		Some(Enum::Check { Store }) => {
+			Action::Check::Fn(&Args!("check", Store))
+		},
 
-		Some(Enum::Eval { Store, Key }) => Query::Eval::Fn(&Args!("eval", Store, Key)),
+		Some(Enum::Eval { Store, Key }) => {
+			Query::Eval::Fn(&Args!("eval", Store, Key))
+		},
 
 		Some(Enum::Route { Store }) => Table::Route::Fn(&Args!("route", Store)),
 
 		Some(Enum::Plan { Store, ID, File, Revision, Derivation }) => {
-			Table::Plan::Fn(&Args!("plan", Store, ID, File, Revision, Derivation))
+			Table::Plan::Fn(&Args!(
+				"plan", Store, ID, File, Revision, Derivation
+			))
 		},
 
-		Some(Enum::Machine { Store }) => Action::Machine::Fn(&Args!("machine", Store)),
+		Some(Enum::Machine { Store }) => {
+			Action::Machine::Fn(&Args!("machine", Store))
+		},
 
 		Some(Enum::Advance { Store, Machine, From, Event }) => {
 			Action::Advance::Fn(&Args!("advance", Store, Machine, From, Event))

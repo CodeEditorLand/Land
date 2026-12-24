@@ -1,6 +1,7 @@
 //! # Connective::Test::Build::Emit: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Emit/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Emit/`; each leaf owns one
+//! test.
 
 #[path = "Emit/Watch_And_Watch_Env_Deduplicate_While_Exact_Keeps_Duplicates.rs"]
 pub mod Watch_And_Watch_Env_Deduplicate_While_Exact_Keeps_Duplicates;

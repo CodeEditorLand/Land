@@ -1,7 +1,10 @@
 //! # Syntactic::TypeScript::Read::Collect: Collect
 
 /// Reduce a program body to declarations and imports.
-pub(in crate::TypeScript) fn Fn(Body:&[Statement<'_>], Text:&str) -> Summary::Type::Struct {
+pub(in crate::TypeScript) fn Fn(
+	Body:&[Statement<'_>],
+	Text:&str,
+) -> Summary::Type::Struct {
 	let mut Items:Vec<Summary::Item::Struct> = Vec::new();
 
 	let mut Imports:Vec<String> = Vec::new();
@@ -35,5 +38,4 @@ use oxc_allocator::Allocator;
 use oxc_ast::ast::{Declaration, Statement};
 use oxc_span::SourceType as OxcSourceType;
 
-use crate::TypeScript::Read::Record::Fn as Record;
-use crate::Summary as Summary;
+use crate::{Summary, TypeScript::Read::Record::Fn as Record};

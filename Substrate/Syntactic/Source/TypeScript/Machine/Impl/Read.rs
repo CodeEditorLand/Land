@@ -10,7 +10,11 @@ impl super::super::super::Struct {
 	pub fn Read(Text:&str) -> Result<Self, String> {
 		let Allocator = Allocator::default();
 
-		let Parsed = crate::TypeScript::Parse::Fn::Fn(&Allocator, Text, SourceType::ts());
+		let Parsed = crate::TypeScript::Parse::Fn::Fn(
+			&Allocator,
+			Text,
+			SourceType::ts(),
+		);
 
 		if !Parsed.diagnostics.is_empty() {
 			let Messages = Parsed
@@ -48,6 +52,7 @@ impl super::super::super::Struct {
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -77,7 +82,11 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Contract::State::Enum as State;
-use crate::TypeScript::Machine::Entry::Read::Fn as Read;
-use crate::TypeScript::Machine::Read::Collect::Fn as Collect;
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::{
+	Machine::{
+		Contract::State::Enum as State,
+		Entry::Read::Fn as Read,
+		Read::Collect::Fn as Collect,
+	},
+	Model,
+};

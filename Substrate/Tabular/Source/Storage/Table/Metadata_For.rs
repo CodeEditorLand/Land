@@ -11,8 +11,6 @@
 
 /// The metadata key for one projection, so two projections in one store do not
 /// overwrite each other's schema, scope and coverage.
-pub fn Fn(Projection:&str) -> String {
-	format!("Metadata/{Projection}")
-}
+pub fn Fn(Projection:&str) -> String { format!("Metadata/{Projection}") }
 
 use redb::TableDefinition;

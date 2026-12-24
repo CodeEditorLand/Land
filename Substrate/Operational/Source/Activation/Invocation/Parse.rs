@@ -17,7 +17,11 @@ impl super::Struct {
 		let Attempt = Attempt_Text.parse::<u32>().ok()?;
 
 		let Out = Self {
-			Activation:super::super::super::Lifecycle::Activation::Struct::Parse(Activation_Text)?,
+			Activation:
+				super::super::super::Lifecycle::Activation::Struct::Parse(
+					Activation_Text,
+				)?,
+
 			Attempt,
 		};
 

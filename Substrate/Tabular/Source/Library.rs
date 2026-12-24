@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Storage::Row::Bytes::Fn(<Read>, <Table>) ->
-//!   Result<Vec<(String, Vec<u8>)>, String>`: drains a table cursor into owned
-//!   key and value bytes; an absent table is an empty vector, never an error.
+//! - `Storage::Row::Bytes::Fn(<Read>, <Table>) -> Result<Vec<(String,
+//!   Vec<u8>)>, String>`: drains a table cursor into owned key and value bytes;
+//!   an absent table is an empty vector, never an error.
 //! - `Storage::Row::Parse::Fn(<Rows>, <Fault>) -> Result<Vec<T>, String>`:
 //!   parses every row on the rayon pool and MUST preserve the cursor's order.
 //! - A borrowed cursor slice MUST NOT cross a worker boundary.

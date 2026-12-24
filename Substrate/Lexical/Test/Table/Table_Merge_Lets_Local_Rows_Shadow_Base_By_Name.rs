@@ -54,5 +54,7 @@ use Lexical::{
 	Pipeline::{Compile, Expand, Table},
 };
 
-use crate::Support::Pieces::Fn as Pieces;
-use crate::Support::CompileSource::Fn as Compile_Source;
+use crate::Support::{
+	CompileSource::Fn as Compile_Source,
+	Pieces::Fn as Pieces,
+};

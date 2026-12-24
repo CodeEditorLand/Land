@@ -85,10 +85,14 @@ pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 			if At.is_dir() {
 				let Current = At.join("Configuration/Source");
 
-				let SourceRoot =
-					if Current.is_dir() { Current } else { At.join("Source") };
-
-				Walk::Fn(&SourceRoot, &mut Source);
+				Walk::Fn(
+					&(if Current.is_dir() {
+						Current
+					} else {
+						At.join("Source")
+					}),
+					&mut Source,
+				);
 
 				let Build = {
 					let Current = At.join("Configuration/Build.rs");

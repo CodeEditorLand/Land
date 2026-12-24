@@ -11,5 +11,4 @@ impl super::Struct {
 	}
 }
 
-use crate::Pipeline::Expand as Expand;
-use crate::Lexeme::Piece as Piece;
+use crate::{Lexeme::Piece, Pipeline::Expand};

@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `a_lock_in_the_same_transaction_sees_uncommitted_freezes` case as authored.
+//! - `Fn` pins the `a_lock_in_the_same_transaction_sees_uncommitted_freezes`
+//!   case as authored.
 
 #[test]
 fn Fn() {
@@ -44,8 +45,10 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
-use LibraryStore::Build::Freeze;
-use LibraryStore::Build::Lock;
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Build::Freeze::Row::Fn as Row;
+
+use LibraryStore::Build::{Freeze, Lock};
+
+use crate::Support::{
+	Build::Freeze::Row::Fn as Row,
+	Shared::{Fixture::Struct as Fixture, Scratch::Fn as Scratch},
+};

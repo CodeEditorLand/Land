@@ -37,10 +37,6 @@ pub(super) fn Fn(
 	Visitor.Substituted
 }
 
-use syn::{
-	Expr,
-	Stmt,
-	visit_mut::VisitMut,
-};
+use syn::{Expr, Stmt, visit_mut::VisitMut};
 
 use super::Substitutor;

@@ -7,18 +7,25 @@
 #[test]
 fn Fn() {
 	assert!(
-		Operational::Seal::Require::Fn("a rule", &[("Id", "r"), ("Target", "t")])
-			.is_ok()
+		Operational::Seal::Require::Fn(
+			"a rule",
+			&[("Id", "r"), ("Target", "t")]
+		)
+		.is_ok()
 	);
 
-	let Error =
-		Operational::Seal::Require::Fn("a rule", &[("Id", "r"), ("Target", "")])
-			.expect_err("an empty field refuses");
-
-	assert_eq!(Error, "a rule needs a Target");
+	assert_eq!(
+		Operational::Seal::Require::Fn(
+			"a rule",
+			&[("Id", "r"), ("Target", "")]
+		)
+		.expect_err("an empty field refuses"),
+		"a rule needs a Target"
+	);
 }
 
 use std::path::Path;
-use LibraryStore::Inventory::Mechanism;
-use LibraryStore::Foundation::Seal;
+
+use LibraryStore::{Foundation::Seal, Inventory::Mechanism};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

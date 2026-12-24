@@ -4,7 +4,9 @@
 /// block.
 pub(in crate::Stage::TypeScript) fn Fn<'a>(
 	Nodes:&AstNodes<'a>,
+
 	Start:NodeId,
+
 	Stop:NodeId,
 ) -> bool {
 	for Node in Nodes.ancestors(Start) {

@@ -6,11 +6,14 @@
 /// element, a return value or a `let` right-hand side transfers ownership.
 pub(in crate::Transform::Analyze::Live) fn Fn(
 	Target:&str,
+
 	Stmts:&[Stmt],
+
 	SkipOperators:bool,
 ) -> bool {
 	for Statement in Stmts {
-		let mut Detector = MoveDetector::Struct { Found:false, SkipOperators, Target };
+		let mut Detector =
+			MoveDetector::Struct { Found:false, SkipOperators, Target };
 
 		Detector.visit_stmt(Statement);
 

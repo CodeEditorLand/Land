@@ -1,6 +1,7 @@
 //! # Eliminate::Transform::Analyze::Safe::Tests::Liveness: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Liveness/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Liveness/`; each leaf owns one
+//! test.
 
 #[path = "Liveness/FreeVarSafeWhenNoStmtsBetween.rs"]
 pub mod FreeVarSafeWhenNoStmtsBetween;

@@ -10,4 +10,5 @@ impl Trait for u32 {
 
 use proc_macro2::TokenStream;
 use quote::quote;
+
 use super::Trait;

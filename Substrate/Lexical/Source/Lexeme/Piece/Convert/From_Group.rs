@@ -26,7 +26,8 @@ use proc_macro2::{
 	TokenTree as Pm_Tree,
 };
 
-use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
-use crate::Lexeme::Piece::Tree::Group::Struct as Group;
-use crate::Lexeme::Piece::Convert::Group_Of::Fn as Group_Of;
-use crate::Lexeme::Piece::Convert::From_Stream::Fn as From_Stream;
+use crate::Lexeme::Piece::{
+	Convert::{From_Stream::Fn as From_Stream, Group_Of::Fn as Group_Of},
+	Token::Delimiter::Enum as Delimiter,
+	Tree::Group::Struct as Group,
+};

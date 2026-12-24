@@ -8,11 +8,13 @@ fn Fn() {
 	);
 
 	assert!(
-		SourceType::Fn::Fn(Path::new("A.tsx")).is_some_and(|Each| Each.is_jsx())
+		SourceType::Fn::Fn(Path::new("A.tsx"))
+			.is_some_and(|Each| Each.is_jsx())
 	);
 
 	assert!(
-		SourceType::Fn::Fn(Path::new("A.jsx")).is_some_and(|Each| Each.is_jsx())
+		SourceType::Fn::Fn(Path::new("A.jsx"))
+			.is_some_and(|Each| Each.is_jsx())
 	);
 
 	assert!(

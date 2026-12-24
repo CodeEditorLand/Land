@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Struct::Check(&self) -> Result<(), String>`: checks that the record
-//!   names its shape and call site.
+//! - `Struct::Check(&self) -> Result<(), String>`: checks that the record names
+//!   its shape and call site.
 //!
 //! ## Limits
 //!

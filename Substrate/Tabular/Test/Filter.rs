@@ -37,7 +37,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Filter/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Filter/`; each leaf owns one
+//! test.
 #[path = "Filter/Allows_Evaluates_Conjunctions_And_Negations.rs"]
 pub mod Allows_Evaluates_Conjunctions_And_Negations;
 

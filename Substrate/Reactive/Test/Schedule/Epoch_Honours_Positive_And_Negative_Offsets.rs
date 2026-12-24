@@ -40,6 +40,7 @@ fn Fn() {
 	);
 }
 
-use Reactive::Schedule::Calendar::Convert::Epoch::Fn as Epoch;
-
-use Reactive::Schedule::Due::After::Fn as After;
+use Reactive::Schedule::{
+	Calendar::Convert::Epoch::Fn as Epoch,
+	Due::After::Fn as After,
+};

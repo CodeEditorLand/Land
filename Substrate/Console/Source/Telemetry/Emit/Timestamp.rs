@@ -17,5 +17,7 @@ use std::{
 	time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-use crate::Telemetry::Emit::Traces::Span::Fn as Span;
-use crate::Telemetry::Runtime::Identity::Clock::Now::Fn as Now;
+use crate::Telemetry::{
+	Emit::Traces::Span::Fn as Span,
+	Runtime::Identity::Clock::Now::Fn as Now,
+};

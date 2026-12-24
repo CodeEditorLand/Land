@@ -37,5 +37,7 @@ pub fn Fn(
 	}
 }
 
-use crate::Contract::{Options, Result};
-use crate::Stage::TypeScript;
+use crate::{
+	Contract::{Options, Result},
+	Stage::TypeScript,
+};

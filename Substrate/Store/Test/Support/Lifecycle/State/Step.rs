@@ -34,6 +34,6 @@ pub fn Fn(
 	}
 }
 
-use LibraryStore::Lifecycle::Delta;
-use LibraryStore::Lifecycle::State;
+use LibraryStore::Lifecycle::{Delta, State};
+
 use crate::Support::Lifecycle::State::Start::Fn as Start;

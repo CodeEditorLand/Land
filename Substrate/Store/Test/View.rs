@@ -11,14 +11,14 @@
 //! - `Migration::Stored_Schema(<At>, <Projection>)` MUST default to
 //!   `Land.Knowledge.View/dev`.
 //! - `Migration::Apply` MUST apply only changes accepted by
-//!   `Operational::Migration::Safe::Fn`, MUST refuse an unsafe change naming it,
-//!   and MUST return `false` when the schema is already current (mechanism:
+//!   `Operational::Migration::Safe::Fn`, MUST refuse an unsafe change naming
+//!   it, and MUST return `false` when the schema is already current (mechanism:
 //!   `Result`).
 //!
 //! ## Limits
 //!
-//! - `Operational::Migration::Safe::Fn` is sampled over five change names, not the
-//!   exhaustive allow-list.
+//! - `Operational::Migration::Safe::Fn` is sampled over five change names, not
+//!   the exhaustive allow-list.
 //! - Only the `views` projection and scratch stores are exercised.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]

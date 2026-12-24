@@ -40,7 +40,7 @@ impl Cfg {
 		Out.Validate()?;
 
 		Ok(Out)
-}
+	}
 }
 
 use super::Struct as Cfg;

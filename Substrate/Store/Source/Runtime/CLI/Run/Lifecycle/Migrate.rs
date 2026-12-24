@@ -14,12 +14,14 @@ pub fn Fn(Arguments:&[String]) {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
 
-	let Applied = super::super::super::Lifecycle::Unwrap::Fn(crate::Build::Migration::Apply::Fn(
-		super::super::super::Lifecycle::Store_Path::Fn(Arguments),
-		&Arguments[2],
-		&Arguments[3],
-		&Arguments[4],
-	));
+	let Applied = super::super::super::Lifecycle::Unwrap::Fn(
+		crate::Build::Migration::Apply::Fn(
+			super::super::super::Lifecycle::Store_Path::Fn(Arguments),
+			&Arguments[2],
+			&Arguments[3],
+			&Arguments[4],
+		),
+	);
 
 	println!(
 		"migrate	{} {} -> {} ({})",

@@ -17,12 +17,10 @@ pub fn Fn(
 
 			let Table = S!(Try(Write.open_table(At)))?;
 
-			let Found = Table
+			Ok(Table
 				.get(Key)
 				.map_err(|Problem| format!("{Problem}"))?
-				.is_some();
-
-			Ok(Found)
+				.is_some())
 		});
 	}
 
@@ -38,10 +36,7 @@ pub fn Fn(
 		return Ok(false);
 	};
 
-	let Found =
-		Table.get(Key).map_err(|Problem| format!("{Problem}"))?.is_some();
-
-	Ok(Found)
+	Ok(Table.get(Key).map_err(|Problem| format!("{Problem}"))?.is_some())
 }
 
 use super::*;

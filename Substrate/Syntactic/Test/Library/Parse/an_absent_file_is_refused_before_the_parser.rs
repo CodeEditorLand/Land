@@ -5,7 +5,10 @@ fn Fn() {
 	let Fault =
 		Syntactic::Fn::Fn(Path::new("/definitely/not/here.rs")).unwrap_err();
 
-	assert!(matches!(Fault, Syntactic::Fault::Enum::Missing(_)), "got {Fault:?}");
+	assert!(
+		matches!(Fault, Syntactic::Fault::Enum::Missing(_)),
+		"got {Fault:?}"
+	);
 }
 
 use std::path::Path;

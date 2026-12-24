@@ -6,13 +6,13 @@ fn Fn() {
 
 	for Consumer in Versions {
 		for Provider in Versions {
-			let Left = Dialect::New("rest.assembly", Consumer, &["capability"]);
-
-			let Right =
-				Dialect::New("rest.assembly", Provider, &["capability"]);
-
 			assert_eq!(
-				Left.Compatible_With(&Right),
+				Dialect::New("rest.assembly", Consumer, &["capability"])
+					.Compatible_With(&Dialect::New(
+						"rest.assembly",
+						Provider,
+						&["capability"]
+					)),
 				Expected(Consumer, Provider),
 				"`{Consumer}` vs `{Provider}`"
 			);
@@ -20,7 +20,9 @@ fn Fn() {
 	}
 }
 
-use Composite::Vocabulary::{Dialect::Dialect::Struct as Dialect, Version::Version::Struct as Version};
+use Composite::Vocabulary::{
+	Dialect::Dialect::Struct as Dialect,
+	Version::Version::Struct as Version,
+};
 
-use crate::Support::Sample::Fn as Sample;
-use crate::Support::Expected::Fn as Expected;
+use crate::Support::{Expected::Fn as Expected, Sample::Fn as Sample};

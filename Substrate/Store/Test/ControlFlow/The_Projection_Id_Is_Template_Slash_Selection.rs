@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `The_Projection_Id_Is_Template_Slash_Selection` case as authored.
+//! - `Fn` pins the `The_Projection_Id_Is_Template_Slash_Selection` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -13,6 +14,7 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Lifecycle::ControlFlow;
-use LibraryStore::Lifecycle::FlowProjection;
+
+use LibraryStore::Lifecycle::{ControlFlow, FlowProjection};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

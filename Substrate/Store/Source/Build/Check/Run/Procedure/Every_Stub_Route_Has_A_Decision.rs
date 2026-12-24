@@ -27,11 +27,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		let Subject = format!("Substrate/Store::Route::{}", Route.Command);
 
-		let Named = Decisions
+		if !Decisions
 			.iter()
-			.any(|Each| Each.Kind == "Stub" && Each.Subject == Subject);
-
-		if !Named {
+			.any(|Each| Each.Kind == "Stub" && Each.Subject == Subject)
+		{
 			Out.push(One(
 				"Every_Stub_Route_Has_A_Decision",
 				&Route.Command,
@@ -46,5 +45,4 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::One::Fn as One;
+use super::super::super::{Diagnostic::Struct as Diagnostic, One::Fn as One};

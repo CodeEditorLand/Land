@@ -15,6 +15,7 @@ impl super::super::super::Struct {
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -44,6 +45,7 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Entry::Module::Fn as Module;
-use crate::TypeScript::Machine::Entry::Module_At::Fn as Module_At;
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::{
+	Machine::Entry::{Module::Fn as Module, Module_At::Fn as Module_At},
+	Model,
+};

@@ -6,11 +6,16 @@ impl super::super::super::Struct {
 	/// # Errors
 	///
 	/// Returns a parse diagnostic or a value mismatch.
-	pub(in crate::TypeScript::Machine) fn Round_Trip(&self) -> Result<(), String> {
+	pub(in crate::TypeScript::Machine) fn Round_Trip(
+		&self,
+	) -> Result<(), String> {
 		let Allocator = Allocator::default();
 
-		let Parsed =
-			crate::TypeScript::Parse::Fn::Fn(&Allocator, &self.Output, SourceType::ts());
+		let Parsed = crate::TypeScript::Parse::Fn::Fn(
+			&Allocator,
+			&self.Output,
+			SourceType::ts(),
+		);
 
 		if !Parsed.diagnostics.is_empty() {
 			let Messages = Parsed
@@ -26,16 +31,20 @@ impl super::super::super::Struct {
 		}
 
 		for Each in &self.Patches {
-			let Init = Find_Initializer(&Parsed.program, &Each.Name)
-				.ok_or_else(|| {
-					format!(
-						"TypeScript machine: rendered source has no initializer \
+			if !Matches(
+				&Each.Value,
+				Find_Initializer(&Parsed.program, &Each.Name).ok_or_else(
+					|| {
+						format!(
+							"TypeScript machine: rendered source has no initializer \
 						 for `{}`",
-						Each.Name
-					)
-				})?;
-
-			if !Matches(&Each.Value, Init, &self.Output, &Allocator) {
+							Each.Name
+						)
+					},
+				)?,
+				&self.Output,
+				&Allocator,
+			) {
 				return Err(format!(
 					"TypeScript machine: `{}` did not round-trip its \
 					 generated value",
@@ -49,6 +58,7 @@ impl super::super::super::Struct {
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -78,5 +88,7 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Build::Matches::Fn as Matches;
-use crate::TypeScript::Machine::Read::Find_Initializer::Fn as Find_Initializer;
+use crate::TypeScript::Machine::{
+	Build::Matches::Fn as Matches,
+	Read::Find_Initializer::Fn as Find_Initializer,
+};

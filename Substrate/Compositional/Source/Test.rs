@@ -11,7 +11,8 @@
 //!
 //! - Pure parsing only; no graph folding or I/O.
 
-//! Schema index: declares the test leaves under `Test/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Test/`; each leaf owns one
+//! test.
 #[path = "Test/parse_accepts_valid_key_and_round_trips.rs"]
 pub mod parse_accepts_valid_key_and_round_trips;
 

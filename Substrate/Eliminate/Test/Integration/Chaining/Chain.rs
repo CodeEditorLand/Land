@@ -22,7 +22,8 @@
 	unused_variables
 )]
 
-//! Schema index: declares the test leaves under `Chain/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Chain/`; each leaf owns one
+//! test.
 #[path = "Chain/ChainInline.rs"]
 pub mod ChainInline;
 

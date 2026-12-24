@@ -2,14 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `Fn::Fn(Initializer:&Expr, StmtsBetween:&[Stmt]) -> bool`: whether every free
-//!   identifier the initialiser reads survives `StmtsBetween` to the use site.
-//! - `AtUse::Fn(Initializer:&Expr, Use:&Stmt) -> bool`: whether the use statement
-//!   moves none of the initialiser's free variables before it reads them.
-//! - `Captures::Fn(Literal:&str, Target:&str) -> bool`: whether a string literal
-//!   token's text carries a `{Target}` capture.
-//! - `CollidesBefore::Fn(Initializer:&Expr, Use:&Stmt, Read:Span) -> bool`: whether
-//!   a free identifier of the initialiser also appears in an expression
+//! - `Fn::Fn(Initializer:&Expr, StmtsBetween:&[Stmt]) -> bool`: whether every
+//!   free identifier the initialiser reads survives `StmtsBetween` to the use
+//!   site.
+//! - `AtUse::Fn(Initializer:&Expr, Use:&Stmt) -> bool`: whether the use
+//!   statement moves none of the initialiser's free variables before it reads
+//!   them.
+//! - `Captures::Fn(Literal:&str, Target:&str) -> bool`: whether a string
+//!   literal token's text carries a `{Target}` capture.
+//! - `CollidesBefore::Fn(Initializer:&Expr, Use:&Stmt, Read:Span) -> bool`:
+//!   whether a free identifier of the initialiser also appears in an expression
 //!   evaluated before `Read`, so the spliced text would read or move the value
 //!   next to an earlier use of it.
 //! - `MUST` return `true` when the initialiser has no free identifier or there

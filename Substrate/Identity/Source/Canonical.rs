@@ -4,8 +4,8 @@
 //!
 //! - `Value`: the sealed trait for values this context may seal.
 //! - `Fn::Fn(Profile, &Each) -> String`: the canonical serialisation of one
-//!   sealed value under `Declared` (compact declaration-order JSON) or
-//!   `Sorted` (compact JSON with sorted object keys).
+//!   sealed value under `Declared` (compact declaration-order JSON) or `Sorted`
+//!   (compact JSON with sorted object keys).
 //! - `MUST` keep `Value` closed to the identity record, source snapshot,
 //!   configuration and `str` (mechanism: `sealed::Sealed` supertrait).
 //! - Refuses an arbitrary `Serialize`, a map, a float or byte array, a `Result`

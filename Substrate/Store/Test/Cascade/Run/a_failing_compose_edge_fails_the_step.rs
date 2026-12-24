@@ -25,8 +25,9 @@ fn Fn() {
 	let _ = std::fs::remove_file(&At);
 }
 
-use LibraryStore::Flow::Cascade;
-use LibraryStore::Flow::Connection;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Cascade::Edge::Fn as Edge;
-use crate::Support::Flow::Cascade::Seed::Fn as Seed;
+use LibraryStore::Flow::{Cascade, Connection};
+
+use crate::Support::{
+	Flow::Cascade::{Edge::Fn as Edge, Seed::Fn as Seed},
+	Shared::Scratch::Fn as Scratch,
+};

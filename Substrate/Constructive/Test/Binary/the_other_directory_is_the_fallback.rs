@@ -6,7 +6,10 @@ fn Fn() {
 
 	let Release = Fixture.Put("release", "Rest");
 
-	assert_eq!(Constructive::Requirement::Binary::Fn("Rest", &Fixture.Root, false), Release);
+	assert_eq!(
+		Constructive::Requirement::Binary::Fn("Rest", &Fixture.Root, false),
+		Release
+	);
 
 	let Debug = Fixture.Put("debug", "Maintain");
 

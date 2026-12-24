@@ -28,7 +28,4 @@ fn Fn() {
 }
 
 use Evidential::Record::Word::Enum::Enum as Word;
-
-use Pulse::Record::Entry::Struct as Entry;
-
-use Pulse::Span::Struct as Span;
+use Pulse::{Record::Entry::Struct as Entry, Span::Struct as Span};

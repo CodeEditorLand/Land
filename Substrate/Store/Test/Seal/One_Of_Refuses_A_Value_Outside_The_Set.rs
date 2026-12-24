@@ -7,23 +7,31 @@
 #[test]
 fn Fn() {
 	assert!(
-		Operational::Seal::One_Of::Fn("rule", "R", "kind", "Not", &["Not", "All"])
-			.is_ok()
+		Operational::Seal::One_Of::Fn(
+			"rule",
+			"R",
+			"kind",
+			"Not",
+			&["Not", "All"]
+		)
+		.is_ok()
 	);
 
-	let Error = Operational::Seal::One_Of::Fn(
-		"rule",
-		"R",
-		"kind",
-		"Maybe",
-		&["Not", "All"],
-	)
-	.expect_err("an unknown value refuses");
-
-	assert_eq!(Error, "rule `R` has unknown kind `Maybe`");
+	assert_eq!(
+		Operational::Seal::One_Of::Fn(
+			"rule",
+			"R",
+			"kind",
+			"Maybe",
+			&["Not", "All"],
+		)
+		.expect_err("an unknown value refuses"),
+		"rule `R` has unknown kind `Maybe`"
+	);
 }
 
 use std::path::Path;
-use LibraryStore::Inventory::Mechanism;
-use LibraryStore::Foundation::Seal;
+
+use LibraryStore::{Foundation::Seal, Inventory::Mechanism};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

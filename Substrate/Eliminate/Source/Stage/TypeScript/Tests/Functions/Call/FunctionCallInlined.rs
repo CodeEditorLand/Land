@@ -11,6 +11,4 @@ fn Fn() {
 	assert!(Out.contains(")(3)"), "call args kept: {Out}");
 }
 
-use crate::Stage::TypeScript::*;
-
-use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;
+use crate::Stage::TypeScript::{Tests::Support::Run::Fn as Run, *};

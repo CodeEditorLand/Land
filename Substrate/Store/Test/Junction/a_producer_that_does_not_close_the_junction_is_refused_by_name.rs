@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `a_producer_that_does_not_close_the_junction_is_refused_by_name` case as authored.
+//! - `Fn` pins the
+//!   `a_producer_that_does_not_close_the_junction_is_refused_by_name` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -12,9 +14,12 @@ fn Fn() {
 
 	let Producer = Silent::New();
 
-	let Fault =
-		Junction::Close::Fn(&Fixture.Store(), &Need("Rest", "Tree", ""), &Producer)
-			.unwrap_err();
+	let Fault = Junction::Close::Fn(
+		&Fixture.Store(),
+		&Need("Rest", "Tree", ""),
+		&Producer,
+	)
+	.unwrap_err();
 
 	assert_eq!(Producer.Calls.get(), 1);
 
@@ -25,8 +30,15 @@ fn Fn() {
 }
 
 use std::{cell::Cell, path::Path};
-use LibraryStore::Runtime::Junction::{self, Producer, State};
-use LibraryStore::Runtime::Junction::Producer::Trait as Producer_Trait;
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Need::Fn as Need;
-use crate::Support::Runtime::Junction::Silent::Struct as Silent;
+
+use LibraryStore::Runtime::Junction::{
+	self,
+	Producer,
+	Producer::Trait as Producer_Trait,
+	State,
+};
+
+use crate::Support::{
+	Runtime::Junction::Silent::Struct as Silent,
+	Shared::{Fixture::Struct as Fixture, Need::Fn as Need},
+};

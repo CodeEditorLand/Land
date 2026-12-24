@@ -18,7 +18,6 @@
 //!   script.
 //! - No hardcoded project path.
 
-
 pub mod Cfg;
 
 pub mod Settle;

@@ -58,13 +58,14 @@ pub(super) fn Fn(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 			.unwrap_or(false);
 
 		if Owned {
-			let Name = if Trimmed == "Substrate/Store" {
-				String::from("Store")
-			} else {
-				S!(Or(Trimmed.rsplit('/').next(), Trimmed)).to_string()
-			};
-
-			Out.push((Name, At));
+			Out.push((
+				if Trimmed == "Substrate/Store" {
+					String::from("Store")
+				} else {
+					S!(Or(Trimmed.rsplit('/').next(), Trimmed)).to_string()
+				},
+				At,
+			));
 		}
 	}
 

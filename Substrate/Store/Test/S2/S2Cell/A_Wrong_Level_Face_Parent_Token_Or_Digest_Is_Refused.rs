@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `A_Wrong_Level_Face_Parent_Token_Or_Digest_Is_Refused` case as authored.
+//! - `Fn` pins the `A_Wrong_Level_Face_Parent_Token_Or_Digest_Is_Refused` case
+//!   as authored.
 
 #[test]
 fn Fn() {
@@ -38,5 +39,7 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use LibraryStore::Inventory::S2;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

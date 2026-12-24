@@ -15,6 +15,8 @@ pub(in crate::Graph) fn Fn(Nodes:&[Node], Connections:&[Connection]) -> String {
 	Text.Finish()
 }
 
-use crate::Graph::Vocabulary::Node::Enum as Node;
-use crate::Graph::Structure::Connection::Struct as Connection;
-use crate::Graph::Fold::Canonical::Fn as Canonical;
+use crate::Graph::{
+	Fold::Canonical::Fn as Canonical,
+	Structure::Connection::Struct as Connection,
+	Vocabulary::Node::Enum as Node,
+};

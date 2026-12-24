@@ -91,10 +91,16 @@ use std::{
 	time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-use crate::Telemetry::Control::Switch::Enabled::Fn as Enabled;
-use crate::Telemetry::Control::Config::Endpoint::Fn as Endpoint;
-use crate::Telemetry::Runtime::Transport::Spawn::Fn as Spawn;
-use crate::Telemetry::Runtime::Transport::Post::Fn as Post;
-use crate::Telemetry::Runtime::Identity::Trace::Fn as Trace;
-use crate::Telemetry::Runtime::Identity::Clock::Next::Fn as Next;
-use crate::Telemetry::Runtime::Identity::Clock::Now::Fn as Now;
+use crate::Telemetry::{
+	Control::{
+		Config::Endpoint::Fn as Endpoint,
+		Switch::Enabled::Fn as Enabled,
+	},
+	Runtime::{
+		Identity::{
+			Clock::{Next::Fn as Next, Now::Fn as Now},
+			Trace::Fn as Trace,
+		},
+		Transport::{Post::Fn as Post, Spawn::Fn as Spawn},
+	},
+};

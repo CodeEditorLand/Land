@@ -2,19 +2,19 @@
 //!
 //! ## Contract
 //!
-//! - `S2::Family::Cell::Defaults()` MUST return six level-0 face roots with empty
-//!   `Parent`, each valid.
+//! - `S2::Family::Cell::Defaults()` MUST return six level-0 face roots with
+//!   empty `Parent`, each valid.
 //! - `Spatial::Cell::Tree::Child::Fn(<Cell>, <Index>)` and
-//!   `Spatial::Cell::Address::Parse_Key::Fn(<Key>)` MUST compute level, face, parent and
-//!   token; `Spatial::Cell::Embed::Key_Of::Fn(<Text>, <Level>)` MUST deterministically
-//!   embed text at a level, and `Child` MUST refuse an index outside 0..3
-//!   (mechanism: `Result`/`Option`).
-//! - `Spatial::Cell::Tree::Contains::Fn(<Ancestor>, <Cell>)` and `Range`/`Range_Of` MUST
-//!   select the subtree; `Cell_Of_Path(<Parts>)` MUST make each prefix the
-//!   ancestor cell and MUST refuse a path exceeding the level limit (mechanism:
-//!   `Result`).
-//! - `S2::Family::Cell::Validate` MUST refuse a wrong level, face, parent, token or
-//!   stale digest (mechanism: `Result`).
+//!   `Spatial::Cell::Address::Parse_Key::Fn(<Key>)` MUST compute level, face,
+//!   parent and token; `Spatial::Cell::Embed::Key_Of::Fn(<Text>, <Level>)` MUST
+//!   deterministically embed text at a level, and `Child` MUST refuse an index
+//!   outside 0..3 (mechanism: `Result`/`Option`).
+//! - `Spatial::Cell::Tree::Contains::Fn(<Ancestor>, <Cell>)` and
+//!   `Range`/`Range_Of` MUST select the subtree; `Cell_Of_Path(<Parts>)` MUST
+//!   make each prefix the ancestor cell and MUST refuse a path exceeding the
+//!   level limit (mechanism: `Result`).
+//! - `S2::Family::Cell::Validate` MUST refuse a wrong level, face, parent,
+//!   token or stale digest (mechanism: `Result`).
 //! - `S2::Family::Cell::Write`/`Read` MUST round-trip the six defaults.
 //!
 //! ## Limits

@@ -19,25 +19,26 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// its runner's handler list, and no handler names a hook the port does
 	// not declare.
 	{
-		let Procedures:[(&str, &[&str], &str); 3] = [
-			(
-				"Procedure/Export",
-				crate::Workflow::Procedure::Export_Handlers::Const,
-				"Every_Export_Hook_Has_A_Handler",
-			),
-			(
-				"Procedure/Infer",
-				crate::Workflow::Procedure::Infer_Handlers::Const,
-				"Every_Infer_Hook_Has_A_Handler",
-			),
-			(
-				"Procedure/Substitute",
-				crate::Workflow::Procedure::Substitute_Handlers::Const,
-				"Every_Substitute_Hook_Has_A_Handler",
-			),
-		];
-
-		for (Port_Id, Handlers, Check) in Procedures {
+		for (Port_Id, Handlers, Check) in {
+			let Eliminated:[(&str, &[&str], &str); 3] = [
+				(
+					"Procedure/Export",
+					crate::Workflow::Procedure::Export_Handlers::Const,
+					"Every_Export_Hook_Has_A_Handler",
+				),
+				(
+					"Procedure/Infer",
+					crate::Workflow::Procedure::Infer_Handlers::Const,
+					"Every_Infer_Hook_Has_A_Handler",
+				),
+				(
+					"Procedure/Substitute",
+					crate::Workflow::Procedure::Substitute_Handlers::Const,
+					"Every_Substitute_Hook_Has_A_Handler",
+				),
+			];
+			Eliminated
+		} {
 			let Port = crate::Workflow::Port::Defaults()
 				.into_iter()
 				.find(|Each| Each.ID == Port_Id);
@@ -98,5 +99,4 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::One::Fn as One;
+use super::super::super::{Diagnostic::Struct as Diagnostic, One::Fn as One};

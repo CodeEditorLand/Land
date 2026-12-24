@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `the_host_checks_name_an_empty_host_and_a_missing_source` case as authored.
+//! - `Fn` pins the `the_host_checks_name_an_empty_host_and_a_missing_source`
+//!   case as authored.
 
 #[test]
 fn Fn() {
@@ -24,8 +25,11 @@ fn Fn() {
 	)
 	.expect("writes compositions");
 
-	LibraryStore::Contract::Route::Write(&Store, &LibraryStore::Contract::Route::Defaults())
-		.expect("writes routes");
+	LibraryStore::Contract::Route::Write(
+		&Store,
+		&LibraryStore::Contract::Route::Defaults(),
+	)
+	.expect("writes routes");
 
 	LibraryStore::Contract::Selection::Write(
 		&Store,
@@ -87,6 +91,7 @@ fn Fn() {
 	assert!(Bad.is_empty(), "the source exists now: {Bad:?}");
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Host::Host::Fn as Host;
-use crate::Support::Interface::Host::Entry::Fn as Entry;
+use crate::Support::{
+	Interface::Host::{Entry::Fn as Entry, Host::Fn as Host},
+	Shared::Fixture::Struct as Fixture,
+};

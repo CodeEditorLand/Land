@@ -2,10 +2,7 @@
 //!
 //! inside a row table's pattern.
 
-pub fn Fn(
-	Tokens:&[Token],
-	Marked:&[bool],
-) -> Vec<(String, usize)> {
+pub fn Fn(Tokens:&[Token], Marked:&[bool]) -> Vec<(String, usize)> {
 	let mut Arms = Vec::new();
 
 	for i in 0..Tokens.len() {
@@ -17,6 +14,7 @@ pub fn Fn(
 			false
 		} else {
 			let Prev = &Tokens[i - 1];
+
 			Prev.Kind == Kind::Punct
 				&& matches!(Prev.Text.as_str(), "{" | "," | "}")
 		}) {
@@ -24,13 +22,16 @@ pub fn Fn(
 		}
 
 		let mut Lits = vec![i];
+
 		let mut j = i + 1;
+
 		while j + 1 < Tokens.len()
 			&& Tokens[j].Kind == Kind::Punct
 			&& Tokens[j].Text == "|"
 			&& Tokens[j + 1].Kind == Kind::Str
 		{
 			Lits.push(j + 1);
+
 			j += 2;
 		}
 
@@ -47,19 +48,28 @@ pub fn Fn(
 }
 
 use std::path::{Path, PathBuf};
+
 use bbtree::unsync::BBTreeMap;
 
-use crate::Support::Contract::Kind::Enum as Kind;
-use crate::Support::Contract::Token::Struct as Token;
-use crate::Support::Contract::Duplicate::Struct as Duplicate;
-use crate::Support::Check::CheckSource::Fn as Check_Source;
-use crate::Support::Check::CollectTables::Fn as Collect_Tables;
-use crate::Support::Check::CollectRows::Fn as Collect_Rows;
-use crate::Support::Check::AtArrow::Fn as At_Arrow;
-use crate::Support::Check::FindTopLevel::Fn as Find_Top_Level;
-use crate::Support::Check::SplitTopLevel::Fn as Split_Top_Level;
-use crate::Support::Check::MatchingClose::Fn as Matching_Close;
-use crate::Support::Scan::Tokenize::Fn as Tokenize;
-use crate::Support::Scan::WalkRustFiles::Fn as Walk_Rust_Files;
-use crate::Support::Scan::LandRoot::Fn as Land_Root;
-use crate::Support::Contract::Allowlisted::Const as Allowlisted;
+use crate::Support::{
+	Check::{
+		AtArrow::Fn as At_Arrow,
+		CheckSource::Fn as Check_Source,
+		CollectRows::Fn as Collect_Rows,
+		CollectTables::Fn as Collect_Tables,
+		FindTopLevel::Fn as Find_Top_Level,
+		MatchingClose::Fn as Matching_Close,
+		SplitTopLevel::Fn as Split_Top_Level,
+	},
+	Contract::{
+		Allowlisted::Const as Allowlisted,
+		Duplicate::Struct as Duplicate,
+		Kind::Enum as Kind,
+		Token::Struct as Token,
+	},
+	Scan::{
+		LandRoot::Fn as Land_Root,
+		Tokenize::Fn as Tokenize,
+		WalkRustFiles::Fn as Walk_Rust_Files,
+	},
+};

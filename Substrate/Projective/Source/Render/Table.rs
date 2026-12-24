@@ -13,7 +13,9 @@
 /// family's field names and the title is the family's `Title`.
 pub fn Fn(
 	Plan:&super::super::Tables::Plan::Struct,
+
 	Revision:&str,
+
 	Rows:&[serde_json::Value],
 ) -> String {
 	let Headers:Vec<&str> =
@@ -29,5 +31,11 @@ pub fn Fn(
 		})
 		.collect();
 
-	super::Render_Cells::Fn(Plan.Element, Plan.Title, Revision, &Headers, &Table)
+	super::Render_Cells::Fn(
+		Plan.Element,
+		Plan.Title,
+		Revision,
+		&Headers,
+		&Table,
+	)
 }

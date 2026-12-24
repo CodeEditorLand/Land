@@ -50,5 +50,4 @@ pub(in crate::Graph) fn Fn(
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
 
-use crate::Graph::Vocabulary::Node::Enum as Node;
-use crate::Graph::Fold::Visit::Fn as Visit;
+use crate::Graph::{Fold::Visit::Fn as Visit, Vocabulary::Node::Enum as Node};

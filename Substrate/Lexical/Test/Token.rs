@@ -21,7 +21,8 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-//! Schema index: declares the test leaves under `Token/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Token/`; each leaf owns one
+//! test.
 #[path = "Token/Tokens_Splits_PascalCase_Into_Lowercase.rs"]
 pub mod Tokens_Splits_PascalCase_Into_Lowercase;
 

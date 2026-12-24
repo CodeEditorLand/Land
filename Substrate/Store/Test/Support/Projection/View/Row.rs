@@ -23,6 +23,7 @@ pub fn Fn(ID:&str, Element:&str, Reads:&[&str], Output:&str) -> View::Type {
 }
 
 use std::path::PathBuf;
-use LibraryStore::Build::Migration;
-use LibraryStore::Projection::View;
+
+use LibraryStore::{Build::Migration, Projection::View};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

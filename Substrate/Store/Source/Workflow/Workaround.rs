@@ -134,4 +134,3 @@ pub mod Stale;
 
 #[path = "Workaround/Census.rs"]
 pub mod Census;
-

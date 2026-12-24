@@ -7,7 +7,8 @@
 
 #[test]
 fn Fn() {
-	let Fault = Identity::Require::Fn("row", &[("A", "1"), ("B", "")]).unwrap_err();
+	let Fault =
+		Identity::Require::Fn("row", &[("A", "1"), ("B", "")]).unwrap_err();
 
 	assert!(Fault.contains("needs a B"), "got: {Fault}");
 

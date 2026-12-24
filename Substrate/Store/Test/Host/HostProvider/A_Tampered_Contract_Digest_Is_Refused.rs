@@ -13,7 +13,10 @@ fn Fn() {
 
 	Contract.Digest = String::from("0000");
 
-	assert!(Host::Declaration::Contract::Validate(Path::new(""), &Contract).is_err());
+	assert!(
+		Host::Declaration::Contract::Validate(Path::new(""), &Contract)
+			.is_err()
+	);
 
 	let mut Contract = Host::Declaration::Contract::Defaults()
 		.into_iter()
@@ -22,9 +25,14 @@ fn Fn() {
 
 	Contract.Operations.clear();
 
-	assert!(Host::Declaration::Contract::Validate(Path::new(""), &Contract).is_err());
+	assert!(
+		Host::Declaration::Contract::Validate(Path::new(""), &Contract)
+			.is_err()
+	);
 }
 
 use std::path::Path;
+
 use LibraryStore::Interface::Host;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

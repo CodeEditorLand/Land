@@ -10,16 +10,19 @@ fn Fn() {
 
 	let Store = Fixture.Store();
 
-	let One = Row(
-		"terminalService@vs/platform/terminal/common/terminal.ts",
-		"ITerminalService",
-		"vs/platform/terminal/node/terminalProcess.ts",
-		"node",
-	);
+	LibraryStore::Projection::Consumer::Write(
+		&Store,
+		&[Row(
+			"terminalService@vs/platform/terminal/common/terminal.ts",
+			"ITerminalService",
+			"vs/platform/terminal/node/terminalProcess.ts",
+			"node",
+		)],
+	)
+	.expect("writes the consumer");
 
-	LibraryStore::Projection::Consumer::Write(&Store, &[One]).expect("writes the consumer");
-
-	let Keys = LibraryStore::Inventory::Key::Collect(&Store).expect("collects keys");
+	let Keys =
+		LibraryStore::Inventory::Key::Collect(&Store).expect("collects keys");
 
 	let Consumer_Keys:Vec<&LibraryStore::Inventory::Key::Type> =
 		Keys.iter().filter(|Each| Each.Family == "Consumer").collect();
@@ -37,5 +40,7 @@ fn Fn() {
 	);
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Projection::Consumer::Row::Fn as Row;
+use crate::Support::{
+	Projection::Consumer::Row::Fn as Row,
+	Shared::Fixture::Struct as Fixture,
+};

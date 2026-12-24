@@ -16,7 +16,9 @@ impl super::Struct {
 			return Err(String::from("activation guard has no name"));
 		}
 
-		if self.Name.contains(':') || !Evidential::Field::Single_Line::Fn(&self.Name) {
+		if self.Name.contains(':')
+			|| !Evidential::Field::Single_Line::Fn(&self.Name)
+		{
 			return Err(String::from(
 				"activation guard name contains a colon, tab, newline or \
 				 carriage return",

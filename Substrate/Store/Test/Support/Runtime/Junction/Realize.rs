@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: a producer that publishes the fixture tree as `Rest/Tree`, counting calls.
+//! - `Struct`: a producer that publishes the fixture tree as `Rest/Tree`,
+//!   counting calls.
 
 #[path = "Realize/ImplProducer.rs"]
 pub mod ImplProducer;

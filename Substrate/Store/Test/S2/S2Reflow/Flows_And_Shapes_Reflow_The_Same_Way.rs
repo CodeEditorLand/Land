@@ -34,6 +34,10 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use LibraryStore::Inventory::S2;
-use crate::Support::Inventory::S2Reflow::Root::Const as Root;
-use crate::Support::Inventory::S2Reflow::Child::Const as Child;
+
+use crate::Support::Inventory::S2Reflow::{
+	Child::Const as Child,
+	Root::Const as Root,
+};

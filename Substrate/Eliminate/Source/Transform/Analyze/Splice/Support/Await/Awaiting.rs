@@ -11,7 +11,9 @@
 /// await point.
 pub(in super::super::super) fn Fn(
 	Initializer:&Expr,
+
 	Use:&Stmt,
+
 	Read:proc_macro2::Span,
 ) -> bool {
 	match Temporary::Fn(Initializer) && ContainsAwait::Fn(Use) {
@@ -25,6 +27,4 @@ pub(in super::super::super) fn Fn(
 
 use syn::{Expr, Stmt};
 
-use super::{AwaitingOutside, ContainsAwait};
-
-use super::super::Effect::Temporary;
+use super::{super::Effect::Temporary, AwaitingOutside, ContainsAwait};

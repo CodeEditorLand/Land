@@ -4,6 +4,7 @@
 /// when the line directly above is a comment; `None` otherwise.
 pub(in crate::Stage::TypeScript) fn Fn(
 	Source:&str,
+
 	Start:usize,
 ) -> Option<(usize, usize)> {
 	let Head = Source.get(..Start)?;

@@ -25,6 +25,8 @@ pub struct Struct {
 	pub Artefacts:Vec<Published>,
 }
 
-use crate::Runtime::Publish::Published::Struct as Published;
-use crate::Flow::Rail;
-use crate::Projection::Subscription;
+use crate::{
+	Flow::Rail,
+	Projection::Subscription,
+	Runtime::Publish::Published::Struct as Published,
+};

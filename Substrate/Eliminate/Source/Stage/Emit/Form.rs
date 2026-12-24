@@ -8,11 +8,9 @@
 //!   error-count guard.
 //! - `MUST` dispatch by `Contract::Language::Of::Fn`: Rust and script files run
 //!   `Stage::Source::Fn`; `.md` runs `Hosted::Markdown::Table::Format::Fn`;
-//!   anything
-//!   else passes through (mechanism: `Transform::Fn`).
+//!   anything else passes through (mechanism: `Transform::Fn`).
 //! - `MUST` type-check a `.ts` result through
-//!   `Syntactic::TypeScript::Validate::Gate::Fn` (mechanism:
-//!   `Transform::Fn`).
+//!   `Syntactic::TypeScript::Validate::Gate::Fn` (mechanism: `Transform::Fn`).
 //!
 //! ## Limits
 //!

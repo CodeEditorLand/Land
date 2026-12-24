@@ -142,6 +142,7 @@ use std::{
 	sync::{Arc, Mutex},
 	time::{Duration, Instant},
 };
+
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;
 use tsrs_core::P;
 use tsrs_diagnostics::Category;
@@ -151,8 +152,12 @@ use tsrs_execute::{
 };
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
-use crate::TypeScript::Validate::Report::Struct as Report;
-use crate::TypeScript::Validate::Support::Arguments::Fn as Arguments;
-use crate::TypeScript::Validate::Support::Current::Fn as Current;
-use crate::TypeScript::Validate::Support::Execute::Fn as Execute;
-use crate::TypeScript::Validate::Support::Normalise::Fn as Normalise;
+use crate::TypeScript::Validate::{
+	Report::Struct as Report,
+	Support::{
+		Arguments::Fn as Arguments,
+		Current::Fn as Current,
+		Execute::Fn as Execute,
+		Normalise::Fn as Normalise,
+	},
+};

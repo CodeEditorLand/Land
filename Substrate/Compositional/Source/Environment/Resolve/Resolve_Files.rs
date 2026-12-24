@@ -61,13 +61,18 @@ use std::path::{Path, PathBuf};
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use quote::quote;
 
-use crate::Build::Build::Struct as Build;
-
-use crate::Environment::Root::Domains::Const as Domains;
-use crate::Environment::Resolve::Resolve::Fn as Resolve;
-use crate::Environment::Resolve::Resolve_Map::Fn as Resolve_Map;
-use crate::Environment::Resolve::Resolve_Files::Fn as Resolve_Files;
-use crate::Environment::Resolve::Root_File::Fn as Root_File;
-use crate::Environment::Resolve::Overlay_File::Fn as Overlay_File;
-use crate::Environment::Resolve::Production_File::Fn as Production_File;
-use crate::Environment::Parse::Apply_Strict::Fn as Apply_Strict;
+use crate::{
+	Build::Build::Struct as Build,
+	Environment::{
+		Parse::Apply_Strict::Fn as Apply_Strict,
+		Resolve::{
+			Overlay_File::Fn as Overlay_File,
+			Production_File::Fn as Production_File,
+			Resolve::Fn as Resolve,
+			Resolve_Files::Fn as Resolve_Files,
+			Resolve_Map::Fn as Resolve_Map,
+			Root_File::Fn as Root_File,
+		},
+		Root::Domains::Const as Domains,
+	},
+};

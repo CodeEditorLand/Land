@@ -131,5 +131,7 @@ pub mod Replay;
 
 use std::path::Path;
 
-use crate::Workflow::Receipt;
-use crate::Projection::Requirement as Projection_Requirement;
+use crate::{
+	Projection::Requirement as Projection_Requirement,
+	Workflow::Receipt,
+};

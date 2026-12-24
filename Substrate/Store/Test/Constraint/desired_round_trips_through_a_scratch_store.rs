@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `desired_round_trips_through_a_scratch_store` case as authored.
+//! - `Fn` pins the `desired_round_trips_through_a_scratch_store` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -12,12 +13,14 @@ fn Fn() {
 
 	let Rows = LibraryStore::Contract::Constraint::Defaults();
 
-	LibraryStore::Contract::Constraint::Write(&Store, &Rows).expect("writes constraints");
+	LibraryStore::Contract::Constraint::Write(&Store, &Rows)
+		.expect("writes constraints");
 
-	let Read =
-		LibraryStore::Contract::Constraint::Read(&Store).expect("reads constraints");
-
-	assert_eq!(Read, Rows);
+	assert_eq!(
+		LibraryStore::Contract::Constraint::Read(&Store)
+			.expect("reads constraints"),
+		Rows
+	);
 }
 
 use crate::Support::Shared::Fixture::Struct as Fixture;

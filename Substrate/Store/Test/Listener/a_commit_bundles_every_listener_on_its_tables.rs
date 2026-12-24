@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `a_commit_bundles_every_listener_on_its_tables` case as authored.
+//! - `Fn` pins the `a_commit_bundles_every_listener_on_its_tables` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -39,6 +40,10 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
+
 use LibraryStore::Projection::Listener;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Projection::Listener::Row::Fn as Row;
+
+use crate::Support::{
+	Projection::Listener::Row::Fn as Row,
+	Shared::Scratch::Fn as Scratch,
+};

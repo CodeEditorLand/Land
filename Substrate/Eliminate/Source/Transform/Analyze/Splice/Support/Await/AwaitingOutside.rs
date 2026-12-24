@@ -20,7 +20,6 @@ pub(in super::super::super) fn Fn(Use:&Stmt, Read:proc_macro2::Span) -> bool {
 	Walker.Found
 }
 
-use syn::Stmt;
-use syn::visit::Visit;
+use syn::{Stmt, visit::Visit};
 
 use super::AwaitCheck;

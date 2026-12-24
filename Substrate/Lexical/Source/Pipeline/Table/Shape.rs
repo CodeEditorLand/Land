@@ -19,4 +19,4 @@ pub struct Struct {
 	pub Composition:String,
 }
 
-use crate::Lexeme::Piece as Piece;
+use crate::Lexeme::Piece;

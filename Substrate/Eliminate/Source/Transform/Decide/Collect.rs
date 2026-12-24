@@ -140,7 +140,6 @@ pub fn Fn(Block:&Block, InlineComments:bool) -> Vec<Candidate::Struct> {
 
 #[cfg(test)]
 mod Tests {
-
 	/// Parse `Source` and return the candidates of its first function body.
 	fn CollectFrom(Source:&str) -> Vec<Candidate::Struct> {
 		let File:syn::File = syn::parse_str(Source).expect("parse");

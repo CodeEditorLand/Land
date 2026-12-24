@@ -122,13 +122,18 @@ impl<'a> super::Struct<'a> {
 	}
 }
 
-use crate::Declare::Block::Body::Enum as Body;
-use crate::Declare::Block::Declaration::Struct as Declaration;
-use crate::Declare::Block::Step::Struct as Step;
-use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
-use crate::Lexeme::Piece::Tree::Group::Struct as Group;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Declare::Folder::Argument as Argument;
-use crate::Declare::Folder::Hole as Hole;
-use crate::Declare::Folder::Strip_Paren as Strip_Paren;
-use crate::Declare::Folder::Substitute as Substitute;
+use crate::{
+	Declare::{
+		Block::{
+			Body::Enum as Body,
+			Declaration::Struct as Declaration,
+			Step::Struct as Step,
+		},
+		Folder::{Argument, Hole, Strip_Paren, Substitute},
+	},
+	Lexeme::Piece::{
+		Enum as Piece,
+		Token::Delimiter::Enum as Delimiter,
+		Tree::Group::Struct as Group,
+	},
+};

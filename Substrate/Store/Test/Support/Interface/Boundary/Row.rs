@@ -5,7 +5,11 @@
 //! - `Fn` provides the `Row` fixture.
 
 /// One service row: the same id and symbol, declared in a given module.
-pub fn Fn(ID:&str, Symbol:&str, Module:&str) -> LibraryStore::Contract::Service::Type {
+pub fn Fn(
+	ID:&str,
+	Symbol:&str,
+	Module:&str,
+) -> LibraryStore::Contract::Service::Type {
 	LibraryStore::Contract::Service::Type {
 		Dependents:0,
 

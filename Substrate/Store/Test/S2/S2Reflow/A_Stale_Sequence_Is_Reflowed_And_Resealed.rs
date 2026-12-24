@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `A_Stale_Sequence_Is_Reflowed_And_Resealed` case as authored.
+//! - `Fn` pins the `A_Stale_Sequence_Is_Reflowed_And_Resealed` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -12,9 +13,10 @@ fn Fn() {
 
 	Each.Region = String::new();
 
-	let Before = S2::Address::Reflow::Stale_Sequences::Fn(&[Each.clone()]);
-
-	assert_eq!(Before, vec![String::from("S2Sequence/Boot.Advance")]);
+	assert_eq!(
+		S2::Address::Reflow::Stale_Sequences::Fn(&[Each.clone()]),
+		vec![String::from("S2Sequence/Boot.Advance")]
+	);
 
 	let Out = S2::Address::Reflow::Sequence::Fn(&Each);
 
@@ -31,6 +33,10 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use LibraryStore::Inventory::S2;
-use crate::Support::Inventory::S2Reflow::Root::Const as Root;
-use crate::Support::Inventory::S2Reflow::Child::Const as Child;
+
+use crate::Support::Inventory::S2Reflow::{
+	Child::Const as Child,
+	Root::Const as Root,
+};

@@ -51,7 +51,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Match_Arms/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Match_Arms/`; each leaf owns
+//! one test.
 
 #[path = "Match_Arms/Match_Arms_Are_Derived.rs"]
 pub mod Match_Arms_Are_Derived;

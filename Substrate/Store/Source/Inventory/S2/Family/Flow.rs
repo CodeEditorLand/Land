@@ -10,8 +10,8 @@
 //!
 //! ## Limits
 //!
-//! - `S2::Address::Reflow` recomputes the cover when any step cell changes; parent flows
-//!   reference child flows by cell.
+//! - `S2::Address::Reflow` recomputes the cover when any step cell changes;
+//!   parent flows reference child flows by cell.
 //! - No flow outside the S2 plan.
 
 Family! {
@@ -99,4 +99,3 @@ pub mod Digest_For;
 
 #[path = "Flow/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
-

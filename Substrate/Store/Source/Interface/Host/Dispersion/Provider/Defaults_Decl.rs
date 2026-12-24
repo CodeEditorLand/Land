@@ -4,15 +4,8 @@
 /// owns the host id and bindings; the provider adds the requires, tokens and
 /// owner the current host carries.
 pub(super) fn Fn() -> Vec<Type> {
-	let Template = crate::Interface::Host::Declaration::Template::Defaults().remove(0);
-
-	let Requires = vec![
-		String::from("tauri"),
-		String::from("wry"),
-		String::from("tauri-plugin-dialog"),
-		String::from("tauri-plugin-fs"),
-		String::from("tauri-plugin-localhost"),
-	];
+	let Template =
+		crate::Interface::Host::Declaration::Template::Defaults().remove(0);
 
 	let Tokens = vec![
 		String::from("__TAURI__"),
@@ -25,7 +18,13 @@ pub(super) fn Fn() -> Vec<Type> {
 	vec![crate::Interface::Host::Declaration::Template::Provider_For::Fn(
 		&Template,
 		"Host/Contract",
-		&Requires,
+		&vec![
+			String::from("tauri"),
+			String::from("wry"),
+			String::from("tauri-plugin-dialog"),
+			String::from("tauri-plugin-fs"),
+			String::from("tauri-plugin-localhost"),
+		],
 		&Tokens,
 		"Mountain",
 	)]

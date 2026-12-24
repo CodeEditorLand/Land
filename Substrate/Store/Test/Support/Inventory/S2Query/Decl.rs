@@ -30,6 +30,6 @@ pub fn Fn(Module:&str, Name:&str) -> Schema::Type {
 	}
 }
 
-use LibraryStore::Inventory::S2;
-use LibraryStore::Contract::Schema;
+use LibraryStore::{Contract::Schema, Inventory::S2};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

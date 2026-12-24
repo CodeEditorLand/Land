@@ -3,8 +3,7 @@
 //! ## Contract
 //!
 //! - `Fn(Source, Start, End, All) -> String` MUST rewrite one range of the
-//!   source, handling containers at this level through
-//!   `Rewrite_Container::Fn`.
+//!   source, handling containers at this level through `Rewrite_Container::Fn`.
 //!
 //! ## Limits
 //!

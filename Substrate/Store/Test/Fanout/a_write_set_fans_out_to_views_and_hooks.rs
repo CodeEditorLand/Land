@@ -36,13 +36,15 @@ fn Fn() {
 	)
 	.expect("write hook");
 
-	let Plan = Fanout::Plan::Fn(&At, &["Host_Entry".to_string()]).expect("plan");
+	let Plan =
+		Fanout::Plan::Fn(&At, &["Host_Entry".to_string()]).expect("plan");
 
 	assert_eq!(Plan.Views, vec!["Store/HostEntries"]);
 
 	assert_eq!(Plan.Hooks, vec!["Store/Host_Entry/Keys"]);
 
-	let Empty = Fanout::Plan::Fn(&At, &["Menu".to_string()]).expect("empty plan");
+	let Empty =
+		Fanout::Plan::Fn(&At, &["Menu".to_string()]).expect("empty plan");
 
 	assert!(Empty.Views.is_empty() && Empty.Hooks.is_empty());
 
@@ -50,7 +52,10 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
-use LibraryStore::Flow::Fanout;
-use LibraryStore::Flow::Hook;
-use LibraryStore::Projection::View;
+
+use LibraryStore::{
+	Flow::{Fanout, Hook},
+	Projection::View,
+};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

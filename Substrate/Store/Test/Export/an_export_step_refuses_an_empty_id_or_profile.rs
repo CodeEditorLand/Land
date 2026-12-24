@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `an_export_step_refuses_an_empty_id_or_profile` case as authored.
+//! - `Fn` pins the `an_export_step_refuses_an_empty_id_or_profile` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -10,29 +11,44 @@ fn Fn() {
 
 	let Store = Fixture.Store();
 
-	let No_Id = LibraryStore::Workflow::Step::Type { ID:String::new(), ..Step() };
-
 	assert!(
-		LibraryStore::Workflow::Step::Write(&Store, &[No_Id]).is_err(),
+		LibraryStore::Workflow::Step::Write(
+			&Store,
+			&[LibraryStore::Workflow::Step::Type {
+				ID:String::new(),
+				..Step()
+			}]
+		)
+		.is_err(),
 		"an empty id is refused at write"
 	);
 
-	let No_Profile =
-		LibraryStore::Workflow::Step::Type { Profile:String::new(), ..Step() };
-
 	assert!(
-		LibraryStore::Workflow::Step::Write(&Store, &[No_Profile]).is_err(),
+		LibraryStore::Workflow::Step::Write(
+			&Store,
+			&[LibraryStore::Workflow::Step::Type {
+				Profile:String::new(),
+				..Step()
+			}]
+		)
+		.is_err(),
 		"an empty profile is refused at write"
 	);
 
-	let No_Procedure =
-		LibraryStore::Workflow::Step::Type { Procedure:String::new(), ..Step() };
-
 	assert!(
-		LibraryStore::Workflow::Step::Write(&Store, &[No_Procedure]).is_err(),
+		LibraryStore::Workflow::Step::Write(
+			&Store,
+			&[LibraryStore::Workflow::Step::Type {
+				Procedure:String::new(),
+				..Step()
+			}]
+		)
+		.is_err(),
 		"an empty procedure is refused at write"
 	);
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
+use crate::Support::{
+	Interface::Export::Step::Fn as Step,
+	Shared::Fixture::Struct as Fixture,
+};

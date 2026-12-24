@@ -32,9 +32,10 @@
 /// the schedule.
 pub fn Fn(At:&Path) -> Result<String, String> {
 	if At.is_file() {
-		let Bytes = S!(Context(std::fs::read(At), At.display()))?;
-
-		return Ok(Kernel::Identity::DigestBytes::Fn(&Bytes));
+		return Ok(Kernel::Identity::DigestBytes::Fn(&S!(Context(
+			std::fs::read(At),
+			At.display()
+		))?));
 	}
 
 	S!(Guard(At.is_dir(), format!("artefact absent: `{}`", At.display())));

@@ -1,6 +1,7 @@
 //! # Composite::Test::Round::Round: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Round/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Round/`; each leaf owns one
+//! test.
 
 #[path = "Round/Material_Text_Round_Trips.rs"]
 pub mod Material_Text_Round_Trips;

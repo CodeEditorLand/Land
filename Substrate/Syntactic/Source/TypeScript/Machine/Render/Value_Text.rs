@@ -1,7 +1,9 @@
 //! # Syntactic::TypeScript::Machine::Render::Value_Text: Value_Text
 
 /// Render one value expression as text through a parsed stub program.
-pub(in crate::TypeScript::Machine) fn Fn(Value:&Model::Value::Enum) -> Result<String, String> {
+pub(in crate::TypeScript::Machine) fn Fn(
+	Value:&Model::Value::Enum,
+) -> Result<String, String> {
 	let Code = Render_Stub("const __Value = 0;", Value)?;
 
 	Ok(Code
@@ -12,6 +14,7 @@ pub(in crate::TypeScript::Machine) fn Fn(Value:&Model::Value::Enum) -> Result<St
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -41,5 +44,7 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Render::Render_Stub::Fn as Render_Stub;
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::{
+	Machine::Render::Render_Stub::Fn as Render_Stub,
+	Model,
+};

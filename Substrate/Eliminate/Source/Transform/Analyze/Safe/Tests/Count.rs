@@ -1,6 +1,7 @@
 //! # Eliminate::Transform::Analyze::Safe::Tests::Count: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Count/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Count/`; each leaf owns one
+//! test.
 
 #[path = "Count/NodeCountLiteral.rs"]
 pub mod NodeCountLiteral;

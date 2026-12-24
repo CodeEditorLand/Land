@@ -8,7 +8,8 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 ) -> Result<TSType<'a>, String> {
 	let Stub = Allocator.alloc_str(&format!("type __Tail = {Text};"));
 
-	let Parsed = crate::TypeScript::Parse::Fn::Fn(Allocator, Stub, SourceType::ts());
+	let Parsed =
+		crate::TypeScript::Parse::Fn::Fn(Allocator, Stub, SourceType::ts());
 
 	if !Parsed.diagnostics.is_empty() {
 		return Err(format!("TypeScript machine: invalid type `{Text}`"));
@@ -24,6 +25,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{

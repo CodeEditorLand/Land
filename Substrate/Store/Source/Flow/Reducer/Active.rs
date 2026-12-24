@@ -5,5 +5,4 @@ pub fn Fn() -> String {
 	S!(Running.with(|Cell| Cell.borrow().first().cloned()) |> Default)
 }
 
-use super::*;
-use super::Running;
+use super::{Running, *};

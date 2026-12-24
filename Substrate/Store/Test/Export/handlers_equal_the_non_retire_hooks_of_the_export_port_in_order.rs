@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `handlers_equal_the_non_retire_hooks_of_the_export_port_in_order` case as authored.
+//! - `Fn` pins the
+//!   `handlers_equal_the_non_retire_hooks_of_the_export_port_in_order` case as
+//!   authored.
 
 #[test]
 fn Fn() {

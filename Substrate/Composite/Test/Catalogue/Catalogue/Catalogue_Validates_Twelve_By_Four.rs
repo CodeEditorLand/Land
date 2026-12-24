@@ -26,7 +26,10 @@ fn Fn() {
 		let Addresses = Division.Addresses();
 
 		for (Index, Address) in Addresses.iter().enumerate() {
-			assert!(Catalogue::Lookup::Has::Fn(Address), "address `{Address}` resolves");
+			assert!(
+				Catalogue::Lookup::Has::Fn(Address),
+				"address `{Address}` resolves"
+			);
 
 			assert_eq!(
 				Catalogue::Lookup::Address::Fn(Division, Operations[Index]),

@@ -27,7 +27,8 @@
 	unused_variables
 )]
 
-//! Schema index: declares the test leaves under `MtimeChain/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `MtimeChain/`; each leaf owns
+//! one test.
 #[path = "MtimeChain/MtimeChainIntoStructField.rs"]
 pub mod MtimeChainIntoStructField;
 

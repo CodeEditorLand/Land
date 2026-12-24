@@ -35,7 +35,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Version/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Version/`; each leaf owns one
+//! test.
 #[path = "Version/Version_Text_Round_Trips.rs"]
 pub mod Version_Text_Round_Trips;
 

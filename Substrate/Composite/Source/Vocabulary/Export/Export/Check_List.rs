@@ -2,7 +2,11 @@
 
 impl Export {
 	/// Check one list for empty and duplicate entries.
-	pub(super) fn Check_List(ID:&str, Label:&str, List:&[String]) -> Result<(), String> {
+	pub(super) fn Check_List(
+		ID:&str,
+		Label:&str,
+		List:&[String],
+	) -> Result<(), String> {
 		let mut Seen = bbtree::unsync::BBTreeSet::new();
 
 		for Each in List {

@@ -19,5 +19,7 @@ use std::{
 	time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-use crate::Telemetry::State::Session::SESSION::Const as SESSION;
-use crate::Telemetry::Runtime::Identity::Clock::Next::Fn as Next;
+use crate::Telemetry::{
+	Runtime::Identity::Clock::Next::Fn as Next,
+	State::Session::SESSION::Const as SESSION,
+};

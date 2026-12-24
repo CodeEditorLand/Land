@@ -4,18 +4,19 @@
 //!
 //! - `Identity::DigestOf::Fn(<Text>)` MUST be deterministic and a 64-character
 //!   lowercase hex string.
-//! - `Identity::DigestParts::Fn(<Parts>)` MUST join parts with `|` and digest that text.
+//! - `Identity::DigestParts::Fn(<Parts>)` MUST join parts with `|` and digest
+//!   that text.
 //! - `Identity::Canonical::Fn(<Text>)` MUST fold tabs, newlines and carriage
 //!   returns to single spaces.
 //! - `Identity::Verify::Fn(<Text>, &<Digest>)` MUST accept only the matching
 //!   digest.
-//! - `Identity::Require::Fn(<Subject>, <Fields>)` MUST refuse a missing or empty
-//!   field naming that field (mechanism: `Result`).
+//! - `Identity::Require::Fn(<Subject>, <Fields>)` MUST refuse a missing or
+//!   empty field naming that field (mechanism: `Result`).
 //! - `Identity::OneOf::Fn(<Subject>, <ID>, <Field>, <Value>, <Allowed>)` MUST
 //!   refuse a value outside the allowed set, naming `<Field>` (mechanism:
 //!   `Result`).
-//! - `Identity::Sealed::Fn(<Subject>, <ID>, <Stored>, <Computed>)` MUST refuse a
-//!   digest mismatch, naming the stored and computed digests (mechanism:
+//! - `Identity::Sealed::Fn(<Subject>, <ID>, <Stored>, <Computed>)` MUST refuse
+//!   a digest mismatch, naming the stored and computed digests (mechanism:
 //!   `Result`).
 //!
 //! ## Limits

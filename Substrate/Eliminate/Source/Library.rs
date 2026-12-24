@@ -32,8 +32,8 @@
 //! post-hoc tree-wide pass.
 //!
 //! - `Stage::Emit::Write`/`Stage::Emit::Write_Checked::Fn` is the one write
-//!   stage: inline, format, type-check `.ts` through the shared tsrs gate, bytes
-//!   changed; `Contract::Language::Enum` is the one extension table.
+//!   stage: inline, format, type-check `.ts` through the shared tsrs gate,
+//!   bytes changed; `Contract::Language::Enum` is the one extension table.
 //!
 //! Schema index: `Eliminate` declares the single-use inliner.
 

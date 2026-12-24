@@ -32,11 +32,7 @@ impl Enum {
 	) -> super::super::Error::Result::Type<super::super::Digest::Type> {
 		let Canonical = self.Canonical(Value)?;
 
-		Ok(super::super::Seal::Bytes::Fn(
-			*self,
-			Domain.as_bytes(),
-			&Canonical,
-		))
+		Ok(super::super::Seal::Bytes::Fn(*self, Domain.as_bytes(), &Canonical))
 	}
 }
 

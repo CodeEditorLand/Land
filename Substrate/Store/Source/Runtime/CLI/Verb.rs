@@ -70,7 +70,12 @@ pub enum Enum {
 		Store:String,
 
 		/// Each needed artefact as `From/Kind[/Variant]`; repeatable
-		#[arg(long = "Need", value_delimiter = ',', required = true, alias = "need")]
+		#[arg(
+			long = "Need",
+			value_delimiter = ',',
+			required = true,
+			alias = "need"
+		)]
 		Need:Vec<String>,
 	},
 
@@ -494,7 +499,11 @@ pub enum Enum {
 		Revision:String,
 
 		/// The derivation, or `ingest`
-		#[arg(long = "Derivation", default_value = "ingest", alias = "derivation")]
+		#[arg(
+			long = "Derivation",
+			default_value = "ingest",
+			alias = "derivation"
+		)]
 		Derivation:String,
 	},
 

@@ -27,6 +27,8 @@ pub struct Struct {
 
 use std::collections::BTreeSet;
 
-use crate::TypeScript::Model::Value::Enum as Value;
-use crate::TypeScript::Model::Type::Enum as Type;
-use crate::TypeScript::Model::Declare::Kind::Enum as Kind;
+use crate::TypeScript::Model::{
+	Declare::Kind::Enum as Kind,
+	Type::Enum as Type,
+	Value::Enum as Value,
+};

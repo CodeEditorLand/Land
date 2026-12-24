@@ -8,8 +8,11 @@
 fn Fn() {
 	let At = Scratch("host-template");
 
-	Host::Declaration::Template::Write(&At, &Host::Declaration::Template::Defaults())
-		.expect("writes templates");
+	Host::Declaration::Template::Write(
+		&At,
+		&Host::Declaration::Template::Defaults(),
+	)
+	.expect("writes templates");
 
 	let Back = Host::Declaration::Template::Read(&At).expect("reads templates");
 
@@ -21,5 +24,7 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use LibraryStore::Interface::Host;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

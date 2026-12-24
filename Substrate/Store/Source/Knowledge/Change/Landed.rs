@@ -27,12 +27,10 @@ pub fn Fn(
 	let Text =
 		S!(Context(std::fs::read_to_string(&At_Path), At_Path.display()))?;
 
-	let After = Projective::File::Digest_Of::Fn(&Text);
-
 	Write(
 		Store,
 		&[Type {
-			After,
+			After:Projective::File::Digest_Of::Fn(&Text),
 
 			At:At.to_string(),
 

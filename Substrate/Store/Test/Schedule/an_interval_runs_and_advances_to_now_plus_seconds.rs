@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `an_interval_runs_and_advances_to_now_plus_seconds` case as authored.
+//! - `Fn` pins the `an_interval_runs_and_advances_to_now_plus_seconds` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -13,9 +14,7 @@ fn Fn() {
 
 	let Now = "2026-12-18T02:00:00Z";
 
-	let Ran = Schedule::Run_Due::Fn(&At, Now).expect("run due");
-
-	assert_eq!(Ran.len(), 1);
+	assert_eq!(Schedule::Run_Due::Fn(&At, Now).expect("run due").len(), 1);
 
 	let Rows = Schedule::Read(&At).expect("rows");
 
@@ -34,6 +33,10 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
+
 use LibraryStore::Flow::Schedule;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Schedule::Row::Fn as Row;
+
+use crate::Support::{
+	Flow::Schedule::Row::Fn as Row,
+	Shared::Scratch::Fn as Scratch,
+};

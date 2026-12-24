@@ -22,7 +22,8 @@
 	unused_variables
 )]
 
-//! Schema index: declares the test leaves under `TypeAnnotation/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `TypeAnnotation/`; each leaf
+//! owns one test.
 #[path = "TypeAnnotation/TypeAnnotationKept.rs"]
 pub mod TypeAnnotationKept;
 

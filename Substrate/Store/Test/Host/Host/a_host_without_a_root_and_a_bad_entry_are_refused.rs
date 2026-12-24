@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `a_host_without_a_root_and_a_bad_entry_are_refused` case as authored.
+//! - `Fn` pins the `a_host_without_a_root_and_a_bad_entry_are_refused` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -10,8 +11,9 @@ fn Fn() {
 
 	let Store = Fixture.Store();
 
-	let Fault = LibraryStore::Interface::Host::Write(&Store, &[Host("Tauri", "", "")])
-		.unwrap_err();
+	let Fault =
+		LibraryStore::Interface::Host::Write(&Store, &[Host("Tauri", "", "")])
+			.unwrap_err();
 
 	assert!(Fault.contains("root"), "error names the root: {Fault}");
 
@@ -35,6 +37,7 @@ fn Fn() {
 	assert!(Fault.contains("Magic"), "error names the mode: {Fault}");
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Host::Host::Fn as Host;
-use crate::Support::Interface::Host::Entry::Fn as Entry;
+use crate::Support::{
+	Interface::Host::{Entry::Fn as Entry, Host::Fn as Host},
+	Shared::Fixture::Struct as Fixture,
+};

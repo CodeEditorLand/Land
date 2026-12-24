@@ -4,6 +4,7 @@
 /// including its separator comma.
 pub(in crate::Stage::TypeScript) fn Fn(
 	Source:&str,
+
 	Span:Span,
 ) -> Option<(usize, usize)> {
 	let Bytes = Source.as_bytes();

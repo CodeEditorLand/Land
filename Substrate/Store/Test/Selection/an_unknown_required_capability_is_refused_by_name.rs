@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `an_unknown_required_capability_is_refused_by_name` case as authored.
+//! - `Fn` pins the `an_unknown_required_capability_is_refused_by_name` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -26,5 +27,7 @@ fn Fn() {
 	);
 }
 
-use crate::Support::Contract::Selection::Wanted::Fn as Wanted;
-use crate::Support::Contract::Selection::Row::Fn as Row;
+use crate::Support::Contract::Selection::{
+	Row::Fn as Row,
+	Wanted::Fn as Wanted,
+};

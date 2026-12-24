@@ -26,6 +26,7 @@ pub(in crate::Pipeline::Table) fn Fn(Each:&Declaration) -> Result<(), String> {
 	}
 }
 
-use crate::Pipeline::Table::Check_Panic::Fn as Check_Panic;
-use crate::Declare::Block::Body::Enum as Body;
-use crate::Declare::Block::Declaration::Struct as Declaration;
+use crate::{
+	Declare::Block::{Body::Enum as Body, Declaration::Struct as Declaration},
+	Pipeline::Table::Check_Panic::Fn as Check_Panic,
+};

@@ -1,11 +1,7 @@
 //! # LibraryStore::Projection::Column::Columns
 
 /// One table's columns, ordered by `Position` then `Name`.
-pub fn Fn(
-	Store:&std::path::Path,
-
-	Table:&str,
-) -> Result<Vec<Type>, String> {
+pub fn Fn(Store:&std::path::Path, Table:&str) -> Result<Vec<Type>, String> {
 	Ok(crate::Foundation::Family::Select::Fn(
 		Read(Store)?,
 		|Each| Each.Table == Table,

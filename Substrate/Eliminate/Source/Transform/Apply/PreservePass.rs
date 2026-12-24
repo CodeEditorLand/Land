@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(Working:&str, Options:&Contract::Options::Struct) ->
-//!   Contract::Result::Type<Option<String>>`: parse the working text, walk every
-//!   block innermost first, inline the first eligible binding whose read and
-//!   declaration can be located by span, and return the text after the two
+//!   Contract::Result::Type<Option<String>>`: parse the working text, walk
+//!   every block innermost first, inline the first eligible binding whose read
+//!   and declaration can be located by span, and return the text after the two
 //!   edits; when no block yields a binding, inline a private top-level `const`
 //!   whose name occurs once in the file; `Ok(None)` when nothing was eligible.
 //! - `MUST` edit only the read (replaced by the initialiser's source text,

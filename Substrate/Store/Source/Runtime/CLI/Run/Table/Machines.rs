@@ -26,7 +26,8 @@ pub fn Fn(Arguments:&[String]) {
 			Names.dedup();
 
 			for Name in Names {
-				let States = crate::Lifecycle::Machine::States::Fn(&Rows, &Name);
+				let States =
+					crate::Lifecycle::Machine::States::Fn(&Rows, &Name);
 
 				println!(
 					"  {Name}: {} state(s), {} transition(s)",

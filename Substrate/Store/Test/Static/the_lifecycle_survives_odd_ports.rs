@@ -25,50 +25,53 @@ fn Fn() {
 		let _ = LibraryStore::Workflow::Port::Lifecycle::Fn(&Port);
 	}
 
-	let Empty = LibraryStore::Workflow::Port::Type {
-		Contract:String::from("c"),
-
-		Hooks:Vec::new(),
-
-		ID:String::from("P"),
-
-		Lifecycle:String::from("P"),
-	};
-
 	assert!(
-		LibraryStore::Workflow::Port::Lifecycle::Fn(&Empty).is_empty(),
+		LibraryStore::Workflow::Port::Lifecycle::Fn(
+			&LibraryStore::Workflow::Port::Type {
+				Contract:String::from("c"),
+
+				Hooks:Vec::new(),
+
+				ID:String::from("P"),
+
+				Lifecycle:String::from("P"),
+			}
+		)
+		.is_empty(),
 		"no hooks, no machine"
 	);
 
-	let Duplicate = LibraryStore::Workflow::Port::Type {
-		Contract:String::from("c"),
-
-		Hooks:vec![String::from("begin"), String::from("begin")],
-
-		ID:String::from("D"),
-
-		Lifecycle:String::from("D"),
-	};
-
 	assert!(
-		LibraryStore::Workflow::Port::Validate(std::path::Path::new("."), &Duplicate)
-			.is_err(),
+		LibraryStore::Workflow::Port::Validate(
+			std::path::Path::new("."),
+			&LibraryStore::Workflow::Port::Type {
+				Contract:String::from("c"),
+
+				Hooks:vec![String::from("begin"), String::from("begin")],
+
+				ID:String::from("D"),
+
+				Lifecycle:String::from("D"),
+			}
+		)
+		.is_err(),
 		"duplicate hooks are refused at write"
 	);
 
-	let Blank = LibraryStore::Workflow::Port::Type {
-		Contract:String::from("c"),
-
-		Hooks:vec![String::from("")],
-
-		ID:String::from("B"),
-
-		Lifecycle:String::from("B"),
-	};
-
 	assert!(
-		LibraryStore::Workflow::Port::Validate(std::path::Path::new("."), &Blank)
-			.is_err(),
+		LibraryStore::Workflow::Port::Validate(
+			std::path::Path::new("."),
+			&LibraryStore::Workflow::Port::Type {
+				Contract:String::from("c"),
+
+				Hooks:vec![String::from("")],
+
+				ID:String::from("B"),
+
+				Lifecycle:String::from("B"),
+			}
+		)
+		.is_err(),
 		"empty hooks are refused at write"
 	);
 }

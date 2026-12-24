@@ -4,8 +4,8 @@
 //!
 //! - `Select::Select::Fn(<Rows>, <Predicate>, <Key>)` MUST keep only rows the
 //!   predicate accepts and return them sorted by the projected key.
-//! - `Query::Select::Sort_By::Fn(<Rows>, <Key>)` MUST sort the slice in place by the
-//!   projected key.
+//! - `Query::Select::Sort_By::Fn(<Rows>, <Key>)` MUST sort the slice in place
+//!   by the projected key.
 //! - Sorting MUST not depend on the original row order for distinct keys.
 //!
 //! ## Limits
@@ -37,7 +37,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Select/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Select/`; each leaf owns one
+//! test.
 
 #[path = "Select/Select_Filters_Then_Sorts_By_Projected_Key.rs"]
 pub mod Select_Filters_Then_Sorts_By_Projected_Key;

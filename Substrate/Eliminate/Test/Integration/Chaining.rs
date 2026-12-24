@@ -1,6 +1,7 @@
 //! # Eliminate::Test::Integration::Chaining: categorized integration test leaves
 //!
-//! Schema index: declares the integration test leaves under `Chaining/`; each leaf owns one test.
+//! Schema index: declares the integration test leaves under `Chaining/`; each
+//! leaf owns one test.
 
 #[path = "Chaining/Chain.rs"]
 mod Chain;

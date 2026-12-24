@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `a_connection_naming_an_unknown_reducer_is_a_diagnostic` case as authored.
+//! - `Fn` pins the `a_connection_naming_an_unknown_reducer_is_a_diagnostic`
+//!   case as authored.
 
 #[test]
 fn Fn() {
@@ -16,10 +17,9 @@ fn Fn() {
 
 	Seed_Selection(&At);
 
-	let Diagnostics = LibraryStore::Build::Check::Run::Fn(&At).expect("check run");
-
 	assert!(
-		Diagnostics
+		LibraryStore::Build::Check::Run::Fn(&At)
+			.expect("check run")
 			.iter()
 			.any(|Each| Each.Check == "Every_Connection_Names_A_Reducer"),
 		"unknown reducer is reported"
@@ -29,7 +29,10 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
+
 use LibraryStore::Flow::Connection;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Connection::Row::Fn as Row;
-use crate::Support::Flow::Connection::Seed_Selection::Fn as Seed_Selection;
+
+use crate::Support::{
+	Flow::Connection::{Row::Fn as Row, Seed_Selection::Fn as Seed_Selection},
+	Shared::Scratch::Fn as Scratch,
+};

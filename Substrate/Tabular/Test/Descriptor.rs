@@ -37,7 +37,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Descriptor/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Descriptor/`; each leaf owns
+//! one test.
 
 #[path = "Descriptor/Descriptor_Carries_Every_Declared_Field_And_Callback.rs"]
 pub mod Descriptor_Carries_Every_Declared_Field_And_Callback;

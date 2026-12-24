@@ -30,8 +30,12 @@ fn Fn() {
 	assert_eq!(Step.Receipt, "r2");
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
-use crate::Support::Interface::Export::Planned::Fn as Planned;
-use crate::Support::Interface::Export::Settled::Fn as Settled;
-use crate::Support::Interface::Export::Ran::Fn as Ran;
+use crate::Support::{
+	Interface::Export::{
+		Planned::Fn as Planned,
+		Ran::Fn as Ran,
+		Settled::Fn as Settled,
+		Step::Fn as Step,
+	},
+	Shared::Fixture::Struct as Fixture,
+};

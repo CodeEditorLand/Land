@@ -44,8 +44,13 @@ use std::path::{Path, PathBuf};
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use quote::quote;
 
-use crate::Build::Build::Struct as Build;
-
-use crate::Environment::Root::Land_Root::Fn as Land_Root;
-use crate::Environment::Root::Is_Production::Fn as Is_Production;
-use crate::Environment::Resolve::Resolve_Files::Fn as Resolve_Files;
+use crate::{
+	Build::Build::Struct as Build,
+	Environment::{
+		Resolve::Resolve_Files::Fn as Resolve_Files,
+		Root::{
+			Is_Production::Fn as Is_Production,
+			Land_Root::Fn as Land_Root,
+		},
+	},
+};

@@ -13,8 +13,10 @@ pub fn Fn(
 	let mut Forbidden:Vec<String> = Vec::new();
 
 	for Capability in Capabilities {
-		let Present =
-			crate::Contract::Composition::Provides_Capability::Fn(Composition, Capability);
+		let Present = crate::Contract::Composition::Provides_Capability::Fn(
+			Composition,
+			Capability,
+		);
 
 		if Present {
 			Included.push(format!("cap:{}", Capability.ID));
@@ -28,13 +30,11 @@ pub fn Fn(
 	}
 
 	for Route in Routes {
-		let Present = crate::Contract::Composition::Provides_With::Fn(
+		if crate::Contract::Composition::Provides_With::Fn(
 			Capabilities,
 			Composition,
 			&Route.Capability,
-		);
-
-		if Present {
+		) {
 			Included.push(format!("route:{}|{}", Route.Command, Route.Handler));
 		} else {
 			Forbidden.push(Route.Command.clone());

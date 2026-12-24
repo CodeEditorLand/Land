@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `Service_Boundaries_Join_Only_When_The_Service_Exists` case as authored.
+//! - `Fn` pins the `Service_Boundaries_Join_Only_When_The_Service_Exists` case
+//!   as authored.
 
 #[test]
 fn Fn() {
@@ -18,10 +19,13 @@ fn Fn() {
 		Service:String::from("Svc/Statusbar"),
 	};
 
-	let Empty =
-		LibraryStore::Inventory::Join::Service_Boundaries::Fn(&[Boundary.clone()], &[]);
-
-	assert!(Empty.is_empty());
+	assert!(
+		LibraryStore::Inventory::Join::Service_Boundaries::Fn(
+			&[Boundary.clone()],
+			&[]
+		)
+		.is_empty()
+	);
 
 	let Service = Service::Type {
 		Dependents:0,
@@ -57,7 +61,10 @@ fn Fn() {
 		Type:String::new(),
 	};
 
-	let Rows = LibraryStore::Inventory::Join::Service_Boundaries::Fn(&[Boundary], &[Service]);
+	let Rows = LibraryStore::Inventory::Join::Service_Boundaries::Fn(
+		&[Boundary],
+		&[Service],
+	);
 
 	assert_eq!(Rows.len(), 1);
 
@@ -69,8 +76,5 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Contract::Command;
-use LibraryStore::Contract::Proxy;
-use LibraryStore::Contract::Route;
-use LibraryStore::Contract::Schema;
-use LibraryStore::Contract::Service;
+
+use LibraryStore::Contract::{Command, Proxy, Route, Schema, Service};

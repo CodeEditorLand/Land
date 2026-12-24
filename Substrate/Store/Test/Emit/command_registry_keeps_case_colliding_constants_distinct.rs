@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `command_registry_keeps_case_colliding_constants_distinct` case as authored.
+//! - `Fn` pins the `command_registry_keeps_case_colliding_constants_distinct`
+//!   case as authored.
 
 #[test]
 fn Fn() {
@@ -12,8 +13,8 @@ fn Fn() {
 		Command_Row("github.copilot.chat"),
 	];
 
-	let Text =
-		Emit::Command_Registry::Fn(&Rows).expect("command registry must render");
+	let Text = Emit::Command_Registry::Fn(&Rows)
+		.expect("command registry must render");
 
 	assert!(
 		Text.contains(
@@ -56,9 +57,14 @@ fn Fn() {
 	);
 }
 
-use LibraryStore::Contract::Capability::Type as Capability;
-use LibraryStore::Contract::Composition::Type as Composition;
-use LibraryStore::Build::Emit;
-use LibraryStore::Flow::Rail::Type as Rail;
-use LibraryStore::Projection::Subscription::Type as Subscription;
+use LibraryStore::{
+	Build::Emit,
+	Contract::{
+		Capability::Type as Capability,
+		Composition::Type as Composition,
+	},
+	Flow::Rail::Type as Rail,
+	Projection::Subscription::Type as Subscription,
+};
+
 use crate::Support::Build::Emit::Command_Row::Fn as Command_Row;

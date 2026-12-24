@@ -55,18 +55,16 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 			.join(";"),
 	);
 
-	let Seq = crate::Flow::Reduction::Append::Fn(
-		Store,
-		"Manifest::Derive_From_Rails",
-		&Digest,
-		&[],
-	)?;
-
 	Ok(format!(
 		"reduce Manifest::Derive_From_Rails -> {} manifest(s), \
 		 reduction {:?}",
 		Manifests.len(),
-		Seq
+		crate::Flow::Reduction::Append::Fn(
+			Store,
+			"Manifest::Derive_From_Rails",
+			&Digest,
+			&[],
+		)?
 	))
 }
 

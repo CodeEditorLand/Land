@@ -40,6 +40,8 @@ pub fn Fn(Pieces:&[Piece]) -> Vec<Vec<Piece>> {
 	Output
 }
 
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
-use crate::Lexeme::Piece::Text::Normalize::Fn as Normalize;
-use crate::Lexeme::Piece::Enum as Piece;
+use crate::Lexeme::Piece::{
+	Enum as Piece,
+	Text::Normalize::Fn as Normalize,
+	Token::Kind::Enum as Kind,
+};

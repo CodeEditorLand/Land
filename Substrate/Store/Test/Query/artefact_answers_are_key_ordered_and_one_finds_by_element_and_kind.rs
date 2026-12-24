@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `artefact_answers_are_key_ordered_and_one_finds_by_element_and_kind` case as authored.
+//! - `Fn` pins the
+//!   `artefact_answers_are_key_ordered_and_one_finds_by_element_and_kind` case
+//!   as authored.
 
 #[test]
 fn Fn() {
@@ -21,8 +23,12 @@ fn Fn() {
 
 	assert_eq!(All[1].Element, "Sky");
 
-	let One =
-		Artefact::One::Fn(&Database, Input, "Rest".to_string(), "Tree".to_string());
+	let One = Artefact::One::Fn(
+		&Database,
+		Input,
+		"Rest".to_string(),
+		"Tree".to_string(),
+	);
 
 	assert_eq!(One.as_ref().map(|Each| Each.Digest.as_str()), Some("aaaa"));
 
@@ -38,7 +44,11 @@ fn Fn() {
 }
 
 use std::sync::atomic::{AtomicUsize, Ordering};
+
 use salsa::Setter;
-use LibraryStore::Runtime::Publish::Published::Struct as Published;
-use LibraryStore::Inventory::Query::{Artefact, Cfg, Database, Table};
+use LibraryStore::{
+	Inventory::Query::{Artefact, Cfg, Database, Table},
+	Runtime::Publish::Published::Struct as Published,
+};
+
 use crate::Support::Row::Fn as Row;

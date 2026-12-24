@@ -31,8 +31,8 @@ fn Fn() {
 	assert!(Database().is_empty());
 }
 
-use Operational::Context::Current::Fn as Current;
-
-use Operational::Context::Database::Fn as Database;
-
-use Operational::Context::Type::Struct as Type;
+use Operational::Context::{
+	Current::Fn as Current,
+	Database::Fn as Database,
+	Type::Struct as Type,
+};

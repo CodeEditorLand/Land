@@ -12,7 +12,9 @@ impl super::Struct {
 	/// Build a receipt.
 	pub fn New(
 		Invocation:super::super::Invocation::Struct,
+
 		Outcome:super::super::Outcome::Enum,
+
 		Evidence:&str,
 	) -> Self {
 		Self { Evidence:Evidence.to_string(), Invocation, Outcome }

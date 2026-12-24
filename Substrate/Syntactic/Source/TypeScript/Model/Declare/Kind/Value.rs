@@ -9,5 +9,7 @@ impl super::Enum {
 
 use std::collections::BTreeSet;
 
-use crate::TypeScript::Model::Value::Enum as Value;
-use crate::TypeScript::Model::Declare::Kind::Enum as Kind;
+use crate::TypeScript::Model::{
+	Declare::Kind::Enum as Kind,
+	Value::Enum as Value,
+};

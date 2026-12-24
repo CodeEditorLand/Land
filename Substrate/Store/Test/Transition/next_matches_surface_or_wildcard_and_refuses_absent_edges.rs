@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `next_matches_surface_or_wildcard_and_refuses_absent_edges` case as authored.
+//! - `Fn` pins the `next_matches_surface_or_wildcard_and_refuses_absent_edges`
+//!   case as authored.
 
 #[test]
 fn Fn() {
@@ -28,17 +29,18 @@ fn Fn() {
 
 	let Rows = vec![Row];
 
-	let Found = Transition::Next::Fn(&Rows, "api", "Native", "Fail")
-		.expect("wildcard surface matches");
-
-	assert_eq!(Found.To, "Emulated");
+	assert_eq!(
+		Transition::Next::Fn(&Rows, "api", "Native", "Fail")
+			.expect("wildcard surface matches")
+			.To,
+		"Emulated"
+	);
 
 	assert!(Transition::Next::Fn(&Rows, "api", "Native", "Nope").is_none());
 
 	assert!(Transition::Next::Fn(&Rows, "api", "Emulated", "Fail").is_none());
 }
 
-use LibraryStore::Lifecycle::Event;
-use LibraryStore::Lifecycle::StateFamily;
-use LibraryStore::Lifecycle::Transition;
+use LibraryStore::Lifecycle::{Event, StateFamily, Transition};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

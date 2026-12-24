@@ -43,7 +43,4 @@ impl<'a> Struct<'a> {
 }
 
 use crate::Transform::Decide::Eligible;
-
-use super::super::Substitute;
-
-use super::Struct;
+use super::{super::Substitute, Struct};

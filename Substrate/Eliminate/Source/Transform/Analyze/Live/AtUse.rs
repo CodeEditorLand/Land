@@ -22,5 +22,4 @@ pub fn Fn(Initializer:&Expr, Use:&Stmt) -> bool {
 
 use syn::{Expr, Stmt};
 
-use super::Collect::CollectFreeIdentifiers;
-use super::Move::IsMovedInStmts;
+use super::{Collect::CollectFreeIdentifiers, Move::IsMovedInStmts};

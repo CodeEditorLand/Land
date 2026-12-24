@@ -13,8 +13,8 @@
 //!
 //! ## Limits
 //!
-//! - Driver: `Kernel::Fix::Run::Fn`; law: idempotent and bounded; gate: `Result` on
-//!   `Oscillates`/`Unsettled`/`Step`.
+//! - Driver: `Kernel::Fix::Run::Fn`; law: idempotent and bounded; gate:
+//!   `Result` on `Oscillates`/`Unsettled`/`Step`.
 //! - Cohesive mechanism: the fold and its single-rule evaluation step.
 
 #[path = "Apply/Evaluate.rs"]
@@ -30,7 +30,8 @@ pub fn Fn(
 	Rules:&[crate::Projection::Rule::Type],
 
 	Budget:usize,
-) -> Result<(Vec<crate::Flow::Rail::Type>, Vec<crate::Flow::Rail::Touch>), String> {
+) -> Result<(Vec<crate::Flow::Rail::Type>, Vec<crate::Flow::Rail::Touch>), String>
+{
 	let Result = Kernel::Fix::Run::Fn(
 		(Existing.to_vec(), Vec::new()),
 		Budget.max(1),
@@ -70,7 +71,8 @@ pub fn Fn(
 					Some(_) => "Changed",
 				};
 
-				let Digest = Operational::Seal::Digest::Fn(&[&One.Target, State]);
+				let Digest =
+					Operational::Seal::Digest::Fn(&[&One.Target, State]);
 
 				match Rails.iter_mut().find(|Each| Each.ID == One.Target) {
 					Some(Each) => {

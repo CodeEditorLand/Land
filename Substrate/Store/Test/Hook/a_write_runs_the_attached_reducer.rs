@@ -21,14 +21,19 @@ fn Fn() {
 	)
 	.expect("write host entry");
 
-	let Keys = LibraryStore::Inventory::Key::Read(&At).expect("keys");
-
-	assert!(!Keys.is_empty(), "the attached Key::Collect reducer ran");
+	assert!(
+		!LibraryStore::Inventory::Key::Read(&At).expect("keys").is_empty(),
+		"the attached Key::Collect reducer ran"
+	);
 
 	let _ = std::fs::remove_file(&At);
 }
 
 use std::path::PathBuf;
+
 use LibraryStore::Flow::Hook;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Hook::Row::Fn as Row;
+
+use crate::Support::{
+	Flow::Hook::Row::Fn as Row,
+	Shared::Scratch::Fn as Scratch,
+};

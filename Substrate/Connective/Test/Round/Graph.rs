@@ -1,6 +1,7 @@
 //! # Connective::Test::Round::Graph: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Graph/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Graph/`; each leaf owns one
+//! test.
 
 #[path = "Graph/Graph_Text_Round_Trips.rs"]
 pub mod Graph_Text_Round_Trips;

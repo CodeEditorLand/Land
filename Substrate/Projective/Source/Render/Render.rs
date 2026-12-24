@@ -23,8 +23,15 @@ pub fn Fn(
 ) -> String {
 	let Cells:Vec<Vec<super::super::Cells::Cell::Enum>> = Rows
 		.iter()
-		.map(|Row| Row.iter().cloned().map(super::super::Cells::Cell::Enum::Auto).collect())
+		.map(|Row| {
+			Row.iter()
+				.cloned()
+				.map(super::super::Cells::Cell::Enum::Auto)
+				.collect()
+		})
 		.collect();
 
-	super::super::Cells::Render_Cells::Fn(Element, Title, Revision, Headers, &Cells)
+	super::super::Cells::Render_Cells::Fn(
+		Element, Title, Revision, Headers, &Cells,
+	)
 }

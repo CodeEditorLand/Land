@@ -7,8 +7,11 @@
 pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 	let Stored = S!(crate::Flow::Reducer::Read(Store) |> Default);
 
-	let Row =
-		if Stored.is_empty() { crate::Flow::Reducer::Defaults() } else { Stored };
+	let Row = if Stored.is_empty() {
+		crate::Flow::Reducer::Defaults()
+	} else {
+		Stored
+	};
 
 	let Defaults = crate::Flow::Reducer::Defaults();
 

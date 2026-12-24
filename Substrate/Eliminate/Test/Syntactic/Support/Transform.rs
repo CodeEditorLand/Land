@@ -6,10 +6,11 @@ pub fn Fn(Source:&str) -> String {
 	transform_with(Source, Options::Struct::Default())
 }
 
-use Eliminate::Contract::Options;
-use Eliminate::Transform;
+use Eliminate::{Contract::Options, Transform};
 
-use crate::Support::TransformWith::Fn as transform_with;
-use crate::Support::Norm::Fn as norm;
-use crate::Support::AssertEliminates::Fn as assert_eliminates;
-use crate::Support::AssertUnchanged::Fn as assert_unchanged;
+use crate::Support::{
+	AssertEliminates::Fn as assert_eliminates,
+	AssertUnchanged::Fn as assert_unchanged,
+	Norm::Fn as norm,
+	TransformWith::Fn as transform_with,
+};

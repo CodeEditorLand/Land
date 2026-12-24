@@ -6,8 +6,11 @@
 
 /// The active selection `Check::Run` reads.
 pub fn Fn(At:&Path) {
-	LibraryStore::Contract::Capability::Write(At, &LibraryStore::Contract::Capability::Defaults())
-		.expect("capabilities");
+	LibraryStore::Contract::Capability::Write(
+		At,
+		&LibraryStore::Contract::Capability::Defaults(),
+	)
+	.expect("capabilities");
 
 	LibraryStore::Contract::Composition::Write(
 		At,
@@ -15,12 +18,18 @@ pub fn Fn(At:&Path) {
 	)
 	.expect("compositions");
 
-	LibraryStore::Contract::Selection::Write(At, &LibraryStore::Contract::Selection::Defaults())
-		.expect("selection");
+	LibraryStore::Contract::Selection::Write(
+		At,
+		&LibraryStore::Contract::Selection::Defaults(),
+	)
+	.expect("selection");
 }
 
 use std::path::Path;
-use LibraryStore::Build::Check;
-use LibraryStore::Interface::Dialect;
-use LibraryStore::Interface::Export;
+
+use LibraryStore::{
+	Build::Check,
+	Interface::{Dialect, Export},
+};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

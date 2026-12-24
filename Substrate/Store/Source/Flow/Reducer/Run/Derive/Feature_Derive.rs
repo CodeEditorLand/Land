@@ -32,15 +32,18 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 			.join(";"),
 	);
 
-	let Seq = crate::Flow::Reduction::Append::Fn(Store, "Feature::Derive", &Digest, &[])?;
-
 	Ok(format!(
 		"derive Feature::Derive -> {} feature(s), {} hole(s) \
 		 [{}], reduction {:?}",
 		Rows.len(),
 		Holes.len(),
 		Holes.join(", "),
-		Seq
+		crate::Flow::Reduction::Append::Fn(
+			Store,
+			"Feature::Derive",
+			&Digest,
+			&[]
+		)?
 	))
 }
 

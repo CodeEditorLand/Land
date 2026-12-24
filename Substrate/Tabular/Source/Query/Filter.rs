@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Allows::Fn` MUST evaluate a conjunction of `Field=Value` and `Field!=Value`
-//!   terms; a malformed term MUST return `false`.
+//! - `Allows::Fn` MUST evaluate a conjunction of `Field=Value` and
+//!   `Field!=Value` terms; a malformed term MUST return `false`.
 //! - `Field`/`Expected` MUST be non-empty; a missing field MUST fail the term.
 //!
 //! ## Limits

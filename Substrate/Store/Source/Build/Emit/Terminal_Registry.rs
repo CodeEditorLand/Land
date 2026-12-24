@@ -1,9 +1,8 @@
 //! # LibraryStore::Build::Emit::Terminal_Registry
 
-/// Render the terminal-state registry from `LibraryStore::Lifecycle::Terminal` rows.
-pub fn Fn(
-	Rows:&[crate::Lifecycle::Terminal::Type],
-) -> Result<String, String> {
+/// Render the terminal-state registry from `LibraryStore::Lifecycle::Terminal`
+/// rows.
+pub fn Fn(Rows:&[crate::Lifecycle::Terminal::Type]) -> Result<String, String> {
 	let Entries = Rows.iter().map(|Each| {
 		let (ID, Owner, Kind, Trigger, Code, Gate) = (
 			&Each.ID,
@@ -19,17 +18,18 @@ pub fn Fn(
 		quote!((#ID, #Owner, #Kind, #Trigger, #Code, &[#(#Cleanup),*], #Gate))
 	});
 
-	let Tokens = quote! {
-		pub const TERMINALS:&[(&str, &str, &str, &str, &str, &[&str], &str)] = &[#(#Entries),*];
-
-		pub fn Terminal(ID:&str) -> Option<&'static (&'static str, &'static str, &'static str, &'static str, &'static str, &'static [&'static str], &'static str)> {
-			TERMINALS.iter().find(|Each| Each.0 == ID)
-		}
-	};
-
 	use quote::quote;
 
-	Render_Header::Fn(Tokens, &Header_Asset::Fn(Terminal_Header_Text::Const))
+	Render_Header::Fn(
+		quote! {
+			pub const TERMINALS:&[(&str, &str, &str, &str, &str, &[&str], &str)] = &[#(#Entries),*];
+
+			pub fn Terminal(ID:&str) -> Option<&'static (&'static str, &'static str, &'static str, &'static str, &'static str, &'static [&'static str], &'static str)> {
+				TERMINALS.iter().find(|Each| Each.0 == ID)
+			}
+		},
+		&Header_Asset::Fn(Terminal_Header_Text::Const),
+	)
 }
 
 use super::*;

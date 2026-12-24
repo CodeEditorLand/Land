@@ -1,6 +1,7 @@
 //! # Lexical::Test::Folder::Template: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Template/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Template/`; each leaf owns one
+//! test.
 
 #[path = "Template/Argument_Turns_Enclosing_Parameters_Into_Holes.rs"]
 pub mod Argument_Turns_Enclosing_Parameters_Into_Holes;

@@ -26,7 +26,9 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 			Ok(Expression::new_boolean_literal(SPAN, *Value, &Builder))
 		},
 
-		Model::Value::Enum::Null => Ok(Expression::new_null_literal(SPAN, &Builder)),
+		Model::Value::Enum::Null => {
+			Ok(Expression::new_null_literal(SPAN, &Builder))
+		},
 
 		Model::Value::Enum::Array(Items)
 		| Model::Value::Enum::Array_Inline(Items)
@@ -130,6 +132,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -159,9 +162,13 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Build::Build_Array::Fn as Build_Array;
-use crate::TypeScript::Machine::Build::Build_Object::Fn as Build_Object;
-use crate::TypeScript::Machine::Build::Parse_Expression::Fn as Parse_Expression;
-use crate::TypeScript::Machine::Build::Build_Type::Fn as Build_Type;
-use crate::TypeScript::Machine::Build::Parse_Type::Fn as Parse_Type;
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::{
+	Machine::Build::{
+		Build_Array::Fn as Build_Array,
+		Build_Object::Fn as Build_Object,
+		Build_Type::Fn as Build_Type,
+		Parse_Expression::Fn as Parse_Expression,
+		Parse_Type::Fn as Parse_Type,
+	},
+	Model,
+};

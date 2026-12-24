@@ -1,7 +1,9 @@
 //! # Syntactic::TypeScript::Machine::Convert::From_Type: From_Type
 
 /// Read one parsed type tail back into a model type.
-pub(in crate::TypeScript::Machine) fn Fn(Type:&TSType<'_>) -> Option<Model::Type::Enum> {
+pub(in crate::TypeScript::Machine) fn Fn(
+	Type:&TSType<'_>,
+) -> Option<Model::Type::Enum> {
 	match Type {
 		TSType::TSTypeReference(Ref) => {
 			let Name = match &Ref.type_name {
@@ -54,7 +56,9 @@ pub(in crate::TypeScript::Machine) fn Fn(Type:&TSType<'_>) -> Option<Model::Type
 			Some(Model::Type::Enum::Named("boolean".to_string()))
 		},
 
-		TSType::TSAnyKeyword(_) => Some(Model::Type::Enum::Named("any".to_string())),
+		TSType::TSAnyKeyword(_) => {
+			Some(Model::Type::Enum::Named("any".to_string()))
+		},
 
 		TSType::TSUnknownKeyword(_) => {
 			Some(Model::Type::Enum::Named("unknown".to_string()))
@@ -115,7 +119,9 @@ pub(in crate::TypeScript::Machine) fn Fn(Type:&TSType<'_>) -> Option<Model::Type
 		TSType::TSLiteralType(Literal) => {
 			match &Literal.literal {
 				TSLiteral::StringLiteral(Text) => {
-					Some(Model::Type::Enum::Literal(Text.value.as_str()?.to_string()))
+					Some(Model::Type::Enum::Literal(
+						Text.value.as_str()?.to_string(),
+					))
 				},
 
 				_ => None,
@@ -127,6 +133,7 @@ pub(in crate::TypeScript::Machine) fn Fn(Type:&TSType<'_>) -> Option<Model::Type
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -156,4 +163,4 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::Model;

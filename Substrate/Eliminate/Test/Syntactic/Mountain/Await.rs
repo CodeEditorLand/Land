@@ -1,6 +1,7 @@
 //! # Eliminate::Test::Syntactic::Mountain::Await: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Await/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Await/`; each leaf owns one
+//! test.
 
 #[path = "Await/PayloadInlinesIntoAwaitCall.rs"]
 pub mod PayloadInlinesIntoAwaitCall;

@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `replay_derives_the_delta_rows_and_final_state` case as authored.
+//! - `Fn` pins the `replay_derives_the_delta_rows_and_final_state` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -69,7 +70,6 @@ fn Fn() {
 	}
 }
 
-use LibraryStore::Lifecycle::Delta;
-use LibraryStore::Lifecycle::State;
-use crate::Support::Lifecycle::State::Start::Fn as Start;
-use crate::Support::Lifecycle::State::Step::Fn as Step;
+use LibraryStore::Lifecycle::{Delta, State};
+
+use crate::Support::Lifecycle::State::{Start::Fn as Start, Step::Fn as Step};

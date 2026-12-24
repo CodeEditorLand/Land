@@ -7,9 +7,7 @@ pub fn Fn(Store:&std::path::Path, Session:&str) -> Result<String, String> {
 
 	for Each in Read(Store)?.into_iter().filter(|Each| Each.Session == Session)
 	{
-		let Line = S!(Try(serde_json::to_string(&Each)))?;
-
-		Out.Line(&Line);
+		Out.Line(&S!(Try(serde_json::to_string(&Each)))?);
 	}
 
 	Ok(Out.Finish())

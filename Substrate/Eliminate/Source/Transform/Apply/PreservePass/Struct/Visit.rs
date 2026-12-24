@@ -38,5 +38,4 @@ impl<'a, 'ast> Visit<'ast> for Struct<'a> {
 use syn::visit::{self, Visit};
 
 use crate::Transform::Decide::Eligible;
-
 use super::Struct;

@@ -22,6 +22,7 @@ pub fn Fn() -> Proposal::Type {
 }
 
 use std::path::Path;
-use LibraryStore::Interface::Proposal;
-use LibraryStore::Interface::Reading;
+
+use LibraryStore::Interface::{Proposal, Reading};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

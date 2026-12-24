@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `due_returns_only_the_rows_at_or_before_now` case as authored.
+//! - `Fn` pins the `due_returns_only_the_rows_at_or_before_now` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -27,6 +28,10 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
+
 use LibraryStore::Flow::Schedule;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Schedule::Row::Fn as Row;
+
+use crate::Support::{
+	Flow::Schedule::Row::Fn as Row,
+	Shared::Scratch::Fn as Scratch,
+};

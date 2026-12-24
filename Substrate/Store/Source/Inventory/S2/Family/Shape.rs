@@ -121,4 +121,3 @@ pub mod Defaults_Decl;
 
 #[path = "Shape/S2Root.rs"]
 pub mod S2Root;
-

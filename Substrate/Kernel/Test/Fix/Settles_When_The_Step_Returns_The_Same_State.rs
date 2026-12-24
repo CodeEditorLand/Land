@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fix` stops when the step returns the same state and reports
-//!   `Ok((<State>, <Passes>))`.
+//! - `Fix` stops when the step returns the same state and reports `Ok((<State>,
+//!   <Passes>))`.
 
 #[test]
 fn Fn() {

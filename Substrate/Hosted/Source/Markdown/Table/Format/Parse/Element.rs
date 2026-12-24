@@ -9,7 +9,9 @@
 //! - Tolerant attribute scan; no validation of attribute names.
 
 /// The element one start tag opens.
-pub(in crate::Markdown::Table::Format) fn Fn(Body:&str) -> super::super::Markup::Node::Struct {
+pub(in crate::Markdown::Table::Format) fn Fn(
+	Body:&str,
+) -> super::super::Markup::Node::Struct {
 	let Bytes = Body.as_bytes();
 
 	let mut At = 0usize;

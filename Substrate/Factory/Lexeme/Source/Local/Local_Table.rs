@@ -29,10 +29,7 @@ pub(super) fn Fn(Name:&str) -> Result<Rc<Table>, String> {
 	})
 }
 
-use std::{
-	path::Path,
-	rc::Rc,
-};
+use std::{path::Path, rc::Rc};
 
 use Lexical::Pipeline::Table::Struct as Table;
 

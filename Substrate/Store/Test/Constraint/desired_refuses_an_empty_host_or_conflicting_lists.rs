@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `desired_refuses_an_empty_host_or_conflicting_lists` case as authored.
+//! - `Fn` pins the `desired_refuses_an_empty_host_or_conflicting_lists` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -15,8 +16,10 @@ fn Fn() {
 		.next()
 		.expect("default constraint row");
 
-	let No_Host =
-		LibraryStore::Contract::Constraint::Type { Host:String::new(), ..Base.clone() };
+	let No_Host = LibraryStore::Contract::Constraint::Type {
+		Host:String::new(),
+		..Base.clone()
+	};
 
 	let Error = LibraryStore::Contract::Constraint::Write(&Store, &[No_Host])
 		.expect_err("an empty host is refused at write");

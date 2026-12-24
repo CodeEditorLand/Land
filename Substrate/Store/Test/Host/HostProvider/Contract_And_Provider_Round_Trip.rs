@@ -8,13 +8,22 @@
 fn Fn() {
 	let At = Scratch("host-provider");
 
-	Host::Declaration::Contract::Write(&At, &Host::Declaration::Contract::Defaults())
-		.expect("writes contracts");
+	Host::Declaration::Contract::Write(
+		&At,
+		&Host::Declaration::Contract::Defaults(),
+	)
+	.expect("writes contracts");
 
-	Host::Dispersion::Provider::Write(&At, &Host::Dispersion::Provider::Defaults())
-		.expect("writes providers");
+	Host::Dispersion::Provider::Write(
+		&At,
+		&Host::Dispersion::Provider::Defaults(),
+	)
+	.expect("writes providers");
 
-	assert_eq!(Host::Declaration::Contract::Read(&At).expect("reads contracts").len(), 1);
+	assert_eq!(
+		Host::Declaration::Contract::Read(&At).expect("reads contracts").len(),
+		1
+	);
 
 	let Back = Host::Dispersion::Provider::Read(&At).expect("reads providers");
 
@@ -26,6 +35,10 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::HostProvider::Provider::Fn as Provider;
+
+use crate::Support::{
+	Interface::HostProvider::Provider::Fn as Provider,
+	Shared::Scratch::Fn as Scratch,
+};

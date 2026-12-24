@@ -47,7 +47,8 @@ pub fn Fn(
 		Verification:format!("ports:{}", From.Ports.join(",")),
 	};
 
-	Out.Digest = crate::Interface::Host::Dispersion::Substitution::Digest_For::Fn(&Out);
+	Out.Digest =
+		crate::Interface::Host::Dispersion::Substitution::Digest_For::Fn(&Out);
 
 	Ok(Out)
 }

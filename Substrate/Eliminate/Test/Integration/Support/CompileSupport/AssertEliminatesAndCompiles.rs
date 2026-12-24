@@ -5,15 +5,7 @@
 //! `Preamble` is prepended to the transformed source before compilation
 //! (use it to define mock types/functions referenced by the snippet).
 
-pub fn Fn(
-	Input:&str,
-
-	Expected:&str,
-
-	Preamble:&str,
-
-	Label:&str,
-) {
+pub fn Fn(Input:&str, Expected:&str, Preamble:&str, Label:&str) {
 	assert_eliminates(Input, Expected);
 
 	Compile(
@@ -27,14 +19,19 @@ pub fn Fn(
 	);
 }
 
-use Eliminate::Contract::Options;
-use Eliminate::Transform;
+use Eliminate::{Contract::Options, Transform};
 
-use crate::Support::TransformSupport::Transform::Fn as transform;
-use crate::Support::TransformSupport::TransformWith::Fn as transform_with;
-use crate::Support::TransformSupport::Norm::Fn as norm;
-use crate::Support::TransformSupport::AssertEliminates::Fn as assert_eliminates;
-use crate::Support::TransformSupport::AssertUnchanged::Fn as assert_unchanged;
-use crate::Support::CompileSupport::ScratchDir::Struct as ScratchDir;
-use crate::Support::CompileSupport::Compile::Fn as Compile;
-use crate::Support::CompileSupport::AssertUnchangedAndCompiles::Fn as assert_unchanged_and_compiles;
+use crate::Support::{
+	CompileSupport::{
+		AssertUnchangedAndCompiles::Fn as assert_unchanged_and_compiles,
+		Compile::Fn as Compile,
+		ScratchDir::Struct as ScratchDir,
+	},
+	TransformSupport::{
+		AssertEliminates::Fn as assert_eliminates,
+		AssertUnchanged::Fn as assert_unchanged,
+		Norm::Fn as norm,
+		Transform::Fn as transform,
+		TransformWith::Fn as transform_with,
+	},
+};

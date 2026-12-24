@@ -9,6 +9,4 @@ fn Fn() {
 	assert!(Out.matches("use(A);").count() >= 2, "got: {Out}");
 }
 
-use crate::Stage::TypeScript::*;
-
-use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;
+use crate::Stage::TypeScript::{Tests::Support::Run::Fn as Run, *};

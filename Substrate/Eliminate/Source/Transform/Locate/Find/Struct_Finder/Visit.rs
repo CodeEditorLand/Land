@@ -374,9 +374,8 @@ use syn::{
 	visit::{self, Visit},
 };
 
-use crate::Transform::Analyze::{Count, Live};
-use crate::Transform::Decide::Paren;
-
-use super::super::Struct as Located;
-
-use super::Struct;
+use crate::Transform::{
+	Analyze::{Count, Live},
+	Decide::Paren,
+};
+use super::{super::Struct as Located, Struct};

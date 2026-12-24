@@ -25,13 +25,15 @@ pub fn Fn<T:DeserializeOwned>(
 					let (RowKey, Bytes) =
 						Each.map_err(|Problem| format!("{Problem}"))?;
 
-					let One:T = serde_json::from_slice(Bytes.value()).map_err(
-						|Problem| {
+					Out.push({
+						let Eliminated:T = serde_json::from_slice(
+							Bytes.value(),
+						)
+						.map_err(|Problem| {
 							format!("row `{}`: {Problem}", RowKey.value())
-						},
-					)?;
-
-					Out.push(One);
+						})?;
+						Eliminated
+					});
 				}
 			}
 
@@ -47,11 +49,13 @@ pub fn Fn<T:DeserializeOwned>(
 				let (RowKey, Bytes) =
 					Each.map_err(|Problem| format!("{Problem}"))?;
 
-				let One:T = serde_json::from_slice(Bytes.value()).map_err(
-					|Problem| format!("row `{}`: {Problem}", RowKey.value()),
-				)?;
-
-				Out.push(One);
+				Out.push({
+					let Eliminated:T = serde_json::from_slice(Bytes.value())
+						.map_err(|Problem| {
+							format!("row `{}`: {Problem}", RowKey.value())
+						})?;
+					Eliminated
+				});
 			}
 		}
 	}

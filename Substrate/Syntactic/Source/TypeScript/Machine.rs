@@ -2,48 +2,54 @@
 //!
 //! ## Contract
 //!
-//! - `Contract::State::Enum`: the explicit TypeScript lifecycle `Read`, `Compose`, `Validate`,
-//!   `Render`, `Diff`, `Commit` and `Check`.
-//! - `Machine::Struct::Read(Text) -> Result<Machine::Struct, String>`: parse one module with OXC, refuse
-//!   parse diagnostics, collect the `Model::Source::Struct` inventory and refuse a
-//!   duplicate declaration; the machine enters `Compose`.
-//! - `Machine::Struct::Compose(Name, Value)`: check symbol, duplicate and schema
-//!   collisions through `Model::Source::Check` and append one `Model::Declare::Patch::Struct`.
-//! - `Machine::Struct::Validate()`: re-check the whole source and every patch and enter
-//!   `Validate`.
-//! - `Machine::Struct::Render()`: replace an existing declaration's initialiser at its
-//!   OXC span with the typed value built as an OXC AST expression and rendered
-//!   by `oxc_codegen`, append a new declaration, re-parse the result and
-//!   round-trip every patch back to its `Model::Value::Enum`; enter `Render`.
-//! - `Machine::Struct::Read`/`Compose`/`Render` also patch an `export default <expr>`
-//!   declaration under the name `default` and the `AsConst`/`Satisfies` value
-//!   wrappers: `Satisfies` parses its `Model::Type::Enum` tail with OXC, renders
-//!   `<value> as const satisfies <tail>` and round-trips the tail back.
-//! - `Machine::Struct::Diff()`: compare the rendered bytes with the source and enter
-//!   `Diff`.
-//! - `Machine::Struct::Commit(DryRun)`: return the `Commit` effect intent (`Changed`,
-//!   `Bytes`, `Write`) and enter `Commit`, or `Check` in a dry run; it MUST NOT
-//!   write a file (mechanism: no filesystem import in this module).
+//! - `Contract::State::Enum`: the explicit TypeScript lifecycle `Read`,
+//!   `Compose`, `Validate`, `Render`, `Diff`, `Commit` and `Check`.
+//! - `Machine::Struct::Read(Text) -> Result<Machine::Struct, String>`: parse
+//!   one module with OXC, refuse parse diagnostics, collect the
+//!   `Model::Source::Struct` inventory and refuse a duplicate declaration; the
+//!   machine enters `Compose`.
+//! - `Machine::Struct::Compose(Name, Value)`: check symbol, duplicate and
+//!   schema collisions through `Model::Source::Check` and append one
+//!   `Model::Declare::Patch::Struct`.
+//! - `Machine::Struct::Validate()`: re-check the whole source and every patch
+//!   and enter `Validate`.
+//! - `Machine::Struct::Render()`: replace an existing declaration's initialiser
+//!   at its OXC span with the typed value built as an OXC AST expression and
+//!   rendered by `oxc_codegen`, append a new declaration, re-parse the result
+//!   and round-trip every patch back to its `Model::Value::Enum`; enter
+//!   `Render`.
+//! - `Machine::Struct::Read`/`Compose`/`Render` also patch an `export default
+//!   <expr>` declaration under the name `default` and the `AsConst`/`Satisfies`
+//!   value wrappers: `Satisfies` parses its `Model::Type::Enum` tail with OXC,
+//!   renders `<value> as const satisfies <tail>` and round-trips the tail back.
+//! - `Machine::Struct::Diff()`: compare the rendered bytes with the source and
+//!   enter `Diff`.
+//! - `Machine::Struct::Commit(DryRun)`: return the `Commit` effect intent
+//!   (`Changed`, `Bytes`, `Write`) and enter `Commit`, or `Check` in a dry run;
+//!   it MUST NOT write a file (mechanism: no filesystem import in this module).
 //! - `MUST` preserve authored text outside a replaced initialiser: only the
-//!   initialiser span is rewritten (mechanism: `Apply::Replace::Fn` slices the parsed
-//!   span).
+//!   initialiser span is rewritten (mechanism: `Apply::Replace::Fn` slices the
+//!   parsed span).
 //! - `MUST` never hand-build TypeScript in a generator: every generated value
 //!   and type is built as an OXC AST node and rendered by `oxc_codegen`, and
-//!   every rendered module is parsed and emitted by OXC (mechanism: `Build::Fn`,
-//!   `Build_Type::Fn`, `Value_Text::Fn`, `Type_Text::Fn` and `Module::Fn`).
-//! - `Machine::Struct::Module(&Model::Module::Struct)`: parse a module skeleton assembled from
-//!   verbatim `Text` sections and typed `Model::Declare::Patch::Struct`,
-//!   `Model::Declare::Type_Decl::Struct` and `Model::Declare::Import_Decl::Struct`
-//!   rows (consts, type aliases, interfaces, imports and `declare var`), apply
-//!   each typed value/type/member to its OXC AST node, emit the program with
-//!   `oxc_codegen` and refuse diagnostics and duplicate names, then type-check
-//!   the rendered module through `Validate::Gate::Fn`; `Module_At` takes the real
-//!   target path so relative imports resolve.
-//! - `Machine::Struct::Declare(Text)`: parse one authored `declare var Name: Type;`
-//!   declaration into a typed `Patch`; it is type-checked in the context of the
-//!   whole module `Module` renders.
-//! - `Entry::Run::Fn`/`Entry::Run_At::Fn`: read, compose, validate, render, diff and type-check one
-//!   module through `Validate::Gate::Fn`; `Run_At` takes the real target path.
+//!   every rendered module is parsed and emitted by OXC (mechanism:
+//!   `Build::Fn`, `Build_Type::Fn`, `Value_Text::Fn`, `Type_Text::Fn` and
+//!   `Module::Fn`).
+//! - `Machine::Struct::Module(&Model::Module::Struct)`: parse a module skeleton
+//!   assembled from verbatim `Text` sections and typed
+//!   `Model::Declare::Patch::Struct`, `Model::Declare::Type_Decl::Struct` and
+//!   `Model::Declare::Import_Decl::Struct` rows (consts, type aliases,
+//!   interfaces, imports and `declare var`), apply each typed value/type/member
+//!   to its OXC AST node, emit the program with `oxc_codegen` and refuse
+//!   diagnostics and duplicate names, then type-check the rendered module
+//!   through `Validate::Gate::Fn`; `Module_At` takes the real target path so
+//!   relative imports resolve.
+//! - `Machine::Struct::Declare(Text)`: parse one authored `declare var Name:
+//!   Type;` declaration into a typed `Patch`; it is type-checked in the context
+//!   of the whole module `Module` renders.
+//! - `Entry::Run::Fn`/`Entry::Run_At::Fn`: read, compose, validate, render,
+//!   diff and type-check one module through `Validate::Gate::Fn`; `Run_At`
+//!   takes the real target path.
 //! - Refuses a state transition out of order, a missing declaration, a
 //!   declaration without an initialiser and a round-trip mismatch (mechanism:
 //!   `Result`).
@@ -58,13 +64,14 @@
 //!   annotation; the caller supplies the annotation in the authored skeleton or
 //!   patches an existing declaration.
 //! - `Module`/`Module_At` still assemble a parse skeleton
-//!   (`Render::Declaration_Source::Fn`, `Render::Module_Source::Fn`) for declaration shells (doc
-//!   comments and the declaration keyword/name) because OXC attaches comments
-//!   to parser-assigned node IDs; every generated value, type, member,
-//!   interface body, type alias and import is applied to the parsed AST and the
-//!   whole module is emitted by `oxc_codegen`, so no generated value, type,
-//!   member or import is hand-printed. The skeleton is the documented residual
-//!   until a comment-preserving direct-AST module builder exists.
+//!   (`Render::Declaration_Source::Fn`, `Render::Module_Source::Fn`) for
+//!   declaration shells (doc comments and the declaration keyword/name) because
+//!   OXC attaches comments to parser-assigned node IDs; every generated value,
+//!   type, member, interface body, type alias and import is applied to the
+//!   parsed AST and the whole module is emitted by `oxc_codegen`, so no
+//!   generated value, type, member or import is hand-printed. The skeleton is
+//!   the documented residual until a comment-preserving direct-AST module
+//!   builder exists.
 //! - Does not write, format or stamp provenance; the caller hands `Commit` to
 //!   the Store generation effect and `Eliminate::Stage::Emit` owns the write.
 //!
@@ -110,6 +117,7 @@ pub struct Struct {
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -139,5 +147,4 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Contract::State::Enum as State;
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::{Machine::Contract::State::Enum as State, Model};

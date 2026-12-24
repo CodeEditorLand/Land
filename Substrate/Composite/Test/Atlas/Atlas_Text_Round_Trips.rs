@@ -11,6 +11,9 @@ fn Fn() {
 	assert_eq!(Each.Digest, Parsed.Digest);
 }
 
-use Composite::Structure::Atlas::{Atlas::Struct as Atlas, Node::Struct as Node};
+use Composite::Structure::Atlas::{
+	Atlas::Struct as Atlas,
+	Node::Struct as Node,
+};
 
 use crate::Support::Sample::Fn as Sample;

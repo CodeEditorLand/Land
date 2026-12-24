@@ -2,14 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `from_unknown_workbench_is_refused_by_name` case as authored.
+//! - `Fn` pins the `from_unknown_workbench_is_refused_by_name` case as
+//!   authored.
 
 #[test]
 fn Fn() {
 	let Features = vec![(String::from("tauri_ipc"), true)];
 
-	let Error = LibraryStore::Contract::Constraint::From::Fn("Widget", &Features)
-		.expect_err("an unknown workbench is refused");
+	let Error =
+		LibraryStore::Contract::Constraint::From::Fn("Widget", &Features)
+			.expect_err("an unknown workbench is refused");
 
 	assert!(
 		Error.contains("Widget"),

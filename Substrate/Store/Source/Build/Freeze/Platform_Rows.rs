@@ -5,52 +5,47 @@
 pub(super) fn Fn(Variant:&str) -> Vec<Type> {
 	let OS = std::env::consts::OS;
 
-	let Mac = OS == "macos";
+	{
+		let Eliminated:[(&str, bool); 11] = [
+			("isWindows", OS == "windows"),
+			("isMacintosh", OS == "macos"),
+			("isLinux", OS == "linux"),
+			("isLinuxSnap", false),
+			("isChromeOS", false),
+			("isNative", true),
+			("isElectron", false),
+			("isWeb", false),
+			("isIOS", false),
+			("isMobile", false),
+			("isCI", false),
+		];
+		Eliminated
+	}
+	.iter()
+	.map(|(Key, Value)| {
+		let mut Row = Type {
+			Derivation:format!("platform.ts/host/{OS}"),
 
-	let Windows = OS == "windows";
+			Digest:String::new(),
 
-	let Linux = OS == "linux";
+			ID:format!("{Variant}/Platform/vs/base/common/platform/{Key}"),
 
-	let Flags:[(&str, bool); 11] = [
-		("isWindows", Windows),
-		("isMacintosh", Mac),
-		("isLinux", Linux),
-		("isLinuxSnap", false),
-		("isChromeOS", false),
-		("isNative", true),
-		("isElectron", false),
-		("isWeb", false),
-		("isIOS", false),
-		("isMobile", false),
-		("isCI", false),
-	];
+			Key:Key.to_string(),
 
-	Flags
-		.iter()
-		.map(|(Key, Value)| {
-			let mut Row = Type {
-				Derivation:format!("platform.ts/host/{OS}"),
+			Kind:"Platform".to_string(),
 
-				Digest:String::new(),
+			Target:"vs/base/common/platform".to_string(),
 
-				ID:format!("{Variant}/Platform/vs/base/common/platform/{Key}"),
+			Value:Value.to_string(),
 
-				Key:Key.to_string(),
+			Variant:Variant.to_string(),
+		};
 
-				Kind:"Platform".to_string(),
+		Row.Digest = Digest_For::Fn(&Row);
 
-				Target:"vs/base/common/platform".to_string(),
-
-				Value:Value.to_string(),
-
-				Variant:Variant.to_string(),
-			};
-
-			Row.Digest = Digest_For::Fn(&Row);
-
-			Row
-		})
-		.collect()
+		Row
+	})
+	.collect()
 }
 
 use super::*;

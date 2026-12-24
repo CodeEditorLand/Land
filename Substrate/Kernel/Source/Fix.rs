@@ -20,8 +20,8 @@
 //! - No side effects: `<Step>` owns I/O and writes; the driver only sequences
 //!   passes and counts them.
 //! - Not every fold is a fixed point: `Connective::Fold` and
-//!   `Lexical::Declare::Folder`
-//!   are single-pass folds and do not use this driver.
+//!   `Lexical::Declare::Folder` are single-pass folds and do not use this
+//!   driver.
 //!
 //! Schema index: this file declares its children and holds no definition of its
 //! own.

@@ -25,7 +25,9 @@ impl<'ast> Visit<'ast> for Struct {
 	}
 }
 
-use syn::spanned::Spanned;
-use syn::visit::{self, Visit};
+use syn::{
+	spanned::Spanned,
+	visit::{self, Visit},
+};
 
 use super::Struct;

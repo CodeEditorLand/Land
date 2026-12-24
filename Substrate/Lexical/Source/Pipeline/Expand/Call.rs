@@ -43,7 +43,8 @@ pub(in crate::Pipeline::Expand) fn Fn(
 
 use proc_macro2::Span;
 
-use crate::Lexeme::Piece::Text::Normalize::Fn as Normalize;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Pipeline::Table::Struct as Table;
-use crate::Declare::Folder::Substitute as Substitute;
+use crate::{
+	Declare::Folder::Substitute,
+	Lexeme::Piece::{Enum as Piece, Text::Normalize::Fn as Normalize},
+	Pipeline::Table::Struct as Table,
+};

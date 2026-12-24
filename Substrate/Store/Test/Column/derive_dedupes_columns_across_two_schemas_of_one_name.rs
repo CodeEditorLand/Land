@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `derive_dedupes_columns_across_two_schemas_of_one_name` case as authored.
+//! - `Fn` pins the `derive_dedupes_columns_across_two_schemas_of_one_name` case
+//!   as authored.
 
 #[test]
 fn Fn() {
@@ -61,9 +62,7 @@ fn Fn() {
 
 	assert_eq!(Rows.len(), 3, "one column per table/name, no duplicate key");
 
-	let Count = Column::Write(&At, &Rows).expect("writes deduped columns");
-
-	assert_eq!(Count, 3);
+	assert_eq!(Column::Write(&At, &Rows).expect("writes deduped columns"), 3);
 
 	let Names:Vec<String> = Column::Columns::Fn(&At, "Position")
 		.expect("columns")
@@ -77,7 +76,10 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
-use LibraryStore::Projection::Column;
-use LibraryStore::Contract::Schema;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Projection::Column::Member::Fn as Member;
+
+use LibraryStore::{Contract::Schema, Projection::Column};
+
+use crate::Support::{
+	Projection::Column::Member::Fn as Member,
+	Shared::Scratch::Fn as Scratch,
+};

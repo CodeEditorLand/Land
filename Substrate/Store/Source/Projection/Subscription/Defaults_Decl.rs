@@ -19,7 +19,9 @@ pub(super) fn Fn() -> Vec<Type> {
 			"cfg:CommandRelay",
 			"Capability/CommandRelay",
 			"Cfg",
-			&Compositional::Cfg::Capability::Capability_Flag::Fn("CommandRelay"),
+			&Compositional::Cfg::Capability::Capability_Flag::Fn(
+				"CommandRelay",
+			),
 		),
 		Row(
 			"cfg:Window",
@@ -31,7 +33,9 @@ pub(super) fn Fn() -> Vec<Type> {
 			"cfg:DocumentService",
 			"Capability/DocumentService",
 			"Cfg",
-			&Compositional::Cfg::Capability::Capability_Flag::Fn("DocumentService"),
+			&Compositional::Cfg::Capability::Capability_Flag::Fn(
+				"DocumentService",
+			),
 		),
 		Row(
 			"projection:Rails",

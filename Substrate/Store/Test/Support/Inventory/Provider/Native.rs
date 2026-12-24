@@ -36,6 +36,7 @@ pub fn Fn() -> Provider::Type {
 }
 
 use std::path::Path;
-use LibraryStore::Inventory::Provider;
-use LibraryStore::Lifecycle::Transition;
+
+use LibraryStore::{Inventory::Provider, Lifecycle::Transition};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

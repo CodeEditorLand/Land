@@ -13,4 +13,4 @@ pub struct Struct {
 	pub Template:Vec<Piece::Enum>,
 }
 
-use crate::Lexeme::Piece as Piece;
+use crate::Lexeme::Piece;

@@ -105,4 +105,3 @@ pub mod Transition;
 
 #[path = "Candidate/Admitted.rs"]
 pub mod Admitted;
-

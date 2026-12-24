@@ -12,7 +12,11 @@ pub fn Fn(Database:&dyn Database::Trait::Trait, Input:Table::Struct) -> usize {
 }
 
 use std::sync::atomic::{AtomicUsize, Ordering};
+
 use salsa::Setter;
-use LibraryStore::Runtime::Publish::Published::Struct as Published;
-use LibraryStore::Inventory::Query::{Artefact, Cfg, Database, Table};
+use LibraryStore::{
+	Inventory::Query::{Artefact, Cfg, Database, Table},
+	Runtime::Publish::Published::Struct as Published,
+};
+
 use super::Runs::Const as RUNS;

@@ -17,6 +17,7 @@ use std::path::{Path, PathBuf};
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use quote::quote;
 
-use crate::Build::Build::Struct as Build;
-
-use crate::Environment::Root::Root_Files::Const as Root_Files;
+use crate::{
+	Build::Build::Struct as Build,
+	Environment::Root::Root_Files::Const as Root_Files,
+};

@@ -2,15 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `Spatial::Cell::Region::Cover::Fn(<Cells>)` MUST sort and deduplicate valid 16-hex
-//!   cells and MUST ignore invalid ones.
-//! - `S2::Address::Reflow::Stale_Sequences`, `Stale_Flows` MUST name rows whose `Region`
-//!   disagrees with the cover of their `Path`.
-//! - `S2::Address::Reflow::Sequence`, `Flow` and `Shape` MUST recompute `Region` from
-//!   `Path`, reseal `Digest`, and produce a row accepted by the family's
-//!   `Validate`.
-//! - `S2::Address::Reflow::All(<Sequences>, <Flows>, <Shapes>)` MUST count only changed
-//!   rows and MUST return unchanged rows intact.
+//! - `Spatial::Cell::Region::Cover::Fn(<Cells>)` MUST sort and deduplicate
+//!   valid 16-hex cells and MUST ignore invalid ones.
+//! - `S2::Address::Reflow::Stale_Sequences`, `Stale_Flows` MUST name rows whose
+//!   `Region` disagrees with the cover of their `Path`.
+//! - `S2::Address::Reflow::Sequence`, `Flow` and `Shape` MUST recompute
+//!   `Region` from `Path`, reseal `Digest`, and produce a row accepted by the
+//!   family's `Validate`.
+//! - `S2::Address::Reflow::All(<Sequences>, <Flows>, <Shapes>)` MUST count only
+//!   changed rows and MUST return unchanged rows intact.
 //! - Refuses validation of a reflowed row that still disagrees (mechanism:
 //!   `Result` from the family `Validate`).
 //!

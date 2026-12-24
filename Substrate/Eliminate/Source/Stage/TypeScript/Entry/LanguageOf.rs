@@ -5,8 +5,7 @@
 pub(in crate::Stage::TypeScript) fn Fn(
 	FilePath:&str,
 ) -> crate::Contract::Result::Type<SourceType> {
-	Syntactic::TypeScript::SourceType::Fn::Fn(Path::new(FilePath))
-		.ok_or_else(
+	Syntactic::TypeScript::SourceType::Fn::Fn(Path::new(FilePath)).ok_or_else(
 		|| {
 			crate::Contract::Error::Enum::Script {
 				Path:FilePath.to_string(),

@@ -13,8 +13,8 @@
 //!   `References`, `Absent`) MUST use `/` separators (mechanism: `Slashed`).
 //! - `MUST` record an empty `Repository` when the package belongs to no
 //!   repository (mechanism: `Default` fallback).
-//! - Refuses an unreadable package directory or entry (mechanism: `Result`
-//!   with `Error::Enum::IO`).
+//! - Refuses an unreadable package directory or entry (mechanism: `Result` with
+//!   `Error::Enum::IO`).
 //!
 //! ## Limits
 //!
@@ -137,7 +137,10 @@ pub fn Fn(Package:&Path) -> super::super::Error::Result::Type<Struct> {
 			super::Variable::Fn("DEBUG", Class::Enum::Cargo),
 			super::Variable::Fn("CARGO_CFG_PANIC", Class::Enum::Cargo),
 			super::Variable::Fn("CARGO_CFG_TARGET_FEATURE", Class::Enum::Cargo),
-			super::Variable::Fn("CARGO_ENCODED_RUSTFLAGS", Class::Enum::External),
+			super::Variable::Fn(
+				"CARGO_ENCODED_RUSTFLAGS",
+				Class::Enum::External,
+			),
 			super::Variable::Fn("RUSTFLAGS", Class::Enum::External),
 			super::Variable::Fn("RUSTC", Class::Enum::External),
 		],

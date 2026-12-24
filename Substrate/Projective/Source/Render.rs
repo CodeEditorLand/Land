@@ -19,8 +19,8 @@
 //!
 //! - `Cells` groups the typed cell model and the table writers: `Cell`,
 //!   `Cell_Of`, `Render_Cells`, `Table` and the private `Text` helpers.
-//! - `Tables` groups the projection shape and its renderers: `Column`, `Family`,
-//!   `Plan` and `Render`.
+//! - `Tables` groups the projection shape and its renderers: `Column`,
+//!   `Family`, `Plan` and `Render`.
 //!
 //! Both categories are public and re-exported at this root, so every original
 //! public path (`Render::<Child>`) remains valid; the private `Text` helper
@@ -31,5 +31,4 @@ pub mod Cells;
 pub mod Tables;
 
 pub use Cells::*;
-
 pub use Tables::*;

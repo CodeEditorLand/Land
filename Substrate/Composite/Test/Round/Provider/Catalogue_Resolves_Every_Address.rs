@@ -2,7 +2,8 @@
 
 #[test]
 fn Fn() {
-	let Addresses = Composite::Vocabulary::Catalogue::Lookup::All_Addresses::Fn();
+	let Addresses =
+		Composite::Vocabulary::Catalogue::Lookup::All_Addresses::Fn();
 
 	assert_eq!(Addresses.len(), 48);
 
@@ -11,11 +12,15 @@ fn Fn() {
 	for Address in &Addresses {
 		assert!(Composite::Vocabulary::Catalogue::Lookup::Has::Fn(Address));
 
-		assert!(Composite::Vocabulary::Catalogue::Lookup::Resolve::Fn(Address).is_some());
+		assert!(
+			Composite::Vocabulary::Catalogue::Lookup::Resolve::Fn(Address)
+				.is_some()
+		);
 	}
 
 	let Division =
-		Composite::Vocabulary::Catalogue::Division::Enum::Find("Archive").expect("division");
+		Composite::Vocabulary::Catalogue::Division::Enum::Find("Archive")
+			.expect("division");
 
 	assert_eq!(Division.Number(), "03");
 
@@ -26,8 +31,11 @@ fn Fn() {
 	assert!(Division.Has_Operation(Division.Operations()[0]));
 
 	assert!(
-		Composite::Vocabulary::Catalogue::Lookup::Address::Fn(Division, Division.Operations()[0])
-			.is_some()
+		Composite::Vocabulary::Catalogue::Lookup::Address::Fn(
+			Division,
+			Division.Operations()[0]
+		)
+		.is_some()
 	);
 
 	assert_eq!(
@@ -35,7 +43,10 @@ fn Fn() {
 		Some(Division)
 	);
 
-	assert_eq!(Composite::Vocabulary::Catalogue::Division::Enum::From_Number("99"), None);
+	assert_eq!(
+		Composite::Vocabulary::Catalogue::Division::Enum::From_Number("99"),
+		None
+	);
 }
 
 use Composite::{

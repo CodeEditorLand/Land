@@ -7,7 +7,10 @@ fn Fn() {
 	assert_eq!(Empty_Environment.Get("missing"), None);
 
 	assert_eq!(
-		Composite::Material::Provider::Value_Provider::Trait::Provide(&Composite::Material::Provider::Empty::Struct, "missing"),
+		Composite::Material::Provider::Value_Provider::Trait::Provide(
+			&Composite::Material::Provider::Empty::Struct,
+			"missing"
+		),
 		None
 	);
 

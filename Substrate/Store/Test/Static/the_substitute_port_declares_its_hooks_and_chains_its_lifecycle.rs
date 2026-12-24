@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `the_substitute_port_declares_its_hooks_and_chains_its_lifecycle` case as authored.
+//! - `Fn` pins the
+//!   `the_substitute_port_declares_its_hooks_and_chains_its_lifecycle` case as
+//!   authored.
 
 #[test]
 fn Fn() {

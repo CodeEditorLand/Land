@@ -2,11 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy` case as authored.
+//! - `Fn` pins the
+//!   `the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy`
+//!   case as authored.
 
 #[test]
-fn Fn()
-{
+fn Fn() {
 	let Entries = LibraryStore::Interface::Host::Declaration::Entry::Defaults();
 
 	let Map = |Host:&str| -> bbtree::unsync::BBTreeMap<String, String> {
@@ -119,7 +120,11 @@ fn Fn()
 	);
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Host::Host::Fn as Host;
-use crate::Support::Interface::Host::Entry::Fn as Entry;
-use crate::Support::Interface::Host::Resource_Key::Fn as Resource_Key;
+use crate::Support::{
+	Interface::Host::{
+		Entry::Fn as Entry,
+		Host::Fn as Host,
+		Resource_Key::Fn as Resource_Key,
+	},
+	Shared::Fixture::Struct as Fixture,
+};

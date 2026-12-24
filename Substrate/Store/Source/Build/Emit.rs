@@ -1063,5 +1063,4 @@ use std::path::{Path, PathBuf};
 use bbtree::unsync::BBTreeMap;
 use proc_macro2::{Ident, Span, TokenStream};
 use quote::quote;
-
 use Cell_Token::Trait as _;

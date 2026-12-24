@@ -38,5 +38,4 @@ pub mod Emit;
 
 use std::path::{Path, PathBuf};
 
-use crate::Build::Model;
-use crate::Projection::Requirement;
+use crate::{Build::Model, Projection::Requirement};

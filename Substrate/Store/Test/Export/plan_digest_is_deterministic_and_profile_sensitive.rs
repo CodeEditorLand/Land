@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `plan_digest_is_deterministic_and_profile_sensitive` case as authored.
+//! - `Fn` pins the `plan_digest_is_deterministic_and_profile_sensitive` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -11,31 +12,43 @@ fn Fn() {
 		.find(|Each| Each.ID == "Procedure/Export")
 		.expect("the export port is declared");
 
-	let First =
-		LibraryStore::Workflow::Procedure::Plan::Fn(&Port, "debug-mountain", "input-abc")
-			.expect("plans the export steps");
-
-	let Again =
-		LibraryStore::Workflow::Procedure::Plan::Fn(&Port, "debug-mountain", "input-abc")
-			.expect("plans the same steps again");
-
-	let Other =
-		LibraryStore::Workflow::Procedure::Plan::Fn(&Port, "web-browser", "input-abc")
-			.expect("plans another profile");
+	let First = LibraryStore::Workflow::Procedure::Plan::Fn(
+		&Port,
+		"debug-mountain",
+		"input-abc",
+	)
+	.expect("plans the export steps");
 
 	assert_eq!(
 		LibraryStore::Workflow::Procedure::Plan_Digest::Fn(&First),
-		LibraryStore::Workflow::Procedure::Plan_Digest::Fn(&Again),
+		LibraryStore::Workflow::Procedure::Plan_Digest::Fn(
+			&LibraryStore::Workflow::Procedure::Plan::Fn(
+				&Port,
+				"debug-mountain",
+				"input-abc"
+			)
+			.expect("plans the same steps again")
+		),
 		"the same plan has the same digest"
 	);
 
 	assert_ne!(
 		LibraryStore::Workflow::Procedure::Plan_Digest::Fn(&First),
-		LibraryStore::Workflow::Procedure::Plan_Digest::Fn(&Other),
+		LibraryStore::Workflow::Procedure::Plan_Digest::Fn(
+			&LibraryStore::Workflow::Procedure::Plan::Fn(
+				&Port,
+				"web-browser",
+				"input-abc"
+			)
+			.expect("plans another profile")
+		),
 		"a different profile has a different plan digest"
 	);
 
-	assert_eq!(LibraryStore::Workflow::Procedure::Plan_Digest::Fn(&First).len(), 64);
+	assert_eq!(
+		LibraryStore::Workflow::Procedure::Plan_Digest::Fn(&First).len(),
+		64
+	);
 }
 
 use crate::Support::Shared::Fixture::Struct as Fixture;

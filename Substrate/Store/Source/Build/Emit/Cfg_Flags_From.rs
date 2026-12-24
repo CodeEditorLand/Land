@@ -18,11 +18,10 @@ pub fn Fn(
 
 		Declared.Flag(&Subscription.Detail);
 
-		let On = Rails
+		if Rails
 			.iter()
-			.any(|Each| Each.ID == Subscription.Rail && Each.State == "On");
-
-		if On {
+			.any(|Each| Each.ID == Subscription.Rail && Each.State == "On")
+		{
 			Provided.Flag(&Subscription.Detail);
 		}
 	}

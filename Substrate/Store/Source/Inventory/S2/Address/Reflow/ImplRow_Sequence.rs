@@ -9,7 +9,9 @@ impl Spatial::Reflow::Row::Trait for S2::Family::Sequence::Type {
 
 	fn Set_Region(&mut self, Region:String) { self.Region = Region; }
 
-	fn Reseal(&mut self) { self.Digest = S2::Family::Sequence::Digest_For::Fn(self); }
+	fn Reseal(&mut self) {
+		self.Digest = S2::Family::Sequence::Digest_For::Fn(self);
+	}
 }
 
 use super::*;

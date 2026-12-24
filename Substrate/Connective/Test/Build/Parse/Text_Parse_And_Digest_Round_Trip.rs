@@ -36,10 +36,10 @@ fn Fn() {
 
 	assert_eq!(Parsed.Digest(), Original.Digest());
 
-	assert_eq!(Parsed.Digest(), Compositional::Graph::Fold::Digest_Of::Fn(&Text));
+	assert_eq!(
+		Parsed.Digest(),
+		Compositional::Graph::Fold::Digest_Of::Fn(&Text)
+	);
 }
 
-use Compositional::{
-	Build::Build::Struct as Build,
-	Cfg::Cfg::Struct as Cfg,
-};
+use Compositional::{Build::Build::Struct as Build, Cfg::Cfg::Struct as Cfg};

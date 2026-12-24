@@ -92,9 +92,13 @@ fn f(Lat:f64, Lng:f64, Token:&str, Region:&dyn ::s2rst::s2::Region, Point: ::s2r
 		Has(&Out, "::s2rst::s2::LatLng::from_degrees(Lat, Lng).to_point()"),
 		"{Out}"
 	);
+
 	assert!(Has(&Out, "::s2rst::s2::CellId::from_token(Token)"), "{Out}");
+
 	assert!(Has(&Out, "contains_point(Point)"), "{Out}");
+
 	assert!(Has(&Out, "::s2rst::s2::RegionCoverer::new()"), "{Out}");
+
 	assert!(
 		Has(
 			&Out,
@@ -103,10 +107,12 @@ fn f(Lat:f64, Lng:f64, Token:&str, Region:&dyn ::s2rst::s2::Region, Point: ::s2r
 		),
 		"{Out}"
 	);
+
 	assert!(
 		Has(&Out, ".map(|Each| Each.to_string()).unwrap_or_default()"),
 		"{Out}"
 	);
+
 	assert!(!Out.contains("V!("), "{Out}");
 }
 

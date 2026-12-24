@@ -1,6 +1,7 @@
 //! # Eliminate::Stage::TypeScript::Tests::FreeNames: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `FreeNames/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `FreeNames/`; each leaf owns
+//! one test.
 
 #[path = "FreeNames/MutatedFreeNameKept.rs"]
 pub mod MutatedFreeNameKept;

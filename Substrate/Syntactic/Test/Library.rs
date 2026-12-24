@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Syntactic::Rust::Fn::Fn(<Text>)` MUST report language `Rust`, count top-level
-//!   `mod`/`struct`/`enum`/`trait`/`fn`/`impl` items (not methods inside
-//!   `impl`) and collect import paths.
-//! - `Syntactic::TypeScript::Read::Fn::Fn(<Text>)` MUST report language `TypeScript`,
-//!   count `function`/`class`/`variable` declarations and collect import
-//!   specifiers.
-//! - `Syntactic::Fn::Fn(<Path>)` MUST parse a real Element source tree (every `.rs`
-//!   file under `Element/Rest/Source`).
+//! - `Syntactic::Rust::Fn::Fn(<Text>)` MUST report language `Rust`, count
+//!   top-level `mod`/`struct`/`enum`/`trait`/`fn`/`impl` items (not methods
+//!   inside `impl`) and collect import paths.
+//! - `Syntactic::TypeScript::Read::Fn::Fn(<Text>)` MUST report language
+//!   `TypeScript`, count `function`/`class`/`variable` declarations and collect
+//!   import specifiers.
+//! - `Syntactic::Fn::Fn(<Path>)` MUST parse a real Element source tree (every
+//!   `.rs` file under `Element/Rest/Source`).
 //! - Refuses malformed source as `Fault::Parse`, an unknown extension as
 //!   `Fault::Unknown(<Extension>)`, and an absent file as `Fault::Missing`
 //!   (mechanism: `Result`).
@@ -40,7 +40,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Library/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Library/`; each leaf owns one
+//! test.
 
 #[path = "Library/Parse.rs"]
 pub mod Parse;

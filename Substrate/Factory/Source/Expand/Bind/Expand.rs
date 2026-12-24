@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn(<Table>, <Pieces>, <Provider>) -> Result<Vec<Piece>, String>`: expands
-//!   one lexeme call, resolving a whole-call `Bind("key")` through the
-//!   provider first.
+//!   one lexeme call, resolving a whole-call `Bind("key")` through the provider
+//!   first.
 //!
 //! ## Limits
 //!
@@ -31,9 +31,6 @@ pub(crate) fn Fn(
 	Table.Expand(Pieces)
 }
 
-use Lexical::{
-	Lexeme::Piece::Enum as Piece,
-	Pipeline::Table::Struct as Table,
-};
+use Lexical::{Lexeme::Piece::Enum as Piece, Pipeline::Table::Struct as Table};
 
 use crate::Provider::Provider;

@@ -15,7 +15,4 @@ fn Fn() {
 	assert!(!One.Is_Empty());
 }
 
-use Kernel::Refusal::{
-	Kind::Enum as Kind,
-	Struct as Refusal,
-};
+use Kernel::Refusal::{Kind::Enum as Kind, Struct as Refusal};

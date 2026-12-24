@@ -379,9 +379,11 @@ use syn::{
 	visit_mut::{self, VisitMut},
 };
 
-use crate::Transform::Analyze::{Count, Live};
-use crate::Transform::Decide::Paren;
-
-use super::super::{IsTargetIdentifier, Typed};
-
-use super::Struct;
+use crate::Transform::{
+	Analyze::{Count, Live},
+	Decide::Paren,
+};
+use super::{
+	super::{IsTargetIdentifier, Typed},
+	Struct,
+};

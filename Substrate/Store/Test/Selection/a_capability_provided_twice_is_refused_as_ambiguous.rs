@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `a_capability_provided_twice_is_refused_as_ambiguous` case as authored.
+//! - `Fn` pins the `a_capability_provided_twice_is_refused_as_ambiguous` case
+//!   as authored.
 
 #[test]
 fn Fn() {
@@ -22,5 +23,7 @@ fn Fn() {
 	assert!(Error.contains("Headless"), "error names Headless: {Error}");
 }
 
-use crate::Support::Contract::Selection::Wanted::Fn as Wanted;
-use crate::Support::Contract::Selection::Row::Fn as Row;
+use crate::Support::Contract::Selection::{
+	Row::Fn as Row,
+	Wanted::Fn as Wanted,
+};

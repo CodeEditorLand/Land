@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `from_browser_without_host_features_yields_server` case as authored.
+//! - `Fn` pins the `from_browser_without_host_features_yields_server` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -11,8 +12,9 @@ fn Fn() {
 		(String::from("mountain_providers"), false),
 	];
 
-	let Row = LibraryStore::Contract::Constraint::From::Fn("Browser", &Features)
-		.expect("Browser without host features maps to a constraint row");
+	let Row =
+		LibraryStore::Contract::Constraint::From::Fn("Browser", &Features)
+			.expect("Browser without host features maps to a constraint row");
 
 	assert_eq!(Row.ID, "Active");
 

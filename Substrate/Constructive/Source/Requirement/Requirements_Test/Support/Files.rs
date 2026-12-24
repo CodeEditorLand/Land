@@ -29,8 +29,10 @@ pub fn Fn(Root:&Path, Out:&mut Vec<std::path::PathBuf>) {
 }
 
 use std::path::{Path, PathBuf};
-use Store::Build::Model;
-use crate::Requirement::Declaration::Records::Fn as Records;
-use crate::Requirement::Declaration::Table::Spec::Const as Spec;
 
-use crate::Requirement::Requirements_Test::Support::StoreLock::Fn as Store_Lock;
+use Store::Build::Model;
+
+use crate::Requirement::{
+	Declaration::{Records::Fn as Records, Table::Spec::Const as Spec},
+	Requirements_Test::Support::StoreLock::Fn as Store_Lock,
+};

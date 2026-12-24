@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `The_Tauri_Provider_Covers_Every_Contract_Port` case as authored.
+//! - `Fn` pins the `The_Tauri_Provider_Covers_Every_Contract_Port` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -14,7 +15,8 @@ fn Fn() {
 	let Each = Provider();
 
 	let Missing =
-		Host::Dispersion::Provider::Missing_Ports::Fn(&Contract, &Each).expect("binds");
+		Host::Dispersion::Provider::Missing_Ports::Fn(&Contract, &Each)
+			.expect("binds");
 
 	assert!(
 		Missing.is_empty(),
@@ -23,6 +25,10 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::HostProvider::Provider::Fn as Provider;
+
+use crate::Support::{
+	Interface::HostProvider::Provider::Fn as Provider,
+	Shared::Scratch::Fn as Scratch,
+};

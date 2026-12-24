@@ -23,7 +23,8 @@
 	unused_variables
 )]
 
-//! Schema index: declares the test leaves under `CastExpr/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `CastExpr/`; each leaf owns one
+//! test.
 #[path = "CastExpr/CastExprInlined.rs"]
 pub mod CastExprInlined;
 

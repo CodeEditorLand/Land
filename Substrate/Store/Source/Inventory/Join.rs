@@ -43,11 +43,8 @@ pub mod Shapes_From_Schemas;
 #[path = "Join/Service_Boundaries.rs"]
 pub mod Service_Boundaries;
 
-use crate::Interface::Boundary;
-use crate::Contract::Command;
-use crate::Contract::Proxy;
-use crate::Contract::Route;
-use crate::Inventory::S2;
-use crate::Contract::Schema;
-use crate::Contract::Service;
-use crate::Inventory::Surface;
+use crate::{
+	Contract::{Command, Proxy, Route, Schema, Service},
+	Interface::Boundary,
+	Inventory::{S2, Surface},
+};

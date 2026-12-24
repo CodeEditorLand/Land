@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `export_write_accepts_planned_rows_in_a_scratch_store` case as authored.
+//! - `Fn` pins the `export_write_accepts_planned_rows_in_a_scratch_store` case
+//!   as authored.
 
 #[test]
 fn Fn() {
@@ -15,15 +16,18 @@ fn Fn() {
 		.find(|Each| Each.ID == "Procedure/Export")
 		.expect("the export port is declared");
 
-	let Steps =
-		LibraryStore::Workflow::Procedure::Plan::Fn(&Port, "debug-mountain", "input-abc")
-			.expect("plans the export steps");
+	let Steps = LibraryStore::Workflow::Procedure::Plan::Fn(
+		&Port,
+		"debug-mountain",
+		"input-abc",
+	)
+	.expect("plans the export steps");
 
 	LibraryStore::Workflow::Step::Write(&Store, &Steps)
 		.expect("writes the planned steps");
 
-	let Rows =
-		LibraryStore::Workflow::Step::Read(&Store).expect("reads the planned steps");
+	let Rows = LibraryStore::Workflow::Step::Read(&Store)
+		.expect("reads the planned steps");
 
 	assert_eq!(Rows.len(), Steps.len());
 
@@ -36,5 +40,7 @@ fn Fn() {
 	}
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
+use crate::Support::{
+	Interface::Export::Step::Fn as Step,
+	Shared::Fixture::Struct as Fixture,
+};

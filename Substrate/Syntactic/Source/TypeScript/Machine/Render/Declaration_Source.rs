@@ -8,7 +8,9 @@
 /// typed `Model` and `Module_At` emits the whole program through
 /// `oxc_codegen`. A direct-AST builder is not used because OXC attaches
 /// comments to parser-assigned node IDs and the typed nodes carry no IDs.
-pub(in crate::TypeScript::Machine) fn Fn(Declaration:&Model::Declare::Patch::Struct) -> Result<String, String> {
+pub(in crate::TypeScript::Machine) fn Fn(
+	Declaration:&Model::Declare::Patch::Struct,
+) -> Result<String, String> {
 	let mut Out = String::new();
 
 	if let Some(Doc) = &Declaration.Doc {
@@ -90,11 +92,9 @@ pub(in crate::TypeScript::Machine) fn Fn(Declaration:&Model::Declare::Patch::Str
 
 			Out.push_str(": ");
 
-			let Type = Declaration.Type.as_deref().ok_or_else(|| {
+			Out.push_str(Declaration.Type.as_deref().ok_or_else(|| {
 				format!("declare {} has no type", Declaration.Name)
-			})?;
-
-			Out.push_str(Type);
+			})?);
 
 			Out.push(';');
 		},
@@ -112,6 +112,7 @@ pub(in crate::TypeScript::Machine) fn Fn(Declaration:&Model::Declare::Patch::Str
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -141,5 +142,4 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Read::Declaration::Fn as Declaration;
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::{Machine::Read::Declaration::Fn as Declaration, Model};

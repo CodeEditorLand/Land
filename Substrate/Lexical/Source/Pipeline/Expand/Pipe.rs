@@ -10,11 +10,12 @@ pub(in crate::Pipeline::Expand) fn Fn(
 ) -> Result<Vec<Piece>, String> {
 	let Steps = Parse_Steps(Steps)?;
 
-	let mut Accumulator = vec![Piece::Group(crate::Lexeme::Piece::Tree::Group::Struct {
-		Delimiter:Delimiter::Parenthesis,
+	let mut Accumulator =
+		vec![Piece::Group(crate::Lexeme::Piece::Tree::Group::Struct {
+			Delimiter:Delimiter::Parenthesis,
 
-		Pieces:Normalize(Expr),
-	})];
+			Pieces:Normalize(Expr),
+		})];
 
 	for Step in &Steps {
 		if let Some(Atom) = Table.Atom.iter().find(|Each| {
@@ -106,11 +107,15 @@ pub(in crate::Pipeline::Expand) fn Fn(
 
 use proc_macro2::Span;
 
-use crate::Pipeline::Expand::Step::Struct as Step;
-use crate::Pipeline::Expand::Parse_Steps::Fn as Parse_Steps;
-use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
-use crate::Lexeme::Piece::Text::Normalize::Fn as Normalize;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Pipeline::Table::Struct as Table;
-use crate::Declare::Folder::Strip_Paren as Strip_Paren;
-use crate::Declare::Folder::Substitute as Substitute;
+use crate::{
+	Declare::Folder::{Strip_Paren, Substitute},
+	Lexeme::Piece::{
+		Enum as Piece,
+		Text::Normalize::Fn as Normalize,
+		Token::Delimiter::Enum as Delimiter,
+	},
+	Pipeline::{
+		Expand::{Parse_Steps::Fn as Parse_Steps, Step::Struct as Step},
+		Table::Struct as Table,
+	},
+};

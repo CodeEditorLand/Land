@@ -6,7 +6,8 @@ fn Fn() {
 
 	let Found = Fixture.Put("debug", "Rest");
 
-	let Resolved = Constructive::Requirement::Binary::Fn("Rest", &Fixture.Root, false);
+	let Resolved =
+		Constructive::Requirement::Binary::Fn("Rest", &Fixture.Root, false);
 
 	assert_eq!(Resolved, Found);
 

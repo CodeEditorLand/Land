@@ -70,5 +70,4 @@ impl<'ast> Struct<'ast> {
 use syn::{Expr, visit::Visit};
 
 use crate::Transform::Analyze::Splice::BorrowMethod;
-
 use super::Struct;

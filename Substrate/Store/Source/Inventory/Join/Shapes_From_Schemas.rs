@@ -19,8 +19,11 @@ pub fn Fn(Schemas:&[Schema::Type]) -> Vec<S2::Family::Shape::Type> {
 			Each.SourceSha256.as_deref().unwrap_or(""),
 		]);
 
-		let Cell = Spatial::Cell::Embed::Key_Of_Path::Fn(&[&Each.Module, &Each.Name])
-			.unwrap_or_else(|_| Spatial::Cell::Embed::Key_Of::Fn(&Each.Name, 4));
+		let Cell =
+			Spatial::Cell::Embed::Key_Of_Path::Fn(&[&Each.Module, &Each.Name])
+				.unwrap_or_else(|_| {
+					Spatial::Cell::Embed::Key_Of::Fn(&Each.Name, 4)
+				});
 
 		let mut Shape = S2::Family::Shape::Type {
 			Arity:Each.Members.len() as u16,

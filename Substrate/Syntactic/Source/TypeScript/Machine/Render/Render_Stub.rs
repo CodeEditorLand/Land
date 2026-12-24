@@ -2,10 +2,14 @@
 
 /// Parse one stub module, replace its first declarator initialiser with the
 /// generated value and return the OXC-rendered text.
-pub(in crate::TypeScript::Machine) fn Fn(Stub:&str, Value:&Model::Value::Enum) -> Result<String, String> {
+pub(in crate::TypeScript::Machine) fn Fn(
+	Stub:&str,
+	Value:&Model::Value::Enum,
+) -> Result<String, String> {
 	let Allocator = Allocator::default();
 
-	let mut Parsed = crate::TypeScript::Parse::Fn::Fn(&Allocator, Stub, SourceType::ts());
+	let mut Parsed =
+		crate::TypeScript::Parse::Fn::Fn(&Allocator, Stub, SourceType::ts());
 
 	if !Parsed.diagnostics.is_empty() {
 		let Messages = Parsed
@@ -64,6 +68,7 @@ pub(in crate::TypeScript::Machine) fn Fn(Stub:&str, Value:&Model::Value::Enum) -
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -93,6 +98,10 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Build::Build::Fn as Build;
-use crate::TypeScript::Machine::Render::Render_Program::Fn as Render_Program;
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::{
+	Machine::{
+		Build::Build::Fn as Build,
+		Render::Render_Program::Fn as Render_Program,
+	},
+	Model,
+};

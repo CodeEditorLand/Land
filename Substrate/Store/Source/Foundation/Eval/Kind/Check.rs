@@ -13,9 +13,7 @@
 pub fn Fn(Store:&Path, ID:&str) -> Result<String, String> {
 	let mut Out = Hosted::Text::Builder::Struct::New();
 
-	let Row = crate::Build::Check::Read(Store)?;
-
-	match Row.iter().find(|Each| Each.ID == ID) {
+	match crate::Build::Check::Read(Store)?.iter().find(|Each| Each.ID == ID) {
 		Some(One) => {
 			Out.Text("Check ");
 

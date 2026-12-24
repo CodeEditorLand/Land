@@ -93,5 +93,4 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 use syn::visit::Visit;
 
 use crate::Transform::Analyze::Splice::BorrowMethod;
-
 use super::Struct;

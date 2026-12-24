@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Parse for Struct`: parses one identifier, a comma and the remaining
-//!   token body.
+//! - `Parse for Struct`: parses one identifier, a comma and the remaining token
+//!   body.
 
 impl Parse for Struct {
 	fn parse(Input:ParseStream) -> syn::Result<Self> {

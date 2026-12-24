@@ -17,7 +17,9 @@ pub fn Fn(Writes:&[String]) -> Vec<Change::Struct> {
 
 		let _ = Parts.next();
 
-		let Added:Vec<String> = S!(Parts
+		Out.push(Change::Struct {
+			Added:{
+				let Eliminated:Vec<String> = S!(Parts
 			.next()
 			.map(|Text| {
 				Text.split('\u{2}')
@@ -25,9 +27,12 @@ pub fn Fn(Writes:&[String]) -> Vec<Change::Struct> {
 					.map(|Each| Each.to_string())
 					.collect()
 			})
-			|> Default);
 
-		let Removed:Vec<String> = S!(Parts
+			|> Default);
+				Eliminated
+			},
+			Removed:{
+				let Eliminated:Vec<String> = S!(Parts
 			.next()
 			.map(|Text| {
 				Text.split('\u{2}')
@@ -35,9 +40,12 @@ pub fn Fn(Writes:&[String]) -> Vec<Change::Struct> {
 					.map(|Each| Each.to_string())
 					.collect()
 			})
-			|> Default);
 
-		Out.push(Change::Struct { Added, Removed, Table });
+			|> Default);
+				Eliminated
+			},
+			Table,
+		});
 	}
 
 	Out

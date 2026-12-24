@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `the_settled_receipt_check_diagnoses_a_missing_receipt_and_passes_with_it` case as authored.
+//! - `Fn` pins the
+//!   `the_settled_receipt_check_diagnoses_a_missing_receipt_and_passes_with_it`
+//!   case as authored.
 
 #[test]
 fn Fn() {
@@ -22,8 +24,11 @@ fn Fn() {
 	)
 	.expect("writes compositions");
 
-	LibraryStore::Contract::Route::Write(&Store, &LibraryStore::Contract::Route::Defaults())
-		.expect("writes routes");
+	LibraryStore::Contract::Route::Write(
+		&Store,
+		&LibraryStore::Contract::Route::Defaults(),
+	)
+	.expect("writes routes");
 
 	LibraryStore::Contract::Selection::Write(
 		&Store,
@@ -47,13 +52,11 @@ fn Fn() {
 		"a plan with a Pending step requires no receipt: {Bad:?}"
 	);
 
-	let Steps = Settled();
-
-	LibraryStore::Workflow::Step::Write(&Store, &Steps)
+	LibraryStore::Workflow::Step::Write(&Store, &Settled())
 		.expect("writes the settled steps");
 
-	let Rows =
-		LibraryStore::Workflow::Step::Read(&Store).expect("reads the settled steps");
+	let Rows = LibraryStore::Workflow::Step::Read(&Store)
+		.expect("reads the settled steps");
 
 	let Diagnostics =
 		LibraryStore::Build::Check::Run::Fn(&Store).expect("runs checks");
@@ -70,7 +73,10 @@ fn Fn() {
 	);
 
 	let Prefix:String =
-		LibraryStore::Workflow::Procedure::Plan_Digest::Fn(&Rows).chars().take(12).collect();
+		LibraryStore::Workflow::Procedure::Plan_Digest::Fn(&Rows)
+			.chars()
+			.take(12)
+			.collect();
 
 	assert!(
 		Bad[0].Message.contains(&Prefix),
@@ -78,11 +84,12 @@ fn Fn() {
 		Bad[0].Message
 	);
 
-	let Receipt =
-		LibraryStore::Workflow::Procedure::Receipt::Fn(&Rows).expect("derives the receipt");
-
-	LibraryStore::Workflow::Receipt::Write(&Store, &[Receipt])
-		.expect("writes the receipt");
+	LibraryStore::Workflow::Receipt::Write(
+		&Store,
+		&[LibraryStore::Workflow::Procedure::Receipt::Fn(&Rows)
+			.expect("derives the receipt")],
+	)
+	.expect("writes the receipt");
 
 	let Diagnostics =
 		LibraryStore::Build::Check::Run::Fn(&Store).expect("runs checks");
@@ -98,7 +105,11 @@ fn Fn() {
 	);
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
-use crate::Support::Interface::Export::Planned::Fn as Planned;
-use crate::Support::Interface::Export::Settled::Fn as Settled;
+use crate::Support::{
+	Interface::Export::{
+		Planned::Fn as Planned,
+		Settled::Fn as Settled,
+		Step::Fn as Step,
+	},
+	Shared::Fixture::Struct as Fixture,
+};

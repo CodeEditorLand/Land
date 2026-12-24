@@ -14,26 +14,23 @@ pub fn Fn(
 
 	for One in Channels {
 		for Service in Services {
-			let Matched = match One.Service.is_empty() {
+			if !(match One.Service.is_empty() {
 				true => {
 					let Target_Hit = Service.ID.len() >= 6
 						&& One.Target.contains(&Service.ID);
 
 					let Stem = Service.ID.strip_suffix("Service").unwrap_or("");
 
-					let Name_Hit = Stem.len() >= 6
-						&& (One.ID == Stem
-							|| One.ID == format!("{Stem}Service"));
-
-					Target_Hit || Name_Hit
+					Target_Hit
+						|| (Stem.len() >= 6
+							&& (One.ID == Stem
+								|| One.ID == format!("{Stem}Service")))
 				},
 
 				false => {
 					One.Service == Service.ID || One.Service == Service.Symbol
 				},
-			};
-
-			if !Matched {
+			}) {
 				continue;
 			}
 

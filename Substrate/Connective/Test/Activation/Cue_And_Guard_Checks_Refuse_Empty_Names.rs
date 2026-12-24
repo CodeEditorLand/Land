@@ -4,7 +4,9 @@
 fn Fn() {
 	assert!(Cue::Struct::New("", Machine::Enum::Build).Check().is_err());
 
-	assert!(Cue::Struct::New("build.cell", Machine::Enum::Build).Check().is_ok());
+	assert!(
+		Cue::Struct::New("build.cell", Machine::Enum::Build).Check().is_ok()
+	);
 
 	assert!(Guard::Struct::New("", true).Check().is_err());
 

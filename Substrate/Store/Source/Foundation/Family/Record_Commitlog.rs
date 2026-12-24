@@ -12,7 +12,9 @@ pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
 
 	let Digest = Projective::File::Digest_Of::Fn(&Writes.join("\n"));
 
-	let mut Table = S!(Try(Write.open_table(Tabular::Storage::Table::Foundation::Store::Commitlog::Const)))?;
+	let mut Table = S!(Try(Write.open_table(
+		Tabular::Storage::Table::Foundation::Store::Commitlog::Const
+	)))?;
 
 	let mut Seq:u64 = 1;
 
@@ -54,7 +56,9 @@ pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
 
 	let Table_Digest = Projective::File::Hex::Fn(&Hasher.finalize());
 
-	let mut Meta = S!(Try(Write.open_table(Tabular::Storage::Table::Foundation::Identity::Metadata::Const)))?;
+	let mut Meta = S!(Try(Write.open_table(
+		Tabular::Storage::Table::Foundation::Identity::Metadata::Const
+	)))?;
 
 	let Schema_Row = serde_json::json!({
 		"Schema": crate::Flow::Commitlog::SCHEMA,

@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Random_At::Fn(<Seed>, <Draw>)` MUST be pure and distinct across seeds
-//!   and draws; `Random::Fn()` MUST match `Random_At::Fn(<Seed>, <Draw>)` for
-//!   the current context.
+//! - `Random_At::Fn(<Seed>, <Draw>)` MUST be pure and distinct across seeds and
+//!   draws; `Random::Fn()` MUST match `Random_At::Fn(<Seed>, <Draw>)` for the
+//!   current context.
 //!
 //! ## Limits
 //!
@@ -28,10 +28,10 @@ fn Fn() {
 	.expect("draws");
 }
 
-use Operational::Context::Random::Fn as Random;
-
-use Operational::Context::Random_At::Fn as Random_At;
-
-use Operational::Context::With::Fn as With;
+use Operational::Context::{
+	Random::Fn as Random,
+	Random_At::Fn as Random_At,
+	With::Fn as With,
+};
 
 use super::Named::Fn as Named;

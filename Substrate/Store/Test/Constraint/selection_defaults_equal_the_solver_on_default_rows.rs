@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `selection_defaults_equal_the_solver_on_default_rows` case as authored.
+//! - `Fn` pins the `selection_defaults_equal_the_solver_on_default_rows` case
+//!   as authored.
 
 #[test]
 fn Fn() {
@@ -15,9 +16,12 @@ fn Fn() {
 
 	let Capabilities = LibraryStore::Contract::Capability::Defaults();
 
-	let Derived =
-		LibraryStore::Contract::Selection::Derive::Fn(&Wanted, &Compositions, &Capabilities)
-			.expect("derives the default selection");
+	let Derived = LibraryStore::Contract::Selection::Derive::Fn(
+		&Wanted,
+		&Compositions,
+		&Capabilities,
+	)
+	.expect("derives the default selection");
 
 	let Defaults = LibraryStore::Contract::Selection::Defaults();
 

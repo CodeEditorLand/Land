@@ -6,9 +6,9 @@
 //!   `Service` row, keyed `<ServiceID>@<Module>`, so two rows sharing an id in
 //!   different modules MUST remain distinct.
 //! - `Boundary::Write(<Store>, <Rows>)` MUST persist the derived rows, and
-//!   `LibraryStore::Build::Check::Run::Fn` MUST report no `Boundary_Matches_Derive` or
-//!   `Every_Boundary_Names_A_Service` diagnostics (mechanism: `Result` and
-//!   check list).
+//!   `LibraryStore::Build::Check::Run::Fn` MUST report no
+//!   `Boundary_Matches_Derive` or `Every_Boundary_Names_A_Service` diagnostics
+//!   (mechanism: `Result` and check list).
 //! - A service symbol `I<Class>` MUST attach the `<Module>#<Class>` schema to
 //!   its boundary.
 //! - A service whose decorator type argument names an interface MUST attach

@@ -5,8 +5,11 @@ impl Port_Direction {
 	pub fn Parse(Name:&str) -> Option<Self> {
 		match Name {
 			"in" => Some(Self::In),
+
 			"out" => Some(Self::Out),
+
 			"inout" => Some(Self::InOut),
+
 			_ => None,
 		}
 	}

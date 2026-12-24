@@ -4,9 +4,11 @@
 
 pub fn Fn(Tokens:&[Token]) -> (Vec<(String, usize)>, Vec<bool>) {
 	let mut Rows = Vec::new();
+
 	let mut Marked = vec![false; Tokens.len()];
 
 	let mut i = 0usize;
+
 	while i < Tokens.len() {
 		if !(Tokens[i].Kind == Kind::Ident
 			&& matches!(
@@ -20,17 +22,22 @@ pub fn Fn(Tokens:&[Token]) -> (Vec<(String, usize)>, Vec<bool>) {
 			&& matches!(Tokens[i + 2].Text.as_str(), "{" | "(" | "["))
 		{
 			i += 1;
+
 			continue;
 		}
 
 		let Macro_Name = Tokens[i].Text.clone();
+
 		let Open = i + 2;
+
 		let Some(Close) = Matching_Close(Tokens, Open) else {
 			i += 1;
+
 			continue;
 		};
 
 		let mut k = Open + 1;
+
 		while k + 2 < Close {
 			if Tokens[k].Kind == Kind::Ident
 				&& Tokens[k].Text == "Rows"
@@ -40,6 +47,7 @@ pub fn Fn(Tokens:&[Token]) -> (Vec<(String, usize)>, Vec<bool>) {
 				&& Tokens[k + 2].Text == "{"
 			{
 				let Rows_Open = k + 2;
+
 				if let Some(Rows_Close) = Matching_Close(Tokens, Rows_Open) {
 					Collect_Rows(
 						Tokens,
@@ -50,8 +58,10 @@ pub fn Fn(Tokens:&[Token]) -> (Vec<(String, usize)>, Vec<bool>) {
 						&mut Marked,
 					);
 				}
+
 				break;
 			}
+
 			k += 1;
 		}
 
@@ -62,19 +72,28 @@ pub fn Fn(Tokens:&[Token]) -> (Vec<(String, usize)>, Vec<bool>) {
 }
 
 use std::path::{Path, PathBuf};
+
 use bbtree::unsync::BBTreeMap;
 
-use crate::Support::Contract::Kind::Enum as Kind;
-use crate::Support::Contract::Token::Struct as Token;
-use crate::Support::Contract::Duplicate::Struct as Duplicate;
-use crate::Support::Check::CheckSource::Fn as Check_Source;
-use crate::Support::Check::CollectRows::Fn as Collect_Rows;
-use crate::Support::Check::CollectHandWrittenArms::Fn as Collect_Hand_Written_Arms;
-use crate::Support::Check::AtArrow::Fn as At_Arrow;
-use crate::Support::Check::FindTopLevel::Fn as Find_Top_Level;
-use crate::Support::Check::SplitTopLevel::Fn as Split_Top_Level;
-use crate::Support::Check::MatchingClose::Fn as Matching_Close;
-use crate::Support::Scan::Tokenize::Fn as Tokenize;
-use crate::Support::Scan::WalkRustFiles::Fn as Walk_Rust_Files;
-use crate::Support::Scan::LandRoot::Fn as Land_Root;
-use crate::Support::Contract::Allowlisted::Const as Allowlisted;
+use crate::Support::{
+	Check::{
+		AtArrow::Fn as At_Arrow,
+		CheckSource::Fn as Check_Source,
+		CollectHandWrittenArms::Fn as Collect_Hand_Written_Arms,
+		CollectRows::Fn as Collect_Rows,
+		FindTopLevel::Fn as Find_Top_Level,
+		MatchingClose::Fn as Matching_Close,
+		SplitTopLevel::Fn as Split_Top_Level,
+	},
+	Contract::{
+		Allowlisted::Const as Allowlisted,
+		Duplicate::Struct as Duplicate,
+		Kind::Enum as Kind,
+		Token::Struct as Token,
+	},
+	Scan::{
+		LandRoot::Fn as Land_Root,
+		Tokenize::Fn as Tokenize,
+		WalkRustFiles::Fn as Walk_Rust_Files,
+	},
+};

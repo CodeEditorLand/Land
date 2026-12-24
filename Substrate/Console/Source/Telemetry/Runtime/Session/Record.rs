@@ -1,15 +1,7 @@
 //! # Telemetry::Runtime::Session::Record: Record
 
 /// Record one Console command as a span and a log record.
-pub fn Fn(
-	Command:&str,
-
-	Args:&[&str],
-
-	Elapsed:Duration,
-
-	Error:Option<&str>,
-) {
+pub fn Fn(Command:&str, Args:&[&str], Elapsed:Duration, Error:Option<&str>) {
 	Pulse::Capture::Fn::Fn(
 		match Error.is_none() {
 			true => Evidential::Record::Word::Enum::Enum::Done,
@@ -144,14 +136,19 @@ use std::{
 	time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-use crate::Telemetry::State::Counters::COMMANDS::Const as COMMANDS;
-use crate::Telemetry::Control::Switch::Enabled::Fn as Enabled;
-use crate::Telemetry::Control::Config::Endpoint::Fn as Endpoint;
-use crate::Telemetry::Runtime::Identity::Session::Fn as Session;
-use crate::Telemetry::Runtime::Session::Record::Fn as Record;
-use crate::Telemetry::Runtime::Session::End::Fn as End;
-use crate::Telemetry::Runtime::Transport::Spawn::Fn as Spawn;
-use crate::Telemetry::Runtime::Transport::Post::Fn as Post;
-use crate::Telemetry::Runtime::Identity::Trace::Fn as Trace;
-use crate::Telemetry::Runtime::Identity::Clock::Next::Fn as Next;
-use crate::Telemetry::Runtime::Identity::Clock::Now::Fn as Now;
+use crate::Telemetry::{
+	Control::{
+		Config::Endpoint::Fn as Endpoint,
+		Switch::Enabled::Fn as Enabled,
+	},
+	Runtime::{
+		Identity::{
+			Clock::{Next::Fn as Next, Now::Fn as Now},
+			Session::Fn as Session,
+			Trace::Fn as Trace,
+		},
+		Session::{End::Fn as End, Record::Fn as Record},
+		Transport::{Post::Fn as Post, Spawn::Fn as Spawn},
+	},
+	State::Counters::COMMANDS::Const as COMMANDS,
+};

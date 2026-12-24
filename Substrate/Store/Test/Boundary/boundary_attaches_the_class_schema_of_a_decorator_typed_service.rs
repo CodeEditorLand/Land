@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `boundary_attaches_the_class_schema_of_a_decorator_typed_service` case as authored.
+//! - `Fn` pins the
+//!   `boundary_attaches_the_class_schema_of_a_decorator_typed_service` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -22,8 +24,11 @@ fn Fn() {
 	)
 	.expect("writes compositions");
 
-	LibraryStore::Contract::Route::Write(&Store, &LibraryStore::Contract::Route::Defaults())
-		.expect("writes routes");
+	LibraryStore::Contract::Route::Write(
+		&Store,
+		&LibraryStore::Contract::Route::Defaults(),
+	)
+	.expect("writes routes");
 
 	LibraryStore::Contract::Selection::Write(
 		&Store,
@@ -67,16 +72,15 @@ fn Fn() {
 	)
 	.expect("writes schemas");
 
-	let Derived =
-		LibraryStore::Interface::Boundary::Derive(&Store).expect("derives boundaries");
-
-	let Boundary = Derived
-		.iter()
-		.find(|Each| Each.Service == format!("agentHostStateManager@{Module}"))
-		.expect("the service has a boundary");
-
 	assert_eq!(
-		Boundary.Schemas,
+		LibraryStore::Interface::Boundary::Derive(&Store)
+			.expect("derives boundaries")
+			.iter()
+			.find(|Each| {
+				Each.Service == format!("agentHostStateManager@{Module}")
+			})
+			.expect("the service has a boundary")
+			.Schemas,
 		vec![format!("{Module}#AgentHostStateManager")],
 		"a service whose symbol is `I<Class>` attaches the `<Class>` schema"
 	);
@@ -128,24 +132,25 @@ fn Fn() {
 	)
 	.expect("writes the schema");
 
-	let Derived =
-		LibraryStore::Interface::Boundary::Derive(&Store).expect("derives boundaries");
-
-	let Typed = Derived
-		.iter()
-		.find(|Each| {
-			Each.Service
-				== format!("platformCustomizationMarketplaceService@{Other}")
-		})
-		.expect("the decorator-typed service has a boundary");
-
 	assert_eq!(
-		Typed.Schemas,
+		LibraryStore::Interface::Boundary::Derive(&Store)
+			.expect("derives boundaries")
+			.iter()
+			.find(|Each| {
+				Each.Service
+					== format!(
+						"platformCustomizationMarketplaceService@{Other}"
+					)
+			})
+			.expect("the decorator-typed service has a boundary")
+			.Schemas,
 		vec![format!("{Other}#ICustomizationMarketplaceService")],
 		"a service whose decorator type argument names an interface attaches \
 		 its schema"
 	);
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Boundary::Row::Fn as Row;
+use crate::Support::{
+	Interface::Boundary::Row::Fn as Row,
+	Shared::Fixture::Struct as Fixture,
+};

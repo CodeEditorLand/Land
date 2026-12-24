@@ -19,7 +19,8 @@ pub fn Fn(
 	let mut Ran:Vec<(String, String)> = Vec::new();
 
 	for Each in Due_Row.iter().filter(|Each| Each.Kind == "Procedure") {
-		let Outcome = crate::Workflow::Procedure::Dispatch::Fn(Store, &Each.Target)?;
+		let Outcome =
+			crate::Workflow::Procedure::Dispatch::Fn(Store, &Each.Target)?;
 
 		Ran.push((Each.ID.clone(), Outcome));
 	}
@@ -55,7 +56,8 @@ pub fn Fn(
 				}
 			));
 
-			if let Some(Next) = Reactive::Schedule::Due::After::Fn(Now, Seconds) {
+			if let Some(Next) = Reactive::Schedule::Due::After::Fn(Now, Seconds)
+			{
 				Each.At = format!("Every:{Seconds}@{Next}");
 			}
 		}

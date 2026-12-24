@@ -11,9 +11,12 @@ pub(super) fn Fn(Store:&Path, Element:&str, Files:&[PathBuf]) {
 	for At in Files {
 		let Name = S!(At |> Name |> Or("Model"));
 
-		let Text = S!(std::fs::read_to_string(At) |> Default);
-
-		Parts.push(format!("{Name}={}", Projective::File::Digest_Of::Fn(&Text)));
+		Parts.push(format!(
+			"{Name}={}",
+			Projective::File::Digest_Of::Fn(
+				&S!(std::fs::read_to_string(At) |> Default)
+			)
+		));
 	}
 
 	// The receipt records the selection it was projected under: the same files
@@ -23,34 +26,37 @@ pub(super) fn Fn(Store:&Path, Element:&str, Files:&[PathBuf]) {
 		.map(|Each| format!("{}+{}", Each.Composition, Each.Host))
 		.unwrap_or_else(|_| String::from("none"));
 
-	Parts
-		.push(format!("Selection={}", Projective::File::Digest_Of::Fn(&Selection)));
+	Parts.push(format!(
+		"Selection={}",
+		Projective::File::Digest_Of::Fn(&Selection)
+	));
 
 	let Output = Projective::File::Digest_Of::Fn(&Parts.join(";"));
 
 	let Short:String = Output.chars().take(12).collect();
 
-	let Row = crate::Workflow::Receipt::Type {
-		Element:Element.to_string(),
-
-		Gate:String::from("cargo test -p Build"),
-
-		ID:format!("project:{Short}"),
-
-		Output,
-
-		Revision:String::from("working-tree"),
-
-		Rule:String::from("store:project"),
-
-		Verdict:String::from("projected"),
-	};
-
 	let Projection = format!("Element/{Element}/Model");
 
-	if let Err(Why) =
-		crate::Workflow::Receipt::Write_With(Store, &[Row], "store:project", &Projection)
-	{
+	if let Err(Why) = crate::Workflow::Receipt::Write_With(
+		Store,
+		&[crate::Workflow::Receipt::Type {
+			Element:Element.to_string(),
+
+			Gate:String::from("cargo test -p Build"),
+
+			ID:format!("project:{Short}"),
+
+			Output,
+
+			Revision:String::from("working-tree"),
+
+			Rule:String::from("store:project"),
+
+			Verdict:String::from("projected"),
+		}],
+		"store:project",
+		&Projection,
+	) {
 		eprintln!("store: receipt refused: {Why}");
 	}
 }

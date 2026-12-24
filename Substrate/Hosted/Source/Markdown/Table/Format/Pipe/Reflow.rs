@@ -12,6 +12,7 @@
 /// The lines one pipe table renders as.
 pub(in crate::Markdown::Table::Format) fn Fn(
 	Rows:&[Vec<String>],
+
 	Marker:&[crate::Markdown::Table::Align::Enum],
 ) -> Vec<String> {
 	let mut Widths:Vec<usize> = vec![3; Marker.len()];

@@ -133,5 +133,4 @@ pub(in crate::Transform::Analyze) mod PureMethod;
 use syn::{Expr, Stmt};
 
 use crate::Transform::Locate::Find;
-
 use super::{Live, Safe};

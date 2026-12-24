@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Subject>, <ID>, <Stored>, <Computed>)`: MUST refuse ``
-//!   `<Subject>` `<ID>` digest `<Stored>` != computed `<Computed>` `` when
-//!   `<Stored> != <Computed>`.
+//! - `Fn(<Subject>, <ID>, <Stored>, <Computed>)`: MUST refuse `` `<Subject>`
+//!   `<ID>` digest `<Stored>` != computed `<Computed>` `` when `<Stored> !=
+//!   <Computed>`.
 //!
 //! ## Limits
 //!

@@ -4,8 +4,7 @@
 //!
 //! - `Proposal` rows `{ ID, Title, Intent, Owner, Status, Text, Digest }` MUST
 //!   carry a valid `Composite::Structure::Proposal::Proposal::Struct` text
-//!   whose fields match the row and
-//!   whose digest matches `Text`.
+//!   whose fields match the row and whose digest matches `Text`.
 //! - `Status` MUST be `Proposed | Scoped | Decided | Deferred | Retired`.
 //! - A row whose text does not parse, whose fields disagree with its text, or
 //!   whose digest is stale MUST be refused.

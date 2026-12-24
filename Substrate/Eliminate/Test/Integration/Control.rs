@@ -1,6 +1,7 @@
 //! # Eliminate::Test::Integration::Control: categorized integration test leaves
 //!
-//! Schema index: declares the integration test leaves under `Control/`; each leaf owns one test.
+//! Schema index: declares the integration test leaves under `Control/`; each
+//! leaf owns one test.
 
 #[path = "Control/BlockIntoIfLet.rs"]
 mod BlockIntoIfLet;

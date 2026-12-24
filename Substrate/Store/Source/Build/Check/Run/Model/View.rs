@@ -17,8 +17,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Views read only tables families own: a declared read naming an unknown
 	// table would make `View::Refresh` fail at run time.
-	let Known_Families:Vec<&str> =
-		crate::Foundation::Family::All::Fn().iter().map(|Each| Each.Name).collect();
+	let Known_Families:Vec<&str> = crate::Foundation::Family::All::Fn()
+		.iter()
+		.map(|Each| Each.Name)
+		.collect();
 
 	// Views derived from public families name their projection consistently:
 	// `ID` `Store/<Title>` and `Output` `<Title>.md` for a family that
@@ -67,5 +69,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
+use super::super::super::super::{
+	Diagnostic::Struct as Diagnostic,
+	One::Fn as One,
+};

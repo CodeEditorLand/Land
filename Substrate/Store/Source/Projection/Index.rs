@@ -65,4 +65,3 @@ pub mod For_Table;
 
 #[path = "Index/Derive.rs"]
 pub mod Derive;
-

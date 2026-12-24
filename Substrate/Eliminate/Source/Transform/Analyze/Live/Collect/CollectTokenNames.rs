@@ -3,6 +3,7 @@
 /// Collect the identifiers and format captures inside a macro token stream.
 pub(in crate::Transform::Analyze::Live) fn Fn(
 	Tokens:&TokenStream,
+
 	Out:&mut Vec<String>,
 ) {
 	for Tree in Tokens.clone() {

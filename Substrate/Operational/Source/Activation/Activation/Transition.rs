@@ -13,6 +13,7 @@ impl super::Struct {
 	/// Transition to a new state, refusing an illegal edge.
 	pub fn Transition(
 		&mut self,
+
 		To:super::super::State::Enum,
 	) -> Result<(), String> {
 		if !self.State.Can_Transition(To) {

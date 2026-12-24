@@ -1,7 +1,5 @@
 //! # Environment::Parse::Valid_Key: Valid_Key
 
-
-
 pub(in crate::Environment) fn Fn(Key:&str) -> bool {
 	let mut Chars = Key.chars();
 

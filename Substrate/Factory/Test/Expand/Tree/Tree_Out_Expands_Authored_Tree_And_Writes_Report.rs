@@ -10,9 +10,11 @@ fn Fn() {
 	let Root = Temp_Root("Tree");
 
 	let Authored = Root.join("Authored");
+
 	let Out = Root.join("Out");
 
 	fs::create_dir_all(Authored.join("Source")).expect("source dir");
+
 	fs::create_dir_all(Authored.join("Assets")).expect("assets dir");
 
 	let Library_Source = r#"//! doc
@@ -56,9 +58,13 @@ pub(crate) use V;
 		Tree::Out::Fn(&Authored, &Out, &["Library.rs"]).expect("tree expands");
 
 	assert_eq!(Summary.Authored, 5, "{Summary:?}");
+
 	assert_eq!(Summary.Changed, 5, "{Summary:?}");
+
 	assert_eq!(Summary.Manifest.Len(), 3);
+
 	assert!(!Summary.Manifest.Is_Empty());
+
 	Summary.Manifest.Check().expect("manifest checks");
 
 	for Relative in
@@ -71,21 +77,27 @@ pub(crate) use V;
 		fs::read_to_string(Out.join("Library.rs")).expect("library out");
 
 	assert!(!Library_Out.contains("T!("), "{Library_Out}");
+
 	assert!(Has(&Library_Out, ".get(\"value\")"), "{Library_Out}");
+
 	assert!(Has(&Library_Out, ".unwrap_or(\"fallback\")"), "{Library_Out}");
 
 	let Consumer_Out =
 		fs::read_to_string(Out.join("Consumer.rs")).expect("consumer out");
 
 	assert!(!Consumer_Out.contains("V!("), "{Consumer_Out}");
+
 	assert!(!Consumer_Out.contains("T!("), "{Consumer_Out}");
+
 	assert!(Has(&Consumer_Out, "(3) * 2"), "{Consumer_Out}");
+
 	assert!(Has(&Consumer_Out, "(None).unwrap_or(7)"), "{Consumer_Out}");
 
 	let Template_Out = fs::read_to_string(Out.join("Source/Template.rs"))
 		.expect("template out");
 
 	assert!(!Template_Out.is_empty());
+
 	assert!(!Template_Out.contains("V!("), "{Template_Out}");
 
 	assert_eq!(
@@ -101,9 +113,11 @@ pub(crate) use V;
 
 	assert_eq!(Report_Text, Summary.Manifest.Text());
 
-	let Parsed = Report::Manifest::Struct::Parse(&Report_Text).expect("report parses");
+	let Parsed =
+		Report::Manifest::Struct::Parse(&Report_Text).expect("report parses");
 
 	assert_eq!(Parsed, Summary.Manifest);
+
 	assert_eq!(Parsed.Len(), 3);
 
 	assert_eq!(
@@ -192,6 +206,8 @@ use std::fs;
 use Evidential::Record::Word::Enum::Enum as Word;
 use Factory::{Report, Tree};
 
-use crate::Support::Has::Fn as Has;
-use crate::Support::Hex64::Fn as Hex64;
-use crate::Support::TempRoot::Fn as Temp_Root;
+use crate::Support::{
+	Has::Fn as Has,
+	Hex64::Fn as Hex64,
+	TempRoot::Fn as Temp_Root,
+};

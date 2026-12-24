@@ -14,9 +14,12 @@ fn Fn() {
 	assert_eq!(Second.Attempt, 2);
 
 	assert_eq!(
-		Invocation::Struct { Activation:Second.Activation.clone(), Attempt:u32::MAX }
-			.Next()
-			.Attempt,
+		Invocation::Struct {
+			Activation:Second.Activation.clone(),
+			Attempt:u32::MAX
+		}
+		.Next()
+		.Attempt,
 		u32::MAX
 	);
 }

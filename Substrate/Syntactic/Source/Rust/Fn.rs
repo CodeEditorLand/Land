@@ -78,7 +78,8 @@ pub fn Fn(Text:&str) -> Result<Summary::Type::Struct, Fault> {
 
 use syn::{Item, UseTree};
 
-use crate::Rust::Push::Fn as Push;
-use crate::Rust::Flatten::Fn as Flatten;
-use crate::Fault::Enum as Fault;
-use crate::Summary as Summary;
+use crate::{
+	Fault::Enum as Fault,
+	Rust::{Flatten::Fn as Flatten, Push::Fn as Push},
+	Summary,
+};

@@ -13,7 +13,4 @@ fn Fn() {
 	assert_eq!(One.Text(), "invalid: ");
 }
 
-use Kernel::Refusal::{
-	Kind::Enum as Kind,
-	Struct as Refusal,
-};
+use Kernel::Refusal::{Kind::Enum as Kind, Struct as Refusal};

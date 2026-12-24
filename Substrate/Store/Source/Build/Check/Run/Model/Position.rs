@@ -16,9 +16,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// The stored Position table equals what Derive computes from the tables.
 	{
-		let Derived_Position = S!(crate::Lifecycle::Position::Derive::Fn(Store) |> Default);
+		let Derived_Position =
+			S!(crate::Lifecycle::Position::Derive::Fn(Store) |> Default);
 
-		let Stored_Position = S!(crate::Lifecycle::Position::Read(Store) |> Default);
+		let Stored_Position =
+			S!(crate::Lifecycle::Position::Read(Store) |> Default);
 
 		for Want in &Derived_Position {
 			match Stored_Position.iter().find(|Each| Each.Family == Want.Family)
@@ -56,5 +58,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
+use super::super::super::super::{
+	Diagnostic::Struct as Diagnostic,
+	One::Fn as One,
+};

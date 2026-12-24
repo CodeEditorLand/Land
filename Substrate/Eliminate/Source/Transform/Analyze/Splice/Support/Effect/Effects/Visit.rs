@@ -16,9 +16,9 @@ impl<'ast> Visit<'ast> for Struct {
 	}
 }
 
-use syn::Expr;
-use syn::visit::{self, Visit};
+use syn::{
+	Expr,
+	visit::{self, Visit},
+};
 
-use super::super::Effectful;
-
-use super::Struct;
+use super::{super::Effectful, Struct};

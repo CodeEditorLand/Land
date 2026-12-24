@@ -3,9 +3,8 @@
 //! ## Contract
 //!
 //! - Driver: `Kernel::Fix::Run::Fn`; step: render and fold every registry in
-//!   `Spec`
-//!   and return the expanded texts; law: bounded (at most 8 passes); hole: the
-//!   `Spec` renderers; gate: `cargo test -p Constructive`.
+//!   `Spec` and return the expanded texts; law: bounded (at most 8 passes);
+//!   hole: the `Spec` renderers; gate: `cargo test -p Constructive`.
 //! - `Fn(Directives, Knowledge, Dir, Spec) -> Result<usize, String>`: fold,
 //!   expand, fold the registry set until it settles: render every registry's
 //!   expanded text and its unexpanded store+walker template, fold the expanded
@@ -122,14 +121,14 @@ use std::path::Path;
 
 use Compositional::Build::Build::Struct as Build;
 
-use super::super::Contract::Registry_Spec::Type as Registry_Spec;
-
-use super::super::Output::Write::Fn as Write;
-
-use super::super::Output::Write_Target::Fn as Write_Target;
-
-use super::Fold::Fold_Registry::Fn as Fold_Registry;
-
-use super::Settlement::Settlement_Registry::Fn as Settlement_Registry;
-
-use super::Settlement::Settlement_Template::Fn as Settlement_Template;
+use super::{
+	super::{
+		Contract::Registry_Spec::Type as Registry_Spec,
+		Output::{Write::Fn as Write, Write_Target::Fn as Write_Target},
+	},
+	Fold::Fold_Registry::Fn as Fold_Registry,
+	Settlement::{
+		Settlement_Registry::Fn as Settlement_Registry,
+		Settlement_Template::Fn as Settlement_Template,
+	},
+};

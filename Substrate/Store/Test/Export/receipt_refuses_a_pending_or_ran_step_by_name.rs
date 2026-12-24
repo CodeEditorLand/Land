@@ -2,29 +2,27 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `receipt_refuses_a_pending_or_ran_step_by_name` case as authored.
+//! - `Fn` pins the `receipt_refuses_a_pending_or_ran_step_by_name` case as
+//!   authored.
 
 #[test]
 fn Fn() {
 	let Pending = Planned();
 
-	let Fault = LibraryStore::Workflow::Procedure::Receipt::Fn(&Pending).unwrap_err();
-
 	assert_eq!(
-		Fault,
+		LibraryStore::Workflow::Procedure::Receipt::Fn(&Pending).unwrap_err(),
 		"step `Procedure/Export/resolve` is Pending: only a settled plan has \
 		 a receipt"
 	);
 
-	let Ran = LibraryStore::Workflow::Procedure::Advance::Fn(
-		&Pending, "derive", "Ran", "digest-1", "cmd", "gate", "r1",
-	)
-	.expect("moves derive to Ran");
-
-	let Fault = LibraryStore::Workflow::Procedure::Receipt::Fn(&Ran).unwrap_err();
-
 	assert_eq!(
-		Fault,
+		LibraryStore::Workflow::Procedure::Receipt::Fn(
+			&LibraryStore::Workflow::Procedure::Advance::Fn(
+				&Pending, "derive", "Ran", "digest-1", "cmd", "gate", "r1",
+			)
+			.expect("moves derive to Ran")
+		)
+		.unwrap_err(),
 		"step `Procedure/Export/resolve` is Pending: only a settled plan has \
 		 a receipt"
 	);
@@ -33,24 +31,29 @@ fn Fn() {
 		.into_iter()
 		.map(|Each| {
 			if Each.ID == "Procedure/Export/derive" {
-				LibraryStore::Workflow::Step::Type { Outcome:String::from("Ran"), ..Each }
+				LibraryStore::Workflow::Step::Type {
+					Outcome:String::from("Ran"),
+					..Each
+				}
 			} else {
 				Each
 			}
 		})
 		.collect();
 
-	let Fault = LibraryStore::Workflow::Procedure::Receipt::Fn(&Ran_Only).unwrap_err();
-
 	assert_eq!(
-		Fault,
+		LibraryStore::Workflow::Procedure::Receipt::Fn(&Ran_Only).unwrap_err(),
 		"step `Procedure/Export/derive` is Ran: only a settled plan has a \
 		 receipt"
 	);
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
-use crate::Support::Interface::Export::Planned::Fn as Planned;
-use crate::Support::Interface::Export::Settled::Fn as Settled;
-use crate::Support::Interface::Export::Ran::Fn as Ran;
+use crate::Support::{
+	Interface::Export::{
+		Planned::Fn as Planned,
+		Ran::Fn as Ran,
+		Settled::Fn as Settled,
+		Step::Fn as Step,
+	},
+	Shared::Fixture::Struct as Fixture,
+};

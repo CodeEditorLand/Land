@@ -7,8 +7,7 @@
 //! - `Collect::Transform_TypeScript::Fn(Source:&str, Path:&Path) -> String`:
 //!   the sorted text, or the source unchanged when it does not parse.
 //! - `MUST` replace only the entry spans; every separator (comma, blank line,
-//!   indentation) stays in its slot (mechanism:
-//!   `Sort::Rewrite_Container::Fn`).
+//!   indentation) stays in its slot (mechanism: `Sort::Rewrite_Container::Fn`).
 //! - `MUST` leave a container alone with fewer than two entries, and a TS
 //!   object with a spread or computed key (mechanism: `Entries.len() >= 2`,
 //!   `Valid`).

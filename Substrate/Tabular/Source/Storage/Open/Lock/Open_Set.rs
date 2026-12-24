@@ -19,4 +19,5 @@ use std::{
 	path::{Path, PathBuf},
 	sync::{Mutex, OnceLock},
 };
+
 use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};

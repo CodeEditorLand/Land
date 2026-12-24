@@ -23,7 +23,8 @@
 	unused_variables
 )]
 
-//! Schema index: declares the test leaves under `StructLiteral/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `StructLiteral/`; each leaf
+//! owns one test.
 #[path = "StructLiteral/StructInlined.rs"]
 pub mod StructInlined;
 

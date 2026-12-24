@@ -16,7 +16,8 @@ pub fn Fn(Arguments:&[String]) {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
 
-	match crate::Projection::Consumer::Read(std::path::Path::new(&Arguments[1])) {
+	match crate::Projection::Consumer::Read(std::path::Path::new(&Arguments[1]))
+	{
 		Ok(Rows) => {
 			let Filter = Arguments.get(2).map(|Each| Each.as_str());
 

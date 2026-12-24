@@ -20,6 +20,9 @@ pub fn Fn(Consumer:&str, Provider:&str) -> bool {
 	Consumer.Patch.unwrap_or(0) <= Provider.Patch.unwrap_or(0)
 }
 
-use Composite::Vocabulary::{Dialect::Dialect::Struct as Dialect, Version::Version::Struct as Version};
+use Composite::Vocabulary::{
+	Dialect::Dialect::Struct as Dialect,
+	Version::Version::Struct as Version,
+};
 
 use crate::Support::Sample::Fn as Sample;

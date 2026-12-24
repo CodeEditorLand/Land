@@ -30,6 +30,10 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use LibraryStore::Interface::Dialect;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::DialectFamily::Row::Fn as Row;
+
+use crate::Support::{
+	Interface::DialectFamily::Row::Fn as Row,
+	Shared::Scratch::Fn as Scratch,
+};

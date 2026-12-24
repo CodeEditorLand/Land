@@ -83,6 +83,7 @@ use std::path::{Path, PathBuf};
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use quote::quote;
 
-use crate::Build::Build::Struct as Build;
-
-use crate::Environment::Parse::Unescape_Strict::Fn as Unescape_Strict;
+use crate::{
+	Build::Build::Struct as Build,
+	Environment::Parse::Unescape_Strict::Fn as Unescape_Strict,
+};

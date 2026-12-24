@@ -6,11 +6,18 @@ fn Fn() {
 
 	assert_eq!(Table::Foundation::Identity::ClockKey::Const, "Clock");
 
-	assert_eq!(Table::Foundation::Identity::Metadata::Const.name(), Table::Foundation::Identity::MetadataKey::Const);
+	assert_eq!(
+		Table::Foundation::Identity::Metadata::Const.name(),
+		Table::Foundation::Identity::MetadataKey::Const
+	);
 
-	assert_eq!(Table::Foundation::Identity::Clock::Const.name(), Table::Foundation::Identity::ClockKey::Const);
+	assert_eq!(
+		Table::Foundation::Identity::Clock::Const.name(),
+		Table::Foundation::Identity::ClockKey::Const
+	);
 }
 
 use std::collections::BTreeSet;
+
 use redb::TableHandle;
 use Tabular::Storage::Table;

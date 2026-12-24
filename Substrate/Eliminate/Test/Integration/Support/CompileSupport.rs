@@ -1,6 +1,7 @@
 //! # Eliminate::Test::Integration::Support::CompileSupport: categorized fixture leaves
 //!
-//! Schema index: declares the helper leaves under `CompileSupport/`; each leaf owns one fixture.
+//! Schema index: declares the helper leaves under `CompileSupport/`; each leaf
+//! owns one fixture.
 
 #[path = "CompileSupport/ScratchDir.rs"]
 pub mod ScratchDir;

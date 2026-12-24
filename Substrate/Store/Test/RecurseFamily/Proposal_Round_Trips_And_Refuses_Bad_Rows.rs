@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `Proposal_Round_Trips_And_Refuses_Bad_Rows` case as authored.
+//! - `Fn` pins the `Proposal_Round_Trips_And_Refuses_Bad_Rows` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -32,7 +33,10 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Interface::Proposal;
-use LibraryStore::Interface::Reading;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::RecurseFamily::Proposal_Row::Fn as Proposal_Row;
+
+use LibraryStore::Interface::{Proposal, Reading};
+
+use crate::Support::{
+	Interface::RecurseFamily::Proposal_Row::Fn as Proposal_Row,
+	Shared::Scratch::Fn as Scratch,
+};

@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `the_default_concepts_are_organised_and_sealed` case as authored.
+//! - `Fn` pins the `the_default_concepts_are_organised_and_sealed` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -20,13 +21,13 @@ fn Fn() {
 
 	assert_eq!(Schedule[0].ID, "Schedule");
 
-	let Digest = Concept::Set_Digest::Fn(&All);
-
-	assert_eq!(Digest.len(), 64);
+	assert_eq!(Concept::Set_Digest::Fn(&All).len(), 64);
 
 	let _ = std::fs::remove_file(&At);
 }
 
 use std::path::PathBuf;
+
 use LibraryStore::Knowledge::Concept;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

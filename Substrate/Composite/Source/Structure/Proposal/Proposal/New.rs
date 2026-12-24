@@ -56,8 +56,11 @@ impl Proposal {
 }
 
 use super::Struct as Proposal;
-use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use crate::Vocabulary::Export::Export::Struct as Export;
-use crate::Structure::Atlas::Node::Struct as Node;
-use crate::Foundation::Seal::Digest::Type as Digest;
-use crate::Foundation::Seal::Digest_Of::Fn as Digest_Of;
+use crate::{
+	Foundation::Seal::{Digest::Type as Digest, Digest_Of::Fn as Digest_Of},
+	Structure::Atlas::Node::Struct as Node,
+	Vocabulary::{
+		Dialect::Dialect::Struct as Dialect,
+		Export::Export::Struct as Export,
+	},
+};

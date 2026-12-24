@@ -15,6 +15,7 @@ impl super::Struct {
 		{
 			let Eliminated:Vec<crate::Record::Entry::Struct> =
 				self.Entries.drain(..).collect();
+
 			Eliminated
 		}
 	}

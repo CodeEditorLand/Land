@@ -20,7 +20,10 @@ pub mod Need;
 pub mod Readiness;
 
 /// Poll the store for one Element's needs.
-pub fn Fn(Store:&Path, Needs:&[Need::Struct<'_>]) -> Result<Readiness::Struct, String> {
+pub fn Fn(
+	Store:&Path,
+	Needs:&[Need::Struct<'_>],
+) -> Result<Readiness::Struct, String> {
 	// One reader for the whole crate: the junction decides nothing about the
 	// table's shape.
 	let Board = crate::Runtime::Junction::All::Fn(Store, Needs)?;

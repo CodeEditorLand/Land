@@ -1,15 +1,15 @@
 //! # Syntactic::TypeScript::Parse::Fn: Fn
 
-	/// Parse one source text with the given source type.
-	pub fn Fn<'a>(
-		Allocator:&'a Allocator,
+/// Parse one source text with the given source type.
+pub fn Fn<'a>(
+	Allocator:&'a Allocator,
 
-		Text:&'a str,
+	Text:&'a str,
 
-		Kind:OxcSourceType,
-	) -> ParserReturn<'a> {
-		Parser::new(Allocator, Text, Kind).parse()
-	}
+	Kind:OxcSourceType,
+) -> ParserReturn<'a> {
+	Parser::new(Allocator, Text, Kind).parse()
+}
 
 use oxc_allocator::Allocator;
 use oxc_parser::{Parser, ParserReturn};

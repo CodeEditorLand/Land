@@ -1,7 +1,9 @@
 //! # Syntactic::TypeScript::Validate::Support::Convert: Convert
 
 /// Turn one structured compiler diagnostic into a report row.
-pub(in crate::TypeScript::Validate) fn Fn(Each:&Compiler_Diagnostic) -> Diagnostic {
+pub(in crate::TypeScript::Validate) fn Fn(
+	Each:&Compiler_Diagnostic,
+) -> Diagnostic {
 	let Severity = match Each.category() {
 		Category::Error => "error",
 
@@ -49,6 +51,7 @@ use std::{
 	sync::{Arc, Mutex},
 	time::{Duration, Instant},
 };
+
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;
 use tsrs_core::P;
 use tsrs_diagnostics::Category;

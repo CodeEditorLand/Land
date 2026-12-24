@@ -6,16 +6,17 @@
 
 #[test]
 fn Fn() {
-	let Steps = Planned();
-
-	let Fault = LibraryStore::Workflow::Procedure::Settle::Fn(&Steps, "debug-mountain-abc")
-		.unwrap_err();
-
 	assert_eq!(
-		Fault,
+		LibraryStore::Workflow::Procedure::Settle::Fn(
+			&Planned(),
+			"debug-mountain-abc"
+		)
+		.unwrap_err(),
 		"step `Procedure/Export/resolve` is Pending: only a ran step settles"
 	);
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Planned::Fn as Planned;
+use crate::Support::{
+	Interface::Export::Planned::Fn as Planned,
+	Shared::Fixture::Struct as Fixture,
+};

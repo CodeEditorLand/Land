@@ -4,7 +4,10 @@
 /// listener whose table changed, the keys the transaction added and removed
 /// (`Fanout::Changes_Of`). A listener's own `Where` predicate is not applied
 /// (keys carry no row values); `Rows` evaluates the query.
-pub fn Fn(Store:&std::path::Path, After:u64) -> Result<Vec<Delta::Struct>, String> {
+pub fn Fn(
+	Store:&std::path::Path,
+	After:u64,
+) -> Result<Vec<Delta::Struct>, String> {
 	let Listeners = Read(Store)?;
 
 	let mut Out:Vec<Delta::Struct> = Vec::new();

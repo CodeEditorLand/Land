@@ -96,4 +96,3 @@ pub mod Record;
 
 #[path = "ProducedBy/Lock_Digest.rs"]
 pub mod Lock_Digest;
-

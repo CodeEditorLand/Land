@@ -10,7 +10,7 @@ impl Cfg {
 		}
 
 		Cfg
-}
+	}
 }
 
 use super::Struct as Cfg;

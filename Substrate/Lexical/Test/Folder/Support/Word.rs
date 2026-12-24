@@ -19,7 +19,10 @@ use Lexical::{
 	},
 	Lexeme::{
 		Piece::{
-			Convert::{From_Stream::Fn as From_Stream, Group_Of::Fn as Group_Of},
+			Convert::{
+				From_Stream::Fn as From_Stream,
+				Group_Of::Fn as Group_Of,
+			},
 			Enum as Piece,
 			Token::{
 				Delimiter::Enum as Delimiter,
@@ -31,7 +34,9 @@ use Lexical::{
 	},
 };
 
-use crate::Support::Pieces::Fn as Pieces;
-use crate::Support::Parse::Fn as Parse;
-use crate::Support::Punct::Fn as Punct;
-use crate::Support::Split::Fn as Split;
+use crate::Support::{
+	Parse::Fn as Parse,
+	Pieces::Fn as Pieces,
+	Punct::Fn as Punct,
+	Split::Fn as Split,
+};

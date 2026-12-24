@@ -13,15 +13,12 @@ pub fn Fn(Store:&Path) -> Result<usize, String> {
 			continue;
 		}));
 
-		let Rows = (One.Count)(Store).unwrap_or(0);
-
-		if Rows == 0 {
+		if (One.Count)(Store).unwrap_or(0) == 0 {
 			continue;
 		}
 
-		let Digest = Table_Digest::Fn(Store, One.Name)?;
-
-		Digests.push((Projection.to_string(), Digest));
+		Digests
+			.push((Projection.to_string(), Table_Digest::Fn(Store, One.Name)?));
 	}
 
 	if Digests.is_empty() {
@@ -33,7 +30,9 @@ pub fn Fn(Store:&Path) -> Result<usize, String> {
 	let Write = S!(Try(Inner.begin_write()))?;
 
 	{
-		let mut Meta = S!(Try(Write.open_table(Tabular::Storage::Table::Foundation::Identity::Metadata::Const)))?;
+		let mut Meta = S!(Try(Write.open_table(
+			Tabular::Storage::Table::Foundation::Identity::Metadata::Const
+		)))?;
 
 		for (Projection, Digest) in &Digests {
 			let Bytes = S!(Try(serde_json::to_vec(

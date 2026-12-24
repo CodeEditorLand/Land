@@ -21,12 +21,13 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			continue;
 		}
 
-		let Expected = format!(
-			"project:{}",
-			Each.Output.chars().take(12).collect::<String>()
-		);
-
-		if Each.ID != Expected || Each.Output.len() != 64 {
+		if Each.ID
+			!= format!(
+				"project:{}",
+				Each.Output.chars().take(12).collect::<String>()
+			)
+			|| Each.Output.len() != 64
+		{
 			Out.push(One(
 				"Projection_Honours_Selection",
 				&Each.ID,
@@ -41,5 +42,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
+use super::super::super::super::{
+	Diagnostic::Struct as Diagnostic,
+	One::Fn as One,
+};

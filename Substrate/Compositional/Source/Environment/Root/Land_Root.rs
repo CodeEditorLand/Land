@@ -1,7 +1,5 @@
 //! # Environment::Root::Land_Root: Land_Root
 
-
-
 /// Discover the Land root: the first ancestor of `CARGO_MANIFEST_DIR` that
 /// holds `.env.Land` or `.env.Land.Sample`.
 pub fn Fn() -> Option<PathBuf> {

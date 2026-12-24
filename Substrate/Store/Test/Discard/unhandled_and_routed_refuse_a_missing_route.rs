@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `unhandled_and_routed_refuse_a_missing_route` case as authored.
+//! - `Fn` pins the `unhandled_and_routed_refuse_a_missing_route` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -15,7 +16,8 @@ fn Fn() {
 	assert!(Discard::Routed::Fn(None, "x:y").is_err());
 
 	assert_eq!(
-		Discard::Routed::Fn(Some(Ok(serde_json::json!(1))), "x:y").expect("routed"),
+		Discard::Routed::Fn(Some(Ok(serde_json::json!(1))), "x:y")
+			.expect("routed"),
 		serde_json::json!(1)
 	);
 }

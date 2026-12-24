@@ -1,6 +1,7 @@
 //! # Composite::Test::Round::Provider: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Provider/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Provider/`; each leaf owns one
+//! test.
 
 #[path = "Provider/Providers_Qualify_And_Round_Trip.rs"]
 pub mod Providers_Qualify_And_Round_Trip;

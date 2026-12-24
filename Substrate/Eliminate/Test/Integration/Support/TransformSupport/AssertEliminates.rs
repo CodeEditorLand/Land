@@ -4,14 +4,19 @@ pub fn Fn(Input:&str, Expected:&str) {
 	assert_eq!(transform(Input), norm(Expected));
 }
 
-use Eliminate::Contract::Options;
-use Eliminate::Transform;
+use Eliminate::{Contract::Options, Transform};
 
-use crate::Support::TransformSupport::Transform::Fn as transform;
-use crate::Support::TransformSupport::TransformWith::Fn as transform_with;
-use crate::Support::TransformSupport::Norm::Fn as norm;
-use crate::Support::TransformSupport::AssertUnchanged::Fn as assert_unchanged;
-use crate::Support::CompileSupport::ScratchDir::Struct as ScratchDir;
-use crate::Support::CompileSupport::Compile::Fn as Compile;
-use crate::Support::CompileSupport::AssertEliminatesAndCompiles::Fn as assert_eliminates_and_compiles;
-use crate::Support::CompileSupport::AssertUnchangedAndCompiles::Fn as assert_unchanged_and_compiles;
+use crate::Support::{
+	CompileSupport::{
+		AssertEliminatesAndCompiles::Fn as assert_eliminates_and_compiles,
+		AssertUnchangedAndCompiles::Fn as assert_unchanged_and_compiles,
+		Compile::Fn as Compile,
+		ScratchDir::Struct as ScratchDir,
+	},
+	TransformSupport::{
+		AssertUnchanged::Fn as assert_unchanged,
+		Norm::Fn as norm,
+		Transform::Fn as transform,
+		TransformWith::Fn as transform_with,
+	},
+};

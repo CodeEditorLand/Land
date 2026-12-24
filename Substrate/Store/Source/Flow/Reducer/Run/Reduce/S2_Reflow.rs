@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn(<Store>) -> Result<String, String>`: reads the S2 sequences, flows and
-//!   shapes, runs `S2::Address::Reflow::All`, writes all three tables back and reports
-//!   the changed count.
+//!   shapes, runs `S2::Address::Reflow::All`, writes all three tables back and
+//!   reports the changed count.
 //!
 //! ## Limits
 //!
@@ -18,7 +18,9 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	let Shapes = crate::Inventory::S2::Family::Shape::Read(Store)?;
 
-	let Outcome = crate::Inventory::S2::Address::Reflow::All::Fn(&Sequences, &Flows, &Shapes);
+	let Outcome = crate::Inventory::S2::Address::Reflow::All::Fn(
+		&Sequences, &Flows, &Shapes,
+	);
 
 	crate::Inventory::S2::Family::Sequence::Write(Store, &Outcome.Sequences)?;
 

@@ -1,6 +1,9 @@
 //! # Lexical::Pipeline::Table::Check_Panic: Check_Panic
 
-pub(in crate::Pipeline::Table) fn Fn(Name:&str, Pieces:&[Piece::Enum]) -> Result<(), String> {
+pub(in crate::Pipeline::Table) fn Fn(
+	Name:&str,
+	Pieces:&[Piece::Enum],
+) -> Result<(), String> {
 	let mut Previous:Option<String> = None;
 
 	let mut Index = 0;
@@ -55,4 +58,4 @@ pub(in crate::Pipeline::Table) fn Fn(Name:&str, Pieces:&[Piece::Enum]) -> Result
 	Ok(())
 }
 
-use crate::Lexeme::Piece as Piece;
+use crate::Lexeme::Piece;

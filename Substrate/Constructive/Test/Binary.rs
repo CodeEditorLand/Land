@@ -41,7 +41,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Binary/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Binary/`; each leaf owns one
+//! test.
 
 #[path = "Binary/a_debug_build_prefers_the_debug_binary.rs"]
 pub mod a_debug_build_prefers_the_debug_binary;

@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `from_empty_features_is_refused_as_bundler` case as authored.
+//! - `Fn` pins the `from_empty_features_is_refused_as_bundler` case as
+//!   authored.
 
 #[test]
 fn Fn() {

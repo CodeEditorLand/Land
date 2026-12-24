@@ -24,8 +24,8 @@
 //! - `MUST` collect diagnostics from the compiler's structured
 //!   `diagnostic_sink`, never by parsing printed output (mechanism:
 //!   `Capture::Struct` (`System::diagnostic_sink`)).
-//! - Refuses a directory without `tsconfig.json`: `Support::Arguments::Fn` returns `Err`
-//!   (mechanism: `Result`).
+//! - Refuses a directory without `tsconfig.json`: `Support::Arguments::Fn`
+//!   returns `Err` (mechanism: `Result`).
 //! - Refuses a process per run: the compiler runs in-process over `Capture`,
 //!   which buffers writes and reports a non-TTY output (mechanism: `System`
 //!   impl).
@@ -41,7 +41,8 @@
 //!   compiler's own `spawn_process` for child programs.
 //! - `Text` leaks its wrapped filesystem with `Box::leak` for the process
 //!   lifetime.
-//! - Does not print the compiler's output; it returns it in `Report::Struct::Output`.
+//! - Does not print the compiler's output; it returns it in
+//!   `Report::Struct::Output`.
 //! - `Gate` uses a virtual path when the caller has no target path; a module
 //!   with imports must pass its real target path so resolution reaches the
 //!   sibling files.

@@ -4,7 +4,8 @@
 /// `Reducer::Run` can dispatch its reducers without this crate depending on
 /// the Element.
 pub fn Fn(ID:&str, Handler:External::Type) {
-	let Registry = Registered::Const.get_or_init(|| std::sync::Mutex::new(Vec::new()));
+	let Registry =
+		Registered::Const.get_or_init(|| std::sync::Mutex::new(Vec::new()));
 
 	let mut Guard = match Registry.lock() {
 		Ok(Guard) => Guard,

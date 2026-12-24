@@ -46,10 +46,15 @@ impl Connective {
 }
 
 use super::Struct as Connective;
-use crate::Graph::Vocabulary::Digest::Type as Digest;
-use crate::Graph::Vocabulary::Node::Enum as Node;
-use crate::Graph::Structure::Connection::Struct as Connection;
-use crate::Graph::Structure::Fold_Error::Enum as Fold_Error;
-use crate::Graph::Fold::Canonical::Fn as Canonical;
-use crate::Graph::Fold::Digest_Of::Fn as Digest_Of;
-use crate::Graph::Fold::Find_Cycle::Fn as Find_Cycle;
+use crate::Graph::{
+	Fold::{
+		Canonical::Fn as Canonical,
+		Digest_Of::Fn as Digest_Of,
+		Find_Cycle::Fn as Find_Cycle,
+	},
+	Structure::{
+		Connection::Struct as Connection,
+		Fold_Error::Enum as Fold_Error,
+	},
+	Vocabulary::{Digest::Type as Digest, Node::Enum as Node},
+};

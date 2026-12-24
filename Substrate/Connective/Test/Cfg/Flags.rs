@@ -1,6 +1,7 @@
 //! # Connective::Test::Cfg::Flags: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Flags/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Flags/`; each leaf owns one
+//! test.
 
 #[path = "Flags/Merge_Overrides_Flags_And_Keeps_Others.rs"]
 pub mod Merge_Overrides_Flags_And_Keeps_Others;

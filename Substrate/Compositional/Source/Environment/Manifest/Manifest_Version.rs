@@ -1,7 +1,5 @@
 //! # Environment::Manifest::Manifest_Version: Manifest_Version
 
-
-
 /// Read `[package].version` from a `Cargo.toml` text.
 ///
 /// A manifest that inherits the field (`version.workspace = true`) resolves

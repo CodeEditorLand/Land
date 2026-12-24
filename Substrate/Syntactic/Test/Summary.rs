@@ -30,7 +30,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Summary/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Summary/`; each leaf owns one
+//! test.
 #[path = "Summary/new_keeps_language_items_imports_and_bytes.rs"]
 pub mod new_keeps_language_items_imports_and_bytes;
 

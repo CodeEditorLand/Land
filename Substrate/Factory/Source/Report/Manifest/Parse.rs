@@ -19,11 +19,9 @@ impl Struct {
 				continue;
 			}
 
-			Out.Push(
-				super::super::Record::Struct::Parse(Line).ok_or_else(|| {
-					format!("malformed expansion record `{Line}`")
-				})?,
-			);
+			Out.Push(super::super::Record::Struct::Parse(Line).ok_or_else(
+				|| format!("malformed expansion record `{Line}`"),
+			)?);
 		}
 
 		Ok(Out)

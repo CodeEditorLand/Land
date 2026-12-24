@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `a_forbidden_capability_excludes_the_composition_that_provides_it` case as authored.
+//! - `Fn` pins the
+//!   `a_forbidden_capability_excludes_the_composition_that_provides_it` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -22,6 +24,8 @@ fn Fn() {
 	assert_eq!(Selection.Host, "Server");
 }
 
-use crate::Support::Contract::Selection::Composition::Fn as Composition;
-use crate::Support::Contract::Selection::Wanted::Fn as Wanted;
-use crate::Support::Contract::Selection::Row::Fn as Row;
+use crate::Support::Contract::Selection::{
+	Composition::Fn as Composition,
+	Row::Fn as Row,
+	Wanted::Fn as Wanted,
+};

@@ -3,7 +3,8 @@
 //! ## Contract
 //!
 //! - `Kind::Enum` is the neutral leaf kind; `Delimiter::Enum` is the delimiter
-//!   pair; `Leaf::Struct` is one leaf token with kind, text, span and jointness.
+//!   pair; `Leaf::Struct` is one leaf token with kind, text, span and
+//!   jointness.
 //!
 //! ## Limits
 //!

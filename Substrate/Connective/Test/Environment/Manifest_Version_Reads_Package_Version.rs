@@ -9,21 +9,22 @@ fn Fn() {
 		Ok(String::from("1.2.3"))
 	);
 
-	assert!(
-		Manifest_Version("[package]\nname = \"Mountain\"\n")
-			.is_err()
-	);
+	assert!(Manifest_Version("[package]\nname = \"Mountain\"\n").is_err());
 
 	assert!(Manifest_Version("not toml").is_err());
 }
 
 use std::{fs, path::PathBuf};
+
 use Compositional::{
 	Build::Build::Struct as Build,
 	Environment::{
 		Emit::Emit_Tier_Features::Fn as Emit_Tier_Features,
 		Manifest::Manifest_Version::Fn as Manifest_Version,
-		Prewarm::{Prewarm_Rows::Fn as Prewarm_Rows, Prewarm_Text::Fn as Prewarm_Text},
+		Prewarm::{
+			Prewarm_Rows::Fn as Prewarm_Rows,
+			Prewarm_Text::Fn as Prewarm_Text,
+		},
 		Resolve::Resolve_Map::Fn as Resolve_Map,
 	},
 };

@@ -21,5 +21,7 @@ pub mod Parse;
 
 pub mod Text;
 
-use crate::Graph::Vocabulary::Port_Direction::Enum as Port_Direction;
-use crate::Graph::Vocabulary::Port_Kind::Enum as Port_Kind;
+use crate::Graph::Vocabulary::{
+	Port_Direction::Enum as Port_Direction,
+	Port_Kind::Enum as Port_Kind,
+};

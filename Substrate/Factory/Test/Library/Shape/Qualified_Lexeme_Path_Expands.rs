@@ -15,5 +15,4 @@ fn Fn() {
 	assert!(Has(&Out, "(Some(1)).unwrap_or(0)"), "{Out}");
 }
 
-use crate::Support::Expand_Only::Fn as Expand_Only;
-use crate::Support::Has::Fn as Has;
+use crate::Support::{Expand_Only::Fn as Expand_Only, Has::Fn as Has};

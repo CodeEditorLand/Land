@@ -54,7 +54,9 @@ pub fn Fn(Arguments:&[String]) {
 	let Reached:BBTreeMap<String, usize> = {
 		let mut Map:BBTreeMap<String, usize> = BBTreeMap::new();
 
-		for (_, Service) in crate::Contract::Channel::Reach::Fn(&Channels, &Services) {
+		for (_, Service) in
+			crate::Contract::Channel::Reach::Fn(&Channels, &Services)
+		{
 			*Map.entry(Service).or_default() += 1;
 		}
 
@@ -72,23 +74,24 @@ pub fn Fn(Arguments:&[String]) {
 			.or_default() += 1;
 	}
 
-	let mut Ranked:Vec<(&crate::Contract::Service::Type, usize, usize)> = Services
-		.iter()
-		.filter(|Each| Each.Side == "node")
-		.map(|Each| {
-			let Key = format!("{}@{}", Each.ID, Each.Module);
+	let mut Ranked:Vec<(&crate::Contract::Service::Type, usize, usize)> =
+		Services
+			.iter()
+			.filter(|Each| Each.Side == "node")
+			.map(|Each| {
+				let Key = format!("{}@{}", Each.ID, Each.Module);
 
-			let Mix = Counts.get(&Key);
+				let Mix = Counts.get(&Key);
 
-			let Node =
-				Mix.and_then(|Each| Each.get("node")).copied().unwrap_or(0);
+				let Node =
+					Mix.and_then(|Each| Each.get("node")).copied().unwrap_or(0);
 
-			let Total =
-				Mix.map(|Each| Each.values().sum::<usize>()).unwrap_or(0);
+				let Total =
+					Mix.map(|Each| Each.values().sum::<usize>()).unwrap_or(0);
 
-			(Each, Node, Total)
-		})
-		.collect();
+				(Each, Node, Total)
+			})
+			.collect();
 
 	Ranked.sort_by(|A, B| {
 		B.1.cmp(&A.1).then(B.2.cmp(&A.2)).then(A.0.ID.cmp(&B.0.ID))

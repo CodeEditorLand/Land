@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `LOCAL` maps a local macro name to its compiled, neutralised table for
-//!   the current thread.
+//! - `LOCAL` maps a local macro name to its compiled, neutralised table for the
+//!   current thread.
 //!
 //! ## Limits
 //!
@@ -14,10 +14,6 @@ thread_local! {
 		RefCell::new(HashMap::new());
 }
 
-use std::{
-	cell::RefCell,
-	collections::HashMap,
-	rc::Rc,
-};
+use std::{cell::RefCell, collections::HashMap, rc::Rc};
 
 use Lexical::Pipeline::Table::Struct as Table;

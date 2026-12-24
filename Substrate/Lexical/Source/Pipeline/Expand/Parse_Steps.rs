@@ -1,7 +1,9 @@
 //! # Lexical::Pipeline::Expand::Parse_Steps: Parse_Steps
 
 /// Parse the steps after the first pipe separator.
-pub(in crate::Pipeline::Expand) fn Fn(Steps:&[Piece]) -> Result<Vec<Step>, String> {
+pub(in crate::Pipeline::Expand) fn Fn(
+	Steps:&[Piece],
+) -> Result<Vec<Step>, String> {
 	let mut Cursor = Cursor::Struct::New(Steps);
 
 	let mut Output = Vec::new();
@@ -20,7 +22,8 @@ pub(in crate::Pipeline::Expand) fn Fn(Steps:&[Piece]) -> Result<Vec<Step>, Strin
 		if let Some(Group) = Cursor.Eat_Group() {
 			match Group.Delimiter {
 				Delimiter::Parenthesis => {
-					Argument = crate::Declare::Block::Argument::Fn(&Group.Pieces);
+					Argument =
+						crate::Declare::Block::Argument::Fn(&Group.Pieces);
 				},
 
 				_ => {
@@ -59,8 +62,11 @@ pub(in crate::Pipeline::Expand) fn Fn(Steps:&[Piece]) -> Result<Vec<Step>, Strin
 
 use proc_macro2::Span;
 
-use crate::Pipeline::Expand::Step::Struct as Step;
-use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Declare::Cursor as Cursor;
+use crate::{
+	Declare::Cursor,
+	Lexeme::Piece::{
+		Enum as Piece,
+		Token::{Delimiter::Enum as Delimiter, Kind::Enum as Kind},
+	},
+	Pipeline::Expand::Step::Struct as Step,
+};

@@ -1,6 +1,7 @@
 //! # Connective::Test::Round::Assembly: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Assembly/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Assembly/`; each leaf owns one
+//! test.
 
 #[path = "Assembly/Closure_Follows_Dependency_Edges.rs"]
 pub mod Closure_Follows_Dependency_Edges;

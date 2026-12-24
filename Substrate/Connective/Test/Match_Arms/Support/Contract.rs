@@ -1,6 +1,7 @@
 //! # Connective::Test::Match_Arms::Support::Contract: categorized fixture leaves
 //!
-//! Schema index: declares the helper leaves under `Contract/`; each leaf owns one fixture.
+//! Schema index: declares the helper leaves under `Contract/`; each leaf owns
+//! one fixture.
 
 #[path = "Contract/Kind.rs"]
 pub mod Kind;

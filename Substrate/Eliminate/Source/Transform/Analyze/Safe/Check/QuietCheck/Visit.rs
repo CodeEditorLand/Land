@@ -61,7 +61,8 @@ impl<'ast> Visit<'ast> for Struct<'_> {
 	}
 
 	fn visit_expr_reference(&mut self, Node:&'ast syn::ExprReference) {
-		match Node.mutability.is_some() && Mentions::Fn(&Node.expr, self.Names) {
+		match Node.mutability.is_some() && Mentions::Fn(&Node.expr, self.Names)
+		{
 			true => {
 				self.Quiet = false;
 
@@ -108,6 +109,4 @@ impl<'ast> Visit<'ast> for Struct<'_> {
 use syn::visit::{self, Visit};
 
 use crate::Transform::Analyze::Splice::BorrowMethod;
-
-use super::super::Mentions;
-use super::Struct;
+use super::{super::Mentions, Struct};

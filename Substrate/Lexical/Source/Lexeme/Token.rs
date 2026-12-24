@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Tokens::Fn` MUST split a PascalCase name into lowercase alphanumeric tokens;
-//!   `Capitalise::Fn` MUST uppercase the first character and `Pascal` MUST
-//!   capitalise each `-`/`_` part.
+//! - `Tokens::Fn` MUST split a PascalCase name into lowercase alphanumeric
+//!   tokens; `Capitalise::Fn` MUST uppercase the first character and `Pascal`
+//!   MUST capitalise each `-`/`_` part.
 //! - `Same::Fn` MUST accept equal tokens and plural pairs (`s` / `es`).
-//! - `Key::Fn` MUST lowercase, drop a leading `provide`/`prepare`, and keep only
-//!   alphanumerics.
+//! - `Key::Fn` MUST lowercase, drop a leading `provide`/`prepare`, and keep
+//!   only alphanumerics.
 //!
 //! ## Limits
 //!

@@ -1,7 +1,7 @@
 //! # Constructive::Test::Binary::Support::Fixture::Put
 
 impl super::Struct {
-pub fn Put(&self, Kind:&str, Name:&str) -> String {
+	pub fn Put(&self, Kind:&str, Name:&str) -> String {
 		let Dir = self.Root.join("Target").join(Kind);
 
 		std::fs::create_dir_all(&Dir).expect("dir");

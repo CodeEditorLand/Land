@@ -10,7 +10,9 @@ pub(super) fn Fn() -> Vec<Type> {
 
 			Compiled:true,
 
-			Feature:Compositional::Cfg::Capability::Capability_Feature::Fn("CommandRelay"),
+			Feature:Compositional::Cfg::Capability::Capability_Feature::Fn(
+				"CommandRelay",
+			),
 
 			Tree:String::from("commands"),
 
@@ -28,7 +30,9 @@ pub(super) fn Fn() -> Vec<Type> {
 
 			Compiled:true,
 
-			Feature:Compositional::Cfg::Capability::Capability_Feature::Fn("Window"),
+			Feature:Compositional::Cfg::Capability::Capability_Feature::Fn(
+				"Window",
+			),
 
 			Tree:String::from("windows"),
 
@@ -48,7 +52,9 @@ pub(super) fn Fn() -> Vec<Type> {
 
 			Compiled:true,
 
-			Feature:Compositional::Cfg::Capability::Capability_Feature::Fn("DocumentService"),
+			Feature:Compositional::Cfg::Capability::Capability_Feature::Fn(
+				"DocumentService",
+			),
 
 			Tree:String::from("files"),
 

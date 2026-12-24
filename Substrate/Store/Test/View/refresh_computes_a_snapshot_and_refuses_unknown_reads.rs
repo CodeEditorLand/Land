@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `refresh_computes_a_snapshot_and_refuses_unknown_reads` case as authored.
+//! - `Fn` pins the `refresh_computes_a_snapshot_and_refuses_unknown_reads` case
+//!   as authored.
 
 #[test]
 fn Fn() {
@@ -22,7 +23,8 @@ fn Fn() {
 	)
 	.expect("write views");
 
-	let Snapshot = View::Refresh::Fn(&At, "Store/HostEntries").expect("refresh");
+	let Snapshot =
+		View::Refresh::Fn(&At, "Store/HostEntries").expect("refresh");
 
 	assert_eq!(Snapshot.ID, "Store/HostEntries");
 
@@ -49,7 +51,10 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
-use LibraryStore::Build::Migration;
-use LibraryStore::Projection::View;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Projection::View::Row::Fn as Row;
+
+use LibraryStore::{Build::Migration, Projection::View};
+
+use crate::Support::{
+	Projection::View::Row::Fn as Row,
+	Shared::Scratch::Fn as Scratch,
+};

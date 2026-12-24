@@ -5,9 +5,9 @@
 //! - `Enum`: the closed set of source kinds: `Rust`, `TS`, `TSX`, `JS` and
 //!   `JSX`.
 //! - `Of::Fn(Path:&Path) -> Option<Enum>`: map a file path's extension to its
-//!   kind: `.rs` is `Rust`; `.ts`, `.mts` and `.cts` are `TS`; `.tsx` is
-//!   `TSX`; `.js`, `.mjs` and `.cjs` are `JS`; `.jsx` is `JSX`; anything else
-//!   is `None`.
+//!   kind: `.rs` is `Rust`; `.ts`, `.mts` and `.cts` are `TS`; `.tsx` is `TSX`;
+//!   `.js`, `.mjs` and `.cjs` are `JS`; `.jsx` is `JSX`; anything else is
+//!   `None`.
 //! - `MUST` be the one extension table the crate and its callers read
 //!   (mechanism: `Stage::Source`, `Stage::TypeScript::Entry::LanguageOf::Fn`,
 //!   `Maintain`'s `Process::File`).

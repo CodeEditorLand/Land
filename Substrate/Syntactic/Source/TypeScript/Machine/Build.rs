@@ -4,8 +4,8 @@
 //!
 //! - `Build::Fn`, `Build_Array::Fn`, `Build_Object::Fn`, `Build_Type::Fn`,
 //!   `Build_Type_Value::Fn`, `Parse_Expression::Fn`, `Parse_Type::Fn`,
-//!   `Matches::Fn` and `Render::Type_Text::Fn` MUST build and parse generated values
-//!   and types as OXC AST nodes, never hand-printed text.
+//!   `Matches::Fn` and `Render::Type_Text::Fn` MUST build and parse generated
+//!   values and types as OXC AST nodes, never hand-printed text.
 //!
 //! ## Limits
 //!

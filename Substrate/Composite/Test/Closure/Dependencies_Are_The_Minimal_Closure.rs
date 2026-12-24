@@ -29,6 +29,7 @@ fn Dependencies_Are_The_Minimal_Closure() {
 
 	let mut Allowed:Vec<String> = {
 		let Eliminated:&[&str] = &["Evidential", "Kernel", "bbtree"];
+
 		Eliminated
 	}
 	.iter()

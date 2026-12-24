@@ -10,7 +10,11 @@
 //! - Uses the provided target slice; no store read.
 
 /// Rows linked to a target whose path cell lies inside `Cell`.
-pub fn Fn<'a, T:super::super::Row::Link_Row::Trait, S:super::super::Row::Path_Row::Trait>(
+pub fn Fn<
+	'a,
+	T:super::super::Row::Link_Row::Trait,
+	S:super::super::Row::Path_Row::Trait,
+>(
 	Rows:&'a [T],
 
 	Targets:&[S],

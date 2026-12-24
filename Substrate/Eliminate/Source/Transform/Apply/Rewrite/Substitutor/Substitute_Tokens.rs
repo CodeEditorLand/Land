@@ -126,9 +126,5 @@ use proc_macro2::{Group, TokenStream, TokenTree};
 use quote::ToTokens;
 use syn::Expr;
 
-use crate::Transform::Analyze::Live;
-use crate::Transform::Decide::Paren;
-
-use super::super::Typed;
-
-use super::Struct;
+use crate::Transform::{Analyze::Live, Decide::Paren};
+use super::{super::Typed, Struct};

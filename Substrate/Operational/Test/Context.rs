@@ -11,9 +11,9 @@
 //! - The deterministic draw counter MUST start at zero inside each `With`
 //!   scope, advance per `Random::Fn()` call, and be restored with the previous
 //!   scope, including after a panic.
-//! - `Random_At::Fn(<Seed>, <Draw>)` MUST be pure and distinct across seeds
-//!   and draws; `Random::Fn()` MUST match `Random_At::Fn(<Seed>, <Draw>)` for
-//!   the current context.
+//! - `Random_At::Fn(<Seed>, <Draw>)` MUST be pure and distinct across seeds and
+//!   draws; `Random::Fn()` MUST match `Random_At::Fn(<Seed>, <Draw>)` for the
+//!   current context.
 //! - `For_Lifecycle::Fn` MUST apply the sender/connection rules for `Init`,
 //!   `Upgrade`, `Connected`, `Disconnected`, `Scheduled` and the unknown
 //!   fallback.

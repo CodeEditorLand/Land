@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `deltas_name_the_keys_added_and_removed_per_commit` case as authored.
+//! - `Fn` pins the `deltas_name_the_keys_added_and_removed_per_commit` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -67,13 +68,15 @@ fn Fn() {
 
 	assert_eq!(Second[0].Deletes, vec!["VSCode/c"]);
 
-	let Last = Second[0].Seq;
-
-	assert!(Listener::Deltas::Fn(&At, Last).expect("deltas").is_empty());
+	assert!(
+		Listener::Deltas::Fn(&At, Second[0].Seq).expect("deltas").is_empty()
+	);
 
 	let _ = std::fs::remove_file(&At);
 }
 
 use std::path::PathBuf;
+
 use LibraryStore::Projection::Listener;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

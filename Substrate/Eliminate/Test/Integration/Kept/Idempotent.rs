@@ -27,7 +27,9 @@ fn Idempotent() {
 	.expect("first pass should produce a change");
 
 	assert!(
-		Transform::Apply::Preserve::Fn(&First, &ResolvedOptions).unwrap().is_none(),
+		Transform::Apply::Preserve::Fn(&First, &ResolvedOptions)
+			.unwrap()
+			.is_none(),
 		"second pass must be a no-op:\n{}",
 		First
 	);
@@ -36,9 +38,10 @@ fn Idempotent() {
 	let Code =
 		format!("#![allow(unused, dead_code, non_snake_case)]\n{}", First);
 
-	crate::Support::CompileSupport::Compile::Fn(&Code, "Idempotent__Idempotent");
+	crate::Support::CompileSupport::Compile::Fn(
+		&Code,
+		"Idempotent__Idempotent",
+	);
 }
 
-use Eliminate::Contract::Options;
-
-use Eliminate::Transform;
+use Eliminate::{Contract::Options, Transform};

@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Is_Active(&self) -> bool` MUST report whether the activation is
-//!   currently active.
+//! - `Is_Active(&self) -> bool` MUST report whether the activation is currently
+//!   active.
 //!
 //! ## Limits
 //!

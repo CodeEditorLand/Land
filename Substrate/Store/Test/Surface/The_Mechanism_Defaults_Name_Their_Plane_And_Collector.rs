@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `The_Mechanism_Defaults_Name_Their_Plane_And_Collector` case as authored.
+//! - `Fn` pins the `The_Mechanism_Defaults_Name_Their_Plane_And_Collector` case
+//!   as authored.
 
 #[test]
 fn Fn() {
@@ -41,6 +42,7 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Inventory::Mechanism;
-use LibraryStore::Inventory::Surface;
+
+use LibraryStore::Inventory::{Mechanism, Surface};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

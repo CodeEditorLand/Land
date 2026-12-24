@@ -24,14 +24,21 @@ pub fn Fn(
 		.collect::<Vec<_>>()
 		.join(", ");
 
-	let Satisfies =
-		|Each:&crate::Contract::Composition::Type| {
-			Wanted.Required.iter().all(|ID| {
-				crate::Contract::Composition::Provides_With::Fn(Capabilities, Each, ID)
-			}) && Wanted.Forbidden.iter().all(|ID| {
-				!crate::Contract::Composition::Provides_With::Fn(Capabilities, Each, ID)
-			})
-		};
+	let Satisfies = |Each:&crate::Contract::Composition::Type| {
+		Wanted.Required.iter().all(|ID| {
+			crate::Contract::Composition::Provides_With::Fn(
+				Capabilities,
+				Each,
+				ID,
+			)
+		}) && Wanted.Forbidden.iter().all(|ID| {
+			!crate::Contract::Composition::Provides_With::Fn(
+				Capabilities,
+				Each,
+				ID,
+			)
+		})
+	};
 
 	let Candidates:Vec<&crate::Contract::Composition::Type> =
 		Compositions.iter().filter(|Each| Satisfies(Each)).collect();

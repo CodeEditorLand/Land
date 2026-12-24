@@ -7,8 +7,8 @@
 //!   `Attributes`, `Tag`, `Escape`, `EscapePipe`, `InlineCode`, `Indent`) and
 //!   `Table` (leaves `Align`, `Row`, `Rule`, `Format` and the `Table` builder).
 //! - Owns `Align` (`Markdown::Table::Align::Enum`, table column alignment) and
-//!   `Table` (`Markdown::Table::Table::Struct`, the builder with `New`, `Align`,
-//!   `Row`, `Text`).
+//!   `Table` (`Markdown::Table::Table::Struct`, the builder with `New`,
+//!   `Align`, `Row`, `Text`).
 //! - `MUST` clamp heading levels to `1..=6` and trim text (mechanism:
 //!   `Block::Heading::Fn`).
 //! - `MUST` render a pipe-table row and rule without panicking on short width

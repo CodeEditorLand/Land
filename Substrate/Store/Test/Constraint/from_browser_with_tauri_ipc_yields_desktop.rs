@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `from_browser_with_tauri_ipc_yields_desktop` case as authored.
+//! - `Fn` pins the `from_browser_with_tauri_ipc_yields_desktop` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -11,8 +12,9 @@ fn Fn() {
 		(String::from("mountain_providers"), false),
 	];
 
-	let Row = LibraryStore::Contract::Constraint::From::Fn("Browser", &Features)
-		.expect("Browser with tauri_ipc maps to a constraint row");
+	let Row =
+		LibraryStore::Contract::Constraint::From::Fn("Browser", &Features)
+			.expect("Browser with tauri_ipc maps to a constraint row");
 
 	assert_eq!(Row.ID, "Active");
 

@@ -71,4 +71,3 @@ pub mod Row;
 
 #[path = "Position/Derive.rs"]
 pub mod Derive;
-

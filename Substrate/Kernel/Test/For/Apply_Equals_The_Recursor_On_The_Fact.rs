@@ -9,9 +9,6 @@ fn Fn() {
 	assert_eq!(For::New(Double, 3u32).Apply(), Double.Apply(3));
 }
 
-use Kernel::{
-	For::Struct as For,
-	Recursor::Recursor,
-};
+use Kernel::{For::Struct as For, Recursor::Recursor};
 
 use crate::Support::Recursor::Double::Struct as Double;

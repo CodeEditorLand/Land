@@ -4,8 +4,8 @@
 //!
 //! - `Type::Parse(&str) -> Option<Type>`: accept exactly 64 lowercase
 //!   hexadecimal characters, otherwise `None`.
-//! - `MUST` accept only 64 lowercase hexadecimal characters (mechanism:
-//!   `Parse` length and byte-range check; private field).
+//! - `MUST` accept only 64 lowercase hexadecimal characters (mechanism: `Parse`
+//!   length and byte-range check; private field).
 //!
 //! ## Limits
 //!

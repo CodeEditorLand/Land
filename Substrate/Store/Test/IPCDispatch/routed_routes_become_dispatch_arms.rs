@@ -45,10 +45,11 @@ fn Fn() {
 		State:String::from("Stub"),
 	});
 
-	let Stub_Text =
-		Emit::Route_Dispatch::Fn(&Stub, &Capabilities).expect("emits stubs");
-
-	assert!(!Stub_Text.contains("x.stub"));
+	assert!(
+		!Emit::Route_Dispatch::Fn(&Stub, &Capabilities)
+			.expect("emits stubs")
+			.contains("x.stub")
+	);
 
 	// Deterministic: same rows, same bytes.
 	assert_eq!(

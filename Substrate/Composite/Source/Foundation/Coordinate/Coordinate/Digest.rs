@@ -8,5 +8,7 @@ impl Coordinate {
 }
 
 use super::Struct as Coordinate;
-use crate::Foundation::Seal::Digest::Type as Digest;
-use crate::Foundation::Seal::Digest_Of::Fn as Digest_Of;
+use crate::Foundation::Seal::{
+	Digest::Type as Digest,
+	Digest_Of::Fn as Digest_Of,
+};

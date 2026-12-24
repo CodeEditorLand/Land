@@ -18,5 +18,4 @@ use proc_macro::TokenStream;
 use proc_macro2::TokenStream as Stream;
 
 use crate::Error;
-
 use super::Expand;

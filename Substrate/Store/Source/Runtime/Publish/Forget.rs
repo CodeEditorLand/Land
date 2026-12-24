@@ -15,7 +15,9 @@ pub fn Fn(Store:&Path, Element:&str, Kind:&str) -> Result<bool, String> {
 	let Write = S!(Try(Inner.begin_write()))?;
 
 	let Removed = {
-		let mut At = S!(Try(Write.open_table(Table::Structure::Record::Artefact::Const)))?;
+		let mut At = S!(Try(
+			Write.open_table(Table::Structure::Record::Artefact::Const)
+		))?;
 
 		let Key = format!("{Element}/{Kind}");
 

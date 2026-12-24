@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `last_written_reads_the_commitlog_write_set` case as authored.
+//! - `Fn` pins the `last_written_reads_the_commitlog_write_set` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -23,15 +24,19 @@ fn Fn() {
 
 	assert_eq!(Table, vec!["Host_Entry"]);
 
-	let Fan = Fanout::Last::Fn(&At).expect("last fanout");
-
-	assert_eq!(Fan.Table, vec!["Host_Entry"]);
+	assert_eq!(
+		Fanout::Last::Fn(&At).expect("last fanout").Table,
+		vec!["Host_Entry"]
+	);
 
 	let _ = std::fs::remove_file(&At);
 }
 
 use std::path::PathBuf;
-use LibraryStore::Flow::Fanout;
-use LibraryStore::Flow::Hook;
-use LibraryStore::Projection::View;
+
+use LibraryStore::{
+	Flow::{Fanout, Hook},
+	Projection::View,
+};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

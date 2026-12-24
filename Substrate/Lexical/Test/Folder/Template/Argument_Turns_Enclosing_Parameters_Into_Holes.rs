@@ -14,9 +14,15 @@ fn Fn() {
 
 	assert_eq!(Render::Text::Fn(&Argument::Fn(&[Word("X")], &Shape)), "#X");
 
-	assert_eq!(Render::Text::Fn(&Argument::Fn(&[Word("Other")], &Shape)), "Other");
+	assert_eq!(
+		Render::Text::Fn(&Argument::Fn(&[Word("Other")], &Shape)),
+		"Other"
+	);
 
-	assert_eq!(Render::Text::Fn(&Argument::Fn(&Pieces("f(X)"), &Shape)), "f(X)");
+	assert_eq!(
+		Render::Text::Fn(&Argument::Fn(&Pieces("f(X)"), &Shape)),
+		"f(X)"
+	);
 
 	assert_eq!(
 		Render::Text::Fn(&Argument::Fn(
@@ -64,7 +70,10 @@ use Lexical::{
 	},
 	Lexeme::{
 		Piece::{
-			Convert::{From_Stream::Fn as From_Stream, Group_Of::Fn as Group_Of},
+			Convert::{
+				From_Stream::Fn as From_Stream,
+				Group_Of::Fn as Group_Of,
+			},
 			Enum as Piece,
 			Token::{
 				Delimiter::Enum as Delimiter,
@@ -76,8 +85,10 @@ use Lexical::{
 	},
 };
 
-use crate::Support::Pieces::Fn as Pieces;
-use crate::Support::Parse::Fn as Parse;
-use crate::Support::Word::Fn as Word;
-use crate::Support::Punct::Fn as Punct;
-use crate::Support::Split::Fn as Split;
+use crate::Support::{
+	Parse::Fn as Parse,
+	Pieces::Fn as Pieces,
+	Punct::Fn as Punct,
+	Split::Fn as Split,
+	Word::Fn as Word,
+};

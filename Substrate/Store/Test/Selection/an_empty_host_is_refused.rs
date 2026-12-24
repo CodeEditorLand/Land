@@ -18,5 +18,7 @@ fn Fn() {
 	assert!(Error.contains("host"), "error names the missing host: {Error}");
 }
 
-use crate::Support::Contract::Selection::Wanted::Fn as Wanted;
-use crate::Support::Contract::Selection::Row::Fn as Row;
+use crate::Support::Contract::Selection::{
+	Row::Fn as Row,
+	Wanted::Fn as Wanted,
+};

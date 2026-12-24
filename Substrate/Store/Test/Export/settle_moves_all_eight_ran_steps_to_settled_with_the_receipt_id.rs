@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `settle_moves_all_eight_ran_steps_to_settled_with_the_receipt_id` case as authored.
+//! - `Fn` pins the
+//!   `settle_moves_all_eight_ran_steps_to_settled_with_the_receipt_id` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -15,8 +17,11 @@ fn Fn() {
 		"every step is Ran before settling"
 	);
 
-	let Settled = LibraryStore::Workflow::Procedure::Settle::Fn(&Steps, "debug-mountain-abc")
-		.expect("settles the ran plan");
+	let Settled = LibraryStore::Workflow::Procedure::Settle::Fn(
+		&Steps,
+		"debug-mountain-abc",
+	)
+	.expect("settles the ran plan");
 
 	assert_eq!(Settled.len(), Steps.len(), "the plan keeps its steps");
 
@@ -52,17 +57,20 @@ fn Fn() {
 		assert_eq!(Step.Gate, Before.Gate);
 	}
 
-	let Receipt = LibraryStore::Workflow::Procedure::Receipt::Fn(&Settled)
-		.expect("derives the receipt");
-
 	assert_eq!(
-		Receipt.Output,
+		LibraryStore::Workflow::Procedure::Receipt::Fn(&Settled)
+			.expect("derives the receipt")
+			.Output,
 		LibraryStore::Workflow::Procedure::Plan_Digest::Fn(&Settled),
 		"the receipt output is the settled plan digest"
 	);
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
-use crate::Support::Interface::Export::Settled::Fn as Settled;
-use crate::Support::Interface::Export::Ran::Fn as Ran;
+use crate::Support::{
+	Interface::Export::{
+		Ran::Fn as Ran,
+		Settled::Fn as Settled,
+		Step::Fn as Step,
+	},
+	Shared::Fixture::Struct as Fixture,
+};

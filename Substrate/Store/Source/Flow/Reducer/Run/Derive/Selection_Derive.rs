@@ -27,19 +27,27 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	let Capabilities = crate::Contract::Capability::Read(Store)?;
 
-	let Row = crate::Contract::Selection::Derive::Fn(&Wanted, &Compositions, &Capabilities)?;
+	let Row = crate::Contract::Selection::Derive::Fn(
+		&Wanted,
+		&Compositions,
+		&Capabilities,
+	)?;
 
 	crate::Contract::Selection::Write(Store, &[Row.clone()])?;
 
 	let Digest =
 		Operational::Seal::Digest::Fn(&[&Row.ID, &Row.Composition, &Row.Host]);
 
-	let Seq =
-		crate::Flow::Reduction::Append::Fn(Store, "Selection::Derive", &Digest, &[])?;
-
 	Ok(format!(
 		"reduce Selection::Derive -> {} for {}, reduction {:?}",
-		Row.Composition, Row.Host, Seq
+		Row.Composition,
+		Row.Host,
+		crate::Flow::Reduction::Append::Fn(
+			Store,
+			"Selection::Derive",
+			&Digest,
+			&[]
+		)?
 	))
 }
 

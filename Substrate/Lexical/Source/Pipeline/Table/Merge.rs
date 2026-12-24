@@ -41,6 +41,8 @@ impl super::Struct {
 	}
 }
 
-use crate::Pipeline::Table::Atom::Struct as Atom;
-use crate::Pipeline::Table::Shape::Struct as Shape;
-use crate::Pipeline::Table::Struct as Table;
+use crate::Pipeline::Table::{
+	Atom::Struct as Atom,
+	Shape::Struct as Shape,
+	Struct as Table,
+};

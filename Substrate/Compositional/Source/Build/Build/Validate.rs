@@ -3,8 +3,7 @@
 impl Build {
 	/// Check that no directive field contains a line break or tab.
 	pub fn Validate(&self) -> Result<(), String> {
-		let Invalid =
-			|Value:&str| !Evidential::Field::Single_Line::Fn(Value);
+		let Invalid = |Value:&str| !Evidential::Field::Single_Line::Fn(Value);
 
 		for Path in &self.Rerun {
 			if Invalid(Path) {

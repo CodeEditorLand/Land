@@ -1,6 +1,7 @@
 //! # Eliminate::Test::Syntactic::Inlined::Expressions: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Expressions/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Expressions/`; each leaf owns
+//! one test.
 
 #[path = "Expressions/URLPatternInlined.rs"]
 pub mod URLPatternInlined;

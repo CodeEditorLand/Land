@@ -22,7 +22,8 @@ fn Fn() {
 
 	let Text = Manifest.Text();
 
-	let Parsed = Factory::Report::Manifest::Struct::Parse(&Text).expect("parse");
+	let Parsed =
+		Factory::Report::Manifest::Struct::Parse(&Text).expect("parse");
 
 	assert_eq!(Parsed, Manifest);
 

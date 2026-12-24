@@ -76,7 +76,9 @@ pub fn Fn(
 	let Write = S!(Try(Inner.begin_write()))?;
 
 	{
-		let mut Artefacts = S!(Try(Write.open_table(Table::Structure::Record::Artefact::Const)))?;
+		let mut Artefacts = S!(Try(
+			Write.open_table(Table::Structure::Record::Artefact::Const)
+		))?;
 
 		let Key = format!("{Element}/{Kind}");
 

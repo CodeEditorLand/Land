@@ -2,15 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `Row::Bytes::Fn(<Read>, <Table>)` MUST drain a table into owned `(key, bytes)`
-//!   rows, MUST return an empty vector for an absent table, and MUST refuse a
-//!   table that cannot be opened for a reason other than absence (mechanism:
-//!   `Result`).
-//! - `Row::Parse::Fn(<Rows>, <Fault>)` MUST parse every row and MUST preserve the
-//!   input order on both the inline and parallel paths, propagating the
+//! - `Row::Bytes::Fn(<Read>, <Table>)` MUST drain a table into owned `(key,
+//!   bytes)` rows, MUST return an empty vector for an absent table, and MUST
+//!   refuse a table that cannot be opened for a reason other than absence
+//!   (mechanism: `Result`).
+//! - `Row::Parse::Fn(<Rows>, <Fault>)` MUST parse every row and MUST preserve
+//!   the input order on both the inline and parallel paths, propagating the
 //!   caller's fault text (mechanism: `Result`).
-//! - `Row::Digest::Fn(<Rows>, <Key>)` MUST hash canonical `(key, JSON bytes)` pairs
-//!   independently of the input order.
+//! - `Row::Digest::Fn(<Rows>, <Key>)` MUST hash canonical `(key, JSON bytes)`
+//!   pairs independently of the input order.
 //!
 //! ## Limits
 //!
@@ -41,7 +41,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Row/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Row/`; each leaf owns one
+//! test.
 
 #[path = "Row/Bytes_Drains_Rows_And_Returns_Empty_For_An_Absent_Table.rs"]
 pub mod Bytes_Drains_Rows_And_Returns_Empty_For_An_Absent_Table;

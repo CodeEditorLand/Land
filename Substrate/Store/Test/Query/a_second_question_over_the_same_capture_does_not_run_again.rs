@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `a_second_question_over_the_same_capture_does_not_run_again` case as authored.
+//! - `Fn` pins the `a_second_question_over_the_same_capture_does_not_run_again`
+//!   case as authored.
 
 #[test]
 fn Fn() {
@@ -40,9 +41,15 @@ fn Fn() {
 }
 
 use std::sync::atomic::{AtomicUsize, Ordering};
+
 use salsa::Setter;
-use LibraryStore::Runtime::Publish::Published::Struct as Published;
-use LibraryStore::Inventory::Query::{Artefact, Cfg, Database, Table};
-use crate::Support::Runs::Const as RUNS;
-use crate::Support::Counted::Fn as Counted;
-use crate::Support::Row::Fn as Row;
+use LibraryStore::{
+	Inventory::Query::{Artefact, Cfg, Database, Table},
+	Runtime::Publish::Published::Struct as Published,
+};
+
+use crate::Support::{
+	Counted::Fn as Counted,
+	Row::Fn as Row,
+	Runs::Const as RUNS,
+};

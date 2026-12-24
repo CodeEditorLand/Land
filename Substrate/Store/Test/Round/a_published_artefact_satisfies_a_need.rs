@@ -22,9 +22,11 @@ fn Fn() {
 	assert_eq!(Published.Digest.len(), 64, "sha-256 as hex");
 
 	// The consumer's side of the same sentence.
-	let Readiness =
-		LibraryStore::Runtime::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")])
-			.expect("polls");
+	let Readiness = LibraryStore::Runtime::Poll::Fn(
+		&Fixture.Store(),
+		&[Need("Rest", "Tree", "")],
+	)
+	.expect("polls");
 
 	assert!(
 		Readiness.Ready,
@@ -37,6 +39,7 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use redb::{ReadableDatabase, ReadableTable};
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Need::Fn as Need;
+
+use crate::Support::Shared::{Fixture::Struct as Fixture, Need::Fn as Need};

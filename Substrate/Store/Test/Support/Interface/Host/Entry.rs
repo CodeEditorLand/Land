@@ -7,8 +7,11 @@
 /// One host entry row.
 pub fn Fn(
 	Host:&str,
+
 	From:&str,
+
 	To:&str,
+
 	Mode:&str,
 ) -> LibraryStore::Interface::Host::Declaration::Entry::Type {
 	LibraryStore::Interface::Host::Declaration::Entry::Type {

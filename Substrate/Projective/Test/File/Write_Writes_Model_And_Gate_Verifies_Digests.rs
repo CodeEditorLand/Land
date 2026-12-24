@@ -26,10 +26,7 @@ fn Fn() {
 
 	assert_eq!(std::fs::read_to_string(&At).expect("reads"), Text);
 
-	assert_eq!(
-		Write(Dir, "Probes.md", Text).expect("idempotent write"),
-		At
-	);
+	assert_eq!(Write(Dir, "Probes.md", Text).expect("idempotent write"), At);
 
 	assert_eq!(std::fs::read_to_string(&At).expect("reads"), Text);
 
@@ -94,10 +91,10 @@ fn Fn() {
 	);
 }
 
-use Projective::File::Digest_Of::Fn as Digest_Of;
-
-use Projective::File::Gate::Fn as Gate;
-
-use Projective::File::Write::Fn as Write;
+use Projective::File::{
+	Digest_Of::Fn as Digest_Of,
+	Gate::Fn as Gate,
+	Write::Fn as Write,
+};
 
 use super::Scratch::Struct as Scratch;

@@ -6,9 +6,7 @@
 ///
 /// `State` is carried, not dropped: `Refused` is a decision the consumer must
 /// obey, and a record whose decision the reader ignores is decoration.
-pub fn Fn(
-	Rows:&[crate::Contract::Route::Type],
-) -> Result<String, String> {
+pub fn Fn(Rows:&[crate::Contract::Route::Type]) -> Result<String, String> {
 	let List = Rows
 		.iter()
 		.map(|Each| {
@@ -37,13 +35,14 @@ pub fn Fn(
 		})
 		.collect();
 
-	let Tokens = quote! {
-		pub const ROUTE_DIGEST:&str = #Digest;
+	Render_Header::Fn(
+		quote! {
+			pub const ROUTE_DIGEST:&str = #Digest;
 
-		pub const ROUTES:&[(&str, &str, &str, &str)] = &[ #(#Quadruples),* ];
-	};
-
-	Render_Header::Fn(Tokens, &Header_Asset::Fn(Route_Header_Text::Const))
+			pub const ROUTES:&[(&str, &str, &str, &str)] = &[ #(#Quadruples),* ];
+		},
+		&Header_Asset::Fn(Route_Header_Text::Const),
+	)
 }
 
 use super::*;

@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `the_safe_change_allow_list_matches_spacetimedb` case as authored.
+//! - `Fn` pins the `the_safe_change_allow_list_matches_spacetimedb` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -18,6 +19,7 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
-use LibraryStore::Build::Migration;
-use LibraryStore::Projection::View;
+
+use LibraryStore::{Build::Migration, Projection::View};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

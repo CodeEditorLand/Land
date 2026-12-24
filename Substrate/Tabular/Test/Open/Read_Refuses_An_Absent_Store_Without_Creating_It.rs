@@ -8,6 +8,7 @@ fn Fn() {
 
 	let Fault = match Open::Access::Read::Fn(&At) {
 		Ok(_) => panic!("absent store must error"),
+
 		Err(Fault) => Fault,
 	};
 

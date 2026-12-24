@@ -8,8 +8,7 @@
 //! - `Map::Fn(<Fn>)`: apply `<Fn>` to `<Item>` and MUST preserve `<Identity>`
 //!   unchanged (use for a projection that does not change identity).
 //! - `Verify::Fn(<Identity_Of>)`: true iff `<Identity_Of>(<Item>) ==
-//!   <Identity>`;
-//!   `MUST` refuse a stale identity.
+//!   <Identity>`; `MUST` refuse a stale identity.
 //! - `Reidentify::Fn(<Identity_Of>)`: replace `<Identity>` with
 //!   `<Identity_Of>(<Item>)` after the item changed.
 //! - `IntoParts::Fn()`: return `(<Identity>, <Item>)`.

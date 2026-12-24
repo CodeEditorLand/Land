@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `FlowProjection_Refuses_Bad_Rail_Output_Kind_Status_And_Digest` case as authored.
+//! - `Fn` pins the
+//!   `FlowProjection_Refuses_Bad_Rail_Output_Kind_Status_And_Digest` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -41,6 +43,7 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Lifecycle::ControlFlow;
-use LibraryStore::Lifecycle::FlowProjection;
+
+use LibraryStore::Lifecycle::{ControlFlow, FlowProjection};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

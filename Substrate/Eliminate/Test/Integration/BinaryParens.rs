@@ -23,7 +23,8 @@
 	unused_variables
 )]
 
-//! Schema index: declares the test leaves under `BinaryParens/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `BinaryParens/`; each leaf owns
+//! one test.
 #[path = "BinaryParens/BinaryExprParens.rs"]
 pub mod BinaryExprParens;
 

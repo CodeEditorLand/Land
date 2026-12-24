@@ -23,7 +23,6 @@
 //! - Spans go through `Telemetry::Span`; this module owns text logs alone.
 //! - Deduplication covers consecutive identical lines, not a windowed count.
 
-
 pub mod State;
 
 pub mod Path;

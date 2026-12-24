@@ -53,6 +53,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -82,8 +83,14 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Render::Type_Text::Fn as Type_Text;
-use crate::TypeScript::Machine::Entry::Read::Fn as Read;
-use crate::TypeScript::Machine::Convert::From_Expression::Fn as From_Expression;
-use crate::TypeScript::Machine::Convert::Is_Const::Fn as Is_Const;
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::{
+	Machine::{
+		Convert::{
+			From_Expression::Fn as From_Expression,
+			Is_Const::Fn as Is_Const,
+		},
+		Entry::Read::Fn as Read,
+		Render::Type_Text::Fn as Type_Text,
+	},
+	Model,
+};

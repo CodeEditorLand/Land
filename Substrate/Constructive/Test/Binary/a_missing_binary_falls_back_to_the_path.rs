@@ -4,7 +4,10 @@
 fn Fn() {
 	let Fixture = Fixture::New("path");
 
-	assert_eq!(Constructive::Requirement::Binary::Fn("Rest", &Fixture.Root, false), "Rest");
+	assert_eq!(
+		Constructive::Requirement::Binary::Fn("Rest", &Fixture.Root, false),
+		"Rest"
+	);
 
 	assert_eq!(
 		Constructive::Requirement::Binary::Fn("Maintain", &Fixture.Root, true),

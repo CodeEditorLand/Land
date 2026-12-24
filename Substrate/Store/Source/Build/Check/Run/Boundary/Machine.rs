@@ -55,9 +55,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			Tos.insert(One.To.as_str());
 		}
 
-		let Initial = Tos.iter().any(|Each| !Froms.contains(Each));
-
-		if !Initial {
+		if !Tos.iter().any(|Each| !Froms.contains(Each)) {
 			Out.push(One(
 				"Machine_Terminal_States",
 				Name,
@@ -67,9 +65,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			));
 		}
 
-		let Terminal = Tos.iter().any(|Each| !Froms.contains(Each));
-
-		if !Terminal {
+		if !Tos.iter().any(|Each| !Froms.contains(Each)) {
 			Out.push(One(
 				"Machine_Terminal_States",
 				Name,
@@ -87,5 +83,4 @@ use std::path::Path;
 
 use bbtree::unsync::BBTreeMap;
 
-use super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::One::Fn as One;
+use super::super::super::{Diagnostic::Struct as Diagnostic, One::Fn as One};

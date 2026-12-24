@@ -2,13 +2,25 @@
 
 #[test]
 fn uri_value_decodes_file_urls_to_native_paths() {
-	assert_eq!(Text::Fn("file:///home/user/a%20b"), Rooted::Fn("home/user/a b"));
+	assert_eq!(
+		Text::Fn("file:///home/user/a%20b"),
+		Rooted::Fn("home/user/a b")
+	);
 
-	assert_eq!(Text::Fn("file:///C:/Users/x/a%20b"), Driven::Fn("C:/Users/x/a b"));
+	assert_eq!(
+		Text::Fn("file:///C:/Users/x/a%20b"),
+		Driven::Fn("C:/Users/x/a b")
+	);
 
-	assert_eq!(Text::Fn("file://localhost/home/user/x"), Rooted::Fn("home/user/x"));
+	assert_eq!(
+		Text::Fn("file://localhost/home/user/x"),
+		Rooted::Fn("home/user/x")
+	);
 
-	assert_eq!(Text::Fn("file:///C:/Users/x?q=1#frag"), Driven::Fn("C:/Users/x"));
+	assert_eq!(
+		Text::Fn("file:///C:/Users/x?q=1#frag"),
+		Driven::Fn("C:/Users/x")
+	);
 
 	assert_eq!(Text::Fn("/home/user/a%20b"), "/home/user/a%20b");
 

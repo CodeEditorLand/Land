@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `a_procedure_schedule_runs_outside_the_reducer_transaction` case as authored.
+//! - `Fn` pins the `a_procedure_schedule_runs_outside_the_reducer_transaction`
+//!   case as authored.
 
 #[test]
 fn Fn() {
@@ -14,9 +15,12 @@ fn Fn() {
 
 	Schedule::Write(&At, &[Proc]).expect("write schedule");
 
-	let Ran = Schedule::Run_Due::Fn(&At, "2026-12-18T02:00:00Z").expect("run due");
-
-	assert_eq!(Ran.len(), 1);
+	assert_eq!(
+		Schedule::Run_Due::Fn(&At, "2026-12-18T02:00:00Z")
+			.expect("run due")
+			.len(),
+		1
+	);
 
 	assert!(Schedule::Read(&At).expect("rows").is_empty());
 
@@ -26,6 +30,10 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
+
 use LibraryStore::Flow::Schedule;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Schedule::Row::Fn as Row;
+
+use crate::Support::{
+	Flow::Schedule::Row::Fn as Row,
+	Shared::Scratch::Fn as Scratch,
+};

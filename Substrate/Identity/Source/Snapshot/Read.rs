@@ -97,12 +97,15 @@ pub fn Fn(
 	let mut Changed:Vec<super::Entry::Struct> = Vec::new();
 
 	for Each in Statuses.iter() {
-		let Relative =
-			match Each.path().ok().and_then(|At| super::Status::Fn(&Prefix, At)) {
-				Some(Each) => Each,
+		let Relative = match Each
+			.path()
+			.ok()
+			.and_then(|At| super::Status::Fn(&Prefix, At))
+		{
+			Some(Each) => Each,
 
-				None => continue,
-			};
+			None => continue,
+		};
 
 		Changed.push(super::Entry::Struct {
 			Digest:match Each.status().contains(Status::WT_DELETED) {

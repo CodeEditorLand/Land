@@ -83,8 +83,6 @@ fn Fn() {
 }
 
 use proc_macro2::TokenStream as Stream;
-
 use Lexical::Lexeme::Piece::Convert::From_Stream::Fn as From_Stream;
 
-use crate::Compile;
-use crate::Test::Support::Rng;
+use crate::{Compile, Test::Support::Rng};

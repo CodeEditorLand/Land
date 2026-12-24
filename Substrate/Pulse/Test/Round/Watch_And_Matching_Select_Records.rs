@@ -30,7 +30,4 @@ fn Fn() {
 }
 
 use Evidential::Record::Word::Enum::Enum as Word;
-
-use Pulse::Capture::Ring::Struct as Ring;
-
-use Pulse::Record::Watch::Struct as Watch;
+use Pulse::{Capture::Ring::Struct as Ring, Record::Watch::Struct as Watch};

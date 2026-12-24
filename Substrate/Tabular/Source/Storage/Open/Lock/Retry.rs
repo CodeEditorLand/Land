@@ -30,7 +30,10 @@ use std::{
 	path::{Path, PathBuf},
 	sync::{Mutex, OnceLock},
 };
+
 use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};
 
-use crate::Storage::Open::Lock::Locked::Fn as Locked;
-use crate::Storage::Open::Lock::Lock_Attempts::Const as Lock_Attempts;
+use crate::Storage::Open::Lock::{
+	Lock_Attempts::Const as Lock_Attempts,
+	Locked::Fn as Locked,
+};

@@ -1,6 +1,7 @@
 //! # Eliminate::Stage::TypeScript::Tests: the script inliner behaviours
 
-//! Schema index: declares the test leaves under `Tests/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Tests/`; each leaf owns one
+//! test.
 
 #[path = "Tests/Bindings.rs"]
 pub mod Bindings;

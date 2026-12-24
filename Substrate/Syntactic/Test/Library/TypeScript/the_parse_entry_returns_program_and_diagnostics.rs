@@ -11,11 +11,14 @@ fn Fn() {
 
 	assert_eq!(Good.program.body.len(), 1);
 
-	let Allocator = Allocator::default();
-
-	let Bad = Parse::Fn::Fn(&Allocator, "const = ;\n", oxc_span::SourceType::ts());
-
-	assert!(!Parse::Diagnostics::Fn(&Bad).is_empty());
+	assert!(
+		!Parse::Diagnostics::Fn(&Parse::Fn::Fn(
+			&Allocator::default(),
+			"const = ;\n",
+			oxc_span::SourceType::ts()
+		))
+		.is_empty()
+	);
 
 	use oxc_allocator::Allocator;
 	use Syntactic::TypeScript::Parse;

@@ -5,15 +5,21 @@
 Table_Expanded! {
 	(
 		Emit_Command_Registry,
+
 		Contract::Command,
+
 		Command_Registry::Fn,
+
 		"Commands.rs"
 	),
 
 	(
 		Emit_Terminals,
+
 		Lifecycle::Terminal,
+
 		Terminal_Registry::Fn,
+
 		"Terminals.rs"
 	),
 }

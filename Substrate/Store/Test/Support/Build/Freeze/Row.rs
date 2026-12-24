@@ -39,7 +39,10 @@ pub fn Fn(
 }
 
 use std::path::PathBuf;
-use LibraryStore::Build::Freeze;
-use LibraryStore::Build::Lock;
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Scratch::Fn as Scratch;
+
+use LibraryStore::Build::{Freeze, Lock};
+
+use crate::Support::Shared::{
+	Fixture::Struct as Fixture,
+	Scratch::Fn as Scratch,
+};

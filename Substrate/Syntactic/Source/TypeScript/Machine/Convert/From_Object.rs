@@ -1,7 +1,9 @@
 //! # Syntactic::TypeScript::Machine::Convert::From_Object: From_Object
 
 /// Read one rendered object back into a model value.
-pub(in crate::TypeScript::Machine) fn Fn(One:&ObjectExpression<'_>) -> Option<Model::Value::Enum> {
+pub(in crate::TypeScript::Machine) fn Fn(
+	One:&ObjectExpression<'_>,
+) -> Option<Model::Value::Enum> {
 	let mut Members:Vec<(String, Model::Value::Enum)> = Vec::new();
 
 	for Each in &One.properties {
@@ -9,25 +11,25 @@ pub(in crate::TypeScript::Machine) fn Fn(One:&ObjectExpression<'_>) -> Option<Mo
 			return None;
 		};
 
-		let Key = match &Each.key {
-			PropertyKey::StaticStringLiteral(Text) => {
-				Text.value.as_str()?.to_string()
+		Members.push((
+			match &Each.key {
+				PropertyKey::StaticStringLiteral(Text) => {
+					Text.value.as_str()?.to_string()
+				},
+
+				PropertyKey::StaticIdentifier(ID) => ID.name.to_string(),
+
+				_ => return None,
 			},
-
-			PropertyKey::StaticIdentifier(ID) => ID.name.to_string(),
-
-			_ => return None,
-		};
-
-		let Value = From_Expression(&Each.value)?;
-
-		Members.push((Key, Value));
+			From_Expression(&Each.value)?,
+		));
 	}
 
 	Some(Model::Value::Enum::Object(Members))
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -57,5 +59,7 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Convert::From_Expression::Fn as From_Expression;
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::{
+	Machine::Convert::From_Expression::Fn as From_Expression,
+	Model,
+};

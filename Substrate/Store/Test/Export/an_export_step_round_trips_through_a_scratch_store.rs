@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `an_export_step_round_trips_through_a_scratch_store` case as authored.
+//! - `Fn` pins the `an_export_step_round_trips_through_a_scratch_store` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -12,12 +13,16 @@ fn Fn() {
 
 	let Row = Step();
 
-	LibraryStore::Workflow::Step::Write(&Store, &[Row.clone()]).expect("writes the step");
+	LibraryStore::Workflow::Step::Write(&Store, &[Row.clone()])
+		.expect("writes the step");
 
-	let Rows = LibraryStore::Workflow::Step::Read(&Store).expect("reads the steps");
-
-	assert_eq!(Rows, vec![Row]);
+	assert_eq!(
+		LibraryStore::Workflow::Step::Read(&Store).expect("reads the steps"),
+		vec![Row]
+	);
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
+use crate::Support::{
+	Interface::Export::Step::Fn as Step,
+	Shared::Fixture::Struct as Fixture,
+};

@@ -20,5 +20,7 @@ pub struct Struct {
 
 use std::collections::BTreeSet;
 
-use crate::TypeScript::Model::Declare::Import::Struct as Import;
-use crate::TypeScript::Model::Declare::Declaration::Struct as Declaration;
+use crate::TypeScript::Model::Declare::{
+	Declaration::Struct as Declaration,
+	Import::Struct as Import,
+};

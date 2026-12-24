@@ -11,8 +11,8 @@
 //!
 //! ## Limits
 //!
-//! - Table-read mechanics and definitions only; family declarations and
-//!   schemas stay in `Store`.
+//! - Table-read mechanics and definitions only; family declarations and schemas
+//!   stay in `Store`.
 
 pub mod Address;
 

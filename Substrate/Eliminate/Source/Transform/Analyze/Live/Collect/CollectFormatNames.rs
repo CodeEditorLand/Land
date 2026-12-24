@@ -3,6 +3,7 @@
 /// Collect the `{Name}` captures inside one string literal token.
 pub(in crate::Transform::Analyze::Live) fn Fn(
 	Literal:&str,
+
 	Out:&mut Vec<String>,
 ) {
 	let Trimmed = Literal.trim_start_matches(['r', ' ']);

@@ -28,15 +28,21 @@ pub struct Struct<K:Kind_Trait> {
 }
 
 pub mod New;
+
 pub mod Plan;
+
 pub mod Model;
+
 pub mod Render;
+
 pub mod Verify;
+
 pub mod Commit;
+
 pub mod Verify_Write;
+
 pub mod Advance;
+
 pub mod Advance_From;
 
-use super::*;
-
-use super::Kind::Trait as Kind_Trait;
+use super::{Kind::Trait as Kind_Trait, *};

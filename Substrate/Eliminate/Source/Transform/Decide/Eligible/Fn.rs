@@ -50,7 +50,8 @@ pub fn Fn(Block:&syn::Block, Options:&Options::Struct) -> Vec<Struct> {
 		// contain no effectful expression; a non-movable pure read (a field
 		// whose base could move) or a chain of pure method calls on one may
 		// cross when the intervening statements neither write nor shadow its
-		// free names. `Live::Fn::Fn` still checks that a free name was not moved.
+		// free names. `Live::Fn::Fn` still checks that a free name was not
+		// moved.
 		let Reordered = match Safe::Movable::Fn(&Candidate.Initializer) {
 			true => false,
 
@@ -94,9 +95,11 @@ pub fn Fn(Block:&syn::Block, Options:&Options::Struct) -> Vec<Struct> {
 			false => continue,
 		}
 
-		let Some(Located) =
-			Find::Fn::Fn(UseStmt, &Candidate.Identifier, &Candidate.Initializer)
-		else {
+		let Some(Located) = Find::Fn::Fn(
+			UseStmt,
+			&Candidate.Identifier,
+			&Candidate.Initializer,
+		) else {
 			continue;
 		};
 
@@ -117,9 +120,12 @@ pub fn Fn(Block:&syn::Block, Options:&Options::Struct) -> Vec<Struct> {
 	Found
 }
 
-use crate::Contract::Options;
-use crate::Transform::Analyze::{Count, Live, Safe, Splice};
-use crate::Transform::Decide::Collect;
-use crate::Transform::Locate::{Find, Site};
-
+use crate::{
+	Contract::Options,
+	Transform::{
+		Analyze::{Count, Live, Safe, Splice},
+		Decide::Collect,
+		Locate::{Find, Site},
+	},
+};
 use super::Struct;

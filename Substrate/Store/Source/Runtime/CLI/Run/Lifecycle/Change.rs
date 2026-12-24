@@ -32,7 +32,10 @@ pub fn Fn(Arguments:&[String]) {
 		Verdict:Arguments[7].clone(),
 	};
 
-	match crate::Knowledge::Change::Write(std::path::Path::new(&Arguments[1]), &[One]) {
+	match crate::Knowledge::Change::Write(
+		std::path::Path::new(&Arguments[1]),
+		&[One],
+	) {
 		Ok(Count) => println!("change\t{Count} record(s) written"),
 
 		Err(Why) => {

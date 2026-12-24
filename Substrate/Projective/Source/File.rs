@@ -2,14 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Write::Fn(<Dir>, <File>, <Text>)` MUST write `<Dir>/Model/<File>`
-//!   through `Hosted::File::WriteChanged::Fn` and MUST refuse an empty file
-//!   name.
+//! - `Write::Fn(<Dir>, <File>, <Text>)` MUST write `<Dir>/Model/<File>` through
+//!   `Hosted::File::WriteChanged::Fn` and MUST refuse an empty file name.
 //! - `Gate::Fn(<Dir>, <File>, <Expected>)` MUST refuse a missing or stale
 //!   projection and MUST name both digests.
 //! - `Digest_Of::Fn(<Text>)` MUST delegate to
-//!   `Compositional::Graph::Fold::Digest_Of::Fn`; `Hex::Fn(<Bytes>)` MUST return
-//!   lowercase hex.
+//!   `Compositional::Graph::Fold::Digest_Of::Fn`; `Hex::Fn(<Bytes>)` MUST
+//!   return lowercase hex.
 //!
 //! ## Limits
 //!

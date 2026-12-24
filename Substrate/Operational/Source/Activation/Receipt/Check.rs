@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Check(&self) -> Result<(), String>` MUST check that the receipt names
-//!   its evidence and a valid attempt.
+//! - `Check(&self) -> Result<(), String>` MUST check that the receipt names its
+//!   evidence and a valid attempt.
 //!
 //! ## Limits
 //!

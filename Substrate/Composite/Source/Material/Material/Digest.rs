@@ -8,5 +8,7 @@ impl Material {
 }
 
 use super::Struct as Material;
-use crate::Foundation::Seal::Digest::Type as Digest;
-use crate::Foundation::Seal::Digest_Of::Fn as Digest_Of;
+use crate::Foundation::Seal::{
+	Digest::Type as Digest,
+	Digest_Of::Fn as Digest_Of,
+};

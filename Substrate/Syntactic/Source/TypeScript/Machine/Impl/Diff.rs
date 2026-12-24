@@ -23,6 +23,7 @@ impl super::super::super::Struct {
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{

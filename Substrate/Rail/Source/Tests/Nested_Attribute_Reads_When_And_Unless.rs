@@ -26,7 +26,8 @@ fn Fn() {
 		Ok(Some((true, String::from("land_cap_window"))))
 	);
 
-	let Other:TokenStream2 = quote::quote! { serde::thing("Capability/Window") };
+	let Other:TokenStream2 =
+		quote::quote! { serde::thing("Capability/Window") };
 
 	assert_eq!(Nested_Attribute(&Other), Ok(None));
 }

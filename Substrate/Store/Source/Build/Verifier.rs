@@ -34,7 +34,8 @@ pub fn Fn(
 
 	let Capabilities = S!(crate::Contract::Capability::Read(Store) |> Default);
 
-	let Report = crate::Build::Manifest::Verify::Fn(Manifest, &Capabilities, Binary)?;
+	let Report =
+		crate::Build::Manifest::Verify::Fn(Manifest, &Capabilities, Binary)?;
 
 	let Clean = Report.Clean();
 
@@ -54,25 +55,23 @@ pub fn Fn(
 		&Tokens,
 	]);
 
-	let Receipt = crate::Workflow::Receipt::Type {
-		Element:String::from("Build"),
-
-		Gate:String::from("Manifest::Verify"),
-
-		ID:format!("manifest:{}", Report.Composition),
-
-		Output:Digest,
-
-		Revision:Report.Composition.clone(),
-
-		Rule:String::from("manifest:verify"),
-
-		Verdict:String::from(if Clean { "admitted" } else { "refused" }),
-	};
-
 	crate::Workflow::Receipt::Write_With(
 		Store,
-		&[Receipt],
+		&[crate::Workflow::Receipt::Type {
+			Element:String::from("Build"),
+
+			Gate:String::from("Manifest::Verify"),
+
+			ID:format!("manifest:{}", Report.Composition),
+
+			Output:Digest,
+
+			Revision:Report.Composition.clone(),
+
+			Rule:String::from("manifest:verify"),
+
+			Verdict:String::from(if Clean { "admitted" } else { "refused" }),
+		}],
 		"manifest:verify",
 		"receipts",
 	)?;

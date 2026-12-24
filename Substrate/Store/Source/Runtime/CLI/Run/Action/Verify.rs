@@ -15,10 +15,8 @@ pub fn Fn(Arguments:&[String]) {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
 
-	let Store = std::path::Path::new(&Arguments[1]);
-
 	match crate::Build::Verifier::Fn(
-		Store,
+		std::path::Path::new(&Arguments[1]),
 		&Arguments[2],
 		std::path::Path::new(&Arguments[3]),
 	) {

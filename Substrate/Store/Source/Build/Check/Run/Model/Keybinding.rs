@@ -39,16 +39,15 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				Count
 			};
 
-			for Each in S!(crate::Inventory::Keybinding::Read(Store) |> Default) {
+			for Each in S!(crate::Inventory::Keybinding::Read(Store) |> Default)
+			{
 				let Line = Each.Line.unwrap_or(0) as usize;
 
-				let In_Range = S!(Or_Map(
+				if !S!(Or_Map(
 					Lines_Of(&Each.Module),
 					|Count| Line >= 1 && Line <= Count,
 					false
-				));
-
-				if !In_Range {
+				)) {
 					Out.push(One(
 						"Every_Keybinding_Is_Modelled",
 						&format!("{}:{}", Each.Module, Line),
@@ -62,13 +61,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			for Each in S!(crate::Inventory::Menu::Read(Store) |> Default) {
 				let Line = Each.Line.unwrap_or(0) as usize;
 
-				let In_Range = S!(Or_Map(
+				if !S!(Or_Map(
 					Lines_Of(&Each.Module),
 					|Count| Line >= 1 && Line <= Count,
 					false
-				));
-
-				if !In_Range {
+				)) {
 					Out.push(One(
 						"Every_Menu_Is_Modelled",
 						&format!("{}:{}", Each.Module, Line),
@@ -88,5 +85,7 @@ use std::path::Path;
 
 use bbtree::unsync::BBTreeMap;
 
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
+use super::super::super::super::{
+	Diagnostic::Struct as Diagnostic,
+	One::Fn as One,
+};

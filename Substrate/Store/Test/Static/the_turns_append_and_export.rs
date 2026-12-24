@@ -13,47 +13,60 @@ fn Fn() {
 	LibraryStore::Knowledge::Session::Ensure::Fn(&Store, "s1", "t0", "r", "c")
 		.expect("session");
 
-	let First = LibraryStore::Knowledge::Turn::Record::Fn(
-		&Store,
-		"s1",
-		"Model",
-		"state",
-		&[],
-		"a",
-		"b",
-		&[],
-		"ok",
-	)
-	.expect("first turn");
+	assert_eq!(
+		LibraryStore::Knowledge::Turn::Record::Fn(
+			&Store,
+			"s1",
+			"Model",
+			"state",
+			&[],
+			"a",
+			"b",
+			&[],
+			"ok",
+		)
+		.expect("first turn")
+		.Seq,
+		1
+	);
 
-	assert_eq!(First.Seq, 1);
+	assert_eq!(
+		LibraryStore::Knowledge::Turn::Record::Fn(
+			&Store,
+			"s1",
+			"Model",
+			"diff",
+			&[],
+			"b",
+			"c",
+			&[],
+			"ok",
+		)
+		.expect("second turn")
+		.Seq,
+		2
+	);
 
-	let Second = LibraryStore::Knowledge::Turn::Record::Fn(
-		&Store,
-		"s1",
-		"Model",
-		"diff",
-		&[],
-		"b",
-		"c",
-		&[],
-		"ok",
-	)
-	.expect("second turn");
+	assert_eq!(
+		LibraryStore::Knowledge::Turn::Read(&Store).expect("reads turns").len(),
+		2,
+		"append mode keeps both turns"
+	);
 
-	assert_eq!(Second.Seq, 2);
+	assert_eq!(
+		LibraryStore::Knowledge::Turn::Export::Fn(&Store, "s1")
+			.expect("exports")
+			.lines()
+			.count(),
+		2,
+		"one JSONL line per turn"
+	);
 
-	let Rows = LibraryStore::Knowledge::Turn::Read(&Store).expect("reads turns");
+	LibraryStore::Knowledge::Session::Finish::Fn(&Store, "s1", "t9")
+		.expect("finishes");
 
-	assert_eq!(Rows.len(), 2, "append mode keeps both turns");
-
-	let Text = LibraryStore::Knowledge::Turn::Export::Fn(&Store, "s1").expect("exports");
-
-	assert_eq!(Text.lines().count(), 2, "one JSONL line per turn");
-
-	LibraryStore::Knowledge::Session::Finish::Fn(&Store, "s1", "t9").expect("finishes");
-
-	let Sessions = LibraryStore::Knowledge::Session::Read(&Store).expect("reads sessions");
+	let Sessions =
+		LibraryStore::Knowledge::Session::Read(&Store).expect("reads sessions");
 
 	assert_eq!(Sessions.len(), 1);
 

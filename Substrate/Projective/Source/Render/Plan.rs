@@ -7,8 +7,8 @@
 //!
 //! ## Limits
 //!
-//! - The owner names its columns and templates (domain knowledge stays with
-//!   the owner); this module owns rendering, digesting and gating.
+//! - The owner names its columns and templates (domain knowledge stays with the
+//!   owner); this module owns rendering, digesting and gating.
 
 /// A projection plan: what an owner declares; `Table` assembles the table from
 /// it.

@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `the_dependents_count_matches_the_consumer_rows` case as authored.
+//! - `Fn` pins the `the_dependents_count_matches_the_consumer_rows` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -22,8 +23,11 @@ fn Fn() {
 	)
 	.expect("writes compositions");
 
-	LibraryStore::Contract::Route::Write(&Store, &LibraryStore::Contract::Route::Defaults())
-		.expect("writes routes");
+	LibraryStore::Contract::Route::Write(
+		&Store,
+		&LibraryStore::Contract::Route::Defaults(),
+	)
+	.expect("writes routes");
 
 	LibraryStore::Contract::Selection::Write(
 		&Store,
@@ -95,11 +99,14 @@ fn Fn() {
 
 	assert!(Bad.is_empty(), "two consumers match Dependents=2: {Bad:?}");
 
-	let Mutated =
-		LibraryStore::Contract::Service::Type { Dependents:5, ..Service.clone() };
-
-	LibraryStore::Contract::Service::Write(&Store, &[Mutated])
-		.expect("writes the service");
+	LibraryStore::Contract::Service::Write(
+		&Store,
+		&[LibraryStore::Contract::Service::Type {
+			Dependents:5,
+			..Service.clone()
+		}],
+	)
+	.expect("writes the service");
 
 	let Diagnostics =
 		LibraryStore::Build::Check::Run::Fn(&Store).expect("runs checks");
@@ -112,5 +119,7 @@ fn Fn() {
 	assert_eq!(Bad.len(), 1, "Dependents=5 vs 2 consumer rows: {Bad:?}");
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Projection::Consumer::Row::Fn as Row;
+use crate::Support::{
+	Projection::Consumer::Row::Fn as Row,
+	Shared::Fixture::Struct as Fixture,
+};

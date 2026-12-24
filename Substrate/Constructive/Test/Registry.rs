@@ -37,7 +37,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Registry/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Registry/`; each leaf owns one
+//! test.
 
 #[path = "Registry/fold_returns_the_rows_on_matching_count_and_digest.rs"]
 pub mod fold_returns_the_rows_on_matching_count_and_digest;

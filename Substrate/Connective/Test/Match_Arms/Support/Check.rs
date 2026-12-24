@@ -1,6 +1,7 @@
 //! # Connective::Test::Match_Arms::Support::Check: categorized fixture leaves
 //!
-//! Schema index: declares the helper leaves under `Check/`; each leaf owns one fixture.
+//! Schema index: declares the helper leaves under `Check/`; each leaf owns one
+//! fixture.
 
 #[path = "Check/CheckSource.rs"]
 pub mod CheckSource;

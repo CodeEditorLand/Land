@@ -4,13 +4,13 @@
 //!
 //! - `Reason::Struct` MUST name why a handler intentionally answers `null`;
 //!   `Ack::Fn(Reason)` is the only intentional null acknowledgement.
-//! - `Unhandled::Fn(Command)` MUST return an error for a channel method no handler
-//!   serves; it MUST NOT answer `null`.
-//! - `Routed::Fn(Outcome, Command)` MUST pass a handler result through and turn a
-//!   missing route (`None`) into `Unhandled(Command)`.
-//! - `Scan_Source::Fn(Source)` MUST count raw `Ok(Value::Null)` / `Ok(json!(null))`
-//!   expressions (`Silent`) and `Discard::Ack::Fn` calls (`Typed`) from the Rust
-//!   AST; comments and string literals are not facts.
+//! - `Unhandled::Fn(Command)` MUST return an error for a channel method no
+//!   handler serves; it MUST NOT answer `null`.
+//! - `Routed::Fn(Outcome, Command)` MUST pass a handler result through and turn
+//!   a missing route (`None`) into `Unhandled(Command)`.
+//! - `Scan_Source::Fn(Source)` MUST count raw `Ok(Value::Null)` /
+//!   `Ok(json!(null))` expressions (`Silent`) and `Discard::Ack::Fn` calls
+//!   (`Typed`) from the Rust AST; comments and string literals are not facts.
 //! - Refuses malformed Rust source with an error (mechanism: `Result` from
 //!   `syn::parse_file`).
 //!
@@ -34,8 +34,8 @@
 //! ## Test harness
 //!
 //! `Test/Discard.rs` proves `Ack::Fn` answers `null`, `Unhandled::Fn` and
-//! `Routed::Fn` refuse an absent handler, and `Scan_Source::Fn` counts raw nulls
-//! versus typed acks while ignoring comments.
+//! `Routed::Fn` refuse an absent handler, and `Scan_Source::Fn` counts raw
+//! nulls versus typed acks while ignoring comments.
 
 #[path = "Discard/Acks.rs"]
 pub mod Acks;
@@ -44,5 +44,4 @@ pub mod Acks;
 pub mod Scanning;
 
 pub use Acks::*;
-
 pub use Scanning::*;

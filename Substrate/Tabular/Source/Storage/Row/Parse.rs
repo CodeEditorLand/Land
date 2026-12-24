@@ -4,11 +4,7 @@
 ///
 /// `Fault` is the caller's own wording for a row that will not parse, so a
 /// store read keeps naming the record it could not read.
-pub fn Fn<T, F>(
-	Row:Vec<(String, Vec<u8>)>,
-
-	Fault:F,
-) -> Result<Vec<T>, String>
+pub fn Fn<T, F>(Row:Vec<(String, Vec<u8>)>, Fault:F) -> Result<Vec<T>, String>
 where
 	T: Send,
 	F: Fn(&str, &[u8]) -> Result<T, String> + Sync + Send, {

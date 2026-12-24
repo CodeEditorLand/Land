@@ -1,7 +1,5 @@
 //! # Telemetry::Runtime::Identity::Identifier: Identifier
 
-
-
 /// A nonzero random 64-bit identifier, for span and trace ids.
 pub fn Fn() -> u64 {
 	loop {

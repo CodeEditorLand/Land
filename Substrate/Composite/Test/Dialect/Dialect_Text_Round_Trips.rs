@@ -13,7 +13,9 @@ fn Fn() {
 	assert_eq!(Each.Digest(), Parsed.Digest());
 }
 
-use Composite::Vocabulary::{Dialect::Dialect::Struct as Dialect, Version::Version::Struct as Version};
+use Composite::Vocabulary::{
+	Dialect::Dialect::Struct as Dialect,
+	Version::Version::Struct as Version,
+};
 
-use crate::Support::Sample::Fn as Sample;
-use crate::Support::Expected::Fn as Expected;
+use crate::Support::{Expected::Fn as Expected, Sample::Fn as Sample};

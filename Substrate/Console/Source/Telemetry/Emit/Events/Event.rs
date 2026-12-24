@@ -21,5 +21,7 @@ use std::{
 	time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-use crate::Telemetry::Emit::Traces::Span_Gated::Fn as Span_Gated;
-use crate::Telemetry::Emit::Events::Event_Gated::Fn as Event_Gated;
+use crate::Telemetry::Emit::{
+	Events::Event_Gated::Fn as Event_Gated,
+	Traces::Span_Gated::Fn as Span_Gated,
+};

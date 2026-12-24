@@ -44,7 +44,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Provider/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Provider/`; each leaf owns one
+//! test.
 #[path = "Provider/Qualification_Checks_Division_Operation_And_Evidence.rs"]
 pub mod Qualification_Checks_Division_Operation_And_Evidence;
 

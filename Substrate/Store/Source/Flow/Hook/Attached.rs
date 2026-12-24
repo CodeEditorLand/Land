@@ -13,7 +13,9 @@ pub fn Fn(
 		.filter(|Each| Each.Table == Table && Each.Phase == Phase)
 		.collect();
 
-	crate::Foundation::Family::Sort_By::Fn(&mut Out, |Each| (Each.Order, Each.ID.clone()));
+	crate::Foundation::Family::Sort_By::Fn(&mut Out, |Each| {
+		(Each.Order, Each.ID.clone())
+	});
 
 	Ok(Out)
 }

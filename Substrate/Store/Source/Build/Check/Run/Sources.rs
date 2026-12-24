@@ -4,8 +4,9 @@
 //!
 //! - Text concatenation for `Check::Evaluators`; not a parse.
 
-/// Every source of the check: `Check.rs`, `Defaults_Decl.rs` and every leaf, concatenated so
-/// `Check::Evaluators` can derive the evaluated ids from the emitted literals.
+/// Every source of the check: `Check.rs`, `Defaults_Decl.rs` and every leaf,
+/// concatenated so `Check::Evaluators` can derive the evaluated ids from the
+/// emitted literals.
 pub const Const:&str = concat!(
 	include_str!("../../Check.rs"),
 	include_str!("../Defaults_Decl.rs"),

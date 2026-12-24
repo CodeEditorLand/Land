@@ -4,7 +4,9 @@
 //!
 //! - `Fn` provides the `High_Clone` fixture.
 
-pub fn Fn(Low:&Host::Dispersion::Override::Type) -> Host::Dispersion::Override::Type {
+pub fn Fn(
+	Low:&Host::Dispersion::Override::Type,
+) -> Host::Dispersion::Override::Type {
 	let mut Copy = Low.clone();
 
 	Copy.ID = String::from("O/High-2");
@@ -17,5 +19,7 @@ pub fn Fn(Low:&Host::Dispersion::Override::Type) -> Host::Dispersion::Override::
 }
 
 use std::path::Path;
+
 use LibraryStore::Interface::Host;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

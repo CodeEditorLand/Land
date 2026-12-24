@@ -6,10 +6,16 @@ pub fn Fn(Store:&Path, Needs:&[Need<'_>]) -> Result<Board::Struct, String> {
 
 	let Published = Artefacts.len();
 
-	let Junctions:Vec<Junction::Struct> =
-		Needs.iter().map(|Each| Resolve::Fn(Store, &Artefacts, Each)).collect();
-
-	Ok(Board::Struct { Junctions, Published })
+	Ok(Board::Struct {
+		Junctions:{
+			let Eliminated:Vec<Junction::Struct> = Needs
+				.iter()
+				.map(|Each| Resolve::Fn(Store, &Artefacts, Each))
+				.collect();
+			Eliminated
+		},
+		Published,
+	})
 }
 
 use super::*;

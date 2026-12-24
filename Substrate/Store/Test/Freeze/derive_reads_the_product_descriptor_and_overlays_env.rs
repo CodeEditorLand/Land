@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `derive_reads_the_product_descriptor_and_overlays_env` case as authored.
+//! - `Fn` pins the `derive_reads_the_product_descriptor_and_overlays_env` case
+//!   as authored.
 
 #[test]
 fn Fn() {
@@ -59,9 +60,7 @@ fn Fn() {
 
 	assert_eq!(Telemetry.Derivation, "Element/Sky/Public/product.json");
 
-	let Quality = Find("quality").expect("quality row");
-
-	assert_eq!(Quality.Value, "\"stable\"");
+	assert_eq!(Find("quality").expect("quality row").Value, "\"stable\"");
 
 	assert!(Rows.iter().all(|Each| {
 		Each.Kind == "Product" && Each.Target == "product"
@@ -69,14 +68,14 @@ fn Fn() {
 				&& Each.Target == "vs/base/common/platform"
 	}));
 
-	let Platform = Rows.iter().filter(|Each| Each.Kind == "Platform").count();
-
-	assert_eq!(Platform, 11, "one platform freeze per flag");
-
-	let Mac = Find("isMacintosh").expect("isMacintosh row");
+	assert_eq!(
+		Rows.iter().filter(|Each| Each.Kind == "Platform").count(),
+		11,
+		"one platform freeze per flag"
+	);
 
 	assert_eq!(
-		Mac.Value,
+		Find("isMacintosh").expect("isMacintosh row").Value,
 		match std::env::consts::OS == "macos" {
 			true => "true",
 
@@ -86,7 +85,10 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
-use LibraryStore::Build::Freeze;
-use LibraryStore::Build::Lock;
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Scratch::Fn as Scratch;
+
+use LibraryStore::Build::{Freeze, Lock};
+
+use crate::Support::Shared::{
+	Fixture::Struct as Fixture,
+	Scratch::Fn as Scratch,
+};

@@ -19,5 +19,7 @@ use std::{
 	time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-use crate::Telemetry::State::Counters::SENT::Const as SENT;
-use crate::Telemetry::State::Counters::FAILED::Const as FAILED;
+use crate::Telemetry::State::Counters::{
+	FAILED::Const as FAILED,
+	SENT::Const as SENT,
+};

@@ -19,7 +19,6 @@ pub fn Fn(Source:&str) -> Result<String, String> {
 }
 
 use proc_macro2::TokenStream as Stream;
-
 use Lexical::Lexeme::Piece::Convert::{
 	From_Stream::Fn as From_Stream,
 	To_Stream::Fn as To_Stream,

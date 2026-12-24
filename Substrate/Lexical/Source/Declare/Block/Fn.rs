@@ -35,7 +35,10 @@ pub fn Fn(Pieces:&[Piece]) -> Result<Block, String> {
 	Ok(Block { Entry, Local, Name })
 }
 
-use crate::Declare::Block::Struct as Block;
-use crate::Declare::Block::Declaration_Fn::Fn as Declaration_Fn;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Declare::Cursor as Cursor;
+use crate::{
+	Declare::{
+		Block::{Declaration_Fn::Fn as Declaration_Fn, Struct as Block},
+		Cursor,
+	},
+	Lexeme::Piece::Enum as Piece,
+};

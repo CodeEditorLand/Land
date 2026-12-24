@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `T!(Bind("enabled"))` resolves through the provider to `true` and the
-//!   call is removed.
+//! - `T!(Bind("enabled"))` resolves through the provider to `true` and the call
+//!   is removed.
 
 #[test]
 fn Fn() {

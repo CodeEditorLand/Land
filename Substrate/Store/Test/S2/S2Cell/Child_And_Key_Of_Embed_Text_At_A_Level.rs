@@ -8,13 +8,17 @@
 fn Fn() {
 	let Root = 1u64 << 60;
 
-	let Child = Spatial::Cell::Tree::Child::Fn(Root, 1).expect("root has children");
+	let Child =
+		Spatial::Cell::Tree::Child::Fn(Root, 1).expect("root has children");
 
 	assert_eq!(Spatial::Cell::Address::Level::Fn(Child), 1);
 
 	assert_eq!(Spatial::Cell::Tree::Parent::Fn(Child), Some(Root));
 
-	assert!(Spatial::Cell::Tree::Child::Fn(Root, 4).is_err(), "index 4 is not a child");
+	assert!(
+		Spatial::Cell::Tree::Child::Fn(Root, 4).is_err(),
+		"index 4 is not a child"
+	);
 
 	let Key = Spatial::Cell::Embed::Key_Of::Fn("RendererMain", 1);
 
@@ -35,7 +39,9 @@ fn Fn() {
 	let Deeper = Spatial::Cell::Embed::Key_Of::Fn("RendererMain", 4);
 
 	assert_eq!(
-		Spatial::Cell::Address::Level::Fn(Spatial::Cell::Address::Parse_Key::Fn(&Deeper).unwrap()),
+		Spatial::Cell::Address::Level::Fn(
+			Spatial::Cell::Address::Parse_Key::Fn(&Deeper).unwrap()
+		),
 		4
 	);
 
@@ -57,5 +63,7 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use LibraryStore::Inventory::S2;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

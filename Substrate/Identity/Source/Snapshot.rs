@@ -4,9 +4,10 @@
 //!
 //! - `Struct` records the `HEAD` reference, the commit it resolves to (empty
 //!   when unborn), and every changed `Entry` sorted by `Path`.
-//! - `Read::Fn(&super::Inventory::Struct) -> super::Error::Result::Type<Struct>`:
-//!   opens the inventory's repository and reads status entries that strip to
-//!   the package, hashing each working-tree file.
+//! - `Read::Fn(&super::Inventory::Struct) ->
+//!   super::Error::Result::Type<Struct>`: opens the inventory's repository and
+//!   reads status entries that strip to the package, hashing each working-tree
+//!   file.
 //! - `MUST` record only package-relative paths and working-tree byte digests;
 //!   `MUST NOT` record a modification time or which side of the index a change
 //!   was on.

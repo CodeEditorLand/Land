@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Source, Container, All) -> String` MUST recursively rewrite each
-//!   entry through `Rewrite_Range::Fn`, then reorder the entry texts among the
+//! - `Fn(Source, Container, All) -> String` MUST recursively rewrite each entry
+//!   through `Rewrite_Range::Fn`, then reorder the entry texts among the
 //!   existing slots.
 //!
 //! ## Limits

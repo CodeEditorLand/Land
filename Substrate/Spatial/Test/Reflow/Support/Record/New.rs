@@ -1,7 +1,7 @@
 //! # Spatial::Test::Reflow::Support::Record::New
 
 impl super::Struct {
-pub fn New(ID:&str, Path:&str, Region:&str) -> Self {
+	pub fn New(ID:&str, Path:&str, Region:&str) -> Self {
 		Self {
 			ID:ID.to_string(),
 
@@ -17,8 +17,7 @@ pub fn New(ID:&str, Path:&str, Region:&str) -> Self {
 use Spatial::{
 	Cell::{
 		Address::Key::Fn as Key,
-		Region::Cover::Fn as Cover,
-		Region::Path_Cells::Fn as Path_Cells,
+		Region::{Cover::Fn as Cover, Path_Cells::Fn as Path_Cells},
 	},
 	Reflow::{
 		Apply::Fn as Apply,
@@ -28,6 +27,8 @@ use Spatial::{
 	},
 };
 
-use crate::Support::RootKey::Const as Root_Key;
-use crate::Support::ChildKey::Const as Child_Key;
-use crate::Support::SealOf::Fn as Seal_Of;
+use crate::Support::{
+	ChildKey::Const as Child_Key,
+	RootKey::Const as Root_Key,
+	SealOf::Fn as Seal_Of,
+};

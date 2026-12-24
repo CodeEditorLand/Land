@@ -1,6 +1,7 @@
 //! # Eliminate::Test::Integration::Literal: categorized integration test leaves
 //!
-//! Schema index: declares the integration test leaves under `Literal/`; each leaf owns one test.
+//! Schema index: declares the integration test leaves under `Literal/`; each
+//! leaf owns one test.
 
 #[path = "Literal/Simple.rs"]
 mod Simple;

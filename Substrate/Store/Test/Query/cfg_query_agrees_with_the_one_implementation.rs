@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `cfg_query_agrees_with_the_one_implementation` case as authored.
+//! - `Fn` pins the `cfg_query_agrees_with_the_one_implementation` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -18,6 +19,9 @@ fn Fn() {
 }
 
 use std::sync::atomic::{AtomicUsize, Ordering};
+
 use salsa::Setter;
-use LibraryStore::Runtime::Publish::Published::Struct as Published;
-use LibraryStore::Inventory::Query::{Artefact, Cfg, Database, Table};
+use LibraryStore::{
+	Inventory::Query::{Artefact, Cfg, Database, Table},
+	Runtime::Publish::Published::Struct as Published,
+};

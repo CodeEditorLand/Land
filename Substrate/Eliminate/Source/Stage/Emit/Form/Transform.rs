@@ -21,24 +21,17 @@ pub(super) fn Fn(
 			match Validate {
 				Some(Check) => {
 					crate::Stage::Source::Checked::Fn(
-						Text,
-						&FilePath,
-						&Options,
-						Check,
+						Text, &FilePath, &Options, Check,
 					)?
 				},
 
-				None => {
-					crate::Stage::Source::Fn(Text, &FilePath, &Options)?
-				},
+				None => crate::Stage::Source::Fn(Text, &FilePath, &Options)?,
 			}
 		},
 
 		None => {
 			match At.extension().and_then(|Each| Each.to_str()) {
-				Some("md") => {
-					Some(Hosted::Markdown::Table::Format::Fn(Text))
-				},
+				Some("md") => Some(Hosted::Markdown::Table::Format::Fn(Text)),
 
 				_ => None,
 			}
@@ -53,7 +46,7 @@ pub(super) fn Fn(
 			&Formed,
 			At,
 		)
-			.map_err(|Why| {
+		.map_err(|Why| {
 			crate::Contract::Error::Enum::Script {
 				Path:At.display().to_string(),
 
@@ -67,5 +60,7 @@ pub(super) fn Fn(
 
 use std::path::Path;
 
-use crate::Contract::{Options, Result};
-use crate::Stage::TypeScript;
+use crate::{
+	Contract::{Options, Result},
+	Stage::TypeScript,
+};

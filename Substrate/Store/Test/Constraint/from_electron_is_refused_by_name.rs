@@ -8,8 +8,9 @@
 fn Fn() {
 	let Features = vec![(String::from("tauri_ipc"), true)];
 
-	let Error = LibraryStore::Contract::Constraint::From::Fn("Electron", &Features)
-		.expect_err("Electron has no destination yet");
+	let Error =
+		LibraryStore::Contract::Constraint::From::Fn("Electron", &Features)
+			.expect_err("Electron has no destination yet");
 
 	assert!(
 		Error.contains("Electron") && Error.contains("destination"),

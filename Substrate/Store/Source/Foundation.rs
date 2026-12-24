@@ -6,8 +6,8 @@
 //!
 //! ## Categories
 //!
-//! - `Contracts` groups the declared contracts: `Error`, `Family`,
-//!   `Reference`, `Spec` and `Vocabulary`.
+//! - `Contracts` groups the declared contracts: `Error`, `Family`, `Reference`,
+//!   `Spec` and `Vocabulary`.
 //! - `State` groups the state and I/O mechanics: `Discard`, `Eval`, `Replay`,
 //!   `Seal` and `Snapshot`.
 //!
@@ -20,5 +20,4 @@ pub mod Contracts;
 pub mod State;
 
 pub use Contracts::*;
-
 pub use State::*;

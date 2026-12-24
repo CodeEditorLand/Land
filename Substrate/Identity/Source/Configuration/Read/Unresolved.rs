@@ -2,8 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Const`: the inputs this reader cannot observe, named rather than
-//!   omitted.
+//! - `Const`: the inputs this reader cannot observe, named rather than omitted.
 //!
 //! ## Limits
 //!

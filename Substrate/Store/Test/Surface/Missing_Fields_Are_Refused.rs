@@ -26,7 +26,10 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Inventory::Mechanism;
-use LibraryStore::Inventory::Surface;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Inventory::Surface::Row::Fn as Row;
+
+use LibraryStore::Inventory::{Mechanism, Surface};
+
+use crate::Support::{
+	Inventory::Surface::Row::Fn as Row,
+	Shared::Scratch::Fn as Scratch,
+};

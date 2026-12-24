@@ -12,8 +12,8 @@
 //!   else `None`.
 //! - `Offset::Fn(<Delta>)` MUST add a signed delta with checked bounds; a
 //!   result below zero or above `usize::MAX` MUST be `None`.
-//! - `Distance::Fn(<Other>)` MUST return `Some(Other - Self)` when
-//!   `Other >= Self`, else `None`.
+//! - `Distance::Fn(<Other>)` MUST return `Some(Other - Self)` when `Other >=
+//!   Self`, else `None`.
 //!
 //! ## Limits
 //!

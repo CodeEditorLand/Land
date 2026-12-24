@@ -11,5 +11,4 @@ impl Struct {
 }
 
 use crate::Fallback::Size;
-
 use super::Struct;

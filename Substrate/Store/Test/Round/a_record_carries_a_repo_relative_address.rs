@@ -8,25 +8,30 @@
 fn Fn() {
 	let Fixture = Fixture::New("relative");
 
-	let Published = LibraryStore::Runtime::Publish::Fn(
-		&Fixture.Store(),
-		"Rest",
-		"Tree",
-		&Fixture.Tree(),
-		"Server",
-	)
-	.expect("publishes");
-
 	// The address the producer passed was absolute; the record stores it
 	// relative to the Land root, because a consumer does not run where the
 	// producer ran.
-	assert_eq!(Published.At, "tree");
+	assert_eq!(
+		LibraryStore::Runtime::Publish::Fn(
+			&Fixture.Store(),
+			"Rest",
+			"Tree",
+			&Fixture.Tree(),
+			"Server",
+		)
+		.expect("publishes")
+		.At,
+		"tree"
+	);
 
-	let Held = LibraryStore::Runtime::Ask::Fn(&Fixture.Store()).expect("asks");
-
-	assert_eq!(Held[0].At, "tree");
+	assert_eq!(
+		LibraryStore::Runtime::Ask::Fn(&Fixture.Store()).expect("asks")[0].At,
+		"tree"
+	);
 }
 
 use std::path::Path;
+
 use redb::{ReadableDatabase, ReadableTable};
+
 use crate::Support::Shared::Fixture::Struct as Fixture;

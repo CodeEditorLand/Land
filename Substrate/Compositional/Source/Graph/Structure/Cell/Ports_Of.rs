@@ -8,5 +8,7 @@ impl Cell {
 }
 
 use super::Struct as Cell;
-use crate::Graph::Vocabulary::Port_Direction::Enum as Port_Direction;
-use crate::Graph::Structure::Port::Struct as Port;
+use crate::Graph::{
+	Structure::Port::Struct as Port,
+	Vocabulary::Port_Direction::Enum as Port_Direction,
+};

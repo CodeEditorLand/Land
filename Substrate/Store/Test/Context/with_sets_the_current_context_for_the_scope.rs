@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `with_sets_the_current_context_for_the_scope` case as authored.
+//! - `Fn` pins the `with_sets_the_current_context_for_the_scope` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -20,10 +21,11 @@ fn Fn() {
 		Timestamp:"2026-12-18T03:00:00Z".to_string(),
 	};
 
-	let Seen = Context::With::Fn(Ctx.clone(), || Ok(Context::Current::Fn()))
-		.expect("with succeeds");
-
-	assert_eq!(Seen, Ctx);
+	assert_eq!(
+		Context::With::Fn(Ctx.clone(), || Ok(Context::Current::Fn()))
+			.expect("with succeeds"),
+		Ctx
+	);
 
 	assert_eq!(
 		Context::Current::Fn(),
@@ -33,6 +35,8 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
+
 use Operational::Context;
 use LibraryStore::Flow::Reducer;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

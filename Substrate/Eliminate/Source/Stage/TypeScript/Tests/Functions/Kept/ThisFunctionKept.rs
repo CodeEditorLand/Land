@@ -3,14 +3,10 @@
 #[test]
 fn Fn() {
 	assert!(
-		Run(
-			"function F(): number {\n	return this.X;\n}\nconst Out = F();\n"
-		)
-		.is_none(),
+		Run("function F(): number {\n	return this.X;\n}\nconst Out = F();\n")
+			.is_none(),
 		"this body must not inline"
 	);
 }
 
-use crate::Stage::TypeScript::*;
-
-use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;
+use crate::Stage::TypeScript::{Tests::Support::Run::Fn as Run, *};

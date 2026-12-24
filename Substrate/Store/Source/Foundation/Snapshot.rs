@@ -50,7 +50,6 @@ pub mod Emit;
 
 #[cfg(test)]
 mod Test {
-
 	#[test]
 	fn Emit_Load_Optional_Returns_None_For_Unseeded_Store() {
 		let Path = std::env::temp_dir().join(format!(
@@ -61,16 +60,11 @@ mod Test {
 		let _ = std::fs::remove_file(&Path);
 
 		{
-			let Database =
-				redb::Database::create(&Path).expect("create empty redb");
-
-			drop(Database);
+			drop(redb::Database::create(&Path).expect("create empty redb"));
 		}
 
-		let Loaded = Emit_Load_Optional::Fn(&Path).expect("optional load");
-
 		assert!(
-			Loaded.is_none(),
+			Emit_Load_Optional::Fn(&Path).expect("optional load").is_none(),
 			"a store without an Active selection row must yield Ok(None)"
 		);
 
@@ -90,7 +84,8 @@ use std::path::Path;
 use redb::ReadableDatabase;
 use Tabular::Storage::Table;
 
-use crate::Runtime::Ask;
-use crate::Workflow::Claim;
-use crate::Runtime::Publish;
-use crate::Contract::Service;
+use crate::{
+	Contract::Service,
+	Runtime::{Ask, Publish},
+	Workflow::Claim,
+};

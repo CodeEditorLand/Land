@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `reading_returns_the_views_that_read_a_table` case as authored.
+//! - `Fn` pins the `reading_returns_the_views_that_read_a_table` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -29,15 +30,16 @@ fn Fn() {
 
 	assert_eq!(IDs, vec!["Store/Both", "Store/Schemas"]);
 
-	let By_Menu = View::Reading::Fn(&At, "Menu").expect("reading menu");
-
-	assert!(By_Menu.is_empty());
+	assert!(View::Reading::Fn(&At, "Menu").expect("reading menu").is_empty());
 
 	let _ = std::fs::remove_file(&At);
 }
 
 use std::path::PathBuf;
-use LibraryStore::Build::Migration;
-use LibraryStore::Projection::View;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Projection::View::Row::Fn as Row;
+
+use LibraryStore::{Build::Migration, Projection::View};
+
+use crate::Support::{
+	Projection::View::Row::Fn as Row,
+	Shared::Scratch::Fn as Scratch,
+};

@@ -152,7 +152,6 @@ mod IsTopLevelShadow;
 
 #[cfg(test)]
 mod Tests {
-
 	/// Parse `Source` and return the statements of its first function body.
 	fn Stmts(Source:&str) -> Vec<Stmt> {
 		let File:syn::File = syn::parse_str(Source).expect("parse");
@@ -520,9 +519,10 @@ mod Tests {
 		assert_eq!(Count, 2);
 	}
 
-	use super::*;
-
-	use super::CountIdentifierInFormatLiteral::Fn as CountIdentifierInFormatLiteral;
+	use super::{
+		CountIdentifierInFormatLiteral::Fn as CountIdentifierInFormatLiteral,
+		*,
+	};
 }
 
 use syn::{Stmt, visit::Visit};

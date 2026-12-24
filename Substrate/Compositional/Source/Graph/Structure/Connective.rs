@@ -44,6 +44,7 @@ pub mod Text;
 
 pub mod Validate;
 
-use crate::Graph::Vocabulary::Digest::Type as Digest;
-use crate::Graph::Vocabulary::Node::Enum as Node;
-use crate::Graph::Structure::Connection::Struct as Connection;
+use crate::Graph::{
+	Structure::Connection::Struct as Connection,
+	Vocabulary::{Digest::Type as Digest, Node::Enum as Node},
+};

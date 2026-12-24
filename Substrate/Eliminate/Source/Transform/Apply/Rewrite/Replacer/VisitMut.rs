@@ -24,8 +24,9 @@ impl VisitMut for Struct {
 	}
 }
 
-use syn::{Expr, visit_mut::{self, VisitMut}};
+use syn::{
+	Expr,
+	visit_mut::{self, VisitMut},
+};
 
-use super::super::IsTargetIdentifier;
-
-use super::Struct;
+use super::{super::IsTargetIdentifier, Struct};

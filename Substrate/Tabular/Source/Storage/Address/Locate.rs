@@ -46,5 +46,4 @@ pub fn Fn(Store:&Path, Relative:&str) -> Result<PathBuf, String> {
 
 use std::path::{Component, Path, PathBuf};
 
-use crate::Storage::Address::Root::Fn as Root;
-use crate::Storage::Address::Absolute::Fn as Absolute;
+use crate::Storage::Address::{Absolute::Fn as Absolute, Root::Fn as Root};

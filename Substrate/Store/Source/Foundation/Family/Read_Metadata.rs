@@ -10,7 +10,9 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<Option<Vec<u8>>, String> {
 
 			let Write = Borrow.as_ref().unwrap();
 
-			let Table = S!(Try(Write.open_table(Tabular::Storage::Table::Foundation::Identity::Metadata::Const)))?;
+			let Table = S!(Try(Write.open_table(
+				Tabular::Storage::Table::Foundation::Identity::Metadata::Const
+			)))?;
 
 			let Value =
 				Table.get(Key).map_err(|Problem| format!("{Problem}"))?;
@@ -27,7 +29,9 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<Option<Vec<u8>>, String> {
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let Ok(Table) = Read.open_table(Tabular::Storage::Table::Foundation::Identity::Metadata::Const) else {
+	let Ok(Table) = Read.open_table(
+		Tabular::Storage::Table::Foundation::Identity::Metadata::Const,
+	) else {
 		return Ok(None);
 	};
 

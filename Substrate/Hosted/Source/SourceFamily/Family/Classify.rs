@@ -29,7 +29,9 @@ pub fn Fn(Source:&str) -> &'static str {
 
 			"replay" => return super::Replay::Const,
 
-			"static" | "policy" | "unobservable" => return super::Static::Const,
+			"static" | "policy" | "unobservable" => {
+				return super::Static::Const;
+			},
 
 			_ => {},
 		}

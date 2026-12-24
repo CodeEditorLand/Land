@@ -29,7 +29,8 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	let Digest = Projective::File::Digest_Of::Fn(&Diagnostic_Parts.join(";"));
 
-	let Seq = crate::Flow::Reduction::Append::Fn(Store, "Check::Run", &Digest, &[])?;
+	let Seq =
+		crate::Flow::Reduction::Append::Fn(Store, "Check::Run", &Digest, &[])?;
 
 	let mut Out = Hosted::Text::Builder::Struct::New();
 

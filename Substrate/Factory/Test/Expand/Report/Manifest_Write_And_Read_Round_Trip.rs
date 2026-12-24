@@ -38,8 +38,8 @@ fn Fn() {
 
 	let Missing = Root.join("Nested/Absent.tsv");
 
-	let Why =
-		Report::Manifest::Struct::Read(&Missing).expect_err("missing manifest refuses");
+	let Why = Report::Manifest::Struct::Read(&Missing)
+		.expect_err("missing manifest refuses");
 
 	assert!(Why.contains("cannot read"), "{Why}");
 

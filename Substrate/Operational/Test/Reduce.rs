@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `By_Key::Fn` MUST sort rows by key, keep one row per key (the first in
-//!   the sorted order) and MUST be deterministic for the same input rows.
+//! - `By_Key::Fn` MUST sort rows by key, keep one row per key (the first in the
+//!   sorted order) and MUST be deterministic for the same input rows.
 //! - `Referrers::Fn` MUST count distinct referrer files, excluding the
 //!   declaring file, regardless of duplicate entries in the input.
 //!

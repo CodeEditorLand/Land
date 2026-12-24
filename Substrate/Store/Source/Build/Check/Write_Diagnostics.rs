@@ -1,10 +1,6 @@
 //! # LibraryStore::Build::Check::Write_Diagnostics
 
-pub fn Fn(
-	Store:&Path,
-
-	Rows:&[Diagnostic::Struct],
-) -> Result<usize, String> {
+pub fn Fn(Store:&Path, Rows:&[Diagnostic::Struct]) -> Result<usize, String> {
 	// Encode before the transaction opens, then write through
 	// `Family::Txn_Write`: `Check::Run` is a reducer arm of `Cascade::Run`, so
 	// this runs inside the cascade's transaction and must reuse the held handle
@@ -20,7 +16,9 @@ pub fn Fn(
 		.collect::<Result<Vec<_>, String>>()?;
 
 	crate::Foundation::Family::Txn_Write::Fn(Store, |Write| {
-		let mut At = S!(Try(Write.open_table(Table::Structure::Fault::Diagnostic::Const)))?;
+		let mut At = S!(Try(
+			Write.open_table(Table::Structure::Fault::Diagnostic::Const)
+		))?;
 
 		let Keys:Vec<String> = S!(Keyed(At))?;
 

@@ -13,9 +13,7 @@ pub fn Fn(ID:&str) -> Result<(), String> {
 	if !ID.chars().all(|Each| {
 		Each.is_ascii_lowercase() || Each.is_ascii_digit() || Each == '-'
 	}) {
-		return Err(format!(
-			"message id `{ID}` must be lowercase kebab-case"
-		));
+		return Err(format!("message id `{ID}` must be lowercase kebab-case"));
 	}
 
 	Ok(())

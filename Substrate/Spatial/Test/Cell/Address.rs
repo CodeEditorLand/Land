@@ -1,6 +1,7 @@
 //! # Spatial::Test::Cell::Address: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Address/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Address/`; each leaf owns one
+//! test.
 
 #[path = "Address/Key_And_Parse_Key_Round_Trip_And_Refuse_Bad_Text.rs"]
 pub mod Key_And_Parse_Key_Round_Trip_And_Refuse_Bad_Text;

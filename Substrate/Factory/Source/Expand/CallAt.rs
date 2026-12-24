@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Tokens>, <Start>, <Local>) -> Option<(usize, usize, String,
-//!   Group)>`: matches a lexeme call starting at `Start`: returns
-//!   `(start, end, name, group)`.
+//! - `Fn(<Tokens>, <Start>, <Local>) -> Option<(usize, usize, String, Group)>`:
+//!   matches a lexeme call starting at `Start`: returns `(start, end, name,
+//!   group)`.
 //!
 //! ## Limits
 //!

@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `the_infer_port_declares_its_hooks_and_chains_its_lifecycle` case as authored.
+//! - `Fn` pins the `the_infer_port_declares_its_hooks_and_chains_its_lifecycle`
+//!   case as authored.
 
 #[test]
 fn Fn() {
@@ -72,13 +73,12 @@ fn Fn() {
 		);
 	}
 
-	let Assembly = LibraryStore::Workflow::Port::Defaults()
-		.into_iter()
-		.find(|Each| Each.ID == "Procedure/Assembly")
-		.expect("the assembly port is still declared");
-
 	assert_eq!(
-		Assembly.Hooks,
+		LibraryStore::Workflow::Port::Defaults()
+			.into_iter()
+			.find(|Each| Each.ID == "Procedure/Assembly")
+			.expect("the assembly port is still declared")
+			.Hooks,
 		vec![
 			String::from("begin"),
 			String::from("derive"),
@@ -91,13 +91,12 @@ fn Fn() {
 		"the assembly port keeps its hooks"
 	);
 
-	let Export = LibraryStore::Workflow::Port::Defaults()
-		.into_iter()
-		.find(|Each| Each.ID == "Procedure/Export")
-		.expect("the export port is still declared");
-
 	assert_eq!(
-		Export.Hooks,
+		LibraryStore::Workflow::Port::Defaults()
+			.into_iter()
+			.find(|Each| Each.ID == "Procedure/Export")
+			.expect("the export port is still declared")
+			.Hooks,
 		vec![
 			String::from("resolve"),
 			String::from("derive"),

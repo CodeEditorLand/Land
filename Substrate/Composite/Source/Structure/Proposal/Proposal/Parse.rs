@@ -40,24 +40,23 @@ impl Proposal {
 				"Intent" => Intent = Value.to_string(),
 
 				"Dialect" => {
-					let Each = Dialect::Parse(Value).ok_or_else(|| {
+					Dialects.push(Dialect::Parse(Value).ok_or_else(|| {
 						format!("invalid proposal dialect: {Value}")
-					})?;
-
-					Dialects.push(Each);
+					})?);
 				},
 
 				"Export" => {
-					let Each = Export::Parse(Value).ok_or_else(|| {
+					Exports.push(Export::Parse(Value).ok_or_else(|| {
 						format!("invalid proposal export: {Value}")
-					})?;
-
-					Exports.push(Each);
+					})?);
 				},
 
 				"Node" => {
 					let mut Parsed =
-						crate::Structure::Atlas::Atlas::Struct::Parse_Nodes(Value, None).map_err(|Why| {
+						crate::Structure::Atlas::Atlas::Struct::Parse_Nodes(
+							Value, None,
+						)
+						.map_err(|Why| {
 							format!("invalid proposal node: {Why}")
 						})?;
 
@@ -90,7 +89,10 @@ impl Proposal {
 }
 
 use super::Struct as Proposal;
-use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use crate::Vocabulary::Export::Export::Struct as Export;
-use crate::Structure::Atlas::Atlas::Struct as Atlas;
-use crate::Structure::Atlas::Node::Struct as Node;
+use crate::{
+	Structure::Atlas::{Atlas::Struct as Atlas, Node::Struct as Node},
+	Vocabulary::{
+		Dialect::Dialect::Struct as Dialect,
+		Export::Export::Struct as Export,
+	},
+};

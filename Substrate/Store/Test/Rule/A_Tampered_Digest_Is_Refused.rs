@@ -14,7 +14,10 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Projection::Probe;
-use LibraryStore::Projection::Rule;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Projection::Rule::Rule_Row::Fn as Rule_Row;
+
+use LibraryStore::Projection::{Probe, Rule};
+
+use crate::Support::{
+	Projection::Rule::Rule_Row::Fn as Rule_Row,
+	Shared::Scratch::Fn as Scratch,
+};

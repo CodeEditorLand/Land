@@ -14,8 +14,10 @@ impl super::Struct {
 	/// Fields are cleaned of tabs and newlines before the entry is built; an
 	/// entry that still fails its check is dropped.
 	pub fn Push(&mut self, Word:Word, Field:&[&str]) {
-		let Cleaned:Vec<String> =
-			Field.iter().map(|Each| Evidential::Field::Clean::Fn(Each)).collect();
+		let Cleaned:Vec<String> = Field
+			.iter()
+			.map(|Each| Evidential::Field::Clean::Fn(Each))
+			.collect();
 
 		let Borrowed:Vec<&str> = Cleaned.iter().map(String::as_str).collect();
 

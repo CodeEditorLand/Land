@@ -16,7 +16,8 @@
 //!   byte-preserving path has its own cases in `Preserve`.
 //! - Does not compile the transformed source; only parses and renders it.
 
-//! Schema index: declares the test leaves under `Test/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Test/`; each leaf owns one
+//! test.
 
 #[path = "Test/Inlined.rs"]
 pub mod Inlined;

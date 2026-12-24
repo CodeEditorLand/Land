@@ -14,7 +14,8 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-//! Schema index: declares the test leaves under `Query/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Query/`; each leaf owns one
+//! test.
 
 #[path = "Query/In_Selects_Subtree_Rows_And_Skips_Bad_Paths.rs"]
 pub mod In_Selects_Subtree_Rows_And_Skips_Bad_Paths;

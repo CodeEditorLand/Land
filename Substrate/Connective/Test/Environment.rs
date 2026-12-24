@@ -3,9 +3,8 @@
 //!
 //! ## Contract
 //!
-//! - `Manifest_Version(<Text>)` MUST return the `[package]`
-//!   `version` value and MUST refuse missing versions or invalid TOML
-//!   (mechanism: `Result`).
+//! - `Manifest_Version(<Text>)` MUST return the `[package]` `version` value and
+//!   MUST refuse missing versions or invalid TOML (mechanism: `Result`).
 //! - `Prewarm_Rows(<Map>, <Discovered>)` MUST emit only discovered keys and the
 //!   named prewarm keys, sorted; `Prewarm_Text` MUST contain a `pub const ALL`
 //!   declaration.
@@ -47,7 +46,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Environment/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Environment/`; each leaf owns
+//! one test.
 
 #[path = "Environment/Manifest_Version_Reads_Package_Version.rs"]
 pub mod Manifest_Version_Reads_Package_Version;

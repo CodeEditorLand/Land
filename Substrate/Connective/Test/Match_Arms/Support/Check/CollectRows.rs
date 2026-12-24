@@ -2,10 +2,15 @@
 
 pub fn Fn(
 	Tokens:&[Token],
+
 	Macro_Name:&str,
+
 	Start:usize,
+
 	End:usize,
+
 	Rows:&mut Vec<(String, usize)>,
+
 	Marked:&mut [bool],
 ) {
 	let Segments = Split_Top_Level(Tokens, Start, End, ",");
@@ -21,6 +26,7 @@ pub fn Fn(
 					Rows.push((Token.Text.clone(), Token.Line));
 				}
 			}
+
 			continue;
 		}
 
@@ -57,19 +63,28 @@ pub fn Fn(
 }
 
 use std::path::{Path, PathBuf};
+
 use bbtree::unsync::BBTreeMap;
 
-use crate::Support::Contract::Kind::Enum as Kind;
-use crate::Support::Contract::Token::Struct as Token;
-use crate::Support::Contract::Duplicate::Struct as Duplicate;
-use crate::Support::Check::CheckSource::Fn as Check_Source;
-use crate::Support::Check::CollectTables::Fn as Collect_Tables;
-use crate::Support::Check::CollectHandWrittenArms::Fn as Collect_Hand_Written_Arms;
-use crate::Support::Check::AtArrow::Fn as At_Arrow;
-use crate::Support::Check::FindTopLevel::Fn as Find_Top_Level;
-use crate::Support::Check::SplitTopLevel::Fn as Split_Top_Level;
-use crate::Support::Check::MatchingClose::Fn as Matching_Close;
-use crate::Support::Scan::Tokenize::Fn as Tokenize;
-use crate::Support::Scan::WalkRustFiles::Fn as Walk_Rust_Files;
-use crate::Support::Scan::LandRoot::Fn as Land_Root;
-use crate::Support::Contract::Allowlisted::Const as Allowlisted;
+use crate::Support::{
+	Check::{
+		AtArrow::Fn as At_Arrow,
+		CheckSource::Fn as Check_Source,
+		CollectHandWrittenArms::Fn as Collect_Hand_Written_Arms,
+		CollectTables::Fn as Collect_Tables,
+		FindTopLevel::Fn as Find_Top_Level,
+		MatchingClose::Fn as Matching_Close,
+		SplitTopLevel::Fn as Split_Top_Level,
+	},
+	Contract::{
+		Allowlisted::Const as Allowlisted,
+		Duplicate::Struct as Duplicate,
+		Kind::Enum as Kind,
+		Token::Struct as Token,
+	},
+	Scan::{
+		LandRoot::Fn as Land_Root,
+		Tokenize::Fn as Tokenize,
+		WalkRustFiles::Fn as Walk_Rust_Files,
+	},
+};

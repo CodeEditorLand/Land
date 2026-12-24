@@ -15,7 +15,10 @@ pub fn Fn(Arguments:&[String]) {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
 
-	match crate::Foundation::Eval::Fn(std::path::Path::new(&Arguments[1]), &Arguments[2]) {
+	match crate::Foundation::Eval::Fn(
+		std::path::Path::new(&Arguments[1]),
+		&Arguments[2],
+	) {
 		Ok(Text) => println!("{Text}"),
 
 		Err(Why) => {

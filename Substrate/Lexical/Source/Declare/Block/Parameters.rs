@@ -1,7 +1,9 @@
 //! # Lexical::Declare::Block::Parameters: Parameters
 
 /// Parse a comma-separated parameter identifier list.
-pub(in crate::Declare::Block) fn Fn(Pieces:&[Piece]) -> Result<Vec<String>, String> {
+pub(in crate::Declare::Block) fn Fn(
+	Pieces:&[Piece],
+) -> Result<Vec<String>, String> {
 	let mut Cursor = Cursor::Struct::New(Pieces);
 
 	let mut Output = Vec::new();
@@ -30,6 +32,7 @@ pub(in crate::Declare::Block) fn Fn(Pieces:&[Piece]) -> Result<Vec<String>, Stri
 	Ok(Output)
 }
 
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Declare::Cursor as Cursor;
+use crate::{
+	Declare::Cursor,
+	Lexeme::Piece::{Enum as Piece, Token::Kind::Enum as Kind},
+};

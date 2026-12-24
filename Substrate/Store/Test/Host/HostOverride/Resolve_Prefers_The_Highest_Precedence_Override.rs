@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `Resolve_Prefers_The_Highest_Precedence_Override` case as authored.
+//! - `Fn` pins the `Resolve_Prefers_The_Highest_Precedence_Override` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -37,9 +38,13 @@ fn Fn() {
 		"the refusal names the ambiguity: {Error}"
 	);
 
-	let (Provider_Id, Expr) =
-		Host::Dispersion::Override::Resolve::Fn("Host/Contract", "Invoke", &[], &Providers)
-			.expect("no override falls back to the provider");
+	let (Provider_Id, Expr) = Host::Dispersion::Override::Resolve::Fn(
+		"Host/Contract",
+		"Invoke",
+		&[],
+		&Providers,
+	)
+	.expect("no override falls back to the provider");
 
 	assert_eq!(Provider_Id, "Tauri");
 
@@ -47,8 +52,14 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::HostOverride::Provider::Fn as Provider;
-use crate::Support::Interface::HostOverride::Override_Row::Fn as Override_Row;
-use crate::Support::Interface::HostOverride::High_Clone::Fn as High_Clone;
+
+use crate::Support::{
+	Interface::HostOverride::{
+		High_Clone::Fn as High_Clone,
+		Override_Row::Fn as Override_Row,
+		Provider::Fn as Provider,
+	},
+	Shared::Scratch::Fn as Scratch,
+};

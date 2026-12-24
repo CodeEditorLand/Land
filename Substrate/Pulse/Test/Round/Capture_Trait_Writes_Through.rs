@@ -27,9 +27,8 @@ fn Fn() {
 }
 
 use Evidential::Record::Word::Enum::Enum as Word;
-
-use Pulse::Capture::Null::Struct as Null;
-
-use Pulse::Capture::Ring::Struct as Ring;
-
-use Pulse::Capture::Trait::Trait as Capture;
+use Pulse::Capture::{
+	Null::Struct as Null,
+	Ring::Struct as Ring,
+	Trait::Trait as Capture,
+};

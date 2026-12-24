@@ -56,6 +56,8 @@ impl Export {
 }
 
 use super::Struct as Export;
-use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use crate::Vocabulary::Predicate::Match::Prefix::Struct as Prefix;
-use crate::Vocabulary::Version::Version::Struct as Version;
+use crate::Vocabulary::{
+	Dialect::Dialect::Struct as Dialect,
+	Predicate::Match::Prefix::Struct as Prefix,
+	Version::Version::Struct as Version,
+};

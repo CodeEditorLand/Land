@@ -21,6 +21,4 @@ fn Fn() {
 	);
 }
 
-use crate::Stage::TypeScript::*;
-
-use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;
+use crate::Stage::TypeScript::{Tests::Support::Run::Fn as Run, *};

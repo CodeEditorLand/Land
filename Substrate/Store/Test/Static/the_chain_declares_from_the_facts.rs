@@ -10,8 +10,11 @@ fn Fn() {
 
 	let Store = Fixture.Store();
 
-	LibraryStore::Workflow::Port::Write(&Store, &LibraryStore::Workflow::Port::Defaults())
-		.expect("writes ports");
+	LibraryStore::Workflow::Port::Write(
+		&Store,
+		&LibraryStore::Workflow::Port::Defaults(),
+	)
+	.expect("writes ports");
 
 	let mut Machines = LibraryStore::Lifecycle::Machine::Defaults();
 
@@ -19,7 +22,8 @@ fn Fn() {
 		Machines.extend(LibraryStore::Workflow::Port::Lifecycle::Fn(&Port));
 	}
 
-	LibraryStore::Lifecycle::Machine::Write(&Store, &Machines).expect("writes machines");
+	LibraryStore::Lifecycle::Machine::Write(&Store, &Machines)
+		.expect("writes machines");
 
 	LibraryStore::Contract::Capability::Write(
 		&Store,
@@ -39,31 +43,37 @@ fn Fn() {
 	)
 	.expect("writes selections");
 
-	LibraryStore::Contract::Route::Write(&Store, &LibraryStore::Contract::Route::Defaults())
-		.expect("writes routes");
+	LibraryStore::Contract::Route::Write(
+		&Store,
+		&LibraryStore::Contract::Route::Defaults(),
+	)
+	.expect("writes routes");
 
-	let Trees = LibraryStore::Knowledge::Tree::Derive::Fn(&Store).expect("derives trees");
+	let Trees = LibraryStore::Knowledge::Tree::Derive::Fn(&Store)
+		.expect("derives trees");
 
 	LibraryStore::Knowledge::Tree::Write(&Store, &Trees).expect("writes trees");
 
-	let Capabilities =
-		LibraryStore::Contract::Capability::Derive::Fn(&Store).expect("derives capabilities");
+	let Capabilities = LibraryStore::Contract::Capability::Derive::Fn(&Store)
+		.expect("derives capabilities");
 
 	LibraryStore::Contract::Capability::Write(&Store, &Capabilities)
 		.expect("writes capabilities");
 
-	let Subscriptions = LibraryStore::Projection::Subscription::Derive::Fn(&Capabilities);
+	let Subscriptions =
+		LibraryStore::Projection::Subscription::Derive::Fn(&Capabilities);
 
 	LibraryStore::Projection::Subscription::Write(&Store, &Subscriptions)
 		.expect("writes subscriptions");
 
-	let Compositions =
-		LibraryStore::Contract::Composition::Read(&Store).expect("reads compositions");
+	let Compositions = LibraryStore::Contract::Composition::Read(&Store)
+		.expect("reads compositions");
 
-	let Routes = LibraryStore::Contract::Route::Read(&Store).expect("reads routes");
+	let Routes =
+		LibraryStore::Contract::Route::Read(&Store).expect("reads routes");
 
-	let Active =
-		LibraryStore::Contract::Selection::Active::Fn(&Store).expect("active selection");
+	let Active = LibraryStore::Contract::Selection::Active::Fn(&Store)
+		.expect("active selection");
 
 	let (Rails, _) = LibraryStore::Flow::Rail::Reduce::Fn(
 		&Capabilities,
@@ -90,13 +100,11 @@ fn Fn() {
 	)
 	.expect("reduces Headless rails");
 
-	let Headless = Compositions
-		.iter()
-		.find(|Each| Each.ID == "Headless")
-		.expect("Headless is declared");
-
 	let Manifest = LibraryStore::Build::Manifest::Derive_From_Rails::Fn(
-		Headless,
+		Compositions
+			.iter()
+			.find(|Each| Each.ID == "Headless")
+			.expect("Headless is declared"),
 		&Headless_Rails,
 		&Capabilities,
 		&Routes,
@@ -113,7 +121,8 @@ fn Fn() {
 	);
 
 	for Cap in Capabilities.iter().filter(|Each| Each.Compiled) {
-		let Flag = Compositional::Cfg::Capability::Capability_Name::Fn(&Cap.Feature);
+		let Flag =
+			Compositional::Cfg::Capability::Capability_Name::Fn(&Cap.Feature);
 
 		assert!(
 			Subscriptions

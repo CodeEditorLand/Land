@@ -6,8 +6,7 @@
 //!
 //! ## Limits
 //!
-//! - A pure value; `New`, `Ticks`, `Live` and `Overlaps` live in child
-//!   modules.
+//! - A pure value; `New`, `Ticks`, `Live` and `Overlaps` live in child modules.
 
 pub mod Live;
 

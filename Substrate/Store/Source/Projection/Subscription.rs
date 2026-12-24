@@ -69,4 +69,3 @@ pub mod Defaults_Decl;
 
 #[path = "Subscription/Derive.rs"]
 pub mod Derive;
-

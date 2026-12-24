@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Select::Fn` MUST filter by predicate, then sort by projected key; `Sort_By::Fn`
-//!   MUST sort in place by projected key.
+//! - `Select::Fn` MUST filter by predicate, then sort by projected key;
+//!   `Sort_By::Fn` MUST sort in place by projected key.
 //! - Keys MUST be `Ord`; the original row order MUST NOT matter after sorting.
 //!
 //! ## Limits

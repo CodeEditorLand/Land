@@ -66,4 +66,3 @@ pub mod Allows;
 
 #[path = "Filter/Permits.rs"]
 pub mod Permits;
-

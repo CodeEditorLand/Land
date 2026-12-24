@@ -20,7 +20,9 @@ pub fn Fn(Capabilities:&[crate::Contract::Capability::Type]) -> Vec<Type> {
 
 		Out.push(Type {
 			Consumer:String::from("Cfg"),
-			Detail:Compositional::Cfg::Capability::Capability_Name::Fn(&Cap.Feature),
+			Detail:Compositional::Cfg::Capability::Capability_Name::Fn(
+				&Cap.Feature,
+			),
 			ID,
 			Rail:format!("Capability/{}", Cap.ID),
 		});

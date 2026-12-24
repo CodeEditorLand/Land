@@ -36,6 +36,7 @@ impl super::super::super::Struct {
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -65,6 +66,7 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Contract::State::Enum as State;
-use crate::TypeScript::Machine::Apply::Replace::Fn as Replace;
-use crate::TypeScript::Machine::Apply::Append::Fn as Append;
+use crate::TypeScript::Machine::{
+	Apply::{Append::Fn as Append, Replace::Fn as Replace},
+	Contract::State::Enum as State,
+};

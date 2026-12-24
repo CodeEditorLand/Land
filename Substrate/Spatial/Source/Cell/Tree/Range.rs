@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Cell>) -> (String, String)` MUST return the inclusive key bounds of
-//!   a cell's subtree for a range scan: `(key(min), key(max))`.
+//! - `Fn(<Cell>) -> (String, String)` MUST return the inclusive key bounds of a
+//!   cell's subtree for a range scan: `(key(min), key(max))`.
 //!
 //! ## Limits
 //!

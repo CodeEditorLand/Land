@@ -14,11 +14,15 @@ pub fn Fn(Store:&Path, Element:&str) -> Result<Vec<Type>, String> {
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let Row = Tabular::Storage::Row::Bytes::Fn(&Read, Table::Structure::Record::Claim::Const)?;
-
-	let mut Out:Vec<Type> = Tabular::Storage::Row::Parse::Fn(Row, |Key, Bytes| {
-		S!(Spanned(serde_json::from_slice(Bytes), "claim `{}`: {}", Key))
-	})?;
+	let mut Out:Vec<Type> = Tabular::Storage::Row::Parse::Fn(
+		Tabular::Storage::Row::Bytes::Fn(
+			&Read,
+			Table::Structure::Record::Claim::Const,
+		)?,
+		|Key, Bytes| {
+			S!(Spanned(serde_json::from_slice(Bytes), "claim `{}`: {}", Key))
+		},
+	)?;
 
 	// The parse cannot filter: the element is a field of the record, so the
 	// rows of another element are dropped after they are read.

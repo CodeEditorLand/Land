@@ -14,7 +14,9 @@ pub(super) fn Fn(Store:&Path, ID:&str) -> Result<String, String> {
 
 			"Capability::Derive" => super::Derive::Capability_Derive::Fn(Store),
 
-			"Subscription::Derive" => super::Derive::Subscription_Derive::Fn(Store),
+			"Subscription::Derive" => {
+				super::Derive::Subscription_Derive::Fn(Store)
+			},
 
 			"Position::Derive" => super::Derive::Position_Derive::Fn(Store),
 

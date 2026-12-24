@@ -1,7 +1,9 @@
 //! # Lexical::Declare::Block::Declaration_Fn: Declaration_Fn
 
 /// Parse one `atom` or `shape` declaration.
-pub(in crate::Declare::Block) fn Fn(Cursor:&mut Cursor::Struct) -> Result<Declaration, String> {
+pub(in crate::Declare::Block) fn Fn(
+	Cursor:&mut Cursor::Struct,
+) -> Result<Declaration, String> {
 	let Is_Atom = match match Cursor.Next() {
 		Some(Piece::Leaf(Leaf)) if Leaf.Kind == Kind::Ident => {
 			Leaf.Text.as_str()
@@ -80,11 +82,19 @@ pub(in crate::Declare::Block) fn Fn(Cursor:&mut Cursor::Struct) -> Result<Declar
 	Ok(Declaration { Body, Is_Atom, Name, Parameter })
 }
 
-use crate::Declare::Block::Body::Enum as Body;
-use crate::Declare::Block::Declaration::Struct as Declaration;
-use crate::Declare::Block::Parameters::Fn as Parameters;
-use crate::Declare::Block::Pipe::Fn as Pipe;
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
-use crate::Lexeme::Piece::Text::Normalize::Fn as Normalize;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Declare::Cursor as Cursor;
+use crate::{
+	Declare::{
+		Block::{
+			Body::Enum as Body,
+			Declaration::Struct as Declaration,
+			Parameters::Fn as Parameters,
+			Pipe::Fn as Pipe,
+		},
+		Cursor,
+	},
+	Lexeme::Piece::{
+		Enum as Piece,
+		Text::Normalize::Fn as Normalize,
+		Token::Kind::Enum as Kind,
+	},
+};

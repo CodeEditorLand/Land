@@ -10,7 +10,8 @@ fn Fn() {
 
 	Hook::Write(&At, &[Row("B", 2), Row("A", 1)]).expect("write hooks");
 
-	let Rows = Hook::Attached::Fn(&At, "Host_Entry", "After").expect("attached");
+	let Rows =
+		Hook::Attached::Fn(&At, "Host_Entry", "After").expect("attached");
 
 	let IDs:Vec<&str> = Rows.iter().map(|Each| Each.ID.as_str()).collect();
 
@@ -20,6 +21,10 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
+
 use LibraryStore::Flow::Hook;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Hook::Row::Fn as Row;
+
+use crate::Support::{
+	Flow::Hook::Row::Fn as Row,
+	Shared::Scratch::Fn as Scratch,
+};

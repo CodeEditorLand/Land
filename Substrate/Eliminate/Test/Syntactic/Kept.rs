@@ -1,6 +1,7 @@
 //! # Eliminate::Test::Syntactic::Kept: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Kept/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Kept/`; each leaf owns one
+//! test.
 
 #[path = "Kept/MultiUseKept.rs"]
 pub mod MultiUseKept;

@@ -19,8 +19,7 @@ fn Fn() {
 	)
 	.expect("production root");
 
-	let Resolved =
-		Resolve_Map(&Root, false, |_| false).expect("resolve");
+	let Resolved = Resolve_Map(&Root, false, |_| false).expect("resolve");
 
 	assert_eq!(
 		Resolved.get("ProductNameLong").map(String::as_str),
@@ -48,12 +47,16 @@ fn Fn() {
 }
 
 use std::{fs, path::PathBuf};
+
 use Compositional::{
 	Build::Build::Struct as Build,
 	Environment::{
 		Emit::Emit_Tier_Features::Fn as Emit_Tier_Features,
 		Manifest::Manifest_Version::Fn as Manifest_Version,
-		Prewarm::{Prewarm_Rows::Fn as Prewarm_Rows, Prewarm_Text::Fn as Prewarm_Text},
+		Prewarm::{
+			Prewarm_Rows::Fn as Prewarm_Rows,
+			Prewarm_Text::Fn as Prewarm_Text,
+		},
 		Resolve::Resolve_Map::Fn as Resolve_Map,
 	},
 };

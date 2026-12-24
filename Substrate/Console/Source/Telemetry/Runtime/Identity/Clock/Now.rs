@@ -1,7 +1,5 @@
 //! # Telemetry::Runtime::Identity::Clock::Now: Now
 
-
-
 /// Wall-clock nanoseconds since the Unix epoch.
 pub(in crate::Telemetry) fn Fn() -> u64 {
 	R!(

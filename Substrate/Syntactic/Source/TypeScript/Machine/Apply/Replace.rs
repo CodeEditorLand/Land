@@ -10,7 +10,8 @@ pub(in crate::TypeScript::Machine) fn Fn(
 ) -> Result<String, String> {
 	let Allocator = Allocator::default();
 
-	let Parsed = crate::TypeScript::Parse::Fn::Fn(&Allocator, Source, SourceType::ts());
+	let Parsed =
+		crate::TypeScript::Parse::Fn::Fn(&Allocator, Source, SourceType::ts());
 
 	if !Parsed.diagnostics.is_empty() {
 		let Messages = Parsed
@@ -45,6 +46,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -74,6 +76,10 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Render::Value_Text::Fn as Value_Text;
-use crate::TypeScript::Machine::Read::Find_Initializer::Fn as Find_Initializer;
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::{
+	Machine::{
+		Read::Find_Initializer::Fn as Find_Initializer,
+		Render::Value_Text::Fn as Value_Text,
+	},
+	Model,
+};

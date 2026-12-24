@@ -40,7 +40,8 @@ use oxc_allocator::Allocator;
 use oxc_ast::ast::{Declaration, Statement};
 use oxc_span::SourceType as OxcSourceType;
 
-use crate::TypeScript::Read::Collect::Fn as Collect;
-use crate::Fault::Enum as Fault;
-use crate::Summary as Summary;
-use crate::TypeScript::Parse as Parse;
+use crate::{
+	Fault::Enum as Fault,
+	Summary,
+	TypeScript::{Parse, Read::Collect::Fn as Collect},
+};

@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `A_Complete_Transition_Is_Accepted_And_A_Missing_Guard_Is_Refused` case as authored.
+//! - `Fn` pins the
+//!   `A_Complete_Transition_Is_Accepted_And_A_Missing_Guard_Is_Refused` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -24,6 +26,10 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use LibraryStore::Lifecycle::Machine;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Lifecycle::Machine::Row::Fn as Row;
+
+use crate::Support::{
+	Lifecycle::Machine::Row::Fn as Row,
+	Shared::Scratch::Fn as Scratch,
+};

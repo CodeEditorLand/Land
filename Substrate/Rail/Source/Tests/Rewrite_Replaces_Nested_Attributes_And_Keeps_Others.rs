@@ -17,6 +17,7 @@ fn Fn() {
 			#[serde(rename = "x")]
 			fn Sample() {}
 		};
+
 		Eliminated
 	})
 	.expect("rewrite succeeds");

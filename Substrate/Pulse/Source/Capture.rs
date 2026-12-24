@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn::Fn(<Word>, <Field>)` MUST push one cleaned entry into the process-wide
-//!   ring.
+//! - `Fn::Fn(<Word>, <Field>)` MUST push one cleaned entry into the
+//!   process-wide ring.
 //! - `Drain::Fn()` MUST take every captured entry, oldest first, and leave the
 //!   ring empty.
 //! - `Trait::Trait` MUST be the sink contract; `Null::Struct` drops every
@@ -12,8 +12,8 @@
 //! ## Limits
 //!
 //! - The ring is in-process and lossy by capacity; it is not durable storage.
-//! - Entries carry `Evidential::Record::Word::Enum::Enum` and fields; the ring does not invent
-//!   records.
+//! - Entries carry `Evidential::Record::Word::Enum::Enum` and fields; the ring
+//!   does not invent records.
 
 pub mod Drain;
 

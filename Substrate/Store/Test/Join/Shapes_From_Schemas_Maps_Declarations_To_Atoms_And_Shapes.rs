@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `Shapes_From_Schemas_Maps_Declarations_To_Atoms_And_Shapes` case as authored.
+//! - `Fn` pins the `Shapes_From_Schemas_Maps_Declarations_To_Atoms_And_Shapes`
+//!   case as authored.
 
 #[test]
 fn Fn() {
@@ -60,7 +61,9 @@ fn Fn() {
 		SourceSha256:None,
 	};
 
-	let Rows = LibraryStore::Inventory::Join::Shapes_From_Schemas::Fn(&[Interface, Enum]);
+	let Rows = LibraryStore::Inventory::Join::Shapes_From_Schemas::Fn(&[
+		Interface, Enum,
+	]);
 
 	assert_eq!(Rows.len(), 2);
 
@@ -72,7 +75,13 @@ fn Fn() {
 
 	assert_eq!(Shape.Arity, 1);
 
-	assert!(LibraryStore::Inventory::S2::Family::Shape::Validate(Path::new(""), Shape).is_ok());
+	assert!(
+		LibraryStore::Inventory::S2::Family::Shape::Validate(
+			Path::new(""),
+			Shape
+		)
+		.is_ok()
+	);
 
 	let Atom = Rows.iter().find(|Each| Each.Name == "EntryKind").unwrap();
 
@@ -82,8 +91,5 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Contract::Command;
-use LibraryStore::Contract::Proxy;
-use LibraryStore::Contract::Route;
-use LibraryStore::Contract::Schema;
-use LibraryStore::Contract::Service;
+
+use LibraryStore::Contract::{Command, Proxy, Route, Schema, Service};

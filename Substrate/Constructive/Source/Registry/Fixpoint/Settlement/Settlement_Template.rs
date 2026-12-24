@@ -2,9 +2,7 @@
 
 /// The settlement receipt as an unexpanded store+walker: `Table!` with the
 /// per-file row counts and digests.
-pub fn Fn(
-	Files:&[(String, usize, String)],
-) -> Result<String, String> {
+pub fn Fn(Files:&[(String, usize, String)]) -> Result<String, String> {
 	let List = Files
 		.iter()
 		.map(|(File, Count, Digest)| format!("{File}|{Count}|{Digest}"))

@@ -1,6 +1,7 @@
 //! # Eliminate::Test::Syntactic::Mountain::Operand: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Operand/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Operand/`; each leaf owns one
+//! test.
 
 #[path = "Operand/ReceiverOperandWrapped.rs"]
 pub mod ReceiverOperandWrapped;

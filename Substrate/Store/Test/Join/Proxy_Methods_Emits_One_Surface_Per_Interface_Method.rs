@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `Proxy_Methods_Emits_One_Surface_Per_Interface_Method` case as authored.
+//! - `Fn` pins the `Proxy_Methods_Emits_One_Surface_Per_Interface_Method` case
+//!   as authored.
 
 #[test]
 fn Fn() {
@@ -68,7 +69,8 @@ fn Fn() {
 		SourceSha256:None,
 	};
 
-	let Rows = LibraryStore::Inventory::Join::Proxy_Methods::Fn(&[Proxy], &[Schema]);
+	let Rows =
+		LibraryStore::Inventory::Join::Proxy_Methods::Fn(&[Proxy], &[Schema]);
 
 	assert_eq!(
 		Rows.len(),
@@ -86,7 +88,8 @@ fn Fn() {
 	assert_eq!(Rows[0].Plane, "Proxy");
 
 	assert!(
-		LibraryStore::Inventory::Mechanism::Planes::Const.contains(&Rows[0].Plane.as_str()),
+		LibraryStore::Inventory::Mechanism::Planes::Const
+			.contains(&Rows[0].Plane.as_str()),
 		"Proxy plane must be in Mechanism::Planes"
 	);
 
@@ -99,8 +102,5 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Contract::Command;
-use LibraryStore::Contract::Proxy;
-use LibraryStore::Contract::Route;
-use LibraryStore::Contract::Schema;
-use LibraryStore::Contract::Service;
+
+use LibraryStore::Contract::{Command, Proxy, Route, Schema, Service};

@@ -13,23 +13,28 @@ pub(super) fn Fn(Store:&Path) -> Result<Type, String> {
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let Row = Tabular::Storage::Row::Bytes::Fn(&Read, Table::Contract::Service::Service::Const)?;
-
-	let Services:Vec<Service::Type> =
-		Tabular::Storage::Row::Parse::Fn(Row, |Key, Bytes| {
+	let Services:Vec<Service::Type> = Tabular::Storage::Row::Parse::Fn(
+		Tabular::Storage::Row::Bytes::Fn(
+			&Read,
+			Table::Contract::Service::Service::Const,
+		)?,
+		|Key, Bytes| {
 			S!(Spanned(serde_json::from_slice(Bytes), "service `{}`: {}", Key))
-		})?;
+		},
+	)?;
 
-	let Row = Tabular::Storage::Row::Bytes::Fn(&Read, Table::Structure::Record::Claim::Const)?;
+	let Claims:Vec<Claim::Type> = Tabular::Storage::Row::Parse::Fn(
+		Tabular::Storage::Row::Bytes::Fn(
+			&Read,
+			Table::Structure::Record::Claim::Const,
+		)?,
+		|Key, Bytes| {
+			serde_json::from_slice(Bytes)
+				.map_err(|Problem| format!("claim `{}`: {Problem}", Key))
+		},
+	)?;
 
-	let Claims:Vec<Claim::Type> = Tabular::Storage::Row::Parse::Fn(Row, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("claim `{}`: {Problem}", Key))
-	})?;
-
-	let Artefacts = Ask::Row::Fn(&Read)?;
-
-	Ok(Type { Artefacts, Claims, Services })
+	Ok(Type { Artefacts:Ask::Row::Fn(&Read)?, Claims, Services })
 }
 
 use super::*;

@@ -1,7 +1,11 @@
 //! # Syntactic::Rust::Flatten: Flatten
 
 /// Flatten a `use` tree into the paths it names.
-pub(in crate::Rust) fn Fn(Tree:&UseTree, Prefix:&mut Vec<String>, Into:&mut Vec<String>) {
+pub(in crate::Rust) fn Fn(
+	Tree:&UseTree,
+	Prefix:&mut Vec<String>,
+	Into:&mut Vec<String>,
+) {
 	match Tree {
 		UseTree::Path(One) => {
 			Prefix.push(One.ident.to_string());

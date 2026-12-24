@@ -30,7 +30,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Export/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Export/`; each leaf owns one
+//! test.
 
 #[path = "Export/Export_Text_Round_Trips.rs"]
 pub mod Export_Text_Round_Trips;

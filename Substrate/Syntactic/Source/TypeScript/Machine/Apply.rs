@@ -5,7 +5,8 @@
 //! - `Apply_Declaration::Fn`, `Apply_Variable::Fn`, `Apply_Type_Alias::Fn`,
 //!   `Build_Interface_Body::Fn`, `Apply_Type_Decl::Fn`, `Validate_Module::Fn`,
 //!   `Replace::Fn` and `Append::Fn` MUST apply typed values, types and members
-//!   to the parsed OXC AST and preserve authored text outside the replaced span.
+//!   to the parsed OXC AST and preserve authored text outside the replaced
+//!   span.
 //!
 //! ## Limits
 //!

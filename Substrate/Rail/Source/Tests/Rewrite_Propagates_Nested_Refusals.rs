@@ -15,6 +15,7 @@ fn Fn() {
 			#[Rail::unless("land_cap_window")]
 			fn Sample() {}
 		};
+
 		Eliminated
 	})
 	.expect_err("a raw nested flag is refused");

@@ -3,8 +3,8 @@
 pub fn Fn(Input:&str) {
 	let ResolvedOptions = Options::Struct::Default();
 
-	let Result =
-		crate::Transform::Apply::Run::Fn(Input, &ResolvedOptions).expect("transform");
+	let Result = crate::Transform::Apply::Run::Fn(Input, &ResolvedOptions)
+		.expect("transform");
 
 	assert!(
 		Result.is_none(),
@@ -13,8 +13,11 @@ pub fn Fn(Input:&str) {
 	);
 }
 
-use crate::Contract::Options;
-
-use crate::Transform::Test::Support::Transform::Fn as Transform;
-use crate::Transform::Test::Support::Normalise::Fn as Normalise;
-use crate::Transform::Test::Support::AssertEliminates::Fn as AssertEliminates;
+use crate::{
+	Contract::Options,
+	Transform::Test::Support::{
+		AssertEliminates::Fn as AssertEliminates,
+		Normalise::Fn as Normalise,
+		Transform::Fn as Transform,
+	},
+};

@@ -2,23 +2,25 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `A_Child_Cell_Computes_Its_Level_Parent_And_Token` case as authored.
+//! - `Fn` pins the `A_Child_Cell_Computes_Its_Level_Parent_And_Token` case as
+//!   authored.
 
 #[test]
 fn Fn() {
 	let Root = (1u64 << 60) | (0u64 << 61);
 
-	let Child = Root - Root + 3 * (Root >> 2);
-
-	let ID =
-		Spatial::Cell::Address::Parse_Key::Fn(&Spatial::Cell::Address::Key::Fn(Child)).expect("parses");
+	let ID = Spatial::Cell::Address::Parse_Key::Fn(
+		&Spatial::Cell::Address::Key::Fn(Root - Root + 3 * (Root >> 2)),
+	)
+	.expect("parses");
 
 	assert_eq!(Spatial::Cell::Address::Level::Fn(ID), 1);
 
 	assert_eq!(Spatial::Cell::Address::Face::Fn(ID), 0);
 
 	assert_eq!(
-		Spatial::Cell::Tree::Parent::Fn(ID).map(Spatial::Cell::Address::Key::Fn),
+		Spatial::Cell::Tree::Parent::Fn(ID)
+			.map(Spatial::Cell::Address::Key::Fn),
 		Some(Spatial::Cell::Address::Key::Fn(Root))
 	);
 
@@ -50,5 +52,7 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use LibraryStore::Inventory::S2;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

@@ -21,6 +21,7 @@ fn Fn() {
 	// Empty source is accepted and stays empty.
 	let Empty_Source =
 		Factory::Expand::Entry::Fn("", &[], "probe.rs").expect("empty source");
+
 	assert!(Empty_Source.trim().is_empty(), "{Empty_Source:?}");
 
 	// A global lexeme call expands.
@@ -32,6 +33,7 @@ fn Fn() {
 	.expect("global lexeme expands");
 
 	assert!(!Out.contains("T!("), "{Out}");
+
 	assert!(Has(&Out, ".unwrap_or(\"x\")"), "{Out}");
 
 	// A qualified lexeme path expands too.
@@ -43,6 +45,7 @@ fn Fn() {
 	.expect("qualified lexeme expands");
 
 	assert!(!Qualified.contains("T!("), "{Qualified}");
+
 	assert!(Has(&Qualified, "(Some(1)).unwrap_or(0)"), "{Qualified}");
 
 	// An unknown local macro name with no table loaded is not a lexeme call:
@@ -72,6 +75,7 @@ L! {
 	.expect("local lexeme expands");
 
 	assert!(!Local_Out.contains("V!("), "{Local_Out}");
+
 	assert!(Has(&Local_Out, "(2) * 2"), "{Local_Out}");
 
 	let Why = Factory::Expand::Entry::Fn(
@@ -82,17 +86,24 @@ L! {
 	.expect_err("unknown shape must refuse");
 
 	assert!(Why.contains("probe.rs"), "{Why}");
+
 	assert!(Why.contains("unknown shape"), "{Why}");
+
 	assert!(Why.contains("Missing"), "{Why}");
 
 	// An unknown global shape refuses with the path, the call name and the
 	// shape name.
-	let Why =
-		Factory::Expand::Entry::Fn("fn f() { let _ = T!(Nope(1)); }", &[], "probe.rs")
-			.expect_err("unknown global shape must refuse");
+	let Why = Factory::Expand::Entry::Fn(
+		"fn f() { let _ = T!(Nope(1)); }",
+		&[],
+		"probe.rs",
+	)
+	.expect_err("unknown global shape must refuse");
 
 	assert!(Why.contains("probe.rs"), "{Why}");
+
 	assert!(Why.contains("unknown shape"), "{Why}");
+
 	assert!(Why.contains("Nope"), "{Why}");
 
 	// Source that cannot be lexed is refused with the path.
@@ -100,6 +111,7 @@ L! {
 		.expect_err("unlexable source must refuse");
 
 	assert!(Why.contains("probe.rs"), "{Why}");
+
 	assert!(Why.contains("lex error"), "{Why}");
 }
 

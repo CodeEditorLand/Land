@@ -67,7 +67,10 @@ use Lexical::{
 	},
 	Lexeme::{
 		Piece::{
-			Convert::{From_Stream::Fn as From_Stream, Group_Of::Fn as Group_Of},
+			Convert::{
+				From_Stream::Fn as From_Stream,
+				Group_Of::Fn as Group_Of,
+			},
 			Enum as Piece,
 			Token::{
 				Delimiter::Enum as Delimiter,
@@ -79,5 +82,4 @@ use Lexical::{
 	},
 };
 
-use crate::Support::Pieces::Fn as Pieces;
-use crate::Support::GroupPieces::Fn as Group_Pieces;
+use crate::Support::{GroupPieces::Fn as Group_Pieces, Pieces::Fn as Pieces};

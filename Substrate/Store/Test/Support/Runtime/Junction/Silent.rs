@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: a producer that returns success and realizes nothing, counting calls.
+//! - `Struct`: a producer that returns success and realizes nothing, counting
+//!   calls.
 
 #[path = "Silent/ImplProducer.rs"]
 pub mod ImplProducer;

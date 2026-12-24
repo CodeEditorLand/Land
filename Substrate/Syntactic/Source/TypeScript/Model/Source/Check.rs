@@ -33,6 +33,7 @@ impl super::Struct {
 
 use std::collections::BTreeSet;
 
-use crate::TypeScript::Model::Value::Enum as Value;
-use crate::TypeScript::Model::Declare::Kind::Enum as Kind;
-use crate::TypeScript::Model::Declare::Patch::Struct as Patch;
+use crate::TypeScript::Model::{
+	Declare::{Kind::Enum as Kind, Patch::Struct as Patch},
+	Value::Enum as Value,
+};

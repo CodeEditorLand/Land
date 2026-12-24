@@ -41,7 +41,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				continue;
 			};
 
-			let Relative = Spatial::Path::Relative_Or::Fn(&Isolation_Root, &File);
+			let Relative =
+				Spatial::Path::Relative_Or::Fn(&Isolation_Root, &File);
 
 			for (Index, Line) in Text.lines().enumerate() {
 				if Line.trim_start().starts_with("//") {
@@ -66,5 +67,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
+use super::super::super::super::{
+	Diagnostic::Struct as Diagnostic,
+	One::Fn as One,
+};

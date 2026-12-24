@@ -2,7 +2,8 @@
 
 #[test]
 fn Fn() {
-	let Resolved = Catalogue::Lookup::Resolve::Fn("Notation/Seal").expect("resolve");
+	let Resolved =
+		Catalogue::Lookup::Resolve::Fn("Notation/Seal").expect("resolve");
 
 	assert_eq!(Resolved.0, Division::Notation);
 
@@ -13,7 +14,10 @@ fn Fn() {
 		Some(String::from("Notation/Seal"))
 	);
 
-	assert_eq!(Catalogue::Lookup::Address::Fn(Division::Notation, "Locate"), None);
+	assert_eq!(
+		Catalogue::Lookup::Address::Fn(Division::Notation, "Locate"),
+		None
+	);
 
 	assert!(!Catalogue::Lookup::Has::Fn("Notation/Locate"));
 

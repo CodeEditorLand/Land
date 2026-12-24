@@ -19,8 +19,8 @@
 //! Because: the `Lens` pair is exercised through field lenses so read, write
 //! and composition semantics are pinned in one place.
 //!
-//! Schema index: declares the test leaves under `Lens/` and the shared `Support`
-//! fixture; each leaf owns one test.
+//! Schema index: declares the test leaves under `Lens/` and the shared
+//! `Support` fixture; each leaf owns one test.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

@@ -1,7 +1,5 @@
 //! # Telemetry::Control::Config::Resolve_Endpoint: Resolve_Endpoint
 
-
-
 pub(in crate::Telemetry) fn Fn() -> String {
 	match std::env::var("Pipe").ok().filter(|Each| !Each.is_empty()).or_else(
 		|| {

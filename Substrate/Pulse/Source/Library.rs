@@ -14,8 +14,8 @@
 //! ## Limits
 //!
 //! - The ring is in-process and lossy by capacity; it is not durable storage.
-//! - Entries carry `Evidential::Record::Word::Enum::Enum` and fields; the ring does not invent
-//!   records.
+//! - Entries carry `Evidential::Record::Word::Enum::Enum` and fields; the ring
+//!   does not invent records.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

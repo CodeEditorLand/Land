@@ -294,8 +294,12 @@ use oxc_ast_visit::Visit;
 use oxc_semantic::SymbolId;
 use oxc_span::GetSpan;
 
-use crate::Contract::Options;
-use crate::Stage::TypeScript::Support::Analysis::Counter;
-use crate::Stage::TypeScript::Support::Binding::Exported;
-use crate::Stage::TypeScript::Support::Edit::{Apply, Leading, LineRange};
-use crate::Stage::TypeScript::Support::Entry::Parses;
+use crate::{
+	Contract::Options,
+	Stage::TypeScript::Support::{
+		Analysis::Counter,
+		Binding::Exported,
+		Edit::{Apply, Leading, LineRange},
+		Entry::Parses,
+	},
+};

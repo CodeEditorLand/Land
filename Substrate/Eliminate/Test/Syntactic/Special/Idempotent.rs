@@ -12,17 +12,20 @@ fn Fn() {
 	.expect("first pass should change");
 
 	assert!(
-		Transform::Apply::Preserve::Fn(&First, &ResolvedOptions).unwrap().is_none(),
+		Transform::Apply::Preserve::Fn(&First, &ResolvedOptions)
+			.unwrap()
+			.is_none(),
 		"second pass must be a no-op:\n{}",
 		First
 	);
 }
 
-use Eliminate::Contract::Options;
-use Eliminate::Transform;
+use Eliminate::{Contract::Options, Transform};
 
-use crate::Support::Transform::Fn as transform;
-use crate::Support::TransformWith::Fn as transform_with;
-use crate::Support::Norm::Fn as norm;
-use crate::Support::AssertEliminates::Fn as assert_eliminates;
-use crate::Support::AssertUnchanged::Fn as assert_unchanged;
+use crate::Support::{
+	AssertEliminates::Fn as assert_eliminates,
+	AssertUnchanged::Fn as assert_unchanged,
+	Norm::Fn as norm,
+	Transform::Fn as transform,
+	TransformWith::Fn as transform_with,
+};

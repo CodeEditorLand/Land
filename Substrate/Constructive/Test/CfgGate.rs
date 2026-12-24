@@ -50,7 +50,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `CfgGate/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `CfgGate/`; each leaf owns one
+//! test.
 
 #[path = "CfgGate/no_raw_land_cap_cfg_attributes.rs"]
 pub mod no_raw_land_cap_cfg_attributes;

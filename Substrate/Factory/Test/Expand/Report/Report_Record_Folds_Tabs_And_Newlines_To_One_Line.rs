@@ -22,11 +22,15 @@ fn Fn() {
 
 	assert_eq!(Text.lines().count(), 1, "{Text}");
 
-	let Parsed = Report::Record::Struct::Parse(&Text).expect("folded line parses");
+	let Parsed =
+		Report::Record::Struct::Parse(&Text).expect("folded line parses");
 
 	assert_eq!(Parsed.Shape, "Shape Name");
+
 	assert_eq!(Parsed.Here, "Here Path");
+
 	assert_eq!(Parsed.There, "There Site");
+
 	assert_eq!(Parsed.Word, Word::Expanded);
 }
 

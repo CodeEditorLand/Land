@@ -5,8 +5,8 @@
 //! - Composite's `[dependencies]` MUST be exactly `Evidential`, `Kernel` and
 //!   `bbtree`; any other entry MUST fail `Dependencies_Are_The_Minimal_Closure`
 //!   (mechanism: `assert_eq!` over the parsed manifest).
-//! - `Catalogue::Validate::Fn()` MUST return `Ok(())` and `Catalogue::Lookup::Count::Fn()` MUST
-//!   be 48.
+//! - `Catalogue::Validate::Fn()` MUST return `Ok(())` and
+//!   `Catalogue::Lookup::Count::Fn()` MUST be 48.
 //! - The manifest reader MUST fail the test when `Cargo.toml` is missing or has
 //!   no `[dependencies]` section (mechanism: `expect`).
 //!
@@ -40,7 +40,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Closure/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Closure/`; each leaf owns one
+//! test.
 
 #[path = "Closure/Dependencies_Are_The_Minimal_Closure.rs"]
 pub mod Dependencies_Are_The_Minimal_Closure;

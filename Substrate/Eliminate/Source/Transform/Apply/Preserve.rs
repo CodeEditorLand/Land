@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn(Source:&str, Options:&Contract::Options::Struct) ->
-//!   Contract::Result::Type<Option<String>>`: inline single-use bindings without
-//!   reformatting the file; `Ok(None)` when nothing was inlined.
+//!   Contract::Result::Type<Option<String>>`: inline single-use bindings
+//!   without reformatting the file; `Ok(None)` when nothing was inlined.
 //! - `Counted::Fn(Source:&str, Options:&Contract::Options::Struct) ->
 //!   Contract::Result::Type<(Option<String>, usize)>`: the same pass, paired
 //!   with the number of bindings removed.
@@ -42,7 +42,6 @@ pub mod Counted;
 
 #[cfg(test)]
 mod Tests {
-
 	/// The inlined text keeps the author's tabs and newlines.
 	#[test]
 	fn KeepsTheAuthorsFormatting() {

@@ -5,12 +5,19 @@ impl Port_Kind {
 	pub fn Parse(Name:&str) -> Option<Self> {
 		match Name {
 			"fact" => Some(Self::Fact),
+
 			"token" => Some(Self::Token),
+
 			"env" => Some(Self::Env),
+
 			"path" => Some(Self::Path),
+
 			"attribute" => Some(Self::Attribute),
+
 			"error" => Some(Self::Error),
+
 			"telemetry" => Some(Self::Telemetry),
+
 			_ => None,
 		}
 	}

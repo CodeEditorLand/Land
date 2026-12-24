@@ -5,15 +5,13 @@
 pub(super) fn Fn() -> Vec<Type> {
 	let Root = Spatial::Cell::Address::Key::Fn(1u64 << 60);
 
-	let Rails = [
+	let mut Out:Vec<Type> = Vec::new();
+
+	for Rail in [
 		"Rail/Capability.TauriIPC",
 		"Rail/Feature.Telemetry.Marks",
 		"Rail/Policy.Catch",
-	];
-
-	let mut Out:Vec<Type> = Vec::new();
-
-	for Rail in Rails {
+	] {
 		let mut Each = Type {
 			Cell:Root.clone(),
 

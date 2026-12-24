@@ -9,7 +9,6 @@ pub(in super::super::super) fn Fn(Use:&Stmt) -> bool {
 	Walker.Found
 }
 
-use syn::Stmt;
-use syn::visit::Visit;
+use syn::{Stmt, visit::Visit};
 
 use super::AwaitFinder;

@@ -2,23 +2,31 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `Resolve_Binds_The_Port_And_Refuses_Ambiguity` case as authored.
+//! - `Fn` pins the `Resolve_Binds_The_Port_And_Refuses_Ambiguity` case as
+//!   authored.
 
 #[test]
 fn Fn() {
 	let Providers = vec![Provider()];
 
-	let Expr = Host::Dispersion::Provider::Resolve::Fn("Host/Contract", "Invoke", &Providers)
-		.expect("Invoke resolves");
+	let Expr = Host::Dispersion::Provider::Resolve::Fn(
+		"Host/Contract",
+		"Invoke",
+		&Providers,
+	)
+	.expect("Invoke resolves");
 
 	assert!(
 		Expr.contains("__LAND_HOST__"),
 		"the bridge host binding is returned: {Expr}"
 	);
 
-	let Error =
-		Host::Dispersion::Provider::Resolve::Fn("Host/Contract", "Teleport", &Providers)
-			.expect_err("an unbound port refuses");
+	let Error = Host::Dispersion::Provider::Resolve::Fn(
+		"Host/Contract",
+		"Teleport",
+		&Providers,
+	)
+	.expect_err("an unbound port refuses");
 
 	assert!(Error.contains("Teleport"), "the refusal names the port: {Error}");
 
@@ -30,17 +38,22 @@ fn Fn() {
 
 	Retired.Digest = Host::Dispersion::Provider::Digest_For::Fn(&Retired);
 
+	assert!(
+		Host::Dispersion::Provider::Resolve::Fn(
+			"Host/Contract",
+			"Invoke",
+			&[Retired.clone(), Provider()],
+		)
+		.expect("the retired row does not compete")
+		.contains("__LAND_HOST__")
+	);
+
 	let Error = Host::Dispersion::Provider::Resolve::Fn(
 		"Host/Contract",
 		"Invoke",
-		&[Retired.clone(), Provider()],
+		&[Retired],
 	)
-	.expect("the retired row does not compete");
-
-	assert!(Error.contains("__LAND_HOST__"));
-
-	let Error = Host::Dispersion::Provider::Resolve::Fn("Host/Contract", "Invoke", &[Retired])
-		.expect_err("a retired-only contract has no active provider");
+	.expect_err("a retired-only contract has no active provider");
 
 	assert!(
 		Error.contains("no active"),
@@ -61,6 +74,10 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::HostProvider::Provider::Fn as Provider;
+
+use crate::Support::{
+	Interface::HostProvider::Provider::Fn as Provider,
+	Shared::Scratch::Fn as Scratch,
+};

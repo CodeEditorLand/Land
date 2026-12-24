@@ -41,7 +41,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Static/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Static/`; each leaf owns one
+//! test.
 
 #[path = "Static/the_rails_reduce_and_the_emitters_follow.rs"]
 pub mod the_rails_reduce_and_the_emitters_follow;

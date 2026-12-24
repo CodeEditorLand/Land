@@ -13,6 +13,7 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Inventory::Mechanism;
-use LibraryStore::Foundation::Seal;
+
+use LibraryStore::{Foundation::Seal, Inventory::Mechanism};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

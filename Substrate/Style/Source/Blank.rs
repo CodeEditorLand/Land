@@ -20,11 +20,11 @@
 //! - `MUST` return `false` from `Insert::Fn` when `Last` is `None`, `Next` is
 //!   blank, or `Next` starts with a closing delimiter or a chain (mechanism:
 //!   early return, `Closing`, `Chain`).
-//! - `MUST` return `true` from `Insert::Fn` after `;`, `}` or `)` only at
-//!   paren depth zero or when the brace depth exceeds the enclosing call's
-//!   opening brace depth, after `,` only at paren depth zero or at the
-//!   enclosing call's own brace depth, and after `{` only at paren depth zero
-//!   and brace depth at most `OpenBraceMaxDepth` (mechanism: `match`).
+//! - `MUST` return `true` from `Insert::Fn` after `;`, `}` or `)` only at paren
+//!   depth zero or when the brace depth exceeds the enclosing call's opening
+//!   brace depth, after `,` only at paren depth zero or at the enclosing call's
+//!   own brace depth, and after `{` only at paren depth zero and brace depth at
+//!   most `OpenBraceMaxDepth` (mechanism: `match`).
 //!
 //! ## Limits
 //!

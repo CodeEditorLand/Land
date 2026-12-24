@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `The_Default_Providers_And_Transitions_Validate` case as authored.
+//! - `Fn` pins the `The_Default_Providers_And_Transitions_Validate` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -36,6 +37,7 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Inventory::Provider;
-use LibraryStore::Lifecycle::Transition;
+
+use LibraryStore::{Inventory::Provider, Lifecycle::Transition};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

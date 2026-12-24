@@ -12,7 +12,11 @@ fn Fn() {
 
 	Dirty.Region = String::new();
 
-	let Outcome = S2::Address::Reflow::All::Fn(&Clean, &[Dirty], &S2::Family::Shape::Defaults());
+	let Outcome = S2::Address::Reflow::All::Fn(
+		&Clean,
+		&[Dirty],
+		&S2::Family::Shape::Defaults(),
+	);
 
 	assert_eq!(Outcome.Changed, 1);
 
@@ -24,4 +28,5 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use LibraryStore::Inventory::S2;

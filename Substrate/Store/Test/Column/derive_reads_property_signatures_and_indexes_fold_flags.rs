@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `derive_reads_property_signatures_and_indexes_fold_flags` case as authored.
+//! - `Fn` pins the `derive_reads_property_signatures_and_indexes_fold_flags`
+//!   case as authored.
 
 #[test]
 fn Fn() {
@@ -35,13 +36,9 @@ fn Fn() {
 
 	assert_eq!(Rows.len(), 3, "methods are skipped");
 
-	let Position = Column::Columns::Fn(&At, "Position").expect("columns");
+	let _ = Column::Columns::Fn(&At, "Position").expect("columns");
 
-	let _ = Position;
-
-	let Count = Column::Write(&At, &Rows).expect("write columns");
-
-	assert_eq!(Count, 3);
+	assert_eq!(Column::Write(&At, &Rows).expect("write columns"), 3);
 
 	let Columns = Column::Columns::Fn(&At, "Position").expect("columns");
 
@@ -75,7 +72,10 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
-use LibraryStore::Projection::Column;
-use LibraryStore::Contract::Schema;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Projection::Column::Member::Fn as Member;
+
+use LibraryStore::{Contract::Schema, Projection::Column};
+
+use crate::Support::{
+	Projection::Column::Member::Fn as Member,
+	Shared::Scratch::Fn as Scratch,
+};

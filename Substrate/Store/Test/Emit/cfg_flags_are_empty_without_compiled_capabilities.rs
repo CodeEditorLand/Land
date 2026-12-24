@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `cfg_flags_are_empty_without_compiled_capabilities` case as authored.
+//! - `Fn` pins the `cfg_flags_are_empty_without_compiled_capabilities` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -14,16 +15,25 @@ fn Fn() {
 		Roots:Vec::new(),
 	};
 
-	let Capabilities = vec![Capability_Row("Gamma", false, "gamma", "")];
-
-	assert_eq!(Emit::Cfg_Flags::Fn(&Composition, &Capabilities), "");
+	assert_eq!(
+		Emit::Cfg_Flags::Fn(
+			&Composition,
+			&vec![Capability_Row("Gamma", false, "gamma", "")]
+		),
+		""
+	);
 
 	assert_eq!(Emit::Cfg_Flags::Fn(&Composition, &[]), "");
 }
 
-use LibraryStore::Contract::Capability::Type as Capability;
-use LibraryStore::Contract::Composition::Type as Composition;
-use LibraryStore::Build::Emit;
-use LibraryStore::Flow::Rail::Type as Rail;
-use LibraryStore::Projection::Subscription::Type as Subscription;
+use LibraryStore::{
+	Build::Emit,
+	Contract::{
+		Capability::Type as Capability,
+		Composition::Type as Composition,
+	},
+	Flow::Rail::Type as Rail,
+	Projection::Subscription::Type as Subscription,
+};
+
 use crate::Support::Build::Emit::Capability_Row::Fn as Capability_Row;

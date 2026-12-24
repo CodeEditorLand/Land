@@ -3,12 +3,17 @@
 #[test]
 fn Fn() {
 	let Qualification =
-		Composite::Material::Provider::Qualification::Struct::New("Notation/Seal", "receipt:42");
+		Composite::Material::Provider::Qualification::Struct::New(
+			"Notation/Seal",
+			"receipt:42",
+		);
 
 	Qualification.Check().unwrap();
 
 	assert_eq!(
-		Composite::Material::Provider::Qualification::Struct::Parse(&Qualification.Text()),
+		Composite::Material::Provider::Qualification::Struct::Parse(
+			&Qualification.Text()
+		),
 		Some(Qualification.clone())
 	);
 
@@ -24,14 +29,22 @@ fn Fn() {
 	assert!(Provider.Is_Qualified());
 
 	assert_eq!(
-		Composite::Material::Provider::Provider::Struct::Parse(&Provider.Text()).expect("parse"),
+		Composite::Material::Provider::Provider::Struct::Parse(
+			&Provider.Text()
+		)
+		.expect("parse"),
 		Provider
 	);
 
-	Composite::Material::Provider::Providers_Qualified::Fn(&[Provider.clone()]).unwrap();
+	Composite::Material::Provider::Providers_Qualified::Fn(&[Provider.clone()])
+		.unwrap();
 
 	assert!(
-		Composite::Material::Provider::Providers_Qualified::Fn(&[Provider.clone(), Provider]).is_err()
+		Composite::Material::Provider::Providers_Qualified::Fn(&[
+			Provider.clone(),
+			Provider
+		])
+		.is_err()
 	);
 }
 

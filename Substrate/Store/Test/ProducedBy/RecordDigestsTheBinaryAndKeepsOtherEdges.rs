@@ -33,17 +33,19 @@ fn Fn() {
 
 	assert_eq!(First.Binary_Digest.len(), 64);
 
-	let Second = ProducedBy::Record::Fn(
-		&At,
-		"Element/Sky/Target",
-		"Sky build",
-		"release",
-		&Binary,
-		"lock-a",
-	)
-	.expect("second record");
-
-	assert_eq!(Second.Profile, "release");
+	assert_eq!(
+		ProducedBy::Record::Fn(
+			&At,
+			"Element/Sky/Target",
+			"Sky build",
+			"release",
+			&Binary,
+			"lock-a",
+		)
+		.expect("second record")
+		.Profile,
+		"release"
+	);
 
 	let Row =
 		ProducedBy::For_Artifact::Fn(&At, "Element/Sky/Target").expect("rows");
@@ -52,14 +54,18 @@ fn Fn() {
 
 	assert_eq!(Row[0].Profile, "release");
 
-	let Row = ProducedBy::For_Artifact::Fn(
-		&At,
-		"Element/Rest/Target/Microsoft/VSCode/out/vs",
-	)
-	.expect("rows");
-
-	assert_eq!(Row.len(), 1, "the first edge survived the second write");
+	assert_eq!(
+		ProducedBy::For_Artifact::Fn(
+			&At,
+			"Element/Rest/Target/Microsoft/VSCode/out/vs",
+		)
+		.expect("rows")
+		.len(),
+		1,
+		"the first edge survived the second write"
+	);
 }
 
 use LibraryStore::Knowledge::ProducedBy;
+
 use crate::Support::Shared::Fixture::Struct as Fixture;

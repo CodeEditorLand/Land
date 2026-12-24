@@ -18,6 +18,10 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
+
 use LibraryStore::Flow::Schedule;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Schedule::Row::Fn as Row;
+
+use crate::Support::{
+	Flow::Schedule::Row::Fn as Row,
+	Shared::Scratch::Fn as Scratch,
+};

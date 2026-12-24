@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `from_round_trips_through_selection_derive` case as authored.
+//! - `Fn` pins the `from_round_trips_through_selection_derive` case as
+//!   authored.
 
 #[test]
 fn Fn() {

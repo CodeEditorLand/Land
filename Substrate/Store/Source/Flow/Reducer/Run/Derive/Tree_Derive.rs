@@ -26,12 +26,15 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 			.join(";"),
 	);
 
-	let Seq = crate::Flow::Reduction::Append::Fn(Store, "Tree::Derive", &Digest, &[])?;
-
 	Ok(format!(
 		"derive Tree::Derive -> {} tree(s), reduction {:?}",
 		Rows.len(),
-		Seq
+		crate::Flow::Reduction::Append::Fn(
+			Store,
+			"Tree::Derive",
+			&Digest,
+			&[]
+		)?
 	))
 }
 

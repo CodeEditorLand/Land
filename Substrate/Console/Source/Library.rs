@@ -2,11 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Telemetry::Emit::Traces::Span::Fn` / `Telemetry::Emit::Log::Fn` / `Telemetry::Emit::Events::Event::Fn` MUST emit OTLP JSON over HTTP to the
+//! - `Telemetry::Emit::Traces::Span::Fn` / `Telemetry::Emit::Log::Fn` /
+//!   `Telemetry::Emit::Events::Event::Fn` MUST emit OTLP JSON over HTTP to the
 //!   configured collector and MUST be fire-and-forget.
-//! - `Telemetry::Control::Switch::Set::Fn(<On>)` is the one telemetry switch; the environment default is
-//!   `ConsoleTelemetry=on`.
-//! - `Telemetry::Runtime::Session::Begin::Fn` MUST record the session start and mint the root span id.
+//! - `Telemetry::Control::Switch::Set::Fn(<On>)` is the one telemetry switch;
+//!   the environment default is `ConsoleTelemetry=on`.
+//! - `Telemetry::Runtime::Session::Begin::Fn` MUST record the session start and
+//!   mint the root span id.
 //!
 //! ## Limits
 //!

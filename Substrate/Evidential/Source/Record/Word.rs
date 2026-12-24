@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: the closed set of record words every verb, build step or
-//!   telemetry plane may print.
+//! - `Enum`: the closed set of record words every verb, build step or telemetry
+//!   plane may print.
 //! - `Enum::All()` enumerates every record word; `Enum::Parse(<Name>)` returns
 //!   the matching word or `None`; `Enum::Name()` returns its lowercase
 //!   spelling.

@@ -16,6 +16,7 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use Spatial::Path::{
 	Relative::Fn as Relative,
 	Relative_Or::Fn as Relative_Or,

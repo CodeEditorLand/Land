@@ -1,6 +1,7 @@
 //! # Tabular::Test::Table::Every_Table_Is_Typed_Named_And_Unique
 
 macro_rules! Table_Pairs {
+
 	($(($Name:ident, $Table:expr)),* $(,)?) => {
 		vec![$( (stringify!($Name), $Table) ),*]
 	};
@@ -12,11 +13,20 @@ fn Fn() {
 		&str,
 		redb::TableDefinition<'static, &'static str, &'static [u8]>,
 	)> = Table_Pairs![
-		(Metadata, Tabular::Storage::Table::Foundation::Identity::Metadata::Const),
+		(
+			Metadata,
+			Tabular::Storage::Table::Foundation::Identity::Metadata::Const
+		),
 		(Source, Tabular::Storage::Table::Structure::Record::Source::Const),
-		(Operation, Tabular::Storage::Table::Structure::Record::Operation::Const),
+		(
+			Operation,
+			Tabular::Storage::Table::Structure::Record::Operation::Const
+		),
 		(Route, Tabular::Storage::Table::Structure::Record::Route::Const),
-		(Obligation, Tabular::Storage::Table::Structure::Record::Obligation::Const),
+		(
+			Obligation,
+			Tabular::Storage::Table::Structure::Record::Obligation::Const
+		),
 		(Receipt, Tabular::Storage::Table::Structure::Record::Receipt::Const),
 		(Claim, Tabular::Storage::Table::Structure::Record::Claim::Const),
 		(Artefact, Tabular::Storage::Table::Structure::Record::Artefact::Const),
@@ -25,8 +35,14 @@ fn Fn() {
 		(Machine, Tabular::Storage::Table::Structure::Flow::Machine::Const),
 		(Rail, Tabular::Storage::Table::Structure::Flow::Rail::Const),
 		(Touch, Tabular::Storage::Table::Structure::Flow::Touch::Const),
-		(Subscription, Tabular::Storage::Table::Structure::Flow::Subscription::Const),
-		(Constraint, Tabular::Storage::Table::Structure::Flow::Constraint::Const),
+		(
+			Subscription,
+			Tabular::Storage::Table::Structure::Flow::Subscription::Const
+		),
+		(
+			Constraint,
+			Tabular::Storage::Table::Structure::Flow::Constraint::Const
+		),
 		(Selection, Tabular::Storage::Table::Structure::Flow::Selection::Const),
 		(Reduction, Tabular::Storage::Table::Structure::Flow::Reduction::Const),
 		(Error, Tabular::Storage::Table::Structure::Fault::Error::Const),
@@ -34,13 +50,31 @@ fn Fn() {
 		(Need, Tabular::Storage::Table::Structure::Fault::Need::Const),
 		(Key, Tabular::Storage::Table::Structure::Fault::Key::Const),
 		(Check, Tabular::Storage::Table::Structure::Fault::Check::Const),
-		(Diagnostic, Tabular::Storage::Table::Structure::Fault::Diagnostic::Const),
-		(Reducer, Tabular::Storage::Table::Contract::Capability::Reducer::Const),
-		(Feature, Tabular::Storage::Table::Contract::Capability::Feature::Const),
-		(Capability, Tabular::Storage::Table::Contract::Capability::Capability::Const),
+		(
+			Diagnostic,
+			Tabular::Storage::Table::Structure::Fault::Diagnostic::Const
+		),
+		(
+			Reducer,
+			Tabular::Storage::Table::Contract::Capability::Reducer::Const
+		),
+		(
+			Feature,
+			Tabular::Storage::Table::Contract::Capability::Feature::Const
+		),
+		(
+			Capability,
+			Tabular::Storage::Table::Contract::Capability::Capability::Const
+		),
 		(Tree, Tabular::Storage::Table::Contract::Capability::Tree::Const),
-		(Adapter, Tabular::Storage::Table::Contract::Capability::Adapter::Const),
-		(Candidate, Tabular::Storage::Table::Contract::Capability::Candidate::Const),
+		(
+			Adapter,
+			Tabular::Storage::Table::Contract::Capability::Adapter::Const
+		),
+		(
+			Candidate,
+			Tabular::Storage::Table::Contract::Capability::Candidate::Const
+		),
 		(Tool, Tabular::Storage::Table::Contract::Capability::Tool::Const),
 		(Session, Tabular::Storage::Table::Contract::Fact::Session::Const),
 		(Turn, Tabular::Storage::Table::Contract::Fact::Turn::Const),
@@ -48,18 +82,30 @@ fn Fn() {
 		(Mined, Tabular::Storage::Table::Contract::Fact::Mined::Const),
 		(Port, Tabular::Storage::Table::Contract::Fact::Port::Const),
 		(Step, Tabular::Storage::Table::Contract::Fact::Step::Const),
-		(Composition, Tabular::Storage::Table::Contract::Fact::Composition::Const),
+		(
+			Composition,
+			Tabular::Storage::Table::Contract::Fact::Composition::Const
+		),
 		(Manifest, Tabular::Storage::Table::Contract::Fact::Manifest::Const),
 		(Command, Tabular::Storage::Table::Contract::Command::Command::Const),
 		(Change, Tabular::Storage::Table::Contract::Command::Change::Const),
-		(Condition, Tabular::Storage::Table::Contract::Command::Condition::Const),
+		(
+			Condition,
+			Tabular::Storage::Table::Contract::Command::Condition::Const
+		),
 		(Proxy, Tabular::Storage::Table::Contract::Command::Proxy::Const),
 		(Schema, Tabular::Storage::Table::Contract::Service::Schema::Const),
-		(Requirement, Tabular::Storage::Table::Contract::Service::Requirement::Const),
+		(
+			Requirement,
+			Tabular::Storage::Table::Contract::Service::Requirement::Const
+		),
 		(Channel, Tabular::Storage::Table::Contract::Service::Channel::Const),
 		(Consumer, Tabular::Storage::Table::Contract::Service::Consumer::Const),
 		(Service, Tabular::Storage::Table::Contract::Service::Service::Const),
-		(StateFamily, Tabular::Storage::Table::Model::State::StateFamily::Const),
+		(
+			StateFamily,
+			Tabular::Storage::Table::Model::State::StateFamily::Const
+		),
 		(Event, Tabular::Storage::Table::Model::State::Event::Const),
 		(State, Tabular::Storage::Table::Model::State::State::Const),
 		(Delta, Tabular::Storage::Table::Model::State::Delta::Const),
@@ -68,18 +114,36 @@ fn Fn() {
 		(Round, Tabular::Storage::Table::Foundation::Runtime::Round::Const),
 		(Reference, Tabular::Storage::Table::Model::State::Reference::Const),
 		(Decision, Tabular::Storage::Table::Model::State::Decision::Const),
-		(Substitution, Tabular::Storage::Table::Model::State::Substitution::Const),
+		(
+			Substitution,
+			Tabular::Storage::Table::Model::State::Substitution::Const
+		),
 		(Boundary, Tabular::Storage::Table::Model::Boundary::Boundary::Const),
-		(ExtensionPoint, Tabular::Storage::Table::Model::Boundary::ExtensionPoint::Const),
+		(
+			ExtensionPoint,
+			Tabular::Storage::Table::Model::Boundary::ExtensionPoint::Const
+		),
 		(Hook, Tabular::Storage::Table::Model::Boundary::Hook::Const),
 		(Schedule, Tabular::Storage::Table::Model::Boundary::Schedule::Const),
-		(Connection, Tabular::Storage::Table::Model::Boundary::Connection::Const),
-		(Commitlog, Tabular::Storage::Table::Foundation::Store::Commitlog::Const),
+		(
+			Connection,
+			Tabular::Storage::Table::Model::Boundary::Connection::Const
+		),
+		(
+			Commitlog,
+			Tabular::Storage::Table::Foundation::Store::Commitlog::Const
+		),
 		(Freeze, Tabular::Storage::Table::Foundation::Store::Freeze::Const),
 		(Lock, Tabular::Storage::Table::Foundation::Store::Lock::Const),
 		(View, Tabular::Storage::Table::Foundation::Store::View::Const),
-		(Produced_By, Tabular::Storage::Table::Foundation::Store::Produced_By::Const),
-		(Generation, Tabular::Storage::Table::Foundation::Store::Generation::Const),
+		(
+			Produced_By,
+			Tabular::Storage::Table::Foundation::Store::Produced_By::Const
+		),
+		(
+			Generation,
+			Tabular::Storage::Table::Foundation::Store::Generation::Const
+		),
 		(Concept, Tabular::Storage::Table::Model::Schema::Concept::Const),
 		(Column, Tabular::Storage::Table::Model::Schema::Column::Const),
 		(Filter, Tabular::Storage::Table::Model::Schema::Filter::Const),
@@ -98,20 +162,38 @@ fn Fn() {
 		(Surface, Tabular::Storage::Table::Host::Surface::Surface::Const),
 		(Rule, Tabular::Storage::Table::Host::Surface::Rule::Const),
 		(Probe, Tabular::Storage::Table::Host::Surface::Probe::Const),
-		(Host_Contract, Tabular::Storage::Table::Host::Adapter::Host_Contract::Const),
-		(Host_Provider, Tabular::Storage::Table::Host::Adapter::Host_Provider::Const),
-		(Host_Override, Tabular::Storage::Table::Host::Adapter::Host_Override::Const),
-		(Host_Substitution, Tabular::Storage::Table::Host::Adapter::Host_Substitution::Const),
+		(
+			Host_Contract,
+			Tabular::Storage::Table::Host::Adapter::Host_Contract::Const
+		),
+		(
+			Host_Provider,
+			Tabular::Storage::Table::Host::Adapter::Host_Provider::Const
+		),
+		(
+			Host_Override,
+			Tabular::Storage::Table::Host::Adapter::Host_Override::Const
+		),
+		(
+			Host_Substitution,
+			Tabular::Storage::Table::Host::Adapter::Host_Substitution::Const
+		),
 		(Export, Tabular::Storage::Table::Host::Surface::Export::Const),
 		(Dialect, Tabular::Storage::Table::Host::Surface::Dialect::Const),
 		(Proposal, Tabular::Storage::Table::Host::Surface::Proposal::Const),
 		(Reading, Tabular::Storage::Table::Host::Surface::Reading::Const),
-		(HostTemplate, Tabular::Storage::Table::Host::Adapter::HostTemplate::Const),
+		(
+			HostTemplate,
+			Tabular::Storage::Table::Host::Adapter::HostTemplate::Const
+		),
 		(S2Policy, Tabular::Storage::Table::S2::Cell::S2Policy::Const),
 		(Provider, Tabular::Storage::Table::S2::Flow::Provider::Const),
 		(Transition, Tabular::Storage::Table::S2::Flow::Transition::Const),
 		(ControlFlow, Tabular::Storage::Table::S2::Flow::ControlFlow::Const),
-		(FlowProjection, Tabular::Storage::Table::S2::Flow::FlowProjection::Const),
+		(
+			FlowProjection,
+			Tabular::Storage::Table::S2::Flow::FlowProjection::Const
+		),
 		(S2Cell, Tabular::Storage::Table::S2::Cell::S2Cell::Const),
 		(S2Shape, Tabular::Storage::Table::S2::Cell::S2Shape::Const),
 		(S2Invocation, Tabular::Storage::Table::S2::Cell::S2Invocation::Const),
@@ -136,5 +218,6 @@ fn Fn() {
 }
 
 use std::collections::BTreeSet;
+
 use redb::TableHandle;
 use Tabular::Storage::Table;

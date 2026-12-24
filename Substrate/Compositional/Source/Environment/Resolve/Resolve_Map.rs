@@ -20,8 +20,11 @@ use std::path::{Path, PathBuf};
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use quote::quote;
 
-use crate::Build::Build::Struct as Build;
-
-use crate::Environment::Resolve::Resolve::Fn as Resolve;
-use crate::Environment::Resolve::Resolve_Map::Fn as Resolve_Map;
-use crate::Environment::Resolve::Resolve_Files::Fn as Resolve_Files;
+use crate::{
+	Build::Build::Struct as Build,
+	Environment::Resolve::{
+		Resolve::Fn as Resolve,
+		Resolve_Files::Fn as Resolve_Files,
+		Resolve_Map::Fn as Resolve_Map,
+	},
+};

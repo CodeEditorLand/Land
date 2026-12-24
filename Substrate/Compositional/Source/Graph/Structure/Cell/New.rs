@@ -22,5 +22,7 @@ impl Cell {
 }
 
 use super::Struct as Cell;
-use crate::Graph::Structure::Port::Struct as Port;
-use crate::Graph::Structure::Attribute::Struct as Attribute;
+use crate::Graph::Structure::{
+	Attribute::Struct as Attribute,
+	Port::Struct as Port,
+};

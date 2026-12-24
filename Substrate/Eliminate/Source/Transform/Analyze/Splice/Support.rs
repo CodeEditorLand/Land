@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Declares the private helper categories `Await`, `Effect` and `Value`
-//!   used by `Splice::Fn`.
+//! - Declares the private helper categories `Await`, `Effect` and `Value` used
+//!   by `Splice::Fn`.
 //!
 //! ## Limits
 //!

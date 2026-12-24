@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one expansion record carrying the word, shape name, stable
-//!   shape ID, call-site path, origin and input/output digests.
+//! - `Struct`: one expansion record carrying the word, shape name, stable shape
+//!   ID, call-site path, origin and input/output digests.
 //! - `New::Fn`, `Check::Fn`, `Parse::Fn`, `Text::Fn`: the record methods.
 //!
 //! ## Limits

@@ -17,9 +17,7 @@ pub(in crate::Stage::TypeScript) fn Fn(E:&Expression) -> bool {
 			Template.expressions.is_empty()
 		},
 
-		Expression::ParenthesizedExpression(Inner) => {
-			Fn(&Inner.expression)
-		},
+		Expression::ParenthesizedExpression(Inner) => Fn(&Inner.expression),
 
 		_ => false,
 	}

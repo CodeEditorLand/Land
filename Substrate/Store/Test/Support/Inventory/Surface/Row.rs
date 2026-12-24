@@ -36,6 +36,7 @@ pub fn Fn() -> Surface::Type {
 }
 
 use std::path::Path;
-use LibraryStore::Inventory::Mechanism;
-use LibraryStore::Inventory::Surface;
+
+use LibraryStore::Inventory::{Mechanism, Surface};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

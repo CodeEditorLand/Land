@@ -11,7 +11,6 @@ fn Fn() {
 	let mut Bad:Vec<String> = Vec::new();
 
 	for At in Hosted::Walk::FilesAny::Fn(&Dir, &["rs"]) {
-
 		let Some(Name) = At.file_name().and_then(|Each| Each.to_str()) else {
 			continue;
 		};
@@ -27,9 +26,7 @@ fn Fn() {
 		let Text = std::fs::read_to_string(&At).unwrap_or_default();
 
 		for (Index, Line) in Text.lines().enumerate() {
-			let Trim = Line.trim_start();
-
-			if Trim.starts_with("//") {
+			if Line.trim_start().starts_with("//") {
 				continue;
 			}
 
@@ -50,6 +47,7 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Inventory::Mechanism;
-use LibraryStore::Foundation::Seal;
+
+use LibraryStore::{Foundation::Seal, Inventory::Mechanism};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

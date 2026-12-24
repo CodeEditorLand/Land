@@ -7,9 +7,8 @@ impl Cell {
 			return Err(String::from("cell has no identity"));
 		}
 
-		if (|Value:&str| !Evidential::Field::Single_Line::Fn(&Value))(
-			&self.ID,
-		) {
+		if (|Value:&str| !Evidential::Field::Single_Line::Fn(&Value))(&self.ID)
+		{
 			return Err(String::from(
 				"cell identity contains a tab, newline or carriage return",
 			));
@@ -55,5 +54,6 @@ impl Cell {
 	}
 }
 
-use super::Struct as Cell;
 use bbtree::unsync::BBTreeSet;
+
+use super::Struct as Cell;

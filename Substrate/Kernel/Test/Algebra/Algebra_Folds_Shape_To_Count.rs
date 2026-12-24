@@ -16,9 +16,6 @@ fn Fn() {
 	assert_eq!(F.Fold(Shape::Many(4)), 4);
 }
 
-use Kernel::{
-	Algebra::Algebra,
-	Shape::Enum as Shape,
-};
+use Kernel::{Algebra::Algebra, Shape::Enum as Shape};
 
 use crate::Support::Algebra::Count::Struct as Count;

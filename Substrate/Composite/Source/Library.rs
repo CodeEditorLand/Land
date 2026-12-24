@@ -3,17 +3,18 @@
 //! ## Contract
 //!
 //! - Pure, domain-neutral materials: no I/O, product names or Element imports.
-//! - `Foundation::Seal::Digest_Of::Fn(<Text>) -> <Digest>`: SHA-256 of UTF-8 `<Text>`, 64
-//!   lowercase hex chars.
-//! - `Foundation::Seal::Canonical::Fn(<Text>) -> <Text>`: tabs, newlines and carriage returns
-//!   MUST become spaces.
-//! - `Foundation::Seal::Verify::Fn(<Text>, <Digest>) -> bool`: true iff `Digest_Of(<Text>) ==
-//!   <Digest>`.
-//! - `Foundation::Coordinate::Coordinate::Struct::Parse(<Path>)` MUST split on `/` and drop empty segments;
-//!   `Foundation::Coordinate::Coordinate::Struct::Validate()` MUST refuse a path with an empty or non-canonical
-//!   segment.
-//! - `Vocabulary::Catalogue::Division::Enum::All()` MUST return the 12 Divisions x 4 Operations catalogue
-//!   in declaration order.
+//! - `Foundation::Seal::Digest_Of::Fn(<Text>) -> <Digest>`: SHA-256 of UTF-8
+//!   `<Text>`, 64 lowercase hex chars.
+//! - `Foundation::Seal::Canonical::Fn(<Text>) -> <Text>`: tabs, newlines and
+//!   carriage returns MUST become spaces.
+//! - `Foundation::Seal::Verify::Fn(<Text>, <Digest>) -> bool`: true iff
+//!   `Digest_Of(<Text>) == <Digest>`.
+//! - `Foundation::Coordinate::Coordinate::Struct::Parse(<Path>)` MUST split on
+//!   `/` and drop empty segments;
+//!   `Foundation::Coordinate::Coordinate::Struct::Validate()` MUST refuse a
+//!   path with an empty or non-canonical segment.
+//! - `Vocabulary::Catalogue::Division::Enum::All()` MUST return the 12
+//!   Divisions x 4 Operations catalogue in declaration order.
 //!
 //! ## Limits
 //!

@@ -2,17 +2,21 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `Substitution_Is_Reversible_And_Current_Is_Unique` case as authored.
+//! - `Fn` pins the `Substitution_Is_Reversible_And_Current_Is_Unique` case as
+//!   authored.
 
 #[test]
 fn Fn() {
 	let Each = Sub_Row("Tauri-to-GPUI", "Tauri", "GPUI", "Active");
 
 	assert_eq!(
-		Host::Dispersion::Substitution::Current::Fn("Host/Contract", &[Each.clone()])
-			.expect("current")
-			.map(|One| One.ID.clone())
-			.as_deref(),
+		Host::Dispersion::Substitution::Current::Fn(
+			"Host/Contract",
+			&[Each.clone()]
+		)
+		.expect("current")
+		.map(|One| One.ID.clone())
+		.as_deref(),
 		Some("Tauri-to-GPUI")
 	);
 
@@ -24,25 +28,34 @@ fn Fn() {
 
 	assert_eq!(Reverse.To, "Tauri");
 
-	assert_eq!(Reverse.Digest, Host::Dispersion::Substitution::Digest_For::Fn(&Reverse));
+	assert_eq!(
+		Reverse.Digest,
+		Host::Dispersion::Substitution::Digest_For::Fn(&Reverse)
+	);
 
 	assert!(
-		Host::Dispersion::Substitution::Validate(Path::new(""), &Reverse).is_ok(),
+		Host::Dispersion::Substitution::Validate(Path::new(""), &Reverse)
+			.is_ok(),
 		"the rollback row validates"
 	);
 
 	assert!(
-		Host::Dispersion::Substitution::Current::Fn("Host/Contract", &[Reverse])
-			.expect("current")
-			.is_none(),
+		Host::Dispersion::Substitution::Current::Fn(
+			"Host/Contract",
+			&[Reverse]
+		)
+		.expect("current")
+		.is_none(),
 		"a rollback row is not the active swap"
 	);
 
 	let Second = Sub_Row("Tauri-to-Node", "Tauri", "Node", "Active");
 
-	let Error =
-		Host::Dispersion::Substitution::Current::Fn("Host/Contract", &[Each.clone(), Second])
-			.expect_err("two active swaps refuse");
+	let Error = Host::Dispersion::Substitution::Current::Fn(
+		"Host/Contract",
+		&[Each.clone(), Second],
+	)
+	.expect_err("two active swaps refuse");
 
 	assert!(
 		Error.contains("active substitutions"),
@@ -55,7 +68,9 @@ fn Fn() {
 
 	Bad.Digest = Host::Dispersion::Substitution::Digest_For::Fn(&Bad);
 
-	assert!(Host::Dispersion::Substitution::Validate(Path::new(""), &Bad).is_err());
+	assert!(
+		Host::Dispersion::Substitution::Validate(Path::new(""), &Bad).is_err()
+	);
 
 	let mut Bad = Each.clone();
 
@@ -63,16 +78,24 @@ fn Fn() {
 
 	Bad.Digest = Host::Dispersion::Substitution::Digest_For::Fn(&Bad);
 
-	assert!(Host::Dispersion::Substitution::Validate(Path::new(""), &Bad).is_err());
+	assert!(
+		Host::Dispersion::Substitution::Validate(Path::new(""), &Bad).is_err()
+	);
 
 	let mut Bad = Each.clone();
 
 	Bad.Digest = String::from("0000");
 
-	assert!(Host::Dispersion::Substitution::Validate(Path::new(""), &Bad).is_err());
+	assert!(
+		Host::Dispersion::Substitution::Validate(Path::new(""), &Bad).is_err()
+	);
 }
 
 use std::path::Path;
+
 use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::HostOverride::Sub_Row::Fn as Sub_Row;
+
+use crate::Support::{
+	Interface::HostOverride::Sub_Row::Fn as Sub_Row,
+	Shared::Scratch::Fn as Scratch,
+};

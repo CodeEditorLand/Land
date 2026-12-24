@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn(<Text>) -> String`: `<` becomes `&lt;`; an `&` that starts an entity
-//!   reference (`&#<digits>;` or `&<alphanumeric>;`) becomes `&amp;`,
-//!   otherwise it stays `&`.
+//!   reference (`&#<digits>;` or `&<alphanumeric>;`) becomes `&amp;`, otherwise
+//!   it stays `&`.
 //!
 //! ## Limits
 //!

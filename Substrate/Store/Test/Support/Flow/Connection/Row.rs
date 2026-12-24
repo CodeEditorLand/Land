@@ -4,7 +4,13 @@
 //!
 //! - `Fn` provides the `Row` fixture.
 
-pub fn Fn(ID:&str, From:&str, To:&str, Kind:&str, Order:u32) -> Connection::Type {
+pub fn Fn(
+	ID:&str,
+	From:&str,
+	To:&str,
+	Kind:&str,
+	Order:u32,
+) -> Connection::Type {
 	Connection::Type {
 		From:From.to_string(),
 
@@ -19,5 +25,7 @@ pub fn Fn(ID:&str, From:&str, To:&str, Kind:&str, Order:u32) -> Connection::Type
 }
 
 use std::path::PathBuf;
+
 use LibraryStore::Flow::Connection;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

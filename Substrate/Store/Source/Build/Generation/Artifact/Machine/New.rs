@@ -23,7 +23,5 @@ impl<K:Kind_Trait> Struct<K> {
 	}
 }
 
-use super::*;
-
-use super::super::Kind::Trait as Kind_Trait;
+use super::{super::Kind::Trait as Kind_Trait, *};
 use crate::Build::Generation::Effect;

@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Shapes_In`, `Sequences_In`, `Flows_In` and `Invocations_In` MUST filter
-//!   S2 rows to cells inside the query cell (`S2::Family::Cell::Contains`); `*_In_Text`
-//!   MUST derive the query cell from a path.
+//!   S2 rows to cells inside the query cell (`S2::Family::Cell::Contains`);
+//!   `*_In_Text` MUST derive the query cell from a path.
 //! - A row whose cell key does not parse MUST be excluded; a query cell with no
 //!   rows MUST return an empty result, not an error.
 //!
@@ -33,5 +33,4 @@ pub mod Rows;
 pub mod Filters;
 
 pub use Rows::*;
-
 pub use Filters::*;

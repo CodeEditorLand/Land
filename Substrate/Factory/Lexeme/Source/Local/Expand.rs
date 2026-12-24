@@ -19,13 +19,9 @@ pub(super) fn Fn(Stream:Stream) -> Result<Stream, String> {
 }
 
 use proc_macro2::TokenStream as Stream;
-
 use Lexical::Lexeme::Piece::Convert::{
 	From_Stream::Fn as From_Stream,
 	To_Stream::Fn as To_Stream,
 };
 
-use super::{
-	Local_Table,
-	Request::Struct as Request,
-};
+use super::{Local_Table, Request::Struct as Request};

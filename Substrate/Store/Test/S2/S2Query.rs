@@ -2,13 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `S2::Address::Query::Shapes_In_Path(<Shapes>, <Parts>)` MUST return the shapes
-//!   whose module or declaration prefix matches `<Parts>` and an empty list for
-//!   an absent path.
-//! - `S2::Address::Query::Cells_In_Path(<At>, <Parts>)` MUST range-scan the store for
-//!   the cells inside the path's subtree.
-//! - `S2::Address::Query::Invocations_In`, `Sequences_In` and `Flows_In` MUST return the
-//!   rows whose sequence cell matches the given cell.
+//! - `S2::Address::Query::Shapes_In_Path(<Shapes>, <Parts>)` MUST return the
+//!   shapes whose module or declaration prefix matches `<Parts>` and an empty
+//!   list for an absent path.
+//! - `S2::Address::Query::Cells_In_Path(<At>, <Parts>)` MUST range-scan the
+//!   store for the cells inside the path's subtree.
+//! - `S2::Address::Query::Invocations_In`, `Sequences_In` and `Flows_In` MUST
+//!   return the rows whose sequence cell matches the given cell.
 //! - Refuses a store read failure through `Result` from `Cells_In_Path` and a
 //!   path that cannot be mapped through the shape/cell queries' `Result`.
 //!

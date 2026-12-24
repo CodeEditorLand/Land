@@ -28,7 +28,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	let Rails = S!(crate::Flow::Rail::Read(Store) |> Default);
 
-	let Subscriptions = S!(crate::Projection::Subscription::Read(Store) |> Default);
+	let Subscriptions =
+		S!(crate::Projection::Subscription::Read(Store) |> Default);
 
 	let Manifests = S!(crate::Build::Manifest::Read(Store) |> Default);
 
@@ -39,14 +40,18 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let Rails_By_ID:BBTreeMap<&str, &crate::Flow::Rail::Type> =
 		Rails.iter().map(|Each| (Each.ID.as_str(), Each)).collect();
 
-	let Compositions_By_ID:BBTreeMap<&str, &crate::Contract::Composition::Type> =
-		Compositions.iter().map(|Each| (Each.ID.as_str(), Each)).collect();
+	let Compositions_By_ID:BBTreeMap<
+		&str,
+		&crate::Contract::Composition::Type,
+	> = Compositions.iter().map(|Each| (Each.ID.as_str(), Each)).collect();
 
-	let Manifests_By_Composition:BBTreeMap<&str, &crate::Build::Manifest::Type> =
-		Manifests
-			.iter()
-			.map(|Each| (Each.Composition.as_str(), Each))
-			.collect();
+	let Manifests_By_Composition:BBTreeMap<
+		&str,
+		&crate::Build::Manifest::Type,
+	> = Manifests
+		.iter()
+		.map(|Each| (Each.Composition.as_str(), Each))
+		.collect();
 
 	// A capability is subscribed when the `Cfg` consumer names its flag, and
 	// the flag is derived from the capability, so the consumer is the key.
@@ -114,7 +119,9 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			));
 		}
 
-		let Flag = Compositional::Cfg::Capability::Capability_Name::Fn(&Capability.Feature);
+		let Flag = Compositional::Cfg::Capability::Capability_Name::Fn(
+			&Capability.Feature,
+		);
 
 		if !Subscribed.contains_key(Flag.as_str()) {
 			Out.push(One(
@@ -185,5 +192,7 @@ use std::path::Path;
 
 use bbtree::unsync::BBTreeMap;
 
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
+use super::super::super::super::{
+	Diagnostic::Struct as Diagnostic,
+	One::Fn as One,
+};

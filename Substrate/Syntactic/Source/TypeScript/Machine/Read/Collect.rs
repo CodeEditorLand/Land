@@ -1,7 +1,10 @@
 //! # Syntactic::TypeScript::Machine::Read::Collect: Collect
 
 /// Collect the declarations and imports of one parsed module.
-pub(in crate::TypeScript::Machine) fn Fn(Program:&Program<'_>, Model:&mut Model::Source::Struct) {
+pub(in crate::TypeScript::Machine) fn Fn(
+	Program:&Program<'_>,
+	Model:&mut Model::Source::Struct,
+) {
 	for Each in &Program.body {
 		match Each {
 			Statement::ImportDeclaration(One) => {
@@ -35,6 +38,7 @@ pub(in crate::TypeScript::Machine) fn Fn(Program:&Program<'_>, Model:&mut Model:
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -64,7 +68,11 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Read::Declaration::Fn as Declaration;
-use crate::TypeScript::Machine::Read::Expression_Kind::Fn as Expression_Kind;
-use crate::TypeScript::Machine::Read::Push::Fn as Push;
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::{
+	Machine::Read::{
+		Declaration::Fn as Declaration,
+		Expression_Kind::Fn as Expression_Kind,
+		Push::Fn as Push,
+	},
+	Model,
+};

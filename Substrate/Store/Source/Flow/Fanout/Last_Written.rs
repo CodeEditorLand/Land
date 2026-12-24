@@ -9,9 +9,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 		return Ok(Vec::new());
 	}));
 
-	let Out:Vec<String> = Table_Of::Fn(&Last.Writes);
-
-	Ok(Out)
+	Ok({
+		let Eliminated:Vec<String> = Table_Of::Fn(&Last.Writes);
+		Eliminated
+	})
 }
 
 use super::*;

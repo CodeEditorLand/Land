@@ -1,6 +1,7 @@
 //! # Eliminate::Transform::Test::Inlined: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Inlined/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Inlined/`; each leaf owns one
+//! test.
 
 #[path = "Inlined/Basic.rs"]
 pub mod Basic;
@@ -16,4 +17,3 @@ pub mod Loop;
 
 #[path = "Inlined/Container.rs"]
 pub mod Container;
-

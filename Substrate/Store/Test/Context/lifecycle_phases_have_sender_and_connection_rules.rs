@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `lifecycle_phases_have_sender_and_connection_rules` case as authored.
+//! - `Fn` pins the `lifecycle_phases_have_sender_and_connection_rules` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -30,6 +31,8 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
+
 use Operational::Context;
 use LibraryStore::Flow::Reducer;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

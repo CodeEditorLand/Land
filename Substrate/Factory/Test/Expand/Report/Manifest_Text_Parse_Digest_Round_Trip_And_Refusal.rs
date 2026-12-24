@@ -10,9 +10,13 @@ fn Fn() {
 	let Empty_Manifest = Report::Manifest::Struct::New();
 
 	assert_eq!(Empty_Manifest.Len(), 0);
+
 	assert!(Empty_Manifest.Is_Empty());
+
 	assert_eq!(Empty_Manifest.Text(), "");
+
 	assert_eq!(Empty_Manifest.Digest(), Report::DigestOf::Fn(""));
+
 	assert!(Empty_Manifest.Check().is_ok());
 
 	let mut Manifest = Report::Manifest::Struct::New();
@@ -40,19 +44,26 @@ fn Fn() {
 	));
 
 	assert_eq!(Manifest.Len(), 2);
+
 	assert!(!Manifest.Is_Empty());
+
 	Manifest.Check().expect("manifest checks");
 
 	let Text = Manifest.Text();
 
 	assert!(Text.ends_with('\n'), "{Text:?}");
+
 	assert_eq!(Text.lines().count(), 2, "{Text}");
 
-	let Parsed = Report::Manifest::Struct::Parse(&Text).expect("manifest parses");
+	let Parsed =
+		Report::Manifest::Struct::Parse(&Text).expect("manifest parses");
 
 	assert_eq!(Parsed, Manifest);
+
 	assert_eq!(Parsed.Text(), Text);
+
 	assert_eq!(Parsed.Digest(), Report::DigestOf::Fn(&Text));
+
 	assert_eq!(Parsed.Digest(), Manifest.Digest());
 
 	// Blank lines are ignored; the parsed manifest is unchanged.
@@ -70,6 +81,7 @@ fn Fn() {
 		.expect_err("malformed line must refuse");
 
 	assert!(Why.contains("malformed expansion record"), "{Why}");
+
 	assert!(Why.contains("not\ta\trecord"), "{Why}");
 
 	assert!(Report::Manifest::Struct::Parse("bad\tline").is_err());

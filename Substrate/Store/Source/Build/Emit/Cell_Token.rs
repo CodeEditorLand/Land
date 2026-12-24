@@ -7,9 +7,13 @@ pub trait Trait {
 }
 
 pub mod ImplString;
+
 pub mod ImplBool;
+
 pub mod ImplUsize;
+
 pub mod ImplU64;
+
 pub mod ImplU32;
 
 use super::*;

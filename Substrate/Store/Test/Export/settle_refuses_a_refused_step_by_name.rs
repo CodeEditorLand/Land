@@ -20,8 +20,11 @@ fn Fn() {
 		})
 		.collect();
 
-	let Fault = LibraryStore::Workflow::Procedure::Settle::Fn(&Refused, "debug-mountain-abc")
-		.unwrap_err();
+	let Fault = LibraryStore::Workflow::Procedure::Settle::Fn(
+		&Refused,
+		"debug-mountain-abc",
+	)
+	.unwrap_err();
 
 	assert!(
 		Fault.contains("Procedure/Export/compile") && Fault.contains("Refused"),
@@ -29,6 +32,7 @@ fn Fn() {
 	);
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
-use crate::Support::Interface::Export::Ran::Fn as Ran;
+use crate::Support::{
+	Interface::Export::{Ran::Fn as Ran, Step::Fn as Step},
+	Shared::Fixture::Struct as Fixture,
+};

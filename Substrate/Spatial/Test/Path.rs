@@ -23,7 +23,8 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-//! Schema index: declares the test leaves under `Path/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Path/`; each leaf owns one
+//! test.
 #[path = "Path/Slash_Normalises_Separators.rs"]
 pub mod Slash_Normalises_Separators;
 

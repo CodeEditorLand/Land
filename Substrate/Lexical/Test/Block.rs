@@ -14,7 +14,8 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-//! Schema index: declares the test leaves under `Block/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Block/`; each leaf owns one
+//! test.
 
 #[path = "Block/Fn_Parses_Atoms_Shapes_And_Pipes.rs"]
 pub mod Fn_Parses_Atoms_Shapes_And_Pipes;

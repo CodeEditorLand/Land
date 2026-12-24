@@ -16,7 +16,10 @@ pub fn Fn() -> Dialect::Type {
 }
 
 use std::path::Path;
-use LibraryStore::Build::Check;
-use LibraryStore::Interface::Dialect;
-use LibraryStore::Interface::Export;
+
+use LibraryStore::{
+	Build::Check,
+	Interface::{Dialect, Export},
+};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

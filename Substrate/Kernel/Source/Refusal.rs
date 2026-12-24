@@ -4,8 +4,8 @@
 //!
 //! - `Kind::Enum` names the refusal class: `Missing`, `Invalid`, `Conflict` or
 //!   `Unsupported`.
-//! - `Struct` pairs one `Kind::Enum` with a non-empty `Detail`; `New::Fn(<Kind>,
-//!   <Detail>)` MUST keep both unchanged.
+//! - `Struct` pairs one `Kind::Enum` with a non-empty `Detail`;
+//!   `New::Fn(<Kind>, <Detail>)` MUST keep both unchanged.
 //! - `Text::Fn()` MUST render `<Kind>: <Detail>` (lowercase kind name, colon,
 //!   space).
 //! - `IsEmpty::Fn()` MUST be true iff `Detail` is empty; callers SHOULD refuse

@@ -11,10 +11,8 @@
 
 #[test]
 fn Fn() {
-	let Source = "import {\n\tA,\n\tB\n} from \"./x\";\nconst C = 1;\n";
-
 	assert_eq!(
-		Transform(Source),
+		Transform("import {\n\tA,\n\tB\n} from \"./x\";\nconst C = 1;\n"),
 		"import {\n\tA,\n\tB\n} from \"./x\";\n\nconst C = 1;\n"
 	);
 }

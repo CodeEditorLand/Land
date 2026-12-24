@@ -41,7 +41,10 @@ impl<'a> super::Struct<'a> {
 	}
 }
 
-use crate::Declare::Folder::Max_Depth::Const as Max_Depth;
-use crate::Declare::Block::Body::Enum as Body;
-use crate::Declare::Block::Declaration::Struct as Declaration;
-use crate::Lexeme::Piece::Enum as Piece;
+use crate::{
+	Declare::{
+		Block::{Body::Enum as Body, Declaration::Struct as Declaration},
+		Folder::Max_Depth::Const as Max_Depth,
+	},
+	Lexeme::Piece::Enum as Piece,
+};

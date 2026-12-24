@@ -20,6 +20,10 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
+
 use LibraryStore::Flow::Hook;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Hook::Row::Fn as Row;
+
+use crate::Support::{
+	Flow::Hook::Row::Fn as Row,
+	Shared::Scratch::Fn as Scratch,
+};

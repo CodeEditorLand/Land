@@ -39,14 +39,17 @@ fn Fn() {
 
 	// The same artefact *does* satisfy an unconstrained need: an empty variant
 	// means "any", which is how one tree can serve every flavour.
-	let Loose =
-		LibraryStore::Runtime::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")])
-			.expect("polls");
+	let Loose = LibraryStore::Runtime::Poll::Fn(
+		&Fixture.Store(),
+		&[Need("Rest", "Tree", "")],
+	)
+	.expect("polls");
 
 	assert!(Loose.Ready);
 }
 
 use std::path::Path;
+
 use redb::{ReadableDatabase, ReadableTable};
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Need::Fn as Need;
+
+use crate::Support::Shared::{Fixture::Struct as Fixture, Need::Fn as Need};

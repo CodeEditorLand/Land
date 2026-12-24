@@ -17,8 +17,9 @@ pub fn Fn(
 
 			let Write = Borrow.as_ref().unwrap();
 
-			let mut Table =
-				S!(Try(Write.open_table(Tabular::Storage::Table::Foundation::Identity::Metadata::Const)))?;
+			let mut Table = S!(Try(Write.open_table(
+				Tabular::Storage::Table::Foundation::Identity::Metadata::Const
+			)))?;
 
 			S!(Try(Table.insert(Key, Bytes.as_slice())))?;
 
@@ -31,7 +32,9 @@ pub fn Fn(
 	let Write = S!(Try(DB.begin_write()))?;
 
 	{
-		let mut Table = S!(Try(Write.open_table(Tabular::Storage::Table::Foundation::Identity::Metadata::Const)))?;
+		let mut Table = S!(Try(Write.open_table(
+			Tabular::Storage::Table::Foundation::Identity::Metadata::Const
+		)))?;
 
 		S!(Try(Table.insert(Key, Bytes.as_slice())))?;
 	}

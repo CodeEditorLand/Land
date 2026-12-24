@@ -12,7 +12,8 @@
 //! - Serialised through the test lock.
 //! - Telemetry tests only; no production code.
 
-//! Schema index: declares the test leaves under `Test/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Test/`; each leaf owns one
+//! test.
 
 #[path = "Test/set_controls_enabled.rs"]
 pub mod set_controls_enabled;

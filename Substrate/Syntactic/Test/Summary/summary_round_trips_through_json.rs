@@ -14,7 +14,8 @@ fn Fn() {
 
 	let Text = serde_json::to_string(&One).expect("serializes");
 
-	let Back:Summary::Type::Struct = serde_json::from_str(&Text).expect("deserializes");
+	let Back:Summary::Type::Struct =
+		serde_json::from_str(&Text).expect("deserializes");
 
 	assert_eq!(Back, One);
 }

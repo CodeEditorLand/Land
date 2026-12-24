@@ -15,6 +15,7 @@ pub fn Fn(Name:&str, Kind:&str, Signature:&str) -> Schema::Member {
 }
 
 use std::path::PathBuf;
-use LibraryStore::Projection::Column;
-use LibraryStore::Contract::Schema;
+
+use LibraryStore::{Contract::Schema, Projection::Column};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

@@ -8,9 +8,6 @@ thread_local! {
 	pub(super) static SHARED:RefCell<Option<Rc<Table>>> = const { RefCell::new(None) };
 }
 
-use std::{
-	cell::RefCell,
-	rc::Rc,
-};
+use std::{cell::RefCell, rc::Rc};
 
 use Lexical::Pipeline::Table::Struct as Table;

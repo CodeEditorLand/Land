@@ -11,7 +11,6 @@ pub fn Fn(Stmts:&[Stmt]) -> bool {
 	!Walker.Found
 }
 
-use syn::Stmt;
-use syn::visit::Visit;
+use syn::{Stmt, visit::Visit};
 
 use super::Support::Effect::Effects;

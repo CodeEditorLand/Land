@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `the_consumer_checks_name_an_unknown_service_and_context` case as authored.
+//! - `Fn` pins the `the_consumer_checks_name_an_unknown_service_and_context`
+//!   case as authored.
 
 #[test]
 fn Fn() {
@@ -22,8 +23,11 @@ fn Fn() {
 	)
 	.expect("writes compositions");
 
-	LibraryStore::Contract::Route::Write(&Store, &LibraryStore::Contract::Route::Defaults())
-		.expect("writes routes");
+	LibraryStore::Contract::Route::Write(
+		&Store,
+		&LibraryStore::Contract::Route::Defaults(),
+	)
+	.expect("writes routes");
 
 	LibraryStore::Contract::Selection::Write(
 		&Store,
@@ -31,40 +35,41 @@ fn Fn() {
 	)
 	.expect("writes selections");
 
-	let Service = LibraryStore::Contract::Service::Type {
-		Dependents:1,
+	LibraryStore::Contract::Service::Write(
+		&Store,
+		&[LibraryStore::Contract::Service::Type {
+			Dependents:1,
 
-		Derivation:String::from("test"),
+			Derivation:String::from("test"),
 
-		ID:String::from("terminalService"),
+			ID:String::from("terminalService"),
 
-		Line:Some(10),
+			Line:Some(10),
 
-		Module:String::from("vs/platform/terminal/common/terminal.ts"),
+			Module:String::from("vs/platform/terminal/common/terminal.ts"),
 
-		Resolution:LibraryStore::Contract::Service::Resolution {
-			Evidence:String::from("createDecorator('terminalService')"),
+			Resolution:LibraryStore::Contract::Service::Resolution {
+				Evidence:String::from("createDecorator('terminalService')"),
 
-			Key:String::from("Id"),
+				Key:String::from("Id"),
 
-			Mechanism:String::from("createDecorator"),
+				Mechanism:String::from("createDecorator"),
 
-			Module:String::from(
-				"vs/platform/instantiation/common/instantiation.ts",
-			),
-		},
+				Module:String::from(
+					"vs/platform/instantiation/common/instantiation.ts",
+				),
+			},
 
-		Side:String::from("both"),
+			Side:String::from("both"),
 
-		SourceSha256:None,
+			SourceSha256:None,
 
-		Symbol:String::from("ITerminalService"),
+			Symbol:String::from("ITerminalService"),
 
-		Type:String::new(),
-	};
-
-	LibraryStore::Contract::Service::Write(&Store, &[Service])
-		.expect("writes the service");
+			Type:String::new(),
+		}],
+	)
+	.expect("writes the service");
 
 	LibraryStore::Projection::Consumer::Write(
 		&Store,
@@ -117,5 +122,7 @@ fn Fn() {
 	);
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Projection::Consumer::Row::Fn as Row;
+use crate::Support::{
+	Projection::Consumer::Row::Fn as Row,
+	Shared::Fixture::Struct as Fixture,
+};

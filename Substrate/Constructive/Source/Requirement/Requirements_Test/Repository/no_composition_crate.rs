@@ -12,8 +12,8 @@ fn Fn() {
 
 	assert!(
 		!B!(std::fs::read_to_string(Root.join("Element/Mountain/Cargo.toml"))
-			|> Default).contains("Substrate/Composition"),
-
+			|> Default)
+		.contains("Substrate/Composition"),
 		"Mountain must not depend on Substrate/Composition"
 	);
 
@@ -56,9 +56,13 @@ fn Fn() {
 }
 
 use std::path::{Path, PathBuf};
-use Store::Build::Model;
-use crate::Requirement::Declaration::Records::Fn as Records;
-use crate::Requirement::Declaration::Table::Spec::Const as Spec;
 
-use crate::Requirement::Requirements_Test::Support::StoreLock::Fn as Store_Lock;
-use crate::Requirement::Requirements_Test::Support::Files::Fn as Files;
+use Store::Build::Model;
+
+use crate::Requirement::{
+	Declaration::{Records::Fn as Records, Table::Spec::Const as Spec},
+	Requirements_Test::Support::{
+		Files::Fn as Files,
+		StoreLock::Fn as Store_Lock,
+	},
+};

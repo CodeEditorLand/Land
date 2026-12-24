@@ -20,5 +20,4 @@ impl Connection {
 }
 
 use super::Struct as Connection;
-use crate::Graph::Vocabulary::Node::Enum as Node;
-use crate::Graph::Vocabulary::Edge::Enum as Edge;
+use crate::Graph::Vocabulary::{Edge::Enum as Edge, Node::Enum as Node};

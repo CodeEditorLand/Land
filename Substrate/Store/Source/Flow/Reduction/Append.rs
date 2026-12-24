@@ -30,17 +30,18 @@ pub fn Fn(
 
 	let Seq = S!(Or_Map(Last, |Each| Each.Seq + 1, 1));
 
-	let One = Type {
-		Output_Digest:Output_Digest.to_string(),
+	Write(
+		Store,
+		&[Type {
+			Output_Digest:Output_Digest.to_string(),
 
-		Reducer:Reducer.to_string(),
+			Reducer:Reducer.to_string(),
 
-		Seq,
+			Seq,
 
-		Touches:Touches.to_vec(),
-	};
-
-	Write(Store, &[One])?;
+			Touches:Touches.to_vec(),
+		}],
+	)?;
 
 	Ok(Some(Seq))
 }

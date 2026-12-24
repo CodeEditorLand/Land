@@ -35,7 +35,7 @@ impl Cfg {
 		Values.Validate()?;
 
 		Ok((Checks, Values))
-}
+	}
 }
 
 use super::Struct as Cfg;

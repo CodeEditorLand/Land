@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Parts>) -> Result<String, String>` MUST return the canonical key of
-//!   a hierarchy path (see `Cell_Of_Path::Fn`).
+//! - `Fn(<Parts>) -> Result<String, String>` MUST return the canonical key of a
+//!   hierarchy path (see `Cell_Of_Path::Fn`).
 //!
 //! ## Limits
 //!

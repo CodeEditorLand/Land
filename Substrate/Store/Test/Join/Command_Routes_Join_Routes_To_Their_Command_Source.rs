@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `Command_Routes_Join_Routes_To_Their_Command_Source` case as authored.
+//! - `Fn` pins the `Command_Routes_Join_Routes_To_Their_Command_Source` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -24,7 +25,8 @@ fn Fn() {
 		SourceSha256:None,
 	};
 
-	let Rows = LibraryStore::Inventory::Join::Command_Routes::Fn(&Routes, &[Command]);
+	let Rows =
+		LibraryStore::Inventory::Join::Command_Routes::Fn(&Routes, &[Command]);
 
 	assert_eq!(Rows.len(), 1);
 
@@ -41,8 +43,5 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Contract::Command;
-use LibraryStore::Contract::Proxy;
-use LibraryStore::Contract::Route;
-use LibraryStore::Contract::Schema;
-use LibraryStore::Contract::Service;
+
+use LibraryStore::Contract::{Command, Proxy, Route, Schema, Service};

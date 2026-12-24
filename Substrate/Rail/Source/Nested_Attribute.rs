@@ -68,6 +68,4 @@ pub(crate) fn Fn(
 use proc_macro2::{Delimiter, TokenStream as TokenStream2, TokenTree};
 use syn::LitStr;
 
-use crate::Flag_From_Path::Fn as Flag_From_Path;
-
-use crate::Is_Punct::Fn as Is_Punct;
+use crate::{Flag_From_Path::Fn as Flag_From_Path, Is_Punct::Fn as Is_Punct};

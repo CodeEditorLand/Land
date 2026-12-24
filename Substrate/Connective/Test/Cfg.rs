@@ -47,7 +47,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Cfg/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Cfg/`; each leaf owns one
+//! test.
 
 #[path = "Cfg/Parse.rs"]
 pub mod Parse;
@@ -57,4 +58,3 @@ pub mod Flags;
 
 #[path = "Cfg/Capability.rs"]
 pub mod Capability;
-

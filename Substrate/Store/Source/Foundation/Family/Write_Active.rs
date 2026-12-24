@@ -66,10 +66,13 @@ pub(super) fn Fn(
 
 			let Bytes = S!(Try(serde_json::to_vec(&Metadata)))?;
 
-			let mut Meta = S!(Try(Write.open_table(Tabular::Storage::Table::Foundation::Identity::Metadata::Const)))?;
+			let mut Meta = S!(Try(Write.open_table(
+				Tabular::Storage::Table::Foundation::Identity::Metadata::Const
+			)))?;
 
 			S!(Try(Meta.insert(
-				Tabular::Storage::Table::Metadata_For::Fn(Projection_Name).as_str(),
+				Tabular::Storage::Table::Metadata_For::Fn(Projection_Name)
+					.as_str(),
 				Bytes.as_slice(),
 			)))?;
 

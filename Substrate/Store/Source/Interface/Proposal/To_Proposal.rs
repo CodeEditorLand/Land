@@ -4,7 +4,8 @@
 pub fn Fn(
 	Each:&Type,
 ) -> Result<Composite::Structure::Proposal::Proposal::Struct, String> {
-	let Parsed = Composite::Structure::Proposal::Proposal::Struct::Parse(&Each.Text)?;
+	let Parsed =
+		Composite::Structure::Proposal::Proposal::Struct::Parse(&Each.Text)?;
 
 	if Parsed.ID != Each.ID
 		|| Parsed.Title != Each.Title

@@ -3,6 +3,7 @@
 /// Whether the expression mentions one of the names.
 pub(in crate::Transform::Analyze::Safe) fn Fn(
 	E:&Expr,
+
 	Names:&[String],
 ) -> bool {
 	struct Walker<'a> {

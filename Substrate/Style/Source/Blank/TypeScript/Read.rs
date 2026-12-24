@@ -173,9 +173,7 @@ pub(super) fn Fn(
 			continue;
 		}
 
-		let Text = Source.get(Start..End).unwrap_or("");
-
-		if !Text.contains('{') {
+		if !Source.get(Start..End).unwrap_or("").contains('{') {
 			continue;
 		}
 

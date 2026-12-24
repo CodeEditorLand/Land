@@ -14,6 +14,7 @@
 /// field is `-`. A substituted JSON array or object makes the cell code.
 pub(in crate::Render) fn Fn(
 	Template:&str,
+
 	Row:&serde_json::Value,
 ) -> super::super::Cell::Enum {
 	let mut Out = Hosted::Text::Builder::Struct::New();

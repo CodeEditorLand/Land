@@ -28,7 +28,9 @@ pub fn Fn(
 	let mut Out:Vec<serde_json::Value> = Vec::new();
 
 	for Row in Rows {
-		if !One.Where.is_empty() && !crate::Projection::Filter::Allows::Fn(&One.Where, &Row) {
+		if !One.Where.is_empty()
+			&& !crate::Projection::Filter::Allows::Fn(&One.Where, &Row)
+		{
 			continue;
 		}
 

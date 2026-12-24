@@ -1,6 +1,7 @@
 //! # Constructive::Requirement::Requirements_Test::Repository: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Repository/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Repository/`; each leaf owns
+//! one test.
 
 #[path = "Repository/no_json_facts.rs"]
 pub mod no_json_facts;

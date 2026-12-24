@@ -2,7 +2,8 @@
 
 /// The requirement records for this declaration.
 pub fn Fn() -> Vec<Requirement::Type> {
-	All::Const.iter()
+	All::Const
+		.iter()
 		.map(|Each| {
 			Requirement::Type {
 				Element:String::from("Store"),

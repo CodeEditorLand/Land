@@ -3,12 +3,12 @@
 //! ## Contract
 //!
 //! - `Fn::Fn(Source:&str, FilePath:&str, Options:&Options::Struct) ->
-//!   Result::Type<(Option<String>, usize)>` and `Checked::Fn(..., Validator::Type)`:
-//!   parse one script file with OXC, resolve every symbol through the semantic
-//!   model, and inline the first eligible `const`/`let` declaration per pass
-//!   until none is left; return the new text and how many bindings moved, or
-//!   `(None, 0)`. `Checked::Fn` runs the supplied error-code counter on the
-//!   original and each candidate.
+//!   Result::Type<(Option<String>, usize)>` and `Checked::Fn(...,
+//!   Validator::Type)`: parse one script file with OXC, resolve every symbol
+//!   through the semantic model, and inline the first eligible `const`/`let`
+//!   declaration per pass until none is left; return the new text and how many
+//!   bindings moved, or `(None, 0)`. `Checked::Fn` runs the supplied error-code
+//!   counter on the original and each candidate.
 //! - `MUST` inline only a binding that is not mutated, declared with a
 //!   `BindingIdentifier`, has an initialiser, has exactly one resolved
 //!   reference that is a read and not a write or type reference, is not
@@ -23,8 +23,8 @@
 //!   overloaded or `this`-parameterised, the body reads no `this`, `super` or
 //!   `arguments`, no name the body reads freely is shadowed in a scope
 //!   enclosing the read (`Function::FreeBody::Fn`), and the rewritten text
-//!   still parses (mechanism: `Function::Inline::Fn`, `Function::Forbidden::Fn`,
-//!   `Entry::Parses::Fn`).
+//!   still parses (mechanism: `Function::Inline::Fn`,
+//!   `Function::Forbidden::Fn`, `Entry::Parses::Fn`).
 //! - `MUST` refuse a rewrite whose text no longer parses (mechanism:
 //!   `Entry::Parses::Fn` in `Entry::Pass::Fn` and `Function::Inline::Fn`).
 //! - `MUST` keep a non-stable initialiser out of a loop, closure or function
@@ -50,8 +50,8 @@
 //! - `MUST` read the extension-to-`SourceType` mapping and the OXC parse
 //!   boundary from `Syntactic::TypeScript::SourceType::Fn::Fn` and
 //!   `Syntactic::TypeScript::Parse::Fn::Fn`, not a local extension table or a
-//!   direct `Parser::new` (mechanism: `Entry::LanguageOf::Fn`, `Entry::Pass::Fn`,
-//!   `Entry::Parses::Fn`).
+//!   direct `Parser::new` (mechanism: `Entry::LanguageOf::Fn`,
+//!   `Entry::Pass::Fn`, `Entry::Parses::Fn`).
 //!
 //! ## Limits
 //!

@@ -29,13 +29,17 @@ fn Fn() {
 		Attempt.Text()
 	);
 
-	let Receipt = Receipt::Struct::New(Attempt, Outcome::Enum::Completed, "digest");
+	let Receipt =
+		Receipt::Struct::New(Attempt, Outcome::Enum::Completed, "digest");
 
 	Receipt.Check().unwrap();
 
 	assert!(Receipt.Passed());
 
-	assert_eq!(Receipt::Struct::Parse(&Receipt.Text()).unwrap().Text(), Receipt.Text());
+	assert_eq!(
+		Receipt::Struct::Parse(&Receipt.Text()).unwrap().Text(),
+		Receipt.Text()
+	);
 }
 
 use Operational::Activation::{

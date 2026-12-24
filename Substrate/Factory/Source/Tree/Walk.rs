@@ -65,4 +65,7 @@ pub(super) fn Fn(
 	Ok(())
 }
 
-use std::{fs, path::{Path, PathBuf}};
+use std::{
+	fs,
+	path::{Path, PathBuf},
+};

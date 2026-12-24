@@ -11,7 +11,8 @@ fn Fn() {
 		.find(|Each| Each.ID == "Procedure/Assembly")
 		.expect("the assembly port");
 
-	let Text = LibraryStore::Build::Emit::Port::Fn(&Port).expect("emits the port tokens");
+	let Text = LibraryStore::Build::Emit::Port::Fn(&Port)
+		.expect("emits the port tokens");
 
 	for Expected in [
 		"pub const PORT",

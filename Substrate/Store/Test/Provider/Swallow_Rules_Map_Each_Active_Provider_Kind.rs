@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `Swallow_Rules_Map_Each_Active_Provider_Kind` case as authored.
+//! - `Fn` pins the `Swallow_Rules_Map_Each_Active_Provider_Kind` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -42,8 +43,10 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Inventory::Provider;
-use LibraryStore::Lifecycle::Transition;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Inventory::Provider::Native::Fn as Native;
-use crate::Support::Inventory::Provider::Discard::Fn as Discard;
+
+use LibraryStore::{Inventory::Provider, Lifecycle::Transition};
+
+use crate::Support::{
+	Inventory::Provider::{Discard::Fn as Discard, Native::Fn as Native},
+	Shared::Scratch::Fn as Scratch,
+};

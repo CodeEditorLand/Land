@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `publishing_an_address_outside_the_land_root_is_refused` case as authored.
+//! - `Fn` pins the `publishing_an_address_outside_the_land_root_is_refused`
+//!   case as authored.
 
 #[test]
 fn Fn() {
@@ -30,5 +31,7 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use redb::{ReadableDatabase, ReadableTable};
+
 use crate::Support::Shared::Fixture::Struct as Fixture;

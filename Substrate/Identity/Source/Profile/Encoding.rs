@@ -4,19 +4,19 @@
 //!
 //! - `Fn(Value:&Value) -> Error::Result::Type<String>`: writes compact JSON
 //!   with object keys sorted, no inter-token whitespace, non-ASCII string
-//!   characters as UTF-8, and only null, booleans, portable integers,
-//!   strings, arrays and objects with ASCII keys.
+//!   characters as UTF-8, and only null, booleans, portable integers, strings,
+//!   arrays and objects with ASCII keys.
 //! - `MUST` sort object keys and write non-ASCII string characters as UTF-8
 //!   rather than `\u` escapes.
-//! - Refuses a non-integer number or an integer outside `+/-(2^53 - 1)`
-//!   when writing it (mechanism: `Error::Result::Type`).
+//! - Refuses a non-integer number or an integer outside `+/-(2^53 - 1)` when
+//!   writing it (mechanism: `Error::Result::Type`).
 //! - Refuses a non-ASCII object key when writing an object (mechanism:
 //!   `Error::Result::Type`).
 //!
 //! ## Limits
 //!
-//! - Does not refuse duplicate object keys; `serde_json` collapses them
-//!   before the tree reaches this encoder.
+//! - Does not refuse duplicate object keys; `serde_json` collapses them before
+//!   the tree reaches this encoder.
 //! - Has one compact form; there is no pretty or indented output.
 //! - Escapes quotes, backslashes and control characters, but not non-ASCII
 //!   characters.

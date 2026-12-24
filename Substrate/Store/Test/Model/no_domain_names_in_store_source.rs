@@ -11,7 +11,6 @@ fn Fn() {
 	let mut Bad:Vec<String> = Vec::new();
 
 	for Path in Hosted::Walk::FilesAny::Fn(&Dir, &["rs"]) {
-
 		if Path.extension().and_then(|Each| Each.to_str()) != Some("rs") {
 			continue;
 		}
@@ -19,9 +18,7 @@ fn Fn() {
 		let Text = std::fs::read_to_string(&Path).unwrap_or_default();
 
 		for (Index, Line) in Text.lines().enumerate() {
-			let Trim = Line.trim_start();
-
-			if Trim.starts_with("//") {
+			if Line.trim_start().starts_with("//") {
 				continue;
 			}
 
@@ -37,4 +34,5 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

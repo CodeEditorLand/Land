@@ -43,15 +43,17 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 	let Touch_Keys:Vec<String> =
 		S!(Mapped(Touches, |Each| { format!("{}#{}", Each.Rail, Each.Seq) }));
 
-	let Seq =
-		crate::Flow::Reduction::Append::Fn(Store, "Rail::Reduce", &Digest, &Touch_Keys)?;
-
 	Ok(format!(
 		"reduce Rail::Reduce -> {} rail(s), {} touch(es), \
 		 reduction {:?}",
 		Rails.len(),
 		Touches.len(),
-		Seq
+		crate::Flow::Reduction::Append::Fn(
+			Store,
+			"Rail::Reduce",
+			&Digest,
+			&Touch_Keys
+		)?
 	))
 }
 

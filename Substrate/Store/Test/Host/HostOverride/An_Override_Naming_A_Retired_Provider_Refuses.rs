@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `An_Override_Naming_A_Retired_Provider_Refuses` case as authored.
+//! - `Fn` pins the `An_Override_Naming_A_Retired_Provider_Refuses` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -32,7 +33,13 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::HostOverride::Provider::Fn as Provider;
-use crate::Support::Interface::HostOverride::Override_Row::Fn as Override_Row;
+
+use crate::Support::{
+	Interface::HostOverride::{
+		Override_Row::Fn as Override_Row,
+		Provider::Fn as Provider,
+	},
+	Shared::Scratch::Fn as Scratch,
+};

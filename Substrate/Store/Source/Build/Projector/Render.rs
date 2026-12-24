@@ -16,7 +16,7 @@ pub mod Lifecycle;
 pub mod Projection;
 
 pub fn Fn(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
-	let Text = match Recipe {
+	Ok(match Recipe {
 		Recipe::Routes => Inventory::Routes::Fn(Store, Element)?,
 
 		Recipe::Manifest => Inventory::Manifest::Fn(Store, Element)?,
@@ -72,9 +72,7 @@ pub fn Fn(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 		Recipe::Replay => Projection::Replay::Fn(Store, Element)?,
 
 		Recipe::Family(Name) => Projection::Family::Fn(Store, Element, Name)?,
-	};
-
-	Ok(Text)
+	})
 }
 
 use std::path::Path;

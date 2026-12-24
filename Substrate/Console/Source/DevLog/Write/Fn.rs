@@ -46,10 +46,8 @@ pub fn Fn(Tag:&str, Message:&str) {
 	}
 }
 
-use crate::DevLog::Filter::IsEnabled::Fn as IsEnabled;
-
-use crate::DevLog::Filter::IsShort::Fn as IsShort;
-
-use crate::DevLog::Path::AliasPath::Fn as AliasPath;
-
-use crate::DevLog::State::Dedup::Const as Dedup;
+use crate::DevLog::{
+	Filter::{IsEnabled::Fn as IsEnabled, IsShort::Fn as IsShort},
+	Path::AliasPath::Fn as AliasPath,
+	State::Dedup::Const as Dedup,
+};

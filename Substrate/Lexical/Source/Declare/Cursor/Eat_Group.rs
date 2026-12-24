@@ -15,5 +15,4 @@ impl<'a> super::Struct<'a> {
 	}
 }
 
-use crate::Lexeme::Piece::Tree::Group::Struct as Group;
-use crate::Lexeme::Piece::Enum as Piece;
+use crate::Lexeme::Piece::{Enum as Piece, Tree::Group::Struct as Group};

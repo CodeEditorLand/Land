@@ -5,8 +5,7 @@ pub const Const:&str = "1000000000000000";
 use Spatial::{
 	Cell::{
 		Address::Key::Fn as Key,
-		Region::Cover::Fn as Cover,
-		Region::Path_Cells::Fn as Path_Cells,
+		Region::{Cover::Fn as Cover, Path_Cells::Fn as Path_Cells},
 	},
 	Reflow::{
 		Apply::Fn as Apply,
@@ -16,6 +15,8 @@ use Spatial::{
 	},
 };
 
-use crate::Support::ChildKey::Const as Child_Key;
-use crate::Support::Record::Struct as Record;
-use crate::Support::SealOf::Fn as Seal_Of;
+use crate::Support::{
+	ChildKey::Const as Child_Key,
+	Record::Struct as Record,
+	SealOf::Fn as Seal_Of,
+};

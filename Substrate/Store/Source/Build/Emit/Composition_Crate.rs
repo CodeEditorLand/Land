@@ -22,16 +22,20 @@ pub fn Fn(
 		.filter(|Each| {
 			Each.Compiled
 				&& !Each.Feature.is_empty()
-				&& crate::Contract::Composition::Provides_Capability::Fn(Active, Each)
+				&& crate::Contract::Composition::Provides_Capability::Fn(
+					Active, Each,
+				)
 		})
 		.map(|Each| {
-			let Flag = Compositional::Cfg::Capability::Capability_Name::Fn(&Each.Feature);
+			let Flag = Compositional::Cfg::Capability::Capability_Name::Fn(
+				&Each.Feature,
+			);
 
 			quote! { #Flag }
 		})
 		.collect();
 
-	let Tokens = quote! {
+	Render::Fn(quote! {
 		pub const DIGEST:&str = #Digest;
 
 		pub const ACTIVE:&str = #ID;
@@ -43,9 +47,7 @@ pub fn Fn(
 		pub fn Has(Capability:&str) -> bool {
 			Capability.is_empty() || CAPABILITIES.iter().any(|Each| *Each == Capability)
 		}
-	};
-
-	Render::Fn(Tokens)
+	})
 }
 
 use super::*;

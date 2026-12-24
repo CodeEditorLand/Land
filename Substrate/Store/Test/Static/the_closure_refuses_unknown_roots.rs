@@ -26,7 +26,9 @@ fn Fn() {
 		.expect("DocumentService");
 
 	assert!(
-		LibraryStore::Contract::Composition::Provides_Capability::Fn(Headless, Doc),
+		LibraryStore::Contract::Composition::Provides_Capability::Fn(
+			Headless, Doc
+		),
 		"the files root provides DocumentService"
 	);
 
@@ -39,7 +41,9 @@ fn Fn() {
 	};
 
 	assert!(
-		!LibraryStore::Contract::Composition::Provides_Capability::Fn(&Unknown, Doc),
+		!LibraryStore::Contract::Composition::Provides_Capability::Fn(
+			&Unknown, Doc
+		),
 		"an unknown root provides nothing"
 	);
 
@@ -55,22 +59,23 @@ fn Fn() {
 		"DocumentService"
 	));
 
-	let Treeless = LibraryStore::Contract::Capability::Type {
-		Compiled:false,
-
-		Feature:String::from("treeless"),
-
-		ID:String::from("Treeless"),
-
-		Provided_By:String::from("Store"),
-
-		Tokens:Vec::new(),
-
-		Tree:String::new(),
-	};
-
 	assert!(
-		!LibraryStore::Contract::Composition::Provides_Capability::Fn(&Unknown, &Treeless),
+		!LibraryStore::Contract::Composition::Provides_Capability::Fn(
+			&Unknown,
+			&LibraryStore::Contract::Capability::Type {
+				Compiled:false,
+
+				Feature:String::from("treeless"),
+
+				ID:String::from("Treeless"),
+
+				Provided_By:String::from("Store"),
+
+				Tokens:Vec::new(),
+
+				Tree:String::new(),
+			}
+		),
 		"a capability without a tree is not provided by roots"
 	);
 

@@ -8,7 +8,10 @@ fn Fn() {
 
 	let _Release = Fixture.Put("release", "Rest");
 
-	assert_eq!(Constructive::Requirement::Binary::Fn("Rest", &Fixture.Root, false), Debug);
+	assert_eq!(
+		Constructive::Requirement::Binary::Fn("Rest", &Fixture.Root, false),
+		Debug
+	);
 }
 
 use std::path::PathBuf;

@@ -1,7 +1,5 @@
 //! # Environment::Prewarm::Prewarm_Rows: Prewarm_Rows
 
-
-
 /// The rows pre-warmed into `cargo:rustc-env` and the generated module.
 pub fn Fn(
 	Environment:&BBTreeMap<String, String>,

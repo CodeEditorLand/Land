@@ -1,13 +1,17 @@
 //! # Syntactic::TypeScript::Machine::Convert::From_Expression: From_Expression
 
 /// Read one rendered expression back into a model value.
-pub(in crate::TypeScript::Machine) fn Fn(Each:&Expression<'_>) -> Option<Model::Value::Enum> {
+pub(in crate::TypeScript::Machine) fn Fn(
+	Each:&Expression<'_>,
+) -> Option<Model::Value::Enum> {
 	match Each {
 		Expression::StringLiteral(One) => {
 			Some(Model::Value::Enum::String(One.value.as_str()?.to_string()))
 		},
 
-		Expression::BooleanLiteral(One) => Some(Model::Value::Enum::Bool(One.value)),
+		Expression::BooleanLiteral(One) => {
+			Some(Model::Value::Enum::Bool(One.value))
+		},
 
 		Expression::NullLiteral(_) => Some(Model::Value::Enum::Null),
 
@@ -42,6 +46,7 @@ pub(in crate::TypeScript::Machine) fn Fn(Each:&Expression<'_>) -> Option<Model::
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -71,8 +76,12 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Convert::Is_Const::Fn as Is_Const;
-use crate::TypeScript::Machine::Convert::From_Type::Fn as From_Type;
-use crate::TypeScript::Machine::Convert::From_Array::Fn as From_Array;
-use crate::TypeScript::Machine::Convert::From_Object::Fn as From_Object;
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::{
+	Machine::Convert::{
+		From_Array::Fn as From_Array,
+		From_Object::Fn as From_Object,
+		From_Type::Fn as From_Type,
+		Is_Const::Fn as Is_Const,
+	},
+	Model,
+};

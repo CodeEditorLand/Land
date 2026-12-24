@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Markdown::Table::Format::Fn` MUST pad every pipe-table cell to its
-//!   column width and rebuild the delimiter row.
+//! - `Markdown::Table::Format::Fn` MUST pad every pipe-table cell to its column
+//!   width and rebuild the delimiter row.
 
 /// `Markdown::Table::Format::Fn` pads pipe tables to their column widths.
 #[test]

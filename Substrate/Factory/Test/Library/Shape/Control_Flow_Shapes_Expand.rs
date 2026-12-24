@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Take_Ok_Or`, `Take_Ok`, `Take_Some_Or`, `Let_Some` and `Guard` expand
-//!   to their `match`, `let ... else` and `if !` forms.
+//! - `Take_Ok_Or`, `Take_Ok`, `Take_Some_Or`, `Let_Some` and `Guard` expand to
+//!   their `match`, `let ... else` and `if !` forms.
 
 #[test]
 fn Fn() {
@@ -87,5 +87,4 @@ fn f(Empty:bool) -> Result<(), String> {
 	);
 }
 
-use crate::Support::Expand_Only::Fn as Expand_Only;
-use crate::Support::Has::Fn as Has;
+use crate::Support::{Expand_Only::Fn as Expand_Only, Has::Fn as Has};

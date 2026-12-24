@@ -5,8 +5,8 @@
 //! - Every `Record::Word::Enum` MUST round-trip through `Name()`/`Parse()`.
 //! - `Record::Text::Fn(<Word>, <Fields>)` MUST render a tab-separated one-line
 //!   record with cleaned fields; `Record::Nested::Fn` MUST prefix a tab;
-//!   `Record::Refused::Fn` MUST render the
-//!   `warn\t<Subject>\t<Word>\t<Detail>` form.
+//!   `Record::Refused::Fn` MUST render the `warn\t<Subject>\t<Word>\t<Detail>`
+//!   form.
 //! - `Field::Clean::Fn(<Text>)` MUST collapse tabs, newlines and carriage
 //!   returns to single spaces; `Record::Join::Fn(<Kind>, <Fields>)` MUST join
 //!   kind and fields with tabs.

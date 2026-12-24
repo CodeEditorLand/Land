@@ -18,6 +18,8 @@ fn Fn() {
 	);
 }
 
-use crate::{Lexeme::Render, Pipeline::Compile};
-
-use crate::Test::Support::Fold::Fn as Fold;
+use crate::{
+	Lexeme::Render,
+	Pipeline::Compile,
+	Test::Support::Fold::Fn as Fold,
+};

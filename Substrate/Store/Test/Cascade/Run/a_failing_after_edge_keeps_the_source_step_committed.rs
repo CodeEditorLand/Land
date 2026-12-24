@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `a_failing_after_edge_keeps_the_source_step_committed` case as authored.
+//! - `Fn` pins the `a_failing_after_edge_keeps_the_source_step_committed` case
+//!   as authored.
 
 #[test]
 fn Fn() {
@@ -19,19 +20,19 @@ fn Fn() {
 
 	assert!(Why.contains("Nope::Run"), "names the failing target: {Why}");
 
-	let Reduction = LibraryStore::Flow::Reduction::Latest::Fn(&At, "Tree::Derive")
-		.expect("reduction");
-
 	assert!(
-		Reduction > 0,
+		LibraryStore::Flow::Reduction::Latest::Fn(&At, "Tree::Derive")
+			.expect("reduction")
+			> 0,
 		"the source step committed before the After edge failed"
 	);
 
 	let _ = std::fs::remove_file(&At);
 }
 
-use LibraryStore::Flow::Cascade;
-use LibraryStore::Flow::Connection;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Cascade::Edge::Fn as Edge;
-use crate::Support::Flow::Cascade::Seed::Fn as Seed;
+use LibraryStore::Flow::{Cascade, Connection};
+
+use crate::Support::{
+	Flow::Cascade::{Edge::Fn as Edge, Seed::Fn as Seed},
+	Shared::Scratch::Fn as Scratch,
+};

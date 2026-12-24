@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Struct::Contains(<Item>) -> bool`: true iff an equal item is present
-//!   (`T: PartialEq`).
+//! - `Struct::Contains(<Item>) -> bool`: true iff an equal item is present (`T:
+//!   PartialEq`).
 //!
 //! ## Limits
 //!

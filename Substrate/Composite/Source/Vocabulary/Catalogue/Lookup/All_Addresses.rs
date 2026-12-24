@@ -11,6 +11,10 @@ pub fn Fn() -> Vec<String> {
 	Out
 }
 
-use crate::Material::Addresses::Fn as Addresses;
-use crate::Vocabulary::Catalogue::Division::Enum as Division;
-use crate::Vocabulary::Predicate::Compose::All::Struct as All;
+use crate::{
+	Material::Addresses::Fn as Addresses,
+	Vocabulary::{
+		Catalogue::Division::Enum as Division,
+		Predicate::Compose::All::Struct as All,
+	},
+};

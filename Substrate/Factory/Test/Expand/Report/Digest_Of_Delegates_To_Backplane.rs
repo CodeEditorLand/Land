@@ -11,6 +11,7 @@ fn Fn() {
 		Report::DigestOf::Fn("abc"),
 		Compositional::Graph::Fold::Digest_Of::Fn("abc")
 	);
+
 	assert_eq!(
 		Report::DigestOf::Fn(""),
 		Compositional::Graph::Fold::Digest_Of::Fn("")

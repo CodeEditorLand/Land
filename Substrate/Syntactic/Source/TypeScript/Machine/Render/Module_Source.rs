@@ -1,7 +1,9 @@
 //! # Syntactic::TypeScript::Machine::Render::Module_Source: Module_Source
 
 /// Build the parse skeleton source for one generated module.
-pub(in crate::TypeScript::Machine) fn Fn(Module:&Model::Module::Struct) -> Result<String, String> {
+pub(in crate::TypeScript::Machine) fn Fn(
+	Module:&Model::Module::Struct,
+) -> Result<String, String> {
 	let mut Text = String::new();
 
 	let mut Previous = false;
@@ -84,6 +86,7 @@ pub(in crate::TypeScript::Machine) fn Fn(Module:&Model::Module::Struct) -> Resul
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -113,7 +116,11 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Render::Declaration_Source::Fn as Declaration_Source;
-use crate::TypeScript::Machine::Entry::Module::Fn as Module;
-use crate::TypeScript::Machine::Read::Declaration::Fn as Declaration;
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::{
+	Machine::{
+		Entry::Module::Fn as Module,
+		Read::Declaration::Fn as Declaration,
+		Render::Declaration_Source::Fn as Declaration_Source,
+	},
+	Model,
+};

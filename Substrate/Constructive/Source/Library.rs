@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Requirement::Declaration::Records::Fn()` MUST declare every build invariant
-//!   with a subject and a gate, projected to
+//! - `Requirement::Declaration::Records::Fn()` MUST declare every build
+//!   invariant with a subject and a gate, projected to
 //!   `Substrate/Constructive/Model/Requirement.md`.
 //! - A requirement without a subject or a gate MUST be refused by the
 //!   declaration.

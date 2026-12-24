@@ -72,6 +72,7 @@ use proc_macro2::{
 };
 use quote::quote;
 
-use crate::Is_Punct::Fn as Is_Punct;
-
-use crate::Nested_Attribute::Fn as Nested_Attribute;
+use crate::{
+	Is_Punct::Fn as Is_Punct,
+	Nested_Attribute::Fn as Nested_Attribute,
+};

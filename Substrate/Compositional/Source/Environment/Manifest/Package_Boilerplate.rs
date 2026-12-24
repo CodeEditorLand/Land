@@ -20,6 +20,7 @@ use std::path::{Path, PathBuf};
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use quote::quote;
 
-use crate::Build::Build::Struct as Build;
-
-use crate::Environment::Manifest::Manifest_Version::Fn as Manifest_Version;
+use crate::{
+	Build::Build::Struct as Build,
+	Environment::Manifest::Manifest_Version::Fn as Manifest_Version,
+};

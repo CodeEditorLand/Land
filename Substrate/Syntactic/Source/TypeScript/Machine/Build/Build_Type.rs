@@ -58,8 +58,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 				oxc_allocator::Vec::new_in(&Builder);
 
 			for Each in Items {
-				Elements
-					.push(TSTupleElement::from(Fn(Each, Allocator)?));
+				Elements.push(TSTupleElement::from(Fn(Each, Allocator)?));
 			}
 
 			Ok(TSType::new_ts_tuple_type(SPAN, Elements, &Builder))
@@ -90,6 +89,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -119,5 +119,4 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Build::Parse_Type::Fn as Parse_Type;
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::{Machine::Build::Parse_Type::Fn as Parse_Type, Model};

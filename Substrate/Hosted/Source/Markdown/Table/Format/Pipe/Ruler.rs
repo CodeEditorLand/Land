@@ -12,6 +12,7 @@
 /// The delimiter row, rebuilt at each column's width.
 pub(in crate::Markdown::Table::Format) fn Fn(
 	Marker:&[crate::Markdown::Table::Align::Enum],
+
 	Widths:&[usize],
 ) -> String {
 	crate::Markdown::Table::Rule::Fn(Marker, Widths)

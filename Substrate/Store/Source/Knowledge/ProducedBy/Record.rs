@@ -16,12 +16,10 @@ pub fn Fn(
 
 	Lock_Digest:&str,
 ) -> Result<Type, String> {
-	let Digest = crate::Runtime::Publish::Digest::Fn(Binary)?;
-
 	let Row = Type {
 		Artifact:Artifact.to_string(),
 
-		Binary_Digest:Digest,
+		Binary_Digest:crate::Runtime::Publish::Digest::Fn(Binary)?,
 
 		ID:format!("{Artifact}/{Producer}"),
 

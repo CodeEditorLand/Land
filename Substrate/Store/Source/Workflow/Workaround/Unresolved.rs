@@ -24,7 +24,7 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<String>, String> {
 			continue;
 		};
 
-		let Known = match Family {
+		if !(match Family {
 			"Obligation" => Obligations.iter().any(|One| One.ID == ID),
 
 			"Need" => Needs.iter().any(|One| One.Tool == ID),
@@ -32,9 +32,7 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<String>, String> {
 			"Decision" => Decisions.iter().any(|One| One.ID == ID),
 
 			_ => false,
-		};
-
-		if !Known {
+		}) {
 			Out.push(format!(
 				"{}: cause `{}` does not resolve",
 				Each.ID, Each.Cause

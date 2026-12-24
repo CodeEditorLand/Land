@@ -50,7 +50,8 @@ mod Test;
 pub fn T(Input:TokenStream) -> TokenStream {
 	let Stream = Stream::from(Input);
 
-	match Compile::Fn::Fn().and_then(|Table| Table.Expand(&From_Stream(Stream))) {
+	match Compile::Fn::Fn().and_then(|Table| Table.Expand(&From_Stream(Stream)))
+	{
 		Ok(Output) => To_Stream(&Output).into(),
 
 		Err(Why) => Error::Fn(Why),

@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Parse(<Text>) -> Option<Self>` MUST parse a cue from its single-line
-//!   text form.
+//! - `Parse(<Text>) -> Option<Self>` MUST parse a cue from its single-line text
+//!   form.
 //!
 //! ## Limits
 //!

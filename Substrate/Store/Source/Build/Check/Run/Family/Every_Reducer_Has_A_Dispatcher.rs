@@ -18,7 +18,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// registered id that fails only when someone runs it. The dispatcher is
 	// the `Reducer::Run::Inner` match: a Store reducer's id appears there as a
 	// match arm (`"ID" =>`), which the declaration tuple does not contain.
-	const Reducer_Source:&str = include_str!("../../../../Flow/Reducer/Run/Inner.rs");
+	const Reducer_Source:&str =
+		include_str!("../../../../Flow/Reducer/Run/Inner.rs");
 
 	for Declared in crate::Flow::Reducer::Defaults() {
 		if Declared.Element != "Store" {
@@ -40,5 +41,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
+use super::super::super::super::{
+	Diagnostic::Struct as Diagnostic,
+	One::Fn as One,
+};

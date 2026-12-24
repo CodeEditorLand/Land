@@ -8,4 +8,5 @@ impl Trait for String {
 
 use proc_macro2::TokenStream;
 use quote::quote;
+
 use super::Trait;

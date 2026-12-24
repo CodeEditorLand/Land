@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `derive_folds_primary_and_unique_columns_into_indexes` case as authored.
+//! - `Fn` pins the `derive_folds_primary_and_unique_columns_into_indexes` case
+//!   as authored.
 
 #[test]
 fn Fn() {
@@ -21,23 +22,27 @@ fn Fn() {
 
 	assert!(Primary.unwrap().Unique);
 
-	let Unique = Rows.iter().find(|Each| Each.Name == "Position/Unique/column");
+	assert!(
+		Rows.iter()
+			.find(|Each| Each.Name == "Position/Unique/column")
+			.is_some()
+	);
 
-	assert!(Unique.is_some());
+	assert_eq!(Index::Write(&At, &Rows).expect("write indexes"), 2);
 
-	let Count = Index::Write(&At, &Rows).expect("write indexes");
-
-	assert_eq!(Count, 2);
-
-	let For = Index::For_Table::Fn(&At, "Position").expect("for table");
-
-	assert_eq!(For.len(), 2);
+	assert_eq!(
+		Index::For_Table::Fn(&At, "Position").expect("for table").len(),
+		2
+	);
 
 	let _ = std::fs::remove_file(&At);
 }
 
 use std::path::PathBuf;
-use LibraryStore::Projection::Column;
-use LibraryStore::Projection::Index;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Projection::Index::Row::Fn as Row;
+
+use LibraryStore::Projection::{Column, Index};
+
+use crate::Support::{
+	Projection::Index::Row::Fn as Row,
+	Shared::Scratch::Fn as Scratch,
+};

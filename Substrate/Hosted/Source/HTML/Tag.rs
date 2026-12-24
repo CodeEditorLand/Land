@@ -13,7 +13,9 @@
 /// Renders one element with ordered attributes and raw child markup.
 pub fn Fn(
 	Tag:&str,
+
 	Attrs:&[super::Attribute::Struct],
+
 	Children:&str,
 ) -> String {
 	let mut Out = String::new();

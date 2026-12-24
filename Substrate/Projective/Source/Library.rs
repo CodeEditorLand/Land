@@ -6,8 +6,9 @@
 //!   `Hosted::File::Write_Changed` and MUST refuse an empty file name.
 //! - `Gate(<Dir>, <File>, <Expected>)` MUST refuse a missing or stale
 //!   projection and MUST name both digests.
-//! - `Digest_Of(<Text>)` MUST delegate to `Compositional::Graph::Fold::Digest_Of::Fn`;
-//!   `Hex(<Bytes>)` MUST return lowercase hex.
+//! - `Digest_Of(<Text>)` MUST delegate to
+//!   `Compositional::Graph::Fold::Digest_Of::Fn`; `Hex(<Bytes>)` MUST return
+//!   lowercase hex.
 //!
 //! ## Limits
 //!

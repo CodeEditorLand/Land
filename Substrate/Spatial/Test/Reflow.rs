@@ -13,7 +13,8 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-//! Schema index: declares the test leaves under `Reflow/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Reflow/`; each leaf owns one
+//! test.
 
 #[path = "Reflow/Apply_Recomputes_The_Cover_And_Reseals_Without_Mutating_Input.rs"]
 pub mod Apply_Recomputes_The_Cover_And_Reseals_Without_Mutating_Input;

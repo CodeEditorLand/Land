@@ -34,8 +34,11 @@ pub fn Fn(Value:&[Piece], Shape:&Declaration) -> Vec<Piece> {
 	Trimmed
 }
 
-use crate::Declare::Block::Declaration::Struct as Declaration;
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
-use crate::Lexeme::Piece::Text::Normalize::Fn as Normalize;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Declare::Folder::Hole as Hole;
+use crate::{
+	Declare::{Block::Declaration::Struct as Declaration, Folder::Hole},
+	Lexeme::Piece::{
+		Enum as Piece,
+		Text::Normalize::Fn as Normalize,
+		Token::Kind::Enum as Kind,
+	},
+};

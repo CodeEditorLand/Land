@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `advance_refuses_an_empty_digest_on_ran_or_settled` case as authored.
+//! - `Fn` pins the `advance_refuses_an_empty_digest_on_ran_or_settled` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -36,7 +37,11 @@ fn Fn() {
 	);
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Planned::Fn as Planned;
-use crate::Support::Interface::Export::Settled::Fn as Settled;
-use crate::Support::Interface::Export::Ran::Fn as Ran;
+use crate::Support::{
+	Interface::Export::{
+		Planned::Fn as Planned,
+		Ran::Fn as Ran,
+		Settled::Fn as Settled,
+	},
+	Shared::Fixture::Struct as Fixture,
+};

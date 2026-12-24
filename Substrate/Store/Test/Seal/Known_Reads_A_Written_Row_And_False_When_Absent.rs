@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `Known_Reads_A_Written_Row_And_False_When_Absent` case as authored.
+//! - `Fn` pins the `Known_Reads_A_Written_Row_And_False_When_Absent` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -22,12 +23,17 @@ fn Fn() {
 		"channel-registration"
 	));
 
-	assert!(!Seal::Known(&At, Tabular::Storage::Table::Host::Surface::Mechanism::Const, "nowhere"));
+	assert!(!Seal::Known(
+		&At,
+		Tabular::Storage::Table::Host::Surface::Mechanism::Const,
+		"nowhere"
+	));
 
 	let _ = std::fs::remove_file(&At);
 }
 
 use std::path::Path;
-use LibraryStore::Inventory::Mechanism;
-use LibraryStore::Foundation::Seal;
+
+use LibraryStore::{Foundation::Seal, Inventory::Mechanism};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

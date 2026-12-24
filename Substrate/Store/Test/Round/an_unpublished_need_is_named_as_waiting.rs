@@ -30,6 +30,7 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use redb::{ReadableDatabase, ReadableTable};
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Need::Fn as Need;
+
+use crate::Support::Shared::{Fixture::Struct as Fixture, Need::Fn as Need};

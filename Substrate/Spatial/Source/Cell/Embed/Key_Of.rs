@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Text>, <Levels>) -> String` MUST return the canonical 16-hex cell
-//!   key of `Text` at `Levels` levels under the face-0 root.
+//! - `Fn(<Text>, <Levels>) -> String` MUST return the canonical 16-hex cell key
+//!   of `Text` at `Levels` levels under the face-0 root.
 //!
 //! ## Limits
 //!

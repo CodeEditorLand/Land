@@ -89,8 +89,9 @@ use proc_macro2::{
 	TokenTree as Pm_Tree,
 };
 
-use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
-use crate::Lexeme::Piece::Token::Leaf::Struct as Leaf;
-use crate::Lexeme::Piece::Tree::Group::Struct as Group;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Lexeme::Piece::Text::Next_Is_Punct::Fn as Next_Is_Punct;
+use crate::Lexeme::Piece::{
+	Enum as Piece,
+	Text::Next_Is_Punct::Fn as Next_Is_Punct,
+	Token::{Delimiter::Enum as Delimiter, Leaf::Struct as Leaf},
+	Tree::Group::Struct as Group,
+};

@@ -1,10 +1,10 @@
 //! # LibraryStore::Contract::Feature::Derive
 
-/// Derive Feature rows from the VSCode declarations (`LibraryStore::Contract::Schema`)
-/// and the capabilities/routes the build already records. The VSCode type is
-/// the power source: a capability id is resolved to a declaration named `ID` or
-/// `I{ID}`; when none exists the row is kept with an empty `Type` (a named
-/// hole).
+/// Derive Feature rows from the VSCode declarations
+/// (`LibraryStore::Contract::Schema`) and the capabilities/routes the build
+/// already records. The VSCode type is the power source: a capability id is
+/// resolved to a declaration named `ID` or `I{ID}`; when none exists the row is
+/// kept with an empty `Type` (a named hole).
 pub fn Fn(Store:&Path) -> Result<Vec<Type>, String> {
 	let Capabilities = crate::Contract::Capability::Read(Store)?;
 
@@ -19,8 +19,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Type>, String> {
 	let Schema_By_Name:BBTreeMap<&str, &crate::Contract::Schema::Type> =
 		Schema.iter().map(|Each| (Each.Name.as_str(), Each)).collect();
 
-	let mut Routes_By_Capability:BBTreeMap<&str, Vec<&crate::Contract::Route::Type>> =
-		BBTreeMap::new();
+	let mut Routes_By_Capability:BBTreeMap<
+		&str,
+		Vec<&crate::Contract::Route::Type>,
+	> = BBTreeMap::new();
 
 	for Route in &Routes {
 		Routes_By_Capability
@@ -38,11 +40,12 @@ pub fn Fn(Store:&Path) -> Result<Vec<Type>, String> {
 			.map(|(_, List)| List.to_vec())
 			|> Default);
 
-		let Named = |Spelling:String| -> Option<&crate::Contract::Schema::Type> {
-			Schema_By_Name.get(Spelling.as_str()).copied()
-		};
+		let Named =
+			|Spelling:String| -> Option<&crate::Contract::Schema::Type> {
+				Schema_By_Name.get(Spelling.as_str()).copied()
+			};
 
-		let Found = Aliases
+		let (Type, Element) = match Aliases
 			.iter()
 			.find_map(|Alias| Schema_By_Name.get(*Alias).copied())
 			.or_else(|| {
@@ -52,9 +55,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Type>, String> {
 			.or_else(|| {
 				Named(format!("{}Service", Capability.ID))
 					.or_else(|| Named(format!("I{}Service", Capability.ID)))
-			});
-
-		let (Type, Element) = match Found {
+			}) {
 			Some(One) => {
 				let Element = if One.Module.starts_with("vs/workbench/api") {
 					"Rest"

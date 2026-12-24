@@ -4,16 +4,17 @@
 //!
 //! - `Fn(Source:&str, FilePath:&str, Options:&Contract::Options::Struct) ->
 //!   Contract::Result::Type<Option<String>>`: inline the text by
-//!   `Contract::Language::Of::Fn`: `Rust` runs `Transform::Apply::Preserve::Fn`;
-//!   any script kind runs `Stage::TypeScript::Fn::Fn`; any other extension
-//!   returns `Ok(None)`.
+//!   `Contract::Language::Of::Fn`: `Rust` runs
+//!   `Transform::Apply::Preserve::Fn`; any script kind runs
+//!   `Stage::TypeScript::Fn::Fn`; any other extension returns `Ok(None)`.
 //! - `Checked::Fn(..., Validate:Stage::TypeScript::Validator::Type) ->
 //!   Contract::Result::Type<Option<String>>`: the same with the script
 //!   error-count guard through `Stage::TypeScript::Checked::Fn`.
 //! - `MUST` return `Ok(None)` when the text already has no eligible binding
 //!   (mechanism: both branches return `Option`).
 //! - Refuses a parse failure as `Contract::Error::Enum::Parse` for Rust and
-//!   `Contract::Error::Enum::Script` for a script (mechanism: `Contract::Result`).
+//!   `Contract::Error::Enum::Script` for a script (mechanism:
+//!   `Contract::Result`).
 //!
 //! ## Limits
 //!
@@ -51,10 +52,7 @@ pub fn Fn(
 			| crate::Contract::Language::Enum::TSX
 			| crate::Contract::Language::Enum::JS
 			| crate::Contract::Language::Enum::JSX,
-		) => {
-			TypeScript::Fn::Fn(Source, FilePath, Options)
-				.map(|(Text, _)| Text)
-		},
+		) => TypeScript::Fn::Fn(Source, FilePath, Options).map(|(Text, _)| Text),
 
 		None => Ok(None),
 	}
@@ -64,5 +62,7 @@ pub mod Checked;
 
 mod Stamp;
 
-use crate::Contract::{Options, Result};
-use crate::Stage::TypeScript;
+use crate::{
+	Contract::{Options, Result},
+	Stage::TypeScript,
+};

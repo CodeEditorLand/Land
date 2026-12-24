@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `plan_derives_one_pending_step_per_export_hook_in_order` case as authored.
+//! - `Fn` pins the `plan_derives_one_pending_step_per_export_hook_in_order`
+//!   case as authored.
 
 #[test]
 fn Fn() {
@@ -11,9 +12,12 @@ fn Fn() {
 		.find(|Each| Each.ID == "Procedure/Export")
 		.expect("the export port is declared");
 
-	let Steps =
-		LibraryStore::Workflow::Procedure::Plan::Fn(&Port, "debug-mountain", "input-abc")
-			.expect("plans the export steps");
+	let Steps = LibraryStore::Workflow::Procedure::Plan::Fn(
+		&Port,
+		"debug-mountain",
+		"input-abc",
+	)
+	.expect("plans the export steps");
 
 	assert_eq!(
 		Steps.iter().map(|Each| Each.ID.as_str()).collect::<Vec<_>>(),

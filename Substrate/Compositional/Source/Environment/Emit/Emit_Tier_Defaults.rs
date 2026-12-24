@@ -46,7 +46,10 @@ use std::path::{Path, PathBuf};
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use quote::quote;
 
-use crate::Build::Build::Struct as Build;
-
-use crate::Environment::Root::Land_Root::Fn as Land_Root;
-use crate::Environment::Parse::Apply_Strict::Fn as Apply_Strict;
+use crate::{
+	Build::Build::Struct as Build,
+	Environment::{
+		Parse::Apply_Strict::Fn as Apply_Strict,
+		Root::Land_Root::Fn as Land_Root,
+	},
+};

@@ -2,7 +2,10 @@
 
 /// Collect every `L ! { ... }` group in a token stream, including nested
 /// groups.
-pub(in crate::Pipeline::Compile) fn Fn(Stream:&Stream, Output:&mut Vec<Pm_Group>) {
+pub(in crate::Pipeline::Compile) fn Fn(
+	Stream:&Stream,
+	Output:&mut Vec<Pm_Group>,
+) {
 	let Tokens:Vec<TokenTree> = Stream.clone().into_iter().collect();
 
 	let mut Index = 0usize;

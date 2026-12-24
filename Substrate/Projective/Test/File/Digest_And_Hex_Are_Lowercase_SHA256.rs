@@ -26,6 +26,4 @@ fn Fn() {
 	assert_eq!(Hex(&[0x00, 0x0A, 0xFF]), "000aff");
 }
 
-use Projective::File::Digest_Of::Fn as Digest_Of;
-
-use Projective::File::Hex::Fn as Hex;
+use Projective::File::{Digest_Of::Fn as Digest_Of, Hex::Fn as Hex};

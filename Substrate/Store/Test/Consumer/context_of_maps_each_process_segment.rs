@@ -7,12 +7,16 @@
 #[test]
 fn Fn() {
 	assert_eq!(
-		LibraryStore::Projection::Consumer::Context_Of::Fn("vs/platform/x/node/y.ts"),
+		LibraryStore::Projection::Consumer::Context_Of::Fn(
+			"vs/platform/x/node/y.ts"
+		),
 		"node"
 	);
 
 	assert_eq!(
-		LibraryStore::Projection::Consumer::Context_Of::Fn("vs/code/electron-main/main.ts"),
+		LibraryStore::Projection::Consumer::Context_Of::Fn(
+			"vs/code/electron-main/main.ts"
+		),
 		"electron-main"
 	);
 

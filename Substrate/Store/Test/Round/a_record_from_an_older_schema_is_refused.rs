@@ -21,8 +21,11 @@ fn Fn() {
 		let Write = Inner.begin_write().expect("write");
 
 		{
-			let mut At =
-				Write.open_table(Tabular::Storage::Table::Structure::Record::Artefact::Const).expect("table");
+			let mut At = Write
+				.open_table(
+					Tabular::Storage::Table::Structure::Record::Artefact::Const,
+				)
+				.expect("table");
 
 			At.insert("Rest/Tree", &br#"{"Schema":"Land.Knowledge.Artefact/1","Element":"Rest","Kind":"Tree","At":"../Rest/Target/Microsoft/VSCode","Digest":"y","Variant":""}"#[..]).expect("insert");
 		}
@@ -42,5 +45,7 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use redb::{ReadableDatabase, ReadableTable};
+
 use crate::Support::Shared::Fixture::Struct as Fixture;

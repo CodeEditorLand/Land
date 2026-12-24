@@ -18,6 +18,10 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use LibraryStore::Lifecycle::State;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Lifecycle::State::Start::Fn as Start;
+
+use crate::Support::{
+	Lifecycle::State::Start::Fn as Start,
+	Shared::Scratch::Fn as Scratch,
+};

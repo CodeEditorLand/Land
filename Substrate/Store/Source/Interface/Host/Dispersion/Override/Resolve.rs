@@ -18,9 +18,14 @@ pub fn Fn(
 		.collect();
 
 	if Matches.is_empty() {
-		let Provider = crate::Interface::Host::Dispersion::Provider::Active::Fn(Contract, Providers)?;
+		let Provider =
+			crate::Interface::Host::Dispersion::Provider::Active::Fn(
+				Contract, Providers,
+			)?;
 
-		let Expr = crate::Interface::Host::Dispersion::Provider::Binding::Fn(Provider, Port)?;
+		let Expr = crate::Interface::Host::Dispersion::Provider::Binding::Fn(
+			Provider, Port,
+		)?;
 
 		return Ok((Provider.ID.clone(), Expr));
 	}
@@ -59,7 +64,9 @@ pub fn Fn(
 		));
 	}
 
-	let Expr = crate::Interface::Host::Dispersion::Provider::Binding::Fn(Provider, Port)?;
+	let Expr = crate::Interface::Host::Dispersion::Provider::Binding::Fn(
+		Provider, Port,
+	)?;
 
 	Ok((Provider.ID.clone(), Expr))
 }

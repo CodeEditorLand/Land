@@ -16,18 +16,17 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Every non-empty family records its canonical digest in Metadata.
 	for Family in crate::Foundation::Family::All::Fn() {
-		let Rows = (Family.Count)(Store).unwrap_or(0);
-
-		if Rows == 0 {
+		if (Family.Count)(Store).unwrap_or(0) == 0 {
 			continue;
 		}
 
-		let Actual =
-			S!(crate::Foundation::Family::Table_Digest::Fn(Store, Family.Name) |> Default);
+		let Actual = S!(crate::Foundation::Family::Table_Digest::Fn(Store, Family.Name) |> Default);
 
 		let Key = Family.Projection.unwrap_or(Family.Name);
 
-		match crate::Foundation::Family::Stored_Digest::Fn(Store, Key).unwrap_or(None) {
+		match crate::Foundation::Family::Stored_Digest::Fn(Store, Key)
+			.unwrap_or(None)
+		{
 			Some(Stored) if Stored == Actual => {},
 
 			Some(Stored) => {
@@ -58,5 +57,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
+use super::super::super::super::{
+	Diagnostic::Struct as Diagnostic,
+	One::Fn as One,
+};

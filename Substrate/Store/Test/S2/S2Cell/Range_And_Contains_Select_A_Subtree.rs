@@ -8,7 +8,8 @@
 fn Fn() {
 	let Root = 1u64 << 60;
 
-	let Child = Spatial::Cell::Tree::Child::Fn(Root, 2).expect("root has children");
+	let Child =
+		Spatial::Cell::Tree::Child::Fn(Root, 2).expect("root has children");
 
 	let Grandchild =
 		Spatial::Cell::Tree::Child::Fn(Child, 1).expect("child has children");
@@ -49,7 +50,8 @@ fn Fn() {
 
 	assert_eq!(Root_Max, "1fffffffffffffff");
 
-	let (Text_Min, Text_Max) = Spatial::Cell::Tree::Range_Of::Fn("RendererMain", 1);
+	let (Text_Min, Text_Max) =
+		Spatial::Cell::Tree::Range_Of::Fn("RendererMain", 1);
 
 	assert!(Text_Min <= Text_Max);
 
@@ -57,5 +59,7 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use LibraryStore::Inventory::S2;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

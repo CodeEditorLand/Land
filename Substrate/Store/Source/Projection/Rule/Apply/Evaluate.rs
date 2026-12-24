@@ -10,14 +10,12 @@ pub(super) fn Fn(
 	let mut Values:Vec<bool> = Vec::new();
 
 	for Input in &One.Inputs {
-		let Value = S!(Let_Some(States.get(Input), Value, {
+		Values.push(*S!(Let_Some(States.get(Input), Value, {
 			return Err(format!(
 				"rule `{}` names absent rail `{Input}` (Unknown refuses)",
 				One.ID
 			));
-		}));
-
-		Values.push(*Value);
+		})));
 	}
 
 	match One.Kind.as_str() {

@@ -7,7 +7,7 @@ impl Cfg {
 			.keys()
 			.map(|Name| format!("cargo:rustc-check-cfg=cfg({Name})"))
 			.collect()
-}
+	}
 }
 
 use super::Struct as Cfg;

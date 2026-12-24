@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Struct::Apply() -> <Recursor as Recursor<Fact>>::Out`: runs the recursor
-//!   on the fact and MUST return exactly
-//!   `<Recursor as Recursor<Fact>>::Apply(&Recursor, Fact)`.
+//!   on the fact and MUST return exactly `<Recursor as
+//!   Recursor<Fact>>::Apply(&Recursor, Fact)`.
 //!
 //! ## Limits
 //!

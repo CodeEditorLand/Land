@@ -18,13 +18,14 @@ fn Fn() {
 		State:String::from("On"),
 	};
 
-	LibraryStore::Flow::Rail::Write(&Fixture.Store(), &[One]).expect("write rail");
+	LibraryStore::Flow::Rail::Write(&Fixture.Store(), &[One])
+		.expect("write rail");
 
-	let First =
-		LibraryStore::Flow::Round::Advance::Fn(&Fixture.Store()).expect("first");
+	let First = LibraryStore::Flow::Round::Advance::Fn(&Fixture.Store())
+		.expect("first");
 
-	let Second =
-		LibraryStore::Flow::Round::Advance::Fn(&Fixture.Store()).expect("second");
+	let Second = LibraryStore::Flow::Round::Advance::Fn(&Fixture.Store())
+		.expect("second");
 
 	assert!(Second.Settled, "no change between the first two rounds");
 
@@ -43,15 +44,15 @@ fn Fn() {
 	LibraryStore::Flow::Rail::Write(&Fixture.Store(), &[Changed])
 		.expect("change rail");
 
-	let Third =
-		LibraryStore::Flow::Round::Advance::Fn(&Fixture.Store()).expect("third");
+	let Third = LibraryStore::Flow::Round::Advance::Fn(&Fixture.Store())
+		.expect("third");
 
 	assert!(!Third.Settled, "an in-place value change must not look settled");
 
 	assert_ne!(Third.State, Second.State);
 
-	let Fourth =
-		LibraryStore::Flow::Round::Advance::Fn(&Fixture.Store()).expect("fourth");
+	let Fourth = LibraryStore::Flow::Round::Advance::Fn(&Fixture.Store())
+		.expect("fourth");
 
 	assert!(Fourth.Settled, "a repeat with no change settles");
 

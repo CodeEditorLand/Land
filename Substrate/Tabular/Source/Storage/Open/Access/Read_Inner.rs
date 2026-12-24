@@ -1,6 +1,8 @@
 //! # Tabular::Storage::Open::Access::Read_Inner: Read_Inner
 
-pub(in crate::Storage::Open) fn Fn(Store:&Path) -> Result<ReadOnlyDatabase, String> {
+pub(in crate::Storage::Open) fn Fn(
+	Store:&Path,
+) -> Result<ReadOnlyDatabase, String> {
 	S!(Guard(
 		Store.is_file(),
 		format!(
@@ -22,4 +24,5 @@ use std::{
 	path::{Path, PathBuf},
 	sync::{Mutex, OnceLock},
 };
+
 use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};

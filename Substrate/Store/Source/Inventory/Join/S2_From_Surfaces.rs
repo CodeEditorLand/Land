@@ -58,7 +58,8 @@ pub fn Fn(Surfaces:&[Surface::Type]) -> Surface_S2 {
 				Site:Each.Source.clone(),
 			};
 
-			Invocation.Digest = S2::Family::Invocation::Digest_For::Fn(&Invocation);
+			Invocation.Digest =
+				S2::Family::Invocation::Digest_For::Fn(&Invocation);
 
 			Steps.push(ID);
 
@@ -71,15 +72,18 @@ pub fn Fn(Surfaces:&[Surface::Type]) -> Surface_S2 {
 			ID:Sequence_Id,
 
 			Path:Spatial::Cell::Embed::Key_Of_Path::Fn(&["Plane", &Plane])
-				.unwrap_or_else(|_| Spatial::Cell::Embed::Key_Of::Fn(&Plane, 1)),
+				.unwrap_or_else(|_| {
+					Spatial::Cell::Embed::Key_Of::Fn(&Plane, 1)
+				}),
 
 			Region:String::new(),
 
 			Steps,
 		};
 
-		Sequence.Region =
-			Spatial::Cell::Region::Cover::Fn(&Spatial::Cell::Region::Path_Cells::Fn(&Sequence.Path));
+		Sequence.Region = Spatial::Cell::Region::Cover::Fn(
+			&Spatial::Cell::Region::Path_Cells::Fn(&Sequence.Path),
+		);
 
 		Sequence.Digest = S2::Family::Sequence::Digest_For::Fn(&Sequence);
 

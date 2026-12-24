@@ -24,7 +24,8 @@ pub(in crate::Stage::TypeScript) fn Fn(
 			// the unguarded loop accepted is kept for one pair of checks; when
 			// it does not, the per-candidate loop refuses at the last good
 			// text, exactly as it always has.
-			let (Final, Count) = super::Loop::Fn(Source, FilePath, Options, None)?;
+			let (Final, Count) =
+				super::Loop::Fn(Source, FilePath, Options, None)?;
 
 			let Text = match Final {
 				Some(Text) => Text,

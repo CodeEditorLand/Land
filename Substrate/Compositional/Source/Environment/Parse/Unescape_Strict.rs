@@ -1,8 +1,10 @@
 //! # Environment::Parse::Unescape_Strict: Unescape_Strict
 
-
-
-pub(in crate::Environment) fn Fn(Where:&str, Key:&str, Body:&str) -> Result<String, String> {
+pub(in crate::Environment) fn Fn(
+	Where:&str,
+	Key:&str,
+	Body:&str,
+) -> Result<String, String> {
 	let mut Out = String::new();
 
 	let mut Chars = Body.chars();

@@ -14,7 +14,9 @@ pub fn Fn(Arguments:&[String]) {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
 
-	match crate::Flow::Rail::Read_Touches::Fn(std::path::Path::new(&Arguments[1])) {
+	match crate::Flow::Rail::Read_Touches::Fn(std::path::Path::new(
+		&Arguments[1],
+	)) {
 		Ok(Rows) => {
 			println!("{} touch(es)", Rows.len());
 

@@ -1,6 +1,7 @@
 //! # Eliminate::Test::Syntactic::Inlined::Basic: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Basic/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Basic/`; each leaf owns one
+//! test.
 
 #[path = "Basic/SimpleInline.rs"]
 pub mod SimpleInline;

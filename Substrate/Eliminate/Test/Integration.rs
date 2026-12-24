@@ -6,9 +6,9 @@
 //!   the transformed output equals the expected string and compiles the
 //!   transformed snippet with `rustc --edition=2024 --crate-type=lib` (skipped
 //!   with `SKIP_COMPILE=1`), so output is valid Rust, not only AST-equal.
-//! - `transform(Source:&str) -> String`: run `Transform::Apply::Preserve::Fn` with
-//!   default options and normalise the output, falling back to the normalised
-//!   original when no transformation was applied.
+//! - `transform(Source:&str) -> String`: run `Transform::Apply::Preserve::Fn`
+//!   with default options and normalise the output, falling back to the
+//!   normalised original when no transformation was applied.
 //! - `Compile(Code:&str, Label:&str)`: compile `Code` and panic on failure
 //!   unless `SKIP_COMPILE=1`.
 //! - Refuses a snippet that fails to compile or diverges from the expected
@@ -43,8 +43,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Integration/`; each leaf owns one test.
-
+//! Schema index: declares the test leaves under `Integration/`; each leaf owns
+//! one test.
 
 #[path = "Integration/BinaryParens.rs"]
 mod BinaryParens;

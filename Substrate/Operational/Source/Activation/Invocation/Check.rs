@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Check(&self) -> Result<(), String>` MUST check that the invocation is
-//!   for a valid activation and a real attempt.
+//! - `Check(&self) -> Result<(), String>` MUST check that the invocation is for
+//!   a valid activation and a real attempt.
 //!
 //! ## Limits
 //!

@@ -8,7 +8,8 @@ impl Fixture {
 	/// Create an empty store: a consumer polls a store that exists, and an
 	/// absent store is a different answer.
 	pub fn Init(&self) {
-		let _ = Tabular::Storage::Open::Access::Write::Fn(&self.Store()).expect("store");
+		let _ = Tabular::Storage::Open::Access::Write::Fn(&self.Store())
+			.expect("store");
 	}
 }
 

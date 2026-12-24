@@ -4,15 +4,7 @@
 /// enabled. This is the host-neutral observation call: any crate (a host, a
 /// probe harness, a generated stub) may emit an event here without importing
 /// another crate's diagnostics layer.
-pub fn Fn(
-	Name:&str,
-
-	Tier:&str,
-
-	Attributes:&[(&str, &str)],
-
-	Gate:bool,
-) {
+pub fn Fn(Name:&str, Tier:&str, Attributes:&[(&str, &str)], Gate:bool) {
 	let Now = Timestamp();
 
 	Span_Gated(Name, Tier, Now, Now, Attributes, None, Gate);
@@ -32,6 +24,7 @@ use std::{
 	time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-use crate::Telemetry::Emit::Traces::Span_Gated::Fn as Span_Gated;
-use crate::Telemetry::Emit::Timestamp::Fn as Timestamp;
-use crate::Telemetry::Runtime::Identity::Clock::Now::Fn as Now;
+use crate::Telemetry::{
+	Emit::{Timestamp::Fn as Timestamp, Traces::Span_Gated::Fn as Span_Gated},
+	Runtime::Identity::Clock::Now::Fn as Now,
+};

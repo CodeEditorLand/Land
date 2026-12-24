@@ -66,8 +66,11 @@ pub fn Fn(
 	Connective::Fold(Nodes, Connections)
 }
 
-use crate::Graph::Vocabulary::Node::Enum as Node;
-use crate::Graph::Vocabulary::Edge::Enum as Edge;
-use crate::Graph::Structure::Connection::Struct as Connection;
-use crate::Graph::Structure::Fold_Error::Enum as Fold_Error;
-use crate::Graph::Structure::Connective::Struct as Connective;
+use crate::Graph::{
+	Structure::{
+		Connection::Struct as Connection,
+		Connective::Struct as Connective,
+		Fold_Error::Enum as Fold_Error,
+	},
+	Vocabulary::{Edge::Enum as Edge, Node::Enum as Node},
+};

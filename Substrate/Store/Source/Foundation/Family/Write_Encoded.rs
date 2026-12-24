@@ -4,8 +4,8 @@
 /// transaction of its own when none is active.
 ///
 /// A caller already inside `Family::Txn` must use this instead of
-/// `Tabular::Storage::Open::Access::Write::Fn`: redb refuses a second open of the same store even
-/// inside the process that holds it.
+/// `Tabular::Storage::Open::Access::Write::Fn`: redb refuses a second open of
+/// the same store even inside the process that holds it.
 pub fn Fn(
 	Store:&Path,
 

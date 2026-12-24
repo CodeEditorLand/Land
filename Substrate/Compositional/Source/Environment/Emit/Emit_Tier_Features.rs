@@ -1,7 +1,5 @@
 //! # Environment::Emit::Emit_Tier_Features: Emit_Tier_Features
 
-
-
 /// Emit Cargo feature cfgs from the resolved `Tier*` values and the feature
 /// names this crate declares.
 pub fn Fn(

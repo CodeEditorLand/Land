@@ -8,7 +8,7 @@ impl Cfg {
 		}
 
 		self
-}
+	}
 }
 
 use super::Struct as Cfg;

@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences` case as authored.
+//! - `Fn` pins the `S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences`
+//!   case as authored.
 
 #[test]
 fn Fn() {
@@ -18,7 +19,9 @@ fn Fn() {
 		LibraryStore::Inventory::Surface::Type {
 			Derivation:String::from("test"),
 
-			ID:LibraryStore::Inventory::Surface::Id_Of::Fn(&Plane, &Mechanism, &Key, &Method),
+			ID:LibraryStore::Inventory::Surface::Id_Of::Fn(
+				&Plane, &Mechanism, &Key, &Method,
+			),
 
 			Key,
 
@@ -61,7 +64,11 @@ fn Fn() {
 	assert_eq!(Main.Steps.len(), 2);
 
 	assert!(
-		LibraryStore::Inventory::S2::Family::Sequence::Validate(Path::new(""), Main).is_ok(),
+		LibraryStore::Inventory::S2::Family::Sequence::Validate(
+			Path::new(""),
+			Main
+		)
+		.is_ok(),
 		"the derived sequence validates"
 	);
 
@@ -82,12 +89,16 @@ fn Fn() {
 	);
 
 	assert!(
-		LibraryStore::Inventory::S2::Family::Invocation::Validate(Path::new(""), Invocation)
-			.is_ok(),
+		LibraryStore::Inventory::S2::Family::Invocation::Validate(
+			Path::new(""),
+			Invocation
+		)
+		.is_ok(),
 		"the derived invocation validates"
 	);
 
-	let Flows = LibraryStore::Inventory::Join::Flows_From_Sequences::Fn(&S2.Sequences);
+	let Flows =
+		LibraryStore::Inventory::Join::Flows_From_Sequences::Fn(&S2.Sequences);
 
 	assert_eq!(Flows.len(), 2);
 
@@ -103,14 +114,15 @@ fn Fn() {
 	assert_eq!(Flow.Region, Main.Region);
 
 	assert!(
-		LibraryStore::Inventory::S2::Family::Flow::Validate(Path::new(""), Flow).is_ok(),
+		LibraryStore::Inventory::S2::Family::Flow::Validate(
+			Path::new(""),
+			Flow
+		)
+		.is_ok(),
 		"the derived flow validates"
 	);
 }
 
 use std::path::Path;
-use LibraryStore::Contract::Command;
-use LibraryStore::Contract::Proxy;
-use LibraryStore::Contract::Route;
-use LibraryStore::Contract::Schema;
-use LibraryStore::Contract::Service;
+
+use LibraryStore::Contract::{Command, Proxy, Route, Schema, Service};

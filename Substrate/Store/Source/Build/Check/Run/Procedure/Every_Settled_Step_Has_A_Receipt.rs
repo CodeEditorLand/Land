@@ -35,10 +35,9 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				.filter(|Each| Each.Procedure == Procedure)
 				.collect();
 
-			let Settled = !Plan.is_empty()
-				&& Plan.iter().all(|Each| Each.Outcome == "Settled");
-
-			if !Settled {
+			if !(!Plan.is_empty()
+				&& Plan.iter().all(|Each| Each.Outcome == "Settled"))
+			{
 				continue;
 			}
 
@@ -49,11 +48,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 			let Prefix:String = Digest.chars().take(12).collect();
 
-			let Found = S!(crate::Workflow::Receipt::Read(Store) |> Default)
+			if !S!(crate::Workflow::Receipt::Read(Store) |> Default)
 				.iter()
-				.any(|Each| Each.Rule == Procedure && Each.Output == Digest);
-
-			if !Found {
+				.any(|Each| Each.Rule == Procedure && Each.Output == Digest)
+			{
 				Out.push(One(
 					"Every_Settled_Step_Has_A_Receipt",
 					&format!("{Procedure}/{Prefix}"),
@@ -72,5 +70,4 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::One::Fn as One;
+use super::super::super::{Diagnostic::Struct as Diagnostic, One::Fn as One};

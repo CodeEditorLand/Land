@@ -33,21 +33,23 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			format!("product descriptor {}: {Cause}", Descriptor.display())
 		})?;
 
-		let Value:serde_json::Value =
-			serde_json::from_str(&Text).map_err(|Cause| {
-				format!("product descriptor {}: {Cause}", Descriptor.display())
-			})?;
-
-		match Value {
+		match {
+			let Eliminated:serde_json::Value = serde_json::from_str(&Text)
+				.map_err(|Cause| {
+					format!(
+						"product descriptor {}: {Cause}",
+						Descriptor.display()
+					)
+				})?;
+			Eliminated
+		} {
 			serde_json::Value::Object(Object) => {
 				for (Key, Field) in Object {
-					let Literal = serde_json::to_string(&Field)
-						.unwrap_or_else(|_| String::from("null"));
-
 					Fields.insert(
 						Key,
 						(
-							Literal,
+							serde_json::to_string(&Field)
+								.unwrap_or_else(|_| String::from("null")),
 							String::from("Element/Sky/Public/product.json"),
 						),
 					);
@@ -65,13 +67,15 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	// The env overlay: a `Product*` key names the product field it sets.
 	for Each in Envs.iter().filter(|Each| Each.Key.starts_with("Product")) {
-		let Field = S!(Take_Some_Or(Field_Of::Fn(&Each.Key), Each, continue));
-
-		let Literal = serde_json::to_string(&Each.Value)
-			.unwrap_or_else(|_| String::from("\"\""));
-
-		Fields
-			.insert(Field.to_string(), (Literal, format!("Env/{}", Each.Key)));
+		Fields.insert(
+			S!(Take_Some_Or(Field_Of::Fn(&Each.Key), Each, continue))
+				.to_string(),
+			(
+				serde_json::to_string(&Each.Value)
+					.unwrap_or_else(|_| String::from("\"\"")),
+				format!("Env/{}", Each.Key),
+			),
+		);
 	}
 
 	let mut Rows:Vec<Type> = Fields

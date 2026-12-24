@@ -8,15 +8,17 @@
 fn Fn() {
 	let At = Scratch("verify");
 
-	let First = Row(
-		"macos-arm64-desktop",
-		"Platform",
-		"vs/base/common/platform",
-		"isMacintosh",
-		"true",
-	);
-
-	Freeze::Write(&At, &[First]).expect("write freeze");
+	Freeze::Write(
+		&At,
+		&[Row(
+			"macos-arm64-desktop",
+			"Platform",
+			"vs/base/common/platform",
+			"isMacintosh",
+			"true",
+		)],
+	)
+	.expect("write freeze");
 
 	let Rows =
 		Freeze::For_Variant::Fn(&At, "macos-arm64-desktop").expect("freezes");
@@ -35,15 +37,17 @@ fn Fn() {
 
 	Lock::Verify::Fn(&At).expect("fresh lock verifies");
 
-	let Changed = Row(
-		"macos-arm64-desktop",
-		"Platform",
-		"vs/base/common/platform",
-		"isMacintosh",
-		"false",
-	);
-
-	Freeze::Write(&At, &[Changed]).expect("write changed freeze");
+	Freeze::Write(
+		&At,
+		&[Row(
+			"macos-arm64-desktop",
+			"Platform",
+			"vs/base/common/platform",
+			"isMacintosh",
+			"false",
+		)],
+	)
+	.expect("write changed freeze");
 
 	assert!(Lock::Verify::Fn(&At).is_err(), "the lock is now stale");
 
@@ -51,8 +55,10 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
-use LibraryStore::Build::Freeze;
-use LibraryStore::Build::Lock;
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Build::Freeze::Row::Fn as Row;
+
+use LibraryStore::Build::{Freeze, Lock};
+
+use crate::Support::{
+	Build::Freeze::Row::Fn as Row,
+	Shared::{Fixture::Struct as Fixture, Scratch::Fn as Scratch},
+};

@@ -22,10 +22,15 @@ pub fn Fn(Table:&Table, Input:&[Piece]) -> Result<Vec<Piece>, String> {
 
 use proc_macro2::Span;
 
-use crate::Pipeline::Expand::Call_Form::Fn as Call_Form;
-use crate::Pipeline::Expand::Call::Fn as Call;
-use crate::Pipeline::Expand::Split_Pipe::Fn as Split_Pipe;
-use crate::Pipeline::Expand::Pipe::Fn as Pipe;
-use crate::Lexeme::Piece::Text::Normalize::Fn as Normalize;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Pipeline::Table::Struct as Table;
+use crate::{
+	Lexeme::Piece::{Enum as Piece, Text::Normalize::Fn as Normalize},
+	Pipeline::{
+		Expand::{
+			Call::Fn as Call,
+			Call_Form::Fn as Call_Form,
+			Pipe::Fn as Pipe,
+			Split_Pipe::Fn as Split_Pipe,
+		},
+		Table::Struct as Table,
+	},
+};

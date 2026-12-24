@@ -98,12 +98,14 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			})
 			.collect();
 
-		let Holes:usize = Own_Schemas.iter().map(|Each| Each.Holes.len()).sum();
-
 		Out.push(Type {
 			Channels:Own_Channels,
 
-			Holes,
+			Holes:{
+				let Eliminated:usize =
+					Own_Schemas.iter().map(|Each| Each.Holes.len()).sum();
+				Eliminated
+			},
 
 			Proxies:Own_Proxies,
 
@@ -113,7 +115,9 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		});
 	}
 
-	crate::Foundation::Family::Sort_By::Fn(&mut Out, |Each| Each.Service.clone());
+	crate::Foundation::Family::Sort_By::Fn(&mut Out, |Each| {
+		Each.Service.clone()
+	});
 
 	Ok(Out)
 }

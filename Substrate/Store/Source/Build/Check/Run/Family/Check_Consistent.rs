@@ -24,7 +24,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		|> Collect);
 
 	let Declared_Checks:bbtree::unsync::BBTreeSet<String> =
-		super::super::super::super::Defaults().into_iter().map(|Each| Each.ID).collect();
+		super::super::super::super::Defaults()
+			.into_iter()
+			.map(|Each| Each.ID)
+			.collect();
 
 	for Family in crate::Foundation::Family::All::Fn() {
 		if !Declared_Checks.contains(Family.Check) {
@@ -93,5 +96,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
+use super::super::super::super::{
+	Diagnostic::Struct as Diagnostic,
+	One::Fn as One,
+};

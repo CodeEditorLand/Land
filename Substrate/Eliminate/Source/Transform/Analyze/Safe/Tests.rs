@@ -1,6 +1,7 @@
 //! # Eliminate::Transform::Analyze::Safe::Tests: the size, purity and liveness predicates
 
-//! Schema index: declares the test leaves under `Tests/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Tests/`; each leaf owns one
+//! test.
 
 #[path = "Tests/Safety.rs"]
 pub mod Safety;

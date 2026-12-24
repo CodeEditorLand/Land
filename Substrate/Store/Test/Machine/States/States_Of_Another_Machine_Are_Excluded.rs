@@ -28,10 +28,8 @@ fn Fn() {
 		);
 	}
 
-	let Window = Machine::States::Fn(&Rows, "Window");
-
 	assert_eq!(
-		Window,
+		Machine::States::Fn(&Rows, "Window"),
 		vec![
 			String::from("Absent"),
 			String::from("Closed"),
@@ -44,4 +42,5 @@ fn Fn() {
 }
 
 use LibraryStore::Lifecycle::Machine;
+
 use crate::Support::Lifecycle::Machine::Row::Fn as Row;

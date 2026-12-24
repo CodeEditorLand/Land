@@ -60,10 +60,10 @@ pub fn Fn(
 	}
 
 	for Each in Shapes {
-		let Expected =
-			Spatial::Cell::Region::Cover::Fn(&Spatial::Cell::Region::Path_Cells::Fn(&Each.Path));
-
-		if Each.Region != Expected {
+		if Each.Region
+			!= Spatial::Cell::Region::Cover::Fn(
+				&Spatial::Cell::Region::Path_Cells::Fn(&Each.Path),
+			) {
 			Issues.push(format!(
 				"shape `{}` cover disagrees with its path",
 				Each.ID

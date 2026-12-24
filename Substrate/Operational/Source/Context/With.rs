@@ -2,10 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn<T>(Context, Work) -> Result<T, String>` MUST run `Work` with
-//!   `Context` as the current invocation context, restoring the previous one
-//!   afterwards; the deterministic generator's draw counter starts at zero for
-//!   the scope.
+//! - `Fn<T>(Context, Work) -> Result<T, String>` MUST run `Work` with `Context`
+//!   as the current invocation context, restoring the previous one afterwards;
+//!   the deterministic generator's draw counter starts at zero for the scope.
 //!
 //! ## Limits
 //!
@@ -19,8 +18,8 @@ pub fn Fn<T>(
 
 	Work:impl FnOnce() -> Result<T, String>,
 ) -> Result<T, String> {
-	let Previous =
-		super::Support::Local::Active.with(|Cell| Cell.borrow_mut().replace(Context));
+	let Previous = super::Support::Local::Active
+		.with(|Cell| Cell.borrow_mut().replace(Context));
 
 	let _Restore = super::Support::Restore::Struct {
 		Draws:super::Support::Local::Draws.with(|Cell| {

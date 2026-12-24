@@ -21,8 +21,6 @@ pub fn Fn(Stmt:&Stmt, Target:&str, Initializer:&Expr) -> Option<Struct> {
 	Finder.Found
 }
 
-use syn::visit::Visit;
-use syn::{Expr, Stmt};
+use syn::{Expr, Stmt, visit::Visit};
 
-use super::Struct;
-use super::Struct_Finder;
+use super::{Struct, Struct_Finder};

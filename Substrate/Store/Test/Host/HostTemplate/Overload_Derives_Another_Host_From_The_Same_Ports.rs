@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `Overload_Derives_Another_Host_From_The_Same_Ports` case as authored.
+//! - `Fn` pins the `Overload_Derives_Another_Host_From_The_Same_Ports` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -27,5 +28,7 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use LibraryStore::Interface::Host;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

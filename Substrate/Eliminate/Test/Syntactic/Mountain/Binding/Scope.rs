@@ -1,6 +1,7 @@
 //! # Eliminate::Test::Syntactic::Mountain::Binding::Scope: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Scope/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Scope/`; each leaf owns one
+//! test.
 
 #[path = "Scope/ClosureLocalBindingsInlined.rs"]
 pub mod ClosureLocalBindingsInlined;

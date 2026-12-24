@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `write_with_records_the_metadata_and_returns_the_count` case as authored.
+//! - `Fn` pins the `write_with_records_the_metadata_and_returns_the_count` case
+//!   as authored.
 
 #[test]
 fn Fn() {
@@ -10,29 +11,33 @@ fn Fn() {
 
 	let Store = Fixture.Store();
 
-	let One = Row(
-		"terminalService@vs/platform/terminal/common/terminal.ts",
-		"ITerminalService",
-		"vs/platform/terminal/node/terminalProcess.ts",
-		"node",
+	assert_eq!(
+		LibraryStore::Projection::Consumer::Write_With::Fn(
+			&Store,
+			&[Row(
+				"terminalService@vs/platform/terminal/common/terminal.ts",
+				"ITerminalService",
+				"vs/platform/terminal/node/terminalProcess.ts",
+				"node",
+			)],
+			10,
+			1,
+			"rest:oxc:createDecorator",
+			"consumers",
+		)
+		.expect("writes consumers with metadata"),
+		1
 	);
 
-	let Count = LibraryStore::Projection::Consumer::Write_With::Fn(
-		&Store,
-		&[One],
-		10,
-		1,
-		"rest:oxc:createDecorator",
-		"consumers",
-	)
-	.expect("writes consumers with metadata");
-
-	assert_eq!(Count, 1);
-
-	let Rows = LibraryStore::Projection::Consumer::Read(&Store).expect("reads consumers");
-
-	assert_eq!(Rows.len(), 1);
+	assert_eq!(
+		LibraryStore::Projection::Consumer::Read(&Store)
+			.expect("reads consumers")
+			.len(),
+		1
+	);
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Projection::Consumer::Row::Fn as Row;
+use crate::Support::{
+	Projection::Consumer::Row::Fn as Row,
+	Shared::Fixture::Struct as Fixture,
+};

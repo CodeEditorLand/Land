@@ -3,8 +3,10 @@
 /// The error enums per boundary as generated Rust: one `pub enum <Boundary>`
 /// per boundary in the Error table, with `Code` and `ID` accessors.
 pub fn Fn(Rows:&[crate::Foundation::Error::Type]) -> Result<String, String> {
-	let mut By_Boundary:BBTreeMap<String, Vec<&crate::Foundation::Error::Type>> =
-		BBTreeMap::new();
+	let mut By_Boundary:BBTreeMap<
+		String,
+		Vec<&crate::Foundation::Error::Type>,
+	> = BBTreeMap::new();
 
 	for Each in Rows {
 		By_Boundary.entry(Each.Boundary.clone()).or_default().push(Each);
@@ -22,13 +24,13 @@ pub fn Fn(Rows:&[crate::Foundation::Error::Type]) -> Result<String, String> {
 		let mut IDs:Vec<TokenStream> = Vec::new();
 
 		for Each in Rows {
-			let Name = Each
-				.ID
-				.split_once('.')
-				.map(|(_, Right)| Right)
-				.unwrap_or(&Each.ID);
-
-			let Variant = Ident::new(Name, Span::call_site());
+			let Variant = Ident::new(
+				Each.ID
+					.split_once('.')
+					.map(|(_, Right)| Right)
+					.unwrap_or(&Each.ID),
+				Span::call_site(),
+			);
 
 			let Code = &Each.Code;
 

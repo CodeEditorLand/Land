@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `since_walks_commits_and_resumes_from_a_cursor` case as authored.
+//! - `Fn` pins the `since_walks_commits_and_resumes_from_a_cursor` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -29,9 +30,7 @@ fn Fn() {
 
 	assert!(!Steps.is_empty());
 
-	let Last = Steps.last().expect("last step");
-
-	assert_eq!(Last.Table, vec!["Host_Entry"]);
+	assert_eq!(Steps.last().expect("last step").Table, vec!["Host_Entry"]);
 
 	assert!(Stream::Since::Fn(&At, Cursor).expect("since cursor").is_empty());
 
@@ -39,5 +38,7 @@ fn Fn() {
 }
 
 use std::path::PathBuf;
+
 use LibraryStore::Flow::Stream;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

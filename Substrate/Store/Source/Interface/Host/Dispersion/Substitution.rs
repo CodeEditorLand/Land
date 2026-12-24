@@ -118,4 +118,3 @@ pub mod Current;
 
 #[path = "Substitution/Swap.rs"]
 pub mod Swap;
-

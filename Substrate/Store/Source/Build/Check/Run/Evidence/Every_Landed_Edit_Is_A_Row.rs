@@ -16,10 +16,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Every landed edit names a path, a 64-hex after digest and a date.
 	for Each in S!(crate::Knowledge::Change::Read(Store) |> Default) {
-		let Hex = Each.After.len() == 64
-			&& Each.After.chars().all(|Each| Each.is_ascii_hexdigit());
-
-		if Each.Path.is_empty() || !Hex || Each.At.is_empty() {
+		if Each.Path.is_empty()
+			|| !(Each.After.len() == 64
+				&& Each.After.chars().all(|Each| Each.is_ascii_hexdigit()))
+			|| Each.At.is_empty()
+		{
 			Out.push(One(
 				"Every_Landed_Edit_Is_A_Row",
 				&format!("{}@{}", Each.Path, Each.After),
@@ -34,5 +35,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
+use super::super::super::super::{
+	Diagnostic::Struct as Diagnostic,
+	One::Fn as One,
+};

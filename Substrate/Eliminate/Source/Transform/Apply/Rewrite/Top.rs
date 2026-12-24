@@ -83,7 +83,5 @@ pub(super) fn Fn(AST:&mut syn::File, Options:&Options::Struct) -> bool {
 	false
 }
 
-use crate::Contract::Options;
-use crate::Transform::Analyze::Safe;
-
+use crate::{Contract::Options, Transform::Analyze::Safe};
 use super::Replacer;

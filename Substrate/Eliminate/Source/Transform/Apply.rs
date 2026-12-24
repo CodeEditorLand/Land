@@ -2,8 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Run::Fn`: parse, rewrite to a fixed point and render with
-//!   `prettyplease`.
+//! - `Run::Fn`: parse, rewrite to a fixed point and render with `prettyplease`.
 //! - `Preserve::Fn`/`Preserve::Counted::Fn`: apply span-located byte edits and
 //!   keep the author's formatting.
 //! - `PreservePass::Fn`: one byte-preserving pass.

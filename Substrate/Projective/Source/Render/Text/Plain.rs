@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Text) -> String` MUST escape one prose cell for a Markdown table:
-//!   `<` becomes an entity, a real entity reference is neutralised, Markdown
-//!   inline punctuation is backslash-escaped, and `|` is escaped for the table
-//!   cell boundary. Bare `&&` stays readable.
+//! - `Fn(Text) -> String` MUST escape one prose cell for a Markdown table: `<`
+//!   becomes an entity, a real entity reference is neutralised, Markdown inline
+//!   punctuation is backslash-escaped, and `|` is escaped for the table cell
+//!   boundary. Bare `&&` stays readable.
 //!
 //! ## Limits
 //!

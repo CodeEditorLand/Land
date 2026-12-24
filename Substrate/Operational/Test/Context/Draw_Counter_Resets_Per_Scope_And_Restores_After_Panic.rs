@@ -52,14 +52,12 @@ fn Fn() {
 
 use std::panic::{AssertUnwindSafe, catch_unwind};
 
-use Operational::Context::Current::Fn as Current;
-
-use Operational::Context::Random::Fn as Random;
-
-use Operational::Context::Random_At::Fn as Random_At;
-
-use Operational::Context::Type::Struct as Type;
-
-use Operational::Context::With::Fn as With;
+use Operational::Context::{
+	Current::Fn as Current,
+	Random::Fn as Random,
+	Random_At::Fn as Random_At,
+	Type::Struct as Type,
+	With::Fn as With,
+};
 
 use super::Named::Fn as Named;

@@ -2,12 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `S2::Family::Policy::Defaults()` MUST return three policies, each `On` at the root
-//!   cell `1000000000000000`, and each MUST pass `S2::Family::Policy::Validate`.
-//! - `S2::Family::Policy::State_Of(<Rows>, <Rail>)` MUST return `Some(<State>)` for a
-//!   declared rail and `None` for an unknown rail.
-//! - `S2::Family::Policy::Write(<At>, <Rows>)` and `S2::Family::Policy::Read(<At>)` MUST
-//!   round-trip the default policies.
+//! - `S2::Family::Policy::Defaults()` MUST return three policies, each `On` at
+//!   the root cell `1000000000000000`, and each MUST pass
+//!   `S2::Family::Policy::Validate`.
+//! - `S2::Family::Policy::State_Of(<Rows>, <Rail>)` MUST return `Some(<State>)`
+//!   for a declared rail and `None` for an unknown rail.
+//! - `S2::Family::Policy::Write(<At>, <Rows>)` and
+//!   `S2::Family::Policy::Read(<At>)` MUST round-trip the default policies.
 //! - Refuses a bad cell key, an unknown state or a stale digest (mechanism:
 //!   `Result` from `S2::Family::Policy::Validate`).
 //!

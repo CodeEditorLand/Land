@@ -1,7 +1,11 @@
 //! # LibraryStore::Build::Model::Key
 
 /// Render the Key projection.
-pub fn Fn(Element:&str, Revision:&str, Rows:&[crate::Inventory::Key::Type]) -> String {
+pub fn Fn(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Inventory::Key::Type],
+) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {

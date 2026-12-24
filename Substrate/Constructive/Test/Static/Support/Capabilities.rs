@@ -38,6 +38,8 @@ use Store::{
 	Projection::Subscription,
 };
 
-use crate::Support::Compositions::Fn as Compositions;
-use crate::Support::Routes::Fn as Routes;
-use crate::Support::Subscriptions::Fn as Subscriptions;
+use crate::Support::{
+	Compositions::Fn as Compositions,
+	Routes::Fn as Routes,
+	Subscriptions::Fn as Subscriptions,
+};

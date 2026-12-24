@@ -56,13 +56,7 @@ pub fn Fn<T:Serialize>(
 	// transaction would hold the single-writer lock for that whole time.
 	let Encoded:Vec<(String, Vec<u8>)> = Rows
 		.iter()
-		.map(|Each| {
-			let Row_Key = Key(Each);
-
-			let Bytes = S!(Try(serde_json::to_vec(Each)))?;
-
-			Ok((Row_Key, Bytes))
-		})
+		.map(|Each| Ok((Key(Each), S!(Try(serde_json::to_vec(Each)))?)))
 		.collect::<Result<Vec<_>, String>>()?;
 
 	// `Scope` names a field whose value is the key's first segment: only rows

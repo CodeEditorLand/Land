@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `a_route_with_an_unknown_capability_is_refused` case as authored.
+//! - `Fn` pins the `a_route_with_an_unknown_capability_is_refused` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -17,8 +18,11 @@ fn Fn() {
 	});
 
 	assert!(
-		Emit::Route_Dispatch::Fn(&Routes, &LibraryStore::Contract::Capability::Defaults())
-			.is_err()
+		Emit::Route_Dispatch::Fn(
+			&Routes,
+			&LibraryStore::Contract::Capability::Defaults()
+		)
+		.is_err()
 	);
 }
 

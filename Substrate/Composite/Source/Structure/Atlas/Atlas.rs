@@ -28,5 +28,7 @@ pub mod Parse_Nodes;
 
 pub mod Text;
 
-use crate::Structure::Atlas::Node::Struct as Node;
-use crate::Foundation::Seal::Digest::Type as Digest;
+use crate::{
+	Foundation::Seal::Digest::Type as Digest,
+	Structure::Atlas::Node::Struct as Node,
+};

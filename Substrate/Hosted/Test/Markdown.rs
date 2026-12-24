@@ -13,8 +13,8 @@
 //!   `<Language>`.
 //! - `Markdown::Block::FenceBody::Fn(<Text>)` MUST strip a leading fenced
 //!   opening line and trailing closing fence, preserving one trailing newline.
-//! - `Markdown::Block::Document::Fn(<Blocks>)` MUST join non-empty blocks with a
-//!   blank line and end with a newline; an empty block list or a
+//! - `Markdown::Block::Document::Fn(<Blocks>)` MUST join non-empty blocks with
+//!   a blank line and end with a newline; an empty block list or a
 //!   whitespace-only paragraph MUST produce the empty string.
 //!
 //! ## Limits

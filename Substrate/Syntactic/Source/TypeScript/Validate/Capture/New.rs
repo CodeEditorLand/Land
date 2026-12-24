@@ -2,7 +2,10 @@
 
 impl super::Struct {
 	/// Build the capture system for one compiler run in `Cwd` over `FS`.
-	pub(in crate::TypeScript::Validate) fn New(Cwd:String, FS:Arc<dyn FS>) -> Self {
+	pub(in crate::TypeScript::Validate) fn New(
+		Cwd:String,
+		FS:Arc<dyn FS>,
+	) -> Self {
 		let Diagnostics:Arc<Mutex<Vec<Diagnostic>>> =
 			Arc::new(Mutex::new(Vec::new()));
 
@@ -38,6 +41,7 @@ use std::{
 	sync::{Arc, Mutex},
 	time::{Duration, Instant},
 };
+
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;
 use tsrs_core::P;
 use tsrs_diagnostics::Category;
@@ -47,5 +51,7 @@ use tsrs_execute::{
 };
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
-use crate::TypeScript::Validate::Diagnostic::Struct as Diagnostic;
-use crate::TypeScript::Validate::Support::Convert::Fn as Convert;
+use crate::TypeScript::Validate::{
+	Diagnostic::Struct as Diagnostic,
+	Support::Convert::Fn as Convert,
+};

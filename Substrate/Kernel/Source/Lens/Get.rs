@@ -2,8 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct::Get(<Whole>) -> Part`: reads the part without mutating the
-//!   whole.
+//! - `Struct::Get(<Whole>) -> Part`: reads the part without mutating the whole.
 //!
 //! ## Limits
 //!

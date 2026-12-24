@@ -1,6 +1,7 @@
 //! # Eliminate::Test::Syntactic::Special: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Special/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Special/`; each leaf owns one
+//! test.
 
 #[path = "Special/AlreadyMinimalReturnsNone.rs"]
 pub mod AlreadyMinimalReturnsNone;

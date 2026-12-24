@@ -25,9 +25,7 @@ pub fn Fn(Arguments:&[String]) {
 
 	macro_rules! Seed {
 		($Module:ident) => {
-			if $Module::Read(Path)
-				.map(|Rows| Rows.is_empty())
-				.unwrap_or(false)
+			if $Module::Read(Path).map(|Rows| Rows.is_empty()).unwrap_or(false)
 			{
 				match $Module::Write(Path, &$Module::Defaults()) {
 					Ok(Count) => {
@@ -84,7 +82,8 @@ pub fn Fn(Arguments:&[String]) {
 	// Procedure ports derive their own lifecycle machines; merge any missing
 	// transition rows into Machine so `Every_Port_Has_A_Lifecycle` sees them.
 	{
-		let mut Machines = crate::Lifecycle::Machine::Read(Path).unwrap_or_default();
+		let mut Machines =
+			crate::Lifecycle::Machine::Read(Path).unwrap_or_default();
 
 		let mut Added = 0usize;
 
@@ -118,7 +117,8 @@ pub fn Fn(Arguments:&[String]) {
 		Ok(Root) => {
 			match crate::Runtime::Env::Derive::Fn(&Root) {
 				Ok(Rows) => {
-					let Current = crate::Runtime::Env::Read(Path).unwrap_or_default();
+					let Current =
+						crate::Runtime::Env::Read(Path).unwrap_or_default();
 
 					if Rows != Current {
 						match crate::Runtime::Env::Write(Path, &Rows) {
@@ -139,8 +139,14 @@ pub fn Fn(Arguments:&[String]) {
 	// Host adapters and their placement entries are read by the Mountain
 	// build script and by Maintain's TauriConfigOverride; seed both tables
 	// when empty so the store carries the same facts the build resolves.
-	if crate::Interface::Host::Read(Path).map(|Rows| Rows.is_empty()).unwrap_or(false) {
-		match crate::Interface::Host::Write(Path, &crate::Interface::Host::Defaults()) {
+	if crate::Interface::Host::Read(Path)
+		.map(|Rows| Rows.is_empty())
+		.unwrap_or(false)
+	{
+		match crate::Interface::Host::Write(
+			Path,
+			&crate::Interface::Host::Defaults(),
+		) {
 			Ok(Count) => println!("seed	Host	{Count} row(s)"),
 
 			Err(Why) => eprintln!("seed	Host	refused: {Why}"),
@@ -151,7 +157,10 @@ pub fn Fn(Arguments:&[String]) {
 		.map(|Rows| Rows.is_empty())
 		.unwrap_or(false)
 	{
-		match crate::Interface::Host::Declaration::Entry::Write(Path, &crate::Interface::Host::Declaration::Entry::Defaults()) {
+		match crate::Interface::Host::Declaration::Entry::Write(
+			Path,
+			&crate::Interface::Host::Declaration::Entry::Defaults(),
+		) {
 			Ok(Count) => println!("seed	Host_Entry	{Count} row(s)"),
 
 			Err(Why) => eprintln!("seed	Host_Entry	refused: {Why}"),
@@ -165,10 +174,12 @@ pub fn Fn(Arguments:&[String]) {
 	println!("defaults	seeded");
 }
 
-use crate::Build::Check;
-use crate::Contract::{Capability, Composition, Constraint, Route, Selection};
-use crate::Flow::{Connection, Reducer};
-use crate::Foundation::Reference;
-use crate::Lifecycle::{Machine, Terminal};
-use crate::Projection::Subscription;
-use crate::Workflow::{Placement, Port};
+use crate::{
+	Build::Check,
+	Contract::{Capability, Composition, Constraint, Route, Selection},
+	Flow::{Connection, Reducer},
+	Foundation::Reference,
+	Lifecycle::{Machine, Terminal},
+	Projection::Subscription,
+	Workflow::{Placement, Port},
+};

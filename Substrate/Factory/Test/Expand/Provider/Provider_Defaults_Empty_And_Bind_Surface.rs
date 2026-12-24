@@ -2,23 +2,26 @@
 //!
 //! ## Contract
 //!
-//! - Default and empty providers resolve nothing and watch nothing; the
-//!   `Flags` provider resolves `enabled`, watches `Feature.txt`, refuses
-//!   unknown and failing keys and rejects a non-string bind.
+//! - Default and empty providers resolve nothing and watch nothing; the `Flags`
+//!   provider resolves `enabled`, watches `Feature.txt`, refuses unknown and
+//!   failing keys and rejects a non-string bind.
 
 #[test]
 fn Fn() {
 	let Default = Defaults;
 
 	assert!(matches!(Default.Resolve("anything"), Ok(None)));
+
 	assert!(Default.Watch().is_empty());
 
 	let Nothing = Empty::Struct;
 
 	assert!(matches!(Nothing.Resolve("enabled"), Ok(None)));
+
 	assert!(Nothing.Watch().is_empty());
 
 	assert_eq!(Flags.Watch(), vec![String::from("Feature.txt")]);
+
 	assert!(matches!(Flags.Resolve("other"), Ok(None)));
 
 	let Out = Factory::Expand::WithProvider::Fn(
@@ -30,6 +33,7 @@ fn Fn() {
 	.expect("provider bind expands");
 
 	assert!(!Out.contains("T!("), "{Out}");
+
 	assert!(Has(&Out, "true"), "{Out}");
 
 	let Why = Factory::Expand::WithProvider::Fn(
@@ -41,7 +45,9 @@ fn Fn() {
 	.expect_err("unknown key must refuse");
 
 	assert!(Why.contains("no provider value"), "{Why}");
+
 	assert!(Why.contains("absent"), "{Why}");
+
 	assert!(Why.contains("probe.rs"), "{Why}");
 
 	let Why = Factory::Expand::WithProvider::Fn(
@@ -53,6 +59,7 @@ fn Fn() {
 	.expect_err("provider error must surface");
 
 	assert!(Why.contains("provider offline"), "{Why}");
+
 	assert!(Why.contains("probe.rs"), "{Why}");
 
 	let Why = Factory::Expand::WithProvider::Fn(
@@ -66,9 +73,10 @@ fn Fn() {
 	assert!(Why.contains("string literal"), "{Why}");
 }
 
-use Factory::Provider::{Empty, Provider};
-use Factory::Provider::Provider::Trait as _;
+use Factory::Provider::{Empty, Provider, Provider::Trait as _};
 
-use crate::Support::Defaults::Struct as Defaults;
-use crate::Support::Flags::Struct as Flags;
-use crate::Support::Has::Fn as Has;
+use crate::Support::{
+	Defaults::Struct as Defaults,
+	Flags::Struct as Flags,
+	Has::Fn as Has,
+};

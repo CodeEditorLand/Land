@@ -29,6 +29,7 @@ impl super::super::super::Struct {
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -58,5 +59,7 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Contract::State::Enum as State;
-use crate::TypeScript::Machine::Contract::Commit::Struct as Commit;
+use crate::TypeScript::Machine::Contract::{
+	Commit::Struct as Commit,
+	State::Enum as State,
+};

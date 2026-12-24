@@ -6,9 +6,10 @@
 //!   [u8]>` whose name is a non-empty compile-time constant matching the
 //!   constant's identifier.
 //! - Table names MUST be unique across the closed set.
-//! - `Foundation::Identity::MetadataKey::Const` and `Foundation::Identity::ClockKey::Const` MUST name the keys those singletons use, and
-//!   `Metadata_For::Fn(<Projection>)` MUST produce a distinct metadata key per
-//!   projection.
+//! - `Foundation::Identity::MetadataKey::Const` and
+//!   `Foundation::Identity::ClockKey::Const` MUST name the keys those
+//!   singletons use, and `Metadata_For::Fn(<Projection>)` MUST produce a
+//!   distinct metadata key per projection.
 //!
 //! ## Limits
 //!
@@ -39,7 +40,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Table/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Table/`; each leaf owns one
+//! test.
 #[path = "Table/Every_Table_Is_Typed_Named_And_Unique.rs"]
 pub mod Every_Table_Is_Typed_Named_And_Unique;
 

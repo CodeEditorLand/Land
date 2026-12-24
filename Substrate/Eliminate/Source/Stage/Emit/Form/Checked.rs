@@ -20,5 +20,4 @@ pub fn Fn(
 
 use std::path::Path;
 
-use crate::Contract::Result;
-use crate::Stage::TypeScript;
+use crate::{Contract::Result, Stage::TypeScript};

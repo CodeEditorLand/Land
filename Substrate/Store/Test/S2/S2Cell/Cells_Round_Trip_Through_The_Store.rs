@@ -8,7 +8,8 @@
 fn Fn() {
 	let At = Scratch("s2-cell");
 
-	S2::Family::Cell::Write(&At, &S2::Family::Cell::Defaults()).expect("writes cells");
+	S2::Family::Cell::Write(&At, &S2::Family::Cell::Defaults())
+		.expect("writes cells");
 
 	let Back = S2::Family::Cell::Read(&At).expect("reads cells");
 
@@ -20,5 +21,7 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use LibraryStore::Inventory::S2;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

@@ -17,6 +17,9 @@ fn Fn() {
 	assert!(Each.Check().is_ok());
 }
 
-use Composite::Structure::Atlas::{Atlas::Struct as Atlas, Node::Struct as Node};
+use Composite::Structure::Atlas::{
+	Atlas::Struct as Atlas,
+	Node::Struct as Node,
+};
 
 use crate::Support::Sample::Fn as Sample;

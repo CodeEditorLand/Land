@@ -24,7 +24,8 @@
 	unused_variables
 )]
 
-//! Schema index: declares the test leaves under `BorrowInline/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `BorrowInline/`; each leaf owns
+//! one test.
 #[path = "BorrowInline/BorrowInlined.rs"]
 pub mod BorrowInlined;
 

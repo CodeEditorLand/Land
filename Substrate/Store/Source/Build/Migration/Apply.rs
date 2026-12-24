@@ -19,19 +19,16 @@ pub fn Fn(
 		format!("schema change `{Change}` is not on the safe allow-list")
 	));
 
-	let Stored = S!(Let_Some(Stored_Schema::Fn(Store, Projection)?, Stored, {
+	if S!(Let_Some(Stored_Schema::Fn(Store, Projection)?, Stored, {
 		return Ok(false);
-	}));
-
-	if Stored == Declared {
+	})) == Declared
+	{
 		return Ok(false);
 	}
 
-	let Key = Tabular::Storage::Table::Metadata_For::Fn(Projection);
-
 	crate::Foundation::Family::Write_Metadata::Fn(
 		Store,
-		&Key,
+		&Tabular::Storage::Table::Metadata_For::Fn(Projection),
 		&serde_json::json!({ "Schema": Declared, "Scope": "global" }),
 	)?;
 

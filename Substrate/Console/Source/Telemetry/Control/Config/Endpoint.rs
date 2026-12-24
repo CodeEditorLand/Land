@@ -22,6 +22,10 @@ use std::{
 	time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-use crate::Telemetry::State::Control::ENDPOINT::Const as ENDPOINT;
-use crate::Telemetry::Control::Config::Set_Endpoint::Fn as Set_Endpoint;
-use crate::Telemetry::Control::Config::Resolve_Endpoint::Fn as Resolve_Endpoint;
+use crate::Telemetry::{
+	Control::Config::{
+		Resolve_Endpoint::Fn as Resolve_Endpoint,
+		Set_Endpoint::Fn as Set_Endpoint,
+	},
+	State::Control::ENDPOINT::Const as ENDPOINT,
+};

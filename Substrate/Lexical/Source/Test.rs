@@ -11,7 +11,8 @@
 //! - Recursion is the one part that can fail on a valid-looking block.
 //! - Tests only; no production code.
 
-//! Schema index: declares the test leaves under `Test/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Test/`; each leaf owns one
+//! test.
 
 #[path = "Test/a_shape_folds_into_a_shape.rs"]
 pub mod a_shape_folds_into_a_shape;

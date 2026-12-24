@@ -7,8 +7,8 @@
 //! - It MUST report an invocation naming an absent sequence, a sequence naming
 //!   an absent invocation, a flow naming an absent sequence, a policy with a
 //!   non-16-hex cell, and a flow whose cover disagrees with its path.
-//! - `S2::Address::Gate::Run(<At>)` MUST read the five S2 tables and MUST report a
-//!   broken invocation from the stored rows.
+//! - `S2::Address::Gate::Run(<At>)` MUST read the five S2 tables and MUST
+//!   report a broken invocation from the stored rows.
 //! - Refuses a run when the store or one of the five tables cannot be read
 //!   (mechanism: `Result`).
 //!

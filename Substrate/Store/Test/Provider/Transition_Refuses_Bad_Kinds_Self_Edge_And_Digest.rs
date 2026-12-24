@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `Transition_Refuses_Bad_Kinds_Self_Edge_And_Digest` case as authored.
+//! - `Fn` pins the `Transition_Refuses_Bad_Kinds_Self_Edge_And_Digest` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -30,6 +31,7 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Inventory::Provider;
-use LibraryStore::Lifecycle::Transition;
+
+use LibraryStore::{Inventory::Provider, Lifecycle::Transition};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

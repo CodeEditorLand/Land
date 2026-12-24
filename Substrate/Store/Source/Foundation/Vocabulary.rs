@@ -19,10 +19,10 @@
 //! ## Who reads this barrel
 //!
 //! - `Store`: `Mechanism` rows and `Surface` ids use `Mechanism`/`Plane`.
-//! - `Rest`: `Rewrite::Shapes::Program`, `Rewrite::Resource::Loader`, `Rewrite::Resource::Worker` and
-//!   `Rewrite::Resource::OutputFolder` use `Marker`; the TS programs under
-//!   `Configuration/Source/Rewrite/Program` author the same mark and method
-//!   names.
+//! - `Rest`: `Rewrite::Shapes::Program`, `Rewrite::Resource::Loader`,
+//!   `Rewrite::Resource::Worker` and `Rewrite::Resource::OutputFolder` use
+//!   `Marker`; the TS programs under `Configuration/Source/Rewrite/Program`
+//!   author the same mark and method names.
 //! - `Mountain`: the IPC dispatcher and diagnostics read `IPC` method names.
 //! - `Maintain`: inventory projections key on `Mechanism` ids.
 
@@ -144,7 +144,8 @@ pub mod Mechanism {
 
 	/// A service boundary surface joined from `Boundary` and `Service`.
 	///
-	/// Used by: Store (`Inventory::Join::Service_Boundaries`, `Mechanism` rows).
+	/// Used by: Store (`Inventory::Join::Service_Boundaries`, `Mechanism`
+	/// rows).
 	pub const Boundary:&str = "boundary";
 }
 
@@ -221,32 +222,34 @@ pub mod Plane {
 
 /// The markers and placeholders the Rest rewrite programs use.
 ///
-/// Used by: Rest (`Rewrite::Shapes::Program`, `Rewrite::Resource::Loader`, `Rewrite::Resource::Worker`,
-/// `Rewrite::Resource::OutputFolder`); the TS programs under
-/// `Element/Rest/Configuration/Source/Rewrite/Program` author the same mark
-/// names.
+/// Used by: Rest (`Rewrite::Shapes::Program`, `Rewrite::Resource::Loader`,
+/// `Rewrite::Resource::Worker`, `Rewrite::Resource::OutputFolder`); the TS
+/// programs under `Element/Rest/Configuration/Source/Rewrite/Program` author
+/// the same mark names.
 pub mod Marker {
 	/// The placeholder a template program uses for the matched source text.
 	///
-	/// Used by: Rest (`Rewrite::Shapes::Program`, the `Checkpoint` and `Boot/Main`
-	/// TS programs).
+	/// Used by: Rest (`Rewrite::Shapes::Program`, the `Checkpoint` and
+	/// `Boot/Main` TS programs).
 	pub const Program_Anchor:&str = "__LAND_ANCHOR__";
 
 	/// The `Boot` marker: the workbench's boot programs already ran.
 	///
-	/// Used by: Rest (`Rewrite::Shapes::Program::Boot`), the `Boot/Main.ts` program.
+	/// Used by: Rest (`Rewrite::Shapes::Program::Boot`), the `Boot/Main.ts`
+	/// program.
 	pub const Boot:&str = "land:wb:main";
 
 	/// The `Checkpoint` marker: the desktop main's boot marks already ran.
 	///
-	/// Used by: Rest (`Rewrite::Shapes::Program::Checkpoint`), the `Checkpoint/*.ts`
-	/// programs.
+	/// Used by: Rest (`Rewrite::Shapes::Program::Checkpoint`), the
+	/// `Checkpoint/*.ts` programs.
 	pub const Checkpoint:&str = "land:desktop:CP1:MainProcessService";
 
 	/// The `Enablement` marker: the disabled-list bridge already ran.
 	///
-	/// Used by: Rest (`Rewrite::Shapes::Program::Enablement`), the `Enablement/*.ts`
-	/// programs. Same spelling as `IPC::Extensions_Set_Disabled`.
+	/// Used by: Rest (`Rewrite::Shapes::Program::Enablement`), the
+	/// `Enablement/*.ts` programs. Same spelling as
+	/// `IPC::Extensions_Set_Disabled`.
 	pub const Enablement:&str = super::IPC::Extensions_Set_Disabled;
 
 	/// The configuration overlay marker (`IConfigurationService.getValue`
@@ -270,14 +273,14 @@ pub mod Marker {
 
 	/// The `WebViewPolyfills` payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Shapes::Payload`), the `Payload/WebViewPolyfills.ts`
-	/// program.
+	/// Used by: Rest (`Rewrite::Shapes::Payload`), the
+	/// `Payload/WebViewPolyfills.ts` program.
 	pub const Payload_WebView:&str = "__LAND_WEBVIEW_POLYFILLS__";
 
 	/// The `DisableLazyPaint` payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Shapes::Payload`), the `Payload/DisableLazyPaint.ts`
-	/// program.
+	/// Used by: Rest (`Rewrite::Shapes::Payload`), the
+	/// `Payload/DisableLazyPaint.ts` program.
 	pub const Payload_Lazy_Paint:&str = "__LAND_DISABLE_LAZY_PAINT__";
 
 	/// The `WorkbenchInteractivity` payload marker.
@@ -295,8 +298,8 @@ pub mod Marker {
 
 	/// The `MacTitlebarOffset` payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Shapes::Payload`), the `Payload/MacTitlebarOffset.ts`
-	/// program.
+	/// Used by: Rest (`Rewrite::Shapes::Payload`), the
+	/// `Payload/MacTitlebarOffset.ts` program.
 	pub const Payload_Mac_Titlebar:&str = "__LAND_MAC_TITLEBAR_OFFSET__";
 
 	/// The `PartZIndex` payload marker.
@@ -332,8 +335,8 @@ pub mod Marker {
 
 	/// The `EagerIdleValue` payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Shapes::Payload`), the `Payload/EagerIdleValue.ts`
-	/// program.
+	/// Used by: Rest (`Rewrite::Shapes::Payload`), the
+	/// `Payload/EagerIdleValue.ts` program.
 	pub const Payload_Eager_Idle:&str = "__LAND_EAGER_IDLE_VALUE__";
 
 	/// The editor GPU-layer stylesheet marker.
@@ -350,26 +353,28 @@ pub mod Marker {
 
 	/// The polyfill telemetry hook payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Shapes::Payload`), the `Polyfill/Telemetry.ts` bundle.
+	/// Used by: Rest (`Rewrite::Shapes::Payload`), the `Polyfill/Telemetry.ts`
+	/// bundle.
 	pub const Payload_Polyfill_Telemetry:&str =
 		"__LAND_POLYFILL_TELEMETRY_LOADED__";
 
 	/// The `vscode-file://` / protocol fetch shim payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Shapes::Payload`), the `Polyfill/FileProtocol.ts`
-	/// bundle.
+	/// Used by: Rest (`Rewrite::Shapes::Payload`), the
+	/// `Polyfill/FileProtocol.ts` bundle.
 	pub const Payload_Polyfill_File_Protocol:&str =
 		"__LAND_POLYFILL_FILE_PROTOCOL__";
 
 	/// The Electron `ipcRenderer` shim payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Shapes::Payload`), the `Polyfill/IPCRenderer.ts`
-	/// bundle.
+	/// Used by: Rest (`Rewrite::Shapes::Payload`), the
+	/// `Polyfill/IPCRenderer.ts` bundle.
 	pub const Payload_Polyfill_IPC:&str = "__LAND_POLYFILL_IPC_RENDERER__";
 
 	/// The `process` shim payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Shapes::Payload`), the `Polyfill/Process.ts` bundle.
+	/// Used by: Rest (`Rewrite::Shapes::Payload`), the `Polyfill/Process.ts`
+	/// bundle.
 	pub const Payload_Polyfill_Process:&str = "__LAND_POLYFILL_PROCESS__";
 
 	/// The loader's base-URL marker in `workbench.js`.
@@ -457,8 +462,8 @@ pub mod Marker {
 ///
 /// Wire ownership: every constant whose value is a Wind <-> Mountain channel
 /// wire mirrors `Common::IPC::Channel` (`Element/Common/Configuration/Source/
-/// Workbench/IPC/Channel.rs`), which owns the channel strings that `Codegen Sync`
-/// mirrors to Wind's TypeScript registry. `Common` depends on `Store`, so
+/// Workbench/IPC/Channel.rs`), which owns the channel strings that `Codegen
+/// Sync` mirrors to Wind's TypeScript registry. `Common` depends on `Store`, so
 /// `Store` cannot import `Channel`; a constant here that names a channel MUST
 /// hold the same value, guarded by `Common::Test::IPCVocabulary`
 /// (`Element/Common/Test/IPCVocabulary.rs`).

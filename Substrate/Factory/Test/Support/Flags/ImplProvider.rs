@@ -19,10 +19,7 @@ impl Provider::Trait for Struct {
 	fn Watch(&self) -> Vec<String> { vec![String::from("Feature.txt")] }
 }
 
-use super::Struct;
-
 use Factory::Provider::Provider;
-use Lexical::Lexeme::Piece::{
-	Enum as Piece,
-	Token::Leaf::Struct as Leaf,
-};
+use Lexical::Lexeme::Piece::{Enum as Piece, Token::Leaf::Struct as Leaf};
+
+use super::Struct;

@@ -6,9 +6,8 @@
 //!   resolve a key to token pieces via `Resolve` and report watched paths via
 //!   `Watch`; Factory calls it while expanding declarations and reports paths
 //!   through `Build`.
-//! - An unknown key MUST return `Ok(None)` and expansion MUST refuse the
-//!   `Bind` by key name; a provider error MUST be returned unchanged naming
-//!   the key.
+//! - An unknown key MUST return `Ok(None)` and expansion MUST refuse the `Bind`
+//!   by key name; a provider error MUST be returned unchanged naming the key.
 //!
 //! ## Limits
 //!

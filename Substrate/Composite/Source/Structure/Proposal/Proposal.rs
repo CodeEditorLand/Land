@@ -41,8 +41,11 @@ pub mod Parse;
 
 pub mod Text;
 
-use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use crate::Vocabulary::Export::Export::Struct as Export;
-use crate::Structure::Atlas::Atlas::Struct as Atlas;
-use crate::Structure::Atlas::Node::Struct as Node;
-use crate::Foundation::Seal::Digest::Type as Digest;
+use crate::{
+	Foundation::Seal::Digest::Type as Digest,
+	Structure::Atlas::{Atlas::Struct as Atlas, Node::Struct as Node},
+	Vocabulary::{
+		Dialect::Dialect::Struct as Dialect,
+		Export::Export::Struct as Export,
+	},
+};

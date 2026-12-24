@@ -1,6 +1,7 @@
 //! # Eliminate::Transform::Analyze::Safe::Tests::Safety: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Safety/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Safety/`; each leaf owns one
+//! test.
 
 #[path = "Safety/LiteralIsSafe.rs"]
 pub mod LiteralIsSafe;

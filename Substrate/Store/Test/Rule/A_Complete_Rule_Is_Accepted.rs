@@ -6,18 +6,25 @@
 
 #[test]
 fn Fn() {
-	let Each = Rule_Row(
-		"Telemetry.Marks",
-		"Rail/Feature/Telemetry.Marks",
-		"Any",
-		&["Rail/Dev.Telemetry", "Rail/Profile/Debug"],
+	assert!(
+		Rule::Validate::Fn(
+			Path::new(""),
+			&Rule_Row(
+				"Telemetry.Marks",
+				"Rail/Feature/Telemetry.Marks",
+				"Any",
+				&["Rail/Dev.Telemetry", "Rail/Profile/Debug"],
+			)
+		)
+		.is_ok()
 	);
-
-	assert!(Rule::Validate::Fn(Path::new(""), &Each).is_ok());
 }
 
 use std::path::Path;
-use LibraryStore::Projection::Probe;
-use LibraryStore::Projection::Rule;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Projection::Rule::Rule_Row::Fn as Rule_Row;
+
+use LibraryStore::Projection::{Probe, Rule};
+
+use crate::Support::{
+	Projection::Rule::Rule_Row::Fn as Rule_Row,
+	Shared::Scratch::Fn as Scratch,
+};

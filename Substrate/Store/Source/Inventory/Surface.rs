@@ -209,4 +209,3 @@ pub struct Census_Row {
 
 	pub Hole:usize,
 }
-

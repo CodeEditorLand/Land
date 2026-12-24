@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Type<T>`: `std::result::Result<T, Eliminate::Contract::Error::Enum>`.
-//! - `MUST` keep the error type fixed to `Eliminate::Contract::Error::Enum` (mechanism:
-//!   type alias).
+//! - `MUST` keep the error type fixed to `Eliminate::Contract::Error::Enum`
+//!   (mechanism: type alias).
 //!
 //! ## Limits
 //!

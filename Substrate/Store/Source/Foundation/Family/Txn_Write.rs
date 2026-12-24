@@ -16,11 +16,11 @@ pub fn Fn<T>(
 		Active.with(|Cell| {
 			let Borrow = Cell.borrow();
 
-			let Write = Borrow
-				.as_ref()
-				.ok_or_else(|| String::from("write outside a transaction"))?;
-
-			Work(Write)
+			Work(
+				Borrow.as_ref().ok_or_else(|| {
+					String::from("write outside a transaction")
+				})?,
+			)
 		})
 	})
 }

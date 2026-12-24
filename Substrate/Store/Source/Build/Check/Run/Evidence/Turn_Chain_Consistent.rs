@@ -17,8 +17,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// A recorded session is a chain: Model turns are numbered contiguously and
 	// carry their input and output digests (external writes may move the store
 	// between turns, so equality across turns is not required).
-	let mut Turns_By_Session:BBTreeMap<String, Vec<crate::Knowledge::Turn::Type>> =
-		BBTreeMap::new();
+	let mut Turns_By_Session:BBTreeMap<
+		String,
+		Vec<crate::Knowledge::Turn::Type>,
+	> = BBTreeMap::new();
 
 	for One in S!(crate::Knowledge::Turn::Read(Store) |> Default) {
 		if One.Side != "Model" {
@@ -58,5 +60,7 @@ use std::path::Path;
 
 use bbtree::unsync::BBTreeMap;
 
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
+use super::super::super::super::{
+	Diagnostic::Struct as Diagnostic,
+	One::Fn as One,
+};

@@ -25,6 +25,7 @@ pub fn Fn(ID:&str, Target:&str, Kind:&str, Inputs:&[&str]) -> Rule::Type {
 }
 
 use std::path::Path;
-use LibraryStore::Projection::Probe;
-use LibraryStore::Projection::Rule;
+
+use LibraryStore::Projection::{Probe, Rule};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

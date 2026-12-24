@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Modify(&mut <Whole>, <Fn>)` reads the part, applies `<Fn>` and writes
-//!   the result back.
+//! - `Modify(&mut <Whole>, <Fn>)` reads the part, applies `<Fn>` and writes the
+//!   result back.
 
 #[test]
 fn Fn() {
@@ -16,7 +16,4 @@ fn Fn() {
 	assert_eq!(Who.Age, 37);
 }
 
-use crate::Support::Lens::{
-	AgeLens::Fn as Age_Lens,
-	Person::Struct as Person,
-};
+use crate::Support::Lens::{AgeLens::Fn as Age_Lens, Person::Struct as Person};

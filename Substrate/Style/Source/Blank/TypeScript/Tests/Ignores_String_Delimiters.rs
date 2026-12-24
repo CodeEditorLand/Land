@@ -10,9 +10,10 @@
 
 #[test]
 fn Fn() {
-	let Source = "const A = \"}\";\nconst B = 2;\n";
-
-	assert_eq!(Transform(Source), "const A = \"}\";\n\nconst B = 2;\n");
+	assert_eq!(
+		Transform("const A = \"}\";\nconst B = 2;\n"),
+		"const A = \"}\";\n\nconst B = 2;\n"
+	);
 }
 
 use crate::Blank::TypeScript::Transform::Fn as Transform;

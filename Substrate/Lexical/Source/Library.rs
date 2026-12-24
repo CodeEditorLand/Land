@@ -11,7 +11,8 @@
 //!   quote { .. } | pipe;` MUST be refused.
 //! - A pipe whose first step is not a parameter, or that names an unknown atom
 //!   or shape, MUST be refused.
-//! - `Pipeline::Compile::Fn::Fn`/`Pipeline::Expand::Fn::Fn`/`Lexeme::Render::Text::Fn` MUST work on `proc_macro2::TokenStream` and
+//! - `Pipeline::Compile::Fn::Fn`/`Pipeline::Expand::Fn::Fn`/
+//!   `Lexeme::Render::Text::Fn` MUST work on `proc_macro2::TokenStream` and
 //!   ordinary Rust text; no proc macro here.
 //!
 //! ## Limits

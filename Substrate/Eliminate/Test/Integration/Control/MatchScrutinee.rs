@@ -22,7 +22,8 @@
 	unused_variables
 )]
 
-//! Schema index: declares the test leaves under `MatchScrutinee/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `MatchScrutinee/`; each leaf
+//! owns one test.
 #[path = "MatchScrutinee/OptionBindingIntoMatchScrutinee.rs"]
 pub mod OptionBindingIntoMatchScrutinee;
 

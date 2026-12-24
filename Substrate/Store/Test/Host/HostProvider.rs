@@ -2,19 +2,20 @@
 //!
 //! ## Contract
 //!
-//! - `Host::Declaration::Contract::Defaults()` and `Host::Dispersion::Provider::Defaults()` MUST
-//!   validate, and `Host::Dispersion::Provider::Missing_Ports(<Contract>, <Provider>)` MUST
+//! - `Host::Declaration::Contract::Defaults()` and
+//!   `Host::Dispersion::Provider::Defaults()` MUST validate, and
+//!   `Host::Dispersion::Provider::Missing_Ports(<Contract>, <Provider>)` MUST
 //!   report no unbound port for the Tauri provider.
-//! - `Host::Declaration::Contract::Validate` MUST refuse a stale digest or empty
-//!   `Operations`; `Host::Dispersion::Provider::Validate` MUST refuse duplicate or
-//!   malformed bindings, unknown state, unknown contract or stale digest
-//!   (mechanism: `Result`).
-//! - `Host::Dispersion::Provider::Resolve(<Contract>, <Port>, <Providers>)` MUST return the
-//!   bound expression for a bound port, ignore retired providers, and refuse a
-//!   missing port, no active provider or two active providers (mechanism:
-//!   `Result`).
-//! - `Host::Declaration::Contract::Write`/`Read` and `Host::Dispersion::Provider::Write`/`Read` MUST
-//!   round-trip the defaults.
+//! - `Host::Declaration::Contract::Validate` MUST refuse a stale digest or
+//!   empty `Operations`; `Host::Dispersion::Provider::Validate` MUST refuse
+//!   duplicate or malformed bindings, unknown state, unknown contract or stale
+//!   digest (mechanism: `Result`).
+//! - `Host::Dispersion::Provider::Resolve(<Contract>, <Port>, <Providers>)`
+//!   MUST return the bound expression for a bound port, ignore retired
+//!   providers, and refuse a missing port, no active provider or two active
+//!   providers (mechanism: `Result`).
+//! - `Host::Declaration::Contract::Write`/`Read` and
+//!   `Host::Dispersion::Provider::Write`/`Read` MUST round-trip the defaults.
 //!
 //! ## Limits
 //!

@@ -23,6 +23,10 @@ pub mod New;
 
 pub mod Text;
 
-use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use crate::Vocabulary::Export::Export::Struct as Export;
-use crate::Structure::Atlas::Attributes::Fn as Attributes;
+use crate::{
+	Structure::Atlas::Attributes::Fn as Attributes,
+	Vocabulary::{
+		Dialect::Dialect::Struct as Dialect,
+		Export::Export::Struct as Export,
+	},
+};

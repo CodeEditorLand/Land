@@ -6,27 +6,31 @@
 
 #[test]
 fn Fn() {
-	let Same = Delta::Type {
-		AfterDigest:String::from("d1"),
+	assert!(
+		Delta::Validate(
+			std::path::Path::new(""),
+			&Delta::Type {
+				AfterDigest:String::from("d1"),
 
-		BeforeDigest:String::from("d0"),
+				BeforeDigest:String::from("d0"),
 
-		Changes:Vec::new(),
+				Changes:Vec::new(),
 
-		DirtyFrom:false,
+				DirtyFrom:false,
 
-		DirtyTo:true,
+				DirtyTo:true,
 
-		State:Start().Key(),
+				State:Start().Key(),
 
-		VersionFrom:1,
+				VersionFrom:1,
 
-		VersionTo:1,
-	};
-
-	assert!(Delta::Validate(std::path::Path::new(""), &Same).is_err());
+				VersionTo:1,
+			}
+		)
+		.is_err()
+	);
 }
 
-use LibraryStore::Lifecycle::Delta;
-use LibraryStore::Lifecycle::State;
+use LibraryStore::Lifecycle::{Delta, State};
+
 use crate::Support::Lifecycle::State::Start::Fn as Start;

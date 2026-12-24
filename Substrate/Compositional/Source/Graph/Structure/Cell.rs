@@ -43,5 +43,7 @@ pub mod Ports_Of;
 
 pub mod Text;
 
-use crate::Graph::Structure::Port::Struct as Port_Struct;
-use crate::Graph::Structure::Attribute::Struct as Attribute_Struct;
+use crate::Graph::Structure::{
+	Attribute::Struct as Attribute_Struct,
+	Port::Struct as Port_Struct,
+};

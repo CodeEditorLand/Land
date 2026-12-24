@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `Substitute_Admits_A_Complete_Target_And_Refuses_A_Partial_One` case as authored.
+//! - `Fn` pins the
+//!   `Substitute_Admits_A_Complete_Target_And_Refuses_A_Partial_One` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -26,8 +28,11 @@ fn Fn() {
 	assert_eq!(Swap.State, "Active");
 
 	assert!(
-		LibraryStore::Interface::Host::Dispersion::Substitution::Validate(Path::new(""), &Swap)
-			.is_ok(),
+		LibraryStore::Interface::Host::Dispersion::Substitution::Validate(
+			Path::new(""),
+			&Swap
+		)
+		.is_ok(),
 		"the derived substitution validates"
 	);
 
@@ -44,5 +49,7 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use LibraryStore::Interface::Host;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

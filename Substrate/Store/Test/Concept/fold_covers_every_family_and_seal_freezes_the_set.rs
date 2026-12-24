@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `fold_covers_every_family_and_seal_freezes_the_set` case as authored.
+//! - `Fn` pins the `fold_covers_every_family_and_seal_freezes_the_set` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -10,7 +11,9 @@ fn Fn() {
 
 	Concept::Write(&At, &Concept::Defaults()).expect("write concepts");
 
-	assert!(!Concept::Families_Without_Concept::Fn(&At).expect("gaps").is_empty());
+	assert!(
+		!Concept::Families_Without_Concept::Fn(&At).expect("gaps").is_empty()
+	);
 
 	let Folded = Concept::Fold::Fn(&At).expect("fold");
 
@@ -27,18 +30,22 @@ fn Fn() {
 
 	assert_eq!(Seal.Target, "concepts");
 
-	let Expected = serde_json::to_string(&Concept::Set_Digest::Fn(
-		&Concept::Read(&At).expect("read"),
-	))
-	.expect("json");
+	assert_eq!(
+		Seal.Value,
+		serde_json::to_string(&Concept::Set_Digest::Fn(
+			&Concept::Read(&At).expect("read"),
+		))
+		.expect("json")
+	);
 
-	assert_eq!(Seal.Value, Expected);
-
-	LibraryStore::Build::Freeze::Write(&At, &[Seal]).expect("write concept freeze");
+	LibraryStore::Build::Freeze::Write(&At, &[Seal])
+		.expect("write concept freeze");
 
 	let _ = std::fs::remove_file(&At);
 }
 
 use std::path::PathBuf;
+
 use LibraryStore::Knowledge::Concept;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

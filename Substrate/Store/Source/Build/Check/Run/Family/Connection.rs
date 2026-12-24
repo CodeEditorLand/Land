@@ -21,15 +21,17 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// a reducer nothing declares fails only when someone reads it.
 	let Connections = S!(crate::Flow::Connection::Read(Store) |> Default);
 
-	let Known_Reducers:bbtree::unsync::BBTreeSet<String> = match Reducers
-		.is_empty()
-	{
-		true => {
-			crate::Flow::Reducer::Defaults().into_iter().map(|Each| Each.ID).collect()
-		},
+	let Known_Reducers:bbtree::unsync::BBTreeSet<String> =
+		match Reducers.is_empty() {
+			true => {
+				crate::Flow::Reducer::Defaults()
+					.into_iter()
+					.map(|Each| Each.ID)
+					.collect()
+			},
 
-		false => Reducers.iter().map(|Each| Each.ID.clone()).collect(),
-	};
+			false => Reducers.iter().map(|Each| Each.ID.clone()).collect(),
+		};
 
 	for Each in &Connections {
 		for End in [Each.From.as_str(), Each.To.as_str()] {
@@ -132,5 +134,7 @@ use std::path::Path;
 
 use bbtree::unsync::BBTreeMap;
 
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
+use super::super::super::super::{
+	Diagnostic::Struct as Diagnostic,
+	One::Fn as One,
+};

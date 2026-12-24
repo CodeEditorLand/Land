@@ -35,6 +35,7 @@ use std::{
 	sync::{Arc, Mutex},
 	time::{Duration, Instant},
 };
+
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;
 use tsrs_core::P;
 use tsrs_diagnostics::Category;
@@ -44,5 +45,4 @@ use tsrs_execute::{
 };
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
-use crate::TypeScript::Validate::Diagnostic::Struct as Diagnostic;
-use crate::TypeScript::Validate::Fn::Fn as Fn;
+use crate::TypeScript::Validate::{Diagnostic::Struct as Diagnostic, Fn::Fn};

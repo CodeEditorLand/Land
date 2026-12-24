@@ -1,7 +1,5 @@
 //! # Environment::Manifest::Declared_Features: Declared_Features
 
-
-
 /// The feature names a crate declares in its own `Cargo.toml`.
 pub fn Fn(Manifest:&Path) -> BBTreeSet<String> {
 	let Ok(Text) = std::fs::read_to_string(Manifest) else {

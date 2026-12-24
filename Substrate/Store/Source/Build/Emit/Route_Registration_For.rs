@@ -77,12 +77,12 @@ pub fn Fn(
 			// iff the active composition provides the route's capability.
 			let ID = format!("Route/{}", Each.Command);
 
-			let Present =
-				Rails.iter().any(|One| One.ID == ID && One.State == "On");
-
 			format!(
 				"{}|{}|{}|{}",
-				Each.Command, Each.Handler, Each.Capability, Present
+				Each.Command,
+				Each.Handler,
+				Each.Capability,
+				Rails.iter().any(|One| One.ID == ID && One.State == "On")
 			)
 		})
 		.collect::<Vec<_>>()
@@ -114,7 +114,7 @@ pub fn Fn(
 		Names.push(Const);
 	}
 
-	let Compose = quote! {
+	Items.push(quote! {
 		pub fn Routes() -> Vec<(&'static str, &'static str, &'static str, &'static str)> {
 			let mut Out:Vec<(&'static str, &'static str, &'static str, &'static str)> = ROUTES_BASE.to_vec();
 
@@ -122,17 +122,16 @@ pub fn Fn(
 
 			Out
 		}
-	};
+	});
 
-	Items.push(Compose);
+	Render_Header::Fn(
+		quote! {
+			pub const ROUTE_DIGEST:&str = #Digest;
 
-	let Tokens = quote! {
-		pub const ROUTE_DIGEST:&str = #Digest;
-
-		#(#Items)*
-	};
-
-	Render_Header::Fn(Tokens, &Header_Asset::Fn(Route_Header_Text::Const))
+			#(#Items)*
+		},
+		&Header_Asset::Fn(Route_Header_Text::Const),
+	)
 }
 
 use super::*;

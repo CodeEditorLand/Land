@@ -55,7 +55,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Round/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Round/`; each leaf owns one
+//! test.
 
 #[path = "Round/Graph.rs"]
 pub mod Graph;
@@ -68,4 +69,3 @@ pub mod Records;
 
 #[path = "Round/Assembly.rs"]
 pub mod Assembly;
-

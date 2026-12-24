@@ -10,9 +10,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<(String, String, String)>, String> {
 			continue;
 		}));
 
-		let Stored = S!(Let_Some(Stored_Schema::Fn(Store, Projection)?, Stored, {
-			continue;
-		}));
+		let Stored =
+			S!(Let_Some(Stored_Schema::Fn(Store, Projection)?, Stored, {
+				continue;
+			}));
 
 		if Stored != Each.Schema {
 			Out.push((Each.Name.to_string(), Stored, Each.Schema.to_string()));

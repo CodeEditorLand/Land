@@ -22,7 +22,8 @@
 	unused_variables
 )]
 
-//! Schema index: declares the test leaves under `ClosureCaptureKept/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `ClosureCaptureKept/`; each
+//! leaf owns one test.
 #[path = "ClosureCaptureKept/ClosureCaptureKept.rs"]
 pub mod ClosureCaptureKept;
 

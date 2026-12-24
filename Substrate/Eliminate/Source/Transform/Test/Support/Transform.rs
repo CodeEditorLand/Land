@@ -12,8 +12,11 @@ pub fn Fn(Source:&str) -> String {
 		})
 }
 
-use crate::Contract::Options;
-
-use crate::Transform::Test::Support::Normalise::Fn as Normalise;
-use crate::Transform::Test::Support::AssertEliminates::Fn as AssertEliminates;
-use crate::Transform::Test::Support::AssertUnchanged::Fn as AssertUnchanged;
+use crate::{
+	Contract::Options,
+	Transform::Test::Support::{
+		AssertEliminates::Fn as AssertEliminates,
+		AssertUnchanged::Fn as AssertUnchanged,
+		Normalise::Fn as Normalise,
+	},
+};

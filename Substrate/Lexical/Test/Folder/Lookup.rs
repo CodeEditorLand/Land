@@ -1,6 +1,7 @@
 //! # Lexical::Test::Folder::Lookup: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Lookup/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Lookup/`; each leaf owns one
+//! test.
 
 #[path = "Lookup/Index_Finds_Atoms_By_Arity_And_Shapes_By_Name.rs"]
 pub mod Index_Finds_Atoms_By_Arity_And_Shapes_By_Name;

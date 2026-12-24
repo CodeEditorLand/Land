@@ -12,9 +12,11 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 		oxc_allocator::Vec::new_in(&Builder);
 
 	for Member in Members {
-		let Type = Build_Type(&Member.Type, Allocator)?;
-
-		let Annotation = TSTypeAnnotation::boxed(SPAN, Type, &Builder);
+		let Annotation = TSTypeAnnotation::boxed(
+			SPAN,
+			Build_Type(&Member.Type, Allocator)?,
+			&Builder,
+		);
 
 		let Key = PropertyKey::new_static_identifier(
 			SPAN,
@@ -36,6 +38,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -65,5 +68,4 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Build::Build_Type::Fn as Build_Type;
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::{Machine::Build::Build_Type::Fn as Build_Type, Model};

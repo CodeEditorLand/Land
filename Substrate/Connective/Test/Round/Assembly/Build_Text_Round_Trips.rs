@@ -12,7 +12,8 @@ fn Fn() {
 
 	let Text = Build.Text();
 
-	let Parsed = Compositional::Build::Build::Struct::Parse(&Text).expect("parse");
+	let Parsed =
+		Compositional::Build::Build::Struct::Parse(&Text).expect("parse");
 
 	assert_eq!(Parsed.Text(), Text);
 

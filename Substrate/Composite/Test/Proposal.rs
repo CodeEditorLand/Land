@@ -30,7 +30,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Proposal/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Proposal/`; each leaf owns one
+//! test.
 
 #[path = "Proposal/Proposal_Text_Round_Trips.rs"]
 pub mod Proposal_Text_Round_Trips;

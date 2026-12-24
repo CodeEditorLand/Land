@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `selection_derive_reducer_writes_the_active_selection_and_a_reduction` case as authored.
+//! - `Fn` pins the
+//!   `selection_derive_reducer_writes_the_active_selection_and_a_reduction`
+//!   case as authored.
 
 #[test]
 fn Fn() {
@@ -36,8 +38,8 @@ fn Fn() {
 		"the summary names the reducer: {Summary}"
 	);
 
-	let Active =
-		LibraryStore::Contract::Selection::Active::Fn(&Store).expect("active selection");
+	let Active = LibraryStore::Contract::Selection::Active::Fn(&Store)
+		.expect("active selection");
 
 	assert_eq!(Active.ID, "Active");
 

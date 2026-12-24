@@ -65,7 +65,4 @@ fn Fn() {
 	assert_eq!(Left.Warning, vec!["left warning", "right warning"]);
 }
 
-use Compositional::{
-	Build::Build::Struct as Build,
-	Cfg::Cfg::Struct as Cfg,
-};
+use Compositional::{Build::Build::Struct as Build, Cfg::Cfg::Struct as Cfg};

@@ -13,7 +13,10 @@
 ///
 /// Quotes are tracked because a `>` inside an attribute value is legal
 /// markup and is not the end of the tag.
-pub(in crate::Markdown::Table::Format) fn Fn(Source:&str, At:usize) -> Option<usize> {
+pub(in crate::Markdown::Table::Format) fn Fn(
+	Source:&str,
+	At:usize,
+) -> Option<usize> {
 	let Bytes = Source.as_bytes();
 
 	let mut At = At;
@@ -24,7 +27,9 @@ pub(in crate::Markdown::Table::Format) fn Fn(Source:&str, At:usize) -> Option<us
 		let Each = Bytes[At];
 
 		if Quote == 0 {
-			if Each == super::super::Text::Double::Const || Each == super::super::Text::Single::Const {
+			if Each == super::super::Text::Double::Const
+				|| Each == super::super::Text::Single::Const
+			{
 				Quote = Each;
 			} else if Each == b'>' {
 				return Some(At);

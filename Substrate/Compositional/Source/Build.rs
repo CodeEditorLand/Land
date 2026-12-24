@@ -2,11 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Build::Struct` MUST hold `rerun-if-changed` paths,
-//!   `rerun-if-env-changed` names, `rustc-env` pairs, `rustc-cfg` flags,
-//!   `rustc-check-cfg` names and `cargo:warning` messages; `Build::Lines` MUST
-//!   be the only renderer of Cargo directives; `Build::Emit` MUST validate and
-//!   print.
+//! - `Build::Struct` MUST hold `rerun-if-changed` paths, `rerun-if-env-changed`
+//!   names, `rustc-env` pairs, `rustc-cfg` flags, `rustc-check-cfg` names and
+//!   `cargo:warning` messages; `Build::Lines` MUST be the only renderer of
+//!   Cargo directives; `Build::Emit` MUST validate and print.
 //! - A direct `println!` in a build script MUST be refused.
 //!
 //! ## Limits

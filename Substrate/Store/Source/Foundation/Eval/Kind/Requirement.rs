@@ -14,9 +14,10 @@
 pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 	let mut Out = Hosted::Text::Builder::Struct::New();
 
-	let Row = crate::Projection::Requirement::Read(Store)?;
-
-	match Row.iter().find(|Each| Each.Key() == Key) {
+	match crate::Projection::Requirement::Read(Store)?
+		.iter()
+		.find(|Each| Each.Key() == Key)
+	{
 		Some(One) => {
 			Out.Text("Requirement ");
 

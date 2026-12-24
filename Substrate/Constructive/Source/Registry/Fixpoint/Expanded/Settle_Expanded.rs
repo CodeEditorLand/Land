@@ -28,6 +28,7 @@ use std::path::Path;
 
 use Compositional::Build::Build::Struct as Build;
 
-use super::super::super::Contract::Registry_Render::Type as Registry_Render;
-
-use super::super::super::Output::Write::Fn as Write;
+use super::super::super::{
+	Contract::Registry_Render::Type as Registry_Render,
+	Output::Write::Fn as Write,
+};

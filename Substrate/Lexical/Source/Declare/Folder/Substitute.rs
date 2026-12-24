@@ -77,11 +77,13 @@ pub fn Fn(
 			},
 
 			Piece::Group(Group) => {
-				Output.push(Piece::Group(crate::Lexeme::Piece::Tree::Group::Struct {
-					Delimiter:Group.Delimiter,
+				Output.push(Piece::Group(
+					crate::Lexeme::Piece::Tree::Group::Struct {
+						Delimiter:Group.Delimiter,
 
-					Pieces:Fn(&Group.Pieces, Input, Argument, Stamp),
-				}));
+						Pieces:Fn(&Group.Pieces, Input, Argument, Stamp),
+					},
+				));
 
 				Index += 1;
 			},
@@ -105,5 +107,4 @@ pub fn Fn(
 
 use proc_macro2::Span;
 
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
-use crate::Lexeme::Piece::Enum as Piece;
+use crate::Lexeme::Piece::{Enum as Piece, Token::Kind::Enum as Kind};

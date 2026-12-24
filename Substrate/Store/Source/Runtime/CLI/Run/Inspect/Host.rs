@@ -29,9 +29,14 @@ pub fn Fn(Arguments:&[String]) {
 			Compositional::Fatal!("store: no host `{ID}`", 1);
 		}));
 
-	let Entries = S!(Take_Ok(crate::Interface::Host::Declaration::Entry::Read(Store), Rows, Why, {
-		Compositional::Fatal!("store: {Why}", 1);
-	}));
+	let Entries = S!(Take_Ok(
+		crate::Interface::Host::Declaration::Entry::Read(Store),
+		Rows,
+		Why,
+		{
+			Compositional::Fatal!("store: {Why}", 1);
+		}
+	));
 
 	let Entries:Vec<serde_json::Value> = Entries
 		.into_iter()

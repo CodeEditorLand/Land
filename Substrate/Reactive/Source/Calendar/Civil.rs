@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Days_In_Month::Fn` returns the day count for a year and month.
-//! - `Days_From_Civil::Fn` and `Civil_From_Days::Fn` convert between civil dates
-//!   and days from the Unix epoch.
+//! - `Days_From_Civil::Fn` and `Civil_From_Days::Fn` convert between civil
+//!   dates and days from the Unix epoch.
 //!
 //! ## Limits
 //!

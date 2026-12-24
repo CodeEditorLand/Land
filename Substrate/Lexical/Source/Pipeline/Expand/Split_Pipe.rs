@@ -1,7 +1,9 @@
 //! # Lexical::Pipeline::Expand::Split_Pipe: Split_Pipe
 
 /// Find the first top-level `|>` or `Then`.
-pub(in crate::Pipeline::Expand) fn Fn(Input:&[Piece]) -> Option<(&[Piece], &[Piece])> {
+pub(in crate::Pipeline::Expand) fn Fn(
+	Input:&[Piece],
+) -> Option<(&[Piece], &[Piece])> {
 	for Index in 0..Input.len() {
 		let Is_Bar = matches!(&Input[Index], Piece::Leaf(Leaf) if Leaf.Text == "|")
 			&& matches!(
@@ -26,5 +28,4 @@ pub(in crate::Pipeline::Expand) fn Fn(Input:&[Piece]) -> Option<(&[Piece], &[Pie
 
 use proc_macro2::Span;
 
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
-use crate::Lexeme::Piece::Enum as Piece;
+use crate::Lexeme::Piece::{Enum as Piece, Token::Kind::Enum as Kind};

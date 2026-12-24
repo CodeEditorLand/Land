@@ -27,5 +27,7 @@ use std::{
 	time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-use crate::Telemetry::State::Counters::COUNTER::Const as COUNTER;
-use crate::Telemetry::Runtime::Identity::Clock::Now::Fn as Now;
+use crate::Telemetry::{
+	Runtime::Identity::Clock::Now::Fn as Now,
+	State::Counters::COUNTER::Const as COUNTER,
+};

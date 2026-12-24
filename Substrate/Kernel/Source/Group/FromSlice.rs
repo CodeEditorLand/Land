@@ -2,8 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct::From_Slice(<Item>) -> Struct`: builds a group by cloning a
-//!   slice.
+//! - `Struct::From_Slice(<Item>) -> Struct`: builds a group by cloning a slice.
 //!
 //! ## Limits
 //!

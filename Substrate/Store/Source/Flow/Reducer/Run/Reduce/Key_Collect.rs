@@ -23,14 +23,17 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		&Rows.iter().map(|Each| Each.Key()).collect::<Vec<_>>().join(";"),
 	);
 
-	let Seq = crate::Flow::Reduction::Append::Fn(Store, "Key::Collect", &Digest, &[])?;
-
 	Ok(format!(
 		"derive Key::Collect -> {} key(s) in {} families, \
 		 reduction {:?}",
 		Rows.len(),
 		Families.len(),
-		Seq
+		crate::Flow::Reduction::Append::Fn(
+			Store,
+			"Key::Collect",
+			&Digest,
+			&[]
+		)?
 	))
 }
 

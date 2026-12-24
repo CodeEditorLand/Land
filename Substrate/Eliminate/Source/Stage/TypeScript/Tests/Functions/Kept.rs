@@ -1,6 +1,7 @@
 //! # Eliminate::Stage::TypeScript::Tests::Functions::Kept: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Kept/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Kept/`; each leaf owns one
+//! test.
 
 #[path = "Kept/ThisFunctionKept.rs"]
 pub mod ThisFunctionKept;

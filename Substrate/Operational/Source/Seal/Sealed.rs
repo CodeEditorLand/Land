@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Subject, ID, Stored, Computed) -> Result<(), String>` MUST delegate
-//!   to `Kernel::Identity::Sealed::Fn` and refuse with the named subject/id.
+//! - `Fn(Subject, ID, Stored, Computed) -> Result<(), String>` MUST delegate to
+//!   `Kernel::Identity::Sealed::Fn` and refuse with the named subject/id.
 //!
 //! ## Limits
 //!

@@ -13,5 +13,4 @@ impl<'a> super::Struct<'a> {
 	}
 }
 
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
-use crate::Lexeme::Piece::Enum as Piece;
+use crate::Lexeme::Piece::{Enum as Piece, Token::Kind::Enum as Kind};

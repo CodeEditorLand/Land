@@ -3,8 +3,8 @@
 /// Render the generated `Environment.rs` module text for the resolved rows:
 /// `ALL`, `Get`, `Resolve` (recursive over `${Key}` / `$Key` references, env
 /// first then the table at each level, depth-guarded at 16) and `Tiers`. The
-/// body is tokens rendered through `Compositional::Build::Render::Fn` (`quote!` +
-/// `prettyplease`), never string concatenation.
+/// body is tokens rendered through `Compositional::Build::Render::Fn` (`quote!`
+/// + `prettyplease`), never string concatenation.
 pub fn Fn(
 	Environment:&BBTreeMap<String, String>,
 
@@ -120,8 +120,11 @@ use std::path::{Path, PathBuf};
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use quote::quote;
 
-use crate::Build::Build::Struct as Build;
-
-use crate::Environment::Root::Environment_Header_Text::Const as Environment_Header_Text;
-use crate::Environment::Resolve::Resolve::Fn as Resolve;
-use crate::Environment::Prewarm::Prewarm_Rows::Fn as Prewarm_Rows;
+use crate::{
+	Build::Build::Struct as Build,
+	Environment::{
+		Prewarm::Prewarm_Rows::Fn as Prewarm_Rows,
+		Resolve::Resolve::Fn as Resolve,
+		Root::Environment_Header_Text::Const as Environment_Header_Text,
+	},
+};

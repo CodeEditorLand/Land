@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `a_tree_removed_after_publish_does_not_satisfy_a_need` case as authored.
+//! - `Fn` pins the `a_tree_removed_after_publish_does_not_satisfy_a_need` case
+//!   as authored.
 
 #[test]
 fn Fn() {
@@ -19,9 +20,11 @@ fn Fn() {
 
 	std::fs::remove_dir_all(Fixture.Root.join("tree")).expect("remove");
 
-	let Readiness =
-		LibraryStore::Runtime::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")])
-			.expect("polls");
+	let Readiness = LibraryStore::Runtime::Poll::Fn(
+		&Fixture.Store(),
+		&[Need("Rest", "Tree", "")],
+	)
+	.expect("polls");
 
 	assert!(!Readiness.Ready);
 
@@ -33,6 +36,7 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use redb::{ReadableDatabase, ReadableTable};
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Need::Fn as Need;
+
+use crate::Support::Shared::{Fixture::Struct as Fixture, Need::Fn as Need};

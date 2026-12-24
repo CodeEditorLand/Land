@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Param |> Key("commandId") |> Texted |> Or("")` expands to the same
-//!   tokens as `Texted(Param, "commandId", "")`.
+//! - `Param |> Key("commandId") |> Texted |> Or("")` expands to the same tokens
+//!   as `Texted(Param, "commandId", "")`.
 
 #[test]
 fn Fn() {

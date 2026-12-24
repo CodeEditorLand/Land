@@ -12,7 +12,4 @@ fn Fn() {
 	);
 }
 
-use Kernel::Refusal::{
-	Kind::Enum as Kind,
-	Struct as Refusal,
-};
+use Kernel::Refusal::{Kind::Enum as Kind, Struct as Refusal};

@@ -1,7 +1,11 @@
 //! # Syntactic::TypeScript::Validate::Support::Execute: Execute
 
 /// Run the compiler once over `Arguments` and collect its report.
-pub(in crate::TypeScript::Validate) fn Fn(Arguments:Vec<String>, Cwd:String, FS:Arc<dyn FS>) -> Report {
+pub(in crate::TypeScript::Validate) fn Fn(
+	Arguments:Vec<String>,
+	Cwd:String,
+	FS:Arc<dyn FS>,
+) -> Report {
 	let _Guard = COMPILER_LOCK.lock().unwrap_or_else(|Each| Each.into_inner());
 
 	let Sys:&'static Capture = Box::leak(Box::new(Capture::New(Cwd, FS)));
@@ -47,6 +51,7 @@ use std::{
 	sync::{Arc, Mutex},
 	time::{Duration, Instant},
 };
+
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;
 use tsrs_core::P;
 use tsrs_diagnostics::Category;
@@ -56,7 +61,8 @@ use tsrs_execute::{
 };
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
-use crate::TypeScript::Validate::Support::Lock::Const as COMPILER_LOCK;
-use crate::TypeScript::Validate::Report::Struct as Report;
-use crate::TypeScript::Validate::Capture::Struct as Capture;
-use crate::TypeScript::Validate::Support::Arguments::Fn as Arguments;
+use crate::TypeScript::Validate::{
+	Capture::Struct as Capture,
+	Report::Struct as Report,
+	Support::{Arguments::Fn as Arguments, Lock::Const as COMPILER_LOCK},
+};

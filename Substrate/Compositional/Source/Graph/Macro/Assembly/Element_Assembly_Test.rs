@@ -22,14 +22,18 @@ macro_rules! Element_Assembly_Test {
 
 			let Declaration = $Crate::Assembly::Declaration();
 
-			let Root = $crate::Graph::Vocabulary::Node::Enum::Assembly($Name.to_string());
+			let Root = $crate::Graph::Vocabulary::Node::Enum::Assembly(
+				$Name.to_string(),
+			);
 
 			let Closed = Graph.Closure(&Root);
 
 			for Each in &Declaration.Materials {
 				assert!(
 					Closed.iter().any(|One| {
-						One == &$crate::Graph::Vocabulary::Node::Enum::Material(Each.clone())
+						One == &$crate::Graph::Vocabulary::Node::Enum::Material(
+							Each.clone(),
+						)
 					}),
 					"material `{Each}` is in the closure"
 				);
@@ -38,7 +42,9 @@ macro_rules! Element_Assembly_Test {
 			for Each in &Declaration.Provides {
 				assert!(
 					Closed.iter().any(|One| {
-						One == &$crate::Graph::Vocabulary::Node::Enum::Provider(Each.clone())
+						One == &$crate::Graph::Vocabulary::Node::Enum::Provider(
+							Each.clone(),
+						)
 					}),
 					"provider `{Each}` is in the closure"
 				);
@@ -47,7 +53,9 @@ macro_rules! Element_Assembly_Test {
 			for Each in &$Crate::Assembly::Providers() {
 				assert!(
 					Closed.iter().any(|One| {
-						One == &$crate::Graph::Vocabulary::Node::Enum::Provider(Each.Name.clone())
+						One == &$crate::Graph::Vocabulary::Node::Enum::Provider(
+							Each.Name.clone(),
+						)
 					}),
 					"material provider `{}` is in the closure",
 					Each.Name

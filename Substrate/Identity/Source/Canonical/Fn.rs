@@ -18,11 +18,7 @@
 //!   from this string rather than beside it.
 
 /// The canonical serialisation of one sealed value, under one profile.
-pub fn Fn<Each:Value + ?Sized>(
-	Profile:Profile::Enum,
-
-	Value:&Each,
-) -> String {
+pub fn Fn<Each:Value + ?Sized>(Profile:Profile::Enum, Value:&Each) -> String {
 	match Profile {
 		Profile::Enum::Declared => {
 			// Sealed values are fixed structs; serialisation cannot fail.
@@ -38,5 +34,4 @@ pub fn Fn<Each:Value + ?Sized>(
 	}
 }
 
-use super::super::Profile;
-use super::Value;
+use super::{super::Profile, Value};

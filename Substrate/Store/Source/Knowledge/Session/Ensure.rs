@@ -12,9 +12,9 @@ pub fn Fn(
 
 	Selection:&str,
 ) -> Result<Type, String> {
-	let Row = S!(Read(Store) |> Default);
-
-	if let Some(One) = Row.iter().find(|Each| Each.ID == ID) {
+	if let Some(One) =
+		S!(Read(Store) |> Default).iter().find(|Each| Each.ID == ID)
+	{
 		return Ok(One.clone());
 	}
 

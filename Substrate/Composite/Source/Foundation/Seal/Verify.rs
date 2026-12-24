@@ -5,5 +5,4 @@ pub fn Fn(Text:&str, Digest:&str) -> bool {
 	Kernel::Identity::Verify::Fn(Text, Digest)
 }
 
-use crate::Foundation::Seal::Digest::Type as Digest;
-use crate::Foundation::Seal::Verify::Fn as Verify;
+use crate::Foundation::Seal::{Digest::Type as Digest, Verify::Fn as Verify};

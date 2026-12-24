@@ -18,7 +18,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// Every derived key family has an evaluator: probing an impossible id
 	// must be refused as absent, never as "no derived evaluator".
 	for Family in crate::Lifecycle::Derived::Families::Const {
-		match crate::Lifecycle::Derived::Eval::Fn(Store, Family, "___probe___") {
+		match crate::Lifecycle::Derived::Eval::Fn(Store, Family, "___probe___")
+		{
 			Ok(_) => {
 				Out.push(One(
 					"Every_Derived_Key_Has_An_Evaluator",
@@ -46,5 +47,4 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::One::Fn as One;
+use super::super::super::{Diagnostic::Struct as Diagnostic, One::Fn as One};

@@ -32,6 +32,7 @@ pub mod Close;
 pub mod Resolve;
 
 pub mod Verify;
+
 /// Resolve one need against the store.
 pub fn Fn(Store:&Path, Need:&Need<'_>) -> Result<Junction::Struct, String> {
 	// One reader for the whole crate: `Junction` decides nothing about the

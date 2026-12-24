@@ -38,7 +38,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Regime/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Regime/`; each leaf owns one
+//! test.
 #[path = "Regime/Every_Declared_Token_Is_Known.rs"]
 pub mod Every_Declared_Token_Is_Known;
 

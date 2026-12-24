@@ -1,6 +1,7 @@
 //! # Composite::Test::Catalogue::Material: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Material/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Material/`; each leaf owns one
+//! test.
 
 #[path = "Material/Material_Validates_And_Round_Trips.rs"]
 pub mod Material_Validates_And_Round_Trips;

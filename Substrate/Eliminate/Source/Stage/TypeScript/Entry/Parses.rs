@@ -4,15 +4,13 @@
 pub(in crate::Stage::TypeScript) fn Fn(Source:&str, FilePath:&str) -> bool {
 	match super::LanguageOf::Fn(FilePath) {
 		Ok(Language) => {
-			let Allocator = Allocator::default();
-
 			Syntactic::TypeScript::Parse::Fn::Fn(
-				&Allocator,
+				&Allocator::default(),
 				Source,
 				Language,
 			)
-				.diagnostics
-				.is_empty()
+			.diagnostics
+			.is_empty()
 		},
 
 		Err(_) => false,

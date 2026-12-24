@@ -48,7 +48,9 @@ use proc_macro2::{
 	TokenTree as Pm_Tree,
 };
 
-use crate::Lexeme::Piece::Token::Leaf::Struct as Leaf;
-use crate::Lexeme::Piece::Tree::Group::Struct as Group;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Lexeme::Piece::Convert::From_Group::Fn as From_Group;
+use crate::Lexeme::Piece::{
+	Convert::From_Group::Fn as From_Group,
+	Enum as Piece,
+	Token::Leaf::Struct as Leaf,
+	Tree::Group::Struct as Group,
+};

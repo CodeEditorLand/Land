@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `Requirement_Names_Its_Id_Element_And_Gate` case as authored.
+//! - `Fn` pins the `Requirement_Names_Its_Id_Element_And_Gate` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -22,4 +23,5 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use crate::Support::Workflow::Witness::Example;

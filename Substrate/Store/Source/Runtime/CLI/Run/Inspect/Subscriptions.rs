@@ -14,7 +14,9 @@ pub fn Fn(Arguments:&[String]) {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
 
-	match crate::Projection::Subscription::Read(std::path::Path::new(&Arguments[1])) {
+	match crate::Projection::Subscription::Read(std::path::Path::new(
+		&Arguments[1],
+	)) {
 		Ok(Rows) => {
 			println!("{} subscription(s)", Rows.len());
 

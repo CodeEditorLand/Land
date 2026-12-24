@@ -2,9 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Pretty::Fn`/`Text::Fn` MUST serialize with `serde_json`;
-//!   `Tabbed::Fn` MUST serialize pretty JSON indented with tabs without a
-//!   trailing newline.
+//! - `Pretty::Fn`/`Text::Fn` MUST serialize with `serde_json`; `Tabbed::Fn`
+//!   MUST serialize pretty JSON indented with tabs without a trailing newline.
 //!
 //! ## Limits
 //!

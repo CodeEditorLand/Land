@@ -1,7 +1,11 @@
 //! # Syntactic::TypeScript::Machine::Read::Push: Push
 
 /// Push one declaration entry.
-pub(in crate::TypeScript::Machine) fn Fn(Model:&mut Model::Source::Struct, Name:&str, Kind:Model::Declare::Kind::Enum) {
+pub(in crate::TypeScript::Machine) fn Fn(
+	Model:&mut Model::Source::Struct,
+	Name:&str,
+	Kind:Model::Declare::Kind::Enum,
+) {
 	Model.Declarations.push(Model::Declare::Declaration::Struct {
 		Name:Name.to_string(),
 
@@ -12,6 +16,7 @@ pub(in crate::TypeScript::Machine) fn Fn(Model:&mut Model::Source::Struct, Name:
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -41,4 +46,4 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::Model;

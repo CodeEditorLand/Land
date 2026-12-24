@@ -15,7 +15,11 @@ impl super::super::super::Struct {
 
 		let Allocator = Allocator::default();
 
-		let Parsed = crate::TypeScript::Parse::Fn::Fn(&Allocator, &Source, SourceType::ts());
+		let Parsed = crate::TypeScript::Parse::Fn::Fn(
+			&Allocator,
+			&Source,
+			SourceType::ts(),
+		);
 
 		if !Parsed.diagnostics.is_empty() {
 			let Messages = Parsed
@@ -42,7 +46,8 @@ impl super::super::super::Struct {
 					Apply_Type_Decl(&mut Program, Declaration, &Allocator)?;
 				},
 
-				Model::Module::Section::Enum::Text(_) | Model::Module::Section::Enum::Import(_) => {},
+				Model::Module::Section::Enum::Text(_)
+				| Model::Module::Section::Enum::Import(_) => {},
 			}
 		}
 
@@ -57,6 +62,7 @@ impl super::super::super::Struct {
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -86,13 +92,20 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Render::Render_Program::Fn as Render_Program;
-use crate::TypeScript::Machine::Render::Module_Source::Fn as Module_Source;
-use crate::TypeScript::Machine::Apply::Apply_Declaration::Fn as Apply_Declaration;
-use crate::TypeScript::Machine::Apply::Apply_Type_Decl::Fn as Apply_Type_Decl;
-use crate::TypeScript::Machine::Apply::Validate_Module::Fn as Validate_Module;
-use crate::TypeScript::Machine::Entry::Module::Fn as Module;
-use crate::TypeScript::Machine::Entry::Module_At::Fn as Module_At;
-use crate::TypeScript::Machine::Read::Declaration::Fn as Declaration;
-use crate::TypeScript::Model as Model;
-use crate::TypeScript::Validate as Validate;
+use crate::TypeScript::{
+	Machine::{
+		Apply::{
+			Apply_Declaration::Fn as Apply_Declaration,
+			Apply_Type_Decl::Fn as Apply_Type_Decl,
+			Validate_Module::Fn as Validate_Module,
+		},
+		Entry::{Module::Fn as Module, Module_At::Fn as Module_At},
+		Read::Declaration::Fn as Declaration,
+		Render::{
+			Module_Source::Fn as Module_Source,
+			Render_Program::Fn as Render_Program,
+		},
+	},
+	Model,
+	Validate,
+};

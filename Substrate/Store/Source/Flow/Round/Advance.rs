@@ -66,7 +66,8 @@ pub fn Fn(Store:&std::path::Path) -> Result<crate::Flow::Round::Type, String> {
 		.collect::<Vec<_>>()
 		.join(";");
 
-	let State = Operational::Seal::Digest::Fn(&[Input.as_str(), Counts.as_str()]);
+	let State =
+		Operational::Seal::Digest::Fn(&[Input.as_str(), Counts.as_str()]);
 
 	let Settled =
 		S!(Or_Map(Previous.as_ref(), |Each| Each.State == State, false));

@@ -9,11 +9,10 @@ pub fn Fn(
 ) -> Result<Vec<crate::Inventory::S2::Family::Cell::Type>, String> {
 	Spatial::Query::Filter::Cells_In::Fn(
 		|Min, Max| {
-	crate::Foundation::Family::Read_Range::Fn::<crate::Inventory::S2::Family::Cell::Type>(
-				Store,
-				Tabular::Storage::Table::S2::Cell::S2Cell::Const,
-				Min,
-				Max,
+			crate::Foundation::Family::Read_Range::Fn::<
+				crate::Inventory::S2::Family::Cell::Type,
+			>(
+				Store, Tabular::Storage::Table::S2::Cell::S2Cell::Const, Min, Max
 			)
 		},
 		Cell,

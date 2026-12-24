@@ -16,7 +16,9 @@ impl super::Struct {
 
 		Self {
 			Capacity,
+
 			Dropped:0,
+
 			Entries:std::collections::VecDeque::with_capacity(Capacity),
 		}
 	}

@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `An_Event_With_No_Transition_Is_Refused_By_Name` case as authored.
+//! - `Fn` pins the `An_Event_With_No_Transition_Is_Refused_By_Name` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -30,4 +31,5 @@ fn Fn() {
 }
 
 use LibraryStore::Lifecycle::Machine;
+
 use crate::Support::Lifecycle::Machine::Row::Fn as Row;

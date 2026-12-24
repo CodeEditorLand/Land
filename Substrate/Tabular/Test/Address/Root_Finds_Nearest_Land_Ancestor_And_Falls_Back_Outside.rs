@@ -21,6 +21,7 @@ fn Fn() {
 	assert_eq!(Address::Root::Fn(&Outside_Store).unwrap(), Outside.join("Sub"));
 
 	let _ = std::fs::remove_dir_all(&Root);
+
 	let _ = std::fs::remove_dir_all(&Outside);
 }
 

@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Text) -> bool` MUST report whether one flat cell is code-like from
-//!   its text alone: an identifier, path, expression or scalar with no
-//!   whitespace, and not a bare number or dash.
+//! - `Fn(Text) -> bool` MUST report whether one flat cell is code-like from its
+//!   text alone: an identifier, path, expression or scalar with no whitespace,
+//!   and not a bare number or dash.
 //!
 //! ## Limits
 //!

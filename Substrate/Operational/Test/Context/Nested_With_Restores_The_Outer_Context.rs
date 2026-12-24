@@ -33,10 +33,10 @@ fn Fn() {
 	assert_eq!(Current(), Type::Anonymous());
 }
 
-use Operational::Context::Current::Fn as Current;
-
-use Operational::Context::Type::Struct as Type;
-
-use Operational::Context::With::Fn as With;
+use Operational::Context::{
+	Current::Fn as Current,
+	Type::Struct as Type,
+	With::Fn as With,
+};
 
 use super::Named::Fn as Named;

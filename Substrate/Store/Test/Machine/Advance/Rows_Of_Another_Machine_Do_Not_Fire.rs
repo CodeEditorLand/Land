@@ -12,18 +12,19 @@ fn Fn() {
 		Row("Window", "Clean", "Edit", "Visible", "Window"),
 	];
 
-	let To = Machine::Advance::Fn(&Rows, "Document", "Clean", "Edit")
-		.expect("the Document transition fires");
-
 	assert_eq!(
-		To, "Dirty",
+		Machine::Advance::Fn(&Rows, "Document", "Clean", "Edit")
+			.expect("the Document transition fires"),
+		"Dirty",
 		"the Window row with the same from/event is ignored"
 	);
 
-	let To = Machine::Advance::Fn(&Rows, "Window", "Clean", "Edit")
-		.expect("the Window transition fires");
-
-	assert_eq!(To, "Visible", "the Document row does not leak into Window");
+	assert_eq!(
+		Machine::Advance::Fn(&Rows, "Window", "Clean", "Edit")
+			.expect("the Window transition fires"),
+		"Visible",
+		"the Document row does not leak into Window"
+	);
 
 	let Fault = Machine::Advance::Fn(&Rows, "Window", "Dirty", "Save")
 		.expect_err("Window has no Save transition");
@@ -37,4 +38,5 @@ fn Fn() {
 }
 
 use LibraryStore::Lifecycle::Machine;
+
 use crate::Support::Lifecycle::Machine::Row::Fn as Row;

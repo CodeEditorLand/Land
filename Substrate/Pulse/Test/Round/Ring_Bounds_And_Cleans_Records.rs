@@ -35,5 +35,4 @@ fn Fn() {
 }
 
 use Evidential::Record::Word::Enum::Enum as Word;
-
 use Pulse::Capture::Ring::Struct as Ring;

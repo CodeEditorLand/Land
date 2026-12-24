@@ -53,10 +53,7 @@ pub fn Fn<State:Clone + PartialEq, Fault>(
 		Current = Next;
 	}
 
-	Err(super::Error::Enum::Unsettled {
-		Passes:Max_Passes,
-		State:Current,
-	})
+	Err(super::Error::Enum::Unsettled { Passes:Max_Passes, State:Current })
 }
 
 use crate::Group::Struct as Group;

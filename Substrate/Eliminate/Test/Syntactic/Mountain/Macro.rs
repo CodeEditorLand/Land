@@ -1,6 +1,7 @@
 //! # Eliminate::Test::Syntactic::Mountain::Macro: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Macro/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Macro/`; each leaf owns one
+//! test.
 
 #[path = "Macro/MountainDataStringIntoJSONMacro.rs"]
 pub mod MountainDataStringIntoJSONMacro;

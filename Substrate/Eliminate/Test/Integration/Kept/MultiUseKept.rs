@@ -26,7 +26,8 @@
 	unused_variables
 )]
 
-//! Schema index: declares the test leaves under `MultiUseKept/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `MultiUseKept/`; each leaf owns
+//! one test.
 #[path = "MultiUseKept/MultiUseKept.rs"]
 pub mod MultiUseKept;
 

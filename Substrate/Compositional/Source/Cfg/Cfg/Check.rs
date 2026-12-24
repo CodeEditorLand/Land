@@ -11,7 +11,7 @@ impl Cfg {
 		}
 
 		vec![format!("cargo:rustc-check-cfg={}", Names.join(", "))]
-}
+	}
 }
 
 use super::Struct as Cfg;

@@ -18,7 +18,8 @@ fn Fn() {
 	.expect("publishes");
 
 	let Snapshot =
-		LibraryStore::Foundation::Snapshot::Load::Fn(&Fixture.Store()).expect("loads");
+		LibraryStore::Foundation::Snapshot::Load::Fn(&Fixture.Store())
+			.expect("loads");
 
 	assert_eq!(Snapshot.Artefacts.len(), 1);
 
@@ -30,5 +31,7 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use redb::{ReadableDatabase, ReadableTable};
+
 use crate::Support::Shared::Fixture::Struct as Fixture;

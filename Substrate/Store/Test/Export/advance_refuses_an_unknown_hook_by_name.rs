@@ -19,6 +19,7 @@ fn Fn() {
 	);
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Planned::Fn as Planned;
-use crate::Support::Interface::Export::Ran::Fn as Ran;
+use crate::Support::{
+	Interface::Export::{Planned::Fn as Planned, Ran::Fn as Ran},
+	Shared::Fixture::Struct as Fixture,
+};

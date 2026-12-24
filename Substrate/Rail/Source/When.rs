@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Attr>, <Item>) -> TokenStream` MUST wrap an item in
-//!   `#[cfg(<flag>)]` for the named capability.
+//! - `Fn(<Attr>, <Item>) -> TokenStream` MUST wrap an item in `#[cfg(<flag>)]`
+//!   for the named capability.
 //!
 //! ## Limits
 //!
@@ -39,6 +39,7 @@ use proc_macro2::{Ident, TokenStream as TokenStream2};
 use quote::quote;
 use syn::LitStr;
 
-use crate::At_Call_Site::Fn as At_Call_Site;
-
-use crate::Flag_From_Path::Fn as Flag_From_Path;
+use crate::{
+	At_Call_Site::Fn as At_Call_Site,
+	Flag_From_Path::Fn as Flag_From_Path,
+};

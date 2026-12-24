@@ -4,11 +4,7 @@
 /// names the host, the feature flags decide whether a browser build still
 /// needs the desktop shell. A profile with no features has no host; `Electron`
 /// has no destination yet; any other workbench is refused by name.
-pub fn Fn(
-	Workbench:&str,
-
-	Features:&[(String, bool)],
-) -> Result<Type, String> {
+pub fn Fn(Workbench:&str, Features:&[(String, bool)]) -> Result<Type, String> {
 	if Features.is_empty() {
 		return Err(String::from(
 			"profile declares no features: a bundler profile has no host",
@@ -43,11 +39,7 @@ pub fn Fn(
 					.unwrap_or(false)
 			};
 
-			let Tauri_IPC = Feature("tauri_ipc");
-
-			let Mountain_Providers = Feature("mountain_providers");
-
-			if !Tauri_IPC && !Mountain_Providers {
+			if !Feature("tauri_ipc") && !Feature("mountain_providers") {
 				Ok(Type {
 					Forbidden:vec![String::from("Window")],
 

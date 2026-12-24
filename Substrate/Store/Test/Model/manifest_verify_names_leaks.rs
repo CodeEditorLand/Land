@@ -17,8 +17,11 @@ fn Fn() {
 		.find(|Each| Each.ID == "Headless")
 		.expect("Headless composition");
 
-	let Manifest =
-		LibraryStore::Build::Manifest::Derive::Fn(&Headless, &Capabilities, &Routes);
+	let Manifest = LibraryStore::Build::Manifest::Derive::Fn(
+		&Headless,
+		&Capabilities,
+		&Routes,
+	);
 
 	let mut Clean:String = String::new();
 
@@ -46,16 +49,24 @@ fn Fn() {
 
 	std::fs::write(&Dir, Clean.as_bytes()).expect("writes probe");
 
-	let Report = LibraryStore::Build::Manifest::Verify::Fn(&Manifest, &Capabilities, &Dir)
-		.expect("verifies");
+	let Report = LibraryStore::Build::Manifest::Verify::Fn(
+		&Manifest,
+		&Capabilities,
+		&Dir,
+	)
+	.expect("verifies");
 
 	assert!(Report.Clean(), "clean binary must pass: {Report:?}");
 
 	std::fs::write(&Dir, b"leaked sky://command/execute and CloseDocument")
 		.expect("writes probe");
 
-	let Report = LibraryStore::Build::Manifest::Verify::Fn(&Manifest, &Capabilities, &Dir)
-		.expect("verifies");
+	let Report = LibraryStore::Build::Manifest::Verify::Fn(
+		&Manifest,
+		&Capabilities,
+		&Dir,
+	)
+	.expect("verifies");
 
 	assert!(!Report.Clean());
 
@@ -73,8 +84,11 @@ fn Fn() {
 		.find(|Each| Each.ID == "Desktop+Sky")
 		.expect("Desktop composition");
 
-	let Manifest =
-		LibraryStore::Build::Manifest::Derive::Fn(&Desktop, &Capabilities, &Routes);
+	let Manifest = LibraryStore::Build::Manifest::Derive::Fn(
+		&Desktop,
+		&Capabilities,
+		&Routes,
+	);
 
 	std::fs::write(
 		&Dir,
@@ -82,8 +96,12 @@ fn Fn() {
 	)
 	.expect("writes probe");
 
-	let Report = LibraryStore::Build::Manifest::Verify::Fn(&Manifest, &Capabilities, &Dir)
-		.expect("verifies");
+	let Report = LibraryStore::Build::Manifest::Verify::Fn(
+		&Manifest,
+		&Capabilities,
+		&Dir,
+	)
+	.expect("verifies");
 
 	assert!(
 		Report.Forbidden_Hits.is_empty(),
@@ -100,4 +118,5 @@ fn Fn() {
 }
 
 use std::path::Path;
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

@@ -37,7 +37,13 @@ pub fn Fn() -> Result<(), String> {
 	Ok(())
 }
 
-use crate::Material::Addresses::Fn as Addresses;
-use crate::Vocabulary::Catalogue::Division::Enum as Division;
-use crate::Vocabulary::Catalogue::Lookup::Address::Fn as Address;
-use crate::Vocabulary::Predicate::Compose::All::Struct as All;
+use crate::{
+	Material::Addresses::Fn as Addresses,
+	Vocabulary::{
+		Catalogue::{
+			Division::Enum as Division,
+			Lookup::Address::Fn as Address,
+		},
+		Predicate::Compose::All::Struct as All,
+	},
+};

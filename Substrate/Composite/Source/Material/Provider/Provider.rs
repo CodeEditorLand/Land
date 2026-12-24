@@ -28,5 +28,7 @@ pub mod Parse;
 
 pub mod Text;
 
-use crate::Material::Provider::Qualification::Struct as Qualification;
-use crate::Vocabulary::Catalogue::Division::Enum as Division;
+use crate::{
+	Material::Provider::Qualification::Struct as Qualification,
+	Vocabulary::Catalogue::Division::Enum as Division,
+};

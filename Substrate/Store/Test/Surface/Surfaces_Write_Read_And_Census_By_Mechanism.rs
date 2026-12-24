@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `Surfaces_Write_Read_And_Census_By_Mechanism` case as authored.
+//! - `Fn` pins the `Surfaces_Write_Read_And_Census_By_Mechanism` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -12,7 +13,8 @@ fn Fn() {
 
 	let mut Hole = Row();
 
-	Hole.ID = Surface::Id_Of::Fn("RendererMain", "getChannel", "unresolved", "");
+	Hole.ID =
+		Surface::Id_Of::Fn("RendererMain", "getChannel", "unresolved", "");
 
 	Hole.Mechanism = String::from("getChannel");
 
@@ -24,13 +26,13 @@ fn Fn() {
 
 	Hole.Source = String::from("getChannel(Name) at module.ts:40");
 
-	let Rows = vec![Row(), Hole];
+	Surface::Write(&At, &vec![Row(), Hole]).expect("writes surfaces");
 
-	Surface::Write(&At, &Rows).expect("writes surfaces");
-
-	let Back = Surface::Read(&At).expect("reads surfaces");
-
-	assert_eq!(Back.len(), 2, "both surfaces round-trip");
+	assert_eq!(
+		Surface::Read(&At).expect("reads surfaces").len(),
+		2,
+		"both surfaces round-trip"
+	);
 
 	let Census = Surface::Census::Fn(&At).expect("census");
 
@@ -58,7 +60,10 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Inventory::Mechanism;
-use LibraryStore::Inventory::Surface;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Inventory::Surface::Row::Fn as Row;
+
+use LibraryStore::Inventory::{Mechanism, Surface};
+
+use crate::Support::{
+	Inventory::Surface::Row::Fn as Row,
+	Shared::Scratch::Fn as Scratch,
+};

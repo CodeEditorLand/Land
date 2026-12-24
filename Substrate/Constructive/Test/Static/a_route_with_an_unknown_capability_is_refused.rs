@@ -23,7 +23,8 @@ fn Fn() {
 			.expect("reduces rails");
 
 	assert!(
-		Emit::Route_Registration_For::Fn(&Rails, &Routes, &Capabilities).is_err(),
+		Emit::Route_Registration_For::Fn(&Rails, &Routes, &Capabilities)
+			.is_err(),
 		"a route naming an unknown capability is refused"
 	);
 }
@@ -35,7 +36,9 @@ use Store::{
 	Projection::Subscription,
 };
 
-use crate::Support::Capabilities::Fn as Capabilities;
-use crate::Support::Compositions::Fn as Compositions;
-use crate::Support::Routes::Fn as Routes;
-use crate::Support::Subscriptions::Fn as Subscriptions;
+use crate::Support::{
+	Capabilities::Fn as Capabilities,
+	Compositions::Fn as Compositions,
+	Routes::Fn as Routes,
+	Subscriptions::Fn as Subscriptions,
+};

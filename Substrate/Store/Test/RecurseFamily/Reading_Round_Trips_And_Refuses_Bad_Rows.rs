@@ -32,7 +32,10 @@ fn Fn() {
 }
 
 use std::path::Path;
-use LibraryStore::Interface::Proposal;
-use LibraryStore::Interface::Reading;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::RecurseFamily::Reading_Row::Fn as Reading_Row;
+
+use LibraryStore::Interface::{Proposal, Reading};
+
+use crate::Support::{
+	Interface::RecurseFamily::Reading_Row::Fn as Reading_Row,
+	Shared::Scratch::Fn as Scratch,
+};

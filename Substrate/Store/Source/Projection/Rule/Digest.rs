@@ -15,5 +15,10 @@
 pub fn Fn(Each:&crate::Projection::Rule::Type) -> String {
 	let Inputs = Each.Inputs.join(",");
 
-	Operational::Seal::Digest::Fn(&[&Each.ID, &Each.Target, &Each.Kind, &Inputs])
+	Operational::Seal::Digest::Fn(&[
+		&Each.ID,
+		&Each.Target,
+		&Each.Kind,
+		&Inputs,
+	])
 }

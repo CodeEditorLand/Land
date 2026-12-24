@@ -23,11 +23,14 @@ pub fn Fn(
 		let Count = Rows.iter().filter(|Each| Each.Machine == Machine).count();
 
 		for State in States {
-			let Has_Out = Rows
+			let Kind = if Rows
 				.iter()
-				.any(|Each| Each.Machine == Machine && Each.From == State);
-
-			let Kind = if Has_Out { "state" } else { "terminal" };
+				.any(|Each| Each.Machine == Machine && Each.From == State)
+			{
+				"state"
+			} else {
+				"terminal"
+			};
 
 			Table.push(vec![
 				Machine.clone(),

@@ -6,7 +6,9 @@
 
 pub fn Fn(
 	ID:&str,
+
 	Kind:&str,
+
 	Writes:&[&str],
 ) -> LibraryStore::Flow::Reducer::Type {
 	LibraryStore::Flow::Reducer::Type {

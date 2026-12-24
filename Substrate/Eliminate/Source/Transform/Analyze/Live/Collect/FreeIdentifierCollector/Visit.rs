@@ -49,5 +49,4 @@ impl<'ast> Visit<'ast> for Struct {
 
 use syn::{Expr, visit::Visit};
 
-use super::super::CollectTokenNames;
-use super::Struct;
+use super::{super::CollectTokenNames, Struct};

@@ -20,7 +20,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		Reducers.iter().map(|Each| Each.ID.clone()).collect();
 
 	let Declared_Reducers:bbtree::unsync::BBTreeSet<String> =
-		crate::Flow::Reducer::Defaults().into_iter().map(|Each| Each.ID).collect();
+		crate::Flow::Reducer::Defaults()
+			.into_iter()
+			.map(|Each| Each.ID)
+			.collect();
 
 	for Missing in Declared_Reducers.difference(&Stored_Reducers) {
 		Out.push(One(
@@ -45,5 +48,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
+use super::super::super::super::{
+	Diagnostic::Struct as Diagnostic,
+	One::Fn as One,
+};

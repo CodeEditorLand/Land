@@ -57,12 +57,21 @@ use std::{
 	time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-use crate::Telemetry::State::Counters::COMMANDS::Const as COMMANDS;
-use crate::Telemetry::State::Session::SESSION_START::Const as SESSION_START;
-use crate::Telemetry::Control::Switch::Enabled::Fn as Enabled;
-use crate::Telemetry::Control::Config::Endpoint::Fn as Endpoint;
-use crate::Telemetry::Runtime::Identity::Session::Fn as Session;
-use crate::Telemetry::Runtime::Transport::Spawn::Fn as Spawn;
-use crate::Telemetry::Runtime::Transport::Post::Fn as Post;
-use crate::Telemetry::Runtime::Identity::Trace::Fn as Trace;
-use crate::Telemetry::Runtime::Identity::Clock::Now::Fn as Now;
+use crate::Telemetry::{
+	Control::{
+		Config::Endpoint::Fn as Endpoint,
+		Switch::Enabled::Fn as Enabled,
+	},
+	Runtime::{
+		Identity::{
+			Clock::Now::Fn as Now,
+			Session::Fn as Session,
+			Trace::Fn as Trace,
+		},
+		Transport::{Post::Fn as Post, Spawn::Fn as Spawn},
+	},
+	State::{
+		Counters::COMMANDS::Const as COMMANDS,
+		Session::SESSION_START::Const as SESSION_START,
+	},
+};

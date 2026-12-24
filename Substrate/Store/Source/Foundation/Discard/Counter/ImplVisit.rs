@@ -41,6 +41,7 @@ impl<'ast> Visit<'ast> for Counter {
 
 use syn::visit::{self, Visit};
 
-use super::Struct as Counter;
-
-use super::super::{Is_Null_Value, Path_Ends};
+use super::{
+	super::{Is_Null_Value, Path_Ends},
+	Struct as Counter,
+};

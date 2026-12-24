@@ -4,9 +4,9 @@
 //!
 //! - One compiled block MUST hold each atom's template and each shape's `ID`,
 //!   parameters, folded template and composition text.
-//! - `Struct::Expand` MUST turn one call/pipe into pieces; `Struct::Reference` MUST render the
-//!   how-to; a fold error MUST return shape name and cycle path;
-//!   duplicate/unknown names MUST be reported by name.
+//! - `Struct::Expand` MUST turn one call/pipe into pieces; `Struct::Reference`
+//!   MUST render the how-to; a fold error MUST return shape name and cycle
+//!   path; duplicate/unknown names MUST be reported by name.
 //!
 //! ## Limits
 //!

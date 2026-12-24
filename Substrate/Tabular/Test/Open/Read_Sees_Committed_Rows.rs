@@ -10,7 +10,9 @@ fn Fn() {
 		let Write = DB.begin_write().expect("begin write");
 
 		{
-			let mut Route = Write.open_table(Table::Structure::Record::Route::Const).expect("open table");
+			let mut Route = Write
+				.open_table(Table::Structure::Record::Route::Const)
+				.expect("open table");
 
 			Route.insert("main", b"{}".as_slice()).expect("insert row");
 		}

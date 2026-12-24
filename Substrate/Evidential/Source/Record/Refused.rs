@@ -12,5 +12,4 @@ pub fn Fn(Subject:&str, Record:Enum, Detail:&str) -> String {
 }
 
 use crate::Field::Clean;
-
 use super::Word::Enum::Enum;

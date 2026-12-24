@@ -10,7 +10,8 @@ pub fn Fn(Store:&Path) -> Result<usize, String> {
 	let Write = S!(Try(Inner.begin_write()))?;
 
 	{
-		let mut At = S!(Try(Write.open_table(Table::Contract::Command::Change::Const)))?;
+		let mut At =
+			S!(Try(Write.open_table(Table::Contract::Command::Change::Const)))?;
 
 		let Keys:Vec<String> = S!(Keyed(At))?;
 

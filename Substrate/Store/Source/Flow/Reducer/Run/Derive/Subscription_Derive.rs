@@ -31,14 +31,16 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 			.join(";"),
 	);
 
-	let Seq =
-		crate::Flow::Reduction::Append::Fn(Store, "Subscription::Derive", &Digest, &[])?;
-
 	Ok(format!(
 		"derive Subscription::Derive -> {} subscription(s), \
 		 reduction {:?}",
 		Rows.len(),
-		Seq
+		crate::Flow::Reduction::Append::Fn(
+			Store,
+			"Subscription::Derive",
+			&Digest,
+			&[]
+		)?
 	))
 }
 

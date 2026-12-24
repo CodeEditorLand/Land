@@ -14,8 +14,10 @@ impl Producer_Trait for Struct {
 	) -> Result<(), String> {
 		self.Calls.set(self.Calls.get() + 1);
 
-		LibraryStore::Runtime::Publish::Fn(Store, "Rest", "Tree", &self.Tree, "Server")
-			.map(|_| ())
+		LibraryStore::Runtime::Publish::Fn(
+			Store, "Rest", "Tree", &self.Tree, "Server",
+		)
+		.map(|_| ())
 	}
 }
 

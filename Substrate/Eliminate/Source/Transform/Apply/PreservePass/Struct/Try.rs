@@ -4,7 +4,9 @@ impl<'a> Struct<'a> {
 	/// Build and apply the two edits for one eligible binding, or refuse it.
 	pub(super) fn Try(
 		&self,
+
 		Block:&syn::Block,
+
 		Each:&Eligible::Struct,
 	) -> Option<String> {
 		let Found = Find::Fn::Fn(
@@ -178,7 +180,8 @@ impl<'a> Struct<'a> {
 	}
 }
 
-use crate::Transform::Decide::Eligible;
-use crate::Transform::Locate::{Edit, Find, Span};
-
+use crate::Transform::{
+	Decide::Eligible,
+	Locate::{Edit, Find, Span},
+};
 use super::Struct;

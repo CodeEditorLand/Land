@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `Cells_In_Path_Reads_A_Subtree_By_Range_Scan` case as authored.
+//! - `Fn` pins the `Cells_In_Path_Reads_A_Subtree_By_Range_Scan` case as
+//!   authored.
 
 #[test]
 fn Fn() {
@@ -29,18 +30,23 @@ fn Fn() {
 			Token:Spatial::Cell::Address::Token::Fn(ID),
 		};
 
-		Each.Digest = LibraryStore::Inventory::S2::Family::Cell::Digest_For::Fn(&Each);
+		Each.Digest =
+			LibraryStore::Inventory::S2::Family::Cell::Digest_For::Fn(&Each);
 
 		Each
 	};
 
-	let Module = Spatial::Cell::Embed::Cell_Of_Path::Fn(&["src/statusbar.ts"]).unwrap();
+	let Module =
+		Spatial::Cell::Embed::Cell_Of_Path::Fn(&["src/statusbar.ts"]).unwrap();
 
-	let Declaration =
-		Spatial::Cell::Embed::Cell_Of_Path::Fn(&["src/statusbar.ts", "IStatusbar"])
-			.unwrap();
+	let Declaration = Spatial::Cell::Embed::Cell_Of_Path::Fn(&[
+		"src/statusbar.ts",
+		"IStatusbar",
+	])
+	.unwrap();
 
-	let Other = Spatial::Cell::Embed::Cell_Of_Path::Fn(&["src/other.ts"]).unwrap();
+	let Other =
+		Spatial::Cell::Embed::Cell_Of_Path::Fn(&["src/other.ts"]).unwrap();
 
 	let At = Scratch("s2-query");
 
@@ -50,8 +56,9 @@ fn Fn() {
 	)
 	.unwrap();
 
-	let Inside = S2::Address::Query::Cells_In_Path::Fn(&At, &["src/statusbar.ts"])
-		.expect("the range scan reads the subtree");
+	let Inside =
+		S2::Address::Query::Cells_In_Path::Fn(&At, &["src/statusbar.ts"])
+			.expect("the range scan reads the subtree");
 
 	assert_eq!(
 		Inside.len(),
@@ -61,12 +68,16 @@ fn Fn() {
 	);
 
 	assert!(
-		Inside.iter().all(|Each| { Each.Cell != Spatial::Cell::Address::Key::Fn(Other) })
+		Inside.iter().all(|Each| {
+			Each.Cell != Spatial::Cell::Address::Key::Fn(Other)
+		})
 	);
 
-	let One =
-		S2::Address::Query::Cells_In_Path::Fn(&At, &["src/statusbar.ts", "IStatusbar"])
-			.unwrap();
+	let One = S2::Address::Query::Cells_In_Path::Fn(
+		&At,
+		&["src/statusbar.ts", "IStatusbar"],
+	)
+	.unwrap();
 
 	assert_eq!(One.len(), 1);
 
@@ -75,6 +86,6 @@ fn Fn() {
 	let _ = std::fs::remove_file(&At);
 }
 
-use LibraryStore::Inventory::S2;
-use LibraryStore::Contract::Schema;
+use LibraryStore::{Contract::Schema, Inventory::S2};
+
 use crate::Support::Shared::Scratch::Fn as Scratch;

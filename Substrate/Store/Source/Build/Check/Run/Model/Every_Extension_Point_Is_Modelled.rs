@@ -21,7 +21,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		let Vs = Root.join("Dependency/Microsoft/Dependency/Editor/src");
 
 		if Vs.is_dir() {
-			let Points = S!(crate::Interface::ExtensionPoint::Read(Store) |> Default);
+			let Points =
+				S!(crate::Interface::ExtensionPoint::Read(Store) |> Default);
 
 			let Files = ::Hosted::Walk::FilesAny::Fn(&Vs, &["ts"]);
 
@@ -85,5 +86,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
+use super::super::super::super::{
+	Diagnostic::Struct as Diagnostic,
+	One::Fn as One,
+};

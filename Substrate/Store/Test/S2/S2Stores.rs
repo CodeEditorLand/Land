@@ -4,12 +4,14 @@
 //!
 //! - The default rows of `S2Shape`, `S2Invocation`, `S2Sequence`, `S2Flow` and
 //!   `S2Link` MUST each pass their `Validate`.
-//! - `S2::Family::Shape::Validate` MUST refuse an unknown kind, an invalid `Region`
-//!   cell, an invalid `Path` cell or a stale digest (mechanism: `Result`).
+//! - `S2::Family::Shape::Validate` MUST refuse an unknown kind, an invalid
+//!   `Region` cell, an invalid `Path` cell or a stale digest (mechanism:
+//!   `Result`).
 //! - `S2::Family::Invocation::Validate` MUST refuse an empty `Shape`;
-//!   `S2::Family::Sequence::Validate` an invalid path cell; `S2::Family::Flow::Validate` an
-//!   empty `Element`; `S2::Family::Link::Validate` an unknown kind or stale digest
-//!   (mechanism: `Result`).
+//!   `S2::Family::Sequence::Validate` an invalid path cell;
+//!   `S2::Family::Flow::Validate` an empty `Element`;
+//!   `S2::Family::Link::Validate` an unknown kind or stale digest (mechanism:
+//!   `Result`).
 //! - `Write`/`Read` for each of the five families MUST round-trip the defaults.
 //!
 //! ## Limits

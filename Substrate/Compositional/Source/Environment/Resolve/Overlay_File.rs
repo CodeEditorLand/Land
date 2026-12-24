@@ -1,8 +1,9 @@
 //! # Environment::Resolve::Overlay_File: Overlay_File
 
-
-
-pub(in crate::Environment) fn Fn(LandRoot:&Path, Suffix:&str) -> Option<PathBuf> {
+pub(in crate::Environment) fn Fn(
+	LandRoot:&Path,
+	Suffix:&str,
+) -> Option<PathBuf> {
 	let Base = format!(".env.Land{Suffix}");
 
 	for Name in [Base.clone(), format!("{Base}.Sample")] {

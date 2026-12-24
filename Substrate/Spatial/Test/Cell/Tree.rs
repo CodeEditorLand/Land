@@ -1,6 +1,7 @@
 //! # Spatial::Test::Cell::Tree: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Tree/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Tree/`; each leaf owns one
+//! test.
 
 #[path = "Tree/Contains_And_Range_Select_The_Subtree.rs"]
 pub mod Contains_And_Range_Select_The_Subtree;

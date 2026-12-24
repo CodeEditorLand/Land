@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `advance_moves_pending_to_ran_and_records_its_evidence` case as authored.
+//! - `Fn` pins the `advance_moves_pending_to_ran_and_records_its_evidence` case
+//!   as authored.
 
 #[test]
 fn Fn() {
@@ -50,7 +51,11 @@ fn Fn() {
 	}
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
-use crate::Support::Interface::Export::Planned::Fn as Planned;
-use crate::Support::Interface::Export::Ran::Fn as Ran;
+use crate::Support::{
+	Interface::Export::{
+		Planned::Fn as Planned,
+		Ran::Fn as Ran,
+		Step::Fn as Step,
+	},
+	Shared::Fixture::Struct as Fixture,
+};

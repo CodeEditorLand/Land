@@ -32,7 +32,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Atlas/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Atlas/`; each leaf owns one
+//! test.
 
 #[path = "Atlas/Atlas_Builds_Children_And_Depths.rs"]
 pub mod Atlas_Builds_Children_And_Depths;

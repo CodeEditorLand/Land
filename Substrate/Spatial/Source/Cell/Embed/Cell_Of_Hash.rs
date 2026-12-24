@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Hash>, <Levels>) -> u64` MUST walk from the face-0 root down
-//!   `Levels` levels, two bits of `Hash` per level (top bits first).
+//! - `Fn(<Hash>, <Levels>) -> u64` MUST walk from the face-0 root down `Levels`
+//!   levels, two bits of `Hash` per level (top bits first).
 //!
 //! ## Limits
 //!

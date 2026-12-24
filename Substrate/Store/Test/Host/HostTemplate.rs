@@ -2,17 +2,19 @@
 //!
 //! ## Contract
 //!
-//! - `Host::Declaration::Template::Defaults()` MUST declare the active Tauri template and a
-//!   Mock overload sharing the same ports, and both MUST validate.
-//! - `Host::Declaration::Template::Binding_For(<Template>, <Port>)` MUST return the bound
-//!   expression for a declared port and `None` otherwise.
-//! - `Host::Declaration::Template::Overload(<Template>, <Host>, <Bindings>, <Owner>)` MUST
-//!   derive an `Overload` template with the same ports and a valid digest.
-//! - `Host::Declaration::Template::Substitute(<From>, <To>)` MUST derive an active
-//!   substitution when `<To>` binds every port and MUST refuse a partial target
-//!   (mechanism: `Result`).
-//! - `Host::Declaration::Template::Provider_For(<Template>, <Contract>, <Requires>,
-//!   <Tokens>, <Owner>)` MUST equal the Tauri `HostProvider` row.
+//! - `Host::Declaration::Template::Defaults()` MUST declare the active Tauri
+//!   template and a Mock overload sharing the same ports, and both MUST
+//!   validate.
+//! - `Host::Declaration::Template::Binding_For(<Template>, <Port>)` MUST return
+//!   the bound expression for a declared port and `None` otherwise.
+//! - `Host::Declaration::Template::Overload(<Template>, <Host>, <Bindings>,
+//!   <Owner>)` MUST derive an `Overload` template with the same ports and a
+//!   valid digest.
+//! - `Host::Declaration::Template::Substitute(<From>, <To>)` MUST derive an
+//!   active substitution when `<To>` binds every port and MUST refuse a partial
+//!   target (mechanism: `Result`).
+//! - `Host::Declaration::Template::Provider_For(<Template>, <Contract>,
+//!   <Requires>, <Tokens>, <Owner>)` MUST equal the Tauri `HostProvider` row.
 //! - Refuses unknown state, malformed binding or stale digest (mechanism:
 //!   `Result` from `Host::Declaration::Template::Validate`).
 //!

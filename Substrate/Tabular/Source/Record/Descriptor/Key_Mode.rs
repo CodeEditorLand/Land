@@ -13,4 +13,5 @@ pub enum Enum {
 }
 
 use std::path::Path;
+
 use redb::TableDefinition;

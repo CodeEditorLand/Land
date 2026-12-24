@@ -3,7 +3,8 @@
 //! ## Contract
 //!
 //! - `Due::Is_Due::Fn` MUST be true for an `Every:<seconds>` with no `@`, and
-//!   MUST compare an `Every:<seconds>@<instant>` and a bare instant as `<= Now`.
+//!   MUST compare an `Every:<seconds>@<instant>` and a bare instant as `<=
+//!   Now`.
 //!
 //! ## Limits
 //!

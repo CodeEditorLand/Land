@@ -3,7 +3,10 @@
 /// Distinctive tokens of one tree: service ids and symbols, channel, proxy and
 /// command ids that occur under its prefixes (length >= 4, no whitespace,
 /// capped at 16).
-pub(super) fn Fn(Store:&std::path::Path, Tree:&crate::Knowledge::Tree::Type) -> Vec<String> {
+pub(super) fn Fn(
+	Store:&std::path::Path,
+	Tree:&crate::Knowledge::Tree::Type,
+) -> Vec<String> {
 	let Owned = |Module:&str| {
 		Tree.Prefixes.iter().any(|Prefix| {
 			Module == Prefix || Module.starts_with(&format!("{Prefix}/"))

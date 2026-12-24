@@ -57,7 +57,8 @@ pub(super) fn Fn(
 
 	let (ItemStart, ItemEnd) = Span::Tokens::Fn(Const, Working)?;
 
-	let (DeleteStart, DeleteEnd) = Span::Delete::Fn(ItemStart, ItemEnd, Working);
+	let (DeleteStart, DeleteEnd) =
+		Span::Delete::Fn(ItemStart, ItemEnd, Working);
 
 	// A comment inside the declaration outside the carried expression would
 	// be deleted with the item.

@@ -26,5 +26,4 @@ pub fn Fn(E:&Expr) -> bool {
 use syn::Expr;
 
 use crate::Transform::Analyze::Splice::PureMethod;
-
 use super::Pure;

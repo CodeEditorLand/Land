@@ -27,6 +27,7 @@ fn Fn() {
 	);
 }
 
-use Evidential::Field::Clean;
-use Evidential::Record::{Error_Line, Join, Nested, Refused, Text};
-use Evidential::Record::Word::Enum::Enum;
+use Evidential::{
+	Field::Clean,
+	Record::{Error_Line, Join, Nested, Refused, Text, Word::Enum::Enum},
+};

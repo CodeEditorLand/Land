@@ -1,6 +1,7 @@
 //! # Eliminate::Transform::Test::Inlined::Field: categorized test leaves
 //!
-//! Schema index: declares the test leaves under `Field/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Field/`; each leaf owns one
+//! test.
 
 #[path = "Field/FieldCrossesEffectfulStatement.rs"]
 pub mod FieldCrossesEffectfulStatement;

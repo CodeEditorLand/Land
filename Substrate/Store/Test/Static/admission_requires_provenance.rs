@@ -10,33 +10,37 @@ fn Fn() {
 
 	let Store = Fixture.Store();
 
-	let Evidence = vec![String::from("review")];
-
 	LibraryStore::Knowledge::Candidate::Propose::Fn(
 		&Store,
 		"c1",
 		"registerFoo",
 		"FactKind",
 		"mined",
-		&Evidence,
+		&vec![String::from("review")],
 		"Rest-facts",
 	)
 	.expect("proposes");
 
 	assert!(
-		LibraryStore::Knowledge::Candidate::Admit::Fn(&Store, "c1", "", "in", "out").is_err(),
+		LibraryStore::Knowledge::Candidate::Admit::Fn(
+			&Store, "c1", "", "in", "out"
+		)
+		.is_err(),
 		"an admission without a tool is refused"
 	);
 
 	assert!(
-		LibraryStore::Knowledge::Candidate::Admit::Fn(&Store, "c1", "review", "", "out")
-			.is_err(),
+		LibraryStore::Knowledge::Candidate::Admit::Fn(
+			&Store, "c1", "review", "", "out"
+		)
+		.is_err(),
 		"an admission without an input digest is refused"
 	);
 
-	let Admitted =
-		LibraryStore::Knowledge::Candidate::Admit::Fn(&Store, "c1", "review", "in", "out")
-			.expect("admits");
+	let Admitted = LibraryStore::Knowledge::Candidate::Admit::Fn(
+		&Store, "c1", "review", "in", "out",
+	)
+	.expect("admits");
 
 	assert_eq!(Admitted.Status, "Admitted");
 
@@ -46,10 +50,13 @@ fn Fn() {
 
 	assert_eq!(Admitted.Output, "out");
 
-	let Admitted_Only =
-		LibraryStore::Knowledge::Candidate::Admitted::Fn(&Store).expect("admitted view");
-
-	assert_eq!(Admitted_Only.len(), 1, "the admitted view lists it");
+	assert_eq!(
+		LibraryStore::Knowledge::Candidate::Admitted::Fn(&Store)
+			.expect("admitted view")
+			.len(),
+		1,
+		"the admitted view lists it"
+	);
 }
 
 use crate::Support::Shared::Fixture::Struct as Fixture;

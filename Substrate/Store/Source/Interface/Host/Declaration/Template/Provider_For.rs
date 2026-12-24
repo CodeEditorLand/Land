@@ -35,7 +35,8 @@ pub fn Fn(
 		Tokens:Tokens.to_vec(),
 	};
 
-	Out.Digest = crate::Interface::Host::Dispersion::Provider::Digest_For::Fn(&Out);
+	Out.Digest =
+		crate::Interface::Host::Dispersion::Provider::Digest_For::Fn(&Out);
 
 	Out
 }

@@ -6,7 +6,7 @@ impl Cfg {
 		self.Flags.remove(Name);
 
 		self
-}
+	}
 }
 
 use super::Struct as Cfg;

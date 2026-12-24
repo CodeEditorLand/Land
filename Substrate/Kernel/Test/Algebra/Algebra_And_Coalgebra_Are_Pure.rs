@@ -15,12 +15,6 @@ fn Fn() {
 	assert_eq!(A.Fold(C.Unfold(2)), 2);
 }
 
-use Kernel::{
-	Algebra::Algebra,
-	Coalgebra::Coalgebra,
-};
+use Kernel::{Algebra::Algebra, Coalgebra::Coalgebra};
 
-use crate::Support::Algebra::{
-	Arity::Struct as Arity,
-	Count::Struct as Count,
-};
+use crate::Support::Algebra::{Arity::Struct as Arity, Count::Struct as Count};

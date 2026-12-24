@@ -10,9 +10,7 @@ fn Fn() {
 
 	assert_eq!(Reason.As_Str(), "Test:NoOp");
 
-	let Value = Discard::Ack::Fn(Reason).expect("ack");
-
-	assert!(Value.is_null());
+	assert!(Discard::Ack::Fn(Reason).expect("ack").is_null());
 }
 
 use LibraryStore::Foundation::Discard;

@@ -7,8 +7,8 @@
 //!
 //! ## Limits
 //!
-//! - Keyed only by process id; tests in one process use distinct prefixes.
-//!   A panic leaves the directory behind; the caller removes it.
+//! - Keyed only by process id; tests in one process use distinct prefixes. A
+//!   panic leaves the directory behind; the caller removes it.
 
 /// A fresh `<temp>/<Prefix>-<pid>` directory, removed first and recreated
 /// empty.

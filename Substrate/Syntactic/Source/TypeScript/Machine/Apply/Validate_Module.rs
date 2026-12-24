@@ -2,10 +2,14 @@
 
 /// Parse a rendered module and refuse a diagnostic, a duplicate declaration
 /// name or a malformed interface member.
-pub(in crate::TypeScript::Machine) fn Fn(Text:&str, Module:&Model::Module::Struct) -> Result<(), String> {
+pub(in crate::TypeScript::Machine) fn Fn(
+	Text:&str,
+	Module:&Model::Module::Struct,
+) -> Result<(), String> {
 	let Allocator = Allocator::default();
 
-	let Parsed = crate::TypeScript::Parse::Fn::Fn(&Allocator, Text, SourceType::ts());
+	let Parsed =
+		crate::TypeScript::Parse::Fn::Fn(&Allocator, Text, SourceType::ts());
 
 	if !Parsed.diagnostics.is_empty() {
 		let Messages = Parsed
@@ -55,7 +59,8 @@ pub(in crate::TypeScript::Machine) fn Fn(Text:&str, Module:&Model::Module::Struc
 				}
 			},
 
-			Model::Module::Section::Enum::Text(_) | Model::Module::Section::Enum::Import(_) => {},
+			Model::Module::Section::Enum::Text(_)
+			| Model::Module::Section::Enum::Import(_) => {},
 		}
 	}
 
@@ -63,6 +68,7 @@ pub(in crate::TypeScript::Machine) fn Fn(Text:&str, Module:&Model::Module::Struc
 }
 
 use std::{collections::BTreeSet, path::Path};
+
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{
@@ -92,6 +98,10 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Entry::Module::Fn as Module;
-use crate::TypeScript::Machine::Read::Declaration::Fn as Declaration;
-use crate::TypeScript::Model as Model;
+use crate::TypeScript::{
+	Machine::{
+		Entry::Module::Fn as Module,
+		Read::Declaration::Fn as Declaration,
+	},
+	Model,
+};

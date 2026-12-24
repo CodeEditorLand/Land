@@ -4,8 +4,7 @@
 //!
 //! - The shared `Factory/Source/Definition.rs` block MUST compile through
 //!   `Factory::Global::Compile::Fn()` and cache the folded table in a
-//!   thread-local
-//!   `Rc` stripped of invocation spans (`Table::Neutral`).
+//!   thread-local `Rc` stripped of invocation spans (`Table::Neutral`).
 //! - A definition that does not compile MUST return `Err(String)` and be
 //!   rendered by `Error::Fn` as `compile_error!`.
 //!

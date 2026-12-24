@@ -3,8 +3,9 @@
 //!
 //! ## Contract
 //!
-//! - `Catalogue::Validate::Fn()` MUST succeed; `Catalogue::Lookup::Count::Fn()` MUST be 48 and
-//!   `Catalogue::Lookup::All_Addresses::Fn()` MUST hold 48 unique addresses.
+//! - `Catalogue::Validate::Fn()` MUST succeed; `Catalogue::Lookup::Count::Fn()`
+//!   MUST be 48 and `Catalogue::Lookup::All_Addresses::Fn()` MUST hold 48
+//!   unique addresses.
 //! - Every `Division` MUST expose 4 operations and 4 addresses; `Has`,
 //!   `Address` and `Resolve` MUST agree on those addresses and MUST refuse
 //!   unknown or malformed ones with `None`/`false` (mechanism:
@@ -17,8 +18,8 @@
 //!   `Result`); `Normalise()` MUST sort every list and keep the digest stable.
 //! - `Coordinate::Validate()` MUST refuse empty segments, embedded slashes and
 //!   line breaks (mechanism: `Result`); `Parent()` MUST be `None` at the root.
-//! - `Seal::Digest_Of::Fn(<Text>) -> <Digest>` MUST return a 64-character lowercase
-//!   hex string; `Verify` MUST accept only the matching digest.
+//! - `Seal::Digest_Of::Fn(<Text>) -> <Digest>` MUST return a 64-character
+//!   lowercase hex string; `Verify` MUST accept only the matching digest.
 //! - `Delta::Between(<Before>, <After>)` MUST report `Unchanged` when equal and
 //!   `Replaced` otherwise; `Reverse()` MUST swap the direction.
 //! - `Predicate::Matches` MUST compose `All`, `Any` and `Not` with the empty
@@ -56,7 +57,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-//! Schema index: declares the test leaves under `Catalogue/`; each leaf owns one test.
+//! Schema index: declares the test leaves under `Catalogue/`; each leaf owns
+//! one test.
 
 #[path = "Catalogue/Catalogue.rs"]
 pub mod Catalogue;
@@ -69,4 +71,3 @@ pub mod Coordinate;
 
 #[path = "Catalogue/Vocabulary.rs"]
 pub mod Vocabulary;
-

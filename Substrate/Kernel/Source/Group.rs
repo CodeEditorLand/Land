@@ -9,8 +9,8 @@
 //! - `Push::Fn(<Item>)`: append one item; `Count` increases by one.
 //! - `At::Fn(<Index>)`: `Some(<Item>)` when `<Index> < Count`, else `None`.
 //! - `Iter::Fn()`: visit items in insertion order.
-//! - `Contains::Fn(<Item>)`: true iff an equal item is present
-//!   (`T: PartialEq`).
+//! - `Contains::Fn(<Item>)`: true iff an equal item is present (`T:
+//!   PartialEq`).
 //!
 //! ## Limits
 //!
