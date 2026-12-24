@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Binary::Fn(<Name>, <Root>, <Release>) -> String` MUST prefer
+//! - `Requirement::Binary::Fn(<Name>, <Root>, <Release>) -> String` MUST prefer
 //!   `Target/debug/<Name>` for a debug build and `Target/release/<Name>` for a
 //!   release build.
 //! - When the preferred directory lacks the binary, `Fn` MUST fall back to the
@@ -41,119 +41,25 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use std::path::PathBuf;
+//! Schema index: declares the test leaves under `Binary/`; each leaf owns one test.
 
-/// A scratch workspace root, removed when the test ends.
-struct Fixture {
-	Root:PathBuf,
-}
+#[path = "Binary/a_debug_build_prefers_the_debug_binary.rs"]
+pub mod a_debug_build_prefers_the_debug_binary;
 
-impl Fixture {
-	fn New(Name:&str) -> Self {
-		let Root = std::env::temp_dir()
-			.join(format!("build-binary-{Name}-{}", std::process::id()));
+#[path = "Binary/a_release_build_prefers_the_release_binary.rs"]
+pub mod a_release_build_prefers_the_release_binary;
 
-		let _ = std::fs::remove_dir_all(&Root);
+#[path = "Binary/the_other_directory_is_the_fallback.rs"]
+pub mod the_other_directory_is_the_fallback;
 
-		std::fs::create_dir_all(&Root).expect("root");
+#[path = "Binary/a_missing_binary_falls_back_to_the_path.rs"]
+pub mod a_missing_binary_falls_back_to_the_path;
 
-		Self { Root }
-	}
+#[path = "Binary/a_found_binary_is_absolute.rs"]
+pub mod a_found_binary_is_absolute;
 
-	fn Put(&self, Kind:&str, Name:&str) -> String {
-		let Dir = self.Root.join("Target").join(Kind);
+#[path = "Binary/the_platform_executable_suffix_is_found.rs"]
+pub mod the_platform_executable_suffix_is_found;
 
-		std::fs::create_dir_all(&Dir).expect("dir");
-
-		let Path = Dir.join(Name);
-
-		std::fs::write(&Path, "bin").expect("file");
-
-		Path.to_string_lossy().to_string()
-	}
-}
-
-impl Drop for Fixture {
-	fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.Root); }
-}
-
-#[test]
-fn a_debug_build_prefers_the_debug_binary() {
-	let Fixture = Fixture::New("debug");
-
-	let Debug = Fixture.Put("debug", "Rest");
-
-	let _Release = Fixture.Put("release", "Rest");
-
-	assert_eq!(Constructive::Binary::Fn("Rest", &Fixture.Root, false), Debug);
-}
-
-#[test]
-fn a_release_build_prefers_the_release_binary() {
-	let Fixture = Fixture::New("release");
-
-	let _Debug = Fixture.Put("debug", "Maintain");
-
-	let Release = Fixture.Put("release", "Maintain");
-
-	assert_eq!(
-		Constructive::Binary::Fn("Maintain", &Fixture.Root, true),
-		Release
-	);
-}
-
-#[test]
-fn the_other_directory_is_the_fallback() {
-	let Fixture = Fixture::New("fallback");
-
-	let Release = Fixture.Put("release", "Rest");
-
-	assert_eq!(Constructive::Binary::Fn("Rest", &Fixture.Root, false), Release);
-
-	let Debug = Fixture.Put("debug", "Maintain");
-
-	assert_eq!(
-		Constructive::Binary::Fn("Maintain", &Fixture.Root, true),
-		Debug
-	);
-}
-
-#[test]
-fn a_missing_binary_falls_back_to_the_path() {
-	let Fixture = Fixture::New("path");
-
-	assert_eq!(Constructive::Binary::Fn("Rest", &Fixture.Root, false), "Rest");
-
-	assert_eq!(
-		Constructive::Binary::Fn("Maintain", &Fixture.Root, true),
-		"Maintain"
-	);
-}
-
-#[test]
-fn a_found_binary_is_absolute() {
-	let Fixture = Fixture::New("absolute");
-
-	let Found = Fixture.Put("debug", "Rest");
-
-	let Resolved = Constructive::Binary::Fn("Rest", &Fixture.Root, false);
-
-	assert_eq!(Resolved, Found);
-
-	assert!(
-		std::path::Path::new(&Resolved).is_absolute(),
-		"a target binary resolves under the root, not the caller's cwd: \
-		 {Resolved}"
-	);
-}
-
-#[test]
-fn the_platform_executable_suffix_is_found() {
-	let Fixture = Fixture::New("suffix");
-
-	let Name = format!("Rest{}", std::env::consts::EXE_SUFFIX);
-
-	let Found = Fixture.Put("debug", &Name);
-
-	assert_eq!(Constructive::Binary::Fn("Rest", &Fixture.Root, false), Found);
-}
+#[path = "Binary/Support.rs"]
+pub mod Support;

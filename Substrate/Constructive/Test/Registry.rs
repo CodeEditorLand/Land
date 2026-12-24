@@ -2,13 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `Registry::Fold_Registry(<Text>)` MUST fold a generated registry with
-//!   `COUNT`, `DIGEST` and `ALL` into rows, and MUST refuse a COUNT mismatch, a
-//!   DIGEST mismatch, a missing `ALL` or unparsable text (mechanism: `Result`).
-//! - `Registry::Settlement_Registry(<Files>)` MUST produce a registry whose
-//!   `Fold_Registry` returns the same file, count and digest rows.
-//! - `Registry::Settlement_Template(<Files>)` MUST name the `Settlement` table
-//!   and include every file with its count and digest.
+//! - `Registry::Fixpoint::Fold::Fold_Registry::Fn(<Text>)` MUST fold a
+//!   generated registry with `COUNT`, `DIGEST` and `ALL` into rows, and MUST
+//!   refuse a COUNT mismatch, a DIGEST mismatch, a missing `ALL` or unparsable
+//!   text (mechanism: `Result`).
+//! - `Registry::Fixpoint::Settlement::Settlement_Registry::Fn(<Files>)` MUST
+//!   produce a registry whose `Fold_Registry` returns the same file, count and
+//!   digest rows.
+//! - `Registry::Fixpoint::Settlement::Settlement_Template::Fn(<Files>)` MUST
+//!   name the `Settlement` table and include every file with its count and
+//!   digest.
 //!
 //! ## Limits
 //!
@@ -34,182 +37,28 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Constructive::Registry::{
-	Fold_Registry,
-	Settlement_Registry,
-	Settlement_Template,
-};
+//! Schema index: declares the test leaves under `Registry/`; each leaf owns one test.
 
-fn Generated(Count:usize, Digest:&str, Rows:&[(&str, &str)]) -> String {
-	let Pairs:Vec<String> =
-		Rows.iter().map(|(A, B)| format!("({A:?}, {B:?})")).collect();
+#[path = "Registry/fold_returns_the_rows_on_matching_count_and_digest.rs"]
+pub mod fold_returns_the_rows_on_matching_count_and_digest;
 
-	format!(
-		"pub const DIGEST:&str = {Digest:?};\n\npub const COUNT:usize = {Count};\n\npub const ALL:&[(&str, &str)] = &[{}];\n",
-		Pairs.join(", ")
-	)
-}
+#[path = "Registry/fold_refuses_count_digest_and_shape_faults.rs"]
+pub mod fold_refuses_count_digest_and_shape_faults;
 
-#[test]
-fn fold_returns_the_rows_on_matching_count_and_digest() {
-	let Digest = Projective::File::Digest_Of("a|b\nc|d");
+#[path = "Registry/settlement_registry_round_trips_through_fold.rs"]
+pub mod settlement_registry_round_trips_through_fold;
 
-	let Text = Generated(2, &Digest, &[("a", "b"), ("c", "d")]);
+#[path = "Registry/settlement_template_names_the_table_and_every_file.rs"]
+pub mod settlement_template_names_the_table_and_every_file;
 
-	let (Count, Got, Folded) = Fold_Registry(&Text).expect("folds");
+#[path = "Registry/settle_refuses_a_render_error_with_its_file_name.rs"]
+pub mod settle_refuses_a_render_error_with_its_file_name;
 
-	assert_eq!(Count, 2);
+#[path = "Registry/settle_refuses_a_registry_that_does_not_fold.rs"]
+pub mod settle_refuses_a_registry_that_does_not_fold;
 
-	assert_eq!(Got, Digest);
+#[path = "Registry/settle_refuses_an_oscillating_registry_set.rs"]
+pub mod settle_refuses_an_oscillating_registry_set;
 
-	assert_eq!(
-		Folded,
-		vec![
-			vec![String::from("a"), String::from("b")],
-			vec![String::from("c"), String::from("d")],
-		]
-	);
-}
-
-#[test]
-fn fold_refuses_count_digest_and_shape_faults() {
-	assert!(
-		Fold_Registry(&Generated(
-			2,
-			&Projective::File::Digest_Of("a|b"),
-			&[("a", "b")]
-		))
-		.expect_err("count")
-		.contains("COUNT")
-	);
-
-	assert!(
-		Fold_Registry(&Generated(1, "0000", &[("a", "b")]))
-			.expect_err("digest")
-			.contains("DIGEST")
-	);
-
-	assert!(
-		Fold_Registry("pub const COUNT:usize = 0;")
-			.expect_err("all")
-			.contains("ALL")
-	);
-
-	assert!(
-		Fold_Registry("not rust {")
-			.expect_err("parse")
-			.contains("does not parse")
-	);
-}
-
-#[test]
-fn settlement_registry_round_trips_through_fold() {
-	let One = Projective::File::Digest_Of("a|b\nc|d");
-
-	let Files = vec![(String::from("One.rs"), 2usize, One.clone())];
-
-	let Text = Settlement_Registry(&Files).expect("renders");
-
-	let (Count, _Digest, Rows) = Fold_Registry(&Text).expect("folds");
-
-	assert_eq!(Count, 1);
-
-	assert_eq!(
-		Rows,
-		vec![vec![String::from("One.rs"), String::from("2"), One]]
-	);
-}
-
-#[test]
-fn settlement_template_names_the_table_and_every_file() {
-	let Files = vec![(
-		String::from("One.rs"),
-		1usize,
-		Projective::File::Digest_Of("a|b"),
-	)];
-
-	let Text = Settlement_Template(&Files).expect("renders");
-
-	assert!(Text.contains("Table = Settlement"));
-
-	assert!(Text.contains("One.rs"));
-
-	assert!(Text.contains("1usize"));
-}
-
-fn Bad_Render(_Knowledge:&std::path::Path) -> Result<String, String> {
-	Err(String::from("boom"))
-}
-
-fn Good_Template(_Knowledge:&std::path::Path) -> Result<String, String> {
-	Ok(String::from("template"))
-}
-
-fn Unfoldable_Render(_Knowledge:&std::path::Path) -> Result<String, String> {
-	Ok(String::from("pub const COUNT:usize = 0;"))
-}
-
-static Toggle:std::sync::atomic::AtomicUsize =
-	std::sync::atomic::AtomicUsize::new(0);
-
-fn Alternating_Render(_Knowledge:&std::path::Path) -> Result<String, String> {
-	if (Toggle.fetch_add(1, std::sync::atomic::Ordering::SeqCst) % 2) == 0 {
-		Ok(Generated(1, &Projective::File::Digest_Of("a|b"), &[("a", "b")]))
-	} else {
-		Ok(Generated(1, &Projective::File::Digest_Of("c|d"), &[("c", "d")]))
-	}
-}
-
-#[test]
-fn settle_refuses_a_render_error_with_its_file_name() {
-	let mut Directives = Compositional::Build::Build::New();
-
-	let Fault = Constructive::Registry::Settle::Settle(
-		&mut Directives,
-		std::path::Path::new("missing.redb"),
-		None,
-		&[("Bad.rs", Bad_Render, Good_Template)],
-	)
-	.expect_err("a render error refuses");
-
-	assert!(
-		Fault.contains("Bad.rs") && Fault.contains("boom"),
-		"the refusal names the file and the error: {Fault}"
-	);
-}
-
-#[test]
-fn settle_refuses_a_registry_that_does_not_fold() {
-	let mut Directives = Compositional::Build::Build::New();
-
-	let Fault = Constructive::Registry::Settle::Settle(
-		&mut Directives,
-		std::path::Path::new("missing.redb"),
-		None,
-		&[("Bad.rs", Unfoldable_Render, Good_Template)],
-	)
-	.expect_err("an unfolded registry refuses");
-
-	assert!(
-		Fault.contains("Bad.rs") && Fault.contains("fold:"),
-		"the refusal names the file and the fold fault: {Fault}"
-	);
-}
-
-#[test]
-fn settle_refuses_an_oscillating_registry_set() {
-	let mut Directives = Compositional::Build::Build::New();
-
-	let Fault = Constructive::Registry::Settle::Settle(
-		&mut Directives,
-		std::path::Path::new("missing.redb"),
-		None,
-		&[("Flip.rs", Alternating_Render, Good_Template)],
-	)
-	.expect_err("an oscillating set refuses");
-
-	assert!(
-		Fault.contains("did not settle in 8 passes"),
-		"the refusal names the settlement bound: {Fault}"
-	);
-}
+#[path = "Registry/Support.rs"]
+pub mod Support;
