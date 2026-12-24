@@ -1,0 +1,16 @@
+//! # Style::Keys::Collect::Language: the script source type for a path
+//!
+//! ## Contract
+//!
+//! - `Fn(Path:&Path) -> Option<SourceType>` MUST return the source type a
+//!   path's extension names, or `None` for a non-script.
+//!
+//! ## Limits
+//!
+//! - Delegates to `Syntactic::TypeScript::SourceType::Fn::Fn`.
+
+use std::path::Path;
+
+pub(super) fn Fn(Path:&Path) -> Option<oxc_span::SourceType> {
+	Syntactic::TypeScript::SourceType::Fn::Fn(Path)
+}

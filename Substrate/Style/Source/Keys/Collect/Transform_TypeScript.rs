@@ -1,0 +1,45 @@
+//! # Style::Keys::Collect::Transform_TypeScript: sort one script source
+//!
+//! ## Contract
+//!
+//! - `Fn(Source:&str, Path:&Path) -> String` MUST return the sorted text, or
+//!   the source unchanged when it does not parse.
+//!
+//! ## Limits
+//!
+//! - Replaces only the entry spans through `Sort::Fn`.
+
+use std::path::Path;
+
+/// Sort the keys of one script source.
+pub fn Fn(Source:&str, Path:&Path) -> String {
+	let Language = match super::Language::Fn(Path) {
+		Some(Each) => Each,
+
+		None => return Source.to_string(),
+	};
+
+	let Allocator = oxc_allocator::Allocator::default();
+
+	let Parsed =
+		Syntactic::TypeScript::Parse::Fn::Fn(&Allocator, Source, Language);
+
+	match Parsed.diagnostics.is_empty() {
+		true => {},
+
+		false => return Source.to_string(),
+	}
+
+	let mut Collector = super::Script_Collector::Struct { Source, Containers:Vec::new() };
+
+	oxc_ast_visit::Visit::visit_program(&mut Collector, &Parsed.program);
+
+	let Comments:Vec<(usize, usize)> = Parsed
+		.program
+		.comments
+		.iter()
+		.map(|Each| (Each.span.start as usize, Each.span.end as usize))
+		.collect();
+
+	super::super::Sort::Fn(Source, &Comments, Collector.Containers)
+}
