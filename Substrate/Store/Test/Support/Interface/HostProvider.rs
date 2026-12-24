@@ -4,4 +4,5 @@
 //!
 //! - Schema index: declares the `HostProvider` helper fixtures.
 
+#[path = "HostProvider/Provider.rs"]
 pub mod Provider;

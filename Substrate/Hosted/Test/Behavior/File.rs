@@ -10,4 +10,5 @@
 //!
 //! - Nothing at this level: declaration file; each child owns its own contract.
 
+#[path = "File/Canonical_Drops_Windows_Verbatim_Prefix.rs"]
 pub mod Canonical_Drops_Windows_Verbatim_Prefix;

@@ -4,4 +4,5 @@
 //!
 //! - Schema index: declares the `Hook` helper fixtures.
 
+#[path = "Hook/Row.rs"]
 pub mod Row;

@@ -1,7 +1,7 @@
 //! # Constructive::Requirement::Requirements_Test::maintain_features_current
 
 use std::path::{Path, PathBuf};
-use Store::Model;
+use Store::Build::Model;
 use crate::Requirement::Declaration::Records::Fn as Records;
 use crate::Requirement::Declaration::Table::Spec::Const as Spec;
 
@@ -22,10 +22,10 @@ fn Fn() {
 
 	assert_eq!(
 		B!(std::fs::read_to_string(&Root.join("Element/Maintain/Model/Features.md")) |> Default),
-		Store::Model::Features(
+		Store::Build::Model::Features::Fn(
 			"Maintain",
 			"working-tree",
-			&Store::Feature::Read(&Knowledge).expect("reads features")
+			&Store::Contract::Feature::Read(&Knowledge).expect("reads features")
 		),
 		"Element/Maintain/Model/Features.md is stale: re-run `Store \
 		 project <store> Maintain Element/Maintain`"

@@ -13,9 +13,9 @@ use crate::Support::Shared::Scratch::Fn as Scratch;
 fn Fn() {
 	let At = Scratch("anon");
 
-	let Current = Context::Current();
+	let Current = Context::Current::Fn();
 
-	assert_eq!(Current, Context::Type::Anonymous());
+	assert_eq!(Current, Context::Type::Struct::Anonymous());
 
 	let _ = std::fs::remove_file(&At);
 }

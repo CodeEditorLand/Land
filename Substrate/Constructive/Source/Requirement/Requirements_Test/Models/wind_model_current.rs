@@ -1,7 +1,7 @@
 //! # Constructive::Requirement::Requirements_Test::wind_model_current
 
 use std::path::{Path, PathBuf};
-use Store::Model;
+use Store::Build::Model;
 use crate::Requirement::Declaration::Records::Fn as Records;
 use crate::Requirement::Declaration::Table::Spec::Const as Spec;
 
@@ -22,10 +22,10 @@ fn Fn() {
 
 	assert_eq!(
 		B!(std::fs::read_to_string(&Root.join("Element/Wind/Model/Channels.md")) |> Default),
-		Store::Model::Channels(
+		Store::Build::Model::Channels::Fn(
 			"Wind",
 			"working-tree",
-			&Store::Channel::Read(&Knowledge).expect("reads channels")
+			&Store::Contract::Channel::Read(&Knowledge).expect("reads channels")
 		),
 		"Element/Wind/Model/Channels.md is stale: re-run `Store project \
 		 <store> Wind Element/Wind`"

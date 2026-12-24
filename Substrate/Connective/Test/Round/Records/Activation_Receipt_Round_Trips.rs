@@ -29,18 +29,18 @@ use Operational::Activation::{
 
 #[test]
 fn Fn() {
-	let R = Receipt::New(
-		Invocation::New(Activation::New_With(
-			Cue::New("build", Machine::Build),
-			Guard::New("allowed", true),
-			State::Active,
-			Reason::Allowed,
+	let R = Receipt::Struct::New(
+		Invocation::Struct::New(Activation::Struct::New_With(
+			Cue::Struct::New("build", Machine::Enum::Build),
+			Guard::Struct::New("allowed", true),
+			State::Enum::Active,
+			Reason::Enum::Allowed,
 		)),
-		Outcome::Completed,
+		Outcome::Enum::Completed,
 		"evidence",
 	);
 
-	let Parsed = Receipt::Parse(&R.Text()).expect("parse");
+	let Parsed = Receipt::Struct::Parse(&R.Text()).expect("parse");
 
 	assert_eq!(R.Text(), Parsed.Text());
 

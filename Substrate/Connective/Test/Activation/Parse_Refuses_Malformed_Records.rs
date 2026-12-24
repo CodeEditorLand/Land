@@ -14,13 +14,13 @@ use Operational::Activation::{
 
 #[test]
 fn Fn() {
-	assert!(Activation::Parse("bad").is_none());
+	assert!(Activation::Struct::Parse("bad").is_none());
 
-	assert!(Invocation::Parse("bad").is_none());
+	assert!(Invocation::Struct::Parse("bad").is_none());
 
-	assert!(Receipt::Parse("bad").is_none());
+	assert!(Receipt::Struct::Parse("bad").is_none());
 
-	assert!(Cue::Parse("bad").is_none());
+	assert!(Cue::Struct::Parse("bad").is_none());
 
-	assert!(Guard::Parse("bad").is_none());
+	assert!(Guard::Struct::Parse("bad").is_none());
 }

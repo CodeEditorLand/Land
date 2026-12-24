@@ -14,14 +14,14 @@ use Operational::Activation::{
 
 #[test]
 fn Fn() {
-	let Attempt = Invocation::New(Activation::New(
-		Cue::New("build.cell", Machine::Build),
-		Guard::New("allowed", true),
+	let Attempt = Invocation::Struct::New(Activation::Struct::New(
+		Cue::Struct::New("build.cell", Machine::Enum::Build),
+		Guard::Struct::New("allowed", true),
 	));
 
-	assert!(Receipt::New(Attempt.clone(), Outcome::Completed, "ok").Passed());
+	assert!(Receipt::Struct::New(Attempt.clone(), Outcome::Enum::Completed, "ok").Passed());
 
-	assert!(!Receipt::New(Attempt.clone(), Outcome::Refused, "no").Passed());
+	assert!(!Receipt::Struct::New(Attempt.clone(), Outcome::Enum::Refused, "no").Passed());
 
-	assert!(!Receipt::New(Attempt, Outcome::Failed, "err").Passed());
+	assert!(!Receipt::Struct::New(Attempt, Outcome::Enum::Failed, "err").Passed());
 }

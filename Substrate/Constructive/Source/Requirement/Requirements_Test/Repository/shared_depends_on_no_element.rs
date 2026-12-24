@@ -1,7 +1,7 @@
 //! # Constructive::Requirement::Requirements_Test::shared_depends_on_no_element
 
 use std::path::{Path, PathBuf};
-use Store::Model;
+use Store::Build::Model;
 use crate::Requirement::Declaration::Records::Fn as Records;
 use crate::Requirement::Declaration::Table::Spec::Const as Spec;
 

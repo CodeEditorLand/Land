@@ -1,7 +1,7 @@
 //! # Constructive::Requirement::Requirements_Test::mountain_rails_current
 
 use std::path::{Path, PathBuf};
-use Store::Model;
+use Store::Build::Model;
 use crate::Requirement::Declaration::Records::Fn as Records;
 use crate::Requirement::Declaration::Table::Spec::Const as Spec;
 
@@ -22,10 +22,10 @@ fn Fn() {
 
 	assert_eq!(
 		B!(std::fs::read_to_string(&Root.join("Element/Mountain/Model/Rails.md")) |> Default),
-		Store::Model::Rails(
+		Store::Build::Model::Rails::Fn(
 			"Mountain",
 			"working-tree",
-			&Store::Rail::Read(&Knowledge).expect("reads rails")
+			&Store::Flow::Rail::Read(&Knowledge).expect("reads rails")
 		),
 		"Element/Mountain/Model/Rails.md is stale: re-run `Store project \
 		 <store> Mountain Element/Mountain`"

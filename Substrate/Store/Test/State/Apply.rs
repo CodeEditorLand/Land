@@ -14,6 +14,8 @@
 //!   multi-document stores.
 //! - No store file is opened; only pure `State`/`Delta` functions are tested.
 
+#[path = "Apply/replay_edit_dirty_save_clean.rs"]
 pub mod replay_edit_dirty_save_clean;
 
+#[path = "Apply/apply_refuses_a_delta_for_another_state.rs"]
 pub mod apply_refuses_a_delta_for_another_state;

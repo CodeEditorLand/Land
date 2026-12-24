@@ -14,11 +14,11 @@ use Operational::Activation::{
 
 #[test]
 fn Fn() {
-	assert!(Cue::New("", Machine::Build).Check().is_err());
+	assert!(Cue::Struct::New("", Machine::Enum::Build).Check().is_err());
 
-	assert!(Cue::New("build.cell", Machine::Build).Check().is_ok());
+	assert!(Cue::Struct::New("build.cell", Machine::Enum::Build).Check().is_ok());
 
-	assert!(Guard::New("", true).Check().is_err());
+	assert!(Guard::Struct::New("", true).Check().is_err());
 
-	assert!(Guard::New("allowed", true).Check().is_ok());
+	assert!(Guard::Struct::New("allowed", true).Check().is_ok());
 }

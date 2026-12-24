@@ -28,4 +28,5 @@ pub struct Struct {
 	pub Target:String,
 }
 
+#[path = "LinkItem/ImplLinkRow.rs"]
 pub mod ImplLinkRow;

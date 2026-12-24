@@ -6,6 +6,9 @@ pub struct Struct {
 	pub Root:PathBuf,
 }
 
+#[path = "Fixture/ImplDrop.rs"]
 pub mod ImplDrop;
+#[path = "Fixture/New.rs"]
 pub mod New;
+#[path = "Fixture/Put.rs"]
 pub mod Put;

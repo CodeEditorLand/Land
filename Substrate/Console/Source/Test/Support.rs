@@ -4,5 +4,7 @@
 //!
 //! - Each leaf owns one helper function, fixture type, constant or implementation used by the tests in this target.
 
+#[path = "Support/Lock.rs"]
 pub mod Lock;
+#[path = "Support/ServeOnce.rs"]
 pub mod ServeOnce;

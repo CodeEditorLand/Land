@@ -30,4 +30,5 @@ pub struct Struct {
 	pub Value:String,
 }
 
+#[path = "KeyedItem/ImplKeyedRow.rs"]
 pub mod ImplKeyedRow;

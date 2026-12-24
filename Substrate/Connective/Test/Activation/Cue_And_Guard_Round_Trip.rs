@@ -14,11 +14,11 @@ use Operational::Activation::{
 
 #[test]
 fn Fn() {
-	let Cue = Cue::New("build.cell", Machine::Build);
+	let Cue = Cue::Struct::New("build.cell", Machine::Enum::Build);
 
-	assert_eq!(Cue::Parse(&Cue.Text()), Some(Cue));
+	assert_eq!(Cue::Struct::Parse(&Cue.Text()), Some(Cue));
 
-	let Guard = Guard::New("allowed", true);
+	let Guard = Guard::Struct::New("allowed", true);
 
-	assert_eq!(Guard::Parse(&Guard.Text()), Some(Guard));
+	assert_eq!(Guard::Struct::Parse(&Guard.Text()), Some(Guard));
 }

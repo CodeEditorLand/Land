@@ -68,7 +68,7 @@ fn Fn() {
 
 	let Table = Compile::Fn::Fn().expect("the shared lexicon compiles");
 
-	let mut Generator = Rng::New::Fn(0x5EED);
+	let mut Generator = Rng::Struct::New(0x5EED);
 
 	for _ in 0..3000 {
 		let Count = (Generator.Next() % 16) as usize;

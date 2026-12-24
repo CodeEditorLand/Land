@@ -50,12 +50,17 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
+#[path = "Round/Capture_Trait_Writes_Through.rs"]
 mod Capture_Trait_Writes_Through;
 
+#[path = "Round/Process_Plane_Captures_And_Drains.rs"]
 mod Process_Plane_Captures_And_Drains;
 
+#[path = "Round/Ring_Bounds_And_Cleans_Records.rs"]
 mod Ring_Bounds_And_Cleans_Records;
 
+#[path = "Round/Spans_Are_Pure_Ticks.rs"]
 mod Spans_Are_Pure_Ticks;
 
+#[path = "Round/Watch_And_Matching_Select_Records.rs"]
 mod Watch_And_Matching_Select_Records;

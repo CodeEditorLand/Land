@@ -1,7 +1,7 @@
 //! # Constructive::Requirement::Requirements_Test::the_build_requirements_projection_is_current
 
 use std::path::{Path, PathBuf};
-use Store::Model;
+use Store::Build::Model;
 use crate::Requirement::Declaration::Records::Fn as Records;
 use crate::Requirement::Declaration::Table::Spec::Const as Spec;
 
@@ -14,12 +14,12 @@ fn Fn() {
 
 	let Rows = Records();
 
-	let Text = Model::Requirement("Build", "working-tree", &Rows);
+	let Text = Model::Requirement::Fn("Build", "working-tree", &Rows);
 
-	Projective::File::Write(CrateDir, "Requirement.md", &Text)
+	Projective::File::Write::Fn(CrateDir, "Requirement.md", &Text)
 		.expect("writes");
 
-	Projective::File::Gate(CrateDir, "Requirement.md", &Text)
+	Projective::File::Gate::Fn(CrateDir, "Requirement.md", &Text)
 		.expect("current");
 
 	let Knowledge = CrateDir.join("../..").join("Target/Knowledge.redb");
@@ -34,7 +34,7 @@ fn Fn() {
 	// and opening it for a write here contends for redb's single write
 	// lock. The committed projection is the gate; the store row check is
 	// opportunistic when the table is readable.
-	let Ok(Landed) = Store::Requirement::Read(&Knowledge) else {
+	let Ok(Landed) = Store::Projection::Requirement::Read(&Knowledge) else {
 		return;
 	};
 

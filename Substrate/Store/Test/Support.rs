@@ -27,24 +27,35 @@
 
 #![allow(dead_code)]
 
+#[path = "Support/Build.rs"]
 pub mod Build;
 
+#[path = "Support/Contract.rs"]
 pub mod Contract;
 
+#[path = "Support/Flow.rs"]
 pub mod Flow;
 
+#[path = "Support/Foundation.rs"]
 pub mod Foundation;
 
+#[path = "Support/Interface.rs"]
 pub mod Interface;
 
+#[path = "Support/Inventory.rs"]
 pub mod Inventory;
 
+#[path = "Support/Lifecycle.rs"]
 pub mod Lifecycle;
 
+#[path = "Support/Projection.rs"]
 pub mod Projection;
 
+#[path = "Support/Runtime.rs"]
 pub mod Runtime;
 
+#[path = "Support/Workflow.rs"]
 pub mod Workflow;
 
+#[path = "Support/Shared.rs"]
 pub mod Shared;

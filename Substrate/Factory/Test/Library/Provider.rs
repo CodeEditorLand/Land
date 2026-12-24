@@ -9,6 +9,8 @@
 //!
 //! - Nothing at this level: declaration file; each child owns its own contract.
 
+#[path = "Provider/Missing_Provider_Bind_Refuses_By_Key.rs"]
 pub mod Missing_Provider_Bind_Refuses_By_Key;
 
+#[path = "Provider/Provider_Bind_Resolves_At_Build_Time.rs"]
 pub mod Provider_Bind_Resolves_At_Build_Time;

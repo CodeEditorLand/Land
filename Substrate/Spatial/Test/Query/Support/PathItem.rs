@@ -30,4 +30,5 @@ pub struct Struct {
 	pub Path:String,
 }
 
+#[path = "PathItem/ImplPathRow.rs"]
 pub mod ImplPathRow;

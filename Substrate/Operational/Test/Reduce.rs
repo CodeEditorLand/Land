@@ -34,10 +34,14 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
+#[path = "Reduce/By_Key_Is_Deterministic_And_Handles_Empty.rs"]
 mod By_Key_Is_Deterministic_And_Handles_Empty;
 
+#[path = "Reduce/By_Key_Sorts_And_Dedups_By_Key.rs"]
 mod By_Key_Sorts_And_Dedups_By_Key;
 
+#[path = "Reduce/Referrers_Counts_Distinct_Files_Excluding_Own.rs"]
 mod Referrers_Counts_Distinct_Files_Excluding_Own;
 
+#[path = "Reduce/Referrers_Handles_Empty_And_Own_Only.rs"]
 mod Referrers_Handles_Empty_And_Own_Only;

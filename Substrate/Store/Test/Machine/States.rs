@@ -11,6 +11,8 @@
 //! - Pure projection over explicit fixture rows; no store is opened and the
 //!   authored `Defaults()` table is not exercised here.
 
+#[path = "States/States_Are_Derived_Sorted_And_Deduplicated.rs"]
 pub mod States_Are_Derived_Sorted_And_Deduplicated;
 
+#[path = "States/States_Of_Another_Machine_Are_Excluded.rs"]
 pub mod States_Of_Another_Machine_Are_Excluded;

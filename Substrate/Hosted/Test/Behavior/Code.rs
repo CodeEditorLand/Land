@@ -9,4 +9,5 @@
 //!
 //! - Nothing at this level: declaration file; each child owns its own contract.
 
+#[path = "Code/EnvKey_Tries_Later_Prefixes_After_Invalid_Tail.rs"]
 pub mod EnvKey_Tries_Later_Prefixes_After_Invalid_Tail;

@@ -12,7 +12,7 @@ use Projective::Render::{
 	Render_Cells::Fn as Render_Cells,
 	Table::Fn as Table,
 };
-use Tabular::Descriptor::{Descriptor, Key_Mode};
+use Tabular::Record::Descriptor::{Key_Mode::Enum as Key_Mode, Struct as Descriptor};
 
 use crate::Support::BodyOf::Fn as Body_Of;
 use crate::Support::ZeroCount::Fn as Zero_Count;

@@ -4,4 +4,5 @@
 //!
 //! - Schema index: declares the `Boundary` helper fixtures.
 
+#[path = "Boundary/Row.rs"]
 pub mod Row;

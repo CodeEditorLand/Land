@@ -29,5 +29,7 @@ pub struct Struct {
 	pub Seal:u32,
 }
 
+#[path = "Record/ImplRow.rs"]
 pub mod ImplRow;
+#[path = "Record/New.rs"]
 pub mod New;

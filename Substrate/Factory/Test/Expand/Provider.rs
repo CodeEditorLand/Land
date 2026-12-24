@@ -10,4 +10,5 @@
 //!
 //! - Nothing at this level: declaration file; each child owns its own contract.
 
+#[path = "Provider/Provider_Defaults_Empty_And_Bind_Surface.rs"]
 pub mod Provider_Defaults_Empty_And_Bind_Surface;

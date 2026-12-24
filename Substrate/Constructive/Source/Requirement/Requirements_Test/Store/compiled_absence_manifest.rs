@@ -1,7 +1,7 @@
 //! # Constructive::Requirement::Requirements_Test::compiled_absence_manifest
 
 use std::path::{Path, PathBuf};
-use Store::Model;
+use Store::Build::Model;
 use crate::Requirement::Declaration::Records::Fn as Records;
 use crate::Requirement::Declaration::Table::Spec::Const as Spec;
 
@@ -21,19 +21,19 @@ fn Fn() {
 	let _Guard = B!(Locked(Store_Lock()));
 
 	let Capabilities =
-		Store::Capability::Read(&Knowledge).expect("reads capabilities");
+		Store::Contract::Capability::Read(&Knowledge).expect("reads capabilities");
 
 	let Compositions =
-		Store::Composition::Read(&Knowledge).expect("reads compositions");
+		Store::Contract::Composition::Read(&Knowledge).expect("reads compositions");
 
-	let Routes = Store::Route::Read(&Knowledge).expect("reads routes");
+	let Routes = Store::Contract::Route::Read(&Knowledge).expect("reads routes");
 
 	let Headless = Compositions
 		.iter()
 		.find(|Each| Each.ID == "Headless")
 		.expect("Headless composition must be authored");
 
-	let (Headless_Rails, _) = Store::Rail::Reduce(
+	let (Headless_Rails, _) = Store::Flow::Rail::Reduce::Fn(
 		&Capabilities,
 		&Compositions,
 		&Routes,
@@ -42,7 +42,7 @@ fn Fn() {
 	)
 	.expect("reduces Headless rails");
 
-	let Headless_Manifest = Store::Manifest::Derive_From_Rails(
+	let Headless_Manifest = Store::Build::Manifest::Derive_From_Rails::Fn(
 		Headless,
 		&Headless_Rails,
 		&Capabilities,
@@ -69,7 +69,7 @@ fn Fn() {
 		.find(|Each| Each.ID == "Desktop+Sky")
 		.expect("Desktop+Sky composition must be authored");
 
-	let (Desktop_Rails, _) = Store::Rail::Reduce(
+	let (Desktop_Rails, _) = Store::Flow::Rail::Reduce::Fn(
 		&Capabilities,
 		&Compositions,
 		&Routes,
@@ -79,7 +79,7 @@ fn Fn() {
 	.expect("reduces Desktop rails");
 
 	assert!(
-		Store::Manifest::Derive_From_Rails(
+		Store::Build::Manifest::Derive_From_Rails::Fn(
 			Desktop,
 			&Desktop_Rails,
 			&Capabilities,
@@ -101,7 +101,7 @@ fn Fn() {
 		.expect("writes probe");
 
 	assert!(
-		Store::Manifest::Scan_Binary(
+		Store::Build::Manifest::Scan_Binary::Fn(
 			&Scratch,
 			&Headless_Manifest.Forbidden,
 		)
@@ -113,7 +113,7 @@ fn Fn() {
 	std::fs::write(&Scratch, b"binary with nothing forbidden")
 		.expect("writes probe");
 
-	let Hits = Store::Manifest::Scan_Binary(
+	let Hits = Store::Build::Manifest::Scan_Binary::Fn(
 		&Scratch,
 		&Headless_Manifest.Forbidden,
 	)

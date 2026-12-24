@@ -11,7 +11,7 @@ use crate::Support::Shared::Scratch::Fn as Scratch;
 
 #[test]
 fn Fn() {
-	let Ctx = Context::Type {
+	let Ctx = Context::Type::Struct {
 		Auth:"token".to_string(),
 
 		Connection:"conn-1".to_string(),
@@ -25,14 +25,14 @@ fn Fn() {
 		Timestamp:"2026-12-18T03:00:00Z".to_string(),
 	};
 
-	let Seen = Context::With(Ctx.clone(), || Ok(Context::Current()))
+	let Seen = Context::With::Fn(Ctx.clone(), || Ok(Context::Current::Fn()))
 		.expect("with succeeds");
 
 	assert_eq!(Seen, Ctx);
 
 	assert_eq!(
-		Context::Current(),
-		Context::Type::Anonymous(),
+		Context::Current::Fn(),
+		Context::Type::Struct::Anonymous(),
 		"the previous context is restored"
 	);
 }

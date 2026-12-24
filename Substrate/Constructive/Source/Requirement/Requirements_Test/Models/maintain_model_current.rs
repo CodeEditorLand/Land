@@ -1,7 +1,7 @@
 //! # Constructive::Requirement::Requirements_Test::maintain_model_current
 
 use std::path::{Path, PathBuf};
-use Store::Model;
+use Store::Build::Model;
 use crate::Requirement::Declaration::Records::Fn as Records;
 use crate::Requirement::Declaration::Table::Spec::Const as Spec;
 
@@ -21,10 +21,10 @@ fn Fn() {
 	let _Guard = B!(Locked(Store_Lock()));
 
 	let Rows =
-		Store::Reduction::Read(&Knowledge).expect("reads reductions");
+		Store::Flow::Reduction::Read(&Knowledge).expect("reads reductions");
 
 	let Expected =
-		Store::Model::Reductions("Maintain", "working-tree", &Rows);
+		Store::Build::Model::Reductions::Fn("Maintain", "working-tree", &Rows);
 
 	let At = Root.join("Element/Maintain/Model/Reductions.md");
 

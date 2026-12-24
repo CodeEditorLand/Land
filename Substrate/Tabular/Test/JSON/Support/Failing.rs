@@ -14,4 +14,5 @@ use Tabular::Record::JSON::{
 
 pub struct Struct;
 
+#[path = "Failing/ImplSerialize.rs"]
 pub mod ImplSerialize;

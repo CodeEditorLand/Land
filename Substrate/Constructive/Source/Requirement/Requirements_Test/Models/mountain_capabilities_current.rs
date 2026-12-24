@@ -1,7 +1,7 @@
 //! # Constructive::Requirement::Requirements_Test::mountain_capabilities_current
 
 use std::path::{Path, PathBuf};
-use Store::Model;
+use Store::Build::Model;
 use crate::Requirement::Declaration::Records::Fn as Records;
 use crate::Requirement::Declaration::Table::Spec::Const as Spec;
 
@@ -22,10 +22,10 @@ fn Fn() {
 
 	assert_eq!(
 		B!(std::fs::read_to_string(&Root.join("Element/Mountain/Model/Capabilities.md")) |> Default),
-		Store::Model::Capabilities(
+		Store::Build::Model::Capabilities::Fn(
 			"Mountain",
 			"working-tree",
-			&Store::Capability::Read(&Knowledge)
+			&Store::Contract::Capability::Read(&Knowledge)
 				.expect("reads capabilities")
 		),
 		"Element/Mountain/Model/Capabilities.md is stale: re-run `Store \

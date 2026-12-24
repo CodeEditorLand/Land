@@ -11,7 +11,7 @@ use crate::Support::Shared::Scratch::Fn as Scratch;
 
 #[test]
 fn Fn() {
-	let Init = Context::For_Lifecycle("Init", "store-owner", "conn-1");
+	let Init = Context::For_Lifecycle::Fn("Init", "store-owner", "conn-1");
 
 	assert_eq!(Init.Sender, "store-owner");
 
@@ -20,14 +20,14 @@ fn Fn() {
 	assert_eq!(Init.Database, "store-owner");
 
 	let Connected =
-		Context::For_Lifecycle("Connected", "store-owner", "conn-9");
+		Context::For_Lifecycle::Fn("Connected", "store-owner", "conn-9");
 
 	assert_eq!(Connected.Sender, "store-owner");
 
 	assert_eq!(Connected.Connection, "conn-9");
 
 	let Scheduled =
-		Context::For_Lifecycle("Scheduled", "store-owner", "conn-9");
+		Context::For_Lifecycle::Fn("Scheduled", "store-owner", "conn-9");
 
 	assert_eq!(Scheduled.Sender, "store-owner");
 

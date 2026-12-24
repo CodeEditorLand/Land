@@ -20,6 +20,9 @@ use crate::Support::CompileSupport::AssertUnchangedAndCompiles::Fn as assert_unc
 
 pub struct Struct(std::path::PathBuf);
 
+#[path = "ScratchDir/ImplDrop.rs"]
 pub mod ImplDrop;
+#[path = "ScratchDir/New.rs"]
 pub mod New;
+#[path = "ScratchDir/At.rs"]
 pub mod At;

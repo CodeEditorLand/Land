@@ -11,20 +11,20 @@ use crate::Support::Shared::Scratch::Fn as Scratch;
 
 #[test]
 fn Fn() {
-	assert_eq!(Context::Random_At(42, 0), Context::Random_At(42, 0));
+	assert_eq!(Context::Random_At::Fn(42, 0), Context::Random_At::Fn(42, 0));
 
-	assert_ne!(Context::Random_At(42, 0), Context::Random_At(42, 1));
+	assert_ne!(Context::Random_At::Fn(42, 0), Context::Random_At::Fn(42, 1));
 
-	let mut Ctx = Context::Type::Anonymous();
+	let mut Ctx = Context::Type::Struct::Anonymous();
 
 	Ctx.Seed = 7;
 
 	let First =
-		Context::With(Ctx.clone(), || Ok(Context::Random())).expect("draw");
+		Context::With::Fn(Ctx.clone(), || Ok(Context::Random::Fn())).expect("draw");
 
-	let Second = Context::With(Ctx, || Ok(Context::Random())).expect("draw");
+	let Second = Context::With::Fn(Ctx, || Ok(Context::Random::Fn())).expect("draw");
 
 	assert_eq!(First, Second, "same seed, same first draw");
 
-	assert_eq!(First, Context::Random_At(7, 0));
+	assert_eq!(First, Context::Random_At::Fn(7, 0));
 }

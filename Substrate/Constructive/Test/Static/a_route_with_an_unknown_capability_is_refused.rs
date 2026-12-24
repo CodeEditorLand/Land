@@ -1,6 +1,11 @@
 //! # Constructive::Test::Static::a_route_with_an_unknown_capability_is_refused
 
-use Store::{Capability, Composition, Emit, Rail, Route, Subscription};
+use Store::{
+	Build::Emit,
+	Contract::{Capability, Composition, Route},
+	Flow::Rail,
+	Projection::Subscription,
+};
 
 use crate::Support::Capabilities::Fn as Capabilities;
 use crate::Support::Compositions::Fn as Compositions;
@@ -26,11 +31,11 @@ fn Fn() {
 	}];
 
 	let (Rails, _) =
-		Rail::Reduce(&Capabilities, &Compositions, &Routes, "C", &[])
+		Rail::Reduce::Fn(&Capabilities, &Compositions, &Routes, "C", &[])
 			.expect("reduces rails");
 
 	assert!(
-		Emit::Route_Registration_For(&Rails, &Routes, &Capabilities).is_err(),
+		Emit::Route_Registration_For::Fn(&Rails, &Routes, &Capabilities).is_err(),
 		"a route naming an unknown capability is refused"
 	);
 }

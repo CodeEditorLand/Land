@@ -7,6 +7,7 @@
 //!   unknown and failing keys and rejects a non-string bind.
 
 use Factory::Provider::{Empty, Provider};
+use Factory::Provider::Provider::Trait as _;
 
 use crate::Support::Defaults::Struct as Defaults;
 use crate::Support::Flags::Struct as Flags;

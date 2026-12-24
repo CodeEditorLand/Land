@@ -37,7 +37,7 @@ pub fn Fn(Dir:&Path, Out:&mut Vec<PathBuf>) {
 			) {
 				continue;
 			}
-			Walk_Rust_Files(&Path, Out);
+			Fn(&Path, Out);
 		} else if Path.extension().and_then(|e| e.to_str()) == Some("rs") {
 			Out.push(Path);
 		}

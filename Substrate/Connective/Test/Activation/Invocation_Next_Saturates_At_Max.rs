@@ -14,9 +14,9 @@ use Operational::Activation::{
 
 #[test]
 fn Fn() {
-	let First = Invocation::New(Activation::New(
-		Cue::New("build.cell", Machine::Build),
-		Guard::New("allowed", true),
+	let First = Invocation::Struct::New(Activation::Struct::New(
+		Cue::Struct::New("build.cell", Machine::Enum::Build),
+		Guard::Struct::New("allowed", true),
 	));
 
 	assert_eq!(First.Attempt, 1);
@@ -26,7 +26,7 @@ fn Fn() {
 	assert_eq!(Second.Attempt, 2);
 
 	assert_eq!(
-		Invocation { Activation:Second.Activation.clone(), Attempt:u32::MAX }
+		Invocation::Struct { Activation:Second.Activation.clone(), Attempt:u32::MAX }
 			.Next()
 			.Attempt,
 		u32::MAX

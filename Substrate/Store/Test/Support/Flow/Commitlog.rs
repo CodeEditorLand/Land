@@ -4,4 +4,5 @@
 //!
 //! - Schema index: declares the `Commitlog` helper fixtures.
 
+#[path = "Commitlog/Entry.rs"]
 pub mod Entry;

@@ -4,4 +4,5 @@
 //!
 //! - Schema index: declares the `Workaround` helper fixtures.
 
+#[path = "Workaround/Row.rs"]
 pub mod Row;

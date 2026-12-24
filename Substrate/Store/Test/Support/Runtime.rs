@@ -4,4 +4,5 @@
 //!
 //! - Schema index: declares the helper fixtures of the Runtime targets.
 
+#[path = "Runtime/Junction.rs"]
 pub mod Junction;

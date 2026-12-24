@@ -7,7 +7,7 @@
 
 use std::path::Path;
 
-LibraryStore::Workflow::Witness! {
+LibraryStore::Witness! {
 	Name: Failing_Probe,
 
 	Element: "Store",

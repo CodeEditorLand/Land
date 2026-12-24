@@ -11,10 +11,13 @@
 
 use std::path::PathBuf;
 
+#[path = "Scratch/Drop.rs"]
 pub mod Drop;
 
+#[path = "Scratch/New.rs"]
 pub mod New;
 
+#[path = "Scratch/Path.rs"]
 pub mod Path;
 
 pub(super) struct Struct {

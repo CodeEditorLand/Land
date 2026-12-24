@@ -4,8 +4,10 @@
 //!
 //! - `Struct`: a producer that returns success and realizes nothing, counting calls.
 
+#[path = "Silent/ImplProducer.rs"]
 pub mod ImplProducer;
 
+#[path = "Silent/New.rs"]
 pub mod New;
 
 use std::cell::Cell;

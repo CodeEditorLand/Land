@@ -9,6 +9,8 @@
 //!
 //! - Nothing at this level: declaration file; each child owns its own contract.
 
+#[path = "Pipe/Pipe_Form_Expands.rs"]
 pub mod Pipe_Form_Expands;
 
+#[path = "Pipe/Then_Pipe_Form_Expands.rs"]
 pub mod Then_Pipe_Form_Expands;

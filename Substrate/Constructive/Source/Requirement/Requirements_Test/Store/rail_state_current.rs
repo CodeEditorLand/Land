@@ -1,7 +1,7 @@
 //! # Constructive::Requirement::Requirements_Test::rail_state_current
 
 use std::path::{Path, PathBuf};
-use Store::Model;
+use Store::Build::Model;
 use crate::Requirement::Declaration::Records::Fn as Records;
 use crate::Requirement::Declaration::Table::Spec::Const as Spec;
 
@@ -21,19 +21,19 @@ fn Fn() {
 	let _Guard = B!(Locked(Store_Lock()));
 
 	let Capabilities =
-		Store::Capability::Read(&Knowledge).expect("reads capabilities");
+		Store::Contract::Capability::Read(&Knowledge).expect("reads capabilities");
 
 	let Compositions =
-		Store::Composition::Read(&Knowledge).expect("reads compositions");
+		Store::Contract::Composition::Read(&Knowledge).expect("reads compositions");
 
-	let Routes = Store::Route::Read(&Knowledge).expect("reads routes");
+	let Routes = Store::Contract::Route::Read(&Knowledge).expect("reads routes");
 
 	let Active =
-		Store::Selection::Active(&Knowledge).expect("active selection");
+		Store::Contract::Selection::Active::Fn(&Knowledge).expect("active selection");
 
-	let Rails = Store::Rail::Read(&Knowledge).expect("reads rails");
+	let Rails = Store::Flow::Rail::Read(&Knowledge).expect("reads rails");
 
-	let (Expected, _) = Store::Rail::Reduce(
+	let (Expected, _) = Store::Flow::Rail::Reduce::Fn(
 		&Capabilities,
 		&Compositions,
 		&Routes,
@@ -58,7 +58,7 @@ fn Fn() {
 	}
 
 	let Subscriptions =
-		Store::Subscription::Read(&Knowledge).expect("reads subscriptions");
+		Store::Projection::Subscription::Read(&Knowledge).expect("reads subscriptions");
 
 	for Capability in Capabilities.iter().filter(|Each| Each.Compiled) {
 		let Rail = format!("Capability/{}", Capability.ID);

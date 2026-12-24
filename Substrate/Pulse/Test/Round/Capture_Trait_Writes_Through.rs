@@ -17,7 +17,7 @@ use Pulse::Capture::Null::Struct as Null;
 
 use Pulse::Capture::Ring::Struct as Ring;
 
-use Pulse::Capture::Trait as Capture;
+use Pulse::Capture::Trait::Trait as Capture;
 
 #[test]
 fn Fn() {

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `LibraryStore::Workflow::Witness! { Name, Element, Subject, Expected, Gate, Probe }`
+//! - `LibraryStore::Witness! { Name, Element, Subject, Expected, Gate, Probe }`
 //!   MUST generate an `ID` constant, a `Requirement()` row and a
 //!   `Probe(<Store>) -> Result<(), String>` function.
 //! - `Requirement()` MUST carry the generated id as `ID` and `Predicate`, the

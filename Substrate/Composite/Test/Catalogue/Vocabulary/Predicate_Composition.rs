@@ -11,9 +11,18 @@ use Composite::{
 	Vocabulary::{
 		Catalogue::{self, Division::Enum as Division},
 		Predicate::{
-			Compose::{All, Any, Not},
+			Compose::{
+				All::Struct as All,
+				Any::Struct as Any,
+				Not::Struct as Not,
+			},
 			Contract::Predicate::Trait as Predicate,
-			Match::{Contains, Equals, Prefix, Suffix},
+			Match::{
+				Contains::Struct as Contains,
+				Equals::Struct as Equals,
+				Prefix::Struct as Prefix,
+				Suffix::Struct as Suffix,
+			},
 		},
 	},
 };

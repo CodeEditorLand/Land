@@ -9,4 +9,5 @@
 //!
 //! - Nothing at this level: declaration file; each child owns its own contract.
 
+#[path = "Build/Build_Emitter_Writes_Out_Dir.rs"]
 pub mod Build_Emitter_Writes_Out_Dir;

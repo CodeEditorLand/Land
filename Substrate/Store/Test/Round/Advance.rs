@@ -12,6 +12,8 @@
 //!   covered.
 //! - Only `Rail` rows are changed between rounds.
 
+#[path = "Advance/a_round_settles_when_no_content_changes.rs"]
 pub mod a_round_settles_when_no_content_changes;
 
+#[path = "Advance/a_round_sees_an_in_place_value_change.rs"]
 pub mod a_round_sees_an_in_place_value_change;

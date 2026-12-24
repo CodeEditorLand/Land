@@ -14,23 +14,23 @@ use Operational::Activation::{
 
 #[test]
 fn Fn() {
-	for Each in Machine::All() {
-		assert_eq!(Machine::Parse(Each.Name()), Some(Each));
+	for Each in Machine::Enum::All() {
+		assert_eq!(Machine::Enum::Parse(Each.Name()), Some(Each));
 	}
 
-	for Each in State::All() {
-		assert_eq!(State::Parse(Each.Name()), Some(Each));
+	for Each in State::Enum::All() {
+		assert_eq!(State::Enum::Parse(Each.Name()), Some(Each));
 	}
 
-	for Each in Reason::All() {
-		assert_eq!(Reason::Parse(Each.Name()), Some(Each));
+	for Each in Reason::Enum::All() {
+		assert_eq!(Reason::Enum::Parse(Each.Name()), Some(Each));
 	}
 
-	for Each in Outcome::All() {
-		assert_eq!(Outcome::Parse(Each.Name()), Some(Each));
+	for Each in Outcome::Enum::All() {
+		assert_eq!(Outcome::Enum::Parse(Each.Name()), Some(Each));
 	}
 
-	assert_eq!(Outcome::Parse("Completed"), Some(Outcome::Completed));
+	assert_eq!(Outcome::Enum::Parse("Completed"), Some(Outcome::Enum::Completed));
 
-	assert_eq!(Outcome::Parse("missing"), None);
+	assert_eq!(Outcome::Enum::Parse("missing"), None);
 }

@@ -4,8 +4,10 @@
 //!
 //! - `Struct`: a producer that publishes the fixture tree as `Rest/Tree`, counting calls.
 
+#[path = "Realize/ImplProducer.rs"]
 pub mod ImplProducer;
 
+#[path = "Realize/New.rs"]
 pub mod New;
 
 use std::cell::Cell;

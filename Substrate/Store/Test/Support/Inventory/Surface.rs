@@ -4,4 +4,5 @@
 //!
 //! - Schema index: declares the `Surface` helper fixtures.
 
+#[path = "Surface/Row.rs"]
 pub mod Row;

@@ -1,6 +1,11 @@
 //! # Constructive::Test::Static::the_rails_reduce_and_the_emitters_follow
 
-use Store::{Capability, Composition, Emit, Rail, Route, Subscription};
+use Store::{
+	Build::Emit,
+	Contract::{Capability, Composition, Route},
+	Flow::Rail,
+	Projection::Subscription,
+};
 
 use crate::Support::Capabilities::Fn as Capabilities;
 use crate::Support::Compositions::Fn as Compositions;
@@ -16,7 +21,7 @@ fn Fn() {
 	let Routes = Routes();
 
 	let (Rails, _) =
-		Rail::Reduce(&Capabilities, &Compositions, &Routes, "C", &[])
+		Rail::Reduce::Fn(&Capabilities, &Compositions, &Routes, "C", &[])
 			.expect("reduces rails");
 
 	let State = |ID:&str| -> String {
@@ -35,7 +40,7 @@ fn Fn() {
 
 	assert_eq!(State("Route/c.d"), "Off");
 
-	let Flags = Emit::Cfg_Flags_From(&Rails, &Subscriptions());
+	let Flags = Emit::Cfg_Flags_From::Fn(&Rails, &Subscriptions());
 
 	assert!(
 		Flags.contains("cargo:rustc-check-cfg=cfg(land_cap_command_relay)"),
@@ -52,12 +57,12 @@ fn Fn() {
 		"the Off capability emits no cfg: {Flags}"
 	);
 
-	let Text = Emit::Route_Registration_For(&Rails, &Routes, &Capabilities)
+	let Text = Emit::Route_Registration_For::Fn(&Rails, &Routes, &Capabilities)
 		.expect("renders routes");
 
 	assert_eq!(
 		Text,
-		Emit::Route_Registration_For(&Rails, &Routes, &Capabilities)
+		Emit::Route_Registration_For::Fn(&Rails, &Routes, &Capabilities)
 			.expect("renders routes again"),
 		"the emitter is deterministic"
 	);

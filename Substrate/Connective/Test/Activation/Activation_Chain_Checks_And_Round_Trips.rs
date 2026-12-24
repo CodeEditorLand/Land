@@ -14,38 +14,38 @@ use Operational::Activation::{
 
 #[test]
 fn Fn() {
-	let mut Active = Activation::New(
-		Cue::New("build.cell", Machine::Build),
-		Guard::New("allowed", true),
+	let mut Active = Activation::Struct::New(
+		Cue::Struct::New("build.cell", Machine::Enum::Build),
+		Guard::Struct::New("allowed", true),
 	);
 
 	Active.Check().unwrap();
 
 	assert!(!Active.Is_Active());
 
-	Active.Transition(State::Active).unwrap();
+	Active.Transition(State::Enum::Active).unwrap();
 
 	assert!(Active.Is_Active());
 
 	assert_eq!(
-		Activation::Parse(&Active.Text()).unwrap().Text(),
+		Activation::Struct::Parse(&Active.Text()).unwrap().Text(),
 		Active.Text()
 	);
 
-	let Attempt = Invocation::New(Active);
+	let Attempt = Invocation::Struct::New(Active);
 
 	Attempt.Check().unwrap();
 
 	assert_eq!(
-		Invocation::Parse(&Attempt.Text()).unwrap().Text(),
+		Invocation::Struct::Parse(&Attempt.Text()).unwrap().Text(),
 		Attempt.Text()
 	);
 
-	let Receipt = Receipt::New(Attempt, Outcome::Completed, "digest");
+	let Receipt = Receipt::Struct::New(Attempt, Outcome::Enum::Completed, "digest");
 
 	Receipt.Check().unwrap();
 
 	assert!(Receipt.Passed());
 
-	assert_eq!(Receipt::Parse(&Receipt.Text()).unwrap().Text(), Receipt.Text());
+	assert_eq!(Receipt::Struct::Parse(&Receipt.Text()).unwrap().Text(), Receipt.Text());
 }

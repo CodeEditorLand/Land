@@ -12,6 +12,8 @@
 //!
 //! - Nothing at this level: declaration file; each child owns its own contract.
 
+#[path = "Markdown/Format_Closes_Whitespace_Only_Child.rs"]
 pub mod Format_Closes_Whitespace_Only_Child;
 
+#[path = "Markdown/Row_And_Rule_Tolerate_Short_Widths.rs"]
 pub mod Row_And_Rule_Tolerate_Short_Widths;

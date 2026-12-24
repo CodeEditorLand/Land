@@ -11,8 +11,10 @@
 //!
 //! Schema index: declares the category routers; each leaf owns one test.
 
+#[path = "Models/Mountain.rs"]
 pub mod Mountain;
 
+#[path = "Models/Surface.rs"]
 pub mod Surface;
 
 pub use Mountain::*;

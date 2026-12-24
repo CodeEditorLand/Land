@@ -18,7 +18,7 @@ fn Fn() {
 	Write(&At, true).expect("write event");
 
 	let Row =
-		Family::Read_Rows::<String>(&At, Probe, |Each:&String| Each.clone())
+		Family::Read_Rows::Fn::<String>(&At, Probe, |Each:&String| Each.clone())
 			.expect("read probe");
 
 	assert!(Row.is_empty(), "event rows are cleared at commit");

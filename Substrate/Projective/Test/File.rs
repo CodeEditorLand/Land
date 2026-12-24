@@ -20,10 +20,14 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
+#[path = "File/Digest_And_Hex_Are_Lowercase_SHA256.rs"]
 mod Digest_And_Hex_Are_Lowercase_SHA256;
 
+#[path = "File/Scratch.rs"]
 mod Scratch;
 
+#[path = "File/Write_Refuses_Empty_File_Name_Without_Creating_Model.rs"]
 mod Write_Refuses_Empty_File_Name_Without_Creating_Model;
 
+#[path = "File/Write_Writes_Model_And_Gate_Verifies_Digests.rs"]
 mod Write_Writes_Model_And_Gate_Verifies_Digests;

@@ -9,4 +9,5 @@
 //!
 //! - Nothing at this level: declaration file; each child owns its own contract.
 
+#[path = "Text/Splice_Refuses_Multibyte_Boundary.rs"]
 pub mod Splice_Refuses_Multibyte_Boundary;

@@ -35,7 +35,7 @@ pub fn Fn(Dir:&Path, Out:&mut Vec<PathBuf>) {
 				continue;
 			}
 
-			Product_Files(&Path, Out);
+			Fn(&Path, Out);
 
 			continue;
 		}

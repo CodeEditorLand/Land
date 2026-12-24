@@ -4,4 +4,5 @@
 //!
 //! - Schema index: declares the `Column` helper fixtures.
 
+#[path = "Column/Member.rs"]
 pub mod Member;

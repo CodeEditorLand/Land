@@ -18,7 +18,7 @@ fn Fn() {
 	Write(&At, false).expect("write plain");
 
 	let Row =
-		Family::Read_Rows::<String>(&At, Probe, |Each:&String| Each.clone())
+		Family::Read_Rows::Fn::<String>(&At, Probe, |Each:&String| Each.clone())
 			.expect("read probe");
 
 	assert_eq!(Row.len(), 2);

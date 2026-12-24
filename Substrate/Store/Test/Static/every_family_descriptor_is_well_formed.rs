@@ -12,7 +12,7 @@ fn Fn() {
 
 	let Store = Fixture.Store();
 
-	Tabular::Open::Write(&Store).expect("creates the scratch store");
+	Tabular::Storage::Open::Access::Write::Fn(&Store).expect("creates the scratch store");
 
 	let Families = LibraryStore::Foundation::Family::All::Fn();
 

@@ -4,4 +4,5 @@
 //!
 //! - Schema index: declares the `ExportFamily` helper fixtures.
 
+#[path = "ExportFamily/Row.rs"]
 pub mod Row;

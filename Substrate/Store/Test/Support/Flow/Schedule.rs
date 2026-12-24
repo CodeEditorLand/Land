@@ -4,4 +4,5 @@
 //!
 //! - Schema index: declares the `Schedule` helper fixtures.
 
+#[path = "Schedule/Row.rs"]
 pub mod Row;

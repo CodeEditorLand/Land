@@ -9,4 +9,5 @@
 //!
 //! - Nothing at this level: declaration file; each child owns its own contract.
 
+#[path = "Reference/Reference_Is_Derived_From_The_Tables.rs"]
 pub mod Reference_Is_Derived_From_The_Tables;

@@ -7,7 +7,7 @@ pub fn Fn(One:&Path, Into:&mut Vec<std::path::PathBuf>) {
 		let Path = Each.expect("entry").path();
 
 		if Path.is_dir() {
-			Walk(&Path, Into);
+			Fn(&Path, Into);
 		} else if Path.extension().is_some_and(|Each| Each == "rs") {
 			Into.push(Path);
 		}

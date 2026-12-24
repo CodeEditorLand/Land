@@ -4,4 +4,5 @@
 //!
 //! - Schema index: declares the `DialectFamily` helper fixtures.
 
+#[path = "DialectFamily/Row.rs"]
 pub mod Row;

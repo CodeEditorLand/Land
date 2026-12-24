@@ -9,4 +9,5 @@
 //!
 //! - Nothing at this level: declaration file; each child owns its own contract.
 
+#[path = "Report/Manifest_Round_Trips.rs"]
 pub mod Manifest_Round_Trips;

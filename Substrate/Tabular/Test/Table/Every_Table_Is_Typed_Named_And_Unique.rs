@@ -4,6 +4,12 @@ use std::collections::BTreeSet;
 use redb::TableHandle;
 use Tabular::Storage::Table;
 
+macro_rules! Table_Pairs {
+	($(($Name:ident, $Table:expr)),* $(,)?) => {
+		vec![$( (stringify!($Name), $Table) ),*]
+	};
+}
+
 #[test]
 fn Fn() {
 	let Tables:Vec<(

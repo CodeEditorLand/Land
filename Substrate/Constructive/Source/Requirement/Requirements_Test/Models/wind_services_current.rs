@@ -1,7 +1,7 @@
 //! # Constructive::Requirement::Requirements_Test::wind_services_current
 
 use std::path::{Path, PathBuf};
-use Store::Model;
+use Store::Build::Model;
 use crate::Requirement::Declaration::Records::Fn as Records;
 use crate::Requirement::Declaration::Table::Spec::Const as Spec;
 
@@ -22,10 +22,10 @@ fn Fn() {
 
 	assert_eq!(
 		B!(std::fs::read_to_string(&Root.join("Element/Wind/Model/Services.md")) |> Default),
-		Store::Model::Services(
+		Store::Build::Model::Services::Fn(
 			"Wind",
 			"working-tree",
-			&Store::Service::Read(&Knowledge).expect("reads services")
+			&Store::Contract::Service::Read(&Knowledge).expect("reads services")
 		),
 		"Element/Wind/Model/Services.md is stale: re-run `Store project \
 		 <store> Wind Element/Wind`"

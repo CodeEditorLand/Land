@@ -4,4 +4,5 @@
 //!
 //! - Schema index: declares the `Freeze` helper fixtures.
 
+#[path = "Freeze/Row.rs"]
 pub mod Row;

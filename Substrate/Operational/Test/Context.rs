@@ -45,18 +45,26 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
+#[path = "Context/Anonymous_And_Current_Defaults_Are_Empty.rs"]
 mod Anonymous_And_Current_Defaults_Are_Empty;
 
+#[path = "Context/Draw_Counter_Resets_Per_Scope_And_Restores_After_Panic.rs"]
 mod Draw_Counter_Resets_Per_Scope_And_Restores_After_Panic;
 
+#[path = "Context/For_Lifecycle_Applies_Sender_And_Connection_Rules.rs"]
 mod For_Lifecycle_Applies_Sender_And_Connection_Rules;
 
+#[path = "Context/Named.rs"]
 mod Named;
 
+#[path = "Context/Nested_With_Restores_The_Outer_Context.rs"]
 mod Nested_With_Restores_The_Outer_Context;
 
+#[path = "Context/Random_At_Is_Pure_And_Random_Uses_The_Current_Seed.rs"]
 mod Random_At_Is_Pure_And_Random_Uses_The_Current_Seed;
 
+#[path = "Context/With_Restores_Context_After_Panic.rs"]
 mod With_Restores_Context_After_Panic;
 
+#[path = "Context/With_Sets_Context_Restores_And_Propagates_Result.rs"]
 mod With_Sets_Context_Restores_And_Propagates_Result;

@@ -9,6 +9,8 @@
 //!
 //! - Nothing at this level: declaration file; each child owns its own contract.
 
+#[path = "Refusal/Unknown_Shape_Is_Refused_By_Name.rs"]
 pub mod Unknown_Shape_Is_Refused_By_Name;
 
+#[path = "Refusal/Wrong_Arity_Is_Refused.rs"]
 pub mod Wrong_Arity_Is_Refused;

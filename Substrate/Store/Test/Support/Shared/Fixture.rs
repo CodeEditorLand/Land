@@ -11,16 +11,22 @@
 //! - Names are scoped by process id, not by uniqueness within one process;
 //!   tests must pass distinct names to avoid sharing paths.
 
+#[path = "Fixture/Dir.rs"]
 pub mod Dir;
 
+#[path = "Fixture/File.rs"]
 pub mod File;
 
+#[path = "Fixture/ImplDrop.rs"]
 pub mod ImplDrop;
 
+#[path = "Fixture/New.rs"]
 pub mod New;
 
+#[path = "Fixture/Store.rs"]
 pub mod Store;
 
+#[path = "Fixture/Tree.rs"]
 pub mod Tree;
 
 use std::path::PathBuf;

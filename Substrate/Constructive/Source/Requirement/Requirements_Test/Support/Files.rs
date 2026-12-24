@@ -1,7 +1,7 @@
 //! # Constructive::Requirement::Requirements_Test::Support::Files
 
 use std::path::{Path, PathBuf};
-use Store::Model;
+use Store::Build::Model;
 use crate::Requirement::Declaration::Records::Fn as Records;
 use crate::Requirement::Declaration::Table::Spec::Const as Spec;
 
@@ -28,7 +28,7 @@ pub fn Fn(Root:&Path, Out:&mut Vec<std::path::PathBuf>) {
 		}
 
 		if Path.is_dir() {
-			Files(&Path, Out);
+			Fn(&Path, Out);
 		} else {
 			Out.push(Path);
 		}

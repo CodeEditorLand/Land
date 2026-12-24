@@ -4,4 +4,5 @@
 //!
 //! - Schema index: declares the `Listener` helper fixtures.
 
+#[path = "Listener/Row.rs"]
 pub mod Row;

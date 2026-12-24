@@ -14,26 +14,26 @@ use Operational::Activation::{
 
 #[test]
 fn Fn() {
-	assert!(State::Idle.Can_Transition(State::Ready));
+	assert!(State::Enum::Idle.Can_Transition(State::Enum::Ready));
 
-	assert!(State::Ready.Can_Transition(State::Active));
+	assert!(State::Enum::Ready.Can_Transition(State::Enum::Active));
 
-	assert!(!State::Idle.Can_Transition(State::Active));
+	assert!(!State::Enum::Idle.Can_Transition(State::Enum::Active));
 
-	assert!(State::Active.Can_Transition(State::Suspended));
+	assert!(State::Enum::Active.Can_Transition(State::Enum::Suspended));
 
-	assert!(State::Suspended.Can_Transition(State::Active));
+	assert!(State::Enum::Suspended.Can_Transition(State::Enum::Active));
 
-	assert!(!State::Stopped.Can_Transition(State::Active));
+	assert!(!State::Enum::Stopped.Can_Transition(State::Enum::Active));
 
-	let mut Active = Activation::New(
-		Cue::New("build.cell", Machine::Build),
-		Guard::New("blocked", false),
+	let mut Active = Activation::Struct::New(
+		Cue::Struct::New("build.cell", Machine::Enum::Build),
+		Guard::Struct::New("blocked", false),
 	);
 
-	assert!(Active.Transition(State::Active).is_err());
+	assert!(Active.Transition(State::Enum::Active).is_err());
 
-	Active.Transition(State::Ready).unwrap();
+	Active.Transition(State::Enum::Ready).unwrap();
 
-	Active.Transition(State::Active).unwrap();
+	Active.Transition(State::Enum::Active).unwrap();
 }

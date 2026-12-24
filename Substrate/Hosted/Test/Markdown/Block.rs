@@ -14,8 +14,11 @@
 //!
 //! - Nothing at this level: declaration file; each child owns its own contract.
 
+#[path = "Block/Composes_Blocks_Into_A_Document.rs"]
 pub mod Composes_Blocks_Into_A_Document;
 
+#[path = "Block/Document_Empty_Returns_Empty.rs"]
 pub mod Document_Empty_Returns_Empty;
 
+#[path = "Block/Fence_Body_Strips_Opening_Line_And_Closing_Fence.rs"]
 pub mod Fence_Body_Strips_Opening_Line_And_Closing_Fence;

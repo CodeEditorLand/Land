@@ -16,8 +16,11 @@
 //! - Names are scoped by process id, not by uniqueness within one process;
 //!   tests must pass distinct names to avoid sharing paths.
 
+#[path = "Shared/Fixture.rs"]
 pub mod Fixture;
 
+#[path = "Shared/Need.rs"]
 pub mod Need;
 
+#[path = "Shared/Scratch.rs"]
 pub mod Scratch;

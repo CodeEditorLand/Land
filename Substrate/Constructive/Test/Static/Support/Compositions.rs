@@ -1,6 +1,11 @@
 //! # Constructive::Test::Static::Support::Compositions
 
-use Store::{Capability, Composition, Emit, Rail, Route, Subscription};
+use Store::{
+	Build::Emit,
+	Contract::{Capability, Composition, Route},
+	Flow::Rail,
+	Projection::Subscription,
+};
 
 use crate::Support::Capabilities::Fn as Capabilities;
 use crate::Support::Routes::Fn as Routes;

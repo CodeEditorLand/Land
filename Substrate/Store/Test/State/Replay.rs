@@ -15,6 +15,8 @@
 //!   concurrent edits or multi-document stores.
 //! - No store file is opened; only pure `State`/`Delta` functions are tested.
 
+#[path = "Replay/a_delta_must_advance_its_version.rs"]
 pub mod a_delta_must_advance_its_version;
 
+#[path = "Replay/replay_derives_the_delta_rows_and_final_state.rs"]
 pub mod replay_derives_the_delta_rows_and_final_state;
