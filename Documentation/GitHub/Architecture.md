@@ -18,8 +18,8 @@
 > - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
 >   `extension-host` capability; not a store.
 > - **Exchange**: the Element-agnostic export plane; scans each Element's
->   Composite assembly as source, projects `Composite::Export` records, resolves
->   `Requires`/`Provides` and publishes the `Store::Export` family.
+>   Composite assembly as source, projects `Composite::Vocabulary::Export::Export::Struct` records, resolves
+>   `Requires`/`Provides` and publishes the `Store::Interface::Export` family.
 > - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
 >   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
 >   locally).
@@ -146,7 +146,7 @@ submodule.
 | **Mist**     | Library + Binary | Local DNS server for `*.editor.land` resolution. Authoritative DNS for the private zone; resolves all subdomains to `127.0.0.1`. Implements forward allowlisting for controlled external domain access. Used by `Mountain` and `Air` for network isolation.                                                                                                                                     |
 | **Air**      | Binary           | Background daemon. Runs as a persistent sidecar managed by `Mountain`. Handles: update downloads and verification, file indexing and search, cryptographic signing and authentication, background asset downloading, health monitoring, metrics collection. Communicates via `gRPC` on port `50053`.                                                                                            |
 | **Rest**     | Binary + Library | High-performance `TypeScript` compiler built on `OXC` (Oxidation Compiler). Replaces `esbuild`'s `TypeScript` loader with a `Rust`-powered `OXC` pipeline, producing VS Code-compatible output at 2-3x speed improvement. Handles decorators, class field transformations, `JSX`. Owns the compiled VS Code tree (`extensionHostProcess.js`, workbench bundle) that `Cocoon` and `Sky` consume. |
-| **Exchange** | Binary + Library | Element-agnostic export plane. Scans each Element's `Configuration/Source/Assembly.rs` as source, projects `Composite::Export` records, resolves `Requires`/`Provides` and publishes the `Store::Export` family; never imports another Element's crate.                                                                                                                                         |
+| **Exchange** | Binary + Library | Element-agnostic export plane. Scans each Element's `Configuration/Source/Assembly.rs` as source, projects `Composite::Vocabulary::Export::Export::Struct` records, resolves `Requires`/`Provides` and publishes the `Store::Interface::Export` family; never imports another Element's crate.                                                                                                                                         |
 | **Grove**    | Library + Binary | Native `Rust`/`WASM` extension host. Provides a sandboxed environment via `WASMtime` for running `WASM`-compiled VS Code extensions. Shares the same VS Code API surface as `Cocoon`. Supports `gRPC`, IPC, and `WASM` host function transport strategies.                                                                                                                                      |
 | **SideCar**  | Library          | Vendored runtime binary management. Packages exact `Node.js` binaries per target triple (`aarch64`/`x86_64` for `macOS`/`Linux`/`Windows`). Provides download, caching, version resolution, and `Git LFS` management. Consumed at `Mountain` build time.                                                                                                                                        |
 | **Vine**     | Protocol Library | gRPC protocol definitions for all inter-process communication. Defines `Vine.proto` - the service contracts used between `Mountain` (port 50051) and `Cocoon` (port 50052), and between `Mountain` and `Air` (port 50053). Compiled stubs are consumed by every Element that speaks `gRPC`.                                                                                                     |
@@ -818,13 +818,13 @@ Mountain's
 provides IPC-level pattern matching.
 [DispatchMatch.rs](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/WindServiceHandlers/DispatchMatch.rs)
 checks the SwallowMap before routing commands.
-[CreateEffectForRequest/Shim.rs](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Track/Effect/CreateEffectForRequest/Shim.rs)
+[CreateEffectForRequest/Shim/Matches.rs](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Track/Effect/CreateEffectForRequest/Shim/Matches.rs)
 gets first priority in the gRPC domain chain.
 
-**`Mountain/Source/Track/Effect/CreateEffectForRequest/Shim.rs`**
+**`Mountain/Source/Track/Effect/CreateEffectForRequest/Shim/Matches.rs`**
 
 ```rust
-pub fn Matches(_method:&str) -> bool { Gate::is_enabled() }
+pub fn Fn(_method:&str) -> bool { Gate::Enabled::Fn() }
 ```
 
 > [!NOTE]

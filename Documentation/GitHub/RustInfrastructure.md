@@ -3,7 +3,7 @@
 > **Current-state note (2026-12-20):** Shared mechanisms live in `Substrate/*`
 > (`Hosted`, `Eliminate`, `Projective`, `Store`, `Compositional`,
 > `Constructive`, `Lower`, ...); composition lives in `Maintain` (including
-> `Maintain::Build::Mountain`). `Mountain`'s `Configuration/Build.rs` is a thin
+> `Maintain::Build::Transaction::Mountain`). `Mountain`'s `Configuration/Build.rs` is a thin
 > Tauri hook. Details below are historical where they disagree.
 
 Every `Rust` component in the **Land** system: the abstract common library, the
@@ -420,7 +420,7 @@ It provides network isolation for sidecar processes.
 
 ### DNS Zone Configuration 🌐
 
-`Element/Mist/Source/Zone.rs` builds the records for the `editor.land` zone:
+`Element/Mist/Configuration/Source/Zone.rs` builds the records for the `editor.land` zone:
 
 ```dns
 editor.land.           IN SOA  ns1.editor.land. hostmaster.editor.land. (
@@ -445,7 +445,7 @@ record; the five listed subdomains and the apex are explicit.
 
 ### Forward Allowlisting 🛡️
 
-`Element/Mist/Source/ForwardSecurity.rs` supplies the default forward allowlist.
+`Element/Mist/Configuration/Source/ForwardSecurity.rs` supplies the default forward allowlist.
 Queries for names inside `editor.land` are answered by the local zone; other
 names pass through this allowlist.
 
@@ -692,7 +692,7 @@ The per-method typed RPCs were retired once the generated `MainContext` table
 covered every `MainThread*` surface: `MountainService` and `CocoonService` now
 expose only the four generic RPCs each, and `RendererService` exposes the five
 generic renderer RPCs (`Call`/`Notify`/`Cancel`/`OpenStream`/`Watch`). The typed
-handler modules under `Element/Mountain/Configuration/Source/RPC/CocoonService/`
+handler modules under `Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/`
 are legacy reference only (the only typed handlers with a live caller are
 `Initialization::CancelOperation` and `Terminal::ResizeTerminal`).
 

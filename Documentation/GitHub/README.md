@@ -14,7 +14,7 @@
 > - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
 >   `extension-host` capability; not a store.
 > - **Exchange**: the Element-agnostic export plane; scans each Element's
->   Composite assembly as source and publishes `Composite::Export` records.
+>   Composite assembly as source and publishes `Composite::Vocabulary::Export::Export::Struct` records.
 > - **Wind**: `Electron`→`Tauri` compatibility layer; owns the route manifest in
 >   `Source/Configuration/{Route,RouteCatalog}.ts`, which `Sky` consumes through
 >   `@codeeditorland/wind`.
@@ -141,7 +141,7 @@ implementation details.
 | **Grove**    | WASM extension host (Wasmtime)                                                                       | Common                                  | [`Architecture.md`](https://github.com/CodeEditorLand/Grove/tree/Current/Documentation/GitHub/Architecture.md)    |
 | **Rest**     | OXC-based TypeScript compiler                                                                        | Common                                  | [`Architecture.md`](https://github.com/CodeEditorLand/Rest/tree/Current/Documentation/GitHub/Architecture.md)     |
 | **SideCar**  | Vendored Node.js runtime manager                                                                     | Common, Mist                            | [`Architecture.md`](https://github.com/CodeEditorLand/SideCar/tree/Current/Documentation/GitHub/Architecture.md)  |
-| **Exchange** | Element-agnostic export plane: scans assemblies, resolves Requires/Provides, publishes Store::Export | Composite, Compositional, Hosted, Store | [`README.md`](https://github.com/CodeEditorLand/Exchange/tree/Current/README.md)                                  |
+| **Exchange** | Element-agnostic export plane: scans assemblies, resolves Requires/Provides, publishes Store::Interface::Export | Composite, Compositional, Hosted, Store | [`README.md`](https://github.com/CodeEditorLand/Exchange/tree/Current/README.md)                                  |
 | **Water**    | VS Code parity ledger and generator (probes -> Tiles -> exports)                                     | Core                                    | [`README.md`](https://github.com/CodeEditorLand/Water/tree/Current/README.md)                                     |
 
 ### TypeScript Elements 📜

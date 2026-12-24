@@ -163,7 +163,7 @@ pub fn Fn() -> PathBuf {
 > [!NOTE]
 >
 > This is the `Rust` atom in
-> [`Element/Mountain/Source/IPC/WindServiceHandlers/Utilities/FiddeeRoot.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/WindServiceHandlers/Utilities/FiddeeRoot.rs);
+> [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/FiddeeRoot.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/WindServiceHandlers/Utilities/FiddeeRoot.rs);
 > [`Element/Cocoon/Source/Platform/FiddeeRoot.ts`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Platform/FiddeeRoot.ts)
 > mirrors it for the workbench.
 
@@ -183,7 +183,7 @@ let Dirs = [
 > [!NOTE]
 >
 > An excerpt of the directory list created by
-> [`Element/Mountain/Source/IPC/WindServiceHandlers/Utilities/UserdataDir/Ensure.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/WindServiceHandlers/Utilities/UserdataDir/Ensure.rs);
+> [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/UserdataDir/Ensure.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/WindServiceHandlers/Utilities/UserdataDir/Ensure.rs);
 > the full list also seeds `profiles`, `snippets`, `prompts`, `cacheHome`,
 > `workspaceStorage` and `CachedConfigurations`.
 
@@ -249,7 +249,7 @@ if !Name.starts_with("land.editor.") || !Name.contains("mountain") {
 > [!NOTE]
 >
 > The match test inside `DetectAppDataPrefix` in
-> [`Element/Mountain/Source/IPC/DevLog/AppDataPrefix.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/DevLog/AppDataPrefix.rs),
+> [`Element/Mountain/Configuration/Source/IPC/DevLog/Path/AppDataPrefix.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/DevLog/AppDataPrefix.rs),
 > which prefers a strict suffix match on the binary signature and otherwise
 > falls back to the first `*.mountain` candidate.
 
@@ -328,7 +328,7 @@ let Base = match AppDataPrefix::Fn() {
 > [!NOTE]
 >
 > `ResolveLogDirectory` in
-> [`Element/Mountain/Source/IPC/DevLog/WriteToFile.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/DevLog/WriteToFile.rs)
+> [`Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/DevLog/WriteToFile.rs)
 > falls back to `<tmp>/land-editor-logs` whenever prefix discovery has not yet
 > succeeded.
 
@@ -341,7 +341,7 @@ let TmpDir = std::env::temp_dir().join(format!("land-zsh-integration-{}", std::p
 > [!NOTE]
 >
 > One directory per integrated-terminal launch, created by
-> [`Element/Mountain/Source/Environment/Terminal/ShellIntegration.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/Terminal/ShellIntegration.rs)
+> [`Element/Mountain/Configuration/Source/Environment/Runtime/Terminal/Computation/Compute.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/Terminal/ShellIntegration.rs)
 > and never removed on exit.
 
 ### In-bundle extension storage 📦
@@ -380,18 +380,18 @@ that owns the file rather than into `Land`.
 
 | Concern                                     | File                                                                                                                                                                                                                                                  |
 | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Dotfile atom (`Rust`)                       | [`Element/Mountain/Source/IPC/WindServiceHandlers/Utilities/FiddeeRoot.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/WindServiceHandlers/Utilities/FiddeeRoot.rs)                                                           |
+| Dotfile atom (`Rust`)                       | [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/FiddeeRoot.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/WindServiceHandlers/Utilities/FiddeeRoot.rs)                                                           |
 | Dotfile atom (`Cocoon` `TypeScript` mirror) | [`Element/Cocoon/Source/Platform/FiddeeRoot.ts`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Platform/FiddeeRoot.ts)                                                                                                                 |
-| Userdata seeder                             | [`Element/Mountain/Source/Binary/Main/AppLifecycle.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Binary/Main/AppLifecycle.rs)                                                                                                   |
-| Userdata base resolver                      | [`Element/Mountain/Source/IPC/WindServiceHandlers/Utilities/UserdataDir/Ensure.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/WindServiceHandlers/Utilities/UserdataDir/Ensure.rs)                                           |
-| Bundle-identifier runtime discoverer        | [`Element/Mountain/Source/IPC/DevLog/AppDataPrefix.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/DevLog/AppDataPrefix.rs)                                                                                                   |
-| Extension scan-path classifier              | [`Element/Mountain/Source/ExtensionManagement/Scanner.rs::IsUserExtensionScanPath`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/ExtensionManagement/Scanner.rs)                                                                    |
+| Userdata seeder                             | [`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Binary/Main/AppLifecycle.rs)                                                                                                   |
+| Userdata base resolver                      | [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/UserdataDir/Ensure.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/WindServiceHandlers/Utilities/UserdataDir/Ensure.rs)                                           |
+| Bundle-identifier runtime discoverer        | [`Element/Mountain/Configuration/Source/IPC/DevLog/Path/AppDataPrefix.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/DevLog/AppDataPrefix.rs)                                                                                                   |
+| Extension scan-path classifier              | [`Element/Mountain/Configuration/Source/ExtensionManagement/Scanner.rs::IsUserExtensionScanPath`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/ExtensionManagement/Scanner.rs)                                                                    |
 | Per-extension storage seeder                | [`Element/Cocoon/Source/Services/Handler/Extension/Host/ActivateExtension.ts`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Services/Handler/Extension/Host/ActivateExtension.ts)                                                     |
 | Per-extension in-bundle storage             | [`Element/Cocoon/Source/Services/Extension/Context.ts`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Services/Extension/Context.ts)                                                                                                   |
-| Session log destination                     | [`Element/Mountain/Source/IPC/DevLog/WriteToFile.rs::ResolveLogDirectory`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/DevLog/WriteToFile.rs)                                                                                  |
-| `Air` daemon root                           | [`Element/Air/Source/Updates/UpdateManager.rs`](https://github.com/CodeEditorLand/Air/tree/Current/Source/Updates/UpdateManager.rs) (uses `<config_dir>/FIDDEE/`)                                                                                     |
-| Machine-id write site                       | [`Element/Mountain/Source/ProcessManagement/InitializationData.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/ProcessManagement/InitializationData.rs)                                                                           |
-| Memento corrupted-state backup              | [`Element/Mountain/Source/ApplicationState/Internal/Persistence/MementoLoader/CreateCorruptedBackup.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/ApplicationState/Internal/Persistence/MementoLoader/CreateCorruptedBackup.rs) |
+| Session log destination                     | [`Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile.rs::ResolveLogDirectory`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/DevLog/WriteToFile.rs)                                                                                  |
+| `Air` daemon root                           | [`Element/Air/Configuration/Source/Updates/Manager/UpdateManager.rs`](https://github.com/CodeEditorLand/Air/tree/Current/Source/Updates/UpdateManager.rs) (uses `<config_dir>/FIDDEE/`)                                                                                     |
+| Machine-id write site                       | [`Element/Mountain/Configuration/Source/ProcessManagement/InitializationData.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/ProcessManagement/InitializationData.rs)                                                                           |
+| Memento corrupted-state backup              | [`Element/Mountain/Configuration/Source/ApplicationState/Internal/Persistence/MementoLoader/CreateCorruptedBackup.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/ApplicationState/Internal/Persistence/MementoLoader/CreateCorruptedBackup.rs) |
 
 Update this index and the relevant sub-document when adding any new path,
 renaming a leaf, or retiring a location.

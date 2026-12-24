@@ -325,7 +325,7 @@ Status symbols:
 > - Cipher: `AES-256-GCM`.
 > - Key: machine-stable, derived as `SHA-256` of the machine `UUID`.
 > - Handlers live in
->   `Element/Mountain/Source/IPC/WindServiceHandlers/Encryption/`.
+>   `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Encryption/`.
 
 ### `vscode.extensions` 🧩
 

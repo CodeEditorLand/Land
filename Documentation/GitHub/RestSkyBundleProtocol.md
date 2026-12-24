@@ -2,8 +2,9 @@
 
 Status: **implemented**. The manifest/request types live in
 `Element/Rest/Configuration/Source/Bundle/Manifest.rs`, the producer in
-`Bundle/Workbench.rs` and `CLI/Run/WorkbenchBundle.rs`, the plan and validation
-handoff in `Element/Maintain/Configuration/Source/Build/{Decision,Bundle}.rs`,
+`Bundle/Workbench.rs` and `CLI/Run/Build/WorkbenchBundle.rs`, the plan and validation
+handoff in `Element/Maintain/Configuration/Source/Build/Contract/Decision.rs` and
+`Element/Maintain/Configuration/Source/Build/Transaction/Bundle.rs`,
 and the Sky consumer in `Element/Sky/Source/Function/RestBundle.ts`,
 `Element/Sky/Source/Workbench/Manifest.astro` and `Element/Sky/astro.config.ts`.
 The sections below describe the protocol as implemented; where an earlier design
@@ -22,7 +23,7 @@ The protocol separates three authorities:
 
 | Actor                          | Authority                                                                                                                              |
 | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `Maintain` (`Build::Decision`) | Resolve profile, route, variant, mode, defines, and output policy.                                                                     |
+| `Maintain` (`Build::Contract::Decision`) | Resolve profile, route, variant, mode, defines, and output policy.                                                                     |
 | `Rest`                         | Compile the VS Code platform; plan and bundle the workbench closure; emit the manifest and files.                                      |
 | `Sky`                          | Build the shell, pages, Wind UI, and Worker UI; load the Rest bundle from its manifest; never resolve `out/vs/**` for a bundled route. |
 
@@ -429,7 +430,7 @@ Rules:
    manifest; it never sees a partially written bundle.
 5. **Explicit mode.** `modules` and `bundled` are explicit request fields;
    production-bundled builds fail rather than fall back.
-6. **Route authority.** `Maintain` (`Build::Decision`) chooses profile, route,
+6. **Route authority.** `Maintain` (`Build::Contract::Decision`) chooses profile, route,
    variant, and mode; `Rest` validates the request; `Sky` does not infer them.
 7. **No double bundling.** `Sky` must not re-bundle files already emitted by
    `Rest`; it references them from the manifest.
@@ -444,7 +445,7 @@ Rules:
 | `modules` | Rest/Tauri serves per-module `out/vs/**` files                  | Dev/watch, debugging, HMR  |
 | `bundled` | Rest emits the workbench bundle; Sky/Tauri serve manifest files | Production and bundled dev |
 
-`Build::Decision` MUST map:
+`Build::Contract::Decision` MUST map:
 
 - `production` → `mode=bundled` with `variant=electron` for Tauri; the plan row
   is authoritative even when the shell route remains `Sidecar`/`Static`.
@@ -456,7 +457,7 @@ Rules:
 - `Bundle=true` alone is insufficient: `mode` is an explicit resolved field, not
   an inference from a flag.
 
-`Build::Decision::Resolve` implements this table: `production`/`release`
+`Build::Contract::Decision::Resolve::Fn` implements this table: `production`/`release`
 profiles and `*bundled*` profiles resolve to `mode=bundled`; debug profiles
 without a bundled Route resolve to `mode=modules`; a Tauri route resolves to
 `variant=electron`, a browser route to `browser`, sessions profiles to
@@ -502,8 +503,8 @@ manifest.Verify(dir) -> Result<()>
 Maintain (`Element/Maintain/Configuration/Source/Build/`):
 
 ```text
-Build::Decision::Resolve(Profile, Row, Environment) -> Type<Struct>
-Build::Bundle::Ensure(LandRoot, Plan, Environment, Rest, Release) -> Type<Handoff>
+Build::Contract::Decision::Resolve::Fn(Profile, Row, Environment) -> Type<Struct>
+Build::Transaction::Bundle::Handoff::Ensure::Fn(LandRoot, Plan, Environment, Rest, Release) -> Type<Handoff>
 ```
 
 Environment handoff: `LAND_REST_BUNDLE_REQUEST`, `LAND_REST_BUNDLE_MANIFEST`,

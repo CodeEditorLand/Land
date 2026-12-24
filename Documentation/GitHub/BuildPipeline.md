@@ -69,7 +69,7 @@ The **Land** build has six stages:
    from source with `OXC`. No `npm`, no pre-compiled `out/`.
 2. **TypeScript build** - `pnpm prepublishOnly` for `Wind`, `Cocoon`, `Output`,
    `Sky`, `Worker`
-3. **Extension manifest** - derived by `Rest::Extensions` inside the same verb
+3. **Extension manifest** - derived by `Rest::Extension` inside the same verb
    as the compile, from the tree that verb just placed. `beforeBundleCommand` is
    empty; nothing else writes this file.
 4. **Rust build** - `cargo build -p Mountain`
@@ -97,7 +97,7 @@ sequenceDiagram
     BS->>S2T: Invoke pnpm prepublishOnly (ESBuild / Vite / Astro)
     BS->>S4R: Invoke cargo build -p Mountain
     S4R->>S5: pnpm tauri build
-    S1->>S3: Rest::Extensions derives the manifest
+    S1->>S3: Rest::Extension derives the manifest
     S3-->>S4R: extensions.manifest.json bundled as a resource
     S5->>S6: BundleLevel=debug Element/Maintain/Target/release/Maintain Script Sign
     S1-->>S4R: Compiled platform code
@@ -134,7 +134,7 @@ non-TypeScript half from the same `src`, and places the result at
 `Element/Rest/Target/Microsoft/VSCode`. `Cocoon` and `Sky` consume that tree.
 
 The old `compile-extensions-build` step produced `out-<platform>` directories of
-compiled extension JavaScript. That is now `Rest::Extensions::Compile`, which
+compiled extension JavaScript. That is now `Rest::Extension::Compile`, which
 compiles an extension's `src` from the placed tree.
 
 ### Stage 2: Land Application Assembly 📦
@@ -269,7 +269,7 @@ Each build profile loads a specific combination of env files:
 | `web-browser`             | `Browser`          | Web browser release                    | Prod binary              |
 
 The canonical route record (`Mountain/Configuration/Source/Route.rs`, mirrored
-by Vine `Route::PROFILES` and Cocoon `ProfilePresets`) defines **39 build
+by Vine `Route::Table::Profiles::Const` and Cocoon `ProfilePresets`) defines **39 build
 profiles** (including Mountain's `oxc-bundle` and `swc-bundle`) mapped onto **23
 canonical Mountain route presets** (`PRESETS`). The table above lists the
 commonly used subset; `Maintain Build --help` prints the full list.

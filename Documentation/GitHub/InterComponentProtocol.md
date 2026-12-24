@@ -530,7 +530,7 @@ service CocoonService {
   // RegisterCommand, ProvideHover, ProvideCodeActions, ...) were pruned from
   // this service: MainContext calls travel through ProcessMountainRequest and
   // the OpenChannelFromMountain stream, and the typed handler modules under
-  // Element/Mountain/Configuration/Source/RPC/CocoonService/ are retained as
+  // Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/ are retained as
   // unreachable legacy reference only.
 }
 
@@ -581,7 +581,7 @@ four RPCs:
 > `OpenChannelFromMountain` stream); provider registration and requests use the
 > generic `GenericNotification`/`GenericRequest` envelopes. The retained typed
 > handler modules under
-> `Element/Mountain/Configuration/Source/RPC/CocoonService/` (`Auth`, `Debug`,
+> `Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/` (`Auth`, `Debug`,
 > `FileSystem`, `Output`, `SCM`, `Task`, `Terminal`, `TreeView`, `Window`,
 > `Workspace`) are unreachable legacy reference only; the `Command`,
 > `Extension`, `Provider`, `Save`, `Secret` families and `Initialization`'s
