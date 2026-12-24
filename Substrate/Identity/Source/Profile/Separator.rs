@@ -1,0 +1,23 @@
+//! # Identity::Profile::Separator: the profile's separator byte
+//!
+//! ## Contract
+//!
+//! - `Enum::Separator(&self) -> u8`: the one byte between the domain and the
+//!   canonical value.
+//!
+//! ## Limits
+//!
+//! - Fixed bytes: `0x0A` for `Declared`, `0x00` for `Sorted`.
+
+use super::Enum;
+
+impl Enum {
+	/// The one byte between the domain and the canonical value.
+	pub fn Separator(&self) -> u8 {
+		match self {
+			Enum::Declared => 0x0A,
+
+			Enum::Sorted => 0x00,
+		}
+	}
+}
