@@ -1,0 +1,125 @@
+//! # Constructive::Requirement::Requirements_Test::compiled_absence_manifest
+
+use std::path::{Path, PathBuf};
+use Store::Model;
+use crate::Requirement::Declaration::Records::Fn as Records;
+use crate::Requirement::Declaration::Table::Spec::Const as Spec;
+
+use crate::Requirement::Requirements_Test::Support::StoreLock::Fn as Store_Lock;
+use crate::Requirement::Requirements_Test::Support::Files::Fn as Files;
+
+#[test]
+fn Fn() {
+	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+
+	let Knowledge = Root.join("Target/Knowledge.redb");
+
+	if !Knowledge.is_file() {
+		return;
+	}
+
+	let _Guard = B!(Locked(Store_Lock()));
+
+	let Capabilities =
+		Store::Capability::Read(&Knowledge).expect("reads capabilities");
+
+	let Compositions =
+		Store::Composition::Read(&Knowledge).expect("reads compositions");
+
+	let Routes = Store::Route::Read(&Knowledge).expect("reads routes");
+
+	let Headless = Compositions
+		.iter()
+		.find(|Each| Each.ID == "Headless")
+		.expect("Headless composition must be authored");
+
+	let (Headless_Rails, _) = Store::Rail::Reduce(
+		&Capabilities,
+		&Compositions,
+		&Routes,
+		&Headless.ID,
+		&[],
+	)
+	.expect("reduces Headless rails");
+
+	let Headless_Manifest = Store::Manifest::Derive_From_Rails(
+		Headless,
+		&Headless_Rails,
+		&Capabilities,
+		&Routes,
+	);
+
+	let Manifest = &Headless_Manifest;
+
+	for Token in [
+		"sky://command/execute",
+		"CommandRelay",
+		"SkyCommandRelay",
+		"CloseDocument",
+		"workbench.action.closeActiveEditor",
+	] {
+		assert!(
+			Manifest.Forbidden.iter().any(|Each| Each == Token),
+			"Headless manifest must forbid `{Token}`"
+		);
+	}
+
+	let Desktop = Compositions
+		.iter()
+		.find(|Each| Each.ID == "Desktop+Sky")
+		.expect("Desktop+Sky composition must be authored");
+
+	let (Desktop_Rails, _) = Store::Rail::Reduce(
+		&Capabilities,
+		&Compositions,
+		&Routes,
+		&Desktop.ID,
+		&[],
+	)
+	.expect("reduces Desktop rails");
+
+	assert!(
+		Store::Manifest::Derive_From_Rails(
+			Desktop,
+			&Desktop_Rails,
+			&Capabilities,
+			&Routes,
+		)
+		.Included
+		.iter()
+		.any(|Each| {
+			Each == "route:workbench.action.closeActiveEditor|CloseDocument"
+		}),
+		"Desktop+Sky manifest must include the closeActiveEditor route"
+	);
+
+	// Scan_Binary is a plain Rust byte scan: a token present is named,
+	// absent is clean.
+	let Scratch = std::env::temp_dir().join("land-manifest-scan-probe");
+
+	std::fs::write(&Scratch, b"binary with sky://command/execute inside")
+		.expect("writes probe");
+
+	assert!(
+		Store::Manifest::Scan_Binary(
+			&Scratch,
+			&Headless_Manifest.Forbidden,
+		)
+		.expect("scans")
+		.iter()
+		.any(|Each| Each == "sky://command/execute")
+	);
+
+	std::fs::write(&Scratch, b"binary with nothing forbidden")
+		.expect("writes probe");
+
+	let Hits = Store::Manifest::Scan_Binary(
+		&Scratch,
+		&Headless_Manifest.Forbidden,
+	)
+	.expect("scans");
+
+	assert!(Hits.is_empty(), "clean binary must have no hits: {Hits:?}");
+
+	let _ = std::fs::remove_file(&Scratch);
+}
