@@ -1,0 +1,22 @@
+//! # Identity::Coverage::Wire: the published v1 domain object
+//!
+//! ## Contract
+//!
+//! - `Struct`: the published v1 domain object, read back, with `Digest` and
+//!   `Coverage` keys.
+//!
+//! ## Limits
+//!
+//! - Private to `Coverage`; a plain deserialisation shape.
+
+use serde::Deserialize;
+
+/// The published v1 domain object, read back.
+#[derive(Deserialize)]
+pub(super) struct Struct {
+	/// The digest text, empty for the variants that have none.
+	pub(super) Digest:String,
+
+	/// The coverage word.
+	pub(super) Coverage:String,
+}
