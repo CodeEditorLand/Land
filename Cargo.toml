@@ -356,6 +356,19 @@ syn = { version = "3.0.10", features = [
 # --- Incremental computation -------------------------------------------------
 salsa = { version = "0.29.0" }
 
+# --- SVG icons ----------------------------------------------------------------
+# One SVG source is rendered per build variant. `roxmltree` reads the source
+# structure, `resvg` (with `usvg` and `tiny-skia`) rasterises it, and the
+# encoders write the platform formats Tauri consumes.
+icns = { package = "tauri-icns", version = "0.2" }
+ico = { version = "0.6" }
+image = { version = "0.25", default-features = false, features = [
+	"png",
+	"ico",
+] }
+resvg = { version = "0.51" }
+roxmltree = { version = "0.21" }
+
 # --- JavaScript and TypeScript toolchain -------------------------------------
 lightningcss = { version = "1.0.0-alpha.72", features = ["serde", "visitor"] }
 oxc_allocator = { version = "0.163.0" }

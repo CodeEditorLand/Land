@@ -10,6 +10,12 @@
 		},
 		{
 			"path": "Element/Wind"
+		},
+		{
+			"path": "Element/Cocoon"
+		},
+		{
+			"path": "Element/Common"
 		}
 	],
 	"watchOptions": {
