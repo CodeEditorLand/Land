@@ -42,113 +42,19 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use std::path::Path;
-
-use LibraryStore::{ControlFlow, FlowProjection};
-
 mod Support;
 
-use Support::Scratch;
+#[path = "ControlFlow/The_Default_Template_And_Projection_Validate.rs"]
+pub mod The_Default_Template_And_Projection_Validate;
 
-#[test]
-fn The_Default_Template_And_Projection_Validate() {
-	for Each in &ControlFlow::Defaults() {
-		assert!(
-			ControlFlow::Validate(Path::new(""), Each).is_ok(),
-			"template `{}` validates",
-			Each.ID
-		);
-	}
+#[path = "ControlFlow/ControlFlow_Refuses_Bad_Kind_And_Digest.rs"]
+pub mod ControlFlow_Refuses_Bad_Kind_And_Digest;
 
-	for Each in &FlowProjection::Defaults() {
-		assert!(
-			FlowProjection::Validate(Path::new(""), Each).is_ok(),
-			"projection `{}` validates",
-			Each.ID
-		);
-	}
-}
+#[path = "ControlFlow/FlowProjection_Refuses_Bad_Rail_Output_Kind_Status_And_Digest.rs"]
+pub mod FlowProjection_Refuses_Bad_Rail_Output_Kind_Status_And_Digest;
 
-#[test]
-fn ControlFlow_Refuses_Bad_Kind_And_Digest() {
-	let mut Each = ControlFlow::Defaults().remove(0);
+#[path = "ControlFlow/The_Projection_Id_Is_Template_Slash_Selection.rs"]
+pub mod The_Projection_Id_Is_Template_Slash_Selection;
 
-	Each.Kind = String::from("Goto");
-
-	Each.Digest = ControlFlow::Digest_For(&Each);
-
-	assert!(ControlFlow::Validate(Path::new(""), &Each).is_err());
-
-	let mut Each = ControlFlow::Defaults().remove(0);
-
-	Each.Digest = String::from("0000");
-
-	assert!(ControlFlow::Validate(Path::new(""), &Each).is_err());
-}
-
-#[test]
-fn FlowProjection_Refuses_Bad_Rail_Output_Kind_Status_And_Digest() {
-	let mut Each = FlowProjection::Defaults().remove(0);
-
-	Each.Rails = vec![String::from("Rail/Capability.TauriIPC")];
-
-	Each.Digest = FlowProjection::Digest_For(&Each);
-
-	assert!(
-		FlowProjection::Validate(Path::new(""), &Each).is_err(),
-		"a rail must be Rail=State"
-	);
-
-	let mut Each = FlowProjection::Defaults().remove(0);
-
-	Each.Output_Kind = String::from("Blob");
-
-	Each.Digest = FlowProjection::Digest_For(&Each);
-
-	assert!(FlowProjection::Validate(Path::new(""), &Each).is_err());
-
-	let mut Each = FlowProjection::Defaults().remove(0);
-
-	Each.Status = String::from("Maybe");
-
-	Each.Digest = FlowProjection::Digest_For(&Each);
-
-	assert!(FlowProjection::Validate(Path::new(""), &Each).is_err());
-
-	let mut Each = FlowProjection::Defaults().remove(0);
-
-	Each.Digest = String::from("0000");
-
-	assert!(FlowProjection::Validate(Path::new(""), &Each).is_err());
-}
-
-#[test]
-fn The_Projection_Id_Is_Template_Slash_Selection() {
-	assert_eq!(
-		FlowProjection::Id_Of("ControlFlow/Boot.Advance", "Desktop"),
-		"ControlFlow/Boot.Advance/Desktop"
-	);
-}
-
-#[test]
-fn ControlFlow_And_Projection_Round_Trip() {
-	let At = Scratch("control-flow");
-
-	ControlFlow::Write(&At, &ControlFlow::Defaults())
-		.expect("writes templates");
-
-	FlowProjection::Write(&At, &FlowProjection::Defaults())
-		.expect("writes projections");
-
-	assert_eq!(
-		ControlFlow::Read(&At).expect("reads templates").len(),
-		ControlFlow::Defaults().len()
-	);
-
-	assert_eq!(
-		FlowProjection::Read(&At).expect("reads projections").len(),
-		FlowProjection::Defaults().len()
-	);
-
-	let _ = std::fs::remove_file(&At);
-}
+#[path = "ControlFlow/ControlFlow_And_Projection_Round_Trip.rs"]
+pub mod ControlFlow_And_Projection_Round_Trip;

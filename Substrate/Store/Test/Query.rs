@@ -35,114 +35,14 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use std::sync::atomic::{AtomicUsize, Ordering};
+#[path = "Query/Support.rs"]
+mod Support;
 
-use salsa::Setter;
-use LibraryStore::{
-	Publish::Published,
-	Query::{Artefact, Cfg, Database, Table},
-};
+#[path = "Query/a_second_question_over_the_same_capture_does_not_run_again.rs"]
+pub mod a_second_question_over_the_same_capture_does_not_run_again;
 
-static RUNS:AtomicUsize = AtomicUsize::new(0);
+#[path = "Query/artefact_answers_are_key_ordered_and_one_finds_by_element_and_kind.rs"]
+pub mod artefact_answers_are_key_ordered_and_one_finds_by_element_and_kind;
 
-#[salsa::tracked]
-fn Counted(Database:&dyn Database::DB, Input:Table::Struct) -> usize {
-	RUNS.fetch_add(1, Ordering::SeqCst);
-
-	Input.Artefacts(Database).len()
-}
-
-fn Row(Element:&str, Kind:&str, Digest:&str) -> Published {
-	Published {
-		At:format!("Element/{Element}/Target/{Kind}"),
-
-		Digest:Digest.to_string(),
-
-		Element:Element.to_string(),
-
-		Kind:Kind.to_string(),
-
-		Variant:String::new(),
-	}
-}
-
-#[test]
-fn a_second_question_over_the_same_capture_does_not_run_again() {
-	RUNS.store(0, Ordering::SeqCst);
-
-	let mut Database = Database::Store::default();
-
-	let Input = Table::Struct::new(
-		&Database,
-		Vec::new(),
-		Vec::new(),
-		vec![Row("Rest", "Tree", "aaaa")],
-	);
-
-	assert_eq!(*Counted(&Database, Input), 1);
-
-	assert_eq!(RUNS.load(Ordering::SeqCst), 1);
-
-	assert_eq!(*Counted(&Database, Input), 1);
-
-	assert_eq!(
-		RUNS.load(Ordering::SeqCst),
-		1,
-		"a memoised query must not run again"
-	);
-
-	// A changed capture is a new input, so the query runs again.
-	Input
-		.set_Artefacts(&mut Database)
-		.to(vec![Row("Rest", "Tree", "aaaa"), Row("Sky", "Pages", "bbbb")]);
-
-	assert_eq!(*Counted(&Database, Input), 2);
-
-	assert_eq!(RUNS.load(Ordering::SeqCst), 2);
-}
-
-#[test]
-fn artefact_answers_are_key_ordered_and_one_finds_by_element_and_kind() {
-	let Database = Database::Store::default();
-
-	let Input = Table::Struct::new(
-		&Database,
-		Vec::new(),
-		Vec::new(),
-		vec![Row("Sky", "Pages", "bbbb"), Row("Rest", "Tree", "aaaa")],
-	);
-
-	let All = Artefact::All(&Database, Input);
-
-	assert_eq!(All[0].Element, "Rest");
-
-	assert_eq!(All[1].Element, "Sky");
-
-	let One =
-		Artefact::One(&Database, Input, "Rest".to_string(), "Tree".to_string());
-
-	assert_eq!(One.as_ref().map(|Each| Each.Digest.as_str()), Some("aaaa"));
-
-	assert!(
-		Artefact::One(
-			&Database,
-			Input,
-			"Rest".to_string(),
-			"Pages".to_string()
-		)
-		.is_none()
-	);
-}
-
-#[test]
-fn cfg_query_agrees_with_the_one_implementation() {
-	let Database = Database::Store::default();
-
-	let Input =
-		Table::Struct::new(&Database, Vec::new(), Vec::new(), Vec::new());
-
-	assert_eq!(
-		Cfg::Fn(&Database, Input).as_str(),
-		LibraryStore::Emit::Cfg_Flags_From(&[], &[]).as_str()
-	);
-}
+#[path = "Query/cfg_query_agrees_with_the_one_implementation.rs"]
+pub mod cfg_query_agrees_with_the_one_implementation;

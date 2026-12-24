@@ -35,75 +35,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use LibraryStore::Emit;
+#[path = "IPCDispatch/routed_routes_become_dispatch_arms.rs"]
+pub mod routed_routes_become_dispatch_arms;
 
-#[test]
-fn routed_routes_become_dispatch_arms() {
-	let Routes = LibraryStore::Route::Defaults();
-
-	let Capabilities = LibraryStore::Capability::Defaults();
-
-	let Text = Emit::Route_Dispatch(&Routes, &Capabilities)
-		.expect("emits the dispatch");
-
-	assert!(Text.contains("pub fn Dispatch(Command: &str)"));
-
-	assert!(Text.contains(
-		"\"workbench.action.files.openFile\" => Some((\"OpenFile\", \
-		 \"Mountain\"))"
-	));
-
-	// The capability-gated route sits under its Rail attribute.
-	assert!(Text.contains("#[Rail::when(\"Capability/CommandRelay\")]"));
-
-	assert!(Text.contains(
-		"\"workbench.action.closeActiveEditor\" => Some((\"CloseDocument\", \
-		 \"Sky\"))"
-	));
-
-	// A routed capability-gated route has a dispatch arm.
-	assert!(Text.contains(
-		"\"workbench.action.openWalkthrough\" => Some((\"OpenWalkthrough\", \
-		 \"Sky\"))"
-	));
-
-	// A Stub route has no dispatch arm.
-	let mut Stub = Routes.clone();
-
-	Stub.push(LibraryStore::Route::Type {
-		Capability:String::new(),
-		Command:String::from("x.stub"),
-		Handler:String::from("StubHandler"),
-		Owner:String::from("Mountain"),
-		State:String::from("Stub"),
-	});
-
-	let Stub_Text =
-		Emit::Route_Dispatch(&Stub, &Capabilities).expect("emits stubs");
-
-	assert!(!Stub_Text.contains("x.stub"));
-
-	// Deterministic: same rows, same bytes.
-	assert_eq!(
-		Text,
-		Emit::Route_Dispatch(&Routes, &Capabilities).expect("emits again")
-	);
-}
-
-#[test]
-fn a_route_with_an_unknown_capability_is_refused() {
-	let mut Routes = LibraryStore::Route::Defaults();
-
-	Routes.push(LibraryStore::Route::Type {
-		Capability:String::from("NoSuch"),
-		Command:String::from("x.y"),
-		Handler:String::from("X"),
-		Owner:String::from("Mountain"),
-		State:String::from("Routed"),
-	});
-
-	assert!(
-		Emit::Route_Dispatch(&Routes, &LibraryStore::Capability::Defaults())
-			.is_err()
-	);
-}
+#[path = "IPCDispatch/a_route_with_an_unknown_capability_is_refused.rs"]
+pub mod a_route_with_an_unknown_capability_is_refused;

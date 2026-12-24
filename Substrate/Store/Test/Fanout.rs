@@ -36,81 +36,10 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use std::path::PathBuf;
-
-use LibraryStore::{Fanout, Hook, View};
-
 mod Support;
 
-use Support::Scratch;
+#[path = "Fanout/a_write_set_fans_out_to_views_and_hooks.rs"]
+pub mod a_write_set_fans_out_to_views_and_hooks;
 
-#[test]
-fn a_write_set_fans_out_to_views_and_hooks() {
-	let At = Scratch("plan");
-
-	View::Write(
-		&At,
-		&[View::Type {
-			Anonymous:false,
-			Derivation:"test".to_string(),
-			Element:"Store".to_string(),
-			ID:"Store/HostEntries".to_string(),
-			Key:String::new(),
-			Output:"HostEntries.md".to_string(),
-			Reads:vec!["Host_Entry".to_string()],
-		}],
-	)
-	.expect("write view");
-
-	Hook::Write(
-		&At,
-		&[Hook::Type {
-			Event:"Write".to_string(),
-			ID:"Store/Host_Entry/Keys".to_string(),
-			Module:"Store".to_string(),
-			Order:1,
-			Phase:"After".to_string(),
-			Reducer:"Key::Collect".to_string(),
-			Table:"Host_Entry".to_string(),
-		}],
-	)
-	.expect("write hook");
-
-	let Plan = Fanout::Plan(&At, &["Host_Entry".to_string()]).expect("plan");
-
-	assert_eq!(Plan.Views, vec!["Store/HostEntries"]);
-
-	assert_eq!(Plan.Hooks, vec!["Store/Host_Entry/Keys"]);
-
-	let Empty = Fanout::Plan(&At, &["Menu".to_string()]).expect("empty plan");
-
-	assert!(Empty.Views.is_empty() && Empty.Hooks.is_empty());
-
-	let _ = std::fs::remove_file(&At);
-}
-
-#[test]
-fn last_written_reads_the_commitlog_write_set() {
-	let At = Scratch("last");
-
-	LibraryStore::Host::Entry::Write(
-		&At,
-		&[LibraryStore::Host::Entry::Type {
-			From:"a".to_string(),
-			Host:"Tauri".to_string(),
-			Mode:"Disk".to_string(),
-			To:"b".to_string(),
-		}],
-	)
-	.expect("write host entry");
-
-	let Table = Fanout::Last_Written(&At).expect("last written");
-
-	assert_eq!(Table, vec!["Host_Entry"]);
-
-	let Fan = Fanout::Last(&At).expect("last fanout");
-
-	assert_eq!(Fan.Table, vec!["Host_Entry"]);
-
-	let _ = std::fs::remove_file(&At);
-}
+#[path = "Fanout/last_written_reads_the_commitlog_write_set.rs"]
+pub mod last_written_reads_the_commitlog_write_set;

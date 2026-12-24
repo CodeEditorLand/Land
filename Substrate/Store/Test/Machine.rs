@@ -38,80 +38,16 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use std::path::Path;
-
-use LibraryStore::Machine;
-
-#[path = "Machine/Advance.rs"]
-mod Advance;
-
-#[path = "Machine/States.rs"]
-mod States;
-
 mod Support;
 
-use Support::Scratch;
+#[path = "Machine/Advance.rs"]
+pub mod Advance;
 
-/// One transition row of the machine table.
-fn Row(
-	Machine:&str,
+#[path = "Machine/States.rs"]
+pub mod States;
 
-	From:&str,
+#[path = "Machine/A_Complete_Transition_Is_Accepted_And_A_Missing_Guard_Is_Refused.rs"]
+pub mod A_Complete_Transition_Is_Accepted_And_A_Missing_Guard_Is_Refused;
 
-	Event:&str,
-
-	To:&str,
-
-	Guard:&str,
-) -> Machine::Type {
-	Machine::Type {
-		Event:String::from(Event),
-
-		From:String::from(From),
-
-		Guard:String::from(Guard),
-
-		Machine:String::from(Machine),
-
-		To:String::from(To),
-	}
-}
-
-#[test]
-fn A_Complete_Transition_Is_Accepted_And_A_Missing_Guard_Is_Refused() {
-	let Each = Row("Document", "Clean", "Edit", "Dirty", "Change");
-
-	assert!(Machine::Validate(Path::new(""), &Each).is_ok());
-
-	let mut Bad = Each.clone();
-
-	Bad.Guard.clear();
-
-	let Fault = Machine::Validate(Path::new(""), &Bad)
-		.expect_err("empty guard refuses");
-
-	assert!(
-		Fault.contains("Document:Clean:Edit") && Fault.contains("no guard"),
-		"the refusal names the transition and the missing guard: {Fault}"
-	);
-}
-
-#[test]
-fn Machine_Rows_Round_Trip_On_A_Scratch_Store() {
-	let At = Scratch("machine");
-
-	let Rows = vec![
-		Row("Document", "Clean", "Edit", "Dirty", "Change"),
-		Row("Document", "Dirty", "Save", "Clean", "Storage"),
-	];
-
-	let Count = Machine::Write(&At, &Rows).expect("writes machine rows");
-
-	assert_eq!(Count, 2);
-
-	let Read = Machine::Read(&At).expect("reads machine rows");
-
-	assert_eq!(Read, Rows);
-
-	let _ = std::fs::remove_file(&At);
-}
+#[path = "Machine/Machine_Rows_Round_Trip_On_A_Scratch_Store.rs"]
+pub mod Machine_Rows_Round_Trip_On_A_Scratch_Store;

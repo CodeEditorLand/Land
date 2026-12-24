@@ -37,61 +37,10 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use std::path::PathBuf;
-
-use redb::TableDefinition;
-use LibraryStore::Family;
-
 mod Support;
 
-use Support::Scratch;
+#[path = "Event/an_event_write_leaves_no_rows_behind.rs"]
+pub mod an_event_write_leaves_no_rows_behind;
 
-const Probe:TableDefinition<'static, &'static str, &'static [u8]> =
-	TableDefinition::new("Event_Probe");
-
-fn Write(At:&std::path::Path, Event:bool) -> Result<usize, String> {
-	let Row = vec!["a".to_string(), "b".to_string()];
-
-	Family::Write_Rows(
-		At,
-		"Event_Probe",
-		Probe,
-		&Row,
-		|Each:&String| Each.clone(),
-		|_Store:&std::path::Path, _Each:&String| Ok(()),
-		None,
-		false,
-		None,
-		Event,
-	)
-}
-
-#[test]
-fn an_event_write_leaves_no_rows_behind() {
-	let At = Scratch("event");
-
-	Write(&At, true).expect("write event");
-
-	let Row =
-		Family::Read_Rows::<String>(&At, Probe, |Each:&String| Each.clone())
-			.expect("read probe");
-
-	assert!(Row.is_empty(), "event rows are cleared at commit");
-
-	let _ = std::fs::remove_file(&At);
-}
-
-#[test]
-fn a_plain_write_keeps_its_rows() {
-	let At = Scratch("plain");
-
-	Write(&At, false).expect("write plain");
-
-	let Row =
-		Family::Read_Rows::<String>(&At, Probe, |Each:&String| Each.clone())
-			.expect("read probe");
-
-	assert_eq!(Row.len(), 2);
-
-	let _ = std::fs::remove_file(&At);
-}
+#[path = "Event/a_plain_write_keeps_its_rows.rs"]
+pub mod a_plain_write_keeps_its_rows;

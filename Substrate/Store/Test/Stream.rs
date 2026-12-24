@@ -36,44 +36,7 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use std::path::PathBuf;
-
-use LibraryStore::Stream;
-
 mod Support;
 
-use Support::Scratch;
-
-#[test]
-fn since_walks_commits_and_resumes_from_a_cursor() {
-	let At = Scratch("since");
-
-	assert_eq!(Stream::Cursor(&At).expect("cursor"), 0);
-
-	LibraryStore::Host::Entry::Write(
-		&At,
-		&[LibraryStore::Host::Entry::Type {
-			From:"a".to_string(),
-			Host:"Tauri".to_string(),
-			Mode:"Disk".to_string(),
-			To:"b".to_string(),
-		}],
-	)
-	.expect("write host entry");
-
-	let Cursor = Stream::Cursor(&At).expect("cursor");
-
-	assert!(Cursor > 0);
-
-	let Steps = Stream::Since(&At, 0).expect("since");
-
-	assert!(!Steps.is_empty());
-
-	let Last = Steps.last().expect("last step");
-
-	assert_eq!(Last.Table, vec!["Host_Entry"]);
-
-	assert!(Stream::Since(&At, Cursor).expect("since cursor").is_empty());
-
-	let _ = std::fs::remove_file(&At);
-}
+#[path = "Stream/since_walks_commits_and_resumes_from_a_cursor.rs"]
+pub mod since_walks_commits_and_resumes_from_a_cursor;

@@ -40,79 +40,19 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use std::path::Path;
-
-use LibraryStore::State;
-
 mod Support;
 
 #[path = "State/Apply.rs"]
-mod Apply;
+pub mod Apply;
 
 #[path = "State/Replay.rs"]
-mod Replay;
+pub mod Replay;
 
-use Support::Scratch;
+#[path = "State/a_complete_state_is_accepted.rs"]
+pub mod a_complete_state_is_accepted;
 
-fn Start() -> State::Type {
-	State::Type {
-		ContentDigest:String::from("d0"),
+#[path = "State/an_empty_family_id_or_digest_is_refused.rs"]
+pub mod an_empty_family_id_or_digest_is_refused;
 
-		Dirty:false,
-
-		Encoding:String::from("utf8"),
-
-		Family:String::from("Document"),
-
-		ID:String::from("file:///test/a.txt"),
-
-		LanguageID:String::from("plaintext"),
-
-		Orphaned:false,
-
-		Readonly:false,
-
-		Version:1,
-	}
-}
-
-#[test]
-fn a_complete_state_is_accepted() {
-	let Each = Start();
-
-	assert!(State::Validate(Path::new(""), &Each).is_ok());
-}
-
-#[test]
-fn an_empty_family_id_or_digest_is_refused() {
-	let mut Each = Start();
-
-	Each.Family.clear();
-
-	assert!(State::Validate(Path::new(""), &Each).is_err());
-
-	let mut Each = Start();
-
-	Each.ID.clear();
-
-	assert!(State::Validate(Path::new(""), &Each).is_err());
-
-	let mut Each = Start();
-
-	Each.ContentDigest.clear();
-
-	assert!(State::Validate(Path::new(""), &Each).is_err());
-}
-
-#[test]
-fn state_rows_round_trip() {
-	let At = Scratch("state");
-
-	let Each = Start();
-
-	State::Write(&At, &[Each.clone()]).expect("writes states");
-
-	assert_eq!(State::Read(&At).expect("reads states"), vec![Each]);
-
-	let _ = std::fs::remove_file(&At);
-}
+#[path = "State/state_rows_round_trip.rs"]
+pub mod state_rows_round_trip;

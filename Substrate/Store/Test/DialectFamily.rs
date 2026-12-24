@@ -31,72 +31,13 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use std::path::Path;
-
-use LibraryStore::Dialect;
-
 mod Support;
 
-use Support::Scratch;
+#[path = "DialectFamily/A_Valid_Dialect_Is_Accepted_And_Round_Trips.rs"]
+pub mod A_Valid_Dialect_Is_Accepted_And_Round_Trips;
 
-/// One valid dialect row.
-fn Row() -> Dialect::Type {
-	let Record = Composite::Dialect::Dialect::New(
-		"rest.assembly",
-		"0.1",
-		&["capability", "material"],
-	);
+#[path = "DialectFamily/A_Stale_Digest_Is_Refused.rs"]
+pub mod A_Stale_Digest_Is_Refused;
 
-	Dialect::From_Dialect(&Record)
-}
-
-#[test]
-fn A_Valid_Dialect_Is_Accepted_And_Round_Trips() {
-	let At = Scratch("dialect-family-round-trip");
-
-	let Each = Row();
-
-	Dialect::Validate(Path::new(""), &Each).expect("valid row");
-
-	Dialect::Write(&At, &[Each.clone()]).expect("write");
-
-	let Read = Dialect::Read(&At).expect("read");
-
-	assert_eq!(Read, vec![Each]);
-
-	let _ = std::fs::remove_file(&At);
-}
-
-#[test]
-fn A_Stale_Digest_Is_Refused() {
-	let mut Each = Row();
-
-	Each.Operations.push(String::from("other"));
-
-	assert!(Dialect::Validate(Path::new(""), &Each).is_err());
-}
-
-#[test]
-fn A_Bad_Row_Is_Refused() {
-	let mut Each = Row();
-
-	Each.Name = String::from("rest");
-
-	assert!(Dialect::Validate(Path::new(""), &Each).is_err());
-
-	let mut Each = Row();
-
-	Each.Operations.clear();
-
-	Each.Digest = Dialect::Digest_For(&Each);
-
-	assert!(Dialect::Validate(Path::new(""), &Each).is_err());
-
-	let mut Each = Row();
-
-	Each.Operations.push(String::from("material"));
-
-	Each.Digest = Dialect::Digest_For(&Each);
-
-	assert!(Dialect::Validate(Path::new(""), &Each).is_err());
-}
+#[path = "DialectFamily/A_Bad_Row_Is_Refused.rs"]
+pub mod A_Bad_Row_Is_Refused;

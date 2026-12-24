@@ -35,80 +35,16 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use std::path::Path;
+mod Support;
 
-use LibraryStore::Workaround::{Type, Validate};
+#[path = "Workaround/A_Complete_Row_Is_Accepted.rs"]
+pub mod A_Complete_Row_Is_Accepted;
 
-fn Row() -> Type {
-	Type {
-		Cause:String::from("Obligation/Extension::Shared"),
+#[path = "Workaround/Missing_Witness_Is_Refused.rs"]
+pub mod Missing_Witness_Is_Refused;
 
-		Derivation:String::from("test"),
+#[path = "Workaround/Unknown_Regime_Token_Is_Refused.rs"]
+pub mod Unknown_Regime_Token_Is_Refused;
 
-		Element:String::from("Rest"),
-
-		Evidence:String::from("marker:typescript-runtime"),
-
-		ID:String::from("Rest/Example"),
-
-		Kind:String::from("Workaround"),
-
-		Mechanism:String::from("substitute"),
-
-		Regime:vec![String::from("TierIPC=Node")],
-
-		Retire:String::from("derive the runtime requirement from the manifest"),
-
-		Status:String::from("Open"),
-
-		Target:String::from("extensions/node_modules/typescript"),
-
-		Witness:String::from("Rest/Test/Extension::Runtime_Entry_Exists"),
-	}
-}
-
-#[test]
-fn A_Complete_Row_Is_Accepted() {
-	assert!(Validate(Path::new(""), &Row()).is_ok());
-}
-
-#[test]
-fn Missing_Witness_Is_Refused() {
-	let mut Each = Row();
-
-	Each.Witness.clear();
-
-	assert!(Validate(Path::new(""), &Each).is_err());
-}
-
-#[test]
-fn Unknown_Regime_Token_Is_Refused() {
-	let mut Each = Row();
-
-	Each.Regime = vec![String::from("TierIPC=Tauri")];
-
-	assert!(Validate(Path::new(""), &Each).is_err());
-
-	Each.Regime = vec![String::from("Node")];
-
-	assert!(Validate(Path::new(""), &Each).is_err());
-
-	Each.Regime = Vec::new();
-
-	assert!(Validate(Path::new(""), &Each).is_ok());
-}
-
-#[test]
-fn Unknown_Kind_And_Status_Are_Refused() {
-	let mut Each = Row();
-
-	Each.Kind = String::from("Patch");
-
-	assert!(Validate(Path::new(""), &Each).is_err());
-
-	let mut Each = Row();
-
-	Each.Status = String::from("Pending");
-
-	assert!(Validate(Path::new(""), &Each).is_err());
-}
+#[path = "Workaround/Unknown_Kind_And_Status_Are_Refused.rs"]
+pub mod Unknown_Kind_And_Status_Are_Refused;

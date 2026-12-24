@@ -1,11 +1,11 @@
-//! # LibraryStore::Test::Support: shared scratch store paths and fixture directories
+//! # LibraryStore::Test::Support: shared scratch store paths, fixture directories and per-target helper leaves
 //!
 //! ## Contract
 //!
-//! - `Scratch(<Name>)` MUST return a non-existent
+//! - `Support::Shared::Scratch::Fn(<Name>)` MUST return a non-existent
 //!   `<temp>/land-store-<Name>-<pid>.redb` path after removing any leftover
 //!   file at that path.
-//! - `Fixture::New(<Name>)` MUST create a fresh
+//! - `Support::Shared::Fixture::Struct::New(<Name>)` MUST create a fresh
 //!   `<temp>/land-fixture-<Name>-<pid>.dir` containing `tree/one.js`, and
 //!   `Drop` MUST remove the directory tree.
 //! - `Fixture::Store()`, `Tree()`, `Dir(<Relative>)` and `File(<Relative>,
@@ -13,6 +13,8 @@
 //!   writing files as needed.
 //! - Refuses an I/O failure when creating or writing fixture entries
 //!   (mechanism: panic from `expect`).
+//! - Per-target helper leaves under `Support::<Category>::<Target>` hold the
+//!   fixtures and row builders used by the Store test targets.
 //!
 //! ## Limits
 //!
@@ -25,86 +27,24 @@
 
 #![allow(dead_code)]
 
-use std::path::PathBuf;
+pub mod Build;
 
-/// A fresh, non-existent store path for a test.
-pub fn Scratch(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir()
-		.join(format!("land-store-{Name}-{}.redb", std::process::id()));
+pub mod Contract;
 
-	let _ = std::fs::remove_file(&At);
+pub mod Flow;
 
-	At
-}
+pub mod Foundation;
 
-/// A scratch directory with a seeded `tree/` and a store path, removed when the
-/// value drops: the shared shape the fixture-based tests used to repeat.
-pub struct Fixture {
-	/// The fixture's scratch root directory; removed when the value drops.
-	pub Root:PathBuf,
-}
+pub mod Interface;
 
-impl Fixture {
-	/// Create a fresh fixture directory with a seeded `tree/one.js`.
-	///
-	/// # Panics
-	///
-	/// Panics when the scratch directory or seed file cannot be created.
-	pub fn New(Name:&str) -> Self {
-		let Root = std::env::temp_dir()
-			.join(format!("land-fixture-{Name}-{}.dir", std::process::id()));
+pub mod Inventory;
 
-		let _ = std::fs::remove_dir_all(&Root);
+pub mod Lifecycle;
 
-		std::fs::create_dir_all(Root.join("tree")).expect("scratch directory");
+pub mod Projection;
 
-		std::fs::write(Root.join("tree").join("one.js"), "alpha")
-			.expect("scratch tree");
+pub mod Runtime;
 
-		Self { Root }
-	}
+pub mod Workflow;
 
-	/// The path of the fixture's `Knowledge.redb` store (not created until
-	/// opened).
-	pub fn Store(&self) -> PathBuf { self.Root.join("Knowledge.redb") }
-
-	/// The absolute path of the fixture's seeded `tree/` directory as text.
-	pub fn Tree(&self) -> String {
-		self.Root.join("tree").display().to_string()
-	}
-
-	/// Create and return `<Root>/<Relative>` as a directory.
-	///
-	/// # Panics
-	///
-	/// Panics when the directory cannot be created.
-	pub fn Dir(&self, Relative:&str) -> PathBuf {
-		let At = self.Root.join(Relative);
-
-		std::fs::create_dir_all(&At).expect("scratch directory");
-
-		At
-	}
-
-	/// Write `<Text>` to `<Root>/<Relative>`, creating parents as needed, and
-	/// return the path.
-	///
-	/// # Panics
-	///
-	/// Panics when the parent directory or file cannot be created or written.
-	pub fn File(&self, Relative:&str, Text:&str) -> PathBuf {
-		let At = self.Root.join(Relative);
-
-		if let Some(Parent) = At.parent() {
-			std::fs::create_dir_all(Parent).expect("scratch parent");
-		}
-
-		std::fs::write(&At, Text).expect("scratch file");
-
-		At
-	}
-}
-
-impl Drop for Fixture {
-	fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.Root); }
-}
+pub mod Shared;

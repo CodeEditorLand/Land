@@ -37,118 +37,13 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use LibraryStore::{Event, StateFamily, Transition};
-
 mod Support;
 
-use Support::Scratch;
+#[path = "Transition/candidates_derive_one_row_per_member_for_module_events.rs"]
+pub mod candidates_derive_one_row_per_member_for_module_events;
 
-fn Family(Name:&str, Module:&str, Members:&[&str]) -> StateFamily::Type {
-	StateFamily::Type {
-		Line:1,
+#[path = "Transition/candidates_yield_nothing_for_a_family_without_events.rs"]
+pub mod candidates_yield_nothing_for_a_family_without_events;
 
-		Members:Members.iter().map(|Each| String::from(*Each)).collect(),
-
-		Module:String::from(Module),
-
-		Name:String::from(Name),
-	}
-}
-
-fn Event_Row(Module:&str, Name:&str) -> Event::Type {
-	Event::Type {
-		Line:2,
-
-		Module:String::from(Module),
-
-		Name:String::from(Name),
-
-		Service:String::from("Doc"),
-
-		Signature:String::from("run(): void"),
-	}
-}
-
-#[test]
-fn candidates_derive_one_row_per_member_for_module_events() {
-	let At = Scratch("transition-derive");
-
-	StateFamily::Write(
-		&At,
-		&[Family("DocumentState", "vs/doc.ts", &["Clean", "Dirty"])],
-	)
-	.expect("write state family");
-
-	Event::Write(&At, &[Event_Row("vs/doc.ts", "Edit")]).expect("write event");
-
-	let Rows = Transition::Derive::Candidates(&At, "DocumentState")
-		.expect("derives candidates");
-
-	assert_eq!(Rows.len(), 2);
-
-	assert!(Rows.iter().all(|Each| {
-		Each.Event == "Edit" && Each.Guard == "Edit" && Each.To == "Any"
-	}));
-
-	assert_eq!(
-		Rows.iter().map(|Each| Each.From.as_str()).collect::<Vec<_>>(),
-		vec!["Clean", "Dirty"]
-	);
-
-	let Fault = Transition::Derive::Candidates(&At, "Missing")
-		.err()
-		.expect("unknown family refuses");
-
-	assert!(Fault.contains("Missing"), "the refusal names the family: {Fault}");
-
-	let _ = std::fs::remove_file(&At);
-}
-
-#[test]
-fn candidates_yield_nothing_for_a_family_without_events() {
-	let At = Scratch("transition-empty");
-
-	StateFamily::Write(&At, &[Family("QuietState", "vs/quiet.ts", &["Idle"])])
-		.expect("write state family");
-
-	let Rows = Transition::Derive::Candidates(&At, "QuietState")
-		.expect("derives candidates");
-
-	assert!(Rows.is_empty(), "no events in the module, no candidates");
-
-	let _ = std::fs::remove_file(&At);
-}
-
-#[test]
-fn next_matches_surface_or_wildcard_and_refuses_absent_edges() {
-	let mut Row = Transition::Type {
-		Derivation:String::from("test"),
-
-		Digest:String::new(),
-
-		Event:String::from("Fail"),
-
-		From:String::from("Native"),
-
-		Guard:String::new(),
-
-		ID:String::from("Native-to-Emulated"),
-
-		Surface:String::from("*"),
-
-		To:String::from("Emulated"),
-	};
-
-	Row.Digest = Transition::Digest_For(&Row);
-
-	let Rows = vec![Row];
-
-	let Found = Transition::Next(&Rows, "api", "Native", "Fail")
-		.expect("wildcard surface matches");
-
-	assert_eq!(Found.To, "Emulated");
-
-	assert!(Transition::Next(&Rows, "api", "Native", "Nope").is_none());
-
-	assert!(Transition::Next(&Rows, "api", "Emulated", "Fail").is_none());
-}
+#[path = "Transition/next_matches_surface_or_wildcard_and_refuses_absent_edges.rs"]
+pub mod next_matches_surface_or_wildcard_and_refuses_absent_edges;
