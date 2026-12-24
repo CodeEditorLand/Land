@@ -42,6 +42,8 @@ mod Template;
 
 use syn::LitStr;
 
+mod Locate;
+
 /// Expand the derived service identifiers into Rust.
 ///
 /// ```ignore
@@ -58,11 +60,11 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 		return Why.to_compile_error().into()
 	));
 
-	let At = F!(Take_Ok(Locate(&Path.value()), Each, Why, {
+	let At = F!(Take_Ok(Locate::Fn(&Path.value()), Each, Why, {
 		return syn::Error::new(Path.span(), Why).to_compile_error().into();
 	}));
 
-	let Snapshot = F!(Take_Ok(Store::Snapshot::Load(&At), Each, Why, {
+	let Snapshot = F!(Take_Ok(Store::Foundation::Snapshot::Load::Fn(&At), Each, Why, {
 		return syn::Error::new(Path.span(), Why).to_compile_error().into();
 	}));
 
@@ -94,16 +96,6 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 	.into()
 }
 
-/// Resolve a store path relative to the calling crate's manifest directory.
-fn Locate(Path:&str) -> Result<std::path::PathBuf, String> {
-	let Root = F!(
-		std::env::var("CARGO_MANIFEST_DIR")
-			|> Context("CARGO_MANIFEST_DIR is not set")
-	)?;
-
-	Ok(std::path::Path::new(&Root).join(Path))
-}
-
 #[cfg(test)]
 mod Requirements_Test {
 	use std::path::Path;
@@ -122,16 +114,16 @@ mod Requirements_Test {
 			"Snapshot_Once",
 			"Substrate/Fact",
 			"Reads_One_Snapshot",
-			"Store::Snapshot::Load, not per-table opens",
+			"Store::Foundation::Snapshot::Load::Fn, not per-table opens",
 			"cargo test -p Store",
 		),
 	];
 
-	fn Records() -> Vec<Store::Requirement::Type> {
+	fn Records() -> Vec<Store::Projection::Requirement::Type> {
 		F!(
 			Spec
 				|> Mapped(|(ID, Subject, Predicate, Expected, Gate)| {
-					Store::Requirement::Type {
+					Store::Projection::Requirement::Type {
 						Element:String::from("Fact"),
 
 						ID:ID.to_string(),
@@ -158,12 +150,16 @@ mod Requirements_Test {
 
 		let Rows = Records();
 
-		let Text = Store::Model::Requirement("Fact", "working-tree", &Rows);
+		let Text = Store::Build::Model::Requirement::Fn(
+			"Fact",
+			"working-tree",
+			&Rows,
+		);
 
-		Projective::File::Write(CrateDir, "Requirement.md", &Text)
+		Projective::File::Write::Fn(CrateDir, "Requirement.md", &Text)
 			.expect("writes");
 
-		Projective::File::Gate(CrateDir, "Requirement.md", &Text)
+		Projective::File::Gate::Fn(CrateDir, "Requirement.md", &Text)
 			.expect("current");
 	}
 }
