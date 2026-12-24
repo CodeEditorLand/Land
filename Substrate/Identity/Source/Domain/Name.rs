@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Type`: the domain string one question is separated by.
-//! - `Fn(Question, &Schema::Type, Profile) -> Type`: build
+//! - `Type::Type`: the domain string one question is separated by.
+//! - `Fn(Question, &Schema::Type, Profile) -> Type::Type`: build
 //!   `Land.Identity.<Question>.v1` for schema 1 under `Declared`, and
 //!   `Land.Identity.<Question>.v<Schema>.<Profile>` for every other
 //!   combination.
-//! - `Type::Text(&self) -> &str`: the domain string itself.
+//! - `Type::Type::Text(&self) -> &str`: the domain string itself.
 //! - `MUST` keep `Land.Identity.<Question>.v1` frozen for schema 1 under
 //!   `Declared` (mechanism: first `match` arm).
 //! - `MUST` include the profile in every other namespace (mechanism: second arm
@@ -23,14 +23,14 @@
 //! Because: the v1 vectors publish `Land.Identity.Build.v1`, while schema 2
 //! must distinguish the two profiles so neither can stand in for the other.
 //!
-//! Cohesive mechanism: `Type` is the value `Fn` constructs and `Text` reads;
-//! both are the one domain-namespace definition.
+//! Cohesive mechanism: `Type::Type` is the value `Fn` constructs and
+//! `Type::Text` reads; both are the one domain-namespace definition.
+//!
+//! Schema index: this file holds `Name::Fn` and declares `Type`.
+
+pub mod Type;
 
 use super::super::{Profile, Schema};
-
-/// The domain string one question is separated by.
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub struct Type(String);
 
 /// The namespace of one question, at one schema, under one profile.
 pub fn Fn(
@@ -39,7 +39,7 @@ pub fn Fn(
 	Schema:&Schema::Type,
 
 	Profile:Profile::Enum,
-) -> Type {
+) -> Type::Type {
 	let Name = match (Schema.Value(), Profile) {
 		(1, Profile::Enum::Declared) => {
 			format!("Land.Identity.{}.v1", Question.Text())
@@ -54,10 +54,5 @@ pub fn Fn(
 		},
 	};
 
-	Type(Name)
-}
-
-impl Type {
-	/// The domain string itself.
-	pub fn Text(&self) -> &str { &self.0 }
+	Type::Type(Name)
 }
