@@ -1,0 +1,11 @@
+//! # Composite::Vocabulary::Catalogue::Division::From_Number: Division::From_Number
+
+use super::Enum as Division;
+use crate::Vocabulary::Predicate::Compose::All::Struct as All;
+
+impl Division {
+	/// The Division with the given two-digit number.
+	pub fn From_Number(Number:&str) -> Option<Division> {
+		Division::All().into_iter().find(|Each| Each.Number() == Number)
+	}
+}
