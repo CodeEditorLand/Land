@@ -1,0 +1,27 @@
+//! # Factory::Build::Expand: build-script entry point without a provider
+//!
+//! ## Contract
+//!
+//! - `Fn(<Authored_Dir>, <Out_Dir>, <Roots>) -> Result<Tree::Summary::Struct,
+//!   String>`: expands one crate's authored source directory into
+//!   `$OUT_DIR/Factory` with no build-time provider.
+//!
+//! ## Limits
+//!
+//! - Delegates to `WithProvider::Fn` with `Provider::Empty::Struct`.
+
+use crate::{
+	Provider::{Empty, Provider},
+	Tree,
+};
+
+/// Expand one crate's authored source directory into `$OUT_DIR/Factory`.
+pub fn Fn(
+	Authored_Dir:&str,
+
+	Out_Dir:&str,
+
+	Roots:&[&str],
+) -> Result<Tree::Summary::Struct, String> {
+	super::WithProvider::Fn(Authored_Dir, Out_Dir, Roots, &Empty::Struct)
+}
