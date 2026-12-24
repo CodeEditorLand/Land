@@ -1,0 +1,16 @@
+//! # Kernel::Lens::Set: write the part
+//!
+//! ## Contract
+//!
+//! - `Struct::Set(<Whole>, <Part>)`: writes the part into the whole.
+//!
+//! ## Limits
+//!
+//! - Calls the stored setter only.
+
+use super::Struct;
+
+impl<Whole, Part> Struct<Whole, Part> {
+	/// Write the part into the whole.
+	pub fn Set(&self, Whole:&mut Whole, Part:Part) { (self.Set)(Whole, Part) }
+}
