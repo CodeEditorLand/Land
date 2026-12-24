@@ -80,7 +80,7 @@ digest: `6fdc159960ef0233539a2050deb302f8a678e4f57a8a8c44d26de8d28d5a8fb8`
 | `Feature_Consistent` | `Substrate/Store::Feature` | `Error` | every feature names an existing capability, reducer, check and rail |
 | `Filter_Consistent` | `Substrate/Store::Filter` | `Error` | every filter names its id, table and predicate |
 | `FlowProjection_Consistent` | `Substrate/Store::FlowProjection` | `Error` | every flow projection names its id, template, selection, rails, output digest, output kind, status and digest |
-| `Freeze_Consistent` | `Substrate/Store::Freeze` | `Error` | every freeze names its id, variant, kind, target, key, value, digest and derivation |
+| `Freeze_Consistent` | `Substrate/Store::Build::Freeze` | `Error` | every freeze names its id, variant, kind, target, key, value, digest and derivation |
 | `Hook_Consistent` | `Substrate/Store::Hook` | `Error` | every hook names its id, module, table, phase, event, reducer and order |
 | `HostTemplate_Consistent` | `Substrate/Store::HostTemplate` | `Error` | every host template names its id, contract, host, ports, bindings, implementation, state and digest |
 | `Host_Consistent` | `Substrate/Store::Host` | `Error` | every host names its id, root and frontendDist |
