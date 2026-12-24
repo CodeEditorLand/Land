@@ -1,0 +1,51 @@
+//! # Syntactic::TypeScript::Validate::Capture::New: New
+
+use std::{
+	io::Write,
+	path::{Path, PathBuf},
+	sync::{Arc, Mutex},
+	time::{Duration, Instant},
+};
+use tsrs_ast::Diagnostic as Compiler_Diagnostic;
+use tsrs_core::P;
+use tsrs_diagnostics::Category;
+use tsrs_execute::{
+	execute,
+	tsc::{ReadWriteCloser, System},
+};
+use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
+
+use crate::TypeScript::Validate::Diagnostic::Struct as Diagnostic;
+use crate::TypeScript::Validate::Support::Convert::Fn as Convert;
+
+impl super::Struct {
+	/// Build the capture system for one compiler run in `Cwd` over `FS`.
+	pub(in crate::TypeScript::Validate) fn New(Cwd:String, FS:Arc<dyn FS>) -> Self {
+		let Diagnostics:Arc<Mutex<Vec<Diagnostic>>> =
+			Arc::new(Mutex::new(Vec::new()));
+
+		let Collected = Arc::clone(&Diagnostics);
+
+		Self {
+			Buffer:Arc::new(Mutex::new(String::new())),
+
+			Cwd,
+
+			Diagnostics,
+
+			FS,
+
+			Library:bundled::default_lib_path(),
+
+			Sink:Box::new(move |Each:P<Compiler_Diagnostic>| {
+				match Collected.lock() {
+					Ok(mut List) => List.push(Convert(&Each)),
+
+					Err(_) => {},
+				}
+			}),
+
+			Start:Instant::now(),
+		}
+	}
+}
