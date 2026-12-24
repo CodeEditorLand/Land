@@ -1,0 +1,20 @@
+//! # Eliminate::Stage::TypeScript::Fn: inline single-use bindings without a guard
+
+use crate::Contract::Options;
+
+/// Inline single-use bindings in one script source without a type-check
+/// guard; returns the new text and how many bindings moved.
+///
+/// # Errors
+///
+/// Returns `Error::Enum::Script` for an unsupported extension, a parse
+/// diagnostic or an overlapping edit.
+pub fn Fn(
+	Source:&str,
+
+	FilePath:&str,
+
+	Options:&Options::Struct,
+) -> crate::Contract::Result::Type<(Option<String>, usize)> {
+	super::Support::Entry::Run::Fn(Source, FilePath, Options, None)
+}
