@@ -1,13 +1,5 @@
 //! # Tabular::Storage::Open::Lock::Canonical: Canonical
 
-use std::{
-	collections::HashSet,
-	ops::Deref,
-	path::{Path, PathBuf},
-	sync::{Mutex, OnceLock},
-};
-use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};
-
 /// One canonical key per store path: the parent directory is resolved so a
 /// relative path (`../../Target/Knowledge.redb`) and an absolute one name the
 /// same store.
@@ -21,3 +13,11 @@ pub(in crate::Storage::Open) fn Fn(Store:&Path) -> PathBuf {
 		_ => Store.to_path_buf(),
 	}
 }
+
+use std::{
+	collections::HashSet,
+	ops::Deref,
+	path::{Path, PathBuf},
+	sync::{Mutex, OnceLock},
+};
+use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};

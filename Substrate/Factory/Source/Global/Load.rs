@@ -11,10 +11,6 @@
 //!
 //! - One cache entry per thread; `Clear::Fn` drops it.
 
-use std::rc::Rc;
-
-use Lexical::Pipeline::Table::Struct as Table;
-
 /// The compiled shared lexicon for this thread, compiling it on first use.
 ///
 /// The table is shared behind an `Rc`, so each expansion borrows it instead of
@@ -34,3 +30,7 @@ pub fn Fn() -> Result<Rc<Table>, String> {
 		Ok(Table)
 	})
 }
+
+use std::rc::Rc;
+
+use Lexical::Pipeline::Table::Struct as Table;

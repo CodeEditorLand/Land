@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `a_host_without_a_root_and_a_bad_entry_are_refused` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Host::Host::Fn as Host;
-use crate::Support::Interface::Host::Entry::Fn as Entry;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("refuse");
@@ -38,3 +34,7 @@ fn Fn() {
 
 	assert!(Fault.contains("Magic"), "error names the mode: {Fault}");
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Host::Host::Fn as Host;
+use crate::Support::Interface::Host::Entry::Fn as Entry;

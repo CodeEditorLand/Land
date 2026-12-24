@@ -1,7 +1,5 @@
 //! # LibraryStore::Contract::Capability::Derive
 
-use super::*;
-
 /// Derive capabilities from the source trees, keeping the authored rows as
 /// overrides: every tree without an authored capability becomes one
 /// (`Compiled: false` until a composition selects it; `Tokens` derived from
@@ -32,3 +30,5 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

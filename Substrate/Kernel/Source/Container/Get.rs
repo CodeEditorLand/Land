@@ -9,8 +9,6 @@
 //!
 //! - Borrows; does not consume.
 
-use super::Enum;
-
 impl<T> Enum<T> {
 	/// Borrow the held value.
 	pub fn Get(&self) -> Option<&T> {
@@ -21,3 +19,5 @@ impl<T> Enum<T> {
 		}
 	}
 }
+
+use super::Enum;

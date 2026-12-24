@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Family::Read_Rows
 
-use super::*;
-
 /// Read every row of a table, decoded and sorted by key. Inside an active
 /// transaction the rows are read from that transaction (uncommitted writes are
 /// visible to hooks); outside it, from a read-only snapshot.
@@ -65,3 +63,5 @@ pub fn Fn<T:DeserializeOwned>(
 
 	Ok(Out)
 }
+
+use super::*;

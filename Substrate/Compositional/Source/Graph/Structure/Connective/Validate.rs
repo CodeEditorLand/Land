@@ -1,7 +1,5 @@
 //! # Graph::Structure::Connective::Validate: Connective::Validate
 
-use super::Struct as Connective;
-
 impl Connective {
 	/// Check that every node and connection endpoint is valid and present.
 	pub fn Validate(&self) -> Result<(), String> {
@@ -30,3 +28,5 @@ impl Connective {
 		Ok(())
 	}
 }
+
+use super::Struct as Connective;

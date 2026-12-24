@@ -1,9 +1,5 @@
 //! # Lexical::Pipeline::Table::Merge: Merge
 
-use crate::Pipeline::Table::Atom::Struct as Atom;
-use crate::Pipeline::Table::Shape::Struct as Shape;
-use crate::Pipeline::Table::Struct as Table;
-
 impl super::Struct {
 	/// Return this base table with one local table laid over it.
 	///
@@ -44,3 +40,7 @@ impl super::Struct {
 		Table { Atom, Local:Local.Local, Name:Local.Name.clone(), Shape }
 	}
 }
+
+use crate::Pipeline::Table::Atom::Struct as Atom;
+use crate::Pipeline::Table::Shape::Struct as Shape;
+use crate::Pipeline::Table::Struct as Table;

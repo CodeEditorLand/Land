@@ -1,21 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Entry::Pass: inline the first eligible binding
 
-use oxc_allocator::Allocator;
-use oxc_ast::{AstKind, ast::*};
-use oxc_ast_visit::Visit;
-use oxc_semantic::{AstNode, AstNodes, NodeId, SemanticBuilder, SymbolId};
-use oxc_span::{GetSpan, SourceType, Span};
-
-use crate::Contract::Options;
-use crate::Stage::TypeScript::Support::Analysis::{
-	CollectHazards, Counter, EnclosingStatement, FreeNames, Scan, Statements,
-};
-use crate::Stage::TypeScript::Support::Binding::{
-	Escapes, Exported, Movable, NeedsParens, Pure, Safe, Stable,
-};
-use crate::Stage::TypeScript::Support::Edit::{Apply, DeclaratorRange, Leading, LineRange};
-use crate::Stage::TypeScript::Support::Function::Inline;
-
 /// Inline the first eligible binding in the source, or report none.
 pub(in crate::Stage::TypeScript) fn Fn(
 	Source:&str,
@@ -385,3 +369,19 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	Ok(None)
 }
+
+use oxc_allocator::Allocator;
+use oxc_ast::{AstKind, ast::*};
+use oxc_ast_visit::Visit;
+use oxc_semantic::{AstNode, AstNodes, NodeId, SemanticBuilder, SymbolId};
+use oxc_span::{GetSpan, SourceType, Span};
+
+use crate::Contract::Options;
+use crate::Stage::TypeScript::Support::Analysis::{
+	CollectHazards, Counter, EnclosingStatement, FreeNames, Scan, Statements,
+};
+use crate::Stage::TypeScript::Support::Binding::{
+	Escapes, Exported, Movable, NeedsParens, Pure, Safe, Stable,
+};
+use crate::Stage::TypeScript::Support::Edit::{Apply, DeclaratorRange, Leading, LineRange};
+use crate::Stage::TypeScript::Support::Function::Inline;

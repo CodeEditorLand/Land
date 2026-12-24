@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Freeze::Derive
 
-use super::*;
-
 /// Derive `Freeze` rows from the product descriptor and the `Env` facts.
 ///
 /// The single source of truth is `Element/Sky/Public/product.json` beside the
@@ -112,3 +110,5 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	Ok(Rows)
 }
+
+use super::*;

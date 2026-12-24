@@ -1,8 +1,5 @@
 //! # Graph::Structure::Connection: Connection
 
-use crate::Graph::Vocabulary::Node::Enum as Node;
-use crate::Graph::Vocabulary::Edge::Enum as Edge;
-
 /// One directed, typed connection.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Struct {
@@ -23,3 +20,6 @@ pub mod Key;
 pub mod New;
 
 pub mod Parse;
+
+use crate::Graph::Vocabulary::Node::Enum as Node;
+use crate::Graph::Vocabulary::Edge::Enum as Edge;

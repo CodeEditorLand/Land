@@ -1,14 +1,5 @@
 //! # Syntactic::TypeScript::Read::Fn: Fn
 
-use oxc_allocator::Allocator;
-use oxc_ast::ast::{Declaration, Statement};
-use oxc_span::SourceType as OxcSourceType;
-
-use crate::TypeScript::Read::Collect::Fn as Collect;
-use crate::Fault::Enum as Fault;
-use crate::Summary as Summary;
-use crate::TypeScript::Parse as Parse;
-
 /// Parse one TypeScript or JavaScript file.
 pub fn Fn(Text:&str) -> Result<Summary::Type::Struct, Fault> {
 	// `ts()` first: it reads `<T>value` as a type assertion. A file that fails
@@ -44,3 +35,12 @@ pub fn Fn(Text:&str) -> Result<Summary::Type::Struct, Fault> {
 
 	Ok(Parsed)
 }
+
+use oxc_allocator::Allocator;
+use oxc_ast::ast::{Declaration, Statement};
+use oxc_span::SourceType as OxcSourceType;
+
+use crate::TypeScript::Read::Collect::Fn as Collect;
+use crate::Fault::Enum as Fault;
+use crate::Summary as Summary;
+use crate::TypeScript::Parse as Parse;

@@ -12,13 +12,6 @@
 //!
 //! - Recognises `Rail` and `Connective` attributes only.
 
-use proc_macro2::{Delimiter, TokenStream as TokenStream2, TokenTree};
-use syn::LitStr;
-
-use crate::Flag_From_Path::Fn as Flag_From_Path;
-
-use crate::Is_Punct::Fn as Is_Punct;
-
 /// Read a nested `#[Rail::when("...")]` attribute body, if that is what
 /// the bracket group holds.
 pub(crate) fn Fn(
@@ -71,3 +64,10 @@ pub(crate) fn Fn(
 
 	Ok(Some((Negate, Flag_From_Path(&Path.value())?)))
 }
+
+use proc_macro2::{Delimiter, TokenStream as TokenStream2, TokenTree};
+use syn::LitStr;
+
+use crate::Flag_From_Path::Fn as Flag_From_Path;
+
+use crate::Is_Punct::Fn as Is_Punct;

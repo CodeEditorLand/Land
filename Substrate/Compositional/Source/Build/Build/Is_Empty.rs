@@ -1,7 +1,5 @@
 //! # Build::Build::Is_Empty: Build::Is_Empty
 
-use super::Struct as Build;
-
 impl Build {
 	/// Whether the record names no input at all.
 	pub fn Is_Empty(&self) -> bool {
@@ -13,3 +11,5 @@ impl Build {
 			&& self.Warning.is_empty()
 	}
 }
+
+use super::Struct as Build;

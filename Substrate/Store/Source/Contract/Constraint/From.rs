@@ -1,7 +1,5 @@
 //! # LibraryStore::Contract::Constraint::From
 
-use super::*;
-
 /// Map a resolved build request to the constraints it asks for: the workbench
 /// names the host, the feature flags decide whether a browser build still
 /// needs the desktop shell. A profile with no features has no host; `Electron`
@@ -73,3 +71,5 @@ pub fn Fn(
 		},
 	}
 }
+
+use super::*;

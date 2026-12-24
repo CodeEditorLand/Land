@@ -1,7 +1,5 @@
 //! # LibraryStore::Lifecycle::Position::Row
 
-use super::*;
-
 pub(super) fn Fn(
 	Family:&str,
 
@@ -31,3 +29,5 @@ pub(super) fn Fn(
 		Modelled:Modelled as u64,
 	}
 }
+
+use super::*;

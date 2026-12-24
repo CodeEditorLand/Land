@@ -1,10 +1,5 @@
 //! # Eliminate::Transform::Analyze::Live::Collect::FreeIdentifierCollector::Visit: the free-identifier walk
 
-use syn::{Expr, visit::Visit};
-
-use super::super::CollectTokenNames;
-use super::Struct;
-
 impl<'ast> Visit<'ast> for Struct {
 	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
 		match Node.qself.is_none() {
@@ -51,3 +46,8 @@ impl<'ast> Visit<'ast> for Struct {
 		CollectTokenNames::Fn(&Node.mac.tokens, &mut self.Identifiers);
 	}
 }
+
+use syn::{Expr, visit::Visit};
+
+use super::super::CollectTokenNames;
+use super::Struct;

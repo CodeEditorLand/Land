@@ -1,10 +1,5 @@
 //! # Lexical::Pipeline::Expand::Split_Pipe: Split_Pipe
 
-use proc_macro2::Span;
-
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
-use crate::Lexeme::Piece::Enum as Piece;
-
 /// Find the first top-level `|>` or `Then`.
 pub(in crate::Pipeline::Expand) fn Fn(Input:&[Piece]) -> Option<(&[Piece], &[Piece])> {
 	for Index in 0..Input.len() {
@@ -28,3 +23,8 @@ pub(in crate::Pipeline::Expand) fn Fn(Input:&[Piece]) -> Option<(&[Piece], &[Pie
 
 	None
 }
+
+use proc_macro2::Span;
+
+use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
+use crate::Lexeme::Piece::Enum as Piece;

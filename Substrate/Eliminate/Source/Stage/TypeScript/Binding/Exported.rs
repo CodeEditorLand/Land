@@ -1,8 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Binding::Exported: whether the read is an export name
 
-use oxc_ast::AstKind;
-use oxc_semantic::{AstNodes, NodeId};
-
 /// Whether the read is the name an export exports rather than an ordinary
 /// read: splicing the initialiser into `export { X }` or `export default X`
 /// rewrites it into invalid syntax (`export { 1 }`). A read inside an
@@ -13,3 +10,6 @@ pub(in crate::Stage::TypeScript) fn Fn(Nodes:&AstNodes, ID:NodeId) -> bool {
 		AstKind::ExportSpecifier(_) | AstKind::ExportDefaultDeclaration(_)
 	)
 }
+
+use oxc_ast::AstKind;
+use oxc_semantic::{AstNodes, NodeId};

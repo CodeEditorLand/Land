@@ -1,7 +1,5 @@
 //! # LibraryStore::Lifecycle::Terminal::Row
 
-use super::*;
-
 pub(super) fn Fn(
 	ID:&str,
 
@@ -31,3 +29,5 @@ pub(super) fn Fn(
 		Trigger:String::from(Trigger),
 	}
 }
+
+use super::*;

@@ -1,16 +1,5 @@
 //! # Lexical::Declare::Folder::Compose: Compose
 
-use crate::Declare::Block::Body::Enum as Body;
-use crate::Declare::Block::Declaration::Struct as Declaration;
-use crate::Declare::Block::Step::Struct as Step;
-use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
-use crate::Lexeme::Piece::Tree::Group::Struct as Group;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Declare::Folder::Argument as Argument;
-use crate::Declare::Folder::Hole as Hole;
-use crate::Declare::Folder::Strip_Paren as Strip_Paren;
-use crate::Declare::Folder::Substitute as Substitute;
-
 impl<'a> super::Struct<'a> {
 	pub(in crate::Declare::Folder) fn Compose(
 		&self,
@@ -132,3 +121,14 @@ impl<'a> super::Struct<'a> {
 		Ok(Accumulator)
 	}
 }
+
+use crate::Declare::Block::Body::Enum as Body;
+use crate::Declare::Block::Declaration::Struct as Declaration;
+use crate::Declare::Block::Step::Struct as Step;
+use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
+use crate::Lexeme::Piece::Tree::Group::Struct as Group;
+use crate::Lexeme::Piece::Enum as Piece;
+use crate::Declare::Folder::Argument as Argument;
+use crate::Declare::Folder::Hole as Hole;
+use crate::Declare::Folder::Strip_Paren as Strip_Paren;
+use crate::Declare::Folder::Substitute as Substitute;

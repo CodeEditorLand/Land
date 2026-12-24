@@ -14,8 +14,6 @@
 //! - One check shared by `Store verify` and the Console's `verify`.
 //! - No duplicate verification in `Bin.rs`.
 
-use std::path::Path;
-
 /// Verify one binary against one composition's manifest; returns (clean, text).
 pub fn Fn(
 	Store:&Path,
@@ -106,3 +104,5 @@ pub fn Fn(
 
 	Ok((Clean, Out.Finish()))
 }
+
+use std::path::Path;

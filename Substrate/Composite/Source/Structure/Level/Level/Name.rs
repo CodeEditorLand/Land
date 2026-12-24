@@ -1,7 +1,5 @@
 //! # Composite::Structure::Level::Level::Name: Level::Name
 
-use super::Enum as Level;
-
 impl Level {
 	/// The level's name.
 	pub fn Name(self) -> &'static str {
@@ -18,3 +16,5 @@ impl Level {
 		}
 	}
 }
+
+use super::Enum as Level;

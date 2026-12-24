@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Model::Routes
 
-use super::*;
-
 /// Render the Route projection: command id, handler, owner, capability, state.
 pub fn Fn(
 	Element:&str,
@@ -31,3 +29,5 @@ pub fn Fn(
 		&Table,
 	)
 }
+
+use super::*;

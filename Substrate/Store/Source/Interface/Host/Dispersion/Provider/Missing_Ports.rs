@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Host::Dispersion::Provider::Missing_Ports
 
-use super::*;
-
 /// The contract operations a provider does not bind: the named holes.
 pub fn Fn(
 	Contract:&crate::Interface::Host::Declaration::Contract::Type,
@@ -22,3 +20,5 @@ pub fn Fn(
 
 	Ok(Out)
 }
+
+use super::*;

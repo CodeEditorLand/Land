@@ -9,8 +9,6 @@
 //!
 //! - Delegates parsing to `Parse::Fn`.
 
-use super::Struct;
-
 impl Struct {
 	/// Read a manifest from a file.
 	pub fn Read(Path:&std::path::Path) -> Result<Self, String> {
@@ -21,3 +19,5 @@ impl Struct {
 		Self::Parse(&Text)
 	}
 }
+
+use super::Struct;

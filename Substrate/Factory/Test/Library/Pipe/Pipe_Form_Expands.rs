@@ -4,9 +4,6 @@
 //!
 //! - `Param |> Key("value") |> Texted |> Or("")` expands to the method chain.
 
-use crate::Support::Expand_Only::Fn as Expand_Only;
-use crate::Support::Has::Fn as Has;
-
 #[test]
 fn Fn() {
 	let Out = Expand_Only(
@@ -25,3 +22,6 @@ fn Fn() {
 		"{Out}"
 	);
 }
+
+use crate::Support::Expand_Only::Fn as Expand_Only;
+use crate::Support::Has::Fn as Has;

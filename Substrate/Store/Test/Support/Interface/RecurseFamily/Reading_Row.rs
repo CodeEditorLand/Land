@@ -4,11 +4,6 @@
 //!
 //! - `Fn` provides the `Reading_Row` fixture.
 
-use std::path::Path;
-use LibraryStore::Interface::Proposal;
-use LibraryStore::Interface::Reading;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 /// One valid reading row.
 pub fn Fn() -> Reading::Type {
 	Reading::New::Fn(
@@ -17,3 +12,8 @@ pub fn Fn() -> Reading::Type {
 		"Proposal|proposal.test\nPlacement|mlir-guard\nChecks|0",
 	)
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Proposal;
+use LibraryStore::Interface::Reading;
+use crate::Support::Shared::Scratch::Fn as Scratch;

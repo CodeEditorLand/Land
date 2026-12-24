@@ -1,5 +1,17 @@
 //! # Lexical::Test::Piece::Is_Punct_Requires_A_Non_Ident_Leaf
 
+#[test]
+fn Fn() {
+	assert!(Is_Punct(&Punct("="), "="));
+
+	assert!(!Is_Punct(&Word("="), "="));
+
+	assert!(!Is_Punct(
+		&Piece::Group(Group_Of(Delimiter::Parenthesis, Vec::new())),
+		"="
+	));
+}
+
 use proc_macro2::{Span, TokenStream, TokenTree};
 use Lexical::{
 	Lexeme::{
@@ -31,15 +43,3 @@ use crate::Support::Word::Fn as Word;
 use crate::Support::Punct::Fn as Punct;
 use crate::Support::Space::Fn as Space;
 use crate::Support::TriviaLeafIsTrivia::Fn as Trivia_Leaf_Is_Trivia;
-
-#[test]
-fn Fn() {
-	assert!(Is_Punct(&Punct("="), "="));
-
-	assert!(!Is_Punct(&Word("="), "="));
-
-	assert!(!Is_Punct(
-		&Piece::Group(Group_Of(Delimiter::Parenthesis, Vec::new())),
-		"="
-	));
-}

@@ -1,39 +1,5 @@
 //! # Syntactic::TypeScript::Machine::Apply::Validate_Module: Validate_Module
 
-use std::{collections::BTreeSet, path::Path};
-use oxc_allocator::Allocator;
-use oxc_ast::{
-	ast::{
-		Argument,
-		ArrayExpressionElement,
-		Declaration as OxcDeclaration,
-		Expression,
-		ObjectExpression,
-		ObjectPropertyKind,
-		Program,
-		PropertyKey,
-		Statement,
-		TSInterfaceBody,
-		TSLiteral,
-		TSSignature,
-		TSTupleElement,
-		TSType,
-		TSTypeAliasDeclaration,
-		TSTypeAnnotation,
-		TSTypeName,
-		TSTypeOperatorOperator,
-		TSTypeParameterInstantiation,
-		VariableDeclaration,
-	},
-	builder::AstBuilder,
-};
-use oxc_codegen::Codegen;
-use oxc_span::{GetSpan, SPAN, SourceType};
-
-use crate::TypeScript::Machine::Entry::Module::Fn as Module;
-use crate::TypeScript::Machine::Read::Declaration::Fn as Declaration;
-use crate::TypeScript::Model as Model;
-
 /// Parse a rendered module and refuse a diagnostic, a duplicate declaration
 /// name or a malformed interface member.
 pub(in crate::TypeScript::Machine) fn Fn(Text:&str, Module:&Model::Module::Struct) -> Result<(), String> {
@@ -95,3 +61,37 @@ pub(in crate::TypeScript::Machine) fn Fn(Text:&str, Module:&Model::Module::Struc
 
 	Ok(())
 }
+
+use std::{collections::BTreeSet, path::Path};
+use oxc_allocator::Allocator;
+use oxc_ast::{
+	ast::{
+		Argument,
+		ArrayExpressionElement,
+		Declaration as OxcDeclaration,
+		Expression,
+		ObjectExpression,
+		ObjectPropertyKind,
+		Program,
+		PropertyKey,
+		Statement,
+		TSInterfaceBody,
+		TSLiteral,
+		TSSignature,
+		TSTupleElement,
+		TSType,
+		TSTypeAliasDeclaration,
+		TSTypeAnnotation,
+		TSTypeName,
+		TSTypeOperatorOperator,
+		TSTypeParameterInstantiation,
+		VariableDeclaration,
+	},
+	builder::AstBuilder,
+};
+use oxc_codegen::Codegen;
+use oxc_span::{GetSpan, SPAN, SourceType};
+
+use crate::TypeScript::Machine::Entry::Module::Fn as Module;
+use crate::TypeScript::Machine::Read::Declaration::Fn as Declaration;
+use crate::TypeScript::Model as Model;

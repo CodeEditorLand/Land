@@ -9,8 +9,6 @@
 //!
 //! - The listed invalid samples and two leap-day samples only.
 
-use Reactive::Schedule::Calendar::Convert::Epoch::Fn as Epoch;
-
 #[test]
 fn Fn() {
 	for Bad in [
@@ -41,3 +39,5 @@ fn Fn() {
 
 	assert!(Epoch("2000-02-29T00:00:00Z").is_some());
 }
+
+use Reactive::Schedule::Calendar::Convert::Epoch::Fn as Epoch;

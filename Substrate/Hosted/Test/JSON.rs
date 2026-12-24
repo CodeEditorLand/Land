@@ -25,8 +25,6 @@
 
 mod Support;
 
-use Hosted::{File, JSON};
-
 #[test]
 fn Fn() {
 	let Root = crate::Support::Root::Fn("HostedJSON");
@@ -69,3 +67,5 @@ fn Fn() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+use Hosted::{File, JSON};

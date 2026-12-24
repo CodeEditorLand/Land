@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::View::For_Element
 
-use super::*;
-
 /// One Element's views, ordered by `ID`.
 pub fn Fn(
 	Store:&std::path::Path,
@@ -14,3 +12,5 @@ pub fn Fn(
 		|Each| Each.ID.clone(),
 	))
 }
+
+use super::*;

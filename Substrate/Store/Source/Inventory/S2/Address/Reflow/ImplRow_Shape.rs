@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::S2::Address::Reflow::ImplRow_Shape: the reflow row adapter for Shape
 
-use super::*;
-
 impl Spatial::Reflow::Row::Trait for S2::Family::Shape::Type {
 	fn ID(&self) -> &str { &self.ID }
 
@@ -13,3 +11,5 @@ impl Spatial::Reflow::Row::Trait for S2::Family::Shape::Type {
 
 	fn Reseal(&mut self) { self.Digest = S2::Family::Shape::Digest_For::Fn(self); }
 }
+
+use super::*;

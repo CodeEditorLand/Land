@@ -1,7 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Entry::Run: the guard dispatch shared by `Fn` and `Checked`
 
-use crate::Contract::Options;
-
 /// The pass loop shared by `Fn` and `Checked`.
 ///
 /// One binding per pass: the text is re-parsed before the next binding is
@@ -61,3 +59,5 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		},
 	}
 }
+
+use crate::Contract::Options;

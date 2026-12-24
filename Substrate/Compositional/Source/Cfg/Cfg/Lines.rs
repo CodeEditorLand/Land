@@ -1,7 +1,5 @@
 //! # Cfg::Cfg::Lines: Cfg::Lines
 
-use super::Struct as Cfg;
-
 impl Cfg {
 	/// Render the `cargo:rustc-cfg` lines in stable name order.
 	pub fn Lines(&self) -> Vec<String> {
@@ -20,3 +18,5 @@ impl Cfg {
 		Out
 }
 }
+
+use super::Struct as Cfg;

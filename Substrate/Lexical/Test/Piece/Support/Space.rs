@@ -1,5 +1,17 @@
 //! # Lexical::Test::Piece::Support::Space
 
+pub fn Fn() -> Piece {
+	Piece::Leaf(Leaf {
+		Joint:false,
+
+		Kind:Kind::Trivia,
+
+		Span:Span::call_site(),
+
+		Text:String::from(" "),
+	})
+}
+
 use proc_macro2::{Span, TokenStream, TokenTree};
 use Lexical::{
 	Lexeme::{
@@ -30,15 +42,3 @@ use Lexical::{
 use crate::Support::Word::Fn as Word;
 use crate::Support::Punct::Fn as Punct;
 use crate::Support::TriviaLeafIsTrivia::Fn as Trivia_Leaf_Is_Trivia;
-
-pub fn Fn() -> Piece {
-	Piece::Leaf(Leaf {
-		Joint:false,
-
-		Kind:Kind::Trivia,
-
-		Span:Span::call_site(),
-
-		Text:String::from(" "),
-	})
-}

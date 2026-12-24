@@ -9,8 +9,6 @@
 //!
 //! - Copies the string fields as given.
 
-use super::Struct;
-
 impl Struct {
 	/// Build one expansion record.
 	pub fn New(
@@ -49,3 +47,5 @@ impl Struct {
 		}
 	}
 }
+
+use super::Struct;

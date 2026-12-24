@@ -1,5 +1,16 @@
 //! # Telemetry::Runtime::Transport::Spawn: Spawn
 
+/// Spawn one export job and keep its handle so `Flush` can wait on it.
+pub fn Fn<Job:FnOnce() + Send + 'static>(Job:Job) {
+	let Mutex = PENDING.get_or_init(|| Mutex::new(Vec::new()));
+
+	let mut Guard = R!(Locked(Mutex));
+
+	Guard.retain(|Each| !Each.is_finished());
+
+	Guard.push(std::thread::spawn(Job));
+}
+
 use std::{
 	collections::hash_map::DefaultHasher,
 	hash::{Hash, Hasher},
@@ -16,14 +27,3 @@ use std::{
 
 use crate::Telemetry::State::Session::PENDING::Const as PENDING;
 use crate::Telemetry::Control::Flush::Fn as Flush;
-
-/// Spawn one export job and keep its handle so `Flush` can wait on it.
-pub fn Fn<Job:FnOnce() + Send + 'static>(Job:Job) {
-	let Mutex = PENDING.get_or_init(|| Mutex::new(Vec::new()));
-
-	let mut Guard = R!(Locked(Mutex));
-
-	Guard.retain(|Each| !Each.is_finished());
-
-	Guard.push(std::thread::spawn(Job));
-}

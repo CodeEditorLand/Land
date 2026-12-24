@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `the_turns_append_and_export` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("turn");
@@ -61,3 +59,5 @@ fn Fn() {
 
 	assert_eq!(Sessions[0].Ended, "t9", "the session row was updated in place");
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

@@ -1,7 +1,5 @@
 //! # Graph::Vocabulary::Node: Node
 
-use crate::Graph::Structure::Cell::Struct as Cell;
-
 /// One node in the connective graph.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Enum {
@@ -63,3 +61,5 @@ pub mod Kind;
 pub mod Name;
 
 pub mod Parse;
+
+use crate::Graph::Structure::Cell::Struct as Cell;

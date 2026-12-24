@@ -4,11 +4,6 @@
 //!
 //! - `Get(&<Whole>)` reads the part without mutating the whole.
 
-use crate::Support::Lens::{
-	NameLens::Fn as Name_Lens,
-	Person::Struct as Person,
-};
-
 #[test]
 fn Fn() {
 	let Who = Person { Age:36, Name:String::from("Ada") };
@@ -19,3 +14,8 @@ fn Fn() {
 
 	assert_eq!(Who.Name, "Ada");
 }
+
+use crate::Support::Lens::{
+	NameLens::Fn as Name_Lens,
+	Person::Struct as Person,
+};

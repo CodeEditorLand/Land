@@ -1,10 +1,5 @@
 //! # Connective::Test::Build::Watch_And_Watch_Env_Deduplicate_While_Exact_Keeps_Duplicates
 
-use Compositional::{
-	Build::Build::Struct as Build,
-	Cfg::Cfg::Struct as Cfg,
-};
-
 #[test]
 fn Fn() {
 	let mut Record = Build::New();
@@ -25,3 +20,8 @@ fn Fn() {
 	assert_eq!(Record.Len(), 4);
 	assert!(!Record.Is_Empty());
 }
+
+use Compositional::{
+	Build::Build::Struct as Build,
+	Cfg::Cfg::Struct as Cfg,
+};

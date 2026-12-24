@@ -13,8 +13,6 @@
 //! - `Stream` is the ordered, resumable feed on top of commitlog and fan-out.
 //! - No second commit feed.
 
-use std::path::Path;
-
 /// One committed transaction's fan-out: its sequence, tables, views, hooks.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Step {
@@ -35,3 +33,4 @@ pub mod Since;
 #[path = "Stream/Cursor.rs"]
 pub mod Cursor;
 
+use std::path::Path;

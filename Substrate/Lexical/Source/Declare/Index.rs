@@ -12,10 +12,6 @@
 //! - Lookup is proportional to name length, not declaration count.
 //! - Borrows declarations; never owns them.
 
-use bbtree::unsync::BBTreeMap;
-
-use crate::Declare::Block::Declaration::Struct as Declaration;
-
 pub mod Atom;
 
 pub mod New;
@@ -30,3 +26,7 @@ pub struct Struct<'a> {
 	/// Shapes by name.
 	pub Shape:BBTreeMap<&'a str, &'a Declaration>,
 }
+
+use bbtree::unsync::BBTreeMap;
+
+use crate::Declare::Block::Declaration::Struct as Declaration;

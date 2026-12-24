@@ -1,10 +1,5 @@
 //! # Connective::Test::Build::From_Cfg_Adds_Flags_Values_And_Checks
 
-use Compositional::{
-	Build::Build::Struct as Build,
-	Cfg::Cfg::Struct as Cfg,
-};
-
 #[test]
 fn Fn() {
 	let mut Set = Cfg::New();
@@ -42,3 +37,8 @@ fn Fn() {
 		]
 	);
 }
+
+use Compositional::{
+	Build::Build::Struct as Build,
+	Cfg::Cfg::Struct as Cfg,
+};

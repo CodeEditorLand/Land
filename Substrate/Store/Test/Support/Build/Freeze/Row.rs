@@ -4,12 +4,6 @@
 //!
 //! - `Fn` provides the `Row` fixture.
 
-use std::path::PathBuf;
-use LibraryStore::Build::Freeze;
-use LibraryStore::Build::Lock;
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 pub fn Fn(
 	Variant:&str,
 
@@ -43,3 +37,9 @@ pub fn Fn(
 
 	Each
 }
+
+use std::path::PathBuf;
+use LibraryStore::Build::Freeze;
+use LibraryStore::Build::Lock;
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Shared::Scratch::Fn as Scratch;

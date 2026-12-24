@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `from_mountain_yields_desktop_and_three_required` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Features = vec![(String::from("tauri_ipc"), true)];
@@ -28,3 +26,5 @@ fn Fn() {
 
 	assert!(Row.Forbidden.is_empty());
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

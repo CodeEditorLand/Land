@@ -1,9 +1,5 @@
 //! # Lexical::Test::a_shape_folds_into_a_shape
 
-use crate::{Lexeme::Render, Pipeline::Compile};
-
-use crate::Test::Support::Fold::Fn as Fold;
-
 #[test]
 fn Fn() {
 	let Source = r#"
@@ -21,3 +17,7 @@ fn Fn() {
 		Fold(Source, "Folded").expect("folded folds")
 	);
 }
+
+use crate::{Lexeme::Render, Pipeline::Compile};
+
+use crate::Test::Support::Fold::Fn as Fold;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Host::Dispersion::Provider::Resolve
 
-use super::*;
-
 /// Resolve one port against the active providers of a contract: exactly one
 /// active provider binds it, or the call refuses by name.
 pub fn Fn(
@@ -13,3 +11,5 @@ pub fn Fn(
 ) -> Result<String, String> {
 	Binding::Fn(Active::Fn(Contract, Providers)?, Port)
 }
+
+use super::*;

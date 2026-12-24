@@ -1,7 +1,5 @@
 //! # DevLog::Write::FlushDedup: flush the pending duplicate count
 
-use crate::DevLog::State::Dedup::Const as Dedup;
-
 /// Flush the pending duplicate count when one is held.
 pub fn Fn() {
 	match Dedup.lock() {
@@ -18,3 +16,5 @@ pub fn Fn() {
 		Err(_) => {},
 	}
 }
+
+use crate::DevLog::State::Dedup::Const as Dedup;

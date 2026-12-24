@@ -1,7 +1,5 @@
 //! # Evidential::Test::Round::Message: the message standard refuses drift
 
-use Evidential::Message::{Check, Code, ID};
-
 /// `Check`, `Code` and `ID` accept the standard forms and refuse drift.
 #[test]
 fn Fn() {
@@ -29,3 +27,5 @@ fn Fn() {
 
 	assert!(ID::Fn("-graph").is_err());
 }
+
+use Evidential::Message::{Check, Code, ID};

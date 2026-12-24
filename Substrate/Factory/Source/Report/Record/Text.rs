@@ -9,8 +9,6 @@
 //!
 //! - Delegates joining to `Evidential::Record::Join::Fn`.
 
-use super::Struct;
-
 impl Struct {
 	/// Render the record as one tab-separated line.
 	pub fn Text(&self) -> String {
@@ -30,3 +28,5 @@ impl Struct {
 		)
 	}
 }
+
+use super::Struct;

@@ -26,8 +26,6 @@
 //!
 //! Implementation detail: `Name` is used by `Fn` alone.
 
-use super::{Coverage, Digest, Domain, Inventory, Profile, Schema, Seal};
-
 /// The dependency resolution of the workspace the package belongs to.
 ///
 /// # Errors
@@ -69,3 +67,5 @@ pub fn Fn(
 
 	Ok(Coverage::Enum::Complete(Seal::Fn(Profile, &Name, Text.as_str())))
 }
+
+use super::{Coverage, Digest, Domain, Inventory, Profile, Schema, Seal};

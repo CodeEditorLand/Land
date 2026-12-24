@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Host::Host::Fn as Host;
-use crate::Support::Interface::Host::Entry::Fn as Entry;
-use crate::Support::Interface::Host::Resource_Key::Fn as Resource_Key;
-
 #[test]
 fn Fn()
 {
@@ -123,3 +118,8 @@ fn Fn()
 		"the server host places the whole out tree, not the static copy"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Host::Host::Fn as Host;
+use crate::Support::Interface::Host::Entry::Fn as Entry;
+use crate::Support::Interface::Host::Resource_Key::Fn as Resource_Key;

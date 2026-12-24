@@ -4,12 +4,6 @@
 //!
 //! - `Producer::Trait` publishes the fixture tree and counts calls.
 
-use std::path::Path;
-
-use LibraryStore::Runtime::Junction::Producer::Trait as Producer_Trait;
-
-use super::Struct;
-
 impl Producer_Trait for Struct {
 	fn Produce(
 		&self,
@@ -24,3 +18,9 @@ impl Producer_Trait for Struct {
 			.map(|_| ())
 	}
 }
+
+use std::path::Path;
+
+use LibraryStore::Runtime::Junction::Producer::Trait as Producer_Trait;
+
+use super::Struct;

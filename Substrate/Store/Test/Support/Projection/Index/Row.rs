@@ -4,11 +4,6 @@
 //!
 //! - `Fn` provides the `Row` fixture.
 
-use std::path::PathBuf;
-use LibraryStore::Projection::Column;
-use LibraryStore::Projection::Index;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 pub fn Fn(Name:&str, Primary:bool, Unique:bool) -> Column::Type {
 	Column::Type {
 		AutoInc:false,
@@ -28,3 +23,8 @@ pub fn Fn(Name:&str, Primary:bool, Unique:bool) -> Column::Type {
 		Unique,
 	}
 }
+
+use std::path::PathBuf;
+use LibraryStore::Projection::Column;
+use LibraryStore::Projection::Index;
+use crate::Support::Shared::Scratch::Fn as Scratch;

@@ -1,8 +1,5 @@
 //! # Tabular::Test::Filter::Allows_Evaluates_Conjunctions_And_Negations
 
-use serde_json::json;
-use Tabular::Query::Filter::Allows::Fn as Allows;
-
 #[test]
 fn Fn() {
 	let Row = json!({ "count": 2, "draft": false, "sender": "alice" });
@@ -23,3 +20,6 @@ fn Fn() {
 
 	assert!(Allows("  sender = alice  &&  count != 3  ", &Row));
 }
+
+use serde_json::json;
+use Tabular::Query::Filter::Allows::Fn as Allows;

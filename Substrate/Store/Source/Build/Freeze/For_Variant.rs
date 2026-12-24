@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Freeze::For_Variant
 
-use super::*;
-
 /// One variant's freezes, ordered by `ID`.
 pub fn Fn(
 	Store:&std::path::Path,
@@ -17,3 +15,5 @@ pub fn Fn(
 
 	Ok(Out)
 }
+
+use super::*;

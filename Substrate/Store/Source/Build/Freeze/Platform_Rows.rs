@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Freeze::Platform_Rows
 
-use super::*;
-
 /// The `platform.ts` exports a native desktop build proves: one `Platform`
 /// freeze per flag, `true` for the host OS and `false` for the other arms.
 pub(super) fn Fn(Variant:&str) -> Vec<Type> {
@@ -54,3 +52,5 @@ pub(super) fn Fn(Variant:&str) -> Vec<Type> {
 		})
 		.collect()
 }
+
+use super::*;

@@ -4,12 +4,6 @@
 //!
 //! - `Fn` provides the `Seed_Selection` fixture.
 
-use std::path::Path;
-use LibraryStore::Build::Check;
-use LibraryStore::Interface::Dialect;
-use LibraryStore::Interface::Export;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 /// The active selection `Check::Run` reads.
 pub fn Fn(At:&Path) {
 	LibraryStore::Contract::Capability::Write(At, &LibraryStore::Contract::Capability::Defaults())
@@ -24,3 +18,9 @@ pub fn Fn(At:&Path) {
 	LibraryStore::Contract::Selection::Write(At, &LibraryStore::Contract::Selection::Defaults())
 		.expect("selection");
 }
+
+use std::path::Path;
+use LibraryStore::Build::Check;
+use LibraryStore::Interface::Dialect;
+use LibraryStore::Interface::Export;
+use crate::Support::Shared::Scratch::Fn as Scratch;

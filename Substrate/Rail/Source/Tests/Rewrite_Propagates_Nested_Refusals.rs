@@ -8,10 +8,6 @@
 //!
 //! - One nested refusal only.
 
-use proc_macro2::TokenStream as TokenStream2;
-
-use crate::Rewrite::Fn as Rewrite;
-
 #[test]
 fn Fn() {
 	let Why = Rewrite({
@@ -25,3 +21,7 @@ fn Fn() {
 
 	assert!(Why.contains("raw `land_cap_*` flag refused"), "{Why}");
 }
+
+use proc_macro2::TokenStream as TokenStream2;
+
+use crate::Rewrite::Fn as Rewrite;

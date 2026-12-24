@@ -9,8 +9,6 @@
 //!
 //! - Windows only.
 
-use std::path::Path;
-
 /// Whether a component stem is a reserved DOS device name.
 pub(super) fn Fn(Name:&std::ffi::OsStr) -> bool {
 	const Names:[&str; 22] = [
@@ -29,3 +27,5 @@ pub(super) fn Fn(Name:&std::ffi::OsStr) -> bool {
 	Trimmed.len() <= 4
 		&& Names.iter().any(|Each| Trimmed.eq_ignore_ascii_case(Each))
 }
+
+use std::path::Path;

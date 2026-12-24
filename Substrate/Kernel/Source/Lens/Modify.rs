@@ -9,8 +9,6 @@
 //!
 //! - Reads the part once and writes the changed value.
 
-use super::Struct;
-
 impl<Whole, Part> Struct<Whole, Part> {
 	/// Replace the part with the result of `Change` applied to its current
 	/// value.
@@ -20,3 +18,5 @@ impl<Whole, Part> Struct<Whole, Part> {
 		(self.Set)(Whole, Next);
 	}
 }
+
+use super::Struct;

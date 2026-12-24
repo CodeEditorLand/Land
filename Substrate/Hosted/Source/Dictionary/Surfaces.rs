@@ -13,9 +13,6 @@
 //! - Does not report why an entry was skipped.
 //! - Empty strings are kept as strings; `Checked::Fn` drops them.
 
-use bbtree::unsync::BBTreeSet;
-use serde_json::Value;
-
 /// Lenient `surfaces` extraction: missing/mistyped arrays and non-strings are
 /// ignored.
 pub fn Fn(Value:&Value) -> BBTreeSet<String> {
@@ -30,3 +27,6 @@ pub fn Fn(Value:&Value) -> BBTreeSet<String> {
 		})
 		.unwrap_or_default()
 }
+
+use bbtree::unsync::BBTreeSet;
+use serde_json::Value;

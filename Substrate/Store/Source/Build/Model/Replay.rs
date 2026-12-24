@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Model::Replay
 
-use super::*;
-
 /// Render the Replay projection: the state digest and the inputs it came from.
 pub fn Fn(
 	Element:&str,
@@ -26,3 +24,5 @@ pub fn Fn(
 
 	format!("{Table}\nstate digest: `{}`\n", State.Digest)
 }
+
+use super::*;

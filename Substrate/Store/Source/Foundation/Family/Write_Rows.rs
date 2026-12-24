@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Family::Write_Rows
 
-use super::*;
-
 /// Replace a table's rows with the validated, JSON-encoded rows. When
 /// `Projection` names `(projection, schema)`, the same transaction writes the
 /// `Metadata/<projection>` row `{ Schema, Scope: "global" }`.
@@ -106,3 +104,5 @@ pub fn Fn<T:Serialize>(
 
 	Ok(Count)
 }
+
+use super::*;

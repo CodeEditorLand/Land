@@ -8,24 +8,10 @@
 //!
 //! Set `SKIP_COMPILE=1` to bypass the compile step.
 
-use Eliminate::Contract::Options;
-use Eliminate::Transform;
-
-use crate::Support::TransformSupport::Transform::Fn as transform;
-use crate::Support::TransformSupport::TransformWith::Fn as transform_with;
-use crate::Support::TransformSupport::Norm::Fn as norm;
-use crate::Support::TransformSupport::AssertEliminates::Fn as assert_eliminates;
-use crate::Support::TransformSupport::AssertUnchanged::Fn as assert_unchanged;
-use crate::Support::CompileSupport::ScratchDir::Struct as ScratchDir;
-use crate::Support::CompileSupport::AssertEliminatesAndCompiles::Fn as assert_eliminates_and_compiles;
-use crate::Support::CompileSupport::AssertUnchangedAndCompiles::Fn as assert_unchanged_and_compiles;
-
 pub fn Fn(Code:&str, Label:&str) {
 	if std::env::var("SKIP_COMPILE").as_deref() == Ok("1") {
 		return;
 	}
-
-	use std::io::Write;
 
 	let Scratch = ScratchDir::New(Label);
 
@@ -57,6 +43,8 @@ pub fn Fn(Code:&str, Label:&str) {
 			)
 		});
 
+	use std::io::Write;
+
 	if !Out.status.success() {
 		// Keep the scratch tree so the exact source rustc saw survives the
 		// panic for inspection.
@@ -74,3 +62,15 @@ pub fn Fn(Code:&str, Label:&str) {
 		);
 	}
 }
+
+use Eliminate::Contract::Options;
+use Eliminate::Transform;
+
+use crate::Support::TransformSupport::Transform::Fn as transform;
+use crate::Support::TransformSupport::TransformWith::Fn as transform_with;
+use crate::Support::TransformSupport::Norm::Fn as norm;
+use crate::Support::TransformSupport::AssertEliminates::Fn as assert_eliminates;
+use crate::Support::TransformSupport::AssertUnchanged::Fn as assert_unchanged;
+use crate::Support::CompileSupport::ScratchDir::Struct as ScratchDir;
+use crate::Support::CompileSupport::AssertEliminatesAndCompiles::Fn as assert_eliminates_and_compiles;
+use crate::Support::CompileSupport::AssertUnchangedAndCompiles::Fn as assert_unchanged_and_compiles;

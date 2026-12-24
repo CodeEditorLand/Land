@@ -5,14 +5,6 @@
 //! - `Tree::OutWith::Fn` expands a bind through the provider; `Tree::Out::Fn`
 //!   without a provider refuses the bind by key and path.
 
-use std::fs;
-
-use Factory::Tree;
-
-use crate::Support::Flags::Struct as Flags;
-use crate::Support::Has::Fn as Has;
-use crate::Support::TempRoot::Fn as Temp_Root;
-
 #[test]
 fn Fn() {
 	let Root = Temp_Root("TreeProvider");
@@ -56,3 +48,11 @@ fn Fn() {
 
 	let _ = fs::remove_dir_all(&Root);
 }
+
+use std::fs;
+
+use Factory::Tree;
+
+use crate::Support::Flags::Struct as Flags;
+use crate::Support::Has::Fn as Has;
+use crate::Support::TempRoot::Fn as Temp_Root;

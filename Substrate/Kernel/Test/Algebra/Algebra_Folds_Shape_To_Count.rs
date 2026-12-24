@@ -5,13 +5,6 @@
 //! - `Fold` maps `Shape::Empty` to 0, `Shape::One` to 1 and `Shape::Many(<N>)`
 //!   to `<N>`.
 
-use Kernel::{
-	Algebra::Algebra,
-	Shape::Enum as Shape,
-};
-
-use crate::Support::Algebra::Count::Struct as Count;
-
 #[test]
 fn Fn() {
 	let F = Count;
@@ -22,3 +15,10 @@ fn Fn() {
 
 	assert_eq!(F.Fold(Shape::Many(4)), 4);
 }
+
+use Kernel::{
+	Algebra::Algebra,
+	Shape::Enum as Shape,
+};
+
+use crate::Support::Algebra::Count::Struct as Count;

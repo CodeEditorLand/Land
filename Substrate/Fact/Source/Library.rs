@@ -34,13 +34,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use proc_macro::TokenStream;
-use quote::quote;
-
 #[macro_use]
 mod Template;
-
-use syn::LitStr;
 
 mod Locate;
 
@@ -98,7 +93,6 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 
 #[cfg(test)]
 mod Requirements_Test {
-	use std::path::Path;
 
 	/// What is required of the Fact macros, each with the gate that decides
 	/// it.
@@ -162,4 +156,11 @@ mod Requirements_Test {
 		Projective::File::Gate::Fn(CrateDir, "Requirement.md", &Text)
 			.expect("current");
 	}
+
+	use std::path::Path;
 }
+
+use proc_macro::TokenStream;
+use quote::quote;
+
+use syn::LitStr;

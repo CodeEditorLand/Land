@@ -1,7 +1,5 @@
 //! # Connective::Test::Cfg::Capability_Name_Uses_The_Prefix
 
-use Compositional::Cfg::Cfg::Struct as Cfg;
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -9,3 +7,5 @@ fn Fn() {
 		"land_cap_window"
 	);
 }
+
+use Compositional::Cfg::Cfg::Struct as Cfg;

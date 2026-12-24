@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Generation::Effect::Validate
 
-use super::*;
-
 impl Enum {
 	pub fn Validate(&self) -> Result<(), String> {
 		match self {
@@ -39,3 +37,5 @@ impl Enum {
 		Ok(())
 	}
 }
+
+use super::*;

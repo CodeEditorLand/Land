@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `Cells_In_Path_Reads_A_Subtree_By_Range_Scan` case as authored.
 
-use LibraryStore::Inventory::S2;
-use LibraryStore::Contract::Schema;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Row = |ID:u64| {
@@ -78,3 +74,7 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use LibraryStore::Inventory::S2;
+use LibraryStore::Contract::Schema;
+use crate::Support::Shared::Scratch::Fn as Scratch;

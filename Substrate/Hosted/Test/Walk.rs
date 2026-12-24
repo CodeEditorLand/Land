@@ -24,8 +24,6 @@
 
 mod Support;
 
-use Hosted::Walk;
-
 #[test]
 fn Fn() {
 	let Root = crate::Support::Root::Fn("HostedWalk");
@@ -60,3 +58,5 @@ fn Fn() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+use Hosted::Walk;

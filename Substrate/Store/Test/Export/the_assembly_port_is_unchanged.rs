@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `the_assembly_port_is_unchanged` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Port = LibraryStore::Workflow::Port::Defaults()
@@ -29,3 +27,5 @@ fn Fn() {
 
 	assert_eq!(Port.Lifecycle, "Procedure/Assembly");
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

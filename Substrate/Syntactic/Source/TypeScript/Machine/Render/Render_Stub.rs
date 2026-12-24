@@ -1,39 +1,5 @@
 //! # Syntactic::TypeScript::Machine::Render::Render_Stub: Render_Stub
 
-use std::{collections::BTreeSet, path::Path};
-use oxc_allocator::Allocator;
-use oxc_ast::{
-	ast::{
-		Argument,
-		ArrayExpressionElement,
-		Declaration as OxcDeclaration,
-		Expression,
-		ObjectExpression,
-		ObjectPropertyKind,
-		Program,
-		PropertyKey,
-		Statement,
-		TSInterfaceBody,
-		TSLiteral,
-		TSSignature,
-		TSTupleElement,
-		TSType,
-		TSTypeAliasDeclaration,
-		TSTypeAnnotation,
-		TSTypeName,
-		TSTypeOperatorOperator,
-		TSTypeParameterInstantiation,
-		VariableDeclaration,
-	},
-	builder::AstBuilder,
-};
-use oxc_codegen::Codegen;
-use oxc_span::{GetSpan, SPAN, SourceType};
-
-use crate::TypeScript::Machine::Build::Build::Fn as Build;
-use crate::TypeScript::Machine::Render::Render_Program::Fn as Render_Program;
-use crate::TypeScript::Model as Model;
-
 /// Parse one stub module, replace its first declarator initialiser with the
 /// generated value and return the OXC-rendered text.
 pub(in crate::TypeScript::Machine) fn Fn(Stub:&str, Value:&Model::Value::Enum) -> Result<String, String> {
@@ -96,3 +62,37 @@ pub(in crate::TypeScript::Machine) fn Fn(Stub:&str, Value:&Model::Value::Enum) -
 
 	Ok(Render_Program(&Parsed.program))
 }
+
+use std::{collections::BTreeSet, path::Path};
+use oxc_allocator::Allocator;
+use oxc_ast::{
+	ast::{
+		Argument,
+		ArrayExpressionElement,
+		Declaration as OxcDeclaration,
+		Expression,
+		ObjectExpression,
+		ObjectPropertyKind,
+		Program,
+		PropertyKey,
+		Statement,
+		TSInterfaceBody,
+		TSLiteral,
+		TSSignature,
+		TSTupleElement,
+		TSType,
+		TSTypeAliasDeclaration,
+		TSTypeAnnotation,
+		TSTypeName,
+		TSTypeOperatorOperator,
+		TSTypeParameterInstantiation,
+		VariableDeclaration,
+	},
+	builder::AstBuilder,
+};
+use oxc_codegen::Codegen;
+use oxc_span::{GetSpan, SPAN, SourceType};
+
+use crate::TypeScript::Machine::Build::Build::Fn as Build;
+use crate::TypeScript::Machine::Render::Render_Program::Fn as Render_Program;
+use crate::TypeScript::Model as Model;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Emit::Route_Registration
 
-use super::*;
-
 /// The route registration list as generated Rust: `ROUTE_DIGEST`, `ROUTES` of
 /// `(command, handler, capability, state)` derived from authored
 /// `LibraryStore::Contract::Route` rows.
@@ -47,3 +45,5 @@ pub fn Fn(
 
 	Render_Header::Fn(Tokens, &Header_Asset::Fn(Route_Header_Text::Const))
 }
+
+use super::*;

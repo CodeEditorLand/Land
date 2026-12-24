@@ -8,8 +8,6 @@
 //!
 //! - Two nested keys only.
 
-use super::Script::Fn as Script;
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -17,3 +15,5 @@ fn Fn() {
 		"const X = { a: 3, b: { x: 2, y: 1 } };\n"
 	);
 }
+
+use super::Script::Fn as Script;

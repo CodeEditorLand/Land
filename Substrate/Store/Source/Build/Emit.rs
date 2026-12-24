@@ -17,14 +17,6 @@
 //!   build script.
 //! - No second token renderer.
 
-use std::path::{Path, PathBuf};
-
-use bbtree::unsync::BBTreeMap;
-use proc_macro2::{Ident, Span, TokenStream};
-use quote::quote;
-
-use Cell_Token::Trait as _;
-
 pub mod Cell_Token;
 
 pub mod Lookup_Source;
@@ -1065,3 +1057,11 @@ Registry! {
 		|Each:&crate::Projection::Index::Type| Each.Unique
 	)
 }
+
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::BBTreeMap;
+use proc_macro2::{Ident, Span, TokenStream};
+use quote::quote;
+
+use Cell_Token::Trait as _;

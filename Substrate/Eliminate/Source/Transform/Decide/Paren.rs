@@ -16,8 +16,6 @@
 //! - Treats an already parenthesised expression (`Expr::Paren`) as needing no
 //!   wrap.
 
-use syn::Expr;
-
 /// Whether the expression must be parenthesised when it becomes an operand.
 pub fn Need(E:&Expr) -> bool {
 	matches!(
@@ -42,3 +40,5 @@ pub fn Need(E:&Expr) -> bool {
 			| Expr::Assign(_)
 	)
 }
+
+use syn::Expr;

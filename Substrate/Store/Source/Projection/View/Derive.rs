@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::View::Derive
 
-use super::*;
-
 /// Fold the public families' projections into `View` rows: one view per
 /// family that declares a `Projection` - `ID` `Store/<Title>`, `Element`
 /// `Store`, `Reads` `[Family]`, `Output` `<Title>.md`, `Derivation`
@@ -31,3 +29,5 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

@@ -8,9 +8,9 @@
 //!
 //! - Empty only; no preloaded text.
 
-use super::Struct;
-
 impl Struct {
 	/// An empty builder.
 	pub fn New() -> Self { Self::default() }
 }
+
+use super::Struct;

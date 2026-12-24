@@ -1,5 +1,7 @@
 //! # Console::Test::Support::Lock: One lock for every test that reads or writes the process-global switches.
 
+pub static Const:Mutex<()> = Mutex::new(());
+
 use std::{
 	io::{Read, Write},
 	net::TcpListener,
@@ -19,5 +21,3 @@ use crate::Telemetry::Runtime::Session::Record::Fn as Record;
 use crate::Telemetry::Runtime::Transport::Post::Fn as Post;
 
 use crate::Test::Support::ServeOnce::Fn as Serve_Once;
-
-pub static Const:Mutex<()> = Mutex::new(());

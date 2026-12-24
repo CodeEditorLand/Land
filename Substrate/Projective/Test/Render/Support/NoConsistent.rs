@@ -1,5 +1,9 @@
 //! # Projective::Test::Render::Support::NoConsistent
 
+pub fn Fn(_:&Path) -> Result<Vec<(String, String)>, String> {
+	Ok(Vec::new())
+}
+
 use std::path::Path;
 use Projective::File::Digest_Of::Fn as Digest_Of;
 use Projective::Render::{
@@ -19,7 +23,3 @@ use crate::Support::ZeroCount::Fn as Zero_Count;
 use crate::Support::NoIds::Fn as No_Ids;
 use crate::Support::NoRows::Fn as No_Rows;
 use crate::Support::NoEval::Fn as No_Eval;
-
-pub fn Fn(_:&Path) -> Result<Vec<(String, String)>, String> {
-	Ok(Vec::new())
-}

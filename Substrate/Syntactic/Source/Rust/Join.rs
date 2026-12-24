@@ -1,7 +1,5 @@
 //! # Syntactic::Rust::Join: Join
 
-use syn::{Item, UseTree};
-
 /// One specifier from a prefix and a leaf.
 pub(in crate::Rust) fn Fn(Prefix:&[String], Leaf:&str) -> String {
 	if Prefix.is_empty() {
@@ -10,3 +8,5 @@ pub(in crate::Rust) fn Fn(Prefix:&[String], Leaf:&str) -> String {
 
 	format!("{}::{}", Prefix.join("::"), Leaf)
 }
+
+use syn::{Item, UseTree};

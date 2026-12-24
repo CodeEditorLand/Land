@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::Tree::Of
 
-use super::*;
-
 /// The tree one source module belongs to: `(ID, Prefix, Element)`.
 ///
 /// The convention is VSCode's own layout: `vs/workbench/contrib/<x>`,
@@ -101,3 +99,5 @@ pub fn Fn(Module:&str) -> Option<(String, String, String)> {
 
 	Found.filter(|(ID, Prefix, _)| !ID.is_empty() && !Prefix.ends_with('/'))
 }
+
+use super::*;

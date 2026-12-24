@@ -9,8 +9,6 @@
 //!
 //! - Fixed names: `Declared`, `Sorted`.
 
-use super::Enum;
-
 impl Enum {
 	/// The profile's name, as a schema-2 domain namespace spells it.
 	pub fn Name(&self) -> &'static str {
@@ -21,3 +19,5 @@ impl Enum {
 		}
 	}
 }
+
+use super::Enum;

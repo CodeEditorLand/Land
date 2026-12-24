@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Generation::Effect::Path
 
-use super::*;
-
 impl Enum {
 	pub fn Path(&self) -> Option<&str> {
 		match self {
@@ -15,3 +13,5 @@ impl Enum {
 		}
 	}
 }
+
+use super::*;

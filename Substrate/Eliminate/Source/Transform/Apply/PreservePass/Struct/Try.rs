@@ -1,10 +1,5 @@
 //! # Eliminate::Transform::Apply::PreservePass::Struct::Try: edit one eligible binding
 
-use crate::Transform::Decide::Eligible;
-use crate::Transform::Locate::{Edit, Find, Span};
-
-use super::Struct;
-
 impl<'a> Struct<'a> {
 	/// Build and apply the two edits for one eligible binding, or refuse it.
 	pub(super) fn Try(
@@ -182,3 +177,8 @@ impl<'a> Struct<'a> {
 		Edit::Fn::Fn(self.Working, &Edits)
 	}
 }
+
+use crate::Transform::Decide::Eligible;
+use crate::Transform::Locate::{Edit, Find, Span};
+
+use super::Struct;

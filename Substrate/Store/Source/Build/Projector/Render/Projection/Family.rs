@@ -9,8 +9,6 @@
 //!
 //! - One recipe arm; the dispatcher is `Projector::Render::Fn`.
 
-use std::path::Path;
-
 /// Renders the named family's projection through `Projective::Render::Family::Fn`.
 pub fn Fn(Store:&Path, Element:&str, Name:&str) -> Result<String, String> {
 	let One = crate::Foundation::Family::All::Fn()
@@ -22,3 +20,5 @@ pub fn Fn(Store:&Path, Element:&str, Name:&str) -> Result<String, String> {
 
 	Ok(Projective::Render::Family::Fn(Element, "working-tree", &One, &Rows))
 }
+
+use std::path::Path;

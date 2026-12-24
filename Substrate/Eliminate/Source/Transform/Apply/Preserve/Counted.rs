@@ -1,8 +1,5 @@
 //! # Eliminate::Transform::Apply::Preserve::Counted: the pass and its count
 
-use crate::Contract::{Options, Result};
-use crate::Transform::Apply::PreservePass;
-
 /// Inline single-use bindings and report how many were removed.
 ///
 /// # Errors
@@ -43,3 +40,6 @@ pub fn Fn(
 		false => Ok((None, 0)),
 	}
 }
+
+use crate::Contract::{Options, Result};
+use crate::Transform::Apply::PreservePass;

@@ -1,9 +1,5 @@
 //! # Syntactic::Test::Library::typescript_file_summarises_declarations
 
-use std::path::Path;
-
-use crate::Support::Walk::Fn as Walk;
-
 #[test]
 fn Fn() {
 	let Summary = Syntactic::TypeScript::Read::Fn::Fn(
@@ -32,3 +28,7 @@ const Gamma = 1;
 
 	assert_eq!(Summary.Imports, vec![String::from("./a"), String::from("./b")]);
 }
+
+use std::path::Path;
+
+use crate::Support::Walk::Fn as Walk;

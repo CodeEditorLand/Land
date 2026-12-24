@@ -1,9 +1,5 @@
 //! # Composite::Vocabulary::Export::Export::New: Export::New
 
-use super::Struct as Export;
-use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use crate::Vocabulary::Version::Version::Struct as Version;
-
 impl Export {
 	/// Build one export declaration.
 	pub fn New(
@@ -54,3 +50,7 @@ impl Export {
 		}
 	}
 }
+
+use super::Struct as Export;
+use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
+use crate::Vocabulary::Version::Version::Struct as Version;

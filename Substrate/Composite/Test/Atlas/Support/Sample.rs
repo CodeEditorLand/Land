@@ -1,7 +1,5 @@
 //! # Composite::Test::Atlas::Support::Sample: A small nested fixture.
 
-use Composite::Structure::Atlas::{Atlas::Struct as Atlas, Node::Struct as Node};
-
 pub fn Fn() -> Atlas {
 	Atlas::New(vec![
 		Node::New("Land", "Workspace", None, &[]),
@@ -21,3 +19,5 @@ pub fn Fn() -> Atlas {
 	])
 	.expect("sample atlas")
 }
+
+use Composite::Structure::Atlas::{Atlas::Struct as Atlas, Node::Struct as Node};

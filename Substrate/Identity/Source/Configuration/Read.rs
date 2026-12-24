@@ -35,11 +35,6 @@
 //! Implementation detail: `Unresolved`, `Declared`, `Variable`, `Optional`,
 //! `Features` and `Compiler` are used by `Fn` alone.
 
-use super::{
-	super::{Coverage, Domain, Inventory, Profile, Schema},
-	Struct,
-};
-
 mod Compiler;
 
 mod Declared;
@@ -114,3 +109,8 @@ pub fn Fn<Lookup:Fn(&str) -> Option<String>>(
 
 	Ok((Value, Coverage))
 }
+
+use super::{
+	super::{Coverage, Domain, Inventory, Profile, Schema},
+	Struct,
+};

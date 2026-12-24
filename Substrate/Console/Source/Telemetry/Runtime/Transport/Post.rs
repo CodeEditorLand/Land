@@ -1,23 +1,5 @@
 //! # Telemetry::Runtime::Transport::Post: Post
 
-use std::{
-	collections::hash_map::DefaultHasher,
-	hash::{Hash, Hasher},
-	io::{Read, Write},
-	net::{SocketAddr, TcpStream, ToSocketAddrs},
-	sync::{
-		Mutex,
-		OnceLock,
-		atomic::{AtomicI8, AtomicU64, Ordering},
-		mpsc,
-	},
-	time::{Duration, SystemTime, UNIX_EPOCH},
-};
-
-use crate::Telemetry::State::Counters::SENT::Const as SENT;
-use crate::Telemetry::State::Counters::FAILED::Const as FAILED;
-use crate::Telemetry::Runtime::Transport::Resolve::Fn as Resolve;
-
 /// One raw HTTP POST to the collector; returns whether it succeeded.
 pub(crate) fn Fn(Base:&str, Path:&str, Body:&str) -> bool {
 	let WithoutScheme = R!(Base.strip_prefix("http://") |> Or(Base));
@@ -92,3 +74,21 @@ pub(crate) fn Fn(Base:&str, Path:&str, Body:&str) -> bool {
 
 	true
 }
+
+use std::{
+	collections::hash_map::DefaultHasher,
+	hash::{Hash, Hasher},
+	io::{Read, Write},
+	net::{SocketAddr, TcpStream, ToSocketAddrs},
+	sync::{
+		Mutex,
+		OnceLock,
+		atomic::{AtomicI8, AtomicU64, Ordering},
+		mpsc,
+	},
+	time::{Duration, SystemTime, UNIX_EPOCH},
+};
+
+use crate::Telemetry::State::Counters::SENT::Const as SENT;
+use crate::Telemetry::State::Counters::FAILED::Const as FAILED;
+use crate::Telemetry::Runtime::Transport::Resolve::Fn as Resolve;

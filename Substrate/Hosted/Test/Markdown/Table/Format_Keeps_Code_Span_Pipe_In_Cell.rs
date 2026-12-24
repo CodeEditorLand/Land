@@ -5,8 +5,6 @@
 //! - `Markdown::Table::Format::Fn` MUST keep a bar inside a code span as part
 //!   of the cell.
 
-use Hosted::Markdown;
-
 /// `Markdown::Table::Format::Fn` keeps a bar inside a code span in its cell.
 #[test]
 fn Fn() {
@@ -16,3 +14,5 @@ fn Fn() {
 
 	assert_eq!(Out.lines().count(), 3);
 }
+
+use Hosted::Markdown;

@@ -1,10 +1,5 @@
 //! # Eliminate::Transform::Analyze::Safe::Check::Mentions: whether the expression mentions one of the names
 
-use syn::{
-	Expr,
-	visit::{self, Visit},
-};
-
 /// Whether the expression mentions one of the names.
 pub(in crate::Transform::Analyze::Safe) fn Fn(
 	E:&Expr,
@@ -38,3 +33,8 @@ pub(in crate::Transform::Analyze::Safe) fn Fn(
 
 	Walker.Found
 }
+
+use syn::{
+	Expr,
+	visit::{self, Visit},
+};

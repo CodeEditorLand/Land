@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Check::Diagnostic: one diagnostic produced by a check
 
-use super::*;
-
 /// One diagnostic produced by a check.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
@@ -17,3 +15,5 @@ pub struct Struct {
 }
 
 pub mod Key;
+
+use super::*;

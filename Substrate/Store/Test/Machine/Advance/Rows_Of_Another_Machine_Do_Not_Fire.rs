@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `Rows_Of_Another_Machine_Do_Not_Fire` case as authored.
 
-use LibraryStore::Lifecycle::Machine;
-use crate::Support::Lifecycle::Machine::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let Rows = vec![
@@ -38,3 +35,6 @@ fn Fn() {
 		"a Document row does not fire for Window: {Fault}"
 	);
 }
+
+use LibraryStore::Lifecycle::Machine;
+use crate::Support::Lifecycle::Machine::Row::Fn as Row;

@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `selection_defaults_equal_the_solver_on_default_rows` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Wanted = LibraryStore::Contract::Constraint::Defaults()
@@ -33,3 +31,5 @@ fn Fn() {
 
 	assert_eq!(Defaults[0].Host, "Desktop");
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

@@ -1,7 +1,5 @@
 //! # Constructive::Test::Binary::Support::Fixture::New
 
-use std::path::PathBuf;
-
 impl super::Struct {
 pub fn New(Name:&str) -> Self {
 		let Root = std::env::temp_dir()
@@ -14,3 +12,5 @@ pub fn New(Name:&str) -> Self {
 		Self { Root }
 	}
 }
+
+use std::path::PathBuf;

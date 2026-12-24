@@ -1,9 +1,5 @@
 //! # Constructive::Test::Binary::the_platform_executable_suffix_is_found
 
-use std::path::PathBuf;
-
-use crate::Support::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("suffix");
@@ -14,3 +10,7 @@ fn Fn() {
 
 	assert_eq!(Constructive::Requirement::Binary::Fn("Rest", &Fixture.Root, false), Found);
 }
+
+use std::path::PathBuf;
+
+use crate::Support::Fixture::Struct as Fixture;

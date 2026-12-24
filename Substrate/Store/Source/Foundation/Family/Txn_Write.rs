@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Family::Txn_Write
 
-use super::*;
-
 /// Run `Work` with this thread's active write transaction, opening one when
 /// none is active (the transaction commits when `Work` returns `Ok`).
 ///
@@ -26,3 +24,5 @@ pub fn Fn<T>(
 		})
 	})
 }
+
+use super::*;

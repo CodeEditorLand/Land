@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::Provider::Digest_For
 
-use super::*;
-
 /// SHA-256 over the provider's identity, kind, handler, mock, owner, state
 /// and checks.
 pub fn Fn(Each:&Type) -> String {
@@ -24,3 +22,5 @@ pub fn Fn(Each:&Type) -> String {
 		&Checks,
 	])
 }
+
+use super::*;

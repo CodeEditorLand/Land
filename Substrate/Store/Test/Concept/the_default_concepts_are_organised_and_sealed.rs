@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `the_default_concepts_are_organised_and_sealed` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Knowledge::Concept;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let At = Scratch("defaults");
@@ -30,3 +26,7 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Knowledge::Concept;
+use crate::Support::Shared::Scratch::Fn as Scratch;

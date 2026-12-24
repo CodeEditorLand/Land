@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `admission_requires_provenance` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("admit");
@@ -53,3 +51,5 @@ fn Fn() {
 
 	assert_eq!(Admitted_Only.len(), 1, "the admitted view lists it");
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

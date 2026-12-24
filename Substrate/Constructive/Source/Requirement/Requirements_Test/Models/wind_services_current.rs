@@ -1,13 +1,5 @@
 //! # Constructive::Requirement::Requirements_Test::wind_services_current
 
-use std::path::{Path, PathBuf};
-use Store::Build::Model;
-use crate::Requirement::Declaration::Records::Fn as Records;
-use crate::Requirement::Declaration::Table::Spec::Const as Spec;
-
-use crate::Requirement::Requirements_Test::Support::StoreLock::Fn as Store_Lock;
-use crate::Requirement::Requirements_Test::Support::Files::Fn as Files;
-
 #[test]
 fn Fn() {
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
@@ -31,3 +23,11 @@ fn Fn() {
 		 <store> Wind Element/Wind`"
 	);
 }
+
+use std::path::{Path, PathBuf};
+use Store::Build::Model;
+use crate::Requirement::Declaration::Records::Fn as Records;
+use crate::Requirement::Declaration::Table::Spec::Const as Spec;
+
+use crate::Requirement::Requirements_Test::Support::StoreLock::Fn as Store_Lock;
+use crate::Requirement::Requirements_Test::Support::Files::Fn as Files;

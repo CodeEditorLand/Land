@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `plan_refuses_an_empty_profile_and_a_retire_only_port` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Port = LibraryStore::Workflow::Port::Defaults()
@@ -35,3 +33,5 @@ fn Fn() {
 
 	assert_eq!(Fault, "port `Procedure/Retire` declares no steps");
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

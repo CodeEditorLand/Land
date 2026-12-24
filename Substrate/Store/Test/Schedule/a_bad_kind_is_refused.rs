@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `a_bad_kind_is_refused` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Schedule;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Schedule::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("refuse");
@@ -21,3 +16,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Schedule;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Flow::Schedule::Row::Fn as Row;

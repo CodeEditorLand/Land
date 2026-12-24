@@ -11,8 +11,6 @@
 //!
 //! - Runs inside the caller's transaction (`Family::Txn`).
 
-use std::path::Path;
-
 /// Derive the active selection and record the reduction.
 pub fn Fn(Store:&Path) -> Result<String, String> {
 	let Wanted = crate::Contract::Constraint::Read(Store)?
@@ -44,3 +42,5 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		Row.Composition, Row.Host, Seq
 	))
 }
+
+use std::path::Path;

@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `an_export_step_refuses_an_unknown_outcome_by_name` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("outcome");
@@ -30,3 +27,6 @@ fn Fn() {
 		"an empty outcome is refused at write"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Export::Step::Fn as Step;

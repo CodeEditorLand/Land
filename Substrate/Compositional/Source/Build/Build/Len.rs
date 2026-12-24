@@ -1,7 +1,5 @@
 //! # Build::Build::Len: Build::Len
 
-use super::Struct as Build;
-
 impl Build {
 	/// Number of recorded directives across every category.
 	pub fn Len(&self) -> usize {
@@ -13,3 +11,5 @@ impl Build {
 			+ self.Warning.len()
 	}
 }
+
+use super::Struct as Build;

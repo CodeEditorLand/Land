@@ -1,10 +1,5 @@
 //! # Syntactic::TypeScript::Model::Source: Source
 
-use std::collections::BTreeSet;
-
-use crate::TypeScript::Model::Declare::Import::Struct as Import;
-use crate::TypeScript::Model::Declare::Declaration::Struct as Declaration;
-
 pub mod Check;
 
 pub mod Check_All;
@@ -22,3 +17,8 @@ pub struct Struct {
 	/// The module's declarations.
 	pub Declarations:Vec<Declaration>,
 }
+
+use std::collections::BTreeSet;
+
+use crate::TypeScript::Model::Declare::Import::Struct as Import;
+use crate::TypeScript::Model::Declare::Declaration::Struct as Declaration;

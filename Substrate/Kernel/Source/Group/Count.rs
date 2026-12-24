@@ -8,9 +8,9 @@
 //!
 //! - Reads the vector length only.
 
-use super::Struct;
-
 impl<T> Struct<T> {
 	/// How many items the group holds.
 	pub fn Count(&self) -> usize { self.Item.len() }
 }
+
+use super::Struct;

@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `a_bad_status_is_refused` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Knowledge::Concept;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let At = Scratch("status");
@@ -22,3 +18,7 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Knowledge::Concept;
+use crate::Support::Shared::Scratch::Fn as Scratch;

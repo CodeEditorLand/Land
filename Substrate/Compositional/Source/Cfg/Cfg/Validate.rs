@@ -1,7 +1,5 @@
 //! # Cfg::Cfg::Validate: Cfg::Validate
 
-use super::Struct as Cfg;
-
 impl Cfg {
 	/// Check that no flag name or value contains a line break or tab.
 	pub fn Validate(&self) -> Result<(), String> {
@@ -27,3 +25,5 @@ impl Cfg {
 		Ok(())
 }
 }
+
+use super::Struct as Cfg;

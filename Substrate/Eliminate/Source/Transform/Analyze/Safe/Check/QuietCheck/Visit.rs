@@ -1,12 +1,5 @@
 //! # Eliminate::Transform::Analyze::Safe::Check::QuietCheck::Visit: the quietness walk
 
-use syn::visit::{self, Visit};
-
-use crate::Transform::Analyze::Splice::BorrowMethod;
-
-use super::super::Mentions;
-use super::Struct;
-
 impl<'ast> Visit<'ast> for Struct<'_> {
 	fn visit_expr_assign(&mut self, Node:&'ast syn::ExprAssign) {
 		match Mentions::Fn(&Node.left, self.Names) {
@@ -111,3 +104,10 @@ impl<'ast> Visit<'ast> for Struct<'_> {
 		visit::visit_macro(self, Node);
 	}
 }
+
+use syn::visit::{self, Visit};
+
+use crate::Transform::Analyze::Splice::BorrowMethod;
+
+use super::super::Mentions;
+use super::Struct;

@@ -1,9 +1,5 @@
 //! # Tabular::Test::Table::Every_Table_Is_Typed_Named_And_Unique
 
-use std::collections::BTreeSet;
-use redb::TableHandle;
-use Tabular::Storage::Table;
-
 macro_rules! Table_Pairs {
 	($(($Name:ident, $Table:expr)),* $(,)?) => {
 		vec![$( (stringify!($Name), $Table) ),*]
@@ -138,3 +134,7 @@ fn Fn() {
 		assert!(Seen.insert(Name.to_string()), "duplicate table name {Name}");
 	}
 }
+
+use std::collections::BTreeSet;
+use redb::TableHandle;
+use Tabular::Storage::Table;

@@ -1,9 +1,5 @@
 //! # Eliminate::Transform::Analyze::Safe::Quiet: the statements leave the free names alone
 
-use syn::{Expr, Stmt, visit::Visit};
-
-use super::Support::Check::{FreeNames, QuietCheck};
-
 /// Whether the intervening statements neither write nor shadow a free name of
 /// the initialiser.
 pub fn Fn(E:&Expr, Stmts:&[Stmt]) -> bool {
@@ -21,3 +17,7 @@ pub fn Fn(E:&Expr, Stmts:&[Stmt]) -> bool {
 
 	Check.Quiet
 }
+
+use syn::{Expr, Stmt, visit::Visit};
+
+use super::Support::Check::{FreeNames, QuietCheck};

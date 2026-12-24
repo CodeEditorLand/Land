@@ -1,7 +1,5 @@
 //! # LibraryStore::Runtime::Junction::Resolve
 
-use super::*;
-
 /// Resolve one need against an already-read artefact table.
 pub(super) fn Fn(
 	Store:&Path,
@@ -72,3 +70,5 @@ pub(super) fn Fn(
 		},
 	}
 }
+
+use super::*;

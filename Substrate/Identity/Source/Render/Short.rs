@@ -9,8 +9,6 @@
 //!
 //! - Private to `Render`; slices the key text, never parses it.
 
-use super::super::Digest;
-
 /// The display width of a build key, or the key itself when it is shorter.
 pub(super) fn Fn(Build:&Digest::Type) -> &str {
 	let Text = Build.Text();
@@ -21,3 +19,5 @@ pub(super) fn Fn(Build:&Digest::Type) -> &str {
 		false => Text,
 	}
 }
+
+use super::super::Digest;

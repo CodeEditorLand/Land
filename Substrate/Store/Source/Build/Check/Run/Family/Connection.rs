@@ -11,13 +11,6 @@
 //!
 //! - Reads the `Connection` and `Reducer` rows.
 
-use std::path::Path;
-
-use bbtree::unsync::BBTreeMap;
-
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
-
 /// Connections name real reducers and stay acyclic.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let mut Out:Vec<Diagnostic> = Vec::new();
@@ -134,3 +127,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	Ok(Out)
 }
+
+use std::path::Path;
+
+use bbtree::unsync::BBTreeMap;
+
+use super::super::super::super::Diagnostic::Struct as Diagnostic;
+use super::super::super::super::One::Fn as One;

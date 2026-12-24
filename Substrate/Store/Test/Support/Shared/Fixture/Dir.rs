@@ -4,10 +4,6 @@
 //!
 //! - `Dir(<Relative>)` creates and returns `<Root>/<Relative>` as a directory.
 
-use std::path::PathBuf;
-
-use super::Struct;
-
 impl Struct {
 	/// Create and return `<Root>/<Relative>` as a directory.
 	///
@@ -22,3 +18,7 @@ impl Struct {
 		At
 	}
 }
+
+use std::path::PathBuf;
+
+use super::Struct;

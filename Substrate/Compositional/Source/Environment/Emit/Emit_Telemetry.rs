@@ -1,12 +1,5 @@
 //! # Environment::Emit::Emit_Telemetry: Emit_Telemetry
 
-use std::path::{Path, PathBuf};
-
-use bbtree::unsync::{BBTreeMap, BBTreeSet};
-use quote::quote;
-
-use crate::Build::Build::Struct as Build;
-
 
 
 /// Emit the OTLP telemetry sentinel values as `cargo:rustc-env` with defaults.
@@ -35,3 +28,10 @@ pub fn Fn(
 
 	Directives.Set("Trace", &TraceFilter);
 }
+
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
+use quote::quote;
+
+use crate::Build::Build::Struct as Build;

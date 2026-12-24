@@ -2,13 +2,6 @@
 //!
 //! struct between the declaration and the log line.
 
-use crate::Contract::Options;
-
-use crate::Transform::Test::Support::Transform::Fn as Transform;
-use crate::Transform::Test::Support::Normalise::Fn as Normalise;
-use crate::Transform::Test::Support::AssertEliminates::Fn as AssertEliminates;
-use crate::Transform::Test::Support::AssertUnchanged::Fn as AssertUnchanged;
-
 #[test]
 fn DisplayCloneKeptWhenOriginalMovedFirst() {
 	AssertUnchanged(
@@ -34,3 +27,10 @@ fn DisplayCloneKeptWhenOriginalMovedFirst() {
 		"#,
 	);
 }
+
+use crate::Contract::Options;
+
+use crate::Transform::Test::Support::Transform::Fn as Transform;
+use crate::Transform::Test::Support::Normalise::Fn as Normalise;
+use crate::Transform::Test::Support::AssertEliminates::Fn as AssertEliminates;
+use crate::Transform::Test::Support::AssertUnchanged::Fn as AssertUnchanged;

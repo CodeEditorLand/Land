@@ -9,12 +9,6 @@
 //!
 //! - Word and substring watches only.
 
-use Evidential::Record::Word::Enum::Enum as Word;
-
-use Pulse::Capture::Ring::Struct as Ring;
-
-use Pulse::Record::Watch::Struct as Watch;
-
 #[test]
 fn Fn() {
 	let mut Each = Ring::New(4);
@@ -34,3 +28,9 @@ fn Fn() {
 
 	assert_eq!(Each.Matching(&ByText)[0].Word, Word::Fail);
 }
+
+use Evidential::Record::Word::Enum::Enum as Word;
+
+use Pulse::Capture::Ring::Struct as Ring;
+
+use Pulse::Record::Watch::Struct as Watch;

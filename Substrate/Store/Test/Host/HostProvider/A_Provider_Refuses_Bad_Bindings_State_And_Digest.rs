@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `A_Provider_Refuses_Bad_Bindings_State_And_Digest` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::HostProvider::Provider::Fn as Provider;
-
 #[test]
 fn Fn() {
 	let mut Each = Provider();
@@ -43,3 +38,8 @@ fn Fn() {
 
 	assert!(Host::Dispersion::Provider::Validate(Path::new(""), &Each).is_err());
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Host;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Interface::HostProvider::Provider::Fn as Provider;

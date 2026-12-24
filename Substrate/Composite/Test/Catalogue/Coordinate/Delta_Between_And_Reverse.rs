@@ -1,23 +1,5 @@
 //! # Composite::Test::Catalogue::Delta_Between_And_Reverse
 
-use Composite::{
-	Foundation::{
-		Coordinate::Coordinate::Struct as Coordinate,
-		Delta::Delta::Enum as Delta,
-		Seal,
-	},
-	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
-	Structure::Level::Level::Enum as Level,
-	Vocabulary::{
-		Catalogue::{self, Division::Enum as Division},
-		Predicate::{
-			Compose::{All, Any, Not},
-			Contract::Predicate::Trait as Predicate,
-			Match::{Contains, Equals, Prefix, Suffix},
-		},
-	},
-};
-
 #[test]
 fn Fn() {
 	assert_eq!(Delta::Between("a", "a"), Delta::<&str>::Unchanged);
@@ -46,3 +28,21 @@ fn Fn() {
 
 	assert!(Delta::Removed("x").Changed());
 }
+
+use Composite::{
+	Foundation::{
+		Coordinate::Coordinate::Struct as Coordinate,
+		Delta::Delta::Enum as Delta,
+		Seal,
+	},
+	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
+	Structure::Level::Level::Enum as Level,
+	Vocabulary::{
+		Catalogue::{self, Division::Enum as Division},
+		Predicate::{
+			Compose::{All, Any, Not},
+			Contract::Predicate::Trait as Predicate,
+			Match::{Contains, Equals, Prefix, Suffix},
+		},
+	},
+};

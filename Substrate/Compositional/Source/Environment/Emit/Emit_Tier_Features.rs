@@ -1,12 +1,5 @@
 //! # Environment::Emit::Emit_Tier_Features: Emit_Tier_Features
 
-use std::path::{Path, PathBuf};
-
-use bbtree::unsync::{BBTreeMap, BBTreeSet};
-use quote::quote;
-
-use crate::Build::Build::Struct as Build;
-
 
 
 /// Emit Cargo feature cfgs from the resolved `Tier*` values and the feature
@@ -51,3 +44,10 @@ pub fn Fn(
 		}
 	}
 }
+
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
+use quote::quote;
+
+use crate::Build::Build::Struct as Build;

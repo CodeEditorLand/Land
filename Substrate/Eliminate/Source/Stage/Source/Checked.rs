@@ -1,8 +1,5 @@
 //! # Eliminate::Stage::Source::Checked: the entry point with the script guard
 
-use crate::Contract::{Options, Result};
-use crate::Stage::TypeScript;
-
 /// Inline the text by the file extension with the script error-count guard.
 ///
 /// # Errors
@@ -39,3 +36,6 @@ pub fn Fn(
 		None => Ok(None),
 	}
 }
+
+use crate::Contract::{Options, Result};
+use crate::Stage::TypeScript;

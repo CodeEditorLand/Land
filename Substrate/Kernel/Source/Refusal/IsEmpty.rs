@@ -8,9 +8,9 @@
 //!
 //! - Reads the detail only.
 
-use super::Struct;
-
 impl Struct {
 	/// Whether the detail is empty.
 	pub fn Is_Empty(&self) -> bool { self.Detail.is_empty() }
 }
+
+use super::Struct;

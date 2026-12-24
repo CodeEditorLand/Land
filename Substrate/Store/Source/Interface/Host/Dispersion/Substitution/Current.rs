@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Host::Dispersion::Substitution::Current
 
-use super::*;
-
 /// The active substitution for one contract, if exactly one is active; two
 /// active swaps refuse by name.
 pub fn Fn<'a>(
@@ -22,3 +20,5 @@ pub fn Fn<'a>(
 	)?
 	.copied())
 }
+
+use super::*;

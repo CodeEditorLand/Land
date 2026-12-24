@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Host::Dispersion::Substitution::Swap
 
-use super::*;
-
 /// Derive the reverse row for a rollback: `From` and `To` swapped, state
 /// `Rollback`, a `~rollback` id suffix and a recomputed digest. The original
 /// row is untouched, so the swap stays reversible.
@@ -26,3 +24,5 @@ pub fn Fn(One:&Type) -> Type {
 
 	Out
 }
+
+use super::*;

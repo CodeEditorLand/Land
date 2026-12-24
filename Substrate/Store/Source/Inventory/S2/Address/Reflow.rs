@@ -17,8 +17,6 @@
 //! - No runtime repair outside the reflow.
 //! - A row with no path cells: cover is empty.
 
-use crate::Inventory::S2;
-
 /// The outcome of reflowing a batch: the resealed rows and how many changed.
 pub struct Outcome {
 	pub Sequences:Vec<S2::Family::Sequence::Type>,
@@ -56,4 +54,4 @@ pub mod Stale_Flows;
 #[path = "Reflow/All.rs"]
 pub mod All;
 
-
+use crate::Inventory::S2;

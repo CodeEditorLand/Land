@@ -1,5 +1,9 @@
 //! # Lexical::Test::Table::Support::CompileSource
 
+pub fn Fn(Source:&str) -> Table::Struct {
+	Compile::Fn::Fn(&format!("L! {{\n{Source}\n}}")).expect("compiles")
+}
+
 use proc_macro2::TokenStream;
 use Lexical::{
 	Lexeme::Render,
@@ -7,7 +11,3 @@ use Lexical::{
 };
 
 use crate::Support::Pieces::Fn as Pieces;
-
-pub fn Fn(Source:&str) -> Table::Struct {
-	Compile::Fn::Fn(&format!("L! {{\n{Source}\n}}")).expect("compiles")
-}

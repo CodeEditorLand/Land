@@ -1,7 +1,5 @@
 //! # LibraryStore::Contract::Capability::Defaults_Decl
 
-use super::*;
-
 /// The authored capabilities of the current compositions.
 pub(super) fn Fn() -> Vec<Type> {
 	vec![
@@ -67,3 +65,5 @@ pub(super) fn Fn() -> Vec<Type> {
 		},
 	]
 }
+
+use super::*;

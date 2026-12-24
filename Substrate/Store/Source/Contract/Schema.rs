@@ -13,11 +13,6 @@
 //! - A hole is explicit and blocking, never a guess.
 //! - Evidence and model together; no separate declaration list.
 
-use std::path::Path;
-
-use serde::{Deserialize, Serialize};
-use Tabular::Storage::Table;
-
 /// One member of a declaration.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Member {
@@ -93,3 +88,7 @@ Family! {
 	Message: "every schema names its id, kind, name, module, members, holes and derivation",
 }
 
+use std::path::Path;
+
+use serde::{Deserialize, Serialize};
+use Tabular::Storage::Table;

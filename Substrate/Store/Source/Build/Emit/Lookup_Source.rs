@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Emit::Lookup_Source: the tokens of a registry lookup
 
-use quote::quote;
-
 /// Declare a registry emitter: `$Name(Rows)` renders `DIGEST` (over the
 /// `|`-joined cells), `COUNT`, `ALL:&[$Tuple]` built from the column
 /// expressions `$Columns` (evaluated with `Each` in scope) and the extra
@@ -38,5 +36,7 @@ macro_rules! Lookup_Source {
 		quote! {}
 	};
 }
+
+use quote::quote;
 
 pub(crate) use Lookup_Source;

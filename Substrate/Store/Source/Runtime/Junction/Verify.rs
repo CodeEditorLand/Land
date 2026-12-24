@@ -1,7 +1,5 @@
 //! # LibraryStore::Runtime::Junction::Verify
 
-use super::*;
-
 /// Check that the bytes at one record's address still hash to its digest.
 ///
 /// The stored address is located against the Land root - the same root
@@ -25,3 +23,5 @@ pub(super) fn Fn(Store:&Path, One:&crate::Runtime::Publish::Published::Struct) -
 
 	Ok(())
 }
+
+use super::*;

@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `an_export_step_refuses_an_empty_id_or_profile` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("identity");
@@ -36,3 +33,6 @@ fn Fn() {
 		"an empty procedure is refused at write"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Export::Step::Fn as Step;

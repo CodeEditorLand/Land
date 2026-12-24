@@ -17,8 +17,6 @@
 //! - Does not interpret `Unsupported`; it is never a prefix and never a
 //!   rejection.
 
-use super::{Enum as Predicate, Evaluation};
-
 /// Evaluate one form against one method name.
 pub fn Fn(Form:&Predicate, Method:&str) -> Evaluation::Enum {
 	match Form {
@@ -107,3 +105,5 @@ pub fn Fn(Form:&Predicate, Method:&str) -> Evaluation::Enum {
 		Predicate::Unsupported(_) => Evaluation::Enum::Unknown,
 	}
 }
+
+use super::{Enum as Predicate, Evaluation};

@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `A_Complete_Rule_Is_Accepted` case as authored.
 
-use std::path::Path;
-use LibraryStore::Projection::Probe;
-use LibraryStore::Projection::Rule;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Projection::Rule::Rule_Row::Fn as Rule_Row;
-
 #[test]
 fn Fn() {
 	let Each = Rule_Row(
@@ -21,3 +15,9 @@ fn Fn() {
 
 	assert!(Rule::Validate::Fn(Path::new(""), &Each).is_ok());
 }
+
+use std::path::Path;
+use LibraryStore::Projection::Probe;
+use LibraryStore::Projection::Rule;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Projection::Rule::Rule_Row::Fn as Rule_Row;

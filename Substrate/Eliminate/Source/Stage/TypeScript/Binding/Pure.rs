@@ -1,7 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Binding::Pure: a literal, a name or a member read of one
 
-use oxc_ast::ast::Expression;
-
 /// Whether the initialiser is a literal, a name or a member read of one: it
 /// can move past other statements without reordering an effect.
 pub(in crate::Stage::TypeScript) fn Fn(E:&Expression) -> bool {
@@ -25,3 +23,5 @@ pub(in crate::Stage::TypeScript) fn Fn(E:&Expression) -> bool {
 		_ => false,
 	}
 }
+
+use oxc_ast::ast::Expression;

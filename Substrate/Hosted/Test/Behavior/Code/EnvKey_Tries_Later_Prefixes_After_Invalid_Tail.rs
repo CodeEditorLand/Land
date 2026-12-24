@@ -5,8 +5,6 @@
 //! - `Code::EnvKey::Fn` MUST try every prefix when an earlier prefix matches
 //!   but its tail is invalid.
 
-use Hosted::Code;
-
 /// `Code::EnvKey::Fn` tries every prefix when an earlier prefix matches but
 /// its tail is invalid.
 #[test]
@@ -17,3 +15,5 @@ fn Fn() {
 
 	assert!(Code::EnvKey::Fn("API_1", &["API", "API_"]));
 }
+
+use Hosted::Code;

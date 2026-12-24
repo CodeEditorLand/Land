@@ -1,10 +1,5 @@
 //! # Eliminate::Stage::Emit::Form::Transform: transform by extension, then stamp
 
-use std::path::Path;
-
-use crate::Contract::{Options, Result};
-use crate::Stage::TypeScript;
-
 /// Transform by extension, then stamp provenance.
 pub(super) fn Fn(
 	At:&Path,
@@ -69,3 +64,8 @@ pub(super) fn Fn(
 
 	Ok(super::Stamp::Fn(At, Formed, Producer, Language.is_some()))
 }
+
+use std::path::Path;
+
+use crate::Contract::{Options, Result};
+use crate::Stage::TypeScript;

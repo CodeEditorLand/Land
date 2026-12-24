@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Family::Set_Digest
 
-use super::*;
-
 /// The seal of a row set: SHA-256 over `ID|Digest` lines sorted by `ID`.
 pub fn Fn<T>(
 	Rows:&[T],
@@ -19,3 +17,5 @@ pub fn Fn<T>(
 
 	Projective::File::Digest_Of::Fn(&Lines.join("\n"))
 }
+
+use super::*;

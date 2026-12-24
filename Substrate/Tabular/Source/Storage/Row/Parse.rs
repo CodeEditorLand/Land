@@ -1,10 +1,5 @@
 //! # Tabular::Storage::Row::Parse: Parse
 
-use rayon::prelude::*;
-use redb::{ReadTransaction, ReadableTable, TableDefinition};
-
-use crate::Storage::Row::Bytes::Fn as Bytes;
-
 /// Parse every row on the pool, keeping the table's order.
 ///
 /// `Fault` is the caller's own wording for a row that will not parse, so a
@@ -28,3 +23,8 @@ where
 
 	Row.into_par_iter().map(|(Key, Bytes)| Fault(&Key, &Bytes)).collect()
 }
+
+use rayon::prelude::*;
+use redb::{ReadTransaction, ReadableTable, TableDefinition};
+
+use crate::Storage::Row::Bytes::Fn as Bytes;

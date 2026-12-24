@@ -1,8 +1,5 @@
 //! # Composite::Structure::Atlas::Node::New: Node::New
 
-use super::Struct as Node;
-use crate::Structure::Atlas::Attributes::Fn as Attributes;
-
 impl Node {
 	/// Build one node with sorted attributes.
 	pub fn New(
@@ -32,3 +29,6 @@ impl Node {
 		}
 	}
 }
+
+use super::Struct as Node;
+use crate::Structure::Atlas::Attributes::Fn as Attributes;

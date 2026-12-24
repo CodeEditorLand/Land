@@ -1,7 +1,5 @@
 //! # Composite::Material::Assembly::Nested: Assembly::Nested
 
-use super::Struct as Assembly;
-
 impl Assembly {
 	/// Add a nested assembly name.
 	pub fn Nested(&mut self, Name:&str) -> &mut Self {
@@ -10,3 +8,5 @@ impl Assembly {
 		self
 	}
 }
+
+use super::Struct as Assembly;

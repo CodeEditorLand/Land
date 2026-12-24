@@ -1,7 +1,5 @@
 //! # Graph::Vocabulary::Edge::Name: Edge::Name
 
-use super::Enum as Edge;
-
 impl Edge {
 	/// The variant's declared literal.
 	pub fn Name(&self) -> &'static str {
@@ -26,3 +24,5 @@ impl Edge {
 		}
 	}
 }
+
+use super::Enum as Edge;

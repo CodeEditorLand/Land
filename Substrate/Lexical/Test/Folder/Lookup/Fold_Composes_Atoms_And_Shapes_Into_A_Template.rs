@@ -1,5 +1,30 @@
 //! # Lexical::Test::Folder::Fold_Composes_Atoms_And_Shapes_Into_A_Template
 
+#[test]
+fn Fn() {
+	let Parsed = Parse(
+		r#"
+		atom Key(Key) = quote { #Input.get(#Key) };
+		shape Inner(X) = X |> Key("inner");
+		shape Outer(X, K) = X |> Inner |> Key(K);
+	"#,
+	);
+
+	let (Atom, Shape) = Split(&Parsed);
+
+	let Folder = Folder::New(&Atom, &Shape);
+
+	assert_eq!(
+		Render::Text::Fn(&Folder.Fold(Shape[0]).expect("inner folds")),
+		"(#X).get(\"inner\")"
+	);
+
+	assert_eq!(
+		Render::Text::Fn(&Folder.Fold(Shape[1]).expect("outer folds")),
+		"(#X).get(\"inner\").get(#K)"
+	);
+}
+
 use proc_macro2::{Span, TokenStream};
 use Lexical::{
 	Declare::{
@@ -34,28 +59,3 @@ use crate::Support::Parse::Fn as Parse;
 use crate::Support::Word::Fn as Word;
 use crate::Support::Punct::Fn as Punct;
 use crate::Support::Split::Fn as Split;
-
-#[test]
-fn Fn() {
-	let Parsed = Parse(
-		r#"
-		atom Key(Key) = quote { #Input.get(#Key) };
-		shape Inner(X) = X |> Key("inner");
-		shape Outer(X, K) = X |> Inner |> Key(K);
-	"#,
-	);
-
-	let (Atom, Shape) = Split(&Parsed);
-
-	let Folder = Folder::New(&Atom, &Shape);
-
-	assert_eq!(
-		Render::Text::Fn(&Folder.Fold(Shape[0]).expect("inner folds")),
-		"(#X).get(\"inner\")"
-	);
-
-	assert_eq!(
-		Render::Text::Fn(&Folder.Fold(Shape[1]).expect("outer folds")),
-		"(#X).get(\"inner\").get(#K)"
-	);
-}

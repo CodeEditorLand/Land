@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Discard::Is_Null_Value: whether an expression is a null value
 
-use super::Path_Ends;
-
 /// Whether the expression is `Value::Null` or `json!(null)`.
 pub(in super::super) fn Fn(Expr:&syn::Expr) -> bool {
 	match Expr {
@@ -15,3 +13,5 @@ pub(in super::super) fn Fn(Expr:&syn::Expr) -> bool {
 		_ => false,
 	}
 }
+
+use super::Path_Ends;

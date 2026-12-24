@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `Shapes_In_Path_Selects_A_Module_And_A_Declaration` case as authored.
 
-use LibraryStore::Inventory::S2;
-use LibraryStore::Contract::Schema;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Inventory::S2Query::Decl::Fn as Decl;
-
 #[test]
 fn Fn() {
 	let Schemas = vec![
@@ -48,3 +43,8 @@ fn Fn() {
 
 	assert!(Missing.is_empty());
 }
+
+use LibraryStore::Inventory::S2;
+use LibraryStore::Contract::Schema;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Inventory::S2Query::Decl::Fn as Decl;

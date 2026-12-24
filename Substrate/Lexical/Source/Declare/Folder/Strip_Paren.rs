@@ -10,10 +10,6 @@
 //! - Keeps emitted expressions from growing redundant parentheses.
 //! - One pair only.
 
-use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Lexeme::Piece::Text::Trim::Fn as Trim;
-
 /// Drop one redundant outer parenthesis pair around an accumulated input.
 pub fn Fn(Input:&[Piece]) -> Vec<Piece> {
 	let Trimmed = Trim(Input);
@@ -28,3 +24,7 @@ pub fn Fn(Input:&[Piece]) -> Vec<Piece> {
 
 	Trimmed
 }
+
+use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
+use crate::Lexeme::Piece::Enum as Piece;
+use crate::Lexeme::Piece::Text::Trim::Fn as Trim;

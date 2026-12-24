@@ -1,9 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Tests::ExportedDefaultKept: A default export by name is skipped as well.
 
-use crate::Stage::TypeScript::*;
-
-use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;
-
 #[test]
 fn Fn() {
 	assert!(
@@ -11,3 +7,7 @@ fn Fn() {
 		"default export read must not inline"
 	);
 }
+
+use crate::Stage::TypeScript::*;
+
+use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;

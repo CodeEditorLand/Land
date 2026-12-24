@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `an_empty_host_is_refused` case as authored.
 
-use crate::Support::Contract::Selection::Wanted::Fn as Wanted;
-use crate::Support::Contract::Selection::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let (Compositions, Capabilities) = Row();
@@ -20,3 +17,6 @@ fn Fn() {
 
 	assert!(Error.contains("host"), "error names the missing host: {Error}");
 }
+
+use crate::Support::Contract::Selection::Wanted::Fn as Wanted;
+use crate::Support::Contract::Selection::Row::Fn as Row;

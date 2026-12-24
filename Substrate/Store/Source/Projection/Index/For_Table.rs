@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::Index::For_Table
 
-use super::*;
-
 /// One table's indexes, ordered by `Name`.
 pub fn Fn(
 	Store:&std::path::Path,
@@ -14,3 +12,5 @@ pub fn Fn(
 		|Each| Each.Name.clone(),
 	))
 }
+
+use super::*;

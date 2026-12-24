@@ -4,13 +4,6 @@
 //!
 //! - `Fn` pins the `an_event_write_leaves_no_rows_behind` case as authored.
 
-use std::path::PathBuf;
-use redb::TableDefinition;
-use LibraryStore::Foundation::Family;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Foundation::Event::Probe::Const as Probe;
-use crate::Support::Foundation::Event::Write::Fn as Write;
-
 #[test]
 fn Fn() {
 	let At = Scratch("event");
@@ -25,3 +18,10 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use redb::TableDefinition;
+use LibraryStore::Foundation::Family;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Foundation::Event::Probe::Const as Probe;
+use crate::Support::Foundation::Event::Write::Fn as Write;

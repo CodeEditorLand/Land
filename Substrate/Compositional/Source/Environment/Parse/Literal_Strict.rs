@@ -1,14 +1,5 @@
 //! # Environment::Parse::Literal_Strict: Literal_Strict
 
-use std::path::{Path, PathBuf};
-
-use bbtree::unsync::{BBTreeMap, BBTreeSet};
-use quote::quote;
-
-use crate::Build::Build::Struct as Build;
-
-use crate::Environment::Parse::Unescape_Strict::Fn as Unescape_Strict;
-
 pub(in crate::Environment) fn Fn(
 	At:&Path,
 
@@ -86,3 +77,12 @@ pub(in crate::Environment) fn Fn(
 
 	Ok(Value.to_string())
 }
+
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
+use quote::quote;
+
+use crate::Build::Build::Struct as Build;
+
+use crate::Environment::Parse::Unescape_Strict::Fn as Unescape_Strict;

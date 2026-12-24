@@ -4,11 +4,6 @@
 //!
 //! - `Fn` provides the `Member` fixture.
 
-use std::path::PathBuf;
-use LibraryStore::Projection::Column;
-use LibraryStore::Contract::Schema;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 pub fn Fn(Name:&str, Kind:&str, Signature:&str) -> Schema::Member {
 	Schema::Member {
 		Kind:Kind.to_string(),
@@ -18,3 +13,8 @@ pub fn Fn(Name:&str, Kind:&str, Signature:&str) -> Schema::Member {
 		Signature:Signature.to_string(),
 	}
 }
+
+use std::path::PathBuf;
+use LibraryStore::Projection::Column;
+use LibraryStore::Contract::Schema;
+use crate::Support::Shared::Scratch::Fn as Scratch;

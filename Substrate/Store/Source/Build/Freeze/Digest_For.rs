@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Freeze::Digest_For
 
-use super::*;
-
 /// SHA-256 over the frozen constant's identity and value.
 pub fn Fn(Each:&Type) -> String {
 	Operational::Seal::Digest::Fn(&[
@@ -12,3 +10,5 @@ pub fn Fn(Each:&Type) -> String {
 		&Each.Value,
 	])
 }
+
+use super::*;

@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `Batch_Reflow_Counts_Only_Changed_Rows` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::S2;
-
 #[test]
 fn Fn() {
 	let Clean = S2::Family::Sequence::Defaults();
@@ -25,3 +22,6 @@ fn Fn() {
 
 	assert_eq!(Outcome.Shapes, S2::Family::Shape::Defaults());
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::S2;

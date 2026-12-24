@@ -1,5 +1,9 @@
 //! # Lexical::Test::Folder::Support::Parse
 
+pub fn Fn(Source:&str) -> Block_Module::Struct {
+	Block_Module::Fn::Fn(&Pieces(Source)).expect("block parses")
+}
+
 use proc_macro2::{Span, TokenStream};
 use Lexical::{
 	Declare::{
@@ -33,7 +37,3 @@ use crate::Support::Pieces::Fn as Pieces;
 use crate::Support::Word::Fn as Word;
 use crate::Support::Punct::Fn as Punct;
 use crate::Support::Split::Fn as Split;
-
-pub fn Fn(Source:&str) -> Block_Module::Struct {
-	Block_Module::Fn::Fn(&Pieces(Source)).expect("block parses")
-}

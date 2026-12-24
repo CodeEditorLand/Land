@@ -1,5 +1,10 @@
 //! # Syntactic::TypeScript::Machine::Render::Render_Program: Render_Program
 
+/// The one `oxc_codegen` render entry for a parsed or built module.
+pub(in crate::TypeScript::Machine) fn Fn(Program:&Program<'_>) -> String {
+	Codegen::new().build(Program).code
+}
+
 use std::{collections::BTreeSet, path::Path};
 use oxc_allocator::Allocator;
 use oxc_ast::{
@@ -29,8 +34,3 @@ use oxc_ast::{
 };
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
-
-/// The one `oxc_codegen` render entry for a parsed or built module.
-pub(in crate::TypeScript::Machine) fn Fn(Program:&Program<'_>) -> String {
-	Codegen::new().build(Program).code
-}

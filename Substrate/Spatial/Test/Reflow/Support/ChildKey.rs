@@ -1,5 +1,7 @@
 //! # Spatial::Test::Reflow::Support::ChildKey
 
+pub const Const:&str = "0c00000000000000";
+
 use Spatial::{
 	Cell::{
 		Address::Key::Fn as Key,
@@ -17,5 +19,3 @@ use Spatial::{
 use crate::Support::RootKey::Const as Root_Key;
 use crate::Support::Record::Struct as Record;
 use crate::Support::SealOf::Fn as Seal_Of;
-
-pub const Const:&str = "0c00000000000000";

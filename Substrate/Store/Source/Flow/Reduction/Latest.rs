@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Reduction::Latest
 
-use super::*;
-
 /// The latest sequence number for one reducer (0 when it has no reduction).
 pub fn Fn(Store:&Path, Reducer:&str) -> Result<u64, String> {
 	let Row = S!(Read(Store) |> Default);
@@ -14,3 +12,5 @@ pub fn Fn(Store:&Path, Reducer:&str) -> Result<u64, String> {
 		0
 	)))
 }
+
+use super::*;

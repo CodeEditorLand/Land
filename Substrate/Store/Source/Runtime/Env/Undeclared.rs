@@ -1,7 +1,5 @@
 //! # LibraryStore::Runtime::Env::Undeclared
 
-use super::*;
-
 /// Keys the source reads in a Land-owned namespace that the store's `Env`
 /// table does not declare.
 pub fn Fn(
@@ -20,3 +18,5 @@ pub fn Fn(
 		.filter(|Each| !Declared.contains(Each))
 		.collect()
 }
+
+use super::*;

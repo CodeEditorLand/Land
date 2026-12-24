@@ -1,9 +1,5 @@
 //! # Eliminate::Transform::Locate::Find::Struct_Finder: the visitor that locates one identifier
 
-use syn::Expr;
-
-use super::Struct as Located;
-
 /// The visitor that locates one identifier occurrence.
 pub(super) struct Struct<'a> {
 	/// The identifier name to locate.
@@ -32,3 +28,7 @@ mod MacroName;
 mod Search_Tokens;
 
 mod Visit;
+
+use syn::Expr;
+
+use super::Struct as Located;

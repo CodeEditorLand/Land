@@ -9,9 +9,6 @@
 //!
 //! - Reads only the tokens, comments and statements OXC supplies.
 
-use oxc_ast::ast::{CommentKind, Statement};
-use oxc_parser::{Kind, ParserReturn};
-
 /// Read every line's delimiters, string/comment spans and fences from OXC.
 pub(super) fn Fn(
 	Source:&str,
@@ -197,3 +194,6 @@ pub(super) fn Fn(
 
 	Info
 }
+
+use oxc_ast::ast::{CommentKind, Statement};
+use oxc_parser::{Kind, ParserReturn};

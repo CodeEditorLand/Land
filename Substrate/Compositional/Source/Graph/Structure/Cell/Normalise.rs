@@ -1,7 +1,5 @@
 //! # Graph::Structure::Cell::Normalise: Cell::Normalise
 
-use super::Struct as Cell;
-
 impl Cell {
 	/// The cell with ports and attributes in canonical order.
 	pub fn Normalise(&self) -> Self {
@@ -14,3 +12,5 @@ impl Cell {
 		Out
 	}
 }
+
+use super::Struct as Cell;

@@ -1,7 +1,5 @@
 //! # Syntactic::Test::Summary::summary_round_trips_through_json
 
-use Syntactic::Summary;
-
 #[test]
 fn Fn() {
 	let One = Summary::Type::Struct::New(
@@ -20,3 +18,5 @@ fn Fn() {
 
 	assert_eq!(Back, One);
 }
+
+use Syntactic::Summary;

@@ -9,8 +9,6 @@
 //!
 //! - One fixed `Now` and two offsets only.
 
-use Reactive::Schedule::Due::Is_Due::Fn as Is_Due;
-
 #[test]
 fn Fn() {
 	let Now = "2026-12-21T00:00:00Z";
@@ -29,3 +27,5 @@ fn Fn() {
 
 	assert!(Is_Due("Every:60@2026-12-21T00:00:00+05:00", Now));
 }
+
+use Reactive::Schedule::Due::Is_Due::Fn as Is_Due;

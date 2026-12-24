@@ -1,9 +1,5 @@
 //! # Eliminate::Transform::Analyze::Splice::Support::Effect::Temporary: an expression with its own temporary
 
-use syn::Expr;
-
-use super::MethodChain;
-
 /// Whether the expression's own temporaries are dropped at the end of the
 /// enclosing statement rather than moved into its result: a branch or block
 /// (its scrutinee or condition), or a method chain whose receiver is itself a
@@ -28,3 +24,7 @@ pub(in super::super::super) fn Fn(E:&Expr) -> bool {
 		_ => false,
 	}
 }
+
+use syn::Expr;
+
+use super::MethodChain;

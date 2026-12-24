@@ -1,18 +1,5 @@
 //! # Connective::Test::Environment::Resolve_Map_Strict_Merges_Overlays_And_Refuses_Expansion
 
-use std::{fs, path::PathBuf};
-use Compositional::{
-	Build::Build::Struct as Build,
-	Environment::{
-		Emit::Emit_Tier_Features::Fn as Emit_Tier_Features,
-		Manifest::Manifest_Version::Fn as Manifest_Version,
-		Prewarm::{Prewarm_Rows::Fn as Prewarm_Rows, Prewarm_Text::Fn as Prewarm_Text},
-		Resolve::Resolve_Map::Fn as Resolve_Map,
-	},
-};
-
-use crate::Support::TempRoot::Fn as Temp_Root;
-
 #[test]
 fn Fn() {
 	let Root = Temp_Root("strict");
@@ -59,3 +46,16 @@ fn Fn() {
 
 	let _ = fs::remove_dir_all(&Root);
 }
+
+use std::{fs, path::PathBuf};
+use Compositional::{
+	Build::Build::Struct as Build,
+	Environment::{
+		Emit::Emit_Tier_Features::Fn as Emit_Tier_Features,
+		Manifest::Manifest_Version::Fn as Manifest_Version,
+		Prewarm::{Prewarm_Rows::Fn as Prewarm_Rows, Prewarm_Text::Fn as Prewarm_Text},
+		Resolve::Resolve_Map::Fn as Resolve_Map,
+	},
+};
+
+use crate::Support::TempRoot::Fn as Temp_Root;

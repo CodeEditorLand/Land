@@ -1,7 +1,5 @@
 //! # Composite::Foundation::Coordinate::Coordinate::Parse: Coordinate::Parse
 
-use super::Struct as Coordinate;
-
 impl Coordinate {
 	/// Parse a slash-separated coordinate.
 	pub fn Parse(Text:&str) -> Self {
@@ -14,3 +12,5 @@ impl Coordinate {
 		}
 	}
 }
+
+use super::Struct as Coordinate;

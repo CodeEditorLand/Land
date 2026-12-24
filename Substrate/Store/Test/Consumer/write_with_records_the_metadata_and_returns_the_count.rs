@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `write_with_records_the_metadata_and_returns_the_count` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Projection::Consumer::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("write-with");
@@ -36,3 +33,6 @@ fn Fn() {
 
 	assert_eq!(Rows.len(), 1);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Projection::Consumer::Row::Fn as Row;

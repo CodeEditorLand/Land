@@ -13,11 +13,6 @@
 //!   in `Projective`.
 //! - An empty file name or non-deterministic render is refused.
 
-use std::path::Path;
-
-use crate::Workflow::Receipt;
-use crate::Projection::Requirement as Projection_Requirement;
-
 /// Declare one Model projection from one declaration: the plan (columns and
 /// `{Field}` templates) and the render function that reads the rows.
 ///
@@ -134,3 +129,7 @@ pub mod Receipts;
 
 pub mod Replay;
 
+use std::path::Path;
+
+use crate::Workflow::Receipt;
+use crate::Projection::Requirement as Projection_Requirement;

@@ -1,5 +1,11 @@
 //! # Spatial::Test::Query::Support::PathItem::ImplPathRow
 
+impl Spatial::Query::Row::Path_Row::Trait for super::Struct {
+	fn ID(&self) -> &str { &self.ID }
+
+	fn Path(&self) -> &str { &self.Path }
+}
+
 use Spatial::{
 	Cell::{
 		Address::Key::Fn as Key,
@@ -22,9 +28,3 @@ use crate::Support::Row::Fn as Row;
 use crate::Support::Link::Fn as Link;
 use crate::Support::Keyed::Fn as Keyed;
 use crate::Support::IDs::Fn as IDs;
-
-impl Spatial::Query::Row::Path_Row::Trait for super::Struct {
-	fn ID(&self) -> &str { &self.ID }
-
-	fn Path(&self) -> &str { &self.Path }
-}

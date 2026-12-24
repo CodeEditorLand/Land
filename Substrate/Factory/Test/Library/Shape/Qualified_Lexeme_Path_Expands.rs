@@ -4,9 +4,6 @@
 //!
 //! - A qualified `Lexeme::T!` call expands and the `Lexeme` path is removed.
 
-use crate::Support::Expand_Only::Fn as Expand_Only;
-use crate::Support::Has::Fn as Has;
-
 #[test]
 fn Fn() {
 	let Out = Expand_Only(r#"fn f() -> i32 { Lexeme::T!(Or(Some(1), 0)) }"#);
@@ -17,3 +14,6 @@ fn Fn() {
 
 	assert!(Has(&Out, "(Some(1)).unwrap_or(0)"), "{Out}");
 }
+
+use crate::Support::Expand_Only::Fn as Expand_Only;
+use crate::Support::Has::Fn as Has;

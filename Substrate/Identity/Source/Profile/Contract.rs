@@ -11,8 +11,6 @@
 //! - Deliberately not the path `Fingerprint` and `Seal` take, so an arbitrary
 //!   `Serialize` still cannot reach a build key.
 
-use super::Enum;
-
 impl Enum {
 	/// The digest of a recorded foreign domain and a JSON tree.
 	///
@@ -41,3 +39,5 @@ impl Enum {
 		))
 	}
 }
+
+use super::Enum;

@@ -1,7 +1,5 @@
 //! # Evidential::Test::Round::Words: every record word round-trips
 
-use Evidential::Record::Word::Enum::Enum;
-
 /// Every `Word` MUST round-trip through `Name()`/`Parse()`.
 #[test]
 fn Fn() {
@@ -9,3 +7,5 @@ fn Fn() {
 		assert_eq!(Enum::Parse(Each.Name()), Some(Each));
 	}
 }
+
+use Evidential::Record::Word::Enum::Enum;

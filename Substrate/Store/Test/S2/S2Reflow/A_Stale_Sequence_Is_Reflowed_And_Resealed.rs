@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `A_Stale_Sequence_Is_Reflowed_And_Resealed` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::S2;
-use crate::Support::Inventory::S2Reflow::Root::Const as Root;
-use crate::Support::Inventory::S2Reflow::Child::Const as Child;
-
 #[test]
 fn Fn() {
 	let mut Each = S2::Family::Sequence::Defaults().remove(0);
@@ -34,3 +29,8 @@ fn Fn() {
 
 	assert!(S2::Address::Reflow::Stale_Sequences::Fn(&[Out]).is_empty());
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::S2;
+use crate::Support::Inventory::S2Reflow::Root::Const as Root;
+use crate::Support::Inventory::S2Reflow::Child::Const as Child;

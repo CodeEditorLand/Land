@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `Unknown_Regime_Token_Is_Refused` case as authored.
 
-use std::path::Path;
-use LibraryStore::Workflow::Workaround::{Type, Validate};
-use crate::Support::Workflow::Workaround::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let mut Each = Row();
@@ -24,3 +20,7 @@ fn Fn() {
 
 	assert!(Validate(Path::new(""), &Each).is_ok());
 }
+
+use std::path::Path;
+use LibraryStore::Workflow::Workaround::{Type, Validate};
+use crate::Support::Workflow::Workaround::Row::Fn as Row;

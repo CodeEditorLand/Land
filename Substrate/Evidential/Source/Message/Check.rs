@@ -1,7 +1,5 @@
 //! # Evidential::Message::Check: check a message fragment
 
-use crate::Field::Single_Line;
-
 /// Check a message fragment: non-empty, one line, no trailing period, no
 /// `FATAL:` or `Cannot X.` drift.
 pub fn Fn(Text:&str) -> Result<(), String> {
@@ -29,3 +27,5 @@ pub fn Fn(Text:&str) -> Result<(), String> {
 
 	Ok(())
 }
+
+use crate::Field::Single_Line;

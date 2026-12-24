@@ -1,7 +1,5 @@
 //! # LibraryStore::Contract::Composition::Defaults_Decl
 
-use super::*;
-
 /// The authored compositions.
 pub(super) fn Fn() -> Vec<Type> {
 	vec![
@@ -26,3 +24,5 @@ pub(super) fn Fn() -> Vec<Type> {
 		},
 	]
 }
+
+use super::*;

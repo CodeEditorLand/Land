@@ -1,7 +1,5 @@
 //! # Cfg::Cfg::Parse_Directives: Cfg::Parse_Directives
 
-use super::Struct as Cfg;
-
 impl Cfg {
 	/// Parse a mixed stream of `cargo:rustc-check-cfg=` and `cargo:rustc-cfg=`
 	/// directives into the check set and the value set, validating both.
@@ -39,3 +37,5 @@ impl Cfg {
 		Ok((Checks, Values))
 }
 }
+
+use super::Struct as Cfg;

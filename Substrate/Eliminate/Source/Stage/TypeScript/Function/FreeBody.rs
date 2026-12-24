@@ -1,8 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Function::FreeBody: the names a function body reads but does not declare
 
-use oxc_ast::ast::{BindingIdentifier, FunctionBody, IdentifierReference};
-use oxc_ast_visit::Visit;
-
 /// The names a function body reads but does not declare: the names whose
 /// resolution must stay the same when the body moves to the call site.
 pub(in crate::Stage::TypeScript) fn Fn(Body:&FunctionBody) -> Vec<String> {
@@ -50,3 +47,6 @@ pub(in crate::Stage::TypeScript) fn Fn(Body:&FunctionBody) -> Vec<String> {
 		.filter(|Name| !Collector.Locals.contains(Name))
 		.collect()
 }
+
+use oxc_ast::ast::{BindingIdentifier, FunctionBody, IdentifierReference};
+use oxc_ast_visit::Visit;

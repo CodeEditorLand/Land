@@ -9,8 +9,6 @@
 //!
 //! - Private to `Tree`; returns an empty path when none is found.
 
-use std::path::{Path, PathBuf};
-
 /// The nearest ancestor directory with a `Cargo.toml`.
 pub(super) fn Fn(File:&Path) -> PathBuf {
 	let mut Current = File.parent();
@@ -25,3 +23,5 @@ pub(super) fn Fn(File:&Path) -> PathBuf {
 
 	PathBuf::new()
 }
+
+use std::path::{Path, PathBuf};

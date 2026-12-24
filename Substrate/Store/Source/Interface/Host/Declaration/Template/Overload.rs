@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Host::Declaration::Template::Overload
 
-use super::*;
-
 /// Derive another host's template from one template's ports: the new host
 /// keeps the port list, takes the given bindings and implementation, and is
 /// marked `Overload` until admitted.
@@ -36,3 +34,5 @@ pub fn Fn(
 
 	Out
 }
+
+use super::*;

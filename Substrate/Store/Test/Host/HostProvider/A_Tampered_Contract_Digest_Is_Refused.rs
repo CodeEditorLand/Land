@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `A_Tampered_Contract_Digest_Is_Refused` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let mut Contract = Host::Declaration::Contract::Defaults()
@@ -28,3 +24,7 @@ fn Fn() {
 
 	assert!(Host::Declaration::Contract::Validate(Path::new(""), &Contract).is_err());
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Host;
+use crate::Support::Shared::Scratch::Fn as Scratch;

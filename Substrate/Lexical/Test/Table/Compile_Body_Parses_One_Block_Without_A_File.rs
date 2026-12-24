@@ -1,14 +1,5 @@
 //! # Lexical::Test::Table::Compile_Body_Parses_One_Block_Without_A_File
 
-use proc_macro2::TokenStream;
-use Lexical::{
-	Lexeme::Render,
-	Pipeline::{Compile, Expand, Table},
-};
-
-use crate::Support::Pieces::Fn as Pieces;
-use crate::Support::CompileSource::Fn as Compile_Source;
-
 #[test]
 fn Fn() {
 	let Parsed =
@@ -20,3 +11,12 @@ fn Fn() {
 
 	assert!(Compile::Body::Fn(&Pieces("nonsense")).is_err());
 }
+
+use proc_macro2::TokenStream;
+use Lexical::{
+	Lexeme::Render,
+	Pipeline::{Compile, Expand, Table},
+};
+
+use crate::Support::Pieces::Fn as Pieces;
+use crate::Support::CompileSource::Fn as Compile_Source;

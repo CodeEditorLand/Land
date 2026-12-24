@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Snapshot::Load_Inner
 
-use super::*;
-
 pub(super) fn Fn(Store:&Path) -> Result<Type, String> {
 	S!(Guard(
 		Store.is_file(),
@@ -33,3 +31,5 @@ pub(super) fn Fn(Store:&Path) -> Result<Type, String> {
 
 	Ok(Type { Artefacts, Claims, Services })
 }
+
+use super::*;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Emit::Render_Header
 
-use super::*;
-
 /// Render tokens as formatted Rust under an explicit documented header.
 pub fn Fn(
 	Tokens:TokenStream,
@@ -14,3 +12,5 @@ pub fn Fn(
 
 	Ok(Hosted::Code::Pretty::Fn(Tokens, Banner))
 }
+
+use super::*;

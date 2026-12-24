@@ -1,38 +1,5 @@
 //! # Syntactic::TypeScript::Machine::Build::Build_Object: Build_Object
 
-use std::{collections::BTreeSet, path::Path};
-use oxc_allocator::Allocator;
-use oxc_ast::{
-	ast::{
-		Argument,
-		ArrayExpressionElement,
-		Declaration as OxcDeclaration,
-		Expression,
-		ObjectExpression,
-		ObjectPropertyKind,
-		Program,
-		PropertyKey,
-		Statement,
-		TSInterfaceBody,
-		TSLiteral,
-		TSSignature,
-		TSTupleElement,
-		TSType,
-		TSTypeAliasDeclaration,
-		TSTypeAnnotation,
-		TSTypeName,
-		TSTypeOperatorOperator,
-		TSTypeParameterInstantiation,
-		VariableDeclaration,
-	},
-	builder::AstBuilder,
-};
-use oxc_codegen::Codegen;
-use oxc_span::{GetSpan, SPAN, SourceType};
-
-use crate::TypeScript::Machine::Build::Build::Fn as Build;
-use crate::TypeScript::Model as Model;
-
 /// Build the OXC object expression for one model object.
 pub(in crate::TypeScript::Machine) fn Fn<'a>(
 	Members:&[(String, Model::Value::Enum)],
@@ -90,3 +57,36 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 	Ok(Expression::new_object_expression(SPAN, Properties, &Builder))
 }
+
+use std::{collections::BTreeSet, path::Path};
+use oxc_allocator::Allocator;
+use oxc_ast::{
+	ast::{
+		Argument,
+		ArrayExpressionElement,
+		Declaration as OxcDeclaration,
+		Expression,
+		ObjectExpression,
+		ObjectPropertyKind,
+		Program,
+		PropertyKey,
+		Statement,
+		TSInterfaceBody,
+		TSLiteral,
+		TSSignature,
+		TSTupleElement,
+		TSType,
+		TSTypeAliasDeclaration,
+		TSTypeAnnotation,
+		TSTypeName,
+		TSTypeOperatorOperator,
+		TSTypeParameterInstantiation,
+		VariableDeclaration,
+	},
+	builder::AstBuilder,
+};
+use oxc_codegen::Codegen;
+use oxc_span::{GetSpan, SPAN, SourceType};
+
+use crate::TypeScript::Machine::Build::Build::Fn as Build;
+use crate::TypeScript::Model as Model;

@@ -1,7 +1,5 @@
 //! # Build::Build::Warn: Build::Warn
 
-use super::Struct as Build;
-
 impl Build {
 	/// Add a build-script warning, ignoring a duplicate.
 	pub fn Warn(&mut self, Message:&str) -> &mut Self {
@@ -12,3 +10,5 @@ impl Build {
 		self
 	}
 }
+
+use super::Struct as Build;

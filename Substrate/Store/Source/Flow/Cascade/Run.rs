@@ -22,8 +22,6 @@
 //! - `After` edges run in their own transactions after commit; a failing
 //!   `After` target does not roll the source step back.
 
-use std::path::Path;
-
 #[path = "Run/Order.rs"]
 pub mod Order;
 
@@ -86,3 +84,5 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 		},
 	}
 }
+
+use std::path::Path;

@@ -5,15 +5,6 @@
 //! - `Fn(<Source>) -> Result<String, String>` lexes `<Source>`, compiles the
 //!   shared lexicon and expands the call through `Table::Expand`.
 
-use proc_macro2::TokenStream as Stream;
-
-use Lexical::Lexeme::Piece::Convert::{
-	From_Stream::Fn as From_Stream,
-	To_Stream::Fn as To_Stream,
-};
-
-use crate::Compile;
-
 /// Expand one source with the shared lexicon, returning the rendered tokens or
 /// the refusal.
 pub fn Fn(Source:&str) -> Result<String, String> {
@@ -26,3 +17,12 @@ pub fn Fn(Source:&str) -> Result<String, String> {
 
 	Ok(To_Stream(&Output).to_string())
 }
+
+use proc_macro2::TokenStream as Stream;
+
+use Lexical::Lexeme::Piece::Convert::{
+	From_Stream::Fn as From_Stream,
+	To_Stream::Fn as To_Stream,
+};
+
+use crate::Compile;

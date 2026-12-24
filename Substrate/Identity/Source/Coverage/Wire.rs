@@ -9,8 +9,6 @@
 //!
 //! - Private to `Coverage`; a plain deserialisation shape.
 
-use serde::Deserialize;
-
 /// The published v1 domain object, read back.
 #[derive(Deserialize)]
 pub(super) struct Struct {
@@ -20,3 +18,5 @@ pub(super) struct Struct {
 	/// The coverage word.
 	pub(super) Coverage:String,
 }
+
+use serde::Deserialize;

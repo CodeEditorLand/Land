@@ -2,10 +2,6 @@
 //!
 //! constructor.
 
-use crate::Stage::TypeScript::*;
-
-use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;
-
 #[test]
 fn Fn() {
 	assert!(
@@ -16,3 +12,7 @@ fn Fn() {
 		"new target must not inline"
 	);
 }
+
+use crate::Stage::TypeScript::*;
+
+use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;

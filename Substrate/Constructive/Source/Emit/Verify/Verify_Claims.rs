@@ -1,7 +1,5 @@
 //! # Constructive::Emit::Verify::Verify_Claims: refuse while a claim waits
 
-use std::path::Path;
-
 /// Refuse when the store still waits for another Element's artefact.
 pub fn Fn(Knowledge:&Path) -> Result<(), String> {
 	if !Knowledge.is_file() {
@@ -32,3 +30,5 @@ pub fn Fn(Knowledge:&Path) -> Result<(), String> {
 
 	Ok(())
 }
+
+use std::path::Path;

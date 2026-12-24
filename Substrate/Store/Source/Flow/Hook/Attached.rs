@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Hook::Attached
 
-use super::*;
-
 /// The hooks attached to one table and phase, ordered by `Order` then `ID`.
 pub fn Fn(
 	Store:&std::path::Path,
@@ -19,3 +17,5 @@ pub fn Fn(
 
 	Ok(Out)
 }
+
+use super::*;

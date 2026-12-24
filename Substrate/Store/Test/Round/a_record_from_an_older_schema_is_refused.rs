@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `a_record_from_an_older_schema_is_refused` case as authored.
 
-use std::path::Path;
-use redb::{ReadableDatabase, ReadableTable};
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("schema");
@@ -44,3 +40,7 @@ fn Fn() {
 		"the refusal must name the schema it found, got: {Fault}"
 	);
 }
+
+use std::path::Path;
+use redb::{ReadableDatabase, ReadableTable};
+use crate::Support::Shared::Fixture::Struct as Fixture;

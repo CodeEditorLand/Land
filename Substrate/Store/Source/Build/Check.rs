@@ -15,12 +15,6 @@
 //!   compiler.
 //! - No second diagnostic table; `Run::Fn` replaces the one table.
 
-use std::path::Path;
-
-use redb::{ReadableDatabase, ReadableTable};
-use serde::{Deserialize, Serialize};
-use Tabular::Storage::Table;
-
 pub mod Run;
 
 Family! {
@@ -77,3 +71,8 @@ pub mod Write_Diagnostics;
 
 pub mod Read_Diagnostics;
 
+use std::path::Path;
+
+use redb::{ReadableDatabase, ReadableTable};
+use serde::{Deserialize, Serialize};
+use Tabular::Storage::Table;

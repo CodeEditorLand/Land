@@ -1,7 +1,5 @@
 //! # Graph::Structure::Fold_Error: Fold_Error
 
-use crate::Graph::Fold::Canonical::Fn as Canonical;
-
 /// A reason the fold refused the graph.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Enum {
@@ -23,3 +21,5 @@ pub mod ImplDisplay;
 pub mod ImplError;
 
 pub mod Text;
+
+use crate::Graph::Fold::Canonical::Fn as Canonical;

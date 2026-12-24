@@ -10,8 +10,6 @@
 //!
 //! - Reads the `Reducer` rows only.
 
-use std::path::Path;
-
 /// Evaluate a Reducer key.
 pub fn Fn(Store:&Path, ID:&str) -> Result<String, String> {
 	let mut Out = Hosted::Text::Builder::Struct::New();
@@ -52,3 +50,5 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<String, String> {
 
 	Ok(Out.Finish())
 }
+
+use std::path::Path;

@@ -1,9 +1,5 @@
 //! # Evidential::Test::Round::Records: records render and clean their fields
 
-use Evidential::Field::Clean;
-use Evidential::Record::{Error_Line, Join, Nested, Refused, Text};
-use Evidential::Record::Word::Enum::Enum;
-
 /// `Text`, `Nested`, `Refused`, `Clean`, `Join` and `Error_Line` render one
 /// cleaned line.
 #[test]
@@ -30,3 +26,7 @@ fn Fn() {
 		"error	E42	graph-cycle	graph	cycle in nodes"
 	);
 }
+
+use Evidential::Field::Clean;
+use Evidential::Record::{Error_Line, Join, Nested, Refused, Text};
+use Evidential::Record::Word::Enum::Enum;

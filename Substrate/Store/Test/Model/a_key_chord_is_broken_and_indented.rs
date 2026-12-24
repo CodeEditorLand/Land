@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `a_key_chord_is_broken_and_indented` case as authored.
 
-use std::path::Path;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Text = Projective::Render::Render::Fn(
@@ -27,3 +24,6 @@ fn Fn() {
 		"a chord breaks one key part per indented line: {Text}"
 	);
 }
+
+use std::path::Path;
+use crate::Support::Shared::Scratch::Fn as Scratch;

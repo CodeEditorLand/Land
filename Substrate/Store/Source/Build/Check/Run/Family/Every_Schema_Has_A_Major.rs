@@ -10,11 +10,6 @@
 //!
 //! - Reads the family declarations only.
 
-use std::path::Path;
-
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
-
 /// Every family schema names a major suffix.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let mut Out:Vec<Diagnostic> = Vec::new();
@@ -36,3 +31,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	Ok(Out)
 }
+
+use std::path::Path;
+
+use super::super::super::super::Diagnostic::Struct as Diagnostic;
+use super::super::super::super::One::Fn as One;

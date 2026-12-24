@@ -1,8 +1,5 @@
 //! # Composite::Material::Assembly::Parse: Assembly::Parse
 
-use super::Struct as Assembly;
-use crate::Vocabulary::Predicate::Match::Prefix::Struct as Prefix;
-
 impl Assembly {
 	/// Parse an assembly from its single-line text form.
 	pub fn Parse(Text:&str) -> Option<Self> {
@@ -49,3 +46,6 @@ impl Assembly {
 		Some(Out)
 	}
 }
+
+use super::Struct as Assembly;
+use crate::Vocabulary::Predicate::Match::Prefix::Struct as Prefix;

@@ -1,7 +1,5 @@
 //! # Graph::Structure::Fold_Error::Text: Fold_Error::Text
 
-use super::Enum as Fold_Error;
-
 impl Fold_Error {
 	/// One-line description of the fold failure.
 	pub fn Text(&self) -> String {
@@ -22,3 +20,5 @@ impl Fold_Error {
 		}
 	}
 }
+
+use super::Enum as Fold_Error;

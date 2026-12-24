@@ -5,10 +5,6 @@
 //! - A local lexeme inherits the shared shapes such as `Default` alongside its
 //!   own `Twice`.
 
-use Factory::Expand;
-
-use crate::Support::Has::Fn as Has;
-
 #[test]
 fn Fn() {
 	let Local = Factory::Local::Compile::Fn(
@@ -41,3 +37,7 @@ L! {
 
 	assert!(Has(&Out, "(Param).unwrap_or_default()"), "{Out}");
 }
+
+use Factory::Expand;
+
+use crate::Support::Has::Fn as Has;

@@ -1,38 +1,5 @@
 //! # Syntactic::TypeScript::Machine::Impl::Declare: Declare
 
-use std::{collections::BTreeSet, path::Path};
-use oxc_allocator::Allocator;
-use oxc_ast::{
-	ast::{
-		Argument,
-		ArrayExpressionElement,
-		Declaration as OxcDeclaration,
-		Expression,
-		ObjectExpression,
-		ObjectPropertyKind,
-		Program,
-		PropertyKey,
-		Statement,
-		TSInterfaceBody,
-		TSLiteral,
-		TSSignature,
-		TSTupleElement,
-		TSType,
-		TSTypeAliasDeclaration,
-		TSTypeAnnotation,
-		TSTypeName,
-		TSTypeOperatorOperator,
-		TSTypeParameterInstantiation,
-		VariableDeclaration,
-	},
-	builder::AstBuilder,
-};
-use oxc_codegen::Codegen;
-use oxc_span::{GetSpan, SPAN, SourceType};
-
-use crate::TypeScript::Machine::Entry::Declare::Fn as Declare;
-use crate::TypeScript::Model as Model;
-
 impl super::super::super::Struct {
 	/// Parse one authored `declare var Name: Type;` declaration into a typed
 	/// patch.
@@ -125,3 +92,36 @@ impl super::super::super::Struct {
 		))
 	}
 }
+
+use std::{collections::BTreeSet, path::Path};
+use oxc_allocator::Allocator;
+use oxc_ast::{
+	ast::{
+		Argument,
+		ArrayExpressionElement,
+		Declaration as OxcDeclaration,
+		Expression,
+		ObjectExpression,
+		ObjectPropertyKind,
+		Program,
+		PropertyKey,
+		Statement,
+		TSInterfaceBody,
+		TSLiteral,
+		TSSignature,
+		TSTupleElement,
+		TSType,
+		TSTypeAliasDeclaration,
+		TSTypeAnnotation,
+		TSTypeName,
+		TSTypeOperatorOperator,
+		TSTypeParameterInstantiation,
+		VariableDeclaration,
+	},
+	builder::AstBuilder,
+};
+use oxc_codegen::Codegen;
+use oxc_span::{GetSpan, SPAN, SourceType};
+
+use crate::TypeScript::Machine::Entry::Declare::Fn as Declare;
+use crate::TypeScript::Model as Model;

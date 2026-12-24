@@ -1,7 +1,5 @@
 //! # LibraryStore::Lifecycle::Derived::Eval
 
-use super::*;
-
 /// Evaluate one derived key (`Rail/<id>`, `Position/<family>`).
 pub fn Fn(Store:&Path, Family:&str, ID:&str) -> Result<Value, String> {
 	match Family {
@@ -16,3 +14,5 @@ pub fn Fn(Store:&Path, Family:&str, ID:&str) -> Result<Value, String> {
 		_ => Err(format!("eval: `{Family}/{ID}` has no derived evaluator")),
 	}
 }
+
+use super::*;

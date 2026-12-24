@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `publishing_an_absent_address_is_refused` case as authored.
 
-use std::path::Path;
-use redb::{ReadableDatabase, ReadableTable};
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Need::Fn as Need;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("absent");
@@ -36,3 +31,8 @@ fn Fn() {
 		"a refused publish must not leave a record"
 	);
 }
+
+use std::path::Path;
+use redb::{ReadableDatabase, ReadableTable};
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Shared::Need::Fn as Need;

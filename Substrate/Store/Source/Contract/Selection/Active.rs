@@ -1,7 +1,5 @@
 //! # LibraryStore::Contract::Selection::Active
 
-use super::*;
-
 /// The active selection, or an explicit error naming the absent row.
 pub fn Fn(Store:&std::path::Path) -> Result<Type, String> {
 	let Rows = Read(Store)?;
@@ -13,3 +11,5 @@ pub fn Fn(Store:&std::path::Path) -> Result<Type, String> {
 		)
 	})
 }
+
+use super::*;

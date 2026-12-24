@@ -1,9 +1,5 @@
 //! # Eliminate::Transform::Analyze::Safe::Check::FreeNames::Visit: the free-name walk
 
-use syn::visit::{self, Visit};
-
-use super::Struct;
-
 impl<'ast> Visit<'ast> for Struct<'_> {
 	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
 		if let Some(ID) = Node.path.get_ident() {
@@ -19,3 +15,7 @@ impl<'ast> Visit<'ast> for Struct<'_> {
 		visit::visit_expr_path(self, Node);
 	}
 }
+
+use syn::visit::{self, Visit};
+
+use super::Struct;

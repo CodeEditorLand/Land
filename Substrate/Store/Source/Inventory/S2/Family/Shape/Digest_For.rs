@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::S2::Family::Shape::Digest_For
 
-use super::*;
-
 /// SHA-256 over the shape's identity, kind, region, path, arity, emit digest
 /// and status.
 pub fn Fn(Each:&Type) -> String {
@@ -16,3 +14,5 @@ pub fn Fn(Each:&Type) -> String {
 		&Each.Status,
 	])
 }
+
+use super::*;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Cascade::Run::Order
 
-use super::*;
-
 /// The reducers the cascade drives, in dependency order: every `Kind: Reduce`
 /// reducer (except this driver itself), ordered so a reducer runs after the
 /// reducers whose writes it reads. Ties break by the declaration order in
@@ -63,3 +61,5 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

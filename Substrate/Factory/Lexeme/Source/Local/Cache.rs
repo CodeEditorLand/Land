@@ -9,6 +9,11 @@
 //!
 //! - One cache per thread; no cross-thread sharing.
 
+thread_local! {
+	pub(super) static LOCAL:RefCell<HashMap<String, Rc<Table>>> =
+		RefCell::new(HashMap::new());
+}
+
 use std::{
 	cell::RefCell,
 	collections::HashMap,
@@ -16,8 +21,3 @@ use std::{
 };
 
 use Lexical::Pipeline::Table::Struct as Table;
-
-thread_local! {
-	pub(super) static LOCAL:RefCell<HashMap<String, Rc<Table>>> =
-		RefCell::new(HashMap::new());
-}

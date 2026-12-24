@@ -1,10 +1,5 @@
 //! # Eliminate::Transform::Analyze::Live::Before::CollectBefore: collect identifiers and format captures before the read
 
-use proc_macro2::{Group, TokenStream, TokenTree};
-use syn::spanned::Spanned;
-
-use crate::Transform::Analyze::Live::Collect::{CollectFormatNames, PushName};
-
 /// Collect identifiers and format captures inside tokens that end before the
 /// read.
 pub(in crate::Transform::Analyze::Live) fn Fn(
@@ -46,3 +41,8 @@ pub(in crate::Transform::Analyze::Live) fn Fn(
 		}
 	}
 }
+
+use proc_macro2::{Group, TokenStream, TokenTree};
+use syn::spanned::Spanned;
+
+use crate::Transform::Analyze::Live::Collect::{CollectFormatNames, PushName};

@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `The_Default_Template_And_Projection_Validate` case as authored.
 
-use std::path::Path;
-use LibraryStore::Lifecycle::ControlFlow;
-use LibraryStore::Lifecycle::FlowProjection;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	for Each in &ControlFlow::Defaults() {
@@ -27,3 +22,8 @@ fn Fn() {
 		);
 	}
 }
+
+use std::path::Path;
+use LibraryStore::Lifecycle::ControlFlow;
+use LibraryStore::Lifecycle::FlowProjection;
+use crate::Support::Shared::Scratch::Fn as Scratch;

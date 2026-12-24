@@ -1,9 +1,5 @@
 //! # Composite::Structure::Proposal::Proposal::Check: Proposal::Check
 
-use super::Struct as Proposal;
-use crate::Foundation::Seal::Digest::Type as Digest;
-use crate::Foundation::Seal::Digest_Of::Fn as Digest_Of;
-
 impl Proposal {
 	/// Check the proposal's shape and digest.
 	pub fn Check(&self) -> Result<(), String> {
@@ -21,3 +17,7 @@ impl Proposal {
 		Ok(())
 	}
 }
+
+use super::Struct as Proposal;
+use crate::Foundation::Seal::Digest::Type as Digest;
+use crate::Foundation::Seal::Digest_Of::Fn as Digest_Of;

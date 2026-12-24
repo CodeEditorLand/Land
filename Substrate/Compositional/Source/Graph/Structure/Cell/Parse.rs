@@ -1,11 +1,5 @@
 //! # Graph::Structure::Cell::Parse: Cell::Parse
 
-use super::Struct as Cell;
-use crate::Graph::Vocabulary::Port_Direction::Enum as Port_Direction;
-use crate::Graph::Vocabulary::Port_Kind::Enum as Port_Kind;
-use crate::Graph::Structure::Port::Struct as Port;
-use crate::Graph::Structure::Attribute::Struct as Attribute;
-
 impl Cell {
 	/// Parse a cell from its canonical description.
 	pub fn Parse(Text:&str) -> Option<Self> {
@@ -52,3 +46,9 @@ impl Cell {
 		Some(Out)
 	}
 }
+
+use super::Struct as Cell;
+use crate::Graph::Vocabulary::Port_Direction::Enum as Port_Direction;
+use crate::Graph::Vocabulary::Port_Kind::Enum as Port_Kind;
+use crate::Graph::Structure::Port::Struct as Port;
+use crate::Graph::Structure::Attribute::Struct as Attribute;

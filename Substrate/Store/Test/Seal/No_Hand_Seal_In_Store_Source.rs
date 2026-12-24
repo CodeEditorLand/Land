@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `No_Hand_Seal_In_Store_Source` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::Mechanism;
-use LibraryStore::Foundation::Seal;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("Source");
@@ -53,3 +48,8 @@ fn Fn() {
 		"hand-rolled seal checks in Store code (use LibraryStore::Foundation::Seal): {Bad:?}"
 	);
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::Mechanism;
+use LibraryStore::Foundation::Seal;
+use crate::Support::Shared::Scratch::Fn as Scratch;

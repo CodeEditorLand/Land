@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `the_deterministic_rng_repeats_for_the_same_seed` case as authored.
 
-use std::path::PathBuf;
-use Operational::Context;
-use LibraryStore::Flow::Reducer;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	assert_eq!(Context::Random_At::Fn(42, 0), Context::Random_At::Fn(42, 0));
@@ -28,3 +23,8 @@ fn Fn() {
 
 	assert_eq!(First, Context::Random_At::Fn(7, 0));
 }
+
+use std::path::PathBuf;
+use Operational::Context;
+use LibraryStore::Flow::Reducer;
+use crate::Support::Shared::Scratch::Fn as Scratch;

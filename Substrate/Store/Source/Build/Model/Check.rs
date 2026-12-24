@@ -1,8 +1,5 @@
 //! # LibraryStore::Build::Model::Check
 
-use super::*;
-use super::Projection_Requirement;
-
 /// Render one projection from record values and a plan.
 pub fn Fn(
 	Element:&str,
@@ -45,3 +42,6 @@ pub fn Fn(
 		Subject,
 	}
 }
+
+use super::*;
+use super::Projection_Requirement;

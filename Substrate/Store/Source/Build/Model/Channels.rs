@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Model::Channels
 
-use super::*;
-
 /// Render the Channel projection.
 pub fn Fn(
 	Element:&str,
@@ -30,3 +28,5 @@ pub fn Fn(
 		&Table,
 	)
 }
+
+use super::*;

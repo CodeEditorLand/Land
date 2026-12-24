@@ -1,5 +1,24 @@
 //! # Lexical::Test::Block::Fn_Refuses_Malformed_Declarations
 
+#[test]
+fn Fn() {
+	for Source in [
+		"foo A() = quote { x };",
+		"atom A() quote { x };",
+		"atom A() = quote { x }",
+		"atom A[x] = quote { x };",
+		"atom A(1) = quote { x };",
+		"atom A(x y) = quote { x };",
+		"shape S(X) = X |> 1;",
+		"shape S(X) = ;",
+	] {
+		assert!(
+			Block_Module::Fn::Fn(&Pieces(Source)).is_err(),
+			"must refuse `{Source}`"
+		);
+	}
+}
+
 use proc_macro2::{Span, TokenStream};
 use Lexical::{
 	Declare::{
@@ -23,22 +42,3 @@ use Lexical::{
 
 use crate::Support::Pieces::Fn as Pieces;
 use crate::Support::GroupPieces::Fn as Group_Pieces;
-
-#[test]
-fn Fn() {
-	for Source in [
-		"foo A() = quote { x };",
-		"atom A() quote { x };",
-		"atom A() = quote { x }",
-		"atom A[x] = quote { x };",
-		"atom A(1) = quote { x };",
-		"atom A(x y) = quote { x };",
-		"shape S(X) = X |> 1;",
-		"shape S(X) = ;",
-	] {
-		assert!(
-			Block_Module::Fn::Fn(&Pieces(Source)).is_err(),
-			"must refuse `{Source}`"
-		);
-	}
-}

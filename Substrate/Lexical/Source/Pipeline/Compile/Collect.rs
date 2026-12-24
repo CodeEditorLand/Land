@@ -1,7 +1,5 @@
 //! # Lexical::Pipeline::Compile::Collect: Collect
 
-use proc_macro2::{Group as Pm_Group, TokenStream as Stream, TokenTree};
-
 /// Collect every `L ! { ... }` group in a token stream, including nested
 /// groups.
 pub(in crate::Pipeline::Compile) fn Fn(Stream:&Stream, Output:&mut Vec<Pm_Group>) {
@@ -32,3 +30,5 @@ pub(in crate::Pipeline::Compile) fn Fn(Stream:&Stream, Output:&mut Vec<Pm_Group>
 		Index += 1;
 	}
 }
+
+use proc_macro2::{Group as Pm_Group, TokenStream as Stream, TokenTree};

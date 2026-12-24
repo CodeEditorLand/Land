@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `publishing_an_address_outside_the_land_root_is_refused` case as authored.
 
-use std::path::Path;
-use redb::{ReadableDatabase, ReadableTable};
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("outside");
@@ -32,3 +28,7 @@ fn Fn() {
 		"expected a refusal naming the root, got: {Fault}"
 	);
 }
+
+use std::path::Path;
+use redb::{ReadableDatabase, ReadableTable};
+use crate::Support::Shared::Fixture::Struct as Fixture;

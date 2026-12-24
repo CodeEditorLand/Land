@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `run_due_runs_a_once_reducer_and_removes_the_row` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Schedule;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Schedule::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("run");
@@ -32,3 +27,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Schedule;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Flow::Schedule::Row::Fn as Row;

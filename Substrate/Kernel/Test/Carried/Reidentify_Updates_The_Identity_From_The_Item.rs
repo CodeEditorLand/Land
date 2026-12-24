@@ -5,8 +5,6 @@
 //! - `Reidentify(<Fn>)` sets the identity to `<Fn>(&Item)`, keeps the item and
 //!   the result passes `Verify(<Fn>)`.
 
-use Kernel::Carried::Struct as Carried;
-
 #[test]
 fn Fn() {
 	let One = Carried::New(2u32, 3u32);
@@ -19,3 +17,5 @@ fn Fn() {
 
 	assert!(Fresh.Verify(|Each| *Each * 2));
 }
+
+use Kernel::Carried::Struct as Carried;

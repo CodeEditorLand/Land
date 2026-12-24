@@ -1,5 +1,34 @@
 //! # Lexical::Test::Folder::Hole_Builds_The_Hash_Identifier_Pair
 
+#[test]
+fn Fn() {
+	let Pieces = Hole::Fn("Input");
+
+	assert_eq!(Pieces.len(), 2);
+
+	match &Pieces[0] {
+		Piece::Leaf(Leaf) => {
+			assert_eq!(Leaf.Kind, Kind::Punct);
+
+			assert_eq!(Leaf.Text, "#");
+		},
+
+		_ => panic!("hole must start with punctuation"),
+	}
+
+	match &Pieces[1] {
+		Piece::Leaf(Leaf) => {
+			assert_eq!(Leaf.Kind, Kind::Ident);
+
+			assert_eq!(Leaf.Text, "Input");
+		},
+
+		_ => panic!("hole must end with an identifier"),
+	}
+
+	assert_eq!(Render::Text::Fn(&Pieces), "#Input");
+}
+
 use proc_macro2::{Span, TokenStream};
 use Lexical::{
 	Declare::{
@@ -34,32 +63,3 @@ use crate::Support::Parse::Fn as Parse;
 use crate::Support::Word::Fn as Word;
 use crate::Support::Punct::Fn as Punct;
 use crate::Support::Split::Fn as Split;
-
-#[test]
-fn Fn() {
-	let Pieces = Hole::Fn("Input");
-
-	assert_eq!(Pieces.len(), 2);
-
-	match &Pieces[0] {
-		Piece::Leaf(Leaf) => {
-			assert_eq!(Leaf.Kind, Kind::Punct);
-
-			assert_eq!(Leaf.Text, "#");
-		},
-
-		_ => panic!("hole must start with punctuation"),
-	}
-
-	match &Pieces[1] {
-		Piece::Leaf(Leaf) => {
-			assert_eq!(Leaf.Kind, Kind::Ident);
-
-			assert_eq!(Leaf.Text, "Input");
-		},
-
-		_ => panic!("hole must end with an identifier"),
-	}
-
-	assert_eq!(Render::Text::Fn(&Pieces), "#Input");
-}

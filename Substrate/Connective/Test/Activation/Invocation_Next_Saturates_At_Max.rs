@@ -1,17 +1,5 @@
 //! # Connective::Test::Activation::Invocation_Next_Saturates_At_Max
 
-use Operational::Activation::{
-	Activation,
-	Cue,
-	Guard,
-	Invocation,
-	Machine,
-	Outcome,
-	Reason,
-	Receipt,
-	State,
-};
-
 #[test]
 fn Fn() {
 	let First = Invocation::Struct::New(Activation::Struct::New(
@@ -32,3 +20,15 @@ fn Fn() {
 		u32::MAX
 	);
 }
+
+use Operational::Activation::{
+	Activation,
+	Cue,
+	Guard,
+	Invocation,
+	Machine,
+	Outcome,
+	Reason,
+	Receipt,
+	State,
+};

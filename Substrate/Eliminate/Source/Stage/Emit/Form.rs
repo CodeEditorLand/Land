@@ -18,10 +18,6 @@
 //!
 //! - Does not write; `Stage::Emit::Write` owns the write.
 
-use std::path::Path;
-
-use crate::Contract::Result;
-
 /// Form `Text` by `At`'s extension and stamp the provenance banner.
 ///
 /// # Errors
@@ -36,3 +32,7 @@ pub mod Checked;
 mod Stamp;
 
 mod Transform;
+
+use std::path::Path;
+
+use crate::Contract::Result;

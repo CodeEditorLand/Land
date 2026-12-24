@@ -1,7 +1,5 @@
 //! # Graph::Structure::Attribute::Check: Attribute::Check
 
-use super::Struct as Attribute;
-
 impl Attribute {
 	/// Check that the attribute is named and free of control characters.
 	pub fn Check(&self) -> Result<(), String> {
@@ -22,3 +20,5 @@ impl Attribute {
 		Ok(())
 	}
 }
+
+use super::Struct as Attribute;

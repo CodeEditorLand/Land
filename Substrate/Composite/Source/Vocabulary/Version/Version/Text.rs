@@ -1,7 +1,5 @@
 //! # Composite::Vocabulary::Version::Version::Text: Version::Text
 
-use super::Struct as Version;
-
 impl Version {
 	/// The version's canonical text form.
 	pub fn Text(&self) -> String {
@@ -12,3 +10,5 @@ impl Version {
 		}
 	}
 }
+
+use super::Struct as Version;

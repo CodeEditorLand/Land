@@ -4,9 +4,6 @@
 //!
 //! - `Fn` provides the `Row` fixture.
 
-use super::Composition::Fn as Composition;
-use super::Capability::Fn as Capability;
-
 /// The two compositions and the capability rows of the fixture.
 pub fn Fn()
 -> (Vec<LibraryStore::Contract::Composition::Type>, Vec<LibraryStore::Contract::Capability::Type>) {
@@ -26,3 +23,6 @@ pub fn Fn()
 		],
 	)
 }
+
+use super::Composition::Fn as Composition;
+use super::Capability::Fn as Capability;

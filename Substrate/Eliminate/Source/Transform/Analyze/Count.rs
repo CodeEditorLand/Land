@@ -33,8 +33,6 @@
 //! the walk this file alone performs; `Block_Shadows` and `Closure_Shadows`
 //! are the exported predicates shared with `Find` and `Rewrite`.
 
-use syn::{Stmt, visit::Visit};
-
 /// Count the reads of `Target` in `Stmts`.
 ///
 /// Returns the count, whether a read sits inside a closure body, whether a
@@ -154,9 +152,6 @@ mod IsTopLevelShadow;
 
 #[cfg(test)]
 mod Tests {
-	use super::*;
-
-	use super::CountIdentifierInFormatLiteral::Fn as CountIdentifierInFormatLiteral;
 
 	/// Parse `Source` and return the statements of its first function body.
 	fn Stmts(Source:&str) -> Vec<Stmt> {
@@ -524,4 +519,10 @@ mod Tests {
 
 		assert_eq!(Count, 2);
 	}
+
+	use super::*;
+
+	use super::CountIdentifierInFormatLiteral::Fn as CountIdentifierInFormatLiteral;
 }
+
+use syn::{Stmt, visit::Visit};

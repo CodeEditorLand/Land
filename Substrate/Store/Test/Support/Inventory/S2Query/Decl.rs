@@ -4,10 +4,6 @@
 //!
 //! - `Fn` provides the `Decl` fixture.
 
-use LibraryStore::Inventory::S2;
-use LibraryStore::Contract::Schema;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 pub fn Fn(Module:&str, Name:&str) -> Schema::Type {
 	Schema::Type {
 		Derivation:String::from("test"),
@@ -33,3 +29,7 @@ pub fn Fn(Module:&str, Name:&str) -> Schema::Type {
 		SourceSha256:None,
 	}
 }
+
+use LibraryStore::Inventory::S2;
+use LibraryStore::Contract::Schema;
+use crate::Support::Shared::Scratch::Fn as Scratch;

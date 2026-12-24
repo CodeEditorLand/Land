@@ -9,16 +9,12 @@
 //!
 //! - Writes an empty digest for the variants that carry none.
 
-use serde::{Serialize, Serializer};
-
 impl Serialize for super::Enum {
 	fn serialize<Each:Serializer>(
 		&self,
 
 		Serializer:Each,
 	) -> Result<Each::Ok, Each::Error> {
-		use serde::ser::SerializeStruct;
-
 		let mut Out = Serializer.serialize_struct("Domain", 2)?;
 
 		Out.serialize_field(
@@ -32,6 +28,10 @@ impl Serialize for super::Enum {
 
 		Out.serialize_field("Coverage", self.Word())?;
 
+		use serde::ser::SerializeStruct;
+
 		Out.end()
 	}
 }
+
+use serde::{Serialize, Serializer};

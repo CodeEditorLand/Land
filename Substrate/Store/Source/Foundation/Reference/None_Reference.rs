@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Reference::None_Reference
 
-use super::*;
-
 /// Families with no external reference model, each with the reason it has none.
 /// `Every_Family_Has_A_Reference` accepts a family that names a `Reference`
 /// row or appears here with a non-empty reason.
@@ -217,3 +215,5 @@ pub const Const:&[(&str, &str)] = &[
 	("Service", "scanned from source by Rest facts"),
 	("Subscription", "store-internal; derived subscriber of a rail stop"),
 ];
+
+use super::*;

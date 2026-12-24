@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::ProducedBy::Record
 
-use super::*;
-
 /// Record one producer edge: digest the producing binary from its bytes and
 /// keep the variant's lock digest. The id is `Artifact/Producer`; a second
 /// record for the same pair replaces the first, and the other rows survive.
@@ -56,3 +54,5 @@ pub fn Fn(
 
 	Ok(Row)
 }
+
+use super::*;

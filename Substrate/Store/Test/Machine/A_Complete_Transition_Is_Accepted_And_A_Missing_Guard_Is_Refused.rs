@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `A_Complete_Transition_Is_Accepted_And_A_Missing_Guard_Is_Refused` case as authored.
 
-use std::path::Path;
-use LibraryStore::Lifecycle::Machine;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Lifecycle::Machine::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let Each = Row("Document", "Clean", "Edit", "Dirty", "Change");
@@ -27,3 +22,8 @@ fn Fn() {
 		"the refusal names the transition and the missing guard: {Fault}"
 	);
 }
+
+use std::path::Path;
+use LibraryStore::Lifecycle::Machine;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Lifecycle::Machine::Row::Fn as Row;

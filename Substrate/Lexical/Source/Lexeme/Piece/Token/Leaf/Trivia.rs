@@ -1,5 +1,10 @@
 //! # Lexical::Lexeme::Piece::Token::Leaf::Trivia: Trivia
 
+impl super::Struct {
+	/// Whether the leaf is whitespace or a comment.
+	pub fn Trivia(&self) -> bool { self.Kind == Kind::Trivia }
+}
+
 use proc_macro2::{
 	Delimiter as Pm_Delimiter,
 	Group as Pm_Group,
@@ -12,8 +17,3 @@ use proc_macro2::{
 };
 
 use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
-
-impl super::Struct {
-	/// Whether the leaf is whitespace or a comment.
-	pub fn Trivia(&self) -> bool { self.Kind == Kind::Trivia }
-}

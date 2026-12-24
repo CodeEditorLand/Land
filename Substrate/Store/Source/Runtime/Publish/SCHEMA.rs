@@ -1,7 +1,5 @@
 //! # LibraryStore::Runtime::Publish::SCHEMA
 
-use super::*;
-
 /// The schema this module writes.
 ///
 /// `dev` while the tools are still being developed: the record shape is
@@ -11,3 +9,5 @@ use super::*;
 /// name its major, and older records are refused by name rather than
 /// reinterpreted.
 pub const Const:&str = "Land.Knowledge.Artefact/dev";
+
+use super::*;

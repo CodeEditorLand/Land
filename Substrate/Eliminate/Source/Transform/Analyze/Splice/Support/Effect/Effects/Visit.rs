@@ -1,12 +1,5 @@
 //! # Eliminate::Transform::Analyze::Splice::Support::Effect::Effects::Visit: the effectful walk
 
-use syn::Expr;
-use syn::visit::{self, Visit};
-
-use super::super::Effectful;
-
-use super::Struct;
-
 impl<'ast> Visit<'ast> for Struct {
 	fn visit_expr(&mut self, Node:&'ast Expr) {
 		match self.Found {
@@ -22,3 +15,10 @@ impl<'ast> Visit<'ast> for Struct {
 		}
 	}
 }
+
+use syn::Expr;
+use syn::visit::{self, Visit};
+
+use super::super::Effectful;
+
+use super::Struct;

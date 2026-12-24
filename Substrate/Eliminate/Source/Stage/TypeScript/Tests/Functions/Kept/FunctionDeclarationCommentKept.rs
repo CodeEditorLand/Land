@@ -1,9 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Tests::FunctionDeclarationCommentKept: A comment between the signature and the body keeps the declaration.
 
-use crate::Stage::TypeScript::*;
-
-use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;
-
 #[test]
 fn Fn() {
 	assert!(
@@ -12,3 +8,7 @@ fn Fn() {
 		"function signature comment must not inline"
 	);
 }
+
+use crate::Stage::TypeScript::*;
+
+use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;

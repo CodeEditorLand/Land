@@ -11,8 +11,6 @@
 //! - Matches the Element name case-insensitively; reads only the requested
 //!   families.
 
-use std::path::Path;
-
 /// Evaluate an Element name to the rows it owns.
 pub fn Fn(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 	// Element names are ASCII identifiers, so `eq_ignore_ascii_case` matches
@@ -184,3 +182,5 @@ pub fn Fn(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 
 	Ok(Out.Finish())
 }
+
+use std::path::Path;

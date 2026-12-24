@@ -1,9 +1,5 @@
 //! # Constructive::Emit::Verify::Verify_Protocol_Authority: compare a protocol copy with its owner
 
-use std::path::Path;
-
-use Compositional::Build::Build::Struct as Build;
-
 /// Compare a shipped protocol copy against its owner checkout when present.
 pub fn Fn(
 	Directives:&mut Build,
@@ -38,3 +34,7 @@ pub fn Fn(
 		},
 	}
 }
+
+use std::path::Path;
+
+use Compositional::Build::Build::Struct as Build;

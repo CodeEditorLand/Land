@@ -9,8 +9,6 @@
 //!
 //! - Fixed words: `missing`, `invalid`, `conflict`, `unsupported`.
 
-use super::Enum;
-
 impl Enum {
 	/// The stable lowercase word for this kind.
 	pub fn Name(self) -> &'static str {
@@ -25,3 +23,5 @@ impl Enum {
 		}
 	}
 }
+
+use super::Enum;

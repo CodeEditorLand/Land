@@ -1,7 +1,5 @@
 //! # Eliminate::Transform::Analyze::Count::IsTopLevelShadow: a shadowing statement
 
-use syn::{Pat, Stmt};
-
 /// Whether the statement re-declares `Target` at this scope depth.
 pub(super) fn Fn(Stmt:&Stmt, Target:&str) -> bool {
 	match Stmt {
@@ -16,3 +14,5 @@ pub(super) fn Fn(Stmt:&Stmt, Target:&str) -> bool {
 		_ => false,
 	}
 }
+
+use syn::{Pat, Stmt};

@@ -21,8 +21,6 @@
 //! - Does not validate the range against the token it came from; the caller
 //!   checks the bytes with `Edit::Fn::Fn`.
 
-use proc_macro2::Span as Macro_Span;
-
 /// The byte range a span covers in the source, when it carries one.
 pub fn Fn(Each:Macro_Span, Source:&str) -> Option<(usize, usize)> {
 	let Start = Each.start();
@@ -45,3 +43,5 @@ pub mod Delete;
 mod LineColToByte;
 
 pub mod Tokens;
+
+use proc_macro2::Span as Macro_Span;

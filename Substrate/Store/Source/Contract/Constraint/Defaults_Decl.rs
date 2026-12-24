@@ -1,7 +1,5 @@
 //! # LibraryStore::Contract::Constraint::Defaults_Decl
 
-use super::*;
-
 /// The authored default constraints for the active desktop build.
 pub(super) fn Fn() -> Vec<Type> {
 	vec![Type {
@@ -18,3 +16,5 @@ pub(super) fn Fn() -> Vec<Type> {
 		Forbidden:Vec::new(),
 	}]
 }
+
+use super::*;

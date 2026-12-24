@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Snapshot::Emit_Load_Optional
 
-use super::*;
-
 /// Load the emitter rows from one open of the store, returning `Ok(None)` when
 /// the store exists but has no `Active` selection row (an unseeded/empty
 /// store).
@@ -65,3 +63,5 @@ pub fn Fn(Store:&Path) -> Result<Option<Emit::Struct>, String> {
 		Subscriptions,
 	}))
 }
+
+use super::*;

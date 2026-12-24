@@ -4,14 +4,6 @@
 //!
 //! - `Fn` pins the `cfg_flags_from_checks_cfg_subscriptions_and_enables_only_on_rails` case as authored.
 
-use LibraryStore::Contract::Capability::Type as Capability;
-use LibraryStore::Contract::Composition::Type as Composition;
-use LibraryStore::Build::Emit;
-use LibraryStore::Flow::Rail::Type as Rail;
-use LibraryStore::Projection::Subscription::Type as Subscription;
-use crate::Support::Build::Emit::Rail_Row::Fn as Rail_Row;
-use crate::Support::Build::Emit::Subscription_Row::Fn as Subscription_Row;
-
 #[test]
 fn Fn() {
 	let Rails = vec![
@@ -75,3 +67,11 @@ fn Fn() {
 
 	assert!(!Text.contains("Rails.md"), "a non-Cfg consumer must be ignored");
 }
+
+use LibraryStore::Contract::Capability::Type as Capability;
+use LibraryStore::Contract::Composition::Type as Composition;
+use LibraryStore::Build::Emit;
+use LibraryStore::Flow::Rail::Type as Rail;
+use LibraryStore::Projection::Subscription::Type as Subscription;
+use crate::Support::Build::Emit::Rail_Row::Fn as Rail_Row;
+use crate::Support::Build::Emit::Subscription_Row::Fn as Subscription_Row;

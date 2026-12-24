@@ -9,8 +9,6 @@
 //!
 //! - Keeps the item unchanged.
 
-use super::Struct;
-
 impl<Identity, Item> Struct<Identity, Item> {
 	/// Replace the identity with `Identity_Of(<Item>)` after the item changed.
 	pub fn Reidentify(
@@ -23,3 +21,5 @@ impl<Identity, Item> Struct<Identity, Item> {
 		Self { Identity, Item:self.Item }
 	}
 }
+
+use super::Struct;

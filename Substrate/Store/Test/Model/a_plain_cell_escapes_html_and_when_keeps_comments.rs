@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `a_plain_cell_escapes_html_and_when_keeps_comments` case as authored.
 
-use std::path::Path;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Text = Projective::Render::Render::Fn(
@@ -32,3 +29,6 @@ fn Fn() {
 		"a placeholder renders instead of vanishing as a tag: {Text}"
 	);
 }
+
+use std::path::Path;
+use crate::Support::Shared::Scratch::Fn as Scratch;

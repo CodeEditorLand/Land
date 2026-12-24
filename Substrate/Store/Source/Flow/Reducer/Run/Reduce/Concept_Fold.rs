@@ -9,8 +9,6 @@
 //!
 //! - Runs inside the caller's transaction (`Family::Txn`).
 
-use std::path::Path;
-
 /// Fold concepts.
 pub fn Fn(Store:&Path) -> Result<String, String> {
 	let Rows = crate::Knowledge::Concept::Fold::Fn(Store)?;
@@ -19,3 +17,5 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	Ok(format!("derive Concept::Fold -> {Count} concept(s)"))
 }
+
+use std::path::Path;

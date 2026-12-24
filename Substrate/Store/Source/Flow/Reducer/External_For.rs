@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Reducer::External_For
 
-use super::*;
-
 /// The handler registered for `ID`, when an Element registered one.
 pub(super) fn Fn(ID:&str) -> Option<External::Type> {
 	let Registry = Registered::Const.get_or_init(|| std::sync::Mutex::new(Vec::new()));
@@ -14,3 +12,5 @@ pub(super) fn Fn(ID:&str) -> Option<External::Type> {
 
 	Guard.iter().find(|(Known, _)| Known == ID).map(|(_, Handler)| *Handler)
 }
+
+use super::*;

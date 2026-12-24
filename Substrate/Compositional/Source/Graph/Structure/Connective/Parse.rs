@@ -1,10 +1,5 @@
 //! # Graph::Structure::Connective::Parse: Connective::Parse
 
-use super::Struct as Connective;
-use crate::Graph::Vocabulary::Node::Enum as Node;
-use crate::Graph::Structure::Connection::Struct as Connection;
-use crate::Graph::Structure::Fold_Error::Enum as Fold_Error;
-
 impl Connective {
 	/// Parse canonical graph text back into a folded graph.
 	pub fn Parse(Text:&str) -> Result<Self, Fold_Error> {
@@ -41,3 +36,8 @@ impl Connective {
 		Self::Fold(Nodes, Connections)
 	}
 }
+
+use super::Struct as Connective;
+use crate::Graph::Vocabulary::Node::Enum as Node;
+use crate::Graph::Structure::Connection::Struct as Connection;
+use crate::Graph::Structure::Fold_Error::Enum as Fold_Error;

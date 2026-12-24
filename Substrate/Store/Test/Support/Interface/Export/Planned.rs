@@ -4,8 +4,6 @@
 //!
 //! - `Fn` provides the `Planned` fixture.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 /// The planned steps for `Procedure/Export`.
 pub fn Fn() -> Vec<LibraryStore::Workflow::Step::Type> {
 	let Port = LibraryStore::Workflow::Port::Defaults()
@@ -16,3 +14,5 @@ pub fn Fn() -> Vec<LibraryStore::Workflow::Step::Type> {
 	LibraryStore::Workflow::Procedure::Plan::Fn(&Port, "debug-mountain", "input-abc")
 		.expect("plans the export steps")
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

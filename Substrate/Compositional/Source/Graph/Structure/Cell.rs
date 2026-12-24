@@ -1,8 +1,5 @@
 //! # Graph::Structure::Cell: Cell
 
-use crate::Graph::Structure::Port::Struct as Port_Struct;
-use crate::Graph::Structure::Attribute::Struct as Attribute_Struct;
-
 /// The FPGA-like unit: identity, ports, attributes, body and emitted bitstream.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
@@ -45,3 +42,6 @@ pub mod Port;
 pub mod Ports_Of;
 
 pub mod Text;
+
+use crate::Graph::Structure::Port::Struct as Port_Struct;
+use crate::Graph::Structure::Attribute::Struct as Attribute_Struct;

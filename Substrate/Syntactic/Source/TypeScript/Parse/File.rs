@@ -1,9 +1,5 @@
 //! # Syntactic::TypeScript::Parse::File: File
 
-use oxc_allocator::Allocator;
-use oxc_parser::{Parser, ParserReturn};
-use oxc_span::SourceType as OxcSourceType;
-
 	/// Parse one source text with the source type its file path names.
 	///
 	/// An unknown extension keeps the historical Rest/Maintain fallback:
@@ -20,3 +16,7 @@ use oxc_span::SourceType as OxcSourceType;
 
 		crate::TypeScript::Parse::Fn::Fn(Allocator, Text, Kind)
 	}
+
+use oxc_allocator::Allocator;
+use oxc_parser::{Parser, ParserReturn};
+use oxc_span::SourceType as OxcSourceType;

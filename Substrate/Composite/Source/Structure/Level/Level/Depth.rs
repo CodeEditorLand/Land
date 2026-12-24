@@ -1,7 +1,5 @@
 //! # Composite::Structure::Level::Level::Depth: Level::Depth
 
-use super::Enum as Level;
-
 impl Level {
 	/// Distance from the pure layer (Composite = 0).
 	pub fn Depth(self) -> u8 {
@@ -18,3 +16,5 @@ impl Level {
 		}
 	}
 }
+
+use super::Enum as Level;

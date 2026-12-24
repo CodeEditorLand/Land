@@ -1,7 +1,5 @@
 //! # Graph::Structure::Attribute::Parse: Attribute::Parse
 
-use super::Struct as Attribute;
-
 impl Attribute {
 	/// Parse an attribute from its canonical line.
 	pub fn Parse(Text:&str) -> Option<Self> {
@@ -20,3 +18,5 @@ impl Attribute {
 		}
 	}
 }
+
+use super::Struct as Attribute;

@@ -4,9 +4,6 @@
 //!
 //! - `Fn` provides the `Row` fixture.
 
-use std::path::Path;
-use LibraryStore::Workflow::Workaround::{Type, Validate};
-
 pub fn Fn() -> Type {
 	Type {
 		Cause:String::from("Obligation/Extension::Shared"),
@@ -34,3 +31,6 @@ pub fn Fn() -> Type {
 		Witness:String::from("Rest/Test/Extension::Runtime_Entry_Exists"),
 	}
 }
+
+use std::path::Path;
+use LibraryStore::Workflow::Workaround::{Type, Validate};

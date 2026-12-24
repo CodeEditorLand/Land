@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `replay_derives_the_delta_rows_and_final_state` case as authored.
 
-use LibraryStore::Lifecycle::Delta;
-use LibraryStore::Lifecycle::State;
-use crate::Support::Lifecycle::State::Start::Fn as Start;
-use crate::Support::Lifecycle::State::Step::Fn as Step;
-
 #[test]
 fn Fn() {
 	let Start = Start();
@@ -73,3 +68,8 @@ fn Fn() {
 		assert!(Delta::Validate(std::path::Path::new(""), One).is_ok());
 	}
 }
+
+use LibraryStore::Lifecycle::Delta;
+use LibraryStore::Lifecycle::State;
+use crate::Support::Lifecycle::State::Start::Fn as Start;
+use crate::Support::Lifecycle::State::Step::Fn as Step;

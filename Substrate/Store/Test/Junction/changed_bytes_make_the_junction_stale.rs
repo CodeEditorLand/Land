@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `changed_bytes_make_the_junction_stale` case as authored.
 
-use std::{cell::Cell, path::Path};
-use LibraryStore::Runtime::Junction::{self, Producer, State};
-use LibraryStore::Runtime::Junction::Producer::Trait as Producer_Trait;
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Need::Fn as Need;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("stale");
@@ -37,3 +31,9 @@ fn Fn() {
 		One.Sentence()
 	);
 }
+
+use std::{cell::Cell, path::Path};
+use LibraryStore::Runtime::Junction::{self, Producer, State};
+use LibraryStore::Runtime::Junction::Producer::Trait as Producer_Trait;
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Shared::Need::Fn as Need;

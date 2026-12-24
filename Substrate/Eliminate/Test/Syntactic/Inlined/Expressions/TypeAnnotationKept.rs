@@ -2,6 +2,14 @@
 //!
 //!      carried to the use site.
 
+#[test]
+fn Fn() {
+	assert_eliminates(
+		"fn f() { let X: i32 = 5; g(X); }",
+		"fn f() { g({ let Eliminated: i32 = 5; Eliminated }); }",
+	);
+}
+
 use Eliminate::Contract::Options;
 use Eliminate::Transform;
 
@@ -10,11 +18,3 @@ use crate::Support::TransformWith::Fn as transform_with;
 use crate::Support::Norm::Fn as norm;
 use crate::Support::AssertEliminates::Fn as assert_eliminates;
 use crate::Support::AssertUnchanged::Fn as assert_unchanged;
-
-#[test]
-fn Fn() {
-	assert_eliminates(
-		"fn f() { let X: i32 = 5; g(X); }",
-		"fn f() { g({ let Eliminated: i32 = 5; Eliminated }); }",
-	);
-}

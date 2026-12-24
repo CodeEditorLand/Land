@@ -4,13 +4,6 @@
 //!
 //! - `Fn` pins the `a_plain_write_keeps_its_rows` case as authored.
 
-use std::path::PathBuf;
-use redb::TableDefinition;
-use LibraryStore::Foundation::Family;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Foundation::Event::Probe::Const as Probe;
-use crate::Support::Foundation::Event::Write::Fn as Write;
-
 #[test]
 fn Fn() {
 	let At = Scratch("plain");
@@ -25,3 +18,10 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use redb::TableDefinition;
+use LibraryStore::Foundation::Family;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Foundation::Event::Probe::Const as Probe;
+use crate::Support::Foundation::Event::Write::Fn as Write;

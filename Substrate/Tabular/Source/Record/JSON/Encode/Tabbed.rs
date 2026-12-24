@@ -1,9 +1,5 @@
 //! # Tabular::Record::JSON::Encode::Tabbed: Tabbed
 
-use bbtree::unsync::BBTreeMap;
-use serde::Serialize;
-use serde_json::Value;
-
 /// Renders a value as pretty JSON indented with tabs, without a trailing
 /// newline.
 pub fn Fn<T:Serialize + ?Sized>(Value:&T) -> Result<String, String> {
@@ -18,3 +14,7 @@ pub fn Fn<T:Serialize + ?Sized>(Value:&T) -> Result<String, String> {
 
 	String::from_utf8(Out).map_err(|Error| Error.to_string())
 }
+
+use bbtree::unsync::BBTreeMap;
+use serde::Serialize;
+use serde_json::Value;

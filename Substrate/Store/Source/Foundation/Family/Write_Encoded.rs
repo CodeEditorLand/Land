@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Family::Write_Encoded
 
-use super::*;
-
 /// Write encoded rows into one table inside the active transaction, or in a
 /// transaction of its own when none is active.
 ///
@@ -49,3 +47,5 @@ pub fn Fn(
 		Ok(Encoded.len())
 	})
 }
+
+use super::*;

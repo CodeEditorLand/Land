@@ -1,7 +1,5 @@
 //! # Composite::Foundation::Delta::Delta::Between: Delta::Between
 
-use super::Enum as Delta;
-
 impl<T> Delta<T> {
 	/// Build a delta from two comparable values.
 	pub fn Between(Before:T, After:T) -> Self
@@ -14,3 +12,5 @@ impl<T> Delta<T> {
 		}
 	}
 }
+
+use super::Enum as Delta;

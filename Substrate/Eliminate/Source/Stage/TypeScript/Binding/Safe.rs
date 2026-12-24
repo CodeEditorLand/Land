@@ -1,7 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Binding::Safe: the initialiser shapes the port inlines
 
-use oxc_ast::ast::Expression;
-
 /// Whether the initialiser is one of the shapes the port inlines.
 pub(in crate::Stage::TypeScript) fn Fn(E:&Expression) -> bool {
 	matches!(
@@ -41,3 +39,5 @@ pub(in crate::Stage::TypeScript) fn Fn(E:&Expression) -> bool {
 			| Expression::YieldExpression(_)
 	)
 }
+
+use oxc_ast::ast::Expression;

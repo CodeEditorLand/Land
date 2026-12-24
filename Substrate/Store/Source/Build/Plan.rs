@@ -12,8 +12,6 @@
 //! - Plans are facts in redb; no committed JSON plan file can drift from them.
 //! - Declaration only; the generator reads the row.
 
-use std::path::Path;
-
 Family! {
 
 	Plan,
@@ -92,3 +90,5 @@ pub fn Ingest(
 		}],
 	)
 }
+
+use std::path::Path;

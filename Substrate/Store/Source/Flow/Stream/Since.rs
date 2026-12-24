@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Stream::Since
 
-use super::*;
-
 /// The steps committed after `After`, ordered by `Seq`.
 pub fn Fn(Store:&Path, After:u64) -> Result<Vec<Step>, String> {
 	if !Store.exists() {
@@ -32,3 +30,5 @@ pub fn Fn(Store:&Path, After:u64) -> Result<Vec<Step>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

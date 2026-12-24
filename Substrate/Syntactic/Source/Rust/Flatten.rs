@@ -1,9 +1,5 @@
 //! # Syntactic::Rust::Flatten: Flatten
 
-use syn::{Item, UseTree};
-
-use crate::Rust::Join::Fn as Join;
-
 /// Flatten a `use` tree into the paths it names.
 pub(in crate::Rust) fn Fn(Tree:&UseTree, Prefix:&mut Vec<String>, Into:&mut Vec<String>) {
 	match Tree {
@@ -34,3 +30,7 @@ pub(in crate::Rust) fn Fn(Tree:&UseTree, Prefix:&mut Vec<String>, Into:&mut Vec<
 		},
 	}
 }
+
+use syn::{Item, UseTree};
+
+use crate::Rust::Join::Fn as Join;

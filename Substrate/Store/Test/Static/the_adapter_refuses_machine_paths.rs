@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `the_adapter_refuses_machine_paths` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Good = LibraryStore::Knowledge::Adapter::Type {
@@ -85,3 +83,5 @@ fn Fn() {
 		"an adapter without phases is refused"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

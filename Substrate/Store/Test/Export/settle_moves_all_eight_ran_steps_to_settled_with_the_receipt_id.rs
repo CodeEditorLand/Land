@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `settle_moves_all_eight_ran_steps_to_settled_with_the_receipt_id` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
-use crate::Support::Interface::Export::Settled::Fn as Settled;
-use crate::Support::Interface::Export::Ran::Fn as Ran;
-
 #[test]
 fn Fn() {
 	let Steps = Ran();
@@ -66,3 +61,8 @@ fn Fn() {
 		"the receipt output is the settled plan digest"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Export::Step::Fn as Step;
+use crate::Support::Interface::Export::Settled::Fn as Settled;
+use crate::Support::Interface::Export::Ran::Fn as Ran;

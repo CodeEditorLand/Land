@@ -1,7 +1,5 @@
 //! # Lexical::Pipeline::Table::Atom: Atom
 
-use crate::Lexeme::Piece as Piece;
-
 /// One granular atom row.
 #[derive(Debug, Clone)]
 pub struct Struct {
@@ -14,3 +12,5 @@ pub struct Struct {
 	/// Its template pieces (`#Input` and `#Param` holes).
 	pub Template:Vec<Piece::Enum>,
 }
+
+use crate::Lexeme::Piece as Piece;

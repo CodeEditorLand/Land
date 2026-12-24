@@ -1,9 +1,5 @@
 //! # Lexical::Declare::Index::New: New
 
-use bbtree::unsync::BBTreeMap;
-
-use crate::Declare::Block::Declaration::Struct as Declaration;
-
 impl<'a> super::Struct<'a> {
 	/// Build an index over the block's atom and shape declarations.
 	pub fn New(Atom:&'a [Declaration], Shape:&'a [&'a Declaration]) -> Self {
@@ -24,3 +20,7 @@ impl<'a> super::Struct<'a> {
 		Self { Atom:Atom_Map, Shape:Shape_Map }
 	}
 }
+
+use bbtree::unsync::BBTreeMap;
+
+use crate::Declare::Block::Declaration::Struct as Declaration;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Migration::Apply
 
-use super::*;
-
 /// Apply the safe side of a schema change for one projection: when the
 /// stored schema differs from `Declared` and `Change` is on `Safe_Changes`,
 /// rewrite the stored schema id to `Declared` and return `Ok(true)`; an
@@ -39,3 +37,5 @@ pub fn Fn(
 
 	Ok(true)
 }
+
+use super::*;

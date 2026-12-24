@@ -10,8 +10,6 @@
 //!
 //! - `Declared` does not sort object keys or validate portable integers.
 
-use super::Enum;
-
 impl Enum {
 	/// The profile's canonical bytes of a JSON tree.
 	///
@@ -41,3 +39,5 @@ impl Enum {
 		}
 	}
 }
+
+use super::Enum;

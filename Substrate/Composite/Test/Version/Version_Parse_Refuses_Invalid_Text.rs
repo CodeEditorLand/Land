@@ -1,7 +1,5 @@
 //! # Composite::Test::Version::Version_Parse_Refuses_Invalid_Text
 
-use Composite::Vocabulary::Version::Version::Struct as Version;
-
 #[test]
 fn Fn() {
 	for Text in [
@@ -30,3 +28,5 @@ fn Fn() {
 		assert!(Version::Parse(Text).is_none(), "`{Text}` must be refused");
 	}
 }
+
+use Composite::Vocabulary::Version::Version::Struct as Version;

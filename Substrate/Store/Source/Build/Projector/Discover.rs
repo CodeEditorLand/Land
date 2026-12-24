@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Projector::Discover
 
-use super::*;
-
 /// Discover the Elements from Cargo's own workspace manifest: the members of
 /// `<Root>/Cargo.toml` whose crate directory holds a projector-owned `Model/`.
 pub(super) fn Fn(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
@@ -74,3 +72,5 @@ pub(super) fn Fn(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

@@ -1,8 +1,5 @@
 //! # Tabular::Test::Open::Support::Scratch
 
-use redb::{ReadableDatabase, ReadableTable};
-use Tabular::Storage::{Open, Table};
-
 pub fn Fn(Name:&str) -> std::path::PathBuf {
 	let At = std::env::temp_dir()
 		.join(format!("TabularOpen-{Name}-{}.redb", std::process::id()));
@@ -11,3 +8,6 @@ pub fn Fn(Name:&str) -> std::path::PathBuf {
 
 	At
 }
+
+use redb::{ReadableDatabase, ReadableTable};
+use Tabular::Storage::{Open, Table};

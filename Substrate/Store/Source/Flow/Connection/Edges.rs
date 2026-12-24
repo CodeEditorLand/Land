@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Connection::Edges
 
-use super::*;
-
 /// The outgoing edges of one reducer, ordered by `Order` then `ID`.
 pub fn Fn(Store:&std::path::Path, From:&str) -> Result<Vec<Type>, String> {
 	Ok(crate::Foundation::Family::Select::Fn(
@@ -10,3 +8,5 @@ pub fn Fn(Store:&std::path::Path, From:&str) -> Result<Vec<Type>, String> {
 		|Each| (Each.Order, Each.ID.clone()),
 	))
 }
+
+use super::*;

@@ -1,7 +1,5 @@
 //! # Connective::Test::Cfg::Check_Lines_Parse_Back_To_Bare_Flags
 
-use Compositional::Cfg::Cfg::Struct as Cfg;
-
 #[test]
 fn Fn() {
 	let mut Original = Cfg::New();
@@ -20,3 +18,5 @@ fn Fn() {
 
 	assert_eq!(Parsed.Len(), 2);
 }
+
+use Compositional::Cfg::Cfg::Struct as Cfg;

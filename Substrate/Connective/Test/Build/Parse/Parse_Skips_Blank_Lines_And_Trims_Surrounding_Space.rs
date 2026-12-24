@@ -1,10 +1,5 @@
 //! # Connective::Test::Build::Parse_Skips_Blank_Lines_And_Trims_Surrounding_Space
 
-use Compositional::{
-	Build::Build::Struct as Build,
-	Cfg::Cfg::Struct as Cfg,
-};
-
 #[test]
 fn Fn() {
 	let Parsed = Build::Parse(
@@ -17,3 +12,8 @@ fn Fn() {
 
 	assert_eq!(Parsed.Warning, vec!["hello"]);
 }
+
+use Compositional::{
+	Build::Build::Struct as Build,
+	Cfg::Cfg::Struct as Cfg,
+};

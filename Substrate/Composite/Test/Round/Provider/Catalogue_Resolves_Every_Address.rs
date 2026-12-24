@@ -1,23 +1,5 @@
 //! # Composite::Test::Round::Catalogue_Resolves_Every_Address
 
-use Composite::{
-	Foundation::{
-		Coordinate::Coordinate::Struct as Coordinate,
-		Delta::Delta::Enum as Delta,
-		Seal,
-	},
-	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
-	Structure::Level::Level::Enum as Level,
-	Vocabulary::{
-		Catalogue::Division::Enum as Division,
-		Predicate::{
-			Compose::Not,
-			Contract::Predicate::Trait as Predicate,
-			Match::{Contains, Equals, Prefix},
-		},
-	},
-};
-
 #[test]
 fn Fn() {
 	let Addresses = Composite::Vocabulary::Catalogue::Lookup::All_Addresses::Fn();
@@ -55,3 +37,21 @@ fn Fn() {
 
 	assert_eq!(Composite::Vocabulary::Catalogue::Division::Enum::From_Number("99"), None);
 }
+
+use Composite::{
+	Foundation::{
+		Coordinate::Coordinate::Struct as Coordinate,
+		Delta::Delta::Enum as Delta,
+		Seal,
+	},
+	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
+	Structure::Level::Level::Enum as Level,
+	Vocabulary::{
+		Catalogue::Division::Enum as Division,
+		Predicate::{
+			Compose::Not,
+			Contract::Predicate::Trait as Predicate,
+			Match::{Contains, Equals, Prefix},
+		},
+	},
+};

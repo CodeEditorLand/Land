@@ -2,6 +2,14 @@
 //!
 //!     after.  Both should be inlined independently.
 
+#[test]
+fn Fn() {
+	assert_eliminates(
+		"fn f() { let X = 1; f(X); let X = 2; g(X); }",
+		"fn f() { f(1); g(2); }",
+	);
+}
+
 use Eliminate::Contract::Options;
 use Eliminate::Transform;
 
@@ -10,11 +18,3 @@ use crate::Support::TransformWith::Fn as transform_with;
 use crate::Support::Norm::Fn as norm;
 use crate::Support::AssertEliminates::Fn as assert_eliminates;
 use crate::Support::AssertUnchanged::Fn as assert_unchanged;
-
-#[test]
-fn Fn() {
-	assert_eliminates(
-		"fn f() { let X = 1; f(X); let X = 2; g(X); }",
-		"fn f() { f(1); g(2); }",
-	);
-}

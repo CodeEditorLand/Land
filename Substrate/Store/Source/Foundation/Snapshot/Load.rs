@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Snapshot::Load
 
-use super::*;
-
 /// Load the snapshot from one open of the store.
 pub fn Fn(Store:&Path) -> Result<Type, String> {
 	#[cfg(feature = "Console")]
@@ -42,3 +40,5 @@ pub fn Fn(Store:&Path) -> Result<Type, String> {
 
 	Outcome
 }
+
+use super::*;

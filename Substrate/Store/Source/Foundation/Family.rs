@@ -20,11 +20,6 @@
 //!   live in their own modules.
 //! - No second registry and no hand-written per-family read/write.
 
-use std::{cell::RefCell, path::Path, sync::OnceLock};
-
-use redb::{ReadableDatabase, ReadableTable, TableDefinition};
-use serde::{Serialize, de::DeserializeOwned};
-
 // The active write transaction of the current thread: a `Write_Rows` (or a
 // reducer driving several writes) owns the transaction; every write and hook
 // dispatch inside joins it, and an error drops it uncommitted so the whole
@@ -342,3 +337,8 @@ macro_rules! Family {
 		}
 	};
 }
+
+use std::{cell::RefCell, path::Path, sync::OnceLock};
+
+use redb::{ReadableDatabase, ReadableTable, TableDefinition};
+use serde::{Serialize, de::DeserializeOwned};

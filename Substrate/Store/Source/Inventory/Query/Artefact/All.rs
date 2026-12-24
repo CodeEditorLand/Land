@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::Query::Artefact::All
 
-use super::*;
-
 /// Every artefact, in key order.
 #[salsa::tracked]
 pub fn Fn(
@@ -15,3 +13,5 @@ pub fn Fn(
 
 	Row
 }
+
+use super::*;

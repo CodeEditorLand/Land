@@ -9,8 +9,6 @@
 //!
 //! - Replaces only the entry spans through `Sort::Fn`.
 
-use std::path::Path;
-
 /// Sort the keys of one script source.
 pub fn Fn(Source:&str, Path:&Path) -> String {
 	let Language = match super::Language::Fn(Path) {
@@ -43,3 +41,5 @@ pub fn Fn(Source:&str, Path:&Path) -> String {
 
 	super::super::Sort::Fn(Source, &Comments, Collector.Containers)
 }
+
+use std::path::Path;

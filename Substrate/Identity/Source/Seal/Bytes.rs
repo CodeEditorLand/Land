@@ -9,8 +9,6 @@
 //!
 //! - Crate-private; used by `Seal::Fn` and `Profile::Contract` alone.
 
-use super::super::{Digest, Profile};
-
 /// The domain-separated digest of a recorded foreign domain and canonical text.
 pub(crate) fn Fn(
 	Profile:Profile::Enum,
@@ -29,3 +27,5 @@ pub(crate) fn Fn(
 
 	Digest::Type::Fn(&Preimage)
 }
+
+use super::super::{Digest, Profile};

@@ -1,8 +1,5 @@
 //! # Graph::Structure::Connective::Merge: Connective::Merge
 
-use super::Struct as Connective;
-use crate::Graph::Structure::Fold_Error::Enum as Fold_Error;
-
 impl Connective {
 	/// The union of two graphs: nodes and connections folded together.
 	pub fn Merge(&self, Other:&Self) -> Result<Self, Fold_Error> {
@@ -17,3 +14,6 @@ impl Connective {
 		Self::Fold(Nodes, Connections)
 	}
 }
+
+use super::Struct as Connective;
+use crate::Graph::Structure::Fold_Error::Enum as Fold_Error;

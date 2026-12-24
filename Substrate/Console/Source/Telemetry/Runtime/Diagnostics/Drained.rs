@@ -1,5 +1,10 @@
 //! # Telemetry::Runtime::Diagnostics::Drained: Drained
 
+/// Take every record the process-wide development ring captured.
+pub fn Fn() -> Vec<Pulse::Record::Entry::Struct> {
+	Pulse::Capture::Drain::Fn()
+}
+
 use std::{
 	collections::hash_map::DefaultHasher,
 	hash::{Hash, Hasher},
@@ -15,8 +20,3 @@ use std::{
 };
 
 use crate::Telemetry::Runtime::Diagnostics::Drained::Fn as Drained;
-
-/// Take every record the process-wide development ring captured.
-pub fn Fn() -> Vec<Pulse::Record::Entry::Struct> {
-	Pulse::Capture::Drain::Fn()
-}

@@ -4,11 +4,6 @@
 //!
 //! - `New(<Kind>, <Detail>)` keeps both the kind and the detail.
 
-use Kernel::Refusal::{
-	Kind::Enum as Kind,
-	Struct as Refusal,
-};
-
 #[test]
 fn Fn() {
 	let One = Refusal::New(Kind::Conflict, "two writers");
@@ -19,3 +14,8 @@ fn Fn() {
 
 	assert!(!One.Is_Empty());
 }
+
+use Kernel::Refusal::{
+	Kind::Enum as Kind,
+	Struct as Refusal,
+};

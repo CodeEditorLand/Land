@@ -8,8 +8,6 @@
 //!
 //! - Fixed words: `Complete`, `Partial`, `Unresolved`, `NotApplicable`.
 
-use super::Enum;
-
 impl Enum {
 	/// The word this coverage is spelled by.
 	pub fn Word(&self) -> &'static str {
@@ -24,3 +22,5 @@ impl Enum {
 		}
 	}
 }
+
+use super::Enum;

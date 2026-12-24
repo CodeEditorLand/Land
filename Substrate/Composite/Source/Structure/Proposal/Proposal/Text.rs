@@ -1,10 +1,5 @@
 //! # Composite::Structure::Proposal::Proposal::Text: Proposal::Text
 
-use super::Struct as Proposal;
-use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use crate::Vocabulary::Export::Export::Struct as Export;
-use crate::Structure::Atlas::Node::Struct as Node;
-
 impl Proposal {
 	/// The proposal's canonical text.
 	pub fn Text(&self) -> String {
@@ -48,3 +43,8 @@ impl Proposal {
 		Lines.join("\n")
 	}
 }
+
+use super::Struct as Proposal;
+use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
+use crate::Vocabulary::Export::Export::Struct as Export;
+use crate::Structure::Atlas::Node::Struct as Node;

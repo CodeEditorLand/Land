@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `Machine_Rows_Round_Trip_On_A_Scratch_Store` case as authored.
 
-use std::path::Path;
-use LibraryStore::Lifecycle::Machine;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Lifecycle::Machine::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("machine");
@@ -28,3 +23,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::Path;
+use LibraryStore::Lifecycle::Machine;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Lifecycle::Machine::Row::Fn as Row;

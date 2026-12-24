@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `receipt_derives_from_all_eight_settled_steps` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Settled::Fn as Settled;
-
 #[test]
 fn Fn() {
 	let Steps = Settled();
@@ -37,3 +34,6 @@ fn Fn() {
 
 	assert_eq!(Receipt.ID, format!("debug-mountain-{Prefix}"));
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Export::Settled::Fn as Settled;

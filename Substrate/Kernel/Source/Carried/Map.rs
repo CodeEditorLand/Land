@@ -9,8 +9,6 @@
 //!
 //! - Use for a projection that does not change identity.
 
-use super::Struct;
-
 impl<Identity, Item> Struct<Identity, Item> {
 	/// Transform the carried item while keeping the identity unchanged.
 	pub fn Map<Out>(
@@ -21,3 +19,5 @@ impl<Identity, Item> Struct<Identity, Item> {
 		Struct { Identity:self.Identity, Item:Fn(self.Item) }
 	}
 }
+
+use super::Struct;

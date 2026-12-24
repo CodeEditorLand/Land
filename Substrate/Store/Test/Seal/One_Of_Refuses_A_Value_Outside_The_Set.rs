@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `One_Of_Refuses_A_Value_Outside_The_Set` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::Mechanism;
-use LibraryStore::Foundation::Seal;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	assert!(
@@ -27,3 +22,8 @@ fn Fn() {
 
 	assert_eq!(Error, "rule `R` has unknown kind `Maybe`");
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::Mechanism;
+use LibraryStore::Foundation::Seal;
+use crate::Support::Shared::Scratch::Fn as Scratch;

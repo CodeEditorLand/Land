@@ -1,5 +1,10 @@
 //! # Telemetry::Runtime::Identity::Session: Session
 
+/// The root span id every command span hangs under.
+pub(in crate::Telemetry) fn Fn() -> &'static str {
+	SESSION.get_or_init(|| format!("{:016x}", Next()))
+}
+
 use std::{
 	collections::hash_map::DefaultHasher,
 	hash::{Hash, Hasher},
@@ -16,8 +21,3 @@ use std::{
 
 use crate::Telemetry::State::Session::SESSION::Const as SESSION;
 use crate::Telemetry::Runtime::Identity::Clock::Next::Fn as Next;
-
-/// The root span id every command span hangs under.
-pub(in crate::Telemetry) fn Fn() -> &'static str {
-	SESSION.get_or_init(|| format!("{:016x}", Next()))
-}

@@ -1,9 +1,5 @@
 //! # Eliminate::Transform::Analyze::Safe::Pure: a plain name, literal or field of one
 
-use syn::{Expr, visit::Visit};
-
-use super::Support::Measure::EffectDetector;
-
 /// Whether an expression is a plain name or literal: a variable, const,
 /// definition, function item, literal, a field of one, a parenthesised one or
 /// a reference to one.
@@ -18,3 +14,7 @@ pub fn Fn(E:&Expr) -> bool {
 
 	Detector.Pure
 }
+
+use syn::{Expr, visit::Visit};
+
+use super::Support::Measure::EffectDetector;

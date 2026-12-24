@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Fanout::Last_Written
 
-use super::*;
-
 /// The tables written by the last committed transaction, read back from the
 /// `Commitlog` row with the highest `Seq`.
 pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
@@ -15,3 +13,5 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

@@ -1,11 +1,5 @@
 //! # Eliminate::Transform::Analyze::Live::Move::MoveDetector::Borrowed: visit a borrowed operand
 
-use syn::{Expr, visit::Visit};
-
-use crate::Transform::Analyze::Splice::BorrowMethod;
-
-use super::Struct;
-
 impl<'ast> Struct<'ast> {
 	/// Visit a borrowed operand: a bare path, field or index chain borrows its
 	/// base, while a call or method call inside it is still evaluated and its
@@ -72,3 +66,9 @@ impl<'ast> Struct<'ast> {
 		}
 	}
 }
+
+use syn::{Expr, visit::Visit};
+
+use crate::Transform::Analyze::Splice::BorrowMethod;
+
+use super::Struct;

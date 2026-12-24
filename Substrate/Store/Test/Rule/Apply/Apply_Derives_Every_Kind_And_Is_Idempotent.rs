@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `Apply_Derives_Every_Kind_And_Is_Idempotent` case as authored.
 
-use LibraryStore::Flow::Rail;
-use LibraryStore::Projection::Rule;
-use crate::Support::Projection::Rule::Rule_Row::Fn as Rule_Row;
-use crate::Support::Projection::Rule::Rail_Row::Fn as Rail_Row;
-
 #[test]
 fn Fn() {
 	let Existing = vec![Rail_Row("Rail/A", "On"), Rail_Row("Rail/B", "Off")];
@@ -50,3 +45,8 @@ fn Fn() {
 		assert_eq!(A.Digest, B.Digest, "same state, same digest");
 	}
 }
+
+use LibraryStore::Flow::Rail;
+use LibraryStore::Projection::Rule;
+use crate::Support::Projection::Rule::Rule_Row::Fn as Rule_Row;
+use crate::Support::Projection::Rule::Rail_Row::Fn as Rail_Row;

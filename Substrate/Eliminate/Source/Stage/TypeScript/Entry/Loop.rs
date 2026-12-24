@@ -1,7 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Entry::Loop: the repeat-until-none inlining loop
 
-use crate::Contract::Options;
-
 /// The inlining loop: one binding per pass until none is eligible. When
 /// `Validate` is set, each candidate is checked against the original text and
 /// a rewrite that adds an error code the original did not have stops the loop
@@ -71,3 +69,5 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		_ => Ok((Some(Working), Inlined)),
 	}
 }
+
+use crate::Contract::Options;

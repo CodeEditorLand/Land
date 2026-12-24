@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `An_Override_Naming_A_Retired_Provider_Refuses` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::HostOverride::Provider::Fn as Provider;
-use crate::Support::Interface::HostOverride::Override_Row::Fn as Override_Row;
-
 #[test]
 fn Fn() {
 	let mut Retired = Provider();
@@ -36,3 +30,9 @@ fn Fn() {
 
 	assert!(Error.contains("Retired"), "the refusal names the state: {Error}");
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Host;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Interface::HostOverride::Provider::Fn as Provider;
+use crate::Support::Interface::HostOverride::Override_Row::Fn as Override_Row;

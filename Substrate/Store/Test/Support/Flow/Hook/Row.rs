@@ -4,10 +4,6 @@
 //!
 //! - `Fn` provides the `Row` fixture.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Hook;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 pub fn Fn(ID:&str, Order:u32) -> Hook::Type {
 	Hook::Type {
 		Event:"Write".to_string(),
@@ -25,3 +21,7 @@ pub fn Fn(ID:&str, Order:u32) -> Hook::Type {
 		Table:"Host_Entry".to_string(),
 	}
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Hook;
+use crate::Support::Shared::Scratch::Fn as Scratch;

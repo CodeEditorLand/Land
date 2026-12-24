@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `The_Default_Templates_Validate` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Row = Host::Declaration::Template::Defaults();
@@ -32,3 +28,7 @@ fn Fn() {
 
 	assert_eq!(Row[1].Ports, Row[0].Ports);
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Host;
+use crate::Support::Shared::Scratch::Fn as Scratch;

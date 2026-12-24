@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `A_Valid_Export_Is_Accepted_And_Round_Trips` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Export;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::ExportFamily::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("export-family-round-trip");
@@ -25,3 +20,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Export;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Interface::ExportFamily::Row::Fn as Row;

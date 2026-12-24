@@ -1,12 +1,5 @@
 //! # Environment::Parse::Valid_Key: Valid_Key
 
-use std::path::{Path, PathBuf};
-
-use bbtree::unsync::{BBTreeMap, BBTreeSet};
-use quote::quote;
-
-use crate::Build::Build::Struct as Build;
-
 
 
 pub(in crate::Environment) fn Fn(Key:&str) -> bool {
@@ -20,3 +13,10 @@ pub(in crate::Environment) fn Fn(Key:&str) -> bool {
 
 	Chars.all(|Ch| Ch.is_ascii_alphanumeric() || Ch == '_')
 }
+
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
+use quote::quote;
+
+use crate::Build::Build::Struct as Build;

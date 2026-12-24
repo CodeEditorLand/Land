@@ -1,10 +1,5 @@
 //! # LibraryStore::Build::Generation::Artifact::Machine::Commit
 
-use super::*;
-
-use super::super::Kind::Trait as Kind_Trait;
-use crate::Build::Generation::Effect;
-
 impl<K:Kind_Trait> Struct<K> {
 	/// Return the commit effect intent and enter `Written` or `Unchanged`.
 	///
@@ -60,3 +55,8 @@ impl<K:Kind_Trait> Struct<K> {
 		Ok(Intent)
 	}
 }
+
+use super::*;
+
+use super::super::Kind::Trait as Kind_Trait;
+use crate::Build::Generation::Effect;

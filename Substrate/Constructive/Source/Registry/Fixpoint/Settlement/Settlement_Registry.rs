@@ -1,9 +1,5 @@
 //! # Constructive::Registry::Fixpoint::Settlement::Settlement_Registry: the generated receipt
 
-use proc_macro2::TokenStream;
-
-use quote::quote;
-
 /// The settlement receipt as generated Rust: `DIGEST`, `COUNT`, `ALL` of
 /// `(File, Rows, Digest)` for every settled registry file.
 pub fn Fn(
@@ -34,3 +30,7 @@ pub fn Fn(
 		pub const ALL:&[(&str, usize, &str)] = &[ #(#Pairs),* ];
 	})
 }
+
+use proc_macro2::TokenStream;
+
+use quote::quote;

@@ -1,32 +1,5 @@
 //! # Connective::Test::Round::Graph_Text_Round_Trips
 
-use Compositional::Graph::{
-	Structure::{
-		Attribute::Struct as Attribute,
-		Cell::Struct as Cell,
-		Connection::Struct as Connection,
-		Connective::Struct as Connective_Type,
-		Port::Struct as Port,
-	},
-	Vocabulary::{
-		Edge::Enum as Edge,
-		Node::Enum as Node,
-		Port_Direction::Enum as Port_Direction,
-		Port_Kind::Enum as Port_Kind,
-	},
-};
-use Operational::Activation::{
-	Activation,
-	Cue,
-	Guard,
-	Invocation,
-	Machine,
-	Outcome,
-	Reason,
-	Receipt,
-	State,
-};
-
 #[test]
 fn Fn() {
 	let Connections = vec![Connection::New(
@@ -58,3 +31,30 @@ fn Fn() {
 
 	assert!(Connective_Type::Parse(&format!("{}\n\n", Parsed.Text())).is_ok());
 }
+
+use Compositional::Graph::{
+	Structure::{
+		Attribute::Struct as Attribute,
+		Cell::Struct as Cell,
+		Connection::Struct as Connection,
+		Connective::Struct as Connective_Type,
+		Port::Struct as Port,
+	},
+	Vocabulary::{
+		Edge::Enum as Edge,
+		Node::Enum as Node,
+		Port_Direction::Enum as Port_Direction,
+		Port_Kind::Enum as Port_Kind,
+	},
+};
+use Operational::Activation::{
+	Activation,
+	Cue,
+	Guard,
+	Invocation,
+	Machine,
+	Outcome,
+	Reason,
+	Receipt,
+	State,
+};

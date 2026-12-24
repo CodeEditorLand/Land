@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `run_lifecycle_runs_the_registered_init_reducer` case as authored.
 
-use std::path::PathBuf;
-use Operational::Context;
-use LibraryStore::Flow::Reducer;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let At = Scratch("lifecycle");
@@ -46,3 +41,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use Operational::Context;
+use LibraryStore::Flow::Reducer;
+use crate::Support::Shared::Scratch::Fn as Scratch;

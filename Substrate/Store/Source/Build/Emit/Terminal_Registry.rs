@@ -1,13 +1,9 @@
 //! # LibraryStore::Build::Emit::Terminal_Registry
 
-use super::*;
-
 /// Render the terminal-state registry from `LibraryStore::Lifecycle::Terminal` rows.
 pub fn Fn(
 	Rows:&[crate::Lifecycle::Terminal::Type],
 ) -> Result<String, String> {
-	use quote::quote;
-
 	let Entries = Rows.iter().map(|Each| {
 		let (ID, Owner, Kind, Trigger, Code, Gate) = (
 			&Each.ID,
@@ -31,5 +27,9 @@ pub fn Fn(
 		}
 	};
 
+	use quote::quote;
+
 	Render_Header::Fn(Tokens, &Header_Asset::Fn(Terminal_Header_Text::Const))
 }
+
+use super::*;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Manifest::Scan_Binary
 
-use super::*;
-
 /// Measure a binary against forbidden tokens (plain Rust byte scan, no tool).
 pub fn Fn(
 	File:&Path,
@@ -26,3 +24,5 @@ pub fn Fn(
 
 	Ok(Hits)
 }
+
+use super::*;

@@ -6,10 +6,6 @@
 //!   compiles deterministically, `Global::Clear::Fn` drops the cache and
 //!   another thread caches its own table.
 
-use std::rc::Rc;
-
-use crate::Support::ShapeRows::Fn as Shape_Rows;
-
 #[test]
 fn Fn() {
 	Factory::Global::Clear::Fn();
@@ -65,3 +61,7 @@ fn Fn() {
 
 	assert!(Handle.join().expect("thread joined"));
 }
+
+use std::rc::Rc;
+
+use crate::Support::ShapeRows::Fn as Shape_Rows;

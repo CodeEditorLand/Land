@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::Candidate::Admitted
 
-use super::*;
-
 /// The admitted candidates only: the view the product reads. A proposed row
 /// is visible to review, never to derivation, emission or the build.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
@@ -10,3 +8,5 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		.filter(|Each| Each.Status == "Admitted")
 		.collect())
 }
+
+use super::*;

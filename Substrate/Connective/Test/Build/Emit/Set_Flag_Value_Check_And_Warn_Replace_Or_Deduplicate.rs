@@ -1,10 +1,5 @@
 //! # Connective::Test::Build::Set_Flag_Value_Check_And_Warn_Replace_Or_Deduplicate
 
-use Compositional::{
-	Build::Build::Struct as Build,
-	Cfg::Cfg::Struct as Cfg,
-};
-
 #[test]
 fn Fn() {
 	let mut Record = Build::New();
@@ -37,3 +32,8 @@ fn Fn() {
 
 	assert_eq!(Record.Warning, vec!["first warning"]);
 }
+
+use Compositional::{
+	Build::Build::Struct as Build,
+	Cfg::Cfg::Struct as Cfg,
+};

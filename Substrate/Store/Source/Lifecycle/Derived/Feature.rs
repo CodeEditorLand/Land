@@ -10,10 +10,6 @@
 //!
 //! - Reads the store; the reducer runs in memory.
 
-use std::path::Path;
-
-use super::Value;
-
 /// Evaluate one Feature key with provenance.
 pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 	let Rows = crate::Contract::Feature::Derive::Fn(Store)?;
@@ -54,3 +50,7 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 		Text,
 	})
 }
+
+use std::path::Path;
+
+use super::Value;

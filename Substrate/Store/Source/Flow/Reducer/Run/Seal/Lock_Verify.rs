@@ -9,8 +9,6 @@
 //!
 //! - Runs inside the caller's transaction (`Family::Txn`).
 
-use std::path::Path;
-
 /// Verify the Lock rows.
 pub fn Fn(Store:&Path) -> Result<String, String> {
 	crate::Build::Lock::Verify::Fn(Store)?;
@@ -19,3 +17,5 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	Ok(format!("reduce Lock::Verify -> {Count} lock(s) verified"))
 }
+
+use std::path::Path;

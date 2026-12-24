@@ -15,8 +15,6 @@
 //! - `process.env.X` keys stop at the first non-alphanumeric/underscore
 //!   character.
 
-use bbtree::unsync::BBTreeSet;
-
 /// Collect the literal env keys one text reads in the named namespaces:
 /// `option_env!("X")`, `env!("X")`, `env::var("X")`, `process.env["X"]` and
 /// `process.env.X`.
@@ -55,3 +53,5 @@ pub fn Fn(Text:&str, Prefixes:&[&str], Into:&mut BBTreeSet<String>) {
 		}
 	}
 }
+
+use bbtree::unsync::BBTreeSet;

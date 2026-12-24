@@ -13,13 +13,13 @@
 //! - A malformed `surfaces` shape yields an empty set, never an error.
 //! - The shape error variant is never produced here.
 
-use std::path::Path;
-
-use bbtree::unsync::BBTreeSet;
-
 /// Reads `Dictionary.json` and extracts its `surfaces` entries leniently.
 pub fn Fn(Path:&Path) -> Result<BBTreeSet<String>, super::Error::Enum> {
 	let Value = super::Value::Fn(Path)?;
 
 	Ok(super::Surfaces::Fn(&Value))
 }
+
+use std::path::Path;
+
+use bbtree::unsync::BBTreeSet;

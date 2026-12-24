@@ -5,11 +5,6 @@
 //! - `Fn(<Name>) -> PathBuf`: a fresh `<temp>/FactoryExpand-<Name>-<pid>`
 //!   directory, removed first when it exists and recreated empty.
 
-use std::{
-	fs,
-	path::PathBuf,
-};
-
 /// A fresh scratch root keyed by process id.
 pub fn Fn(Name:&str) -> PathBuf {
 	let Root = std::env::temp_dir()
@@ -21,3 +16,8 @@ pub fn Fn(Name:&str) -> PathBuf {
 
 	Root
 }
+
+use std::{
+	fs,
+	path::PathBuf,
+};

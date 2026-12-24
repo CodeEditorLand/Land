@@ -1,8 +1,5 @@
 //! # Composite::Material::Provider::Provider: Provider
 
-use crate::Material::Provider::Qualification::Struct as Qualification;
-use crate::Vocabulary::Catalogue::Division::Enum as Division;
-
 /// A qualified concrete implementation of one Operation.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Struct {
@@ -30,3 +27,6 @@ pub mod New;
 pub mod Parse;
 
 pub mod Text;
+
+use crate::Material::Provider::Qualification::Struct as Qualification;
+use crate::Vocabulary::Catalogue::Division::Enum as Division;

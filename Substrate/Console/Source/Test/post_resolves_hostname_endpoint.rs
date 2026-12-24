@@ -1,26 +1,5 @@
 //! # Console::Test::post_resolves_hostname_endpoint
 
-use std::{
-	io::{Read, Write},
-	net::TcpListener,
-	sync::Mutex,
-	time::Duration,
-};
-use crate::Telemetry::Control::Config::{
-	Endpoint::Fn as Endpoint,
-	Set_Endpoint::Fn as Set_Endpoint,
-};
-use crate::Telemetry::Control::Metrics::Stats::Fn as Stats;
-use crate::Telemetry::Control::Switch::{
-	Enabled::Fn as Enabled,
-	Set::Fn as Set,
-};
-use crate::Telemetry::Runtime::Session::Record::Fn as Record;
-use crate::Telemetry::Runtime::Transport::Post::Fn as Post;
-
-use crate::Test::Support::Lock::Const as Lock;
-use crate::Test::Support::ServeOnce::Fn as Serve_Once;
-
 #[test]
 fn Fn() {
 	let _Guard = R!(Locked(Lock));
@@ -50,3 +29,24 @@ fn Fn() {
 		"a successful hostname post increments sent"
 	);
 }
+
+use std::{
+	io::{Read, Write},
+	net::TcpListener,
+	sync::Mutex,
+	time::Duration,
+};
+use crate::Telemetry::Control::Config::{
+	Endpoint::Fn as Endpoint,
+	Set_Endpoint::Fn as Set_Endpoint,
+};
+use crate::Telemetry::Control::Metrics::Stats::Fn as Stats;
+use crate::Telemetry::Control::Switch::{
+	Enabled::Fn as Enabled,
+	Set::Fn as Set,
+};
+use crate::Telemetry::Runtime::Session::Record::Fn as Record;
+use crate::Telemetry::Runtime::Transport::Post::Fn as Post;
+
+use crate::Test::Support::Lock::Const as Lock;
+use crate::Test::Support::ServeOnce::Fn as Serve_Once;

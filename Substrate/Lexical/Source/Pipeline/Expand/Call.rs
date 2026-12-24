@@ -1,12 +1,5 @@
 //! # Lexical::Pipeline::Expand::Call: Call
 
-use proc_macro2::Span;
-
-use crate::Lexeme::Piece::Text::Normalize::Fn as Normalize;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Pipeline::Table::Struct as Table;
-use crate::Declare::Folder::Substitute as Substitute;
-
 /// Expand one named shape call.
 pub(in crate::Pipeline::Expand) fn Fn(
 	Table:&Table,
@@ -47,3 +40,10 @@ pub(in crate::Pipeline::Expand) fn Fn(
 
 	Ok(Substitute::Fn(&Shape.Template, &[], &Pairs, Some(Span)))
 }
+
+use proc_macro2::Span;
+
+use crate::Lexeme::Piece::Text::Normalize::Fn as Normalize;
+use crate::Lexeme::Piece::Enum as Piece;
+use crate::Pipeline::Table::Struct as Table;
+use crate::Declare::Folder::Substitute as Substitute;

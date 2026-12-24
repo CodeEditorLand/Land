@@ -9,13 +9,13 @@
 //!
 //! - One recipe arm; the dispatcher is `Projector::Render::Fn`.
 
-use std::path::Path;
-
-use crate::Build::Model;
-
 /// Renders the `Subscriptions` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
 	let Rows = S!(crate::Projection::Subscription::Read(Store) |> Default);
 
 	Ok(Model::Subscriptions::Fn(Element, "working-tree", &Rows))
 }
+
+use std::path::Path;
+
+use crate::Build::Model;

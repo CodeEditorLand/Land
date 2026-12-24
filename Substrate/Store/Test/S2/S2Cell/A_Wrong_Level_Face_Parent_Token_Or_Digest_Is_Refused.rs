@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `A_Wrong_Level_Face_Parent_Token_Or_Digest_Is_Refused` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::S2;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let mut Each = S2::Family::Cell::Defaults().remove(0);
@@ -40,3 +36,7 @@ fn Fn() {
 
 	assert!(S2::Family::Cell::Validate(Path::new(""), &Each).is_err());
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::S2;
+use crate::Support::Shared::Scratch::Fn as Scratch;

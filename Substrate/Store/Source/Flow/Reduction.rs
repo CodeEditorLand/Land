@@ -12,8 +12,6 @@
 //! - Subscribers watch `Reduction/<Reducer>` for the act of reducing.
 //! - No duplicate digest for the same reducer.
 
-use std::path::Path;
-
 Family! {
 
 	Reduction,
@@ -61,3 +59,4 @@ pub mod Latest;
 #[path = "Reduction/Append.rs"]
 pub mod Append;
 
+use std::path::Path;

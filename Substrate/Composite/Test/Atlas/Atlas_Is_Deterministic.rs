@@ -1,9 +1,5 @@
 //! # Composite::Test::Atlas::Atlas_Is_Deterministic
 
-use Composite::Structure::Atlas::{Atlas::Struct as Atlas, Node::Struct as Node};
-
-use crate::Support::Sample::Fn as Sample;
-
 #[test]
 fn Fn() {
 	let Forward = Sample();
@@ -13,3 +9,7 @@ fn Fn() {
 
 	assert_eq!(Forward.Digest, Reverse.Digest);
 }
+
+use Composite::Structure::Atlas::{Atlas::Struct as Atlas, Node::Struct as Node};
+
+use crate::Support::Sample::Fn as Sample;

@@ -1,5 +1,20 @@
 //! # Composite::Test::Round::Predicates_Compose
 
+#[test]
+fn Fn() {
+	let Value = "land_cap_window";
+
+	assert!(Equals(Value.to_string()).Matches(Value));
+
+	assert!(Contains("cap_".to_string()).Matches(Value));
+
+	assert!(Prefix("land_".to_string()).Matches(Value));
+
+	assert!(Not(Box::new(Contains("missing".to_string()))).Matches(Value));
+
+	assert!(!Equals("other".to_string()).Matches(Value));
+}
+
 use Composite::{
 	Foundation::{
 		Coordinate::Coordinate::Struct as Coordinate,
@@ -21,18 +36,3 @@ use Composite::{
 		},
 	},
 };
-
-#[test]
-fn Fn() {
-	let Value = "land_cap_window";
-
-	assert!(Equals(Value.to_string()).Matches(Value));
-
-	assert!(Contains("cap_".to_string()).Matches(Value));
-
-	assert!(Prefix("land_".to_string()).Matches(Value));
-
-	assert!(Not(Box::new(Contains("missing".to_string()))).Matches(Value));
-
-	assert!(!Equals("other".to_string()).Matches(Value));
-}

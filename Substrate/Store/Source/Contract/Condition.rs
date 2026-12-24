@@ -14,10 +14,6 @@
 //!   condition is a refusal, never a guess.
 //! - Derived from source; no hand-written condition list.
 
-use std::path::Path;
-
-use Tabular::Storage::Table;
-
 Family! {
 
 	Condition,
@@ -86,3 +82,7 @@ pub fn Write_With(
 		Write,
 	)
 }
+
+use std::path::Path;
+
+use Tabular::Storage::Table;

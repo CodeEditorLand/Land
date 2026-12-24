@@ -1,7 +1,5 @@
 //! # Eliminate::Transform::Apply::Rewrite::IsTargetIdentifier: a bare path to the target
 
-use syn::Expr;
-
 /// Whether the expression is a bare path naming the target.
 pub(super) fn Fn(E:&Expr, Target:&str) -> bool {
 	match E {
@@ -22,3 +20,5 @@ pub(super) fn Fn(E:&Expr, Target:&str) -> bool {
 		_ => false,
 	}
 }
+
+use syn::Expr;

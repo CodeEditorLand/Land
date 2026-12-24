@@ -1,16 +1,5 @@
 //! # Lexical::Lexeme::Piece::Token::Delimiter: Delimiter
 
-use proc_macro2::{
-	Delimiter as Pm_Delimiter,
-	Group as Pm_Group,
-	Literal as Pm_Literal,
-	Punct as Pm_Punct,
-	Spacing as Pm_Spacing,
-	Span,
-	TokenStream as Stream,
-	TokenTree as Pm_Tree,
-};
-
 pub mod Close;
 
 pub mod Open;
@@ -27,3 +16,14 @@ pub enum Enum {
 	/// `[ ... ]`.
 	Bracket,
 }
+
+use proc_macro2::{
+	Delimiter as Pm_Delimiter,
+	Group as Pm_Group,
+	Literal as Pm_Literal,
+	Punct as Pm_Punct,
+	Spacing as Pm_Spacing,
+	Span,
+	TokenStream as Stream,
+	TokenTree as Pm_Tree,
+};

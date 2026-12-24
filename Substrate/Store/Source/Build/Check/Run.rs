@@ -15,12 +15,6 @@
 //! - The evaluator set is derived from the concatenated leaf sources
 //!   (`Sources::Const`), not from a hand-kept id list.
 
-use std::path::Path;
-
-use super::Diagnostic::Struct as Diagnostic;
-use super::Read_Diagnostics::Fn as Read_Diagnostics;
-use super::Write_Diagnostics::Fn as Write_Diagnostics;
-
 pub mod Family;
 
 pub mod Key;
@@ -164,3 +158,9 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	Ok(Out)
 }
+
+use std::path::Path;
+
+use super::Diagnostic::Struct as Diagnostic;
+use super::Read_Diagnostics::Fn as Read_Diagnostics;
+use super::Write_Diagnostics::Fn as Write_Diagnostics;

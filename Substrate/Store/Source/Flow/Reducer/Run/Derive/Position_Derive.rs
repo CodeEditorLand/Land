@@ -10,8 +10,6 @@
 //!
 //! - Runs inside the caller's transaction (`Family::Txn`).
 
-use std::path::Path;
-
 /// Derive Position rows and record the reduction.
 pub fn Fn(Store:&Path) -> Result<String, String> {
 	let Rows = crate::Lifecycle::Position::Derive::Fn(Store)?;
@@ -40,3 +38,5 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		Seq
 	))
 }
+
+use std::path::Path;

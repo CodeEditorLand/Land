@@ -5,8 +5,6 @@
 //! - `Factory::Build::Expand::Fn` expands an authored file into the output
 //!   directory under `Factory/`.
 
-use crate::Support::Has::Fn as Has;
-
 #[test]
 fn Fn() {
 	let Root = std::env::temp_dir()
@@ -44,3 +42,5 @@ fn Fn() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+use crate::Support::Has::Fn as Has;

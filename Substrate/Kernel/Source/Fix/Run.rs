@@ -20,8 +20,6 @@
 //! - No side effects: `<Step>` owns I/O and writes; the driver only sequences
 //!   passes and counts them.
 
-use crate::Group::Struct as Group;
-
 /// Run `Step` from `Initial` until it returns a state equal to the previous
 /// one (fixed point), repeats an earlier state (oscillation), or `Max_Passes`
 /// passes run.
@@ -60,3 +58,5 @@ pub fn Fn<State:Clone + PartialEq, Fault>(
 		State:Current,
 	})
 }
+
+use crate::Group::Struct as Group;

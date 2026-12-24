@@ -1,11 +1,5 @@
 //! # Graph::Fold::Assembly_Graph: Assembly_Graph
 
-use crate::Graph::Vocabulary::Node::Enum as Node;
-use crate::Graph::Vocabulary::Edge::Enum as Edge;
-use crate::Graph::Structure::Connection::Struct as Connection;
-use crate::Graph::Structure::Fold_Error::Enum as Fold_Error;
-use crate::Graph::Structure::Connective::Struct as Connective;
-
 /// Fold one assembly graph: an assembly node uses every named material and
 /// connects to a provider node for each required and provided key.
 pub fn Fn(
@@ -71,3 +65,9 @@ pub fn Fn(
 
 	Connective::Fold(Nodes, Connections)
 }
+
+use crate::Graph::Vocabulary::Node::Enum as Node;
+use crate::Graph::Vocabulary::Edge::Enum as Edge;
+use crate::Graph::Structure::Connection::Struct as Connection;
+use crate::Graph::Structure::Fold_Error::Enum as Fold_Error;
+use crate::Graph::Structure::Connective::Struct as Connective;

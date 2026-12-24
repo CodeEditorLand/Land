@@ -1,7 +1,5 @@
 //! # Graph::Vocabulary::Port_Direction::Parse: Port_Direction::Parse
 
-use super::Enum as Port_Direction;
-
 impl Port_Direction {
 	/// Parse the variant from its declared literal.
 	pub fn Parse(Name:&str) -> Option<Self> {
@@ -13,3 +11,5 @@ impl Port_Direction {
 		}
 	}
 }
+
+use super::Enum as Port_Direction;

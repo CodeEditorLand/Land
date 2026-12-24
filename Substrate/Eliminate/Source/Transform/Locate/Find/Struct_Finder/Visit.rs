@@ -1,19 +1,5 @@
 //! # Eliminate::Transform::Locate::Find::Struct_Finder::Visit: walk a statement for one read
 
-use proc_macro2::{Delimiter, Span, TokenStream, TokenTree};
-use syn::{
-	Expr,
-	Stmt,
-	visit::{self, Visit},
-};
-
-use crate::Transform::Analyze::{Count, Live};
-use crate::Transform::Decide::Paren;
-
-use super::super::Struct as Located;
-
-use super::Struct;
-
 impl<'a, 'ast> Visit<'ast> for Struct<'a> {
 	fn visit_expr(&mut self, Node:&'ast Expr) {
 		match self.Found {
@@ -380,3 +366,17 @@ impl<'a, 'ast> Visit<'ast> for Struct<'a> {
 		self.Search_Tokens(&Node.mac.tokens);
 	}
 }
+
+use proc_macro2::{Delimiter, Span, TokenStream, TokenTree};
+use syn::{
+	Expr,
+	Stmt,
+	visit::{self, Visit},
+};
+
+use crate::Transform::Analyze::{Count, Live};
+use crate::Transform::Decide::Paren;
+
+use super::super::Struct as Located;
+
+use super::Struct;

@@ -15,10 +15,6 @@
 //! - Derived from source; the coverage check compares the table against source.
 //! - No hand-written command list.
 
-use std::path::Path;
-
-use Tabular::Storage::Table;
-
 Family! {
 
 	Command,
@@ -91,3 +87,7 @@ pub fn Write_With(
 		Write,
 	)
 }
+
+use std::path::Path;
+
+use Tabular::Storage::Table;

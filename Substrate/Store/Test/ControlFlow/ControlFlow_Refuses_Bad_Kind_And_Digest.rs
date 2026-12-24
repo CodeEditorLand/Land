@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `ControlFlow_Refuses_Bad_Kind_And_Digest` case as authored.
 
-use std::path::Path;
-use LibraryStore::Lifecycle::ControlFlow;
-use LibraryStore::Lifecycle::FlowProjection;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let mut Each = ControlFlow::Defaults().remove(0);
@@ -25,3 +20,8 @@ fn Fn() {
 
 	assert!(ControlFlow::Validate(Path::new(""), &Each).is_err());
 }
+
+use std::path::Path;
+use LibraryStore::Lifecycle::ControlFlow;
+use LibraryStore::Lifecycle::FlowProjection;
+use crate::Support::Shared::Scratch::Fn as Scratch;

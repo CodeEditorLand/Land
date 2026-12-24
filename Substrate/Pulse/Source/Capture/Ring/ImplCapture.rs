@@ -8,8 +8,8 @@
 //!
 //! - Delegates to `Ring::Struct::Push`.
 
-use Evidential::Record::Word::Enum::Enum as Word;
-
 impl super::super::Trait::Trait for super::Struct {
 	fn Record(&mut self, Word:Word, Field:&[&str]) { self.Push(Word, Field); }
 }
+
+use Evidential::Record::Word::Enum::Enum as Word;

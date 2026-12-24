@@ -14,12 +14,6 @@
 //!   needs no hand-written list.
 //! - No `Projections!` name table.
 
-use std::path::{Path, PathBuf};
-
-use rayon::prelude::*;
-
-use crate::Build::Model;
-
 pub mod Render;
 
 /// The recipe table, declared once: each recipe names its `Model/<Stem>.md`
@@ -196,3 +190,8 @@ pub mod Discover;
 
 pub mod Record;
 
+use std::path::{Path, PathBuf};
+
+use rayon::prelude::*;
+
+use crate::Build::Model;

@@ -1,5 +1,7 @@
 //! # Spatial::Test::Cell::Support::Root
 
+pub const Const:u64 = 1u64 << 60;
+
 use Spatial::Cell::Address::{
 	Face::Fn as Face,
 	Key::Fn as Key,
@@ -28,5 +30,3 @@ use Spatial::Cell::Tree::{
 	Range::Fn as Range,
 	Range_Of::Fn as Range_Of,
 };
-
-pub const Const:u64 = 1u64 << 60;

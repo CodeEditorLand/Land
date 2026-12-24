@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `Missing_Fields_Are_Refused` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::Mechanism;
-use LibraryStore::Inventory::Surface;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Inventory::Surface::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	for Clear in [0usize, 1, 2, 3, 4] {
@@ -30,3 +24,9 @@ fn Fn() {
 		assert!(Surface::Validate(Path::new(""), &Each).is_err());
 	}
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::Mechanism;
+use LibraryStore::Inventory::Surface;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Inventory::Surface::Row::Fn as Row;

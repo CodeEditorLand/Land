@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::Candidate::Propose
 
-use super::*;
-
 /// Append a `Proposed` candidate (review's write path): id, subject, kind,
 /// why, evidence and gate; the status starts at `Proposed`.
 pub fn Fn(
@@ -57,3 +55,5 @@ pub fn Fn(
 
 	Ok(One)
 }
+
+use super::*;

@@ -16,11 +16,10 @@
 //!   step.
 //! - A store with no metadata row yet is skipped, not drifted.
 
-use std::path::Path;
-
 pub mod Stored_Schema;
 
 pub mod Apply;
 
 pub mod Drift;
 
+use std::path::Path;

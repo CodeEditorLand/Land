@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::S2::Family::Cell::Defaults_Decl
 
-use super::*;
-
 /// The six face root cells (level 0): the roots of the address hierarchy.
 pub(super) fn Fn() -> Vec<Type> {
 	let mut Out:Vec<Type> = Vec::new();
@@ -36,3 +34,5 @@ pub(super) fn Fn() -> Vec<Type> {
 
 	Out
 }
+
+use super::*;

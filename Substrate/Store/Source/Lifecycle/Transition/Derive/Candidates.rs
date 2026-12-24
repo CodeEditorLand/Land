@@ -1,7 +1,5 @@
 //! # LibraryStore::Lifecycle::Transition::Derive::Candidates
 
-use super::*;
-
 /// Derive the candidate transitions of one state family.
 pub fn Fn(Store:&Path, Family:&str) -> Result<Vec<Row>, String> {
 	let Families = crate::Lifecycle::StateFamily::Read(Store)?;
@@ -35,3 +33,5 @@ pub fn Fn(Store:&Path, Family:&str) -> Result<Vec<Row>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

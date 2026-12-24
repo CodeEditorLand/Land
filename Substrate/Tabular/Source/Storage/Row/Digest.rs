@@ -1,10 +1,5 @@
 //! # Tabular::Storage::Row::Digest: Digest
 
-use rayon::prelude::*;
-use redb::{ReadTransaction, ReadableTable, TableDefinition};
-
-use crate::Storage::Row::Bytes::Fn as Bytes;
-
 /// Digest a slice of rows in canonical `(key, JSON bytes)` form.
 pub fn Fn<T:serde::Serialize>(
 	Rows:&[T],
@@ -25,3 +20,8 @@ pub fn Fn<T:serde::Serialize>(
 		Eliminated
 	}))
 }
+
+use rayon::prelude::*;
+use redb::{ReadTransaction, ReadableTable, TableDefinition};
+
+use crate::Storage::Row::Bytes::Fn as Bytes;

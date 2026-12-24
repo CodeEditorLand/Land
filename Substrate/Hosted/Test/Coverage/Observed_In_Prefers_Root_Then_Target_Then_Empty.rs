@@ -5,8 +5,6 @@
 //! - `Coverage::ObservedIn::Fn` MUST read `<Dir>/Coverage.json` before
 //!   `<Dir>/Target/Coverage.json` and yield an empty set when neither exists.
 
-use Hosted::Coverage;
-
 /// `Coverage::ObservedIn::Fn` prefers the root file, then the target file, then
 /// an empty set.
 #[test]
@@ -39,3 +37,5 @@ fn Fn() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+use Hosted::Coverage;

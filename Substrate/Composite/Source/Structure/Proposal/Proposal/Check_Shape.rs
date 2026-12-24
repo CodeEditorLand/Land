@@ -1,7 +1,5 @@
 //! # Composite::Structure::Proposal::Proposal::Check_Shape: Proposal::Check_Shape
 
-use super::Struct as Proposal;
-
 impl Proposal {
 	/// Check fields and collection uniqueness without the digest.
 	pub(super) fn Check_Shape(&self) -> Result<(), String> {
@@ -97,3 +95,5 @@ impl Proposal {
 		Ok(())
 	}
 }
+
+use super::Struct as Proposal;

@@ -1,12 +1,5 @@
 //! # Eliminate::Transform::Test::Idempotent: A second run over already-inlined output reports no change.
 
-use crate::Contract::Options;
-
-use crate::Transform::Test::Support::Transform::Fn as Transform;
-use crate::Transform::Test::Support::Normalise::Fn as Normalise;
-use crate::Transform::Test::Support::AssertEliminates::Fn as AssertEliminates;
-use crate::Transform::Test::Support::AssertUnchanged::Fn as AssertUnchanged;
-
 #[test]
 fn Idempotent() {
 	let ResolvedOptions = Options::Struct::Default();
@@ -24,3 +17,10 @@ fn Idempotent() {
 		First
 	);
 }
+
+use crate::Contract::Options;
+
+use crate::Transform::Test::Support::Transform::Fn as Transform;
+use crate::Transform::Test::Support::Normalise::Fn as Normalise;
+use crate::Transform::Test::Support::AssertEliminates::Fn as AssertEliminates;
+use crate::Transform::Test::Support::AssertUnchanged::Fn as AssertUnchanged;

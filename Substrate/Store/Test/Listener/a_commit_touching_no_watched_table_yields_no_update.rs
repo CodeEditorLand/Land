@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `a_commit_touching_no_watched_table_yields_no_update` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Projection::Listener;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Projection::Listener::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("quiet");
@@ -30,3 +25,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Projection::Listener;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Projection::Listener::Row::Fn as Row;

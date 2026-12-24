@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Connection::Derive
 
-use super::*;
-
 /// Fold the Reducer graph into Connection rows: for every reducer `A` and
 /// reducer `B` whose `Reads` include a table `A` writes, add `A->B`
 /// (`After`, order 0) unless an edge with the same `From`/`To` exists. Only
@@ -64,3 +62,5 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

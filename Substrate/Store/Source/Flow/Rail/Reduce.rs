@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Rail::Reduce
 
-use super::*;
-
 /// The pure reducer: rails and touches from capabilities, compositions, routes
 /// and the active composition. Idempotent: only rails whose state changed
 /// produce a touch.
@@ -102,3 +100,5 @@ pub fn Fn(
 
 	Ok((Rails, Touches))
 }
+
+use super::*;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::Query::Artefact::One
 
-use super::*;
-
 /// One artefact by element and kind.
 #[salsa::tracked]
 pub fn Fn(
@@ -18,3 +16,5 @@ pub fn Fn(
 		.find(|Each| Each.Element == Element && Each.Kind == Kind)
 		.cloned()
 }
+
+use super::*;

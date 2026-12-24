@@ -1,5 +1,17 @@
 //! # Composite::Test::Round::Material_Text_Round_Trips
 
+#[test]
+fn Fn() {
+	let M =
+		Material::New("Seal", Division::Notation, "Seal", "token", "digest");
+
+	let Parsed = Material::Parse(&M.Text()).expect("parse");
+
+	assert_eq!(M, Parsed);
+
+	assert_eq!(M.Digest(), Parsed.Digest());
+}
+
 use Composite::{
 	Foundation::{
 		Coordinate::Coordinate::Struct as Coordinate,
@@ -17,15 +29,3 @@ use Composite::{
 		},
 	},
 };
-
-#[test]
-fn Fn() {
-	let M =
-		Material::New("Seal", Division::Notation, "Seal", "token", "digest");
-
-	let Parsed = Material::Parse(&M.Text()).expect("parse");
-
-	assert_eq!(M, Parsed);
-
-	assert_eq!(M.Digest(), Parsed.Digest());
-}

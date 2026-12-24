@@ -17,8 +17,6 @@
 //!   `Oscillates`/`Unsettled`/`Step`.
 //! - Cohesive mechanism: the fold and its single-rule evaluation step.
 
-use bbtree::unsync::BBTreeMap;
-
 #[path = "Apply/Evaluate.rs"]
 pub mod Evaluate;
 
@@ -129,3 +127,5 @@ pub fn Fn(
 		},
 	}
 }
+
+use bbtree::unsync::BBTreeMap;

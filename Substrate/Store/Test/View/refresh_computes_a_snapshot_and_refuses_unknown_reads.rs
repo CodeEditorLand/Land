@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `refresh_computes_a_snapshot_and_refuses_unknown_reads` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Build::Migration;
-use LibraryStore::Projection::View;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Projection::View::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("refresh");
@@ -53,3 +47,9 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Build::Migration;
+use LibraryStore::Projection::View;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Projection::View::Row::Fn as Row;

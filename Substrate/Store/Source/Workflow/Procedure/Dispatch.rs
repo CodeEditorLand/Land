@@ -1,7 +1,5 @@
 //! # LibraryStore::Workflow::Procedure::Dispatch
 
-use super::*;
-
 /// Run a procedure target: a procedure is not a reducer - it runs outside any
 /// transaction and opens its own via `Family::Txn`. Refuses to run inside an
 /// active transaction (a reducer cannot call a procedure).
@@ -14,3 +12,5 @@ pub fn Fn(Store:&std::path::Path, Target:&str) -> Result<String, String> {
 
 	crate::Foundation::Family::Txn::Fn(Store, || crate::Flow::Reducer::Run(Store, Target))
 }
+
+use super::*;

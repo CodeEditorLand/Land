@@ -1,7 +1,5 @@
 //! # Tabular::Storage::Table::Structure::Record::Artefact: Artefact
 
-use redb::TableDefinition;
-
 /// An artefact an Element published: element, kind, address, digest, variant,
 /// round.
 ///
@@ -9,3 +7,5 @@ use redb::TableDefinition;
 /// from the same element replaces the first rather than accumulating.
 pub const Const:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Artefact");
+
+use redb::TableDefinition;

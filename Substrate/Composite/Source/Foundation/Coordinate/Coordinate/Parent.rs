@@ -1,7 +1,5 @@
 //! # Composite::Foundation::Coordinate::Coordinate::Parent: Coordinate::Parent
 
-use super::Struct as Coordinate;
-
 impl Coordinate {
 	/// The parent coordinate, or `None` for the root.
 	pub fn Parent(&self) -> Option<Self> {
@@ -14,3 +12,5 @@ impl Coordinate {
 		})
 	}
 }
+
+use super::Struct as Coordinate;

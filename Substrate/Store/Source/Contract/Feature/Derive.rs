@@ -1,7 +1,5 @@
 //! # LibraryStore::Contract::Feature::Derive
 
-use super::*;
-
 /// Derive Feature rows from the VSCode declarations (`LibraryStore::Contract::Schema`)
 /// and the capabilities/routes the build already records. The VSCode type is
 /// the power source: a capability id is resolved to a declaration named `ID` or
@@ -111,3 +109,5 @@ pub fn Fn(Store:&Path) -> Result<Vec<Type>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

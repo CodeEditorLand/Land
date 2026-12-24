@@ -13,8 +13,6 @@
 //! - Does not validate snapshot contents or recompute them from a commit.
 //! - Does not choose the profile or schema; the caller supplies both.
 
-use super::super::{Digest, Domain, Profile, Schema, Seal};
-
 /// The revision digest of one snapshot.
 pub fn Fn(
 	Schema:Schema::Type,
@@ -28,3 +26,5 @@ pub fn Fn(
 
 	Seal::Fn(Profile, &Name, Snapshot)
 }
+
+use super::super::{Digest, Domain, Profile, Schema, Seal};

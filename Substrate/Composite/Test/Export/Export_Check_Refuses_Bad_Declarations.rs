@@ -1,9 +1,5 @@
 //! # Composite::Test::Export::Export_Check_Refuses_Bad_Declarations
 
-use Composite::Vocabulary::Export::Export::Struct as Export;
-
-use crate::Support::Sample::Fn as Sample;
-
 #[test]
 fn Fn() {
 	let mut Empty = Sample();
@@ -38,3 +34,7 @@ fn Fn() {
 
 	assert!(Export::Parse("Rest/transform|Rest|rest.assembly").is_none());
 }
+
+use Composite::Vocabulary::Export::Export::Struct as Export;
+
+use crate::Support::Sample::Fn as Sample;

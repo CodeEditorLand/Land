@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::Listener::Rows
 
-use super::*;
-
 /// The rows a listener's query matches: the watched table's rows as JSON,
 /// filtered by `Where` (`Filter::Allows`) when non-empty. A listener whose
 /// table is not a family is refused by name.
@@ -45,3 +43,5 @@ pub fn Fn(
 
 	Ok(Out)
 }
+
+use super::*;

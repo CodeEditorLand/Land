@@ -1,7 +1,5 @@
 //! # LibraryStore::Runtime::Publish::Published
 
-use super::*;
-
 /// What was published, as the store now holds it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
@@ -15,3 +13,5 @@ pub struct Struct {
 
 	pub Variant:String,
 }
+
+use super::*;

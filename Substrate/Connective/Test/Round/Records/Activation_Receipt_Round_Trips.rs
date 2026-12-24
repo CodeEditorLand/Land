@@ -1,5 +1,27 @@
 //! # Connective::Test::Round::Activation_Receipt_Round_Trips
 
+#[test]
+fn Fn() {
+	let R = Receipt::Struct::New(
+		Invocation::Struct::New(Activation::Struct::New_With(
+			Cue::Struct::New("build", Machine::Enum::Build),
+			Guard::Struct::New("allowed", true),
+			State::Enum::Active,
+			Reason::Enum::Allowed,
+		)),
+		Outcome::Enum::Completed,
+		"evidence",
+	);
+
+	let Parsed = Receipt::Struct::Parse(&R.Text()).expect("parse");
+
+	assert_eq!(R.Text(), Parsed.Text());
+
+	assert!(Parsed.Check().is_ok());
+
+	assert!(R.Passed());
+}
+
 use Compositional::Graph::{
 	Structure::{
 		Attribute::Struct as Attribute,
@@ -26,25 +48,3 @@ use Operational::Activation::{
 	Receipt,
 	State,
 };
-
-#[test]
-fn Fn() {
-	let R = Receipt::Struct::New(
-		Invocation::Struct::New(Activation::Struct::New_With(
-			Cue::Struct::New("build", Machine::Enum::Build),
-			Guard::Struct::New("allowed", true),
-			State::Enum::Active,
-			Reason::Enum::Allowed,
-		)),
-		Outcome::Enum::Completed,
-		"evidence",
-	);
-
-	let Parsed = Receipt::Struct::Parse(&R.Text()).expect("parse");
-
-	assert_eq!(R.Text(), Parsed.Text());
-
-	assert!(Parsed.Check().is_ok());
-
-	assert!(R.Passed());
-}

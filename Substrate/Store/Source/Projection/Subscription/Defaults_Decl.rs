@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::Subscription::Defaults_Decl
 
-use super::*;
-
 /// The authored subscriptions for the current rails.
 pub(super) fn Fn() -> Vec<Type> {
 	let Row = |ID:&str, Rail:&str, Consumer:&str, Detail:&str| {
@@ -43,3 +41,5 @@ pub(super) fn Fn() -> Vec<Type> {
 		),
 	]
 }
+
+use super::*;

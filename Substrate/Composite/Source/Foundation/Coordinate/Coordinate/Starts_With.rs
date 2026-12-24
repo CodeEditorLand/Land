@@ -1,8 +1,5 @@
 //! # Composite::Foundation::Coordinate::Coordinate::Starts_With: Coordinate::Starts_With
 
-use super::Struct as Coordinate;
-use crate::Vocabulary::Predicate::Match::Prefix::Struct as Prefix;
-
 impl Coordinate {
 	/// Whether this coordinate begins with every segment of a prefix.
 	pub fn Starts_With(&self, Head:&Coordinate) -> bool {
@@ -14,3 +11,6 @@ impl Coordinate {
 				.all(|(Left, Right)| Left == Right)
 	}
 }
+
+use super::Struct as Coordinate;
+use crate::Vocabulary::Predicate::Match::Prefix::Struct as Prefix;

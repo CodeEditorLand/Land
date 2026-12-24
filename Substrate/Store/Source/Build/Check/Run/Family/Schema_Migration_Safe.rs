@@ -10,11 +10,6 @@
 //!
 //! - Reads the store only; the fix is a migration or a schema bump.
 
-use std::path::Path;
-
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
-
 /// Every stored projection schema matches its family.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let mut Out:Vec<Diagnostic> = Vec::new();
@@ -35,3 +30,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	Ok(Out)
 }
+
+use std::path::Path;
+
+use super::super::super::super::Diagnostic::Struct as Diagnostic;
+use super::super::super::super::One::Fn as One;

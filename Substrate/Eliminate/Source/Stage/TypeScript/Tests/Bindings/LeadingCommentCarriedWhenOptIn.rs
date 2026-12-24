@@ -2,10 +2,6 @@
 //!
 //! `InlineComments` is set.
 
-use crate::Stage::TypeScript::*;
-
-use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -24,3 +20,7 @@ fn Fn() {
 		"// why\nexport const Y = 5;\n"
 	);
 }
+
+use crate::Stage::TypeScript::*;
+
+use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;

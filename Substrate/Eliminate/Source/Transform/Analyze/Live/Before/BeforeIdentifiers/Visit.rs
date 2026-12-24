@@ -1,13 +1,5 @@
 //! # Eliminate::Transform::Analyze::Live::Before::BeforeIdentifiers::Visit: the pre-read identifier walk
 
-use syn::spanned::Spanned;
-use syn::visit::Visit;
-
-use crate::Transform::Analyze::Live::Collect::PushName;
-
-use super::super::CollectBefore;
-use super::Struct;
-
 impl<'ast> Visit<'ast> for Struct {
 	// Arithmetic operands read or borrow; they do not move or collide.
 	fn visit_expr_binary(&mut self, _Node:&'ast syn::ExprBinary) {}
@@ -51,3 +43,11 @@ impl<'ast> Visit<'ast> for Struct {
 		CollectBefore::Fn(&Node.mac.tokens, self.Read, &mut self.Names);
 	}
 }
+
+use syn::spanned::Spanned;
+use syn::visit::Visit;
+
+use crate::Transform::Analyze::Live::Collect::PushName;
+
+use super::super::CollectBefore;
+use super::Struct;

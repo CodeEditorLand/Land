@@ -1,14 +1,5 @@
 //! # Lexical::Test::Table::Expand_Calls_And_Pipes_Produce_The_Same_Template
 
-use proc_macro2::TokenStream;
-use Lexical::{
-	Lexeme::Render,
-	Pipeline::{Compile, Expand, Table},
-};
-
-use crate::Support::Pieces::Fn as Pieces;
-use crate::Support::CompileSource::Fn as Compile_Source;
-
 #[test]
 fn Fn() {
 	let Table = Compile_Source(
@@ -68,3 +59,12 @@ fn Fn() {
 		Render::Text::Fn(&Call)
 	);
 }
+
+use proc_macro2::TokenStream;
+use Lexical::{
+	Lexeme::Render,
+	Pipeline::{Compile, Expand, Table},
+};
+
+use crate::Support::Pieces::Fn as Pieces;
+use crate::Support::CompileSource::Fn as Compile_Source;

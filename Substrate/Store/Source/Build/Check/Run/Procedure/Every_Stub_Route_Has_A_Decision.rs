@@ -10,11 +10,6 @@
 //!
 //! - Reads the `Route` and `Decision` rows.
 
-use std::path::Path;
-
-use super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::One::Fn as One;
-
 /// Every stub route has a Stub decision.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let mut Out:Vec<Diagnostic> = Vec::new();
@@ -48,3 +43,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	Ok(Out)
 }
+
+use std::path::Path;
+
+use super::super::super::Diagnostic::Struct as Diagnostic;
+use super::super::super::One::Fn as One;

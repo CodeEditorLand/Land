@@ -10,8 +10,6 @@
 //!
 //! - Runs inside the caller's transaction (`Family::Txn`).
 
-use std::path::Path;
-
 /// Derive Feature rows and report the holes.
 pub fn Fn(Store:&Path) -> Result<String, String> {
 	let Rows = crate::Contract::Feature::Derive::Fn(Store)?;
@@ -45,3 +43,5 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		Seq
 	))
 }
+
+use std::path::Path;

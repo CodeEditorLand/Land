@@ -1,7 +1,5 @@
 //! # Lexical::Declare::Block::Declaration: Declaration
 
-use crate::Declare::Block::Body::Enum as Body;
-
 /// One atom or shape declaration.
 #[derive(Debug, Clone)]
 pub struct Struct {
@@ -17,3 +15,5 @@ pub struct Struct {
 	/// The declared body.
 	pub Body:Body,
 }
+
+use crate::Declare::Block::Body::Enum as Body;

@@ -1,8 +1,5 @@
 //! # Composite::Material::Material::Check: Material::Check
 
-use super::Struct as Material;
-use crate::Vocabulary::Catalogue::Division::Enum as Division;
-
 impl Material {
 	/// Check that the material names an operation and both kinds.
 	pub fn Check(&self) -> Result<(), String> {
@@ -33,3 +30,6 @@ impl Material {
 		Ok(())
 	}
 }
+
+use super::Struct as Material;
+use crate::Vocabulary::Catalogue::Division::Enum as Division;

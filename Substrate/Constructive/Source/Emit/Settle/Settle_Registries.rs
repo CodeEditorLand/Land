@@ -1,9 +1,5 @@
 //! # Constructive::Emit::Settle::Settle_Registries: settle the full registry set
 
-use std::path::Path;
-
-use Compositional::Build::Build::Struct as Build;
-
 /// Fold, expand, fold the registry set until it settles (the loop lives in
 /// `Registry::Fixpoint::Settle::Fn`), then write the templates into `Dir` and
 /// the expanded forms into `Target`. Returns the number of passes the
@@ -17,3 +13,7 @@ pub fn Fn(
 ) -> Result<usize, String> {
 	crate::Registry::Fixpoint::Settle::Fn(Directives, Knowledge, Dir, &super::Table::Registries())
 }
+
+use std::path::Path;
+
+use Compositional::Build::Build::Struct as Build;

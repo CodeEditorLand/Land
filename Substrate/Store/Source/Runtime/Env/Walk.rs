@@ -1,7 +1,5 @@
 //! # LibraryStore::Runtime::Env::Walk
 
-use super::*;
-
 pub(super) fn Fn(Dir:&std::path::Path, Out:&mut Vec<std::path::PathBuf>) {
 	Out.extend(::Hosted::Walk::FilesAnySkipping::Fn(
 		Dir,
@@ -9,3 +7,5 @@ pub(super) fn Fn(Dir:&std::path::Path, Out:&mut Vec<std::path::PathBuf>) {
 		&["Target", "node_modules", "Dependency", ".git", "test"],
 	));
 }
+
+use super::*;

@@ -10,11 +10,6 @@
 //!
 //! - A signature scan, not a parse; an absent directory skips the check.
 
-use std::path::Path;
-
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
-
 /// No family module hand-rolls Write or Read.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let mut Out:Vec<Diagnostic> = Vec::new();
@@ -58,3 +53,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	Ok(Out)
 }
+
+use std::path::Path;
+
+use super::super::super::super::Diagnostic::Struct as Diagnostic;
+use super::super::super::super::One::Fn as One;

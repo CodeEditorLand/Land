@@ -9,13 +9,13 @@
 //!
 //! - One recipe arm; the dispatcher is `Projector::Render::Fn`.
 
-use std::path::Path;
-
-use crate::Build::Model;
-
 /// Renders the `Replay` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
 	let State = crate::Foundation::Replay::Fn(Store)?;
 
 	Ok(Model::Replay::Fn(Element, "working-tree", &State))
 }
+
+use std::path::Path;
+
+use crate::Build::Model;

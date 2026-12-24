@@ -4,13 +4,6 @@
 //!
 //! - `Fn` pins the `Command_Routes_Join_Routes_To_Their_Command_Source` case as authored.
 
-use std::path::Path;
-use LibraryStore::Contract::Command;
-use LibraryStore::Contract::Proxy;
-use LibraryStore::Contract::Route;
-use LibraryStore::Contract::Schema;
-use LibraryStore::Contract::Service;
-
 #[test]
 fn Fn() {
 	let Routes = Route::Defaults();
@@ -46,3 +39,10 @@ fn Fn() {
 		"src/vs/workbench/browser/actions/workspaceActions.ts:40"
 	);
 }
+
+use std::path::Path;
+use LibraryStore::Contract::Command;
+use LibraryStore::Contract::Proxy;
+use LibraryStore::Contract::Route;
+use LibraryStore::Contract::Schema;
+use LibraryStore::Contract::Service;

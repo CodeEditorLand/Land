@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `from_round_trips_through_selection_derive` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Compositions = LibraryStore::Contract::Composition::Defaults();
@@ -49,3 +47,5 @@ fn Fn() {
 
 	assert_eq!(Derived.Host, "Server");
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

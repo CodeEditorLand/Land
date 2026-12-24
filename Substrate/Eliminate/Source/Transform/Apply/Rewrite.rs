@@ -24,8 +24,6 @@
 //! Implementation detail: `Substitute`, `Substitutor` and `IsTargetIdentifier`
 //! are the replacement walk this file alone performs.
 
-use crate::Contract::Options;
-
 /// Remove every eligible binding from a parsed file, inner blocks first.
 pub fn Fn(AST:&mut syn::File, Options:&Options::Struct) -> bool {
 	let mut Rewriter = Struct::Struct { Changed:false, Options };
@@ -48,3 +46,5 @@ mod Substitutor;
 mod Top;
 
 mod Typed;
+
+use crate::Contract::Options;

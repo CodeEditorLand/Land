@@ -8,8 +8,6 @@
 //!
 //! - Appends exactly one character.
 
-use super::Struct;
-
 impl Struct {
 	/// Appends one character.
 	pub fn Char(&mut self, Value:char) -> &mut Self {
@@ -18,3 +16,5 @@ impl Struct {
 		self
 	}
 }
+
+use super::Struct;

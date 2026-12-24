@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Host::Dispersion::Override::Digest_For
 
-use super::*;
-
 /// SHA-256 over the override's identity, target and guard.
 pub fn Fn(Each:&Type) -> String {
 	let Precedence = Each.Precedence.to_string();
@@ -16,3 +14,5 @@ pub fn Fn(Each:&Type) -> String {
 		&Each.Guard,
 	])
 }
+
+use super::*;

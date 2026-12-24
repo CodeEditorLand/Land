@@ -8,8 +8,6 @@
 //!
 //! - A string, never an object or bytes.
 
-use serde::{Serialize, Serializer};
-
 impl Serialize for super::Type {
 	fn serialize<Each:Serializer>(
 		&self,
@@ -19,3 +17,5 @@ impl Serialize for super::Type {
 		Serializer.serialize_str(&self.0)
 	}
 }
+
+use serde::{Serialize, Serializer};

@@ -1,7 +1,5 @@
 //! # Composite::Vocabulary::Catalogue::Division::Name: Division::Name
 
-use super::Enum as Division;
-
 impl Division {
 	/// The division's name.
 	pub fn Name(self) -> &'static str {
@@ -32,3 +30,5 @@ impl Division {
 		}
 	}
 }
+
+use super::Enum as Division;

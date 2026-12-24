@@ -4,9 +4,6 @@
 //!
 //! - `Mapped` iterates and `Mapped_Into` consumes, mapping each item.
 
-use crate::Support::Expand_Only::Fn as Expand_Only;
-use crate::Support::Has::Fn as Has;
-
 #[test]
 fn Fn() {
 	let Out = Expand_Only(
@@ -21,3 +18,6 @@ fn Fn() {
 
 	assert!(Has(&Out, ".into_iter().map(|Each| Each + 1).collect()"), "{Out}");
 }
+
+use crate::Support::Expand_Only::Fn as Expand_Only;
+use crate::Support::Has::Fn as Has;

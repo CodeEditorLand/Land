@@ -4,8 +4,6 @@
 //!
 //! - `Map(<Fn>)` leaves `Empty` unchanged and applies `<Fn>` to a full value.
 
-use Kernel::Container::Enum as Container;
-
 #[test]
 fn Fn() {
 	assert_eq!(Container::Full(2u8).Map(|Each| Each + 1), Container::Full(3u8));
@@ -14,3 +12,5 @@ fn Fn() {
 
 	assert_eq!(Empty, Container::Empty());
 }
+
+use Kernel::Container::Enum as Container;

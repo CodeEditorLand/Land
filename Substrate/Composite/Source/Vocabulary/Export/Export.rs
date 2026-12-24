@@ -1,8 +1,5 @@
 //! # Composite::Vocabulary::Export::Export: Export
 
-use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use crate::Vocabulary::Version::Version::Struct as Version;
-
 /// One Element-agnostic export declaration.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
@@ -51,3 +48,6 @@ pub mod New;
 pub mod Parse;
 
 pub mod Text;
+
+use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
+use crate::Vocabulary::Version::Version::Struct as Version;

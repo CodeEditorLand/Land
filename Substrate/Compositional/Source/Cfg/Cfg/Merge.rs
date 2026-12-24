@@ -1,7 +1,5 @@
 //! # Cfg::Cfg::Merge: Cfg::Merge
 
-use super::Struct as Cfg;
-
 impl Cfg {
 	/// Merge another cfg set into this one, replacing same-named flags.
 	pub fn Merge(&mut self, Other:&Cfg) -> &mut Self {
@@ -12,3 +10,5 @@ impl Cfg {
 		self
 }
 }
+
+use super::Struct as Cfg;

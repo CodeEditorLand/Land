@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::S2::Family::Policy::Defaults_Decl
 
-use super::*;
-
 /// The stored seed policies: the three rails the boot `Advance` template
 /// ports, all on, at the face-0 root cell.
 pub(super) fn Fn() -> Vec<Type> {
@@ -33,3 +31,5 @@ pub(super) fn Fn() -> Vec<Type> {
 
 	Out
 }
+
+use super::*;

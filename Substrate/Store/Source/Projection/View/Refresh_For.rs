@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::View::Refresh_For
 
-use super::*;
-
 /// Recompute every view reading one of `Table` (the changed tables of a
 /// commit, e.g. `Fanout::Plan`), each view once, ordered by `ID`.
 pub fn Fn(
@@ -25,3 +23,5 @@ pub fn Fn(
 
 	Ok(Out)
 }
+
+use super::*;

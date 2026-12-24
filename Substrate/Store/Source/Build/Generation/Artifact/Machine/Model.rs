@@ -1,10 +1,5 @@
 //! # LibraryStore::Build::Generation::Artifact::Machine::Model
 
-use super::*;
-
-use super::super::Kind::Trait as Kind_Trait;
-use crate::Build::Generation::Effect;
-
 impl<K:Kind_Trait> Struct<K> {
 	/// Derive the model and enter `Derived`.
 	///
@@ -28,3 +23,8 @@ impl<K:Kind_Trait> Struct<K> {
 		Ok(())
 	}
 }
+
+use super::*;
+
+use super::super::Kind::Trait as Kind_Trait;
+use crate::Build::Generation::Effect;

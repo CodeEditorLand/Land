@@ -9,8 +9,6 @@
 //!
 //! - One sample file list only.
 
-use Operational::Reduce::Referrers::Fn as Referrers;
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -28,3 +26,5 @@ fn Fn() {
 		3
 	);
 }
+
+use Operational::Reduce::Referrers::Fn as Referrers;

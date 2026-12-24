@@ -1,7 +1,5 @@
 //! # Cfg::Cfg::Parse_Check: Cfg::Parse_Check
 
-use super::Struct as Cfg;
-
 impl Cfg {
 	/// Parse rendered `cargo:rustc-check-cfg` declarations back into bare
 	/// flags.
@@ -44,3 +42,5 @@ impl Cfg {
 		Ok(Out)
 }
 }
+
+use super::Struct as Cfg;

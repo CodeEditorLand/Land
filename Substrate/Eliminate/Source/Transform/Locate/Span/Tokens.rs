@@ -1,7 +1,5 @@
 //! # Eliminate::Transform::Locate::Span::Tokens: a node's token range
 
-use quote::ToTokens;
-
 /// The byte range covering a node's first through last token.
 pub fn Fn<T:ToTokens>(Node:&T, Source:&str) -> Option<(usize, usize)> {
 	let mut Stream = proc_macro2::TokenStream::new();
@@ -14,3 +12,5 @@ pub fn Fn<T:ToTokens>(Node:&T, Source:&str) -> Option<(usize, usize)> {
 
 	super::Fn(First.join(Trees.last()?.span())?, Source)
 }
+
+use quote::ToTokens;

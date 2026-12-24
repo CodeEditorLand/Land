@@ -15,10 +15,6 @@
 //! - No hand-written acceptance-criteria table.
 //! - A row that does not decode: reported with its key, never skipped.
 
-use std::path::Path;
-
-use Tabular::Storage::Table;
-
 Family! {
 
 	Requirement,
@@ -105,3 +101,7 @@ pub fn Write_With(
 
 	Ok(Count)
 }
+
+use std::path::Path;
+
+use Tabular::Storage::Table;

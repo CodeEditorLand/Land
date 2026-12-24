@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::S2::Address::Query::Cells_In_Path
 
-use crate::Inventory::S2;
-
 /// The `S2Cell` rows inside the cell of `Parts`.
 pub fn Fn(
 	Store:&std::path::Path,
@@ -20,3 +18,5 @@ pub fn Fn(
 		Parts,
 	)
 }
+
+use crate::Inventory::S2;

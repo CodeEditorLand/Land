@@ -1,12 +1,5 @@
 //! # Tabular::Test::Row::Bytes_Refuses_A_Table_Open_Type_Mismatch
 
-use redb::{ReadableDatabase, ReadableTable};
-use serde::Serialize;
-use Tabular::Storage::{Open, Row, Table};
-
-use crate::Support::Scratch::Fn as Scratch;
-use crate::Support::Item::Struct as Item;
-
 #[test]
 fn Fn() {
 	let At = Scratch("mismatch");
@@ -44,3 +37,10 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use redb::{ReadableDatabase, ReadableTable};
+use serde::Serialize;
+use Tabular::Storage::{Open, Row, Table};
+
+use crate::Support::Scratch::Fn as Scratch;
+use crate::Support::Item::Struct as Item;

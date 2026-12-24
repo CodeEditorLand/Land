@@ -4,10 +4,6 @@
 //!
 //! - `Map(<Fn>)` applies `<Fn>` to the fact and preserves the recursor.
 
-use Kernel::For::Struct as For;
-
-use crate::Support::Recursor::Double::Struct as Double;
-
 #[test]
 fn Fn() {
 	let Mapped = For::New(Double, 3u32).Map(|Each| Each + 1);
@@ -18,3 +14,7 @@ fn Fn() {
 
 	assert_eq!(Mapped.Apply(), 8);
 }
+
+use Kernel::For::Struct as For;
+
+use crate::Support::Recursor::Double::Struct as Double;

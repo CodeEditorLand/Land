@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `advance_refuses_an_empty_digest_on_ran_or_settled` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Planned::Fn as Planned;
-use crate::Support::Interface::Export::Settled::Fn as Settled;
-use crate::Support::Interface::Export::Ran::Fn as Ran;
-
 #[test]
 fn Fn() {
 	let Steps = Planned();
@@ -40,3 +35,8 @@ fn Fn() {
 		"a Settled step also needs a digest, got: {Fault}"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Export::Planned::Fn as Planned;
+use crate::Support::Interface::Export::Settled::Fn as Settled;
+use crate::Support::Interface::Export::Ran::Fn as Ran;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Workflow::Port::Defaults_Decl
 
-use super::*;
-
 /// The lifecycle ports of the assembly, export and inference operating
 /// procedures.
 pub(super) fn Fn() -> Vec<Type> {
@@ -91,3 +89,5 @@ pub(super) fn Fn() -> Vec<Type> {
 		},
 	]
 }
+
+use super::*;

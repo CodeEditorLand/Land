@@ -10,11 +10,6 @@
 //!
 //! - Delegates to `WithProvider::Fn` with `Provider::Empty::Struct`.
 
-use crate::{
-	Provider::{Empty, Provider},
-	Tree,
-};
-
 /// Expand one crate's authored source directory into `$OUT_DIR/Factory`.
 pub fn Fn(
 	Authored_Dir:&str,
@@ -25,3 +20,8 @@ pub fn Fn(
 ) -> Result<Tree::Summary::Struct, String> {
 	super::WithProvider::Fn(Authored_Dir, Out_Dir, Roots, &Empty::Struct)
 }
+
+use crate::{
+	Provider::{Empty, Provider},
+	Tree,
+};

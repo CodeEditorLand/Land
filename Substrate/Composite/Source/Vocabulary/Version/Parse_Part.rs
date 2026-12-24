@@ -1,7 +1,5 @@
 //! # Composite::Vocabulary::Version::Parse_Part: Parse_Part
 
-use crate::Vocabulary::Version::Version::Struct as Version;
-
 /// Parse one canonical decimal component.
 pub(in crate::Vocabulary::Version) fn Fn(Part:&str) -> Option<u32> {
 	if Part.is_empty() || !Part.bytes().all(|Each| Each.is_ascii_digit()) {
@@ -14,3 +12,5 @@ pub(in crate::Vocabulary::Version) fn Fn(Part:&str) -> Option<u32> {
 
 	Part.parse::<u32>().ok()
 }
+
+use crate::Vocabulary::Version::Version::Struct as Version;

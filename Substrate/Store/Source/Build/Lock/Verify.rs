@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Lock::Verify
 
-use super::*;
-
 /// Verify every `Lock` row against its variant's current freezes: a count or
 /// digest mismatch is an error naming the lock.
 pub fn Fn(Store:&std::path::Path) -> Result<(), String> {
@@ -29,3 +27,5 @@ pub fn Fn(Store:&std::path::Path) -> Result<(), String> {
 
 	Ok(())
 }
+
+use super::*;

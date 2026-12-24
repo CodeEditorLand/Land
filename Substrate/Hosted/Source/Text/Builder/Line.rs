@@ -9,8 +9,6 @@
 //!
 //! - Appends one newline; no wrapping or trimming.
 
-use super::Struct;
-
 impl Struct {
 	/// Appends one text fragment followed by a newline.
 	pub fn Line(&mut self, Value:&str) -> &mut Self {
@@ -19,3 +17,5 @@ impl Struct {
 		self
 	}
 }
+
+use super::Struct;

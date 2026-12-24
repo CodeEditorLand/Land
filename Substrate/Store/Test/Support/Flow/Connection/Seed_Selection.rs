@@ -4,10 +4,6 @@
 //!
 //! - `Fn` provides the `Seed_Selection` fixture.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Connection;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 pub fn Fn(At:&std::path::Path) {
 	LibraryStore::Contract::Capability::Write(At, &LibraryStore::Contract::Capability::Defaults())
 		.expect("capabilities");
@@ -21,3 +17,7 @@ pub fn Fn(At:&std::path::Path) {
 	LibraryStore::Contract::Selection::Write(At, &LibraryStore::Contract::Selection::Defaults())
 		.expect("selection");
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Connection;
+use crate::Support::Shared::Scratch::Fn as Scratch;

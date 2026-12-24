@@ -1,7 +1,5 @@
 //! # LibraryStore::Runtime::Junction::Producer: the producer side of a junction
 
-use super::*;
-
 /// The producer side of a junction.
 ///
 /// The seam: the consumer or assembler supplies the producer, the store owns
@@ -10,3 +8,5 @@ use super::*;
 pub trait Trait {
 	fn Produce(&self, Need:Need<'_>, Store:&Path) -> Result<(), String>;
 }
+
+use super::*;

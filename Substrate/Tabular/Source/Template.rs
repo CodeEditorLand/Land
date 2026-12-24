@@ -8,8 +8,6 @@
 //!
 //! - The shared lexicon owns every atom and shape; this file only names `S`.
 
-use Lexeme::L;
-
 L! {
 	local S
 }
@@ -23,3 +21,5 @@ mod Tests {
 		assert_eq!(S!(Context(Failed, "open")).unwrap_err(), "open: boom");
 	}
 }
+
+use Lexeme::L;

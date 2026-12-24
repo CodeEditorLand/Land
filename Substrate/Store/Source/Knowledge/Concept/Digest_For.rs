@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::Concept::Digest_For
 
-use super::*;
-
 /// SHA-256 over the concept's identity and definition.
 pub fn Fn(Each:&Type) -> String {
 	Operational::Seal::Digest::Fn(&[
@@ -13,3 +11,5 @@ pub fn Fn(Each:&Type) -> String {
 		&Each.Status,
 	])
 }
+
+use super::*;

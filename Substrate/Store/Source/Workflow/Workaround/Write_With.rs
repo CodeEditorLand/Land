@@ -1,7 +1,5 @@
 //! # LibraryStore::Workflow::Workaround::Write_With
 
-use super::*;
-
 /// Replace the workaround table with the records one derivation produced and
 /// record the coverage counters in the projection's metadata row.
 pub fn Fn(
@@ -21,3 +19,5 @@ pub fn Fn(
 		Store, Row, SCHEMA, Scanned, Skipped, Derivation, Projection, Write,
 	)
 }
+
+use super::*;

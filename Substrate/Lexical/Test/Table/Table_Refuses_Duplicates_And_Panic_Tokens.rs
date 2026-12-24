@@ -1,14 +1,5 @@
 //! # Lexical::Test::Table::Table_Refuses_Duplicates_And_Panic_Tokens
 
-use proc_macro2::TokenStream;
-use Lexical::{
-	Lexeme::Render,
-	Pipeline::{Compile, Expand, Table},
-};
-
-use crate::Support::Pieces::Fn as Pieces;
-use crate::Support::CompileSource::Fn as Compile_Source;
-
 #[test]
 fn Fn() {
 	let Duplicate_Shape = Compile::Fn::Fn(
@@ -71,3 +62,12 @@ fn Fn() {
 		3
 	);
 }
+
+use proc_macro2::TokenStream;
+use Lexical::{
+	Lexeme::Render,
+	Pipeline::{Compile, Expand, Table},
+};
+
+use crate::Support::Pieces::Fn as Pieces;
+use crate::Support::CompileSource::Fn as Compile_Source;

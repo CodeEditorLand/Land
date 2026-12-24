@@ -1,5 +1,18 @@
 //! # Composite::Test::Round::Seal_Folds_And_Verifies
 
+#[test]
+fn Fn() {
+	let Text = Seal::Canonical::Fn("one	two\nthree");
+
+	assert_eq!(Text, "one two three");
+
+	let Digest = Seal::Digest_Of::Fn(&Text);
+
+	assert!(Seal::Verify::Fn(&Text, &Digest));
+
+	assert!(!Seal::Verify::Fn("other", &Digest));
+}
+
 use Composite::{
 	Foundation::{
 		Coordinate::Coordinate::Struct as Coordinate,
@@ -17,16 +30,3 @@ use Composite::{
 		},
 	},
 };
-
-#[test]
-fn Fn() {
-	let Text = Seal::Canonical::Fn("one	two\nthree");
-
-	assert_eq!(Text, "one two three");
-
-	let Digest = Seal::Digest_Of::Fn(&Text);
-
-	assert!(Seal::Verify::Fn(&Text, &Digest));
-
-	assert!(!Seal::Verify::Fn("other", &Digest));
-}

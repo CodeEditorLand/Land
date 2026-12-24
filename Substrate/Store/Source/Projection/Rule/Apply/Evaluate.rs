@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::Rule::Apply::Evaluate
 
-use super::*;
-
 // Implementation detail: evaluate one rule against the current rail states;
 // `On` is `true`, `Off` is `false`, an absent input is refused by name.
 pub(super) fn Fn(
@@ -36,3 +34,5 @@ pub(super) fn Fn(
 		Other => Err(format!("rule `{}` has unknown kind `{Other}`", One.ID)),
 	}
 }
+
+use super::*;

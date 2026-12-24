@@ -1,7 +1,5 @@
 //! # Composite::Foundation::Delta::Delta::Reverse: Delta::Reverse
 
-use super::Enum as Delta;
-
 impl<T> Delta<T> {
 	/// The inverse delta, with before and after swapped.
 	pub fn Reverse(self) -> Self {
@@ -18,3 +16,5 @@ impl<T> Delta<T> {
 		}
 	}
 }
+
+use super::Enum as Delta;

@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `context_of_maps_each_process_segment` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -46,3 +44,5 @@ fn Fn() {
 		"browser/common"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

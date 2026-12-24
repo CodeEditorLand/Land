@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::Provider::Swallow_Rules
 
-use super::*;
-
 /// The runtime shim rule each active provider maps to:
 /// `(pattern, action, redirect_to)` for `SwallowMap`, sorted by pattern.
 /// `Native`/`Remote` swallow to the owner, `Emulated` swallows to the
@@ -37,3 +35,5 @@ pub fn Fn(Providers:&[Type]) -> Vec<(String, String, String)> {
 
 	Out
 }
+
+use super::*;

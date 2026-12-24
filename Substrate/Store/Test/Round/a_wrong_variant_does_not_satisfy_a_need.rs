@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `a_wrong_variant_does_not_satisfy_a_need` case as authored.
 
-use std::path::Path;
-use redb::{ReadableDatabase, ReadableTable};
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Need::Fn as Need;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("variant");
@@ -50,3 +45,8 @@ fn Fn() {
 
 	assert!(Loose.Ready);
 }
+
+use std::path::Path;
+use redb::{ReadableDatabase, ReadableTable};
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Shared::Need::Fn as Need;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Generation::Effect::Text
 
-use super::*;
-
 impl Enum {
 	pub fn Text(&self) -> &'static str {
 		match self {
@@ -15,3 +13,5 @@ impl Enum {
 		}
 	}
 }
+
+use super::*;

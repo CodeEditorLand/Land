@@ -1,23 +1,5 @@
 //! # Composite::Test::Catalogue::Coordinate_Text_Parse_Join_Parent_And_Prefix
 
-use Composite::{
-	Foundation::{
-		Coordinate::Coordinate::Struct as Coordinate,
-		Delta::Delta::Enum as Delta,
-		Seal,
-	},
-	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
-	Structure::Level::Level::Enum as Level,
-	Vocabulary::{
-		Catalogue::{self, Division::Enum as Division},
-		Predicate::{
-			Compose::{All, Any, Not},
-			Contract::Predicate::Trait as Predicate,
-			Match::{Contains, Equals, Prefix, Suffix},
-		},
-	},
-};
-
 #[test]
 fn Fn() {
 	let Root = Coordinate::Parse("");
@@ -60,3 +42,21 @@ fn Fn() {
 
 	assert_eq!(Coord.Digest(), Seal::Digest_Of::Fn(&Coord.Text()));
 }
+
+use Composite::{
+	Foundation::{
+		Coordinate::Coordinate::Struct as Coordinate,
+		Delta::Delta::Enum as Delta,
+		Seal,
+	},
+	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
+	Structure::Level::Level::Enum as Level,
+	Vocabulary::{
+		Catalogue::{self, Division::Enum as Division},
+		Predicate::{
+			Compose::{All, Any, Not},
+			Contract::Predicate::Trait as Predicate,
+			Match::{Contains, Equals, Prefix, Suffix},
+		},
+	},
+};

@@ -12,16 +12,6 @@
 //! - The local macro name is derived from the block (`local V` -> `V!`).
 //! - The shared lexicon lives in `Factory::Definition`, not here.
 
-use proc_macro2::{
-	Ident as Pm_Ident,
-	Punct as Pm_Punct,
-	Spacing as Pm_Spacing,
-	Span,
-	TokenStream as Stream,
-};
-use quote::quote;
-use Lexical::Lexeme::Piece::Enum as Piece;
-
 /// Compile a local block into a forwarding wrapper token stream.
 pub(crate) fn Fn(Pieces:&[Piece]) -> Result<Stream, String> {
 	let Block = Lexical::Declare::Block::Fn::Fn(Pieces)?;
@@ -51,3 +41,13 @@ pub(crate) fn Fn(Pieces:&[Piece]) -> Result<Stream, String> {
 		}
 	})
 }
+
+use proc_macro2::{
+	Ident as Pm_Ident,
+	Punct as Pm_Punct,
+	Spacing as Pm_Spacing,
+	Span,
+	TokenStream as Stream,
+};
+use quote::quote;
+use Lexical::Lexeme::Piece::Enum as Piece;

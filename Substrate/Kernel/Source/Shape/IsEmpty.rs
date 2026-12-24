@@ -8,9 +8,9 @@
 //!
 //! - Reads `Count` only.
 
-use super::Enum;
-
 impl Enum {
 	/// Whether the shape is empty.
 	pub fn Is_Empty(self) -> bool { self.Count() == 0 }
 }
+
+use super::Enum;

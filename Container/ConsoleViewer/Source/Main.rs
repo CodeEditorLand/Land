@@ -41,29 +41,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use std::sync::OnceLock;
-
 #[path = "CLI/Viewer.rs"]
 mod CLI;
-
-use bbtree::BBTreeMap;
-use serde_json::Value;
-use tokio::sync::broadcast;
-use topcoat::{
-	Result,
-	asset::{AssetBundle, RouterBuilderAssetExt},
-	context::Cx,
-	router::{
-		RouterBuilderDiscoverExt,
-		module_router,
-		page,
-		query_params,
-		request::Bytes,
-		route,
-	},
-	runtime::{RuntimeLayer, connected},
-	view::{Unescaped, View, class, component, emit, live, view},
-};
 
 /// One span row extracted from an OTLP trace payload.
 #[derive(Clone, Default)]
@@ -1712,3 +1691,24 @@ async fn traces(cx:&Cx, Body:Bytes) -> Result<String> {
 
 	Ok(String::from("ok"))
 }
+
+use std::sync::OnceLock;
+
+use bbtree::BBTreeMap;
+use serde_json::Value;
+use tokio::sync::broadcast;
+use topcoat::{
+	Result,
+	asset::{AssetBundle, RouterBuilderAssetExt},
+	context::Cx,
+	router::{
+		RouterBuilderDiscoverExt,
+		module_router,
+		page,
+		query_params,
+		request::Bytes,
+		route,
+	},
+	runtime::{RuntimeLayer, connected},
+	view::{Unescaped, View, class, component, emit, live, view},
+};

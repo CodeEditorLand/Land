@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `RecordDigestsTheBinaryAndKeepsOtherEdges` case as authored.
 
-use LibraryStore::Knowledge::ProducedBy;
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let F = Fixture::New("producedby-record");
@@ -63,3 +60,6 @@ fn Fn() {
 
 	assert_eq!(Row.len(), 1, "the first edge survived the second write");
 }
+
+use LibraryStore::Knowledge::ProducedBy;
+use crate::Support::Shared::Fixture::Struct as Fixture;

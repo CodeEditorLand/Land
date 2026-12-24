@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Snapshot::Table_Rows
 
-use super::*;
-
 /// Parse every row of one table from an already-open read transaction.
 pub(super) fn Fn<T:serde::de::DeserializeOwned + Send>(
 	Read:&redb::ReadTransaction,
@@ -17,3 +15,5 @@ pub(super) fn Fn<T:serde::de::DeserializeOwned + Send>(
 			.map_err(|Problem| format!("{Name} `{Key}`: {Problem}"))
 	})
 }
+
+use super::*;

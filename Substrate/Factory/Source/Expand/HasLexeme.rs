@@ -9,10 +9,6 @@
 //!
 //! - Private to `Expand`; recurses into nested groups.
 
-use bbtree::unsync::BBTreeMap;
-use proc_macro2::{TokenStream as Stream, TokenTree as Pm_Tree};
-use Lexical::Pipeline::Table::Struct as Table;
-
 /// Whether any lexeme macro call remains in a token stream.
 pub(super) fn Fn(Stream:&Stream, Local:&BBTreeMap<String, Table>) -> bool {
 	let Tokens:Vec<Pm_Tree> = Stream.clone().into_iter().collect();
@@ -35,3 +31,7 @@ pub(super) fn Fn(Stream:&Stream, Local:&BBTreeMap<String, Table>) -> bool {
 
 	false
 }
+
+use bbtree::unsync::BBTreeMap;
+use proc_macro2::{TokenStream as Stream, TokenTree as Pm_Tree};
+use Lexical::Pipeline::Table::Struct as Table;

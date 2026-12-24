@@ -11,11 +11,11 @@
 //!
 //! - A removal failure is silently ignored; only the recreate can fail.
 
-use std::path::Path;
-
 /// Removes `Dir` if present, then recreates it empty.
 pub fn Fn(Dir:&Path) -> Result<(), String> {
 	let _ = std::fs::remove_dir_all(Dir);
 
 	std::fs::create_dir_all(Dir).map_err(|Error| Error.to_string())
 }
+
+use std::path::Path;

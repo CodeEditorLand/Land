@@ -1,11 +1,5 @@
 //! # Composite::Test::Provider::Qualification_Checks_Division_Operation_And_Evidence
 
-use Composite::Material::Provider::{
-	Provider::Struct as Provider,
-	Providers_Qualified::Fn as Providers_Qualified,
-	Qualification::Struct as Qualification,
-};
-
 #[test]
 fn Fn() {
 	let Good = Qualification::New("Archive/Store", "receipt:Archive.Store#1");
@@ -26,3 +20,9 @@ fn Fn() {
 
 	assert_eq!(Parsed.Digest(), Good.Digest());
 }
+
+use Composite::Material::Provider::{
+	Provider::Struct as Provider,
+	Providers_Qualified::Fn as Providers_Qualified,
+	Qualification::Struct as Qualification,
+};

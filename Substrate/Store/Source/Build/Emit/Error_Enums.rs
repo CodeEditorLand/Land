@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Emit::Error_Enums
 
-use super::*;
-
 /// The error enums per boundary as generated Rust: one `pub enum <Boundary>`
 /// per boundary in the Error table, with `Code` and `ID` accessors.
 pub fn Fn(Rows:&[crate::Foundation::Error::Type]) -> Result<String, String> {
@@ -66,3 +64,5 @@ pub fn Fn(Rows:&[crate::Foundation::Error::Type]) -> Result<String, String> {
 
 	Render::Fn(quote! { #(#Items)* })
 }
+
+use super::*;

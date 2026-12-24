@@ -1,5 +1,12 @@
 //! # Telemetry::Emit::Events::Event: Event
 
+/// Emit one point-in-time event (a zero-duration span) for any
+/// Element/tier. Same pipe and payload as `Span_Gated`; `Tier` names the
+/// service and scope.
+pub fn Fn(Name:&str, Tier:&str, Attributes:&[(&str, &str)]) {
+	Event_Gated(Name, Tier, Attributes, false);
+}
+
 use std::{
 	collections::hash_map::DefaultHasher,
 	hash::{Hash, Hasher},
@@ -16,10 +23,3 @@ use std::{
 
 use crate::Telemetry::Emit::Traces::Span_Gated::Fn as Span_Gated;
 use crate::Telemetry::Emit::Events::Event_Gated::Fn as Event_Gated;
-
-/// Emit one point-in-time event (a zero-duration span) for any
-/// Element/tier. Same pipe and payload as `Span_Gated`; `Tier` names the
-/// service and scope.
-pub fn Fn(Name:&str, Tier:&str, Attributes:&[(&str, &str)]) {
-	Event_Gated(Name, Tier, Attributes, false);
-}

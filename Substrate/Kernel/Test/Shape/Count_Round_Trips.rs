@@ -4,8 +4,6 @@
 //!
 //! - `Count()` returns 0, 1 and `<N>` for `Empty`, `One` and `Many(<N>)`.
 
-use Kernel::Shape::Enum as Shape;
-
 #[test]
 fn Fn() {
 	assert_eq!(Shape::Empty.Count(), 0);
@@ -14,3 +12,5 @@ fn Fn() {
 
 	assert_eq!(Shape::Many(9).Count(), 9);
 }
+
+use Kernel::Shape::Enum as Shape;

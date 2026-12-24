@@ -4,8 +4,6 @@
 //!
 //! - `Fn` provides the `Edge` fixture.
 
-use LibraryStore::Flow::Connection;
-
 pub fn Fn(ID:&str, From:&str, To:&str, Kind:&str) -> Connection::Type {
 	Connection::Type {
 		From:From.to_string(),
@@ -19,3 +17,5 @@ pub fn Fn(ID:&str, From:&str, To:&str, Kind:&str) -> Connection::Type {
 		To:To.to_string(),
 	}
 }
+
+use LibraryStore::Flow::Connection;

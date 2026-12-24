@@ -5,9 +5,6 @@
 //! - A complete record renders eight tab-separated fields, parses back to the
 //!   same record and refuses malformed lines and incomplete records.
 
-use Evidential::Record::Word::Enum::Enum as Word;
-use Factory::Report;
-
 #[test]
 fn Fn() {
 	let One = Report::Record::Struct::New(
@@ -111,3 +108,6 @@ fn Fn() {
 	assert!(Why.contains("no call-site path"), "{Why}");
 	assert!(Why.contains("Shape"), "{Why}");
 }
+
+use Evidential::Record::Word::Enum::Enum as Word;
+use Factory::Report;

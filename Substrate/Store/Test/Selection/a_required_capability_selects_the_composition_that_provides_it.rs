@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `a_required_capability_selects_the_composition_that_provides_it` case as authored.
 
-use crate::Support::Contract::Selection::Composition::Fn as Composition;
-use crate::Support::Contract::Selection::Wanted::Fn as Wanted;
-use crate::Support::Contract::Selection::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let (Compositions, Capabilities) = Row();
@@ -25,3 +21,7 @@ fn Fn() {
 
 	assert_eq!(Selection.Host, "Desktop");
 }
+
+use crate::Support::Contract::Selection::Composition::Fn as Composition;
+use crate::Support::Contract::Selection::Wanted::Fn as Wanted;
+use crate::Support::Contract::Selection::Row::Fn as Row;

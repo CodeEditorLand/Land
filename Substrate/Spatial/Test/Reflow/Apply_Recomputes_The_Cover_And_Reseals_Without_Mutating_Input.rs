@@ -1,24 +1,5 @@
 //! # Spatial::Test::Reflow::Apply_Recomputes_The_Cover_And_Reseals_Without_Mutating_Input
 
-use Spatial::{
-	Cell::{
-		Address::Key::Fn as Key,
-		Region::Cover::Fn as Cover,
-		Region::Path_Cells::Fn as Path_Cells,
-	},
-	Reflow::{
-		Apply::Fn as Apply,
-		Batch::Fn as Batch,
-		Row::Trait as Row,
-		Stale::Fn as Stale,
-	},
-};
-
-use crate::Support::RootKey::Const as Root_Key;
-use crate::Support::ChildKey::Const as Child_Key;
-use crate::Support::Record::Struct as Record;
-use crate::Support::SealOf::Fn as Seal_Of;
-
 #[test]
 fn Fn() {
 	let Input = Record::New("row", &format!("{Root_Key}>{Child_Key}"), "");
@@ -55,3 +36,22 @@ fn Fn() {
 
 	assert_eq!(Out.Seal, Seal_Of(""));
 }
+
+use Spatial::{
+	Cell::{
+		Address::Key::Fn as Key,
+		Region::Cover::Fn as Cover,
+		Region::Path_Cells::Fn as Path_Cells,
+	},
+	Reflow::{
+		Apply::Fn as Apply,
+		Batch::Fn as Batch,
+		Row::Trait as Row,
+		Stale::Fn as Stale,
+	},
+};
+
+use crate::Support::RootKey::Const as Root_Key;
+use crate::Support::ChildKey::Const as Child_Key;
+use crate::Support::Record::Struct as Record;
+use crate::Support::SealOf::Fn as Seal_Of;

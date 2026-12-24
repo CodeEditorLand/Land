@@ -4,12 +4,6 @@
 //!
 //! - `Fn` provides the `Rail_Row` fixture.
 
-use LibraryStore::Contract::Capability::Type as Capability;
-use LibraryStore::Contract::Composition::Type as Composition;
-use LibraryStore::Build::Emit;
-use LibraryStore::Flow::Rail::Type as Rail;
-use LibraryStore::Projection::Subscription::Type as Subscription;
-
 pub fn Fn(ID:&str, State:&str) -> Rail {
 	Rail {
 		Digest:String::from("digest"),
@@ -21,3 +15,9 @@ pub fn Fn(ID:&str, State:&str) -> Rail {
 		State:String::from(State),
 	}
 }
+
+use LibraryStore::Contract::Capability::Type as Capability;
+use LibraryStore::Contract::Composition::Type as Composition;
+use LibraryStore::Build::Emit;
+use LibraryStore::Flow::Rail::Type as Rail;
+use LibraryStore::Projection::Subscription::Type as Subscription;

@@ -4,12 +4,6 @@
 //!
 //! - `Fn` provides the `Write` fixture.
 
-use std::path::PathBuf;
-use redb::TableDefinition;
-use LibraryStore::Foundation::Family;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use super::Probe::Const as Probe;
-
 pub fn Fn(At:&std::path::Path, Event:bool) -> Result<usize, String> {
 	let Row = vec!["a".to_string(), "b".to_string()];
 
@@ -26,3 +20,9 @@ pub fn Fn(At:&std::path::Path, Event:bool) -> Result<usize, String> {
 		Event,
 	)
 }
+
+use std::path::PathBuf;
+use redb::TableDefinition;
+use LibraryStore::Foundation::Family;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use super::Probe::Const as Probe;

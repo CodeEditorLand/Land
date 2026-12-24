@@ -1,10 +1,5 @@
 //! # Lexical::Declare::Block::Pipe: Pipe
 
-use crate::Declare::Block::Step::Struct as Step;
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Declare::Cursor as Cursor;
-
 /// Parse a pipe of steps separated by `|>` or `Then`.
 pub(in crate::Declare::Block) fn Fn(Cursor:&mut Cursor::Struct) -> Result<Vec<Step>, String> {
 	let mut Output = Vec::new();
@@ -51,3 +46,8 @@ pub(in crate::Declare::Block) fn Fn(Cursor:&mut Cursor::Struct) -> Result<Vec<St
 
 	Ok(Output)
 }
+
+use crate::Declare::Block::Step::Struct as Step;
+use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
+use crate::Lexeme::Piece::Enum as Piece;
+use crate::Declare::Cursor as Cursor;

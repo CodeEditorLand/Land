@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `The_Default_S2_Rows_Are_Closed` case as authored.
 
-use LibraryStore::Inventory::S2;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Issues = S2::Address::Gate::Check::Fn(
@@ -19,3 +16,6 @@ fn Fn() {
 
 	assert!(Issues.is_empty(), "defaults are closed: {Issues:?}");
 }
+
+use LibraryStore::Inventory::S2;
+use crate::Support::Shared::Scratch::Fn as Scratch;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Runtime::Publish::Hash_All
 
-use super::*;
-
 /// Hash every file concurrently, returning `(relative path, hex digest)` in
 /// input order.
 ///
@@ -44,3 +42,5 @@ pub(super) fn Fn(
 
 	Ok(Out)
 }
+
+use super::*;

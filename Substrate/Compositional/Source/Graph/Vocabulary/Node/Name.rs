@@ -1,8 +1,5 @@
 //! # Graph::Vocabulary::Node::Name: Node::Name
 
-use super::Enum as Node;
-use crate::Graph::Structure::Cell::Struct as Cell;
-
 impl Node {
 	/// The node's name, independent of its kind.
 	pub fn Name(&self) -> &str {
@@ -33,3 +30,6 @@ impl Node {
 		}
 	}
 }
+
+use super::Enum as Node;
+use crate::Graph::Structure::Cell::Struct as Cell;

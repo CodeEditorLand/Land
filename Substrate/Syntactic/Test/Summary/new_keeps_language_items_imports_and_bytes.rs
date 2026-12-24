@@ -1,7 +1,5 @@
 //! # Syntactic::Test::Summary::new_keeps_language_items_imports_and_bytes
 
-use Syntactic::Summary;
-
 #[test]
 fn Fn() {
 	let Items = vec![
@@ -24,3 +22,5 @@ fn Fn() {
 
 	assert_eq!(One.Bytes, 42);
 }
+
+use Syntactic::Summary;

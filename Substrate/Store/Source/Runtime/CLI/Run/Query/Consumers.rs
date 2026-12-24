@@ -9,8 +9,6 @@
 //!
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
-use bbtree::unsync::BBTreeMap;
-
 /// List the consumer rows: the total and the top services with their context
 /// mix.
 pub fn Fn(Arguments:&[String]) {
@@ -83,3 +81,5 @@ pub fn Fn(Arguments:&[String]) {
 		},
 	}
 }
+
+use bbtree::unsync::BBTreeMap;

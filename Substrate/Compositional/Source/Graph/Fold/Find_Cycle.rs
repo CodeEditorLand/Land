@@ -1,11 +1,5 @@
 //! # Graph::Fold::Find_Cycle: Find_Cycle
 
-use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
-use crate::Graph::Vocabulary::Node::Enum as Node;
-use crate::Graph::Structure::Connection::Struct as Connection;
-use crate::Graph::Fold::Visit::Fn as Visit;
-
 /// Find a cycle in the directed graph using a three-colour DFS.
 pub(in crate::Graph) fn Fn(Nodes:&[Node], Connections:&[Connection]) -> Option<Vec<String>> {
 	let mut Adjacency:BBTreeMap<String, Vec<String>> = BBTreeMap::new();
@@ -36,3 +30,9 @@ pub(in crate::Graph) fn Fn(Nodes:&[Node], Connections:&[Connection]) -> Option<V
 
 	None
 }
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
+
+use crate::Graph::Vocabulary::Node::Enum as Node;
+use crate::Graph::Structure::Connection::Struct as Connection;
+use crate::Graph::Fold::Visit::Fn as Visit;

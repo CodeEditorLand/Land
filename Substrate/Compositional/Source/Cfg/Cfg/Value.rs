@@ -1,7 +1,5 @@
 //! # Cfg::Cfg::Value: Cfg::Value
 
-use super::Struct as Cfg;
-
 impl Cfg {
 	/// Add a flag with a value.
 	pub fn Value(&mut self, Name:&str, Value:&str) -> &mut Self {
@@ -12,3 +10,5 @@ impl Cfg {
 		self
 }
 }
+
+use super::Struct as Cfg;

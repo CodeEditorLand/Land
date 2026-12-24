@@ -1,8 +1,5 @@
 //! # Composite::Material::Material::Parse: Material::Parse
 
-use super::Struct as Material;
-use crate::Vocabulary::Catalogue::Division::Enum as Division;
-
 impl Material {
 	/// Parse a material from its single-line text form.
 	pub fn Parse(Text:&str) -> Option<Self> {
@@ -25,3 +22,6 @@ impl Material {
 		Some(Out)
 	}
 }
+
+use super::Struct as Material;
+use crate::Vocabulary::Catalogue::Division::Enum as Division;

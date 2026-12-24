@@ -1,9 +1,5 @@
 //! # Constructive::Test::Binary::a_found_binary_is_absolute
 
-use std::path::PathBuf;
-
-use crate::Support::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("absolute");
@@ -20,3 +16,7 @@ fn Fn() {
 		 {Resolved}"
 	);
 }
+
+use std::path::PathBuf;
+
+use crate::Support::Fixture::Struct as Fixture;

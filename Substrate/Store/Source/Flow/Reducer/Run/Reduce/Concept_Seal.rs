@@ -9,8 +9,6 @@
 //!
 //! - Runs inside the caller's transaction (`Family::Txn`).
 
-use std::path::Path;
-
 /// Seal one concept freeze row.
 pub fn Fn(Store:&Path) -> Result<String, String> {
 	let Row = crate::Knowledge::Concept::Seal::Fn(Store)?;
@@ -19,3 +17,5 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	Ok(String::from("derive Concept::Seal -> 1 concept freeze"))
 }
+
+use std::path::Path;

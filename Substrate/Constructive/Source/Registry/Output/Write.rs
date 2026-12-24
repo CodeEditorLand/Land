@@ -1,9 +1,5 @@
 //! # Constructive::Registry::Output::Write: write one generated registry file
 
-use std::path::Path;
-
-use super::super::Contract::Producer::Const as Producer;
-
 /// Write a generated file to `Dir` when given (a source-tree `Generated`
 /// directory), else to `OUT_DIR`.
 pub fn Fn(File:&str, Text:&str, Dir:Option<&Path>) -> Result<(), String> {
@@ -25,3 +21,7 @@ pub fn Fn(File:&str, Text:&str, Dir:Option<&Path>) -> Result<(), String> {
 	.map(|_| ())
 	.map_err(|Each| Each.to_string())
 }
+
+use std::path::Path;
+
+use super::super::Contract::Producer::Const as Producer;

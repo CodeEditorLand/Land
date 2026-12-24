@@ -12,11 +12,10 @@
 //! - The capture is the input; answers are memoised against it.
 //! - No sorting per caller.
 
-use crate::Runtime::Publish::Published::Struct as Published;
-
 #[path = "Artefact/All.rs"]
 pub mod All;
 
 #[path = "Artefact/One.rs"]
 pub mod One;
 
+use crate::Runtime::Publish::Published::Struct as Published;

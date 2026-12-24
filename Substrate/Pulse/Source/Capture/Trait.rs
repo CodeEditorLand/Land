@@ -8,10 +8,10 @@
 //!
 //! - The trait owns no storage; implementers decide what a record becomes.
 
-use Evidential::Record::Word::Enum::Enum as Word;
-
 /// A sink for development records.
 pub trait Trait {
 	/// Capture one record.
 	fn Record(&mut self, Word:Word, Field:&[&str]);
 }
+
+use Evidential::Record::Word::Enum::Enum as Word;

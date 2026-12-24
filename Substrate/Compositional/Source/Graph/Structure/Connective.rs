@@ -1,9 +1,5 @@
 //! # Graph::Structure::Connective: Connective
 
-use crate::Graph::Vocabulary::Digest::Type as Digest;
-use crate::Graph::Vocabulary::Node::Enum as Node;
-use crate::Graph::Structure::Connection::Struct as Connection;
-
 /// The folded graph: unique sorted nodes, unique sorted connections and one
 /// stable digest.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -47,3 +43,7 @@ pub mod Subgraph;
 pub mod Text;
 
 pub mod Validate;
+
+use crate::Graph::Vocabulary::Digest::Type as Digest;
+use crate::Graph::Vocabulary::Node::Enum as Node;
+use crate::Graph::Structure::Connection::Struct as Connection;

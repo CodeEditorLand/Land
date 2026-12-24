@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `The_Default_Contract_And_Provider_Validate` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::HostProvider::Provider::Fn as Provider;
-
 #[test]
 fn Fn() {
 	let Contract = Host::Declaration::Contract::Defaults()
@@ -22,3 +17,8 @@ fn Fn() {
 
 	assert!(Host::Dispersion::Provider::Validate(Path::new(""), &Each).is_ok());
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Host;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Interface::HostProvider::Provider::Fn as Provider;

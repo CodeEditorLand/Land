@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `An_Absent_Sequence_Step_Flow_Or_Cell_Is_An_Issue` case as authored.
 
-use LibraryStore::Inventory::S2;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Mut_Invocation = S2::Family::Invocation::Defaults().remove(0);
@@ -79,3 +76,6 @@ fn Fn() {
 		"a bad policy cell is an issue: {Issues:?}"
 	);
 }
+
+use LibraryStore::Inventory::S2;
+use crate::Support::Shared::Scratch::Fn as Scratch;

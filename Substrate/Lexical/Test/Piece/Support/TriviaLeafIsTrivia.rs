@@ -1,5 +1,13 @@
 //! # Lexical::Test::Piece::Support::TriviaLeafIsTrivia
 
+pub fn Fn(Each:&Piece) -> bool {
+	match Each {
+		Piece::Leaf(Leaf) => Leaf.Trivia(),
+
+		_ => false,
+	}
+}
+
 use proc_macro2::{Span, TokenStream, TokenTree};
 use Lexical::{
 	Lexeme::{
@@ -30,11 +38,3 @@ use Lexical::{
 use crate::Support::Word::Fn as Word;
 use crate::Support::Punct::Fn as Punct;
 use crate::Support::Space::Fn as Space;
-
-pub fn Fn(Each:&Piece) -> bool {
-	match Each {
-		Piece::Leaf(Leaf) => Leaf.Trivia(),
-
-		_ => false,
-	}
-}

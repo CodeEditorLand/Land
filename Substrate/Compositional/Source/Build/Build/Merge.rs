@@ -1,7 +1,5 @@
 //! # Build::Build::Merge: Build::Merge
 
-use super::Struct as Build;
-
 impl Build {
 	/// Merge another record into this one, preserving this record's order.
 	pub fn Merge(&mut self, Other:&Build) -> &mut Self {
@@ -40,3 +38,5 @@ impl Build {
 		self
 	}
 }
+
+use super::Struct as Build;

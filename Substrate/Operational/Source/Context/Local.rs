@@ -9,10 +9,10 @@
 //!
 //! - Thread-local only; no signature change on every reducer.
 
-use std::cell::{Cell, RefCell};
-
 thread_local! {
 	pub(in crate::Context) static Active:RefCell<Option<super::super::Type::Struct>> = const { RefCell::new(None) };
 
 	pub(in crate::Context) static Draws:Cell<u64> = const { Cell::new(0) };
 }
+
+use std::cell::{Cell, RefCell};

@@ -1,7 +1,5 @@
 //! # Eliminate::Transform::Apply::Rewrite::Struct: the transformer that removes bindings
 
-use crate::Contract::Options;
-
 /// The transformer that removes single-use bindings.
 pub(super) struct Struct<'a> {
 	/// True when at least one binding was removed.
@@ -13,3 +11,5 @@ pub(super) struct Struct<'a> {
 mod Eliminate;
 
 mod VisitMut;
+
+use crate::Contract::Options;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Runtime::Junction::State::Word: the state as the word a refusal prints
 
-use super::*;
-
 impl Enum {
 	/// The state as the word a refusal prints.
 	pub fn Word(&self) -> &'static str {
@@ -14,3 +12,5 @@ impl Enum {
 		}
 	}
 }
+
+use super::*;

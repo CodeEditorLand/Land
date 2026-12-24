@@ -4,10 +4,6 @@
 //!
 //! - `For::New(<Recursor>, <Fact>)` keeps both fields unchanged.
 
-use Kernel::For::Struct as For;
-
-use crate::Support::Recursor::Double::Struct as Double;
-
 #[test]
 fn Fn() {
 	let One = For::New(Double, 3u32);
@@ -16,3 +12,7 @@ fn Fn() {
 
 	assert_eq!(One.Fact, 3);
 }
+
+use Kernel::For::Struct as For;
+
+use crate::Support::Recursor::Double::Struct as Double;

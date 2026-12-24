@@ -9,13 +9,9 @@
 //!
 //! - Windows only.
 
-use std::path::Path;
-
 /// The path without its `\\?\` prefix, when the remainder names the same file
 /// in the regular Windows form.
 pub(super) fn Fn(At:&Path) -> Option<String> {
-	use std::path::{Component, Prefix};
-
 	let mut Parts = At.components();
 
 	match Parts.next() {
@@ -43,5 +39,9 @@ pub(super) fn Fn(At:&Path) -> Option<String> {
 		return None;
 	}
 
+	use std::path::{Component, Prefix};
+
 	At.to_str()?.get(4..).map(|Each| Each.to_string())
 }
+
+use std::path::Path;

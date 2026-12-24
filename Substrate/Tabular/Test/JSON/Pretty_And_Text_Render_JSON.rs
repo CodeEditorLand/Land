@@ -1,5 +1,14 @@
 //! # Tabular::Test::JSON::Pretty_And_Text_Render_JSON
 
+#[test]
+fn Fn() {
+	let Value = json!({ "a": 1, "b": ["x"] });
+
+	assert_eq!(Text(&Value).unwrap(), "{\"a\":1,\"b\":[\"x\"]}");
+
+	assert!(Pretty(&Value).unwrap().contains('\n'));
+}
+
 use serde_json::json;
 use Tabular::Record::JSON::{
 	Decode::{Parse::Fn as Parse, Parse_Optional::Fn as Parse_Optional},
@@ -13,12 +22,3 @@ use Tabular::Record::JSON::{
 };
 
 use crate::Support::Failing::Struct as Failing;
-
-#[test]
-fn Fn() {
-	let Value = json!({ "a": 1, "b": ["x"] });
-
-	assert_eq!(Text(&Value).unwrap(), "{\"a\":1,\"b\":[\"x\"]}");
-
-	assert!(Pretty(&Value).unwrap().contains('\n'));
-}

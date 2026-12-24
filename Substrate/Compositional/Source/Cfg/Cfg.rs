@@ -1,7 +1,5 @@
 //! # Cfg::Cfg: a deterministic set of cfg names with optional values
 
-use bbtree::unsync::BBTreeMap;
-
 /// A deterministic set of cfg names with optional values.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Struct {
@@ -54,3 +52,5 @@ pub mod Text;
 pub mod Validate;
 
 pub mod Value;
+
+use bbtree::unsync::BBTreeMap;

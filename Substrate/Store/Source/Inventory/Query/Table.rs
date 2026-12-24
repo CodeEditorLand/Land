@@ -12,10 +12,6 @@
 //! - The boundary between observed and derived is a type, not a convention.
 //! - Two captures with the same rows are the same input.
 
-use crate::Runtime::Publish::Published::Struct as Published;
-use crate::Flow::Rail;
-use crate::Projection::Subscription;
-
 /// The rows one capture read, tracked.
 #[salsa::input]
 pub struct Struct {
@@ -28,3 +24,7 @@ pub struct Struct {
 	/// Every published artefact, as `Ask::Fn` returned it.
 	pub Artefacts:Vec<Published>,
 }
+
+use crate::Runtime::Publish::Published::Struct as Published;
+use crate::Flow::Rail;
+use crate::Projection::Subscription;

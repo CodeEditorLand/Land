@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `artefact_answers_are_key_ordered_and_one_finds_by_element_and_kind` case as authored.
 
-use std::sync::atomic::{AtomicUsize, Ordering};
-use salsa::Setter;
-use LibraryStore::Runtime::Publish::Published::Struct as Published;
-use LibraryStore::Inventory::Query::{Artefact, Cfg, Database, Table};
-use crate::Support::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let Database = Database::Store::Struct::default();
@@ -42,3 +36,9 @@ fn Fn() {
 		.is_none()
 	);
 }
+
+use std::sync::atomic::{AtomicUsize, Ordering};
+use salsa::Setter;
+use LibraryStore::Runtime::Publish::Published::Struct as Published;
+use LibraryStore::Inventory::Query::{Artefact, Cfg, Database, Table};
+use crate::Support::Row::Fn as Row;

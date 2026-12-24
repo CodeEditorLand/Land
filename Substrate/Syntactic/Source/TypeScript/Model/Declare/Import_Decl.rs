@@ -1,7 +1,5 @@
 //! # Syntactic::TypeScript::Model::Declare::Import_Decl: Import_Decl
 
-use std::collections::BTreeSet;
-
 /// One typed import declaration.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
@@ -14,3 +12,5 @@ pub struct Struct {
 	/// Whether the import is `import type`.
 	pub Type_Only:bool,
 }
+
+use std::collections::BTreeSet;

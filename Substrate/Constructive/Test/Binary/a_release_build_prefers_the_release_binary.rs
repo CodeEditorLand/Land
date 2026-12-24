@@ -1,9 +1,5 @@
 //! # Constructive::Test::Binary::a_release_build_prefers_the_release_binary
 
-use std::path::PathBuf;
-
-use crate::Support::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("release");
@@ -17,3 +13,7 @@ fn Fn() {
 		Release
 	);
 }
+
+use std::path::PathBuf;
+
+use crate::Support::Fixture::Struct as Fixture;

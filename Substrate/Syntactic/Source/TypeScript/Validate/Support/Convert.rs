@@ -1,22 +1,5 @@
 //! # Syntactic::TypeScript::Validate::Support::Convert: Convert
 
-use std::{
-	io::Write,
-	path::{Path, PathBuf},
-	sync::{Arc, Mutex},
-	time::{Duration, Instant},
-};
-use tsrs_ast::Diagnostic as Compiler_Diagnostic;
-use tsrs_core::P;
-use tsrs_diagnostics::Category;
-use tsrs_execute::{
-	execute,
-	tsc::{ReadWriteCloser, System},
-};
-use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
-
-use crate::TypeScript::Validate::Diagnostic::Struct as Diagnostic;
-
 /// Turn one structured compiler diagnostic into a report row.
 pub(in crate::TypeScript::Validate) fn Fn(Each:&Compiler_Diagnostic) -> Diagnostic {
 	let Severity = match Each.category() {
@@ -59,3 +42,20 @@ pub(in crate::TypeScript::Validate) fn Fn(Each:&Compiler_Diagnostic) -> Diagnost
 		Severity:Severity.to_string(),
 	}
 }
+
+use std::{
+	io::Write,
+	path::{Path, PathBuf},
+	sync::{Arc, Mutex},
+	time::{Duration, Instant},
+};
+use tsrs_ast::Diagnostic as Compiler_Diagnostic;
+use tsrs_core::P;
+use tsrs_diagnostics::Category;
+use tsrs_execute::{
+	execute,
+	tsc::{ReadWriteCloser, System},
+};
+use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
+
+use crate::TypeScript::Validate::Diagnostic::Struct as Diagnostic;

@@ -1,7 +1,5 @@
 //! # Composite::Foundation::Coordinate::Coordinate::Join: Coordinate::Join
 
-use super::Struct as Coordinate;
-
 impl Coordinate {
 	/// A child coordinate with one segment appended.
 	pub fn Join(&self, Segment:&str) -> Self {
@@ -12,3 +10,5 @@ impl Coordinate {
 		Self { Segments }
 	}
 }
+
+use super::Struct as Coordinate;

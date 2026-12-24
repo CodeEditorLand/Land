@@ -23,10 +23,6 @@
 //! Implementation detail: `Write` is a private helper used by the `Write` arm
 //! alone.
 
-use std::path::Path;
-
-use crate::CLI::Verb::Enum;
-
 /// Scan the binary and write the asset bundle beside it.
 fn Write(Binary:&Path, Out:&Path) -> Result<(), String> {
 	let Bytes = std::fs::read(Binary)
@@ -60,3 +56,7 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 		},
 	}
 }
+
+use std::path::Path;
+
+use crate::CLI::Verb::Enum;

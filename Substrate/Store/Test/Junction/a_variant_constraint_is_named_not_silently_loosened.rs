@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `a_variant_constraint_is_named_not_silently_loosened` case as authored.
 
-use std::{cell::Cell, path::Path};
-use LibraryStore::Runtime::Junction::{self, Producer, State};
-use LibraryStore::Runtime::Junction::Producer::Trait as Producer_Trait;
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Need::Fn as Need;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("variant");
@@ -36,3 +30,9 @@ fn Fn() {
 
 	assert_eq!(Loose.State, State::Enum::Closed);
 }
+
+use std::{cell::Cell, path::Path};
+use LibraryStore::Runtime::Junction::{self, Producer, State};
+use LibraryStore::Runtime::Junction::Producer::Trait as Producer_Trait;
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Shared::Need::Fn as Need;

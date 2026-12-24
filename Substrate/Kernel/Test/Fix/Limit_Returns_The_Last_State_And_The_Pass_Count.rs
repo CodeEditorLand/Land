@@ -5,11 +5,6 @@
 //! - Reaching the pass limit returns `Unsettled { Passes, State }` with the
 //!   last state and pass count.
 
-use Kernel::Fix::{
-	Error::Enum as Fix_Error,
-	Run::Fn as Fix,
-};
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -17,3 +12,8 @@ fn Fn() {
 		Err(Fix_Error::Unsettled { Passes:3, State:3 })
 	);
 }
+
+use Kernel::Fix::{
+	Error::Enum as Fix_Error,
+	Run::Fn as Fix,
+};

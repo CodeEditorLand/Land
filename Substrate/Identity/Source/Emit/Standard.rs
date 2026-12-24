@@ -11,8 +11,6 @@
 //! - Does not check `Cargo.toml`'s package version; `Package_Boilerplate::Fn`
 //!   emits it.
 
-use Compositional::Build::Build::Struct as Build;
-
 /// The default build-script body: emit the package version and the identity
 /// directives for the current package.
 ///
@@ -36,3 +34,5 @@ pub fn Fn() -> Result<(), String> {
 
 	Ok(())
 }
+
+use Compositional::Build::Build::Struct as Build;

@@ -1,7 +1,5 @@
 //! # Eliminate::Transform::Analyze::Live::Collect::CollectTokenNames: identifiers and captures inside a macro token stream
 
-use proc_macro2::{Group, TokenStream, TokenTree};
-
 /// Collect the identifiers and format captures inside a macro token stream.
 pub(in crate::Transform::Analyze::Live) fn Fn(
 	Tokens:&TokenStream,
@@ -25,3 +23,5 @@ pub(in crate::Transform::Analyze::Live) fn Fn(
 		}
 	}
 }
+
+use proc_macro2::{Group, TokenStream, TokenTree};

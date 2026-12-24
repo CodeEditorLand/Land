@@ -1,16 +1,5 @@
 //! # Constructive::Test::Static::Support::Subscriptions
 
-use Store::{
-	Build::Emit,
-	Contract::{Capability, Composition, Route},
-	Flow::Rail,
-	Projection::Subscription,
-};
-
-use crate::Support::Capabilities::Fn as Capabilities;
-use crate::Support::Compositions::Fn as Compositions;
-use crate::Support::Routes::Fn as Routes;
-
 pub fn Fn() -> Vec<Subscription::Type> {
 	vec![
 		Subscription::Type {
@@ -33,3 +22,14 @@ pub fn Fn() -> Vec<Subscription::Type> {
 		},
 	]
 }
+
+use Store::{
+	Build::Emit,
+	Contract::{Capability, Composition, Route},
+	Flow::Rail,
+	Projection::Subscription,
+};
+
+use crate::Support::Capabilities::Fn as Capabilities;
+use crate::Support::Compositions::Fn as Compositions;
+use crate::Support::Routes::Fn as Routes;

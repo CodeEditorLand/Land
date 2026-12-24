@@ -9,8 +9,6 @@
 //!
 //! - A malformed line is refused naming the line.
 
-use super::Struct;
-
 impl Struct {
 	/// Parse a manifest from its rendered lines.
 	pub fn Parse(Text:&str) -> Result<Self, String> {
@@ -31,3 +29,5 @@ impl Struct {
 		Ok(Out)
 	}
 }
+
+use super::Struct;

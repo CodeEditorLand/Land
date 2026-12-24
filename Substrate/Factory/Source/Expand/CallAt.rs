@@ -10,10 +10,6 @@
 //!
 //! - Private to `Expand`; accepts `T!` or a loaded local lexeme name.
 
-use bbtree::unsync::BBTreeMap;
-use proc_macro2::{Group as Pm_Group, TokenTree as Pm_Tree};
-use Lexical::Pipeline::Table::Struct as Table;
-
 /// Match a lexeme call starting at `Start`: returns `(start, end, name,
 /// group)`.
 pub(super) fn Fn(
@@ -68,3 +64,7 @@ pub(super) fn Fn(
 		},
 	))
 }
+
+use bbtree::unsync::BBTreeMap;
+use proc_macro2::{Group as Pm_Group, TokenTree as Pm_Tree};
+use Lexical::Pipeline::Table::Struct as Table;

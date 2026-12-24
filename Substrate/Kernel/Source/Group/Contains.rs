@@ -9,9 +9,9 @@
 //!
 //! - Linear scan; no hashing.
 
-use super::Struct;
-
 impl<T:PartialEq> Struct<T> {
 	/// Whether an equal item is present.
 	pub fn Contains(&self, One:&T) -> bool { self.Item.contains(One) }
 }
+
+use super::Struct;

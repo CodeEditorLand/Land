@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Reduction::Append
 
-use super::*;
-
 /// Append a reduction if its output digest changed; returns the new sequence
 /// number.
 pub fn Fn(
@@ -46,3 +44,5 @@ pub fn Fn(
 
 	Ok(Some(Seq))
 }
+
+use super::*;

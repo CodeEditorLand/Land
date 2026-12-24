@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `Flows_And_Shapes_Reflow_The_Same_Way` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::S2;
-use crate::Support::Inventory::S2Reflow::Root::Const as Root;
-use crate::Support::Inventory::S2Reflow::Child::Const as Child;
-
 #[test]
 fn Fn() {
 	let mut Flow = S2::Family::Flow::Defaults().remove(0);
@@ -37,3 +32,8 @@ fn Fn() {
 
 	assert!(S2::Family::Shape::Validate(Path::new(""), &Shape).is_ok());
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::S2;
+use crate::Support::Inventory::S2Reflow::Root::Const as Root;
+use crate::Support::Inventory::S2Reflow::Child::Const as Child;

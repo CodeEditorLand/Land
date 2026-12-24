@@ -1,8 +1,5 @@
 //! # Lexical::Pipeline::Table::Expand: Expand
 
-use crate::Pipeline::Expand as Expand;
-use crate::Lexeme::Piece as Piece;
-
 impl super::Struct {
 	/// Expand one call or pipe against this table.
 	pub fn Expand(
@@ -13,3 +10,6 @@ impl super::Struct {
 		Expand::Fn::Fn(self, Input)
 	}
 }
+
+use crate::Pipeline::Expand as Expand;
+use crate::Lexeme::Piece as Piece;

@@ -1,5 +1,18 @@
 //! # Lexical::Test::Piece::Neutralize_Preserves_Structure_And_Text
 
+#[test]
+fn Fn() {
+	let Stream:TokenStream = "foo(bar, [baz])".parse().expect("lexes");
+
+	let Pieces = From_Stream(Stream.clone());
+
+	let Neutral = Neutralize(&Pieces);
+
+	assert_eq!(To_Stream(&Neutral).to_string(), Stream.to_string());
+
+	assert_eq!(Render::Text::Fn(&Neutral), Render::Text::Fn(&Pieces));
+}
+
 use proc_macro2::{Span, TokenStream, TokenTree};
 use Lexical::{
 	Lexeme::{
@@ -31,16 +44,3 @@ use crate::Support::Word::Fn as Word;
 use crate::Support::Punct::Fn as Punct;
 use crate::Support::Space::Fn as Space;
 use crate::Support::TriviaLeafIsTrivia::Fn as Trivia_Leaf_Is_Trivia;
-
-#[test]
-fn Fn() {
-	let Stream:TokenStream = "foo(bar, [baz])".parse().expect("lexes");
-
-	let Pieces = From_Stream(Stream.clone());
-
-	let Neutral = Neutralize(&Pieces);
-
-	assert_eq!(To_Stream(&Neutral).to_string(), Stream.to_string());
-
-	assert_eq!(Render::Text::Fn(&Neutral), Render::Text::Fn(&Pieces));
-}

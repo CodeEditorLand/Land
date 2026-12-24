@@ -2,15 +2,6 @@
 //!
 //! awaited call's argument: the chain's temporary would live across the await.
 
-use Eliminate::Contract::Options;
-use Eliminate::Transform;
-
-use crate::Support::Transform::Fn as transform;
-use crate::Support::TransformWith::Fn as transform_with;
-use crate::Support::Norm::Fn as norm;
-use crate::Support::AssertEliminates::Fn as assert_eliminates;
-use crate::Support::AssertUnchanged::Fn as assert_unchanged;
-
 #[test]
 fn Fn() {
 	assert_unchanged(
@@ -21,3 +12,12 @@ fn Fn() {
         }"#,
 	);
 }
+
+use Eliminate::Contract::Options;
+use Eliminate::Transform;
+
+use crate::Support::Transform::Fn as transform;
+use crate::Support::TransformWith::Fn as transform_with;
+use crate::Support::Norm::Fn as norm;
+use crate::Support::AssertEliminates::Fn as assert_eliminates;
+use crate::Support::AssertUnchanged::Fn as assert_unchanged;

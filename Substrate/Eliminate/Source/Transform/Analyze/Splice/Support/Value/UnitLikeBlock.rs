@@ -1,9 +1,5 @@
 //! # Eliminate::Transform::Analyze::Splice::Support::Value::UnitLikeBlock: whether a block yields unit
 
-use syn::Stmt;
-
-use super::UnitLike;
-
 /// Whether the block yields unit: empty or its last statement is a
 /// semicolon-terminated expression or a unit-like expression.
 pub(in super::super::super) fn Fn(Block:&syn::Block) -> bool {
@@ -23,3 +19,7 @@ pub(in super::super::super) fn Fn(Block:&syn::Block) -> bool {
 		_ => false,
 	}
 }
+
+use syn::Stmt;
+
+use super::UnitLike;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Proposal::To_Proposal
 
-use super::*;
-
 /// The pure proposal behind one store row.
 pub fn Fn(
 	Each:&Type,
@@ -21,3 +19,5 @@ pub fn Fn(
 
 	Ok(Parsed)
 }
+
+use super::*;

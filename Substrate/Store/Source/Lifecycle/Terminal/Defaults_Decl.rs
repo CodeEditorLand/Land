@@ -1,7 +1,5 @@
 //! # LibraryStore::Lifecycle::Terminal::Defaults_Decl
 
-use super::*;
-
 /// The terminal states the system declares today.
 pub(super) fn Fn() -> Vec<Type> {
 	let Steps = &[
@@ -155,3 +153,5 @@ pub(super) fn Fn() -> Vec<Type> {
 		),
 	]
 }
+
+use super::*;

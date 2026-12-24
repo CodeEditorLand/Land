@@ -4,12 +4,6 @@
 //!
 //! - `Fn` provides the `Command_Row` fixture.
 
-use LibraryStore::Contract::Capability::Type as Capability;
-use LibraryStore::Contract::Composition::Type as Composition;
-use LibraryStore::Build::Emit;
-use LibraryStore::Flow::Rail::Type as Rail;
-use LibraryStore::Projection::Subscription::Type as Subscription;
-
 pub fn Fn(ID:&str) -> LibraryStore::Contract::Command::Type {
 	LibraryStore::Contract::Command::Type {
 		ID:String::from(ID),
@@ -25,3 +19,9 @@ pub fn Fn(ID:&str) -> LibraryStore::Contract::Command::Type {
 		Derivation:String::from("test"),
 	}
 }
+
+use LibraryStore::Contract::Capability::Type as Capability;
+use LibraryStore::Contract::Composition::Type as Composition;
+use LibraryStore::Build::Emit;
+use LibraryStore::Flow::Rail::Type as Rail;
+use LibraryStore::Projection::Subscription::Type as Subscription;

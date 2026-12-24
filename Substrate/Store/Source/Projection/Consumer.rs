@@ -12,8 +12,6 @@
 //!   count.
 //! - `Service.Dependents` counts; `Consumer` names the referrers.
 
-use Tabular::Storage::Table;
-
 Family! {
 
 	Consumer,
@@ -66,3 +64,4 @@ pub mod Derive;
 #[path = "Consumer/Write_With.rs"]
 pub mod Write_With;
 
+use Tabular::Storage::Table;

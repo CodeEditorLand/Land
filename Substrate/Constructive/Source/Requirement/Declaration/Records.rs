@@ -6,10 +6,6 @@
 //!   spec with a
 //!   non-empty subject and gate, in declaration order.
 
-use Store::Projection::Requirement;
-
-use super::Table::Spec::Const as Spec;
-
 /// The requirement records for this declaration.
 pub fn Fn() -> Vec<Requirement::Type> {
 	B!(
@@ -42,3 +38,7 @@ pub fn Fn() -> Vec<Requirement::Type> {
 			|> Collect
 	)
 }
+
+use Store::Projection::Requirement;
+
+use super::Table::Spec::Const as Spec;

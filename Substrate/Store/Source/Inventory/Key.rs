@@ -17,10 +17,6 @@
 //!   settled.
 //! - Console, macros and gates ask one place for keys.
 
-use std::path::Path;
-
-use bbtree::unsync::BBTreeSet;
-
 Family! {
 
 	Key,
@@ -156,3 +152,7 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 
 	Ok(Out)
 }
+
+use std::path::Path;
+
+use bbtree::unsync::BBTreeSet;

@@ -12,11 +12,6 @@
 //!
 //! - Line scan, not a parse; a call spelled across two lines is not seen.
 
-use std::path::Path;
-
-use super::super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::super::One::Fn as One;
-
 /// The reducer dispatch touches the store only.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let mut Out:Vec<Diagnostic> = Vec::new();
@@ -68,3 +63,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	Ok(Out)
 }
+
+use std::path::Path;
+
+use super::super::super::super::Diagnostic::Struct as Diagnostic;
+use super::super::super::super::One::Fn as One;

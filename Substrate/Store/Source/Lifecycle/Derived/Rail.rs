@@ -10,10 +10,6 @@
 //!
 //! - Reads the store; the reducer runs in memory.
 
-use std::path::Path;
-
-use super::Value;
-
 /// Evaluate one Rail key with provenance.
 pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 	let Capabilities = S!(crate::Contract::Capability::Read(Store) |> Default);
@@ -70,3 +66,7 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 		Text,
 	})
 }
+
+use std::path::Path;
+
+use super::Value;

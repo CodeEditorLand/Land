@@ -40,15 +40,9 @@
 //! delete, receipt and watch behaviour, so a dry run and a real run differ only
 //! in the stage calls and receipts stay in the store.
 
-use std::path::Path;
-
-use super::Enum;
-
 pub mod Stage;
 
 pub mod Outcome;
-
-use Stage::Trait as _;
 
 /// Apply one effect through `Stage`, honoring `DryRun` and recording receipts.
 ///
@@ -189,3 +183,9 @@ pub fn Fn(
 		},
 	}
 }
+
+use std::path::Path;
+
+use super::Enum;
+
+use Stage::Trait as _;

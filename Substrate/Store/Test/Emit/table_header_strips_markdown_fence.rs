@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `table_header_strips_markdown_fence` case as authored.
 
-use LibraryStore::Contract::Capability::Type as Capability;
-use LibraryStore::Contract::Composition::Type as Composition;
-use LibraryStore::Build::Emit;
-use LibraryStore::Flow::Rail::Type as Rail;
-use LibraryStore::Projection::Subscription::Type as Subscription;
-
 #[test]
 fn Fn() {
 	let Text = Emit::Table_Header::Fn("Command", "Row", "Known");
@@ -25,3 +19,9 @@ fn Fn() {
 
 	assert!(Text.ends_with('\n'), "header must end with one newline");
 }
+
+use LibraryStore::Contract::Capability::Type as Capability;
+use LibraryStore::Contract::Composition::Type as Composition;
+use LibraryStore::Build::Emit;
+use LibraryStore::Flow::Rail::Type as Rail;
+use LibraryStore::Projection::Subscription::Type as Subscription;

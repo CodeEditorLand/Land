@@ -1,9 +1,5 @@
 //! # Tabular::Test::Address::Resolve_Refuses_Empty_Root_And_Outside_Addresses
 
-use Tabular::Storage::Address;
-
-use crate::Support::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Root = Scratch("refuse");
@@ -34,3 +30,7 @@ fn Fn() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+use Tabular::Storage::Address;
+
+use crate::Support::Scratch::Fn as Scratch;

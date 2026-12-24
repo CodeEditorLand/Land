@@ -4,13 +4,6 @@
 //!
 //! - `Fn` pins the `a_producer_closes_a_waiting_junction_once` case as authored.
 
-use std::{cell::Cell, path::Path};
-use LibraryStore::Runtime::Junction::{self, Producer, State};
-use LibraryStore::Runtime::Junction::Producer::Trait as Producer_Trait;
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Need::Fn as Need;
-use crate::Support::Runtime::Junction::Realize::Struct as Realize;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("produce");
@@ -29,3 +22,10 @@ fn Fn() {
 
 	assert_eq!(One.At.as_deref(), Some("tree"));
 }
+
+use std::{cell::Cell, path::Path};
+use LibraryStore::Runtime::Junction::{self, Producer, State};
+use LibraryStore::Runtime::Junction::Producer::Trait as Producer_Trait;
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Shared::Need::Fn as Need;
+use crate::Support::Runtime::Junction::Realize::Struct as Realize;

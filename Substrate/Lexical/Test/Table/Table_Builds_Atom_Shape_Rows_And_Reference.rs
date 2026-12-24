@@ -1,14 +1,5 @@
 //! # Lexical::Test::Table::Table_Builds_Atom_Shape_Rows_And_Reference
 
-use proc_macro2::TokenStream;
-use Lexical::{
-	Lexeme::Render,
-	Pipeline::{Compile, Expand, Table},
-};
-
-use crate::Support::Pieces::Fn as Pieces;
-use crate::Support::CompileSource::Fn as Compile_Source;
-
 #[test]
 fn Fn() {
 	let Table = Compile_Source(
@@ -71,3 +62,12 @@ fn Fn() {
 
 	assert_eq!(Render::Text::Fn(&Neutral.Shape[1].Template), "(#X).get(\"k\")");
 }
+
+use proc_macro2::TokenStream;
+use Lexical::{
+	Lexeme::Render,
+	Pipeline::{Compile, Expand, Table},
+};
+
+use crate::Support::Pieces::Fn as Pieces;
+use crate::Support::CompileSource::Fn as Compile_Source;

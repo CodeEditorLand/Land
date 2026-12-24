@@ -1,12 +1,5 @@
 //! # Tabular::Test::Row::Parse_Propagates_The_Caller_Fault_Text
 
-use redb::{ReadableDatabase, ReadableTable};
-use serde::Serialize;
-use Tabular::Storage::{Open, Row, Table};
-
-use crate::Support::Scratch::Fn as Scratch;
-use crate::Support::Item::Struct as Item;
-
 #[test]
 fn Fn() {
 	let Fault = Row::Parse::Fn(
@@ -43,3 +36,10 @@ fn Fn() {
 
 	assert!(Fault.contains("parallel row failed"), "got: {Fault}");
 }
+
+use redb::{ReadableDatabase, ReadableTable};
+use serde::Serialize;
+use Tabular::Storage::{Open, Row, Table};
+
+use crate::Support::Scratch::Fn as Scratch;
+use crate::Support::Item::Struct as Item;

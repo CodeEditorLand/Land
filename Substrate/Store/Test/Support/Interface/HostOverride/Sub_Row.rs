@@ -4,10 +4,6 @@
 //!
 //! - `Fn` provides the `Sub_Row` fixture.
 
-use std::path::Path;
-use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 pub fn Fn(
 	ID:&str,
 	From:&str,
@@ -34,3 +30,7 @@ pub fn Fn(
 
 	Each
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Host;
+use crate::Support::Shared::Scratch::Fn as Scratch;

@@ -1,5 +1,14 @@
 //! # Lexical::Lexeme::Piece::Text::Is_Punct: Is_Punct
 
+/// Whether a piece is a punctuation leaf with this spelling.
+pub fn Fn(Piece:&Piece, Text:&str) -> bool {
+	match Piece {
+		Piece::Leaf(Leaf) => Leaf.Kind != Kind::Ident && Leaf.Text == Text,
+
+		_ => false,
+	}
+}
+
 use proc_macro2::{
 	Delimiter as Pm_Delimiter,
 	Group as Pm_Group,
@@ -14,12 +23,3 @@ use proc_macro2::{
 use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
 use crate::Lexeme::Piece::Token::Leaf::Struct as Leaf;
 use crate::Lexeme::Piece::Enum as Piece;
-
-/// Whether a piece is a punctuation leaf with this spelling.
-pub fn Fn(Piece:&Piece, Text:&str) -> bool {
-	match Piece {
-		Piece::Leaf(Leaf) => Leaf.Kind != Kind::Ident && Leaf.Text == Text,
-
-		_ => false,
-	}
-}

@@ -1,16 +1,5 @@
 //! # Eliminate::Transform::Apply::Rewrite::Substitutor::Substitute_Tokens: replace inside a macro
 
-use proc_macro2::{Group, TokenStream, TokenTree};
-use quote::ToTokens;
-use syn::Expr;
-
-use crate::Transform::Analyze::Live;
-use crate::Transform::Decide::Paren;
-
-use super::super::Typed;
-
-use super::Struct;
-
 impl<'a> Struct<'a> {
 	/// Replace the target inside a macro token stream: an identifier token
 	/// becomes the initialiser, and a `{Name}` format capture inside a string
@@ -132,3 +121,14 @@ impl<'a> Struct<'a> {
 		}
 	}
 }
+
+use proc_macro2::{Group, TokenStream, TokenTree};
+use quote::ToTokens;
+use syn::Expr;
+
+use crate::Transform::Analyze::Live;
+use crate::Transform::Decide::Paren;
+
+use super::super::Typed;
+
+use super::Struct;

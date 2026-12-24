@@ -4,11 +4,11 @@
 //!
 //! - `Tree` returns the absolute path of the seeded `tree/` directory as text.
 
-use super::Struct;
-
 impl Struct {
 	/// The absolute path of the fixture's seeded `tree/` directory as text.
 	pub fn Tree(&self) -> String {
 		self.Root.join("tree").display().to_string()
 	}
 }
+
+use super::Struct;

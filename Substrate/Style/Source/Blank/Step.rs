@@ -10,8 +10,6 @@
 //!
 //! - Clamps depths at zero.
 
-use std::cmp::max;
-
 /// Apply one line's deltas to the depth state.
 ///
 /// The stack records the brace depth at each open parenthesis, so a comma
@@ -35,3 +33,5 @@ pub fn Fn(State:&mut super::State::Struct, Scan:&super::Scan::Struct) {
 
 	State.Brace = max(0, State.Brace + Scan.Brace);
 }
+
+use std::cmp::max;

@@ -1,9 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Entry::LanguageOf: extension to source type
 
-use std::path::Path;
-
-use oxc_span::SourceType;
-
 /// The source type a path's extension names, through the shared Syntactic
 /// extension table, or a refusal.
 pub(in crate::Stage::TypeScript) fn Fn(
@@ -20,3 +16,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		},
 	)
 }
+
+use std::path::Path;
+
+use oxc_span::SourceType;

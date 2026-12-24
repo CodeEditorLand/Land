@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `deltas_name_the_keys_added_and_removed_per_commit` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Projection::Listener;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let At = Scratch("deltas");
@@ -77,3 +73,7 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Projection::Listener;
+use crate::Support::Shared::Scratch::Fn as Scratch;

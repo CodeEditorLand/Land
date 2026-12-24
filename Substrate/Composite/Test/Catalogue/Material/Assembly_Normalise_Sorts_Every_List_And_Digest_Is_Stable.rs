@@ -1,23 +1,5 @@
 //! # Composite::Test::Catalogue::Assembly_Normalise_Sorts_Every_List_And_Digest_Is_Stable
 
-use Composite::{
-	Foundation::{
-		Coordinate::Coordinate::Struct as Coordinate,
-		Delta::Delta::Enum as Delta,
-		Seal,
-	},
-	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
-	Structure::Level::Level::Enum as Level,
-	Vocabulary::{
-		Catalogue::{self, Division::Enum as Division},
-		Predicate::{
-			Compose::{All, Any, Not},
-			Contract::Predicate::Trait as Predicate,
-			Match::{Contains, Equals, Prefix, Suffix},
-		},
-	},
-};
-
 #[test]
 fn Fn() {
 	let mut A = Assembly::New("Core");
@@ -51,3 +33,21 @@ fn Fn() {
 
 	assert_eq!(Normalised, Normalised.Normalise());
 }
+
+use Composite::{
+	Foundation::{
+		Coordinate::Coordinate::Struct as Coordinate,
+		Delta::Delta::Enum as Delta,
+		Seal,
+	},
+	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
+	Structure::Level::Level::Enum as Level,
+	Vocabulary::{
+		Catalogue::{self, Division::Enum as Division},
+		Predicate::{
+			Compose::{All, Any, Not},
+			Contract::Predicate::Trait as Predicate,
+			Match::{Contains, Equals, Prefix, Suffix},
+		},
+	},
+};

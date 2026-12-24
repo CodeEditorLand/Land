@@ -5,8 +5,6 @@
 //! - `Empty()` reports `Is_Empty()` true and `Get()` `None`; `Full(<Value>)`
 //!   reports false and `Some(&<Value>)`.
 
-use Kernel::Container::Enum as Container;
-
 #[test]
 fn Fn() {
 	let Empty:Container<u8> = Container::Empty();
@@ -21,3 +19,5 @@ fn Fn() {
 
 	assert_eq!(Full.Get(), Some(&7));
 }
+
+use Kernel::Container::Enum as Container;

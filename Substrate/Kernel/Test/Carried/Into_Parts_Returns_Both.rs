@@ -4,8 +4,6 @@
 //!
 //! - `Into_Parts()` returns `(Identity, Item)`.
 
-use Kernel::Carried::Struct as Carried;
-
 #[test]
 fn Fn() {
 	let One = Carried::New(7u32, String::from("value"));
@@ -16,3 +14,5 @@ fn Fn() {
 
 	assert_eq!(Item, "value");
 }
+
+use Kernel::Carried::Struct as Carried;

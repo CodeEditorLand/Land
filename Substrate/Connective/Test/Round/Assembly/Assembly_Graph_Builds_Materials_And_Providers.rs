@@ -1,5 +1,27 @@
 //! # Connective::Test::Round::Assembly_Graph_Builds_Materials_And_Providers
 
+#[test]
+fn Fn() {
+	let Graph = Compositional::Graph::Fold::Assembly_Graph::Fn(
+		"Core",
+		&["Seal".to_string()],
+		&["clock".to_string()],
+		&["table".to_string()],
+		&[],
+	)
+	.expect("assembly graph");
+
+	assert_eq!(Graph.Nodes.len(), 4);
+
+	assert_eq!(Graph.Connections.len(), 3);
+
+	assert!(Graph.Validate().is_ok());
+
+	assert!(Graph.Check_Digest());
+
+	assert_eq!(Graph.Closure(&Node::Assembly("Core".to_string())).len(), 4);
+}
+
 use Compositional::Graph::{
 	Structure::{
 		Attribute::Struct as Attribute,
@@ -26,25 +48,3 @@ use Operational::Activation::{
 	Receipt,
 	State,
 };
-
-#[test]
-fn Fn() {
-	let Graph = Compositional::Graph::Fold::Assembly_Graph::Fn(
-		"Core",
-		&["Seal".to_string()],
-		&["clock".to_string()],
-		&["table".to_string()],
-		&[],
-	)
-	.expect("assembly graph");
-
-	assert_eq!(Graph.Nodes.len(), 4);
-
-	assert_eq!(Graph.Connections.len(), 3);
-
-	assert!(Graph.Validate().is_ok());
-
-	assert!(Graph.Check_Digest());
-
-	assert_eq!(Graph.Closure(&Node::Assembly("Core".to_string())).len(), 4);
-}

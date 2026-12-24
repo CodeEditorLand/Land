@@ -12,14 +12,6 @@
 //! - Writes only inside a per-test scratch directory under the system temp
 //!   directory, removed on drop.
 
-use Projective::File::Digest_Of::Fn as Digest_Of;
-
-use Projective::File::Gate::Fn as Gate;
-
-use Projective::File::Write::Fn as Write;
-
-use super::Scratch::Struct as Scratch;
-
 #[test]
 fn Fn() {
 	let Scratch = Scratch::New("gate");
@@ -43,8 +35,6 @@ fn Fn() {
 
 	#[cfg(unix)]
 	{
-		use std::os::unix::fs::PermissionsExt;
-
 		let Original = std::fs::metadata(&At).expect("metadata").permissions();
 
 		let mut Read_Only = Original.clone();
@@ -58,6 +48,8 @@ fn Fn() {
 		std::fs::set_permissions(&At, Original).expect("restore permissions");
 
 		assert!(Same.is_ok(), "unchanged bytes must skip the write: {Same:?}");
+
+		use std::os::unix::fs::PermissionsExt;
 	}
 
 	let Changed = "# Probe\n\nother\n";
@@ -101,3 +93,11 @@ fn Fn() {
 		"gate must not create a missing projection"
 	);
 }
+
+use Projective::File::Digest_Of::Fn as Digest_Of;
+
+use Projective::File::Gate::Fn as Gate;
+
+use Projective::File::Write::Fn as Write;
+
+use super::Scratch::Struct as Scratch;

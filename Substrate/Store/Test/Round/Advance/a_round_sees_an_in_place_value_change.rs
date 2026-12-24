@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `a_round_sees_an_in_place_value_change` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("round-value");
@@ -59,3 +57,5 @@ fn Fn() {
 
 	assert_eq!(Fourth.State, Third.State);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

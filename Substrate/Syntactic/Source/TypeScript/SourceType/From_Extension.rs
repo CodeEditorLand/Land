@@ -1,7 +1,5 @@
 //! # Syntactic::TypeScript::SourceType::From_Extension: From_Extension
 
-use oxc_span::SourceType as OxcSourceType;
-
 	/// The source type an extension (without its dot) names, or `None`.
 	///
 	/// `ts` is unambiguous TypeScript; `mts` is module TypeScript and `cts`
@@ -29,3 +27,5 @@ use oxc_span::SourceType as OxcSourceType;
 			_ => None,
 		}
 	}
+
+use oxc_span::SourceType as OxcSourceType;

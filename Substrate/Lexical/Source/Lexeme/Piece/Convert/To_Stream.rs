@@ -1,22 +1,5 @@
 //! # Lexical::Lexeme::Piece::Convert::To_Stream: To_Stream
 
-use proc_macro2::{
-	Delimiter as Pm_Delimiter,
-	Group as Pm_Group,
-	Literal as Pm_Literal,
-	Punct as Pm_Punct,
-	Spacing as Pm_Spacing,
-	Span,
-	TokenStream as Stream,
-	TokenTree as Pm_Tree,
-};
-
-use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
-use crate::Lexeme::Piece::Token::Leaf::Struct as Leaf;
-use crate::Lexeme::Piece::Tree::Group::Struct as Group;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Lexeme::Piece::Text::Next_Is_Punct::Fn as Next_Is_Punct;
-
 /// Convert Lexical pieces back into a proc-macro token stream.
 pub fn Fn(Pieces:&[Piece]) -> Stream {
 	let mut Output = Stream::new();
@@ -94,3 +77,20 @@ pub fn Fn(Pieces:&[Piece]) -> Stream {
 
 	Output
 }
+
+use proc_macro2::{
+	Delimiter as Pm_Delimiter,
+	Group as Pm_Group,
+	Literal as Pm_Literal,
+	Punct as Pm_Punct,
+	Spacing as Pm_Spacing,
+	Span,
+	TokenStream as Stream,
+	TokenTree as Pm_Tree,
+};
+
+use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
+use crate::Lexeme::Piece::Token::Leaf::Struct as Leaf;
+use crate::Lexeme::Piece::Tree::Group::Struct as Group;
+use crate::Lexeme::Piece::Enum as Piece;
+use crate::Lexeme::Piece::Text::Next_Is_Punct::Fn as Next_Is_Punct;

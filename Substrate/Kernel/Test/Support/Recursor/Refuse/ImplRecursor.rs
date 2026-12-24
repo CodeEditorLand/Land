@@ -4,10 +4,6 @@
 //!
 //! - `Recursor<u32>::Apply` returns `Err("refused <Fact>")`.
 
-use Kernel::Recursor::Recursor;
-
-use super::Struct;
-
 impl Recursor<u32> for Struct {
 	type Out = Result<u32, String>;
 
@@ -15,3 +11,7 @@ impl Recursor<u32> for Struct {
 		Err(format!("refused {Fact}"))
 	}
 }
+
+use Kernel::Recursor::Recursor;
+
+use super::Struct;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::Listener::Deltas
 
-use super::*;
-
 /// The row deltas committed after `After`: for every commit and every
 /// listener whose table changed, the keys the transaction added and removed
 /// (`Fanout::Changes_Of`). A listener's own `Where` predicate is not applied
@@ -56,3 +54,5 @@ pub fn Fn(Store:&std::path::Path, After:u64) -> Result<Vec<Delta::Struct>, Strin
 
 	Ok(Out)
 }
+
+use super::*;

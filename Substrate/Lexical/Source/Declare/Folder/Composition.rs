@@ -11,9 +11,6 @@
 //! - Text derives from the same body the folder compiles; no hand list.
 //! - Reference table only.
 
-use crate::Declare::Block::Body::Enum as Body;
-use crate::Lexeme::Render as Render;
-
 /// The composition text of a shape's body for the reference table.
 pub fn Fn(Body:&Body) -> String {
 	match Body {
@@ -42,3 +39,6 @@ pub fn Fn(Body:&Body) -> String {
 		},
 	}
 }
+
+use crate::Declare::Block::Body::Enum as Body;
+use crate::Lexeme::Render as Render;

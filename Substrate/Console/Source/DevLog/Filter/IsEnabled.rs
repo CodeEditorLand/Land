@@ -1,7 +1,5 @@
 //! # DevLog::Filter::IsEnabled: whether a tag is enabled
 
-use crate::DevLog::Filter::EnabledTags::Fn as EnabledTags;
-
 /// Whether `Tag` is enabled through `Trace`.
 pub fn Fn(Tag:&str) -> bool {
 	let Tags = EnabledTags();
@@ -15,3 +13,5 @@ pub fn Fn(Tag:&str) -> bool {
 	Tags.iter()
 		.any(|Each| Each == "all" || Each == "short" || Each == Lower.as_str())
 }
+
+use crate::DevLog::Filter::EnabledTags::Fn as EnabledTags;

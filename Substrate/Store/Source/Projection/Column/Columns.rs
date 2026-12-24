@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::Column::Columns
 
-use super::*;
-
 /// One table's columns, ordered by `Position` then `Name`.
 pub fn Fn(
 	Store:&std::path::Path,
@@ -14,3 +12,5 @@ pub fn Fn(
 		|Each| (Each.Position, Each.Name.clone()),
 	))
 }
+
+use super::*;

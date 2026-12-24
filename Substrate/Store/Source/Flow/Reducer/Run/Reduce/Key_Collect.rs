@@ -10,10 +10,6 @@
 //!
 //! - Runs inside the caller's transaction (`Family::Txn`).
 
-use std::path::Path;
-
-use bbtree::unsync::BBTreeSet;
-
 /// Collect keys and record the reduction.
 pub fn Fn(Store:&Path) -> Result<String, String> {
 	let Rows = crate::Inventory::Key::Collect(Store)?;
@@ -37,3 +33,7 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		Seq
 	))
 }
+
+use std::path::Path;
+
+use bbtree::unsync::BBTreeSet;

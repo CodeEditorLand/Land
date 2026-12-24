@@ -1,9 +1,5 @@
 //! # Syntactic::Test::Library::rust_file_summarises_items_and_imports
 
-use std::path::Path;
-
-use crate::Support::Walk::Fn as Walk;
-
 #[test]
 fn Fn() {
 	let Summary = Syntactic::Rust::Fn::Fn(
@@ -50,3 +46,7 @@ impl Beta { fn Zeta(&self) {} }
 
 	assert!(Summary.Imports.contains(&String::from("crate::b::c")));
 }
+
+use std::path::Path;
+
+use crate::Support::Walk::Fn as Walk;

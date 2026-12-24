@@ -1,10 +1,5 @@
 //! # LibraryStore::Build::Generation::Artifact::Machine::Plan
 
-use super::*;
-
-use super::super::Kind::Trait as Kind_Trait;
-use crate::Build::Generation::Effect;
-
 impl<K:Kind_Trait> Struct<K> {
 	/// Build the plan and enter `Planned`.
 	///
@@ -23,3 +18,8 @@ impl<K:Kind_Trait> Struct<K> {
 		Ok(())
 	}
 }
+
+use super::*;
+
+use super::super::Kind::Trait as Kind_Trait;
+use crate::Build::Generation::Effect;

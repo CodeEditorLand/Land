@@ -16,8 +16,6 @@
 //! - The dispatcher check (`Check::Run::Family::Every_Reducer_Has_A_Dispatcher`) scans
 //!   `Run/Inner.rs` for the `"ID" =>` arms.
 
-use std::path::Path;
-
 #[path = "Run/Derive.rs"]
 pub mod Derive;
 
@@ -42,3 +40,5 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<String, String> {
 
 	Outcome
 }
+
+use std::path::Path;

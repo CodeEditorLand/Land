@@ -13,13 +13,6 @@
 //!   disagree.
 //! - No second artefact reader.
 
-use std::path::Path;
-
-use redb::ReadableDatabase;
-use Tabular::Storage::Table;
-
-use crate::Runtime::Publish::Published::Struct as Published;
-
 /// Read every published artefact.
 pub fn Fn(Store:&Path) -> Result<Vec<Published>, String> {
 	S!(Guard(
@@ -39,3 +32,9 @@ pub fn Fn(Store:&Path) -> Result<Vec<Published>, String> {
 
 pub mod Row;
 
+use std::path::Path;
+
+use redb::ReadableDatabase;
+use Tabular::Storage::Table;
+
+use crate::Runtime::Publish::Published::Struct as Published;

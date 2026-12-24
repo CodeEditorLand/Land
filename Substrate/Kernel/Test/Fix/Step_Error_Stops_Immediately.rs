@@ -4,11 +4,6 @@
 //!
 //! - A step error stops immediately and returns `Step(<Text>)`.
 
-use Kernel::Fix::{
-	Error::Enum as Fix_Error,
-	Run::Fn as Fix,
-};
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -22,3 +17,8 @@ fn Fn() {
 		Err(Fix_Error::Step(String::from("boom")))
 	);
 }
+
+use Kernel::Fix::{
+	Error::Enum as Fix_Error,
+	Run::Fn as Fix,
+};

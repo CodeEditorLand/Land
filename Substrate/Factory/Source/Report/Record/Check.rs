@@ -9,8 +9,6 @@
 //!
 //! - Checks presence only; no format validation.
 
-use super::Struct;
-
 impl Struct {
 	/// Check that the record names its shape and call site.
 	pub fn Check(&self) -> Result<(), String> {
@@ -28,3 +26,5 @@ impl Struct {
 		Ok(())
 	}
 }
+
+use super::Struct;

@@ -9,11 +9,6 @@
 //!
 //! - Private to `Expand::Bind`; accepts one parenthesised string literal.
 
-use Lexical::Lexeme::Piece::{
-	Enum as Piece,
-	Token::Delimiter::Enum as Delimiter,
-};
-
 /// Extract the key from a whole-call `Bind("key")`, if that is the call.
 pub(super) fn Fn(Pieces:&[Piece]) -> Result<Option<String>, String> {
 	let Significant:Vec<&Piece> = Pieces
@@ -78,3 +73,8 @@ pub(super) fn Fn(Pieces:&[Piece]) -> Result<Option<String>, String> {
 
 	Ok(Some(Key.to_string()))
 }
+
+use Lexical::Lexeme::Piece::{
+	Enum as Piece,
+	Token::Delimiter::Enum as Delimiter,
+};

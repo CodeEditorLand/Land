@@ -9,9 +9,9 @@
 //!
 //! - Keeps both values unchanged.
 
-use super::Struct;
-
 impl<Identity, Item> Struct<Identity, Item> {
 	/// Pair an identity with an item.
 	pub fn New(Identity:Identity, Item:Item) -> Self { Self { Identity, Item } }
 }
+
+use super::Struct;

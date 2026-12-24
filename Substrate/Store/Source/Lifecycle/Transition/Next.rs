@@ -1,7 +1,5 @@
 //! # LibraryStore::Lifecycle::Transition::Next
 
-use super::*;
-
 /// The first transition matching one surface (its id or `*`), source kind and
 /// event, or `None` when the machine has no such edge.
 pub fn Fn<'a>(
@@ -19,3 +17,5 @@ pub fn Fn<'a>(
 			&& Each.Event == Event
 	})
 }
+
+use super::*;

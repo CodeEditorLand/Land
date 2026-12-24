@@ -5,8 +5,6 @@
 //! - `Markdown::Table::Row` and `Markdown::Table::Rule` MUST not panic when
 //!   fewer widths than cells/alignments are supplied.
 
-use Hosted::Markdown;
-
 /// `Markdown::Table::Row` and `Markdown::Table::Rule` tolerate short width
 /// lists.
 #[test]
@@ -27,3 +25,5 @@ fn Fn() {
 		"| ----- | :-: |"
 	);
 }
+
+use Hosted::Markdown;

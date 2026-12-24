@@ -1,19 +1,5 @@
 //! # Tabular::Storage::Open::Access::Write_Inner: Write_Inner
 
-use std::{
-	collections::HashSet,
-	ops::Deref,
-	path::{Path, PathBuf},
-	sync::{Mutex, OnceLock},
-};
-use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};
-
-use crate::Storage::Open::Access::Write_Db::Struct as Write_Db;
-use crate::Storage::Open::Lock::Open_Set::Fn as Open_Set;
-use crate::Storage::Open::Lock::Canonical::Fn as Canonical;
-use crate::Storage::Open::Lock::Locked::Fn as Locked;
-use crate::Storage::Open::Lock::Lock_Attempts::Const as Lock_Attempts;
-
 pub(in crate::Storage::Open) fn Fn(Store:&Path) -> Result<Write_Db, String> {
 	let Key = Canonical(Store);
 
@@ -59,3 +45,17 @@ pub(in crate::Storage::Open) fn Fn(Store:&Path) -> Result<Write_Db, String> {
 		}
 	}
 }
+
+use std::{
+	collections::HashSet,
+	ops::Deref,
+	path::{Path, PathBuf},
+	sync::{Mutex, OnceLock},
+};
+use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};
+
+use crate::Storage::Open::Access::Write_Db::Struct as Write_Db;
+use crate::Storage::Open::Lock::Open_Set::Fn as Open_Set;
+use crate::Storage::Open::Lock::Canonical::Fn as Canonical;
+use crate::Storage::Open::Lock::Locked::Fn as Locked;
+use crate::Storage::Open::Lock::Lock_Attempts::Const as Lock_Attempts;

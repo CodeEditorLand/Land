@@ -9,10 +9,6 @@
 //!
 //! - Refuses non-integer numbers, non-portable integers and non-ASCII keys.
 
-use serde_json::Value;
-
-use super::super::super::Error;
-
 /// Write one value, in canonical order, into the output.
 pub(super) fn Fn(Out:&mut String, Value:&Value) -> Error::Result::Type<()> {
 	match Value {
@@ -107,3 +103,7 @@ pub(super) fn Fn(Out:&mut String, Value:&Value) -> Error::Result::Type<()> {
 
 	Ok(())
 }
+
+use serde_json::Value;
+
+use super::super::super::Error;

@@ -5,8 +5,6 @@
 //! - `Markdown::Table::Format::Fn` MUST close an element whose only child is
 //!   whitespace-only text.
 
-use Hosted::Markdown;
-
 /// `Markdown::Table::Format::Fn` closes an element whose only child is
 /// whitespace-only text.
 #[test]
@@ -23,3 +21,5 @@ fn Fn() {
 		)
 	);
 }
+
+use Hosted::Markdown;

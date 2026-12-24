@@ -1,8 +1,5 @@
 //! # LibraryStore::Build::Model::Requirement
 
-use super::*;
-use super::Projection_Requirement;
-
 /// Render the Requirement projection for one owner.
 pub fn Fn(
 	Element:&str,
@@ -32,3 +29,6 @@ pub fn Fn(
 		&Table,
 	)
 }
+
+use super::*;
+use super::Projection_Requirement;

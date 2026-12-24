@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `freeze_run_composes_the_pipeline_in_one_transaction` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Connection;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Connection::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("freeze-run");
@@ -52,3 +47,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Connection;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Flow::Connection::Row::Fn as Row;

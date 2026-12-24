@@ -1,10 +1,5 @@
 //! # Composite::Vocabulary::Export::Export::Parse: Export::Parse
 
-use super::Struct as Export;
-use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use crate::Vocabulary::Predicate::Match::Prefix::Struct as Prefix;
-use crate::Vocabulary::Version::Version::Struct as Version;
-
 impl Export {
 	/// Parse one declaration from its single-line text form.
 	pub fn Parse(Text:&str) -> Option<Self> {
@@ -63,3 +58,8 @@ impl Export {
 		Some(Out)
 	}
 }
+
+use super::Struct as Export;
+use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
+use crate::Vocabulary::Predicate::Match::Prefix::Struct as Prefix;
+use crate::Vocabulary::Version::Version::Struct as Version;

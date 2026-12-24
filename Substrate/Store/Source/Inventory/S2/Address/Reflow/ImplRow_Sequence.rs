@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::S2::Address::Reflow::ImplRow_Sequence: the reflow row adapter for Sequence
 
-use super::*;
-
 impl Spatial::Reflow::Row::Trait for S2::Family::Sequence::Type {
 	fn ID(&self) -> &str { &self.ID }
 
@@ -13,3 +11,5 @@ impl Spatial::Reflow::Row::Trait for S2::Family::Sequence::Type {
 
 	fn Reseal(&mut self) { self.Digest = S2::Family::Sequence::Digest_For::Fn(self); }
 }
+
+use super::*;

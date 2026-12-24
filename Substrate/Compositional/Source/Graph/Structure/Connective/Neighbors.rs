@@ -1,8 +1,5 @@
 //! # Graph::Structure::Connective::Neighbors: Connective::Neighbors
 
-use super::Struct as Connective;
-use crate::Graph::Vocabulary::Node::Enum as Node;
-
 impl Connective {
 	/// The nodes directly connected to a node by any edge.
 	pub fn Neighbors(&self, Node:&Node) -> Vec<&Node> {
@@ -27,3 +24,6 @@ impl Connective {
 		Out
 	}
 }
+
+use super::Struct as Connective;
+use crate::Graph::Vocabulary::Node::Enum as Node;

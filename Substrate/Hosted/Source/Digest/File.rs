@@ -11,8 +11,6 @@
 //! - Digest only: does not read JSON, normalize line endings or verify a file
 //!   format.
 
-use std::path::Path;
-
 /// Lowercase SHA-256 hex digest of a file's raw bytes.
 ///
 /// # Errors
@@ -24,3 +22,5 @@ pub fn Fn(Path:&Path) -> Result<String, String> {
 
 	Ok(super::Bytes::Fn(&Bytes))
 }
+
+use std::path::Path;

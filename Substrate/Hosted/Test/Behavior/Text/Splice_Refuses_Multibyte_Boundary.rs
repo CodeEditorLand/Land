@@ -4,8 +4,6 @@
 //!
 //! - `Text::Splice` MUST refuse edits whose boundaries split a UTF-8 character.
 
-use Hosted::Text;
-
 /// `Text::Splice` refuses edits whose boundaries split a UTF-8 character.
 #[test]
 fn Fn() {
@@ -21,3 +19,5 @@ fn Fn() {
 		"Aé b"
 	);
 }
+
+use Hosted::Text;

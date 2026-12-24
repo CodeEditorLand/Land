@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `a_compose_edge_runs_its_target_in_the_step` case as authored.
 
-use LibraryStore::Flow::Cascade;
-use LibraryStore::Flow::Connection;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Cascade::Edge::Fn as Edge;
-use crate::Support::Flow::Cascade::Seed::Fn as Seed;
-
 #[test]
 fn Fn() {
 	let At = Scratch("compose");
@@ -30,3 +24,9 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use LibraryStore::Flow::Cascade;
+use LibraryStore::Flow::Connection;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Flow::Cascade::Edge::Fn as Edge;
+use crate::Support::Flow::Cascade::Seed::Fn as Seed;

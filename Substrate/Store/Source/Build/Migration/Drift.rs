@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Migration::Drift
 
-use super::*;
-
 /// Every public family whose stored projection schema differs from its
 /// current `SCHEMA`, as `(Family, Stored, Current)`.
 pub fn Fn(Store:&Path) -> Result<Vec<(String, String, String)>, String> {
@@ -23,3 +21,5 @@ pub fn Fn(Store:&Path) -> Result<Vec<(String, String, String)>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

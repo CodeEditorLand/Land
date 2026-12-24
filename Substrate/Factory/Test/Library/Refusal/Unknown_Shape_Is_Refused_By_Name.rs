@@ -4,8 +4,6 @@
 //!
 //! - An unknown shape MUST be refused naming the shape.
 
-use Factory::Expand;
-
 #[test]
 fn Fn() {
 	let Why =
@@ -15,3 +13,5 @@ fn Fn() {
 	assert!(Why.contains("unknown shape"), "{Why}");
 	assert!(Why.contains("Missing"), "{Why}");
 }
+
+use Factory::Expand;

@@ -1,7 +1,5 @@
 //! # Composite::Material::Provider::Qualification: Qualification
 
-use crate::Vocabulary::Catalogue::Division::Enum as Division;
-
 /// The qualification of a provider: the Operation it is admitted for and the
 /// evidence that admitted it.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -22,3 +20,5 @@ pub mod New;
 pub mod Parse;
 
 pub mod Text;
+
+use crate::Vocabulary::Catalogue::Division::Enum as Division;

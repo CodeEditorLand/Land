@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Dialect::From_Dialect
 
-use super::*;
-
 /// The store row for one pure descriptor, with its digest computed.
 pub fn Fn(Each:&Composite::Vocabulary::Dialect::Dialect::Struct) -> Type {
 	let mut Row = Type {
@@ -18,3 +16,5 @@ pub fn Fn(Each:&Composite::Vocabulary::Dialect::Dialect::Struct) -> Type {
 
 	Row
 }
+
+use super::*;

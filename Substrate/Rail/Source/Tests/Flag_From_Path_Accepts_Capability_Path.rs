@@ -9,8 +9,6 @@
 //!
 //! - Two capability paths only.
 
-use crate::Flag_From_Path::Fn as Flag_From_Path;
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -23,3 +21,5 @@ fn Fn() {
 		Ok(String::from("land_cap_command_relay"))
 	);
 }
+
+use crate::Flag_From_Path::Fn as Flag_From_Path;

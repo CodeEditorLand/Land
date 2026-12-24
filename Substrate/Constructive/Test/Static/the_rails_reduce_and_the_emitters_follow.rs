@@ -1,17 +1,5 @@
 //! # Constructive::Test::Static::the_rails_reduce_and_the_emitters_follow
 
-use Store::{
-	Build::Emit,
-	Contract::{Capability, Composition, Route},
-	Flow::Rail,
-	Projection::Subscription,
-};
-
-use crate::Support::Capabilities::Fn as Capabilities;
-use crate::Support::Compositions::Fn as Compositions;
-use crate::Support::Routes::Fn as Routes;
-use crate::Support::Subscriptions::Fn as Subscriptions;
-
 #[test]
 fn Fn() {
 	let Capabilities = Capabilities();
@@ -75,3 +63,15 @@ fn Fn() {
 
 	assert!(Text.contains("ROUTES_CommandRelay"), "{Text}");
 }
+
+use Store::{
+	Build::Emit,
+	Contract::{Capability, Composition, Route},
+	Flow::Rail,
+	Projection::Subscription,
+};
+
+use crate::Support::Capabilities::Fn as Capabilities;
+use crate::Support::Compositions::Fn as Compositions;
+use crate::Support::Routes::Fn as Routes;
+use crate::Support::Subscriptions::Fn as Subscriptions;

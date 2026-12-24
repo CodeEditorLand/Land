@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::S2::Family::Sequence::Digest_For
 
-use super::*;
-
 /// SHA-256 over the sequence's identity, path, steps and region.
 pub fn Fn(Each:&Type) -> String {
 	Operational::Seal::Digest::Fn(&[
@@ -11,3 +9,5 @@ pub fn Fn(Each:&Type) -> String {
 		&Each.Region,
 	])
 }
+
+use super::*;

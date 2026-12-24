@@ -9,13 +9,13 @@
 //!
 //! - One recipe arm; the dispatcher is `Projector::Render::Fn`.
 
-use std::path::Path;
-
-use crate::Build::Model;
-
 /// Renders the `Reducers` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
 	let Rows = S!(crate::Flow::Reducer::Read(Store) |> Default);
 
 	Ok(Model::Reducers::Fn(Element, "working-tree", &Rows))
 }
+
+use std::path::Path;
+
+use crate::Build::Model;

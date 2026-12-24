@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::Join::S2_From_Surfaces
 
-use super::*;
-
 /// Derive `S2Invocation` and `S2Sequence` rows from the surface inventory:
 /// surfaces are grouped by plane, sorted by id and numbered per plane; each
 /// plane becomes one sequence whose path and cover are the plane's level-1
@@ -94,3 +92,5 @@ pub fn Fn(Surfaces:&[Surface::Type]) -> Surface_S2 {
 
 	Surface_S2 { Invocations, Sequences }
 }
+
+use super::*;

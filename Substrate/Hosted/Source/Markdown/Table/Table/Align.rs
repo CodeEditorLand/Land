@@ -8,8 +8,6 @@
 //!
 //! - Uses the align cells as given; no validation.
 
-use super::Struct;
-
 impl Struct {
 	/// Adds the alignment separator row.
 	pub fn Align(mut self, Aligns:&[&str]) -> Self {
@@ -18,3 +16,5 @@ impl Struct {
 		self
 	}
 }
+
+use super::Struct;

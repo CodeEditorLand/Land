@@ -5,8 +5,6 @@
 //! - `Const` is the build system's requirements, each gated by a real test or
 //!   check.
 
-use super::super::Spec::Struct as Spec;
-
 /// The build system's requirements, each gated by a real test or check.
 pub const Const:&[Spec] = &[
 	Spec {
@@ -249,3 +247,5 @@ pub const Const:&[Spec] = &[
 		Subject:"Build/languages",
 	},
 ];
+
+use super::super::Spec::Struct as Spec;

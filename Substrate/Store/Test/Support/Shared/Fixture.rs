@@ -29,11 +29,11 @@ pub mod Store;
 #[path = "Fixture/Tree.rs"]
 pub mod Tree;
 
-use std::path::PathBuf;
-
 /// A scratch directory with a seeded `tree/` and a store path, removed when the
 /// value drops: the shared shape the fixture-based tests used to repeat.
 pub struct Struct {
 	/// The fixture's scratch root directory; removed when the value drops.
 	pub Root:PathBuf,
 }
+
+use std::path::PathBuf;

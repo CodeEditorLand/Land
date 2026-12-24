@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::Listener::Derive
 
-use super::*;
-
 /// Fold `View` rows into listeners: one listener per view (`ID`
 /// `View/<view.ID>`, `Table` its first read, `Where` empty, `View` its
 /// output). Existing listeners win; sorted by `ID`.
@@ -31,3 +29,5 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

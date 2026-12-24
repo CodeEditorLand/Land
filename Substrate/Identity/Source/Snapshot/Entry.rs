@@ -14,8 +14,6 @@
 //!   file; `Snapshot::Fn` constructs entries from git status.
 //! - Does not hash bytes itself; the digest is supplied by the producer.
 
-use serde::{Deserialize, Serialize};
-
 /// One path in the working tree, and the digest of its bytes.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
@@ -26,3 +24,5 @@ pub struct Struct {
 	/// absent.
 	pub Digest:Option<super::super::Digest::Type>,
 }
+
+use serde::{Deserialize, Serialize};

@@ -21,16 +21,6 @@
 //!   I/O.
 //! - Snapshot only; no writes.
 
-use std::path::Path;
-
-use redb::ReadableDatabase;
-use Tabular::Storage::Table;
-
-use crate::Runtime::Ask;
-use crate::Workflow::Claim;
-use crate::Runtime::Publish;
-use crate::Contract::Service;
-
 /// Every table a consumer usually needs together, loaded once.
 pub struct Type {
 	pub Services:Vec<Service::Type>,
@@ -60,7 +50,6 @@ pub mod Emit;
 
 #[cfg(test)]
 mod Test {
-	use super::*;
 
 	#[test]
 	fn Emit_Load_Optional_Returns_None_For_Unseeded_Store() {
@@ -92,4 +81,16 @@ mod Test {
 
 		let _ = std::fs::remove_file(&Path);
 	}
+
+	use super::*;
 }
+
+use std::path::Path;
+
+use redb::ReadableDatabase;
+use Tabular::Storage::Table;
+
+use crate::Runtime::Ask;
+use crate::Workflow::Claim;
+use crate::Runtime::Publish;
+use crate::Contract::Service;

@@ -15,8 +15,6 @@
 //! - Factory is domain-neutral; no consumer concept named here.
 //! - One extension point for build-time values.
 
-use Lexical::Lexeme::Piece::Enum as Piece;
-
 /// A build-time source of named token values.
 pub trait Trait {
 	/// Resolve one key to token pieces; `Ok(None)` means the key is unknown.
@@ -29,3 +27,5 @@ pub trait Trait {
 	/// Paths that should trigger a rebuild when they change.
 	fn Watch(&self) -> Vec<String> { Vec::new() }
 }
+
+use Lexical::Lexeme::Piece::Enum as Piece;

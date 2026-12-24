@@ -11,8 +11,8 @@
 //!
 //! - Nothing at this level: `Lexeme::L` owns expansion and the shared lexicon.
 
-use Lexeme::L;
-
 L! {
 	local M
 }
+
+use Lexeme::L;

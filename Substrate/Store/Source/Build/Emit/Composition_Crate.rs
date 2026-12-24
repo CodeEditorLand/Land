@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Emit::Composition_Crate
 
-use super::*;
-
 /// The generated `Composition` crate: the single build input whose `CFG` const
 /// is the pure function of the selected composition and the capabilities it
 /// provides.
@@ -49,3 +47,5 @@ pub fn Fn(
 
 	Render::Fn(Tokens)
 }
+
+use super::*;

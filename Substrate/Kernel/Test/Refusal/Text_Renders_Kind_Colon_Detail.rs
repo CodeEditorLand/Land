@@ -4,11 +4,6 @@
 //!
 //! - `Text()` renders as `<Kind>: <Detail>`.
 
-use Kernel::Refusal::{
-	Kind::Enum as Kind,
-	Struct as Refusal,
-};
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -16,3 +11,8 @@ fn Fn() {
 		"missing: store absent"
 	);
 }
+
+use Kernel::Refusal::{
+	Kind::Enum as Kind,
+	Struct as Refusal,
+};

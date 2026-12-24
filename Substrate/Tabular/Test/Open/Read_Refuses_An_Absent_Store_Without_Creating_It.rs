@@ -1,10 +1,5 @@
 //! # Tabular::Test::Open::Read_Refuses_An_Absent_Store_Without_Creating_It
 
-use redb::{ReadableDatabase, ReadableTable};
-use Tabular::Storage::{Open, Table};
-
-use crate::Support::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let At = Scratch("absent");
@@ -20,3 +15,8 @@ fn Fn() {
 
 	assert!(!At.is_file());
 }
+
+use redb::{ReadableDatabase, ReadableTable};
+use Tabular::Storage::{Open, Table};
+
+use crate::Support::Scratch::Fn as Scratch;

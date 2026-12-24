@@ -8,11 +8,11 @@
 //!
 //! - Delegates to `Report::DigestOf::Fn`.
 
-use super::Struct;
-
 impl Struct {
 	/// Stable digest of the rendered manifest.
 	pub fn Digest(&self) -> String {
 		super::super::DigestOf::Fn(&self.Text())
 	}
 }
+
+use super::Struct;

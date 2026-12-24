@@ -1,5 +1,26 @@
 //! # Spatial::Test::Cell::Key_And_Parse_Key_Round_Trip_And_Refuse_Bad_Text
 
+#[test]
+fn Fn() {
+	let Child = Child(Root, 1).expect("root has children");
+
+	assert_eq!(Key(Child), "0c00000000000000");
+
+	assert_eq!(Parse_Key("0c00000000000000"), Ok(Child));
+
+	assert_eq!(Parse_Key(&Key(Root)), Ok(Root));
+
+	assert!(Parse_Key("xyz").is_err());
+
+	assert!(Parse_Key("000000000000000").is_err());
+
+	assert!(Parse_Key("00000000000000000").is_err());
+
+	assert!(Parse_Key("000000000000000g").is_err());
+
+	assert!(Parse_Key("").is_err());
+}
+
 use Spatial::Cell::Address::{
 	Face::Fn as Face,
 	Key::Fn as Key,
@@ -30,24 +51,3 @@ use Spatial::Cell::Tree::{
 };
 
 use crate::Support::Root::Const as Root;
-
-#[test]
-fn Fn() {
-	let Child = Child(Root, 1).expect("root has children");
-
-	assert_eq!(Key(Child), "0c00000000000000");
-
-	assert_eq!(Parse_Key("0c00000000000000"), Ok(Child));
-
-	assert_eq!(Parse_Key(&Key(Root)), Ok(Root));
-
-	assert!(Parse_Key("xyz").is_err());
-
-	assert!(Parse_Key("000000000000000").is_err());
-
-	assert!(Parse_Key("00000000000000000").is_err());
-
-	assert!(Parse_Key("000000000000000g").is_err());
-
-	assert!(Parse_Key("").is_err());
-}

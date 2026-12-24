@@ -30,8 +30,6 @@
 //!   `Select`, `Services`, `Steps`, `Store_Path`, `Subscriptions`, `Surface`,
 //!   `Touches`, `Unwrap`, `Usage`, `Verify` (`Fn`).
 
-use crate::Runtime::CLI::Verb::Enum;
-
 pub mod Query;
 
 pub mod Inspect;
@@ -307,3 +305,5 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 
 	Ok(())
 }
+
+use crate::Runtime::CLI::Verb::Enum;

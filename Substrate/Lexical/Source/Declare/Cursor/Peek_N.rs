@@ -1,7 +1,5 @@
 //! # Lexical::Declare::Cursor::Peek_N: Peek_N
 
-use crate::Lexeme::Piece::Enum as Piece;
-
 impl<'a> super::Struct<'a> {
 	/// The `N`-th next non-trivia piece (0 is the next).
 	pub fn Peek_N(&mut self, N:usize) -> Option<&'a Piece> {
@@ -34,3 +32,5 @@ impl<'a> super::Struct<'a> {
 		None
 	}
 }
+
+use crate::Lexeme::Piece::Enum as Piece;

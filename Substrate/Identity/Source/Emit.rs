@@ -21,10 +21,6 @@
 
 pub mod Standard;
 
-use std::path::Path;
-
-use Compositional::Build::Build::Struct as Build;
-
 /// Capture `Package`'s identity and set the identity directives on
 /// `Directives`.
 pub fn Fn(Directives:&mut Build, Package:&Path) -> Result<(), String> {
@@ -64,3 +60,7 @@ pub fn Fn(Directives:&mut Build, Package:&Path) -> Result<(), String> {
 
 	Ok(())
 }
+
+use std::path::Path;
+
+use Compositional::Build::Build::Struct as Build;

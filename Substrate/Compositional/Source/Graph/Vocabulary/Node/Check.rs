@@ -1,7 +1,5 @@
 //! # Graph::Vocabulary::Node::Check: Node::Check
 
-use super::Enum as Node;
-
 impl Node {
 	/// Check that the node has a non-empty name without key delimiters.
 	pub fn Check(&self) -> Result<(), String> {
@@ -32,3 +30,5 @@ impl Node {
 		Ok(())
 	}
 }
+
+use super::Enum as Node;

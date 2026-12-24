@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `replay_edit_dirty_save_clean` case as authored.
 
-use LibraryStore::Lifecycle::Delta;
-use LibraryStore::Lifecycle::State;
-use crate::Support::Lifecycle::State::Start::Fn as Start;
-use crate::Support::Lifecycle::State::Step::Fn as Step;
-
 #[test]
 fn Fn() {
 	let mut One = Start();
@@ -46,3 +41,8 @@ fn Fn() {
 	// A delta with the wrong before-digest is refused.
 	assert!(State::Apply::Fn(&One, &Step(4, 5, "zz", "d2", true)).is_err());
 }
+
+use LibraryStore::Lifecycle::Delta;
+use LibraryStore::Lifecycle::State;
+use crate::Support::Lifecycle::State::Start::Fn as Start;
+use crate::Support::Lifecycle::State::Step::Fn as Step;

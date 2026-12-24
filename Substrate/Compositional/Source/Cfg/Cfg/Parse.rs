@@ -1,7 +1,5 @@
 //! # Cfg::Cfg::Parse: Cfg::Parse
 
-use super::Struct as Cfg;
-
 impl Cfg {
 	/// Parse rendered `cargo:rustc-cfg` lines back into a cfg set.
 	pub fn Parse(Text:&str) -> Result<Self, String> {
@@ -34,3 +32,5 @@ impl Cfg {
 		Ok(Out)
 }
 }
+
+use super::Struct as Cfg;

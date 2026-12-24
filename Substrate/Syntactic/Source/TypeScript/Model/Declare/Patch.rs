@@ -1,11 +1,5 @@
 //! # Syntactic::TypeScript::Model::Declare::Patch: Patch
 
-use std::collections::BTreeSet;
-
-use crate::TypeScript::Model::Value::Enum as Value;
-use crate::TypeScript::Model::Type::Enum as Type;
-use crate::TypeScript::Model::Declare::Kind::Enum as Kind;
-
 /// One generated declaration to compose into a source or module.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Struct {
@@ -30,3 +24,9 @@ pub struct Struct {
 	/// The raw interface member text, joined with blank lines.
 	pub Members:Vec<String>,
 }
+
+use std::collections::BTreeSet;
+
+use crate::TypeScript::Model::Value::Enum as Value;
+use crate::TypeScript::Model::Type::Enum as Type;
+use crate::TypeScript::Model::Declare::Kind::Enum as Kind;

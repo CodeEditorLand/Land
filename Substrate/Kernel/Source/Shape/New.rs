@@ -9,8 +9,6 @@
 //!
 //! - Never produces `Many(0)` or `Many(1)`.
 
-use super::Enum;
-
 impl Enum {
 	/// Build the shape for `Count`.
 	pub fn New(Count:usize) -> Self {
@@ -23,3 +21,5 @@ impl Enum {
 		}
 	}
 }
+
+use super::Enum;

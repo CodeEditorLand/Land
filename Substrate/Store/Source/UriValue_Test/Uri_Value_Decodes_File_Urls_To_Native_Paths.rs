@@ -1,7 +1,5 @@
 //! # LibraryStore::UriValue_Test::Uri_Value_Decodes_File_Urls_To_Native_Paths: file URLs decode to native paths
 
-use super::*;
-
 #[test]
 fn uri_value_decodes_file_urls_to_native_paths() {
 	assert_eq!(Text::Fn("file:///home/user/a%20b"), Rooted::Fn("home/user/a b"));
@@ -23,3 +21,5 @@ fn uri_value_decodes_file_urls_to_native_paths() {
 		Driven::Fn("C:/Users/x")
 	);
 }
+
+use super::*;

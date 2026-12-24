@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `an_after_edge_runs_after_the_step_commits` case as authored.
 
-use LibraryStore::Flow::Cascade;
-use LibraryStore::Flow::Connection;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Cascade::Edge::Fn as Edge;
-use crate::Support::Flow::Cascade::Seed::Fn as Seed;
-
 #[test]
 fn Fn() {
 	let At = Scratch("after");
@@ -30,3 +24,9 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use LibraryStore::Flow::Cascade;
+use LibraryStore::Flow::Connection;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Flow::Cascade::Edge::Fn as Edge;
+use crate::Support::Flow::Cascade::Seed::Fn as Seed;

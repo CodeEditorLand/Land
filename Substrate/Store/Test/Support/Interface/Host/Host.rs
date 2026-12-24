@@ -4,8 +4,6 @@
 //!
 //! - `Fn` provides the `Host` fixture.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 /// One host row.
 pub fn Fn(ID:&str, Root:&str, FrontendDist:&str) -> LibraryStore::Interface::Host::Type {
 	LibraryStore::Interface::Host::Type {
@@ -16,3 +14,5 @@ pub fn Fn(ID:&str, Root:&str, FrontendDist:&str) -> LibraryStore::Interface::Hos
 		Root:String::from(Root),
 	}
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

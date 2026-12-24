@@ -1,12 +1,5 @@
 //! # Environment::Parse::Unescape_Strict: Unescape_Strict
 
-use std::path::{Path, PathBuf};
-
-use bbtree::unsync::{BBTreeMap, BBTreeSet};
-use quote::quote;
-
-use crate::Build::Build::Struct as Build;
-
 
 
 pub(in crate::Environment) fn Fn(Where:&str, Key:&str, Body:&str) -> Result<String, String> {
@@ -59,3 +52,10 @@ pub(in crate::Environment) fn Fn(Where:&str, Key:&str, Body:&str) -> Result<Stri
 
 	Ok(Out)
 }
+
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
+use quote::quote;
+
+use crate::Build::Build::Struct as Build;

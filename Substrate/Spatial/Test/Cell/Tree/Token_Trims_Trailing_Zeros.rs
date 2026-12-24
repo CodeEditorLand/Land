@@ -1,5 +1,16 @@
 //! # Spatial::Test::Cell::Token_Trims_Trailing_Zeros
 
+#[test]
+fn Fn() {
+	assert_eq!(Token(Root), "1");
+
+	assert_eq!(Token(Child(Root, 1).expect("child")), "0c");
+
+	assert_eq!(Token(1), "0000000000000001");
+
+	assert_eq!(Token(0), "");
+}
+
 use Spatial::Cell::Address::{
 	Face::Fn as Face,
 	Key::Fn as Key,
@@ -30,14 +41,3 @@ use Spatial::Cell::Tree::{
 };
 
 use crate::Support::Root::Const as Root;
-
-#[test]
-fn Fn() {
-	assert_eq!(Token(Root), "1");
-
-	assert_eq!(Token(Child(Root, 1).expect("child")), "0c");
-
-	assert_eq!(Token(1), "0000000000000001");
-
-	assert_eq!(Token(0), "");
-}

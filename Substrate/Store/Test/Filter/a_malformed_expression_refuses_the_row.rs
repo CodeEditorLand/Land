@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `a_malformed_expression_refuses_the_row` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Projection::Filter;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Row = serde_json::json!({ "sender": "alice" });
@@ -18,3 +14,7 @@ fn Fn() {
 
 	assert!(!Filter::Allows::Fn("sender=", &Row));
 }
+
+use std::path::PathBuf;
+use LibraryStore::Projection::Filter;
+use crate::Support::Shared::Scratch::Fn as Scratch;

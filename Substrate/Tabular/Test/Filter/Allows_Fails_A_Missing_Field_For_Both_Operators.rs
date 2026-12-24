@@ -1,8 +1,5 @@
 //! # Tabular::Test::Filter::Allows_Fails_A_Missing_Field_For_Both_Operators
 
-use serde_json::json;
-use Tabular::Query::Filter::Allows::Fn as Allows;
-
 #[test]
 fn Fn() {
 	let Row = json!({ "sender": "alice" });
@@ -13,3 +10,6 @@ fn Fn() {
 
 	assert!(!Allows("sender=alice && missing=x", &Row));
 }
+
+use serde_json::json;
+use Tabular::Query::Filter::Allows::Fn as Allows;

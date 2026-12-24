@@ -5,8 +5,6 @@
 //! - `Module` provides the `Example` fixture.
 //! - The passing witness example: an `Ok(())` probe.
 
-use std::path::Path;
-
 LibraryStore::Witness! {
 	Name: Example_Probe,
 
@@ -20,3 +18,5 @@ LibraryStore::Witness! {
 
 	Probe: |_Store: &std::path::Path| Ok(())
 }
+
+use std::path::Path;

@@ -1,5 +1,21 @@
 //! # Lexical::Test::Folder::Composition_Renders_Template_And_Pipe_Bodies
 
+#[test]
+fn Fn() {
+	let Parsed = Parse(
+		r#"
+		shape Template(X) = quote { #X };
+		shape Pipe(X) = X |> A |> B("k", f(x));
+	"#,
+	);
+
+	let (_, Shape) = Split(&Parsed);
+
+	assert_eq!(Composition::Fn(&Shape[0].Body), "template");
+
+	assert_eq!(Composition::Fn(&Shape[1].Body), "X |> A |> B(\"k\", f(x))");
+}
+
 use proc_macro2::{Span, TokenStream};
 use Lexical::{
 	Declare::{
@@ -34,19 +50,3 @@ use crate::Support::Parse::Fn as Parse;
 use crate::Support::Word::Fn as Word;
 use crate::Support::Punct::Fn as Punct;
 use crate::Support::Split::Fn as Split;
-
-#[test]
-fn Fn() {
-	let Parsed = Parse(
-		r#"
-		shape Template(X) = quote { #X };
-		shape Pipe(X) = X |> A |> B("k", f(x));
-	"#,
-	);
-
-	let (_, Shape) = Split(&Parsed);
-
-	assert_eq!(Composition::Fn(&Shape[0].Body), "template");
-
-	assert_eq!(Composition::Fn(&Shape[1].Body), "X |> A |> B(\"k\", f(x))");
-}

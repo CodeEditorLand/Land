@@ -1,7 +1,5 @@
 //! # LibraryStore::Contract::Channel::Write_With
 
-use super::*;
-
 /// Replace the channel table with the records one derivation produced and
 /// record the scan counters in the projection's metadata row.
 pub fn Fn(
@@ -22,3 +20,5 @@ pub fn Fn(
 		Write,
 	)
 }
+
+use super::*;

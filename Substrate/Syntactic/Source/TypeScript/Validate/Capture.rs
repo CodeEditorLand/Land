@@ -1,23 +1,5 @@
 //! # Syntactic::TypeScript::Validate::Capture: Capture
 
-use std::{
-	io::Write,
-	path::{Path, PathBuf},
-	sync::{Arc, Mutex},
-	time::{Duration, Instant},
-};
-use tsrs_ast::Diagnostic as Compiler_Diagnostic;
-use tsrs_core::P;
-use tsrs_diagnostics::Category;
-use tsrs_execute::{
-	execute,
-	tsc::{ReadWriteCloser, System},
-};
-use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
-
-use crate::TypeScript::Validate::Diagnostic::Struct as Diagnostic;
-use crate::TypeScript::Validate::Fn::Fn as Fn;
-
 pub mod ImplSystem;
 
 pub mod New;
@@ -46,3 +28,21 @@ pub(in crate::TypeScript::Validate) struct Struct {
 	/// When this capture system was created, for `since_start`.
 	Start:Instant,
 }
+
+use std::{
+	io::Write,
+	path::{Path, PathBuf},
+	sync::{Arc, Mutex},
+	time::{Duration, Instant},
+};
+use tsrs_ast::Diagnostic as Compiler_Diagnostic;
+use tsrs_core::P;
+use tsrs_diagnostics::Category;
+use tsrs_execute::{
+	execute,
+	tsc::{ReadWriteCloser, System},
+};
+use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
+
+use crate::TypeScript::Validate::Diagnostic::Struct as Diagnostic;
+use crate::TypeScript::Validate::Fn::Fn as Fn;

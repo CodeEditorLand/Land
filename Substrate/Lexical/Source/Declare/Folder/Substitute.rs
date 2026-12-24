@@ -12,11 +12,6 @@
 //! - Proc-macro face stamps call-site spans; build-time folding leaves them
 //!   untouched.
 
-use proc_macro2::Span;
-
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
-use crate::Lexeme::Piece::Enum as Piece;
-
 /// Replace `#Input` and `#Param` holes in a template.
 pub fn Fn(
 	Template:&[Piece],
@@ -107,3 +102,8 @@ pub fn Fn(
 
 	Output
 }
+
+use proc_macro2::Span;
+
+use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
+use crate::Lexeme::Piece::Enum as Piece;

@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `lifecycle_phases_have_sender_and_connection_rules` case as authored.
 
-use std::path::PathBuf;
-use Operational::Context;
-use LibraryStore::Flow::Reducer;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Init = Context::For_Lifecycle::Fn("Init", "store-owner", "conn-1");
@@ -33,3 +28,8 @@ fn Fn() {
 
 	assert!(Scheduled.Connection.is_empty());
 }
+
+use std::path::PathBuf;
+use Operational::Context;
+use LibraryStore::Flow::Reducer;
+use crate::Support::Shared::Scratch::Fn as Scratch;

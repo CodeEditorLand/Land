@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `Contract_And_Provider_Round_Trip` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::HostProvider::Provider::Fn as Provider;
-
 #[test]
 fn Fn() {
 	let At = Scratch("host-provider");
@@ -29,3 +24,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Host;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Interface::HostProvider::Provider::Fn as Provider;

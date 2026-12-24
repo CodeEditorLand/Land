@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `derive_reads_the_product_descriptor_and_overlays_env` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Build::Freeze;
-use LibraryStore::Build::Lock;
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let F = Fixture::New("freeze-derive");
@@ -90,3 +84,9 @@ fn Fn() {
 		}
 	);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Build::Freeze;
+use LibraryStore::Build::Lock;
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Shared::Scratch::Fn as Scratch;

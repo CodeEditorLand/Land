@@ -4,13 +4,6 @@
 //!
 //! - `Fn` pins the `Resolve_Prefers_The_Highest_Precedence_Override` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::HostOverride::Provider::Fn as Provider;
-use crate::Support::Interface::HostOverride::Override_Row::Fn as Override_Row;
-use crate::Support::Interface::HostOverride::High_Clone::Fn as High_Clone;
-
 #[test]
 fn Fn() {
 	let Providers = vec![Provider()];
@@ -52,3 +45,10 @@ fn Fn() {
 
 	assert!(Expr.contains("__LAND_HOST__"));
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Host;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Interface::HostOverride::Provider::Fn as Provider;
+use crate::Support::Interface::HostOverride::Override_Row::Fn as Override_Row;
+use crate::Support::Interface::HostOverride::High_Clone::Fn as High_Clone;

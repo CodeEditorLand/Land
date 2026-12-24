@@ -1,9 +1,5 @@
 //! # Syntactic::Test::Library::one_real_element_parses
 
-use std::path::Path;
-
-use crate::Support::Walk::Fn as Walk;
-
 #[test]
 fn Fn() {
 	// Point the parsers at a real Element's own source: Rest is a Rust
@@ -42,3 +38,7 @@ fn Fn() {
 
 	assert!(Imports > 0, "a real Element imports modules");
 }
+
+use std::path::Path;
+
+use crate::Support::Walk::Fn as Walk;

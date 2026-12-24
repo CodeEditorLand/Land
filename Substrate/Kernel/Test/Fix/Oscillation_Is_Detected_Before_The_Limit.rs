@@ -4,11 +4,6 @@
 //!
 //! - A step cycle returns `Oscillates { Passes, State }` before the limit.
 
-use Kernel::Fix::{
-	Error::Enum as Fix_Error,
-	Run::Fn as Fix,
-};
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -22,3 +17,8 @@ fn Fn() {
 		Err(Fix_Error::Oscillates { Passes:2, State:0 })
 	);
 }
+
+use Kernel::Fix::{
+	Error::Enum as Fix_Error,
+	Run::Fn as Fix,
+};

@@ -10,14 +10,6 @@
 //!
 //! - Two seeds and two draws only.
 
-use Operational::Context::Random::Fn as Random;
-
-use Operational::Context::Random_At::Fn as Random_At;
-
-use Operational::Context::With::Fn as With;
-
-use super::Named::Fn as Named;
-
 #[test]
 fn Fn() {
 	assert_eq!(Random_At(42, 0), Random_At(42, 0));
@@ -35,3 +27,11 @@ fn Fn() {
 	})
 	.expect("draws");
 }
+
+use Operational::Context::Random::Fn as Random;
+
+use Operational::Context::Random_At::Fn as Random_At;
+
+use Operational::Context::With::Fn as With;
+
+use super::Named::Fn as Named;

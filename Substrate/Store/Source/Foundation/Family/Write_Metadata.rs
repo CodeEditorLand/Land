@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Family::Write_Metadata
 
-use super::*;
-
 /// Write one metadata row (`Metadata/<...>`), inside the active transaction
 /// when one exists, otherwise in its own committed transaction.
 pub fn Fn(
@@ -42,3 +40,5 @@ pub fn Fn(
 
 	Ok(())
 }
+
+use super::*;

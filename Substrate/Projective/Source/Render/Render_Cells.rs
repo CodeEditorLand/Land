@@ -12,9 +12,6 @@
 //!
 //! - No file I/O; the caller owns writing and gating.
 
-use Hosted::Hex::Fn as Hex;
-use sha2::Digest as _;
-
 /// Render one projection from typed cells: a header, a Markdown table, and a
 /// content digest.
 pub fn Fn(
@@ -179,3 +176,6 @@ pub fn Fn(
 
 	Out.Finish()
 }
+
+use Hosted::Hex::Fn as Hex;
+use sha2::Digest as _;

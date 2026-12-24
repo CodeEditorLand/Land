@@ -1,7 +1,5 @@
 //! # Evidential::Record::Word::Name: the lowercase spelling of one record
 
-use super::Enum::Enum;
-
 impl Enum {
 	/// The record's own spelling: one lowercase word.
 	pub fn Name(&self) -> &'static str {
@@ -94,3 +92,5 @@ impl Enum {
 		}
 	}
 }
+
+use super::Enum::Enum;

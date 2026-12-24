@@ -1,11 +1,5 @@
 //! # Composite::Test::Provider::Providers_Qualified_Rejects_Duplicates_And_Unqualified
 
-use Composite::Material::Provider::{
-	Provider::Struct as Provider,
-	Providers_Qualified::Fn as Providers_Qualified,
-	Qualification::Struct as Qualification,
-};
-
 #[test]
 fn Fn() {
 	let One = Provider::New(
@@ -44,3 +38,9 @@ fn Fn() {
 		.is_err()
 	);
 }
+
+use Composite::Material::Provider::{
+	Provider::Struct as Provider,
+	Providers_Qualified::Fn as Providers_Qualified,
+	Qualification::Struct as Qualification,
+};

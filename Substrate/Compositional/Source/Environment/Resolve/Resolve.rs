@@ -1,16 +1,5 @@
 //! # Environment::Resolve::Resolve: Resolve
 
-use std::path::{Path, PathBuf};
-
-use bbtree::unsync::{BBTreeMap, BBTreeSet};
-use quote::quote;
-
-use crate::Build::Build::Struct as Build;
-
-use crate::Environment::Root::Land_Root::Fn as Land_Root;
-use crate::Environment::Root::Is_Production::Fn as Is_Production;
-use crate::Environment::Resolve::Resolve_Files::Fn as Resolve_Files;
-
 /// Discover and merge every `.env.Land*` input with the strict parser,
 /// watching every file read and every `.env.Land*` overlay in the root.
 pub fn Fn(
@@ -49,3 +38,14 @@ pub fn Fn(
 
 	Ok((Resolved, Discovered))
 }
+
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
+use quote::quote;
+
+use crate::Build::Build::Struct as Build;
+
+use crate::Environment::Root::Land_Root::Fn as Land_Root;
+use crate::Environment::Root::Is_Production::Fn as Is_Production;
+use crate::Environment::Resolve::Resolve_Files::Fn as Resolve_Files;

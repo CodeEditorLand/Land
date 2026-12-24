@@ -1,7 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Fn: inline single-use bindings without a guard
 
-use crate::Contract::Options;
-
 /// Inline single-use bindings in one script source without a type-check
 /// guard; returns the new text and how many bindings moved.
 ///
@@ -18,3 +16,5 @@ pub fn Fn(
 ) -> crate::Contract::Result::Type<(Option<String>, usize)> {
 	super::Support::Entry::Run::Fn(Source, FilePath, Options, None)
 }
+
+use crate::Contract::Options;

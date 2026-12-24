@@ -1,10 +1,5 @@
 //! # Compositional::Test::connection_parse_refuses_extra_and_malformed_parts
 
-use crate::Graph::{
-	Structure::Connection::Struct as Connection,
-	Vocabulary::{Edge::Enum as Edge, Node::Enum as Node},
-};
-
 #[test]
 fn Fn() {
 	let Valid = Connection::New(
@@ -23,3 +18,8 @@ fn Fn() {
 
 	assert_eq!(Connection::Parse("material:a|uses|provider:a:b"), None);
 }
+
+use crate::Graph::{
+	Structure::Connection::Struct as Connection,
+	Vocabulary::{Edge::Enum as Edge, Node::Enum as Node},
+};

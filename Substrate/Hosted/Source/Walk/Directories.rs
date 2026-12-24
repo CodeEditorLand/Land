@@ -11,9 +11,9 @@
 //! - Does not recurse; a missing or unreadable directory yields `0`.
 //! - Counts directories only, not files.
 
-use std::path::Path;
-
 /// Counts the direct child directories of `Dir`.
 pub fn Fn(Dir:&Path) -> usize {
 	super::Entries::Fn(Dir).iter().filter(|Item| Item.is_dir()).count()
 }
+
+use std::path::Path;

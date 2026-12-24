@@ -1,7 +1,5 @@
 //! # LibraryStore::Workflow::Procedure::Plan
 
-use super::*;
-
 /// Derive a procedure plan from the port's hooks: one `Pending` step per hook
 /// in port order, excluding the terminal `retire`.
 ///
@@ -61,3 +59,5 @@ pub fn Fn(
 
 	Ok(Steps)
 }
+
+use super::*;

@@ -1,9 +1,5 @@
 //! # Syntactic::Fault::ImplDisplay: ImplDisplay
 
-use std::{fmt, path::Path};
-
-use crate::Fault::Enum as Fault;
-
 impl fmt::Display for super::Enum {
 	fn fmt(&self, Form:&mut fmt::Formatter<'_>) -> fmt::Result {
 		match self {
@@ -19,3 +15,7 @@ impl fmt::Display for super::Enum {
 		}
 	}
 }
+
+use std::{fmt, path::Path};
+
+use crate::Fault::Enum as Fault;

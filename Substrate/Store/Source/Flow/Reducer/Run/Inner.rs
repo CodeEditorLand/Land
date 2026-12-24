@@ -4,8 +4,6 @@
 //!
 //! - One arm per Store reducer; each arm is a leaf module.
 
-use std::path::Path;
-
 /// Run one reducer id inside the shared transaction.
 pub(super) fn Fn(Store:&Path, ID:&str) -> Result<String, String> {
 	// A reducer is one transaction: every `Write_Rows` inside joins it and a
@@ -86,3 +84,5 @@ pub(super) fn Fn(Store:&Path, ID:&str) -> Result<String, String> {
 		}
 	})
 }
+
+use std::path::Path;

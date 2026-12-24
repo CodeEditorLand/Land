@@ -1,5 +1,7 @@
 //! # Projective::Test::Render::Support::NoRows
 
+pub fn Fn(_:&Path) -> Result<Vec<serde_json::Value>, String> { Ok(Vec::new()) }
+
 use std::path::Path;
 use Projective::File::Digest_Of::Fn as Digest_Of;
 use Projective::Render::{
@@ -19,5 +21,3 @@ use crate::Support::ZeroCount::Fn as Zero_Count;
 use crate::Support::NoIds::Fn as No_Ids;
 use crate::Support::NoEval::Fn as No_Eval;
 use crate::Support::NoConsistent::Fn as No_Consistent;
-
-pub fn Fn(_:&Path) -> Result<Vec<serde_json::Value>, String> { Ok(Vec::new()) }

@@ -1,5 +1,7 @@
 //! # Lexical::Test::Folder::Support::Punct
 
+pub fn Fn(Text:&str) -> Piece { Piece::Leaf(Leaf::Punct(Text)) }
+
 use proc_macro2::{Span, TokenStream};
 use Lexical::{
 	Declare::{
@@ -33,5 +35,3 @@ use crate::Support::Pieces::Fn as Pieces;
 use crate::Support::Parse::Fn as Parse;
 use crate::Support::Word::Fn as Word;
 use crate::Support::Split::Fn as Split;
-
-pub fn Fn(Text:&str) -> Piece { Piece::Leaf(Leaf::Punct(Text)) }

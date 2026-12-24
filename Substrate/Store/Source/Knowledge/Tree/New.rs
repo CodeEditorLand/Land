@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::Tree::Acc::New
 
-use super::*;
-
 impl Acc {
 	pub(super) fn New() -> Self {
 		Acc {
@@ -33,3 +31,5 @@ impl Acc {
 		}
 	}
 }
+
+use super::*;

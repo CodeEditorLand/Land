@@ -14,8 +14,6 @@
 //! - `Markdown::Block::Document::Fn(<Blocks>)` MUST join non-empty blocks with a
 //!   blank line and end with a newline.
 
-use Hosted::Markdown;
-
 /// Heading, paragraph, bullet, code block and document composition render the
 /// expected text.
 #[test]
@@ -63,3 +61,5 @@ fn Fn() {
 		)
 	);
 }
+
+use Hosted::Markdown;

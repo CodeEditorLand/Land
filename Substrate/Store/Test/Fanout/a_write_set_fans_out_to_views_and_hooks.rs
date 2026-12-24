@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `a_write_set_fans_out_to_views_and_hooks` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Fanout;
-use LibraryStore::Flow::Hook;
-use LibraryStore::Projection::View;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let At = Scratch("plan");
@@ -54,3 +48,9 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Fanout;
+use LibraryStore::Flow::Hook;
+use LibraryStore::Projection::View;
+use crate::Support::Shared::Scratch::Fn as Scratch;

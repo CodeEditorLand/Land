@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `Cell_Of_Path_Makes_A_Prefix_The_Ancestor_Cell` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::S2;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Module = Spatial::Cell::Embed::Cell_Of_Path::Fn(&["src/statusbar.ts"])
@@ -39,3 +35,7 @@ fn Fn() {
 		"8 parts * 4 levels exceeds 30"
 	);
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::S2;
+use crate::Support::Shared::Scratch::Fn as Scratch;

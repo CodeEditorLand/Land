@@ -13,10 +13,6 @@
 //! - A missing `observed` array yields an empty set, never an error.
 //! - Reads the whole file into memory.
 
-use std::path::Path;
-
-use bbtree::unsync::BBTreeSet;
-
 /// Reads `Coverage.json` and extracts its top-level `observed` array.
 pub fn Fn(Path:&Path) -> Result<BBTreeSet<String>, super::Error::Enum> {
 	let Text = crate::File::Read::Fn(Path).map_err(super::Error::Enum::Read)?;
@@ -26,3 +22,7 @@ pub fn Fn(Path:&Path) -> Result<BBTreeSet<String>, super::Error::Enum> {
 
 	Ok(super::Observed::Fn(&Value))
 }
+
+use std::path::Path;
+
+use bbtree::unsync::BBTreeSet;

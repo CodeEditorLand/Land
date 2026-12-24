@@ -1,8 +1,5 @@
 //! # Composite::Structure::Atlas::Node::Text: Node::Text
 
-use super::Struct as Node;
-use crate::Structure::Atlas::Attributes::Fn as Attributes;
-
 impl Node {
 	/// The node's canonical single-line form.
 	pub fn Text(&self) -> String {
@@ -21,3 +18,6 @@ impl Node {
 		)
 	}
 }
+
+use super::Struct as Node;
+use crate::Structure::Atlas::Attributes::Fn as Attributes;

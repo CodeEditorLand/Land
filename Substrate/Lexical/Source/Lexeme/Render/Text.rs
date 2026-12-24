@@ -1,7 +1,5 @@
 //! # Lexical::Lexeme::Render::Text: Text
 
-use crate::Lexeme::Piece::Enum as Piece;
-
 /// Render a piece slice to text.
 pub fn Fn(Pieces:&[Piece]) -> String {
 	let mut Output = Hosted::Text::Builder::Struct::New();
@@ -24,3 +22,5 @@ pub fn Fn(Pieces:&[Piece]) -> String {
 
 	Output.Finish()
 }
+
+use crate::Lexeme::Piece::Enum as Piece;

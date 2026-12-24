@@ -1,7 +1,5 @@
 //! # Composite::Vocabulary::Dialect::Dialect: Dialect
 
-use crate::Vocabulary::Version::Version::Struct as Version;
-
 /// One namespaced, versioned vocabulary.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
@@ -28,3 +26,5 @@ pub mod New;
 pub mod Parse;
 
 pub mod Text;
+
+use crate::Vocabulary::Version::Version::Struct as Version;

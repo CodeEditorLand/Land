@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `edges_returns_outgoing_edges_in_order` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Connection;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Connection::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("edges");
@@ -31,3 +26,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Connection;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Flow::Connection::Row::Fn as Row;

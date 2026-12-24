@@ -1,15 +1,5 @@
 //! # Lexical::Pipeline::Table::From_Block: From_Block
 
-use crate::Pipeline::Table::Atom::Struct as Atom;
-use crate::Pipeline::Table::Shape::Struct as Shape;
-use crate::Pipeline::Table::Struct as Table;
-use crate::Pipeline::Table::Check_Declaration::Fn as Check_Declaration;
-use crate::Declare::Block::Struct as Block;
-use crate::Declare::Block::Body::Enum as Body;
-use crate::Declare::Block::Declaration::Struct as Declaration;
-use crate::Declare::Folder::Struct as Folder;
-use crate::Declare::Folder::Composition as Composition;
-
 /// Compile one parsed block into a table.
 pub fn Fn(Block:Block) -> Result<Table, String> {
 	let Atom_List:Vec<Declaration> =
@@ -92,3 +82,13 @@ pub fn Fn(Block:Block) -> Result<Table, String> {
 
 	Ok(Table { Atom, Local:Block.Local, Name:Block.Name, Shape })
 }
+
+use crate::Pipeline::Table::Atom::Struct as Atom;
+use crate::Pipeline::Table::Shape::Struct as Shape;
+use crate::Pipeline::Table::Struct as Table;
+use crate::Pipeline::Table::Check_Declaration::Fn as Check_Declaration;
+use crate::Declare::Block::Struct as Block;
+use crate::Declare::Block::Body::Enum as Body;
+use crate::Declare::Block::Declaration::Struct as Declaration;
+use crate::Declare::Folder::Struct as Folder;
+use crate::Declare::Folder::Composition as Composition;

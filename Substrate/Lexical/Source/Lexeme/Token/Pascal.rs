@@ -1,7 +1,5 @@
 //! # Lexical::Lexeme::Token::Pascal: Pascal
 
-use crate::Lexeme::Token::Capitalise::Fn as Capitalise;
-
 /// Splits on `-`/`_` and capitalises each part.
 pub fn Fn(Text:&str) -> String {
 	let mut Out = Hosted::Text::Builder::Struct::New();
@@ -12,3 +10,5 @@ pub fn Fn(Text:&str) -> String {
 
 	Out.Finish()
 }
+
+use crate::Lexeme::Token::Capitalise::Fn as Capitalise;

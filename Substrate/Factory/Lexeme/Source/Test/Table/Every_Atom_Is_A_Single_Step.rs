@@ -5,8 +5,6 @@
 //! - The compiled table contains `Key`, `Texted`, `Genic`, `Ok` and `Context`
 //!   and every atom name is unique.
 
-use crate::Compile;
-
 #[test]
 fn Fn() {
 	let Table = Compile::Fn::Fn().expect("the shared lexicon compiles");
@@ -29,3 +27,5 @@ fn Fn() {
 		Name.iter().collect::<bbtree::unsync::BBTreeSet<_>>().len()
 	);
 }
+
+use crate::Compile;

@@ -5,8 +5,6 @@
 //! - `Declaration::All::Fn` parses a `Declare!` block into kind, name and
 //!   binding fields.
 
-use Factory::Declaration;
-
 #[test]
 fn Fn() {
 	let Rows = Declaration::All::Fn(
@@ -43,3 +41,5 @@ Declare! {
 		]
 	);
 }
+
+use Factory::Declaration;

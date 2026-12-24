@@ -12,10 +12,6 @@
 //! - Does not validate the map shape; callers use `Rows::Fn` and friends.
 //! - Reads the whole file into memory.
 
-use std::path::Path;
-
-use serde_json::Value;
-
 /// Reads and parses a map file.
 pub fn Fn(Path:&Path) -> Result<Value, super::Error::Enum> {
 	crate::JSON::Parse::Fn(
@@ -23,3 +19,7 @@ pub fn Fn(Path:&Path) -> Result<Value, super::Error::Enum> {
 	)
 	.map_err(super::Error::Enum::Parse)
 }
+
+use std::path::Path;
+
+use serde_json::Value;

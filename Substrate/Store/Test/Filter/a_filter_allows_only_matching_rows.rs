@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `a_filter_allows_only_matching_rows` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Projection::Filter;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let At = Scratch("allows");
@@ -38,3 +34,7 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Projection::Filter;
+use crate::Support::Shared::Scratch::Fn as Scratch;

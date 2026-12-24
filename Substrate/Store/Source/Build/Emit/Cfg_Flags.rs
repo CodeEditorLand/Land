@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Emit::Cfg_Flags
 
-use super::*;
-
 pub fn Fn(
 	Composition:&crate::Contract::Composition::Type,
 
@@ -27,3 +25,5 @@ pub fn Fn(
 
 	Render_Cfg::Fn(&Declared, &Provided)
 }
+
+use super::*;

@@ -8,9 +8,9 @@
 //!
 //! - Reads the stored number only.
 
-use super::Type;
-
 impl Type {
 	/// The number itself.
 	pub fn Value(&self) -> u32 { self.0 }
 }
+
+use super::Type;

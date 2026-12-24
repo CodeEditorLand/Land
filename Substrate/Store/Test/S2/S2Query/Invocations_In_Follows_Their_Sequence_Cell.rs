@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `Invocations_In_Follows_Their_Sequence_Cell` case as authored.
 
-use LibraryStore::Inventory::S2;
-use LibraryStore::Contract::Schema;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Row = |Plane:&str, Mechanism:&str, Key:&str| {
@@ -68,3 +64,7 @@ fn Fn() {
 
 	assert_eq!(S2::Address::Query::Flows_In::Fn(&Flows, Cell).len(), 1);
 }
+
+use LibraryStore::Inventory::S2;
+use LibraryStore::Contract::Schema;
+use crate::Support::Shared::Scratch::Fn as Scratch;

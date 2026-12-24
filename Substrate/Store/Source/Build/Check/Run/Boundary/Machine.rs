@@ -11,13 +11,6 @@
 //!
 //! - Reads the `Machine` and `StateFamily` rows.
 
-use std::path::Path;
-
-use bbtree::unsync::BBTreeMap;
-
-use super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::One::Fn as One;
-
 /// Machines have transitions, an initial state and a terminal state.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let mut Out:Vec<Diagnostic> = Vec::new();
@@ -89,3 +82,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	Ok(Out)
 }
+
+use std::path::Path;
+
+use bbtree::unsync::BBTreeMap;
+
+use super::super::super::Diagnostic::Struct as Diagnostic;
+use super::super::super::One::Fn as One;

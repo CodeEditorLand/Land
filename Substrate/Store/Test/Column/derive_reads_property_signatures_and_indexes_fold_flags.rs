@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `derive_reads_property_signatures_and_indexes_fold_flags` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Projection::Column;
-use LibraryStore::Contract::Schema;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Projection::Column::Member::Fn as Member;
-
 #[test]
 fn Fn() {
 	let At = Scratch("derive");
@@ -79,3 +73,9 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Projection::Column;
+use LibraryStore::Contract::Schema;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Projection::Column::Member::Fn as Member;

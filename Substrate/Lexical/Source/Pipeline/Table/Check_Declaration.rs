@@ -1,9 +1,5 @@
 //! # Lexical::Pipeline::Table::Check_Declaration: Check_Declaration
 
-use crate::Pipeline::Table::Check_Panic::Fn as Check_Panic;
-use crate::Declare::Block::Body::Enum as Body;
-use crate::Declare::Block::Declaration::Struct as Declaration;
-
 /// Refuse panic-prone tokens inside a lexeme body.
 ///
 /// A lexicon is the one place that may not reintroduce `.expect(`,
@@ -29,3 +25,7 @@ pub(in crate::Pipeline::Table) fn Fn(Each:&Declaration) -> Result<(), String> {
 		},
 	}
 }
+
+use crate::Pipeline::Table::Check_Panic::Fn as Check_Panic;
+use crate::Declare::Block::Body::Enum as Body;
+use crate::Declare::Block::Declaration::Struct as Declaration;

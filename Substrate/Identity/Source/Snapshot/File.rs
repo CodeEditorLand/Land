@@ -9,8 +9,6 @@
 //!
 //! - Only `NotFound` becomes `None`; other IO failures are refused.
 
-use std::path::Path;
-
 /// The digest of one file's working-tree bytes, or none when it is gone.
 ///
 /// A path git lists can be absent by the time it is read - another process
@@ -35,3 +33,5 @@ pub(super) fn Fn(
 
 	Ok(Some(super::super::Digest::Type::Fn(&Bytes)))
 }
+
+use std::path::Path;

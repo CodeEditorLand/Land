@@ -1,7 +1,5 @@
 //! # Eliminate::Transform::Apply::PreservePass::Locator: find the one const read
 
-use crate::Transform::Locate::Find;
-
 /// The visitor that finds the one statement read of the const.
 pub(super) struct Struct<'a> {
 	/// The const's name.
@@ -15,3 +13,5 @@ pub(super) struct Struct<'a> {
 }
 
 mod Visit;
+
+use crate::Transform::Locate::Find;

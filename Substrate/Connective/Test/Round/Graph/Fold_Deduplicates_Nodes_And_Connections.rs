@@ -1,5 +1,31 @@
 //! # Connective::Test::Round::Fold_Deduplicates_Nodes_And_Connections
 
+#[test]
+fn Fn() {
+	let Assembly = Node::Assembly("A".to_string());
+
+	let Material = Node::Material("Seal".to_string());
+
+	let Connection =
+		Connection::New(Assembly.clone(), Edge::Uses, Material.clone());
+
+	let Graph = Connective_Type::Fold(
+		vec![Assembly.clone(), Material.clone(), Assembly.clone()],
+		vec![Connection.clone(), Connection],
+	)
+	.expect("fold");
+
+	assert_eq!(Graph.Nodes.len(), 2);
+
+	assert_eq!(Graph.Connections.len(), 1);
+
+	assert!(Graph.Check_Digest());
+
+	assert_eq!(Graph.Find(&Assembly.Key()), Some(&Assembly));
+
+	assert!(Graph.Find("missing:x").is_none());
+}
+
 use Compositional::Graph::{
 	Structure::{
 		Attribute::Struct as Attribute,
@@ -26,29 +52,3 @@ use Operational::Activation::{
 	Receipt,
 	State,
 };
-
-#[test]
-fn Fn() {
-	let Assembly = Node::Assembly("A".to_string());
-
-	let Material = Node::Material("Seal".to_string());
-
-	let Connection =
-		Connection::New(Assembly.clone(), Edge::Uses, Material.clone());
-
-	let Graph = Connective_Type::Fold(
-		vec![Assembly.clone(), Material.clone(), Assembly.clone()],
-		vec![Connection.clone(), Connection],
-	)
-	.expect("fold");
-
-	assert_eq!(Graph.Nodes.len(), 2);
-
-	assert_eq!(Graph.Connections.len(), 1);
-
-	assert!(Graph.Check_Digest());
-
-	assert_eq!(Graph.Find(&Assembly.Key()), Some(&Assembly));
-
-	assert!(Graph.Find("missing:x").is_none());
-}

@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `Proposal_Round_Trips_And_Refuses_Bad_Rows` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Proposal;
-use LibraryStore::Interface::Reading;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::RecurseFamily::Proposal_Row::Fn as Proposal_Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("recurse-proposal-round-trip");
@@ -36,3 +30,9 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Proposal;
+use LibraryStore::Interface::Reading;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Interface::RecurseFamily::Proposal_Row::Fn as Proposal_Row;

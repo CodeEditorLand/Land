@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `Known_Reads_A_Written_Row_And_False_When_Absent` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::Mechanism;
-use LibraryStore::Foundation::Seal;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	assert!(!Seal::Known(
@@ -31,3 +26,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::Mechanism;
+use LibraryStore::Foundation::Seal;
+use crate::Support::Shared::Scratch::Fn as Scratch;

@@ -1,10 +1,5 @@
 //! # LibraryStore::Build::Generation::Artifact::Machine::Verify_Write
 
-use super::*;
-
-use super::super::Kind::Trait as Kind_Trait;
-use crate::Build::Generation::Effect;
-
 impl<K:Kind_Trait> Struct<K> {
 	/// Verify after a commit and enter `Verified`.
 	///
@@ -26,3 +21,8 @@ impl<K:Kind_Trait> Struct<K> {
 		Ok(())
 	}
 }
+
+use super::*;
+
+use super::super::Kind::Trait as Kind_Trait;
+use crate::Build::Generation::Effect;

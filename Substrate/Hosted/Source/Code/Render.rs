@@ -11,8 +11,6 @@
 //!
 //! - Does not format the tokens; `Pretty::Fn` parses and formats.
 
-use proc_macro2::TokenStream;
-
 /// Renders a token stream under a header comment.
 pub fn Fn(Tokens:TokenStream, Header:&str) -> String {
 	match Header.is_empty() {
@@ -21,3 +19,5 @@ pub fn Fn(Tokens:TokenStream, Header:&str) -> String {
 		false => format!("{}\n{}\n", Header, Tokens),
 	}
 }
+
+use proc_macro2::TokenStream;

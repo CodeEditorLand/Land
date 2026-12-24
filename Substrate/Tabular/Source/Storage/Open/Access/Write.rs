@@ -1,16 +1,5 @@
 //! # Tabular::Storage::Open::Access::Write: Write
 
-use std::{
-	collections::HashSet,
-	ops::Deref,
-	path::{Path, PathBuf},
-	sync::{Mutex, OnceLock},
-};
-use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};
-
-use crate::Storage::Open::Access::Write_Db::Struct as Write_Db;
-use crate::Storage::Open::Access::Write_Inner::Fn as Write_Inner;
-
 /// Open the store for writing (create when absent) in `SingleWriter` mode.
 pub fn Fn(Store:&Path) -> Result<Write_Db, String> {
 	#[cfg(feature = "Console")]
@@ -36,3 +25,14 @@ pub fn Fn(Store:&Path) -> Result<Write_Db, String> {
 
 	Outcome
 }
+
+use std::{
+	collections::HashSet,
+	ops::Deref,
+	path::{Path, PathBuf},
+	sync::{Mutex, OnceLock},
+};
+use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};
+
+use crate::Storage::Open::Access::Write_Db::Struct as Write_Db;
+use crate::Storage::Open::Access::Write_Inner::Fn as Write_Inner;

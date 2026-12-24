@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Model::Touches
 
-use super::*;
-
 /// Render the Touch journal projection.
 pub fn Fn(
 	Element:&str,
@@ -31,3 +29,5 @@ pub fn Fn(
 		&Table,
 	)
 }
+
+use super::*;

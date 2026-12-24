@@ -10,11 +10,11 @@ pub mod ImplProducer;
 #[path = "Realize/New.rs"]
 pub mod New;
 
-use std::cell::Cell;
-
 /// A producer that publishes the fixture tree as `Rest/Tree`, counting calls.
 pub struct Struct {
 	pub Tree:String,
 
 	pub Calls:Cell<usize>,
 }
+
+use std::cell::Cell;

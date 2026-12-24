@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `Overload_Derives_Another_Host_From_The_Same_Ports` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Tauri = Host::Declaration::Template::Defaults().remove(0);
@@ -29,3 +25,7 @@ fn Fn() {
 
 	assert!(Host::Declaration::Template::Validate(Path::new(""), &Web).is_ok());
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Host;
+use crate::Support::Shared::Scratch::Fn as Scratch;

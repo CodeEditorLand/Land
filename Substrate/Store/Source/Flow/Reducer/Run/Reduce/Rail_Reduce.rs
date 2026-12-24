@@ -11,8 +11,6 @@
 //!
 //! - Runs inside the caller's transaction (`Family::Txn`).
 
-use std::path::Path;
-
 /// Reduce rails for the active selection and record touches.
 pub fn Fn(Store:&Path) -> Result<String, String> {
 	let Active = crate::Contract::Selection::Active::Fn(Store)?;
@@ -56,3 +54,5 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		Seq
 	))
 }
+
+use std::path::Path;

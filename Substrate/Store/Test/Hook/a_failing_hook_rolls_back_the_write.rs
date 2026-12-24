@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `a_failing_hook_rolls_back_the_write` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Hook;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Hook::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("rollback");
@@ -41,3 +36,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Hook;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Flow::Hook::Row::Fn as Row;

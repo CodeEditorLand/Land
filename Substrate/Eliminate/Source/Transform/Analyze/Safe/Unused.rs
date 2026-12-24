@@ -1,9 +1,5 @@
 //! # Eliminate::Transform::Analyze::Safe::Unused: the free names are never mentioned
 
-use syn::{Expr, Stmt, visit::Visit};
-
-use super::Support::Check::{FreeNames, MentionCheck};
-
 /// Whether the initialiser's free names are never mentioned in `Stmts`:
 /// moving the read into a loop or closure cannot see a changed value.
 pub fn Fn(E:&Expr, Stmts:&[Stmt]) -> bool {
@@ -21,3 +17,7 @@ pub fn Fn(E:&Expr, Stmts:&[Stmt]) -> bool {
 
 	!Check.Used
 }
+
+use syn::{Expr, Stmt, visit::Visit};
+
+use super::Support::Check::{FreeNames, MentionCheck};

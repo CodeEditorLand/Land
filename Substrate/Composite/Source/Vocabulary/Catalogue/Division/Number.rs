@@ -1,7 +1,5 @@
 //! # Composite::Vocabulary::Catalogue::Division::Number: Division::Number
 
-use super::Enum as Division;
-
 impl Division {
 	/// The two-digit division number.
 	pub fn Number(self) -> &'static str {
@@ -32,3 +30,5 @@ impl Division {
 		}
 	}
 }
+
+use super::Enum as Division;

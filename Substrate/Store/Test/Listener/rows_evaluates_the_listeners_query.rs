@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `rows_evaluates_the_listeners_query` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Projection::Listener;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let At = Scratch("rows");
@@ -56,3 +52,7 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Projection::Listener;
+use crate::Support::Shared::Scratch::Fn as Scratch;

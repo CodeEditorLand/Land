@@ -1,29 +1,5 @@
 //! # Lexical::Test::Block::Fn_Reads_Local_Names_And_Flags
 
-use proc_macro2::{Span, TokenStream};
-use Lexical::{
-	Declare::{
-		Block as Block_Module,
-		Block::{Argument, Body::Enum as Body},
-		Cursor,
-	},
-	Lexeme::{
-		Piece::{
-			Convert::{From_Stream::Fn as From_Stream, Group_Of::Fn as Group_Of},
-			Enum as Piece,
-			Token::{
-				Delimiter::Enum as Delimiter,
-				Kind::Enum as Kind,
-				Leaf::Struct as Leaf,
-			},
-		},
-		Render,
-	},
-};
-
-use crate::Support::Pieces::Fn as Pieces;
-use crate::Support::GroupPieces::Fn as Group_Pieces;
-
 #[test]
 fn Fn() {
 	let Named = Block_Module::Fn::Fn(&Pieces("local V atom A() = quote { x };"))
@@ -55,3 +31,27 @@ fn Fn() {
 
 	assert_eq!(Plain.Name, None);
 }
+
+use proc_macro2::{Span, TokenStream};
+use Lexical::{
+	Declare::{
+		Block as Block_Module,
+		Block::{Argument, Body::Enum as Body},
+		Cursor,
+	},
+	Lexeme::{
+		Piece::{
+			Convert::{From_Stream::Fn as From_Stream, Group_Of::Fn as Group_Of},
+			Enum as Piece,
+			Token::{
+				Delimiter::Enum as Delimiter,
+				Kind::Enum as Kind,
+				Leaf::Struct as Leaf,
+			},
+		},
+		Render,
+	},
+};
+
+use crate::Support::Pieces::Fn as Pieces;
+use crate::Support::GroupPieces::Fn as Group_Pieces;

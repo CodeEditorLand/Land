@@ -1,10 +1,5 @@
 //! # Graph::Structure::Connective::Subgraph: Connective::Subgraph
 
-use super::Struct as Connective;
-use crate::Graph::Vocabulary::Node::Enum as Node;
-use crate::Graph::Structure::Connection::Struct as Connection;
-use crate::Graph::Structure::Fold_Error::Enum as Fold_Error;
-
 impl Connective {
 	/// The induced subgraph over `Keep`: the kept nodes and every connection
 	/// whose both endpoints are kept, folded and validated.
@@ -31,3 +26,8 @@ impl Connective {
 		)
 	}
 }
+
+use super::Struct as Connective;
+use crate::Graph::Vocabulary::Node::Enum as Node;
+use crate::Graph::Structure::Connection::Struct as Connection;
+use crate::Graph::Structure::Fold_Error::Enum as Fold_Error;

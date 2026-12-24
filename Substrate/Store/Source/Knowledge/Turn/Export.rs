@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::Turn::Export
 
-use super::*;
-
 /// Render one session's turns as JSONL lines: the redacted corpus export
 /// (records carry no personal paths).
 pub fn Fn(Store:&std::path::Path, Session:&str) -> Result<String, String> {
@@ -16,3 +14,5 @@ pub fn Fn(Store:&std::path::Path, Session:&str) -> Result<String, String> {
 
 	Ok(Out.Finish())
 }
+
+use super::*;

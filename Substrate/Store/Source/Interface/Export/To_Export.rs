@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Export::To_Export
 
-use super::*;
-
 /// The pure declaration behind one store row.
 pub fn Fn(Each:&Type) -> Composite::Vocabulary::Export::Export::Struct {
 	Composite::Vocabulary::Export::Export::Struct {
@@ -28,3 +26,5 @@ pub fn Fn(Each:&Type) -> Composite::Vocabulary::Export::Export::Struct {
 		Source:Each.Source.clone(),
 	}
 }
+
+use super::*;

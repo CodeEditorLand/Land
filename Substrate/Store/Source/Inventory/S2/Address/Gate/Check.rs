@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::S2::Address::Gate::Check
 
-use super::*;
-
 /// Check the five S2 tables for closure and stale covers.
 pub fn Fn(
 	Shapes:&[S2::Family::Shape::Type],
@@ -84,3 +82,5 @@ pub fn Fn(
 
 	Issues
 }
+
+use super::*;

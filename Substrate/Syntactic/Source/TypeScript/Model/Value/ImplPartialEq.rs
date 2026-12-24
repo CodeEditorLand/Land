@@ -1,9 +1,5 @@
 //! # Syntactic::TypeScript::Model::Value::ImplPartialEq: ImplPartialEq
 
-use std::collections::BTreeSet;
-
-use crate::TypeScript::Model::Value::Enum as Value;
-
 impl PartialEq for super::Enum {
 	fn eq(&self, Other:&Self) -> bool {
 		match (self, Other) {
@@ -58,3 +54,7 @@ impl PartialEq for super::Enum {
 		}
 	}
 }
+
+use std::collections::BTreeSet;
+
+use crate::TypeScript::Model::Value::Enum as Value;

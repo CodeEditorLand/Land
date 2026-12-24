@@ -5,8 +5,6 @@
 //! - `Markdown::Block::FenceBody::Fn(<Text>)` MUST strip a leading fenced
 //!   opening line and trailing closing fence, preserving one trailing newline.
 
-use Hosted::Markdown;
-
 /// `Markdown::Block::FenceBody::Fn` strips a leading fenced opening line and
 /// trailing closing fence.
 #[test]
@@ -26,3 +24,5 @@ fn Fn() {
 		"Unfenced text.\n"
 	);
 }
+
+use Hosted::Markdown;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::Listener::Batch
 
-use super::*;
-
 /// The updates committed after `After`: one `Update` per commit that wrote a
 /// watched table, naming every listener whose table changed (deduped,
 /// sorted). Commits that touch no watched table yield no update.
@@ -32,3 +30,5 @@ pub fn Fn(Store:&std::path::Path, After:u64) -> Result<Vec<Update>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

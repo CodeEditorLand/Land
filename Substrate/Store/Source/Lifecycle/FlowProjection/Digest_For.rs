@@ -1,7 +1,5 @@
 //! # LibraryStore::Lifecycle::FlowProjection::Digest_For
 
-use super::*;
-
 /// SHA-256 over the projection's identity, rails, output and status.
 pub fn Fn(Each:&Type) -> String {
 	let mut Rails = Each.Rails.clone();
@@ -20,3 +18,5 @@ pub fn Fn(Each:&Type) -> String {
 		&Each.Status,
 	])
 }
+
+use super::*;

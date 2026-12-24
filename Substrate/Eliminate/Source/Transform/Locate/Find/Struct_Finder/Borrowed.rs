@@ -1,7 +1,5 @@
 //! # Eliminate::Transform::Locate::Find::Struct_Finder::Borrowed: a macro borrow
 
-use proc_macro2::{Delimiter, TokenTree};
-
 /// Whether the identifier at `Index` sits in a borrowing position of a macro
 /// token stream: `&X`, `&mut X`, `*X`, `X.field`, `X.method()` or `X[index]`.
 /// The AST visitor tracks these positions on parsed expressions; a macro's
@@ -46,3 +44,5 @@ pub(super) fn Fn(Trees:&[TokenTree], Index:usize) -> bool {
 	}) || Receiver
 		|| Indexed
 }
+
+use proc_macro2::{Delimiter, TokenTree};

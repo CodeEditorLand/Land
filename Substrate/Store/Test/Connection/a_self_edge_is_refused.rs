@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `a_self_edge_is_refused` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Connection;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Connection::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("self");
@@ -23,3 +18,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Connection;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Flow::Connection::Row::Fn as Row;

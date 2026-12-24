@@ -1,42 +1,5 @@
 //! # Syntactic::TypeScript::Machine::Build::Build: Build
 
-use std::{collections::BTreeSet, path::Path};
-use oxc_allocator::Allocator;
-use oxc_ast::{
-	ast::{
-		Argument,
-		ArrayExpressionElement,
-		Declaration as OxcDeclaration,
-		Expression,
-		ObjectExpression,
-		ObjectPropertyKind,
-		Program,
-		PropertyKey,
-		Statement,
-		TSInterfaceBody,
-		TSLiteral,
-		TSSignature,
-		TSTupleElement,
-		TSType,
-		TSTypeAliasDeclaration,
-		TSTypeAnnotation,
-		TSTypeName,
-		TSTypeOperatorOperator,
-		TSTypeParameterInstantiation,
-		VariableDeclaration,
-	},
-	builder::AstBuilder,
-};
-use oxc_codegen::Codegen;
-use oxc_span::{GetSpan, SPAN, SourceType};
-
-use crate::TypeScript::Machine::Build::Build_Array::Fn as Build_Array;
-use crate::TypeScript::Machine::Build::Build_Object::Fn as Build_Object;
-use crate::TypeScript::Machine::Build::Parse_Expression::Fn as Parse_Expression;
-use crate::TypeScript::Machine::Build::Build_Type::Fn as Build_Type;
-use crate::TypeScript::Machine::Build::Parse_Type::Fn as Parse_Type;
-use crate::TypeScript::Model as Model;
-
 /// Build the OXC expression for one model value.
 pub(in crate::TypeScript::Machine) fn Fn<'a>(
 	Value:&Model::Value::Enum,
@@ -165,3 +128,40 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 		},
 	}
 }
+
+use std::{collections::BTreeSet, path::Path};
+use oxc_allocator::Allocator;
+use oxc_ast::{
+	ast::{
+		Argument,
+		ArrayExpressionElement,
+		Declaration as OxcDeclaration,
+		Expression,
+		ObjectExpression,
+		ObjectPropertyKind,
+		Program,
+		PropertyKey,
+		Statement,
+		TSInterfaceBody,
+		TSLiteral,
+		TSSignature,
+		TSTupleElement,
+		TSType,
+		TSTypeAliasDeclaration,
+		TSTypeAnnotation,
+		TSTypeName,
+		TSTypeOperatorOperator,
+		TSTypeParameterInstantiation,
+		VariableDeclaration,
+	},
+	builder::AstBuilder,
+};
+use oxc_codegen::Codegen;
+use oxc_span::{GetSpan, SPAN, SourceType};
+
+use crate::TypeScript::Machine::Build::Build_Array::Fn as Build_Array;
+use crate::TypeScript::Machine::Build::Build_Object::Fn as Build_Object;
+use crate::TypeScript::Machine::Build::Parse_Expression::Fn as Parse_Expression;
+use crate::TypeScript::Machine::Build::Build_Type::Fn as Build_Type;
+use crate::TypeScript::Machine::Build::Parse_Type::Fn as Parse_Type;
+use crate::TypeScript::Model as Model;

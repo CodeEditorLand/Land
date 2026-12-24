@@ -32,8 +32,6 @@
 //! Because: the AST rewriter and the byte-preserving splice must inline the
 //! same set, so the decision is stated once.
 
-use super::Candidate;
-
 /// One binding that passed every predicate and the statement that reads it.
 #[derive(Debug, Clone)]
 pub struct Struct {
@@ -46,3 +44,5 @@ pub struct Struct {
 }
 
 pub mod Fn;
+
+use super::Candidate;

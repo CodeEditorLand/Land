@@ -10,8 +10,6 @@
 //!
 //! - A field with no value is refused naming the field.
 
-use Lexical::Lexeme::Piece::Enum as Piece;
-
 /// Parse comma-separated `Name: value` fields inside the braces.
 pub(super) fn Fn(Pieces:&[Piece]) -> Result<Vec<super::Binding::Struct>, String> {
 	let mut Field = Vec::new();
@@ -88,3 +86,5 @@ pub(super) fn Fn(Pieces:&[Piece]) -> Result<Vec<super::Binding::Struct>, String>
 
 	Ok(Field)
 }
+
+use Lexical::Lexeme::Piece::Enum as Piece;

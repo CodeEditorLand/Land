@@ -1,9 +1,5 @@
 //! # Graph::Structure::Connective::Closure: Connective::Closure
 
-use super::Struct as Connective;
-use crate::Graph::Vocabulary::Node::Enum as Node;
-use crate::Graph::Vocabulary::Edge::Enum as Edge;
-
 impl Connective {
 	/// The transitive dependency closure of a node: the node itself plus every
 	/// node reachable from it through `Requires`, `Uses`, `Includes` or
@@ -42,3 +38,7 @@ impl Connective {
 		Seen
 	}
 }
+
+use super::Struct as Connective;
+use crate::Graph::Vocabulary::Node::Enum as Node;
+use crate::Graph::Vocabulary::Edge::Enum as Edge;

@@ -17,10 +17,6 @@
 //!   bytes via `Producer`.
 //! - `Ask` and `Publish::Digest` are the only artefact reader and digest rule.
 
-use std::path::Path;
-
-use crate::Runtime::Poll::Need::Struct as Need;
-
 pub mod State;
 
 pub mod Junction;
@@ -45,3 +41,6 @@ pub fn Fn(Store:&Path, Need:&Need<'_>) -> Result<Junction::Struct, String> {
 	Ok(Resolve::Fn(Store, &Artefacts, Need))
 }
 
+use std::path::Path;
+
+use crate::Runtime::Poll::Need::Struct as Need;

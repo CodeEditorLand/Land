@@ -1,9 +1,5 @@
 //! # Eliminate::Contract::Options::New: the rules an inlining pass starts from
 
-use crate::Fallback::Size;
-
-use super::Struct;
-
 impl Struct {
 	/// The rules an inlining pass starts from.
 	///
@@ -13,3 +9,7 @@ impl Struct {
 		Self { InlineComments:false, MaxSize:Size::Const }
 	}
 }
+
+use crate::Fallback::Size;
+
+use super::Struct;

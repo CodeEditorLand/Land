@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `Child_And_Key_Of_Embed_Text_At_A_Level` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::S2;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Root = 1u64 << 60;
@@ -59,3 +55,7 @@ fn Fn() {
 
 	assert!(S2::Family::Cell::Validate(Path::new(""), &Each).is_ok());
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::S2;
+use crate::Support::Shared::Scratch::Fn as Scratch;

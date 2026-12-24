@@ -4,12 +4,6 @@
 //!
 //! - `Define::Fn` emits `macro_rules! M` forwarding to `Lexeme::Local!`.
 
-use proc_macro2::TokenStream as Stream;
-
-use Lexical::Lexeme::Piece::Convert::From_Stream::Fn as From_Stream;
-
-use crate::Define;
-
 #[test]
 fn Fn() {
 	let Pieces = From_Stream(
@@ -25,3 +19,9 @@ shape Header_Text(Value, Key) = quote { (#Value).get(#Key) };"#
 
 	assert!(Out.contains("Lexeme :: Local !"), "{Out}");
 }
+
+use proc_macro2::TokenStream as Stream;
+
+use Lexical::Lexeme::Piece::Convert::From_Stream::Fn as From_Stream;
+
+use crate::Define;

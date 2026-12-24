@@ -9,8 +9,6 @@
 //!
 //! - Three samples only.
 
-use Reactive::Schedule::Due::After::Fn as After;
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -25,3 +23,5 @@ fn Fn() {
 
 	assert_eq!(After("not-an-instant", 60), None);
 }
+
+use Reactive::Schedule::Due::After::Fn as After;

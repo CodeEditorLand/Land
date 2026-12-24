@@ -1,7 +1,5 @@
 //! # Tabular::Storage::Table::Contract::Service::Service: Service
 
-use redb::TableDefinition;
-
 /// A substitutable service: decorator id, symbol, module, side, dependents.
 ///
 /// The table's key **follows the derivation, not this comment**: each record's
@@ -11,3 +9,5 @@ use redb::TableDefinition;
 /// major, never a reinterpretation of the values already stored.
 pub const Const:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Service");
+
+use redb::TableDefinition;

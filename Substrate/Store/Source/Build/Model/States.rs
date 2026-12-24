@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Model::States
 
-use super::*;
-
 /// Render the States projection: each machine's states and which are terminal.
 pub fn Fn(
 	Element:&str,
@@ -48,3 +46,5 @@ pub fn Fn(
 		&Table,
 	)
 }
+
+use super::*;

@@ -1,7 +1,5 @@
 //! # Cfg::Cfg::From_Names: Cfg::From_Names
 
-use super::Struct as Cfg;
-
 impl Cfg {
 	/// Build a cfg set with one bare flag per name.
 	pub fn From_Names(Names:&[&str]) -> Self {
@@ -14,3 +12,5 @@ impl Cfg {
 		Cfg
 }
 }
+
+use super::Struct as Cfg;

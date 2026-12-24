@@ -14,8 +14,6 @@
 //!   for a delta stream.
 //! - No second fan-out rule.
 
-use std::path::Path;
-
 /// What reacts to a write-set: the changed tables, the views reading them and
 /// the hooks attached to them.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -45,3 +43,4 @@ pub mod Last_Written;
 #[path = "Fanout/Change.rs"]
 pub mod Change;
 
+use std::path::Path;

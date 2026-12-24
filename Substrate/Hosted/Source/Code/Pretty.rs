@@ -14,8 +14,6 @@
 //!   position pass a header comment.
 //! - Falls back to raw rendering on any parse error.
 
-use proc_macro2::TokenStream;
-
 /// Renders a token stream under a header comment, formatted with
 /// `prettyplease` after parsing with `syn`; falls back to `Render` when the
 /// tokens are not a complete Rust file.
@@ -34,3 +32,5 @@ pub fn Fn(Tokens:TokenStream, Header:&str) -> String {
 		Err(_) => super::Render::Fn(Tokens, Header),
 	}
 }
+
+use proc_macro2::TokenStream;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::S2::Family::Invocation::Defaults_Decl
 
-use super::*;
-
 /// The stored seed invocation: the boot `Advance` call of the `Texted` shape.
 pub(super) fn Fn() -> Vec<Type> {
 	let mut Row = Type {
@@ -29,3 +27,5 @@ pub(super) fn Fn() -> Vec<Type> {
 
 	vec![Row]
 }
+
+use super::*;

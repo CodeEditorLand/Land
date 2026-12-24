@@ -1,9 +1,5 @@
 //! # Eliminate::Contract::Language::Of: the extension table
 
-use std::path::Path;
-
-use super::Enum;
-
 /// The source kind a path's extension names, or `None` for an asset.
 pub fn Fn(Path:&Path) -> Option<Enum> {
 	match Path.extension().and_then(|Each| Each.to_str()).unwrap_or("") {
@@ -20,3 +16,7 @@ pub fn Fn(Path:&Path) -> Option<Enum> {
 		_ => None,
 	}
 }
+
+use std::path::Path;
+
+use super::Enum;

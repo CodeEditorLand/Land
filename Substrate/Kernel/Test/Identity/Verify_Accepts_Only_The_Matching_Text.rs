@@ -4,8 +4,6 @@
 //!
 //! - `Verify::Fn(<Text>, &<Digest>)` accepts only the matching digest.
 
-use Kernel::Identity;
-
 #[test]
 fn Fn() {
 	let D = Identity::DigestOf::Fn("x");
@@ -14,3 +12,5 @@ fn Fn() {
 
 	assert!(!Identity::Verify::Fn("y", &D));
 }
+
+use Kernel::Identity;

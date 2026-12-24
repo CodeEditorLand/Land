@@ -5,8 +5,6 @@
 //! - `Take()` returns `Some(<Value>)` for a full container and `None` for
 //!   empty.
 
-use Kernel::Container::Enum as Container;
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -16,3 +14,5 @@ fn Fn() {
 
 	assert_eq!(Container::<String>::Empty().Take(), None);
 }
+
+use Kernel::Container::Enum as Container;

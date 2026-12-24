@@ -16,8 +16,6 @@
 //!   three cannot see the address axes.
 //! - Does not render; `Render::Fn` owns the formatting of each variant.
 
-use super::Address;
-
 /// One rendering of one identity.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Enum {
@@ -37,3 +35,5 @@ pub enum Enum {
 	/// The qualified address joined with hyphens, for a filename.
 	Filesystem(Address::Struct),
 }
+
+use super::Address;

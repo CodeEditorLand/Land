@@ -4,14 +4,6 @@
 //!
 //! - `Fn` pins the `a_second_question_over_the_same_capture_does_not_run_again` case as authored.
 
-use std::sync::atomic::{AtomicUsize, Ordering};
-use salsa::Setter;
-use LibraryStore::Runtime::Publish::Published::Struct as Published;
-use LibraryStore::Inventory::Query::{Artefact, Cfg, Database, Table};
-use crate::Support::Runs::Const as RUNS;
-use crate::Support::Counted::Fn as Counted;
-use crate::Support::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	RUNS.store(0, Ordering::SeqCst);
@@ -46,3 +38,11 @@ fn Fn() {
 
 	assert_eq!(RUNS.load(Ordering::SeqCst), 2);
 }
+
+use std::sync::atomic::{AtomicUsize, Ordering};
+use salsa::Setter;
+use LibraryStore::Runtime::Publish::Published::Struct as Published;
+use LibraryStore::Inventory::Query::{Artefact, Cfg, Database, Table};
+use crate::Support::Runs::Const as RUNS;
+use crate::Support::Counted::Fn as Counted;
+use crate::Support::Row::Fn as Row;

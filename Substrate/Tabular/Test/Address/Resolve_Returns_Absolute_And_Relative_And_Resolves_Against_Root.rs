@@ -1,9 +1,5 @@
 //! # Tabular::Test::Address::Resolve_Returns_Absolute_And_Relative_And_Resolves_Against_Root
 
-use Tabular::Storage::Address;
-
-use crate::Support::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Root = Scratch("resolve");
@@ -31,3 +27,7 @@ fn Fn() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+use Tabular::Storage::Address;
+
+use crate::Support::Scratch::Fn as Scratch;

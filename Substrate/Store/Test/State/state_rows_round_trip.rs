@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `state_rows_round_trip` case as authored.
 
-use std::path::Path;
-use LibraryStore::Lifecycle::State;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Lifecycle::State::Start::Fn as Start;
-
 #[test]
 fn Fn() {
 	let At = Scratch("state");
@@ -21,3 +16,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::Path;
+use LibraryStore::Lifecycle::State;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Lifecycle::State::Start::Fn as Start;

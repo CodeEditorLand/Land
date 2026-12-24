@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `an_unpublished_need_waits_and_is_named` case as authored.
 
-use std::{cell::Cell, path::Path};
-use LibraryStore::Runtime::Junction::{self, Producer, State};
-use LibraryStore::Runtime::Junction::Producer::Trait as Producer_Trait;
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Need::Fn as Need;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("waiting");
@@ -39,3 +33,9 @@ fn Fn() {
 
 	assert_eq!(Board.Junctions[1].Sentence(), "Sky/Pages");
 }
+
+use std::{cell::Cell, path::Path};
+use LibraryStore::Runtime::Junction::{self, Producer, State};
+use LibraryStore::Runtime::Junction::Producer::Trait as Producer_Trait;
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Shared::Need::Fn as Need;

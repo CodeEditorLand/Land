@@ -1,10 +1,5 @@
 //! # Tabular::Storage::Address::Locate: Locate
 
-use std::path::{Component, Path, PathBuf};
-
-use crate::Storage::Address::Root::Fn as Root;
-use crate::Storage::Address::Absolute::Fn as Absolute;
-
 /// Locate a **stored** repo-relative address from wherever the reader runs.
 ///
 /// The counterpart of `Resolve`: `Resolve` turns what a producer passed into
@@ -48,3 +43,8 @@ pub fn Fn(Store:&Path, Relative:&str) -> Result<PathBuf, String> {
 
 	Ok(Absolute(&Root.join(One))?)
 }
+
+use std::path::{Component, Path, PathBuf};
+
+use crate::Storage::Address::Root::Fn as Root;
+use crate::Storage::Address::Absolute::Fn as Absolute;

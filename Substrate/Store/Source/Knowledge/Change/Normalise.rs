@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::Change::Normalise
 
-use super::*;
-
 /// Rewrite every stored row in the current shape (drops legacy fields from the
 /// stored JSON; the key stays `Path@After`).
 pub fn Fn(Store:&Path) -> Result<usize, String> {
@@ -31,3 +29,5 @@ pub fn Fn(Store:&Path) -> Result<usize, String> {
 
 	Ok(Row.len())
 }
+
+use super::*;

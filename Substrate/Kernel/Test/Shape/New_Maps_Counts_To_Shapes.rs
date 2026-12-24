@@ -5,8 +5,6 @@
 //! - `Shape::New(<Count>)` maps 0 to `Empty`, 1 to `One` and `<N>` to
 //!   `Many(<N>)`.
 
-use Kernel::Shape::Enum as Shape;
-
 #[test]
 fn Fn() {
 	assert_eq!(Shape::New(0), Shape::Empty);
@@ -15,3 +13,5 @@ fn Fn() {
 
 	assert_eq!(Shape::New(2), Shape::Many(2));
 }
+
+use Kernel::Shape::Enum as Shape;

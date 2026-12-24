@@ -9,8 +9,6 @@
 //!
 //! - Stops at the first record refusal.
 
-use super::Struct;
-
 impl Struct {
 	/// Check every record in the manifest.
 	pub fn Check(&self) -> Result<(), String> {
@@ -21,3 +19,5 @@ impl Struct {
 		Ok(())
 	}
 }
+
+use super::Struct;

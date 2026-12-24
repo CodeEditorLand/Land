@@ -1,9 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Tests::ExportedAliasKept: An aliased export specifier is the same case as a plain one.
 
-use crate::Stage::TypeScript::*;
-
-use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;
-
 #[test]
 fn Fn() {
 	assert!(
@@ -11,3 +7,7 @@ fn Fn() {
 		"export alias read must not inline"
 	);
 }
+
+use crate::Stage::TypeScript::*;
+
+use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;

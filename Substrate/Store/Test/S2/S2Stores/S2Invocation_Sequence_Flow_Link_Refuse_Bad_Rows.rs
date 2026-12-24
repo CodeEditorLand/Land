@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `S2Invocation_Sequence_Flow_Link_Refuse_Bad_Rows` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::S2;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let mut Each = S2::Family::Invocation::Defaults().remove(0);
@@ -44,3 +40,7 @@ fn Fn() {
 
 	assert!(S2::Family::Link::Validate(Path::new(""), &Each).is_err());
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::S2;
+use crate::Support::Shared::Scratch::Fn as Scratch;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Rail::Read_Touches
 
-use super::*;
-
 /// Every touch the store holds, sorted by rail then sequence.
 pub fn Fn(Store:&Path) -> Result<Vec<Touch>, String> {
 	let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
@@ -18,3 +16,5 @@ pub fn Fn(Store:&Path) -> Result<Vec<Touch>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

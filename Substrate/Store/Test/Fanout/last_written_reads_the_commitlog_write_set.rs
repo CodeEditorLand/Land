@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `last_written_reads_the_commitlog_write_set` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Fanout;
-use LibraryStore::Flow::Hook;
-use LibraryStore::Projection::View;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let At = Scratch("last");
@@ -35,3 +29,9 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Fanout;
+use LibraryStore::Flow::Hook;
+use LibraryStore::Projection::View;
+use crate::Support::Shared::Scratch::Fn as Scratch;

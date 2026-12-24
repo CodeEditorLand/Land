@@ -1,7 +1,5 @@
 //! # Composite::Test::Export::Support::Sample: One valid export declaration.
 
-use Composite::Vocabulary::Export::Export::Struct as Export;
-
 pub fn Fn() -> Export {
 	Export::New(
 		"Rest/transform",
@@ -17,3 +15,5 @@ pub fn Fn() -> Export {
 		"Element/Rest/Configuration/Source/Assembly.rs",
 	)
 }
+
+use Composite::Vocabulary::Export::Export::Struct as Export;

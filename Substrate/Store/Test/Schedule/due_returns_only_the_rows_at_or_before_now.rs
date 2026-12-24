@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `due_returns_only_the_rows_at_or_before_now` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Schedule;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Schedule::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("due");
@@ -30,3 +25,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Schedule;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Flow::Schedule::Row::Fn as Row;

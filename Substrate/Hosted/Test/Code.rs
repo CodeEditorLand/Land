@@ -23,8 +23,6 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-use Hosted::Code;
-
 #[test]
 fn Fn() {
 	assert_eq!(Code::Ident::Fn("Hosted_Node").to_string(), "Hosted_Node");
@@ -53,3 +51,5 @@ fn Fn() {
 
 	assert_eq!(Code::Const::Fn("pub const N:usize = 1;\n", "N"), None);
 }
+
+use Hosted::Code;

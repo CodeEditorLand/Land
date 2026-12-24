@@ -1,10 +1,5 @@
 //! # Lexical::Declare::Block::Fn: Fn
 
-use crate::Declare::Block::Struct as Block;
-use crate::Declare::Block::Declaration_Fn::Fn as Declaration_Fn;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Declare::Cursor as Cursor;
-
 /// Parse the pieces inside one `L! { ... }` group.
 pub fn Fn(Pieces:&[Piece]) -> Result<Block, String> {
 	let mut Cursor = Cursor::Struct::New(Pieces);
@@ -39,3 +34,8 @@ pub fn Fn(Pieces:&[Piece]) -> Result<Block, String> {
 
 	Ok(Block { Entry, Local, Name })
 }
+
+use crate::Declare::Block::Struct as Block;
+use crate::Declare::Block::Declaration_Fn::Fn as Declaration_Fn;
+use crate::Lexeme::Piece::Enum as Piece;
+use crate::Declare::Cursor as Cursor;

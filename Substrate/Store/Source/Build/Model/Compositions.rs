@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Model::Compositions
 
-use super::*;
-
 /// Render the Composition projection.
 pub fn Fn(
 	Element:&str,
@@ -23,3 +21,5 @@ pub fn Fn(
 		&Table,
 	)
 }
+
+use super::*;

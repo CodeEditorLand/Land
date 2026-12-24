@@ -1,5 +1,18 @@
 //! # Composite::Test::Round::Assembly_Text_Round_Trips
 
+#[test]
+fn Fn() {
+	let mut A = Assembly::New("Cache");
+
+	A.Material("Seal").Nested("Core").Require("clock").Provide("table");
+
+	let Parsed = Assembly::Parse(&A.Normalise().Text()).expect("parse");
+
+	assert_eq!(A.Normalise(), Parsed);
+
+	assert_eq!(A.Digest(), Parsed.Digest());
+}
+
 use Composite::{
 	Foundation::{
 		Coordinate::Coordinate::Struct as Coordinate,
@@ -17,16 +30,3 @@ use Composite::{
 		},
 	},
 };
-
-#[test]
-fn Fn() {
-	let mut A = Assembly::New("Cache");
-
-	A.Material("Seal").Nested("Core").Require("clock").Provide("table");
-
-	let Parsed = Assembly::Parse(&A.Normalise().Text()).expect("parse");
-
-	assert_eq!(A.Normalise(), Parsed);
-
-	assert_eq!(A.Digest(), Parsed.Digest());
-}

@@ -1,9 +1,5 @@
 //! # Tabular::Test::Select::Sort_By_Sorts_In_Place_And_Handles_Empty_Input
 
-use Tabular::Query::{Select, Select::Sort_By::Fn as Sort_By};
-
-use crate::Support::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let mut Rows = vec![Row("b", "x"), Row("c", "x"), Row("a", "x")];
@@ -24,3 +20,7 @@ fn Fn() {
 
 	assert_eq!(One, vec![Row("only", "x")]);
 }
+
+use Tabular::Query::{Select, Select::Sort_By::Fn as Sort_By};
+
+use crate::Support::Row::Fn as Row;

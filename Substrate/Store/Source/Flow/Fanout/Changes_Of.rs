@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Fanout::Changes_Of
 
-use super::*;
-
 /// Parse commitlog write-set entries (`Name:Count\u{1}added\u{1}removed`) into
 /// per-table row changes. An entry with only `Name:Count` (older rows) has no
 /// keys: it yields a change with empty lists.
@@ -44,3 +42,5 @@ pub fn Fn(Writes:&[String]) -> Vec<Change::Struct> {
 
 	Out
 }
+
+use super::*;

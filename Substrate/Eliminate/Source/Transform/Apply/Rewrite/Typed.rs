@@ -1,8 +1,5 @@
 //! # Eliminate::Transform::Apply::Rewrite::Typed: wrap a replacement in a typed block
 
-use quote::quote;
-use syn::Expr;
-
 /// Wrap a replacement in a typed block `{ let Eliminated: T = <init>;
 /// Eliminated }` so the binding's annotation still selects generic inference
 /// at the use site.
@@ -17,3 +14,6 @@ pub(super) fn Fn(Replacement:&Expr, Type:&syn::Type) -> Expr {
 	}))
 	.expect("typed block")
 }
+
+use quote::quote;
+use syn::Expr;

@@ -1,9 +1,5 @@
 //! # Composite::Vocabulary::Export::Export::Text: Export::Text
 
-use super::Struct as Export;
-use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use crate::Vocabulary::Version::Version::Struct as Version;
-
 impl Export {
 	/// The declaration's single-line text form.
 	pub fn Text(&self) -> String {
@@ -23,3 +19,7 @@ impl Export {
 		)
 	}
 }
+
+use super::Struct as Export;
+use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
+use crate::Vocabulary::Version::Version::Struct as Version;

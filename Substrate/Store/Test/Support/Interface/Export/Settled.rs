@@ -4,9 +4,6 @@
 //!
 //! - `Fn` provides the `Settled` fixture.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use super::Planned::Fn as Planned;
-
 /// The planned steps advanced through `Ran` to `Settled`, one hook at a time.
 pub fn Fn() -> Vec<LibraryStore::Workflow::Step::Type> {
 	let mut Steps = Planned();
@@ -37,3 +34,6 @@ pub fn Fn() -> Vec<LibraryStore::Workflow::Step::Type> {
 
 	Steps
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use super::Planned::Fn as Planned;

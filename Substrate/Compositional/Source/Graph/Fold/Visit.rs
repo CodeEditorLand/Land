@@ -1,10 +1,5 @@
 //! # Graph::Fold::Visit: Visit
 
-use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
-use crate::Graph::Vocabulary::Node::Enum as Node;
-use crate::Graph::Fold::Visit::Fn as Visit;
-
 pub(in crate::Graph) fn Fn(
 	Node:&str,
 
@@ -52,3 +47,8 @@ pub(in crate::Graph) fn Fn(
 
 	None
 }
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
+
+use crate::Graph::Vocabulary::Node::Enum as Node;
+use crate::Graph::Fold::Visit::Fn as Visit;

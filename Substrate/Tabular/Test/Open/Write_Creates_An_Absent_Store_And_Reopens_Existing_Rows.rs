@@ -1,10 +1,5 @@
 //! # Tabular::Test::Open::Write_Creates_An_Absent_Store_And_Reopens_Existing_Rows
 
-use redb::{ReadableDatabase, ReadableTable};
-use Tabular::Storage::{Open, Table};
-
-use crate::Support::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let At = Scratch("create-reopen");
@@ -48,3 +43,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use redb::{ReadableDatabase, ReadableTable};
+use Tabular::Storage::{Open, Table};
+
+use crate::Support::Scratch::Fn as Scratch;

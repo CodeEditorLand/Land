@@ -1,11 +1,5 @@
 //! # Eliminate::Transform::Apply::Rewrite::Struct::Eliminate: remove one block's bindings
 
-use crate::Transform::Decide::Eligible;
-
-use super::super::Substitute;
-
-use super::Struct;
-
 impl<'a> Struct<'a> {
 	/// Remove bindings from one block until none is eligible.
 	pub(super) fn Eliminate(&mut self, Block:&mut syn::Block) {
@@ -47,3 +41,9 @@ impl<'a> Struct<'a> {
 		}
 	}
 }
+
+use crate::Transform::Decide::Eligible;
+
+use super::super::Substitute;
+
+use super::Struct;

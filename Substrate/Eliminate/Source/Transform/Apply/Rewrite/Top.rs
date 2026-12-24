@@ -1,10 +1,5 @@
 //! # Eliminate::Transform::Apply::Rewrite::Top: inline a private top-level const
 
-use crate::Contract::Options;
-use crate::Transform::Analyze::Safe;
-
-use super::Replacer;
-
 /// Inline a private top-level `const` used once in the file, or report none.
 pub(super) fn Fn(AST:&mut syn::File, Options:&Options::Struct) -> bool {
 	for Index in 0..AST.items.len() {
@@ -87,3 +82,8 @@ pub(super) fn Fn(AST:&mut syn::File, Options:&Options::Struct) -> bool {
 
 	false
 }
+
+use crate::Contract::Options;
+use crate::Transform::Analyze::Safe;
+
+use super::Replacer;

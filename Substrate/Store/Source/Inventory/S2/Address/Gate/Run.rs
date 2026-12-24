@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::S2::Address::Gate::Run
 
-use super::*;
-
 /// Read the five S2 tables from the store and run the closure check.
 pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 	let Shapes = S2::Family::Shape::Read(Store)?;
@@ -16,3 +14,5 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 
 	Ok(Check::Fn(&Shapes, &Invocations, &Sequences, &Flows, &Policies))
 }
+
+use super::*;

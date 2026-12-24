@@ -10,8 +10,6 @@
 //!
 //! - File writing only; no rendering or gating.
 
-use std::path::{Path, PathBuf};
-
 /// Write one projection into `<Dir>/Model/<File>` through
 /// `Hosted::File::Write_Changed`.
 pub fn Fn(Dir:&Path, File:&str, Text:&str) -> Result<PathBuf, String> {
@@ -25,3 +23,5 @@ pub fn Fn(Dir:&Path, File:&str, Text:&str) -> Result<PathBuf, String> {
 
 	Ok(At)
 }
+
+use std::path::{Path, PathBuf};

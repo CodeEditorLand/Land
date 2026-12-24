@@ -13,10 +13,6 @@
 //!   source.
 //! - No hand-written proxy list.
 
-use std::path::Path;
-
-use Tabular::Storage::Table;
-
 Family! {
 
 	Proxy,
@@ -83,3 +79,7 @@ pub fn Write_With(
 		Store, Proxies, SCHEMA, Scanned, Skipped, Derivation, Projection, Write,
 	)
 }
+
+use std::path::Path;
+
+use Tabular::Storage::Table;

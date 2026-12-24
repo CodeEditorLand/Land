@@ -4,13 +4,6 @@
 //!
 //! - `Fn` pins the `a_lock_in_the_same_transaction_sees_uncommitted_freezes` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Build::Freeze;
-use LibraryStore::Build::Lock;
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Build::Freeze::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("compose");
@@ -49,3 +42,10 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Build::Freeze;
+use LibraryStore::Build::Lock;
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Build::Freeze::Row::Fn as Row;

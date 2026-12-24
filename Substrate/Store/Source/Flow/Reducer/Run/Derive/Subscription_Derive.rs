@@ -10,8 +10,6 @@
 //!
 //! - Runs inside the caller's transaction (`Family::Txn`).
 
-use std::path::Path;
-
 /// Derive Subscription rows from the capabilities.
 pub fn Fn(Store:&Path) -> Result<String, String> {
 	let Capabilities = crate::Contract::Capability::Read(Store)?;
@@ -43,3 +41,5 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		Seq
 	))
 }
+
+use std::path::Path;

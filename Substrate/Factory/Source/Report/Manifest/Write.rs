@@ -9,8 +9,6 @@
 //!
 //! - Writes the rendered `Text` only.
 
-use super::Struct;
-
 impl Struct {
 	/// Write the manifest to a file, creating parent directories.
 	pub fn Write(&self, Path:&std::path::Path) -> Result<(), String> {
@@ -24,3 +22,5 @@ impl Struct {
 			.map_err(|Why| format!("cannot write `{}`: {Why}", Path.display()))
 	}
 }
+
+use super::Struct;

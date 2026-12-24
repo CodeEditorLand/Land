@@ -1,7 +1,5 @@
 //! # Eliminate::Transform::Apply::PreservePass::Splice: build the two edits
 
-use crate::Transform::Locate::{Edit, Find, Span};
-
 /// Build and apply the two edits for the located read and the const item.
 pub(super) fn Fn(
 	Working:&str,
@@ -130,3 +128,5 @@ pub(super) fn Fn(
 
 	Edit::Fn::Fn(Working, &Edits)
 }
+
+use crate::Transform::Locate::{Edit, Find, Span};

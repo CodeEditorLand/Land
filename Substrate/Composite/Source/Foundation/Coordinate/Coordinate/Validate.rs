@@ -1,8 +1,5 @@
 //! # Composite::Foundation::Coordinate::Coordinate::Validate: Coordinate::Validate
 
-use super::Struct as Coordinate;
-use crate::Vocabulary::Catalogue::Validate::Fn as Validate;
-
 impl Coordinate {
 	/// Check that no segment is empty or contains a slash or line break.
 	pub fn Validate(&self) -> Result<(), String> {
@@ -31,3 +28,6 @@ impl Coordinate {
 		Ok(())
 	}
 }
+
+use super::Struct as Coordinate;
+use crate::Vocabulary::Catalogue::Validate::Fn as Validate;

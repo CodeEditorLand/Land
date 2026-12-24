@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::View::Snapshot_Of
 
-use super::*;
-
 pub(super) fn Fn(Store:&std::path::Path, Each:&Type) -> Result<Snapshot, String> {
 	let Known:Vec<&str> =
 		crate::Foundation::Family::All::Fn().iter().map(|One| One.Name).collect();
@@ -31,3 +29,5 @@ pub(super) fn Fn(Store:&std::path::Path, Each:&Type) -> Result<Snapshot, String>
 		Reads,
 	})
 }
+
+use super::*;

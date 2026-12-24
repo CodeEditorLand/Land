@@ -8,16 +8,6 @@
 //!
 //! - The panic is caught locally; panic text is not inspected.
 
-use std::panic::{AssertUnwindSafe, catch_unwind};
-
-use Operational::Context::Current::Fn as Current;
-
-use Operational::Context::Type::Struct as Type;
-
-use Operational::Context::With::Fn as With;
-
-use super::Named::Fn as Named;
-
 #[test]
 fn Fn() {
 	let Outer = Named("outer", 3);
@@ -53,3 +43,13 @@ fn Fn() {
 
 	assert_eq!(Current(), Type::Anonymous());
 }
+
+use std::panic::{AssertUnwindSafe, catch_unwind};
+
+use Operational::Context::Current::Fn as Current;
+
+use Operational::Context::Type::Struct as Type;
+
+use Operational::Context::With::Fn as With;
+
+use super::Named::Fn as Named;

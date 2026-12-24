@@ -4,11 +4,6 @@
 //!
 //! - `Fn` provides the `Event_Row` fixture.
 
-use LibraryStore::Lifecycle::Event;
-use LibraryStore::Lifecycle::StateFamily;
-use LibraryStore::Lifecycle::Transition;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 pub fn Fn(Module:&str, Name:&str) -> Event::Type {
 	Event::Type {
 		Line:2,
@@ -22,3 +17,8 @@ pub fn Fn(Module:&str, Name:&str) -> Event::Type {
 		Signature:String::from("run(): void"),
 	}
 }
+
+use LibraryStore::Lifecycle::Event;
+use LibraryStore::Lifecycle::StateFamily;
+use LibraryStore::Lifecycle::Transition;
+use crate::Support::Shared::Scratch::Fn as Scratch;

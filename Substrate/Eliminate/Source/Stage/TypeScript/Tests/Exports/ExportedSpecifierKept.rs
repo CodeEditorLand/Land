@@ -2,10 +2,6 @@
 //!
 //! `export { 1 }` is not valid syntax.
 
-use crate::Stage::TypeScript::*;
-
-use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;
-
 #[test]
 fn Fn() {
 	assert!(
@@ -13,3 +9,7 @@ fn Fn() {
 		"export specifier read must not inline"
 	);
 }
+
+use crate::Stage::TypeScript::*;
+
+use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;

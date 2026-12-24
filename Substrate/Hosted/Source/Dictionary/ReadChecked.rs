@@ -14,12 +14,12 @@
 //!   empty dictionary is `Dictionary_Missing`.
 //! - The shape error carries the `Checked::Fn` message without a path.
 
-use std::path::Path;
-
-use bbtree::unsync::BBTreeSet;
-
 /// Reads `Dictionary.json` and validates its `surfaces` array.
 pub fn Fn(Path:&Path) -> Result<BBTreeSet<String>, super::Error::Enum> {
 	super::Checked::Fn(&super::Value::Fn(Path)?)
 		.map_err(super::Error::Enum::Shape)
 }
+
+use std::path::Path;
+
+use bbtree::unsync::BBTreeSet;

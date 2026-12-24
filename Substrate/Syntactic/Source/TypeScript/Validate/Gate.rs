@@ -1,24 +1,5 @@
 //! # Syntactic::TypeScript::Validate::Gate: Gate
 
-use std::{
-	io::Write,
-	path::{Path, PathBuf},
-	sync::{Arc, Mutex},
-	time::{Duration, Instant},
-};
-use tsrs_ast::Diagnostic as Compiler_Diagnostic;
-use tsrs_core::P;
-use tsrs_diagnostics::Category;
-use tsrs_execute::{
-	execute,
-	tsc::{ReadWriteCloser, System},
-};
-use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
-
-use crate::TypeScript::Validate::Report::Struct as Report;
-use crate::TypeScript::Validate::Support::Run_Overlay::Fn as Run_Overlay;
-use crate::TypeScript::Validate::Support::Arguments::Fn as Arguments;
-
 /// Type-check one generated script and refuse every tsrs error with structured
 /// diagnostics filtered to the generated file.
 ///
@@ -99,3 +80,22 @@ pub fn Fn(Label:&str, Source:&str, Path:&Path) -> Result<(), String> {
 		Failures.join("; ")
 	))
 }
+
+use std::{
+	io::Write,
+	path::{Path, PathBuf},
+	sync::{Arc, Mutex},
+	time::{Duration, Instant},
+};
+use tsrs_ast::Diagnostic as Compiler_Diagnostic;
+use tsrs_core::P;
+use tsrs_diagnostics::Category;
+use tsrs_execute::{
+	execute,
+	tsc::{ReadWriteCloser, System},
+};
+use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
+
+use crate::TypeScript::Validate::Report::Struct as Report;
+use crate::TypeScript::Validate::Support::Run_Overlay::Fn as Run_Overlay;
+use crate::TypeScript::Validate::Support::Arguments::Fn as Arguments;

@@ -1,7 +1,5 @@
 //! # Tabular::Test::Address::Support::Scratch
 
-use Tabular::Storage::Address;
-
 pub fn Fn(Name:&str) -> std::path::PathBuf {
 	let Root = std::env::temp_dir()
 		.join(format!("TabularAddress-{Name}-{}.dir", std::process::id()));
@@ -14,3 +12,5 @@ pub fn Fn(Name:&str) -> std::path::PathBuf {
 
 	Root
 }
+
+use Tabular::Storage::Address;

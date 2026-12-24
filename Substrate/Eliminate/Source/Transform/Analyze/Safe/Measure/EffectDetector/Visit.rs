@@ -1,9 +1,5 @@
 //! # Eliminate::Transform::Analyze::Safe::Measure::EffectDetector::Visit: the effect walk
 
-use syn::{Expr, visit::Visit};
-
-use super::Struct;
-
 impl<'ast> Visit<'ast> for Struct {
 	fn visit_expr(&mut self, Node:&'ast Expr) {
 		match self.Pure {
@@ -25,3 +21,7 @@ impl<'ast> Visit<'ast> for Struct {
 		}
 	}
 }
+
+use syn::{Expr, visit::Visit};
+
+use super::Struct;

@@ -1,7 +1,5 @@
 //! # Connective::Test::Cfg::Cfg_Text_Round_Trips
 
-use Compositional::Cfg::Cfg::Struct as Cfg;
-
 #[test]
 fn Fn() {
 	let mut Original = Cfg::New();
@@ -20,3 +18,5 @@ fn Fn() {
 
 	assert_eq!(Parsed.Get("mode"), Some("fast"));
 }
+
+use Compositional::Cfg::Cfg::Struct as Cfg;

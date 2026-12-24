@@ -4,8 +4,6 @@
 //!
 //! - `Carried::New(<Identity>, <Item>)` keeps both fields unchanged.
 
-use Kernel::Carried::Struct as Carried;
-
 #[test]
 fn Fn() {
 	let One = Carried::New(String::from("id"), 2u32);
@@ -14,3 +12,5 @@ fn Fn() {
 
 	assert_eq!(One.Item, 2);
 }
+
+use Kernel::Carried::Struct as Carried;

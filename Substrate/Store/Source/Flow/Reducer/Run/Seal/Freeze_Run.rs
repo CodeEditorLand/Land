@@ -11,8 +11,6 @@
 //! - The lock is sealed against the freezes this run derived; a failed verify
 //!   rolls every stage back.
 
-use std::path::Path;
-
 /// Run the freeze pipeline and record the reduction.
 pub fn Fn(Store:&Path) -> Result<String, String> {
 	// One transaction for the whole pipeline: the lock is sealed
@@ -49,3 +47,5 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		Steps.join("; ")
 	))
 }
+
+use std::path::Path;

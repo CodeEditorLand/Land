@@ -4,8 +4,6 @@
 //!
 //! - `New(<Items>)` keeps the given items.
 
-use Kernel::Group::Struct as Group;
-
 #[test]
 fn Fn() {
 	let Item = Group::New(vec![String::from("x")]);
@@ -14,3 +12,5 @@ fn Fn() {
 
 	assert!(!Item.Is_Empty());
 }
+
+use Kernel::Group::Struct as Group;

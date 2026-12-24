@@ -1,5 +1,10 @@
 //! # Telemetry::Control::Metrics::Stats: Stats
 
+/// `(sent, failed)` raw HTTP posts since start.
+pub fn Fn() -> (u64, u64) {
+	(SENT.load(Ordering::Relaxed), FAILED.load(Ordering::Relaxed))
+}
+
 use std::{
 	collections::hash_map::DefaultHasher,
 	hash::{Hash, Hasher},
@@ -16,8 +21,3 @@ use std::{
 
 use crate::Telemetry::State::Counters::SENT::Const as SENT;
 use crate::Telemetry::State::Counters::FAILED::Const as FAILED;
-
-/// `(sent, failed)` raw HTTP posts since start.
-pub fn Fn() -> (u64, u64) {
-	(SENT.load(Ordering::Relaxed), FAILED.load(Ordering::Relaxed))
-}

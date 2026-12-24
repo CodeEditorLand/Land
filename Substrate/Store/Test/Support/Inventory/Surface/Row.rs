@@ -4,11 +4,6 @@
 //!
 //! - `Fn` provides the `Row` fixture.
 
-use std::path::Path;
-use LibraryStore::Inventory::Mechanism;
-use LibraryStore::Inventory::Surface;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 pub fn Fn() -> Surface::Type {
 	Surface::Type {
 		Derivation:String::from("test"),
@@ -39,3 +34,8 @@ pub fn Fn() -> Surface::Type {
 		Status:String::from("Derived"),
 	}
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::Mechanism;
+use LibraryStore::Inventory::Surface;
+use crate::Support::Shared::Scratch::Fn as Scratch;

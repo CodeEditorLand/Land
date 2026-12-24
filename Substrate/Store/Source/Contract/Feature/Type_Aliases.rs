@@ -1,7 +1,5 @@
 //! # LibraryStore::Contract::Feature::Type_Aliases
 
-use super::*;
-
 /// Meaning-aware aliases: a capability id that has no declaration of its own
 /// name maps to the VSCode type that carries the same meaning.
 pub const Const:&[(&str, &[&str])] = &[
@@ -15,3 +13,5 @@ pub const Const:&[(&str, &[&str])] = &[
 		&["IWindowsMainService", "IWindowState", "IWindowConfiguration"],
 	),
 ];
+
+use super::*;

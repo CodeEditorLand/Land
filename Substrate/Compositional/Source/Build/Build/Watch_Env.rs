@@ -1,7 +1,5 @@
 //! # Build::Build::Watch_Env: Build::Watch_Env
 
-use super::Struct as Build;
-
 impl Build {
 	/// Add a watched environment name, ignoring a duplicate.
 	pub fn Watch_Env(&mut self, Name:&str) -> &mut Self {
@@ -12,3 +10,5 @@ impl Build {
 		self
 	}
 }
+
+use super::Struct as Build;

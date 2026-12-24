@@ -11,8 +11,6 @@
 //!
 //! - Only comments separated by whitespace and at most one newline.
 
-use super::super::Entry;
-
 /// Extend each entry over the comments the parser attached to it: the
 /// comment-only lines directly above it (leading) and a same-line comment
 /// after it (trailing), so comments travel with the key they document.
@@ -91,3 +89,5 @@ pub fn Fn(
 		}
 	}
 }
+
+use super::super::Entry;

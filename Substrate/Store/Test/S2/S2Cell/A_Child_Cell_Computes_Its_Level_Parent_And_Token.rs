@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `A_Child_Cell_Computes_Its_Level_Parent_And_Token` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::S2;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Root = (1u64 << 60) | (0u64 << 61);
@@ -52,3 +48,7 @@ fn Fn() {
 
 	assert!(S2::Family::Cell::Validate(Path::new(""), &Each).is_ok());
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::S2;
+use crate::Support::Shared::Scratch::Fn as Scratch;

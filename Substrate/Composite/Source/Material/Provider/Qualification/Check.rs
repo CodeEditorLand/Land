@@ -1,8 +1,5 @@
 //! # Composite::Material::Provider::Qualification::Check: Qualification::Check
 
-use super::Struct as Qualification;
-use crate::Vocabulary::Catalogue::Division::Enum as Division;
-
 impl Qualification {
 	/// Check that the operation is a real Division/Operation and evidence is
 	/// named.
@@ -39,3 +36,6 @@ impl Qualification {
 		Ok(())
 	}
 }
+
+use super::Struct as Qualification;
+use crate::Vocabulary::Catalogue::Division::Enum as Division;

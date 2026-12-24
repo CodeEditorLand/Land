@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `keys_collect_includes_consumer_rows` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Projection::Consumer::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("keys");
@@ -39,3 +36,6 @@ fn Fn() {
 		)
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Projection::Consumer::Row::Fn as Row;

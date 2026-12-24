@@ -11,8 +11,6 @@
 //!
 //! - Does not interpret a schema version or choose its canonical profile.
 
-use super::Type;
-
 impl Type {
 	/// The schema this number names, or none when it names one this context
 	/// has not defined.
@@ -24,3 +22,5 @@ impl Type {
 		}
 	}
 }
+
+use super::Type;

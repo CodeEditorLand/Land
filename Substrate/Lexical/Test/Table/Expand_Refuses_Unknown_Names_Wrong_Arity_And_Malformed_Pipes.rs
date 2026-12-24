@@ -1,14 +1,5 @@
 //! # Lexical::Test::Table::Expand_Refuses_Unknown_Names_Wrong_Arity_And_Malformed_Pipes
 
-use proc_macro2::TokenStream;
-use Lexical::{
-	Lexeme::Render,
-	Pipeline::{Compile, Expand, Table},
-};
-
-use crate::Support::Pieces::Fn as Pieces;
-use crate::Support::CompileSource::Fn as Compile_Source;
-
 #[test]
 fn Fn() {
 	let Table = Compile_Source(
@@ -93,3 +84,12 @@ fn Fn() {
 
 	assert!(Bare.contains("takes one shape call"), "{Bare}");
 }
+
+use proc_macro2::TokenStream;
+use Lexical::{
+	Lexeme::Render,
+	Pipeline::{Compile, Expand, Table},
+};
+
+use crate::Support::Pieces::Fn as Pieces;
+use crate::Support::CompileSource::Fn as Compile_Source;

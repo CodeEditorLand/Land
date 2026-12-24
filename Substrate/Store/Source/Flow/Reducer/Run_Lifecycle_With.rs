@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Reducer::Run_Lifecycle_With
 
-use super::*;
-
 /// Dispatch the `Lifecycle: Which` reducers with the phase's context rules:
 /// `Owner` is the store's own identity, `Connection` the connection id for
 /// `Connected`/`Disconnected`.
@@ -35,3 +33,5 @@ pub fn Fn(
 		Ok(Ran)
 	})
 }
+
+use super::*;

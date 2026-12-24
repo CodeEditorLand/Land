@@ -4,12 +4,6 @@
 //!
 //! - `Fn` provides the `Export_Row` fixture.
 
-use std::path::Path;
-use LibraryStore::Build::Check;
-use LibraryStore::Interface::Dialect;
-use LibraryStore::Interface::Export;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 /// One export row for the named dialect and operation.
 pub fn Fn(ID:&str, Dialect:&str, Operation:&str) -> Export::Type {
 	let Record = Composite::Vocabulary::Export::Export::Struct::New(
@@ -28,3 +22,9 @@ pub fn Fn(ID:&str, Dialect:&str, Operation:&str) -> Export::Type {
 
 	Export::From_Export::Fn(&Record)
 }
+
+use std::path::Path;
+use LibraryStore::Build::Check;
+use LibraryStore::Interface::Dialect;
+use LibraryStore::Interface::Export;
+use crate::Support::Shared::Scratch::Fn as Scratch;

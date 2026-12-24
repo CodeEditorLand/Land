@@ -1,9 +1,5 @@
 //! # Syntactic::TypeScript::Model::Source::Collisions: Collisions
 
-use std::collections::BTreeSet;
-
-use crate::TypeScript::Model::Declare::Kind::Enum as Kind;
-
 impl super::Struct {
 	/// Refuse duplicate declarations in the parsed module.
 	///
@@ -26,3 +22,7 @@ impl super::Struct {
 		Ok(())
 	}
 }
+
+use std::collections::BTreeSet;
+
+use crate::TypeScript::Model::Declare::Kind::Enum as Kind;

@@ -9,10 +9,6 @@
 //!
 //! - One recipe arm; the dispatcher is `Projector::Render::Fn`.
 
-use std::path::Path;
-
-use crate::Build::Model;
-
 /// Renders the `Changes` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
 	let Rows = S!(crate::Knowledge::Change::Read(Store) |> Default);
@@ -32,3 +28,7 @@ pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
 
 	Ok(Model::Changes::Fn(Element, "working-tree", &Rows))
 }
+
+use std::path::Path;
+
+use crate::Build::Model;

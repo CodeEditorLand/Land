@@ -1,8 +1,5 @@
 //! # Graph::Structure::Cell::Check: Cell::Check
 
-use super::Struct as Cell;
-use bbtree::unsync::BBTreeSet;
-
 impl Cell {
 	/// Check that the cell is named and its ports and attributes are unique.
 	pub fn Check(&self) -> Result<(), String> {
@@ -57,3 +54,6 @@ impl Cell {
 		Ok(())
 	}
 }
+
+use super::Struct as Cell;
+use bbtree::unsync::BBTreeSet;

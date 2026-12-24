@@ -1,15 +1,11 @@
 //! # LibraryStore::Build::Emit::Port
 
-use super::*;
-
 /// The lifecycle port and its generated machine as Rust tokens: the port id,
 /// the lifecycle id, the hooks const and the transition table, rendered by the
 /// same `quote!` + `prettyplease` emitter as the route tables. A procedure's
 /// logic is emitted from the port and its machine rows - declarative, stored,
 /// and hooked into by further transitions.
 pub fn Fn(One:&crate::Workflow::Port::Type) -> Result<String, String> {
-	use quote::quote;
-
 	let ID = &One.ID;
 
 	let Lifecycle = &One.Lifecycle;
@@ -37,5 +33,9 @@ pub fn Fn(One:&crate::Workflow::Port::Type) -> Result<String, String> {
 		pub const TRANSITION:&[(&str, &str, &str, &str)] = &[ #(#Transition),* ];
 	};
 
+	use quote::quote;
+
 	Render::Fn(Tokens)
 }
+
+use super::*;

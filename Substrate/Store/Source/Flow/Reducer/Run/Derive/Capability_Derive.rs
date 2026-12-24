@@ -10,8 +10,6 @@
 //!
 //! - Runs inside the caller's transaction (`Family::Txn`).
 
-use std::path::Path;
-
 /// Derive Capability rows and record the reduction.
 pub fn Fn(Store:&Path) -> Result<String, String> {
 	let Rows = crate::Contract::Capability::Derive::Fn(Store)?;
@@ -36,3 +34,5 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		Seq
 	))
 }
+
+use std::path::Path;

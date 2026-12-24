@@ -1,10 +1,5 @@
 //! # Composite::Structure::Atlas::Node::Check: Node::Check
 
-use std::collections::{BTreeMap, BTreeSet};
-
-use super::Struct as Node;
-use crate::Structure::Atlas::Attributes::Fn as Attributes;
-
 impl Node {
 	/// Check the node's own shape.
 	pub fn Check(&self) -> Result<(), String> {
@@ -63,3 +58,8 @@ impl Node {
 		Ok(())
 	}
 }
+
+use std::collections::{BTreeMap, BTreeSet};
+
+use super::Struct as Node;
+use crate::Structure::Atlas::Attributes::Fn as Attributes;

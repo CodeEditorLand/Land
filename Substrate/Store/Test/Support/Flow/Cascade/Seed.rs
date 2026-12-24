@@ -4,9 +4,6 @@
 //!
 //! - `Fn` provides the `Seed` fixture.
 
-use LibraryStore::Flow::Connection;
-use super::Reducer_Row::Fn as Reducer_Row;
-
 pub fn Fn(At:&std::path::Path) {
 	LibraryStore::Flow::Reducer::Write(
 		At,
@@ -17,3 +14,6 @@ pub fn Fn(At:&std::path::Path) {
 	)
 	.expect("write reducers");
 }
+
+use LibraryStore::Flow::Connection;
+use super::Reducer_Row::Fn as Reducer_Row;

@@ -14,10 +14,6 @@
 //!   absence.
 //! - No external scanner.
 
-use std::path::Path;
-
-use bbtree::unsync::BBTreeMap;
-
 Family! {
 
 	Manifest,
@@ -79,3 +75,6 @@ pub struct Report {
 	pub Missing_Tokens:Vec<String>,
 }
 
+use std::path::Path;
+
+use bbtree::unsync::BBTreeMap;

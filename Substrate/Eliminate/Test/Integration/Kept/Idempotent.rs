@@ -14,10 +14,6 @@
 //! - Does not compile the second-pass input separately; only the first-pass
 //!   output is compiled.
 
-use Eliminate::Contract::Options;
-
-use Eliminate::Transform;
-
 /// Assert the transform is idempotent and its first-pass output compiles.
 #[test]
 fn Idempotent() {
@@ -42,3 +38,7 @@ fn Idempotent() {
 
 	crate::Support::CompileSupport::Compile::Fn(&Code, "Idempotent__Idempotent");
 }
+
+use Eliminate::Contract::Options;
+
+use Eliminate::Transform;

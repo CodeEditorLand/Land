@@ -15,8 +15,6 @@
 //! - One rule, one place; no caller-specific order.
 //! - Child processes with their own working directory can run the result.
 
-use std::path::Path;
-
 /// Resolve one workspace binary under `Root` for a release or debug build.
 pub fn Fn(Name:&str, Root:&Path, Release:bool) -> String {
 	let Order:[&str; 2] = match Release {
@@ -48,3 +46,5 @@ pub fn Fn(Name:&str, Root:&Path, Release:bool) -> String {
 
 	Name.to_string()
 }
+
+use std::path::Path;

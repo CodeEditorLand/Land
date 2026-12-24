@@ -1,5 +1,15 @@
 //! # Lexical::Lexeme::Piece::Tree::Group: Group
 
+/// A delimited group of pieces.
+#[derive(Debug, Clone)]
+pub struct Struct {
+	/// The delimiter pair.
+	pub Delimiter:Delimiter,
+
+	/// The pieces inside the delimiters.
+	pub Pieces:Vec<Piece>,
+}
+
 use proc_macro2::{
 	Delimiter as Pm_Delimiter,
 	Group as Pm_Group,
@@ -13,13 +23,3 @@ use proc_macro2::{
 
 use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
 use crate::Lexeme::Piece::Enum as Piece;
-
-/// A delimited group of pieces.
-#[derive(Debug, Clone)]
-pub struct Struct {
-	/// The delimiter pair.
-	pub Delimiter:Delimiter,
-
-	/// The pieces inside the delimiters.
-	pub Pieces:Vec<Piece>,
-}

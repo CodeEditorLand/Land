@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `Transition_Refuses_Bad_Kinds_Self_Edge_And_Digest` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::Provider;
-use LibraryStore::Lifecycle::Transition;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let mut Each = Transition::Defaults().remove(0);
@@ -33,3 +28,8 @@ fn Fn() {
 
 	assert!(Transition::Validate(Path::new(""), &Each).is_err());
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::Provider;
+use LibraryStore::Lifecycle::Transition;
+use crate::Support::Shared::Scratch::Fn as Scratch;

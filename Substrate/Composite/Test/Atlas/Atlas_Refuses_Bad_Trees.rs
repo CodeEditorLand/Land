@@ -1,9 +1,5 @@
 //! # Composite::Test::Atlas::Atlas_Refuses_Bad_Trees
 
-use Composite::Structure::Atlas::{Atlas::Struct as Atlas, Node::Struct as Node};
-
-use crate::Support::Sample::Fn as Sample;
-
 #[test]
 fn Fn() {
 	let Root = Node::New("Land", "Workspace", None, &[]);
@@ -49,3 +45,7 @@ fn Fn() {
 		"duplicate attribute must be refused"
 	);
 }
+
+use Composite::Structure::Atlas::{Atlas::Struct as Atlas, Node::Struct as Node};
+
+use crate::Support::Sample::Fn as Sample;

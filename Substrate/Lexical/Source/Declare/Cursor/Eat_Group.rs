@@ -1,8 +1,5 @@
 //! # Lexical::Declare::Cursor::Eat_Group: Eat_Group
 
-use crate::Lexeme::Piece::Tree::Group::Struct as Group;
-use crate::Lexeme::Piece::Enum as Piece;
-
 impl<'a> super::Struct<'a> {
 	/// Consume the next piece when it is a group, with its delimiter.
 	pub fn Eat_Group(&mut self) -> Option<&'a Group> {
@@ -17,3 +14,6 @@ impl<'a> super::Struct<'a> {
 		}
 	}
 }
+
+use crate::Lexeme::Piece::Tree::Group::Struct as Group;
+use crate::Lexeme::Piece::Enum as Piece;

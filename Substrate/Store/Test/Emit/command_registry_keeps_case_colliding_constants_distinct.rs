@@ -4,13 +4,6 @@
 //!
 //! - `Fn` pins the `command_registry_keeps_case_colliding_constants_distinct` case as authored.
 
-use LibraryStore::Contract::Capability::Type as Capability;
-use LibraryStore::Contract::Composition::Type as Composition;
-use LibraryStore::Build::Emit;
-use LibraryStore::Flow::Rail::Type as Rail;
-use LibraryStore::Projection::Subscription::Type as Subscription;
-use crate::Support::Build::Emit::Command_Row::Fn as Command_Row;
-
 #[test]
 fn Fn() {
 	let Rows = vec![
@@ -62,3 +55,10 @@ fn Fn() {
 		"constants collide case-insensitively: {Names:?}"
 	);
 }
+
+use LibraryStore::Contract::Capability::Type as Capability;
+use LibraryStore::Contract::Composition::Type as Composition;
+use LibraryStore::Build::Emit;
+use LibraryStore::Flow::Rail::Type as Rail;
+use LibraryStore::Projection::Subscription::Type as Subscription;
+use crate::Support::Build::Emit::Command_Row::Fn as Command_Row;

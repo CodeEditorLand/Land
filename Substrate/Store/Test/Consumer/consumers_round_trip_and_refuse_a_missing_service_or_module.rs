@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `consumers_round_trip_and_refuse_a_missing_service_or_module` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Projection::Consumer::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("round");
@@ -49,3 +46,6 @@ fn Fn() {
 		"a consumer needs a module"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Projection::Consumer::Row::Fn as Row;

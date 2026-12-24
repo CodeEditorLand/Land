@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `selection_derive_reducer_writes_the_active_selection_and_a_reduction` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("reducer");
@@ -57,3 +55,5 @@ fn Fn() {
 		"a reduction row was appended: {Reductions:?}"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Check::One
 
-use super::*;
-
 pub(super) fn Fn(Check:&str, Subject:&str, Severity:&str, Message:&str) -> Diagnostic::Struct {
 	Diagnostic::Struct {
 		Check:Check.to_string(),
@@ -15,3 +13,5 @@ pub(super) fn Fn(Check:&str, Subject:&str, Severity:&str, Message:&str) -> Diagn
 		Subject:Subject.to_string(),
 	}
 }
+
+use super::*;

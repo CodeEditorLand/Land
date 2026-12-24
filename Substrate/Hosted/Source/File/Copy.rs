@@ -11,8 +11,6 @@
 //!
 //! - Does not preserve permissions metadata beyond `std::fs::copy`.
 
-use std::path::Path;
-
 /// Copies `From` to `To`, creating the destination parent.
 pub fn Fn(From:&Path, To:&Path) -> Result<(), String> {
 	if let Some(Parent) = To.parent() {
@@ -24,3 +22,5 @@ pub fn Fn(From:&Path, To:&Path) -> Result<(), String> {
 
 	std::fs::copy(From, To).map(|_| ()).map_err(|Error| Error.to_string())
 }
+
+use std::path::Path;

@@ -10,8 +10,6 @@
 //!
 //! - Requires `Recursor: Recursor<Fact>`.
 
-use super::Struct;
-
 impl<Recursor, Fact> Struct<Recursor, Fact>
 where
 	Recursor: crate::Recursor::Recursor<Fact>,
@@ -21,3 +19,5 @@ where
 		self.Recursor.Apply(self.Fact)
 	}
 }
+
+use super::Struct;

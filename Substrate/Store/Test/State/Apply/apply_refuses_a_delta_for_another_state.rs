@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `apply_refuses_a_delta_for_another_state` case as authored.
 
-use LibraryStore::Lifecycle::Delta;
-use LibraryStore::Lifecycle::State;
-use crate::Support::Lifecycle::State::Start::Fn as Start;
-use crate::Support::Lifecycle::State::Step::Fn as Step;
-
 #[test]
 fn Fn() {
 	let One = Start();
@@ -19,3 +14,8 @@ fn Fn() {
 
 	assert!(State::Apply::Fn(&One, &Other).is_err());
 }
+
+use LibraryStore::Lifecycle::Delta;
+use LibraryStore::Lifecycle::State;
+use crate::Support::Lifecycle::State::Start::Fn as Start;
+use crate::Support::Lifecycle::State::Step::Fn as Step;

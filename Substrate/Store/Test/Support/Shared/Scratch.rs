@@ -6,8 +6,6 @@
 //!   `<temp>/land-store-<Name>-<pid>.redb` path after removing any leftover
 //!   file at that path.
 
-use std::path::PathBuf;
-
 /// A fresh, non-existent store path for a test.
 pub fn Fn(Name:&str) -> PathBuf {
 	let At = std::env::temp_dir()
@@ -17,3 +15,5 @@ pub fn Fn(Name:&str) -> PathBuf {
 
 	At
 }
+
+use std::path::PathBuf;

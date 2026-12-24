@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::S2::Address::Query::Shapes_In
 
-use crate::Inventory::S2;
-
 /// The shapes whose path cell lies inside `Cell`.
 pub fn Fn<'a>(
 	Shapes:&'a [S2::Family::Shape::Type],
@@ -10,3 +8,5 @@ pub fn Fn<'a>(
 ) -> Vec<&'a S2::Family::Shape::Type> {
 	Spatial::Query::Filter::In::Fn(Shapes, Cell)
 }
+
+use crate::Inventory::S2;

@@ -4,11 +4,6 @@
 //!
 //! - A max of 0 returns `Unsettled` with pass count 0 and the initial state.
 
-use Kernel::Fix::{
-	Error::Enum as Fix_Error,
-	Run::Fn as Fix,
-};
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -16,3 +11,8 @@ fn Fn() {
 		Err(Fix_Error::Unsettled { Passes:0, State:7 })
 	);
 }
+
+use Kernel::Fix::{
+	Error::Enum as Fix_Error,
+	Run::Fn as Fix,
+};

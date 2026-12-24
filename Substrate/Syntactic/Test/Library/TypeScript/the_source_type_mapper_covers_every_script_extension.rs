@@ -1,13 +1,7 @@
 //! # Syntactic::Test::Library::the_source_type_mapper_covers_every_script_extension
 
-use std::path::Path;
-
-use crate::Support::Walk::Fn as Walk;
-
 #[test]
 fn Fn() {
-	use Syntactic::TypeScript::SourceType;
-
 	assert!(
 		SourceType::Fn::Fn(Path::new("A.ts"))
 			.is_some_and(|Each| Each.is_typescript())
@@ -47,4 +41,10 @@ fn Fn() {
 	);
 
 	assert!(SourceType::Fn::Fn(Path::new("A.zzz")).is_none());
+
+	use Syntactic::TypeScript::SourceType;
 }
+
+use std::path::Path;
+
+use crate::Support::Walk::Fn as Walk;

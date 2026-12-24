@@ -1,5 +1,9 @@
 //! # Eliminate::Test::Integration::Support::CompileSupport::ScratchDir::At: The directory path this guard owns.
 
+impl super::Struct {
+pub fn At(&self) -> &std::path::Path { &self.0 }
+}
+
 use Eliminate::Contract::Options;
 use Eliminate::Transform;
 
@@ -11,7 +15,3 @@ use crate::Support::TransformSupport::AssertUnchanged::Fn as assert_unchanged;
 use crate::Support::CompileSupport::Compile::Fn as Compile;
 use crate::Support::CompileSupport::AssertEliminatesAndCompiles::Fn as assert_eliminates_and_compiles;
 use crate::Support::CompileSupport::AssertUnchangedAndCompiles::Fn as assert_unchanged_and_compiles;
-
-impl super::Struct {
-pub fn At(&self) -> &std::path::Path { &self.0 }
-}

@@ -23,8 +23,6 @@
 //!   candidate fails to parse.
 //! - Does not validate types; parse success is the only check here.
 
-use crate::Contract::{Options, Result};
-
 /// Inline single-use bindings without reformatting the file.
 ///
 /// # Errors
@@ -44,7 +42,6 @@ pub mod Counted;
 
 #[cfg(test)]
 mod Tests {
-	use super::*;
 
 	/// The inlined text keeps the author's tabs and newlines.
 	#[test]
@@ -218,4 +215,8 @@ mod Tests {
 			Some("fn f() {\n	// why\n	g(5);\n}\n".to_string())
 		);
 	}
+
+	use super::*;
 }
+
+use crate::Contract::{Options, Result};

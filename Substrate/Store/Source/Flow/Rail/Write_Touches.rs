@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Rail::Write_Touches
 
-use super::*;
-
 /// Append (upsert) touches to the journal.
 ///
 /// Inside an active transaction (the cascade runs reducers in one) the touches
@@ -18,3 +16,5 @@ pub fn Fn(Store:&Path, Row:&[Touch]) -> Result<usize, String> {
 
 	crate::Foundation::Family::Write_Encoded::Fn(Store, Table::Structure::Flow::Touch::Const, &Encoded)
 }
+
+use super::*;

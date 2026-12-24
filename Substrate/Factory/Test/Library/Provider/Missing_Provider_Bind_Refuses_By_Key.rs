@@ -4,8 +4,6 @@
 //!
 //! - A missing provider key MUST be refused naming the key.
 
-use crate::Support::Flags::Struct as Flags;
-
 #[test]
 fn Fn() {
 	let Why = Factory::Expand::WithProvider::Fn(
@@ -23,3 +21,5 @@ fn Fn() {
 
 	assert!(Why.contains("absent"), "{Why}");
 }
+
+use crate::Support::Flags::Struct as Flags;

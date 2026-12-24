@@ -9,10 +9,6 @@
 //!
 //! - Each recipe arm lives in its own leaf module; this file only dispatches.
 
-use std::path::Path;
-
-use super::Recipe;
-
 pub mod Inventory;
 
 pub mod Lifecycle;
@@ -80,3 +76,7 @@ pub fn Fn(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 
 	Ok(Text)
 }
+
+use std::path::Path;
+
+use super::Recipe;

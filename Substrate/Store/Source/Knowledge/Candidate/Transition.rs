@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::Candidate::Transition
 
-use super::*;
-
 /// Move one candidate to a new status (`Admitted`, `Refused`, `Retired`);
 /// returns the row. Admission is a separate actor's act, recorded here.
 pub fn Fn(
@@ -31,3 +29,5 @@ pub fn Fn(
 
 	Ok(One)
 }
+
+use super::*;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::Concept::Families_Without_Concept
 
-use super::*;
-
 /// The families that have no `Concept` row naming them.
 pub fn Fn(
 	Store:&std::path::Path,
@@ -25,3 +23,5 @@ pub fn Fn(
 
 	Ok(Out)
 }
+
+use super::*;

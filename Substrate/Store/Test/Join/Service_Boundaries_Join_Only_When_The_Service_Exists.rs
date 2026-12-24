@@ -4,13 +4,6 @@
 //!
 //! - `Fn` pins the `Service_Boundaries_Join_Only_When_The_Service_Exists` case as authored.
 
-use std::path::Path;
-use LibraryStore::Contract::Command;
-use LibraryStore::Contract::Proxy;
-use LibraryStore::Contract::Route;
-use LibraryStore::Contract::Schema;
-use LibraryStore::Contract::Service;
-
 #[test]
 fn Fn() {
 	let Boundary = LibraryStore::Interface::Boundary::Type {
@@ -74,3 +67,10 @@ fn Fn() {
 
 	assert_eq!(Rows[0].Owner, "StatusbarService");
 }
+
+use std::path::Path;
+use LibraryStore::Contract::Command;
+use LibraryStore::Contract::Proxy;
+use LibraryStore::Contract::Route;
+use LibraryStore::Contract::Schema;
+use LibraryStore::Contract::Service;

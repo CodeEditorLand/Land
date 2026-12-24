@@ -10,8 +10,6 @@
 //!
 //! - Delegates field parsing to `ParseFields::Fn`.
 
-use Lexical::Lexeme::Piece::Enum as Piece;
-
 /// Parse one `Kind Name { Field: value, ... }` body.
 pub fn Fn(Pieces:&[Piece]) -> Result<super::Struct, String> {
 	let Significant:Vec<&Piece> = Pieces
@@ -63,3 +61,5 @@ pub fn Fn(Pieces:&[Piece]) -> Result<super::Struct, String> {
 		Name,
 	})
 }
+
+use Lexical::Lexeme::Piece::Enum as Piece;

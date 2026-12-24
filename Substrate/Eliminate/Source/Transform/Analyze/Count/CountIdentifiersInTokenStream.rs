@@ -1,7 +1,5 @@
 //! # Eliminate::Transform::Analyze::Count::CountIdentifiersInTokenStream: count a macro token stream
 
-use proc_macro2::{TokenStream, TokenTree};
-
 /// Count the identifiers in a macro's token stream, descending into groups.
 pub(super) fn Fn(Tokens:&TokenStream, Target:&str) -> usize {
 	let mut Count = 0;
@@ -29,3 +27,5 @@ pub(super) fn Fn(Tokens:&TokenStream, Target:&str) -> usize {
 
 	Count
 }
+
+use proc_macro2::{TokenStream, TokenTree};

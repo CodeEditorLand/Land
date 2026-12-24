@@ -5,10 +5,6 @@
 //! - The S2 domain lexicon is authored only as a local fixture in these tests
 //!   and its shapes expand to the `::s2rst::s2` calls.
 
-use Factory::Expand;
-
-use crate::Support::Has::Fn as Has;
-
 #[test]
 fn Fn() {
 	let Local = Factory::Local::Compile::Fn(r#"
@@ -113,3 +109,7 @@ fn f(Lat:f64, Lng:f64, Token:&str, Region:&dyn ::s2rst::s2::Region, Point: ::s2r
 	);
 	assert!(!Out.contains("V!("), "{Out}");
 }
+
+use Factory::Expand;
+
+use crate::Support::Has::Fn as Has;

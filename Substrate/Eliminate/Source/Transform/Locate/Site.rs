@@ -13,10 +13,6 @@
 //!   with it must handle the out-of-range value.
 //! - Does not report whether the read is inside a loop or closure.
 
-use syn::Stmt;
-
-use crate::Transform::Analyze::Count;
-
 /// The index of the first statement that reads `Target`.
 pub fn Fn(Stmts:&[Stmt], Target:&str) -> usize {
 	for (Index, Statement) in Stmts.iter().enumerate() {
@@ -31,3 +27,7 @@ pub fn Fn(Stmts:&[Stmt], Target:&str) -> usize {
 
 	Stmts.len()
 }
+
+use syn::Stmt;
+
+use crate::Transform::Analyze::Count;

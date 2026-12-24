@@ -1,7 +1,5 @@
 //! # Syntactic::Summary::Item: Item
 
-use serde::{Deserialize, Serialize};
-
 /// One declaration.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
@@ -13,3 +11,5 @@ pub struct Struct {
 	/// `impl`).
 	pub Name:String,
 }
+
+use serde::{Deserialize, Serialize};

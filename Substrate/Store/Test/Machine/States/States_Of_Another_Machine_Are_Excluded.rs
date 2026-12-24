@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `States_Of_Another_Machine_Are_Excluded` case as authored.
 
-use LibraryStore::Lifecycle::Machine;
-use crate::Support::Lifecycle::Machine::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let Rows = vec![
@@ -45,3 +42,6 @@ fn Fn() {
 
 	assert!(Machine::States::Fn(&Rows, "Unknown").is_empty());
 }
+
+use LibraryStore::Lifecycle::Machine;
+use crate::Support::Lifecycle::Machine::Row::Fn as Row;

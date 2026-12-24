@@ -10,8 +10,6 @@
 //!
 //! - Falls back to the unchanged range on a splice failure.
 
-use super::super::Container;
-
 /// Rewrite one range of the source, handling containers at this level.
 pub fn Fn(
 	Source:&str,
@@ -51,3 +49,5 @@ pub fn Fn(
 	Hosted::Text::Splice::Fn(Range, &Edits)
 		.unwrap_or_else(|_| Range.to_string())
 }
+
+use super::super::Container;

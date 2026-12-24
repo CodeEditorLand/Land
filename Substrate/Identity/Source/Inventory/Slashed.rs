@@ -9,7 +9,7 @@
 //!
 //! - Replaces `\\` with `/`; no canonicalisation.
 
-use std::path::Path;
-
 /// One absolute path as identity text: `/` separators on every platform.
 pub(super) fn Fn(At:&Path) -> String { At.to_string_lossy().replace('\\', "/") }
+
+use std::path::Path;

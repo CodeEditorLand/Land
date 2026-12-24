@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Family::Has_Row
 
-use super::*;
-
 /// Whether one row exists in a table by key: a direct lookup, not a full read.
 /// Transaction-aware like `Read_Rows`.
 pub fn Fn(
@@ -45,3 +43,5 @@ pub fn Fn(
 
 	Ok(Found)
 }
+
+use super::*;

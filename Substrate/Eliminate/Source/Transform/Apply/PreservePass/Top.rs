@@ -1,17 +1,5 @@
 //! # Eliminate::Transform::Apply::PreservePass::Top: inline a private top-level const
 
-use syn::visit::Visit;
-
-use crate::Contract::Options;
-
-use crate::Transform::Analyze::Safe;
-use crate::Transform::Locate::Span;
-
-use super::Locator;
-use super::Splice;
-
-use super::super::PreservePass::Occurrences;
-
 /// Inline a private top-level `const` used once in the file, or report none.
 ///
 /// The count is over identifier tokens in the whole source: a macro token
@@ -109,3 +97,15 @@ pub(super) fn Fn(
 
 	None
 }
+
+use syn::visit::Visit;
+
+use crate::Contract::Options;
+
+use crate::Transform::Analyze::Safe;
+use crate::Transform::Locate::Span;
+
+use super::Locator;
+use super::Splice;
+
+use super::super::PreservePass::Occurrences;

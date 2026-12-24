@@ -1,9 +1,5 @@
 //! # Constructive::Emit::Cfg::Emit_Cfg_Flags: emit cfg flags from the store
 
-use std::path::Path;
-
-use Compositional::Build::Build::Struct as Build;
-
 /// Emit cfg flags from the store's rails and subscriptions.
 pub fn Fn(
 	Directives:&mut Build,
@@ -119,3 +115,7 @@ pub fn Fn(
 
 	Ok(())
 }
+
+use std::path::Path;
+
+use Compositional::Build::Build::Struct as Build;

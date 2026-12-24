@@ -9,8 +9,6 @@
 //!
 //! - One import block only.
 
-use crate::Blank::TypeScript::Transform::Fn as Transform;
-
 #[test]
 fn Fn() {
 	let Source = "import {\n\tA,\n\tB\n} from \"./x\";\nconst C = 1;\n";
@@ -20,3 +18,5 @@ fn Fn() {
 		"import {\n\tA,\n\tB\n} from \"./x\";\n\nconst C = 1;\n"
 	);
 }
+
+use crate::Blank::TypeScript::Transform::Fn as Transform;

@@ -1,10 +1,5 @@
 //! # Connective::Test::Build::Merge_Keeps_This_Records_Order_And_Replaces_Overlapping_Values
 
-use Compositional::{
-	Build::Build::Struct as Build,
-	Cfg::Cfg::Struct as Cfg,
-};
-
 #[test]
 fn Fn() {
 	let mut Left = Build::New();
@@ -69,3 +64,8 @@ fn Fn() {
 
 	assert_eq!(Left.Warning, vec!["left warning", "right warning"]);
 }
+
+use Compositional::{
+	Build::Build::Struct as Build,
+	Cfg::Cfg::Struct as Cfg,
+};

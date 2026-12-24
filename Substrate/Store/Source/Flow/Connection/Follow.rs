@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Connection::Follow
 
-use super::*;
-
 /// Follow the outgoing `Compose` and `After` edges of `From`: each `To` runs
 /// through `Reducer::Run` in `Order` inside one transaction, so a failing edge
 /// rolls the whole unit back. `Before` edges are returned by `Of_Kind` for a
@@ -32,3 +30,5 @@ pub fn Fn(
 		Ok(Ran)
 	})
 }
+
+use super::*;

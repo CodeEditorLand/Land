@@ -5,10 +5,6 @@
 //! - `File(<Relative>, <Text>)` writes `<Text>` to `<Root>/<Relative>`, creating
 //!   parents as needed, and returns the path.
 
-use std::path::PathBuf;
-
-use super::Struct;
-
 impl Struct {
 	/// Write `<Text>` to `<Root>/<Relative>`, creating parents as needed, and
 	/// return the path.
@@ -28,3 +24,7 @@ impl Struct {
 		At
 	}
 }
+
+use std::path::PathBuf;
+
+use super::Struct;

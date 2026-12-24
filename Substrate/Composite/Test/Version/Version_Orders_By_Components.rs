@@ -1,7 +1,5 @@
 //! # Composite::Test::Version::Version_Orders_By_Components
 
-use Composite::Vocabulary::Version::Version::Struct as Version;
-
 #[test]
 fn Fn() {
 	let A = Version::Parse("0.1").expect("parse");
@@ -30,3 +28,5 @@ fn Fn() {
 
 	assert_eq!(vec![A, C, D, E], Sorted);
 }
+
+use Composite::Vocabulary::Version::Version::Struct as Version;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Reference::Defaults_Decl
 
-use super::*;
-
 /// The external reference models the store's design borrows from.
 pub(super) fn Fn() -> Vec<Type> {
 	let Row = |ID:&str, Source:&str, Concepts:&[&str], Family:&str| {
@@ -57,3 +55,5 @@ pub(super) fn Fn() -> Vec<Type> {
 		),
 	]
 }
+
+use super::*;

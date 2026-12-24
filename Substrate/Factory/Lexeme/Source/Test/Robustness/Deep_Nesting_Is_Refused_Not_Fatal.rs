@@ -4,8 +4,6 @@
 //!
 //! - Deeply nested and unclosed calls return a refusal instead of crashing.
 
-use crate::Test::Support::Expand_Result::Fn as Expand_Result;
-
 #[test]
 fn Fn() {
 	let Deep = format!("Texted({}x{}", "(".repeat(300), ")".repeat(300));
@@ -16,3 +14,5 @@ fn Fn() {
 
 	let _ = Expand_Result(&Unclosed);
 }
+
+use crate::Test::Support::Expand_Result::Fn as Expand_Result;

@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `the_infer_port_declares_its_hooks_and_chains_its_lifecycle` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Port = LibraryStore::Workflow::Port::Defaults()
@@ -114,3 +112,5 @@ fn Fn() {
 		"the export port keeps its hooks"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

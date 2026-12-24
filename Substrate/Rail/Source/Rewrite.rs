@@ -10,20 +10,6 @@
 //!
 //! - Recurses into groups; other attributes are copied unchanged.
 
-use proc_macro2::{
-	Delimiter,
-	Group,
-	Ident,
-	Span,
-	TokenStream as TokenStream2,
-	TokenTree,
-};
-use quote::quote;
-
-use crate::Is_Punct::Fn as Is_Punct;
-
-use crate::Nested_Attribute::Fn as Nested_Attribute;
-
 /// Rewrite every nested `#[Rail::when(...)]` / `#[Rail::unless(...)]`
 /// attribute in a token stream into the `#[cfg(...)]` attribute it denotes.
 pub(crate) fn Fn(Stream:TokenStream2) -> Result<TokenStream2, String> {
@@ -75,3 +61,17 @@ pub(crate) fn Fn(Stream:TokenStream2) -> Result<TokenStream2, String> {
 
 	Ok(Out.into_iter().collect())
 }
+
+use proc_macro2::{
+	Delimiter,
+	Group,
+	Ident,
+	Span,
+	TokenStream as TokenStream2,
+	TokenTree,
+};
+use quote::quote;
+
+use crate::Is_Punct::Fn as Is_Punct;
+
+use crate::Nested_Attribute::Fn as Nested_Attribute;

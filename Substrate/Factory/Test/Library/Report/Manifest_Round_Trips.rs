@@ -5,8 +5,6 @@
 //! - A manifest with one expanded record renders, parses and digests back to
 //!   itself and refuses a malformed line.
 
-use Evidential::Record::Word::Enum::Enum as Word;
-
 #[test]
 fn Fn() {
 	let mut Manifest = Factory::Report::Manifest::Struct::New();
@@ -36,3 +34,5 @@ fn Fn() {
 
 	assert!(Factory::Report::Manifest::Struct::Parse("bad\tline").is_err());
 }
+
+use Evidential::Record::Word::Enum::Enum as Word;

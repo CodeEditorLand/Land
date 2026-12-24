@@ -1,8 +1,5 @@
 //! # Composite::Vocabulary::Dialect::Dialect::Parse: Dialect::Parse
 
-use super::Struct as Dialect;
-use crate::Vocabulary::Version::Version::Struct as Version;
-
 impl Dialect {
 	/// Parse one descriptor from its single-line text form.
 	pub fn Parse(Text:&str) -> Option<Self> {
@@ -27,3 +24,6 @@ impl Dialect {
 		Some(Out)
 	}
 }
+
+use super::Struct as Dialect;
+use crate::Vocabulary::Version::Version::Struct as Version;

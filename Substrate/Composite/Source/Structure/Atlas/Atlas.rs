@@ -1,8 +1,5 @@
 //! # Composite::Structure::Atlas::Atlas: Atlas
 
-use crate::Structure::Atlas::Node::Struct as Node;
-use crate::Foundation::Seal::Digest::Type as Digest;
-
 /// One sorted node set with its digest.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
@@ -30,3 +27,6 @@ pub mod Parse;
 pub mod Parse_Nodes;
 
 pub mod Text;
+
+use crate::Structure::Atlas::Node::Struct as Node;
+use crate::Foundation::Seal::Digest::Type as Digest;

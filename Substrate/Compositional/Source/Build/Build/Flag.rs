@@ -1,7 +1,5 @@
 //! # Build::Build::Flag: Build::Flag
 
-use super::Struct as Build;
-
 impl Build {
 	/// Add an enabled cfg flag, replacing an earlier setting for the key.
 	pub fn Flag(&mut self, Key:&str) -> &mut Self {
@@ -14,3 +12,5 @@ impl Build {
 		self
 	}
 }
+
+use super::Struct as Build;

@@ -4,16 +4,6 @@
 //!
 //! - `Fn` pins the `an_export_must_name_a_declared_dialect_operation` case as authored.
 
-use std::path::Path;
-use LibraryStore::Build::Check;
-use LibraryStore::Interface::Dialect;
-use LibraryStore::Interface::Export;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::ExportDialectCheck::Dialect_Row::Fn as Dialect_Row;
-use crate::Support::Interface::ExportDialectCheck::Export_Row::Fn as Export_Row;
-use crate::Support::Interface::ExportDialectCheck::Seed_Selection::Fn as Seed_Selection;
-use crate::Support::Interface::ExportDialectCheck::Findings::Fn as Findings;
-
 #[test]
 fn Fn() {
 	let At = Scratch("export-dialect-check");
@@ -88,3 +78,13 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::Path;
+use LibraryStore::Build::Check;
+use LibraryStore::Interface::Dialect;
+use LibraryStore::Interface::Export;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Interface::ExportDialectCheck::Dialect_Row::Fn as Dialect_Row;
+use crate::Support::Interface::ExportDialectCheck::Export_Row::Fn as Export_Row;
+use crate::Support::Interface::ExportDialectCheck::Seed_Selection::Fn as Seed_Selection;
+use crate::Support::Interface::ExportDialectCheck::Findings::Fn as Findings;

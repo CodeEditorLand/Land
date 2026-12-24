@@ -11,13 +11,6 @@
 //! - Falls back to `Lexical::Pipeline::Table::Struct::Expand` when the call is
 //!   not `Bind`.
 
-use Lexical::{
-	Lexeme::Piece::Enum as Piece,
-	Pipeline::Table::Struct as Table,
-};
-
-use crate::Provider::Provider;
-
 /// Expand one lexeme call, resolving a whole-call `Bind("key")` through the
 /// provider first.
 pub(crate) fn Fn(
@@ -37,3 +30,10 @@ pub(crate) fn Fn(
 
 	Table.Expand(Pieces)
 }
+
+use Lexical::{
+	Lexeme::Piece::Enum as Piece,
+	Pipeline::Table::Struct as Table,
+};
+
+use crate::Provider::Provider;

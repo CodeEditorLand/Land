@@ -13,10 +13,6 @@
 //!   `Surfaces::Fn`.
 //! - Reads the whole file into memory.
 
-use std::path::Path;
-
-use serde_json::Value;
-
 /// Reads `Path` and parses its JSON value.
 pub fn Fn(Path:&Path) -> Result<Value, super::Error::Enum> {
 	crate::JSON::Parse::Fn(
@@ -24,3 +20,7 @@ pub fn Fn(Path:&Path) -> Result<Value, super::Error::Enum> {
 	)
 	.map_err(super::Error::Enum::Parse)
 }
+
+use std::path::Path;
+
+use serde_json::Value;

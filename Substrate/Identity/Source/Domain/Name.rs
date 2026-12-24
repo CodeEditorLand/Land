@@ -30,8 +30,6 @@
 
 pub mod Type;
 
-use super::super::{Profile, Schema};
-
 /// The namespace of one question, at one schema, under one profile.
 pub fn Fn(
 	Question:super::Question::Enum,
@@ -56,3 +54,5 @@ pub fn Fn(
 
 	Type::Type(Name)
 }
+
+use super::super::{Profile, Schema};

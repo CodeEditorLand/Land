@@ -8,10 +8,6 @@
 //!
 //! - One empty-name refusal only.
 
-use Projective::File::Write::Fn as Write;
-
-use super::Scratch::Struct as Scratch;
-
 #[test]
 fn Fn() {
 	let Scratch = Scratch::New("empty");
@@ -26,3 +22,7 @@ fn Fn() {
 		"an empty name must not create the model directory"
 	);
 }
+
+use Projective::File::Write::Fn as Write;
+
+use super::Scratch::Struct as Scratch;

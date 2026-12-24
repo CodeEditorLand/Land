@@ -15,8 +15,6 @@
 //! - Produces metadata only; the caller decides which comparison, if any, was
 //!   performed and validates the reference and candidate strings.
 
-use serde_json::{Value, json};
-
 /// Builds the comparison-pair metadata for a receipt.
 pub fn Pair(
 	Reference:&str,
@@ -38,3 +36,5 @@ pub fn Pair(
 		"status": if Proven { "Proven" } else { "Not_Proven" },
 	})
 }
+
+use serde_json::{Value, json};

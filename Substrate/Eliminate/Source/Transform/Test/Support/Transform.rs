@@ -2,12 +2,6 @@
 //!
 //! input when nothing moved.
 
-use crate::Contract::Options;
-
-use crate::Transform::Test::Support::Normalise::Fn as Normalise;
-use crate::Transform::Test::Support::AssertEliminates::Fn as AssertEliminates;
-use crate::Transform::Test::Support::AssertUnchanged::Fn as AssertUnchanged;
-
 pub fn Fn(Source:&str) -> String {
 	crate::Transform::Apply::Run::Fn(Source, &Options::Struct::Default())
 		.expect("transform failed")
@@ -17,3 +11,9 @@ pub fn Fn(Source:&str) -> String {
 			prettyplease::unparse(&AST)
 		})
 }
+
+use crate::Contract::Options;
+
+use crate::Transform::Test::Support::Normalise::Fn as Normalise;
+use crate::Transform::Test::Support::AssertEliminates::Fn as AssertEliminates;
+use crate::Transform::Test::Support::AssertUnchanged::Fn as AssertUnchanged;

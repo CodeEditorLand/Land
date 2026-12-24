@@ -10,8 +10,6 @@
 //! - Keyed only by process id; tests in one process use distinct prefixes.
 //!   A panic leaves the directory behind; the caller removes it.
 
-use std::path::PathBuf;
-
 /// A fresh `<temp>/<Prefix>-<pid>` directory, removed first and recreated
 /// empty.
 pub fn Fn(Prefix:&str) -> PathBuf {
@@ -24,3 +22,5 @@ pub fn Fn(Prefix:&str) -> PathBuf {
 
 	Root
 }
+
+use std::path::PathBuf;

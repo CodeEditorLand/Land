@@ -10,9 +10,9 @@ pub mod ImplProducer;
 #[path = "Silent/New.rs"]
 pub mod New;
 
-use std::cell::Cell;
-
 /// A producer that returns success and realizes nothing.
 pub struct Struct {
 	pub Calls:Cell<usize>,
 }
+
+use std::cell::Cell;

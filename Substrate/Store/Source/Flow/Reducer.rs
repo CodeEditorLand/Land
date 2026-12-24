@@ -13,8 +13,6 @@
 //! - Console, dispatcher and gates list reducers from the store, never
 //!   hard-coded.
 
-use std::{path::Path, sync::OnceLock};
-
 #[path = "Reducer/Run.rs"]
 pub mod Run;
 
@@ -119,3 +117,5 @@ pub mod External_For;
 pub fn Run(Store:&Path, ID:&str) -> Result<String, String> {
 	Run::Fn(Store, ID)
 }
+
+use std::{path::Path, sync::OnceLock};

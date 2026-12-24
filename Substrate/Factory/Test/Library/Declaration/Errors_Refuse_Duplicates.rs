@@ -5,8 +5,6 @@
 //! - Duplicate error codes and duplicate error names MUST be refused as
 //!   declared twice.
 
-use Factory::Declaration;
-
 #[test]
 fn Fn() {
 	let Why = Declaration::Errors::Fn(r#"
@@ -25,3 +23,5 @@ fn Fn() {
 
 	assert!(Why.contains("declared twice"), "{Why}");
 }
+
+use Factory::Declaration;

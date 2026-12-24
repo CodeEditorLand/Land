@@ -1,12 +1,5 @@
 //! # Syntactic::TypeScript::Read::Record: Record
 
-use oxc_allocator::Allocator;
-use oxc_ast::ast::{Declaration, Statement};
-use oxc_span::SourceType as OxcSourceType;
-
-use crate::TypeScript::Read::Push::Fn as Push;
-use crate::Summary as Summary;
-
 /// Record one declaration, whatever kind it is.
 pub(in crate::TypeScript) fn Fn(One:&Declaration<'_>, Into:&mut Vec<Summary::Item::Struct>) {
 	match One {
@@ -45,3 +38,10 @@ pub(in crate::TypeScript) fn Fn(One:&Declaration<'_>, Into:&mut Vec<Summary::Ite
 		_ => {},
 	}
 }
+
+use oxc_allocator::Allocator;
+use oxc_ast::ast::{Declaration, Statement};
+use oxc_span::SourceType as OxcSourceType;
+
+use crate::TypeScript::Read::Push::Fn as Push;
+use crate::Summary as Summary;

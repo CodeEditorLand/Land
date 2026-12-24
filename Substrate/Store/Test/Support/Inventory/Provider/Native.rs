@@ -4,11 +4,6 @@
 //!
 //! - `Fn` provides the `Native` fixture.
 
-use std::path::Path;
-use LibraryStore::Inventory::Provider;
-use LibraryStore::Lifecycle::Transition;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 /// One active native provider row, sealed with its digest.
 pub fn Fn() -> Provider::Type {
 	let mut Each = Provider::Type {
@@ -39,3 +34,8 @@ pub fn Fn() -> Provider::Type {
 
 	Each
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::Provider;
+use LibraryStore::Lifecycle::Transition;
+use crate::Support::Shared::Scratch::Fn as Scratch;

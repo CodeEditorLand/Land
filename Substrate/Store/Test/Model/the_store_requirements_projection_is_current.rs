@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `the_store_requirements_projection_is_current` case as authored.
 
-use std::path::Path;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 // Retired with Store: live-store checks are superseded by Water's Flow,
 // Policy and Selfcheck gates.
 #[test]
@@ -616,3 +613,6 @@ fn Fn() {
 			.expect("the replay projection is current");
 	}
 }
+
+use std::path::Path;
+use crate::Support::Shared::Scratch::Fn as Scratch;

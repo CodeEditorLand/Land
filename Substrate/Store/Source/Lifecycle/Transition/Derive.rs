@@ -15,8 +15,6 @@
 //!   pass.
 //! - Pure read of two tables.
 
-use std::path::Path;
-
 /// One candidate transition.
 pub struct Row {
 	pub From:String,
@@ -31,3 +29,4 @@ pub struct Row {
 #[path = "Derive/Candidates.rs"]
 pub mod Candidates;
 
+use std::path::Path;

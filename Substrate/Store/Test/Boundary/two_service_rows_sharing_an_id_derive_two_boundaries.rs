@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `two_service_rows_sharing_an_id_derive_two_boundaries` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Boundary::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("key");
@@ -86,3 +83,6 @@ fn Fn() {
 
 	assert!(Bad.is_empty(), "boundary checks must pass: {Bad:?}");
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Boundary::Row::Fn as Row;

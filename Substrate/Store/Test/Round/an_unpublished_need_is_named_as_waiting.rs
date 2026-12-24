@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `an_unpublished_need_is_named_as_waiting` case as authored.
 
-use std::path::Path;
-use redb::{ReadableDatabase, ReadableTable};
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Need::Fn as Need;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("waiting");
@@ -33,3 +28,8 @@ fn Fn() {
 	// The one that exists is not waiting; the one that does not is named.
 	assert_eq!(Readiness.Waiting, vec![String::from("Sky/Pages")]);
 }
+
+use std::path::Path;
+use redb::{ReadableDatabase, ReadableTable};
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Shared::Need::Fn as Need;

@@ -9,10 +9,10 @@
 //!
 //! - In-process only; the ring is created on first use.
 
-use std::sync::{Mutex, OnceLock};
-
-use crate::Capture::Ring;
-
 static Static:OnceLock<Mutex<Ring::Struct>> = OnceLock::new();
 
 pub mod Fn;
+
+use std::sync::{Mutex, OnceLock};
+
+use crate::Capture::Ring;

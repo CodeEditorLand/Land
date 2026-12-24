@@ -1,5 +1,7 @@
 //! # Spatial::Test::Query::Support::Link
 
+pub fn Fn(Target:&str) -> Link_Item { Link_Item { Target:Target.to_string() } }
+
 use Spatial::{
 	Cell::{
 		Address::Key::Fn as Key,
@@ -22,5 +24,3 @@ use crate::Support::KeyedItem::Struct as Keyed_Item;
 use crate::Support::Row::Fn as Row;
 use crate::Support::Keyed::Fn as Keyed;
 use crate::Support::IDs::Fn as IDs;
-
-pub fn Fn(Target:&str) -> Link_Item { Link_Item { Target:Target.to_string() } }

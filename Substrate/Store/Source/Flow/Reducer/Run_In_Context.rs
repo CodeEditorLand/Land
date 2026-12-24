@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Reducer::Run_In_Context
 
-use super::*;
-
 /// Run `ID` with `Context` as the current invocation context.
 pub fn Fn(
 	Store:&Path,
@@ -12,3 +10,5 @@ pub fn Fn(
 ) -> Result<String, String> {
 	Operational::Context::With::Fn(Context.clone(), || Run(Store, ID))
 }
+
+use super::*;

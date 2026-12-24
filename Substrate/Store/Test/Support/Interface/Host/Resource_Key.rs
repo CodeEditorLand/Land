@@ -4,8 +4,6 @@
 //!
 //! - `Fn` provides the `Resource_Key` fixture.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 /// The tauri resource key of a repo-relative source address (relative to
 /// `Element/Mountain`, where `tauri.conf.json` lives).
 pub fn Fn(From:&str) -> String {
@@ -21,3 +19,5 @@ pub fn Fn(From:&str) -> String {
 		},
 	}
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

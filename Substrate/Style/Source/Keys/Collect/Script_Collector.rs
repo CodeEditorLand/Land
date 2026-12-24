@@ -10,8 +10,6 @@
 //! - A container with fewer than two entries or a spread/computed key is
 //!   skipped.
 
-use super::super::Container;
-
 pub mod ImplVisit;
 
 /// The script AST walk: object literals whose properties are all static.
@@ -20,3 +18,5 @@ pub(super) struct Struct<'a> {
 
 	pub(super) Containers:Vec<Container::Struct>,
 }
+
+use super::super::Container;

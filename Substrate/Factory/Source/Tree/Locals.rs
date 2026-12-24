@@ -9,11 +9,6 @@
 //!
 //! - Private to `Tree`; only `Template.rs` and `Lexeme.rs` files are scanned.
 
-use std::{fs, path::PathBuf};
-
-use bbtree::unsync::BBTreeMap;
-use Lexical::Pipeline::Table::Struct as Table;
-
 /// Compile the crate's local `L! { local ... }` blocks.
 pub(super) fn Fn(
 	Files:&[PathBuf],
@@ -51,3 +46,8 @@ pub(super) fn Fn(
 
 	Ok(Output)
 }
+
+use std::{fs, path::PathBuf};
+
+use bbtree::unsync::BBTreeMap;
+use Lexical::Pipeline::Table::Struct as Table;

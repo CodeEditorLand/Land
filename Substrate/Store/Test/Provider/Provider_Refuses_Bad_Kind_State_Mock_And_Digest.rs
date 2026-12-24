@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `Provider_Refuses_Bad_Kind_State_Mock_And_Digest` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::Provider;
-use LibraryStore::Lifecycle::Transition;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Inventory::Provider::Native::Fn as Native;
-
 #[test]
 fn Fn() {
 	let mut Each = Native();
@@ -47,3 +41,9 @@ fn Fn() {
 
 	assert!(Provider::Validate(Path::new(""), &Each).is_err());
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::Provider;
+use LibraryStore::Lifecycle::Transition;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Inventory::Provider::Native::Fn as Native;

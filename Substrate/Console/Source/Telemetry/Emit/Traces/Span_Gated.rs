@@ -1,28 +1,5 @@
 //! # Telemetry::Emit::Traces::Span_Gated: Span_Gated
 
-use std::{
-	collections::hash_map::DefaultHasher,
-	hash::{Hash, Hasher},
-	io::{Read, Write},
-	net::{SocketAddr, TcpStream, ToSocketAddrs},
-	sync::{
-		Mutex,
-		OnceLock,
-		atomic::{AtomicI8, AtomicU64, Ordering},
-		mpsc,
-	},
-	time::{Duration, SystemTime, UNIX_EPOCH},
-};
-
-use crate::Telemetry::Control::Switch::Enabled::Fn as Enabled;
-use crate::Telemetry::Control::Config::Endpoint::Fn as Endpoint;
-use crate::Telemetry::Runtime::Identity::Session::Fn as Session;
-use crate::Telemetry::Runtime::Session::End::Fn as End;
-use crate::Telemetry::Runtime::Transport::Spawn::Fn as Spawn;
-use crate::Telemetry::Runtime::Transport::Post::Fn as Post;
-use crate::Telemetry::Runtime::Identity::Trace::Fn as Trace;
-use crate::Telemetry::Runtime::Identity::Clock::Next::Fn as Next;
-
 /// Emit one span when `Gate` is true or the Console pipe is enabled; the
 /// caller that already evaluated its own gate (e.g. an Element's
 /// `Allowed::OTLP` check) passes `Gate = true` instead of flipping the
@@ -112,3 +89,26 @@ pub fn Fn(
 		Post(&Base, "/v1/traces", &Traces);
 	});
 }
+
+use std::{
+	collections::hash_map::DefaultHasher,
+	hash::{Hash, Hasher},
+	io::{Read, Write},
+	net::{SocketAddr, TcpStream, ToSocketAddrs},
+	sync::{
+		Mutex,
+		OnceLock,
+		atomic::{AtomicI8, AtomicU64, Ordering},
+		mpsc,
+	},
+	time::{Duration, SystemTime, UNIX_EPOCH},
+};
+
+use crate::Telemetry::Control::Switch::Enabled::Fn as Enabled;
+use crate::Telemetry::Control::Config::Endpoint::Fn as Endpoint;
+use crate::Telemetry::Runtime::Identity::Session::Fn as Session;
+use crate::Telemetry::Runtime::Session::End::Fn as End;
+use crate::Telemetry::Runtime::Transport::Spawn::Fn as Spawn;
+use crate::Telemetry::Runtime::Transport::Post::Fn as Post;
+use crate::Telemetry::Runtime::Identity::Trace::Fn as Trace;
+use crate::Telemetry::Runtime::Identity::Clock::Next::Fn as Next;

@@ -1,29 +1,5 @@
 //! # Telemetry::Runtime::Session::End: End
 
-use std::{
-	collections::hash_map::DefaultHasher,
-	hash::{Hash, Hasher},
-	io::{Read, Write},
-	net::{SocketAddr, TcpStream, ToSocketAddrs},
-	sync::{
-		Mutex,
-		OnceLock,
-		atomic::{AtomicI8, AtomicU64, Ordering},
-		mpsc,
-	},
-	time::{Duration, SystemTime, UNIX_EPOCH},
-};
-
-use crate::Telemetry::State::Counters::COMMANDS::Const as COMMANDS;
-use crate::Telemetry::State::Session::SESSION_START::Const as SESSION_START;
-use crate::Telemetry::Control::Switch::Enabled::Fn as Enabled;
-use crate::Telemetry::Control::Config::Endpoint::Fn as Endpoint;
-use crate::Telemetry::Runtime::Identity::Session::Fn as Session;
-use crate::Telemetry::Runtime::Transport::Spawn::Fn as Spawn;
-use crate::Telemetry::Runtime::Transport::Post::Fn as Post;
-use crate::Telemetry::Runtime::Identity::Trace::Fn as Trace;
-use crate::Telemetry::Runtime::Identity::Clock::Now::Fn as Now;
-
 /// Close the session with one root span covering the whole Console run.
 pub fn Fn() {
 	if !Enabled() {
@@ -66,3 +42,27 @@ pub fn Fn() {
 		Post(&Base, "/v1/traces", &Traces);
 	});
 }
+
+use std::{
+	collections::hash_map::DefaultHasher,
+	hash::{Hash, Hasher},
+	io::{Read, Write},
+	net::{SocketAddr, TcpStream, ToSocketAddrs},
+	sync::{
+		Mutex,
+		OnceLock,
+		atomic::{AtomicI8, AtomicU64, Ordering},
+		mpsc,
+	},
+	time::{Duration, SystemTime, UNIX_EPOCH},
+};
+
+use crate::Telemetry::State::Counters::COMMANDS::Const as COMMANDS;
+use crate::Telemetry::State::Session::SESSION_START::Const as SESSION_START;
+use crate::Telemetry::Control::Switch::Enabled::Fn as Enabled;
+use crate::Telemetry::Control::Config::Endpoint::Fn as Endpoint;
+use crate::Telemetry::Runtime::Identity::Session::Fn as Session;
+use crate::Telemetry::Runtime::Transport::Spawn::Fn as Spawn;
+use crate::Telemetry::Runtime::Transport::Post::Fn as Post;
+use crate::Telemetry::Runtime::Identity::Trace::Fn as Trace;
+use crate::Telemetry::Runtime::Identity::Clock::Now::Fn as Now;

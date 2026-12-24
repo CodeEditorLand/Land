@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Model::Features
 
-use super::*;
-
 /// Render the Features projection.
 pub fn Fn(
 	Element:&str,
@@ -37,3 +35,5 @@ pub fn Fn(
 		&Table,
 	)
 }
+
+use super::*;

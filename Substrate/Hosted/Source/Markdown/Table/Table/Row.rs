@@ -8,8 +8,6 @@
 //!
 //! - Joins cells with ` | `; no escaping or padding.
 
-use super::Struct;
-
 impl Struct {
 	/// Adds one body row.
 	pub fn Row(mut self, Cells:&[String]) -> Self {
@@ -18,3 +16,5 @@ impl Struct {
 		self
 	}
 }
+
+use super::Struct;

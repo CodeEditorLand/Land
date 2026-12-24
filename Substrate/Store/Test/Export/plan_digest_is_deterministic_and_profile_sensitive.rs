@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `plan_digest_is_deterministic_and_profile_sensitive` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Port = LibraryStore::Workflow::Port::Defaults()
@@ -39,3 +37,5 @@ fn Fn() {
 
 	assert_eq!(LibraryStore::Workflow::Procedure::Plan_Digest::Fn(&First).len(), 64);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

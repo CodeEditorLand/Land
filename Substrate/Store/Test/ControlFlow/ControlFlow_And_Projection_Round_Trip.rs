@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `ControlFlow_And_Projection_Round_Trip` case as authored.
 
-use std::path::Path;
-use LibraryStore::Lifecycle::ControlFlow;
-use LibraryStore::Lifecycle::FlowProjection;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let At = Scratch("control-flow");
@@ -31,3 +26,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::Path;
+use LibraryStore::Lifecycle::ControlFlow;
+use LibraryStore::Lifecycle::FlowProjection;
+use crate::Support::Shared::Scratch::Fn as Scratch;

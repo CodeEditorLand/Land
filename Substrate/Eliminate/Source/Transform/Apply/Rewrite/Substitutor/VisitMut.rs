@@ -1,20 +1,5 @@
 //! # Eliminate::Transform::Apply::Rewrite::Substitutor::VisitMut: the replacement walk
 
-use proc_macro2::{Group, TokenStream, TokenTree};
-use quote::{ToTokens, quote};
-use syn::{
-	Expr,
-	Stmt,
-	visit_mut::{self, VisitMut},
-};
-
-use crate::Transform::Analyze::{Count, Live};
-use crate::Transform::Decide::Paren;
-
-use super::super::{IsTargetIdentifier, Typed};
-
-use super::Struct;
-
 impl<'a> VisitMut for Struct<'a> {
 	fn visit_expr_mut(&mut self, Node:&mut Expr) {
 		match self.Substituted {
@@ -385,3 +370,18 @@ impl<'a> VisitMut for Struct<'a> {
 		}
 	}
 }
+
+use proc_macro2::{Group, TokenStream, TokenTree};
+use quote::{ToTokens, quote};
+use syn::{
+	Expr,
+	Stmt,
+	visit_mut::{self, VisitMut},
+};
+
+use crate::Transform::Analyze::{Count, Live};
+use crate::Transform::Decide::Paren;
+
+use super::super::{IsTargetIdentifier, Typed};
+
+use super::Struct;

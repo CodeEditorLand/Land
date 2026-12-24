@@ -1,7 +1,5 @@
 //! # Connective::Test::Cfg::Names_Are_Sorted
 
-use Compositional::Cfg::Cfg::Struct as Cfg;
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -9,3 +7,5 @@ fn Fn() {
 		vec!["alpha", "beta", "gamma"]
 	);
 }
+
+use Compositional::Cfg::Cfg::Struct as Cfg;

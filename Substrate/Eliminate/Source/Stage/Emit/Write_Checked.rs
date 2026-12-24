@@ -1,10 +1,5 @@
 //! # Eliminate::Stage::Emit::Write_Checked: write with the script error guard
 
-use std::path::Path;
-
-use crate::Contract::Result;
-use crate::Stage::TypeScript;
-
 /// Form `Text` with the script error-count guard and write it when the bytes
 /// changed.
 ///
@@ -25,3 +20,8 @@ pub fn Fn(
 
 	super::Save::Fn(At, &Final)
 }
+
+use std::path::Path;
+
+use crate::Contract::Result;
+use crate::Stage::TypeScript;

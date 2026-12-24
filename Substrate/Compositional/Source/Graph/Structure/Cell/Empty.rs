@@ -1,7 +1,5 @@
 //! # Graph::Structure::Cell::Empty: Cell::Empty
 
-use super::Struct as Cell;
-
 impl Cell {
 	/// Build an empty cell with only an identity.
 	pub fn Empty(ID:&str) -> Self {
@@ -18,3 +16,5 @@ impl Cell {
 		}
 	}
 }
+
+use super::Struct as Cell;

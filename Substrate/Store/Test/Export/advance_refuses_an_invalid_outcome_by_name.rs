@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `advance_refuses_an_invalid_outcome_by_name` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Planned::Fn as Planned;
-
 #[test]
 fn Fn() {
 	let Steps = Planned();
@@ -21,3 +18,6 @@ fn Fn() {
 		"the refusal must name the outcome, got: {Fault}"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Export::Planned::Fn as Planned;

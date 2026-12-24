@@ -10,16 +10,6 @@
 //!
 //! - One success and one error work item only.
 
-use Operational::Context::Current::Fn as Current;
-
-use Operational::Context::Database::Fn as Database;
-
-use Operational::Context::Type::Struct as Type;
-
-use Operational::Context::With::Fn as With;
-
-use super::Named::Fn as Named;
-
 #[test]
 fn Fn() {
 	let Outer = Named("outer", 7);
@@ -49,3 +39,13 @@ fn Fn() {
 
 	assert_eq!(Current(), Type::Anonymous());
 }
+
+use Operational::Context::Current::Fn as Current;
+
+use Operational::Context::Database::Fn as Database;
+
+use Operational::Context::Type::Struct as Type;
+
+use Operational::Context::With::Fn as With;
+
+use super::Named::Fn as Named;

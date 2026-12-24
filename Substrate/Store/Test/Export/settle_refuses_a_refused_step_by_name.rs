@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `settle_refuses_a_refused_step_by_name` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
-use crate::Support::Interface::Export::Ran::Fn as Ran;
-
 #[test]
 fn Fn() {
 	let Refused:Vec<LibraryStore::Workflow::Step::Type> = Ran()
@@ -32,3 +28,7 @@ fn Fn() {
 		"the refusal must name the step and outcome, got: {Fault}"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Export::Step::Fn as Step;
+use crate::Support::Interface::Export::Ran::Fn as Ran;

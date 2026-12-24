@@ -45,12 +45,6 @@
 //! Because: the AST rewriter and the byte-preserving splice must accept the
 //! same reads, so the decision is one predicate over `Find`'s answer.
 
-use syn::{Expr, Stmt};
-
-use crate::Transform::Locate::Find;
-
-use super::{Live, Safe};
-
 /// Whether the initialiser may be spliced at the read.
 pub fn Fn(
 	Initializer:&Expr,
@@ -135,3 +129,9 @@ pub(in crate::Transform::Analyze) mod BorrowMethod;
 pub mod Effectless;
 
 pub(in crate::Transform::Analyze) mod PureMethod;
+
+use syn::{Expr, Stmt};
+
+use crate::Transform::Locate::Find;
+
+use super::{Live, Safe};

@@ -9,8 +9,6 @@
 //!
 //! - Recurses into nested groups; private to `Declaration`.
 
-use proc_macro2::{Group as Pm_Group, TokenStream as Stream, TokenTree};
-
 /// Collect every `Declare ! { ... }` group in a token stream.
 pub(super) fn Fn(Stream:&Stream, Output:&mut Vec<Pm_Group>) {
 	let Tokens:Vec<TokenTree> = Stream.clone().into_iter().collect();
@@ -40,3 +38,5 @@ pub(super) fn Fn(Stream:&Stream, Output:&mut Vec<Pm_Group>) {
 		Index += 1;
 	}
 }
+
+use proc_macro2::{Group as Pm_Group, TokenStream as Stream, TokenTree};

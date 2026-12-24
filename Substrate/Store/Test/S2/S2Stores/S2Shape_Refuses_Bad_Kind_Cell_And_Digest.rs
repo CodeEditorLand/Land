@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `S2Shape_Refuses_Bad_Kind_Cell_And_Digest` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::S2;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let mut Each = S2::Family::Shape::Defaults().remove(0);
@@ -40,3 +36,7 @@ fn Fn() {
 
 	assert!(S2::Family::Shape::Validate(Path::new(""), &Each).is_err());
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::S2;
+use crate::Support::Shared::Scratch::Fn as Scratch;

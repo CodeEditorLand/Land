@@ -1,7 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Edit::DeclaratorRange: the byte range of one declarator
 
-use oxc_span::Span;
-
 /// The byte range of one declarator inside a multi-declarator statement,
 /// including its separator comma.
 pub(in crate::Stage::TypeScript) fn Fn(
@@ -51,3 +49,5 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		false => None,
 	}
 }
+
+use oxc_span::Span;

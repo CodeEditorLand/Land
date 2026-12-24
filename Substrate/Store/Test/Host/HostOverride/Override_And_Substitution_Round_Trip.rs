@@ -4,13 +4,6 @@
 //!
 //! - `Fn` pins the `Override_And_Substitution_Round_Trip` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::HostOverride::Provider::Fn as Provider;
-use crate::Support::Interface::HostOverride::Override_Row::Fn as Override_Row;
-use crate::Support::Interface::HostOverride::Sub_Row::Fn as Sub_Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("host-override");
@@ -36,3 +29,10 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Host;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Interface::HostOverride::Provider::Fn as Provider;
+use crate::Support::Interface::HostOverride::Override_Row::Fn as Override_Row;
+use crate::Support::Interface::HostOverride::Sub_Row::Fn as Sub_Row;

@@ -1,8 +1,5 @@
 //! # Composite::Material::Assembly::Material: Assembly::Material
 
-use super::Struct as Assembly;
-use crate::Material::Material::Struct as Material;
-
 impl Assembly {
 	/// Add a material name.
 	pub fn Material(&mut self, Name:&str) -> &mut Self {
@@ -11,3 +8,6 @@ impl Assembly {
 		self
 	}
 }
+
+use super::Struct as Assembly;
+use crate::Material::Material::Struct as Material;

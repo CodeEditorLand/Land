@@ -5,8 +5,6 @@
 //! - `Factory::Local::Find::Fn` finds the `Source/Template.rs` `L!` block by
 //!   macro name and returns its table.
 
-use Factory::Local::Find;
-
 #[test]
 fn Fn() {
 	let Root = std::env::temp_dir()
@@ -36,3 +34,5 @@ L! {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+use Factory::Local::Find;

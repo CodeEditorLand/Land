@@ -1,11 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Analysis::Scan::Visit: the program scan walk
 
-use oxc_ast::{AstKind, ast::UnaryOperator};
-use oxc_ast_visit::Visit;
-use oxc_span::GetSpan;
-
-use super::Struct;
-
 impl<'a> Visit<'a> for Struct {
 	fn enter_node(&mut self, Kind:AstKind<'a>) {
 		match Kind {
@@ -32,3 +26,9 @@ impl<'a> Visit<'a> for Struct {
 		}
 	}
 }
+
+use oxc_ast::{AstKind, ast::UnaryOperator};
+use oxc_ast_visit::Visit;
+use oxc_span::GetSpan;
+
+use super::Struct;

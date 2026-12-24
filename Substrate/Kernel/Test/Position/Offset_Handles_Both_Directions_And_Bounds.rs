@@ -5,8 +5,6 @@
 //! - `Offset(<Delta>)` adds positive or negative deltas and refuses a result
 //!   below 0 or above `usize::MAX` with `None`.
 
-use Kernel::Position::Struct as Position;
-
 #[test]
 fn Fn() {
 	let At = Position::New(5);
@@ -21,3 +19,5 @@ fn Fn() {
 
 	assert_eq!(Position::New(usize::MAX).Offset(1), None);
 }
+
+use Kernel::Position::Struct as Position;

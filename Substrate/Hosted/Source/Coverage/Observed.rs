@@ -14,9 +14,6 @@
 //!   are ignored.
 //! - Returns an empty set rather than refusing a malformed shape.
 
-use bbtree::unsync::BBTreeSet;
-use serde_json::Value;
-
 /// Lenient top-level `observed` extraction: missing/mistyped arrays,
 /// non-strings and non-canonical bare names are ignored.
 pub fn Fn(Value:&Value) -> BBTreeSet<String> {
@@ -33,3 +30,6 @@ pub fn Fn(Value:&Value) -> BBTreeSet<String> {
 		})
 		.unwrap_or_default()
 }
+
+use bbtree::unsync::BBTreeSet;
+use serde_json::Value;

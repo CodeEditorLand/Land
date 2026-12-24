@@ -4,11 +4,6 @@
 //!
 //! - An empty detail renders as `<Kind>: ` and `Is_Empty()` is true.
 
-use Kernel::Refusal::{
-	Kind::Enum as Kind,
-	Struct as Refusal,
-};
-
 #[test]
 fn Fn() {
 	let One = Refusal::New(Kind::Invalid, "");
@@ -17,3 +12,8 @@ fn Fn() {
 
 	assert_eq!(One.Text(), "invalid: ");
 }
+
+use Kernel::Refusal::{
+	Kind::Enum as Kind,
+	Struct as Refusal,
+};

@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::ProducedBy::Lock_Digest
 
-use super::*;
-
 /// The freeze lock digest for one variant, or the first non-`Build` lock when
 /// the variant is empty, or empty when the store has no lock.
 pub fn Fn(Store:&std::path::Path, Variant:&str) -> String {
@@ -25,3 +23,5 @@ pub fn Fn(Store:&std::path::Path, Variant:&str) -> String {
 		None => String::new(),
 	}
 }
+
+use super::*;

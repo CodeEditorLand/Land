@@ -23,8 +23,6 @@
 //! Because: a watched path and a hashed path are the same path stated once,
 //! so editing one list cannot leave the other out of date.
 
-use super::Class;
-
 /// The Cargo directives one inventory produces.
 pub fn Fn(Inventory:&super::Struct) -> Vec<String> {
 	let mut Out = Compositional::Build::Build::Struct::New();
@@ -50,3 +48,5 @@ pub fn Fn(Inventory:&super::Struct) -> Vec<String> {
 
 	Out.Lines()
 }
+
+use super::Class;

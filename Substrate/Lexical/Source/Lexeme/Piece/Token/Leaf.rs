@@ -1,18 +1,5 @@
 //! # Lexical::Lexeme::Piece::Token::Leaf: Leaf
 
-use proc_macro2::{
-	Delimiter as Pm_Delimiter,
-	Group as Pm_Group,
-	Literal as Pm_Literal,
-	Punct as Pm_Punct,
-	Spacing as Pm_Spacing,
-	Span,
-	TokenStream as Stream,
-	TokenTree as Pm_Tree,
-};
-
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
-
 pub mod Ident;
 
 pub mod Is_Ident;
@@ -44,3 +31,16 @@ pub struct Struct {
 	/// Whether a punctuation leaf is joint with the next token.
 	pub Joint:bool,
 }
+
+use proc_macro2::{
+	Delimiter as Pm_Delimiter,
+	Group as Pm_Group,
+	Literal as Pm_Literal,
+	Punct as Pm_Punct,
+	Spacing as Pm_Spacing,
+	Span,
+	TokenStream as Stream,
+	TokenTree as Pm_Tree,
+};
+
+use crate::Lexeme::Piece::Token::Kind::Enum as Kind;

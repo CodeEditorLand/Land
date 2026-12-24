@@ -11,8 +11,6 @@
 //! - One skipping rule for the declaration grammar.
 //! - Parser error messages name the expected token.
 
-use crate::Lexeme::Piece::Enum as Piece;
-
 pub mod Done;
 
 pub mod Eat_Group;
@@ -43,3 +41,5 @@ pub struct Struct<'a> {
 	/// The index of the next piece (may point at trivia).
 	pub Index:usize,
 }
+
+use crate::Lexeme::Piece::Enum as Piece;

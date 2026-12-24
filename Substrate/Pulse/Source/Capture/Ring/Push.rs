@@ -9,8 +9,6 @@
 //!
 //! - An entry that still fails its check is dropped.
 
-use Evidential::Record::Word::Enum::Enum as Word;
-
 impl super::Struct {
 	/// Push one record, dropping the oldest when full.
 	/// Fields are cleaned of tabs and newlines before the entry is built; an
@@ -36,3 +34,5 @@ impl super::Struct {
 		self.Entries.push_back(Entry);
 	}
 }
+
+use Evidential::Record::Word::Enum::Enum as Word;

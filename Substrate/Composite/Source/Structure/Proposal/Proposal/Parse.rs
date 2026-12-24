@@ -1,11 +1,5 @@
 //! # Composite::Structure::Proposal::Proposal::Parse: Proposal::Parse
 
-use super::Struct as Proposal;
-use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use crate::Vocabulary::Export::Export::Struct as Export;
-use crate::Structure::Atlas::Atlas::Struct as Atlas;
-use crate::Structure::Atlas::Node::Struct as Node;
-
 impl Proposal {
 	/// Parse one proposal from its canonical text.
 	pub fn Parse(Text:&str) -> Result<Self, String> {
@@ -94,3 +88,9 @@ impl Proposal {
 		)
 	}
 }
+
+use super::Struct as Proposal;
+use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
+use crate::Vocabulary::Export::Export::Struct as Export;
+use crate::Structure::Atlas::Atlas::Struct as Atlas;
+use crate::Structure::Atlas::Node::Struct as Node;

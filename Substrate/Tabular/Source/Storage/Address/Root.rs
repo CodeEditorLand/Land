@@ -1,9 +1,5 @@
 //! # Tabular::Storage::Address::Root: Root
 
-use std::path::{Component, Path, PathBuf};
-
-use crate::Storage::Address::Absolute::Fn as Absolute;
-
 /// The Land root for one store: the nearest ancestor holding `Element` and
 /// `Substrate`.
 pub fn Fn(Store:&Path) -> Result<PathBuf, String> {
@@ -25,3 +21,7 @@ pub fn Fn(Store:&Path) -> Result<PathBuf, String> {
 	// the real workspace has, one level deeper.
 	Ok(Start)
 }
+
+use std::path::{Component, Path, PathBuf};
+
+use crate::Storage::Address::Absolute::Fn as Absolute;

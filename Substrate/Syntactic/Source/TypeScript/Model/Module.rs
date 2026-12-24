@@ -9,8 +9,6 @@
 //!
 //! - Data only; the machine renders and validates the module.
 
-use std::collections::BTreeSet;
-
 pub mod Section;
 
 /// One whole generated module: verbatim text sections interleaved with typed
@@ -20,3 +18,5 @@ pub struct Struct {
 	/// The ordered module sections.
 	pub Sections:Vec<Section::Enum>,
 }
+
+use std::collections::BTreeSet;

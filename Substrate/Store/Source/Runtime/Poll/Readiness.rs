@@ -1,7 +1,5 @@
 //! # LibraryStore::Runtime::Poll::Readiness
 
-use super::*;
-
 /// What the store says about one Element's needs.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
@@ -16,3 +14,5 @@ pub struct Struct {
 	/// How many artefacts the store holds in total.
 	pub Published:usize,
 }
+
+use super::*;

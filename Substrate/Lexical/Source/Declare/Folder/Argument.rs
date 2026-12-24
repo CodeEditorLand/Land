@@ -12,12 +12,6 @@
 //!   written.
 //! - Decided at fold time.
 
-use crate::Declare::Block::Declaration::Struct as Declaration;
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
-use crate::Lexeme::Piece::Text::Normalize::Fn as Normalize;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Declare::Folder::Hole as Hole;
-
 /// Pass a pipe argument into a step.
 pub fn Fn(Value:&[Piece], Shape:&Declaration) -> Vec<Piece> {
 	let Trimmed = Normalize(Value);
@@ -39,3 +33,9 @@ pub fn Fn(Value:&[Piece], Shape:&Declaration) -> Vec<Piece> {
 
 	Trimmed
 }
+
+use crate::Declare::Block::Declaration::Struct as Declaration;
+use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
+use crate::Lexeme::Piece::Text::Normalize::Fn as Normalize;
+use crate::Lexeme::Piece::Enum as Piece;
+use crate::Declare::Folder::Hole as Hole;

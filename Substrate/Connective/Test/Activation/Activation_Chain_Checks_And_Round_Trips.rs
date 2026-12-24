@@ -1,17 +1,5 @@
 //! # Connective::Test::Activation::Activation_Chain_Checks_And_Round_Trips
 
-use Operational::Activation::{
-	Activation,
-	Cue,
-	Guard,
-	Invocation,
-	Machine,
-	Outcome,
-	Reason,
-	Receipt,
-	State,
-};
-
 #[test]
 fn Fn() {
 	let mut Active = Activation::Struct::New(
@@ -49,3 +37,15 @@ fn Fn() {
 
 	assert_eq!(Receipt::Struct::Parse(&Receipt.Text()).unwrap().Text(), Receipt.Text());
 }
+
+use Operational::Activation::{
+	Activation,
+	Cue,
+	Guard,
+	Invocation,
+	Machine,
+	Outcome,
+	Reason,
+	Receipt,
+	State,
+};

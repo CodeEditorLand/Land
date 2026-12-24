@@ -4,10 +4,6 @@
 //!
 //! - `Fn` provides the `Row` fixture.
 
-use std::path::Path;
-use LibraryStore::Interface::Dialect;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 /// One valid dialect row.
 pub fn Fn() -> Dialect::Type {
 	let Record = Composite::Vocabulary::Dialect::Dialect::Struct::New(
@@ -18,3 +14,7 @@ pub fn Fn() -> Dialect::Type {
 
 	Dialect::From_Dialect::Fn(&Record)
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Dialect;
+use crate::Support::Shared::Scratch::Fn as Scratch;

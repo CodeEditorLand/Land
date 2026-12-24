@@ -1,7 +1,5 @@
 //! # LibraryStore::Workflow::Procedure::Advance
 
-use super::*;
-
 /// Advance one step of a procedure plan: the pure transition function over
 /// `Step` rows.
 ///
@@ -89,3 +87,5 @@ pub fn Fn(
 
 	Ok(Updated)
 }
+
+use super::*;

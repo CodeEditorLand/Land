@@ -1,23 +1,5 @@
 //! # Composite::Test::Catalogue::Catalogue_Resolves_And_Rejects_Unknown_Addresses
 
-use Composite::{
-	Foundation::{
-		Coordinate::Coordinate::Struct as Coordinate,
-		Delta::Delta::Enum as Delta,
-		Seal,
-	},
-	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
-	Structure::Level::Level::Enum as Level,
-	Vocabulary::{
-		Catalogue::{self, Division::Enum as Division},
-		Predicate::{
-			Compose::{All, Any, Not},
-			Contract::Predicate::Trait as Predicate,
-			Match::{Contains, Equals, Prefix, Suffix},
-		},
-	},
-};
-
 #[test]
 fn Fn() {
 	let Resolved = Catalogue::Lookup::Resolve::Fn("Notation/Seal").expect("resolve");
@@ -41,3 +23,21 @@ fn Fn() {
 
 	assert_eq!(Catalogue::Lookup::Resolve::Fn("Seal"), None);
 }
+
+use Composite::{
+	Foundation::{
+		Coordinate::Coordinate::Struct as Coordinate,
+		Delta::Delta::Enum as Delta,
+		Seal,
+	},
+	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
+	Structure::Level::Level::Enum as Level,
+	Vocabulary::{
+		Catalogue::{self, Division::Enum as Division},
+		Predicate::{
+			Compose::{All, Any, Not},
+			Contract::Predicate::Trait as Predicate,
+			Match::{Contains, Equals, Prefix, Suffix},
+		},
+	},
+};

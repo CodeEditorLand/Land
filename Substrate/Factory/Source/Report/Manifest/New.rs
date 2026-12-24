@@ -8,9 +8,9 @@
 //!
 //! - Empty only.
 
-use super::Struct;
-
 impl Struct {
 	/// Build an empty manifest.
 	pub fn New() -> Self { Self::default() }
 }
+
+use super::Struct;

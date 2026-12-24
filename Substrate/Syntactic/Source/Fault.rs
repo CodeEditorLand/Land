@@ -1,7 +1,5 @@
 //! # Syntactic::Fault: Fault
 
-use std::{fmt, path::Path};
-
 pub mod ImplDisplay;
 
 /// What stopped a file from being read as a tree.
@@ -15,3 +13,5 @@ pub enum Enum {
 
 	Parse(String),
 }
+
+use std::{fmt, path::Path};

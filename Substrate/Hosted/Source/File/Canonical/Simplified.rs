@@ -9,8 +9,6 @@
 //!
 //! - Simplification never changes which file is named.
 
-use std::path::PathBuf;
-
 /// Removes a Windows verbatim disk prefix when the regular form is safe.
 pub(super) fn Fn(At:PathBuf) -> PathBuf {
 	#[cfg(not(windows))]
@@ -27,3 +25,5 @@ pub(super) fn Fn(At:PathBuf) -> PathBuf {
 		}
 	}
 }
+
+use std::path::PathBuf;

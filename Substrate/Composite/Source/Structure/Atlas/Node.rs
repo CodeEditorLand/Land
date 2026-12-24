@@ -1,9 +1,5 @@
 //! # Composite::Structure::Atlas::Node: Node
 
-use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use crate::Vocabulary::Export::Export::Struct as Export;
-use crate::Structure::Atlas::Attributes::Fn as Attributes;
-
 /// One node of the atlas.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
@@ -26,3 +22,7 @@ pub mod Check;
 pub mod New;
 
 pub mod Text;
+
+use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
+use crate::Vocabulary::Export::Export::Struct as Export;
+use crate::Structure::Atlas::Attributes::Fn as Attributes;

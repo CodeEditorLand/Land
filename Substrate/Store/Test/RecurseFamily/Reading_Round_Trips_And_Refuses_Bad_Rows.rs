@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `Reading_Round_Trips_And_Refuses_Bad_Rows` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Proposal;
-use LibraryStore::Interface::Reading;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::RecurseFamily::Reading_Row::Fn as Reading_Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("recurse-reading-round-trip");
@@ -36,3 +30,9 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Proposal;
+use LibraryStore::Interface::Reading;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Interface::RecurseFamily::Reading_Row::Fn as Reading_Row;

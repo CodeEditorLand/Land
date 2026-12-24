@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `Bad_State_Binding_And_Digest_Are_Refused` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let mut Each = Host::Declaration::Template::Defaults().remove(0);
@@ -32,3 +28,7 @@ fn Fn() {
 
 	assert!(Host::Declaration::Template::Validate(Path::new(""), &Each).is_err());
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Host;
+use crate::Support::Shared::Scratch::Fn as Scratch;

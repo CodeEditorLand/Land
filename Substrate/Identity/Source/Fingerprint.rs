@@ -52,8 +52,6 @@ pub mod Under {
 	//!
 	//! Implementation detail: `Name` is used by `Fn` alone.
 
-	use super::super::{Digest, Domain, Profile, Seal};
-
 	/// The full build key of one record, under one profile.
 	pub fn Fn(
 		Profile:Profile::Enum,
@@ -68,11 +66,13 @@ pub mod Under {
 
 		Seal::Fn(Profile, &Name, Identity)
 	}
-}
 
-use super::{Digest, Profile};
+	use super::super::{Digest, Domain, Profile, Seal};
+}
 
 /// The full build key of one record, under the `Declared` profile.
 pub fn Fn(Identity:&super::Struct) -> Digest::Type {
 	Under::Fn(Profile::Enum::Declared, Identity)
 }
+
+use super::{Digest, Profile};

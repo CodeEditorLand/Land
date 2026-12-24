@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `scan_counts_silent_nulls_and_typed_acks` case as authored.
 
-use LibraryStore::Foundation::Discard;
-
 #[test]
 fn Fn() {
 	let Source = r#"
@@ -29,3 +27,5 @@ fn Fn() {
 
 	assert!(Discard::Scan_Source::Fn("not rust").is_err());
 }
+
+use LibraryStore::Foundation::Discard;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Family::Select
 
-use super::*;
-
 /// Filter rows by a predicate and sort by a projected key: the shared body of
 /// every `For_*` / `Reading` helper.
 pub fn Fn<T, K:Ord>(
@@ -13,3 +11,5 @@ pub fn Fn<T, K:Ord>(
 ) -> Vec<T> {
 	Tabular::Query::Select::Select::Fn(Rows, Predicate, Key)
 }
+
+use super::*;

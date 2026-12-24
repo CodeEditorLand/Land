@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::Listener::For_Table
 
-use super::*;
-
 /// The listeners on one table, ordered by `ID`.
 pub fn Fn(
 	Store:&std::path::Path,
@@ -14,3 +12,5 @@ pub fn Fn(
 		|Each| Each.ID.clone(),
 	))
 }
+
+use super::*;

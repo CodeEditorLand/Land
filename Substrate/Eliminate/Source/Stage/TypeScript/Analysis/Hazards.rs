@@ -1,7 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Analysis::Hazards: the names a pass may not move a read past
 
-use oxc_span::Span;
-
 /// The names a pass may not move a read past: every rebinding of a symbol and
 /// every binding declaration that could shadow a free name of an initialiser.
 pub(in crate::Stage::TypeScript) struct Struct {
@@ -14,3 +12,5 @@ pub(in crate::Stage::TypeScript) struct Struct {
 	/// Every reference to a symbol, by name and span.
 	pub(in crate::Stage::TypeScript) Refs:Vec<(String, Span)>,
 }
+
+use oxc_span::Span;

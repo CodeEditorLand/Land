@@ -1,5 +1,15 @@
 //! # Spatial::Test::Query::Support::PathItem
 
+#[derive(Debug)]
+pub struct Struct {
+	pub ID:String,
+
+	pub Path:String,
+}
+
+#[path = "PathItem/ImplPathRow.rs"]
+pub mod ImplPathRow;
+
 use Spatial::{
 	Cell::{
 		Address::Key::Fn as Key,
@@ -22,13 +32,3 @@ use crate::Support::Row::Fn as Row;
 use crate::Support::Link::Fn as Link;
 use crate::Support::Keyed::Fn as Keyed;
 use crate::Support::IDs::Fn as IDs;
-
-#[derive(Debug)]
-pub struct Struct {
-	pub ID:String,
-
-	pub Path:String,
-}
-
-#[path = "PathItem/ImplPathRow.rs"]
-pub mod ImplPathRow;

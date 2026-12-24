@@ -5,9 +5,6 @@
 //! - Tabs and newlines in record fields fold to single spaces so the rendered
 //!   record is one line and parses back.
 
-use Evidential::Record::Word::Enum::Enum as Word;
-use Factory::Report;
-
 #[test]
 fn Fn() {
 	let Dirty = Report::Record::Struct::New(
@@ -32,3 +29,6 @@ fn Fn() {
 	assert_eq!(Parsed.There, "There Site");
 	assert_eq!(Parsed.Word, Word::Expanded);
 }
+
+use Evidential::Record::Word::Enum::Enum as Word;
+use Factory::Report;

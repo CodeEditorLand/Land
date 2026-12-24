@@ -4,8 +4,6 @@
 //!
 //! - `Kind::Name()` returns `missing`, `invalid`, `conflict` and `unsupported`.
 
-use Kernel::Refusal::Kind::Enum as Kind;
-
 #[test]
 fn Fn() {
 	assert_eq!(Kind::Missing.Name(), "missing");
@@ -16,3 +14,5 @@ fn Fn() {
 
 	assert_eq!(Kind::Unsupported.Name(), "unsupported");
 }
+
+use Kernel::Refusal::Kind::Enum as Kind;

@@ -1,11 +1,5 @@
 //! # Composite::Test::Provider::Provider_Requires_A_Matching_Qualification
 
-use Composite::Material::Provider::{
-	Provider::Struct as Provider,
-	Providers_Qualified::Fn as Providers_Qualified,
-	Qualification::Struct as Qualification,
-};
-
 #[test]
 fn Fn() {
 	let Good = Provider::New(
@@ -55,3 +49,9 @@ fn Fn() {
 
 	assert!(Empty.Check().is_err());
 }
+
+use Composite::Material::Provider::{
+	Provider::Struct as Provider,
+	Providers_Qualified::Fn as Providers_Qualified,
+	Qualification::Struct as Qualification,
+};

@@ -1,7 +1,5 @@
 //! # Graph::Vocabulary::Node::Parse: Node::Parse
 
-use super::Enum as Node;
-
 impl Node {
 	/// Parse a node from `kind:name`, the same form `Key` emits.
 	///
@@ -17,3 +15,5 @@ impl Node {
 		Some(Out)
 	}
 }
+
+use super::Enum as Node;

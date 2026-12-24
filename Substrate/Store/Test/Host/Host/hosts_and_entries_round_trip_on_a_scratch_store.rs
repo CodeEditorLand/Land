@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `hosts_and_entries_round_trip_on_a_scratch_store` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Host::Host::Fn as Host;
-use crate::Support::Interface::Host::Entry::Fn as Entry;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("round");
@@ -70,3 +66,7 @@ fn Fn() {
 		);
 	}
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Host::Host::Fn as Host;
+use crate::Support::Interface::Host::Entry::Fn as Entry;

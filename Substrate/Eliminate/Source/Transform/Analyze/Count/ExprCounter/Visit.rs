@@ -1,21 +1,5 @@
 //! # Eliminate::Transform::Analyze::Count::ExprCounter::Visit: the identifier-counting walk
 
-use syn::{
-	Pat,
-	Stmt,
-	visit::{
-		Visit,
-		visit_block,
-		visit_expr_async,
-		visit_expr_closure,
-		visit_expr_for_loop,
-		visit_expr_loop,
-		visit_expr_while,
-	},
-};
-
-use super::Struct;
-
 impl<'ast> Visit<'ast> for Struct<'ast> {
 	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
 		match Node.path.get_ident() {
@@ -177,3 +161,19 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 		self.InsideLoop = Saved;
 	}
 }
+
+use syn::{
+	Pat,
+	Stmt,
+	visit::{
+		Visit,
+		visit_block,
+		visit_expr_async,
+		visit_expr_closure,
+		visit_expr_for_loop,
+		visit_expr_loop,
+		visit_expr_while,
+	},
+};
+
+use super::Struct;

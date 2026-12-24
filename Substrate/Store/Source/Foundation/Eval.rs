@@ -13,8 +13,6 @@
 //! - No second key evaluator.
 //! - Each key family lives in its own leaf module; this file only routes.
 
-use std::path::Path;
-
 #[path = "Eval/Value.rs"]
 pub mod Value;
 
@@ -61,3 +59,5 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 		Other_Family => Value::Other::Fn(Store, Other_Family, ID),
 	}
 }
+
+use std::path::Path;

@@ -1,10 +1,5 @@
 //! # Eliminate::Transform::Analyze::Live::CollidesBefore: whether a free name appears before the read
 
-use syn::{Expr, Stmt, visit::Visit};
-
-use super::Before::BeforeIdentifiers;
-use super::Collect::CollectFreeIdentifiers;
-
 /// Whether a free identifier of the initialiser also appears in an expression
 /// evaluated before `Read`.
 ///
@@ -37,3 +32,8 @@ pub fn Fn(
 
 	FreeVars.iter().any(|Name| Collector.Names.contains(Name))
 }
+
+use syn::{Expr, Stmt, visit::Visit};
+
+use super::Before::BeforeIdentifiers;
+use super::Collect::CollectFreeIdentifiers;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Contract::Schema::Write_With
 
-use super::*;
-
 /// Replace the schema table with the records one derivation produced and
 /// record the scan counters in the projection's metadata row.
 pub fn Fn(
@@ -21,3 +19,5 @@ pub fn Fn(
 		Store, Schemas, SCHEMA, Scanned, Skipped, Derivation, Projection, Write,
 	)
 }
+
+use super::*;

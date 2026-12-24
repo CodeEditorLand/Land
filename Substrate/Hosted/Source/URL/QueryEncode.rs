@@ -14,8 +14,6 @@
 //!   per byte.
 //! - Does not decode.
 
-use std::fmt::Write as _;
-
 /// Percent-encodes a query value, using `+` for spaces.
 pub fn Fn(Text:&str) -> String {
 	let mut Out = String::with_capacity(Text.len());
@@ -42,3 +40,5 @@ pub fn Fn(Text:&str) -> String {
 
 	Out
 }
+
+use std::fmt::Write as _;

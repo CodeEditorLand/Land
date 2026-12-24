@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `settle_refuses_an_empty_receipt_id` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Ran::Fn as Ran;
-
 #[test]
 fn Fn() {
 	let Steps = Ran();
@@ -15,3 +12,6 @@ fn Fn() {
 
 	assert_eq!(Fault, "a settled step needs a receipt id");
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Export::Ran::Fn as Ran;

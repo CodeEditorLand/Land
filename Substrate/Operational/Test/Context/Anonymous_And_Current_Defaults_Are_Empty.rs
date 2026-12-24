@@ -10,12 +10,6 @@
 //!
 //! - Default fields only.
 
-use Operational::Context::Current::Fn as Current;
-
-use Operational::Context::Database::Fn as Database;
-
-use Operational::Context::Type::Struct as Type;
-
 #[test]
 fn Fn() {
 	let Out = Type::Anonymous();
@@ -36,3 +30,9 @@ fn Fn() {
 
 	assert!(Database().is_empty());
 }
+
+use Operational::Context::Current::Fn as Current;
+
+use Operational::Context::Database::Fn as Database;
+
+use Operational::Context::Type::Struct as Type;

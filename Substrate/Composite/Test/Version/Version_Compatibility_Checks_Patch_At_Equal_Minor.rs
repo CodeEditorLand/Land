@@ -1,7 +1,5 @@
 //! # Composite::Test::Version::Version_Compatibility_Checks_Patch_At_Equal_Minor
 
-use Composite::Vocabulary::Version::Version::Struct as Version;
-
 #[test]
 fn Fn() {
 	let Consumer = Version::Parse("0.1.2").expect("parse");
@@ -32,3 +30,5 @@ fn Fn() {
 			.Compatible_With(&Version::Parse("0.2.0").expect("parse"))
 	);
 }
+
+use Composite::Vocabulary::Version::Version::Struct as Version;

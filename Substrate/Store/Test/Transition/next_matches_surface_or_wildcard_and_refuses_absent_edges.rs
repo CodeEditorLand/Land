@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `next_matches_surface_or_wildcard_and_refuses_absent_edges` case as authored.
 
-use LibraryStore::Lifecycle::Event;
-use LibraryStore::Lifecycle::StateFamily;
-use LibraryStore::Lifecycle::Transition;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let mut Row = Transition::Type {
@@ -42,3 +37,8 @@ fn Fn() {
 
 	assert!(Transition::Next::Fn(&Rows, "api", "Emulated", "Fail").is_none());
 }
+
+use LibraryStore::Lifecycle::Event;
+use LibraryStore::Lifecycle::StateFamily;
+use LibraryStore::Lifecycle::Transition;
+use crate::Support::Shared::Scratch::Fn as Scratch;

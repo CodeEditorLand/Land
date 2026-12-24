@@ -5,8 +5,6 @@
 //! - `Next()` steps up by one and `Previous()` steps down by one; `Previous()`
 //!   at 0 is `None` and `Next()` at `usize::MAX` is `None`.
 
-use Kernel::Position::Struct as Position;
-
 #[test]
 fn Fn() {
 	let At = Position::New(2);
@@ -19,3 +17,5 @@ fn Fn() {
 
 	assert_eq!(Position::New(usize::MAX).Next(), None);
 }
+
+use Kernel::Position::Struct as Position;

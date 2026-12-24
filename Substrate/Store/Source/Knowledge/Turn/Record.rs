@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::Turn::Record
 
-use super::*;
-
 /// Append one turn to the journal; returns the row written.
 pub fn Fn(
 	Store:&std::path::Path,
@@ -50,3 +48,5 @@ pub fn Fn(
 
 	Ok(One)
 }
+
+use super::*;

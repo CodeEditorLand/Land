@@ -1,9 +1,5 @@
 //! # Constructive::Emit::Cfg::Emit_Route_Registration: emit route registration from the store
 
-use std::path::Path;
-
-use Compositional::Build::Build::Struct as Build;
-
 /// Emit the route registration from the stored route rows and active rails.
 pub fn Fn(
 	Directives:&mut Build,
@@ -78,3 +74,7 @@ pub fn Fn(
 
 	Ok(())
 }
+
+use std::path::Path;
+
+use Compositional::Build::Build::Struct as Build;

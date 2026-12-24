@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Family::Stored_Digest
 
-use super::*;
-
 /// The digest recorded for a family in `Metadata/<Family>/digest`, if any.
 pub fn Fn(Store:&Path, Name:&str) -> Result<Option<String>, String> {
 	let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
@@ -33,3 +31,5 @@ pub fn Fn(Store:&Path, Name:&str) -> Result<Option<String>, String> {
 		None => Ok(None),
 	}
 }
+
+use super::*;

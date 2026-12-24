@@ -5,9 +5,9 @@
 //! - `Fn(<Table>) -> Vec<(u16, String)>` returns each shape's `(ID, Name)` in
 //!   declaration order.
 
-use Lexical::Pipeline::Table::Struct as Table;
-
 /// The shape `(ID, Name)` rows of one compiled table.
 pub fn Fn(Table:&Table) -> Vec<(u16, String)> {
 	Table.Shape.iter().map(|Each| (Each.ID, Each.Name.clone())).collect()
 }
+
+use Lexical::Pipeline::Table::Struct as Table;

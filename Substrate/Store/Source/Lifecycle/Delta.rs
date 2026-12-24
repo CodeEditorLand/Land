@@ -14,8 +14,6 @@
 //! - Derived rows only; replay owns writes.
 //! - No hand-written delta journal.
 
-use serde::{Deserialize, Serialize};
-
 /// One text change in a delta: the range replaced and the new text.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Change {
@@ -80,3 +78,5 @@ Family! {
 
 	Message: "every delta names a state and advances its version",
 }
+
+use serde::{Deserialize, Serialize};

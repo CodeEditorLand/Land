@@ -12,20 +12,6 @@
 //! - One representation for the in-memory macro face and build-time expansion.
 //! - No dependency on a particular Rust parser or syntax tree.
 
-use proc_macro2::{
-	Delimiter as Pm_Delimiter,
-	Group as Pm_Group,
-	Literal as Pm_Literal,
-	Punct as Pm_Punct,
-	Spacing as Pm_Spacing,
-	Span,
-	TokenStream as Stream,
-	TokenTree as Pm_Tree,
-};
-
-use crate::Lexeme::Piece::Token::Leaf::Struct as Leaf;
-use crate::Lexeme::Piece::Tree::Group::Struct as Group;
-
 pub mod Convert;
 
 pub mod Text;
@@ -43,3 +29,17 @@ pub enum Enum {
 	/// A delimited group.
 	Group(Group),
 }
+
+use proc_macro2::{
+	Delimiter as Pm_Delimiter,
+	Group as Pm_Group,
+	Literal as Pm_Literal,
+	Punct as Pm_Punct,
+	Spacing as Pm_Spacing,
+	Span,
+	TokenStream as Stream,
+	TokenTree as Pm_Tree,
+};
+
+use crate::Lexeme::Piece::Token::Leaf::Struct as Leaf;
+use crate::Lexeme::Piece::Tree::Group::Struct as Group;

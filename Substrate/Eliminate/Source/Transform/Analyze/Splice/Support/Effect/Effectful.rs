@@ -1,11 +1,5 @@
 //! # Eliminate::Transform::Analyze::Splice::Support::Effect::Effectful: whether an expression can act
 
-use syn::Expr;
-
-use super::MacroAllowed;
-
-use super::super::super::PureMethod;
-
 /// Whether evaluating the expression can have an observable effect or control
 /// flow; a call to an allowlisted pure method or an expression macro is
 /// treated as effect-free.
@@ -43,3 +37,9 @@ pub(in super::super::super) fn Fn(E:&Expr) -> bool {
 		_ => false,
 	}
 }
+
+use syn::Expr;
+
+use super::MacroAllowed;
+
+use super::super::super::PureMethod;

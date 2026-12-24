@@ -18,8 +18,6 @@
 //! Because: clap derives a parser from a struct while the verbs are an enum;
 //! this struct is the single carrier of that enum.
 
-use clap::Parser;
-
 /// The root parser: the program name and its one optional verb.
 #[derive(Parser, Debug, Clone)]
 #[command(
@@ -32,3 +30,5 @@ pub struct Struct {
 	#[command(subcommand)]
 	pub Verb:Option<crate::Runtime::CLI::Verb::Enum>,
 }
+
+use clap::Parser;

@@ -5,8 +5,6 @@
 //! - `Require::Fn(<Subject>, <Fields>)` refuses a missing or empty field naming
 //!   that field.
 
-use Kernel::Identity;
-
 #[test]
 fn Fn() {
 	let Fault = Identity::Require::Fn("row", &[("A", "1"), ("B", "")]).unwrap_err();
@@ -15,3 +13,5 @@ fn Fn() {
 
 	assert!(Identity::Require::Fn("row", &[("A", "1")]).is_ok());
 }
+
+use Kernel::Identity;

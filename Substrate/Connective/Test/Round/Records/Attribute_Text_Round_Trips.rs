@@ -1,32 +1,5 @@
 //! # Connective::Test::Round::Attribute_Text_Round_Trips
 
-use Compositional::Graph::{
-	Structure::{
-		Attribute::Struct as Attribute,
-		Cell::Struct as Cell,
-		Connection::Struct as Connection,
-		Connective::Struct as Connective_Type,
-		Port::Struct as Port,
-	},
-	Vocabulary::{
-		Edge::Enum as Edge,
-		Node::Enum as Node,
-		Port_Direction::Enum as Port_Direction,
-		Port_Kind::Enum as Port_Kind,
-	},
-};
-use Operational::Activation::{
-	Activation,
-	Cue,
-	Guard,
-	Invocation,
-	Machine,
-	Outcome,
-	Reason,
-	Receipt,
-	State,
-};
-
 #[test]
 fn Fn() {
 	let Attribute = Attribute::New("mode", "fast");
@@ -53,3 +26,30 @@ fn Fn() {
 
 	assert_eq!(Attribute::Parse("attr\tmode\tfast\n"), None);
 }
+
+use Compositional::Graph::{
+	Structure::{
+		Attribute::Struct as Attribute,
+		Cell::Struct as Cell,
+		Connection::Struct as Connection,
+		Connective::Struct as Connective_Type,
+		Port::Struct as Port,
+	},
+	Vocabulary::{
+		Edge::Enum as Edge,
+		Node::Enum as Node,
+		Port_Direction::Enum as Port_Direction,
+		Port_Kind::Enum as Port_Kind,
+	},
+};
+use Operational::Activation::{
+	Activation,
+	Cue,
+	Guard,
+	Invocation,
+	Machine,
+	Outcome,
+	Reason,
+	Receipt,
+	State,
+};

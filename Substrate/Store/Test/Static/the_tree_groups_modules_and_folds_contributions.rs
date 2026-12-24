@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `the_tree_groups_modules_and_folds_contributions` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("tree");
@@ -101,3 +99,5 @@ fn Fn() {
 
 	assert_eq!(Commands.Services, 1);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

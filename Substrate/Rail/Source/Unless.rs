@@ -9,15 +9,6 @@
 //!
 //! - A non-literal path or bad capability path is refused at the call site.
 
-use proc_macro::TokenStream;
-use proc_macro2::{Ident, TokenStream as TokenStream2};
-use quote::quote;
-use syn::LitStr;
-
-use crate::At_Call_Site::Fn as At_Call_Site;
-
-use crate::Flag_From_Path::Fn as Flag_From_Path;
-
 /// Wrap an item in `#[cfg(not(<flag>))]` for the named capability.
 pub(crate) fn Fn(Attr:TokenStream, Item:TokenStream) -> TokenStream {
 	let Path = Compositional::Recover! {
@@ -42,3 +33,12 @@ pub(crate) fn Fn(Attr:TokenStream, Item:TokenStream) -> TokenStream {
 	}
 	.into()
 }
+
+use proc_macro::TokenStream;
+use proc_macro2::{Ident, TokenStream as TokenStream2};
+use quote::quote;
+use syn::LitStr;
+
+use crate::At_Call_Site::Fn as At_Call_Site;
+
+use crate::Flag_From_Path::Fn as Flag_From_Path;

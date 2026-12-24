@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `desired_round_trips_through_a_scratch_store` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("roundtrip");
@@ -21,3 +19,5 @@ fn Fn() {
 
 	assert_eq!(Read, Rows);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

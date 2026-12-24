@@ -1,11 +1,5 @@
 //! # LibraryStore::Foundation::Discard::Counter::ImplVisit: count null returns and typed acks in the AST
 
-use syn::visit::{self, Visit};
-
-use super::Struct as Counter;
-
-use super::super::{Is_Null_Value, Path_Ends};
-
 impl<'ast> Visit<'ast> for Counter {
 	fn visit_expr(&mut self, Expr:&'ast syn::Expr) {
 		if let syn::Expr::Call(Call) = Expr {
@@ -44,3 +38,9 @@ impl<'ast> Visit<'ast> for Counter {
 		visit::visit_item_macro(self, Item);
 	}
 }
+
+use syn::visit::{self, Visit};
+
+use super::Struct as Counter;
+
+use super::super::{Is_Null_Value, Path_Ends};

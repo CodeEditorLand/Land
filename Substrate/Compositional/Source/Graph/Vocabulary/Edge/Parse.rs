@@ -1,7 +1,5 @@
 //! # Graph::Vocabulary::Edge::Parse: Edge::Parse
 
-use super::Enum as Edge;
-
 impl Edge {
 	/// Parse the variant from its declared literal.
 	pub fn Parse(Name:&str) -> Option<Self> {
@@ -27,3 +25,5 @@ impl Edge {
 		}
 	}
 }
+
+use super::Enum as Edge;

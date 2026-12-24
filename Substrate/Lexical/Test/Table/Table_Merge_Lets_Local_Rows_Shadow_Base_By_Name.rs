@@ -1,14 +1,5 @@
 //! # Lexical::Test::Table::Table_Merge_Lets_Local_Rows_Shadow_Base_By_Name
 
-use proc_macro2::TokenStream;
-use Lexical::{
-	Lexeme::Render,
-	Pipeline::{Compile, Expand, Table},
-};
-
-use crate::Support::Pieces::Fn as Pieces;
-use crate::Support::CompileSource::Fn as Compile_Source;
-
 #[test]
 fn Fn() {
 	let Base = Compile_Source(
@@ -56,3 +47,12 @@ fn Fn() {
 
 	assert_eq!(Render::Text::Fn(&Merged.Shape[0].Template), "local");
 }
+
+use proc_macro2::TokenStream;
+use Lexical::{
+	Lexeme::Render,
+	Pipeline::{Compile, Expand, Table},
+};
+
+use crate::Support::Pieces::Fn as Pieces;
+use crate::Support::CompileSource::Fn as Compile_Source;

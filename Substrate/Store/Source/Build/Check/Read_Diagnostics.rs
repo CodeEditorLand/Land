@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Check::Read_Diagnostics
 
-use super::*;
-
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic::Struct>, String> {
 	let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
 
@@ -17,3 +15,5 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic::Struct>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

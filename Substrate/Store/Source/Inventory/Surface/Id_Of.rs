@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::Surface::Id_Of
 
-use super::*;
-
 /// The canonical id of one surface: `Plane/Mechanism/Key`, plus `/Method` when
 /// the mechanism is method-level.
 pub fn Fn(Plane:&str, Mechanism:&str, Key:&str, Method:&str) -> String {
@@ -11,3 +9,5 @@ pub fn Fn(Plane:&str, Mechanism:&str, Key:&str, Method:&str) -> String {
 		false => format!("{Plane}/{Mechanism}/{Key}/{Method}"),
 	}
 }
+
+use super::*;

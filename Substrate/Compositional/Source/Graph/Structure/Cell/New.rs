@@ -1,9 +1,5 @@
 //! # Graph::Structure::Cell::New: Cell::New
 
-use super::Struct as Cell;
-use crate::Graph::Structure::Port::Struct as Port;
-use crate::Graph::Structure::Attribute::Struct as Attribute;
-
 impl Cell {
 	/// Build one cell and canonicalize its ports and attributes.
 	pub fn New(
@@ -24,3 +20,7 @@ impl Cell {
 		Self { Attributes, Bitstream, Body, ID, Ports }
 	}
 }
+
+use super::Struct as Cell;
+use crate::Graph::Structure::Port::Struct as Port;
+use crate::Graph::Structure::Attribute::Struct as Attribute;

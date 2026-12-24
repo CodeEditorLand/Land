@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `The_Default_S2_Rows_Validate` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::S2;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	for Each in &S2::Family::Shape::Defaults() {
@@ -34,3 +30,7 @@ fn Fn() {
 		assert!(S2::Family::Link::Validate(Path::new(""), Each).is_ok());
 	}
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::S2;
+use crate::Support::Shared::Scratch::Fn as Scratch;

@@ -1,13 +1,5 @@
 //! # Eliminate::Transform::Analyze::Splice::Support::Effect::Before::Visit: the pre-read effect walk
 
-use syn::Expr;
-use syn::spanned::Spanned;
-use syn::visit::{self, Visit};
-
-use super::super::Effectful;
-
-use super::Struct;
-
 impl<'ast> Visit<'ast> for Struct {
 	fn visit_expr(&mut self, Node:&'ast Expr) {
 		match self.Found {
@@ -37,3 +29,11 @@ impl<'ast> Visit<'ast> for Struct {
 		visit::visit_expr(self, Node);
 	}
 }
+
+use syn::Expr;
+use syn::spanned::Spanned;
+use syn::visit::{self, Visit};
+
+use super::super::Effectful;
+
+use super::Struct;

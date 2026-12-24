@@ -1,15 +1,5 @@
 //! # Environment::Emit::Emit_Tier_Defaults: Emit_Tier_Defaults
 
-use std::path::{Path, PathBuf};
-
-use bbtree::unsync::{BBTreeMap, BBTreeSet};
-use quote::quote;
-
-use crate::Build::Build::Struct as Build;
-
-use crate::Environment::Root::Land_Root::Fn as Land_Root;
-use crate::Environment::Parse::Apply_Strict::Fn as Apply_Strict;
-
 /// Emit compile-time defaults for every `Tier*` key declared in any
 /// `.env.Land*` file at the Land root.
 pub fn Fn(Directives:&mut Build) {
@@ -50,3 +40,13 @@ pub fn Fn(Directives:&mut Build) {
 		Directives.Set(&Key, &Value);
 	}
 }
+
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
+use quote::quote;
+
+use crate::Build::Build::Struct as Build;
+
+use crate::Environment::Root::Land_Root::Fn as Land_Root;
+use crate::Environment::Parse::Apply_Strict::Fn as Apply_Strict;

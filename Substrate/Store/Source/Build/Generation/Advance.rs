@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Generation::Advance
 
-use super::*;
-
 /// The pure lifecycle transition for one generation state and event.
 ///
 /// # Errors
@@ -16,3 +14,5 @@ pub fn Fn(From:&str, Event:&str) -> Result<String, String> {
 		Event,
 	)
 }
+
+use super::*;

@@ -1,9 +1,5 @@
 //! # Constructive::Test::Binary::a_missing_binary_falls_back_to_the_path
 
-use std::path::PathBuf;
-
-use crate::Support::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("path");
@@ -15,3 +11,7 @@ fn Fn() {
 		"Maintain"
 	);
 }
+
+use std::path::PathBuf;
+
+use crate::Support::Fixture::Struct as Fixture;

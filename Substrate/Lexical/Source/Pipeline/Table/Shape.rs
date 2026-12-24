@@ -1,7 +1,5 @@
 //! # Lexical::Pipeline::Table::Shape: Shape
 
-use crate::Lexeme::Piece as Piece;
-
 /// One callable shape row.
 #[derive(Debug, Clone)]
 pub struct Struct {
@@ -20,3 +18,5 @@ pub struct Struct {
 	/// Its composition text for the reference table.
 	pub Composition:String,
 }
+
+use crate::Lexeme::Piece as Piece;

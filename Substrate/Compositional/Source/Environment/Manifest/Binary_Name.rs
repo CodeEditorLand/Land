@@ -1,12 +1,5 @@
 //! # Environment::Manifest::Binary_Name: Binary_Name
 
-use std::path::{Path, PathBuf};
-
-use bbtree::unsync::{BBTreeMap, BBTreeSet};
-use quote::quote;
-
-use crate::Build::Build::Struct as Build;
-
 
 
 /// The binary name a crate builds, read from its own `Cargo.toml`
@@ -31,3 +24,10 @@ pub fn Fn(Manifest:&Path) -> Option<String> {
 				.map(|Each| Each.to_string())
 		})
 }
+
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
+use quote::quote;
+
+use crate::Build::Build::Struct as Build;

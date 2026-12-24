@@ -4,8 +4,6 @@
 //!
 //! - `Fn` provides the `Step` fixture.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 /// One valid step row.
 pub fn Fn() -> LibraryStore::Workflow::Step::Type {
 	LibraryStore::Workflow::Step::Type {
@@ -28,3 +26,5 @@ pub fn Fn() -> LibraryStore::Workflow::Step::Type {
 		Receipt:String::from("r1"),
 	}
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

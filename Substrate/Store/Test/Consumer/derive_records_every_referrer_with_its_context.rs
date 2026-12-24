@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `derive_records_every_referrer_with_its_context` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let One = LibraryStore::Contract::Service::Type {
@@ -74,3 +72,5 @@ fn Fn() {
 
 	assert_eq!(Rows[1].Context, "browser/common");
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

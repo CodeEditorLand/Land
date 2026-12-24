@@ -4,10 +4,6 @@
 //!
 //! - `Fn` provides the `Start` fixture.
 
-use std::path::Path;
-use LibraryStore::Lifecycle::State;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 pub fn Fn() -> State::Type {
 	State::Type {
 		ContentDigest:String::from("d0"),
@@ -29,3 +25,7 @@ pub fn Fn() -> State::Type {
 		Version:1,
 	}
 }
+
+use std::path::Path;
+use LibraryStore::Lifecycle::State;
+use crate::Support::Shared::Scratch::Fn as Scratch;

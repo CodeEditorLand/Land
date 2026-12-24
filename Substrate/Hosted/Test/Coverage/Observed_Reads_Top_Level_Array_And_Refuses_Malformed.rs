@@ -9,8 +9,6 @@
 //! - `Coverage::ReadObserved::Fn` MUST read and parse a coverage file and
 //!   refuse unreadable or malformed files (mechanism: `Result`).
 
-use Hosted::Coverage;
-
 /// `Coverage::Observed::Fn`, `Canonical::Fn` and `ReadObserved::Fn` load and
 /// validate a coverage file.
 #[test]
@@ -77,3 +75,5 @@ fn Fn() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+use Hosted::Coverage;

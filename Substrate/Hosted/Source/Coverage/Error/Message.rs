@@ -10,8 +10,6 @@
 //!
 //! - Holds a message only, not the path; the caller adds the path prefix.
 
-use super::Enum;
-
 impl Enum {
 	/// The underlying failure message without a path prefix.
 	pub fn Message(&self) -> &str {
@@ -22,3 +20,5 @@ impl Enum {
 		}
 	}
 }
+
+use super::Enum;

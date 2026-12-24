@@ -1,9 +1,5 @@
 //! # Tabular::Test::Address::Locate_Reverses_Resolve_And_Refuses_Untrusted_Stored_Addresses
 
-use Tabular::Storage::Address;
-
-use crate::Support::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Root = Scratch("locate");
@@ -27,3 +23,7 @@ fn Fn() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+use Tabular::Storage::Address;
+
+use crate::Support::Scratch::Fn as Scratch;

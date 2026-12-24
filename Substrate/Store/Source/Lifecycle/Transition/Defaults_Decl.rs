@@ -1,7 +1,5 @@
 //! # LibraryStore::Lifecycle::Transition::Defaults_Decl
 
-use super::*;
-
 /// The provider state machine's default edges: mock to native and back,
 /// mock to upstream, native back to upstream.
 pub(super) fn Fn() -> Vec<Type> {
@@ -60,3 +58,5 @@ pub(super) fn Fn() -> Vec<Type> {
 		),
 	]
 }
+
+use super::*;

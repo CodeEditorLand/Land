@@ -1,5 +1,12 @@
 //! # Spatial::Test::Path::Slash_Normalises_Separators
 
+#[test]
+fn Fn() {
+	assert_eq!(Slash("a\\b\\c.rs"), "a/b/c.rs");
+
+	assert_eq!(Slash("a/b/c.rs"), "a/b/c.rs");
+}
+
 use std::path::Path;
 use Spatial::Path::{
 	Relative::Fn as Relative,
@@ -8,10 +15,3 @@ use Spatial::Path::{
 	Slug::Fn as Slug,
 	Strip_Suffix::Fn as Strip_Suffix,
 };
-
-#[test]
-fn Fn() {
-	assert_eq!(Slash("a\\b\\c.rs"), "a/b/c.rs");
-
-	assert_eq!(Slash("a/b/c.rs"), "a/b/c.rs");
-}

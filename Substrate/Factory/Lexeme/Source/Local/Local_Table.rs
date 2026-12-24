@@ -6,15 +6,6 @@
 //!   `<Name>`, or finds the local `L!` block, merges it with the shared global
 //!   table, neutralises spans and caches it.
 
-use std::{
-	path::Path,
-	rc::Rc,
-};
-
-use Lexical::Pipeline::Table::Struct as Table;
-
-use super::Cache::LOCAL;
-
 /// Load and cache the local table for one macro name.
 pub(super) fn Fn(Name:&str) -> Result<Rc<Table>, String> {
 	LOCAL.with(|Cell| {
@@ -37,3 +28,12 @@ pub(super) fn Fn(Name:&str) -> Result<Rc<Table>, String> {
 		Ok(Table)
 	})
 }
+
+use std::{
+	path::Path,
+	rc::Rc,
+};
+
+use Lexical::Pipeline::Table::Struct as Table;
+
+use super::Cache::LOCAL;

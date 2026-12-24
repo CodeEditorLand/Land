@@ -1,14 +1,5 @@
 //! # Spatial::Test::Path::Relative_Strips_Root_And_Falls_Back
 
-use std::path::Path;
-use Spatial::Path::{
-	Relative::Fn as Relative,
-	Relative_Or::Fn as Relative_Or,
-	Slash::Fn as Slash,
-	Slug::Fn as Slug,
-	Strip_Suffix::Fn as Strip_Suffix,
-};
-
 #[test]
 fn Fn() {
 	let Root = Path::new("/tmp/root");
@@ -23,3 +14,12 @@ fn Fn() {
 
 	assert_eq!(Relative_Or(Path::new("/elsewhere"), &File), "/tmp/root/a/b.rs");
 }
+
+use std::path::Path;
+use Spatial::Path::{
+	Relative::Fn as Relative,
+	Relative_Or::Fn as Relative_Or,
+	Slash::Fn as Slash,
+	Slug::Fn as Slug,
+	Strip_Suffix::Fn as Strip_Suffix,
+};

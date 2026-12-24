@@ -1,9 +1,5 @@
 //! # Tabular::Test::Address::Root_Finds_Nearest_Land_Ancestor_And_Falls_Back_Outside
 
-use Tabular::Storage::Address;
-
-use crate::Support::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Root = Scratch("root");
@@ -27,3 +23,7 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Root);
 	let _ = std::fs::remove_dir_all(&Outside);
 }
+
+use Tabular::Storage::Address;
+
+use crate::Support::Scratch::Fn as Scratch;

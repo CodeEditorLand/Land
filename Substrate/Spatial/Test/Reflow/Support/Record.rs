@@ -1,5 +1,21 @@
 //! # Spatial::Test::Reflow::Support::Record
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Struct {
+	pub ID:String,
+
+	pub Path:String,
+
+	pub Region:String,
+
+	pub Seal:u32,
+}
+
+#[path = "Record/ImplRow.rs"]
+pub mod ImplRow;
+#[path = "Record/New.rs"]
+pub mod New;
+
 use Spatial::{
 	Cell::{
 		Address::Key::Fn as Key,
@@ -17,19 +33,3 @@ use Spatial::{
 use crate::Support::RootKey::Const as Root_Key;
 use crate::Support::ChildKey::Const as Child_Key;
 use crate::Support::SealOf::Fn as Seal_Of;
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
-	pub ID:String,
-
-	pub Path:String,
-
-	pub Region:String,
-
-	pub Seal:u32,
-}
-
-#[path = "Record/ImplRow.rs"]
-pub mod ImplRow;
-#[path = "Record/New.rs"]
-pub mod New;

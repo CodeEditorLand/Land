@@ -1,5 +1,11 @@
 //! # Lexical::Test::Table::Support::Pieces
 
+pub fn Fn(Source:&str) -> Vec<Lexical::Lexeme::Piece::Enum> {
+	Lexical::Lexeme::Piece::Convert::From_Stream::Fn(
+		Source.parse::<TokenStream>().expect("source lexes"),
+	)
+}
+
 use proc_macro2::TokenStream;
 use Lexical::{
 	Lexeme::Render,
@@ -7,9 +13,3 @@ use Lexical::{
 };
 
 use crate::Support::CompileSource::Fn as Compile_Source;
-
-pub fn Fn(Source:&str) -> Vec<Lexical::Lexeme::Piece::Enum> {
-	Lexical::Lexeme::Piece::Convert::From_Stream::Fn(
-		Source.parse::<TokenStream>().expect("source lexes"),
-	)
-}

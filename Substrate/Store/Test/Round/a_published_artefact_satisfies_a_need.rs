@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `a_published_artefact_satisfies_a_need` case as authored.
 
-use std::path::Path;
-use redb::{ReadableDatabase, ReadableTable};
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Need::Fn as Need;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("satisfies");
@@ -40,3 +35,8 @@ fn Fn() {
 
 	assert!(Readiness.Waiting.is_empty());
 }
+
+use std::path::Path;
+use redb::{ReadableDatabase, ReadableTable};
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Shared::Need::Fn as Need;

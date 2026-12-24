@@ -1,20 +1,5 @@
 //! # Syntactic::TypeScript::Validate::Diagnostic: Diagnostic
 
-use std::{
-	io::Write,
-	path::{Path, PathBuf},
-	sync::{Arc, Mutex},
-	time::{Duration, Instant},
-};
-use tsrs_ast::Diagnostic as Compiler_Diagnostic;
-use tsrs_core::P;
-use tsrs_diagnostics::Category;
-use tsrs_execute::{
-	execute,
-	tsc::{ReadWriteCloser, System},
-};
-use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
-
 /// One diagnostic reported by `tsrs`.
 #[derive(Debug, Clone)]
 pub struct Struct {
@@ -36,3 +21,18 @@ pub struct Struct {
 	/// The diagnostic text.
 	pub Message:String,
 }
+
+use std::{
+	io::Write,
+	path::{Path, PathBuf},
+	sync::{Arc, Mutex},
+	time::{Duration, Instant},
+};
+use tsrs_ast::Diagnostic as Compiler_Diagnostic;
+use tsrs_core::P;
+use tsrs_diagnostics::Category;
+use tsrs_execute::{
+	execute,
+	tsc::{ReadWriteCloser, System},
+};
+use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};

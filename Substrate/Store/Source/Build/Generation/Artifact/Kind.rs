@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Generation::Artifact::Kind: one artifact kind the generic machine drives
 
-use super::*;
-
 /// One artifact kind the generic machine drives.
 pub trait Trait {
 	/// The typed generator input (facts, ledgers, assembly records).
@@ -52,3 +50,5 @@ pub trait Trait {
 	/// The provenance producer stamped on the output.
 	fn Producer(&self) -> &'static str;
 }
+
+use super::*;

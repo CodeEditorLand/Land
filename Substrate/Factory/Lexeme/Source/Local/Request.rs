@@ -5,9 +5,6 @@
 //! - `Struct`: the macro name and the token body parsed from one local lexeme
 //!   call.
 
-use proc_macro2::TokenStream as Stream;
-use syn::Ident as SynIdent;
-
 pub mod ImplParse;
 
 pub(super) struct Struct {
@@ -15,3 +12,6 @@ pub(super) struct Struct {
 
 	pub(super) Body:Stream,
 }
+
+use proc_macro2::TokenStream as Stream;
+use syn::Ident as SynIdent;

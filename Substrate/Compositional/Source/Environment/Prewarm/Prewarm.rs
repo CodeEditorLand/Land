@@ -1,15 +1,5 @@
 //! # Environment::Prewarm::Prewarm: Prewarm
 
-use std::path::{Path, PathBuf};
-
-use bbtree::unsync::{BBTreeMap, BBTreeSet};
-use quote::quote;
-
-use crate::Build::Build::Struct as Build;
-
-use crate::Environment::Prewarm::Prewarm_Rows::Fn as Prewarm_Rows;
-use crate::Environment::Prewarm::Prewarm_Text::Fn as Prewarm_Text;
-
 /// Emit every prewarm row as a build directive and return the generated
 /// `Environment.rs` text for the caller to write into `OUT_DIR`.
 pub fn Fn(
@@ -27,3 +17,13 @@ pub fn Fn(
 
 	Prewarm_Text(Environment, Discovered)
 }
+
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
+use quote::quote;
+
+use crate::Build::Build::Struct as Build;
+
+use crate::Environment::Prewarm::Prewarm_Rows::Fn as Prewarm_Rows;
+use crate::Environment::Prewarm::Prewarm_Text::Fn as Prewarm_Text;

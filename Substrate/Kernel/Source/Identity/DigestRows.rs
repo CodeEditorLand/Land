@@ -9,8 +9,6 @@
 //!
 //! - Sorts by key; no canonicalisation of keys or bytes.
 
-use sha2::Digest as _;
-
 /// SHA-256 over `(key, bytes)` pairs sorted by key: the canonical row digest.
 pub fn Fn(mut Rows:Vec<(String, Vec<u8>)>) -> super::Digest::Type {
 	Rows.sort_by(|A, B| A.0.cmp(&B.0));
@@ -31,3 +29,5 @@ pub fn Fn(mut Rows:Vec<(String, Vec<u8>)>) -> super::Digest::Type {
 
 	Hosted::Hex::Fn(&Bytes)
 }
+
+use sha2::Digest as _;

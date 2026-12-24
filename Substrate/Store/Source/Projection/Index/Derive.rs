@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::Index::Derive
 
-use super::*;
-
 /// Derive indexes from the `Column` flags via `Column::Indexes`.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let mut Out:Vec<Type> = crate::Projection::Column::Indexes::Fn(Store)?
@@ -20,3 +18,5 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

@@ -5,13 +5,6 @@
 //! - `Manifest::Write` creates parent directories and `Manifest::Read` returns
 //!   the same manifest; a missing manifest refuses naming the read failure.
 
-use std::fs;
-
-use Evidential::Record::Word::Enum::Enum as Word;
-use Factory::Report;
-
-use crate::Support::TempRoot::Fn as Temp_Root;
-
 #[test]
 fn Fn() {
 	let Root = Temp_Root("Manifest");
@@ -52,3 +45,10 @@ fn Fn() {
 
 	let _ = fs::remove_dir_all(&Root);
 }
+
+use std::fs;
+
+use Evidential::Record::Word::Enum::Enum as Word;
+use Factory::Report;
+
+use crate::Support::TempRoot::Fn as Temp_Root;

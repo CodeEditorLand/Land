@@ -1,12 +1,5 @@
 //! # Environment::Manifest::Manifest_Version: Manifest_Version
 
-use std::path::{Path, PathBuf};
-
-use bbtree::unsync::{BBTreeMap, BBTreeSet};
-use quote::quote;
-
-use crate::Build::Build::Struct as Build;
-
 
 
 /// Read `[package].version` from a `Cargo.toml` text.
@@ -62,3 +55,10 @@ pub fn Fn(Manifest:&str) -> Result<String, String> {
 		_ => Err(String::from("Cargo.toml states no package.version")),
 	}
 }
+
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
+use quote::quote;
+
+use crate::Build::Build::Struct as Build;

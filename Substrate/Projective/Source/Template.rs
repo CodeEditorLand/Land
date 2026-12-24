@@ -8,8 +8,8 @@
 //!
 //! - The shared lexicon owns every atom and shape; this file only names `S`.
 
-use Lexeme::L;
-
 L! {
 	local S
 }
+
+use Lexeme::L;

@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `settle_refuses_a_pending_step_by_name` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Planned::Fn as Planned;
-
 #[test]
 fn Fn() {
 	let Steps = Planned();
@@ -19,3 +16,6 @@ fn Fn() {
 		"step `Procedure/Export/resolve` is Pending: only a ran step settles"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Export::Planned::Fn as Planned;

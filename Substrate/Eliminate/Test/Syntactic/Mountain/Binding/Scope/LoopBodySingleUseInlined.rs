@@ -1,14 +1,5 @@
 //! # Eliminate::Test::Syntactic::LoopBodySingleUseInlined: Assert a single-use binding read in a loop body is inlined into the loop.
 
-use Eliminate::Contract::Options;
-use Eliminate::Transform;
-
-use crate::Support::Transform::Fn as transform;
-use crate::Support::TransformWith::Fn as transform_with;
-use crate::Support::Norm::Fn as norm;
-use crate::Support::AssertEliminates::Fn as assert_eliminates;
-use crate::Support::AssertUnchanged::Fn as assert_unchanged;
-
 #[test]
 fn Fn() {
 	assert_eliminates(
@@ -25,3 +16,12 @@ fn Fn() {
         }"#,
 	);
 }
+
+use Eliminate::Contract::Options;
+use Eliminate::Transform;
+
+use crate::Support::Transform::Fn as transform;
+use crate::Support::TransformWith::Fn as transform_with;
+use crate::Support::Norm::Fn as norm;
+use crate::Support::AssertEliminates::Fn as assert_eliminates;
+use crate::Support::AssertUnchanged::Fn as assert_unchanged;

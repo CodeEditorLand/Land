@@ -21,8 +21,6 @@
 //!
 //! Implementation detail: `Name` is used by `Fn` alone.
 
-use super::super::{Digest, Domain, Profile, Schema, Seal};
-
 /// The configuration digest of one value.
 pub fn Fn(
 	Schema:Schema::Type,
@@ -39,3 +37,5 @@ pub fn Fn(
 
 	Seal::Fn(Profile, &Name, Configuration)
 }
+
+use super::super::{Digest, Domain, Profile, Schema, Seal};

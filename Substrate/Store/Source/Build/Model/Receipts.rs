@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Model::Receipts
 
-use super::*;
-
 /// Render the Receipts projection for one owner.
 pub fn Fn(Element:&str, Revision:&str, Rows:&[Receipt::Type]) -> String {
 	let Table:Vec<Vec<String>> = Rows
@@ -26,3 +24,5 @@ pub fn Fn(Element:&str, Revision:&str, Rows:&[Receipt::Type]) -> String {
 		&Table,
 	)
 }
+
+use super::*;

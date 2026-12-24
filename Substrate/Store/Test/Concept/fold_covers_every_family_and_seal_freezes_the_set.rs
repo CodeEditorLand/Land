@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `fold_covers_every_family_and_seal_freezes_the_set` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Knowledge::Concept;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let At = Scratch("fold");
@@ -42,3 +38,7 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Knowledge::Concept;
+use crate::Support::Shared::Scratch::Fn as Scratch;

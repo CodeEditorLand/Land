@@ -4,8 +4,6 @@
 //!
 //! - `Init` creates the fixture's `Knowledge.redb` store file.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 impl Fixture {
 	/// Create an empty store: a consumer polls a store that exists, and an
 	/// absent store is a different answer.
@@ -13,3 +11,5 @@ impl Fixture {
 		let _ = Tabular::Storage::Open::Access::Write::Fn(&self.Store()).expect("store");
 	}
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

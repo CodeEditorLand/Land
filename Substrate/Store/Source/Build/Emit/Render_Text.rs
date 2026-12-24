@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Emit::Render_Text
 
-use super::*;
-
 /// Render Rust source text as formatted Rust; the caller stamps provenance on
 /// emit.
 pub fn Fn(Text:&str) -> Result<String, String> {
@@ -11,3 +9,5 @@ pub fn Fn(Text:&str) -> Result<String, String> {
 
 	Ok(Hosted::Code::Pretty::Fn(quote! { #File }, ""))
 }
+
+use super::*;

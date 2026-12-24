@@ -1,7 +1,5 @@
 //! # Connective::Test::Regime::Check_Accepts_Declared_And_Refuses_Unknown
 
-use Compositional::Regime;
-
 #[test]
 fn Fn() {
 	assert!(
@@ -18,3 +16,5 @@ fn Fn() {
 
 	assert!(Regime::Check(&[String::from("Nope=Node")]).is_err());
 }
+
+use Compositional::Regime;

@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `Next_Finds_The_Declared_Edge_For_A_Surface` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::Provider;
-use LibraryStore::Lifecycle::Transition;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Inventory::Provider::Native::Fn as Native;
-
 #[test]
 fn Fn() {
 	let Row = Transition::Defaults();
@@ -35,3 +29,9 @@ fn Fn() {
 		"a native provider has no native-to-native edge"
 	);
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::Provider;
+use LibraryStore::Lifecycle::Transition;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Inventory::Provider::Native::Fn as Native;

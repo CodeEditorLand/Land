@@ -13,12 +13,6 @@
 //! - Does not update the index or read commit contents; status is read with
 //!   `update_index(false)`.
 
-use std::path::PathBuf;
-
-use git2::{Repository, Status, StatusOptions};
-
-use super::Struct;
-
 /// Read the working tree the inventory declares.
 ///
 /// # Errors
@@ -125,3 +119,9 @@ pub fn Fn(
 
 	Ok(Struct { Changed, Commit, Reference })
 }
+
+use std::path::PathBuf;
+
+use git2::{Repository, Status, StatusOptions};
+
+use super::Struct;

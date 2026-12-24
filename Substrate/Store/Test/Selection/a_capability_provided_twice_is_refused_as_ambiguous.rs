@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `a_capability_provided_twice_is_refused_as_ambiguous` case as authored.
 
-use crate::Support::Contract::Selection::Wanted::Fn as Wanted;
-use crate::Support::Contract::Selection::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let (Compositions, Capabilities) = Row();
@@ -24,3 +21,6 @@ fn Fn() {
 
 	assert!(Error.contains("Headless"), "error names Headless: {Error}");
 }
+
+use crate::Support::Contract::Selection::Wanted::Fn as Wanted;
+use crate::Support::Contract::Selection::Row::Fn as Row;

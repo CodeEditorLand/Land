@@ -5,11 +5,6 @@
 //! - `Param |> Key("commandId") |> Texted |> Or("")` expands to the same
 //!   tokens as `Texted(Param, "commandId", "")`.
 
-use crate::Test::Support::{
-	Expand::Fn as Expand,
-	Expand_Pipeline::Fn as Expand_Pipeline,
-};
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -17,3 +12,8 @@ fn Fn() {
 		Expand(r#"Texted(Param, "commandId", "")"#)
 	);
 }
+
+use crate::Test::Support::{
+	Expand::Fn as Expand,
+	Expand_Pipeline::Fn as Expand_Pipeline,
+};

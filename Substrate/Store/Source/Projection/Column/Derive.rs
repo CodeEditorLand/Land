@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::Column::Derive
 
-use super::*;
-
 /// Derive columns from the `Schema` rows: each property member with a `:`
 /// type becomes a column, its type and default parsed from the signature.
 /// Only types whose `Name` is a family table are derived (the typed rows the
@@ -85,3 +83,5 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

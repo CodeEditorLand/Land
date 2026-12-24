@@ -1,9 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Tests::CollisionBeforeReadKept: A free name mentioned before the read refuses the splice.
 
-use crate::Stage::TypeScript::*;
-
-use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;
-
 #[test]
 fn Fn() {
 	assert!(
@@ -15,3 +11,7 @@ fn Fn() {
 		"A is read before X"
 	);
 }
+
+use crate::Stage::TypeScript::*;
+
+use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;

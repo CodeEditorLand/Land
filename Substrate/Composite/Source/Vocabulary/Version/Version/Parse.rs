@@ -1,8 +1,5 @@
 //! # Composite::Vocabulary::Version::Version::Parse: Version::Parse
 
-use super::Struct as Version;
-use crate::Vocabulary::Version::Parse_Part::Fn as Parse_Part;
-
 impl Version {
 	/// Parse a canonical `major.minor[.patch]` version.
 	///
@@ -28,3 +25,6 @@ impl Version {
 		Some(Self::New(Major, Minor, Patch))
 	}
 }
+
+use super::Struct as Version;
+use crate::Vocabulary::Version::Parse_Part::Fn as Parse_Part;

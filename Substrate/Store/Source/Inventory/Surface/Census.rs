@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::Surface::Census
 
-use super::*;
-
 /// Count surfaces per mechanism and status, sorted by mechanism.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<Census_Row>, String> {
 	let mut By:bbtree::unsync::BBTreeMap<String, Census_Row> =
@@ -41,3 +39,5 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Census_Row>, String> {
 
 	Ok(By.into_values().collect())
 }
+
+use super::*;

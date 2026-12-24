@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `boundary_attaches_the_class_schema_of_a_decorator_typed_service` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Boundary::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("symbol");
@@ -149,3 +146,6 @@ fn Fn() {
 		 its schema"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Boundary::Row::Fn as Row;

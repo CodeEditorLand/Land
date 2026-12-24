@@ -1,7 +1,5 @@
 //! # LibraryStore::Lifecycle::ControlFlow::Defaults_Decl
 
-use super::*;
-
 /// The stored template for the boot `Advance` step: the probe, the call and
 /// the fallback probe, with their rail ports.
 pub(super) fn Fn() -> Vec<Type> {
@@ -38,3 +36,5 @@ pub(super) fn Fn() -> Vec<Type> {
 
 	vec![Row]
 }
+
+use super::*;

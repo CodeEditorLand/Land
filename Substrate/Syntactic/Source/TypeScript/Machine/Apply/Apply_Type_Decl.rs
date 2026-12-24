@@ -1,40 +1,5 @@
 //! # Syntactic::TypeScript::Machine::Apply::Apply_Type_Decl: Apply_Type_Decl
 
-use std::{collections::BTreeSet, path::Path};
-use oxc_allocator::Allocator;
-use oxc_ast::{
-	ast::{
-		Argument,
-		ArrayExpressionElement,
-		Declaration as OxcDeclaration,
-		Expression,
-		ObjectExpression,
-		ObjectPropertyKind,
-		Program,
-		PropertyKey,
-		Statement,
-		TSInterfaceBody,
-		TSLiteral,
-		TSSignature,
-		TSTupleElement,
-		TSType,
-		TSTypeAliasDeclaration,
-		TSTypeAnnotation,
-		TSTypeName,
-		TSTypeOperatorOperator,
-		TSTypeParameterInstantiation,
-		VariableDeclaration,
-	},
-	builder::AstBuilder,
-};
-use oxc_codegen::Codegen;
-use oxc_span::{GetSpan, SPAN, SourceType};
-
-use crate::TypeScript::Machine::Build::Build_Type::Fn as Build_Type;
-use crate::TypeScript::Machine::Apply::Build_Interface_Body::Fn as Build_Interface_Body;
-use crate::TypeScript::Machine::Read::Declaration::Fn as Declaration;
-use crate::TypeScript::Model as Model;
-
 /// Apply one typed `type` alias or interface declaration to its parsed AST
 /// node.
 pub(in crate::TypeScript::Machine) fn Fn<'a>(
@@ -108,3 +73,38 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 		Declaration.Name
 	))
 }
+
+use std::{collections::BTreeSet, path::Path};
+use oxc_allocator::Allocator;
+use oxc_ast::{
+	ast::{
+		Argument,
+		ArrayExpressionElement,
+		Declaration as OxcDeclaration,
+		Expression,
+		ObjectExpression,
+		ObjectPropertyKind,
+		Program,
+		PropertyKey,
+		Statement,
+		TSInterfaceBody,
+		TSLiteral,
+		TSSignature,
+		TSTupleElement,
+		TSType,
+		TSTypeAliasDeclaration,
+		TSTypeAnnotation,
+		TSTypeName,
+		TSTypeOperatorOperator,
+		TSTypeParameterInstantiation,
+		VariableDeclaration,
+	},
+	builder::AstBuilder,
+};
+use oxc_codegen::Codegen;
+use oxc_span::{GetSpan, SPAN, SourceType};
+
+use crate::TypeScript::Machine::Build::Build_Type::Fn as Build_Type;
+use crate::TypeScript::Machine::Apply::Build_Interface_Body::Fn as Build_Interface_Body;
+use crate::TypeScript::Machine::Read::Declaration::Fn as Declaration;
+use crate::TypeScript::Model as Model;

@@ -9,10 +9,6 @@
 //!
 //! - Six sample instants only.
 
-use Reactive::Schedule::Calendar::Convert::Epoch::Fn as Epoch;
-
-use Reactive::Schedule::Calendar::Convert::Stamp::Fn as Stamp;
-
 #[test]
 fn Fn() {
 	assert_eq!(Epoch("1970-01-01T00:00:00Z"), Some(0));
@@ -31,3 +27,7 @@ fn Fn() {
 		assert_eq!(Epoch(&Stamp(Seconds)), Some(Seconds));
 	}
 }
+
+use Reactive::Schedule::Calendar::Convert::Epoch::Fn as Epoch;
+
+use Reactive::Schedule::Calendar::Convert::Stamp::Fn as Stamp;

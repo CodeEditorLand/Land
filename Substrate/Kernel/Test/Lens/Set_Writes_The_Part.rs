@@ -5,11 +5,6 @@
 //! - `Set(&mut <Whole>, <Value>)` writes the part and leaves sibling fields
 //!   unchanged.
 
-use crate::Support::Lens::{
-	NameLens::Fn as Name_Lens,
-	Person::Struct as Person,
-};
-
 #[test]
 fn Fn() {
 	let mut Who = Person { Age:36, Name:String::from("Ada") };
@@ -22,3 +17,8 @@ fn Fn() {
 
 	assert_eq!(Who.Age, 36);
 }
+
+use crate::Support::Lens::{
+	NameLens::Fn as Name_Lens,
+	Person::Struct as Person,
+};

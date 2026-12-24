@@ -1,7 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Edit::LineRange: the byte range to delete for a statement
 
-use oxc_span::Span;
-
 /// The byte range to delete for a statement: the whole line when only
 /// whitespace surrounds it, otherwise the statement alone.
 pub(in crate::Stage::TypeScript) fn Fn(Source:&str, Span:Span) -> (usize, usize) {
@@ -55,3 +53,5 @@ pub(in crate::Stage::TypeScript) fn Fn(Source:&str, Span:Span) -> (usize, usize)
 		false => (Start, End),
 	}
 }
+
+use oxc_span::Span;

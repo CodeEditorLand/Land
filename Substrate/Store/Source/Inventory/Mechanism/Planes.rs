@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::Mechanism::Planes
 
-use super::*;
-
 /// The planes a mechanism can belong to.
 pub const Const:&[&str] = &[
 	crate::Foundation::Vocabulary::Plane::Renderer_Main,
@@ -18,3 +16,5 @@ pub const Const:&[&str] = &[
 	crate::Foundation::Vocabulary::Plane::Route,
 	crate::Foundation::Vocabulary::Plane::Boundary,
 ];
+
+use super::*;

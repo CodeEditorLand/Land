@@ -9,8 +9,6 @@
 //!
 //! - Keeps the recursor unchanged.
 
-use super::Struct;
-
 impl<Recursor, Fact> Struct<Recursor, Fact> {
 	/// Transform the fact while keeping the recursor unchanged.
 	pub fn Map<Out>(
@@ -21,3 +19,5 @@ impl<Recursor, Fact> Struct<Recursor, Fact> {
 		Struct { Fact:Change(self.Fact), Recursor:self.Recursor }
 	}
 }
+
+use super::Struct;

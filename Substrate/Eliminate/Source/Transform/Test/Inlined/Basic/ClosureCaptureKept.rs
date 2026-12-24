@@ -2,13 +2,6 @@
 //!
 //! captures (`X = heavy()`) is not moved into the closure body.
 
-use crate::Contract::Options;
-
-use crate::Transform::Test::Support::Transform::Fn as Transform;
-use crate::Transform::Test::Support::Normalise::Fn as Normalise;
-use crate::Transform::Test::Support::AssertEliminates::Fn as AssertEliminates;
-use crate::Transform::Test::Support::AssertUnchanged::Fn as AssertUnchanged;
-
 #[test]
 fn ClosureCaptureKept() {
 	AssertEliminates(
@@ -16,3 +9,10 @@ fn ClosureCaptureKept() {
 		"fn f() { let X = heavy(); call(move || X); }",
 	);
 }
+
+use crate::Contract::Options;
+
+use crate::Transform::Test::Support::Transform::Fn as Transform;
+use crate::Transform::Test::Support::Normalise::Fn as Normalise;
+use crate::Transform::Test::Support::AssertEliminates::Fn as AssertEliminates;
+use crate::Transform::Test::Support::AssertUnchanged::Fn as AssertUnchanged;

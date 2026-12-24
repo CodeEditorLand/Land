@@ -1,8 +1,5 @@
 //! # Composite::Vocabulary::Version::Version::Compatible_With: Version::Compatible_With
 
-use super::Struct as Version;
-use crate::Material::Provider::Provider::Struct as Provider;
-
 impl Version {
 	/// Whether this consumer version is compatible with `Provider`.
 	///
@@ -21,3 +18,6 @@ impl Version {
 		self.Patch.unwrap_or(0) <= Provider.Patch.unwrap_or(0)
 	}
 }
+
+use super::Struct as Version;
+use crate::Material::Provider::Provider::Struct as Provider;

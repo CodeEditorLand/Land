@@ -1,5 +1,7 @@
 //! # Lexical::Test::Piece::Support::Punct
 
+pub fn Fn(Text:&str) -> Piece { Piece::Leaf(Leaf::Punct(Text)) }
+
 use proc_macro2::{Span, TokenStream, TokenTree};
 use Lexical::{
 	Lexeme::{
@@ -30,5 +32,3 @@ use Lexical::{
 use crate::Support::Word::Fn as Word;
 use crate::Support::Space::Fn as Space;
 use crate::Support::TriviaLeafIsTrivia::Fn as Trivia_Leaf_Is_Trivia;
-
-pub fn Fn(Text:&str) -> Piece { Piece::Leaf(Leaf::Punct(Text)) }

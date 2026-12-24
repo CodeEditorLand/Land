@@ -1,9 +1,5 @@
 //! # Graph::Structure::Cell::Text: Cell::Text
 
-use super::Struct as Cell;
-use crate::Graph::Structure::Port::Struct as Port;
-use crate::Graph::Structure::Attribute::Struct as Attribute;
-
 impl Cell {
 	/// The cell's canonical description that the digest covers.
 	pub fn Text(&self) -> String {
@@ -31,3 +27,7 @@ impl Cell {
 		Text.Finish()
 	}
 }
+
+use super::Struct as Cell;
+use crate::Graph::Structure::Port::Struct as Port;
+use crate::Graph::Structure::Attribute::Struct as Attribute;

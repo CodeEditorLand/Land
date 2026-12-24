@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Check::Defaults_Decl: the built-in check declarations
 
-use super::*;
-
 pub(super) fn Fn() -> Vec<Type> {
 	// The built-in checks the store can evaluate.
 	macro_rules! Rows {
@@ -158,3 +156,5 @@ pub(super) fn Fn() -> Vec<Type> {
 
 	Out
 }
+
+use super::*;

@@ -1,9 +1,5 @@
 //! # Syntactic::TypeScript::Parse::Tokens: Tokens
 
-use oxc_allocator::Allocator;
-use oxc_parser::{Parser, ParserReturn};
-use oxc_span::SourceType as OxcSourceType;
-
 	/// Parse one source text with the lexed token stream collected.
 	///
 	/// The blank-line pass reads delimiters, string/template spans and comments
@@ -20,3 +16,7 @@ use oxc_span::SourceType as OxcSourceType;
 			.with_config(oxc_parser::config::TokensParserConfig)
 			.parse()
 	}
+
+use oxc_allocator::Allocator;
+use oxc_parser::{Parser, ParserReturn};
+use oxc_span::SourceType as OxcSourceType;

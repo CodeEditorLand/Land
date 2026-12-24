@@ -8,9 +8,9 @@
 //!
 //! - Reads the stored text; does not re-validate it.
 
-use super::Type;
-
 impl Type {
 	/// The 64 lowercase hexadecimal characters.
 	pub fn Text(&self) -> &str { &self.0 }
 }
+
+use super::Type;

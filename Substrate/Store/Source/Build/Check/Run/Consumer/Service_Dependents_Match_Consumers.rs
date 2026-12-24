@@ -10,13 +10,6 @@
 //!
 //! - Reads the `Service` and `Consumer` rows.
 
-use std::path::Path;
-
-use bbtree::unsync::BBTreeMap;
-
-use super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::One::Fn as One;
-
 /// Service dependents equal the consumer row count.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let mut Out:Vec<Diagnostic> = Vec::new();
@@ -58,3 +51,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	Ok(Out)
 }
+
+use std::path::Path;
+
+use bbtree::unsync::BBTreeMap;
+
+use super::super::super::Diagnostic::Struct as Diagnostic;
+use super::super::super::One::Fn as One;

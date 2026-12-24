@@ -1,13 +1,5 @@
 //! # Eliminate::Transform::Apply::Rewrite::Substitute: substitute one read in statements
 
-use syn::{
-	Expr,
-	Stmt,
-	visit_mut::VisitMut,
-};
-
-use super::Substitutor;
-
 /// Substitute the first read of `Target` in `Stmts` with `Replacement`.
 pub(super) fn Fn(
 	Stmts:&mut [Stmt],
@@ -44,3 +36,11 @@ pub(super) fn Fn(
 
 	Visitor.Substituted
 }
+
+use syn::{
+	Expr,
+	Stmt,
+	visit_mut::VisitMut,
+};
+
+use super::Substitutor;

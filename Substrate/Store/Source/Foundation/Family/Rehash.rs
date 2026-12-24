@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Family::Rehash
 
-use super::*;
-
 /// Recompute and record `Metadata/<Projection>/digest` for every non-empty
 /// family, so a table written before its declaration carried a `Projection`
 /// still gets its canonical digest.
@@ -53,3 +51,5 @@ pub fn Fn(Store:&Path) -> Result<usize, String> {
 
 	Ok(Digests.len())
 }
+
+use super::*;

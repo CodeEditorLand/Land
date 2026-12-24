@@ -9,23 +9,6 @@
 //!
 //! - Recurses into nested groups; a local lexicon must be loaded by name.
 
-use bbtree::unsync::BBTreeMap;
-use proc_macro2::{
-	Delimiter as Pm_Delimiter,
-	Group as Pm_Group,
-	TokenStream as Stream,
-	TokenTree as Pm_Tree,
-};
-use Lexical::{
-	Lexeme::Piece::Convert::{
-		From_Group::Fn as From_Group,
-		To_Stream::Fn as To_Stream,
-	},
-	Pipeline::Table::Struct as Table,
-};
-
-use crate::Provider::Provider;
-
 /// Rewrite every lexeme call in a token stream.
 pub(super) fn Fn(
 	Stream:Stream,
@@ -120,3 +103,20 @@ pub(super) fn Fn(
 
 	Ok(Output)
 }
+
+use bbtree::unsync::BBTreeMap;
+use proc_macro2::{
+	Delimiter as Pm_Delimiter,
+	Group as Pm_Group,
+	TokenStream as Stream,
+	TokenTree as Pm_Tree,
+};
+use Lexical::{
+	Lexeme::Piece::Convert::{
+		From_Group::Fn as From_Group,
+		To_Stream::Fn as To_Stream,
+	},
+	Pipeline::Table::Struct as Table,
+};
+
+use crate::Provider::Provider;

@@ -4,8 +4,6 @@
 //!
 //! - `ExtHostRPC::Split` MUST refuse a method segment containing `/`.
 
-use Hosted::ExtHostRPC;
-
 /// `ExtHostRPC::Split` refuses a method segment containing `/`.
 #[test]
 fn Fn() {
@@ -23,3 +21,5 @@ fn Fn() {
 
 	assert_eq!(ExtHostRPC::Split::Fn("ExtHostRPC/Main/foo"), None);
 }
+
+use Hosted::ExtHostRPC;

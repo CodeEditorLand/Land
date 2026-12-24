@@ -17,9 +17,6 @@
 //! - Does not produce a pretty or human-readable form; a projection is built
 //!   from this string rather than beside it.
 
-use super::super::Profile;
-use super::Value;
-
 /// The canonical serialisation of one sealed value, under one profile.
 pub fn Fn<Each:Value + ?Sized>(
 	Profile:Profile::Enum,
@@ -40,3 +37,6 @@ pub fn Fn<Each:Value + ?Sized>(
 		},
 	}
 }
+
+use super::super::Profile;
+use super::Value;

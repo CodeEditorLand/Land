@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `Require_Names_The_Missing_Field` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::Mechanism;
-use LibraryStore::Foundation::Seal;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	assert!(
@@ -22,3 +17,8 @@ fn Fn() {
 
 	assert_eq!(Error, "a rule needs a Target");
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::Mechanism;
+use LibraryStore::Foundation::Seal;
+use crate::Support::Shared::Scratch::Fn as Scratch;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Model::Rails
 
-use super::*;
-
 /// Render the Rail projection.
 pub fn Fn(Element:&str, Revision:&str, Rows:&[crate::Flow::Rail::Type]) -> String {
 	let Table:Vec<Vec<String>> = Rows
@@ -24,3 +22,5 @@ pub fn Fn(Element:&str, Revision:&str, Rows:&[crate::Flow::Rail::Type]) -> Strin
 		&Table,
 	)
 }
+
+use super::*;

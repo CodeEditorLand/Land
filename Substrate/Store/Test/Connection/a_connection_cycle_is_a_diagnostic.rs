@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `a_connection_cycle_is_a_diagnostic` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Connection;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Connection::Row::Fn as Row;
-use crate::Support::Flow::Connection::Seed_Selection::Fn as Seed_Selection;
-
 #[test]
 fn Fn() {
 	let At = Scratch("cycle");
@@ -34,3 +28,9 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Connection;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Flow::Connection::Row::Fn as Row;
+use crate::Support::Flow::Connection::Seed_Selection::Fn as Seed_Selection;

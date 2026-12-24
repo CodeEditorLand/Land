@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Model::Checks
 
-use super::*;
-
 /// Render the Checks projection.
 pub fn Fn(
 	Element:&str,
@@ -30,3 +28,5 @@ pub fn Fn(
 		&Table,
 	)
 }
+
+use super::*;

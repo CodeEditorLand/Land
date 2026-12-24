@@ -10,8 +10,6 @@
 //!
 //! - Keeps every separator in its original slot.
 
-use super::super::Container;
-
 /// Rewrite one container: recursively rewrite each entry, then reorder the
 /// entry texts among the existing slots.
 pub fn Fn(
@@ -58,3 +56,5 @@ pub fn Fn(
 
 	Out.Finish()
 }
+
+use super::super::Container;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Runtime::Publish::Walk
 
-use super::*;
-
 /// Every file under one root, in walk order; the caller sorts.
 pub(super) fn Fn(
 	Base:&Path,
@@ -29,3 +27,5 @@ pub(super) fn Fn(
 
 	Ok(())
 }
+
+use super::*;

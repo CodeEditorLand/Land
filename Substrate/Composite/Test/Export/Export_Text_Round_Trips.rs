@@ -1,9 +1,5 @@
 //! # Composite::Test::Export::Export_Text_Round_Trips
 
-use Composite::Vocabulary::Export::Export::Struct as Export;
-
-use crate::Support::Sample::Fn as Sample;
-
 #[test]
 fn Fn() {
 	let Each = Sample();
@@ -16,3 +12,7 @@ fn Fn() {
 
 	assert_eq!(Each.Digest(), Parsed.Digest());
 }
+
+use Composite::Vocabulary::Export::Export::Struct as Export;
+
+use crate::Support::Sample::Fn as Sample;

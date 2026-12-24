@@ -9,8 +9,6 @@
 //!
 //! - Private to `Snapshot`; strips the prefix only.
 
-use std::path::{Path, PathBuf};
-
 /// The package-relative path of one status entry, or none when it is outside
 /// the prefix or equals it.
 pub(super) fn Fn(Prefix:&Path, At:&str) -> Option<PathBuf> {
@@ -22,3 +20,5 @@ pub(super) fn Fn(Prefix:&Path, At:&str) -> Option<PathBuf> {
 		false => Some(Relative),
 	}
 }
+
+use std::path::{Path, PathBuf};

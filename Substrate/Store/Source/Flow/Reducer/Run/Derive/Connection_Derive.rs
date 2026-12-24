@@ -9,8 +9,6 @@
 //!
 //! - Runs inside the caller's transaction (`Family::Txn`).
 
-use std::path::Path;
-
 /// Derive Connection rows.
 pub fn Fn(Store:&Path) -> Result<String, String> {
 	let Rows = crate::Flow::Connection::Derive::Fn(Store)?;
@@ -19,3 +17,5 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	Ok(format!("derive Connection::Derive -> {Count} connection(s)"))
 }
+
+use std::path::Path;

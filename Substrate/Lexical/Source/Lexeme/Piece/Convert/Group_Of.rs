@@ -1,5 +1,10 @@
 //! # Lexical::Lexeme::Piece::Convert::Group_Of: Group_Of
 
+/// Build a group from a delimiter and pieces.
+pub fn Fn(Delimiter:Delimiter, Pieces:Vec<Piece>) -> Group {
+	Group { Delimiter, Pieces }
+}
+
 use proc_macro2::{
 	Delimiter as Pm_Delimiter,
 	Group as Pm_Group,
@@ -14,8 +19,3 @@ use proc_macro2::{
 use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
 use crate::Lexeme::Piece::Tree::Group::Struct as Group;
 use crate::Lexeme::Piece::Enum as Piece;
-
-/// Build a group from a delimiter and pieces.
-pub fn Fn(Delimiter:Delimiter, Pieces:Vec<Piece>) -> Group {
-	Group { Delimiter, Pieces }
-}

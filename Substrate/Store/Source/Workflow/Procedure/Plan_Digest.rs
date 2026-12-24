@@ -1,7 +1,5 @@
 //! # LibraryStore::Workflow::Procedure::Plan_Digest
 
-use super::*;
-
 /// The digest of a whole plan: `Model::Digest_Of` over each step's
 /// `ID|Profile|Digest` joined by `;`.
 pub fn Fn(Steps:&[crate::Workflow::Step::Type]) -> String {
@@ -16,3 +14,5 @@ pub fn Fn(Steps:&[crate::Workflow::Step::Type]) -> String {
 
 	Projective::File::Digest_Of::Fn(&Lines.join(";"))
 }
+
+use super::*;

@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `an_export_step_round_trips_through_a_scratch_store` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("roundtrip");
@@ -21,3 +18,6 @@ fn Fn() {
 
 	assert_eq!(Rows, vec![Row]);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Export::Step::Fn as Step;

@@ -1,10 +1,5 @@
 //! # Connective::Test::Build::Lines_Render_In_Stable_Category_Order
 
-use Compositional::{
-	Build::Build::Struct as Build,
-	Cfg::Cfg::Struct as Cfg,
-};
-
 #[test]
 fn Fn() {
 	let mut Record = Build::New();
@@ -37,3 +32,8 @@ fn Fn() {
 
 	assert_eq!(Record.Text(), Expected.join("\n"));
 }
+
+use Compositional::{
+	Build::Build::Struct as Build,
+	Cfg::Cfg::Struct as Cfg,
+};

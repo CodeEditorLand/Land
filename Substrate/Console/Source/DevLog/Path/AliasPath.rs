@@ -1,7 +1,5 @@
 //! # DevLog::Path::AliasPath: replace the app-data prefix with `$APP`
 
-use crate::DevLog::Path::AppDataPrefix::Fn as AppDataPrefix;
-
 /// Replace the long app-data prefix with `$APP`.
 pub fn Fn(Input:&str) -> String {
 	match AppDataPrefix() {
@@ -10,3 +8,5 @@ pub fn Fn(Input:&str) -> String {
 		None => Input.to_string(),
 	}
 }
+
+use crate::DevLog::Path::AppDataPrefix::Fn as AppDataPrefix;

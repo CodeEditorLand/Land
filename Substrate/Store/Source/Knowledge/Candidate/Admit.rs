@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::Candidate::Admit
 
-use super::*;
-
 /// Admit one candidate with its provenance: the tool that reviewed it and
 /// the input/output digests observed at admission. An admitted candidate
 /// without provenance is refused by `Candidate_Admitted_Has_Digests`.
@@ -43,3 +41,5 @@ pub fn Fn(
 
 	Ok(One)
 }
+
+use super::*;

@@ -10,10 +10,6 @@
 //!
 //! - Sample offsets only.
 
-use Reactive::Schedule::Calendar::Convert::Epoch::Fn as Epoch;
-
-use Reactive::Schedule::Due::After::Fn as After;
-
 #[test]
 fn Fn() {
 	let Utc = Epoch("2026-12-21T05:00:00Z");
@@ -43,3 +39,7 @@ fn Fn() {
 		Some(String::from("2026-12-21T04:00:00Z"))
 	);
 }
+
+use Reactive::Schedule::Calendar::Convert::Epoch::Fn as Epoch;
+
+use Reactive::Schedule::Due::After::Fn as After;

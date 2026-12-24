@@ -12,12 +12,6 @@
 //!
 //! - Fixed spans only; no clock or async timing.
 
-use Evidential::Record::Word::Enum::Enum as Word;
-
-use Pulse::Record::Entry::Struct as Entry;
-
-use Pulse::Span::Struct as Span;
-
 #[test]
 fn Fn() {
 	let One = Span::New("build", 10, 20);
@@ -32,3 +26,9 @@ fn Fn() {
 
 	assert_eq!(Entry::New(Word::Done, &["a"]).Text(), "done\ta");
 }
+
+use Evidential::Record::Word::Enum::Enum as Word;
+
+use Pulse::Record::Entry::Struct as Entry;
+
+use Pulse::Span::Struct as Span;

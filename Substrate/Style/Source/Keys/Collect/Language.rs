@@ -9,8 +9,8 @@
 //!
 //! - Delegates to `Syntactic::TypeScript::SourceType::Fn::Fn`.
 
-use std::path::Path;
-
 pub(super) fn Fn(Path:&Path) -> Option<oxc_span::SourceType> {
 	Syntactic::TypeScript::SourceType::Fn::Fn(Path)
 }
+
+use std::path::Path;

@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `plan_derives_one_pending_step_per_export_hook_in_order` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Port = LibraryStore::Workflow::Port::Defaults()
@@ -59,3 +57,5 @@ fn Fn() {
 
 	assert_eq!(Distinct.len(), Steps.len(), "every step digest is distinct");
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

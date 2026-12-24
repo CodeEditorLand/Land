@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Host::Declaration::Template::Provider_For
 
-use super::*;
-
 /// Derive a `HostProvider` row from a host template: same host id, contract,
 /// bindings and state, with the caller's requires, tokens and owner.
 pub fn Fn(
@@ -41,3 +39,5 @@ pub fn Fn(
 
 	Out
 }
+
+use super::*;

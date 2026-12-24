@@ -10,8 +10,6 @@
 //! - Reads a process-wide capture; tests run against that shared state and
 //!   assume an empty start.
 
-use Evidential::Record::Word::Enum::Enum as Word;
-
 #[test]
 fn Fn() {
 	let _ = Pulse::Capture::Drain::Fn();
@@ -26,3 +24,5 @@ fn Fn() {
 
 	assert!(Pulse::Capture::Drain::Fn().is_empty());
 }
+
+use Evidential::Record::Word::Enum::Enum as Word;

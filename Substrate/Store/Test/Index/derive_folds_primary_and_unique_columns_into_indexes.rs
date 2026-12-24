@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `derive_folds_primary_and_unique_columns_into_indexes` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Projection::Column;
-use LibraryStore::Projection::Index;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Projection::Index::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("derive");
@@ -41,3 +35,9 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Projection::Column;
+use LibraryStore::Projection::Index;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Projection::Index::Row::Fn as Row;

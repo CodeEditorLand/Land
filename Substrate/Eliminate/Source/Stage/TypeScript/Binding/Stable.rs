@@ -1,9 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Binding::Stable: whether the initialiser yields the same value again
 
-use oxc_ast::ast::Expression;
-
-use crate::Stage::TypeScript::Support::Analysis::Hazards;
-
 /// Whether the initialiser yields the same value when evaluated again inside
 /// a loop or closure: a literal, or a bare name whose only binding is its own
 /// declaration and which is never rebound after the declaration.
@@ -60,3 +56,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		},
 	}
 }
+
+use oxc_ast::ast::Expression;
+
+use crate::Stage::TypeScript::Support::Analysis::Hazards;

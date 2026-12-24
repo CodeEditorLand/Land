@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `No_Hand_Scratch_In_Store_Tests` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::Mechanism;
-use LibraryStore::Foundation::Seal;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("Test");
@@ -54,3 +49,8 @@ fn Fn() {
 		 {Bad:?}"
 	);
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::Mechanism;
+use LibraryStore::Foundation::Seal;
+use crate::Support::Shared::Scratch::Fn as Scratch;

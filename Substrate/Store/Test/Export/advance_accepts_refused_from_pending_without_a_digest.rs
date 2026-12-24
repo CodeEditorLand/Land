@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `advance_accepts_refused_from_pending_without_a_digest` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
-use crate::Support::Interface::Export::Planned::Fn as Planned;
-
 #[test]
 fn Fn() {
 	let Steps = Planned();
@@ -24,3 +20,7 @@ fn Fn() {
 
 	assert_eq!(Step.Outcome, "Refused");
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Export::Step::Fn as Step;
+use crate::Support::Interface::Export::Planned::Fn as Planned;

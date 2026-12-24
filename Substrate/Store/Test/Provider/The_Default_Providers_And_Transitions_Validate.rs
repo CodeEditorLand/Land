@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `The_Default_Providers_And_Transitions_Validate` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::Provider;
-use LibraryStore::Lifecycle::Transition;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Providers = Provider::Defaults();
@@ -39,3 +34,8 @@ fn Fn() {
 		);
 	}
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::Provider;
+use LibraryStore::Lifecycle::Transition;
+use crate::Support::Shared::Scratch::Fn as Scratch;

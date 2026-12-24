@@ -1,7 +1,5 @@
 //! # Graph::Vocabulary::Node::Kind: Node::Kind
 
-use super::Enum as Node;
-
 impl Node {
 	/// The variant's declared literal.
 	pub fn Kind(&self) -> &'static str {
@@ -32,3 +30,5 @@ impl Node {
 		}
 	}
 }
+
+use super::Enum as Node;

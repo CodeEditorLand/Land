@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `the_same_bytes_hash_the_same_wherever_they_sit` case as authored.
 
-use std::path::Path;
-use redb::{ReadableDatabase, ReadableTable};
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let One = Fixture::New("same-a");
@@ -22,3 +18,7 @@ fn Fn() {
 	// look different, and every consumer would be right to refuse the second.
 	assert_eq!(A, B);
 }
+
+use std::path::Path;
+use redb::{ReadableDatabase, ReadableTable};
+use crate::Support::Shared::Fixture::Struct as Fixture;

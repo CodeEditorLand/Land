@@ -1,46 +1,5 @@
 //! # Syntactic::TypeScript::Machine::Impl::Module_At: Module_At
 
-use std::{collections::BTreeSet, path::Path};
-use oxc_allocator::Allocator;
-use oxc_ast::{
-	ast::{
-		Argument,
-		ArrayExpressionElement,
-		Declaration as OxcDeclaration,
-		Expression,
-		ObjectExpression,
-		ObjectPropertyKind,
-		Program,
-		PropertyKey,
-		Statement,
-		TSInterfaceBody,
-		TSLiteral,
-		TSSignature,
-		TSTupleElement,
-		TSType,
-		TSTypeAliasDeclaration,
-		TSTypeAnnotation,
-		TSTypeName,
-		TSTypeOperatorOperator,
-		TSTypeParameterInstantiation,
-		VariableDeclaration,
-	},
-	builder::AstBuilder,
-};
-use oxc_codegen::Codegen;
-use oxc_span::{GetSpan, SPAN, SourceType};
-
-use crate::TypeScript::Machine::Render::Render_Program::Fn as Render_Program;
-use crate::TypeScript::Machine::Render::Module_Source::Fn as Module_Source;
-use crate::TypeScript::Machine::Apply::Apply_Declaration::Fn as Apply_Declaration;
-use crate::TypeScript::Machine::Apply::Apply_Type_Decl::Fn as Apply_Type_Decl;
-use crate::TypeScript::Machine::Apply::Validate_Module::Fn as Validate_Module;
-use crate::TypeScript::Machine::Entry::Module::Fn as Module;
-use crate::TypeScript::Machine::Entry::Module_At::Fn as Module_At;
-use crate::TypeScript::Machine::Read::Declaration::Fn as Declaration;
-use crate::TypeScript::Model as Model;
-use crate::TypeScript::Validate as Validate;
-
 impl super::super::super::Struct {
 	/// Render one whole module and type-check it as if it were written at `At`.
 	///
@@ -96,3 +55,44 @@ impl super::super::super::Struct {
 		Ok(Code)
 	}
 }
+
+use std::{collections::BTreeSet, path::Path};
+use oxc_allocator::Allocator;
+use oxc_ast::{
+	ast::{
+		Argument,
+		ArrayExpressionElement,
+		Declaration as OxcDeclaration,
+		Expression,
+		ObjectExpression,
+		ObjectPropertyKind,
+		Program,
+		PropertyKey,
+		Statement,
+		TSInterfaceBody,
+		TSLiteral,
+		TSSignature,
+		TSTupleElement,
+		TSType,
+		TSTypeAliasDeclaration,
+		TSTypeAnnotation,
+		TSTypeName,
+		TSTypeOperatorOperator,
+		TSTypeParameterInstantiation,
+		VariableDeclaration,
+	},
+	builder::AstBuilder,
+};
+use oxc_codegen::Codegen;
+use oxc_span::{GetSpan, SPAN, SourceType};
+
+use crate::TypeScript::Machine::Render::Render_Program::Fn as Render_Program;
+use crate::TypeScript::Machine::Render::Module_Source::Fn as Module_Source;
+use crate::TypeScript::Machine::Apply::Apply_Declaration::Fn as Apply_Declaration;
+use crate::TypeScript::Machine::Apply::Apply_Type_Decl::Fn as Apply_Type_Decl;
+use crate::TypeScript::Machine::Apply::Validate_Module::Fn as Validate_Module;
+use crate::TypeScript::Machine::Entry::Module::Fn as Module;
+use crate::TypeScript::Machine::Entry::Module_At::Fn as Module_At;
+use crate::TypeScript::Machine::Read::Declaration::Fn as Declaration;
+use crate::TypeScript::Model as Model;
+use crate::TypeScript::Validate as Validate;

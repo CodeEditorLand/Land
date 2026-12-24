@@ -36,8 +36,8 @@
 //! machine over authored rows, so a new artifact kind is a `Kind`
 //! implementation and never a second write decision.
 
-use super::Effect;
-
 pub mod Kind;
 
 pub mod Machine;
+
+use super::Effect;

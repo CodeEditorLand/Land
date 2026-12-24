@@ -14,13 +14,6 @@
 //! - cfg is a stop on a rail; subscribers read rails.
 //! - `Unknown` is never produced by the reducer.
 
-use std::path::Path;
-
-use redb::ReadableDatabase;
-use serde::{Deserialize, Serialize};
-use bbtree::unsync::BBTreeMap;
-use Tabular::Storage::Table;
-
 Family! {
 
 	Rail,
@@ -88,3 +81,10 @@ pub mod Write_Touches;
 
 #[path = "Rail/Read_Touches.rs"]
 pub mod Read_Touches;
+
+use std::path::Path;
+
+use redb::ReadableDatabase;
+use serde::{Deserialize, Serialize};
+use bbtree::unsync::BBTreeMap;
+use Tabular::Storage::Table;

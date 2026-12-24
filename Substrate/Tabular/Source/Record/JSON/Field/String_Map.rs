@@ -1,11 +1,5 @@
 //! # Tabular::Record::JSON::Field::String_Map: String_Map
 
-use bbtree::unsync::BBTreeMap;
-use serde::Serialize;
-use serde_json::Value;
-
-use crate::Record::JSON::Encode::Text::Fn as Text;
-
 /// The object of string fields under `Key`, empty when missing or mistyped.
 pub fn Fn(Value:&Value, Key:&str) -> BBTreeMap<String, String> {
 	Value
@@ -20,3 +14,9 @@ pub fn Fn(Value:&Value, Key:&str) -> BBTreeMap<String, String> {
 		})
 		.unwrap_or_default()
 }
+
+use bbtree::unsync::BBTreeMap;
+use serde::Serialize;
+use serde_json::Value;
+
+use crate::Record::JSON::Encode::Text::Fn as Text;

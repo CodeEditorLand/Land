@@ -18,8 +18,6 @@
 //!   over the legacy length limit or a non-Unicode path keeps its verbatim
 //!   prefix; simplification never changes which file is named.
 
-use std::path::{Path, PathBuf};
-
 #[path = "Canonical/Reserved.rs"]
 mod Reserved;
 
@@ -46,3 +44,5 @@ pub fn Fn(Path:&Path) -> PathBuf {
 		Err(_) => Path.to_path_buf(),
 	}
 }
+
+use std::path::{Path, PathBuf};

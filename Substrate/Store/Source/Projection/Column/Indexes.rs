@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::Column::Indexes
 
-use super::*;
-
 /// Fold `Primary`/`Unique` columns into index declarations, ordered by
 /// `Table` then `Name`.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<Index>, String> {
@@ -35,3 +33,5 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Index>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

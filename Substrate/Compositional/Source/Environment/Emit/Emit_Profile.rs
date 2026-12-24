@@ -1,12 +1,5 @@
 //! # Environment::Emit::Emit_Profile: Emit_Profile
 
-use std::path::{Path, PathBuf};
-
-use bbtree::unsync::{BBTreeMap, BBTreeSet};
-use quote::quote;
-
-use crate::Build::Build::Struct as Build;
-
 
 
 /// Emit the profile sentinel (`Profile`, `Pack`, `Bundle`, `Compiler`) from the
@@ -75,3 +68,10 @@ pub fn Fn(
 
 	Directives.Set("Compiler", CompilerLabel);
 }
+
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
+use quote::quote;
+
+use crate::Build::Build::Struct as Build;

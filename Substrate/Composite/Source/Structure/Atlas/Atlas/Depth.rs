@@ -1,7 +1,5 @@
 //! # Composite::Structure::Atlas::Atlas::Depth: Atlas::Depth
 
-use super::Struct as Atlas;
-
 impl Atlas {
 	/// Distance from the root, or `None` when the node is absent.
 	pub fn Depth(&self, ID:&str) -> Option<usize> {
@@ -22,3 +20,5 @@ impl Atlas {
 		Some(Depth)
 	}
 }
+
+use super::Struct as Atlas;

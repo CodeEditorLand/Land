@@ -4,8 +4,6 @@
 //!
 //! - `Empty()` has `Count()` 0, `Is_Empty()` true and `At(0)` `None`.
 
-use Kernel::Group::Struct as Group;
-
 #[test]
 fn Fn() {
 	let Item:Group<u32> = Group::Empty();
@@ -16,3 +14,5 @@ fn Fn() {
 
 	assert_eq!(Item.At(0), None);
 }
+
+use Kernel::Group::Struct as Group;

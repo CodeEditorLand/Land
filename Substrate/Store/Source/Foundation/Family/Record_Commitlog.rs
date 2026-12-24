@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Family::Record_Commitlog
 
-use super::*;
-
 /// Append one `Commitlog` row for the transaction's write set before commit.
 /// A transaction with no writes (read-only) appends nothing.
 pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
@@ -39,13 +37,6 @@ pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
 	let Bytes = S!(Try(serde_json::to_vec(&Row)))?;
 
 	S!(Try(Table.insert(Row.Key().as_str(), Bytes.as_slice())))?;
-
-	// The commitlog is written straight into its table (it cannot call
-	// `Write_Rows` from inside the commit path), so record its metadata and
-	// canonical digest here, in the same transaction. The table iterates in
-	// key order already, so the digest is computed in one streaming pass
-	// instead of copying every row into memory.
-	use sha2::Digest as _;
 
 	let mut Hasher = sha2::Sha256::new();
 
@@ -85,5 +76,14 @@ pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
 
 	S!(Try(Meta.insert(Digest_Key.as_str(), Digest_Bytes.as_slice())))?;
 
+	// The commitlog is written straight into its table (it cannot call
+	// `Write_Rows` from inside the commit path), so record its metadata and
+	// canonical digest here, in the same transaction. The table iterates in
+	// key order already, so the digest is computed in one streaming pass
+	// instead of copying every row into memory.
+	use sha2::Digest as _;
+
 	Ok(())
 }
+
+use super::*;

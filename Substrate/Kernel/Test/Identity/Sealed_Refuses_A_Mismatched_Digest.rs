@@ -5,8 +5,6 @@
 //! - `Sealed::Fn(<Subject>, <ID>, <Stored>, <Computed>)` refuses a digest
 //!   mismatch naming the stored and computed digests.
 
-use Kernel::Identity;
-
 #[test]
 fn Fn() {
 	assert!(Identity::Sealed::Fn("row", "id", "d", "d").is_ok());
@@ -15,3 +13,5 @@ fn Fn() {
 
 	assert!(Fault.contains("digest `a` != computed `b`"), "got: {Fault}");
 }
+
+use Kernel::Identity;

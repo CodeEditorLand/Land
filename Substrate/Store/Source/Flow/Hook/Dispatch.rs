@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Hook::Dispatch
 
-use super::*;
-
 /// Run every hook attached to `(Table, Phase)` in order through
 /// `Reducer::Run`. Returns `(Hook.ID, reducer output)` for each hook that ran.
 pub fn Fn(
@@ -37,3 +35,5 @@ pub fn Fn(
 
 	Outcome
 }
+
+use super::*;

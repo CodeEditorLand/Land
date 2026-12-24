@@ -1,7 +1,5 @@
 //! # LibraryStore::Contract::Capability::Tokens_Of
 
-use super::*;
-
 /// Distinctive tokens of one tree: service ids and symbols, channel, proxy and
 /// command ids that occur under its prefixes (length >= 4, no whitespace,
 /// capped at 16).
@@ -43,3 +41,5 @@ pub(super) fn Fn(Store:&std::path::Path, Tree:&crate::Knowledge::Tree::Type) -> 
 
 	Tokens.into_iter().take(16).collect()
 }
+
+use super::*;

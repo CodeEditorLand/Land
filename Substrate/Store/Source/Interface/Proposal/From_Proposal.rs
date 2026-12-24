@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Proposal::From_Proposal
 
-use super::*;
-
 /// The store row for one pure proposal, starting at `Proposed`.
 pub fn Fn(Each:&Composite::Structure::Proposal::Proposal::Struct) -> Type {
 	Type {
@@ -20,3 +18,5 @@ pub fn Fn(Each:&Composite::Structure::Proposal::Proposal::Struct) -> Type {
 		Digest:Each.Digest.clone(),
 	}
 }
+
+use super::*;

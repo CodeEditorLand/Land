@@ -1,17 +1,5 @@
 //! # Connective::Test::Activation::State_Transitions_Are_Checked
 
-use Operational::Activation::{
-	Activation,
-	Cue,
-	Guard,
-	Invocation,
-	Machine,
-	Outcome,
-	Reason,
-	Receipt,
-	State,
-};
-
 #[test]
 fn Fn() {
 	assert!(State::Enum::Idle.Can_Transition(State::Enum::Ready));
@@ -37,3 +25,15 @@ fn Fn() {
 
 	Active.Transition(State::Enum::Active).unwrap();
 }
+
+use Operational::Activation::{
+	Activation,
+	Cue,
+	Guard,
+	Invocation,
+	Machine,
+	Outcome,
+	Reason,
+	Receipt,
+	State,
+};

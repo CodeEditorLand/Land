@@ -1,7 +1,5 @@
 //! # Graph::Vocabulary::Port_Kind::Name: Port_Kind::Name
 
-use super::Enum as Port_Kind;
-
 impl Port_Kind {
 	/// The variant's declared literal.
 	pub fn Name(&self) -> &'static str {
@@ -16,3 +14,5 @@ impl Port_Kind {
 		}
 	}
 }
+
+use super::Enum as Port_Kind;

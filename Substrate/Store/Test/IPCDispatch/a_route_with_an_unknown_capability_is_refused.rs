@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `a_route_with_an_unknown_capability_is_refused` case as authored.
 
-use LibraryStore::Build::Emit;
-
 #[test]
 fn Fn() {
 	let mut Routes = LibraryStore::Contract::Route::Defaults();
@@ -23,3 +21,5 @@ fn Fn() {
 			.is_err()
 	);
 }
+
+use LibraryStore::Build::Emit;

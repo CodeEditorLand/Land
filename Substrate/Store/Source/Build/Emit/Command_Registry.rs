@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Emit::Command_Registry
 
-use super::*;
-
 /// The command registry as generated Rust: `DIGEST`, `COUNT`, `ALL`, `Known`,
 /// `ID::*`.
 pub fn Fn(
@@ -93,3 +91,5 @@ pub fn Fn(
 
 	Render_Header::Fn(Tokens, &Header_Asset::Fn(Command_Header_Text::Const))
 }
+
+use super::*;

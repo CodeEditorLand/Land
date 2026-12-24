@@ -17,9 +17,6 @@
 //! - Does not check the rewritten text for type errors.
 //! - Stamps no file path into the parse error; the caller does.
 
-use crate::Contract::{Error, Options, Result};
-use super::Rewrite;
-
 /// Inline single-use bindings and render the canonical file.
 ///
 /// # Errors
@@ -51,3 +48,6 @@ pub fn Fn(
 		false => Ok(None),
 	}
 }
+
+use crate::Contract::{Error, Options, Result};
+use super::Rewrite;

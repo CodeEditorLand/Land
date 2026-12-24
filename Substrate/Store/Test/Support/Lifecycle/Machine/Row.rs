@@ -4,10 +4,6 @@
 //!
 //! - `Fn` provides the `Row` fixture.
 
-use std::path::Path;
-use LibraryStore::Lifecycle::Machine;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 /// One transition row of the machine table.
 pub fn Fn(
 	Machine:&str,
@@ -32,3 +28,7 @@ pub fn Fn(
 		To:String::from(To),
 	}
 }
+
+use std::path::Path;
+use LibraryStore::Lifecycle::Machine;
+use crate::Support::Shared::Scratch::Fn as Scratch;

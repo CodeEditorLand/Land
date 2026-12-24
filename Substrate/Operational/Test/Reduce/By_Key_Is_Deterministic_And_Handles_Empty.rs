@@ -9,8 +9,6 @@
 //!
 //! - One sample row set and the empty set only.
 
-use Operational::Reduce::By_Key::Fn as By_Key;
-
 #[test]
 fn Fn() {
 	let Rows = vec![(2, "two"), (1, "one"), (2, "other")];
@@ -25,3 +23,5 @@ fn Fn() {
 
 	assert!(By_Key(Empty, |Row| Row.0).is_empty());
 }
+
+use Operational::Reduce::By_Key::Fn as By_Key;

@@ -11,8 +11,6 @@
 //!
 //! - Private to `Configuration::Read`.
 
-use super::super::super::Inventory;
-
 /// Every declared name, asked once, in inventory order.
 ///
 /// This is the only call site of the lookup: a name the inventory does not list
@@ -28,3 +26,5 @@ pub(super) fn Fn<Lookup:Fn(&str) -> Option<String>>(
 		.map(|Each| (Each.Name.clone(), Lookup(&Each.Name)))
 		.collect()
 }
+
+use super::super::super::Inventory;

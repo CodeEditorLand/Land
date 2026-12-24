@@ -1,10 +1,5 @@
 //! # Composite::Test::Dialect::Dialect_Check_Refuses_Bad_Descriptors
 
-use Composite::Vocabulary::{Dialect::Dialect::Struct as Dialect, Version::Version::Struct as Version};
-
-use crate::Support::Sample::Fn as Sample;
-use crate::Support::Expected::Fn as Expected;
-
 #[test]
 fn Fn() {
 	let mut No_Dot = Sample();
@@ -37,3 +32,8 @@ fn Fn() {
 
 	assert!(Whitespace.Check().is_err(), "whitespace must be refused");
 }
+
+use Composite::Vocabulary::{Dialect::Dialect::Struct as Dialect, Version::Version::Struct as Version};
+
+use crate::Support::Sample::Fn as Sample;
+use crate::Support::Expected::Fn as Expected;

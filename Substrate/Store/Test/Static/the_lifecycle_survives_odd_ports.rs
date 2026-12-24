@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `the_lifecycle_survives_odd_ports` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	for Hooks in [
@@ -74,3 +72,5 @@ fn Fn() {
 		"empty hooks are refused at write"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

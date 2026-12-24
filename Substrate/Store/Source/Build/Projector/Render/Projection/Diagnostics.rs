@@ -9,13 +9,13 @@
 //!
 //! - One recipe arm; the dispatcher is `Projector::Render::Fn`.
 
-use std::path::Path;
-
-use crate::Build::Model;
-
 /// Renders the `Diagnostics` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
 	let Rows = S!(crate::Build::Check::Read_Diagnostics::Fn(Store) |> Default);
 
 	Ok(Model::Diagnostics::Fn(Element, "working-tree", &Rows))
 }
+
+use std::path::Path;
+
+use crate::Build::Model;

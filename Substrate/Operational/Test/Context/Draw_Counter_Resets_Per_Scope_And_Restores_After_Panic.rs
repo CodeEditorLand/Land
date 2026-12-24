@@ -10,20 +10,6 @@
 //!
 //! - One nested scope and one caught panic only.
 
-use std::panic::{AssertUnwindSafe, catch_unwind};
-
-use Operational::Context::Current::Fn as Current;
-
-use Operational::Context::Random::Fn as Random;
-
-use Operational::Context::Random_At::Fn as Random_At;
-
-use Operational::Context::Type::Struct as Type;
-
-use Operational::Context::With::Fn as With;
-
-use super::Named::Fn as Named;
-
 #[test]
 fn Fn() {
 	let Outer = Named("outer", 7);
@@ -63,3 +49,17 @@ fn Fn() {
 
 	assert_eq!(Random(), Random_At(0, 0));
 }
+
+use std::panic::{AssertUnwindSafe, catch_unwind};
+
+use Operational::Context::Current::Fn as Current;
+
+use Operational::Context::Random::Fn as Random;
+
+use Operational::Context::Random_At::Fn as Random_At;
+
+use Operational::Context::Type::Struct as Type;
+
+use Operational::Context::With::Fn as With;
+
+use super::Named::Fn as Named;

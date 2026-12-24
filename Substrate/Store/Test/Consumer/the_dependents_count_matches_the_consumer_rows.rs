@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `the_dependents_count_matches_the_consumer_rows` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Projection::Consumer::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("dependents");
@@ -114,3 +111,6 @@ fn Fn() {
 
 	assert_eq!(Bad.len(), 1, "Dependents=5 vs 2 consumer rows: {Bad:?}");
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Projection::Consumer::Row::Fn as Row;

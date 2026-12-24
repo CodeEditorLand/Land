@@ -1,7 +1,5 @@
 //! # Syntactic::TypeScript::Model::Type: Type
 
-use std::collections::BTreeSet;
-
 /// One TypeScript type tail a `Satisfies` wrapper names.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Enum {
@@ -26,3 +24,5 @@ pub enum Enum {
 	/// A string literal type (`"Exact"`).
 	Literal(String),
 }
+
+use std::collections::BTreeSet;

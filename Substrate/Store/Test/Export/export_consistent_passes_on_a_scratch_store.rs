@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `export_consistent_passes_on_a_scratch_store` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("consistent");
@@ -27,3 +24,6 @@ fn Fn() {
 
 	assert_eq!(Descriptor.Check, "Step_Consistent");
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Export::Step::Fn as Step;

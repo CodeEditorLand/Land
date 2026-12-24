@@ -9,8 +9,6 @@
 //!
 //! - Three refusal shapes only.
 
-use crate::Flag_From_Path::Fn as Flag_From_Path;
-
 #[test]
 fn Fn() {
 	assert!(
@@ -29,3 +27,5 @@ fn Fn() {
 		Err(String::from("capability path has no name"))
 	);
 }
+
+use crate::Flag_From_Path::Fn as Flag_From_Path;

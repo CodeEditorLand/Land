@@ -1,17 +1,5 @@
 //! # Connective::Test::Activation::Receipt_Passed_Only_For_Completed
 
-use Operational::Activation::{
-	Activation,
-	Cue,
-	Guard,
-	Invocation,
-	Machine,
-	Outcome,
-	Reason,
-	Receipt,
-	State,
-};
-
 #[test]
 fn Fn() {
 	let Attempt = Invocation::Struct::New(Activation::Struct::New(
@@ -25,3 +13,15 @@ fn Fn() {
 
 	assert!(!Receipt::Struct::New(Attempt, Outcome::Enum::Failed, "err").Passed());
 }
+
+use Operational::Activation::{
+	Activation,
+	Cue,
+	Guard,
+	Invocation,
+	Machine,
+	Outcome,
+	Reason,
+	Receipt,
+	State,
+};

@@ -5,8 +5,6 @@
 //! - `DigestOf::Fn(<Text>)` is deterministic and a 64-character lowercase hex
 //!   string.
 
-use Kernel::Identity;
-
 #[test]
 fn Fn() {
 	let A = Identity::DigestOf::Fn("hello");
@@ -20,3 +18,5 @@ fn Fn() {
 			.all(|Each| Each.is_ascii_hexdigit() && !Each.is_ascii_uppercase())
 	);
 }
+
+use Kernel::Identity;

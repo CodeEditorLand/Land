@@ -1,5 +1,27 @@
 //! # Spatial::Test::Cell::Cover_Sorts_Dedups_And_Filters_Valid_Keys
 
+#[test]
+fn Fn() {
+	let Root_Key = Key(Root);
+
+	let Child_Key = Key(Child(Root, 1).expect("child"));
+
+	assert_eq!(
+		Cover(&[
+			Root_Key.clone(),
+			Child_Key.clone(),
+			Root_Key.clone(),
+			String::from("zz"),
+			String::new(),
+		]),
+		format!("{Child_Key},{Root_Key}")
+	);
+
+	assert_eq!(Cover(&[]), "");
+
+	assert_eq!(Cover(&[String::from("bad")]), "");
+}
+
 use Spatial::Cell::Address::{
 	Face::Fn as Face,
 	Key::Fn as Key,
@@ -30,25 +52,3 @@ use Spatial::Cell::Tree::{
 };
 
 use crate::Support::Root::Const as Root;
-
-#[test]
-fn Fn() {
-	let Root_Key = Key(Root);
-
-	let Child_Key = Key(Child(Root, 1).expect("child"));
-
-	assert_eq!(
-		Cover(&[
-			Root_Key.clone(),
-			Child_Key.clone(),
-			Root_Key.clone(),
-			String::from("zz"),
-			String::new(),
-		]),
-		format!("{Child_Key},{Root_Key}")
-	);
-
-	assert_eq!(Cover(&[]), "");
-
-	assert_eq!(Cover(&[String::from("bad")]), "");
-}

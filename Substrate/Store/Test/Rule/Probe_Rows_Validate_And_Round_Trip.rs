@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `Probe_Rows_Validate_And_Round_Trip` case as authored.
 
-use std::path::Path;
-use LibraryStore::Projection::Probe;
-use LibraryStore::Projection::Rule;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Projection::Rule::Rule_Row::Fn as Rule_Row;
-
 #[test]
 fn Fn() {
 	let Each = Probe::Type {
@@ -46,3 +40,9 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::Path;
+use LibraryStore::Projection::Probe;
+use LibraryStore::Projection::Rule;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Projection::Rule::Rule_Row::Fn as Rule_Row;

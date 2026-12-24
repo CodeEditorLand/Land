@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `from_unknown_workbench_is_refused_by_name` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Features = vec![(String::from("tauri_ipc"), true)];
@@ -18,3 +16,5 @@ fn Fn() {
 		"error names the unknown workbench: {Error}"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

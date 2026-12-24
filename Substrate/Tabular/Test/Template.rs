@@ -35,8 +35,6 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use std::path::Path;
-
 #[test]
 fn Fn() {
 	let At = Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -63,3 +61,5 @@ fn Fn() {
 		assert!(!Line.contains("atom "), "crate-specific atom: {Line}");
 	}
 }
+
+use std::path::Path;

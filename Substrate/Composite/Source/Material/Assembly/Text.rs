@@ -1,7 +1,5 @@
 //! # Composite::Material::Assembly::Text: Assembly::Text
 
-use super::Struct as Assembly;
-
 impl Assembly {
 	/// The assembly's single-line text form.
 	pub fn Text(&self) -> String {
@@ -15,3 +13,5 @@ impl Assembly {
 		)
 	}
 }
+
+use super::Struct as Assembly;

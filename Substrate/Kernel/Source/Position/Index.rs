@@ -8,9 +8,9 @@
 //!
 //! - Reads the stored field only.
 
-use super::Struct;
-
 impl Struct {
 	/// The stored zero-based index.
 	pub fn Index(self) -> usize { self.0 }
 }
+
+use super::Struct;

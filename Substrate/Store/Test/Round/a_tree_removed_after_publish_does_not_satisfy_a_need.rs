@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `a_tree_removed_after_publish_does_not_satisfy_a_need` case as authored.
 
-use std::path::Path;
-use redb::{ReadableDatabase, ReadableTable};
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Need::Fn as Need;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("gone");
@@ -36,3 +31,8 @@ fn Fn() {
 		Readiness.Waiting
 	);
 }
+
+use std::path::Path;
+use redb::{ReadableDatabase, ReadableTable};
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Shared::Need::Fn as Need;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Host::Dispersion::Override::Resolve
 
-use super::*;
-
 /// Resolve one port with overrides first: the highest-precedence override for
 /// `(Contract, Port)` wins when it names an active provider; otherwise the
 /// active provider's binding is used. Returns `(provider id, expression)`.
@@ -65,3 +63,5 @@ pub fn Fn(
 
 	Ok((Provider.ID.clone(), Expr))
 }
+
+use super::*;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Check::Write_Diagnostics
 
-use super::*;
-
 pub fn Fn(
 	Store:&Path,
 
@@ -37,3 +35,5 @@ pub fn Fn(
 		Ok(Encoded.len())
 	})
 }
+
+use super::*;

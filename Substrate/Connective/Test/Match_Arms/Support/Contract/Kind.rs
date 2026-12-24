@@ -1,5 +1,13 @@
 //! # Connective::Test::Match_Arms::Support::Kind
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Enum {
+	Ident,
+	Str,
+	Punct,
+	Other,
+}
+
 use std::path::{Path, PathBuf};
 use bbtree::unsync::BBTreeMap;
 
@@ -17,11 +25,3 @@ use crate::Support::Scan::Tokenize::Fn as Tokenize;
 use crate::Support::Scan::WalkRustFiles::Fn as Walk_Rust_Files;
 use crate::Support::Scan::LandRoot::Fn as Land_Root;
 use crate::Support::Contract::Allowlisted::Const as Allowlisted;
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Enum {
-	Ident,
-	Str,
-	Punct,
-	Other,
-}

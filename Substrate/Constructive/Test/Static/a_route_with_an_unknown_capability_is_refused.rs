@@ -1,17 +1,5 @@
 //! # Constructive::Test::Static::a_route_with_an_unknown_capability_is_refused
 
-use Store::{
-	Build::Emit,
-	Contract::{Capability, Composition, Route},
-	Flow::Rail,
-	Projection::Subscription,
-};
-
-use crate::Support::Capabilities::Fn as Capabilities;
-use crate::Support::Compositions::Fn as Compositions;
-use crate::Support::Routes::Fn as Routes;
-use crate::Support::Subscriptions::Fn as Subscriptions;
-
 #[test]
 fn Fn() {
 	let Capabilities = Capabilities();
@@ -39,3 +27,15 @@ fn Fn() {
 		"a route naming an unknown capability is refused"
 	);
 }
+
+use Store::{
+	Build::Emit,
+	Contract::{Capability, Composition, Route},
+	Flow::Rail,
+	Projection::Subscription,
+};
+
+use crate::Support::Capabilities::Fn as Capabilities;
+use crate::Support::Compositions::Fn as Compositions;
+use crate::Support::Routes::Fn as Routes;
+use crate::Support::Subscriptions::Fn as Subscriptions;

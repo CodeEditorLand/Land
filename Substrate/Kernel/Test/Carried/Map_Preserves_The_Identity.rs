@@ -4,8 +4,6 @@
 //!
 //! - `Map(<Fn>)` applies `<Fn>` to the item and preserves the identity.
 
-use Kernel::Carried::Struct as Carried;
-
 #[test]
 fn Fn() {
 	let One = Carried::New(String::from("id"), 2u32);
@@ -16,3 +14,5 @@ fn Fn() {
 
 	assert_eq!(Doubled.Item, 4);
 }
+
+use Kernel::Carried::Struct as Carried;

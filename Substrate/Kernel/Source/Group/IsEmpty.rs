@@ -8,9 +8,9 @@
 //!
 //! - True iff `Count` is zero.
 
-use super::Struct;
-
 impl<T> Struct<T> {
 	/// Whether the group holds no items.
 	pub fn Is_Empty(&self) -> bool { self.Item.is_empty() }
 }
+
+use super::Struct;

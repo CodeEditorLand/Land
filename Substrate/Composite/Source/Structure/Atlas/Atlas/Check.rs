@@ -1,8 +1,5 @@
 //! # Composite::Structure::Atlas::Atlas::Check: Atlas::Check
 
-use super::Struct as Atlas;
-use crate::Foundation::Seal::Digest::Type as Digest;
-
 impl Atlas {
 	/// Re-check the stored nodes and digest.
 	pub fn Check(&self) -> Result<(), String> {
@@ -15,3 +12,6 @@ impl Atlas {
 		Ok(())
 	}
 }
+
+use super::Struct as Atlas;
+use crate::Foundation::Seal::Digest::Type as Digest;

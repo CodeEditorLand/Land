@@ -6,8 +6,6 @@
 //!   with `eq_ignore_ascii_case`, hex digits, `MAIN_SEPARATOR` and lossy UTF-8
 //!   and without a literal `replace("file://")`.
 
-use crate::Test::Support::Expand::Fn as Expand;
-
 #[test]
 fn Fn() {
 	let Out = Expand("Uri_Value(Param)");
@@ -29,3 +27,5 @@ fn Fn() {
 
 	assert!(Out.contains("from_utf8_lossy"), "{Out}");
 }
+
+use crate::Test::Support::Expand::Fn as Expand;

@@ -5,10 +5,6 @@
 //! - `Report::DigestOf::Fn` equals the backplane `Graph::Fold::Digest_Of::Fn`
 //!   and yields the known SHA-256 hex values.
 
-use Factory::Report;
-
-use crate::Support::Hex64::Fn as Hex64;
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -34,3 +30,7 @@ fn Fn() {
 
 	assert_ne!(Report::DigestOf::Fn("abc"), Report::DigestOf::Fn("abd"));
 }
+
+use Factory::Report;
+
+use crate::Support::Hex64::Fn as Hex64;

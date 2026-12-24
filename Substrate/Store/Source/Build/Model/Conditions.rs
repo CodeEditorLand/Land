@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Model::Conditions
 
-use super::*;
-
 /// Render the host-condition sites (Kind, Expression, Module:Line).
 pub fn Fn(
 	Element:&str,
@@ -29,3 +27,5 @@ pub fn Fn(
 		&Table,
 	)
 }
+
+use super::*;

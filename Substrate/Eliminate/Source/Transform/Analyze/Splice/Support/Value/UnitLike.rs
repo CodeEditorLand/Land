@@ -1,9 +1,5 @@
 //! # Eliminate::Transform::Analyze::Splice::Support::Value::UnitLike: whether the expression is unit-like
 
-use syn::Expr;
-
-use super::UnitLikeBlock;
-
 /// Whether the expression's value is unit-like: a block ending in a
 /// semicolon, an empty block, an empty tuple, or a `match`/`if` whose
 /// branches are unit-like.
@@ -29,3 +25,7 @@ pub(in super::super::super) fn Fn(E:&Expr) -> bool {
 		_ => false,
 	}
 }
+
+use syn::Expr;
+
+use super::UnitLikeBlock;

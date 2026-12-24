@@ -1,31 +1,5 @@
 //! # Telemetry::Runtime::Session::Record: Record
 
-use std::{
-	collections::hash_map::DefaultHasher,
-	hash::{Hash, Hasher},
-	io::{Read, Write},
-	net::{SocketAddr, TcpStream, ToSocketAddrs},
-	sync::{
-		Mutex,
-		OnceLock,
-		atomic::{AtomicI8, AtomicU64, Ordering},
-		mpsc,
-	},
-	time::{Duration, SystemTime, UNIX_EPOCH},
-};
-
-use crate::Telemetry::State::Counters::COMMANDS::Const as COMMANDS;
-use crate::Telemetry::Control::Switch::Enabled::Fn as Enabled;
-use crate::Telemetry::Control::Config::Endpoint::Fn as Endpoint;
-use crate::Telemetry::Runtime::Identity::Session::Fn as Session;
-use crate::Telemetry::Runtime::Session::Record::Fn as Record;
-use crate::Telemetry::Runtime::Session::End::Fn as End;
-use crate::Telemetry::Runtime::Transport::Spawn::Fn as Spawn;
-use crate::Telemetry::Runtime::Transport::Post::Fn as Post;
-use crate::Telemetry::Runtime::Identity::Trace::Fn as Trace;
-use crate::Telemetry::Runtime::Identity::Clock::Next::Fn as Next;
-use crate::Telemetry::Runtime::Identity::Clock::Now::Fn as Now;
-
 /// Record one Console command as a span and a log record.
 pub fn Fn(
 	Command:&str,
@@ -155,3 +129,29 @@ pub fn Fn(
 		Post(&Base, "/v1/logs", &Logs);
 	});
 }
+
+use std::{
+	collections::hash_map::DefaultHasher,
+	hash::{Hash, Hasher},
+	io::{Read, Write},
+	net::{SocketAddr, TcpStream, ToSocketAddrs},
+	sync::{
+		Mutex,
+		OnceLock,
+		atomic::{AtomicI8, AtomicU64, Ordering},
+		mpsc,
+	},
+	time::{Duration, SystemTime, UNIX_EPOCH},
+};
+
+use crate::Telemetry::State::Counters::COMMANDS::Const as COMMANDS;
+use crate::Telemetry::Control::Switch::Enabled::Fn as Enabled;
+use crate::Telemetry::Control::Config::Endpoint::Fn as Endpoint;
+use crate::Telemetry::Runtime::Identity::Session::Fn as Session;
+use crate::Telemetry::Runtime::Session::Record::Fn as Record;
+use crate::Telemetry::Runtime::Session::End::Fn as End;
+use crate::Telemetry::Runtime::Transport::Spawn::Fn as Spawn;
+use crate::Telemetry::Runtime::Transport::Post::Fn as Post;
+use crate::Telemetry::Runtime::Identity::Trace::Fn as Trace;
+use crate::Telemetry::Runtime::Identity::Clock::Next::Fn as Next;
+use crate::Telemetry::Runtime::Identity::Clock::Now::Fn as Now;

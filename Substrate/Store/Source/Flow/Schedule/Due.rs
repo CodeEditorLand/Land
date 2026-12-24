@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Schedule::Due
 
-use super::*;
-
 /// The schedules whose time has come at `Now`, ordered by `At` then `ID`.
 pub fn Fn(Store:&std::path::Path, Now:&str) -> Result<Vec<Type>, String> {
 	let mut Out:Vec<Type> = Read(Store)?
@@ -13,3 +11,5 @@ pub fn Fn(Store:&std::path::Path, Now:&str) -> Result<Vec<Type>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

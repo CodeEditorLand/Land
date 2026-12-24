@@ -1,10 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Analysis::CollectHazards: collect every write target and binding declaration
 
-use oxc_semantic::Semantic;
-use oxc_span::{GetSpan, Span};
-
-use super::Hazards;
-
 /// Collect every write target and every binding declaration in the program.
 pub(in crate::Stage::TypeScript) fn Fn(Semantic:&Semantic<'_>) -> Hazards::Struct {
 	let Scoping = Semantic.scoping();
@@ -58,3 +53,8 @@ pub(in crate::Stage::TypeScript) fn Fn(Semantic:&Semantic<'_>) -> Hazards::Struc
 
 	Hazards::Struct { Writes, Bindings, Refs }
 }
+
+use oxc_semantic::Semantic;
+use oxc_span::{GetSpan, Span};
+
+use super::Hazards;

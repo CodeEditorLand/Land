@@ -9,8 +9,6 @@
 //!
 //! - Appends no `Reduction` row: the cascade's steps record their own.
 
-use std::path::Path;
-
 /// Run the reducer cascade to its fixed point.
 pub fn Fn(Store:&Path) -> Result<String, String> {
 	let Steps = crate::Flow::Cascade::Run::Fn(Store)?;
@@ -28,3 +26,5 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		))
 	}
 }
+
+use std::path::Path;

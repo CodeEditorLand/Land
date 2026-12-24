@@ -1,7 +1,5 @@
 //! # LibraryStore::Runtime::Env::Sources
 
-use super::*;
-
 /// Every source file the env reader scan walks:
 /// `Element/*/Configuration/Source` (legacy `Element/*/Source` while Elements
 /// migrate), `Substrate/*/Source`, each `Configuration/Build.rs` or legacy
@@ -54,3 +52,5 @@ pub(super) fn Fn(Root:&std::path::Path) -> Vec<std::path::PathBuf> {
 
 	Source
 }
+
+use super::*;

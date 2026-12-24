@@ -9,8 +9,6 @@
 //!
 //! - Consumes the container.
 
-use super::Enum;
-
 impl<T> Enum<T> {
 	/// Consume the container and return its value.
 	pub fn Take(self) -> Option<T> {
@@ -21,3 +19,5 @@ impl<T> Enum<T> {
 		}
 	}
 }
+
+use super::Enum;

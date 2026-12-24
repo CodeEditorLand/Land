@@ -1,12 +1,5 @@
 //! # Environment::Manifest::Declared_Features: Declared_Features
 
-use std::path::{Path, PathBuf};
-
-use bbtree::unsync::{BBTreeMap, BBTreeSet};
-use quote::quote;
-
-use crate::Build::Build::Struct as Build;
-
 
 
 /// The feature names a crate declares in its own `Cargo.toml`.
@@ -25,3 +18,10 @@ pub fn Fn(Manifest:&Path) -> BBTreeSet<String> {
 		.map(|Table| Table.keys().cloned().collect())
 		.unwrap_or_default()
 }
+
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
+use quote::quote;
+
+use crate::Build::Build::Struct as Build;

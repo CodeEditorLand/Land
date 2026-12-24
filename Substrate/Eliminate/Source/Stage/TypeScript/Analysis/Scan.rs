@@ -1,7 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Analysis::Scan: the effectful spans and identifier references
 
-use oxc_span::Span;
-
 /// The effectful spans and identifier references of the whole program, scanned
 /// once per pass.
 pub(in crate::Stage::TypeScript) struct Struct {
@@ -14,3 +12,5 @@ pub(in crate::Stage::TypeScript) struct Struct {
 
 #[path = "Scan/Visit.rs"]
 mod Visit;
+
+use oxc_span::Span;

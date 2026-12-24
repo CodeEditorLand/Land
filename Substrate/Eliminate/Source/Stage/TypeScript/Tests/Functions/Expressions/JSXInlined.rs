@@ -1,9 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Tests::JSXInlined: A JSX element used once is inlined in a `.tsx` file.
 
-use crate::Stage::TypeScript::*;
-
-use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;
-
 #[test]
 fn Fn() {
 	let Out = crate::Stage::TypeScript::Fn::Fn(
@@ -17,3 +13,7 @@ fn Fn() {
 
 	assert!(Out.contains("export const View = <div />;"), "got: {Out}");
 }
+
+use crate::Stage::TypeScript::*;
+
+use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;

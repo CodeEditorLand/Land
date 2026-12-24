@@ -1,5 +1,19 @@
 //! # Spatial::Test::Query::Lookup_Returns_The_First_Matching_Value
 
+#[test]
+fn Fn() {
+	let Rows =
+		vec![Keyed("a", "first"), Keyed("a", "second"), Keyed("b", "third")];
+
+	assert_eq!(Lookup(&Rows, "a"), Some("first"));
+
+	assert_eq!(Lookup(&Rows, "b"), Some("third"));
+
+	assert_eq!(Lookup(&Rows, "c"), None);
+
+	assert_eq!(Lookup::<Keyed_Item>(&[], "a"), None);
+}
+
 use Spatial::{
 	Cell::{
 		Address::Key::Fn as Key,
@@ -23,17 +37,3 @@ use crate::Support::Row::Fn as Row;
 use crate::Support::Link::Fn as Link;
 use crate::Support::Keyed::Fn as Keyed;
 use crate::Support::IDs::Fn as IDs;
-
-#[test]
-fn Fn() {
-	let Rows =
-		vec![Keyed("a", "first"), Keyed("a", "second"), Keyed("b", "third")];
-
-	assert_eq!(Lookup(&Rows, "a"), Some("first"));
-
-	assert_eq!(Lookup(&Rows, "b"), Some("third"));
-
-	assert_eq!(Lookup(&Rows, "c"), None);
-
-	assert_eq!(Lookup::<Keyed_Item>(&[], "a"), None);
-}

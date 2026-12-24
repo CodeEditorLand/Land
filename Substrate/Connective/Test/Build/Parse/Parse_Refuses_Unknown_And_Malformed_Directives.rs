@@ -1,10 +1,5 @@
 //! # Connective::Test::Build::Parse_Refuses_Unknown_And_Malformed_Directives
 
-use Compositional::{
-	Build::Build::Struct as Build,
-	Cfg::Cfg::Struct as Cfg,
-};
-
 #[test]
 fn Fn() {
 	assert!(Build::Parse("cargo:not-a-directive=x").is_err());
@@ -15,3 +10,8 @@ fn Fn() {
 
 	assert!(Build::Parse("cargo:rustc-check-cfg=cfg()").is_err());
 }
+
+use Compositional::{
+	Build::Build::Struct as Build,
+	Cfg::Cfg::Struct as Cfg,
+};

@@ -1,7 +1,5 @@
 //! # LibraryStore::Workflow::Procedure::Receipt
 
-use super::*;
-
 /// Derive the receipt from a fully settled plan: the receipt's output is the
 /// plan digest, its revision the plan's input, its rule the procedure id, its
 /// element `Maintain` and its verdict `admitted`.
@@ -53,3 +51,5 @@ pub fn Fn(
 		Verdict:String::from("admitted"),
 	})
 }
+
+use super::*;

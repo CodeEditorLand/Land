@@ -1,7 +1,5 @@
 //! # Composite::Material::Assembly::Normalise: Assembly::Normalise
 
-use super::Struct as Assembly;
-
 impl Assembly {
 	/// The assembly with every list in canonical order.
 	pub fn Normalise(&self) -> Self {
@@ -18,3 +16,5 @@ impl Assembly {
 		Out
 	}
 }
+
+use super::Struct as Assembly;

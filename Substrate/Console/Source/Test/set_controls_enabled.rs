@@ -1,5 +1,18 @@
 //! # Console::Test::set_controls_enabled
 
+#[test]
+fn Fn() {
+	let _Guard = R!(Locked(Lock));
+
+	Set(true);
+
+	assert!(Enabled());
+
+	Set(false);
+
+	assert!(!Enabled());
+}
+
 use std::{
 	io::{Read, Write},
 	net::TcpListener,
@@ -20,16 +33,3 @@ use crate::Telemetry::Runtime::Transport::Post::Fn as Post;
 
 use crate::Test::Support::Lock::Const as Lock;
 use crate::Test::Support::ServeOnce::Fn as Serve_Once;
-
-#[test]
-fn Fn() {
-	let _Guard = R!(Locked(Lock));
-
-	Set(true);
-
-	assert!(Enabled());
-
-	Set(false);
-
-	assert!(!Enabled());
-}

@@ -5,8 +5,6 @@
 //! - `New(<Index>)` stores `<Index>`, `Index()` returns it and `Is_Start()` is
 //!   true only for 0.
 
-use Kernel::Position::Struct as Position;
-
 #[test]
 fn Fn() {
 	let At = Position::New(7);
@@ -15,3 +13,5 @@ fn Fn() {
 
 	assert!(!At.Is_Start());
 }
+
+use Kernel::Position::Struct as Position;

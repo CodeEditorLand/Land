@@ -1,9 +1,5 @@
 //! # Tabular::Test::Select::Select_Returns_Empty_When_Nothing_Matches
 
-use Tabular::Query::{Select, Select::Sort_By::Fn as Sort_By};
-
-use crate::Support::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	assert!(
@@ -15,3 +11,7 @@ fn Fn() {
 		.is_empty()
 	);
 }
+
+use Tabular::Query::{Select, Select::Sort_By::Fn as Sort_By};
+
+use crate::Support::Row::Fn as Row;

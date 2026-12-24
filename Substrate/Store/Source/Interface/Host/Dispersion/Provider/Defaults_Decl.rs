@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Host::Dispersion::Provider::Defaults_Decl
 
-use super::*;
-
 /// The Tauri provider derived from the active `HostTemplate`: the template
 /// owns the host id and bindings; the provider adds the requires, tokens and
 /// owner the current host carries.
@@ -32,3 +30,5 @@ pub(super) fn Fn() -> Vec<Type> {
 		"Mountain",
 	)]
 }
+
+use super::*;

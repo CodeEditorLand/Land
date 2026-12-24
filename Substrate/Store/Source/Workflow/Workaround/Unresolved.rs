@@ -1,7 +1,5 @@
 //! # LibraryStore::Workflow::Workaround::Unresolved
 
-use super::*;
-
 /// Resolve every workaround row's `Cause` (`Family/ID`) against the declared
 /// rows: `Obligation`, `Need` (keyed by tool) or `Decision`. Returns the
 /// unresolved causes by row id; an empty list means every cause resolves.
@@ -46,3 +44,5 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<String>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

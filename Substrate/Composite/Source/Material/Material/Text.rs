@@ -1,8 +1,5 @@
 //! # Composite::Material::Material::Text: Material::Text
 
-use super::Struct as Material;
-use crate::Vocabulary::Catalogue::Division::Enum as Division;
-
 impl Material {
 	/// The material's single-line text form.
 	pub fn Text(&self) -> String {
@@ -16,3 +13,6 @@ impl Material {
 		)
 	}
 }
+
+use super::Struct as Material;
+use crate::Vocabulary::Catalogue::Division::Enum as Division;

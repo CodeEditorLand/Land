@@ -1,41 +1,5 @@
 //! # Syntactic::TypeScript::Machine::Build::Matches: Matches
 
-use std::{collections::BTreeSet, path::Path};
-use oxc_allocator::Allocator;
-use oxc_ast::{
-	ast::{
-		Argument,
-		ArrayExpressionElement,
-		Declaration as OxcDeclaration,
-		Expression,
-		ObjectExpression,
-		ObjectPropertyKind,
-		Program,
-		PropertyKey,
-		Statement,
-		TSInterfaceBody,
-		TSLiteral,
-		TSSignature,
-		TSTupleElement,
-		TSType,
-		TSTypeAliasDeclaration,
-		TSTypeAnnotation,
-		TSTypeName,
-		TSTypeOperatorOperator,
-		TSTypeParameterInstantiation,
-		VariableDeclaration,
-	},
-	builder::AstBuilder,
-};
-use oxc_codegen::Codegen;
-use oxc_span::{GetSpan, SPAN, SourceType};
-
-use crate::TypeScript::Machine::Render::Type_Text::Fn as Type_Text;
-use crate::TypeScript::Machine::Entry::Read::Fn as Read;
-use crate::TypeScript::Machine::Convert::From_Expression::Fn as From_Expression;
-use crate::TypeScript::Machine::Convert::Is_Const::Fn as Is_Const;
-use crate::TypeScript::Model as Model;
-
 /// Whether one rendered expression carries the expected value, checking the
 /// `AsConst`/`Satisfies` wrappers structurally and the type tail by text.
 pub(in crate::TypeScript::Machine) fn Fn(
@@ -87,3 +51,39 @@ pub(in crate::TypeScript::Machine) fn Fn(
 		},
 	}
 }
+
+use std::{collections::BTreeSet, path::Path};
+use oxc_allocator::Allocator;
+use oxc_ast::{
+	ast::{
+		Argument,
+		ArrayExpressionElement,
+		Declaration as OxcDeclaration,
+		Expression,
+		ObjectExpression,
+		ObjectPropertyKind,
+		Program,
+		PropertyKey,
+		Statement,
+		TSInterfaceBody,
+		TSLiteral,
+		TSSignature,
+		TSTupleElement,
+		TSType,
+		TSTypeAliasDeclaration,
+		TSTypeAnnotation,
+		TSTypeName,
+		TSTypeOperatorOperator,
+		TSTypeParameterInstantiation,
+		VariableDeclaration,
+	},
+	builder::AstBuilder,
+};
+use oxc_codegen::Codegen;
+use oxc_span::{GetSpan, SPAN, SourceType};
+
+use crate::TypeScript::Machine::Render::Type_Text::Fn as Type_Text;
+use crate::TypeScript::Machine::Entry::Read::Fn as Read;
+use crate::TypeScript::Machine::Convert::From_Expression::Fn as From_Expression;
+use crate::TypeScript::Machine::Convert::Is_Const::Fn as Is_Const;
+use crate::TypeScript::Model as Model;

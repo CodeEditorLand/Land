@@ -4,8 +4,6 @@
 //!
 //! - A wrong argument count MUST be refused naming the expected count.
 
-use Factory::Expand;
-
 #[test]
 fn Fn() {
 	let Why = Expand::Entry::Fn(
@@ -17,3 +15,5 @@ fn Fn() {
 
 	assert!(Why.contains("expects 3 arguments"), "{Why}");
 }
+
+use Factory::Expand;

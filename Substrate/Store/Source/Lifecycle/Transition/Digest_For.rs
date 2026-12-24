@@ -1,7 +1,5 @@
 //! # LibraryStore::Lifecycle::Transition::Digest_For
 
-use super::*;
-
 /// SHA-256 over the transition's identity, endpoints and guard.
 pub fn Fn(Each:&Type) -> String {
 	Operational::Seal::Digest::Fn(&[
@@ -13,3 +11,5 @@ pub fn Fn(Each:&Type) -> String {
 		&Each.Guard,
 	])
 }
+
+use super::*;

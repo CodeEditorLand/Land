@@ -1,7 +1,5 @@
 //! # Eliminate::Transform::Analyze::Safe::Movable: whether the initialiser may move past a statement
 
-use syn::Expr;
-
 /// Whether an initialiser may move past an intervening statement.
 ///
 /// A field read (`A.b`) is excluded even though it is pure: it copies the
@@ -19,3 +17,5 @@ pub fn Fn(E:&Expr) -> bool {
 		_ => false,
 	}
 }
+
+use syn::Expr;

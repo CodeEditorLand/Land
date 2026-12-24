@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `A_Template_Derives_The_HostProvider_Row` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Tauri = Host::Declaration::Template::Defaults().remove(0);
@@ -27,3 +23,7 @@ fn Fn() {
 		"the Tauri template and the Tauri provider row are one authority"
 	);
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Host;
+use crate::Support::Shared::Scratch::Fn as Scratch;

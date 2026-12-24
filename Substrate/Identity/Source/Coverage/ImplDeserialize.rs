@@ -10,8 +10,6 @@
 //!
 //! - Accepts exactly the four published words.
 
-use serde::{Deserialize, Deserializer, de::Error as _};
-
 impl<'De> Deserialize<'De> for super::Enum {
 	fn deserialize<Each:Deserializer<'De>>(
 		Deserializer:Each,
@@ -52,3 +50,5 @@ impl<'De> Deserialize<'De> for super::Enum {
 		})
 	}
 }
+
+use serde::{Deserialize, Deserializer, de::Error as _};

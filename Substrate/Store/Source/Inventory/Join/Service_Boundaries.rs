@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::Join::Service_Boundaries
 
-use super::*;
-
 /// One surface per boundary joined to its service.
 pub fn Fn(
 	Boundaries:&[Boundary::Type],
@@ -52,3 +50,5 @@ pub fn Fn(
 
 	Out
 }
+
+use super::*;

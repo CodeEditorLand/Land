@@ -8,8 +8,6 @@
 //!
 //! - `Some` becomes `Full`, `None` becomes `Empty`.
 
-use super::Enum;
-
 impl<T> Enum<T> {
 	/// Build from an optional value.
 	pub fn New(Value:Option<T>) -> Self {
@@ -20,3 +18,5 @@ impl<T> Enum<T> {
 		}
 	}
 }
+
+use super::Enum;

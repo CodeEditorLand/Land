@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `Substitute_Admits_A_Complete_Target_And_Refuses_A_Partial_One` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Row = Host::Declaration::Template::Defaults();
@@ -46,3 +42,7 @@ fn Fn() {
 		"a target missing a port is refused by name"
 	);
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Host;
+use crate::Support::Shared::Scratch::Fn as Scratch;

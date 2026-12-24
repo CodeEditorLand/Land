@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `from_empty_features_is_refused_as_bundler` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Error = LibraryStore::Contract::Constraint::From::Fn("Browser", &[])
@@ -16,3 +14,5 @@ fn Fn() {
 		"error names the bundler profile: {Error}"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

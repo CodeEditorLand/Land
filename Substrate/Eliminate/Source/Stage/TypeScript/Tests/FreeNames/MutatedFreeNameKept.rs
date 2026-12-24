@@ -2,10 +2,6 @@
 //!
 //! binding: the snapshot value is not what the name reads later.
 
-use crate::Stage::TypeScript::*;
-
-use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;
-
 #[test]
 fn Fn() {
 	assert!(
@@ -14,3 +10,7 @@ fn Fn() {
 		"rebound free name must not inline"
 	);
 }
+
+use crate::Stage::TypeScript::*;
+
+use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;

@@ -4,8 +4,6 @@
 //!
 //! - `Fn` provides the `Row` fixture.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 pub fn Fn(
 	Service:&str,
 	Symbol:&str,
@@ -22,3 +20,5 @@ pub fn Fn(
 		Symbol:String::from(Symbol),
 	}
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

@@ -9,8 +9,6 @@
 //!
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
-use bbtree::unsync::BBTreeMap;
-
 /// List the node-declared services joined with their consumer counts and
 /// boundary holes (`store surface <store>`).
 pub fn Fn(Arguments:&[String]) {
@@ -122,3 +120,5 @@ pub fn Fn(Arguments:&[String]) {
 		);
 	}
 }
+
+use bbtree::unsync::BBTreeMap;

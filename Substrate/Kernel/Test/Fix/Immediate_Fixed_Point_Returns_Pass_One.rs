@@ -4,8 +4,6 @@
 //!
 //! - An immediate fixed point returns pass count 1.
 
-use Kernel::Fix::Run::Fn as Fix;
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -13,3 +11,5 @@ fn Fn() {
 		Ok((0, 1))
 	);
 }
+
+use Kernel::Fix::Run::Fn as Fix;

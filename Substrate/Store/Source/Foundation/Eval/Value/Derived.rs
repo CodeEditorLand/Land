@@ -10,8 +10,6 @@
 //!
 //! - Reads the derived value only; the reducer is not run here.
 
-use std::path::Path;
-
 /// Evaluate a derived key to its value text.
 pub fn Fn(Store:&Path, Family:&str, ID:&str) -> Result<String, String> {
 	let Value = crate::Lifecycle::Derived::Eval::Fn(Store, Family, ID)?;
@@ -50,3 +48,5 @@ pub fn Fn(Store:&Path, Family:&str, ID:&str) -> Result<String, String> {
 
 	Ok(Report.Finish())
 }
+
+use std::path::Path;

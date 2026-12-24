@@ -1,9 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Binding::NeedsParens: whether the replacement needs wrapping
 
-use oxc_ast::{AstKind, ast::Expression};
-use oxc_semantic::{AstNodes, NodeId};
-use oxc_span::{GetSpan, Span};
-
 /// Whether the initialiser must be parenthesised where the read sits: only
 /// an operator-like initialiser in an operand position needs the wrap.
 pub(in crate::Stage::TypeScript) fn Fn(
@@ -72,3 +68,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		_ => false,
 	}
 }
+
+use oxc_ast::{AstKind, ast::Expression};
+use oxc_semantic::{AstNodes, NodeId};
+use oxc_span::{GetSpan, Span};

@@ -4,12 +4,6 @@
 //!
 //! - `Fn` provides the `Discard` fixture.
 
-use std::path::Path;
-use LibraryStore::Inventory::Provider;
-use LibraryStore::Lifecycle::Transition;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use super::Native::Fn as Native;
-
 /// One active discard provider row, sealed with its digest.
 pub fn Fn() -> Provider::Type {
 	let mut Each = Native();
@@ -24,3 +18,9 @@ pub fn Fn() -> Provider::Type {
 
 	Each
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::Provider;
+use LibraryStore::Lifecycle::Transition;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use super::Native::Fn as Native;

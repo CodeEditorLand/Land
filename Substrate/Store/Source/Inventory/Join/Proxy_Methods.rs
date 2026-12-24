@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::Join::Proxy_Methods
 
-use super::*;
-
 /// One surface per method of every proxy's resolved interface declaration.
 pub fn Fn(
 	Proxies:&[Proxy::Type],
@@ -70,3 +68,5 @@ pub fn Fn(
 
 	Out
 }
+
+use super::*;

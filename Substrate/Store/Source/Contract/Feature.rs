@@ -14,10 +14,6 @@
 //! - Rows live in the store; implementation stays in the Element.
 //! - The Console and gates read features; no second registry.
 
-use std::path::Path;
-
-use bbtree::unsync::BBTreeMap;
-
 Family! {
 
 	Feature,
@@ -126,3 +122,6 @@ pub mod Type_Aliases;
 #[path = "Feature/Derive.rs"]
 pub mod Derive;
 
+use std::path::Path;
+
+use bbtree::unsync::BBTreeMap;

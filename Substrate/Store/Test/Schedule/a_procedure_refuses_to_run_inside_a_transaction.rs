@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `a_procedure_refuses_to_run_inside_a_transaction` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Schedule;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let At = Scratch("proc-txn");
@@ -26,3 +22,7 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Schedule;
+use crate::Support::Shared::Scratch::Fn as Scratch;

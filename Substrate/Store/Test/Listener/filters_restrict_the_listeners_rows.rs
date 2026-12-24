@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `filters_restrict_the_listeners_rows` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Projection::Listener;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let At = Scratch("filtered");
@@ -60,3 +56,7 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Projection::Listener;
+use crate::Support::Shared::Scratch::Fn as Scratch;

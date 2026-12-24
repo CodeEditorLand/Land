@@ -1,10 +1,5 @@
 //! # Tabular::Storage::Address::Resolve: Resolve
 
-use std::path::{Component, Path, PathBuf};
-
-use crate::Storage::Address::Root::Fn as Root;
-use crate::Storage::Address::Absolute::Fn as Absolute;
-
 /// Resolve one address to an absolute path and its repo-relative text.
 ///
 /// The absolute path is what the digest reads; the relative text is what the
@@ -51,3 +46,8 @@ pub fn Fn(Store:&Path, At:&str) -> Result<(PathBuf, String), String> {
 
 	Ok((Target, Text))
 }
+
+use std::path::{Component, Path, PathBuf};
+
+use crate::Storage::Address::Root::Fn as Root;
+use crate::Storage::Address::Absolute::Fn as Absolute;

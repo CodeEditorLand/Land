@@ -1,17 +1,8 @@
 //! # LibraryStore::Inventory::Mechanism::Defaults_Decl
 
-use super::*;
-
 /// The mechanisms the inventory enumerates: the finite universe a surface can
 /// come from, with the collector that reads it or `Pending` until one exists.
 pub(super) fn Fn() -> Vec<Type> {
-	use crate::Foundation::Vocabulary::{
-		Collector as C,
-		Mechanism as M,
-		Plane as P,
-		Status as S,
-	};
-
 	let Row =
 		|ID:&str, Plane:&str, Collector:&str, Status:&str, Evidence:&str| {
 			Type {
@@ -28,6 +19,13 @@ pub(super) fn Fn() -> Vec<Type> {
 				Status:String::from(Status),
 			}
 		};
+
+	use crate::Foundation::Vocabulary::{
+		Collector as C,
+		Mechanism as M,
+		Plane as P,
+		Status as S,
+	};
 
 	vec![
 		Row(
@@ -179,3 +177,5 @@ pub(super) fn Fn() -> Vec<Type> {
 		),
 	]
 }
+
+use super::*;

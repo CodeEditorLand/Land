@@ -19,9 +19,6 @@
 //! - The text is parsed as TypeScript, then as TSX when TypeScript reports a
 //!   diagnostic; formatting never refuses a file.
 
-use oxc_allocator::Allocator;
-use oxc_span::SourceType;
-
 /// The source with a blank line after every boundary that earns one.
 pub fn Fn(Source:&str) -> String {
 	let Lines:Vec<&str> = Source.split('\n').collect();
@@ -104,3 +101,6 @@ pub fn Fn(Source:&str) -> String {
 
 	Out.join("\n")
 }
+
+use oxc_allocator::Allocator;
+use oxc_span::SourceType;

@@ -20,8 +20,6 @@
 //! Because: a digest answers "which" and not "what", so the readable values
 //! are kept for a consumer that needs one field without re-running capture.
 
-use serde::{Deserialize, Serialize};
-
 /// The readable values one capture was derived from.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
@@ -36,3 +34,5 @@ pub struct Struct {
 	/// was found.
 	pub Lock:Option<String>,
 }
+
+use serde::{Deserialize, Serialize};

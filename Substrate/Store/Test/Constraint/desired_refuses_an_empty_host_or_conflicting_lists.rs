@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `desired_refuses_an_empty_host_or_conflicting_lists` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("refusals");
@@ -38,3 +36,5 @@ fn Fn() {
 		"error names the conflicting id: {Error}"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

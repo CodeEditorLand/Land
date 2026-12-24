@@ -10,9 +10,9 @@
 //!
 //! - Reads the whole file into memory.
 
-use std::path::Path;
-
 /// Reads a file as UTF-8 text.
 pub fn Fn(Path:&Path) -> Result<String, String> {
 	std::fs::read_to_string(Path).map_err(|Error| Error.to_string())
 }
+
+use std::path::Path;

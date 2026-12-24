@@ -1,24 +1,5 @@
 //! # Syntactic::TypeScript::Validate::Text: Text
 
-use std::{
-	io::Write,
-	path::{Path, PathBuf},
-	sync::{Arc, Mutex},
-	time::{Duration, Instant},
-};
-use tsrs_ast::Diagnostic as Compiler_Diagnostic;
-use tsrs_core::P;
-use tsrs_diagnostics::Category;
-use tsrs_execute::{
-	execute,
-	tsc::{ReadWriteCloser, System},
-};
-use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
-
-use crate::TypeScript::Validate::Report::Struct as Report;
-use crate::TypeScript::Validate::Support::Run_Overlay::Fn as Run_Overlay;
-use crate::TypeScript::Validate::Support::Arguments::Fn as Arguments;
-
 /// Type-check a script text as if it were the file at `Path`, in memory: the
 /// text is overlaid on the filesystem through `wrapvfs`, so no file is
 /// written. The overlay also reports the path as existing, so a generated file
@@ -58,3 +39,22 @@ pub fn Fn(
 
 	Run_Overlay(Source, Path, Arguments)
 }
+
+use std::{
+	io::Write,
+	path::{Path, PathBuf},
+	sync::{Arc, Mutex},
+	time::{Duration, Instant},
+};
+use tsrs_ast::Diagnostic as Compiler_Diagnostic;
+use tsrs_core::P;
+use tsrs_diagnostics::Category;
+use tsrs_execute::{
+	execute,
+	tsc::{ReadWriteCloser, System},
+};
+use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
+
+use crate::TypeScript::Validate::Report::Struct as Report;
+use crate::TypeScript::Validate::Support::Run_Overlay::Fn as Run_Overlay;
+use crate::TypeScript::Validate::Support::Arguments::Fn as Arguments;

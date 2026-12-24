@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Host::Dispersion::Provider::Bindings_Of
 
-use super::*;
-
 /// Parse the provider's `Port=Expression` bindings into `(port, expression)`
 /// pairs, sorted by port.
 pub fn Fn(Each:&Type) -> Result<Vec<(String, String)>, String> {
@@ -22,3 +20,5 @@ pub fn Fn(Each:&Type) -> Result<Vec<(String, String)>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::S2::Address::Query::Invocations_In
 
-use crate::Inventory::S2;
-
 /// The invocations whose sequence's path cell lies inside `Cell`.
 pub fn Fn<'a>(
 	Invocations:&'a [S2::Family::Invocation::Type],
@@ -12,3 +10,5 @@ pub fn Fn<'a>(
 ) -> Vec<&'a S2::Family::Invocation::Type> {
 	Spatial::Query::Filter::Linked_In::Fn(Invocations, Sequences, Cell)
 }
+
+use crate::Inventory::S2;

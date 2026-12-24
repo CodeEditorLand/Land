@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `no_domain_names_in_store_source` case as authored.
 
-use std::path::Path;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("Source");
@@ -38,3 +35,6 @@ fn Fn() {
 
 	assert!(Bad.is_empty(), "domain names in Store code: {Bad:?}");
 }
+
+use std::path::Path;
+use crate::Support::Shared::Scratch::Fn as Scratch;

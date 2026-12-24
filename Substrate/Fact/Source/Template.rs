@@ -10,8 +10,8 @@
 //! - The shared lexicon owns every atom and shape; this file only names `F`.
 //! - Unknown lexemes fall back to the shared Factory lexicon.
 
-use Lexeme::L;
-
 L! {
 	local F
 }
+
+use Lexeme::L;

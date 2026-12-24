@@ -1,7 +1,5 @@
 //! # Graph::Vocabulary::Node::From_Kind: Node::From_Kind
 
-use super::Enum as Node;
-
 impl Node {
 	/// Build the variant from its kind literal and payload.
 	pub fn From_Kind(Kind:&str, Name:&str) -> Option<Self> {
@@ -33,3 +31,5 @@ impl Node {
 		}
 	}
 }
+
+use super::Enum as Node;

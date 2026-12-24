@@ -1,10 +1,5 @@
 //! # Connective::Test::Build::Validate_Refuses_Line_Breaks_And_Tabs_In_Every_Field
 
-use Compositional::{
-	Build::Build::Struct as Build,
-	Cfg::Cfg::Struct as Cfg,
-};
-
 #[test]
 fn Fn() {
 	let Cases:Vec<(&str, Build)> = vec![
@@ -69,3 +64,8 @@ fn Fn() {
 
 	assert!(Build::Parse(&Record.Text()).is_err());
 }
+
+use Compositional::{
+	Build::Build::Struct as Build,
+	Cfg::Cfg::Struct as Cfg,
+};

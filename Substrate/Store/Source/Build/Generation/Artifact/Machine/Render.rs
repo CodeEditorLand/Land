@@ -1,10 +1,5 @@
 //! # LibraryStore::Build::Generation::Artifact::Machine::Render
 
-use super::*;
-
-use super::super::Kind::Trait as Kind_Trait;
-use crate::Build::Generation::Effect;
-
 impl<K:Kind_Trait> Struct<K> {
 	/// Render the text and enter `Rendered`.
 	///
@@ -33,3 +28,8 @@ impl<K:Kind_Trait> Struct<K> {
 		Ok(())
 	}
 }
+
+use super::*;
+
+use super::super::Kind::Trait as Kind_Trait;
+use crate::Build::Generation::Effect;

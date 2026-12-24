@@ -1,10 +1,5 @@
 //! # Composite::Test::Proposal::Support::Sample: A small proposal fixture.
 
-use Composite::{
-	Structure::{Atlas::Node::Struct as Node, Proposal::Proposal::Struct as Proposal},
-	Vocabulary::{Dialect::Dialect::Struct as Dialect, Export::Export::Struct as Export},
-};
-
 pub fn Fn() -> Proposal {
 	Proposal::New(
 		"proposal.rest.schema",
@@ -35,3 +30,8 @@ pub fn Fn() -> Proposal {
 	)
 	.expect("sample proposal")
 }
+
+use Composite::{
+	Structure::{Atlas::Node::Struct as Node, Proposal::Proposal::Struct as Proposal},
+	Vocabulary::{Dialect::Dialect::Struct as Dialect, Export::Export::Struct as Export},
+};

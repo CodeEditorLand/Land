@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `the_consumer_checks_name_an_unknown_service_and_context` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Projection::Consumer::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("checks");
@@ -119,3 +116,6 @@ fn Fn() {
 		Bad.iter().any(|Each| Each.Check == "Every_Consumer_Names_A_Context")
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Projection::Consumer::Row::Fn as Row;

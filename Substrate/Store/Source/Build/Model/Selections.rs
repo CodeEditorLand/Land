@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Model::Selections
 
-use super::*;
-
 /// Render the Selection projection.
 pub fn Fn(
 	Element:&str,
@@ -25,3 +23,5 @@ pub fn Fn(
 		&Table,
 	)
 }
+
+use super::*;

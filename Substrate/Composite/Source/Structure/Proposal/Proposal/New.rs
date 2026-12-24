@@ -1,12 +1,5 @@
 //! # Composite::Structure::Proposal::Proposal::New: Proposal::New
 
-use super::Struct as Proposal;
-use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use crate::Vocabulary::Export::Export::Struct as Export;
-use crate::Structure::Atlas::Node::Struct as Node;
-use crate::Foundation::Seal::Digest::Type as Digest;
-use crate::Foundation::Seal::Digest_Of::Fn as Digest_Of;
-
 impl Proposal {
 	/// Build and check one proposal, sorting every collection by its key.
 	pub fn New(
@@ -61,3 +54,10 @@ impl Proposal {
 		Ok(Out)
 	}
 }
+
+use super::Struct as Proposal;
+use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
+use crate::Vocabulary::Export::Export::Struct as Export;
+use crate::Structure::Atlas::Node::Struct as Node;
+use crate::Foundation::Seal::Digest::Type as Digest;
+use crate::Foundation::Seal::Digest_Of::Fn as Digest_Of;

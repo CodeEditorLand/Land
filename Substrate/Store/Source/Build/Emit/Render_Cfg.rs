@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Emit::Render_Cfg
 
-use super::*;
-
 /// The cfg flags a composition selects: `cargo:rustc-check-cfg` for every
 /// compiled capability and `cargo:rustc-cfg=land_cap_<feature>` for the ones it
 /// provides.
@@ -23,3 +21,5 @@ pub(super) fn Fn(
 
 	Out.Finish()
 }
+
+use super::*;

@@ -20,8 +20,6 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 
 pub mod Vocabulary;
 
@@ -30,3 +28,5 @@ pub mod Structure;
 pub mod Fold;
 
 pub mod Macro;
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};

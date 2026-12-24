@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Freeze::Field_Of
 
-use super::*;
-
 /// The product field a `Product*` env key names, or `None` for a key that is
 /// not a product field (`ProductFlavor` names the variant).
 pub(super) fn Fn(Key:&str) -> Option<&'static str> {
@@ -31,3 +29,5 @@ pub(super) fn Fn(Key:&str) -> Option<&'static str> {
 		_ => None,
 	}
 }
+
+use super::*;

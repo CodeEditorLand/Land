@@ -9,8 +9,6 @@
 //!
 //! - In-process only; not durable storage.
 
-use std::collections::VecDeque;
-
 pub mod Capacity;
 
 pub mod Drain;
@@ -43,3 +41,5 @@ pub struct Struct {
 	/// Entries dropped because the ring was full.
 	pub Dropped:usize,
 }
+
+use std::collections::VecDeque;

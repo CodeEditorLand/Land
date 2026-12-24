@@ -1,9 +1,5 @@
 //! # Syntactic::TypeScript::Model::Declare::Kind: Kind
 
-use std::collections::BTreeSet;
-
-use crate::TypeScript::Model::Type::Enum as Type;
-
 pub mod Text;
 
 pub mod Value;
@@ -41,3 +37,7 @@ pub enum Enum {
 	/// Any other declaration (function, class, namespace, ...).
 	Other,
 }
+
+use std::collections::BTreeSet;
+
+use crate::TypeScript::Model::Type::Enum as Type;

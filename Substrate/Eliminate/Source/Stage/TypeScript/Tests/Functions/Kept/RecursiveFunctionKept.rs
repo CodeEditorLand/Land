@@ -1,9 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Tests::RecursiveFunctionKept: A recursive function is not inlined into itself.
 
-use crate::Stage::TypeScript::*;
-
-use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;
-
 #[test]
 fn Fn() {
 	assert!(
@@ -12,3 +8,7 @@ fn Fn() {
 		"recursive call must not inline"
 	);
 }
+
+use crate::Stage::TypeScript::*;
+
+use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;

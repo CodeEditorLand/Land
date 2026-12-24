@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `cfg_query_agrees_with_the_one_implementation` case as authored.
 
-use std::sync::atomic::{AtomicUsize, Ordering};
-use salsa::Setter;
-use LibraryStore::Runtime::Publish::Published::Struct as Published;
-use LibraryStore::Inventory::Query::{Artefact, Cfg, Database, Table};
-
 #[test]
 fn Fn() {
 	let Database = Database::Store::Struct::default();
@@ -21,3 +16,8 @@ fn Fn() {
 		LibraryStore::Build::Emit::Cfg_Flags_From::Fn(&[], &[]).as_str()
 	);
 }
+
+use std::sync::atomic::{AtomicUsize, Ordering};
+use salsa::Setter;
+use LibraryStore::Runtime::Publish::Published::Struct as Published;
+use LibraryStore::Inventory::Query::{Artefact, Cfg, Database, Table};

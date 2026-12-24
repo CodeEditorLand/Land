@@ -14,8 +14,6 @@
 //!   leaves non-ASCII line separators unchanged.
 //! - Hex escapes are lowercase (`\u000b`).
 
-use std::fmt::Write as _;
-
 /// Escapes `Text` into the body of a Rust string literal.
 pub fn Fn(Text:&str) -> String {
 	let mut Out = String::with_capacity(Text.len());
@@ -42,3 +40,5 @@ pub fn Fn(Text:&str) -> String {
 
 	Out
 }
+
+use std::fmt::Write as _;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Runtime::Env::Derive
 
-use super::*;
-
 /// Read every `.env.Land*` file at `Root` into one row per key, then walk the
 /// source once to find the first reader of each key.
 pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
@@ -150,3 +148,5 @@ pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 		})
 		.collect())
 }
+
+use super::*;

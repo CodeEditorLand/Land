@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Family::Read_Range
 
-use super::*;
-
 /// Read the rows of one table whose key lies in the inclusive range
 /// `Start..=End`, from the active transaction when there is one else from a
 /// read-only snapshot. The caller sorts or filters as needed.
@@ -66,3 +64,5 @@ pub fn Fn<T:DeserializeOwned>(
 
 	Ok(Out)
 }
+
+use super::*;

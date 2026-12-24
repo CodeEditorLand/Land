@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `Override_Refuses_Bad_Precedence_Port_Host_And_Digest` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::HostOverride::Provider::Fn as Provider;
-use crate::Support::Interface::HostOverride::Override_Row::Fn as Override_Row;
-
 #[test]
 fn Fn() {
 	let mut Each = Override_Row("O", "Clipboard", 0, "");
@@ -42,3 +36,9 @@ fn Fn() {
 
 	assert!(Host::Dispersion::Override::Validate(Path::new(""), &Each).is_err());
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Host;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Interface::HostOverride::Provider::Fn as Provider;
+use crate::Support::Interface::HostOverride::Override_Row::Fn as Override_Row;

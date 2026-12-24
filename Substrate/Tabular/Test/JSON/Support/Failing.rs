@@ -1,5 +1,10 @@
 //! # Tabular::Test::JSON::Support::Failing
 
+pub struct Struct;
+
+#[path = "Failing/ImplSerialize.rs"]
+pub mod ImplSerialize;
+
 use serde_json::json;
 use Tabular::Record::JSON::{
 	Decode::{Parse::Fn as Parse, Parse_Optional::Fn as Parse_Optional},
@@ -11,8 +16,3 @@ use Tabular::Record::JSON::{
 		Strings_Of::Fn as Strings_Of,
 	},
 };
-
-pub struct Struct;
-
-#[path = "Failing/ImplSerialize.rs"]
-pub mod ImplSerialize;

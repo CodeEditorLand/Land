@@ -1,9 +1,5 @@
 //! # Lexical::Pipeline::Table::Reference: Reference
 
-use crate::Pipeline::Table::Atom::Struct as Atom;
-use crate::Pipeline::Table::Shape::Struct as Shape;
-use crate::Pipeline::Table::Struct as Table;
-
 impl super::Struct {
 	/// Render the lexicon reference table.
 	pub fn Reference(&self) -> String {
@@ -68,3 +64,7 @@ impl super::Struct {
 		Output.Finish()
 	}
 }
+
+use crate::Pipeline::Table::Atom::Struct as Atom;
+use crate::Pipeline::Table::Shape::Struct as Shape;
+use crate::Pipeline::Table::Struct as Table;

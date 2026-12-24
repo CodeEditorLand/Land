@@ -1,7 +1,5 @@
 //! # Connective::Test::Cfg::Capability_Flag_Derives_From_The_Capability_Name
 
-use Compositional::Cfg::Cfg::Struct as Cfg;
-
 #[test]
 fn Fn() {
 	assert_eq!(Compositional::Cfg::Capability::Capability_Feature::Fn("Window"), "window");
@@ -38,3 +36,5 @@ fn Fn() {
 
 	assert_eq!(Compositional::Cfg::Capability::Feature_From_Flag::Fn("feature"), "feature");
 }
+
+use Compositional::Cfg::Cfg::Struct as Cfg;

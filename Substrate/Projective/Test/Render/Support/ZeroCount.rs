@@ -1,5 +1,7 @@
 //! # Projective::Test::Render::Support::ZeroCount
 
+pub fn Fn(_:&Path) -> Result<usize, String> { Ok(0) }
+
 use std::path::Path;
 use Projective::File::Digest_Of::Fn as Digest_Of;
 use Projective::Render::{
@@ -19,5 +21,3 @@ use crate::Support::NoIds::Fn as No_Ids;
 use crate::Support::NoRows::Fn as No_Rows;
 use crate::Support::NoEval::Fn as No_Eval;
 use crate::Support::NoConsistent::Fn as No_Consistent;
-
-pub fn Fn(_:&Path) -> Result<usize, String> { Ok(0) }

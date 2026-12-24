@@ -1,7 +1,5 @@
 //! # Composite::Vocabulary::Version::Version::Check: Version::Check
 
-use super::Struct as Version;
-
 impl Version {
 	/// Check that the version's text round-trips through `Parse`.
 	pub fn Check(&self) -> Result<(), String> {
@@ -20,3 +18,5 @@ impl Version {
 		}
 	}
 }
+
+use super::Struct as Version;

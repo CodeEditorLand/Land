@@ -1,7 +1,5 @@
 //! # Build::Build::Check: Build::Check
 
-use super::Struct as Build;
-
 impl Build {
 	/// Add a known cfg name for `rustc-check-cfg`, ignoring a duplicate.
 	pub fn Check(&mut self, Name:&str) -> &mut Self {
@@ -12,3 +10,5 @@ impl Build {
 		self
 	}
 }
+
+use super::Struct as Build;

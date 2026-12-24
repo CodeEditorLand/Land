@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Check::Derive
 
-use super::*;
-
 pub fn Fn() -> Vec<Type> {
 	crate::Foundation::Family::All::Fn()
 		.into_iter()
@@ -20,3 +18,5 @@ pub fn Fn() -> Vec<Type> {
 		})
 		.collect()
 }
+
+use super::*;

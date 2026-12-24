@@ -1,10 +1,5 @@
 //! # Connective::Test::Build::Text_Parse_And_Digest_Round_Trip
 
-use Compositional::{
-	Build::Build::Struct as Build,
-	Cfg::Cfg::Struct as Cfg,
-};
-
 #[test]
 fn Fn() {
 	let mut Original = Build::New();
@@ -43,3 +38,8 @@ fn Fn() {
 
 	assert_eq!(Parsed.Digest(), Compositional::Graph::Fold::Digest_Of::Fn(&Text));
 }
+
+use Compositional::{
+	Build::Build::Struct as Build,
+	Cfg::Cfg::Struct as Cfg,
+};

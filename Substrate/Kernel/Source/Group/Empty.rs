@@ -8,9 +8,9 @@
 //!
 //! - Holds no items.
 
-use super::Struct;
-
 impl<T> Struct<T> {
 	/// An empty group.
 	pub fn Empty() -> Self { Self { Item:Vec::new() } }
 }
+
+use super::Struct;

@@ -1,9 +1,5 @@
 //! # Tabular::Test::Select::Select_Ignores_Original_Order_For_Distinct_Keys
 
-use Tabular::Query::{Select, Select::Sort_By::Fn as Sort_By};
-
-use crate::Support::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let Two = vec![Row("c", "keep"), Row("b", "keep"), Row("a", "keep")];
@@ -21,3 +17,7 @@ fn Fn() {
 		vec![Row("a", "keep"), Row("b", "keep"), Row("c", "keep")]
 	);
 }
+
+use Tabular::Query::{Select, Select::Sort_By::Fn as Sort_By};
+
+use crate::Support::Row::Fn as Row;

@@ -4,13 +4,6 @@
 //!
 //! - `Fn` pins the `Proxy_Methods_Emits_One_Surface_Per_Interface_Method` case as authored.
 
-use std::path::Path;
-use LibraryStore::Contract::Command;
-use LibraryStore::Contract::Proxy;
-use LibraryStore::Contract::Route;
-use LibraryStore::Contract::Schema;
-use LibraryStore::Contract::Service;
-
 #[test]
 fn Fn() {
 	let Proxy = Proxy::Type {
@@ -104,3 +97,10 @@ fn Fn() {
 		"proxy-method must be a declared Mechanism row"
 	);
 }
+
+use std::path::Path;
+use LibraryStore::Contract::Command;
+use LibraryStore::Contract::Proxy;
+use LibraryStore::Contract::Route;
+use LibraryStore::Contract::Schema;
+use LibraryStore::Contract::Service;

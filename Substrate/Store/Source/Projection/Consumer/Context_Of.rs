@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::Consumer::Context_Of
 
-use super::*;
-
 /// The context a module path belongs to: the first matching process segment,
 /// else `browser/common`.
 pub fn Fn(Module:&str) -> &'static str {
@@ -23,3 +21,5 @@ pub fn Fn(Module:&str) -> &'static str {
 
 	"browser/common"
 }
+
+use super::*;

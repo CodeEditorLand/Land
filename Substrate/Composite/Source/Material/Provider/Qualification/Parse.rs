@@ -1,7 +1,5 @@
 //! # Composite::Material::Provider::Qualification::Parse: Qualification::Parse
 
-use super::Struct as Qualification;
-
 impl Qualification {
 	/// Parse a qualification from its single-line text form.
 	pub fn Parse(Text:&str) -> Option<Self> {
@@ -14,3 +12,5 @@ impl Qualification {
 		Some(Out)
 	}
 }
+
+use super::Struct as Qualification;

@@ -27,22 +27,6 @@
 //! Because: a generated registry is valid only when rendering and folding it
 //! reach the same rows twice in a row.
 
-use std::path::Path;
-
-use Compositional::Build::Build::Struct as Build;
-
-use super::super::Contract::Registry_Spec::Type as Registry_Spec;
-
-use super::super::Output::Write::Fn as Write;
-
-use super::super::Output::Write_Target::Fn as Write_Target;
-
-use super::Fold::Fold_Registry::Fn as Fold_Registry;
-
-use super::Settlement::Settlement_Registry::Fn as Settlement_Registry;
-
-use super::Settlement::Settlement_Template::Fn as Settlement_Template;
-
 /// Fold, expand, fold the registry set until it settles: render every
 /// registry's expanded text and its unexpanded store+walker template, fold the
 /// expanded text back (parse + `COUNT`/`DIGEST` verification), build the
@@ -133,3 +117,19 @@ pub fn Fn(
 		},
 	}
 }
+
+use std::path::Path;
+
+use Compositional::Build::Build::Struct as Build;
+
+use super::super::Contract::Registry_Spec::Type as Registry_Spec;
+
+use super::super::Output::Write::Fn as Write;
+
+use super::super::Output::Write_Target::Fn as Write_Target;
+
+use super::Fold::Fold_Registry::Fn as Fold_Registry;
+
+use super::Settlement::Settlement_Registry::Fn as Settlement_Registry;
+
+use super::Settlement::Settlement_Template::Fn as Settlement_Template;

@@ -1,5 +1,14 @@
 //! # Composite::Test::Round::Levels_Count_Depth
 
+#[test]
+fn Fn() {
+	assert_eq!(Level::Composite.Depth(), 0);
+
+	assert!(Level::Assemblies.Depth() > Level::Composite.Depth());
+
+	assert!(Level::Products.Depth() > Level::Application.Depth());
+}
+
 use Composite::{
 	Foundation::{
 		Coordinate::Coordinate::Struct as Coordinate,
@@ -17,12 +26,3 @@ use Composite::{
 		},
 	},
 };
-
-#[test]
-fn Fn() {
-	assert_eq!(Level::Composite.Depth(), 0);
-
-	assert!(Level::Assemblies.Depth() > Level::Composite.Depth());
-
-	assert!(Level::Products.Depth() > Level::Application.Depth());
-}

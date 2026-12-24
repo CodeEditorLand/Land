@@ -1,7 +1,5 @@
 //! # Eliminate::Transform::Apply::PreservePass::Struct: the first usable binding
 
-use crate::Contract::Options;
-
 /// The visitor that stops at the first block with a usable binding.
 pub(super) struct Struct<'a> {
 	/// The options the eligibility decision reads.
@@ -17,3 +15,5 @@ pub(super) struct Struct<'a> {
 mod Try;
 
 mod Visit;
+
+use crate::Contract::Options;

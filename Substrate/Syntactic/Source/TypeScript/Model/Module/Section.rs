@@ -1,14 +1,5 @@
 //! # Syntactic::TypeScript::Model::Module::Section: Section
 
-use std::collections::BTreeSet;
-
-use crate::TypeScript::Model::Type::Enum as Type;
-use crate::TypeScript::Model::Declare::Type_Decl::Struct as Type_Decl;
-use crate::TypeScript::Model::Declare::Import_Decl::Struct as Import_Decl;
-use crate::TypeScript::Model::Declare::Import::Struct as Import;
-use crate::TypeScript::Model::Declare::Declaration::Struct as Declaration;
-use crate::TypeScript::Model::Declare::Patch::Struct as Patch;
-
 /// One section of a generated module.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Enum {
@@ -25,3 +16,12 @@ pub enum Enum {
 	/// One typed import declaration.
 	Import(Import_Decl),
 }
+
+use std::collections::BTreeSet;
+
+use crate::TypeScript::Model::Type::Enum as Type;
+use crate::TypeScript::Model::Declare::Type_Decl::Struct as Type_Decl;
+use crate::TypeScript::Model::Declare::Import_Decl::Struct as Import_Decl;
+use crate::TypeScript::Model::Declare::Import::Struct as Import;
+use crate::TypeScript::Model::Declare::Declaration::Struct as Declaration;
+use crate::TypeScript::Model::Declare::Patch::Struct as Patch;

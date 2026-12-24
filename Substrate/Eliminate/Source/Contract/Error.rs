@@ -18,8 +18,6 @@
 //! its failure set is the two parse failures and the write; read and pattern
 //! errors belong to the caller.
 
-use thiserror::Error;
-
 /// Every way an inlining pass can fail.
 #[derive(Error, Debug)]
 pub enum Enum {
@@ -36,3 +34,5 @@ pub enum Enum {
 	#[error("Write error in {Path}: {Source}")]
 	Write { Path:String, Source:String },
 }
+
+use thiserror::Error;

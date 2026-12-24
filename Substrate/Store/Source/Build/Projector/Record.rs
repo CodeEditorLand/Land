@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Projector::Record
 
-use super::*;
-
 /// Record the run as a Receipt: the digest of every file the run wrote.
 pub(super) fn Fn(Store:&Path, Element:&str, Files:&[PathBuf]) {
 	if Files.is_empty() {
@@ -56,3 +54,5 @@ pub(super) fn Fn(Store:&Path, Element:&str, Files:&[PathBuf]) {
 		eprintln!("store: receipt refused: {Why}");
 	}
 }
+
+use super::*;

@@ -1,5 +1,9 @@
 //! # Spatial::Test::Query::Support::IDs
 
+pub fn Fn<'a>(Rows:&[&'a Path_Item]) -> Vec<&'a str> {
+	Rows.iter().map(|Each| Each.ID.as_str()).collect()
+}
+
 use Spatial::{
 	Cell::{
 		Address::Key::Fn as Key,
@@ -22,7 +26,3 @@ use crate::Support::KeyedItem::Struct as Keyed_Item;
 use crate::Support::Row::Fn as Row;
 use crate::Support::Link::Fn as Link;
 use crate::Support::Keyed::Fn as Keyed;
-
-pub fn Fn<'a>(Rows:&[&'a Path_Item]) -> Vec<&'a str> {
-	Rows.iter().map(|Each| Each.ID.as_str()).collect()
-}

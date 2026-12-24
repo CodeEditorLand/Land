@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Family::All
 
-use super::*;
-
 /// The registry of declared families. A new family is one `Family!`
 /// declaration and one line here.
 pub fn Fn() -> Vec<Tabular::Record::Descriptor::Struct> {
@@ -105,3 +103,5 @@ pub fn Fn() -> Vec<Tabular::Record::Descriptor::Struct> {
 		crate::Projection::Subscription::Descriptor(),
 	]
 }
+
+use super::*;

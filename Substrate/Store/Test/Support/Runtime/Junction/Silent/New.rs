@@ -4,11 +4,11 @@
 //!
 //! - `New` creates a producer with zero calls.
 
-use std::cell::Cell;
-
-use super::Struct;
-
 impl Struct {
 	/// Create a silent producer.
 	pub fn New() -> Self { Self { Calls:Cell::new(0) } }
 }
+
+use std::cell::Cell;
+
+use super::Struct;

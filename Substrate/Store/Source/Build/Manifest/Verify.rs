@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Manifest::Verify
 
-use super::*;
-
 /// Measure a built binary against a manifest and the capabilities it declares:
 /// forbidden tokens must be absent; included route commands and the tokens of
 /// included capabilities must be present. Plain Rust byte scan, no external
@@ -65,3 +63,5 @@ pub fn Fn(
 		Missing_Tokens,
 	})
 }
+
+use super::*;

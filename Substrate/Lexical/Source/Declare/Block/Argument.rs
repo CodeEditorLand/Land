@@ -11,10 +11,6 @@
 //! - One splitter shared by call expansion and definition parsing.
 //! - No error path here; callers report refusals.
 
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
-use crate::Lexeme::Piece::Text::Normalize::Fn as Normalize;
-use crate::Lexeme::Piece::Enum as Piece;
-
 /// Split a parenthesised argument list on top-level commas.
 pub fn Fn(Pieces:&[Piece]) -> Vec<Vec<Piece>> {
 	let mut Output = Vec::new();
@@ -43,3 +39,7 @@ pub fn Fn(Pieces:&[Piece]) -> Vec<Vec<Piece>> {
 
 	Output
 }
+
+use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
+use crate::Lexeme::Piece::Text::Normalize::Fn as Normalize;
+use crate::Lexeme::Piece::Enum as Piece;

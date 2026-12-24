@@ -4,13 +4,6 @@
 //!
 //! - `Fn` pins the `Swallow_Rules_Map_Each_Active_Provider_Kind` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::Provider;
-use LibraryStore::Lifecycle::Transition;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Inventory::Provider::Native::Fn as Native;
-use crate::Support::Inventory::Provider::Discard::Fn as Discard;
-
 #[test]
 fn Fn() {
 	let Row = vec![Native(), Discard()];
@@ -47,3 +40,10 @@ fn Fn() {
 		"a retired provider contributes no rule"
 	);
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::Provider;
+use LibraryStore::Lifecycle::Transition;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Inventory::Provider::Native::Fn as Native;
+use crate::Support::Inventory::Provider::Discard::Fn as Discard;

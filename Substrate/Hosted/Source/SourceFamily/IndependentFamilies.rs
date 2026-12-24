@@ -11,8 +11,6 @@
 //! - Returns lineage names, not the source labels that produced them.
 //! - Deduplicates by lineage, so `Probe` and `Replay` yield one entry.
 
-use bbtree::unsync::BBTreeSet;
-
 /// Returns the sorted distinct known lineages of the given sources.
 pub fn Fn(Sources:&[String]) -> BBTreeSet<String> {
 	let mut Out:BBTreeSet<String> = BBTreeSet::new();
@@ -27,3 +25,5 @@ pub fn Fn(Sources:&[String]) -> BBTreeSet<String> {
 
 	Out
 }
+
+use bbtree::unsync::BBTreeSet;

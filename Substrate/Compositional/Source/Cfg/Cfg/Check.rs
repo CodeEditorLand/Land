@@ -1,7 +1,5 @@
 //! # Cfg::Cfg::Check: Cfg::Check
 
-use super::Struct as Cfg;
-
 impl Cfg {
 	/// Render the `cargo:rustc-check-cfg=cfg(...)` declarations for the set.
 	pub fn Check(&self) -> Vec<String> {
@@ -15,3 +13,5 @@ impl Cfg {
 		vec![format!("cargo:rustc-check-cfg={}", Names.join(", "))]
 }
 }
+
+use super::Struct as Cfg;

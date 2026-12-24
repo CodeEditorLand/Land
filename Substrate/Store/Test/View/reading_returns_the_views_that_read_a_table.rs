@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `reading_returns_the_views_that_read_a_table` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Build::Migration;
-use LibraryStore::Projection::View;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Projection::View::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("reading");
@@ -41,3 +35,9 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Build::Migration;
+use LibraryStore::Projection::View;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Projection::View::Row::Fn as Row;

@@ -12,9 +12,6 @@
 //! - Data only; `Family!` and the generic engine stay in `Store::Foundation::Family`.
 //! - Functions take `&Path` and return rows/ids/checks; no second declaration.
 
-use std::path::Path;
-use redb::TableDefinition;
-
 pub mod Key_Mode;
 
 /// One family's declaration: what it is, where it lives, and how to check it.
@@ -76,3 +73,6 @@ pub struct Struct {
 	/// Every row that fails validation, as `(subject, reason)`.
 	pub Consistent:fn(&Path) -> Result<Vec<(String, String)>, String>,
 }
+
+use std::path::Path;
+use redb::TableDefinition;

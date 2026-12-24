@@ -25,10 +25,6 @@
 //! - Does not validate that the annotation is legal at the use site; `Splice`
 //!   refuses a typed binding used as a format capture.
 
-use syn::{Block, Pat, Stmt};
-
-use super::Candidate;
-
 /// Every structurally eligible `let` binding in the block.
 pub fn Fn(Block:&Block, InlineComments:bool) -> Vec<Candidate::Struct> {
 	let Length = Block.stmts.len();
@@ -144,7 +140,6 @@ pub fn Fn(Block:&Block, InlineComments:bool) -> Vec<Candidate::Struct> {
 
 #[cfg(test)]
 mod Tests {
-	use super::*;
 
 	/// Parse `Source` and return the candidates of its first function body.
 	fn CollectFrom(Source:&str) -> Vec<Candidate::Struct> {
@@ -293,4 +288,10 @@ mod Tests {
 			1
 		);
 	}
+
+	use super::*;
 }
+
+use syn::{Block, Pat, Stmt};
+
+use super::Candidate;

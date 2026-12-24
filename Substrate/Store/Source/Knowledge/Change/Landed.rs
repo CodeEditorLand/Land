@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::Change::Landed
 
-use super::*;
-
 /// Record one edit with the after digest computed from the file at `Root/Path`.
 ///
 /// The reusable helper: any crate or Element in the monorepo calls this after
@@ -50,3 +48,5 @@ pub fn Fn(
 		}],
 	)
 }
+
+use super::*;

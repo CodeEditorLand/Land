@@ -35,6 +35,6 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use LibraryStore::Runtime::CLI;
-
 Hosted::CLI_Main!(CLI);
+
+use LibraryStore::Runtime::CLI;

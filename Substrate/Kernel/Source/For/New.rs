@@ -8,9 +8,9 @@
 //!
 //! - Keeps both values unchanged.
 
-use super::Struct;
-
 impl<Recursor, Fact> Struct<Recursor, Fact> {
 	/// Pair a recursor with the fact it eliminates.
 	pub fn New(Recursor:Recursor, Fact:Fact) -> Self { Self { Recursor, Fact } }
 }
+
+use super::Struct;

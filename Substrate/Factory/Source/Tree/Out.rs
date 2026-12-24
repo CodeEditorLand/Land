@@ -13,10 +13,6 @@
 //!
 //! - Delegates to `OutWith::Fn` with `Provider::Empty::Struct`.
 
-use std::path::Path;
-
-use crate::Provider::Empty;
-
 /// Expand an authored tree into an output tree, mirroring every file.
 ///
 /// `Roots` names the crate root files (`Library.rs`, `Main.rs`, ...): their
@@ -31,3 +27,7 @@ pub fn Fn(
 ) -> Result<super::Summary::Struct, String> {
 	super::OutWith::Fn(Authored, Out, Roots, &Empty::Struct)
 }
+
+use std::path::Path;
+
+use crate::Provider::Empty;

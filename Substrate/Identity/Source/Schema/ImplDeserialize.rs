@@ -9,10 +9,6 @@
 //!
 //! - Accepts only what `Type::Fn` accepts.
 
-use serde::{Deserialize, Deserializer};
-
-use super::Type;
-
 impl<'De> Deserialize<'De> for Type {
 	fn deserialize<Each:Deserializer<'De>>(
 		Deserializer:Each,
@@ -30,3 +26,7 @@ impl<'De> Deserialize<'De> for Type {
 		}
 	}
 }
+
+use serde::{Deserialize, Deserializer};
+
+use super::Type;

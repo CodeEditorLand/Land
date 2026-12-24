@@ -5,8 +5,6 @@
 //! - `Distance(<Other>)` returns `Some(Other - Self)` when `Other >= Self` and
 //!   `None` otherwise.
 
-use Kernel::Position::Struct as Position;
-
 #[test]
 fn Fn() {
 	let At = Position::New(3);
@@ -17,3 +15,5 @@ fn Fn() {
 
 	assert_eq!(At.Distance(Position::New(2)), None);
 }
+
+use Kernel::Position::Struct as Position;

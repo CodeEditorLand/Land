@@ -9,8 +9,6 @@
 //!
 //! - Private to `Expand`; requires the ident, bang and group.
 
-use proc_macro2::TokenTree as Pm_Tree;
-
 /// Match `L! { ... }` at `Start`: returns `(start, end)`.
 pub(super) fn Fn(Tokens:&[Pm_Tree], Start:usize) -> Option<(usize, usize)> {
 	if !matches!(&Tokens[Start], Pm_Tree::Ident(Each) if Each == "L") {
@@ -27,3 +25,5 @@ pub(super) fn Fn(Tokens:&[Pm_Tree], Start:usize) -> Option<(usize, usize)> {
 		false => None,
 	}
 }
+
+use proc_macro2::TokenTree as Pm_Tree;

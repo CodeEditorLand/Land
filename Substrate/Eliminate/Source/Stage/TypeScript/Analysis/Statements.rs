@@ -1,8 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Analysis::Statements: the spans of a container's statement list
 
-use oxc_ast::AstKind;
-use oxc_span::{GetSpan, Span};
-
 /// The spans of the statement list a container holds, or `None` for a
 /// container kind this walker does not index.
 pub(in crate::Stage::TypeScript) fn Fn(Kind:&AstKind<'_>) -> Option<Vec<Span>> {
@@ -26,3 +23,6 @@ pub(in crate::Stage::TypeScript) fn Fn(Kind:&AstKind<'_>) -> Option<Vec<Span>> {
 		_ => None,
 	}
 }
+
+use oxc_ast::AstKind;
+use oxc_span::{GetSpan, Span};

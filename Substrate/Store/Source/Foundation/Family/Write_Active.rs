@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Family::Write_Active
 
-use super::*;
-
 /// The table-writing half of `Write_Rows`, inside the active transaction.
 ///
 /// `Encoded` and `Owners` are computed before the transaction opens so the
@@ -80,8 +78,6 @@ pub(super) fn Fn(
 			// scoped write hashes the open table in one streaming pass; a
 			// replacing write hashes the rows it already serialized.
 			let Digest = if Append || Owners.is_some() {
-				use sha2::Digest as _;
-
 				let mut Hasher = sha2::Sha256::new();
 
 				for Each in S!(Try(Table.iter()))? {
@@ -95,6 +91,8 @@ pub(super) fn Fn(
 
 					Hasher.update([b'\n']);
 				}
+
+				use sha2::Digest as _;
 
 				Projective::File::Hex::Fn(&Hasher.finalize())
 			} else {
@@ -165,3 +163,5 @@ pub(super) fn Fn(
 		Ok(Removed)
 	})
 }
+
+use super::*;

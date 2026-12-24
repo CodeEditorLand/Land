@@ -1,9 +1,5 @@
 //! # Tabular::Test::Table::Metadata_And_Clock_Keys_Name_Their_Singleton_Tables
 
-use std::collections::BTreeSet;
-use redb::TableHandle;
-use Tabular::Storage::Table;
-
 #[test]
 fn Fn() {
 	assert_eq!(Table::Foundation::Identity::MetadataKey::Const, "Metadata");
@@ -14,3 +10,7 @@ fn Fn() {
 
 	assert_eq!(Table::Foundation::Identity::Clock::Const.name(), Table::Foundation::Identity::ClockKey::Const);
 }
+
+use std::collections::BTreeSet;
+use redb::TableHandle;
+use Tabular::Storage::Table;

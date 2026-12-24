@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `a_json_cell_with_spaces_renders_as_inline_code` case as authored.
 
-use std::path::Path;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Row = vec![serde_json::json!({
@@ -41,3 +38,6 @@ fn Fn() {
 		"prose stays plain: {Text}"
 	);
 }
+
+use std::path::Path;
+use crate::Support::Shared::Scratch::Fn as Scratch;

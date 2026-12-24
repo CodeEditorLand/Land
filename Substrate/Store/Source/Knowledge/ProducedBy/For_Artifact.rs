@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::ProducedBy::For_Artifact
 
-use super::*;
-
 /// The producer edges of one artefact, ordered by `ID`.
 pub fn Fn(
 	Store:&std::path::Path,
@@ -17,3 +15,5 @@ pub fn Fn(
 
 	Ok(Out)
 }
+
+use super::*;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Emit::Route_Registration_For
 
-use super::*;
-
 /// The route registration list for one composition, rail-gated per compiled
 /// capability: `ROUTES_BASE` plus one `ROUTES_<Capability>` const per compiled
 /// capability (empty under `#[Rail::unless(...)]`), and `Routes()` combining
@@ -136,3 +134,5 @@ pub fn Fn(
 
 	Render_Header::Fn(Tokens, &Header_Asset::Fn(Route_Header_Text::Const))
 }
+
+use super::*;

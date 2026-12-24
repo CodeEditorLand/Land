@@ -13,8 +13,6 @@
 //! - One digest over named inputs makes same-state checkable and drift visible.
 //! - No replay without a digest.
 
-use std::path::Path;
-
 #[path = "Replay/State.rs"]
 pub mod State;
 
@@ -57,3 +55,5 @@ pub fn Fn(Store:&Path) -> Result<State::Struct, String> {
 
 	Ok(State::Struct { Digest:Projective::File::Digest_Of::Fn(&Joined), Inputs })
 }
+
+use std::path::Path;

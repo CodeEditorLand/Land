@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Emit::Cfg_Flags_From
 
-use super::*;
-
 /// Cfg flags from rails and subscriptions: one check-cfg per `Cfg` subscription
 /// and a `rustc-cfg` for every subscribed rail that is `On`.
 pub fn Fn(
@@ -31,3 +29,5 @@ pub fn Fn(
 
 	Render_Cfg::Fn(&Declared, &Provided)
 }
+
+use super::*;

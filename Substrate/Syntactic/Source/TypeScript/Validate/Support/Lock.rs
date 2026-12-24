@@ -1,5 +1,9 @@
 //! # Syntactic::TypeScript::Validate::Support::Lock: Lock
 
+/// Serializes compiler runs: tsrs keeps process-wide state (fast mode, checker
+/// history), so two generated-file checks must not overlap in one process.
+pub(in crate::TypeScript::Validate) static Const:Mutex<()> = Mutex::new(());
+
 use std::{
 	io::Write,
 	path::{Path, PathBuf},
@@ -14,7 +18,3 @@ use tsrs_execute::{
 	tsc::{ReadWriteCloser, System},
 };
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
-
-/// Serializes compiler runs: tsrs keeps process-wide state (fast mode, checker
-/// history), so two generated-file checks must not overlap in one process.
-pub(in crate::TypeScript::Validate) static Const:Mutex<()> = Mutex::new(());

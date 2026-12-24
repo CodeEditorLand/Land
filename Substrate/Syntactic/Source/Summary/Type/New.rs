@@ -1,9 +1,5 @@
 //! # Syntactic::Summary::Type::New: New
 
-use serde::{Deserialize, Serialize};
-
-use crate::Summary::Item::Struct as Item;
-
 impl super::Struct {
 	/// Build a summary, keeping the language and the size.
 	pub fn New(
@@ -18,3 +14,7 @@ impl super::Struct {
 		Self { Bytes, Imports, Items, Language:Language.to_string() }
 	}
 }
+
+use serde::{Deserialize, Serialize};
+
+use crate::Summary::Item::Struct as Item;

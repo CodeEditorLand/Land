@@ -1,9 +1,5 @@
 //! # Lexical::Test::a_fold_deeper_than_64_is_refused
 
-use crate::{Lexeme::Render, Pipeline::Compile};
-
-use crate::Test::Support::Fold::Fn as Fold;
-
 #[test]
 fn Fn() {
 	let mut Source = Hosted::Text::Builder::Struct::New();
@@ -22,3 +18,7 @@ fn Fn() {
 
 	assert!(Why.contains("fold depth"), "{Why}");
 }
+
+use crate::{Lexeme::Render, Pipeline::Compile};
+
+use crate::Test::Support::Fold::Fn as Fold;

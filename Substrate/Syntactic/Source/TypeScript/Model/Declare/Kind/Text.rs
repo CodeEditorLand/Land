@@ -1,9 +1,5 @@
 //! # Syntactic::TypeScript::Model::Declare::Kind::Text: Text
 
-use std::collections::BTreeSet;
-
-use crate::TypeScript::Model::Declare::Kind::Enum as Kind;
-
 impl super::Enum {
 	/// The canonical spelling used in collision messages.
 	pub fn Text(&self) -> &'static str {
@@ -30,3 +26,7 @@ impl super::Enum {
 		}
 	}
 }
+
+use std::collections::BTreeSet;
+
+use crate::TypeScript::Model::Declare::Kind::Enum as Kind;

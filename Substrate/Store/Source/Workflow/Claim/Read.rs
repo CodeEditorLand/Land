@@ -1,7 +1,5 @@
 //! # LibraryStore::Workflow::Claim::Read
 
-use super::*;
-
 /// Every claim one Element holds, sorted by key.
 pub fn Fn(Store:&Path, Element:&str) -> Result<Vec<Type>, String> {
 	S!(Guard(
@@ -30,3 +28,5 @@ pub fn Fn(Store:&Path, Element:&str) -> Result<Vec<Type>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

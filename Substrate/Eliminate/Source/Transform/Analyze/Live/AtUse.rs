@@ -1,10 +1,5 @@
 //! # Eliminate::Transform::Analyze::Live::AtUse: whether the use statement moves none of the free variables
 
-use syn::{Expr, Stmt};
-
-use super::Collect::CollectFreeIdentifiers;
-use super::Move::IsMovedInStmts;
-
 /// Whether the use statement moves none of the initialiser's free variables.
 ///
 /// A statement evaluates its parts in source order; inlining an initialiser
@@ -24,3 +19,8 @@ pub fn Fn(Initializer:&Expr, Use:&Stmt) -> bool {
 
 	true
 }
+
+use syn::{Expr, Stmt};
+
+use super::Collect::CollectFreeIdentifiers;
+use super::Move::IsMovedInStmts;

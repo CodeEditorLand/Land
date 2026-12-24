@@ -1,12 +1,5 @@
 //! # Lexical::Pipeline::Expand::Call_Form: Call_Form
 
-use proc_macro2::Span;
-
-use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Declare::Cursor as Cursor;
-
 /// Parse `Name(Arg, ...)` when the whole input is one call.
 pub(in crate::Pipeline::Expand) fn Fn(Input:&[Piece]) -> Option<(String, Span, Vec<Vec<Piece>>)> {
 	let mut Cursor = Cursor::Struct::New(Input);
@@ -40,3 +33,10 @@ pub(in crate::Pipeline::Expand) fn Fn(Input:&[Piece]) -> Option<(String, Span, V
 
 	Some((Name, Span, crate::Declare::Block::Argument::Fn(&Group.Pieces)))
 }
+
+use proc_macro2::Span;
+
+use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
+use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
+use crate::Lexeme::Piece::Enum as Piece;
+use crate::Declare::Cursor as Cursor;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Runtime::Ask::Row
 
-use super::*;
-
 /// Read every published artefact from an already-open read transaction.
 ///
 /// The one parse of the artefact table: `Ask::Fn` and `Snapshot::Load` both
@@ -59,3 +57,5 @@ pub fn Fn(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

@@ -10,8 +10,6 @@
 //!
 //! - The digest is sorted so a hash-ordered finding set settles the cascade.
 
-use std::path::Path;
-
 /// Run the checks and record the diagnostic digest.
 pub fn Fn(Store:&Path) -> Result<String, String> {
 	let Diagnostics = crate::Build::Check::Run::Fn(Store)?;
@@ -53,3 +51,5 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	Ok(Out.Finish())
 }
+
+use std::path::Path;

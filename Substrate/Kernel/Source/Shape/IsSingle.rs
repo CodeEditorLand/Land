@@ -8,9 +8,9 @@
 //!
 //! - Reads `Count` only.
 
-use super::Enum;
-
 impl Enum {
 	/// Whether the shape is a single item.
 	pub fn Is_Single(self) -> bool { self.Count() == 1 }
 }
+
+use super::Enum;

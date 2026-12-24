@@ -46,10 +46,6 @@
 //! construction, so no generator repeats them and no later pass has to detect
 //! generated files.
 
-use std::path::Path;
-
-use crate::Contract::Result;
-
 /// Form `Text` by `At`'s extension and write it when the bytes changed.
 ///
 /// # Errors
@@ -70,9 +66,6 @@ pub mod Write_Checked;
 
 #[cfg(test)]
 mod Tests {
-	use super::*;
-
-	use super::Write_Checked::Fn as Write_Checked;
 
 	/// A unique scratch file path for one test.
 	fn Scratch(Name:&str) -> std::path::PathBuf {
@@ -263,4 +256,12 @@ mod Tests {
 
 		let _ = std::fs::remove_file(&At);
 	}
+
+	use super::*;
+
+	use super::Write_Checked::Fn as Write_Checked;
 }
+
+use std::path::Path;
+
+use crate::Contract::Result;

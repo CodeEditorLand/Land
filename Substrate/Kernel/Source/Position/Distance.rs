@@ -9,11 +9,11 @@
 //!
 //! - Forward only; `None` when `Other < Self`.
 
-use super::Struct;
-
 impl Struct {
 	/// The distance from this position to `Other`, when `Other >= Self`.
 	pub fn Distance(self, Other:Self) -> Option<usize> {
 		Other.0.checked_sub(self.0)
 	}
 }
+
+use super::Struct;

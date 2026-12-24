@@ -1,40 +1,5 @@
 //! # Syntactic::TypeScript::Machine::Render::Module_Source: Module_Source
 
-use std::{collections::BTreeSet, path::Path};
-use oxc_allocator::Allocator;
-use oxc_ast::{
-	ast::{
-		Argument,
-		ArrayExpressionElement,
-		Declaration as OxcDeclaration,
-		Expression,
-		ObjectExpression,
-		ObjectPropertyKind,
-		Program,
-		PropertyKey,
-		Statement,
-		TSInterfaceBody,
-		TSLiteral,
-		TSSignature,
-		TSTupleElement,
-		TSType,
-		TSTypeAliasDeclaration,
-		TSTypeAnnotation,
-		TSTypeName,
-		TSTypeOperatorOperator,
-		TSTypeParameterInstantiation,
-		VariableDeclaration,
-	},
-	builder::AstBuilder,
-};
-use oxc_codegen::Codegen;
-use oxc_span::{GetSpan, SPAN, SourceType};
-
-use crate::TypeScript::Machine::Render::Declaration_Source::Fn as Declaration_Source;
-use crate::TypeScript::Machine::Entry::Module::Fn as Module;
-use crate::TypeScript::Machine::Read::Declaration::Fn as Declaration;
-use crate::TypeScript::Model as Model;
-
 /// Build the parse skeleton source for one generated module.
 pub(in crate::TypeScript::Machine) fn Fn(Module:&Model::Module::Struct) -> Result<String, String> {
 	let mut Text = String::new();
@@ -117,3 +82,38 @@ pub(in crate::TypeScript::Machine) fn Fn(Module:&Model::Module::Struct) -> Resul
 
 	Ok(Text)
 }
+
+use std::{collections::BTreeSet, path::Path};
+use oxc_allocator::Allocator;
+use oxc_ast::{
+	ast::{
+		Argument,
+		ArrayExpressionElement,
+		Declaration as OxcDeclaration,
+		Expression,
+		ObjectExpression,
+		ObjectPropertyKind,
+		Program,
+		PropertyKey,
+		Statement,
+		TSInterfaceBody,
+		TSLiteral,
+		TSSignature,
+		TSTupleElement,
+		TSType,
+		TSTypeAliasDeclaration,
+		TSTypeAnnotation,
+		TSTypeName,
+		TSTypeOperatorOperator,
+		TSTypeParameterInstantiation,
+		VariableDeclaration,
+	},
+	builder::AstBuilder,
+};
+use oxc_codegen::Codegen;
+use oxc_span::{GetSpan, SPAN, SourceType};
+
+use crate::TypeScript::Machine::Render::Declaration_Source::Fn as Declaration_Source;
+use crate::TypeScript::Machine::Entry::Module::Fn as Module;
+use crate::TypeScript::Machine::Read::Declaration::Fn as Declaration;
+use crate::TypeScript::Model as Model;

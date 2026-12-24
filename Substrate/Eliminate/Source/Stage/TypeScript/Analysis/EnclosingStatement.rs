@@ -1,8 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Analysis::EnclosingStatement: the statement containing a read
 
-use oxc_semantic::{AstNodes, NodeId};
-use oxc_span::{GetSpan, Span};
-
 /// The span of the statement that contains `ID` inside `Container`.
 pub(in crate::Stage::TypeScript) fn Fn(
 	Nodes:&AstNodes,
@@ -21,3 +18,6 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	None
 }
+
+use oxc_semantic::{AstNodes, NodeId};
+use oxc_span::{GetSpan, Span};

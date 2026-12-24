@@ -1,9 +1,5 @@
 //! # Lexical::Test::a_then_pipe_folds_like_the_bar_pipe
 
-use crate::{Lexeme::Render, Pipeline::Compile};
-
-use crate::Test::Support::Fold::Fn as Fold;
-
 #[test]
 fn Fn() {
 	let Source = r#"
@@ -19,3 +15,7 @@ fn Fn() {
 		Fold(Source, "Then_").expect("then folds")
 	);
 }
+
+use crate::{Lexeme::Render, Pipeline::Compile};
+
+use crate::Test::Support::Fold::Fn as Fold;

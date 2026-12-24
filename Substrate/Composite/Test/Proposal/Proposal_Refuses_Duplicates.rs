@@ -1,12 +1,5 @@
 //! # Composite::Test::Proposal::Proposal_Refuses_Duplicates
 
-use Composite::{
-	Structure::{Atlas::Node::Struct as Node, Proposal::Proposal::Struct as Proposal},
-	Vocabulary::{Dialect::Dialect::Struct as Dialect, Export::Export::Struct as Export},
-};
-
-use crate::Support::Sample::Fn as Sample;
-
 #[test]
 fn Fn() {
 	let Dialect = Dialect::New("rest.schema", "0.1", &["schema"]);
@@ -87,3 +80,10 @@ fn Fn() {
 		"duplicate constraint must be refused"
 	);
 }
+
+use Composite::{
+	Structure::{Atlas::Node::Struct as Node, Proposal::Proposal::Struct as Proposal},
+	Vocabulary::{Dialect::Dialect::Struct as Dialect, Export::Export::Struct as Export},
+};
+
+use crate::Support::Sample::Fn as Sample;

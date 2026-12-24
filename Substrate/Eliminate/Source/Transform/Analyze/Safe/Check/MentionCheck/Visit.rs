@@ -1,9 +1,5 @@
 //! # Eliminate::Transform::Analyze::Safe::Check::MentionCheck::Visit: the mention walk
 
-use syn::visit::{self, Visit};
-
-use super::Struct;
-
 impl<'ast> Visit<'ast> for Struct<'_> {
 	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
 		if let Some(ID) = Node.path.get_ident() {
@@ -39,3 +35,7 @@ impl<'ast> Visit<'ast> for Struct<'_> {
 		visit::visit_macro(self, Node);
 	}
 }
+
+use syn::visit::{self, Visit};
+
+use super::Struct;

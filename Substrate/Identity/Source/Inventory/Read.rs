@@ -21,10 +21,6 @@
 //! - Does not watch files created at the package root after the inventory is
 //!   read, and does not watch absent paths.
 
-use std::path::{Path, PathBuf};
-
-use super::{Class, Environment, Slashed, Struct};
-
 /// The inventory of the package the caller names.
 ///
 /// # Errors
@@ -152,3 +148,7 @@ pub fn Fn(Package:&Path) -> super::super::Error::Result::Type<Struct> {
 		Repository:M!(Workdir.map(|Each| Slashed::Fn(&Each)) |> Default),
 	})
 }
+
+use std::path::{Path, PathBuf};
+
+use super::{Class, Environment, Slashed, Struct};

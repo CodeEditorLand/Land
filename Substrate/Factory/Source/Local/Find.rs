@@ -12,10 +12,6 @@
 //!
 //! - A missing block is refused naming every candidate path.
 
-use std::path::Path;
-
-use Lexical::Pipeline::Table::Struct as Table;
-
 /// Find and compile a named local lexicon under one crate root.
 ///
 /// Candidate files are checked in convention order:
@@ -67,3 +63,7 @@ pub fn Fn(Root:&Path, Name:&str) -> Result<Table, String> {
 		}
 	))
 }
+
+use std::path::Path;
+
+use Lexical::Pipeline::Table::Struct as Table;

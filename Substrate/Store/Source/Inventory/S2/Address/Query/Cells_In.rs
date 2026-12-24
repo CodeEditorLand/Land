@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::S2::Address::Query::Cells_In
 
-use crate::Inventory::S2;
-
 /// The `S2Cell` rows whose cell lies inside `Cell`, read by one redb range
 /// scan over the cell-keyed table (`S2::Family::Cell::Range`).
 pub fn Fn(
@@ -21,3 +19,5 @@ pub fn Fn(
 		Cell,
 	)
 }
+
+use crate::Inventory::S2;

@@ -5,8 +5,6 @@
 //! - `Markdown::Table::Format::Fn` MUST pad every pipe-table cell to its
 //!   column width and rebuild the delimiter row.
 
-use Hosted::Markdown;
-
 /// `Markdown::Table::Format::Fn` pads pipe tables to their column widths.
 #[test]
 fn Fn() {
@@ -17,3 +15,5 @@ fn Fn() {
 		"| Id  | Name       |\n| --- | ---------- |\n| `a` | long value |\n"
 	);
 }
+
+use Hosted::Markdown;

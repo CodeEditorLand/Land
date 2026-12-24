@@ -11,8 +11,6 @@
 //! - Skips unreadable entries; returns both files and directories.
 //! - Does not recurse.
 
-use std::path::{Path, PathBuf};
-
 /// Lists the direct children of `Dir`, sorted.
 pub fn Fn(Dir:&Path) -> Vec<PathBuf> {
 	let Ok(Items) = std::fs::read_dir(Dir) else {
@@ -26,3 +24,5 @@ pub fn Fn(Dir:&Path) -> Vec<PathBuf> {
 
 	Out
 }
+
+use std::path::{Path, PathBuf};

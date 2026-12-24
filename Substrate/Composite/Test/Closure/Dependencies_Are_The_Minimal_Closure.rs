@@ -1,9 +1,5 @@
 //! # Composite::Test::Closure::Dependencies_Are_The_Minimal_Closure
 
-use Composite::Vocabulary::Catalogue;
-
-use crate::Support::Manifest::Fn as Manifest;
-
 #[test]
 fn Dependencies_Are_The_Minimal_Closure() {
 	let Text = Manifest();
@@ -46,3 +42,7 @@ fn Dependencies_Are_The_Minimal_Closure() {
 		"Composite dependency closure must stay {{Evidential, Kernel, bbtree}}"
 	);
 }
+
+use Composite::Vocabulary::Catalogue;
+
+use crate::Support::Manifest::Fn as Manifest;

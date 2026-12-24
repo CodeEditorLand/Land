@@ -1,5 +1,28 @@
 //! # Lexical::Test::Block::Argument_Splits_Top_Level_Commas_And_Drops_Trailing_Comma
 
+#[test]
+fn Fn() {
+	let Trailing = Argument::Fn(&Group_Pieces("Foo(a, b, f(x, y),)"));
+
+	assert_eq!(Trailing.len(), 3);
+
+	assert_eq!(Render::Text::Fn(&Trailing[0]), "a");
+
+	assert_eq!(Render::Text::Fn(&Trailing[1]), "b");
+
+	assert_eq!(Render::Text::Fn(&Trailing[2]), "f(x,y)");
+
+	assert_eq!(Argument::Fn(&Group_Pieces("Foo(a, b)")).len(), 2);
+
+	assert!(Argument::Fn(&Group_Pieces("Foo()")).is_empty());
+
+	let Leading = Argument::Fn(&Group_Pieces("Foo(a,,b)"));
+
+	assert_eq!(Leading.len(), 3);
+
+	assert!(Leading[1].is_empty());
+}
+
 use proc_macro2::{Span, TokenStream};
 use Lexical::{
 	Declare::{
@@ -23,26 +46,3 @@ use Lexical::{
 
 use crate::Support::Pieces::Fn as Pieces;
 use crate::Support::GroupPieces::Fn as Group_Pieces;
-
-#[test]
-fn Fn() {
-	let Trailing = Argument::Fn(&Group_Pieces("Foo(a, b, f(x, y),)"));
-
-	assert_eq!(Trailing.len(), 3);
-
-	assert_eq!(Render::Text::Fn(&Trailing[0]), "a");
-
-	assert_eq!(Render::Text::Fn(&Trailing[1]), "b");
-
-	assert_eq!(Render::Text::Fn(&Trailing[2]), "f(x,y)");
-
-	assert_eq!(Argument::Fn(&Group_Pieces("Foo(a, b)")).len(), 2);
-
-	assert!(Argument::Fn(&Group_Pieces("Foo()")).is_empty());
-
-	let Leading = Argument::Fn(&Group_Pieces("Foo(a,,b)"));
-
-	assert_eq!(Leading.len(), 3);
-
-	assert!(Leading[1].is_empty());
-}

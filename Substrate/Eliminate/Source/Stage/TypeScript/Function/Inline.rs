@@ -1,16 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Function::Inline: inline one single-use function declaration
 
-use oxc_ast::{AstKind, ast::*};
-use oxc_ast_visit::Visit;
-use oxc_semantic::SymbolId;
-use oxc_span::GetSpan;
-
-use crate::Contract::Options;
-use crate::Stage::TypeScript::Support::Analysis::Counter;
-use crate::Stage::TypeScript::Support::Binding::Exported;
-use crate::Stage::TypeScript::Support::Edit::{Apply, Leading, LineRange};
-use crate::Stage::TypeScript::Support::Entry::Parses;
-
 /// The inlined text for a single-use function declaration called once, or
 /// `None` when the declaration is not eligible.
 ///
@@ -299,3 +288,14 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		false => None,
 	}
 }
+
+use oxc_ast::{AstKind, ast::*};
+use oxc_ast_visit::Visit;
+use oxc_semantic::SymbolId;
+use oxc_span::GetSpan;
+
+use crate::Contract::Options;
+use crate::Stage::TypeScript::Support::Analysis::Counter;
+use crate::Stage::TypeScript::Support::Binding::Exported;
+use crate::Stage::TypeScript::Support::Edit::{Apply, Leading, LineRange};
+use crate::Stage::TypeScript::Support::Entry::Parses;

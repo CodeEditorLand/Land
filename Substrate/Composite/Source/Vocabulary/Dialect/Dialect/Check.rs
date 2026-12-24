@@ -1,8 +1,5 @@
 //! # Composite::Vocabulary::Dialect::Dialect::Check: Dialect::Check
 
-use super::Struct as Dialect;
-use crate::Vocabulary::Version::Version::Struct as Version;
-
 impl Dialect {
 	/// Check the descriptor's shape and operation uniqueness.
 	pub fn Check(&self) -> Result<(), String> {
@@ -60,3 +57,6 @@ impl Dialect {
 		Ok(())
 	}
 }
+
+use super::Struct as Dialect;
+use crate::Vocabulary::Version::Version::Struct as Version;

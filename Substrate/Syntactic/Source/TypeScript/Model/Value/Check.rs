@@ -1,12 +1,7 @@
 //! # Syntactic::TypeScript::Model::Value::Check: Check
 
-use std::collections::BTreeSet;
-
-use crate::TypeScript::Model::Value::Enum as Value;
-
 impl super::Enum {
-	/// Refuse a malformed value: a duplicate object key or an array whose
-	/// object elements disagree on their key set.
+	/// Refuse a malformed value: a duplicate object key.
 	///
 	/// # Errors
 	///
@@ -34,34 +29,8 @@ impl super::Enum {
 			Value::Array(Items)
 			| Value::Array_Inline(Items)
 			| Value::InlineArray(Items) => {
-				let mut Schema:Option<Vec<&str>> = None;
-
 				for (Index, Item) in Items.iter().enumerate() {
 					Item.Check(&format!("{Path}[{Index}]"))?;
-
-					if let Value::Object(Members)
-					| Value::Object_Compact(Members)
-					| Value::Object_Spaced(Members)
-					| Value::InlineObject(Members) = Item
-					{
-						let Keys:Vec<&str> = Members
-							.iter()
-							.map(|(Key, _)| Key.as_str())
-							.collect();
-
-						match &Schema {
-							Some(First) => {
-								if *First != Keys {
-									return Err(format!(
-										"{Path}: array element {Index} \
-										 changes the object schema"
-									));
-								}
-							},
-
-							None => Schema = Some(Keys),
-						}
-					}
 				}
 			},
 
@@ -91,3 +60,7 @@ impl super::Enum {
 		Ok(())
 	}
 }
+
+use std::collections::BTreeSet;
+
+use crate::TypeScript::Model::Value::Enum as Value;

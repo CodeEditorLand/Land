@@ -1,15 +1,5 @@
 //! # Tabular::Storage::Open::Access::Read: Read
 
-use std::{
-	collections::HashSet,
-	ops::Deref,
-	path::{Path, PathBuf},
-	sync::{Mutex, OnceLock},
-};
-use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};
-
-use crate::Storage::Open::Access::Read_Inner::Fn as Read_Inner;
-
 /// Open the store read-only in `SingleWriter` mode (never creates the file).
 pub fn Fn(Store:&Path) -> Result<ReadOnlyDatabase, String> {
 	#[cfg(feature = "Console")]
@@ -35,3 +25,13 @@ pub fn Fn(Store:&Path) -> Result<ReadOnlyDatabase, String> {
 
 	Outcome
 }
+
+use std::{
+	collections::HashSet,
+	ops::Deref,
+	path::{Path, PathBuf},
+	sync::{Mutex, OnceLock},
+};
+use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};
+
+use crate::Storage::Open::Access::Read_Inner::Fn as Read_Inner;

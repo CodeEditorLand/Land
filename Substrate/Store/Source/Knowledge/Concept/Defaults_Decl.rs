@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::Concept::Defaults_Decl
 
-use super::*;
-
 pub(super) fn Fn() -> Vec<Type> {
 	let Row = |ID:&str,
 
@@ -177,3 +175,5 @@ pub(super) fn Fn() -> Vec<Type> {
 		),
 	]
 }
+
+use super::*;

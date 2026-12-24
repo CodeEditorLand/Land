@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::View::Reading
 
-use super::*;
-
 /// The views that read one table, ordered by `ID`: the set an incremental
 /// refresh recomputes when that table changes (a transaction's write-set maps
 /// to the views reading those tables).
@@ -16,3 +14,5 @@ pub fn Fn(
 		|Each| Each.ID.clone(),
 	))
 }
+
+use super::*;

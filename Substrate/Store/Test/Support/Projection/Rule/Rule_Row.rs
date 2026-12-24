@@ -4,11 +4,6 @@
 //!
 //! - `Fn` provides the `Rule_Row` fixture.
 
-use std::path::Path;
-use LibraryStore::Projection::Probe;
-use LibraryStore::Projection::Rule;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 pub fn Fn(ID:&str, Target:&str, Kind:&str, Inputs:&[&str]) -> Rule::Type {
 	let mut Each = Rule::Type {
 		Derivation:String::from("test"),
@@ -28,3 +23,8 @@ pub fn Fn(ID:&str, Target:&str, Kind:&str, Inputs:&[&str]) -> Rule::Type {
 
 	Each
 }
+
+use std::path::Path;
+use LibraryStore::Projection::Probe;
+use LibraryStore::Projection::Rule;
+use crate::Support::Shared::Scratch::Fn as Scratch;

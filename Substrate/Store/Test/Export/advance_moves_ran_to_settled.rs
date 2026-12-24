@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `advance_moves_ran_to_settled` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
-use crate::Support::Interface::Export::Planned::Fn as Planned;
-use crate::Support::Interface::Export::Settled::Fn as Settled;
-use crate::Support::Interface::Export::Ran::Fn as Ran;
-
 #[test]
 fn Fn() {
 	let Steps = Planned();
@@ -35,3 +29,9 @@ fn Fn() {
 
 	assert_eq!(Step.Receipt, "r2");
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Export::Step::Fn as Step;
+use crate::Support::Interface::Export::Planned::Fn as Planned;
+use crate::Support::Interface::Export::Settled::Fn as Settled;
+use crate::Support::Interface::Export::Ran::Fn as Ran;

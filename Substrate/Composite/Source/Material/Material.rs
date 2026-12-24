@@ -1,7 +1,5 @@
 //! # Composite::Material::Material: Material
 
-use crate::Vocabulary::Catalogue::Division::Enum as Division;
-
 /// A pure material: one named operation with its typed input and output.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
@@ -32,3 +30,5 @@ pub mod New;
 pub mod Parse;
 
 pub mod Text;
+
+use crate::Vocabulary::Catalogue::Division::Enum as Division;

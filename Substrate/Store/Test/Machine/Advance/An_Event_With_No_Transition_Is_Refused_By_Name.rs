@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `An_Event_With_No_Transition_Is_Refused_By_Name` case as authored.
 
-use LibraryStore::Lifecycle::Machine;
-use crate::Support::Lifecycle::Machine::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let Rows = vec![Row("Document", "Clean", "Edit", "Dirty", "Change")];
@@ -31,3 +28,6 @@ fn Fn() {
 		"the refusal names the machine, state and event: {Fault}"
 	);
 }
+
+use LibraryStore::Lifecycle::Machine;
+use crate::Support::Lifecycle::Machine::Row::Fn as Row;

@@ -1,7 +1,5 @@
 //! # Build::Build::Lines: Build::Lines
 
-use super::Struct as Build;
-
 impl Build {
 	/// Render the Cargo directive lines in stable order.
 	pub fn Lines(&self) -> Vec<String> {
@@ -40,3 +38,5 @@ impl Build {
 		Out
 	}
 }
+
+use super::Struct as Build;

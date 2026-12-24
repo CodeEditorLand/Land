@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `Requirement_Names_Its_Id_Element_And_Gate` case as authored.
 
-use std::path::Path;
-use crate::Support::Workflow::Witness::Example;
-
 #[test]
 fn Fn() {
 	let Row = Example::Requirement();
@@ -23,3 +20,6 @@ fn Fn() {
 
 	assert_eq!(Row.Source, "Witness!");
 }
+
+use std::path::Path;
+use crate::Support::Workflow::Witness::Example;

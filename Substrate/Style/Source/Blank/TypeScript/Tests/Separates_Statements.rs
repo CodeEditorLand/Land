@@ -8,8 +8,6 @@
 //!
 //! - Two declarations only.
 
-use crate::Blank::TypeScript::Transform::Fn as Transform;
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -17,3 +15,5 @@ fn Fn() {
 		"const A = 1;\n\nconst B = 2;\n"
 	);
 }
+
+use crate::Blank::TypeScript::Transform::Fn as Transform;

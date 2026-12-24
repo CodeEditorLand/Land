@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `The_Tauri_Provider_Covers_Every_Contract_Port` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::HostProvider::Provider::Fn as Provider;
-
 #[test]
 fn Fn() {
 	let Contract = Host::Declaration::Contract::Defaults()
@@ -26,3 +21,8 @@ fn Fn() {
 		"the Tauri provider leaves no port unbound: {Missing:?}"
 	);
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Host;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Interface::HostProvider::Provider::Fn as Provider;

@@ -5,8 +5,6 @@
 //! - `Module` provides the `Failing` fixture.
 //! - The failing witness example: an `Err` probe carrying a symptom.
 
-use std::path::Path;
-
 LibraryStore::Witness! {
 	Name: Failing_Probe,
 
@@ -20,3 +18,5 @@ LibraryStore::Witness! {
 
 	Probe: |_Store: &std::path::Path| Err(String::from("symptom observed"))
 }
+
+use std::path::Path;

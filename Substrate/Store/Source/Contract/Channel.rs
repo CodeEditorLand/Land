@@ -16,10 +16,6 @@
 //!   replaced in one transaction; a row that does not decode is reported with
 //!   its key, never skipped.
 
-use std::path::Path;
-
-use Tabular::Storage::Table;
-
 Family! {
 
 	Channel,
@@ -91,3 +87,6 @@ pub mod Write_With;
 #[path = "Channel/Reach.rs"]
 pub mod Reach;
 
+use std::path::Path;
+
+use Tabular::Storage::Table;

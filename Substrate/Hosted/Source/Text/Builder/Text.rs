@@ -8,8 +8,6 @@
 //!
 //! - Appends verbatim; no newline is added.
 
-use super::Struct;
-
 impl Struct {
 	/// Appends one text fragment.
 	pub fn Text(&mut self, Value:&str) -> &mut Self {
@@ -18,3 +16,5 @@ impl Struct {
 		self
 	}
 }
+
+use super::Struct;

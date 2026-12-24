@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Family::Write_With
 
-use super::*;
-
 /// Replace one family table with the rows a derivation produced and record the
 /// scan counters in the projection's metadata row.
 pub fn Fn<T>(
@@ -40,3 +38,5 @@ pub fn Fn<T>(
 
 	Ok(Count)
 }
+
+use super::*;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Model::Changes
 
-use super::*;
-
 /// Render the Change journal projection (one row per landed edit).
 pub fn Fn(
 	Element:&str,
@@ -31,3 +29,5 @@ pub fn Fn(
 		&Table,
 	)
 }
+
+use super::*;

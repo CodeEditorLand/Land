@@ -15,8 +15,6 @@
 //!   consumer's reading of that board.
 //! - The macro generates data; this function does the work.
 
-use std::path::Path;
-
 pub mod Need;
 
 pub mod Readiness;
@@ -41,3 +39,5 @@ pub fn Fn(Store:&Path, Needs:&[Need::Struct<'_>]) -> Result<Readiness::Struct, S
 		Waiting,
 	})
 }
+
+use std::path::Path;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Host::Declaration::Template::Defaults_Decl
 
-use super::*;
-
 /// The stored templates: the active Tauri IPC template (whose `Invoke` port is
 /// the bridge-installed host seam) and a Mock overload of the same ports.
 pub(super) fn Fn() -> Vec<Type> {
@@ -83,3 +81,5 @@ pub(super) fn Fn() -> Vec<Type> {
 
 	vec![Tauri, Mock]
 }
+
+use super::*;

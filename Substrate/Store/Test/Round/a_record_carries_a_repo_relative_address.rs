@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `a_record_carries_a_repo_relative_address` case as authored.
 
-use std::path::Path;
-use redb::{ReadableDatabase, ReadableTable};
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("relative");
@@ -30,3 +26,7 @@ fn Fn() {
 
 	assert_eq!(Held[0].At, "tree");
 }
+
+use std::path::Path;
+use redb::{ReadableDatabase, ReadableTable};
+use crate::Support::Shared::Fixture::Struct as Fixture;

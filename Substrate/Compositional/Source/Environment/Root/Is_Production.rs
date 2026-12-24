@@ -1,12 +1,5 @@
 //! # Environment::Root::Is_Production: Is_Production
 
-use std::path::{Path, PathBuf};
-
-use bbtree::unsync::{BBTreeMap, BBTreeSet};
-use quote::quote;
-
-use crate::Build::Build::Struct as Build;
-
 
 
 /// Whether this run is a production build.
@@ -19,3 +12,10 @@ pub fn Fn() -> bool {
 		|| Profile.contains("release")
 		|| Profile.contains("Release")
 }
+
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
+use quote::quote;
+
+use crate::Build::Build::Struct as Build;

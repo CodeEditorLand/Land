@@ -1,7 +1,5 @@
 //! # LibraryStore::Contract::Composition::Provides_With
 
-use super::*;
-
 /// Whether a composition provides a capability named by id, looking the
 /// capability up for its tree.
 pub fn Fn(
@@ -21,3 +19,5 @@ pub fn Fn(
 		.map(|Each| Provides_Capability::Fn(Composition, Each))
 		.unwrap_or(false)
 }
+
+use super::*;

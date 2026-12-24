@@ -1,9 +1,5 @@
 //! # Lexical::Test::a_cycle_is_refused_by_path
 
-use crate::{Lexeme::Render, Pipeline::Compile};
-
-use crate::Test::Support::Fold::Fn as Fold;
-
 #[test]
 fn Fn() {
 	let Why = Fold(
@@ -20,3 +16,7 @@ fn Fn() {
 
 	assert!(Why.contains("A -> B -> A"), "{Why}");
 }
+
+use crate::{Lexeme::Render, Pipeline::Compile};
+
+use crate::Test::Support::Fold::Fn as Fold;

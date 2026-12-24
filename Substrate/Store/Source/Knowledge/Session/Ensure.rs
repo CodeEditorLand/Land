@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::Session::Ensure
 
-use super::*;
-
 /// Ensure a session row exists (idempotent); returns the row.
 pub fn Fn(
 	Store:&std::path::Path,
@@ -36,3 +34,5 @@ pub fn Fn(
 
 	Ok(One)
 }
+
+use super::*;

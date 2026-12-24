@@ -5,9 +5,6 @@
 //! - The old `Texted`, `Digest`, `Locked`, `Since` and `Spanned` macro examples
 //!   MUST expand to the same Rust as the shared lexicon shapes.
 
-use crate::Support::Expand_Only::Fn as Expand_Only;
-use crate::Support::Has::Fn as Has;
-
 #[test]
 fn Fn() {
 	let Texted = Expand_Only(
@@ -53,3 +50,6 @@ fn Fn() {
 		"{Spanned}"
 	);
 }
+
+use crate::Support::Expand_Only::Fn as Expand_Only;
+use crate::Support::Has::Fn as Has;

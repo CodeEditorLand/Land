@@ -1,11 +1,5 @@
 //! # Eliminate::Transform::Analyze::Splice::Support::Await::Awaiting: a temporary held across an await
 
-use syn::{Expr, Stmt};
-
-use super::{AwaitingOutside, ContainsAwait};
-
-use super::super::Effect::Temporary;
-
 /// Whether inlining `Initializer` into `Use` would extend one of its own
 /// temporaries across an `await`.
 ///
@@ -28,3 +22,9 @@ pub(in super::super::super) fn Fn(
 
 	AwaitingOutside::Fn(Use, Read)
 }
+
+use syn::{Expr, Stmt};
+
+use super::{AwaitingOutside, ContainsAwait};
+
+use super::super::Effect::Temporary;

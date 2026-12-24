@@ -5,8 +5,6 @@
 //! - `Is_Empty()` is true only for `Empty`; `Is_Single()` is true only for
 //!   `One`.
 
-use Kernel::Shape::Enum as Shape;
-
 #[test]
 fn Fn() {
 	assert!(Shape::Empty.Is_Empty());
@@ -21,3 +19,5 @@ fn Fn() {
 
 	assert!(!Shape::Many(3).Is_Single());
 }
+
+use Kernel::Shape::Enum as Shape;

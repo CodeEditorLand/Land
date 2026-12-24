@@ -9,14 +9,6 @@
 //!
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
-use crate::Build::Check;
-use crate::Contract::{Capability, Composition, Constraint, Route, Selection};
-use crate::Flow::{Connection, Reducer};
-use crate::Foundation::Reference;
-use crate::Lifecycle::{Machine, Terminal};
-use crate::Projection::Subscription;
-use crate::Workflow::{Placement, Port};
-
 /// Seed the authored default rows into a store that has none of them. A
 /// fresh store created by `Rest facts` holds derived fact tables only; the
 /// authored defaults (constraint, composition, capability, selection, check,
@@ -172,3 +164,11 @@ pub fn Fn(Arguments:&[String]) {
 
 	println!("defaults	seeded");
 }
+
+use crate::Build::Check;
+use crate::Contract::{Capability, Composition, Constraint, Route, Selection};
+use crate::Flow::{Connection, Reducer};
+use crate::Foundation::Reference;
+use crate::Lifecycle::{Machine, Terminal};
+use crate::Projection::Subscription;
+use crate::Workflow::{Placement, Port};

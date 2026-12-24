@@ -9,8 +9,6 @@
 //!
 //! - Three sample lists only.
 
-use Operational::Reduce::Referrers::Fn as Referrers;
-
 #[test]
 fn Fn() {
 	let Empty:Vec<&str> = Vec::new();
@@ -27,3 +25,5 @@ fn Fn() {
 		2
 	);
 }
+
+use Operational::Reduce::Referrers::Fn as Referrers;

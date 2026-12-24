@@ -1,17 +1,5 @@
 //! # Connective::Test::Activation::Vocabulary_Names_Round_Trip
 
-use Operational::Activation::{
-	Activation,
-	Cue,
-	Guard,
-	Invocation,
-	Machine,
-	Outcome,
-	Reason,
-	Receipt,
-	State,
-};
-
 #[test]
 fn Fn() {
 	for Each in Machine::Enum::All() {
@@ -34,3 +22,15 @@ fn Fn() {
 
 	assert_eq!(Outcome::Enum::Parse("missing"), None);
 }
+
+use Operational::Activation::{
+	Activation,
+	Cue,
+	Guard,
+	Invocation,
+	Machine,
+	Outcome,
+	Reason,
+	Receipt,
+	State,
+};

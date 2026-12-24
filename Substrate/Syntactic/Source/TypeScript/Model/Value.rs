@@ -1,9 +1,5 @@
 //! # Syntactic::TypeScript::Model::Value: Value
 
-use std::collections::BTreeSet;
-
-use crate::TypeScript::Model::Type::Enum as Type;
-
 pub mod Check;
 
 pub mod ImplPartialEq;
@@ -76,3 +72,7 @@ pub enum Enum {
 	/// A multi-line array whose entries are inline values, comma-terminated.
 	Array_Inline(Vec<Enum>),
 }
+
+use std::collections::BTreeSet;
+
+use crate::TypeScript::Model::Type::Enum as Type;

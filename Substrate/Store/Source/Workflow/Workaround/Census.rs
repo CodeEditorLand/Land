@@ -1,7 +1,5 @@
 //! # LibraryStore::Workflow::Workaround::Census
 
-use super::*;
-
 /// Count workaround rows per Element: the census the projection reports and
 /// the retirement gate expects to shrink, never grow.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<(String, usize)>, String> {
@@ -16,3 +14,5 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<(String, usize)>, String> {
 
 	Ok(Map.into_iter().collect())
 }
+
+use super::*;

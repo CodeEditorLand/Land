@@ -4,13 +4,6 @@
 //!
 //! - `Fn` pins the `candidates_derive_one_row_per_member_for_module_events` case as authored.
 
-use LibraryStore::Lifecycle::Event;
-use LibraryStore::Lifecycle::StateFamily;
-use LibraryStore::Lifecycle::Transition;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Lifecycle::Transition::Family::Fn as Family;
-use crate::Support::Lifecycle::Transition::Event_Row::Fn as Event_Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("transition-derive");
@@ -45,3 +38,10 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use LibraryStore::Lifecycle::Event;
+use LibraryStore::Lifecycle::StateFamily;
+use LibraryStore::Lifecycle::Transition;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Lifecycle::Transition::Family::Fn as Family;
+use crate::Support::Lifecycle::Transition::Event_Row::Fn as Event_Row;

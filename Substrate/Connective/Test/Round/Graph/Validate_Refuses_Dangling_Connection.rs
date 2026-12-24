@@ -1,5 +1,24 @@
 //! # Connective::Test::Round::Validate_Refuses_Dangling_Connection
 
+#[test]
+fn Fn() {
+	assert!(
+		Connective_Type {
+			Connections:vec![Connection::New(
+				Node::Assembly("Cache".to_string()),
+				Edge::Uses,
+				Node::Material("Missing".to_string()),
+			)],
+
+			Digest:String::new(),
+
+			Nodes:vec![Node::Assembly("Cache".to_string())],
+		}
+		.Validate()
+		.is_err()
+	);
+}
+
 use Compositional::Graph::{
 	Structure::{
 		Attribute::Struct as Attribute,
@@ -26,22 +45,3 @@ use Operational::Activation::{
 	Receipt,
 	State,
 };
-
-#[test]
-fn Fn() {
-	assert!(
-		Connective_Type {
-			Connections:vec![Connection::New(
-				Node::Assembly("Cache".to_string()),
-				Edge::Uses,
-				Node::Material("Missing".to_string()),
-			)],
-
-			Digest:String::new(),
-
-			Nodes:vec![Node::Assembly("Cache".to_string())],
-		}
-		.Validate()
-		.is_err()
-	);
-}

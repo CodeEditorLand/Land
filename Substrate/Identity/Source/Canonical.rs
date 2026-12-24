@@ -36,7 +36,7 @@ pub mod ImplValueStr;
 
 pub mod sealed;
 
-use serde::Serialize;
-
 /// A value this context may seal.
 pub trait Value: Serialize + sealed::Sealed {}
+
+use serde::Serialize;

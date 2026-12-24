@@ -1,7 +1,5 @@
 //! # Tabular::Storage::Address::Absolute: Absolute
 
-use std::path::{Component, Path, PathBuf};
-
 /// Make a path absolute and lexically normal, without touching the filesystem.
 ///
 /// Lexical rather than `canonicalize`: the store and the artefact must be
@@ -38,3 +36,5 @@ pub(in crate::Storage::Address) fn Fn(One:&Path) -> Result<PathBuf, String> {
 
 	Ok(Out)
 }
+
+use std::path::{Component, Path, PathBuf};

@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `a_delta_must_advance_its_version` case as authored.
 
-use LibraryStore::Lifecycle::Delta;
-use LibraryStore::Lifecycle::State;
-use crate::Support::Lifecycle::State::Start::Fn as Start;
-
 #[test]
 fn Fn() {
 	let Same = Delta::Type {
@@ -30,3 +26,7 @@ fn Fn() {
 
 	assert!(Delta::Validate(std::path::Path::new(""), &Same).is_err());
 }
+
+use LibraryStore::Lifecycle::Delta;
+use LibraryStore::Lifecycle::State;
+use crate::Support::Lifecycle::State::Start::Fn as Start;

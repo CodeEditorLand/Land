@@ -1,7 +1,5 @@
 //! # Eliminate::Stage::Emit::Form::Stamp: prepend the provenance banner
 
-use std::path::Path;
-
 /// Prepend the provenance banner for the file kind.
 pub(super) fn Fn(At:&Path, Text:String, Producer:&str, Code:bool) -> String {
 	match Code {
@@ -47,3 +45,5 @@ pub(super) fn Fn(At:&Path, Text:String, Producer:&str, Code:bool) -> String {
 		},
 	}
 }
+
+use std::path::Path;

@@ -4,10 +4,6 @@
 //!
 //! - `Fn` provides the `Entry` fixture.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Commitlog;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 pub fn Fn() -> LibraryStore::Interface::Host::Declaration::Entry::Type {
 	LibraryStore::Interface::Host::Declaration::Entry::Type {
 		From:"a".to_string(),
@@ -19,3 +15,7 @@ pub fn Fn() -> LibraryStore::Interface::Host::Declaration::Entry::Type {
 		To:"b".to_string(),
 	}
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Commitlog;
+use crate::Support::Shared::Scratch::Fn as Scratch;

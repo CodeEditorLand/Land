@@ -2,6 +2,14 @@
 //!
 //!     name.
 
+#[test]
+fn Fn() {
+	assert_eliminates(
+		"fn f() { let X = A + B; let _ = Y * X; }",
+		"fn f() { let _ = Y * (A + B); }",
+	);
+}
+
 use Eliminate::Contract::Options;
 use Eliminate::Transform;
 
@@ -10,11 +18,3 @@ use crate::Support::TransformWith::Fn as transform_with;
 use crate::Support::Norm::Fn as norm;
 use crate::Support::AssertEliminates::Fn as assert_eliminates;
 use crate::Support::AssertUnchanged::Fn as assert_unchanged;
-
-#[test]
-fn Fn() {
-	assert_eliminates(
-		"fn f() { let X = A + B; let _ = Y * X; }",
-		"fn f() { let _ = Y * (A + B); }",
-	);
-}

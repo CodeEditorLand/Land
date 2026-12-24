@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `service_metadata_is_keyed_by_projection` case as authored.
 
-use std::path::Path;
-use redb::{ReadableDatabase, ReadableTable};
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("metadata");
@@ -107,3 +103,7 @@ fn Fn() {
 		"the service projection's metadata is keyed by its projection"
 	);
 }
+
+use std::path::Path;
+use redb::{ReadableDatabase, ReadableTable};
+use crate::Support::Shared::Fixture::Struct as Fixture;

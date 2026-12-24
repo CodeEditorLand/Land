@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `A_Stale_Cover_Is_An_Issue` case as authored.
 
-use LibraryStore::Inventory::S2;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let mut Flow = S2::Family::Flow::Defaults().remove(0);
@@ -26,3 +23,6 @@ fn Fn() {
 		"a stale flow cover is an issue: {Issues:?}"
 	);
 }
+
+use LibraryStore::Inventory::S2;
+use crate::Support::Shared::Scratch::Fn as Scratch;

@@ -1,7 +1,5 @@
 //! # Composite::Test::Version::Version_Text_Round_Trips
 
-use Composite::Vocabulary::Version::Version::Struct as Version;
-
 #[test]
 fn Fn() {
 	for Text in ["0.1", "1.2", "0.1.0", "1.2.3", "10.20.30"] {
@@ -28,3 +26,5 @@ fn Fn() {
 
 	assert_eq!("2.4", Version::New(2, 4, None).Text());
 }
+
+use Composite::Vocabulary::Version::Version::Struct as Version;

@@ -9,8 +9,6 @@
 //!
 //! - Test helper only.
 
-use Operational::Context::Type::Struct as Type;
-
 pub(super) fn Fn(Name:&str, Seed:u64) -> Type {
 	let mut Out = Type::Anonymous();
 
@@ -22,3 +20,5 @@ pub(super) fn Fn(Name:&str, Seed:u64) -> Type {
 
 	Out
 }
+
+use Operational::Context::Type::Struct as Type;

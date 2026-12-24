@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Migration::Stored_Schema
 
-use super::*;
-
 /// The schema string recorded for one projection, when the store has one.
 pub fn Fn(
 	Store:&Path,
@@ -22,3 +20,5 @@ pub fn Fn(
 		.and_then(|Each| Each.as_str())
 		.map(|Each| Each.to_string()))
 }
+
+use super::*;

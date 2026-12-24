@@ -9,10 +9,6 @@
 //!
 //! - One nested attribute and one unrelated attribute only.
 
-use proc_macro2::TokenStream as TokenStream2;
-
-use crate::Rewrite::Fn as Rewrite;
-
 #[test]
 fn Fn() {
 	let Out = Rewrite({
@@ -33,3 +29,7 @@ fn Fn() {
 
 	assert!(!Text.contains("Rail :: when"), "{Text}");
 }
+
+use proc_macro2::TokenStream as TokenStream2;
+
+use crate::Rewrite::Fn as Rewrite;

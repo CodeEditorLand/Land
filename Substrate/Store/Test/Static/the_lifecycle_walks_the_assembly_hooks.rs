@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `the_lifecycle_walks_the_assembly_hooks` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Port = LibraryStore::Workflow::Port::Defaults()
@@ -47,3 +45,5 @@ fn Fn() {
 		);
 	}
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

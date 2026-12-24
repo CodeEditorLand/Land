@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `a_round_settles_when_no_content_changes` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("round-settled");
@@ -40,3 +38,5 @@ fn Fn() {
 
 	assert_eq!(Second.State, First.State);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

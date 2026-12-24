@@ -1,12 +1,5 @@
 //! # Tabular::Test::Row::Bytes_Drains_Rows_And_Returns_Empty_For_An_Absent_Table
 
-use redb::{ReadableDatabase, ReadableTable};
-use serde::Serialize;
-use Tabular::Storage::{Open, Row, Table};
-
-use crate::Support::Scratch::Fn as Scratch;
-use crate::Support::Item::Struct as Item;
-
 #[test]
 fn Fn() {
 	let At = Scratch("bytes");
@@ -49,3 +42,10 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use redb::{ReadableDatabase, ReadableTable};
+use serde::Serialize;
+use Tabular::Storage::{Open, Row, Table};
+
+use crate::Support::Scratch::Fn as Scratch;
+use crate::Support::Item::Struct as Item;

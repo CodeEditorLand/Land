@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Fanout::Plan
 
-use super::*;
-
 /// Fan a write-set out to the views reading those tables and the hooks
 /// attached to their writes (`After`).
 pub fn Fn(Store:&Path, Table:&[String]) -> Result<Type, String> {
@@ -29,3 +27,5 @@ pub fn Fn(Store:&Path, Table:&[String]) -> Result<Type, String> {
 
 	Ok(Type { Hooks, Table:Table.to_vec(), Views })
 }
+
+use super::*;

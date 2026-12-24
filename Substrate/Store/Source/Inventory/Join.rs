@@ -16,15 +16,6 @@
 //!   counts joined rows.
 //! - No prose census.
 
-use crate::Interface::Boundary;
-use crate::Contract::Command;
-use crate::Contract::Proxy;
-use crate::Contract::Route;
-use crate::Inventory::S2;
-use crate::Contract::Schema;
-use crate::Contract::Service;
-use crate::Inventory::Surface;
-
 /// The S2 rows derived from one surface inventory.
 pub struct Surface_S2 {
 	/// One invocation per derived surface, ordered per plane.
@@ -52,3 +43,11 @@ pub mod Shapes_From_Schemas;
 #[path = "Join/Service_Boundaries.rs"]
 pub mod Service_Boundaries;
 
+use crate::Interface::Boundary;
+use crate::Contract::Command;
+use crate::Contract::Proxy;
+use crate::Contract::Route;
+use crate::Inventory::S2;
+use crate::Contract::Schema;
+use crate::Contract::Service;
+use crate::Inventory::Surface;

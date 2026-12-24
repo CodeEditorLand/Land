@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::Concept::Fold
 
-use super::*;
-
 /// Fold the family registry into the concept set: every family with no
 /// concept gets one derived from its descriptor (`ID`/`Title`/`Family` = the
 /// family name, `Source` = `land`, `Definition` = the family message,
@@ -46,3 +44,5 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

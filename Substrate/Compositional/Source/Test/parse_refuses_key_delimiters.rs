@@ -1,10 +1,5 @@
 //! # Compositional::Test::parse_refuses_key_delimiters
 
-use crate::Graph::{
-	Structure::Connection::Struct as Connection,
-	Vocabulary::{Edge::Enum as Edge, Node::Enum as Node},
-};
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -21,3 +16,8 @@ fn Fn() {
 
 	assert_eq!(Node::Parse("material:|"), None, "a bare pipe name is refused");
 }
+
+use crate::Graph::{
+	Structure::Connection::Struct as Connection,
+	Vocabulary::{Edge::Enum as Edge, Node::Enum as Node},
+};

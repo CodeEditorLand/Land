@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `candidates_yield_nothing_for_a_family_without_events` case as authored.
 
-use LibraryStore::Lifecycle::Event;
-use LibraryStore::Lifecycle::StateFamily;
-use LibraryStore::Lifecycle::Transition;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Lifecycle::Transition::Family::Fn as Family;
-
 #[test]
 fn Fn() {
 	let At = Scratch("transition-empty");
@@ -24,3 +18,9 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use LibraryStore::Lifecycle::Event;
+use LibraryStore::Lifecycle::StateFamily;
+use LibraryStore::Lifecycle::Transition;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Lifecycle::Transition::Family::Fn as Family;

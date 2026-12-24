@@ -9,8 +9,6 @@
 //!
 //! - One sample row set only.
 
-use Operational::Reduce::By_Key::Fn as By_Key;
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -27,3 +25,5 @@ fn Fn() {
 		vec![("a", "first"), ("b", "second"), ("c", "third")]
 	);
 }
+
+use Operational::Reduce::By_Key::Fn as By_Key;

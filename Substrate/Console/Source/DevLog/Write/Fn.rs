@@ -1,13 +1,5 @@
 //! # DevLog::Write::Fn: print one tagged development message
 
-use crate::DevLog::Filter::IsEnabled::Fn as IsEnabled;
-
-use crate::DevLog::Filter::IsShort::Fn as IsShort;
-
-use crate::DevLog::Path::AliasPath::Fn as AliasPath;
-
-use crate::DevLog::State::Dedup::Const as Dedup;
-
 /// Print one tagged message. Short mode aliases paths and collapses
 /// consecutive identical lines; a disabled tag prints nothing.
 pub fn Fn(Tag:&str, Message:&str) {
@@ -53,3 +45,11 @@ pub fn Fn(Tag:&str, Message:&str) {
 		eprintln!("[DEV:{}] {}", TagUpper, Message);
 	}
 }
+
+use crate::DevLog::Filter::IsEnabled::Fn as IsEnabled;
+
+use crate::DevLog::Filter::IsShort::Fn as IsShort;
+
+use crate::DevLog::Path::AliasPath::Fn as AliasPath;
+
+use crate::DevLog::State::Dedup::Const as Dedup;

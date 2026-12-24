@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::Listener::Delta
 
-use super::*;
-
 /// One listener's row delta for one committed transaction: the keys added and
 /// removed in the watched table.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -14,3 +12,5 @@ pub struct Struct {
 
 	pub Deletes:Vec<String>,
 }
+
+use super::*;

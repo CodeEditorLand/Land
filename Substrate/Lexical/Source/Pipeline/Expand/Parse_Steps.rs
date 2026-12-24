@@ -1,13 +1,5 @@
 //! # Lexical::Pipeline::Expand::Parse_Steps: Parse_Steps
 
-use proc_macro2::Span;
-
-use crate::Pipeline::Expand::Step::Struct as Step;
-use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Declare::Cursor as Cursor;
-
 /// Parse the steps after the first pipe separator.
 pub(in crate::Pipeline::Expand) fn Fn(Steps:&[Piece]) -> Result<Vec<Step>, String> {
 	let mut Cursor = Cursor::Struct::New(Steps);
@@ -64,3 +56,11 @@ pub(in crate::Pipeline::Expand) fn Fn(Steps:&[Piece]) -> Result<Vec<Step>, Strin
 		false => Err(String::from("trailing tokens after the pipe")),
 	}
 }
+
+use proc_macro2::Span;
+
+use crate::Pipeline::Expand::Step::Struct as Step;
+use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
+use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
+use crate::Lexeme::Piece::Enum as Piece;
+use crate::Declare::Cursor as Cursor;

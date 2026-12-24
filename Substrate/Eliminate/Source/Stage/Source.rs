@@ -25,9 +25,6 @@
 //! Because: an emitter that calls this before writing emits already-inlined
 //! text, so the two steps are `Eliminate` (this call) then `Emit` (the write).
 
-use crate::Contract::{Options, Result};
-use crate::Stage::TypeScript;
-
 /// Inline the text by the file extension it will be written with.
 ///
 /// # Errors
@@ -66,3 +63,6 @@ pub fn Fn(
 pub mod Checked;
 
 mod Stamp;
+
+use crate::Contract::{Options, Result};
+use crate::Stage::TypeScript;

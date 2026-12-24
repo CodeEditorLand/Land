@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Manifest::Derive
 
-use super::*;
-
 /// Derive a composition's expected manifest from capabilities and routes.
 pub fn Fn(
 	Composition:&crate::Contract::Composition::Type,
@@ -55,3 +53,5 @@ pub fn Fn(
 
 	Type { Composition:Composition.ID.clone(), Forbidden, Included }
 }
+
+use super::*;

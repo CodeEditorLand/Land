@@ -1,9 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Tests::LeadingCommentKept: A leading comment block keeps the binding by default.
 
-use crate::Stage::TypeScript::*;
-
-use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;
-
 #[test]
 fn Fn() {
 	assert!(
@@ -11,3 +7,7 @@ fn Fn() {
 		"leading comment must not inline"
 	);
 }
+
+use crate::Stage::TypeScript::*;
+
+use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;

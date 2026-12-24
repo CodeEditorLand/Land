@@ -1,21 +1,5 @@
 //! # Telemetry::Runtime::Transport::Resolve: Resolve
 
-use std::{
-	collections::hash_map::DefaultHasher,
-	hash::{Hash, Hasher},
-	io::{Read, Write},
-	net::{SocketAddr, TcpStream, ToSocketAddrs},
-	sync::{
-		Mutex,
-		OnceLock,
-		atomic::{AtomicI8, AtomicU64, Ordering},
-		mpsc,
-	},
-	time::{Duration, SystemTime, UNIX_EPOCH},
-};
-
-use crate::Telemetry::Runtime::Transport::Resolve::Fn as Resolve;
-
 /// Resolve `HostPort` through `ToSocketAddrs`, bounded by `Timeout`.
 pub(in crate::Telemetry) fn Fn(HostPort:&str, Timeout:Duration) -> Option<Vec<SocketAddr>> {
 	let (Sender, Receiver) = mpsc::channel();
@@ -33,3 +17,19 @@ pub(in crate::Telemetry) fn Fn(HostPort:&str, Timeout:Duration) -> Option<Vec<So
 
 	Receiver.recv_timeout(Timeout).ok().flatten()
 }
+
+use std::{
+	collections::hash_map::DefaultHasher,
+	hash::{Hash, Hasher},
+	io::{Read, Write},
+	net::{SocketAddr, TcpStream, ToSocketAddrs},
+	sync::{
+		Mutex,
+		OnceLock,
+		atomic::{AtomicI8, AtomicU64, Ordering},
+		mpsc,
+	},
+	time::{Duration, SystemTime, UNIX_EPOCH},
+};
+
+use crate::Telemetry::Runtime::Transport::Resolve::Fn as Resolve;

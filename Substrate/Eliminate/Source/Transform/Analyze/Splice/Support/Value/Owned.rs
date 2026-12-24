@@ -1,9 +1,5 @@
 //! # Eliminate::Transform::Analyze::Splice::Support::Value::Owned: whether the expression yields an owned value
 
-use syn::Expr;
-
-use super::OwnedMethod;
-
 /// Whether the expression yields an owned value: a method in `OwnedMethod`
 /// whose result cannot borrow the receiver, so a receiver borrow does not
 /// outlive the statement.
@@ -18,3 +14,7 @@ pub(in super::super::super) fn Fn(E:&Expr) -> bool {
 		_ => false,
 	}
 }
+
+use syn::Expr;
+
+use super::OwnedMethod;

@@ -4,12 +4,6 @@
 //!
 //! - `Producer::Trait` counts calls and reports success without publishing.
 
-use std::path::Path;
-
-use LibraryStore::Runtime::Junction::Producer::Trait as Producer_Trait;
-
-use super::Struct;
-
 impl Producer_Trait for Struct {
 	fn Produce(
 		&self,
@@ -23,3 +17,9 @@ impl Producer_Trait for Struct {
 		Ok(())
 	}
 }
+
+use std::path::Path;
+
+use LibraryStore::Runtime::Junction::Producer::Trait as Producer_Trait;
+
+use super::Struct;

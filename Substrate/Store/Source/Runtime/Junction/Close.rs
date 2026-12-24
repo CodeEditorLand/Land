@@ -1,9 +1,5 @@
 //! # LibraryStore::Runtime::Junction::Close
 
-use super::*;
-
-use super::Producer::Trait as _;
-
 /// Close one junction: resolve; when it is not closed, ask the producer to
 /// realize it once; resolve again; refuse by name when it is still not closed.
 pub fn Fn(
@@ -33,3 +29,7 @@ pub fn Fn(
 		Second.State.Word()
 	))
 }
+
+use super::*;
+
+use super::Producer::Trait as _;

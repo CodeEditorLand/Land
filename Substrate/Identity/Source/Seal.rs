@@ -25,8 +25,6 @@
 
 pub(crate) mod Bytes;
 
-use super::{Canonical, Digest, Domain, Profile};
-
 /// The domain-separated digest of one sealed value.
 pub fn Fn<Each:Canonical::Value + ?Sized>(
 	Profile:Profile::Enum,
@@ -41,3 +39,5 @@ pub fn Fn<Each:Canonical::Value + ?Sized>(
 		&Canonical::Fn::Fn(Profile, Value),
 	)
 }
+
+use super::{Canonical, Digest, Domain, Profile};

@@ -1,23 +1,5 @@
 //! # Syntactic::TypeScript::Validate::Counts: Counts
 
-use std::{
-	io::Write,
-	path::{Path, PathBuf},
-	sync::{Arc, Mutex},
-	time::{Duration, Instant},
-};
-use tsrs_ast::Diagnostic as Compiler_Diagnostic;
-use tsrs_core::P;
-use tsrs_diagnostics::Category;
-use tsrs_execute::{
-	execute,
-	tsc::{ReadWriteCloser, System},
-};
-use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
-
-use crate::TypeScript::Validate::Report::Struct as Report;
-use crate::TypeScript::Validate::Text::Fn as Text;
-
 /// Error codes and their counts for one script text, or `None` when the
 /// checker cannot run. The one validator both
 /// `CLI::Eliminate::Process::File::Fn`
@@ -47,3 +29,21 @@ pub fn Fn(
 		Err(_) => None,
 	}
 }
+
+use std::{
+	io::Write,
+	path::{Path, PathBuf},
+	sync::{Arc, Mutex},
+	time::{Duration, Instant},
+};
+use tsrs_ast::Diagnostic as Compiler_Diagnostic;
+use tsrs_core::P;
+use tsrs_diagnostics::Category;
+use tsrs_execute::{
+	execute,
+	tsc::{ReadWriteCloser, System},
+};
+use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
+
+use crate::TypeScript::Validate::Report::Struct as Report;
+use crate::TypeScript::Validate::Text::Fn as Text;

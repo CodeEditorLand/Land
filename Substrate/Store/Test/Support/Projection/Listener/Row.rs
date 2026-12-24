@@ -4,10 +4,6 @@
 //!
 //! - `Fn` provides the `Row` fixture.
 
-use std::path::PathBuf;
-use LibraryStore::Projection::Listener;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 pub fn Fn(ID:&str, Table:&str) -> Listener::Type {
 	Listener::Type {
 		ID:ID.to_string(),
@@ -19,3 +15,7 @@ pub fn Fn(ID:&str, Table:&str) -> Listener::Type {
 		Where:String::new(),
 	}
 }
+
+use std::path::PathBuf;
+use LibraryStore::Projection::Listener;
+use crate::Support::Shared::Scratch::Fn as Scratch;

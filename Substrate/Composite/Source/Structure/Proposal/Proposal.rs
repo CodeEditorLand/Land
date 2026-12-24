@@ -1,11 +1,5 @@
 //! # Composite::Structure::Proposal::Proposal: Proposal
 
-use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use crate::Vocabulary::Export::Export::Struct as Export;
-use crate::Structure::Atlas::Atlas::Struct as Atlas;
-use crate::Structure::Atlas::Node::Struct as Node;
-use crate::Foundation::Seal::Digest::Type as Digest;
-
 /// One feature idea expressed in the codebase's own vocabulary.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
@@ -46,3 +40,9 @@ pub mod New;
 pub mod Parse;
 
 pub mod Text;
+
+use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
+use crate::Vocabulary::Export::Export::Struct as Export;
+use crate::Structure::Atlas::Atlas::Struct as Atlas;
+use crate::Structure::Atlas::Node::Struct as Node;
+use crate::Foundation::Seal::Digest::Type as Digest;

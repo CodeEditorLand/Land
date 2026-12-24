@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Emit::Table_Header
 
-use super::*;
-
 /// Renders the documented header for one generated table template.
 pub fn Fn(Table:&str, Tuple:&str, Lookup:&str) -> String {
 	let (Rule, Bullet, Limit) = match Lookup {
@@ -60,3 +58,5 @@ pub fn Fn(Table:&str, Tuple:&str, Lookup:&str) -> String {
 		.replace("@LookupLimit@", Limit)
 		.replace("@Tuple@", Tuple)
 }
+
+use super::*;

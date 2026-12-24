@@ -4,8 +4,6 @@
 //!
 //! - `Fn` provides the `Reducer_Row` fixture.
 
-use LibraryStore::Flow::Connection;
-
 pub fn Fn(
 	ID:&str,
 	Kind:&str,
@@ -25,3 +23,5 @@ pub fn Fn(
 		Writes:Writes.iter().map(|Each| Each.to_string()).collect(),
 	}
 }
+
+use LibraryStore::Flow::Connection;

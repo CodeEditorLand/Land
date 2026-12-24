@@ -8,11 +8,11 @@
 //!
 //! - One spread object only.
 
-use super::Script::Fn as Script;
-
 #[test]
 fn Fn() {
 	let Source = "const X = { b: 1, ...Y };\n";
 
 	assert_eq!(Script(Source), Source);
 }
+
+use super::Script::Fn as Script;

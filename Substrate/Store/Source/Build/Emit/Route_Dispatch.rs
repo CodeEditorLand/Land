@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Emit::Route_Dispatch
 
-use super::*;
-
 /// The route dispatch table as generated Rust: one match arm per `Routed`
 /// route (`Command -> Some((Handler, Owner))`); a route whose capability is not
 /// compiled is refused, and a capability-gated arm is emitted under its
@@ -68,3 +66,5 @@ pub fn Fn(
 		}
 	})
 }
+
+use super::*;

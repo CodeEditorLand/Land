@@ -5,15 +5,6 @@
 //! - `Tree::Out::Fn` expands and mirrors every file, writes `Report.tsv`, is
 //!   idempotent on a second pass and refuses a missing authored directory.
 
-use std::fs;
-
-use Evidential::Record::Word::Enum::Enum as Word;
-use Factory::{Report, Tree};
-
-use crate::Support::Has::Fn as Has;
-use crate::Support::Hex64::Fn as Hex64;
-use crate::Support::TempRoot::Fn as Temp_Root;
-
 #[test]
 fn Fn() {
 	let Root = Temp_Root("Tree");
@@ -195,3 +186,12 @@ pub(crate) use V;
 
 	let _ = fs::remove_dir_all(&Root);
 }
+
+use std::fs;
+
+use Evidential::Record::Word::Enum::Enum as Word;
+use Factory::{Report, Tree};
+
+use crate::Support::Has::Fn as Has;
+use crate::Support::Hex64::Fn as Hex64;
+use crate::Support::TempRoot::Fn as Temp_Root;

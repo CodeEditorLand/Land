@@ -9,8 +9,6 @@
 //!
 //! - One fixed `Now` only.
 
-use Reactive::Schedule::Due::Is_Due::Fn as Is_Due;
-
 #[test]
 fn Fn() {
 	let Now = "2026-12-21T00:00:00Z";
@@ -33,3 +31,5 @@ fn Fn() {
 
 	assert!(!Is_Due("not-an-instant", Now));
 }
+
+use Reactive::Schedule::Due::Is_Due::Fn as Is_Due;

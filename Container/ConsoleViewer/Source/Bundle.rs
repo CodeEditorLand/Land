@@ -40,8 +40,6 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use clap::Parser;
-
 #[path = "CLI/Bundle.rs"]
 mod CLI;
 
@@ -56,3 +54,5 @@ fn main() {
 		},
 	}
 }
+
+use clap::Parser;

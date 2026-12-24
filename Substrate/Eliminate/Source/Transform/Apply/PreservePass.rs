@@ -30,10 +30,6 @@
 //! - Does not batch edits, so a second binding in the same block waits for the
 //!   next pass.
 
-use syn::visit::Visit;
-
-use crate::Contract::{Error, Options, Result};
-
 /// Inline the first eligible binding in the source, or report none.
 ///
 /// # Errors
@@ -73,3 +69,7 @@ mod Splice;
 mod Struct;
 
 mod Top;
+
+use syn::visit::Visit;
+
+use crate::Contract::{Error, Options, Result};

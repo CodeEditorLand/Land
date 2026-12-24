@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::Join::Command_Routes
 
-use super::*;
-
 /// One surface per route joined to the command it serves.
 pub fn Fn(
 	Routes:&[Route::Type],
@@ -52,3 +50,5 @@ pub fn Fn(
 
 	Out
 }
+
+use super::*;

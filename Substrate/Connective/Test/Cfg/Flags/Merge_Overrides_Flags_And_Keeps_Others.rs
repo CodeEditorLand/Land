@@ -1,7 +1,5 @@
 //! # Connective::Test::Cfg::Merge_Overrides_Flags_And_Keeps_Others
 
-use Compositional::Cfg::Cfg::Struct as Cfg;
-
 #[test]
 fn Fn() {
 	let mut Left = Cfg::New();
@@ -20,3 +18,5 @@ fn Fn() {
 
 	assert_eq!(Left.Get("mode"), Some("fast"));
 }
+
+use Compositional::Cfg::Cfg::Struct as Cfg;

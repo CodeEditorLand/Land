@@ -13,10 +13,6 @@
 //! - Cargo runs build scripts before compilation; ordinary Rust lands in
 //!   `OUT_DIR/Factory/`.
 
-use std::path::Path;
-
-use crate::{Provider::Provider, Tree};
-
 /// Expand one crate's authored source directory with a build-time provider.
 pub fn Fn(
 	Authored_Dir:&str,
@@ -50,3 +46,7 @@ pub fn Fn(
 		Provider,
 	)
 }
+
+use std::path::Path;
+
+use crate::{Provider::Provider, Tree};

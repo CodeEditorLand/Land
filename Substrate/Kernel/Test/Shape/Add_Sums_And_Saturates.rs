@@ -4,8 +4,6 @@
 //!
 //! - `Add(<Other>)` sums counts and saturates at `usize::MAX`.
 
-use Kernel::Shape::Enum as Shape;
-
 #[test]
 fn Fn() {
 	assert_eq!(Shape::Empty.Add(Shape::Empty), Shape::Empty);
@@ -19,3 +17,5 @@ fn Fn() {
 		Shape::Many(usize::MAX)
 	);
 }
+
+use Kernel::Shape::Enum as Shape;

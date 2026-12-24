@@ -5,8 +5,6 @@
 //! - `T!(Bind("enabled"))` resolves through the provider to `true` and the
 //!   call is removed.
 
-use crate::Support::Flags::Struct as Flags;
-
 #[test]
 fn Fn() {
 	let Out = Factory::Expand::WithProvider::Fn(
@@ -27,3 +25,5 @@ fn f() -> bool {
 
 	assert!(Out.contains("true"), "{Out}");
 }
+
+use crate::Support::Flags::Struct as Flags;

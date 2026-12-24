@@ -10,8 +10,6 @@
 //! - The absent paths are part of the declaration rather than a second list;
 //!   the directive writer does not watch them.
 
-use std::path::Path;
-
 /// The nearest lockfile above the package, and every path probed without one.
 ///
 /// The absent paths are part of the declaration rather than a second list:
@@ -40,3 +38,5 @@ pub(super) fn Fn(Package:&Path) -> (Option<String>, Vec<String>) {
 		}
 	}
 }
+
+use std::path::Path;

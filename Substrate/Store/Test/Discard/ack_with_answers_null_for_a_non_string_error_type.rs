@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `ack_with_answers_null_for_a_non_string_error_type` case as authored.
 
-use LibraryStore::Foundation::Discard;
-
 #[test]
 fn Fn() {
 	#[derive(Debug)]
@@ -18,3 +16,5 @@ fn Fn() {
 
 	assert!(Value.is_null());
 }
+
+use LibraryStore::Foundation::Discard;

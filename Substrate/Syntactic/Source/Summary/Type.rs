@@ -1,9 +1,5 @@
 //! # Syntactic::Summary::Type: Type
 
-use serde::{Deserialize, Serialize};
-
-use crate::Summary::Item::Struct as Item;
-
 pub mod Count;
 
 pub mod New;
@@ -23,3 +19,7 @@ pub struct Struct {
 	/// How many bytes the parser read.
 	pub Bytes:usize,
 }
+
+use serde::{Deserialize, Serialize};
+
+use crate::Summary::Item::Struct as Item;

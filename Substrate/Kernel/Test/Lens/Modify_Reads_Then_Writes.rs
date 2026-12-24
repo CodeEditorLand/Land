@@ -5,11 +5,6 @@
 //! - `Modify(&mut <Whole>, <Fn>)` reads the part, applies `<Fn>` and writes
 //!   the result back.
 
-use crate::Support::Lens::{
-	AgeLens::Fn as Age_Lens,
-	Person::Struct as Person,
-};
-
 #[test]
 fn Fn() {
 	let mut Who = Person { Age:36, Name:String::from("Ada") };
@@ -20,3 +15,8 @@ fn Fn() {
 
 	assert_eq!(Who.Age, 37);
 }
+
+use crate::Support::Lens::{
+	AgeLens::Fn as Age_Lens,
+	Person::Struct as Person,
+};

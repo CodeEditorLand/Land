@@ -10,8 +10,6 @@
 //!
 //! - The listed phases only.
 
-use Operational::Context::For_Lifecycle::Fn as For_Lifecycle;
-
 #[test]
 fn Fn() {
 	for Phase in ["Init", "Upgrade"] {
@@ -50,3 +48,5 @@ fn Fn() {
 
 	assert!(Unknown.Connection.is_empty());
 }
+
+use Operational::Context::For_Lifecycle::Fn as For_Lifecycle;

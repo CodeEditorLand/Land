@@ -17,11 +17,6 @@
 //! - A digest supplied by the caller MUST be refused: the digest is computed
 //!   from the bytes at the address.
 
-use std::path::Path;
-
-use rayon::prelude::*;
-use Tabular::Storage::Table;
-
 pub mod Forget;
 
 pub mod Digest;
@@ -102,3 +97,8 @@ pub fn Fn(
 		Variant:Variant.to_string(),
 	})
 }
+
+use std::path::Path;
+
+use rayon::prelude::*;
+use Tabular::Storage::Table;

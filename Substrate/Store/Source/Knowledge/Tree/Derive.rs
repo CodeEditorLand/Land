@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::Tree::Derive
 
-use super::*;
-
 /// Derive one tree row per module area from the source facts already in the
 /// store.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
@@ -122,3 +120,5 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

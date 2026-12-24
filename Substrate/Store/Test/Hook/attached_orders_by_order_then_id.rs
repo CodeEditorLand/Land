@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `attached_orders_by_order_then_id` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Hook;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Hook::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("order");
@@ -23,3 +18,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Hook;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Flow::Hook::Row::Fn as Row;

@@ -1,9 +1,5 @@
 //! # Syntactic::TypeScript::Model::Source::Check_All: Check_All
 
-use std::collections::BTreeSet;
-
-use crate::TypeScript::Model::Declare::Patch::Struct as Patch;
-
 impl super::Struct {
 	/// Refuse every patch in one pass.
 	///
@@ -22,3 +18,7 @@ impl super::Struct {
 		Ok(())
 	}
 }
+
+use std::collections::BTreeSet;
+
+use crate::TypeScript::Model::Declare::Patch::Struct as Patch;

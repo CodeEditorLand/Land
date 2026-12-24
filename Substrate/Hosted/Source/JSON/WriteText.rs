@@ -11,10 +11,6 @@
 //! - Writes go through `File::Write`, which skips bytes that are already
 //!   identical; no schema validation is performed.
 
-use std::path::Path;
-
-use serde::Serialize;
-
 /// Renders `Value` as compact JSON and writes it to `Path`.
 pub fn Fn<T:Serialize + ?Sized>(Path:&Path, Value:&T) -> Result<(), String> {
 	let Text =
@@ -22,3 +18,7 @@ pub fn Fn<T:Serialize + ?Sized>(Path:&Path, Value:&T) -> Result<(), String> {
 
 	crate::File::Write::Fn(Path, &Text)
 }
+
+use std::path::Path;
+
+use serde::Serialize;

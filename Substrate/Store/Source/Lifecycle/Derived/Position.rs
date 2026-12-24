@@ -10,10 +10,6 @@
 //!
 //! - Reads the store; the reducer runs in memory.
 
-use std::path::Path;
-
-use super::Value;
-
 /// Evaluate one Position key with provenance.
 pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 	let Rows = crate::Lifecycle::Position::Derive::Fn(Store)?;
@@ -50,3 +46,7 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 		Text,
 	})
 }
+
+use std::path::Path;
+
+use super::Value;

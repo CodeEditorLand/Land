@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `States_Are_Derived_Sorted_And_Deduplicated` case as authored.
 
-use LibraryStore::Lifecycle::Machine;
-use crate::Support::Lifecycle::Machine::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let Rows = vec![
@@ -28,3 +25,6 @@ fn Fn() {
 		"every From and To state appears once, sorted"
 	);
 }
+
+use LibraryStore::Lifecycle::Machine;
+use crate::Support::Lifecycle::Machine::Row::Fn as Row;

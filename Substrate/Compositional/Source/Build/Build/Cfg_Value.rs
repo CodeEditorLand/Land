@@ -1,7 +1,5 @@
 //! # Build::Build::Cfg_Value: Build::Cfg_Value
 
-use super::Struct as Build;
-
 impl Build {
 	/// Add one more enabled `Key="Value"` cfg pair, keeping earlier pairs of
 	/// the same key: several features may be enabled at once
@@ -17,3 +15,5 @@ impl Build {
 		self
 	}
 }
+
+use super::Struct as Build;

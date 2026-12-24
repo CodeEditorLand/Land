@@ -1,7 +1,5 @@
 //! # LibraryStore::Runtime::Publish::Forget
 
-use super::*;
-
 /// Remove one artefact record, if the store holds it.
 ///
 /// Used when a fact moves from a file to a table: the record named a file that
@@ -33,3 +31,5 @@ pub fn Fn(Store:&Path, Element:&str, Kind:&str) -> Result<bool, String> {
 
 	Ok(Removed)
 }
+
+use super::*;

@@ -1,12 +1,5 @@
 //! # Composite::Structure::Atlas::Atlas::New: Atlas::New
 
-use std::collections::{BTreeMap, BTreeSet};
-
-use super::Struct as Atlas;
-use crate::Structure::Atlas::Node::Struct as Node;
-use crate::Foundation::Seal::Digest::Type as Digest;
-use crate::Foundation::Seal::Digest_Of::Fn as Digest_Of;
-
 impl Atlas {
 	/// Build and check one atlas.
 	pub fn New(mut Nodes:Vec<Node>) -> Result<Self, String> {
@@ -63,3 +56,10 @@ impl Atlas {
 		Ok(Self { Nodes, Digest })
 	}
 }
+
+use std::collections::{BTreeMap, BTreeSet};
+
+use super::Struct as Atlas;
+use crate::Structure::Atlas::Node::Struct as Node;
+use crate::Foundation::Seal::Digest::Type as Digest;
+use crate::Foundation::Seal::Digest_Of::Fn as Digest_Of;

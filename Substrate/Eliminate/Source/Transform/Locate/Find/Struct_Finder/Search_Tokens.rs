@@ -1,16 +1,5 @@
 //! # Eliminate::Transform::Locate::Find::Struct_Finder::Search_Tokens: search a macro token stream
 
-use proc_macro2::{TokenStream, TokenTree};
-use syn::Expr;
-
-use crate::Transform::Analyze::Live;
-use crate::Transform::Decide::Paren;
-
-use super::super::Struct as Located;
-
-use super::Borrowed;
-use super::Struct;
-
 impl<'a> Struct<'a> {
 	/// Locate the target inside a macro token stream: a plain identifier
 	/// token is replaced by the initialiser, and a `{Name}` format capture
@@ -105,3 +94,14 @@ impl<'a> Struct<'a> {
 		false
 	}
 }
+
+use proc_macro2::{TokenStream, TokenTree};
+use syn::Expr;
+
+use crate::Transform::Analyze::Live;
+use crate::Transform::Decide::Paren;
+
+use super::super::Struct as Located;
+
+use super::Borrowed;
+use super::Struct;

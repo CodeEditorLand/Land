@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `unhandled_and_routed_refuse_a_missing_route` case as authored.
 
-use LibraryStore::Foundation::Discard;
-
 #[test]
 fn Fn() {
 	let Err(Error) = Discard::Unhandled::Fn("x:y") else {
@@ -21,3 +19,5 @@ fn Fn() {
 		serde_json::json!(1)
 	);
 }
+
+use LibraryStore::Foundation::Discard;

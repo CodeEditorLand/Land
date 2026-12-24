@@ -1,25 +1,5 @@
 //! # Syntactic::TypeScript::Validate::Support::Execute: Execute
 
-use std::{
-	io::Write,
-	path::{Path, PathBuf},
-	sync::{Arc, Mutex},
-	time::{Duration, Instant},
-};
-use tsrs_ast::Diagnostic as Compiler_Diagnostic;
-use tsrs_core::P;
-use tsrs_diagnostics::Category;
-use tsrs_execute::{
-	execute,
-	tsc::{ReadWriteCloser, System},
-};
-use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
-
-use crate::TypeScript::Validate::Support::Lock::Const as COMPILER_LOCK;
-use crate::TypeScript::Validate::Report::Struct as Report;
-use crate::TypeScript::Validate::Capture::Struct as Capture;
-use crate::TypeScript::Validate::Support::Arguments::Fn as Arguments;
-
 /// Run the compiler once over `Arguments` and collect its report.
 pub(in crate::TypeScript::Validate) fn Fn(Arguments:Vec<String>, Cwd:String, FS:Arc<dyn FS>) -> Report {
 	let _Guard = COMPILER_LOCK.lock().unwrap_or_else(|Each| Each.into_inner());
@@ -60,3 +40,23 @@ pub(in crate::TypeScript::Validate) fn Fn(Arguments:Vec<String>, Cwd:String, FS:
 
 	Report
 }
+
+use std::{
+	io::Write,
+	path::{Path, PathBuf},
+	sync::{Arc, Mutex},
+	time::{Duration, Instant},
+};
+use tsrs_ast::Diagnostic as Compiler_Diagnostic;
+use tsrs_core::P;
+use tsrs_diagnostics::Category;
+use tsrs_execute::{
+	execute,
+	tsc::{ReadWriteCloser, System},
+};
+use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
+
+use crate::TypeScript::Validate::Support::Lock::Const as COMPILER_LOCK;
+use crate::TypeScript::Validate::Report::Struct as Report;
+use crate::TypeScript::Validate::Capture::Struct as Capture;
+use crate::TypeScript::Validate::Support::Arguments::Fn as Arguments;

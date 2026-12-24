@@ -1,7 +1,5 @@
 //! # LibraryStore::Contract::Selection::Defaults_Decl
 
-use super::*;
-
 /// The default selection, derived from the default `Constraint` constraints.
 pub(super) fn Fn() -> Vec<Type> {
 	let Wanted = crate::Contract::Constraint::Defaults();
@@ -21,3 +19,5 @@ pub(super) fn Fn() -> Vec<Type> {
 		Err(_) => Vec::new(),
 	}
 }
+
+use super::*;

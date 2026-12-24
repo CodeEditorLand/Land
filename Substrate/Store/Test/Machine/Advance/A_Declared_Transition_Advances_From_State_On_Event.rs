@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `A_Declared_Transition_Advances_From_State_On_Event` case as authored.
 
-use LibraryStore::Lifecycle::Machine;
-use crate::Support::Lifecycle::Machine::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let Rows = vec![
@@ -24,3 +21,6 @@ fn Fn() {
 
 	assert_eq!(Back, "Clean");
 }
+
+use LibraryStore::Lifecycle::Machine;
+use crate::Support::Lifecycle::Machine::Row::Fn as Row;

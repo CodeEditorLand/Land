@@ -1,7 +1,5 @@
 //! # Tabular::Query::Select::Select: Select
 
-use crate::Query::Select::Sort_By::Fn as Sort_By;
-
 /// Filter rows by a predicate and sort by a projected key.
 pub fn Fn<T, K:Ord>(
 	Rows:Vec<T>,
@@ -17,3 +15,5 @@ pub fn Fn<T, K:Ord>(
 
 	Out
 }
+
+use crate::Query::Select::Sort_By::Fn as Sort_By;

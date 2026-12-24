@@ -1,10 +1,5 @@
 //! # Composite::Vocabulary::Export::Export::Check: Export::Check
 
-use super::Struct as Export;
-use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
-use crate::Vocabulary::Predicate::Match::Prefix::Struct as Prefix;
-use crate::Vocabulary::Version::Version::Struct as Version;
-
 impl Export {
 	/// Check that the declaration names its owner, dialect, operation, schema,
 	/// version, source and lists without empty or duplicate entries.
@@ -59,3 +54,8 @@ impl Export {
 		Ok(())
 	}
 }
+
+use super::Struct as Export;
+use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
+use crate::Vocabulary::Predicate::Match::Prefix::Struct as Prefix;
+use crate::Vocabulary::Version::Version::Struct as Version;

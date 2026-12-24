@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `a_tree_changed_after_publish_does_not_satisfy_a_need` case as authored.
 
-use std::path::Path;
-use redb::{ReadableDatabase, ReadableTable};
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Need::Fn as Need;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("stale");
@@ -66,3 +61,8 @@ fn Fn() {
 
 	assert!(Again.Ready, "republished bytes must satisfy the need: {Again:?}");
 }
+
+use std::path::Path;
+use redb::{ReadableDatabase, ReadableTable};
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Shared::Need::Fn as Need;

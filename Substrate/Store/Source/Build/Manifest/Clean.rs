@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Manifest::Report::Clean
 
-use super::*;
-
 impl Report {
 	pub fn Clean(&self) -> bool {
 		self.Forbidden_Hits.is_empty()
@@ -9,3 +7,5 @@ impl Report {
 			&& self.Missing_Tokens.is_empty()
 	}
 }
+
+use super::*;

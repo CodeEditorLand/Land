@@ -36,8 +36,6 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use proc_macro::TokenStream;
-
 mod At_Call_Site;
 
 mod Flag_From_Path;
@@ -74,3 +72,5 @@ pub fn unless(Attr:TokenStream, Item:TokenStream) -> TokenStream {
 pub fn gated(_Attr:TokenStream, Item:TokenStream) -> TokenStream {
 	Gated::Fn(Item)
 }
+
+use proc_macro::TokenStream;

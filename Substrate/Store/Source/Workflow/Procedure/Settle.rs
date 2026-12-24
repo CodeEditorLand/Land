@@ -1,7 +1,5 @@
 //! # LibraryStore::Workflow::Procedure::Settle
 
-use super::*;
-
 /// Settle a completed procedure plan: every step must be `Ran`; each becomes
 /// `Settled` with its own digest, command and gate preserved and the given
 /// receipt id stamped onto it.
@@ -65,3 +63,5 @@ pub fn Fn(
 
 	Ok(Out)
 }
+
+use super::*;

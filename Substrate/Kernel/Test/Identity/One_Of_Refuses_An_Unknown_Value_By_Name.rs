@@ -5,8 +5,6 @@
 //! - `OneOf::Fn(<Subject>, <ID>, <Field>, <Value>, <Allowed>)` refuses a value
 //!   outside the allowed set naming `<Field>`.
 
-use Kernel::Identity;
-
 #[test]
 fn Fn() {
 	assert!(Identity::OneOf::Fn("row", "id", "Kind", "x", &["x", "y"]).is_ok());
@@ -16,3 +14,5 @@ fn Fn() {
 
 	assert!(Fault.contains("unknown Kind"), "got: {Fault}");
 }
+
+use Kernel::Identity;

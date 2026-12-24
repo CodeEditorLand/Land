@@ -1,7 +1,5 @@
 //! # Eliminate::Stage::Source::Stamp: name the file in a Rust parse failure
 
-use crate::Contract::Result;
-
 /// Ensure a Rust parse failure names the file even when the transform left
 /// the path empty.
 pub(super) fn Fn(
@@ -23,3 +21,5 @@ pub(super) fn Fn(
 		}
 	})
 }
+
+use crate::Contract::Result;

@@ -8,11 +8,11 @@
 //!
 //! - One comment line only.
 
-use crate::Blank::TypeScript::Transform::Fn as Transform;
-
 #[test]
 fn Fn() {
 	let Source = "// note\nconst A = 1;\n";
 
 	assert_eq!(Transform(Source), Source);
 }
+
+use crate::Blank::TypeScript::Transform::Fn as Transform;

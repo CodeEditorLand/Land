@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `from_electron_is_refused_by_name` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Features = vec![(String::from("tauri_ipc"), true)];
@@ -18,3 +16,5 @@ fn Fn() {
 		"error names the Electron host: {Error}"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Runtime::Junction::State: what a junction is doing
 
-use super::*;
-
 /// What a junction is doing.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
@@ -16,3 +14,5 @@ pub enum Enum {
 }
 
 pub mod Word;
+
+use super::*;

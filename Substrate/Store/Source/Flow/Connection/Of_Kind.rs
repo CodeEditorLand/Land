@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Connection::Of_Kind
 
-use super::*;
-
 /// The outgoing edges of one reducer of one kind (`Compose`, `After`,
 /// `Before`), ordered by `Order` then `ID`.
 pub fn Fn(
@@ -16,3 +14,5 @@ pub fn Fn(
 		.filter(|Each| Each.Kind == Kind)
 		.collect())
 }
+
+use super::*;

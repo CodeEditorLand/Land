@@ -12,8 +12,6 @@
 //! - Does not require a `files` array; callers decide whether a missing array
 //!   is an error or an empty map.
 
-use serde_json::Value;
-
 /// The `files` array of a map value, when present and an array.
 pub fn Fn(Value:&Value) -> Option<&[Value]> {
 	Value
@@ -21,3 +19,5 @@ pub fn Fn(Value:&Value) -> Option<&[Value]> {
 		.and_then(|Item| Item.as_array())
 		.map(|Rows| Rows.as_slice())
 }
+
+use serde_json::Value;

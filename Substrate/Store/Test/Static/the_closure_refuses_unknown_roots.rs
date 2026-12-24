@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `the_closure_refuses_unknown_roots` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Capabilities = LibraryStore::Contract::Capability::Defaults();
@@ -81,3 +79,5 @@ fn Fn() {
 		"an empty capability id is always provided"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

@@ -11,8 +11,6 @@
 //!
 //! - Does not accept uppercase, a `sha256:` prefix or any other length.
 
-use super::Type;
-
 impl Type {
 	/// The digest this text states, or none when it is not one.
 	pub fn Parse(Text:&str) -> Option<Type> {
@@ -29,3 +27,5 @@ impl Type {
 		}
 	}
 }
+
+use super::Type;

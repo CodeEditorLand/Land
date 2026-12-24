@@ -1,7 +1,5 @@
 //! # LibraryStore::Runtime::Poll::Need
 
-use super::*;
-
 /// One artefact an Element requires.
 ///
 /// Three fields and no more: an empty `Variant` means "any variant", which is
@@ -15,3 +13,5 @@ pub struct Struct<'a> {
 
 	pub Variant:&'a str,
 }
+
+use super::*;

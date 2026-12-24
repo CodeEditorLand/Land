@@ -9,10 +9,6 @@
 //!
 //! - Two digests and two hex samples only.
 
-use Projective::File::Digest_Of::Fn as Digest_Of;
-
-use Projective::File::Hex::Fn as Hex;
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -29,3 +25,7 @@ fn Fn() {
 
 	assert_eq!(Hex(&[0x00, 0x0A, 0xFF]), "000aff");
 }
+
+use Projective::File::Digest_Of::Fn as Digest_Of;
+
+use Projective::File::Hex::Fn as Hex;

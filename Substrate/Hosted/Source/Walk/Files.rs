@@ -12,8 +12,6 @@
 //!   reports walk errors.
 //! - An extension is compared without the leading dot.
 
-use std::path::{Path, PathBuf};
-
 /// Recursively lists files under `Dir`, optionally keeping one extension.
 pub fn Fn(Dir:&Path, Extension:Option<&str>) -> Vec<PathBuf> {
 	match Extension {
@@ -22,3 +20,5 @@ pub fn Fn(Dir:&Path, Extension:Option<&str>) -> Vec<PathBuf> {
 		None => super::FilesAny::Fn(Dir, &[]),
 	}
 }
+
+use std::path::{Path, PathBuf};

@@ -9,12 +9,6 @@
 //!
 //! - A lexeme call that remains after 16 passes is refused.
 
-use bbtree::unsync::BBTreeMap;
-use proc_macro2::TokenStream as Stream;
-use Lexical::Pipeline::Table::Struct as Table;
-
-use crate::{Global, Provider::Provider};
-
 /// Expand one authored source string with a build-time provider for `Bind`.
 pub fn Fn(
 	Source:&str,
@@ -63,3 +57,9 @@ pub fn Fn(
 
 	Ok(Working.to_string())
 }
+
+use bbtree::unsync::BBTreeMap;
+use proc_macro2::TokenStream as Stream;
+use Lexical::Pipeline::Table::Struct as Table;
+
+use crate::{Global, Provider::Provider};

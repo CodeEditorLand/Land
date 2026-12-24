@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::Subscription::Derive
 
-use super::*;
-
 /// Derive the `Cfg` subscriptions mechanically: one per compiled capability
 /// (`land_cap_<Feature>` on rail `Capability/<ID>`), plus the authored
 /// non-`Cfg` rows (projection subscribers and the like).
@@ -32,3 +30,5 @@ pub fn Fn(Capabilities:&[crate::Contract::Capability::Type]) -> Vec<Type> {
 
 	Out
 }
+
+use super::*;

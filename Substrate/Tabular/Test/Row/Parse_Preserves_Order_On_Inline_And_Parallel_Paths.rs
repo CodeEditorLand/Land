@@ -1,12 +1,5 @@
 //! # Tabular::Test::Row::Parse_Preserves_Order_On_Inline_And_Parallel_Paths
 
-use redb::{ReadableDatabase, ReadableTable};
-use serde::Serialize;
-use Tabular::Storage::{Open, Row, Table};
-
-use crate::Support::Scratch::Fn as Scratch;
-use crate::Support::Item::Struct as Item;
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -40,3 +33,10 @@ fn Fn() {
 		Expected
 	);
 }
+
+use redb::{ReadableDatabase, ReadableTable};
+use serde::Serialize;
+use Tabular::Storage::{Open, Row, Table};
+
+use crate::Support::Scratch::Fn as Scratch;
+use crate::Support::Item::Struct as Item;

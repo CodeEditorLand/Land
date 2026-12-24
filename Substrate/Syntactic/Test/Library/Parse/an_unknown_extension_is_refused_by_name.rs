@@ -1,9 +1,5 @@
 //! # Syntactic::Test::Library::an_unknown_extension_is_refused_by_name
 
-use std::path::Path;
-
-use crate::Support::Walk::Fn as Walk;
-
 #[test]
 fn Fn() {
 	let At =
@@ -17,3 +13,7 @@ fn Fn() {
 
 	assert_eq!(Fault, Syntactic::Fault::Enum::Unknown(String::from("zzz")));
 }
+
+use std::path::Path;
+
+use crate::Support::Walk::Fn as Walk;

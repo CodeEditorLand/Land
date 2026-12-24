@@ -10,8 +10,6 @@
 //!
 //! - Private to `Tree`; refuses unreadable directories with their path.
 
-use std::{fs, path::{Path, PathBuf}};
-
 /// Collect every file under `Root` (Rust and assets).
 pub(super) fn Fn(
 	Root:&Path,
@@ -66,3 +64,5 @@ pub(super) fn Fn(
 
 	Ok(())
 }
+
+use std::{fs, path::{Path, PathBuf}};

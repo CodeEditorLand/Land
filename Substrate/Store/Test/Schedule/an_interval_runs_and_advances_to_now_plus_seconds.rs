@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `an_interval_runs_and_advances_to_now_plus_seconds` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Schedule;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Schedule::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("every");
@@ -37,3 +32,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Schedule;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Flow::Schedule::Row::Fn as Row;

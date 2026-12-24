@@ -1,5 +1,10 @@
 //! # Lexical::Lexeme::Piece::Token::Leaf::Is_Literal: Is_Literal
 
+impl super::Struct {
+	/// Whether the leaf spells a literal.
+	pub fn Is_Literal(&self) -> bool { self.Kind == Kind::Literal }
+}
+
 use proc_macro2::{
 	Delimiter as Pm_Delimiter,
 	Group as Pm_Group,
@@ -12,8 +17,3 @@ use proc_macro2::{
 };
 
 use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
-
-impl super::Struct {
-	/// Whether the leaf spells a literal.
-	pub fn Is_Literal(&self) -> bool { self.Kind == Kind::Literal }
-}

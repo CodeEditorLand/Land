@@ -9,8 +9,6 @@
 //!
 //! - Requires exactly eight fields and a valid word and ID.
 
-use super::Struct;
-
 impl Struct {
 	/// Parse one record from its tab-separated line.
 	pub fn Parse(Text:&str) -> Option<Self> {
@@ -34,3 +32,5 @@ impl Struct {
 		Some(Out)
 	}
 }
+
+use super::Struct;

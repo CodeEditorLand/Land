@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `a_hook_with_an_unknown_phase_is_refused` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Hook;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Hook::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("refuse");
@@ -21,3 +16,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Hook;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Flow::Hook::Row::Fn as Row;

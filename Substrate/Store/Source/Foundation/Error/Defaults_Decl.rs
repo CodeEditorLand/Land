@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Error::Defaults_Decl
 
-use super::*;
-
 pub(super) fn Fn() -> Vec<Type> {
 	vec![
 		Row::Fn(
@@ -94,3 +92,5 @@ pub(super) fn Fn() -> Vec<Type> {
 		),
 	]
 }
+
+use super::*;

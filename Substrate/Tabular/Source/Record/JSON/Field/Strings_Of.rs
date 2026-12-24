@@ -1,11 +1,5 @@
 //! # Tabular::Record::JSON::Field::Strings_Of: Strings_Of
 
-use bbtree::unsync::BBTreeMap;
-use serde::Serialize;
-use serde_json::Value;
-
-use crate::Record::JSON::Encode::Text::Fn as Text;
-
 /// The strings of an array value, empty when not an array.
 pub fn Fn(Value:&Value) -> Vec<String> {
 	Value
@@ -18,3 +12,9 @@ pub fn Fn(Value:&Value) -> Vec<String> {
 		})
 		.unwrap_or_default()
 }
+
+use bbtree::unsync::BBTreeMap;
+use serde::Serialize;
+use serde_json::Value;
+
+use crate::Record::JSON::Encode::Text::Fn as Text;

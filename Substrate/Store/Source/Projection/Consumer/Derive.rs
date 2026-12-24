@@ -1,7 +1,5 @@
 //! # LibraryStore::Projection::Consumer::Derive
 
-use super::*;
-
 /// Derive the consumer rows from the service rows and the references map: one
 /// row per referrer module (the declaring module itself excluded), with the
 /// context taken from the referrer's path.
@@ -45,3 +43,5 @@ pub fn Fn(
 
 	Out
 }
+
+use super::*;

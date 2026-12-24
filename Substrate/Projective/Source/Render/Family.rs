@@ -9,8 +9,6 @@
 //!
 //! - Reads the family descriptor only; no store access.
 
-use Tabular::Record::Descriptor::Struct as Descriptor;
-
 /// Render one family's rows as a table using the family's field list and title.
 pub fn Fn(
 	Element:&str,
@@ -36,3 +34,5 @@ pub fn Fn(
 
 	super::super::Cells::Render_Cells::Fn(Element, Family.Title, Revision, &Headers, &Table)
 }
+
+use Tabular::Record::Descriptor::Struct as Descriptor;

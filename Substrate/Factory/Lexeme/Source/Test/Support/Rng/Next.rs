@@ -5,8 +5,6 @@
 //! - `Next() -> u64`: the next 33-bit value of the linear congruential
 //!   sequence.
 
-use super::Struct;
-
 impl Struct {
 	/// The next 33-bit value of the sequence.
 	pub fn Next(&mut self) -> u64 {
@@ -18,3 +16,5 @@ impl Struct {
 		self.0 >> 33
 	}
 }
+
+use super::Struct;

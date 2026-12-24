@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Lock::Seal
 
-use super::*;
-
 /// Seal one `Lock` row per variant that has freezes: `{Variant}/Current`
 /// with the freeze count and `Freeze::Set_Digest`.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
@@ -30,3 +28,5 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

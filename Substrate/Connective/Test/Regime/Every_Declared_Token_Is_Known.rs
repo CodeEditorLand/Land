@@ -1,7 +1,5 @@
 //! # Connective::Test::Regime::Every_Declared_Token_Is_Known
 
-use Compositional::Regime;
-
 #[test]
 fn Fn() {
 	for (Axis, Values) in Regime::Axes() {
@@ -16,3 +14,5 @@ fn Fn() {
 
 	assert!(!Regime::TierIPC::Contains("Tauri"));
 }
+
+use Compositional::Regime;

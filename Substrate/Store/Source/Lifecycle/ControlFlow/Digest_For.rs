@@ -1,7 +1,5 @@
 //! # LibraryStore::Lifecycle::ControlFlow::Digest_For
 
-use super::*;
-
 /// SHA-256 over the template's identity, kind, steps, ports, args and site.
 pub fn Fn(Each:&Type) -> String {
 	Operational::Seal::Digest::Fn(&[
@@ -13,3 +11,5 @@ pub fn Fn(Each:&Type) -> String {
 		&Each.Site,
 	])
 }
+
+use super::*;

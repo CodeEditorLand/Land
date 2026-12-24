@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `handlers_equal_the_non_retire_hooks_of_the_export_port_in_order` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Port = LibraryStore::Workflow::Port::Defaults()
@@ -26,3 +24,5 @@ fn Fn() {
 		"Handlers is the non-retire hooks of Procedure/Export in port order"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

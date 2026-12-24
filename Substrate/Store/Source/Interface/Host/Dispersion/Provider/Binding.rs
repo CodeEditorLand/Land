@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Host::Dispersion::Provider::Binding
 
-use super::*;
-
 /// The binding of one port on one provider, or a refusal naming the provider
 /// and the port.
 pub fn Fn(Provider:&Type, Port:&str) -> Result<String, String> {
@@ -16,3 +14,5 @@ pub fn Fn(Provider:&Type, Port:&str) -> Result<String, String> {
 		Provider.ID
 	))
 }
+
+use super::*;

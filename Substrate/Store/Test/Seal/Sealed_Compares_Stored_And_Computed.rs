@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `Sealed_Compares_Stored_And_Computed` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::Mechanism;
-use LibraryStore::Foundation::Seal;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	assert!(Operational::Seal::Sealed::Fn("rule", "R", "abc", "abc").is_ok());
@@ -18,3 +13,8 @@ fn Fn() {
 
 	assert_eq!(Error, "rule `R` digest `abc` != computed `def`");
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::Mechanism;
+use LibraryStore::Foundation::Seal;
+use crate::Support::Shared::Scratch::Fn as Scratch;

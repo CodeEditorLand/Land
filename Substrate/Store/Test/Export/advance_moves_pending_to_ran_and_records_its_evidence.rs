@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `advance_moves_pending_to_ran_and_records_its_evidence` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
-use crate::Support::Interface::Export::Planned::Fn as Planned;
-use crate::Support::Interface::Export::Ran::Fn as Ran;
-
 #[test]
 fn Fn() {
 	let Steps = Planned();
@@ -54,3 +49,8 @@ fn Fn() {
 		assert_eq!(Each, Before, "other steps are untouched");
 	}
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Export::Step::Fn as Step;
+use crate::Support::Interface::Export::Planned::Fn as Planned;
+use crate::Support::Interface::Export::Ran::Fn as Ran;

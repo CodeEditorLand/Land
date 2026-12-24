@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `a_committed_write_appends_a_commitlog_row` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Commitlog;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Commitlog::Entry::Fn as Entry;
-
 #[test]
 fn Fn() {
 	let At = Scratch("commit");
@@ -38,3 +33,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Commitlog;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Flow::Commitlog::Entry::Fn as Entry;

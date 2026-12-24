@@ -15,8 +15,6 @@
 //! - Derives the ownership edge `Tree -> Capability -> Subscription -> Rail ->
 //!   Manifest`.
 
-use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 Family! {
 
 	Tree,
@@ -111,3 +109,4 @@ struct Acc {
 	Menus:u64,
 }
 
+use bbtree::unsync::{BBTreeMap, BBTreeSet};

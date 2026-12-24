@@ -1,7 +1,5 @@
 //! # Syntactic::Test::Summary::count_counts_only_the_requested_kind
 
-use Syntactic::Summary;
-
 #[test]
 fn Fn() {
 	let One = Summary::Type::Struct::New(
@@ -30,3 +28,5 @@ fn Fn() {
 
 	assert_eq!(One.Count("missing"), 0);
 }
+
+use Syntactic::Summary;

@@ -13,8 +13,6 @@
 //! - Marker files are checked with `is_file`; directories do not count.
 //! - Does not walk parents above `<Dir>`.
 
-use std::path::{Path, PathBuf};
-
 /// Resolves the directory holding one of `Markers`: `Dir` itself when any
 /// marker file exists directly under it, else `Dir/Subdir` when any marker
 /// exists there, else `Dir`.
@@ -33,3 +31,5 @@ pub fn Fn(Dir:&Path, Subdir:&str, Markers:&[&str]) -> PathBuf {
 
 	Dir.to_path_buf()
 }
+
+use std::path::{Path, PathBuf};

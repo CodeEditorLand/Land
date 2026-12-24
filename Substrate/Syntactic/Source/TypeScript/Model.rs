@@ -32,9 +32,8 @@
 //!   authored tail survives between generated declarations.
 //! - `Source::Struct::Check`: refuse a duplicate declaration, a patch whose name is
 //!   already bound to a non-value declaration (symbol collision), a duplicate
-//!   generated name and a patch whose value is malformed (schema collision:
-//!   duplicate object keys, or an array whose object elements disagree on their
-//!   key set) (mechanism: `BTreeSet` and `Result`).
+//!   generated name and a patch whose value is malformed (a duplicate object
+//!   key) (mechanism: `BTreeSet` and `Result`).
 //! - `MUST` keep the model free of OXC AST lifetimes so a generator can build
 //!   it from typed Rust facts before any parser runs (mechanism: owned fields).
 //! - `MUST NOT` read files, parse TypeScript or render text; `Machine` owns the

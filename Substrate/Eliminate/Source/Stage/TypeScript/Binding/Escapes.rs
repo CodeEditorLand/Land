@@ -1,8 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Binding::Escapes: whether the read sits in a loop or closure
 
-use oxc_ast::AstKind;
-use oxc_semantic::{AstNodes, NodeId};
-
 /// Whether the read sits inside a loop or a closure below the declaration's
 /// block.
 pub(in crate::Stage::TypeScript) fn Fn<'a>(
@@ -32,3 +29,6 @@ pub(in crate::Stage::TypeScript) fn Fn<'a>(
 
 	true
 }
+
+use oxc_ast::AstKind;
+use oxc_semantic::{AstNodes, NodeId};

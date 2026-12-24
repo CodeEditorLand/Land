@@ -1,7 +1,5 @@
 //! # LibraryStore::Lifecycle::Position::Derive
 
-use super::*;
-
 /// Compute the position rows from the source tables: derived facts vs authored
 /// implementations (routes, capabilities, machines).
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
@@ -36,3 +34,5 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		Row::Fn("events", Events, Events, 0, 0),
 	])
 }
+
+use super::*;

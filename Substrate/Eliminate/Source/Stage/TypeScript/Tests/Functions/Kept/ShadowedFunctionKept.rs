@@ -2,10 +2,6 @@
 //!
 //! shadows is not inlined: the arrow would resolve to the shadow.
 
-use crate::Stage::TypeScript::*;
-
-use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;
-
 #[test]
 fn Fn() {
 	assert!(
@@ -14,3 +10,7 @@ fn Fn() {
 		"shadowed free name in a function body must not inline"
 	);
 }
+
+use crate::Stage::TypeScript::*;
+
+use crate::Stage::TypeScript::Tests::Support::Run::Fn as Run;

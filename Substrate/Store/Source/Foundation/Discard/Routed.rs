@@ -1,9 +1,5 @@
 //! # LibraryStore::Foundation::Discard::Routed: resolve a router's optional outcome
 
-use serde_json::Value;
-
-use super::Unhandled;
-
 /// Resolves a router's optional outcome; `None` is an explicit unhandled error.
 pub fn Fn(
 	Outcome:Option<Result<Value, String>>,
@@ -16,3 +12,7 @@ pub fn Fn(
 		None => Unhandled::Fn(Command),
 	}
 }
+
+use serde_json::Value;
+
+use super::Unhandled;

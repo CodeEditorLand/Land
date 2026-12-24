@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Host::Dispersion::Provider::Digest_For
 
-use super::*;
-
 /// SHA-256 over the provider's identity, bindings, requirements and state.
 pub fn Fn(Each:&Type) -> String {
 	let mut Bindings = Each.Bindings.clone();
@@ -32,3 +30,5 @@ pub fn Fn(Each:&Type) -> String {
 		&Each.State,
 	])
 }
+
+use super::*;

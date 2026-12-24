@@ -5,8 +5,6 @@
 //! - `Texted`, `Digest`, `Locked`, `Spanned`, `Keyed`, `Identified`,
 //!   `Texted_List` and `Keyed_List` emit their expected token templates.
 
-use crate::Test::Support::Expand::Fn as Expand;
-
 #[test]
 fn Fn() {
 	let Texted = Expand(r#"Texted(Param, "commandId", "")"#);
@@ -80,3 +78,5 @@ fn Fn() {
 		"{Keyed_List}"
 	);
 }
+
+use crate::Test::Support::Expand::Fn as Expand;

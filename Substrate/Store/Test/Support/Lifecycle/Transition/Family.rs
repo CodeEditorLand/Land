@@ -4,11 +4,6 @@
 //!
 //! - `Fn` provides the `Family` fixture.
 
-use LibraryStore::Lifecycle::Event;
-use LibraryStore::Lifecycle::StateFamily;
-use LibraryStore::Lifecycle::Transition;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 pub fn Fn(Name:&str, Module:&str, Members:&[&str]) -> StateFamily::Type {
 	StateFamily::Type {
 		Line:1,
@@ -20,3 +15,8 @@ pub fn Fn(Name:&str, Module:&str, Members:&[&str]) -> StateFamily::Type {
 		Name:String::from(Name),
 	}
 }
+
+use LibraryStore::Lifecycle::Event;
+use LibraryStore::Lifecycle::StateFamily;
+use LibraryStore::Lifecycle::Transition;
+use crate::Support::Shared::Scratch::Fn as Scratch;

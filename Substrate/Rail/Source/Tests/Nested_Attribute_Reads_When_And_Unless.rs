@@ -9,10 +9,6 @@
 //!
 //! - Three attribute shapes only.
 
-use proc_macro2::TokenStream as TokenStream2;
-
-use crate::Nested_Attribute::Fn as Nested_Attribute;
-
 #[test]
 fn Fn() {
 	let When:TokenStream2 = quote::quote! { Rail::when("Capability/Window") };
@@ -34,3 +30,7 @@ fn Fn() {
 
 	assert_eq!(Nested_Attribute(&Other), Ok(None));
 }
+
+use proc_macro2::TokenStream as TokenStream2;
+
+use crate::Nested_Attribute::Fn as Nested_Attribute;

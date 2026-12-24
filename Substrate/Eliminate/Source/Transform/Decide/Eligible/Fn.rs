@@ -1,12 +1,5 @@
 //! # Eliminate::Transform::Decide::Eligible::Fn: every eligible binding in a block
 
-use crate::Contract::Options;
-use crate::Transform::Analyze::{Count, Live, Safe, Splice};
-use crate::Transform::Decide::Collect;
-use crate::Transform::Locate::{Find, Site};
-
-use super::Struct;
-
 /// Every eligible binding in `Block`, in statement order.
 pub fn Fn(Block:&syn::Block, Options:&Options::Struct) -> Vec<Struct> {
 	let Candidates = Collect::Fn(Block, Options.InlineComments);
@@ -123,3 +116,10 @@ pub fn Fn(Block:&syn::Block, Options:&Options::Struct) -> Vec<Struct> {
 
 	Found
 }
+
+use crate::Contract::Options;
+use crate::Transform::Analyze::{Count, Live, Safe, Splice};
+use crate::Transform::Decide::Collect;
+use crate::Transform::Locate::{Find, Site};
+
+use super::Struct;

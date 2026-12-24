@@ -4,12 +4,12 @@
 //!
 //! - `Recursor<u32>::Apply` returns `Fact * 2`.
 
-use Kernel::Recursor::Recursor;
-
-use super::Struct;
-
 impl Recursor<u32> for Struct {
 	type Out = u32;
 
 	fn Apply(&self, Fact:u32) -> u32 { Fact * 2 }
 }
+
+use Kernel::Recursor::Recursor;
+
+use super::Struct;

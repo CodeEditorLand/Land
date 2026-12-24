@@ -1,7 +1,5 @@
 //! # Build::Build::Emit_Watch_Env: Build::Emit_Watch_Env
 
-use super::Struct as Build;
-
 impl Build {
 	/// Print a single `rerun-if-env-changed` directive through the one
 	/// renderer.
@@ -13,3 +11,5 @@ impl Build {
 		Directives.Emit()
 	}
 }
+
+use super::Struct as Build;

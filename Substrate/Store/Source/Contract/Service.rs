@@ -14,10 +14,6 @@
 //! - The store owns record and table; the mechanism is producer knowledge
 //!   passed in with the write.
 
-use std::path::Path;
-
-use Tabular::Storage::Table;
-
 /// How the container resolves a service: the derivation behind the key.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Resolution {
@@ -116,3 +112,6 @@ Family! {
 #[path = "Service/Write_With.rs"]
 pub mod Write_With;
 
+use std::path::Path;
+
+use Tabular::Storage::Table;

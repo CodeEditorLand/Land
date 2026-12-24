@@ -9,8 +9,6 @@
 //!
 //! - Runs inside the caller's transaction (`Family::Txn`).
 
-use std::path::Path;
-
 /// Seal and write the Lock rows.
 pub fn Fn(Store:&Path) -> Result<String, String> {
 	let Rows = crate::Build::Lock::Seal::Fn(Store)?;
@@ -19,3 +17,5 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	Ok(format!("derive Lock::Write -> {Count} lock(s)"))
 }
+
+use std::path::Path;

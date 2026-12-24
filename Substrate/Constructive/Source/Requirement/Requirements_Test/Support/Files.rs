@@ -1,12 +1,5 @@
 //! # Constructive::Requirement::Requirements_Test::Support::Files
 
-use std::path::{Path, PathBuf};
-use Store::Build::Model;
-use crate::Requirement::Declaration::Records::Fn as Records;
-use crate::Requirement::Declaration::Table::Spec::Const as Spec;
-
-use crate::Requirement::Requirements_Test::Support::StoreLock::Fn as Store_Lock;
-
 pub fn Fn(Root:&Path, Out:&mut Vec<std::path::PathBuf>) {
 	let Ok(Entries) = std::fs::read_dir(Root) else {
 		return;
@@ -34,3 +27,10 @@ pub fn Fn(Root:&Path, Out:&mut Vec<std::path::PathBuf>) {
 		}
 	}
 }
+
+use std::path::{Path, PathBuf};
+use Store::Build::Model;
+use crate::Requirement::Declaration::Records::Fn as Records;
+use crate::Requirement::Declaration::Table::Spec::Const as Spec;
+
+use crate::Requirement::Requirements_Test::Support::StoreLock::Fn as Store_Lock;

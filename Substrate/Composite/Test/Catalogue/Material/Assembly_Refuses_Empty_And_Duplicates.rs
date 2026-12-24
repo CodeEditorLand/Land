@@ -1,23 +1,5 @@
 //! # Composite::Test::Catalogue::Assembly_Refuses_Empty_And_Duplicates
 
-use Composite::{
-	Foundation::{
-		Coordinate::Coordinate::Struct as Coordinate,
-		Delta::Delta::Enum as Delta,
-		Seal,
-	},
-	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
-	Structure::Level::Level::Enum as Level,
-	Vocabulary::{
-		Catalogue::{self, Division::Enum as Division},
-		Predicate::{
-			Compose::{All, Any, Not},
-			Contract::Predicate::Trait as Predicate,
-			Match::{Contains, Equals, Prefix, Suffix},
-		},
-	},
-};
-
 #[test]
 fn Fn() {
 	assert!(Assembly::New("").Material("Seal").Check().is_err());
@@ -70,3 +52,21 @@ fn Fn() {
 
 	assert_eq!(Assembly::Parse("Core|m:Seal|a:|r:|"), None);
 }
+
+use Composite::{
+	Foundation::{
+		Coordinate::Coordinate::Struct as Coordinate,
+		Delta::Delta::Enum as Delta,
+		Seal,
+	},
+	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
+	Structure::Level::Level::Enum as Level,
+	Vocabulary::{
+		Catalogue::{self, Division::Enum as Division},
+		Predicate::{
+			Compose::{All, Any, Not},
+			Contract::Predicate::Trait as Predicate,
+			Match::{Contains, Equals, Prefix, Suffix},
+		},
+	},
+};

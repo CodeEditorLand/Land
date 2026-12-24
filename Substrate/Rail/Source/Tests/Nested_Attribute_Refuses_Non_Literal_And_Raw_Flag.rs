@@ -9,10 +9,6 @@
 //!
 //! - Three refusal shapes only.
 
-use proc_macro2::TokenStream as TokenStream2;
-
-use crate::Nested_Attribute::Fn as Nested_Attribute;
-
 #[test]
 fn Fn() {
 	let NonLiteral:TokenStream2 = quote::quote! { Rail::when(Window) };
@@ -37,3 +33,7 @@ fn Fn() {
 		Err(String::from("expected a `Capability/<Name>` path"))
 	);
 }
+
+use proc_macro2::TokenStream as TokenStream2;
+
+use crate::Nested_Attribute::Fn as Nested_Attribute;

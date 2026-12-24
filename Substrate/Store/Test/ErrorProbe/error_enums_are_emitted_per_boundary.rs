@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `error_enums_are_emitted_per_boundary` case as authored.
 
-use LibraryStore::Build::Emit;
-
 #[test]
 fn Fn() {
 	let Errors = LibraryStore::Foundation::Error::Defaults();
@@ -37,3 +35,5 @@ fn Fn() {
 
 	assert_eq!(Text, Again);
 }
+
+use LibraryStore::Build::Emit;

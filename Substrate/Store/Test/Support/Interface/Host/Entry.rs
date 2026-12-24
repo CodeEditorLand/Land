@@ -4,8 +4,6 @@
 //!
 //! - `Fn` provides the `Entry` fixture.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 /// One host entry row.
 pub fn Fn(
 	Host:&str,
@@ -23,3 +21,5 @@ pub fn Fn(
 		To:String::from(To),
 	}
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

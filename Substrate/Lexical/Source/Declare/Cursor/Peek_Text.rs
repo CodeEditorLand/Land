@@ -1,7 +1,5 @@
 //! # Lexical::Declare::Cursor::Peek_Text: Peek_Text
 
-use crate::Lexeme::Piece::Enum as Piece;
-
 impl<'a> super::Struct<'a> {
 	/// Whether the next piece is a leaf with this exact text.
 	pub fn Peek_Text(&mut self, Text:&str) -> bool {
@@ -12,3 +10,5 @@ impl<'a> super::Struct<'a> {
 		}
 	}
 }
+
+use crate::Lexeme::Piece::Enum as Piece;

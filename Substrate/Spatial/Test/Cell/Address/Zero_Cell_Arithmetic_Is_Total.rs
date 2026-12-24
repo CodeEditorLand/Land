@@ -1,5 +1,21 @@
 //! # Spatial::Test::Cell::Zero_Cell_Arithmetic_Is_Total
 
+#[test]
+fn Fn() {
+	assert!(!Contains(0, Root));
+
+	assert!(!Contains(Root, 0));
+
+	assert!(!Contains(0, 0));
+
+	assert_eq!(
+		Range(0),
+		(String::from("0000000000000000"), String::from("0000000000000000"))
+	);
+
+	assert_eq!(Key(0), "0000000000000000");
+}
+
 use Spatial::Cell::Address::{
 	Face::Fn as Face,
 	Key::Fn as Key,
@@ -30,19 +46,3 @@ use Spatial::Cell::Tree::{
 };
 
 use crate::Support::Root::Const as Root;
-
-#[test]
-fn Fn() {
-	assert!(!Contains(0, Root));
-
-	assert!(!Contains(Root, 0));
-
-	assert!(!Contains(0, 0));
-
-	assert_eq!(
-		Range(0),
-		(String::from("0000000000000000"), String::from("0000000000000000"))
-	);
-
-	assert_eq!(Key(0), "0000000000000000");
-}

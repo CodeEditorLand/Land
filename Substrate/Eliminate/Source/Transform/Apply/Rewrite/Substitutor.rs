@@ -1,7 +1,5 @@
 //! # Eliminate::Transform::Apply::Rewrite::Substitutor: the visitor that replaces one identifier
 
-use syn::Expr;
-
 /// The visitor that replaces one identifier with one expression.
 pub(super) struct Struct<'a> {
 	/// The identifier to replace.
@@ -32,3 +30,5 @@ pub(super) struct Struct<'a> {
 mod Substitute_Tokens;
 
 mod VisitMut;
+
+use syn::Expr;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Host::Declaration::Contract::Defaults_Decl
 
-use super::*;
-
 /// The declared host contract: one row naming the platform ports.
 pub(super) fn Fn() -> Vec<Type> {
 	let Operations:Vec<String> =
@@ -21,3 +19,5 @@ pub(super) fn Fn() -> Vec<Type> {
 
 	vec![Row]
 }
+
+use super::*;

@@ -1,13 +1,5 @@
 //! # Constructive::Requirement::Requirements_Test::build_spec_declarations_are_complete_and_unique
 
-use std::path::{Path, PathBuf};
-use Store::Build::Model;
-use crate::Requirement::Declaration::Records::Fn as Records;
-use crate::Requirement::Declaration::Table::Spec::Const as Spec;
-
-use crate::Requirement::Requirements_Test::Support::StoreLock::Fn as Store_Lock;
-use crate::Requirement::Requirements_Test::Support::Files::Fn as Files;
-
 #[test]
 fn Fn() {
 	let mut Seen = std::collections::BTreeSet::new();
@@ -42,3 +34,11 @@ fn Fn() {
 		"every declared spec with a subject and a gate is projected"
 	);
 }
+
+use std::path::{Path, PathBuf};
+use Store::Build::Model;
+use crate::Requirement::Declaration::Records::Fn as Records;
+use crate::Requirement::Declaration::Table::Spec::Const as Spec;
+
+use crate::Requirement::Requirements_Test::Support::StoreLock::Fn as Store_Lock;
+use crate::Requirement::Requirements_Test::Support::Files::Fn as Files;

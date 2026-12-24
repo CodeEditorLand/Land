@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `The_Projection_Id_Is_Template_Slash_Selection` case as authored.
 
-use std::path::Path;
-use LibraryStore::Lifecycle::ControlFlow;
-use LibraryStore::Lifecycle::FlowProjection;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -16,3 +11,8 @@ fn Fn() {
 		"ControlFlow/Boot.Advance/Desktop"
 	);
 }
+
+use std::path::Path;
+use LibraryStore::Lifecycle::ControlFlow;
+use LibraryStore::Lifecycle::FlowProjection;
+use crate::Support::Shared::Scratch::Fn as Scratch;

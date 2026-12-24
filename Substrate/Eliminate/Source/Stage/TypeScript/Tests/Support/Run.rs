@@ -1,7 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Tests::Support::Run: Run the script inliner on one TypeScript snippet.
 
-use crate::Stage::TypeScript::*;
-
 pub fn Fn(Source:&str) -> Option<String> {
 	crate::Stage::TypeScript::Fn::Fn(
 		Source,
@@ -11,3 +9,5 @@ pub fn Fn(Source:&str) -> Option<String> {
 	.expect("transform")
 	.0
 }
+
+use crate::Stage::TypeScript::*;

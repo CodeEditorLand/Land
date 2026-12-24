@@ -16,9 +16,6 @@
 //! - Folding happens at compile time.
 //! - A shape that folds into itself, or deeper than 64.
 
-use crate::Declare::Block::Declaration::Struct as Declaration;
-use crate::Declare::Index::Struct as Index;
-
 pub mod Argument;
 
 pub mod Compose;
@@ -50,3 +47,6 @@ pub struct Struct<'a> {
 	/// Name-to-declaration lookup built once for this block.
 	pub Lookup:Index<'a>,
 }
+
+use crate::Declare::Block::Declaration::Struct as Declaration;
+use crate::Declare::Index::Struct as Index;

@@ -1,23 +1,5 @@
 //! # Composite::Test::Round::Coordinate_Parses_And_Joins
 
-use Composite::{
-	Foundation::{
-		Coordinate::Coordinate::Struct as Coordinate,
-		Delta::Delta::Enum as Delta,
-		Seal,
-	},
-	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
-	Structure::Level::Level::Enum as Level,
-	Vocabulary::{
-		Catalogue::Division::Enum as Division,
-		Predicate::{
-			Compose::Not,
-			Contract::Predicate::Trait as Predicate,
-			Match::{Contains, Equals, Prefix},
-		},
-	},
-};
-
 #[test]
 fn Fn() {
 	let Root = Coordinate::Parse("/Core/");
@@ -38,3 +20,21 @@ fn Fn() {
 
 	assert!(Coordinate::New(Vec::new()).Is_Root());
 }
+
+use Composite::{
+	Foundation::{
+		Coordinate::Coordinate::Struct as Coordinate,
+		Delta::Delta::Enum as Delta,
+		Seal,
+	},
+	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
+	Structure::Level::Level::Enum as Level,
+	Vocabulary::{
+		Catalogue::Division::Enum as Division,
+		Predicate::{
+			Compose::Not,
+			Contract::Predicate::Trait as Predicate,
+			Match::{Contains, Equals, Prefix},
+		},
+	},
+};

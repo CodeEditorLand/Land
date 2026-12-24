@@ -9,8 +9,6 @@
 //!
 //! - Temp directory only; no store or repository files are touched.
 
-use std::path::PathBuf;
-
 #[path = "Scratch/Drop.rs"]
 pub mod Drop;
 
@@ -23,3 +21,5 @@ pub mod Path;
 pub(super) struct Struct {
 	pub(super) Root:PathBuf,
 }
+
+use std::path::PathBuf;

@@ -1,10 +1,5 @@
 //! # Syntactic::TypeScript::Model::Declare::Type_Decl: Type_Decl
 
-use std::collections::BTreeSet;
-
-use crate::TypeScript::Model::Type::Enum as Type;
-use crate::TypeScript::Model::Declare::Type_Member::Struct as Type_Member;
-
 /// One typed `type` alias or `interface` declaration.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
@@ -21,3 +16,8 @@ pub struct Struct {
 	/// interface.
 	pub Alias:Option<Type>,
 }
+
+use std::collections::BTreeSet;
+
+use crate::TypeScript::Model::Type::Enum as Type;
+use crate::TypeScript::Model::Declare::Type_Member::Struct as Type_Member;

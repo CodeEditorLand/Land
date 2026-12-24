@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `a_procedure_schedule_runs_outside_the_reducer_transaction` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Schedule;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Schedule::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("procedure");
@@ -29,3 +24,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Schedule;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Flow::Schedule::Row::Fn as Row;

@@ -1,5 +1,13 @@
 //! # Connective::Test::Match_Arms::Support::LandRoot
 
+pub fn Fn() -> PathBuf {
+	let Manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
+	Manifest
+		.join("../..")
+		.canonicalize()
+		.unwrap_or_else(|_| Manifest.join("../.."))
+}
+
 use std::path::{Path, PathBuf};
 use bbtree::unsync::BBTreeMap;
 
@@ -17,11 +25,3 @@ use crate::Support::Check::MatchingClose::Fn as Matching_Close;
 use crate::Support::Scan::Tokenize::Fn as Tokenize;
 use crate::Support::Scan::WalkRustFiles::Fn as Walk_Rust_Files;
 use crate::Support::Contract::Allowlisted::Const as Allowlisted;
-
-pub fn Fn() -> PathBuf {
-	let Manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
-	Manifest
-		.join("../..")
-		.canonicalize()
-		.unwrap_or_else(|_| Manifest.join("../.."))
-}

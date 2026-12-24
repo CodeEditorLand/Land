@@ -1,10 +1,5 @@
 //! # Compositional::Test::parse_refuses_control_characters
 
-use crate::Graph::{
-	Structure::Connection::Struct as Connection,
-	Vocabulary::{Edge::Enum as Edge, Node::Enum as Node},
-};
-
 #[test]
 fn Fn() {
 	for Name in ["a\tb", "a\nb", "a\rb"] {
@@ -15,3 +10,8 @@ fn Fn() {
 		);
 	}
 }
+
+use crate::Graph::{
+	Structure::Connection::Struct as Connection,
+	Vocabulary::{Edge::Enum as Edge, Node::Enum as Node},
+};

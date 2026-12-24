@@ -13,9 +13,6 @@
 //! - Refuses the first non-string entry; later entries are not inspected.
 //! - Does not report the offending index.
 
-use bbtree::unsync::BBTreeSet;
-use serde_json::Value;
-
 /// Validated `surfaces` extraction: a missing `surfaces` array or a non-string
 /// entry refuses with the canonical message.
 pub fn Fn(Value:&Value) -> Result<BBTreeSet<String>, String> {
@@ -38,3 +35,6 @@ pub fn Fn(Value:&Value) -> Result<BBTreeSet<String>, String> {
 
 	Ok(Out)
 }
+
+use bbtree::unsync::BBTreeSet;
+use serde_json::Value;

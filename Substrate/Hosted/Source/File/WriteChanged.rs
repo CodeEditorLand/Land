@@ -12,10 +12,10 @@
 //!
 //! - Reports change by byte comparison; it does not compare mtimes.
 
-use std::path::Path;
-
 /// Creates parent directories and writes `Text` to `Path` when the bytes
 /// differ; answers whether the file changed.
 pub fn Fn(Path:&Path, Text:&str) -> Result<bool, String> {
 	super::WriteChangedBytes::Fn(Path, Text.as_bytes())
 }
+
+use std::path::Path;

@@ -1,14 +1,5 @@
 //! # Environment::Parse::Apply_Strict: Apply_Strict
 
-use std::path::{Path, PathBuf};
-
-use bbtree::unsync::{BBTreeMap, BBTreeSet};
-use quote::quote;
-
-use crate::Build::Build::Struct as Build;
-
-use crate::Environment::Parse::Parse_Line_Strict::Fn as Parse_Line_Strict;
-
 pub(in crate::Environment) fn Fn(
 	Resolved:&mut BBTreeMap<String, String>,
 
@@ -25,3 +16,12 @@ pub(in crate::Environment) fn Fn(
 
 	Ok(())
 }
+
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
+use quote::quote;
+
+use crate::Build::Build::Struct as Build;
+
+use crate::Environment::Parse::Parse_Line_Strict::Fn as Parse_Line_Strict;

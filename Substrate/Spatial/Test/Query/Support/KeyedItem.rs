@@ -1,5 +1,15 @@
 //! # Spatial::Test::Query::Support::KeyedItem
 
+#[derive(Debug)]
+pub struct Struct {
+	pub Key:String,
+
+	pub Value:String,
+}
+
+#[path = "KeyedItem/ImplKeyedRow.rs"]
+pub mod ImplKeyedRow;
+
 use Spatial::{
 	Cell::{
 		Address::Key::Fn as Key,
@@ -22,13 +32,3 @@ use crate::Support::Row::Fn as Row;
 use crate::Support::Link::Fn as Link;
 use crate::Support::Keyed::Fn as Keyed;
 use crate::Support::IDs::Fn as IDs;
-
-#[derive(Debug)]
-pub struct Struct {
-	pub Key:String,
-
-	pub Value:String,
-}
-
-#[path = "KeyedItem/ImplKeyedRow.rs"]
-pub mod ImplKeyedRow;

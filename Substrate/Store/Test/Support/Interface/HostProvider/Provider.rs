@@ -4,13 +4,13 @@
 //!
 //! - `Fn` provides the `Provider` fixture.
 
-use std::path::Path;
-use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 pub fn Fn() -> Host::Dispersion::Provider::Type {
 	Host::Dispersion::Provider::Defaults()
 		.into_iter()
 		.next()
 		.expect("the Tauri provider is declared")
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Host;
+use crate::Support::Shared::Scratch::Fn as Scratch;

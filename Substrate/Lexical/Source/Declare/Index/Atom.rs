@@ -1,9 +1,5 @@
 //! # Lexical::Declare::Index::Atom: Atom
 
-use bbtree::unsync::BBTreeMap;
-
-use crate::Declare::Block::Declaration::Struct as Declaration;
-
 impl<'a> super::Struct<'a> {
 	/// Find an atom by name and argument arity.
 	pub fn Atom(&self, Name:&str, Arity:usize) -> Option<&'a Declaration> {
@@ -12,3 +8,7 @@ impl<'a> super::Struct<'a> {
 		})
 	}
 }
+
+use bbtree::unsync::BBTreeMap;
+
+use crate::Declare::Block::Declaration::Struct as Declaration;

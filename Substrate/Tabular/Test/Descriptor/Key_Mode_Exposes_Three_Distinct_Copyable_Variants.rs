@@ -1,16 +1,5 @@
 //! # Tabular::Test::Descriptor::Key_Mode_Exposes_Three_Distinct_Copyable_Variants
 
-use std::path::Path;
-use redb::TableHandle;
-use Tabular::Record::Descriptor::{Key_Mode::Enum as Key_Mode, Struct as Descriptor};
-
-use crate::Support::Count::Fn as Count;
-use crate::Support::IDs::Fn as IDs;
-use crate::Support::Rows::Fn as Rows;
-use crate::Support::Eval::Fn as Eval;
-use crate::Support::Consistent::Fn as Consistent;
-use crate::Support::Fixture::Fn as Fixture;
-
 #[test]
 fn Fn() {
 	let Full_Mode = Key_Mode::Full;
@@ -35,3 +24,14 @@ fn Fn() {
 
 	assert!(format!("{No_Keys:?}").contains("None"));
 }
+
+use std::path::Path;
+use redb::TableHandle;
+use Tabular::Record::Descriptor::{Key_Mode::Enum as Key_Mode, Struct as Descriptor};
+
+use crate::Support::Count::Fn as Count;
+use crate::Support::IDs::Fn as IDs;
+use crate::Support::Rows::Fn as Rows;
+use crate::Support::Eval::Fn as Eval;
+use crate::Support::Consistent::Fn as Consistent;
+use crate::Support::Fixture::Fn as Fixture;

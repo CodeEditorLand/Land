@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `routed_routes_become_dispatch_arms` case as authored.
 
-use LibraryStore::Build::Emit;
-
 #[test]
 fn Fn() {
 	let Routes = LibraryStore::Contract::Route::Defaults();
@@ -58,3 +56,5 @@ fn Fn() {
 		Emit::Route_Dispatch::Fn(&Routes, &Capabilities).expect("emits again")
 	);
 }
+
+use LibraryStore::Build::Emit;

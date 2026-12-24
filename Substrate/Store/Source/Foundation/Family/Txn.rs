@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Family::Txn
 
-use super::*;
-
 /// Run `Work` inside one write transaction: every `Write_Rows` and hook
 /// dispatch inside joins the same transaction; `Ok` commits, `Err` drops the
 /// transaction (redb aborts it) so the whole unit is atomic. A nested call
@@ -59,3 +57,5 @@ pub fn Fn<T>(
 		},
 	}
 }
+
+use super::*;

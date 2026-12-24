@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `Substitution_Is_Reversible_And_Current_Is_Unique` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Host;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::HostOverride::Sub_Row::Fn as Sub_Row;
-
 #[test]
 fn Fn() {
 	let Each = Sub_Row("Tauri-to-GPUI", "Tauri", "GPUI", "Active");
@@ -76,3 +71,8 @@ fn Fn() {
 
 	assert!(Host::Dispersion::Substitution::Validate(Path::new(""), &Bad).is_err());
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Host;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Interface::HostOverride::Sub_Row::Fn as Sub_Row;

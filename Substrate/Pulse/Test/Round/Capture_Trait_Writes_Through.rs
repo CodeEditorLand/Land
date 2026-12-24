@@ -11,14 +11,6 @@
 //!
 //! - Fixed capacity only.
 
-use Evidential::Record::Word::Enum::Enum as Word;
-
-use Pulse::Capture::Null::Struct as Null;
-
-use Pulse::Capture::Ring::Struct as Ring;
-
-use Pulse::Capture::Trait::Trait as Capture;
-
 #[test]
 fn Fn() {
 	let mut Each = Ring::New(4);
@@ -33,3 +25,11 @@ fn Fn() {
 
 	assert!(Each.Is_Empty());
 }
+
+use Evidential::Record::Word::Enum::Enum as Word;
+
+use Pulse::Capture::Null::Struct as Null;
+
+use Pulse::Capture::Ring::Struct as Ring;
+
+use Pulse::Capture::Trait::Trait as Capture;

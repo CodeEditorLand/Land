@@ -13,13 +13,6 @@
 //!
 //! - Line scan, not a parse; the patterns are the fixed list in this file.
 
-use std::path::Path;
-
-use rayon::prelude::*;
-
-use super::super::super::Diagnostic::Struct as Diagnostic;
-use super::super::super::One::Fn as One;
-
 /// Every exit-shaped call resolves to a Terminal row.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let mut Out:Vec<Diagnostic> = Vec::new();
@@ -105,3 +98,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	Ok(Out)
 }
+
+use std::path::Path;
+
+use rayon::prelude::*;
+
+use super::super::super::Diagnostic::Struct as Diagnostic;
+use super::super::super::One::Fn as One;

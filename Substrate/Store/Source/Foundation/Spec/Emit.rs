@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Spec::Emit
 
-use super::*;
-
 /// Render and write `Substrate/Store/Model/Requirement.md`.
 pub fn Fn(CrateDir:&Path, Revision:&str) -> Result<PathBuf, String> {
 	let Row = Record::Fn();
@@ -12,3 +10,5 @@ pub fn Fn(CrateDir:&Path, Revision:&str) -> Result<PathBuf, String> {
 		&Model::Requirement::Fn("Store", Revision, &Row),
 	)
 }
+
+use super::*;

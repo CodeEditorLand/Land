@@ -1,11 +1,5 @@
 //! # Eliminate::Transform::Analyze::Safe::Crossable: a pure read or a chain of pure calls on one
 
-use syn::Expr;
-
-use crate::Transform::Analyze::Splice::PureMethod;
-
-use super::Pure;
-
 /// Whether an expression may be evaluated at a later statement without
 /// changing its value: a pure read, a chain of allowlisted pure method calls
 /// on one (`A.clone()`, `A.as_str().len()`), or a literal container of them.
@@ -28,3 +22,9 @@ pub fn Fn(E:&Expr) -> bool {
 		_ => Pure::Fn(E),
 	}
 }
+
+use syn::Expr;
+
+use crate::Transform::Analyze::Splice::PureMethod;
+
+use super::Pure;

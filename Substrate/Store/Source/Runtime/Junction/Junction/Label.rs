@@ -1,7 +1,5 @@
 //! # LibraryStore::Runtime::Junction::Junction::Label: one junction method
 
-use super::*;
-
 impl Struct {
 	/// The need as one label: `producer/kind`, with the variant constraint
 	/// when one was stated.
@@ -13,3 +11,5 @@ impl Struct {
 		}
 	}
 }
+
+use super::*;

@@ -1,9 +1,5 @@
 //! # Composite::Test::Atlas::Atlas_Builds_Children_And_Depths
 
-use Composite::Structure::Atlas::{Atlas::Struct as Atlas, Node::Struct as Node};
-
-use crate::Support::Sample::Fn as Sample;
-
 #[test]
 fn Fn() {
 	let Each = Sample();
@@ -20,3 +16,7 @@ fn Fn() {
 
 	assert!(Each.Check().is_ok());
 }
+
+use Composite::Structure::Atlas::{Atlas::Struct as Atlas, Node::Struct as Node};
+
+use crate::Support::Sample::Fn as Sample;

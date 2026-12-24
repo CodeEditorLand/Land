@@ -1,10 +1,5 @@
 //! # Eliminate::Transform::Analyze::Splice::Support::Await::AwaitCheck::Visit: the unrelated-await walk
 
-use syn::spanned::Spanned;
-use syn::visit::{self, Visit};
-
-use super::Struct;
-
 impl<'ast> Visit<'ast> for Struct {
 	fn visit_expr_await(&mut self, Node:&'ast syn::ExprAwait) {
 		match self.Found {
@@ -29,3 +24,8 @@ impl<'ast> Visit<'ast> for Struct {
 		}
 	}
 }
+
+use syn::spanned::Spanned;
+use syn::visit::{self, Visit};
+
+use super::Struct;

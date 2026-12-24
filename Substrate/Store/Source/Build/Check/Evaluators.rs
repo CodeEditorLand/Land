@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Check::Evaluators
 
-use super::*;
-
 pub fn Fn() -> Vec<String> {
 	// Derived from the source, not a second hand-kept list: a declared check id
 	// has an evaluator when its literal appears more than once across
@@ -15,3 +13,5 @@ pub fn Fn() -> Vec<String> {
 		.filter(|ID| Source.matches(&format!("\"{ID}\"")).count() >= 2)
 		.collect()
 }
+
+use super::*;

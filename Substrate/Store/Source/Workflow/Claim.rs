@@ -15,12 +15,6 @@
 //!   its own identity.
 //! - No alternate claim source.
 
-use std::path::Path;
-
-use redb::ReadableDatabase;
-use serde::{Deserialize, Serialize};
-use Tabular::Storage::Table;
-
 #[path = "Claim/Key.rs"]
 pub mod Key;
 
@@ -48,3 +42,8 @@ pub struct Type {
 	pub Variant:String,
 }
 
+use std::path::Path;
+
+use redb::ReadableDatabase;
+use serde::{Deserialize, Serialize};
+use Tabular::Storage::Table;

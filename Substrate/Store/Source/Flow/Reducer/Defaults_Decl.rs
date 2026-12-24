@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Reducer::Defaults_Decl: the registered reducer declarations
 
-use super::*;
-
 pub(super) fn Fn() -> Vec<Type> {
 	macro_rules! Rows {
 
@@ -74,3 +72,5 @@ pub(super) fn Fn() -> Vec<Type> {
 		("Freeze::Run", "Store", "Reduce", &["Env", "Freeze", "Connection"], &["Freeze", "Lock", "Reduction"]),
 	}
 }
+
+use super::*;

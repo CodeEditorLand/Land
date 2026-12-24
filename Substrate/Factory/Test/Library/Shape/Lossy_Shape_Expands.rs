@@ -4,9 +4,6 @@
 //!
 //! - `T!(Path |> Lossy)` expands to `to_string_lossy().to_string()`.
 
-use crate::Support::Expand_Only::Fn as Expand_Only;
-use crate::Support::Has::Fn as Has;
-
 #[test]
 fn Fn() {
 	let Out = Expand_Only(
@@ -20,3 +17,6 @@ fn f(Path:&std::path::Path) -> String {
 
 	assert!(Has(&Out, "(Path).to_string_lossy().to_string()"), "{Out}");
 }
+
+use crate::Support::Expand_Only::Fn as Expand_Only;
+use crate::Support::Has::Fn as Has;

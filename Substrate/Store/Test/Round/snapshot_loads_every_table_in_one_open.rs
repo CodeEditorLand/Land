@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `snapshot_loads_every_table_in_one_open` case as authored.
 
-use std::path::Path;
-use redb::{ReadableDatabase, ReadableTable};
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("snapshot");
@@ -32,3 +28,7 @@ fn Fn() {
 
 	assert!(Snapshot.Claims.is_empty());
 }
+
+use std::path::Path;
+use redb::{ReadableDatabase, ReadableTable};
+use crate::Support::Shared::Fixture::Struct as Fixture;

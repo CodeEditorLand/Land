@@ -1,7 +1,5 @@
 //! # LibraryStore::Workflow::Workaround::Stale
 
-use super::*;
-
 /// Workaround rows whose `Obligation` cause is `Closed` while the row is not
 /// `Retired`: the fix landed, so the row and its code must be gone.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<String>, String> {
@@ -32,3 +30,5 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<String>, String> {
 
 	Ok(Out)
 }
+
+use super::*;

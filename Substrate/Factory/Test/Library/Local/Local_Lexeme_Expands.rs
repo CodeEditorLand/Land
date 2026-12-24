@@ -5,10 +5,6 @@
 //! - A compiled local `V!` lexeme expands `Alias_Text` to its method chain and
 //!   removes the `V!` call.
 
-use Factory::Expand;
-
-use crate::Support::Has::Fn as Has;
-
 #[test]
 fn Fn() {
 	let Local = Factory::Local::Compile::Fn(
@@ -55,3 +51,7 @@ fn f(Parameter:&serde_json::Value) -> &str {
 		"{Out}"
 	);
 }
+
+use Factory::Expand;
+
+use crate::Support::Has::Fn as Has;

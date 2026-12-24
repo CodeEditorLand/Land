@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::S2::Family::Cell::Digest_For
 
-use super::*;
-
 pub fn Fn(Each:&Type) -> String {
 	Operational::Seal::Digest::Fn(&[
 		&Each.Cell,
@@ -14,3 +12,5 @@ pub fn Fn(Each:&Type) -> String {
 		&Each.Face.to_string(),
 	])
 }
+
+use super::*;

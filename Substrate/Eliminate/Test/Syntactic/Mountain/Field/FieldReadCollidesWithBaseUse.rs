@@ -2,6 +2,11 @@
 //!
 //! statement moves `A` before reading the field.
 
+#[test]
+fn Fn() {
+	assert_unchanged("fn f() { let X = A.b; g(A, X); }");
+}
+
 use Eliminate::Contract::Options;
 use Eliminate::Transform;
 
@@ -10,8 +15,3 @@ use crate::Support::TransformWith::Fn as transform_with;
 use crate::Support::Norm::Fn as norm;
 use crate::Support::AssertEliminates::Fn as assert_eliminates;
 use crate::Support::AssertUnchanged::Fn as assert_unchanged;
-
-#[test]
-fn Fn() {
-	assert_unchanged("fn f() { let X = A.b; g(A, X); }");
-}

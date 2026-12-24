@@ -1,10 +1,5 @@
 //! # Tabular::Test::Open::Read_Sees_Committed_Rows
 
-use redb::{ReadableDatabase, ReadableTable};
-use Tabular::Storage::{Open, Table};
-
-use crate::Support::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let At = Scratch("read");
@@ -41,3 +36,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use redb::{ReadableDatabase, ReadableTable};
+use Tabular::Storage::{Open, Table};
+
+use crate::Support::Scratch::Fn as Scratch;

@@ -1,9 +1,5 @@
 //! # LibraryStore::Build::Emit::Cell_Token::ImplU64: the cell token for u64
 
-use proc_macro2::TokenStream;
-use quote::quote;
-use super::Trait;
-
 impl Trait for u64 {
 	fn Cell_Token(&self) -> TokenStream {
 		let Literal = proc_macro2::Literal::u64_unsuffixed(*self);
@@ -11,3 +7,7 @@ impl Trait for u64 {
 		quote! { #Literal }
 	}
 }
+
+use proc_macro2::TokenStream;
+use quote::quote;
+use super::Trait;

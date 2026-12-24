@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Connection::Defaults_Decl
 
-use super::*;
-
 /// The declared reducer-to-reducer edges of the freezer pipeline.
 ///
 /// `Freeze::Run` composes the three stages in one transaction: derive the
@@ -45,3 +43,5 @@ pub(super) fn Fn() -> Vec<Type> {
 		},
 	]
 }
+
+use super::*;

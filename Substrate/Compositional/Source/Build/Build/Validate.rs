@@ -1,7 +1,5 @@
 //! # Build::Build::Validate: Build::Validate
 
-use super::Struct as Build;
-
 impl Build {
 	/// Check that no directive field contains a line break or tab.
 	pub fn Validate(&self) -> Result<(), String> {
@@ -59,3 +57,5 @@ impl Build {
 		Ok(())
 	}
 }
+
+use super::Struct as Build;

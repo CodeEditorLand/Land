@@ -1,5 +1,9 @@
 //! # Spatial::Test::Query::Support::LinkItem::ImplLinkRow
 
+impl Spatial::Query::Row::Link_Row::Trait for super::Struct {
+	fn Target(&self) -> &str { &self.Target }
+}
+
 use Spatial::{
 	Cell::{
 		Address::Key::Fn as Key,
@@ -22,7 +26,3 @@ use crate::Support::Row::Fn as Row;
 use crate::Support::Link::Fn as Link;
 use crate::Support::Keyed::Fn as Keyed;
 use crate::Support::IDs::Fn as IDs;
-
-impl Spatial::Query::Row::Link_Row::Trait for super::Struct {
-	fn Target(&self) -> &str { &self.Target }
-}

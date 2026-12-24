@@ -1,7 +1,5 @@
 //! # Eliminate::Stage::TypeScript::Checked: inline single-use bindings with the script guard
 
-use crate::Contract::Options;
-
 /// Inline single-use bindings in one script source, accepting a candidate only
 /// when `Validate` reports no error code with a higher count than the original
 /// had.
@@ -21,3 +19,5 @@ pub fn Fn(
 ) -> crate::Contract::Result::Type<(Option<String>, usize)> {
 	super::Support::Entry::Run::Fn(Source, FilePath, Options, Some(Validate))
 }
+
+use crate::Contract::Options;

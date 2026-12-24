@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `Unknown_Plane_And_Mechanism_Are_Refused` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::Mechanism;
-use LibraryStore::Inventory::Surface;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Inventory::Surface::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let mut Each = Row();
@@ -29,3 +23,9 @@ fn Fn() {
 
 	assert!(Surface::Validate(Path::new(""), &Each).is_err());
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::Mechanism;
+use LibraryStore::Inventory::Surface;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Inventory::Surface::Row::Fn as Row;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Workflow::Port::Lifecycle
 
-use super::*;
-
 /// Derive the procedure's state machine from the port's hooks: `Idle` enters
 /// the first hook's state, the hooks chain in order, the last loops back to the
 /// first (`settle` then `begin`), and every state retires to `Retired`.
@@ -79,3 +77,5 @@ pub fn Fn(Port:&Type) -> Vec<crate::Lifecycle::Machine::Type> {
 
 	Out
 }
+
+use super::*;

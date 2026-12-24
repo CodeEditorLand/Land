@@ -8,11 +8,11 @@
 //!
 //! - Appends in call order; no deduplication.
 
-use super::Struct;
-
 impl Struct {
 	/// Append one record.
 	pub fn Push(&mut self, Record:super::super::Record::Struct) {
 		self.Entries.push(Record);
 	}
 }
+
+use super::Struct;

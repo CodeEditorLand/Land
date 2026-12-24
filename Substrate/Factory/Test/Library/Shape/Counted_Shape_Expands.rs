@@ -4,9 +4,6 @@
 //!
 //! - `Counted` filters then counts, preserving the predicate.
 
-use crate::Support::Expand_Only::Fn as Expand_Only;
-use crate::Support::Has::Fn as Has;
-
 #[test]
 fn Fn() {
 	let Out = Expand_Only(
@@ -15,3 +12,6 @@ fn Fn() {
 
 	assert!(Has(&Out, ".iter().filter(|Each| *Each > 0).count()"), "{Out}");
 }
+
+use crate::Support::Expand_Only::Fn as Expand_Only;
+use crate::Support::Has::Fn as Has;

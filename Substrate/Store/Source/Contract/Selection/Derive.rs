@@ -1,7 +1,5 @@
 //! # LibraryStore::Contract::Selection::Derive
 
-use super::*;
-
 /// Solve the active selection from constraints: the one composition that
 /// provides every required capability id and none of the forbidden ids.
 ///
@@ -95,3 +93,5 @@ pub fn Fn(
 		ID:String::from("Active"),
 	})
 }
+
+use super::*;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Host::Declaration::Contract::Ports
 
-use super::*;
-
 /// The host-neutral ports the core and the templates may call.
 pub const Const:&[&str] = &[
 	"Invoke",
@@ -16,3 +14,5 @@ pub const Const:&[&str] = &[
 	"Env",
 	"Exit",
 ];
+
+use super::*;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Reading::New
 
-use super::*;
-
 /// Build one reading row and compute its digest.
 pub fn Fn(Proposal:&str, Placement:&str, Text:&str) -> Type {
 	let mut Row = Type {
@@ -18,3 +16,5 @@ pub fn Fn(Proposal:&str, Placement:&str, Text:&str) -> Type {
 
 	Row
 }
+
+use super::*;

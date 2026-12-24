@@ -13,10 +13,6 @@
 //!   to the log.
 //! - No unattributed run is evidence.
 
-use std::path::Path;
-
-use Tabular::Storage::Table;
-
 Family! {
 
 	Receipt,
@@ -103,3 +99,7 @@ pub fn Write_With(
 
 	Ok(Count)
 }
+
+use std::path::Path;
+
+use Tabular::Storage::Table;

@@ -1,18 +1,5 @@
 //! # Lexical::Lexeme::Piece::Text::Trim: Trim
 
-use proc_macro2::{
-	Delimiter as Pm_Delimiter,
-	Group as Pm_Group,
-	Literal as Pm_Literal,
-	Punct as Pm_Punct,
-	Spacing as Pm_Spacing,
-	Span,
-	TokenStream as Stream,
-	TokenTree as Pm_Tree,
-};
-
-use crate::Lexeme::Piece::Enum as Piece;
-
 /// Drop leading and trailing trivia from a piece slice.
 pub fn Fn(Pieces:&[Piece]) -> Vec<Piece> {
 	let mut Start = 0usize;
@@ -37,3 +24,16 @@ pub fn Fn(Pieces:&[Piece]) -> Vec<Piece> {
 
 	Pieces[Start..End].to_vec()
 }
+
+use proc_macro2::{
+	Delimiter as Pm_Delimiter,
+	Group as Pm_Group,
+	Literal as Pm_Literal,
+	Punct as Pm_Punct,
+	Spacing as Pm_Spacing,
+	Span,
+	TokenStream as Stream,
+	TokenTree as Pm_Tree,
+};
+
+use crate::Lexeme::Piece::Enum as Piece;

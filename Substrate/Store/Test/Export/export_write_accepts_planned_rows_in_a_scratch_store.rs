@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `export_write_accepts_planned_rows_in_a_scratch_store` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("plan");
@@ -38,3 +35,6 @@ fn Fn() {
 		);
 	}
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Export::Step::Fn as Step;

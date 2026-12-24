@@ -10,8 +10,6 @@
 //!
 //! - Six sample forms only.
 
-use Reactive::Schedule::Interval::Fn as Interval;
-
 #[test]
 fn Fn() {
 	assert_eq!(Interval("Every:60"), Some(60));
@@ -26,3 +24,5 @@ fn Fn() {
 
 	assert_eq!(Interval("Every:"), None);
 }
+
+use Reactive::Schedule::Interval::Fn as Interval;

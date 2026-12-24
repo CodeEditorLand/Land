@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Error::Row
 
-use super::*;
-
 pub(super) fn Fn(
 	ID:&str,
 
@@ -31,3 +29,5 @@ pub(super) fn Fn(
 		When:String::from(When),
 	}
 }
+
+use super::*;

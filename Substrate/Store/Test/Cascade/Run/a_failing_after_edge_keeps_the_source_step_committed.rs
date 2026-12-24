@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `a_failing_after_edge_keeps_the_source_step_committed` case as authored.
 
-use LibraryStore::Flow::Cascade;
-use LibraryStore::Flow::Connection;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Flow::Cascade::Edge::Fn as Edge;
-use crate::Support::Flow::Cascade::Seed::Fn as Seed;
-
 #[test]
 fn Fn() {
 	let At = Scratch("after-fail");
@@ -35,3 +29,9 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use LibraryStore::Flow::Cascade;
+use LibraryStore::Flow::Connection;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Flow::Cascade::Edge::Fn as Edge;
+use crate::Support::Flow::Cascade::Seed::Fn as Seed;

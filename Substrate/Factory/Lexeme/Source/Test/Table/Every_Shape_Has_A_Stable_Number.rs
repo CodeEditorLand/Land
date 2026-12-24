@@ -4,8 +4,6 @@
 //!
 //! - The compiled table's shape IDs are exactly `1..=len`.
 
-use crate::Compile;
-
 #[test]
 fn Fn() {
 	let Table = Compile::Fn::Fn().expect("the shared lexicon compiles");
@@ -16,3 +14,5 @@ fn Fn() {
 
 	assert_eq!(ID_List, (1..=Table.Shape.len() as u16).collect::<Vec<u16>>());
 }
+
+use crate::Compile;

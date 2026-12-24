@@ -1,7 +1,5 @@
 //! # Composite::Vocabulary::Catalogue::Division::Valid_Operation: Division::Valid_Operation
 
-use super::Enum as Division;
-
 impl Division {
 	/// Compile-time check that the Division owns the Operation literal.
 	pub const fn Valid_Operation(self, Operation:&str) -> bool {
@@ -112,3 +110,5 @@ impl Division {
 		}
 	}
 }
+
+use super::Enum as Division;

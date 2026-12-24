@@ -6,8 +6,6 @@
 //!   leaves unloaded local macros untouched and refuses unknown shapes and
 //!   unlexable source with the path.
 
-use crate::Support::Has::Fn as Has;
-
 #[test]
 fn Fn() {
 	// Plain Rust with no lexeme call passes through unchanged in meaning.
@@ -104,3 +102,5 @@ L! {
 	assert!(Why.contains("probe.rs"), "{Why}");
 	assert!(Why.contains("lex error"), "{Why}");
 }
+
+use crate::Support::Has::Fn as Has;

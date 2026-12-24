@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::S2::Address::Reflow::All
 
-use super::*;
-
 /// Reflow every sequence, flow and shape in the batch.
 pub fn Fn(
 	Sequences:&[S2::Family::Sequence::Type],
@@ -26,3 +24,5 @@ pub fn Fn(
 		Shapes,
 	}
 }
+
+use super::*;

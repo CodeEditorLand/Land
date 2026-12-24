@@ -8,9 +8,9 @@
 //!
 //! - Appends at the end.
 
-use super::Struct;
-
 impl<T> Struct<T> {
 	/// Append one item.
 	pub fn Push(&mut self, One:T) { self.Item.push(One); }
 }
+
+use super::Struct;

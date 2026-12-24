@@ -15,11 +15,6 @@
 //!   `Change` row.
 //! - A row that does not decode: reported with its key, never skipped.
 
-use std::path::Path;
-
-use redb::ReadableTable;
-use Tabular::Storage::Table;
-
 Family! {
 
 	Change,
@@ -82,3 +77,7 @@ pub mod Landed;
 #[path = "Change/Normalise.rs"]
 pub mod Normalise;
 
+use std::path::Path;
+
+use redb::ReadableTable;
+use Tabular::Storage::Table;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Model::Schemas
 
-use super::*;
-
 /// Render the VSCode declarations table (ID, Kind, Side, Module:Line).
 pub fn Fn(
 	Element:&str,
@@ -30,3 +28,5 @@ pub fn Fn(
 		&Table,
 	)
 }
+
+use super::*;

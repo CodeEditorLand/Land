@@ -34,14 +34,6 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use proc_macro::TokenStream;
-use proc_macro2::TokenStream as Stream;
-use quote::quote;
-use Lexical::Lexeme::Piece::Convert::{
-	From_Stream::Fn as From_Stream,
-	To_Stream::Fn as To_Stream,
-};
-
 mod Compile;
 
 mod Define;
@@ -92,3 +84,11 @@ pub fn L(Input:TokenStream) -> TokenStream {
 		Err(Why) => Error::Fn(Why),
 	}
 }
+
+use proc_macro::TokenStream;
+use proc_macro2::TokenStream as Stream;
+use quote::quote;
+use Lexical::Lexeme::Piece::Convert::{
+	From_Stream::Fn as From_Stream,
+	To_Stream::Fn as To_Stream,
+};

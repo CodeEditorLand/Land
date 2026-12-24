@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `a_published_artefact_closes_its_junction` case as authored.
 
-use std::{cell::Cell, path::Path};
-use LibraryStore::Runtime::Junction::{self, Producer, State};
-use LibraryStore::Runtime::Junction::Producer::Trait as Producer_Trait;
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Shared::Need::Fn as Need;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("closed");
@@ -34,3 +28,9 @@ fn Fn() {
 
 	assert!(One.Why.is_none());
 }
+
+use std::{cell::Cell, path::Path};
+use LibraryStore::Runtime::Junction::{self, Producer, State};
+use LibraryStore::Runtime::Junction::Producer::Trait as Producer_Trait;
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Shared::Need::Fn as Need;

@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `from_browser_without_host_features_yields_server` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Features = vec![
@@ -24,3 +22,5 @@ fn Fn() {
 
 	assert_eq!(Row.Forbidden, vec![String::from("Window")]);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

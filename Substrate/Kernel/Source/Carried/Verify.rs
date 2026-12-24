@@ -9,8 +9,6 @@
 //!
 //! - Uses `PartialEq` on the identity only.
 
-use super::Struct;
-
 impl<Identity:PartialEq, Item> Struct<Identity, Item> {
 	/// Whether the identity matches `Identity_Of(<Item>)`; a stale identity is
 	/// refused as `false`.
@@ -18,3 +16,5 @@ impl<Identity:PartialEq, Item> Struct<Identity, Item> {
 		Identity_Of(&self.Item) == self.Identity
 	}
 }
+
+use super::Struct;

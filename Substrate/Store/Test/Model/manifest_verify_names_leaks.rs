@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `manifest_verify_names_leaks` case as authored.
 
-use std::path::Path;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Dir = Scratch("manifest-verify");
@@ -101,3 +98,6 @@ fn Fn() {
 		"missing included routes must be named: {Report:?}"
 	);
 }
+
+use std::path::Path;
+use crate::Support::Shared::Scratch::Fn as Scratch;

@@ -13,10 +13,6 @@
 //! - Only the two known locations are probed; a missing file is not an error.
 //! - Returns the union-free observed set of one file only.
 
-use std::path::Path;
-
-use bbtree::unsync::BBTreeSet;
-
 /// Reads `<Dir>/Coverage.json`, otherwise `<Dir>/Target/Coverage.json`; a
 /// missing file yields an empty set.
 pub fn Fn(Dir:&Path) -> Result<BBTreeSet<String>, super::Error::Enum> {
@@ -34,3 +30,7 @@ pub fn Fn(Dir:&Path) -> Result<BBTreeSet<String>, super::Error::Enum> {
 
 	Ok(BBTreeSet::new())
 }
+
+use std::path::Path;
+
+use bbtree::unsync::BBTreeSet;

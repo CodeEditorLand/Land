@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::Join::Shapes_From_Schemas
 
-use super::*;
-
 /// One `S2Shape` per schema declaration: interfaces/types/classes become
 /// `Shape`, enums become `Atom`; arity is the member count, the cover/path is
 /// the name's level-4 cell, the emit digest is the declaration's identity.
@@ -53,3 +51,5 @@ pub fn Fn(Schemas:&[Schema::Type]) -> Vec<S2::Family::Shape::Type> {
 
 	Out
 }
+
+use super::*;

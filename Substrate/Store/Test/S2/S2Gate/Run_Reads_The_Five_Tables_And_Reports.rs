@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `Run_Reads_The_Five_Tables_And_Reports` case as authored.
 
-use LibraryStore::Inventory::S2;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let At = Scratch("s2-gate");
@@ -42,3 +39,6 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use LibraryStore::Inventory::S2;
+use crate::Support::Shared::Scratch::Fn as Scratch;

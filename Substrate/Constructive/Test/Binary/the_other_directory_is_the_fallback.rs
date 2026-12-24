@@ -1,9 +1,5 @@
 //! # Constructive::Test::Binary::the_other_directory_is_the_fallback
 
-use std::path::PathBuf;
-
-use crate::Support::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("fallback");
@@ -19,3 +15,7 @@ fn Fn() {
 		Debug
 	);
 }
+
+use std::path::PathBuf;
+
+use crate::Support::Fixture::Struct as Fixture;

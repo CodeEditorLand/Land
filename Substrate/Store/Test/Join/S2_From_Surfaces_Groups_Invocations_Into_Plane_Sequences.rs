@@ -4,13 +4,6 @@
 //!
 //! - `Fn` pins the `S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences` case as authored.
 
-use std::path::Path;
-use LibraryStore::Contract::Command;
-use LibraryStore::Contract::Proxy;
-use LibraryStore::Contract::Route;
-use LibraryStore::Contract::Schema;
-use LibraryStore::Contract::Service;
-
 #[test]
 fn Fn() {
 	let Row = |Plane:&str, Mechanism:&str, Key:&str, Method:&str| {
@@ -114,3 +107,10 @@ fn Fn() {
 		"the derived flow validates"
 	);
 }
+
+use std::path::Path;
+use LibraryStore::Contract::Command;
+use LibraryStore::Contract::Proxy;
+use LibraryStore::Contract::Route;
+use LibraryStore::Contract::Schema;
+use LibraryStore::Contract::Service;

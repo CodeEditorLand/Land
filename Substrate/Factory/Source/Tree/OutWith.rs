@@ -12,15 +12,6 @@
 //!
 //! - Output is ordinary Rust plus assets in `$OUT_DIR/Factory/`.
 
-use std::{
-	fs,
-	path::{Path, PathBuf},
-};
-
-use Lexical::Pipeline::Table::Struct as Table;
-
-use crate::Provider::Provider;
-
 /// Expand an authored tree with a build-time provider.
 pub fn Fn(
 	Authored:&Path,
@@ -115,3 +106,12 @@ pub fn Fn(
 
 	Ok(Summary)
 }
+
+use std::{
+	fs,
+	path::{Path, PathBuf},
+};
+
+use Lexical::Pipeline::Table::Struct as Table;
+
+use crate::Provider::Provider;

@@ -47,8 +47,6 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use serde::{Deserialize, Serialize};
-
 #[macro_use]
 pub mod Template;
 
@@ -127,3 +125,5 @@ pub struct Struct {
 impl Canonical::sealed::Sealed for Struct {}
 
 impl Canonical::Value for Struct {}
+
+use serde::{Deserialize, Serialize};

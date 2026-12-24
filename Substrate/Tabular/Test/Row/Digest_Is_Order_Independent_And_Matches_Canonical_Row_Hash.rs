@@ -1,12 +1,5 @@
 //! # Tabular::Test::Row::Digest_Is_Order_Independent_And_Matches_Canonical_Row_Hash
 
-use redb::{ReadableDatabase, ReadableTable};
-use serde::Serialize;
-use Tabular::Storage::{Open, Row, Table};
-
-use crate::Support::Scratch::Fn as Scratch;
-use crate::Support::Item::Struct as Item;
-
 #[test]
 fn Fn() {
 	let First = vec![
@@ -60,3 +53,10 @@ fn Fn() {
 		.expect("digest changed")
 	);
 }
+
+use redb::{ReadableDatabase, ReadableTable};
+use serde::Serialize;
+use Tabular::Storage::{Open, Row, Table};
+
+use crate::Support::Scratch::Fn as Scratch;
+use crate::Support::Item::Struct as Item;

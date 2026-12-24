@@ -1,10 +1,5 @@
 //! # LibraryStore::Foundation::Discard::Scan_Source: count silent nulls and typed acks in Rust source
 
-use syn::visit::Visit;
-
-use super::Counter::Struct as Counter;
-use super::Scan::Struct as Scan;
-
 /// Counts silent null returns and typed null acks in Rust source.
 pub fn Fn(Source:&str) -> Result<Scan, String> {
 	let File = syn::parse_file(Source)
@@ -16,3 +11,8 @@ pub fn Fn(Source:&str) -> Result<Scan, String> {
 
 	Ok(Scan { Silent:Counter.Silent, Typed:Counter.Typed })
 }
+
+use syn::visit::Visit;
+
+use super::Counter::Struct as Counter;
+use super::Scan::Struct as Scan;

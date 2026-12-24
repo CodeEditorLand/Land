@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Schedule::Run_Due
 
-use super::*;
-
 /// Run every schedule due at `Now`: `Procedure` targets run outside any
 /// transaction (`Procedure::Dispatch`, each opening its own), `Reducer`
 /// targets run through `Reducer::Run` inside one transaction. Removes the
@@ -69,3 +67,5 @@ pub fn Fn(
 
 	Ok(Ran)
 }
+
+use super::*;

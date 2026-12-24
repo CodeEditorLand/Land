@@ -9,10 +9,6 @@
 //!
 //! - One recipe arm; the dispatcher is `Projector::Render::Fn`.
 
-use std::path::Path;
-
-use crate::Build::Model;
-
 /// Renders the `Manifest` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
 	let Routes = S!(crate::Contract::Route::Read(Store) |> Default);
@@ -47,3 +43,7 @@ pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
 		None => String::new(),
 	})
 }
+
+use std::path::Path;
+
+use crate::Build::Model;

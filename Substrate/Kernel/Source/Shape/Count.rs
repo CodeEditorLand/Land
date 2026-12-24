@@ -8,8 +8,6 @@
 //!
 //! - Arity only.
 
-use super::Enum;
-
 impl Enum {
 	/// How many items the shape describes.
 	pub fn Count(self) -> usize {
@@ -22,3 +20,5 @@ impl Enum {
 		}
 	}
 }
+
+use super::Enum;

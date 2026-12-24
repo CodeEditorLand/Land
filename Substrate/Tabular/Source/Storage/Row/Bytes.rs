@@ -1,8 +1,5 @@
 //! # Tabular::Storage::Row::Bytes: Bytes
 
-use rayon::prelude::*;
-use redb::{ReadTransaction, ReadableTable, TableDefinition};
-
 /// Every row of one table: its key and its value, owned.
 pub fn Fn(
 	Read:&ReadTransaction,
@@ -28,3 +25,6 @@ pub fn Fn(
 
 	Ok(Out)
 }
+
+use rayon::prelude::*;
+use redb::{ReadTransaction, ReadableTable, TableDefinition};

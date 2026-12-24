@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `every_family_descriptor_is_well_formed` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("families");
@@ -41,3 +39,5 @@ fn Fn() {
 		assert!((One.IDs)(&Store).is_ok(), "{} ids", One.Name);
 	}
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

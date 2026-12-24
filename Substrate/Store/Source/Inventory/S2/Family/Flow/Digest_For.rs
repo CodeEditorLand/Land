@@ -1,7 +1,5 @@
 //! # LibraryStore::Inventory::S2::Family::Flow::Digest_For
 
-use super::*;
-
 /// SHA-256 over the flow's identity, element, path, steps, inputs, outputs,
 /// reducer, checks, parent and cover.
 pub fn Fn(Each:&Type) -> String {
@@ -18,3 +16,5 @@ pub fn Fn(Each:&Type) -> String {
 		&Each.Region,
 	])
 }
+
+use super::*;

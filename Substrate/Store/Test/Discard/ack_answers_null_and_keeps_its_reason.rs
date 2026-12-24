@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `ack_answers_null_and_keeps_its_reason` case as authored.
 
-use LibraryStore::Foundation::Discard;
-
 #[test]
 fn Fn() {
 	let Reason = Discard::Reason::Struct::New("Test:NoOp");
@@ -16,3 +14,5 @@ fn Fn() {
 
 	assert!(Value.is_null());
 }
+
+use LibraryStore::Foundation::Discard;

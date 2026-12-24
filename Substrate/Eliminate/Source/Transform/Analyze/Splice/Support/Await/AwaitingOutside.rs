@@ -1,10 +1,5 @@
 //! # Eliminate::Transform::Analyze::Splice::Support::Await::AwaitingOutside: an await whose base excludes the read
 
-use syn::Stmt;
-use syn::visit::Visit;
-
-use super::AwaitCheck;
-
 /// Whether an `await` in `Use` awaits a future whose base does not contain the
 /// read: merging the binding into that statement would extend the
 /// initialiser's temporaries across the await point (`MutexGuard` held over an
@@ -24,3 +19,8 @@ pub(in super::super::super) fn Fn(Use:&Stmt, Read:proc_macro2::Span) -> bool {
 
 	Walker.Found
 }
+
+use syn::Stmt;
+use syn::visit::Visit;
+
+use super::AwaitCheck;

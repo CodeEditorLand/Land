@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Host::Declaration::Template::Substitute
 
-use super::*;
-
 /// Derive a `HostSubstitution` row from two host templates of the same
 /// contract: the swap is admitted only when the target binds every port the
 /// source declares; the verification names the shared ports.
@@ -53,3 +51,5 @@ pub fn Fn(
 
 	Ok(Out)
 }
+
+use super::*;

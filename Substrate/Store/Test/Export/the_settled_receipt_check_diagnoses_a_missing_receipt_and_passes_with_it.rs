@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `the_settled_receipt_check_diagnoses_a_missing_receipt_and_passes_with_it` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
-use crate::Support::Interface::Export::Planned::Fn as Planned;
-use crate::Support::Interface::Export::Settled::Fn as Settled;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("receipt-check");
@@ -102,3 +97,8 @@ fn Fn() {
 		"a settled plan with its receipt is clean: {Bad:?}"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Export::Step::Fn as Step;
+use crate::Support::Interface::Export::Planned::Fn as Planned;
+use crate::Support::Interface::Export::Settled::Fn as Settled;

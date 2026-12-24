@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Export::From_Export
 
-use super::*;
-
 /// The store row for one pure declaration, with its digest computed.
 pub fn Fn(Each:&Composite::Vocabulary::Export::Export::Struct) -> Type {
 	let mut Row = Type {
@@ -34,3 +32,5 @@ pub fn Fn(Each:&Composite::Vocabulary::Export::Export::Struct) -> Type {
 
 	Row
 }
+
+use super::*;

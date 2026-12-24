@@ -1,8 +1,5 @@
 //! # Composite::Vocabulary::Dialect::Dialect::New: Dialect::New
 
-use super::Struct as Dialect;
-use crate::Vocabulary::Version::Version::Struct as Version;
-
 impl Dialect {
 	/// Build one dialect descriptor.
 	pub fn New(Name:&str, Version:&str, Operations:&[&str]) -> Self {
@@ -15,3 +12,6 @@ impl Dialect {
 		}
 	}
 }
+
+use super::Struct as Dialect;
+use crate::Vocabulary::Version::Version::Struct as Version;

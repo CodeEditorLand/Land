@@ -1,8 +1,5 @@
 //! # Graph::Structure::Port: Port
 
-use crate::Graph::Vocabulary::Port_Direction::Enum as Port_Direction;
-use crate::Graph::Vocabulary::Port_Kind::Enum as Port_Kind;
-
 /// One port on a cell.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Struct {
@@ -23,3 +20,6 @@ pub mod New;
 pub mod Parse;
 
 pub mod Text;
+
+use crate::Graph::Vocabulary::Port_Direction::Enum as Port_Direction;
+use crate::Graph::Vocabulary::Port_Kind::Enum as Port_Kind;

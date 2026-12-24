@@ -1,7 +1,5 @@
 //! # LibraryStore::Runtime::Publish::Digest
 
-use super::*;
-
 /// The digest of everything at one address: a file, or a tree.
 ///
 /// ## The definition, exactly
@@ -33,8 +31,6 @@ use super::*;
 /// sorted order**, so the digest stays a function of the bytes rather than of
 /// the schedule.
 pub fn Fn(At:&Path) -> Result<String, String> {
-	use sha2::Digest as _;
-
 	if At.is_file() {
 		let Bytes = S!(Context(std::fs::read(At), At.display()))?;
 
@@ -62,5 +58,9 @@ pub fn Fn(At:&Path) -> Result<String, String> {
 		Hasher.update([0u8]);
 	}
 
+	use sha2::Digest as _;
+
 	Ok(Hex::Fn(&Hasher.finalize()))
 }
+
+use super::*;

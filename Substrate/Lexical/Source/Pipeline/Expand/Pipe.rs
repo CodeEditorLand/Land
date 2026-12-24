@@ -1,16 +1,5 @@
 //! # Lexical::Pipeline::Expand::Pipe: Pipe
 
-use proc_macro2::Span;
-
-use crate::Pipeline::Expand::Step::Struct as Step;
-use crate::Pipeline::Expand::Parse_Steps::Fn as Parse_Steps;
-use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
-use crate::Lexeme::Piece::Text::Normalize::Fn as Normalize;
-use crate::Lexeme::Piece::Enum as Piece;
-use crate::Pipeline::Table::Struct as Table;
-use crate::Declare::Folder::Strip_Paren as Strip_Paren;
-use crate::Declare::Folder::Substitute as Substitute;
-
 /// Expand a pipe of steps left to right.
 pub(in crate::Pipeline::Expand) fn Fn(
 	Table:&Table,
@@ -114,3 +103,14 @@ pub(in crate::Pipeline::Expand) fn Fn(
 
 	Ok(Accumulator)
 }
+
+use proc_macro2::Span;
+
+use crate::Pipeline::Expand::Step::Struct as Step;
+use crate::Pipeline::Expand::Parse_Steps::Fn as Parse_Steps;
+use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
+use crate::Lexeme::Piece::Text::Normalize::Fn as Normalize;
+use crate::Lexeme::Piece::Enum as Piece;
+use crate::Pipeline::Table::Struct as Table;
+use crate::Declare::Folder::Strip_Paren as Strip_Paren;
+use crate::Declare::Folder::Substitute as Substitute;

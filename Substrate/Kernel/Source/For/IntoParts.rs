@@ -9,9 +9,9 @@
 //!
 //! - Consumes the pair.
 
-use super::Struct;
-
 impl<Recursor, Fact> Struct<Recursor, Fact> {
 	/// Return the recursor and the fact.
 	pub fn Into_Parts(self) -> (Recursor, Fact) { (self.Recursor, self.Fact) }
 }
+
+use super::Struct;

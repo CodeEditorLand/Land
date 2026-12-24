@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Model::Reducers
 
-use super::*;
-
 /// Render the Reducers projection.
 pub fn Fn(
 	Element:&str,
@@ -31,3 +29,5 @@ pub fn Fn(
 		&Table,
 	)
 }
+
+use super::*;

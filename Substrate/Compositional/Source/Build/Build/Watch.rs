@@ -1,7 +1,5 @@
 //! # Build::Build::Watch: Build::Watch
 
-use super::Struct as Build;
-
 impl Build {
 	/// Add a watched path, ignoring a duplicate.
 	pub fn Watch(&mut self, Path:&str) -> &mut Self {
@@ -12,3 +10,5 @@ impl Build {
 		self
 	}
 }
+
+use super::Struct as Build;

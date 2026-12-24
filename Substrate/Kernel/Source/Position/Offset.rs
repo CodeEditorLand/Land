@@ -9,8 +9,6 @@
 //!
 //! - Checked bounds; no sequence length.
 
-use super::Struct;
-
 impl Struct {
 	/// Move by a signed delta, returning `None` when the result is out of
 	/// range.
@@ -22,3 +20,5 @@ impl Struct {
 		}
 	}
 }
+
+use super::Struct;

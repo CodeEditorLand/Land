@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `the_host_checks_name_an_empty_host_and_a_missing_source` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Host::Host::Fn as Host;
-use crate::Support::Interface::Host::Entry::Fn as Entry;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("checks");
@@ -90,3 +86,7 @@ fn Fn() {
 
 	assert!(Bad.is_empty(), "the source exists now: {Bad:?}");
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Host::Host::Fn as Host;
+use crate::Support::Interface::Host::Entry::Fn as Entry;

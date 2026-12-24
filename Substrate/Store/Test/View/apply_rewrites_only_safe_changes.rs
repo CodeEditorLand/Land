@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `apply_rewrites_only_safe_changes` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Build::Migration;
-use LibraryStore::Projection::View;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Projection::View::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("apply");
@@ -50,3 +44,9 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Build::Migration;
+use LibraryStore::Projection::View;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Projection::View::Row::Fn as Row;

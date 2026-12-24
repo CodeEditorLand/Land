@@ -1,8 +1,5 @@
 //! # Composite::Material::Assembly::Check: Assembly::Check
 
-use super::Struct as Assembly;
-use crate::Material::Material::Struct as Material;
-
 impl Assembly {
 	/// Check that the assembly is named and has no duplicate edges.
 	pub fn Check(&self) -> Result<(), String> {
@@ -91,3 +88,6 @@ impl Assembly {
 		Ok(())
 	}
 }
+
+use super::Struct as Assembly;
+use crate::Material::Material::Struct as Material;

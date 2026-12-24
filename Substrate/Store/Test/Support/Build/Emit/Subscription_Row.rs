@@ -4,12 +4,6 @@
 //!
 //! - `Fn` provides the `Subscription_Row` fixture.
 
-use LibraryStore::Contract::Capability::Type as Capability;
-use LibraryStore::Contract::Composition::Type as Composition;
-use LibraryStore::Build::Emit;
-use LibraryStore::Flow::Rail::Type as Rail;
-use LibraryStore::Projection::Subscription::Type as Subscription;
-
 pub fn Fn(
 	ID:&str,
 
@@ -29,3 +23,9 @@ pub fn Fn(
 		Rail:String::from(Rail),
 	}
 }
+
+use LibraryStore::Contract::Capability::Type as Capability;
+use LibraryStore::Contract::Composition::Type as Composition;
+use LibraryStore::Build::Emit;
+use LibraryStore::Flow::Rail::Type as Rail;
+use LibraryStore::Projection::Subscription::Type as Subscription;

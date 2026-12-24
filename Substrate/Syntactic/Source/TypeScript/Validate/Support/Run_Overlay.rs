@@ -1,26 +1,5 @@
 //! # Syntactic::TypeScript::Validate::Support::Run_Overlay: Run_Overlay
 
-use std::{
-	io::Write,
-	path::{Path, PathBuf},
-	sync::{Arc, Mutex},
-	time::{Duration, Instant},
-};
-use tsrs_ast::Diagnostic as Compiler_Diagnostic;
-use tsrs_core::P;
-use tsrs_diagnostics::Category;
-use tsrs_execute::{
-	execute,
-	tsc::{ReadWriteCloser, System},
-};
-use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
-
-use crate::TypeScript::Validate::Report::Struct as Report;
-use crate::TypeScript::Validate::Support::Arguments::Fn as Arguments;
-use crate::TypeScript::Validate::Support::Current::Fn as Current;
-use crate::TypeScript::Validate::Support::Execute::Fn as Execute;
-use crate::TypeScript::Validate::Support::Normalise::Fn as Normalise;
-
 /// Type-check `Source` as if it were at `Path` over the shared overlay and
 /// capture system, appending the overlay path to `Arguments`.
 pub(in crate::TypeScript::Validate) fn Fn(
@@ -156,3 +135,24 @@ pub(in crate::TypeScript::Validate) fn Fn(
 
 	Ok(Execute(Arguments, Cwd, Arc::new(Wrapped)))
 }
+
+use std::{
+	io::Write,
+	path::{Path, PathBuf},
+	sync::{Arc, Mutex},
+	time::{Duration, Instant},
+};
+use tsrs_ast::Diagnostic as Compiler_Diagnostic;
+use tsrs_core::P;
+use tsrs_diagnostics::Category;
+use tsrs_execute::{
+	execute,
+	tsc::{ReadWriteCloser, System},
+};
+use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
+
+use crate::TypeScript::Validate::Report::Struct as Report;
+use crate::TypeScript::Validate::Support::Arguments::Fn as Arguments;
+use crate::TypeScript::Validate::Support::Current::Fn as Current;
+use crate::TypeScript::Validate::Support::Execute::Fn as Execute;
+use crate::TypeScript::Validate::Support::Normalise::Fn as Normalise;

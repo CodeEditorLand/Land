@@ -13,8 +13,6 @@
 //!   and other tables are ignored.
 //! - Does not watch the manifest; the build script's inventory does that.
 
-use std::path::Path;
-
 /// The package name and version from `<Package>/Cargo.toml`.
 pub fn Fn(Package:&Path) -> Option<(String, String)> {
 	let Text = std::fs::read_to_string(Package.join("Cargo.toml")).ok()?;
@@ -28,3 +26,5 @@ pub fn Fn(Package:&Path) -> Option<(String, String)> {
 		Package.get("version")?.as_str()?.to_string(),
 	))
 }
+
+use std::path::Path;

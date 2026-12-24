@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Model::Terminals
 
-use super::*;
-
 /// Render the Terminal projection.
 pub fn Fn(
 	Element:&str,
@@ -32,3 +30,5 @@ pub fn Fn(
 		&Table,
 	)
 }
+
+use super::*;

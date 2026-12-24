@@ -1,7 +1,5 @@
 //! # Evidential::Record::Word::All: every record word, in vocabulary order
 
-use super::Enum::Enum;
-
 impl Enum {
 	/// Every record word.
 	pub fn All() -> [Self; 43] {
@@ -52,3 +50,5 @@ impl Enum {
 		]
 	}
 }
+
+use super::Enum::Enum;

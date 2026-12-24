@@ -1,5 +1,26 @@
 //! # Lexical::Test::Piece::From_Group_Preserves_Delimiter_And_Children
 
+#[test]
+fn Fn() {
+	let Stream:TokenStream = "(x)".parse().expect("lexes");
+
+	let Some(TokenTree::Group(Group)) = Stream.into_iter().next() else {
+		panic!("expected one group");
+	};
+
+	let Converted = From_Group(&Group);
+
+	assert_eq!(Converted.Delimiter, Delimiter::Parenthesis);
+
+	assert_eq!(Render::Text::Fn(&Converted.Pieces), "x");
+
+	let Built = Group_Of(Delimiter::Bracket, vec![Word("y")]);
+
+	assert_eq!(Built.Delimiter, Delimiter::Bracket);
+
+	assert_eq!(Render::Text::Fn(&Built.Pieces), "y");
+}
+
 use proc_macro2::{Span, TokenStream, TokenTree};
 use Lexical::{
 	Lexeme::{
@@ -31,24 +52,3 @@ use crate::Support::Word::Fn as Word;
 use crate::Support::Punct::Fn as Punct;
 use crate::Support::Space::Fn as Space;
 use crate::Support::TriviaLeafIsTrivia::Fn as Trivia_Leaf_Is_Trivia;
-
-#[test]
-fn Fn() {
-	let Stream:TokenStream = "(x)".parse().expect("lexes");
-
-	let Some(TokenTree::Group(Group)) = Stream.into_iter().next() else {
-		panic!("expected one group");
-	};
-
-	let Converted = From_Group(&Group);
-
-	assert_eq!(Converted.Delimiter, Delimiter::Parenthesis);
-
-	assert_eq!(Render::Text::Fn(&Converted.Pieces), "x");
-
-	let Built = Group_Of(Delimiter::Bracket, vec![Word("y")]);
-
-	assert_eq!(Built.Delimiter, Delimiter::Bracket);
-
-	assert_eq!(Render::Text::Fn(&Built.Pieces), "y");
-}

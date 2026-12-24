@@ -1,7 +1,5 @@
 //! # LibraryStore::Contract::Channel::Reach
 
-use super::*;
-
 /// Derive the channel -> service reach: a channel whose handler names a
 /// service pairs with that service row; otherwise a channel pairs with every
 /// service whose id (six characters or longer) appears in the handler target
@@ -54,3 +52,5 @@ pub fn Fn(
 
 	Out
 }
+
+use super::*;

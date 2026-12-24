@@ -1,8 +1,5 @@
 //! # Composite::Material::Assembly::From_Materials: Assembly::From_Materials
 
-use super::Struct as Assembly;
-use crate::Material::Material::Struct as Material;
-
 impl Assembly {
 	/// Build one assembly from its name, materials and required/provided keys.
 	pub fn From_Materials(
@@ -31,3 +28,6 @@ impl Assembly {
 		Out
 	}
 }
+
+use super::Struct as Assembly;
+use crate::Material::Material::Struct as Material;

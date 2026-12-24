@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Spec::Record
 
-use super::*;
-
 /// The requirement records for this declaration.
 pub fn Fn() -> Vec<Requirement::Type> {
 	All::Const.iter()
@@ -26,3 +24,5 @@ pub fn Fn() -> Vec<Requirement::Type> {
 		})
 		.collect()
 }
+
+use super::*;

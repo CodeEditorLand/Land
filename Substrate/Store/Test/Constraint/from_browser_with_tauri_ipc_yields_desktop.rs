@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `from_browser_with_tauri_ipc_yields_desktop` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Features = vec![
@@ -31,3 +29,5 @@ fn Fn() {
 
 	assert!(Row.Forbidden.is_empty());
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `receipt_refuses_a_pending_or_ran_step_by_name` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-use crate::Support::Interface::Export::Step::Fn as Step;
-use crate::Support::Interface::Export::Planned::Fn as Planned;
-use crate::Support::Interface::Export::Settled::Fn as Settled;
-use crate::Support::Interface::Export::Ran::Fn as Ran;
-
 #[test]
 fn Fn() {
 	let Pending = Planned();
@@ -54,3 +48,9 @@ fn Fn() {
 		 receipt"
 	);
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Interface::Export::Step::Fn as Step;
+use crate::Support::Interface::Export::Planned::Fn as Planned;
+use crate::Support::Interface::Export::Settled::Fn as Settled;
+use crate::Support::Interface::Export::Ran::Fn as Ran;

@@ -4,12 +4,6 @@
 //!
 //! - `Fn` pins the `derive_dedupes_columns_across_two_schemas_of_one_name` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Projection::Column;
-use LibraryStore::Contract::Schema;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Projection::Column::Member::Fn as Member;
-
 #[test]
 fn Fn() {
 	let At = Scratch("dedupe");
@@ -81,3 +75,9 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Projection::Column;
+use LibraryStore::Contract::Schema;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Projection::Column::Member::Fn as Member;

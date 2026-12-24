@@ -5,8 +5,6 @@
 //! - `Push` increases the count and preserves insertion order; `At` returns
 //!   `None` past the end; `Iter` yields items in insertion order.
 
-use Kernel::Group::Struct as Group;
-
 #[test]
 fn Fn() {
 	let mut Item:Group<u32> = Group::Empty();
@@ -25,3 +23,5 @@ fn Fn() {
 
 	assert_eq!(Item.Iter().copied().collect::<Vec<_>>(), vec![2, 1]);
 }
+
+use Kernel::Group::Struct as Group;

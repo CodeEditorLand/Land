@@ -1,16 +1,5 @@
 //! # Environment::Prewarm::Prewarm_Text: Prewarm_Text
 
-use std::path::{Path, PathBuf};
-
-use bbtree::unsync::{BBTreeMap, BBTreeSet};
-use quote::quote;
-
-use crate::Build::Build::Struct as Build;
-
-use crate::Environment::Root::Environment_Header_Text::Const as Environment_Header_Text;
-use crate::Environment::Resolve::Resolve::Fn as Resolve;
-use crate::Environment::Prewarm::Prewarm_Rows::Fn as Prewarm_Rows;
-
 /// Render the generated `Environment.rs` module text for the resolved rows:
 /// `ALL`, `Get`, `Resolve` (recursive over `${Key}` / `$Key` references, env
 /// first then the table at each level, depth-guarded at 16) and `Tiers`. The
@@ -125,3 +114,14 @@ pub fn Fn(
 
 	format!("{Header}{Body}")
 }
+
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
+use quote::quote;
+
+use crate::Build::Build::Struct as Build;
+
+use crate::Environment::Root::Environment_Header_Text::Const as Environment_Header_Text;
+use crate::Environment::Resolve::Resolve::Fn as Resolve;
+use crate::Environment::Prewarm::Prewarm_Rows::Fn as Prewarm_Rows;

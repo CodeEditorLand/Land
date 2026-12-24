@@ -8,8 +8,6 @@
 //!
 //! - Each line is `Record::Text::Fn` plus a newline.
 
-use super::Struct;
-
 impl Struct {
 	/// Render every record, one per line.
 	pub fn Text(&self) -> String {
@@ -24,3 +22,5 @@ impl Struct {
 		Out
 	}
 }
+
+use super::Struct;

@@ -1,5 +1,12 @@
 //! # Tabular::Test::JSON::Render_Failures_Surface_As_Errors
 
+#[test]
+fn Fn() {
+	assert!(Text(&Failing).is_err());
+
+	assert!(Pretty(&Failing).is_err());
+}
+
 use serde_json::json;
 use Tabular::Record::JSON::{
 	Decode::{Parse::Fn as Parse, Parse_Optional::Fn as Parse_Optional},
@@ -13,10 +20,3 @@ use Tabular::Record::JSON::{
 };
 
 use crate::Support::Failing::Struct as Failing;
-
-#[test]
-fn Fn() {
-	assert!(Text(&Failing).is_err());
-
-	assert!(Pretty(&Failing).is_err());
-}

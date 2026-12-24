@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Family::Non_Durable
 
-use super::*;
-
 /// Whether the operator opted into non-durable commits through
 /// `LAND_STORE_DURABILITY=none`; read once per process, default `false`
 /// (`Durability::Immediate`, the durable default).
@@ -20,3 +18,5 @@ pub(super) fn Fn() -> bool {
 			.unwrap_or(false)
 	})
 }
+
+use super::*;

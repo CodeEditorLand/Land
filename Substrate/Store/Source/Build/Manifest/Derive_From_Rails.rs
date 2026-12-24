@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Manifest::Derive_From_Rails
 
-use super::*;
-
 /// Derive a composition's expected manifest from **rail states** (On →
 /// included; Off → forbidden, plus the capability's tokens when it is
 /// Compiled).
@@ -73,3 +71,5 @@ pub fn Fn(
 
 	Type { Composition:Composition.ID.clone(), Forbidden, Included }
 }
+
+use super::*;

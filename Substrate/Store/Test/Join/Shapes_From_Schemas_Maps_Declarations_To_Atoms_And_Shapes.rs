@@ -4,13 +4,6 @@
 //!
 //! - `Fn` pins the `Shapes_From_Schemas_Maps_Declarations_To_Atoms_And_Shapes` case as authored.
 
-use std::path::Path;
-use LibraryStore::Contract::Command;
-use LibraryStore::Contract::Proxy;
-use LibraryStore::Contract::Route;
-use LibraryStore::Contract::Schema;
-use LibraryStore::Contract::Service;
-
 #[test]
 fn Fn() {
 	let Interface = Schema::Type {
@@ -87,3 +80,10 @@ fn Fn() {
 
 	assert_eq!(Atom.Arity, 0);
 }
+
+use std::path::Path;
+use LibraryStore::Contract::Command;
+use LibraryStore::Contract::Proxy;
+use LibraryStore::Contract::Route;
+use LibraryStore::Contract::Schema;
+use LibraryStore::Contract::Service;

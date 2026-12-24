@@ -1,5 +1,8 @@
 //! # Constructive::Test::Registry::Support::Toggle
 
+pub static Const:std::sync::atomic::AtomicUsize =
+	std::sync::atomic::AtomicUsize::new(0);
+
 use Constructive::Registry::Fixpoint::{
 	Fold::Fold_Registry::Fn as Fold_Registry,
 	Settlement::Settlement_Registry::Fn as Settlement_Registry,
@@ -11,6 +14,3 @@ use crate::Support::BadRender::Fn as Bad_Render;
 use crate::Support::GoodTemplate::Fn as Good_Template;
 use crate::Support::UnfoldableRender::Fn as Unfoldable_Render;
 use crate::Support::AlternatingRender::Fn as Alternating_Render;
-
-pub static Const:std::sync::atomic::AtomicUsize =
-	std::sync::atomic::AtomicUsize::new(0);

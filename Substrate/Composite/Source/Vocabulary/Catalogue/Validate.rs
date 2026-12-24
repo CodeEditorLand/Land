@@ -1,10 +1,5 @@
 //! # Composite::Vocabulary::Catalogue::Validate: Validate
 
-use crate::Material::Addresses::Fn as Addresses;
-use crate::Vocabulary::Catalogue::Division::Enum as Division;
-use crate::Vocabulary::Catalogue::Lookup::Address::Fn as Address;
-use crate::Vocabulary::Predicate::Compose::All::Struct as All;
-
 /// Check the catalogue shape: twelve Divisions, four Operations each and
 /// forty-eight unique addresses.
 pub fn Fn() -> Result<(), String> {
@@ -41,3 +36,8 @@ pub fn Fn() -> Result<(), String> {
 
 	Ok(())
 }
+
+use crate::Material::Addresses::Fn as Addresses;
+use crate::Vocabulary::Catalogue::Division::Enum as Division;
+use crate::Vocabulary::Catalogue::Lookup::Address::Fn as Address;
+use crate::Vocabulary::Predicate::Compose::All::Struct as All;

@@ -1,5 +1,9 @@
 //! # Lexical::Test::Block::Support::Pieces
 
+pub fn Fn(Source:&str) -> Vec<Piece> {
+	From_Stream(Source.parse::<TokenStream>().expect("source lexes"))
+}
+
 use proc_macro2::{Span, TokenStream};
 use Lexical::{
 	Declare::{
@@ -22,7 +26,3 @@ use Lexical::{
 };
 
 use crate::Support::GroupPieces::Fn as Group_Pieces;
-
-pub fn Fn(Source:&str) -> Vec<Piece> {
-	From_Stream(Source.parse::<TokenStream>().expect("source lexes"))
-}

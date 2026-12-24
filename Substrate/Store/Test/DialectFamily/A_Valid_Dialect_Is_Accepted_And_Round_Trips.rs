@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `A_Valid_Dialect_Is_Accepted_And_Round_Trips` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Dialect;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::DialectFamily::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let At = Scratch("dialect-family-round-trip");
@@ -25,3 +20,8 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Dialect;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Interface::DialectFamily::Row::Fn as Row;

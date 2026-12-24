@@ -1,7 +1,5 @@
 //! # LibraryStore::Knowledge::Session::Finish
 
-use super::*;
-
 /// Mark a session finished with its end text; a missing session is ignored.
 /// One row is written (the table is append-mode), not the whole transcript.
 pub fn Fn(
@@ -25,3 +23,5 @@ pub fn Fn(
 
 	Ok(())
 }
+
+use super::*;

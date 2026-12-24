@@ -1,8 +1,5 @@
 //! # Composite::Material::Provider::Provider::Parse: Provider::Parse
 
-use super::Struct as Provider;
-use crate::Material::Provider::Qualification::Struct as Qualification;
-
 impl Provider {
 	/// Parse a provider from its single-line text form.
 	pub fn Parse(Text:&str) -> Option<Self> {
@@ -31,3 +28,6 @@ impl Provider {
 		Some(Out)
 	}
 }
+
+use super::Struct as Provider;
+use crate::Material::Provider::Qualification::Struct as Qualification;

@@ -1,7 +1,5 @@
 //! # LibraryStore::Interface::Host::Dispersion::Provider::Active
 
-use super::*;
-
 /// The one active provider for a contract, or a refusal naming the absence or
 /// the ambiguity.
 pub fn Fn<'a>(
@@ -27,3 +25,5 @@ pub fn Fn<'a>(
 		},
 	}
 }
+
+use super::*;

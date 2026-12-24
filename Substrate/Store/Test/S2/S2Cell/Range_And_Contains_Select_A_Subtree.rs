@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `Range_And_Contains_Select_A_Subtree` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::S2;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Root = 1u64 << 60;
@@ -59,3 +55,7 @@ fn Fn() {
 
 	assert!(Text_Min <= Spatial::Cell::Embed::Key_Of::Fn("RendererMain", 1));
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::S2;
+use crate::Support::Shared::Scratch::Fn as Scratch;

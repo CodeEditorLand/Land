@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `A_Bad_Row_Is_Refused` case as authored.
 
-use std::path::Path;
-use LibraryStore::Interface::Export;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-use crate::Support::Interface::ExportFamily::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	let mut Each = Row();
@@ -31,3 +26,8 @@ fn Fn() {
 
 	assert!(Export::Validate(Path::new(""), &Each).is_err());
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Export;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+use crate::Support::Interface::ExportFamily::Row::Fn as Row;

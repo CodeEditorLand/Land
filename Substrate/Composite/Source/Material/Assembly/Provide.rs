@@ -1,7 +1,5 @@
 //! # Composite::Material::Assembly::Provide: Assembly::Provide
 
-use super::Struct as Assembly;
-
 impl Assembly {
 	/// Add a provided key.
 	pub fn Provide(&mut self, Key:&str) -> &mut Self {
@@ -10,3 +8,5 @@ impl Assembly {
 		self
 	}
 }
+
+use super::Struct as Assembly;

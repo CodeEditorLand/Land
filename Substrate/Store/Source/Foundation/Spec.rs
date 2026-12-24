@@ -14,11 +14,6 @@
 //!   requirement, gate, receipt.
 //! - No folklore requirements outside the store.
 
-use std::path::{Path, PathBuf};
-
-use crate::Build::Model;
-use crate::Projection::Requirement;
-
 /// One requirement of the store, declared with its gate.
 pub struct Spec {
 	pub ID:&'static str,
@@ -40,3 +35,8 @@ pub mod Record;
 
 #[path = "Spec/Emit.rs"]
 pub mod Emit;
+
+use std::path::{Path, PathBuf};
+
+use crate::Build::Model;
+use crate::Projection::Requirement;

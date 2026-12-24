@@ -1,7 +1,5 @@
 //! # LibraryStore::Build::Generation::Effect::Apply::Stage: the single write stage the interpreter drives
 
-use super::*;
-
 /// The single write stage the interpreter drives.
 pub trait Trait {
 	/// Form and write `Bytes` at `At` under `Producer`; answer whether the
@@ -43,3 +41,5 @@ pub trait Trait {
 	/// Returns the stage's refusal.
 	fn Delete(&self, At:&Path) -> Result<bool, String>;
 }
+
+use super::*;

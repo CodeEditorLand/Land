@@ -1,8 +1,5 @@
 //! # Tabular::Test::Filter::Allows_Refuses_Malformed_Terms_And_Expressions
 
-use serde_json::json;
-use Tabular::Query::Filter::Allows::Fn as Allows;
-
 #[test]
 fn Fn() {
 	let Row = json!({ "sender": "alice" });
@@ -25,3 +22,6 @@ fn Fn() {
 
 	assert!(!Allows("   ", &Row));
 }
+
+use serde_json::json;
+use Tabular::Query::Filter::Allows::Fn as Allows;

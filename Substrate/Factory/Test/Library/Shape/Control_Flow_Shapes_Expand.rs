@@ -5,9 +5,6 @@
 //! - `Take_Ok_Or`, `Take_Ok`, `Take_Some_Or`, `Let_Some` and `Guard` expand
 //!   to their `match`, `let ... else` and `if !` forms.
 
-use crate::Support::Expand_Only::Fn as Expand_Only;
-use crate::Support::Has::Fn as Has;
-
 #[test]
 fn Fn() {
 	let Take = Expand_Only(
@@ -89,3 +86,6 @@ fn f(Empty:bool) -> Result<(), String> {
 		"{Guard}"
 	);
 }
+
+use crate::Support::Expand_Only::Fn as Expand_Only;
+use crate::Support::Has::Fn as Has;

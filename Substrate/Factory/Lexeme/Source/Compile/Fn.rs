@@ -5,12 +5,6 @@
 //! - `Fn() -> Result<Rc<Table>, String>`: the shared lexicon table for this
 //!   thread, compiled on first use and cached.
 
-use std::rc::Rc;
-
-use Lexical::Pipeline::Table::Struct as Table;
-
-use super::Cache::SHARED;
-
 /// The shared lexicon table for this thread, compiled on first use.
 pub(crate) fn Fn() -> Result<Rc<Table>, String> {
 	SHARED.with(|Cell| {
@@ -25,3 +19,9 @@ pub(crate) fn Fn() -> Result<Rc<Table>, String> {
 		Ok(Table)
 	})
 }
+
+use std::rc::Rc;
+
+use Lexical::Pipeline::Table::Struct as Table;
+
+use super::Cache::SHARED;

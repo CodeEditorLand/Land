@@ -4,10 +4,6 @@
 //!
 //! - `Fn` provides the `Row` fixture.
 
-use std::path::Path;
-use LibraryStore::Interface::Export;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 /// One valid export row.
 pub fn Fn() -> Export::Type {
 	let Record = Composite::Vocabulary::Export::Export::Struct::New(
@@ -26,3 +22,7 @@ pub fn Fn() -> Export::Type {
 
 	Export::From_Export::Fn(&Record)
 }
+
+use std::path::Path;
+use LibraryStore::Interface::Export;
+use crate::Support::Shared::Scratch::Fn as Scratch;

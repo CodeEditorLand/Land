@@ -1,9 +1,5 @@
 //! # Tabular::Test::Select::Select_Filters_Then_Sorts_By_Projected_Key
 
-use Tabular::Query::{Select, Select::Sort_By::Fn as Sort_By};
-
-use crate::Support::Row::Fn as Row;
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -20,3 +16,7 @@ fn Fn() {
 		vec![Row("b", "keep"), Row("c", "keep"), Row("d", "keep")]
 	);
 }
+
+use Tabular::Query::{Select, Select::Sort_By::Fn as Sort_By};
+
+use crate::Support::Row::Fn as Row;

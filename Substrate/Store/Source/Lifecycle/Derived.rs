@@ -13,8 +13,6 @@
 //! - Asking a derived value names its inputs so the answer is checkable.
 //! - No stored row for derived values.
 
-use std::path::Path;
-
 #[path = "Derived/Rail.rs"]
 pub mod Rail;
 
@@ -47,3 +45,4 @@ pub struct Value {
 	pub By:String,
 }
 
+use std::path::Path;

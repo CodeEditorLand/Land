@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `settle_refuses_an_empty_plan` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fault =
@@ -13,3 +11,5 @@ fn Fn() {
 
 	assert_eq!(Fault, "a procedure plan needs steps");
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

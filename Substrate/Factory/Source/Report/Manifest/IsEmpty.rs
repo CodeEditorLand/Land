@@ -8,9 +8,9 @@
 //!
 //! - True iff `Len` is zero.
 
-use super::Struct;
-
 impl Struct {
 	/// Whether the manifest holds no records.
 	pub fn Is_Empty(&self) -> bool { self.Entries.is_empty() }
 }
+
+use super::Struct;

@@ -1,13 +1,5 @@
 //! # Eliminate::Test::Syntactic::Support::AssertUnchanged: Assert the transform returns no replacement for the input.
 
-use Eliminate::Contract::Options;
-use Eliminate::Transform;
-
-use crate::Support::Transform::Fn as transform;
-use crate::Support::TransformWith::Fn as transform_with;
-use crate::Support::Norm::Fn as norm;
-use crate::Support::AssertEliminates::Fn as assert_eliminates;
-
 pub fn Fn(Input:&str) {
 	let Result = Transform::Apply::Preserve::Fn(Input, &Options::Struct::Default())
 		.expect("transform");
@@ -18,3 +10,11 @@ pub fn Fn(Input:&str) {
 		Result.unwrap()
 	);
 }
+
+use Eliminate::Contract::Options;
+use Eliminate::Transform;
+
+use crate::Support::Transform::Fn as transform;
+use crate::Support::TransformWith::Fn as transform_with;
+use crate::Support::Norm::Fn as norm;
+use crate::Support::AssertEliminates::Fn as assert_eliminates;

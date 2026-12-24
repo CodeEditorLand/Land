@@ -8,9 +8,9 @@
 //!
 //! - Reads the variant only.
 
-use super::Enum;
-
 impl<T> Enum<T> {
 	/// Whether the container holds no value.
 	pub fn Is_Empty(&self) -> bool { matches!(self, Self::Empty()) }
 }
+
+use super::Enum;

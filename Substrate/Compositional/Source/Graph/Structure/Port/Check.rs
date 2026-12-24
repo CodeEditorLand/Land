@@ -1,7 +1,5 @@
 //! # Graph::Structure::Port::Check: Port::Check
 
-use super::Struct as Port;
-
 impl Port {
 	/// Check that the port is named and free of control characters.
 	pub fn Check(&self) -> Result<(), String> {
@@ -19,3 +17,5 @@ impl Port {
 		Ok(())
 	}
 }
+
+use super::Struct as Port;

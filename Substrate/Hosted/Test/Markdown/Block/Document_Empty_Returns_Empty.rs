@@ -5,8 +5,6 @@
 //! - `Markdown::Block::Document::Fn(<Blocks>)` MUST produce the empty string
 //!   for an empty block list or a whitespace-only paragraph.
 
-use Hosted::Markdown;
-
 /// An empty block list and a whitespace-only paragraph produce the empty
 /// string.
 #[test]
@@ -18,3 +16,5 @@ fn Fn() {
 		""
 	);
 }
+
+use Hosted::Markdown;

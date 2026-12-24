@@ -9,8 +9,6 @@
 //!
 //! - Requires `T: Clone`; preserves order.
 
-use super::Struct;
-
 impl<T> Struct<T> {
 	/// Build a group by cloning a slice.
 	pub fn From_Slice(Item:&[T]) -> Self
@@ -19,3 +17,5 @@ impl<T> Struct<T> {
 		Self { Item:Item.to_vec() }
 	}
 }
+
+use super::Struct;

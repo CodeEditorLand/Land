@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `since_walks_commits_and_resumes_from_a_cursor` case as authored.
 
-use std::path::PathBuf;
-use LibraryStore::Flow::Stream;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let At = Scratch("since");
@@ -41,3 +37,7 @@ fn Fn() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+use std::path::PathBuf;
+use LibraryStore::Flow::Stream;
+use crate::Support::Shared::Scratch::Fn as Scratch;

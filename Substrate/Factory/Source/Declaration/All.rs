@@ -9,8 +9,6 @@
 //!
 //! - A lexing failure is returned with the lexer's message.
 
-use proc_macro2::{Group as Pm_Group, TokenStream as Stream};
-
 /// Every `Declare!` block in one source string, in source order.
 pub fn Fn(Source:&str) -> Result<Vec<super::Struct>, String> {
 	let Stream =
@@ -30,3 +28,5 @@ pub fn Fn(Source:&str) -> Result<Vec<super::Struct>, String> {
 
 	Ok(Output)
 }
+
+use proc_macro2::{Group as Pm_Group, TokenStream as Stream};

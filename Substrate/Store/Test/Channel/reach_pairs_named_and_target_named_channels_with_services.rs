@@ -4,9 +4,6 @@
 //!
 //! - `Fn` pins the `reach_pairs_named_and_target_named_channels_with_services` case as authored.
 
-use crate::Support::Contract::Channel::Channel_Row::Fn as Channel_Row;
-use crate::Support::Contract::Channel::Service_Row::Fn as Service_Row;
-
 #[test]
 fn Fn() {
 	let Services = vec![
@@ -52,3 +49,6 @@ fn Fn() {
 		 whose id contains the service id stem"
 	);
 }
+
+use crate::Support::Contract::Channel::Channel_Row::Fn as Channel_Row;
+use crate::Support::Contract::Channel::Service_Row::Fn as Service_Row;

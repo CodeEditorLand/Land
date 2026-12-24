@@ -5,9 +5,6 @@
 //! - A manifest renders one record per line, parses back, ignores blank lines,
 //!   refuses a malformed middle line and digests differently when changed.
 
-use Evidential::Record::Word::Enum::Enum as Word;
-use Factory::Report;
-
 #[test]
 fn Fn() {
 	let Empty_Manifest = Report::Manifest::Struct::New();
@@ -93,3 +90,6 @@ fn Fn() {
 
 	assert_ne!(Other.Digest(), Manifest.Digest());
 }
+
+use Evidential::Record::Word::Enum::Enum as Word;
+use Factory::Report;

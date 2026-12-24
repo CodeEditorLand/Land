@@ -1,7 +1,5 @@
 //! # Connective::Test::Cfg::Queries_Report_Presence_And_Values
 
-use Compositional::Cfg::Cfg::Struct as Cfg;
-
 #[test]
 fn Fn() {
 	let mut Set = Cfg::New();
@@ -24,3 +22,5 @@ fn Fn() {
 
 	assert_eq!(Set.Get("alpha"), None);
 }
+
+use Compositional::Cfg::Cfg::Struct as Cfg;

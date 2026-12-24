@@ -4,8 +4,6 @@
 //!
 //! - `Fn` pins the `the_chain_declares_from_the_facts` case as authored.
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
-
 #[test]
 fn Fn() {
 	let Fixture = Fixture::New("chain");
@@ -125,3 +123,5 @@ fn Fn() {
 		);
 	}
 }
+
+use crate::Support::Shared::Fixture::Struct as Fixture;

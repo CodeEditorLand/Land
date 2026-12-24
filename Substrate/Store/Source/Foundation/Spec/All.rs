@@ -1,7 +1,5 @@
 //! # LibraryStore::Foundation::Spec::All
 
-use super::*;
-
 /// The store's requirements, each gated by a real test or check.
 pub const Const:&[Spec] = &[
 	Spec {
@@ -144,3 +142,5 @@ pub const Const:&[Spec] = &[
 		Subject:"Substrate/Store",
 	},
 ];
+
+use super::*;

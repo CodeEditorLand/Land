@@ -1,7 +1,5 @@
 //! # Eliminate::Transform::Locate::Edit::Fn: apply the edits in one pass
 
-use super::Struct;
-
 /// Apply the edits in one pass, or refuse the whole set.
 pub fn Fn(Source:&str, Edits:&[Struct]) -> Option<String> {
 	let mut Sorted = Edits.to_vec();
@@ -56,3 +54,5 @@ pub fn Fn(Source:&str, Edits:&[Struct]) -> Option<String> {
 
 	Some(Result)
 }
+
+use super::Struct;

@@ -1,7 +1,5 @@
 //! # Build::Build::Watch_Exact: Build::Watch_Exact
 
-use super::Struct as Build;
-
 impl Build {
 	/// Add a watched path exactly as given, keeping duplicates.
 	pub fn Watch_Exact(&mut self, Path:&str) -> &mut Self {
@@ -10,3 +8,5 @@ impl Build {
 		self
 	}
 }
+
+use super::Struct as Build;

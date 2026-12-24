@@ -9,8 +9,6 @@
 //!
 //! - Reads the projection file only; never writes it.
 
-use std::path::Path;
-
 /// Verify that the committed projection equals what the derivation renders now.
 pub fn Fn(Dir:&Path, File:&str, Expected:&str) -> Result<(), String> {
 	let At = Dir.join("Model").join(File);
@@ -31,3 +29,5 @@ pub fn Fn(Dir:&Path, File:&str, Expected:&str) -> Result<(), String> {
 
 	Ok(())
 }
+
+use std::path::Path;

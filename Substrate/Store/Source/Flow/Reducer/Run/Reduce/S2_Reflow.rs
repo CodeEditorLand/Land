@@ -10,8 +10,6 @@
 //!
 //! - Runs inside the caller's transaction (`Family::Txn`).
 
-use std::path::Path;
-
 /// Reflow S2 sequences, flows and shapes.
 pub fn Fn(Store:&Path) -> Result<String, String> {
 	let Sequences = crate::Inventory::S2::Family::Sequence::Read(Store)?;
@@ -30,3 +28,5 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	Ok(format!("reduce S2::Reflow -> {} row(s) changed", Outcome.Changed))
 }
+
+use std::path::Path;

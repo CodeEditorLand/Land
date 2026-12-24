@@ -1,12 +1,5 @@
 //! # Syntactic::Rust::Fn: Fn
 
-use syn::{Item, UseTree};
-
-use crate::Rust::Push::Fn as Push;
-use crate::Rust::Flatten::Fn as Flatten;
-use crate::Fault::Enum as Fault;
-use crate::Summary as Summary;
-
 /// Parse one Rust file.
 pub fn Fn(Text:&str) -> Result<Summary::Type::Struct, Fault> {
 	let File = syn::parse_file(Text)
@@ -82,3 +75,10 @@ pub fn Fn(Text:&str) -> Result<Summary::Type::Struct, Fault> {
 
 	Ok(Summary::Type::Struct::New("Rust", Items, Imports, Text.len()))
 }
+
+use syn::{Item, UseTree};
+
+use crate::Rust::Push::Fn as Push;
+use crate::Rust::Flatten::Fn as Flatten;
+use crate::Fault::Enum as Fault;
+use crate::Summary as Summary;

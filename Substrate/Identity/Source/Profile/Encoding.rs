@@ -30,10 +30,6 @@ mod Portable;
 
 mod Write;
 
-use serde_json::Value;
-
-use super::super::Error;
-
 /// The canonical bytes of one JSON tree.
 ///
 /// # Errors
@@ -47,3 +43,7 @@ pub fn Fn(Value:&Value) -> Error::Result::Type<String> {
 
 	Ok(Out)
 }
+
+use serde_json::Value;
+
+use super::super::Error;

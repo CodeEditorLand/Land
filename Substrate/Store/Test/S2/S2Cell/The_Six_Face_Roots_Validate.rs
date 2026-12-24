@@ -4,10 +4,6 @@
 //!
 //! - `Fn` pins the `The_Six_Face_Roots_Validate` case as authored.
 
-use std::path::Path;
-use LibraryStore::Inventory::S2;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let Row = S2::Family::Cell::Defaults();
@@ -26,3 +22,7 @@ fn Fn() {
 		assert!(Each.Parent.is_empty());
 	}
 }
+
+use std::path::Path;
+use LibraryStore::Inventory::S2;
+use crate::Support::Shared::Scratch::Fn as Scratch;

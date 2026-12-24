@@ -5,8 +5,6 @@
 //! - `Fix` stops when the step returns the same state and reports
 //!   `Ok((<State>, <Passes>))`.
 
-use Kernel::Fix::Run::Fn as Fix;
-
 #[test]
 fn Fn() {
 	assert_eq!(
@@ -14,3 +12,5 @@ fn Fn() {
 		Ok((3, 4))
 	);
 }
+
+use Kernel::Fix::Run::Fn as Fix;

@@ -4,11 +4,6 @@
 //!
 //! - `Fn` pins the `FlowProjection_Refuses_Bad_Rail_Output_Kind_Status_And_Digest` case as authored.
 
-use std::path::Path;
-use LibraryStore::Lifecycle::ControlFlow;
-use LibraryStore::Lifecycle::FlowProjection;
-use crate::Support::Shared::Scratch::Fn as Scratch;
-
 #[test]
 fn Fn() {
 	let mut Each = FlowProjection::Defaults().remove(0);
@@ -44,3 +39,8 @@ fn Fn() {
 
 	assert!(FlowProjection::Validate(Path::new(""), &Each).is_err());
 }
+
+use std::path::Path;
+use LibraryStore::Lifecycle::ControlFlow;
+use LibraryStore::Lifecycle::FlowProjection;
+use crate::Support::Shared::Scratch::Fn as Scratch;

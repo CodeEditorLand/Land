@@ -1,7 +1,5 @@
 //! # LibraryStore::Flow::Reducer::Register
 
-use super::*;
-
 /// Register `Handler` for reducer `ID`. An Element calls this at startup so
 /// `Reducer::Run` can dispatch its reducers without this crate depending on
 /// the Element.
@@ -24,3 +22,5 @@ pub fn Fn(ID:&str, Handler:External::Type) {
 		},
 	}
 }
+
+use super::*;

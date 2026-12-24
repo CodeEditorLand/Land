@@ -1,5 +1,19 @@
 //! # Spatial::Test::Reflow::Support::Record::New
 
+impl super::Struct {
+pub fn New(ID:&str, Path:&str, Region:&str) -> Self {
+		Self {
+			ID:ID.to_string(),
+
+			Path:Path.to_string(),
+
+			Region:Region.to_string(),
+
+			Seal:Seal_Of(Region),
+		}
+	}
+}
+
 use Spatial::{
 	Cell::{
 		Address::Key::Fn as Key,
@@ -17,17 +31,3 @@ use Spatial::{
 use crate::Support::RootKey::Const as Root_Key;
 use crate::Support::ChildKey::Const as Child_Key;
 use crate::Support::SealOf::Fn as Seal_Of;
-
-impl super::Struct {
-pub fn New(ID:&str, Path:&str, Region:&str) -> Self {
-		Self {
-			ID:ID.to_string(),
-
-			Path:Path.to_string(),
-
-			Region:Region.to_string(),
-
-			Seal:Seal_Of(Region),
-		}
-	}
-}

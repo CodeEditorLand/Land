@@ -1,8 +1,5 @@
 //! # Composite::Material::Provider::Provider::Check: Provider::Check
 
-use super::Struct as Provider;
-use crate::Material::Provider::Qualification::Struct as Qualification;
-
 impl Provider {
 	/// Check that the provider is named, implements a real Operation and is
 	/// qualified for that same Operation.
@@ -30,3 +27,6 @@ impl Provider {
 		Ok(())
 	}
 }
+
+use super::Struct as Provider;
+use crate::Material::Provider::Qualification::Struct as Qualification;

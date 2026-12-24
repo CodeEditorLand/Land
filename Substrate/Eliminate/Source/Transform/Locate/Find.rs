@@ -29,8 +29,6 @@
 //! - Does not decide eligibility or rewrite the statement.
 //! - Does not descend into a `quote!` token stream.
 
-use proc_macro2::Span;
-
 /// Where the one read sits, and whether its replacement must be wrapped.
 #[derive(Debug, Clone)]
 pub struct Struct {
@@ -73,3 +71,5 @@ pub mod Fn;
 pub mod Is_Quote;
 
 pub mod Struct_Finder;
+
+use proc_macro2::Span;
