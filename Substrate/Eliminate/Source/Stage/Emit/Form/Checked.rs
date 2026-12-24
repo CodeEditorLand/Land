@@ -1,0 +1,24 @@
+//! # Eliminate::Stage::Emit::Form::Checked: form with the script error guard
+
+use std::path::Path;
+
+use crate::Contract::Result;
+use crate::Stage::TypeScript;
+
+/// Form `Text` by `At`'s extension with the script error-count guard and stamp
+/// the provenance banner.
+///
+/// # Errors
+///
+/// Returns `Error::Enum::Parse`/`Script` for unparseable source.
+pub fn Fn(
+	At:&Path,
+
+	Text:&str,
+
+	Validate:TypeScript::Validator::Type,
+
+	Producer:&str,
+) -> Result::Type<String> {
+	super::Transform::Fn(At, Text, Some(Validate), Producer)
+}
