@@ -23,14 +23,13 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
+mod Support;
+
 use Hosted::{File, JSON};
 
 #[test]
-fn JSON_Reads_Writes_And_Parses() {
-	let Root =
-		std::env::temp_dir().join(format!("HostedJSON-{}", std::process::id()));
-
-	let _ = std::fs::remove_dir_all(&Root);
+fn Fn() {
+	let Root = crate::Support::Root::Fn("HostedJSON");
 
 	let File = Root.join("nested").join("value.json");
 

@@ -22,14 +22,13 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
+mod Support;
+
 use Hosted::Walk;
 
 #[test]
-fn Walk_Lists_Files_Entries_And_Directories() {
-	let Root =
-		std::env::temp_dir().join(format!("HostedWalk-{}", std::process::id()));
-
-	let _ = std::fs::remove_dir_all(&Root);
+fn Fn() {
+	let Root = crate::Support::Root::Fn("HostedWalk");
 
 	std::fs::create_dir_all(Root.join("A")).unwrap();
 

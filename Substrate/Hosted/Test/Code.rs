@@ -26,7 +26,7 @@
 use Hosted::Code;
 
 #[test]
-fn Code_Renders_Ident_And_Reads_Const() {
+fn Fn() {
 	assert_eq!(Code::Ident::Fn("Hosted_Node").to_string(), "Hosted_Node");
 
 	assert_eq!(
