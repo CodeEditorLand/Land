@@ -6,7 +6,7 @@
 //!   default initialiser ceiling).
 //! - `MUST` state each fallback once; the argument parser and the options
 //!   default read the same `Const` (mechanism: `CLI::Eliminate` and
-//!   `Eliminate::Options::Default`).
+//!   `Eliminate::Contract::Options::Struct::Default`).
 //!
 //! ## Limits
 //!
