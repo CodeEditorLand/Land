@@ -1,0 +1,13 @@
+//! # Factory::Test::Expand::Entry: source expansion and refusals
+//!
+//! ## Contract
+//!
+//! - Plain and empty sources pass through, global and qualified lexeme calls
+//!   expand, unloaded local macros stay untouched and unknown shapes, unknown
+//!   global shapes and unlexable sources refuse with the path.
+//!
+//! ## Limits
+//!
+//! - Nothing at this level: declaration file; each child owns its own contract.
+
+pub mod Expand_Fn_Simple_Sources_And_Refusals;
