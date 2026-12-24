@@ -31,11 +31,11 @@ pub enum Enum {
 	#[command(name = "Write")]
 	Write {
 		/// The compiled ConsoleViewer binary to scan
-		#[arg(long = "Binary")]
+		#[arg(long = "Binary", alias = "binary")]
 		Binary:PathBuf,
 
 		/// The directory the asset bundle is written into
-		#[arg(long = "Assets")]
+		#[arg(long = "Assets", alias = "assets")]
 		Assets:PathBuf,
 	},
 }
