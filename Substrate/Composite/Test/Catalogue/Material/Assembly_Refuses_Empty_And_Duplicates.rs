@@ -1,0 +1,72 @@
+//! # Composite::Test::Catalogue::Assembly_Refuses_Empty_And_Duplicates
+
+use Composite::{
+	Foundation::{
+		Coordinate::Coordinate::Struct as Coordinate,
+		Delta::Delta::Enum as Delta,
+		Seal,
+	},
+	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
+	Structure::Level::Level::Enum as Level,
+	Vocabulary::{
+		Catalogue::{self, Division::Enum as Division},
+		Predicate::{
+			Compose::{All, Any, Not},
+			Contract::Predicate::Trait as Predicate,
+			Match::{Contains, Equals, Prefix, Suffix},
+		},
+	},
+};
+
+#[test]
+fn Fn() {
+	assert!(Assembly::New("").Material("Seal").Check().is_err());
+
+	assert!(Assembly::New("Core").Check().is_err());
+
+	assert!(
+		Assembly::New("Core")
+			.Material("Seal")
+			.Material("Seal")
+			.Check()
+			.is_err()
+	);
+
+	assert!(
+		Assembly::New("Core").Nested("Inner").Nested("Inner").Check().is_err()
+	);
+
+	assert!(Assembly::New("Core").Material("").Check().is_err());
+
+	assert!(Assembly::New("Core").Nested("").Check().is_err());
+
+	assert!(
+		Assembly::New("Core")
+			.Material("Seal")
+			.Require("clock")
+			.Require("clock")
+			.Check()
+			.is_err()
+	);
+
+	assert!(
+		Assembly::New("Core").Material("Seal").Require("").Check().is_err()
+	);
+
+	assert!(
+		Assembly::New("Core")
+			.Material("Seal")
+			.Provide("table")
+			.Provide("table")
+			.Check()
+			.is_err()
+	);
+
+	assert!(
+		Assembly::New("Core").Material("Seal").Provide("").Check().is_err()
+	);
+
+	assert_eq!(Assembly::Parse("Core|m:Seal|a:|r:|p:|x:extra"), None);
+
+	assert_eq!(Assembly::Parse("Core|m:Seal|a:|r:|"), None);
+}

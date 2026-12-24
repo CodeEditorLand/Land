@@ -1,0 +1,61 @@
+//! # Composite::Test::Catalogue::Material_Refuses_Invalid_Fields
+
+use Composite::{
+	Foundation::{
+		Coordinate::Coordinate::Struct as Coordinate,
+		Delta::Delta::Enum as Delta,
+		Seal,
+	},
+	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
+	Structure::Level::Level::Enum as Level,
+	Vocabulary::{
+		Catalogue::{self, Division::Enum as Division},
+		Predicate::{
+			Compose::{All, Any, Not},
+			Contract::Predicate::Trait as Predicate,
+			Match::{Contains, Equals, Prefix, Suffix},
+		},
+	},
+};
+
+#[test]
+fn Fn() {
+	assert!(
+		Material::New("", Division::Notation, "Seal", "token", "digest")
+			.Check()
+			.is_err()
+	);
+
+	assert!(
+		Material::New("Seal", Division::Notation, "", "token", "digest")
+			.Check()
+			.is_err()
+	);
+
+	let Wrong_Division =
+		Material::New("Seal", Division::Notation, "Locate", "token", "digest");
+
+	assert!(Wrong_Division.Check().is_err());
+
+	assert_eq!(Wrong_Division.Address(), None);
+
+	assert!(
+		Material::New("Seal", Division::Notation, "Seal", "", "digest")
+			.Check()
+			.is_err()
+	);
+
+	assert!(
+		Material::New("Seal", Division::Notation, "Seal", "token", "")
+			.Check()
+			.is_err()
+	);
+
+	assert_eq!(Material::Parse("Seal|Notation|Seal|token"), None);
+
+	assert_eq!(Material::Parse("Seal|Nope|Seal|token|digest"), None);
+
+	assert_eq!(Material::Parse("Seal|Notation|Locate|token|digest"), None);
+
+	assert_eq!(Material::Parse("Seal|Notation|Seal||digest"), None);
+}

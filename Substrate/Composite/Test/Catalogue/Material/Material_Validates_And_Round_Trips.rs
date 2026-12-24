@@ -1,0 +1,37 @@
+//! # Composite::Test::Catalogue::Material_Validates_And_Round_Trips
+
+use Composite::{
+	Foundation::{
+		Coordinate::Coordinate::Struct as Coordinate,
+		Delta::Delta::Enum as Delta,
+		Seal,
+	},
+	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
+	Structure::Level::Level::Enum as Level,
+	Vocabulary::{
+		Catalogue::{self, Division::Enum as Division},
+		Predicate::{
+			Compose::{All, Any, Not},
+			Contract::Predicate::Trait as Predicate,
+			Match::{Contains, Equals, Prefix, Suffix},
+		},
+	},
+};
+
+#[test]
+fn Fn() {
+	let M =
+		Material::New("Seal", Division::Notation, "Seal", "token", "digest");
+
+	M.Check().expect("valid material");
+
+	assert_eq!(M.Address(), Some(String::from("Notation/Seal")));
+
+	assert_eq!(M.Text(), "Seal|Notation|Seal|token|digest");
+
+	assert_eq!(Material::Parse(&M.Text()), Some(M.clone()));
+
+	assert_eq!(M.Digest(), Seal::Digest_Of::Fn(&M.Text()));
+
+	assert_eq!(Material::Parse(&M.Text()).unwrap().Digest(), M.Digest());
+}
