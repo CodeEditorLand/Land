@@ -3,7 +3,7 @@
 //!
 //! ## Contract
 //!
-//! - `Environment::Manifest_Version(<Text>)` MUST return the `[package]`
+//! - `Manifest_Version(<Text>)` MUST return the `[package]`
 //!   `version` value and MUST refuse missing versions or invalid TOML
 //!   (mechanism: `Result`).
 //! - `Prewarm_Rows(<Map>, <Discovered>)` MUST emit only discovered keys and the
@@ -47,143 +47,19 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use std::{fs, path::PathBuf};
+//! Schema index: declares the test leaves under `Environment/`; each leaf owns one test.
 
-use Compositional::{Build::Build, Environment};
+#[path = "Environment/Manifest_Version_Reads_Package_Version.rs"]
+pub mod Manifest_Version_Reads_Package_Version;
 
-fn Temp_Root(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir()
-		.join(format!("land-environment-test-{}-{Name}", std::process::id()));
+#[path = "Environment/Prewarm_Rows_Include_Discovered_And_Named_Keys.rs"]
+pub mod Prewarm_Rows_Include_Discovered_And_Named_Keys;
 
-	let _ = fs::remove_dir_all(&At);
+#[path = "Environment/Emit_Tier_Features_Adds_Declared_Features_Only.rs"]
+pub mod Emit_Tier_Features_Adds_Declared_Features_Only;
 
-	fs::create_dir_all(&At).expect("temp root");
+#[path = "Environment/Resolve_Map_Strict_Merges_Overlays_And_Refuses_Expansion.rs"]
+pub mod Resolve_Map_Strict_Merges_Overlays_And_Refuses_Expansion;
 
-	At
-}
-
-#[test]
-fn Manifest_Version_Reads_Package_Version() {
-	assert_eq!(
-		Environment::Manifest_Version(
-			"[package]\nname = \"Mountain\"\nversion = \"1.2.3\"\n"
-		),
-		Ok(String::from("1.2.3"))
-	);
-
-	assert!(
-		Environment::Manifest_Version("[package]\nname = \"Mountain\"\n")
-			.is_err()
-	);
-
-	assert!(Environment::Manifest_Version("not toml").is_err());
-}
-
-#[test]
-fn Prewarm_Rows_Include_Discovered_And_Named_Keys() {
-	let mut Map = bbtree::unsync::BBTreeMap::new();
-
-	Map.insert(String::from("Disable"), String::from("false"));
-
-	Map.insert(String::from("TierIPC"), String::from("Mountain"));
-
-	Map.insert(String::from("ProductNameLong"), String::from("FIDDEE"));
-
-	Map.insert(String::from("Unrelated"), String::from("x"));
-
-	let mut Discovered = bbtree::unsync::BBTreeSet::new();
-
-	Discovered.insert(String::from("Disable"));
-
-	assert_eq!(
-		Environment::Prewarm_Rows(&Map, &Discovered),
-		vec![
-			(String::from("Disable"), String::from("false")),
-			(String::from("ProductNameLong"), String::from("FIDDEE")),
-			(String::from("TierIPC"), String::from("Mountain")),
-		]
-	);
-
-	assert!(
-		Environment::Prewarm_Text(&Map, &Discovered).contains("pub const ALL")
-	);
-}
-
-#[test]
-fn Emit_Tier_Features_Adds_Declared_Features_Only() {
-	let mut Environment_Map = bbtree::unsync::BBTreeMap::new();
-
-	Environment_Map
-		.insert(String::from("TierTerminal"), String::from("Mountain"));
-
-	Environment_Map
-		.insert(String::from("TierTelemetry"), String::from("Disabled"));
-
-	Environment_Map.insert(String::from("TierUnknown"), String::from("Node"));
-
-	let mut Declared = bbtree::unsync::BBTreeSet::new();
-
-	Declared.insert(String::from("Terminal"));
-
-	Declared.insert(String::from("Telemetry"));
-
-	let mut Directives = Build::New();
-
-	Environment::Emit_Tier_Features(
-		&mut Directives,
-		&Environment_Map,
-		&Declared,
-	);
-
-	assert_eq!(
-		Directives.Cfg,
-		vec![(String::from("feature"), Some(String::from("Terminal")))]
-	);
-}
-
-#[test]
-fn Resolve_Map_Strict_Merges_Overlays_And_Refuses_Expansion() {
-	let Root = Temp_Root("strict");
-
-	fs::write(
-		Root.join(".env.Land"),
-		"ProductNameLong=\"FIDDEE\"\n# comment\nexport Disable=false\n",
-	)
-	.expect("root env");
-
-	fs::write(Root.join(".env.Land.Node"), "TierIPC=Node\n")
-		.expect("node overlay");
-
-	fs::write(
-		Root.join(".env.Land.Production"),
-		"ProductNameLong=\"RELEASE\"\n",
-	)
-	.expect("production root");
-
-	let Resolved =
-		Environment::Resolve_Map(&Root, false, |_| false).expect("resolve");
-
-	assert_eq!(
-		Resolved.get("ProductNameLong").map(String::as_str),
-		Some("FIDDEE")
-	);
-
-	assert_eq!(Resolved.get("Disable").map(String::as_str), Some("false"));
-
-	assert_eq!(Resolved.get("TierIPC").map(String::as_str), Some("Node"));
-
-	assert_eq!(
-		Environment::Resolve_Map(&Root, true, |_| false)
-			.expect("release")
-			.get("ProductNameLong")
-			.map(String::as_str),
-		Some("RELEASE")
-	);
-
-	fs::write(Root.join(".env.Land.Shim"), "ProductNameLong=$HOME\n")
-		.expect("bad overlay");
-
-	assert!(Environment::Resolve_Map(&Root, false, |_| false).is_err());
-
-	let _ = fs::remove_dir_all(&Root);
-}
+#[path = "Environment/Support.rs"]
+pub mod Support;

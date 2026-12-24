@@ -47,171 +47,27 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Operational::Activation::{
-	Activation,
-	Cue,
-	Guard,
-	Invocation,
-	Machine,
-	Outcome,
-	Reason,
-	Receipt,
-	State,
-};
+//! Schema index: declares the test leaves under `Activation/`; each leaf owns one test.
+#[path = "Activation/Vocabulary_Names_Round_Trip.rs"]
+pub mod Vocabulary_Names_Round_Trip;
 
-#[test]
-fn Vocabulary_Names_Round_Trip() {
-	for Each in Machine::All() {
-		assert_eq!(Machine::Parse(Each.Name()), Some(Each));
-	}
+#[path = "Activation/Cue_And_Guard_Round_Trip.rs"]
+pub mod Cue_And_Guard_Round_Trip;
 
-	for Each in State::All() {
-		assert_eq!(State::Parse(Each.Name()), Some(Each));
-	}
+#[path = "Activation/Parse_Refuses_Malformed_Records.rs"]
+pub mod Parse_Refuses_Malformed_Records;
 
-	for Each in Reason::All() {
-		assert_eq!(Reason::Parse(Each.Name()), Some(Each));
-	}
+#[path = "Activation/Receipt_Passed_Only_For_Completed.rs"]
+pub mod Receipt_Passed_Only_For_Completed;
 
-	for Each in Outcome::All() {
-		assert_eq!(Outcome::Parse(Each.Name()), Some(Each));
-	}
+#[path = "Activation/Cue_And_Guard_Checks_Refuse_Empty_Names.rs"]
+pub mod Cue_And_Guard_Checks_Refuse_Empty_Names;
 
-	assert_eq!(Outcome::Parse("Completed"), Some(Outcome::Completed));
+#[path = "Activation/Invocation_Next_Saturates_At_Max.rs"]
+pub mod Invocation_Next_Saturates_At_Max;
 
-	assert_eq!(Outcome::Parse("missing"), None);
-}
+#[path = "Activation/Activation_Chain_Checks_And_Round_Trips.rs"]
+pub mod Activation_Chain_Checks_And_Round_Trips;
 
-#[test]
-fn Cue_And_Guard_Round_Trip() {
-	let Cue = Cue::New("build.cell", Machine::Build);
-
-	assert_eq!(Cue::Parse(&Cue.Text()), Some(Cue));
-
-	let Guard = Guard::New("allowed", true);
-
-	assert_eq!(Guard::Parse(&Guard.Text()), Some(Guard));
-}
-
-#[test]
-fn Parse_Refuses_Malformed_Records() {
-	assert!(Activation::Parse("bad").is_none());
-
-	assert!(Invocation::Parse("bad").is_none());
-
-	assert!(Receipt::Parse("bad").is_none());
-
-	assert!(Cue::Parse("bad").is_none());
-
-	assert!(Guard::Parse("bad").is_none());
-}
-
-#[test]
-fn Receipt_Passed_Only_For_Completed() {
-	let Attempt = Invocation::New(Activation::New(
-		Cue::New("build.cell", Machine::Build),
-		Guard::New("allowed", true),
-	));
-
-	assert!(Receipt::New(Attempt.clone(), Outcome::Completed, "ok").Passed());
-
-	assert!(!Receipt::New(Attempt.clone(), Outcome::Refused, "no").Passed());
-
-	assert!(!Receipt::New(Attempt, Outcome::Failed, "err").Passed());
-}
-
-#[test]
-fn Cue_And_Guard_Checks_Refuse_Empty_Names() {
-	assert!(Cue::New("", Machine::Build).Check().is_err());
-
-	assert!(Cue::New("build.cell", Machine::Build).Check().is_ok());
-
-	assert!(Guard::New("", true).Check().is_err());
-
-	assert!(Guard::New("allowed", true).Check().is_ok());
-}
-
-#[test]
-fn Invocation_Next_Saturates_At_Max() {
-	let First = Invocation::New(Activation::New(
-		Cue::New("build.cell", Machine::Build),
-		Guard::New("allowed", true),
-	));
-
-	assert_eq!(First.Attempt, 1);
-
-	let Second = First.Next();
-
-	assert_eq!(Second.Attempt, 2);
-
-	assert_eq!(
-		Invocation { Activation:Second.Activation.clone(), Attempt:u32::MAX }
-			.Next()
-			.Attempt,
-		u32::MAX
-	);
-}
-
-#[test]
-fn Activation_Chain_Checks_And_Round_Trips() {
-	let mut Active = Activation::New(
-		Cue::New("build.cell", Machine::Build),
-		Guard::New("allowed", true),
-	);
-
-	Active.Check().unwrap();
-
-	assert!(!Active.Is_Active());
-
-	Active.Transition(State::Active).unwrap();
-
-	assert!(Active.Is_Active());
-
-	assert_eq!(
-		Activation::Parse(&Active.Text()).unwrap().Text(),
-		Active.Text()
-	);
-
-	let Attempt = Invocation::New(Active);
-
-	Attempt.Check().unwrap();
-
-	assert_eq!(
-		Invocation::Parse(&Attempt.Text()).unwrap().Text(),
-		Attempt.Text()
-	);
-
-	let Receipt = Receipt::New(Attempt, Outcome::Completed, "digest");
-
-	Receipt.Check().unwrap();
-
-	assert!(Receipt.Passed());
-
-	assert_eq!(Receipt::Parse(&Receipt.Text()).unwrap().Text(), Receipt.Text());
-}
-
-#[test]
-fn State_Transitions_Are_Checked() {
-	assert!(State::Idle.Can_Transition(State::Ready));
-
-	assert!(State::Ready.Can_Transition(State::Active));
-
-	assert!(!State::Idle.Can_Transition(State::Active));
-
-	assert!(State::Active.Can_Transition(State::Suspended));
-
-	assert!(State::Suspended.Can_Transition(State::Active));
-
-	assert!(!State::Stopped.Can_Transition(State::Active));
-
-	let mut Active = Activation::New(
-		Cue::New("build.cell", Machine::Build),
-		Guard::New("blocked", false),
-	);
-
-	assert!(Active.Transition(State::Active).is_err());
-
-	Active.Transition(State::Ready).unwrap();
-
-	Active.Transition(State::Active).unwrap();
-}
+#[path = "Activation/State_Transitions_Are_Checked.rs"]
+pub mod State_Transitions_Are_Checked;
