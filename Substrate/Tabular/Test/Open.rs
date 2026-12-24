@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Open::Write(<Store>)` MUST create an absent store and reopen an existing
+//! - `Open::Access::Write::Fn(<Store>)` MUST create an absent store and reopen an existing
 //!   store without truncating its rows, both in `SingleWriter` mode.
-//! - `Open::Read(<Store>)` MUST open an existing store read-only and see the
+//! - `Open::Access::Read::Fn(<Store>)` MUST open an existing store read-only and see the
 //!   rows committed by a writer.
-//! - `Open::Read(<Store>)` MUST refuse an absent store and MUST NOT create the
+//! - `Open::Access::Read::Fn(<Store>)` MUST refuse an absent store and MUST NOT create the
 //!   file (mechanism: `Result`).
 //!
 //! ## Limits
@@ -38,111 +38,16 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use redb::{ReadableDatabase, ReadableTable};
-use Tabular::{Open, Table};
+//! Schema index: declares the test leaves under `Open/`; each leaf owns one test.
 
-fn Scratch(Name:&str) -> std::path::PathBuf {
-	let At = std::env::temp_dir()
-		.join(format!("TabularOpen-{Name}-{}.redb", std::process::id()));
+#[path = "Open/Write_Creates_An_Absent_Store_And_Reopens_Existing_Rows.rs"]
+pub mod Write_Creates_An_Absent_Store_And_Reopens_Existing_Rows;
 
-	let _ = std::fs::remove_file(&At);
+#[path = "Open/Read_Sees_Committed_Rows.rs"]
+pub mod Read_Sees_Committed_Rows;
 
-	At
-}
+#[path = "Open/Read_Refuses_An_Absent_Store_Without_Creating_It.rs"]
+pub mod Read_Refuses_An_Absent_Store_Without_Creating_It;
 
-#[test]
-fn Write_Creates_An_Absent_Store_And_Reopens_Existing_Rows() {
-	let At = Scratch("create-reopen");
-
-	assert!(!At.is_file());
-
-	let DB = Open::Write(&At).expect("create store");
-
-	assert!(At.is_file());
-
-	{
-		let Write = DB.begin_write().expect("begin write");
-
-		{
-			let mut Source =
-				Write.open_table(Table::Source).expect("open table");
-
-			Source
-				.insert("Element/File", b"{\"Path\":\"a.rs\"}".as_slice())
-				.expect("insert row");
-		}
-
-		Write.commit().expect("commit");
-	}
-
-	drop(DB);
-
-	assert_eq!(
-		Open::Write(&At)
-			.expect("reopen store")
-			.begin_read()
-			.expect("begin read")
-			.open_table(Table::Source)
-			.expect("open table")
-			.get("Element/File")
-			.expect("get row")
-			.expect("row exists")
-			.value(),
-		b"{\"Path\":\"a.rs\"}"
-	);
-
-	let _ = std::fs::remove_file(&At);
-}
-
-#[test]
-fn Read_Sees_Committed_Rows() {
-	let At = Scratch("read");
-
-	let DB = Open::Write(&At).expect("create store");
-
-	{
-		let Write = DB.begin_write().expect("begin write");
-
-		{
-			let mut Route = Write.open_table(Table::Route).expect("open table");
-
-			Route.insert("main", b"{}".as_slice()).expect("insert row");
-		}
-
-		Write.commit().expect("commit");
-	}
-
-	drop(DB);
-
-	assert_eq!(
-		Open::Read(&At)
-			.expect("open read-only")
-			.begin_read()
-			.expect("begin read")
-			.open_table(Table::Route)
-			.expect("open table")
-			.get("main")
-			.expect("get row")
-			.expect("row exists")
-			.value(),
-		b"{}"
-	);
-
-	let _ = std::fs::remove_file(&At);
-}
-
-#[test]
-fn Read_Refuses_An_Absent_Store_Without_Creating_It() {
-	let At = Scratch("absent");
-
-	assert!(!At.is_file());
-
-	let Fault = match Open::Read(&At) {
-		Ok(_) => panic!("absent store must error"),
-		Err(Fault) => Fault,
-	};
-
-	assert!(Fault.contains("store absent"), "got: {Fault}");
-
-	assert!(!At.is_file());
-}
+#[path = "Open/Support.rs"]
+pub mod Support;

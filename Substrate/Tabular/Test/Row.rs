@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Row::Bytes(<Read>, <Table>)` MUST drain a table into owned `(key, bytes)`
+//! - `Row::Bytes::Fn(<Read>, <Table>)` MUST drain a table into owned `(key, bytes)`
 //!   rows, MUST return an empty vector for an absent table, and MUST refuse a
 //!   table that cannot be opened for a reason other than absence (mechanism:
 //!   `Result`).
-//! - `Row::Parse(<Rows>, <Fault>)` MUST parse every row and MUST preserve the
+//! - `Row::Parse::Fn(<Rows>, <Fault>)` MUST parse every row and MUST preserve the
 //!   input order on both the inline and parallel paths, propagating the
 //!   caller's fault text (mechanism: `Result`).
-//! - `Row::Digest(<Rows>, <Key>)` MUST hash canonical `(key, JSON bytes)` pairs
+//! - `Row::Digest::Fn(<Rows>, <Key>)` MUST hash canonical `(key, JSON bytes)` pairs
 //!   independently of the input order.
 //!
 //! ## Limits
@@ -41,228 +41,22 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use redb::{ReadableDatabase, ReadableTable};
-use serde::Serialize;
-use Tabular::{Open, Row, Table};
+//! Schema index: declares the test leaves under `Row/`; each leaf owns one test.
 
-fn Scratch(Name:&str) -> std::path::PathBuf {
-	let At = std::env::temp_dir()
-		.join(format!("TabularRow-{Name}-{}.redb", std::process::id()));
+#[path = "Row/Bytes_Drains_Rows_And_Returns_Empty_For_An_Absent_Table.rs"]
+pub mod Bytes_Drains_Rows_And_Returns_Empty_For_An_Absent_Table;
 
-	let _ = std::fs::remove_file(&At);
+#[path = "Row/Bytes_Refuses_A_Table_Open_Type_Mismatch.rs"]
+pub mod Bytes_Refuses_A_Table_Open_Type_Mismatch;
 
-	At
-}
+#[path = "Row/Parse_Preserves_Order_On_Inline_And_Parallel_Paths.rs"]
+pub mod Parse_Preserves_Order_On_Inline_And_Parallel_Paths;
 
-#[test]
-fn Bytes_Drains_Rows_And_Returns_Empty_For_An_Absent_Table() {
-	let At = Scratch("bytes");
+#[path = "Row/Parse_Propagates_The_Caller_Fault_Text.rs"]
+pub mod Parse_Propagates_The_Caller_Fault_Text;
 
-	let DB = Open::Write(&At).expect("create store");
+#[path = "Row/Digest_Is_Order_Independent_And_Matches_Canonical_Row_Hash.rs"]
+pub mod Digest_Is_Order_Independent_And_Matches_Canonical_Row_Hash;
 
-	{
-		let Write = DB.begin_write().expect("begin write");
-
-		{
-			let mut Source =
-				Write.open_table(Table::Source).expect("open table");
-
-			Source.insert("c", b"{\"n\":3}".as_slice()).expect("insert c");
-
-			Source.insert("a", b"{\"n\":1}".as_slice()).expect("insert a");
-
-			Source.insert("b", b"{\"n\":2}".as_slice()).expect("insert b");
-		}
-
-		Write.commit().expect("commit");
-	}
-
-	drop(DB);
-
-	let DB = Open::Read(&At).expect("open read-only");
-
-	let Read = DB.begin_read().expect("begin read");
-
-	assert_eq!(
-		Row::Bytes(&Read, Table::Source).expect("read rows"),
-		vec![
-			(String::from("a"), b"{\"n\":1}".to_vec()),
-			(String::from("b"), b"{\"n\":2}".to_vec()),
-			(String::from("c"), b"{\"n\":3}".to_vec()),
-		]
-	);
-
-	assert!(Row::Bytes(&Read, Table::Route).unwrap().is_empty());
-
-	let _ = std::fs::remove_file(&At);
-}
-
-#[test]
-fn Bytes_Refuses_A_Table_Open_Type_Mismatch() {
-	let At = Scratch("mismatch");
-
-	const Odd:redb::TableDefinition<'static, &'static str, u64> =
-		redb::TableDefinition::new("Metadata");
-
-	let DB = Open::Write(&At).expect("create store");
-
-	{
-		let Write = DB.begin_write().expect("begin write");
-
-		{
-			let mut Table = Write.open_table(Odd).expect("open odd table");
-
-			Table.insert("k", 1u64).expect("insert odd row");
-		}
-
-		Write.commit().expect("commit");
-	}
-
-	drop(DB);
-
-	assert!(
-		!Row::Bytes(
-			&Open::Read(&At)
-				.expect("open read-only")
-				.begin_read()
-				.expect("begin read"),
-			Table::Metadata
-		)
-		.expect_err("type mismatch")
-		.is_empty()
-	);
-
-	let _ = std::fs::remove_file(&At);
-}
-
-#[test]
-fn Parse_Preserves_Order_On_Inline_And_Parallel_Paths() {
-	assert_eq!(
-		Row::Parse(
-			vec![
-				(String::from("b"), vec![2u8]),
-				(String::from("a"), vec![1u8]),
-				(String::from("c"), vec![3u8]),
-			],
-			|Key, Bytes| Ok(format!("{Key}:{}", Bytes[0]))
-		)
-		.expect("small parse"),
-		vec!["b:2", "a:1", "c:3"]
-	);
-
-	let Expected:Vec<String> =
-		(0..200).map(|Index| format!("{Index:03}:{}", Index as u8)).collect();
-
-	assert_eq!(
-		Row::Parse(
-			{
-				let Eliminated:Vec<(String, Vec<u8>)> = (0..200)
-					.map(|Index| (format!("{Index:03}"), vec![Index as u8]))
-					.collect();
-
-				Eliminated
-			},
-			|Key, Bytes| Ok(format!("{Key}:{}", Bytes[0]))
-		)
-		.expect("large parse"),
-		Expected
-	);
-}
-
-#[test]
-fn Parse_Propagates_The_Caller_Fault_Text() {
-	let Fault = Row::Parse(
-		vec![(String::from("ok"), vec![1u8]), (String::from("bad"), vec![2u8])],
-		|Key, _| {
-			if Key == "bad" {
-				Err(format!("row {Key} is unreadable"))
-			} else {
-				Ok(Key.to_string())
-			}
-		},
-	)
-	.expect_err("bad row must error");
-
-	assert!(Fault.contains("row bad is unreadable"), "got: {Fault}");
-
-	let Fault = Row::Parse(
-		{
-			let Eliminated:Vec<(String, Vec<u8>)> = (0..200)
-				.map(|Index| (format!("{Index:03}"), vec![Index as u8]))
-				.collect();
-
-			Eliminated
-		},
-		|Key, _| {
-			if Key == "150" {
-				Err(String::from("parallel row failed"))
-			} else {
-				Ok(Key.to_string())
-			}
-		},
-	)
-	.expect_err("parallel bad row must error");
-
-	assert!(Fault.contains("parallel row failed"), "got: {Fault}");
-}
-
-#[derive(Serialize)]
-struct Item {
-	ID:String,
-
-	N:u32,
-}
-
-#[test]
-fn Digest_Is_Order_Independent_And_Matches_Canonical_Row_Hash() {
-	let First = vec![
-		Item { ID:String::from("b"), N:2 },
-		Item { ID:String::from("a"), N:1 },
-	];
-
-	let Second = vec![
-		Item { ID:String::from("a"), N:1 },
-		Item { ID:String::from("b"), N:2 },
-	];
-
-	let One =
-		Row::Digest(&First, |Each| Each.ID.clone()).expect("digest first");
-
-	assert_eq!(
-		One,
-		Row::Digest(&Second, |Each| Each.ID.clone()).expect("digest second")
-	);
-
-	assert_eq!(One.len(), 64);
-
-	assert!(
-		One.chars()
-			.all(|Each| Each.is_ascii_hexdigit() && !Each.is_ascii_uppercase())
-	);
-
-	assert_eq!(
-		One,
-		Kernel::Identity::Digest_Rows(vec![
-			(
-				String::from("a"),
-				serde_json::to_vec(&Second[0]).expect("encode a")
-			),
-			(
-				String::from("b"),
-				serde_json::to_vec(&Second[1]).expect("encode b")
-			),
-		])
-	);
-
-	assert_ne!(
-		One,
-		Row::Digest(
-			&vec![
-				Item { ID:String::from("b"), N:2 },
-				Item { ID:String::from("a"), N:9 },
-			],
-			|Each| Each.ID.clone()
-		)
-		.expect("digest changed")
-	);
-}
+#[path = "Row/Support.rs"]
+pub mod Support;

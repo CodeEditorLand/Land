@@ -38,7 +38,7 @@
 use std::path::Path;
 
 #[test]
-fn Template_Declares_Only_The_Local_S_Lexeme() {
+fn Fn() {
 	let At = Path::new(env!("CARGO_MANIFEST_DIR"))
 		.join("Source")
 		.join("Template.rs");

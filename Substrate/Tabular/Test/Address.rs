@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Address::Root(<Store>)` MUST return the nearest ancestor holding
+//! - `Address::Root::Fn(<Store>)` MUST return the nearest ancestor holding
 //!   `Element` and `Substrate`; outside the workspace it MUST fall back to the
 //!   store's parent directory.
-//! - `Address::Resolve(<Store>, <At>)` MUST return the normalised absolute path
+//! - `Address::Resolve::Fn(<Store>, <At>)` MUST return the normalised absolute path
 //!   and repo-relative `/` text, resolving a relative address against the Land
 //!   root, and MUST refuse an empty address, the root itself, or a path outside
 //!   the root (mechanism: `Result`).
-//! - `Address::Locate(<Store>, <Relative>)` MUST return the path under the Land
+//! - `Address::Locate::Fn(<Store>, <Relative>)` MUST return the path under the Land
 //!   root and MUST refuse an empty, absolute, parent-traversing or root-naming
 //!   stored address (mechanism: `Result`).
 //!
@@ -42,124 +42,19 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Tabular::Address;
+//! Schema index: declares the test leaves under `Address/`; each leaf owns one test.
 
-fn Scratch(Name:&str) -> std::path::PathBuf {
-	let Root = std::env::temp_dir()
-		.join(format!("TabularAddress-{Name}-{}.dir", std::process::id()));
+#[path = "Address/Root_Finds_Nearest_Land_Ancestor_And_Falls_Back_Outside.rs"]
+pub mod Root_Finds_Nearest_Land_Ancestor_And_Falls_Back_Outside;
 
-	let _ = std::fs::remove_dir_all(&Root);
+#[path = "Address/Resolve_Returns_Absolute_And_Relative_And_Resolves_Against_Root.rs"]
+pub mod Resolve_Returns_Absolute_And_Relative_And_Resolves_Against_Root;
 
-	std::fs::create_dir_all(Root.join("Element")).expect("Element dir");
-	std::fs::create_dir_all(Root.join("Substrate").join("Store"))
-		.expect("Substrate dir");
+#[path = "Address/Resolve_Refuses_Empty_Root_And_Outside_Addresses.rs"]
+pub mod Resolve_Refuses_Empty_Root_And_Outside_Addresses;
 
-	Root
-}
+#[path = "Address/Locate_Reverses_Resolve_And_Refuses_Untrusted_Stored_Addresses.rs"]
+pub mod Locate_Reverses_Resolve_And_Refuses_Untrusted_Stored_Addresses;
 
-#[test]
-fn Root_Finds_Nearest_Land_Ancestor_And_Falls_Back_Outside() {
-	let Root = Scratch("root");
-
-	let Store = Root.join("Substrate").join("Store").join("Knowledge.redb");
-
-	assert_eq!(Address::Root(&Store).unwrap(), Root);
-
-	let Outside = std::env::temp_dir()
-		.join(format!("TabularAddress-Outside-{}.dir", std::process::id()));
-
-	let _ = std::fs::remove_dir_all(&Outside);
-
-	let Outside_Store = Outside.join("Sub").join("Knowledge.redb");
-
-	std::fs::create_dir_all(Outside_Store.parent().unwrap())
-		.expect("outside store dir");
-
-	assert_eq!(Address::Root(&Outside_Store).unwrap(), Outside.join("Sub"));
-
-	let _ = std::fs::remove_dir_all(&Root);
-	let _ = std::fs::remove_dir_all(&Outside);
-}
-
-#[test]
-fn Resolve_Returns_Absolute_And_Relative_And_Resolves_Against_Root() {
-	let Root = Scratch("resolve");
-
-	let Store = Root.join("Substrate").join("Store").join("Knowledge.redb");
-
-	let File =
-		Root.join("Substrate").join("Store").join("Nested").join("Row.rs");
-
-	let (Absolute, Relative) =
-		Address::Resolve(&Store, &File.display().to_string())
-			.expect("absolute resolve");
-
-	assert_eq!(Absolute, File);
-
-	assert_eq!(Relative, "Substrate/Store/Nested/Row.rs");
-
-	let (From_Relative, Relative_Again) =
-		Address::Resolve(&Store, "Substrate/Store/Nested/Row.rs")
-			.expect("relative resolve");
-
-	assert_eq!(From_Relative, File);
-
-	assert_eq!(Relative_Again, "Substrate/Store/Nested/Row.rs");
-
-	let _ = std::fs::remove_dir_all(&Root);
-}
-
-#[test]
-fn Resolve_Refuses_Empty_Root_And_Outside_Addresses() {
-	let Root = Scratch("refuse");
-
-	let Store = Root.join("Substrate").join("Store").join("Knowledge.redb");
-
-	assert!(Address::Resolve(&Store, "").is_err());
-
-	assert!(Address::Resolve(&Store, &Root.display().to_string()).is_err());
-
-	assert!(
-		Address::Resolve(
-			&Store,
-			&Root
-				.parent()
-				.unwrap()
-				.join(format!(
-					"TabularAddress-Outside-{}.rs",
-					std::process::id()
-				))
-				.display()
-				.to_string()
-		)
-		.is_err()
-	);
-
-	assert!(Address::Resolve(&Store, "../outside.rs").is_err());
-
-	let _ = std::fs::remove_dir_all(&Root);
-}
-
-#[test]
-fn Locate_Reverses_Resolve_And_Refuses_Untrusted_Stored_Addresses() {
-	let Root = Scratch("locate");
-
-	let Store = Root.join("Substrate").join("Store").join("Knowledge.redb");
-
-	assert_eq!(
-		Address::Locate(&Store, "Substrate/Store/Nested/Row.rs").unwrap(),
-		Root.join("Substrate").join("Store").join("Nested").join("Row.rs")
-	);
-
-	assert!(Address::Locate(&Store, "").is_err());
-
-	assert!(Address::Locate(&Store, "/absolute/row.rs").is_err());
-
-	assert!(Address::Locate(&Store, "Substrate/../outside.rs").is_err());
-
-	assert!(Address::Locate(&Store, ".").is_err());
-
-	assert!(Address::Locate(&Store, "./").is_err());
-
-	let _ = std::fs::remove_dir_all(&Root);
-}
+#[path = "Address/Support.rs"]
+pub mod Support;

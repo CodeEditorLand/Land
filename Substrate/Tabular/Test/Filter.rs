@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Filter::Allows(<Expr>, <Row>)` MUST evaluate a conjunction of
+//! - `Query::Filter::Allows::Fn(<Expr>, <Row>)` MUST evaluate a conjunction of
 //!   `Field=Value` and `Field!=Value` terms over a JSON object, comparing
 //!   string values directly and other JSON values through their JSON text.
 //! - It MUST return `false` for a malformed term: no operator, an empty field
@@ -37,75 +37,15 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use serde_json::json;
-use Tabular::Filter::Allows;
+//! Schema index: declares the test leaves under `Filter/`; each leaf owns one test.
+#[path = "Filter/Allows_Evaluates_Conjunctions_And_Negations.rs"]
+pub mod Allows_Evaluates_Conjunctions_And_Negations;
 
-#[test]
-fn Allows_Evaluates_Conjunctions_And_Negations() {
-	let Row = json!({ "count": 2, "draft": false, "sender": "alice" });
+#[path = "Filter/Allows_Fails_A_Missing_Field_For_Both_Operators.rs"]
+pub mod Allows_Fails_A_Missing_Field_For_Both_Operators;
 
-	assert!(Allows("sender=alice", &Row));
+#[path = "Filter/Allows_Refuses_Malformed_Terms_And_Expressions.rs"]
+pub mod Allows_Refuses_Malformed_Terms_And_Expressions;
 
-	assert!(Allows("sender!=bob", &Row));
-
-	assert!(!Allows("sender=bob", &Row));
-
-	assert!(!Allows("sender!=alice", &Row));
-
-	assert!(Allows("sender=alice && draft=false", &Row));
-
-	assert!(Allows("sender=alice && count=2 && draft!=true", &Row));
-
-	assert!(!Allows("sender=alice && count=3", &Row));
-
-	assert!(Allows("  sender = alice  &&  count != 3  ", &Row));
-}
-
-#[test]
-fn Allows_Fails_A_Missing_Field_For_Both_Operators() {
-	let Row = json!({ "sender": "alice" });
-
-	assert!(!Allows("missing=anything", &Row));
-
-	assert!(!Allows("missing!=anything", &Row));
-
-	assert!(!Allows("sender=alice && missing=x", &Row));
-}
-
-#[test]
-fn Allows_Refuses_Malformed_Terms_And_Expressions() {
-	let Row = json!({ "sender": "alice" });
-
-	assert!(!Allows("sender alice", &Row));
-
-	assert!(!Allows("sender=", &Row));
-
-	assert!(!Allows("=alice", &Row));
-
-	assert!(!Allows("sender!= ", &Row));
-
-	assert!(!Allows("sender=alice &&", &Row));
-
-	assert!(!Allows("&& sender=alice", &Row));
-
-	assert!(!Allows("sender=alice && && draft=false", &Row));
-
-	assert!(!Allows("", &Row));
-
-	assert!(!Allows("   ", &Row));
-}
-
-#[test]
-fn Allows_Compares_Non_String_Values_As_JSON_Text() {
-	let Row = json!({ "count": 2, "draft": false, "nothing": null });
-
-	assert!(Allows("count=2", &Row));
-
-	assert!(Allows("draft=false", &Row));
-
-	assert!(Allows("nothing=null", &Row));
-
-	assert!(!Allows("count=two", &Row));
-
-	assert!(!Allows("count=2", &json!("not an object")));
-}
+#[path = "Filter/Allows_Compares_Non_String_Values_As_JSON_Text.rs"]
+pub mod Allows_Compares_Non_String_Values_As_JSON_Text;

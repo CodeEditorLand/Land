@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Select::Select(<Rows>, <Predicate>, <Key>)` MUST keep only rows the
+//! - `Select::Select::Fn(<Rows>, <Predicate>, <Key>)` MUST keep only rows the
 //!   predicate accepts and return them sorted by the projected key.
-//! - `Select::Sort_By(<Rows>, <Key>)` MUST sort the slice in place by the
+//! - `Query::Select::Sort_By::Fn(<Rows>, <Key>)` MUST sort the slice in place by the
 //!   projected key.
 //! - Sorting MUST not depend on the original row order for distinct keys.
 //!
@@ -37,76 +37,19 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Tabular::{Select, Select::Sort_By};
+//! Schema index: declares the test leaves under `Select/`; each leaf owns one test.
 
-fn Row(ID:&str, Group:&str) -> (String, String) {
-	(String::from(ID), String::from(Group))
-}
+#[path = "Select/Select_Filters_Then_Sorts_By_Projected_Key.rs"]
+pub mod Select_Filters_Then_Sorts_By_Projected_Key;
 
-#[test]
-fn Select_Filters_Then_Sorts_By_Projected_Key() {
-	assert_eq!(
-		Select::Select(
-			vec![
-				Row("c", "keep"),
-				Row("a", "drop"),
-				Row("b", "keep"),
-				Row("d", "keep"),
-			],
-			|Each| Each.1 == "keep",
-			|Each| Each.0.clone()
-		),
-		vec![Row("b", "keep"), Row("c", "keep"), Row("d", "keep")]
-	);
-}
+#[path = "Select/Select_Ignores_Original_Order_For_Distinct_Keys.rs"]
+pub mod Select_Ignores_Original_Order_For_Distinct_Keys;
 
-#[test]
-fn Select_Ignores_Original_Order_For_Distinct_Keys() {
-	let Two = vec![Row("c", "keep"), Row("b", "keep"), Row("a", "keep")];
+#[path = "Select/Sort_By_Sorts_In_Place_And_Handles_Empty_Input.rs"]
+pub mod Sort_By_Sorts_In_Place_And_Handles_Empty_Input;
 
-	let First = Select::Select(
-		vec![Row("b", "keep"), Row("a", "keep"), Row("c", "keep")],
-		|_| true,
-		|Each| Each.0.clone(),
-	);
+#[path = "Select/Select_Returns_Empty_When_Nothing_Matches.rs"]
+pub mod Select_Returns_Empty_When_Nothing_Matches;
 
-	assert_eq!(First, Select::Select(Two, |_| true, |Each| Each.0.clone()));
-
-	assert_eq!(
-		First,
-		vec![Row("a", "keep"), Row("b", "keep"), Row("c", "keep")]
-	);
-}
-
-#[test]
-fn Sort_By_Sorts_In_Place_And_Handles_Empty_Input() {
-	let mut Rows = vec![Row("b", "x"), Row("c", "x"), Row("a", "x")];
-
-	Sort_By(&mut Rows, |Each| Each.0.clone());
-
-	assert_eq!(Rows, vec![Row("a", "x"), Row("b", "x"), Row("c", "x")]);
-
-	let mut Empty:Vec<(String, String)> = Vec::new();
-
-	Sort_By(&mut Empty, |Each| Each.0.clone());
-
-	assert!(Empty.is_empty());
-
-	let mut One = vec![Row("only", "x")];
-
-	Sort_By(&mut One, |Each| Each.0.clone());
-
-	assert_eq!(One, vec![Row("only", "x")]);
-}
-
-#[test]
-fn Select_Returns_Empty_When_Nothing_Matches() {
-	assert!(
-		Select::Select(
-			vec![Row("a", "drop")],
-			|_| false,
-			|Each| Each.0.clone(),
-		)
-		.is_empty()
-	);
-}
+#[path = "Select/Support.rs"]
+pub mod Support;
