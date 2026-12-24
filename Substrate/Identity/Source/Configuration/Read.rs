@@ -40,9 +40,17 @@ use super::{
 	Struct,
 };
 
-/// The inputs this reader cannot observe, named rather than omitted.
-const Unresolved:[&str; 5] =
-	["linker", "lto", "codegen-units", "native-toolchain", "generated-sources"];
+mod Compiler;
+
+mod Declared;
+
+mod Features;
+
+mod Optional;
+
+mod Unresolved;
+
+mod Variable;
 
 /// Read one compilation's configuration, as a value and its coverage.
 ///
@@ -59,32 +67,39 @@ pub fn Fn<Lookup:Fn(&str) -> Option<String>>(
 
 	Lookup:Lookup,
 ) -> super::super::Error::Result::Type<(Struct, Coverage::Enum)> {
-	let Stated = Declared(Inventory, &Lookup);
+	let Stated = Declared::Fn(Inventory, &Lookup);
 
 	let Value = Struct {
-		Debug:Variable(&Stated, "DEBUG")?,
+		Debug:Variable::Fn(&Stated, "DEBUG")?,
 
-		Features:Features(&Variable(&Stated, "CARGO_CFG_TARGET_FEATURE")?),
+		Features:Features::Fn(&Variable::Fn(
+			&Stated,
+			"CARGO_CFG_TARGET_FEATURE",
+		)?),
 
-		Host:Variable(&Stated, "HOST")?,
+		Host:Variable::Fn(&Stated, "HOST")?,
 
-		OptLevel:Variable(&Stated, "OPT_LEVEL")?,
+		OptLevel:Variable::Fn(&Stated, "OPT_LEVEL")?,
 
-		Panic:Variable(&Stated, "CARGO_CFG_PANIC")?,
+		Panic:Variable::Fn(&Stated, "CARGO_CFG_PANIC")?,
 
-		Profile:Variable(&Stated, "PROFILE")?,
+		Profile:Variable::Fn(&Stated, "PROFILE")?,
 
-		Rustc:Compiler(
-			&Optional(&Stated, "RUSTC").unwrap_or_else(|| "rustc".to_string()),
+		Rustc:Compiler::Fn(
+			&Optional::Fn(&Stated, "RUSTC")
+				.unwrap_or_else(|| "rustc".to_string()),
 		)?,
 
-		Rustflags:M!(Optional(&Stated, "CARGO_ENCODED_RUSTFLAGS")
-			.or_else(|| Optional(&Stated, "RUSTFLAGS"))
+		Rustflags:M!(Optional::Fn(&Stated, "CARGO_ENCODED_RUSTFLAGS")
+			.or_else(|| Optional::Fn(&Stated, "RUSTFLAGS"))
 			|> Default),
 
-		Target:Variable(&Stated, "TARGET")?,
+		Target:Variable::Fn(&Stated, "TARGET")?,
 
-		Unresolved:Unresolved.iter().map(|Each| Each.to_string()).collect(),
+		Unresolved:Unresolved::Const
+			.iter()
+			.map(|Each| Each.to_string())
+			.collect(),
 	};
 
 	let Coverage = match Value.Unresolved.is_empty() {
@@ -98,105 +113,4 @@ pub fn Fn<Lookup:Fn(&str) -> Option<String>>(
 	};
 
 	Ok((Value, Coverage))
-}
-
-/// Every declared name, asked once, in inventory order.
-///
-/// This is the only call site of the lookup: a name the inventory does not list
-/// is never asked for, and a field read below can only answer from this list.
-fn Declared<Lookup:Fn(&str) -> Option<String>>(
-	Inventory:&Inventory::Struct,
-
-	Lookup:&Lookup,
-) -> Vec<(String, Option<String>)> {
-	Inventory
-		.Environment
-		.iter()
-		.map(|Each| (Each.Name.clone(), Lookup(&Each.Name)))
-		.collect()
-}
-
-/// One variable the caller states, or the refusal that says it did not.
-fn Variable(
-	Stated:&[(String, Option<String>)],
-
-	Name:&str,
-) -> super::super::Error::Result::Type<String> {
-	match Stated.iter().find(|Each| Each.0 == Name) {
-		Some((_, Some(Each))) => Ok(Each.clone()),
-
-		Some((_, None)) => {
-			Err(super::super::Error::Enum::Refused(format!(
-				"{Name} is not stated by the caller"
-			)))
-		},
-
-		None => {
-			Err(super::super::Error::Enum::Refused(format!(
-				"the inventory does not declare {Name}, so the configuration \
-				 cannot be named"
-			)))
-		},
-	}
-}
-
-/// One optional variable, or none when the inventory omits or does not state
-/// it.
-fn Optional(Stated:&[(String, Option<String>)], Name:&str) -> Option<String> {
-	Stated.iter().find(|Each| Each.0 == Name).and_then(|Each| Each.1.clone())
-}
-
-/// The enabled target features, sorted and deduplicated.
-fn Features(Value:&str) -> Vec<String> {
-	let mut Out:Vec<String> = Value
-		.split(',')
-		.filter(|Each| !Each.is_empty())
-		.map(|Each| Each.to_string())
-		.collect();
-
-	Out.sort();
-
-	Out.dedup();
-
-	Out
-}
-
-/// The compiler's release and commit, as `rustc -vV` reports them.
-fn Compiler(Program:&str) -> super::super::Error::Result::Type<String> {
-	let Output = std::process::Command::new(Program)
-		.arg("-vV")
-		.output()
-		.map_err(|Each| {
-			super::super::Error::Enum::Command(format!("{Program} -vV: {Each}"))
-		})?;
-
-	let Text = String::from_utf8_lossy(&Output.stdout);
-
-	let mut Release = String::new();
-
-	let mut Commit = String::new();
-
-	for Line in Text.lines() {
-		match Line.strip_prefix("release: ") {
-			Some(Each) => Release = Each.trim().to_string(),
-
-			None => {},
-		}
-
-		match Line.strip_prefix("commit-hash: ") {
-			Some(Each) => Commit = Each.trim().to_string(),
-
-			None => {},
-		}
-	}
-
-	match Release.is_empty() {
-		true => {
-			Err(super::super::Error::Enum::Command(format!(
-				"{Program} -vV named no release"
-			)))
-		},
-
-		false => Ok(format!("{Release} {Commit}").trim().to_string()),
-	}
 }
