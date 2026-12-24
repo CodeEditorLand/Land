@@ -1,0 +1,18 @@
+//! # Operational::Context::Restore: restore the previous context on drop
+//!
+//! ## Contract
+//!
+//! - `Struct` MUST restore the previous context and draw counter when the
+//!   scope ends, even while unwinding from a panic.
+//!
+//! ## Limits
+//!
+//! - A drop guard only.
+
+pub mod Drop;
+
+pub(in crate::Context) struct Struct {
+	pub(in crate::Context) Previous:Option<super::super::Type::Struct>,
+
+	pub(in crate::Context) Draws:u64,
+}
