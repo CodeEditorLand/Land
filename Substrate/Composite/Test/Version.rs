@@ -35,133 +35,18 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Composite::Version::Version;
+//! Schema index: declares the test leaves under `Version/`; each leaf owns one test.
+#[path = "Version/Version_Text_Round_Trips.rs"]
+pub mod Version_Text_Round_Trips;
 
-#[test]
-fn Version_Text_Round_Trips() {
-	for Text in ["0.1", "1.2", "0.1.0", "1.2.3", "10.20.30"] {
-		let Each = Version::Parse(Text).expect("valid version parses");
+#[path = "Version/Version_Parse_Refuses_Invalid_Text.rs"]
+pub mod Version_Parse_Refuses_Invalid_Text;
 
-		Each.Check().expect("parsed version checks");
+#[path = "Version/Version_Orders_By_Components.rs"]
+pub mod Version_Orders_By_Components;
 
-		assert_eq!(Text, Each.Text(), "text is canonical");
+#[path = "Version/Version_Compatibility_Requires_Same_Major.rs"]
+pub mod Version_Compatibility_Requires_Same_Major;
 
-		let Parsed = Version::Parse(&Each.Text()).expect("text parses back");
-
-		assert_eq!(Each, Parsed, "value round-trips");
-
-		assert_eq!(Each.Digest(), Parsed.Digest(), "digest is stable");
-
-		assert_eq!(64, Each.Digest().len(), "digest is 64 hex chars");
-	}
-
-	let Built = Version::New(2, 4, Some(6));
-
-	assert_eq!("2.4.6", Built.Text());
-
-	assert_eq!(Built, Version::Parse("2.4.6").expect("parse"));
-
-	assert_eq!("2.4", Version::New(2, 4, None).Text());
-}
-
-#[test]
-fn Version_Parse_Refuses_Invalid_Text() {
-	for Text in [
-		"",
-		"1",
-		"0.",
-		".1",
-		"0.1.",
-		"0.1.2.3",
-		"0..1",
-		"0.a",
-		"a.0",
-		"0.1-beta",
-		"0.1+build",
-		" 0.1",
-		"0.1 ",
-		"+0.1",
-		"-0.1",
-		"00.1",
-		"0.01",
-		"0.1.00",
-		"4294967296.0",
-		"0.4294967296",
-		"0.1.4294967296",
-	] {
-		assert!(Version::Parse(Text).is_none(), "`{Text}` must be refused");
-	}
-}
-
-#[test]
-fn Version_Orders_By_Components() {
-	let A = Version::Parse("0.1").expect("parse");
-
-	let B = Version::Parse("0.1.0").expect("parse");
-
-	let C = Version::Parse("0.1.1").expect("parse");
-
-	let D = Version::Parse("0.2").expect("parse");
-
-	let E = Version::Parse("1.0").expect("parse");
-
-	assert_eq!(A, B, "absent patch equals zero");
-
-	assert!(A < C);
-
-	assert!(C < D);
-
-	assert!(D < E);
-
-	assert!(E > A);
-
-	let mut Sorted = vec![E.clone(), C.clone(), A.clone(), D.clone()];
-
-	Sorted.sort();
-
-	assert_eq!(vec![A, C, D, E], Sorted);
-}
-
-#[test]
-fn Version_Compatibility_Requires_Same_Major() {
-	let Consumer = Version::Parse("0.1").expect("parse");
-
-	assert!(Consumer.Compatible_With(&Version::Parse("0.1").expect("parse")));
-
-	assert!(Consumer.Compatible_With(&Version::Parse("0.2").expect("parse")));
-
-	assert!(!Consumer.Compatible_With(&Version::Parse("0.0").expect("parse")));
-
-	assert!(!Consumer.Compatible_With(&Version::Parse("1.1").expect("parse")));
-}
-
-#[test]
-fn Version_Compatibility_Checks_Patch_At_Equal_Minor() {
-	let Consumer = Version::Parse("0.1.2").expect("parse");
-
-	assert!(Consumer.Compatible_With(&Version::Parse("0.1.2").expect("parse")));
-
-	assert!(Consumer.Compatible_With(&Version::Parse("0.1.3").expect("parse")));
-
-	assert!(
-		!Consumer.Compatible_With(&Version::Parse("0.1.1").expect("parse"))
-	);
-
-	assert!(
-		Version::Parse("0.1")
-			.expect("parse")
-			.Compatible_With(&Version::Parse("0.1.0").expect("parse"))
-	);
-
-	assert!(
-		!Version::Parse("0.1.1")
-			.expect("parse")
-			.Compatible_With(&Version::Parse("0.1").expect("parse"))
-	);
-
-	assert!(
-		Version::Parse("0.1.9")
-			.expect("parse")
-			.Compatible_With(&Version::Parse("0.2.0").expect("parse"))
-	);
-}
+#[path = "Version/Version_Compatibility_Checks_Patch_At_Equal_Minor.rs"]
+pub mod Version_Compatibility_Checks_Patch_At_Equal_Minor;

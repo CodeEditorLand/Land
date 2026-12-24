@@ -5,7 +5,7 @@
 //! - Composite's `[dependencies]` MUST be exactly `Evidential`, `Kernel` and
 //!   `bbtree`; any other entry MUST fail `Dependencies_Are_The_Minimal_Closure`
 //!   (mechanism: `assert_eq!` over the parsed manifest).
-//! - `Catalogue::Validate()` MUST return `Ok(())` and `Catalogue::Count()` MUST
+//! - `Catalogue::Validate::Fn()` MUST return `Ok(())` and `Catalogue::Lookup::Count::Fn()` MUST
 //!   be 48.
 //! - The manifest reader MUST fail the test when `Cargo.toml` is missing or has
 //!   no `[dependencies]` section (mechanism: `expect`).
@@ -40,59 +40,13 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Composite::Catalogue;
+//! Schema index: declares the test leaves under `Closure/`; each leaf owns one test.
 
-fn Manifest() -> String {
-	std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.toml"))
-		.expect("Composite Cargo.toml")
-}
+#[path = "Closure/Dependencies_Are_The_Minimal_Closure.rs"]
+pub mod Dependencies_Are_The_Minimal_Closure;
 
-#[test]
-fn Dependencies_Are_The_Minimal_Closure() {
-	let Text = Manifest();
+#[path = "Closure/Catalogue_Is_Valid_And_Complete.rs"]
+pub mod Catalogue_Is_Valid_And_Complete;
 
-	let Deps =
-		Text.split("[dependencies]").nth(1).expect("dependencies section");
-
-	let Deps = Deps.split("\n[").next().unwrap_or(Deps);
-
-	let mut Found = Vec::new();
-
-	for Line in Deps.lines() {
-		let Line = Line.trim();
-
-		if Line.is_empty() || Line.starts_with('#') {
-			continue;
-		}
-
-		let Name = Line.split(['=', ' ']).next().unwrap_or("").trim();
-
-		if !Name.is_empty() {
-			Found.push(Name.to_string());
-		}
-	}
-
-	Found.sort();
-
-	let mut Allowed:Vec<String> = {
-		let Eliminated:&[&str] = &["Evidential", "Kernel", "bbtree"];
-		Eliminated
-	}
-	.iter()
-	.map(|Each| Each.to_string())
-	.collect();
-
-	Allowed.sort();
-
-	assert_eq!(
-		Found, Allowed,
-		"Composite dependency closure must stay {{Evidential, Kernel, bbtree}}"
-	);
-}
-
-#[test]
-fn Catalogue_Is_Valid_And_Complete() {
-	assert_eq!(Catalogue::Validate(), Ok(()));
-
-	assert_eq!(Catalogue::Count(), 48);
-}
+#[path = "Closure/Support.rs"]
+pub mod Support;

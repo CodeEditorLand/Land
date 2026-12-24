@@ -30,69 +30,13 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Composite::Export::Export;
+//! Schema index: declares the test leaves under `Export/`; each leaf owns one test.
 
-/// One valid export declaration.
-fn Sample() -> Export {
-	Export::New(
-		"Rest/transform",
-		"Rest",
-		"rest.assembly",
-		"capability",
-		"Composite/Assembly",
-		"0.0.1",
-		&[],
-		&[],
-		&["filesystem"],
-		&["transform"],
-		"Element/Rest/Configuration/Source/Assembly.rs",
-	)
-}
+#[path = "Export/Export_Text_Round_Trips.rs"]
+pub mod Export_Text_Round_Trips;
 
-#[test]
-fn Export_Text_Round_Trips() {
-	let Each = Sample();
+#[path = "Export/Export_Check_Refuses_Bad_Declarations.rs"]
+pub mod Export_Check_Refuses_Bad_Declarations;
 
-	Each.Check().expect("sample checks");
-
-	let Parsed = Export::Parse(&Each.Text()).expect("parse");
-
-	assert_eq!(Each, Parsed);
-
-	assert_eq!(Each.Digest(), Parsed.Digest());
-}
-
-#[test]
-fn Export_Check_Refuses_Bad_Declarations() {
-	let mut Empty = Sample();
-
-	Empty.Schema.clear();
-
-	assert!(Empty.Check().is_err(), "empty schema must be refused");
-
-	let mut Wrong = Sample();
-
-	Wrong.ID = String::from("Water/transform");
-
-	assert!(Wrong.Check().is_err(), "id outside owner must be refused");
-
-	let mut No_Dot = Sample();
-
-	No_Dot.Dialect = String::from("rest");
-
-	assert!(No_Dot.Check().is_err(), "dialect without dot must be refused");
-
-	let mut No_Operation = Sample();
-
-	No_Operation.Operation.clear();
-
-	assert!(No_Operation.Check().is_err(), "empty operation must be refused");
-
-	let mut Duplicate = Sample();
-
-	Duplicate.Provides.push(String::from("transform"));
-
-	assert!(Duplicate.Check().is_err(), "duplicate provides must be refused");
-
-	assert!(Export::Parse("Rest/transform|Rest|rest.assembly").is_none());
-}
+#[path = "Export/Support.rs"]
+pub mod Support;
