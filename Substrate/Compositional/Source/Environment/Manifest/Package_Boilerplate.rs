@@ -1,0 +1,25 @@
+//! # Environment::Manifest::Package_Boilerplate: Package_Boilerplate
+
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
+use quote::quote;
+
+use crate::Build::Build::Struct as Build;
+
+use crate::Environment::Manifest::Manifest_Version::Fn as Manifest_Version;
+
+/// Watch `Cargo.toml`, emit `CARGO_PKG_VERSION` from its version and return
+/// that version.
+pub fn Fn(Directives:&mut Build) -> Result<String, String> {
+	Directives.Watch("Cargo.toml");
+
+	let Text = std::fs::read_to_string("Cargo.toml")
+		.map_err(|Why| format!("Cargo.toml cannot be read: {Why}"))?;
+
+	let Version = Manifest_Version(&Text)?;
+
+	Directives.Set("CARGO_PKG_VERSION", &Version);
+
+	Ok(Version)
+}
