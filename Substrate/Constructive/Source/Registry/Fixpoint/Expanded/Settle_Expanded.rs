@@ -1,0 +1,33 @@
+//! # Constructive::Registry::Fixpoint::Expanded::Settle_Expanded: write every expanded-only registry
+
+use std::path::Path;
+
+use Compositional::Build::Build::Struct as Build;
+
+use super::super::super::Contract::Registry_Render::Type as Registry_Render;
+
+use super::super::super::Output::Write::Fn as Write;
+
+/// Write every expanded-only registry in one pass: render each table's rows
+/// and write the file into `Dir` (or `OUT_DIR`). Returns how many were written.
+pub fn Fn(
+	Directives:&mut Build,
+
+	Knowledge:&Path,
+
+	Dir:Option<&Path>,
+
+	Spec:&[(&'static str, Registry_Render)],
+) -> Result<usize, String> {
+	Directives.Watch(&Knowledge.to_string_lossy());
+
+	let mut Written = 0usize;
+
+	for (File, Render) in Spec.iter().copied() {
+		Write(File, &Render(Knowledge)?, Dir)?;
+
+		Written += 1;
+	}
+
+	Ok(Written)
+}
