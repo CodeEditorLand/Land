@@ -1,0 +1,18 @@
+//! # LibraryStore::Foundation::Snapshot::Emit
+
+use super::*;
+
+/// Every table the build-script emitters read together, loaded once.
+pub struct Struct {
+	pub Rails:Vec<crate::Flow::Rail::Type>,
+
+	pub Subscriptions:Vec<crate::Projection::Subscription::Type>,
+
+	pub Active:crate::Contract::Selection::Type,
+
+	pub Capabilities:Vec<crate::Contract::Capability::Type>,
+
+	pub Compositions:Vec<crate::Contract::Composition::Type>,
+
+	pub Routes:Vec<crate::Contract::Route::Type>,
+}
