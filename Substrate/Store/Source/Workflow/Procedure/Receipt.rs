@@ -1,0 +1,55 @@
+//! # LibraryStore::Workflow::Procedure::Receipt
+
+use super::*;
+
+/// Derive the receipt from a fully settled plan: the receipt's output is the
+/// plan digest, its revision the plan's input, its rule the procedure id, its
+/// element `Maintain` and its verdict `admitted`.
+///
+/// ## Why this exists
+///
+/// A plan that ran every hook has one outcome: its receipt. Deriving the
+/// receipt from the step rows keeps the journal entry a function of what the
+/// steps recorded, instead of a separate fact a caller could disagree with.
+///
+/// ## What it refuses
+///
+/// - An empty plan: refused, a receipt needs steps.
+/// - Any step not `Settled`: refused, naming the first such step and its
+///   outcome.
+pub fn Fn(
+	Steps:&[crate::Workflow::Step::Type],
+) -> Result<crate::Workflow::Receipt::Type, String> {
+	if Steps.is_empty() {
+		return Err(String::from("a procedure receipt needs steps"));
+	}
+
+	for Step in Steps {
+		if Step.Outcome != "Settled" {
+			return Err(format!(
+				"step `{}` is {}: only a settled plan has a receipt",
+				Step.ID, Step.Outcome
+			));
+		}
+	}
+
+	let Output = Plan_Digest::Fn(Steps);
+
+	let Prefix:String = Output.chars().take(12).collect();
+
+	Ok(crate::Workflow::Receipt::Type {
+		Element:String::from("Maintain"),
+
+		Gate:String::from("Every_Settled_Step_Has_A_Receipt"),
+
+		ID:format!("{}-{}", Steps[0].Profile, Prefix),
+
+		Output,
+
+		Revision:Steps[0].Input.clone(),
+
+		Rule:Steps[0].Procedure.clone(),
+
+		Verdict:String::from("admitted"),
+	})
+}
