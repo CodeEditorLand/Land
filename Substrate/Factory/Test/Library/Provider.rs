@@ -1,0 +1,14 @@
+//! # Factory::Test::Library::Provider: provider bind resolution and refusal
+//!
+//! ## Contract
+//!
+//! - A provider `Bind("enabled")` MUST resolve to `true` at expansion time and
+//!   a missing key MUST be refused by key.
+//!
+//! ## Limits
+//!
+//! - Nothing at this level: declaration file; each child owns its own contract.
+
+pub mod Missing_Provider_Bind_Refuses_By_Key;
+
+pub mod Provider_Bind_Resolves_At_Build_Time;

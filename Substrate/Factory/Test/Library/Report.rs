@@ -1,0 +1,12 @@
+//! # Factory::Test::Library::Report: manifest round-trip
+//!
+//! ## Contract
+//!
+//! - `Factory::Report::Manifest::Struct` MUST render, parse and digest back to
+//!   the same manifest and refuse a malformed line.
+//!
+//! ## Limits
+//!
+//! - Nothing at this level: declaration file; each child owns its own contract.
+
+pub mod Manifest_Round_Trips;
