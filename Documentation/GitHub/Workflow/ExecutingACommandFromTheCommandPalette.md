@@ -1,13 +1,5 @@
 # Workflow Example #5: Executing a Command from the Command Palette
 
-> **Current-state note (2026-12-20):** `Cocoon` hosts the vanilla extension host
-> from `Rest`; commands route through `Mountain`'s `Track` dispatcher;
-> `Wind`/`Sky` use generated `Channel`/`SkyEvent` registries. `getCommands` now
-> has a manual tile in `Tile.rs`; the command relay is async, with
-> `_workbench.pickWorkspaceFolder` implemented natively and 26 workbench
-> commands registered as relay routes. Details below are historical where they
-> disagree.
-
 **Goal:**
 
 - The user opens the Command Palette with `Ctrl+Shift+P`.
@@ -27,9 +19,10 @@
 4. [Phase 3: Displaying and Selecting a Command](#phase-3-displaying-and-selecting-a-command)
 5. [Phase 4A: Executing a Native Command](#phase-4a-executing-a-native-command)
 6. [Phase 4B: Executing an Extension Command](#phase-4b-executing-an-extension-command)
-7. [registerTextEditorCommand](#registertexteditorcommand)
-8. [onDidExecuteCommand](#ondidexecutecommand)
-9. [Related Documentation](#related-documentation)
+7. [Phase 4C: Executing a UI Relay Command](#phase-4c-executing-a-ui-relay-command)
+8. [registerTextEditorCommand](#registertexteditorcommand)
+9. [onDidExecuteCommand](#ondidexecutecommand)
+10. [Related Documentation](#related-documentation)
 
 ---
 
@@ -38,147 +31,178 @@
 ```mermaid
 sequenceDiagram
     participant User as User
-    participant Wind as Wind/Sky UI
-    participant QI as QuickInputService
-    participant CS as ICommandService
-    participant Mnt as Mountain
-    participant CR as CommandRegistry
-    participant Cocoon as Cocoon
+    participant WB as Rest Workbench<br/>(Quick Input and Command Service)
+    participant Mnt as Mountain<br/>(CommandProvider and Track)
+    participant Cocoon as Cocoon<br/>(MainContext Relay and Reverse)
+    participant ExtHost as Vanilla ExtHost<br/>(in Cocoon)
     participant Ext as Extension
 
-    User->>Wind: Press Ctrl+Shift+P
-    Wind->>QI: showCommands
-    QI->>Mnt: TauriInvoke mountain://command/get-all
-    Mnt->>CR: Lock registry and get keys
-    CR-->>QI: Command ID list
-    QI->>User: Populate Quick Pick UI
-    User->>QI: Type and select command
-    QI->>CS: executeCommand(commandId)
-    CS->>Mnt: TauriInvoke mountain://command/execute
-    Mnt->>CR: Lookup handler
-    alt Native handler
-        CR-->>Mnt: CommandHandler::Native
-        Mnt->>Mnt: Invoke native Rust function pointer
-        Mnt-->>Wind: Return result
-    else Proxied handler
-        CR-->>Mnt: CommandHandler::Proxied
-        Mnt->>Cocoon: $executeContributedCommand gRPC request
-        Cocoon->>Ext: Execute JavaScript function
-        Ext-->>Cocoon: Return result
-        Cocoon-->>Mnt: gRPC response
-        Mnt-->>Wind: Forward result
+    User->>WB: Press Ctrl+Shift+P
+    WB->>WB: workbench.action.showCommands
+    WB->>WB: QuickInputService / CommandsQuickAccessProvider
+    WB->>WB: ICommandService.getCommands()
+    Note over WB: Workbench registry holds built-in commands<br/>and extension ids announced by Mountain
+    Mnt-->>WB: sky://command/register (extension command ids)
+    WB->>User: Populate Quick Pick UI
+    User->>WB: Type and select command
+    WB->>WB: ICommandService.executeCommand(commandId)
+    alt Native or workbench command
+        WB->>WB: Run registered workbench handler
+    else Mountain command
+        WB->>Mnt: MountainIPCInvoke commands:execute / commands:executeCommand
+        Mnt->>Mnt: CommandProvider.ExecuteCommand()
+        alt CommandHandler::Native
+            Mnt->>Mnt: Invoke native Rust function
+            Mnt-->>WB: Return result
+        else CommandHandler::Relay
+            Mnt->>WB: sky://command/execute with RequestIdentifier
+            WB-->>Mnt: ResolveUIRequest with result
+        else CommandHandler::Proxied
+            Mnt->>Cocoon: ExtHostCommands$ExecuteContributedCommand
+            Cocoon->>ExtHost: ExtHostCommands.$executeContributedCommand()
+            ExtHost->>Ext: Execute JavaScript function
+            Ext-->>ExtHost: Return result
+            ExtHost-->>Cocoon: Reply
+            Cocoon-->>Mnt: Reply
+            Mnt-->>WB: Forward result
+        end
     end
-    Wind-->>User: Command complete
+    Mnt-->>WB: sky://commands/executed
+    WB-->>User: Command complete
 ```
 
 ---
 
 ## Phase 1: Opening the Command Palette ⌨️
 
-`Wind` and `Sky` own this phase.
+`Rest` and `Sky` own this phase.
 
 1. **User Input.**
     - **Action:** The user presses `Ctrl+Shift+P`.
-    - The keybinding system dispatches the `workbench.action.showCommands`
-      command.
+    - The workbench keybinding system dispatches the
+      `workbench.action.showCommands` command.
 
-2. **`QuickInputService` (`Wind/Source/Application/QuickInput/Definition.ts`).**
+2. **`QuickInputService`**
+   ([`Element/Rest/Configuration/Source/Rewrite/Polyfill/IPCRenderer.ts`](../../../Element/Rest/Configuration/Source/Rewrite/Polyfill/IPCRenderer.ts)).
     - **Action:** The handler for `showCommands` invokes
       `quickInputService.quickAccess.show()`.
     - This opens the Quick Pick UI.
     - The UI is configured for showing commands.
 
-3. **`CommandsQuickAccessProvider`**
-   (`vs/workbench/contrib/quickaccess/browser/commandsQuickAccess.ts`).
+3. **`CommandsQuickAccessProvider`.**
     - **Action:** This provider populates the Quick Pick list.
-    - To get the list of all available commands, it needs to call
+    - It waits briefly for
+      `extensionService.whenInstalledExtensionsRegistered()` and then collects
+      command picks.
+    - To get the list of available commands, it calls
       `ICommandService.getCommands()`.
-    - This code is in `Wind`, but the registry is in `Mountain`.
-    - It therefore makes an `Integration` layer call.
-    - It executes an Effect that wraps
-      `TauriInvoke('mountain://command/get-all')`.
+    - The command registry lives in the `Rest` workbench. It holds the
+      workbench's built-in commands and the extension commands announced by
+      `Mountain` through `sky://command/register`.
 
 ---
 
 ## Phase 2: Fetching the Command List 📋
 
-`Mountain` owns this phase.
+`Mountain`, `Sky`, and `Cocoon` cooperate in this phase.
 
-4. [`track.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Track/mod.rs)
-   and
-   [`CommandProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/CommandProvider.rs)
-   (`Mountain`).
-    - **Action:** The Tauri command is dispatched to `track`.
-    - `track` creates the `Common::command::GetAllCommands` effect.
-    - The `AppRuntime` executes the effect.
-    - The `MountainEnvironment` implementation of
-      `CommandExecutor::GetAllCommands` is called.
-    - It delegates to the handler.
+4. **Extension command registration**
+   ([`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Commands/CreateEffect.rs`](../../../Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Commands/CreateEffect.rs),
+   [`Element/Sky/Source/Function/Sky/Bridge/InstallCommands.ts`](../../../Element/Sky/Source/Function/Sky/Bridge/InstallCommands.ts)).
+    - **Action:** The vanilla extension host in `Cocoon` registers an extension
+      command with `vscode.commands.registerCommand`.
+    - The ext host sends `$registerCommand` through the `MainContext` Relay to
+      `Mountain`.
+    - `Mountain`'s Track `registerCommand` effect registers the id in
+      `AppState.CommandRegistry` as a `CommandHandler::Proxied` entry owned by
+      `cocoon-main` and emits `sky://command/register`.
+    - `Sky`'s `InstallCommands` registers each announced id in the workbench's
+      `CommandRegistry` so the palette lists it.
 
-5. [`CommandProvider.GetAllCommands()`](https://github.com/CodeEditorLand/Mountain/blob/Current/Source/Environment/CommandProvider.rs#L322).
-    - **Action:** The `GetAllCommands` method is executed.
-    - It acquires a lock on `AppState.CommandRegistry`.
-    - It retrieves the `keys()` of the `HashMap`.
-    - The keys contain the IDs of all registered native commands.
-    - They also contain all proxied commands from `Cocoon`.
-    - It returns this list of command ID strings.
+5. **Mountain command registry**
+   ([`Element/Mountain/Configuration/Source/Environment/Workspace/CommandProvider.rs`](../../../Element/Mountain/Configuration/Source/Environment/Workspace/CommandProvider.rs),
+   [`Element/Mountain/Configuration/Source/VSCodeAPI/commands/getCommands.rs`](../../../Element/Mountain/Configuration/Source/VSCodeAPI/commands/getCommands.rs)).
+    - **Action:** Callers that ask `Mountain` for the registry receive the keys
+      of `AppState.CommandRegistry`.
+    - The keys contain the IDs of native commands, UI relay commands, and
+      proxied commands from `Cocoon`.
+    - `MountainIPCInvoke` `commands:getCommands` and `commands:getAll` route to
+      `CommandsGetAll`, which calls `CommandProvider.GetAllCommands()`.
+    - `VSCodeAPI/commands/getCommands` is a manual tile in
+      [`Tile/Layer/Manual_Handle.rs`](../../../Element/Mountain/Configuration/Source/Tile/Layer/Manual_Handle.rs)
+      that calls `provider.GetAllCommands()`.
+    - `vscode.commands.getCommands()` in the extension host sends
+      `MainThreadCommandsShape.$getCommands`. `Cocoon`'s native bootstrap
+      handler forwards that call through the active Relay hook to `Mountain`'s
+      `getCommands` route so extensions see the real registry.
+
+6. **Workbench-internal commands**
+   ([`Element/Mountain/Configuration/Source/Command/Bootstrap/Registration/RegisterWorkbenchRelayCommands.rs`](../../../Element/Mountain/Configuration/Source/Command/Bootstrap/Registration/RegisterWorkbenchRelayCommands.rs)).
+    - **Action:** Workbench-internal `_workbench.*` commands are registered as
+      `CommandHandler::Relay` routes so extension calls get the renderer's
+      result back instead of a fire-and-forget acknowledgement. The relay
+      registers 26 workbench commands.
+    - `_workbench.pickWorkspaceFolder` is implemented natively because the
+      picker needs the workspace state and the quick-pick request/reply channel.
+    - The command relay is asynchronous and returns the renderer's result.
 
 ---
 
 ## Phase 3: Displaying and Selecting a Command 🖱️
 
-`Wind` and `Sky` own this phase.
+`Rest` owns this phase.
 
-6. **`CommandsQuickAccessProvider` (continued).**
-    - **Action:** The `TauriInvoke` promise resolves with the list of command
-      IDs.
-    - The provider populates the Quick Pick UI with the command list.
+7. **`CommandsQuickAccessProvider` (continued).**
+    - **Action:** The provider populates the Quick Pick UI with the command
+      list.
     - The list becomes visible to the user.
 
-7. **User Selection.**
+8. **User Selection.**
     - **Action:** The user types "Format Document" and presses Enter.
     - The Quick Pick widget registers that the command
       `editor.action.formatDocument` has been selected.
     - It then calls
       `ICommandService.executeCommand('editor.action.formatDocument')`.
+    - A workbench-owned command executes its registered handler in the renderer.
+      A command dispatched to `Mountain` reaches
+      `CommandProvider.ExecuteCommand`.
 
 ---
 
 ## Phase 4A: Executing a Native Command 🛠️
 
-`Wind` calls into `Mountain` in this phase.
+`Mountain` owns this phase.
 
-8. **`CommandService` (`Wind`).**
-    - **Action:** The `executeCommand` call is made.
-    - The `CommandService` in `Wind` is a thin client.
-    - It immediately forwards the request to the backend.
-    - It creates and runs an Effect that wraps
-      `TauriInvoke('mountain://command/execute', { commandId: 'editor.action.formatDocument', args: [...] })`.
+9. **Command dispatch**
+   ([`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIpcInvoke.rs`](../../../Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIpcInvoke.rs),
+   [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Dispatch/Commands/Execute.rs`](../../../Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Dispatch/Commands/Execute.rs)).
+    - **Action:** `MountainIPCInvoke` routes `commands:execute` or
+      `commands:executeCommand` to the command execution handler.
+    - The handler resolves the command id, calls the
+      `VSCodeAPI/commands/executeCommand` tile, and passes the remaining
+      arguments as one positional array to `CommandProvider.ExecuteCommand`.
+    - After a successful execution it emits `sky://commands/executed` to the
+      renderer and sends `$acceptCommandExecuted` to `cocoon-main`.
 
-9. **`track.rs` and `environment/CommandsProvider.rs` (`Mountain`).**
-    - **Action:** The request is dispatched to `track`.
-    - `track` creates the `Common::command::ExecuteCommand` effect.
-    - The `AppRuntime` executes it.
-    - The `MountainEnvironment` `CommandExecutor::ExecuteCommand` is called.
+10. **`CommandProvider.ExecuteCommand()`**
+    ([`Element/Mountain/Configuration/Source/Environment/Workspace/CommandProvider/Contract/ImplExecutor.rs`](../../../Element/Mountain/Configuration/Source/Environment/Workspace/CommandProvider/Contract/ImplExecutor.rs)).
+    - **Action:** The provider looks up the id in `AppState.CommandRegistry`.
+    - It finds a `CommandHandler::Native` entry.
+    - It validates the command parameters, then invokes the native Rust function
+      pointer with the `AppHandle`, the main `WebviewWindow`, the
+      `ApplicationRunTime`, and the argument.
+    - Native examples include `mountain.helloWorld`, `mountain.openFile`,
+      `_workbench.pickWorkspaceFolder`, and the `SaveDocument`,
+      `FormatDocument`, `ReloadWindow`, `SetContext`, and `VSCodeOpen` routes.
 
-10. [`CommandProvider.ExecuteCommand()`](https://github.com/CodeEditorLand/Mountain/blob/Current/Source/Environment/CommandProvider.rs#L231)
-    (`Mountain`).
-    - **Action:** The `ExecuteCommand` method is executed.
-    - It acquires a lock on `AppState.CommandRegistry`.
-    - It looks up `'editor.action.formatDocument'`.
-    - It finds that the handler is of the type `CommandHandler::Native`.
-    - It invokes the corresponding native Rust function pointer.
-    - It passes it the `AppHandle`, the `Window`, the `AppRuntime`, and the
-      arguments.
-
-11. **Native Formatting Handler.**
-    - **Action:** The native Rust code for formatting a document runs.
+11. **Native handler.**
+    - **Action:** The native Rust code runs.
     - This might involve:
         - Getting the active document's content from `AppState`.
         - Finding a registered formatting provider in `AppState`. That provider
           may itself be proxied to `Cocoon`.
         - Requesting edits from the provider.
-        - Applying the edits through the `WorkspaceEditApplier`.
+        - Applying the edits through the workspace edit path.
     - The command completes.
     - Its result, if any, is returned up the call chain.
 
@@ -186,51 +210,80 @@ sequenceDiagram
 
 ## Phase 4B: Executing an Extension Command 🧩
 
-`Wind`, `Mountain`, and `Cocoon` own this phase.
+`Mountain` and `Cocoon` own this phase.
 
-The `CommandService` call and the `track.rs` dispatch from steps 8 and 9 are the
-same here.
+The `CommandProvider.ExecuteCommand` lookup from step 10 is the same here.
 
-12. **`handlers/commands/CommandsLogic.rs` (`Mountain`).**
-    - **Action:** `ExecuteCommandLogic` looks up `'my-extension.doSomething'`.
-    - It finds that the handler is of the type
-      `CommandHandler::Proxied { SidecarIdentifier: "cocoon-main", CommandIdentifier: "my-extension.doSomething" }`.
+12. **`CommandHandler::Proxied`**
+    ([`Element/Mountain/Configuration/Source/Environment/Workspace/CommandProvider/Types/CommandHandler.rs`](../../../Element/Mountain/Configuration/Source/Environment/Workspace/CommandProvider/Types/CommandHandler.rs)).
+    - **Action:** The provider looks up `'my-extension.doSomething'`.
+    - It finds a `CommandHandler::Proxied` entry carrying
+      `SideCarIdentifier: "cocoon-main"` and
+      `CommandIdentifier: "my-extension.doSomething"`.
+    - It sends a Vine request to `cocoon-main` with the method
+      `ExtHostCommands$ExecuteContributedCommand`, the command id and argument,
+      and a 30 s timeout.
 
-13. **`IPCProvider` (`Mountain`).**
-    - **Action:** The handler knows it must proxy the request.
-    - It uses the `IPCProvider` capability from the `MountainEnvironment`.
-    - It makes a `$executeContributedCommand` gRPC request to `Cocoon`.
-    - The request carries the command ID and its arguments.
+13. **Cocoon Reverse dispatch**
+    ([`Element/Cocoon/Source/Protocol/Reverse/Route/Value/ReverseRequests.ts`](../../../Element/Cocoon/Source/Protocol/Reverse/Route/Value/ReverseRequests.ts)).
+    - **Action:** `Cocoon`'s Vine gRPC server receives the request.
+    - `Protocol/Reverse` looks up `$executeContributedCommand` and dispatches to
+      `ExtHostCommands.$executeContributedCommand(id, ...args)` in the vanilla
+      extension host.
 
-14. **`IPCProvider` and Command Handler (`Cocoon`).**
-    - **Action:** `Cocoon`'s gRPC server receives the request.
-    - It dispatches the request to the `CommandsProvider`.
-    - The `CommandsProvider` looks up `'my-extension.doSomething'` in its own
+14. **Vanilla extension host.**
+    - **Action:** The vanilla `ExtHostCommands` looks up the command id in its
       local registry.
     - It finds the JavaScript function provided by the extension.
-    - It executes that function.
+    - It executes that function with the supplied arguments.
 
 15. **Result Propagation.**
     - **Action:** The extension's command finishes and returns a result, such as
       a string or number.
-    - This result is serialized.
-    - It is sent back to `Mountain` as the response to the gRPC request.
-    - `Mountain` receives the gRPC response.
-    - It forwards the response back to `Wind` as the result of the `TauriInvoke`
-      promise.
+    - The vanilla ext host returns the result to `Cocoon`.
+    - `Cocoon` sends it back to `Mountain` as the response to the Vine request.
+    - `Mountain` receives the response and forwards it to the caller.
     - The command execution is complete.
+
+---
+
+## Phase 4C: Executing a UI Relay Command 🔁
+
+`Mountain` and `Sky` own this phase.
+
+16. **`CommandHandler::Relay`**
+    ([`Element/Mountain/Configuration/Source/Command/Relay/SkyCommandRelay/ImplCommandRelay.rs`](../../../Element/Mountain/Configuration/Source/Command/Relay/SkyCommandRelay/ImplCommandRelay.rs)).
+    - **Action:** `CommandProvider.ExecuteCommand` finds a
+      `CommandHandler::Relay` entry for a workbench-internal command.
+    - `SkyCommandRelay::ExecuteAwait` emits `sky://command/execute` with a
+      `RequestIdentifier` and `{ args, id }`, then waits for the matching
+      `ResolveUIRequest` reply (300 s timeout).
+    - `Sky`'s `InstallCommands` runs
+      `Services.Commands.executeCommand(id, ...args)` in the workbench and
+      resolves the request with the result.
+    - The awaited result returns to the caller.
+
+17. **Renderer fallback for workbench commands.**
+    - **Action:** When `CommandProvider.ExecuteCommand` does not find a
+      registered handler and the id starts with `workbench.action.`,
+      `workbench.debug.`, `workbench.scm.`, `workbench.view.`, `editor.action.`,
+      `vscode.diff`, `vscode.preview`, or `vscode.openFolder`, it forwards the
+      command to the renderer as `sky://command/execute` and returns an
+      acknowledgement.
+    - The workbench's own `ICommandService` executes it in the renderer.
 
 ---
 
 ## registerTextEditorCommand 🔧
 
-`vscode.commands.registerTextEditorCommand(id, callback)` wraps the callback so
-it always receives `(textEditor, editBuilder, ...args)` with live objects:
+`vscode.commands.registerTextEditorCommand(id, callback)` is implemented by the
+vanilla extension host in `Cocoon`. It wraps the callback so it always receives
+`(textEditor, editBuilder, ...args)` with live objects:
 
 - **`textEditor`:** The active `TextEditor` proxy. It includes `.edit()`,
   `.setDecorations()`, and `.revealRange()`.
 - **`editBuilder`:** The real `TextEditorEdit` buffer. It is tied to the active
-  Monaco model.
+  editor model.
     - Edits collected through `builder.replace()`, `builder.insert()`, and
       `builder.delete()` are applied atomically when the callback returns.
     - If the callback is async and returns a `Promise`, the builder waits for it
@@ -243,21 +296,18 @@ setup still runs.
 
 ## onDidExecuteCommand 📢
 
-- Mountain emits `sky://commands/executed` to the Sky renderer after every
-  command dispatch.
-- At the same time, it sends `$acceptCommandExecuted` over the Vine gRPC channel
-  to Cocoon.
-- `Notification/Handler.ts` in Cocoon catches the Vine notification.
-- It re-emits the notification on the shared `Emitter` channel
-  `commands.executed`.
-- The `onDidExecuteCommand` subscription in `Commands/Namespace.ts` listens on
-  that channel.
-- Extensions receive the event for both native and extension-contributed
-  commands.
-- Local Cocoon-to-Cocoon `executeCommand` calls also emit on `commands.executed`
-  directly.
-- This ensures extension-to-extension calls are visible to listeners without a
-  Mountain round-trip.
+- `Mountain` emits `sky://commands/executed` to the `Sky` renderer after a
+  successful `commands:execute` dispatch. The `Sky` bridge mirrors it as the
+  `cel:commands:executed` DOM event.
+- `Mountain` also sends `$acceptCommandExecuted` over the Vine gRPC channel to
+  `Cocoon` after a successful `commands:execute` dispatch. The vanilla extension
+  host exposes no executed-command event on `ExtHostCommands`, so `Cocoon`'s
+  `Protocol/Reverse` has no route for it and answers
+  `Cocoon:Reverse:UnmappedNotification:$acceptCommandExecuted`.
+- The `Track` `Command.Execute` arm sends the same notification to `cocoon-main`
+  only when `TierCommandEventBroadcast` is `On` (default `Off`).
+- Renderer-side observers subscribe to `sky://commands/executed`; extension-side
+  code observes command execution through the extension host's own command APIs.
 
 ---
 

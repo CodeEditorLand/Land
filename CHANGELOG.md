@@ -11,31 +11,106 @@ All notable changes to `Land` (Monorepo) are documented here in our voice:
 
 Format adapted from [Keep a Changelog](https://keepachangelog.com/).
 
+---
+
+## Table of Contents 📑
+
+1. [How to read this changelog](#how-to-read-this-changelog)
+2. [v2.2 - Bundled-Electron Profile: Correctness Pass](#v22---bundled-electron-profile-correctness-pass)
+3. [v2.1 - Workbench Lift, Search End-to-End, SCM/Debug/Custom-Editor](#v21---workbench-lift-search-end-to-end-scmdebugcustom-editor)
+4. [v2.0 - Editor Launch](#v20---editor-launch)
+5. [v1.3 - Dependency Maintenance](#v13---dependency-maintenance)
+6. [v1.2 - Full-Stack Integration](#v12---full-stack-integration)
+7. [v1.1 - Architecture Buildout](#v11---architecture-buildout)
+8. [v1.0 - Integration Phase](#v10---integration-phase)
+9. [v0.2 - Architecture Solidification](#v02---architecture-solidification)
+10. [v0.1 - Rapid Development](#v01---rapid-development)
+11. [v0.0 - Project Inception](#v00---project-inception)
+
+---
+
 ## How to read this changelog 📖
 
 `Land` is our top-level monorepo. Under
 [`Element/`](https://github.com/CodeEditorLand/Land/tree/Current/Element) we
-keep every component we ship as a git submodule:
+keep the 17 Elements we ship, each a git submodule:
 
-- `Mountain`
-- `Cocoon`
-- `Wind`
-- `Sky`
-- `Air`
-- `Echo`
-- `Rest`
-- `Output`
-- `Worker`
-- `Grove`
-- `Common`
-- `Vine`
-- `Mist`
-- `Maintain`
-- `SideCar`
+- **`Air`** - background daemon: updates, downloads, crypto signing and file
+  indexing.
+- **`Cache`** - process-wide caching primitives: an mmap cache for bundled
+  static assets and a canonical-path cache for security gates.
+- **`Cocoon`** - `Node.js` extension host: single-process host for vanilla
+  `VS Code` `extensionHostProcess.js` compiled by `Rest`.
+- **`Common`** - abstract core library: traits, the `Effect::Action` system and
+  shared DTOs.
+- **`Echo`** - bounded work-stealing task scheduler and structured concurrency
+  runtime.
+- **`Exchange`** - Element-agnostic export plane: scans each Element's Composite
+  assembly as source, projects `Composite::Vocabulary::Export::Export::Struct`
+  records, resolves `Requires`/`Provides` and publishes the
+  `Store::Interface::Export` family; never imports another Element.
+- **`Grove`** - `Rust`/`WASM` extension host with a `Wasmtime` sandbox; not a
+  store.
+- **`Maintain`** - tree maintenance CLI: `Rust` verbs for policy and update,
+  repository, format, codegen, template, documentation, release, knowledge,
+  build/run and gates.
+- **`Mist`** - private DNS and local-first networking for `*.editor.land`.
+- **`Mountain`** - native backend application: `Tauri` shell, `gRPC` server and
+  sidecar lifecycle.
+- **`Rest`** - compiler and owner of the compiled `VS Code` tree
+  (`extensionHostProcess.js`, workbench bundle) consumed by `Cocoon`, `Sky` and
+  `Wind`.
+- **`SideCar`** - prebuilt `Node.js` binaries per target triple.
+- **`Sky`** - `Astro` UI layer that renders the editor workbench and bridges
+  `Tauri` events through `SkyBridge`.
+- **`Vine`** - `gRPC` protocol definitions (`Vine.proto`) and their
+  implementations.
+- **`Water`** - `VS Code` parity ledger: records the API surfaces `VS Code`
+  declares, what generation emitted and what a live run observed, then reports
+  the remaining gap.
+- **`Wind`** - renderer-side `Electron` to `Tauri` compatibility layer, route
+  catalog and channel bridge.
+- **`Worker`** - service worker: asset caching, offline support and dynamic
+  `CSS` loading.
+
+There is no `Output` Element: `Rest` owns the compiled `VS Code` tree.
+
+Rust Elements keep their source under `Element/<Name>/Configuration/Source/`;
+TypeScript Elements keep theirs under `Element/<Name>/Source/`; `Water` keeps
+only `Element/Water/Configuration/Source/`. Build outputs under `Target/` are
+artifacts.
+
+[`Substrate/`](https://github.com/CodeEditorLand/Land/tree/Current/Substrate)
+holds the 23 shared domain-neutral crates: `Composite`, `Compositional`,
+`Connective`, `Console`, `Constructive`, `Eliminate`, `Evidential`, `Fact`,
+`Factory`, `Hosted`, `Identity`, `Kernel`, `Lexical`, `Operational`,
+`Projective`, `Pulse`, `Rail`, `Reactive`, `Spatial`, `Store`, `Style`,
+`Syntactic` and `Tabular`; `Factory` owns the nested `Lexeme` proc-macro crate.
+`Kernel` is the common bottom library and `Hosted` owns the filesystem, JSON and
+Rust-source helpers. An Element depends on `Substrate/*` and on facts in the
+store, never on another Element.
+
+[`Require/`](https://github.com/CodeEditorLand/Land/tree/Current/Require)
+declares the tool inventory the update pass needs in `Binaries.json` and
+`Packages.json`; `Maintain Update Tools` probes it and installs the missing
+pinned packages. `Maintain Build --Variant <name>` builds one shell variant.
 
 [`Dependency/`](https://github.com/CodeEditorLand/Land/tree/Current/Dependency)
 holds our vendored `Tauri` ecosystem fork plus the `VS Code` source we lift
 from. Each `Element` keeps its own `CHANGELOG`; this file weaves them together.
+
+The current tree:
+
+- `Substrate` modules are split into focused submodules with normalized module
+  paths.
+- `Composite::Candidate` is `Composite::Proposal`.
+- `Store`'s `Freeze` lives at `Store::Build::Freeze`.
+- `Store::Build::Emit` generates the store-derived registries and `cfg` flags
+  (`Command_Registry`, `Route_Registration`, `Terminal_Registry`, `Cfg_Flags`).
+- `Syntactic::TypeScript` owns the TypeScript source machine and the single
+  `OXC` parse boundary.
+- `Exchange` is the export plane for dialect export declarations.
+- `Maintain::Gate::Generation` keeps the generation ledger.
 
 Releases are listed newest first. Each entry is headed by:
 
@@ -65,11 +140,15 @@ Scanning the h2 level alone tells you the arc of the project.
 ```mermaid
 graph TB
     L["Land monorepo"]
-    L --> E["Element/<br/>15 git submodules"]
+    L --> E["Element/<br/>17 Elements"]
+    L --> S["Substrate/<br/>23 shared crates"]
+    L --> R["Require/<br/>tool inventory"]
     L --> D["Dependency/<br/>vendored Tauri fork and VS Code source"]
     E --> C["This CHANGELOG<br/>weaves each Element changelog together"]
     D --> C
 ```
+
+---
 
 ## [v2.2] - Bundled-Electron Profile: Correctness Pass 🚀
 
@@ -137,9 +216,9 @@ We worked through them all.
     `Unknown IPC command`.
 
 The classifier itself lives in
-[`Source/Vine/Server/MountainVinegRPCService.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Vine/Server/MountainVinegRPCService.rs),
+[`Configuration/Source/Vine/Server/MountainVinegRPCService.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Vine/Server/MountainVinegRPCService.rs),
 and the allow-list check it guards lives in
-[`Source/Environment/Utility/PathSecurity.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/Utility/PathSecurity.rs).
+[`Configuration/Source/Environment/Core/Utility/PathSecurity.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Environment/Core/Utility/PathSecurity.rs).
 
 ```rust
 let ErrorCode = if LooksLike404 { -32004 } else { -32000 };
@@ -185,7 +264,7 @@ let ErrorCode = if LooksLike404 { -32004 } else { -32000 };
     dropped every match.
 
 The watcher backing implementation is
-[`Source/Environment/FileWatcherProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/FileWatcherProvider.rs);
+[`Configuration/Source/Environment/Workspace/FileWatcherProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Environment/Workspace/FileWatcherProvider.rs);
 the document shim it feeds is in `Cocoon`'s Workspace namespace.
 
 ```rust
@@ -259,7 +338,7 @@ const DesktopMainImportMarker = "import { localize } from '../../nls.js';";
     ...) instead of a hardcoded fallback.
 
 The DTO carrying that field is
-[`Source/SourceControlManagement/DTO/SourceControlManagementProviderDTO.rs`](https://github.com/CodeEditorLand/Common/tree/Current/Source/SourceControlManagement/DTO/SourceControlManagementProviderDTO.rs).
+[`Configuration/Source/Services/Project/SourceControlManagement/DTO/Provider.rs`](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Services/Project/SourceControlManagement/DTO/Provider.rs).
 
 ```rust
 #[serde(default)]
@@ -319,6 +398,8 @@ sequenceDiagram
     W->>W: 64 KB ring buffer replays into late listeners
 ```
 
+---
+
 ## [v2.1] - Workbench Lift, Search End-to-End, SCM/Debug/Custom-Editor 🚀
 
 We brought the bundled `VS Code` workbench up in our `Tauri` webview,
@@ -369,9 +450,9 @@ end-to-end:
   `Rust` identifier in the workspace matches our project convention.
 
 Those handler trees are
-[`Source/IPC/WindServiceHandlers`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/WindServiceHandlers)
+[`Configuration/Source/IPC/WindServiceHandlers`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/IPC/WindServiceHandlers)
 and
-[`Source/RPC/CocoonService`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/RPC/CocoonService).
+[`Configuration/Source/RPC/Cocoon/CocoonService`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/RPC/Cocoon/CocoonService).
 
 ```rust
 pub enum ProviderType {
@@ -514,7 +595,7 @@ export const IsRustDeferralEnabled = (Method: string): boolean => {
       `VS Code`'s internal file protocol resolves images
 
 The channel name for the VSIX reader is registered in
-[`Source/IPC/Channel.rs`](https://github.com/CodeEditorLand/Common/tree/Current/Source/IPC/Channel.rs).
+[`Configuration/Source/Workbench/IPC/Channel.rs`](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Workbench/IPC/Channel.rs).
 
 ```rust
 ExtensionsGetManifest                         => "extensions:getManifest",
@@ -595,6 +676,8 @@ The service that replaced Electron's `IPC` is
 > The module header states the swap exactly: same channel API, `Tauri` transport
 > underneath.
 
+---
+
 ## [v1.3] - Dependency Maintenance 🚀
 
 We held the platform steady while we planned the next push:
@@ -605,6 +688,8 @@ We held the platform steady while we planned the next push:
 
 We kept the `Cloudflare Workers` types and `Wrangler` 4.x in lock-step, and
 otherwise stayed in stabilisation mode across every component.
+
+---
 
 ## [v1.2] - Full-Stack Integration 🚀
 
@@ -631,6 +716,8 @@ We shipped the heaviest single quarter of the project so far.
 - **`Echo`**'s work-stealing scheduler reached the API refinement we'd been
   targeting, with priority lanes still on the roadmap for a later cycle.
 
+---
+
 ## [v1.1] - Architecture Buildout 🚀
 
 We brought the extension-host into existence.
@@ -653,6 +740,8 @@ We brought the extension-host into existence.
 We also publicly announced our funding from the `NLnet NGI0 Commons Fund` this
 quarter.
 
+---
+
 ## [v1.0] - Integration Phase 🚀
 
 - We migrated `Astro` 4 to 5, `TypeScript` 5.7 to 5.8, and pulled `Vite` to 6.x
@@ -670,6 +759,8 @@ quarter.
     - Predictable cache keys
     - No more "rebuilds the world" surprises
 
+---
+
 ## [v0.2] - Architecture Solidification 🚀
 
 - We brought `Output` into the project: ~32K+ JS files lifted from the `VS Code`
@@ -682,6 +773,8 @@ quarter.
 
 - We finished importing the `VS Code` module tree as proper git submodules under
   `Dependency/`.
+
+---
 
 ## [v0.1] - Rapid Development 🚀
 
@@ -702,6 +795,8 @@ We laid down the bones.
 
 We also did our biggest schema reduction in `Mountain` in the same window: 8,467
 to ~1,000 lines (a 78 % cut).
+
+---
 
 ## [v0.0] - Project Inception 🚀
 

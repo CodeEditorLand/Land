@@ -13,7 +13,7 @@ These Contributing Guidelines cover two things:
 
 Please read and adhere to the following code of conduct before you get started.
 
-## Contents 🧭
+## Table of Contents 📑
 
 1. [Our Pledge](#our-pledge)
 2. [Our Standards](#our-standards)
@@ -236,17 +236,17 @@ For a quick summary, see the main
 
 ```sh
 export Trace=all Record=1 Disable=false
-Maintain Build --Profile debug-electron-bundled
+Maintain Build --Variant Electron
 ```
 
 > [!NOTE]
 >
-> Step 2 of the build, run from the repository root once the Editor submodule
-> has been compiled.
+> Step 2 of the build, run from the repository root once the vendored `VS Code`
+> source under `Dependency/Microsoft/Dependency/Editor` has been compiled.
 
 ```mermaid
 graph LR
-    S1["Step 1<br/>compile the Editor submodule"]
+    S1["Step 1<br/>compile the vendored VS Code source"]
     S2["Step 2<br/>run Maintain Build<br/>from the repository root"]
     S1 --> S2
 ```
@@ -255,12 +255,15 @@ graph LR
 
 Every change is formatted by
 [`Maintain Format`](https://github.com/CodeEditorLand/Maintain), which drives
-these formatters from one entry point:
+these passes from one entry point:
 
-- `shfmt`
-- `Prettier`
-- `rustfmt`
-- The Markdown table formatter
+- `Shell` - `shfmt`
+- `Rust` - `rustfmt`
+- `Prettier` - TypeScript, JavaScript, JSON, styles, markup, templates, TOML and
+  YAML
+- `Python` - `ruff format`
+- `Markdown` - Markdown tables
+- `Dos2Unix` - line endings and the final newline
 
 Run it before you open a pull request.
 
@@ -271,15 +274,15 @@ Run it before you open a pull request.
 Element/Maintain/Target/release/Maintain Format
 
 # Rust only
-Element/Maintain/Target/release/Maintain Format --Only rust
+Element/Maintain/Target/release/Maintain Format --Only Rust
 
-# TS/JS/JSON/MD only
-Element/Maintain/Target/release/Maintain Format --Only prettier
+# Prettier-owned files only
+Element/Maintain/Target/release/Maintain Format --Only Prettier
 ```
 
 > [!NOTE]
 >
-> Each `--only` kind is optional; with no flag the pass runs every formatter in
+> Each `--Only` pass is optional; with no flag the pass runs every formatter in
 > turn.
 
 ### Link Convention 🔗

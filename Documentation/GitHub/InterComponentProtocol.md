@@ -1,46 +1,29 @@
 # Inter-Component Protocol
 
-> [!IMPORTANT] **Current architecture (supersedes the details below).** Where
-> this document and the source disagree, the source wins.
->
-> - **17 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Exchange`,
->   `Grove`, `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`,
->   `Water`, `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the
->   compiled VS Code tree.
-> - **Cocoon**: single-process `Node.js` host of the vanilla VS Code
->   `extensionHostProcess.js` from `Rest` (`RPCProtocol` / `MainContext` /
->   `ExtHostContext`). No Effect-TS `vscode` shim and no child-process spawn
->   (`LAND_EXTHOST_CHILD` is gone).
-> - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
->   `extension-host` capability; not a store.
-> - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
->   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
->   locally).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 182 `sky://`
->   channels (excluded from CI for now).
-> - **Water**: emits Mountain's `Configuration/Generated/Water/` tree and the
->   Vine and Cocoon `Configuration/Generated` trees; `SurfaceTree::Elements()`
->   is empty at HEAD.
-> - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
->   `prepublishOnly.sh`.
-> - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
->   `PostHog*` variables or mentions below are historical and inert.
-> - **Vine** gRPC: loopback + token + optional TLS. **Builds**: single-Variant,
->   `Maintain Build --Variant <name>`.
-
 This document specifies the communication protocols used between **Land**
 components. It covers the `gRPC` service definitions (`Vine` protocol), the
-`Tauri` IPC mechanism, the `Spine` extension coordination protocol, and the
-connection lifecycle management.
+`Tauri` IPC mechanism, the `MainContext` Relay and Reverse paths, the Grove
+Spine extension-registration channel, and connection lifecycle management.
+
+**Land** comprises 17 Elements; `Rest` owns the compiled VS Code tree consumed
+by `Cocoon` and `Sky`. `Maintain` owns the build/update/format CLI, while each
+Element keeps its own build/smoke scripts (`prepublishOnly.sh`, and `Run.sh`
+where present). Telemetry is OTLP-only and dev opt-in: `Mountain`, `Cocoon` and
+the renderer emit spans, and release builds compile telemetry out.
+`.env.Land.Telemetry` exposes `Pipe` (default `http://127.0.0.1:4318`), `Emit`,
+`Capture`, `Trace` and `Record` (`0`); the tracked overlay sets `Emit=false`,
+`Capture=false` and an empty `Trace`. Provider and `Cocoon` fallbacks are
+`Emit=true`, `Capture=true` and `Trace=all`; Common's runtime loader falls back
+to `false`/`false`. `Record` gates Mountain's dev-log file sink.
 
 ---
 
-**Table of Contents**
+## Table of Contents 📑
 
 1. [Protocol Overview](#protocol-overview)
 2. [Tauri IPC](#tauri-ipc)
 3. [Vine gRPC Protocol](#vine-grpc-protocol)
-4. [Spine Extension Protocol](#spine-extension-protocol)
+4. [Grove Extension Protocol (Spine)](#grove-extension-protocol-spine)
 5. [Connection Lifecycle](#connection-lifecycle)
 6. [Health Monitoring](#health-monitoring)
 7. [Protocol Buffer Definitions](#protocol-buffer-definitions)
@@ -54,11 +37,11 @@ connection lifecycle management.
 **Land** uses three communication protocols operating at different abstraction
 levels:
 
-| Protocol        | Transport               | Layer       | Components                                    | Purpose                     |
-| --------------- | ----------------------- | ----------- | --------------------------------------------- | --------------------------- |
-| `Tauri` IPC     | In-process IPC          | Application | `Wind`/`Sky` <-> `Mountain`                   | UI-backend communication    |
-| `gRPC` (`Vine`) | TCP localhost           | Service     | `Cocoon` <-> `Mountain`, `Air` <-> `Mountain` | Inter-service RPC           |
-| `Spine`         | `gRPC` + `ActionEffect` | Extension   | `Cocoon` -> `Mountain`                        | Extension host coordination |
+| Protocol        | Transport            | Layer       | Components                                    | Purpose                            |
+| --------------- | -------------------- | ----------- | --------------------------------------------- | ---------------------------------- |
+| `Tauri` IPC     | In-process IPC       | Application | `Wind`/`Sky` <-> `Mountain`                   | UI-backend communication           |
+| `gRPC` (`Vine`) | TCP localhost        | Service     | `Cocoon` <-> `Mountain`, `Air` <-> `Mountain` | Inter-service RPC                  |
+| Grove `Spine`   | JSON command channel | Extension   | `Grove` <-> `Mountain`                        | Service registration and heartbeat |
 
 ### Protocol Stack 🗺️
 
@@ -77,8 +60,8 @@ graph BT
         Proto[Service contracts defined in .proto files]
     end
 
-    subgraph SpineProto[Spine Protocol]
-        ActionResp[Extension action/response pattern]
+    subgraph SpineProto[Grove Spine]
+        ActionResp[Service registration and heartbeat commands]
     end
 
     TCP --> Commands
@@ -110,10 +93,14 @@ routes Tauri IPC calls at runtime. No rebuild is required to switch tiers.
 Both Cocoon bridges are dispatched by Mountain's `MountainIPCInvoke` handler
 (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs`):
 
-- `cocoon:notify` (`Cocoon/Notify.rs`) sends a one-way `SendNotification` to
-  `cocoon-main` (method in slot 0, payload in slot 1) and answers `null`;
-- `cocoon:request` (`Cocoon/Request.rs`) waits up to 5 s for `cocoon-main` to
-  connect, sends a request with a 30 s reply timeout and returns the reply.
+- `cocoon:notify`
+  (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/Cocoon/Notify.rs`)
+  sends a one-way `SendNotification` to `cocoon-main` (method in slot 0, payload
+  in slot 1) and answers `null`;
+- `cocoon:request`
+  (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/Cocoon/Request.rs`)
+  waits up to 5 s for `cocoon-main` to connect, sends a request with a 30 s
+  reply timeout and returns the reply.
 
 On the Cocoon side the method name is resolved by
 `Element/Cocoon/Source/Protocol/Reverse.ts`, which maps Sky/Mountain calls into
@@ -149,10 +136,13 @@ canonical-URI has a sender (`WorkspaceProvider.ProvideCanonicalUri`) and the
 edit-session-identity callbacks are sent from `AnnounceWorkspaceFolderIdentity`
 on folder additions. Main-window focus/active state is tracked:
 `WorkspaceState::SetWindowFocused` records Tauri `WindowEvent::Focused` events,
-`Binary/Main/AppLifecycle/Close.rs` sends `ExtHostWindow$onDidChangeWindowFocus`
-/ `ExtHostWindow$onDidChangeWindowActive`, and `$getInitialState`
-(`Protocol/MainContext` -> `WindowUI.rs`) reads the recorded state. The
-editor-inset callbacks (`ExtHostEditorInsets$*`/`editorInsets.*`), the bare
+`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Close.rs` sends
+`ExtHostWindow$onDidChangeWindowFocus` /
+`ExtHostWindow$onDidChangeWindowActive`, and `$getInitialState`
+(`Element/Cocoon/Source/Protocol/MainContext.ts` ->
+`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/WindowUI.rs`)
+reads the recorded state. The editor-inset callbacks
+(`ExtHostEditorInsets$*`/`editorInsets.*`), the bare
 `$acceptEditorTabModel`/`$acceptTabGroupUpdate`/`$acceptTabOperation` aliases
 and the extension test-runner requests
 (`$extensionTestsExecute`/`$test_latency`/`$test_up`/`$test_down`) are mapped;
@@ -168,11 +158,12 @@ change forwarding works; `{ light, dark }` tree icon preservation works
 (`iconDark`); and the Air Ed25519 update verifier fails closed. The reverse
 route tables hold 347 notifications, 341 requests and 684 distinct keys. The
 committed Phase 1a derived parity manifest
-`Cocoon/Source/Protocol/Generated/ReverseRoutes.ts` (688 rows, 684 distinct
-keys) is rendered by `Maintain Codegen Reverse` from the policy's authored
-tables plus Rest proxies/schemas and a sender scan; `Generated/ReversePolicy.ts`
-holds the generated `RouteFacts` output alongside `RouteKeyGroups` (407),
-`RouteBindings` (207) and `RouteKindOverrides` (49); `ReverseRoutes.test.ts`
+`Element/Cocoon/Source/Protocol/Generated/ReverseRoutes.ts` (688 rows, 684
+distinct keys) is rendered by `Maintain Codegen Reverse` from the policy's
+authored tables plus Rest proxies/schemas and a sender scan;
+`Element/Cocoon/Source/Protocol/Generated/ReversePolicy.ts` holds the generated
+`RouteFacts` output alongside `RouteKeyGroups` (407), `RouteBindings` (207) and
+`RouteKindOverrides` (49); `Element/Cocoon/Test/Protocol/ReverseRoutes.test.ts`
 checks parity with the live tables. `env.openExternal` routes external schemes
 (`http`/`https`/`mailto`/…) straight to Mountain's `NativeHost/OpenExternal`
 without a Sky UI request, while `file`/`untitled` open through
@@ -182,32 +173,30 @@ normalizes `[uri, options]`/object payloads (0-based `position` to 1-based
 column/preserve focus, and Cocoon's `Relay` maps the URI reply to the ext-host
 `land-editor-<n>` id; message actions keep their order and return the numeric
 `handle`/index or `null` on dismissal; `debug.removeBreakpoints` matches by
-preserved id, then URI + line
-
-- column (or function/data identity); and notebook cell status-bar `cacheId`s
-  are released through `ExtHostNotebook$releaseNotebookCellStatusBarItems`. The
-  `sky://` catalog holds 182 wires, including the four
-  `sky://notebook/kernel-registered|updated|removed|affinity` channels and Sky's
-  `INotebookKernelService` registration plus
-  `ExtHostNotebookKernels$executeCells`/`$cancelCells` execution bridge;
-  workbench notebook cell edits are forwarded through
-  `ExtHostNotebookDocuments$acceptModelChanged` and kind-1 `ModelChange`
-  cell-output `valueBytes` is revived in the Cocoon override;
-  `ExtHostComments$provideCommentingRanges` ranges are cached per
-  controller/document with notebook-cell handling; dialog options are mapped
-  end-to-end for `open`/`save`/`input`/`message` (filters/`filterList` and
-  `properties` aliases, `UriComponents` replies, modal prompt); init-data
-  `appLanguage`/`appUriScheme` resolve through
-  `ResolveLanguage`/`ResolveUriScheme`; the terminal default profile is sent at
-  init (`SendDefaultProfileAtInit`, `land.default`, `DefaultProfilePhase`);
-  `UriComponents` replies include on-demand tunnel resolution for
-  `asExternalUri`; unknown SCM handles are refused in
-  `UpdateSourceControl`/`RegisterInputBox`; Linux `notify-send` runs for
-  `nativeHost:showToast`; Maintain updater `.sig` minisign key ids,
-  certificate-store thumbprints and API-key notarization are verified; Cocoon
-  Relay state is reset on port close; and the stub `vsda` is omitted from the
-  Rest runtime. Unmapped methods answer explicit
-  `Cocoon:Reverse:UnmappedRequest/Notification:<method>` errors.
+preserved id, then URI + line or column (or function/data identity); and
+notebook cell status-bar `cacheId`s are released through
+`ExtHostNotebook$releaseNotebookCellStatusBarItems`. The `sky://` catalog holds
+182 wires, including the four
+`sky://notebook/kernel-registered|updated|removed|affinity` channels and Sky's
+`INotebookKernelService` registration plus
+`ExtHostNotebookKernels$executeCells`/`$cancelCells` execution bridge; workbench
+notebook cell edits are forwarded through
+`ExtHostNotebookDocuments$acceptModelChanged` and kind-1 `ModelChange`
+cell-output `valueBytes` is revived in the Cocoon override;
+`ExtHostComments$provideCommentingRanges` ranges are cached per
+controller/document with notebook-cell handling; dialog options are mapped
+end-to-end for `open`/`save`/`input`/`message` (filters/`filterList` and
+`properties` aliases, `UriComponents` replies, modal prompt); init-data
+`appLanguage`/`appUriScheme` resolve through
+`ResolveLanguage`/`ResolveUriScheme`; the terminal default profile is sent at
+init (`SendDefaultProfileAtInit`, `land.default`, `DefaultProfilePhase`);
+`UriComponents` replies include on-demand tunnel resolution for `asExternalUri`;
+unknown SCM handles are refused in `UpdateSourceControl`/`RegisterInputBox`;
+Linux `notify-send` runs for `nativeHost:showToast`; Maintain updater `.sig`
+minisign key ids, certificate-store thumbprints and API-key notarization are
+verified; Cocoon Relay state is reset on port close; and the stub `vsda` is
+omitted from the Rest runtime. Unmapped methods answer explicit
+`Cocoon:Reverse:UnmappedRequest/Notification:<method>` errors.
 
 Limits: kernel selection/execution stay workbench-owned in Sky; the Cocoon
 override revives only kind-1 `ModelChange` and kinds 8/9 output items; the
@@ -223,8 +212,8 @@ model-content changes, `updateCommentingRanges` and snapshot refreshes;
 `notify-send` needs libnotify plus a notification daemon/DBus session.
 
 Provider and bridge limits are explicit and intentional.
-`Common::IPC::Provider::Trait` exposes notification and request/reply only, so
-Mountain's `IPCProvider` does not expose payload-chunk streaming or
+`Common::Workbench::IPC::Provider::Trait` exposes notification and request/reply
+only, so Mountain's `IPCProvider` does not expose payload-chunk streaming or
 sidecar-to-main requests (Vine's multiplexer provides transport-level streaming
 and `Vine::Server` handles sidecar-to-main requests; provider-level streaming
 needs a proto/trait extension). Webview custom protocols are navigation-policy
@@ -247,43 +236,40 @@ Individual subsystems have their own tier constants (e.g. `TierTerminal`,
 `TierStorage`, `TierSearch`) baked at compile time from `.env.Land`. A runtime
 shell export (e.g. `export TierStorage=Node`) overrides the baked value without
 a rebuild. The active tier for each subsystem is logged at boot by
-`Mountain/Source/LandFixTier.rs`.
+`Element/Mountain/Configuration/Source/LandFixTier.rs`.
 
 ### Commands (Request-Response) 💻
 
-`Wind` invokes `Mountain` handlers through `@tauri-apps/api` `invoke()`. Each
-command maps to a registered `Rust` handler in `Mountain`.
+`Wind` invokes `Mountain` handlers through `@tauri-apps/api` `invoke()`. Every
+request goes through the `MountainIPCInvoke` Tauri command with
+`{ method, params, correlationId? }`; the method string is the channel wire
+name.
 
 **Wind-side invocation:**
 
 ```typescript
 import { invoke } from "@tauri-apps/api/core";
 
-const content: Uint8Array = await invoke("read_file", {
-	path: "/Users/user/Documents/example.ts",
+const content: Uint8Array = await invoke("MountainIPCInvoke", {
+	method: "file:readFile",
+	params: [{ path: "/Users/user/Documents/example.ts" }],
 });
 ```
 
 **Mountain-side handler:**
 
+Typed Tauri commands remain registered beside `MountainIPCInvoke`; the generic
+entry point dispatches method strings through
+`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs`.
+
 ```rust
-use tauri;
-
-#[tauri::command]
-async fn read_file(
-    path: String,
-    state: State<'_, AppState>
-) -> Result<Vec<u8>, String> {
-    let fs = state.file_system();
-    fs.read_file(std::path::Path::new(&path))
-        .await
-        .map_err(|e| e.to_string())
-}
-
-fn main() {
-    tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![read_file])
-        .run(tauri::generate_context!());
+#[command]
+pub async fn MountainProvideHover(
+    application_handle: AppHandle<Wry>,
+    uri: String,
+    position: Value,
+) -> Result<Value, String> {
+    Hover::ProvideHoverImpl(application_handle, uri, position).await
 }
 ```
 
@@ -291,13 +277,15 @@ fn main() {
 
 All commands are dispatched through the single Tauri command `MountainIPCInvoke`
 with `{ method: string, params: any[] }`. The method string corresponds to the
-channel wire name defined in `Common/Source/IPC/Channel.rs`.
+channel wire name defined in
+`Element/Common/Configuration/Source/Workbench/IPC/Channel.rs`.
 
 Tauri v2's IPC authority gates app commands through
 `Element/Mountain/permissions/default.toml`, which allows **110 app commands**
 (source of truth: the `invoke_handler` block in
-`Configuration/Source/Binary/Main/Entry/Window.rs`). `tauri.conf.json` aligns
-its CSP with Sky's shared `CSP.ts`; the production bundle keeps
+`Element/Mountain/Configuration/Source/Binary/Main/Entry/Window.rs`).
+`Element/Mountain/tauri.conf.json` aligns its CSP with Sky's shared
+`Element/Sky/Source/Function/CSP.ts`; the production bundle keeps
 `externalBin: ["Binary/node"]`, sets `createUpdaterArtifacts: false`, and uses
 the Cargo/Tauri defaults for command manifests.
 
@@ -308,9 +296,11 @@ the Cargo/Tauri defaults for command manifests.
 | `encryption:encrypt` | `[plaintext: string]`  | `string` | AES-256-GCM encryption; key is SHA-256 of machine UUID, cached per-process |
 | `encryption:decrypt` | `[ciphertext: string]` | `string` | Symmetric decryption; used by extension context `secrets` API              |
 
-The encryption key is derived once per process in `Encryption/Key.rs` using
-`SHA-256("Land-Encryption-v1" + machine_id)`. Returns an empty string on failure
-rather than throwing, so callers treat a corrupt blob as "no stored secret".
+The encryption key is derived once per process in
+`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Encryption/Key.rs`
+using `SHA-256("Land-Encryption-v1" + machine_id)`. Returns an empty string on
+failure rather than throwing, so callers treat a corrupt blob as "no stored
+secret".
 
 #### File System
 
@@ -396,16 +386,17 @@ the Echo scheduler.
 | `nativeHost:getOSStatistics`                | Return memory and CPU usage snapshot                                  |
 
 > Platform limits for the remaining `nativeHost` atoms
-> (`IPC/WindServiceHandlers/NativeHost/HostMisc.rs`): `showToast` uses
-> `osascript` on macOS, a WinRT toast through PowerShell on Windows and
-> `notify-send` (libnotify) on Linux; it reports `supported: false` when the
-> platform helper is missing or fails, and `clicked` is always `false`.
+> (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Native/NativeHost/Host/Process/HostMisc.rs`):
+> `showToast` uses `osascript` on macOS, a WinRT toast through PowerShell on
+> Windows and `notify-send` (libnotify) on Linux; it reports `supported: false`
+> when the platform helper is missing or fails, and `clicked` is always `false`.
 > `syncSystemWideKeybindings` registers no global shortcuts and reports every
 > requested binding as failed. `startTracing` and `profileRenderer` are explicit
 > unsupported refusals (no renderer trace or V8 CPU-profiling backend).
 > `readProxyConfigWithPackage`/`resolveProxyWithPackage` are macOS-only and
 > `windowsGetStringRegKey` is Windows-only; other hosts return an explicit
-> error. Deep-link OS protocol registration (`Binary/DeepLink/Register.rs`,
+> error. Deep-link OS protocol registration
+> (`Element/Mountain/Configuration/Source/Binary/Host/DeepLink/Register.rs`,
 > opt-in `RegisterProtocol`) writes `HKCU\Software\Classes` through `reg.exe` on
 > Windows only; macOS `CFBundleURLTypes` and Linux `.desktop` MIME registration
 > are reported as not implemented.
@@ -442,9 +433,10 @@ the Echo scheduler.
 | `scm:createSourceControl` / `scm:getSourceControls`                                                                                                                                        | Source control management                                                                                                                                                                                                                                                                                                          |
 | `debug:startDebugging` / `debug:getSessions` / `debug:addBreakpoints`                                                                                                                      | Debug session management                                                                                                                                                                                                                                                                                                           |
 
-> The full channel enum is defined in `Common/Source/IPC/Channel.rs` (Rust) and
-> mirrored in `Wind/Source/IPC/Channel.ts` (TypeScript). Both must be kept in
-> lockstep - adding a channel to one requires adding it to the other.
+> The full channel enum is defined in
+> `Element/Common/Configuration/Source/Workbench/IPC/Channel.rs` (Rust) and
+> mirrored in `Element/Wind/Source/IPC/Channel.ts` (TypeScript). Both must be
+> kept in lockstep - adding a channel to one requires adding it to the other.
 
 ### Events (Push from Mountain) 📢
 
@@ -487,8 +479,9 @@ const unlisten = await listen("configuration-changed", (event) => {
 
 `Vine` defines the `gRPC` service contracts for `Mountain`-`Cocoon` and
 `Mountain`-`Air` communication. The canonical definition lives at
-`Element/Vine/Proto/Vine.proto`. `Mountain` keeps a local sync'd copy at
-`Element/Mountain/Proto/Vine.proto` which its `build.rs` compiles directly.
+`Element/Vine/Proto/Vine.proto`; `Element/Vine/Configuration/Build.rs` compiles
+it with `tonic_prost_build` and emits the `Rust` stubs consumed by `Mountain`,
+`Cocoon` and `Air`.
 
 ### Service Definitions 🌐
 
@@ -525,13 +518,6 @@ service CocoonService {
   // stream once per Cocoon connection; all subsequent traffic
   // multiplexes over it.
   rpc OpenChannelFromMountain(stream Envelope) returns (stream Envelope);
-
-  // Typed per-method RPCs (InitialHandshake, InitExtensionHost,
-  // RegisterCommand, ProvideHover, ProvideCodeActions, ...) were pruned from
-  // this service: MainContext calls travel through ProcessMountainRequest and
-  // the OpenChannelFromMountain stream, and the typed handler modules under
-  // Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/ are retained as
-  // unreachable legacy reference only.
 }
 
 // Service running on the Mountain host, listening for requests from the
@@ -563,8 +549,8 @@ Used for `Cocoon` -> `Mountain` communication:
 
 ### Service: CocoonService 🌐
 
-Used for `Mountain` -> `Cocoon` communication. `Vine.proto` declares exactly
-four RPCs:
+Used for `Mountain` -> `Cocoon` communication. `Element/Vine/Proto/Vine.proto`
+declares exactly four RPCs:
 
 | RPC                        | Direction              | Trigger         | Purpose                                 |
 | -------------------------- | ---------------------- | --------------- | --------------------------------------- |
@@ -573,36 +559,25 @@ four RPCs:
 | `CancelOperation`          | `Mountain` -> `Cocoon` | Backend cancel  | Cancel an in-flight extension operation |
 | `OpenChannelFromMountain`  | `Mountain` -> `Cocoon` | After handshake | Bidirectional multiplexed stream        |
 
-> [!NOTE] The typed per-method RPCs that earlier revisions of this document
-> listed (`InitialHandshake`, `InitExtensionHost`, `RegisterCommand`,
-> `ExecuteContributedCommand`, `RegisterHoverProvider`, `ProvideHover`,
-> `ProvideCodeActions`, ...) no longer exist in `Vine.proto`. `MainContext`
-> methods are relayed through `ProcessMountainRequest` (and the
-> `OpenChannelFromMountain` stream); provider registration and requests use the
-> generic `GenericNotification`/`GenericRequest` envelopes. The retained typed
-> handler modules under
-> `Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/` (`Auth`, `Debug`,
-> `FileSystem`, `Output`, `SCM`, `Task`, `Terminal`, `TreeView`, `Window`,
-> `Workspace`) are unreachable legacy reference only; the `Command`,
-> `Extension`, `Provider`, `Save`, `Secret` families and `Initialization`'s
-> `InitExtensionHost`/`InitialHandshake` were removed. The only typed handlers
-> with a live caller are `Initialization::CancelOperation` (the
-> `cancel_operation` RPC) and `Terminal::ResizeTerminal` (reached from the
-> `terminal.resize` notification through `GenericNotification::TerminalResize`).
-> The legacy modules carry `//! ## Legacy`, and the `Derive::SkyChannel`
-> extractor skips them, so `SkyChannels.ts` `EmittedFrom` no longer lists them;
-> the extractor also records live helper callers (`...::<Module>::Fn`) and
-> VSCodeAPI tile `EVENT` wires. The dead `sky://task/execute` and
-> `sky://task/terminate` channels were removed from the `SkyEvent` table, the
-> Sky listeners and the generated catalog; the dead `sky://terminal/closed` and
-> `sky://terminal/opened` channels were removed the same way (live dispatch
-> routes only `terminal.sendText|show|hide|dispose`, while terminal open/close
-> reaches the workbench through the Cocoon reverse
-> `$acceptTerminalOpened`/`$acceptTerminalClosed` callbacks). A dynamic
-> `format!` channel now narrows to the suffix literals named in its module, and
-> the webview find-in-frame rows name their live
-> `IPC/WindServiceHandlers/Webview.rs` emitter instead of the dynamic webview
-> lifecycle files. Every remaining catalog row has a live emitter.
+> [!NOTE] `Element/Vine/Proto/Vine.proto` declares four generic RPCs on
+> `CocoonService`. `MainContext` methods are relayed through
+> `ProcessMountainRequest` (and the `OpenChannelFromMountain` stream); provider
+> registration and requests use the generic
+> `GenericNotification`/`GenericRequest` envelopes. The typed handler modules
+> under
+> `Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/Handler/` are
+> reference-only; the only typed handlers with a live caller are
+> `Initialization::CancelOperation` (the `cancel_operation` RPC) and
+> `Terminal::ResizeTerminal` (reached from the `terminal.resize` notification
+> through `GenericNotification::TerminalResize`).
+> `Element/Sky/Source/Function/Generated/SkyChannels.ts` records each channel's
+> `EmittedFrom` sources, and the live dispatch routes only
+> `terminal.sendText|show|hide|dispose`, while terminal open/close reaches the
+> workbench through the Cocoon reverse
+> `$acceptTerminalOpened`/`$acceptTerminalClosed` callbacks. The webview
+> find-in-frame rows name their live
+> `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Editor/Webview.rs`
+> emitter.
 >
 > Host-compatibility stubs that remain intentional Tauri-host divergence
 > (`UserDataProfiles` profiles are process-local and not persisted, `MCP`
@@ -615,10 +590,11 @@ four RPCs:
 
 ### Service: RendererService 🌐
 
-Used for the renderer (`Sky` / `Wind`) -> `Mountain` path. `Vine.proto` declares
-exactly five generic RPCs (no typed per-method handler); `Wind`'s
-`GrpcChannelClient` selects it only for `Transport=VineGRPC|VineGRPCWeb`, while
-the Tauri invoke transport stays the default:
+Used for the renderer (`Sky` / `Wind`) -> `Mountain` path.
+`Element/Vine/Proto/Vine.proto` declares exactly five generic RPCs (no typed
+per-method handler); `Wind`'s `GrpcChannelClient` selects it only for
+`Transport=VineGRPC|VineGRPCWeb`, while the Tauri invoke transport stays the
+default:
 
 | RPC          | Direction                 | Trigger         | Purpose                                                        |
 | ------------ | ------------------------- | --------------- | -------------------------------------------------------------- |
@@ -696,86 +672,62 @@ message Location { /* ... */ }
 | Cocoon Vine   | `Cocoon`   | `50052` | TCP       |
 | Air Vine      | `Air`      | `50053` | TCP       |
 
-All listeners bind to `[::1]` (not `0.0.0.0`). Environment overrides are
-described in
-[`Vine/Source/Library.rs`](https://github.com/CodeEditorLand/Vine/tree/Current/Source/Library.rs).
+Vine's default addresses are loopback (`[::1]:50051`, `[::1]:50052`,
+`[::1]:50053`). Runtime overrides are described in
+[`Element/Vine/Configuration/Source/Library.rs`](https://github.com/CodeEditorLand/Vine/tree/Current/Configuration/Source/Library.rs).
 
 ---
 
-## Spine Extension Protocol 🔄
+## Grove Extension Protocol (Spine) 🔄
 
-The `Spine` protocol is the extension host coordination layer built on top of
-`Vine` `gRPC`. It implements an action/response pattern for extension-to-backend
-communication.
+Grove registers itself with `Mountain` over the Spine JSON command channel.
+`Mountain` dispatches the `grove:*` family in
+`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/Grove.rs`;
+the registry is in-memory for the process lifetime, with a TTL sweep on the next
+registry command.
 
-### Action/Response Pattern 🔄
+### Service Registration 🔄
 
 ```mermaid
 sequenceDiagram
-    participant Extension as Extension code in Cocoon
-    participant Shim as Cocoon vscode shim
-    participant Spine as Spine protocol
-    participant Mountain as Mountain ActionHandler
-    participant Trait as Common trait impl
+    participant Grove as Grove (WASM extension host)
+    participant Spine as Spine connection
+    participant Mountain as Mountain Grove registry
 
-    Extension->>Shim: Call vscode API (e.g., openTextDocument)
-    Shim->>Shim: Create ActionEffect
-    Shim->>Spine: gRPC PerformAction(ActionRequest)
-    Spine->>Mountain: Route to ActionHandler
-    Mountain->>Trait: Execute action via Common trait implementation
-    Trait-->>Mountain: Action result
-    Mountain-->>Spine: ActionResponse { result, error }
-    Spine-->>Shim: gRPC response
-    Shim-->>Extension: Return result to extension
+    Grove->>Spine: Connect to Mountain endpoint
+    Grove->>Spine: SendRequest("grove:registerService", ServiceRegistration)
+    Spine->>Mountain: grove:registerService
+    Mountain-->>Grove: ServiceRegistrationResult { success, service_id, error, timestamp }
+    Grove->>Mountain: grove:heartbeat { serviceId }
+    Grove->>Mountain: grove:getAllServices
+    Mountain-->>Grove: ServiceRegistration[]
 ```
 
-### ActionEffect Types 🧩
+### Commands 🧩
 
-The `Spine` protocol encodes all possible extension actions as a discriminated
-union:
+| Command                   | Payload                                                                                           | Result                                                                                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `grove:registerService`   | `ServiceRegistration` (`name`, `service_type`, `version`, `endpoint`, `capabilities`, `metadata`) | `ServiceRegistrationResult` with a fresh `service_id`                                                                                                            |
+| `grove:updateService`     | `{ serviceId, registration }`                                                                     | Replaces the registered service's registration                                                                                                                   |
+| `grove:heartbeat`         | `{ serviceId, timestamp? }`                                                                       | Refreshes `last_seen`                                                                                                                                            |
+| `grove:unregisterService` | `{ serviceId }`                                                                                   | Removes the service                                                                                                                                              |
+| `grove:getServiceInfo`    | `{ serviceId }`                                                                                   | Stored registration, or the placeholder `{ name: serviceId, service_type: "ExtensionHost", version: "unknown", endpoint: "", capabilities: [], metadata: null }` |
+| `grove:getAllServices`    | none                                                                                              | JSON array of registrations                                                                                                                                      |
 
-```text
-ActionEffect
-    +-- ReadFile { path }
-    +-- WriteFile { path, content }
-    +-- DeleteFile { path }
-    +-- ReadDirectory { path }
-    +-- CreateDirectory { path }
-    +-- Stat { path }
-    +-- Rename { from, to }
-    +-- Copy { from, to }
-    +-- WatchFile { path }
-    +-- OpenDialog { options }
-    +-- SaveDialog { options }
-    +-- ShowMessage { message, options }
-    +-- ShowInputBox { options }
-    +-- OpenExternal { url }
-    +-- ExecuteProcess { command, args }
-    +-- ExecuteCommand { command_id, args }
-    +-- RegisterCommand { command_id, handler }
-    +-- CreateTerminal { options }
-    +-- WriteTerminal { id, data }
-    +-- ReadClipboard { format }
-    +-- WriteClipboard { text }
-    +-- GetConfiguration { key }
-    +-- SetConfiguration { key, value, target }
-    +-- GetSecret { key }
-    +-- SetSecret { key, value }
-    +-- DeleteSecret { key }
-    +-- CreateWebviewPanel { options }
-    +-- SendWebviewMessage { id, message }
-    // ... 80+ effect variants
-```
+Every known command answers with a JSON value; an invalid payload or unknown
+service id returns a `ServiceRegistrationResult` with `success: false` and an
+`error`. An unknown `grove:*` command returns `None` and is refused by the IPC
+dispatcher.
 
-### Routing 🔀
+### MainContext Relay Routing 🔀
 
-The historical `Cocoon` tier router (`ROUTING.md`) is gone. `Cocoon`'s
-`MainContext` table is all `Relay` (565 methods, 0 `Upstream`, six authored
-`Native` bootstrap replies); `Relay.ts` normalizes shape-aware calls into
-Mountain's `GenericRequest`/`Track` dispatch. `Mountain` routes explicit method
-names first and falls back to `Track` for `EffectClaims`-claimed methods (29
-domains, 659 claim rows, 388 `MainThread` claims; all 565 `MainThread` methods
-covered by 39 explicit `GenericRequest` routes + 526 `Track`-claimed).
+`Cocoon`'s `MainContext` table is all `Relay` (565 methods, 0 `Upstream`, six
+authored `Native` bootstrap replies); `Element/Cocoon/Source/Protocol/Relay.ts`
+normalizes shape-aware calls into `Mountain`'s `GenericRequest`/`Track`
+dispatch. `Mountain` routes explicit method names first and falls back to
+`Track` for `EffectClaims`-claimed methods (29 domains, 659 claim rows, 388
+`MainThread` claims; all 565 `MainThread` methods covered by 39 explicit
+`GenericRequest` routes + 526 `Track`-claimed).
 
 ---
 
@@ -800,12 +752,12 @@ sequenceDiagram
     participant Cocoon as Cocoon sidecar
     participant Ext as Vanilla ext host (in-process)
 
-    Mountain->>Mountain: Start gRPC server on 127.0.0.1:50051
+    Mountain->>Mountain: Start gRPC server on loopback:50051
     Mountain->>Mountain: Write CocoonInitData.json (folders, extensions, configuration)
     Mountain->>Cocoon: Spawn Node sidecar with LAND_INIT_DATA_FILE
     Cocoon->>Cocoon: Host extensionHostProcess.js in-process; start gRPC server on 50052
     Cocoon->>Ext: Ready -> BuildInitData (LAND_INIT_DATA_FILE) -> Initialized -> RPC
-    Cocoon->>Mountain: Connect gRPC client to 127.0.0.1:50051
+    Cocoon->>Mountain: Connect gRPC client to loopback:50051
     Mountain->>Cocoon: Vine.CocoonService/ProcessMountainRequest (MainContext Relay)
     Cocoon-->>Mountain: GenericResponse
     Mountain->>Cocoon: configuration.changed / $deltaWorkSpaceFolders / $deltaExtensions
@@ -818,11 +770,11 @@ sequenceDiagram
 Network failure or Cocoon crash
     |
     v
-Mountain detects stale connection (no activity within 30-second check window)
+Mountain detects a stale connection (health monitor polls every 5 s)
     |
-    +---> Option 1: Restart Cocoon (default, up to 3 attempts)
+    +---> Option 1: Restart Cocoon (default, up to 5 attempts)
     |       - Kill existing Cocoon process
-    |       - Re-spawn from bootstrap-fork.js
+    |       - Re-spawn from Cocoon/Target/Bootstrap/Implementation/Cocoon/Main.js
     |       - Re-run initialization sequence
     |       - Restored state: configuration, open files
     |       - Lost state: extension-managed data, webview panels
@@ -839,22 +791,18 @@ Mountain detects stale connection (no activity within 30-second check window)
 Mountain starts
     |
     v
-Mountain spawns Air binary
+Mountain's Binary/Service/AirStart spawns the Air binary detached (optional AirIntegration)
     |
     v
-Air connects gRPC to 127.0.0.1:50053
+Air binds gRPC on loopback:50053
     |
-    +---> Sends Connect { services: [updater, indexer, crypto] }
-    |
-    v
-Mountain registers Air services in AppState
+    +---> Vine client connects as air-main
     |
     v
 Normal operation:
-    - Mountain dispatches background work via PerformAction
-    - Air responds with action results
+    - Mountain dispatches background work to Air through Vine
     - Both sides maintain activity tracking
-    - Staleness check every 30 seconds
+    - Health checks follow Vine client limits
 ```
 
 ---
@@ -865,27 +813,29 @@ Normal operation:
 
 Both `gRPC` connections (`Mountain`-`Cocoon`, `Mountain`-`Air`) implement a
 health monitoring protocol. Health is tracked via a per-connection
-`ConnectionMetadata` struct in `Vine/Source/Client/Shared.rs`:
+`ConnectionMetadata` struct in
+`Element/Vine/Configuration/Source/Client/State/Shared.rs`:
 
-| Parameter                | Value                                   |
-| ------------------------ | --------------------------------------- |
-| Staleness check interval | 30 seconds (`HEALTH_CHECK_INTERVAL_MS`) |
-| Max retry attempts       | 10 (`MAX_RETRY_ATTEMPTS`)               |
-| Retry base delay         | 200 ms (`RETRY_BASE_DELAY_MS`)          |
-| Connection timeout       | 30 seconds (`CONNECTION_TIMEOUT`)       |
+| Parameter           | Value                                                                       |
+| ------------------- | --------------------------------------------------------------------------- |
+| Health-check window | 30 seconds (`Limits::Interval::Const`); idleness is not failure             |
+| Max retry attempts  | 10 (`Limits::Attempt::Const`)                                               |
+| Retry base delay    | 200 ms (`Retry::Delay::Const`), capped at 5000 ms (`Retry::Ceiling::Const`) |
+| Connection timeout  | 30 seconds (`Policy::Transport::ConnectionTimeout::Const`)                  |
+| Connect budget      | 30 seconds (`Policy::Transport::ConnectBudget::Const`)                      |
 
-Health is determined by three conditions in
-`Vine/Source/Client/CheckSideCarHealth.rs`: the connection must be marked
-`IsHealthy`, the `LastActivity` timestamp must not be older than
-`HEALTH_CHECK_INTERVAL_MS` (30 seconds), and the `FailureCount` must not exceed
-`MAX_RETRY_ATTEMPTS` (10). Failed connections are recorded via
-`RecordSideCarFailure` which increments the counter and sets `IsHealthy` to
-`false`; successful activity resets both via `UpdateSideCarActivity`.
+`Element/Vine/Configuration/Source/Client/Connection/CheckSideCarHealth.rs`
+reports `Ready` when `IsHealthy` is true and `FailureCount` is below
+`Limits::Attempt::Const` (10), `Degraded` when `IsHealthy` is false or the
+failure count reaches the budget, and `Absent` when no metadata entry exists.
+Idleness is reported separately by `IdleFor` and is not treated as failure.
+`RecordSideCarFailure` increments the counter and evicts at the budget;
+`UpdateSideCarActivity` resets the counter and marks the connection healthy.
 
 ### Diagnostic Logging 🪵
 
 All connection state changes are logged via the `dev_log!` system at
-`Mountain/Source/IPC/DevLog/`:
+`Element/Mountain/Configuration/Source/IPC/DevLog/`:
 
 ```text
 [DEV:Vine] gRPC server listening on [::1]:50051
@@ -899,37 +849,42 @@ All connection state changes are logged via the `dev_log!` system at
 
 ## Protocol Buffer Definitions 📁
 
-### Current Location 📁
+### Locations 📁
 
-Protocol definitions currently reside in consuming components:
+Protocol definitions live in these locations:
 
-| File          | Location                                                                                                                                                           | Purpose                                                                                                |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| `Vine.proto`  | `Element/Vine/Proto/Vine.proto`                                                                                                                                    | Core `Mountain`<->`Cocoon` and renderer `gRPC` services                                                |
-| `Grove.proto` | `Element/Grove/Proto/Grove.proto`                                                                                                                                  | Grove-specific WASM hosting extensions                                                                 |
-| Server impl   | `Element/Mountain/Configuration/Source/Vine/`                                                                                                                      | Rust `gRPC` server (`tonic`, consumes Vine stubs; `RendererService` mounted in `Server/Initialize.rs`) |
-| Client impl   | `Element/Cocoon/Source/Protocol/{Relay,Server}.ts`, `Element/Wind/Source/Service/GrpcChannelClient.ts`                                                             | TypeScript `gRPC` clients (Cocoon<->Mountain and renderer->Mountain)                                   |
-| Route record  | `Element/Mountain/Configuration/Source/Route.rs` (mirrored by Vine `Route.rs`, Wind `Configuration/Route.ts` + `RouteCatalog.ts`, Cocoon `Configuration/Route.ts`) | Single Route/Variant record and R1-R43 catalog; presets, profiles and overlays preserved               |
+| File          | Location                                                                                                                                                                                                                                                        | Purpose                                                                                                                                           |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Vine.proto`  | `Element/Vine/Proto/Vine.proto`                                                                                                                                                                                                                                 | Core `Mountain`<->`Cocoon` and renderer `gRPC` services                                                                                           |
+| `Grove.proto` | `Element/Grove/Proto/Grove.proto`                                                                                                                                                                                                                               | Grove-specific WASM hosting extensions                                                                                                            |
+| Server impl   | `Element/Mountain/Configuration/Source/Vine/`                                                                                                                                                                                                                   | Rust `gRPC` server (`tonic`, consumes Vine stubs; `RendererService` mounted in `Element/Mountain/Configuration/Source/Vine/Server/Initialize.rs`) |
+| Client impl   | `Element/Cocoon/Source/Protocol/Relay.ts`, `Element/Cocoon/Source/Protocol/Server.ts`, `Element/Wind/Source/Service/GrpcChannelClient.ts`                                                                                                                       | TypeScript `gRPC` clients (Cocoon<->Mountain and renderer->Mountain)                                                                              |
+| Route record  | `Element/Mountain/Configuration/Source/Route.rs` (mirrored by `Element/Vine/Configuration/Source/Route.rs`, `Element/Wind/Source/Configuration/Route.ts` + `Element/Wind/Source/Configuration/RouteCatalog.ts`, `Element/Cocoon/Source/Configuration/Route.ts`) | Single Route/Variant record and R1-R43 catalog; presets, profiles and overlays preserved                                                          |
 
 ### Code Generation ⚙️
 
-Rust types are compiled from `.proto` files using `prost` and `tonic-build` at
+Rust types are compiled from `Element/Vine/Proto/Vine.proto` by
+`Element/Vine/Configuration/Build.rs` using `prost` and `tonic-prost-build` at
 compile time:
 
 ```rust
-// Mountain/build.rs  (references Vine element's proto)
-fn main() {
-    tonic_build::configure()
-        .compile(&["../Vine/Proto/Vine.proto"], &["../Vine/Proto"])
-        .expect("Failed to compile protos");
-}
+// Element/Vine/Configuration/Build.rs
+tonic_prost_build::configure()
+    .build_server(true)
+    .build_client(true)
+    .out_dir(&OutDir)
+    .file_descriptor_set_path(OutDir.join("VineDescriptor.bin"))
+    .compile_well_known_types(true)
+    .compile_protos(&["Proto/Vine.proto"], &["Proto"])?;
 ```
 
 The TypeScript side shares one hand-written generic proto3 codec and gRPC
 framing module, `Element/Wind/Source/Transport/Codec.ts` (imported by Cocoon's
-`Protocol/Relay.ts` and `Protocol/Server.ts` as
+`Element/Cocoon/Source/Protocol/Relay.ts` and
+`Element/Cocoon/Source/Protocol/Server.ts` as
 `@codeeditorland/wind/Target/Transport/Codec.js` and by Wind's
-`Service/GrpcChannelClient.ts`); there is no generated TypeScript proto tree.
+`Element/Wind/Source/Service/GrpcChannelClient.ts`); there is no generated
+TypeScript proto tree.
 
 ---
 
@@ -939,15 +894,15 @@ framing module, `Element/Wind/Source/Transport/Codec.ts` (imported by Cocoon's
 routes (R12/R20/R28/R38), where `Vine::Route::Policy` requires a session token,
 TLS (`MOUNTAIN_ENABLE_TLS`) and `LoopbackOnly=false`.
 
-| Aspect        | Implementation                                                              |
-| ------------- | --------------------------------------------------------------------------- |
-| Transport     | TCP loopback by default; `Remote` policy allows non-loopback with TLS       |
-| Auth          | Per-session token (`VINE_AUTH_TOKEN` / `x-vine-auth-token` metadata header) |
-| Encryption    | Optional on loopback, required on `Remote` routes (`MOUNTAIN_ENABLE_TLS`)   |
-| Port binding  | Loopback (`127.0.0.1`) unless the route policy allows remote                |
-| DNS isolation | All non-localhost traffic blocked by `Mist`                                 |
-| Timeout       | 30-second staleness check                                                   |
-| Backpressure  | `gRPC` flow control + bounded channels                                      |
+| Aspect       | Implementation                                                                                 |
+| ------------ | ---------------------------------------------------------------------------------------------- |
+| Transport    | TCP loopback by default; `Remote` policy allows non-loopback with TLS                          |
+| Auth         | Per-session token (`VINE_AUTH_TOKEN` / `x-vine-auth-token` metadata header)                    |
+| Encryption   | Optional on loopback, required on `Remote` routes (`MOUNTAIN_ENABLE_TLS`)                      |
+| Port binding | Loopback (`[::1]`/`127.0.0.1`) unless the route policy allows remote                           |
+| Loopback DNS | Optional `Mist` serves only the explicit `editor.land` zone (`MistDNS=Enabled`); no forwarding |
+| Timeout      | 30-second connect budget and slot-wait ceiling                                                 |
+| Backpressure | `gRPC` flow control + bounded channels                                                         |
 
 ---
 

@@ -1,18 +1,5 @@
 # Workflow Example #6: Creating and Interacting with a Webview Panel
 
-> **Current-state note (2026-12-20):** `Cocoon` is the single-process vanilla
-> extension host from `Rest`; `Mountain` owns the
-> `cocoon:request`/`cocoon:notify` relay and Tauri events; `Wind`/`Sky` render
-> the webview. `Protocol/Reverse.ts` maps `webview.message`, `webview.dispose`,
-> `webview.viewState`, `webview.resolveView` and `webview.deserialize` (restored
-> panels) to the ext-host proxies; the old `$webview:*` shim paths below are
-> historical. Serializer options are forwarded and stored: the Common
-> `RegisterWebviewPanelSerializer` trait method takes `Options: Option<Value>`,
-> `WebviewProvider` records them on the registration and emits them as the
-> `options` key of `sky://webview/registerSerializer` (the ext-host
-> `$registerSerializer(viewType, options)` request supplies them). Details below
-> are historical where they disagree.
-
 **Goal:**
 
 - An extension wants to show a custom user interface, such as a welcome page or
@@ -21,6 +8,15 @@
 - The user interacts with the panel.
 - The user sends messages back to the extension.
 
+> [!NOTE] `Cocoon` is the single-process `Node.js` host of the vanilla VS Code
+> extension host (`extensionHostProcess.js` from `Rest`, using `RPCProtocol`,
+> `MainContext` and `ExtHostContext`). The extension-facing webview API is the
+> stock VS Code API; `Cocoon` relays the ext-host calls to `Mountain` and
+> dispatches the reverse calls in `Protocol/Reverse.ts`. `Mountain` owns the
+> panel state, the `cocoon:request`/`cocoon:notify` relay and the `sky://`
+> events; `Wind` supplies the event names and `Sky` renders the workbench
+> webview panel.
+
 ---
 
 ## Table of Contents 📑
@@ -28,10 +24,11 @@
 1. [Lifecycle Map](#lifecycle-map)
 2. [Message Flow](#message-flow)
 3. [Phase 1: Extension Creates the Webview](#phase-1-extension-creates-the-webview)
-4. [Phase 2: Host Creates the Native Webview](#phase-2-host-creates-the-native-webview)
+4. [Phase 2: Host Creates the Webview](#phase-2-host-creates-the-webview)
 5. [Phase 3: UI Renders the Webview](#phase-3-ui-renders-the-webview)
 6. [Phase 4: Extension Sets Content and Interacts](#phase-4-extension-sets-content-and-interacts)
-7. [Related Documentation](#related-documentation)
+7. [Serializer Registration and Restore](#serializer-registration-and-restore)
+8. [Related Documentation](#related-documentation)
 
 ---
 
@@ -43,18 +40,18 @@ stateDiagram-v2
 
     state Creating {
         [*] --> SendRequest
-        SendRequest --> CreateDTO
-        CreateDTO --> GRPCRequest
-        note right of GRPCRequest: $createWebviewPanel<br/>to Mountain
+        SendRequest --> Relay
+        Relay --> SkyCreate
+        note right of SkyCreate: $createWebviewPanel / $webview:create<br/>emits sky://webview/create
     }
 
-    Creating --> Initialized: Mountain generates<br/>handle and emits event
+    Creating --> Initialized: Sky opens workbench panel<br/>ext-host handle is reused
 
     state Initialized {
         [*] --> ReceiveHandle
-        ReceiveHandle --> CreateWebviewShim
-        CreateWebviewShim --> ReturnToExtension
-        note right of ReturnToExtension: Shim stores handle
+        ReceiveHandle --> OpenPanel
+        OpenPanel --> ReturnToExtension
+        note right of ReturnToExtension: WebviewPanel handle is bound
     }
 
     Initialized --> ContentSet: Extension sets<br/>webview.html
@@ -62,8 +59,8 @@ stateDiagram-v2
 
     state ContentSet {
         [*] --> SetHTML
-        SetHTML --> GRPCSetHTML
-        note right of GRPCSetHTML: $setWebviewHtml<br/>to Mountain
+        SetHTML --> RelaySetHTML
+        note right of RelaySetHTML: $setHtml -> webview.setHtml<br/>emits sky://webview/set-html
     }
 
     ContentSet --> Active: Webview renders HTML
@@ -80,13 +77,12 @@ stateDiagram-v2
     state ReceivingMessages {
         [*] --> UserClicks
         UserClicks --> PostMessage
-        PostMessage --> TauriCommand
-        note right of TauriCommand: mountain webview on-message channel
-        TauriCommand --> GRPCNotify
-        note right of GRPCNotify: $onDidReceiveMessage<br/>to Cocoon
-        GRPCNotify --> FireEvent
+        PostMessage --> CocoonNotify
+        note right of CocoonNotify: cocoon:notify webview.message<br/>with serialized buffers
+        CocoonNotify --> ReverseDispatch
+        ReverseDispatch --> FireEvent
         FireEvent --> ExtensionHandler
-        note right of ExtensionHandler: Extension receives<br/>onDidReceiveMessage
+        note right of ExtensionHandler: ExtHostWebviews.$onMessage<br/>fires onDidReceiveMessage
     }
 
     ReceivingMessages --> Active
@@ -95,9 +91,9 @@ stateDiagram-v2
 
     state Disposed {
         [*] --> Cleanup
-        Cleanup --> RemoveState
-        RemoveState --> NotifyClosed
-        note right of NotifyClosed: gRPC notification
+        Cleanup --> ReverseDispose
+        ReverseDispose --> NotifyClosed
+        note right of NotifyClosed: webview.dispose<br/>ExtHostWebviewPanels.$onDidDisposeWebviewPanel
     }
 
     Disposed --> [*]
@@ -110,35 +106,37 @@ stateDiagram-v2
 ```mermaid
 sequenceDiagram
     participant Ext as Extension<br/>(in Cocoon)
-    participant Cocoon as Cocoon<br/>(Extension Host)
-    participant Mountain as Mountain<br/>(Native Backend)
-    participant Sky as Sky/Wind<br/>(UI)
+    participant Cocoon as Cocoon<br/>(Vanilla Extension Host)
+    participant Mountain as Mountain<br/>(Track + WebviewProvider)
+    participant Sky as Sky/Wind<br/>(Workbench UI)
     participant User as User
 
     Ext->>Cocoon: createWebviewPanel(viewType, title, viewColumn, options)
-    Cocoon->>Mountain: $createWebviewPanel gRPC request
-    Mountain->>Mountain: Generate handle<br/>Store WebviewStateDto in AppState.ActiveWebviews
-    Mountain->>Sky: Emit sky://webview/create
-    Mountain-->>Cocoon: Return handle
-    Cocoon-->>Ext: Return WebviewPanelShim
+    Cocoon->>Mountain: Relay $createWebviewPanel / $webview:create
+    Mountain->>Sky: sky://webview/create {handle, viewType, title, options}
+    Mountain-->>Cocoon: ack
+    Cocoon-->>Ext: Return WebviewPanel
 
     Ext->>Cocoon: Assign panel.webview.html
-    Cocoon->>Mountain: $setWebviewHtml gRPC request
-    Mountain->>Sky: Emit sky://webview/set-html
-    Sky->>User: Render HTML in webview
+    Cocoon->>Mountain: Relay $setHtml / webview.setHtml
+    Mountain->>Sky: sky://webview/set-html {handle, html}
+    Sky->>User: Render HTML in workbench webview
 
-    User->>Sky: Click button<br/>vscode.postMessage
-    Sky->>Mountain: TauriInvoke mountain://webview/on-message
-    Mountain->>Cocoon: $onDidReceiveMessage gRPC notification
-    Cocoon->>Ext: Fire onDidReceiveMessage event
+    User->>Sky: Click button<br/>acquireVsCodeApi().postMessage(...)
+    Sky->>Mountain: MountainIPCInvoke cocoon:notify<br/>webview.message {handle, message, buffers}
+    Mountain->>Cocoon: Reverse call webview.message
+    Cocoon->>Ext: ExtHostWebviews.$onMessage<br/>fires onDidReceiveMessage
 
     alt Extension disposes
-        Ext->>Mountain: Dispose request
+        Ext->>Cocoon: panel.dispose()
+        Cocoon->>Mountain: Relay $disposeWebview / webview.dispose
+        Mountain->>Sky: sky://webview/dispose
     else User closes
-        User->>Mountain: Close webview
+        User->>Sky: Close webview tab
+        Sky->>Mountain: cocoon:notify webview.dispose
     end
-    Mountain->>Mountain: Cleanup and remove state
-    Mountain->>Cocoon: Notify closed over gRPC
+    Mountain->>Cocoon: Reverse call webview.dispose
+    Cocoon->>Ext: ExtHostWebviewPanels.$onDidDisposeWebviewPanel
 ```
 
 ---
@@ -148,54 +146,62 @@ sequenceDiagram
 `Cocoon` owns this phase.
 
 1. **Extension Activation (`Cocoon`).**
-    - **Action:** An extension is activated.
-    - Its `activate()` function runs.
+    - **Action:** An extension is activated in the vanilla extension host.
+    - Its `activate()` function runs inside the single-process `Node.js` host
+      that `Cocoon` starts from `Rest`.
+    - The extension uses the stock `vscode` module; there is no separate
+      `vscode` shim.
 
-2. **`vscode.window.createWebviewPanel()`**
-   (`Cocoon/src/Service/WebviewPanel.ts`).
+2. **`vscode.window.createWebviewPanel()` (`Cocoon`).**
     - **Action:** The extension calls `window.createWebviewPanel(...)`.
     - It provides a `viewType`, a `title`, a `viewColumn`, and `options`.
-    - The `options` include enabling scripts.
-    - The `WebviewPanelProvider` service in `Cocoon` receives the call.
-    - The provider's `CreateWebviewPanel` effect is executed.
+    - The `options` include enabling scripts, forms and local resources.
+    - The vanilla ext-host `ExtHostWebviewPanels` builds the MainThread RPC call
+      `$createWebviewPanel(extension, handle, viewType, initData, showOptions)`.
+    - The call travels through `MainContext` to `Cocoon`'s Relay.
 
-3. **`IPCProvider` (`Cocoon/src/Service/IPC.ts`).**
-    - **Action:** The `CreateWebviewPanel` effect constructs a detailed DTO.
-    - The DTO contains all the panel options.
-    - It contains the extension's ID.
-    - It contains the extension's location on disk, for resolving
-      `localResourceRoots`.
-    - It sends a `$createWebviewPanel` gRPC request to `Mountain` with this DTO.
-    - It awaits a response.
-    - The response is the unique `handle` (ID) for this new webview panel.
+3. **Relay (`Element/Cocoon/Source/Protocol/Relay/Value/MethodTable.ts`).**
+    - **Action:** `Cocoon`'s Relay maps
+      `MainThreadWebviewPanelsShape/$createWebviewPanel` to `$webview:create`.
+    - It sends the call to `Mountain` over the extension-host channel.
+    - The handle is minted by the ext host and reused by the host, so the reply
+      and the workbench panel registry agree.
 
 ---
 
-## Phase 2: Host Creates the Native Webview 🏔️
+## Phase 2: Host Creates the Webview 🏔️
 
 `Mountain` owns this phase.
 
-4. **gRPC Server and Dispatcher** (`Element/Mountain/Configuration/Source/Vine/`
-   and `Configuration/Source/Track/`).
-    - **Action:** The `$createWebviewPanel` request is received.
-    - It is dispatched to the `WebviewProvider` trait implementation on the
-      `MountainEnvironment`.
+4. **Track webview effect
+   (`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Webview/CreateEffect.rs`).**
+    - **Action:** The `$createWebviewPanel` / `$webview:create` arm receives the
+      request.
+    - It projects the MainThread positional arguments into the named payload
+      `Sky` reads: `handle`, `viewType`, `title`, `options`, `iconPath`.
+    - It emits the Tauri event `sky://webview/create`.
+    - For the native webview-window path, `WebviewProvider` performs the
+      host-side work described next.
 
-5. [`WebviewProvider.CreateWebviewPanel()`](https://github.com/CodeEditorLand/Mountain/blob/Current/Source/Environment/WebviewProvider.rs#L206)
-   (`Mountain`).
-    - **Action:** The `CreateWebviewPanel` method is executed on the
-      `MountainEnvironment`.
-    - It generates a unique handle for the new panel, such as a UUID.
-    - It creates a `WebviewStateDto` containing all the options received from
-      `Cocoon`.
-    - It stores the DTO in `AppState.ActiveWebviews`, using the handle as the
-      key.
-    - Crucially, it emits a Tauri event to the `Sky` frontend:
-      `AppHandle.emit("sky://webview/create", { Handle, Title, ... })`.
-    - This command tells the UI layer to physically create a new webview
-      component.
-    - It sends the unique `handle` back to `Cocoon`.
-    - This is the successful response to the gRPC request.
+5. **`WebviewProvider`
+   (`Element/Mountain/Configuration/Source/Environment/Interface/WebviewProvider/Contract/ImplWebviewProvider.rs`).**
+    - **Action:** The `Webview::Provider::Trait` implementation on
+      `MountainEnvironment` owns panel state and lifecycle.
+    - In the native window path, `CreateWebviewPanel` mints a UUID handle,
+      builds a `WebviewStateDTO` with the content and panel options, and stores
+      it in `ApplicationState.Feature.Webviews.ActiveWebviews`.
+    - It creates a Tauri `WebviewWindow` for the panel on the localhost
+      `WebviewHost` URL, installs the `webview-message` listener, and re-serves
+      the cached HTML for the same `(extension, view type)` pair when one
+      exists.
+    - It emits `sky://webview/created` with `{ Handle, Title, ViewType }` and
+      returns the handle.
+    - `SetWebviewHTML` stores the HTML, refreshes the cross-panel cache, and
+      emits `sky://webview/set-html` to the target window. A missing content
+      security policy triggers `ExtHostWebviews$onMissingCsp` on `cocoon-main`.
+    - View-provider and serializer registrations are stored in
+      `ApplicationState.Feature.Webviews.{ViewProviders,Serializers}`; the
+      serializer record keeps the opaque ext-host `options` value.
 
 ---
 
@@ -203,76 +209,129 @@ sequenceDiagram
 
 `Wind` and `Sky` own this phase.
 
-6. **Webview Manager (`Wind`).**
-    - **Action:** A listener in `Wind`, such as one in a
-      `WebviewManagementService`, receives the `sky://webview/create` event from
-      `Mountain`.
-    - It dynamically creates a new `TauriWebviewWindow` or a webview `<iframe>`.
-    - The new component is created within the main window's DOM.
-    - It associates the component with the received `handle`.
-    - This new webview is initially empty.
+6. **Webview bridge
+   (`Element/Sky/Source/Function/Sky/Bridge/InstallWebView.ts`).**
+    - **Action:** The bridge handles `sky://webview/create`.
+    - It reads `handle`, `viewType`, `title`, `options` and `iconPath` from the
+      payload.
+    - When `__CEL_SERVICES__.WebviewPanels` exposes `openWebview`, it opens a
+      real workbench webview panel with origin `webview-panel-${viewType}`.
+    - It stores `{ input, webview }` in `__CEL_WEBVIEW_VIEWS_BY_HANDLE__`, keyed
+      by the extension-host handle.
+    - It wires `onMessage` → `cocoon:notify` `webview.message`, `onWillDispose`
+      → `webview.dispose`, and active-editor changes → `webview.viewState`.
+    - Pending HTML that arrived before the panel existed is replayed.
+    - When the workbench service is unavailable, the bridge keeps a placeholder
+      entry so later `set-html`, title and `postMessage` calls do not throw; the
+      HTML stays cached for a later real panel.
+    - `Wind` owns the `sky://webview/*` event names in
+      `Element/Wind/Source/IPC/SkyEvent.ts`; `Sky` owns the rendering.
 
 ---
 
 ## Phase 4: Extension Sets Content and Interacts 🔄
 
-`Cocoon`, `Mountain`, and `Wind` own this phase.
+`Cocoon`, `Mountain`, `Sky` and `Wind` own this phase.
 
-7. **`WebviewPanelProvider` (`Cocoon`, continued).**
-    - **Action:** The `$createWebviewPanel` gRPC call resolves.
-    - It returns the unique `handle`.
-    - The service creates a `WebviewPanelShim` and a `WebviewShim` instance.
-    - It stores the `handle` in those instances.
-    - It returns the `WebviewPanelShim` to the extension.
+7. **Content assignment (`Cocoon`, continued).**
+    - **Action:** The extension assigns
+      `panel.webview.html = "<h1>Hello World</h1>"`.
+    - The vanilla ext host sends `$setWebviewHtml` through `MainContext`.
+    - `Cocoon`'s Relay forwards it to `Mountain` as `webview.setHtml`.
+    - `Mountain` emits `sky://webview/set-html` with `{ handle, html }` and
+      stores the HTML on the panel state.
 
-8. **Extension Code (`Cocoon`).**
-    - **Action:** The extension now has a `panel` object.
-    - It sets the content by assigning a string of HTML:
-      `panel.webview.html = "<h1>Hello World</h1>";`.
-    - The `set html` accessor in the `WebviewShim` (`Service/Webview.ts`) is
-      triggered.
-    - It sends a `$setWebviewHtml` gRPC request to `Mountain`.
-    - The request includes the `handle` and the HTML string.
+8. **HTML applied in `Sky`
+   (`Element/Sky/Source/Function/Sky/Bridge/InstallWebView.ts`).**
+    - **Action:** The bridge handles `sky://webview/set-html`.
+    - It relays `cel:webview:set-html`, caches the HTML by view id and handle,
+      and applies it through `ApplyHTMLToWebView` to the parked workbench
+      webview.
+    - "Hello World" now appears in the panel.
 
-9. [`WebviewProvider`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/WebviewProvider.rs)
-   (`Mountain`).
-    - **Action:** The `$setWebviewHtml` request is received.
-    - It is dispatched to the WebviewProvider.
-    - The provider looks up the webview in `AppState` using the `handle`.
-    - It emits another Tauri event:
-      `AppHandle.emit("sky://webview/set-html", { Handle, HTML })`.
-
-10. **Webview Manager (`Wind`).**
-    - **Action:** The listener in `Wind` receives the `sky://webview/set-html`
-      event.
-    - It finds the webview component corresponding to the `handle`.
-    - It sets the inner HTML of the webview element or window.
-    - "Hello World" now appears in the UI.
-
-11. **User Interaction (`Wind`, `Mountain`, and `Cocoon`).**
+9. **User interaction (`Sky`, `Mountain`, and `Cocoon`).**
     - **Action:** The user clicks a button inside the webview's HTML.
-    - The button has an `onclick` handler that calls
-      `vscode.postMessage({ command: 'doSomething' })`.
-    - The webview's content script has access to this `vscode` object.
-    - A preload script for that webview provides the object.
-    - This sends a message from the webview to its host, `Wind`.
-    - The `Wind` webview component host sends a Tauri command to the backend:
-      `TauriInvoke("mountain://webview/on-message", { Handle, Message })`.
-    - `Mountain` receives this command.
-    - The handler looks up the webview's owner sidecar, `cocoon-main`, in
-      `AppState`.
-    - `Mountain` sends a `$onDidReceiveMessage` gRPC notification to `Cocoon`.
-    - The notification includes the `handle` and the message payload.
-    - `Cocoon` receives the notification.
-    - The `WebviewPanelProvider` finds the `WebviewShim` for that `handle`.
-    - It fires its `onDidReceiveMessage` event.
+    - The button calls
+      `acquireVsCodeApi().postMessage({ command: 'doSomething' })` in the
+      webview's content script.
+    - The workbench webview raises `onMessage`; `Sky`'s bridge serializes the
+      message, extracting `ArrayBuffer` and typed-array payloads into base64
+      `buffers` and replacing them with `$$vscode_array_buffer_reference$$`
+      placeholders.
+    - `Sky` invokes `MountainIPCInvoke` with `cocoon:notify` and method
+      `webview.message`.
+    - `Mountain` forwards the reverse call to `Cocoon`.
+    - `Cocoon`'s `Protocol/Reverse.ts` dispatches `webview.message` to
+      `ExtHostWebviews.$onMessage(handle, JSON, buffers)`; the base64 buffers
+      are rebuilt as `VSBuffer` entries.
 
-12. **Extension Receives Message (`Cocoon`).**
+10. **Extension receives the message (`Cocoon`).**
     - **Action:** The extension's `panel.webview.onDidReceiveMessage` listener
-      is executed.
+      runs.
     - It receives the `{ command: 'doSomething' }` payload.
     - The communication loop is complete.
-    - The extension can now react to the user's action in the UI.
+    - Extension-to-webview messages take the opposite path: `postMessage`
+      travels through `webview.postMessage`, `Mountain` emits
+      `sky://webview/post-message`, and `Sky` revives the buffers before posting
+      into the workbench webview.
+
+11. **Dispose and view state.**
+    - **Action:** The extension calls `panel.dispose()`, or the user closes the
+      panel.
+    - `Sky` sends `cocoon:notify` `webview.dispose`; `Mountain` forwards it.
+    - `Cocoon`'s `Protocol/Reverse.ts` maps `webview.dispose` to
+      `ExtHostWebviewPanels.$onDidDisposeWebviewPanel(handle)` for panels, or
+      `ExtHostWebviewViews.$disposeWebviewView(handle)` when the payload carries
+      a `viewId`.
+    - `webview.viewState` maps to
+      `ExtHostWebviewPanels.$onDidChangeWebviewPanelViewStates`, converting the
+      1-based `viewColumn` to the 0-based `position`; view payloads map to
+      `ExtHostWebviewViews.$onDidChangeWebviewViewVisibility`.
+    - `webview.resolveView` maps to
+      `ExtHostWebviewViews.$resolveWebviewView(handle, viewId, title, state, cancellationTokenStub)`.
+
+---
+
+## Serializer Registration and Restore 💾
+
+A webview panel serializer lets an extension restore panels after a window
+reload.
+
+1. **Registration (`Cocoon` → `Mountain`).**
+    - The extension calls
+      `vscode.window.registerWebviewPanelSerializer(viewType, serializer)`.
+    - The vanilla ext host sends `$registerSerializer(viewType, options)`.
+    - `Cocoon`'s Relay forwards it to `Mountain`'s Track webview effect.
+    - `Mountain` calls
+      `WebviewProvider.RegisterWebviewPanelSerializer(viewType, providerHandle, sidecar, options)`.
+    - The trait method takes `Options: Option<Value>`; `WebviewProvider` records
+      `{ Handle, Options, Sidecar }` in
+      `ApplicationState.Feature.Webviews.Serializers`.
+    - It emits `sky://webview/registerSerializer` with
+      `{ known, options, previousHandle, providerHandle, sidecar, viewType }`.
+      `known` and `previousHandle` report whether an earlier registration was
+      replaced.
+    - The options are opaque: they are forwarded and stored, not validated or
+      interpreted, and the registration record is process-local.
+
+2. **Resolver registration (`Sky`).**
+    - `Sky`'s `InstallWebView` handles `sky://webview/registerSerializer`.
+    - It registers a `WebviewPanels.registerResolver` reviver for the view type.
+    - `sky://webview/unregisterSerializer` disposes the reviver.
+
+3. **Restore (`Sky` → `Mountain` → `Cocoon`).**
+    - When the workbench restores a saved webview, the reviver mints a panel
+      handle, parks `{ input, webview }` in `__CEL_WEBVIEW_VIEWS_BY_HANDLE__`,
+      and forwards message and dispose notifications to `Cocoon`.
+    - It sends `cocoon:request` `webview.deserialize` with
+      `{ handle, viewType, initData, position }`; `initData.state` is the parsed
+      `Webview.state` saved by the webview.
+    - `Mountain` forwards the request to `Cocoon`.
+    - `Cocoon`'s `Protocol/Reverse.ts` maps `webview.deserialize` to
+      `ExtHostWebviewPanels.$deserializeWebviewPanel(handle, viewType, initData, position)`;
+      `position` defaults to `0`.
+    - The extension's serializer receives the panel and state, and the extension
+      re-renders the content.
 
 ---
 

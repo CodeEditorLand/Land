@@ -1,48 +1,52 @@
 # Rust Infrastructure
 
-> **Current-state note (2026-12-20):** Shared mechanisms live in `Substrate/*`
-> (`Hosted`, `Eliminate`, `Projective`, `Store`, `Compositional`,
-> `Constructive`, `Lower`, ...); composition lives in `Maintain` (including
-> `Maintain::Build::Transaction::Mountain`). `Mountain`'s `Configuration/Build.rs` is a thin
-> Tauri hook. Details below are historical where they disagree.
-
 Every `Rust` component in the **Land** system: the abstract common library, the
 native backend application, the task scheduler, and all supporting `Rust`
 services. These components form the native foundation that the entire editor is
 built upon.
 
+Shared mechanisms live in the `Substrate/` crates (`Hosted`, `Eliminate`,
+`Projective`, `Store`, `Compositional`, `Constructive`, and the other Substrate
+crates); build composition lives in `Maintain` (including
+`Maintain::Build::Transaction::Mountain`). `Mountain`'s
+`Element/Mountain/Configuration/Build.rs` is a thin Tauri hook.
+
 ---
 
-**Table of Contents**
+## Table of Contents 📑
 
 1. [Component Summary](#component-summary)
 2. [Common: Abstract Core Library](#common-abstract-core-library)
 3. [Echo: Work-Stealing Task Scheduler](#echo-work-stealing-task-scheduler)
 4. [Mountain: Native Backend Application](#mountain-native-backend-application)
-5. [Mist: DNS Isolation Server](#mist-dns-isolation-server)
+5. [Mist: Loopback DNS Library](#mist-loopback-dns-library)
 6. [Air: Background Daemon](#air-background-daemon)
 7. [Rest: OXC TypeScript Compiler](#rest-oxc-typescript-compiler)
 8. [SideCar: Vendored Runtime Manager](#sidecar-vendored-runtime-manager)
 9. [Grove: WASM Extension Host](#grove-wasm-extension-host)
-10. [Rust Build Configuration](#rust-build-configuration)
-11. [Related Documentation](#related-documentation)
+10. [Vine: gRPC Protocol Definitions](#vine-grpc-protocol-definitions)
+11. [Rust Build Configuration](#rust-build-configuration)
+12. [Related Documentation](#related-documentation)
 
 ---
 
 ## Component Summary 📋
 
-| Component  | Crate Type     | Edition | Key Dependencies                                                                     | Role                                                                                               |
-| ---------- | -------------- | ------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| `Common`   | Library        | 2024    | tauri, async-trait, serde, thiserror                                                 | Abstract trait definitions, `ActionEffect` system, DTOs                                            |
-| `Echo`     | Library        | 2024    | tokio, crossbeam-deque, `Common`                                                     | Priority work-stealing task scheduler                                                              |
-| `Mountain` | Binary         | 2024    | `Common`, `Echo`, `Mist`, tauri, tonic, portable-pty                                 | Primary `Tauri` application, `gRPC` server                                                         |
-| `Mist`     | Library+Binary | 2024    | hickory-server, ring, tokio, `Common`                                                | Local DNS server for `*.editor.land`                                                               |
-| `Air`      | Binary         | 2024    | tokio, tonic, reqwest, `Common`, `Mist`                                              | Background daemon (updates, indexing, crypto)                                                      |
-| `Rest`     | Binary+Library | 2024    | oxc_allocator, oxc_parser, oxc_transformer, `Common`                                 | `OXC`-based `TypeScript` compiler                                                                  |
-| `Exchange` | Binary+Library | 2024    | `Composite`, `Compositional`, `Hosted`, `Store`, anyhow, clap, syn; `Identity` build | Element-agnostic export registry                                                                   |
-| `SideCar`  | Library        | 2024    | tokio, reqwest, zip, `Common`, `Mist`                                                | Vendored `Node.js` binary manager                                                                  |
-| `Grove`    | Library+Binary | 2024    | `Common`, wasmtime, tonic, clap                                                      | WASM sandbox for WASM-compiled extensions                                                          |
-| `Vine`     | Library        | 2024    | tonic-build, prost, prost-types                                                      | `gRPC` protocol definitions (`Vine.proto`); compiled stubs consumed by `Mountain`, `Cocoon`, `Air` |
+| Component  | Crate Type         | Edition | Key Dependencies                                                                  | Role                                                                                                                  |
+| ---------- | ------------------ | ------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `Common`   | Library            | 2024    | `Composite`, `Compositional`, `Hosted`, `Store`, tauri, async-trait, serde, tokio | Shared contracts, DTOs, error types, telemetry and transport helpers, `EffectSmol` async results                      |
+| `Echo`     | Library            | 2024    | tokio, crossbeam-deque, `Common`                                                  | Priority work-stealing task scheduler                                                                                 |
+| `Mountain` | Binary+Library     | 2024    | `Common`, `Echo`, `Mist`, `Air`, `Vine`, tauri, tokio, tonic, portable-pty        | Primary `Tauri` application, `gRPC` server                                                                            |
+| `Mist`     | Library            | 2024    | `Common`, optional hickory-server, hickory-proto, tokio, reqwest                  | Opt-in loopback DNS for the explicit `editor.land` zone                                                               |
+| `Air`      | Binary+Library     | 2024    | tokio, tonic, reqwest, `Common`, optional `Mist`                                  | Background daemon (updates, indexing, crypto)                                                                         |
+| `Rest`     | Binary+Library     | 2024    | oxc_allocator, oxc_parser, oxc_transformer, `Common`                              | `OXC`-based `TypeScript` compiler                                                                                     |
+| `Exchange` | Binary+Library     | 2024    | `Composite`, `Compositional`, `Hosted`, `Store`, `Syntactic`, anyhow, clap        | Element-agnostic export registry                                                                                      |
+| `Maintain` | Binary+Library     | 2024    | `Composite`, `Common`, `Compositional`, `Hosted`, `Identity`, `Store`, clap       | Build, update, format, codegen and repository CLI                                                                     |
+| `Water`    | Library+Binary     | 2024    | `Core`, `Emit`, `Hosted`, `Surface`, `Schema`, `Policy`, clap, git2, redb         | Surface-table generation pipeline                                                                                     |
+| `Cache`    | Library            | 2024    | `Common`, `Composite`, `Lexeme`, `Store`, bbtree, moka, memmap2                   | Process-wide caching primitives                                                                                       |
+| `SideCar`  | Library+3 Binaries | 2024    | `Common`, `Composite`, `Hosted`, `Lexeme`, clap, reqwest, tokio, zip              | Vendored `Node.js` binary manager (`Download`, `SideCar`, `SideCarServe`)                                             |
+| `Grove`    | Library+Binary     | 2024    | `Common`, wasmtime, tonic, clap                                                   | WASM sandbox for WASM-compiled extensions                                                                             |
+| `Vine`     | Library            | 2024    | tonic-build, prost, prost-types                                                   | `gRPC` protocol definitions (`Element/Vine/Proto/Vine.proto`); compiled stubs consumed by `Mountain`, `Cocoon`, `Air` |
 
 ### Dependency Graph 🗺️
 
@@ -53,10 +57,12 @@ graph TB
     Common --> Rest[Rest]
     Common --> SideCar[SideCar]
     Common --> Grove[Grove]
+    Common --> Air
     Echo --> Mountain[Mountain<br/>Tauri App, gRPC Host]
-    Mist --> Mountain
+    Mist -.->|optional| Mountain
+    Mist -.->|optional| Air
     Rest --> Mountain
-    SideCar --> Mountain
+    SideCar -.->|build time| Mountain
     Grove --> Mountain
     Vine[Vine<br/>gRPC proto definitions] --> Mountain
     Vine --> Air
@@ -67,94 +73,100 @@ graph TB
 
 ## Common: Abstract Core Library 📚
 
-The `Common` crate is the architectural foundation of **Land**'s native backend.
-It is a pure abstract library with no concrete implementations -- it defines
-what the system can do, not how.
+The `Common` crate is the shared contract layer of **Land**'s native backend. It
+declares what the system can do, not how: contracts, DTOs, error types,
+transport and telemetry helpers. Concrete hosts implement its traits.
 
 ### Trait Architecture 🧩
 
-Every application capability is defined as an async trait:
+Every application capability is defined as an async trait. The filesystem read
+contract is split from the write contract so read-only consumers depend on read
+capability alone:
 
 ```rust
 #[async_trait]
-pub trait FileSystem: Send + Sync {
-    async fn read_file(&self, path: &Path) -> Result<Vec<u8>, CommonError>;
-    async fn write_file(&self, path: &Path, content: &[u8]) -> Result<(), CommonError>;
-    async fn stat(&self, path: &Path) -> Result<FileStat, CommonError>;
-    async fn read_dir(&self, path: &Path) -> Result<Vec<DirEntry>, CommonError>;
-    async fn create_dir(&self, path: &Path) -> Result<(), CommonError>;
-    async fn remove_file(&self, path: &Path) -> Result<(), CommonError>;
-    async fn rename(&self, from: &Path, to: &Path) -> Result<(), CommonError>;
-    async fn copy(&self, from: &Path, to: &Path) -> Result<(), CommonError>;
-    async fn watch(&self, path: &Path) -> Result<FileWatcher, CommonError>;
+pub trait Trait: Environment::Trait + Send + Sync {
+    async fn ReadFile(&self, Path: &PathBuf) -> Result<Vec<u8>, Common::Enum>;
 }
 ```
+
+The contract lives at
+`Element/Common/Configuration/Source/Workbench/FileSystem/Contract/Reader.rs`;
+`Writer`, `Watcher` and `Provider` are sibling contracts in the same module.
 
 ### Defined Service Interfaces 🧩
 
-| Trait                 | Domain              | Methods                                                        |
-| --------------------- | ------------------- | -------------------------------------------------------------- |
-| `FileSystem`          | File operations     | read, write, stat, readdir, mkdir, remove, rename, copy, watch |
-| `Configuration`       | Settings management | get, set, has, inspect, onDidChange, keys                      |
-| `Terminal`            | PTY management      | create, write, resize, onData, onExit, list                    |
-| `Clipboard`           | System clipboard    | read, write, readText, writeText, hasFormat                    |
-| `Dialog`              | Native dialogs      | open, save, message, input                                     |
-| `Window`              | Window management   | show, focus, maximize, minimize, close, isMaximized            |
-| `ExtensionManagement` | Extension lifecycle | scan, install, uninstall, list, getManifest                    |
-| `Process`             | Child process       | spawn, kill, onExit, list, exec                                |
-| `Storage`             | Key-value storage   | get, set, delete, list, clear, onDidChange                     |
-| `SecretStorage`       | OS keychain         | get, set, delete, onDidChange                                  |
-| `Search`              | File/text search    | search, findInFile, replace                                    |
+| Contract                                                                                              | Domain                    | Methods                                                                    |
+| ----------------------------------------------------------------------------------------------------- | ------------------------- | -------------------------------------------------------------------------- |
+| `FileSystem::{Reader,Writer,Watcher,Provider}`                                                        | File operations           | read, write, stat, read directory, create, delete, rename, copy, watch     |
+| `Configuration::{Provider,Inspector}`                                                                 | Settings management       | get, inspect, update, onDidChange                                          |
+| `Terminal::Provider`                                                                                  | PTY management            | create, sendText, dispose, show, hide, process id, resize                  |
+| `UserInterface::Provider`                                                                             | Native dialogs            | showMessage, showOpenDialog, showSaveDialog, showQuickPick, showInputBox   |
+| `Window`                                                                                              | Window/editor surface     | active editor, visible editors, tabs, window state, color theme, terminals |
+| `ExtensionManagement`                                                                                 | Extension discovery       | scan, getExtensions, getExtension                                          |
+| `Storage::Provider`                                                                                   | Key-value storage         | get, update, get all, set all, sync payload                                |
+| `Secret::Provider`                                                                                    | OS keychain               | get, store, delete                                                         |
+| `Search`                                                                                              | Workspace search          | text search                                                                |
+| `Command::Executor`                                                                                   | Command execution         | execute                                                                    |
+| `Authentication`, `Chat`, `Comments`, `Debug`, `Decoration`, `Diagnostic`, `Document`, `CustomEditor` | Extension-facing services | provider registration, session, diagnostics, document and editor contracts |
 
-### ActionEffect System ⚡
+### Effect System ⚡
 
-`Common` defines the `ActionEffect` declarative system -- a sealed enum of all
-possible effects that the extension host can request:
+`Common` carries both a Rust effect type and the TypeScript `EffectSmol`
+async-result helpers. The Rust `Runtime::Effect::Action::Struct` wraps an
+asynchronous operation as a first-class value:
 
 ```rust
-pub enum ActionEffect {
-    ReadFile { path: PathBuf },
-    WriteFile { path: PathBuf, content: Vec<u8> },
-    OpenDialog { options: DialogOptions },
-    ExecuteCommand { command: String, args: Vec<String> },
-    CreateTerminal { name: String, shell_path: Option<PathBuf> },
-    // ... 80+ effect variants
+pub struct Struct<TCapability, TError, TOutput> {
+    pub Function: Arc<
+        dyn Fn(TCapability) -> Pin<Box<dyn Future<Output = Result<TOutput, TError>> + Send>>
+            + Send
+            + Sync,
+    >,
 }
 ```
 
-Effects flow: **Cocoon (extension host)** --`gRPC`--> **Mountain** --execute-->
-**result** --`gRPC`--> **Cocoon**
+`EffectSmol` (`Element/Common/Configuration/Source/EffectSmol.ts`) models an
+async result as `Async<T, E>`, with `succeed`, `fail`, `from`, `try`, `map`,
+`flatMap`, `catch`, `timeout`, `abortable` and `sleep` helpers:
 
-This allows extensions to request native operations without knowing whether the
-implementation runs in `Rust`, `Node.js`, or `WASM`.
+```ts
+export type Async<T, E extends string = string> = AsyncResult<T, E>;
+
+export { default as Async } from "./EffectSmol/Value/Async.js";
+```
+
+Effects flow: **Cocoon (extension host)** --`gRPC` `Relay`--> **Mountain**
+--execute contract--> **result** --`gRPC`--> **Cocoon**. Extensions request
+native operations without knowing whether the implementation runs in `Rust`,
+`Node.js`, or `WASM`.
 
 ### Data Transfer Objects 📦
 
 `Common` defines DTOs shared across all components:
 
-| DTO                   | Fields                                                  | Used By                        |
-| --------------------- | ------------------------------------------------------- | ------------------------------ |
-| `InitData`            | Workspace info, extension manifests, configuration      | `Mountain` -> `Cocoon` startup |
-| `FileStat`            | path, type (file/dir/symlink), size, mtime, permissions | All file operations            |
-| `TerminalOptions`     | name, shellPath, cwd, env, cols, rows                   | Terminal creation              |
-| `ExtensionManifest`   | id, version, publisher, activationEvents, contributes   | Extension management           |
-| `ConfigurationTarget` | Global, Workspace, WorkspaceFolder                      | Configuration operations       |
-| `SearchOptions`       | pattern, include, exclude, maxResults, contextLines     | Search operations              |
+| DTO                                               | Fields                                                  | Used By                     |
+| ------------------------------------------------- | ------------------------------------------------------- | --------------------------- |
+| `Configuration::DTO::Target`                      | Global, Workspace, WorkspaceFolder targets              | Configuration operations    |
+| `FileSystem::DTO::Stat`                           | path, type (file/dir/symlink), size, mtime, permissions | All file operations         |
+| `Workspace::DTO::Folder::WorkspaceFolder`         | URI, Name, Index                                        | Workspace folder management |
+| `Workspace::DTO::Search::SearchOptions`           | Folder, Includes, Excludes, ignore-file flags           | Search operations           |
+| `Terminal::ShellIntegration::DTO::ShellExecution` | command line, cwd, exit code                            | Terminal shell integration  |
+| `Debug::DTO::Session::DebugSession`               | session identity, configuration, parent session         | Debug session management    |
 
-### CommonError 🔬
+### Common Error Type 🔬
 
-A unified error type covering all failure modes:
+`Error::Common::Enum` is the shared error type for every contract:
 
 ```rust
-pub enum CommonError {
-    NotFound(String),
-    PermissionDenied(String),
-    IOError(std::io::Error),
-    ParseError(String),
-    ProtocolError(String),
-    Timeout(String),
-    Unsupported(String),
-    Internal(String),
+pub enum Enum {
+    FileSystemIO { Path: PathBuf, Description: String },
+    FileSystemNotFound(PathBuf),
+    FileSystemPermissionDenied { Path: PathBuf, Reason: String },
+    ConfigurationUpdate { Key: String, Description: String },
+    NotImplemented { FeatureName: String },
+    // ... filesystem, configuration, command, language-provider,
+    // test, TreeView/Webview, secret, serialization and catch-all variants
 }
 ```
 
@@ -201,20 +213,22 @@ graph TB
 
 ### Usage in Mountain 💻
 
+**`Echo scheduler usage in Mountain`**
+
 ```rust
-// Mountain uses Echo for all async work
-let scheduler = Echo::new()
-    .with_worker_count(num_cpus::get())
-    .build();
+// Mountain builds one scheduler and submits work by priority.
+let scheduler = Echo::Scheduler::Builder::Struct::Create()
+    .WithWorkerCount(num_cpus::get())
+    .Build();
 
 // High-priority: user-facing operations
-scheduler.spawn_high(handle_user_input()).await;
+scheduler.Submit(handle_user_input(), Echo::Task::Priority::Enum::High);
 
 // Normal: file operations
-scheduler.spawn(read_file(path)).await;
+scheduler.Submit(read_file(path), Echo::Task::Priority::Enum::Normal);
 
 // Low: background indexing
-scheduler.spawn_low(index_workspace(workspace)).await;
+scheduler.Submit(index_workspace(workspace), Echo::Task::Priority::Enum::Low);
 ```
 
 ---
@@ -231,17 +245,24 @@ application state, and orchestrates sidecar processes.
 Element/Mountain/Configuration/Source/
     +-- Binary/
     |   +-- Main/
-    |       +-- Entry.rs        - Application entry point (fn main)
-    |       +-- Setup.rs        - Tauri Builder setup hook
-    |       +-- EventLoop.rs    - Tauri event loop integration
+    |   |   +-- Entry.rs        - Application entry point
+    |   |   +-- Entry/          - boot parse, state preparation, window build
+    |   |   +-- AppLifecycle/   - setup hook, services, close, window lifecycle
+    |   +-- Build/              - Tauri builder, localhost plugin, telemetry constants
+    |   +-- IPC/                - Tauri command registrations
+    |   +-- Service/            - Air startup and configuration initialization
+    |   +-- Shutdown/           - scheduler shutdown and service teardown
     |
     +-- Environment/
-    |   +-- Rs/
-    |       +-- Config.rs       - Configuration loading and initialization
-    |       +-- Environment.rs   - MountainEnvironment implementing Common traits
+    |   +-- Core/               - configuration and environment provider
+    |   +-- Language/           - LanguageFeatureProvider
+    |   +-- Workspace/          - workspace and filesystem provider
+    |   +-- Interface/          - environment contracts
+    |   +-- Runtime/            - runtime environment helpers
+    |   +-- Transport/          - transport helpers
     |
-    +-- AppState.rs             - Central application state struct
-    +-- AppRuntime.rs           - Effect execution engine
+    +-- ApplicationState/       - central state, DTOs, extension scanner
+    +-- RunTime/                - ApplicationRunTime, Execute, Shutdown
     |
     +-- Vine/
     |   +-- Server.rs           - gRPC server module index
@@ -253,16 +274,21 @@ Element/Mountain/Configuration/Source/
     |
     +-- ProcessManagement/
     |   +-- CocoonManagement.rs - Cocoon sidecar lifecycle
-    |   +-- AirManagement.rs    - Air sidecar lifecycle
+    |   +-- ServerManagement.rs - vanilla Node server lifecycle
     |   +-- InitializationData.rs - Startup payload construction
     |
-    +-- Handler/ (Tauri commands)
-    |   +-- Commands/           - Tauri command registrations
-    |   +-- Events/             - Tauri event emitters
+    +-- IPC/
+    |   +-- WindServiceHandlers/ - MountainIPCInvoke handlers
+    |   +-- DevLog/              - dev-log and OTLP span emission
+    |   +-- ChannelServer/       - channel server
+    |   +-- TauriIPCServer/      - Tauri IPC server
     |
     +-- ExtensionManagement/   - Extension scanning and lifecycle
+    +-- Track/                 - GenericRequest effect dispatch
+    +-- RPC/                   - CocoonService and typed handlers
+    +-- Shim/                  - SwallowMap and shim gate
+    +-- Tile.rs                - manual surface tiles
     +-- LandFixTier.rs         - Runtime tier banner
-    +-- LandFixSystem/         - Structured diagnostics
 ```
 
 ### Application Startup 🚀
@@ -272,9 +298,9 @@ sequenceDiagram
     participant Main as fn main
     participant Builder as Tauri::Builder
     participant Setup as .setup hook
-    participant AppState as AppState
+    participant AppState as ApplicationState
     participant Env as MountainEnvironment
-    participant Runtime as AppRuntime
+    participant Runtime as ApplicationRunTime
     participant Background as Background task
     participant Config as Configuration
     participant Ext as ExtensionManagement
@@ -285,7 +311,7 @@ sequenceDiagram
     Builder->>Setup: .setup()
     Setup->>AppState: Create AppState
     Setup->>Env: Create MountainEnvironment (implements Common traits)
-    Setup->>Runtime: Create AppRuntime (wrapping Echo)
+    Setup->>Runtime: Create ApplicationRunTime (wrapping Echo)
     Setup->>Background: Spawn tokio background task
     Background->>Config: 1. InitializeConfiguration()
     Config-->>AppState: Settings loaded
@@ -294,133 +320,144 @@ sequenceDiagram
     Background->>Vine: 3. Vine::server::Initialize()
     Vine-->>Background: gRPC server on port 50051
     Background->>Cocoon: 4. InitializeCocoon()
-    Cocoon->>Cocoon: Spawn node bootstrap-fork.js
-    Cocoon-->>Background: $initialHandshake notification
-    Background->>Cocoon: Send initExtensionHost with InitData
+    Background->>Cocoon: Spawn Node with Cocoon/Target/Bootstrap/Implementation/Cocoon/Main.js
+    Cocoon->>Cocoon: Start gRPC server on port 50052 and import extensionHostProcess.js in-process
+    Cocoon->>Cocoon: Ready → Initialized → RPC handshake with LAND_INIT_DATA_FILE
+    Background->>Cocoon: Connect Vine client (ConnectToSideCar)
     Cocoon-->>Background: Extension host initialized
     Background-->>Main: System ready for user interaction
 ```
 
 ### Tauri Command Registration 💻
 
-`Mountain` registers `Tauri` commands in `Handler/Commands/`. Each command maps
-to a `Rust` function that:
+`Mountain` registers `Tauri` commands in
+`Element/Mountain/Configuration/Source/Binary/Main/Entry/Window.rs` and the
+`Element/Mountain/Configuration/Source/Binary/IPC/` modules. The primary
+renderer entry point is `MountainIPCInvoke`, which receives `{ method, params }`
+and routes through
+`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs`
+to subsystem handlers; typed commands such as `MountainProvideHover` remain
+registered for direct calls. Each command maps to a `Rust` function that:
 
 1. Receives typed parameters from the `Tauri` invoke JSON
 2. Performs the operation using `Common` trait implementations
 3. Returns a typed result (or error)
 
+**`Element/Mountain/Configuration/Source/Command/LanguageFeature/Commands/MountainProvideHover.rs`**
+
 ```rust
-#[tauri::command]
-async fn read_file(path: String, state: State<'_, AppState>) -> Result<Vec<u8>, String> {
-    let fs = state.file_system();
-    fs.read_file(Path::new(&path)).await.map_err(|e| e.to_string())
+#[command]
+pub async fn MountainProvideHover(
+    application_handle: AppHandle<Wry>,
+    uri: String,
+    position: Value,
+) -> Result<Value, String> {
+    Hover::ProvideHoverImpl(application_handle, uri, position).await
 }
 ```
 
 ### Process Management ⚙️
 
-`ProcessManagement/` handles the lifecycle of sidecar processes:
+`Element/Mountain/Configuration/Source/ProcessManagement/` handles the lifecycle
+of sidecar processes:
 
 **Cocoon Management:**
 
-- Constructs the sidecar environment (`PATH`, `VSCODE_PARENT_PID`, tier env
-  vars)
-- Spawns `Node.js` with `bootstrap-fork.js` entry point
-- Monitors process health (heartbeat via `gRPC`)
-- Restarts on crash (configurable max restart count)
+- Writes the runtime `CocoonInitData.json` payload and passes
+  `LAND_INIT_DATA_FILE` to the sidecar
+- Constructs the child environment (`PATH`, `VSCODE_PARENT_PID`,
+  `LAND_EXTHOST_SOCKET`, gRPC ports, tier env vars)
+- Spawns `Node.js` with `Cocoon/Target/Bootstrap/Implementation/Cocoon/Main.js`
+- Connects the Vine client to `127.0.0.1:50052` with a 30 s connect budget
+- Monitors process health every 5 s and restarts on crash up to the
+  `MaxRestartAttempts` ceiling (5)
 - Sends `SIGTERM` on application shutdown
 
-**Air Management:**
+**Air startup:**
 
-- Spawns the `Air` binary as a persistent background process
-- Connects via `gRPC` on port `50053`
-- Monitors health and resource usage
-- Coordinates update downloads and verification
+- `Element/Mountain/Configuration/Source/Binary/Service/AirStart.rs` resolves
+  the `Air` binary and spawns it detached with `AIR_GRPC_ADDRESS`,
+  `AIR_GRPC_BIND_ADDRESS` (`[::1]:50053`) and `AIR_LOG_DIR`
+- Reaps the child and connects via Vine as `air-main`
+- Runs under the optional `AirIntegration` feature; `Air` is non-essential, so
+  spawn or connect failures degrade to logged warnings
+
+**Vanilla Node server:**
+
+- `Element/Mountain/Configuration/Source/ProcessManagement/ServerManagement.rs`
+  resolves `Rest/Target/Microsoft/VSCode/serve.js`, picks a loopback port,
+  spawns `node serve.js --start-server`, waits for health and stops the child on
+  shutdown
 
 ### Extension Scanner Cache 📦
 
-Extension scanning is a two-path process that avoids the ~1200 ms cold-disk scan
-on every boot:
+Extension scanning uses a cache-first, two-path process:
 
-| File                                                                      | Role                                                                                    |
-| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `ApplicationState/Internal/ExtensionScanner/LoadFromCache.rs`             | Reads `extensions.manifest.json` pre-baked at build time; returns descriptors in <50 ms |
-| `ApplicationState/Internal/ExtensionScanner/ScanAndPopulateExtensions.rs` | Tries cache first; falls back to live scan using `join_all` parallel directory walks    |
+| File                                                                                                            | Role                                                                                                                                             |
+| --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Element/Mountain/Configuration/Source/ApplicationState/Internal/ExtensionScanner/LoadFromCache.rs`             | Reads a runtime `extensions.manifest.json` from the binary directory or the Resources directory; returns descriptors in under 50 ms when present |
+| `Element/Mountain/Configuration/Source/ApplicationState/Internal/ExtensionScanner/ScanAndPopulateExtensions.rs` | Tries the cache first; falls back to a live scan using `join_all` parallel directory walks                                                       |
 
-**Cache pre-bake:** `Maintain/Build/Manifest/PreBake.ts` ran from
-`tauri.conf.json` `beforeBundleCommand` and wrote a single JSON blob
-(`extensions.manifest.json`) covering all bundled extension roots. Running from
-`beforeBundleCommand` ensured the cache was produced in all build paths, not
-only via `Maintain Build`.
+`beforeBundleCommand` in `Element/Mountain/tauri.conf.json` is empty, so the
+cache is not pre-baked at build time. When an `extensions.manifest.json` blob is
+present it is loaded; otherwise the scanner falls through to the live parallel
+scan.
 
-> [!IMPORTANT]
->
-> On `Current`, `Maintain/Build/Manifest/PreBake.ts` was removed in commit
-> `05dae21d6`, and `beforeBundleCommand` in `Element/Mountain/tauri.conf.json`
-> is now empty. The cache readers
-> `ApplicationState/Internal/ExtensionScanner/LoadFromCache.rs` and
-> `ApplicationState/Internal/ExtensionScanner/ScanAndPopulateExtensions.rs`
-> remain in the tree and still name the former script in their comments. When an
-> `extensions.manifest.json` blob is present it is loaded; otherwise the scanner
-> falls through to the live parallel scan described above.
-
-**Cache freshness:** Dev-binary caches expire after 24 hours; bundled (`.app`)
-caches skip the staleness check entirely - they were written at build time and
-are always consistent with the bundled extensions.
+**Cache freshness:** Dev-binary caches expire after 24 hours; bundled caches
+skip the staleness check.
 
 **User extension supplement:** On a cache hit, `ScanAndPopulateExtensions`
 additionally live-scans user-writable paths (`~/.fiddee/extensions`,
 `~/.land/extensions`) so VSIX-installed extensions are not hidden by the
-pre-bake. Found entries overwrite same-ID cache entries, matching VS Code
+manifest. Found entries overwrite same-ID cache entries, matching VS Code
 semantics where an installed VSIX shadows a built-in of the same identifier.
 
-**Per-TypeFilter cache:** `ExtensionsGetInstalled.rs` uses a per-TypeFilter
-`OnceLock` so repeated calls for the same filter type are served from an
-in-process cache after the first resolution.
+**Per-TypeFilter cache:**
+`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/Extensions/ExtensionsGetInstalled.rs`
+uses a per-TypeFilter `OnceLock` so repeated calls for the same filter type are
+served from an in-process cache after the first resolution.
 
 ### Encryption Provider 🔑
 
 Mountain implements VS Code's `EncryptionMainService` contract via three files
-in `IPC/WindServiceHandlers/Encryption/`:
+in
+`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Encryption/`:
 
-| File         | IPC method           | Purpose                                                                                                                                                                                                                                          |
-| ------------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Key.rs`     | (shared)             | Derives a machine-stable 256-bit key: `SHA-256("Land-Encryption-v1" ++ machine_UUID)` via `ring`. Cached in a process-wide `OnceLock`. Reads hardware UUID from `ioreg` (macOS), `/etc/machine-id` (Linux), or Registry `MachineGuid` (Windows). |
-| `Encrypt.rs` | `encryption:encrypt` | AES-256-GCM encryption. Generates a 12-byte random nonce per call; returns `base64(<nonce><ciphertext+tag>)`.                                                                                                                                    |
-| `Decrypt.rs` | `encryption:decrypt` | Reverses encrypt: base64-decode, split nonce, AES-256-GCM open. Returns empty string on corrupt input rather than crashing.                                                                                                                      |
+| File                                                                                         | IPC method           | Purpose                                                                                                                                                                                                                                          |
+| -------------------------------------------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Encryption/Key.rs`     | (shared)             | Derives a machine-stable 256-bit key: `SHA-256("Land-Encryption-v1" ++ machine_UUID)` via `ring`. Cached in a process-wide `OnceLock`. Reads hardware UUID from `ioreg` (macOS), `/etc/machine-id` (Linux), or Registry `MachineGuid` (Windows). |
+| `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Encryption/Encrypt.rs` | `encryption:encrypt` | AES-256-GCM encryption. Generates a 12-byte random nonce per call; returns `base64(<nonce><ciphertext+tag>)`.                                                                                                                                    |
+| `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Encryption/Decrypt.rs` | `encryption:decrypt` | Reverses encrypt: base64-decode, split nonce, AES-256-GCM open. Returns empty string on corrupt input rather than crashing.                                                                                                                      |
 
 Used by `Cocoon`'s `context.secrets` API so extension credentials and auth
 tokens are stored encrypted at rest on the host filesystem.
 
-### Boot Performance ⚡
+### Boot Path ⚡
 
-Key optimizations applied to Mountain's startup path:
+Mountain's boot path uses these mechanisms:
 
-| Optimization                      | Before           | After                                 |
-| --------------------------------- | ---------------- | ------------------------------------- |
-| Extension scan (bundled build)    | ~1200 ms         | <50 ms                                |
-| Extension scan (live fallback)    | sequential scan  | parallel `join_all`                   |
-| Boot-path polling loops (8 files) | `sleep` loops    | `tokio::sync::Notify` / channel-drain |
-| Storage writes (debounced 100 ms) | 50+ per session  | 1 disk write                          |
-| Nonce generation (`SystemTime`)   | syscall per call | atomic counter                        |
-
-All eight boot-path `sleep` loops were replaced with `tokio::sync::Notify` or
-channel-drain patterns: `ExtensionsGetInstalled`, `WaitForClientConnection`,
-`LifecycleWhenPhase`, `DecorationTypeLifecycle`, `ProgressReport`,
-`RegisterCommand`, `EnqueueTreeViewEmit`, and the menubar debounce in
-`WindServiceHandlers`.
+| Path                           | Mechanism                                                                                                                                                                                                                                                    |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Extension scan (bundled build) | `extensions.manifest.json` cache read; under 50 ms when present                                                                                                                                                                                              |
+| Extension scan (live fallback) | parallel `join_all` directory walks                                                                                                                                                                                                                          |
+| Boot-path waits                | `tokio::sync::Notify` / channel-drain in `ExtensionsGetInstalled`, `WaitForClientConnection`, `LifecycleWhenPhase`, `DecorationTypeLifecycle`, `ProgressReport`, `RegisterCommand`, `EnqueueTreeViewEmit`, and the menubar debounce in `WindServiceHandlers` |
+| Storage writes                 | debounced 100 ms; one disk write per burst                                                                                                                                                                                                                   |
+| Nonce generation               | atomic counter                                                                                                                                                                                                                                               |
 
 ---
 
-## Mist: DNS Isolation Server 🌐
+## Mist: Loopback DNS Library 🌐
 
-`Mist` runs a local Hickory DNS server authoritative for the `editor.land` zone.
-It provides network isolation for sidecar processes.
+`Mist` is a library-only Element with no binary target. Its `DNS` and
+`WebSocket` Cargo features are off by default; starting the loopback DNS server
+requires the `DNS` feature and the runtime `MistDNS=Enabled` gate (also `1`,
+`true` or `On`). `Mountain` and `Air` depend on `Mist` optionally for network
+isolation.
 
 ### DNS Zone Configuration 🌐
 
-`Element/Mist/Configuration/Source/Zone.rs` builds the records for the `editor.land` zone:
+`Element/Mist/Configuration/Source/Zone/Record.rs` builds the SOA, NS and A
+records for `editor.land.` with TTL 300:
 
 ```dns
 editor.land.           IN SOA  ns1.editor.land. hostmaster.editor.land. (
@@ -431,37 +468,39 @@ editor.land.           IN SOA  ns1.editor.land. hostmaster.editor.land. (
     3600       ; minimum TTL
 )
 editor.land.           IN NS   ns1.editor.land.
+editor.land.           IN A    127.0.0.1
 ns1.editor.land.       IN A    127.0.0.1
-editor.editor.land.    IN A    127.0.0.1
-www.editor.land.       IN A    127.0.0.2
-localhost.editor.land. IN A    127.0.0.3
-sidecar.editor.land.   IN A    127.0.0.4
-cocoon.editor.land.    IN A    127.0.0.5
+editor.editor.land.    IN A    127.0.0.0
+www.editor.land.       IN A    127.0.0.1
+localhost.editor.land. IN A    127.0.0.2
+sidecar.editor.land.   IN A    127.0.0.3
+cocoon.editor.land.    IN A    127.0.0.4
 ```
 
-All records point into the `127.0.0.0/8` loopback block, so sidecar processes
-resolve these names only to the local host. There is no wildcard `*.editor.land`
-record; the five listed subdomains and the apex are explicit.
+The zone is explicit: only the apex and the listed subdomains have A records;
+there is no wildcard. All addresses are loopback.
 
-### Forward Allowlisting 🛡️
+### Query Boundary 🛡️
 
-`Element/Mist/Configuration/Source/ForwardSecurity.rs` supplies the default forward allowlist.
-Queries for names inside `editor.land` are answered by the local zone; other
-names pass through this allowlist.
+`Element/Mist/Configuration/Source/ForwardSecurity.rs` documents the boundary.
+`Server::Build` upserts exactly one authoritative `editor.land.` handler, so:
 
-| Domain               | Purpose             | Status                |
-| -------------------- | ------------------- | --------------------- |
-| `update.editor.land` | Application updates | Forwarded to upstream |
-| All other domains    | Any other purpose   | Return `REFUSED`      |
+| Query                         | Answer                 |
+| ----------------------------- | ---------------------- |
+| In-zone name with a record    | Authoritative A record |
+| In-zone name without a record | `NXDOMAIN`             |
+| Out-of-zone name              | `REFUSED`              |
+| Zone transfer (AXFR)          | Denied                 |
+| DNSSEC                        | Not provided           |
 
-The shipped allowlist authorizes one forwarded domain. A query for any other
-external name is refused rather than answered with `NXDOMAIN`.
+There is no allowlist and no upstream forwarder. The `Resolver::Loopback`
+implementation answers `*.editor.land` with `127.0.0.1` and yields no address
+for any other name.
 
 ### DNSSEC 🔐
 
-`Mist` supports DNSSEC with ECDSA P-256 signing for the `editor.land` zone.
-Signing keys are produced on first run and cached in the application data
-directory.
+`Mist` does not sign the `editor.land` zone: records are plain rdata and no
+`RRSIG` or `DNSKEY` is produced.
 
 ---
 
@@ -481,8 +520,9 @@ services that would degrade UI performance if run in the main process.
 | Asset Downloader | `gRPC`   | `50053` | Background download of extension assets                      |
 
 The `Air` binary exposes `Start`, `Status`, `Restart`, `Config`, `Metrics`,
-`Logs` and `Debug` verbs. `Configuration/` loads TOML with schema validation,
-env overrides and hot reload; `Logging/` adds structured entries, rotation and
+`Logs` and `Debug` verbs. `Element/Air/Configuration/Source/Configuration` loads
+TOML with schema validation, env overrides and hot reload;
+`Element/Air/Configuration/Source/Logging` adds structured entries, rotation and
 sensitive-data filtering. Health checks use `HealthCheckConfig` thresholds (30 s
 interval, 100 history records, 3 consecutive failures, 5000 ms response, auto
 recovery on, 60 s recovery timeout) and four degradation levels.
@@ -495,7 +535,7 @@ when called.
 ```text
 Mountain starts
     |
-    +---> AirManagement spawns Air binary
+    +---> Binary/Service/AirStart spawns Air detached (optional AirIntegration)
     +---> gRPC connection established on port 50053
     +---> Heartbeat monitoring begins (every 5 seconds)
     +---> Air registers available services
@@ -508,11 +548,8 @@ Mountain dispatches background work to Air
     +---> Crypto operations (on demand)
     |
     v
-Mountain shuts down
-    |
-    +---> SIGTERM sent to Air
-    +---> Graceful shutdown (5 second timeout)
-    +---> Force kill if not exited
+Air is non-essential; a spawn or connect failure leaves the workbench
+running in degraded mode
 ```
 
 ---
@@ -520,8 +557,7 @@ Mountain shuts down
 ## Rest: OXC TypeScript Compiler 🚀
 
 `Rest` is a high-performance `TypeScript` compiler built on the `OXC` (Oxidation
-Compiler) toolchain. It replaces `esbuild`'s `TypeScript` loader with a
-`Rust`-powered alternative.
+Compiler) toolchain, producing `VS Code`-compatible output.
 
 ### Compilation Pipeline ⚙️
 
@@ -554,46 +590,42 @@ TypeScript input (.ts, .tsx)
 JavaScript output (.js, .mjs)
 ```
 
-### Performance ⚡
+### Execution Model ⚡
 
-| Operation                    | esbuild | Rest (OXC) | Improvement |
-| ---------------------------- | ------- | ---------- | ----------- |
-| Parse + transform 1000 files | 2.4s    | 0.9s       | 2.7x        |
-| Full bundle (100K LOC)       | 1.8s    | 0.7s       | 2.6x        |
-| Minified bundle              | 3.1s    | 1.3s       | 2.4x        |
+`Rest` runs the `OXC` parser, semantic analysis, transformer and code generator
+over each input, with `rayon` fan-out bounded by `REST_WORKERS`.
 
 ### CLI Usage 💻
 
 ```sh
-rest --entry src/index.ts \
-	--out-dir dist/ \
-	--sourcemap \
-	--target es2022
+Rest Compile --Input src --Output lib --Target esnext --SourceMaps
 ```
 
-`Rest` is integrated into the build pipeline via the `debug-electron-rest`
-profile:
+`Rest` is integrated into the build pipeline through the `Maintain Build` CLI. A
+build selects one shell variant (`--Variant <name>`) or profile
+(`--Profile <name>`):
 
 ```sh
-Maintain Build --Profile debug-electron-rest
+Maintain Build --Variant Mountain
 ```
 
 ---
 
 ## SideCar: Vendored Runtime Manager 📦
 
-`SideCar` manages pre-compiled native dependency binaries. Currently handles
-`Node.js` runtime binaries for each target platform.
+`SideCar` is the platform `Node.js` sidecar download and assembly Element. It
+builds three binaries: `Download`, `SideCar` and `SideCarServe`. It does not
+depend on `Mist`.
 
 ### Binary Resolution 🔎
 
 ```text
-Maintain Build reads NodeVersion and NodePlatform from .env.Land
+Maintain Build resolves the requested Node version and target triple
     |
     v
-SideCar::resolve()
+SideCar resolves the platform row from Element/SideCar/Cache.json
     |
-    +---> Checks SideCar/Cache.json for cached binary
+    +---> Checks Element/SideCar/Cache.json for a cached binary
     |       CACHED: Return cached path
     |       NOT CACHED: Continue
     |
@@ -602,12 +634,12 @@ SideCar::resolve()
     |
     +---> Verifies SHA256 checksum
     |
-    +---> Extracts to SideCar/{platform}/node
+    +---> Extracts to the sidecar platform directory
     |
     +---> Records in Cache.json
     |
     v
-Mountain build copies binary to app bundle
+Mountain build copies the binary to the app bundle
 ```
 
 ### Supported Platforms 📋
@@ -626,7 +658,7 @@ Mountain build copies binary to app bundle
 ## Grove: WASM Extension Host 🧩
 
 `Grove` provides an alternative extension host for running WASM-compiled VS Code
-extensions in a sandboxed environment using `WASMtime`.
+extensions in a sandboxed environment using `Wasmtime`.
 
 Its `WASMConfig` exposes memory limit, max execution time, WASI, debug, threads,
 host-memory and fuel flags; `MemoryLimits` defaults to 512 MB max / 64 MB
@@ -641,7 +673,7 @@ synthesizes its bundle/uri from `VSCODE_L10N_URI`.
 ```text
 Grove Binary
     |
-    +---> WASMtime Runtime
+    +---> Wasmtime Runtime
     |       +---> Sandboxed execution (no OS access by default)
     |       +---> WASI interface for controlled I/O
     |       +---> Host function isolation
@@ -661,17 +693,19 @@ Grove Binary
 
 ### Status 📊
 
-`Grove` is integrated as an optional build feature (`--features grove`). It is
-not enabled by default. When activated, it provides parallel extension hosting
-alongside `Cocoon` for WASM-compiled extensions.
+`Grove` builds as its own Element with the `grpc` and `wasm` features enabled by
+default (`websocket` is optional). `Mountain` exposes an optional `grove`
+feature, and routes with `ExtensionHost=GroveWASM` select `Grove` for
+WASM-compiled extensions alongside `Cocoon`.
 
 ---
 
 ## Vine: gRPC Protocol Definitions 📡
 
 `Vine` is the protocol definitions library for all `gRPC` communication in
-**Land**. It owns `Vine.proto` and generates `Rust` stubs (`prost`/`tonic`)
-consumed by `Mountain`, `Air`, and any other element that speaks `gRPC`.
+**Land**. It owns `Element/Vine/Proto/Vine.proto` and generates `Rust` stubs
+(`prost`/`tonic`) consumed by `Mountain`, `Air`, and any other element that
+speaks `gRPC`.
 
 Vine's client policy bounds every connect attempt by the remaining
 `ConnectBudget` (30 s total) and the server wraps listeners with
@@ -688,13 +722,14 @@ connection limit and peer-policy rules.
 Protocol evolution is centralised here - adding or changing an RPC updates one
 `.proto` file and all consumers rebuild against the new stubs.
 
-The per-method typed RPCs were retired once the generated `MainContext` table
-covered every `MainThread*` surface: `MountainService` and `CocoonService` now
-expose only the four generic RPCs each, and `RendererService` exposes the five
-generic renderer RPCs (`Call`/`Notify`/`Cancel`/`OpenStream`/`Watch`). The typed
-handler modules under `Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/`
-are legacy reference only (the only typed handlers with a live caller are
-`Initialization::CancelOperation` and `Terminal::ResizeTerminal`).
+`Element/Vine/Proto/Vine.proto` declares four generic RPCs on `MountainService`
+and `CocoonService`, and five on `RendererService`
+(`Call`/`Notify`/`Cancel`/`OpenStream`/`Watch`). `MainContext` methods travel
+through `ProcessMountainRequest` and `OpenChannelFromMountain`. The typed
+handler modules under
+`Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/Handler/` are
+reference-only; the only typed handlers with a live caller are
+`Initialization::CancelOperation` and `Terminal::ResizeTerminal`.
 
 ## Rust Build Configuration 🔧
 
@@ -705,38 +740,55 @@ The `Rust` workspace is defined in `Cargo.toml`:
 ```toml
 [workspace]
 exclude = [
-	"Dependency/Microsoft/Dependency/Editor/cli",
+	"Dependency/Development/Dependency/napi-rs",
+	"Dependency/Development/Dependency/node",
+	"Dependency/Development/Dependency/rowan",
+	"Dependency/Development/Dependency/rust-analyzer",
+	"Dependency/Development/Dependency/tsrs",
 	"Dependency/Microsoft/Dependency/Editor/build/win32",
-	"Element/Document",
+	"Dependency/Microsoft/Dependency/Editor/cli",
+	"Dependency/Rolldown/Dependency/Rolldown",
 	"Dependency/Tauri",
 ]
 members = [
+	"Substrate/Composite",
+	# ... 23 Substrate crates
+	"Substrate/Tabular",
+
+	"Element/Air",
+	"Element/Cache",
 	"Element/Common",
 	"Element/Echo",
 	"Element/Exchange",
-	"Element/Maintain",
-	"Element/Mountain",
-	"Element/Air",
-	"Element/Cache",
 	"Element/Grove",
+	"Element/Maintain",
+	"Element/Maintain/Grammar",
+	"Element/Maintain/Intake",
 	"Element/Mist",
+	"Element/Mountain",
+	"Element/Mountain/Lower",
 	"Element/Rest",
 	"Element/SideCar",
 	"Element/Vine",
+	"Element/Water",
+	# ... Water subcrates
+	"Element/Water/Typecheck",
 ]
-resolver = "2"
+resolver = "3"
 
 [profile.release]
 opt-level = 3
-lto = true
+lto = false
 codegen-units = 1
 strip = true
 panic = "abort"
 overflow-checks = false
 ```
 
-`Element/Maintain` and `Element/Cache` are workspace members in the source;
-`Element/Document` and the vendored `Dependency/Tauri` tree are excluded.
+`Element/Maintain`, `Element/Cache`, the Water subcrates and
+`Element/Mountain/Lower` are workspace members; the vendored `Dependency/Tauri`
+tree and the listed Dependency subprojects are excluded. `Substrate/`
+contributes the 23 shared crates plus `Substrate/Factory/Lexeme`.
 
 ### Toolchain 🦀
 

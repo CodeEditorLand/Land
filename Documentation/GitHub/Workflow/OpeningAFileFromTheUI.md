@@ -1,16 +1,9 @@
 # Workflow Example #2: Opening a File from the UI
 
-> **Current-state note (2026-12-20):** `Wind` is the Electron→Tauri
-> compatibility layer; `Mountain` owns native filesystem; `Sky` renders the
-> workbench loaded from `Rest`. `Wind`'s filesystem provider implements `exists`
-> (`file:exists`), `rename` (`file:rename`) and `watch` (`WATCH`/`UNWATCH`), and
-> `Rest`'s `FileProtocol` rewrite routes to `extensions:get` / `file:read`.
-> Details below are historical where they disagree.
-
 **Goal:**
 
 - The user clicks a file in the File Explorer.
-- The File Explorer belongs to the `Wind` and `Sky` UI.
+- The File Explorer belongs to the workbench rendered by `Sky` from `Rest`.
 - The file content is loaded into an editor.
 
 This workflow demonstrates the interplay between:
@@ -39,30 +32,30 @@ This workflow demonstrates the interplay between:
 ```mermaid
 sequenceDiagram
     participant User as User
+    participant WB as Rest Workbench<br/>(File Explorer)
     participant IES as IEditorService
     participant TES as TextEditorService
     participant EGS as EditorGroupsService
     participant TFEM as TextFileEditorModel
     participant IFS as IFileService
-    participant TDFSP as TauriDiskFileSystemProvider
-    participant TI as TauriInvoke
-    participant Mountain as Mountain<br/>(Backend)
+    participant IPC as Rest IPCRenderer Polyfill<br/>(localFilesystem channel)
+    participant TI as MountainIPCInvoke
+    participant Mountain as Mountain<br/>(Native Filesystem)
     participant Pane as TextEditorPane and Monaco
 
-    User->>IES: Click file in File Explorer
-    IES->>TES: openEditorEffect
-    TES->>TES: Resolve IUntypedEditorInput to EditorInput
+    User->>WB: Click file in File Explorer
+    WB->>IES: openEditor({ resource })
+    IES->>TES: Resolve IUntypedEditorInput to EditorInput
     TES->>EGS: findGroup
-    EGS->>TFEM: Check if already open
+    EGS->>TFEM: Check if already open and load()
     TFEM->>IFS: readFile(fileUri)
-    IFS->>TDFSP: Lookup provider for file: scheme
-    TDFSP->>TDFSP: Execute ReadFile effect
-    TDFSP->>TI: Effect.runPromise(ReadFile)
-    TI->>Mountain: gRPC call plugin:fs|ReadFile
-    Mountain->>Mountain: tokio::fs::read(path)<br/>Vec<u8> from disk
-    Mountain-->>TI: Serialized response
-    TI-->>TDFSP: Uint8Array
-    TDFSP-->>IFS: File content
+    IFS->>IPC: localFilesystem channel<br/>readFile → file:readFile
+    IPC->>TI: MountainIPCInvoke<br/>{ method: "file:readFile", params: [path] }
+    TI->>Mountain: DispatchMatch File_Read | File_Read_File
+    Mountain->>Mountain: FileReadNative<br/>tokio::fs::read(path)
+    Mountain-->>TI: Serialized bytes
+    TI-->>IPC: Uint8Array
+    IPC-->>IFS: File content
     IFS-->>TFEM: File content<br/>model hydrated
     TFEM-->>EGS: Model ready
     EGS->>Pane: Create editor and set model
@@ -73,30 +66,24 @@ sequenceDiagram
 
 ## Phase 1: User Interaction 🖱️
 
-`Wind` and `Sky` own this phase.
+`Sky` and `Rest` own this phase.
 
-1. **File Explorer UI (React, Vue, or another framework).**
-    - **Action:** The user clicks a `<div>` representing `my-file.ts` in the
-      File Explorer component.
-    - The `onClick` handler for this `div` is triggered.
-    - This handler knows the `URI` of the file it represents.
+1. **File Explorer UI.**
+    - **Action:** The user clicks a file entry in the File Explorer.
+    - The File Explorer is part of the `Rest` workbench rendered by `Sky`; the
+      workbench owns the tree view and the click handler.
+    - The handler knows the `URI` of the file it represents.
     - It calls a function to open the file.
     - That function ultimately invokes the `IEditorService`.
 
 2. **`IEditorService.openEditor()`**
-   ([`Wind/Source/Effect/WorkbenchEditor`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Effect/WorkbenchEditor)).
     - **Action:** The UI calls
-      [`editorService.openEditor({ resource: fileUri })`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Effect/WorkbenchEditor).
-    - The
-      [`openEditorEffect`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Effect/WorkbenchEditor)
-      inside `Definition.ts` is executed.
-    - The input is an
-      [`IUntypedEditorInput`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Effect/WorkbenchEditor).
-    - The effect first calls the
-      [`TextEditorService`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Effect/WorkbenchEditor).
-    - It resolves the input into a concrete
-      [`EditorInput`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Effect/WorkbenchEditor)
-      instance.
+      `editorService.openEditor({ resource: fileUri })`.
+    - The workbench's editor service (compiled from the VS Code tree owned by
+      `Rest`) resolves the input.
+    - The input is an `IUntypedEditorInput`.
+    - The editor service first calls the `TextEditorService`.
+    - It resolves the input into a concrete `EditorInput` instance.
     - Next, it calls `findGroup`.
     - `findGroup` determines which editor group should handle the opening. The
       currently active group is one option.
@@ -105,10 +92,9 @@ sequenceDiagram
 
 ## Phase 2: Editor and Filesystem Logic 🔗
 
-`Wind` calls into `Mountain` in this phase.
+`Rest`, `Wind`, and `Mountain` cooperate in this phase.
 
 3. **`EditorGroupsService`**
-   ([`Wind/Source/Effect/WorkbenchEditor`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Effect/WorkbenchEditor)).
     - **Action:** The `openEditor` method is called on the target
       `EditorGroupModel`.
     - The group model checks if an editor for this `fileUri` is already open.
@@ -116,44 +102,57 @@ sequenceDiagram
     - If not, it begins the process of opening a new editor. It uses the
       `EditorInput`'s `resolve()` method to get the editor model.
 
-4. **`EditorInput.resolve()` calls
-   [`TextFileEditorModel.load()`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Effect/WorkbenchEditor).**
+4. **`EditorInput.resolve()` calls `TextFileEditorModel.load()`.**
     - **Action:** To display the content, the editor input needs to load its
       underlying model.
     - The `TextFileEditorModel` is responsible for this.
-    - Its
-      [`load()`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Effect/WorkbenchEditor)
-      method needs to get the file's content.
-    - It achieves this by calling the
-      [`IFileService`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/FileSystem).
+    - Its `load()` method needs to get the file's content.
+    - It achieves this by calling the `IFileService`.
 
 5. **`IFileService.readFile()`**
-   ([`Wind/Source/FileSystem`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/FileSystem)).
     - **Action:** The file service's `readFile(fileUri)` method is called.
     - It looks up the registered provider for the URI's scheme. In this case,
       the scheme is `file:`.
-    - It finds the
-      [`TauriDiskFileSystemProvider`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/FileSystem).
-    - That provider comes from
-      [`FileSystem/Definition.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/FileSystem).
+    - The workbench's file system provider client sends the read over the
+      `localFilesystem` channel. `Rest`'s
+      [`IPCRenderer.ts`](../../../Element/Rest/Configuration/Source/Rewrite/Polyfill/IPCRenderer.ts)
+      polyfill resolves `localFilesystem` to the `file` route prefix, so
+      `readFile` becomes `file:readFile` and `read` becomes `file:read`.
+    - The polyfill invokes `MountainIPCInvoke` with the positional parameter
+      list `{ method, params }` and awaits the reply.
 
-6. **`TauriDiskFileSystemProvider.readFile()`**
-   ([`Wind/Source/FileSystem`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/FileSystem)).
-    - **Action:** The provider's
-      [`readFile`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/FileSystem)
-      method is called.
-    - This method immediately executes the
-      [`ReadFile`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/FileSystem)
-      effect from the Tauri `Integration` layer:
-      [`Effect.runPromise(ReadFile(fileUri))`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/FileSystem).
+6. **Wind's filesystem provider**
+   ([`Element/Wind/Source/FileSystem/Implementation/FileSystemProviderImplementation.ts`](../../../Element/Wind/Source/FileSystem/Implementation/FileSystemProviderImplementation.ts)).
+    - **Action:** `Wind`'s `MountainFileSystemProvider` implements the same
+      `file:*` channel family for `Wind` services and for workbench integration.
+    - `readFile` sends `file:read`; `readBinary` sends `file:readBinary`;
+      `exists` sends `file:exists` and returns `result === true`; `rename` sends
+      `file:rename` with source and destination paths; `renameFileAtomic` sends
+      `file:renameFileAtomic` with `{ overwrite }`.
+    - `watch` registers through `WATCH` with `excludes: []` and
+      `recursive: options?.recursive ?? true`; the disposable sends `UNWATCH`
+      once with the returned token.
+    - `WorkbenchIntegrationService.registerProvider` wraps the provider in a
+      string-URI adapter and stores it on `window.__MOUNTAIN_FS_PROVIDER__` with
+      `window.__MOUNTAIN_FS_SCHEME__ = scheme` for the workbench.
+    - Every call goes through
+      `TauriInvoke("MountainIPCInvoke", { method, params })`.
 
-7. **`Wind/Source/Service/TauriMainProcessService.ts`**
-    - **Action:** The
-      [`ReadFile`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/TauriMainProcessService.ts)
-      effect executes.
-    - It calls
-      [`TauriInvoke('plugin:fs|ReadFile', { path: fileUri.fsPath })`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/TauriMainProcessService.ts).
-    - This sends the request from the webview to the `Mountain` backend.
+7. **`Rest` FileProtocol rewrite**
+   ([`Element/Rest/Configuration/Source/Rewrite/Polyfill/FileProtocol.ts`](../../../Element/Rest/Configuration/Source/Rewrite/Polyfill/FileProtocol.ts)).
+    - **Action:** Resource and workbench fetches that use VS Code virtual
+      schemes are handled by the `FileProtocol` polyfill installed into the
+      workbench entry.
+    - `vscode-file://` `GET` reads through `file:read` with the decoded path as
+      the first positional argument; `PUT`/`POST` writes through `file:write`
+      with `{ buffer: <base64> }`.
+    - `vscode-userdata://` reads `nativeHost:getEnvironmentPaths` and then
+      `file:read` under the user data directory.
+    - `vscode-resource://` resolves the extension location through
+      `extensions:get` and reads `<location>/<path>` through `file:read`.
+    - `vscode-remote://` with a local authority reads through `file:read`; a
+      remote authority is refused because `Mountain` has no remote file
+      provider.
 
 ---
 
@@ -161,54 +160,59 @@ sequenceDiagram
 
 `Mountain` owns this phase.
 
-8. **[`Mountain/Source/Binary/Main/Entry.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Binary/Main/Entry.rs)
-   calls the Tauri `fs` Plugin**
-    - **Action:** Tauri receives the
-      [`plugin:fs|ReadFile`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/TauriMainProcessService.ts)
-      command.
-    - It routes this to the `tauri-plugin-fs` internal Rust handler.
-    - The plugin performs the native filesystem operation:
-      `tokio::fs::read(path)`.
-    - The file content, as `Vec<u8>`, is read from disk.
-    - The result is serialized.
-    - It is sent back to the `Wind` webview as the resolution of the
-      `TauriInvoke` promise.
+8. **`MountainIPCInvoke` dispatch**
+   ([`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIpcInvoke.rs`](../../../Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIpcInvoke.rs)).
+    - **Action:** `Mountain` receives the `MountainIPCInvoke` request.
+    - The dispatch match maps the `File_Read` and `File_Read_File` vocabulary
+      rows to the native filesystem handler.
+    - It also maps `file:exists`, `file:rename`, `file:renameFileAtomic`,
+      `file:watch`, and `file:unwatch` to their native handlers.
+
+9. **Native filesystem handler**
+   ([`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Native/FileSystem/Native/File/FileReadNative.rs`](../../../Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Native/FileSystem/Native/File/FileReadNative.rs)).
+    - **Action:** The native handler reads the file.
+    - It calls `tokio::fs::read(path)` and returns the bytes as a serialized
+      response.
+    - The result is sent back to the `Wind`/workbench webview as the resolution
+      of the `TauriInvoke` promise.
+    - The `file:exists` and `file:rename` handlers live beside it under
+      `Native/FileSystem/Native/`.
 
 ---
 
 ## Phase 4: Data Unwinds and UI Renders 🖥️
 
-`Wind` owns this phase.
+`Rest` and `Sky` own this phase.
 
-9. **`TauriMainProcessService.ts` (continued).**
+10. **`IPCRenderer` and `IFileService` (continued).**
     - **Action:** The `TauriInvoke` promise resolves with the file content.
-    - The `ReadFile` Effect succeeds.
-    - It yields the `Uint8Array`.
+    - The polyfill unwraps the reply into a `Uint8Array` and resolves the
+      channel request.
+    - `IFileService` returns the content to `TextFileEditorModel`.
 
-10. **`TextFileEditorModel` (continued).**
+11. **`TextFileEditorModel` (continued).**
     - **Action:** The `load()` method succeeds.
     - The model is now hydrated with the file content.
     - The `EditorInput` is now fully resolved.
 
-11. **`EditorGroupsService` (continued).**
-    - **Action:** The `openEditor` method now has a resolved input and model.
-    - It creates a new
-      [`TextEditorPane`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Effect/WorkbenchEditor)
-      within the editor group. A similar UI component is also possible.
+12. **`EditorGroupsService` (continued).**
+    - **Action:** The `openEditor` method has a resolved input and model.
+    - It creates a new `TextEditorPane` within the editor group.
     - It sets the `TextFileEditorModel` on the underlying Monaco editor instance
       within that pane.
 
-12. **Monaco Editor.**
+13. **Monaco Editor.**
     - **Action:** Monaco receives the new text model.
     - It renders the text content to the screen.
     - The user now sees the file open in the editor.
 
 The translation chain is:
 
-- The UI action reaches `EditorService`.
-- `EditorService` reaches `FileService`.
-- `FileService` reaches `FileSystemProvider`.
-- `FileSystemProvider` reaches the Tauri `Integration` layer.
+- The workbench Explorer reaches `IEditorService`.
+- `IEditorService` reaches `IFileService`.
+- `IFileService` reaches the `localFilesystem` channel and `Rest`'s
+  `IPCRenderer` polyfill.
+- The polyfill reaches `MountainIPCInvoke` and `FileReadNative`.
 - That chain becomes a native OS call.
 
 The result flows back up the same chain to update the UI.
@@ -217,29 +221,39 @@ The result flows back up the same chain to update the UI.
 
 ## openTextDocument Variants 🔬
 
-`vscode.workspace.openTextDocument` supports three calling forms beyond a plain
-file URI:
+`vscode.workspace.openTextDocument` is implemented by the vanilla extension host
+in `Cocoon`. Its `ensureDocumentData` path sends
+`MainThreadDocumentsShape.$tryOpenDocument` or `$tryCreateDocument` through the
+`MainContext` Relay to `Mountain`, whose
+[`Track/Effect/CreateEffectForRequest/Documents/CreateEffect.rs`](../../../Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Documents/CreateEffect.rs)
+maps them to `DocumentProvider::OpenDocument`.
 
 - **`{ language, content }`:**
-    - Creates an in-memory untitled document.
-    - Pre-populates it with `content`.
-    - Tags it with `languageId`.
-    - Adds the document to `workspace.textDocuments`.
-    - Fires `onDidOpenTextDocument` immediately.
-    - No `Mountain` round-trip occurs.
+    - `$tryCreateDocument` creates an untitled URI `untitled:/Untitled-<stamp>`
+      and calls `OpenDocument` with the requested language and content.
+    - `Mountain` stores the document DTO, emits `sky://documents/open`, and
+      sends `$acceptModelAdded` to `Cocoon`.
+    - The document is added to `workspace.textDocuments` and
+      `onDidOpenTextDocument` fires when the ext host receives the add.
 - **`"untitled:..."` scheme:**
-    - Returns an empty document without any backend call.
-    - Content is read from `DocumentContentCache` if a prior write has populated
-      it.
+    - `$tryOpenDocument` routes through `OpenDocument`, which focuses an
+      already-open URI.
+    - Otherwise `OpenDocument` resolves the content through a registered
+      `TextDocumentContent` provider or a registered `FileSystemProvider` for
+      the scheme, and refuses when neither exists.
 - **Custom scheme, such as `git:` or `output:`:**
-    - `Cocoon` checks whether a `TextDocumentContentProvider` has been
-      registered for that scheme. Registration happens through
-      `registerTextDocumentContentProvider`.
-    - If one is found, `Cocoon` calls `provider.provideTextDocumentContent()`
-      directly. There is no `Mountain` round-trip and no 10-second timeout.
-    - If no provider is registered and `Mountain` is the authoritative owner,
-      such as output channels:
-        - The standard `FileSystem.ReadFile` gRPC route is used instead.
+    - `OpenDocument`
+      ([`Element/Mountain/Configuration/Source/Environment/Workspace/DocumentProvider/OpenDocument/OpenDocument.rs`](../../../Element/Mountain/Configuration/Source/Environment/Workspace/DocumentProvider/OpenDocument/OpenDocument.rs))
+      looks up a matching `TextDocumentContent` provider registration.
+    - If one is found, `Mountain` sends
+      `$provideTextDocumentContent(handle, uri)` to the owning sidecar
+      (`cocoon-main` when no sidecar identifier is stored) with a 10 s budget.
+      `Cocoon`'s `Protocol/Reverse.ts` dispatches it to
+      `ExtHostDocumentContentProviders.$provideTextDocumentContent(handle, uri)`.
+    - If no text-content provider is registered, `Mountain` falls back to a
+      registered `FileSystemProvider` read path for the scheme.
+    - If neither is registered, `Mountain` refuses with
+      `No TextDocumentContent or file system provider registered for scheme`.
 
 ---
 

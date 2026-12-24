@@ -1,22 +1,22 @@
 # Sidecar Telemetry - Air / Echo / Rest / Grove / Mist / SideCar / Worker
 
-> [!IMPORTANT] **Current state:** telemetry is `OTLP`-only and dev opt-in.
-> `PostHog` is decommissioned; every `PostHog` / `posthog-rs` reference below is
-> historical and inert. Paths prefixed `Element/<Name>/Source/` are historical;
-> the tracked source lives under `Element/<Name>/Configuration/Source/`.
-
 Every `Rust` sidecar and the `Worker` service worker emit through the same
-`land:<tier>:*` namespace. Each event stamps `$tier` so dashboards can pivot
-without per-Element changes.
+`land:<tier>:*` namespace. Each span carries `land.tier` so a collector can
+pivot without per-Element changes. Telemetry is `OTLP`-only and dev opt-in.
+
+> [!IMPORTANT]
+>
+> `Common::Telemetry::Initialize::Fn` is not idempotent for emission: call it
+> once per process. A second call logs a warning and emits nothing.
 
 ---
 
-## Table of Contents 📖
+## Table of Contents 📑
 
 1. [Architecture](#architecture)
 2. [Cargo Configuration](#cargo-configuration)
 3. [Tier Identification](#tier-identification)
-4. [Mountain Dual-Init](#mountain-dual-init)
+4. [Mountain Boot](#mountain-boot)
 5. [Worker](#worker)
 6. [Library Crates](#library-crates)
 7. [Cross-Tier Joining](#cross-tier-joining)
@@ -28,21 +28,24 @@ without per-Element changes.
 
 ## Architecture 🏗️
 
-| Type    | Path                                        | Wiring                                                                                                   |
-| ------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Library | `Element/Common/Source/Telemetry/`          | shared. Provides `Capture*::Fn`, `EmitOTLPSpan::Fn`, `Initialize::Fn(Tier)`                              |
-| Binary  | `Element/Air/Source/Binary.rs`              | calls `CommonLibrary::Telemetry::Initialize::Fn(Tier::Air)` in `Main`                                    |
-| Binary  | `Element/Rest/Source/Main.rs`               | calls `Initialize::Fn(Tier::Rest)`                                                                       |
-| Binary  | `Element/Grove/Source/main.rs`              | calls `Initialize::Fn(Tier::Grove)` after `CLI::parse`                                                   |
-| Binary  | `Element/SideCar/Source/main.rs`            | sync `main` spawns a short-lived `tokio::Runtime` to call `Initialize::Fn(Tier::SideCar)`                |
-| Binary  | `Element/SideCar/Source/Download.rs`        | `Tier::SideCar` (vendoring binary)                                                                       |
-| Library | `Element/Echo/Source/Library.rs`            | linked into `Mountain`. Emits via `CommonLibrary::Telemetry::CaptureEvent::Fn`, inherits `Mountain` tier |
-| Library | `Element/Mist/Source/Library.rs`            | linked into `Mountain` and `Air`. Same emission path                                                     |
-| Worker  | `Element/Worker/Source/Telemetry/Bridge.ts` | `TypeScript` service worker. Loaded by `Element/Worker/Source/Worker.ts` install and activate hooks      |
+| Type    | Path                                                                       | Wiring                                                                                                                                   |
+| ------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Library | `Element/Common/Configuration/Source/Communication/Telemetry/`             | shared `Capture::Event`/`Error`/`Session`, `EmitOTLPSpan::Span`, `Initialize::Fn(Tier::Enum)`, `Tier::Enum` and `Allowed::OTLP`          |
+| Binary  | `Element/Air/Configuration/Source/Binary/Support/Daemon/RunDaemon.rs`      | calls `Common::Telemetry::Initialize::Fn(Tier::Enum::Air).await`                                                                         |
+| Binary  | `Element/Rest/Configuration/Source/Main.rs`                                | calls `Common::Telemetry::Initialize::Fn(Tier::Enum::Rest).await`                                                                        |
+| Binary  | `Element/Grove/Configuration/Source/Main.rs`                               | calls `Common::Telemetry::Initialize::Fn(Tier::Enum::Grove).await`                                                                       |
+| Binary  | `Element/SideCar/Configuration/Source/Download.rs`                         | calls `Common::Telemetry::Initialize::Fn(Tier::Enum::SideCar).await`; the single init point for both `SideCar` binaries                  |
+| Binary  | `Element/SideCar/Configuration/Source/Main.rs`                             | delegates to `Hosted::CLI_Main!`; holds no telemetry call                                                                                |
+| Binary  | `Element/Mountain/Configuration/Source/Binary/Main/Entry/State/Prepare.rs` | hydrates the runtime environment, then calls `Common::Telemetry::Initialize::Fn(Tier::Enum::Mountain).await`                             |
+| Library | `Element/Echo/Configuration/Source/Scheduler/Builder/Build.rs`             | emits `land:echo:scheduler:start` through `Common::Telemetry::Capture::Event::Fn`; inherits the parent process tier                      |
+| Library | `Element/Mist/Configuration/Source/WebSocket/Serve.rs`                     | emits `land:mist:server:start` through `Common::Telemetry::Capture::Event::Fn`; inherits the parent process tier                         |
+| Worker  | `Element/Worker/Source/Telemetry/Bridge.ts`                                | lazy-loaded by `Element/Worker/Source/Worker.ts` inside `__DEV__`; `Initialize()` emits `land:worker:session:start`                      |
+| Pipe    | `Substrate/Console/Source/Telemetry.rs`                                    | shared OTLP JSON pipe for `/v1/traces` and `/v1/logs`; resolves `Pipe`, then `OTEL_EXPORTER_OTLP_ENDPOINT`, then `http://127.0.0.1:4318` |
 
-All four binary entry points were verified by their `Initialize::Fn(Tier::...)`
-calls. `Element/Worker/Source/Worker.ts` imports `./Telemetry/Bridge.js` lazily
-inside the `__DEV__` branch.
+All four sidecar entry points were verified by their
+`Initialize::Fn(Tier::Enum::...)` calls. `Element/Worker/Source/Worker.ts`
+imports the bridge (`Element/Worker/Source/Telemetry/Bridge.ts`) lazily inside
+the `__DEV__` branch.
 
 ```mermaid
 graph TB
@@ -53,11 +56,12 @@ graph TB
     Common --> Echo[Echo library]
     Common --> Mist[Mist library]
     Common --> Mountain[Mountain binary]
-    Worker[Worker service worker] --> OTLP
+    Worker[Worker service worker] --> OTLP[OTLP collector]
     Mountain --> OTLP
-    Air --> OTLP[OTLP collector]
+    Air --> OTLP
     Rest --> OTLP
     Grove --> OTLP
+    SideCar --> OTLP
 ```
 
 ---
@@ -69,17 +73,22 @@ graph TB
 Common = { workspace = true }
 ```
 
-`Common` is declared as a workspace dependency in `Element/Air/Cargo.toml` and
-`Element/Mountain/Cargo.toml`. `posthog-rs` is no longer declared or called.
+`Common` is declared as a workspace dependency in `Element/Air/Cargo.toml`,
+`Element/Rest/Cargo.toml`, `Element/Grove/Cargo.toml`,
+`Element/SideCar/Cargo.toml`, `Element/Echo/Cargo.toml`,
+`Element/Mist/Cargo.toml` and `Element/Mountain/Cargo.toml`. The `OTLP` POST is
+raw HTTP in `Substrate/Console/Source/Telemetry/Runtime/Transport/Post.rs`; no
+third-party analytics SDK is declared.
 
 ---
 
 ## Tier Identification 🧩
 
-`Element/Common/Source/Telemetry/Tier.rs` defines the identifier.
+`Element/Common/Configuration/Source/Communication/Telemetry/Tier.rs` defines
+the identifier.
 
 ```rust
-pub enum Tier {
+pub enum Enum {
     Mountain, Air, Echo, Rest, Grove, Mist, SideCar, Common,
 }
 ```
@@ -95,141 +104,205 @@ pub enum Tier {
 | `SideCar`  | `sidecar`   |
 | `Common`   | `common`    |
 
-- The `Tier` is registered once via `Initialize::Fn(Tier::X)`.
-- Every `Capture*::Fn` reads it.
-- The tier stamps `$tier` and `$component` automatically.
+- The tier is registered once via `Initialize::Fn(Tier::Enum::X)` into
+  `Client::TierStatic`
+  (`Element/Common/Configuration/Source/Communication/Telemetry/Client.rs`).
+- A second `Initialize::Fn` call logs a warning and emits nothing
+  (`Element/Common/Configuration/Source/Communication/Telemetry/Initialize.rs`).
+- Every `Capture*`/`EmitOTLPSpan` call reads the tier and stamps `land.tier` on
+  the span and resource; an unset tier falls back to `common`.
+- `Initialize::Fn` emits `land:<tier>:session:start` with `pid`, `os` and `arch`
+  attributes
+  (`Element/Common/Configuration/Source/Communication/Telemetry/Capture/Session.rs`).
 
 ---
 
-## Mountain Dual-Init 🔌
+## Mountain Boot 🔌
 
-`Mountain` runs both init paths.
+`Element/Mountain/Configuration/Source/Binary/Main/Entry/State/Prepare.rs` runs
+the boot sequence.
 
-| Path                                                       | Purpose                                           |
-| ---------------------------------------------------------- | ------------------------------------------------- |
-| `Binary/Build/PostHogPlugin/Initialize::Fn`                | compile-baked plugin for the tree-shake guarantee |
-| `CommonLibrary::Telemetry::Initialize::Fn(Tier::Mountain)` | shared client for linked library code             |
+| Step | Call                                                                                                | Purpose                                                                                                                                                   |
+| ---- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | `Element/Mountain/Configuration/Source/Binary/Build/Support/Telemetry/HydrateRuntimeEnvironment.rs` | Debug builds copy non-empty baked `Pipe`, `Emit` and `Capture` constants into the process environment when the variable is unset; `Trace` is not hydrated |
+| 2    | `Common::Telemetry::Initialize::Fn(Tier::Enum::Mountain)`                                           | Stores the `Mountain` tier and emits `land:mountain:session:start`                                                                                        |
 
-`Element/Mountain/Source/Binary/Main/Entry.rs` calls both.
+`Mountain` keeps its own compile-time telemetry constants in
+`Element/Mountain/Configuration/Source/Binary/Build/Support/Telemetry/Constants/`:
 
-- `HydrateRuntimeEnvironment::Fn` runs before `PostHogPlugin::Initialize::Fn`.
-- `CommonLibrary::Telemetry::Initialize::Fn(Tier::Mountain)` runs after it.
-- Library code linked into `Mountain`, namely `Echo` and `Mist`, emits through
-  the same client.
-- Those events are tagged `$tier=mountain`.
+- `Endpoint.rs`: `env!("Pipe")`, default `http://127.0.0.1:4318`.
+- `OTLP.rs`: `env!("Emit")`, default `true`.
+- `Capture.rs`: `env!("Capture")`, default `true`.
+- `Trace.rs`: `env!("Trace")`, default `all`.
+
+`Element/Maintain/Configuration/Source/Build/Transaction/Mountain/Pipeline/Run.rs`
+emits those constants from the resolved environment through
+`Substrate/Compositional/Source/Environment/Emit/Emit_Telemetry.rs`. The
+`EmitOTLPSpan` module is compiled under
+`any(feature = "DevLog", feature = "Telemetry")`, and the `DevLog` feature is
+emitted for the `debug` Cargo profile. `otel_span!`/`otel_event!` require the
+opt-in `Telemetry` feature declared in `Element/Mountain/Cargo.toml`.
+
+- `Element/Mountain/Configuration/Source/IPC/DevLog/EmitOTLPSpan.rs` emits a
+  span with tier `mountain` when `debug_assertions` is on and the compile-time
+  `Capture`/`Emit` constants are not `false`, `0` or `off`.
+- `Element/Mountain/Configuration/Source/Diagnostics/Emit/EmissionAllowed.rs`
+  applies the same build-constant rule to `otel_span!`/`otel_event!`.
+- `Element/Mountain/Configuration/Source/Diagnostics/Gate/TelemetryEnabled.rs`
+  adds the `Telemetry` feature and `Trace` tag gates.
+
+Library code linked into `Mountain`, namely `Echo` and `Mist`, emits through the
+same `Console::Telemetry` pipe and inherits tier `mountain`.
 
 ---
 
 ## Worker 📋
 
-The `Worker` bridge uses build-baked values and the service-worker native
-`fetch` API.
+`Element/Worker/Source/Worker.ts` lazy-imports the bridge inside `if (__DEV__)`
+and calls `Module.Initialize()`.
 
-- It does not load `posthog-js`.
-- It does not use Node `https`.
-- It is loaded lazily inside the `__DEV__` branch.
-- `astro build` with `NODE_ENV=production` drops it entirely.
-
-The current `.env.Land.Telemetry` keys for the collector are `Pipe` and `Emit`.
-The older `OTLPEndpoint`/`OTLPEnabled` names and `.env.Land.PostHog*` files are
-historical.
-
-`Element/Worker/Source/Worker.ts` emits `land:worker:install` and
-`land:worker:activate` through the bridge.
+- `Element/Worker/Source/Telemetry/Bridge/Initialize.ts` emits
+  `land:worker:session:start` with `scope` set to `self.location.pathname` or
+  `unknown`.
+- The `install` and `activate` handlers emit `land:worker:install` and
+  `land:worker:activate` with an `increment` attribute.
+- `Element/Worker/Source/Telemetry/Bridge/CaptureSpan.ts` uses the
+  service-worker `fetch` API with `keepalive: true`; it does not use `node:http`
+  or `node:https`.
+- `Element/Worker/Source/Telemetry/Bridge/Configuration.ts` reads
+  `import.meta.env` once at module load: `Pipe` defaults to
+  `http://127.0.0.1:4318`, and `Capture`/`Emit` are enabled unless the value is
+  literally `"false"`.
+- `__DEV__` is defined from `NODE_ENV` with a `production` default in
+  `Element/Common/Configuration/Source/Runtime/Build/Define/Table.rs`; a
+  production build drops the bridge import entirely.
 
 ---
 
 ## Library Crates 🧩
 
-`Echo`, `Mist`, and `Common` are linked into `Mountain`. `Mist` is linked into
+`Echo`, `Mist` and `Common` are linked into `Mountain`. `Mist` is linked into
 `Air` as well.
 
 - They never run as standalone processes.
 - They never call `Initialize::Fn`.
-- They emit through `CommonLibrary::Telemetry::CaptureEvent::Fn(name, props)`.
-- The resulting events are tagged with the parent process's tier.
-- The event `name` disambiguates the source.
+- They emit through `Common::Telemetry::Capture::Event::Fn(Name, Properties)` or
+  `Common::Telemetry::EmitOTLPSpan::Span::Fn`.
+- The resulting spans carry the parent process's tier in `land.tier`.
+- The span name identifies the source.
 
 ```rust
 // Inside Echo, running in Mountain:
-CommonLibrary::Telemetry::CaptureEvent::Fn(
-    "land:echo:queue:saturated",
-    Some(vec![("queue_depth", "1024")]),
+Common::Telemetry::Capture::Event::Fn(
+    "land:echo:scheduler:start",
+    Some(vec![("worker_count", WorkerCount.as_str())]),
 );
-// Event arrives in PostHog with $tier=mountain, name=land:echo:*.
+// Span lands with land.tier=mountain and name land:echo:scheduler:start.
 ```
+
+`EmitOTLPSpan::Span::Fn` checks `Allowed::OTLP::Fn()`
+(`Element/Common/Configuration/Source/Communication/Telemetry/Allowed/OTLP.rs`),
+which requires `debug_assertions` and cached `Capture` and `Emit` values that
+are both true, then delegates to
+`Console::Telemetry::Emit::Traces::Span_Gated::Fn`.
 
 ---
 
 ## Cross-Tier Joining 🌐
 
-Every `PostHog` event carries `$trace_id` where the `Tier` ran an `OTLP` span.
+Every span from one `Rust` sidecar shares that process's Console trace ID.
 
-- `Cocoon`'s bridge sets it via `Event::SetTraceIdentifier` from
-  `OTLPBridge.TraceIdentifier()`.
-- `Common`'s `EmitOTLPSpan::Fn` uses one `OTLP_TRACE_ID` per process.
-- All spans from one `Air`, `Rest`, or `Grove` boot roll into one `Jaeger`
-  trace.
+- `Substrate/Console/Source/Telemetry/Runtime/Identity/Trace.rs` mints one
+  32-hex-character trace ID per process; `Runtime/Identity/Session.rs` mints the
+  root span ID.
+- `Common::Telemetry::EmitOTLPSpan::Span::Fn` and `Capture::Event::Fn` delegate
+  to `Console::Telemetry`, so all spans from one `Air`, `Rest`, `Grove`,
+  `SideCar` or `Mountain` boot share the same `traceId` and `parentSpanId`.
+- `Cocoon`, `Sky` and `Worker` each mint their own trace ID
+  (`Element/Cocoon/Source/Telemetry/OTLPBridge/Function/TraceIdentifier.ts`,
+  `Element/Sky/Source/Workbench/Electron/OTELBridge.ts`,
+  `Element/Worker/Source/Telemetry/Bridge/TraceIdentifier.ts`).
+- The W3C `traceparent` helpers in
+  `Element/Common/Configuration/Source/Communication/Telemetry/Traceparent/` and
+  `Element/Sky/Source/Workbench/Electron/Traceparent/Bridge.ts` have no current
+  call site across IPC, so a Jaeger trace is per tier.
 
 ```mermaid
 graph LR
-    T[Tier boot] --> S[EmitOTLPSpan]
-    S --> I[OTLP_TRACE_ID]
-    I --> P[PostHog event trace_id]
-    S --> J[Jaeger trace]
-    P --> J
+    T[Tier boot] --> S[Console Trace ID]
+    S --> I[Process traceId]
+    I --> J[Jaeger trace]
+    S --> P[parentSpanId = session]
 ```
 
 ---
 
 ## Profile Coverage 📊
 
-Some build profiles intentionally skip whole tiers. The `Tier Coverage`
-dashboard shows zero counts for those. That is correct behaviour, not a bug.
+Telemetry follows the processes a profile runs.
+`Element/Mountain/Configuration/Source/Route/Table/Presets.rs` defines the route
+dimensions; `Element/Mountain/Configuration/Source/Route/Table/Profiles.rs` maps
+every profile to a preset.
 
-| Profile                                       | Mountain | Cocoon | Sky | Air | Notes                                                            |
-| --------------------------------------------- | -------- | ------ | --- | --- | ---------------------------------------------------------------- |
-| `debug` / `debug-mountain` / `debug-electron` | Yes      | Yes    | Yes | Yes | Full stack                                                       |
-| `debug-cocoon-headless`                       | Yes      | Yes    | No  | Yes | `Render=false` skips `Wind` preload and `Sky` telemetry          |
-| `debug-mountain-only`                         | Yes      | No     | Yes | Yes | `Spawn=false` skips `Cocoon`                                     |
-| `debug-kernel`                                | Yes      | No     | No  | Yes | `Spawn=false` and `Render=false`                                 |
-| `debug-electron-minimal`                      | Yes      | Yes    | Yes | Yes | `Skip=true` skips built-in extensions only. Telemetry unaffected |
+| Profile(s)                                                                                                                               | Preset                      | Extension host              | Renderer                   | Tiers that emit                                                                                          |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- | --------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `debug`, `debug-mountain`, `debug-sidecar`                                                                                               | `Sidecar`                   | `CocoonNode`                | Tauri static workbench     | `Mountain`, `Cocoon`, `Air`, renderer                                                                    |
+| `debug-electron`, `debug-electron-bundled`                                                                                               | `Electron`                  | `ServerNode`                | Electron desktop workbench | `Mountain`, `Air`, renderer                                                                              |
+| `debug-headless`, `production-headless`                                                                                                  | `Headless`                  | `CocoonNode`                | None                       | `Mountain`, `Cocoon`, `Air`; no renderer window                                                          |
+| `debug-minimal`, `production-minimal`                                                                                                    | `Minimal`                   | `None`                      | Tauri embedded workbench   | `Mountain`, `Air`, renderer; no `Cocoon`                                                                 |
+| `debug-sky`, `production-sky`                                                                                                            | `Sky`                       | `CocoonNode`                | Tauri Sky workbench        | `Mountain`, `Cocoon`, `Air`, renderer                                                                    |
+| `debug-worker`, `production-worker`                                                                                                      | `Worker`                    | `WebWorker`                 | Tauri static workbench     | `Mountain`, `Air`, renderer, `Worker`                                                                    |
+| `debug-bundled`, `debug-bundled-all`, `debug-browser-bundled`, `debug-sessions-bundled`, `debug-workbench-bundled`, `production-bundled` | `Bundled` / `WorkerBrowser` | `CocoonNode` or `WebWorker` | bundled workbench          | `Mountain`, `Air`, renderer; `Cocoon` or `Worker` per preset                                             |
+| `production*`, `release*`                                                                                                                | `Sidecar` and others        | per preset                  | per preset                 | Compile-time gates and `.env.Land.Production.Telemetry` (`Capture=false`, `Emit=false`) remove telemetry |
 
-`Maintain/Debug/Build.sh --help` lists these profiles and sets the `Skip`,
-`Spawn`, and `Render` switches.
+- `Cocoon` is spawned only when the preset's `ExtensionHost` is `CocoonNode` or
+  `CocoonInProcess`
+  (`Element/Mountain/Configuration/Source/Route/Branch/Predicate/Spawns_Cocoon.rs`).
+- `Spawn=false` skips the `Cocoon` spawn
+  (`Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Lifecycle/InitializeCocoon.rs`)
+  and the `Air` start
+  (`Element/Mountain/Configuration/Source/Binary/Service/AirStart/Start.rs`).
+- `Render=false` skips the `Wind` preload
+  (`Element/Sky/Source/Workbench/Electron/Bootstrap.ts`).
+- `Skip` in `.env.Land.Extensions` excludes built-in extensions; it does not
+  affect telemetry.
+- `Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Launch/BuildCocoonEnvironment.rs`
+  forwards `Capture`, `Pipe`, `Emit`, `Trace` and `Record` to the `Cocoon` child
+  process.
 
-`Mountain`'s `Element/Mountain/Source/Binary/Main/Entry.rs` always initialises
-both `PostHogPlugin::Initialize` and
-`CommonLibrary::Telemetry::Initialize::Fn(Tier::Mountain)` regardless of
-profile, so the kernel-only debug binary still produces a full `$tier=mountain`
-event stream.
+`Maintain Build --help` lists the profiles; `Maintain Build --Variant <name>`
+builds one shell variant by name.
 
 ---
 
 ## Adding a Sidecar 🚀
 
 1. Add `Common = { workspace = true }` to `Element/<New>/Cargo.toml`.
-2. Add a variant to the `Tier` enum in
-   `Element/Common/Source/Telemetry/Tier.rs`.
-3. Call `CommonLibrary::Telemetry::Initialize::Fn(Tier::<New>).await` from the
-   binary's `Main` or async entry.
-4. Optional: add a tile to the `Tier Coverage` dashboard pointing at
-   `event LIKE 'land:<new>:%'`.
+2. Add a variant to `Enum` in
+   `Element/Common/Configuration/Source/Communication/Telemetry/Tier.rs` and its
+   wire string in the `Compositional::Names!` rows.
+3. Call
+   `Common::Telemetry::Initialize::Fn(Common::Telemetry::Tier::Enum::<New>).await`
+   once from the binary's entry point.
+4. Emit with
+   `Common::Telemetry::Capture::Event::Fn("land:<new>:<action>", Some(vec![...]))`.
 
 Everything else comes from the shared layer.
 
 - Environment propagation from `Mountain`.
-- `OTLP` fan-in.
-- `$tier` tagging.
-- Dashboard rollups.
+- `OTLP` fan-in through `Console::Telemetry`.
+- `land.tier` tagging.
 - Production tree-shake.
+
+Query Jaeger by `land.tier=<new>` and name prefix `land:<new>:`.
 
 ---
 
 ## Related Documentation 📖
 
-- [Overview](Overview.md) - the two-pipe telemetry design.
-- [Effect-OTel](Effect-OTel.md) - the `Effect` span integration pattern.
+- [Overview](Overview.md) - the `OTLP` telemetry design.
+- [OpenTelemetry Integration Pattern](Effect-OTel.md) - the current `OTLP` span
+  and export integration pattern.
 - [Tree-Shaking](Tree-Shaking.md) - the production-zero contract.
 - [Building](../../GitHub/Building.md) - build profiles and artifact layout.
 - [Rust Infrastructure](../../GitHub/RustInfrastructure.md) - workspace crate

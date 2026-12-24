@@ -1,22 +1,26 @@
 # Workflow Example #9: User Data Synchronization
 
-> **Current-state note (2026-12-22):** `Cocoon` hosts the vanilla extension host
-> from `Rest`; `Mountain` owns storage/configuration; `Wind`/`Sky` route via
-> Tauri IPC/events. `Mountain`'s
-> `Configuration/Source/IPC/WindServiceHandlers/UserDataSync.rs` answers the
-> `userDataSync*` family with the no-provider state (`_getInitialData` →
-> `[0, [], null]`, empty machine/resource lists, acknowledgements); it does not
-> contact a sync store or sign in an account. Details below are historical where
-> they disagree.
-
 **Goal:**
 
-- A user logs into their account on a new machine.
-- The application downloads their settings, `settings.json`.
-- The application downloads their keybindings.
-- The application downloads their list of installed extensions.
-- The downloads come from a remote server.
-- The application applies everything to the new installation.
+- The workbench asks the host for user-data-sync state during startup and when
+  the Accounts or Sync UI opens.
+- `Mountain` answers the `userDataSync*` family with a no-provider state: no
+  account, no store, and no machine list.
+- No sync store is contacted and no account is signed in.
+- Extension `workspaceState` and `globalState` persist through `Mountain`'s
+  storage IPC.
+- Extension secrets use `Mountain`'s AES-256-GCM encryption before they are
+  written to storage.
+- When a sync provider is added, the same channel family is the integration
+  point for settings, keybindings, snippets and extensions.
+
+> [!NOTE] `Cocoon` hosts the vanilla VS Code extension host from `Rest`.
+> `Mountain` owns storage, configuration and the `userDataSync*` IPC channels;
+> `Wind` and `Sky` route the workbench calls through `MountainIPCInvoke` and
+> `sky://` events. `Mountain`'s
+> `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/UserData/UserDataSync.rs`
+> answers every user-data-sync channel with the no-provider state; it does not
+> contact a sync store or sign in an account.
 
 ---
 
@@ -24,24 +28,28 @@
 
 1. [Verification Status](#verification-status)
 2. [Flow Map](#flow-map)
-3. [Phase 1: User Authentication](#phase-1-user-authentication)
-4. [Phase 2: Triggering the Synchronization](#phase-2-triggering-the-synchronization)
-5. [Phase 3: Synchronizing a Specific Resource](#phase-3-synchronizing-a-specific-resource)
-6. [Phase 4: Applying the Merged State](#phase-4-applying-the-merged-state)
-7. [Phase 5: UI and Extension Host React to Changes](#phase-5-ui-and-extension-host-react-to-changes)
-8. [Extension Storage via Mountain](#extension-storage-via-mountain)
-9. [Extension Secrets via Mountain Encryption](#extension-secrets-via-mountain-encryption)
-10. [Related Documentation](#related-documentation)
+3. [Phase 1: Workbench Requests Sync State](#phase-1-workbench-requests-sync-state)
+4. [Phase 2: Mountain Answers the No-Provider State](#phase-2-mountain-answers-the-no-provider-state)
+5. [Phase 3: Account and Store Management Channels](#phase-3-account-and-store-management-channels)
+6. [Phase 4: Machine and Resource Provider Queries](#phase-4-machine-and-resource-provider-queries)
+7. [Extension Storage via Mountain](#extension-storage-via-mountain)
+8. [Extension Secrets via Mountain Encryption](#extension-secrets-via-mountain-encryption)
+9. [Related Documentation](#related-documentation)
 
 ---
 
 ## Verification Status ⚠️
 
-This workflow describes the user data synchronization architecture.
+This workflow documents the user-data-sync channels and local persistence.
 
-- Verify against
-  [`Element/Mountain/Configuration/Source/Environment/Workspace/SynchronizationProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/SynchronizationProvider.rs)
-  for the actual implementation.
+- Verify the no-provider answers against
+  [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/UserData/UserDataSync.rs`](https://github.com/CodeEditorLand/Land/tree/Current/Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/UserData/UserDataSync.rs)
+  and
+  [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/UserData/UserDataSyncUtil.rs`](https://github.com/CodeEditorLand/Land/tree/Current/Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/UserData/UserDataSyncUtil.rs).
+- Verify storage against
+  [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Editor/Storage/Router.rs`](https://github.com/CodeEditorLand/Land/tree/Current/Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Editor/Storage/Router.rs).
+- Verify encryption against
+  [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Encryption/Key.rs`](https://github.com/CodeEditorLand/Land/tree/Current/Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Encryption/Key.rs).
 
 ---
 
@@ -49,236 +57,194 @@ This workflow describes the user data synchronization architecture.
 
 ```mermaid
 sequenceDiagram
-    participant User as User
-    participant UI as Wind/Sky UI
-    participant AS as AuthenticationService
-    participant AP as AuthenticationProvider
-    participant M1 as Mountain<br/>(OAuth Handler)
-    participant ASVC as UserDataAutoSyncService
-    participant UDSS as UserDataSyncService
-    participant SS as SettingsSynchronizer
-    participant UDS as UserDataSyncStoreService
-    participant RS as Remote Sync Server
-    participant CS as ConfigurationService
-    participant CP as ConfigurationProvider<br/>(Cocoon)
-    participant EXT as Extensions
+    participant UI as Workbench<br/>(Wind/Sky)
+    participant M as Mountain<br/>(UserDataSync)
+    participant S as Mountain Storage
+    participant E as Mountain Encryption
+    participant Cocoon as Cocoon<br/>(Ext Host)
 
-    User->>UI: Click Sign In
-    UI->>AS: workbench.action.authentication.signIn
-    AS->>AP: Get auth session (OAuth)
-    AP->>M1: $getSession gRPC
-    M1->>M1: OAuth flow<br/>Open browser
-    M1->>M1: Store token in keyring<br/>(SecretsProvider)
-    M1-->>AP: OAuth token
-    AP-->>AS: Success
-    AS->>ASVC: Trigger sync after sign-in
-    ASVC->>UDSS: sync()
-    UDSS->>SS: SettingsSynchronizer.sync()
-    SS->>UDS: GET request<br/>(with OAuth token)
-    UDS->>RS: GET /user/data/settings<br/>Authorization: token
-    RS-->>UDS: Remote settings.json
-    UDS-->>SS: Remote content
-    SS->>SS: FsReader.read<br/>(local settings.json)
-    SS->>SS: Three-way merge<br/>Local + Remote + Base
-    SS->>SS: Resolve conflicts intelligently
-    SS->>SS: FsWriter.write<br/>(merged settings.json)
-    SS->>CS: reloadConfiguration()
-    CS->>CS: Re-read config files
-    CS->>CS: Update AppState.Configuration
-    CS->>CP: $acceptConfigurationChanged<br/>gRPC notification
-    CS->>UI: sky://configuration/changed<br/>Tauri event
-    CP->>EXT: onDidChangeConfiguration event
-    UI->>UI: Settings UI updates<br/>Editor appearance changes
-    EXT->>EXT: Extension adjusts behavior<br/>using new settings
-    UI-->>User: Synchronization complete
+    UI->>M: MountainIPCInvoke userDataSync:_getInitialData
+    M-->>UI: [0, [], null]
+    UI->>M: userDataSync:hasPreviouslySynced
+    M-->>UI: false
+    UI->>M: userDataSyncAccount:getAccount
+    M-->>UI: ack (no account)
+    UI->>M: userDataSyncMachines:getMachines
+    M-->>UI: []
+    UI->>M: userDataSync:turnOn / pull / accept
+    M-->>UI: ack (no-op)
+
+    Cocoon->>UI: ExtHostStorage / ExtHostSecrets RPC
+    UI->>M: storage:get / storage:set
+    M->>S: read or write memento
+    UI->>M: encryption:encrypt / encryption:decrypt
+    M->>E: AES-256-GCM with machine key
+    E-->>M: ciphertext or plaintext
+    M-->>UI: value or ack
 ```
 
 ---
 
-## Phase 1: User Authentication 🔐
+## Phase 1: Workbench Requests Sync State 📡
 
-`Wind`, `Cocoon`, and `Mountain` own this phase.
+`Wind` and `Sky` own this phase.
 
-1. **User Action (`Wind/Sky`).**
-    - **Action:** The user clicks the "Sign In" button in the Account menu.
-    - This triggers the `workbench.action.authentication.signIn` command.
+1. **Workbench startup (`Sky`).**
+    - **Action:** The workbench's user-data-sync services initialize.
+    - They call the `userDataSync*` channels through `MountainIPCInvoke`.
+    - The first calls are `userDataSync:_getInitialData`,
+      `userDataSync:hasPreviouslySynced` and `userDataSync:hasLocalData`.
+    - The workbench also asks for the account, store management, machine and
+      resource-provider state when the Accounts or Sync UI is opened.
 
-2. **Authentication Flow (`Wind`, `Cocoon`, and `Mountain`).**
-    - **Action:** The `AuthenticationService` in `Wind` receives the command.
-    - This triggers a request to `Cocoon`'s `AuthenticationProvider`.
-    - The request asks for an authentication session.
-    - The session may use OAuth against GitHub or another service.
-    - The `AuthenticationProvider` in `Cocoon` makes a `$getSession` gRPC call
-      to `Mountain`.
-    - `Mountain`'s `AuthenticationProvider` implementation handles the OAuth
-      flow.
-    - This likely involves opening a browser window and listening for a callback
-      URI.
-    - **Result:** A successful authentication results in an OAuth token.
-    - The token is stored securely, for example in the system keyring via
-      `SecretsProvider`.
-    - The user is now signed in.
-    - The `UserDataSyncAccountService` now knows the user's identity.
-    - It has a token to make authenticated API calls.
+2. **Dispatch (`Mountain`).**
+    - **Action:** `MountainIpcInvoke`
+      (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIpcInvoke.rs`)
+      matches the `userDataSync:`, `userDataSyncAccount:`,
+      `userDataSyncStoreManagement:`, `userDataSyncMachines:`,
+      `userDataAutoSync:` and `IUserDataSyncResourceProviderService:` prefixes.
+    - It calls `UserData::UserDataSync::Route(command, arguments)`.
+    - `userDataSyncUtil:*` calls go to `UserData::UserDataSyncUtil::Route`.
+    - Unknown commands under these prefixes return `None` and are reported as
+      method-not-found.
 
 ---
 
-## Phase 2: Triggering the Synchronization 🔄
+## Phase 2: Mountain Answers the No-Provider State 🗄️
 
 `Mountain` owns this phase.
 
-3. **`UserDataAutoSyncService` (`Mountain`).**
-    - **Action:** After a successful sign-in, the `UserDataAutoSyncService` is
-      triggered.
-    - Alternatively, the user can trigger it manually.
-    - It can also be triggered on a regular interval.
-    - This service is the central orchestrator for the entire sync process.
-    - It decides what to sync, such as settings and extensions.
-    - It decides the order of the sync.
-    - It begins by calling the `IUserDataSyncService.sync()`.
+3. **`UserDataSync::Route` (`Mountain`).**
+    - **Action:** The route matches the command and returns the no-provider
+      answer.
+    - It reports the no-account and no-provider state rather than inventing sync
+      data or accounts.
+    - It ignores the arguments.
 
-4. **`UserDataSyncService.sync()` (`Mountain`).**
-    - **Action:** The `sync()` method iterates through a list of registered
-      synchronizers.
-    - Examples are `SettingsSynchronizer` and `ExtensionsSynchronizer`.
-    - For each synchronizer, it calls its `sync()` method.
-    - The following steps follow the `SettingsSynchronizer`.
+| Command                                                                                                | Answer                                                    |
+| ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| `userDataSync:_getInitialData`                                                                         | `[0, [], null]`                                           |
+| `userDataSync:resolveContent`                                                                          | ack `UserDataSync:ResolveContent`                         |
+| `userDataSync:hasPreviouslySynced`                                                                     | `false`                                                   |
+| `userDataSync:hasLocalData`                                                                            | `false`                                                   |
+| `userDataSync:accept` / `replace` / `reset`                                                            | ack `UserDataSync:<Method>`                               |
+| `userDataSync:stop` / `pull`                                                                           | ack `UserDataSync:<Method>`                               |
+| `userDataSync:turnOn` / `turnOff`                                                                      | ack `UserDataSync:<Method>`                               |
+| `userDataSyncAccount:_getInitialData`                                                                  | ack `UserDataSyncAccount:GetInitialData`                  |
+| `userDataSyncAccount:getAccount`                                                                       | ack `UserDataSyncAccount:GetAccount`                      |
+| `userDataSyncStoreManagement:_getInitialData`                                                          | ack `UserDataSyncStoreManagement:GetInitialData`          |
+| `userDataAutoSync:triggerSync` / `turnOn` / `turnOff`                                                  | ack `UserDataAutoSync:<Method>`                           |
+| `userDataSyncMachines:getMachines`                                                                     | `[]`                                                      |
+| `userDataSyncMachines:addCurrentMachine` / `removeCurrentMachine` / `renameMachine` / `setEnablements` | ack `UserDataSyncMachines:<Method>`                       |
+| `IUserDataSyncResourceProviderService` list getters                                                    | `[]`                                                      |
+| `IUserDataSyncResourceProviderService:getMachineId`                                                    | ack `IUserDataSyncResourceProviderService:GetMachineId`   |
+| `IUserDataSyncResourceProviderService:resolveContent`                                                  | ack `IUserDataSyncResourceProviderService:ResolveContent` |
 
----
-
-## Phase 3: Synchronizing a Specific Resource ⚙️
-
-`Mountain` and the remote server own this phase.
-
-5. **`SettingsSynchronizer.sync()` (`Mountain`).**
-    - **Action:** The settings synchronizer needs the latest version of
-      `settings.json` from the remote server.
-    - It uses a `UserDataSyncStoreService`, which is an HTTP client under the
-      hood.
-    - It makes an authenticated `GET` request to a predefined cloud endpoint.
-    - An example is `https://my-sync-service.com/user/data/settings`.
-    - It includes the user's OAuth token in the request headers.
-
-6. **Remote Sync Service (External Server).**
-    - **Action:** The cloud service receives the request.
-    - It validates the token.
-    - It fetches the user's stored `settings.json` content from its database.
-    - It returns the content as the HTTP response.
-
-7. **Merging Changes (`Mountain`).**
-    - **Action:** The `SettingsSynchronizer` in `Mountain` receives the remote
-      `settings.json` content.
-    - It also reads the user's local `settings.json` file using the `FsReader`
-      effect.
-    - **Crucial Step:** It now performs a three-way merge.
-    - It compares the local version.
-    - It compares the remote version.
-    - It compares a base version, the state from the last successful sync, which
-      is stored locally.
-    - This merge logic is defined in a file such as
-      `vs/platform/userDataSync/common/settingsMerge.ts`.
-    - It intelligently combines the changes.
-    - If the user added a setting locally and a different setting on another
-      machine, the merge result contains both.
-    - If there is a direct conflict on the same key, it might be flagged for the
-      user to resolve.
+4. **Utility defaults (`Mountain`).**
+    - `userDataSyncUtil:resolveDefaultIgnoredSettings` answers `[]`.
+    - `userDataSyncUtil:resolveUserKeybindings` answers `{}`.
+    - `userDataSyncUtil:resolveFormattingOptions` answers the default formatting
+      options.
+    - Unknown `userDataSyncUtil:*` commands return `None`.
+    - No sync store is contacted; the answers are local constants.
 
 ---
 
-## Phase 4: Applying the Merged State 💾
+## Phase 3: Account and Store Management Channels 🔐
 
 `Mountain` owns this phase.
 
-8. **Applying Settings (`Mountain`).**
-    - **Action:** The `SettingsSynchronizer` now has the final, merged
-      `settings.json` content.
-    - It uses the `FsWriter` effect to write this new content back to the local
-      `settings.json` file.
-    - This overwrites the file.
+5. **Account state.**
+    - The workbench calls `userDataSyncAccount:_getInitialData` and
+      `userDataSyncAccount:getAccount`.
+    - `Mountain` acknowledges both with no account data.
+    - No OAuth flow, browser callback, token exchange or keyring write is
+      started.
+    - The workbench's account UI therefore shows the no-account state.
 
-9. **Configuration Reload (`Mountain`).**
-    - **Action:** After the file is written, the `SettingsSynchronizer` tells
-      the rest of the application to recognize the changes.
-    - It calls a method on the `ConfigurationService`, such as
-      `reloadConfiguration()`.
-    - The `ConfigurationService` re-reads all settings files from disk.
-    - It reconstructs the effective configuration.
-    - It updates the `Configuration` object in `AppState`.
-
-10. **Notifying `Cocoon` and `Wind/Sky`.**
-    - **Action:** The `ConfigurationService` in `Mountain` detects that the
-      configuration has changed.
-    - It sends a `$acceptConfigurationChanged` gRPC notification to `Cocoon`.
-    - The notification includes a summary of the keys that changed.
-    - It also emits a `sky://configuration/changed` Tauri event to the
-      `Wind/Sky` frontend.
+6. **Store management.**
+    - The workbench calls `userDataSyncStoreManagement:_getInitialData`.
+    - `Mountain` acknowledges with the no-provider state.
+    - `userDataSyncStoreManagement` does not persist a store configuration or
+      contact a remote endpoint.
+    - Auto-sync triggers (`userDataAutoSync:triggerSync`, `turnOn`, `turnOff`)
+      are acknowledged without scheduling work.
 
 ---
 
-## Phase 5: UI and Extension Host React to Changes 📢
+## Phase 4: Machine and Resource Provider Queries 🧭
 
-`Cocoon`, `Wind`, and `Sky` own this phase.
+`Mountain` owns this phase.
 
-11. **`ConfigurationProvider` (`Cocoon`).**
-    - **Action:** The `ConfigurationProvider` in `Cocoon` receives the
-      `$acceptConfigurationChanged` notification.
-    - It updates its internal cache of the configuration.
-    - It fires its `onDidChangeConfiguration` event.
-    - The event is exposed to all extensions as
-      `vscode.workspace.onDidChangeConfiguration`.
+7. **Machine list.**
+    - `userDataSyncMachines:getMachines` answers `[]`.
+    - `addCurrentMachine`, `removeCurrentMachine`, `renameMachine` and
+      `setEnablements` are acknowledged without persisting machines.
 
-12. **UI Update (`Wind/Sky`).**
-    - **Action:** Components in the UI listen for the
-      `sky://configuration/changed` event.
-    - The Settings UI, for example, re-renders to show the new values.
-    - The editor re-reads settings such as `editor.fontSize`.
-    - The editor updates its appearance.
-
-13. **Extension Reaction (`Cocoon`).**
-    - **Action:** An extension listening for configuration changes receives the
-      event.
-    - It might call `vscode.workspace.getConfiguration('myExtension')`.
-    - This gets its new settings.
-    - It adjusts its behavior accordingly.
-    - The synchronization process for settings is now complete.
-    - The same pattern is repeated for keybindings, snippets, and extensions.
+8. **Resource provider.**
+    - The list getters on `IUserDataSyncResourceProviderService` answer `[]`:
+      remote and local synced profiles, remote and local sync resource handles,
+      associated resources, and local synced machines.
+    - `getMachineId` and `resolveContent` are acknowledged without reading a
+      store.
 
 ---
 
 ## Extension Storage via Mountain 🗄️
 
 - Extension `workspaceState` and `globalState` (`Memento`) are backed by
-  Mountain.
-- The backing uses `storage:get` and `storage:set` IPC, not a local file.
-- The `Memento` implementation in `Handler/Extension/Host/ActivateExtension.ts`
-  reads initial values.
-- It reads them through `storage:get` during activation.
-- It writes through `storage:set` on every `update()` call.
-- Extension state therefore persists across Cocoon restarts.
+  `Mountain`'s storage IPC, not by a local file managed by the extension.
+- The workbench storage service calls `storage:get`, `storage:set`,
+  `storage:getItems`, `storage:updateItems`, `storage:delete` and
+  `storage:keys`.
+- `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Editor/Storage/Router.rs`
+  dispatches those commands to the storage handlers.
+- `storage:optimize` flushes pending debounced writes for both global and
+  workspace scopes before a workspace close or hot reload.
+- `Mountain` hydrates the memento from disk at startup
+  (`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Memento.rs`),
+  so the workbench's first `storage:getItems` sees the persisted map.
 - The extension does not need to manage its own storage file.
 
 ---
 
 ## Extension Secrets via Mountain Encryption 🔑
 
-`context.secrets` uses Mountain's AES-256-GCM encryption layer, not plaintext
-storage.
+`context.secrets` uses `Mountain`'s AES-256-GCM encryption layer rather than
+plaintext storage.
 
 - **`secrets.store(key, value)`:**
-    - Calls Mountain `encryption:encrypt` with the plaintext value.
-    - Then calls `storage:set` with the ciphertext.
+    - The workbench's secret storage encrypts the value through the
+      `encryption:encrypt` channel.
+    - It stores the ciphertext under the `secret://<key>` storage key with
+      `storage:set`.
 - **`secrets.get(key)`:**
-    - Calls `storage:get` for the ciphertext.
-    - Then calls `encryption:decrypt` to recover the plaintext.
+    - The workbench reads the ciphertext with `storage:get`.
+    - It calls `encryption:decrypt` to recover the plaintext.
 - **`secrets.delete(key)`:**
-    - Calls `storage:set` with an empty string.
+    - The workbench removes the `secret://<key>` entry from storage.
 
-The encryption key is derived from a SHA-256 hash of the machine UUID. The
-derivation lives in `Encryption/Key.rs`. This makes the key machine-stable
-across sessions.
+`Mountain`'s `Encryption` handlers
+(`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Encryption/Encrypt.rs`
+and `Decrypt.rs`) use AES-256-GCM:
 
-- Secrets are never written to disk in plaintext.
-- The `onDidChange` event fires after every `store` or `delete` call.
+- `encryption:encrypt` returns base64 `<12-byte nonce><ciphertext+tag>` and
+  answers `""` for empty input.
+- `encryption:decrypt` splits the 12-byte nonce, opens the blob and returns the
+  plaintext; empty input, bad base64, a blob under 28 bytes or a failed open
+  answer `""`.
+- A fresh random nonce is used per call; associated data is empty.
+- The 256-bit key is derived as `SHA-256("Land-Encryption-v1" + machine_id)` in
+  `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Encryption/Key.rs`.
+  The machine id comes from the macOS `IOPlatformUUID`, Linux `/etc/machine-id`
+  (then dbus) or the Windows `MachineGuid`.
+- The key is cached for the process lifetime, including a failed lookup.
+
+- Ciphertext, not plaintext, is written to storage.
+- The workbench fires its secret-change event after every store or delete call.
+- When the workbench's encryption service reports encryption unavailable, its
+  secret storage falls back to in-memory storage; the `Mountain` handlers are
+  the persistent path.
 
 ---
 

@@ -2,15 +2,33 @@
 
 Status: **implemented**. The manifest/request types live in
 `Element/Rest/Configuration/Source/Bundle/Manifest.rs`, the producer in
-`Bundle/Workbench.rs` and `CLI/Run/Build/WorkbenchBundle.rs`, the plan and validation
-handoff in `Element/Maintain/Configuration/Source/Build/Contract/Decision.rs` and
-`Element/Maintain/Configuration/Source/Build/Transaction/Bundle.rs`,
-and the Sky consumer in `Element/Sky/Source/Function/RestBundle.ts`,
+`Element/Rest/Configuration/Source/Bundle/Workbench.rs` and
+`Element/Rest/Configuration/Source/CLI/Run/Build/WorkbenchBundle.rs`, the plan
+and validation handoff in
+`Element/Maintain/Configuration/Source/Build/Contract/Decision.rs` and
+`Element/Maintain/Configuration/Source/Build/Transaction/Bundle.rs`, and the Sky
+consumer in `Element/Sky/Source/Function/RestBundle.ts`,
 `Element/Sky/Source/Workbench/Manifest.astro` and `Element/Sky/astro.config.ts`.
-The sections below describe the protocol as implemented; where an earlier design
-note differs, the source wins.
+The sections below describe the protocol as implemented.
 
-## 1. Purpose
+---
+
+## Table of Contents 📑
+
+1. [Purpose](#1-purpose)
+2. [Terms](#2-terms)
+3. [Protocol Overview](#3-protocol-overview)
+4. [Manifest schema (`land.rest.bundle.v1`)](#4-manifest-schema-landrestbundlev1)
+5. [Invariants](#5-invariants)
+6. [Mode and profile mapping](#6-mode-and-profile-mapping)
+7. [Failure and recovery rules](#7-failure-and-recovery-rules)
+8. [API surface](#8-api-surface)
+9. [Implementation map](#9-implementation-map)
+10. [Current limits](#10-current-limits)
+
+---
+
+## 1. Purpose 🎯
 
 Define one contract between `Maintain`, `Rest`, and `Sky` for bundling the VS
 Code workbench. `Rest` is upstream of `Sky` in the artifact DAG: `Sky` depends
@@ -21,17 +39,17 @@ Vite/Rollup.
 
 The protocol separates three authorities:
 
-| Actor                          | Authority                                                                                                                              |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor                                    | Authority                                                                                                                              |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | `Maintain` (`Build::Contract::Decision`) | Resolve profile, route, variant, mode, defines, and output policy.                                                                     |
-| `Rest`                         | Compile the VS Code platform; plan and bundle the workbench closure; emit the manifest and files.                                      |
-| `Sky`                          | Build the shell, pages, Wind UI, and Worker UI; load the Rest bundle from its manifest; never resolve `out/vs/**` for a bundled route. |
+| `Rest`                                   | Compile the VS Code platform; plan and bundle the workbench closure; emit the manifest and files.                                      |
+| `Sky`                                    | Build the shell, pages, Wind UI, and Worker UI; load the Rest bundle from its manifest; never resolve `out/vs/**` for a bundled route. |
 
 The protocol is **transport-neutral**: it is a directory + manifest contract. It
 can be carried by a CLI invocation, a Rust function call, or an environment
 variable during the build.
 
-## 1.1 Requirement formalization
+### 1.1 Requirement formalization
 
 The requirement is not "make `Sky` call Vite with more inputs". It is:
 
@@ -88,7 +106,7 @@ The requirement is not "make `Sky` call Vite with more inputs". It is:
 | 8    | —                                           | —                                | Emit page + overlays, copy bundle | —                       |
 | 9    | —                                           | —                                | —                                 | Embed frontend + bundle |
 
-## 1.2 Central decision table
+### 1.2 Central decision table
 
 The plan row is the only place a variant is selected. `Maintain` computes it
 from the profile/route; `Rest` receives the resolved values; `Sky` consumes the
@@ -126,7 +144,9 @@ Rules:
 - The plan row is logged once before the build; the manifest repeats it so Sky
   and post-build verification can assert the same values.
 
-## 2. Terms
+---
+
+## 2. Terms 📖
 
 - **Mode**: `modules` (per-module serving, development/watch) or `bundled` (a
   prebuilt JS bundle, currently `workbench.entry.js`, for the workbench
@@ -145,7 +165,9 @@ Rules:
 - **External**: a module specifier that is deliberately left outside the bundle.
   For a `bundled` workbench, externals are forbidden.
 
-## 3. Protocol Overview
+---
+
+## 3. Protocol Overview 🔌
 
 ```
 Maintain                 Rest                         Sky
@@ -337,7 +359,7 @@ into `Target/RestBundle/<variant>/` (the `/RestBundle/...` URL space) so the
 Tauri frontend contains it. `Sky` continues to bundle only its own shell, Wind
 UI, Worker UI, and overlay code.
 
-### 3.11 Step 11 — Tauri embed
+### 3.10 Step 11 — Tauri embed
 
 `Mountain`/Tauri embeds the final frontend including
 `Target/frontend/RestBundle/`. The `Prepare_Frontend` step copies all
@@ -346,7 +368,9 @@ no `Static` drop can lose the bundle. The embedded asset resolver serves
 `manifest.base` paths from that directory. No build-time behavior is required
 beyond embedding and retaining the manifest.
 
-## 4. Manifest schema (`land.rest.bundle.v1`)
+---
+
+## 4. Manifest schema (`land.rest.bundle.v1`) 📦
 
 ```json
 {
@@ -417,7 +441,9 @@ Rules:
   themselves.
 - The manifest is immutable after publish.
 
-## 5. Invariants
+---
+
+## 5. Invariants 🔒
 
 1. **Single producer.** Only `Rest` writes workbench bundle files and the
    manifest.
@@ -430,15 +456,18 @@ Rules:
    manifest; it never sees a partially written bundle.
 5. **Explicit mode.** `modules` and `bundled` are explicit request fields;
    production-bundled builds fail rather than fall back.
-6. **Route authority.** `Maintain` (`Build::Contract::Decision`) chooses profile, route,
-   variant, and mode; `Rest` validates the request; `Sky` does not infer them.
+6. **Route authority.** `Maintain` (`Build::Contract::Decision`) chooses
+   profile, route, variant, and mode; `Rest` validates the request; `Sky` does
+   not infer them.
 7. **No double bundling.** `Sky` must not re-bundle files already emitted by
    `Rest`; it references them from the manifest.
 8. **Cache correctness.** Maintain's cache key covers the compiled source digest
    and request fields; `LandBundleManifestDigest` records the manifest digest
    for the build scripts.
 
-## 6. Mode and profile mapping
+---
+
+## 6. Mode and profile mapping 🗺️
 
 | Mode      | Who serves modules                                              | Use                        |
 | --------- | --------------------------------------------------------------- | -------------------------- |
@@ -457,16 +486,18 @@ Rules:
 - `Bundle=true` alone is insufficient: `mode` is an explicit resolved field, not
   an inference from a flag.
 
-`Build::Contract::Decision::Resolve::Fn` implements this table: `production`/`release`
-profiles and `*bundled*` profiles resolve to `mode=bundled`; debug profiles
-without a bundled Route resolve to `mode=modules`; a Tauri route resolves to
-`variant=electron`, a browser route to `browser`, sessions profiles to
-`sessions`, and workbench profiles to `workbench`. `LandBundleMode` and
-`LandBundleVariant` are explicit overrides. The old `Pack`/`Boot` values are
-retained only for compatibility diagnostics; they are not read by `Sky` in
-manifest mode.
+`Build::Contract::Decision::Resolve::Fn` implements this table:
+`production`/`release` profiles and `*bundled*` profiles resolve to
+`mode=bundled`; debug profiles without a bundled Route resolve to
+`mode=modules`; a Tauri route resolves to `variant=electron`, a browser route to
+`browser`, sessions profiles to `sessions`, and workbench profiles to
+`workbench`. `LandBundleMode` and `LandBundleVariant` are explicit overrides.
+`Pack`/`Boot` values are retained only for compatibility diagnostics; they are
+not read by `Sky` in manifest mode.
 
-## 7. Failure and recovery rules
+---
+
+## 7. Failure and recovery rules 🛡️
 
 | Failure                                                           | Result                                                                                      |
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -483,7 +514,9 @@ Recovery is always: fix the request/inputs and rerun the Rest bundle; do not
 publish a partial bundle and do not fall back to per-module serving in a bundled
 profile.
 
-## 8. API surface
+---
+
+## 8. API surface 🧩
 
 Rest:
 
@@ -521,23 +554,34 @@ RestBundleRuntime(Manifest, Path) -> RestBundleRuntimeInfo
 CopyRestBundle(State, TargetDir) -> void
 ```
 
-## 9. Implementation map
+---
 
-- **Rest**: `Bundle/Manifest.rs` (`Request`, `Manifest`,
-  `Read`/`Write`/`Verify`), `Bundle/Workbench.rs` (entry selection,
+## 9. Implementation map 🗂️
+
+- **Rest**: `Element/Rest/Configuration/Source/Bundle/Manifest.rs` (`Request`,
+  `Manifest`, `Read`/`Write`/`Verify`),
+  `Element/Rest/Configuration/Source/Bundle/Workbench.rs` (entry selection,
   computed-import rewrite, Rolldown, staging publish, manifest),
-  `CLI/Run/WorkbenchBundle.rs` (the `WorkbenchBundle` verb).
-- **Maintain**: `Build/Decision.rs` (one plan row), `Build/Bundle.rs` (request,
-  Rest invocation, manifest validation, environment handoff), `Build/CLI.rs`
+  `Element/Rest/Configuration/Source/CLI/Run/Build/WorkbenchBundle.rs` (the
+  `WorkbenchBundle` verb).
+- **Maintain**:
+  `Element/Maintain/Configuration/Source/Build/Contract/Decision.rs` (one plan
+  row), `Element/Maintain/Configuration/Source/Build/Transaction/Bundle.rs`
+  (request, Rest invocation, manifest validation, environment handoff),
+  `Element/Maintain/Configuration/Source/Build/Driver/CLI/Stage/Execute.rs`
   (runs Rest before Sky and passes the handoff).
-- **Sky**: `Function/RestBundle.ts` (manifest read/validate/runtime/copy),
-  `Workbench/Manifest.astro` (manifest-mode page shell), `astro.config.ts`
-  (manifest mode switch, `astro:build:done` copy, modulepreload filtering).
-- **Tauri/Mountain**: `Maintain/.../Build/Mountain/Tauri.rs`
+- **Sky**: `Element/Sky/Source/Function/RestBundle.ts` (manifest
+  read/validate/runtime/copy), `Element/Sky/Source/Workbench/Manifest.astro`
+  (manifest-mode page shell), `Element/Sky/astro.config.ts` (manifest mode
+  switch, `astro:build:done` copy, modulepreload filtering).
+- **Tauri/Mountain**:
+  `Element/Maintain/Configuration/Source/Build/Transaction/Mountain/Tauri.rs`
   (`Materialize_Static_Application_At`) copies every non-`Static` Sky output
   entry, including `RestBundle/`, into `Target/frontend`.
 
-## 10. Current limits
+---
+
+## 10. Current limits ⚠️
 
 - In `bundled` mode `runtime.vscodeFileRoot` is the bundle mount
   (`/RestBundle/<variant>/`), while runtime-only assets remain in the compiled
@@ -555,3 +599,10 @@ CopyRestBundle(State, TargetDir) -> void
   verify at runtime that the workbench makes no undeclared requests.
 - Without `LAND_REST_BUNDLE_MANIFEST`, Sky keeps the existing modules-mode
   `Pack`/`Boot` paths.
+
+---
+
+**Project Maintainers:** Source Open
+([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
+[GitHub Repository](https://github.com/CodeEditorLand/Land) |
+[Report an Issue](https://github.com/CodeEditorLand/Land/issues)

@@ -1,59 +1,13 @@
 # Workflow Example #1: Application Startup and Handshake
 
-> **Current-state note (2026-12-22):** `Cocoon` is a single-process Node host of
-> vanilla VS Code `extensionHostProcess.js` from `Rest`; `Rest` owns the
-> compiled tree; `Mountain` is the Tauri host; `Wind`/`Sky` are the renderer
-> compatibility layer; gRPC is loopback+token+optional TLS. Mountain writes
-> `CocoonInitData.json` (workspace folders, extensions, environment, and
-> `landConfiguration` carrying configuration data/keys) and passes it as
-> `LAND_INIT_DATA_FILE`; `Cocoon`'s `MainContext` is all `Relay` (565 methods, 0
-> `Upstream`, six `Native` bootstrap replies) with `Passthrough` fallback on
-> `-32601`/`Unimplemented`, and `Protocol/Reverse.ts` dispatches
-> `cocoon:notify`/`cocoon:request` calls into the ext host, including the tree
-> drag/drop, SCM provider callbacks, webview deserialization, custom-editor
-> save/resolve, debug focus, auth/MCP transport, notebook serializer/status-bar
-> and LM binary-buffer routes. The boot handshake has a 30 s timeout and
-> explicit transport error handling. Mountain's `Track` has 29 domains, 659
-> `EffectClaims` rows and 388 `MainThread` claims; all 565 `MainThread` methods
-> are covered (39 explicit `GenericRequest` routes + 526 `Track`-claimed).
-> Details below are historical where they disagree.
-
-> [!IMPORTANT] **Current architecture (supersedes the details below).** Where
-> this document and the source disagree, the source wins.
->
-> - **17 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Exchange`,
->   `Grove`, `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`,
->   `Water`, `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the
->   compiled VS Code tree.
-> - **Cocoon**: single-process `Node.js` host of the vanilla VS Code
->   `extensionHostProcess.js` from `Rest` (`RPCProtocol` / `MainContext` /
->   `ExtHostContext`). No Effect-TS `vscode` shim and no child-process spawn
->   (`LAND_EXTHOST_CHILD` is gone).
-> - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
->   `extension-host` capability; not a store.
-> - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
->   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
->   locally).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 182 `sky://`
->   channels (excluded from CI for now).
-> - **Water**: emits Mountain's `Configuration/Generated/Water/` tree and the
->   Vine and Cocoon `Configuration/Generated` trees; `SurfaceTree::Elements()`
->   is empty at HEAD.
-> - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
->   `prepublishOnly.sh`.
-> - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
->   `PostHog*` variables or mentions below are historical and inert.
-> - **Vine** gRPC: loopback + token + optional TLS. **Builds**: single-Variant,
->   `Maintain Build --Variant <name>`.
-
 **Goal:**
 
 - Launch the entire `Land` application.
 - Cover the `Mountain` native backend.
-- Cover the `Wind` UI.
+- Cover the `Sky` and `Wind` UI.
 - Cover the `Cocoon` extension host.
 - Detail the critical startup sequence.
-- Detail the IPC handshake.
+- Detail the extension-host handshake and the Vine gRPC connection.
 - Detail the initialization of all core services.
 - Set the stage for all other user interactions.
 
@@ -65,9 +19,10 @@ This is the foundational workflow that enables all others.
 
 1. [Workflow Map](#workflow-map)
 2. [Phase 1: Native Application Startup](#phase-1-native-application-startup)
-3. [Phase 2: Sidecar Handshake and UI Launch](#phase-2-sidecar-handshake-and-ui-launch)
+3. [Phase 2: Cocoon and the Extension-Host Handshake](#phase-2-cocoon-and-the-extension-host-handshake)
 4. [Phase 3: Launching the Workbench](#phase-3-launching-the-workbench)
-5. [Related Documentation](#related-documentation)
+5. [Handshake Guarantees](#handshake-guarantees)
+6. [Related Documentation](#related-documentation)
 
 ---
 
@@ -77,43 +32,60 @@ This is the foundational workflow that enables all others.
 sequenceDiagram
     participant User as User
     participant Mountain as Mountain<br/>(Native Backend)
-    participant Cocoon as Cocoon<br/>(Extension Host)
-    participant VSCode as VSCode<br/>(Workbench UI)
+    participant Vine as Vine gRPC<br/>(127.0.0.1:50051 / :50052)
+    participant Cocoon as Cocoon<br/>(Node.js Extension Host)
+    participant ExtHost as Vanilla ExtHost<br/>(in Cocoon)
+    participant Sky as Sky + Wind<br/>(Renderer)
+    participant Rest as Rest<br/>(Compiled Workbench)
 
-    User->>Mountain: Launch Application
+    User->>Mountain: Launch Land
     activate Mountain
-    Mountain->>Mountain: Create AppState and AppRuntime
-    Mountain->>Mountain: Load Configuration
-    Mountain->>Mountain: Scan Extensions
-    Mountain->>Mountain: Start gRPC Server
-    Mountain->>Cocoon: Spawn Node.js Process (bootstrap-fork.js)
+    Mountain->>Mountain: Boot::Fn (single-instance claim, env, Tokio, CLI, state)
+    Mountain->>Mountain: Setup::Fn (registrations, main window, env/runtime)
+    deactivate Mountain
+
+    activate Mountain
+    par Post-setup stage 1
+        Mountain->>Mountain: Configuration pass 1
+    and
+        Mountain->>Mountain: Extension scan
+    end
+    par Post-setup stage 2
+        Mountain->>Mountain: Configuration re-merge
+    and
+        Mountain->>Vine: Start gRPC server (127.0.0.1:50051)
+    end
+    Mountain->>Cocoon: Spawn Node.js (Main.js) with LAND_INIT_DATA_FILE, LAND_EXTHOST_SOCKET, ports, token
     deactivate Mountain
 
     activate Cocoon
-    Cocoon->>Mountain: $initialHandshake gRPC notification
+    Cocoon->>Cocoon: BuildInitData / VerifyCommit / VerifyPackaging
+    Cocoon->>Cocoon: Listen on LAND_EXTHOST_SOCKET
+    Cocoon->>Vine: Start Cocoon gRPC server (127.0.0.1:50052)
+    Cocoon->>Cocoon: Import extensionHostProcess.js in-process
+    ExtHost->>Cocoon: Connect to pipe and send Ready
+    Cocoon->>ExtHost: Send InitData
+    ExtHost->>Cocoon: Send Initialized
+    Cocoon->>Cocoon: Create RPCProtocol / MainContext / ExtHostContext
+    Cocoon->>Cocoon: Register MainContext Relay bridge and Reverse dispatcher
+    Cocoon->>ExtHost: Drive workspace, configuration, and extensions
     deactivate Cocoon
 
     activate Mountain
-    Mountain->>Mountain: Gather InitData from AppState
-    Mountain->>Cocoon: initExtensionHost gRPC request
+    Mountain->>Vine: ConnectToSideCar("cocoon-main", http://127.0.0.1:50052) with retry/backoff
+    Vine-->>Mountain: Connected
+    Mountain->>Cocoon: $acceptLanguageIds, $acceptDefaultProfile
     deactivate Mountain
 
-    activate Cocoon
-    Cocoon->>Cocoon: Create InitDataLayer
-    Cocoon->>Cocoon: Run FullAppInitialization
-    Cocoon->>Cocoon: Install RequireInterceptor
-    Cocoon->>Cocoon: Activate Startup Extensions
-    deactivate Cocoon
+    activate Sky
+    Sky->>Sky: RouteShell.Active selects a shell
+    Sky->>Sky: Wind preload installs window.vscode
+    Sky->>Rest: Load /Static/Application/vs/code/browser/workbench/workbench.js
+    Sky->>Sky: InstallSkyBridge (sky:// channels)
+    Sky->>Mountain: MountainIPCInvoke lifecycle:advancePhase (3, then 4)
+    deactivate Sky
 
-    User->>VSCode: Open Window (index.html)
-    activate VSCode
-    VSCode->>VSCode: Preload.ts shims window.vscode
-    VSCode->>VSCode: Create AppLayer Services
-    VSCode->>VSCode: Instantiate Workbench
-    VSCode->>VSCode: Render UI Parts (Activity Bar, Sidebar, etc.)
-    deactivate VSCode
-
-    Note over Mountain,Cocoon: System Ready for User Interaction
+    Note over Mountain,Rest: System Ready for User Interaction
 ```
 
 ---
@@ -123,153 +95,269 @@ sequenceDiagram
 `Mountain` owns this phase.
 
 1. **Application Launch**
-   ([`Mountain/Source/Binary/Main/Entry.rs`](https://github.com/CodeEditorLand/Mountain/blob/Current/Source/Binary/Main/Entry.rs#L1)).
+   ([`Element/Mountain/Configuration/Source/Binary/Main/Entry.rs`](../../../Element/Mountain/Configuration/Source/Binary/Main/Entry.rs)).
     - **Action:** The user launches the `Land` application.
-    - The `main` function in `Mountain`'s `main.rs` is executed.
-    - Tauri's `Builder` is created.
-    - The `.setup()` hook is configured.
-    - Inside the `.setup()` hook:
-        - The central `AppState` is created and managed by Tauri.
-        - The `MountainEnvironment` is created. It implements all the `Common`
-          traits.
-        - The `AppRuntime` is created. It is the engine for running effects and
-          wraps the environment.
-        - A `tokio` background task is spawned. It handles post-setup
-          initializations.
+    - `Boot::Fn` claims or forwards the single-instance lock before any
+      environment, keyring, logging, or runtime setup.
+    - It prepares the environment, keyring, and dev log, installs the panic
+      hook, and builds the Tokio runtime.
+    - It parses CLI queries and routes, seeds the application state and
+      workspace, and creates the `Echo` scheduler.
+    - It resolves the localhost port and log level, then builds the Tauri
+      application with plugins, URI schemes, and the invoke handler.
+    - It runs `Setup::Fn`, then enters the Tauri event loop with startup timing
+      and graceful shutdown.
 
-2. **Post-Setup Initialization** (`Mountain` background task).
-    - **Action:** The background task begins its work.
-    - It calls
-      [`ConfigurationInitialize::Fn`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Binary/Service/ConfigurationInitialize.rs)
-      to load all `settings.json` files from disk into `AppState`.
-    - It calls
-      [`ExtensionManagement`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/ExtensionManagement)
-      to find all extensions and load their manifests into `AppState`.
-    - If a pre-baked `extensions.manifest.json` exists in the bundle:
-        - It was written by `Maintain/Build/Manifest/PreBake.ts` during
-          `beforeBundleCommand`.
-        - `Mountain` reads it in under 50 ms.
-    - On first boot, or when the cache is absent:
-        - `Mountain` falls back to a parallel `join_all` live scan.
-        - The scan takes about 1200 ms.
-        - `Mountain` caches the result for subsequent launches.
-    - It calls
-      [`vine::server::Initialize`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Vine).
-      This starts the gRPC server to listen for connections from `Cocoon`.
-    - It then calls
-      [`handlers::process_management::InitializeCocoon`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/ProcessManagement).
+2. **Setup Hook**
+   ([`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Setup.rs`](../../../Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Setup.rs)).
+    - **Action:** The Tauri setup hook runs.
+    - It runs the lifecycle prelude, registers the deep-link protocol, and
+      registers tray, commands, and the IPC server.
+    - It builds the main window and installs the close-requested intercept and
+      destroyed-window extension-lock cleanup.
+    - It starts the readiness-gated single-instance deep-link delivery flusher.
+    - It resolves userdata directories, then creates the `MountainEnvironment`
+      and `ApplicationRunTime` in
+      [`Services.rs`](../../../Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Services.rs).
+      The environment implements the `Common` traits; the runtime is the engine
+      for running effects and wraps the environment.
+    - It registers the status reporter and advanced features, and registers
+      `Wind` advanced sync when the selected route uses shims.
+    - It spawns the detached post-setup sequence.
 
-3. **Spawning the Sidecar**
-   ([`ProcessManagement/CocoonManagement.rs`](https://github.com/CodeEditorLand/Mountain/blob/Current/Source/ProcessManagement/CocoonManagement.rs#L1)).
-    - **Action:**
-      [`LaunchAndManageCocoonSidecar`](https://github.com/CodeEditorLand/Mountain/blob/Current/Source/ProcessManagement/CocoonManagement.rs#L1)
-      is executed.
-    - It constructs a detailed environment for the sidecar.
-    - It includes `VSCODE_PARENT_PID` to enable automatic shutdown.
-    - It spawns the Node.js process:
-      [`node ./Element/Cocoon/Scripts/cocoon/bootstrap-fork.js`](https://github.com/CodeEditorLand/Cocoon/blob/Current/Scripts/cocoon/bootstrap-fork.js#L1).
-    - `Cocoon` is now running.
+3. **Post-Setup Sequence**
+   ([`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/PostSetup.rs`](../../../Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/PostSetup.rs)).
+    - **Action:** The background task runs the long-running startup stages
+      without blocking the setup hook.
+    - It waits for the userdata directory task and trusts the local workspace.
+    - **Stage 1:** configuration pass 1 runs in parallel with the extension
+      scan. `ConfigurationInitialize` loads `settings.json` files; the scan
+      populates `ScannedExtensions`.
+    - **Stage 2:** the configuration re-merge runs in parallel with the Vine
+      gRPC server start. The re-merge reads extension
+      `contributes.configuration.properties[*].default` values now that the scan
+      is complete.
+    - [`Vine/Server/Initialize.rs`](../../../Element/Mountain/Configuration/Source/Vine/Server/Initialize.rs)
+      validates both addresses and serves `MountainVinegRPCService`,
+      `CocoonServiceImpl`, and `RendererService` on `127.0.0.1:50051` with
+      HTTP/1.1 accepted, gRPC-Web support, a 4 MB message limit, the
+      session-token interceptor, and connection limits. The Cocoon address
+      (`127.0.0.1:50052`) is validated as the remote endpoint only.
+    - **Stage 3:** the `Cocoon` and `Air` sidecars start in parallel. `Cocoon`
+      is skipped when the route does not spawn it or when `Disable=true`.
+    - The lifecycle advances to `Ready`, and `Restored` / `Eventually` fallbacks
+      are scheduled at 8 s and 15 s.
 
----
-
-## Phase 2: Sidecar Handshake and UI Launch 🤝
-
-`Cocoon` and `Wind` own this phase.
-
-4. **`Cocoon` Initialization**
-   ([`Cocoon/Source/Service/Effect/Bootstrap.ts`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Service/Effect/Bootstrap.ts)).
-    - **Action:** The `Cocoon` process runs its bootstrap stages in order.
-        1. **Environment:** Records Node.js version, platform, and arch.
-        2. **Configuration:** Resolves `MOUNTAIN_GRPC_PORT` (50051) and
-           `COCOON_GRPC_PORT` (50052). It populates
-           `globalThis.__cocoonBootstrapConfig` and `globalThis.__LandTiers`.
-        3. **RPCServer:** Binds `Cocoon`'s own gRPC server on port 50052. This
-           must complete before `Mountain`'s 30-second gRPC connection budget
-           expires.
-        4. **ModuleInterceptor:** Installs the `require()` interceptor. It
-           remaps `electron` to Tauri stubs and patches VS Code bundle loading.
-        5. **MountainConnection:** TCP-probes `Mountain` on port 50051. It opens
-           the gRPC channel and sends the `$initialHandshake` notification to
-           signal readiness.
-        6. **Extensions:** Activates enabled extensions concurrently, up to 8 in
-           parallel. See step 6 for activation ordering details.
-        7. **HealthCheck:** Optional final service health sweep.
-
-5. **`Mountain` Responds to Handshake**
-   ([`ProcessManagement`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/ProcessManagement)).
-    - **Action:** `Mountain`'s gRPC server receives the `$initialHandshake`.
-    - This signals `Mountain` to proceed.
-    - It calls
-      [`InitializationData`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/ProcessManagement/InitializationData.rs).
-      This gathers all necessary data from `AppState`: workspace info, extension
-      lists, configuration, and more.
-    - It sends the `initExtensionHost` gRPC request back to `Cocoon`. The
-      request contains this initialization payload.
-
-6. **`Cocoon` Final Initialization**
-   ([`Cocoon`](https://github.com/CodeEditorLand/Cocoon)).
-    - **Action:** The
-      [`initExtensionHost`](https://github.com/CodeEditorLand/Cocoon/blob/Current#L1)
-      handler in `Cocoon` fires.
-    - It uses the received payload to create and provide the
-      [`InitDataLayer`](https://github.com/CodeEditorLand/Cocoon/blob/Current#L1).
-    - It runs `FullAppInitialization`. This resolves the
-      [`ExtensionHostProvider`](https://github.com/CodeEditorLand/Cocoon/blob/Current#L1)
-      and activates startup extensions through the `*` activation event.
-    - Extension activation uses topological ordering. If extension A declares
-      `extensionDependencies: ["B"]`, extension B is activated first.
-    - An `InProgress` Set prevents circular dependency deadlocks.
-    - At this point, Workflow #3 (Language Features) and Workflow #6 (Webviews)
-      can begin. Extensions register their providers.
-
-7. **The UI Loads Simultaneously**
-   ([`Wind/Source/Preload.ts`](https://github.com/CodeEditorLand/Wind/blob/Current/Source/Preload.ts#L1)).
-    - **Action:** The main Tauri window opens.
-    - It loads the `index.html` built by
-      [`Sky/Source/pages/Mountain.astro`](https://github.com/CodeEditorLand/Sky/tree/Current/Source/pages/Mountain.astro).
-    - The
-      [`Preload.ts`](https://github.com/CodeEditorLand/Wind/blob/Current/Source/Preload.ts#L1)
-      script executes first.
-    - It shims the `window.vscode` global with Tauri-backed implementations.
-      These cover `ipcRenderer` and `process`.
-    - This is the critical bridge. It allows the VS Code workbench code to run.
+4. **Spawning Cocoon**
+   ([`ProcessManagement/CocoonManagement/Lifecycle/InitializeCocoon.rs`](../../../Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Lifecycle/InitializeCocoon.rs),
+   [`Launch/LaunchAndManageCocoonSideCar.rs`](../../../Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Launch/LaunchAndManageCocoonSideCar.rs)).
+    - **Action:** `CocoonStart::Fn` calls `InitializeCocoon`, which skips when
+      `Spawn=0|false` or when the `ExtensionHostCocoon` feature is off, and
+      otherwise launches the sidecar. A launch failure is logged and the
+      workbench continues in degraded mode.
+    - `LaunchAndManageCocoonSideCar` resolves the compiled entry
+      `Element/Cocoon/Target/Bootstrap/Implementation/Cocoon/Main.js` through
+      [`ResolveBootstrapScript.rs`](../../../Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Launch/ResolveBootstrapScript.rs).
+    - It clears the extension file-system provider registry and the reserved
+      subscription registry so a fresh extension host starts with no stale
+      scheme entries or listener handles.
+    - It sweeps stale Cocoon processes, resolves Node through `NodeResolver`,
+      and builds the child environment in
+      [`BuildCocoonEnvironment.rs`](../../../Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Launch/BuildCocoonEnvironment.rs).
+    - It constructs the extension-host initialization payload through
+      [`InitializationData.rs`](../../../Element/Mountain/Configuration/Source/ProcessManagement/InitializationData.rs):
+      workspace folders, extensions, environment, and `landConfiguration`
+      carrying configuration data and keys. It writes `CocoonInitData.json` in
+      the application data directory and passes the path as
+      `LAND_INIT_DATA_FILE`.
+    - It spawns the Node.js process, forwards its IO, stores the PID, and wires
+      the restart handler and health monitor.
+    - A detached task calls
+      `Vine::Client::Connection::ConnectToSideCar("cocoon-main", "http://127.0.0.1:50052")`
+      and lets the Vine client own the retry/backoff loop until Cocoon binds.
+      Once connected, it pushes `$acceptLanguageIds` so
+      `vscode.languages.getLanguages()` is populated, and
+      `$acceptDefaultProfile` so the extension host has the real default shell;
+      both idempotent pushes repeat across the handshake window.
 
 ---
 
-## Phase 3: Launching the Workbench 🚀
+## Phase 2: Cocoon and the Extension-Host Handshake 🤝
 
-`Wind` owns this phase.
+`Cocoon` owns this phase.
 
-8. **UI Application Entry Point**
-   ([`Wind`](https://github.com/CodeEditorLand/Wind)).
-    - **Action:** The main UI script runs.
-    - It waits for the DOM to be ready.
-    - It creates the master
-      [`AppLayer`](https://github.com/CodeEditorLand/Wind). This composes all
-      `Wind` services.
-    - The composed services include:
-        - [`LiveClipboardService`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Effect/Clipboard/Live.ts)
-        - [`LiveDialogService`](https://github.com/CodeEditorLand/Wind)
-        - [`LiveEditorService`](https://github.com/CodeEditorLand/Wind)
-    - It converts this `Layer` into a `Runtime`.
-    - It resolves the core services.
-    - It instantiates the VS Code
-      [`Workbench`](https://github.com/CodeEditorLand/Output/tree/Current/Source)
-      class with `new Workbench(...)`.
+5. **Cocoon Bootstrap**
+   ([`Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts`](../../../Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts)).
+    - **Action:** The `Cocoon` process runs its composition root.
+    - `ResolveOut` resolves the `Rest` output tree that holds
+      `vs/workbench/api/node/extensionHostProcess.js`.
+    - `HostingPlan` selects the hosting mode. `CocoonInProcess` is the default
+      and runs this composition root; `CocoonChild` (selected by
+      `LAND_EXTHOST_CHILD=1`), `WebWorker`, `ServerChild`, and `None` are the
+      other rows.
+    - `BuildInitData` reads `LAND_INIT_DATA_FILE` when it is set and readable,
+      normalizes the payload, and otherwise synthesizes InitData from the Rest
+      product and extension roots.
+    - `VerifyCommit` checks the InitData commit against the product commit;
+      `VerifyPackaging` requires an ESM package with an `out/` entry when the
+      Rest package declares one.
+    - The debug health server starts and exposes the extension-host lifecycle
+      and `MainContext` ledger.
+    - `TransportPlan` selects the transport. `Pipe` and `Bridge` listen on
+      `LAND_EXTHOST_SOCKET`; `InheritedSocket`, `MessagePort`, and `Stdio` are
+      the other rows. Mountain pins `LAND_EXTHOST_TRANSPORT=Pipe`.
+    - Cocoon listens on the named pipe or socket, starts its Vine gRPC server on
+      `127.0.0.1:${COCOON_GRPC_PORT || 50052}`, and installs the connection
+      handler.
 
-9. **VS Code Workbench Startup**
-   ([`Workbench`](https://github.com/CodeEditorLand/Output/tree/Current/Source)).
-    - **Action:** The `Workbench.startup()` method is called.
-    - This kicks off the entire UI rendering lifecycle.
-    - It creates all the core UI parts: the Activity Bar, the Status Bar, the
-      Side Bar, and the Editor Part.
-    - As these parts are created, they begin to interact with the `Wind`
-      services.
-    - The File Explorer uses the `IFileService` to list directory contents. This
-      triggers Workflow #2 (Opening a File).
-    - The Command Palette uses the `ICommandService`. This triggers Workflow #5
-      (Executing a Command).
+6. **Extension-Host Handshake**
+   ([`Bootstrap/Implementation/Cocoon/Port/Function/RunPort.ts`](../../../Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Port/Function/RunPort.ts),
+   [`Protocol/Handshake/Function/CreateHandshake.ts`](../../../Element/Cocoon/Source/Protocol/Handshake/Function/CreateHandshake.ts)).
+    - **Action:** The extension host connects back to the pipe, and the
+      Ready/InitData/Initialized handshake runs.
+    - The vanilla extension host sends `Ready` (`MessageType.Ready`).
+    - Cocoon sends the InitData payload as JSON bytes.
+    - The extension host sends `Initialized` (`MessageType.Initialized`).
+    - Cocoon creates `RPCProtocol` from
+      `vs/workbench/services/extensions/common/rpcProtocol.js`, loads
+      `MainContext` and `ExtHostContext` from
+      `vs/workbench/api/common/extHost.protocol.js`, and calls `StartHost`.
+    - `StartHost` resets the process-wide relay capture, resets the
+      extension-host lifecycle cell, registers the `MainContext` bridge, creates
+      the `Protocol/Reverse` dispatcher, and runs `Drive` to seed the workspace,
+      configuration, and extensions.
+    - The stalled-handshake budget is 30 s
+      ([`DefaultHandshakeTimeoutMs.ts`](../../../Element/Cocoon/Source/Protocol/Handshake/Value/DefaultHandshakeTimeoutMs.ts)).
+      A timeout logs `Cocoon:Handshake:Timeout:<ms>` and closes the port;
+      transport failures log `Cocoon:Handshake:...` and close explicitly.
+    - Extensions activate by event through the vanilla extension host's
+      `ExtHostExtensionService`. `Mountain` can request exact-id activation with
+      `$activate` and event activation with `$activateByEvent`; `Cocoon`'s
+      `Protocol/Reverse` dispatches both to the ext host.
+
+7. **Hosting the Vanilla Extension Host**
+   ([`Main.ts`](../../../Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts)).
+    - **Action:** On the default `CocoonInProcess` path, Cocoon sets
+      `LAND_VSCODE_OUT`, `VSCODE_EXTHOST_IPC_HOOK`, `VSCODE_PARENT_PID`, and
+      `_VSCODE_FILE_ROOT`, installs the exit gate, and imports
+      `vs/workbench/api/node/extensionHostProcess.js` in-process.
+    - Default single-process hosting: the same process that owns the IPC
+      listener imports the extension host; there is no child spawn and no
+      parent/child relay on the default `CocoonInProcess` path.
+    - The `CocoonChild` (`LAND_EXTHOST_CHILD=1`), `WebWorker`, and `Stdio`
+      hosting variants remain available. `CocoonChild` imports the vanilla
+      extension host in a separate child process; `WebWorker` runs it in a
+      `worker_threads` Worker over a `MessagePort`; `Stdio` uses the
+      stdio-framed child.
+    - The exit gate replaces `process.exit` before the import so the vanilla
+      terminate path first waits up to 1500 ms for in-flight storage RPCs
+      (`$setValue`, `$initializeExtensionStorage`,
+      `$registerExtensionStorageKeysToSync`) to flush.
+    - At this point extensions can activate and register providers for Workflow
+      #3 (Language Features) and Workflow #6 (Webviews).
+
+8. **MainContext Relay and Reverse Bridge**
+   ([`Protocol/MainContext.ts`](../../../Element/Cocoon/Source/Protocol/MainContext.ts),
+   [`Protocol/Relay.ts`](../../../Element/Cocoon/Source/Protocol/Relay.ts),
+   [`Protocol/Reverse.ts`](../../../Element/Cocoon/Source/Protocol/Reverse.ts)).
+    - **Action:** The generated `MainContext` table
+      ([`Configuration/Generated/MainContext.ts`](../../../Element/Cocoon/Configuration/Generated/MainContext.ts))
+      classifies every method. It has 565 methods, all `Relay` (`RELAY_COUNT`
+      565, `UPSTREAM_COUNT` 0). Six authored `Native` bootstrap replies override
+      the table in
+      [`MainContext/Value/NativeHandlers.ts`](../../../Element/Cocoon/Source/Protocol/MainContext/Value/NativeHandlers.ts):
+      `$getCommands`, `$getTools`, `$getExtension`, `$asBrowserUri`,
+      `$logExtensionHostMessage`, and `$getInitialState`.
+    - `Relay` methods forward through `Protocol/Relay`'s `CreateRelay` hook to
+      `Mountain`'s `Vine.CocoonService/ProcessMountainRequest` over loopback
+      gRPC with the per-session `x-vine-auth-token` metadata. The route policy
+      comes from `Configuration/Route`: loopback addresses, a required token,
+      and optional TLS (`MOUNTAIN_ENABLE_TLS`, `MOUNTAIN_TLS_CA`).
+    - A Mountain `-32601`, `Unimplemented`, or `Method ... not found` rejection
+      records
+      `Cocoon:MainContext:Relay:Passthrough:<surface>/$<method>:<detail>` and
+      resolves `undefined`. Other failures record
+      `Cocoon:MainContext:Relay:Failed:<surface>/$<method>:<detail>` and
+      propagate.
+    - Reverse calls from `Mountain` and `Sky` arrive over Vine gRPC and dispatch
+      through `Protocol/Reverse.ts` to the `ExtHostContext` proxies
+      (`webview.*`, `progress.cancel`, `tree.*`, `scm.*`, `quickInput.*`,
+      `decorations.provide`, `uri.handle`, `test.*`, configuration, workspace,
+      model/document, file-operation, terminal, task, debug, authentication,
+      status-bar, command, tree-interaction, and language-feature families).
+      Unmapped methods answer `Cocoon:Reverse:UnmappedRequest:<method>` or
+      `Cocoon:Reverse:UnmappedNotification:<method>`.
+    - On the `Mountain` side,
+      [`Vine/Server/MountainVinegRPCService.rs`](../../../Element/Mountain/Configuration/Source/Vine/Server/MountainVinegRPCService.rs)
+      dispatches `process_cocoon_request` through
+      [`Track.rs`](../../../Element/Mountain/Configuration/Source/Track.rs). The
+      `Track` dispatcher has 29 domains, 659 `EffectClaims` rows, and 388
+      `MainThread` claims; all 565 `MainThread` methods are covered (39 explicit
+      `GenericRequest` routes plus 526 `Track`-claimed methods).
+
+---
+
+## Phase 3: Launching the Workbench 🖥️
+
+`Sky`, `Wind`, and `Rest` own this phase.
+
+9. **Sky Page and Route Shell**
+   ([`Element/Sky/Source/pages/index.astro`](../../../Element/Sky/Source/pages/index.astro),
+   [`Shell/RouteShell.ts`](../../../Element/Sky/Source/Shell/RouteShell.ts)).
+    - **Action:** The renderer requests the workbench page.
+    - `RouteShell.Active` selects the shell from the `Variant`, `LandRoute`, or
+      route-preset environment, with `Browser` as the default.
+    - The shell row derives the workbench layout, embedder, and bundled pack
+      from `Wind`'s route manifest.
+    - The page emits one shared `CSP.ts` content security policy and, in
+      manifest mode, loads the prebuilt `Rest` bundle through
+      `Workbench/Manifest.astro`.
+
+10. **Wind Preload**
+    ([`Element/Wind/Source/Preload.ts`](../../../Element/Wind/Source/Preload.ts),
+    [`Function/Install/Function/Install.ts`](../../../Element/Wind/Source/Function/Install/Function/Install.ts)).
+    - **Action:** The workbench layout installs the `Wind` preload before the
+      workbench module loads.
+    - It sets `window.vscode` with the `ipcRenderer` shim (Tauri `invoke` and
+      events), `process`, `context`, `webFrame`, `webUtils`, and
+      `ipcMessagePort.acquire`.
+    - `ipcMessagePort.acquire` serves the extension-host message port handshake
+      and marks `globalThis.__LAND_EXTHOST_SHIM__ = true` so workbench patches
+      know the renderer shim does not answer extension-host RPC.
+    - It records `window.__WIND_PRELOAD_READY__ = true`.
+
+11. **Loading the Rest Workbench**
+    ([`Element/Sky/Source/Workbench/Mountain.astro`](../../../Element/Sky/Source/Workbench/Mountain.astro),
+    [`Workbench/Boot.ts`](../../../Element/Sky/Source/Workbench/Boot.ts)).
+    - **Action:** `Mountain.astro` imports the `Wind` preload, calls
+      `InstallHost`, and loads the `Rest` workbench bundle from
+      `/Static/Application/vs/code/browser/workbench/workbench.js`.
+    - `InstallSkyBridge` registers the `sky://` channels and their handlers; the
+      generated
+      [`SkyChannels.ts`](../../../Element/Sky/Source/Function/Generated/SkyChannels.ts)
+      lists 182 channels.
+    - The layout calls `AdvanceWorkbenchLifecycle`, which invokes
+      `MountainIPCInvoke` `lifecycle:advancePhase` with phase 3 and then phase 4
+      after 1500 ms, and marks `land:mountain:phase:restored` /
+      `land:mountain:phase:eventually`.
+    - The File Explorer, editor services, command palette, and Monaco run in the
+      `Rest` workbench. They reach `Mountain` through Tauri IPC
+      (`MountainIPCInvoke`), `sky://` events, and `Rest`'s `IPCRenderer`
+      polyfill, and reach extensions through `Mountain`'s relay to `Cocoon`.
     - The application is now fully initialized and ready for user interaction.
+
+---
+
+## Handshake Guarantees 🛡️
+
+| Concern                  | Current behavior                                                                                                                         |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Extension-host handshake | `Ready` → InitData JSON → `Initialized`, then `RPCProtocol` starts; 30 s stalled-handshake timeout.                                      |
+| MainContext calls        | 565 generated methods, all `Relay`; six `Native` bootstrap replies; Mountain `-32601`/`Unimplemented` degrades through `Passthrough`.    |
+| Reverse calls            | Vine gRPC requests and notifications dispatch through `Protocol/Reverse.ts`; unmapped methods answer `Unmapped*`.                        |
+| Vine gRPC                | Loopback only, per-session `x-vine-auth-token`, optional TLS; `Mountain` binds `127.0.0.1:50051`, `Cocoon` binds `127.0.0.1:50052`.      |
+| InitData                 | `Mountain` writes `CocoonInitData.json` and sets `LAND_INIT_DATA_FILE`; `Cocoon` reads and normalizes it, or synthesizes it when absent. |
+| Startup degradation      | A failed Cocoon launch is logged and the workbench continues without extensions; `Air` failures are non-fatal.                           |
 
 ---
 

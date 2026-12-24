@@ -1,11 +1,5 @@
 # CLI Standard
 
-> **Current-state note (2026-12-20):** Maintain owns the
-> build/codegen/format/eliminate/typecheck/place verbs (`Build --Variant`,
-> `Template`, `Codegen`, `Container`, ...); `Run.sh`/`prepublishOnly.sh` are the
-> only shell scripts and all use bash. Details below are historical where they
-> disagree.
-
 Every binary in `Land` presents one command-line shape: a clap-derive parser
 tree, PascalCase verbs and flags, one verb enum matched exhaustively by one
 dispatcher. `Element/Maintain` is the canonical implementation; every other
@@ -17,10 +11,33 @@ and a binary disagree, the binary is a defect.
 
 ---
 
+## Table of Contents 📑
+
+1. [The Tree](#the-tree)
+2. [Spelling](#spelling)
+3. [Verb Grammar](#verb-grammar)
+4. [Dispatch and Errors](#dispatch-and-errors)
+5. [Help and Version](#help-and-version)
+6. [Tutorials](#tutorials)
+7. [Tests](#tests)
+8. [Migration Checklist](#migration-checklist)
+9. [Inventory](#inventory)
+
+---
+
 ## The Tree 📟
 
 One binary owns one `CLI` module beside the crate's entry point. The module has
-four files and the entry point has one job:
+four responsibilities, whether they live in flat files or grouped
+subdirectories:
+
+- **Root** - `#[derive(Parser)] struct Struct`: the program name and its one
+  verb
+- **Verb** - `#[derive(Subcommand)] enum Enum`: the closed verb set
+- **Run** - the one dispatcher
+- **Version** - the version line
+
+The common flat layout:
 
 ```
 Configuration/Source/
@@ -32,18 +49,30 @@ Configuration/Source/
     └── Version.rs     # pub const Identity: &str - the version line
 ```
 
-A crate whose binary lives under `Source/` uses `Source/CLI/` instead of
-`Configuration/Source/CLI/`; the file names and responsibilities do not change.
+Some crates group the same responsibilities under subdirectories:
+
+- `Element/Rest/Configuration/Source/CLI/Parser/{Root,Verb,Version}.rs` and
+  `Element/Rest/Configuration/Source/CLI/Run/Fn.rs`
+- `Element/Maintain/Configuration/Source/CLI/Version/{Identity,Record}.rs` and
+  `Element/Maintain/Configuration/Source/CLI/Run/Contract/Dispatch.rs`
+- `Substrate/Store/Source/Runtime/CLI/{Root,Verb,Run,Version}.rs`
+
+The responsibilities and contracts are the same; only the file paths differ. A
+crate whose binary lives under `Source/` uses `Source/CLI/` instead of
+`Configuration/Source/CLI/`. In the Inventory table below, `CLI/...` names are
+relative to the binary's `Configuration/Source/CLI/` or `Source/CLI/` directory.
 
 - **`Root.rs`** declares `Struct` with one field:
   `#[command(subcommand)] Verb: Option<CLI::Verb::Enum>`. The `#[command(...)]`
   attribute carries `name` (the binary name), `version`
-  (`crate::CLI::Version::Identity`) and `about` (one sentence). It holds no flag
-  fields: flags belong to the verb that reads them.
+  (`crate::CLI::Version::Identity::Const` or
+  `crate::CLI::Parser::Version::Identity`) and `about` (one sentence). It holds
+  no flag fields: flags belong to the verb that reads them.
 - **`Verb.rs`** declares `Enum` with one variant per verb. Every variant carries
   `#[command(name = "...")]`, every long flag carries `#[arg(long = "...")]`,
   every value enum variant carries `#[value(name = "...")]`. No `rename_all`, no
-  derived spelling.
+  derived spelling. Every long flag also carries a lowercase alias; see
+  [Spelling](#spelling).
 - **`Run.rs`** declares `Fn(Verb: Option<Enum>) -> Type<()>` and matches the
   enum exhaustively, without a wildcard. A new variant is a compile error until
   it has a dispatch arm. `Fn` is `async` when the verbs await.
@@ -75,9 +104,10 @@ argument parsing.
 
 `Root::Struct` makes the verb optional, so a bare invocation parses to `None`.
 `Run::Fn(None)` either returns `Ok(())` and does nothing (the `Maintain` shape),
-or dispatches the binary's declared default verb. A default verb is named in the
-`Run::Fn` header and has its own variant; it is never inferred from flags left
-at the root.
+maps to the daemon start (the `Air` shape), or dispatches the binary's declared
+default verb (`Rest` runs `Walk`, `Exchange` runs `Summary`). A default verb is
+named in the `Run::Fn` header and has its own variant; it is never inferred from
+flags left at the root.
 
 ---
 
@@ -89,13 +119,21 @@ at the root.
 - **Acronyms are cased as words**: `VSCode`, `TypeCheck`, `SkipLibCheck`,
   `DryRun`, `Out`, `JSON`. Multi-word names keep every word capitalized:
   `--By-Crate`, `--UseDefineForClassFields`.
+- **Lowercase flag aliases are accepted.** Every long flag carries a lowercase
+  alias, and a hyphenated form where the name has multiple words:
+  `--Profile`/`--profile`, `--DryRun`/`--dryrun`/`--dry-run`,
+  `--SkipLibCheck`/`--skiplibcheck`/`--skip-lib-check`,
+  `--By-Crate`/`--by-crate`. Some aliases are visible (`--Tree`/`--tree`); most
+  are hidden from `--help`. The canonical spelling in `--help` and in
+  documentation is PascalCase. Command names (verbs) do not carry aliases.
 - **Short flags** exist only where the letter is stable and unambiguous:
   `-p`/`--Profile`, `-c`/`--Config`, `-v`/`--Verbose`, `-h`/`--Help`,
   `-V`/`--Version`. A short flag never replaces the long spelling.
 - **External contracts are pinned.** Environment variables, JSON keys, file
   formats, schema ids and the arguments of external tools keep their shipped
   spelling. Only the binary's own command surface is PascalCase.
-- **No lowercase aliases.** A lowercase verb or flag is refused by the parser.
+- **No lowercase command names.** A lowercase verb is refused by the parser;
+  only the flag aliases above are accepted.
 
 ---
 
@@ -114,8 +152,9 @@ at the root.
   a closed set of operations: `#[arg(value_enum)] Operation: <Enum>`. It is
   required when the verb has no default (`Maintain Repository Status`) and
   optional when it has one, with the default named in the doc comment
-  (`Maintain Policy` -> `Show`). The operation is positional; `--Operation` does
-  not exist.
+  (`Maintain Update` -> `Apply`, `Maintain Documentation` -> `Render`,
+  `Exchange` -> `Summary`). The operation is positional; `--Operation` does not
+  exist.
 - **Subject** - at most one positional argument beyond the operation, for a
   required identity the verb names (`Maintain Ignore <Motif>`,
   `Maintain Promote <Id>`). Every path, store, output, mode, filter and limit is
@@ -143,11 +182,31 @@ these uses this spelling, not a synonym.
 | `--Store <PATH>`   | The knowledge store path                                            |
 | `--Element <NAME>` | The Element named                                                   |
 | `--Kind <KIND>`    | Artefact kind: `Tree`, `Pages`, `File`, `Sidecar`                   |
-| `--Variant <NAME>` | The product variant                                                 |
+| `--Variant <NAME>` | The product variant; for `Maintain Build`, one shell variant        |
 | `--Name <NAME>`    | A name the operation takes (branch, profile, organisation)          |
+| `--Profile <NAME>` | The build profile                                                   |
+| `--Config <PATH>`  | The configuration file the verb reads                               |
 | `--Verbose`        | Print every resolved value                                          |
 | `--Force`          | Override a refusal the verb would otherwise make                    |
 | `--JSON`           | Emit machine-readable JSON on standard output                       |
+
+### Build Flags
+
+`Maintain Build` and `Maintain Run` add the configuration-driven build surface:
+
+| Flag                   | Meaning                                                                                                             |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `--Variant <NAME>`     | Build one shell variant by name, or a flavor expression (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, joined by `+`) |
+| `--Flavor <NAME>`      | Select flavor overlays, joined by `+`; mutually exclusive overlays are refused                                      |
+| `--Profile <NAME>`     | Select a build profile                                                                                              |
+| `--Workbench <NAME>`   | Override the workbench type                                                                                         |
+| `--NodeVersion <VER>`  | Override the `Node.js` version                                                                                      |
+| `--Environment <NAME>` | Override the `Node.js` environment                                                                                  |
+| `--Dependency <NAME>`  | Override the dependency source                                                                                      |
+| `--Env KEY=VALUE`      | Override an environment variable; repeatable                                                                        |
+| `--MergeEnv`           | Merge the shell environment with the profile environment (default `true`)                                           |
+| `--DryRun`             | Print the resolved configuration and build nothing                                                                  |
+| `--Verbose`            | Print every resolved value                                                                                          |
 
 ### Value Enums
 
@@ -211,10 +270,10 @@ authority; the README is updated in the same change as the parser.
 ## Tests 🧪
 
 Every binary's checks live as Rust tests under `Test/` (one `[[test]]` entry per
-suite). There is no ad-hoc shell test or benchmark script in an Element: a
-`run_tests.sh` or `Bench.sh` beside a binary duplicates `cargo test` and drifts
-from the parser. A CLI check is a parse test (`try_parse_from`) or a dispatch
-probe, run by `cargo test`.
+suite). Each Element keeps its own build and smoke scripts (`prepublishOnly.sh`,
+and `Run.sh` where present); `Element/Vine/Test/Run.sh` runs the Vine gate
+chain. A CLI check is a parse test (`try_parse_from`) or a dispatch probe, run
+by `cargo test`.
 
 ---
 
@@ -222,12 +281,13 @@ probe, run by `cargo test`.
 
 For each binary, in order:
 
-- [ ] `CLI/Root.rs`, `CLI/Verb.rs`, `CLI/Run.rs`, `CLI/Version.rs` exist and
-      follow the tree above.
+- [ ] `CLI/Root.rs`, `CLI/Verb.rs`, `CLI/Run.rs`, `CLI/Version.rs` exist (or the
+      grouped equivalents) and follow the tree above.
 - [ ] `Main.rs` parses `CLI::Root::Struct::parse()` and dispatches
       `CLI::Run::Fn`; nothing else.
 - [ ] Every verb, long flag and value-enum variant is PascalCase with an
-      explicit `#[command(name)]`, `#[arg(long)]` or `#[value(name)]`.
+      explicit `#[command(name)]`, `#[arg(long)]` or `#[value(name)]`; every
+      long flag carries its lowercase alias.
 - [ ] `Run::Fn` matches the enum exhaustively; `None` is handled.
 - [ ] Help comes from doc comments; no hand-written usage string.
 - [ ] Errors print `Error: <cause>` and exit `1`; clap handles exit `2`.
@@ -242,24 +302,31 @@ For each binary, in order:
 Every binary under `Element/`, `Substrate/` and `Container/`, with the shape it
 has today and the work it needs. `Maintain` is the reference.
 
-| Binary                       | Location                            | Shape today                                                                                                                                                                                                                                                                                                                                                                                                    | Work                                                                                                                                                                                         |
-| ---------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Maintain`                   | `Element/Maintain`                  | Reference: `CLI/Root`, `CLI/Verb` (62 PascalCase verbs), `CLI/Run`, `CLI/Version`, exhaustive dispatch; `Policy` takes no flags and prints the compiled policy                                                                                                                                                                                                                                                 | Conformant; README examples moved to the positional operation spelling; `Policy.json` loading and the `Policy Schema` operation removed (`Policy::Defaults::Fn` replaces `Policy::Load::Fn`) |
-| `Exchange`                   | `Element/Exchange`                  | **Conformant**: `CLI/Root`, `CLI/Verb` (5 PascalCase verbs: `Scan`, `Project`, `Resolve`, `Publish`, `Summary`), `CLI/Run` (exhaustive, default `Summary`), `CLI/Version`; binary `Exchange`                                                                                                                                                                                                                   | New Element; clap                                                                                                                                                                            |
-| `Rest`                       | `Element/Rest`                      | **Migrated (pilot)**: `CLI/Root`, `CLI/Verb` (10 PascalCase verbs), `CLI/Run` (exhaustive, async), `CLI/Version`; `CLI/Run/*` holds the verb bodies; bare invocation runs `Walk`                                                                                                                                                                                                                               | Conformant; `prepublishOnly.sh` and README updated; `run_tests.sh` and `Bench.sh` removed (`Test/*.rs` is the test surface)                                                                  |
-| `Air`                        | `Element/Air`                       | **Migrated**: `CLI/Root`, `CLI/Verb` (7 PascalCase verbs: `Start`, `Status`, `Restart`, `Config`, `Metrics`, `Logs`, `Debug`; `Config` operations `Get`/`Set`/`Reload`/`Show`/`Validate`, `Debug` operations `DumpState`/`DumpConnections`/`HealthCheck`/`Diagnostics`), `CLI/Run` (`Outcome::Daemon` or `Outcome::Command`), `CLI/Version`; `CLIParser` and the hand-written help screens removed; clap added | Conformant; README and `CLI/Test.rs` updated                                                                                                                                                 |
-| `Water`                      | `Element/Water`                     | **Migrated**: `CLI/Root`, `CLI/Verb` (21 PascalCase verbs), `CLI/Run` (exhaustive, `Result<(), String>`), `CLI/Version`; `CLI/Run/{Drain,VSCode}.rs` hold the two helpers; all paths and options are named flags                                                                                                                                                                                               | Conformant; README, Mountain comments and `Test/CLI.rs` updated                                                                                                                              |
-| `Water` `Extension`          | `Element/Water/Extension`           | **Migrated**: `CLI/Root`, `CLI/Verb` (`Build --WaterDir/--Out/--Schema/--Policy`), `CLI/Run`, `CLI/Version`                                                                                                                                                                                                                                                                                                    | Conformant; clap added                                                                                                                                                                       |
-| `Water` `ExampleRecord`      | `Element/Water/Example/Record`      | **Migrated**: `CLI/Root`, `CLI/Verb` (`Run --Root`, bare runs the default), `CLI/Run`, `CLI/Version`                                                                                                                                                                                                                                                                                                           | Conformant; clap added                                                                                                                                                                       |
-| `Water` `ExamplePassthrough` | `Element/Water/Example/Passthrough` | **Migrated**: `CLI/Root`, `CLI/Verb` (`Run --Root`, bare runs the default), `CLI/Run`, `CLI/Version`                                                                                                                                                                                                                                                                                                           | Conformant; clap added                                                                                                                                                                       |
-| `Grove`                      | `Element/Grove`                     | **Migrated**: `CLI/Root`, `CLI/Verb` (5 PascalCase verbs; `Verb::Common` flattens `--Verbose`/`--LogFormat` onto each), `CLI/Run` (exhaustive, async), `CLI/Version`; mode bodies moved out of `Main.rs`                                                                                                                                                                                                       | Conformant; README and `CLI/Test.rs` updated                                                                                                                                                 |
-| `DescriptorMain`             | `Element/Vine`                      | **Migrated**: `CLI/Root`, `CLI/Verb` (`Export --Out`), `CLI/Run`, `CLI/Version`                                                                                                                                                                                                                                                                                                                                | Conformant; README updated; clap added                                                                                                                                                       |
-| `Feature`                    | `Element/Maintain/Intake`           | **Migrated**: `CLI/Root`, `CLI/Verb` (`Known`, `Line --Mechanism`, `Manifest --Path --Mechanism`), `CLI/Run`, `CLI/Version`                                                                                                                                                                                                                                                                                    | Conformant; clap added                                                                                                                                                                       |
-| `SideCar`                    | `Element/SideCar`                   | **Migrated**: `CLI/Root`, `CLI/Verb` (`Vendor`), `CLI/Run` (default `Vendor` → `Download::Fn`), `CLI/Version`                                                                                                                                                                                                                                                                                                  | Conformant; clap added                                                                                                                                                                       |
-| `Download`                   | `Element/SideCar`                   | **Migrated**: own bin at `Source/Bin/Download.rs`; `CLI/Download/{Root,Verb,Run}` (`Vendor`, default)                                                                                                                                                                                                                                                                                                          | Conformant; clap added                                                                                                                                                                       |
-| `SideCarServe`               | `Element/SideCar`                   | **Migrated**: `CLI/Serve/{Root,Verb,Run}` (`Serve --Tree --Node --Port`); launcher helpers moved into `CLI/Serve/Run.rs`                                                                                                                                                                                                                                                                                       | Conformant; README updated                                                                                                                                                                   |
-| `Mountain`                   | `Element/Mountain`                  | **Migrated**: `CLI/Root`, `CLI/Verb` (`Open --Folder --Workspace`), `CLI/Run` (`Outcome::Launch`), `CLI/Version`; `CLIQuery` and the hand-rolled arg scan in `CLIParse` removed; clap added                                                                                                                                                                                                                    | Conformant; README/launch path updated                                                                                                                                                       |
-| `ObservationMain`            | `Element/Mountain/Lower`            | **Migrated**: `CLI/Root`, `CLI/Verb` (`Observe --MountainRoot --Out [--EditorRoot]`), `CLI/Run`, `CLI/Version`                                                                                                                                                                                                                                                                                                 | Conformant; clap added                                                                                                                                                                       |
-| `ConsoleViewer`              | `Container/ConsoleViewer`           | **Migrated**: `CLI/Viewer/{Root,Verb,Run,Version}` included via `#[path]` (`Serve`, default)                                                                                                                                                                                                                                                                                                                   | Conformant; clap added to its own workspace                                                                                                                                                  |
-| `Bundle`                     | `Container/ConsoleViewer`           | **Migrated**: `CLI/Bundle/{Root,Verb,Run,Version}` (`Write --Binary --Assets`)                                                                                                                                                                                                                                                                                                                                 | Conformant; clap added                                                                                                                                                                       |
-| `store`                      | `Substrate/Store`                   | **Migrated**: `CLI/Root`, `CLI/Verb` (47 PascalCase verbs, `--Store` + named flags), `CLI/Run` (exhaustive), `CLI/Version`                                                                                                                                                                                                                                                                                     | Conformant at the CLI surface; per-verb helpers still take an argv slice (typed-signature follow-up)                                                                                         |
+| Binary                       | Location                            | Shape today                                                                                                                                                                                                                                                                                                                                                                   | Work                                                                                                                     |
+| ---------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `Maintain`                   | `Element/Maintain`                  | Reference: `CLI/Root`, `CLI/Verb` (64 PascalCase verbs), `CLI/Run` (+ `CLI/Run/Contract/Dispatch`), `CLI/Version` (+ `CLI/Version/Identity`), exhaustive dispatch; `Policy` takes no flags and prints the compiled policy; `Build` and `Run` are configuration-driven; `Script` owns `Environment`, `Marker`, `Clean`, `Capture`, `Sign`, `Notarize` and `Updater`            | Conformant; `Build --Variant`/`--Profile`, the `Script` operations and the `Format` passes cover the maintenance surface |
+| `Exchange`                   | `Element/Exchange`                  | **Conformant**: `CLI/Root`, `CLI/Verb` (10 PascalCase verbs: `Scan`, `Project`, `Dialects`, `Atlas`, `Recurse`, `Resolve`, `Publish`, `Catalog`, `Generation`, `Summary`), `CLI/Run` (exhaustive, default `Summary`), `CLI/Version`; binary `Exchange`                                                                                                                        | New Element; clap                                                                                                        |
+| `Rest`                       | `Element/Rest`                      | **Migrated (pilot)**: `CLI/Parser/{Root,Verb,Version}`, `CLI/Parser/Verb` (14 PascalCase verbs: `Walk`, `Compile`, `Bundle`, `WorkbenchBundle`, `Watch`, `Land`, `Reach`, `Explore`, `Model`, `Fact`, `History`, `Server`, `Artifact`, `Provider`), `CLI/Run/Fn` (exhaustive, async), `CLI/Run/*` verb bodies; bare invocation runs `Walk`                                    | Conformant; `prepublishOnly.sh` and README use the parser; `Test/*.rs` is the test surface                               |
+| `Air`                        | `Element/Air`                       | **Migrated**: `CLI/Root`, `CLI/Verb` (7 PascalCase verbs: `Start`, `Status`, `Restart`, `Config`, `Metrics`, `Logs`, `Debug`; `Config` operations `Get`/`Set`/`Reload`/`Show`/`Validate`, `Debug` operations `DumpState`/`DumpConnections`/`HealthCheck`/`Diagnostics`), `CLI/Run` (`Outcome::Daemon` or `Outcome::Command`), `CLI/Version`; bare invocation maps to `Daemon` | Conformant; README and `Element/Air/Configuration/Source/CLI/Test.rs` updated                                            |
+| `Water`                      | `Element/Water`                     | **Migrated**: `CLI/Root`, `CLI/Verb` (28 PascalCase verbs), `CLI/Run` (exhaustive, `Result<(), String>`), `CLI/Version`; `Element/Water/Configuration/Source/CLI/Run/{Collect,Compare_Tree,Drain,Emit_Check,VSCode}.rs` hold the helpers; all paths and options are named flags                                                                                               | Conformant; README and `Element/Water/Test/CLI.rs` updated                                                               |
+| `Water` `Extension`          | `Element/Water/Extension`           | **Migrated**: `CLI/Root`, `CLI/Verb` (`Build --WaterDir/--Out/--Schema/--Policy`), `CLI/Run`, `CLI/Version`                                                                                                                                                                                                                                                                   | Conformant; clap added                                                                                                   |
+| `Water` `ExampleRecord`      | `Element/Water/Example/Record`      | **Migrated**: `CLI/Root`, `CLI/Verb` (`Run --Root`), `CLI/Run`, `CLI/Version`                                                                                                                                                                                                                                                                                                 | Conformant; clap added                                                                                                   |
+| `Water` `ExamplePassthrough` | `Element/Water/Example/Passthrough` | **Migrated**: `CLI/Root`, `CLI/Verb` (`Run --Root`), `CLI/Run`, `CLI/Version`                                                                                                                                                                                                                                                                                                 | Conformant; clap added                                                                                                   |
+| `Grove`                      | `Element/Grove`                     | **Migrated**: `CLI/Root`, `CLI/Verb` (5 PascalCase verbs: `Standalone`, `Service`, `Validate`, `Build`, `List`; `Verb::Common` flattens `--Verbose`/`--LogFormat` onto each), `CLI/Run` (exhaustive, async), `CLI/Version`; mode bodies live outside `Main.rs`                                                                                                                | Conformant; README and `Element/Grove/Configuration/Source/CLI/Test.rs` updated                                          |
+| `DescriptorMain`             | `Element/Vine`                      | **Migrated**: `CLI/Root`, `CLI/Verb` (`Export --Out`), `CLI/Run`, `CLI/Version`                                                                                                                                                                                                                                                                                               | Conformant; README updated; clap added                                                                                   |
+| `Feature`                    | `Element/Maintain/Intake`           | **Migrated**: `CLI/Root`, `CLI/Verb` (`Known`, `Line --Mechanism`, `Manifest --Path --Mechanism`), `CLI/Run`, `CLI/Version`                                                                                                                                                                                                                                                   | Conformant; clap added                                                                                                   |
+| `SideCar`                    | `Element/SideCar`                   | **Migrated**: `CLI/Root`, `CLI/Verb` (`Vendor`), `CLI/Run` (default `Vendor` -> `Download::Fn`), `CLI/Version`                                                                                                                                                                                                                                                                | Conformant; clap added                                                                                                   |
+| `Download`                   | `Element/SideCar`                   | **Migrated**: own bin at `Element/SideCar/Configuration/Source/Bin/Download.rs`; `Element/SideCar/Configuration/Source/CLI/Download/{Root,Verb,Run}` (`Vendor`, default)                                                                                                                                                                                                      | Conformant; clap added                                                                                                   |
+| `SideCarServe`               | `Element/SideCar`                   | **Migrated**: `Element/SideCar/Configuration/Source/CLI/Serve/{Root,Verb,Run}` (`Serve --Tree --Node --Port`); launcher helpers in `Element/SideCar/Configuration/Source/CLI/Serve/Run.rs`                                                                                                                                                                                    | Conformant; README updated                                                                                               |
+| `Mountain`                   | `Element/Mountain`                  | **Migrated**: `CLI/Root`, `CLI/Verb` (`Open --Folder --Workspace`), `CLI/Run` (`Outcome::Launch`), `CLI/Version`                                                                                                                                                                                                                                                              | Conformant; README/launch path updated                                                                                   |
+| `ObservationMain`            | `Element/Mountain/Lower`            | **Migrated**: `CLI/Root`, `CLI/Verb` (`Observe --MountainRoot --Out [--EditorRoot]`), `CLI/Run`, `CLI/Version`                                                                                                                                                                                                                                                                | Conformant; clap added                                                                                                   |
+| `ConsoleViewer`              | `Container/ConsoleViewer`           | **Migrated**: `Container/ConsoleViewer/Source/CLI/Viewer/{Root,Verb,Run,Version}` (`Serve`, default)                                                                                                                                                                                                                                                                          | Conformant; clap added to its own workspace                                                                              |
+| `Bundle`                     | `Container/ConsoleViewer`           | **Migrated**: `Container/ConsoleViewer/Source/CLI/Bundle/{Root,Verb,Run,Version}` (`Write --Binary --Assets`)                                                                                                                                                                                                                                                                 | Conformant; clap added                                                                                                   |
+| `store`                      | `Substrate/Store`                   | **Migrated**: `Substrate/Store/Source/Runtime/CLI/{Root,Verb,Run,Version}`, `CLI/Verb` (47 PascalCase verbs, `--Store` + named flags), `CLI/Run` (exhaustive), `CLI/Version`                                                                                                                                                                                                  | Conformant at the CLI surface; per-verb helpers still take an argv slice (typed-signature follow-up)                     |
+
+---
+
+**Project Maintainers:** Source Open
+([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
+[GitHub Repository](https://github.com/CodeEditorLand/Land) |
+[Report an Issue](https://github.com/CodeEditorLand/Land/issues)

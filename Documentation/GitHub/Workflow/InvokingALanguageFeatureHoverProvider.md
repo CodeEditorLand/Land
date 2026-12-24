@@ -1,18 +1,5 @@
 # Workflow Example #3: Invoking a Language Feature (Hover Provider)
 
-> **Current-state note (2026-12-22):** `Cocoon` hosts the vanilla extension host
-> from `Rest`; `MainContext` calls are all `Relay` (565 methods, 0 `Upstream`)
-> and language providers register through `Mountain` gRPC (with `-32601`
-> `Passthrough` fallback). `Water`'s surface dictionary has 403 rows and the
-> `FeatureSurface` map covers 32 provider variants; the current generated
-> `Surfaces.rs` has 402 rows (28 Native / 374 Passthrough).
-> `LanguageFeatures::REGISTRATION` has 37 rows and `MAIN_REGISTRATION` 35 rows;
-> `FeatureSurface` maps 32 provider variants (including the new
-> `DocumentRangeSemanticTokens`, `NewSymbolNames` and `StructuralDiff`).
-> `Environment/LanguageFeatureProvider` gained 7 provider dispatch paths and 9
-> modules, and provider lookup now matches selectors by language, scheme and
-> pattern. Details below are historical where they disagree.
-
 **Goal:**
 
 - An extension has registered a Hover Provider.
@@ -42,53 +29,52 @@
 ```mermaid
 sequenceDiagram
     participant Ext as Extension<br/>(in Cocoon)
-    participant Cocoon as Cocoon<br/>(Extension Host)
-    participant Mountain as Mountain<br/>(Native Backend)
-    participant Wind as Wind<br/>(VSCode UI)
-    participant UI as Monaco Editor<br/>(User Interface)
+    participant Cocoon as Cocoon<br/>(MainContext Relay / Reverse)
+    participant Mountain as Mountain<br/>(Track and LanguageFeatureProvider)
+    participant Sky as Sky<br/>(Language-Feature Bridge)
+    participant UI as Rest Workbench / Monaco<br/>(User Interface)
 
     Note over Ext,UI: Phase 1: Registration
     Ext->>Cocoon: vscode.languages.registerHoverProvider()
     activate Cocoon
-    Cocoon->>Cocoon: Store provider with unique handle
-    Cocoon->>Mountain: $registerHoverProvider gRPC request
-    activate Mountain
-    Mountain->>Mountain: Create ProviderRegistrationDto
-    Mountain->>Mountain: Store in AppState.LanguageProviders
-    deactivate Mountain
+    Cocoon->>Cocoon: ExtHostLanguageFeatures stores provider with unique handle
+    Cocoon->>Mountain: MainContext Relay<br/>ProcessMountainRequest registerHoverProvider
     deactivate Cocoon
 
+    activate Mountain
+    Mountain->>Mountain: Track dispatches LanguageFeature::RegisterProvider
+    Mountain->>Mountain: Store ProviderRegistrationDTO in LanguageProviders
+    deactivate Mountain
+
     Note over Ext,UI: Phase 2: User Hover Request
-    UI->>Wind: User hovers over word
-    activate Wind
-    Wind->>Wind: Monaco hover controller triggers
-    Wind->>Wind: LanguageFeaturesService.getHover()
-    Wind->>Mountain: TauriInvoke mountain://language-feature/provide-hover
-    deactivate Wind
+    UI->>Sky: User hovers over word
+    activate Sky
+    Sky->>Sky: Monaco hover controller triggers
+    Sky->>Mountain: MountainIPCInvoke language:provideHover
+    deactivate Sky
 
     Note over Ext,UI: Phase 3: Host Orchestration
     activate Mountain
-    Mountain->>Mountain: Query AppState for mylang providers
-    Mountain->>Cocoon: $provideHover gRPC request<br/>(handle, URI, position)
+    Mountain->>Mountain: ProviderLookup finds Hover provider for mylang
+    Mountain->>Cocoon: Vine request $provideHover<br/>(handle, URI, position, context)
     activate Cocoon
 
     Note over Ext,UI: Phase 4: Extension Execution
-    Cocoon->>Cocoon: Lookup provider by handle
+    Cocoon->>Cocoon: Protocol/Reverse dispatches to ExtHostLanguageFeatures
     Cocoon->>Ext: Call provider.provideHover()
     activate Ext
     Ext-->>Cocoon: Return Hover object contents Hello World
     deactivate Ext
-    Cocoon->>Cocoon: Serialize to HoverResultDto
-    Cocoon-->>Mountain: Return HoverResultDto
+    Cocoon-->>Mountain: Return Hover reply
     deactivate Cocoon
 
     Note over Ext,UI: Phase 5: UI Update
-    Mountain-->>Wind: Return hover data
+    Mountain-->>Sky: Return hover data
     deactivate Mountain
-    activate Wind
-    Wind->>UI: Pass hover data to Monaco controller
+    activate Sky
+    Sky->>UI: Pass hover data to Monaco controller
     UI->>UI: Render tooltip widget
-    deactivate Wind
+    deactivate Sky
 ```
 
 ---
@@ -97,23 +83,24 @@ sequenceDiagram
 
 `Cocoon` owns this phase.
 
-1. **Extension Activation** (`Cocoon/src/Core/ExtensionHost.ts`).
-    - **Action:** An extension, such as `my-lang-extension`, is activated by
-      `Cocoon`.
+1. **Extension Activation.**
+    - **Action:** An extension, such as `my-lang-extension`, is activated by the
+      vanilla extension host hosted in `Cocoon`.
     - Its `activate()` function is called.
 
-2. **`vscode.languages.registerHoverProvider()`**
-   (`Cocoon/src/Service/LanguageFeatures.ts`).
+2. **`vscode.languages.registerHoverProvider()`.**
     - **Action:** The extension's code calls
       `vscode.languages.registerHoverProvider('mylang', provider)`.
-    - The `LanguageFeaturesProvider` in `Cocoon` receives this call.
+    - The vanilla `ExtHostLanguageFeatures` in the `Rest`
+      `extensionHostProcess.js` receives this call.
     - It stores the `provider` object in a local map. That object contains the
       `provideHover` method.
     - It associates the object with a new unique handle, such as `handle: 123`.
-    - It serializes the provider metadata into a DTO. The metadata includes the
-      language selector `'mylang'` and the extension ID.
-    - It sends a `$registerHoverProvider` gRPC request to `Mountain`. The
-      request includes the handle `123` and the metadata.
+    - It serializes the provider metadata into a registration payload. The
+      metadata includes the language selector `'mylang'` and the extension ID.
+    - It sends `$registerHoverProvider` over `RPCProtocol` to the `MainContext`
+      proxy. `Cocoon`'s generated `MainContext` table classifies
+      `MainThreadLanguageFeaturesShape/$registerHoverProvider` as `Relay`.
 
 ---
 
@@ -121,61 +108,74 @@ sequenceDiagram
 
 `Mountain` owns this phase.
 
-3. **gRPC Server**
-   (`Element/Mountain/Configuration/Source/Vine/Server/MountainVinegRPCService.rs`).
-    - **Action:** The gRPC server receives the `$registerHoverProvider` request.
-    - It passes the request to the `track` dispatcher.
+3. **Cocoon Relay**
+   ([`Element/Cocoon/Source/Protocol/Relay.ts`](../../../Element/Cocoon/Source/Protocol/Relay.ts)).
+    - **Action:** `Cocoon` forwards the `MainContext` call.
+    - `Protocol/Relay` maps the shape-qualified method to Mountain's wire method
+      through `MethodTable`.
+    - It posts `ProcessMountainRequest` to `Mountain`'s
+      `Vine.CocoonService/ProcessMountainRequest` over loopback gRPC with the
+      session token.
 
-4. **Dispatcher**
-   ([`Mountain/Source/Track/mod.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Track/mod.rs)).
-    - **Action:** `DispatchSidecarRequest` is called.
-    - It maps the method name `$registerHoverProvider` to an `ActionEffect` via
-      `EffectCreation`.
+4. **Mountain Vine service and Track**
+   ([`Element/Mountain/Configuration/Source/Vine/Server/MountainVinegRPCService.rs`](../../../Element/Mountain/Configuration/Source/Vine/Server/MountainVinegRPCService.rs),
+   [`Track/Effect/CreateEffectForRequest/LanguageFeatures/MainRegistration.rs`](../../../Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/LanguageFeatures/MainRegistration.rs)).
+    - **Action:** `process_cocoon_request` dispatches the request through
+      `Track::SideCarRequest`.
+    - The Track language-feature effect constructor handles
+      `registerHoverProvider` and maps it to `ProviderType::Hover` through
+      `MainRegistration`.
     - The effect is `LanguageFeature::RegisterProvider`.
 
-5. [`LanguageFeatureProvider.RegisterProvider()`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/LanguageFeatureProvider/mod.rs#L49)
-   (`Mountain`).
+5. **`LanguageFeatureProvider` registration**
+   ([`Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/Registration/RegisterProvider.rs`](../../../Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/Registration/RegisterProvider.rs)).
     - **Action:** The `AppRuntime` executes the `RegisterProvider` effect.
-    - The `MountainEnvironment` implementation of the
-      `LanguageFeatureProviderRegistry` trait is called.
-    - It delegates to the
-      [`Registration`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/LanguageFeatureProvider/Registration.rs)
-      helper module.
-
-6. [`Registration.register_provider()`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/LanguageFeatureProvider/Registration.rs)
-   (`Mountain`).
-    - **Action:** The `register_provider` helper function creates a
-      `ProviderRegistrationDTO`.
-    - It stores the DTO in `AppState.LanguageProviders`.
+    - The environment's implementation creates a `ProviderRegistrationDTO` and
+      inserts it under the handle in
+      `ApplicationState.Extension.ProviderRegistration.LanguageProviders`.
     - The DTO contains:
         - The handle `123`.
         - The provider type `Hover`.
         - The language selector.
         - The ID of the sidecar that owns it, `cocoon-main`.
+        - The registration options (for example semantic-token legends or
+          trigger characters).
     - `Mountain` now knows that for the language "mylang", `cocoon-main` has a
       hover provider with handle `123`.
+
+**Provider surface.** `Water`'s surface dictionary has 403 rows; the generated
+`ILanguageFeaturesService.rs` `FeatureSurface` map covers 32 provider variants,
+including `DocumentRangeSemanticTokens`, `NewSymbolNames`, and `StructuralDiff`.
+The generated `Surfaces.rs` has 402 rows (28 `Native` / 374 `Passthrough`).
+`LanguageFeatures::REGISTRATION` has 37 rows and `MAIN_REGISTRATION` has 35
+rows. `Environment/LanguageFeatureProvider` exposes 7 provider dispatch paths
+across 9 modules: `Contract`, `DataTransfer`, `FeatureMethods`, `Lifecycle`,
+`Metadata`, `Methods`, `ProviderLookup`, `Registration`, and `State`.
 
 ---
 
 ## Phase 3: User Interaction and UI Request 🖱️
 
-`Wind` and `Sky` own this phase.
+`Sky` and `Rest` own this phase.
 
-7. **Monaco Editor UI.**
+6. **Monaco Editor UI.**
     - **Action:** The user moves the mouse over a word in an editor showing a
       "mylang" file.
     - Monaco's internal hover controller is triggered.
     - It needs to fetch hover information for the current position.
-    - This logic ultimately calls the `ILanguageFeaturesService` `getHover`
-      method.
+    - This logic ultimately calls the workbench's `ILanguageFeaturesService`
+      `getHover` path.
 
-8. **`LanguageFeaturesService.getHover()` (`Wind`).**
-    - **Action:** This UI-side service orchestrates the hover request.
-    - It creates an `Effect` that describes the operation.
-    - The effect calls the `IEditorService` to get the current editor model and
-      position.
-    - It then makes an `Integration` layer call to `TauriInvoke`.
-    - The command is `mountain://language-feature/provide-hover`.
+7. **Sky language-feature bridge**
+   ([`Element/Sky/Source/Function/Sky/Bridge/InstallLanguageFeatures.ts`](../../../Element/Sky/Source/Function/Sky/Bridge/InstallLanguageFeatures.ts)).
+    - **Action:** `InstallLanguageFeatures` registers wildcard providers on the
+      workbench's `__CEL_SERVICES__.LanguageFeatures` registries, including
+      hover.
+    - The hover provider invokes `MountainIPCInvoke` with the method
+      `language:provideHover` and one positional payload carrying `uri`,
+      `position: { line, character }` (zero-based), and `context`
+      (`includeDeclaration`, `verbosity`) when the workbench supplies it.
+    - `SkyBridge` carries the `sky://` channel traffic that backs these calls.
 
 ---
 
@@ -183,26 +183,33 @@ sequenceDiagram
 
 `Mountain` calls into `Cocoon` and back in this phase.
 
-9. **`Mountain/Source/handlers/protocol/ProtocolLogic.rs`.**
-    - **Action:** The `HandleCustomUriSchemeRequest` function receives the
-      `mountain://language-feature/provide-hover` request.
-    - It dispatches the request to the `track` module.
-    - The `track` module creates the `LanguageFeature::ProvideHover` effect.
+8. **`Mountain` language-feature IPC bridge**
+   ([`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/LanguageFeatures/Routing/Route.rs`](../../../Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/LanguageFeatures/Routing/Route.rs)).
+    - **Action:** `MountainIpcInvoke` routes `language:provideHover` to the
+      language-feature bridge.
+    - The route resolves the payload's `uri` and zero-based `position` into a
+      `Position` DTO and binds the payload's `requestId` as the request
+      identifier so `language:cancelRequest` can cancel the in-flight forward.
+    - It calls `ProvideRawValue` for `ProviderType::Hover` with the tagged URI,
+      the one-based wire position, and the hover context.
+    - Hover uses the raw reply path so the ext host's
+      `canIncreaseVerbosity`/`canDecreaseVerbosity` fields survive.
 
-10. [`LanguageFeatureProvider.ProvideHover()`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/LanguageFeatureProvider/FeatureMethods.rs)
-    (`Mountain`).
-    - **Action:** The `AppRuntime` executes the `ProvideHover` effect.
-    - The environment's implementation delegates to the `FeatureMethods` helper
-      module.
-    - Inside this method:
-        - It queries `AppState.LanguageProviders` for all registered hover
-          providers for the "mylang" language.
-        - It finds the registration with handle `123` belonging to
-          `cocoon-main`.
-        - It now knows it needs to ask `cocoon-main` to do the work.
-        - It makes a `$provideHover` gRPC request to `Cocoon`. The request
-          carries the document URI, the position, and the original provider
-          handle `123`.
+9. **Provider lookup and forward**
+   ([`Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/ProviderLookup.rs`](../../../Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/ProviderLookup.rs),
+   [`FeatureMethods/Provide/Completion/ProvideHover.rs`](../../../Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/FeatureMethods/Provide/Completion/ProvideHover.rs)).
+    - **Action:** `GetMatchingProvider` derives the language id from the open
+      documents (falling back to the URI extension, then `plaintext`) and
+      returns the first `Hover` provider whose selector accepts the document.
+    - The selector matcher accepts the canonical array, a `{ "language": ... }`
+      object, and a plain string, treats `*` as a wildcard, and honours the
+      selector's `scheme` and `pattern` filters.
+    - It finds the registration with handle `123` belonging to `cocoon-main`.
+    - It now knows it needs to ask `cocoon-main` to do the work.
+    - `InvokeProvider::Dispatch` resolves the provider's exact ext-host method
+      (`$provideHover`) and calls `ForwardCancellable`, which sends a Vine
+      request to `cocoon-main` with the document URI, the position, the original
+      provider handle `123`, and the hover context.
 
 ---
 
@@ -210,44 +217,44 @@ sequenceDiagram
 
 `Cocoon` owns this phase.
 
-11. **gRPC Server (`Cocoon/src/Service/IPC/Server.ts`).**
-    - **Action:** `Cocoon`'s gRPC server receives the `$provideHover` request.
-    - It passes the request to its `RpcDispatcher`.
+10. **Cocoon Vine server and Reverse dispatcher**
+    ([`Element/Cocoon/Source/Protocol/Reverse/Language/Route/LanguageFeatureRoutes.ts`](../../../Element/Cocoon/Source/Protocol/Reverse/Language/Route/LanguageFeatureRoutes.ts)).
+    - **Action:** `Cocoon`'s Vine gRPC server receives the `$provideHover`
+      request.
+    - `Protocol/Reverse.ts` looks up the route in `LanguageFeatureRoutes` and
+      builds the ext-host argument list: handle, normalized URI, position, the
+      hover context, and a `CancellationTokenStub`.
+    - It dispatches to `ExtHostLanguageFeatures.$provideHover`.
 
-12. **`TreeViewProvider` in `Cocoon`, or a more general Features RPC handler.**
-    - **Action:** The dispatcher finds the handler for `$provideHover`.
-    - This handler looks up the provider object associated with handle `123` in
-      its local map.
-    - It finds the `provider` object that the extension originally registered.
-    - It calls `provider.provideHover(document, position, token)`. The
+11. **Vanilla extension host.**
+    - **Action:** The vanilla `ExtHostLanguageFeatures` looks up the provider
+      object associated with handle `123` in its local map.
+    - It calls `provider.provideHover(document, position, token, context)`. The
       extension's code is now executing.
     - The extension's code returns a `Hover` object, such as
       `{ contents: ['Hello World'] }`.
-    - The handler receives this `Hover` object.
-    - It uses the `TypeConverter` to serialize it into a `HoverResultDto`.
-    - It sends the `HoverResultDto` back to `Mountain` as the response to the
-      gRPC request.
+    - The ext host converts the `Hover` object to the wire result shape.
+    - It sends the result back to `Mountain` as the response to the Vine
+      request.
 
 ---
 
 ## Phase 6: Final UI Update 🖥️
 
-`Mountain` and `Wind` own this phase.
+`Mountain` and `Sky` own this phase.
 
-13. **`LanguageFeaturesProvider` (`Mountain` continued).**
-    - **Action:** The gRPC call to `Cocoon` resolves with the `HoverResultDto`.
-    - The `ProvideHover` `ActionEffect` in `Mountain` succeeds, yielding this
-      DTO.
+12. **`Mountain` provider forward (continued).**
+    - **Action:** The Vine call to `Cocoon` resolves with the hover reply.
+    - The `ProvideHover` path succeeds, yielding the hover data.
     - The result is serialized.
-    - It is sent back as the response to the original Tauri `invoke` from
-      step 8.
+    - It is sent back as the response to the original `MountainIPCInvoke` from
+      step 7.
 
-14. **`LanguageFeaturesService` (`Wind` continued).**
-    - **Action:** The `TauriInvoke` promise resolves with the hover data.
-    - The `getHover` effect succeeds.
-    - The service passes the `Hover` data to Monaco's hover controller.
+13. **Sky language-feature bridge (continued).**
+    - **Action:** The `MountainIPCInvoke` promise resolves with the hover data.
+    - The bridge passes the hover data to Monaco's hover controller.
 
-15. **Monaco Editor UI.**
+14. **Monaco Editor UI.**
     - **Action:** The hover controller receives the content.
     - It renders the tooltip widget on the screen.
     - The user now sees the "Hello World" tooltip.
@@ -256,38 +263,62 @@ sequenceDiagram
 
 ## Resolve Methods 🔬
 
-The same `InvokeLanguageProvider` dispatch path used for `$provideHover` also
-handles the resolve phase of two-phase providers.
+The same language-feature dispatch path also handles the resolve phase of
+two-phase providers and the release notifications that follow them.
 
-The following methods are fully routed through `FeatureMethods.rs` and return
-results to the caller rather than being dropped:
+The following methods are routed through `Protocol/Reverse`'s language-feature
+lifecycle routes and return results to the caller:
 
 - `$resolveCodeAction`
+- `$resolveCodeLens`
 - `$resolveCompletionItem`
-- `$resolveHover`
-- `$resolveInlayHint`
 - `$resolveDocumentLink`
+- `$resolveDropEdit`
+- `$resolveInlayHint`
+- `$resolvePasteEdit`
 - `$resolveWorkspaceSymbol`
+
+The matching release notifications (`$releaseCodeActions`, `$releaseCodeLenses`,
+`$releaseCompletionItems`, `$releaseDocumentLinks`,
+`$releaseDocumentOnDropEdits`, `$releaseDocumentSemanticTokens`,
+`$releaseHover`, `$releaseInlayHints`, `$releasePasteEdits`,
+`$releaseSignatureHelp`, `$releaseCallHierarchy`, `$releaseTypeHierarchy`,
+`$releaseWorkspaceSymbols`) dispatch through
+`LanguageFeatureLifecycleNotificationRoutes`.
 
 ---
 
 ## Inline Completions ✍️
 
-The same gRPC dispatch path handles inline completion providers. These providers
-are used by code completion tools such as Copilot.
+The same language-feature dispatch path handles inline completion providers.
+These providers are used by code completion tools such as Copilot.
 
 - When an extension calls
   `vscode.languages.registerInlineCompletionItemProvider()`:
-    - The handle is stored in `AppState.LanguageProviders` under the
-      `InlineCompletion` type.
-- `Sky` registers the provider with
-  `ILanguageFeaturesService.inlineCompletionsProvider`.
-    - Registration uses the `sky://language/register-inline-completions` bridge
-      channel.
+    - The vanilla ext host registers the provider and sends the inline
+      completion registration through `MainContext`.
+    - `Mountain`'s `MainRegistration` maps `registerInlineCompletionsSupport` to
+      `ProviderType::InlineCompletion` and stores the handle in
+      `LanguageProviders` under the `InlineCompletion` type.
+- `Sky`'s
+  [`InstallInlineCompletions.ts`](../../../Element/Sky/Source/Function/Sky/Bridge/InstallInlineCompletions.ts)
+  registers a wildcard provider on
+  `Services.LanguageFeatures.inlineCompletionsProvider`.
+    - Each request invokes `MountainIPCInvoke` with
+      `language:provideInlineCompletions` and a unique `requestId`.
+    - A cancelled token sends `language:cancelRequest`.
 - When the editor requests completions:
-    - `Mountain` routes `language:provideInlineCompletions` through the same
-      `LanguageFeatureProviderRegistry` trait and generic gRPC envelope
-      (`ProcessCocoonRequest`/`ProcessMountainRequest`) as hover.
+    - `Mountain` routes `language:provideInlineCompletions` through
+      `ProvideInlineCompletionItems`, which forwards `$provideInlineCompletions`
+      to the owning sidecar and annotates the reply with the provider handle and
+      list/item identifiers.
+    - The lifecycle routes (`$handleInlineCompletionDidShow`,
+      `$handleInlineCompletionPartialAccept`,
+      `$handleInlineCompletionEndOfLifetime`,
+      `$handleInlineCompletionRejection`, `$freeInlineCompletionsList`,
+      `$handleInlineCompletionSetCurrentModelId`,
+      `$handleInlineCompletionSetProviderOption`) dispatch through
+      `Protocol/Reverse`.
     - It returns `InlineCompletionItem[]` to the editor.
 
 ---

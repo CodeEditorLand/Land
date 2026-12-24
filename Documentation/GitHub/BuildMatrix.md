@@ -1,88 +1,88 @@
 # Build Matrix & Environment Variables
 
-> [!IMPORTANT] **Current architecture (supersedes the details below).** Where
-> this document and the source disagree, the source wins.
->
-> - **17 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Exchange`,
->   `Grove`, `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`,
->   `Water`, `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the
->   compiled VS Code tree.
-> - **Cocoon**: single-process `Node.js` host of the vanilla VS Code
->   `extensionHostProcess.js` from `Rest` (`RPCProtocol` / `MainContext` /
->   `ExtHostContext`). No Effect-TS `vscode` shim and no child-process spawn
->   (`LAND_EXTHOST_CHILD` is gone).
-> - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
->   `extension-host` capability; not a store.
-> - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
->   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
->   locally).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 182 `sky://`
->   channels (excluded from CI for now).
-> - **Water**: emits Mountain's `Configuration/Generated/Water/` tree and the
->   Vine and Cocoon `Configuration/Generated` trees; `SurfaceTree::Elements()`
->   is empty at HEAD.
-> - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
->   `prepublishOnly.sh`.
-> - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
->   `PostHog*` variables or mentions below are historical and inert.
-> - **Vine** gRPC: loopback + token + optional TLS. **Builds**: single-Variant,
->   `Maintain Build --Variant <name>`.
-
 Every build configuration variant, environment variable, and how they propagate
 across all Elements in the `Land` monorepo.
+
+`Land` is a 17-Element workspace: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`,
+`Exchange`, `Grove`, `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`,
+`Vine`, `Water`, `Wind`, and `Worker`. There is no `Output` Element: `Rest` owns
+the compiled VS Code tree. `Cocoon` is the default single-process `Node.js` host
+of the vanilla VS Code `extensionHostProcess.js`; `Grove` is the `Rust`/`WASM`
+extension host (`Wasmtime` sandbox); `Wind` is the `Electron`→`Tauri`
+compatibility layer; `Water` emits
+`Element/Mountain/Configuration/Generated/Water/` and the
+`Element/Vine/Configuration/Generated/` and
+`Element/Cocoon/Configuration/Generated/` trees. Telemetry is `OTLP`-only and
+development opt-in. `Vine` gRPC is loopback + token + optional TLS. Builds are
+single-Variant: `Maintain Build --Variant <name>` or
+`Maintain Build --Profile <name>`.
+
+---
+
+## Table of Contents 📑
+
+1. [Build Variant Profiles](#build-variant-profiles)
+2. [Environment Variables Reference](#environment-variables-reference)
+3. [File Mapping](#file-mapping)
+4. [How Build Variants Affect Each Element](#how-build-variants-affect-each-element)
+5. [Related Documentation](#related-documentation)
 
 ---
 
 ## Build Variant Profiles 📦
 
-`Land` ships multiple build profiles that gate features, performance tiers, and
-runtime behavior at compile time:
+`Land` resolves a build through three layers:
 
-- Each profile combines a set of `.env.Land*` files.
-- The `.env.Land*` files are read by every Element's build system.
+- **Route presets** - 23 named presets in
+  `Element/Mountain/Configuration/Source/Route/Table/Presets.rs`; each fixes the
+  `Shell`, `Workbench`, `ExtensionHost`, `Transport` and `Compile` dimensions.
+- **Profiles** - 39 profiles in
+  `Element/Mountain/Configuration/Source/Route/Table/Profiles.rs`, each mapped
+  onto one preset. `Maintain Build --Profile <name>` selects one.
+- **Overlays** - the `.env.Land*` files loaded by
+  `Substrate/Compositional/Source/Environment/Resolve/Resolve_Files.rs`. Flavor
+  overlays are `RustOnly`, `NodeFirst`, `Full` and `Bundled`
+  (`Element/Maintain/Configuration/Source/Build/Resolution/Variant/Flavor/Flavors.rs`);
+  `Maintain Build --Variant <name>` or `--Flavor <name>` selects them.
 
-| Profile                     | Files Loaded                                                | Purpose                                     |
-| --------------------------- | ----------------------------------------------------------- | ------------------------------------------- |
-| `Development`               | `.env.Land`                                                 | Default local development                   |
-| `Development + Bundled`     | `.env.Land` + `.env.Land.Bundled`                           | Development with pre-compiled workbench     |
-| `Development + Extensions`  | `.env.Land` + `.env.Land.Extensions`                        | Development with extension installation     |
-| `Development + Node`        | `.env.Land` + `.env.Land.Node`                              | Development with specific `Node.js` version |
-| `Development + PostHog`     | `.env.Land` + `.env.Land.PostHog`                           | Development with telemetry enabled          |
-| `Development + Diagnostics` | `.env.Land` + `.env.Land.Diagnostics`                       | Development with debug tracing              |
-| `Production`                | `.env.Land.Production`                                      | Production build (all tiers locked down)    |
-| `Production + Bundled`      | `.env.Land.Production` + `.env.Land.Production.Bundled`     | Production with bundled workbench           |
-| `Production + Extensions`   | `.env.Land.Production` + `.env.Land.Production.Extensions`  | Production with extension skip/mute         |
-| `Production + Node`         | `.env.Land.Production` + `.env.Land.Production.Node`        | Production with specific `Node.js` version  |
-| `Production + PostHog`      | `.env.Land.Production` + `.env.Land.Production.PostHog`     | Production with telemetry                   |
-| `Production + Diagnostics`  | `.env.Land.Production` + `.env.Land.Production.Diagnostics` | Production with `Trace` / `Record`          |
+| Overlay            | File                                                              | Purpose                                                                                                                                 |
+| ------------------ | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Core               | `.env.Land` (fallback `.env.Land.Sample`)                         | Product identity, tier defaults, network ports, build switches                                                                          |
+| Production         | `.env.Land.Production` (template `.env.Land.Production.Sample`)   | Production product identity and tier overrides                                                                                          |
+| Node               | `.env.Land.Node` (fallback `.env.Land.Node.Sample`)               | `Pick`, `Require`                                                                                                                       |
+| Extensions         | `.env.Land.Extensions` (fallback `.env.Land.Extensions.Sample`)   | `Ship`, `Lodge`, `Extend`, `Probe`, `Skip`, `Mute`, `Wire`, `Install`                                                                   |
+| Telemetry          | `.env.Land.Telemetry` (fallback `.env.Land.Telemetry.Sample`)     | `Pipe`, `Emit`, `Capture`, `Trace`, `Record`                                                                                            |
+| Diagnostics        | `.env.Land.Diagnostics` (fallback `.env.Land.Diagnostics.Sample`) | `Inspect`, `Watch`, `HotReload`, `LiveReloadPort`, `DebugServer`, `LandDevURL`, `Smoke`, `Trace`, `Record`, `Disable`, `DisableUIFixes` |
+| Bundled            | `.env.Land.Bundled` (fallback `.env.Land.Bundled.Sample`)         | `Pack`, `Boot`                                                                                                                          |
+| Shim               | `.env.Land.Shim` (fallback `.env.Land.Shim.Sample`)               | `TierShim`, tier overrides, `ProductFlavor`                                                                                             |
+| Flavors            | `.env.Land.RustOnly`, `.env.Land.NodeFirst`, `.env.Land.Full`     | Preset tier routing (`RustOnly` all Mountain, `NodeFirst` all Node, `Full` NodeDeferred IPC + Mist WebSocket)                           |
+| Production domains | `.env.Land.Production.<Domain>`                                   | Per-domain production overrides (`Node`, `Extensions`, `Telemetry`, `Diagnostics`, `Bundled`, `Shim`)                                   |
 
-- Each Element consumer reads from the same `.env.Land*` files.
-- If a tier flag flips, every Element picks up the change through its own build
-  system.
-- The canonical route record has **39 build profiles** mapped onto **23 Mountain
-  presets** (`Mountain/Configuration/Source/Route.rs` `PROFILES` / `PRESETS`,
-  mirrored by Vine and Cocoon); the rows above are representative env-file
-  combinations, not the full profile list.
-- `PostHog` rows are historical: `PostHog` is decommissioned and telemetry is
-  `OTLP`-only, dev opt-in.
+Local `.env.Land*` files are gitignored; the checked-in `.Sample` files are the
+fallback when a local file is absent. Production files have no `.Sample`
+fallback: copy the `.Sample` template to the production name to activate the
+overlay. Each Element consumer reads from the same `.env.Land*` files, so a tier
+flip is picked up by every Element through its own build system.
 
-| Element    | Language         | Build System            | How It Reads Env Vars                                                      |
-| ---------- | ---------------- | ----------------------- | -------------------------------------------------------------------------- |
-| `Mountain` | `Rust`           | `build.rs` + `Cargo`    | `rustc-env` + `--cfg` feature flags                                        |
-| `Common`   | `Rust`           | `build.rs` + `Cargo`    | `rustc-env` + `--cfg` feature flags                                        |
-| `Echo`     | `Rust`           | `build.rs` + `Cargo`    | `rustc-env` + `--cfg` feature flags                                        |
-| `Grove`    | `Rust`           | `build.rs` + `Cargo`    | `rustc-env` + `--cfg` feature flags                                        |
-| `Maintain` | `Rust`           | `build.rs` + `Cargo`    | `rustc-env` + `--cfg` feature flags                                        |
-| `Mist`     | `Rust`           | `Cargo`                 | `rustc-env` + `--cfg` feature flags                                        |
-| `Rest`     | `Rust`           | `build.rs` + `Cargo`    | `rustc-env` + `--cfg` feature flags                                        |
-| `SideCar`  | `Rust`           | `build.rs` + `Cargo`    | `rustc-env` + `--cfg` feature flags                                        |
-| `Exchange` | `Rust`           | `build.rs` + `Cargo`    | `Identity` build: `rustc-env` `LAND_BUILD_IDENTITY`, no tier env           |
-| `Air`      | `Rust`           | `Cargo`                 | `rustc-env` + `--cfg` feature flags                                        |
-| `Vine`     | `Proto` + `Rust` | `prost-build` + `Cargo` | Port numbers baked into the stubs produced by `prost-build` via `build.rs` |
-| `Cocoon`   | `TypeScript`     | `ESBuild`               | `define` substitution in `Bootstrap`                                       |
-| `Wind`     | `TypeScript`     | `Vite`                  | `import.meta.env` resolution                                               |
-| `Sky`      | `TypeScript`     | `Astro` + `Vite`        | Runtime `__LandTiers` injection                                            |
-| `Worker`   | `TypeScript`     | `ESBuild`               | `define` substitution                                                      |
+| Element    | Language         | Build System                                        | How It Reads Env Vars                                                                                                               |
+| ---------- | ---------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `Air`      | `Rust`           | `build.rs` + `Cargo`                                | Runtime `std::env::var` (`ProductVersion` for update checks, `LAND_UPDATE_PUBLIC_KEY`)                                              |
+| `Cache`    | `Rust`           | `build.rs` + `Cargo`                                | `rustc-env` + `--cfg` feature flags                                                                                                 |
+| `Cocoon`   | `TypeScript`     | `Rest Compile` + `Rest Bundle`                      | `CocoonTierDefine` and `__LAND_DEFINES__` in `Element/Cocoon/Source/Configuration/BundlePlan.ts`; `process.env` at runtime          |
+| `Common`   | `Rust`           | `build.rs` + `Cargo`                                | `rustc-env` + `--cfg` feature flags; runtime `std::env::var`                                                                        |
+| `Echo`     | `Rust`           | `build.rs` + `Cargo`                                | `rustc-env` + `--cfg` feature flags                                                                                                 |
+| `Exchange` | `Rust`           | `build.rs` + `Cargo`                                | Identity build: `rustc-env` `LAND_BUILD_IDENTITY`, no tier env                                                                      |
+| `Grove`    | `Rust`           | `build.rs` + `Cargo`                                | `rustc-env` + `--cfg` feature flags                                                                                                 |
+| `Maintain` | `Rust`           | `build.rs` + `Cargo`                                | Resolves `.env.Land*` at runtime through `Codegen::Product::Environment`; `LAND_BUILD_IDENTITY`                                     |
+| `Mist`     | `Rust`           | `build.rs` + `Cargo`                                | Runtime env (`MistDNS`, ports)                                                                                                      |
+| `Mountain` | `Rust`           | `Element/Mountain/Configuration/Build.rs` + `Cargo` | `LandPreset` at build; `Tier*`/`Product*` via the generated `LandFixTier` table and runtime env; `Network*` via `option_env!`       |
+| `Rest`     | `Rust`           | `build.rs` + `Cargo`                                | Runtime `Product`, `ProductFlavor`, `Clean`, `Disable`, `DisableUIFixes`, `SourceMaps`, `Minify`, `StripComments`, `Mangle`, `Lean` |
+| `SideCar`  | `Rust`           | `build.rs` + `Cargo`                                | Vendors `Node.js` distributions per target triple; `Maintain Build` stages `NODE_VERSION`                                           |
+| `Sky`      | `TypeScript`     | `Astro` + `Vite`                                    | `ResolveDefines` / `__LAND_DEFINES__`; `Pack`, `Boot`, `LandRoute`, `Variant`                                                       |
+| `Vine`     | `Proto` + `Rust` | `prost-build` + `Cargo`                             | Identity build; no port numbers are baked into the stubs                                                                            |
+| `Water`    | `Rust`           | `build.rs` + `Cargo`                                | Runtime env; emits generated trees for Mountain, Vine and Cocoon                                                                    |
+| `Wind`     | `TypeScript`     | `Rest Compile` + `tsc`                              | `__LAND_DEFINES__` and `import.meta.env` in `Element/Wind/Source/Utility/Tier.ts`                                                   |
+| `Worker`   | `TypeScript`     | `Rest Compile`                                      | `__LAND_DEFINES__` (`__INCREMENT__`, `__DEV__`)                                                                                     |
 
 ### Environment Variable Propagation 📊
 
@@ -90,17 +90,38 @@ The `.env.Land*` files feed every Element through its build system:
 
 ```mermaid
 graph TB
-    Env[".env.Land* files"] --> Build["Build scripts"]
-    Build --> Rust["Rust Elements<br/>build.rs + --cfg"]
-    Build --> TS["TypeScript Elements<br/>define / import.meta.env"]
-    Build --> Proto["Vine<br/>prost-build"]
-    Rust --> Mountain["Mountain"]
-    Rust --> Common["Common"]
-    Rust --> Rest["Rest"]
-    TS --> Cocoon["Cocoon"]
-    TS --> Wind["Wind"]
-    TS --> Sky["Sky"]
+    Env[".env.Land* files"] --> Resolve["Compositional::Environment::Resolve"]
+    Resolve --> Rust["Rust Elements<br/>build.rs + runtime env"]
+    Resolve --> Rest["Rest Compile / Bundle<br/>__LAND_DEFINES__ + CocoonTierDefine"]
+    Resolve --> Sky["Sky astro.config.ts<br/>ResolveDefines"]
+    Rest --> Cocoon["Cocoon"]
+    Rest --> Wind["Wind"]
+    Rest --> Worker["Worker"]
+    Resolve --> Mountain["Mountain"]
+    Resolve --> Vine["Vine"]
 ```
+
+- `Maintain Build` resolves the files through `Codegen::Product::Environment`,
+  which calls `Compositional::Environment::Resolve::Resolve_Map`. The resolver
+  merges the root file, the production root, each domain overlay and its
+  production sibling, then the accepted caller variables.
+- `Tier*` values are compile-time `env!` constants (emitted by the build script
+  from the `.env.Land*` files) with runtime `std::env::var` overrides. No
+  `Tier*` value currently activates a `Cargo` feature:
+  `Element/Maintain/Configuration/Source/Codegen/Output/Tier/CargoFeatures.rs`
+  is empty.
+- `Rest Compile` and `Rest Bundle` consume the provider-owned defines in
+  `Element/Common/Configuration/Source/Runtime/Build/Define/Table.rs`:
+  `__DEV__`, `__INCREMENT__`, `__TRACK_DISPOSABLES__`,
+  `import.meta.env.{Capture,Emit,Pipe,Trace,Render,Smoke,Disable,DisableUIFixes}`.
+  `Cocoon`'s `Element/Cocoon/Source/Configuration/BundlePlan.ts` merges
+  `CocoonTierDefine`, `ResolveDefines`, and the Cocoon build/hosting/transport
+  defines.
+- `Wind`'s `Element/Wind/Source/Utility/Tier.ts` resolves tiers from
+  `globalThis.__LandTiers`, then `import.meta.env.Tier*`, then the hard-coded
+  defaults.
+- `Sky`'s `Element/Sky/astro.config.ts` uses `ResolveDefines` from
+  `Element/Wind/Source/Configuration/Defines.ts`.
 
 ---
 
@@ -123,29 +144,32 @@ Variables are grouped by domain:
 - Define the application name, version, and identity.
 - Shared across all Elements as the single source of truth for product metadata.
 
-| Variable                       | Default          | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| :----------------------------- | :--------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ProductApplicationName`       | `fiddee`         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `ProductCommit`                | `dev`            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `ProductDataFolderName`        | `.fiddee`        |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `ProductEmbedderIdentifier`    | `fiddee-desktop` |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `ProductFlavor`                | `IWTNMMMMMM`     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `ProductNameLong`              | `FIDDEE`         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `ProductNameShort`             | `FIDDEE`         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `ProductQuality`               | `development`    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `ProductServerApplicationName` | `fiddee-server`  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `ProductUrlProtocol`           | `fiddee`         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `ProductVersion`               | `1.118.0`        | `Land` version and tier-gating flags. Single source of truth consumed by every Element: `Mountain`'s `build.rs` (`Rust` feature activation + `rustc-env` exposure), `Cocoon`'s `Bootstrap` (`esbuild` `define` substitution), `Wind`'s `vite.config.ts` (`import.meta.env` resolution), `Sky`'s `astro.config.ts` (runtime `__LandTiers` injection). When a tier value changes in `.env.Land`, every Element picks it up through its own build system. See: [TierGatedImplementationSelection.md](Workflow/TierGatedImplementationSelection.md) for the full cross-Element propagation workflow. |
+| Variable                       | Default          | Description                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| :----------------------------- | :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ProductApplicationName`       | `fiddee`         |                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `ProductCommit`                | `dev`            |                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `ProductDataFolderName`        | `.fiddee`        |                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `ProductEmbedderIdentifier`    | `fiddee-desktop` |                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `ProductFlavor`                | `IWTNMMMMMM`     | 10-char build flavor code appended to identifiers. Set `ProductFlavorLong=true` for human-readable names.                                                                                                                                                                                                                                                                                                                       |
+| `ProductNameLong`              | `FIDDEE`         |                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `ProductNameShort`             | `FIDDEE`         |                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `ProductQuality`               | `development`    |                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `ProductServerApplicationName` | `fiddee-server`  |                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `ProductUrlProtocol`           | `fiddee`         |                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `ProductVersion`               | `1.118.0`        | `Land` version and feature tier gate. Resolved from `.env.Land*` by `Maintain Codegen Product` / `Maintain Build` and emitted to `Element/Sky/Source/Function/Generated/ProductIdentity.ts` and `Element/Sky/Public/product.json`; `Mountain` and `Cocoon` also read `Product*` at runtime. See [TierGatedImplementationSelection.md](Workflow/TierGatedImplementationSelection.md) for the cross-Element propagation workflow. |
 
 ### Network 🌐
 
 - Port bindings for `Mountain` and `Cocoon` `gRPC` servers.
 - Override to run multiple concurrent sessions.
 
-| Variable              | Default | Description                                    |
-| :-------------------- | :------ | :--------------------------------------------- |
-| `NetworkCocoonPort`   | `50052` |                                                |
-| `NetworkMountainPort` | `50051` | Network ports (override for parallel sessions) |
+| Variable              | Default | Description                |
+| :-------------------- | :------ | :------------------------- |
+| `NetworkCocoonPort`   | `50052` | `gRPC` port for `Cocoon`   |
+| `NetworkMountainPort` | `50051` | `gRPC` port for `Mountain` |
+
+`Cocoon` reads `MOUNTAIN_GRPC_PORT` and `COCOON_GRPC_PORT` at runtime; they
+default to `50051` and `50052`.
 
 ### Transport 🌐
 
@@ -153,70 +177,92 @@ Tier flags that gate how Elements communicate with each other.
 
 | Variable                  | Default      | Description                                                                                                                                                                                                                                    |
 | :------------------------ | :----------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `TierHTTPProxy`           | `HandRolled` |                                                                                                                                                                                                                                                |
+| `TierHTTPProxy`           | `HandRolled` | HTTP proxy tier: `HandRolled` or `Hyper`                                                                                                                                                                                                       |
 | `TierIPC`                 | `Mountain`   | IPC routing tier for `Wind` `TauriMainProcessService`. `Mountain` = all calls to native backend; `NodeDeferred` = `Mountain` first, `Cocoon` fallback on miss; `Node` = all calls to `Cocoon` `Node.js`. Runtime switch - no rebuild required. |
-| `TierLogger`              | `Standard`   |                                                                                                                                                                                                                                                |
-| `TierRemoteProcedureCall` | `gRPC`       | Transport + communication                                                                                                                                                                                                                      |
-| `TierSchemeAssets`        | `FileSystem` |                                                                                                                                                                                                                                                |
+| `TierLogger`              | `Standard`   | Logger backend tier: `Standard` or `Ring`                                                                                                                                                                                                      |
+| `TierRemoteProcedureCall` | `gRPC`       | Transport + communication: `gRPC` or `SharedMemory`                                                                                                                                                                                            |
+| `TierSchemeAssets`        | `FileSystem` | Asset scheme handler: `Embedded`, `Hybrid`, or `FileSystem`                                                                                                                                                                                    |
 
 ### File System & Search 🧩
 
 Tier flags controlling native file operations, search, and watchers.
 
-| Variable          | Default      | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| :---------------- | :----------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `TierFileSystem`  | `Layer2`     | File system + search                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `TierFileWatcher` | `Layer4`     | `Layer4` forwards `createFileSystemWatcher` to `Mountain`'s native `notify`-crate backend in `Environment/FileWatcherProvider.rs` (`FSEvents` / `inotify` / `ReadDirectoryChangesW`, per-handle debounce, glob-to-regex filter). `Stub` drops every watch registration and blinds `TypeScript` / `ESLint` / `Tailwind` (and every other `LSP`-driven) extension to disk mutations. Keep `Layer4` as the default; flip to `Stub` only for isolation debugging. |
-| `TierFindFiles`   | `Layer3`     |                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `TierGlob`        | `JavaScript` |                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Variable          | Default      | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| :---------------- | :----------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `TierFileSystem`  | `Layer2`     | File system implementation: `Layer2`, `Layer3`, or `Layer4`                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `TierFileWatcher` | `Layer4`     | `Layer4` forwards `createFileSystemWatcher` to `Mountain`'s native `notify`-crate backend in `Element/Mountain/Configuration/Source/Environment/Workspace/FileWatcherProvider.rs` (`FSEvents` / `inotify` / `ReadDirectoryChangesW`, per-handle debounce, glob-to-regex filter). `Stub` drops every watch registration and blinds `TypeScript` / `ESLint` / `Tailwind` (and every other `LSP`-driven) extension to disk mutations. Keep `Layer4` as the default; flip to `Stub` only for isolation debugging. |
+| `TierFindFiles`   | `Layer3`     | File search: `Layer3` or `Layer4`                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `TierGlob`        | `JavaScript` | Glob matching: `JavaScript` or `Native`                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
 ### `VS Code` API Surface 🔐
 
 Tier flags gating `VS Code` API compatibility layers.
 
-| Variable             | Default  | Description           |
-| :------------------- | :------- | :-------------------- |
-| `TierClipboard`      | `Layer3` |                       |
-| `TierConfiguration`  | `Cache`  | `VS Code` API surface |
-| `TierDiagnostics`    | `Full`   |                       |
-| `TierDocumentMirror` | `Full`   |                       |
-| `TierOpenExternal`   | `Layer3` |                       |
+| Variable             | Default  | Description                              |
+| :------------------- | :------- | :--------------------------------------- |
+| `TierClipboard`      | `Layer3` | Clipboard: `Layer3`, `Layer4`, `Layer5`  |
+| `TierConfiguration`  | `Cache`  | Configuration service: `Cache`, `Eager`  |
+| `TierDiagnostics`    | `Full`   | Diagnostics propagation: `Full`, `Delta` |
+| `TierDocumentMirror` | `Full`   | Document mirror mode: `Full`, `Lazy`     |
+| `TierOpenExternal`   | `Layer3` | Open external links: `Layer3`, `Layer4`  |
 
 ### Lifecycle & Concurrency 🚀
 
 Tier flags controlling extension activation strategy and module caching.
 
-| Variable                  | Default      | Description             |
-| :------------------------ | :----------- | :---------------------- |
-| `TierExtensionActivation` | `Parallel8`  | Lifecycle + concurrency |
-| `TierExtensionScan`       | `Sequential` |                         |
-| `TierModuleCache`         | `Simple`     |                         |
+| Variable                  | Default      | Description                                                                            |
+| :------------------------ | :----------- | :------------------------------------------------------------------------------------- |
+| `TierExtensionActivation` | `Parallel8`  | Extension activation concurrency: `Sequential`, `Parallel4`, `Parallel8`, `Parallel16` |
+| `TierExtensionScan`       | `Sequential` | Extension scan: `Sequential` or `Parallel`                                             |
+| `TierModuleCache`         | `Simple`     | Module caching: `Simple`, `Off`, or `Shared`                                           |
 
 ### Telemetry 📈
 
-Telemetry mode selection.
+Telemetry is `OTLP`-only and development opt-in. The compile-time keys live in
+`.env.Land.Telemetry`; release builds compile telemetry out (Rust
+`cfg!(debug_assertions)`, TypeScript `import.meta.env.DEV` /
+`NODE_ENV !== "production"`).
 
-| Variable        | Default       | Description |
-| :-------------- | :------------ | :---------- |
-| `TierTelemetry` | `Synchronous` | Telemetry   |
+| Variable        | Shipped value (`.env.Land.Telemetry.Sample`) | Provider fallback (`Common::Build::Define::Table`) | Description                                                                                 |
+| :-------------- | :------------------------------------------- | :------------------------------------------------- | :------------------------------------------------------------------------------------------ |
+| `Pipe`          | `http://127.0.0.1:4318`                      | `http://127.0.0.1:4318`                            | `OTLP` HTTP collector endpoint                                                              |
+| `Emit`          | `false`                                      | `true`                                             | `OTLP` exporter toggle; `false`/`0`/`off` drops spans                                       |
+| `Capture`       | `false`                                      | `true`                                             | Master telemetry kill switch; `false`/`0`/`off` stops `OTLP` regardless of `Emit`           |
+| `Trace`         | _(empty)_                                    | `all`                                              | Span filter (comma-separated tags or `all`)                                                 |
+| `Record`        | `0`                                          | `0`                                                | Persist `Mountain`'s dev log to `<app-data>/logs/<timestamp>/Mountain.dev.log`; `1` enables |
+| `TierTelemetry` | `Synchronous`                                | -                                                  | Telemetry transport tier: `Synchronous`, `Batched`, `Off` (`.env.Land`)                     |
+
+The provider fallbacks apply only when a key is absent; the shipped
+`.env.Land.Telemetry.Sample` sets `Emit=false` and `Capture=false`, so telemetry
+is off until a developer opts in.
 
 ### Build-Shim 📦
 
 Variables exported by build scripts (not stored in `.env` files).
 
-| Variable        | Default            | Description                                                                                                                                                                                                                            |
-| :-------------- | :----------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `BundleLevel`   | `debug`            | Passed to `Maintain Script Sign` to select the `Tauri` output directory (`Target/debug/` or `Target/release/`). Set to `debug` by the debug build and `release` by the release build. Also sets the ad-hoc re-sign identity correctly. |
-| `CopyToDesktop` | _(unset)_          | When set to any non-empty value, copies the signed `.app` to `~/Desktop` after signing. Convenience shortcut for quick `Finder` launch.                                                                                                |
-| `MountainDir`   | `Element/Mountain` | Override the `Mountain` element root. Used by `Maintain Script Sign` to locate `Entitlements.plist` and the `Tauri` bundle output directory.                                                                                           |
+| Variable        | Default                                                                         | Description                                                                                                                                                      |
+| :-------------- | :------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BundleLevel`   | `debug`                                                                         | Passed to `Maintain Script Sign` to select the `Tauri` output directory (`Target/debug/` or `Target/release/`). Also sets the ad-hoc re-sign identity correctly. |
+| `CopyToDesktop` | _(unset)_                                                                       | When set to any non-empty value, copies the signed `.app` to `~/Desktop` after signing. Convenience shortcut for quick `Finder` launch.                          |
+| `MountainDir`   | `Element/Mountain`                                                              | Override the `Mountain` element root. Used by `Maintain Script Sign` to locate `Entitlements.plist` and the `Tauri` bundle output directory.                     |
+| `Compiler`      | `Rest`                                                                          | Compiler label for the build pipeline; `Maintain Build` defaults it to `Rest` when no profile, template or `--Env Compiler=...` sets it.                         |
+| `Bundle`        | `true`                                                                          | Build-driver flag that triggers bundling; set by `Featureless_Defaults` for route-only profiles.                                                                 |
+| `Clean`         | `true`                                                                          | Build-driver flag that makes the tree a function of the current build.                                                                                           |
+| `Compile`       | `true` (production) / `false` (debug)                                           | Build-driver flag that enables the compile step.                                                                                                                 |
+| `NODE_ENV`      | `development` (debug) / `production` (production)                               | Selects development or production overlays and defines.                                                                                                          |
+| `NODE_VERSION`  | `22`                                                                            | `Node.js` major staged from `Element/SideCar/<target-triple>/NODE/<version>/` into `Element/Mountain/Binary/node-<target-triple>`.                               |
+| `RUST_LOG`      | `info` / `warn`                                                                 | `Rust` log level from the `.vscode/land-config.json` profiles (`info` for `production`, `warn` for `release` and `web-browser`).                                 |
+| `NODE_OPTIONS`  | `--max-old-space-size=8192` (production) / `--max-old-space-size=16384` (debug) | V8 heap-size option from the `.vscode/land-config.json` profiles.                                                                                                |
 
-> - After `tauri build`, `Maintain Script Sign` re-signs the `.app` bundle with
->   `xattr -cr` + `codesign`.
-> - This step runs automatically via
->   `BundleLevel=debug Element/Maintain/Target/release/Maintain Script Sign` at
->   the end of `Maintain Build` (and the release equivalent).
-> - It is also triggered by `beforeBundleCommand` hooks in `tauri.conf.json` for
->   production builds.
+> - `Maintain Build` does not call `Maintain Script Sign`; signing, notarization
+>   and the updater manifest are separate `Maintain Script` operations.
+> - `Maintain Script Sign` re-signs the `.app` bundle with `xattr -cr` +
+>   `codesign` and applies `Element/Mountain/Entitlements.plist`.
+> - `BundleLevel=debug Element/Maintain/Target/release/Maintain Script Sign`
+>   runs the macOS signing step by hand.
+> - Signing is also verified by the export pipeline's `package` and `verify`
+>   hooks when the matching `binary` block in `.vscode/land-config.json` is
+>   non-empty.
 
 ### Subsystem Routing Tiers 🧩
 
@@ -242,6 +288,7 @@ dispatch arms for that IPC subsystem run. The full variable catalog is in
 | `TierExtensionHost`         | `Process`  | `.env.Land.Sample` |
 | `TierWebSocket`             | `Disabled` | `.env.Land.Sample` |
 | `TierCommandEventBroadcast` | `Off`      | `.env.Land.Sample` |
+| `MistDNS`                   | `Disabled` | `.env.Land.Sample` |
 
 ---
 
@@ -249,77 +296,74 @@ dispatch arms for that IPC subsystem run. The full variable catalog is in
 
 Which `.env.Land*` file each variable originates from:
 
-- `Core` = `.env.Land.Sample`
-- `Production` = `.env.Land.Production`
-- `Bundled` = `.env.Land.Bundled.Sample`
-- `Extensions` = `.env.Land.Extensions.Sample`
-- `Node` = `.env.Land.Node.Sample`
-- `PostHog` = `.env.Land.PostHog.Sample`
-- `Diagnostics` = `.env.Land.Diagnostics.Sample`
+- `Core` = `.env.Land.Sample` (`.env.Land` local override)
+- `Production` = `.env.Land.Production` (template `.env.Land.Production.Sample`)
+- `Bundled` = `.env.Land.Bundled.Sample` (`.env.Land.Bundled` local override)
+- `Extensions` = `.env.Land.Extensions.Sample` (`.env.Land.Extensions` local
+  override)
+- `Node` = `.env.Land.Node.Sample` (`.env.Land.Node` local override)
+- `Telemetry` = `.env.Land.Telemetry.Sample` (`.env.Land.Telemetry` local
+  override)
+- `Diagnostics` = `.env.Land.Diagnostics.Sample` (`.env.Land.Diagnostics` local
+  override)
+- `Shim` = `.env.Land.Shim.Sample` (`.env.Land.Shim` local override)
 - `Production.*` tokens map to the corresponding `.env.Land.Production.*` files.
-- `BundleLevel`, `CopyToDesktop`, and `MountainDir` are exported by build
-  scripts; full details are in
-  [EnvironmentVariables.md](EnvironmentVariables.md).
+- `BundleLevel`, `CopyToDesktop`, `MountainDir`, `Compiler`, `Bundle`, `Clean`,
+  `Compile`, `NODE_ENV`, `NODE_VERSION`, `RUST_LOG` and `NODE_OPTIONS` are
+  exported by the build driver / `.vscode/land-config.json` profiles; full
+  details are in [EnvironmentVariables.md](EnvironmentVariables.md).
 - The subsystem `Tier*` variables listed under Subsystem Routing Tiers originate
   from `Core` (`.env.Land.Sample`).
 
-| Variable                       | Files                                                     |
-| :----------------------------- | :-------------------------------------------------------- |
-| `Ask`                          | `PostHog`, `Production.PostHog`                           |
-| `Authorize`                    | `Production.PostHog`                                      |
-| `Batch`                        | `PostHog`, `Production.PostHog`                           |
-| `Beam`                         | `Production.PostHog`                                      |
-| `Boot`                         | `Bundled`, `Production.Bundled`                           |
-| `BundleLevel`                  | `Build-Shim` (exported by the debug and release builds)   |
-| `Brand`                        | `PostHog`, `Production.PostHog`                           |
-| `Buffer`                       | `PostHog`, `Production.PostHog`                           |
-| `Cap`                          | `PostHog`, `Production.PostHog`                           |
-| `Capture`                      | `PostHog`, `Production.PostHog`                           |
-| `Disable`                      | `Production.Diagnostics`                                  |
-| `Install`                      | `Extensions`, `Production.Extensions`                     |
-| `Mute`                         | `Production.Extensions`                                   |
-| `NetworkCocoonPort`            | `Core`, `Production`                                      |
-| `NetworkMountainPort`          | `Core`, `Production`                                      |
-| `OTLPEnabled`                  | `PostHog`, `Production.PostHog`                           |
-| `OTLPEndpoint`                 | `PostHog`, `Production.PostHog`                           |
-| `Pack`                         | `Bundled`, `Production.Bundled`                           |
-| `ProductApplicationName`       | `Core`, `Production`                                      |
-| `ProductCommit`                | `Core`, `Production`                                      |
-| `ProductDataFolderName`        | `Core`, `Production`                                      |
-| `ProductEmbedderIdentifier`    | `Core`, `Production`                                      |
-| `ProductFlavor`                | `Core`, `Production`                                      |
-| `ProductNameLong`              | `Core`, `Production`                                      |
-| `ProductNameShort`             | `Core`, `Production`                                      |
-| `ProductQuality`               | `Core`, `Production`                                      |
-| `ProductServerApplicationName` | `Core`, `Production`                                      |
-| `ProductUrlProtocol`           | `Core`, `Production`                                      |
-| `ProductVersion`               | `Core`, `Production`                                      |
-| `Record`                       | `PostHog`, `Production.Diagnostics`, `Production.PostHog` |
-| `Replay`                       | `PostHog`, `Production.PostHog`                           |
-| `Report`                       | `PostHog`, `Production.PostHog`                           |
-| `Require`                      | `Node`, `Production.Node`                                 |
-| `Skip`                         | `Production.Extensions`                                   |
-| `Throttle`                     | `PostHog`, `Production.PostHog`                           |
-| `TierClipboard`                | `Core`, `Production`                                      |
-| `TierConfiguration`            | `Core`, `Production`                                      |
-| `TierDiagnostics`              | `Core`, `Production`                                      |
-| `TierDocumentMirror`           | `Core`, `Production`                                      |
-| `TierExtensionActivation`      | `Core`, `Production`                                      |
-| `TierExtensionScan`            | `Core`, `Production`                                      |
-| `TierFileSystem`               | `Core`, `Production`                                      |
-| `TierFileWatcher`              | `Core`, `Production`                                      |
-| `TierFindFiles`                | `Core`, `Production`                                      |
-| `TierGlob`                     | `Core`, `Production`                                      |
-| `TierHTTPProxy`                | `Core`, `Production`                                      |
-| `TierIPC`                      | `Core`, `Production`                                      |
-| `TierLogger`                   | `Core`, `Production`                                      |
-| `TierModuleCache`              | `Core`, `Production`                                      |
-| `TierOpenExternal`             | `Core`, `Production`                                      |
-| `TierRemoteProcedureCall`      | `Core`, `Production`                                      |
-| `TierSchemeAssets`             | `Core`, `Production`                                      |
-| `TierTelemetry`                | `Core`, `Production`                                      |
-| `Trace`                        | `PostHog`, `Production.Diagnostics`, `Production.PostHog` |
-| `Wire`                         | `Production.Extensions`                                   |
+| Variable                    | Files                                                                                |
+| :-------------------------- | :----------------------------------------------------------------------------------- |
+| `AgentClaude`               | `Core` (commented)                                                                   |
+| `AgentCopilot`              | `Core` (commented)                                                                   |
+| `AgentMCP`                  | `Core` (commented)                                                                   |
+| `Boot`                      | `Bundled`, `Production.Bundled`                                                      |
+| `Bundle`                    | `Build-Shim`                                                                         |
+| `BundleLevel`               | `Build-Shim` (exported by the build)                                                 |
+| `Capture`                   | `Telemetry`, `Production.Telemetry`                                                  |
+| `Clean`                     | `Build-Shim`                                                                         |
+| `Compile`                   | `Build-Shim`                                                                         |
+| `CopyToDesktop`             | `Build-Shim`                                                                         |
+| `DebugServer`               | `Diagnostics`, `Production.Diagnostics`                                              |
+| `Dependency`                | `.vscode/land-config.json` profiles                                                  |
+| `Disable`                   | `Core`, `Production`, `Diagnostics`, `Production.Diagnostics`                        |
+| `DisableUIFixes`            | `Core`, `Diagnostics`                                                                |
+| `Emit`                      | `Telemetry`, `Production.Telemetry`                                                  |
+| `Extend`                    | `Extensions`, `Production.Extensions`                                                |
+| `HotReload`                 | `Diagnostics`, `Production.Diagnostics`                                              |
+| `Inspect`                   | `Diagnostics`, `Production.Diagnostics`                                              |
+| `Install`                   | `Extensions`, `Production.Extensions`                                                |
+| `LandDevURL`                | `Diagnostics`                                                                        |
+| `LiveReloadPort`            | `Diagnostics`, `Production.Diagnostics`                                              |
+| `Lodge`                     | `Extensions`, `Production.Extensions`                                                |
+| `MistDNS`                   | `Core`                                                                               |
+| `MountainDir`               | `Build-Shim` (exported by the build)                                                 |
+| `Mute`                      | `Extensions`, `Production.Extensions`                                                |
+| `NODE_ENV`                  | `Build-Shim` / `.vscode/land-config.json` profiles                                   |
+| `NODE_OPTIONS`              | `.vscode/land-config.json` profiles                                                  |
+| `NODE_VERSION`              | `Build-Shim` / `.vscode/land-config.json` profiles                                   |
+| `NetworkCocoonPort`         | `Core`, `Production`                                                                 |
+| `NetworkMountainPort`       | `Core`, `Production`                                                                 |
+| `Pack`                      | `Bundled`, `Production.Bundled`                                                      |
+| `Pick`                      | `Node`, `Production.Node`                                                            |
+| `Pipe`                      | `Telemetry`, `Production.Telemetry`                                                  |
+| `Probe`                     | `Extensions`, `Production.Extensions`                                                |
+| `Product*`                  | `Core`, `Production`; `ProductFlavor` also `Shim`, `Production.Shim`, flavors        |
+| `Record`                    | `Telemetry`, `Production.Telemetry`, `Diagnostics`, `Production.Diagnostics`         |
+| `Require`                   | `Node`, `Production.Node`                                                            |
+| `RUST_LOG`                  | `.vscode/land-config.json` profiles                                                  |
+| `Ship`                      | `Extensions`, `Production.Extensions`                                                |
+| `Skip`                      | `Extensions`, `Production.Extensions`                                                |
+| `Smoke`                     | `Diagnostics`, `Production.Diagnostics`                                              |
+| `Tier*`                     | `Core`, `Production`; flavors `RustOnly`, `NodeFirst`, `Full`; `Shim` for `TierShim` |
+| `TierCommandEventBroadcast` | `Core`, `Production`                                                                 |
+| `TierShim`                  | `Shim`, `Production.Shim`, `RustOnly`, `NodeFirst`, `Full`                           |
+| `Trace`                     | `Telemetry`, `Production.Telemetry`, `Diagnostics`, `Production.Diagnostics`         |
+| `Watch`                     | `Diagnostics`, `Production.Diagnostics`                                              |
+| `Wire`                      | `Extensions`, `Production.Extensions`                                                |
 
 ---
 
@@ -328,22 +372,25 @@ Which `.env.Land*` file each variable originates from:
 - Not every Element needs to understand the full build matrix.
 - Each Element only needs to know where it fits.
 
-| Element    | Relevant Tier Flags                          | Build Impact                                                                                      |
-| :--------- | :------------------------------------------- | :------------------------------------------------------------------------------------------------ |
-| `Air`      | None directly                                | Reads `ProductVersion` for update checks                                                          |
-| `Cocoon`   | `TierExtensionActivation`                    | Affects extension loading strategy                                                                |
-| `Common`   | `TierRemoteProcedureCall`, `TierLogger`      | Defines transport and logging traits                                                              |
-| `Echo`     | None directly                                | Fixed scheduler implementation                                                                    |
-| `Grove`    | None directly                                | Future: inherits transport from `Common`                                                          |
-| `Maintain` | `ProductQuality`, `ProductVersion`           | Build orchestration uses quality/version                                                          |
-| `Mist`     | `NetworkMountainPort`                        | `DNS` server binds to configured port                                                             |
-| `Mountain` | All `Tier*` flags                            | Gates feature implementations via `Cargo` features                                                |
-| `Rest`     | None directly                                | Compiler is always active                                                                         |
-| `SideCar`  | `Require` (`Node.js` version)                | Downloads correct `Node.js` binary                                                                |
-| `Sky`      | `Pack`, `Boot`, `ProductQuality`             | Selects workbench variant at build time                                                           |
-| `Vine`     | `NetworkMountainPort`, `NetworkCocoonPort`   | Port numbers baked into the `gRPC` stubs produced by `prost-build`                                |
-| `Wind`     | `TierConfiguration`, `TierLogger`, `TierIPC` | Uses tiers for service layer behavior; `TierIPC` selects IPC routing in `TauriMainProcessService` |
-| `Worker`   | None directly                                | Fixed service worker implementation                                                               |
+| Element    | Relevant Tier Flags                                             | Build Impact                                                                                      |
+| :--------- | :-------------------------------------------------------------- | :------------------------------------------------------------------------------------------------ |
+| `Air`      | None directly                                                   | Reads `ProductVersion` for update checks; verifies updates with `LAND_UPDATE_PUBLIC_KEY`          |
+| `Cache`    | `TierConfiguration`, `TierFileSystem`                           | Process-wide caching primitives; tiers select behavior at runtime                                 |
+| `Cocoon`   | `TierExtensionActivation`, `TierExtensionHost`, `TierWebSocket` | Affects extension loading and hosting strategy                                                    |
+| `Common`   | `TierRemoteProcedureCall`, `TierLogger`                         | Defines transport and logging traits                                                              |
+| `Echo`     | None directly                                                   | Fixed scheduler implementation                                                                    |
+| `Exchange` | None directly                                                   | Export plane; identity build only                                                                 |
+| `Grove`    | `TierExtensionHost`                                             | `Rust`/`WASM` extension host (`Wasmtime` sandbox)                                                 |
+| `Maintain` | `ProductQuality`, `ProductVersion`                              | Build orchestration uses quality/version; resolves `.env.Land*`                                   |
+| `Mist`     | `MistDNS`, `NetworkMountainPort`                                | `DNS` server opt-in (`MistDNS`) and port selection                                                |
+| `Mountain` | All `Tier*` flags                                               | Compile-time `env!` constants plus runtime overrides; route selected by `LandPreset`              |
+| `Rest`     | `TierFileSystem`, `TierFileWatcher`                             | Compiler and output-transform engine; `Product`, `Disable`, `DisableUIFixes`, `SourceMaps` gates  |
+| `SideCar`  | `Require`, `NODE_VERSION`                                       | Vendors `Node.js` distributions per target triple and major                                       |
+| `Sky`      | `Pack`, `Boot`, `ProductQuality`                                | Selects workbench variant and bundled layout at build time                                        |
+| `Vine`     | `NetworkMountainPort`, `NetworkCocoonPort`                      | `gRPC` protocol and loopback + token + optional TLS; no baked ports                               |
+| `Water`    | None directly                                                   | Emits `Element/Mountain/Configuration/Generated/Water/` and the Vine and Cocoon generated trees   |
+| `Wind`     | `TierConfiguration`, `TierLogger`, `TierIPC`                    | Uses tiers for service layer behavior; `TierIPC` selects IPC routing in `TauriMainProcessService` |
+| `Worker`   | None directly                                                   | Service worker compiled by `Rest Compile`                                                         |
 
 ---
 
@@ -353,6 +400,8 @@ Which `.env.Land*` file each variable originates from:
   `.env` variable.
 - [TierGatedImplementationSelection.md](Workflow/TierGatedImplementationSelection.md) -
   cross-Element tier propagation workflow.
+- [Building.md](Building.md) - build entry points and profile usage.
+- [BuildPipeline.md](BuildPipeline.md) - build stages and artifact layout.
 
 ---
 

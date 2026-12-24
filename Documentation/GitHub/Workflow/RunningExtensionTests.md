@@ -1,76 +1,24 @@
 # Workflow Example #10: Running Extension Tests
 
-> **Current-state note (2026-12-20):** `Cocoon` hosts the vanilla extension host
-> from `Rest`; test/type-check are Turbo tasks with explicit inputs and no added
-> `dependsOn`; PostHog is decommissioned. Mountain's `TestProvider` registers
-> controllers, proxies test runs to Cocoon (`ExtHostTesting$runControllerTests`)
-> and publishes results over `sky://tests/*`; `Track/MainThread` acknowledges
-> testing registrations and emits the same channel family. Sky's
-> `Bridge/InstallTests` registers `ITestController` adapters with
-> `ITestService`, applies run/profile/diff updates and keeps coverage as a DOM
-> relay. Details below are historical where they disagree.
->
-> **Testing callbacks:** when a run becomes terminal, Mountain's
-> `TestProvider`/`MainThreadTesting` serialize the stored per-test results and
-> send `ExtHostTesting$publishTestResults` to Cocoon, which fires
-> `vscode.tests.onDidChangeTestResults`; run state moves
-> `RunStarted -> ResultsPublished -> RunDisposed` (pruned/unregistered runs get
-> `ExtHostTesting$disposeRun`). Profile changes send
-> `ExtHostTesting$setDefaultRunProfiles`, ext-host diff subscription replays
-> stored batches as `ExtHostTesting$acceptDiff`, and Sky's `InstallTests` relays
-> follow-ups (`ExtHostTesting$provideTestFollowups`,
-> `ExtHostTesting$executeTestFollowup`, `ExtHostTesting$disposeTestFollowups`),
-> related tests (`ExtHostTesting$getTestsRelatedToCode`) and workbench
-> cancellation (`ExtHostTesting$cancelExtensionTestRun`). The `Cancelled` branch
-> is sent by Sky for workbench cancellations and by Mountain's
-> `MainThreadTesting.unregisterTestController` for non-terminal runs; Mountain
-> records the outcome when the ext host reports `$finishedExtensionTestRun` with
-> real per-test results. For workbench-owned runs (the
-> `ITestService.runResolvedTests` path), Sky's `InstallTests` mirrors vanilla
-> `MainThreadTesting`: on `ITestResultService.onResultsChanged` a `completed`
-> result is serialized with `toJSONWithMessages()` and sent as
-> `ExtHostTesting$publishTestResults`, a `removed` result as
-> `ExtHostTesting$disposeRun`, and `ITestProfileService.onDidChange` sends
-> `ExtHostTesting$setDefaultRunProfiles`. Runs Sky created from
-> `sky://tests/run-started` are skipped there because Mountain publishes them
-> from its own run registry.
-
-> [!IMPORTANT] **Current architecture (supersedes the details below).** Where
-> this document and the source disagree, the source wins.
->
-> - **17 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Exchange`,
->   `Grove`, `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`,
->   `Water`, `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the
->   compiled VS Code tree.
-> - **Cocoon**: single-process `Node.js` host of the vanilla VS Code
->   `extensionHostProcess.js` from `Rest` (`RPCProtocol` / `MainContext` /
->   `ExtHostContext`). No Effect-TS `vscode` shim and no child-process spawn
->   (`LAND_EXTHOST_CHILD` is gone).
-> - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
->   `extension-host` capability; not a store.
-> - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
->   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
->   locally).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 182 `sky://`
->   channels (excluded from CI for now).
-> - **Water**: emits Mountain's `Configuration/Generated/Water/` tree and the
->   Vine and Cocoon `Configuration/Generated` trees; `SurfaceTree::Elements()`
->   is empty at HEAD.
-> - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
->   `prepublishOnly.sh`.
-> - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
->   `PostHog*` variables or mentions below are historical and inert.
-> - **Vine** gRPC: loopback + token + optional TLS. **Builds**: single-Variant,
->   `Maintain Build --Variant <name>`.
-
 **Goal:**
 
 - An extension developer wants to run automated tests for their extension.
-- The developer triggers a command.
-- A new, clean instance of the application is launched.
-- This instance is the Extension Development Host.
-- The extension's tests run within it.
-- The results are reported.
+- The extension runs inside the extension development host: the running Land
+  editor (`Mountain`, `Sky` and `Cocoon`) with the extension loaded from a
+  development path.
+- The extension registers test controllers and run profiles through
+  `vscode.tests`.
+- The developer triggers a run from the Testing panel or a command.
+- `Mountain` proxies the run to `Cocoon`'s extension host, streams the results
+  to `Sky`, and the extension receives test-result callbacks.
+
+> [!NOTE] `Cocoon` hosts the vanilla VS Code extension host from `Rest` in its
+> single-process `Node.js` host. `Mountain`'s `TestProvider` registers
+> controllers, proxies test runs to `Cocoon`
+> (`ExtHostTesting$runControllerTests`) and publishes results over
+> `sky://tests/*`. `Sky`'s `Bridge/InstallTests.ts` registers `ITestController`
+> adapters with `ITestService`, applies run, profile and diff updates, and keeps
+> coverage as a DOM relay.
 
 ---
 
@@ -78,22 +26,27 @@
 
 1. [Verification Status](#verification-status)
 2. [Flow Map](#flow-map)
-3. [Phase 1: Test Discovery and Command Registration](#phase-1-test-discovery-and-command-registration)
+3. [Phase 1: Test Discovery and Controller Registration](#phase-1-test-discovery-and-controller-registration)
 4. [Phase 2: Initiating the Test Run](#phase-2-initiating-the-test-run)
-5. [Phase 3: Test Execution in the Development Host](#phase-3-test-execution-in-the-development-host)
+5. [Phase 3: Test Execution in the Extension Host](#phase-3-test-execution-in-the-extension-host)
 6. [Phase 4: Remote Control and Result Reporting](#phase-4-remote-control-and-result-reporting)
-7. [Related Documentation](#related-documentation)
+7. [Phase 5: Completion Callbacks and Follow-ups](#phase-5-completion-callbacks-and-follow-ups)
+8. [Related Documentation](#related-documentation)
 
 ---
 
 ## Verification Status ⚠️
 
-This workflow describes a conceptual test runner architecture.
+This workflow describes the test-controller and test-run architecture.
 
-- Verify the implementation details against
-  [`Element/Mountain/Configuration/Source/Environment/Runtime/TestProvider/`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/TestProvider/).
-- Verify extension activation against
-  [`Element/Cocoon/Source/Services/Extension.ts`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Services/Extension.ts).
+- Verify the host provider against
+  [`Element/Mountain/Configuration/Source/Environment/Runtime/TestProvider.rs`](https://github.com/CodeEditorLand/Land/tree/Current/Element/Mountain/Configuration/Source/Environment/Runtime/TestProvider.rs).
+- Verify the Sky bridge against
+  [`Element/Sky/Source/Function/Sky/Bridge/InstallTests.ts`](https://github.com/CodeEditorLand/Land/tree/Current/Element/Sky/Source/Function/Sky/Bridge/InstallTests.ts).
+- Verify the extension-host callbacks against
+  [`Element/Cocoon/Source/Protocol/Reverse.ts`](https://github.com/CodeEditorLand/Land/tree/Current/Element/Cocoon/Source/Protocol/Reverse.ts)
+  and
+  [`Element/Cocoon/Source/Protocol/Reverse/Testing/Route/TestingRequestRoutes.ts`](https://github.com/CodeEditorLand/Land/tree/Current/Element/Cocoon/Source/Protocol/Reverse/Testing/Route/TestingRequestRoutes.ts).
 
 ---
 
@@ -102,114 +55,136 @@ This workflow describes a conceptual test runner architecture.
 ```mermaid
 sequenceDiagram
     participant Dev as Developer
-    participant Main as Main Mountain<br/>(VSCode Instance)
-    participant TestHost as Test Host<br/>(Extension Dev Host)
-    participant TestCocoon as Test Cocoon<br/>(CLI Test Runner)
-    participant TRS as Test Runner Service
+    participant UI as Sky Workbench<br/>(Testing panel)
+    participant Cocoon as Cocoon<br/>(Vanilla Ext Host)
+    participant Mountain as Mountain<br/>(TestProvider)
+    participant Ext as Extension<br/>(Test Controller)
 
-    Dev->>Main: Launch with<br/>--extensionDevelopmentPath
-    Main->>Main: Activate extension<br/>in development mode
-    Dev->>Main: Run Tests command<br/>(Ctrl+Shift+P)
-    Main->>TRS: Trigger test run
-    TRS->>TRS: Construct arguments:<br/>--extensionDevelopmentPath<br/>--extensionTestsPath<br/>VSCODE_IPC_HOOK_CLI
-    TRS->>TestHost: Spawn new Mountain instance<br/>(Extension Development Host)
-    TestHost->>TestHost: Detect --extension flags<br/>Know it is a test instance
-    TestHost->>TestCocoon: Launch Cocoon sidecar<br/>with special env vars
-    TestCocoon->>TestCocoon: Detect VSCODE_IPC_HOOK_CLI<br/>Enter CLI test runner mode
-    TestCocoon->>TestCocoon: Execute test runner script<br/>(mocha)
-    TestCocoon->>TestCocoon: Load extension test files
-    TestCocoon->>Main: gRPC executeCommand<br/>(lightweight vscode shim)
-    Main->>Main: Execute command<br/>Update UI
-    Main-->>TestCocoon: gRPC response
-    TestCocoon->>TestCocoon: Run assertions<br/>Check document state
-    TestCocoon->>Main: gRPC get textDocuments<br/>Verify state
-    Main-->>TestCocoon: Document state
-    TestCocoon->>TestCocoon: All tests complete
-    TestCocoon->>TRS: Exit with code (0 or 1)<br/>Stdout: test results
-    TRS->>Main: Parse results<br/>Display notification<br/>e.g. 10 passed, 0 failed
-    Main-->>Dev: Test results displayed
+    Dev->>UI: Run Tests (Testing panel or command)
+    UI->>Cocoon: cocoon:request test.runTests
+    Cocoon->>Ext: ExtHostTesting.$runControllerTests
+    Ext->>Ext: Run mocha or the extension test runner
+    Ext->>Cocoon: Test result events and updates
+    Cocoon->>Mountain: Relay MainThreadTesting updates
+    Mountain->>UI: sky://tests/run-started<br/>sky://tests/run-updated<br/>sky://tests/run-ended
+    UI->>UI: Apply to ITestResultService<br/>Testing panel renders
+    Mountain->>Cocoon: ExtHostTesting$publishTestResults
+    Cocoon->>Ext: vscode.tests.onDidChangeTestResults
+    UI->>Cocoon: Follow-ups, related tests, cancellation
 ```
 
 ---
 
-## Phase 1: Test Discovery and Command Registration 🔍
+## Phase 1: Test Discovery and Controller Registration 🔍
 
-1. **Extension Manifest (`package.json`).**
+`Cocoon`, `Mountain`, and `Sky` own this phase.
+
+1. **Extension manifest (`package.json`).**
     - **Action:** The extension being developed includes a `"test"` script in
       its `package.json`.
     - An example is `"test": "node ./test/runTest.js"`.
-    - The extension also contributes a command, such as
-      `"command": "my-extension.runTests"`.
-    - That command is the entry point for its test runner.
+    - The extension's `activate()` function creates one or more test controllers
+      through `vscode.tests.createTestController(...)`.
+    - The controller provides test items, run profiles and a run handler.
 
-2. **Launching the Main Instance.**
-    - **Action:** The developer launches `Mountain` with special flags.
-    - The flags point to the extension being developed.
-    - An example is `mountain --extensionDevelopmentPath /path/to/my-extension`.
-    - The `ExtensionHost` in `Cocoon` activates this extension in development
+2. **Launching the extension development host (`Mountain` and `Cocoon`).**
+    - **Action:** The developer launches Land with the extension available as a
+      development extension.
+    - `Mountain`'s extension scanner
+      (`Element/Mountain/Configuration/Source/Binary/Host/Extension/ScanPathConfigure.rs`)
+      adds the path named by the `Probe` environment variable to the scan paths.
+      This is the current equivalent of `--extensionDevelopmentPath`; extensions
+      there always load regardless of enablement state.
+    - `Cocoon`'s vanilla extension host activates the extension in development
       mode.
+    - The extension runs in the same `Mountain`/`Sky`/`Cocoon` instance the
+      developer is using; `Mountain` does not spawn a second test instance.
+    - `ConstructExtensionHostInitializationData`
+      (`Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/ExtensionHost/ConstructExtensionHostInitializationData.rs`)
+      sends `extensionDevelopmentLocationURI: []`,
+      `extensionTestsLocationURI: null` and `isExtensionDevelopmentDebug: false`
+      to the ext host.
+
+3. **Controller registration (`Cocoon` → `Mountain` → `Sky`).**
+    - **Action:** The extension calls `vscode.tests.createTestController`.
+    - The vanilla ext-host `ExtHostTesting` sends `$registerTestController`
+      through `MainContext`.
+    - `Cocoon`'s Relay forwards the testing family to `Mountain`.
+    - `Mountain`'s `TestProvider.RegisterTestController` stores the controller
+      with sidecar `cocoon-main`, active state and supported types
+      `unit`/`integration`.
+    - It mirrors the controller into `Feature.MainThread.Testing.Controllers`
+      and emits `TestRegistered` plus `sky://tests/controller-created`.
+    - `Sky`'s `InstallTests` handles `sky://tests/controller-created` and
+      registers an `ITestController` adapter with `ITestService`, keyed by
+      controller id.
+    - The adapter's `runTests`, `startContinuousRun`, `refreshTests`,
+      `syncTests`, `configureRunProfile`, `expandTest` and `getRelatedCode` call
+      the Cocoon reverse routes `test.runTests`, `test.startContinuousRun`,
+      `test.refreshTests`, `test.syncTests`, `test.configureRunProfile`,
+      `test.expandTest` and `test.getRelatedCode`.
+    - Profiles arrive on `sky://tests/profile` and are registered through
+      `ITestProfileService`; a profile received before its controller adapter is
+      registered is queued and applied when the adapter registers.
+    - Test diffs arrive on `sky://tests/diff` and are revived and passed to
+      `ITestService.publishDiff`.
 
 ---
 
 ## Phase 2: Initiating the Test Run 🚀
 
-3. **User Action.**
-    - **Action:** The developer uses the Command Palette in the main `Mountain`
-      window.
-    - The shortcut is `Ctrl+Shift+P`.
-    - The developer executes a command such as "Run Tests".
-    - A Test Runner service within `Mountain` handles this command.
+`Sky`, `Cocoon`, and `Mountain` own this phase.
 
-4. **Test Runner Service (`Mountain`).**
-    - **Action:** The test runner service prepares to launch a second, separate
-      instance of the application.
-    - **Crucial Step:** It constructs a special set of arguments and environment
-      variables for this new instance.
-        - `--extensionDevelopmentPath`:
-            - The path to the extension under test.
-        - `--extensionTestsPath`:
-            - A path to a test runner script.
-            - An example is `/path/to/my-extension/out/test/suite/index.js`.
-        - `VSCODE_IPC_HOOK_CLI`:
-            - A special environment variable.
-            - It tells the new `Cocoon` instance that it is running in test
-              mode.
+4. **User action (`Sky`).**
+    - **Action:** The developer opens the Testing panel or runs a test command.
+    - The workbench asks the `ITestController` adapter to run the selected tests
+      or profile.
+    - `InstallTests` sends `cocoon:request` `test.runTests` to `Cocoon`.
+    - `Cocoon`'s reverse testing routes map `test.runTests` to
+      `ExtHostTesting.$runControllerTests`.
 
-5. **Spawning the Test Host (`Mountain`).**
-    - **Action:** The Test Runner Service spawns a new `Mountain` process.
-    - It uses the special arguments.
-    - This new instance is the Extension Development Host.
+5. **Host-initiated run (`Mountain`).**
+    - **Action:** A run initiated through `Mountain`'s `Testing::Trait` calls
+      `TestProvider.RunTests(controllerId, request)`.
+    - `Mountain` mints a numeric `test-run-<N>` id from
+      `Feature.MainThread.Testing.NextRunID`.
+    - It records a `Queued` run in `Feature.MainThread.Testing.Runs` and emits
+      `TestRunStarted` plus `sky://tests/run-started` with the
+      run/profile/include/exclude shape.
+    - It proxies the run to `Cocoon` with `ExtHostTesting$runControllerTests`
+      and a 300-second timeout.
+    - A sidecar-less (native) controller is an explicit unsupported outcome: the
+      run records `status: "skipped"`, `unsupported: true` and a reason, and
+      `sky://tests/run-ended` carries the same fields.
+
+6. **Run lifecycle in `Sky`
+   (`Element/Sky/Source/Function/Sky/Bridge/InstallTests.ts`).**
+    - **Action:** `sky://tests/run-started` creates a live result through
+      `ITestResultService.createLiveResult` only when no result with that run id
+      already exists; a workbench-initiated run already owns its result.
+    - `sky://tests/task-started` and `sky://tests/task-finished` add and
+      complete tasks.
+    - `sky://tests/run-updated` applies the ordered ext-host updates (`tests`,
+      `state`, `messages`, `output`) to the live result with revived URIs,
+      ranges, messages and buffers.
+    - `sky://tests/run-ended` completes only the results `Sky` created, leaving
+      workbench-owned results to `ITestService.runResolvedTests`.
 
 ---
 
-## Phase 3: Test Execution in the Development Host 🧪
+## Phase 3: Test Execution in the Extension Host 🧪
 
-6. **Test Host Startup (`Mountain` Test Instance).**
-    - **Action:** The new `Mountain` instance starts up.
-    - It sees the `--extension...` flags.
-    - It knows it is a test instance.
-    - It launches its own `Cocoon` sidecar.
-    - It passes along the special environment variables, including
-      `VSCODE_IPC_HOOK_CLI`.
+`Cocoon` owns this phase.
 
-7. **Test Mode Activation (`Cocoon` Test Instance).**
-    - **Action:** The test `Cocoon` instance starts.
-    - Its `bootstrap` logic detects `VSCODE_IPC_HOOK_CLI`.
-    - This tells it not to run as a normal extension host.
-    - It runs as a special CLI test runner.
-    - It does not start its normal gRPC server.
-    - It does not wait for the `initExtensionHost` handshake.
-
-8. **Test Runner Script (`Cocoon` Test Instance).**
-    - **Action:** Instead of starting the extension host, the test `Cocoon`
-      process requires and executes the script specified by
-      `--extensionTestsPath`.
-    - This script is typically a test runner such as `mocha`.
-
-9. **Mocha Test Execution (`Cocoon` Test Instance).**
-    - **Action:** The `mocha` runner starts.
-    - It loads the extension's test files, such as `my-extension.test.js`.
-    - Each test file contains code like:
+7. **Extension test runner (`Cocoon`).**
+    - **Action:** `ExtHostTesting.$runControllerTests` runs the extension's test
+      controller and its run handler.
+    - The handler typically starts a test runner such as `mocha` or the
+      extension's own harness.
+    - Test files are loaded in the same extension-host process; there is no
+      separate test `Cocoon` process and no `VSCODE_IPC_HOOK_CLI` mode.
+    - The extension's test code uses the stock `vscode` API. A test file looks
+      like this:
 
     ```typescript
     import * as assert from "assert";
@@ -223,51 +198,139 @@ sequenceDiagram
     });
     ```
 
-    - **Crucial Step:** The `require('vscode')` call inside the test is
-      intercepted.
-    - A special, lightweight version of the `RequireInterceptor` performs the
-      interception.
-    - This version connects back to the main `Mountain` instance.
-    - That is the instance the developer is looking at, not the test instance.
-    - This allows the tests to drive the UI of the main window.
+    - A controller run handler creates a test run and reports results:
+
+    ```typescript
+    const controller = vscode.tests.createTestController(
+    	"my-extension",
+    	"My Extension",
+    );
+
+    controller.createRunProfile(
+    	"Run",
+    	vscode.TestRunProfileKind.Run,
+    	async (request, token) => {
+    		const run = controller.createTestRun(request);
+    		const test = controller.items.get("my-test");
+    		if (test) {
+    			run.started(test);
+    			// Execute the test and report pass/fail, messages and output.
+    			run.passed(test);
+    		}
+    		run.end();
+    	},
+    );
+    ```
+
+8. **Extension-host API calls (`Cocoon` and `Mountain`).**
+    - **Action:** The test calls `vscode.commands.executeCommand(...)`,
+      `vscode.workspace.textDocuments` and other APIs.
+    - The vanilla ext host serves them; calls that need the workbench main
+      thread go through `MainContext` and `Cocoon`'s Relay to `Mountain`.
+    - The workbench state updates in the same instance.
+    - The result travels back to the extension host.
+
+9. **Result streaming (`Cocoon` → `Mountain` → `Sky`).**
+    - **Action:** The ext host sends test updates through `MainThreadTesting`
+      (`$appendTestMessagesInRun`, `$appendOutputToRun`, `$appendCoverage`,
+      `updateTestStateInRun`, and the run lifecycle updates).
+    - `Cocoon`'s Relay forwards the testing family to `Mountain`'s
+      `MainThreadTesting` family
+      (`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/MainThread/MainThreadTesting.rs`).
+    - `Mountain` stores the updates in the shared `Feature.MainThread.Testing`
+      run registry.
+    - `TestProvider` emits `sky://tests/result` per result and
+      `sky://tests/run-updated` with synthetic test items plus state updates.
+    - `Sky`'s `InstallTests` applies them to the live result.
+    - `sky://tests/coverage` applies serialized file coverage through
+      `__CEL_SERVICES__.ApplyTestCoverage`; the coverage id is preserved so the
+      workbench's coverage details callback can relay `test.getCoverageDetails`
+      to `Cocoon`'s `ExtHostTesting.$getCoverageDetails`.
 
 ---
 
 ## Phase 4: Remote Control and Result Reporting 📊
 
-10. **Test API Execution (`Cocoon` Test Instance to `Mountain` Main Instance).**
-    - **Action:** The test code calls `vscode.commands.executeCommand(...)`.
-    - The lightweight test `vscode` shim sends a gRPC request.
-    - The request goes back to the original `Mountain` instance's gRPC server.
-    - The main `Mountain` instance receives this request.
-    - It executes the command, just as if it had come from its own `Cocoon`
-      instance.
-    - The UI of the main window updates.
-    - Files are opened.
-    - The result is sent back to the test `Cocoon` instance.
+`Mountain`, `Sky`, and `Cocoon` own this phase.
 
-11. **Test Assertion.**
-    - **Action:** The `executeCommand` promise resolves in the test `Cocoon`
-      instance.
-    - The test proceeds to the next line, such as
-      `vscode.workspace.textDocuments[0]`.
-    - This is another gRPC call to the main `Mountain` instance.
-    - The call gets the state of its documents.
-    - The `assert` call checks if the state of the main application is as
-      expected.
+10. **Run completion (`Mountain`).**
+    - **Action:** The run reaches a terminal status.
+    - `TestProvider` calculates the status from the stored per-test results:
+      empty results -> `Passed`; any `Errored` -> `Errored`; else any `Failed`
+      -> `Failed`; else `Passed`; unknown run -> `Errored`.
+    - It stores `status` and `finishedAt` in both registries and emits
+      `sky://tests/run-ended` plus `TestRunStatusChanged`.
+    - `Sky` completes the result it created; a workbench-owned run is completed
+      by `ITestService.runResolvedTests`.
 
-12. **Test Completion and Reporting.**
-    - **Action:** The `mocha` runner completes all tests.
-    - It aggregates the number of passes and failures.
-    - It prints the results to its `stdout`.
-    - It exits with a specific code, such as `0` for success or `1` for failure.
-    - The main `Mountain` instance's Test Runner Service was monitoring the test
-      process.
-    - It monitored both `stdout` and the exit code.
-    - It parses the test results from the output.
-    - It displays a notification in the main window's UI: "Tests finished: 10
-      passed, 0 failed."
+11. **Result publication to the extension host (`Mountain` → `Cocoon`).**
+    - **Action:** For a terminal run, `Mountain` builds the vanilla
+      `ISerializedTestResults` shape from the stored results map and item
+      registry.
+    - It fills each serialized task state's `messages` from the stored
+      `$appendTestMessagesInRun` entries, attaches the task's real output
+      buffers from `$appendOutputToRun`, and sets `hasCoverage` from
+      `$appendCoverage`.
+    - It sends `ExtHostTesting$publishTestResults` to `Cocoon`.
+    - `Cocoon`'s reverse route fires `vscode.tests.onDidChangeTestResults`.
+    - A publish is sent at most once per run and only for terminal runs with a
+      `finishedAt` or terminal status; no result item is invented.
+
+12. **Test results displayed (`Sky`).**
+    - **Action:** The workbench Testing panel renders the completed run and
+      per-test states.
+    - The extension's `onDidChangeTestResults` listener receives the serialized
+      results.
     - The test run is complete.
+
+---
+
+## Phase 5: Completion Callbacks and Follow-ups 🔔
+
+`Mountain`, `Sky`, and `Cocoon` own this phase.
+
+13. **Run state machine (`Mountain`).**
+    - Every run record starts with `phase: "RunStarted"`.
+    - A terminal run records `phase: "ResultsPublished"` and
+      `resultsPublishedAt` after `ExtHostTesting$publishTestResults` succeeds.
+    - Pruned or unregistered runs receive `ExtHostTesting$disposeRun` and record
+      `phase: "RunDisposed"`.
+    - The `Cancelled` branch is sent by `Sky` for workbench cancellations and by
+      `Mountain`'s `MainThreadTesting.unregisterTestController` for non-terminal
+      runs; `Mountain` records the outcome when the ext host reports
+      `$finishedExtensionTestRun` with real per-test results.
+
+14. **Profile and diff callbacks (`Mountain` → `Cocoon`).**
+    - Profile changes send `ExtHostTesting$setDefaultRunProfiles` with the
+      `getGroupDefaultProfiles` map for the Run (2), Debug (4) and Coverage (8)
+      bitsets.
+    - The ext-host diff subscription replays stored batches as
+      `ExtHostTesting$acceptDiff`.
+    - `Sky`'s `InstallTests` forwards `ITestProfileService.onDidChange` through
+      `ExtHostTesting$setDefaultRunProfiles` and relays follow-ups and related
+      tests:
+        - `ExtHostTesting$provideTestFollowups`
+        - `ExtHostTesting$executeTestFollowup`
+        - `ExtHostTesting$disposeTestFollowups`
+        - `ExtHostTesting$getTestsRelatedToCode`
+    - Workbench cancellation is forwarded through
+      `ExtHostTesting$cancelExtensionTestRun`.
+    - `Sky`'s `InstallTests` mirrors vanilla `MainThreadTesting` for
+      workbench-owned runs: a `completed` result is serialized with
+      `toJSONWithMessages()` and sent as `ExtHostTesting$publishTestResults`, a
+      `removed` result as `ExtHostTesting$disposeRun`, and a profile change as
+      `ExtHostTesting$setDefaultRunProfiles`.
+    - Runs `Sky` created from `sky://tests/run-started` are skipped in that
+      workbench-owned path because `Mountain` publishes them from its own run
+      registry.
+
+> [!IMPORTANT] `Mountain` sends `extensionTestsLocationURI: null` in the
+> extension-host init data. The standalone extension test-runner reverse routes
+> (`$extensionTestsExecute`, `$test_latency`, `$test_up`, `$test_down`) exist in
+> `Cocoon`'s `TestRunnerRequestRoutes.ts`, but `$extensionTestsExecute` rejects
+> when the ext host has no `extensionDevelopmentLocationURI` /
+> `extensionTestsLocationURI` in its init data. Use the Testing API and the
+> Testing panel for extension tests in the running extension development host.
 
 ---
 

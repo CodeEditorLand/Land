@@ -1,31 +1,3 @@
-> [!IMPORTANT] **Current architecture (supersedes the details below).** Where
-> this document and the source disagree, the source wins.
->
-> - **17 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Exchange`,
->   `Grove`, `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`,
->   `Water`, `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the
->   compiled VS Code tree.
-> - **Cocoon**: single-process `Node.js` host of the vanilla VS Code
->   `extensionHostProcess.js` from `Rest` (`RPCProtocol` / `MainContext` /
->   `ExtHostContext`). No Effect-TS `vscode` shim and no child-process spawn
->   (`LAND_EXTHOST_CHILD` is gone).
-> - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
->   `extension-host` capability; not a store.
-> - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
->   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
->   locally).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 182 `sky://`
->   channels (excluded from CI for now).
-> - **Water**: emits Mountain's `Configuration/Generated/Water/` tree and the
->   Vine and Cocoon `Configuration/Generated` trees; `SurfaceTree::Elements()`
->   is empty at HEAD.
-> - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
->   `prepublishOnly.sh`.
-> - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
->   `PostHog*` variables or mentions below are historical and inert.
-> - **Vine** gRPC: loopback + token + optional TLS. **Builds**: single-Variant,
->   `Maintain Build --Variant <name>`.
-
 <table>
 	<tr>
 		<td align="left" valign="middle">
@@ -64,38 +36,60 @@ Element write?".
 
 ---
 
+## Table of Contents 📑
+
+1. [Per-Element Ownership Matrix](#per-element-ownership-matrix)
+2. [Mountain](#mountain)
+3. [Cocoon](#cocoon)
+4. [Sky](#sky)
+5. [Wind](#wind)
+6. [Air](#air)
+7. [SideCar](#sidecar)
+8. [Grove](#grove)
+9. [Maintain](#maintain)
+10. [Exchange](#exchange)
+11. [Water](#water)
+12. [Elements With No Filesystem Writes](#elements-with-no-filesystem-writes)
+13. [Related Documentation](#related-documentation)
+
+---
+
 ## Per-Element Ownership Matrix 🗺️
 
-| Element    | Owns paths?            | Writes to disk?      | Primary destinations                                                                                        |
-| ---------- | ---------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `Mountain` | yes (most)             | yes                  | `~/.fiddee/*`, `<app_data_dir>/<bundle>/*`, `<temp_dir>/land-*`                                             |
-| `Cocoon`   | yes, via FiddeeRoot    | yes                  | `~/.fiddee/extensionStorage`, `~/.fiddee/globalStorage`, `~/.fiddee/logs`, `<temp_dir>/vine_fallback.proto` |
-| `Sky`      | no, writes via webview | no (filesystem)      | `WKWebView` localStorage / IndexedDB, managed by OS at `<webview-storage>/<bundle>/`                        |
-| `Wind`     | build-time only        | no (runtime)         | `Target/` output; no runtime writes                                                                         |
-| `Output`   | build-time only        | no (runtime)         | `Target/` output; no runtime writes                                                                         |
-| `Air`      | yes, separate root     | yes                  | `<config_dir>/FIDDEE/*`, `<data_local_dir>/FIDDEE/*`, cache / staging / backups, update history JSON        |
-| `SideCar`  | yes, DNS override      | yes                  | `<data_dir>/SideCar/dns_override.txt` (Mist DNS data dir), download cache                                   |
-| `Grove`    | minimal                | yes, configs         | `ConfigurationService` writes via `tokio::fs::write`; IPCTransport socket via `temp_dir`                    |
-| `Maintain` | build-time only        | no (runtime)         | Bash-script edits during build; no runtime writes                                                           |
-| `Vine`     | no                     | no                   | Proto files shipped; no runtime writes                                                                      |
-| `Mist`     | no                     | no                   | DNS / WebSocket; no filesystem writes                                                                       |
-| `Common`   | no                     | no                   | Abstract crate; no filesystem writes                                                                        |
-| `Echo`     | no                     | no                   | Scheduler; no filesystem writes                                                                             |
-| `Worker`   | no                     | no                   | Service Worker; no filesystem writes                                                                        |
-| `Exchange` | no                     | yes (`Publish` only) | `<Root>/Target/Knowledge.redb` (or `--Store`); writes the `Store::Interface::Export` family                            |
-| `Rest`     | no                     | no                   | OXC bindings; no filesystem writes                                                                          |
+| Element    | Owns paths?            | Writes to disk?      | Primary destinations                                                                                                                  |
+| ---------- | ---------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `Mountain` | yes (most)             | yes                  | `~/.fcd/*`, `<app_data_dir>/<bundle>/*`, `<temp_dir>/land-*`, OS keyring                                                              |
+| `Cocoon`   | no persistent roots    | fallback temp only   | `<temp_dir>/land-exthost-storage`, `<temp_dir>/land-exthost-logs`, extension-host socket                                              |
+| `Sky`      | no, writes via webview | no (filesystem)      | `WKWebView` localStorage / IndexedDB, managed by OS at `<webview-storage>/<bundle>/`                                                  |
+| `Wind`     | build-time only        | no (runtime)         | `Target/` output; no runtime writes                                                                                                   |
+| `Air`      | yes, separate root     | yes                  | `<config_dir>/Air/*`, `<config_dir>/FIDDEE/*`, `<data_local_dir>/FIDDEE/*`, cache / staging / backups                                 |
+| `SideCar`  | build-time only        | yes, vendoring       | `Element/SideCar/Cache.json`, `Element/SideCar/Temporary/`, `Element/SideCar/<triple>/NODE/<version>/`, `.gitattributes`              |
+| `Grove`    | minimal                | yes, configs         | `ConfigurationService` writes a caller-supplied path; IPCTransport socket under `temp_dir`                                            |
+| `Maintain` | build-time only        | no (runtime)         | `Target/` output, guarded manifest edits, generated source trees                                                                      |
+| `Exchange` | no                     | yes (`Publish` only) | `<Root>/Target/Knowledge.redb` (or `--Store`); writes the `Store::Interface::Export` family                                           |
+| `Water`    | build-time only        | yes, generation      | `Element/Mountain/Configuration/Generated/Water/`, `Element/Vine/Configuration/Generated/`, `Element/Cocoon/Configuration/Generated/` |
+| `Cache`    | no                     | no                   | In-memory asset map; no filesystem writes                                                                                             |
+| `Common`   | no                     | no                   | Abstract crate; no filesystem writes                                                                                                  |
+| `Echo`     | no                     | no                   | Scheduler; no filesystem writes                                                                                                       |
+| `Mist`     | no                     | no                   | DNS / WebSocket; no filesystem writes                                                                                                 |
+| `Rest`     | no (runtime)           | build-time only      | Compiled VS Code tree and `extensions.manifest.json` under `Target/`                                                                  |
+| `Vine`     | no                     | no                   | Proto and gRPC transport; no runtime filesystem writes                                                                                |
+| `Worker`   | no                     | no                   | Service Worker; no filesystem writes                                                                                                  |
 
 ```mermaid
 graph TB
     R[Runtime Element] --> M[Mountain owns most paths]
-    R --> C[Cocoon owns storage roots]
+    R --> C[Cocoon uses fallback temp roots]
     R --> S[Sky writes via webview]
     R --> A[Air owns separate FIDDEE root]
-    R --> SC[SideCar owns DNS override]
     R --> G[Grove writes config files]
-    B[Build-time Element] --> W[Wind and Output write Target]
-    B --> MT[Maintain rewrites manifests]
-    N[No writes] --> V[Vine Mist Common Echo Worker Rest]
+    R --> E[Exchange publishes to Knowledge.redb]
+    B[Build-time Element] --> W[Wind writes Target]
+    B --> MT[Maintain edits manifests and generates]
+    B --> SC[SideCar vendors Node binaries]
+    B --> WA[Water emits generated trees]
+    B --> RS[Rest compiles the VS Code tree]
+    N[No writes] --> V[Cache Common Echo Mist Vine Worker]
 ```
 
 ---
@@ -104,52 +98,60 @@ graph TB
 
 The largest write-site domain. This `Rust` backend owns:
 
-- The `~/.fiddee/` atom.
+- The `~/.fcd/` atom.
 - The workbench userdata seeder.
 - The session log.
 - The memento persistence layer.
 - The VSIX extraction pipeline.
+- The extension-host storage roots.
 
-| Producer                                                                         | Writes                                                                                                                                                                                                   | Trigger                                                                               |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `Binary/Main/AppLifecycle.rs::Dirs`                                              | All `<app_data_dir>/<bundle>/User/*` seed dirs, default JSON files, `~/.claude/agents`, `~/.copilot/agents`                                                                                              | First boot plus every subsequent boot, idempotent                                     |
-| `IPC/WindServiceHandlers/Utilities/UserdataDir/Ensure.rs`                        | Same seed set as a fallback, idempotent with `AppLifecycle::Dirs`                                                                                                                                        | First access to `<app_data_dir>` post-boot                                            |
-| `ProcessManagement/InitializationData.rs::get_or_generate_machine_id`            | `<app_data_dir>/<bundle>/machine-id.txt` as a UUID                                                                                                                                                       | First boot only; persisted thereafter                                                 |
-| `IPC/DevLog/WriteToFile.rs`                                                      | `<app_data_dir>/<bundle>/logs/<ts>/Mountain.dev.log`, or `<temp_dir>/land-editor-logs/<ts>/` fallback                                                                                                    | Every dev-log emission when `Record=1`                                                |
-| `IPC/WindServiceHandlers/Utilities/RecentlyOpened.rs::Mutate`                    | `~/.fiddee/workspaces/RecentlyOpened.json`                                                                                                                                                               | Workspace folder add                                                                  |
-| `ApplicationState/State/WorkspaceState/WorkspaceDelta.rs::PersistRecentlyOpened` | Same `RecentlyOpened.json`                                                                                                                                                                               | Workspace delta event                                                                 |
-| `ApplicationState/Internal/Persistence/MementoSaver.rs`                          | `<app_data_dir>/<bundle>/...memento.json`, the global memento                                                                                                                                            | Memento update via `storage:set` IPC                                                  |
-| `MementoLoader/AttemptMementoRecovery.rs`                                        | `<memento>.json.backup` corruption-recovery sibling                                                                                                                                                      | JSON deserialise failure                                                              |
-| `MementoLoader/CreateCorruptedBackup.rs`                                         | `<memento>.json.corrupted.<YYYYMMDD_HHMMSS>` timestamped corruption snapshot                                                                                                                             | JSON deserialise failure, parallel side-channel                                       |
-| `RunTime/Shutdown/SaveApplicationState.rs`                                       | Final global memento JSON flush                                                                                                                                                                          | App shutdown                                                                          |
-| `Environment/StorageProvider.rs`                                                 | `<app_data_dir>/<bundle>/User/globalStorage/<extId>/state.json` per extension                                                                                                                            | Extension `Memento.update()`                                                          |
-| `Environment/ConfigurationProvider/UpdateValue.rs` plus `Loading.rs`             | `<app_config_dir>/User/settings.json`                                                                                                                                                                    | User settings write                                                                   |
-| `Environment/KeybindingProvider.rs`                                              | `<app_config_dir>/User/keybindings.json`                                                                                                                                                                 | Keybinding edit                                                                       |
-| `Environment/Terminal/ShellIntegration.rs`                                       | `<temp_dir>/land-zsh-integration-<pid>/.zshrc`                                                                                                                                                           | Integrated-terminal launch                                                            |
-| `Environment/WorkspaceProvider.rs`                                               | `<workspace>/<tempfile>` using atomic write-rename                                                                                                                                                       | Workspace file save                                                                   |
-| `Environment/FileSystemProvider/WriteOperations.rs`                              | Arbitrary user-workspace paths, the `Cocoon`-to-`Mountain` `write_file` IPC target                                                                                                                       | Extension file write                                                                  |
-| `ExtensionManagement/VsixInstaller.rs`                                           | `~/.fiddee/extensions/<id>/...` from VSIX extraction plus `HealExecutableBits`                                                                                                                           | VSIX install                                                                          |
-| `RPC/CocoonService/FileSystem/*`                                                 | None at runtime: legacy typed gRPC handlers, unreachable (no such RPC in `Vine.proto`); live file writes go through `GenericRequest/FileSystem/*` to `Environment/FileSystemProvider/WriteOperations.rs` | Retained legacy reference only (no live trigger)                                      |
-| `Maintain/Build/Manifest/PreBake.ts`, build-time not runtime                     | `Element/Mountain/Target/<profile>/extensions.manifest.json`, the pre-baked extension list                                                                                                               | `beforeBundleCommand` in `tauri.conf.json`; accelerates boot-time scan to under 50 ms |
+| Producer                                                                                                                                                                                               | Writes                                                                                                                                                       | Trigger                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| `Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Dirs/Resolve.rs`                                                                                                                       | `Common::Domain::Profile::Layout::Table::Dirs` under `<app_data_dir>/<bundle>/`, `logs/<stamp>/window1`, `Static/Application/extensions`, enabled agent dirs | First boot plus every subsequent boot, idempotent               |
+| `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/UserdataDir/Ensure.rs`                                                                                            | Fallback userdata seed set and default JSON files                                                                                                            | First access to `<app_data_dir>` post-boot                      |
+| `Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/Identity/GetOrGenerateMachineID.rs`                                                                                        | `<app_data_dir>/<bundle>/machine-id.txt` as a UUID                                                                                                           | First boot only; persisted thereafter                           |
+| `Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile.rs`                                                                                                                                 | `<app-support>/<bundle>/logs/<stamp>/Mountain.dev.log` on macOS, or `<temp_dir>/land-editor-logs/<stamp>/Mountain.dev.log`                                   | Every dev-log emission when `Record=1` or debug trace is active |
+| `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/RecentlyOpened/Mutate.rs` and `.../ApplicationState/State/WorkspaceState/WorkSpaceDelta/PersistRecentlyOpened.rs` | `~/.fcd/workspaces/RecentlyOpened.json`                                                                                                                      | Workspace folder add or workspace delta                         |
+| `Element/Mountain/Configuration/Source/ApplicationState/Internal/Persistence/MementoSaver.rs`                                                                                                          | Global and workspace memento JSON                                                                                                                            | Memento update via `storage:set` IPC                            |
+| `Element/Mountain/Configuration/Source/ApplicationState/Internal/Persistence/MementoLoader/AttemptMementoRecovery.rs`                                                                                  | `<memento>.json.backup` corruption-recovery sibling                                                                                                          | JSON deserialise failure                                        |
+| `Element/Mountain/Configuration/Source/ApplicationState/Internal/Persistence/MementoLoader/CreateCorruptedBackup.rs`                                                                                   | `<memento>.json.corrupted.<YYYYMMDD_HHMMSS>` timestamped corruption snapshot                                                                                 | JSON deserialise failure, parallel side-channel                 |
+| `Element/Mountain/Configuration/Source/RunTime/Shutdown/SaveApplicationState.rs`                                                                                                                       | Final global memento JSON flush                                                                                                                              | App shutdown                                                    |
+| `Element/Mountain/Configuration/Source/ApplicationState/Internal/PathResolution.rs` and `.../Environment/Transport/StorageProvider/Events/SaveStorageToDisk.rs`                                        | `<app_data_dir>/<bundle>/User/globalStorage.json` and `<app_data_dir>/<bundle>/User/workspaceStorage/<id>/storage.json`                                      | Storage-provider write                                          |
+| `Element/Mountain/Configuration/Source/Environment/Workspace/ConfigurationProvider/UpdateValue/UpdateConfigurationValue.rs`                                                                            | User `settings.json` and workspace or folder `.vscode/settings.json`                                                                                         | User settings write                                             |
+| `Element/Mountain/Configuration/Source/Environment/Language/KeybindingProvider/Storage/SaveDynamicKeybindings.rs`                                                                                      | `dynamic-keybindings.json` beside user `keybindings.json` in the app config dir                                                                              | Dynamic keybinding update                                       |
+| `Element/Mountain/Configuration/Source/Environment/Runtime/Terminal/Computation/Compute.rs`                                                                                                            | `<temp_dir>/land-zsh-integration-<pid>/.zshrc`                                                                                                               | Integrated-terminal zsh launch                                  |
+| `Element/Mountain/Configuration/Source/Environment/Workspace/FileSystemProvider/WriteOperations.rs`                                                                                                    | Arbitrary user-workspace paths through a sibling temporary file and rename                                                                                   | Extension file write                                            |
+| `Element/Mountain/Configuration/Source/ExtensionManagement/VSIXInstaller/Install/InstallVSIX.rs`                                                                                                       | `~/.fcd/extensions/<id>/...` from VSIX extraction plus `HealExecutableBits`                                                                                  | VSIX install                                                    |
+| `Element/Mountain/Configuration/Source/ExtensionManagement/Gallery/Api/Download/Download.rs`                                                                                                           | `~/.fcd/cache/extensions/`                                                                                                                                   | Gallery download                                                |
+| `Element/Mountain/Configuration/Source/ExtensionManagement/Enablement/Metadata/Store/Path.rs`                                                                                                          | `~/.fcd/extensions.metadata.json`                                                                                                                            | Extension enablement change                                     |
+| `Element/Mountain/Configuration/Source/Environment/Language/SecretProvider/Keys_Path.rs`                                                                                                               | `~/.fcd/secrets.keys.json` (key names only; values in OS keyring)                                                                                            | Secret read or write                                            |
+| `Element/Mountain/Configuration/Source/Environment/Workspace/SynchronizationProvider/SnapshotPath.rs`                                                                                                  | `~/.fcd/sync/userdata.json` via a `.tmp` staging file and rename                                                                                             | Settings Sync push                                              |
+| `Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/ExtensionHost/ConstructExtensionHostInitializationData.rs`                                                                 | `globalStorageHome`, `workspaceStorageHome`, and `logsLocation` passed to the extension host                                                                 | Extension-host start                                            |
+| `Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/Sandbox/ConstructSandboxConfiguration.rs`                                                                                  | `<app_data_dir>/<bundle>/Backups/<workspaceId>/`                                                                                                             | Sandbox configuration backup                                    |
+| `Element/Mountain/Configuration/Source/Binary/Host/Extension/ScanPathConfigure.rs`                                                                                                                     | Reads extension scan roots; does not write                                                                                                                   | Boot-time scan-path configuration                               |
 
 ---
 
 ## Cocoon 🦋
 
-The `Node.js` extension host. It writes per-extension storage roots under
-`~/.fiddee/` and a temp proto when the bundled proto resource is missing.
+The default single-process `Node.js` extension host (`CocoonInProcess`, no child
+spawn). It hosts vanilla VS Code `extensionHostProcess.js` from `Rest` and uses
+the storage roots that `Mountain` supplies through `LAND_INIT_DATA_FILE`. The
+opt-in `CocoonChild`, `WebWorker`, and `Stdio` hosting variants remain available
+(`LAND_EXTHOST_CHILD=1` selects the child variant; see
+`Element/Cocoon/Source/Configuration/Variants.ts` and
+`Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Child.ts`). It has no
+persistent filesystem roots of its own.
 
-| Producer                                                     | Writes                                                                                               | Trigger                                                         |
-| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| `Services/Handler/Extension/Host/ActivateExtension.ts:51-53` | `~/.fiddee/extensionStorage/<extId>/`, `~/.fiddee/globalStorage/<extId>/`, `~/.fiddee/logs/<extId>/` | Extension activation                                            |
-| `Services/Extension/Context.ts:495-496`                      | `~/.fiddee/extensions/<id>/.storage/` in-bundle, `~/.fiddee/globalStorage/<extId>/`                  | First call to `context.globalState` or `context.workspaceState` |
-| `Services/Mountain/Client/Service.ts:558`                    | `<temp_dir>/vine_fallback.proto`                                                                     | gRPC client init when the bundled proto resource is missing     |
-| `Services/gRPC/Server/Service.ts:1664`                       | Same `<temp_dir>/vine_fallback.proto`, parallel fallback                                             | gRPC server init when the bundled proto resource is missing     |
-| `Platform/FiddeeRoot.ts`                                     | Resolver only, no write                                                                              | `TypeScript` mirror of Rust `FiddeeRoot.rs`                     |
+| Producer                                                                    | Writes                                                                                                  | Trigger                                                       |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `Element/Cocoon/Source/Protocol/InitData/Function/Product/BuildInitData.ts` | `<tmp>/land-exthost-storage/` and `<tmp>/land-exthost-logs/` (or `LAND_STORAGE_HOME` / `LAND_LOGS_DIR`) | Fallback init-data build when `LAND_INIT_DATA_FILE` is absent |
+| `Element/Cocoon/Source/Protocol/Socket/Function/Listen.ts`                  | `<temp_dir>/land-exthost-<stamp>-<prefix>.sock` on Unix; named pipe on Windows                          | Extension-host IPC listener; removed on `Cleanup()`           |
+| `Element/Cocoon/Source/Telemetry/OTLPBridge/Function/CaptureSpan.ts`        | No local file; POSTs OTLP spans to `<Pipe>/v1/traces`                                                   | Span capture in non-production builds                         |
 
-`Cocoon` never writes to `<app_data_dir>/<bundle>/` directly. All per-bundle
-writes are proxied through `Mountain` via IPC: `storage:set`, `secrets:set`, and
-file-system gRPC.
+`Cocoon` does not write to `<app_data_dir>/<bundle>/` directly. The extension
+host's storage and log directories are resolved by `Mountain` and passed in the
+init data; the vanilla extension host writes through those roots.
 
 ---
 
@@ -162,73 +164,69 @@ destination is the webview's per-bundle storage tree:
 - `~/.local/share/<bundle>/` on Linux.
 - `%LOCALAPPDATA%\<bundle>\EBWebView\` on Windows.
 
-| Producer                                                   | localStorage key   | Purpose                                                                                                |
-| ---------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------ |
-| `Workbench/Bundled/Electron/Entry.ts`, `Sky/Bridge.ts`     | `Disable`          | UI-fix toggle. Survives reload.                                                                        |
-| `Sky/Function/SmokeTest/Auto/Diagnose/Input.ts`            | `Disable`          | Smoke-test side reads the same key.                                                                    |
-| `Sky/Function/SmokeTest/Run/Command/Catalog/Smoke/Test.ts` | `Smoke`            | Sticky smoke-test gate.                                                                                |
-| `Workbench/Electron/Post/Hog/Bridge.ts`                    | PostHog distinctId | Per-install PostHog telemetry identifier. Separate from `Mountain`'s `machine-id.txt`.                 |
-| Workbench-internal VS Code `LocalStorageService`           | many               | Editor state, layout, opened editors, and more. Not enumerable from source without runtime inspection. |
+| Producer                                                                                                                        | localStorage key | Purpose                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------ |
+| `Element/Sky/Source/Workbench/Bundled/Electron/Entry.ts`, `Element/Sky/Source/Function/Sky/Bridge/Function/InstallSkyBridge.ts` | `Disable`        | UI-fix toggle. Survives reload.                                                                        |
+| `Element/Sky/Source/Function/SmokeTest/Auto/Diagnose/Input.ts`                                                                  | `Disable`        | Smoke-test side reads the same key.                                                                    |
+| `Element/Sky/Source/Function/SmokeTest/Run/Command/Catalog/Smoke/Test.ts`                                                       | `Smoke`          | Sticky smoke-test gate.                                                                                |
+| Workbench-internal VS Code `LocalStorageService`                                                                                | many             | Editor state, layout, opened editors, and more. Not enumerable from source without runtime inspection. |
 
-`Sky` does **not** make direct filesystem writes. Every write goes through the
-webview's storage layer or via `MountainIPCInvoke` IPC to `Mountain`, which then
-writes the file.
+- `Element/Sky/Source/Workbench/Electron/OTELBridge.ts` observes `land:*`
+  performance marks and POSTs OTLP spans to `Pipe` in development builds. It
+  keeps no local queue.
+- `Sky` does **not** make direct filesystem writes. Every write goes through the
+  webview's storage layer or via `MountainIPCInvoke` IPC to `Mountain`, which
+  then writes the file.
 
 ---
 
 ## Wind 🍃
 
-Build-time only. Reads `process.env` and `import.meta.env` to compose the
-`ESBuild` config and PostHog telemetry constants. No runtime filesystem writes.
+Build-time only. Reads `process.env` and `import.meta.env` to compose route,
+defines, and shim configuration. No runtime filesystem writes.
 
-| Producer                                              | Reads, build-time                                                                       | Purpose                                                     |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `Source/ESBuild.ts`                                   | `Clean`, `Meta`, `NODE_ENV`, `TAURI_ENV_DEBUG`                                          | Bundle build configuration.                                 |
-| `Source/Telemetry/PostHog/Configuration.ts`           | `import.meta.env` plus `process.env` fallback for PostHog config                        | Telemetry constants baked into the bundle.                  |
-| `Source/Configuration/ESBuild/Config/TargetConfig.ts` | `Authorize`, `Beam`, `Capture`, `Report`, `Brand`, `Buffer`, `Batch`, `Throttle`, `Cap` | `esbuild` `define` keys; substitute literals at build time. |
-
----
-
-## Output ⚫
-
-Build-time only. Same shape as `Wind`: reads env, no runtime writes.
-
-| Producer                        | Reads, build-time                                                                            | Purpose                                             |
-| ------------------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| `Source/ESBuild.ts`             | `Browser`, `Electron`, `Clean`, `Dependency`, `Level`, `Meta`, `NODE_ENV`, `TAURI_ENV_DEBUG` | Output bundle build configuration.                  |
-| `Source/ESBuild/Output.js`      | `Compiler`, plus the full PostHog set                                                        | Compiler dispatch plus PostHog `define` block.      |
-| `Source/ESBuild/Rest/Plugin.ts` | imports `tmpdir` from `node:os`                                                              | Compiler-temp directory at build time, not runtime. |
+| Producer                                            | Reads, build-time                                                                              | Purpose                                             |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| `Element/Wind/Source/Configuration/Route.ts`        | route axes and profile environment                                                             | Route resolution and plan selection.                |
+| `Element/Wind/Source/Configuration/RouteCatalog.ts` | route catalog values                                                                           | Catalog of route entries.                           |
+| `Element/Wind/Source/Shim/`                         | `TierShim` and route selection                                                                 | Tracked Electron-to-Tauri compatibility shims.      |
+| `Element/Wind/Source/Configuration/Defines.ts`      | `Capture`, `Emit`, `Pipe`, `Disable`, `DisableUIFixes`, `Render`, `Smoke`, `Trace`, `NODE_ENV` | Build-time `define` values for the renderer bundle. |
 
 ---
 
 ## Air 🪁
 
-Background daemon. **Uses a different filesystem root from `Mountain`:**
+Background daemon. It uses `<config_dir>/Air/` for configuration and runtime
+state, and the uppercase `FIDDEE` roots for update backups and rollback:
 
-- `<config_dir>/FIDDEE/` with uppercase letters.
-- `<data_local_dir>/FIDDEE/` with uppercase letters.
-- Not `~/.fiddee/` with lowercase letters.
+- `<config_dir>/Air/Air.toml` is the default configuration file.
+- `<config_dir>/Air/daemon-state.json` carries the runtime bind address and
+  config path.
+- `<config_dir>/FIDDEE/`, `<data_local_dir>/FIDDEE/`, `~/.config/land/`, and
+  `~/.local/share/land/` are backup and restore targets.
 
 Reconciliation candidate: see
 [section H of `Encapsulation.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Encapsulation.md).
 
-| Producer                                          | Writes                                                                                        | Notes                                                        |
-| ------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `Source/Updates/UpdateManager.rs`                 | `<config_dir>/FIDDEE/`, `~/.config/land/`, `<data_local_dir>/FIDDEE/`, `~/.local/share/land/` | Update backup destinations; multiple candidates probed.      |
-| `Source/Updates/UpdateManager.rs`                 | `<cache>/staging/`, `<cache>/backups/`                                                        | Staging and rollback directories under the configured cache. |
-| `Source/Updates/UpdateManager.rs`                 | `<updates>/rollback_history.json`                                                             | Update history JSON.                                         |
-| `Source/Downloader/DownloadManager.rs`            | `<cache>/` plus `<destination>.chunks/chunk_NNNN`                                             | Download cache plus per-chunk temp files.                    |
-| `Source/Authentication/CredentialsStore.rs`       | `<credentials-store-path>`, resolved at config time                                           | Credentials store, separate from the OS keychain.            |
-| `Source/Binary/Binary.rs`                         | Arbitrary `path` argument from caller                                                         | Binary copy / install.                                       |
-| `Source/Initialize/Configure/Log/ConfigureLog.rs` | `AIR_LOG_FILE` env-controlled destination                                                     | Daemon log file.                                             |
-| `Source/Initialize/Command/HandleCommand.rs`      | `AIR_LOG_DIR` env-controlled destination                                                      | Daemon log directory.                                        |
+| Producer                                                                                                  | Writes                                                                                                 | Notes                                                                   |
+| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| `Element/Air/Configuration/Source/Binary/Support/State/DaemonStateFilePath.rs`                            | `<config_dir>/Air/daemon-state.json`                                                                   | Daemon runtime state.                                                   |
+| `Element/Air/Configuration/Source/Configuration/ConfigurationManager/Methods/Get/GetDefaultConfigPath.rs` | `<config_dir>/Air/Air.toml`                                                                            | Default configuration path.                                             |
+| `Element/Air/Configuration/Source/Updates/Manager/UpdateManager/Methods/Verify/CreateBackup.rs`           | `<cache>/backups/backup-<version>-<timestamp>/`, plus `config/` and `data/` copies                     | Update backups; `config` and `data` copy the `FIDDEE` and `land` roots. |
+| `Element/Air/Configuration/Source/Updates/Manager/UpdateManager/Methods/New/New.rs`                       | `<cache>/staging/`, `<cache>/backups/rollback_history.json`                                            | Staging and rollback history under the configured cache directory.      |
+| `Element/Air/Configuration/Source/Updates/Manager/UpdateManager/Methods/Verify/RollbackToBackup.rs`       | Restores `<config_dir>/FIDDEE/`, `<data_local_dir>/FIDDEE/`, `~/.config/land/`, `~/.local/share/land/` | Rollback target directories.                                            |
+| `Element/Air/Configuration/Source/Downloader/DownloadManager/Methods/Set/DownloadFileWithChunks.rs`       | `<destination>.chunks/` and the destination file                                                       | Chunked download; the chunk directory is removed after reassembly.      |
+| `Element/Air/Configuration/Source/Downloader/DownloadManager/Methods/New/CurrentCacheDirectory.rs`        | Configured `Downloader.CacheDirectory`                                                                 | Download cache directory.                                               |
+| `Element/Air/Configuration/Source/Authentication/CredentialsStore.rs`                                     | `<credentials-store-path>`, resolved at config time                                                    | Credentials store, separate from the OS keychain.                       |
+| `Element/Air/Configuration/Source/Binary.rs`                                                              | Caller-supplied binary install path                                                                    | Binary copy or install.                                                 |
+| `Element/Air/Configuration/Source/Binary/Support/Logging/ResolveLoggingSettings.rs`                       | `AIR_LOG_FILE`, `AIR_LOG_DIR`, or configured `Logging.FilePath`                                        | Daemon log destination; `AIR_LOG_JSON` selects JSON output.             |
 
 `<config_dir>` and `<data_local_dir>` resolve per OS via `dirs::config_dir()`
 and `dirs::data_local_dir()`. See
 [`PlatformPaths.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md)
 for the resolution table.
 
-`Air` is the only Element today that uses SCREAMING_SNAKE_CASE env vars, such as
+`Air` is the only Element that uses SCREAMING_SNAKE_CASE env vars, such as
 `AIR_LOG_*`. The project convention permits this for the daemon because `Air`
 ships as an external tool with its own naming convention.
 
@@ -236,37 +234,74 @@ ships as an external tool with its own naming convention.
 
 ## SideCar 🚃
 
-| Producer                               | Writes                                                 | Trigger                    |
-| -------------------------------------- | ------------------------------------------------------ | -------------------------- |
-| `Source/Spawn.rs:56-61`                | `<data_dir>/<override_path>` from `DNS_OVERRIDE`       | First `Mist` DNS configure |
-| `Source/Source/SideCar/Spawn.rs:48-53` | Same, mirrored handler                                 | Same trigger               |
-| `Source/Download.rs:165, 555, 628`     | `<CachePath>`, `<Parent>`, `<TempDownloadsDirectory>/` | SideCar package download   |
+Build-time vendor. It downloads and installs the Node.js sidecar binaries into
+the `SideCar` Element tree; it makes no runtime filesystem writes.
 
-SideCar paths are resolved via the parent SideCar process's CLI arguments, not
-under FiddeeRoot.
+| Producer                                                                              | Writes                                                                                                     | Trigger                               |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `Element/SideCar/Configuration/Source/Download.rs`                                    | `Element/SideCar/Cache.json`, `Element/SideCar/Temporary/`, and `Element/SideCar/<triple>/NODE/<version>/` | Sidecar vendoring run                 |
+| `Element/SideCar/Configuration/Source/Download/Support/Tasks/ProcessDownloadTask.rs`  | Temporary `SideCar-Download-*` directory inside `Element/SideCar/Temporary/`                               | Per sidecar download task             |
+| `Element/SideCar/Configuration/Source/Download/Support/Layout/UpdateGitattributes.rs` | `Element/SideCar/.gitattributes`                                                                           | Vendor run; appends missing LFS rules |
+
+SideCar paths are resolved from the `SideCar` crate root, not under
+`FiddeeRoot`.
 
 ---
 
 ## Grove 🌳
 
-| Producer                                      | Writes                                      | Trigger                                          |
-| --------------------------------------------- | ------------------------------------------- | ------------------------------------------------ |
-| `Source/Services/ConfigurationService.rs:194` | `<path>` from the argument                  | `ConfigurationService.write()` API               |
-| `Source/Transport/IPCTransport.rs:96`         | `<temp_dir>/<socket>` as a Unix socket path | IPC transport bind                               |
-| `Source/DevLog.rs:54`                         | Env read, no write                          | Dev-log home resolution                          |
-| `Source/API/VSCode.rs:723, 738`               | Env read, no write                          | `vscode.env.machineId` / `VSCODE_APP_ROOT` proxy |
+`Grove` is the `Rust`/`WASM` extension host (`Wasmtime` sandbox). It writes
+configuration files at caller-supplied paths and uses a platform IPC endpoint.
+
+| Producer                                                                                                 | Writes                              | Trigger                                       |
+| -------------------------------------------------------------------------------------------------------- | ----------------------------------- | --------------------------------------------- |
+| `Element/Grove/Configuration/Source/Services/ConfigurationService/Methods/Files/SaveToFile.rs`           | `<path>` from the argument          | `ConfigurationService.SaveToFile` API         |
+| `Element/Grove/Configuration/Source/Transport/Channel/IPCTransport/Methods/State/DefaultSocketPath.rs`   | `<temp_dir>/grove-ipc.sock` on Unix | IPC transport bind; Windows uses a named pipe |
+| `Element/Grove/Configuration/Source/DevLog.rs`                                                           | Env read, no write                  | Dev-log tag filtering                         |
+| `Element/Grove/Configuration/Source/API/VSCode/ExtensionSurface/Environment/Methods/Identity/AppRoot.rs` | Env read, no write                  | `VSCODE_APP_ROOT` proxy                       |
 
 ---
 
 ## Maintain 💪🏻
 
-Build-time only. Reads env through `get_env`, `env`, and `vars`, and runs Rhai
-scripts. No runtime writes.
+Build-time only. Reads env through the build argument set and runs build,
+codegen, and transaction steps. No runtime writes.
 
-- Build-time writes go to `Target/` and to temporarily rewritten manifest files.
-- `Cargo.toml.Backup` residue is the known leakage. See section In-Tree Build
-  Artefacts of
-  [`PlatformPaths.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md).
+- Build-time writes go to `Target/` and to temporarily rewritten manifest files
+  guarded by `Element/Maintain/Configuration/Source/Build/Transaction/Guard/`.
+- The guard backup suffix is `.Backup`, so a crash can leave `Cargo.toml.Backup`
+  or a Tauri-config backup beside the original.
+- `Element/Maintain/Configuration/Source/Build/Transaction/Mountain/Tauri/Ensure_Extensions_Manifest.rs`
+  refuses a missing `extensions.manifest.json`; `Rest server` is its producer.
+- Codegen steps emit generated source trees under the target Elements' generated
+  directories, for example `Configuration/Generated/` and
+  `Source/Function/Generated/`.
+- `Maintain` owns the build/update/format CLI; each Element keeps its own
+  build/smoke scripts (`prepublishOnly.sh`, and `Run.sh` where present).
+
+---
+
+## Exchange 🔄
+
+`Exchange` is the Element-agnostic export plane. Its `Publish` verb is the one
+write site:
+
+| Producer                                                            | Writes                                                   | Trigger            |
+| ------------------------------------------------------------------- | -------------------------------------------------------- | ------------------ |
+| `Element/Exchange/Configuration/Source/CLI/Run/Artifact/Publish.rs` | `<Root>/Target/Knowledge.redb` (or the `--Store` path)   | `Exchange` publish |
+| `Element/Exchange/Configuration/Source/Publish.rs`                  | Export, dialect, proposal, and reading rows in the store | Publish pass       |
+
+---
+
+## Water 🌊
+
+Build-time generator. It emits the generated trees consumed by `Mountain`,
+`Vine`, and `Cocoon`; it has no runtime filesystem writes.
+
+| Producer                                               | Writes                                                                             | Trigger           |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------- | ----------------- |
+| `Element/Water/Configuration/Source/CLI/Run`           | `Element/Mountain/Configuration/Generated/Water/`                                  | Water run         |
+| `Element/Water/Configuration/Source/CLI/Run/VSCode.rs` | `Element/Vine/Configuration/Generated/`, `Element/Cocoon/Configuration/Generated/` | Water VSCode pass |
 
 ---
 
@@ -274,21 +309,22 @@ scripts. No runtime writes.
 
 For completeness:
 
-| Element  | Role                                                 | Notes                                         |
-| -------- | ---------------------------------------------------- | --------------------------------------------- |
-| `Common` | Abstract crate with traits, DTOs, and `ActionEffect` | Foundational; no concrete I/O.                |
-| `Echo`   | Scheduler runtime                                    | No filesystem; manages `tokio` tasks.         |
-| `Mist`   | DNS plus WebSocket transport                         | Network-only.                                 |
-| `Rest`   | OXC / Rust language bindings                         | Build-time dependency surface.                |
-| `Vine`   | gRPC proto plus transport, planned crate split       | Proto resource lookup only.                   |
-| `Worker` | Service Worker bundle                                | Webview-only; no `Node.js` filesystem access. |
+| Element  | Role                                                | Notes                                                          |
+| -------- | --------------------------------------------------- | -------------------------------------------------------------- |
+| `Cache`  | Asset memory map                                    | In-memory cache; no concrete filesystem writes.                |
+| `Common` | Abstract crate with traits, DTOs and Effect actions | Foundational; no concrete I/O.                                 |
+| `Echo`   | Scheduler runtime                                   | No filesystem; manages `tokio` tasks.                          |
+| `Mist`   | DNS plus WebSocket transport                        | Network-only.                                                  |
+| `Rest`   | OXC / Rust language bindings and VS Code tree       | Build-time dependency surface; no runtime writes.              |
+| `Vine`   | gRPC proto plus transport                           | Loopback + token + optional TLS; no runtime filesystem writes. |
+| `Worker` | Service Worker bundle                               | Webview-only; no `Node.js` filesystem access.                  |
 
 ---
 
 ## Related Documentation 📚
 
 - [`UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md) -
-  target table for `~/.fiddee/` writes.
+  target table for `~/.fcd/` writes.
 - [`PlatformPaths.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md) -
   target tables for per-OS paths.
 - [`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/EnvironmentVariables.md) -

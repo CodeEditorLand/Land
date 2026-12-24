@@ -33,8 +33,6 @@
 //!   and leaves `Row`, `Rule`, `Attributes`, `Tag`, `Heading`, `Paragraph`,
 //!   `Bullet`, `CodeBlock`, `FenceBody`, `Document`, `Escape`, `EscapePipe`,
 //!   `InlineCode`, `Indent`, `Comment`).
-//! - `Rust` owns structured Rust emitter nodes (leaves `Indent`, `Quote`,
-//!   `Field`, `Struct`, `Value`, `ConstTable`, `Block`, `Fn`, `Doc`, `Blank`).
 //! - `Text` owns text composition and source splicing (`Builder` and leaves
 //!   `Join`, `Splice`, `ReplaceCaseInsensitive`).
 //! - `URL` owns canonical URL and query-string assembly (leaves `Build`,
@@ -108,9 +106,6 @@ pub mod Predicate;
 pub mod SourceFamily;
 
 pub mod Provenance;
-
-/// Structured Rust emitter nodes (struct, field, const table, block).
-pub mod Rust;
 
 pub mod Text;
 

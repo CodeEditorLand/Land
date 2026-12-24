@@ -1,31 +1,3 @@
-> [!IMPORTANT] **Current architecture (supersedes the details below).** Where
-> this document and the source disagree, the source wins.
->
-> - **17 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Exchange`,
->   `Grove`, `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`,
->   `Water`, `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the
->   compiled VS Code tree.
-> - **Cocoon**: single-process `Node.js` host of the vanilla VS Code
->   `extensionHostProcess.js` from `Rest` (`RPCProtocol` / `MainContext` /
->   `ExtHostContext`). No Effect-TS `vscode` shim and no child-process spawn
->   (`LAND_EXTHOST_CHILD` is gone).
-> - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
->   `extension-host` capability; not a store.
-> - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
->   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
->   locally).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 182 `sky://`
->   channels (excluded from CI for now).
-> - **Water**: emits Mountain's `Configuration/Generated/Water/` tree and the
->   Vine and Cocoon `Configuration/Generated` trees; `SurfaceTree::Elements()`
->   is empty at HEAD.
-> - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
->   `prepublishOnly.sh`.
-> - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
->   `PostHog*` variables or mentions below are historical and inert.
-> - **Vine** gRPC: loopback + token + optional TLS. **Builds**: single-Variant,
->   `Maintain Build --Variant <name>`.
-
 <table>
 	<tr>
 		<td align="left" valign="middle">
@@ -68,21 +40,37 @@ cleanup, or unblock versioning.
 
 ---
 
+## Table of Contents 📑
+
+1. [At-a-Glance Roadmap](#at-a-glance-roadmap)
+2. [A. Single Product Root (`~/.fcd/<profile>/`)](#a-single-product-root-fcdprofile)
+3. [B. Stable Short Bundle Identifier](#b-stable-short-bundle-identifier)
+4. [C. Log Rotation and Retention](#c-log-rotation-and-retention)
+5. [D. Versioned Userdata Schema](#d-versioned-userdata-schema)
+6. [E. Tier Parity for Every Location](#e-tier-parity-for-every-location)
+7. [F. Self-Uninstall Command](#f-self-uninstall-command)
+8. [G. Foreign-Tool Probe Tier-Gate](#g-foreign-tool-probe-tier-gate)
+9. [H. FIDDEE Root Reconciliation (`Air` vs `Mountain`)](#h-fiddee-root-reconciliation-air-vs-mountain)
+10. [I. OS Keychain Enumeration](#i-os-keychain-enumeration)
+11. [Sequencing Suggestion](#sequencing-suggestion)
+12. [Versioning Sketch](#versioning-sketch)
+13. [Related Documentation](#related-documentation)
+
+---
+
 ## At-a-Glance Roadmap 🗺️
 
 | ID  | Direction                                        | Effort | Impact                                             | Risk                             |
 | --- | ------------------------------------------------ | ------ | -------------------------------------------------- | -------------------------------- |
-| A   | Single product root (`~/.fiddee/<profile>/`)     | L      | One-line uninstall                                 | `Tauri` / `WKWebView` sandboxing |
+| A   | Single product root (`~/.fcd/<profile>/`)        | L      | One-line uninstall                                 | `Tauri` / `WKWebView` sandboxing |
 | B   | Stable short bundle identifier                   | M      | Eliminates per-profile path explosion              | Existing-install migration       |
 | C   | Log rotation + retention                         | S      | Bounds disk growth from `Trace=`                   | Low                              |
 | D   | Versioned userdata schema                        | M      | Safe forward / backward migrations                 | Low                              |
 | E   | Tier parity for every location                   | S      | Portable / sandboxed installs                      | Low                              |
 | F   | Self-uninstall command                           | S      | One-step user-facing cleanup                       | Low                              |
 | G   | Foreign-tool probe tier-gate                     | S      | Stops creating `.claude/agents`, `.copilot/agents` | Low                              |
-| H   | `Cocoon` `.storage` move out-of-bundle           | S      | Storage survives extension reinstall               | Low (in-host migration needed)   |
-| I   | PostHog distinctId unification                   | S      | One analytics identity per install                 | Low                              |
-| J   | FIDDEE root reconciliation (`Air` vs `Mountain`) | M      | One product root across daemon + editor            | `Air` daemon migration           |
-| K   | OS keychain enumeration                          | M      | Cleanup recipes can clear secrets too              | Per-OS API surface               |
+| H   | FIDDEE root reconciliation (`Air` vs `Mountain`) | M      | One product root across daemon + editor            | `Air` daemon migration           |
+| I   | OS keychain enumeration                          | M      | Cleanup recipes can clear secrets too              | Per-OS API surface               |
 
 Effort legend:
 
@@ -97,33 +85,31 @@ graph LR
     A --> D[D versioned schema]
     A --> E[E tier parity]
     A --> F[F self-uninstall]
-    A --> J[J root reconciliation]
-    K[K keychain enumeration] --> F
+    A --> H[H root reconciliation]
+    I[I keychain enumeration] --> F
     G[G foreign-tool gate] --> F
-    I[I distinctId unification] --> F
-    H[H storage relocation] --> F
 ```
 
 ---
 
-## A. Single Product Root (`~/.fiddee/<profile>/`) 🏞️
+## A. Single Product Root (`~/.fcd/<profile>/`) 🏞️
 
-**Move every per-bundle path under `~/.fiddee/<profile>/`.** Replace `Tauri`'s
+**Move every per-bundle path under `~/.fcd/<profile>/`.** Replace `Tauri`'s
 `app_data_dir()`, `app_cache_dir()`, and `app_log_dir()` calls with an internal
 resolver. That resolver returns:
 
-- `~/.fiddee/<profile>/data/`
-- `~/.fiddee/<profile>/cache/`
-- `~/.fiddee/<profile>/logs/`
+- `~/.fcd/<profile>/data/`
+- `~/.fcd/<profile>/cache/`
+- `~/.fcd/<profile>/logs/`
 
-`Cocoon` storage paths fold in naturally as
-`~/.fiddee/<profile>/extensionStorage/` and similar leaves.
+Extension-host storage folds in naturally as `~/.fcd/<profile>/globalStorage/`,
+`~/.fcd/<profile>/workspaceStorage/`, and similar leaves.
 
 - Webview-managed paths such as `Library/WebKit/<bundle>/` and equivalents stay
   where the OS puts them. `Land` cannot rename those.
 - Everything else is ours.
 
-**Win:** Uninstall becomes `rm -rf ~/.fiddee` plus a documented short list of
+**Win:** Uninstall becomes `rm -rf ~/.fcd` plus a documented short list of
 OS-managed cleanups.
 
 **Risk:** `Tauri`'s webview bridge expects `app_data_dir` to be the OS-blessed
@@ -132,11 +118,14 @@ location for some sandboxing-related operations. An experiment must confirm that
 
 **Touches:**
 
-- `Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle.rs` (userdata seeder).
-- `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/UserdataDir/*`.
-- `Element/Mountain/Configuration/Source/IPC/DevLog/Path/AppDataPrefix.rs` (path discoverer).
-- `Element/Mountain/Configuration/Source/ProcessManagement/InitializationData.rs` (machine-id
-  resolver).
+- `Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Dirs/Resolve.rs`
+  (userdata seeder).
+- `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/UserdataDir/`
+  (userdata base resolver).
+- `Element/Mountain/Configuration/Source/IPC/DevLog/Path/AppDataPrefix.rs` (path
+  discoverer).
+- `Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/Identity/GetOrGenerateMachineID.rs`
+  (machine-id resolver).
 
 ---
 
@@ -145,34 +134,39 @@ location for some sandboxing-related operations. An experiment must confirm that
 Stop encoding the build matrix into the `Tauri` `identifier`. Use a single
 identifier such as `cloud.fiddee.editor`. Represent the profile as a
 subdirectory or env var. Per-profile separation is preserved via
-`~/.fiddee/<profile>/` from option A, rather than via separate Library trees.
+`~/.fcd/<profile>/` from option A, rather than via separate Library trees.
 
 **Win:**
 
-- Today the bundle identifier is 130 characters.
+- The example debug bundle identifier is 145 characters.
 - Profile churn from rebuilds and variant switches accumulates per-profile
   Library trees that must be enumerated for cleanup.
 - A single identifier collapses that.
 
-**Risk:** Existing-install migration is a one-shot `Maintain` script. It walks
-all `land.editor.*mountain*` paths and moves contents into the new layout.
-Workbench userdata needs careful handling so settings do not reset.
+**Risk:** Existing-install migration is a one-shot `Maintain` step. It walks all
+`land.editor.binary*mountain*` and `fiddee.editor.binary*` paths and moves
+contents into the new layout. Workbench userdata needs careful handling so
+settings do not reset.
 
 **Touches:**
 
-- `Element/Mountain/tauri.conf.json` (per-profile template).
-- `Element/Maintain/Configuration/Source/Build/*` (identifier composer).
-- A one-shot migration tool in `Maintain/Migration/`.
+- `Element/Mountain/tauri.conf.json` (identifier seed).
+- `Element/Maintain/Configuration/Source/Build/Transaction/Process.rs`
+  (identifier composer).
+- `Element/Maintain/Configuration/Source/Build/Contract/Argument/Variable/Identity/PrefixEnvironmentVariable.rs`
+  (identifier prefix).
+- `Element/Maintain/Configuration/Source/Build/Contract/Fallback/Prefix.rs`
+  (fallback prefix).
 
 ---
 
 ## C. Log Rotation and Retention 🪵
 
-A single `~/.fiddee/<profile>/logs/<ts>/` tree from option A opens the door to:
+A single `~/.fcd/<profile>/logs/<ts>/` tree from option A opens the door to:
 
 - Boot-time pruning of sessions older than `LogRetention=<days>`.
-- Size-bounded ring buffers via the existing `IPC/DevLog/AppDataPrefix.rs`
-  infrastructure.
+- Size-bounded ring buffers via the existing
+  `Element/Mountain/Configuration/Source/IPC/DevLog/` infrastructure.
 - Per-tag retention overrides, such as keeping `breaker` and `lifecycle` longer
   than `ipc-verbose`.
 
@@ -181,8 +175,9 @@ run forever. The fix is mechanical once the log root is single-source.
 
 **Touches:**
 
-- `Element/Mountain/Configuration/Source/IPC/DevLog/*`.
-- One new boot hook to prune on start.
+- `Element/Mountain/Configuration/Source/IPC/DevLog/`.
+- One new boot hook to prune on start in
+  `Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Dirs/Resolve.rs`.
 - New env vars - `LogRetention`, `LogMaxSize`, `LogPruneOnBoot` - with registry
   entries in
   [`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EnvironmentVariables.md).
@@ -191,8 +186,8 @@ run forever. The fix is mechanical once the log root is single-source.
 
 ## D. Versioned Userdata Schema 🔢
 
-Stamp `~/.fiddee/<profile>/data/.schema-version`. In the pre-A layout the marker
-is `<app_data_dir>/<bundle>/User/.schema-version`.
+Stamp `~/.fcd/<profile>/data/.schema-version`. In the current layout the marker
+would sit at `<app_data_dir>/<bundle>/User/.schema-version`.
 
 - Boot-time migrations move data forward.
 - Backward-incompatible changes write to `User-vN+1/` and leave the older
@@ -207,9 +202,10 @@ and ignoring it on read for now. It is expensive to retrofit later.
 
 **Touches:**
 
-- `Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle.rs` (boot-time migration
-  step).
-- New crate `Element/Mountain/Source/Migration/` for schema migrations.
+- `Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Dirs/Resolve.rs`
+  (boot-time migration step).
+- A new migration module under
+  `Element/Mountain/Configuration/Source/ApplicationState/Internal/Persistence/`.
 - Optional `RetainPreviousSchemaVersions=<N>` env var to bound rollback snapshot
   retention.
 
@@ -243,94 +239,59 @@ runners that should not accumulate state.
 `fiddee --uninstall`, or a menu item, walks the
 [`PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md)
 tables and removes every path it owns. It optionally archives to
-`~/.fiddee-archive-<ts>/` first. This matches the procedure in
+`~/.fcd-archive-<ts>/` first. This matches the procedure in
 [`Cleanup.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Cleanup.md)
 done by hand.
 
-**Bonus:** integrate with option K, so the uninstall also clears OS-keychain
+**Bonus:** integrate with option I, so the uninstall also clears OS-keychain
 entries.
 
 **Touches:**
 
 - New CLI flag handler in
   `Element/Mountain/Configuration/Source/Binary/Initialize/CLIParse.rs`.
-- Path enumeration via the centralised resolvers: FiddeeRoot, UserdataDir, and
-  `PathResolver`.
+- Path enumeration via the centralised resolvers:
+  `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/FiddeeRoot.rs`,
+  `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/UserdataDir/`,
+  and `PathResolver`.
 - Optional UI surface in the workbench (`File`, then `Uninstall...`).
 
 ---
 
 ## G. Foreign-Tool Probe Tier-Gate 🌐
 
-`TierForeignToolProbe=Off` would stop `AppLifecycle::Dirs` from pre-creating
-`~/.claude/agents` and `~/.copilot/agents`. Workbench-side, make the missing-dir
-probe failure-tolerant so the create-on-startup step is no longer needed.
+`TierForeignToolProbe=Off` would stop `AppLifecycle::Dirs::Resolve` from
+pre-creating `~/.claude/agents` and `~/.copilot/agents`. Workbench-side, make
+the missing-dir probe failure-tolerant so the create-on-startup step is not
+needed.
 
 Default tier value: `On`, for backwards-compatible boot behaviour.
 
 **Touches:**
 
-- `Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle.rs`.
+- `Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Dirs/Resolve.rs`.
 - `Element/Mountain/Configuration/Build.rs` tier registry.
 - `Element/Mountain/Configuration/Source/LandFixTier.rs` runtime banner.
-- VS Code Dependency: relax the `stat` probe in `extensions/agent/`, or
-  whichever path triggers the original error.
+- `Element/Mountain/Configuration/Generated/Rest/AgentDirectories.rs` and
+  `Element/Common/Configuration/Source/Domain/Agent/Directory/` policy rows.
+- The vendored VS Code prompt-location `stat` probe.
 
 ---
 
-## H. `Cocoon` `.storage` Move Out-of-Bundle 📦
+## H. FIDDEE Root Reconciliation (`Air` vs `Mountain`) 🫱
 
-The current `~/.fiddee/extensions/<id>/.storage/` location ties per-extension
-storage to the extension's own directory. Reinstalls or version bumps destroy
-it.
+`Mountain` owns `~/.fcd/` (lowercase dotfile). The `Air` background daemon uses
+`<config_dir>/Air/` for configuration and daemon state, and writes update
+backups and rollback targets to `<config_dir>/FIDDEE/` and
+`<data_local_dir>/FIDDEE/`, plus `~/.config/land/` and `~/.local/share/land/`.
 
-**Proposed:** move to `~/.fiddee/extensionData/<id>/.storage/`, parallel to the
-existing `extensionStorage` sibling. Storage then survives extension lifecycle
-events.
-
-**Migration:** one-shot scan on boot. For every
-`~/.fiddee/extensions/<id>/.storage/`, move to the new location if the target
-does not already exist.
-
-**Touches:**
-
-- `Element/Cocoon/Source/Services/Extension/Context.ts`.
-- New boot-time migration in `Cocoon`.
-
----
-
-## I. PostHog distinctId Unification 🆔
-
-Read `<app_data_dir>/<bundle>/machine-id.txt` and use it as the PostHog
-distinctId, so analytics see one identity per install. This avoids the
-divergence that today exists between:
-
-- `Mountain`'s `machineId` - a server-issued UUID, durable on disk.
-- `Sky`'s distinctId - `Sky`-issued, living in webview localStorage.
-
-**Touches:**
-
-- `Element/Sky/Source/Workbench/Electron/Post/Hog/Bridge.ts` (currently
-  generates and stores a fresh distinctId in localStorage).
-- Add a `MountainIPCInvoke({method: "system:machineId"})` call that returns
-  `machine-id.txt` content. Cache in localStorage so the round-trip happens
-  once.
-
----
-
-## J. FIDDEE Root Reconciliation (`Air` vs `Mountain`) 🫱
-
-`Mountain` owns `~/.fiddee/` (lowercase dotfile). The `Air` background daemon
-writes to `<config_dir>/FIDDEE/` (uppercase, under the OS config root, for
-example `~/Library/Application Support/FIDDEE/` on macOS).
-
-Two products, two roots. Cleanup recipes that target `~/.fiddee/` miss `Air`'s
+Two products, several roots. Cleanup recipes that target `~/.fcd/` miss `Air`'s
 state and vice versa.
 
 **Proposed:**
 
-- `Air` migrates to `~/.fiddee/air/` or `~/.fiddee/daemon/` so both processes
-  share one root.
+- `Air` migrates to `~/.fcd/air/` or `~/.fcd/daemon/` so both processes share
+  one root.
 - Alternatively, if `Air` needs the OS config dir specifically, such as for a
   system-service installation, `Mountain` also writes a pointer file under
   `<config_dir>/FIDDEE/` so cleanup tools find both roots from either entry
@@ -338,21 +299,31 @@ state and vice versa.
 
 **Touches:**
 
-- `Element/Air/Configuration/Source/Updates/Manager/UpdateManager.rs` (configured paths).
-- `Element/Air/Configuration/Source/Authentication/CredentialsStore.rs` (credentials store
-  path).
-- `Element/Air/Configuration/Source/Downloader/DownloadManager.rs` (cache directory).
+- `Element/Air/Configuration/Source/Updates/Manager/UpdateManager/Methods/Verify/CreateBackup.rs`
+  (configured backup roots).
+- `Element/Air/Configuration/Source/Updates/Manager/UpdateManager/Methods/Verify/RollbackToBackup.rs`
+  (restore roots).
+- `Element/Air/Configuration/Source/Authentication/CredentialsStore.rs`
+  (credentials store path).
+- `Element/Air/Configuration/Source/Downloader/DownloadManager/Methods/New/CurrentCacheDirectory.rs`
+  (cache directory).
+- `Element/Air/Configuration/Source/Binary/Support/State/DaemonStateFilePath.rs`
+  (daemon state path).
+- `Element/Air/Configuration/Source/Configuration/ConfigurationManager/Methods/Get/GetDefaultConfigPath.rs`
+  (default configuration path).
 - `Air`'s configuration file format - new schema version, which is option D's
   territory.
 
 ---
 
-## K. OS Keychain Enumeration 🔐
+## I. OS Keychain Enumeration 🔐
 
-[`Element/Mountain/Configuration/Source/Environment/Language/SecretProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/SecretProvider.rs)
-writes through the `keyring` crate, but `Land` does not enumerate the entries it
-creates. A complete uninstall requires either user-side commands or per-OS API
-enumeration:
+[`Element/Mountain/Configuration/Source/Environment/Language/SecretProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Environment/Language/SecretProvider.rs)
+writes through `keyring_core`, and
+`Element/Mountain/Configuration/Source/Environment/Language/SecretProvider/Keys_Path.rs`
+records key names in `~/.fcd/secrets.keys.json`. `Land` does not enumerate the
+keychain entries it creates. A complete uninstall requires either user-side
+commands or per-OS API enumeration:
 
 - `security delete-generic-password` (macOS).
 - `secret-tool clear` (Linux).
@@ -360,16 +331,16 @@ enumeration:
 
 **Proposed:**
 
-- Maintain a per-extension keychain-service-name registry in
-  `~/.fiddee/<profile>/data/secrets-index.json`, subject to option D's
-  versioning.
-- `fiddee --uninstall` from option F walks the index and removes each entry via
-  the platform keyring API.
+- `fiddee --uninstall` from option F reads `~/.fcd/secrets.keys.json` and
+  removes each entry through the platform keyring API.
+- Extend the index with the service name used for each extension so deletion
+  does not depend on re-deriving it.
 
 **Touches:**
 
-- `Element/Mountain/Configuration/Source/Environment/Language/SecretProvider.rs` (record service name
-  on every write).
+- `Element/Mountain/Configuration/Source/Environment/Language/SecretProvider.rs`
+  (record service name on every write).
+- `Element/Mountain/Configuration/Source/Environment/Language/SecretProvider/Keys_Path.rs`.
 - Option F, the self-uninstall implementation.
 
 ---
@@ -380,17 +351,14 @@ If we tackle these, the natural order is:
 
 1. **C** - log rotation, cheap and independent.
 2. **G** - foreign-tool probe tier-gate, cheap and independent.
-3. **I** - distinctId unification, cheap and independent.
-4. **A** - single product root, which unlocks B, C, D, and E.
-5. **B** - stable bundle identifier, which depends on A's migration tooling.
-6. **D** - versioned userdata schema, which depends on A for the canonical path.
-7. **E** - tier parity for every location, which depends on A.
-8. **F** - self-uninstall, which depends on A and ideally K.
-9. **J** - `Air` / `Mountain` root reconciliation, which depends on A for the
+3. **A** - single product root, which unlocks B, C, D, and E.
+4. **B** - stable bundle identifier, which depends on A's migration tooling.
+5. **D** - versioned userdata schema, which depends on A for the canonical path.
+6. **E** - tier parity for every location, which depends on A.
+7. **F** - self-uninstall, which depends on A and ideally I.
+8. **H** - `Air` / `Mountain` root reconciliation, which depends on A for the
    target shape.
-10. **K** - keychain enumeration, which can ship with F.
-11. **H** - `Cocoon` `.storage` move, which can happen any time and is trivially
-    additive.
+9. **I** - keychain enumeration, which can ship with F.
 
 ---
 
@@ -399,9 +367,9 @@ If we tackle these, the natural order is:
 Once option A lands, the versioning story becomes straightforward:
 
 1. **`.schema-version` markers** at the root of each owned tree:
-   `~/.fiddee/.schema-version`, `~/.fiddee/<profile>/data/.schema-version`, and
-   `~/.fiddee/<profile>/.machine-id-version`. Version-aware migrations run at
-   boot when the marker is missing or stale.
+   `~/.fcd/.schema-version`, `~/.fcd/<profile>/data/.schema-version`, and
+   `~/.fcd/<profile>/.machine-id-version`. Version-aware migrations run at boot
+   when the marker is missing or stale.
 2. **Per-document version fields** on every JSON file `Land` writes:
    `settings.json`, `keybindings.json`, `tasks.json`, `mcp.json`,
    `RecentlyOpened.json`, and every memento file. Add a top-level `_v` key.
@@ -421,7 +389,7 @@ across all four ownership domains.
 ## Related Documentation 📚
 
 - [`UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md) -
-  the `~/.fiddee/` tree, which is option A's target shape.
+  the `~/.fcd/` tree, which is option A's target shape.
 - [`PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md) -
   per-Element write-site inventory.
 - [`Cleanup.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Cleanup.md) -

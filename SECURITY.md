@@ -20,6 +20,21 @@ that your findings are addressed effectively and efficiently.
 > [Security@Editor.Land](mailto:Security@Editor.Land), never through a public
 > issue or pull request.
 
+---
+
+## Table of Contents 📑
+
+1. [Guiding Principles](#guiding-principles)
+2. [Scope of this Policy](#scope-of-this-policy)
+3. [Supported Versions](#supported-versions)
+4. [Reporting a Security Vulnerability](#reporting-a-security-vulnerability)
+5. [Our Vulnerability Management Process](#our-vulnerability-management-process)
+6. [Confidentiality](#confidentiality)
+7. [Scope Exclusions (What Not to Report Here)](#scope-exclusions-what-not-to-report-here)
+8. [Questions & Contact](#questions--contact)
+
+---
+
 ## Guiding Principles 🧭
 
 - **Proactive Security:** We strive to build security into our software from the
@@ -79,11 +94,11 @@ are not limited to):**
   filesystem (like `Mountain`'s FS handlers), ensuring that path inputs are
   properly sanitized.
 - **Insecure `IPC`/Communication:** For `Element`s involved in inter-process
-  communication (`Vine`, `Track`, `Echo`, `Mist`), vulnerabilities in the
-  protocol or handling of messages.
+  communication (`Vine`, `Mountain`'s `Track`, `Echo`, `Mist`), vulnerabilities
+  in the protocol or handling of messages.
 - **Sandbox Escapes:** For `Element`s designed to run untrusted code (like
-  `Cocoon` or a future `Grove`), vulnerabilities that allow code to escape its
-  intended sandbox.
+  `Cocoon` or `Grove`), vulnerabilities that allow code to escape its intended
+  sandbox.
 - **Authentication/Authorization Flaws:** If any `Element` implements access
   control mechanisms, flaws in these systems.
 - **Data Integrity Issues:** If an `Element` allows unauthorized modification of
@@ -94,7 +109,7 @@ are not limited to):**
 The categories above are not abstract. Each one maps to code you can open, and
 naming that code makes a report easier to route to the right maintainer.
 
-**[`Wind/Source/Preload.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Preload.ts)**
+**[`Element/Wind/Source/Preload.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Preload.ts)**
 
 ```ts
 const ipcRenderer = {
@@ -108,25 +123,33 @@ const ipcRenderer = {
 > This is the preload bridge a renderer-side `XSS` would reach first, so include
 > the channel name in any report against it.
 
-**[`Mountain/Source/FileSystem/FileExplorerViewProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/FileSystem/FileExplorerViewProvider.rs)**
+**[`Element/Mountain/Configuration/Source/FileSystem/Struct.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/FileSystem/Struct.rs)**
 
 ```rust
-impl Struct {
-	/// new.
-	pub fn New(AppicationHandle:AppHandle) -> Self { Self { AppicationHandle } }
+/// Native read-only tree-view provider for the workspace file explorer.
+pub struct Struct {
+	/// Tauri app handle used to reach the application runtime.
+	AppicationHandle:AppHandle,
+}
 ```
 
 > [!NOTE]
 >
-> These are the filesystem handlers meant by "`Mountain`'s FS handlers" above,
+> This is the workspace tree-view provider. The `file:*` handlers that back
+> `Mountain`'s FS operations live under
+> [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Native/FileSystem`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/IPC/WindServiceHandlers/Native/FileSystem),
 > where path traversal would surface.
 
-**[`Mountain/Source/IPC/Encryption/SecureChannel.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/Encryption/SecureChannel.rs)**
+**[`Element/Mountain/Configuration/Source/IPC/TauriIPCServer/Security/SecureMessageChannel.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/IPC/TauriIPCServer/Security/SecureMessageChannel.rs)**
 
 ```rust
-pub struct SecureMessageChannel {
-	encryption_key:LessSafeKey,
-	hmac_key:Vec<u8>,
+/// AES-256-GCM and HMAC-SHA256 channel for IPC messages.
+pub struct Struct {
+	/// AES-256-GCM key used to seal and open messages.
+	pub(in crate::IPC::TauriIPCServer) encryption_key:LessSafeKey,
+
+	/// 32-byte HMAC-SHA256 key used to authenticate ciphertext.
+	pub(in crate::IPC::TauriIPCServer) hmac_key:Vec<u8>,
 }
 ```
 
@@ -135,13 +158,48 @@ pub struct SecureMessageChannel {
 > The encrypted `IPC` channel carries an `AES-256-GCM` key and an `HMAC` key, so
 > report key handling and message forgery findings here.
 
-**[`Grove/Source/WASM/Runtime.rs`](https://github.com/CodeEditorLand/Grove/tree/Current/Source/WASM/Runtime.rs)**
+**[`Element/Grove/Configuration/Source/WASM/Engine/Runtime/Contract/WASMConfig.rs`](https://github.com/CodeEditorLand/Grove/tree/Current/Configuration/Source/WASM/Engine/Runtime/Contract/WASMConfig.rs)**
 
 ```rust
-pub struct WASMConfig {
+/// Configuration for the WASM runtime
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Struct {
+	/// Memory limit in MB for WASM modules
 	pub memory_limit_mb:u64,
+
+	/// Maximum execution time in milliseconds
 	pub max_execution_time_ms:u64,
+
+	/// Enable WASI (WebAssembly System Interface)
 	pub enable_wasi:bool,
+
+	/// Enable debugging support
+	pub enable_debug:bool,
+
+	/// Allow WASM modules to spawn threads
+	pub allow_threads:bool,
+
+	/// Allow WASM modules to access host memory
+	pub allow_host_memory:bool,
+
+	/// Enable fuel metering for execution limits
+	pub enable_fuel_metering:bool,
+
+	/// WASI preview1 capability grants; denied by default.
+	pub wasi_capabilities:WasiCapabilities,
+
+	/// Request lazy compilation (advisory: wasmtime 52 compiles eagerly).
+	pub lazy_compilation:bool,
+
+	/// Enable the engine-wide wasmtime compilation cache.
+	pub enable_cache:bool,
+
+	/// Directory for the wasmtime compilation cache. A relative path is
+	/// resolved against the process working directory.
+	pub cache_dir:Option<PathBuf>,
+
+	/// Optimize compiled code; `false` compiles at `OptLevel::None`.
+	pub optimized:bool,
 }
 ```
 
@@ -153,14 +211,14 @@ pub struct WASMConfig {
 > [!WARNING]
 >
 > Two names in the list above need care when you file. `Track` is not a separate
-> `Element`: it is
-> [`Mountain/Source/Track`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Track),
-> so route those reports to `Mountain`. `Grove` is no longer only planned work,
-> because
-> [`Grove/Source/Host`](https://github.com/CodeEditorLand/Grove/tree/Current/Source/Host)
+> `Element`: it is the dispatcher module at
+> [`Element/Mountain/Configuration/Source/Track`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Track),
+> so route those reports to `Mountain`. `Grove` is an active `Element`: its
+> [`Host`](https://github.com/CodeEditorLand/Grove/tree/Current/Configuration/Source/Host)
 > and
-> [`Grove/Source/WASM`](https://github.com/CodeEditorLand/Grove/tree/Current/Source/WASM)
-> already exist, so sandbox findings against it are in scope today.
+> [`WASM`](https://github.com/CodeEditorLand/Grove/tree/Current/Configuration/Source/WASM)
+> modules live under `Element/Grove/Configuration/Source`, so sandbox findings
+> against it are in scope.
 
 ## Supported Versions 🗂️
 

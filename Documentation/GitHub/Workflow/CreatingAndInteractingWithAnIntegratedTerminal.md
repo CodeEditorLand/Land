@@ -1,10 +1,5 @@
 # Workflow Example #7: Creating and Interacting with an Integrated Terminal
 
-> **Current-state note (2026-12-20):** `Cocoon` is the single-process vanilla
-> extension host from `Rest`; `Mountain` owns native PTY/terminal; `Wind`/`Sky`
-> route via Tauri `MountainIPCInvoke` + `sky://` events. Details below are
-> historical where they disagree.
-
 **Goal:**
 
 - An extension, or the user through a command, requests a new integrated
@@ -12,6 +7,12 @@
 - A native shell process is spawned, such as `bash` or `powershell`.
 - The shell's input and output are fully connected to a terminal UI component.
 - The terminal UI component is in the frontend, for example Xterm.js.
+
+> [!NOTE] `Cocoon` is the single-process `Node.js` host of the vanilla VS Code
+> extension host from `Rest`. `Mountain` owns native PTY and process management
+> through `TerminalProvider`; `Sky`'s `InstallProgressTerminalWorkSpace` bridge
+> renders the workbench terminal and forwards input to `Mountain`. `Wind`
+> supplies the `sky://terminal/*` event names.
 
 ---
 
@@ -33,39 +34,43 @@
 ```mermaid
 sequenceDiagram
     participant Src as Extension or User
-    participant Cocoon as Cocoon<br/>(Extension Host)
-    participant Mountain as Mountain<br/>(Native Backend)
+    participant Cocoon as Cocoon<br/>(Vanilla Extension Host)
+    participant Mountain as Mountain<br/>(TerminalProvider)
     participant PTY as PTY and Shell
-    participant Sky as Wind/Sky UI
+    participant Sky as Sky/Wind UI
 
     alt Extension request
         Src->>Cocoon: vscode.window.createTerminal()
-        Cocoon->>Mountain: $createTerminal gRPC request
+        Cocoon->>Mountain: Relay $createTerminal -> $terminal:create
+        Mountain->>Mountain: Track CreateTerminal effect
     else User command
-        Src->>Mountain: workbench.action.terminal.new<br/>Tauri command
+        Src->>Sky: workbench.action.terminal.new
+        Sky->>Mountain: MountainIPCInvoke localPty:createProcess
     end
-    Mountain->>Mountain: Allocate TerminalID<br/>openpty with portable-pty<br/>Spawn shell as PTY child
-    Mountain->>Mountain: Create TerminalStateDto<br/>Spawn Writer, Reader, Waiter tasks
-    Mountain->>Cocoon: $acceptTerminalOpened<br/>$acceptTerminalProcessId
+    Mountain->>Mountain: Allocate TerminalID<br/>resolve default shell profile<br/>openpty with portable-pty
+    Mountain->>PTY: Spawn shell as PTY child
+    Mountain->>Mountain: Create TerminalStateDto<br/>spawn input, output, exit tasks
+    Mountain->>Cocoon: $acceptDefaultProfile<br/>$acceptTerminalOpened<br/>$acceptTerminalProcessId
     Mountain->>Sky: Emit sky://terminal/create
 
     loop Shell output
-        PTY-->>Mountain: Reader Task reads stdout
+        PTY-->>Mountain: Output task reads master
         Mountain->>Cocoon: $acceptTerminalProcessData
         Mountain->>Sky: Emit sky://terminal/data
-        Sky->>Sky: xterm.write(data)
+        Sky->>Sky: Write to xterm instance
     end
 
     loop User input
         Src->>Sky: Type command
-        Sky->>Mountain: TauriInvoke mountain://terminal/send-text
-        Mountain->>PTY: Writer Task writes to PTY master
+        Sky->>Mountain: MountainIPCInvoke localPty:input / localPty:write
+        Mountain->>PTY: Input task writes to PTY master
     end
 
     alt Shell exits or user closes
-        PTY-->>Mountain: Waiter Task observes exit
+        PTY-->>Mountain: Exit task observes exit
         Mountain->>Cocoon: $acceptTerminalClosed
-        Mountain->>Sky: Emit close event
+        Mountain->>Sky: Emit sky://terminal/exit
+        Sky->>Sky: Dispose terminal instance
     end
 ```
 
@@ -73,20 +78,32 @@ sequenceDiagram
 
 ## Phase 1: Terminal Creation Request 📥
 
-`Cocoon` or `Wind` owns this phase.
+`Cocoon`, `Sky` and `Mountain` own this phase.
 
 1. **Request Origin.**
     - **Scenario A (Extension):**
         - An extension in `Cocoon` calls `vscode.window.createTerminal(...)`.
+        - The vanilla ext host sends `$createTerminal` through `MainContext`.
+        - `Cocoon`'s Relay
+          (`Element/Cocoon/Source/Protocol/Relay/Value/MethodTable.ts`) maps
+          `MainThreadTerminalServiceShape/$createTerminal` to `$terminal:create`
+          and forwards it to `Mountain`.
+        - `Mountain`'s Track terminal effect
+          (`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Terminal/CreateEffect.rs`)
+          builds the `CreateTerminal` call.
     - **Scenario B (User):**
-        - The user executes the `workbench.action.terminal.new` command.
-        - The command is run from the Command Palette in `Wind`.
+        - The user executes the `workbench.action.terminal.new` command in the
+          workbench.
+        - The workbench creates a `LocalPty` and invokes
+          `localPty:createProcess` through `MountainIPCInvoke`.
+        - `Mountain`'s terminal router
+          (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Native/Terminal/TerminalRouter.rs`)
+          dispatches the command.
     - **Result:**
-        - In both scenarios, the request is routed to `Mountain`'s
-          `TerminalProvider`.
-        - It arrives as an `ActionEffect`, `Common::terminal::CreateTerminal`.
-        - For the extension, this happens through a `$createTerminal` gRPC call.
-        - For the user, it is a Tauri command.
+        - In both scenarios, the request reaches `Mountain`'s
+          `TerminalProvider.CreateTerminal`.
+        - The extension path arrives through the Relay and Track effect; the
+          user path arrives through the Tauri IPC command.
 
 ---
 
@@ -94,137 +111,158 @@ sequenceDiagram
 
 `Mountain` owns this phase.
 
-2. [`TerminalProvider.CreateTerminal()`](https://github.com/CodeEditorLand/Mountain/blob/Current/Source/Environment/TerminalProvider.rs#L122)
-   (`Mountain`).
+2. **`TerminalProvider.CreateTerminal()`
+   (`Element/Mountain/Configuration/Source/Environment/Runtime/TerminalProvider/Contract/ImplTerminalProvider.rs`).**
     - **Action:** The `CreateTerminal` method is executed on the
       `MountainEnvironment`.
-    - It gets a new unique `TerminalID` from `AppState`.
-    - It determines the shell to launch. The shell comes from the request
-      options or the system default.
-    - **Crucial Step:** It uses the `portable-pty` crate to spawn a native
-      pseudo-terminal. The call is `PtySystem.openpty`. This creates a master
-      and slave PTY pair.
-    - It creates a `CommandBuilder` for the shell process, such as `bash`.
-    - **It spawns the shell process as a child of the PTY slave.** The shell now
-      believes it is talking to a real terminal.
-    - It creates a `TerminalStateDto` to hold all the information. The DTO holds
-      the `TerminalID`. It holds the OS process ID (`pid`) of the shell. It
-      holds clones of the PTY master's reader and writer handles.
+    - It gets a new unique terminal ID from `AppState`.
+    - It resolves the default shell profile through
+      `EnvironmentProvider::ResolveTerminalProfiles`:
+      `terminal.integrated.shell`,
+      `terminal.integrated.defaultProfile`/`profiles`, then platform defaults
+      (`pwsh` → `powershell` → `cmd`/`%COMSPEC%` on Windows, `$SHELL` → `bash` →
+      `zsh` → `fish` → `sh` elsewhere).
+    - It applies the resolved profile's `args` when the launch options carry
+      neither `shellPath` nor `shellArgs`.
+    - **Crucial Step:** It uses the `portable-pty` crate to open a native
+      pseudo-terminal (`openpty`), creating a master and slave pair.
+    - It builds a `CommandBuilder` for the shell process and spawns it as a
+      child of the PTY slave. The shell now believes it is talking to a real
+      terminal.
+    - It inherits the environment minus `VSCODE_*` and `ELECTRON_*` variables,
+      applies the registered `TerminalEnvironmentCollection` mutations, and sets
+      `TERM=xterm-256color` on Unix, `TERM_PROGRAM`, `COLORTERM=truecolor`,
+      shell-integration scripts and a per-terminal `VSCODE_NONCE`.
+    - It stores a `TerminalStateDto` in `AppState.ActiveTerminals` with the
+      terminal ID, the OS process ID (`pid`), and the PTY master's input, output
+      and lifecycle handles.
+    - It returns `{ id, name, pid }`.
 
 3. **I/O Task Spawning (`Mountain`).**
-    - **Action:** The handler spawns several `tokio` tasks to manage the
-      terminal's lifecycle.
-        - **Writer Task:**
-            - Creates a `tokio::mpsc` channel.
-            - The sender end of this channel is stored in the
-              `TerminalStateDto`.
-            - The task runs in a loop, waiting for messages on the receiver end.
-            - When it receives a string, it writes those bytes to the PTY
-              master's writer handle.
-            - This sends input to the shell.
-        - **Reader Task:**
-            - Runs in a loop, constantly reading from the PTY master's reader
-              handle.
-            - Whenever it receives data, the shell's output, it sends a
-              `$acceptTerminalProcessData` gRPC notification to `Cocoon`.
-            - The notification contains the `TerminalID` and the data string.
-        - **Waiter Task:**
-            - Awaits the termination of the child shell process.
-            - When the process exits, it sends a `$acceptTerminalClosed` gRPC
-              notification to `Cocoon`.
-            - It also cleans up the terminal's entry from `AppState`.
-    - The `TerminalStateDto` now contains the `mpsc` sender and the task
-      handles.
-    - It is stored in `AppState.ActiveTerminals`.
+    - **Action:** The handler spawns `tokio` tasks to manage the terminal's
+      lifecycle.
+        - **Input Task:** Owns the input channel; writes received bytes to the
+          PTY master's writer handle and sends them to the shell.
+        - **Output Task:** Reads the PTY master's reader handle. Each chunk is
+          fanned out to `Cocoon` as `$acceptTerminalProcessData` and to `Sky` as
+          `sky://terminal/data`, and is kept in a 64 KB replay buffer.
+        - **Exit Task:** Awaits the child shell process. On exit it removes the
+          terminal entry, drops the replay buffer, emits `sky://terminal/exit`
+          and sends `$acceptTerminalClosed` to `Cocoon`.
+    - The `TerminalStateDto` holds the input channel and task handles.
 
-4. **Initial Notifications (`Mountain` to `Cocoon` and `Sky`).**
-    - **Action:** The handler sends a `$acceptTerminalOpened` gRPC notification
-      to `Cocoon`.
-    - The notification includes the `TerminalID` and its name.
-    - Cocoon's notification handler adds the terminal to the `__terminals`
-      cache.
-    - It fires the `onDidOpenTerminal` event to any listening extensions.
-    - It also emits the same event to `Sky` through `AppHandle.emit`.
-    - The workbench UI can then register the new terminal entry.
-    - It also sends a `$acceptTerminalProcessId` notification.
-    - That notification provides the OS-level `pid`.
-    - Finally, it returns the creation details as the successful result of the
-      original request. The details are the ID, the name, and the PID.
+4. **Extension pseudoterminals (`Mountain`).**
+    - When the launch options mark an extension custom PTY terminal,
+      `CreateTerminal` allocates an id in `ExtensionTerminals` without spawning
+      a native PTY.
+    - It sends `$acceptTerminalOpened` with `extHostTerminalId`, calls
+      `$startExtensionTerminal` (request) so the extension's
+      `Pseudoterminal.open` runs, and emits `sky://terminal/create` with
+      `{ id, name, pid: 0, isExtensionTerminal: true, extHostTerminalId }`.
+    - Extension pseudoterminal input, resize and shutdown forward to the
+      extension host (`$acceptProcessInput`, `$acceptProcessResize`,
+      `$acceptProcessShutdown`, `$acceptTerminalClosed`, `$closeTerminal`)
+      rather than to a native PTY.
+
+5. **Initial Notifications (`Mountain` to `Cocoon` and `Sky`).**
+    - **Action:** The handler sends `$acceptDefaultProfile` with the resolved
+      default and automation profiles as `[{ path, args, name }, ...]`.
+    - It sends `$acceptTerminalOpened` with the terminal ID, its name and
+      `extHostTerminalId`, so the ext host resolves its terminal id before the
+      create RPC completes.
+    - It sends `$acceptTerminalProcessId` with the OS-level `pid`.
+    - It emits `sky://terminal/create` with
+      `{ id, name, pid, extHostTerminalId, isExtensionTerminal, shellIntegrationNonce }`;
+      the nonce lets `Sky` mark OSC 633 environment reports trusted.
+    - It returns the creation details as the successful result of the original
+      request: the ID, the name, and the PID.
 
 ---
 
 ## Phase 3: UI Rendering and State Sync 🖥️
 
-`Cocoon`, `Mountain`, `Wind`, and `Sky` own this phase.
+`Cocoon`, `Mountain`, `Sky` and `Wind` own this phase.
 
-5. **Cocoon Terminal Service**
-   ([`Element/Cocoon/Source/Services/`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Services/)).
-    - **Action:** The terminal service in `Cocoon` receives notifications from
-      `Mountain`.
-    - The notifications are `Opened`, `ProcessId`, and `Data`.
-    - It creates a local `Terminal` proxy object.
-    - The proxy represents the terminal to extensions.
-    - When it receives data, it fires the `onDidWriteData` event for that
-      specific terminal instance.
-    - This allows extensions to listen to a terminal's output.
+6. **Cocoon terminal reverse routes
+   (`Element/Cocoon/Source/Protocol/Reverse.ts`).**
+    - **Action:** `Cocoon` receives terminal notifications from `Mountain`.
+    - `Protocol/Reverse.ts` maps the terminal family to the vanilla
+      `ExtHostTerminalService`: `$acceptTerminalProcessData`,
+      `$acceptTerminalOpened`, `$acceptTerminalClosed`,
+      `$acceptTerminalProcessId`, `$acceptActiveTerminalChanged`,
+      `$acceptTerminalInteraction` and `$acceptDidExecuteCommand`.
+    - `$acceptTerminalProcessExit` maps to
+      `$acceptTerminalClosed(id, undefined, undefined)`.
+    - Shell-integration notifications map to `ExtHostTerminalShellIntegration`:
+      `$shellIntegrationChange`, `$cwdChange`, `$shellExecutionStart`,
+      `$shellExecutionEnd`, `$shellExecutionData` and `$shellEnvChange`.
+    - The ext host updates the terminal instance's data stream and exposes the
+      terminal lifecycle and shell-integration events to extensions.
 
-6. **`Mountain` to `Wind/Sky` Bridge.**
-    - **Action:** In addition to notifying `Cocoon`, `Mountain`'s Reader Task
-      from step 3 also needs to notify the frontend UI.
-    - It emits a Tauri event directly to `Sky`:
-      `AppHandle.emit("sky://terminal/data", { Id: TerminalID, Data: ... })`.
+7. **`Mountain` to `Sky` bridge.**
+    - **Action:** In addition to notifying `Cocoon`, `Mountain` emits the Tauri
+      event `sky://terminal/data` with `{ id, data }` for each output chunk.
+    - `sky://terminal/create` is emitted about 20 ms after spawn;
+      `localPty:start` re-emits it so a restored terminal sees process-ready
+      deterministically.
+    - On reattach, `Mountain` replays `sky://terminal/create` for every active
+      terminal
+      (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Dispatch/Sky/ReplayTerminals.rs`).
 
-7. **Terminal UI Component (`Wind/Sky`).**
-    - **Action:** A `Terminal` component in the UI listens for Tauri events.
-    - The component likely wraps Xterm.js.
-    - When it receives the `sky://terminal/create` event, it creates a new
-      Xterm.js instance.
-    - That event is triggered by the initial user action.
-    - When it receives a `sky://terminal/data` event, it finds the correct
-      Xterm.js instance by its `TerminalID`.
-    - It calls `xterm.write(data)`.
-    - The shell's output now appears in the UI.
+8. **Terminal UI bridge
+   (`Element/Sky/Source/Function/Sky/Bridge/InstallProgressTerminalWorkSpace.ts`).**
+    - **Action:** The bridge handles `sky://terminal/create`, `data`, `exit`,
+      `resize`, `show`, `hide` and `property-changed`.
+    - It relays every payload as a `cel:terminal:*` DOM event.
+    - When `__CEL_SERVICES__.Terminal.createTerminal` exists, it creates the
+      workbench terminal instance. Extension terminals use `extHostTerminalId`
+      and a `customPtyImplementation`; native extension terminals keep the
+      `localPty` path and reuse the already-spawned PTY.
+    - It maps the host terminal id to the workbench instance id.
+    - `TerminalData` writes to the workbench terminal; extension-terminal output
+      that arrives before `xterm.raw.write` exists is buffered per terminal and
+      flushed by a bounded 50 ms retry.
+    - `TerminalExit` disposes the instance and drops its buffer.
+    - `TerminalResize` relays `cel:terminal:resize`; `TerminalShow` and
+      `TerminalHide` execute `workbench.action.terminal.focus` and
+      `workbench.action.closePanel`.
 
 ---
 
 ## Phase 4: User Input ⌨️
 
-`Wind`, `Sky`, `Mountain`, and the shell own this phase.
+`Sky`, `Mountain`, and the shell own this phase.
 
-8. **Terminal UI Component (`Wind/Sky`).**
+9. **Terminal UI bridge (`Sky`).**
     - **Action:** The user types `ls -la` into the terminal UI.
-    - The Xterm.js instance captures these keystrokes.
-    - It uses its `onData` event handler to send the input string to the native
-      backend.
-    - It does this through a Tauri command:
-      `TauriInvoke("mountain://terminal/send-text", { Id: TerminalID, Text: "ls -la\r" })`.
+    - The workbench terminal captures the keystrokes.
+    - It sends the input through `MountainIPCInvoke` as `localPty:input` or
+      `localPty:write` (the native workbench path).
+    - Extension terminals with a `customPtyImplementation` send
+      `$acceptProcessInput` directly to `Cocoon`.
 
-9. **`track.rs` and `handlers/terminal/TerminalLogic.rs` (`Mountain`).**
-    - **Action:** The `mountain://terminal/send-text` command is dispatched to
-      `track`.
-    - `track` creates and runs the `Common::terminal::SendTextToTerminal`
-      effect.
-    - The `SendTextToTerminalLogic` handler is executed.
-    - It looks up the `TerminalStateDto` for the given `TerminalID` in
-      `AppState`.
-    - It sends the input string, `ls -la\r`, to the `mpsc` sender channel.
-    - That channel was stored in the `TerminalStateDto`.
+10. **`TerminalRouter` and `TerminalProvider.SendTextToTerminal` (`Mountain`).**
+    - **Action:** `localPty:input` and `localPty:write` are dispatched by
+      `TerminalRouter`.
+    - The router calls `TerminalProvider.SendTextToTerminal(id, text)`.
+    - The provider looks up the `TerminalStateDto` for the given terminal ID in
+      `AppState.ActiveTerminals`.
+    - It sends the input string, `ls -la\r`, to the input channel stored in the
+      state.
 
-10. **Writer Task (`Mountain`).**
-    - **Action:** The Writer Task from step 3 was waiting on its receiver.
-    - It immediately receives the string.
-    - It writes the bytes of the string to the PTY master's writer handle.
-    - The OS delivers this input to the waiting shell process.
+11. **Input Task (`Mountain`).**
+    - **Action:** The Input Task receives the string and writes its bytes to the
+      PTY master's writer handle.
+    - The OS delivers the input to the waiting shell process.
 
-11. **Shell Execution and Output Loop.**
-    - **Action:** The `bash` or `powershell` process receives the input.
-    - It executes the `ls -la` command.
-    - It writes the resulting directory listing to its `stdout`.
-    - This output is captured by the PTY slave and sent to the PTY master.
-    - The Reader Task from step 3 reads this output.
-    - The loop begins again from steps 6 and 7.
-    - The output data is sent to both `Cocoon` and the `Wind/Sky` UI.
-    - The user sees the command's output printed in their terminal.
+12. **Shell Execution and Output Loop.**
+    - **Action:** The `bash` or `powershell` process executes `ls -la`.
+    - It writes the directory listing to `stdout`.
+    - The PTY slave delivers the output to the PTY master.
+    - The Output Task reads it and sends it to both `Cocoon`
+      (`$acceptTerminalProcessData`) and `Sky` (`sky://terminal/data`).
+    - The loop returns to Phase 3; the user sees the command's output in the
+      terminal.
 
 ---
 
@@ -232,42 +270,58 @@ sequenceDiagram
 
 When a terminal closes, the shell exits or the user explicitly closes it.
 
-- The Waiter Task fires `$acceptTerminalClosed` to `Cocoon`.
-- `Cocoon` removes the terminal from the `__terminals` cache.
-- `Cocoon` fires the `onDidCloseTerminal` event.
-- `Mountain` also emits the closure to `Sky` through a Tauri event.
-- The workbench removes the terminal tab.
+- The Exit Task removes the terminal state, drops the replay buffer and sends
+  `$acceptTerminalClosed` to `Cocoon`.
+- `Cocoon`'s reverse route maps the notification to the ext host's
+  `onDidCloseTerminal` event.
+- `Mountain` emits `sky://terminal/exit` to `Sky`.
+- `Sky`'s bridge disposes the workbench terminal instance and the workbench
+  removes the terminal tab.
+- `DisposeTerminal` is idempotent: an unknown id returns success. It removes
+  state and drops the handle without awaiting process exit.
 
-The full lifecycle event set available to extensions is:
+The lifecycle event set available to extensions is:
 
-| Event                       | Trigger                                      |
-| --------------------------- | -------------------------------------------- |
-| `onDidOpenTerminal`         | `$acceptTerminalOpened` gRPC from `Mountain` |
-| `onDidCloseTerminal`        | `$acceptTerminalClosed` gRPC from `Mountain` |
-| `onDidChangeActiveTerminal` | Focus change notification from `Wind/Sky`    |
+| Event                                 | Trigger                                                |
+| ------------------------------------- | ------------------------------------------------------ |
+| `onDidOpenTerminal`                   | `$acceptTerminalOpened` from `Mountain`                |
+| `onDidCloseTerminal`                  | `$acceptTerminalClosed` / `$acceptTerminalProcessExit` |
+| `onDidChangeActiveTerminal`           | `$acceptActiveTerminalChanged` from the workbench      |
+| `onDidChangeTerminalShellIntegration` | `$shellIntegrationChange` from `Mountain`              |
+| `onDidStartTerminalShellExecution`    | `$shellExecutionStart` from `Mountain`                 |
+| `onDidEndTerminalShellExecution`      | `$shellExecutionEnd` from `Mountain`                   |
+| `onDidExecuteTerminalCommand`         | `$acceptExecutedTerminalCommand` after command end     |
 
 ---
 
 ## Phase 6: OSC 633 Shell Integration 🔌
 
 Modern shells emit OSC 633 escape sequences to signal command lifecycle
-boundaries. Land processes these sequences through the PTY Reader Task. Land
-routes them as IPC calls:
+boundaries. `Mountain` injects shell-integration scripts and a per-terminal
+`VSCODE_NONCE` when it spawns the shell. `Sky` scans `sky://terminal/data`
+chunks for `\x1b]633;` sequences and reports them to `Mountain`:
 
 ```text
-OSC 633 ; A          shell input line start (decoration marker)
-OSC 633 ; B          shell input line end (decoration marker)
+OSC 633 ; A          shell input line start (integration active)
+                         -> localPty:setShellIntegrationActive
+OSC 633 ; B          shell input line end
+                         -> localPty:setInteracted
 OSC 633 ; C          command start
-                         -> localPty:shellExecutionStart IPC
-                         -> Mountain stores in InflightExecution Map
-                         -> $acceptTerminalShellExecutionStart gRPC to Cocoon
+                         -> localPty:shellExecutionStart
+                         -> Mountain stores the in-flight execution
+                         -> $acceptTerminalShellExecutionStart to Cocoon
 OSC 633 ; D[;<exit>] command end
-                         -> localPty:shellExecutionEnd IPC
-                         -> $acceptTerminalShellExecutionEnd gRPC to Cocoon
-                         -> $acceptExecutedTerminalCommand gRPC to Cocoon
+                         -> localPty:shellExecutionEnd
+                         -> $acceptTerminalShellExecutionEnd to Cocoon
+                         -> $acceptExecutedTerminalCommand to Cocoon
 OSC 633 ; E;<line>   command line capture
-                         -> stored per-terminal in InflightExecution Map
-                           (associated with the next OSC 633 ; D flush)
+                         -> stored per-terminal in the in-flight execution
+                            (associated with the next OSC 633 ; D flush)
+OSC 633 ; P;cwd=...  current working directory
+                         -> localPty:setCwd
+OSC 633 ; EnvJson / EnvSingle* environment reports
+                         -> $shellEnvChange with isTrusted
+                            (true only when the nonce matches)
 ```
 
 Extension subscribers receive these events through:
@@ -276,6 +330,15 @@ Extension subscribers receive these events through:
 - `window.onDidEndTerminalShellExecution` - fires on OSC 633 ; D.
 - `window.onDidExecuteTerminalCommand` - fires after OSC 633 ; D with the
   captured command line and exit code.
+- `window.onDidChangeTerminalShellIntegration` - fires when shell integration
+  becomes available or changes state.
+
+`Sky`'s bridge also forwards shell-integration data during an in-flight
+execution to `Cocoon` as `$shellExecutionData`, and parses environment sequences
+into `$shellEnvChange`. `Mountain`'s `TerminalRouter` forwards
+`$acceptTerminalShellExecutionStart`, `$acceptTerminalShellExecutionEnd` and
+`$acceptExecutedTerminalCommand` to `Cocoon`; `Cocoon`'s reverse routes map them
+to `ExtHostTerminalShellIntegration`.
 
 ---
 

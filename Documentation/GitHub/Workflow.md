@@ -1,47 +1,110 @@
 # Land Project Architecture
 
-> **Current-state note (2026-12-20):** 17 Elements (no `Output`; `Rest` owns the
-> compiled VS Code tree; `Exchange` owns the export plane), `Cocoon`
-> single-process vanilla extension host, `Grove` Rust/WASM extension host,
-> `Wind` dropped its generated surface tree, `Sky` 10 shells + shared `CSP.ts`,
-> `Water`/`Maintain` own generation, PostHog decommissioned (OTLP-only), gRPC
-> loopback+token+optional TLS. Workflow pages below are historical where they
-> disagree.
-
 A high-level overview of the architecture and the core workflows that drive the
 application.
 
-The system is composed of four primary components:
+**Land** is composed of 17 Elements: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`,
+`Exchange`, `Grove`, `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`,
+`Vine`, `Water`, `Wind`, and `Worker`. `Rest` owns the compiled VS Code tree
+(the workbench bundle and `extensionHostProcess.js`); `Exchange` is the
+Element-agnostic export plane; `Grove` is the Rust/WASM extension host; `Water`
+and `Maintain` own generated trees and builds.
+
+The system is composed of these primary components:
 
 - **`Common`** (Rust crate):
     - The abstract core library.
     - Defines the architectural language of the application.
     - Defines traits, data structures, and DTOs.
-    - Defines a declarative Effect system.
+    - Defines a declarative effect system.
     - Has no knowledge of the final implementation.
 - **`Mountain`** (Rust application):
     - The native backend.
     - A Tauri application.
     - Implements the abstract traits from `Common`.
     - Manages the native OS interactions.
-    - Runs a gRPC server.
-    - Orchestrates the `Cocoon` sidecar process.
-- **`Wind`** and **`Sky`** (TypeScript UI):
-    - `Wind` is a re-implementation of the VS Code workbench services using
-      `Effect-TS`.
-    - `Wind` provides the application logic for the UI.
-    - `Sky` is the Astro-based UI layer.
-    - `Sky` renders the editor interface.
-    - `Sky` bridges Tauri events to the workbench through `SkyBridge`.
+    - Runs the Vine gRPC server.
+    - Owns native filesystem access.
+    - Spawns and supervises the `Cocoon` and `Air` sidecars.
+    - Dispatches commands and extension-host calls through its `Track`
+      dispatcher.
+- **`Rest`** (Rust compiler):
+    - Compiles the VS Code TypeScript tree with OXC.
+    - Owns the compiled workbench and `extensionHostProcess.js` output.
+    - Rewrites and polyfills the workbench (`FileProtocol`, `IPCRenderer`,
+      `Process`, and related shims).
+- **`Wind`** (TypeScript compatibility layer):
+    - The `Electron` → `Tauri` compatibility layer.
+    - Owns the route manifest in `Element/Wind/Source/Configuration/Route.ts`
+      and `Element/Wind/Source/Configuration/RouteCatalog.ts`, consumed by `Sky`
+      through `@codeeditorland/wind`.
+    - Provides the `window.vscode` preload shim and the Tauri-backed filesystem
+      provider.
+- **`Sky`** (TypeScript UI):
+    - The Astro-based UI layer with 10 shells and one shared `CSP.ts`.
+    - Renders the workbench loaded from `Rest`.
+    - Bridges Tauri events, commands, and `sky://` channels to the workbench
+      through `SkyBridge` (182 `sky://` channels in the generated
+      `SkyChannels.ts`).
 - **`Cocoon`** (TypeScript application):
-    - A Node.js sidecar process managed by `Mountain`.
-    - Runs extensions in a sandboxed environment.
-    - Provides a high-fidelity `vscode` API to extensions.
+    - The default single-process `Node.js` host of the vanilla VS Code
+      `extensionHostProcess.js` from `Rest` (`CocoonInProcess`).
+    - The `CocoonChild` (`LAND_EXTHOST_CHILD=1`), `WebWorker`, and `Stdio`
+      hosting variants remain available.
+    - Hosts the vanilla extension host over `RPCProtocol` / `MainContext` /
+      `ExtHostContext`.
+    - Relays `MainContext` calls to `Mountain` over Vine gRPC; reverse calls
+      from `Mountain` and `Sky` dispatch through `Protocol/Reverse.ts`.
+    - Reads its initialization payload from `LAND_INIT_DATA_FILE` when
+      `Mountain` supplies it.
+- **`Grove`** (Rust/WASM):
+    - The Rust/WASM extension host running extensions in a `Wasmtime` sandbox.
+    - Provides the `extension-host` capability; it is not a store.
+- **`Exchange`** (Rust):
+    - The Element-agnostic export plane.
+    - Scans each Element's Composite assembly as source, projects
+      `Composite::Vocabulary::Export::Export::Struct` records, resolves
+      `Requires`/`Provides`, and publishes the `Store::Interface::Export`
+      family.
+- **`Water`** (Rust):
+    - Emits `Mountain`'s `Configuration/Generated/Water/` tree and the `Vine`
+      and `Cocoon` `Configuration/Generated` trees.
+- **`Maintain`** (Rust CLI):
+    - Owns the build, update, and format CLI.
+    - Builds with `Maintain Build --Profile <name>` (profiles such as `debug`,
+      `debug-electron`, `production`, `release`, and the route profiles) and
+      selects one shell variant with `--Variant <name>`.
+    - Each Element keeps its own build and smoke scripts (`prepublishOnly.sh`,
+      and `Run.sh` where present).
+- **`Vine`** (Protocol):
+    - The gRPC protocol definitions and transport.
+    - Runs on loopback with a session token and optional TLS.
+- **`Echo`**, **`Mist`**, **`Air`**, **`Cache`**, **`SideCar`**, **`Worker`**:
+    - `Echo`: work-stealing scheduler.
+    - `Mist`: DNS isolation server.
+    - `Air`: background daemon.
+    - `Cache`: process-wide mmap and canonical-path caches.
+    - `SideCar`: vendored runtime manager.
+    - `Worker`: service worker.
 
 Communication between components:
 
-- `Mountain` and `Cocoon` communicate through gRPC.
-- `Mountain` and `Wind`/`Sky` communicate through Tauri Events and Commands.
+- `Mountain` and `Cocoon` communicate through Vine gRPC on loopback with a
+  session token and optional TLS. `Cocoon` relays `MainContext` calls to
+  `Mountain`'s `Vine.CocoonService/ProcessMountainRequest`, and `Mountain` sends
+  reverse requests to `Cocoon`'s `Vine.CocoonService` service.
+- `Mountain` and the `Wind`/`Sky` renderer communicate through Tauri events,
+  Tauri commands, `MountainIPCInvoke`, and `sky://` channels.
+- `Sky` renders the workbench owned by `Rest`; the workbench's main-thread calls
+  reach `Cocoon`'s extension host through `Mountain`'s relay and `Cocoon`'s
+  `Protocol/Reverse.ts` dispatcher.
+- Telemetry is OTLP-only and opt-in for development. `Mountain`, `Cocoon`, and
+  the renderer emit spans with Unix-epoch nanosecond timestamps.
+  `.env.Land.Telemetry` carries `Pipe` (default `http://127.0.0.1:4318`),
+  `Emit`, `Capture`, `Trace`, and `Record`; the overlay sets `Emit=false`,
+  `Capture=false`, `Trace=` (empty), and `Record=0`, while provider and `Cocoon`
+  fallbacks are `true`/`true`/`all` and Common's runtime loader falls back to
+  `false`/`false`. `Record` gates `Mountain`'s dev-log file sink.
 
 ---
 
@@ -60,16 +123,21 @@ Communication between components:
 ```mermaid
 graph TB
     User["User"]
-    UI["Wind / Sky<br/>TypeScript UI"]
+    UI["Sky + Wind<br/>TypeScript UI renderer"]
+    Rest["Rest<br/>compiled VS Code workbench"]
     Mtn["Mountain<br/>Rust native backend"]
-    Coc["Cocoon<br/>TypeScript extension host"]
+    Coc["Cocoon<br/>Node.js extension host"]
     Cmn["Common<br/>Rust abstract core"]
+    Water["Water / Maintain<br/>generation and build"]
 
     User --> UI
+    UI -->|renders| Rest
     UI -->|Tauri events and commands| Mtn
-    Mtn -->|Vine gRPC| Coc
-    Coc -->|Vine gRPC| Mtn
+    Mtn -->|Vine gRPC, loopback + token| Coc
+    Coc -->|Vine gRPC, loopback + token| Mtn
     Mtn -->|implements traits| Cmn
+    Water -.->|generates configuration| Mtn
+    Water -.->|generates configuration| Coc
 ```
 
 ---
@@ -78,19 +146,19 @@ graph TB
 
 Each workflow below is a step-by-step guide.
 
-| #   | Workflow                                                                                                           | Elements                                        | Description                                                                                                                                                                                                                                                                                                                                                                          |
-| --- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | [Application Startup and Handshake](Workflow/ApplicationStartupAndHandshake.md)                                    | `Mountain`, `Cocoon`, `Wind`, `Sky`             | Describes the complete end-to-end process of launching `Mountain`, spawning `Cocoon`, and establishing a stable, initialized state for both the UI and the extension host.                                                                                                                                                                                                           |
-| 2   | [Opening a File from the UI](Workflow/OpeningAFileFromTheUI.md)                                                    | `Wind`, `Sky`, `Mountain`                       | Details the flow from a user clicking a file in the explorer to the content being read from disk by `Mountain` and rendered in an editor by `Wind`.                                                                                                                                                                                                                                  |
-| 3   | [Invoking a Language Feature (Hover Provider)](Workflow/InvokingALanguageFeatureHoverProvider.md)                  | `Cocoon`, `Mountain`, `Wind`, `Sky`             | A key example of bi-directional communication. An extension in `Cocoon` registers a feature, `Mountain` orchestrates the request, and the result is displayed in the `Wind` UI.                                                                                                                                                                                                      |
-| 4   | [Saving a File with Save Participants](Workflow/SavingAFileWithSaveParticipants.md)                                | `Wind`, `Cocoon`, `Mountain`                    | Explains the advanced process of intercepting a save event. An extension in `Cocoon` may modify a file, for example for formatting, before `Mountain` writes it to disk.                                                                                                                                                                                                             |
-| 5   | [Executing a Command from the Command Palette](Workflow/ExecutingACommandFromTheCommandPalette.md)                 | `Wind`, `Sky`, `Mountain`, `Cocoon`             | Illustrates the unified command system. `Mountain`'s command registry dispatches execution to either a native Rust handler or a proxied command in `Cocoon`.                                                                                                                                                                                                                         |
-| 6   | [Creating and Interacting with a Webview Panel](Workflow/CreatingAndInteractingWithAWebviewPanel.md)               | `Cocoon`, `Mountain`, `Wind`, `Sky`             | Details the full lifecycle of extension-contributed UI. `Cocoon` requests a panel, `Mountain` manages the native webview window, and messages are proxied back and forth.                                                                                                                                                                                                            |
-| 7   | [Creating and Interacting with an Integrated Terminal](Workflow/CreatingAndInteractingWithAnIntegratedTerminal.md) | `Mountain`, `Wind`, `Sky`, `Cocoon`             | A deep dive into native process management. `Mountain` spawns a PTY process and streams its I/O to both the `Wind` frontend and the `Cocoon` extension host.                                                                                                                                                                                                                         |
-| 8   | [Source Control Management (SCM)](Workflow/SourceControlManagementSCM.md)                                          | `Cocoon`, `Mountain`, `Wind`, `Sky`             | Outlines how the built-in Git extension in `Cocoon` uses `Mountain` as a service to run native `git` commands and then populates the SCM view in the UI with the results.                                                                                                                                                                                                            |
-| 9   | [User Data Synchronization](Workflow/UserDataSynchronization.md)                                                   | `Wind`, `Sky`, `Cocoon`, `Mountain`             | Describes the end-to-end process of syncing user settings. It covers user authentication, fetching data from a remote store, performing a three-way merge, applying changes locally, and notifying all parts of the application.                                                                                                                                                     |
-| 10  | [Running Extension Tests](Workflow/RunningExtensionTests.md)                                                       | `Mountain`, `Cocoon`                            | Explains the Extension Development Host model. A second, isolated instance of the application is launched to run tests, with the test `Cocoon` instance remote-controlling the main UI.                                                                                                                                                                                              |
-| 11  | [Tier-Gated Implementation Selection](Workflow/TierGatedImplementationSelection.md)                                | `Maintain`, `Mountain`, `Cocoon`, `Wind`, `Sky` | Describes how `.env.Land` propagates through the build script into `Mountain`'s `build.rs`, `Cocoon`'s esbuild define map, and `Sky`'s Vite define map. Each capability with more than one viable implementation, such as gRPC versus native or JavaScript glob versus `globset`, lives in the codebase simultaneously and is selected at build time without duplicating call sites. |
+| #   | Workflow                                                                                                           | Elements                                        | Description                                                                                                                                                                                                                                |
+| --- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | [Application Startup and Handshake](Workflow/ApplicationStartupAndHandshake.md)                                    | `Mountain`, `Cocoon`, `Rest`, `Wind`, `Sky`     | Describes the complete end-to-end process of launching `Mountain`, spawning `Cocoon`, handshaking with the default in-process vanilla extension host, and establishing a stable, initialized state for both the UI and the extension host. |
+| 2   | [Opening a File from the UI](Workflow/OpeningAFileFromTheUI.md)                                                    | `Rest`, `Wind`, `Sky`, `Mountain`               | Details the flow from a user clicking a file in the workbench Explorer to the content being read from disk by `Mountain` and rendered in the editor.                                                                                       |
+| 3   | [Invoking a Language Feature (Hover Provider)](Workflow/InvokingALanguageFeatureHoverProvider.md)                  | `Cocoon`, `Mountain`, `Sky`, `Rest`             | A key example of bi-directional communication. An extension in `Cocoon` registers a provider through `MainContext`, `Mountain` orchestrates the request, and the result is displayed in the workbench UI.                                  |
+| 4   | [Saving a File with Save Participants](Workflow/SavingAFileWithSaveParticipants.md)                                | `Rest`, `Sky`, `Cocoon`, `Mountain`             | Explains the advanced process of intercepting a save event. An extension in `Cocoon` may modify a file, for example for formatting, before the document is written to disk.                                                                |
+| 5   | [Executing a Command from the Command Palette](Workflow/ExecutingACommandFromTheCommandPalette.md)                 | `Rest`, `Sky`, `Mountain`, `Cocoon`             | Illustrates the unified command system. `Mountain`'s command registry dispatches execution to a native Rust handler, a UI relay route, or a proxied command in `Cocoon`.                                                                   |
+| 6   | [Creating and Interacting with a Webview Panel](Workflow/CreatingAndInteractingWithAWebviewPanel.md)               | `Cocoon`, `Mountain`, `Sky`                     | Details the full lifecycle of extension-contributed UI. `Cocoon` requests a panel, `Mountain` manages the native webview window, and messages are proxied back and forth.                                                                  |
+| 7   | [Creating and Interacting with an Integrated Terminal](Workflow/CreatingAndInteractingWithAnIntegratedTerminal.md) | `Mountain`, `Sky`, `Cocoon`                     | A deep dive into native process management. `Mountain` spawns a PTY process and streams its I/O to both the `Sky` renderer and the `Cocoon` extension host.                                                                                |
+| 8   | [Source Control Management (SCM)](Workflow/SourceControlManagementSCM.md)                                          | `Cocoon`, `Mountain`, `Sky`                     | Outlines how the built-in Git extension in `Cocoon` runs `git`, how `Mountain` exposes its native git surface, and how `Sky`'s SCM bridge populates the view.                                                                              |
+| 9   | [User Data Synchronization](Workflow/UserDataSynchronization.md)                                                   | `Sky`, `Cocoon`, `Mountain`                     | Describes the current no-provider state of user data synchronization: the storage router and memento hydration, secret encryption and the limits of sync.                                                                                  |
+| 10  | [Running Extension Tests](Workflow/RunningExtensionTests.md)                                                       | `Mountain`, `Cocoon`, `Sky`                     | Explains the Testing API flow: `TestProvider` registers controllers, proxies `ExtHostTesting` runs, and `Sky` publishes test results back to `Cocoon`.                                                                                     |
+| 11  | [Tier-Gated Implementation Selection](Workflow/TierGatedImplementationSelection.md)                                | `Maintain`, `Wind`, `Cocoon`, `Mountain`, `Sky` | Describes tier gating across `Maintain`, `Wind`, `Cocoon`, `Mountain` and `Sky`: the capability table, generated `Tier.ts`, `BundlePlan`, `Rest Compile`/`Rest Bundle`, generated environment and tier routing.                            |
 
 ### Work in Progress (Documentation) 🚧
 

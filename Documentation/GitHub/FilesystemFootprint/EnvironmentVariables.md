@@ -1,31 +1,3 @@
-> [!IMPORTANT] **Current architecture (supersedes the details below).** Where
-> this document and the source disagree, the source wins.
->
-> - **17 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Exchange`,
->   `Grove`, `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`,
->   `Water`, `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the
->   compiled VS Code tree.
-> - **Cocoon**: single-process `Node.js` host of the vanilla VS Code
->   `extensionHostProcess.js` from `Rest` (`RPCProtocol` / `MainContext` /
->   `ExtHostContext`). No Effect-TS `vscode` shim and no child-process spawn
->   (`LAND_EXTHOST_CHILD` is gone).
-> - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
->   `extension-host` capability; not a store.
-> - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
->   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
->   locally).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 182 `sky://`
->   channels (excluded from CI for now).
-> - **Water**: emits Mountain's `Configuration/Generated/Water/` tree and the
->   Vine and Cocoon `Configuration/Generated` trees; `SurfaceTree::Elements()`
->   is empty at HEAD.
-> - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
->   `prepublishOnly.sh`.
-> - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
->   `PostHog*` variables or mentions below are historical and inert.
-> - **Vine** gRPC: loopback + token + optional TLS. **Builds**: single-Variant,
->   `Maintain Build --Variant <name>`.
-
 <table>
 	<tr>
 		<td align="left" valign="middle">
@@ -61,6 +33,21 @@ registry and lives here in filesystem-footprint terms.
 
 ---
 
+## Table of Contents 📑
+
+1. [Naming Convention](#naming-convention)
+2. [Path-Shaping Overrides](#path-shaping-overrides)
+3. [Extension-Host Storage and Init Data](#extension-host-storage-and-init-data)
+4. [Log Control](#log-control)
+5. [OTLP Telemetry](#otlp-telemetry)
+6. [Sky Workbench Gates](#sky-workbench-gates)
+7. [Tier-Gating Build Env](#tier-gating-build-env)
+8. [Bundle-Identifier-Shaping Build Env](#bundle-identifier-shaping-build-env)
+9. [Environment Snapshot at Boot](#environment-snapshot-at-boot)
+10. [Related Documentation](#related-documentation)
+
+---
+
 ## Naming Convention 📐
 
 Per
@@ -68,8 +55,11 @@ Per
 
 - **Single-word PascalCase verbs**, such as `Lodge`, `Extend`, `Record`,
   `Trace`, `Browser`, and `Electron`.
-- **No `LAND_` prefix.** Names describe what the variable does, not where it
-  comes from.
+- **No `LAND_` prefix** for the core knobs. Names describe what the variable
+  does, not where it comes from.
+- **Process-wiring exceptions** keep a `LAND_` prefix: `LAND_INIT_DATA_FILE`,
+  `LAND_STORAGE_HOME`, `LAND_LOGS_DIR`, `LAND_EXTHOST_SOCKET`,
+  `LAND_EXTENSION_DIRS`, `LAND_SHELL_INTEGRATION`, and `LAND_ORIG_ZDOTDIR`.
 - **External-daemon vars** from `Air` keep their conventional `AIR_LOG_*`
   SCREAMING_SNAKE_CASE prefix. The convention permits this because `Air` is an
   external tool.
@@ -79,12 +69,14 @@ Per
 
 ```mermaid
 graph TB
-    V[Env var] --> N{Single-word PascalCase verb}
-    N -->|Land-owned| P[No LAND_ prefix]
+    V[Env var] --> N{Land-owned knob?}
+    N -->|single-word| P[No LAND_ prefix]
+    N -->|process wiring| L[LAND_ prefixed]
     N -->|Air daemon| A[AIR_LOG_ SCREAMING_SNAKE_CASE]
     N -->|third-party| T[Standard upstream name]
     P --> R[Filesystem path shaping]
-    A --> L[Log volume]
+    L --> S[Init data, storage, socket]
+    A --> G[Log volume]
     T --> O[OS-provided root]
 ```
 
@@ -94,45 +86,136 @@ graph TB
 
 These redirect where `Land` reads or writes on disk.
 
-| Variable                        | Effect                                                                                                                             | Reader                                                                                                 | Default                                      |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------- |
-| `Lodge`                         | Override the user-extensions root, replacing `~/.fiddee/extensions/`.                                                              | `Binary/Extension/ScanPathConfigure.rs:200`, `ExtensionManagement/Scanner.rs::IsUserExtensionScanPath` | unset, falls back to `~/.fiddee/extensions/` |
-| `Extend`                        | Append extra extension scan paths. POSIX uses `:` as separator; Windows uses `;`.                                                  | `Binary/Extension/ScanPathConfigure.rs:245`                                                            | unset                                        |
-| `MountainDir`                   | Override the `Mountain` Element root for nested builds.                                                                            | `Maintain Build`                                                                                       | `Element/Mountain`                           |
-| `HOME` / `USERPROFILE`          | Fallback when `dirs::home_dir()` returns `None`. Last-resort home resolution.                                                      | `FiddeeRoot.rs:27`, `Utilities/UserdataDir.rs:25`, `IPC/DevLog/AppDataPrefix.rs:101`                   | OS-provided                                  |
-| `VSCODE_COCOON_GLOBAL_STORAGE`  | Override globalStorage root in `Cocoon`-side extension activation.                                                                 | `Cocoon/Source/Services/Extension/Context.ts:491`                                                      | `${FiddeeRoot()}/globalStorage`              |
-| `ZDOTDIR`                       | Overridden per integrated-terminal launch with the temp dir from `ShellIntegration.rs`. Original preserved in `LAND_ORIG_ZDOTDIR`. | `Environment/Terminal/ShellIntegration.rs`                                                             | user-set                                     |
-| `LAND_ORIG_ZDOTDIR`             | Preserves the user's original `ZDOTDIR` when `Land` overrides it for shell integration.                                            | `Environment/Terminal/ShellIntegration.rs`                                                             | set by `Land` at launch                      |
-| `LAND_SHELL_INTEGRATION_ACTIVE` | Marker that the shell-integration shim is loaded. Read by the in-shell script.                                                     | `Environment/Terminal/ShellIntegration.rs`                                                             | `1` when active                              |
-| `VSCODE_APP_ROOT`               | `Mountain` reads this to surface as `vscode.env.appRoot`.                                                                          | `Grove/Source/API/VSCode.rs:738`                                                                       | set by `Mountain` at boot                    |
-| `XDG_*` family                  | Linux-specific path roots respected by the `dirs` crate: `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, and `XDG_CACHE_HOME`.                 | `dirs` crate                                                                                           | freedesktop.org defaults                     |
-| `APPDATA` / `LOCALAPPDATA`      | Windows roots resolved by the `dirs` crate.                                                                                        | `dirs` crate                                                                                           | OS-provided                                  |
-| `TMPDIR`                        | macOS / Linux temp-dir override. Resolved by `std::env::temp_dir()`.                                                               | `Environment/Terminal/ShellIntegration.rs`, `IPC/DevLog/WriteToFile.rs`, `Cocoon` proto fallback       | `/tmp/` on Linux, per-user temp on macOS     |
+| Variable                        | Effect                                                                                                             | Reader                                                                                                                                                                                                                                                                                                                     | Default                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `Lodge`                         | Override the user-extensions root, replacing `~/.fcd/extensions/`.                                                 | `Element/Mountain/Configuration/Source/Binary/Host/Extension/ScanPathConfigure.rs`, `Element/Mountain/Configuration/Source/ExtensionManagement/Scanner/Scan/Directory/IsUserExtensionScanPath.rs`, `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/Extension/UserExtensionDirectory.rs` | unset, falls back to `~/.fcd/extensions/` |
+| `Extend`                        | Append extra extension scan paths. POSIX uses `:` as separator; Windows uses `;`.                                  | `Element/Mountain/Configuration/Source/Binary/Host/Extension/ScanPathConfigure.rs`                                                                                                                                                                                                                                         | unset                                     |
+| `Probe`                         | Add a development extensions path.                                                                                 | same reader                                                                                                                                                                                                                                                                                                                | unset                                     |
+| `Ship`                          | Replace the built-in extension source directory.                                                                   | same reader                                                                                                                                                                                                                                                                                                                | executable-relative probe chain           |
+| `Skip`                          | When `1` or `true`, skip all built-in extension scan paths; user, `Extend`, and `Probe` still run.                 | same reader                                                                                                                                                                                                                                                                                                                | unset                                     |
+| `MOUNTAIN_DIR`                  | Override the `Mountain` Element root for builds.                                                                   | `Element/Maintain/Configuration/Source/Build/Contract/Argument/Variable/Identity/DirEnvironmentVariable.rs`                                                                                                                                                                                                                | `Element/Mountain`                        |
+| `MOUNTAIN_BUNDLE_ID_PREFIX`     | Reverse-domain prefix of the generated bundle identifier.                                                          | `Element/Maintain/Configuration/Source/Build/Contract/Argument/Variable/Identity/PrefixEnvironmentVariable.rs`                                                                                                                                                                                                             | `land.editor.binary`                      |
+| `MOUNTAIN_ORIGINAL_BASE_NAME`   | Base product name segment in the generated identifier.                                                             | `Element/Maintain/Configuration/Source/Build/Contract/Argument/Variable/Identity/NameEnvironmentVariable.rs`                                                                                                                                                                                                               | `Mountain`                                |
+| `HOME` / `USERPROFILE`          | Fallback when `dirs::home_dir()` returns `None`. Last-resort home resolution.                                      | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/FiddeeRoot.rs`, `Element/Mountain/Configuration/Source/IPC/DevLog/Path/AppDataPrefix/DetectAppDataPrefix.rs`                                                                                                                          | OS-provided                               |
+| `VSCODE_APP_ROOT`               | `Mountain` reads this to surface as `vscode.env.appRoot`.                                                          | `Element/Grove/Configuration/Source/API/VSCode/ExtensionSurface/Environment/Methods/Identity/AppRoot.rs`                                                                                                                                                                                                                   | set by `Mountain` at boot                 |
+| `ZDOTDIR`                       | Overridden per zsh terminal launch with the temp dir from `Compute.rs`. Original preserved in `LAND_ORIG_ZDOTDIR`. | `Element/Mountain/Configuration/Source/Environment/Runtime/Terminal/Computation/Compute.rs`                                                                                                                                                                                                                                | user-set                                  |
+| `LAND_ORIG_ZDOTDIR`             | Preserves the user's original `ZDOTDIR` when `Land` overrides it for shell integration.                            | `Element/Mountain/Configuration/Source/Environment/Runtime/Terminal/ZSHrc.sh`                                                                                                                                                                                                                                              | set by `Land` at launch                   |
+| `VSCODE_SHELL_INTEGRATION`      | Set to `1` for an integrated terminal whose shell loads the integration scripts.                                   | `Element/Mountain/scripts/shell-integration/`                                                                                                                                                                                                                                                                              | set by `Land` at launch                   |
+| `LAND_SHELL_INTEGRATION`        | When `0`, disables shell-integration injection entirely.                                                           | `Element/Mountain/Configuration/Source/Environment/Runtime/Terminal/Computation/Compute.rs`                                                                                                                                                                                                                                | unset, enabled                            |
+| `LAND_SHELL_INTEGRATION_ACTIVE` | Guard set by the shell-integration scripts to prevent recursive sourcing.                                          | `Element/Mountain/scripts/shell-integration/`                                                                                                                                                                                                                                                                              | `1` when active                           |
+| `XDG_*` family                  | Linux-specific path roots respected by the `dirs` crate: `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, and `XDG_CACHE_HOME`. | `dirs` crate                                                                                                                                                                                                                                                                                                               | freedesktop.org defaults                  |
+| `APPDATA` / `LOCALAPPDATA`      | Windows roots resolved by the `dirs` crate.                                                                        | `dirs` crate                                                                                                                                                                                                                                                                                                               | OS-provided                               |
+| `TMPDIR`                        | macOS / Linux temp-dir override. Resolved by `std::env::temp_dir()`.                                               | `Element/Mountain/Configuration/Source/Environment/Runtime/Terminal/Computation/Compute.rs`, `Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs`, `Element/Cocoon/Source/Protocol/InitData/Function/Product/BuildInitData.ts`                                                       | `/tmp/` on Linux, per-user temp on macOS  |
+
+---
+
+## Extension-Host Storage and Init Data 📦
+
+`Mountain` launches `Cocoon` as a single-process `Node.js` host and passes the
+extension-host storage and log roots through the init data.
+
+| Variable              | Effect                                                                                                   | Reader                                                                                                                                                     | Default                           |
+| --------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| `LAND_INIT_DATA_FILE` | Path to the init-data JSON `Mountain` supplies; when readable, `Cocoon` uses it instead of synthesizing. | `Element/Cocoon/Source/Protocol/InitData/Function/Product/ReadInitDataFile.ts` and `.../BuildInitData.ts`                                                  | unset; `Cocoon` synthesizes       |
+| `LAND_STORAGE_HOME`   | Fallback storage root for `globalStorage` and `workspaceStorage` when the init-data file is absent.      | `Element/Cocoon/Source/Protocol/InitData/Function/Product/BuildInitData.ts`                                                                                | `<tmp>/land-exthost-storage`      |
+| `LAND_LOGS_DIR`       | Fallback log root when the init-data file is absent.                                                     | same producer                                                                                                                                              | `<tmp>/land-exthost-logs`         |
+| `LAND_EXTHOST_SOCKET` | Extension-host IPC endpoint: Unix socket under `temp_dir` or a Windows named pipe.                       | `Element/Cocoon/Source/Protocol/Socket.ts` and `Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Launch/BuildCocoonEnvironment.rs` | set by `Mountain` per session     |
+| `LAND_EXTENSION_DIRS` | Comma-separated extension roots for the fallback init-data scanner.                                      | `Element/Cocoon/Source/Protocol/InitData.ts`                                                                                                               | unset; resolved from the app root |
 
 ---
 
 ## Log Control 🪵
 
-| Variable       | Effect                                                                                                             | Reader                                                    | Default            |
-| -------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- | ------------------ |
-| `Record`       | Gates whether `IPC/DevLog/WriteToFile.rs` writes to disk at all. Values `1`, `true`, `yes`, and `on` mean enabled. | `IPC/DevLog/*`                                            | unset, off         |
-| `Trace`        | Comma-separated tag filter for dev-log emission. Indirectly controls log volume and therefore log file size.       | `IPC/DevLog/*`                                            | unset, meaning all |
-| `AIR_LOG_FILE` | Daemon log file path. SCREAMING_SNAKE_CASE because `Air` is an external tool.                                      | `Air/Source/Initialize/Configure/Log/ConfigureLog.rs:126` | unset              |
-| `AIR_LOG_DIR`  | Daemon log directory.                                                                                              | `Air/Source/Initialize/Command/HandleCommand.rs:393`      | unset              |
-| `AIR_LOG_JSON` | Switch daemon log format to JSON.                                                                                  | `Air/Source/Initialize/Configure/Log/ConfigureLog.rs:104` | unset, text        |
+| Variable       | Effect                                                                                                             | Reader                                                                                             | Default         |
+| -------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- | --------------- |
+| `Record`       | Gates whether `WriteToFile` writes the Mountain dev log to disk. Values `1`, `true`, `yes`, and `on` mean enabled. | `Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/FileSinkEnabled.rs`             | unset, off      |
+| `Trace`        | Comma-separated tag filter for dev-log emission. Indirectly controls log volume and therefore log file size.       | `Element/Common/Configuration/Source/Domain/Probe/Environment/Diagnostics/Trace/Variable_Trace.rs` | unset, tag-free |
+| `AIR_LOG_FILE` | Daemon log file path. SCREAMING_SNAKE_CASE because `Air` is an external tool.                                      | `Element/Air/Configuration/Source/Binary/Support/Logging/ResolveLoggingSettings.rs`                | unset           |
+| `AIR_LOG_DIR`  | Daemon log directory.                                                                                              | same reader                                                                                        | unset           |
+| `AIR_LOG_JSON` | Switch daemon log format to JSON.                                                                                  | same reader                                                                                        | unset, text     |
 
 ### Recommended `Trace=` for filesystem-relevant traces 📐
 
 ```text
-Trace=ipc,grpc,extensions,storage,vfs,lifecycle,breaker,tree-view,mountain-client
+Trace=lifecycle,ipc,extensions,storage,storage-verbose,terminal,workspaces,workspaces-verbose,filewatcher
 ```
 
-- Drops roughly 97 percent of `*-verbose` volume.
-- Keeps the storage, vfs, and lifecycle events needed to diagnose filesystem
-  issues.
+- Drops the `*-verbose` volume for tags not listed.
+- Keeps the storage, workspace, and lifecycle events needed to diagnose
+  filesystem issues.
 - See section `Trace` of
   [`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EnvironmentVariables.md)
   for the full tag list.
+
+---
+
+## OTLP Telemetry 📈
+
+Telemetry is OTLP-only and dev opt-in. The keys live in `.env.Land.Telemetry`
+and `.env.Land.Production.Telemetry`. The checked-in overlay sets
+`Pipe=http://127.0.0.1:4318`, `Emit=false`, `Capture=false`, `Trace=` (empty),
+and `Record=0`, so nothing is exported until a developer opts in.
+
+| Variable  | Effect                                                                                                                 | Reader                                                                                                                                                                                                                    | Default                                      |
+| --------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `Pipe`    | OTLP HTTP collector endpoint; spans POST to `<Pipe>/v1/traces`.                                                        | `Element/Common/Configuration/Source/Communication/Telemetry/Configuration/Load.rs`, `Element/Cocoon/Source/Telemetry/Configuration/Function/ReadConfiguration.ts`, `Element/Sky/Source/Workbench/Electron/OTELBridge.ts` | `http://127.0.0.1:4318`                      |
+| `Emit`    | OTLP exporter toggle. `false` disables the exporter side only.                                                         | same readers                                                                                                                                                                                                              | `false` in the overlay; code fallback `true` |
+| `Capture` | Master telemetry kill switch. `false` stops OTLP everywhere.                                                           | same readers, plus `Element/Sky/Source/Workbench/Electron/OTELBridge.ts`                                                                                                                                                  | `false` in the overlay; code fallback `true` |
+| `Trace`   | Span / element filter. Comma-separated tag list, or `all`.                                                             | `Element/Mountain/Configuration/Source/Diagnostics/Gate/TelemetryEnabled.rs`, `Element/Wind/Source/Configuration/Defines.ts`                                                                                              | empty in the overlay; code fallback `all`    |
+| `Record`  | Gates Mountain's on-disk dev log (the dev-log file sink); it is not an OTLP payload mirror. `1` enables the file sink. | `Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/FileSinkEnabled.rs`                                                                                                                                    | `0`                                          |
+
+Code fallback defaults, when a reader sees no environment value:
+
+- The TypeScript telemetry readers default `Emit=true`, `Capture=true`, and
+  `Trace=all`, with `Pipe` at the loopback collector.
+- `Cocoon` reads `Emit` and `Capture` with fallback `true`, then disables both
+  when `NODE_ENV=production`.
+- `Wind`'s define table defaults `Capture` and `Emit` to `true`, `Trace` to
+  `all`, and `Pipe` to the loopback collector.
+- `Sky`'s OTLP bridge only runs in development builds and requires both
+  `Capture` and `Emit` to equal `"true"`.
+- `Common::Communication::Telemetry::Configuration` reads `Capture` and `Emit`
+  with fallback `false` in the Rust runtime.
+
+Span timestamps are Unix-epoch nanoseconds.
+
+---
+
+## Sky Workbench Gates 🌌
+
+Build-time env via `import.meta.env`, baked into the bundle by `Vite`'s
+`define`.
+
+- A few of these are also persisted as localStorage keys with the same name.
+- The env value is the **default**.
+- The localStorage value overrides it.
+
+| Variable  | Effect                                                                                                        | Reader                                                                                                                                                                                                                                                        |
+| --------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Disable` | UI-fix toggle. Surfaces both as `import.meta.env.Disable` at build time and as a localStorage key at runtime. | `Element/Sky/Source/Workbench/Bundled/Electron/Entry.ts`, `Element/Sky/Source/Function/Sky/Bridge/Function/InstallSkyBridge.ts`, `Element/Sky/Source/Function/SmokeTest/Auto/Diagnose/Input.ts`, `Element/Sky/Source/Workbench/Bundled/Electron/Layout.astro` |
+| `Smoke`   | Sticky smoke-test gate. Surfaces both as env and localStorage key.                                            | `Element/Sky/Source/Function/SmokeTest/Run/Command/Catalog/Smoke/Test.ts`                                                                                                                                                                                     |
+| `Render`  | `Sky` workbench render gate. `false` means bootstrap exits before rendering.                                  | `Element/Sky/Source/Workbench/Electron/Bootstrap.ts`                                                                                                                                                                                                          |
+
+---
+
+## Tier-Gating Build Env 🎚️
+
+Subset of the broader tier system that touches paths, logs, or storage routing.
+See section Tier of
+[`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EnvironmentVariables.md)
+for the full catalog.
+
+| Variable                    | Path or log effect                                                                                                                                                                         | Default       |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- |
+| `TierIPC`                   | `Mountain` / `NodeDeferred` / `Node` routes per-extension storage writes through different bridges.                                                                                        | `Mountain`    |
+| `TierStorage`               | `Mountain` or `Node` selects where storage-provider writes are served.                                                                                                                     | `Mountain`    |
+| `TierCommandEventBroadcast` | `On` / `Off` controls whether extension-host-originated `executeCommand` calls dual-emit `$acceptCommandExecuted`. Off-default means less log noise and smaller `WKWebView` storage churn. | `Off`         |
+| `TierTelemetry`             | `Synchronous`, `Batched`, or `Off` selects the telemetry transport.                                                                                                                        | `Synchronous` |
+
+The generated defaults live in
+`Element/Mountain/Configuration/Generated/Rest/Environment.rs`; the
+command-broadcast branch lives in
+`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Commands.rs`.
 
 ---
 
@@ -142,93 +225,56 @@ These change the `Maintain` bundle identifier, the long
 `land.editor.binary....mountain` string that is the leaf of every per-bundle
 path. They are read at **build time only**, not at runtime.
 
-| Variable          | Affects bundle identifier?      | Reader                                                            |
-| ----------------- | ------------------------------- | ----------------------------------------------------------------- |
-| `Browser`         | yes, adds `.browser.`           | `Output/Source/ESBuild.ts`, `Maintain` bundle-identifier composer |
-| `Electron`        | yes, adds `.electron.`          | `Output/Source/ESBuild.ts`                                        |
-| `Clean`           | yes, adds `.clean.`             | `Output/Source/ESBuild.ts`, `Wind/Source/ESBuild.ts`              |
-| `Dependency`      | yes, adds `.dependency.<name>.` | `Output/Source/ESBuild.ts:9`                                      |
-| `Level`           | yes, adds `.<level>.`           | `Output/Source/ESBuild.ts:11`                                     |
-| `Compiler`        | yes, adds `.<compiler>.`        | `Output/Source/ESBuild/Output.js:5`                               |
-| `Meta`            | no, build-only flag             | `Wind/Source/ESBuild.ts:5`, `Output/Source/ESBuild.ts:13`         |
-| `NODE_ENV`        | no, build-only flag             | `Wind/Source/ESBuild.ts:8`, `Output/Source/ESBuild.ts:16`         |
-| `TAURI_ENV_DEBUG` | no, build-only flag             | `Wind/Source/ESBuild.ts:9`, `Output/Source/ESBuild.ts:17`         |
+| Variable                      | Affects bundle identifier?           | Reader                                                                                                          |
+| ----------------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `Browser`                     | yes, adds `.browser.`                | `Element/Maintain/Configuration/Source/Build/Contract/Argument/Variable/Flavour/BrowserEnvironmentVariable.rs`  |
+| `Bundle`                      | yes, adds `.bundle.`                 | `Element/Maintain/Configuration/Source/Build/Contract/Argument/Variable/Flavour/BundleEnvironmentVariable.rs`   |
+| `Clean`                       | yes, adds `.clean.`                  | `Element/Maintain/Configuration/Source/Build/Contract/Argument/Variable/Flavour/CleanEnvironmentVariable.rs`    |
+| `Compile`                     | yes, adds `.compile.`                | `Element/Maintain/Configuration/Source/Build/Contract/Argument/Variable/Flavour/CompileEnvironmentVariable.rs`  |
+| `Debug`                       | yes, adds `.debug.`                  | `Element/Maintain/Configuration/Source/Build/Contract/Argument/Variable/Flavour/DebugEnvironmentVariable.rs`    |
+| `Electron`                    | yes, adds `.electron.profile.`       | `Element/Maintain/Configuration/Source/Build/Contract/Argument/Variable/Flavour/ElectronEnvironmentVariable.rs` |
+| `Mountain`                    | yes, adds `.mountain.profile.`       | `Element/Maintain/Configuration/Source/Build/Contract/Argument/Variable/Flavour/MountainEnvironmentVariable.rs` |
+| `Dependency`                  | yes, adds `.dependency.<name>.`      | `Element/Maintain/Configuration/Source/Build/Contract/Argument/Variable/Build/DependencyEnvironmentVariable.rs` |
+| `NODE_ENV`                    | yes, adds `.<env>.node.environment.` | `Element/Maintain/Configuration/Source/Build/Contract/Argument/Variable/Node/NodeEnvironmentVariable.rs`        |
+| `NODE_VERSION`                | yes, adds `.node.<version>.`         | `Element/Maintain/Configuration/Source/Build/Contract/Argument/Variable/Node/NodeVersionEnvironmentVariable.rs` |
+| `Compiler`                    | yes, adds `.<compiler>.compiler.`    | `Element/Maintain/Configuration/Source/Build/Contract/Argument/Variable/Build/CompilerEnvironmentVariable.rs`   |
+| `MOUNTAIN_DIR`                | no, build directory only             | `Element/Maintain/Configuration/Source/Build/Contract/Argument/Variable/Identity/DirEnvironmentVariable.rs`     |
+| `MOUNTAIN_ORIGINAL_BASE_NAME` | yes, final name segment              | `Element/Maintain/Configuration/Source/Build/Contract/Argument/Variable/Identity/NameEnvironmentVariable.rs`    |
+| `MOUNTAIN_BUNDLE_ID_PREFIX`   | yes, identifier prefix               | `Element/Maintain/Configuration/Source/Build/Contract/Argument/Variable/Identity/PrefixEnvironmentVariable.rs`  |
 
-Cleanup recipes that target `*land.editor*` cover every profile naturally. There
+The identifier is composed in
+`Element/Maintain/Configuration/Source/Build/Transaction/Process.rs`. Cleanup
+recipes that target `land.editor.binary*` cover every profile naturally. There
 is no need to enumerate per-variable.
 
----
-
-## Webview localStorage Growth (PostHog Telemetry) 📈
-
-Build-time env baked into the bundle via `Vite`'s `define`. It affects how much
-data `Sky` writes into the OS-managed webview storage tree:
-
-- `Library/WebKit/<bundle>/` on macOS.
-- `~/.local/share/<bundle>/` on Linux.
-- `%LOCALAPPDATA%\<bundle>\EBWebView\` on Windows.
-
-| Variable    | Effect on storage growth                                                               | Reader                                                                               |
-| ----------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `Authorize` | API key gates PostHog ingest. Off means no events queued.                              | `Sky/Workbench/Electron/Post/Hog/Bridge.ts:27`                                       |
-| `Beam`      | PostHog endpoint host. Off means batches sit in the localStorage queue.                | `Sky/Workbench/Electron/Post/Hog/Bridge.ts:30`                                       |
-| `Capture`   | Master enable / disable. `false` means no events captured.                             | `Sky/Workbench/Electron/Post/Hog/Bridge.ts:38`, `Output/Source/ESBuild/Output.js:71` |
-| `Report`    | Send-or-store toggle. `false` means events held in localStorage.                       | `Sky/Workbench/Electron/Post/Hog/Bridge.ts:42`, `Output/Source/ESBuild/Output.js:72` |
-| `Throttle`  | Per-second throttle, default `5`. Lower means less localStorage churn.                 | `Sky/Workbench/Electron/Post/Hog/Bridge.ts:49`                                       |
-| `Buffer`    | Batch window in ms, default `3000`. Larger means fewer and larger localStorage writes. | `Sky/Workbench/Electron/Post/Hog/Bridge.ts:52`                                       |
-| `Batch`     | Max events per batch, default `20`.                                                    | `Sky/Workbench/Electron/Post/Hog/Bridge.ts:54`                                       |
-| `Brand`     | PostHog project name string baked into events.                                         | `Sky/Workbench/Electron/Post/Hog/Bridge.ts:57`                                       |
-| `Cap`       | Max queue depth, default `7`. Caps localStorage usage at roughly 7 batches.            | `Sky/Workbench/Electron/Post/Hog/Bridge.ts:230`                                      |
-| `Replay`    | Session-replay capture toggle. `true` means significantly larger payloads.             | `Sky/Workbench/Electron/Post/Hog/Bridge.ts:109`                                      |
-| `Ask`       | User-feedback request toggle. `true` adds queued requests to localStorage.             | `Sky/Workbench/Electron/Post/Hog/Bridge.ts:113`                                      |
-
----
-
-## Sky Workbench Gates (localStorage / build-time) 🌌
-
-Build-time env via `import.meta.env`, baked into the bundle by `Vite`'s
-`define`.
-
-- A few of these are also persisted as localStorage keys with the same name.
-- The env value is the **default**.
-- The localStorage value overrides it.
-
-| Variable  | Effect                                                                                                        | Reader                                                                                                                                             |
-| --------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Disable` | UI-fix toggle. Surfaces both as `import.meta.env.Disable` at build time and as a localStorage key at runtime. | `Workbench/Bundled/Electron/Entry.ts`, `Sky/Bridge.ts`, `Sky/Function/SmokeTest/Auto/Diagnose/Input.ts`, `Workbench/Bundled/Electron/Layout.astro` |
-| `Smoke`   | Sticky smoke-test gate. Surfaces both as env and localStorage key.                                            | `Sky/Function/SmokeTest/Run/Command/Catalog/Smoke/Test.ts`                                                                                         |
-| `Render`  | `Sky` workbench render gate. `false` means bootstrap exits before rendering.                                  | `Sky/Workbench/Electron/Bootstrap.ts:34`                                                                                                           |
-
----
-
-## Tier-Gating Build Env 🎚️
-
-Subset of the broader tier system that touches paths. See section Tier of
-[`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EnvironmentVariables.md)
-for the full catalog.
-
-| Variable                    | Path effect                                                                                                                                                                                | Default    |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
-| `TierIPC`                   | `Mountain` / `NodeDeferred` / `Node` routes per-extension storage writes via different bridges.                                                                                            | `Mountain` |
-| `TierCommandEventBroadcast` | `On` / `Off` controls whether extension-host-originated `executeCommand` calls dual-emit `$acceptCommandExecuted`. Off-default means less log noise and smaller `WKWebView` storage churn. | `Off`      |
+`Compiler` defaults to `Rest`: the current build pipeline is `Rest Compile`
+(`OXC`) plus `Rest Bundle` (`Rolldown`); Cocoon builds through that path.
 
 ---
 
 ## Environment Snapshot at Boot 📸
 
-`Element/Mountain/Configuration/Source/LandFixTier.rs` logs the active tier values at boot.
-For filesystem debugging, run with the recommended profile:
+`Element/Mountain/Configuration/Source/LandFixTier.rs` logs the active tier
+values at boot through `LogResolvedTiers`, called from
+`Element/Mountain/Configuration/Source/Binary/Main/Entry/Parse/Run.rs`.
+`Maintain Build` accepts both `--Profile <name>` for a named build profile and
+`--Variant <name>` for a single shell variant. For filesystem debugging, run
+with the recommended environment:
 
 ```bash
 export DisableUIFixes=true \
-	Trace=ipc,grpc,extensions,storage,vfs,lifecycle,breaker,tree-view,mountain-client \
+	Trace=lifecycle,ipc,extensions,storage,storage-verbose,terminal,workspaces,workspaces-verbose,filewatcher \
 	Record=1 Disable=false Inspect=1 DebugServer=both
-Maintain Build --Profile debug-electron-bundled
+Maintain Build --Variant Mountain
 ```
 
-- `Record=1` plus `Trace=...` produces roughly 5 to 50 MB of session logs at
-  `<app_data_dir>/<bundle>/logs/<ts>/Mountain.dev.log`.
-- `Trace=all` produces roughly 200 MB.
+- `Record=1` plus `Trace=...` produces session logs at
+  `<app-support>/<bundle>/logs/<stamp>/Mountain.dev.log` on macOS, or
+  `<temp>/land-editor-logs/<stamp>/Mountain.dev.log` elsewhere.
+- `Trace=all` produces the largest dev-log volume.
+- The same tier values are hydrated into the runtime environment by
+  `Element/Mountain/Configuration/Source/Binary/Build/Support/Telemetry/HydrateRuntimeEnvironment.rs`
+  in debug builds.
 
 ---
 
@@ -238,7 +284,8 @@ Maintain Build --Profile debug-electron-bundled
   canonical registry with full descriptions, tier-gating rules, and multi-file
   `.env` system docs.
 - [`UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md) -
-  what `Lodge`, `Extend`, and `VSCODE_COCOON_GLOBAL_STORAGE` shape.
+  what `Lodge`, `Extend`, `Probe`, `Ship`, `Skip`, `LAND_STORAGE_HOME`, and
+  `LAND_LOGS_DIR` shape.
 - [`PlatformPaths.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md) -
   what `XDG_*`, `APPDATA`, `LOCALAPPDATA`, and `TMPDIR` shape per OS.
 - [`PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md) -

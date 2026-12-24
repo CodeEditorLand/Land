@@ -1,11 +1,5 @@
 # Workflow Example #4: Saving a File with Save Participants
 
-> **Current-state note (2026-12-20):** `Cocoon` hosts the vanilla extension host
-> from `Rest`; save participants round-trip through `Mountain` gRPC;
-> `Wind`/`Sky` use Tauri IPC/events. `workspace/applyEdit` and
-> `workspace/saveAll` now have manual tiles in `Mountain/.../Tile.rs`. Details
-> below are historical where they disagree.
-
 **Goal:**
 
 - The user presses `Ctrl+S`.
@@ -24,7 +18,7 @@
 4. [Phase 3: Extension Execution](#phase-3-extension-execution)
 5. [Phase 4: Applying Edits and Final Save](#phase-4-applying-edits-and-final-save)
 6. [applyEdit Round-Trip](#applyedit-round-trip)
-7. [saveAll Correction](#saveall-correction)
+7. [Workspace Save Routing](#workspace-save-routing)
 8. [Related Documentation](#related-documentation)
 
 ---
@@ -34,102 +28,104 @@
 ```mermaid
 sequenceDiagram
     participant User as User
-    participant UI as Wind/Sky UI
-    participant ES as EditorService
-    participant TFEM as TextFileEditorModelManager
-    participant WCF as WorkingCopyFileService
-    participant EHS as ExtHostSaveParticipant
-    participant CIP as Cocoon IPC Server
-    participant EDSP as ExtHostDocumentSaveParticipant
-    participant PE as Prettier Extension
-    participant BES as BulkEditService
-    participant FS as FileService
-    participant TDFSP as TauriDiskFileSystemProvider
-    participant Mnt as Mountain Backend
+    participant WB as Rest Workbench<br/>(Editor and Save Action)
+    participant Mountain as Mountain<br/>(Track and Vine)
+    participant Cocoon as Cocoon<br/>(Vine Server and Reverse)
+    participant ExtHost as Vanilla ExtHost<br/>(in Cocoon)
+    participant Ext as Extension<br/>(Prettier)
+    participant Sky as Sky<br/>(Workspace and Editor Bridge)
+    participant FS as Workbench FileService<br/>file:write
 
-    User->>UI: Press Ctrl+S
-    UI->>ES: workbench.action.files.save
-    ES->>TFEM: save() on EditorInput
-    TFEM->>TFEM: Check dirty state
-    TFEM->>WCF: runSaveParticipants()
-    WCF->>WCF: Gather ISaveParticipants
-    WCF->>EHS: participate()
-    EHS->>CIP: $participateInSave<br/>gRPC request
-    CIP->>EDSP: Dispatch to service
-    EDSP->>EDSP: Fire onWillSaveTextDocument
-    EDSP->>PE: Event to extension
-    PE->>PE: Calculate formatting edits
-    PE-->>EDSP: Promise of TextEdit array
-    EDSP->>EDSP: Collect all extension edits
-    EDSP->>CIP: $participateInSave response<br/>TextEdit DTOs
-    CIP-->>EHS: gRPC response
-    EHS-->>WCF: TextEdit array
-    WCF->>BES: Apply edits to document
-    BES->>BES: Apply TextEdits<br/>Update model in memory
-    BES-->>TFEM: Edits applied
-    TFEM->>FS: IFileService.writeFile()
-    FS->>TDFSP: Lookup provider for URI
-    TDFSP->>Mnt: WriteFile Effect<br/>TauriInvoke
-    Mnt->>Mnt: tokio::fs::write()
-    Mnt-->>TDFSP: Success response
-    TDFSP-->>FS: Write complete
-    FS-->>TFEM: Save successful
-    TFEM->>UI: Update dirty indicator<br/>Remove filled circle
-    UI-->>User: Save complete
+    User->>WB: Press Ctrl+S
+    WB->>WB: workbench.action.files.save<br/>IEditorService.save() → TextFileEditorModelManager.save()
+    WB->>WB: WorkingCopyFileService.runSaveParticipants()
+    Note over WB: ExtHostSaveParticipant returns immediately<br/>when the Wind extension-host shim is active
+    alt Save dispatched through Mountain (Workspace.Save / CommandSaveDocument)
+        Mountain->>Cocoon: document.willSave (bounded 1500 ms)
+        Cocoon->>ExtHost: ExtHostDocumentSaveParticipant.$participateInSave(uri, reason)
+        ExtHost->>Ext: onWillSaveTextDocument
+        Ext->>Ext: Calculate formatting edits
+        Ext-->>ExtHost: Promise of TextEdit array
+        ExtHost->>Mountain: MainContext Relay<br/>MainThreadBulkEditsShape.$tryApplyWorkspaceEdit
+        Mountain->>Sky: sky://workspace/applyEdit
+        Sky->>Sky: IBulkEditService or Monaco model edits
+        Sky-->>Mountain: Applied true/false
+        Mountain-->>ExtHost: Boolean result
+        Mountain->>Sky: sky://workspace/save (or saveAs)
+        Sky->>WB: ITextFileService.save(URI) / saveAs(source)
+    else Direct workbench save
+        WB->>WB: Save model content
+    end
+    WB->>FS: file:write (formatted model content)
+    FS->>Mountain: MountainIPCInvoke file:write
+    Mountain->>Mountain: FileWriteNative → tokio::fs::write()
+    Mountain-->>FS: Write result
+    Mountain->>Cocoon: $acceptModelSaved notification
+    Cocoon->>ExtHost: ExtHostDocuments.$acceptModelSaved(uri)
+    ExtHost->>Ext: onDidSaveTextDocument
+    WB-->>User: Dirty indicator cleared
 ```
 
 ---
 
 ## Phase 1: User Action and Initial Save Trigger ⌨️
 
-`Wind` and `Sky` own this phase.
+`Rest` and `Sky` own this phase.
 
 1. **User Input.**
     - **Action:** The user presses `Ctrl+S` in an editor that has unsaved
       changes.
     - The editor is dirty.
-    - The keybinding system dispatches the `workbench.action.files.save`
-      command.
+    - The workbench keybinding system dispatches the
+      `workbench.action.files.save` command.
 
-2. **`IEditorService.save()`**
-   ([`Element/Wind/Source/Workbench/`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Workbench/)).
-    - **Action:** The `save` method on the `EditorService` is called.
+2. **`IEditorService.save()`.**
+    - **Action:** The `saveSelectedEditors` handler calls the active editor's
+      `save` method.
     - It identifies the active editor and its corresponding `EditorInput`.
     - It calls the `save` method on the `EditorInput` instance.
 
-3. **`TextFileEditorModelManager.save()`**
-   (`vs/workbench/services/textfile/common/textFileEditorModelManager.ts`).
+3. **`TextFileEditorModelManager.save()`.**
     - **Action:** The `EditorInput` delegates the save operation to its
       underlying model.
     - The `TextFileEditorModelManager` manages that model.
     - **Crucial Step:** Before writing to disk, this manager does not
       immediately call the file service.
-    - Instead, it enters the Save Participants phase.
-    - It emits a `willSave` event.
-    - It waits for all registered Save Participants to complete their work.
-    - The `IWorkingCopyFileService` orchestrates this phase.
+    - Instead, it enters the Save Participants phase through
+      `IWorkingCopyFileService`.
+    - The workbench's `ExtHostSaveParticipant.participate` returns immediately
+      when `globalThis.__LAND_EXTHOST_SHIM__` is set. `Wind`'s preload sets that
+      flag when it serves the extension-host message-port handshake, so the
+      workbench save does not wait on extension-host RPC.
+    - Extension save participants are driven by `Mountain`'s save routes
+      (`Workspace.Save` and `CommandSaveDocument`), which send
+      `document.willSave` to `cocoon-main` before writing and route the flush
+      through `sky://workspace/save`.
 
 ---
 
 ## Phase 2: Orchestration via Save Participants 🔄
 
-`Wind` calls into `Cocoon` and back in this phase.
+`Mountain` calls into `Cocoon` in this phase.
 
-4. **`WorkingCopyFileService.runSaveParticipants()`**
-   (`vs/workbench/services/workingcopy/common/workingCopyFileService.ts`).
-    - **Action:** This service is the central orchestrator for the save process.
-    - It gathers all registered `ISaveParticipant` objects.
-    - One of these participants is the `ExtHostSaveParticipant`.
-    - The `ExtHostSaveParticipant` communicates with extensions in `Cocoon`.
-    - It calls the `participate()` method on the `ExtHostSaveParticipant`.
+4. **`Mountain` fires `document.willSave`**
+   ([`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Workspace/CreateEffect.rs`](../../../Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Workspace/CreateEffect.rs),
+   [`Command/Bootstrap/Commands/CommandSaveDocument.rs`](../../../Element/Mountain/Configuration/Source/Command/Bootstrap/Commands/CommandSaveDocument.rs)).
+    - **Action:** Before writing, `Mountain` sends the `document.willSave`
+      notification to `cocoon-main` over Vine gRPC with `{ uri, reason }`.
+    - The notification is bounded at 1500 ms so a hung extension host cannot
+      block the save gesture.
+    - `Workspace.Save` reads the URI from the request; `CommandSaveDocument`
+      takes an explicit URI from the argument or the active document state.
 
-5. **`ExtHostSaveParticipant.participate()` (`Cocoon`'s RPC Bridge).**
-    - **Action:** This object runs in `Wind` and acts as the bridge.
-    - Its `participate` method makes a `$participateInSave` gRPC request to
-      `Cocoon`.
-    - It sends the URI of the document being saved.
-    - It sends the reason for the save, such as `explicit`.
-    - It then awaits the response from `Cocoon`.
+5. **Cocoon receives `document.willSave`**
+   ([`Element/Cocoon/Source/Protocol/Reverse/Route/Value/ReverseNotifications.ts`](../../../Element/Cocoon/Source/Protocol/Reverse/Route/Value/ReverseNotifications.ts)).
+    - **Action:** `Cocoon`'s Vine gRPC server receives the notification.
+    - `Protocol/Reverse` dispatches `document.willSave` to
+      `ExtHostDocumentSaveParticipant.$participateInSave(uri, reason)` in the
+      vanilla extension host.
+    - The ext host converts the URI payload with `URI.revive` and the reason
+      with `TextDocumentSaveReason`.
 
 ---
 
@@ -137,81 +133,85 @@ sequenceDiagram
 
 `Cocoon` owns this phase.
 
-6. **`IPCProvider` (`Cocoon/src/Service/IPC/Server.ts`).**
-    - **Action:** `Cocoon`'s gRPC server receives the `$participateInSave`
-      request.
-    - It dispatches this request to the `ExtHostDocumentSaveParticipant`
-      service. This is a new service that would be synthesized.
-
-7. **`ExtHostDocumentSaveParticipant` (`Cocoon`).**
-    - **Action:** This service manages the `onWillSaveTextDocument` event
-      emitter.
-    - It receives the `$participateInSave` call.
-    - It creates a `WillSaveTextDocumentEvent` object. The object includes the
-      document and the reason.
-    - It fires the `onWillSaveTextDocument` event.
+6. **`ExtHostDocumentSaveParticipant`.**
+    - **Action:** The vanilla service in `Rest`'s compiled extension host
+      manages the `onWillSaveTextDocument` event emitter.
+    - It receives `$participateInSave` with the resource and reason.
+    - It iterates the registered callbacks, builds a frozen event with
+      `document`, `reason`, and `waitUntil(promise)`, and calls each listener.
     - The event is delivered to all subscribed extensions.
 
-8. **Prettier Extension (`Cocoon`).**
+7. **Prettier Extension.**
     - **Action:** The Prettier extension's `onWillSaveTextDocument` listener is
       executed.
     - The extension calculates the necessary formatting edits for the entire
       document.
-    - It returns a `Promise` that resolves to an array of `TextEdit` objects.
+    - It passes a `Promise` that resolves to an array of `TextEdit` objects to
+      `event.waitUntil()`.
 
-9. **`ExtHostDocumentSaveParticipant` (continued).**
+8. **`ExtHostDocumentSaveParticipant` (continued).**
     - **Action:** The service collects all the `Promise<TextEdit[]>` results
-      from all participating extensions.
-    - It waits for all promises to resolve.
-    - It serializes the collected `TextEdit` objects into DTOs using the
-      `TypeConverter`.
-    - It sends the array of `TextEdit` DTOs back to `Wind`. This is the response
-      to the `$participateInSave` gRPC request.
+      from all participating extensions and waits for them, bounded by a 1500 ms
+      threshold.
+    - It serializes the collected `TextEdit` objects into a `WorkspaceEdit` DTO
+      with `{ edits: [...] }`.
+    - It applies the edits by calling
+      `MainThreadBulkEdits.$tryApplyWorkspaceEdit` on its RPC proxy. That call
+      crosses `Cocoon`'s `MainContext` Relay to `Mountain`.
+    - It returns a boolean array to the caller.
 
 ---
 
 ## Phase 4: Applying Edits and Final Save 💾
 
-`Wind` and `Mountain` own this phase.
+`Mountain` and `Sky` own this phase.
 
-10. **`ExtHostSaveParticipant.participate()` (`Wind`, continued).**
-    - **Action:** The gRPC call resolves, returning the text edits from the
-      extensions.
-    - The `WorkingCopyFileService` receives these edits.
+9. **`MainThreadBulkEditsShape.$tryApplyWorkspaceEdit`**
+   ([`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/MainThread/CreateEffect.rs`](../../../Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/MainThread/CreateEffect.rs)).
+    - **Action:** `Cocoon`'s `Protocol/Relay` maps the shape method to
+      `tryApplyWorkspaceEdit` and sends it to `Mountain`.
+    - `Mountain` forwards the edit payload to `Sky` as a
+      `sky://workspace/applyEdit` request and waits for the reply.
+    - A `null` reply is treated as `true`, matching VS Code's own
+      `MainThreadBulkEdits` behaviour.
+    - `tryApplyWorkspaceEditSequence` runs a sequence of edits, stopping at the
+      first `false`.
 
-11. **`BulkEditService` (`Wind/Source/Application/BulkEdit/Live.ts`).**
-    - **Action:** The `WorkingCopyFileService` does not apply the edits itself.
-    - It passes them to the `IBulkEditService`.
-    - The `BulkEditService` takes the array of `TextEdit` objects and applies
-      them to the document model in memory.
+10. **Sky applies the edits**
+    ([`Element/Sky/Source/Function/Sky/Bridge/InstallEditorAndOutput.ts`](../../../Element/Sky/Source/Function/Sky/Bridge/InstallEditorAndOutput.ts)).
+    - **Action:** `Sky` receives `sky://workspace/applyEdit`.
+    - It normalizes the `WorkspaceEdit` wire shape:
+        - `_edits` entries with `_type: 2` are text edits; `_range` uses
+          `_start._line`/`_end._line` (0-based) and is converted to Monaco
+          1-based ranges.
+        - `_edits` entries with `_type: 1` are file operations: create, rename,
+          and delete.
+        - Serialized `vscode.Uri` objects carry `_scheme` and `_path`.
+    - It tries `IBulkEditService` first; when that is unavailable it applies
+      direct Monaco model operations.
     - The editor content now reflects the formatted code.
+    - It resolves `true` when every text edit and file operation succeeded, and
+      `false` when any failed.
 
-12. **`TextFileEditorModelManager.save()` (`Wind`, continued).**
-    - **Action:** All participants have run and their edits have been applied.
-    - The `save` operation proceeds.
-    - It calls the `IFileService.writeFile()`.
-
-13. **`IFileService`, `TauriDiskFileSystemProvider`, `Integration`, and
-    `Mountain`.**
-    - **Action:** The save operation now follows the exact same path as Workflow
-      #2 (Opening a File), but in reverse.
-        - `IFileService` calls the `TauriDiskFileSystemProvider`.
-        - The provider executes the `WriteFile` Effect from the `Integration`
-          layer.
-        - The effect makes a `TauriInvoke` call to the `Mountain` backend.
-        - The `FsWriter` implementation in `Mountain` receives the call.
-
-14. [`FileSystem`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/FileSystem/)
-    Providers (`Mountain`).
-    - **Action:** The file write operation is executed through the FileSystem
-      provider.
-    - It performs the final native OS call: `tokio::fs::write(path, content)`.
+11. **`Mountain` flushes the document through `Sky`.**
+    - **Action:** `Workspace.Save` sends `sky://workspace/save` to `Sky`;
+      `CommandSaveDocument` does the same.
+    - `Sky` resolves the payload URI and calls `ITextFileService.save(URI)`
+      (with `force: true`); the active-editor `workbench.action.files.save`
+      command is the fallback only when the payload carries no URI.
+    - `Workspace.SaveAs` uses `sky://workspace/saveAs` and calls
+      `ITextFileService.saveAs(source)`, returning the target URI.
+    - The workbench writes the model content through the `file:write` channel.
+      `Mountain`'s `MountainIPCInvoke` dispatch routes it to `FileWriteNative`,
+      which performs `tokio::fs::write(path, content)` and returns the write
+      result.
     - The formatted document is now saved to disk.
-    - The success result flows all the way back up the chain.
 
-15. **Final State Update (`Wind`).**
-    - **Action:** The `TextFileEditorModel` is no longer dirty.
-    - The UI updates to remove the dirty indicator, the filled circle, from the
+12. **Final State Update.**
+    - **Action:** `Mountain` sends `$acceptModelSaved` to `cocoon-main`.
+    - `Cocoon` dispatches it to `ExtHostDocuments.$acceptModelSaved(uri)`, which
+      fires `onDidSaveTextDocument` and clears the dirty state.
+    - The workbench UI removes the dirty indicator (the filled circle) from the
       editor tab.
     - The save operation is complete.
 
@@ -219,17 +219,21 @@ sequenceDiagram
 
 ## applyEdit Round-Trip 🔁
 
-`workspace.applyEdit(edit)` is a full awaitable round-trip through
-`Call(Context, "applyEdit", [edit])`.
+`workspace.applyEdit(edit)` is a full awaitable round-trip through the ext
+host's `MainThreadBulkEdits` proxy.
 
-- This is a Mountain `sendRequest`, not a fire-and-forget notification.
-- The extension's `await workspace.applyEdit(...)` resolves only after Sky's
+- The ext host calls `MainThreadBulkEdits.$tryApplyWorkspaceEdit`, which
+  `Cocoon`'s `Protocol/Relay` maps to `Mountain`'s `tryApplyWorkspaceEdit`.
+- This is a `Mountain` request/reply, not a fire-and-forget notification.
+- The extension's `await workspace.applyEdit(...)` resolves only after `Sky`'s
   `sky://workspace/applyEdit` handler finishes applying the edit to the Monaco
   model and returns a success boolean.
-- Mountain treats a `null` response from Sky as `true`. This matches VS Code's
-  own `MainThreadBulkEdits` behaviour.
+- `Mountain` treats a `null` response from `Sky` as `true`. This matches VS
+  Code's own `MainThreadBulkEdits` behaviour.
+- `tryApplyWorkspaceEditSequence` applies each step's `edit` in order and stops
+  at the first `false`.
 
-The `WorkspaceEdit` payload is normalised inside the Sky bridge to handle
+The `WorkspaceEdit` payload is normalised inside the `Sky` bridge to handle
 multiple wire shapes:
 
 - `_edits` array with `_type: 2` entries, which are extHostTypes text edits.
@@ -244,26 +248,38 @@ direct Monaco model operations.
 
 ---
 
-## saveAll Correction ✅
+## Workspace Save Routing ✅
 
-- `workspace.saveAll()` previously called `Document.Save` with no arguments.
-  This was always an error.
-- It now correctly calls `Workspace.SaveAll`.
-- `Workspace.SaveAll` routes to `sky://workspace/saveAll`.
-- It dispatches `workbench.action.files.saveAll` in the renderer.
+The workspace save methods route through `MainContext` and `Mountain`'s `Track`
+dispatcher:
 
-Related routing:
+- `workspace.save(uri)` sends `MainThreadWorkspaceShape.$save(uri, { saveAs })`.
+  `Protocol/Relay` maps it to `Workspace.Save` or, when `saveAs` is true,
+  `Workspace.SaveAs`. `Mountain` fires `document.willSave` and sends
+  `sky://workspace/save` or `sky://workspace/saveAs` to `Sky`.
+- `Sky` resolves the payload URI and saves that specific document through the
+  exposed `ITextFileService.save(uri)`; the active-editor workbench save command
+  is the fallback when the payload carries no URI.
+- `workspace.saveAs(uri)` resolves the requested URI and calls
+  `ITextFileService.saveAs(source)` (returning the target URI) instead of the
+  active-editor save-as dialog; the dialog fallback runs only when the payload
+  carries no URI.
+- `workspace.saveAll()` sends `MainThreadWorkspaceShape.$saveAll`, which
+  `Protocol/Relay` maps to `saveAll`. `Mountain` routes
+  `sky://workspace/saveAll` to `Sky`, which executes
+  `workbench.action.files.saveAll` in the workbench.
+- `Workspace.Save`, `Workspace.SaveAs`, and `saveAll` are round-trip request
+  channels; they resolve the extension's awaited promise.
+- `workspace/applyEdit` and `workspace/saveAll` are manual tiles registered in
+  [`Element/Mountain/Configuration/Source/Tile/Layer/Manual_Handle.rs`](../../../Element/Mountain/Configuration/Source/Tile/Layer/Manual_Handle.rs)
+  (`VSCodeAPI/workspace/applyEdit` and `VSCodeAPI/workspace/saveAll`).
 
-- `workspace.save(uri)` routes to `sky://workspace/save`. It resolves the
-  payload URI and saves that specific document through the exposed
-  `ITextFileService.save(uri)`; the active-editor workbench save command is only
-  the fallback when the payload carries no URI.
-- `workspace.saveAs(uri)` routes to `sky://workspace/saveAs`. It resolves the
-  requested URI and calls `ITextFileService.saveAs(source)` (returning the
-  target URI) instead of the active-editor save-as dialog; the dialog fallback
-  runs only when the payload carries no URI.
-- Both are round-trip request channels.
-- Both resolve the extension's awaited promise.
+| Extension API               | MainContext shape method                          | Relay wire method       | Sky channel                 |
+| --------------------------- | ------------------------------------------------- | ----------------------- | --------------------------- |
+| `workspace.save(uri)`       | `MainThreadWorkspaceShape.$save`                  | `Workspace.Save`        | `sky://workspace/save`      |
+| `workspace.saveAs(uri)`     | `MainThreadWorkspaceShape.$save` (saveAs)         | `Workspace.SaveAs`      | `sky://workspace/saveAs`    |
+| `workspace.saveAll()`       | `MainThreadWorkspaceShape.$saveAll`               | `saveAll`               | `sky://workspace/saveAll`   |
+| `workspace.applyEdit(edit)` | `MainThreadBulkEditsShape.$tryApplyWorkspaceEdit` | `tryApplyWorkspaceEdit` | `sky://workspace/applyEdit` |
 
 ---
 

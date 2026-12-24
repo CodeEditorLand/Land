@@ -1,49 +1,38 @@
 # Editor Core: Workbench Adaptation
 
-> [!IMPORTANT] **Current architecture (supersedes the details below).** Where
-> this document and the source disagree, the source wins.
->
-> - **17 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Exchange`,
->   `Grove`, `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`,
->   `Water`, `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the
->   compiled VS Code tree.
-> - **Cocoon**: single-process `Node.js` host of the vanilla VS Code
->   `extensionHostProcess.js` from `Rest` (`RPCProtocol` / `MainContext` /
->   `ExtHostContext`). No Effect-TS `vscode` shim and no child-process spawn
->   (`LAND_EXTHOST_CHILD` is gone).
-> - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
->   `extension-host` capability; not a store.
-> - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
->   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
->   locally).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 182 `sky://`
->   channels (excluded from CI for now).
-> - **Water**: emits Mountain's `Configuration/Generated/Water/` tree and the
->   Vine and Cocoon `Configuration/Generated` trees; `SurfaceTree::Elements()`
->   is empty at HEAD.
-> - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
->   `prepublishOnly.sh`.
-> - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
->   `PostHog*` variables or mentions below are historical and inert.
-> - **Vine** gRPC: loopback + token + optional TLS. **Builds**: single-Variant,
->   `Maintain Build --Variant <name>`.
-
 How **Land** adapts the VS Code workbench to run inside a `Tauri` WebView. It
 covers the `Wind` service layer architecture, workbench variant system, command
 dispatch, and the VS Code API coverage split across `Mountain`, `Cocoon`, and
 `Sky`/`Wind`.
 
 Each section below restates its own context, so the document survives being read
-out of order. Every source path is a link to its canonical location on the
-`Current` branch of the repository that owns it.
+out of order. Repo-relative paths name files in this working tree; canonical
+links point at the `Current` branch of the repository that owns the file.
+
+**Land** comprises 17 Elements; `Rest` owns the compiled VS Code tree consumed
+by `Cocoon` and `Sky`. `Cocoon`'s default path is a single-process `Node.js`
+host of the vanilla VS Code `extensionHostProcess.js` from `Rest`; the `Child`,
+`Worker` and `Stdio` hosting variants remain available. `Grove` is the
+`Rust`/`WASM` extension host (`Wasmtime` sandbox). `Wind` is the
+`Electron`→`Tauri` compatibility layer. `Sky` has ten shells, one shared
+`Element/Sky/Source/Function/CSP.ts`, and a `SkyBridge` with 182 `sky://`
+channels in the generated `Element/Sky/Source/Function/Generated/SkyChannels.ts`
+(excluded from CI for now). `Water` emits `Mountain`'s
+`Element/Mountain/Configuration/Generated/Water/` tree and the
+`Element/Vine/Configuration/Generated` and
+`Element/Cocoon/Configuration/Generated` trees; `SurfaceTree::Elements()` is
+empty because `Wind` resolves its workbench surface locally. `Maintain` owns the
+build/update/format CLI, while each Element keeps its own build/smoke scripts
+(`prepublishOnly.sh`, and `Run.sh` where present). Telemetry is OTLP-only and
+dev opt-in; release builds compile telemetry out.
 
 ---
 
-**Table of Contents**
+## Table of Contents 📑
 
 1. [Workbench Architecture](#workbench-architecture)
 2. [Wind Service Layer](#wind-service-layer)
-3. [Service Composition and Layer Stacks](#service-composition-and-layer-stacks)
+3. [Service Composition and Transport](#service-composition-and-transport)
 4. [Workbench Variants](#workbench-variants)
 5. [Command Dispatch System](#command-dispatch-system)
 6. [Editor Service Architecture](#editor-service-architecture)
@@ -72,16 +61,16 @@ transport underneath it is not.
 with the **Land** component that replaces it, so a contributor tracing a
 subsystem knows which repository to open.
 
-| Aspect            | VS Code (Electron)           | Land (Tauri)                       |
-| ----------------- | ---------------------------- | ---------------------------------- |
-| Main process      | Electron Main                | `Mountain` (`Rust`)                |
-| Renderer process  | Electron Renderer            | `Tauri` WebView                    |
-| IPC mechanism     | Electron ipcRenderer/ipcMain | `Tauri` invoke/event               |
-| Preload           | electron preload.js          | `Wind` `Preload.ts`                |
-| Extension host    | Child Node process           | `Cocoon` (Node sidecar via `gRPC`) |
-| File system       | Node.js fs module            | `Mountain` native `Rust` fs        |
-| Native dialogs    | Electron dialog API          | `Tauri` dialog plugin              |
-| Window management | Electron BrowserWindow       | `Tauri` Window                     |
+| Aspect            | VS Code (Electron)           | Land (Tauri)                                  |
+| ----------------- | ---------------------------- | --------------------------------------------- |
+| Main process      | Electron Main                | `Mountain` (`Rust`)                           |
+| Renderer process  | Electron Renderer            | `Tauri` WebView                               |
+| IPC mechanism     | Electron ipcRenderer/ipcMain | `Tauri` invoke/event                          |
+| Preload           | electron preload.js          | `Wind` `Element/Wind/Source/Preload.ts`       |
+| Extension host    | Child Node process           | `Cocoon` (Node.js extension host via `Relay`) |
+| File system       | Node.js fs module            | `Mountain` native `Rust` fs                   |
+| Native dialogs    | Electron dialog API          | `Tauri` dialog plugin                         |
+| Window management | Electron BrowserWindow       | `Tauri` Window                                |
 
 The `Wind` column resolves to
 [`Wind/Source/`](https://github.com/CodeEditorLand/Wind/tree/Current/Source),
@@ -103,37 +92,37 @@ sequenceDiagram
     participant WebView as Tauri WebView
     participant Preload as Preload.ts
     participant Bundle as Workbench Bundle
-    participant Wind as Wind AppLayer
-    participant Runtime as Effect-TS Runtime
+    participant Install as Wind Install.ts
+    participant Service as TauriMainProcessService
     participant Workbench as VS Code Workbench
 
     WebView->>Preload: Load index.html (Astro page)
     Preload->>Preload: Execute synchronously
     Preload-->>WebView: Dispatch land-preload-ready
     WebView->>Bundle: Load from @codeeditorland/rest
-    Bundle->>Wind: Create AppLayer composing all services
-    Wind->>Runtime: Convert Layer to Effect-TS runtime
-    Runtime->>Workbench: Instantiate new Workbench(...)
+    Bundle->>Install: Install window.vscode globals and host seam
+    Install->>Service: Resolve Route record and channel routes
+    Service->>Workbench: Instantiate new Workbench(...)
     Workbench->>Workbench: Workbench.startup()
     Workbench->>UI: Render Activity Bar
     Workbench->>UI: Render Side Bar
     Workbench->>UI: Render Editor Part
     Workbench->>UI: Render Status Bar
     Workbench->>UI: Render Panel
-    UI->>Wind: Interact via Effect-TS interfaces
+    UI->>Service: Channel calls through IMainProcessService
 ```
 
 > [!NOTE]
 >
 > The diagram traces one cold start: the preload stage runs synchronously and
-> announces itself, then the bundle builds the service graph and
-> `Workbench.startup()` paints the five UI parts.
+> announces itself, then the bundle installs the preload globals and transport,
+> and `Workbench.startup()` paints the five UI parts.
 
 ### Preload Handshake 🔌
 
-**What the preload stage does:** it installs the `Tauri` bridge onto the WebView
-global scope and then fires a single DOM event that tells the workbench bundle
-the bridge is ready to use.
+**What the preload stage does:** it installs the `Electron`-shaped bridge onto
+the WebView global scope and then fires a single DOM event that tells the
+workbench bundle the bridge is ready to use.
 
 **[`Wind/Source/Preload.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Preload.ts)**
 
@@ -155,61 +144,38 @@ window.dispatchEvent(new Event("land-preload-ready"));
 the workbench resolves at startup, standing in for VS Code's Electron-backed
 services with ones that call `Mountain` across the `Tauri` boundary.
 
-Historically `Wind` provided ~45 `Effect-TS` services (spanning 59 directories
-under `Effect/`, including a `Generated/` layer of upstream VS Code service
-wrappers) that replaced the VS Code workbench service implementations. Each
-service followed a consistent module structure:
+`Wind` is the `Electron` → `Tauri` compatibility layer. It supplies the
+`Electron`-shaped surface the workbench expects and translates channel calls
+into `Tauri` IPC, the renderer `gRPC` client, or the `Cocoon` bridge. Its
+tracked modules group by responsibility:
 
-**`Wind service module layout`**
-
-```text
-Wind/Source/Effect/<Service>/
-    +-- <Service>.ts            - Barrel re-export module
-    +-- Interface/              - Service interface (TypeScript type)
-    +-- Tag/                    - Effect-TS service Tag identifier
-    +-- Type/                   - Effect-TS Cause subtypes (errors)
-    +-- Implementation/         - Concrete implementations (Live, Mock)
-    +-- Live.ts                 - Layer export (Layer.succeed)
-```
+| Module group         | Location                                                                                          | Role                                                                                                                                        |
+| -------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Preload              | `Element/Wind/Source/Preload.ts`                                                                  | Installs `window.vscode`, `ipcRenderer`, `context`, `process` and `webFrame`; dispatches `land-preload-ready`.                              |
+| Install              | `Element/Wind/Source/Function/Install/Function/Install.ts`                                        | Installs the preload globals and host seam for `Sky`.                                                                                       |
+| Main-process service | `Element/Wind/Source/Service/TauriMainProcessService.ts`                                          | Barrel for `IMainProcessService`/`IChannel`; implementation under `Element/Wind/Source/Service/TauriMainProcessService/`.                   |
+| Channel routing      | `Element/Wind/Source/IPC/ChannelRoute.ts`, `Element/Wind/Source/IPC/ChannelRouteMap.ts`           | Resolves a channel name to its `Mountain` route prefix.                                                                                     |
+| Route manifest       | `Element/Wind/Source/Configuration/Route.ts`, `Element/Wind/Source/Configuration/RouteCatalog.ts` | Resolves the single Route record and the R1-R43 catalog; `Sky` consumes it through `@codeeditorland/wind`.                                  |
+| Shim                 | `Element/Wind/Source/Shim/`                                                                       | `TierShim`-gated `SwallowMap`, `RedirectBus`, `IPCInterceptor`, `EventInterceptor`, `AsyncProxy`, `QuickInputRedirect`, `ServiceRedirects`. |
 
 > [!NOTE]
 >
-> Some directories (e.g., `WorkbenchActivity/`) follow a flatter layout where
-> `Implementation/` contains the bridge shape and live implementation, and
-> `index.ts` replaces `<Service>.ts` as the barrel. The `Generated/` directory
-> held upstream VS Code service wrappers (I<Interface>Upstream.ts) emitted
-> during source sync.
-
-> [!IMPORTANT]
->
-> The `Effect-TS` layout above is the design this chapter documents; the tracked
-> tree has since moved on. Commit `96704967` (2026-06-13) migrated the transport
-> code out of `Source/Effect/` and removed the `effect` dependency from Wind's
-> `package.json`. On `Current` there is no `Source/Effect/` tree. Wind is the
-> `Electron` → `Tauri` compatibility layer: `Source/Preload.ts` installs
-> `window.vscode`, `Source/Service/TauriMainProcessService.ts` implements
-> `IMainProcessService`/`IChannel` over `MountainIPCInvoke` (with
-> `ChannelEventBridge`, tier routing and `cocoon:request`), `Source/Shim/*`
-> holds the optional `TierShim`-gated interceptors, `Source/IPC/*` holds the
-> generated channel/event tables, and
-> `Source/Configuration/{Route,RouteCatalog}.ts` owns the route manifest. The
-> install entry is `Source/Function/Install/Function/Install.ts`.
->
-> Sky's bridge has also moved on: `Function/Sky/Bridge.ts` prunes duplicate
-> installs behind a `RegisteredChannels` guard; `Bridge/Services.d.ts` declares
-> the full `__CEL_SERVICES__` bag with `GetServices` aliases; the output
-> registry, tree drag/drop controller, `Workbench/Boot.ts` lifecycle and bundled
-> `RouteShell` variants are wired in. `SkyBridge` carries 182 `sky://` channels.
+> `Sky`'s bridge lives in `Element/Sky/Source/Function/Sky/Bridge.ts`; it prunes
+> duplicate installs behind a `RegisteredChannels` guard, declares the
+> `__CEL_SERVICES__` bag in
+> `Element/Sky/Source/Function/Sky/Bridge/Services.d.ts`, and installs
+> `SkyBridge` over the route-selected renderer bridge. `SkyBridge` carries 182
+> `sky://` channels.
 
 ### Service Catalog 🧩
 
-**What the catalog does:** it names every service the workbench can resolve and
-the `Tag` it is resolved by, grouped so a reader can find the owner of a
-capability without reading the whole list.
+**What the catalog does:** it names every service domain the workbench can
+resolve and the service name it is resolved by, grouped so a reader can find the
+owner of a capability without reading the whole list.
 
 #### Core Infrastructure
 
-| Service       | Tag             | Purpose                                            |
+| Service       | Name            | Purpose                                            |
 | ------------- | --------------- | -------------------------------------------------- |
 | IPC           | `IPC`           | `Tauri` command invocation and event subscription  |
 | Configuration | `Configuration` | Read/write settings via `Mountain`                 |
@@ -220,7 +186,7 @@ capability without reading the whole list.
 
 #### Editor Services
 
-| Service           | Tag                 | Purpose                                                |
+| Service           | Name                | Purpose                                                |
 | ----------------- | ------------------- | ------------------------------------------------------ |
 | Editor            | `Editor`            | Text editor creation, focus, layout management         |
 | TextModel         | `TextModel`         | Document model creation and management                 |
@@ -232,7 +198,7 @@ capability without reading the whole list.
 
 #### File System Services
 
-| Service     | Tag           | Purpose                                         |
+| Service     | Name          | Purpose                                         |
 | ----------- | ------------- | ----------------------------------------------- |
 | FileService | `FileService` | File read/write/delete/copy/move via `Mountain` |
 | FileDialog  | `FileDialog`  | Native OS file dialogs via `Tauri`              |
@@ -240,7 +206,7 @@ capability without reading the whole list.
 
 #### Window and UI Services
 
-| Service      | Tag            | Purpose                                         |
+| Service      | Name           | Purpose                                         |
 | ------------ | -------------- | ----------------------------------------------- |
 | Window       | `Window`       | Window state (fullscreen, maximized, minimized) |
 | Dialog       | `Dialog`       | Message boxes, input boxes via `Mountain`       |
@@ -250,21 +216,21 @@ capability without reading the whole list.
 
 #### Clipboard Services
 
-| Service       | Tag             | Purpose                                    |
+| Service       | Name            | Purpose                                    |
 | ------------- | --------------- | ------------------------------------------ |
 | Clipboard     | `Clipboard`     | System clipboard read/write via `Mountain` |
 | LiveClipboard | `LiveClipboard` | Real-time clipboard monitoring             |
 
 #### Terminal Services
 
-| Service         | Tag               | Purpose                                     |
+| Service         | Name              | Purpose                                     |
 | --------------- | ----------------- | ------------------------------------------- |
 | Terminal        | `Terminal`        | Integrated terminal creation and management |
 | TerminalProcess | `TerminalProcess` | PTY process lifecycle via `Mountain`        |
 
 #### Extension Integration Services
 
-| Service             | Tag                   | Purpose                                         |
+| Service             | Name                  | Purpose                                         |
 | ------------------- | --------------------- | ----------------------------------------------- |
 | ExtensionManagement | `ExtensionManagement` | Extension install/uninstall/list via `Mountain` |
 | ExtensionScanner    | `ExtensionScanner`    | Scan filesystem for installed extensions        |
@@ -272,7 +238,7 @@ capability without reading the whole list.
 
 #### Storage Services
 
-| Service       | Tag             | Purpose                                         |
+| Service       | Name            | Purpose                                         |
 | ------------- | --------------- | ----------------------------------------------- |
 | Storage       | `Storage`       | Key-value storage (global and workspace scoped) |
 | StorageClient | `StorageClient` | Remote storage synchronization                  |
@@ -280,7 +246,7 @@ capability without reading the whole list.
 
 #### Other Services
 
-| Service       | Tag             | Purpose                                    |
+| Service       | Name            | Purpose                                    |
 | ------------- | --------------- | ------------------------------------------ |
 | CustomEditor  | `CustomEditor`  | Custom (webview-based) editor support      |
 | Keybinding    | `Keybinding`    | Keyboard shortcut resolution               |
@@ -292,154 +258,133 @@ capability without reading the whole list.
 | Accessibility | `Accessibility` | Screen reader support via OS APIs          |
 | Lifecycle     | `Lifecycle`     | Application lifecycle events               |
 
-### Transport Modules on Current 🔌
+### Transport Modules 🔌
 
 **What these modules do:** they carry the traffic the service catalog above
 describes - one file resolves a channel name to a `Mountain` route, one performs
 the invoke, and one answers the channels **Land** does not implement.
 
-| File                                                                                                                          | Role                                                              |
-| ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| [`TauriMainProcessService.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/TauriMainProcessService.ts) | Drop-in replacement for VS Code's `ElectronIPCMainProcessService` |
-| [`ChannelRouteMap.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/ChannelRouteMap.ts)                 | Maps a VS Code channel name to a `Mountain` method prefix         |
-| [`MountainInvoke.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/MountainInvoke.ts)                   | Performs the `Tauri` invoke and forwards to `Cocoon`              |
-| [`StubChannels.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/StubChannels.ts)                       | Static answers for shared-process channels with no native path    |
-| [`MistWebSocketTransport.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/MistWebSocketTransport.ts)   | `Mist` WebSocket transport, gated off by default                  |
-| [`Trace.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/Trace.ts)                                     | `performance.mark()` tracing with no console output               |
+| File                                                                                    | Role                                                                                                                              |
+| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `Element/Wind/Source/Service/TauriMainProcessService.ts`                                | Barrel for the `IMainProcessService`/`IChannel` bridge; implementation in `Element/Wind/Source/Service/TauriMainProcessService/`. |
+| `Element/Wind/Source/Service/TauriMainProcessService/Service/TauriChannel.ts`           | Per-channel dispatch: stubs, tier selection, `MountainIPCInvoke`/`cocoon:request`/Mist WebSocket.                                 |
+| `Element/Wind/Source/Service/TauriMainProcessService/Dispatch/TauriMountainDispatch.ts` | Tauri `MountainIPCInvoke` dispatch through the correlation seam.                                                                  |
+| `Element/Wind/Source/Service/GrpcChannelClient.ts`                                      | `Vine.RendererService` client for `Transport=VineGRPC                                                                             | VineGRPCWeb`. |
+| `Element/Wind/Source/Service/MistWebSocketTransport.ts`                                 | `Mist` WebSocket transport, gated off by default.                                                                                 |
+| `Element/Wind/Source/Service/Correlation.ts`                                            | Correlation id, cancellation and timeout race.                                                                                    |
+| `Element/Wind/Source/IPC/ChannelRoute.ts`                                               | Maps a VS Code channel name to a `Mountain` route prefix.                                                                         |
+| `Element/Wind/Source/IPC/ChannelRouteMap.ts`                                            | Generated alias, tier and swallow mirrors of the Common channel registry.                                                         |
+| `Element/Wind/Source/IPC/ChannelStub.ts`, `Element/Wind/Source/IPC/ChannelStubMap.ts`   | Static answers for shared-process channels with no native path.                                                                   |
+| `Element/Wind/Source/Transport/Codec.ts`                                                | Hand-written proto3 codec and gRPC framing.                                                                                       |
 
-**[`Wind/Source/Service/MountainInvoke.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/MountainInvoke.ts)**
+**`Element/Wind/Source/Service/TauriMainProcessService/Dispatch/TauriMountainDispatch.ts`**
 
 ```ts
-// One Tauri hop to a Mountain handler; failures are logged then re-thrown.
-export async function InvokeMountain(
-	Method: string,
-	Params: unknown[],
-): Promise<unknown>;
+// One Tauri hop to a Mountain handler through the correlation seam.
+return await RequestWithCorrelation<T>(
+	invoke as InvokeFn,
+	Method,
+	Params,
+	Options as Cancellation,
+);
 ```
 
 > [!NOTE]
 >
-> This is the single entry point every channel call funnels through, which is
-> what makes the tier overrides below able to redirect traffic centrally.
+> `TauriChannel.call` is the single dispatch point every channel call funnels
+> through, which is what makes the tier overrides below able to redirect traffic
+> centrally.
 
 ---
 
-## Service Composition and Layer Stacks 🧩
+## Service Composition and Transport 🧩
 
-**What layer composition does:** it wires the individual service implementations
-into one dependency-checked graph, so the workbench can resolve any service
-knowing its dependencies are already satisfied.
+**What composition does:** it wires the preload globals, the route record, the
+channel router and the transport seam into one path from a workbench channel
+call to `Mountain` or `Cocoon`.
 
-`Wind` services compose into Layer stacks using `Effect-TS`'s Layer system. Each
-Layer is a collection of service implementations wired together through
-`Effect-TS`'s dependency injection.
+`Wind` composes these pieces at load time:
 
-### Layer Stack Architecture 🧩
+1. `Element/Wind/Source/Preload.ts` installs `window.vscode` and the
+   `ipcMessagePort` handshake.
+2. `Element/Wind/Source/Function/Install/Function/Install.ts` installs the
+   preload globals and the host invoke seam (`TauriBridge`, `GrpcBridge` or
+   `BrowserBridge`).
+3. `Element/Wind/Source/Configuration/Route.ts` resolves the single Route record
+   and `Element/Wind/Source/Configuration/RouteCatalog.ts` holds the R1-R43
+   catalog.
+4. `Element/Wind/Source/Service/TauriMainProcessService.ts` creates one
+   `IChannel` per workbench channel, resolving its route prefix with
+   `Element/Wind/Source/IPC/ChannelRoute.ts`.
+5. `TauriChannel.call` checks stubs, selects the tier, and dispatches to
+   `MountainIPCInvoke`, `Vine.RendererService`, the `cocoon:request` bridge or
+   the Mist WebSocket transport.
 
-**What the stack does:** it selects one backend family - `Tauri`, Electron or
-Test - and merges that family's service implementations into a single root layer
-the runtime is built from.
+### Transport Composition 🧩
 
-**`Layer stack composition`**
+**What the transport graph does:** it shows which module owns each hop from the
+Sky page to the backend.
+
+**`Transport composition`**
 
 ```mermaid
 graph TB
-    Sky[Sky entry point<br/>index.astro] --> Preload[Wind Preload Install.ts]
-    Preload --> Layers[Effect/Layers/index.ts]
-
-    Layers --> Tauri[Tauri/Tauri.ts<br/>TauriLiveLayer]
-    Layers --> Electron[Electron/Electron.ts<br/>ElectronLiveLayer]
-    Layers --> Test[Test/Test.ts<br/>TestLayer]
-
-    Tauri --> Config[ConfigurationLive]
-    Tauri --> Sandbox[SandboxLive]
-    Tauri --> IPC[IPCLive]
-    Tauri --> Mountain[MountainLive + MountainSyncLive]
-    Tauri --> Editor[EditorLive]
-    Tauri --> File[FilesLive]
-    Tauri --> Terminal[TerminalLive]
-    Tauri --> Clipboard[ClipboardLive]
-    Tauri --> Dialog["DialogLive (via Mountain IPC)"]
-    Tauri --> Window[ActivityBarLive, PanelLive, SidebarLive, StatusBarLive]
-    Tauri --> Services[... 37 service layers via Layer.mergeAll]
-
-    Electron --> ElectronImpl["Layer.empty.pipe(Layer.provideMerge(...))"]
-    Test --> Mock[All mock implementations]
+    Sky[Sky entry point<br/>index.astro] --> Preload[Wind Preload.ts]
+    Preload --> Install[Wind Install.ts]
+    Install --> Service[TauriMainProcessService]
+    Service --> Route[Configuration/Route.ts]
+    Service --> ChannelRoute[IPC/ChannelRoute.ts]
+    Service --> TauriDispatch[TauriMountainDispatch]
+    Service --> Grpc[GrpcChannelClient]
+    Service --> Cocoon[cocoon:request]
+    Service --> Mist[Mist WebSocket transport]
+    TauriDispatch --> Mountain[MountainIPCInvoke]
+    Grpc --> MountainGRPC[Vine.RendererService]
+    Route --> Catalog[Configuration/RouteCatalog.ts]
 ```
 
 > [!NOTE]
 >
-> Three sibling stacks share one service vocabulary; only the implementations
-> behind each `Tag` differ between them.
+> The route record selects the renderer bridge; `TauriBridge` wraps the host
+> `invoke`/`listen`, `GrpcBridge` maps `MountainIPCInvoke` to
+> `RendererService.Call` and `listen` to `RendererService.Watch`, and
+> `BrowserBridge` uses `__LAND_BROWSER_HOST__`.
 
-### Layer Resolution 🗺️
+### Route Resolution 🗺️
 
-**What resolution does:** it decides which of the three stacks the build gets,
-reading environment variables at build time rather than branching at runtime.
+**What resolution does:** it resolves one Route record from the flat manifest
+fields (`LandRoute`, `LandShell`, `LandWorkbench`, `LandExtensionHost`,
+`LandTransport`, `LandCompile`, `LandVariant`, `LandProfile`, `LandFlavor`) or
+from the build environment (`Variant`, `TierExtensionHost`, `ProductFlavor`,
+`Tier*`).
 
-The active layer is determined at build time through environment variables:
+- `Route` is the one record Wind consumes: `Name`, `Variant`, `Shell`,
+  `Workbench`, `ExtensionHost`, `Transport`, `Compile`, `ProductFlavor`,
+  `Flavor`, `Tiers` and `Digest`.
+- `RouteCatalog` maps R1-R43 to one catalog entry with its shell, workbench,
+  extension-host, transport and compile shape plus its status.
+- `Sky` consumes the same record through `@codeeditorland/wind`; its
+  `Shell/RouteShell` maps the ten shells onto Wind's Route catalog.
 
-**`Layer re-export graph`**
+### Channel Dispatch 🧩
 
-```text
-Wind/Source/Effect/Layers/index.ts
-    |
-    +---> Re-exports TauriBaseLayer, TauriLiveLayer, TauriDevLayer from ./Tauri.ts
-    +---> Re-exports ElectronBaseLayer, ElectronLiveLayer, ElectronDevLayer from ./Electron.ts
-    +---> Re-exports TestLayer, TestWithTelemetryLayer from ./Test.ts
-    +---> Sky pages import Install() from Wind/Source/Function/Install.ts
-    +---> Install.ts delegates to ./Install/Function/Install.ts
-```
+**What channel dispatch does:** it resolves one channel call through stubs, tier
+selection and the transport seam.
 
-> [!NOTE]
->
-> The entry point that survives on `Current` is
-> [`Wind/Source/Function/Install.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Function/Install.ts),
-> which re-exports from
-> [`Install/Function/Install.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Function/Install/Function/Install.ts).
-
-### Layer Composition 🧩
-
-**What the composition operators do:** they combine service layers either flat
-(`Layer.mergeAll`) or as a dependency chain (`Layer.provideMerge`), and wrap a
-single concrete implementation with `Layer.succeed`.
-
-Each layer stack uses `Layer.mergeAll` (Tauri) or
-`Layer.empty.pipe(Layer.provideMerge(...))` (Electron/Test) to compose services.
-Individual services use `Layer.succeed` to wrap a concrete implementation
-object:
-
-**`Layer composition patterns`**
-
-```typescript
-// Tauri layer - Layer.mergeAll: flat composition
-export const TauriLiveLayer = Layer.mergeAll(
-	SandboxLive,
-	ConfigurationWithSyncLive,
-	EditorLive,
-	FilesLive,
-	TerminalLive,
-	// ... all ~37 service layers
-);
-
-// Electron layer - .pipe(Layer.provideMerge): chain composition
-export const ElectronLiveLayer = Layer.empty
-	.pipe(Layer.provideMerge(SandboxLive))
-	.pipe(Layer.provideMerge(IPCElectronLive))
-	.pipe(Layer.provideMerge(TelemetryLive))
-	.pipe(Layer.provideMerge(ConfigurationWithSyncLive))
-	.pipe(Layer.provideMerge(MountainLive));
-
-// Individual service pattern:
-export const LiveEditorServiceLayer = Layer.succeed(
-	EditorTag,
-	makeEditorService(),
-);
-```
-
-`Effect-TS`'s compile-time dependency tracking ensures that no service can be
-used without its dependencies being satisfied by the Layer stack. A missing
-dependency produces a `TypeScript` type error.
+- `TauriChannel.call` resolves the route prefix and builds `Params` from the
+  argument.
+- Stub-listed commands answer from `Element/Wind/Source/IPC/ChannelStubMap.ts`
+  first.
+- `Node` routes to `Cocoon` through `cocoon:request`; `NodeDeferred` tries
+  `Mountain` first and falls back to `Cocoon` on `undefined`; `WebSocket` routes
+  to `Mist` when `TierWebSocket` is not `Disabled`; otherwise the call goes to
+  `MountainIPCInvoke`.
+- Every request goes through the `MountainDispatch` seam: the default
+  `TauriMountainDispatch` sends `MountainIPCInvoke` via
+  `RequestWithCorrelation`, while `CreateGrpcMountainDispatch(client)` sends the
+  same methods through `Vine.RendererService.Call`/`Notify`.
+- `Element/Wind/Source/Service/Correlation.ts` attaches the correlation id and
+  races the request against a signal, token or timeout.
 
 ### TierIPC Routing ⚙️
 
@@ -447,16 +392,16 @@ dependency produces a `TypeScript` type error.
 invocation is served by `Mountain` in `Rust` or forwarded to `Cocoon` over
 `gRPC` - and it lets individual subsystems opt out of the global default.
 
-`TauriMainProcessService` reads the `TierIPC` env var (from `.env.Land` via
-`turbo.json` `globalEnv`) to select the IPC backend at runtime. It also supports
-per-subsystem overrides (`TierTerminal`, `TierSCM`, `TierStorage`, etc.) so
-individual channels can be routed independently.
+`Wind` resolves `TierIPC` and the per-subsystem `Tier*` values from the Route
+record when it loads (from `.env.Land` via `turbo.json` `globalEnv`). The
+per-subsystem overrides (`TierTerminal`, `TierSCM`, `TierStorage`, etc.) let
+individual channels route independently.
 
-| Value          | Behaviour                                                                                        |
-| -------------- | ------------------------------------------------------------------------------------------------ |
-| `Mountain`     | Default. All `channel.call()` invocations route to Mountain via Tauri `MountainIPCInvoke`.       |
-| `NodeDeferred` | Mountain first; if Mountain returns `undefined` or has no handler, falls through to Cocoon gRPC. |
-| `Node`         | All calls bypass Mountain and go directly to Cocoon via the `cocoon:request` gRPC bridge.        |
+| Value          | Behaviour                                                                                             |
+| -------------- | ----------------------------------------------------------------------------------------------------- |
+| `Mountain`     | Default. All `channel.call()` invocations route to Mountain via Tauri `MountainIPCInvoke`.            |
+| `NodeDeferred` | Mountain first; if Mountain returns `undefined` or has no handler, falls through to `cocoon:request`. |
+| `Node`         | All calls bypass Mountain and go directly to Cocoon via the `cocoon:request` gRPC bridge.             |
 
 Per-subsystem tier variables (all default to `Mountain` unless noted):
 
@@ -475,131 +420,113 @@ Per-subsystem tier variables (all default to `Mountain` unless noted):
 | `TierTasks`            | `Node`     | `tasks`                                             |
 | `TierAuth`             | `Node`     | `auth`                                              |
 | `TierEncryption`       | `Mountain` | `encryption`                                        |
-| `TierWebSocket`        | `Disabled` | Mist WebSocket transport (S6, not yet active)       |
+| `TierWebSocket`        | `Disabled` | Mist WebSocket transport (gated off by default)     |
 
-**[`Wind/Source/Service/TauriMainProcessService.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/TauriMainProcessService.ts)**
+**`Element/Wind/Source/Utility/Tier.ts`**
 
 ```ts
-// Each subsystem reads its own override, falling back to the global TierIPC.
-const _TierTerminal = _ReadTier("Terminal") ?? "Mountain";
-const _TierTasks = _ReadTier("Tasks") ?? "Node";
-const _TierWebSocket: string = _ReadTier("WebSocket") ?? "Disabled";
+const Tier = {
+	IPC: Pick("IPC", "Mountain"),
+	Terminal: Pick("Terminal", "Mountain"),
+	Tasks: Pick("Tasks", "Node"),
+	Auth: Pick("Auth", "Node"),
+	WebSocket: Pick("WebSocket", "Disabled"),
+} as const;
 ```
 
 > [!NOTE]
 >
 > The defaults in this snippet are the same ones tabulated above; the table is
-> the contract and the constants are where it is enforced.
+> the contract and `Element/Wind/Source/Utility/Tier.ts` is where the defaults
+> are applied.
 
-The tier vocabulary is declared in
-[`Wind/Source/Utility/Tier.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Utility/Tier.ts),
-which mirrors `Cocoon`'s copy so both sides of the bridge agree on the value
-set.
+The tier vocabulary is declared in `Element/Wind/Source/Utility/Tier.ts`,
+generated by `Maintain` from
+`Element/Maintain/Configuration/Source/Codegen/Output/Tier.rs`. `Cocoon`
+receives its tier defines through `CocoonTierDefine` at build time.
 
-### ManagedRuntime ⚡
+### Workbench Boot ⚡
 
-**What the managed runtime does:** it builds the service graph exactly once per
-page and hands every later caller the same warmed instance, so service lookups
-do not pay layer construction twice.
+**What the boot helpers do:** they install the host seam and `SkyBridge` before
+the workbench starts.
 
-`Wind/Source/Effect/LandWorkbench/LandWorkbenchRuntime.ts` provides a
-module-singleton `ManagedRuntime` wrapping `LandWorkbenchLayer`:
+`Element/Sky/Source/Workbench/Boot.ts` exports:
 
-- Initialized eagerly via IIFE at module load time - initialization cost is paid
-  once during Sky bundle evaluation, not deferred to the first call.
-- Stored on `globalThis.__CEL_WIND_RUNTIME__` so multiple Sky chunks that import
-  this module share a single runtime instance.
-- `LandWorkbenchRuntime.Get()` returns the pre-warmed runtime; service lookups
-  are sub-5 ms after initialization.
-- `LandWorkbenchRuntime.Dispose()` tears down the runtime and clears the global
-  slot (used on window unload).
-
-> [!IMPORTANT]
->
-> This module belongs to the pre-migration `Source/Effect/` tree described above
-> and has no tracked counterpart on `Current`.
+- `InstallWorkbenchHost()` imports Sky's route-selected bridge so
+  `globalThis.__LAND_HOST__` is installed before the workbench boots.
+- `WaitForTauriInvoke()` and `WaitForHostInvoke()` wait for the host invoke.
+- `WaitForServices()` resolves when `globalThis.__CEL_SERVICES__` is set or a
+  `cel:services-ready` / `cel:workbench-ready` event fires.
+- `AdvanceWorkbenchLifecycle(Tag)` invokes `MountainIPCInvoke`
+  `lifecycle:advancePhase` with phase 3 and, 1500 ms later, phase 4.
+- `InstallWorkbenchSkyBridge(Tag)` installs every `sky://` listener once.
 
 ---
 
 ## Workbench Variants 🚀
 
-**What a variant does:** it fixes how much of VS Code the build carries and
-which backend serves it, letting a contributor trade feature coverage for build
-speed or footprint.
+**What a variant does:** it selects one shell (the workbench page, embedder and
+route shape) and one build profile (the build configuration) at build time.
 
-**Land** supports multiple workbench variants selected at build time:
+**Land** resolves ten shell variants from
+`Element/Sky/Source/Shell/RouteShell/Value/ShellTable.ts`, each mapped onto
+Wind's single Route record and the R1-R43 catalog:
 
-| Variant               | Feature Coverage          | Build Profile (shorthand) | Use Case                                   |
-| --------------------- | ------------------------- | ------------------------- | ------------------------------------------ |
-| **Browser**           | 70-80%                    | `debug`                   | Quick development, limited native features |
-| **Mountain**          | 80-90%                    | `debug-mountain`          | Daily development, `Tauri` native features |
-| **Electron**          | 95%+                      | `debug-electron`          | Maximum VS Code compatibility              |
-| **Electron+Rest**     | 95%+                      | `debug-electron-rest`     | Same as Electron + `OXC` compiler          |
-| **Electron Minimal**  | No built-in extensions    | `debug-electron-minimal`  | Minimal footprint debugging                |
-| **Mountain Only**     | Core services, no Cocoon  | `debug-mountain-only`     | Mountain without extension host            |
-| **Cocoon Headless**   | No Wind preload           | `debug-cocoon-headless`   | Cocoon subprocess only, no workbench UI    |
-| **Kernel**            | Pure Mountain             | `debug-kernel`            | No built-ins, no Cocoon, no Wind           |
-| **Electron Compiled** | Single-binary embedded    | `debug-electron-compiled` | Single-binary deploy with debug symbols    |
-| **Mountain Compiled** | Single-binary embedded    | `debug-mountain-compiled` | Single-binary (Mountain variant)           |
-| **Electron Bundled**  | Vite/Astro bundled        | `debug-electron-bundled`  | Workbench compiled through Vite/Rollup     |
-| **Browser Bundled**   | Vite/Astro bundled        | `debug-browser-bundled`   | Browser workbench bundled                  |
-| **Sessions**          | Window/Session management | `debug-sessions-bundled`  | Multi-window session support               |
-| **Workbench**         | Base workbench only       | `debug-workbench-bundled` | Minimal UI for testing                     |
-| **Bundled All**       | All four bundled variants | `debug-bundled-all`       | All workbenches in one Rollup pass         |
+| Shell                  | Route                         | Shape / purpose                                 |
+| ---------------------- | ----------------------------- | ----------------------------------------------- |
+| `Browser`              | R1 (serves R1/R15/R23/R40)    | Browser workbench                               |
+| `BrowserProxy`         | R8                            | Proxy-backed browser layout                     |
+| `Electron`             | R7                            | Electron-compatible workbench                   |
+| `Mountain`             | R3 (serves the R2-R43 family) | Tauri native workbench with the Electron layout |
+| `Mountain/WebviewHost` | R35 (R35/R36/R37)             | Webview host shell                              |
+| `Node`                 | R33 (R13/R33/R34)             | Node server shell                               |
+| `Bundled/Browser`      | R40                           | Prebuilt Rest bundle, browser pack              |
+| `Bundled/Electron`     | R7                            | Prebuilt Rest bundle, electron pack             |
+| `Bundled/Sessions`     | R40                           | Prebuilt Rest bundle, sessions pack             |
+| `Bundled/Workbench`    | R30                           | Prebuilt Rest bundle, workbench pack            |
 
-Every profile in the third column is a case in `Maintain Build`, with the
-release counterparts in the same verb.
-
-**`Terminal`**
+`Maintain Build` selects one shell variant with `--Variant <name>` and one build
+profile with `--Profile <name>`:
 
 ```sh
-Element/Maintain/Target/release/Maintain Build --Profile mountain
+Element/Maintain/Target/release/Maintain Build --Variant Mountain
+Element/Maintain/Target/release/Maintain Build --Profile debug-mountain
 ```
 
-> [!NOTE]
->
-> The profile name is the shorthand minus its `debug-` prefix; running the
-> script with no arguments prints the full list.
+The build profiles include `debug`, `debug-electron`, `debug-mountain`,
+`production`, `release`, `web-browser`, `bundler-preparation`, `oxc-bundle`,
+`swc-bundle`, plus aliases and route profiles such as `debug-electron-bundled`
+and `debug-headless`. A variant build resolves the default profile for the shell
+when `--Profile` is omitted (`debug` for Browser/BrowserProxy/Node,
+`debug-electron` for Electron, `debug-mountain` otherwise).
 
 ### Variant Selection Logic ⚙️
 
-**What the selection logic does:** it reads plain environment booleans on the
-`Sky` entry page and picks one workbench component to render, so unselected
-variants never reach the module graph.
+**What the selection logic does:** it selects the active shell from `Variant`,
+`LandRoute`, or the mapped `Mountain`/`Electron`/`BrowserProxy` flags, then
+derives the workbench layout, embedder and bundled pack from that shell's Wind
+route shape.
 
-`Sky`'s `index.astro` entry point selects the active workbench at build time via
-environment variable booleans (not `TierWorkbench`):
+`Element/Sky/Source/pages/index.astro` imports `Active`, `BundleOn`,
+`BundledVariantFor`, `EmbedderOf`, `PackList` and `WorkbenchTypeOf` from
+`Element/Sky/Source/Shell/RouteShell`. `Active()` follows this order:
 
-**[`Sky/Source/pages/index.astro`](https://github.com/CodeEditorLand/Sky/tree/Current/Source/pages/index.astro)**
+1. `Variant` (shell name or alias, e.g. `Mountain`, `Electron`, `BrowserProxy`)
+2. `LandRoute` (Wind route id `R30` or preset, resolved via `ResolveRoute`)
+3. `Mountain=true`, `Electron=true`, `BrowserProxy=true`
+4. default `Browser`
 
-```typescript
-// From Sky/Source/pages/index.astro - environment detection
-const Bundle = process.env["Bundle"] === "true";
-const Mountain = process.env["Mountain"] === "true";
-const Electron = process.env["Electron"] === "true";
-const BrowserProxy = process.env["BrowserProxy"] === "true";
-
-// Determine workbench type
-const WorkbenchType =
-	Electron || Mountain
-		? "Electron"
-		: BrowserProxy
-			? "BrowserProxy"
-			: "Browser"; // Default, not null
-```
-
-`Mountain` maps to the Electron workbench (same workbench shape, different IPC
+`Mountain` maps to the Electron layout (same workbench shape, different IPC
 backend). `BrowserProxy` uses its own proxy-backed layout. Unused variants are
-tree-shaken by `Vite` and do not enter the production module graph.
+tree-shaken by Vite and do not enter the production module graph.
 
-For bundled builds, `process.env["Boot"]` and `process.env["Pack"]` gate which
-variants are bundled through Vite/Astro (see `Bundled/<Variant>/Layout.astro`).
+For bundled builds, `Boot` and `Pack` gate which variants are bundled through
+Vite/Astro (see `Element/Sky/Source/Workbench/Bundled/<Variant>/Layout.astro`).
 
 > [!NOTE]
 >
-> The four bundled layouts live under
-> [`Sky/Source/Workbench/Bundled/`](https://github.com/CodeEditorLand/Sky/tree/Current/Source/Workbench/Bundled)
-> as `Browser`, `Electron`, `Sessions` and `Workbench`.
+> The four bundled layouts live under `Element/Sky/Source/Workbench/Bundled/` as
+> `Browser`, `Electron`, `Sessions` and `Workbench`.
 
 ---
 
@@ -620,7 +547,7 @@ lives, so dispatch has somewhere to look before it crosses a process boundary.
 
 ```text
 Command Registration:
-    Wind (UI commands)      -- registered in Wind services
+    Workbench (UI commands) -- registered in the WebView workbench
     Mountain (native)       -- registered as Tauri command handlers
     Cocoon (extensions)     -- registered via vscode.commands.registerCommand
 ```
@@ -649,17 +576,17 @@ sequenceDiagram
     User->>Wind: Trigger command (palette, keybinding, programmatic)
     Wind->>Wind: Is it a UI command?
     alt UI command
-        Wind->>Wind: Execute directly in Effect-TS
+        Wind->>Wind: Execute directly in the workbench
     else Native or extension command
-        Wind->>Tauri: invoke('commands:execute')
+        Wind->>Tauri: MountainIPCInvoke { method: 'commands:execute' }
         Tauri->>Mountain: Route to CommandHandler
         Mountain->>Mountain: Is it a native command?
         alt Native command
             Mountain->>Mountain: Execute Rust handler
         else Extension command
-            Mountain->>Cocoon: gRPC command request
+            Mountain->>Cocoon: Vine.CocoonService/ProcessMountainRequest (reverse command route)
             Cocoon->>Cocoon: Execute extension command
-            Cocoon-->>Mountain: gRPC response
+            Cocoon-->>Mountain: GenericResponse
         end
         Mountain-->>Tauri: Result
         Tauri-->>Wind: Result
@@ -680,7 +607,7 @@ flow above.
 
 | Category        | Registered In | Examples                                                                     |
 | --------------- | ------------- | ---------------------------------------------------------------------------- |
-| Native editor   | `Wind`        | `cursorMove`, `type`, `replacePreviousChar`                                  |
+| Native editor   | Workbench     | `cursorMove`, `type`, `replacePreviousChar`                                  |
 | Window/UI       | `Mountain`    | `workbench.action.toggleSidebar`, `workbench.action.terminal.toggleTerminal` |
 | File operations | `Mountain`    | `workbench.action.files.save`, `workbench.action.files.openFile`             |
 | Extension       | `Cocoon`      | `editor.action.formatDocument`, `git.commit`                                 |
@@ -725,9 +652,7 @@ Editor renders in Sky UI
 
 ```ts
 // The read step of the path above, crossing into Mountain's native fs.
-TauriInvoke("MountainIPCInvoke", {
-	method: "file:readFile",
-});
+const result = await invoke(MountainCommands.READ, path);
 ```
 
 > [!NOTE]
@@ -780,9 +705,10 @@ trading maximum compatibility against performance.
 shims only the RPC glue beneath them, so behaviour matches upstream by
 construction.
 
-The `Cocoon` extension host loads unmodified VS Code `extHost*.ts` source files.
-The `ExtHostContext`/`MainContext` RPC glue that normally runs in Electron's
-main process is shimmed by `Cocoon` to work over `gRPC`.
+The `Cocoon` extension host loads the vanilla VS Code `extensionHostProcess.js`
+compiled by `Rest`. `RPCProtocol` runs in-process; `MainContext` methods are
+relayed to `Mountain` through `Vine.CocoonService/ProcessMountainRequest`, and
+reverse calls dispatch through `Element/Cocoon/Source/Protocol/Reverse.ts`.
 
 Coverage: All APIs that the stock implementation handles in-process are
 immediately compatible.
@@ -792,8 +718,9 @@ immediately compatible.
 **What Track B does:** it intercepts the I/O-heavy calls and re-implements them
 against `Mountain`'s native `Rust` services instead of Node.js.
 
-For I/O-heavy APIs, the `Cocoon` `vscode` shim routes operations through `gRPC`
-to `Mountain` for native `Rust` execution. This provides:
+For I/O-heavy APIs, `Cocoon`'s `MainContext` `Relay` sends the operation to
+`Mountain` for native `Rust` execution, and `Mountain` dispatches the reverse
+route into the hosted ext-host proxies. This provides:
 
 - Faster filesystem operations (native syscalls vs Node.js fs)
 - Direct OS integration (clipboard, dialogs, keychain)
@@ -804,16 +731,16 @@ On the `Wind` side the equivalent interception point is
 [`Wind/Source/Shim/IPCInterceptor.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Shim/IPCInterceptor.ts),
 which is gated behind `TierShim`.
 
-**[`Wind/Source/Service/TauriMainProcessService.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/TauriMainProcessService.ts)**
+**`Element/Wind/Source/Service/TauriMainProcessService/Dispatch/TauriMountainDispatch.ts`**
 
 ```ts
 // Shim imports - every invoke is wrapped before it reaches Mountain.
-import { createInterceptedInvoke } from "../Shim/IPCInterceptor.js";
+import { createInterceptedInvoke } from "../../../Shim/IPCInterceptor.js";
 ```
 
 > [!NOTE]
 >
-> With `TierShim` off the wrapper is a pass-through and the module is
+> With `TierShim=None` the wrapper is a pass-through and the module is
 > tree-shaken out of the bundle entirely.
 
 ### Coverage Matrix 📊

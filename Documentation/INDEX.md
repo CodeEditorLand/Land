@@ -106,7 +106,7 @@ graph TB
 | Document                                                               | Purpose                               |
 | ---------------------------------------------------------------------- | ------------------------------------- |
 | [`Module/Telemetry/Overview.md`](Module/Telemetry/Overview.md)         | Telemetry overview and tier policy    |
-| [`Module/Telemetry/Effect-OTel.md`](Module/Telemetry/Effect-OTel.md)   | Event capture and export path         |
+| [`Module/Telemetry/Effect-OTel.md`](Module/Telemetry/Effect-OTel.md)   | OpenTelemetry integration pattern     |
 | [`Module/Telemetry/Sidecars.md`](Module/Telemetry/Sidecars.md)         | Telemetry sidecars and their wiring   |
 | [`Module/Telemetry/Tree-Shaking.md`](Module/Telemetry/Tree-Shaking.md) | Telemetry tree-shaking and tier gates |
 

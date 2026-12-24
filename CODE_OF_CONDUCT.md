@@ -14,7 +14,7 @@ It answers four questions:
 - Who enforces it
 - What follows when someone falls short
 
-## Contents 🧭
+## Table of Contents 📑
 
 1. [Our Pledge](#our-pledge)
 2. [Our Standards](#our-standards)

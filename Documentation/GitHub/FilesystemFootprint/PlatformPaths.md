@@ -31,6 +31,19 @@ OS-specific resolution for every per-bundle, OS-managed, and temp-directory path
 
 ---
 
+## Table of Contents 📑
+
+1. [Resolution Rule](#resolution-rule)
+2. [macOS Layout](#macos-layout)
+3. [Linux Layout](#linux-layout)
+4. [Windows Layout](#windows-layout)
+5. [User-Dotfile Resolution (cross-OS)](#user-dotfile-resolution-cross-os)
+6. [Foreign-Tool Directories Land Creates](#foreign-tool-directories-land-creates)
+7. [In-Tree Build Artefacts](#in-tree-build-artefacts)
+8. [Related Documentation](#related-documentation)
+
+---
+
 ## Resolution Rule 📐
 
 What the resolution rule does:
@@ -51,7 +64,7 @@ the `dirs` crate. Three helpers do almost all the work.
 | `temp_dir()` via `std::env` | `$TMPDIR` (`/var/folders/<XX>/T/`)        | `/tmp/`                                              | `%TEMP%` (`C:\Users\<user>\AppData\Local\Temp\`)               |
 
 `<id>` is whichever per-profile `Tauri` bundle identifier the build emits. See
-section Bundle-Identifier Story of the master
+section The Bundle-Identifier Story of the master
 [`FilesystemFootprint.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint.md)
 for examples.
 
@@ -82,19 +95,23 @@ graph TB
     OS -->|fallback| TM[std::env::temp_dir]
 ```
 
-`Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile.rs`:
+`Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs`:
 
 ```rust
-let Base = match AppDataPrefix::Fn() {
+(match AppDataPrefix::Fn() {
 	Some(Prefix) => PathBuf::from(Prefix).join("logs"),
+
 	None => std::env::temp_dir().join("land-editor-logs"),
-};
+})
+.join(Stamp)
 ```
 
 > [!NOTE]
 >
-> This is the one branch that decides between the per-bundle tree and the
-> temp-dir fallback on every OS.
+> `AppDataPrefix` scans the macOS app-support root for a `land.editor.*mountain`
+> directory. On Linux and Windows that macOS-style base directory is normally
+> absent, so the lookup resolves `None` and the Mountain dev log uses the
+> `<tmp>/land-editor-logs` fallback there.
 
 ---
 
@@ -105,7 +122,7 @@ What the macOS layout does:
 - It places `Land` state under the three Cocoa library roots.
 - `Application Support` holds data and config.
 - `Caches` holds disposable bytes.
-- `Logs` is the `Tauri` default sink.
+- `Logs` receives extension-host logs through `app_log_dir`.
 
 > [!NOTE]
 >
@@ -113,38 +130,44 @@ What the macOS layout does:
 
 ### Per-bundle paths (Tauri-resolved) 📦
 
-| Path                                                                | Helper          | Producer                                                              | Purpose                                                                                                       |
-| ------------------------------------------------------------------- | --------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `~/Library/Application Support/<bundle>/machine-id.txt`             | `app_data_dir`  | `ProcessManagement/InitializationData.rs::get_or_generate_machine_id` | Stable per-install UUID surfaced as `vscode.env.machineId`. Created once with `Uuid::new_v4()` and persisted. |
-| `~/Library/Application Support/<bundle>/User/settings.json`         | `app_data_dir`  | `AppLifecycle.rs:457`, seeds `{}`                                     | User settings.                                                                                                |
-| `~/Library/Application Support/<bundle>/User/keybindings.json`      | `app_data_dir`  | `AppLifecycle.rs:458`, seeds `[]`                                     | Keybinding overrides.                                                                                         |
-| `~/Library/Application Support/<bundle>/User/tasks.json`            | `app_data_dir`  | `AppLifecycle.rs:459`, seeds `{}`                                     | Tasks definitions.                                                                                            |
-| `~/Library/Application Support/<bundle>/User/extensions.json`       | `app_data_dir`  | `AppLifecycle.rs:460`, seeds `[]`                                     | Extension recommendations.                                                                                    |
-| `~/Library/Application Support/<bundle>/User/mcp.json`              | `app_data_dir`  | `AppLifecycle.rs:461`, seeds `{}`                                     | MCP server registry.                                                                                          |
-| `~/Library/Application Support/<bundle>/User/globalStorage/`        | `app_data_dir`  | Workbench plus `Environment/StorageProvider.rs`                       | Per-extension `Memento`-backed globalState, JSON per extension.                                               |
-| `~/Library/Application Support/<bundle>/User/workspaceStorage/`     | `app_data_dir`  | Workbench                                                             | Per-workspace state.                                                                                          |
-| `~/Library/Application Support/<bundle>/User/profiles/...`          | `app_data_dir`  | Workbench profile system                                              | Profile-scoped settings overlay.                                                                              |
-| `~/Library/Application Support/<bundle>/User/snippets/`             | `app_data_dir`  | Workbench                                                             | User-defined snippets.                                                                                        |
-| `~/Library/Application Support/<bundle>/User/prompts/`              | `app_data_dir`  | Chat surfaces                                                         | Saved chat requests.                                                                                          |
-| `~/Library/Application Support/<bundle>/CachedConfigurations/...`   | `app_data_dir`  | Workbench configuration system                                        | Computed defaults overlay cache.                                                                              |
-| `~/Library/Application Support/<bundle>/logs/<ts>/Mountain.dev.log` | `app_data_dir`  | `IPC/DevLog/WriteToFile.rs::ResolveLogDirectory`                      | Per-session timestamped `Rust`-side log. Not pruned today.                                                    |
-| `~/Library/Application Support/<bundle>/logs/window1/output_*`      | `app_data_dir`  | Workbench `LogService`                                                | Per-window workbench-side log files. Seeded directory is `logs/window1/`.                                     |
-| `~/Library/Caches/<bundle>/`                                        | `app_cache_dir` | `Tauri` runtime plus webview asset caches                             | 200+ MB after a few sessions. Not pruned by the app.                                                          |
-| `~/Library/Logs/<bundle>/`                                          | `app_log_dir`   | `Tauri` default, rarely used                                          | Empty in normal operation; main logs land under `app_data_dir`.                                               |
+| Path                                                                               | Helper          | Producer                                                                                                                               | Purpose                                                                                                       |
+| ---------------------------------------------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `~/Library/Application Support/<bundle>/machine-id.txt`                            | `app_data_dir`  | `Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/Identity/GetOrGenerateMachineID.rs`                        | Stable per-install UUID surfaced as `vscode.env.machineId`. Created once with `Uuid::new_v4()` and persisted. |
+| `~/Library/Application Support/<bundle>/User/settings.json`                        | `app_data_dir`  | `Element/Common/Configuration/Source/Domain/Profile/Layout/Table/Files.rs`                                                             | User settings, seeded with `{}`.                                                                              |
+| `~/Library/Application Support/<bundle>/User/keybindings.json`                     | `app_data_dir`  | same seeder                                                                                                                            | Keybinding overrides, seeded with `[]`.                                                                       |
+| `~/Library/Application Support/<bundle>/User/tasks.json`                           | `app_data_dir`  | same seeder                                                                                                                            | Tasks definitions, seeded with `{}`.                                                                          |
+| `~/Library/Application Support/<bundle>/User/extensions.json`                      | `app_data_dir`  | same seeder                                                                                                                            | Extension recommendations, seeded with `[]`.                                                                  |
+| `~/Library/Application Support/<bundle>/User/mcp.json`                             | `app_data_dir`  | same seeder                                                                                                                            | MCP server registry, seeded with `{}`.                                                                        |
+| `~/Library/Application Support/<bundle>/User/globalStorage/`                       | `app_data_dir`  | `Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/ExtensionHost/ConstructExtensionHostInitializationData.rs` | Extension-host global storage root (`globalStorageHome`).                                                     |
+| `~/Library/Application Support/<bundle>/User/globalStorage/global.json`            | `app_data_dir`  | `Element/Common/Configuration/Source/Domain/Profile/Layout/File/GlobalStateFile.rs`                                                    | Global memento file.                                                                                          |
+| `~/Library/Application Support/<bundle>/User/globalStorage.json`                   | `app_data_dir`  | `Element/Mountain/Configuration/Source/ApplicationState/Internal/PathResolution.rs`                                                    | Global-scope memento storage file.                                                                            |
+| `~/Library/Application Support/<bundle>/User/workspaceStorage/`                    | `app_data_dir`  | `Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/ExtensionHost/ConstructExtensionHostInitializationData.rs` | Extension-host workspace storage root (`workspaceStorageHome`).                                               |
+| `~/Library/Application Support/<bundle>/User/workspaceStorage/<id>/storage.json`   | `app_data_dir`  | `Element/Mountain/Configuration/Source/ApplicationState/Internal/PathResolution.rs`                                                    | Per-workspace memento storage.                                                                                |
+| `~/Library/Application Support/<bundle>/User/workspaceStorage/vscode-chat-images/` | `app_data_dir`  | `Element/Common/Configuration/Source/Domain/Profile/Layout/Table/Dirs.rs`                                                              | Chat-image scratch storage.                                                                                   |
+| `~/Library/Application Support/<bundle>/User/extensions/`                          | `app_data_dir`  | same directory table                                                                                                                   | Per-profile extension directory seeded under userdata.                                                        |
+| `~/Library/Application Support/<bundle>/User/profiles/__default__profile__/`       | `app_data_dir`  | same directory table                                                                                                                   | Default profile directory.                                                                                    |
+| `~/Library/Application Support/<bundle>/User/snippets/`                            | `app_data_dir`  | same directory table                                                                                                                   | User-defined snippets.                                                                                        |
+| `~/Library/Application Support/<bundle>/User/prompts/`                             | `app_data_dir`  | same directory table                                                                                                                   | Saved chat prompts.                                                                                           |
+| `~/Library/Application Support/<bundle>/User/caches/`                              | `app_data_dir`  | same directory table                                                                                                                   | Per-profile caches.                                                                                           |
+| `~/Library/Application Support/<bundle>/CachedConfigurations/...`                  | `app_data_dir`  | same directory table                                                                                                                   | Computed defaults overlay cache.                                                                              |
+| `~/Library/Application Support/<bundle>/Backups/<workspaceId>/`                    | `app_data_dir`  | `Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/Sandbox/ConstructSandboxConfiguration.rs`                  | Sandbox configuration backup path.                                                                            |
+| `~/Library/Application Support/<bundle>/logs/<stamp>/Mountain.dev.log`             | `app_data_dir`  | `Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile.rs`                                                                 | Per-session `Rust`-side dev log. Not pruned today.                                                            |
+| `~/Library/Application Support/<bundle>/logs/<stamp>/window1/output_*`             | `app_data_dir`  | Workbench `LogService`                                                                                                                 | Per-window workbench-side log files.                                                                          |
+| `~/Library/Caches/<bundle>/`                                                       | `app_cache_dir` | `Tauri` runtime plus webview asset caches                                                                                              | 200+ MB after a few sessions. Not pruned by the app.                                                          |
+| `~/Library/Logs/<bundle>/`                                                         | `app_log_dir`   | `Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/ExtensionHost/ConstructExtensionHostInitializationData.rs` | Extension-host logs (`logsLocation`).                                                                         |
 
 Producers above resolve to the following files in the `Mountain` Element:
 
-- [`Source/ProcessManagement/InitializationData.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/ProcessManagement/InitializationData.rs)
-- [`Source/Binary/Main/AppLifecycle.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Binary/Main/AppLifecycle.rs)
-- [`Source/Environment/StorageProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/StorageProvider.rs)
-- [`Source/IPC/DevLog/WriteToFile.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/DevLog/WriteToFile.rs)
+- [`Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/Identity/GetOrGenerateMachineID.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/ProcessManagement/InitializationData/Identity/GetOrGenerateMachineID.rs)
+- [`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Dirs/Resolve.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Binary/Main/AppLifecycle/Dirs/Resolve.rs)
+- [`Element/Mountain/Configuration/Source/Environment/Transport/StorageProvider/Events/SaveStorageToDisk.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Environment/Transport/StorageProvider/Events/SaveStorageToDisk.rs)
+- [`Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs)
 
-`Element/Mountain/Configuration/Source/ProcessManagement/InitializationData.rs`:
+`Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/Identity/GetOrGenerateMachineID.rs`:
 
 ```rust
-async fn get_or_generate_machine_id(app_data_dir:&PathBuf) -> String {
-	let machine_id_path = app_data_dir.join("machine-id.txt");
-	let new_machine_id = Uuid::new_v4().to_string();
+let machine_id_path = app_data_dir.join("machine-id.txt");
+let new_machine_id = Uuid::new_v4().to_string();
 ```
 
 > [!NOTE]
@@ -173,34 +196,31 @@ What these paths do:
 What the temp-dir writes do:
 
 - They stage short-lived scratch files outside the per-bundle tree.
-- Those files are a short-lived `.zshrc`, a fallback proto, and a fallback log
-  root.
+- Those files are a short-lived `.zshrc`, an extension-host socket, and fallback
+  storage or log roots.
 
 `std::env::temp_dir()` resolves to `$TMPDIR`, a per-user `/var/folders/<XX>/T/`
 directory.
 
-| Path                                        | Producer                                                                        | Lifetime                                                                                                                                                                   |
-| ------------------------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `$TMPDIR/land-zsh-integration-<pid>/.zshrc` | `Environment/Terminal/ShellIntegration.rs:106`                                  | Per integrated-terminal launch. Process-scoped name, but the file lingers after the shell exits. macOS sweeps `$TMPDIR` infrequently; the user accumulates one per launch. |
-| `$TMPDIR/vine_fallback.proto`               | `Cocoon/Services/Mountain/Client/Service.ts:647`, `gRPC/Server/Service.ts:2096` | Per gRPC client init when the bundled proto resource is missing. Overwritten on each init, not deleted.                                                                    |
-| `$TMPDIR/land-editor-logs/<ts>/`            | `IPC/DevLog/WriteToFile.rs:95`                                                  | Fallback only. Used when `AppDataPrefix::Fn()` cannot resolve a bundle identifier. Normally empty.                                                                         |
-
-The two `TypeScript` producers live in the `Cocoon` Element:
-
-- [`Source/Services/Mountain/Client/Service.ts`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Services/Mountain/Client/Service.ts)
-- [`Source/Services/gRPC/Server/Service.ts`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Services/gRPC/Server/Service.ts)
+| Path                                                          | Producer                                                                                                    | Lifetime                                                                                                                                                                       |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `$TMPDIR/land-zsh-integration-<pid>/.zshrc`                   | `Element/Mountain/Configuration/Source/Environment/Runtime/Terminal/Computation/Compute.rs`                 | Per integrated-terminal zsh launch. Process-scoped name, but the file lingers after the shell exits. macOS sweeps `$TMPDIR` infrequently; the user accumulates one per launch. |
+| `$TMPDIR/land-exthost-<stamp>-<prefix>.sock`                  | `Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Launch/BuildCocoonEnvironment.rs` | Per Cocoon session on Unix; the Windows equivalent is a named pipe. Removed when Cocoon cleans up its listener.                                                                |
+| `$TMPDIR/land-exthost-storage/`, `$TMPDIR/land-exthost-logs/` | `Element/Cocoon/Source/Protocol/InitData/Function/Product/BuildInitData.ts`                                 | Fallback only, when `LAND_INIT_DATA_FILE` is absent.                                                                                                                           |
+| `$TMPDIR/land-editor-logs/<stamp>/`                           | `Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs`                  | Fallback only, when `AppDataPrefix::Fn()` resolves no bundle identifier.                                                                                                       |
 
 `Element/Mountain/Configuration/Source/Environment/Runtime/Terminal/Computation/Compute.rs`:
 
 ```rust
-let TmpDir = std::env::temp_dir().join(format!("land-zsh-integration-{}", std::process::id()));
-let ZshRcPath = TmpDir.join(".zshrc");
+let TmpDir = std::env::temp_dir()
+	.join(format!("land-zsh-integration-{}", std::process::id()));
 ```
 
 > [!NOTE]
 >
-> The directory name carries the PID, so each terminal launch leaves its own
-> copy behind rather than reusing one.
+> The directory name carries the PID, so each zsh terminal launch leaves its own
+> copy behind rather than reusing one. Setting `LAND_SHELL_INTEGRATION=0`
+> disables the shell-integration path.
 
 ---
 
@@ -222,17 +242,21 @@ What the Linux layout does:
 `<XDG_*>` defaults are respected. Otherwise the `dirs` crate falls back to the
 freedesktop.org base-directory spec.
 
-| Path                                                                            | Helper           | Producer                                  | Purpose                                                                                                           |
-| ------------------------------------------------------------------------------- | ---------------- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `~/.local/share/<bundle>/machine-id.txt`                                        | `app_data_dir`   | `InitializationData.rs`                   | Same content as macOS, different location.                                                                        |
-| `~/.local/share/<bundle>/User/{settings,keybindings,tasks,extensions,mcp}.json` | `app_data_dir`   | `AppLifecycle.rs`                         | Workbench userdata defaults.                                                                                      |
-| `~/.local/share/<bundle>/User/globalStorage/`                                   | `app_data_dir`   | Workbench plus `StorageProvider.rs`       | Per-extension `Memento` storage.                                                                                  |
-| `~/.local/share/<bundle>/logs/<ts>/Mountain.dev.log`                            | `app_data_dir`   | `IPC/DevLog/WriteToFile.rs`               | Per-session `Rust`-side log. Same naming as macOS.                                                                |
-| `~/.config/<bundle>/`                                                           | `app_config_dir` | `Environment/ConfigurationProvider/*`     | Settings and keybindings flow through this resolver. May coexist with `app_data_dir` content depending on caller. |
-| `~/.cache/<bundle>/`                                                            | `app_cache_dir`  | `Tauri` runtime plus webview asset caches | Webview cache equivalent.                                                                                         |
+| Path                                                                            | Helper           | Producer                                                                                                                               | Purpose                                                         |
+| ------------------------------------------------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `~/.local/share/<bundle>/machine-id.txt`                                        | `app_data_dir`   | `Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/Identity/GetOrGenerateMachineID.rs`                        | Same content as macOS, different location.                      |
+| `~/.local/share/<bundle>/User/{settings,keybindings,tasks,extensions,mcp}.json` | `app_data_dir`   | `Element/Common/Configuration/Source/Domain/Profile/Layout/Table/Files.rs`                                                             | Workbench userdata defaults.                                    |
+| `~/.local/share/<bundle>/User/globalStorage/`                                   | `app_data_dir`   | `Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/ExtensionHost/ConstructExtensionHostInitializationData.rs` | Extension-host global storage root.                             |
+| `~/.local/share/<bundle>/User/workspaceStorage/<id>/storage.json`               | `app_data_dir`   | `Element/Mountain/Configuration/Source/ApplicationState/Internal/PathResolution.rs`                                                    | Per-workspace memento storage.                                  |
+| `~/.local/share/<bundle>/User/globalStorage.json`                               | `app_data_dir`   | same producer                                                                                                                          | Global-scope memento storage file.                              |
+| `~/.local/share/<bundle>/Backups/<workspaceId>/`                                | `app_data_dir`   | `Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/Sandbox/ConstructSandboxConfiguration.rs`                  | Sandbox configuration backup path.                              |
+| `~/.local/share/<bundle>/logs/<stamp>/window1/output_*`                         | `app_data_dir`   | Workbench `LogService`                                                                                                                 | Per-window workbench logs.                                      |
+| `~/.local/share/<bundle>/logs/`                                                 | `app_log_dir`    | `Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/ExtensionHost/ConstructExtensionHostInitializationData.rs` | Extension-host logs (`logsLocation`).                           |
+| `~/.config/<bundle>/`                                                           | `app_config_dir` | `Element/Mountain/Configuration/Source/Environment/Workspace/ConfigurationProvider/UpdateValue/UpdateConfigurationValue.rs`            | Settings writes; keybindings flow through the same config root. |
+| `~/.cache/<bundle>/`                                                            | `app_cache_dir`  | `Tauri` runtime plus webview asset caches                                                                                              | Webview cache equivalent.                                       |
 
 The config resolver is
-[`Source/Environment/ConfigurationProvider/`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/ConfigurationProvider)
+[`Element/Mountain/Configuration/Source/Environment/Workspace/ConfigurationProvider/`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Environment/Workspace/ConfigurationProvider)
 in the `Mountain` Element.
 
 ```sh
@@ -243,6 +267,12 @@ XDG_DATA_HOME=~/.local/share ls ~/.local/share/<bundle>/logs/
 >
 > Overriding `XDG_DATA_HOME` relocates the whole data tree, logs included,
 > without any change to `Land`.
+
+> [!NOTE]
+>
+> `AppDataPrefix` scans the macOS app-support path, so in normal Linux use the
+> Mountain dev log lands at `/tmp/land-editor-logs/<stamp>/Mountain.dev.log`
+> unless `TMPDIR` overrides it.
 
 ### OS-managed paths (Linux) 🔒
 
@@ -262,16 +292,17 @@ What these paths do:
 
 What the temp-dir writes do:
 
-- They use the same three scratch producers as macOS.
+- They use the same scratch producers as macOS.
 - They live under a system-swept `/tmp`.
 
 `std::env::temp_dir()` resolves to `/tmp/`, unless `$TMPDIR` overrides it.
 
-| Path                                     | Producer                                     | Note                                                                          |
-| ---------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------- |
-| `/tmp/land-zsh-integration-<pid>/.zshrc` | `Environment/Terminal/ShellIntegration.rs`   | systemd-tmpfiles sweeps `/tmp` on boot, so leakage is less severe than macOS. |
-| `/tmp/vine_fallback.proto`               | `Cocoon/Services/Mountain/Client/Service.ts` | Same fallback semantics as macOS.                                             |
-| `/tmp/land-editor-logs/<ts>/`            | `IPC/DevLog/WriteToFile.rs`                  | Same fallback semantics as macOS.                                             |
+| Path                                                    | Producer                                                                                                    | Note                                                                          |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `/tmp/land-zsh-integration-<pid>/.zshrc`                | `Element/Mountain/Configuration/Source/Environment/Runtime/Terminal/Computation/Compute.rs`                 | systemd-tmpfiles sweeps `/tmp` on boot, so leakage is less severe than macOS. |
+| `/tmp/land-exthost-<stamp>-<prefix>.sock`               | `Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Launch/BuildCocoonEnvironment.rs` | Per-session Unix socket; removed on Cocoon cleanup.                           |
+| `/tmp/land-exthost-storage/`, `/tmp/land-exthost-logs/` | `Element/Cocoon/Source/Protocol/InitData/Function/Product/BuildInitData.ts`                                 | Fallback only when `LAND_INIT_DATA_FILE` is absent.                           |
+| `/tmp/land-editor-logs/<stamp>/`                        | `Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs`                  | Fallback for the Mountain dev log.                                            |
 
 ---
 
@@ -296,10 +327,18 @@ What the Windows layout does:
 | -------------------------------------------------------------------------- | --------------- | ----------------------------------------------------------------------------------------------------- |
 | `%APPDATA%\<bundle>\machine-id.txt`                                        | `app_data_dir`  | `dirs` resolves to `FOLDERID_RoamingAppData`, that is `C:\Users\<user>\AppData\Roaming\<bundle>\`.    |
 | `%APPDATA%\<bundle>\User\{settings,keybindings,tasks,extensions,mcp}.json` | `app_data_dir`  | Same JSON shape as macOS / Linux.                                                                     |
-| `%APPDATA%\<bundle>\User\globalStorage\`                                   | `app_data_dir`  | Per-extension `Memento` storage.                                                                      |
-| `%APPDATA%\<bundle>\logs\<ts>\Mountain.dev.log`                            | `app_data_dir`  | Per-session `Rust`-side log.                                                                          |
+| `%APPDATA%\<bundle>\User\globalStorage\`                                   | `app_data_dir`  | Extension-host global storage root.                                                                   |
+| `%APPDATA%\<bundle>\User\workspaceStorage\<id>\storage.json`               | `app_data_dir`  | Per-workspace memento storage.                                                                        |
+| `%APPDATA%\<bundle>\User\globalStorage.json`                               | `app_data_dir`  | Global-scope memento storage file.                                                                    |
+| `%APPDATA%\<bundle>\Backups\<workspaceId>\`                                | `app_data_dir`  | Sandbox configuration backup path.                                                                    |
+| `%APPDATA%\<bundle>\logs\<stamp>\window1\output_*`                         | `app_data_dir`  | Per-window workbench logs.                                                                            |
 | `%LOCALAPPDATA%\<bundle>\`                                                 | `app_cache_dir` | `FOLDERID_LocalAppData`, that is `C:\Users\<user>\AppData\Local\<bundle>\`. `Tauri` / webview caches. |
-| `%LOCALAPPDATA%\<bundle>\logs\`                                            | `app_log_dir`   | `Tauri` default, rarely used.                                                                         |
+| `%LOCALAPPDATA%\<bundle>\logs\`                                            | `app_log_dir`   | Extension-host logs (`logsLocation`).                                                                 |
+
+> [!NOTE]
+>
+> `AppDataPrefix` scans the macOS app-support root only. On Windows the Mountain
+> dev log uses `%TEMP%\land-editor-logs\<stamp>\Mountain.dev.log`.
 
 ### OS-managed paths (Windows) 🔒
 
@@ -325,11 +364,11 @@ What the temp-dir writes do:
 `std::env::temp_dir()` resolves to `%TEMP%`, that is
 `C:\Users\<user>\AppData\Local\Temp\`.
 
-| Path                                       | Producer                                     | Note                                                                                                  |
-| ------------------------------------------ | -------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `%TEMP%\land-zsh-integration-<pid>\.zshrc` | `Environment/Terminal/ShellIntegration.rs`   | No-op on Windows in practice; the zsh-integration path only triggers when the user opens a zsh shell. |
-| `%TEMP%\vine_fallback.proto`               | `Cocoon/Services/Mountain/Client/Service.ts` | Same fallback semantics as macOS.                                                                     |
-| `%TEMP%\land-editor-logs\<ts>\`            | `IPC/DevLog/WriteToFile.rs`                  | Same fallback semantics as macOS.                                                                     |
+| Path                                                        | Producer                                                                                    | Note                                                                                                  |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `%TEMP%\land-zsh-integration-<pid>\.zshrc`                  | `Element/Mountain/Configuration/Source/Environment/Runtime/Terminal/Computation/Compute.rs` | No-op on Windows in practice; the zsh-integration path only triggers when the user opens a zsh shell. |
+| `%TEMP%\land-exthost-storage\`, `%TEMP%\land-exthost-logs\` | `Element/Cocoon/Source/Protocol/InitData/Function/Product/BuildInitData.ts`                 | Fallback only when `LAND_INIT_DATA_FILE` is absent.                                                   |
+| `%TEMP%\land-editor-logs\<stamp>\`                          | `Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs`  | Fallback for the Mountain dev log.                                                                    |
 
 ---
 
@@ -337,21 +376,21 @@ What the temp-dir writes do:
 
 What dotfile resolution does:
 
-- It expands `~/.fiddee/` to the caller's home directory identically on all
-  three platforms.
+- It expands `~/.fcd/` to the caller's home directory identically on all three
+  platforms.
 - No OS-specific branch is needed.
 
-The `~/.fiddee/` tree resolves the same way on every OS. See
+The `~/.fcd/` tree resolves the same way on every OS. See
 [`UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md)
 for the table.
 
-| OS      | Resolves to                |
-| ------- | -------------------------- |
-| macOS   | `/Users/<user>/.fiddee/`   |
-| Linux   | `/home/<user>/.fiddee/`    |
-| Windows | `C:\Users\<user>\.fiddee\` |
+| OS      | Resolves to             |
+| ------- | ----------------------- |
+| macOS   | `/Users/<user>/.fcd/`   |
+| Linux   | `/home/<user>/.fcd/`    |
+| Windows | `C:\Users\<user>\.fcd\` |
 
-`~/.land/extensions/`, the legacy fan-out, follows the same convention.
+`~/.land/extensions/`, the compatibility scan root, follows the same convention.
 
 ---
 
@@ -359,27 +398,30 @@ for the table.
 
 What this startup step does:
 
-- It pre-creates two directories owned by other tools.
+- It pre-creates two directories owned by other tools when the matching toggle
+  is enabled.
 - VS Code's startup `stat` probes then find them and stop logging errors.
 
-[`Binary/Main/AppLifecycle.rs:440`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Binary/Main/AppLifecycle.rs)
-pre-creates two directories that belong to other tools. Cross-OS:
+`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Dirs/Resolve.rs`
+pre-creates the enabled entries from
+`Element/Mountain/Configuration/Generated/Rest/AgentDirectories.rs`. Cross-OS:
 
 | Path                 | macOS                            | Linux                           | Windows                            |
 | -------------------- | -------------------------------- | ------------------------------- | ---------------------------------- |
 | `~/.claude/agents/`  | `/Users/<user>/.claude/agents/`  | `/home/<user>/.claude/agents/`  | `C:\Users\<user>\.claude\agents\`  |
 | `~/.copilot/agents/` | `/Users/<user>/.copilot/agents/` | `/home/<user>/.copilot/agents/` | `C:\Users\<user>\.copilot\agents\` |
 
-`Land` does not write to either path; it only runs `mkdir -p`. If the user does
-not have those tools installed, these dirs nonetheless persist after `Land`'s
-first boot. Candidate for tier-gating: see
+`Land` does not write to either path; it only runs `mkdir -p`. The `Create` flag
+on each row is gated by the `AgentClaude` and `AgentCopilot` toggles in
+`Common::Agent::Directory`. Candidate for tier-gating: see
 [section G of `Encapsulation.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Encapsulation.md).
 
-`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle.rs`:
+`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Dirs/Resolve.rs`:
 
 ```rust
-HomeDir.join(".claude/agents"),
-HomeDir.join(".copilot/agents"),
+for Entry in crate::AgentDirectories::Creatable() {
+	Dirs.push(HomeDir.join(Entry.Path));
+}
 ```
 
 > [!NOTE]
@@ -399,19 +441,17 @@ What the build artefacts do:
 
 Cross-OS, not part of the user-install footprint:
 
-| Path                                                     | Purpose                                                                                  |
-| -------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `Element/Mountain/Target/`                               | `Rust` build output. Hundreds of MB to several GB per profile.                           |
-| `Element/Mountain/Target/debug/extensions.manifest.json` | PreBake cache of built-in extension manifests.                                           |
-| `Element/Mountain/Target/Resources/extensions/`          | Bundled built-in extensions copied into the `.app` Resources tree. Read-only.            |
-| `Element/Mountain/Target/<profile>/.../*.app`            | Built bundle. `Maintain Script Sign` re-signs in place.                                  |
-| `Element/Sky/Target/`                                    | Astro / `Vite` build output, workbench and webview assets.                               |
-| `Element/<Other>/Target/`                                | Per-Element `TypeScript` compile output.                                                 |
-| `Element/Mountain/Cargo.toml.Backup`                     | Build-script residue; `Maintain` wrappers rewrite and restore, sometimes leaving a diff. |
+| Path                                          | Purpose                                                                                     |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `Element/Mountain/Target/`                    | `Rust` build output. Hundreds of MB to several GB per profile.                              |
+| `Element/Sky/Target/`                         | Astro / `Vite` build output, workbench and webview assets.                                  |
+| `Element/Rest/Target/`                        | Compiled VS Code tree and the `extensions.manifest.json` produced by `Rest server`.         |
+| `Element/Mountain/Target/<profile>/.../*.app` | Built bundle. `Maintain Script Sign` re-signs in place.                                     |
+| `Element/<Other>/Target/`                     | Per-Element `TypeScript` or `Rust` compile output.                                          |
+| `Element/Mountain/Cargo.toml`                 | Manifest rewritten during builds; a `.Backup` residue file may sit beside it after a crash. |
 
 Re-signing is `Maintain Script Sign` in this repository. The `Target/` trees
-belong to [`Mountain`](https://github.com/CodeEditorLand/Mountain/tree/Current)
-and [`Sky`](https://github.com/CodeEditorLand/Sky/tree/Current).
+belong to the Elements that produce them.
 
 ```sh
 du -sh Element/Mountain/Target Element/Sky/Target
@@ -427,7 +467,7 @@ du -sh Element/Mountain/Target Element/Sky/Target
 ## Related Documentation 📚
 
 - [`UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md) -
-  the `~/.fiddee/` tree, cross-OS.
+  the `~/.fcd/` tree, cross-OS.
 - [`PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md) -
   which Element writes which path.
 - [`Cleanup.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Cleanup.md) -

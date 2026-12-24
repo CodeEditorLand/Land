@@ -1,30 +1,28 @@
 # Production Zero: Tree-Shaking Telemetry
 
-> [!IMPORTANT] **Current state:** telemetry is `OTLP`-only and dev opt-in.
-> `PostHog` is decommissioned and the `Output` Element no longer exists (`Rest`
-> owns the compiled tree); `PostHog`, `posthog-js` and `Output` references below
-> are historical. The production guarantee is: no telemetry SDK bytes, no `OTLP`
-> collector URL, and no PostHog endpoint or `posthog-js` import.
-
 The contract: a `cargo build --release` of any `Rust` Element and an
-`astro build` of `Sky` must contain the following.
+`astro build` of `Sky` must contain zero telemetry SDK bytes, no `OTLP`
+collector URL, and no `land:` event prefix. Telemetry is `OTLP`-only and dev
+opt-in.
 
-- Zero bytes of telemetry SDK code.
-- No `PostHog` endpoint string.
-- No `OTLP` collector URL.
-- No `posthog-js` import.
+> [!IMPORTANT]
+>
+> The compile-time gates are the primary guarantee;
+> `.env.Land.Production.Telemetry` (`Capture=false`, `Emit=false`) is the
+> runtime belt-and-braces switch.
 
 ---
 
-## Table of Contents 📖
+## Table of Contents 📑
 
 1. [The Three Gates](#the-three-gates)
 2. [Rust Gate](#rust-gate)
 3. [TypeScript Gate](#typescript-gate)
 4. [Astro Gate](#astro-gate)
-5. [The phc Key](#the-phc-key)
-6. [Smoke Test](#smoke-test)
-7. [Related Documentation](#related-documentation)
+5. [Worker Gate](#worker-gate)
+6. [Release Overlay](#release-overlay)
+7. [Smoke Test](#smoke-test)
+8. [Related Documentation](#related-documentation)
 
 ---
 
@@ -41,9 +39,6 @@ Every capture site is gated by three layers stacked from outside in.
 Production builds rely on the build mode gate, so the two runtime gates never
 run.
 
-The pipe toggle was originally named `OTLPEnabled`; the current name is `Emit`.
-The old `.env.Land.PostHog*` files and `Report` key are historical.
-
 ```mermaid
 graph TB
     S[Capture site] --> G1[Build mode gate]
@@ -51,7 +46,6 @@ graph TB
     G1 -->|debug| G2[Capture kill switch]
     G2 -->|Capture false| Z
     G2 -->|Capture true| G3[Per-pipe toggles]
-    G3 --> R[Report]
     G3 --> E[Emit]
 ```
 
@@ -61,145 +55,239 @@ graph TB
 
 `cfg!(debug_assertions)` is `false` in `--release`.
 
+`Element/Common/Configuration/Source/Communication/Telemetry/Allowed/OTLP.rs`:
+
 ```rust
-pub fn Fn(EventName: &str, Properties: Option<Vec<(&str, &str)>>) {
-    if !cfg!(debug_assertions) { return; }
-    if std::env::var("Capture").as_deref() == Ok("false") { return; }
-    /* ...call PostHog... */
+pub fn Fn() -> bool {
+	if !cfg!(debug_assertions) {
+		return false;
+	}
+
+	let C = Cached::Fn();
+
+	C.Capture && C.Emit
 }
 ```
 
-The compiler and linker then do the following.
+`Element/Common/Configuration/Source/Communication/Telemetry/EmitOTLPSpan/Span.rs`
+returns early when `Allowed::OTLP::Fn()` is false, before it delegates to
+`Console::Telemetry::Emit::Traces::Span_Gated::Fn`.
 
-- LLVM constant-folds the `if` and drops the dead branch.
-- The `posthog-rs` calls underneath become unreachable.
-- Linker GC strips the symbol entirely.
+`Element/Mountain/Configuration/Source/Diagnostics/Emit/EmissionAllowed.rs`
+repeats the build-constant rule for the `Mountain` macros:
 
-Verify with the following commands.
+```rust
+pub(super) fn Fn() -> bool {
+	if !cfg!(debug_assertions) {
+		return false;
+	}
+
+	if matches!(Constants::Capture::Const, "false" | "0" | "off") {
+		return false;
+	}
+
+	if matches!(Constants::OTLP::Const, "false" | "0" | "off") {
+		return false;
+	}
+
+	true
+}
+```
+
+The `otel_span!` and `otel_event!` bodies are behind
+`#[cfg(feature = "Telemetry")]`
+(`Element/Mountain/Configuration/Source/Diagnostics/Macro/OtelSpan.rs` and
+`OtelEvent.rs`). `Telemetry` is declared in `Element/Mountain/Cargo.toml` and is
+not in `default`, so a plain release build compiles both macros to nothing.
+
+The `DevLog` feature is emitted only for the `debug` Cargo profile by
+`Element/Maintain/Configuration/Source/Build/Transaction/Mountain/Pipeline/Run.rs`;
+`Element/Mountain/Configuration/Source/IPC/DevLog/EmitOTLPSpan.rs` is compiled
+under `any(feature = "DevLog", feature = "Telemetry")`, so a release build has
+no IPC span module either.
+
+Verify after a release build:
 
 ```sh
-cargo build -p Mountain --release
-strings Element/Mountain/Target/release/Mountain | grep -c "posthog\|/capture/\|i.posthog.com"
-# 0
+cargo run -p Maintain -- Test --Telemetry --Target mountain
 ```
 
 ---
 
 ## TypeScript Gate 📦
 
-`esbuild` and `Vite` substitute `process.env.NODE_ENV` and `import.meta.env.DEV`
-literally at build time when configured with `define`.
+The build toolchain substitutes `process.env.NODE_ENV` and `import.meta.env.DEV`
+literally at build time.
+
+`Element/Cocoon/Source/Telemetry/OTLPBridge/Function/CaptureSpan.ts` starts with
+a production early return, so the span payload construction below it is dead
+code in a production bundle:
 
 ```ts
-// esbuild.config.ts
-{
-    define: {
-        "process.env.NODE_ENV": JSON.stringify(
-            process.env["NODE_ENV"] ?? "development",
-        ),
-    },
-}
+if (process.env["NODE_ENV"] === "production") return;
+
+if (!State.OTLPAvailable) return;
 ```
 
-The bridge uses a lazy import so the SDK stays out of the module graph.
+`Element/Cocoon/Source/Telemetry/Configuration/Function/ReadConfiguration.ts`
+folds the same check into `Emit`:
 
 ```ts
-let Bridge: typeof import("./PostHogBridge.js") | undefined;
-if (process.env.NODE_ENV !== "production") {
-	Bridge = await import("./PostHogBridge.js");
-}
-export const CaptureEvent = (
-	Name: string,
-	Properties: Record<string, unknown>,
-): void => {
-	Bridge?.CaptureEvent(Name, Properties);
-};
+export default (): Configuration => ({
+	Emit:
+		ReadBoolean("Emit", true) &&
+		ReadBoolean("Capture", true) &&
+		process.env["NODE_ENV"] !== "production",
+	Pipe: ReadString("Pipe", "http://127.0.0.1:4318"),
+});
 ```
 
-In a production build `esbuild` rewrites the guard as follows.
+`Element/Cocoon/Source/Hooks/Telemetry/Function/Active.ts` gates optional hook
+spans on `Configuration().Emit`, so the hook path is silent when the production
+define closes it.
 
-```js
-if ("production" !== "production") {
-	Bridge = await import("./PostHogBridge.js");
-}
-```
-
-The rewrite has three consequences.
-
-- It constant-folds to `if (false)`.
-- It drops the `await import()`.
-- The chunk graph never sees `PostHogBridge.js`.
-
-Verify with the following commands.
-
-```sh
-NODE_ENV=production pnpm run --filter Cocoon build
-grep -rn "i.posthog.com\|/batch/" Element/Cocoon/Target/
-# 0 matches
-```
+The shared scan has no `cocoon` target; the `NODE_ENV` define and the early
+return are the Cocoon production mechanism, and `Test --Telemetry` covers
+`mountain`, `sky` and `worker`.
 
 ---
 
 ## Astro Gate 📦
 
 `Vite` replaces `import.meta.env.DEV` with `false` for `astro build`. Wrap every
-`Sky` bridge import in the following guard.
+`Sky` bridge import in the following guard
+(`Element/Sky/Source/Workbench/TelemetryBridge.astro`):
+
+```astro
+<script type="module">
+	if (import.meta.env.DEV) {
+		// OTLP Bridge - PerformanceObserver for land:* marks → OTLP/HTTP
+		await import("../Workbench/Electron/OTELBridge.js");
+	}
+</script>
+```
+
+`Element/Sky/Source/Workbench/Electron/OTELBridge.ts` repeats the guard and
+checks the build-baked `Capture` and `Emit` values before it arms the observer:
 
 ```ts
-if (import.meta.env.DEV) {
-	const { default: InitTelemetry } = await import("./Telemetry/Bridge.js");
-	InitTelemetry();
+if (import.meta.env.DEV && OTLPPipeEnabled) {
+	Observer.observe({ buffered: true, type: "mark" });
+
+	Observer.observe({ buffered: true, type: "measure" });
 }
 ```
 
-Verify with the following commands.
+The build defines come from
+`Element/Common/Configuration/Source/Runtime/Build/Define/Table.rs` through
+`ResolveDefines` in `Element/Sky/astro.config.ts`.
+
+Verify after a `Sky` build:
 
 ```sh
-pnpm run --filter Sky build
-grep -rn "posthog\|otlp\|jaeger" Element/Sky/Target/Static/Application/
-# 0 matches
+cargo run -p Maintain -- Test --Telemetry --Target sky
 ```
 
 ---
 
-## The phc Key 🔑
+## Worker Gate 📦
 
-The `phc_` key has a narrow release path.
+`Element/Worker/Source/Worker.ts` lazy-imports the bridge only in development:
 
-- It is built into release builds only if a release path imports the bridge.
-- The build mode gate means a clean release never sees the key.
-- The few release-mode events kept on purpose, for example license activations,
-  use a separate anonymous-only key.
-- That key belongs in `.env.Land.PostHog.Production`, a file not present in the
-  current tree, and is gated through a different module that does not import the
-  dev bridge.
+```ts
+let WorkerTelemetry: typeof import("./Telemetry/Bridge.js") | undefined;
+
+if (__DEV__) {
+	void import("./Telemetry/Bridge.js")
+		.then((Module) => {
+			WorkerTelemetry = Module;
+
+			Module.Initialize();
+		})
+		.catch(() => {});
+}
+```
+
+`__DEV__` is defined from `NODE_ENV` with a `production` default in
+`Element/Common/Configuration/Source/Runtime/Build/Define/Table.rs`. A
+production build replaces `__DEV__` with `false`, so the import is never emitted
+and the bridge never enters the module graph.
+
+`Element/Worker/Source/Telemetry/Bridge/CaptureSpan.ts` and `CaptureEvent.ts`
+also return early when `!__DEV__`, when `Emit` is false, or when `Pipe` is
+empty.
+
+Verify after a `Worker` build:
+
+```sh
+cargo run -p Maintain -- Test --Telemetry --Target worker
+```
+
+---
+
+## Release Overlay 🔑
+
+`.env.Land.Production.Telemetry` exists in the tree with the following values.
+
+| Var       | Value                   |
+| --------- | ----------------------- |
+| `Pipe`    | `http://127.0.0.1:4318` |
+| `Emit`    | `false`                 |
+| `Capture` | `false`                 |
+| `Trace`   | _(empty)_               |
+| `Record`  | `0`                     |
+
+It is merged after `.env.Land.Telemetry` when `Release` is true, as implemented
+by `Substrate/Compositional/Source/Environment/Resolve/Resolve_Files.rs` and the
+domain order in `Substrate/Compositional/Source/Environment/Root/Domains.rs`.
+The compile-time gates above are the primary guarantee; `Capture=false` and
+`Emit=false` short-circuit any path the tree-shake might miss.
+
+There is no third-party capture key and no external analytics SDK in the release
+path.
 
 ---
 
 ## Smoke Test 📋
 
-Run the tree-shake smoke test with the following command.
+Run the tree-shake check over built artifacts with the following command.
 
 ```sh
-sh Maintain/Test/TelemetryTreeShake.sh
+cargo run -p Maintain -- Test --Telemetry
 ```
 
-The script does the following.
+`Element/Maintain/Configuration/Source/Test/Telemetry.rs` scans built binaries
+and JavaScript bundles for forbidden telemetry names.
 
-- Builds `Mountain` in `--release`.
-- Builds `Cocoon`, `Sky`, and `Output` with `NODE_ENV=production`.
-- Runs `strings`, `grep`, and `du -sh` against the output.
-- Fails CI if any forbidden symbol is found.
+- `mountain` scans the release binaries listed in
+  `Element/Maintain/Configuration/Source/Test/Telemetry/Config/Binaries.rs`:
+  `Element/Mountain/Target/release/Mountain`, `Element/Air/Target/release/Air`,
+  `Element/Rest/Target/release/Rest`, `Element/Grove/Target/release/Grove`,
+  `Element/SideCar/Target/release/SideCar` and
+  `Element/SideCar/Target/release/Download`.
+- `sky` scans `.js` files under `Element/Sky/Target/Static`.
+- `worker` scans `.js` files under `Element/Worker/Target`.
+- `cocoon` is in the default target list but is not handled; the scan prints a
+  warning and skips it.
+- A missing artifact is reported as `skip` and does not fail the check.
+- The scan prunes `node_modules` and `Documentation` directories and skips
+  `.map` files.
+- The forbidden patterns live in
+  `Element/Maintain/Configuration/Source/Test/Telemetry/Config/Patterns.rs`;
+  they include `/v1/traces` and `land:`, plus third-party capture markers.
+- A surviving forbidden name fails the check; `--DryRun` prints the plan and
+  reports no hits.
 
-`Maintain/Test/TelemetryTreeShake.sh` lands in the same commit as the `Wind` and
-`Sky` bridges.
+`--Target` narrows the scan to one consumer (`mountain`, `sky` or `worker`).
+`--Check` on the `Test` verb is for `cargo check`, not the telemetry scan.
 
 ---
 
 ## Related Documentation 📖
 
-- [Overview](Overview.md) - the two-pipe telemetry design.
-- [Effect-OTel](Effect-OTel.md) - the `Effect` span integration pattern.
+- [Overview](Overview.md) - the `OTLP` telemetry design.
+- [OpenTelemetry Integration Pattern](Effect-OTel.md) - the current `OTLP` span
+  and export integration pattern.
 - [Sidecars](Sidecars.md) - per-tier `Rust` sidecar wiring.
 - [Building](../../GitHub/Building.md) - build profiles and artifact layout.
 - [Build Pipeline](../../GitHub/BuildPipeline.md) - build-phase ordering.

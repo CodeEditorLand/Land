@@ -225,7 +225,7 @@
         "commands"
     ],
     "git.autoRepositoryDetection": "subFolders",
-    "git.autofetch": "all",
+    "git.autofetch": false,
     "git.autofetchPeriod": 3600,
     "git.autorefresh": true,
     "git.countBadge": "all",
