@@ -1,0 +1,20 @@
+//! # LibraryStore::Inventory::Query::Artefact::One
+
+use super::*;
+
+/// One artefact by element and kind.
+#[salsa::tracked]
+pub fn Fn(
+	Database:&dyn super::super::Database::Trait::Trait,
+
+	Input:super::Table::Struct,
+
+	Element:String,
+
+	Kind:String,
+) -> Option<Published> {
+	All::Fn(Database, Input)
+		.iter()
+		.find(|Each| Each.Element == Element && Each.Kind == Kind)
+		.cloned()
+}

@@ -1,0 +1,17 @@
+//! # LibraryStore::Inventory::Query::Artefact::All
+
+use super::*;
+
+/// Every artefact, in key order.
+#[salsa::tracked]
+pub fn Fn(
+	Database:&dyn super::super::Database::Trait::Trait,
+
+	Input:super::Table::Struct,
+) -> Vec<Published> {
+	let mut Row = Input.Artefacts(Database).clone();
+
+	Row.sort_by(|A, B| (&A.Element, &A.Kind).cmp(&(&B.Element, &B.Kind)));
+
+	Row
+}
