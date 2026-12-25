@@ -14,6 +14,9 @@
 //! - `RequestSlab<T>` MUST reject stale keys and never alias a reused slot.
 //! - `Scratch` MUST allocate strings and copied slices and reclaim them on
 //!   `reset`.
+//! - `Capability::Plan` MUST resolve a requirement to `Route::Native` only when
+//!   its capability is available, otherwise to its declared fallback route, and
+//!   report missing capability ids through `Coverage`.
 //!
 //! ## Limits
 //!
@@ -51,6 +54,9 @@ mod Api_Surface;
 
 #[path = "Round/ByteRing_Keeps_Newest_Suffix.rs"]
 mod ByteRing_Keeps_Newest_Suffix;
+
+#[path = "Round/Capability_Plan_Resolves_And_Reports.rs"]
+mod Capability_Plan_Resolves_And_Reports;
 
 #[path = "Round/Latest_Coalesces.rs"]
 mod Latest_Coalesces;

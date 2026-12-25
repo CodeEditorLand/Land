@@ -13,6 +13,9 @@
 //! - `RequestSlab<T>` MUST reject stale keys after removal or slot reuse.
 //! - `Scratch` MUST allocate strings and copied slices from a reset-able arena
 //!   without `unsafe`.
+//! - `Capability::Plan` MUST resolve a requirement to `Route::Native` only when
+//!   its capability is available and otherwise to the route named by the
+//!   requirement's declared `Fallback` policy.
 //!
 //! ## Limits
 //!
@@ -45,6 +48,10 @@
 pub mod Actor;
 
 pub use Actor::{Proactor, ProactorHandle, spawn_proactor};
+
+pub mod Capability;
+
+pub mod Coverage;
 
 #[path = "ByteRing.rs"]
 mod ByteRing_Impl;

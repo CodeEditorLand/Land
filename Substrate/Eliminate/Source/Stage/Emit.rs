@@ -15,6 +15,12 @@
 //!   `Write_Checked::Fn(At, Text, Validate, Producer)`: form, then write
 //!   through `Hosted::File::WriteChanged::Fn`; the answer is whether the bytes
 //!   changed.
+//! - `Write` with `LAND_REACTOR_BUILD=1` consults the content-addressed
+//!   `Cache`: a hit (same output path, exact input bytes, producer, inliner
+//!   version and existing output digest) skips `Form` and `Save` and answers
+//!   `false`; a miss runs the unchanged path and records the output digest.
+//!   Cache I/O failures fall back to the unchanged path. Default builds never
+//!   touch the cache.
 //! - `MUST` write only when the final bytes differ from the file on disk
 //!   (mechanism: `Hosted::File::WriteChanged::Fn`).
 //! - `MUST` stamp provenance automatically so no emitter passes its own banner
@@ -52,10 +58,18 @@
 /// Returns `Error::Enum::Parse`/`Script` for unparseable source and
 /// `Error::Enum::Write` when the write fails.
 pub fn Write(At:&Path, Text:&str, Producer:&str) -> Result::Type<bool> {
+	if Cache::Enabled() {
+		if let Some(Context) = Cache::Context::Of() {
+			return Cache::Write_At(&Context, At, Text, Producer);
+		}
+	}
+
 	let Final = Form::Fn(At, Text, Producer)?;
 
 	Save::Fn(At, &Final)
 }
+
+mod Cache;
 
 pub mod Form;
 
