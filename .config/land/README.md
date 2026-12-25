@@ -54,6 +54,29 @@ Each alias selects the generated config, so the compiler profile and the
 resolved environment travel together. The alias builds `Mountain`; Tauri
 packaging and the non-Rust stages remain in `Maintain Build`.
 
+## Checking without building
+
+The generated config also works for `cargo check`; the current aliases only
+wrap `build`, so invoke check through the config directly:
+
+```sh
+cargo --config .config/land/generated/profiles/debug-electron.toml check -p Mountain
+```
+
+`cargo check` runs Mountain's build script and therefore sees the same profile
+environment. It does not package the application.
+
+## What still needs Maintain
+
+The generated aliases do not invoke `Maintain.exe`; a clean checkout can run
+`cargo land-debug-electron` without a prebuilt Maintain binary. Cargo still
+compiles the `Maintain` **library** because `Mountain` depends on it and its
+build script calls the Maintain-owned Mountain build transaction.
+
+The full application pipeline is still `Maintain Build` (Wind, Rest, Cocoon,
+Sky, sidecar staging and Tauri packaging). `cargo build` alone builds Rust
+targets, not that pipeline.
+
 ## Two things to know
 
 - **Do not add `--profile` to an alias invocation.** The alias already selects
