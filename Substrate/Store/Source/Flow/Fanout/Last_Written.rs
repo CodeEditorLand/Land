@@ -11,6 +11,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 
 	Ok({
 		let Eliminated:Vec<String> = Table_Of::Fn(&Last.Writes);
+
 		Eliminated
 	})
 }

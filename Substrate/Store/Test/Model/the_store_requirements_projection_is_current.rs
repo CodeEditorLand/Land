@@ -231,6 +231,7 @@ fn Fn() {
 						)
 					})
 					.collect();
+
 			Eliminated
 		})
 		.expect("writes manifests");

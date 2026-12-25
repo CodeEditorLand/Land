@@ -4,6 +4,7 @@ impl super::Struct {
 	/// Build the capture system for one compiler run in `Cwd` over `FS`.
 	pub(in crate::TypeScript::Validate) fn New(
 		Cwd:String,
+
 		FS:Arc<dyn FS>,
 	) -> Self {
 		let Diagnostics:Arc<Mutex<Vec<Diagnostic>>> =

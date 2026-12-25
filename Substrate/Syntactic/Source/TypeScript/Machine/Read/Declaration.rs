@@ -3,6 +3,7 @@
 /// Collect one declaration.
 pub(in crate::TypeScript::Machine) fn Fn(
 	One:&OxcDeclaration<'_>,
+
 	Model:&mut Model::Source::Struct,
 ) {
 	match One {

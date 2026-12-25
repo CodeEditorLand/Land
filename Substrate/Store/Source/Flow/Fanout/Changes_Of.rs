@@ -29,6 +29,7 @@ pub fn Fn(Writes:&[String]) -> Vec<Change::Struct> {
 			})
 
 			|> Default);
+
 				Eliminated
 			},
 			Removed:{
@@ -42,6 +43,7 @@ pub fn Fn(Writes:&[String]) -> Vec<Change::Struct> {
 			})
 
 			|> Default);
+
 				Eliminated
 			},
 			Table,

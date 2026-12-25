@@ -104,6 +104,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			Holes:{
 				let Eliminated:usize =
 					Own_Schemas.iter().map(|Each| Each.Holes.len()).sum();
+
 				Eliminated
 			},
 

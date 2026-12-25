@@ -3,6 +3,7 @@
 /// Record one declaration, whatever kind it is.
 pub(in crate::TypeScript) fn Fn(
 	One:&Declaration<'_>,
+
 	Into:&mut Vec<Summary::Item::Struct>,
 ) {
 	match One {

@@ -6,6 +6,7 @@
 /// (keys carry no row values); `Rows` evaluates the query.
 pub fn Fn(
 	Store:&std::path::Path,
+
 	After:u64,
 ) -> Result<Vec<Delta::Struct>, String> {
 	let Listeners = Read(Store)?;

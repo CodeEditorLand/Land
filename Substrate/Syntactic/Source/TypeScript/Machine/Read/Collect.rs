@@ -3,6 +3,7 @@
 /// Collect the declarations and imports of one parsed module.
 pub(in crate::TypeScript::Machine) fn Fn(
 	Program:&Program<'_>,
+
 	Model:&mut Model::Source::Struct,
 ) {
 	for Each in &Program.body {

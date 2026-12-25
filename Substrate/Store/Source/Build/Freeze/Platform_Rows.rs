@@ -19,6 +19,7 @@ pub(super) fn Fn(Variant:&str) -> Vec<Type> {
 			("isMobile", false),
 			("isCI", false),
 		];
+
 		Eliminated
 	}
 	.iter()

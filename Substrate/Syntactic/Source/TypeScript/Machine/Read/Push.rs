@@ -3,7 +3,9 @@
 /// Push one declaration entry.
 pub(in crate::TypeScript::Machine) fn Fn(
 	Model:&mut Model::Source::Struct,
+
 	Name:&str,
+
 	Kind:Model::Declare::Kind::Enum,
 ) {
 	Model.Declarations.push(Model::Declare::Declaration::Struct {

@@ -3,7 +3,9 @@
 /// Run the compiler once over `Arguments` and collect its report.
 pub(in crate::TypeScript::Validate) fn Fn(
 	Arguments:Vec<String>,
+
 	Cwd:String,
+
 	FS:Arc<dyn FS>,
 ) -> Report {
 	let _Guard = COMPILER_LOCK.lock().unwrap_or_else(|Each| Each.into_inner());

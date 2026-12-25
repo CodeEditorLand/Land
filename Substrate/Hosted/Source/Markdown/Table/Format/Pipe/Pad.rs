@@ -12,6 +12,7 @@
 /// One row, every cell padded to its column's width.
 pub(in crate::Markdown::Table::Format) fn Fn(
 	Row:&[String],
+
 	Widths:&[usize],
 ) -> String {
 	crate::Markdown::Table::Row::Fn(Row, Widths)

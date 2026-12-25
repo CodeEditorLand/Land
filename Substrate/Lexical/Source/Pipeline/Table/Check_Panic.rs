@@ -2,6 +2,7 @@
 
 pub(in crate::Pipeline::Table) fn Fn(
 	Name:&str,
+
 	Pieces:&[Piece::Enum],
 ) -> Result<(), String> {
 	let mut Previous:Option<String> = None;

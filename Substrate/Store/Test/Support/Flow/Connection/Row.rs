@@ -6,9 +6,13 @@
 
 pub fn Fn(
 	ID:&str,
+
 	From:&str,
+
 	To:&str,
+
 	Kind:&str,
+
 	Order:u32,
 ) -> Connection::Type {
 	Connection::Type {

@@ -3,6 +3,7 @@
 /// Resolve `HostPort` through `ToSocketAddrs`, bounded by `Timeout`.
 pub(in crate::Telemetry) fn Fn(
 	HostPort:&str,
+
 	Timeout:Duration,
 ) -> Option<Vec<SocketAddr>> {
 	let (Sender, Receiver) = mpsc::channel();

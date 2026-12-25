@@ -181,6 +181,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			("Generation", "Validated", "Fail", "Failed", "Error"),
 			("Generation", "Compared", "Fail", "Failed", "Error"),
 		];
+
 		Eliminated
 	}
 	.iter()

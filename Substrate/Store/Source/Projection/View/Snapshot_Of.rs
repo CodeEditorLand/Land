@@ -2,6 +2,7 @@
 
 pub(super) fn Fn(
 	Store:&std::path::Path,
+
 	Each:&Type,
 ) -> Result<Snapshot, String> {
 	let Known:Vec<&str> = crate::Foundation::Family::All::Fn()

@@ -3,6 +3,7 @@
 /// Reduce a program body to declarations and imports.
 pub(in crate::TypeScript) fn Fn(
 	Body:&[Statement<'_>],
+
 	Text:&str,
 ) -> Summary::Type::Struct {
 	let mut Items:Vec<Summary::Item::Struct> = Vec::new();

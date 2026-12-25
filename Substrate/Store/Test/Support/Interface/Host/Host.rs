@@ -7,7 +7,9 @@
 /// One host row.
 pub fn Fn(
 	ID:&str,
+
 	Root:&str,
+
 	FrontendDist:&str,
 ) -> LibraryStore::Interface::Host::Type {
 	LibraryStore::Interface::Host::Type {

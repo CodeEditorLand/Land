@@ -10,6 +10,7 @@ fn Fn() {
 		},
 		Summary::Item::Struct {
 			Kind:String::from("fn"),
+
 			Name:String::from("Epsilon"),
 		},
 	];

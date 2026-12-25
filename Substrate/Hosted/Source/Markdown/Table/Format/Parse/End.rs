@@ -15,6 +15,7 @@
 /// markup and is not the end of the tag.
 pub(in crate::Markdown::Table::Format) fn Fn(
 	Source:&str,
+
 	At:usize,
 ) -> Option<usize> {
 	let Bytes = Source.as_bytes();

@@ -4,6 +4,7 @@
 /// groups.
 pub(in crate::Pipeline::Compile) fn Fn(
 	Stream:&Stream,
+
 	Output:&mut Vec<Pm_Group>,
 ) {
 	let Tokens:Vec<TokenTree> = Stream.clone().into_iter().collect();

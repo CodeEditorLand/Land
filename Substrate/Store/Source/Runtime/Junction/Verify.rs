@@ -7,6 +7,7 @@
 /// consumer runs.
 pub(super) fn Fn(
 	Store:&Path,
+
 	One:&crate::Runtime::Publish::Published::Struct,
 ) -> Result<(), String> {
 	let Path = Tabular::Storage::Address::Locate::Fn(Store, &One.At)?;

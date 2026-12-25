@@ -35,6 +35,7 @@ pub fn Fn<T:DeserializeOwned>(
 						.map_err(|Problem| {
 							format!("row `{}`: {Problem}", RowKey.value())
 						})?;
+
 						Eliminated
 					});
 				}
@@ -60,6 +61,7 @@ pub fn Fn<T:DeserializeOwned>(
 						.map_err(|Problem| {
 							format!("row `{}`: {Problem}", RowKey.value())
 						})?;
+
 					Eliminated
 				});
 			}

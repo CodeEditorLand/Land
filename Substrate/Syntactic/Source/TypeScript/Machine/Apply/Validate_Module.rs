@@ -4,6 +4,7 @@
 /// name or a malformed interface member.
 pub(in crate::TypeScript::Machine) fn Fn(
 	Text:&str,
+
 	Module:&Model::Module::Struct,
 ) -> Result<(), String> {
 	let Allocator = Allocator::default();

@@ -12,6 +12,7 @@ pub fn Fn(Store:&Path, Needs:&[Need<'_>]) -> Result<Board::Struct, String> {
 				.iter()
 				.map(|Each| Resolve::Fn(Store, &Artefacts, Each))
 				.collect();
+
 			Eliminated
 		},
 		Published,

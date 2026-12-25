@@ -3,7 +3,9 @@
 /// Flatten a `use` tree into the paths it names.
 pub(in crate::Rust) fn Fn(
 	Tree:&UseTree,
+
 	Prefix:&mut Vec<String>,
+
 	Into:&mut Vec<String>,
 ) {
 	match Tree {

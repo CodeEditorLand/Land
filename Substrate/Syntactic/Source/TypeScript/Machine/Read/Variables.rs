@@ -3,6 +3,7 @@
 /// Collect every declarator of one variable declaration.
 pub(in crate::TypeScript::Machine) fn Fn(
 	Decl:&VariableDeclaration<'_>,
+
 	Model:&mut Model::Source::Struct,
 ) {
 	for Each in &Decl.declarations {

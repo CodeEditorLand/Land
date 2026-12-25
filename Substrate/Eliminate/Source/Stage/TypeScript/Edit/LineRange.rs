@@ -4,6 +4,7 @@
 /// whitespace surrounds it, otherwise the statement alone.
 pub(in crate::Stage::TypeScript) fn Fn(
 	Source:&str,
+
 	Span:Span,
 ) -> (usize, usize) {
 	let Bytes = Source.as_bytes();

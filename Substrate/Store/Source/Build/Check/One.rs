@@ -2,8 +2,11 @@
 
 pub(super) fn Fn(
 	Check:&str,
+
 	Subject:&str,
+
 	Severity:&str,
+
 	Message:&str,
 ) -> Diagnostic::Struct {
 	Diagnostic::Struct {

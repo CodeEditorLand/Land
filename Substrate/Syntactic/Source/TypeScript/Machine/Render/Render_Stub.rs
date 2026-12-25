@@ -4,6 +4,7 @@
 /// generated value and return the OXC-rendered text.
 pub(in crate::TypeScript::Machine) fn Fn(
 	Stub:&str,
+
 	Value:&Model::Value::Enum,
 ) -> Result<String, String> {
 	let Allocator = Allocator::default();

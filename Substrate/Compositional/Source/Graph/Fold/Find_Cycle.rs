@@ -3,6 +3,7 @@
 /// Find a cycle in the directed graph using a three-colour DFS.
 pub(in crate::Graph) fn Fn(
 	Nodes:&[Node],
+
 	Connections:&[Connection],
 ) -> Option<Vec<String>> {
 	let mut Adjacency:BBTreeMap<String, Vec<String>> = BBTreeMap::new();
