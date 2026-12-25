@@ -3,7 +3,8 @@
 [README.md](README.md) -
 [Documentation/GitHub/README.md](Documentation/GitHub/README.md)
 
-All notable changes to [`Land`][Land] 🏞️ (Monorepo) are documented here in our voice:
+All notable changes to [`Land`][Land] 🏞️ (Monorepo) are documented here in our
+voice:
 
 - What we built
 - Why we built it
@@ -35,50 +36,53 @@ Format adapted from [Keep a Changelog](https://keepachangelog.com/).
 [`Element/`](https://github.com/CodeEditorLand/Land/tree/Current/Element) we
 keep the 17 Elements we ship, each a git submodule:
 
-- [**`Air`**][Air] 🪁 - background daemon: updates, downloads, crypto signing and file
-  indexing.
-- [**`Cache`**][Cache] 📦 - process-wide caching primitives: an mmap cache for bundled
-  static assets and a canonical-path cache for security gates.
-- [**`Cocoon`**][Cocoon] 🦋 - `Node.js` extension host: single-process host for vanilla
-  `VS Code` `extensionHostProcess.js` compiled by [`Rest`][Rest] ⛱️.
-- [**`Common`**][Common] 🧑🏻‍🏭 - abstract core library: traits, the `Effect::Action` system and
-  shared DTOs.
-- [**`Echo`**][Echo] 📣 - bounded work-stealing task scheduler and structured concurrency
-  runtime.
-- [**`Exchange`**][Exchange] 🔁 - Element-agnostic export plane: scans each Element's Composite
-  assembly as source, projects `Composite::Vocabulary::Export::Export::Struct`
-  records, resolves `Requires`/`Provides` and publishes the
-  `Store::Interface::Export` family; never imports another Element.
-- [**`Grove`**][Grove] 🌳 - `Rust`/`WASM` extension host with a `Wasmtime` sandbox; not a
-  store.
-- [**`Maintain`**][Maintain] 💪🏻 - tree maintenance CLI: `Rust` verbs for policy and update,
-  repository, format, codegen, template, documentation, release, knowledge,
-  build/run and gates.
-- [**`Mist`**][Mist] 🌫️ - private DNS and local-first networking for `*.editor.land`.
-- [**`Mountain`**][Mountain] ⛰️ - native backend application: `Tauri` shell, `gRPC` server and
-  sidecar lifecycle.
+- [**`Air`**][Air] 🪁 - background daemon: updates, downloads, crypto signing
+  and file indexing.
+- [**`Cache`**][Cache] 📦 - process-wide caching primitives: an mmap cache for
+  bundled static assets and a canonical-path cache for security gates.
+- [**`Cocoon`**][Cocoon] 🦋 - `Node.js` extension host: single-process host for
+  vanilla `VS Code` `extensionHostProcess.js` compiled by [`Rest`][Rest] ⛱️.
+- [**`Common`**][Common] 🧑🏻‍🏭 - abstract core library: traits, the
+  `Effect::Action` system and shared DTOs.
+- [**`Echo`**][Echo] 📣 - bounded work-stealing task scheduler and structured
+  concurrency runtime.
+- [**`Exchange`**][Exchange] 🔁 - Element-agnostic export plane: scans each
+  Element's Composite assembly as source, projects
+  `Composite::Vocabulary::Export::Export::Struct` records, resolves
+  `Requires`/`Provides` and publishes the `Store::Interface::Export` family;
+  never imports another Element.
+- [**`Grove`**][Grove] 🌳 - `Rust`/`WASM` extension host with a `Wasmtime`
+  sandbox; not a store.
+- [**`Maintain`**][Maintain] 💪🏻 - tree maintenance CLI: `Rust` verbs for policy
+  and update, repository, format, codegen, template, documentation, release,
+  knowledge, build/run and gates.
+- [**`Mist`**][Mist] 🌫️ - private DNS and local-first networking for
+  `*.editor.land`.
+- [**`Mountain`**][Mountain] ⛰️ - native backend application: `Tauri` shell,
+  `gRPC` server and sidecar lifecycle.
 - [**`Rest`**][Rest] ⛱️ - compiler and owner of the compiled `VS Code` tree
-  (`extensionHostProcess.js`, workbench bundle) consumed by [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌 and
-  [`Wind`][Wind] 🍃.
+  (`extensionHostProcess.js`, workbench bundle) consumed by
+  [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌 and [`Wind`][Wind] 🍃.
 - [**`SideCar`**][SideCar] 🚃 - prebuilt `Node.js` binaries per target triple.
-- [**`Sky`**][Sky] 🌌 - `Astro` UI layer that renders the editor workbench and bridges
-  `Tauri` events through `SkyBridge`.
+- [**`Sky`**][Sky] 🌌 - `Astro` UI layer that renders the editor workbench and
+  bridges `Tauri` events through `SkyBridge`.
 - [**`Vine`**][Vine] 🌿 - `gRPC` protocol definitions (`Vine.proto`) and their
   implementations.
-- [**`Water`**][Water] 💧 - `VS Code` parity ledger: records the API surfaces `VS Code`
-  declares, what generation emitted and what a live run observed, then reports
-  the remaining gap.
-- [**`Wind`**][Wind] 🍃 - renderer-side `Electron` to `Tauri` compatibility layer, route
-  catalog and channel bridge.
-- [**`Worker`**][Worker] 🍩 - service worker: asset caching, offline support and dynamic
-  `CSS` loading.
+- [**`Water`**][Water] 💧 - `VS Code` parity ledger: records the API surfaces
+  `VS Code` declares, what generation emitted and what a live run observed, then
+  reports the remaining gap.
+- [**`Wind`**][Wind] 🍃 - renderer-side `Electron` to `Tauri` compatibility
+  layer, route catalog and channel bridge.
+- [**`Worker`**][Worker] 🍩 - service worker: asset caching, offline support and
+  dynamic `CSS` loading.
 
-There is no `Output` Element: [`Rest`][Rest] ⛱️ owns the compiled `VS Code` tree.
+There is no `Output` Element: [`Rest`][Rest] ⛱️ owns the compiled `VS Code`
+tree.
 
 Rust Elements keep their source under `Element/<Name>/Configuration/Source/`;
-TypeScript Elements keep theirs under `Element/<Name>/Source/`; [`Water`][Water] 💧 keeps
-only `Element/Water/Configuration/Source/`. Build outputs under `Target/` are
-artifacts.
+TypeScript Elements keep theirs under `Element/<Name>/Source/`;
+[`Water`][Water] 💧 keeps only `Element/Water/Configuration/Source/`. Build
+outputs under `Target/` are artifacts.
 
 [`Substrate/`](https://github.com/CodeEditorLand/Land/tree/Current/Substrate)
 holds the 23 shared domain-neutral crates: `Composite`, `Compositional`,
@@ -155,8 +159,9 @@ graph TB
 We brought the bundled-electron profile to correctness parity with the unbundled
 path and started landing the architectural patches that will take us past it.
 
-The headline number: we drove the [`Cocoon`][Cocoon] 🦋 to [`Mountain`][Mountain] ⛰️ circuit-breaker cascade
-from **17,134 rejections per session** to **zero** in the same workspace.
+The headline number: we drove the [`Cocoon`][Cocoon] 🦋 to
+[`Mountain`][Mountain] ⛰️ circuit-breaker cascade from **17,134 rejections per
+session** to **zero** in the same workspace.
 
 ### Bundled-electron rebuild - the substrate 📦
 
@@ -165,8 +170,9 @@ we hadn't seen on the unbundled path:
 
 - Marker-string drift after `esbuild` rewrote single quotes to double quotes
 - `Rollup` tree-shaking dropped side-effect-only contribution imports
-- The [`Mountain`][Mountain] ⛰️ to [`Sky`][Sky] 🌌 event race amplified because the 25 MB bundle takes
-  ~1500 ms to boot while [`Cocoon`][Cocoon] 🦋 starts activating extensions inside 600 ms
+- The [`Mountain`][Mountain] ⛰️ to [`Sky`][Sky] 🌌 event race amplified because
+  the 25 MB bundle takes ~1500 ms to boot while [`Cocoon`][Cocoon] 🦋 starts
+  activating extensions inside 600 ms
 
 We worked through them all.
 
@@ -183,8 +189,9 @@ We worked through them all.
     - `workspace is not trusted`
 
     So `Rust`'s `std::io::Error` formatting stops tripping the breaker on
-    extension probes. [`Mountain`][Mountain] ⛰️ stamps `JSON-RPC` code `-32004` for benign
-    404s; [`Cocoon`][Cocoon] 🦋 classifies on code first and falls back to the regex.
+    extension probes. [`Mountain`][Mountain] ⛰️ stamps `JSON-RPC` code `-32004`
+    for benign 404s; [`Cocoon`][Cocoon] 🦋 classifies on code first and falls
+    back to the regex.
 
 - We made `GetURLFromURIComponentsDTO` accept three `URI` shapes:
 
@@ -227,7 +234,8 @@ let ErrorCode = if LooksLike404 { -32004 } else { -32000 };
 > [!NOTE]
 >
 > That single line is the whole contract - a benign miss is coded `-32004` so
-> [`Cocoon`][Cocoon] 🦋 can classify on the code before it ever reaches the regex.
+> [`Cocoon`][Cocoon] 🦋 can classify on the code before it ever reaches the
+> regex.
 
 ### File-watching, file-reading, search 🔬
 
@@ -236,13 +244,13 @@ let ErrorCode = if LooksLike404 { -32004 } else { -32000 };
   (`~/.roo/skills-*`, `.vscode/settings.json` in fresh workspaces) stop counting
   against the breaker.
 
-    Same provider now accepts `Value::Number(N)` for the handle so [`Cocoon`][Cocoon] 🦋's
-    numeric `NextProviderHandle()` doesn't collapse 136 watcher handles into a
-    single empty-string entry.
+    Same provider now accepts `Value::Number(N)` for the handle so
+    [`Cocoon`][Cocoon] 🦋's numeric `NextProviderHandle()` doesn't collapse 136
+    watcher handles into a single empty-string entry.
 
 - We replaced our `BuildOpenTextDocument` shim with one that decodes
-  [`Mountain`][Mountain] ⛰️'s `Vec<u8>` `JSON`-array body to a UTF-8 string and exposes the
-  full `TextDocument` API:
+  [`Mountain`][Mountain] ⛰️'s `Vec<u8>` `JSON`-array body to a UTF-8 string and
+  exposes the full `TextDocument` API:
 
     - `positionAt`
     - `offsetAt`
@@ -304,8 +312,8 @@ the document shim it feeds is in [`Cocoon`][Cocoon] 🦋's Workspace namespace
     inspector were stuck because the workbench's view registry never saw user
     extensions' `contributes.views`:
 
-    - The scanner returned 0 user extensions on the first call ([`Mountain`][Mountain] ⛰️'s
-      scan hadn't finished yet)
+    - The scanner returned 0 user extensions on the first call
+      ([`Mountain`][Mountain] ⛰️'s scan hadn't finished yet)
     - The workbench cached that
 
 The transform is
@@ -330,8 +338,9 @@ const DesktopMainImportMarker = "import { localize } from '../../nls.js';";
     - Per-terminal output buffers
 
     When the renderer bridge installs, the renderer invokes it at the end of
-    bridge install, so events [`Mountain`][Mountain] ⛰️ emitted during [`Cocoon`][Cocoon] 🦋's ~600 ms
-    activation cascade still reach listeners that install ~1500 ms later.
+    bridge install, so events [`Mountain`][Mountain] ⛰️ emitted during
+    [`Cocoon`][Cocoon] 🦋's ~600 ms activation cascade still reach listeners
+    that install ~1500 ms later.
 
     We also added an `Identifier` field to `SourceControlManagementProviderDTO`
     so SCM replay re-emits with the original provider id (`git`, `github`, `hg`,
@@ -370,10 +379,10 @@ pub Identifier:String,
 
 - We dropped the `tree:getChildren` timeout from 5000 ms to 1500 ms so a slow
   extension's hung tree-data-provider stops eating five seconds of perceived UI
-  responsiveness, and added a parent-PID watchdog in [`Cocoon`][Cocoon] 🦋: it polls
-  `process.kill(ppid, 0)` every 2 s and self-exits with code 130 on `ESRCH`, so
-  a force-quit on [`Mountain`][Mountain] ⛰️ doesn't orphan [`Cocoon`][Cocoon] 🦋 and require the next boot's
-  port sweep.
+  responsiveness, and added a parent-PID watchdog in [`Cocoon`][Cocoon] 🦋: it
+  polls `process.kill(ppid, 0)` every 2 s and self-exits with code 130 on
+  `ESRCH`, so a force-quit on [`Mountain`][Mountain] ⛰️ doesn't orphan
+  [`Cocoon`][Cocoon] 🦋 and require the next boot's port sweep.
 
 The event names the bridge targets are declared in
 [`Source/IPC/SkyEvent.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/IPC/SkyEvent.ts).
@@ -462,8 +471,8 @@ pub enum ProviderType {
 
 > [!NOTE]
 >
-> Each variant is a contribution point [`Cocoon`][Cocoon] 🦋 can forward, which is why the
-> enum grows every time a language feature lands.
+> Each variant is a contribution point [`Cocoon`][Cocoon] 🦋 can forward, which
+> is why the enum grows every time a language feature lands.
 
 ### Search, SCM, debug, custom editor 🔬
 
@@ -482,23 +491,24 @@ We took these from "renders empty" to "fully working" inside this sprint window:
 
 - **SCM** ships a single stable provider handle per repo.
 
-    - We aligned [`Cocoon`][Cocoon] 🦋's sequential handle allocator with [`Mountain`][Mountain] ⛰️'s marker
-      maps so `register_scm_resource_group` and `update_scm_group` notifications
-      resolve into the same provider entry instead of warning "unknown provider
-      handle: N" for every group update
+    - We aligned [`Cocoon`][Cocoon] 🦋's sequential handle allocator with
+      [`Mountain`][Mountain] ⛰️'s marker maps so `register_scm_resource_group`
+      and `update_scm_group` notifications resolve into the same provider entry
+      instead of warning "unknown provider handle: N" for every group update
     - The git extension reads configuration without `undefined`, status, refs
       and diffs all arrive, and 36 SCM providers register cleanly across the
       monorepo's submodules
 
 - **Debug + custom editors.** We finished the wire shapes for
   `$resolveCustomEditor`, the `sky://command/*` family, and the debug
-  configuration provider, then audited every [`Cocoon`][Cocoon] 🦋 to [`Mountain`][Mountain] ⛰️ DTO boundary
-  for `camelCase` consistency end-to-end.
+  configuration provider, then audited every [`Cocoon`][Cocoon] 🦋 to
+  [`Mountain`][Mountain] ⛰️ DTO boundary for `camelCase` consistency end-to-end.
 
 - **DualTrack.** We added the `LAND_DEFER_RUST*` environment knobs so any
-  method, any domain, or all traffic can be A/B-routed between [`Mountain`][Mountain] ⛰️
-  (`Rust`) and [`Cocoon`][Cocoon] 🦋 (`Node`) at runtime - useful for isolating whether a
-  regression sits in our `Rust` path or upstream's `Node` one.
+  method, any domain, or all traffic can be A/B-routed between
+  [`Mountain`][Mountain] ⛰️ (`Rust`) and [`Cocoon`][Cocoon] 🦋 (`Node`) at
+  runtime - useful for isolating whether a regression sits in our `Rust` path or
+  upstream's `Node` one.
 
 - **`Effect-TS` Proxy fallback.** We wrapped all 10 `vscode.*` namespaces in a
   heuristic Proxy so any future API the workbench reaches for that we haven't
@@ -566,12 +576,13 @@ export const IsRustDeferralEnabled = (Method: string): boolean => {
   `ElectronProfile` produce `electron.profile` and logs land in the right
   app-data directory.
 
-- **Atomic shutdown guard.** [`Mountain`][Mountain] ⛰️'s graceful shutdown was running twice:
+- **Atomic shutdown guard.** [`Mountain`][Mountain] ⛰️'s graceful shutdown was
+  running twice:
 
     - `app_handle.exit(0)` at the end of the first pass made `Tauri` re-deliver
       `ExitRequested { code: Some(0) }`
-    - The shutdown task re-entered, tried to SIGKILL an already-dead [`Cocoon`][Cocoon] 🦋,
-      and logged spurious tcp-connect errors
+    - The shutdown task re-entered, tried to SIGKILL an already-dead
+      [`Cocoon`][Cocoon] 🦋, and logged spurious tcp-connect errors
 
     An atomic guard in the `Tauri` entry blocks the second pass.
 
@@ -584,8 +595,9 @@ export const IsRustDeferralEnabled = (Method: string): boolean => {
     - That broke TextMate syntax highlighting for every grammar
 
 - **Build identifiers.** We landed a two-step rename - first to a verbose
-  profile-tagged binary name, then back to the clean [`Mountain`][Mountain] ⛰️ identifier - to
-  align our `Cargo` and `Tauri` config with the new build pipeline.
+  profile-tagged binary name, then back to the clean [`Mountain`][Mountain] ⛰️
+  identifier - to align our `Cargo` and `Tauri` config with the new build
+  pipeline.
 
     - Same window: we updated the `posthog-rs` 0.5 API call (`api_endpoint()` to
       `host()`)
@@ -611,8 +623,8 @@ ExtensionsGetManifest                         => "extensions:getManifest",
 ## [v2.0] - Editor Launch 🚀
 
 We took the editor from "compiles" to "boots and renders," landing the first
-end-to-end run of the workbench in our `Tauri` webview against a live [`Cocoon`][Cocoon] 🦋
-extension host.
+end-to-end run of the workbench in our `Tauri` webview against a live
+[`Cocoon`][Cocoon] 🦋 extension host.
 
 - **`Mountain.`** We grew to 351 `Rust` files, exposed 70+ `gRPC` RPCs, and
   organised the `IPC` surface into 24 domain modules. We landed the terminal PTY
@@ -695,8 +707,8 @@ otherwise stayed in stabilisation mode across every component.
 
 We shipped the heaviest single quarter of the project so far.
 
-- [**`Mountain`**][Mountain] ⛰️ gained 556 commits (464 in a single month) and put every core
-  module in place:
+- [**`Mountain`**][Mountain] ⛰️ gained 556 commits (464 in a single month) and
+  put every core module in place:
 
     - `gRPC` handlers
     - `WebSocket`
@@ -705,16 +717,17 @@ We shipped the heaviest single quarter of the project so far.
     - Diagnostics
     - Configuration
 
-- [**`Cocoon`**][Cocoon] 🦋 landed 647 commits and roughly 229K lines on top of `Effect-TS`
-  3.17.x.
+- [**`Cocoon`**][Cocoon] 🦋 landed 647 commits and roughly 229K lines on top of
+  `Effect-TS` 3.17.x.
 
-- [**`Wind`**][Wind] 🍃 landed 537 commits and ~226K lines wiring its `Effect-TS` services
-  to [`Mountain`][Mountain] ⛰️.
+- [**`Wind`**][Wind] 🍃 landed 537 commits and ~226K lines wiring its
+  `Effect-TS` services to [`Mountain`][Mountain] ⛰️.
 
 - [**`Common`**][Common] 🧑🏻‍🏭 added 7,418 lines of `Rust` DTOs and trait surfaces.
 
-- [**`Echo`**][Echo] 📣's work-stealing scheduler reached the API refinement we'd been
-  targeting, with priority lanes still on the roadmap for a later cycle.
+- [**`Echo`**][Echo] 📣's work-stealing scheduler reached the API refinement
+  we'd been targeting, with priority lanes still on the roadmap for a later
+  cycle.
 
 ---
 
@@ -722,20 +735,22 @@ We shipped the heaviest single quarter of the project so far.
 
 We brought the extension-host into existence.
 
-- [**`Cocoon`**][Cocoon] 🦋 was created from scratch (291 commits, ~32,982 lines) as the
-  `Effect-TS`-driven sidecar that replaces Electron's utility-process approach.
+- [**`Cocoon`**][Cocoon] 🦋 was created from scratch (291 commits, ~32,982
+  lines) as the `Effect-TS`-driven sidecar that replaces Electron's
+  utility-process approach.
 
-- [**`Wind`**][Wind] 🍃 pivoted to `Effect-TS` at the end of May; we ended the quarter with
-  370 `TypeScript` files.
+- [**`Wind`**][Wind] 🍃 pivoted to `Effect-TS` at the end of May; we ended the
+  quarter with 370 `TypeScript` files.
 
-- [**`Sky`**][Sky] 🌌 stood up the `Tauri`-hosted workbench bootstrap and shipped keyboard
-  layouts for 37 locales.
+- [**`Sky`**][Sky] 🌌 stood up the `Tauri`-hosted workbench bootstrap and
+  shipped keyboard layouts for 37 locales.
 
 - [**`Worker`**][Worker] 🍩 gained service-worker caching plus on-the-fly `CSS`
   transpilation.
 
-- [**`Grove`**][Grove] 🌳 and [**`Mist`**][Mist] 🌫️ moved from concept into architecture planning,
-  ready to be implemented the moment the rest of the stack stabilised.
+- [**`Grove`**][Grove] 🌳 and [**`Mist`**][Mist] 🌫️ moved from concept into
+  architecture planning, ready to be implemented the moment the rest of the
+  stack stabilised.
 
 We also publicly announced our funding from the `NLnet NGI0 Commons Fund` this
 quarter.
@@ -767,9 +782,10 @@ quarter.
   source tree, ready for the transform pipeline we'd build out in the next
   cycle.
 
-- [`Mountain`][Mountain] ⛰️ gained the Android Gradle scaffolding and an 11,162-line mobile
-  schema, plus the `Cargo.toml` feature-flag family (`AirIntegration`,
-  `ExtensionHostCocoon`, ...) that controls what we link in per profile.
+- [`Mountain`][Mountain] ⛰️ gained the Android Gradle scaffolding and an
+  11,162-line mobile schema, plus the `Cargo.toml` feature-flag family
+  (`AirIntegration`, `ExtensionHostCocoon`, ...) that controls what we link in
+  per profile.
 
 - We finished importing the `VS Code` module tree as proper git submodules under
   `Dependency/`.
@@ -780,21 +796,22 @@ quarter.
 
 We laid down the bones.
 
-- **[`Mountain`][Mountain] ⛰️:** 168 commits, ~28K lines of `Rust`, `Tauri` 2.x scaffold, the
-  first `gRPC` scaffolding.
+- **[`Mountain`][Mountain] ⛰️:** 168 commits, ~28K lines of `Rust`, `Tauri` 2.x
+  scaffold, the first `gRPC` scaffolding.
 
 - **[`Sky`][Sky] 🌌:** 600 commits covering `Astro` + `React` + `Firebase`.
 
-- **[`Wind`][Wind] 🍃:** 166 commits, `Monaco` editor mounted, `SCSS`-based styling.
+- **[`Wind`][Wind] 🍃:** 166 commits, `Monaco` editor mounted, `SCSS`-based
+  styling.
 
-- **[`Echo`][Echo] 📣:** 334 commits delivering a sequence-based task scheduler on top of
-  `crossbeam-deque`.
+- **[`Echo`][Echo] 📣:** 334 commits delivering a sequence-based task scheduler
+  on top of `crossbeam-deque`.
 
-- [**`Rest`**][Rest] ⛱️ was created on September 14 (33 files, the first `SWC`-driven
-  compiler shape).
+- [**`Rest`**][Rest] ⛱️ was created on September 14 (33 files, the first
+  `SWC`-driven compiler shape).
 
-We also did our biggest schema reduction in [`Mountain`][Mountain] ⛰️ in the same window: 8,467
-to ~1,000 lines (a 78 % cut).
+We also did our biggest schema reduction in [`Mountain`][Mountain] ⛰️ in the
+same window: 8,467 to ~1,000 lines (a 78 % cut).
 
 ---
 
@@ -833,8 +850,9 @@ to ~1,000 lines (a 78 % cut).
 - We chose `Biome` as our `TypeScript` formatter and `rustfmt-nightly` as our
   `Rust` formatter.
 
-- [`Mountain`][Mountain] ⛰️'s `Tauri` scaffold landed in June, [`Sky`][Sky] 🌌's `Astro` 4 baseline in
-  April, and [`Common`][Common] 🧑🏻‍🏭's first Workers library shape went up in April too.
+- [`Mountain`][Mountain] ⛰️'s `Tauri` scaffold landed in June, [`Sky`][Sky] 🌌's
+  `Astro` 4 baseline in April, and [`Common`][Common] 🧑🏻‍🏭's first Workers library
+  shape went up in April too.
 
 ```mermaid
 graph LR

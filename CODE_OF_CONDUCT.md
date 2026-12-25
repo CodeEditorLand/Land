@@ -3,9 +3,9 @@
 [README.md](README.md) -
 [Documentation/GitHub/README.md](Documentation/GitHub/README.md)
 
-Welcome to our community! This is the Code of Conduct for the
-[`Land`][Land] 🏞️ code editor and
-for every `Element` repository in the [`Land`][Land] 🏞️ ecosystem.
+Welcome to our community! This is the Code of Conduct for the [`Land`][Land] 🏞️
+code editor and for every `Element` repository in the [`Land`][Land] 🏞️
+ecosystem.
 
 It answers four questions:
 

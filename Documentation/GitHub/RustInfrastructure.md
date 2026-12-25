@@ -1,9 +1,9 @@
 # Rust Infrastructure
 
-Every `Rust` component in the [**Land**][Land] 🏞️ system: the abstract common library, the
-native backend application, the task scheduler, and all supporting `Rust`
-services. These components form the native foundation that the entire editor is
-built upon.
+Every `Rust` component in the [**Land**][Land] 🏞️ system: the abstract common
+library, the native backend application, the task scheduler, and all supporting
+`Rust` services. These components form the native foundation that the entire
+editor is built upon.
 
 Shared mechanisms live in the `Substrate/` crates (`Hosted`, `Eliminate`,
 `Projective`, `Store`, `Compositional`, `Constructive`, and the other Substrate
@@ -32,21 +32,21 @@ crates); build composition lives in [`Maintain`][Maintain] 💪🏻 (including
 
 ## Component Summary 📋
 
-| Component  | Crate Type         | Edition | Key Dependencies                                                                  | Role                                                                                                                  |
-| ---------- | ------------------ | ------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| [`Common`][Common] 🧑🏻‍🏭   | Library            | 2024    | `Composite`, `Compositional`, `Hosted`, `Store`, tauri, async-trait, serde, tokio | Shared contracts, DTOs, error types, telemetry and transport helpers, `EffectSmol` async results                      |
-| [`Echo`][Echo] 📣     | Library            | 2024    | tokio, crossbeam-deque, [`Common`][Common] 🧑🏻‍🏭                                                  | Priority work-stealing task scheduler                                                                                 |
-| [`Mountain`][Mountain] ⛰️ | Binary+Library     | 2024    | [`Common`][Common] 🧑🏻‍🏭, [`Echo`][Echo] 📣, [`Mist`][Mist] 🌫️, [`Air`][Air] 🪁, [`Vine`][Vine] 🌿, tauri, tokio, tonic, portable-pty        | Primary `Tauri` application, `gRPC` server                                                                            |
-| [`Mist`][Mist] 🌫️     | Library            | 2024    | [`Common`][Common] 🧑🏻‍🏭, optional hickory-server, hickory-proto, tokio, reqwest                  | Opt-in loopback DNS for the explicit `editor.land` zone                                                               |
-| [`Air`][Air] 🪁      | Binary+Library     | 2024    | tokio, tonic, reqwest, [`Common`][Common] 🧑🏻‍🏭, optional [`Mist`][Mist] 🌫️                                  | Background daemon (updates, indexing, crypto)                                                                         |
-| [`Rest`][Rest] ⛱️     | Binary+Library     | 2024    | oxc_allocator, oxc_parser, oxc_transformer, [`Common`][Common] 🧑🏻‍🏭                              | `OXC`-based `TypeScript` compiler                                                                                     |
-| [`Exchange`][Exchange] 🔁 | Binary+Library     | 2024    | `Composite`, `Compositional`, `Hosted`, `Store`, `Syntactic`, anyhow, clap        | Element-agnostic export registry                                                                                      |
-| [`Maintain`][Maintain] 💪🏻 | Binary+Library     | 2024    | `Composite`, [`Common`][Common] 🧑🏻‍🏭, `Compositional`, `Hosted`, `Identity`, `Store`, clap       | Build, update, format, codegen and repository CLI                                                                     |
-| [`Water`][Water] 💧    | Library+Binary     | 2024    | `Core`, `Emit`, `Hosted`, `Surface`, `Schema`, `Policy`, clap, git2, redb         | Surface-table generation pipeline                                                                                     |
-| [`Cache`][Cache] 📦    | Library            | 2024    | [`Common`][Common] 🧑🏻‍🏭, `Composite`, `Lexeme`, `Store`, bbtree, moka, memmap2                   | Process-wide caching primitives                                                                                       |
-| [`SideCar`][SideCar] 🚃  | Library+3 Binaries | 2024    | [`Common`][Common] 🧑🏻‍🏭, `Composite`, `Hosted`, `Lexeme`, clap, reqwest, tokio, zip              | Vendored `Node.js` binary manager (`Download`, [`SideCar`][SideCar], `SideCarServe`)                                             |
-| [`Grove`][Grove] 🌳    | Library+Binary     | 2024    | [`Common`][Common] 🧑🏻‍🏭, wasmtime, tonic, clap                                                   | WASM sandbox for WASM-compiled extensions                                                                             |
-| [`Vine`][Vine] 🌿     | Library            | 2024    | tonic-build, prost, prost-types                                                   | `gRPC` protocol definitions (`Element/Vine/Proto/Vine.proto`); compiled stubs consumed by [`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋, [`Air`][Air] 🪁 |
+| Component                 | Crate Type         | Edition | Key Dependencies                                                                                                                   | Role                                                                                                                                                        |
+| ------------------------- | ------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`Common`][Common] 🧑🏻‍🏭     | Library            | 2024    | `Composite`, `Compositional`, `Hosted`, `Store`, tauri, async-trait, serde, tokio                                                  | Shared contracts, DTOs, error types, telemetry and transport helpers, `EffectSmol` async results                                                            |
+| [`Echo`][Echo] 📣         | Library            | 2024    | tokio, crossbeam-deque, [`Common`][Common] 🧑🏻‍🏭                                                                                      | Priority work-stealing task scheduler                                                                                                                       |
+| [`Mountain`][Mountain] ⛰️ | Binary+Library     | 2024    | [`Common`][Common] 🧑🏻‍🏭, [`Echo`][Echo] 📣, [`Mist`][Mist] 🌫️, [`Air`][Air] 🪁, [`Vine`][Vine] 🌿, tauri, tokio, tonic, portable-pty | Primary `Tauri` application, `gRPC` server                                                                                                                  |
+| [`Mist`][Mist] 🌫️         | Library            | 2024    | [`Common`][Common] 🧑🏻‍🏭, optional hickory-server, hickory-proto, tokio, reqwest                                                      | Opt-in loopback DNS for the explicit `editor.land` zone                                                                                                     |
+| [`Air`][Air] 🪁           | Binary+Library     | 2024    | tokio, tonic, reqwest, [`Common`][Common] 🧑🏻‍🏭, optional [`Mist`][Mist] 🌫️                                                           | Background daemon (updates, indexing, crypto)                                                                                                               |
+| [`Rest`][Rest] ⛱️         | Binary+Library     | 2024    | oxc_allocator, oxc_parser, oxc_transformer, [`Common`][Common] 🧑🏻‍🏭                                                                  | `OXC`-based `TypeScript` compiler                                                                                                                           |
+| [`Exchange`][Exchange] 🔁 | Binary+Library     | 2024    | `Composite`, `Compositional`, `Hosted`, `Store`, `Syntactic`, anyhow, clap                                                         | Element-agnostic export registry                                                                                                                            |
+| [`Maintain`][Maintain] 💪🏻 | Binary+Library     | 2024    | `Composite`, [`Common`][Common] 🧑🏻‍🏭, `Compositional`, `Hosted`, `Identity`, `Store`, clap                                           | Build, update, format, codegen and repository CLI                                                                                                           |
+| [`Water`][Water] 💧       | Library+Binary     | 2024    | `Core`, `Emit`, `Hosted`, `Surface`, `Schema`, `Policy`, clap, git2, redb                                                          | Surface-table generation pipeline                                                                                                                           |
+| [`Cache`][Cache] 📦       | Library            | 2024    | [`Common`][Common] 🧑🏻‍🏭, `Composite`, `Lexeme`, `Store`, bbtree, moka, memmap2                                                       | Process-wide caching primitives                                                                                                                             |
+| [`SideCar`][SideCar] 🚃   | Library+3 Binaries | 2024    | [`Common`][Common] 🧑🏻‍🏭, `Composite`, `Hosted`, `Lexeme`, clap, reqwest, tokio, zip                                                  | Vendored `Node.js` binary manager (`Download`, [`SideCar`][SideCar], `SideCarServe`)                                                                        |
+| [`Grove`][Grove] 🌳       | Library+Binary     | 2024    | [`Common`][Common] 🧑🏻‍🏭, wasmtime, tonic, clap                                                                                       | WASM sandbox for WASM-compiled extensions                                                                                                                   |
+| [`Vine`][Vine] 🌿         | Library            | 2024    | tonic-build, prost, prost-types                                                                                                    | `gRPC` protocol definitions (`Element/Vine/Proto/Vine.proto`); compiled stubs consumed by [`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋, [`Air`][Air] 🪁 |
 
 ### Dependency Graph 🗺️
 
@@ -73,9 +73,10 @@ graph TB
 
 ## [Common][Common] 🧑🏻‍🏭: Abstract Core Library 📚
 
-The [`Common`][Common] 🧑🏻‍🏭 crate is the shared contract layer of [**Land**][Land] 🏞️'s native backend. It
-declares what the system can do, not how: contracts, DTOs, error types,
-transport and telemetry helpers. Concrete hosts implement its traits.
+The [`Common`][Common] 🧑🏻‍🏭 crate is the shared contract layer of
+[**Land**][Land] 🏞️'s native backend. It declares what the system can do, not
+how: contracts, DTOs, error types, transport and telemetry helpers. Concrete
+hosts implement its traits.
 
 ### Trait Architecture 🧩
 
@@ -112,9 +113,9 @@ The contract lives at
 
 ### Effect System ⚡
 
-[`Common`][Common] 🧑🏻‍🏭 carries both a Rust effect type and the TypeScript `EffectSmol`
-async-result helpers. The Rust `Runtime::Effect::Action::Struct` wraps an
-asynchronous operation as a first-class value:
+[`Common`][Common] 🧑🏻‍🏭 carries both a Rust effect type and the TypeScript
+`EffectSmol` async-result helpers. The Rust `Runtime::Effect::Action::Struct`
+wraps an asynchronous operation as a first-class value:
 
 ```rust
 pub struct Struct<TCapability, TError, TOutput> {
@@ -136,10 +137,10 @@ export type Async<T, E extends string = string> = AsyncResult<T, E>;
 export { default as Async } from "./EffectSmol/Value/Async.js";
 ```
 
-Effects flow: **[Cocoon][Cocoon] 🦋 (extension host)** --`gRPC` `Relay`--> [**Mountain**][Mountain] ⛰️
---execute contract--> **result** --`gRPC`--> [**Cocoon**][Cocoon] 🦋. Extensions request
-native operations without knowing whether the implementation runs in `Rust`,
-`Node.js`, or `WASM`.
+Effects flow: **[Cocoon][Cocoon] 🦋 (extension host)** --`gRPC` `Relay`-->
+[**Mountain**][Mountain] ⛰️ --execute contract--> **result** --`gRPC`-->
+[**Cocoon**][Cocoon] 🦋. Extensions request native operations without knowing
+whether the implementation runs in `Rust`, `Node.js`, or `WASM`.
 
 ### Data Transfer Objects 📦
 
@@ -174,8 +175,8 @@ pub enum Enum {
 
 ## [Echo][Echo] 📣: Work-Stealing Task Scheduler ⚡
 
-[`Echo`][Echo] 📣 is a bounded work-stealing task scheduler designed as the core execution
-engine for [`Mountain`][Mountain] ⛰️'s async workloads.
+[`Echo`][Echo] 📣 is a bounded work-stealing task scheduler designed as the core
+execution engine for [`Mountain`][Mountain] ⛰️'s async workloads.
 
 ### Scheduling Architecture ⚡
 
@@ -235,9 +236,9 @@ scheduler.Submit(index_workspace(workspace), Echo::Task::Priority::Enum::Low);
 
 ## [Mountain][Mountain] ⛰️: Native Backend Application 🏔️
 
-[`Mountain`][Mountain] ⛰️ is the primary `Tauri` application that serves as the native backend.
-It implements all traits from [`Common`][Common] 🧑🏻‍🏭, hosts the `gRPC` server, manages
-application state, and orchestrates sidecar processes.
+[`Mountain`][Mountain] ⛰️ is the primary `Tauri` application that serves as the
+native backend. It implements all traits from [`Common`][Common] 🧑🏻‍🏭, hosts the
+`gRPC` server, manages application state, and orchestrates sidecar processes.
 
 ### Module Architecture 🏗️
 
@@ -368,7 +369,8 @@ of sidecar processes:
 - Constructs the child environment (`PATH`, `VSCODE_PARENT_PID`,
   `LAND_EXTHOST_SOCKET`, gRPC ports, tier env vars)
 - Spawns `Node.js` with `Cocoon/Target/Bootstrap/Implementation/Cocoon/Main.js`
-- Connects the [Vine][Vine] 🌿 client to `127.0.0.1:50052` with a 30 s connect budget
+- Connects the [Vine][Vine] 🌿 client to `127.0.0.1:50052` with a 30 s connect
+  budget
 - Monitors process health every 5 s and restarts on crash up to the
   `MaxRestartAttempts` ceiling (5)
 - Sends `SIGTERM` on application shutdown
@@ -379,8 +381,8 @@ of sidecar processes:
   the [`Air`][Air] 🪁 binary and spawns it detached with `AIR_GRPC_ADDRESS`,
   `AIR_GRPC_BIND_ADDRESS` (`[::1]:50053`) and `AIR_LOG_DIR`
 - Reaps the child and connects via [Vine][Vine] 🌿 as `air-main`
-- Runs under the optional `AirIntegration` feature; [`Air`][Air] 🪁 is non-essential, so
-  spawn or connect failures degrade to logged warnings
+- Runs under the optional `AirIntegration` feature; [`Air`][Air] 🪁 is
+  non-essential, so spawn or connect failures degrade to logged warnings
 
 **Vanilla Node server:**
 
@@ -419,8 +421,8 @@ served from an in-process cache after the first resolution.
 
 ### Encryption Provider 🔑
 
-[Mountain][Mountain] ⛰️ implements VS Code's `EncryptionMainService` contract via three files
-in
+[Mountain][Mountain] ⛰️ implements VS Code's `EncryptionMainService` contract
+via three files in
 `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Encryption/`:
 
 | File                                                                                         | IPC method           | Purpose                                                                                                                                                                                                                                          |
@@ -429,8 +431,8 @@ in
 | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Encryption/Encrypt.rs` | `encryption:encrypt` | AES-256-GCM encryption. Generates a 12-byte random nonce per call; returns `base64(<nonce><ciphertext+tag>)`.                                                                                                                                    |
 | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Encryption/Decrypt.rs` | `encryption:decrypt` | Reverses encrypt: base64-decode, split nonce, AES-256-GCM open. Returns empty string on corrupt input rather than crashing.                                                                                                                      |
 
-Used by [`Cocoon`][Cocoon] 🦋's `context.secrets` API so extension credentials and auth
-tokens are stored encrypted at rest on the host filesystem.
+Used by [`Cocoon`][Cocoon] 🦋's `context.secrets` API so extension credentials
+and auth tokens are stored encrypted at rest on the host filesystem.
 
 ### Boot Path ⚡
 
@@ -451,8 +453,8 @@ tokens are stored encrypted at rest on the host filesystem.
 [`Mist`][Mist] 🌫️ is a library-only Element with no binary target. Its `DNS` and
 `WebSocket` Cargo features are off by default; starting the loopback DNS server
 requires the `DNS` feature and the runtime `MistDNS=Enabled` gate (also `1`,
-`true` or `On`). [`Mountain`][Mountain] ⛰️ and [`Air`][Air] 🪁 depend on [`Mist`][Mist] 🌫️ optionally for network
-isolation.
+`true` or `On`). [`Mountain`][Mountain] ⛰️ and [`Air`][Air] 🪁 depend on
+[`Mist`][Mist] 🌫️ optionally for network isolation.
 
 ### DNS Zone Configuration 🌐
 
@@ -499,15 +501,16 @@ for any other name.
 
 ### DNSSEC 🔐
 
-[`Mist`][Mist] 🌫️ does not sign the `editor.land` zone: records are plain rdata and no
-`RRSIG` or `DNSKEY` is produced.
+[`Mist`][Mist] 🌫️ does not sign the `editor.land` zone: records are plain rdata
+and no `RRSIG` or `DNSKEY` is produced.
 
 ---
 
 ## [Air][Air] 🪁: Background Daemon 🖥️
 
-[`Air`][Air] 🪁 is the background daemon sidecar for [**Land**][Land] 🏞️, providing long-running
-services that would degrade UI performance if run in the main process.
+[`Air`][Air] 🪁 is the background daemon sidecar for [**Land**][Land] 🏞️,
+providing long-running services that would degrade UI performance if run in the
+main process.
 
 ### Services 🧩
 
@@ -519,9 +522,10 @@ services that would degrade UI performance if run in the main process.
 | Health Monitor   | `gRPC`   | `50053` | System health checks, metrics collection, crash reporting    |
 | Asset Downloader | `gRPC`   | `50053` | Background download of extension assets                      |
 
-The [`Air`][Air] 🪁 binary exposes `Start`, `Status`, `Restart`, `Config`, `Metrics`,
-`Logs` and `Debug` verbs. `Element/Air/Configuration/Source/Configuration` loads
-TOML with schema validation, env overrides and hot reload;
+The [`Air`][Air] 🪁 binary exposes `Start`, `Status`, `Restart`, `Config`,
+`Metrics`, `Logs` and `Debug` verbs.
+`Element/Air/Configuration/Source/Configuration` loads TOML with schema
+validation, env overrides and hot reload;
 `Element/Air/Configuration/Source/Logging` adds structured entries, rotation and
 sensitive-data filtering. Health checks use `HealthCheckConfig` thresholds (30 s
 interval, 100 history records, 3 consecutive failures, 5000 ms response, auto
@@ -556,8 +560,8 @@ running in degraded mode
 
 ## [Rest][Rest] ⛱️: OXC TypeScript Compiler 🚀
 
-[`Rest`][Rest] ⛱️ is a high-performance `TypeScript` compiler built on the `OXC` (Oxidation
-Compiler) toolchain, producing `VS Code`-compatible output.
+[`Rest`][Rest] ⛱️ is a high-performance `TypeScript` compiler built on the `OXC`
+(Oxidation Compiler) toolchain, producing `VS Code`-compatible output.
 
 ### Compilation Pipeline ⚙️
 
@@ -592,8 +596,8 @@ JavaScript output (.js, .mjs)
 
 ### Execution Model ⚡
 
-[`Rest`][Rest] ⛱️ runs the `OXC` parser, semantic analysis, transformer and code generator
-over each input, with `rayon` fan-out bounded by `REST_WORKERS`.
+[`Rest`][Rest] ⛱️ runs the `OXC` parser, semantic analysis, transformer and code
+generator over each input, with `rayon` fan-out bounded by `REST_WORKERS`.
 
 ### CLI Usage 💻
 
@@ -601,9 +605,9 @@ over each input, with `rayon` fan-out bounded by `REST_WORKERS`.
 Rest Compile --Input src --Output lib --Target esnext --SourceMaps
 ```
 
-[`Rest`][Rest] ⛱️ is integrated into the build pipeline through the `Maintain Build` CLI. A
-build selects one shell variant (`--Variant <name>`) or profile
-(`--Profile <name>`):
+[`Rest`][Rest] ⛱️ is integrated into the build pipeline through the
+`Maintain Build` CLI. A build selects one shell variant (`--Variant <name>`) or
+profile (`--Profile <name>`):
 
 ```sh
 Maintain Build --Variant Mountain
@@ -613,9 +617,9 @@ Maintain Build --Variant Mountain
 
 ## [SideCar][SideCar] 🚃: Vendored Runtime Manager 📦
 
-[`SideCar`][SideCar] 🚃 is the platform `Node.js` sidecar download and assembly Element. It
-builds three binaries: `Download`, [`SideCar`][SideCar] 🚃 and `SideCarServe`. It does not
-depend on [`Mist`][Mist] 🌫️.
+[`SideCar`][SideCar] 🚃 is the platform `Node.js` sidecar download and assembly
+Element. It builds three binaries: `Download`, [`SideCar`][SideCar] 🚃 and
+`SideCarServe`. It does not depend on [`Mist`][Mist] 🌫️.
 
 ### Binary Resolution 🔎
 
@@ -657,8 +661,8 @@ Mountain build copies the binary to the app bundle
 
 ## [Grove][Grove] 🌳: WASM Extension Host 🧩
 
-[`Grove`][Grove] 🌳 provides an alternative extension host for running WASM-compiled VS Code
-extensions in a sandboxed environment using `Wasmtime`.
+[`Grove`][Grove] 🌳 provides an alternative extension host for running
+WASM-compiled VS Code extensions in a sandboxed environment using `Wasmtime`.
 
 Its `WASMConfig` exposes memory limit, max execution time, WASI, debug, threads,
 host-memory and fuel flags; `MemoryLimits` defaults to 512 MB max / 64 MB
@@ -693,25 +697,27 @@ Grove Binary
 
 ### Status 📊
 
-[`Grove`][Grove] 🌳 builds as its own Element with the `grpc` and `wasm` features enabled by
-default (`websocket` is optional). [`Mountain`][Mountain] ⛰️ exposes an optional `grove`
-feature, and routes with `ExtensionHost=GroveWASM` select [`Grove`][Grove] 🌳 for
-WASM-compiled extensions alongside [`Cocoon`][Cocoon] 🦋.
+[`Grove`][Grove] 🌳 builds as its own Element with the `grpc` and `wasm`
+features enabled by default (`websocket` is optional). [`Mountain`][Mountain] ⛰️
+exposes an optional `grove` feature, and routes with `ExtensionHost=GroveWASM`
+select [`Grove`][Grove] 🌳 for WASM-compiled extensions alongside
+[`Cocoon`][Cocoon] 🦋.
 
 ---
 
 ## [Vine][Vine] 🌿: gRPC Protocol Definitions 📡
 
-[`Vine`][Vine] 🌿 is the protocol definitions library for all `gRPC` communication in
-[**Land**][Land] 🏞️. It owns `Element/Vine/Proto/Vine.proto` and generates `Rust` stubs
-(`prost`/`tonic`) consumed by [`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁, and any other element that
-speaks `gRPC`.
+[`Vine`][Vine] 🌿 is the protocol definitions library for all `gRPC`
+communication in [**Land**][Land] 🏞️. It owns `Element/Vine/Proto/Vine.proto`
+and generates `Rust` stubs (`prost`/`tonic`) consumed by
+[`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁, and any other element that speaks
+`gRPC`.
 
 [Vine][Vine] 🌿's client policy bounds every connect attempt by the remaining
 `ConnectBudget` (30 s total) and the server wraps listeners with
 `ConnectionLimit::Limit` (`MaxConnections`, `ConnectionTimeout`), preserving
-peer `TcpConnectInfo` through the wrapper; [Mountain][Mountain] ⛰️ and [Air][Air] 🪁 adopt the same
-connection limit and peer-policy rules.
+peer `TcpConnectInfo` through the wrapper; [Mountain][Mountain] ⛰️ and
+[Air][Air] 🪁 adopt the same connection limit and peer-policy rules.
 
 | File                                           | Purpose                                                                                                     |
 | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |

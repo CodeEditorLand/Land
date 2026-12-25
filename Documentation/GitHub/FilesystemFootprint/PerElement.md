@@ -14,7 +14,8 @@
 			<h3 align="left">
 				<a href="https://editor.land" target="_blank">
 					Land
-				</a>&#x2001;🏞️
+				</a>
+				&#x2001;🏞️
 			</h3>
 		</td>
 	</tr>
@@ -56,25 +57,25 @@ Element write?".
 
 ## Per-Element Ownership Matrix 🗺️
 
-| Element    | Owns paths?            | Writes to disk?      | Primary destinations                                                                                                                  |
-| ---------- | ---------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Element                   | Owns paths?            | Writes to disk?      | Primary destinations                                                                                                                  |
+| ------------------------- | ---------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | [`Mountain`][Mountain] ⛰️ | yes (most)             | yes                  | `~/.fcd/*`, `<app_data_dir>/<bundle>/*`, `<temp_dir>/land-*`, OS keyring                                                              |
-| [`Cocoon`][Cocoon] 🦋   | no persistent roots    | fallback temp only   | `<temp_dir>/land-exthost-storage`, `<temp_dir>/land-exthost-logs`, extension-host socket                                              |
-| [`Sky`][Sky] 🌌      | no, writes via webview | no (filesystem)      | `WKWebView` localStorage / IndexedDB, managed by OS at `<webview-storage>/<bundle>/`                                                  |
-| [`Wind`][Wind] 🍃     | build-time only        | no (runtime)         | `Target/` output; no runtime writes                                                                                                   |
-| [`Air`][Air] 🪁      | yes, separate root     | yes                  | `<config_dir>/Air/*`, `<config_dir>/FIDDEE/*`, `<data_local_dir>/FIDDEE/*`, cache / staging / backups                                 |
-| [`SideCar`][SideCar] 🚃  | build-time only        | yes, vendoring       | `Element/SideCar/Cache.json`, `Element/SideCar/Temporary/`, `Element/SideCar/<triple>/NODE/<version>/`, `.gitattributes`              |
-| [`Grove`][Grove] 🌳    | minimal                | yes, configs         | `ConfigurationService` writes a caller-supplied path; IPCTransport socket under `temp_dir`                                            |
+| [`Cocoon`][Cocoon] 🦋     | no persistent roots    | fallback temp only   | `<temp_dir>/land-exthost-storage`, `<temp_dir>/land-exthost-logs`, extension-host socket                                              |
+| [`Sky`][Sky] 🌌           | no, writes via webview | no (filesystem)      | `WKWebView` localStorage / IndexedDB, managed by OS at `<webview-storage>/<bundle>/`                                                  |
+| [`Wind`][Wind] 🍃         | build-time only        | no (runtime)         | `Target/` output; no runtime writes                                                                                                   |
+| [`Air`][Air] 🪁           | yes, separate root     | yes                  | `<config_dir>/Air/*`, `<config_dir>/FIDDEE/*`, `<data_local_dir>/FIDDEE/*`, cache / staging / backups                                 |
+| [`SideCar`][SideCar] 🚃   | build-time only        | yes, vendoring       | `Element/SideCar/Cache.json`, `Element/SideCar/Temporary/`, `Element/SideCar/<triple>/NODE/<version>/`, `.gitattributes`              |
+| [`Grove`][Grove] 🌳       | minimal                | yes, configs         | `ConfigurationService` writes a caller-supplied path; IPCTransport socket under `temp_dir`                                            |
 | [`Maintain`][Maintain] 💪🏻 | build-time only        | no (runtime)         | `Target/` output, guarded manifest edits, generated source trees                                                                      |
 | [`Exchange`][Exchange] 🔁 | no                     | yes (`Publish` only) | `<Root>/Target/Knowledge.redb` (or `--Store`); writes the `Store::Interface::Export` family                                           |
-| [`Water`][Water] 💧    | build-time only        | yes, generation      | `Element/Mountain/Configuration/Generated/Water/`, `Element/Vine/Configuration/Generated/`, `Element/Cocoon/Configuration/Generated/` |
-| [`Cache`][Cache] 📦    | no                     | no                   | In-memory asset map; no filesystem writes                                                                                             |
-| [`Common`][Common] 🧑🏻‍🏭   | no                     | no                   | Abstract crate; no filesystem writes                                                                                                  |
-| [`Echo`][Echo] 📣     | no                     | no                   | Scheduler; no filesystem writes                                                                                                       |
-| [`Mist`][Mist] 🌫️     | no                     | no                   | DNS / WebSocket; no filesystem writes                                                                                                 |
-| [`Rest`][Rest] ⛱️     | no (runtime)           | build-time only      | Compiled VS Code tree and `extensions.manifest.json` under `Target/`                                                                  |
-| [`Vine`][Vine] 🌿     | no                     | no                   | Proto and gRPC transport; no runtime filesystem writes                                                                                |
-| [`Worker`][Worker] 🍩   | no                     | no                   | Service Worker; no filesystem writes                                                                                                  |
+| [`Water`][Water] 💧       | build-time only        | yes, generation      | `Element/Mountain/Configuration/Generated/Water/`, `Element/Vine/Configuration/Generated/`, `Element/Cocoon/Configuration/Generated/` |
+| [`Cache`][Cache] 📦       | no                     | no                   | In-memory asset map; no filesystem writes                                                                                             |
+| [`Common`][Common] 🧑🏻‍🏭     | no                     | no                   | Abstract crate; no filesystem writes                                                                                                  |
+| [`Echo`][Echo] 📣         | no                     | no                   | Scheduler; no filesystem writes                                                                                                       |
+| [`Mist`][Mist] 🌫️         | no                     | no                   | DNS / WebSocket; no filesystem writes                                                                                                 |
+| [`Rest`][Rest] ⛱️         | no (runtime)           | build-time only      | Compiled VS Code tree and `extensions.manifest.json` under `Target/`                                                                  |
+| [`Vine`][Vine] 🌿         | no                     | no                   | Proto and gRPC transport; no runtime filesystem writes                                                                                |
+| [`Worker`][Worker] 🍩     | no                     | no                   | Service Worker; no filesystem writes                                                                                                  |
 
 ```mermaid
 graph TB
@@ -135,11 +136,11 @@ The largest write-site domain. This `Rust` backend owns:
 ## [Cocoon][Cocoon] 🦋
 
 The default single-process `Node.js` extension host (`CocoonInProcess`, no child
-spawn). It hosts vanilla VS Code `extensionHostProcess.js` from [`Rest`][Rest] ⛱️ and uses
-the storage roots that [`Mountain`][Mountain] ⛰️ supplies through `LAND_INIT_DATA_FILE`. The
-opt-in `CocoonChild`, `WebWorker`, and `Stdio` hosting variants remain available
-(`LAND_EXTHOST_CHILD=1` selects the child variant; see
-`Element/Cocoon/Source/Configuration/Variants.ts` and
+spawn). It hosts vanilla VS Code `extensionHostProcess.js` from
+[`Rest`][Rest] ⛱️ and uses the storage roots that [`Mountain`][Mountain] ⛰️
+supplies through `LAND_INIT_DATA_FILE`. The opt-in `CocoonChild`, `WebWorker`,
+and `Stdio` hosting variants remain available (`LAND_EXTHOST_CHILD=1` selects
+the child variant; see `Element/Cocoon/Source/Configuration/Variants.ts` and
 `Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Child.ts`). It has no
 persistent filesystem roots of its own.
 
@@ -149,16 +150,17 @@ persistent filesystem roots of its own.
 | `Element/Cocoon/Source/Protocol/Socket/Function/Listen.ts`                  | `<temp_dir>/land-exthost-<stamp>-<prefix>.sock` on Unix; named pipe on Windows                          | Extension-host IPC listener; removed on `Cleanup()`           |
 | `Element/Cocoon/Source/Telemetry/OTLPBridge/Function/CaptureSpan.ts`        | No local file; POSTs OTLP spans to `<Pipe>/v1/traces`                                                   | Span capture in non-production builds                         |
 
-[`Cocoon`][Cocoon] 🦋 does not write to `<app_data_dir>/<bundle>/` directly. The extension
-host's storage and log directories are resolved by [`Mountain`][Mountain] ⛰️ and passed in the
-init data; the vanilla extension host writes through those roots.
+[`Cocoon`][Cocoon] 🦋 does not write to `<app_data_dir>/<bundle>/` directly. The
+extension host's storage and log directories are resolved by
+[`Mountain`][Mountain] ⛰️ and passed in the init data; the vanilla extension
+host writes through those roots.
 
 ---
 
 ## [Sky][Sky] 🌌
 
-[`Sky`][Sky] 🌌 writes via the OS-native webview storage APIs. The actual filesystem
-destination is the webview's per-bundle storage tree:
+[`Sky`][Sky] 🌌 writes via the OS-native webview storage APIs. The actual
+filesystem destination is the webview's per-bundle storage tree:
 
 - `~/Library/WebKit/<bundle>/` on macOS.
 - `~/.local/share/<bundle>/` on Linux.
@@ -174,9 +176,9 @@ destination is the webview's per-bundle storage tree:
 - `Element/Sky/Source/Workbench/Electron/OTELBridge.ts` observes `land:*`
   performance marks and POSTs OTLP spans to `Pipe` in development builds. It
   keeps no local queue.
-- [`Sky`][Sky] 🌌 does **not** make direct filesystem writes. Every write goes through the
-  webview's storage layer or via `MountainIPCInvoke` IPC to [`Mountain`][Mountain] ⛰️, which
-  then writes the file.
+- [`Sky`][Sky] 🌌 does **not** make direct filesystem writes. Every write goes
+  through the webview's storage layer or via `MountainIPCInvoke` IPC to
+  [`Mountain`][Mountain] ⛰️, which then writes the file.
 
 ---
 
@@ -226,9 +228,9 @@ and `dirs::data_local_dir()`. See
 [`PlatformPaths.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md)
 for the resolution table.
 
-[`Air`][Air] 🪁 is the only Element that uses SCREAMING_SNAKE_CASE env vars, such as
-`AIR_LOG_*`. The project convention permits this for the daemon because [`Air`][Air] 🪁
-ships as an external tool with its own naming convention.
+[`Air`][Air] 🪁 is the only Element that uses SCREAMING_SNAKE_CASE env vars,
+such as `AIR_LOG_*`. The project convention permits this for the daemon because
+[`Air`][Air] 🪁 ships as an external tool with its own naming convention.
 
 ---
 
@@ -243,15 +245,16 @@ the [`SideCar`][SideCar] 🚃 Element tree; it makes no runtime filesystem wri
 | `Element/SideCar/Configuration/Source/Download/Support/Tasks/ProcessDownloadTask.rs`  | Temporary `SideCar-Download-*` directory inside `Element/SideCar/Temporary/`                               | Per sidecar download task             |
 | `Element/SideCar/Configuration/Source/Download/Support/Layout/UpdateGitattributes.rs` | `Element/SideCar/.gitattributes`                                                                           | Vendor run; appends missing LFS rules |
 
-[SideCar][SideCar] 🚃 paths are resolved from the [`SideCar`][SideCar] 🚃 crate root, not under
-`FiddeeRoot`.
+[SideCar][SideCar] 🚃 paths are resolved from the [`SideCar`][SideCar] 🚃 crate
+root, not under `FiddeeRoot`.
 
 ---
 
 ## [Grove][Grove] 🌳
 
-[`Grove`][Grove] 🌳 is the `Rust`/`WASM` extension host (`Wasmtime` sandbox). It writes
-configuration files at caller-supplied paths and uses a platform IPC endpoint.
+[`Grove`][Grove] 🌳 is the `Rust`/`WASM` extension host (`Wasmtime` sandbox). It
+writes configuration files at caller-supplied paths and uses a platform IPC
+endpoint.
 
 | Producer                                                                                                 | Writes                              | Trigger                                       |
 | -------------------------------------------------------------------------------------------------------- | ----------------------------------- | --------------------------------------------- |
@@ -276,30 +279,31 @@ codegen, and transaction steps. No runtime writes.
 - Codegen steps emit generated source trees under the target Elements' generated
   directories, for example `Configuration/Generated/` and
   `Source/Function/Generated/`.
-- [`Maintain`][Maintain] 💪🏻 owns the build/update/format CLI; each Element keeps its own
-  build/smoke scripts (`prepublishOnly.sh`, and `Run.sh` where present).
+- [`Maintain`][Maintain] 💪🏻 owns the build/update/format CLI; each Element keeps
+  its own build/smoke scripts (`prepublishOnly.sh`, and `Run.sh` where present).
 
 ---
 
 ## [Exchange][Exchange] 🔁
 
-[`Exchange`][Exchange] 🔁 is the Element-agnostic export plane. Its `Publish` verb is the one
-write site:
+[`Exchange`][Exchange] 🔁 is the Element-agnostic export plane. Its `Publish`
+verb is the one write site:
 
-| Producer                                                            | Writes                                                   | Trigger            |
-| ------------------------------------------------------------------- | -------------------------------------------------------- | ------------------ |
+| Producer                                                            | Writes                                                   | Trigger                           |
+| ------------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------- |
 | `Element/Exchange/Configuration/Source/CLI/Run/Artifact/Publish.rs` | `<Root>/Target/Knowledge.redb` (or the `--Store` path)   | [`Exchange`][Exchange] 🔁 publish |
-| `Element/Exchange/Configuration/Source/Publish.rs`                  | Export, dialect, proposal, and reading rows in the store | Publish pass       |
+| `Element/Exchange/Configuration/Source/Publish.rs`                  | Export, dialect, proposal, and reading rows in the store | Publish pass                      |
 
 ---
 
 ## [Water][Water] 💧
 
-Build-time generator. It emits the generated trees consumed by [`Mountain`][Mountain] ⛰️,
-[`Vine`][Vine] 🌿, and [`Cocoon`][Cocoon] 🦋; it has no runtime filesystem writes.
+Build-time generator. It emits the generated trees consumed by
+[`Mountain`][Mountain] ⛰️, [`Vine`][Vine] 🌿, and [`Cocoon`][Cocoon] 🦋; it has
+no runtime filesystem writes.
 
-| Producer                                               | Writes                                                                             | Trigger           |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------- | ----------------- |
+| Producer                                               | Writes                                                                             | Trigger                       |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------- | ----------------------------- |
 | `Element/Water/Configuration/Source/CLI/Run`           | `Element/Mountain/Configuration/Generated/Water/`                                  | [Water][Water] 💧 run         |
 | `Element/Water/Configuration/Source/CLI/Run/VSCode.rs` | `Element/Vine/Configuration/Generated/`, `Element/Cocoon/Configuration/Generated/` | [Water][Water] 💧 VSCode pass |
 
@@ -309,14 +313,14 @@ Build-time generator. It emits the generated trees consumed by [`Mountain`][Moun
 
 For completeness:
 
-| Element  | Role                                                | Notes                                                          |
-| -------- | --------------------------------------------------- | -------------------------------------------------------------- |
-| [`Cache`][Cache] 📦  | Asset memory map                                    | In-memory cache; no concrete filesystem writes.                |
+| Element               | Role                                                | Notes                                                          |
+| --------------------- | --------------------------------------------------- | -------------------------------------------------------------- |
+| [`Cache`][Cache] 📦   | Asset memory map                                    | In-memory cache; no concrete filesystem writes.                |
 | [`Common`][Common] 🧑🏻‍🏭 | Abstract crate with traits, DTOs and Effect actions | Foundational; no concrete I/O.                                 |
-| [`Echo`][Echo] 📣   | Scheduler runtime                                   | No filesystem; manages `tokio` tasks.                          |
-| [`Mist`][Mist] 🌫️   | DNS plus WebSocket transport                        | Network-only.                                                  |
-| [`Rest`][Rest] ⛱️   | OXC / Rust language bindings and VS Code tree       | Build-time dependency surface; no runtime writes.              |
-| [`Vine`][Vine] 🌿   | gRPC proto plus transport                           | Loopback + token + optional TLS; no runtime filesystem writes. |
+| [`Echo`][Echo] 📣     | Scheduler runtime                                   | No filesystem; manages `tokio` tasks.                          |
+| [`Mist`][Mist] 🌫️     | DNS plus WebSocket transport                        | Network-only.                                                  |
+| [`Rest`][Rest] ⛱️     | OXC / Rust language bindings and VS Code tree       | Build-time dependency surface; no runtime writes.              |
+| [`Vine`][Vine] 🌿     | gRPC proto plus transport                           | Loopback + token + optional TLS; no runtime filesystem writes. |
 | [`Worker`][Worker] 🍩 | Service Worker bundle                               | Webview-only; no `Node.js` filesystem access.                  |
 
 ---

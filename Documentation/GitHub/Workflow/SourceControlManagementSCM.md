@@ -6,10 +6,11 @@
 - The SCM view in the side bar populates with a list of changed files.
 - The user can click a file to see a diff view.
 
-> [!NOTE] [`Cocoon`][Cocoon] 🦋 hosts the vanilla VS Code extension host from [`Rest`][Rest] ⛱️,
-> including the built-in Git extension. [`Mountain`][Mountain] ⛰️ owns the `SCM` Track domain,
-> the native git surface (`TierSCM`) and the provider state; it forwards SCM
-> commands to [`Cocoon`][Cocoon] 🦋 when the tier routes them there. [`Sky`][Sky] 🌌's
+> [!NOTE] [`Cocoon`][Cocoon] 🦋 hosts the vanilla VS Code extension host from
+> [`Rest`][Rest] ⛱️, including the built-in Git extension.
+> [`Mountain`][Mountain] ⛰️ owns the `SCM` Track domain, the native git surface
+> (`TierSCM`) and the provider state; it forwards SCM commands to
+> [`Cocoon`][Cocoon] 🦋 when the tier routes them there. [`Sky`][Sky] 🌌's
 > `Bridge/InstallSCM.ts` registers a shim `ISCMProvider` with the live
 > `ISCMService` when `__CEL_SERVICES__.SCM` is exposed and relays the
 > `sky://scm/*` channels. `Protocol/Reverse.ts` maps the extension-host
@@ -85,11 +86,12 @@ sequenceDiagram
 
 ## Phase 1: Extension Registration and Repository Discovery 🔍
 
-[`Cocoon`][Cocoon] 🦋, [`Mountain`][Mountain] ⛰️, and [`Sky`][Sky] 🌌 own this phase.
+[`Cocoon`][Cocoon] 🦋, [`Mountain`][Mountain] ⛰️, and [`Sky`][Sky] 🌌 own this
+phase.
 
 1. **Built-in Git Extension Activation ([`Cocoon`][Cocoon] 🦋).**
-    - **Action:** On startup, [`Cocoon`][Cocoon] 🦋 activates the built-in Git extension from
-      the vanilla VS Code extension host.
+    - **Action:** On startup, [`Cocoon`][Cocoon] 🦋 activates the built-in Git
+      extension from the vanilla VS Code extension host.
     - The extension is responsible for providing the core Git functionality.
     - Its `activate()` function runs in the single-process `Node.js` host.
 
@@ -99,29 +101,32 @@ sequenceDiagram
     - This registers the extension as the provider for the Git SCM.
     - The vanilla ext-host `ExtHostSCM` sends `$registerSourceControl` through
       `MainContext`.
-    - [`Cocoon`][Cocoon] 🦋's Relay forwards the SCM family to [`Mountain`][Mountain] ⛰️ as
-      `$scm:registerSourceControl`.
+    - [`Cocoon`][Cocoon] 🦋's Relay forwards the SCM family to
+      [`Mountain`][Mountain] ⛰️ as `$scm:registerSourceControl`.
     - [`Mountain`][Mountain] ⛰️'s Track SCM effect
       (`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/SCM.rs`)
       stores the provider and emits `sky://scm/register` with
       `{ extensionId, handle, iconPath, inputBoxDocumentUri, label, rootUri }`.
-    - [`Sky`][Sky] 🌌's `InstallSCM` handles the event. When `__CEL_SERVICES__.SCM` is
-      present, it registers a shim `ISCMProvider` with the live `ISCMService`,
-      keyed by `scm<handle>` when a handle is supplied so multi-repository
-      providers sharing the extension id `git` do not collide.
-    - [`Mountain`][Mountain] ⛰️ also handles the `register_scm_provider` generic notification
+    - [`Sky`][Sky] 🌌's `InstallSCM` handles the event. When
+      `__CEL_SERVICES__.SCM` is present, it registers a shim `ISCMProvider` with
+      the live `ISCMService`, keyed by `scm<handle>` when a handle is supplied
+      so multi-repository providers sharing the extension id `git` do not
+      collide.
+    - [`Mountain`][Mountain] ⛰️ also handles the `register_scm_provider` generic
+      notification
       (`Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/Protocol/GenericNotification/SCM/RegisterSCMProvider.rs`),
       which persists the provider in
       `ApplicationState.Feature.Markers.SourceControlManagementProviders` and
       emits the same `sky://scm/register` event.
 
-3. **Repository Detection ([`Cocoon`][Cocoon] 🦋 and [`Mountain`][Mountain] ⛰️).**
+3. **Repository Detection ([`Cocoon`][Cocoon] 🦋 and
+   [`Mountain`][Mountain] ⛰️).**
     - **Action:** The Git extension needs to find out whether the open workspace
       is a Git repository.
     - It gets the root path from `vscode.workspace.workspaceFolders` and probes
       for a `.git` directory.
-    - The Git extension runs in [`Cocoon`][Cocoon] 🦋's `Node.js` host, so its probe uses the
-      extension's own Node `fs` calls.
+    - The Git extension runs in [`Cocoon`][Cocoon] 🦋's `Node.js` host, so its
+      probe uses the extension's own Node `fs` calls.
     - Workspace API calls such as `vscode.workspace.fs.stat` are relayed through
       [`Cocoon`][Cocoon] 🦋 to [`Mountain`][Mountain] ⛰️'s `FileSystemProvider`
       (`Element/Mountain/Configuration/Source/Environment/Workspace/FileSystemProvider.rs`),
@@ -134,13 +139,14 @@ sequenceDiagram
 
 [`Cocoon`][Cocoon] 🦋 and [`Mountain`][Mountain] ⛰️ own this phase.
 
-4. **Running `git status` ([`Cocoon`][Cocoon] 🦋 and [`Mountain`][Mountain] ⛰️).**
+4. **Running `git status` ([`Cocoon`][Cocoon] 🦋 and
+   [`Mountain`][Mountain] ⛰️).**
     - **Action:** The Git extension now knows it is in a Git repository.
     - It needs the status of the files.
     - The built-in Git extension runs `git status --porcelain -z` through its
       own `Git.exec` implementation in [`Cocoon`][Cocoon] 🦋's `Node.js` host.
-    - [`Mountain`][Mountain] ⛰️ also provides a native git surface for callers that route git
-      through the host:
+    - [`Mountain`][Mountain] ⛰️ also provides a native git surface for callers
+      that route git through the host:
         - The `$gitExec` Track effect
           (`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Git/CreateEffect.rs`)
           runs `git` with the supplied arguments and working directory, times
@@ -153,9 +159,9 @@ sequenceDiagram
         - `git:exec` (`.../Git/Handle/HandleExec.rs`) runs arbitrary `git` argv
           and returns `{ stdout, stderr, exitCode }`.
     - `TierSCM` selects where the SCM IPC runs. With the default
-      `TierSCM=Mountain`, [`Mountain`][Mountain] ⛰️ answers the native SCM and git commands;
-      with `TierSCM=Node`, `MountainIpcInvoke` forwards `scm:*` commands to
-      [`Cocoon`][Cocoon] 🦋.
+      `TierSCM=Mountain`, [`Mountain`][Mountain] ⛰️ answers the native SCM and
+      git commands; with `TierSCM=Node`, `MountainIpcInvoke` forwards `scm:*`
+      commands to [`Cocoon`][Cocoon] 🦋.
 
 5. **Native Git Execution ([`Mountain`][Mountain] ⛰️).**
     - **Action:** [`Mountain`][Mountain] ⛰️'s git router receives the command.
@@ -179,18 +185,20 @@ sequenceDiagram
 
 ## Phase 3: Rendering the SCM View 🖼️
 
-[`Cocoon`][Cocoon] 🦋, [`Mountain`][Mountain] ⛰️, [`Sky`][Sky] 🌌 and [`Wind`][Wind] 🍃 own this phase.
+[`Cocoon`][Cocoon] 🦋, [`Mountain`][Mountain] ⛰️, [`Sky`][Sky] 🌌 and
+[`Wind`][Wind] 🍃 own this phase.
 
 7. **`SourceControl.resourceStates` update ([`Cocoon`][Cocoon] 🦋).**
     - **Action:** The extension updates the `resourceStates` property.
     - The vanilla ext-host `ExtHostSCM` serializes the change as
       `$scm:spliceResourceStates` or `$scm:updateGroup`.
-    - [`Cocoon`][Cocoon] 🦋's Relay forwards the call to [`Mountain`][Mountain] ⛰️.
-    - [`Mountain`][Mountain] ⛰️'s Track SCM effect forwards resource splices and group updates
-      to [`Sky`][Sky] 🌌 through `sky://scm/command` (for `registerGroup`,
-      `spliceResourceStates`, `updateGroupLabel` and related main-thread
-      operations) or `sky://scm/updateGroup` (the notification shape handled by
-      `UpdateSCMGroup.rs`).
+    - [`Cocoon`][Cocoon] 🦋's Relay forwards the call to
+      [`Mountain`][Mountain] ⛰️.
+    - [`Mountain`][Mountain] ⛰️'s Track SCM effect forwards resource splices and
+      group updates to [`Sky`][Sky] 🌌 through `sky://scm/command` (for
+      `registerGroup`, `spliceResourceStates`, `updateGroupLabel` and related
+      main-thread operations) or `sky://scm/updateGroup` (the notification shape
+      handled by `UpdateSCMGroup.rs`).
     - [`Mountain`][Mountain] ⛰️ persists the provider state in
       `ApplicationState.Feature.Markers.SourceControlManagementProviders` and
       persists group markers for numeric handles.
@@ -202,8 +210,8 @@ sequenceDiagram
       resolves the provider and group handles, persists the group markers, and
       emits `sky://scm/updateGroup` with
       `{ groupHandle, groupId, providerId, resourceStates, scmHandle }`.
-    - For the Track path, [`Mountain`][Mountain] ⛰️ sends the SCM UI request through
-      `sky://scm/command` and awaits the reply.
+    - For the Track path, [`Mountain`][Mountain] ⛰️ sends the SCM UI request
+      through `sky://scm/command` and awaits the reply.
     - The provider state is keyed by the numeric handle; the provider label and
       root URI are stored on the SCM provider record.
 
@@ -227,7 +235,8 @@ sequenceDiagram
 
 ## Phase 4: Viewing a Diff 🔀
 
-[`Sky`][Sky] 🌌, [`Cocoon`][Cocoon] 🦋, and [`Mountain`][Mountain] ⛰️ own this phase.
+[`Sky`][Sky] 🌌, [`Cocoon`][Cocoon] 🦋, and [`Mountain`][Mountain] ⛰️ own this
+phase.
 
 10. **User clicks a changed file ([`Sky`][Sky] 🌌).**
     - **Action:** The user clicks `src/main.ts` in the SCM view.
@@ -237,19 +246,22 @@ sequenceDiagram
     - The ext host runs the Git extension's resource command, which opens the
       `git:` URI for the file.
 
-11. **Diff editor opening ([`Sky`][Sky] 🌌, [`Cocoon`][Cocoon] 🦋, and [`Mountain`][Mountain] ⛰️).**
+11. **Diff editor opening ([`Sky`][Sky] 🌌, [`Cocoon`][Cocoon] 🦋, and
+    [`Mountain`][Mountain] ⛰️).**
     - **Action:** The Git extension's content provider supplies the original
       side, and the extension requests a diff.
-    - [`Mountain`][Mountain] ⛰️'s Track SCM effect handles `vscode.diff`, `$scm:openDiff`,
-      `git.openChange` and `git.openFile`; it forwards the parameters to
-      `sky://editor/diff` and returns `null` when the request fails.
+    - [`Mountain`][Mountain] ⛰️'s Track SCM effect handles `vscode.diff`,
+      `$scm:openDiff`, `git.openChange` and `git.openFile`; it forwards the
+      parameters to `sky://editor/diff` and returns `null` when the request
+      fails.
     - The workbench `DiffEditorInput` resolves its two sides:
         - **Modified:** Loads the workspace file through the workbench file
           service.
         - **Original:** Calls the `git:` content provider; the Git extension
           produces the original content from the repository.
     - The workbench may call the `scm.provideOriginalResource` reverse route for
-      a quick-diff provider; [`Cocoon`][Cocoon] 🦋's `Protocol/Reverse.ts` maps it to
+      a quick-diff provider; [`Cocoon`][Cocoon] 🦋's `Protocol/Reverse.ts` maps
+      it to
       `ExtHostSCM.$provideOriginalResource(handle, uri, CancellationTokenStub)`.
     - The bridge's quick-diff `getOriginalResource` calls
       `scm.provideOriginalResource` / `quickDiff.provideOriginalResource` and
@@ -265,22 +277,22 @@ sequenceDiagram
 
 ## SCM Provider State Setters ⚙️
 
-The main-thread SCM setters are persisted on [`Mountain`][Mountain] ⛰️'s provider record and
-forwarded to [`Sky`][Sky] 🌌 through `sky://scm/command` or `sky://scm/provider/changed`.
-Input-box writes persist the value/placeholder or the enablement/visibility flag
-before forwarding, without emitting `SCMProviderChanged` (which would reset
-[`Sky`][Sky] 🌌's SCM input model).
+The main-thread SCM setters are persisted on [`Mountain`][Mountain] ⛰️'s
+provider record and forwarded to [`Sky`][Sky] 🌌 through `sky://scm/command` or
+`sky://scm/provider/changed`. Input-box writes persist the value/placeholder or
+the enablement/visibility flag before forwarding, without emitting
+`SCMProviderChanged` (which would reset [`Sky`][Sky] 🌌's SCM input model).
 
-| Extension call                  | Track / wire method              | [Mountain][Mountain] ⛰️ and [Sky][Sky] 🌌 effect                                                                   |
+| Extension call                  | Track / wire method              | [Mountain][Mountain] ⛰️ and [Sky][Sky] 🌌 effect                                          |
 | ------------------------------- | -------------------------------- | ----------------------------------------------------------------------------------------- |
-| `inputBox.value`                | `$scm:setInputBoxValue`          | Persists the value, forwards to [`Sky`][Sky] 🌌 `setInputBoxValue`                                  |
-| `inputBox.placeholder`          | `$scm:setInputBoxPlaceholder`    | Persists the placeholder, forwards to [`Sky`][Sky] 🌌                                               |
+| `inputBox.value`                | `$scm:setInputBoxValue`          | Persists the value, forwards to [`Sky`][Sky] 🌌 `setInputBoxValue`                        |
+| `inputBox.placeholder`          | `$scm:setInputBoxPlaceholder`    | Persists the placeholder, forwards to [`Sky`][Sky] 🌌                                     |
 | `inputBox.visible`              | `$scm:setInputBoxVisibility`     | Persists the `Visible` flag, forwards `sky://scm/command` `setInputBoxVisibility`         |
 | `inputBox.enabled`              | `$scm:setInputBoxEnablement`     | Persists the `Enabled` flag, forwards `sky://scm/command` `setInputBoxEnablement`         |
-| `commitTemplate`                | `$scm:updateSourceControl`       | Persists `CommitTemplate`; features travel to [`Sky`][Sky] 🌌                                       |
-| `acceptInputCommand`            | `$scm:updateSourceControl`       | Persists `AcceptInputCommand`; features travel to [`Sky`][Sky] 🌌                                   |
-| `count`                         | `$scm:updateSourceControl`       | Persists `Count`; features travel to [`Sky`][Sky] 🌌                                                |
-| quick-diff provider flags       | `$scm:updateSourceControl`       | Registers or disposes primary/secondary `IQuickDiffService` providers in [`Sky`][Sky] 🌌            |
+| `commitTemplate`                | `$scm:updateSourceControl`       | Persists `CommitTemplate`; features travel to [`Sky`][Sky] 🌌                             |
+| `acceptInputCommand`            | `$scm:updateSourceControl`       | Persists `AcceptInputCommand`; features travel to [`Sky`][Sky] 🌌                         |
+| `count`                         | `$scm:updateSourceControl`       | Persists `Count`; features travel to [`Sky`][Sky] 🌌                                      |
+| quick-diff provider flags       | `$scm:updateSourceControl`       | Registers or disposes primary/secondary `IQuickDiffService` providers in [`Sky`][Sky] 🌌  |
 | contributed quick-diff provider | `$scm:registerQuickDiffProvider` | Registers a `kind: "contributed"` provider whose `getOriginalResource` calls the ext host |
 
 `$scm:updateSourceControl` is a `sendRequest` round-trip, not a fire-and-forget
@@ -291,9 +303,9 @@ and then sends the `updateSourceControl` command to [`Sky`][Sky] 🌌.
 
 ## sky://scm/provider/changed 🔄
 
-- When [`Mountain`][Mountain] ⛰️ updates a provider through `$scm:updateSourceControl` or
-  changes the active provider, it emits `sky://scm/provider/changed` to the
-  [`Sky`][Sky] 🌌 renderer.
+- When [`Mountain`][Mountain] ⛰️ updates a provider through
+  `$scm:updateSourceControl` or changes the active provider, it emits
+  `sky://scm/provider/changed` to the [`Sky`][Sky] 🌌 renderer.
 - The event carries the updated provider state.
 - `InstallSCM.ts` finds the matching shim by numeric handle.
 - It applies the provider's input-box value, skipping unchanged values so
@@ -312,8 +324,9 @@ and then sends the `updateSourceControl` command to [`Sky`][Sky] 🌌.
   providers come from `$scm:updateSourceControl`, contributed providers from
   `$scm:registerQuickDiffProvider`. Their `getOriginalResource` calls
   `quickDiff.provideOriginalResource` or `scm.provideOriginalResource`.
-  [`Mountain`][Mountain] ⛰️ sends `ExtHostQuickDiff$acceptSourceControlDiffInformation` from
-  the editor diff-info feed.
+  [`Mountain`][Mountain] ⛰️ sends
+  `ExtHostQuickDiff$acceptSourceControlDiffInformation` from the editor
+  diff-info feed.
 
 > [!IMPORTANT] The shim provider is minimal. Extension resource state is not
 > deeply integrated: a resource built without an ext-host tuple handle executes
@@ -335,8 +348,8 @@ and then sends the `updateSourceControl` command to [`Sky`][Sky] 🌌.
 - Tauri's `app.emit` is fire-and-forget, so a `sky://scm/register` emitted while
   the [`Sky`][Sky] 🌌 bundle boots can be dropped.
 - [`Sky`][Sky] 🌌's `Bridge/ReplayEvents.ts` invokes `MountainIPCInvoke` with
-  `sky:replay-events`; [`Mountain`][Mountain] ⛰️ re-emits each stored SCM provider and group
-  idempotently.
+  `sky:replay-events`; [`Mountain`][Mountain] ⛰️ re-emits each stored SCM
+  provider and group idempotently.
 - The replay summary reports `scm`, `scm-groups` and `scm-resource-updates`
   counts so the bridge can confirm the SCM view is populated.
 - This keeps the SCM viewlet populated when the workbench service resolves late

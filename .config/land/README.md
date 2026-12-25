@@ -5,11 +5,12 @@ This directory is the generated Cargo profile surface for Land's route profiles.
 ## Authored source
 
 `profiles.toml` is the source of truth for route→compiler-profile pairings. It
-names all 48 reachable route profiles (the 39 literal [Mountain][Mountain] ⛰️ table entries
-plus the nine configured extras) and selects `dev` or `release` for each. The
-environment for a route profile is not duplicated here: `Maintain Template`
-resolves it from the route table, `.vscode/land-config.json`, and the
-`.env.Land*` files, then writes it into the generated config.
+names all 48 reachable route profiles (the 39 literal [Mountain][Mountain] ⛰️
+table entries plus the nine configured extras) and selects `dev` or `release`
+for each. The environment for a route profile is not duplicated here:
+`Maintain Template` resolves it from the route table,
+`.vscode/land-config.json`, and the `.env.Land*` files, then writes it into the
+generated config.
 
 ## Generated output
 
@@ -53,8 +54,8 @@ cargo land-production-server
 Each alias selects the generated config, so the compiler profile and the
 resolved environment travel together. The build alias also passes the route's
 real Cargo features (`Route*`, plus `DevLog` for debug profiles). The alias
-builds [`Mountain`][Mountain] ⛰️; Tauri packaging and the non-Rust stages remain in
-`Maintain Build`.
+builds [`Mountain`][Mountain] ⛰️; Tauri packaging and the non-Rust stages remain
+in `Maintain Build`.
 
 ## Checking without building
 
@@ -66,9 +67,10 @@ cargo land-check-debug-electron
 cargo land-check-debug-mountain
 ```
 
-`cargo check` runs [Mountain][Mountain] ⛰️'s build script and therefore sees the same profile
-environment and Cargo features. It does not package the application. For a
-direct invocation, pass the features listed in `generated/pairings.toml`:
+`cargo check` runs [Mountain][Mountain] ⛰️'s build script and therefore sees the
+same profile environment and Cargo features. It does not package the
+application. For a direct invocation, pass the features listed in
+`generated/pairings.toml`:
 
 ```sh
 cargo --config .config/land/generated/profiles/debug-mountain.toml check \
@@ -82,13 +84,14 @@ the build script keeps a fallback for an unconfigured direct `cargo build` or
 ## What still needs [Maintain][Maintain] 💪🏻
 
 The generated aliases do not invoke `Maintain.exe`; a clean checkout can run
-`cargo land-debug-electron` without a prebuilt [Maintain][Maintain] 💪🏻 binary. Cargo still
-compiles the [`Maintain`][Maintain] 💪🏻 **library** because [`Mountain`][Mountain] ⛰️ depends on it and its
-build script calls the Maintain-owned [Mountain][Mountain] ⛰️ build transaction.
+`cargo land-debug-electron` without a prebuilt [Maintain][Maintain] 💪🏻 binary.
+Cargo still compiles the [`Maintain`][Maintain] 💪🏻 **library** because
+[`Mountain`][Mountain] ⛰️ depends on it and its build script calls the
+Maintain-owned [Mountain][Mountain] ⛰️ build transaction.
 
-The full application pipeline is still `Maintain Build` ([Wind][Wind] 🍃, [Rest][Rest] ⛱️, [Cocoon][Cocoon] 🦋,
-[Sky][Sky] 🌌, sidecar staging and Tauri packaging). `cargo build` alone builds Rust
-targets, not that pipeline.
+The full application pipeline is still `Maintain Build` ([Wind][Wind] 🍃,
+[Rest][Rest] ⛱️, [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, sidecar staging and Tauri
+packaging). `cargo build` alone builds Rust targets, not that pipeline.
 
 ## Two things to know
 

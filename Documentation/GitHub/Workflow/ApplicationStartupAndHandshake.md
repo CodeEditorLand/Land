@@ -119,8 +119,8 @@ sequenceDiagram
     - It resolves userdata directories, then creates the `MountainEnvironment`
       and `ApplicationRunTime` in
       [`Services.rs`](../../../Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Services.rs).
-      The environment implements the [`Common`][Common] 🧑🏻‍🏭 traits; the runtime is the engine
-      for running effects and wraps the environment.
+      The environment implements the [`Common`][Common] 🧑🏻‍🏭 traits; the runtime
+      is the engine for running effects and wraps the environment.
     - It registers the status reporter and advanced features, and registers
       [`Wind`][Wind] 🍃 advanced sync when the selected route uses shims.
     - It spawns the detached post-setup sequence.
@@ -133,18 +133,19 @@ sequenceDiagram
     - **Stage 1:** configuration pass 1 runs in parallel with the extension
       scan. `ConfigurationInitialize` loads `settings.json` files; the scan
       populates `ScannedExtensions`.
-    - **Stage 2:** the configuration re-merge runs in parallel with the [Vine][Vine] 🌿
-      gRPC server start. The re-merge reads extension
+    - **Stage 2:** the configuration re-merge runs in parallel with the
+      [Vine][Vine] 🌿 gRPC server start. The re-merge reads extension
       `contributes.configuration.properties[*].default` values now that the scan
       is complete.
     - [`Vine/Server/Initialize.rs`](../../../Element/Mountain/Configuration/Source/Vine/Server/Initialize.rs)
       validates both addresses and serves `MountainVinegRPCService`,
       `CocoonServiceImpl`, and `RendererService` on `127.0.0.1:50051` with
       HTTP/1.1 accepted, gRPC-Web support, a 4 MB message limit, the
-      session-token interceptor, and connection limits. The [Cocoon][Cocoon] 🦋 address
-      (`127.0.0.1:50052`) is validated as the remote endpoint only.
-    - **Stage 3:** the [`Cocoon`][Cocoon] 🦋 and [`Air`][Air] 🪁 sidecars start in parallel. [`Cocoon`][Cocoon] 🦋
-      is skipped when the route does not spawn it or when `Disable=true`.
+      session-token interceptor, and connection limits. The [Cocoon][Cocoon] 🦋
+      address (`127.0.0.1:50052`) is validated as the remote endpoint only.
+    - **Stage 3:** the [`Cocoon`][Cocoon] 🦋 and [`Air`][Air] 🪁 sidecars start
+      in parallel. [`Cocoon`][Cocoon] 🦋 is skipped when the route does not
+      spawn it or when `Disable=true`.
     - The lifecycle advances to `Ready`, and `Restored` / `Eventually` fallbacks
       are scheduled at 8 s and 15 s.
 
@@ -161,8 +162,8 @@ sequenceDiagram
     - It clears the extension file-system provider registry and the reserved
       subscription registry so a fresh extension host starts with no stale
       scheme entries or listener handles.
-    - It sweeps stale [Cocoon][Cocoon] 🦋 processes, resolves Node through `NodeResolver`,
-      and builds the child environment in
+    - It sweeps stale [Cocoon][Cocoon] 🦋 processes, resolves Node through
+      `NodeResolver`, and builds the child environment in
       [`BuildCocoonEnvironment.rs`](../../../Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Launch/BuildCocoonEnvironment.rs).
     - It constructs the extension-host initialization payload through
       [`InitializationData.rs`](../../../Element/Mountain/Configuration/Source/ProcessManagement/InitializationData.rs):
@@ -174,9 +175,9 @@ sequenceDiagram
       the restart handler and health monitor.
     - A detached task calls
       `Vine::Client::Connection::ConnectToSideCar("cocoon-main", "http://127.0.0.1:50052")`
-      and lets the [Vine][Vine] 🌿 client own the retry/backoff loop until [Cocoon][Cocoon] 🦋 binds.
-      Once connected, it pushes `$acceptLanguageIds` so
-      `vscode.languages.getLanguages()` is populated, and
+      and lets the [Vine][Vine] 🌿 client own the retry/backoff loop until
+      [Cocoon][Cocoon] 🦋 binds. Once connected, it pushes `$acceptLanguageIds`
+      so `vscode.languages.getLanguages()` is populated, and
       `$acceptDefaultProfile` so the extension host has the real default shell;
       both idempotent pushes repeat across the handshake window.
 
@@ -196,8 +197,8 @@ sequenceDiagram
       `LAND_EXTHOST_CHILD=1`), `WebWorker`, `ServerChild`, and `None` are the
       other rows.
     - `BuildInitData` reads `LAND_INIT_DATA_FILE` when it is set and readable,
-      normalizes the payload, and otherwise synthesizes InitData from the [Rest][Rest] ⛱️
-      product and extension roots.
+      normalizes the payload, and otherwise synthesizes InitData from the
+      [Rest][Rest] ⛱️ product and extension roots.
     - `VerifyCommit` checks the InitData commit against the product commit;
       `VerifyPackaging` requires an ESM package with an `out/` entry when the
       [Rest][Rest] ⛱️ package declares one.
@@ -205,10 +206,11 @@ sequenceDiagram
       and `MainContext` ledger.
     - `TransportPlan` selects the transport. `Pipe` and `Bridge` listen on
       `LAND_EXTHOST_SOCKET`; `InheritedSocket`, `MessagePort`, and `Stdio` are
-      the other rows. [Mountain][Mountain] ⛰️ pins `LAND_EXTHOST_TRANSPORT=Pipe`.
-    - [Cocoon][Cocoon] 🦋 listens on the named pipe or socket, starts its [Vine][Vine] 🌿 gRPC server on
-      `127.0.0.1:${COCOON_GRPC_PORT || 50052}`, and installs the connection
-      handler.
+      the other rows. [Mountain][Mountain] ⛰️ pins
+      `LAND_EXTHOST_TRANSPORT=Pipe`.
+    - [Cocoon][Cocoon] 🦋 listens on the named pipe or socket, starts its
+      [Vine][Vine] 🌿 gRPC server on `127.0.0.1:${COCOON_GRPC_PORT || 50052}`,
+      and installs the connection handler.
 
 6. **Extension-Host Handshake**
    ([`Bootstrap/Implementation/Cocoon/Port/Function/RunPort.ts`](../../../Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Port/Function/RunPort.ts),
@@ -231,15 +233,16 @@ sequenceDiagram
       A timeout logs `Cocoon:Handshake:Timeout:<ms>` and closes the port;
       transport failures log `Cocoon:Handshake:...` and close explicitly.
     - Extensions activate by event through the vanilla extension host's
-      `ExtHostExtensionService`. [`Mountain`][Mountain] ⛰️ can request exact-id activation with
-      `$activate` and event activation with `$activateByEvent`; [`Cocoon`][Cocoon] 🦋's
-      `Protocol/Reverse` dispatches both to the ext host.
+      `ExtHostExtensionService`. [`Mountain`][Mountain] ⛰️ can request exact-id
+      activation with `$activate` and event activation with `$activateByEvent`;
+      [`Cocoon`][Cocoon] 🦋's `Protocol/Reverse` dispatches both to the ext
+      host.
 
 7. **Hosting the Vanilla Extension Host**
    ([`Main.ts`](../../../Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts)).
-    - **Action:** On the default `CocoonInProcess` path, [Cocoon][Cocoon] 🦋 sets
-      `LAND_VSCODE_OUT`, `VSCODE_EXTHOST_IPC_HOOK`, `VSCODE_PARENT_PID`, and
-      `_VSCODE_FILE_ROOT`, installs the exit gate, and imports
+    - **Action:** On the default `CocoonInProcess` path, [Cocoon][Cocoon] 🦋
+      sets `LAND_VSCODE_OUT`, `VSCODE_EXTHOST_IPC_HOOK`, `VSCODE_PARENT_PID`,
+      and `_VSCODE_FILE_ROOT`, installs the exit gate, and imports
       `vs/workbench/api/node/extensionHostProcess.js` in-process.
     - Default single-process hosting: the same process that owns the IPC
       listener imports the extension host; there is no child spawn and no
@@ -269,23 +272,25 @@ sequenceDiagram
       `$getCommands`, `$getTools`, `$getExtension`, `$asBrowserUri`,
       `$logExtensionHostMessage`, and `$getInitialState`.
     - `Relay` methods forward through `Protocol/Relay`'s `CreateRelay` hook to
-      [`Mountain`][Mountain] ⛰️'s `Vine.CocoonService/ProcessMountainRequest` over loopback
-      gRPC with the per-session `x-vine-auth-token` metadata. The route policy
-      comes from `Configuration/Route`: loopback addresses, a required token,
-      and optional TLS (`MOUNTAIN_ENABLE_TLS`, `MOUNTAIN_TLS_CA`).
-    - A [Mountain][Mountain] ⛰️ `-32601`, `Unimplemented`, or `Method ... not found` rejection
-      records
+      [`Mountain`][Mountain] ⛰️'s `Vine.CocoonService/ProcessMountainRequest`
+      over loopback gRPC with the per-session `x-vine-auth-token` metadata. The
+      route policy comes from `Configuration/Route`: loopback addresses, a
+      required token, and optional TLS (`MOUNTAIN_ENABLE_TLS`,
+      `MOUNTAIN_TLS_CA`).
+    - A [Mountain][Mountain] ⛰️ `-32601`, `Unimplemented`, or
+      `Method ... not found` rejection records
       `Cocoon:MainContext:Relay:Passthrough:<surface>/$<method>:<detail>` and
       resolves `undefined`. Other failures record
       `Cocoon:MainContext:Relay:Failed:<surface>/$<method>:<detail>` and
       propagate.
-    - Reverse calls from [`Mountain`][Mountain] ⛰️ and [`Sky`][Sky] 🌌 arrive over [Vine][Vine] 🌿 gRPC and dispatch
-      through `Protocol/Reverse.ts` to the `ExtHostContext` proxies
-      (`webview.*`, `progress.cancel`, `tree.*`, `scm.*`, `quickInput.*`,
-      `decorations.provide`, `uri.handle`, `test.*`, configuration, workspace,
-      model/document, file-operation, terminal, task, debug, authentication,
-      status-bar, command, tree-interaction, and language-feature families).
-      Unmapped methods answer `Cocoon:Reverse:UnmappedRequest:<method>` or
+    - Reverse calls from [`Mountain`][Mountain] ⛰️ and [`Sky`][Sky] 🌌 arrive
+      over [Vine][Vine] 🌿 gRPC and dispatch through `Protocol/Reverse.ts` to
+      the `ExtHostContext` proxies (`webview.*`, `progress.cancel`, `tree.*`,
+      `scm.*`, `quickInput.*`, `decorations.provide`, `uri.handle`, `test.*`,
+      configuration, workspace, model/document, file-operation, terminal, task,
+      debug, authentication, status-bar, command, tree-interaction, and
+      language-feature families). Unmapped methods answer
+      `Cocoon:Reverse:UnmappedRequest:<method>` or
       `Cocoon:Reverse:UnmappedNotification:<method>`.
     - On the [`Mountain`][Mountain] ⛰️ side,
       [`Vine/Server/MountainVinegRPCService.rs`](../../../Element/Mountain/Configuration/Source/Vine/Server/MountainVinegRPCService.rs)
@@ -316,8 +321,8 @@ sequenceDiagram
 10. **[Wind][Wind] 🍃 Preload**
     ([`Element/Wind/Source/Preload.ts`](../../../Element/Wind/Source/Preload.ts),
     [`Function/Install/Function/Install.ts`](../../../Element/Wind/Source/Function/Install/Function/Install.ts)).
-    - **Action:** The workbench layout installs the [`Wind`][Wind] 🍃 preload before the
-      workbench module loads.
+    - **Action:** The workbench layout installs the [`Wind`][Wind] 🍃 preload
+      before the workbench module loads.
     - It sets `window.vscode` with the `ipcRenderer` shim (Tauri `invoke` and
       events), `process`, `context`, `webFrame`, `webUtils`, and
       `ipcMessagePort.acquire`.
@@ -341,23 +346,24 @@ sequenceDiagram
       after 1500 ms, and marks `land:mountain:phase:restored` /
       `land:mountain:phase:eventually`.
     - The File Explorer, editor services, command palette, and Monaco run in the
-      [`Rest`][Rest] ⛱️ workbench. They reach [`Mountain`][Mountain] ⛰️ through Tauri IPC
-      (`MountainIPCInvoke`), `sky://` events, and [`Rest`][Rest] ⛱️'s `IPCRenderer`
-      polyfill, and reach extensions through [`Mountain`][Mountain] ⛰️'s relay to [`Cocoon`][Cocoon] 🦋.
+      [`Rest`][Rest] ⛱️ workbench. They reach [`Mountain`][Mountain] ⛰️ through
+      Tauri IPC (`MountainIPCInvoke`), `sky://` events, and [`Rest`][Rest] ⛱️'s
+      `IPCRenderer` polyfill, and reach extensions through
+      [`Mountain`][Mountain] ⛰️'s relay to [`Cocoon`][Cocoon] 🦋.
     - The application is now fully initialized and ready for user interaction.
 
 ---
 
 ## Handshake Guarantees 🛡️
 
-| Concern                  | Current behavior                                                                                                                         |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Extension-host handshake | `Ready` → InitData JSON → `Initialized`, then `RPCProtocol` starts; 30 s stalled-handshake timeout.                                      |
-| MainContext calls        | 565 generated methods, all `Relay`; six `Native` bootstrap replies; [Mountain][Mountain] ⛰️ `-32601`/`Unimplemented` degrades through `Passthrough`.    |
-| Reverse calls            | [Vine][Vine] 🌿 gRPC requests and notifications dispatch through `Protocol/Reverse.ts`; unmapped methods answer `Unmapped*`.                        |
-| [Vine][Vine] 🌿 gRPC                | Loopback only, per-session `x-vine-auth-token`, optional TLS; [`Mountain`][Mountain] ⛰️ binds `127.0.0.1:50051`, [`Cocoon`][Cocoon] 🦋 binds `127.0.0.1:50052`.      |
+| Concern                  | Current behavior                                                                                                                                                     |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Extension-host handshake | `Ready` → InitData JSON → `Initialized`, then `RPCProtocol` starts; 30 s stalled-handshake timeout.                                                                  |
+| MainContext calls        | 565 generated methods, all `Relay`; six `Native` bootstrap replies; [Mountain][Mountain] ⛰️ `-32601`/`Unimplemented` degrades through `Passthrough`.                 |
+| Reverse calls            | [Vine][Vine] 🌿 gRPC requests and notifications dispatch through `Protocol/Reverse.ts`; unmapped methods answer `Unmapped*`.                                         |
+| [Vine][Vine] 🌿 gRPC     | Loopback only, per-session `x-vine-auth-token`, optional TLS; [`Mountain`][Mountain] ⛰️ binds `127.0.0.1:50051`, [`Cocoon`][Cocoon] 🦋 binds `127.0.0.1:50052`.      |
 | InitData                 | [`Mountain`][Mountain] ⛰️ writes `CocoonInitData.json` and sets `LAND_INIT_DATA_FILE`; [`Cocoon`][Cocoon] 🦋 reads and normalizes it, or synthesizes it when absent. |
-| Startup degradation      | A failed [Cocoon][Cocoon] 🦋 launch is logged and the workbench continues without extensions; [`Air`][Air] 🪁 failures are non-fatal.                           |
+| Startup degradation      | A failed [Cocoon][Cocoon] 🦋 launch is logged and the workbench continues without extensions; [`Air`][Air] 🪁 failures are non-fatal.                                |
 
 ---
 

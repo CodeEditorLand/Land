@@ -96,34 +96,35 @@ sequenceDiagram
       command picks.
     - To get the list of available commands, it calls
       `ICommandService.getCommands()`.
-    - The command registry lives in the [`Rest`][Rest] ⛱️ workbench. It holds the
-      workbench's built-in commands and the extension commands announced by
+    - The command registry lives in the [`Rest`][Rest] ⛱️ workbench. It holds
+      the workbench's built-in commands and the extension commands announced by
       [`Mountain`][Mountain] ⛰️ through `sky://command/register`.
 
 ---
 
 ## Phase 2: Fetching the Command List 📋
 
-[`Mountain`][Mountain] ⛰️, [`Sky`][Sky] 🌌, and [`Cocoon`][Cocoon] 🦋 cooperate in this phase.
+[`Mountain`][Mountain] ⛰️, [`Sky`][Sky] 🌌, and [`Cocoon`][Cocoon] 🦋 cooperate
+in this phase.
 
 4. **Extension command registration**
    ([`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Commands/CreateEffect.rs`](../../../Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Commands/CreateEffect.rs),
    [`Element/Sky/Source/Function/Sky/Bridge/InstallCommands.ts`](../../../Element/Sky/Source/Function/Sky/Bridge/InstallCommands.ts)).
-    - **Action:** The vanilla extension host in [`Cocoon`][Cocoon] 🦋 registers an extension
-      command with `vscode.commands.registerCommand`.
+    - **Action:** The vanilla extension host in [`Cocoon`][Cocoon] 🦋 registers
+      an extension command with `vscode.commands.registerCommand`.
     - The ext host sends `$registerCommand` through the `MainContext` Relay to
       [`Mountain`][Mountain] ⛰️.
-    - [`Mountain`][Mountain] ⛰️'s Track `registerCommand` effect registers the id in
-      `AppState.CommandRegistry` as a `CommandHandler::Proxied` entry owned by
-      `cocoon-main` and emits `sky://command/register`.
-    - [`Sky`][Sky] 🌌's `InstallCommands` registers each announced id in the workbench's
-      `CommandRegistry` so the palette lists it.
+    - [`Mountain`][Mountain] ⛰️'s Track `registerCommand` effect registers the
+      id in `AppState.CommandRegistry` as a `CommandHandler::Proxied` entry
+      owned by `cocoon-main` and emits `sky://command/register`.
+    - [`Sky`][Sky] 🌌's `InstallCommands` registers each announced id in the
+      workbench's `CommandRegistry` so the palette lists it.
 
 5. **[Mountain][Mountain] ⛰️ command registry**
    ([`Element/Mountain/Configuration/Source/Environment/Workspace/CommandProvider.rs`](../../../Element/Mountain/Configuration/Source/Environment/Workspace/CommandProvider.rs),
    [`Element/Mountain/Configuration/Source/VSCodeAPI/commands/getCommands.rs`](../../../Element/Mountain/Configuration/Source/VSCodeAPI/commands/getCommands.rs)).
-    - **Action:** Callers that ask [`Mountain`][Mountain] ⛰️ for the registry receive the keys
-      of `AppState.CommandRegistry`.
+    - **Action:** Callers that ask [`Mountain`][Mountain] ⛰️ for the registry
+      receive the keys of `AppState.CommandRegistry`.
     - The keys contain the IDs of native commands, UI relay commands, and
       proxied commands from [`Cocoon`][Cocoon] 🦋.
     - `MountainIPCInvoke` `commands:getCommands` and `commands:getAll` route to
@@ -132,9 +133,10 @@ sequenceDiagram
       [`Tile/Layer/Manual_Handle.rs`](../../../Element/Mountain/Configuration/Source/Tile/Layer/Manual_Handle.rs)
       that calls `provider.GetAllCommands()`.
     - `vscode.commands.getCommands()` in the extension host sends
-      `MainThreadCommandsShape.$getCommands`. [`Cocoon`][Cocoon] 🦋's native bootstrap
-      handler forwards that call through the active Relay hook to [`Mountain`][Mountain] ⛰️'s
-      `getCommands` route so extensions see the real registry.
+      `MainThreadCommandsShape.$getCommands`. [`Cocoon`][Cocoon] 🦋's native
+      bootstrap handler forwards that call through the active Relay hook to
+      [`Mountain`][Mountain] ⛰️'s `getCommands` route so extensions see the real
+      registry.
 
 6. **Workbench-internal commands**
    ([`Element/Mountain/Configuration/Source/Command/Bootstrap/Registration/RegisterWorkbenchRelayCommands.rs`](../../../Element/Mountain/Configuration/Source/Command/Bootstrap/Registration/RegisterWorkbenchRelayCommands.rs)).
@@ -226,7 +228,8 @@ The `CommandProvider.ExecuteCommand` lookup from step 10 is the same here.
 
 13. **[Cocoon][Cocoon] 🦋 Reverse dispatch**
     ([`Element/Cocoon/Source/Protocol/Reverse/Route/Value/ReverseRequests.ts`](../../../Element/Cocoon/Source/Protocol/Reverse/Route/Value/ReverseRequests.ts)).
-    - **Action:** [`Cocoon`][Cocoon] 🦋's [Vine][Vine] 🌿 gRPC server receives the request.
+    - **Action:** [`Cocoon`][Cocoon] 🦋's [Vine][Vine] 🌿 gRPC server receives
+      the request.
     - `Protocol/Reverse` looks up `$executeContributedCommand` and dispatches to
       `ExtHostCommands.$executeContributedCommand(id, ...args)` in the vanilla
       extension host.
@@ -241,8 +244,10 @@ The `CommandProvider.ExecuteCommand` lookup from step 10 is the same here.
     - **Action:** The extension's command finishes and returns a result, such as
       a string or number.
     - The vanilla ext host returns the result to [`Cocoon`][Cocoon] 🦋.
-    - [`Cocoon`][Cocoon] 🦋 sends it back to [`Mountain`][Mountain] ⛰️ as the response to the [Vine][Vine] 🌿 request.
-    - [`Mountain`][Mountain] ⛰️ receives the response and forwards it to the caller.
+    - [`Cocoon`][Cocoon] 🦋 sends it back to [`Mountain`][Mountain] ⛰️ as the
+      response to the [Vine][Vine] 🌿 request.
+    - [`Mountain`][Mountain] ⛰️ receives the response and forwards it to the
+      caller.
     - The command execution is complete.
 
 ---
@@ -277,8 +282,8 @@ The `CommandProvider.ExecuteCommand` lookup from step 10 is the same here.
 ## registerTextEditorCommand 🔧
 
 `vscode.commands.registerTextEditorCommand(id, callback)` is implemented by the
-vanilla extension host in [`Cocoon`][Cocoon] 🦋. It wraps the callback so it always receives
-`(textEditor, editBuilder, ...args)` with live objects:
+vanilla extension host in [`Cocoon`][Cocoon] 🦋. It wraps the callback so it
+always receives `(textEditor, editBuilder, ...args)` with live objects:
 
 - **`textEditor`:** The active `TextEditor` proxy. It includes `.edit()`,
   `.setDecorations()`, and `.revealRange()`.
@@ -296,12 +301,13 @@ setup still runs.
 
 ## onDidExecuteCommand 📢
 
-- [`Mountain`][Mountain] ⛰️ emits `sky://commands/executed` to the [`Sky`][Sky] 🌌 renderer after a
-  successful `commands:execute` dispatch. The [`Sky`][Sky] 🌌 bridge mirrors it as the
-  `cel:commands:executed` DOM event.
-- [`Mountain`][Mountain] ⛰️ also sends `$acceptCommandExecuted` over the [Vine][Vine] 🌿 gRPC channel to
-  [`Cocoon`][Cocoon] 🦋 after a successful `commands:execute` dispatch. The vanilla extension
-  host exposes no executed-command event on `ExtHostCommands`, so [`Cocoon`][Cocoon] 🦋's
+- [`Mountain`][Mountain] ⛰️ emits `sky://commands/executed` to the
+  [`Sky`][Sky] 🌌 renderer after a successful `commands:execute` dispatch. The
+  [`Sky`][Sky] 🌌 bridge mirrors it as the `cel:commands:executed` DOM event.
+- [`Mountain`][Mountain] ⛰️ also sends `$acceptCommandExecuted` over the
+  [Vine][Vine] 🌿 gRPC channel to [`Cocoon`][Cocoon] 🦋 after a successful
+  `commands:execute` dispatch. The vanilla extension host exposes no
+  executed-command event on `ExtHostCommands`, so [`Cocoon`][Cocoon] 🦋's
   `Protocol/Reverse` has no route for it and answers
   `Cocoon:Reverse:UnmappedNotification:$acceptCommandExecuted`.
 - The `Track` `Command.Execute` arm sends the same notification to `cocoon-main`

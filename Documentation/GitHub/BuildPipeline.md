@@ -1,20 +1,26 @@
 # Build Pipeline
 
-The complete build pipeline for the [**Land**][Land] 🏞️ code editor, from environment
-variable resolution through binary artifact production. The pipeline is a
-multi-stage, multi-language process that coordinates `Rust`, `TypeScript`, and
-static asset compilation across 17 Element workspaces.
+The complete build pipeline for the [**Land**][Land] 🏞️ code editor, from
+environment variable resolution through binary artifact production. The pipeline
+is a multi-stage, multi-language process that coordinates `Rust`, `TypeScript`,
+and static asset compilation across 17 Element workspaces.
 
-[`Land`][Land] 🏞️ is a 17-Element workspace: [`Air`][Air] 🪁, [`Cache`][Cache] 📦, [`Cocoon`][Cocoon] 🦋, [`Common`][Common] 🧑🏻‍🏭, [`Echo`][Echo] 📣,
-[`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Sky`][Sky] 🌌,
-[`Vine`][Vine] 🌿, [`Water`][Water] 💧, [`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩. There is no `Output` Element: [`Rest`][Rest] ⛱️ owns
-the compiled VS Code tree. [`Cocoon`][Cocoon] 🦋 is the default single-process `Node.js` host
-of the vanilla VS Code `extensionHostProcess.js`; [`Grove`][Grove] 🌳 is the `Rust`/`WASM`
-extension host; [`Wind`][Wind] 🍃 is the `Electron`→`Tauri` compatibility layer; [`Water`][Water] 💧
-emits `Element/Mountain/Configuration/Generated/Water/` and the [Vine][Vine] 🌿 and [Cocoon][Cocoon] 🦋
-generated trees. Telemetry is `OTLP`-only and development opt-in. [`Vine`][Vine] 🌿 gRPC is
-loopback + token + optional TLS. Builds are single-Variant:
-`Maintain Build --Variant <name>` or `Maintain Build --Profile <name>`.
+[`Land`][Land] 🏞️ is a 17-Element workspace: [`Air`][Air] 🪁,
+[`Cache`][Cache] 📦, [`Cocoon`][Cocoon] 🦋, [`Common`][Common] 🧑🏻‍🏭,
+[`Echo`][Echo] 📣, [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳,
+[`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️,
+[`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Sky`][Sky] 🌌, [`Vine`][Vine] 🌿,
+[`Water`][Water] 💧, [`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩. There is no
+`Output` Element: [`Rest`][Rest] ⛱️ owns the compiled VS Code tree.
+[`Cocoon`][Cocoon] 🦋 is the default single-process `Node.js` host of the
+vanilla VS Code `extensionHostProcess.js`; [`Grove`][Grove] 🌳 is the
+`Rust`/`WASM` extension host; [`Wind`][Wind] 🍃 is the `Electron`→`Tauri`
+compatibility layer; [`Water`][Water] 💧 emits
+`Element/Mountain/Configuration/Generated/Water/` and the [Vine][Vine] 🌿 and
+[Cocoon][Cocoon] 🦋 generated trees. Telemetry is `OTLP`-only and development
+opt-in. [`Vine`][Vine] 🌿 gRPC is loopback + token + optional TLS. Builds are
+single-Variant: `Maintain Build --Variant <name>` or
+`Maintain Build --Profile <name>`.
 
 > [!NOTE]
 >
@@ -47,9 +53,10 @@ The [**Land**][Land] 🏞️ build has six stages, all driven by `Maintain Bui
 1. **VS Code platform compile** - `Rest Server` compiles the vendored
    `TypeScript` from `Dependency/Microsoft/Dependency/Editor/src` with `OXC`. No
    `npm install`, no pre-compiled `out/`.
-2. **TypeScript build** - [`Wind`][Wind] 🍃 (`Rest Compile` + `tsc`), [`Cocoon`][Cocoon] 🦋
-   (`Rest Compile` + `Rest Bundle`), [`Worker`][Worker] 🍩 (`Rest Compile`), and [`Sky`][Sky] 🌌
-   (`Maintain Pages`, which runs `Astro` + `Vite`).
+2. **TypeScript build** - [`Wind`][Wind] 🍃 (`Rest Compile` + `tsc`),
+   [`Cocoon`][Cocoon] 🦋 (`Rest Compile` + `Rest Bundle`), [`Worker`][Worker] 🍩
+   (`Rest Compile`), and [`Sky`][Sky] 🌌 (`Maintain Pages`, which runs `Astro` +
+   `Vite`).
 3. **Extension manifest** - derived by `Rest Server` from the extensions it
    placed in the tree. `Extension::Manifest` runs inside the same `Rest Server`
    verb as the compile.
@@ -110,7 +117,8 @@ git clean -dfx
 
 `Rest Server` walks that `src` tree, compiles the TypeScript, carries the
 non-TypeScript half from the same `src`, and places the result at
-`Element/Rest/Target/Microsoft/VSCode`. [`Cocoon`][Cocoon] 🦋 and [`Sky`][Sky] 🌌 consume that tree.
+`Element/Rest/Target/Microsoft/VSCode`. [`Cocoon`][Cocoon] 🦋 and
+[`Sky`][Sky] 🌌 consume that tree.
 
 `Rest Server` runs the extension phases as part of the same verb:
 `Extension::Packages` places the runtime packages the extensions import,
@@ -130,21 +138,22 @@ Maintain Build --Profile debug-electron-bundled
 
 The build driver invokes, in sequence:
 
-1. **TypeScript build** (`pnpm prepublishOnly`) - [`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋, [`Worker`][Worker] 🍩,
-   [`Sky`][Sky] 🌌
-    - [`Wind`][Wind] 🍃's `Element/Wind/Source/prepublishOnly.sh` runs `Rest Compile` for
-      the configuration and source trees, then `tsc -p tsconfig.json`
-    - [`Cocoon`][Cocoon] 🦋's `Element/Cocoon/Source/prepublishOnly.sh` runs `Rest Compile`
-      and `Rest Bundle` for the extension host
-    - [`Worker`][Worker] 🍩's `Element/Worker/Source/prepublishOnly.sh` runs `Rest Compile`
-      for the service worker
+1. **TypeScript build** (`pnpm prepublishOnly`) - [`Wind`][Wind] 🍃,
+   [`Cocoon`][Cocoon] 🦋, [`Worker`][Worker] 🍩, [`Sky`][Sky] 🌌
+    - [`Wind`][Wind] 🍃's `Element/Wind/Source/prepublishOnly.sh` runs
+      `Rest Compile` for the configuration and source trees, then
+      `tsc -p tsconfig.json`
+    - [`Cocoon`][Cocoon] 🦋's `Element/Cocoon/Source/prepublishOnly.sh` runs
+      `Rest Compile` and `Rest Bundle` for the extension host
+    - [`Worker`][Worker] 🍩's `Element/Worker/Source/prepublishOnly.sh` runs
+      `Rest Compile` for the service worker
     - [`Sky`][Sky] 🌌's `Element/Sky/Source/prepublishOnly.sh` runs
       `Maintain Pages --Variant <name>`, which builds the `Astro` pages
 2. **Rust workspace compilation** via `cargo build -p Mountain`
-3. **[Sky][Sky] 🌌 pages and embedded frontend** - `Maintain Build` runs the [Sky][Sky] 🌌
-   `prepublishOnly` task and materializes `Element/Mountain/Target/frontend`
-   from `Element/Sky/Target` and the [Rest][Rest] ⛱️ tree before Tauri validates
-   `frontendDist`
+3. **[Sky][Sky] 🌌 pages and embedded frontend** - `Maintain Build` runs the
+   [Sky][Sky] 🌌 `prepublishOnly` task and materializes
+   `Element/Mountain/Target/frontend` from `Element/Sky/Target` and the
+   [Rest][Rest] ⛱️ tree before Tauri validates `frontendDist`
 4. **Tauri bundling** for the final `.app` / `.msi` / `.deb` bundle
 5. **Distribution** (separate `Maintain Script` operations):
     - `Maintain Script Sign`:
@@ -172,8 +181,8 @@ The build driver invokes, in sequence:
 
 ## Environment Variable System ⚙️
 
-[**Land**][Land] 🏞️ uses a multi-file `.env` system. The checked-in files are the `.Sample`
-defaults plus the three flavor overlays (`.env.Land.RustOnly`,
+[**Land**][Land] 🏞️ uses a multi-file `.env` system. The checked-in files are
+the `.Sample` defaults plus the three flavor overlays (`.env.Land.RustOnly`,
 `.env.Land.NodeFirst`, `.env.Land.Full`); local overrides are gitignored copies
 (`.env.Land`, `.env.Land.Node`, `.env.Land.Telemetry`, ...).
 
@@ -240,75 +249,75 @@ plus nine configured extras (48 total), and mapped onto the 23 presets in
 `Element/Mountain/Configuration/Source/Route/Table/Presets.rs`. The preset fixes
 the route dimensions:
 
-| Preset               | Shell      | Workbench   | ExtensionHost | Transport         | Compile                      |
-| -------------------- | ---------- | ----------- | ------------- | ----------------- | ---------------------------- |
-| `Bundled`            | `Tauri`    | `Bundled`   | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
-| `BundledVineGRPCWeb` | `Tauri`    | `Bundled`   | `CocoonNode`  | `VineGRPCWeb`     | `Static,ExtensionHost`       |
-| `Electron`           | `Electron` | `Desktop`   | `ServerNode`  | `ElectronIPC`     | `Desktop`                    |
-| `Embedded`           | `Tauri`    | `Embedded`  | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
-| [`Grove`][Grove] 🌳              | `Tauri`    | `Static`    | `GroveWASM`   | `TauriIPC`        | `Static,ExtensionHost`       |
-| `GroveWeb`           | `Browser`  | `Bundled`   | `GroveWASM`   | `WebSocketDirect` | `Static,ExtensionHost`       |
-| `Headless`           | `Node`     | `None`      | `CocoonNode`  | `WebSocketDirect` | `ExtensionHost`              |
-| `HeadlessWorker`     | `Node`     | `None`      | `WebWorker`   | `WebSocketDirect` | `Static,ExtensionHostWorker` |
-| `IPC`                | `Tauri`    | `Bundled`   | `CocoonNode`  | `TauriChannel`    | `IPC`                        |
-| `Minimal`            | `Tauri`    | `Embedded`  | `None`        | `TauriIPC`        | `Static`                     |
-| `Remote`             | `Tauri`    | `RemoteWeb` | `ServerNode`  | `ServerWS`        | `Static`                     |
-| `Server`             | `Tauri`    | `Server`    | `ServerNode`  | `ServerWS`        | `Server`                     |
-| `ServerBrowser`      | `Browser`  | `Server`    | `ServerNode`  | `ServerWS`        | `Server`                     |
-| `ServerNode`         | `Node`     | `Server`    | `ServerNode`  | `ServerWS`        | `Server`                     |
-| `Sidecar`            | `Tauri`    | `Static`    | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
-| [`Sky`][Sky] 🌌                | `Tauri`    | [`Sky`][Sky]       | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
-| `SkyVineGRPCWeb`     | `Tauri`    | [`Sky`][Sky] 🌌       | `CocoonNode`  | `VineGRPCWeb`     | `Static,ExtensionHost`       |
-| `Static`             | `Tauri`    | `Static`    | `None`        | `TauriIPC`        | `Static`                     |
-| `VineGRPC`           | `Tauri`    | `Static`    | `CocoonNode`  | `VineGRPC`        | `Static,ExtensionHost`       |
-| `VineGRPCWeb`        | `Tauri`    | `Static`    | `CocoonNode`  | `VineGRPCWeb`     | `Static,ExtensionHost`       |
-| [`Worker`][Worker] 🍩             | `Tauri`    | `Static`    | `WebWorker`   | `TauriIPC`        | `Static,ExtensionHostWorker` |
-| `WorkerBrowser`      | `Browser`  | `Bundled`   | `WebWorker`   | `WebSocketDirect` | `Static,ExtensionHostWorker` |
-| `WorkerVineGRPCWeb`  | `Tauri`    | `Static`    | `WebWorker`   | `VineGRPCWeb`     | `Static,ExtensionHostWorker` |
+| Preset                | Shell      | Workbench       | ExtensionHost | Transport         | Compile                      |
+| --------------------- | ---------- | --------------- | ------------- | ----------------- | ---------------------------- |
+| `Bundled`             | `Tauri`    | `Bundled`       | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
+| `BundledVineGRPCWeb`  | `Tauri`    | `Bundled`       | `CocoonNode`  | `VineGRPCWeb`     | `Static,ExtensionHost`       |
+| `Electron`            | `Electron` | `Desktop`       | `ServerNode`  | `ElectronIPC`     | `Desktop`                    |
+| `Embedded`            | `Tauri`    | `Embedded`      | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
+| [`Grove`][Grove] 🌳   | `Tauri`    | `Static`        | `GroveWASM`   | `TauriIPC`        | `Static,ExtensionHost`       |
+| `GroveWeb`            | `Browser`  | `Bundled`       | `GroveWASM`   | `WebSocketDirect` | `Static,ExtensionHost`       |
+| `Headless`            | `Node`     | `None`          | `CocoonNode`  | `WebSocketDirect` | `ExtensionHost`              |
+| `HeadlessWorker`      | `Node`     | `None`          | `WebWorker`   | `WebSocketDirect` | `Static,ExtensionHostWorker` |
+| `IPC`                 | `Tauri`    | `Bundled`       | `CocoonNode`  | `TauriChannel`    | `IPC`                        |
+| `Minimal`             | `Tauri`    | `Embedded`      | `None`        | `TauriIPC`        | `Static`                     |
+| `Remote`              | `Tauri`    | `RemoteWeb`     | `ServerNode`  | `ServerWS`        | `Static`                     |
+| `Server`              | `Tauri`    | `Server`        | `ServerNode`  | `ServerWS`        | `Server`                     |
+| `ServerBrowser`       | `Browser`  | `Server`        | `ServerNode`  | `ServerWS`        | `Server`                     |
+| `ServerNode`          | `Node`     | `Server`        | `ServerNode`  | `ServerWS`        | `Server`                     |
+| `Sidecar`             | `Tauri`    | `Static`        | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
+| [`Sky`][Sky] 🌌       | `Tauri`    | [`Sky`][Sky]    | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
+| `SkyVineGRPCWeb`      | `Tauri`    | [`Sky`][Sky] 🌌 | `CocoonNode`  | `VineGRPCWeb`     | `Static,ExtensionHost`       |
+| `Static`              | `Tauri`    | `Static`        | `None`        | `TauriIPC`        | `Static`                     |
+| `VineGRPC`            | `Tauri`    | `Static`        | `CocoonNode`  | `VineGRPC`        | `Static,ExtensionHost`       |
+| `VineGRPCWeb`         | `Tauri`    | `Static`        | `CocoonNode`  | `VineGRPCWeb`     | `Static,ExtensionHost`       |
+| [`Worker`][Worker] 🍩 | `Tauri`    | `Static`        | `WebWorker`   | `TauriIPC`        | `Static,ExtensionHostWorker` |
+| `WorkerBrowser`       | `Browser`  | `Bundled`       | `WebWorker`   | `WebSocketDirect` | `Static,ExtensionHostWorker` |
+| `WorkerVineGRPCWeb`   | `Tauri`    | `Static`        | `WebWorker`   | `VineGRPCWeb`     | `Static,ExtensionHostWorker` |
 
 The profiles mapped onto these presets are:
 
-| Profile                   | Preset          |
-| ------------------------- | --------------- |
-| `bundler-preparation`     | `Bundled`       |
-| `debug`                   | `Sidecar`       |
-| `debug-bundled`           | `Bundled`       |
-| `debug-bundled-all`       | `Bundled`       |
-| `debug-browser-bundled`   | `WorkerBrowser` |
-| `debug-electron`          | `Electron`      |
-| `debug-electron-bundled`  | `Electron`      |
-| `debug-embedded`          | `Embedded`      |
-| `debug-headless`          | `Headless`      |
-| `debug-ipc`               | `IPC`           |
-| `debug-minimal`           | `Minimal`       |
-| `debug-mountain`          | `Sidecar`       |
-| `debug-remote`            | `Remote`        |
-| `debug-server`            | `Server`        |
-| `debug-sessions-bundled`  | `Bundled`       |
-| `debug-sidecar`           | `Sidecar`       |
-| `debug-sky`               | [`Sky`][Sky] 🌌           |
-| `debug-static`            | `Static`        |
-| `debug-vine-grpc`         | `VineGRPC`      |
-| `debug-vine-grpc-web`     | `VineGRPCWeb`   |
-| `debug-workbench-bundled` | `Bundled`       |
-| `debug-worker`            | [`Worker`][Worker] 🍩        |
-| `oxc-bundle`              | `Bundled`       |
-| `production`              | `Sidecar`       |
-| `production-bundled`      | `Bundled`       |
-| `production-embedded`     | `Embedded`      |
-| `production-headless`     | `Headless`      |
-| `production-ipc`          | `IPC`           |
-| `production-minimal`      | `Minimal`       |
-| `production-remote`       | `Remote`        |
-| `production-server`       | `Server`        |
-| `production-sidecar`      | `Sidecar`       |
-| `production-sky`          | [`Sky`][Sky] 🌌           |
-| `production-worker`       | [`Worker`][Worker] 🍩        |
-| `release`                 | `Sidecar`       |
-| `release-embedded`        | `Embedded`      |
-| `release-ipc`             | `IPC`           |
-| `swc-bundle`              | `Bundled`       |
-| `web-browser`             | `ServerBrowser` |
+| Profile                   | Preset                |
+| ------------------------- | --------------------- |
+| `bundler-preparation`     | `Bundled`             |
+| `debug`                   | `Sidecar`             |
+| `debug-bundled`           | `Bundled`             |
+| `debug-bundled-all`       | `Bundled`             |
+| `debug-browser-bundled`   | `WorkerBrowser`       |
+| `debug-electron`          | `Electron`            |
+| `debug-electron-bundled`  | `Electron`            |
+| `debug-embedded`          | `Embedded`            |
+| `debug-headless`          | `Headless`            |
+| `debug-ipc`               | `IPC`                 |
+| `debug-minimal`           | `Minimal`             |
+| `debug-mountain`          | `Sidecar`             |
+| `debug-remote`            | `Remote`              |
+| `debug-server`            | `Server`              |
+| `debug-sessions-bundled`  | `Bundled`             |
+| `debug-sidecar`           | `Sidecar`             |
+| `debug-sky`               | [`Sky`][Sky] 🌌       |
+| `debug-static`            | `Static`              |
+| `debug-vine-grpc`         | `VineGRPC`            |
+| `debug-vine-grpc-web`     | `VineGRPCWeb`         |
+| `debug-workbench-bundled` | `Bundled`             |
+| `debug-worker`            | [`Worker`][Worker] 🍩 |
+| `oxc-bundle`              | `Bundled`             |
+| `production`              | `Sidecar`             |
+| `production-bundled`      | `Bundled`             |
+| `production-embedded`     | `Embedded`            |
+| `production-headless`     | `Headless`            |
+| `production-ipc`          | `IPC`                 |
+| `production-minimal`      | `Minimal`             |
+| `production-remote`       | `Remote`              |
+| `production-server`       | `Server`              |
+| `production-sidecar`      | `Sidecar`             |
+| `production-sky`          | [`Sky`][Sky] 🌌       |
+| `production-worker`       | [`Worker`][Worker] 🍩 |
+| `release`                 | `Sidecar`             |
+| `release-embedded`        | `Embedded`            |
+| `release-ipc`             | `IPC`                 |
+| `swc-bundle`              | `Bundled`             |
+| `web-browser`             | `ServerBrowser`       |
 
 `Maintain Build --help` and `Maintain Build --Profile <name> --DryRun` print the
 resolved profile and route. `debug-electron-bundled`, `debug-headless`,
@@ -377,10 +386,10 @@ graph TB
 ```
 
 `Compositional::Environment::Emit_Tier_Defaults` bakes the `.env.Land*` `Tier*`
-defaults into `cargo:rustc-env`. [`Mountain`][Mountain] ⛰️ reads them through the generated
-`Element/Mountain/Configuration/Generated/Rest/Environment.rs` table
-(`LandFixTier::Resolve`), with the runtime environment winning over the baked
-value. `Codegen::Output::Tier::CargoFeatures` is empty: no `Tier*` value
+defaults into `cargo:rustc-env`. [`Mountain`][Mountain] ⛰️ reads them through
+the generated `Element/Mountain/Configuration/Generated/Rest/Environment.rs`
+table (`LandFixTier::Resolve`), with the runtime environment winning over the
+baked value. `Codegen::Output::Tier::CargoFeatures` is empty: no `Tier*` value
 activates a `Cargo` feature.
 
 | Mechanism                    | Exact form                           | Purpose                 |
@@ -442,17 +451,17 @@ Resolved identifiers in [`Wind`][Wind] 🍃:
 
 ### Cross-Element Agreement 🌐
 
-[`Mountain`][Mountain] ⛰️ logs one `[LandFix:Tier] <Key>=<Value>` line per key at boot
-(`LandFixTier::LogResolvedTiers`), and [`Wind`][Wind] 🍃 logs its resolved tier set with
-`console.info` in `Element/Wind/Source/Utility/Tier.ts`. A mismatch between
-those banners indicates one build tool read a different env file. [`Cocoon`][Cocoon] 🦋
-consumes the build-time defines (`CocoonTierDefine` / `__LAND_DEFINES__`) rather
-than emitting a separate tier banner.
+[`Mountain`][Mountain] ⛰️ logs one `[LandFix:Tier] <Key>=<Value>` line per key
+at boot (`LandFixTier::LogResolvedTiers`), and [`Wind`][Wind] 🍃 logs its
+resolved tier set with `console.info` in `Element/Wind/Source/Utility/Tier.ts`.
+A mismatch between those banners indicates one build tool read a different env
+file. [`Cocoon`][Cocoon] 🦋 consumes the build-time defines (`CocoonTierDefine`
+/ `__LAND_DEFINES__`) rather than emitting a separate tier banner.
 
-| Element    | Banner Mechanism            |
-| ---------- | --------------------------- |
+| Element                   | Banner Mechanism            |
+| ------------------------- | --------------------------- |
 | [`Mountain`][Mountain] ⛰️ | `Rust` `LandFixTier` banner |
-| [`Wind`][Wind] 🍃     | `console.info` banner       |
+| [`Wind`][Wind] 🍃         | `console.info` banner       |
 
 ---
 
@@ -485,14 +494,15 @@ members = [
 ]
 ```
 
-The full member list, including the [Water][Water] 💧 subcrates and every `Substrate/*`
-crate, is in `Cargo.toml`.
+The full member list, including the [Water][Water] 💧 subcrates and every
+`Substrate/*` crate, is in `Cargo.toml`.
 
 ### Build Script Responsibilities 📊
 
-[`Mountain`][Mountain] ⛰️'s build script (`Element/Mountain/Configuration/Build.rs`) runs the
-[`Maintain`][Maintain] 💪🏻-owned [Mountain][Mountain] ⛰️ build composition and then `tauri_build::build()`
-unless this is a doc build or a Tauri dev run. It:
+[`Mountain`][Mountain] ⛰️'s build script
+(`Element/Mountain/Configuration/Build.rs`) runs the
+[`Maintain`][Maintain] 💪🏻-owned [Mountain][Mountain] ⛰️ build composition and
+then `tauri_build::build()` unless this is a doc build or a Tauri dev run. It:
 
 1. Compiles every `.ts`/`.cts` under `Element/Mountain/Configuration/Source`
    with the `OXC` pipeline into `OUT_DIR` so the crate can `include_str!` the
@@ -507,9 +517,9 @@ unless this is a doc build or a Tauri dev run. It:
    `Element/Mountain/Configuration/Source/VSCode` and
    `Element/Mountain/Configuration/Generated/Water/Surfaces.rs`.
 
-[`Vine`][Vine] 🌿's build script (`Element/Vine/Configuration/Build.rs`) compiles
-`Element/Vine/Proto/Vine.proto` with `tonic_prost_build` into `OUT_DIR` and,
-under `CARGO_FEATURE_WATER_GENERATED`, compiles
+[`Vine`][Vine] 🌿's build script (`Element/Vine/Configuration/Build.rs`)
+compiles `Element/Vine/Proto/Vine.proto` with `tonic_prost_build` into `OUT_DIR`
+and, under `CARGO_FEATURE_WATER_GENERATED`, compiles
 `Element/Vine/Configuration/Generated/Water.proto` and derives the `ExtHostRpc`
 dispatch. It does not bake port numbers into the stubs.
 
@@ -539,10 +549,11 @@ The `package.json` scripts coordinate the `TypeScript` build:
 
 ### [Rest][Rest] ⛱️ Compile / Bundle ([Cocoon][Cocoon] 🦋, [Wind][Wind] 🍃, [Worker][Worker] 🍩) 📦
 
-[`Cocoon`][Cocoon] 🦋, [`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩 compile through [`Rest`][Rest] ⛱️:
+[`Cocoon`][Cocoon] 🦋, [`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩 compile
+through [`Rest`][Rest] ⛱️:
 
-1. **Env-injected defines** via `__LAND_DEFINES__` and, for [`Cocoon`][Cocoon] 🦋,
-   `CocoonTierDefine`
+1. **Env-injected defines** via `__LAND_DEFINES__` and, for
+   [`Cocoon`][Cocoon] 🦋, `CocoonTierDefine`
 2. **Target configuration** via
    `Element/Cocoon/Source/Configuration/BundlePlan.ts` (resolves the variant,
    entry and output paths)
@@ -566,9 +577,9 @@ to `Configuration/BundlePlan.js` and sibling `*.js`), `Rest Compile` (OXC) and
 `Rest Bundle` (Rolldown). `Element/Cocoon/Source/Run.sh` is the development
 loop, `Element/Cocoon/Source/prepublishOnly.sh` the build entry point, and
 `Element/Cocoon/Source/Smoke.mjs` the smoke check. The default hosting path is
-single-process (`CocoonInProcess`, no child spawn); the `Child`, [`Worker`][Worker] 🍩 and
-`Stdio` hosting/transport variants remain available, with `LAND_EXTHOST_CHILD=1`
-selecting the opt-in `CocoonChild` hosting variant.
+single-process (`CocoonInProcess`, no child spawn); the `Child`,
+[`Worker`][Worker] 🍩 and `Stdio` hosting/transport variants remain available,
+with `LAND_EXTHOST_CHILD=1` selecting the opt-in `CocoonChild` hosting variant.
 
 [`Wind`][Wind] 🍃's `Element/Wind/Source/prepublishOnly.sh` first requires
 `Element/Wind/Source/Service/Generated/IPCStat.ts` (produced by
@@ -576,8 +587,8 @@ selecting the opt-in `CocoonChild` hosting variant.
 `Element/Wind/Source/Configuration` and `Element/Wind/Source`, then
 `tsc -p tsconfig.json` for declarations.
 
-[`Worker`][Worker] 🍩's `Element/Worker/Source/prepublishOnly.sh` runs `Rest Compile` for
-`Element/Worker/Source/**`.
+[`Worker`][Worker] 🍩's `Element/Worker/Source/prepublishOnly.sh` runs
+`Rest Compile` for `Element/Worker/Source/**`.
 
 ### Astro/Vite Compilation ([Sky][Sky] 🌌) 📦
 
@@ -598,7 +609,8 @@ selecting the opt-in `CocoonChild` hosting variant.
 
 `Element/Sky/astro.config.ts` uses `ResolveDefines` from
 `Element/Wind/Source/Configuration/Defines.ts`; `Pack` selects bundled workbench
-inputs, and `LAND_REST_BUNDLE_MANIFEST` switches [Sky][Sky] 🌌 into manifest mode.
+inputs, and `LAND_REST_BUNDLE_MANIFEST` switches [Sky][Sky] 🌌 into manifest
+mode.
 
 ---
 
@@ -628,19 +640,19 @@ graph TB
 
 Complete artifact path map:
 
-| Element    | Artifact path                                                   | Contents                                                                                                                                                   |
-| ---------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Element                   | Artifact path                                                   | Contents                                                                                                                                                   |
+| ------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Target/<level>/Mountain`                      | Native binary                                                                                                                                              |
 | [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Target/<level>/bundle/macos/*.app`            | `.app` bundle                                                                                                                                              |
-| [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Target/<level>/extensions.manifest.json`      | Extension manifest placed from the [Rest][Rest] ⛱️ tree                                                                                                               |
-| [`Air`][Air] 🪁      | `Element/Air/Target/`                                           | [`Air`][Air] build output                                                                                                                                         |
-| [`Cocoon`][Cocoon] 🦋   | `Element/Cocoon/Target/Bootstrap/Implementation/Cocoon/Main.js` | Extension host bundle                                                                                                                                      |
-| [`Cocoon`][Cocoon] 🦋   | `Element/Cocoon/Target/**`                                      | Unminified per-file dev tree                                                                                                                               |
-| [`Rest`][Rest] ⛱️     | `Element/Rest/Target/Microsoft/VSCode/`                         | Compiled VS Code tree (`out/`, `extensions/`, `extensions.manifest.json`, `product.json`, `package.json`, `node_modules`, `node_modules.asar`, `serve.js`) |
-| [`Sky`][Sky] 🌌      | `Element/Sky/Target/Static/Bundled/<Variant>/`                  | Bundled workbench for `Electron`, `Browser`, `Sessions`, `Workbench`                                                                                       |
-| [`Sky`][Sky] 🌌      | `Element/Sky/Target/Static/Application/`                        | Workbench assets                                                                                                                                           |
-| [`Wind`][Wind] 🍃     | `Element/Wind/Target/`                                          | Compiled [Wind][Wind] modules                                                                                                                                      |
-| [`Worker`][Worker] 🍩   | `Element/Worker/Target/`                                        | Compiled service worker                                                                                                                                    |
+| [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Target/<level>/extensions.manifest.json`      | Extension manifest placed from the [Rest][Rest] ⛱️ tree                                                                                                    |
+| [`Air`][Air] 🪁           | `Element/Air/Target/`                                           | [`Air`][Air] build output                                                                                                                                  |
+| [`Cocoon`][Cocoon] 🦋     | `Element/Cocoon/Target/Bootstrap/Implementation/Cocoon/Main.js` | Extension host bundle                                                                                                                                      |
+| [`Cocoon`][Cocoon] 🦋     | `Element/Cocoon/Target/**`                                      | Unminified per-file dev tree                                                                                                                               |
+| [`Rest`][Rest] ⛱️         | `Element/Rest/Target/Microsoft/VSCode/`                         | Compiled VS Code tree (`out/`, `extensions/`, `extensions.manifest.json`, `product.json`, `package.json`, `node_modules`, `node_modules.asar`, `serve.js`) |
+| [`Sky`][Sky] 🌌           | `Element/Sky/Target/Static/Bundled/<Variant>/`                  | Bundled workbench for `Electron`, `Browser`, `Sessions`, `Workbench`                                                                                       |
+| [`Sky`][Sky] 🌌           | `Element/Sky/Target/Static/Application/`                        | Workbench assets                                                                                                                                           |
+| [`Wind`][Wind] 🍃         | `Element/Wind/Target/`                                          | Compiled [Wind][Wind] modules                                                                                                                              |
+| [`Worker`][Worker] 🍩     | `Element/Worker/Target/`                                        | Compiled service worker                                                                                                                                    |
 
 Notable artifacts:
 
@@ -659,16 +671,17 @@ Notable artifacts:
 
 ## [Rest][Rest] ⛱️ Transform Pipeline 🔧
 
-[`Rest`][Rest] ⛱️ is the one compiler and output-transform engine. `Maintain Build` invokes
-`Rest Server` through the [Rest][Rest] ⛱️ producer; the Element `prepublishOnly.sh` scripts
-invoke `Rest Compile` and `Rest Bundle` for the smaller TypeScript Elements.
+[`Rest`][Rest] ⛱️ is the one compiler and output-transform engine.
+`Maintain Build` invokes `Rest Server` through the [Rest][Rest] ⛱️ producer; the
+Element `prepublishOnly.sh` scripts invoke `Rest Compile` and `Rest Bundle` for
+the smaller TypeScript Elements.
 
 ### The one path ([`Rest`][Rest] ⛱️/`OXC`)
 
 1. **Input:** `Dependency/Microsoft/Dependency/Editor/src` - **source**, not a
    pre-compiled `out/`
-2. **Compile:** [`Rest`][Rest] ⛱️ compiles with `OXC` into the staging tree's `out/` and
-   emits type declarations with `tsrs`
+2. **Compile:** [`Rest`][Rest] ⛱️ compiles with `OXC` into the staging tree's
+   `out/` and emits type declarations with `tsrs`
 3. **Dependencies:** `Server::Dependency` reads the bare packages referenced by
    the compiled tree from the Editor's `package.json` and the AST, filters by
    the product's sides and `Lean`, omits `vsda`, and places the runtime packages
@@ -700,8 +713,8 @@ only the CSS/rendering/compositor transforms and keeps the wire payloads.
 
 ## Worker Build Process 🗂️
 
-The [`Worker`][Worker] 🍩 element compiles through `Rest Compile` with no runtime
-dependencies:
+The [`Worker`][Worker] 🍩 element compiles through `Rest Compile` with no
+runtime dependencies:
 
 1. **Input:** `Element/Worker/Source/`
 2. **[Rest][Rest] ⛱️ Compile** produces:
@@ -711,9 +724,9 @@ dependencies:
 3. **Output:** `Element/Worker/Target/`
 4. **Consumed by:** [`Sky`][Sky] 🌌 at build time (bundled into the UI)
 
-The [`Worker`][Worker] 🍩 has zero runtime dependencies (`"dependencies": {}` in its
-`package.json`). All functionality is implemented with standard `ServiceWorker`
-and [`Cache`][Cache] 📦 APIs.
+The [`Worker`][Worker] 🍩 has zero runtime dependencies (`"dependencies": {}` in
+its `package.json`). All functionality is implemented with standard
+`ServiceWorker` and [`Cache`][Cache] 📦 APIs.
 
 ---
 
@@ -724,8 +737,8 @@ The [`SideCar`][SideCar] 🚃 element manages vendored `Node.js` runtime binar
 1. **Binary resolution:** `Maintain Build` reads `NODE_VERSION` (default `22`
    from `Featureless_Defaults`; `.vscode/land-config.json` profiles pin `22`);
    the platform is derived from the target triple
-2. **Download:** [`SideCar`][SideCar] 🚃's `Download` tool (`SideCar Vendor`) fetches the
-   exact binary from official sources
+2. **Download:** [`SideCar`][SideCar] 🚃's `Download` tool (`SideCar Vendor`)
+   fetches the exact binary from official sources
 3. **Caching:** Binaries are cached by target triple + major key in
    `Element/SideCar/Cache.json`, which records the resolved patch version
 4. **Vendoring:** Distributions are stored under

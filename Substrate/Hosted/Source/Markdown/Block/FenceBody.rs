@@ -10,8 +10,8 @@
 //!
 //! ## Limits
 //!
-//! - Recognises only a leading ```` ``` ```` line and the first following
-//!   ```` ``` ```` fence line; it does not validate the language tag.
+//! - Recognises only a leading ```` ``` ```` line and the first following ````
+//!   ``` ```` fence line; it does not validate the language tag.
 //! - Does not unescape the body.
 
 /// Strips a leading fenced code block opening line and its closing fence line,
@@ -21,32 +21,34 @@ pub fn Fn(Text:&str) -> String {
 	let Trimmed = Text.trim_start_matches('\n');
 
 	let Body = match Trimmed.strip_prefix("```") {
-		Some(Rest) => match Rest.split_once('\n') {
-			Some((_, After)) => {
-				let mut End = After.len();
+		Some(Rest) => {
+			match Rest.split_once('\n') {
+				Some((_, After)) => {
+					let mut End = After.len();
 
-				let mut Offset = 0usize;
+					let mut Offset = 0usize;
 
-				for Line in After.split_inclusive('\n') {
-					let Content = Line.trim_end_matches(['\r', '\n']);
+					for Line in After.split_inclusive('\n') {
+						let Content = Line.trim_end_matches(['\r', '\n']);
 
-					let Fence = Content.trim_start();
+						let Fence = Content.trim_start();
 
-					if Fence.starts_with("```")
-						&& Fence.chars().all(|Each| Each == '`')
-					{
-						End = Offset;
+						if Fence.starts_with("```")
+							&& Fence.chars().all(|Each| Each == '`')
+						{
+							End = Offset;
 
-						break;
+							break;
+						}
+
+						Offset += Line.len();
 					}
 
-					Offset += Line.len();
-				}
+					&After[..End]
+				},
 
-				&After[..End]
-			},
-
-			None => "",
+				None => "",
+			}
 		},
 
 		None => Trimmed,

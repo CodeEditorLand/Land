@@ -14,7 +14,8 @@
 			<h3 align="left">
 				<a href="https://editor.land" target="_blank">
 					Land
-				</a>&#x2001;🏞️
+				</a>
+				&#x2001;🏞️
 			</h3>
 		</td>
 	</tr>
@@ -24,11 +25,11 @@
 
 # **Encapsulation Directions** 🚧
 
-Potential refactors that would shrink [`Land`][Land] 🏞️'s filesystem footprint, simplify
-cleanup, or unblock versioning.
+Potential refactors that would shrink [`Land`][Land] 🏞️'s filesystem footprint,
+simplify cleanup, or unblock versioning.
 
-- Each option is feasible because both [`Land`][Land] 🏞️ and the bundled VS Code dependency
-  are ours to modify.
+- Each option is feasible because both [`Land`][Land] 🏞️ and the bundled VS Code
+  dependency are ours to modify.
 - None are decided plans.
 - All should be costed against
   [`PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md)
@@ -60,17 +61,17 @@ cleanup, or unblock versioning.
 
 ## At-a-Glance Roadmap 🗺️
 
-| ID  | Direction                                        | Effort | Impact                                             | Risk                             |
-| --- | ------------------------------------------------ | ------ | -------------------------------------------------- | -------------------------------- |
-| A   | Single product root (`~/.fcd/<profile>/`)        | L      | One-line uninstall                                 | `Tauri` / `WKWebView` sandboxing |
-| B   | Stable short bundle identifier                   | M      | Eliminates per-profile path explosion              | Existing-install migration       |
-| C   | Log rotation + retention                         | S      | Bounds disk growth from `Trace=`                   | Low                              |
-| D   | Versioned userdata schema                        | M      | Safe forward / backward migrations                 | Low                              |
-| E   | Tier parity for every location                   | S      | Portable / sandboxed installs                      | Low                              |
-| F   | Self-uninstall command                           | S      | One-step user-facing cleanup                       | Low                              |
-| G   | Foreign-tool probe tier-gate                     | S      | Stops creating `.claude/agents`, `.copilot/agents` | Low                              |
-| H   | FIDDEE root reconciliation ([`Air`][Air] 🪁 vs [`Mountain`][Mountain] ⛰️) | M      | One product root across daemon + editor            | [`Air`][Air] daemon migration           |
-| I   | OS keychain enumeration                          | M      | Cleanup recipes can clear secrets too              | Per-OS API surface               |
+| ID  | Direction                                                                 | Effort | Impact                                             | Risk                             |
+| --- | ------------------------------------------------------------------------- | ------ | -------------------------------------------------- | -------------------------------- |
+| A   | Single product root (`~/.fcd/<profile>/`)                                 | L      | One-line uninstall                                 | `Tauri` / `WKWebView` sandboxing |
+| B   | Stable short bundle identifier                                            | M      | Eliminates per-profile path explosion              | Existing-install migration       |
+| C   | Log rotation + retention                                                  | S      | Bounds disk growth from `Trace=`                   | Low                              |
+| D   | Versioned userdata schema                                                 | M      | Safe forward / backward migrations                 | Low                              |
+| E   | Tier parity for every location                                            | S      | Portable / sandboxed installs                      | Low                              |
+| F   | Self-uninstall command                                                    | S      | One-step user-facing cleanup                       | Low                              |
+| G   | Foreign-tool probe tier-gate                                              | S      | Stops creating `.claude/agents`, `.copilot/agents` | Low                              |
+| H   | FIDDEE root reconciliation ([`Air`][Air] 🪁 vs [`Mountain`][Mountain] ⛰️) | M      | One product root across daemon + editor            | [`Air`][Air] daemon migration    |
+| I   | OS keychain enumeration                                                   | M      | Cleanup recipes can clear secrets too              | Per-OS API surface               |
 
 Effort legend:
 
@@ -143,10 +144,10 @@ subdirectory or env var. Per-profile separation is preserved via
   Library trees that must be enumerated for cleanup.
 - A single identifier collapses that.
 
-**Risk:** Existing-install migration is a one-shot [`Maintain`][Maintain] 💪🏻 step. It walks all
-`land.editor.binary*mountain*` and `fiddee.editor.binary*` paths and moves
-contents into the new layout. Workbench userdata needs careful handling so
-settings do not reset.
+**Risk:** Existing-install migration is a one-shot [`Maintain`][Maintain] 💪🏻
+step. It walks all `land.editor.binary*mountain*` and `fiddee.editor.binary*`
+paths and moves contents into the new layout. Workbench userdata needs careful
+handling so settings do not reset.
 
 **Touches:**
 
@@ -219,13 +220,13 @@ without `Tauri`-level config changes.
 
 Add equivalent overrides for every location:
 
-| Existing | Proposed     | Role                       |
-| -------- | ------------ | -------------------------- |
-| `Lodge`  | already done | Extensions root            |
-| -        | `Lair`       | Workbench userdata root    |
-| -        | `Hive`       | Logs root                  |
-| -        | [`Cache`][Cache] 📦      | Cache root                 |
-| -        | `Storage`    | Per-extension storage root |
+| Existing | Proposed            | Role                       |
+| -------- | ------------------- | -------------------------- |
+| `Lodge`  | already done        | Extensions root            |
+| -        | `Lair`              | Workbench userdata root    |
+| -        | `Hive`              | Logs root                  |
+| -        | [`Cache`][Cache] 📦 | Cache root                 |
+| -        | `Storage`           | Per-extension storage root |
 
 Pair each with a registry entry in
 [`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EnvironmentVariables.md).
@@ -280,22 +281,23 @@ Default tier value: `On`, for backwards-compatible boot behaviour.
 
 ## H. FIDDEE Root Reconciliation ([`Air`][Air] 🪁 vs [`Mountain`][Mountain] ⛰️) 🫱
 
-[`Mountain`][Mountain] ⛰️ owns `~/.fcd/` (lowercase dotfile). The [`Air`][Air] 🪁 background daemon uses
-`<config_dir>/Air/` for configuration and daemon state, and writes update
-backups and rollback targets to `<config_dir>/FIDDEE/` and
-`<data_local_dir>/FIDDEE/`, plus `~/.config/land/` and `~/.local/share/land/`.
+[`Mountain`][Mountain] ⛰️ owns `~/.fcd/` (lowercase dotfile). The
+[`Air`][Air] 🪁 background daemon uses `<config_dir>/Air/` for configuration and
+daemon state, and writes update backups and rollback targets to
+`<config_dir>/FIDDEE/` and `<data_local_dir>/FIDDEE/`, plus `~/.config/land/`
+and `~/.local/share/land/`.
 
-Two products, several roots. Cleanup recipes that target `~/.fcd/` miss [`Air`][Air] 🪁's
-state and vice versa.
+Two products, several roots. Cleanup recipes that target `~/.fcd/` miss
+[`Air`][Air] 🪁's state and vice versa.
 
 **Proposed:**
 
-- [`Air`][Air] 🪁 migrates to `~/.fcd/air/` or `~/.fcd/daemon/` so both processes share
-  one root.
-- Alternatively, if [`Air`][Air] 🪁 needs the OS config dir specifically, such as for a
-  system-service installation, [`Mountain`][Mountain] ⛰️ also writes a pointer file under
-  `<config_dir>/FIDDEE/` so cleanup tools find both roots from either entry
-  point.
+- [`Air`][Air] 🪁 migrates to `~/.fcd/air/` or `~/.fcd/daemon/` so both
+  processes share one root.
+- Alternatively, if [`Air`][Air] 🪁 needs the OS config dir specifically, such
+  as for a system-service installation, [`Mountain`][Mountain] ⛰️ also writes a
+  pointer file under `<config_dir>/FIDDEE/` so cleanup tools find both roots
+  from either entry point.
 
 **Touches:**
 
@@ -311,8 +313,8 @@ state and vice versa.
   (daemon state path).
 - `Element/Air/Configuration/Source/Configuration/ConfigurationManager/Methods/Get/GetDefaultConfigPath.rs`
   (default configuration path).
-- [`Air`][Air] 🪁's configuration file format - new schema version, which is option D's
-  territory.
+- [`Air`][Air] 🪁's configuration file format - new schema version, which is
+  option D's territory.
 
 ---
 
@@ -321,9 +323,9 @@ state and vice versa.
 [`Element/Mountain/Configuration/Source/Environment/Language/SecretProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Environment/Language/SecretProvider.rs)
 writes through `keyring_core`, and
 `Element/Mountain/Configuration/Source/Environment/Language/SecretProvider/Keys_Path.rs`
-records key names in `~/.fcd/secrets.keys.json`. [`Land`][Land] 🏞️ does not enumerate the
-keychain entries it creates. A complete uninstall requires either user-side
-commands or per-OS API enumeration:
+records key names in `~/.fcd/secrets.keys.json`. [`Land`][Land] 🏞️ does not
+enumerate the keychain entries it creates. A complete uninstall requires either
+user-side commands or per-OS API enumeration:
 
 - `security delete-generic-password` (macOS).
 - `secret-tool clear` (Linux).
@@ -356,8 +358,8 @@ If we tackle these, the natural order is:
 5. **D** - versioned userdata schema, which depends on A for the canonical path.
 6. **E** - tier parity for every location, which depends on A.
 7. **F** - self-uninstall, which depends on A and ideally I.
-8. **H** - [`Air`][Air] 🪁 / [`Mountain`][Mountain] ⛰️ root reconciliation, which depends on A for the
-   target shape.
+8. **H** - [`Air`][Air] 🪁 / [`Mountain`][Mountain] ⛰️ root reconciliation,
+   which depends on A for the target shape.
 9. **I** - keychain enumeration, which can ship with F.
 
 ---
@@ -374,8 +376,9 @@ Once option A lands, the versioning story becomes straightforward:
    `settings.json`, `keybindings.json`, `tasks.json`, `mcp.json`,
    `RecentlyOpened.json`, and every memento file. Add a top-level `_v` key.
    Cheap to add today, expensive to retrofit later.
-3. **Forward-compat shape rules:** anything [`Land`][Land] 🏞️ adds to a JSON document is
-   optional with a sane default. Anything removed goes through a migration step.
+3. **Forward-compat shape rules:** anything [`Land`][Land] 🏞️ adds to a JSON
+   document is optional with a sane default. Anything removed goes through a
+   migration step.
 4. **Rollback snapshots** stored under a versioned path such as `User-v3/` or
    `User-v4/`, so a downgrade is plausible. Bounded by the
    `RetainPreviousSchemaVersions=<N>` env var.

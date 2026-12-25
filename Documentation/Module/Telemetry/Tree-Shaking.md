@@ -1,9 +1,9 @@
 # Production Zero: Tree-Shaking Telemetry
 
 The contract: a `cargo build --release` of any `Rust` Element and an
-`astro build` of [`Sky`][Sky] 🌌 must contain zero telemetry SDK bytes, no `OTLP`
-collector URL, and no `land:` event prefix. Telemetry is `OTLP`-only and dev
-opt-in.
+`astro build` of [`Sky`][Sky] 🌌 must contain zero telemetry SDK bytes, no
+`OTLP` collector URL, and no `land:` event prefix. Telemetry is `OTLP`-only and
+dev opt-in.
 
 > [!IMPORTANT]
 >
@@ -147,8 +147,8 @@ spans on `Configuration().Emit`, so the hook path is silent when the production
 define closes it.
 
 The shared scan has no `cocoon` target; the `NODE_ENV` define and the early
-return are the [Cocoon][Cocoon] 🦋 production mechanism, and `Test --Telemetry` covers
-`mountain`, `sky` and `worker`.
+return are the [Cocoon][Cocoon] 🦋 production mechanism, and `Test --Telemetry`
+covers `mountain`, `sky` and `worker`.
 
 ---
 

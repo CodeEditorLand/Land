@@ -1,9 +1,10 @@
 # Land Telemetry - Overview
 
-Telemetry in [`Land`][Land] 🏞️ flows through one `OTLP` pipe. It is `OTLP`-only and dev
-opt-in: [`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋 and the renderer emit spans, and every layer
-compiles the telemetry stack out of release builds. Span timestamps are
-Unix-epoch nanoseconds (`startTimeUnixNano`/`endTimeUnixNano`).
+Telemetry in [`Land`][Land] 🏞️ flows through one `OTLP` pipe. It is `OTLP`-only
+and dev opt-in: [`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋 and the
+renderer emit spans, and every layer compiles the telemetry stack out of release
+builds. Span timestamps are Unix-epoch nanoseconds
+(`startTimeUnixNano`/`endTimeUnixNano`).
 
 ---
 
@@ -46,19 +47,19 @@ graph TB
 The implementation is spread across the `Rust`, `TypeScript`, `Astro` and
 service-worker Elements.
 
-| Layer      | File or Module                                                                           | Pipe                              |
-| ---------- | ---------------------------------------------------------------------------------------- | --------------------------------- |
+| Layer                     | File or Module                                                                           | Pipe                              |
+| ------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------- |
 | [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Configuration/Source/IPC/DevLog/EmitOTLPSpan.rs`                       | `OTLP`                            |
 | [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Configuration/Source/Diagnostics/Macro/OTelSpan.rs`                    | `OTLP` (`Telemetry` feature)      |
 | [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Configuration/Source/Diagnostics/Macro/OTelEvent.rs`                   | `OTLP` (`Telemetry` feature)      |
 | [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Configuration/Source/Binary/Build/Support/Telemetry/Constants/OTLP.rs` | compile-time `Emit`               |
-| [`Cocoon`][Cocoon] 🦋   | `Element/Cocoon/Source/Telemetry/OTLPBridge.ts`                                          | `OTLP`                            |
-| [`Cocoon`][Cocoon] 🦋   | `Element/Cocoon/Source/Hooks/Telemetry.ts`                                               | `OTLP` (hook)                     |
-| [`Sky`][Sky] 🌌      | `Element/Sky/Source/Workbench/TelemetryBridge.astro`                                     | `OTLP`                            |
-| [`Sky`][Sky] 🌌      | `Element/Sky/Source/Workbench/Electron/OTELBridge.ts`                                    | `OTLP`                            |
-| [`Worker`][Worker] 🍩   | `Element/Worker/Source/Telemetry/Bridge.ts`                                              | `OTLP`                            |
-| `Sidecars` | `Element/Common/Configuration/Source/Communication/Telemetry/`                           | `OTLP`                            |
-| `Console`  | `Substrate/Console/Source/Telemetry.rs`                                                  | `OTLP` (`/v1/traces`, `/v1/logs`) |
+| [`Cocoon`][Cocoon] 🦋     | `Element/Cocoon/Source/Telemetry/OTLPBridge.ts`                                          | `OTLP`                            |
+| [`Cocoon`][Cocoon] 🦋     | `Element/Cocoon/Source/Hooks/Telemetry.ts`                                               | `OTLP` (hook)                     |
+| [`Sky`][Sky] 🌌           | `Element/Sky/Source/Workbench/TelemetryBridge.astro`                                     | `OTLP`                            |
+| [`Sky`][Sky] 🌌           | `Element/Sky/Source/Workbench/Electron/OTELBridge.ts`                                    | `OTLP`                            |
+| [`Worker`][Worker] 🍩     | `Element/Worker/Source/Telemetry/Bridge.ts`                                              | `OTLP`                            |
+| `Sidecars`                | `Element/Common/Configuration/Source/Communication/Telemetry/`                           | `OTLP`                            |
+| `Console`                 | `Substrate/Console/Source/Telemetry.rs`                                                  | `OTLP` (`/v1/traces`, `/v1/logs`) |
 
 [`Sky`][Sky] 🌌 loads `Element/Sky/Source/Workbench/Electron/OTELBridge.ts` from
 `Element/Sky/Source/Workbench/TelemetryBridge.astro` behind
@@ -68,41 +69,41 @@ service-worker Elements.
 
 ## Event Names 📋
 
-Cross-tier event names follow `land:<element>:<action>`. Some [`Mountain`][Mountain] ⛰️ spans
-use their subsystem prefix (`lifecycle:*`, `webview.*`, `ipc.sidecar.*`,
-`extensions:*`).
+Cross-tier event names follow `land:<element>:<action>`. Some
+[`Mountain`][Mountain] ⛰️ spans use their subsystem prefix (`lifecycle:*`,
+`webview.*`, `ipc.sidecar.*`, `extensions:*`).
 
 ### Rust and Worker events 🔖
 
-| Emitter                           | Verified names                                                                                                                                                                                                                                                                                                                          |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Shared Rust (`Common::Telemetry`) | `land:<tier>:session:start`; `land:<tier>:error`                                                                                                                                                                                                                                                                                        |
-| [`Mountain`][Mountain] ⛰️ IPC                    | `land:mountain:ipc:<command>`; `land:mountain:ipc:<command>:error`                                                                                                                                                                                                                                                                      |
-| [`Mountain`][Mountain] ⛰️ lifecycle              | `lifecycle:config:initialize`; `lifecycle:extensions:scan`; `lifecycle:config:remerge-after-extension-scan`; `lifecycle:vine:start`; `lifecycle:cocoon:start`; `lifecycle:air:start`; `lifecycle:postsetup:complete`; `lifecycle:state:build`; `lifecycle:state:initialized`; `lifecycle:state:build:error`; `mountain:lifecycle:phase` |
-| [`Mountain`][Mountain] ⛰️ IPC and webview        | `ipc.sidecar.notify`; `ipc.sidecar.notify.batch`; `ipc.sidecar.request`; `webview.create`; `webview.dispose`; `webview.reveal`; `webview.setHtml`; `webview.setOptions`; `webview.postMessage`                                                                                                                                          |
-| [`Mountain`][Mountain] ⛰️ extensions             | `extensions:install:ok`; `extensions:install:noop-missing-arg`; `extensions:install:noop-not-vsix`; `extensions:uninstall:ok`; `extensions:uninstall:noop-missing-id`                                                                                                                                                                   |
-| [`Mountain`][Mountain] ⛰️ RPC, track and tile    | `mountain:exthost:request`; `mountain:rpc:handler`; `mountain:track:effect`; `mountain:tile:dispatch`; `telemetry:publicLog`                                                                                                                                                                                                            |
-| [`Cocoon`][Cocoon] 🦋                          | `maincontext.<Method>`; `WithSpan` emits `<Name>` / `<Name>:error`                                                                                                                                                                                                                                                                      |
-| [`Mist`][Mist] 🌫️                            | `land:mist:server:start`                                                                                                                                                                                                                                                                                                                |
-| [`Echo`][Echo] 📣                            | `land:echo:scheduler:start`                                                                                                                                                                                                                                                                                                             |
-| [`Worker`][Worker] 🍩                          | `land:worker:session:start`; `land:worker:install`; `land:worker:activate`                                                                                                                                                                                                                                                              |
+| Emitter                                       | Verified names                                                                                                                                                                                                                                                                                                                          |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shared Rust (`Common::Telemetry`)             | `land:<tier>:session:start`; `land:<tier>:error`                                                                                                                                                                                                                                                                                        |
+| [`Mountain`][Mountain] ⛰️ IPC                 | `land:mountain:ipc:<command>`; `land:mountain:ipc:<command>:error`                                                                                                                                                                                                                                                                      |
+| [`Mountain`][Mountain] ⛰️ lifecycle           | `lifecycle:config:initialize`; `lifecycle:extensions:scan`; `lifecycle:config:remerge-after-extension-scan`; `lifecycle:vine:start`; `lifecycle:cocoon:start`; `lifecycle:air:start`; `lifecycle:postsetup:complete`; `lifecycle:state:build`; `lifecycle:state:initialized`; `lifecycle:state:build:error`; `mountain:lifecycle:phase` |
+| [`Mountain`][Mountain] ⛰️ IPC and webview     | `ipc.sidecar.notify`; `ipc.sidecar.notify.batch`; `ipc.sidecar.request`; `webview.create`; `webview.dispose`; `webview.reveal`; `webview.setHtml`; `webview.setOptions`; `webview.postMessage`                                                                                                                                          |
+| [`Mountain`][Mountain] ⛰️ extensions          | `extensions:install:ok`; `extensions:install:noop-missing-arg`; `extensions:install:noop-not-vsix`; `extensions:uninstall:ok`; `extensions:uninstall:noop-missing-id`                                                                                                                                                                   |
+| [`Mountain`][Mountain] ⛰️ RPC, track and tile | `mountain:exthost:request`; `mountain:rpc:handler`; `mountain:track:effect`; `mountain:tile:dispatch`; `telemetry:publicLog`                                                                                                                                                                                                            |
+| [`Cocoon`][Cocoon] 🦋                         | `maincontext.<Method>`; `WithSpan` emits `<Name>` / `<Name>:error`                                                                                                                                                                                                                                                                      |
+| [`Mist`][Mist] 🌫️                             | `land:mist:server:start`                                                                                                                                                                                                                                                                                                                |
+| [`Echo`][Echo] 📣                             | `land:echo:scheduler:start`                                                                                                                                                                                                                                                                                                             |
+| [`Worker`][Worker] 🍩                         | `land:worker:session:start`; `land:worker:install`; `land:worker:activate`                                                                                                                                                                                                                                                              |
 
 ### Renderer mark and measure families 📈
 
-[`Sky`][Sky] 🌌's bridge observes every `land:*` performance `mark` and `measure`; the
-table lists the current literals and templates.
+[`Sky`][Sky] 🌌's bridge observes every `land:*` performance `mark` and
+`measure`; the table lists the current literals and templates.
 
-| Emitter                | Verified names                                                                                                                                                                                                                                                                                                                                                                                           |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`Sky`][Sky] 🌌 workbench boot   | `land:workbench:start`; `land:workbench:imported`; `land:workbench:import`; `land:workbench:check:<Delay>ms`; `land:workbench:error`                                                                                                                                                                                                                                                                     |
-| [`Sky`][Sky] 🌌 bootstrap        | `land:bootstrap:start`; `land:bootstrap:done`; `land:bootstrap`; `land:bootstrap:error`; `land:bootstrap:skipped-wind-disabled`                                                                                                                                                                                                                                                                          |
-| [`Sky`][Sky] 🌌 preload          | `land:preload:start`; `land:preload:done`; `land:preload`; `land:preload:error`                                                                                                                                                                                                                                                                                                                          |
-| [`Sky`][Sky] 🌌 bundled entries  | `land:bundled:electron:start`; `land:bundled:electron:imported`; `land:bundled:electron:import`; `land:bundled:browser:start`; `land:bundled:browser:imported`; `land:bundled:browser:import`; `land:bundled:sessions:start`; `land:bundled:sessions:imported`; `land:bundled:sessions:import`; `land:bundled:workbench:start`; `land:bundled:workbench:imported`; `land:bundled:workbench:import`       |
-| [`Sky`][Sky] 🌌 [Mountain][Mountain] ⛰️ phases  | `land:mountain:phase:script:start`; `land:mountain:phase:invoke-unavailable`; `land:mountain:phase:<N>:error`; `land:mountain:phase:restored`; `land:mountain:phase:eventually`; `land:mountain:preload:start`; `land:mountain:preload:done`; `land:mountain:preload`; `land:mountain:preload:error`; `land:mountain:workbench:start`; `land:mountain:workbench:loaded`; `land:mountain:workbench:error` |
-| [`Sky`][Sky] 🌌 browser proxy    | `land:browserproxy:workbench:start`; `land:browserproxy:workbench:loaded`; `land:browserproxy:workbench:error`; `land:browserproxy:proxy:probe`; `land:browserproxy:proxy:installed`; `land:browserproxy:preload:start`; `land:browserproxy:preload:done`; `land:browserproxy:preload:error`                                                                                                             |
-| [`Sky`][Sky] 🌌 browser and test | `land:browser:workbench:start`; `land:browser:workbench:loaded`; `land:browser:workbench:error`; `land:browsertest:preload:start`; `land:browsertest:preload:done`; `land:browsertest:preload:error`; `land:browsertest:workbench:start`; `land:browsertest:workbench:loaded`; `land:browsertest:workbench:error`                                                                                        |
-| [`Sky`][Sky] 🌌 Electron         | `land:electron:skybridge:installed`; `land:electron:skybridge:error`; `land:bundled:electron:tauri-missing`; `land:bundled:electron:tauri-resolved`; `land:bundled:electron:skybridge:installed`; `land:bundled:electron:skybridge:error`; `land:bundled:electron:disabled-mode-loaded`                                                                                                                  |
-| [`Wind`][Wind] 🍃 renderer marks  | `land:config:<Tag>`; `land:install:<Message>`; `land:install:error`; `land:exthost:handshake:init-data-received`; `land:exthost:handshake:initialized-sent`; `land:exthost:handshake:ready-sent`; `land:exthost:rpc:<MessageCount>`; `land:grpc-client:<Message>`; `land:devlog-sink-failure:<Where>`; `land:<Tag>:<Message>`                                                                            |
+| Emitter                                        | Verified names                                                                                                                                                                                                                                                                                                                                                                                           |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`Sky`][Sky] 🌌 workbench boot                 | `land:workbench:start`; `land:workbench:imported`; `land:workbench:import`; `land:workbench:check:<Delay>ms`; `land:workbench:error`                                                                                                                                                                                                                                                                     |
+| [`Sky`][Sky] 🌌 bootstrap                      | `land:bootstrap:start`; `land:bootstrap:done`; `land:bootstrap`; `land:bootstrap:error`; `land:bootstrap:skipped-wind-disabled`                                                                                                                                                                                                                                                                          |
+| [`Sky`][Sky] 🌌 preload                        | `land:preload:start`; `land:preload:done`; `land:preload`; `land:preload:error`                                                                                                                                                                                                                                                                                                                          |
+| [`Sky`][Sky] 🌌 bundled entries                | `land:bundled:electron:start`; `land:bundled:electron:imported`; `land:bundled:electron:import`; `land:bundled:browser:start`; `land:bundled:browser:imported`; `land:bundled:browser:import`; `land:bundled:sessions:start`; `land:bundled:sessions:imported`; `land:bundled:sessions:import`; `land:bundled:workbench:start`; `land:bundled:workbench:imported`; `land:bundled:workbench:import`       |
+| [`Sky`][Sky] 🌌 [Mountain][Mountain] ⛰️ phases | `land:mountain:phase:script:start`; `land:mountain:phase:invoke-unavailable`; `land:mountain:phase:<N>:error`; `land:mountain:phase:restored`; `land:mountain:phase:eventually`; `land:mountain:preload:start`; `land:mountain:preload:done`; `land:mountain:preload`; `land:mountain:preload:error`; `land:mountain:workbench:start`; `land:mountain:workbench:loaded`; `land:mountain:workbench:error` |
+| [`Sky`][Sky] 🌌 browser proxy                  | `land:browserproxy:workbench:start`; `land:browserproxy:workbench:loaded`; `land:browserproxy:workbench:error`; `land:browserproxy:proxy:probe`; `land:browserproxy:proxy:installed`; `land:browserproxy:preload:start`; `land:browserproxy:preload:done`; `land:browserproxy:preload:error`                                                                                                             |
+| [`Sky`][Sky] 🌌 browser and test               | `land:browser:workbench:start`; `land:browser:workbench:loaded`; `land:browser:workbench:error`; `land:browsertest:preload:start`; `land:browsertest:preload:done`; `land:browsertest:preload:error`; `land:browsertest:workbench:start`; `land:browsertest:workbench:loaded`; `land:browsertest:workbench:error`                                                                                        |
+| [`Sky`][Sky] 🌌 Electron                       | `land:electron:skybridge:installed`; `land:electron:skybridge:error`; `land:bundled:electron:tauri-missing`; `land:bundled:electron:tauri-resolved`; `land:bundled:electron:skybridge:installed`; `land:bundled:electron:skybridge:error`; `land:bundled:electron:disabled-mode-loaded`                                                                                                                  |
+| [`Wind`][Wind] 🍃 renderer marks               | `land:config:<Tag>`; `land:install:<Message>`; `land:install:error`; `land:exthost:handshake:init-data-received`; `land:exthost:handshake:initialized-sent`; `land:exthost:handshake:ready-sent`; `land:exthost:rpc:<MessageCount>`; `land:grpc-client:<Message>`; `land:devlog-sink-failure:<Where>`; `land:<Tag>:<Message>`                                                                            |
 
 Source notes for the event tables:
 
@@ -115,25 +116,27 @@ Source notes for the event tables:
 - `land:mountain:ipc:<command>` and its `:error` form are emitted for
   non-high-frequency IPC calls in
   `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs`.
-- [`Cocoon`][Cocoon] 🦋's `WithSpan` emits `<Name>` on success and `<Name>:error` on throw;
-  `LogEvent` maps `$publicLog`/`$publicLog2` calls to `maincontext.<Method>`.
-- [`Mountain`][Mountain] ⛰️'s `otel_span!`/`otel_event!` names are emitted only when the
-  `Telemetry` Cargo feature is compiled in.
+- [`Cocoon`][Cocoon] 🦋's `WithSpan` emits `<Name>` on success and
+  `<Name>:error` on throw; `LogEvent` maps `$publicLog`/`$publicLog2` calls to
+  `maincontext.<Method>`.
+- [`Mountain`][Mountain] ⛰️'s `otel_span!`/`otel_event!` names are emitted only
+  when the `Telemetry` Cargo feature is compiled in.
 
 ---
 
 ## Configuration ⚙️
 
 `.env.Land.Telemetry` is the single source of truth for the `OTLP` pipe.
-[`Mountain`][Mountain] ⛰️'s `Rust` constants are baked from it at build time; the `TypeScript`
-bridges read the build-baked defines and the runtime environment.
+[`Mountain`][Mountain] ⛰️'s `Rust` constants are baked from it at build time;
+the `TypeScript` bridges read the build-baked defines and the runtime
+environment.
 
-| Var       | Overlay value           | Fallback when unset     | Effect                                                                                                                                            |
-| --------- | ----------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Pipe`    | `http://127.0.0.1:4318` | `http://127.0.0.1:4318` | `OTLP` collector base; bridges post to `<Pipe>/v1/traces`                                                                                         |
-| `Emit`    | `false`                 | `true`                  | Toggle for the `OTLP` exporter; `Emit=false` stops the `OTLP` pipe                                                                                |
-| `Capture` | `false`                 | `true`                  | Master telemetry kill switch; `Capture=false` stops `OTLP` everywhere                                                                             |
-| `Trace`   | _(empty)_               | `all`                   | Span/event filter (`all`, `otel`, `telemetry`, or comma-separated tags)                                                                           |
+| Var       | Overlay value           | Fallback when unset     | Effect                                                                                                                                                           |
+| --------- | ----------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Pipe`    | `http://127.0.0.1:4318` | `http://127.0.0.1:4318` | `OTLP` collector base; bridges post to `<Pipe>/v1/traces`                                                                                                        |
+| `Emit`    | `false`                 | `true`                  | Toggle for the `OTLP` exporter; `Emit=false` stops the `OTLP` pipe                                                                                               |
+| `Capture` | `false`                 | `true`                  | Master telemetry kill switch; `Capture=false` stops `OTLP` everywhere                                                                                            |
+| `Trace`   | _(empty)_               | `all`                   | Span/event filter (`all`, `otel`, `telemetry`, or comma-separated tags)                                                                                          |
 | `Record`  | `0`                     | `0`                     | [`Mountain`][Mountain] ⛰️ session log file sink gate (`Mountain.dev.log`); `1`/`true`/`yes`/`on` enables it; when unset, debug builds with any `Trace` enable it |
 
 > [!NOTE]
@@ -146,12 +149,13 @@ bridges read the build-baked defines and the runtime environment.
 
 > [!NOTE]
 >
-> [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌 and [`Worker`][Worker] 🍩 read `Pipe`, `Emit` and `Capture`. `Trace` gates
-> [`Mountain`][Mountain] ⛰️'s `otel_span!`/`otel_event!` and dev-log tags; `Record` gates
-> [`Mountain`][Mountain] ⛰️'s session log file sink. The shared `Console::Telemetry` pipe
-> resolves `Pipe`, then `OTEL_EXPORTER_OTLP_ENDPOINT`, then
-> `http://127.0.0.1:4318`, and has a process-local `ConsoleTelemetry=on` default
-> switch; Element callers pass their own gate.
+> [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌 and [`Worker`][Worker] 🍩 read `Pipe`,
+> `Emit` and `Capture`. `Trace` gates [`Mountain`][Mountain] ⛰️'s
+> `otel_span!`/`otel_event!` and dev-log tags; `Record` gates
+> [`Mountain`][Mountain] ⛰️'s session log file sink. The shared
+> `Console::Telemetry` pipe resolves `Pipe`, then `OTEL_EXPORTER_OTLP_ENDPOINT`,
+> then `http://127.0.0.1:4318`, and has a process-local `ConsoleTelemetry=on`
+> default switch; Element callers pass their own gate.
 
 ---
 
@@ -159,13 +163,13 @@ bridges read the build-baked defines and the runtime environment.
 
 Every layer compiles the telemetry stack out of release builds.
 
-| Layer        | Mechanism                                                                                                                                                                                                                                                                                   | Result                                                                                    |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `Rust`       | `cfg!(debug_assertions)` in `Element/Common/Configuration/Source/Communication/Telemetry/Allowed/OTLP.rs` and `Element/Mountain/Configuration/Source/Diagnostics/Emit/EmissionAllowed.rs`; `feature = "Telemetry"` in `Element/Mountain/Configuration/Source/Diagnostics/Macro/OTelSpan.rs` | Release builds return before any POST; span macros compile to nothing without the feature |
-| `TypeScript` | `process.env["NODE_ENV"] === "production"` early return in `Element/Cocoon/Source/Telemetry/OTLPBridge/Function/CaptureSpan.ts`; `Emit` includes `process.env["NODE_ENV"] !== "production"` in `Element/Cocoon/Source/Telemetry/Configuration/Function/ReadConfiguration.ts`                | The bundler `define` folds the guard and drops the payload code                           |
-| [`Sky`][Sky] 🌌        | `import.meta.env.DEV` in `Element/Sky/Source/Workbench/TelemetryBridge.astro` and `Element/Sky/Source/Workbench/Electron/OTELBridge.ts`                                                                                                                                                     | `astro build` drops the bridge import                                                     |
-| [`Worker`][Worker] 🍩     | `__DEV__` lazy import in `Element/Worker/Source/Worker.ts` and `!__DEV__` early return in `Element/Worker/Source/Telemetry/Bridge/CaptureSpan.ts`                                                                                                                                           | The production bundle never imports the bridge                                            |
-| `Release`    | `.env.Land.Production.Telemetry` sets `Capture=false` and `Emit=false`                                                                                                                                                                                                                      | Runtime belt-and-braces switch on top of the compile-time gates                           |
+| Layer                 | Mechanism                                                                                                                                                                                                                                                                                   | Result                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `Rust`                | `cfg!(debug_assertions)` in `Element/Common/Configuration/Source/Communication/Telemetry/Allowed/OTLP.rs` and `Element/Mountain/Configuration/Source/Diagnostics/Emit/EmissionAllowed.rs`; `feature = "Telemetry"` in `Element/Mountain/Configuration/Source/Diagnostics/Macro/OTelSpan.rs` | Release builds return before any POST; span macros compile to nothing without the feature |
+| `TypeScript`          | `process.env["NODE_ENV"] === "production"` early return in `Element/Cocoon/Source/Telemetry/OTLPBridge/Function/CaptureSpan.ts`; `Emit` includes `process.env["NODE_ENV"] !== "production"` in `Element/Cocoon/Source/Telemetry/Configuration/Function/ReadConfiguration.ts`                | The bundler `define` folds the guard and drops the payload code                           |
+| [`Sky`][Sky] 🌌       | `import.meta.env.DEV` in `Element/Sky/Source/Workbench/TelemetryBridge.astro` and `Element/Sky/Source/Workbench/Electron/OTELBridge.ts`                                                                                                                                                     | `astro build` drops the bridge import                                                     |
+| [`Worker`][Worker] 🍩 | `__DEV__` lazy import in `Element/Worker/Source/Worker.ts` and `!__DEV__` early return in `Element/Worker/Source/Telemetry/Bridge/CaptureSpan.ts`                                                                                                                                           | The production bundle never imports the bridge                                            |
+| `Release`             | `.env.Land.Production.Telemetry` sets `Capture=false` and `Emit=false`                                                                                                                                                                                                                      | Runtime belt-and-braces switch on top of the compile-time gates                           |
 
 ```mermaid
 graph LR

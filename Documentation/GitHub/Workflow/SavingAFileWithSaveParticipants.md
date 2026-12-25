@@ -94,11 +94,11 @@ sequenceDiagram
     - Instead, it enters the Save Participants phase through
       `IWorkingCopyFileService`.
     - The workbench's `ExtHostSaveParticipant.participate` returns immediately
-      when `globalThis.__LAND_EXTHOST_SHIM__` is set. [`Wind`][Wind] 🍃's preload sets that
-      flag when it serves the extension-host message-port handshake, so the
-      workbench save does not wait on extension-host RPC.
-    - Extension save participants are driven by [`Mountain`][Mountain] ⛰️'s save routes
-      (`Workspace.Save` and `CommandSaveDocument`), which send
+      when `globalThis.__LAND_EXTHOST_SHIM__` is set. [`Wind`][Wind] 🍃's
+      preload sets that flag when it serves the extension-host message-port
+      handshake, so the workbench save does not wait on extension-host RPC.
+    - Extension save participants are driven by [`Mountain`][Mountain] ⛰️'s save
+      routes (`Workspace.Save` and `CommandSaveDocument`), which send
       `document.willSave` to `cocoon-main` before writing and route the flush
       through `sky://workspace/save`.
 
@@ -111,8 +111,9 @@ sequenceDiagram
 4. **[`Mountain`][Mountain] ⛰️ fires `document.willSave`**
    ([`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Workspace/CreateEffect.rs`](../../../Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Workspace/CreateEffect.rs),
    [`Command/Bootstrap/Commands/CommandSaveDocument.rs`](../../../Element/Mountain/Configuration/Source/Command/Bootstrap/Commands/CommandSaveDocument.rs)).
-    - **Action:** Before writing, [`Mountain`][Mountain] ⛰️ sends the `document.willSave`
-      notification to `cocoon-main` over [Vine][Vine] 🌿 gRPC with `{ uri, reason }`.
+    - **Action:** Before writing, [`Mountain`][Mountain] ⛰️ sends the
+      `document.willSave` notification to `cocoon-main` over [Vine][Vine] 🌿
+      gRPC with `{ uri, reason }`.
     - The notification is bounded at 1500 ms so a hung extension host cannot
       block the save gesture.
     - `Workspace.Save` reads the URI from the request; `CommandSaveDocument`
@@ -120,7 +121,8 @@ sequenceDiagram
 
 5. **[Cocoon][Cocoon] 🦋 receives `document.willSave`**
    ([`Element/Cocoon/Source/Protocol/Reverse/Route/Value/ReverseNotifications.ts`](../../../Element/Cocoon/Source/Protocol/Reverse/Route/Value/ReverseNotifications.ts)).
-    - **Action:** [`Cocoon`][Cocoon] 🦋's [Vine][Vine] 🌿 gRPC server receives the notification.
+    - **Action:** [`Cocoon`][Cocoon] 🦋's [Vine][Vine] 🌿 gRPC server receives
+      the notification.
     - `Protocol/Reverse` dispatches `document.willSave` to
       `ExtHostDocumentSaveParticipant.$participateInSave(uri, reason)` in the
       vanilla extension host.
@@ -134,8 +136,8 @@ sequenceDiagram
 [`Cocoon`][Cocoon] 🦋 owns this phase.
 
 6. **`ExtHostDocumentSaveParticipant`.**
-    - **Action:** The vanilla service in [`Rest`][Rest] ⛱️'s compiled extension host
-      manages the `onWillSaveTextDocument` event emitter.
+    - **Action:** The vanilla service in [`Rest`][Rest] ⛱️'s compiled extension
+      host manages the `onWillSaveTextDocument` event emitter.
     - It receives `$participateInSave` with the resource and reason.
     - It iterates the registered callbacks, builds a frozen event with
       `document`, `reason`, and `waitUntil(promise)`, and calls each listener.
@@ -157,7 +159,8 @@ sequenceDiagram
       with `{ edits: [...] }`.
     - It applies the edits by calling
       `MainThreadBulkEdits.$tryApplyWorkspaceEdit` on its RPC proxy. That call
-      crosses [`Cocoon`][Cocoon] 🦋's `MainContext` Relay to [`Mountain`][Mountain] ⛰️.
+      crosses [`Cocoon`][Cocoon] 🦋's `MainContext` Relay to
+      [`Mountain`][Mountain] ⛰️.
     - It returns a boolean array to the caller.
 
 ---
@@ -168,10 +171,10 @@ sequenceDiagram
 
 9. **`MainThreadBulkEditsShape.$tryApplyWorkspaceEdit`**
    ([`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/MainThread/CreateEffect.rs`](../../../Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/MainThread/CreateEffect.rs)).
-    - **Action:** [`Cocoon`][Cocoon] 🦋's `Protocol/Relay` maps the shape method to
-      `tryApplyWorkspaceEdit` and sends it to [`Mountain`][Mountain] ⛰️.
-    - [`Mountain`][Mountain] ⛰️ forwards the edit payload to [`Sky`][Sky] 🌌 as a
-      `sky://workspace/applyEdit` request and waits for the reply.
+    - **Action:** [`Cocoon`][Cocoon] 🦋's `Protocol/Relay` maps the shape method
+      to `tryApplyWorkspaceEdit` and sends it to [`Mountain`][Mountain] ⛰️.
+    - [`Mountain`][Mountain] ⛰️ forwards the edit payload to [`Sky`][Sky] 🌌 as
+      a `sky://workspace/applyEdit` request and waits for the reply.
     - A `null` reply is treated as `true`, matching VS Code's own
       `MainThreadBulkEdits` behaviour.
     - `tryApplyWorkspaceEditSequence` runs a sequence of edits, stopping at the
@@ -194,23 +197,26 @@ sequenceDiagram
       `false` when any failed.
 
 11. **[`Mountain`][Mountain] ⛰️ flushes the document through [`Sky`][Sky] 🌌.**
-    - **Action:** `Workspace.Save` sends `sky://workspace/save` to [`Sky`][Sky] 🌌;
-      `CommandSaveDocument` does the same.
-    - [`Sky`][Sky] 🌌 resolves the payload URI and calls `ITextFileService.save(URI)`
-      (with `force: true`); the active-editor `workbench.action.files.save`
-      command is the fallback only when the payload carries no URI.
+    - **Action:** `Workspace.Save` sends `sky://workspace/save` to
+      [`Sky`][Sky] 🌌; `CommandSaveDocument` does the same.
+    - [`Sky`][Sky] 🌌 resolves the payload URI and calls
+      `ITextFileService.save(URI)` (with `force: true`); the active-editor
+      `workbench.action.files.save` command is the fallback only when the
+      payload carries no URI.
     - `Workspace.SaveAs` uses `sky://workspace/saveAs` and calls
       `ITextFileService.saveAs(source)`, returning the target URI.
     - The workbench writes the model content through the `file:write` channel.
-      [`Mountain`][Mountain] ⛰️'s `MountainIPCInvoke` dispatch routes it to `FileWriteNative`,
-      which performs `tokio::fs::write(path, content)` and returns the write
-      result.
+      [`Mountain`][Mountain] ⛰️'s `MountainIPCInvoke` dispatch routes it to
+      `FileWriteNative`, which performs `tokio::fs::write(path, content)` and
+      returns the write result.
     - The formatted document is now saved to disk.
 
 12. **Final State Update.**
-    - **Action:** [`Mountain`][Mountain] ⛰️ sends `$acceptModelSaved` to `cocoon-main`.
-    - [`Cocoon`][Cocoon] 🦋 dispatches it to `ExtHostDocuments.$acceptModelSaved(uri)`, which
-      fires `onDidSaveTextDocument` and clears the dirty state.
+    - **Action:** [`Mountain`][Mountain] ⛰️ sends `$acceptModelSaved` to
+      `cocoon-main`.
+    - [`Cocoon`][Cocoon] 🦋 dispatches it to
+      `ExtHostDocuments.$acceptModelSaved(uri)`, which fires
+      `onDidSaveTextDocument` and clears the dirty state.
     - The workbench UI removes the dirty indicator (the filled circle) from the
       editor tab.
     - The save operation is complete.
@@ -223,18 +229,20 @@ sequenceDiagram
 host's `MainThreadBulkEdits` proxy.
 
 - The ext host calls `MainThreadBulkEdits.$tryApplyWorkspaceEdit`, which
-  [`Cocoon`][Cocoon] 🦋's `Protocol/Relay` maps to [`Mountain`][Mountain] ⛰️'s `tryApplyWorkspaceEdit`.
-- This is a [`Mountain`][Mountain] ⛰️ request/reply, not a fire-and-forget notification.
-- The extension's `await workspace.applyEdit(...)` resolves only after [`Sky`][Sky] 🌌's
-  `sky://workspace/applyEdit` handler finishes applying the edit to the Monaco
-  model and returns a success boolean.
-- [`Mountain`][Mountain] ⛰️ treats a `null` response from [`Sky`][Sky] 🌌 as `true`. This matches VS
-  Code's own `MainThreadBulkEdits` behaviour.
+  [`Cocoon`][Cocoon] 🦋's `Protocol/Relay` maps to [`Mountain`][Mountain] ⛰️'s
+  `tryApplyWorkspaceEdit`.
+- This is a [`Mountain`][Mountain] ⛰️ request/reply, not a fire-and-forget
+  notification.
+- The extension's `await workspace.applyEdit(...)` resolves only after
+  [`Sky`][Sky] 🌌's `sky://workspace/applyEdit` handler finishes applying the
+  edit to the Monaco model and returns a success boolean.
+- [`Mountain`][Mountain] ⛰️ treats a `null` response from [`Sky`][Sky] 🌌 as
+  `true`. This matches VS Code's own `MainThreadBulkEdits` behaviour.
 - `tryApplyWorkspaceEditSequence` applies each step's `edit` in order and stops
   at the first `false`.
 
-The `WorkspaceEdit` payload is normalised inside the [`Sky`][Sky] 🌌 bridge to handle
-multiple wire shapes:
+The `WorkspaceEdit` payload is normalised inside the [`Sky`][Sky] 🌌 bridge to
+handle multiple wire shapes:
 
 - `_edits` array with `_type: 2` entries, which are extHostTypes text edits.
     - `_range` uses `_start._line` and `_end._line`.
@@ -250,16 +258,16 @@ direct Monaco model operations.
 
 ## Workspace Save Routing ✅
 
-The workspace save methods route through `MainContext` and [`Mountain`][Mountain] ⛰️'s `Track`
-dispatcher:
+The workspace save methods route through `MainContext` and
+[`Mountain`][Mountain] ⛰️'s `Track` dispatcher:
 
 - `workspace.save(uri)` sends `MainThreadWorkspaceShape.$save(uri, { saveAs })`.
   `Protocol/Relay` maps it to `Workspace.Save` or, when `saveAs` is true,
-  `Workspace.SaveAs`. [`Mountain`][Mountain] ⛰️ fires `document.willSave` and sends
-  `sky://workspace/save` or `sky://workspace/saveAs` to [`Sky`][Sky] 🌌.
-- [`Sky`][Sky] 🌌 resolves the payload URI and saves that specific document through the
-  exposed `ITextFileService.save(uri)`; the active-editor workbench save command
-  is the fallback when the payload carries no URI.
+  `Workspace.SaveAs`. [`Mountain`][Mountain] ⛰️ fires `document.willSave` and
+  sends `sky://workspace/save` or `sky://workspace/saveAs` to [`Sky`][Sky] 🌌.
+- [`Sky`][Sky] 🌌 resolves the payload URI and saves that specific document
+  through the exposed `ITextFileService.save(uri)`; the active-editor workbench
+  save command is the fallback when the payload carries no URI.
 - `workspace.saveAs(uri)` resolves the requested URI and calls
   `ITextFileService.saveAs(source)` (returning the target URI) instead of the
   active-editor save-as dialog; the dialog fallback runs only when the payload
@@ -274,7 +282,7 @@ dispatcher:
   [`Element/Mountain/Configuration/Source/Tile/Layer/Manual_Handle.rs`](../../../Element/Mountain/Configuration/Source/Tile/Layer/Manual_Handle.rs)
   (`VSCodeAPI/workspace/applyEdit` and `VSCodeAPI/workspace/saveAll`).
 
-| Extension API               | MainContext shape method                          | Relay wire method       | [Sky][Sky] 🌌 channel                 |
+| Extension API               | MainContext shape method                          | Relay wire method       | [Sky][Sky] 🌌 channel       |
 | --------------------------- | ------------------------------------------------- | ----------------------- | --------------------------- |
 | `workspace.save(uri)`       | `MainThreadWorkspaceShape.$save`                  | `Workspace.Save`        | `sky://workspace/save`      |
 | `workspace.saveAs(uri)`     | `MainThreadWorkspaceShape.$save` (saveAs)         | `Workspace.SaveAs`      | `sky://workspace/saveAs`    |

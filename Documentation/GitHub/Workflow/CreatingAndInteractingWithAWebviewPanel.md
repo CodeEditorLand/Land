@@ -8,14 +8,16 @@
 - The user interacts with the panel.
 - The user sends messages back to the extension.
 
-> [!NOTE] [`Cocoon`][Cocoon] 🦋 is the single-process `Node.js` host of the vanilla VS Code
-> extension host (`extensionHostProcess.js` from [`Rest`][Rest] ⛱️, using `RPCProtocol`,
-> `MainContext` and `ExtHostContext`). The extension-facing webview API is the
-> stock VS Code API; [`Cocoon`][Cocoon] 🦋 relays the ext-host calls to [`Mountain`][Mountain] ⛰️ and
-> dispatches the reverse calls in `Protocol/Reverse.ts`. [`Mountain`][Mountain] ⛰️ owns the
-> panel state, the `cocoon:request`/`cocoon:notify` relay and the `sky://`
-> events; [`Wind`][Wind] 🍃 supplies the event names and [`Sky`][Sky] 🌌 renders the workbench
-> webview panel.
+> [!NOTE] [`Cocoon`][Cocoon] 🦋 is the single-process `Node.js` host of the
+> vanilla VS Code extension host (`extensionHostProcess.js` from
+> [`Rest`][Rest] ⛱️, using `RPCProtocol`, `MainContext` and `ExtHostContext`).
+> The extension-facing webview API is the stock VS Code API;
+> [`Cocoon`][Cocoon] 🦋 relays the ext-host calls to [`Mountain`][Mountain] ⛰️
+> and dispatches the reverse calls in `Protocol/Reverse.ts`.
+> [`Mountain`][Mountain] ⛰️ owns the panel state, the
+> `cocoon:request`/`cocoon:notify` relay and the `sky://` events;
+> [`Wind`][Wind] 🍃 supplies the event names and [`Sky`][Sky] 🌌 renders the
+> workbench webview panel.
 
 ---
 
@@ -163,7 +165,8 @@ sequenceDiagram
 3. **Relay (`Element/Cocoon/Source/Protocol/Relay/Value/MethodTable.ts`).**
     - **Action:** [`Cocoon`][Cocoon] 🦋's Relay maps
       `MainThreadWebviewPanelsShape/$createWebviewPanel` to `$webview:create`.
-    - It sends the call to [`Mountain`][Mountain] ⛰️ over the extension-host channel.
+    - It sends the call to [`Mountain`][Mountain] ⛰️ over the extension-host
+      channel.
     - The handle is minted by the ext host and reused by the host, so the reply
       and the workbench panel registry agree.
 
@@ -178,7 +181,8 @@ sequenceDiagram
     - **Action:** The `$createWebviewPanel` / `$webview:create` arm receives the
       request.
     - It projects the MainThread positional arguments into the named payload
-      [`Sky`][Sky] 🌌 reads: `handle`, `viewType`, `title`, `options`, `iconPath`.
+      [`Sky`][Sky] 🌌 reads: `handle`, `viewType`, `title`, `options`,
+      `iconPath`.
     - It emits the Tauri event `sky://webview/create`.
     - For the native webview-window path, `WebviewProvider` performs the
       host-side work described next.
@@ -231,15 +235,17 @@ sequenceDiagram
 
 ## Phase 4: Extension Sets Content and Interacts 🔄
 
-[`Cocoon`][Cocoon] 🦋, [`Mountain`][Mountain] ⛰️, [`Sky`][Sky] 🌌 and [`Wind`][Wind] 🍃 own this phase.
+[`Cocoon`][Cocoon] 🦋, [`Mountain`][Mountain] ⛰️, [`Sky`][Sky] 🌌 and
+[`Wind`][Wind] 🍃 own this phase.
 
 7. **Content assignment ([`Cocoon`][Cocoon] 🦋, continued).**
     - **Action:** The extension assigns
       `panel.webview.html = "<h1>Hello World</h1>"`.
     - The vanilla ext host sends `$setWebviewHtml` through `MainContext`.
-    - [`Cocoon`][Cocoon] 🦋's Relay forwards it to [`Mountain`][Mountain] ⛰️ as `webview.setHtml`.
-    - [`Mountain`][Mountain] ⛰️ emits `sky://webview/set-html` with `{ handle, html }` and
-      stores the HTML on the panel state.
+    - [`Cocoon`][Cocoon] 🦋's Relay forwards it to [`Mountain`][Mountain] ⛰️ as
+      `webview.setHtml`.
+    - [`Mountain`][Mountain] ⛰️ emits `sky://webview/set-html` with
+      `{ handle, html }` and stores the HTML on the panel state.
 
 8. **HTML applied in [`Sky`][Sky] 🌌
    (`Element/Sky/Source/Function/Sky/Bridge/InstallWebView.ts`).**
@@ -249,20 +255,22 @@ sequenceDiagram
       webview.
     - "Hello World" now appears in the panel.
 
-9. **User interaction ([`Sky`][Sky] 🌌, [`Mountain`][Mountain] ⛰️, and [`Cocoon`][Cocoon] 🦋).**
+9. **User interaction ([`Sky`][Sky] 🌌, [`Mountain`][Mountain] ⛰️, and
+   [`Cocoon`][Cocoon] 🦋).**
     - **Action:** The user clicks a button inside the webview's HTML.
     - The button calls
       `acquireVsCodeApi().postMessage({ command: 'doSomething' })` in the
       webview's content script.
-    - The workbench webview raises `onMessage`; [`Sky`][Sky] 🌌's bridge serializes the
-      message, extracting `ArrayBuffer` and typed-array payloads into base64
-      `buffers` and replacing them with `$$vscode_array_buffer_reference$$`
-      placeholders.
-    - [`Sky`][Sky] 🌌 invokes `MountainIPCInvoke` with `cocoon:notify` and method
-      `webview.message`.
-    - [`Mountain`][Mountain] ⛰️ forwards the reverse call to [`Cocoon`][Cocoon] 🦋.
-    - [`Cocoon`][Cocoon] 🦋's `Protocol/Reverse.ts` dispatches `webview.message` to
-      `ExtHostWebviews.$onMessage(handle, JSON, buffers)`; the base64 buffers
+    - The workbench webview raises `onMessage`; [`Sky`][Sky] 🌌's bridge
+      serializes the message, extracting `ArrayBuffer` and typed-array payloads
+      into base64 `buffers` and replacing them with
+      `$$vscode_array_buffer_reference$$` placeholders.
+    - [`Sky`][Sky] 🌌 invokes `MountainIPCInvoke` with `cocoon:notify` and
+      method `webview.message`.
+    - [`Mountain`][Mountain] ⛰️ forwards the reverse call to
+      [`Cocoon`][Cocoon] 🦋.
+    - [`Cocoon`][Cocoon] 🦋's `Protocol/Reverse.ts` dispatches `webview.message`
+      to `ExtHostWebviews.$onMessage(handle, JSON, buffers)`; the base64 buffers
       are rebuilt as `VSBuffer` entries.
 
 10. **Extension receives the message ([`Cocoon`][Cocoon] 🦋).**
@@ -272,13 +280,14 @@ sequenceDiagram
     - The communication loop is complete.
     - Extension-to-webview messages take the opposite path: `postMessage`
       travels through `webview.postMessage`, [`Mountain`][Mountain] ⛰️ emits
-      `sky://webview/post-message`, and [`Sky`][Sky] 🌌 revives the buffers before posting
-      into the workbench webview.
+      `sky://webview/post-message`, and [`Sky`][Sky] 🌌 revives the buffers
+      before posting into the workbench webview.
 
 11. **Dispose and view state.**
     - **Action:** The extension calls `panel.dispose()`, or the user closes the
       panel.
-    - [`Sky`][Sky] 🌌 sends `cocoon:notify` `webview.dispose`; [`Mountain`][Mountain] ⛰️ forwards it.
+    - [`Sky`][Sky] 🌌 sends `cocoon:notify` `webview.dispose`;
+      [`Mountain`][Mountain] ⛰️ forwards it.
     - [`Cocoon`][Cocoon] 🦋's `Protocol/Reverse.ts` maps `webview.dispose` to
       `ExtHostWebviewPanels.$onDidDisposeWebviewPanel(handle)` for panels, or
       `ExtHostWebviewViews.$disposeWebviewView(handle)` when the payload carries
@@ -301,7 +310,8 @@ reload.
     - The extension calls
       `vscode.window.registerWebviewPanelSerializer(viewType, serializer)`.
     - The vanilla ext host sends `$registerSerializer(viewType, options)`.
-    - [`Cocoon`][Cocoon] 🦋's Relay forwards it to [`Mountain`][Mountain] ⛰️'s Track webview effect.
+    - [`Cocoon`][Cocoon] 🦋's Relay forwards it to [`Mountain`][Mountain] ⛰️'s
+      Track webview effect.
     - [`Mountain`][Mountain] ⛰️ calls
       `WebviewProvider.RegisterWebviewPanelSerializer(viewType, providerHandle, sidecar, options)`.
     - The trait method takes `Options: Option<Value>`; `WebviewProvider` records
@@ -315,11 +325,13 @@ reload.
       interpreted, and the registration record is process-local.
 
 2. **Resolver registration ([`Sky`][Sky] 🌌).**
-    - [`Sky`][Sky] 🌌's `InstallWebView` handles `sky://webview/registerSerializer`.
+    - [`Sky`][Sky] 🌌's `InstallWebView` handles
+      `sky://webview/registerSerializer`.
     - It registers a `WebviewPanels.registerResolver` reviver for the view type.
     - `sky://webview/unregisterSerializer` disposes the reviver.
 
-3. **Restore ([`Sky`][Sky] 🌌 → [`Mountain`][Mountain] ⛰️ → [`Cocoon`][Cocoon] 🦋).**
+3. **Restore ([`Sky`][Sky] 🌌 → [`Mountain`][Mountain] ⛰️ →
+   [`Cocoon`][Cocoon] 🦋).**
     - When the workbench restores a saved webview, the reviver mints a panel
       handle, parks `{ input, webview }` in `__CEL_WEBVIEW_VIEWS_BY_HANDLE__`,
       and forwards message and dispose notifications to [`Cocoon`][Cocoon] 🦋.
@@ -327,7 +339,8 @@ reload.
       `{ handle, viewType, initData, position }`; `initData.state` is the parsed
       `Webview.state` saved by the webview.
     - [`Mountain`][Mountain] ⛰️ forwards the request to [`Cocoon`][Cocoon] 🦋.
-    - [`Cocoon`][Cocoon] 🦋's `Protocol/Reverse.ts` maps `webview.deserialize` to
+    - [`Cocoon`][Cocoon] 🦋's `Protocol/Reverse.ts` maps `webview.deserialize`
+      to
       `ExtHostWebviewPanels.$deserializeWebviewPanel(handle, viewType, initData, position)`;
       `position` defaults to `0`.
     - The extension's serializer receives the panel and state, and the extension

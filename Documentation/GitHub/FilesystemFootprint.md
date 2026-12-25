@@ -25,7 +25,8 @@
 			<h3 align="left">
 				<a href="https://editor.land" target="_blank">
 					Land
-				</a>&#x2001;🏞️
+				</a>
+				&#x2001;🏞️
 			</h3>
 		</td>
 		<td align="left" valign="middle">
@@ -79,8 +80,8 @@ producing code, with cross-platform resolution and cleanup recipes.
 
 The reason for this document:
 
-- Both [`Land`][Land] 🏞️ (`Tauri` shell plus workbench wiring) and the bundled VS Code
-  dependency are ours to modify.
+- Both [`Land`][Land] 🏞️ (`Tauri` shell plus workbench wiring) and the bundled
+  VS Code dependency are ours to modify.
 - The current filesystem layout is incidental rather than required.
 - The document enumerates what we touch.
 - Future work on **cleanup**, **versioning**, **packaging**, and
@@ -100,23 +101,24 @@ The domain rule:
 - The domain decides who may rename the path.
 - The domain decides whether an uninstall removes it.
 
-| Status     | Domain                 | Owner             | Path family                              | Survives uninstall? |
-| ---------- | ---------------------- | ----------------- | ---------------------------------------- | ------------------- |
-| full       | Product dotfile        | [`Land`][Land] 🏞️ code       | `~/.fcd/`                                | yes (intentional)   |
-| partial    | Workbench userdata     | Bundled VS Code   | `<app_data_dir>/<bundle>/`               | yes (intentional)   |
-| pending    | Webview / OS state     | OS / `WKWebView`  | `<webview-storage>/`, plist, Saved State | yes (OS rules)      |
-| build-only | Build / temp / scratch | Toolchain / shell | `<tmp>/land-*`, `Element/*/Target/`      | no, but not pruned  |
+| Status     | Domain                 | Owner                  | Path family                              | Survives uninstall? |
+| ---------- | ---------------------- | ---------------------- | ---------------------------------------- | ------------------- |
+| full       | Product dotfile        | [`Land`][Land] 🏞️ code | `~/.fcd/`                                | yes (intentional)   |
+| partial    | Workbench userdata     | Bundled VS Code        | `<app_data_dir>/<bundle>/`               | yes (intentional)   |
+| pending    | Webview / OS state     | OS / `WKWebView`       | `<webview-storage>/`, plist, Saved State | yes (OS rules)      |
+| build-only | Build / temp / scratch | Toolchain / shell      | `<tmp>/land-*`, `Element/*/Target/`      | no, but not pruned  |
 
 Three observations follow from this split:
 
 - The bundled VS Code expects a per-instance `app_data_dir`-style root for
   settings, keybindings, and profiles. `Tauri`'s `PathResolver` resolves it per
   OS, so one tree exists per build profile with an OS-specific leaf.
-- [`Land`][Land] 🏞️'s own product state lives under `~/.fcd/` across operating systems.
-  That tree is shared across every build profile of the editor a user runs.
+- [`Land`][Land] 🏞️'s own product state lives under `~/.fcd/` across operating
+  systems. That tree is shared across every build profile of the editor a user
+  runs.
 - The webview half writes through the OS-native webview. Its persisted state
-  lands in OS-controlled directories. [`Land`][Land] 🏞️ cannot rename those locations but
-  can configure what the webview writes into them.
+  lands in OS-controlled directories. [`Land`][Land] 🏞️ cannot rename those
+  locations but can configure what the webview writes into them.
 
 ```mermaid
 graph TB
@@ -135,9 +137,9 @@ graph TB
 
 ### Dotfile root resolution 🏠
 
-The `~/.fcd/` root is a single atom in [`Mountain`][Mountain] ⛰️. There is no `TypeScript`
-mirror: [`Cocoon`][Cocoon] 🦋 receives its storage and log roots through the init data that
-[`Mountain`][Mountain] ⛰️ supplies.
+The `~/.fcd/` root is a single atom in [`Mountain`][Mountain] ⛰️. There is no
+`TypeScript` mirror: [`Cocoon`][Cocoon] 🦋 receives its storage and log roots
+through the init data that [`Mountain`][Mountain] ⛰️ supplies.
 
 ```rust
 /// Returns `$HOME/.fcd` (or `$USERPROFILE/.fcd`), falling back to a relative
@@ -189,8 +191,9 @@ let Dirs = [
 
 The `Tauri` `identifier` is the leaf segment of every per-bundle path. The
 checked-in `Element/Mountain/tauri.conf.json` carries the short seed
-`fiddee.editor.binary`. [`Maintain`][Maintain] 💪🏻 composes the full identifier per build from
-the flavour arguments and restores the seed when the build finishes.
+`fiddee.editor.binary`. [`Maintain`][Maintain] 💪🏻 composes the full identifier
+per build from the flavour arguments and restores the seed when the build
+finishes.
 
 | Profile                  | Identifier                                                                                                                                        |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -213,9 +216,9 @@ and `Rest Bundle` (`Rolldown`); the compiler segment in the examples above is
 > [!IMPORTANT]
 >
 > The checked-in `identifier` in `tauri.conf.json` is the short seed
-> `fiddee.editor.binary`. The long matrix identifiers above are what [`Maintain`][Maintain] 💪🏻
-> writes into that field per build, restoring the seed on completion through the
-> `Build/Transaction/Guard` path.
+> `fiddee.editor.binary`. The long matrix identifiers above are what
+> [`Maintain`][Maintain] 💪🏻 writes into that field per build, restoring the seed
+> on completion through the `Build/Transaction/Guard` path.
 
 Two consequences:
 
@@ -226,8 +229,8 @@ Two consequences:
   directory whose name starts with `land.editor.` and contains `mountain`. The
   match returns its own bundle identifier. When the dev log needs to write a
   session log, it discovers the path rather than hard-coding it. This makes the
-  editor robust against identifier changes from [`Maintain`][Maintain] 💪🏻 regenerating
-  `tauri.conf.json`.
+  editor robust against identifier changes from [`Maintain`][Maintain] 💪🏻
+  regenerating `tauri.conf.json`.
 
 ```mermaid
 graph LR
@@ -269,14 +272,14 @@ not done today.
 The footprint splits across six focused documents. Read in order for a full
 tour, or jump to whichever matches the task at hand.
 
-| Document                                                                                                                                                              | Topic                                                                                                                                     |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| [`FilesystemFootprint/UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md)                   | `~/.fcd/` tree, compatibility scan roots, cross-OS resolution, extension storage roots                                                    |
-| [`FilesystemFootprint/PlatformPaths.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md)               | Per-OS Library / XDG / AppData paths, OS-managed state, temp-dir conventions                                                              |
+| Document                                                                                                                                                              | Topic                                                                                                                                                                                                                                                                    |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`FilesystemFootprint/UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md)                   | `~/.fcd/` tree, compatibility scan roots, cross-OS resolution, extension storage roots                                                                                                                                                                                   |
+| [`FilesystemFootprint/PlatformPaths.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md)               | Per-OS Library / XDG / AppData paths, OS-managed state, temp-dir conventions                                                                                                                                                                                             |
 | [`FilesystemFootprint/PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md)                     | Write-site index by Element ([`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃, [`Air`][Air] 🪁, [`SideCar`][SideCar] 🚃, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻, [`Exchange`][Exchange] 🔁, [`Water`][Water] 💧, and others) |
-| [`FilesystemFootprint/EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/EnvironmentVariables.md) | Path-shaping env vars catalogued by Element and role                                                                                      |
-| [`FilesystemFootprint/Cleanup.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Cleanup.md)                           | Per-OS cleanup recipes, archive pattern, what each `rm -rf` removes                                                                       |
-| [`FilesystemFootprint/Encapsulation.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Encapsulation.md)               | Potential directions for compaction, versioning, self-uninstall, foreign-tool gating                                                      |
+| [`FilesystemFootprint/EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/EnvironmentVariables.md) | Path-shaping env vars catalogued by Element and role                                                                                                                                                                                                                     |
+| [`FilesystemFootprint/Cleanup.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Cleanup.md)                           | Per-OS cleanup recipes, archive pattern, what each `rm -rf` removes                                                                                                                                                                                                      |
+| [`FilesystemFootprint/Encapsulation.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Encapsulation.md)               | Potential directions for compaction, versioning, self-uninstall, foreign-tool gating                                                                                                                                                                                     |
 
 ---
 
@@ -299,18 +302,20 @@ least two ownership domains:
   Wiping the app's state requires touching both plus OS-managed locations.
 - **Two extension roots.** `~/.fcd/extensions/` is the primary root.
   `~/.land/extensions/` is a read-only compatibility scan root. Both are scanned
-  when present. Only the primary root is written. [`Rest`][Rest] ⛱️'s build-time manifest
-  derivation also scans `~/.land`, `~/.fiddee`, and `~/.vscode` user roots.
-- **Two FIDDEE roots.** [`Mountain`][Mountain] ⛰️ owns `~/.fcd/`. The [`Air`][Air] 🪁 background daemon
-  uses `<config_dir>/Air/` for configuration and daemon state, and
-  `<config_dir>/FIDDEE/` plus `<data_local_dir>/FIDDEE/` for update backups and
-  rollback targets. Reconciliation is a `Branch H` encapsulation candidate.
+  when present. Only the primary root is written. [`Rest`][Rest] ⛱️'s build-time
+  manifest derivation also scans `~/.land`, `~/.fiddee`, and `~/.vscode` user
+  roots.
+- **Two FIDDEE roots.** [`Mountain`][Mountain] ⛰️ owns `~/.fcd/`. The
+  [`Air`][Air] 🪁 background daemon uses `<config_dir>/Air/` for configuration
+  and daemon state, and `<config_dir>/FIDDEE/` plus `<data_local_dir>/FIDDEE/`
+  for update backups and rollback targets. Reconciliation is a `Branch H`
+  encapsulation candidate.
 - **Install identity vs telemetry identity.**
-  `<app_data_dir>/<bundle>/machine-id.txt` carries the durable [`Mountain`][Mountain] ⛰️ UUID.
-  OTLP spans use per-session random trace/span identifiers, and [`Cocoon`][Cocoon] 🦋's
-  fallback init data uses fixed dev seeds (`land-dev-device`, `land-machine`,
-  `land-sqm`) plus a random session UUID. There is no persistent analytics
-  identity shared across processes.
+  `<app_data_dir>/<bundle>/machine-id.txt` carries the durable
+  [`Mountain`][Mountain] ⛰️ UUID. OTLP spans use per-session random trace/span
+  identifiers, and [`Cocoon`][Cocoon] 🦋's fallback init data uses fixed dev
+  seeds (`land-dev-device`, `land-machine`, `land-sqm`) plus a random session
+  UUID. There is no persistent analytics identity shared across processes.
 - **Backup files accumulate.** Memento corruption recovery writes
   `<state>.json.backup` and `<state>.json.corrupted.<YYYYMMDD_HHMMSS>` siblings.
   Nothing prunes them.
@@ -319,14 +324,14 @@ least two ownership domains:
   `<tmp>/land-exthost-logs/` are the [`Cocoon`][Cocoon] 🦋 fallback roots when
   `LAND_INIT_DATA_FILE` is absent. The extension-host Unix socket is removed on
   [`Cocoon`][Cocoon] 🦋 cleanup.
-- **Extension storage lives outside the bundle.** [`Mountain`][Mountain] ⛰️ supplies
-  `globalStorageHome`, `workspaceStorageHome`, and `logsLocation` in the init
-  data. Extension bundles under `~/.fcd/extensions/` hold code and assets; their
-  persistent state lives under `<app_data_dir>/<bundle>/User/globalStorage/` and
-  `User/workspaceStorage/`.
-- **Bundle identifier explosion.** Each [`Maintain`][Maintain] 💪🏻 profile produces its own
-  per-bundle tree. A developer running `debug`, `release`, and a browser variant
-  accumulates three full sets.
+- **Extension storage lives outside the bundle.** [`Mountain`][Mountain] ⛰️
+  supplies `globalStorageHome`, `workspaceStorageHome`, and `logsLocation` in
+  the init data. Extension bundles under `~/.fcd/extensions/` hold code and
+  assets; their persistent state lives under
+  `<app_data_dir>/<bundle>/User/globalStorage/` and `User/workspaceStorage/`.
+- **Bundle identifier explosion.** Each [`Maintain`][Maintain] 💪🏻 profile
+  produces its own per-bundle tree. A developer running `debug`, `release`, and
+  a browser variant accumulates three full sets.
 
 ### Session log destination 🪵
 
@@ -373,9 +378,9 @@ const StorageRoot =
 >
 > This is the [`Cocoon`][Cocoon] 🦋 fallback in
 > [`Element/Cocoon/Source/Protocol/InitData/Function/Product/BuildInitData.ts`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Protocol/InitData/Function/Product/BuildInitData.ts).
-> When `LAND_INIT_DATA_FILE` is readable, [`Cocoon`][Cocoon] 🦋 uses the init data from
-> [`Mountain`][Mountain] ⛰️ instead, with the storage and log roots under the per-bundle
-> app-data tree and `app_log_dir`.
+> When `LAND_INIT_DATA_FILE` is readable, [`Cocoon`][Cocoon] 🦋 uses the init
+> data from [`Mountain`][Mountain] ⛰️ instead, with the storage and log roots
+> under the per-bundle app-data tree and `app_log_dir`.
 
 ---
 
@@ -385,8 +390,8 @@ const StorageRoot =
   the canonical environment-variable registry. Cross-referenced from
   [`FilesystemFootprint/EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/EnvironmentVariables.md).
 - [`Building.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Building.md) -
-  [`Maintain`][Maintain] 💪🏻 build profiles and how they produce the bundle identifiers
-  enumerated above.
+  [`Maintain`][Maintain] 💪🏻 build profiles and how they produce the bundle
+  identifiers enumerated above.
 - [`BuildMatrix.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/BuildMatrix.md) -
   the matrix of (profile, target, level) combinations that map to bundle
   identifier suffixes.
@@ -409,7 +414,7 @@ that owns the file rather than into [`Land`][Land] 🏞️.
 | Extension install root               | [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/Extension/UserExtensionDirectory.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/Extension/UserExtensionDirectory.rs) and [`Element/Mountain/Configuration/Source/ExtensionManagement/VSIXInstaller/Install/InstallVSIX.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/ExtensionManagement/VSIXInstaller/Install/InstallVSIX.rs) |
 | Extension storage roots              | [`Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/ExtensionHost/ConstructExtensionHostInitializationData.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/ProcessManagement/InitializationData/ExtensionHost/ConstructExtensionHostInitializationData.rs)                                                                                                                                                                                                                 |
 | Session log destination              | [`Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs)                                                                                                                                                                                                                                                                                                         |
-| [`Air`][Air] 🪁 daemon root                    | [`Element/Air/Configuration/Source/Binary/Support/State/DaemonStateFilePath.rs`](https://github.com/CodeEditorLand/Air/tree/Current/Configuration/Source/Binary/Support/State/DaemonStateFilePath.rs) and [`Element/Air/Configuration/Source/Updates/Manager/UpdateManager/Methods/Verify/CreateBackup.rs`](https://github.com/CodeEditorLand/Air/tree/Current/Configuration/Source/Updates/Manager/UpdateManager/Methods/Verify/CreateBackup.rs)                                                                                     |
+| [`Air`][Air] 🪁 daemon root          | [`Element/Air/Configuration/Source/Binary/Support/State/DaemonStateFilePath.rs`](https://github.com/CodeEditorLand/Air/tree/Current/Configuration/Source/Binary/Support/State/DaemonStateFilePath.rs) and [`Element/Air/Configuration/Source/Updates/Manager/UpdateManager/Methods/Verify/CreateBackup.rs`](https://github.com/CodeEditorLand/Air/tree/Current/Configuration/Source/Updates/Manager/UpdateManager/Methods/Verify/CreateBackup.rs)                                                                                     |
 | Machine-id write site                | [`Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/Identity/GetOrGenerateMachineID.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/ProcessManagement/InitializationData/Identity/GetOrGenerateMachineID.rs)                                                                                                                                                                                                                                                               |
 | Memento corrupted-state backup       | [`Element/Mountain/Configuration/Source/ApplicationState/Internal/Persistence/MementoLoader/CreateCorruptedBackup.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/ApplicationState/Internal/Persistence/MementoLoader/CreateCorruptedBackup.rs)                                                                                                                                                                                                                                                     |
 | Extension enablement metadata        | [`Element/Mountain/Configuration/Source/ExtensionManagement/Enablement/Metadata/Store/Path.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/ExtensionManagement/Enablement/Metadata/Store/Path.rs)                                                                                                                                                                                                                                                                                                   |

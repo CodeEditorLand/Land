@@ -3,7 +3,8 @@
 **Goal:**
 
 - The user clicks a file in the File Explorer.
-- The File Explorer belongs to the workbench rendered by [`Sky`][Sky] 🌌 from [`Rest`][Rest] ⛱️.
+- The File Explorer belongs to the workbench rendered by [`Sky`][Sky] 🌌 from
+  [`Rest`][Rest] ⛱️.
 - The file content is loaded into an editor.
 
 This workflow demonstrates the interplay between:
@@ -70,8 +71,8 @@ sequenceDiagram
 
 1. **File Explorer UI.**
     - **Action:** The user clicks a file entry in the File Explorer.
-    - The File Explorer is part of the [`Rest`][Rest] ⛱️ workbench rendered by [`Sky`][Sky] 🌌; the
-      workbench owns the tree view and the click handler.
+    - The File Explorer is part of the [`Rest`][Rest] ⛱️ workbench rendered by
+      [`Sky`][Sky] 🌌; the workbench owns the tree view and the click handler.
     - The handler knows the `URI` of the file it represents.
     - It calls a function to open the file.
     - That function ultimately invokes the `IEditorService`.
@@ -92,7 +93,8 @@ sequenceDiagram
 
 ## Phase 2: Editor and Filesystem Logic 🔗
 
-[`Rest`][Rest] ⛱️, [`Wind`][Wind] 🍃, and [`Mountain`][Mountain] ⛰️ cooperate in this phase.
+[`Rest`][Rest] ⛱️, [`Wind`][Wind] 🍃, and [`Mountain`][Mountain] ⛰️ cooperate in
+this phase.
 
 3. **`EditorGroupsService`**
     - **Action:** The `openEditor` method is called on the target
@@ -123,8 +125,9 @@ sequenceDiagram
 
 6. **[Wind][Wind] 🍃's filesystem provider**
    ([`Element/Wind/Source/FileSystem/Implementation/FileSystemProviderImplementation.ts`](../../../Element/Wind/Source/FileSystem/Implementation/FileSystemProviderImplementation.ts)).
-    - **Action:** [`Wind`][Wind] 🍃's `MountainFileSystemProvider` implements the same
-      `file:*` channel family for [`Wind`][Wind] 🍃 services and for workbench integration.
+    - **Action:** [`Wind`][Wind] 🍃's `MountainFileSystemProvider` implements
+      the same `file:*` channel family for [`Wind`][Wind] 🍃 services and for
+      workbench integration.
     - `readFile` sends `file:read`; `readBinary` sends `file:readBinary`;
       `exists` sends `file:exists` and returns `result === true`; `rename` sends
       `file:rename` with source and destination paths; `renameFileAtomic` sends
@@ -151,8 +154,8 @@ sequenceDiagram
     - `vscode-resource://` resolves the extension location through
       `extensions:get` and reads `<location>/<path>` through `file:read`.
     - `vscode-remote://` with a local authority reads through `file:read`; a
-      remote authority is refused because [`Mountain`][Mountain] ⛰️ has no remote file
-      provider.
+      remote authority is refused because [`Mountain`][Mountain] ⛰️ has no
+      remote file provider.
 
 ---
 
@@ -162,7 +165,8 @@ sequenceDiagram
 
 8. **`MountainIPCInvoke` dispatch**
    ([`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs`](../../../Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs)).
-    - **Action:** [`Mountain`][Mountain] ⛰️ receives the `MountainIPCInvoke` request.
+    - **Action:** [`Mountain`][Mountain] ⛰️ receives the `MountainIPCInvoke`
+      request.
     - The dispatch match maps the `File_Read` and `File_Read_File` vocabulary
       rows to the native filesystem handler.
     - It also maps `file:exists`, `file:rename`, `file:renameFileAtomic`,
@@ -173,8 +177,8 @@ sequenceDiagram
     - **Action:** The native handler reads the file.
     - It calls `tokio::fs::read(path)` and returns the bytes as a serialized
       response.
-    - The result is sent back to the [`Wind`][Wind] 🍃/workbench webview as the resolution
-      of the `TauriInvoke` promise.
+    - The result is sent back to the [`Wind`][Wind] 🍃/workbench webview as the
+      resolution of the `TauriInvoke` promise.
     - The `file:exists` and `file:rename` handlers live beside it under
       `Native/FileSystem/Native/`.
 
@@ -231,8 +235,9 @@ maps them to `DocumentProvider::OpenDocument`.
 - **`{ language, content }`:**
     - `$tryCreateDocument` creates an untitled URI `untitled:/Untitled-<stamp>`
       and calls `OpenDocument` with the requested language and content.
-    - [`Mountain`][Mountain] ⛰️ stores the document DTO, emits `sky://documents/open`, and
-      sends `$acceptModelAdded` to [`Cocoon`][Cocoon] 🦋.
+    - [`Mountain`][Mountain] ⛰️ stores the document DTO, emits
+      `sky://documents/open`, and sends `$acceptModelAdded` to
+      [`Cocoon`][Cocoon] 🦋.
     - The document is added to `workspace.textDocuments` and
       `onDidOpenTextDocument` fires when the ext host receives the add.
 - **`"untitled:..."` scheme:**
@@ -250,8 +255,8 @@ maps them to `DocumentProvider::OpenDocument`.
       (`cocoon-main` when no sidecar identifier is stored) with a 10 s budget.
       [`Cocoon`][Cocoon] 🦋's `Protocol/Reverse.ts` dispatches it to
       `ExtHostDocumentContentProviders.$provideTextDocumentContent(handle, uri)`.
-    - If no text-content provider is registered, [`Mountain`][Mountain] ⛰️ falls back to a
-      registered `FileSystemProvider` read path for the scheme.
+    - If no text-content provider is registered, [`Mountain`][Mountain] ⛰️ falls
+      back to a registered `FileSystemProvider` read path for the scheme.
     - If neither is registered, [`Mountain`][Mountain] ⛰️ refuses with
       `No TextDocumentContent or file system provider registered for scheme`.
 

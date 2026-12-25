@@ -111,8 +111,8 @@ sequenceDiagram
 3. **[Cocoon][Cocoon] 🦋 Relay**
    ([`Element/Cocoon/Source/Protocol/Relay.ts`](../../../Element/Cocoon/Source/Protocol/Relay.ts)).
     - **Action:** [`Cocoon`][Cocoon] 🦋 forwards the `MainContext` call.
-    - `Protocol/Relay` maps the shape-qualified method to [Mountain][Mountain] ⛰️'s wire method
-      through `MethodTable`.
+    - `Protocol/Relay` maps the shape-qualified method to
+      [Mountain][Mountain] ⛰️'s wire method through `MethodTable`.
     - It posts `ProcessMountainRequest` to [`Mountain`][Mountain] ⛰️'s
       `Vine.CocoonService/ProcessMountainRequest` over loopback gRPC with the
       session token.
@@ -140,17 +140,18 @@ sequenceDiagram
         - The ID of the sidecar that owns it, `cocoon-main`.
         - The registration options (for example semantic-token legends or
           trigger characters).
-    - [`Mountain`][Mountain] ⛰️ now knows that for the language "mylang", `cocoon-main` has a
-      hover provider with handle `123`.
+    - [`Mountain`][Mountain] ⛰️ now knows that for the language "mylang",
+      `cocoon-main` has a hover provider with handle `123`.
 
-**Provider surface.** [`Water`][Water] 💧's surface dictionary has 403 rows; the generated
-`ILanguageFeaturesService.rs` `FeatureSurface` map covers 32 provider variants,
-including `DocumentRangeSemanticTokens`, `NewSymbolNames`, and `StructuralDiff`.
-The generated `Surfaces.rs` has 402 rows (28 `Native` / 374 `Passthrough`).
-`LanguageFeatures::REGISTRATION` has 37 rows and `MAIN_REGISTRATION` has 35
-rows. `Environment/LanguageFeatureProvider` exposes 7 provider dispatch paths
-across 9 modules: `Contract`, `DataTransfer`, `FeatureMethods`, `Lifecycle`,
-`Metadata`, `Methods`, `ProviderLookup`, `Registration`, and `State`.
+**Provider surface.** [`Water`][Water] 💧's surface dictionary has 403 rows; the
+generated `ILanguageFeaturesService.rs` `FeatureSurface` map covers 32 provider
+variants, including `DocumentRangeSemanticTokens`, `NewSymbolNames`, and
+`StructuralDiff`. The generated `Surfaces.rs` has 402 rows (28 `Native` / 374
+`Passthrough`). `LanguageFeatures::REGISTRATION` has 37 rows and
+`MAIN_REGISTRATION` has 35 rows. `Environment/LanguageFeatureProvider` exposes 7
+provider dispatch paths across 9 modules: `Contract`, `DataTransfer`,
+`FeatureMethods`, `Lifecycle`, `Metadata`, `Methods`, `ProviderLookup`,
+`Registration`, and `State`.
 
 ---
 
@@ -181,7 +182,8 @@ across 9 modules: `Contract`, `DataTransfer`, `FeatureMethods`, `Lifecycle`,
 
 ## Phase 4: Host-Side Orchestration 🔄
 
-[`Mountain`][Mountain] ⛰️ calls into [`Cocoon`][Cocoon] 🦋 and back in this phase.
+[`Mountain`][Mountain] ⛰️ calls into [`Cocoon`][Cocoon] 🦋 and back in this
+phase.
 
 8. **[`Mountain`][Mountain] ⛰️ language-feature IPC bridge**
    ([`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/LanguageFeatures/Routing/Route.rs`](../../../Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/LanguageFeatures/Routing/Route.rs)).
@@ -207,9 +209,9 @@ across 9 modules: `Contract`, `DataTransfer`, `FeatureMethods`, `Lifecycle`,
     - It finds the registration with handle `123` belonging to `cocoon-main`.
     - It now knows it needs to ask `cocoon-main` to do the work.
     - `InvokeProvider::Dispatch` resolves the provider's exact ext-host method
-      (`$provideHover`) and calls `ForwardCancellable`, which sends a [Vine][Vine] 🌿
-      request to `cocoon-main` with the document URI, the position, the original
-      provider handle `123`, and the hover context.
+      (`$provideHover`) and calls `ForwardCancellable`, which sends a
+      [Vine][Vine] 🌿 request to `cocoon-main` with the document URI, the
+      position, the original provider handle `123`, and the hover context.
 
 ---
 
@@ -219,8 +221,8 @@ across 9 modules: `Contract`, `DataTransfer`, `FeatureMethods`, `Lifecycle`,
 
 10. **[Cocoon][Cocoon] 🦋 [Vine][Vine] 🌿 server and Reverse dispatcher**
     ([`Element/Cocoon/Source/Protocol/Reverse/Language/Route/LanguageFeatureRoutes.ts`](../../../Element/Cocoon/Source/Protocol/Reverse/Language/Route/LanguageFeatureRoutes.ts)).
-    - **Action:** [`Cocoon`][Cocoon] 🦋's [Vine][Vine] 🌿 gRPC server receives the `$provideHover`
-      request.
+    - **Action:** [`Cocoon`][Cocoon] 🦋's [Vine][Vine] 🌿 gRPC server receives
+      the `$provideHover` request.
     - `Protocol/Reverse.ts` looks up the route in `LanguageFeatureRoutes` and
       builds the ext-host argument list: handle, normalized URI, position, the
       hover context, and a `CancellationTokenStub`.
@@ -234,8 +236,8 @@ across 9 modules: `Contract`, `DataTransfer`, `FeatureMethods`, `Lifecycle`,
     - The extension's code returns a `Hover` object, such as
       `{ contents: ['Hello World'] }`.
     - The ext host converts the `Hover` object to the wire result shape.
-    - It sends the result back to [`Mountain`][Mountain] ⛰️ as the response to the [Vine][Vine] 🌿
-      request.
+    - It sends the result back to [`Mountain`][Mountain] ⛰️ as the response to
+      the [Vine][Vine] 🌿 request.
 
 ---
 
@@ -244,7 +246,8 @@ across 9 modules: `Contract`, `DataTransfer`, `FeatureMethods`, `Lifecycle`,
 [`Mountain`][Mountain] ⛰️ and [`Sky`][Sky] 🌌 own this phase.
 
 12. **[`Mountain`][Mountain] ⛰️ provider forward (continued).**
-    - **Action:** The [Vine][Vine] 🌿 call to [`Cocoon`][Cocoon] 🦋 resolves with the hover reply.
+    - **Action:** The [Vine][Vine] 🌿 call to [`Cocoon`][Cocoon] 🦋 resolves
+      with the hover reply.
     - The `ProvideHover` path succeeds, yielding the hover data.
     - The result is serialized.
     - It is sent back as the response to the original `MountainIPCInvoke` from
@@ -297,9 +300,10 @@ These providers are used by code completion tools such as Copilot.
   `vscode.languages.registerInlineCompletionItemProvider()`:
     - The vanilla ext host registers the provider and sends the inline
       completion registration through `MainContext`.
-    - [`Mountain`][Mountain] ⛰️'s `MainRegistration` maps `registerInlineCompletionsSupport` to
-      `ProviderType::InlineCompletion` and stores the handle in
-      `LanguageProviders` under the `InlineCompletion` type.
+    - [`Mountain`][Mountain] ⛰️'s `MainRegistration` maps
+      `registerInlineCompletionsSupport` to `ProviderType::InlineCompletion` and
+      stores the handle in `LanguageProviders` under the `InlineCompletion`
+      type.
 - [`Sky`][Sky] 🌌's
   [`InstallInlineCompletions.ts`](../../../Element/Sky/Source/Function/Sky/Bridge/InstallInlineCompletions.ts)
   registers a wildcard provider on
@@ -308,10 +312,10 @@ These providers are used by code completion tools such as Copilot.
       `language:provideInlineCompletions` and a unique `requestId`.
     - A cancelled token sends `language:cancelRequest`.
 - When the editor requests completions:
-    - [`Mountain`][Mountain] ⛰️ routes `language:provideInlineCompletions` through
-      `ProvideInlineCompletionItems`, which forwards `$provideInlineCompletions`
-      to the owning sidecar and annotates the reply with the provider handle and
-      list/item identifiers.
+    - [`Mountain`][Mountain] ⛰️ routes `language:provideInlineCompletions`
+      through `ProvideInlineCompletionItems`, which forwards
+      `$provideInlineCompletions` to the owning sidecar and annotates the reply
+      with the provider handle and list/item identifiers.
     - The lifecycle routes (`$handleInlineCompletionDidShow`,
       `$handleInlineCompletionPartialAccept`,
       `$handleInlineCompletionEndOfLifetime`,

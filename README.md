@@ -55,7 +55,8 @@
 				<b>
 					Common
 				</b>
-			</a>&#x2001;🧑🏻‍🏭
+			</a>
+			&#x2001;🧑🏻‍🏭
 		</td>
 		<td valign="top" colspan="1">
 			<a href="https://GitHub.Com/CodeEditorLand/Echo" target="_blank">
@@ -96,7 +97,8 @@
 				<b>
 					Echo
 				</b>
-			</a>&#x2001;📣
+			</a>
+			&#x2001;📣
 		</td>
 	</tr>
 	<tr>
@@ -139,7 +141,8 @@
 				<b>
 					Vine
 				</b>
-			</a>&#x2001;🌿
+			</a>
+			&#x2001;🌿
 		</td>
 		<td valign="top" colspan="1">
 			<a href="https://GitHub.Com/CodeEditorLand/Mountain" target="_blank">
@@ -180,7 +183,8 @@
 				<b>
 					Mountain
 				</b>
-			</a>&#x2001;⛰️
+			</a>
+			&#x2001;⛰️
 		</td>
 	</tr>
 	<tr>
@@ -223,7 +227,8 @@
 				<b>
 					Rest
 				</b>
-			</a>&#x2001;⛱️
+			</a>
+			&#x2001;⛱️
 		</td>
 	</tr>
 	<tr>
@@ -266,7 +271,8 @@
 				<b>
 					Cocoon
 				</b>
-			</a>&#x2001;🦋
+			</a>
+			&#x2001;🦋
 		</td>
 		<td valign="top" colspan="1">
 			<a href="https://GitHub.Com/CodeEditorLand/Wind" target="_blank">
@@ -307,7 +313,8 @@
 				<b>
 					Wind
 				</b>
-			</a>&#x2001;🍃
+			</a>
+			&#x2001;🍃
 		</td>
 	</tr>
 	<tr>
@@ -350,7 +357,8 @@
 				<b>
 					Worker
 				</b>
-			</a>&#x2001;🍩
+			</a>
+			&#x2001;🍩
 		</td>
 		<td valign="top" colspan="1">
 			<a href="https://GitHub.Com/CodeEditorLand/Sky" target="_blank">
@@ -391,7 +399,8 @@
 				<b>
 					Sky
 				</b>
-			</a>&#x2001;🌌
+			</a>
+			&#x2001;🌌
 		</td>
 	</tr>
 	<tr>
@@ -434,7 +443,8 @@
 				<b>
 					Mist
 				</b>
-			</a>&#x2001;🌫️
+			</a>
+			&#x2001;🌫️
 		</td>
 		<td valign="top" colspan="1">
 			<a href="https://GitHub.Com/CodeEditorLand/Maintain" target="_blank">
@@ -475,7 +485,8 @@
 				<b>
 					Maintain
 				</b>
-			</a>&#x2001;💪🏻
+			</a>
+			&#x2001;💪🏻
 		</td>
 	</tr>
 	<tr>
@@ -518,7 +529,8 @@
 				<b>
 					Grove
 				</b>
-			</a>&#x2001;🌳
+			</a>
+			&#x2001;🌳
 		</td>
 		<td valign="top" colspan="1">
 			<a href="https://GitHub.Com/CodeEditorLand/Land" target="_blank">
@@ -559,7 +571,8 @@
 				<b>
 					Land
 				</b>
-			</a>&#x2001;🏞️
+			</a>
+			&#x2001;🏞️
 		</td>
 	</tr>
 	<tr>
@@ -602,7 +615,8 @@
 				<b>
 					Editor
 				</b>
-			</a>&#x2001;💻
+			</a>
+			&#x2001;💻
 		</td>
 		<td valign="top" colspan="1">
 			<a href="https://GitHub.Com/CodeEditorLand/Element" target="_blank">
@@ -643,7 +657,8 @@
 				<b>
 					Element
 				</b>
-			</a>&#x2001;🌱
+			</a>
+			&#x2001;🌱
 		</td>
 	</tr>
 </table>
@@ -750,8 +765,8 @@ The master index groups its links by purpose:
 
 ## Project Identity 🪪
 
-- **Editor.** [`Land`][Land] 🏞️ is a high-performance, resource-efficient, cross-platform
-  code editor.
+- **Editor.** [`Land`][Land] 🏞️ is a high-performance, resource-efficient,
+  cross-platform code editor.
 - **Relationship to `VS Code`.** It keeps the shape of the `VS Code` workbench
   and the `VS Code` extension API.
 - **Runtime.** It replaces the runtime underneath with `Rust`, `Tauri`, and
@@ -783,18 +798,19 @@ graph TB
 
 - Each Element listed in the badge grid above is a separate GitHub repository
   under the `CodeEditorLand` organisation.
-- [`Land`][Land] 🏞️ checks them out as submodules and compiles them into one application.
+- [`Land`][Land] 🏞️ checks them out as submodules and compiles them into one
+  application.
 
 ### What This Repository Contains 📦
 
-| Path in [`Land`][Land] 🏞️                                                                       | What lives there                                                                                                                                     |
-| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`Element/`](https://github.com/CodeEditorLand/Element/tree/Current)                 | Every Element, each one its own Git repository                                                                                                       |
+| Path in [`Land`][Land] 🏞️                                                            | What lives there                                                                                                                                                  |
+| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`Element/`](https://github.com/CodeEditorLand/Element/tree/Current)                 | Every Element, each one its own Git repository                                                                                                                    |
 | [`Dependency/`](https://github.com/DependencyCodeEditorLand/Dependency/tree/Current) | Vendored upstreams: `Microsoft` (with the [`Editor`][Editor] 💻 source at `Dependency/Microsoft/Dependency/Editor`), `Tauri`, `OXC`, `Rolldown` and `Development` |
-| [`Documentation/`](Documentation/GitHub/README.md)                                   | Architecture notes, workflow walkthroughs and module deep dives                                                                                      |
-| [`Element/Maintain/`](Element/Maintain/)                                             | The dependency policy schema the `update` verb reads                                                                                                 |
-| [`Cargo.toml`](Cargo.toml)                                                           | The `Rust` workspace that unifies every `Rust` Element                                                                                               |
-| [`pnpm-workspace.yaml`](pnpm-workspace.yaml)                                         | The `pnpm` workspace that unifies every `TypeScript` Element                                                                                         |
+| [`Documentation/`](Documentation/GitHub/README.md)                                   | Architecture notes, workflow walkthroughs and module deep dives                                                                                                   |
+| [`Element/Maintain/`](Element/Maintain/)                                             | The dependency policy schema the `update` verb reads                                                                                                              |
+| [`Cargo.toml`](Cargo.toml)                                                           | The `Rust` workspace that unifies every `Rust` Element                                                                                                            |
+| [`pnpm-workspace.yaml`](pnpm-workspace.yaml)                                         | The `pnpm` workspace that unifies every `TypeScript` Element                                                                                                      |
 
 ### Where to Go Next 📍
 
@@ -812,33 +828,37 @@ graph TB
 
 ## Overview 📖
 
-[`Land`][Land] 🏞️ is a high-performance, resource-efficient and cross-platform code editor.
-It takes the architecture of `VS Code` and re-imagines it on a modern,
-declarative and type-safe stack. The result is a fast, reliable editing
+[`Land`][Land] 🏞️ is a high-performance, resource-efficient and cross-platform
+code editor. It takes the architecture of `VS Code` and re-imagines it on a
+modern, declarative and type-safe stack. The result is a fast, reliable editing
 experience that keeps the `VS Code` workbench shape and extension API.
 
-Extensions are the clearest example. [`Cocoon`][Cocoon] 🦋 hosts the vanilla `VS Code`
-extension host (`extensionHostProcess.js`) compiled by [`Rest`][Rest] ⛱️. It speaks
-`VS Code`'s own `RPCProtocol`, `MainContext` and `ExtHostContext`, so extensions
-run without a hand-written API shim. `MainContext` relays all 565 declared
-methods to [`Mountain`][Mountain] ⛰️ (`RELAY_COUNT` 565, `UPSTREAM_COUNT` 0), with six authored
-`Native` bootstrap overrides and a `Passthrough` fallback when [`Mountain`][Mountain] ⛰️
-reports `-32601` or `Unimplemented`; reverse calls dispatch through
+Extensions are the clearest example. [`Cocoon`][Cocoon] 🦋 hosts the vanilla
+`VS Code` extension host (`extensionHostProcess.js`) compiled by
+[`Rest`][Rest] ⛱️. It speaks `VS Code`'s own `RPCProtocol`, `MainContext` and
+`ExtHostContext`, so extensions run without a hand-written API shim.
+`MainContext` relays all 565 declared methods to [`Mountain`][Mountain] ⛰️
+(`RELAY_COUNT` 565, `UPSTREAM_COUNT` 0), with six authored `Native` bootstrap
+overrides and a `Passthrough` fallback when [`Mountain`][Mountain] ⛰️ reports
+`-32601` or `Unimplemented`; reverse calls dispatch through
 `Element/Cocoon/Source/Protocol/Reverse.ts`, and `InitData` is read from
-`LAND_INIT_DATA_FILE` when [`Mountain`][Mountain] ⛰️ supplies it. [`Grove`][Grove] 🌳 adds a sandboxed
-`Rust`/WASM host for native extensions. Language features, debugging, webviews,
-source control, the integrated terminal and extension tests rely on this host.
+`LAND_INIT_DATA_FILE` when [`Mountain`][Mountain] ⛰️ supplies it.
+[`Grove`][Grove] 🌳 adds a sandboxed `Rust`/WASM host for native extensions.
+Language features, debugging, webviews, source control, the integrated terminal
+and extension tests rely on this host.
 
-The native backend is [`Mountain`][Mountain] ⛰️, written in `Rust` and `Tauri`. File I/O,
-search, process management and other privileged work run natively. [`Wind`][Wind] 🍃 is the
-renderer-side `Electron` → `Tauri` compatibility layer. [`Sky`][Sky] 🌌 renders the
-`VS Code` workbench with themes, icons and extension UI contributions. [`Cocoon`][Cocoon] 🦋
-runs the extension host. [`Wind`][Wind] 🍃, [`Sky`][Sky] 🌌 and [`Cocoon`][Cocoon] 🦋 are `TypeScript`.
+The native backend is [`Mountain`][Mountain] ⛰️, written in `Rust` and `Tauri`.
+File I/O, search, process management and other privileged work run natively.
+[`Wind`][Wind] 🍃 is the renderer-side `Electron` → `Tauri` compatibility layer.
+[`Sky`][Sky] 🌌 renders the `VS Code` workbench with themes, icons and extension
+UI contributions. [`Cocoon`][Cocoon] 🦋 runs the extension host.
+[`Wind`][Wind] 🍃, [`Sky`][Sky] 🌌 and [`Cocoon`][Cocoon] 🦋 are `TypeScript`.
 
-[`Mountain`][Mountain] ⛰️ and [`Cocoon`][Cocoon] 🦋 communicate over a strongly typed `gRPC` link ([`Vine`][Vine] 🌿).
-Filesystem operations, UI updates and network requests are expressed as effects
-in the `Rust` core. The `TypeScript` layer stays a thin host and UI layer. That
-keeps side effects structured, testable and composable.
+[`Mountain`][Mountain] ⛰️ and [`Cocoon`][Cocoon] 🦋 communicate over a strongly
+typed `gRPC` link ([`Vine`][Vine] 🌿). Filesystem operations, UI updates and
+network requests are expressed as effects in the `Rust` core. The `TypeScript`
+layer stays a thin host and UI layer. That keeps side effects structured,
+testable and composable.
 
 ```mermaid
 graph TB
@@ -868,33 +888,35 @@ graph TB
 
 - **High-Performance Backend.**
 
-    The [`Mountain`][Mountain] ⛰️ backend is written in `Rust`. File I/O, search and process
-    management run at native speed.
+    The [`Mountain`][Mountain] ⛰️ backend is written in `Rust`. File I/O, search
+    and process management run at native speed.
 
 - **High-Fidelity Extension Host.**
 
-    [`Cocoon`][Cocoon] 🦋 is a single-process `Node.js` host for the vanilla `VS Code`
-    extension host (`extensionHostProcess.js`) compiled by [`Rest`][Rest] ⛱️. It uses
-    `VS Code`'s `RPCProtocol`, `MainContext` and `ExtHostContext` rather than a
-    hand-written `vscode` API. `MainContext` relays all 565 methods to
-    [`Mountain`][Mountain] ⛰️, with six authored `Native` bootstrap overrides and a
-    `Passthrough` fallback on unmapped methods.
+    [`Cocoon`][Cocoon] 🦋 is a single-process `Node.js` host for the vanilla
+    `VS Code` extension host (`extensionHostProcess.js`) compiled by
+    [`Rest`][Rest] ⛱️. It uses `VS Code`'s `RPCProtocol`, `MainContext` and
+    `ExtHostContext` rather than a hand-written `vscode` API. `MainContext`
+    relays all 565 methods to [`Mountain`][Mountain] ⛰️, with six authored
+    `Native` bootstrap overrides and a `Passthrough` fallback on unmapped
+    methods.
 
 - **Modern UI Services.**
 
-    [`Wind`][Wind] 🍃 owns the renderer-side UI service layer: the `Electron` → `Tauri`
-    compatibility layer and route manifest in
-    `Element/Wind/Source/Configuration/Route.ts` and `RouteCatalog.ts`. [`Sky`][Sky] 🌌
-    renders ten shells from one shared CSP policy, bridges 182 `sky://` channels
-    through its generated
+    [`Wind`][Wind] 🍃 owns the renderer-side UI service layer: the `Electron` →
+    `Tauri` compatibility layer and route manifest in
+    `Element/Wind/Source/Configuration/Route.ts` and `RouteCatalog.ts`.
+    [`Sky`][Sky] 🌌 renders ten shells from one shared CSP policy, bridges 182
+    `sky://` channels through its generated
     `Element/Sky/Source/Function/Generated/SkyChannels.ts`, and consumes
     [`Wind`][Wind] 🍃's route manifest through `@codeeditorland/wind`.
 
 - **Strongly-Typed IPC.**
 
-    All communication between the [`Mountain`][Mountain] ⛰️ backend and the [`Cocoon`][Cocoon] 🦋 extension
-    host goes through `gRPC` ([`Vine`][Vine] 🌿). The link is loopback-only,
-    token-authenticated and optionally wrapped in TLS; ports are configurable.
+    All communication between the [`Mountain`][Mountain] ⛰️ backend and the
+    [`Cocoon`][Cocoon] 🦋 extension host goes through `gRPC`
+    ([`Vine`][Vine] 🌿). The link is loopback-only, token-authenticated and
+    optionally wrapped in TLS; ports are configurable.
 
 ```mermaid
 graph LR
@@ -939,7 +961,8 @@ pub struct Struct<TCapability, TError, TOutput> {
 
 ## The gRPC Contract 🔌
 
-- [`Vine`][Vine] 🌿 owns the wire format between [`Mountain`][Mountain] ⛰️ and [`Cocoon`][Cocoon] 🦋.
+- [`Vine`][Vine] 🌿 owns the wire format between [`Mountain`][Mountain] ⛰️ and
+  [`Cocoon`][Cocoon] 🦋.
 - The service definition is the single source of truth.
 - Both the `Rust` server and the `TypeScript` client are produced from that
   definition.
@@ -973,15 +996,15 @@ sequenceDiagram
 
 ## Core Architecture 🏗️
 
-- [`Land`][Land] 🏞️'s architecture is composed of several key components that work in
-  concert to deliver a modern editing experience.
+- [`Land`][Land] 🏞️'s architecture is composed of several key components that
+  work in concert to deliver a modern editing experience.
 
-| Component                           | Role and Key Responsibilities                                                                                                                                                                                                                                                         | Primary Technologies                       |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| **[`Common`][Common] 🧑🏻‍🏭 (`Rust`)**               | **The Abstract Core Library.** Defines the application's "language". It contains all abstract `trait` definitions, the effect action system (`Effect::Action`), and Data Transfer Objects (DTOs). It has no knowledge of the final implementation.                                    | `Rust`                                     |
-| **[`Mountain`][Mountain] ⛰️ (`Rust`)**             | **The Native Backend.** A `Tauri` application that **implements** the traits from [`Common`][Common] 🧑🏻‍🏭. It manages native OS operations, hosts the `gRPC` server, manages the [`Cocoon`][Cocoon] 🦋 process, and communicates with the [`Wind`][Wind] 🍃 UI via `Tauri` IPC.                                              | `Rust`, `Tauri`, `Tokio`, `tonic` (`gRPC`) |
-| **[`Cocoon`][Cocoon] 🦋 (`TypeScript`)**         | **The Extension Host.** A single-process `Node.js` host for the vanilla VS Code `extensionHostProcess.js` compiled by [`Rest`][Rest] ⛱️. It uses `RPCProtocol`/`MainContext`/`ExtHostContext`; `MainContext` relays 565 methods to [`Mountain`][Mountain] ⛰️. It communicates with [`Mountain`][Mountain] over [Vine][Vine] 🌿 `gRPC`. | `TypeScript`, `Node.js`, `gRPC`            |
-| **[`Wind`][Wind] 🍃 and [`Sky`][Sky] 🌌 (`TypeScript`)** | **The UI Layer.** [`Wind`][Wind] is the renderer-side `Electron` → `Tauri` compatibility layer, route manifest and channel bridge; [`Sky`][Sky] renders ten shells from one shared CSP policy and bridges 182 `sky://` channels. [`Wind`][Wind] communicates with [`Mountain`][Mountain] ⛰️ via `Tauri` IPC.                | `TypeScript`, `Astro`                      |
+| Component                                                | Role and Key Responsibilities                                                                                                                                                                                                                                                                                                          | Primary Technologies                       |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| **[`Common`][Common] 🧑🏻‍🏭 (`Rust`)**                       | **The Abstract Core Library.** Defines the application's "language". It contains all abstract `trait` definitions, the effect action system (`Effect::Action`), and Data Transfer Objects (DTOs). It has no knowledge of the final implementation.                                                                                     | `Rust`                                     |
+| **[`Mountain`][Mountain] ⛰️ (`Rust`)**                   | **The Native Backend.** A `Tauri` application that **implements** the traits from [`Common`][Common] 🧑🏻‍🏭. It manages native OS operations, hosts the `gRPC` server, manages the [`Cocoon`][Cocoon] 🦋 process, and communicates with the [`Wind`][Wind] 🍃 UI via `Tauri` IPC.                                                          | `Rust`, `Tauri`, `Tokio`, `tonic` (`gRPC`) |
+| **[`Cocoon`][Cocoon] 🦋 (`TypeScript`)**                 | **The Extension Host.** A single-process `Node.js` host for the vanilla VS Code `extensionHostProcess.js` compiled by [`Rest`][Rest] ⛱️. It uses `RPCProtocol`/`MainContext`/`ExtHostContext`; `MainContext` relays 565 methods to [`Mountain`][Mountain] ⛰️. It communicates with [`Mountain`][Mountain] over [Vine][Vine] 🌿 `gRPC`. | `TypeScript`, `Node.js`, `gRPC`            |
+| **[`Wind`][Wind] 🍃 and [`Sky`][Sky] 🌌 (`TypeScript`)** | **The UI Layer.** [`Wind`][Wind] is the renderer-side `Electron` → `Tauri` compatibility layer, route manifest and channel bridge; [`Sky`][Sky] renders ten shells from one shared CSP policy and bridges 182 `sky://` channels. [`Wind`][Wind] communicates with [`Mountain`][Mountain] ⛰️ via `Tauri` IPC.                           | `TypeScript`, `Astro`                      |
 
 ```mermaid
 graph TB
@@ -1000,7 +1023,8 @@ graph TB
 
 ## The Request Dispatcher 🚦
 
-- Requests arriving from either direction land in [`Mountain`][Mountain] ⛰️'s `Track` module.
+- Requests arriving from either direction land in [`Mountain`][Mountain] ⛰️'s
+  `Track` module.
 - The `Track` module turns a method name into a typed effect and hands it to the
   runtime.
 - Source:
@@ -1027,9 +1051,10 @@ pub mod Webview;
 
 ## The UI Bridge 🌉
 
-- On the webview side, [`Wind`][Wind] 🍃 substitutes its own transport for the `Electron`
-  IPC service `VS Code` expects.
-- Unmodified workbench code therefore reaches [`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋 and [`Mist`][Mist] 🌫️.
+- On the webview side, [`Wind`][Wind] 🍃 substitutes its own transport for the
+  `Electron` IPC service `VS Code` expects.
+- Unmodified workbench code therefore reaches [`Mountain`][Mountain] ⛰️,
+  [`Cocoon`][Cocoon] 🦋 and [`Mist`][Mist] 🌫️.
 - Source:
   [`Element/Wind/Source/Service/TauriMainProcessService.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/TauriMainProcessService.ts)
 
@@ -1058,25 +1083,30 @@ pub mod Webview;
 
 ## Workflow Index 📑
 
-1. **Application Startup and Handshake.** Launching [`Mountain`][Mountain] ⛰️, spawning
-   [`Cocoon`][Cocoon] 🦋, and reaching an initialized state for the UI and the extension
-   host.
-2. **Opening a File from the UI.** From a click in the explorer to [`Mountain`][Mountain] ⛰️
-   reading the file and [`Wind`][Wind] 🍃 rendering it in an editor.
-3. **Invoking a Language Feature (Hover Provider).** An extension in [`Cocoon`][Cocoon] 🦋
-   registers a feature, [`Mountain`][Mountain] ⛰️ orchestrates the request, and [`Wind`][Wind] 🍃 displays
-   the result.
-4. **Saving a File with Save Participants.** An extension in [`Cocoon`][Cocoon] 🦋 can modify
-   a file, for example to format it, before [`Mountain`][Mountain] ⛰️ writes it to disk.
-5. **Executing a Command from the Command Palette.** [`Mountain`][Mountain] ⛰️'s command
-   registry dispatches to a native `Rust` handler or to a proxied command in
-   [`Cocoon`][Cocoon] 🦋.
-6. **Creating and Interacting with a Webview Panel.** From [`Cocoon`][Cocoon] 🦋 requesting a
-   panel to [`Mountain`][Mountain] ⛰️ managing the native webview and proxying messages.
-7. **Creating and Interacting with an Integrated Terminal.** [`Mountain`][Mountain] ⛰️ spawns a
-   PTY process and streams its I/O to [`Wind`][Wind] 🍃 and [`Cocoon`][Cocoon] 🦋.
-8. **Source Control Management (SCM).** The built-in Git extension in [`Cocoon`][Cocoon] 🦋
-   runs native `git` commands through [`Mountain`][Mountain] ⛰️ and populates the SCM view.
+1. **Application Startup and Handshake.** Launching [`Mountain`][Mountain] ⛰️,
+   spawning [`Cocoon`][Cocoon] 🦋, and reaching an initialized state for the UI
+   and the extension host.
+2. **Opening a File from the UI.** From a click in the explorer to
+   [`Mountain`][Mountain] ⛰️ reading the file and [`Wind`][Wind] 🍃 rendering it
+   in an editor.
+3. **Invoking a Language Feature (Hover Provider).** An extension in
+   [`Cocoon`][Cocoon] 🦋 registers a feature, [`Mountain`][Mountain] ⛰️
+   orchestrates the request, and [`Wind`][Wind] 🍃 displays the result.
+4. **Saving a File with Save Participants.** An extension in
+   [`Cocoon`][Cocoon] 🦋 can modify a file, for example to format it, before
+   [`Mountain`][Mountain] ⛰️ writes it to disk.
+5. **Executing a Command from the Command Palette.** [`Mountain`][Mountain] ⛰️'s
+   command registry dispatches to a native `Rust` handler or to a proxied
+   command in [`Cocoon`][Cocoon] 🦋.
+6. **Creating and Interacting with a Webview Panel.** From [`Cocoon`][Cocoon] 🦋
+   requesting a panel to [`Mountain`][Mountain] ⛰️ managing the native webview
+   and proxying messages.
+7. **Creating and Interacting with an Integrated Terminal.**
+   [`Mountain`][Mountain] ⛰️ spawns a PTY process and streams its I/O to
+   [`Wind`][Wind] 🍃 and [`Cocoon`][Cocoon] 🦋.
+8. **Source Control Management (SCM).** The built-in Git extension in
+   [`Cocoon`][Cocoon] 🦋 runs native `git` commands through
+   [`Mountain`][Mountain] ⛰️ and populates the SCM view.
 9. **User Data Synchronization.** Syncing user settings: authentication, a
    remote fetch, a three-way merge, local application, and notifications.
 10. **Running Extension Tests.** A second, isolated instance runs tests, with
@@ -1111,11 +1141,13 @@ documentation.
 
 ## The [`Grove`][Grove] 🌳 Rust/WASM Extension Host
 
-- [`Grove`][Grove] 🌳 is the Rust/WebAssembly extension host for native extensions.
+- [`Grove`][Grove] 🌳 is the Rust/WebAssembly extension host for native
+  extensions.
 - It declares `Provides: ["extension-host"]` and runs extensions in a Wasmtime
   capability sandbox bounded by `WASMConfig` memory and execution limits.
-- [`Grove`][Grove] 🌳 is not a store; it is an extension host that complements [`Cocoon`][Cocoon] 🦋's
-  single-process Node host of vanilla VS Code `extensionHostProcess.js`.
+- [`Grove`][Grove] 🌳 is not a store; it is an extension host that complements
+  [`Cocoon`][Cocoon] 🦋's single-process Node host of vanilla VS Code
+  `extensionHostProcess.js`.
 - Source:
   [`Element/Grove/Configuration/Source/Assembly.rs`](https://github.com/CodeEditorLand/Grove/tree/Current/Configuration/Source/Assembly.rs)
 
@@ -1139,8 +1171,8 @@ Compositional::Element_Assembly! {
 
 > [!NOTE]
 >
-> [`Grove`][Grove] 🌳 complements [`Cocoon`][Cocoon] 🦋 rather than replacing it - the Node host stays
-> for extensions that need the `npm` ecosystem.
+> [`Grove`][Grove] 🌳 complements [`Cocoon`][Cocoon] 🦋 rather than replacing
+> it - the Node host stays for extensions that need the `npm` ecosystem.
 
 ---
 
@@ -1150,28 +1182,29 @@ Compositional::Element_Assembly! {
   component or library with a clear purpose.
 - All Elements are managed as Git submodules, allowing for independent
   development and versioning.
-- There is no `Output` Element; [`Rest`][Rest] ⛱️ owns the compiled `VS Code` tree.
+- There is no `Output` Element; [`Rest`][Rest] ⛱️ owns the compiled `VS Code`
+  tree.
 
-|     | Path                           | Component and Purpose                                                                                                                                                                                                                                                                                            |
-| --- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 🧑🏻‍🏭  | [`Element/Common`][Common]     | **The Abstract Core Library (`Rust`).** This is the architectural heart of the native backend. It contains no concrete logic, only `trait` definitions, the effect action system (`Effect::Action`), and shared Data Transfer Objects (DTOs). All other `Rust` components depend on it.                          |
-| 📣  | [`Element/Echo`][Echo]         | **The High-Performance Task Scheduler (`Rust`).** A complete `Rust` library that provides a structured concurrency runtime. It features a high-performance, work-stealing queue and is designed to be the core execution engine for all asynchronous tasks within [`Mountain`][Mountain] ⛰️.                                    |
-| 🔁  | [`Element/Exchange`][Exchange] | **The Element-Agnostic Export Plane (`Rust`).** Scans each Element's Composite assembly as source, projects `Composite::Vocabulary::Export::Export::Struct` records, resolves `Requires`/`Provides` and publishes the `Store::Interface::Export` family; never imports another Element.                          |
-| 🌿  | [`Element/Vine`][Vine]         | **The `gRPC` Protocol and Implementation.** This element contains the `.proto` file defining the `gRPC` contract between [`Mountain`][Mountain] ⛰️ and [`Cocoon`][Cocoon] 🦋. It also includes the code produced from that definition and the concrete `Rust` server/client implementations within the [`Mountain`][Mountain] and [`Cocoon`][Cocoon] projects.     |
-| ⛰️  | [`Element/Mountain`][Mountain] | **The Native Backend Application (`Rust`).** This is the main `Tauri` application. It **implements** the traits from [`Common`][Common] 🧑🏻‍🏭, manages the application window, orchestrates native OS operations, hosts the `gRPC` server, and manages the lifecycle of all sidecar processes.                                   |
-| 💻  | [`Editor`][Editor]             | **The `VS Code` Source Submodule.** Contains a pinned Microsoft `VS Code` source revision used by [`Rest`][Rest] ⛱️ to compile the tree consumed by [`Cocoon`][Cocoon] 🦋 and [`Sky`][Sky] 🌌.                                                                                                                                                     |
-| ⛱️  | [`Element/Rest`][Rest]         | **The Compiler and Compiled Tree Owner.** [`Rest`][Rest] compiles the VS Code tree consumed by [`Cocoon`][Cocoon] 🦋 (vanilla `extensionHostProcess.js`) and [`Sky`][Sky] 🌌 (workbench), and provides the OXC compiler/server pipeline.                                                                                                        |
-| 🦋  | [`Element/Cocoon`][Cocoon]     | **The `Node.js` Extension Host (`TypeScript`).** A single-process host for vanilla VS Code `extensionHostProcess.js` compiled by [`Rest`][Rest] ⛱️, using `RPCProtocol`/`MainContext`/`ExtHostContext` and [Vine][Vine] 🌿 `gRPC`.                                                                                                     |
-| 🍃  | [`Element/Wind`][Wind]         | **The UI Service Layer (`TypeScript`).** The renderer-side `Electron` → `Tauri` compatibility layer, route manifest (`Element/Wind/Source/Configuration/Route.ts`, `RouteCatalog.ts`) and channel bridge; runs in the `Tauri` webview and manages UI state.                                                      |
-| 🍩  | [`Element/Worker`][Worker]     | **Web Worker Implementations.** This element holds the source code for any dedicated web workers used by the [`Wind`][Wind] 🍃/[`Sky`][Sky] 🌌 frontend for computationally intensive tasks.                                                                                                                                          |
-| 🌌  | [`Element/Sky`][Sky]           | **The UI Component Layer (`Astro`).** Renders ten shells from one shared CSP policy (`Element/Sky/Source/Function/CSP.ts`), bridges 182 `sky://` channels, and consumes [`Wind`][Wind] 🍃's route manifest through `@codeeditorland/wind`.                                                                                  |
-| 🌫️  | [`Element/Mist`][Mist]         | **WebSocket Communication and Private DNS Catalog (`Rust`).** Handles WebSocket communication and serves the loopback-only `*.editor.land` DNS catalog so components find each other without the public internet.                                                                                                |
-| 💪🏻  | [`Element/Maintain`][Maintain] | **Tree Maintenance CLI (`Rust`).** 64 CLI verbs for policy/update, repository, format, codegen, template, documentation, release, knowledge, build/run and gates. Each Element's shell build entry point is its `prepublishOnly.sh`.                                                                             |
-| 🌳  | [`Element/Grove`][Grove]       | **The Rust/WASM Extension Host.** Provides `extension-host` with a Wasmtime capability sandbox for extensions compiled to WASM. It complements [Cocoon][Cocoon] 🦋's Node host and is not a store.                                                                                                                            |
-| 🪁  | [`Element/Air`][Air]           | **The Background Daemon (`Rust`).** Handles updates, downloads, crypto signing and file indexing off the editor's critical path.                                                                                                                                                                                 |
-| 📦  | [`Element/Cache`][Cache]       | **Process-Wide Caching Primitives (`Rust`).** An mmap cache for bundled static assets and a canonical-path cache for security gates.                                                                                                                                                                             |
-| 🚃  | [`Element/SideCar`][SideCar]   | **The Prebuilt `Node.js` Sidecar (`Rust`).** Ships the exact `Node.js` binary per target triple so [`Cocoon`][Cocoon] 🦋 never depends on a system install.                                                                                                                                                                   |
-| 💧  | [`Element/Water`][Water]       | **The `VS Code` Parity Ledger and Generator (`Rust`).** Records the API surfaces `VS Code` declares, what generation emitted and what a live run observed, then reports the remaining gap; emits [`Mountain`][Mountain] ⛰️'s `Configuration/Generated/Water/` tree and the [`Vine`][Vine] 🌿 and [`Cocoon`][Cocoon] 🦋 `Configuration/Generated` trees. |
+|     | Path                           | Component and Purpose                                                                                                                                                                                                                                                                                                                                          |
+| --- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🧑🏻‍🏭  | [`Element/Common`][Common]     | **The Abstract Core Library (`Rust`).** This is the architectural heart of the native backend. It contains no concrete logic, only `trait` definitions, the effect action system (`Effect::Action`), and shared Data Transfer Objects (DTOs). All other `Rust` components depend on it.                                                                        |
+| 📣  | [`Element/Echo`][Echo]         | **The High-Performance Task Scheduler (`Rust`).** A complete `Rust` library that provides a structured concurrency runtime. It features a high-performance, work-stealing queue and is designed to be the core execution engine for all asynchronous tasks within [`Mountain`][Mountain] ⛰️.                                                                   |
+| 🔁  | [`Element/Exchange`][Exchange] | **The Element-Agnostic Export Plane (`Rust`).** Scans each Element's Composite assembly as source, projects `Composite::Vocabulary::Export::Export::Struct` records, resolves `Requires`/`Provides` and publishes the `Store::Interface::Export` family; never imports another Element.                                                                        |
+| 🌿  | [`Element/Vine`][Vine]         | **The `gRPC` Protocol and Implementation.** This element contains the `.proto` file defining the `gRPC` contract between [`Mountain`][Mountain] ⛰️ and [`Cocoon`][Cocoon] 🦋. It also includes the code produced from that definition and the concrete `Rust` server/client implementations within the [`Mountain`][Mountain] and [`Cocoon`][Cocoon] projects. |
+| ⛰️  | [`Element/Mountain`][Mountain] | **The Native Backend Application (`Rust`).** This is the main `Tauri` application. It **implements** the traits from [`Common`][Common] 🧑🏻‍🏭, manages the application window, orchestrates native OS operations, hosts the `gRPC` server, and manages the lifecycle of all sidecar processes.                                                                    |
+| 💻  | [`Editor`][Editor]             | **The `VS Code` Source Submodule.** Contains a pinned Microsoft `VS Code` source revision used by [`Rest`][Rest] ⛱️ to compile the tree consumed by [`Cocoon`][Cocoon] 🦋 and [`Sky`][Sky] 🌌.                                                                                                                                                                 |
+| ⛱️  | [`Element/Rest`][Rest]         | **The Compiler and Compiled Tree Owner.** [`Rest`][Rest] compiles the VS Code tree consumed by [`Cocoon`][Cocoon] 🦋 (vanilla `extensionHostProcess.js`) and [`Sky`][Sky] 🌌 (workbench), and provides the OXC compiler/server pipeline.                                                                                                                       |
+| 🦋  | [`Element/Cocoon`][Cocoon]     | **The `Node.js` Extension Host (`TypeScript`).** A single-process host for vanilla VS Code `extensionHostProcess.js` compiled by [`Rest`][Rest] ⛱️, using `RPCProtocol`/`MainContext`/`ExtHostContext` and [Vine][Vine] 🌿 `gRPC`.                                                                                                                             |
+| 🍃  | [`Element/Wind`][Wind]         | **The UI Service Layer (`TypeScript`).** The renderer-side `Electron` → `Tauri` compatibility layer, route manifest (`Element/Wind/Source/Configuration/Route.ts`, `RouteCatalog.ts`) and channel bridge; runs in the `Tauri` webview and manages UI state.                                                                                                    |
+| 🍩  | [`Element/Worker`][Worker]     | **Web Worker Implementations.** This element holds the source code for any dedicated web workers used by the [`Wind`][Wind] 🍃/[`Sky`][Sky] 🌌 frontend for computationally intensive tasks.                                                                                                                                                                   |
+| 🌌  | [`Element/Sky`][Sky]           | **The UI Component Layer (`Astro`).** Renders ten shells from one shared CSP policy (`Element/Sky/Source/Function/CSP.ts`), bridges 182 `sky://` channels, and consumes [`Wind`][Wind] 🍃's route manifest through `@codeeditorland/wind`.                                                                                                                     |
+| 🌫️  | [`Element/Mist`][Mist]         | **WebSocket Communication and Private DNS Catalog (`Rust`).** Handles WebSocket communication and serves the loopback-only `*.editor.land` DNS catalog so components find each other without the public internet.                                                                                                                                              |
+| 💪🏻  | [`Element/Maintain`][Maintain] | **Tree Maintenance CLI (`Rust`).** 64 CLI verbs for policy/update, repository, format, codegen, template, documentation, release, knowledge, build/run and gates. Each Element's shell build entry point is its `prepublishOnly.sh`.                                                                                                                           |
+| 🌳  | [`Element/Grove`][Grove]       | **The Rust/WASM Extension Host.** Provides `extension-host` with a Wasmtime capability sandbox for extensions compiled to WASM. It complements [Cocoon][Cocoon] 🦋's Node host and is not a store.                                                                                                                                                             |
+| 🪁  | [`Element/Air`][Air]           | **The Background Daemon (`Rust`).** Handles updates, downloads, crypto signing and file indexing off the editor's critical path.                                                                                                                                                                                                                               |
+| 📦  | [`Element/Cache`][Cache]       | **Process-Wide Caching Primitives (`Rust`).** An mmap cache for bundled static assets and a canonical-path cache for security gates.                                                                                                                                                                                                                           |
+| 🚃  | [`Element/SideCar`][SideCar]   | **The Prebuilt `Node.js` Sidecar (`Rust`).** Ships the exact `Node.js` binary per target triple so [`Cocoon`][Cocoon] 🦋 never depends on a system install.                                                                                                                                                                                                    |
+| 💧  | [`Element/Water`][Water]       | **The `VS Code` Parity Ledger and Generator (`Rust`).** Records the API surfaces `VS Code` declares, what generation emitted and what a live run observed, then reports the remaining gap; emits [`Mountain`][Mountain] ⛰️'s `Configuration/Generated/Water/` tree and the [`Vine`][Vine] 🌿 and [`Cocoon`][Cocoon] 🦋 `Configuration/Generated` trees.        |
 
 ```mermaid
 graph TB
@@ -1225,8 +1258,9 @@ and
 
 [**`Mist`**][Mist] 🌫️
 
-- [`Mist`][Mist] 🌫️ also serves a private DNS catalog so [`Land`][Land] 🏞️'s components can find each
-  other on `*.editor.land` without touching the public internet.
+- [`Mist`][Mist] 🌫️ also serves a private DNS catalog so [`Land`][Land] 🏞️'s
+  components can find each other on `*.editor.land` without touching the public
+  internet.
 - Source:
   [`Element/Mist/Configuration/Source/Server.rs`](https://github.com/CodeEditorLand/Mist/tree/Current/Configuration/Source/Server.rs)
 
@@ -1383,8 +1417,8 @@ git clone --depth 2 --recurse-submodules --remote-submodules ssh://git@github.co
 > [!IMPORTANT]
 >
 > `Element` is itself a repository. Its `.gitmodules` registers all 17 Elements;
-> `Dependency/Microsoft/Dependency/.gitmodules` registers the vendored [`Editor`][Editor] 💻
-> source.
+> `Dependency/Microsoft/Dependency/.gitmodules` registers the vendored
+> [`Editor`][Editor] 💻 source.
 
 ---
 
@@ -1395,20 +1429,21 @@ git clone --depth 2 --recurse-submodules --remote-submodules ssh://git@github.co
 - With no `--Variant`, the default is [`Mountain`][Mountain] ⛰️.
 - `--Flavor` selects overlay sets (`RustOnly`, `NodeFirst`, `Full`, `Bundled`),
   joined by `+`.
-- Run the build from the [`Land`][Land] 🏞️ repository root after completing Step 1.
+- Run the build from the [`Land`][Land] 🏞️ repository root after completing
+  Step 1.
 
-| Variant                | Workbench / pack                   |
-| ---------------------- | ---------------------------------- |
-| `Browser`              | `Browser`                          |
-| `BrowserProxy`         | `BrowserProxy`                     |
-| `Electron`             | `Electron`                         |
-| [`Mountain`][Mountain] ⛰️             | [`Mountain`][Mountain]                         |
-| `Node`                 | `Browser` workbench in `Node`      |
-| `Bundled/Browser`      | `Browser` with the browser pack    |
-| `Bundled/Electron`     | `Electron` with the electron pack  |
-| `Bundled/Sessions`     | `Browser` with the sessions pack   |
-| `Bundled/Workbench`    | [`Mountain`][Mountain] ⛰️ with the workbench pack |
-| `Mountain/WebviewHost` | [`Mountain`][Mountain] ⛰️ webview host            |
+| Variant                   | Workbench / pack                                  |
+| ------------------------- | ------------------------------------------------- |
+| `Browser`                 | `Browser`                                         |
+| `BrowserProxy`            | `BrowserProxy`                                    |
+| `Electron`                | `Electron`                                        |
+| [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain]                            |
+| `Node`                    | `Browser` workbench in `Node`                     |
+| `Bundled/Browser`         | `Browser` with the browser pack                   |
+| `Bundled/Electron`        | `Electron` with the electron pack                 |
+| `Bundled/Sessions`        | `Browser` with the sessions pack                  |
+| `Bundled/Workbench`       | [`Mountain`][Mountain] ⛰️ with the workbench pack |
+| `Mountain/WebviewHost`    | [`Mountain`][Mountain] ⛰️ webview host            |
 
 **`Terminal`**
 
@@ -1515,7 +1550,7 @@ Target/release/Maintain Build --help
 | [**Microsoft Visual Studio Code**](https://github.com/microsoft/vscode)           | Open-sourced workbench UI and platform code, which provides the foundation for our user interface and extension host compatibility. |
 | [**Rust**](https://www.rust-lang.org/)                                            | The performance, safety and modern tooling that powers our entire native backend.                                                   |
 | [**Tokio**](https://tokio.rs/) and [**Tonic**](https://github.com/hyperium/tonic) | The asynchronous runtime and `gRPC` framework that are the backbone of our high-performance IPC.                                    |
-| [**Astro**](https://astro.build/)                                                 | A content-driven approach that allows us to build a fast and modern user interface for the [`Sky`][Sky] 🌌 component.                         |
+| [**Astro**](https://astro.build/)                                                 | A content-driven approach that allows us to build a fast and modern user interface for the [`Sky`][Sky] 🌌 component.               |
 | [**PNPM**](https://pnpm.io/)                                                      | Efficient and reliable management of our JavaScript dependencies.                                                                   |
 | and many many more...                                                             | <!-- TODO: Add a full list -->                                                                                                      |
 

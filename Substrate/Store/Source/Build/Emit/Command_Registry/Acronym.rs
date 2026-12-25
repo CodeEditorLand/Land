@@ -108,12 +108,18 @@ pub fn Fn(Name:&str) -> String {
 /// Whether the acronym occurrence ends at an identifier boundary.
 fn Valid(Bytes:&[u8], Index:usize, End:usize, Old:&str) -> bool {
 	if End == Bytes.len() {
-		return !(Old == "Os" && Index > 0 && Bytes[Index - 1].is_ascii_uppercase());
+		return !(Old == "Os"
+			&& Index > 0
+			&& Bytes[Index - 1].is_ascii_uppercase());
 	}
 
 	let Character = Bytes[End];
 
-	if Character == b'_' || Character == b'.' || Character.is_ascii_digit() || Character.is_ascii_uppercase() {
+	if Character == b'_'
+		|| Character == b'.'
+		|| Character.is_ascii_digit()
+		|| Character.is_ascii_uppercase()
+	{
 		return true;
 	}
 

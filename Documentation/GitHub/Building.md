@@ -1,13 +1,18 @@
 # Building Land
 
-Step-by-step instructions for building the [`Land`][Land] 🏞️ code editor from source.
-[`Land`][Land] 🏞️ is a 17-Element workspace: [`Air`][Air] 🪁, [`Cache`][Cache] 📦, [`Cocoon`][Cocoon] 🦋, [`Common`][Common] 🧑🏻‍🏭, [`Echo`][Echo] 📣,
-[`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Sky`][Sky] 🌌,
-[`Vine`][Vine] 🌿, [`Water`][Water] 💧, [`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩. [`Rest`][Rest] ⛱️ owns the compiled VS Code tree;
-[`Cocoon`][Cocoon] 🦋 is the default single-process `Node.js` host of the vanilla VS Code
-`extensionHostProcess.js`; [`Grove`][Grove] 🌳 is the `Rust`/`WASM` extension host;
-[`Maintain`][Maintain] 💪🏻 owns the `Rust` CLI that builds, updates, formats and maintains the
-tree. Telemetry is `OTLP`-only and development opt-in; [`Vine`][Vine] 🌿 gRPC is loopback
+Step-by-step instructions for building the [`Land`][Land] 🏞️ code editor from
+source. [`Land`][Land] 🏞️ is a 17-Element workspace: [`Air`][Air] 🪁,
+[`Cache`][Cache] 📦, [`Cocoon`][Cocoon] 🦋, [`Common`][Common] 🧑🏻‍🏭,
+[`Echo`][Echo] 📣, [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳,
+[`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️,
+[`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Sky`][Sky] 🌌, [`Vine`][Vine] 🌿,
+[`Water`][Water] 💧, [`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩.
+[`Rest`][Rest] ⛱️ owns the compiled VS Code tree; [`Cocoon`][Cocoon] 🦋 is the
+default single-process `Node.js` host of the vanilla VS Code
+`extensionHostProcess.js`; [`Grove`][Grove] 🌳 is the `Rust`/`WASM` extension
+host; [`Maintain`][Maintain] 💪🏻 owns the `Rust` CLI that builds, updates,
+formats and maintains the tree. Telemetry is `OTLP`-only and development opt-in;
+[`Vine`][Vine] 🌿 gRPC is loopback
 
 - token + optional TLS. Builds are single-Variant through
   `Maintain Build --Variant <name>` or `--Profile <name>`.
@@ -64,8 +69,9 @@ nvm use 24
 
 > [!NOTE]
 >
-> `Node.js` 24 is required to compile the `TypeScript` Elements ([`Cocoon`][Cocoon] 🦋,
-> [`Wind`][Wind] 🍃, [`Sky`][Sky] 🌌, [`Worker`][Worker] 🍩) and to run the `VS Code` submodule's own tooling. The
+> `Node.js` 24 is required to compile the `TypeScript` Elements
+> ([`Cocoon`][Cocoon] 🦋, [`Wind`][Wind] 🍃, [`Sky`][Sky] 🌌,
+> [`Worker`][Worker] 🍩) and to run the `VS Code` submodule's own tooling. The
 > pinned version is tracked in `Dependency/Microsoft/Dependency/Editor/.nvmrc`;
 > the repository root pins `24.22.3` in `.nvmrc`.
 
@@ -77,9 +83,9 @@ large platform-specific binaries for its test infrastructure:
 - `Electron` (~200 MB) - needed only for running integration tests
 - `Playwright` `Chromium` (~300 MB) - needed only for running integration tests
 
-Neither binary is needed for compiling, and the [`Land`][Land] 🏞️ build does not run
-`npm install` in the Editor submodule. Without the flags below, that separate
-`npm install` stalls indefinitely on the download.
+Neither binary is needed for compiling, and the [`Land`][Land] 🏞️ build does not
+run `npm install` in the Editor submodule. Without the flags below, that
+separate `npm install` stalls indefinitely on the download.
 
 Add to your shell profile (`~/.zshrc`, `~/.bashrc`, or equivalent) and reload:
 
@@ -97,20 +103,22 @@ source ~/.zshrc # or restart your terminal
 
 ## Build Overview 📋
 
-The [`Land`][Land] 🏞️ build is one `Maintain Build` invocation. Do NOT pull submodules
-recursively:
+The [`Land`][Land] 🏞️ build is one `Maintain Build` invocation. Do NOT pull
+submodules recursively:
 
 - Each submodule is managed independently on its own branch
 
 `Maintain Build` resolves the requested route, variant, profile and flavor,
 then:
 
-1. Compiles [`Wind`][Wind] 🍃 with `Rest Compile` and `tsc` so its IPC tables are current.
+1. Compiles [`Wind`][Wind] 🍃 with `Rest Compile` and `tsc` so its IPC tables
+   are current.
 2. Runs `Rest Server`, which compiles the vendored VS Code `src` tree with `OXC`
    into `Element/Rest/Target/Microsoft/VSCode`.
-3. Compiles [`Cocoon`][Cocoon] 🦋 (`Rest Compile` + `Rest Bundle`) when the route spawns the
-   extension host.
-4. Builds [`Sky`][Sky] 🌌 pages (`Maintain Pages`) and materializes the frontend.
+3. Compiles [`Cocoon`][Cocoon] 🦋 (`Rest Compile` + `Rest Bundle`) when the
+   route spawns the extension host.
+4. Builds [`Sky`][Sky] 🌌 pages (`Maintain Pages`) and materializes the
+   frontend.
 5. Builds [`Mountain`][Mountain] ⛰️ (Rust) and packages the `Tauri` application.
 
 ```mermaid
@@ -133,12 +141,13 @@ graph TB
 ## VS Code Source 📦
 
 The `VS Code` source is vendored as a `Git` submodule in
-`Dependency/Microsoft/Dependency/Editor`. [`Land`][Land] 🏞️ reads it as **source**:
-`Rest Server` compiles `Dependency/Microsoft/Dependency/Editor/src` with `OXC`
-in one process and places the result at `Element/Rest/Target/Microsoft/VSCode`
-(`out/vs/**`, `extensions/`, `extensions.manifest.json`, `product.json`,
-`package.json`, runtime `node_modules`, `node_modules.asar`, `serve.js`). No
-`npm install`, no `npm run compile`, and no pre-compiled `out/` are required.
+`Dependency/Microsoft/Dependency/Editor`. [`Land`][Land] 🏞️ reads it as
+**source**: `Rest Server` compiles `Dependency/Microsoft/Dependency/Editor/src`
+with `OXC` in one process and places the result at
+`Element/Rest/Target/Microsoft/VSCode` (`out/vs/**`, `extensions/`,
+`extensions.manifest.json`, `product.json`, `package.json`, runtime
+`node_modules`, `node_modules.asar`, `serve.js`). No `npm install`, no
+`npm run compile`, and no pre-compiled `out/` are required.
 
 The submodule must be present and pinned:
 
@@ -153,9 +162,10 @@ git clean -dfx
 
 > [!IMPORTANT]
 >
-> [`Cocoon`][Cocoon] 🦋 and [`Sky`][Sky] 🌌 consume the tree `Rest Server` places, and [`Rest`][Rest] ⛱️ owns that
-> tree. Without it, the application cannot locate
-> `vs/workbench/api/node/extensionHostProcess.js` or the workbench assets.
+> [`Cocoon`][Cocoon] 🦋 and [`Sky`][Sky] 🌌 consume the tree `Rest Server`
+> places, and [`Rest`][Rest] ⛱️ owns that tree. Without it, the application
+> cannot locate `vs/workbench/api/node/extensionHostProcess.js` or the workbench
+> assets.
 
 > [!NOTE]
 >
@@ -219,47 +229,47 @@ mapped onto **23 route presets** in
 names a preset; the preset fixes the `Shell`, `Workbench`, `ExtensionHost`,
 `Transport` and `Compile` dimensions.
 
-| Profile                   | Preset          |
-| ------------------------- | --------------- |
-| `bundler-preparation`     | `Bundled`       |
-| `debug`                   | `Sidecar`       |
-| `debug-bundled`           | `Bundled`       |
-| `debug-bundled-all`       | `Bundled`       |
-| `debug-browser-bundled`   | `WorkerBrowser` |
-| `debug-electron`          | `Electron`      |
-| `debug-electron-bundled`  | `Electron`      |
-| `debug-embedded`          | `Embedded`      |
-| `debug-headless`          | `Headless`      |
-| `debug-ipc`               | `IPC`           |
-| `debug-minimal`           | `Minimal`       |
-| `debug-mountain`          | `Sidecar`       |
-| `debug-remote`            | `Remote`        |
-| `debug-server`            | `Server`        |
-| `debug-sessions-bundled`  | `Bundled`       |
-| `debug-sidecar`           | `Sidecar`       |
-| `debug-sky`               | [`Sky`][Sky] 🌌           |
-| `debug-static`            | `Static`        |
-| `debug-vine-grpc`         | `VineGRPC`      |
-| `debug-vine-grpc-web`     | `VineGRPCWeb`   |
-| `debug-workbench-bundled` | `Bundled`       |
-| `debug-worker`            | [`Worker`][Worker] 🍩        |
-| `oxc-bundle`              | `Bundled`       |
-| `production`              | `Sidecar`       |
-| `production-bundled`      | `Bundled`       |
-| `production-embedded`     | `Embedded`      |
-| `production-headless`     | `Headless`      |
-| `production-ipc`          | `IPC`           |
-| `production-minimal`      | `Minimal`       |
-| `production-remote`       | `Remote`        |
-| `production-server`       | `Server`        |
-| `production-sidecar`      | `Sidecar`       |
-| `production-sky`          | [`Sky`][Sky] 🌌           |
-| `production-worker`       | [`Worker`][Worker] 🍩        |
-| `release`                 | `Sidecar`       |
-| `release-embedded`        | `Embedded`      |
-| `release-ipc`             | `IPC`           |
-| `swc-bundle`              | `Bundled`       |
-| `web-browser`             | `ServerBrowser` |
+| Profile                   | Preset                |
+| ------------------------- | --------------------- |
+| `bundler-preparation`     | `Bundled`             |
+| `debug`                   | `Sidecar`             |
+| `debug-bundled`           | `Bundled`             |
+| `debug-bundled-all`       | `Bundled`             |
+| `debug-browser-bundled`   | `WorkerBrowser`       |
+| `debug-electron`          | `Electron`            |
+| `debug-electron-bundled`  | `Electron`            |
+| `debug-embedded`          | `Embedded`            |
+| `debug-headless`          | `Headless`            |
+| `debug-ipc`               | `IPC`                 |
+| `debug-minimal`           | `Minimal`             |
+| `debug-mountain`          | `Sidecar`             |
+| `debug-remote`            | `Remote`              |
+| `debug-server`            | `Server`              |
+| `debug-sessions-bundled`  | `Bundled`             |
+| `debug-sidecar`           | `Sidecar`             |
+| `debug-sky`               | [`Sky`][Sky] 🌌       |
+| `debug-static`            | `Static`              |
+| `debug-vine-grpc`         | `VineGRPC`            |
+| `debug-vine-grpc-web`     | `VineGRPCWeb`         |
+| `debug-workbench-bundled` | `Bundled`             |
+| `debug-worker`            | [`Worker`][Worker] 🍩 |
+| `oxc-bundle`              | `Bundled`             |
+| `production`              | `Sidecar`             |
+| `production-bundled`      | `Bundled`             |
+| `production-embedded`     | `Embedded`            |
+| `production-headless`     | `Headless`            |
+| `production-ipc`          | `IPC`                 |
+| `production-minimal`      | `Minimal`             |
+| `production-remote`       | `Remote`              |
+| `production-server`       | `Server`              |
+| `production-sidecar`      | `Sidecar`             |
+| `production-sky`          | [`Sky`][Sky] 🌌       |
+| `production-worker`       | [`Worker`][Worker] 🍩 |
+| `release`                 | `Sidecar`             |
+| `release-embedded`        | `Embedded`            |
+| `release-ipc`             | `IPC`                 |
+| `swc-bundle`              | `Bundled`             |
+| `web-browser`             | `ServerBrowser`       |
 
 > The table above lists the 39 profiles authored in `Profiles.rs`. The generated
 > [`Build Manual`](../Manual/README.md) lists all 48, including the nine
@@ -303,18 +313,19 @@ with no feature set, it applies the shared defaults
 `NODE_OPTIONS=--max-old-space-size=8192`, `NODE_VERSION=22` and `RUST_LOG=info`.
 The build command comes from `build_commands` in `.vscode/land-config.json` (for
 example `pnpm tauri build`) or the profile kind's fallback; `Maintain Build`
-invokes it through the [`Maintain`][Maintain] 💪🏻 passthrough verb (`-- <command>`). Production
-overlays (`.env.Land.Production` and `.env.Land.Production.*`) are read when
-`NODE_ENV=production` or the profile name contains `release`.
+invokes it through the [`Maintain`][Maintain] 💪🏻 passthrough verb
+(`-- <command>`). Production overlays (`.env.Land.Production` and
+`.env.Land.Production.*`) are read when `NODE_ENV=production` or the profile
+name contains `release`.
 
 ---
 
 ## Environment Variables ⚙️
 
-[`Land`][Land] 🏞️ uses a multi-file `.env.Land*` system to control build and runtime
-behavior. The checked-in defaults are the `.Sample` files; local overrides are
-gitignored copies such as `.env.Land` and `.env.Land.Telemetry`. Copy
-`.env.Land.Sample` to `.env.Land` to customize your local environment.
+[`Land`][Land] 🏞️ uses a multi-file `.env.Land*` system to control build and
+runtime behavior. The checked-in defaults are the `.Sample` files; local
+overrides are gitignored copies such as `.env.Land` and `.env.Land.Telemetry`.
+Copy `.env.Land.Sample` to `.env.Land` to customize your local environment.
 
 The resolver reads, in order:
 
@@ -335,21 +346,21 @@ For a complete reference, see
 
 Common variables:
 
-| Variable                  | Default                 | Description                                                |
-| ------------------------- | ----------------------- | ---------------------------------------------------------- |
-| `ProductVersion`          | `1.118.0`               | [`Land`][Land] 🏞️ version and feature tier gate                       |
-| `Bundle`                  | `true`                  | Build-driver flag that triggers bundling                   |
-| `NetworkMountainPort`     | `50051`                 | `gRPC` port for [`Mountain`][Mountain] ⛰️ backend                         |
-| `NetworkCocoonPort`       | `50052`                 | `gRPC` port for [`Cocoon`][Cocoon] 🦋 extension host                    |
-| `TierFileSystem`          | `Layer2`                | Filesystem implementation tier                             |
-| `TierFileWatcher`         | `Layer4`                | File watching implementation tier                          |
-| `TierRemoteProcedureCall` | `gRPC`                  | `IPC` transport mechanism                                  |
-| `TierIPC`                 | [`Mountain`][Mountain] ⛰️              | `IPC` routing: [`Mountain`][Mountain] / `NodeDeferred` / `Node`        |
-| `Pipe`                    | `http://127.0.0.1:4318` | `OTLP` collector endpoint (`.env.Land.Telemetry`)          |
-| `Emit`                    | `false` (shipped)       | `OTLP` exporter toggle (`.env.Land.Telemetry`)             |
-| `Capture`                 | `false` (shipped)       | Master telemetry kill switch (`.env.Land.Telemetry`)       |
-| `Trace`                   | _(empty)_ (shipped)     | Span filter (`.env.Land.Telemetry`)                        |
-| `Record`                  | `0`                     | Persist [`Mountain`][Mountain] ⛰️ dev log to disk (`.env.Land.Telemetry`) |
+| Variable                  | Default                   | Description                                                               |
+| ------------------------- | ------------------------- | ------------------------------------------------------------------------- |
+| `ProductVersion`          | `1.118.0`                 | [`Land`][Land] 🏞️ version and feature tier gate                           |
+| `Bundle`                  | `true`                    | Build-driver flag that triggers bundling                                  |
+| `NetworkMountainPort`     | `50051`                   | `gRPC` port for [`Mountain`][Mountain] ⛰️ backend                         |
+| `NetworkCocoonPort`       | `50052`                   | `gRPC` port for [`Cocoon`][Cocoon] 🦋 extension host                      |
+| `TierFileSystem`          | `Layer2`                  | Filesystem implementation tier                                            |
+| `TierFileWatcher`         | `Layer4`                  | File watching implementation tier                                         |
+| `TierRemoteProcedureCall` | `gRPC`                    | `IPC` transport mechanism                                                 |
+| `TierIPC`                 | [`Mountain`][Mountain] ⛰️ | `IPC` routing: [`Mountain`][Mountain] / `NodeDeferred` / `Node`           |
+| `Pipe`                    | `http://127.0.0.1:4318`   | `OTLP` collector endpoint (`.env.Land.Telemetry`)                         |
+| `Emit`                    | `false` (shipped)         | `OTLP` exporter toggle (`.env.Land.Telemetry`)                            |
+| `Capture`                 | `false` (shipped)         | Master telemetry kill switch (`.env.Land.Telemetry`)                      |
+| `Trace`                   | _(empty)_ (shipped)       | Span filter (`.env.Land.Telemetry`)                                       |
+| `Record`                  | `0`                       | Persist [`Mountain`][Mountain] ⛰️ dev log to disk (`.env.Land.Telemetry`) |
 
 ---
 
@@ -395,8 +406,8 @@ development server.
 > [!NOTE]
 >
 > All debug profiles write to `Target/debug/`. The profile name affects what
-> environment variables are set and which [`Sky`][Sky] 🌌 assets are produced - not the
-> target directory name.
+> environment variables are set and which [`Sky`][Sky] 🌌 assets are produced -
+> not the target directory name.
 
 `Maintain Build` produces the platform bundles. Signing, notarization and the
 updater manifest are separate `Maintain Script` operations; they are not run
@@ -410,17 +421,17 @@ automatically by `Maintain Build` (see
 Each `Element` may have additional build details. Refer to the specific
 `README.md` for element-specific workflows:
 
-| Element    | Build Instructions                                                                                                                      |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| [`Air`][Air] 🪁      | [`Element/Air/README.md`](https://github.com/CodeEditorLand/Air/tree/Current/README.md) - Background daemon build & daemon lifecycle    |
-| [`Cocoon`][Cocoon] 🦋   | [`Element/Cocoon/README.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/README.md) - Extension host details                  |
-| [`Grove`][Grove] 🌳    | [`Element/Grove/README.md`](https://github.com/CodeEditorLand/Grove/tree/Current/README.md) - Native `Rust`/`WASM` extension host build |
+| Element                   | Build Instructions                                                                                                                      |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| [`Air`][Air] 🪁           | [`Element/Air/README.md`](https://github.com/CodeEditorLand/Air/tree/Current/README.md) - Background daemon build & daemon lifecycle    |
+| [`Cocoon`][Cocoon] 🦋     | [`Element/Cocoon/README.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/README.md) - Extension host details                  |
+| [`Grove`][Grove] 🌳       | [`Element/Grove/README.md`](https://github.com/CodeEditorLand/Grove/tree/Current/README.md) - Native `Rust`/`WASM` extension host build |
 | [`Maintain`][Maintain] 💪🏻 | [`Element/Maintain/README.md`](https://github.com/CodeEditorLand/Maintain/tree/Current/README.md) - CLI verbs and build orchestration   |
-| [`Mist`][Mist] 🌫️     | [`Element/Mist/README.md`](https://github.com/CodeEditorLand/Mist/tree/Current/README.md) - `DNS` server build & testing                |
-| [`Rest`][Rest] ⛱️     | [`Element/Rest/README.md`](https://github.com/CodeEditorLand/Rest/tree/Current/README.md) - `CLI` compiler usage                        |
-| [`SideCar`][SideCar] 🚃  | [`Element/SideCar/README.md`](https://github.com/CodeEditorLand/SideCar/tree/Current/README.md) - Download tool for runtime binaries    |
-| [`Sky`][Sky] 🌌      | [`Element/Sky/README.md`](https://github.com/CodeEditorLand/Sky/tree/Current/README.md) - `Astro` UI development                        |
-| [`Wind`][Wind] 🍃     | [`Element/Wind/README.md`](https://github.com/CodeEditorLand/Wind/tree/Current/README.md) - `Electron`→`Tauri` compatibility layer      |
+| [`Mist`][Mist] 🌫️         | [`Element/Mist/README.md`](https://github.com/CodeEditorLand/Mist/tree/Current/README.md) - `DNS` server build & testing                |
+| [`Rest`][Rest] ⛱️         | [`Element/Rest/README.md`](https://github.com/CodeEditorLand/Rest/tree/Current/README.md) - `CLI` compiler usage                        |
+| [`SideCar`][SideCar] 🚃   | [`Element/SideCar/README.md`](https://github.com/CodeEditorLand/SideCar/tree/Current/README.md) - Download tool for runtime binaries    |
+| [`Sky`][Sky] 🌌           | [`Element/Sky/README.md`](https://github.com/CodeEditorLand/Sky/tree/Current/README.md) - `Astro` UI development                        |
+| [`Wind`][Wind] 🍃         | [`Element/Wind/README.md`](https://github.com/CodeEditorLand/Wind/tree/Current/README.md) - `Electron`→`Tauri` compatibility layer      |
 
 ---
 
@@ -494,10 +505,11 @@ Then rebuild from the repository root with `Maintain Build --Variant Mountain`
 
 ### [`Rest`][Rest] ⛱️ binary not found 🔬
 
-The Element build scripts resolve [`Rest`][Rest] ⛱️ from `RestBinary`, then [`Rest`][Rest] ⛱️ on
-`PATH`, then the workspace `Target/debug` and `Target/release` binaries. The
-[`Rest`][Rest] ⛱️ package's own `Element/Rest/Configuration/Source/prepublishOnly.sh` also
-accepts `REST_BINARY_PATH`. Point it at the compiled binary when needed:
+The Element build scripts resolve [`Rest`][Rest] ⛱️ from `RestBinary`, then
+[`Rest`][Rest] ⛱️ on `PATH`, then the workspace `Target/debug` and
+`Target/release` binaries. The [`Rest`][Rest] ⛱️ package's own
+`Element/Rest/Configuration/Source/prepublishOnly.sh` also accepts
+`REST_BINARY_PATH`. Point it at the compiled binary when needed:
 
 ```sh
 export REST_BINARY_PATH=/path/to/Rest
@@ -515,15 +527,15 @@ outside single quotes with `file:line`. See
 
 If `NetworkMountainPort` or `NetworkCocoonPort` are already in use (from a
 previous run), kill the orphaned processes or change the port numbers in
-`.env.Land`. [`Cocoon`][Cocoon] 🦋 reads `MOUNTAIN_GRPC_PORT` and `COCOON_GRPC_PORT` at
-runtime, with defaults `50051` and `50052`.
+`.env.Land`. [`Cocoon`][Cocoon] 🦋 reads `MOUNTAIN_GRPC_PORT` and
+`COCOON_GRPC_PORT` at runtime, with defaults `50051` and `50052`.
 
 ### App crashes immediately on macOS (Permission denied / code signing) 🔬
 
 `Tauri`'s ad-hoc signature does not embed the entitlements from
 `Element/Mountain/Entitlements.plist`. Without the correct entitlements,
-[`Cocoon`][Cocoon] 🦋's `V8` `JIT` crashes, extension helpers fail to spawn, and file pickers
-silently do nothing.
+[`Cocoon`][Cocoon] 🦋's `V8` `JIT` crashes, extension helpers fail to spawn, and
+file pickers silently do nothing.
 
 Re-sign the `.app` after any `tauri build`:
 
@@ -586,10 +598,10 @@ Environment:
 - `binary.notarize.macos.password_env` names the variable that carries the Apple
   ID password; `Script Notarize` refuses when it is unset.
 - `binary.notarize.macos.key_path` names the App Store Connect `.p8` file
-  (resolved against the [Mountain][Mountain] ⛰️ directory when relative); `key_path`, `key_id`
-  and `issuer` must all be set together and the Apple-ID fields are then
-  ignored. `Script Notarize` refuses a partial API-key block or an absent key
-  file.
+  (resolved against the [Mountain][Mountain] ⛰️ directory when relative);
+  `key_path`, `key_id` and `issuer` must all be set together and the Apple-ID
+  fields are then ignored. `Script Notarize` refuses a partial API-key block or
+  an absent key file.
 - `TAURI_SIGNING_PRIVATE_KEY` or `TAURI_SIGNING_PRIVATE_KEY_PATH` (and the
   optional `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`) is required when an updater
   artefact has no `.sig`; `Script Updater` refuses rather than writing a
@@ -645,8 +657,8 @@ updater step reads the product version from `Element/Mountain/tauri.conf.json`.
    `latest.json`, every artefact and every `.sig` locally. Remote upload
    (`GitHub Releases`, `S3`, a `CDN`) remains the release pipeline's step;
    [`Maintain`][Maintain] 💪🏻 performs no network upload.
-6. The in-app updater ([Air][Air] 🪁) reads the manifest, verifies the published SHA-256
-   when present, and verifies the Ed25519 package signature against
+6. The in-app updater ([Air][Air] 🪁) reads the manifest, verifies the published
+   SHA-256 when present, and verifies the Ed25519 package signature against
    `LAND_UPDATE_PUBLIC_KEY` (a signed package fails closed when that key is
    unset; an unsigned manifest skips signature verification).
 

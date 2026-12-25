@@ -1,9 +1,11 @@
 # OpenTelemetry - Integration Pattern
 
-[`Land`][Land] 🏞️ integrates OpenTelemetry by emitting `OTLP` JSON directly from each
-layer. There is no OpenTelemetry SDK dependency: [`Mountain`][Mountain] ⛰️ (`Rust`), [`Cocoon`][Cocoon] 🦋
-(`Node`), the renderer ([`Sky`][Sky] 🌌/[`Wind`][Wind] 🍃) and [`Worker`][Worker] 🍩 each post a `resourceSpans`
-document to the `Pipe` collector. Span timestamps are Unix-epoch nanoseconds.
+[`Land`][Land] 🏞️ integrates OpenTelemetry by emitting `OTLP` JSON directly from
+each layer. There is no OpenTelemetry SDK dependency: [`Mountain`][Mountain] ⛰️
+(`Rust`), [`Cocoon`][Cocoon] 🦋 (`Node`), the renderer
+([`Sky`][Sky] 🌌/[`Wind`][Wind] 🍃) and [`Worker`][Worker] 🍩 each post a
+`resourceSpans` document to the `Pipe` collector. Span timestamps are Unix-epoch
+nanoseconds.
 
 > [!IMPORTANT]
 >
@@ -219,8 +221,8 @@ if (import.meta.env.DEV && OTLPPipeEnabled) {
 }
 ```
 
-[`Wind`][Wind] 🍃 emits `land:*` performance marks that this bridge observes in the same
-renderer context.
+[`Wind`][Wind] 🍃 emits `land:*` performance marks that this bridge observes in
+the same renderer context.
 
 ### Worker (Service Worker) ⚙️
 
@@ -265,12 +267,12 @@ false, or when `Pipe` is empty.
 Each tier mints one trace ID for its process, page or worker and reuses it for
 every span it emits.
 
-| Tier                                          | Trace ID                                                                                        | Span ID                     | Parent span                              |
-| --------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------- | ---------------------------------------- |
+| Tier                                                                                                        | Trace ID                                                                                        | Span ID                     | Parent span                              |
+| ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------- | ---------------------------------------- |
 | [`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁, [`Rest`][Rest] ⛱️, [`Grove`][Grove] 🌳, [`SideCar`][SideCar] 🚃 | `Runtime::Identity::Trace::Fn` (`Substrate/Console/Source/Telemetry/Runtime/Identity/Trace.rs`) | `Identity::Clock::Next::Fn` | `Identity::Session::Fn` (`parentSpanId`) |
-| [`Cocoon`][Cocoon] 🦋                                      | `TraceIdentifier` (`Element/Cocoon/Source/Telemetry/OTLPBridge/Function/TraceIdentifier.ts`)    | `RandomHex(8)`              | none                                     |
-| [`Sky`][Sky] 🌌                                         | `TraceID` in `Element/Sky/Source/Workbench/Electron/OTELBridge.ts`                              | `MakeSpanID()`              | none                                     |
-| [`Worker`][Worker] 🍩                                      | `TraceIdentifier` (`Element/Worker/Source/Telemetry/Bridge/TraceIdentifier.ts`)                 | `RandomHex(8)`              | none                                     |
+| [`Cocoon`][Cocoon] 🦋                                                                                       | `TraceIdentifier` (`Element/Cocoon/Source/Telemetry/OTLPBridge/Function/TraceIdentifier.ts`)    | `RandomHex(8)`              | none                                     |
+| [`Sky`][Sky] 🌌                                                                                             | `TraceID` in `Element/Sky/Source/Workbench/Electron/OTELBridge.ts`                              | `MakeSpanID()`              | none                                     |
+| [`Worker`][Worker] 🍩                                                                                       | `TraceIdentifier` (`Element/Worker/Source/Telemetry/Bridge/TraceIdentifier.ts`)                 | `RandomHex(8)`              | none                                     |
 
 `Common::Telemetry::EmitOTLPSpan::Span::Fn` delegates to `Console::Telemetry`,
 so all spans emitted by a `Rust` sidecar share the Console process trace ID and
@@ -305,11 +307,13 @@ Point events are zero-duration spans: `otel_event!`,
 `CaptureSpan(Name, Now, Now, Attributes)`, `CaptureEvent` and
 `Common::Telemetry::Capture::Event::Fn`.
 
-- No batching, queueing, retry or flush on exit. [`Cocoon`][Cocoon] 🦋's HTTP timeout is 200
-  ms; [`Sky`][Sky] 🌌 flushes on a 2000 ms timer and on `visibilitychange`; a failed
-  collector disables export for that process or page.
-- [`Mountain`][Mountain] ⛰️'s `Trace` filter applies to `otel_span!`/`otel_event!`;
-  `EmitOTLPSpan` checks only debug assertions, `Capture` and `Emit`.
+- No batching, queueing, retry or flush on exit. [`Cocoon`][Cocoon] 🦋's HTTP
+  timeout is 200 ms; [`Sky`][Sky] 🌌 flushes on a 2000 ms timer and on
+  `visibilitychange`; a failed collector disables export for that process or
+  page.
+- [`Mountain`][Mountain] ⛰️'s `Trace` filter applies to
+  `otel_span!`/`otel_event!`; `EmitOTLPSpan` checks only debug assertions,
+  `Capture` and `Emit`.
 - The `Telemetry` Cargo feature is opt-in in `Element/Mountain/Cargo.toml`;
   without it, `otel_span!`/`otel_event!` compile to nothing.
 - [`Mountain`][Mountain] ⛰️'s `EmitOTLPSpan` does not consult `Trace`.

@@ -14,7 +14,8 @@
 			<h3 align="left">
 				<a href="https://editor.land" target="_blank">
 					Land
-				</a>&#x2001;🏞️
+				</a>
+				&#x2001;🏞️
 			</h3>
 		</td>
 	</tr>
@@ -49,8 +50,8 @@ OS-specific resolution for every per-bundle, OS-managed, and temp-directory path
 What the resolution rule does:
 
 - It maps a single logical path request onto the correct OS-native directory.
-- No call site in [`Land`][Land] 🏞️ ever hard-codes `~/Library`, `~/.local/share`, or
-  `%APPDATA%`.
+- No call site in [`Land`][Land] 🏞️ ever hard-codes `~/Library`,
+  `~/.local/share`, or `%APPDATA%`.
 
 All per-bundle paths flow through `Tauri`'s `PathResolver`, which delegates to
 the `dirs` crate. Three helpers do almost all the work.
@@ -110,8 +111,8 @@ graph TB
 >
 > `AppDataPrefix` scans the macOS app-support root for a `land.editor.*mountain`
 > directory. On Linux and Windows that macOS-style base directory is normally
-> absent, so the lookup resolves `None` and the [Mountain][Mountain] ⛰️ dev log uses the
-> `<tmp>/land-editor-logs` fallback there.
+> absent, so the lookup resolves `None` and the [Mountain][Mountain] ⛰️ dev log
+> uses the `<tmp>/land-editor-logs` fallback there.
 
 ---
 
@@ -156,7 +157,8 @@ What the macOS layout does:
 | `~/Library/Caches/<bundle>/`                                                       | `app_cache_dir` | `Tauri` runtime plus webview asset caches                                                                                              | 200+ MB after a few sessions. Not pruned by the app.                                                          |
 | `~/Library/Logs/<bundle>/`                                                         | `app_log_dir`   | `Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/ExtensionHost/ConstructExtensionHostInitializationData.rs` | Extension-host logs (`logsLocation`).                                                                         |
 
-Producers above resolve to the following files in the [`Mountain`][Mountain] ⛰️ Element:
+Producers above resolve to the following files in the [`Mountain`][Mountain] ⛰️
+Element:
 
 - [`Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/Identity/GetOrGenerateMachineID.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/ProcessManagement/InitializationData/Identity/GetOrGenerateMachineID.rs)
 - [`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Dirs/Resolve.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Binary/Main/AppLifecycle/Dirs/Resolve.rs)
@@ -205,7 +207,7 @@ directory.
 | Path                                                          | Producer                                                                                                    | Lifetime                                                                                                                                                                       |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `$TMPDIR/land-zsh-integration-<pid>/.zshrc`                   | `Element/Mountain/Configuration/Source/Environment/Runtime/Terminal/Computation/Compute.rs`                 | Per integrated-terminal zsh launch. Process-scoped name, but the file lingers after the shell exits. macOS sweeps `$TMPDIR` infrequently; the user accumulates one per launch. |
-| `$TMPDIR/land-exthost-<stamp>-<prefix>.sock`                  | `Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Launch/BuildCocoonEnvironment.rs` | Per [Cocoon][Cocoon] 🦋 session on Unix; the Windows equivalent is a named pipe. Removed when [Cocoon][Cocoon] cleans up its listener.                                                                |
+| `$TMPDIR/land-exthost-<stamp>-<prefix>.sock`                  | `Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Launch/BuildCocoonEnvironment.rs` | Per [Cocoon][Cocoon] 🦋 session on Unix; the Windows equivalent is a named pipe. Removed when [Cocoon][Cocoon] cleans up its listener.                                         |
 | `$TMPDIR/land-exthost-storage/`, `$TMPDIR/land-exthost-logs/` | `Element/Cocoon/Source/Protocol/InitData/Function/Product/BuildInitData.ts`                                 | Fallback only, when `LAND_INIT_DATA_FILE` is absent.                                                                                                                           |
 | `$TMPDIR/land-editor-logs/<stamp>/`                           | `Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs`                  | Fallback only, when `AppDataPrefix::Fn()` resolves no bundle identifier.                                                                                                       |
 
@@ -271,8 +273,8 @@ XDG_DATA_HOME=~/.local/share ls ~/.local/share/<bundle>/logs/
 > [!NOTE]
 >
 > `AppDataPrefix` scans the macOS app-support path, so in normal Linux use the
-> [Mountain][Mountain] ⛰️ dev log lands at `/tmp/land-editor-logs/<stamp>/Mountain.dev.log`
-> unless `TMPDIR` overrides it.
+> [Mountain][Mountain] ⛰️ dev log lands at
+> `/tmp/land-editor-logs/<stamp>/Mountain.dev.log` unless `TMPDIR` overrides it.
 
 ### OS-managed paths (Linux) 🔒
 
@@ -282,11 +284,11 @@ What these paths do:
 - That state covers WebKitGTK storage, dconf window state, and coredumps.
 - [`Land`][Land] 🏞️ reads about them but never manages them.
 
-| Path                               | Owner                      | Purpose                                                                                                    |
-| ---------------------------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `~/.local/share/<bundle>/`         | WebKitGTK, `Tauri` default | Webview localStorage / IndexedDB. Layout matches `app_data_dir` and lives inside the same per-bundle tree. |
-| `~/.config/<bundle>/dconf` if used | GNOME settings backend     | `Tauri` does not write here today, but some Linux desktops persist window state via dconf.                 |
-| Crash reports                      | systemd-coredump / apport  | Vary by distro, such as `~/.cache/abrt/` or `/var/lib/systemd/coredump/`. Not [`Land`][Land] 🏞️-controlled.           |
+| Path                               | Owner                      | Purpose                                                                                                     |
+| ---------------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `~/.local/share/<bundle>/`         | WebKitGTK, `Tauri` default | Webview localStorage / IndexedDB. Layout matches `app_data_dir` and lives inside the same per-bundle tree.  |
+| `~/.config/<bundle>/dconf` if used | GNOME settings backend     | `Tauri` does not write here today, but some Linux desktops persist window state via dconf.                  |
+| Crash reports                      | systemd-coredump / apport  | Vary by distro, such as `~/.cache/abrt/` or `/var/lib/systemd/coredump/`. Not [`Land`][Land] 🏞️-controlled. |
 
 ### Temp-dir writes (Linux) 🧹
 
@@ -300,9 +302,9 @@ What the temp-dir writes do:
 | Path                                                    | Producer                                                                                                    | Note                                                                          |
 | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | `/tmp/land-zsh-integration-<pid>/.zshrc`                | `Element/Mountain/Configuration/Source/Environment/Runtime/Terminal/Computation/Compute.rs`                 | systemd-tmpfiles sweeps `/tmp` on boot, so leakage is less severe than macOS. |
-| `/tmp/land-exthost-<stamp>-<prefix>.sock`               | `Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Launch/BuildCocoonEnvironment.rs` | Per-session Unix socket; removed on [Cocoon][Cocoon] 🦋 cleanup.                           |
+| `/tmp/land-exthost-<stamp>-<prefix>.sock`               | `Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Launch/BuildCocoonEnvironment.rs` | Per-session Unix socket; removed on [Cocoon][Cocoon] 🦋 cleanup.              |
 | `/tmp/land-exthost-storage/`, `/tmp/land-exthost-logs/` | `Element/Cocoon/Source/Protocol/InitData/Function/Product/BuildInitData.ts`                                 | Fallback only when `LAND_INIT_DATA_FILE` is absent.                           |
-| `/tmp/land-editor-logs/<stamp>/`                        | `Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs`                  | Fallback for the [Mountain][Mountain] ⛰️ dev log.                                            |
+| `/tmp/land-editor-logs/<stamp>/`                        | `Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs`                  | Fallback for the [Mountain][Mountain] ⛰️ dev log.                             |
 
 ---
 
@@ -337,8 +339,9 @@ What the Windows layout does:
 
 > [!NOTE]
 >
-> `AppDataPrefix` scans the macOS app-support root only. On Windows the [Mountain][Mountain] ⛰️
-> dev log uses `%TEMP%\land-editor-logs\<stamp>\Mountain.dev.log`.
+> `AppDataPrefix` scans the macOS app-support root only. On Windows the
+> [Mountain][Mountain] ⛰️ dev log uses
+> `%TEMP%\land-editor-logs\<stamp>\Mountain.dev.log`.
 
 ### OS-managed paths (Windows) 🔒
 
@@ -368,7 +371,7 @@ What the temp-dir writes do:
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | `%TEMP%\land-zsh-integration-<pid>\.zshrc`                  | `Element/Mountain/Configuration/Source/Environment/Runtime/Terminal/Computation/Compute.rs` | No-op on Windows in practice; the zsh-integration path only triggers when the user opens a zsh shell. |
 | `%TEMP%\land-exthost-storage\`, `%TEMP%\land-exthost-logs\` | `Element/Cocoon/Source/Protocol/InitData/Function/Product/BuildInitData.ts`                 | Fallback only when `LAND_INIT_DATA_FILE` is absent.                                                   |
-| `%TEMP%\land-editor-logs\<stamp>\`                          | `Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs`  | Fallback for the [Mountain][Mountain] ⛰️ dev log.                                                                    |
+| `%TEMP%\land-editor-logs\<stamp>\`                          | `Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs`  | Fallback for the [Mountain][Mountain] ⛰️ dev log.                                                     |
 
 ---
 
@@ -411,9 +414,9 @@ pre-creates the enabled entries from
 | `~/.claude/agents/`  | `/Users/<user>/.claude/agents/`  | `/home/<user>/.claude/agents/`  | `C:\Users\<user>\.claude\agents\`  |
 | `~/.copilot/agents/` | `/Users/<user>/.copilot/agents/` | `/home/<user>/.copilot/agents/` | `C:\Users\<user>\.copilot\agents\` |
 
-[`Land`][Land] 🏞️ does not write to either path; it only runs `mkdir -p`. The `Create` flag
-on each row is gated by the `AgentClaude` and `AgentCopilot` toggles in
-`Common::Agent::Directory`. Candidate for tier-gating: see
+[`Land`][Land] 🏞️ does not write to either path; it only runs `mkdir -p`. The
+`Create` flag on each row is gated by the `AgentClaude` and `AgentCopilot`
+toggles in `Common::Agent::Directory`. Candidate for tier-gating: see
 [section G of `Encapsulation.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Encapsulation.md).
 
 `Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Dirs/Resolve.rs`:

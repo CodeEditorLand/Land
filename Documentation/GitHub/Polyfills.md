@@ -1,20 +1,25 @@
 # Polyfills and Compatibility Shims
 
 This document catalogues every polyfill, shim, and compatibility layer that
-enables the `VS Code` workbench and extension host to function inside [`Land`][Land] 🏞️'s
-`Tauri` WebView and `Node.js` sidecar architecture. These layers translate
-`Electron` and `Node.js` APIs into their `Tauri` and `Rust` equivalents without
-modifying upstream `VS Code` source code.
+enables the `VS Code` workbench and extension host to function inside
+[`Land`][Land] 🏞️'s `Tauri` WebView and `Node.js` sidecar architecture. These
+layers translate `Electron` and `Node.js` APIs into their `Tauri` and `Rust`
+equivalents without modifying upstream `VS Code` source code.
 
-[`Land`][Land] 🏞️ is built from 17 Elements: [`Air`][Air] 🪁, [`Cache`][Cache] 📦, [`Cocoon`][Cocoon] 🦋, [`Common`][Common] 🧑🏻‍🏭, [`Echo`][Echo] 📣,
-[`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Sky`][Sky] 🌌,
-[`Vine`][Vine] 🌿, [`Water`][Water] 💧, [`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩. [`Rest`][Rest] ⛱️ owns the compiled `VS Code` tree
-and its shell polyfills; [`Wind`][Wind] 🍃 owns the preload and shim layer; [`Sky`][Sky] 🌌 owns the
-workbench shells, the shared `CSP.ts`, and `SkyBridge`; [`Cocoon`][Cocoon] 🦋 hosts the
-vanilla extension host in-process; [`Grove`][Grove] 🌳 is the `Rust`/`WASM` extension host;
-[`Mountain`][Mountain] ⛰️ is the `Tauri` backend; [`Water`][Water] 💧 generates the shared trees; and
-[`Maintain`][Maintain] 💪🏻 provides the `Rust` CLI verbs. Telemetry is `OTLP`-only and a
-development opt-in; [`Vine`][Vine] 🌿 gRPC is loopback with a token and optional `TLS`;
+[`Land`][Land] 🏞️ is built from 17 Elements: [`Air`][Air] 🪁,
+[`Cache`][Cache] 📦, [`Cocoon`][Cocoon] 🦋, [`Common`][Common] 🧑🏻‍🏭,
+[`Echo`][Echo] 📣, [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳,
+[`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️,
+[`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Sky`][Sky] 🌌, [`Vine`][Vine] 🌿,
+[`Water`][Water] 💧, [`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩.
+[`Rest`][Rest] ⛱️ owns the compiled `VS Code` tree and its shell polyfills;
+[`Wind`][Wind] 🍃 owns the preload and shim layer; [`Sky`][Sky] 🌌 owns the
+workbench shells, the shared `CSP.ts`, and `SkyBridge`; [`Cocoon`][Cocoon] 🦋
+hosts the vanilla extension host in-process; [`Grove`][Grove] 🌳 is the
+`Rust`/`WASM` extension host; [`Mountain`][Mountain] ⛰️ is the `Tauri` backend;
+[`Water`][Water] 💧 generates the shared trees; and [`Maintain`][Maintain] 💪🏻
+provides the `Rust` CLI verbs. Telemetry is `OTLP`-only and a development
+opt-in; [`Vine`][Vine] 🌿 gRPC is loopback with a token and optional `TLS`;
 `Maintain Build` selects a `--Profile <name>` (for example `debug`,
 `debug-electron`, `production`, `release`, `web-browser`, `bundler-preparation`,
 `oxc-bundle`, `swc-bundle`, and route profiles such as `debug-electron-bundled`)
@@ -80,7 +85,7 @@ The `Preload` shim defines the following global replacements:
 | `process.cwd()`             | `VSCODE_CWD`, falling back to `appRoot`                                                                                   | `ResolveConfiguration` and `CreateProcess`                                                                                                                                                                                 |
 | `process.argv`              | Empty array                                                                                                               | `CreateProcess`                                                                                                                                                                                                            |
 | `process.nextTick()`        | Browser microtask/timer implementation                                                                                    | `CreateProcess`                                                                                                                                                                                                            |
-| `webFrame` (`Electron`)     | Zoom cache with `window:setZoom` / `window:getZoom`                                                                       | `Install.ts`; writes the `--zoom-level` CSS custom property and forwards to [`Mountain`][Mountain] ⛰️                                                                                                                                     |
+| `webFrame` (`Electron`)     | Zoom cache with `window:setZoom` / `window:getZoom`                                                                       | `Install.ts`; writes the `--zoom-level` CSS custom property and forwards to [`Mountain`][Mountain] ⛰️                                                                                                                      |
 | `webUtils.getPathForFile`   | Host path from `tauri://drag-drop`, else `file://<name>`                                                                  | `PathForFile` in `Element/Wind/Source/Function/Install/Function/PathForFile.ts`                                                                                                                                            |
 | `ipcMessagePort.acquire`    | Extension-host `MessageChannel` handshake                                                                                 | `Install.ts`; posts the port under the nonce and answers Ready/Initialized                                                                                                                                                 |
 
@@ -98,9 +103,9 @@ The `Preload` shim defines the following global replacements:
 [Preload] skipped non-Tauri host
 ```
 
-This diagnostic is visible in [`Mountain`][Mountain] ⛰️'s `dev-log` when `Trace=preload-shim`
-is set. It confirms the shim is active in the real `WebView` (not an `Astro`
-`SSR` pass where `window` is a `Node.js` polyfill).
+This diagnostic is visible in [`Mountain`][Mountain] ⛰️'s `dev-log` when
+`Trace=preload-shim` is set. It confirms the shim is active in the real
+`WebView` (not an `Astro` `SSR` pass where `window` is a `Node.js` polyfill).
 
 ---
 
@@ -119,10 +124,10 @@ internal message channel system. It is composed of focused sub-modules in the
   (`sky://comments/threads-changed`, `ICommentService`)
 - `InstallDebug.ts` - debug breakpoint gutter sync
   (`sky://debug/addBreakpoints`)
-- `InstallDeadChannelListeners.ts` - [Sky][Sky] 🌌 listeners for [Mountain][Mountain] ⛰️ channels that
-  have no dedicated installer (configuration reload, extension refresh, security
-  notices, status bar, terminal pids, tree-view UI state, workspace trust,
-  window maximize)
+- `InstallDeadChannelListeners.ts` - [Sky][Sky] 🌌 listeners for
+  [Mountain][Mountain] ⛰️ channels that have no dedicated installer
+  (configuration reload, extension refresh, security notices, status bar,
+  terminal pids, tree-view UI state, workspace trust, window maximize)
 - `InstallDiagnostics.ts` - language diagnostics relay to `Monaco`
 - `InstallEditorAndOutput.ts` - `sky://workspace/applyEdit`, `save`, `saveAll`,
   `saveAs`, and output-channel channels (`create`, `append`, `clear`, `replace`,
@@ -164,8 +169,8 @@ It translates events between two systems:
 
 ### Event Translation 📊
 
-| `sky://` Channel                             | VS Code Workbench Effect                       | Direction                 |
-| -------------------------------------------- | ---------------------------------------------- | ------------------------- |
+| `sky://` Channel                             | VS Code Workbench Effect                       | Direction                                |
+| -------------------------------------------- | ---------------------------------------------- | ---------------------------------------- |
 | `sky://configuration/changed`                | `IConfigurationService.reloadConfiguration`    | [`Mountain`][Mountain] ⛰️ -> `Workbench` |
 | `sky://extensions/installed` / `uninstalled` | `workbench.extensions.action.refreshExtension` | [`Mountain`][Mountain] ⛰️ -> `Workbench` |
 | `sky://security/incident`                    | `INotificationService.error` / `warn` / `info` | [`Mountain`][Mountain] ⛰️ -> `Workbench` |
@@ -214,12 +219,12 @@ flowchart TD
 
 ## [Cocoon][Cocoon] 🦋 Initialization Prelude 🚀
 
-[`Cocoon`][Cocoon] 🦋 is the `Node.js` host of the vanilla `VS Code` extension host; its
-default `CocoonInProcess` plan is single-process. Its composition root is
-`Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts`; it imports
-`extensionHostProcess.js` from [`Rest`][Rest] ⛱️ in-process and speaks the vanilla
-`RPCProtocol` / `MainContext` / `ExtHostContext` protocol. No separate `vscode`
-shim is installed.
+[`Cocoon`][Cocoon] 🦋 is the `Node.js` host of the vanilla `VS Code` extension
+host; its default `CocoonInProcess` plan is single-process. Its composition root
+is `Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts`; it imports
+`extensionHostProcess.js` from [`Rest`][Rest] ⛱️ in-process and speaks the
+vanilla `RPCProtocol` / `MainContext` / `ExtHostContext` protocol. No separate
+`vscode` shim is installed.
 
 ### Prelude Sequence 🚀
 
@@ -291,20 +296,21 @@ transport plan.
 
 ## [Rest][Rest] ⛱️ Transform Pipeline 🔧
 
-[`Rest`][Rest] ⛱️ compiles the pinned `VS Code` source tree with `OXC` in one `Rust`
-process and applies its transforms during compilation; [`Rest`][Rest] ⛱️ owns the compiled
-tree and the build entry hands work to `Rest Server`. `Server::Fn` compiles the
-dependency `src` tree into `out/`, then runs the carry, transform, generate,
-place, manifest and extension phases in order before swapping the staged tree
-into the final target.
+[`Rest`][Rest] ⛱️ compiles the pinned `VS Code` source tree with `OXC` in one
+`Rust` process and applies its transforms during compilation; [`Rest`][Rest] ⛱️
+owns the compiled tree and the build entry hands work to `Rest Server`.
+`Server::Fn` compiles the dependency `src` tree into `out/`, then runs the
+carry, transform, generate, place, manifest and extension phases in order before
+swapping the staged tree into the final target.
 
 `Rewrite` owns the concrete polyfill contracts:
 `Element/Rest/Configuration/Source/Rewrite/Polyfill/FileProtocol.ts` routes
 `vscode-file://`, `vscode-userdata://`, `vscode-resource://` and
-`vscode-remote://` to [Mountain][Mountain] ⛰️'s `file:read` / `file:write` / `extensions:get`
-handlers; `Element/Rest/Configuration/Source/Rewrite/Polyfill/IPCRenderer.ts`
-installs the `window.vscode.ipcRenderer` and `window.__IPC_RENDERER__` shims
-with Tauri listeners and event mapping;
+`vscode-remote://` to [Mountain][Mountain] ⛰️'s `file:read` / `file:write` /
+`extensions:get` handlers;
+`Element/Rest/Configuration/Source/Rewrite/Polyfill/IPCRenderer.ts` installs the
+`window.vscode.ipcRenderer` and `window.__IPC_RENDERER__` shims with Tauri
+listeners and event mapping;
 `Element/Rest/Configuration/Source/Rewrite/Polyfill/Process.ts` installs the
 extended renderer `process` object; and
 `Element/Rest/Configuration/Source/Rewrite/Polyfill/Telemetry.ts` installs the
@@ -336,11 +342,12 @@ bundles the four shell polyfill entries (`Telemetry`, `FileProtocol`,
 
 ### Disable Gates 🚧
 
-`Disable=true` is the master transform gate: [`Rest`][Rest] ⛱️ skips every payload and
-transform, leaving the vanilla tree in place. `DisableUIFixes=true` skips only
-the UI/rendering payloads. Both are build-time flags read by [`Rest`][Rest] ⛱️ and by [`Sky`][Sky] 🌌
-(`import.meta.env.Disable`); [`Sky`][Sky] 🌌 skips its telemetry bridge, [Wind][Wind] 🍃 bootstrap
-and `SkyBridge` when `Disable=true`.
+`Disable=true` is the master transform gate: [`Rest`][Rest] ⛱️ skips every
+payload and transform, leaving the vanilla tree in place. `DisableUIFixes=true`
+skips only the UI/rendering payloads. Both are build-time flags read by
+[`Rest`][Rest] ⛱️ and by [`Sky`][Sky] 🌌 (`import.meta.env.Disable`);
+[`Sky`][Sky] 🌌 skips its telemetry bridge, [Wind][Wind] 🍃 bootstrap and
+`SkyBridge` when `Disable=true`.
 
 ### [Cocoon][Cocoon] 🦋 `console.*` Replacement 🧩
 
@@ -353,8 +360,8 @@ production bundle.
 
 ### [Sky][Sky] 🌌 Sourcemap Strategy 📦
 
-[`Sky`][Sky] 🌌 emits sibling `.map` files in development (`On=true`) so the browser
-profiler and `DevTools` can resolve minified symbols back to original
+[`Sky`][Sky] 🌌 emits sibling `.map` files in development (`On=true`) so the
+browser profiler and `DevTools` can resolve minified symbols back to original
 `TypeScript` source without an inline map. Production builds set
 `sourcemap: false` and ship no maps.
 
@@ -422,18 +429,18 @@ Structured diagnostic logging spans the `Rust` and `TypeScript` processes:
 
 ### Diagnostic Tag System 🏷️
 
-| Tag                      | Source                  | Purpose                                        |
-| ------------------------ | ----------------------- | ---------------------------------------------- |
-| `preload-shim`           | [`Wind`][Wind] 🍃 `Preload.ts`     | Confirms `window.vscode` installation          |
-| `[LandFix:Tier]`         | [`Mountain`][Mountain] ⛰️ and [`Wind`][Wind] 🍃   | Runtime tier banner                            |
-| `[LandFix:<Tag>]`        | [`Cocoon`][Cocoon] 🦋 `LandFixLog`   | Structured log controlled by `Mend`            |
-| `[DEV:<TAG>]`            | [`Cocoon`][Cocoon] 🦋 `CocoonDevLog` | Tag-filtered dev log controlled by `Trace`     |
-| `Mountain.dev.log` lines | [`Mountain`][Mountain] ⛰️ `dev_log!`   | Backend lifecycle, IPC and service diagnostics |
+| Tag                      | Source                                          | Purpose                                        |
+| ------------------------ | ----------------------------------------------- | ---------------------------------------------- |
+| `preload-shim`           | [`Wind`][Wind] 🍃 `Preload.ts`                  | Confirms `window.vscode` installation          |
+| `[LandFix:Tier]`         | [`Mountain`][Mountain] ⛰️ and [`Wind`][Wind] 🍃 | Runtime tier banner                            |
+| `[LandFix:<Tag>]`        | [`Cocoon`][Cocoon] 🦋 `LandFixLog`              | Structured log controlled by `Mend`            |
+| `[DEV:<TAG>]`            | [`Cocoon`][Cocoon] 🦋 `CocoonDevLog`            | Tag-filtered dev log controlled by `Trace`     |
+| `Mountain.dev.log` lines | [`Mountain`][Mountain] ⛰️ `dev_log!`            | Backend lifecycle, IPC and service diagnostics |
 
 ### Runtime Tier Banner 📈
 
-[`Mountain`][Mountain] ⛰️ and [`Wind`][Wind] 🍃 emit tier lines at startup showing the resolved tier
-values:
+[`Mountain`][Mountain] ⛰️ and [`Wind`][Wind] 🍃 emit tier lines at startup
+showing the resolved tier values:
 
 ```text
 [LandFix:Tier] TierIPC=Mountain
@@ -441,16 +448,17 @@ values:
 [LandFix:Tier] TierWebSocket=Disabled
 ```
 
-[`Mountain`][Mountain] ⛰️ logs one line per key from the generated `Environment` table
-(`Element/Mountain/Configuration/Source/LandFixTier.rs`); [`Wind`][Wind] 🍃 logs its
-resolved tier set (`Element/Wind/Source/Utility/Tier.ts`). A mismatch between
-the lines indicates env propagation drift.
+[`Mountain`][Mountain] ⛰️ logs one line per key from the generated `Environment`
+table (`Element/Mountain/Configuration/Source/LandFixTier.rs`);
+[`Wind`][Wind] 🍃 logs its resolved tier set
+(`Element/Wind/Source/Utility/Tier.ts`). A mismatch between the lines indicates
+env propagation drift.
 
 ### Dev-Log File Sink 🗃️
 
-[`Mountain`][Mountain] ⛰️ writes diagnostic output to a structured `dev-log` file when
-`Record=1` (or `true`, `yes`, `on`) is set, or in a debug build with any `Trace`
-value:
+[`Mountain`][Mountain] ⛰️ writes diagnostic output to a structured `dev-log`
+file when `Record=1` (or `true`, `yes`, `on`) is set, or in a debug build with
+any `Trace` value:
 
 ```text
 <app_data_dir>/logs/<session stamp>/Mountain.dev.log
@@ -468,21 +476,22 @@ The `dev-log` captures:
 
 ## Telemetry Bridge 📊
 
-[`Land`][Land] 🏞️ telemetry is `OTLP`-only and a development opt-in. [`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋
-and the renderer emit spans; release builds compile telemetry out. The
-configuration keys are read from `.env.Land.Telemetry`. The current overlay sets
-`Pipe=http://127.0.0.1:4318`, `Emit=false`, `Capture=false`, `Trace=` (empty)
-and `Record=0`; the [`Cocoon`][Cocoon] 🦋 code fallbacks are `Emit=true`, `Capture=true` and
-`Trace=all`; [`Sky`][Sky] 🌌's OTEL bridge enables export only when both `Capture` and
-`Emit` are `true` in its build environment.
+[`Land`][Land] 🏞️ telemetry is `OTLP`-only and a development opt-in.
+[`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋 and the renderer emit spans;
+release builds compile telemetry out. The configuration keys are read from
+`.env.Land.Telemetry`. The current overlay sets `Pipe=http://127.0.0.1:4318`,
+`Emit=false`, `Capture=false`, `Trace=` (empty) and `Record=0`; the
+[`Cocoon`][Cocoon] 🦋 code fallbacks are `Emit=true`, `Capture=true` and
+`Trace=all`; [`Sky`][Sky] 🌌's OTEL bridge enables export only when both
+`Capture` and `Emit` are `true` in its build environment.
 
-| Key       | Current overlay         | [`Cocoon`][Cocoon] 🦋 fallback       | Role                                                                       |
-| --------- | ----------------------- | ----------------------- | -------------------------------------------------------------------------- |
-| `Pipe`    | `http://127.0.0.1:4318` | `http://127.0.0.1:4318` | `OTLP` HTTP collector endpoint                                             |
-| `Emit`    | `false`                 | `true`                  | `OTLP` exporter toggle                                                     |
-| `Capture` | `false`                 | `true`                  | Master telemetry kill switch; `Capture=false` stops `OTLP` everywhere      |
-| `Trace`   | (empty)                 | `all`                   | Span/element filter                                                        |
-| `Record`  | `0`                     | `0`                     | Gates [`Mountain`][Mountain] ⛰️'s dev-log file sink (`Record=1` opens `Mountain.dev.log`) |
+| Key       | Current overlay         | [`Cocoon`][Cocoon] 🦋 fallback | Role                                                                                      |
+| --------- | ----------------------- | ------------------------------ | ----------------------------------------------------------------------------------------- |
+| `Pipe`    | `http://127.0.0.1:4318` | `http://127.0.0.1:4318`        | `OTLP` HTTP collector endpoint                                                            |
+| `Emit`    | `false`                 | `true`                         | `OTLP` exporter toggle                                                                    |
+| `Capture` | `false`                 | `true`                         | Master telemetry kill switch; `Capture=false` stops `OTLP` everywhere                     |
+| `Trace`   | (empty)                 | `all`                          | Span/element filter                                                                       |
+| `Record`  | `0`                     | `0`                            | Gates [`Mountain`][Mountain] ⛰️'s dev-log file sink (`Record=1` opens `Mountain.dev.log`) |
 
 [`Cocoon`][Cocoon] 🦋's `ReadConfiguration`
 (`Element/Cocoon/Source/Telemetry/Configuration/Function/ReadConfiguration.ts`)
@@ -498,19 +507,22 @@ flowchart TD
 
 ### [Mountain][Mountain] ⛰️ Telemetry 📈
 
-[`Mountain`][Mountain] ⛰️'s telemetry layer sends spans from `Rust` directly to the `OTLP`
-collector (via the `opentelemetry` crate). Its build-time constants live in
+[`Mountain`][Mountain] ⛰️'s telemetry layer sends spans from `Rust` directly to
+the `OTLP` collector (via the `opentelemetry` crate). Its build-time constants
+live in
 `Element/Mountain/Configuration/Source/Binary/Build/Support/Telemetry/Constants.rs`.
 
 ### Telemetry Kill Switch ⚙️
 
-`Capture=false` is the master telemetry kill switch shared across [`Mountain`][Mountain] ⛰️,
-[`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌 and the build; `Emit=false` disables the exporter side
-independently. [`Mountain`][Mountain] ⛰️ bakes its telemetry constants at compile time from
-`.env.Land.Telemetry`; [`Cocoon`][Cocoon] 🦋 reads the same keys from its environment.
-`NODE_ENV=production` disables [`Cocoon`][Cocoon] 🦋 export, and release builds compile
-telemetry out. `Disable=true` is a separate build-time gate for [`Rest`][Rest] ⛱️
-transforms and [`Sky`][Sky] 🌌 bootstrap (see [Disable Gates](#disable-gates)).
+`Capture=false` is the master telemetry kill switch shared across
+[`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌 and the build;
+`Emit=false` disables the exporter side independently. [`Mountain`][Mountain] ⛰️
+bakes its telemetry constants at compile time from `.env.Land.Telemetry`;
+[`Cocoon`][Cocoon] 🦋 reads the same keys from its environment.
+`NODE_ENV=production` disables [`Cocoon`][Cocoon] 🦋 export, and release builds
+compile telemetry out. `Disable=true` is a separate build-time gate for
+[`Rest`][Rest] ⛱️ transforms and [`Sky`][Sky] 🌌 bootstrap (see
+[Disable Gates](#disable-gates)).
 
 ---
 
@@ -550,8 +562,9 @@ sequenceDiagram
 
 `Disable` is a build-time flag read by [`Rest`][Rest] ⛱️ and [`Sky`][Sky] 🌌:
 
-- `Disable=true` - [`Rest`][Rest] ⛱️ skips every payload and transform; [`Sky`][Sky] 🌌 skips its
-  telemetry bridge, [Wind][Wind] 🍃 bootstrap and `SkyBridge`
+- `Disable=true` - [`Rest`][Rest] ⛱️ skips every payload and transform;
+  [`Sky`][Sky] 🌌 skips its telemetry bridge, [Wind][Wind] 🍃 bootstrap and
+  `SkyBridge`
 - `Disable=false` (default) - normal transform and shim installation
 
 `DisableUIFixes=true` skips only the UI/rendering payloads. `.env.Land.Sample`
@@ -584,7 +597,8 @@ workbench patches know the shim cannot answer extension-host RPC.
 ## Related Documentation 📋
 
 - [Architecture](Architecture.md) - System architecture
-- [EditorCore](EditorCore.md) - [`Wind`][Wind] 🍃 service layer and workbench adaptation
+- [EditorCore](EditorCore.md) - [`Wind`][Wind] 🍃 service layer and workbench
+  adaptation
 - [BuildPipeline](BuildPipeline.md) - Build pipeline
 - [RustInfrastructure](RustInfrastructure.md) - `Rust` backend components
 - [InterComponentProtocol](InterComponentProtocol.md) - `gRPC` protocol

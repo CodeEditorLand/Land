@@ -6,7 +6,8 @@
   codebase simultaneously.
     - File-system access through gRPC versus native `tokio`.
     - Glob compilation in JavaScript versus `globset` in Rust.
-    - Extension-host IPC routed to [`Mountain`][Mountain] ⛰️ Rust versus [`Cocoon`][Cocoon] 🦋 Node.js.
+    - Extension-host IPC routed to [`Mountain`][Mountain] ⛰️ Rust versus
+      [`Cocoon`][Cocoon] 🦋 Node.js.
 - The active path is selected through `.env.Land`, with `.env.Land.Sample` as
   the committed default and `.env.Land.<Flavor>` overlays for whole-set flips.
 - Builds resolve the tier set at build time through `Maintain Build`, with
@@ -14,8 +15,9 @@
   and `--Flavor` selecting overlays.
 - Call sites are never duplicated.
 - The default tier is never regressed.
-- The workflow documents how `.env.Land` propagates into [`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋,
-  [`Wind`][Wind] 🍃 and [`Sky`][Sky] 🌌, and how each Element reads the resolved tier at run time.
+- The workflow documents how `.env.Land` propagates into
+  [`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋, [`Wind`][Wind] 🍃 and
+  [`Sky`][Sky] 🌌, and how each Element reads the resolved tier at run time.
 
 The system is the foundation for:
 
@@ -91,49 +93,49 @@ sequenceDiagram
 
     **Infrastructure tiers** select compile-time implementation variants.
 
-| Domain      | Variable                  | Default       | Other values                            |
-| ----------- | ------------------------- | ------------- | --------------------------------------- |
-| Transport   | `TierRemoteProcedureCall` | `gRPC`        | `SharedMemory`                          |
-| Transport   | `TierHTTPProxy`           | `HandRolled`  | `Hyper`                                 |
-| Transport   | `TierLogger`              | `Standard`    | `Ring`                                  |
-| File system | `TierFileSystem`          | `Layer2`      | `Layer3`, `Layer4`                      |
-| File system | `TierFindFiles`           | `Layer3`      | `Layer4`                                |
-| File system | `TierGlob`                | `JavaScript`  | `Native`                                |
-| File system | `TierFileWatcher`         | `Layer4`      | `Stub`                                  |
-| Assets      | `TierSchemeAssets`        | `Embedded`    | `FileSystem`, `Hybrid`                  |
-| VS Code API | `TierConfiguration`       | [`Cache`][Cache] 📦       | `Eager`                                 |
-| VS Code API | `TierDiagnostics`         | `Full`        | `Delta`                                 |
-| VS Code API | `TierClipboard`           | `Layer3`      | `Layer4`, `Layer5`                      |
-| VS Code API | `TierOpenExternal`        | `Layer3`      | `Layer4`                                |
-| VS Code API | `TierDocumentMirror`      | `Full`        | `Lazy`                                  |
-| Lifecycle   | `TierExtensionActivation` | `Parallel8`   | `Sequential`, `Parallel4`, `Parallel16` |
-| Lifecycle   | `TierExtensionScan`       | `Sequential`  | `Parallel`                              |
-| Lifecycle   | `TierModuleCache`         | `Simple`      | `Off`, `Shared`                         |
-| Telemetry   | `TierTelemetry`           | `Synchronous` | `Batched`, `Off`                        |
+| Domain      | Variable                  | Default             | Other values                            |
+| ----------- | ------------------------- | ------------------- | --------------------------------------- |
+| Transport   | `TierRemoteProcedureCall` | `gRPC`              | `SharedMemory`                          |
+| Transport   | `TierHTTPProxy`           | `HandRolled`        | `Hyper`                                 |
+| Transport   | `TierLogger`              | `Standard`          | `Ring`                                  |
+| File system | `TierFileSystem`          | `Layer2`            | `Layer3`, `Layer4`                      |
+| File system | `TierFindFiles`           | `Layer3`            | `Layer4`                                |
+| File system | `TierGlob`                | `JavaScript`        | `Native`                                |
+| File system | `TierFileWatcher`         | `Layer4`            | `Stub`                                  |
+| Assets      | `TierSchemeAssets`        | `Embedded`          | `FileSystem`, `Hybrid`                  |
+| VS Code API | `TierConfiguration`       | [`Cache`][Cache] 📦 | `Eager`                                 |
+| VS Code API | `TierDiagnostics`         | `Full`              | `Delta`                                 |
+| VS Code API | `TierClipboard`           | `Layer3`            | `Layer4`, `Layer5`                      |
+| VS Code API | `TierOpenExternal`        | `Layer3`            | `Layer4`                                |
+| VS Code API | `TierDocumentMirror`      | `Full`              | `Lazy`                                  |
+| Lifecycle   | `TierExtensionActivation` | `Parallel8`         | `Sequential`, `Parallel4`, `Parallel16` |
+| Lifecycle   | `TierExtensionScan`       | `Sequential`        | `Parallel`                              |
+| Lifecycle   | `TierModuleCache`         | `Simple`            | `Off`, `Shared`                         |
+| Telemetry   | `TierTelemetry`           | `Synchronous`       | `Batched`, `Off`                        |
 
     **Per-subsystem routing tiers** are runtime-readable. [`Mountain`][Mountain] ⛰️ bakes them
     as `Tier*` constants through `cargo:rustc-env`; dispatch arms read the baked
     constant and prefer a runtime environment override through
     `TierRoutesToNode`.
 
-| Variable               | Default    | Routes                             |
-| ---------------------- | ---------- | ---------------------------------- |
-| `TierIPC`              | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `NodeDeferred`, `Node` |
-| `TierTerminal`         | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                 |
-| `TierSCM`              | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                 |
-| `TierDebug`            | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                 |
-| `TierLanguageFeatures` | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                 |
-| `TierSearch`           | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                 |
-| `TierOutputChannel`    | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                 |
-| `TierNativeHost`       | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                 |
-| `TierTreeView`         | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                 |
-| `TierStorage`          | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                 |
-| `TierModel`            | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                 |
-| `TierTasks`            | `Node`     | [`Mountain`][Mountain] ⛰️, `Node`, `WebSocket`    |
-| `TierAuth`             | `Node`     | [`Mountain`][Mountain] ⛰️, `Node`, `WebSocket`    |
-| `TierEncryption`       | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                 |
-| `TierExtensionHost`    | `Process`  | `Process`, `Disabled`              |
-| `TierWebSocket`        | `Disabled` | `Disabled`, [`Mountain`][Mountain] ⛰️, [`Mist`][Mist] 🌫️     |
+| Variable               | Default                   | Routes                                                   |
+| ---------------------- | ------------------------- | -------------------------------------------------------- |
+| `TierIPC`              | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `NodeDeferred`, `Node`           |
+| `TierTerminal`         | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
+| `TierSCM`              | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
+| `TierDebug`            | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
+| `TierLanguageFeatures` | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
+| `TierSearch`           | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
+| `TierOutputChannel`    | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
+| `TierNativeHost`       | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
+| `TierTreeView`         | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
+| `TierStorage`          | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
+| `TierModel`            | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
+| `TierTasks`            | `Node`                    | [`Mountain`][Mountain] ⛰️, `Node`, `WebSocket`           |
+| `TierAuth`             | `Node`                    | [`Mountain`][Mountain] ⛰️, `Node`, `WebSocket`           |
+| `TierEncryption`       | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
+| `TierExtensionHost`    | `Process`                 | `Process`, `Disabled`                                    |
+| `TierWebSocket`        | `Disabled`                | `Disabled`, [`Mountain`][Mountain] ⛰️, [`Mist`][Mist] 🌫️ |
 
     `TierShim` is a separate build-time switch baked as `env!("TierShim")` in
     `Element/Mountain/Configuration/Source/Shim/Gate/Tier.rs` and as the
@@ -169,9 +171,9 @@ Infrastructure values use `Layer2..Layer5`: - L2 is a round-trip RPC. - L3 is a
 native in-language fallback. - L4 is a pure-Rust implementation. - L5 is an
 OS-level integration. - For non-layered infrastructure, values use descriptive
 labels such as `gRPC`, `SharedMemory`, `HandRolled` and `Hyper`. - Per-subsystem
-routing values are one of [`Mountain`][Mountain] ⛰️, `Node`, `Process`, `Disabled`, `WebSocket`
-or [`Mist`][Mist] 🌫️, according to the capability. - The tables above show which set
-applies to each variable.
+routing values are one of [`Mountain`][Mountain] ⛰️, `Node`, `Process`,
+`Disabled`, `WebSocket` or [`Mist`][Mist] 🌫️, according to the capability. - The
+tables above show which set applies to each variable.
 
 3. **Flavor overlays and build entry points.**
     - `Maintain Build` is the single build entry point. It accepts:
@@ -187,13 +189,15 @@ applies to each variable.
           `Full` and `Bundled`; `RustOnly`, `NodeFirst` and `Full` are mutually
           exclusive.
     - The shipped flavor overlays are:
-        - `.env.Land.RustOnly`: every subsystem routes to [`Mountain`][Mountain] ⛰️ Rust where
-          a native implementation exists; [`Cocoon`][Cocoon] 🦋 still runs extension code
-          that needs Node.js APIs.
-        - `.env.Land.NodeFirst`: every API surface routes to [`Cocoon`][Cocoon] 🦋 Node.js;
-          [`Mountain`][Mountain] ⛰️ becomes a thin IPC pass-through.
-        - `.env.Land.Full`: native Rust where it exists, [`Mist`][Mist] 🌫️ WebSocket is on
-          for high-frequency calls, and `TierIPC=NodeDeferred`.
+        - `.env.Land.RustOnly`: every subsystem routes to
+          [`Mountain`][Mountain] ⛰️ Rust where a native implementation exists;
+          [`Cocoon`][Cocoon] 🦋 still runs extension code that needs Node.js
+          APIs.
+        - `.env.Land.NodeFirst`: every API surface routes to
+          [`Cocoon`][Cocoon] 🦋 Node.js; [`Mountain`][Mountain] ⛰️ becomes a
+          thin IPC pass-through.
+        - `.env.Land.Full`: native Rust where it exists, [`Mist`][Mist] 🌫️
+          WebSocket is on for high-frequency calls, and `TierIPC=NodeDeferred`.
         - `.env.Land.Bundled`: the bundled-workbench overlay.
     - A shell variant selects default flavors when none are named:
         - `Node` -> `NodeFirst`.
@@ -210,21 +214,21 @@ applies to each variable.
     **ProductFlavor encoding:** each flavor overlay sets `ProductFlavor` to a
     10-character code. The code encodes routing decisions in 5 two-char groups.
 
-| Group | Encodes                                             | Values                                                                                        |
-| ----- | --------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Group | Encodes                                             | Values                                                                                                                  |
+| ----- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | G1    | IPC mode and WebSocket                              | `IW`=IPC [Mountain][Mountain] ⛰️ + WS Disabled, `IF`=IPC NodeDeferred + WS [Mist][Mist] 🌫️, `IN`=IPC Node + WS Disabled |
-| G2    | Tasks and Auth                                      | `TN`=Tasks Node + Auth Node + Encryption [Mountain][Mountain] ⛰️, `TA`=all [Mountain][Mountain]                          |
-| G3    | Terminal and SCM and Debug                          | `MM`=all [Mountain][Mountain] ⛰️, `NN`=all Node                                                              |
-| G4    | Search, LanguageFeatures and OutputChannel          | `MM`=all [Mountain][Mountain] ⛰️                                                                             |
-| G5    | Storage, Model, TreeView, NativeHost and Encryption | `MM`=all [Mountain][Mountain] ⛰️                                                                             |
+| G2    | Tasks and Auth                                      | `TN`=Tasks Node + Auth Node + Encryption [Mountain][Mountain] ⛰️, `TA`=all [Mountain][Mountain]                         |
+| G3    | Terminal and SCM and Debug                          | `MM`=all [Mountain][Mountain] ⛰️, `NN`=all Node                                                                         |
+| G4    | Search, LanguageFeatures and OutputChannel          | `MM`=all [Mountain][Mountain] ⛰️                                                                                        |
+| G5    | Storage, Model, TreeView, NativeHost and Encryption | `MM`=all [Mountain][Mountain] ⛰️                                                                                        |
 
     **Flavor reference:**
 
-| Flavor         | Code         | Identity            |
-| -------------- | ------------ | ------------------- |
-| Default (full) | `IWTNMMMMMM` | `fiddee-IWTNMMMMMM` |
-| RustOnly       | `IWTAMMMMMM` | `fiddee-IWTAMMMMMM` |
-| NodeFirst      | `INTNNNNNNN` | `fiddee-INTNNNNNNN` |
+| Flavor                    | Code         | Identity            |
+| ------------------------- | ------------ | ------------------- |
+| Default (full)            | `IWTNMMMMMM` | `fiddee-IWTNMMMMMM` |
+| RustOnly                  | `IWTAMMMMMM` | `fiddee-IWTAMMMMMM` |
+| NodeFirst                 | `INTNNNNNNN` | `fiddee-INTNNNNNNN` |
 | Full + [Mist][Mist] 🌫️ WS | `IFTNMMMMMM` | `fiddee-IFTNMMMMMM` |
 
     - Set `ProductFlavorLong=true` to use short human-readable names.
@@ -269,11 +273,13 @@ applies to each variable.
       (`Element/Maintain/Configuration/Source/Script/Build/Environment/Render/Define.rs`).
     - The tokens cover every `Tier*`, `Product*` and `Network*` entry in the
       resolved environment.
-    - [`Cocoon`][Cocoon] 🦋's `Source/Configuration/BundlePlan.ts` parses the blob and merges
-      it with `ResolveDefines` (the shared build defines from [`Wind`][Wind] 🍃) and the
-      [Cocoon][Cocoon] 🦋 build, hosting, transport and variant defines.
+    - [`Cocoon`][Cocoon] 🦋's `Source/Configuration/BundlePlan.ts` parses the
+      blob and merges it with `ResolveDefines` (the shared build defines from
+      [`Wind`][Wind] 🍃) and the [Cocoon][Cocoon] 🦋 build, hosting, transport
+      and variant defines.
     - `BundlePlan.ts` writes a `KEY=VALUE` define file; `Rest Bundle` (Rolldown)
-      consumes that file. `Rest Compile` (OXC) compiles the [Cocoon][Cocoon] 🦋 sources.
+      consumes that file. `Rest Compile` (OXC) compiles the [Cocoon][Cocoon] 🦋
+      sources.
     - New tiers added to `.env.Land` are picked up by the blob without a source
       change.
 
@@ -285,8 +291,9 @@ applies to each variable.
       spreads `ResolveDefines(process.env)` and maps every `process.env` key
       that starts with `Tier` to `import.meta.env.<Key>` in the Vite `define`
       map.
-    - [`Wind`][Wind] 🍃's generated `Tier.ts` reads `import.meta.env.Tier<Capability>` at
-      build time, so the webview bundle carries the resolved values.
+    - [`Wind`][Wind] 🍃's generated `Tier.ts` reads
+      `import.meta.env.Tier<Capability>` at build time, so the webview bundle
+      carries the resolved values.
     - The wildcard sweep picks up new tiers without code changes.
 
 ---
@@ -353,7 +360,8 @@ applies to each variable.
     - `node Configuration/BundlePlan.js <Variant> <DefineFile> <TargetFile> <On>`
       computes the bundle target for the selected content variant.
     - It builds the define table from `CocoonTierDefine`, `ResolveDefines`, the
-      [Cocoon][Cocoon] 🦋 build/hosting/transport/variant defines and `NODE_ENV`.
+      [Cocoon][Cocoon] 🦋 build/hosting/transport/variant defines and
+      `NODE_ENV`.
     - It writes the define file and the `ENTRY`/`OUTFILE` target plan;
       `Rest Bundle` performs the bundling.
     - `Element/Cocoon/Source/Configuration/Variants.ts` owns the variant table:
@@ -367,13 +375,14 @@ applies to each variable.
       `CocoonChild` hosting row;
       `Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Child.ts` is the
       child-host entry.
-    - [`Cocoon`][Cocoon] 🦋's build uses `Rest Compile` (OXC) and `Rest Bundle` (Rolldown)
-      through `Source/Configuration/{Route,Variants,BundlePlan}.ts` and
-      `Configuration/BundlePlan.js`.
+    - [`Cocoon`][Cocoon] 🦋's build uses `Rest Compile` (OXC) and `Rest Bundle`
+      (Rolldown) through `Source/Configuration/{Route,Variants,BundlePlan}.ts`
+      and `Configuration/BundlePlan.js`.
 
 2. **Runtime dispatch.**
-    - [`Cocoon`][Cocoon] 🦋 does not keep a hand-written `Tier` module; the resolved tier
-      values reach its bundle through the `CocoonTierDefine` define map.
+    - [`Cocoon`][Cocoon] 🦋 does not keep a hand-written `Tier` module; the
+      resolved tier values reach its bundle through the `CocoonTierDefine`
+      define map.
     - Extension-host code in the bundle uses the defines supplied by the build.
     - The generated TypeScript mirror for the webview side is
       `Element/Wind/Source/Utility/Tier.ts`; the extension-host side reads the
@@ -402,12 +411,14 @@ applies to each variable.
     - `ResolveDefines(process.env)` supplies the shared build defines.
     - The config maps every `process.env` key starting with `Tier` to
       `import.meta.env.<Key>` as a JSON string.
-    - [`Wind`][Wind] 🍃's `Tier.ts` therefore sees the same tier values [`Mountain`][Mountain] ⛰️ and
-      [`Cocoon`][Cocoon] 🦋 received.
+    - [`Wind`][Wind] 🍃's `Tier.ts` therefore sees the same tier values
+      [`Mountain`][Mountain] ⛰️ and [`Cocoon`][Cocoon] 🦋 received.
 
 3. **Cross-Element agreement.**
-    - [`Mountain`][Mountain] ⛰️ logs one `[LandFix:Tier] <Key>=<Value>` line per key.
-    - [`Wind`][Wind] 🍃 logs one `[LandFix:Tier] Wind tier set resolved:` object.
+    - [`Mountain`][Mountain] ⛰️ logs one `[LandFix:Tier] <Key>=<Value>` line per
+      key.
+    - [`Wind`][Wind] 🍃 logs one `[LandFix:Tier] Wind tier set resolved:`
+      object.
     - The two logs must agree for each capability. A mismatch means one build
       tool read a different environment or a polyfill failed to populate
       `globalThis.__LandTiers`.
@@ -456,11 +467,11 @@ applies to each variable.
     - Add it to `.env.Land.Bundled` when the bundled flavor needs a value.
 
 6. **Extend the boot banner.**
-    - [`Mountain`][Mountain] ⛰️'s `LogResolvedTiers()` iterates the generated `Tiers()` table,
-      so the new capability appears in the boot log once it is in the generated
-      environment.
-    - [`Wind`][Wind] 🍃's generated `Tier.ts` logs the whole resolved object, so the new
-      capability appears in the webview log.
+    - [`Mountain`][Mountain] ⛰️'s `LogResolvedTiers()` iterates the generated
+      `Tiers()` table, so the new capability appears in the boot log once it is
+      in the generated environment.
+    - [`Wind`][Wind] 🍃's generated `Tier.ts` logs the whole resolved object, so
+      the new capability appears in the webview log.
 
 ---
 
@@ -479,8 +490,9 @@ applies to each variable.
     - `Emit_Tier_Features` ignores a value that matches no declared feature.
     - The boot banner shows the value verbatim, so it is visible at boot.
 - **Banner disagreement:**
-    - Compare the `[LandFix:Tier]` lines in [`Mountain`][Mountain] ⛰️'s boot log with the
-      `[LandFix:Tier] Wind tier set resolved:` object in the webview log.
+    - Compare the `[LandFix:Tier]` lines in [`Mountain`][Mountain] ⛰️'s boot log
+      with the `[LandFix:Tier] Wind tier set resolved:` object in the webview
+      log.
     - If they disagree on a capability, one build tool did not see the overlay.
     - The usual cause is that the shell that launched the build did not resolve
       `.env.Land` through `Maintain Build`. Re-run under `Maintain Build`, the
@@ -503,29 +515,29 @@ applies to each variable.
 
 ## Related Source Files 📚
 
-| Element   | Path                                                                                                           | Role                                       |
-| --------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| Repo root | [`.env.Land.Sample`](https://github.com/CodeEditorLand/Land/tree/Current/.env.Land.Sample)                     | Canonical default tier set                 |
-| Repo root | `.env.Land`                                                                                                    | Local override set (gitignored)            |
-| Repo root | [`.env.Land.RustOnly`](https://github.com/CodeEditorLand/Land/tree/Current/.env.Land.RustOnly)                 | Flavor overlay: native Rust everywhere     |
-| Repo root | [`.env.Land.NodeFirst`](https://github.com/CodeEditorLand/Land/tree/Current/.env.Land.NodeFirst)               | Flavor overlay: [Cocoon][Cocoon] 🦋 Node.js everywhere  |
-| Repo root | [`.env.Land.Full`](https://github.com/CodeEditorLand/Land/tree/Current/.env.Land.Full)                         | Flavor overlay: native plus [Mist][Mist] 🌫️ WebSocket |
-| Repo root | [`turbo.json`](https://github.com/CodeEditorLand/Land/tree/Current/turbo.json)                                 | Tier names registered in `globalEnv`       |
-| [Maintain][Maintain] 💪🏻  | `Element/Maintain/Configuration/Source/CLI/Build/Argument.rs`                                                  | `--Variant`, `--Profile`, `--Flavor`       |
-| [Maintain][Maintain] 💪🏻  | `Element/Maintain/Configuration/Source/Build/Resolution/Variant/Flavor/Flavors.rs`                             | Flavor overlay vocabulary                  |
-| [Maintain][Maintain] 💪🏻  | `Element/Maintain/Configuration/Source/Build/Resolution/Variant/Flavor/Default_Flavor.rs`                      | Per-shell default overlays                 |
-| [Maintain][Maintain] 💪🏻  | `Element/Maintain/Configuration/Source/Codegen/Output/Tier/Table/Capabilities.rs`                              | One tier capability table                  |
-| [Maintain][Maintain] 💪🏻  | `Element/Maintain/Configuration/Source/Codegen/Output/Tier.rs`                                                 | [Wind][Wind] 🍃 tier mirror generator                 |
-| [Maintain][Maintain] 💪🏻  | `Element/Maintain/Configuration/Source/Script/Build/Environment/Render/Define.rs`                              | `CocoonTierDefine` renderer                |
-| [Mountain][Mountain] ⛰️  | `Element/Mountain/Configuration/Build.rs`                                                                      | Build script entry                         |
-| [Mountain][Mountain] ⛰️  | `Element/Mountain/Configuration/Generated/Rest/Environment.rs`                                                 | Generated tier environment table           |
-| [Mountain][Mountain] ⛰️  | `Element/Mountain/Configuration/Source/LandFixTier.rs`                                                         | Runtime banner, all tiers                  |
-| [Mountain][Mountain] ⛰️  | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs`      | Per-subsystem dispatch arms                |
-| [Mountain][Mountain] ⛰️  | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Tier/Routing/TierRoutesToNode.rs` | Runtime-over-baked route tier resolution   |
-| [Cocoon][Cocoon] 🦋    | `Element/Cocoon/Source/Configuration/BundlePlan.ts`                                                            | Bundle define plan                         |
-| [Cocoon][Cocoon] 🦋    | `Element/Cocoon/Source/Configuration/Variants.ts`                                                              | Content, hosting and transport variants    |
-| [Wind][Wind] 🍃      | `Element/Wind/Source/Utility/Tier.ts`                                                                          | Generated webview-side dispatcher          |
-| [Sky][Sky] 🌌       | `Element/Sky/astro.config.ts`                                                                                  | Vite `define` forwarding, wildcard sweep   |
+| Element                 | Path                                                                                                           | Role                                                   |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Repo root               | [`.env.Land.Sample`](https://github.com/CodeEditorLand/Land/tree/Current/.env.Land.Sample)                     | Canonical default tier set                             |
+| Repo root               | `.env.Land`                                                                                                    | Local override set (gitignored)                        |
+| Repo root               | [`.env.Land.RustOnly`](https://github.com/CodeEditorLand/Land/tree/Current/.env.Land.RustOnly)                 | Flavor overlay: native Rust everywhere                 |
+| Repo root               | [`.env.Land.NodeFirst`](https://github.com/CodeEditorLand/Land/tree/Current/.env.Land.NodeFirst)               | Flavor overlay: [Cocoon][Cocoon] 🦋 Node.js everywhere |
+| Repo root               | [`.env.Land.Full`](https://github.com/CodeEditorLand/Land/tree/Current/.env.Land.Full)                         | Flavor overlay: native plus [Mist][Mist] 🌫️ WebSocket  |
+| Repo root               | [`turbo.json`](https://github.com/CodeEditorLand/Land/tree/Current/turbo.json)                                 | Tier names registered in `globalEnv`                   |
+| [Maintain][Maintain] 💪🏻 | `Element/Maintain/Configuration/Source/CLI/Build/Argument.rs`                                                  | `--Variant`, `--Profile`, `--Flavor`                   |
+| [Maintain][Maintain] 💪🏻 | `Element/Maintain/Configuration/Source/Build/Resolution/Variant/Flavor/Flavors.rs`                             | Flavor overlay vocabulary                              |
+| [Maintain][Maintain] 💪🏻 | `Element/Maintain/Configuration/Source/Build/Resolution/Variant/Flavor/Default_Flavor.rs`                      | Per-shell default overlays                             |
+| [Maintain][Maintain] 💪🏻 | `Element/Maintain/Configuration/Source/Codegen/Output/Tier/Table/Capabilities.rs`                              | One tier capability table                              |
+| [Maintain][Maintain] 💪🏻 | `Element/Maintain/Configuration/Source/Codegen/Output/Tier.rs`                                                 | [Wind][Wind] 🍃 tier mirror generator                  |
+| [Maintain][Maintain] 💪🏻 | `Element/Maintain/Configuration/Source/Script/Build/Environment/Render/Define.rs`                              | `CocoonTierDefine` renderer                            |
+| [Mountain][Mountain] ⛰️ | `Element/Mountain/Configuration/Build.rs`                                                                      | Build script entry                                     |
+| [Mountain][Mountain] ⛰️ | `Element/Mountain/Configuration/Generated/Rest/Environment.rs`                                                 | Generated tier environment table                       |
+| [Mountain][Mountain] ⛰️ | `Element/Mountain/Configuration/Source/LandFixTier.rs`                                                         | Runtime banner, all tiers                              |
+| [Mountain][Mountain] ⛰️ | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs`      | Per-subsystem dispatch arms                            |
+| [Mountain][Mountain] ⛰️ | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Tier/Routing/TierRoutesToNode.rs` | Runtime-over-baked route tier resolution               |
+| [Cocoon][Cocoon] 🦋     | `Element/Cocoon/Source/Configuration/BundlePlan.ts`                                                            | Bundle define plan                                     |
+| [Cocoon][Cocoon] 🦋     | `Element/Cocoon/Source/Configuration/Variants.ts`                                                              | Content, hosting and transport variants                |
+| [Wind][Wind] 🍃         | `Element/Wind/Source/Utility/Tier.ts`                                                                          | Generated webview-side dispatcher                      |
+| [Sky][Sky] 🌌           | `Element/Sky/astro.config.ts`                                                                                  | Vite `define` forwarding, wildcard sweep               |
 
 ---
 

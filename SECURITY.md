@@ -3,12 +3,12 @@
 [README.md](README.md) -
 [Documentation/GitHub/README.md](Documentation/GitHub/README.md)
 
-The [`Land`][Land] 🏞️ development team and the community of contributors are deeply
-committed to the security of all software components within the [`Land`][Land] 🏞️ Code
-Editor ecosystem. We value the community's efforts in identifying and
-responsibly disclosing security vulnerabilities. This document outlines the
-unified security policy and reporting process for this specific `Element`, which
-is an integral part of the broader [`Land`][Land] 🏞️ project.
+The [`Land`][Land] 🏞️ development team and the community of contributors are
+deeply committed to the security of all software components within the
+[`Land`][Land] 🏞️ Code Editor ecosystem. We value the community's efforts in
+identifying and responsibly disclosing security vulnerabilities. This document
+outlines the unified security policy and reporting process for this specific
+`Element`, which is an integral part of the broader [`Land`][Land] 🏞️ project.
 
 Your vigilance and responsible reporting help us maintain a safe and trustworthy
 environment for all users and developers. Please adhere to this policy to ensure
@@ -52,13 +52,15 @@ that your findings are addressed effectively and efficiently.
 
 This security policy applies to vulnerabilities discovered within:
 
-1. **The codebase of this specific [`Land`][Land] 🏞️ `Element` repository.** This includes
-   all source code, build scripts, and configuration files contained herein.
+1. **The codebase of this specific [`Land`][Land] 🏞️ `Element` repository.**
+   This includes all source code, build scripts, and configuration files
+   contained herein.
 
 2. **Direct dependencies explicitly managed and bundled by this `Element`.**
 
-3. **The interaction points and APIs this `Element` exposes to other [`Land`][Land] 🏞️
-   `Element`s or to the end-user through the [`Land`][Land] 🏞️ application.**
+3. **The interaction points and APIs this `Element` exposes to other
+   [`Land`][Land] 🏞️ `Element`s or to the end-user through the [`Land`][Land] 🏞️
+   application.**
 
 Vulnerabilities in third-party libraries that are general dependencies (e.g., a
 widely used open-source library not uniquely modified or configured by this
@@ -66,8 +68,8 @@ widely used open-source library not uniquely modified or configured by this
 first.
 
 However, if such a vulnerability directly and significantly impacts the security
-of this `Element` or the [`Land`][Land] 🏞️ ecosystem through its usage in this `Element`,
-please report it to us as well.
+of this `Element` or the [`Land`][Land] 🏞️ ecosystem through its usage in this
+`Element`, please report it to us as well.
 
 We will assess how to mitigate it within our project:
 
@@ -75,30 +77,32 @@ We will assess how to mitigate it within our project:
 - Applying a workaround
 - Temporarily disabling affected functionality
 
-**Examples of vulnerabilities relevant to [`Land`][Land] 🏞️ `Element`s might include (but
-are not limited to):**
+**Examples of vulnerabilities relevant to [`Land`][Land] 🏞️ `Element`s might
+include (but are not limited to):**
 
 - **Remote Code Execution (`RCE`):** If an `Element` allows untrusted input to
   execute arbitrary code.
 - **Privilege Escalation:** If an `Element` allows an unprivileged component or
-  extension to gain higher privileges within the [`Land`][Land] 🏞️ application or on the
-  user's system.
+  extension to gain higher privileges within the [`Land`][Land] 🏞️ application
+  or on the user's system.
 - **Information Disclosure:** If an `Element` improperly exposes sensitive user
   data, configuration details, or system information.
 - **Cross-Site Scripting (`XSS`):** Particularly relevant for UI-focused
-  `Element`s (like [`Sky`][Sky] 🌌 or [`Wind`][Wind] 🍃's preload environment if it renders `HTML`
-  content) where untrusted data could be injected into web views.
+  `Element`s (like [`Sky`][Sky] 🌌 or [`Wind`][Wind] 🍃's preload environment if
+  it renders `HTML` content) where untrusted data could be injected into web
+  views.
 - **Denial of Service (`DoS`):** If an `Element` can be made unresponsive or
   crash due to specially crafted input or excessive resource consumption.
 - **Path Traversal/Arbitrary File Access:** For `Element`s interacting with the
-  filesystem (like [`Mountain`][Mountain] ⛰️'s FS handlers), ensuring that path inputs are
-  properly sanitized.
+  filesystem (like [`Mountain`][Mountain] ⛰️'s FS handlers), ensuring that path
+  inputs are properly sanitized.
 - **Insecure `IPC`/Communication:** For `Element`s involved in inter-process
-  communication ([`Vine`][Vine] 🌿, [`Mountain`][Mountain] ⛰️'s `Track`, [`Echo`][Echo] 📣, [`Mist`][Mist] 🌫️), vulnerabilities
-  in the protocol or handling of messages.
+  communication ([`Vine`][Vine] 🌿, [`Mountain`][Mountain] ⛰️'s `Track`,
+  [`Echo`][Echo] 📣, [`Mist`][Mist] 🌫️), vulnerabilities in the protocol or
+  handling of messages.
 - **Sandbox Escapes:** For `Element`s designed to run untrusted code (like
-  [`Cocoon`][Cocoon] 🦋 or [`Grove`][Grove] 🌳), vulnerabilities that allow code to escape its intended
-  sandbox.
+  [`Cocoon`][Cocoon] 🦋 or [`Grove`][Grove] 🌳), vulnerabilities that allow code
+  to escape its intended sandbox.
 - **Authentication/Authorization Flaws:** If any `Element` implements access
   control mechanisms, flaws in these systems.
 - **Data Integrity Issues:** If an `Element` allows unauthorized modification of
@@ -213,7 +217,8 @@ pub struct Struct {
 > Two names in the list above need care when you file. `Track` is not a separate
 > `Element`: it is the dispatcher module at
 > [`Element/Mountain/Configuration/Source/Track`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Track),
-> so route those reports to [`Mountain`][Mountain] ⛰️. [`Grove`][Grove] 🌳 is an active `Element`: its
+> so route those reports to [`Mountain`][Mountain] ⛰️. [`Grove`][Grove] 🌳 is an
+> active `Element`: its
 > [`Host`](https://github.com/CodeEditorLand/Grove/tree/Current/Configuration/Source/Host)
 > and
 > [`WASM`](https://github.com/CodeEditorLand/Grove/tree/Current/Configuration/Source/WASM)
@@ -272,8 +277,9 @@ Please make sure your email includes:
    if known, the affected `Element`. Example:
    `Security Vulnerability Report: [Element Name] - [Brief Vulnerability Type]`
 
-2. **Element Name:** The specific [`Land`][Land] 🏞️ `Element` repository this vulnerability
-   pertains to (e.g., "[Wind][Wind] 🍃", "[Mountain][Mountain] ⛰️", "[Cocoon][Cocoon] 🦋").
+2. **Element Name:** The specific [`Land`][Land] 🏞️ `Element` repository this
+   vulnerability pertains to (e.g., "[Wind][Wind] 🍃",
+   "[Mountain][Mountain] ⛰️", "[Cocoon][Cocoon] 🦋").
 
 3. **Affected Version(s):** The specific version(s) or commit hash(es) of the
    `Element` where the vulnerability was identified.
@@ -300,7 +306,8 @@ Please make sure your email includes:
    stolen").
 
 8. **Environment Details (if relevant):** Operating System, browser version (for
-   UI `Element`s), specific configurations of [`Land`][Land] 🏞️ or the `Element`.
+   UI `Element`s), specific configurations of [`Land`][Land] 🏞️ or the
+   `Element`.
 
 ### How We Reach You Afterwards ✉️
 
@@ -389,8 +396,8 @@ with core maintainers of an affected upstream dependency).
 ## Scope Exclusions (What Not to Report Here) 🚫
 
 - **Denial of Service (`DoS`) on Public Infrastructure:** Please do not perform
-  `DoS` testing against any public [`Land`][Land] 🏞️ project infrastructure (e.g.,
-  websites, build servers).
+  `DoS` testing against any public [`Land`][Land] 🏞️ project infrastructure
+  (e.g., websites, build servers).
 - **Social Engineering:** Reports of successful social engineering (e.g.,
   phishing of project members) are out of scope for this code vulnerability
   policy.
@@ -417,8 +424,8 @@ For any questions regarding this security policy or the vulnerability reporting
 process for any [`Land`][Land] 🏞️ Ecosystem `Element`, please contact us at
 [Security@Editor.Land](mailto:Security@Editor.Land).
 
-Thank you for your commitment to helping us make the [`Land`][Land] 🏞️ Code Editor
-ecosystem more secure for everyone.
+Thank you for your commitment to helping us make the [`Land`][Land] 🏞️ Code
+Editor ecosystem more secure for everyone.
 
 ---
 

@@ -1,14 +1,16 @@
 # Shim: Deep-Shim Interception System
 
-[`Land`][Land] 🏞️ intercepts `VS Code` events at both the `JavaScript` engine level and the
-application service level, enabling complete bidirectional visibility, event
-swallowing, and service redirection to [`Land`][Land] 🏞️ native ecosystem.
+[`Land`][Land] 🏞️ intercepts `VS Code` events at both the `JavaScript` engine
+level and the application service level, enabling complete bidirectional
+visibility, event swallowing, and service redirection to [`Land`][Land] 🏞️
+native ecosystem.
 
 The tracked shim lives in `Element/Wind/Source/Shim/` and is gated by `TierShim`
 (default `None`). `SwallowMap.loadDefaults()` reads the generated
-`Element/Wind/Source/Generated/SwallowRules.ts`. [`Mountain`][Mountain] ⛰️'s Rust-side shim
-lives in `Element/Mountain/Configuration/Source/Shim/` (`Gate`, `NativeBus`,
-`SwallowMap`) and evaluates the swallow decision at the IPC boundary.
+`Element/Wind/Source/Generated/SwallowRules.ts`. [`Mountain`][Mountain] ⛰️'s
+Rust-side shim lives in `Element/Mountain/Configuration/Source/Shim/` (`Gate`,
+`NativeBus`, `SwallowMap`) and evaluates the swallow decision at the IPC
+boundary.
 
 ---
 
@@ -28,8 +30,8 @@ lives in `Element/Mountain/Configuration/Source/Shim/` (`Gate`, `NativeBus`,
 
 ## Architecture Overview 🏗️
 
-The `shim` layer sits between the `VS Code` workbench and the [`Land`][Land] 🏞️ service
-tree, intercepting events at two levels:
+The `shim` layer sits between the `VS Code` workbench and the [`Land`][Land] 🏞️
+service tree, intercepting events at two levels:
 
 ```mermaid
 graph TB
@@ -63,16 +65,17 @@ graph TB
 
 The two layers build on each other:
 
-- The [`Wind`][Wind] 🍃 shim (`Element/Wind/Source/Shim/`) is the TypeScript interception
-  layer: `SwallowMap` decides, `RedirectBus` routes, `IPCInterceptor` gates
-  `MountainIPCInvoke`, `EventInterceptor` redirects swallowed DOM listeners,
-  `AsyncProxy` batches zero-delay timers, and `ServiceRedirects` /
-  `QuickInputRedirect` answer swallowed IPC families.
-- The [`Mountain`][Mountain] ⛰️ shim (`Element/Mountain/Configuration/Source/Shim/`) is the
-  Rust-side gate and dispatch: `Gate` answers from the compile-time `TierShim`
-  value, `SwallowMap` matches the built-in rule table, and `NativeBus` handles
-  swallowed file, terminal, status bar, search and dialog calls directly
-  (dialogs delegate to the native dialog implementation).
+- The [`Wind`][Wind] 🍃 shim (`Element/Wind/Source/Shim/`) is the TypeScript
+  interception layer: `SwallowMap` decides, `RedirectBus` routes,
+  `IPCInterceptor` gates `MountainIPCInvoke`, `EventInterceptor` redirects
+  swallowed DOM listeners, `AsyncProxy` batches zero-delay timers, and
+  `ServiceRedirects` / `QuickInputRedirect` answer swallowed IPC families.
+- The [`Mountain`][Mountain] ⛰️ shim
+  (`Element/Mountain/Configuration/Source/Shim/`) is the Rust-side gate and
+  dispatch: `Gate` answers from the compile-time `TierShim` value, `SwallowMap`
+  matches the built-in rule table, and `NativeBus` handles swallowed file,
+  terminal, status bar, search and dialog calls directly (dialogs delegate to
+  the native dialog implementation).
 
 ---
 
@@ -126,18 +129,18 @@ sequenceDiagram
 
 ## Shim Modules 🧩
 
-| Module               | Path                                             | Role                                                                                                                                  |
-| -------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `SwallowMap`         | `Element/Wind/Source/Shim/SwallowMap.ts`         | Pattern-matching decision engine over the generated rules; `decide(method, params?)` returns the first matching rule or `PASSTHROUGH` |
-| `RedirectBus`        | `Element/Wind/Source/Shim/RedirectBus.ts`        | Registration and routing of handlers for swallowed IPC events                                                                         |
-| `IPCInterceptor`     | `Element/Wind/Source/Shim/IPCInterceptor.ts`     | Gates `MountainIPCInvoke` through `SwallowMap` and `RedirectBus` (`Intercept`, `createInterceptedInvoke`)                             |
-| `EventInterceptor`   | `Element/Wind/Source/Shim/EventInterceptor.ts`   | Registers service redirects; at `Own`/`Preempt` replaces `EventTarget.prototype.addEventListener` for swallowed event types           |
-| `AsyncProxy`         | `Element/Wind/Source/Shim/AsyncProxy.ts`         | Batches zero-delay timeouts; wraps the global async primitives when enabled                                                           |
+| Module               | Path                                             | Role                                                                                                                                                 |
+| -------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SwallowMap`         | `Element/Wind/Source/Shim/SwallowMap.ts`         | Pattern-matching decision engine over the generated rules; `decide(method, params?)` returns the first matching rule or `PASSTHROUGH`                |
+| `RedirectBus`        | `Element/Wind/Source/Shim/RedirectBus.ts`        | Registration and routing of handlers for swallowed IPC events                                                                                        |
+| `IPCInterceptor`     | `Element/Wind/Source/Shim/IPCInterceptor.ts`     | Gates `MountainIPCInvoke` through `SwallowMap` and `RedirectBus` (`Intercept`, `createInterceptedInvoke`)                                            |
+| `EventInterceptor`   | `Element/Wind/Source/Shim/EventInterceptor.ts`   | Registers service redirects; at `Own`/`Preempt` replaces `EventTarget.prototype.addEventListener` for swallowed event types                          |
+| `AsyncProxy`         | `Element/Wind/Source/Shim/AsyncProxy.ts`         | Batches zero-delay timeouts; wraps the global async primitives when enabled                                                                          |
 | `ServiceRedirects`   | `Element/Wind/Source/Shim/ServiceRedirects.ts`   | Forwards `configuration:*`, `keybinding:*`, `notification:*`, `product:*`, gallery, dialog, status-bar and theme families to [Mountain][Mountain] ⛰️ |
-| `QuickInputRedirect` | `Element/Wind/Source/Shim/QuickInputRedirect.ts` | Answers `quickInput:showQuickPick` and `quickInput:showInputBox` through the workbench QuickInput service                             |
-| `NetworkProxy`       | `Element/Wind/Source/Shim/NetworkProxy.ts`       | No-op; [`Rest`][Rest] ⛱️ owns telemetry endpoint blocking and `vscode-file://`                                                                   |
-| `Gate`               | `Element/Wind/Source/Shim/Gate.ts`               | `TierShim` predicates (`IsEnabled`, `IsProxy`, `IsReplace`, `IsOwn`, `IsPreempt`)                                                     |
-| `Type`               | `Element/Wind/Source/Shim/Type.ts`               | Shared `ShimLevel`, action, rule and decision types                                                                                   |
+| `QuickInputRedirect` | `Element/Wind/Source/Shim/QuickInputRedirect.ts` | Answers `quickInput:showQuickPick` and `quickInput:showInputBox` through the workbench QuickInput service                                            |
+| `NetworkProxy`       | `Element/Wind/Source/Shim/NetworkProxy.ts`       | No-op; [`Rest`][Rest] ⛱️ owns telemetry endpoint blocking and `vscode-file://`                                                                       |
+| `Gate`               | `Element/Wind/Source/Shim/Gate.ts`               | `TierShim` predicates (`IsEnabled`, `IsProxy`, `IsReplace`, `IsOwn`, `IsPreempt`)                                                                    |
+| `Type`               | `Element/Wind/Source/Shim/Type.ts`               | Shared `ShimLevel`, action, rule and decision types                                                                                                  |
 
 `Element/Wind/Source/Generated/SwallowRules.ts` is generated by
 `Maintain Codegen SwallowRules` and lists every built-in rule family.
@@ -147,8 +150,8 @@ sequenceDiagram
 ## Coverage Shim (Service Interception) 🔌
 
 The `Coverage Shim` intercepts at the IPC and DOM boundary, swallows the event,
-and routes it to the [`Land`][Land] 🏞️ service tree. `VS Code` never sees the swallowed
-event:
+and routes it to the [`Land`][Land] 🏞️ service tree. `VS Code` never sees the
+swallowed event:
 
 - No waterfall
 - No double-processing
@@ -188,13 +191,13 @@ graph TB
 
 ### Interceptor Types 🔌
 
-| Interceptor           | Location                                                                                 | Purpose                                                                                                                                                                                                          |
-| --------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `IPC Interceptor`     | `Element/Wind/Source/Shim/IPCInterceptor.ts`                                             | Intercepts every `invoke("MountainIPCInvoke")`                                                                                                                                                                   |
-| `Event Interceptor`   | `Element/Wind/Source/Shim/EventInterceptor.ts`                                           | Redirects swallowed DOM `addEventListener` listeners to `RedirectBus`                                                                                                                                            |
-| `Service Interceptor` | `Element/Wind/Source/Shim/ServiceRedirects.ts`                                           | Answers swallowed IPC families by forwarding to [Mountain][Mountain] ⛰️                                                                                                                                                         |
+| Interceptor           | Location                                                                                 | Purpose                                                                                                                                                                                                                     |
+| --------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `IPC Interceptor`     | `Element/Wind/Source/Shim/IPCInterceptor.ts`                                             | Intercepts every `invoke("MountainIPCInvoke")`                                                                                                                                                                              |
+| `Event Interceptor`   | `Element/Wind/Source/Shim/EventInterceptor.ts`                                           | Redirects swallowed DOM `addEventListener` listeners to `RedirectBus`                                                                                                                                                       |
+| `Service Interceptor` | `Element/Wind/Source/Shim/ServiceRedirects.ts`                                           | Answers swallowed IPC families by forwarding to [Mountain][Mountain] ⛰️                                                                                                                                                     |
 | `Scheme Interceptor`  | `Element/Mountain/Configuration/Source/Binary/Build/Builder/Scheme/LandSchemeHandler.rs` | Intercepts `land://` protocol requests; [`Rest`][Rest] ⛱️'s `Element/Rest/Configuration/Source/Rewrite/Polyfill/FileProtocol.ts` serves `vscode-file://`, `vscode-userdata://`, `vscode-resource://` and `vscode-remote://` |
-| `Native Bus`          | `Element/Mountain/Configuration/Source/Shim/NativeBus.rs`                                | Directly handles swallowed file, terminal, status bar, search and dialog calls                                                                                                                                   |
+| `Native Bus`          | `Element/Mountain/Configuration/Source/Shim/NativeBus.rs`                                | Directly handles swallowed file, terminal, status bar, search and dialog calls                                                                                                                                              |
 
 ---
 
@@ -210,27 +213,27 @@ between four outcomes:
 
 ### Decision Matrix 🗺️
 
-| IPC family / method                                 | Action      | Redirect To | VS Code sees?            |
-| --------------------------------------------------- | ----------- | ----------- | ------------------------ |
-| `MountainIPCInvoke`                                 | SWALLOW     | [`Mountain`][Mountain] ⛰️  | No (forwarded unchanged) |
-| `$setStatusBarMessage` / `$disposeStatusBarMessage` | SWALLOW     | [`Wind`][Wind] 🍃      | No                       |
-| `statusbar:*`                                       | SWALLOW     | [`Wind`][Wind] 🍃      | No                       |
-| `$scm:` / `scm:`                                    | SWALLOW     | [`Cocoon`][Cocoon] 🦋    | No                       |
-| `configuration:*`                                   | SWALLOW     | [`Wind`][Wind] 🍃      | No                       |
-| `dialog:*`, `showOpenDialog`, `showSaveDialog`      | SWALLOW     | [`Mountain`][Mountain] ⛰️  | No                       |
-| `file:*`                                            | SWALLOW     | [`Mountain`][Mountain] ⛰️  | No                       |
-| `keybinding:*`                                      | SWALLOW     | [`Wind`][Wind] 🍃      | No                       |
-| `notification:*`                                    | SWALLOW     | [`Wind`][Wind] 🍃      | No                       |
-| `output:*`, `sky:output`                            | SWALLOW     | [`Mountain`][Mountain] ⛰️  | No                       |
-| `product:*`                                         | SWALLOW     | [`Mountain`][Mountain] ⛰️  | No                       |
-| `quickInput:*`, `quickpick:*`                       | SWALLOW     | [`Wind`][Wind] 🍃      | No                       |
-| `search:*`                                          | SWALLOW     | [`Mountain`][Mountain] ⛰️  | No                       |
-| `telemetry:*`                                       | DISCARD     | `None`      | No                       |
-| `terminal:*`                                        | SWALLOW     | [`Mountain`][Mountain] ⛰️  | No                       |
-| `theme:*`, `workbenchTheme:*`                       | SWALLOW     | [`Wind`][Wind] 🍃      | No                       |
-| `extensionGallery:*`, `extensionsGallery:*`         | SWALLOW     | [`Wind`][Wind] 🍃      | No                       |
-| `workspace:find`                                    | SWALLOW     | [`Mountain`][Mountain] ⛰️  | No                       |
-| any unmatched method                                | PASSTHROUGH | `None`      | Yes                      |
+| IPC family / method                                 | Action      | Redirect To               | VS Code sees?            |
+| --------------------------------------------------- | ----------- | ------------------------- | ------------------------ |
+| `MountainIPCInvoke`                                 | SWALLOW     | [`Mountain`][Mountain] ⛰️ | No (forwarded unchanged) |
+| `$setStatusBarMessage` / `$disposeStatusBarMessage` | SWALLOW     | [`Wind`][Wind] 🍃         | No                       |
+| `statusbar:*`                                       | SWALLOW     | [`Wind`][Wind] 🍃         | No                       |
+| `$scm:` / `scm:`                                    | SWALLOW     | [`Cocoon`][Cocoon] 🦋     | No                       |
+| `configuration:*`                                   | SWALLOW     | [`Wind`][Wind] 🍃         | No                       |
+| `dialog:*`, `showOpenDialog`, `showSaveDialog`      | SWALLOW     | [`Mountain`][Mountain] ⛰️ | No                       |
+| `file:*`                                            | SWALLOW     | [`Mountain`][Mountain] ⛰️ | No                       |
+| `keybinding:*`                                      | SWALLOW     | [`Wind`][Wind] 🍃         | No                       |
+| `notification:*`                                    | SWALLOW     | [`Wind`][Wind] 🍃         | No                       |
+| `output:*`, `sky:output`                            | SWALLOW     | [`Mountain`][Mountain] ⛰️ | No                       |
+| `product:*`                                         | SWALLOW     | [`Mountain`][Mountain] ⛰️ | No                       |
+| `quickInput:*`, `quickpick:*`                       | SWALLOW     | [`Wind`][Wind] 🍃         | No                       |
+| `search:*`                                          | SWALLOW     | [`Mountain`][Mountain] ⛰️ | No                       |
+| `telemetry:*`                                       | DISCARD     | `None`                    | No                       |
+| `terminal:*`                                        | SWALLOW     | [`Mountain`][Mountain] ⛰️ | No                       |
+| `theme:*`, `workbenchTheme:*`                       | SWALLOW     | [`Wind`][Wind] 🍃         | No                       |
+| `extensionGallery:*`, `extensionsGallery:*`         | SWALLOW     | [`Wind`][Wind] 🍃         | No                       |
+| `workspace:find`                                    | SWALLOW     | [`Mountain`][Mountain] ⛰️ | No                       |
+| any unmatched method                                | PASSTHROUGH | `None`                    | Yes                      |
 
 [`Mountain`][Mountain] ⛰️'s `SwallowMap`
 (`Element/Mountain/Configuration/Source/Shim/SwallowMap/Rules.rs`) evaluates the
@@ -328,7 +331,8 @@ compile-time `env!("TierShim")` value.
 | `TierShim` | `None`  | Master switch (`None` = zero overhead) |
 
 `TierShim` is a build-time environment value baked into the `__LandTier_Shim__`
-define and [`Mountain`][Mountain] ⛰️'s `env!("TierShim")`; there is no runtime override.
+define and [`Mountain`][Mountain] ⛰️'s `env!("TierShim")`; there is no runtime
+override.
 
 ### Tier Values ⚙️
 
@@ -345,11 +349,11 @@ The `TierShim` values are `None`, `Proxy`, `Replace`, `Own`, and `Preempt`.
 - `Replace`: `Gate.IsReplace` is true; the same modules run as at `Proxy`.
 - `Own`: `Gate.IsOwn` is true; `EventInterceptor` replaces
   `EventTarget.prototype.addEventListener` for swallowed event types.
-- `Preempt`: `Gate.IsPreempt` is true and `Gate.IsOwn` is also true; [`Land`][Land] 🏞️ owns
-  the `BrowserMain.open()` gate.
+- `Preempt`: `Gate.IsPreempt` is true and `Gate.IsOwn` is also true;
+  [`Land`][Land] 🏞️ owns the `BrowserMain.open()` gate.
 
-[`Mountain`][Mountain] ⛰️'s `Element/Mountain/Configuration/Source/Shim/Gate.rs` checks the
-baked `Enabled` predicate for the IPC pre-check
+[`Mountain`][Mountain] ⛰️'s `Element/Mountain/Configuration/Source/Shim/Gate.rs`
+checks the baked `Enabled` predicate for the IPC pre-check
 (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs`)
 and for the Track shim priority
 (`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Shim/Matches.rs`).
@@ -361,24 +365,28 @@ document the rule families and tier overrides.
 
 Each `Element` implements a different part of the `shim` system:
 
-| Element    | Role                     | Key Files                                                                                                                                                                              |
-| ---------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`Wind`][Wind] 🍃     | Coverage hub             | `Element/Wind/Source/Shim/`: `SwallowMap`, `RedirectBus`, `IPCInterceptor`, `EventInterceptor`, `NetworkProxy`, `AsyncProxy`, `QuickInputRedirect`, `ServiceRedirects`, `Gate`, `Type` |
-| [`Cocoon`][Cocoon] 🦋   | No shim-specific modules | Hosts the vanilla extension host in-process; the `vscode` API is stock                                                                                                                 |
+| Element                   | Role                     | Key Files                                                                                                                                                                              |
+| ------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`Wind`][Wind] 🍃         | Coverage hub             | `Element/Wind/Source/Shim/`: `SwallowMap`, `RedirectBus`, `IPCInterceptor`, `EventInterceptor`, `NetworkProxy`, `AsyncProxy`, `QuickInputRedirect`, `ServiceRedirects`, `Gate`, `Type` |
+| [`Cocoon`][Cocoon] 🦋     | No shim-specific modules | Hosts the vanilla extension host in-process; the `vscode` API is stock                                                                                                                 |
 | [`Mountain`][Mountain] ⛰️ | Rust-side `SwallowMap`   | `Element/Mountain/Configuration/Source/Shim/` (`Gate`, `NativeBus`, `SwallowMap`), `IPC`-level routing and native dispatch                                                             |
-| [`Sky`][Sky] 🌌      | `UI` integration         | No shim-specific modules; receives events from [`Mountain`][Mountain] ⛰️ through `SkyBridge`                                                                                                          |
-| [`Worker`][Worker] 🍩   | Service worker           | No shim-specific modules, not affected by engine hooks                                                                                                                                 |
+| [`Sky`][Sky] 🌌           | `UI` integration         | No shim-specific modules; receives events from [`Mountain`][Mountain] ⛰️ through `SkyBridge`                                                                                           |
+| [`Worker`][Worker] 🍩     | Service worker           | No shim-specific modules, not affected by engine hooks                                                                                                                                 |
 
-Elements not listed above ([`Air`][Air] 🪁, [`Cache`][Cache] 📦, [`Common`][Common] 🧑🏻‍🏭, [`Echo`][Echo] 📣, [`Exchange`][Exchange] 🔁,
-[`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Vine`][Vine] 🌿, [`Water`][Water] 💧) support the
-`shim` system but have no shim-specific modules. Events are routed through
-[`Wind`][Wind] 🍃 / [`Mountain`][Mountain] ⛰️ / [`Cocoon`][Cocoon] 🦋.
+Elements not listed above ([`Air`][Air] 🪁, [`Cache`][Cache] 📦,
+[`Common`][Common] 🧑🏻‍🏭, [`Echo`][Echo] 📣, [`Exchange`][Exchange] 🔁,
+[`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️,
+[`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Vine`][Vine] 🌿,
+[`Water`][Water] 💧) support the `shim` system but have no shim-specific
+modules. Events are routed through [`Wind`][Wind] 🍃 / [`Mountain`][Mountain] ⛰️
+/ [`Cocoon`][Cocoon] 🦋.
 
 ---
 
 ## Related Documentation 📖
 
-- [Polyfills](Polyfills.md): `Preload` shim, `SkyBridge`, [`Cocoon`][Cocoon] 🦋 prelude
+- [Polyfills](Polyfills.md): `Preload` shim, `SkyBridge`, [`Cocoon`][Cocoon] 🦋
+  prelude
 - [EditorCore](EditorCore.md): workbench adaptation and service layer
 - [BuildPipeline](BuildPipeline.md): build-time transforms and injections
 - [Architecture](Architecture.md): system architecture

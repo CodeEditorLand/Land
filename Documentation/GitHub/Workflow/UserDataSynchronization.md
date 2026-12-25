@@ -4,20 +4,21 @@
 
 - The workbench asks the host for user-data-sync state during startup and when
   the Accounts or Sync UI opens.
-- [`Mountain`][Mountain] ⛰️ answers the `userDataSync*` family with a no-provider state: no
-  account, no store, and no machine list.
+- [`Mountain`][Mountain] ⛰️ answers the `userDataSync*` family with a
+  no-provider state: no account, no store, and no machine list.
 - No sync store is contacted and no account is signed in.
-- Extension `workspaceState` and `globalState` persist through [`Mountain`][Mountain] ⛰️'s
-  storage IPC.
-- Extension secrets use [`Mountain`][Mountain] ⛰️'s AES-256-GCM encryption before they are
-  written to storage.
+- Extension `workspaceState` and `globalState` persist through
+  [`Mountain`][Mountain] ⛰️'s storage IPC.
+- Extension secrets use [`Mountain`][Mountain] ⛰️'s AES-256-GCM encryption
+  before they are written to storage.
 - When a sync provider is added, the same channel family is the integration
   point for settings, keybindings, snippets and extensions.
 
-> [!NOTE] [`Cocoon`][Cocoon] 🦋 hosts the vanilla VS Code extension host from [`Rest`][Rest] ⛱️.
-> [`Mountain`][Mountain] ⛰️ owns storage, configuration and the `userDataSync*` IPC channels;
-> [`Wind`][Wind] 🍃 and [`Sky`][Sky] 🌌 route the workbench calls through `MountainIPCInvoke` and
-> `sky://` events. [`Mountain`][Mountain] ⛰️'s
+> [!NOTE] [`Cocoon`][Cocoon] 🦋 hosts the vanilla VS Code extension host from
+> [`Rest`][Rest] ⛱️. [`Mountain`][Mountain] ⛰️ owns storage, configuration and
+> the `userDataSync*` IPC channels; [`Wind`][Wind] 🍃 and [`Sky`][Sky] 🌌 route
+> the workbench calls through `MountainIPCInvoke` and `sky://` events.
+> [`Mountain`][Mountain] ⛰️'s
 > `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/UserData/UserDataSync.rs`
 > answers every user-data-sync channel with the no-provider state; it does not
 > contact a sync store or sign in an account.
@@ -193,7 +194,8 @@ sequenceDiagram
 ## Extension Storage via [Mountain][Mountain] ⛰️ 🗄️
 
 - Extension `workspaceState` and `globalState` (`Memento`) are backed by
-  [`Mountain`][Mountain] ⛰️'s storage IPC, not by a local file managed by the extension.
+  [`Mountain`][Mountain] ⛰️'s storage IPC, not by a local file managed by the
+  extension.
 - The workbench storage service calls `storage:get`, `storage:set`,
   `storage:getItems`, `storage:updateItems`, `storage:delete` and
   `storage:keys`.
@@ -210,8 +212,8 @@ sequenceDiagram
 
 ## Extension Secrets via [Mountain][Mountain] ⛰️ Encryption 🔑
 
-`context.secrets` uses [`Mountain`][Mountain] ⛰️'s AES-256-GCM encryption layer rather than
-plaintext storage.
+`context.secrets` uses [`Mountain`][Mountain] ⛰️'s AES-256-GCM encryption layer
+rather than plaintext storage.
 
 - **`secrets.store(key, value)`:**
     - The workbench's secret storage encrypts the value through the
@@ -243,8 +245,8 @@ and `Decrypt.rs`) use AES-256-GCM:
 - Ciphertext, not plaintext, is written to storage.
 - The workbench fires its secret-change event after every store or delete call.
 - When the workbench's encryption service reports encryption unavailable, its
-  secret storage falls back to in-memory storage; the [`Mountain`][Mountain] ⛰️ handlers are
-  the persistent path.
+  secret storage falls back to in-memory storage; the [`Mountain`][Mountain] ⛰️
+  handlers are the persistent path.
 
 ---
 
