@@ -24,7 +24,7 @@ pub fn Fn(
 		Out.push(Surface::Type {
 			Derivation:String::from("join:command-route"),
 
-			ID:Surface::Id_Of::Fn(&Plane, &Mechanism, &Each.Command, ""),
+			ID:Surface::ID_Of::Fn(&Plane, &Mechanism, &Each.Command, ""),
 
 			Key:Each.Command.clone(),
 

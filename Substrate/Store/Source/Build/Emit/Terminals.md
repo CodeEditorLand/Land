@@ -4,9 +4,9 @@
 // ## Contract
 //
 // - `TERMINALS` as `&[(&str, &str, &str, &str, &str, &[&str], &str)]` and
-//   `Terminal(<Id>) -> Option<&'static ...>` are derived from
+//   `Terminal(<ID>) -> Option<&'static ...>` are derived from
 //   `Store::Terminal` rows.
-// - `Terminal` returns the first row whose first field equals `<Id>`; `None`
+// - `Terminal` returns the first row whose first field equals `<ID>`; `None`
 //   otherwise.
 // - `MUST NOT` be edited by hand: `Build` regenerates the file from
 //   `Knowledge.redb` (mechanism: generated output).

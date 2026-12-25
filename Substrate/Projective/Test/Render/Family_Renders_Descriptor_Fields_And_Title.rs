@@ -29,7 +29,7 @@ fn Fn() {
 
 		Count:Zero_Count,
 
-		IDs:No_Ids,
+		IDs:No_IDs,
 
 		Key_Mode:Key_Mode::Full,
 
@@ -79,7 +79,7 @@ use crate::Support::{
 	BodyOf::Fn as Body_Of,
 	NoConsistent::Fn as No_Consistent,
 	NoEval::Fn as No_Eval,
-	NoIds::Fn as No_Ids,
+	NoIDs::Fn as No_IDs,
 	NoRows::Fn as No_Rows,
 	ZeroCount::Fn as Zero_Count,
 };

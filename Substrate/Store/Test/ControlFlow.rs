@@ -10,7 +10,7 @@
 //! - `FlowProjection::Validate` MUST refuse a rail that is not `Rail=State`, an
 //!   unknown `Output_Kind`, an unknown `Status` and a bad digest (mechanism:
 //!   `Result`).
-//! - `FlowProjection::Id_Of(<Template>, <Selection>)` MUST return
+//! - `FlowProjection::ID_Of(<Template>, <Selection>)` MUST return
 //!   `<Template>/<Selection>`.
 //! - `Write`/`Read` MUST round-trip both families with the same row count.
 //!
@@ -53,8 +53,8 @@ pub mod ControlFlow_Refuses_Bad_Kind_And_Digest;
 #[path = "ControlFlow/FlowProjection_Refuses_Bad_Rail_Output_Kind_Status_And_Digest.rs"]
 pub mod FlowProjection_Refuses_Bad_Rail_Output_Kind_Status_And_Digest;
 
-#[path = "ControlFlow/The_Projection_Id_Is_Template_Slash_Selection.rs"]
-pub mod The_Projection_Id_Is_Template_Slash_Selection;
+#[path = "ControlFlow/The_Projection_ID_Is_Template_Slash_Selection.rs"]
+pub mod The_Projection_ID_Is_Template_Slash_Selection;
 
 #[path = "ControlFlow/ControlFlow_And_Projection_Round_Trip.rs"]
 pub mod ControlFlow_And_Projection_Round_Trip;

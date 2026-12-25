@@ -21,5 +21,5 @@ pub mod NestedScopeInlined;
 #[path = "Expressions/BorrowInlined.rs"]
 pub mod BorrowInlined;
 
-#[path = "Expressions/PositionDtoInlined.rs"]
-pub mod PositionDtoInlined;
+#[path = "Expressions/PositionDTOInlined.rs"]
+pub mod PositionDTOInlined;

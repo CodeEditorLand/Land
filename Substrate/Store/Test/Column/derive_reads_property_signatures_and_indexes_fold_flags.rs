@@ -27,7 +27,7 @@ fn Fn() {
 			Module:"editor".to_string(),
 			Name:"Position".to_string(),
 			Side:"both".to_string(),
-			SourceSha256:None,
+			SourceSHA256:None,
 		}],
 	)
 	.expect("write schema");

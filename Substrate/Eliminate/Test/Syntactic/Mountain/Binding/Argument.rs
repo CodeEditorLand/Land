@@ -6,8 +6,8 @@
 #[path = "Argument/CallArgumentCollidesWithReceiver.rs"]
 pub mod CallArgumentCollidesWithReceiver;
 
-#[path = "Argument/MountainContextDtoIntoFnArg.rs"]
-pub mod MountainContextDtoIntoFnArg;
+#[path = "Argument/MountainContextDTOIntoFnArg.rs"]
+pub mod MountainContextDTOIntoFnArg;
 
 #[path = "Argument/NegatedBoolGuardInlined.rs"]
 pub mod NegatedBoolGuardInlined;

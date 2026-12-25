@@ -86,7 +86,7 @@ Family! {
 			],
 		)?;
 
-		let Expected = Id_Of::Fn(&Each.Plane, &Each.Mechanism, &Each.Key, &Each.Method);
+		let Expected = ID_Of::Fn(&Each.Plane, &Each.Mechanism, &Each.Key, &Each.Method);
 
 		if Each.ID != Expected {
 			return Err(format!(
@@ -188,8 +188,8 @@ Family! {
 	Message: "every surface names its id, plane, mechanism, key, provider, source and status",
 }
 
-#[path = "Surface/Id_Of.rs"]
-pub mod Id_Of;
+#[path = "Surface/ID_Of.rs"]
+pub mod ID_Of;
 
 #[path = "Surface/Census.rs"]
 pub mod Census;

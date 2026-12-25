@@ -49,8 +49,8 @@ service-worker Elements.
 | Layer      | File or Module                                                                           | Pipe                              |
 | ---------- | ---------------------------------------------------------------------------------------- | --------------------------------- |
 | `Mountain` | `Element/Mountain/Configuration/Source/IPC/DevLog/EmitOTLPSpan.rs`                       | `OTLP`                            |
-| `Mountain` | `Element/Mountain/Configuration/Source/Diagnostics/Macro/OtelSpan.rs`                    | `OTLP` (`Telemetry` feature)      |
-| `Mountain` | `Element/Mountain/Configuration/Source/Diagnostics/Macro/OtelEvent.rs`                   | `OTLP` (`Telemetry` feature)      |
+| `Mountain` | `Element/Mountain/Configuration/Source/Diagnostics/Macro/OTelSpan.rs`                    | `OTLP` (`Telemetry` feature)      |
+| `Mountain` | `Element/Mountain/Configuration/Source/Diagnostics/Macro/OTelEvent.rs`                   | `OTLP` (`Telemetry` feature)      |
 | `Mountain` | `Element/Mountain/Configuration/Source/Binary/Build/Support/Telemetry/Constants/OTLP.rs` | compile-time `Emit`               |
 | `Cocoon`   | `Element/Cocoon/Source/Telemetry/OTLPBridge.ts`                                          | `OTLP`                            |
 | `Cocoon`   | `Element/Cocoon/Source/Hooks/Telemetry.ts`                                               | `OTLP` (hook)                     |
@@ -114,7 +114,7 @@ Source notes for the event tables:
   `error_tag` and `error_message` attributes.
 - `land:mountain:ipc:<command>` and its `:error` form are emitted for
   non-high-frequency IPC calls in
-  `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIpcInvoke.rs`.
+  `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs`.
 - `Cocoon`'s `WithSpan` emits `<Name>` on success and `<Name>:error` on throw;
   `LogEvent` maps `$publicLog`/`$publicLog2` calls to `maincontext.<Method>`.
 - `Mountain`'s `otel_span!`/`otel_event!` names are emitted only when the
@@ -161,7 +161,7 @@ Every layer compiles the telemetry stack out of release builds.
 
 | Layer        | Mechanism                                                                                                                                                                                                                                                                                   | Result                                                                                    |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `Rust`       | `cfg!(debug_assertions)` in `Element/Common/Configuration/Source/Communication/Telemetry/Allowed/OTLP.rs` and `Element/Mountain/Configuration/Source/Diagnostics/Emit/EmissionAllowed.rs`; `feature = "Telemetry"` in `Element/Mountain/Configuration/Source/Diagnostics/Macro/OtelSpan.rs` | Release builds return before any POST; span macros compile to nothing without the feature |
+| `Rust`       | `cfg!(debug_assertions)` in `Element/Common/Configuration/Source/Communication/Telemetry/Allowed/OTLP.rs` and `Element/Mountain/Configuration/Source/Diagnostics/Emit/EmissionAllowed.rs`; `feature = "Telemetry"` in `Element/Mountain/Configuration/Source/Diagnostics/Macro/OTelSpan.rs` | Release builds return before any POST; span macros compile to nothing without the feature |
 | `TypeScript` | `process.env["NODE_ENV"] === "production"` early return in `Element/Cocoon/Source/Telemetry/OTLPBridge/Function/CaptureSpan.ts`; `Emit` includes `process.env["NODE_ENV"] !== "production"` in `Element/Cocoon/Source/Telemetry/Configuration/Function/ReadConfiguration.ts`                | The bundler `define` folds the guard and drops the payload code                           |
 | `Sky`        | `import.meta.env.DEV` in `Element/Sky/Source/Workbench/TelemetryBridge.astro` and `Element/Sky/Source/Workbench/Electron/OTELBridge.ts`                                                                                                                                                     | `astro build` drops the bridge import                                                     |
 | `Worker`     | `__DEV__` lazy import in `Element/Worker/Source/Worker.ts` and `!__DEV__` early return in `Element/Worker/Source/Telemetry/Bridge/CaptureSpan.ts`                                                                                                                                           | The production bundle never imports the bridge                                            |

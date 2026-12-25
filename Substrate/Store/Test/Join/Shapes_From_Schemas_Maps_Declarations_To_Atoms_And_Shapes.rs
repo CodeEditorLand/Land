@@ -34,7 +34,7 @@ fn Fn() {
 
 		Side:String::from("browser"),
 
-		SourceSha256:Some(String::from("abc")),
+		SourceSHA256:Some(String::from("abc")),
 	};
 
 	let Enum = Schema::Type {
@@ -58,7 +58,7 @@ fn Fn() {
 
 		Side:String::from("browser"),
 
-		SourceSha256:None,
+		SourceSHA256:None,
 	};
 
 	let Rows = LibraryStore::Inventory::Join::Shapes_From_Schemas::Fn(&[

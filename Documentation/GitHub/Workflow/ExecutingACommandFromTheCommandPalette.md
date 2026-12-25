@@ -174,7 +174,7 @@ sequenceDiagram
 `Mountain` owns this phase.
 
 9. **Command dispatch**
-   ([`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIpcInvoke.rs`](../../../Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIpcInvoke.rs),
+   ([`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs`](../../../Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs),
    [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Dispatch/Commands/Execute.rs`](../../../Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Dispatch/Commands/Execute.rs)).
     - **Action:** `MountainIPCInvoke` routes `commands:execute` or
       `commands:executeCommand` to the command execution handler.

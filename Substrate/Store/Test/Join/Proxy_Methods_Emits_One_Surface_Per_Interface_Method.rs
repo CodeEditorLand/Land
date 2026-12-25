@@ -20,7 +20,7 @@ fn Fn() {
 
 		Side:String::from("browser"),
 
-		SourceSha256:None,
+		SourceSHA256:None,
 	};
 
 	let Schema = Schema::Type {
@@ -66,7 +66,7 @@ fn Fn() {
 
 		Side:String::from("browser"),
 
-		SourceSha256:None,
+		SourceSHA256:None,
 	};
 
 	let Rows =

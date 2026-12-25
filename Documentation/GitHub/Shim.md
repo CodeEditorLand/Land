@@ -350,7 +350,7 @@ The `TierShim` values are `None`, `Proxy`, `Replace`, `Own`, and `Preempt`.
 
 `Mountain`'s `Element/Mountain/Configuration/Source/Shim/Gate.rs` checks the
 baked `Enabled` predicate for the IPC pre-check
-(`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIpcInvoke.rs`)
+(`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs`)
 and for the Track shim priority
 (`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Shim/Matches.rs`).
 

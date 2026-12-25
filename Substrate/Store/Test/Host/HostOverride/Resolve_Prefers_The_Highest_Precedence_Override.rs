@@ -13,7 +13,7 @@ fn Fn() {
 
 	let High = Override_Row("O/High", "Clipboard", 10, "Profile=Desktop");
 
-	let (Provider_Id, Expr) = Host::Dispersion::Override::Resolve::Fn(
+	let (Provider_ID, Expr) = Host::Dispersion::Override::Resolve::Fn(
 		"Host/Contract",
 		"Clipboard",
 		&[Low.clone(), High.clone()],
@@ -21,7 +21,7 @@ fn Fn() {
 	)
 	.expect("resolves");
 
-	assert_eq!(Provider_Id, "Tauri");
+	assert_eq!(Provider_ID, "Tauri");
 
 	assert!(Expr.contains("__TAURI__"));
 
@@ -38,7 +38,7 @@ fn Fn() {
 		"the refusal names the ambiguity: {Error}"
 	);
 
-	let (Provider_Id, Expr) = Host::Dispersion::Override::Resolve::Fn(
+	let (Provider_ID, Expr) = Host::Dispersion::Override::Resolve::Fn(
 		"Host/Contract",
 		"Invoke",
 		&[],
@@ -46,7 +46,7 @@ fn Fn() {
 	)
 	.expect("no override falls back to the provider");
 
-	assert_eq!(Provider_Id, "Tauri");
+	assert_eq!(Provider_ID, "Tauri");
 
 	assert!(Expr.contains("__LAND_HOST__"));
 }

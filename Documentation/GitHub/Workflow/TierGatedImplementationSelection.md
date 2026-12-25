@@ -311,7 +311,7 @@ applies to each variable.
       `Tier*` value, and watches each key for changes.
 
 2. **Runtime dispatch in `MountainIpcInvoke`
-   (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIpcInvoke.rs`).**
+   (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs`).**
     - Per-subsystem dispatch arms read a baked constant such as `TierSCM::Const`
       (defined with `env!("TierSCM", "Mountain")`) and call
       `TierRoutesToNode(BakedConst, "TierSCM")`.
@@ -520,7 +520,7 @@ applies to each variable.
 | Mountain  | `Element/Mountain/Configuration/Build.rs`                                                                      | Build script entry                         |
 | Mountain  | `Element/Mountain/Configuration/Generated/Rest/Environment.rs`                                                 | Generated tier environment table           |
 | Mountain  | `Element/Mountain/Configuration/Source/LandFixTier.rs`                                                         | Runtime banner, all tiers                  |
-| Mountain  | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIpcInvoke.rs`      | Per-subsystem dispatch arms                |
+| Mountain  | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs`      | Per-subsystem dispatch arms                |
 | Mountain  | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Tier/Routing/TierRoutesToNode.rs` | Runtime-over-baked route tier resolution   |
 | Cocoon    | `Element/Cocoon/Source/Configuration/BundlePlan.ts`                                                            | Bundle define plan                         |
 | Cocoon    | `Element/Cocoon/Source/Configuration/Variants.ts`                                                              | Content, hosting and transport variants    |

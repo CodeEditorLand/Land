@@ -41,7 +41,7 @@ pub fn Fn(
 			Out.push(Surface::Type {
 				Derivation:String::from("join:proxy-schema"),
 
-				ID:Surface::Id_Of::Fn(&Plane, &Mechanism, &Key, &Method),
+				ID:Surface::ID_Of::Fn(&Plane, &Mechanism, &Key, &Method),
 
 				Key,
 

@@ -44,7 +44,7 @@ pub(super) fn Fn() -> Vec<Type> {
 
 			Host:String::from("Tauri"),
 
-			ID:Id_Of::Fn("Tauri", "IPC"),
+			ID:ID_Of::Fn("Tauri", "IPC"),
 
 			Implementation:String::from(
 				"Store::Interface::Host::Declaration::Template::Defaults",

@@ -11,7 +11,7 @@ fn Fn() {
 	Each.Plane = String::from("Nowhere");
 
 	Each.ID =
-		Surface::Id_Of::Fn("Nowhere", "channel-registration", "statusbar", "");
+		Surface::ID_Of::Fn("Nowhere", "channel-registration", "statusbar", "");
 
 	assert!(Surface::Validate(Path::new(""), &Each).is_err());
 
@@ -19,7 +19,7 @@ fn Fn() {
 
 	Each.Mechanism = String::from("telepathy");
 
-	Each.ID = Surface::Id_Of::Fn("RendererMain", "telepathy", "statusbar", "");
+	Each.ID = Surface::ID_Of::Fn("RendererMain", "telepathy", "statusbar", "");
 
 	assert!(Surface::Validate(Path::new(""), &Each).is_err());
 }

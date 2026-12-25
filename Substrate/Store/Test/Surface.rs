@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Surface::Validate` MUST accept a complete surface whose `ID` equals
-//!   `Surface::Id_Of(<Plane>, <Mechanism>, <Key>, <Method>)` and MUST refuse a
+//!   `Surface::ID_Of(<Plane>, <Mechanism>, <Key>, <Method>)` and MUST refuse a
 //!   non-canonical id, a missing field, an unknown plane or mechanism, an
 //!   unknown provider or an unknown status (mechanism: `Result`).
 //! - A `Derived` or `Hole` surface MAY carry provider `Unknown`, while a
@@ -43,8 +43,8 @@ mod Support;
 #[path = "Surface/A_Complete_Surface_Is_Accepted.rs"]
 pub mod A_Complete_Surface_Is_Accepted;
 
-#[path = "Surface/The_Id_Must_Be_Canonical.rs"]
-pub mod The_Id_Must_Be_Canonical;
+#[path = "Surface/The_ID_Must_Be_Canonical.rs"]
+pub mod The_ID_Must_Be_Canonical;
 
 #[path = "Surface/Missing_Fields_Are_Refused.rs"]
 pub mod Missing_Fields_Are_Refused;

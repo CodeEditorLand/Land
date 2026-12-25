@@ -19,7 +19,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// its runner's handler list, and no handler names a hook the port does
 	// not declare.
 	{
-		for (Port_Id, Handlers, Check) in {
+		for (Port_ID, Handlers, Check) in {
 			let Eliminated:[(&str, &[&str], &str); 3] = [
 				(
 					"Procedure/Export",
@@ -42,7 +42,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		} {
 			let Port = crate::Workflow::Port::Defaults()
 				.into_iter()
-				.find(|Each| Each.ID == Port_Id);
+				.find(|Each| Each.ID == Port_ID);
 
 			match Port {
 				Some(Port) => {
@@ -57,7 +57,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 								Hook,
 								"Error",
 								&format!(
-									"hook `{Hook}` of `{Port_Id}` has no \
+									"hook `{Hook}` of `{Port_ID}` has no \
 									 handler in the runner's handler list"
 								),
 							));
@@ -76,7 +76,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 								"Error",
 								&format!(
 									"handler `{Handler}` is not a hook of \
-									 `{Port_Id}`"
+									 `{Port_ID}`"
 								),
 							));
 						}
@@ -86,9 +86,9 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				None => {
 					Out.push(One(
 						Check,
-						Port_Id,
+						Port_ID,
 						"Error",
-						&format!("`{Port_Id}` port is not declared"),
+						&format!("`{Port_ID}` port is not declared"),
 					));
 				},
 			}

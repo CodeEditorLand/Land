@@ -26,7 +26,7 @@ document to the `Pipe` collector. Span timestamps are Unix-epoch nanoseconds.
 
 | Concern                  | Owner                                                                                                                    | Sink               |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------ |
-| Span creation (Rust)     | `otel_span!` / `otel_event!` (`Element/Mountain/Configuration/Source/Diagnostics/Macro/OtelSpan.rs`, `OtelEvent.rs`)     | `OTLP` collector   |
+| Span creation (Rust)     | `otel_span!` / `otel_event!` (`Element/Mountain/Configuration/Source/Diagnostics/Macro/OTelSpan.rs`, `OTelEvent.rs`)     | `OTLP` collector   |
 | Span creation (Node)     | `CaptureSpan` / `WithSpan` (`Element/Cocoon/Source/Telemetry/OTLPBridge/Function/`)                                      | `OTLP` collector   |
 | Span creation (Renderer) | `land:*` performance entries observed by `OTELBridge`                                                                    | `OTLP` collector   |
 | Sidecar events           | `Common::Telemetry::Capture::Event::Fn` (`Element/Common/Configuration/Source/Communication/Telemetry/Capture/Event.rs`) | `OTLP` collector   |
@@ -53,10 +53,10 @@ graph TB
 `Mountain` exposes two instrumentation macros:
 
 - `otel_span!(Name, StartNano[, Attributes])` in
-  `Element/Mountain/Configuration/Source/Diagnostics/Macro/OtelSpan.rs` emits a
+  `Element/Mountain/Configuration/Source/Diagnostics/Macro/OTelSpan.rs` emits a
   completed span from `StartNano` to now.
 - `otel_event!(Name[, Attributes])` in
-  `Element/Mountain/Configuration/Source/Diagnostics/Macro/OtelEvent.rs` emits a
+  `Element/Mountain/Configuration/Source/Diagnostics/Macro/OTelEvent.rs` emits a
   point event as a zero-duration span.
 
 Both macros compile to nothing unless the `Telemetry` Cargo feature is enabled.
@@ -101,7 +101,7 @@ pub fn Fn(Name:&str, StartNano:u64, EndNano:u64, Attributes:&[(&str, &str)]) {
 ```
 
 A representative call site in
-`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIpcInvoke.rs`:
+`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs`:
 
 ```rust
 let SpanName = match Result.is_err() {

@@ -99,7 +99,7 @@ sequenceDiagram
 
 2. **Dispatch (`Mountain`).**
     - **Action:** `MountainIpcInvoke`
-      (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIpcInvoke.rs`)
+      (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs`)
       matches the `userDataSync:`, `userDataSyncAccount:`,
       `userDataSyncStoreManagement:`, `userDataSyncMachines:`,
       `userDataAutoSync:` and `IUserDataSyncResourceProviderService:` prefixes.

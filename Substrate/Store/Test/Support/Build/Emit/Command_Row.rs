@@ -12,7 +12,7 @@ pub fn Fn(ID:&str) -> LibraryStore::Contract::Command::Type {
 
 		Line:Some(1),
 
-		SourceSha256:None,
+		SourceSHA256:None,
 
 		Side:String::from("both"),
 

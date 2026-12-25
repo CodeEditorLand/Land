@@ -36,9 +36,12 @@ single-Variant: `Maintain Build --Variant <name>` or
 - **Route presets** - 23 named presets in
   `Element/Mountain/Configuration/Source/Route/Table/Presets.rs`; each fixes the
   `Shell`, `Workbench`, `ExtensionHost`, `Transport` and `Compile` dimensions.
-- **Profiles** - 39 profiles in
-  `Element/Mountain/Configuration/Source/Route/Table/Profiles.rs`, each mapped
-  onto one preset. `Maintain Build --Profile <name>` selects one.
+- **Profiles** - 48 profiles: the 39 in
+  `Element/Mountain/Configuration/Source/Route/Table/Profiles.rs` plus nine
+  configured extras, each mapped onto one preset.
+  `Maintain Build --Profile <name>` selects one. The generated
+  [`Build Manual`](../Manual/README.md) lists every profile and its operating
+  conditions.
 - **Overlays** - the `.env.Land*` files loaded by
   `Substrate/Compositional/Source/Environment/Resolve/Resolve_Files.rs`. Flavor
   overlays are `RustOnly`, `NodeFirst`, `Full` and `Bundled`

@@ -23,7 +23,7 @@ pub fn Fn(Surfaces:&[Surface::Type]) -> Surface_S2 {
 	for (Plane, mut Row) in By_Plane {
 		Row.sort_by(|A, B| A.ID.cmp(&B.ID));
 
-		let Sequence_Id = format!("S2Sequence/{Plane}");
+		let Sequence_ID = format!("S2Sequence/{Plane}");
 
 		let mut Steps:Vec<String> = Vec::new();
 
@@ -51,7 +51,7 @@ pub fn Fn(Surfaces:&[Surface::Type]) -> Surface_S2 {
 
 				Seq:(Index + 1) as u64,
 
-				Sequence:Sequence_Id.clone(),
+				Sequence:Sequence_ID.clone(),
 
 				Shape:format!("S2Shape/{}", Each.Mechanism),
 
@@ -69,7 +69,7 @@ pub fn Fn(Surfaces:&[Surface::Type]) -> Surface_S2 {
 		let mut Sequence = S2::Family::Sequence::Type {
 			Digest:String::new(),
 
-			ID:Sequence_Id,
+			ID:Sequence_ID,
 
 			Path:Spatial::Cell::Embed::Key_Of_Path::Fn(&["Plane", &Plane])
 				.unwrap_or_else(|_| {

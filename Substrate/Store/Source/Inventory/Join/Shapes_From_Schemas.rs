@@ -16,7 +16,7 @@ pub fn Fn(Schemas:&[Schema::Type]) -> Vec<S2::Family::Shape::Type> {
 		let Emit = Operational::Seal::Digest::Fn(&[
 			&Each.ID,
 			&Each.Name,
-			Each.SourceSha256.as_deref().unwrap_or(""),
+			Each.SourceSHA256.as_deref().unwrap_or(""),
 		]);
 
 		let Cell =

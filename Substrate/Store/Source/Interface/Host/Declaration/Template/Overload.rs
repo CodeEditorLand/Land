@@ -21,7 +21,7 @@ pub fn Fn(
 
 		Host:String::from(Host),
 
-		ID:Id_Of::Fn(Host, &One.Contract),
+		ID:ID_Of::Fn(Host, &One.Contract),
 
 		Implementation:String::from(Implementation),
 

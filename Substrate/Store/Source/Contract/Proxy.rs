@@ -38,7 +38,7 @@ Family! {
 
 		Line: Option<u32>,
 
-		SourceSha256: Option<String>,
+		SourceSHA256: Option<String>,
 
 		Side: String,
 

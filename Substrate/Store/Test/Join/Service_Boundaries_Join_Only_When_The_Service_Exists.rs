@@ -54,7 +54,7 @@ fn Fn() {
 
 		Side:String::from("browser"),
 
-		SourceSha256:None,
+		SourceSHA256:None,
 
 		Symbol:String::from("StatusbarService"),
 

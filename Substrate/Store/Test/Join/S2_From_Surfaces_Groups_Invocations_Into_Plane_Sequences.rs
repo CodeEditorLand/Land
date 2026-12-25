@@ -19,7 +19,7 @@ fn Fn() {
 		LibraryStore::Inventory::Surface::Type {
 			Derivation:String::from("test"),
 
-			ID:LibraryStore::Inventory::Surface::Id_Of::Fn(
+			ID:LibraryStore::Inventory::Surface::ID_Of::Fn(
 				&Plane, &Mechanism, &Key, &Method,
 			),
 

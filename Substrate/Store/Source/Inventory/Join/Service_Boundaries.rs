@@ -24,7 +24,7 @@ pub fn Fn(
 		Out.push(Surface::Type {
 			Derivation:String::from("join:service-boundary"),
 
-			ID:Surface::Id_Of::Fn(&Plane, &Mechanism, &Each.Service, ""),
+			ID:Surface::ID_Of::Fn(&Plane, &Mechanism, &Each.Service, ""),
 
 			Key:Each.Service.clone(),
 

@@ -46,6 +46,8 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 				Name
 			};
 
+			let Name = Acronym::Fn(&Name);
+
 			if !Emitted.insert(ID.clone()) {
 				return None;
 			}
@@ -90,5 +92,7 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 		&Header_Asset::Fn(Command_Header_Text::Const),
 	)
 }
+
+mod Acronym;
 
 use super::*;

@@ -25,7 +25,7 @@ use Tabular::Record::Descriptor::{
 use crate::Support::{
 	BodyOf::Fn as Body_Of,
 	NoEval::Fn as No_Eval,
-	NoIds::Fn as No_Ids,
+	NoIDs::Fn as No_IDs,
 	NoRows::Fn as No_Rows,
 	ZeroCount::Fn as Zero_Count,
 };

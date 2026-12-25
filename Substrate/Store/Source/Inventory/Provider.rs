@@ -140,8 +140,8 @@ Family! {
 	Message: "every provider names its id, plane, channel, kind, owner, state and digest",
 }
 
-#[path = "Provider/Id_Of.rs"]
-pub mod Id_Of;
+#[path = "Provider/ID_Of.rs"]
+pub mod ID_Of;
 
 #[path = "Provider/Digest_For.rs"]
 pub mod Digest_For;

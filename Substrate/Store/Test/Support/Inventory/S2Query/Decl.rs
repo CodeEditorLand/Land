@@ -26,7 +26,7 @@ pub fn Fn(Module:&str, Name:&str) -> Schema::Type {
 
 		Side:String::from("browser"),
 
-		SourceSha256:None,
+		SourceSHA256:None,
 	}
 }
 

@@ -6,7 +6,7 @@ pub(super) fn Fn() -> Vec<Type> {
 	let mut Row = Type {
 		Digest:String::new(),
 
-		ID:Id_Of::Fn("ControlFlow/Boot.Advance", "Desktop"),
+		ID:ID_Of::Fn("ControlFlow/Boot.Advance", "Desktop"),
 
 		Output_Digest:String::from("pending"),
 

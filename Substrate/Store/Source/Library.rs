@@ -60,4 +60,4 @@ pub mod Runtime;
 pub mod Workflow;
 
 #[cfg(test)]
-mod UriValue_Test;
+mod URIValue_Test;

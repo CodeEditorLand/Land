@@ -15,7 +15,7 @@ pub fn Fn() -> Provider::Type {
 
 		Handler:String::new(),
 
-		ID:Provider::Id_Of::Fn("RendererMain", "statusbar:set", ""),
+		ID:Provider::ID_Of::Fn("RendererMain", "statusbar:set", ""),
 
 		Kind:String::from("Native"),
 

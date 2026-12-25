@@ -12,6 +12,10 @@ tree. Telemetry is `OTLP`-only and development opt-in; `Vine` gRPC is loopback
 - token + optional TLS. Builds are single-Variant through
   `Maintain Build --Variant <name>` or `--Profile <name>`.
 
+> The generated [`Build Manual`](../Manual/README.md) is the authoritative
+> per-build reference. It is rendered from the live route, flavor and icon
+> tables and covers all 48 profiles, 10 shell variants and every flavor icon.
+
 This document covers:
 
 - The build flow
@@ -187,7 +191,7 @@ lowercase alias; the PascalCase spelling is canonical.
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--Variant <name>`     | Build one shell variant by name (`Browser`, `BrowserProxy`, `Electron`, `Mountain`, `Node`, `Bundled/Browser`, `Bundled/Electron`, `Bundled/Sessions`, `Bundled/Workbench`, `Mountain/WebviewHost`), or a flavor expression (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, joined by `+`) |
 | `--Flavor <name>`      | Select flavor overlays (`RustOnly`, `NodeFirst`, `Full`, `Bundled`), joined by `+`; mutually exclusive overlays are refused                                                                                                                                                             |
-| `--Profile <name>`     | Select a build profile; 39 profiles map onto 23 route presets                                                                                                                                                                                                                           |
+| `--Profile <name>`     | Select a build profile; 48 profiles map onto 23 route presets                                                                                                                                                                                                                           |
 | `--Workbench <name>`   | Override the workbench type                                                                                                                                                                                                                                                             |
 | `--NodeVersion <ver>`  | Override the `Node.js` version (`NODE_VERSION`)                                                                                                                                                                                                                                         |
 | `--Environment <name>` | Override the `Node.js` environment                                                                                                                                                                                                                                                      |
@@ -205,9 +209,12 @@ Short forms: `-p`/`--Profile`, `-c`/`--Config`, `-w`/`--Workbench`,
 
 ### Build Profiles 📦
 
-`Maintain Build --Profile <name>` selects one of **39 build profiles** defined
-in `Element/Mountain/Configuration/Source/Route/Table/Profiles.rs`, mapped onto
-**23 route presets** in
+`Maintain Build --Profile <name>` selects one of **48 build profiles**: the 39
+profiles defined in
+`Element/Mountain/Configuration/Source/Route/Table/Profiles.rs` plus nine
+configured extras in
+`Element/Maintain/Configuration/Source/Build/Resolution/Route/Parse/EXTRA_PROFILES.rs`,
+mapped onto **23 route presets** in
 `Element/Mountain/Configuration/Source/Route/Table/Presets.rs`. Each profile
 names a preset; the preset fixes the `Shell`, `Workbench`, `ExtensionHost`,
 `Transport` and `Compile` dimensions.
@@ -253,6 +260,12 @@ names a preset; the preset fixes the `Shell`, `Workbench`, `ExtensionHost`,
 | `release-ipc`             | `IPC`           |
 | `swc-bundle`              | `Bundled`       |
 | `web-browser`             | `ServerBrowser` |
+
+> The table above lists the 39 profiles authored in `Profiles.rs`. The generated
+> [`Build Manual`](../Manual/README.md) lists all 48, including the nine
+> configured extras (`release-server`, `release-sidecar`, `release-minimal`,
+> `debug-server-node`, `production-server-node`, `debug-grove`,
+> `production-grove`, `debug-grove-web`, `production-grove-web`).
 
 `debug-electron-bundled`, `debug-headless`, `production-embedded` and the other
 route profiles are profiles that resolve to a route preset; they are not the

@@ -236,7 +236,7 @@ production sibling. Flavor overlays are selected by `--Variant` / `--Flavor`:
 
 Profiles are defined in
 `Element/Mountain/Configuration/Source/Route/Table/Profiles.rs` (39 profiles)
-and mapped onto the 23 presets in
+plus nine configured extras (48 total), and mapped onto the 23 presets in
 `Element/Mountain/Configuration/Source/Route/Table/Presets.rs`. The preset fixes
 the route dimensions:
 
@@ -323,7 +323,7 @@ The build command supports these arguments:
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `--Variant <name>`     | Build one shell variant by name, or a flavor expression (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, joined by `+`) |
 | `--Flavor <name>`      | Select flavor overlays (`RustOnly`, `NodeFirst`, `Full`, `Bundled`), joined by `+`                                  |
-| `--Profile <name>`     | Select a build profile; 39 profiles map onto 23 route presets                                                       |
+| `--Profile <name>`     | Select a build profile; 48 profiles map onto 23 route presets                                                       |
 | `--Workbench <name>`   | Override the workbench type                                                                                         |
 | `--NodeVersion <ver>`  | Override the `Node.js` version                                                                                      |
 | `--Environment <name>` | Override the `Node.js` environment                                                                                  |

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - Every shape emits its template tokens; `Uri_Value` expands to one valid
+//! - Every shape emits its template tokens; `URI_Value` expands to one valid
 //!   Rust expression that decodes `file://` URLs without `replace`.
 //!
 //! ## Limits
@@ -11,4 +11,4 @@
 
 pub mod The_Shapes_Emit_Their_Templates;
 
-pub mod Uri_Value_Decodes_File_Urls;
+pub mod URI_Value_Decodes_File_URLs;

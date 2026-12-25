@@ -11,8 +11,8 @@ pub mod BodyOf;
 #[path = "Support/ZeroCount.rs"]
 pub mod ZeroCount;
 
-#[path = "Support/NoIds.rs"]
-pub mod NoIds;
+#[path = "Support/NoIDs.rs"]
+pub mod NoIDs;
 
 #[path = "Support/NoRows.rs"]
 pub mod NoRows;

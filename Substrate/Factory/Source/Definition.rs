@@ -169,7 +169,7 @@ L! {
 	// the Windows `/C:/...` drive form, a `localhost` or UNC host and the
 	// query/fragment dropped); any other text is already a path or an opaque
 	// URI and passes through unchanged.
-	shape Uri_Value(Value) = quote {
+	shape URI_Value(Value) = quote {
 		{
 			let Input = #Value;
 

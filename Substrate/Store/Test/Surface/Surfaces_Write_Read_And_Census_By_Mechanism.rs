@@ -14,7 +14,7 @@ fn Fn() {
 	let mut Hole = Row();
 
 	Hole.ID =
-		Surface::Id_Of::Fn("RendererMain", "getChannel", "unresolved", "");
+		Surface::ID_Of::Fn("RendererMain", "getChannel", "unresolved", "");
 
 	Hole.Mechanism = String::from("getChannel");
 

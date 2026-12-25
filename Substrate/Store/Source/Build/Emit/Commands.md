@@ -3,9 +3,9 @@
 //
 // ## Contract
 //
-// - `DIGEST`, `COUNT`, `ALL` as `&[(&str, &str)]`, `Known(<Id>) -> bool` and
-//   the `Id::*` constants are derived from `Store::Command` rows.
-// - `Known` is `true` when any row's first field equals `<Id>`; otherwise
+// - `DIGEST`, `COUNT`, `ALL` as `&[(&str, &str)]`, `Known(<ID>) -> bool` and
+//   the `ID::*` constants are derived from `Store::Command` rows.
+// - `Known` is `true` when any row's first field equals `<ID>`; otherwise
 //   `false`.
 // - Constant names MUST stay unique case-insensitively; a later colliding id
 //   receives a numeric suffix.

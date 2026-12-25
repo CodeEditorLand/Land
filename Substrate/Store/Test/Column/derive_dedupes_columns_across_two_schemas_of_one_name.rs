@@ -31,7 +31,7 @@ fn Fn() {
 
 			Side:"both".to_string(),
 
-			SourceSha256:None,
+			SourceSHA256:None,
 		}
 	};
 

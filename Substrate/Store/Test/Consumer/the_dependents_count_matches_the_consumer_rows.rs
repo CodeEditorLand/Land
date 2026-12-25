@@ -60,7 +60,7 @@ fn Fn() {
 
 		Side:String::from("both"),
 
-		SourceSha256:None,
+		SourceSHA256:None,
 
 		Symbol:String::from("ITerminalService"),
 

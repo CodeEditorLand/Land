@@ -33,7 +33,7 @@ fn Fn() {
 
 		Side:String::from("both"),
 
-		SourceSha256:Some(String::from("abc")),
+		SourceSHA256:Some(String::from("abc")),
 
 		Symbol:String::from("IFileService"),
 

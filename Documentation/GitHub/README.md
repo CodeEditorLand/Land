@@ -101,11 +101,12 @@ profiles.
 
 | Document                                             | Lines | Topics                                                                                                                                        |
 | ---------------------------------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`Building.md`](Building.md)                         | 540+  | Prerequisites, Maintain Build flow, 39 profiles and 23 presets, shell variants, running the application, troubleshooting                      |
+| [`Building.md`](Building.md)                         | 540+  | Prerequisites, Maintain Build flow, 48 profiles and 23 presets, shell variants, running the application, troubleshooting                      |
 | [`BuildMatrix.md`](BuildMatrix.md)                   | 340+  | `.env.Land*` overlays, per-Element build systems, environment variable mapping                                                                |
 | [`EnvironmentVariables.md`](EnvironmentVariables.md) | 780+  | Complete env var catalog, multi-file `.env.Land*` system, sourcing cascade, capability table                                                  |
 | [`BuildPipeline.md`](BuildPipeline.md)               | 630+  | Build stages, env propagation to each Element, profile system, artifact layout, Rest compilation, Worker build, SideCar staging               |
 | [`CLI.md`](CLI.md)                                   | 270+  | One parser tree, PascalCase verbs and flags, lowercase aliases, standard flag vocabulary, help and README tutorial shape, migration inventory |
+| [`../Manual/README.md`](../Manual/README.md)         | —     | Generated manual: every profile, flavor, shell, preset and icon, with build and launch guidance                                                |
 
 ---
 

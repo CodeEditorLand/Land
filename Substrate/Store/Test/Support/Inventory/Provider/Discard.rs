@@ -12,7 +12,7 @@ pub fn Fn() -> Provider::Type {
 
 	Each.Kind = String::from("Discard");
 
-	Each.ID = Provider::Id_Of::Fn("RendererMain", &Each.Channel, "");
+	Each.ID = Provider::ID_Of::Fn("RendererMain", &Each.Channel, "");
 
 	Each.Digest = Provider::Digest_For::Fn(&Each);
 

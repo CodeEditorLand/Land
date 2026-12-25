@@ -4,9 +4,9 @@ pub(super) fn Fn() -> Vec<Type> {
 	// The built-in checks the store can evaluate.
 	macro_rules! Rows {
 
-		($( ($Id:literal, $Subject:literal, $Reads:expr, $Message:literal) ),* $(,)?) => {
+		($( ($ID:literal, $Subject:literal, $Reads:expr, $Message:literal) ),* $(,)?) => {
 			vec![$( Type {
-				ID:$Id.to_string(),
+				ID:$ID.to_string(),
 
 				Subject:$Subject.to_string(),
 

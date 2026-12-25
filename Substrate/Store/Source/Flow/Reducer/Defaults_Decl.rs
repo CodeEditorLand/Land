@@ -3,9 +3,9 @@
 pub(super) fn Fn() -> Vec<Type> {
 	macro_rules! Rows {
 
-		($( ($Id:literal, $Element:literal, $Kind:literal, $Reads:expr, $Writes:expr) ),* $(,)?) => {
+		($( ($ID:literal, $Element:literal, $Kind:literal, $Reads:expr, $Writes:expr) ),* $(,)?) => {
 			vec![$( Type {
-				ID:$Id.to_string(),
+				ID:$ID.to_string(),
 
 				Element:$Element.to_string(),
 

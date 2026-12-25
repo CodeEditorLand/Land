@@ -49,7 +49,7 @@ Family! {
 		Line: Option<u32>,
 
 		/// The SHA-256 of the declaring file, as evidence; `None` when unknown.
-		SourceSha256: Option<String>,
+		SourceSHA256: Option<String>,
 
 		/// Where it runs: `node`, `browser`, `both`, or `unknown`.
 		Side: String,

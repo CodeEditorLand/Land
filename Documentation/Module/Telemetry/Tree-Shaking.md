@@ -96,8 +96,8 @@ pub(super) fn Fn() -> bool {
 
 The `otel_span!` and `otel_event!` bodies are behind
 `#[cfg(feature = "Telemetry")]`
-(`Element/Mountain/Configuration/Source/Diagnostics/Macro/OtelSpan.rs` and
-`OtelEvent.rs`). `Telemetry` is declared in `Element/Mountain/Cargo.toml` and is
+(`Element/Mountain/Configuration/Source/Diagnostics/Macro/OTelSpan.rs` and
+`OTelEvent.rs`). `Telemetry` is declared in `Element/Mountain/Cargo.toml` and is
 not in `default`, so a plain release build compiles both macros to nothing.
 
 The `DevLog` feature is emitted only for the `debug` Cargo profile by

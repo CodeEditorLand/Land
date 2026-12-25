@@ -161,7 +161,7 @@ sequenceDiagram
 `Mountain` owns this phase.
 
 8. **`MountainIPCInvoke` dispatch**
-   ([`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIpcInvoke.rs`](../../../Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIpcInvoke.rs)).
+   ([`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs`](../../../Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs)).
     - **Action:** `Mountain` receives the `MountainIPCInvoke` request.
     - The dispatch match maps the `File_Read` and `File_Read_File` vocabulary
       rows to the native filesystem handler.

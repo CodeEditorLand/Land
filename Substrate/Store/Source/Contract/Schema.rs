@@ -58,7 +58,7 @@ Family! {
 
 		Line: Option<u32>,
 
-		SourceSha256: Option<String>,
+		SourceSHA256: Option<String>,
 
 		/// `browser` | `node` | `both` | `unknown`.
 		Side: String,
