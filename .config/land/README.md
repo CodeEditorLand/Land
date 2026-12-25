@@ -13,7 +13,7 @@ resolves it from the route table, `.vscode/land-config.json`, and the
 
 ## Generated output
 
-`Maintain Template` writes:
+`Maintain Codegen Profiles` writes:
 
 - `generated/profiles/<route>.toml` — one self-contained Cargo config per route
   profile. It contains `[build] profile = "<compiler>"` and the resolved `[env]`
@@ -25,10 +25,17 @@ resolves it from the route table, `.vscode/land-config.json`, and the
 The generated files are checked in so a clean checkout has the aliases. Run:
 
 ```sh
-cargo run -p Maintain -- Template
+cargo run -p Maintain -- Codegen Profiles
 ```
 
-Use `--Check` to verify that the generated files are current.
+Use `--Check` to verify that the generated files are current:
+
+```sh
+cargo run -p Maintain -- Codegen Profiles --Check
+```
+
+`Maintain Template --Check` also includes the same projection in its check,
+after its earlier template checks pass.
 
 ## Building a route profile
 
