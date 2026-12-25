@@ -18,7 +18,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	if let Some(Root) = S!(Parented(Store)) {
 		let Dir = Root.join("Substrate").join("Store").join("Source");
 
-		for At in ::Hosted::Walk::FilesAny::Fn(&Dir, &["rs"]) {
+		for At in Hosted::Walk::FilesAny::Fn(&Dir, &["rs"]) {
 			if S!(Extension(At)) != Some("rs") {
 				continue;
 			}

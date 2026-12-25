@@ -36,7 +36,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			"Element/Mountain/Configuration/Source",
 			"Element/SideCar/Configuration/Source",
 		] {
-			let Files = ::Hosted::Walk::FilesAny::Fn(
+			let Files = Hosted::Walk::FilesAny::Fn(
 				&Root.join(Element),
 				&["rs", "ts"],
 			);

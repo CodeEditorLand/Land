@@ -12,7 +12,7 @@ pub fn Fn<'a>(
 		.filter(|Each| Each.Contract == Contract && Each.State == "Active")
 		.collect();
 
-	Ok(::Kernel::Identity::Unique::Fn(
+	Ok(Kernel::Identity::Unique::Fn(
 		&Active,
 		|Each| Each.ID.as_str(),
 		&format!("contract `{Contract}`"),

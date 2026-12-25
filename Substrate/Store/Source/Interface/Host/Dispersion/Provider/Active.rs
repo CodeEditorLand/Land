@@ -8,7 +8,7 @@ pub fn Fn<'a>(Contract:&str, Providers:&'a [Type]) -> Result<&'a Type, String> {
 		.filter(|Each| Each.Contract == Contract && Each.State == "Active")
 		.collect();
 
-	match ::Kernel::Identity::Unique::Fn(
+	match Kernel::Identity::Unique::Fn(
 		&Active,
 		|Each| Each.ID.as_str(),
 		&format!("contract `{Contract}`"),

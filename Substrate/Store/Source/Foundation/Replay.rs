@@ -31,7 +31,7 @@ pub fn Fn(Store:&Path) -> Result<State::Struct, String> {
 		),
 		(
 			String::from("Change"),
-			::Tabular::Storage::Row::Digest::Fn(
+			Tabular::Storage::Row::Digest::Fn(
 				&S!(crate::Knowledge::Change::Read(Store) |> Default),
 				|Each| Each.Key(),
 			)?,

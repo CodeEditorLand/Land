@@ -35,7 +35,7 @@ pub fn Fn(
 	let Winners:Vec<&Type> =
 		Matches.iter().filter(|Each| Each.Precedence == Top).copied().collect();
 
-	let One = ::Kernel::Identity::Unique::Fn(
+	let One = Kernel::Identity::Unique::Fn(
 		&Winners,
 		|Each| Each.ID.as_str(),
 		&format!("port `{Port}` of `{Contract}`"),

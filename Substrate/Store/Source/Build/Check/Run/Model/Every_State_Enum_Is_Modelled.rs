@@ -24,7 +24,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			let Families =
 				S!(crate::Lifecycle::StateFamily::Read(Store) |> Default);
 
-			let Files = ::Hosted::Walk::FilesAny::Fn(&Vs, &["ts"]);
+			let Files = Hosted::Walk::FilesAny::Fn(&Vs, &["ts"]);
 
 			for File in Files {
 				let Relative = Spatial::Path::Relative_Or::Fn(&Vs, &File);

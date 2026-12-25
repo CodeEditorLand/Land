@@ -6,7 +6,7 @@ pub fn Fn<T:serde::Serialize>(
 
 	Key:impl Fn(&T) -> String,
 ) -> Result<String, String> {
-	Ok(::Kernel::Identity::DigestRows::Fn({
+	Ok(Kernel::Identity::DigestRows::Fn({
 		let Eliminated:Vec<(String, Vec<u8>)> = Rows
 			.iter()
 			.map(|Each| {

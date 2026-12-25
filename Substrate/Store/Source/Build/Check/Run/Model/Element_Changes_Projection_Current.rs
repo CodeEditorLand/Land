@@ -22,7 +22,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	if let Some(Root) = S!(Parented(Store)) {
 		let ElementDir = Root.join("Element");
 
-		for At in ::Hosted::Walk::Entries::Fn(&ElementDir) {
+		for At in Hosted::Walk::Entries::Fn(&ElementDir) {
 			let Name = S!(Let_Some(S!(Name(At)), Name, {
 				continue;
 			}));

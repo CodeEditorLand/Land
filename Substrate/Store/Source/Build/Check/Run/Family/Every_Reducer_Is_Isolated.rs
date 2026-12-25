@@ -31,7 +31,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		let mut Files:Vec<std::path::PathBuf> =
 			vec![Isolation_Root.join("Substrate/Store/Source/Flow/Reducer.rs")];
 
-		Files.extend(::Hosted::Walk::FilesAny::Fn(
+		Files.extend(Hosted::Walk::FilesAny::Fn(
 			&Isolation_Root.join("Substrate/Store/Source/Flow/Reducer"),
 			&["rs"],
 		));
