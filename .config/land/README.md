@@ -37,6 +37,10 @@ cargo run -p Maintain -- Codegen Profiles --Check
 `Maintain Template --Check` also includes the same projection in its check,
 after its earlier template checks pass.
 
+Regenerate whenever `.env.Land*`, the route table, or `.vscode/land-config.json`
+changes. The generated `[env]` is a snapshot of the resolved profile, so stale
+files would keep passing old values to the build scripts.
+
 ## Building a route profile
 
 From the Land root:
