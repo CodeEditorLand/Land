@@ -1,8 +1,8 @@
-//! # LibraryStore::Test::Witness::Requirement_Names_Its_Id_Element_And_Gate: Requirement Names Its Id Element And Gate
+//! # LibraryStore::Test::Witness::Requirement_Names_Its_ID_Element_And_Gate: Requirement Names Its ID Element And Gate
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `Requirement_Names_Its_Id_Element_And_Gate` case as
+//! - `Fn` pins the `Requirement_Names_Its_ID_Element_And_Gate` case as
 //!   authored.
 
 #[test]

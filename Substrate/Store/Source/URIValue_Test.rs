@@ -1,4 +1,4 @@
-//! # LibraryStore::UriValue_Test: unit test for URI value decoding
+//! # LibraryStore::URIValue_Test: unit test for URI value decoding
 //!
 //! ## Limits
 //!
@@ -12,4 +12,4 @@ pub mod Rooted;
 
 pub mod Driven;
 
-pub mod Uri_Value_Decodes_File_Urls_To_Native_Paths;
+pub mod URI_Value_Decodes_File_URLs_To_Native_Paths;

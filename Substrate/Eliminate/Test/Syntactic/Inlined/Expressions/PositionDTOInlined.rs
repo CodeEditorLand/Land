@@ -1,4 +1,4 @@
-//! # Eliminate::Test::Syntactic::PositionDtoInlined: Both bindings are single-use but kept: `DocURI` is a `?` result and
+//! # Eliminate::Test::Syntactic::PositionDTOInlined: Both bindings are single-use but kept: `DocURI` is a `?` result and
 //!
 //! `PositionDTO_` is a struct literal.
 

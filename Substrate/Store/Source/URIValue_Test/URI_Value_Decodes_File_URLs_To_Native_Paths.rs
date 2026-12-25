@@ -1,4 +1,4 @@
-//! # LibraryStore::UriValue_Test::Uri_Value_Decodes_File_Urls_To_Native_Paths: file URLs decode to native paths
+//! # LibraryStore::URIValue_Test::URI_Value_Decodes_File_URLs_To_Native_Paths: file URLs decode to native paths
 
 #[test]
 fn uri_value_decodes_file_urls_to_native_paths() {

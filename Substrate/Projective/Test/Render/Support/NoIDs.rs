@@ -1,4 +1,4 @@
-//! # Projective::Test::Render::Support::NoIds
+//! # Projective::Test::Render::Support::NoIDs
 
 pub fn Fn(_:&Path) -> Result<Vec<String>, String> { Ok(Vec::new()) }
 

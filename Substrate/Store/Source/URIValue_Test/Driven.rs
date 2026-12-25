@@ -1,4 +1,4 @@
-//! # LibraryStore::UriValue_Test::Driven: the native expectation for a drive-letter URL path
+//! # LibraryStore::URIValue_Test::Driven: the native expectation for a drive-letter URL path
 
 /// The native expectation for a drive-letter URL path.
 pub(super) fn Fn(Path:&str) -> String {

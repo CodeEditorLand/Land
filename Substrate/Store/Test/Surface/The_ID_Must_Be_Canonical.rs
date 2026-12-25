@@ -1,8 +1,8 @@
-//! # LibraryStore::Test::Surface::The_Id_Must_Be_Canonical: The Id Must Be Canonical
+//! # LibraryStore::Test::Surface::The_ID_Must_Be_Canonical: The ID Must Be Canonical
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `The_Id_Must_Be_Canonical` case as authored.
+//! - `Fn` pins the `The_ID_Must_Be_Canonical` case as authored.
 
 #[test]
 fn Fn() {
@@ -18,7 +18,7 @@ fn Fn() {
 
 	assert!(Surface::Validate(Path::new(""), &Each).is_err());
 
-	Each.ID = Surface::Id_Of::Fn(
+	Each.ID = Surface::ID_Of::Fn(
 		"RendererMain",
 		"channel-registration",
 		"statusbar",

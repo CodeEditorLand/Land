@@ -1,4 +1,4 @@
-//! # LibraryStore::Lifecycle::FlowProjection::Id_Of
+//! # LibraryStore::Lifecycle::FlowProjection::ID_Of
 
 /// The canonical id of one projection: `Template/Selection`.
 pub fn Fn(Template:&str, Selection:&str) -> String {

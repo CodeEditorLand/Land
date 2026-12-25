@@ -1,4 +1,4 @@
-//! # LibraryStore::UriValue_Test::Text: the decoded path for one URL or path string
+//! # LibraryStore::URIValue_Test::Text: the decoded path for one URL or path string
 
 /// The decoded path for one URL or path string.
 pub(super) fn Fn(Value:&str) -> String {

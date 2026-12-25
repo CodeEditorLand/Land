@@ -1,4 +1,4 @@
-//! # Eliminate::Test::Syntactic::MountainContextDtoIntoFnArg: Assert `?`, call and macro initialisers passed to one call are unchanged.
+//! # Eliminate::Test::Syntactic::MountainContextDTOIntoFnArg: Assert `?`, call and macro initialisers passed to one call are unchanged.
 
 #[test]
 fn Fn() {

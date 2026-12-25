@@ -1,8 +1,8 @@
-//! # Lexeme::Test::Shape::Uri_Value_Decodes_File_Urls: URI value shape
+//! # Lexeme::Test::Shape::URI_Value_Decodes_File_URLs: URI value shape
 //!
 //! ## Contract
 //!
-//! - `Uri_Value` expands to one Rust expression that decodes `file://` URLs
+//! - `URI_Value` expands to one Rust expression that decodes `file://` URLs
 //!   with `eq_ignore_ascii_case`, hex digits, `MAIN_SEPARATOR` and lossy UTF-8
 //!   and without a literal `replace("file://")`.
 

@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::Provider::Id_Of
+//! # LibraryStore::Inventory::Provider::ID_Of
 
 /// The canonical id of one provider surface.
 pub fn Fn(Plane:&str, Channel:&str, Method:&str) -> String {
