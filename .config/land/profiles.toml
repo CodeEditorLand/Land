@@ -1,7 +1,8 @@
 # Land build-profile pairings: the authored source for the generated
 # per-route Cargo configs under `.config/land/generated/`.
 #
-# `cargo_profile` names a Cargo profile. The generated config selects it with
+# All 48 reachable route profiles are listed: the 39 Mountain table entries
+# plus the nine configured extras. `cargo_profile` names a Cargo profile. The generated config selects it with
 # `[build] profile`; the generated Cargo alias runs:
 #
 #   cargo --config .config/land/generated/profiles/<name>.toml build -p Mountain
@@ -37,6 +38,12 @@ cargo_profile = "dev"
 [pair.debug-electron-bundled]
 cargo_profile = "dev"
 
+[pair.debug-grove]
+cargo_profile = "dev"
+
+[pair.debug-grove-web]
+cargo_profile = "dev"
+
 [pair.debug-embedded]
 cargo_profile = "dev"
 
@@ -56,6 +63,9 @@ cargo_profile = "dev"
 cargo_profile = "dev"
 
 [pair.debug-server]
+cargo_profile = "dev"
+
+[pair.debug-server-node]
 cargo_profile = "dev"
 
 [pair.debug-sessions-bundled]
@@ -88,6 +98,12 @@ cargo_profile = "release"
 [pair.production]
 cargo_profile = "release"
 
+[pair.production-grove]
+cargo_profile = "release"
+
+[pair.production-grove-web]
+cargo_profile = "release"
+
 [pair.production-bundled]
 cargo_profile = "release"
 
@@ -109,6 +125,9 @@ cargo_profile = "release"
 [pair.production-server]
 cargo_profile = "release"
 
+[pair.production-server-node]
+cargo_profile = "release"
+
 [pair.production-sidecar]
 cargo_profile = "release"
 
@@ -125,6 +144,15 @@ cargo_profile = "release"
 cargo_profile = "release"
 
 [pair.release-ipc]
+cargo_profile = "release"
+
+[pair.release-minimal]
+cargo_profile = "release"
+
+[pair.release-server]
+cargo_profile = "release"
+
+[pair.release-sidecar]
 cargo_profile = "release"
 
 [pair.swc-bundle]

@@ -5,7 +5,8 @@ This directory is the generated Cargo profile surface for Land's route profiles.
 ## Authored source
 
 `profiles.toml` is the source of truth for route→compiler-profile pairings. It
-names all 39 route profiles and selects `dev` or `release` for each. The
+names all 48 reachable route profiles (the 39 literal Mountain table entries
+plus the nine configured extras) and selects `dev` or `release` for each. The
 environment for a route profile is not duplicated here: `Maintain Template`
 resolves it from the route table, `.vscode/land-config.json`, and the
 `.env.Land*` files, then writes it into the generated config.
