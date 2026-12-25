@@ -1,0 +1,77 @@
+//! # Reactor: the domain-neutral shared reactor substrate
+//!
+//! ## Contract
+//!
+//! - `Ring<T>` and `ByteRing` MUST retain only the newest `capacity` items,
+//!   evict oldest first and count every eviction.
+//! - `Port<T>` MUST be a bounded typed port; `bounded` MUST return the port and
+//!   its receiver.
+//! - `Latest<T>` MUST coalesce to the newest published value and MUST accept
+//!   publishes with no receivers.
+//! - `Actor::Reactor` MUST run on Tokio; `Actor::spawn` MUST drain commands in
+//!   FIFO batches of at most 64 and emit each batch's outbox events in order.
+//! - `RequestSlab<T>` MUST reject stale keys after removal or slot reuse.
+//! - `Scratch` MUST allocate strings and copied slices from a reset-able arena
+//!   without `unsafe`.
+//!
+//! ## Limits
+//!
+//! - All state is in-process and non-durable; capacities are fixed at
+//!   construction.
+//! - `Port::close` marks the port closed for future sends; it does not close
+//!   the receiving half, which drains queued values and ends when every port
+//!   clone is dropped.
+//! - `Scratch` allocations live until `reset` or drop; `allocated_bytes` is the
+//!   arena's used bytes.
+
+#![allow(
+	non_snake_case,
+	non_camel_case_types,
+	non_upper_case_globals,
+	dead_code,
+	unused_imports,
+	unused_variables,
+	unused_assignments,
+	unused_mut,
+	clippy::single_match,
+	clippy::collapsible_match,
+	clippy::match_like_matches_macro,
+	clippy::needless_match,
+	clippy::question_mark,
+	clippy::tabs_in_doc_comments,
+	clippy::unnecessary_lazy_evaluations
+)]
+
+pub mod Actor;
+
+pub use Actor::{Proactor, ProactorHandle, spawn_proactor};
+
+#[path = "ByteRing.rs"]
+mod ByteRing_Impl;
+
+pub use ByteRing_Impl::ByteRing;
+
+#[path = "Latest.rs"]
+mod Latest_Impl;
+
+pub use Latest_Impl::Latest;
+
+#[path = "Port.rs"]
+mod Port_Impl;
+
+pub use Port_Impl::{Port, bounded};
+
+#[path = "RequestSlab.rs"]
+mod RequestSlab_Impl;
+
+pub use RequestSlab_Impl::{RequestKey, RequestSlab};
+
+#[path = "Ring.rs"]
+mod Ring_Impl;
+
+pub use Ring_Impl::Ring;
+
+#[path = "Scratch.rs"]
+mod Scratch_Impl;
+
+pub use Scratch_Impl::Scratch;

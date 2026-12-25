@@ -1,0 +1,30 @@
+# Reactor - the domain-neutral shared reactor substrate.
+
+[package]
+authors.workspace = true
+description = "Reactor ⚛️ - Domain-neutral bounded rings, typed ports, latest-value cells, an actor runner, a generational slab and a scratch arena."
+edition.workspace = true
+license.workspace = true
+name = "Reactor"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "Reactor"
+path = "Source/Library.rs"
+
+[dependencies]
+# --- Allocator, index and runtime ---
+bumpalo = { workspace = true }
+slotmap = { workspace = true }
+tokio = { workspace = true }
+
+# Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
+[[test]]
+name = "Round"
+path = "Test/Round.rs"
