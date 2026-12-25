@@ -51,20 +51,33 @@ cargo land-production-server
 ```
 
 Each alias selects the generated config, so the compiler profile and the
-resolved environment travel together. The alias builds `Mountain`; Tauri
-packaging and the non-Rust stages remain in `Maintain Build`.
+resolved environment travel together. The build alias also passes the route's
+real Cargo features (`Route*`, plus `DevLog` for debug profiles). The alias
+builds `Mountain`; Tauri packaging and the non-Rust stages remain in
+`Maintain Build`.
 
 ## Checking without building
 
-The generated config also works for `cargo check`; the current aliases only
-wrap `build`, so invoke check through the config directly:
+The generated config also works for `cargo check`, and each route has a check
+alias that carries the same features:
 
 ```sh
-cargo --config .config/land/generated/profiles/debug-electron.toml check -p Mountain
+cargo land-check-debug-electron
+cargo land-check-debug-mountain
 ```
 
 `cargo check` runs Mountain's build script and therefore sees the same profile
-environment. It does not package the application.
+environment and Cargo features. It does not package the application. For a
+direct invocation, pass the features listed in `generated/pairings.toml`:
+
+```sh
+cargo --config .config/land/generated/profiles/debug-mountain.toml check \
+  -p Mountain --features RouteWindow,RouteIPC,RouteCocoon,DevLog
+```
+
+Route gates are real Cargo features for generated aliases and `Maintain Build`;
+the build script keeps a fallback for an unconfigured direct `cargo build` or
+`cargo check`.
 
 ## What still needs Maintain
 
