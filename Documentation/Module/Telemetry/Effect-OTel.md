@@ -1,8 +1,8 @@
 # OpenTelemetry - Integration Pattern
 
-`Land` integrates OpenTelemetry by emitting `OTLP` JSON directly from each
-layer. There is no OpenTelemetry SDK dependency: `Mountain` (`Rust`), `Cocoon`
-(`Node`), the renderer (`Sky`/`Wind`) and `Worker` each post a `resourceSpans`
+[`Land`][Land] 🏞️ integrates OpenTelemetry by emitting `OTLP` JSON directly from each
+layer. There is no OpenTelemetry SDK dependency: [`Mountain`][Mountain] ⛰️ (`Rust`), [`Cocoon`][Cocoon] 🦋
+(`Node`), the renderer ([`Sky`][Sky] 🌌/[`Wind`][Wind] 🍃) and [`Worker`][Worker] 🍩 each post a `resourceSpans`
 document to the `Pipe` collector. Span timestamps are Unix-epoch nanoseconds.
 
 > [!IMPORTANT]
@@ -48,9 +48,9 @@ graph TB
 
 ## Layer Wiring 🧩
 
-### Mountain (Rust) 🔬
+### [Mountain][Mountain] ⛰️ (Rust) 🔬
 
-`Mountain` exposes two instrumentation macros:
+[`Mountain`][Mountain] ⛰️ exposes two instrumentation macros:
 
 - `otel_span!(Name, StartNano[, Attributes])` in
   `Element/Mountain/Configuration/Source/Diagnostics/Macro/OTelSpan.rs` emits a
@@ -114,7 +114,7 @@ otel_span!(&SpanName, OTLPStart, &[("ipc.command", command.as_str())]);
 
 High-frequency IPC commands skip the span.
 
-### Cocoon (Node) 🔌
+### [Cocoon][Cocoon] 🦋 (Node) 🔌
 
 `Element/Cocoon/Source/Telemetry/OTLPBridge.ts` is the Node bridge. It
 re-exports:
@@ -171,7 +171,7 @@ capture:
   attributes.
 - `TraceIdentifier()` forwards to the bridge's process trace ID.
 
-### Sky (Renderer) 🌐
+### [Sky][Sky] 🌌 (Renderer) 🌐
 
 `Element/Sky/Source/Workbench/TelemetryBridge.astro` is the shared loader for
 the workbench layouts:
@@ -219,7 +219,7 @@ if (import.meta.env.DEV && OTLPPipeEnabled) {
 }
 ```
 
-`Wind` emits `land:*` performance marks that this bridge observes in the same
+[`Wind`][Wind] 🍃 emits `land:*` performance marks that this bridge observes in the same
 renderer context.
 
 ### Worker (Service Worker) ⚙️
@@ -267,10 +267,10 @@ every span it emits.
 
 | Tier                                          | Trace ID                                                                                        | Span ID                     | Parent span                              |
 | --------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------- | ---------------------------------------- |
-| `Mountain`, `Air`, `Rest`, `Grove`, `SideCar` | `Runtime::Identity::Trace::Fn` (`Substrate/Console/Source/Telemetry/Runtime/Identity/Trace.rs`) | `Identity::Clock::Next::Fn` | `Identity::Session::Fn` (`parentSpanId`) |
-| `Cocoon`                                      | `TraceIdentifier` (`Element/Cocoon/Source/Telemetry/OTLPBridge/Function/TraceIdentifier.ts`)    | `RandomHex(8)`              | none                                     |
-| `Sky`                                         | `TraceID` in `Element/Sky/Source/Workbench/Electron/OTELBridge.ts`                              | `MakeSpanID()`              | none                                     |
-| `Worker`                                      | `TraceIdentifier` (`Element/Worker/Source/Telemetry/Bridge/TraceIdentifier.ts`)                 | `RandomHex(8)`              | none                                     |
+| [`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁, [`Rest`][Rest] ⛱️, [`Grove`][Grove] 🌳, [`SideCar`][SideCar] 🚃 | `Runtime::Identity::Trace::Fn` (`Substrate/Console/Source/Telemetry/Runtime/Identity/Trace.rs`) | `Identity::Clock::Next::Fn` | `Identity::Session::Fn` (`parentSpanId`) |
+| [`Cocoon`][Cocoon] 🦋                                      | `TraceIdentifier` (`Element/Cocoon/Source/Telemetry/OTLPBridge/Function/TraceIdentifier.ts`)    | `RandomHex(8)`              | none                                     |
+| [`Sky`][Sky] 🌌                                         | `TraceID` in `Element/Sky/Source/Workbench/Electron/OTELBridge.ts`                              | `MakeSpanID()`              | none                                     |
+| [`Worker`][Worker] 🍩                                      | `TraceIdentifier` (`Element/Worker/Source/Telemetry/Bridge/TraceIdentifier.ts`)                 | `RandomHex(8)`              | none                                     |
 
 `Common::Telemetry::EmitOTLPSpan::Span::Fn` delegates to `Console::Telemetry`,
 so all spans emitted by a `Rust` sidecar share the Console process trace ID and
@@ -305,14 +305,14 @@ Point events are zero-duration spans: `otel_event!`,
 `CaptureSpan(Name, Now, Now, Attributes)`, `CaptureEvent` and
 `Common::Telemetry::Capture::Event::Fn`.
 
-- No batching, queueing, retry or flush on exit. `Cocoon`'s HTTP timeout is 200
-  ms; `Sky` flushes on a 2000 ms timer and on `visibilitychange`; a failed
+- No batching, queueing, retry or flush on exit. [`Cocoon`][Cocoon] 🦋's HTTP timeout is 200
+  ms; [`Sky`][Sky] 🌌 flushes on a 2000 ms timer and on `visibilitychange`; a failed
   collector disables export for that process or page.
-- `Mountain`'s `Trace` filter applies to `otel_span!`/`otel_event!`;
+- [`Mountain`][Mountain] ⛰️'s `Trace` filter applies to `otel_span!`/`otel_event!`;
   `EmitOTLPSpan` checks only debug assertions, `Capture` and `Emit`.
 - The `Telemetry` Cargo feature is opt-in in `Element/Mountain/Cargo.toml`;
   without it, `otel_span!`/`otel_event!` compile to nothing.
-- `Mountain`'s `EmitOTLPSpan` does not consult `Trace`.
+- [`Mountain`][Mountain] ⛰️'s `EmitOTLPSpan` does not consult `Trace`.
 
 ---
 
@@ -333,3 +333,27 @@ Point events are zero-duration spans: `otel_event!`,
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
 [GitHub Repository](https://github.com/CodeEditorLand/Land) |
 [Report an Issue](https://github.com/CodeEditorLand/Land/issues)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

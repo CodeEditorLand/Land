@@ -4,20 +4,20 @@
 
 - The workbench asks the host for user-data-sync state during startup and when
   the Accounts or Sync UI opens.
-- `Mountain` answers the `userDataSync*` family with a no-provider state: no
+- [`Mountain`][Mountain] ⛰️ answers the `userDataSync*` family with a no-provider state: no
   account, no store, and no machine list.
 - No sync store is contacted and no account is signed in.
-- Extension `workspaceState` and `globalState` persist through `Mountain`'s
+- Extension `workspaceState` and `globalState` persist through [`Mountain`][Mountain] ⛰️'s
   storage IPC.
-- Extension secrets use `Mountain`'s AES-256-GCM encryption before they are
+- Extension secrets use [`Mountain`][Mountain] ⛰️'s AES-256-GCM encryption before they are
   written to storage.
 - When a sync provider is added, the same channel family is the integration
   point for settings, keybindings, snippets and extensions.
 
-> [!NOTE] `Cocoon` hosts the vanilla VS Code extension host from `Rest`.
-> `Mountain` owns storage, configuration and the `userDataSync*` IPC channels;
-> `Wind` and `Sky` route the workbench calls through `MountainIPCInvoke` and
-> `sky://` events. `Mountain`'s
+> [!NOTE] [`Cocoon`][Cocoon] 🦋 hosts the vanilla VS Code extension host from [`Rest`][Rest] ⛱️.
+> [`Mountain`][Mountain] ⛰️ owns storage, configuration and the `userDataSync*` IPC channels;
+> [`Wind`][Wind] 🍃 and [`Sky`][Sky] 🌌 route the workbench calls through `MountainIPCInvoke` and
+> `sky://` events. [`Mountain`][Mountain] ⛰️'s
 > `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/UserData/UserDataSync.rs`
 > answers every user-data-sync channel with the no-provider state; it does not
 > contact a sync store or sign in an account.
@@ -87,9 +87,9 @@ sequenceDiagram
 
 ## Phase 1: Workbench Requests Sync State 📡
 
-`Wind` and `Sky` own this phase.
+[`Wind`][Wind] 🍃 and [`Sky`][Sky] 🌌 own this phase.
 
-1. **Workbench startup (`Sky`).**
+1. **Workbench startup ([`Sky`][Sky] 🌌).**
     - **Action:** The workbench's user-data-sync services initialize.
     - They call the `userDataSync*` channels through `MountainIPCInvoke`.
     - The first calls are `userDataSync:_getInitialData`,
@@ -97,7 +97,7 @@ sequenceDiagram
     - The workbench also asks for the account, store management, machine and
       resource-provider state when the Accounts or Sync UI is opened.
 
-2. **Dispatch (`Mountain`).**
+2. **Dispatch ([`Mountain`][Mountain] ⛰️).**
     - **Action:** `MountainIpcInvoke`
       (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs`)
       matches the `userDataSync:`, `userDataSyncAccount:`,
@@ -110,11 +110,11 @@ sequenceDiagram
 
 ---
 
-## Phase 2: Mountain Answers the No-Provider State 🗄️
+## Phase 2: [Mountain][Mountain] ⛰️ Answers the No-Provider State 🗄️
 
-`Mountain` owns this phase.
+[`Mountain`][Mountain] ⛰️ owns this phase.
 
-3. **`UserDataSync::Route` (`Mountain`).**
+3. **`UserDataSync::Route` ([`Mountain`][Mountain] ⛰️).**
     - **Action:** The route matches the command and returns the no-provider
       answer.
     - It reports the no-account and no-provider state rather than inventing sync
@@ -140,7 +140,7 @@ sequenceDiagram
 | `IUserDataSyncResourceProviderService:getMachineId`                                                    | ack `IUserDataSyncResourceProviderService:GetMachineId`   |
 | `IUserDataSyncResourceProviderService:resolveContent`                                                  | ack `IUserDataSyncResourceProviderService:ResolveContent` |
 
-4. **Utility defaults (`Mountain`).**
+4. **Utility defaults ([`Mountain`][Mountain] ⛰️).**
     - `userDataSyncUtil:resolveDefaultIgnoredSettings` answers `[]`.
     - `userDataSyncUtil:resolveUserKeybindings` answers `{}`.
     - `userDataSyncUtil:resolveFormattingOptions` answers the default formatting
@@ -152,19 +152,19 @@ sequenceDiagram
 
 ## Phase 3: Account and Store Management Channels 🔐
 
-`Mountain` owns this phase.
+[`Mountain`][Mountain] ⛰️ owns this phase.
 
 5. **Account state.**
     - The workbench calls `userDataSyncAccount:_getInitialData` and
       `userDataSyncAccount:getAccount`.
-    - `Mountain` acknowledges both with no account data.
+    - [`Mountain`][Mountain] ⛰️ acknowledges both with no account data.
     - No OAuth flow, browser callback, token exchange or keyring write is
       started.
     - The workbench's account UI therefore shows the no-account state.
 
 6. **Store management.**
     - The workbench calls `userDataSyncStoreManagement:_getInitialData`.
-    - `Mountain` acknowledges with the no-provider state.
+    - [`Mountain`][Mountain] ⛰️ acknowledges with the no-provider state.
     - `userDataSyncStoreManagement` does not persist a store configuration or
       contact a remote endpoint.
     - Auto-sync triggers (`userDataAutoSync:triggerSync`, `turnOn`, `turnOff`)
@@ -174,7 +174,7 @@ sequenceDiagram
 
 ## Phase 4: Machine and Resource Provider Queries 🧭
 
-`Mountain` owns this phase.
+[`Mountain`][Mountain] ⛰️ owns this phase.
 
 7. **Machine list.**
     - `userDataSyncMachines:getMachines` answers `[]`.
@@ -190,10 +190,10 @@ sequenceDiagram
 
 ---
 
-## Extension Storage via Mountain 🗄️
+## Extension Storage via [Mountain][Mountain] ⛰️ 🗄️
 
 - Extension `workspaceState` and `globalState` (`Memento`) are backed by
-  `Mountain`'s storage IPC, not by a local file managed by the extension.
+  [`Mountain`][Mountain] ⛰️'s storage IPC, not by a local file managed by the extension.
 - The workbench storage service calls `storage:get`, `storage:set`,
   `storage:getItems`, `storage:updateItems`, `storage:delete` and
   `storage:keys`.
@@ -201,16 +201,16 @@ sequenceDiagram
   dispatches those commands to the storage handlers.
 - `storage:optimize` flushes pending debounced writes for both global and
   workspace scopes before a workspace close or hot reload.
-- `Mountain` hydrates the memento from disk at startup
+- [`Mountain`][Mountain] ⛰️ hydrates the memento from disk at startup
   (`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Memento.rs`),
   so the workbench's first `storage:getItems` sees the persisted map.
 - The extension does not need to manage its own storage file.
 
 ---
 
-## Extension Secrets via Mountain Encryption 🔑
+## Extension Secrets via [Mountain][Mountain] ⛰️ Encryption 🔑
 
-`context.secrets` uses `Mountain`'s AES-256-GCM encryption layer rather than
+`context.secrets` uses [`Mountain`][Mountain] ⛰️'s AES-256-GCM encryption layer rather than
 plaintext storage.
 
 - **`secrets.store(key, value)`:**
@@ -224,7 +224,7 @@ plaintext storage.
 - **`secrets.delete(key)`:**
     - The workbench removes the `secret://<key>` entry from storage.
 
-`Mountain`'s `Encryption` handlers
+[`Mountain`][Mountain] ⛰️'s `Encryption` handlers
 (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Encryption/Encrypt.rs`
 and `Decrypt.rs`) use AES-256-GCM:
 
@@ -243,7 +243,7 @@ and `Decrypt.rs`) use AES-256-GCM:
 - Ciphertext, not plaintext, is written to storage.
 - The workbench fires its secret-change event after every store or delete call.
 - When the workbench's encryption service reports encryption unavailable, its
-  secret storage falls back to in-memory storage; the `Mountain` handlers are
+  secret storage falls back to in-memory storage; the [`Mountain`][Mountain] ⛰️ handlers are
   the persistent path.
 
 ---
@@ -277,3 +277,27 @@ and `Decrypt.rs`) use AES-256-GCM:
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
 [GitHub Repository](https://github.com/CodeEditorLand/Land) |
 [Report an Issue](https://github.com/CodeEditorLand/Land/issues)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

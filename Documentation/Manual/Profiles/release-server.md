@@ -6,19 +6,19 @@
 
 [Manual index](../README.md) · [Profiles](../Profiles/README.md) · [Flavors](../Flavors/README.md) · [Shells](../Shells/README.md) · [Presets](../Presets.md)
 
-**Profile:** `release-server` · **Preset:** [`Server`](../Presets.md) · **Shell variant:** [Mountain](../Shells/Mountain.md) · **Shell default flavor:** [RustOnly](../Flavors/RustOnly.md) · **Icon:** RustOnly
+**Profile:** `release-server` · **Preset:** [`Server`](../Presets.md) · **Shell variant:** [Mountain](../Shells/Mountain.md) ⛰️ · **Shell default flavor:** [RustOnly](../Flavors/RustOnly.md) · **Icon:** RustOnly
 
 ## When to use this build
 
 Use this for packaged release builds of the Tauri server-workbench path.
 
-This profile selects the **Server** preset and resolves to the `Mountain` shell with the **RustOnly** icon (`rustonly`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Server` Rest product.
+This profile selects the **Server** preset and resolves to the `Mountain` shell with the **RustOnly** icon (`rustonly`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Server` [Rest][Rest] ⛱️ product.
 
 ## How this build operates
 
 This profile selects the **Server** preset: shell `Tauri`, workbench `Server`, extension host `ServerNode`, transport `ServerWS`, compile `Server`.
 
-The app runs inside the native Tauri shell. Mountain supplies the native backend and the WebView loads the workbench.
+The app runs inside the native Tauri shell. [Mountain][Mountain] ⛰️ supplies the native backend and the WebView loads the workbench.
 
 The workbench is served by the Node server.
 
@@ -37,14 +37,14 @@ The shell's default flavor list is `RustOnly`. It applies when you build through
 | Profile | `release-server` |
 | Route preset | [`Server`](../Presets.md) |
 | LandRoute | `R2` |
-| Shell variant | [Mountain](../Shells/Mountain.md) |
+| Shell variant | [Mountain](../Shells/Mountain.md) ⛰️ |
 | Shell default flavor (via --Variant) | [RustOnly](../Flavors/RustOnly.md) |
 | Icon variant | RustOnly (`rustonly`) |
 | Cargo profile | `release` |
 | Cargo features | `RouteServer, RouteWindow` |
 | Pack | — |
 | Boot | `false` |
-| Rest product | `Server` |
+| [Rest][Rest] ⛱️ product | `Server` |
 
 | Dimension | Value |
 | --- | --- |
@@ -59,11 +59,11 @@ The shell's default flavor list is `RustOnly`. It applies when you build through
 | `TierAuth` | `Node` |
 | `TierClipboard` | `Layer3` |
 | `TierCommandEventBroadcast` | `Off` |
-| `TierConfiguration` | `Cache` |
-| `TierDebug` | `Mountain` |
+| `TierConfiguration` | [`Cache`][Cache] 📦 |
+| `TierDebug` | [`Mountain`][Mountain] ⛰️ |
 | `TierDiagnostics` | `Full` |
 | `TierDocumentMirror` | `Full` |
-| `TierEncryption` | `Mountain` |
+| `TierEncryption` | [`Mountain`][Mountain] ⛰️ |
 | `TierExtensionActivation` | `Parallel8` |
 | `TierExtensionHost` | `Process` |
 | `TierExtensionScan` | `Sequential` |
@@ -72,24 +72,24 @@ The shell's default flavor list is `RustOnly`. It applies when you build through
 | `TierFindFiles` | `Layer3` |
 | `TierGlob` | `JavaScript` |
 | `TierHTTPProxy` | `HandRolled` |
-| `TierIPC` | `Mountain` |
-| `TierLanguageFeatures` | `Mountain` |
+| `TierIPC` | [`Mountain`][Mountain] ⛰️ |
+| `TierLanguageFeatures` | [`Mountain`][Mountain] ⛰️ |
 | `TierLogger` | `Standard` |
-| `TierModel` | `Mountain` |
+| `TierModel` | [`Mountain`][Mountain] ⛰️ |
 | `TierModuleCache` | `Simple` |
-| `TierNativeHost` | `Mountain` |
+| `TierNativeHost` | [`Mountain`][Mountain] ⛰️ |
 | `TierOpenExternal` | `Layer3` |
-| `TierOutputChannel` | `Mountain` |
+| `TierOutputChannel` | [`Mountain`][Mountain] ⛰️ |
 | `TierRemoteProcedureCall` | `gRPC` |
-| `TierSCM` | `Mountain` |
+| `TierSCM` | [`Mountain`][Mountain] ⛰️ |
 | `TierSchemeAssets` | `Embedded` |
-| `TierSearch` | `Mountain` |
+| `TierSearch` | [`Mountain`][Mountain] ⛰️ |
 | `TierShim` | `None` |
-| `TierStorage` | `Mountain` |
+| `TierStorage` | [`Mountain`][Mountain] ⛰️ |
 | `TierTasks` | `Node` |
 | `TierTelemetry` | `Synchronous` |
-| `TierTerminal` | `Mountain` |
-| `TierTreeView` | `Mountain` |
+| `TierTerminal` | [`Mountain`][Mountain] ⛰️ |
+| `TierTreeView` | [`Mountain`][Mountain] ⛰️ |
 | `TierWebSocket` | `Disabled` |
 
 | Key | Value |
@@ -108,7 +108,7 @@ The shell's default flavor list is `RustOnly`. It applies when you build through
 | `ProductFlavor` | `IWTNMMMMMM` |
 | `LandBundleMode` | `bundled` |
 | `LandBundleVariant` | `electron` |
-| `Compiler` | `Rest` |
+| `Compiler` | [`Rest`][Rest] ⛱️ |
 
 ## Build and launch
 
@@ -141,3 +141,27 @@ The shell is `Mountain` and the workbench entry is `Server`. The resolved Pack=�
 - [Build pipeline](../../GitHub/BuildPipeline.md)
 - [Environment variables](../../GitHub/EnvironmentVariables.md)
 - [Documentation index](../../INDEX.md)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

@@ -10,3 +10,27 @@ digest: `b0af959dccc6384c2101554a42db205e43508d90f95e68a108f4f9f81b6a30f3`
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `Desktop+Sky` | cap:CommandRelay, cap:DocumentService, cap:Window, route:editor.action.formatDocument\|FormatDocument, route:setContext\|SetContext, route:vscode.openFolder\|VSCodeOpen, route:vscode.open\|VSCodeOpen, route:workbench.action.closeActiveEditor\|CloseDocument, route:workbench.action.files.openFile\|OpenFile, route:workbench.action.files.save\|SaveDocument, route:workbench.action.openWalkthrough\|OpenWalkthrough, route:workbench.action.reloadWindow\|ReloadWindow | -                                                                                                                                                                                                                                                                                                                                          |
 | `Headless`    | cap:DocumentService, cap:Files, route:editor.action.formatDocument\|FormatDocument, route:setContext\|SetContext, route:vscode.openFolder\|VSCodeOpen, route:vscode.open\|VSCodeOpen, route:workbench.action.files.openFile\|OpenFile, route:workbench.action.files.save\|SaveDocument, route:workbench.action.reloadWindow\|ReloadWindow                                                                                                                                      | CloseDocument, CommandRelay, OpenWalkthrough, SkyCommandRelay, cap:CommandRelay, cap:Window, nativeHost:closeWindow, nativeHost:focusWindow, nativeHost:getWindows, nativeHost:maximizeWindow, nativeHost:minimizeWindow, nativeHost:setTitle, sky://command/execute, workbench.action.closeActiveEditor, workbench.action.openWalkthrough |
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

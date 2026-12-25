@@ -13,8 +13,8 @@
 		<td align="left" valign="middle">
 			<h3 align="left">
 				<a href="https://editor.land" target="_blank">
-					Land&#x2001;🏞️
-				</a>
+					Land
+				</a>&#x2001;🏞️
 			</h3>
 		</td>
 	</tr>
@@ -24,10 +24,10 @@
 
 # **Encapsulation Directions** 🚧
 
-Potential refactors that would shrink `Land`'s filesystem footprint, simplify
+Potential refactors that would shrink [`Land`][Land] 🏞️'s filesystem footprint, simplify
 cleanup, or unblock versioning.
 
-- Each option is feasible because both `Land` and the bundled VS Code dependency
+- Each option is feasible because both [`Land`][Land] 🏞️ and the bundled VS Code dependency
   are ours to modify.
 - None are decided plans.
 - All should be costed against
@@ -69,7 +69,7 @@ cleanup, or unblock versioning.
 | E   | Tier parity for every location                   | S      | Portable / sandboxed installs                      | Low                              |
 | F   | Self-uninstall command                           | S      | One-step user-facing cleanup                       | Low                              |
 | G   | Foreign-tool probe tier-gate                     | S      | Stops creating `.claude/agents`, `.copilot/agents` | Low                              |
-| H   | FIDDEE root reconciliation (`Air` vs `Mountain`) | M      | One product root across daemon + editor            | `Air` daemon migration           |
+| H   | FIDDEE root reconciliation ([`Air`][Air] 🪁 vs [`Mountain`][Mountain] ⛰️) | M      | One product root across daemon + editor            | [`Air`][Air] daemon migration           |
 | I   | OS keychain enumeration                          | M      | Cleanup recipes can clear secrets too              | Per-OS API surface               |
 
 Effort legend:
@@ -106,7 +106,7 @@ Extension-host storage folds in naturally as `~/.fcd/<profile>/globalStorage/`,
 `~/.fcd/<profile>/workspaceStorage/`, and similar leaves.
 
 - Webview-managed paths such as `Library/WebKit/<bundle>/` and equivalents stay
-  where the OS puts them. `Land` cannot rename those.
+  where the OS puts them. [`Land`][Land] 🏞️ cannot rename those.
 - Everything else is ours.
 
 **Win:** Uninstall becomes `rm -rf ~/.fcd` plus a documented short list of
@@ -143,7 +143,7 @@ subdirectory or env var. Per-profile separation is preserved via
   Library trees that must be enumerated for cleanup.
 - A single identifier collapses that.
 
-**Risk:** Existing-install migration is a one-shot `Maintain` step. It walks all
+**Risk:** Existing-install migration is a one-shot [`Maintain`][Maintain] 💪🏻 step. It walks all
 `land.editor.binary*mountain*` and `fiddee.editor.binary*` paths and moves
 contents into the new layout. Workbench userdata needs careful handling so
 settings do not reset.
@@ -224,7 +224,7 @@ Add equivalent overrides for every location:
 | `Lodge`  | already done | Extensions root            |
 | -        | `Lair`       | Workbench userdata root    |
 | -        | `Hive`       | Logs root                  |
-| -        | `Cache`      | Cache root                 |
+| -        | [`Cache`][Cache] 📦      | Cache root                 |
 | -        | `Storage`    | Per-extension storage root |
 
 Pair each with a registry entry in
@@ -278,22 +278,22 @@ Default tier value: `On`, for backwards-compatible boot behaviour.
 
 ---
 
-## H. FIDDEE Root Reconciliation (`Air` vs `Mountain`) 🫱
+## H. FIDDEE Root Reconciliation ([`Air`][Air] 🪁 vs [`Mountain`][Mountain] ⛰️) 🫱
 
-`Mountain` owns `~/.fcd/` (lowercase dotfile). The `Air` background daemon uses
+[`Mountain`][Mountain] ⛰️ owns `~/.fcd/` (lowercase dotfile). The [`Air`][Air] 🪁 background daemon uses
 `<config_dir>/Air/` for configuration and daemon state, and writes update
 backups and rollback targets to `<config_dir>/FIDDEE/` and
 `<data_local_dir>/FIDDEE/`, plus `~/.config/land/` and `~/.local/share/land/`.
 
-Two products, several roots. Cleanup recipes that target `~/.fcd/` miss `Air`'s
+Two products, several roots. Cleanup recipes that target `~/.fcd/` miss [`Air`][Air] 🪁's
 state and vice versa.
 
 **Proposed:**
 
-- `Air` migrates to `~/.fcd/air/` or `~/.fcd/daemon/` so both processes share
+- [`Air`][Air] 🪁 migrates to `~/.fcd/air/` or `~/.fcd/daemon/` so both processes share
   one root.
-- Alternatively, if `Air` needs the OS config dir specifically, such as for a
-  system-service installation, `Mountain` also writes a pointer file under
+- Alternatively, if [`Air`][Air] 🪁 needs the OS config dir specifically, such as for a
+  system-service installation, [`Mountain`][Mountain] ⛰️ also writes a pointer file under
   `<config_dir>/FIDDEE/` so cleanup tools find both roots from either entry
   point.
 
@@ -311,7 +311,7 @@ state and vice versa.
   (daemon state path).
 - `Element/Air/Configuration/Source/Configuration/ConfigurationManager/Methods/Get/GetDefaultConfigPath.rs`
   (default configuration path).
-- `Air`'s configuration file format - new schema version, which is option D's
+- [`Air`][Air] 🪁's configuration file format - new schema version, which is option D's
   territory.
 
 ---
@@ -321,7 +321,7 @@ state and vice versa.
 [`Element/Mountain/Configuration/Source/Environment/Language/SecretProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Environment/Language/SecretProvider.rs)
 writes through `keyring_core`, and
 `Element/Mountain/Configuration/Source/Environment/Language/SecretProvider/Keys_Path.rs`
-records key names in `~/.fcd/secrets.keys.json`. `Land` does not enumerate the
+records key names in `~/.fcd/secrets.keys.json`. [`Land`][Land] 🏞️ does not enumerate the
 keychain entries it creates. A complete uninstall requires either user-side
 commands or per-OS API enumeration:
 
@@ -356,7 +356,7 @@ If we tackle these, the natural order is:
 5. **D** - versioned userdata schema, which depends on A for the canonical path.
 6. **E** - tier parity for every location, which depends on A.
 7. **F** - self-uninstall, which depends on A and ideally I.
-8. **H** - `Air` / `Mountain` root reconciliation, which depends on A for the
+8. **H** - [`Air`][Air] 🪁 / [`Mountain`][Mountain] ⛰️ root reconciliation, which depends on A for the
    target shape.
 9. **I** - keychain enumeration, which can ship with F.
 
@@ -370,11 +370,11 @@ Once option A lands, the versioning story becomes straightforward:
    `~/.fcd/.schema-version`, `~/.fcd/<profile>/data/.schema-version`, and
    `~/.fcd/<profile>/.machine-id-version`. Version-aware migrations run at boot
    when the marker is missing or stale.
-2. **Per-document version fields** on every JSON file `Land` writes:
+2. **Per-document version fields** on every JSON file [`Land`][Land] 🏞️ writes:
    `settings.json`, `keybindings.json`, `tasks.json`, `mcp.json`,
    `RecentlyOpened.json`, and every memento file. Add a top-level `_v` key.
    Cheap to add today, expensive to retrofit later.
-3. **Forward-compat shape rules:** anything `Land` adds to a JSON document is
+3. **Forward-compat shape rules:** anything [`Land`][Land] 🏞️ adds to a JSON document is
    optional with a sane default. Anything removed goes through a migration step.
 4. **Rollback snapshots** stored under a versioned path such as `User-v3/` or
    `User-v4/`, so a downgrade is plausible. Bounded by the
@@ -405,3 +405,27 @@ across all four ownership domains.
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
 [GitHub Repository](https://github.com/CodeEditorLand/Land) |
 [Report an Issue](https://github.com/CodeEditorLand/Land/issues)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

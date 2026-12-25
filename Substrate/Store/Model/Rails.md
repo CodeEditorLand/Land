@@ -253,3 +253,27 @@ digest: `34d88bc82f990314f4cd76a9c6d146ffc2f2e9d0119816ae2f42e4f0b18b8a23`
 | `Route/workbench.action.files.save`         | `On`  | 1   | `7b2ec071c5df806e5d2dd6af11dcb2fee901dc0041d28dc2f6f3cb17796a9e9f` |
 | `Route/workbench.action.openWalkthrough`    | `On`  | 1   | `b9b6a090ba3b679bc548501e655cd72f3e059c77c3c332d52e3918a895234302` |
 | `Route/workbench.action.reloadWindow`       | `On`  | 1   | `299be9e740066377b3da331d461fb44d6c897269cc1e90532d2d8204774ace95` |
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

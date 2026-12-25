@@ -4,8 +4,8 @@
 [Documentation/GitHub/README.md](Documentation/GitHub/README.md)
 
 Welcome to our community! This is the Code of Conduct for the
-[`Land`](https://github.com/CodeEditorLand/Land/tree/Current) code editor and
-for every `Element` repository in the `Land` ecosystem.
+[`Land`][Land] 🏞️ code editor and
+for every `Element` repository in the [`Land`][Land] 🏞️ ecosystem.
 
 It answers four questions:
 
@@ -209,7 +209,7 @@ community.
 ## Related Documents 🔗
 
 This Code of Conduct is one of four governance files kept at the root of the
-`Land` repository.
+[`Land`][Land] 🏞️ repository.
 
 | Document                                                                                       | Purpose                                                  |
 | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
@@ -259,3 +259,27 @@ respectful environment for everyone!
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
 [GitHub Repository](https://github.com/CodeEditorLand/Land) |
 [Report an Issue](https://github.com/CodeEditorLand/Land/issues)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

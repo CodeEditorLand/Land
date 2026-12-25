@@ -24,8 +24,8 @@
 		<td align="left" valign="middle">
 			<h3 align="left">
 				<a href="https://editor.land" target="_blank">
-					Land&#x2001;🏞️
-				</a>
+					Land
+				</a>&#x2001;🏞️
 			</h3>
 		</td>
 	</tr>
@@ -35,7 +35,7 @@
 
 # **User Dotfile** 🏞️
 
-The `~/.fcd/` tree, `Land`'s primary product-owned filesystem domain.
+The `~/.fcd/` tree, [`Land`][Land] 🏞️'s primary product-owned filesystem domain.
 
 [Back to Filesystem Footprint index](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint.md)
 
@@ -60,13 +60,13 @@ The `~/.fcd/` tree, `Land`'s primary product-owned filesystem domain.
 `~/.fcd/` is centralised by **one atom**, `FiddeeRoot::Fn` in `Rust`:
 
 - `FiddeeRoot::Name::Const` is the single spelling of the leaf: `.fcd`.
-- Every `Mountain` call site resolves sub-paths through this atom.
-- `Cocoon` does not resolve the dotfile itself; `Mountain` supplies the storage
+- Every [`Mountain`][Mountain] ⛰️ call site resolves sub-paths through this atom.
+- [`Cocoon`][Cocoon] 🦋 does not resolve the dotfile itself; [`Mountain`][Mountain] ⛰️ supplies the storage
   and log roots through the extension-host init data.
 
 | Source of truth    | File                                                                                                   |
 | ------------------ | ------------------------------------------------------------------------------------------------------ |
-| `Rust`, `Mountain` | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/FiddeeRoot.rs`    |
+| `Rust`, [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/FiddeeRoot.rs`    |
 | Constant           | `FiddeeRoot::Name::Const = ".fcd"`                                                                     |
 | Product identity   | `ProductDataFolderName = ".fiddee"` (identity string; the path atom above is the filesystem authority) |
 
@@ -143,8 +143,8 @@ moving the storage trees.
 
 ## Extension Storage Roots 🪞
 
-`Mountain` owns the extension-host storage roots and passes them to `Cocoon`
-through `LAND_INIT_DATA_FILE`. `Cocoon` reads that file when it exists; the
+[`Mountain`][Mountain] ⛰️ owns the extension-host storage roots and passes them to [`Cocoon`][Cocoon] 🦋
+through `LAND_INIT_DATA_FILE`. [`Cocoon`][Cocoon] 🦋 reads that file when it exists; the
 storage lives under the per-bundle app-data tree, not inside the extension's own
 directory.
 
@@ -156,8 +156,8 @@ directory.
 | Fallback storage  | `Element/Cocoon/Source/Protocol/InitData/Function/Product/BuildInitData.ts`                                                            | `LAND_STORAGE_HOME` or `<tmp>/land-exthost-storage` |
 | Fallback logs     | same producer                                                                                                                          | `LAND_LOGS_DIR` or `<tmp>/land-exthost-logs`        |
 
-- The `LAND_INIT_DATA_FILE` branch is the normal path: `Mountain` writes the
-  init-data file and passes its path to `Cocoon`.
+- The `LAND_INIT_DATA_FILE` branch is the normal path: [`Mountain`][Mountain] ⛰️ writes the
+  init-data file and passes its path to [`Cocoon`][Cocoon] 🦋.
 - The fallback branch creates `globalStorage`, `workspaceStorage`, and the logs
   directory under the temporary defaults.
 - Extension bundles under `.fcd/extensions/` hold code and assets; their
@@ -178,7 +178,7 @@ Some user roots are scanned but never written by the runtime.
 - `IsUserExtensionScanPath` recognises it as a user scan path.
 - **Read-only:** new VSIX installs land under `~/.fcd/extensions/`, never in the
   compatibility roots.
-- `Rest`'s build-time manifest derivation also reads `~/.land`, `~/.fiddee`, and
+- [`Rest`][Rest] ⛱️'s build-time manifest derivation also reads `~/.land`, `~/.fiddee`, and
   `~/.vscode` user roots to collect extension manifests.
 - Existing installs in `~/.land/extensions/` are still scanned and activated
   until the user, or a migration step, moves them.
@@ -202,8 +202,8 @@ Retirement plan, deferred: a one-shot migration that moves
   `.fcd/extensions/<id>/`. It then runs `HealExecutableBits` on `bin/`,
   `server/`, `tools/`, and other directories to promote `0o644` to `0o755` on
   ELF, Mach-O, and shebang files.
-- **Extension activation:** `Mountain` supplies `globalStorageHome`,
-  `workspaceStorageHome`, and `logsLocation` in the init data. `Cocoon` passes
+- **Extension activation:** [`Mountain`][Mountain] ⛰️ supplies `globalStorageHome`,
+  `workspaceStorageHome`, and `logsLocation` in the init data. [`Cocoon`][Cocoon] 🦋 passes
   them to the vanilla extension host; the extension bundle directory is not used
   for storage.
 - **Recently-opened update:** `PersistRecentlyOpened` updates
@@ -224,9 +224,9 @@ Retirement plan, deferred: a one-shot migration that moves
   `ProductDataFolderName = ".fiddee"`. The atom is the filesystem authority; the
   identity string is display metadata. Keeping those two spellings aligned is an
   open naming question.
-- `Air` uses `<config_dir>/FIDDEE/` and `<data_local_dir>/FIDDEE/` for its
-  daemon state and update backups, while `Mountain` uses `~/.fcd/`. See section
-  Air of
+- [`Air`][Air] 🪁 uses `<config_dir>/FIDDEE/` and `<data_local_dir>/FIDDEE/` for its
+  daemon state and update backups, while [`Mountain`][Mountain] ⛰️ uses `~/.fcd/`. See section
+  [Air][Air] 🪁 of
   [`PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md)
   for the divergence.
 
@@ -252,3 +252,27 @@ Retirement plan, deferred: a one-shot migration that moves
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
 [GitHub Repository](https://github.com/CodeEditorLand/Land) |
 [Report an Issue](https://github.com/CodeEditorLand/Land/issues)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

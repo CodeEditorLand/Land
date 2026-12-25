@@ -6,47 +6,47 @@
 
 [Manual index](../README.md) · [Profiles](../Profiles/README.md) · [Flavors](../Flavors/README.md) · [Shells](../Shells/README.md) · [Presets](../Presets.md)
 
-**Overlay:** `.env.Land.RustOnly` · **Icon:** RustOnly · **Default for shells:** [Mountain](../Shells/Mountain.md), [Mountain/WebviewHost](../Shells/Mountain-WebviewHost.md)
+**Overlay:** `.env.Land.RustOnly` · **Icon:** RustOnly · **Default for shells:** [Mountain](../Shells/Mountain.md) ⛰️, [Mountain/WebviewHost](../Shells/Mountain-WebviewHost.md)
 
 ## When to use this flavor
 
-Use RustOnly when every routable subsystem should stay in Mountain and you want no Node fallback. It is the natural choice for the Mountain shell and for verifying Rust-native paths.
+Use RustOnly when every routable subsystem should stay in [Mountain][Mountain] ⛰️ and you want no Node fallback. It is the natural choice for the `Mountain` shell and for verifying Rust-native paths.
 
-Rust-native tier routing: every subsystem routes to Mountain, with no Node fallback.
+Rust-native tier routing: every subsystem routes to [Mountain][Mountain] ⛰️, with no Node fallback.
 
 This flavor uses the **RustOnly** icon (`rustonly`). It is the default for 2 shell entries and is included in the shell default of 21 profile entries. The overlay and resolved tier tables below show exactly what changes.
 
 | Overlay key | Value |
 | --- | --- |
 | `ProductFlavor` | `IWTAMMMMMM` |
-| `TierAuth` | `Mountain` |
-| `TierDebug` | `Mountain` |
-| `TierEncryption` | `Mountain` |
+| `TierAuth` | [`Mountain`][Mountain] ⛰️ |
+| `TierDebug` | [`Mountain`][Mountain] ⛰️ |
+| `TierEncryption` | [`Mountain`][Mountain] ⛰️ |
 | `TierExtensionHost` | `Process` |
-| `TierIPC` | `Mountain` |
-| `TierLanguageFeatures` | `Mountain` |
-| `TierModel` | `Mountain` |
-| `TierNativeHost` | `Mountain` |
-| `TierOutputChannel` | `Mountain` |
-| `TierSCM` | `Mountain` |
-| `TierSearch` | `Mountain` |
+| `TierIPC` | [`Mountain`][Mountain] ⛰️ |
+| `TierLanguageFeatures` | [`Mountain`][Mountain] ⛰️ |
+| `TierModel` | [`Mountain`][Mountain] ⛰️ |
+| `TierNativeHost` | [`Mountain`][Mountain] ⛰️ |
+| `TierOutputChannel` | [`Mountain`][Mountain] ⛰️ |
+| `TierSCM` | [`Mountain`][Mountain] ⛰️ |
+| `TierSearch` | [`Mountain`][Mountain] ⛰️ |
 | `TierShim` | `None` |
-| `TierStorage` | `Mountain` |
-| `TierTasks` | `Mountain` |
-| `TierTerminal` | `Mountain` |
-| `TierTreeView` | `Mountain` |
+| `TierStorage` | [`Mountain`][Mountain] ⛰️ |
+| `TierTasks` | [`Mountain`][Mountain] ⛰️ |
+| `TierTerminal` | [`Mountain`][Mountain] ⛰️ |
+| `TierTreeView` | [`Mountain`][Mountain] ⛰️ |
 | `TierWebSocket` | `Disabled` |
 
 | Key | Value |
 | --- | --- |
-| `TierAuth` | `Mountain` |
+| `TierAuth` | [`Mountain`][Mountain] ⛰️ |
 | `TierClipboard` | `Layer3` |
 | `TierCommandEventBroadcast` | `Off` |
-| `TierConfiguration` | `Cache` |
-| `TierDebug` | `Mountain` |
+| `TierConfiguration` | [`Cache`][Cache] 📦 |
+| `TierDebug` | [`Mountain`][Mountain] ⛰️ |
 | `TierDiagnostics` | `Full` |
 | `TierDocumentMirror` | `Full` |
-| `TierEncryption` | `Mountain` |
+| `TierEncryption` | [`Mountain`][Mountain] ⛰️ |
 | `TierExtensionActivation` | `Parallel8` |
 | `TierExtensionHost` | `Process` |
 | `TierExtensionScan` | `Sequential` |
@@ -55,24 +55,24 @@ This flavor uses the **RustOnly** icon (`rustonly`). It is the default for 2 she
 | `TierFindFiles` | `Layer3` |
 | `TierGlob` | `JavaScript` |
 | `TierHTTPProxy` | `HandRolled` |
-| `TierIPC` | `Mountain` |
-| `TierLanguageFeatures` | `Mountain` |
+| `TierIPC` | [`Mountain`][Mountain] ⛰️ |
+| `TierLanguageFeatures` | [`Mountain`][Mountain] ⛰️ |
 | `TierLogger` | `Standard` |
-| `TierModel` | `Mountain` |
+| `TierModel` | [`Mountain`][Mountain] ⛰️ |
 | `TierModuleCache` | `Simple` |
-| `TierNativeHost` | `Mountain` |
+| `TierNativeHost` | [`Mountain`][Mountain] ⛰️ |
 | `TierOpenExternal` | `Layer3` |
-| `TierOutputChannel` | `Mountain` |
+| `TierOutputChannel` | [`Mountain`][Mountain] ⛰️ |
 | `TierRemoteProcedureCall` | `gRPC` |
-| `TierSCM` | `Mountain` |
+| `TierSCM` | [`Mountain`][Mountain] ⛰️ |
 | `TierSchemeAssets` | `FileSystem` |
-| `TierSearch` | `Mountain` |
+| `TierSearch` | [`Mountain`][Mountain] ⛰️ |
 | `TierShim` | `None` |
-| `TierStorage` | `Mountain` |
-| `TierTasks` | `Mountain` |
+| `TierStorage` | [`Mountain`][Mountain] ⛰️ |
+| `TierTasks` | [`Mountain`][Mountain] ⛰️ |
 | `TierTelemetry` | `Synchronous` |
-| `TierTerminal` | `Mountain` |
-| `TierTreeView` | `Mountain` |
+| `TierTerminal` | [`Mountain`][Mountain] ⛰️ |
+| `TierTreeView` | [`Mountain`][Mountain] ⛰️ |
 | `TierWebSocket` | `Disabled` |
 
 ## How to select it
@@ -90,11 +90,11 @@ Maintain Build --Variant Bundled/Workbench --Flavor Full+Bundled
 
 ## Operating behavior
 
-Every subsystem tier routes to Mountain. IPC, terminal, SCM, language features, search, storage, tasks, auth, encryption and the other routable services use the Rust-native path, with no Node fallback. `TierExtensionHost=Process` keeps the extension host in its own process; `TierWebSocket=Disabled`.
+Every subsystem tier routes to [Mountain][Mountain] ⛰️. IPC, terminal, SCM, language features, search, storage, tasks, auth, encryption and the other routable services use the Rust-native path, with no Node fallback. `TierExtensionHost=Process` keeps the extension host in its own process; `TierWebSocket=Disabled`.
 
 ## Shells that default to this flavor
 
-- [Mountain](../Shells/Mountain.md)
+- [Mountain](../Shells/Mountain.md) ⛰️
 - [Mountain/WebviewHost](../Shells/Mountain-WebviewHost.md)
 
 ## Profiles whose shell default includes this flavor
@@ -131,3 +131,27 @@ Every subsystem tier routes to Mountain. IPC, terminal, SCM, language features, 
 - [Build pipeline](../../GitHub/BuildPipeline.md)
 - [Environment variables](../../GitHub/EnvironmentVariables.md)
 - [Documentation index](../../INDEX.md)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

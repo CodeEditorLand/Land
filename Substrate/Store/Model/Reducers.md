@@ -25,10 +25,34 @@ digest: `c182e4cd0b187a3b92cab0bf9f44abf08244d1ba392ff75d3cb3bf852abcba17`
 | `Manifest::Derive_From_Rails` | `Store` | `Reduce` | `Rail,Capability,Route,Composition` | `Manifest` |
 | `Position::Derive` | `Store` | `Reduce` | `Command,Route,Service,Capability,Channel,Proxy,Schema,Machine,StateFamily,Event` | `Position` |
 | `Rail::Reduce` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection` | `Rail,Touch,Reduction` |
-| `Rest/Model` | `Rest` | `Derive` | `Service,Channel,Schema,Proxy,Condition,Command` | `Requirement,Receipt,Model` |
-| `Rest/Scan` | `Rest` | `Derive` | `Source` | `Service,Channel,Schema,Proxy,Condition,Command` |
+| `Rest/Model` | [`Rest`][Rest] ⛱️ | `Derive` | `Service,Channel,Schema,Proxy,Condition,Command` | `Requirement,Receipt,Model` |
+| `Rest/Scan` | [`Rest`][Rest] ⛱️ | `Derive` | `Source` | `Service,Channel,Schema,Proxy,Condition,Command` |
 | `S2::Reflow` | `Store` | `Reduce` | `S2Sequence,S2Flow,S2Shape` | `S2Sequence,S2Flow,S2Shape` |
 | `Selection::Derive` | `Store` | `Reduce` | `Constraint,Composition,Capability` | `Selection` |
 | `Subscription::Derive` | `Store` | `Reduce` | `Capability` | `Subscription` |
 | `Tree::Derive` | `Store` | `Reduce` | `Service,Channel,Proxy,Schema,Command,Condition,Event,StateFamily,Keybinding,ExtensionPoint,Menu` | `Tree` |
 | `View::Derive` | `Store` | `Derive` | `Family,View` | `View` |
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

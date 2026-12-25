@@ -12,17 +12,17 @@
 
 Use this for packaged release builds on the Tauri channel and IPC path.
 
-This profile selects the **IPC** preset and resolves to the `Bundled/Workbench` shell with the **Bundled** icon (`bundled`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `IPC` Rest product.
+This profile selects the **IPC** preset and resolves to the `Bundled/Workbench` shell with the **Bundled** icon (`bundled`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `IPC` [Rest][Rest] ⛱️ product.
 
 ## How this build operates
 
 This profile selects the **IPC** preset: shell `Tauri`, workbench `Bundled`, extension host `CocoonNode`, transport `TauriChannel`, compile `IPC`.
 
-The app runs inside the native Tauri shell. Mountain supplies the native backend and the WebView loads the workbench.
+The app runs inside the native Tauri shell. [Mountain][Mountain] ⛰️ supplies the native backend and the WebView loads the workbench.
 
 The workbench is a pre-bundled Vite/Astro asset tree; when `Boot=true` the shell loads that bundle directly.
 
-Extensions run in the Node.js Cocoon extension host.
+Extensions run in the Node.js [Cocoon][Cocoon] 🦋 extension host.
 
 Renderer-to-backend traffic uses Tauri channels.
 
@@ -46,7 +46,7 @@ The shell's default flavor list is `Full` + `Bundled`. It applies when you build
 | Cargo features | `RouteWindow, RouteIPC, RouteCocoon` |
 | Pack | `workbench` |
 | Boot | `true` |
-| Rest product | `IPC` |
+| [Rest][Rest] ⛱️ product | `IPC` |
 
 | Dimension | Value |
 | --- | --- |
@@ -61,11 +61,11 @@ The shell's default flavor list is `Full` + `Bundled`. It applies when you build
 | `TierAuth` | `Node` |
 | `TierClipboard` | `Layer3` |
 | `TierCommandEventBroadcast` | `Off` |
-| `TierConfiguration` | `Cache` |
-| `TierDebug` | `Mountain` |
+| `TierConfiguration` | [`Cache`][Cache] 📦 |
+| `TierDebug` | [`Mountain`][Mountain] ⛰️ |
 | `TierDiagnostics` | `Full` |
 | `TierDocumentMirror` | `Full` |
-| `TierEncryption` | `Mountain` |
+| `TierEncryption` | [`Mountain`][Mountain] ⛰️ |
 | `TierExtensionActivation` | `Parallel8` |
 | `TierExtensionHost` | `Process` |
 | `TierExtensionScan` | `Sequential` |
@@ -74,24 +74,24 @@ The shell's default flavor list is `Full` + `Bundled`. It applies when you build
 | `TierFindFiles` | `Layer3` |
 | `TierGlob` | `JavaScript` |
 | `TierHTTPProxy` | `HandRolled` |
-| `TierIPC` | `Mountain` |
-| `TierLanguageFeatures` | `Mountain` |
+| `TierIPC` | [`Mountain`][Mountain] ⛰️ |
+| `TierLanguageFeatures` | [`Mountain`][Mountain] ⛰️ |
 | `TierLogger` | `Standard` |
-| `TierModel` | `Mountain` |
+| `TierModel` | [`Mountain`][Mountain] ⛰️ |
 | `TierModuleCache` | `Simple` |
-| `TierNativeHost` | `Mountain` |
+| `TierNativeHost` | [`Mountain`][Mountain] ⛰️ |
 | `TierOpenExternal` | `Layer3` |
-| `TierOutputChannel` | `Mountain` |
+| `TierOutputChannel` | [`Mountain`][Mountain] ⛰️ |
 | `TierRemoteProcedureCall` | `gRPC` |
-| `TierSCM` | `Mountain` |
+| `TierSCM` | [`Mountain`][Mountain] ⛰️ |
 | `TierSchemeAssets` | `Embedded` |
-| `TierSearch` | `Mountain` |
+| `TierSearch` | [`Mountain`][Mountain] ⛰️ |
 | `TierShim` | `None` |
-| `TierStorage` | `Mountain` |
+| `TierStorage` | [`Mountain`][Mountain] ⛰️ |
 | `TierTasks` | `Node` |
 | `TierTelemetry` | `Synchronous` |
-| `TierTerminal` | `Mountain` |
-| `TierTreeView` | `Mountain` |
+| `TierTerminal` | [`Mountain`][Mountain] ⛰️ |
+| `TierTreeView` | [`Mountain`][Mountain] ⛰️ |
 | `TierWebSocket` | `Disabled` |
 
 | Key | Value |
@@ -110,7 +110,7 @@ The shell's default flavor list is `Full` + `Bundled`. It applies when you build
 | `ProductFlavor` | `IWTNMMMMMM` |
 | `LandBundleMode` | `bundled` |
 | `LandBundleVariant` | `electron` |
-| `Compiler` | `Rest` |
+| `Compiler` | [`Rest`][Rest] ⛱️ |
 
 ## Build and launch
 
@@ -144,3 +144,27 @@ The shell is `Bundled/Workbench` and the workbench entry is `Bundled`. The resol
 - [Build pipeline](../../GitHub/BuildPipeline.md)
 - [Environment variables](../../GitHub/EnvironmentVariables.md)
 - [Documentation index](../../INDEX.md)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

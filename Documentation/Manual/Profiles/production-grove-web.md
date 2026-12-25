@@ -10,9 +10,9 @@
 
 ## When to use this build
 
-Use this to serve the bundled browser workbench with Grove over a direct WebSocket.
+Use this to serve the bundled browser workbench with [Grove][Grove] 🌳 over a direct WebSocket.
 
-This profile selects the **GroveWeb** preset and resolves to the `Bundled/Browser` shell with the **Bundled** icon (`bundled`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Static` Rest product.
+This profile selects the **GroveWeb** preset and resolves to the `Bundled/Browser` shell with the **Bundled** icon (`bundled`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Static` [Rest][Rest] ⛱️ product.
 
 ## How this build operates
 
@@ -22,7 +22,7 @@ The app runs in a browser. There is no Tauri native window; the workbench is ser
 
 The workbench is a pre-bundled Vite/Astro asset tree; when `Boot=true` the shell loads that bundle directly.
 
-Extensions run in the Grove WASM host.
+Extensions run in the [Grove][Grove] 🌳 WASM host.
 
 Renderer-to-backend traffic uses a direct WebSocket.
 
@@ -46,7 +46,7 @@ The shell's default flavor list is `Full` + `Bundled`. It applies when you build
 | Cargo features | none |
 | Pack | `browser` |
 | Boot | `true` |
-| Rest product | `Static` |
+| [Rest][Rest] ⛱️ product | `Static` |
 
 | Dimension | Value |
 | --- | --- |
@@ -61,11 +61,11 @@ The shell's default flavor list is `Full` + `Bundled`. It applies when you build
 | `TierAuth` | `Node` |
 | `TierClipboard` | `Layer3` |
 | `TierCommandEventBroadcast` | `Off` |
-| `TierConfiguration` | `Cache` |
-| `TierDebug` | `Mountain` |
+| `TierConfiguration` | [`Cache`][Cache] 📦 |
+| `TierDebug` | [`Mountain`][Mountain] ⛰️ |
 | `TierDiagnostics` | `Full` |
 | `TierDocumentMirror` | `Full` |
-| `TierEncryption` | `Mountain` |
+| `TierEncryption` | [`Mountain`][Mountain] ⛰️ |
 | `TierExtensionActivation` | `Parallel8` |
 | `TierExtensionHost` | `Process` |
 | `TierExtensionScan` | `Sequential` |
@@ -74,24 +74,24 @@ The shell's default flavor list is `Full` + `Bundled`. It applies when you build
 | `TierFindFiles` | `Layer3` |
 | `TierGlob` | `JavaScript` |
 | `TierHTTPProxy` | `HandRolled` |
-| `TierIPC` | `Mountain` |
-| `TierLanguageFeatures` | `Mountain` |
+| `TierIPC` | [`Mountain`][Mountain] ⛰️ |
+| `TierLanguageFeatures` | [`Mountain`][Mountain] ⛰️ |
 | `TierLogger` | `Standard` |
-| `TierModel` | `Mountain` |
+| `TierModel` | [`Mountain`][Mountain] ⛰️ |
 | `TierModuleCache` | `Simple` |
-| `TierNativeHost` | `Mountain` |
+| `TierNativeHost` | [`Mountain`][Mountain] ⛰️ |
 | `TierOpenExternal` | `Layer3` |
-| `TierOutputChannel` | `Mountain` |
+| `TierOutputChannel` | [`Mountain`][Mountain] ⛰️ |
 | `TierRemoteProcedureCall` | `gRPC` |
-| `TierSCM` | `Mountain` |
+| `TierSCM` | [`Mountain`][Mountain] ⛰️ |
 | `TierSchemeAssets` | `Embedded` |
-| `TierSearch` | `Mountain` |
+| `TierSearch` | [`Mountain`][Mountain] ⛰️ |
 | `TierShim` | `None` |
-| `TierStorage` | `Mountain` |
+| `TierStorage` | [`Mountain`][Mountain] ⛰️ |
 | `TierTasks` | `Node` |
 | `TierTelemetry` | `Synchronous` |
-| `TierTerminal` | `Mountain` |
-| `TierTreeView` | `Mountain` |
+| `TierTerminal` | [`Mountain`][Mountain] ⛰️ |
+| `TierTreeView` | [`Mountain`][Mountain] ⛰️ |
 | `TierWebSocket` | `Disabled` |
 
 | Key | Value |
@@ -110,7 +110,7 @@ The shell's default flavor list is `Full` + `Bundled`. It applies when you build
 | `ProductFlavor` | `IWTNMMMMMM` |
 | `LandBundleMode` | `bundled` |
 | `LandBundleVariant` | `browser` |
-| `Compiler` | `Rest` |
+| `Compiler` | [`Rest`][Rest] ⛱️ |
 
 ## Build and launch
 
@@ -128,9 +128,9 @@ cargo land-production-grove-web
 cargo land-check-production-grove-web
 ```
 
-The build leaves the Rest tree at `Element/Rest/Target/Microsoft/VSCode/`. The shell is `Bundled/Browser` with workbench `Bundled`.
+The build leaves the [Rest][Rest] ⛱️ tree at `Element/Rest/Target/Microsoft/VSCode/`. The shell is `Bundled/Browser` with workbench `Bundled`.
 
-This route's Rest product is not `Server`, so `serve.js` is not guaranteed. Use the shell/workbench entry named by the preset and the generated static tree; headless and worker routes may have no HTTP entrypoint.
+This route's [Rest][Rest] ⛱️ product is not `Server`, so `serve.js` is not guaranteed. Use the shell/workbench entry named by the preset and the generated static tree; headless and worker routes may have no HTTP entrypoint.
 
 - [Build manual index](../README.md)
 - [All build profiles](README.md)
@@ -144,3 +144,27 @@ This route's Rest product is not `Server`, so `serve.js` is not guaranteed. Use 
 - [Build pipeline](../../GitHub/BuildPipeline.md)
 - [Environment variables](../../GitHub/EnvironmentVariables.md)
 - [Documentation index](../../INDEX.md)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

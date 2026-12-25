@@ -26,11 +26,11 @@ This flavor uses the **Bundled** icon (`bundled`). It is the default for 4 shell
 | `TierAuth` | `Node` |
 | `TierClipboard` | `Layer3` |
 | `TierCommandEventBroadcast` | `Off` |
-| `TierConfiguration` | `Cache` |
-| `TierDebug` | `Mountain` |
+| `TierConfiguration` | [`Cache`][Cache] 📦 |
+| `TierDebug` | [`Mountain`][Mountain] ⛰️ |
 | `TierDiagnostics` | `Full` |
 | `TierDocumentMirror` | `Full` |
-| `TierEncryption` | `Mountain` |
+| `TierEncryption` | [`Mountain`][Mountain] ⛰️ |
 | `TierExtensionActivation` | `Parallel8` |
 | `TierExtensionHost` | `Process` |
 | `TierExtensionScan` | `Sequential` |
@@ -39,24 +39,24 @@ This flavor uses the **Bundled** icon (`bundled`). It is the default for 4 shell
 | `TierFindFiles` | `Layer3` |
 | `TierGlob` | `JavaScript` |
 | `TierHTTPProxy` | `HandRolled` |
-| `TierIPC` | `Mountain` |
-| `TierLanguageFeatures` | `Mountain` |
+| `TierIPC` | [`Mountain`][Mountain] ⛰️ |
+| `TierLanguageFeatures` | [`Mountain`][Mountain] ⛰️ |
 | `TierLogger` | `Standard` |
-| `TierModel` | `Mountain` |
+| `TierModel` | [`Mountain`][Mountain] ⛰️ |
 | `TierModuleCache` | `Simple` |
-| `TierNativeHost` | `Mountain` |
+| `TierNativeHost` | [`Mountain`][Mountain] ⛰️ |
 | `TierOpenExternal` | `Layer3` |
-| `TierOutputChannel` | `Mountain` |
+| `TierOutputChannel` | [`Mountain`][Mountain] ⛰️ |
 | `TierRemoteProcedureCall` | `gRPC` |
-| `TierSCM` | `Mountain` |
+| `TierSCM` | [`Mountain`][Mountain] ⛰️ |
 | `TierSchemeAssets` | `FileSystem` |
-| `TierSearch` | `Mountain` |
+| `TierSearch` | [`Mountain`][Mountain] ⛰️ |
 | `TierShim` | `None` |
-| `TierStorage` | `Mountain` |
+| `TierStorage` | [`Mountain`][Mountain] ⛰️ |
 | `TierTasks` | `Node` |
 | `TierTelemetry` | `Synchronous` |
-| `TierTerminal` | `Mountain` |
-| `TierTreeView` | `Mountain` |
+| `TierTerminal` | [`Mountain`][Mountain] ⛰️ |
+| `TierTreeView` | [`Mountain`][Mountain] ⛰️ |
 | `TierWebSocket` | `Disabled` |
 
 ## How to select it
@@ -69,7 +69,6 @@ Maintain Build --Variant Electron --Flavor Bundled
 # Combine a tier flavor with Bundled
 Maintain Build --Variant Bundled/Workbench --Flavor Full+Bundled
 ```
-
 
 
 ## Operating behavior
@@ -116,3 +115,27 @@ Maintain Build --Variant Bundled/Workbench --Flavor Full+Bundled
 - [Build pipeline](../../GitHub/BuildPipeline.md)
 - [Environment variables](../../GitHub/EnvironmentVariables.md)
 - [Documentation index](../../INDEX.md)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

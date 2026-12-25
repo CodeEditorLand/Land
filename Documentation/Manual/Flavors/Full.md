@@ -10,9 +10,9 @@
 
 ## When to use this flavor
 
-Use Full when you want the hybrid shipping shape: Rust-native services, NodeDeferred IPC, Tasks and Auth on Node, and Mist WebSocket. Pair it with Bundled for the bundled workbench.
+Use Full when you want the hybrid shipping shape: Rust-native services, NodeDeferred IPC, Tasks and Auth on Node, and [Mist][Mist] 🌫️ WebSocket. Pair it with Bundled for the bundled workbench.
 
-Hybrid routing: Rust where it exists, NodeDeferred IPC, Tasks/Auth on Node, and WebSocket via Mist.
+Hybrid routing: Rust where it exists, NodeDeferred IPC, Tasks/Auth on Node, and WebSocket via [Mist][Mist] 🌫️.
 
 This flavor uses the **Full** icon (`full`). It is the default for 5 shell entries and is included in the shell default of 22 profile entries. The overlay and resolved tier tables below show exactly what changes.
 
@@ -20,33 +20,33 @@ This flavor uses the **Full** icon (`full`). It is the default for 5 shell entri
 | --- | --- |
 | `ProductFlavor` | `IFTNMMMMMM` |
 | `TierAuth` | `Node` |
-| `TierDebug` | `Mountain` |
-| `TierEncryption` | `Mountain` |
+| `TierDebug` | [`Mountain`][Mountain] ⛰️ |
+| `TierEncryption` | [`Mountain`][Mountain] ⛰️ |
 | `TierExtensionHost` | `Process` |
 | `TierIPC` | `NodeDeferred` |
-| `TierLanguageFeatures` | `Mountain` |
-| `TierModel` | `Mountain` |
-| `TierNativeHost` | `Mountain` |
-| `TierOutputChannel` | `Mountain` |
-| `TierSCM` | `Mountain` |
-| `TierSearch` | `Mountain` |
+| `TierLanguageFeatures` | [`Mountain`][Mountain] ⛰️ |
+| `TierModel` | [`Mountain`][Mountain] ⛰️ |
+| `TierNativeHost` | [`Mountain`][Mountain] ⛰️ |
+| `TierOutputChannel` | [`Mountain`][Mountain] ⛰️ |
+| `TierSCM` | [`Mountain`][Mountain] ⛰️ |
+| `TierSearch` | [`Mountain`][Mountain] ⛰️ |
 | `TierShim` | `None` |
-| `TierStorage` | `Mountain` |
+| `TierStorage` | [`Mountain`][Mountain] ⛰️ |
 | `TierTasks` | `Node` |
-| `TierTerminal` | `Mountain` |
-| `TierTreeView` | `Mountain` |
-| `TierWebSocket` | `Mist` |
+| `TierTerminal` | [`Mountain`][Mountain] ⛰️ |
+| `TierTreeView` | [`Mountain`][Mountain] ⛰️ |
+| `TierWebSocket` | [`Mist`][Mist] 🌫️ |
 
 | Key | Value |
 | --- | --- |
 | `TierAuth` | `Node` |
 | `TierClipboard` | `Layer3` |
 | `TierCommandEventBroadcast` | `Off` |
-| `TierConfiguration` | `Cache` |
-| `TierDebug` | `Mountain` |
+| `TierConfiguration` | [`Cache`][Cache] 📦 |
+| `TierDebug` | [`Mountain`][Mountain] ⛰️ |
 | `TierDiagnostics` | `Full` |
 | `TierDocumentMirror` | `Full` |
-| `TierEncryption` | `Mountain` |
+| `TierEncryption` | [`Mountain`][Mountain] ⛰️ |
 | `TierExtensionActivation` | `Parallel8` |
 | `TierExtensionHost` | `Process` |
 | `TierExtensionScan` | `Sequential` |
@@ -56,24 +56,24 @@ This flavor uses the **Full** icon (`full`). It is the default for 5 shell entri
 | `TierGlob` | `JavaScript` |
 | `TierHTTPProxy` | `HandRolled` |
 | `TierIPC` | `NodeDeferred` |
-| `TierLanguageFeatures` | `Mountain` |
+| `TierLanguageFeatures` | [`Mountain`][Mountain] ⛰️ |
 | `TierLogger` | `Standard` |
-| `TierModel` | `Mountain` |
+| `TierModel` | [`Mountain`][Mountain] ⛰️ |
 | `TierModuleCache` | `Simple` |
-| `TierNativeHost` | `Mountain` |
+| `TierNativeHost` | [`Mountain`][Mountain] ⛰️ |
 | `TierOpenExternal` | `Layer3` |
-| `TierOutputChannel` | `Mountain` |
+| `TierOutputChannel` | [`Mountain`][Mountain] ⛰️ |
 | `TierRemoteProcedureCall` | `gRPC` |
-| `TierSCM` | `Mountain` |
+| `TierSCM` | [`Mountain`][Mountain] ⛰️ |
 | `TierSchemeAssets` | `FileSystem` |
-| `TierSearch` | `Mountain` |
+| `TierSearch` | [`Mountain`][Mountain] ⛰️ |
 | `TierShim` | `None` |
-| `TierStorage` | `Mountain` |
+| `TierStorage` | [`Mountain`][Mountain] ⛰️ |
 | `TierTasks` | `Node` |
 | `TierTelemetry` | `Synchronous` |
-| `TierTerminal` | `Mountain` |
-| `TierTreeView` | `Mountain` |
-| `TierWebSocket` | `Mist` |
+| `TierTerminal` | [`Mountain`][Mountain] ⛰️ |
+| `TierTreeView` | [`Mountain`][Mountain] ⛰️ |
+| `TierWebSocket` | [`Mist`][Mist] 🌫️ |
 
 ## How to select it
 
@@ -90,7 +90,7 @@ Maintain Build --Variant Bundled/Workbench --Flavor Full+Bundled
 
 ## Operating behavior
 
-Mountain owns the Rust-native subsystems. `TierIPC=NodeDeferred` sends unknown commands to Cocoon after Mountain misses; Tasks and Auth route to Node; WebSocket uses Mist. This is the hybrid flavor intended to ship once Mist is stable.
+[Mountain][Mountain] ⛰️ owns the Rust-native subsystems. `TierIPC=NodeDeferred` sends unknown commands to [Cocoon][Cocoon] 🦋 after [Mountain][Mountain] ⛰️ misses; Tasks and Auth route to Node; WebSocket uses [Mist][Mist] 🌫️. This is the hybrid flavor intended to ship once [Mist][Mist] 🌫️ is stable.
 
 ## Shells that default to this flavor
 
@@ -135,3 +135,27 @@ Mountain owns the Rust-native subsystems. `TierIPC=NodeDeferred` sends unknown c
 - [Build pipeline](../../GitHub/BuildPipeline.md)
 - [Environment variables](../../GitHub/EnvironmentVariables.md)
 - [Documentation index](../../INDEX.md)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

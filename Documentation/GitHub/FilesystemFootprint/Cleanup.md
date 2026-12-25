@@ -13,8 +13,8 @@
 		<td align="left" valign="middle">
 			<h3 align="left">
 				<a href="https://editor.land" target="_blank">
-					Land&#x2001;🏞️
-				</a>
+					Land
+				</a>&#x2001;🏞️
 			</h3>
 		</td>
 	</tr>
@@ -24,7 +24,7 @@
 
 # **Cleanup Recipes** 🧼
 
-Per-OS commands to wipe every piece of `Land` / `FIDDEE` state from a system,
+Per-OS commands to wipe every piece of [`Land`][Land] 🏞️ / `FIDDEE` state from a system,
 plus the archive pattern used in production cleanups.
 
 [Back to Filesystem Footprint index](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint.md)
@@ -56,13 +56,13 @@ Read before running anything below:
    (PowerShell).
 2. **Archive before deleting.** `~/.fcd/extensions/` can be several GB of
    user-installed extensions. Lose it once, lose hours of reinstall time.
-3. **Cleanup targets one bundle profile by default.** Each `Maintain` build
+3. **Cleanup targets one bundle profile by default.** Each [`Maintain`][Maintain] 💪🏻 build
    profile produces its own per-bundle tree. Adapt the glob if you need to keep
    one profile while wiping another.
 4. **Foreign-tool dirs.** `~/.claude/agents/` and `~/.copilot/agents/` are
-   pre-created by `Land` when the matching toggle is enabled but belong to
+   pre-created by [`Land`][Land] 🏞️ when the matching toggle is enabled but belong to
    third-party tools. Delete only if you are also uninstalling those tools, or
-   you can confirm `Land` was the sole creator.
+   you can confirm [`Land`][Land] 🏞️ was the sole creator.
 
 ---
 
@@ -96,7 +96,7 @@ sequenceDiagram
 
 Lifecycle steps:
 
-1. Quit the editor. Confirm no `Mountain` or `Cocoon` process remains.
+1. Quit the editor. Confirm no [`Mountain`][Mountain] ⛰️ or [`Cocoon`][Cocoon] 🦋 process remains.
 2. Archive the product dotfile and per-bundle trees. Keep a dated copy off the
    volume being cleaned.
 3. Delete the product dotfile, compatibility user roots, workbench userdata,
@@ -171,14 +171,14 @@ cd /path/to/Land && find Element -maxdepth 2 -name Target -prune -exec rm -rf {}
 
 What survives this recipe, intentionally:
 
-- `Air` daemon state under `~/Library/Application Support/Air/` and update
+- [`Air`][Air] 🪁 daemon state under `~/Library/Application Support/Air/` and update
   backup roots under `~/Library/Application Support/FIDDEE/`, `~/.config/land/`,
   and `~/.local/share/land/`. Add explicit removal if you want to clear them
   too.
 - `~/Library/Logs/DiagnosticReports/<bundle>*.crash` - system-managed crash
   reports. macOS prunes after 30 days.
 - `~/Library/Application Support/com.apple.AssistiveControl.editor.plist` - an
-  Apple system file matched by `*editor*` globs, not `Land` state.
+  Apple system file matched by `*editor*` globs, not [`Land`][Land] 🏞️ state.
 
 ---
 
@@ -229,7 +229,7 @@ cd /path/to/Land && find Element -maxdepth 2 -name Target -prune -exec rm -rf {}
 
 What survives this recipe, intentionally:
 
-- `Air` daemon state under `$XDG_CONFIG_HOME/Air/` and
+- [`Air`][Air] 🪁 daemon state under `$XDG_CONFIG_HOME/Air/` and
   `$XDG_CONFIG_HOME/FIDDEE/`, `$XDG_DATA_HOME/FIDDEE/`, `~/.config/land/`, and
   `~/.local/share/land/`. Add explicit removal if needed.
 - systemd-coredump entries under `/var/lib/systemd/coredump/`.
@@ -296,7 +296,7 @@ Get-ChildItem -Path "$Local\CrashDumps" -Filter "fiddee.editor.binary*.dmp" -Err
 
 What survives this recipe, intentionally:
 
-- `Air` daemon state under `%APPDATA%\Air\` and `%APPDATA%\FIDDEE\`, plus
+- [`Air`][Air] 🪁 daemon state under `%APPDATA%\Air\` and `%APPDATA%\FIDDEE\`, plus
   `%LOCALAPPDATA%\FIDDEE\`.
 - WebView2 cache may have `%LOCALAPPDATA%\<bundle>\EBWebView\` subtrees. Those
   match the `land.editor.binary*` / `fiddee.editor.binary*` globs and get
@@ -319,9 +319,9 @@ Cross-OS summary of what a complete cleanup touches.
 | Webview storage          | `<webview-storage>/<bundle>/`                                                 | OS may retain encrypted credential store entries (keychain / Credential Manager / secret-service)                  |
 | OS-managed defaults      | `~/Library/Preferences/<bundle>.plist` and equivalents                        | -                                                                                                                  |
 | Saved app state          | `Saved Application State/<bundle>.savedState/`                                | -                                                                                                                  |
-| Crash reports            | `Land` does not write these directly                                          | OS-managed retention applies (macOS: 30 days; Linux: distro-dependent; Windows: per WER policy)                    |
-| `Air` daemon             | NOT touched by the recipes above                                              | `<config_dir>/Air/`, `<config_dir>/FIDDEE/`, `<data_local_dir>/FIDDEE/`, `~/.config/land/`, `~/.local/share/land/` |
-| Foreign-tool dirs        | NOT touched by default                                                        | `~/.claude/agents/`, `~/.copilot/agents/` - delete only if `Land` was sole creator                                 |
+| Crash reports            | [`Land`][Land] 🏞️ does not write these directly                                          | OS-managed retention applies (macOS: 30 days; Linux: distro-dependent; Windows: per WER policy)                    |
+| [`Air`][Air] 🪁 daemon             | NOT touched by the recipes above                                              | `<config_dir>/Air/`, `<config_dir>/FIDDEE/`, `<data_local_dir>/FIDDEE/`, `~/.config/land/`, `~/.local/share/land/` |
+| Foreign-tool dirs        | NOT touched by default                                                        | `~/.claude/agents/`, `~/.copilot/agents/` - delete only if [`Land`][Land] 🏞️ was sole creator                                 |
 | In-tree build artefacts  | `Element/*/Target/` (developer machines only)                                 | Source tree itself                                                                                                 |
 
 ---
@@ -330,7 +330,7 @@ Cross-OS summary of what a complete cleanup touches.
 
 [`Element/Mountain/Configuration/Source/Environment/Language/SecretProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Environment/Language/SecretProvider.rs)
 writes through the `keyring_core` crate. That crate delegates to the OS backends
-below. `Land` also records secret key names in `~/.fcd/secrets.keys.json`;
+below. [`Land`][Land] 🏞️ also records secret key names in `~/.fcd/secrets.keys.json`;
 values stay in the OS keyring.
 
 | OS      | Backend                                      | Survives `rm -rf`? |
@@ -339,7 +339,7 @@ values stay in the OS keyring.
 | Linux   | Secret Service (`gnome-keyring` / `kwallet`) | yes                |
 | Windows | Credential Manager                           | yes                |
 
-`Land` does not enumerate the keychain entries it creates. Removal requires one
+[`Land`][Land] 🏞️ does not enumerate the keychain entries it creates. Removal requires one
 of:
 
 - `security delete-generic-password -s "<service>"` per entry (macOS).
@@ -407,7 +407,7 @@ ditto "$ARCH/Home/.land" "$HOME/.land"
 ## Developer: Regenerate the Extension Manifest 🗂️
 
 `Rest server` writes `extensions.manifest.json` into its `Target/` tree. It
-accelerates boot-time extension scanning. `Maintain` refuses to build when the
+accelerates boot-time extension scanning. [`Maintain`][Maintain] 💪🏻 refuses to build when the
 manifest is missing at its resolved path; it does not fabricate a stub. Clear it
 to force a fresh manifest on the next `Rest server` or `Maintain Build`:
 
@@ -440,3 +440,27 @@ This is an in-tree developer artefact. It is never written inside the installed
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
 [GitHub Repository](https://github.com/CodeEditorLand/Land) |
 [Report an Issue](https://github.com/CodeEditorLand/Land/issues)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

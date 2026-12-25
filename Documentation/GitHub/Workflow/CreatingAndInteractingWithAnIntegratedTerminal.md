@@ -8,10 +8,10 @@
 - The shell's input and output are fully connected to a terminal UI component.
 - The terminal UI component is in the frontend, for example Xterm.js.
 
-> [!NOTE] `Cocoon` is the single-process `Node.js` host of the vanilla VS Code
-> extension host from `Rest`. `Mountain` owns native PTY and process management
-> through `TerminalProvider`; `Sky`'s `InstallProgressTerminalWorkSpace` bridge
-> renders the workbench terminal and forwards input to `Mountain`. `Wind`
+> [!NOTE] [`Cocoon`][Cocoon] 🦋 is the single-process `Node.js` host of the vanilla VS Code
+> extension host from [`Rest`][Rest] ⛱️. [`Mountain`][Mountain] ⛰️ owns native PTY and process management
+> through `TerminalProvider`; [`Sky`][Sky] 🌌's `InstallProgressTerminalWorkSpace` bridge
+> renders the workbench terminal and forwards input to [`Mountain`][Mountain] ⛰️. [`Wind`][Wind] 🍃
 > supplies the `sky://terminal/*` event names.
 
 ---
@@ -78,17 +78,17 @@ sequenceDiagram
 
 ## Phase 1: Terminal Creation Request 📥
 
-`Cocoon`, `Sky` and `Mountain` own this phase.
+[`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌 and [`Mountain`][Mountain] ⛰️ own this phase.
 
 1. **Request Origin.**
     - **Scenario A (Extension):**
-        - An extension in `Cocoon` calls `vscode.window.createTerminal(...)`.
+        - An extension in [`Cocoon`][Cocoon] 🦋 calls `vscode.window.createTerminal(...)`.
         - The vanilla ext host sends `$createTerminal` through `MainContext`.
-        - `Cocoon`'s Relay
+        - [`Cocoon`][Cocoon] 🦋's Relay
           (`Element/Cocoon/Source/Protocol/Relay/Value/MethodTable.ts`) maps
           `MainThreadTerminalServiceShape/$createTerminal` to `$terminal:create`
-          and forwards it to `Mountain`.
-        - `Mountain`'s Track terminal effect
+          and forwards it to [`Mountain`][Mountain] ⛰️.
+        - [`Mountain`][Mountain] ⛰️'s Track terminal effect
           (`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Terminal/CreateEffect.rs`)
           builds the `CreateTerminal` call.
     - **Scenario B (User):**
@@ -96,11 +96,11 @@ sequenceDiagram
           workbench.
         - The workbench creates a `LocalPty` and invokes
           `localPty:createProcess` through `MountainIPCInvoke`.
-        - `Mountain`'s terminal router
+        - [`Mountain`][Mountain] ⛰️'s terminal router
           (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Native/Terminal/TerminalRouter.rs`)
           dispatches the command.
     - **Result:**
-        - In both scenarios, the request reaches `Mountain`'s
+        - In both scenarios, the request reaches [`Mountain`][Mountain] ⛰️'s
           `TerminalProvider.CreateTerminal`.
         - The extension path arrives through the Relay and Track effect; the
           user path arrives through the Tauri IPC command.
@@ -109,7 +109,7 @@ sequenceDiagram
 
 ## Phase 2: Native PTY Spawning ⚙️
 
-`Mountain` owns this phase.
+[`Mountain`][Mountain] ⛰️ owns this phase.
 
 2. **`TerminalProvider.CreateTerminal()`
    (`Element/Mountain/Configuration/Source/Environment/Runtime/TerminalProvider/Contract/ImplTerminalProvider.rs`).**
@@ -138,20 +138,20 @@ sequenceDiagram
       and lifecycle handles.
     - It returns `{ id, name, pid }`.
 
-3. **I/O Task Spawning (`Mountain`).**
+3. **I/O Task Spawning ([`Mountain`][Mountain] ⛰️).**
     - **Action:** The handler spawns `tokio` tasks to manage the terminal's
       lifecycle.
         - **Input Task:** Owns the input channel; writes received bytes to the
           PTY master's writer handle and sends them to the shell.
         - **Output Task:** Reads the PTY master's reader handle. Each chunk is
-          fanned out to `Cocoon` as `$acceptTerminalProcessData` and to `Sky` as
+          fanned out to [`Cocoon`][Cocoon] 🦋 as `$acceptTerminalProcessData` and to [`Sky`][Sky] 🌌 as
           `sky://terminal/data`, and is kept in a 64 KB replay buffer.
         - **Exit Task:** Awaits the child shell process. On exit it removes the
           terminal entry, drops the replay buffer, emits `sky://terminal/exit`
-          and sends `$acceptTerminalClosed` to `Cocoon`.
+          and sends `$acceptTerminalClosed` to [`Cocoon`][Cocoon] 🦋.
     - The `TerminalStateDto` holds the input channel and task handles.
 
-4. **Extension pseudoterminals (`Mountain`).**
+4. **Extension pseudoterminals ([`Mountain`][Mountain] ⛰️).**
     - When the launch options mark an extension custom PTY terminal,
       `CreateTerminal` allocates an id in `ExtensionTerminals` without spawning
       a native PTY.
@@ -164,7 +164,7 @@ sequenceDiagram
       `$acceptProcessShutdown`, `$acceptTerminalClosed`, `$closeTerminal`)
       rather than to a native PTY.
 
-5. **Initial Notifications (`Mountain` to `Cocoon` and `Sky`).**
+5. **Initial Notifications ([`Mountain`][Mountain] ⛰️ to [`Cocoon`][Cocoon] 🦋 and [`Sky`][Sky] 🌌).**
     - **Action:** The handler sends `$acceptDefaultProfile` with the resolved
       default and automation profiles as `[{ path, args, name }, ...]`.
     - It sends `$acceptTerminalOpened` with the terminal ID, its name and
@@ -173,7 +173,7 @@ sequenceDiagram
     - It sends `$acceptTerminalProcessId` with the OS-level `pid`.
     - It emits `sky://terminal/create` with
       `{ id, name, pid, extHostTerminalId, isExtensionTerminal, shellIntegrationNonce }`;
-      the nonce lets `Sky` mark OSC 633 environment reports trusted.
+      the nonce lets [`Sky`][Sky] 🌌 mark OSC 633 environment reports trusted.
     - It returns the creation details as the successful result of the original
       request: the ID, the name, and the PID.
 
@@ -181,11 +181,11 @@ sequenceDiagram
 
 ## Phase 3: UI Rendering and State Sync 🖥️
 
-`Cocoon`, `Mountain`, `Sky` and `Wind` own this phase.
+[`Cocoon`][Cocoon] 🦋, [`Mountain`][Mountain] ⛰️, [`Sky`][Sky] 🌌 and [`Wind`][Wind] 🍃 own this phase.
 
-6. **Cocoon terminal reverse routes
+6. **[Cocoon][Cocoon] 🦋 terminal reverse routes
    (`Element/Cocoon/Source/Protocol/Reverse.ts`).**
-    - **Action:** `Cocoon` receives terminal notifications from `Mountain`.
+    - **Action:** [`Cocoon`][Cocoon] 🦋 receives terminal notifications from [`Mountain`][Mountain] ⛰️.
     - `Protocol/Reverse.ts` maps the terminal family to the vanilla
       `ExtHostTerminalService`: `$acceptTerminalProcessData`,
       `$acceptTerminalOpened`, `$acceptTerminalClosed`,
@@ -199,13 +199,13 @@ sequenceDiagram
     - The ext host updates the terminal instance's data stream and exposes the
       terminal lifecycle and shell-integration events to extensions.
 
-7. **`Mountain` to `Sky` bridge.**
-    - **Action:** In addition to notifying `Cocoon`, `Mountain` emits the Tauri
+7. **[`Mountain`][Mountain] ⛰️ to [`Sky`][Sky] 🌌 bridge.**
+    - **Action:** In addition to notifying [`Cocoon`][Cocoon] 🦋, [`Mountain`][Mountain] ⛰️ emits the Tauri
       event `sky://terminal/data` with `{ id, data }` for each output chunk.
     - `sky://terminal/create` is emitted about 20 ms after spawn;
       `localPty:start` re-emits it so a restored terminal sees process-ready
       deterministically.
-    - On reattach, `Mountain` replays `sky://terminal/create` for every active
+    - On reattach, [`Mountain`][Mountain] ⛰️ replays `sky://terminal/create` for every active
       terminal
       (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Dispatch/Sky/ReplayTerminals.rs`).
 
@@ -231,17 +231,17 @@ sequenceDiagram
 
 ## Phase 4: User Input ⌨️
 
-`Sky`, `Mountain`, and the shell own this phase.
+[`Sky`][Sky] 🌌, [`Mountain`][Mountain] ⛰️, and the shell own this phase.
 
-9. **Terminal UI bridge (`Sky`).**
+9. **Terminal UI bridge ([`Sky`][Sky] 🌌).**
     - **Action:** The user types `ls -la` into the terminal UI.
     - The workbench terminal captures the keystrokes.
     - It sends the input through `MountainIPCInvoke` as `localPty:input` or
       `localPty:write` (the native workbench path).
     - Extension terminals with a `customPtyImplementation` send
-      `$acceptProcessInput` directly to `Cocoon`.
+      `$acceptProcessInput` directly to [`Cocoon`][Cocoon] 🦋.
 
-10. **`TerminalRouter` and `TerminalProvider.SendTextToTerminal` (`Mountain`).**
+10. **`TerminalRouter` and `TerminalProvider.SendTextToTerminal` ([`Mountain`][Mountain] ⛰️).**
     - **Action:** `localPty:input` and `localPty:write` are dispatched by
       `TerminalRouter`.
     - The router calls `TerminalProvider.SendTextToTerminal(id, text)`.
@@ -250,7 +250,7 @@ sequenceDiagram
     - It sends the input string, `ls -la\r`, to the input channel stored in the
       state.
 
-11. **Input Task (`Mountain`).**
+11. **Input Task ([`Mountain`][Mountain] ⛰️).**
     - **Action:** The Input Task receives the string and writes its bytes to the
       PTY master's writer handle.
     - The OS delivers the input to the waiting shell process.
@@ -259,8 +259,8 @@ sequenceDiagram
     - **Action:** The `bash` or `powershell` process executes `ls -la`.
     - It writes the directory listing to `stdout`.
     - The PTY slave delivers the output to the PTY master.
-    - The Output Task reads it and sends it to both `Cocoon`
-      (`$acceptTerminalProcessData`) and `Sky` (`sky://terminal/data`).
+    - The Output Task reads it and sends it to both [`Cocoon`][Cocoon] 🦋
+      (`$acceptTerminalProcessData`) and [`Sky`][Sky] 🌌 (`sky://terminal/data`).
     - The loop returns to Phase 3; the user sees the command's output in the
       terminal.
 
@@ -271,11 +271,11 @@ sequenceDiagram
 When a terminal closes, the shell exits or the user explicitly closes it.
 
 - The Exit Task removes the terminal state, drops the replay buffer and sends
-  `$acceptTerminalClosed` to `Cocoon`.
-- `Cocoon`'s reverse route maps the notification to the ext host's
+  `$acceptTerminalClosed` to [`Cocoon`][Cocoon] 🦋.
+- [`Cocoon`][Cocoon] 🦋's reverse route maps the notification to the ext host's
   `onDidCloseTerminal` event.
-- `Mountain` emits `sky://terminal/exit` to `Sky`.
-- `Sky`'s bridge disposes the workbench terminal instance and the workbench
+- [`Mountain`][Mountain] ⛰️ emits `sky://terminal/exit` to [`Sky`][Sky] 🌌.
+- [`Sky`][Sky] 🌌's bridge disposes the workbench terminal instance and the workbench
   removes the terminal tab.
 - `DisposeTerminal` is idempotent: an unknown id returns success. It removes
   state and drops the handle without awaiting process exit.
@@ -284,12 +284,12 @@ The lifecycle event set available to extensions is:
 
 | Event                                 | Trigger                                                |
 | ------------------------------------- | ------------------------------------------------------ |
-| `onDidOpenTerminal`                   | `$acceptTerminalOpened` from `Mountain`                |
+| `onDidOpenTerminal`                   | `$acceptTerminalOpened` from [`Mountain`][Mountain] ⛰️                |
 | `onDidCloseTerminal`                  | `$acceptTerminalClosed` / `$acceptTerminalProcessExit` |
 | `onDidChangeActiveTerminal`           | `$acceptActiveTerminalChanged` from the workbench      |
-| `onDidChangeTerminalShellIntegration` | `$shellIntegrationChange` from `Mountain`              |
-| `onDidStartTerminalShellExecution`    | `$shellExecutionStart` from `Mountain`                 |
-| `onDidEndTerminalShellExecution`      | `$shellExecutionEnd` from `Mountain`                   |
+| `onDidChangeTerminalShellIntegration` | `$shellIntegrationChange` from [`Mountain`][Mountain] ⛰️              |
+| `onDidStartTerminalShellExecution`    | `$shellExecutionStart` from [`Mountain`][Mountain] ⛰️                 |
+| `onDidEndTerminalShellExecution`      | `$shellExecutionEnd` from [`Mountain`][Mountain] ⛰️                   |
 | `onDidExecuteTerminalCommand`         | `$acceptExecutedTerminalCommand` after command end     |
 
 ---
@@ -297,9 +297,9 @@ The lifecycle event set available to extensions is:
 ## Phase 6: OSC 633 Shell Integration 🔌
 
 Modern shells emit OSC 633 escape sequences to signal command lifecycle
-boundaries. `Mountain` injects shell-integration scripts and a per-terminal
-`VSCODE_NONCE` when it spawns the shell. `Sky` scans `sky://terminal/data`
-chunks for `\x1b]633;` sequences and reports them to `Mountain`:
+boundaries. [`Mountain`][Mountain] ⛰️ injects shell-integration scripts and a per-terminal
+`VSCODE_NONCE` when it spawns the shell. [`Sky`][Sky] 🌌 scans `sky://terminal/data`
+chunks for `\x1b]633;` sequences and reports them to [`Mountain`][Mountain] ⛰️:
 
 ```text
 OSC 633 ; A          shell input line start (integration active)
@@ -333,11 +333,11 @@ Extension subscribers receive these events through:
 - `window.onDidChangeTerminalShellIntegration` - fires when shell integration
   becomes available or changes state.
 
-`Sky`'s bridge also forwards shell-integration data during an in-flight
-execution to `Cocoon` as `$shellExecutionData`, and parses environment sequences
-into `$shellEnvChange`. `Mountain`'s `TerminalRouter` forwards
+[`Sky`][Sky] 🌌's bridge also forwards shell-integration data during an in-flight
+execution to [`Cocoon`][Cocoon] 🦋 as `$shellExecutionData`, and parses environment sequences
+into `$shellEnvChange`. [`Mountain`][Mountain] ⛰️'s `TerminalRouter` forwards
 `$acceptTerminalShellExecutionStart`, `$acceptTerminalShellExecutionEnd` and
-`$acceptExecutedTerminalCommand` to `Cocoon`; `Cocoon`'s reverse routes map them
+`$acceptExecutedTerminalCommand` to [`Cocoon`][Cocoon] 🦋; [`Cocoon`][Cocoon] 🦋's reverse routes map them
 to `ExtHostTerminalShellIntegration`.
 
 ---
@@ -370,3 +370,27 @@ to `ExtHostTerminalShellIntegration`.
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
 [GitHub Repository](https://github.com/CodeEditorLand/Land) |
 [Report an Issue](https://github.com/CodeEditorLand/Land/issues)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

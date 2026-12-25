@@ -10,9 +10,9 @@
 
 ## When to use this build
 
-Use this when you need the Node shell and the Cocoon extension host without any workbench UI.
+Use this when you need the Node shell and the [Cocoon][Cocoon] 🦋 extension host without any workbench UI.
 
-This profile selects the **Headless** preset and resolves to the `Node` shell with the **NodeFirst** icon (`nodefirst`). Its shell default flavor list is `NodeFirst`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `ExtensionHost` Rest product.
+This profile selects the **Headless** preset and resolves to the `Node` shell with the **NodeFirst** icon (`nodefirst`). Its shell default flavor list is `NodeFirst`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `ExtensionHost` [Rest][Rest] ⛱️ product.
 
 ## How this build operates
 
@@ -22,7 +22,7 @@ The app runs as a Node process. It can serve the workbench over HTTP and/or host
 
 No workbench is started. This route is for headless/server or worker operation.
 
-Extensions run in the Node.js Cocoon extension host.
+Extensions run in the Node.js [Cocoon][Cocoon] 🦋 extension host.
 
 Renderer-to-backend traffic uses a direct WebSocket.
 
@@ -44,7 +44,7 @@ The shell's default flavor list is `NodeFirst`. It applies when you build throug
 | Cargo features | `RouteCocoon, DevLog` |
 | Pack | — |
 | Boot | `false` |
-| Rest product | `ExtensionHost` |
+| [Rest][Rest] ⛱️ product | `ExtensionHost` |
 
 | Dimension | Value |
 | --- | --- |
@@ -59,11 +59,11 @@ The shell's default flavor list is `NodeFirst`. It applies when you build throug
 | `TierAuth` | `Node` |
 | `TierClipboard` | `Layer3` |
 | `TierCommandEventBroadcast` | `Off` |
-| `TierConfiguration` | `Cache` |
-| `TierDebug` | `Mountain` |
+| `TierConfiguration` | [`Cache`][Cache] 📦 |
+| `TierDebug` | [`Mountain`][Mountain] ⛰️ |
 | `TierDiagnostics` | `Full` |
 | `TierDocumentMirror` | `Full` |
-| `TierEncryption` | `Mountain` |
+| `TierEncryption` | [`Mountain`][Mountain] ⛰️ |
 | `TierExtensionActivation` | `Parallel8` |
 | `TierExtensionHost` | `Process` |
 | `TierExtensionScan` | `Sequential` |
@@ -72,24 +72,24 @@ The shell's default flavor list is `NodeFirst`. It applies when you build throug
 | `TierFindFiles` | `Layer3` |
 | `TierGlob` | `JavaScript` |
 | `TierHTTPProxy` | `HandRolled` |
-| `TierIPC` | `Mountain` |
-| `TierLanguageFeatures` | `Mountain` |
+| `TierIPC` | [`Mountain`][Mountain] ⛰️ |
+| `TierLanguageFeatures` | [`Mountain`][Mountain] ⛰️ |
 | `TierLogger` | `Standard` |
-| `TierModel` | `Mountain` |
+| `TierModel` | [`Mountain`][Mountain] ⛰️ |
 | `TierModuleCache` | `Simple` |
-| `TierNativeHost` | `Mountain` |
+| `TierNativeHost` | [`Mountain`][Mountain] ⛰️ |
 | `TierOpenExternal` | `Layer3` |
-| `TierOutputChannel` | `Mountain` |
+| `TierOutputChannel` | [`Mountain`][Mountain] ⛰️ |
 | `TierRemoteProcedureCall` | `gRPC` |
-| `TierSCM` | `Mountain` |
+| `TierSCM` | [`Mountain`][Mountain] ⛰️ |
 | `TierSchemeAssets` | `FileSystem` |
-| `TierSearch` | `Mountain` |
+| `TierSearch` | [`Mountain`][Mountain] ⛰️ |
 | `TierShim` | `None` |
-| `TierStorage` | `Mountain` |
+| `TierStorage` | [`Mountain`][Mountain] ⛰️ |
 | `TierTasks` | `Node` |
 | `TierTelemetry` | `Synchronous` |
-| `TierTerminal` | `Mountain` |
-| `TierTreeView` | `Mountain` |
+| `TierTerminal` | [`Mountain`][Mountain] ⛰️ |
+| `TierTreeView` | [`Mountain`][Mountain] ⛰️ |
 | `TierWebSocket` | `Disabled` |
 
 | Key | Value |
@@ -108,7 +108,7 @@ The shell's default flavor list is `NodeFirst`. It applies when you build throug
 | `ProductFlavor` | `IWTNMMMMMM` |
 | `LandBundleMode` | `modules` |
 | `LandBundleVariant` | `workbench` |
-| `Compiler` | `Rest` |
+| `Compiler` | [`Rest`][Rest] ⛱️ |
 
 ## Build and launch
 
@@ -126,9 +126,9 @@ cargo land-debug-headless
 cargo land-check-debug-headless
 ```
 
-The build leaves the Rest tree at `Element/Rest/Target/Microsoft/VSCode/`. The shell is `Node` with workbench `None`.
+The build leaves the [Rest][Rest] ⛱️ tree at `Element/Rest/Target/Microsoft/VSCode/`. The shell is `Node` with workbench `None`.
 
-This route's Rest product is not `Server`, so `serve.js` is not guaranteed. Use the shell/workbench entry named by the preset and the generated static tree; headless and worker routes may have no HTTP entrypoint.
+This route's [Rest][Rest] ⛱️ product is not `Server`, so `serve.js` is not guaranteed. Use the shell/workbench entry named by the preset and the generated static tree; headless and worker routes may have no HTTP entrypoint.
 
 - [Build manual index](../README.md)
 - [All build profiles](README.md)
@@ -141,3 +141,27 @@ This route's Rest product is not `Server`, so `serve.js` is not guaranteed. Use 
 - [Build pipeline](../../GitHub/BuildPipeline.md)
 - [Environment variables](../../GitHub/EnvironmentVariables.md)
 - [Documentation index](../../INDEX.md)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

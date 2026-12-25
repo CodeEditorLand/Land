@@ -10,19 +10,19 @@
 
 ## When to use this build
 
-Use this to test the Tauri asset protocol and the embedded workbench together with the Cocoon extension host.
+Use this to test the Tauri asset protocol and the embedded workbench together with the [Cocoon][Cocoon] 🦋 extension host.
 
-This profile selects the **Embedded** preset and resolves to the `Bundled/Workbench` shell with the **Embedded** icon (`embedded`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` Rest product.
+This profile selects the **Embedded** preset and resolves to the `Bundled/Workbench` shell with the **Embedded** icon (`embedded`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [Rest][Rest] ⛱️ product.
 
 ## How this build operates
 
 This profile selects the **Embedded** preset: shell `Tauri`, workbench `Embedded`, extension host `CocoonNode`, transport `TauriIPC`, compile `Static,ExtensionHost`.
 
-The app runs inside the native Tauri shell. Mountain supplies the native backend and the WebView loads the workbench.
+The app runs inside the native Tauri shell. [Mountain][Mountain] ⛰️ supplies the native backend and the WebView loads the workbench.
 
 The workbench is embedded in the native app and served through Tauri's asset protocol.
 
-Extensions run in the Node.js Cocoon extension host.
+Extensions run in the Node.js [Cocoon][Cocoon] 🦋 extension host.
 
 Renderer-to-backend traffic uses Tauri IPC.
 
@@ -46,7 +46,7 @@ The shell's default flavor list is `Full` + `Bundled`. It applies when you build
 | Cargo features | `RouteWindow, RouteEmbedded, RouteIPC, RouteCocoon, DevLog` |
 | Pack | `workbench` |
 | Boot | `true` |
-| Rest product | `Static` |
+| [Rest][Rest] ⛱️ product | `Static` |
 
 | Dimension | Value |
 | --- | --- |
@@ -61,11 +61,11 @@ The shell's default flavor list is `Full` + `Bundled`. It applies when you build
 | `TierAuth` | `Node` |
 | `TierClipboard` | `Layer3` |
 | `TierCommandEventBroadcast` | `Off` |
-| `TierConfiguration` | `Cache` |
-| `TierDebug` | `Mountain` |
+| `TierConfiguration` | [`Cache`][Cache] 📦 |
+| `TierDebug` | [`Mountain`][Mountain] ⛰️ |
 | `TierDiagnostics` | `Full` |
 | `TierDocumentMirror` | `Full` |
-| `TierEncryption` | `Mountain` |
+| `TierEncryption` | [`Mountain`][Mountain] ⛰️ |
 | `TierExtensionActivation` | `Parallel8` |
 | `TierExtensionHost` | `Process` |
 | `TierExtensionScan` | `Sequential` |
@@ -74,24 +74,24 @@ The shell's default flavor list is `Full` + `Bundled`. It applies when you build
 | `TierFindFiles` | `Layer3` |
 | `TierGlob` | `JavaScript` |
 | `TierHTTPProxy` | `HandRolled` |
-| `TierIPC` | `Mountain` |
-| `TierLanguageFeatures` | `Mountain` |
+| `TierIPC` | [`Mountain`][Mountain] ⛰️ |
+| `TierLanguageFeatures` | [`Mountain`][Mountain] ⛰️ |
 | `TierLogger` | `Standard` |
-| `TierModel` | `Mountain` |
+| `TierModel` | [`Mountain`][Mountain] ⛰️ |
 | `TierModuleCache` | `Simple` |
-| `TierNativeHost` | `Mountain` |
+| `TierNativeHost` | [`Mountain`][Mountain] ⛰️ |
 | `TierOpenExternal` | `Layer3` |
-| `TierOutputChannel` | `Mountain` |
+| `TierOutputChannel` | [`Mountain`][Mountain] ⛰️ |
 | `TierRemoteProcedureCall` | `gRPC` |
-| `TierSCM` | `Mountain` |
+| `TierSCM` | [`Mountain`][Mountain] ⛰️ |
 | `TierSchemeAssets` | `FileSystem` |
-| `TierSearch` | `Mountain` |
+| `TierSearch` | [`Mountain`][Mountain] ⛰️ |
 | `TierShim` | `None` |
-| `TierStorage` | `Mountain` |
+| `TierStorage` | [`Mountain`][Mountain] ⛰️ |
 | `TierTasks` | `Node` |
 | `TierTelemetry` | `Synchronous` |
-| `TierTerminal` | `Mountain` |
-| `TierTreeView` | `Mountain` |
+| `TierTerminal` | [`Mountain`][Mountain] ⛰️ |
+| `TierTreeView` | [`Mountain`][Mountain] ⛰️ |
 | `TierWebSocket` | `Disabled` |
 
 | Key | Value |
@@ -110,7 +110,7 @@ The shell's default flavor list is `Full` + `Bundled`. It applies when you build
 | `ProductFlavor` | `IWTNMMMMMM` |
 | `LandBundleMode` | `modules` |
 | `LandBundleVariant` | `electron` |
-| `Compiler` | `Rest` |
+| `Compiler` | [`Rest`][Rest] ⛱️ |
 
 ## Build and launch
 
@@ -144,3 +144,27 @@ The shell is `Bundled/Workbench` and the workbench entry is `Embedded`. The reso
 - [Build pipeline](../../GitHub/BuildPipeline.md)
 - [Environment variables](../../GitHub/EnvironmentVariables.md)
 - [Documentation index](../../INDEX.md)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

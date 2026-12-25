@@ -75,7 +75,7 @@ sequenceDiagram
 
 ## Phase 1: Opening the Command Palette ⌨️
 
-`Rest` and `Sky` own this phase.
+[`Rest`][Rest] ⛱️ and [`Sky`][Sky] 🌌 own this phase.
 
 1. **User Input.**
     - **Action:** The user presses `Ctrl+Shift+P`.
@@ -96,44 +96,44 @@ sequenceDiagram
       command picks.
     - To get the list of available commands, it calls
       `ICommandService.getCommands()`.
-    - The command registry lives in the `Rest` workbench. It holds the
+    - The command registry lives in the [`Rest`][Rest] ⛱️ workbench. It holds the
       workbench's built-in commands and the extension commands announced by
-      `Mountain` through `sky://command/register`.
+      [`Mountain`][Mountain] ⛰️ through `sky://command/register`.
 
 ---
 
 ## Phase 2: Fetching the Command List 📋
 
-`Mountain`, `Sky`, and `Cocoon` cooperate in this phase.
+[`Mountain`][Mountain] ⛰️, [`Sky`][Sky] 🌌, and [`Cocoon`][Cocoon] 🦋 cooperate in this phase.
 
 4. **Extension command registration**
    ([`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Commands/CreateEffect.rs`](../../../Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Commands/CreateEffect.rs),
    [`Element/Sky/Source/Function/Sky/Bridge/InstallCommands.ts`](../../../Element/Sky/Source/Function/Sky/Bridge/InstallCommands.ts)).
-    - **Action:** The vanilla extension host in `Cocoon` registers an extension
+    - **Action:** The vanilla extension host in [`Cocoon`][Cocoon] 🦋 registers an extension
       command with `vscode.commands.registerCommand`.
     - The ext host sends `$registerCommand` through the `MainContext` Relay to
-      `Mountain`.
-    - `Mountain`'s Track `registerCommand` effect registers the id in
+      [`Mountain`][Mountain] ⛰️.
+    - [`Mountain`][Mountain] ⛰️'s Track `registerCommand` effect registers the id in
       `AppState.CommandRegistry` as a `CommandHandler::Proxied` entry owned by
       `cocoon-main` and emits `sky://command/register`.
-    - `Sky`'s `InstallCommands` registers each announced id in the workbench's
+    - [`Sky`][Sky] 🌌's `InstallCommands` registers each announced id in the workbench's
       `CommandRegistry` so the palette lists it.
 
-5. **Mountain command registry**
+5. **[Mountain][Mountain] ⛰️ command registry**
    ([`Element/Mountain/Configuration/Source/Environment/Workspace/CommandProvider.rs`](../../../Element/Mountain/Configuration/Source/Environment/Workspace/CommandProvider.rs),
    [`Element/Mountain/Configuration/Source/VSCodeAPI/commands/getCommands.rs`](../../../Element/Mountain/Configuration/Source/VSCodeAPI/commands/getCommands.rs)).
-    - **Action:** Callers that ask `Mountain` for the registry receive the keys
+    - **Action:** Callers that ask [`Mountain`][Mountain] ⛰️ for the registry receive the keys
       of `AppState.CommandRegistry`.
     - The keys contain the IDs of native commands, UI relay commands, and
-      proxied commands from `Cocoon`.
+      proxied commands from [`Cocoon`][Cocoon] 🦋.
     - `MountainIPCInvoke` `commands:getCommands` and `commands:getAll` route to
       `CommandsGetAll`, which calls `CommandProvider.GetAllCommands()`.
     - `VSCodeAPI/commands/getCommands` is a manual tile in
       [`Tile/Layer/Manual_Handle.rs`](../../../Element/Mountain/Configuration/Source/Tile/Layer/Manual_Handle.rs)
       that calls `provider.GetAllCommands()`.
     - `vscode.commands.getCommands()` in the extension host sends
-      `MainThreadCommandsShape.$getCommands`. `Cocoon`'s native bootstrap
-      handler forwards that call through the active Relay hook to `Mountain`'s
+      `MainThreadCommandsShape.$getCommands`. [`Cocoon`][Cocoon] 🦋's native bootstrap
+      handler forwards that call through the active Relay hook to [`Mountain`][Mountain] ⛰️'s
       `getCommands` route so extensions see the real registry.
 
 6. **Workbench-internal commands**
@@ -150,7 +150,7 @@ sequenceDiagram
 
 ## Phase 3: Displaying and Selecting a Command 🖱️
 
-`Rest` owns this phase.
+[`Rest`][Rest] ⛱️ owns this phase.
 
 7. **`CommandsQuickAccessProvider` (continued).**
     - **Action:** The provider populates the Quick Pick UI with the command
@@ -164,14 +164,14 @@ sequenceDiagram
     - It then calls
       `ICommandService.executeCommand('editor.action.formatDocument')`.
     - A workbench-owned command executes its registered handler in the renderer.
-      A command dispatched to `Mountain` reaches
+      A command dispatched to [`Mountain`][Mountain] ⛰️ reaches
       `CommandProvider.ExecuteCommand`.
 
 ---
 
 ## Phase 4A: Executing a Native Command 🛠️
 
-`Mountain` owns this phase.
+[`Mountain`][Mountain] ⛰️ owns this phase.
 
 9. **Command dispatch**
    ([`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs`](../../../Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs),
@@ -200,7 +200,7 @@ sequenceDiagram
     - This might involve:
         - Getting the active document's content from `AppState`.
         - Finding a registered formatting provider in `AppState`. That provider
-          may itself be proxied to `Cocoon`.
+          may itself be proxied to [`Cocoon`][Cocoon] 🦋.
         - Requesting edits from the provider.
         - Applying the edits through the workspace edit path.
     - The command completes.
@@ -210,7 +210,7 @@ sequenceDiagram
 
 ## Phase 4B: Executing an Extension Command 🧩
 
-`Mountain` and `Cocoon` own this phase.
+[`Mountain`][Mountain] ⛰️ and [`Cocoon`][Cocoon] 🦋 own this phase.
 
 The `CommandProvider.ExecuteCommand` lookup from step 10 is the same here.
 
@@ -220,13 +220,13 @@ The `CommandProvider.ExecuteCommand` lookup from step 10 is the same here.
     - It finds a `CommandHandler::Proxied` entry carrying
       `SideCarIdentifier: "cocoon-main"` and
       `CommandIdentifier: "my-extension.doSomething"`.
-    - It sends a Vine request to `cocoon-main` with the method
+    - It sends a [Vine][Vine] 🌿 request to `cocoon-main` with the method
       `ExtHostCommands$ExecuteContributedCommand`, the command id and argument,
       and a 30 s timeout.
 
-13. **Cocoon Reverse dispatch**
+13. **[Cocoon][Cocoon] 🦋 Reverse dispatch**
     ([`Element/Cocoon/Source/Protocol/Reverse/Route/Value/ReverseRequests.ts`](../../../Element/Cocoon/Source/Protocol/Reverse/Route/Value/ReverseRequests.ts)).
-    - **Action:** `Cocoon`'s Vine gRPC server receives the request.
+    - **Action:** [`Cocoon`][Cocoon] 🦋's [Vine][Vine] 🌿 gRPC server receives the request.
     - `Protocol/Reverse` looks up `$executeContributedCommand` and dispatches to
       `ExtHostCommands.$executeContributedCommand(id, ...args)` in the vanilla
       extension host.
@@ -240,16 +240,16 @@ The `CommandProvider.ExecuteCommand` lookup from step 10 is the same here.
 15. **Result Propagation.**
     - **Action:** The extension's command finishes and returns a result, such as
       a string or number.
-    - The vanilla ext host returns the result to `Cocoon`.
-    - `Cocoon` sends it back to `Mountain` as the response to the Vine request.
-    - `Mountain` receives the response and forwards it to the caller.
+    - The vanilla ext host returns the result to [`Cocoon`][Cocoon] 🦋.
+    - [`Cocoon`][Cocoon] 🦋 sends it back to [`Mountain`][Mountain] ⛰️ as the response to the [Vine][Vine] 🌿 request.
+    - [`Mountain`][Mountain] ⛰️ receives the response and forwards it to the caller.
     - The command execution is complete.
 
 ---
 
 ## Phase 4C: Executing a UI Relay Command 🔁
 
-`Mountain` and `Sky` own this phase.
+[`Mountain`][Mountain] ⛰️ and [`Sky`][Sky] 🌌 own this phase.
 
 16. **`CommandHandler::Relay`**
     ([`Element/Mountain/Configuration/Source/Command/Relay/SkyCommandRelay/ImplCommandRelay.rs`](../../../Element/Mountain/Configuration/Source/Command/Relay/SkyCommandRelay/ImplCommandRelay.rs)).
@@ -258,7 +258,7 @@ The `CommandProvider.ExecuteCommand` lookup from step 10 is the same here.
     - `SkyCommandRelay::ExecuteAwait` emits `sky://command/execute` with a
       `RequestIdentifier` and `{ args, id }`, then waits for the matching
       `ResolveUIRequest` reply (300 s timeout).
-    - `Sky`'s `InstallCommands` runs
+    - [`Sky`][Sky] 🌌's `InstallCommands` runs
       `Services.Commands.executeCommand(id, ...args)` in the workbench and
       resolves the request with the result.
     - The awaited result returns to the caller.
@@ -277,7 +277,7 @@ The `CommandProvider.ExecuteCommand` lookup from step 10 is the same here.
 ## registerTextEditorCommand 🔧
 
 `vscode.commands.registerTextEditorCommand(id, callback)` is implemented by the
-vanilla extension host in `Cocoon`. It wraps the callback so it always receives
+vanilla extension host in [`Cocoon`][Cocoon] 🦋. It wraps the callback so it always receives
 `(textEditor, editBuilder, ...args)` with live objects:
 
 - **`textEditor`:** The active `TextEditor` proxy. It includes `.edit()`,
@@ -296,12 +296,12 @@ setup still runs.
 
 ## onDidExecuteCommand 📢
 
-- `Mountain` emits `sky://commands/executed` to the `Sky` renderer after a
-  successful `commands:execute` dispatch. The `Sky` bridge mirrors it as the
+- [`Mountain`][Mountain] ⛰️ emits `sky://commands/executed` to the [`Sky`][Sky] 🌌 renderer after a
+  successful `commands:execute` dispatch. The [`Sky`][Sky] 🌌 bridge mirrors it as the
   `cel:commands:executed` DOM event.
-- `Mountain` also sends `$acceptCommandExecuted` over the Vine gRPC channel to
-  `Cocoon` after a successful `commands:execute` dispatch. The vanilla extension
-  host exposes no executed-command event on `ExtHostCommands`, so `Cocoon`'s
+- [`Mountain`][Mountain] ⛰️ also sends `$acceptCommandExecuted` over the [Vine][Vine] 🌿 gRPC channel to
+  [`Cocoon`][Cocoon] 🦋 after a successful `commands:execute` dispatch. The vanilla extension
+  host exposes no executed-command event on `ExtHostCommands`, so [`Cocoon`][Cocoon] 🦋's
   `Protocol/Reverse` has no route for it and answers
   `Cocoon:Reverse:UnmappedNotification:$acceptCommandExecuted`.
 - The `Track` `Command.Execute` arm sends the same notification to `cocoon-main`
@@ -339,3 +339,27 @@ setup still runs.
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
 [GitHub Repository](https://github.com/CodeEditorLand/Land) |
 [Report an Issue](https://github.com/CodeEditorLand/Land/issues)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

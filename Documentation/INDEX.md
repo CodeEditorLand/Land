@@ -1,6 +1,6 @@
 # Land Documentation Index
 
-This index is the entry point for the `Land` documentation set. It links to the
+This index is the entry point for the [`Land`][Land] 🏞️ documentation set. It links to the
 root [`README.md`](../README.md), every system guide under
 [`Documentation/GitHub/`](GitHub/README.md), every workflow example, every
 filesystem footprint note, every module note and the architecture or README
@@ -43,14 +43,14 @@ graph TB
 
 | Document                                                                       | Purpose                                                                 |
 | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| [`README.md`](../README.md)                                                    | Root overview of `Land`, its Elements and its architecture              |
+| [`README.md`](../README.md)                                                    | Root overview of [`Land`][Land] 🏞️, its Elements and its architecture              |
 | [`GitHub/README.md`](GitHub/README.md)                                         | Catalogue of the `Documentation/GitHub/` set                            |
 | [`GitHub/Architecture.md`](GitHub/Architecture.md)                             | Process model, component map, data flow and service layers              |
-| [`GitHub/EditorCore.md`](GitHub/EditorCore.md)                                 | Workbench adaptation and the `Wind` service layer                       |
-| [`GitHub/InterComponentProtocol.md`](GitHub/InterComponentProtocol.md)         | `Tauri` IPC and `Vine` `gRPC` contracts                                 |
-| [`GitHub/RestSkyBundleProtocol.md`](GitHub/RestSkyBundleProtocol.md)           | `Rest`–`Sky` bundle protocol, asset rules and import rewriting          |
-| [`GitHub/RustInfrastructure.md`](GitHub/RustInfrastructure.md)                 | `Rust` workspace, `Common` traits, `Echo` scheduler and native Elements |
-| [`GitHub/VSCode-API-Coverage-Matrix.md`](GitHub/VSCode-API-Coverage-Matrix.md) | `vscode.*` API coverage across `Sky`, `Cocoon` and `Mountain`           |
+| [`GitHub/EditorCore.md`](GitHub/EditorCore.md)                                 | Workbench adaptation and the [`Wind`][Wind] 🍃 service layer                       |
+| [`GitHub/InterComponentProtocol.md`](GitHub/InterComponentProtocol.md)         | `Tauri` IPC and [`Vine`][Vine] 🌿 `gRPC` contracts                                 |
+| [`GitHub/RestSkyBundleProtocol.md`](GitHub/RestSkyBundleProtocol.md)           | [`Rest`][Rest] ⛱️–[`Sky`][Sky] 🌌 bundle protocol, asset rules and import rewriting          |
+| [`GitHub/RustInfrastructure.md`](GitHub/RustInfrastructure.md)                 | `Rust` workspace, [`Common`][Common] 🧑🏻‍🏭 traits, [`Echo`][Echo] 📣 scheduler and native Elements |
+| [`GitHub/VSCode-API-Coverage-Matrix.md`](GitHub/VSCode-API-Coverage-Matrix.md) | `vscode.*` API coverage across [`Sky`][Sky] 🌌, [`Cocoon`][Cocoon] 🦋 and [`Mountain`][Mountain] ⛰️           |
 | [`GitHub/Polyfills.md`](GitHub/Polyfills.md)                                   | Preload shims and compatibility layers                                  |
 | [`GitHub/Shim.md`](GitHub/Shim.md)                                             | Shim and preload entry points                                           |
 
@@ -120,23 +120,23 @@ README where no `Architecture.md` exists.
 
 | Element    | Document                                                                                                   |
 | ---------- | ---------------------------------------------------------------------------------------------------------- |
-| `Air`      | [`Air`](https://github.com/CodeEditorLand/Air/tree/Current/Documentation/GitHub/Architecture.md)           |
-| `Cache`    | [`Cache`](https://github.com/CodeEditorLand/Cache/tree/Current/Documentation/GitHub/Architecture.md)       |
-| `Cocoon`   | [`Cocoon`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/Architecture.md)     |
-| `Common`   | [`Common`](https://github.com/CodeEditorLand/Common/tree/Current/Documentation/GitHub/Architecture.md)     |
-| `Echo`     | [`Echo`](https://github.com/CodeEditorLand/Echo/tree/Current/Documentation/GitHub/Architecture.md)         |
-| `Exchange` | [`Exchange`](https://github.com/CodeEditorLand/Exchange/tree/Current/README.md)                            |
-| `Grove`    | [`Grove`](https://github.com/CodeEditorLand/Grove/tree/Current/Documentation/GitHub/Architecture.md)       |
-| `Maintain` | [`Maintain`](https://github.com/CodeEditorLand/Maintain/tree/Current/Documentation/GitHub/Architecture.md) |
-| `Mist`     | [`Mist`](https://github.com/CodeEditorLand/Mist/tree/Current/Documentation/GitHub/Architecture.md)         |
-| `Mountain` | [`Mountain`](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/Architecture.md) |
-| `Rest`     | [`Rest`](https://github.com/CodeEditorLand/Rest/tree/Current/Documentation/GitHub/Architecture.md)         |
-| `SideCar`  | [`SideCar`](https://github.com/CodeEditorLand/SideCar/tree/Current/Documentation/GitHub/Architecture.md)   |
-| `Sky`      | [`Sky`](https://github.com/CodeEditorLand/Sky/tree/Current/Documentation/GitHub/Architecture.md)           |
-| `Vine`     | [`Vine`](https://github.com/CodeEditorLand/Vine/tree/Current/Documentation/GitHub/Architecture.md)         |
-| `Water`    | [`Water`](https://github.com/CodeEditorLand/Water/tree/Current/README.md)                                  |
-| `Wind`     | [`Wind`](https://github.com/CodeEditorLand/Wind/tree/Current/Documentation/GitHub/Architecture.md)         |
-| `Worker`   | [`Worker`](https://github.com/CodeEditorLand/Worker/tree/Current/Documentation/GitHub/Architecture.md)     |
+| [`Air`][Air] 🪁      | [`Air`](https://github.com/CodeEditorLand/Air/tree/Current/Documentation/GitHub/Architecture.md)           |
+| [`Cache`][Cache] 📦    | [`Cache`](https://github.com/CodeEditorLand/Cache/tree/Current/Documentation/GitHub/Architecture.md)       |
+| [`Cocoon`][Cocoon] 🦋   | [`Cocoon`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/Architecture.md)     |
+| [`Common`][Common] 🧑🏻‍🏭   | [`Common`](https://github.com/CodeEditorLand/Common/tree/Current/Documentation/GitHub/Architecture.md)     |
+| [`Echo`][Echo] 📣     | [`Echo`](https://github.com/CodeEditorLand/Echo/tree/Current/Documentation/GitHub/Architecture.md)         |
+| [`Exchange`][Exchange] 🔁 | [`Exchange`](https://github.com/CodeEditorLand/Exchange/tree/Current/README.md)                            |
+| [`Grove`][Grove] 🌳    | [`Grove`](https://github.com/CodeEditorLand/Grove/tree/Current/Documentation/GitHub/Architecture.md)       |
+| [`Maintain`][Maintain] 💪🏻 | [`Maintain`](https://github.com/CodeEditorLand/Maintain/tree/Current/Documentation/GitHub/Architecture.md) |
+| [`Mist`][Mist] 🌫️     | [`Mist`](https://github.com/CodeEditorLand/Mist/tree/Current/Documentation/GitHub/Architecture.md)         |
+| [`Mountain`][Mountain] ⛰️ | [`Mountain`](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/Architecture.md) |
+| [`Rest`][Rest] ⛱️     | [`Rest`](https://github.com/CodeEditorLand/Rest/tree/Current/Documentation/GitHub/Architecture.md)         |
+| [`SideCar`][SideCar] 🚃  | [`SideCar`](https://github.com/CodeEditorLand/SideCar/tree/Current/Documentation/GitHub/Architecture.md)   |
+| [`Sky`][Sky] 🌌      | [`Sky`](https://github.com/CodeEditorLand/Sky/tree/Current/Documentation/GitHub/Architecture.md)           |
+| [`Vine`][Vine] 🌿     | [`Vine`](https://github.com/CodeEditorLand/Vine/tree/Current/Documentation/GitHub/Architecture.md)         |
+| [`Water`][Water] 💧    | [`Water`](https://github.com/CodeEditorLand/Water/tree/Current/README.md)                                  |
+| [`Wind`][Wind] 🍃     | [`Wind`](https://github.com/CodeEditorLand/Wind/tree/Current/Documentation/GitHub/Architecture.md)         |
+| [`Worker`][Worker] 🍩   | [`Worker`](https://github.com/CodeEditorLand/Worker/tree/Current/Documentation/GitHub/Architecture.md)     |
 
 ---
 
@@ -144,7 +144,7 @@ README where no `Architecture.md` exists.
 
 - [`GitHub/README.md`](GitHub/README.md) - catalogue of the
   `Documentation/GitHub/` documents
-- [`../README.md`](../README.md) - root overview of `Land`
+- [`../README.md`](../README.md) - root overview of [`Land`][Land] 🏞️
 
 ---
 
@@ -152,3 +152,27 @@ README where no `Architecture.md` exists.
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
 [GitHub Repository](https://github.com/CodeEditorLand/Land) |
 [Report an Issue](https://github.com/CodeEditorLand/Land/issues)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

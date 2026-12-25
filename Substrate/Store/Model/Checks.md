@@ -45,7 +45,7 @@ digest: `6fdc159960ef0233539a2050deb302f8a678e4f57a8a8c44d26de8d28d5a8fb8`
 | `Every_Env_Key_Is_Read` | `Substrate/Store::Env` | `Error` | every env key declared in a .env.Land\* file has a reader in the source |
 | `Every_Evaluator_Is_A_Check` | `Substrate/Store::Check` | `Error` | every evaluator in Check::Run belongs to a declared check id |
 | `Every_Event_Names_A_StateFamily` | `Substrate/Store::Event` | `Error` | every event names a service and a module and is an onDid\*/onWill\* member |
-| `Every_Exit_Is_Modelled` | `Substrate/Store::Terminal` | `Error` | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
+| `Every_Exit_Is_Modelled` | `Substrate/Store::Terminal` | `Error` | every exit-shaped call site in [Mountain][Mountain] ⛰️, [Cocoon][Cocoon] 🦋 and [SideCar][SideCar] 🚃 resolves to a Terminal row at path:line |
 | `Every_Export_Hook_Has_A_Handler` | `Substrate/Store::Procedure` | `Error` | every non-retire hook of Procedure/Export has a handler in Procedure::Export_Handlers |
 | `Every_Extension_Point_Is_Modelled` | `Substrate/Store::ExtensionPoint` | `Error` | every extensionPoint declaration in the pinned source resolves to an ExtensionPoint row at module:line |
 | `Every_Family_Has_A_Consistent_Check` | `Substrate/Store::Family` | `Error` | every declared family has a derived consistent check in the Check table |
@@ -155,3 +155,27 @@ digest: `6fdc159960ef0233539a2050deb302f8a678e4f57a8a8c44d26de8d28d5a8fb8`
 | `Turn_Consistent` | `Substrate/Store::Turn` | `Error` | every turn names its session, sequence, side, form, digests and verdict |
 | `View_Consistent` | `Substrate/Store::View` | `Error` | every view names its id, element, reads, output and derivation |
 | `Workaround_Consistent` | `Substrate/Store::Workaround` | `Error` | every workaround names its element, kind, regime, cause, retirement, witness and status |
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

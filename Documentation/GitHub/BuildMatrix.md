@@ -1,19 +1,19 @@
 # Build Matrix & Environment Variables
 
 Every build configuration variant, environment variable, and how they propagate
-across all Elements in the `Land` monorepo.
+across all Elements in the [`Land`][Land] 🏞️ monorepo.
 
-`Land` is a 17-Element workspace: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`,
-`Exchange`, `Grove`, `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`,
-`Vine`, `Water`, `Wind`, and `Worker`. There is no `Output` Element: `Rest` owns
-the compiled VS Code tree. `Cocoon` is the default single-process `Node.js` host
-of the vanilla VS Code `extensionHostProcess.js`; `Grove` is the `Rust`/`WASM`
-extension host (`Wasmtime` sandbox); `Wind` is the `Electron`→`Tauri`
-compatibility layer; `Water` emits
+[`Land`][Land] 🏞️ is a 17-Element workspace: [`Air`][Air] 🪁, [`Cache`][Cache] 📦, [`Cocoon`][Cocoon] 🦋, [`Common`][Common] 🧑🏻‍🏭, [`Echo`][Echo] 📣,
+[`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Sky`][Sky] 🌌,
+[`Vine`][Vine] 🌿, [`Water`][Water] 💧, [`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩. There is no `Output` Element: [`Rest`][Rest] ⛱️ owns
+the compiled VS Code tree. [`Cocoon`][Cocoon] 🦋 is the default single-process `Node.js` host
+of the vanilla VS Code `extensionHostProcess.js`; [`Grove`][Grove] 🌳 is the `Rust`/`WASM`
+extension host (`Wasmtime` sandbox); [`Wind`][Wind] 🍃 is the `Electron`→`Tauri`
+compatibility layer; [`Water`][Water] 💧 emits
 `Element/Mountain/Configuration/Generated/Water/` and the
 `Element/Vine/Configuration/Generated/` and
 `Element/Cocoon/Configuration/Generated/` trees. Telemetry is `OTLP`-only and
-development opt-in. `Vine` gRPC is loopback + token + optional TLS. Builds are
+development opt-in. [`Vine`][Vine] 🌿 gRPC is loopback + token + optional TLS. Builds are
 single-Variant: `Maintain Build --Variant <name>` or
 `Maintain Build --Profile <name>`.
 
@@ -31,7 +31,7 @@ single-Variant: `Maintain Build --Variant <name>` or
 
 ## Build Variant Profiles 📦
 
-`Land` resolves a build through three layers:
+[`Land`][Land] 🏞️ resolves a build through three layers:
 
 - **Route presets** - 23 named presets in
   `Element/Mountain/Configuration/Source/Route/Table/Presets.rs`; each fixes the
@@ -58,7 +58,7 @@ single-Variant: `Maintain Build --Variant <name>` or
 | Diagnostics        | `.env.Land.Diagnostics` (fallback `.env.Land.Diagnostics.Sample`) | `Inspect`, `Watch`, `HotReload`, `LiveReloadPort`, `DebugServer`, `LandDevURL`, `Smoke`, `Trace`, `Record`, `Disable`, `DisableUIFixes` |
 | Bundled            | `.env.Land.Bundled` (fallback `.env.Land.Bundled.Sample`)         | `Pack`, `Boot`                                                                                                                          |
 | Shim               | `.env.Land.Shim` (fallback `.env.Land.Shim.Sample`)               | `TierShim`, tier overrides, `ProductFlavor`                                                                                             |
-| Flavors            | `.env.Land.RustOnly`, `.env.Land.NodeFirst`, `.env.Land.Full`     | Preset tier routing (`RustOnly` all Mountain, `NodeFirst` all Node, `Full` NodeDeferred IPC + Mist WebSocket)                           |
+| Flavors            | `.env.Land.RustOnly`, `.env.Land.NodeFirst`, `.env.Land.Full`     | Preset tier routing (`RustOnly` all [Mountain][Mountain] ⛰️, `NodeFirst` all Node, `Full` NodeDeferred IPC + [Mist][Mist] 🌫️ WebSocket)                           |
 | Production domains | `.env.Land.Production.<Domain>`                                   | Per-domain production overrides (`Node`, `Extensions`, `Telemetry`, `Diagnostics`, `Bundled`, `Shim`)                                   |
 
 Local `.env.Land*` files are gitignored; the checked-in `.Sample` files are the
@@ -69,23 +69,23 @@ flip is picked up by every Element through its own build system.
 
 | Element    | Language         | Build System                                        | How It Reads Env Vars                                                                                                               |
 | ---------- | ---------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `Air`      | `Rust`           | `build.rs` + `Cargo`                                | Runtime `std::env::var` (`ProductVersion` for update checks, `LAND_UPDATE_PUBLIC_KEY`)                                              |
-| `Cache`    | `Rust`           | `build.rs` + `Cargo`                                | `rustc-env` + `--cfg` feature flags                                                                                                 |
-| `Cocoon`   | `TypeScript`     | `Rest Compile` + `Rest Bundle`                      | `CocoonTierDefine` and `__LAND_DEFINES__` in `Element/Cocoon/Source/Configuration/BundlePlan.ts`; `process.env` at runtime          |
-| `Common`   | `Rust`           | `build.rs` + `Cargo`                                | `rustc-env` + `--cfg` feature flags; runtime `std::env::var`                                                                        |
-| `Echo`     | `Rust`           | `build.rs` + `Cargo`                                | `rustc-env` + `--cfg` feature flags                                                                                                 |
-| `Exchange` | `Rust`           | `build.rs` + `Cargo`                                | Identity build: `rustc-env` `LAND_BUILD_IDENTITY`, no tier env                                                                      |
-| `Grove`    | `Rust`           | `build.rs` + `Cargo`                                | `rustc-env` + `--cfg` feature flags                                                                                                 |
-| `Maintain` | `Rust`           | `build.rs` + `Cargo`                                | Resolves `.env.Land*` at runtime through `Codegen::Product::Environment`; `LAND_BUILD_IDENTITY`                                     |
-| `Mist`     | `Rust`           | `build.rs` + `Cargo`                                | Runtime env (`MistDNS`, ports)                                                                                                      |
-| `Mountain` | `Rust`           | `Element/Mountain/Configuration/Build.rs` + `Cargo` | `LandPreset` at build; `Tier*`/`Product*` via the generated `LandFixTier` table and runtime env; `Network*` via `option_env!`       |
-| `Rest`     | `Rust`           | `build.rs` + `Cargo`                                | Runtime `Product`, `ProductFlavor`, `Clean`, `Disable`, `DisableUIFixes`, `SourceMaps`, `Minify`, `StripComments`, `Mangle`, `Lean` |
-| `SideCar`  | `Rust`           | `build.rs` + `Cargo`                                | Vendors `Node.js` distributions per target triple; `Maintain Build` stages `NODE_VERSION`                                           |
-| `Sky`      | `TypeScript`     | `Astro` + `Vite`                                    | `ResolveDefines` / `__LAND_DEFINES__`; `Pack`, `Boot`, `LandRoute`, `Variant`                                                       |
-| `Vine`     | `Proto` + `Rust` | `prost-build` + `Cargo`                             | Identity build; no port numbers are baked into the stubs                                                                            |
-| `Water`    | `Rust`           | `build.rs` + `Cargo`                                | Runtime env; emits generated trees for Mountain, Vine and Cocoon                                                                    |
-| `Wind`     | `TypeScript`     | `Rest Compile` + `tsc`                              | `__LAND_DEFINES__` and `import.meta.env` in `Element/Wind/Source/Utility/Tier.ts`                                                   |
-| `Worker`   | `TypeScript`     | `Rest Compile`                                      | `__LAND_DEFINES__` (`__INCREMENT__`, `__DEV__`)                                                                                     |
+| [`Air`][Air] 🪁      | `Rust`           | `build.rs` + `Cargo`                                | Runtime `std::env::var` (`ProductVersion` for update checks, `LAND_UPDATE_PUBLIC_KEY`)                                              |
+| [`Cache`][Cache] 📦    | `Rust`           | `build.rs` + `Cargo`                                | `rustc-env` + `--cfg` feature flags                                                                                                 |
+| [`Cocoon`][Cocoon] 🦋   | `TypeScript`     | `Rest Compile` + `Rest Bundle`                      | `CocoonTierDefine` and `__LAND_DEFINES__` in `Element/Cocoon/Source/Configuration/BundlePlan.ts`; `process.env` at runtime          |
+| [`Common`][Common] 🧑🏻‍🏭   | `Rust`           | `build.rs` + `Cargo`                                | `rustc-env` + `--cfg` feature flags; runtime `std::env::var`                                                                        |
+| [`Echo`][Echo] 📣     | `Rust`           | `build.rs` + `Cargo`                                | `rustc-env` + `--cfg` feature flags                                                                                                 |
+| [`Exchange`][Exchange] 🔁 | `Rust`           | `build.rs` + `Cargo`                                | Identity build: `rustc-env` `LAND_BUILD_IDENTITY`, no tier env                                                                      |
+| [`Grove`][Grove] 🌳    | `Rust`           | `build.rs` + `Cargo`                                | `rustc-env` + `--cfg` feature flags                                                                                                 |
+| [`Maintain`][Maintain] 💪🏻 | `Rust`           | `build.rs` + `Cargo`                                | Resolves `.env.Land*` at runtime through `Codegen::Product::Environment`; `LAND_BUILD_IDENTITY`                                     |
+| [`Mist`][Mist] 🌫️     | `Rust`           | `build.rs` + `Cargo`                                | Runtime env (`MistDNS`, ports)                                                                                                      |
+| [`Mountain`][Mountain] ⛰️ | `Rust`           | `Element/Mountain/Configuration/Build.rs` + `Cargo` | `LandPreset` at build; `Tier*`/`Product*` via the generated `LandFixTier` table and runtime env; `Network*` via `option_env!`       |
+| [`Rest`][Rest] ⛱️     | `Rust`           | `build.rs` + `Cargo`                                | Runtime `Product`, `ProductFlavor`, `Clean`, `Disable`, `DisableUIFixes`, `SourceMaps`, `Minify`, `StripComments`, `Mangle`, `Lean` |
+| [`SideCar`][SideCar] 🚃  | `Rust`           | `build.rs` + `Cargo`                                | Vendors `Node.js` distributions per target triple; `Maintain Build` stages `NODE_VERSION`                                           |
+| [`Sky`][Sky] 🌌      | `TypeScript`     | `Astro` + `Vite`                                    | `ResolveDefines` / `__LAND_DEFINES__`; `Pack`, `Boot`, `LandRoute`, `Variant`                                                       |
+| [`Vine`][Vine] 🌿     | `Proto` + `Rust` | `prost-build` + `Cargo`                             | Identity build; no port numbers are baked into the stubs                                                                            |
+| [`Water`][Water] 💧    | `Rust`           | `build.rs` + `Cargo`                                | Runtime env; emits generated trees for [Mountain][Mountain] ⛰️, [Vine][Vine] 🌿 and [Cocoon][Cocoon] 🦋                                                                    |
+| [`Wind`][Wind] 🍃     | `TypeScript`     | `Rest Compile` + `tsc`                              | `__LAND_DEFINES__` and `import.meta.env` in `Element/Wind/Source/Utility/Tier.ts`                                                   |
+| [`Worker`][Worker] 🍩   | `TypeScript`     | `Rest Compile`                                      | `__LAND_DEFINES__` (`__INCREMENT__`, `__DEV__`)                                                                                     |
 
 ### Environment Variable Propagation 📊
 
@@ -117,13 +117,13 @@ graph TB
   `Element/Common/Configuration/Source/Runtime/Build/Define/Table.rs`:
   `__DEV__`, `__INCREMENT__`, `__TRACK_DISPOSABLES__`,
   `import.meta.env.{Capture,Emit,Pipe,Trace,Render,Smoke,Disable,DisableUIFixes}`.
-  `Cocoon`'s `Element/Cocoon/Source/Configuration/BundlePlan.ts` merges
-  `CocoonTierDefine`, `ResolveDefines`, and the Cocoon build/hosting/transport
+  [`Cocoon`][Cocoon] 🦋's `Element/Cocoon/Source/Configuration/BundlePlan.ts` merges
+  `CocoonTierDefine`, `ResolveDefines`, and the [Cocoon][Cocoon] 🦋 build/hosting/transport
   defines.
-- `Wind`'s `Element/Wind/Source/Utility/Tier.ts` resolves tiers from
+- [`Wind`][Wind] 🍃's `Element/Wind/Source/Utility/Tier.ts` resolves tiers from
   `globalThis.__LandTiers`, then `import.meta.env.Tier*`, then the hard-coded
   defaults.
-- `Sky`'s `Element/Sky/astro.config.ts` uses `ResolveDefines` from
+- [`Sky`][Sky] 🌌's `Element/Sky/astro.config.ts` uses `ResolveDefines` from
   `Element/Wind/Source/Configuration/Defines.ts`.
 
 ---
@@ -159,19 +159,19 @@ Variables are grouped by domain:
 | `ProductQuality`               | `development`    |                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `ProductServerApplicationName` | `fiddee-server`  |                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `ProductUrlProtocol`           | `fiddee`         |                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `ProductVersion`               | `1.118.0`        | `Land` version and feature tier gate. Resolved from `.env.Land*` by `Maintain Codegen Product` / `Maintain Build` and emitted to `Element/Sky/Source/Function/Generated/ProductIdentity.ts` and `Element/Sky/Public/product.json`; `Mountain` and `Cocoon` also read `Product*` at runtime. See [TierGatedImplementationSelection.md](Workflow/TierGatedImplementationSelection.md) for the cross-Element propagation workflow. |
+| `ProductVersion`               | `1.118.0`        | [`Land`][Land] 🏞️ version and feature tier gate. Resolved from `.env.Land*` by `Maintain Codegen Product` / `Maintain Build` and emitted to `Element/Sky/Source/Function/Generated/ProductIdentity.ts` and `Element/Sky/Public/product.json`; [`Mountain`][Mountain] ⛰️ and [`Cocoon`][Cocoon] 🦋 also read `Product*` at runtime. See [TierGatedImplementationSelection.md](Workflow/TierGatedImplementationSelection.md) for the cross-Element propagation workflow. |
 
 ### Network 🌐
 
-- Port bindings for `Mountain` and `Cocoon` `gRPC` servers.
+- Port bindings for [`Mountain`][Mountain] ⛰️ and [`Cocoon`][Cocoon] 🦋 `gRPC` servers.
 - Override to run multiple concurrent sessions.
 
 | Variable              | Default | Description                |
 | :-------------------- | :------ | :------------------------- |
-| `NetworkCocoonPort`   | `50052` | `gRPC` port for `Cocoon`   |
-| `NetworkMountainPort` | `50051` | `gRPC` port for `Mountain` |
+| `NetworkCocoonPort`   | `50052` | `gRPC` port for [`Cocoon`][Cocoon] 🦋   |
+| `NetworkMountainPort` | `50051` | `gRPC` port for [`Mountain`][Mountain] ⛰️ |
 
-`Cocoon` reads `MOUNTAIN_GRPC_PORT` and `COCOON_GRPC_PORT` at runtime; they
+[`Cocoon`][Cocoon] 🦋 reads `MOUNTAIN_GRPC_PORT` and `COCOON_GRPC_PORT` at runtime; they
 default to `50051` and `50052`.
 
 ### Transport 🌐
@@ -181,7 +181,7 @@ Tier flags that gate how Elements communicate with each other.
 | Variable                  | Default      | Description                                                                                                                                                                                                                                    |
 | :------------------------ | :----------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `TierHTTPProxy`           | `HandRolled` | HTTP proxy tier: `HandRolled` or `Hyper`                                                                                                                                                                                                       |
-| `TierIPC`                 | `Mountain`   | IPC routing tier for `Wind` `TauriMainProcessService`. `Mountain` = all calls to native backend; `NodeDeferred` = `Mountain` first, `Cocoon` fallback on miss; `Node` = all calls to `Cocoon` `Node.js`. Runtime switch - no rebuild required. |
+| `TierIPC`                 | [`Mountain`][Mountain] ⛰️   | IPC routing tier for [`Wind`][Wind] 🍃 `TauriMainProcessService`. [`Mountain`][Mountain] = all calls to native backend; `NodeDeferred` = [`Mountain`][Mountain] first, [`Cocoon`][Cocoon] 🦋 fallback on miss; `Node` = all calls to [`Cocoon`][Cocoon] `Node.js`. Runtime switch - no rebuild required. |
 | `TierLogger`              | `Standard`   | Logger backend tier: `Standard` or `Ring`                                                                                                                                                                                                      |
 | `TierRemoteProcedureCall` | `gRPC`       | Transport + communication: `gRPC` or `SharedMemory`                                                                                                                                                                                            |
 | `TierSchemeAssets`        | `FileSystem` | Asset scheme handler: `Embedded`, `Hybrid`, or `FileSystem`                                                                                                                                                                                    |
@@ -193,7 +193,7 @@ Tier flags controlling native file operations, search, and watchers.
 | Variable          | Default      | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | :---------------- | :----------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `TierFileSystem`  | `Layer2`     | File system implementation: `Layer2`, `Layer3`, or `Layer4`                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `TierFileWatcher` | `Layer4`     | `Layer4` forwards `createFileSystemWatcher` to `Mountain`'s native `notify`-crate backend in `Element/Mountain/Configuration/Source/Environment/Workspace/FileWatcherProvider.rs` (`FSEvents` / `inotify` / `ReadDirectoryChangesW`, per-handle debounce, glob-to-regex filter). `Stub` drops every watch registration and blinds `TypeScript` / `ESLint` / `Tailwind` (and every other `LSP`-driven) extension to disk mutations. Keep `Layer4` as the default; flip to `Stub` only for isolation debugging. |
+| `TierFileWatcher` | `Layer4`     | `Layer4` forwards `createFileSystemWatcher` to [`Mountain`][Mountain] ⛰️'s native `notify`-crate backend in `Element/Mountain/Configuration/Source/Environment/Workspace/FileWatcherProvider.rs` (`FSEvents` / `inotify` / `ReadDirectoryChangesW`, per-handle debounce, glob-to-regex filter). `Stub` drops every watch registration and blinds `TypeScript` / `ESLint` / `Tailwind` (and every other `LSP`-driven) extension to disk mutations. Keep `Layer4` as the default; flip to `Stub` only for isolation debugging. |
 | `TierFindFiles`   | `Layer3`     | File search: `Layer3` or `Layer4`                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `TierGlob`        | `JavaScript` | Glob matching: `JavaScript` or `Native`                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
@@ -204,7 +204,7 @@ Tier flags gating `VS Code` API compatibility layers.
 | Variable             | Default  | Description                              |
 | :------------------- | :------- | :--------------------------------------- |
 | `TierClipboard`      | `Layer3` | Clipboard: `Layer3`, `Layer4`, `Layer5`  |
-| `TierConfiguration`  | `Cache`  | Configuration service: `Cache`, `Eager`  |
+| `TierConfiguration`  | [`Cache`][Cache] 📦  | Configuration service: [`Cache`][Cache], `Eager`  |
 | `TierDiagnostics`    | `Full`   | Diagnostics propagation: `Full`, `Delta` |
 | `TierDocumentMirror` | `Full`   | Document mirror mode: `Full`, `Lazy`     |
 | `TierOpenExternal`   | `Layer3` | Open external links: `Layer3`, `Layer4`  |
@@ -232,7 +232,7 @@ Telemetry is `OTLP`-only and development opt-in. The compile-time keys live in
 | `Emit`          | `false`                                      | `true`                                             | `OTLP` exporter toggle; `false`/`0`/`off` drops spans                                       |
 | `Capture`       | `false`                                      | `true`                                             | Master telemetry kill switch; `false`/`0`/`off` stops `OTLP` regardless of `Emit`           |
 | `Trace`         | _(empty)_                                    | `all`                                              | Span filter (comma-separated tags or `all`)                                                 |
-| `Record`        | `0`                                          | `0`                                                | Persist `Mountain`'s dev log to `<app-data>/logs/<timestamp>/Mountain.dev.log`; `1` enables |
+| `Record`        | `0`                                          | `0`                                                | Persist [`Mountain`][Mountain] ⛰️'s dev log to `<app-data>/logs/<timestamp>/Mountain.dev.log`; `1` enables |
 | `TierTelemetry` | `Synchronous`                                | -                                                  | Telemetry transport tier: `Synchronous`, `Batched`, `Off` (`.env.Land`)                     |
 
 The provider fallbacks apply only when a key is absent; the shipped
@@ -247,8 +247,8 @@ Variables exported by build scripts (not stored in `.env` files).
 | :-------------- | :------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `BundleLevel`   | `debug`                                                                         | Passed to `Maintain Script Sign` to select the `Tauri` output directory (`Target/debug/` or `Target/release/`). Also sets the ad-hoc re-sign identity correctly. |
 | `CopyToDesktop` | _(unset)_                                                                       | When set to any non-empty value, copies the signed `.app` to `~/Desktop` after signing. Convenience shortcut for quick `Finder` launch.                          |
-| `MountainDir`   | `Element/Mountain`                                                              | Override the `Mountain` element root. Used by `Maintain Script Sign` to locate `Entitlements.plist` and the `Tauri` bundle output directory.                     |
-| `Compiler`      | `Rest`                                                                          | Compiler label for the build pipeline; `Maintain Build` defaults it to `Rest` when no profile, template or `--Env Compiler=...` sets it.                         |
+| `MountainDir`   | `Element/Mountain`                                                              | Override the [`Mountain`][Mountain] ⛰️ element root. Used by `Maintain Script Sign` to locate `Entitlements.plist` and the `Tauri` bundle output directory.                     |
+| `Compiler`      | [`Rest`][Rest] ⛱️                                                                          | Compiler label for the build pipeline; `Maintain Build` defaults it to [`Rest`][Rest] when no profile, template or `--Env Compiler=...` sets it.                         |
 | `Bundle`        | `true`                                                                          | Build-driver flag that triggers bundling; set by `Featureless_Defaults` for route-only profiles.                                                                 |
 | `Clean`         | `true`                                                                          | Build-driver flag that makes the tree a function of the current build.                                                                                           |
 | `Compile`       | `true` (production) / `false` (debug)                                           | Build-driver flag that enables the compile step.                                                                                                                 |
@@ -275,19 +275,19 @@ dispatch arms for that IPC subsystem run. The full variable catalog is in
 
 | Variable                    | Default    | Source file        |
 | :-------------------------- | :--------- | :----------------- |
-| `TierTerminal`              | `Mountain` | `.env.Land.Sample` |
-| `TierSCM`                   | `Mountain` | `.env.Land.Sample` |
-| `TierDebug`                 | `Mountain` | `.env.Land.Sample` |
-| `TierLanguageFeatures`      | `Mountain` | `.env.Land.Sample` |
-| `TierSearch`                | `Mountain` | `.env.Land.Sample` |
-| `TierOutputChannel`         | `Mountain` | `.env.Land.Sample` |
-| `TierNativeHost`            | `Mountain` | `.env.Land.Sample` |
-| `TierTreeView`              | `Mountain` | `.env.Land.Sample` |
-| `TierStorage`               | `Mountain` | `.env.Land.Sample` |
-| `TierModel`                 | `Mountain` | `.env.Land.Sample` |
+| `TierTerminal`              | [`Mountain`][Mountain] ⛰️ | `.env.Land.Sample` |
+| `TierSCM`                   | [`Mountain`][Mountain] ⛰️ | `.env.Land.Sample` |
+| `TierDebug`                 | [`Mountain`][Mountain] ⛰️ | `.env.Land.Sample` |
+| `TierLanguageFeatures`      | [`Mountain`][Mountain] ⛰️ | `.env.Land.Sample` |
+| `TierSearch`                | [`Mountain`][Mountain] ⛰️ | `.env.Land.Sample` |
+| `TierOutputChannel`         | [`Mountain`][Mountain] ⛰️ | `.env.Land.Sample` |
+| `TierNativeHost`            | [`Mountain`][Mountain] ⛰️ | `.env.Land.Sample` |
+| `TierTreeView`              | [`Mountain`][Mountain] ⛰️ | `.env.Land.Sample` |
+| `TierStorage`               | [`Mountain`][Mountain] ⛰️ | `.env.Land.Sample` |
+| `TierModel`                 | [`Mountain`][Mountain] ⛰️ | `.env.Land.Sample` |
 | `TierTasks`                 | `Node`     | `.env.Land.Sample` |
 | `TierAuth`                  | `Node`     | `.env.Land.Sample` |
-| `TierEncryption`            | `Mountain` | `.env.Land.Sample` |
+| `TierEncryption`            | [`Mountain`][Mountain] ⛰️ | `.env.Land.Sample` |
 | `TierExtensionHost`         | `Process`  | `.env.Land.Sample` |
 | `TierWebSocket`             | `Disabled` | `.env.Land.Sample` |
 | `TierCommandEventBroadcast` | `Off`      | `.env.Land.Sample` |
@@ -377,23 +377,23 @@ Which `.env.Land*` file each variable originates from:
 
 | Element    | Relevant Tier Flags                                             | Build Impact                                                                                      |
 | :--------- | :-------------------------------------------------------------- | :------------------------------------------------------------------------------------------------ |
-| `Air`      | None directly                                                   | Reads `ProductVersion` for update checks; verifies updates with `LAND_UPDATE_PUBLIC_KEY`          |
-| `Cache`    | `TierConfiguration`, `TierFileSystem`                           | Process-wide caching primitives; tiers select behavior at runtime                                 |
-| `Cocoon`   | `TierExtensionActivation`, `TierExtensionHost`, `TierWebSocket` | Affects extension loading and hosting strategy                                                    |
-| `Common`   | `TierRemoteProcedureCall`, `TierLogger`                         | Defines transport and logging traits                                                              |
-| `Echo`     | None directly                                                   | Fixed scheduler implementation                                                                    |
-| `Exchange` | None directly                                                   | Export plane; identity build only                                                                 |
-| `Grove`    | `TierExtensionHost`                                             | `Rust`/`WASM` extension host (`Wasmtime` sandbox)                                                 |
-| `Maintain` | `ProductQuality`, `ProductVersion`                              | Build orchestration uses quality/version; resolves `.env.Land*`                                   |
-| `Mist`     | `MistDNS`, `NetworkMountainPort`                                | `DNS` server opt-in (`MistDNS`) and port selection                                                |
-| `Mountain` | All `Tier*` flags                                               | Compile-time `env!` constants plus runtime overrides; route selected by `LandPreset`              |
-| `Rest`     | `TierFileSystem`, `TierFileWatcher`                             | Compiler and output-transform engine; `Product`, `Disable`, `DisableUIFixes`, `SourceMaps` gates  |
-| `SideCar`  | `Require`, `NODE_VERSION`                                       | Vendors `Node.js` distributions per target triple and major                                       |
-| `Sky`      | `Pack`, `Boot`, `ProductQuality`                                | Selects workbench variant and bundled layout at build time                                        |
-| `Vine`     | `NetworkMountainPort`, `NetworkCocoonPort`                      | `gRPC` protocol and loopback + token + optional TLS; no baked ports                               |
-| `Water`    | None directly                                                   | Emits `Element/Mountain/Configuration/Generated/Water/` and the Vine and Cocoon generated trees   |
-| `Wind`     | `TierConfiguration`, `TierLogger`, `TierIPC`                    | Uses tiers for service layer behavior; `TierIPC` selects IPC routing in `TauriMainProcessService` |
-| `Worker`   | None directly                                                   | Service worker compiled by `Rest Compile`                                                         |
+| [`Air`][Air] 🪁      | None directly                                                   | Reads `ProductVersion` for update checks; verifies updates with `LAND_UPDATE_PUBLIC_KEY`          |
+| [`Cache`][Cache] 📦    | `TierConfiguration`, `TierFileSystem`                           | Process-wide caching primitives; tiers select behavior at runtime                                 |
+| [`Cocoon`][Cocoon] 🦋   | `TierExtensionActivation`, `TierExtensionHost`, `TierWebSocket` | Affects extension loading and hosting strategy                                                    |
+| [`Common`][Common] 🧑🏻‍🏭   | `TierRemoteProcedureCall`, `TierLogger`                         | Defines transport and logging traits                                                              |
+| [`Echo`][Echo] 📣     | None directly                                                   | Fixed scheduler implementation                                                                    |
+| [`Exchange`][Exchange] 🔁 | None directly                                                   | Export plane; identity build only                                                                 |
+| [`Grove`][Grove] 🌳    | `TierExtensionHost`                                             | `Rust`/`WASM` extension host (`Wasmtime` sandbox)                                                 |
+| [`Maintain`][Maintain] 💪🏻 | `ProductQuality`, `ProductVersion`                              | Build orchestration uses quality/version; resolves `.env.Land*`                                   |
+| [`Mist`][Mist] 🌫️     | `MistDNS`, `NetworkMountainPort`                                | `DNS` server opt-in (`MistDNS`) and port selection                                                |
+| [`Mountain`][Mountain] ⛰️ | All `Tier*` flags                                               | Compile-time `env!` constants plus runtime overrides; route selected by `LandPreset`              |
+| [`Rest`][Rest] ⛱️     | `TierFileSystem`, `TierFileWatcher`                             | Compiler and output-transform engine; `Product`, `Disable`, `DisableUIFixes`, `SourceMaps` gates  |
+| [`SideCar`][SideCar] 🚃  | `Require`, `NODE_VERSION`                                       | Vendors `Node.js` distributions per target triple and major                                       |
+| [`Sky`][Sky] 🌌      | `Pack`, `Boot`, `ProductQuality`                                | Selects workbench variant and bundled layout at build time                                        |
+| [`Vine`][Vine] 🌿     | `NetworkMountainPort`, `NetworkCocoonPort`                      | `gRPC` protocol and loopback + token + optional TLS; no baked ports                               |
+| [`Water`][Water] 💧    | None directly                                                   | Emits `Element/Mountain/Configuration/Generated/Water/` and the [Vine][Vine] 🌿 and [Cocoon][Cocoon] 🦋 generated trees   |
+| [`Wind`][Wind] 🍃     | `TierConfiguration`, `TierLogger`, `TierIPC`                    | Uses tiers for service layer behavior; `TierIPC` selects IPC routing in `TauriMainProcessService` |
+| [`Worker`][Worker] 🍩   | None directly                                                   | Service worker compiled by `Rest Compile`                                                         |
 
 ---
 
@@ -412,3 +412,27 @@ Which `.env.Land*` file each variable originates from:
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
 [GitHub Repository](https://github.com/CodeEditorLand/Land) |
 [Report an Issue](https://github.com/CodeEditorLand/Land/issues)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

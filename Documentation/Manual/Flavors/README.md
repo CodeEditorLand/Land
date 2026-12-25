@@ -15,9 +15,9 @@ Flavor overlays change tier routing and packaging defaults. `RustOnly`, `NodeFir
 |  | Flavor | Overlay | Role | Default shells | Default profiles |
 | --- | --- | --- | --- | --- | --- |
 | <img src="../Assets/Icons/default/icon.png" width="28" height="28" alt="Default icon" /> | [Default](../Flavors/Default.md) | — | No flavor overlay; the base `.env.Land` tiers and the selected shell's default flavors decide routing. | 2 | 1 |
-| <img src="../Assets/Icons/rustonly/icon.png" width="28" height="28" alt="RustOnly icon" /> | [RustOnly](../Flavors/RustOnly.md) | `.env.Land.RustOnly` | Rust-native tier routing: every subsystem routes to Mountain, with no Node fallback. | 2 | 21 |
-| <img src="../Assets/Icons/nodefirst/icon.png" width="28" height="28" alt="NodeFirst icon" /> | [NodeFirst](../Flavors/NodeFirst.md) | `.env.Land.NodeFirst` | Node-first tier routing: every subsystem routes to Cocoon's Node.js waterfall. | 1 | 4 |
-| <img src="../Assets/Icons/full/icon.png" width="28" height="28" alt="Full icon" /> | [Full](../Flavors/Full.md) | `.env.Land.Full` | Hybrid routing: Rust where it exists, NodeDeferred IPC, Tasks/Auth on Node, and WebSocket via Mist. | 5 | 22 |
+| <img src="../Assets/Icons/rustonly/icon.png" width="28" height="28" alt="RustOnly icon" /> | [RustOnly](../Flavors/RustOnly.md) | `.env.Land.RustOnly` | Rust-native tier routing: every subsystem routes to [Mountain][Mountain] ⛰️, with no Node fallback. | 2 | 21 |
+| <img src="../Assets/Icons/nodefirst/icon.png" width="28" height="28" alt="NodeFirst icon" /> | [NodeFirst](../Flavors/NodeFirst.md) | `.env.Land.NodeFirst` | Node-first tier routing: every subsystem routes to [Cocoon][Cocoon] 🦋's Node.js waterfall. | 1 | 4 |
+| <img src="../Assets/Icons/full/icon.png" width="28" height="28" alt="Full icon" /> | [Full](../Flavors/Full.md) | `.env.Land.Full` | Hybrid routing: Rust where it exists, NodeDeferred IPC, Tasks/Auth on Node, and WebSocket via [Mist][Mist] 🌫️. | 5 | 22 |
 | <img src="../Assets/Icons/bundled/icon.png" width="28" height="28" alt="Bundled icon" /> | [Bundled](../Flavors/Bundled.md) | `.env.Land.Bundled` | Packaging overlay: selects bundled workbench assets and boot; usually combined with a tier flavor. | 4 | 20 |
 
 - [Building](../../GitHub/Building.md)
@@ -25,3 +25,27 @@ Flavor overlays change tier routing and packaging defaults. `RustOnly`, `NodeFir
 - [Build pipeline](../../GitHub/BuildPipeline.md)
 - [Environment variables](../../GitHub/EnvironmentVariables.md)
 - [Documentation index](../../INDEX.md)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

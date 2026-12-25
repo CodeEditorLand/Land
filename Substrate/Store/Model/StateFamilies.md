@@ -357,3 +357,27 @@ digest: `ce71b7aa651cda2fdc821f2d0dc148abcbbbddf34478d670cb7ff4dcee0f0846`
 | `EncodingMode` | `vs/workbench/services/textfile/common/textfiles.ts` | 502 | `["Encode","Decode"]` |
 | `State` | `vs/workbench/services/themes/common/plistParser.ts` | 21 | `["ROOT_STATE","DICT_STATE","ARR_STATE"]` |
 | `StoredFileWorkingCopyState` | `vs/workbench/services/workingCopy/common/storedFileWorkingCopy.ts` | 183 | `["SAVED","DIRTY","PENDING_SAVE","CONFLICT","ORPHAN","ERROR"]` |
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

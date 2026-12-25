@@ -37,60 +37,60 @@ This manual is generated from the same route tables, environment files and icon 
 |  | Profile | Preset | Shell variant | Shell default flavor | Icon | Cargo |
 | --- | --- | --- | --- | --- | --- | --- |
 | <img src="Assets/Icons/bundled/icon.png" width="28" height="28" alt="bundler-preparation icon" /> | [bundler-preparation](Profiles/bundler-preparation.md) | `Bundled` | `Bundled/Workbench` | `Full` + `Bundled` | Bundled | `dev` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug icon" /> | [debug](Profiles/debug.md) | `Sidecar` | `Mountain` | `RustOnly` | RustOnly | `dev` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug icon" /> | [debug](Profiles/debug.md) | `Sidecar` | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `dev` |
 | <img src="Assets/Icons/bundled/icon.png" width="28" height="28" alt="debug-browser-bundled icon" /> | [debug-browser-bundled](Profiles/debug-browser-bundled.md) | `WorkerBrowser` | `Bundled/Browser` | `Full` + `Bundled` | Bundled | `dev` |
 | <img src="Assets/Icons/bundled/icon.png" width="28" height="28" alt="debug-bundled icon" /> | [debug-bundled](Profiles/debug-bundled.md) | `Bundled` | `Bundled/Workbench` | `Full` + `Bundled` | Bundled | `dev` |
 | <img src="Assets/Icons/bundled/icon.png" width="28" height="28" alt="debug-bundled-all icon" /> | [debug-bundled-all](Profiles/debug-bundled-all.md) | `Bundled` | `Bundled/Workbench` | `Full` + `Bundled` | Bundled | `dev` |
 | <img src="Assets/Icons/full/icon.png" width="28" height="28" alt="debug-electron icon" /> | [debug-electron](Profiles/debug-electron.md) | `Electron` | `Electron` | `Full` | Full | `dev` |
 | <img src="Assets/Icons/full/icon.png" width="28" height="28" alt="debug-electron-bundled icon" /> | [debug-electron-bundled](Profiles/debug-electron-bundled.md) | `Electron` | `Electron` | `Full` | Full | `dev` |
 | <img src="Assets/Icons/embedded/icon.png" width="28" height="28" alt="debug-embedded icon" /> | [debug-embedded](Profiles/debug-embedded.md) | `Embedded` | `Bundled/Workbench` | `Full` + `Bundled` | Embedded | `dev` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-grove icon" /> | [debug-grove](Profiles/debug-grove.md) | `Grove` | `Mountain` | `RustOnly` | RustOnly | `dev` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-grove icon" /> | [debug-grove](Profiles/debug-grove.md) | [`Grove`][Grove] 🌳 | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `dev` |
 | <img src="Assets/Icons/bundled/icon.png" width="28" height="28" alt="debug-grove-web icon" /> | [debug-grove-web](Profiles/debug-grove-web.md) | `GroveWeb` | `Bundled/Browser` | `Full` + `Bundled` | Bundled | `dev` |
 | <img src="Assets/Icons/nodefirst/icon.png" width="28" height="28" alt="debug-headless icon" /> | [debug-headless](Profiles/debug-headless.md) | `Headless` | `Node` | `NodeFirst` | NodeFirst | `dev` |
 | <img src="Assets/Icons/bundled/icon.png" width="28" height="28" alt="debug-ipc icon" /> | [debug-ipc](Profiles/debug-ipc.md) | `IPC` | `Bundled/Workbench` | `Full` + `Bundled` | Bundled | `dev` |
 | <img src="Assets/Icons/embedded/icon.png" width="28" height="28" alt="debug-minimal icon" /> | [debug-minimal](Profiles/debug-minimal.md) | `Minimal` | `Bundled/Workbench` | `Full` + `Bundled` | Embedded | `dev` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-mountain icon" /> | [debug-mountain](Profiles/debug-mountain.md) | `Sidecar` | `Mountain` | `RustOnly` | RustOnly | `dev` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-remote icon" /> | [debug-remote](Profiles/debug-remote.md) | `Remote` | `Mountain` | `RustOnly` | RustOnly | `dev` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-server icon" /> | [debug-server](Profiles/debug-server.md) | `Server` | `Mountain` | `RustOnly` | RustOnly | `dev` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-mountain icon" /> | [debug-mountain](Profiles/debug-mountain.md) | `Sidecar` | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `dev` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-remote icon" /> | [debug-remote](Profiles/debug-remote.md) | `Remote` | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `dev` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-server icon" /> | [debug-server](Profiles/debug-server.md) | `Server` | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `dev` |
 | <img src="Assets/Icons/nodefirst/icon.png" width="28" height="28" alt="debug-server-node icon" /> | [debug-server-node](Profiles/debug-server-node.md) | `ServerNode` | `Node` | `NodeFirst` | NodeFirst | `dev` |
 | <img src="Assets/Icons/bundled/icon.png" width="28" height="28" alt="debug-sessions-bundled icon" /> | [debug-sessions-bundled](Profiles/debug-sessions-bundled.md) | `Bundled` | `Bundled/Workbench` | `Full` + `Bundled` | Bundled | `dev` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-sidecar icon" /> | [debug-sidecar](Profiles/debug-sidecar.md) | `Sidecar` | `Mountain` | `RustOnly` | RustOnly | `dev` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-sky icon" /> | [debug-sky](Profiles/debug-sky.md) | `Sky` | `Mountain` | `RustOnly` | RustOnly | `dev` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-static icon" /> | [debug-static](Profiles/debug-static.md) | `Static` | `Mountain` | `RustOnly` | RustOnly | `dev` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-vine-grpc icon" /> | [debug-vine-grpc](Profiles/debug-vine-grpc.md) | `VineGRPC` | `Mountain` | `RustOnly` | RustOnly | `dev` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-vine-grpc-web icon" /> | [debug-vine-grpc-web](Profiles/debug-vine-grpc-web.md) | `VineGRPCWeb` | `Mountain` | `RustOnly` | RustOnly | `dev` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-sidecar icon" /> | [debug-sidecar](Profiles/debug-sidecar.md) | `Sidecar` | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `dev` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-sky icon" /> | [debug-sky](Profiles/debug-sky.md) | [`Sky`][Sky] 🌌 | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `dev` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-static icon" /> | [debug-static](Profiles/debug-static.md) | `Static` | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `dev` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-vine-grpc icon" /> | [debug-vine-grpc](Profiles/debug-vine-grpc.md) | `VineGRPC` | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `dev` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-vine-grpc-web icon" /> | [debug-vine-grpc-web](Profiles/debug-vine-grpc-web.md) | `VineGRPCWeb` | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `dev` |
 | <img src="Assets/Icons/bundled/icon.png" width="28" height="28" alt="debug-workbench-bundled icon" /> | [debug-workbench-bundled](Profiles/debug-workbench-bundled.md) | `Bundled` | `Bundled/Workbench` | `Full` + `Bundled` | Bundled | `dev` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-worker icon" /> | [debug-worker](Profiles/debug-worker.md) | `Worker` | `Mountain` | `RustOnly` | RustOnly | `dev` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="debug-worker icon" /> | [debug-worker](Profiles/debug-worker.md) | [`Worker`][Worker] 🍩 | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `dev` |
 | <img src="Assets/Icons/bundled/icon.png" width="28" height="28" alt="oxc-bundle icon" /> | [oxc-bundle](Profiles/oxc-bundle.md) | `Bundled` | `Bundled/Workbench` | `Full` + `Bundled` | Bundled | `release` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="production icon" /> | [production](Profiles/production.md) | `Sidecar` | `Mountain` | `RustOnly` | RustOnly | `release` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="production icon" /> | [production](Profiles/production.md) | `Sidecar` | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `release` |
 | <img src="Assets/Icons/bundled/icon.png" width="28" height="28" alt="production-bundled icon" /> | [production-bundled](Profiles/production-bundled.md) | `Bundled` | `Bundled/Workbench` | `Full` + `Bundled` | Bundled | `release` |
 | <img src="Assets/Icons/embedded/icon.png" width="28" height="28" alt="production-embedded icon" /> | [production-embedded](Profiles/production-embedded.md) | `Embedded` | `Bundled/Workbench` | `Full` + `Bundled` | Embedded | `release` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="production-grove icon" /> | [production-grove](Profiles/production-grove.md) | `Grove` | `Mountain` | `RustOnly` | RustOnly | `release` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="production-grove icon" /> | [production-grove](Profiles/production-grove.md) | [`Grove`][Grove] 🌳 | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `release` |
 | <img src="Assets/Icons/bundled/icon.png" width="28" height="28" alt="production-grove-web icon" /> | [production-grove-web](Profiles/production-grove-web.md) | `GroveWeb` | `Bundled/Browser` | `Full` + `Bundled` | Bundled | `release` |
 | <img src="Assets/Icons/nodefirst/icon.png" width="28" height="28" alt="production-headless icon" /> | [production-headless](Profiles/production-headless.md) | `Headless` | `Node` | `NodeFirst` | NodeFirst | `release` |
 | <img src="Assets/Icons/bundled/icon.png" width="28" height="28" alt="production-ipc icon" /> | [production-ipc](Profiles/production-ipc.md) | `IPC` | `Bundled/Workbench` | `Full` + `Bundled` | Bundled | `release` |
 | <img src="Assets/Icons/embedded/icon.png" width="28" height="28" alt="production-minimal icon" /> | [production-minimal](Profiles/production-minimal.md) | `Minimal` | `Bundled/Workbench` | `Full` + `Bundled` | Embedded | `release` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="production-remote icon" /> | [production-remote](Profiles/production-remote.md) | `Remote` | `Mountain` | `RustOnly` | RustOnly | `release` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="production-server icon" /> | [production-server](Profiles/production-server.md) | `Server` | `Mountain` | `RustOnly` | RustOnly | `release` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="production-remote icon" /> | [production-remote](Profiles/production-remote.md) | `Remote` | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `release` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="production-server icon" /> | [production-server](Profiles/production-server.md) | `Server` | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `release` |
 | <img src="Assets/Icons/nodefirst/icon.png" width="28" height="28" alt="production-server-node icon" /> | [production-server-node](Profiles/production-server-node.md) | `ServerNode` | `Node` | `NodeFirst` | NodeFirst | `release` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="production-sidecar icon" /> | [production-sidecar](Profiles/production-sidecar.md) | `Sidecar` | `Mountain` | `RustOnly` | RustOnly | `release` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="production-sky icon" /> | [production-sky](Profiles/production-sky.md) | `Sky` | `Mountain` | `RustOnly` | RustOnly | `release` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="production-worker icon" /> | [production-worker](Profiles/production-worker.md) | `Worker` | `Mountain` | `RustOnly` | RustOnly | `release` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="release icon" /> | [release](Profiles/release.md) | `Sidecar` | `Mountain` | `RustOnly` | RustOnly | `release` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="production-sidecar icon" /> | [production-sidecar](Profiles/production-sidecar.md) | `Sidecar` | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `release` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="production-sky icon" /> | [production-sky](Profiles/production-sky.md) | [`Sky`][Sky] 🌌 | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `release` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="production-worker icon" /> | [production-worker](Profiles/production-worker.md) | [`Worker`][Worker] 🍩 | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `release` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="release icon" /> | [release](Profiles/release.md) | `Sidecar` | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `release` |
 | <img src="Assets/Icons/embedded/icon.png" width="28" height="28" alt="release-embedded icon" /> | [release-embedded](Profiles/release-embedded.md) | `Embedded` | `Bundled/Workbench` | `Full` + `Bundled` | Embedded | `release` |
 | <img src="Assets/Icons/bundled/icon.png" width="28" height="28" alt="release-ipc icon" /> | [release-ipc](Profiles/release-ipc.md) | `IPC` | `Bundled/Workbench` | `Full` + `Bundled` | Bundled | `release` |
 | <img src="Assets/Icons/embedded/icon.png" width="28" height="28" alt="release-minimal icon" /> | [release-minimal](Profiles/release-minimal.md) | `Minimal` | `Bundled/Workbench` | `Full` + `Bundled` | Embedded | `release` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="release-server icon" /> | [release-server](Profiles/release-server.md) | `Server` | `Mountain` | `RustOnly` | RustOnly | `release` |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="release-sidecar icon" /> | [release-sidecar](Profiles/release-sidecar.md) | `Sidecar` | `Mountain` | `RustOnly` | RustOnly | `release` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="release-server icon" /> | [release-server](Profiles/release-server.md) | `Server` | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `release` |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="release-sidecar icon" /> | [release-sidecar](Profiles/release-sidecar.md) | `Sidecar` | [`Mountain`][Mountain] ⛰️ | `RustOnly` | RustOnly | `release` |
 | <img src="Assets/Icons/bundled/icon.png" width="28" height="28" alt="swc-bundle icon" /> | [swc-bundle](Profiles/swc-bundle.md) | `Bundled` | `Bundled/Workbench` | `Full` + `Bundled` | Bundled | `release` |
 | <img src="Assets/Icons/default/icon.png" width="28" height="28" alt="web-browser icon" /> | [web-browser](Profiles/web-browser.md) | `ServerBrowser` | `Browser` | Default (no overlay) | Default | `release` |
 
 |  | Flavor | Overlay | Role | Default shells | Default profiles |
 | --- | --- | --- | --- | --- | --- |
 | <img src="Assets/Icons/default/icon.png" width="28" height="28" alt="Default icon" /> | [Default](Flavors/Default.md) | — | No flavor overlay; the base `.env.Land` tiers and the selected shell's default flavors decide routing. | 2 | 1 |
-| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="RustOnly icon" /> | [RustOnly](Flavors/RustOnly.md) | `.env.Land.RustOnly` | Rust-native tier routing: every subsystem routes to Mountain, with no Node fallback. | 2 | 21 |
-| <img src="Assets/Icons/nodefirst/icon.png" width="28" height="28" alt="NodeFirst icon" /> | [NodeFirst](Flavors/NodeFirst.md) | `.env.Land.NodeFirst` | Node-first tier routing: every subsystem routes to Cocoon's Node.js waterfall. | 1 | 4 |
-| <img src="Assets/Icons/full/icon.png" width="28" height="28" alt="Full icon" /> | [Full](Flavors/Full.md) | `.env.Land.Full` | Hybrid routing: Rust where it exists, NodeDeferred IPC, Tasks/Auth on Node, and WebSocket via Mist. | 5 | 22 |
+| <img src="Assets/Icons/rustonly/icon.png" width="28" height="28" alt="RustOnly icon" /> | [RustOnly](Flavors/RustOnly.md) | `.env.Land.RustOnly` | Rust-native tier routing: every subsystem routes to [Mountain][Mountain] ⛰️, with no Node fallback. | 2 | 21 |
+| <img src="Assets/Icons/nodefirst/icon.png" width="28" height="28" alt="NodeFirst icon" /> | [NodeFirst](Flavors/NodeFirst.md) | `.env.Land.NodeFirst` | Node-first tier routing: every subsystem routes to [Cocoon][Cocoon] 🦋's Node.js waterfall. | 1 | 4 |
+| <img src="Assets/Icons/full/icon.png" width="28" height="28" alt="Full icon" /> | [Full](Flavors/Full.md) | `.env.Land.Full` | Hybrid routing: Rust where it exists, NodeDeferred IPC, Tasks/Auth on Node, and WebSocket via [Mist][Mist] 🌫️. | 5 | 22 |
 | <img src="Assets/Icons/bundled/icon.png" width="28" height="28" alt="Bundled icon" /> | [Bundled](Flavors/Bundled.md) | `.env.Land.Bundled` | Packaging overlay: selects bundled workbench assets and boot; usually combined with a tier flavor. | 4 | 20 |
 
 |  | Shell | Default flavor | Workbench entry | Pack / Boot | Profiles |
@@ -112,7 +112,7 @@ This manual is generated from the same route tables, environment files and icon 
 | `BundledVineGRPCWeb` | `Tauri` | `Bundled` | `CocoonNode` | `VineGRPCWeb` | `Static,ExtensionHost` | — |
 | `Electron` | `Electron` | `Desktop` | `ServerNode` | `ElectronIPC` | `Desktop` | [debug-electron](Profiles/debug-electron.md), [debug-electron-bundled](Profiles/debug-electron-bundled.md) |
 | `Embedded` | `Tauri` | `Embedded` | `CocoonNode` | `TauriIPC` | `Static,ExtensionHost` | [debug-embedded](Profiles/debug-embedded.md), [production-embedded](Profiles/production-embedded.md), [release-embedded](Profiles/release-embedded.md) |
-| `Grove` | `Tauri` | `Static` | `GroveWASM` | `TauriIPC` | `Static,ExtensionHost` | [debug-grove](Profiles/debug-grove.md), [production-grove](Profiles/production-grove.md) |
+| [`Grove`][Grove] 🌳 | `Tauri` | `Static` | `GroveWASM` | `TauriIPC` | `Static,ExtensionHost` | [debug-grove](Profiles/debug-grove.md), [production-grove](Profiles/production-grove.md) |
 | `GroveWeb` | `Browser` | `Bundled` | `GroveWASM` | `WebSocketDirect` | `Static,ExtensionHost` | [debug-grove-web](Profiles/debug-grove-web.md), [production-grove-web](Profiles/production-grove-web.md) |
 | `Headless` | `Node` | `None` | `CocoonNode` | `WebSocketDirect` | `ExtensionHost` | [debug-headless](Profiles/debug-headless.md), [production-headless](Profiles/production-headless.md) |
 | `HeadlessWorker` | `Node` | `None` | `WebWorker` | `WebSocketDirect` | `Static,ExtensionHostWorker` | — |
@@ -123,12 +123,12 @@ This manual is generated from the same route tables, environment files and icon 
 | `ServerBrowser` | `Browser` | `Server` | `ServerNode` | `ServerWS` | `Server` | [web-browser](Profiles/web-browser.md) |
 | `ServerNode` | `Node` | `Server` | `ServerNode` | `ServerWS` | `Server` | [debug-server-node](Profiles/debug-server-node.md), [production-server-node](Profiles/production-server-node.md) |
 | `Sidecar` | `Tauri` | `Static` | `CocoonNode` | `TauriIPC` | `Static,ExtensionHost` | [debug](Profiles/debug.md), [debug-mountain](Profiles/debug-mountain.md), [debug-sidecar](Profiles/debug-sidecar.md), [production](Profiles/production.md), [production-sidecar](Profiles/production-sidecar.md), [release](Profiles/release.md), [release-sidecar](Profiles/release-sidecar.md) |
-| `Sky` | `Tauri` | `Sky` | `CocoonNode` | `TauriIPC` | `Static,ExtensionHost` | [debug-sky](Profiles/debug-sky.md), [production-sky](Profiles/production-sky.md) |
-| `SkyVineGRPCWeb` | `Tauri` | `Sky` | `CocoonNode` | `VineGRPCWeb` | `Static,ExtensionHost` | — |
+| [`Sky`][Sky] 🌌 | `Tauri` | [`Sky`][Sky] | `CocoonNode` | `TauriIPC` | `Static,ExtensionHost` | [debug-sky](Profiles/debug-sky.md), [production-sky](Profiles/production-sky.md) |
+| `SkyVineGRPCWeb` | `Tauri` | [`Sky`][Sky] 🌌 | `CocoonNode` | `VineGRPCWeb` | `Static,ExtensionHost` | — |
 | `Static` | `Tauri` | `Static` | `None` | `TauriIPC` | `Static` | [debug-static](Profiles/debug-static.md) |
 | `VineGRPC` | `Tauri` | `Static` | `CocoonNode` | `VineGRPC` | `Static,ExtensionHost` | [debug-vine-grpc](Profiles/debug-vine-grpc.md) |
 | `VineGRPCWeb` | `Tauri` | `Static` | `CocoonNode` | `VineGRPCWeb` | `Static,ExtensionHost` | [debug-vine-grpc-web](Profiles/debug-vine-grpc-web.md) |
-| `Worker` | `Tauri` | `Static` | `WebWorker` | `TauriIPC` | `Static,ExtensionHostWorker` | [debug-worker](Profiles/debug-worker.md), [production-worker](Profiles/production-worker.md) |
+| [`Worker`][Worker] 🍩 | `Tauri` | `Static` | `WebWorker` | `TauriIPC` | `Static,ExtensionHostWorker` | [debug-worker](Profiles/debug-worker.md), [production-worker](Profiles/production-worker.md) |
 | `WorkerBrowser` | `Browser` | `Bundled` | `WebWorker` | `WebSocketDirect` | `Static,ExtensionHostWorker` | [debug-browser-bundled](Profiles/debug-browser-bundled.md) |
 | `WorkerVineGRPCWeb` | `Tauri` | `Static` | `WebWorker` | `VineGRPCWeb` | `Static,ExtensionHostWorker` | — |
 
@@ -164,7 +164,7 @@ cargo land-<profile>
 cargo land-check-<profile>
 ```
 
-Debug profiles write to `Target/debug`; production and release profiles write to `Target/release`. A Tauri build launches from `Element/Mountain/Target/<level>/Mountain` (`.exe` on Windows), with bundles under `bundle/`. A server profile launches the Rest tree through `serve.js` when the Rest product is `Server`.
+Debug profiles write to `Target/debug`; production and release profiles write to `Target/release`. A Tauri build launches from `Element/Mountain/Target/<level>/Mountain` (`.exe` on Windows), with bundles under `bundle/`. A server profile launches the [Rest][Rest] ⛱️ tree through `serve.js` when the [Rest][Rest] ⛱️ product is `Server`.
 
 ## Packaged builds
 
@@ -181,10 +181,34 @@ built/
           SHA256SUMS.txt
 ```
 
-Tauri packages launch `app/Mountain.exe` (or `app/Mountain`). Rest packages launch `app/node.exe app/serve.js --start-server --host 127.0.0.1 --port <port> --without-connection-token --accept-server-license-terms --server-data-dir <dir>`. `BUILD.json` records the variant, flavor, profile, command, counts and hashes; `SHA256SUMS.txt` covers `BUILD.json` and every file under `app/`. The folder is portable code, not portable user data.
+Tauri packages launch `app/Mountain.exe` (or `app/Mountain`). [Rest][Rest] ⛱️ packages launch `app/node.exe app/serve.js --start-server --host 127.0.0.1 --port <port> --without-connection-token --accept-server-license-terms --server-data-dir <dir>`. `BUILD.json` records the variant, flavor, profile, command, counts and hashes; `SHA256SUMS.txt` covers `BUILD.json` and every file under `app/`. The folder is portable code, not portable user data.
 
 - [Building](../GitHub/Building.md)
 - [Build matrix](../GitHub/BuildMatrix.md)
 - [Build pipeline](../GitHub/BuildPipeline.md)
 - [Environment variables](../GitHub/EnvironmentVariables.md)
 - [Documentation index](../INDEX.md)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

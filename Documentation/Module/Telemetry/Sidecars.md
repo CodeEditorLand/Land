@@ -1,6 +1,6 @@
-# Sidecar Telemetry - Air / Echo / Rest / Grove / Mist / SideCar / Worker
+# Sidecar Telemetry - [Air][Air] 🪁 / [Echo][Echo] 📣 / [Rest][Rest] ⛱️ / [Grove][Grove] 🌳 / [Mist][Mist] 🌫️ / [SideCar][SideCar] 🚃 / [Worker][Worker] 🍩
 
-Every `Rust` sidecar and the `Worker` service worker emit through the same
+Every `Rust` sidecar and the [`Worker`][Worker] 🍩 service worker emit through the same
 `land:<tier>:*` namespace. Each span carries `land.tier` so a collector can
 pivot without per-Element changes. Telemetry is `OTLP`-only and dev opt-in.
 
@@ -17,7 +17,7 @@ pivot without per-Element changes. Telemetry is `OTLP`-only and dev opt-in.
 2. [Cargo Configuration](#cargo-configuration)
 3. [Tier Identification](#tier-identification)
 4. [Mountain Boot](#mountain-boot)
-5. [Worker](#worker)
+5. [Worker](#worker) 🍩
 6. [Library Crates](#library-crates)
 7. [Cross-Tier Joining](#cross-tier-joining)
 8. [Profile Coverage](#profile-coverage)
@@ -34,12 +34,12 @@ pivot without per-Element changes. Telemetry is `OTLP`-only and dev opt-in.
 | Binary  | `Element/Air/Configuration/Source/Binary/Support/Daemon/RunDaemon.rs`      | calls `Common::Telemetry::Initialize::Fn(Tier::Enum::Air).await`                                                                         |
 | Binary  | `Element/Rest/Configuration/Source/Main.rs`                                | calls `Common::Telemetry::Initialize::Fn(Tier::Enum::Rest).await`                                                                        |
 | Binary  | `Element/Grove/Configuration/Source/Main.rs`                               | calls `Common::Telemetry::Initialize::Fn(Tier::Enum::Grove).await`                                                                       |
-| Binary  | `Element/SideCar/Configuration/Source/Download.rs`                         | calls `Common::Telemetry::Initialize::Fn(Tier::Enum::SideCar).await`; the single init point for both `SideCar` binaries                  |
+| Binary  | `Element/SideCar/Configuration/Source/Download.rs`                         | calls `Common::Telemetry::Initialize::Fn(Tier::Enum::SideCar).await`; the single init point for both [`SideCar`][SideCar] 🚃 binaries                  |
 | Binary  | `Element/SideCar/Configuration/Source/Main.rs`                             | delegates to `Hosted::CLI_Main!`; holds no telemetry call                                                                                |
 | Binary  | `Element/Mountain/Configuration/Source/Binary/Main/Entry/State/Prepare.rs` | hydrates the runtime environment, then calls `Common::Telemetry::Initialize::Fn(Tier::Enum::Mountain).await`                             |
 | Library | `Element/Echo/Configuration/Source/Scheduler/Builder/Build.rs`             | emits `land:echo:scheduler:start` through `Common::Telemetry::Capture::Event::Fn`; inherits the parent process tier                      |
 | Library | `Element/Mist/Configuration/Source/WebSocket/Serve.rs`                     | emits `land:mist:server:start` through `Common::Telemetry::Capture::Event::Fn`; inherits the parent process tier                         |
-| Worker  | `Element/Worker/Source/Telemetry/Bridge.ts`                                | lazy-loaded by `Element/Worker/Source/Worker.ts` inside `__DEV__`; `Initialize()` emits `land:worker:session:start`                      |
+| [Worker][Worker] 🍩  | `Element/Worker/Source/Telemetry/Bridge.ts`                                | lazy-loaded by `Element/Worker/Source/Worker.ts` inside `__DEV__`; `Initialize()` emits `land:worker:session:start`                      |
 | Pipe    | `Substrate/Console/Source/Telemetry.rs`                                    | shared OTLP JSON pipe for `/v1/traces` and `/v1/logs`; resolves `Pipe`, then `OTEL_EXPORTER_OTLP_ENDPOINT`, then `http://127.0.0.1:4318` |
 
 All four sidecar entry points were verified by their
@@ -73,7 +73,7 @@ graph TB
 Common = { workspace = true }
 ```
 
-`Common` is declared as a workspace dependency in `Element/Air/Cargo.toml`,
+[`Common`][Common] 🧑🏻‍🏭 is declared as a workspace dependency in `Element/Air/Cargo.toml`,
 `Element/Rest/Cargo.toml`, `Element/Grove/Cargo.toml`,
 `Element/SideCar/Cargo.toml`, `Element/Echo/Cargo.toml`,
 `Element/Mist/Cargo.toml` and `Element/Mountain/Cargo.toml`. The `OTLP` POST is
@@ -95,14 +95,14 @@ pub enum Enum {
 
 | Variant    | Wire string |
 | ---------- | ----------- |
-| `Mountain` | `mountain`  |
-| `Air`      | `air`       |
-| `Echo`     | `echo`      |
-| `Rest`     | `rest`      |
-| `Grove`    | `grove`     |
-| `Mist`     | `mist`      |
-| `SideCar`  | `sidecar`   |
-| `Common`   | `common`    |
+| [`Mountain`][Mountain] ⛰️ | `mountain`  |
+| [`Air`][Air] 🪁      | `air`       |
+| [`Echo`][Echo] 📣     | `echo`      |
+| [`Rest`][Rest] ⛱️     | `rest`      |
+| [`Grove`][Grove] 🌳    | `grove`     |
+| [`Mist`][Mist] 🌫️     | `mist`      |
+| [`SideCar`][SideCar] 🚃  | `sidecar`   |
+| [`Common`][Common] 🧑🏻‍🏭   | `common`    |
 
 - The tier is registered once via `Initialize::Fn(Tier::Enum::X)` into
   `Client::TierStatic`
@@ -117,7 +117,7 @@ pub enum Enum {
 
 ---
 
-## Mountain Boot 🔌
+## [Mountain][Mountain] ⛰️ Boot 🔌
 
 `Element/Mountain/Configuration/Source/Binary/Main/Entry/State/Prepare.rs` runs
 the boot sequence.
@@ -125,9 +125,9 @@ the boot sequence.
 | Step | Call                                                                                                | Purpose                                                                                                                                                   |
 | ---- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1    | `Element/Mountain/Configuration/Source/Binary/Build/Support/Telemetry/HydrateRuntimeEnvironment.rs` | Debug builds copy non-empty baked `Pipe`, `Emit` and `Capture` constants into the process environment when the variable is unset; `Trace` is not hydrated |
-| 2    | `Common::Telemetry::Initialize::Fn(Tier::Enum::Mountain)`                                           | Stores the `Mountain` tier and emits `land:mountain:session:start`                                                                                        |
+| 2    | `Common::Telemetry::Initialize::Fn(Tier::Enum::Mountain)`                                           | Stores the [`Mountain`][Mountain] ⛰️ tier and emits `land:mountain:session:start`                                                                                        |
 
-`Mountain` keeps its own compile-time telemetry constants in
+[`Mountain`][Mountain] ⛰️ keeps its own compile-time telemetry constants in
 `Element/Mountain/Configuration/Source/Binary/Build/Support/Telemetry/Constants/`:
 
 - `Endpoint.rs`: `env!("Pipe")`, default `http://127.0.0.1:4318`.
@@ -151,7 +151,7 @@ opt-in `Telemetry` feature declared in `Element/Mountain/Cargo.toml`.
 - `Element/Mountain/Configuration/Source/Diagnostics/Gate/TelemetryEnabled.rs`
   adds the `Telemetry` feature and `Trace` tag gates.
 
-Library code linked into `Mountain`, namely `Echo` and `Mist`, emits through the
+Library code linked into [`Mountain`][Mountain] ⛰️, namely [`Echo`][Echo] 📣 and [`Mist`][Mist] 🌫️, emits through the
 same `Console::Telemetry` pipe and inherits tier `mountain`.
 
 ---
@@ -181,8 +181,8 @@ and calls `Module.Initialize()`.
 
 ## Library Crates 🧩
 
-`Echo`, `Mist` and `Common` are linked into `Mountain`. `Mist` is linked into
-`Air` as well.
+[`Echo`][Echo] 📣, [`Mist`][Mist] 🌫️ and [`Common`][Common] 🧑🏻‍🏭 are linked into [`Mountain`][Mountain] ⛰️. [`Mist`][Mist] 🌫️ is linked into
+[`Air`][Air] 🪁 as well.
 
 - They never run as standalone processes.
 - They never call `Initialize::Fn`.
@@ -216,9 +216,9 @@ Every span from one `Rust` sidecar shares that process's Console trace ID.
   32-hex-character trace ID per process; `Runtime/Identity/Session.rs` mints the
   root span ID.
 - `Common::Telemetry::EmitOTLPSpan::Span::Fn` and `Capture::Event::Fn` delegate
-  to `Console::Telemetry`, so all spans from one `Air`, `Rest`, `Grove`,
-  `SideCar` or `Mountain` boot share the same `traceId` and `parentSpanId`.
-- `Cocoon`, `Sky` and `Worker` each mint their own trace ID
+  to `Console::Telemetry`, so all spans from one [`Air`][Air] 🪁, [`Rest`][Rest] ⛱️, [`Grove`][Grove] 🌳,
+  [`SideCar`][SideCar] 🚃 or [`Mountain`][Mountain] ⛰️ boot share the same `traceId` and `parentSpanId`.
+- [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌 and [`Worker`][Worker] 🍩 each mint their own trace ID
   (`Element/Cocoon/Source/Telemetry/OTLPBridge/Function/TraceIdentifier.ts`,
   `Element/Sky/Source/Workbench/Electron/OTELBridge.ts`,
   `Element/Worker/Source/Telemetry/Bridge/TraceIdentifier.ts`).
@@ -246,28 +246,28 @@ every profile to a preset.
 
 | Profile(s)                                                                                                                               | Preset                      | Extension host              | Renderer                   | Tiers that emit                                                                                          |
 | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- | --------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `debug`, `debug-mountain`, `debug-sidecar`                                                                                               | `Sidecar`                   | `CocoonNode`                | Tauri static workbench     | `Mountain`, `Cocoon`, `Air`, renderer                                                                    |
-| `debug-electron`, `debug-electron-bundled`                                                                                               | `Electron`                  | `ServerNode`                | Electron desktop workbench | `Mountain`, `Air`, renderer                                                                              |
-| `debug-headless`, `production-headless`                                                                                                  | `Headless`                  | `CocoonNode`                | None                       | `Mountain`, `Cocoon`, `Air`; no renderer window                                                          |
-| `debug-minimal`, `production-minimal`                                                                                                    | `Minimal`                   | `None`                      | Tauri embedded workbench   | `Mountain`, `Air`, renderer; no `Cocoon`                                                                 |
-| `debug-sky`, `production-sky`                                                                                                            | `Sky`                       | `CocoonNode`                | Tauri Sky workbench        | `Mountain`, `Cocoon`, `Air`, renderer                                                                    |
-| `debug-worker`, `production-worker`                                                                                                      | `Worker`                    | `WebWorker`                 | Tauri static workbench     | `Mountain`, `Air`, renderer, `Worker`                                                                    |
-| `debug-bundled`, `debug-bundled-all`, `debug-browser-bundled`, `debug-sessions-bundled`, `debug-workbench-bundled`, `production-bundled` | `Bundled` / `WorkerBrowser` | `CocoonNode` or `WebWorker` | bundled workbench          | `Mountain`, `Air`, renderer; `Cocoon` or `Worker` per preset                                             |
+| `debug`, `debug-mountain`, `debug-sidecar`                                                                                               | `Sidecar`                   | `CocoonNode`                | Tauri static workbench     | [`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋, [`Air`][Air] 🪁, renderer                                                                    |
+| `debug-electron`, `debug-electron-bundled`                                                                                               | `Electron`                  | `ServerNode`                | Electron desktop workbench | [`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁, renderer                                                                              |
+| `debug-headless`, `production-headless`                                                                                                  | `Headless`                  | `CocoonNode`                | None                       | [`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋, [`Air`][Air] 🪁; no renderer window                                                          |
+| `debug-minimal`, `production-minimal`                                                                                                    | `Minimal`                   | `None`                      | Tauri embedded workbench   | [`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁, renderer; no [`Cocoon`][Cocoon] 🦋                                                                 |
+| `debug-sky`, `production-sky`                                                                                                            | [`Sky`][Sky] 🌌                       | `CocoonNode`                | Tauri [Sky][Sky] workbench        | [`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋, [`Air`][Air] 🪁, renderer                                                                    |
+| `debug-worker`, `production-worker`                                                                                                      | [`Worker`][Worker] 🍩                    | `WebWorker`                 | Tauri static workbench     | [`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁, renderer, [`Worker`][Worker]                                                                    |
+| `debug-bundled`, `debug-bundled-all`, `debug-browser-bundled`, `debug-sessions-bundled`, `debug-workbench-bundled`, `production-bundled` | `Bundled` / `WorkerBrowser` | `CocoonNode` or `WebWorker` | bundled workbench          | [`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁, renderer; [`Cocoon`][Cocoon] 🦋 or [`Worker`][Worker] 🍩 per preset                                             |
 | `production*`, `release*`                                                                                                                | `Sidecar` and others        | per preset                  | per preset                 | Compile-time gates and `.env.Land.Production.Telemetry` (`Capture=false`, `Emit=false`) remove telemetry |
 
-- `Cocoon` is spawned only when the preset's `ExtensionHost` is `CocoonNode` or
+- [`Cocoon`][Cocoon] 🦋 is spawned only when the preset's `ExtensionHost` is `CocoonNode` or
   `CocoonInProcess`
   (`Element/Mountain/Configuration/Source/Route/Branch/Predicate/Spawns_Cocoon.rs`).
-- `Spawn=false` skips the `Cocoon` spawn
+- `Spawn=false` skips the [`Cocoon`][Cocoon] 🦋 spawn
   (`Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Lifecycle/InitializeCocoon.rs`)
-  and the `Air` start
+  and the [`Air`][Air] 🪁 start
   (`Element/Mountain/Configuration/Source/Binary/Service/AirStart/Start.rs`).
-- `Render=false` skips the `Wind` preload
+- `Render=false` skips the [`Wind`][Wind] 🍃 preload
   (`Element/Sky/Source/Workbench/Electron/Bootstrap.ts`).
 - `Skip` in `.env.Land.Extensions` excludes built-in extensions; it does not
   affect telemetry.
 - `Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Launch/BuildCocoonEnvironment.rs`
-  forwards `Capture`, `Pipe`, `Emit`, `Trace` and `Record` to the `Cocoon` child
+  forwards `Capture`, `Pipe`, `Emit`, `Trace` and `Record` to the [`Cocoon`][Cocoon] 🦋 child
   process.
 
 `Maintain Build --help` lists the profiles; `Maintain Build --Variant <name>`
@@ -289,7 +289,7 @@ builds one shell variant by name.
 
 Everything else comes from the shared layer.
 
-- Environment propagation from `Mountain`.
+- Environment propagation from [`Mountain`][Mountain] ⛰️.
 - `OTLP` fan-in through `Console::Telemetry`.
 - `land.tier` tagging.
 - Production tree-shake.
@@ -317,3 +317,27 @@ Query Jaeger by `land.tier=<new>` and name prefix `land:<new>:`.
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
 [GitHub Repository](https://github.com/CodeEditorLand/Land) |
 [Report an Issue](https://github.com/CodeEditorLand/Land/issues)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

@@ -36467,7 +36467,7 @@ digest: `f304484e2879c944ff162d9301e26bbe513d888ca6a6ddfe18bff646630700af`
 | `Consumer` | `wslRemoteAgentHostService@vs/platform/agentHost/common/wslRemoteAgentHost.ts/vs/workbench/contrib/sessions/providers/remoteAgentHost/test/browser/remotesModel.test.ts` | `Consumer` |
 | `ControlFlow` | `0@e3b0c44298fc` | `ControlFlow` |
 | `Delta` | `0@e3b0c44298fc` | `Delta` |
-| `Element` | `Rest` | `Capability/Reducer/Feature` |
+| `Element` | [`Rest`][Rest] ⛱️ | `Capability/Reducer/Feature` |
 | `Element` | `Store` | `Capability/Reducer/Feature` |
 | `Env` | `0@e3b0c44298fc` | `Env` |
 | `Event` | `6539@b152f43ce063` | `Event` |
@@ -44783,3 +44783,27 @@ digest: `f304484e2879c944ff162d9301e26bbe513d888ca6a6ddfe18bff646630700af`
 | `Transition` | `0@e3b0c44298fc` | `Transition` |
 | `View` | `86@d5441462a0ee` | `View` |
 | `Workaround` | `0@e3b0c44298fc` | `Workaround` |
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

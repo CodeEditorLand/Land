@@ -10,9 +10,9 @@
 
 ## When to use this flavor
 
-Use NodeFirst when every routable subsystem should use Cocoon's Node.js waterfall. It is the natural choice for Node and server routes and for isolating Node-side behavior.
+Use NodeFirst when every routable subsystem should use [Cocoon][Cocoon] 🦋's Node.js waterfall. It is the natural choice for Node and server routes and for isolating Node-side behavior.
 
-Node-first tier routing: every subsystem routes to Cocoon's Node.js waterfall.
+Node-first tier routing: every subsystem routes to [Cocoon][Cocoon] 🦋's Node.js waterfall.
 
 This flavor uses the **NodeFirst** icon (`nodefirst`). It is the default for 1 shell entries and is included in the shell default of 4 profile entries. The overlay and resolved tier tables below show exactly what changes.
 
@@ -42,7 +42,7 @@ This flavor uses the **NodeFirst** icon (`nodefirst`). It is the default for 1 s
 | `TierAuth` | `Node` |
 | `TierClipboard` | `Layer3` |
 | `TierCommandEventBroadcast` | `Off` |
-| `TierConfiguration` | `Cache` |
+| `TierConfiguration` | [`Cache`][Cache] 📦 |
 | `TierDebug` | `Node` |
 | `TierDiagnostics` | `Full` |
 | `TierDocumentMirror` | `Full` |
@@ -113,3 +113,27 @@ Every subsystem tier routes to Node/Cocoon. IPC, terminal, SCM, language feature
 - [Build pipeline](../../GitHub/BuildPipeline.md)
 - [Environment variables](../../GitHub/EnvironmentVariables.md)
 - [Documentation index](../../INDEX.md)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

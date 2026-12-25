@@ -8,12 +8,36 @@ digest: `3aac659d55105c6f22adf2bbe1c94566ce93d351ca91182dbcfa6bd8cb94951a`
 
 | Command                              | Handler           | Owner      | Capability     | State    |
 | ------------------------------------ | ----------------- | ---------- | -------------- | -------- |
-| `editor.action.formatDocument`       | `FormatDocument`  | `Mountain` | -              | `Routed` |
-| `setContext`                         | `SetContext`      | `Mountain` | -              | `Routed` |
-| `vscode.open`                        | `VSCodeOpen`      | `Mountain` | -              | `Routed` |
-| `vscode.openFolder`                  | `VSCodeOpen`      | `Mountain` | -              | `Routed` |
-| `workbench.action.closeActiveEditor` | `CloseDocument`   | `Sky`      | `CommandRelay` | `Routed` |
-| `workbench.action.files.openFile`    | `OpenFile`        | `Mountain` | -              | `Routed` |
-| `workbench.action.files.save`        | `SaveDocument`    | `Mountain` | -              | `Routed` |
-| `workbench.action.openWalkthrough`   | `OpenWalkthrough` | `Sky`      | `CommandRelay` | `Routed` |
-| `workbench.action.reloadWindow`      | `ReloadWindow`    | `Mountain` | -              | `Routed` |
+| `editor.action.formatDocument`       | `FormatDocument`  | [`Mountain`][Mountain] ⛰️ | -              | `Routed` |
+| `setContext`                         | `SetContext`      | [`Mountain`][Mountain] ⛰️ | -              | `Routed` |
+| `vscode.open`                        | `VSCodeOpen`      | [`Mountain`][Mountain] ⛰️ | -              | `Routed` |
+| `vscode.openFolder`                  | `VSCodeOpen`      | [`Mountain`][Mountain] ⛰️ | -              | `Routed` |
+| `workbench.action.closeActiveEditor` | `CloseDocument`   | [`Sky`][Sky] 🌌      | `CommandRelay` | `Routed` |
+| `workbench.action.files.openFile`    | `OpenFile`        | [`Mountain`][Mountain] ⛰️ | -              | `Routed` |
+| `workbench.action.files.save`        | `SaveDocument`    | [`Mountain`][Mountain] ⛰️ | -              | `Routed` |
+| `workbench.action.openWalkthrough`   | `OpenWalkthrough` | [`Sky`][Sky] 🌌      | `CommandRelay` | `Routed` |
+| `workbench.action.reloadWindow`      | `ReloadWindow`    | [`Mountain`][Mountain] ⛰️ | -              | `Routed` |
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

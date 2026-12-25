@@ -16,7 +16,7 @@ A preset fixes the five route dimensions. A profile selects exactly one preset; 
 | `BundledVineGRPCWeb` | `Tauri` | `Bundled` | `CocoonNode` | `VineGRPCWeb` | `Static,ExtensionHost` | — |
 | `Electron` | `Electron` | `Desktop` | `ServerNode` | `ElectronIPC` | `Desktop` | [debug-electron](Profiles/debug-electron.md), [debug-electron-bundled](Profiles/debug-electron-bundled.md) |
 | `Embedded` | `Tauri` | `Embedded` | `CocoonNode` | `TauriIPC` | `Static,ExtensionHost` | [debug-embedded](Profiles/debug-embedded.md), [production-embedded](Profiles/production-embedded.md), [release-embedded](Profiles/release-embedded.md) |
-| `Grove` | `Tauri` | `Static` | `GroveWASM` | `TauriIPC` | `Static,ExtensionHost` | [debug-grove](Profiles/debug-grove.md), [production-grove](Profiles/production-grove.md) |
+| [`Grove`][Grove] 🌳 | `Tauri` | `Static` | `GroveWASM` | `TauriIPC` | `Static,ExtensionHost` | [debug-grove](Profiles/debug-grove.md), [production-grove](Profiles/production-grove.md) |
 | `GroveWeb` | `Browser` | `Bundled` | `GroveWASM` | `WebSocketDirect` | `Static,ExtensionHost` | [debug-grove-web](Profiles/debug-grove-web.md), [production-grove-web](Profiles/production-grove-web.md) |
 | `Headless` | `Node` | `None` | `CocoonNode` | `WebSocketDirect` | `ExtensionHost` | [debug-headless](Profiles/debug-headless.md), [production-headless](Profiles/production-headless.md) |
 | `HeadlessWorker` | `Node` | `None` | `WebWorker` | `WebSocketDirect` | `Static,ExtensionHostWorker` | — |
@@ -27,12 +27,12 @@ A preset fixes the five route dimensions. A profile selects exactly one preset; 
 | `ServerBrowser` | `Browser` | `Server` | `ServerNode` | `ServerWS` | `Server` | [web-browser](Profiles/web-browser.md) |
 | `ServerNode` | `Node` | `Server` | `ServerNode` | `ServerWS` | `Server` | [debug-server-node](Profiles/debug-server-node.md), [production-server-node](Profiles/production-server-node.md) |
 | `Sidecar` | `Tauri` | `Static` | `CocoonNode` | `TauriIPC` | `Static,ExtensionHost` | [debug](Profiles/debug.md), [debug-mountain](Profiles/debug-mountain.md), [debug-sidecar](Profiles/debug-sidecar.md), [production](Profiles/production.md), [production-sidecar](Profiles/production-sidecar.md), [release](Profiles/release.md), [release-sidecar](Profiles/release-sidecar.md) |
-| `Sky` | `Tauri` | `Sky` | `CocoonNode` | `TauriIPC` | `Static,ExtensionHost` | [debug-sky](Profiles/debug-sky.md), [production-sky](Profiles/production-sky.md) |
-| `SkyVineGRPCWeb` | `Tauri` | `Sky` | `CocoonNode` | `VineGRPCWeb` | `Static,ExtensionHost` | — |
+| [`Sky`][Sky] 🌌 | `Tauri` | [`Sky`][Sky] | `CocoonNode` | `TauriIPC` | `Static,ExtensionHost` | [debug-sky](Profiles/debug-sky.md), [production-sky](Profiles/production-sky.md) |
+| `SkyVineGRPCWeb` | `Tauri` | [`Sky`][Sky] 🌌 | `CocoonNode` | `VineGRPCWeb` | `Static,ExtensionHost` | — |
 | `Static` | `Tauri` | `Static` | `None` | `TauriIPC` | `Static` | [debug-static](Profiles/debug-static.md) |
 | `VineGRPC` | `Tauri` | `Static` | `CocoonNode` | `VineGRPC` | `Static,ExtensionHost` | [debug-vine-grpc](Profiles/debug-vine-grpc.md) |
 | `VineGRPCWeb` | `Tauri` | `Static` | `CocoonNode` | `VineGRPCWeb` | `Static,ExtensionHost` | [debug-vine-grpc-web](Profiles/debug-vine-grpc-web.md) |
-| `Worker` | `Tauri` | `Static` | `WebWorker` | `TauriIPC` | `Static,ExtensionHostWorker` | [debug-worker](Profiles/debug-worker.md), [production-worker](Profiles/production-worker.md) |
+| [`Worker`][Worker] 🍩 | `Tauri` | `Static` | `WebWorker` | `TauriIPC` | `Static,ExtensionHostWorker` | [debug-worker](Profiles/debug-worker.md), [production-worker](Profiles/production-worker.md) |
 | `WorkerBrowser` | `Browser` | `Bundled` | `WebWorker` | `WebSocketDirect` | `Static,ExtensionHostWorker` | [debug-browser-bundled](Profiles/debug-browser-bundled.md) |
 | `WorkerVineGRPCWeb` | `Tauri` | `Static` | `WebWorker` | `VineGRPCWeb` | `Static,ExtensionHostWorker` | — |
 
@@ -46,3 +46,27 @@ A preset fixes the five route dimensions. A profile selects exactly one preset; 
 - [Build pipeline](../GitHub/BuildPipeline.md)
 - [Environment variables](../GitHub/EnvironmentVariables.md)
 - [Documentation index](../INDEX.md)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

@@ -185,3 +185,27 @@ digest: `4a53ce4d136094b7631d015b7ebff09bf51133ef2b15a98c550f54a673268491`
 | `workbench.statusBar.focusLast` | `KeyCode.End` | `StatusBarFocused` | - | `vs/workbench/browser/parts/statusbar/statusbarActions.ts` | 100 |
 | `workbench.statusBar.focusNext` | `KeyCode.RightArrow` | `StatusBarFocused` | - | `vs/workbench/browser/parts/statusbar/statusbarActions.ts` | 76 |
 | `workbench.statusBar.focusPrevious` | `KeyCode.LeftArrow` | `StatusBarFocused` | - | `vs/workbench/browser/parts/statusbar/statusbarActions.ts` | 64 |
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

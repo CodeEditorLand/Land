@@ -1,4 +1,4 @@
-# `Mountain` shell
+# [`Mountain`][Mountain] ⛰️ shell
 
 <img src="../Assets/Icons/rustonly/icon.png" width="128" height="128" alt="Mountain icon" />
 
@@ -10,7 +10,7 @@
 
 ## When to use this shell
 
-Use the Mountain shell for the native Tauri desktop path. It is the default shell for profile builds.
+Use the [Mountain][Mountain] ⛰️ shell for the native Tauri desktop path. It is the default shell for profile builds.
 
 This shell uses the workbench entry `Element/Sky/Source/Workbench/Mountain.astro` and the shell page `Element/Sky/Source/Shell/Mountain.astro`. With no `--Flavor`, it selects the default flavor list `RustOnly`, resolves the **RustOnly** icon, and lands on `R3`. Its default pack and boot values are — and `false`.
 
@@ -18,16 +18,16 @@ This shell uses the workbench entry `Element/Sky/Source/Workbench/Mountain.astro
 
 Native Tauri desktop shell and the default shell for profile builds.
 
-The shell is `Mountain`.
+The shell is [`Mountain`][Mountain] ⛰️.
 
 The shell page is `Element/Sky/Source/Shell/Mountain.astro` and the workbench entry is `Element/Sky/Source/Workbench/Mountain.astro`.
 
-With no `--Flavor`, this shell selects `RustOnly`. Its default resolution sets Pack=—, Boot=`false`, LandRoute=`R3`, TierIPC=`Mountain`, TierExtensionHost=`Process`, TierWebSocket=`Disabled`, and TierRemoteProcedureCall=`gRPC`.
+With no `--Flavor`, this shell selects `RustOnly`. Its default resolution sets Pack=—, Boot=`false`, LandRoute=`R3`, TierIPC=[`Mountain`][Mountain] ⛰️, TierExtensionHost=`Process`, TierWebSocket=`Disabled`, and TierRemoteProcedureCall=`gRPC`.
 
 | Property | Value |
 | --- | --- |
-| Shell | `Mountain` |
-| Slug | `Mountain` |
+| Shell | [`Mountain`][Mountain] ⛰️ |
+| Slug | [`Mountain`][Mountain] ⛰️ |
 | Default flavor | [RustOnly](../Flavors/RustOnly.md) |
 | Icon variant | RustOnly (`rustonly`) |
 | Shell page | `Element/Sky/Source/Shell/Mountain.astro` |
@@ -38,14 +38,14 @@ With no `--Flavor`, this shell selects `RustOnly`. Its default resolution sets P
 
 | Key | Value |
 | --- | --- |
-| `TierAuth` | `Mountain` |
+| `TierAuth` | [`Mountain`][Mountain] ⛰️ |
 | `TierClipboard` | `Layer3` |
 | `TierCommandEventBroadcast` | `Off` |
-| `TierConfiguration` | `Cache` |
-| `TierDebug` | `Mountain` |
+| `TierConfiguration` | [`Cache`][Cache] 📦 |
+| `TierDebug` | [`Mountain`][Mountain] ⛰️ |
 | `TierDiagnostics` | `Full` |
 | `TierDocumentMirror` | `Full` |
-| `TierEncryption` | `Mountain` |
+| `TierEncryption` | [`Mountain`][Mountain] ⛰️ |
 | `TierExtensionActivation` | `Parallel8` |
 | `TierExtensionHost` | `Process` |
 | `TierExtensionScan` | `Sequential` |
@@ -54,24 +54,24 @@ With no `--Flavor`, this shell selects `RustOnly`. Its default resolution sets P
 | `TierFindFiles` | `Layer3` |
 | `TierGlob` | `JavaScript` |
 | `TierHTTPProxy` | `HandRolled` |
-| `TierIPC` | `Mountain` |
-| `TierLanguageFeatures` | `Mountain` |
+| `TierIPC` | [`Mountain`][Mountain] ⛰️ |
+| `TierLanguageFeatures` | [`Mountain`][Mountain] ⛰️ |
 | `TierLogger` | `Standard` |
-| `TierModel` | `Mountain` |
+| `TierModel` | [`Mountain`][Mountain] ⛰️ |
 | `TierModuleCache` | `Simple` |
-| `TierNativeHost` | `Mountain` |
+| `TierNativeHost` | [`Mountain`][Mountain] ⛰️ |
 | `TierOpenExternal` | `Layer3` |
-| `TierOutputChannel` | `Mountain` |
+| `TierOutputChannel` | [`Mountain`][Mountain] ⛰️ |
 | `TierRemoteProcedureCall` | `gRPC` |
-| `TierSCM` | `Mountain` |
+| `TierSCM` | [`Mountain`][Mountain] ⛰️ |
 | `TierSchemeAssets` | `FileSystem` |
-| `TierSearch` | `Mountain` |
+| `TierSearch` | [`Mountain`][Mountain] ⛰️ |
 | `TierShim` | `None` |
-| `TierStorage` | `Mountain` |
-| `TierTasks` | `Mountain` |
+| `TierStorage` | [`Mountain`][Mountain] ⛰️ |
+| `TierTasks` | [`Mountain`][Mountain] ⛰️ |
 | `TierTelemetry` | `Synchronous` |
-| `TierTerminal` | `Mountain` |
-| `TierTreeView` | `Mountain` |
+| `TierTerminal` | [`Mountain`][Mountain] ⛰️ |
+| `TierTreeView` | [`Mountain`][Mountain] ⛰️ |
 | `TierWebSocket` | `Disabled` |
 
 ## Build
@@ -119,3 +119,27 @@ Maintain Build --Profile debug-mountain
 - [Build pipeline](../../GitHub/BuildPipeline.md)
 - [Environment variables](../../GitHub/EnvironmentVariables.md)
 - [Documentation index](../../INDEX.md)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

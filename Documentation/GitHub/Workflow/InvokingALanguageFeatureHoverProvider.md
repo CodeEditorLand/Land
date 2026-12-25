@@ -81,17 +81,17 @@ sequenceDiagram
 
 ## Phase 1: Extension Registration 📝
 
-`Cocoon` owns this phase.
+[`Cocoon`][Cocoon] 🦋 owns this phase.
 
 1. **Extension Activation.**
     - **Action:** An extension, such as `my-lang-extension`, is activated by the
-      vanilla extension host hosted in `Cocoon`.
+      vanilla extension host hosted in [`Cocoon`][Cocoon] 🦋.
     - Its `activate()` function is called.
 
 2. **`vscode.languages.registerHoverProvider()`.**
     - **Action:** The extension's code calls
       `vscode.languages.registerHoverProvider('mylang', provider)`.
-    - The vanilla `ExtHostLanguageFeatures` in the `Rest`
+    - The vanilla `ExtHostLanguageFeatures` in the [`Rest`][Rest] ⛱️
       `extensionHostProcess.js` receives this call.
     - It stores the `provider` object in a local map. That object contains the
       `provideHover` method.
@@ -99,25 +99,25 @@ sequenceDiagram
     - It serializes the provider metadata into a registration payload. The
       metadata includes the language selector `'mylang'` and the extension ID.
     - It sends `$registerHoverProvider` over `RPCProtocol` to the `MainContext`
-      proxy. `Cocoon`'s generated `MainContext` table classifies
+      proxy. [`Cocoon`][Cocoon] 🦋's generated `MainContext` table classifies
       `MainThreadLanguageFeaturesShape/$registerHoverProvider` as `Relay`.
 
 ---
 
 ## Phase 2: Host-Side Provider Registration 🏔️
 
-`Mountain` owns this phase.
+[`Mountain`][Mountain] ⛰️ owns this phase.
 
-3. **Cocoon Relay**
+3. **[Cocoon][Cocoon] 🦋 Relay**
    ([`Element/Cocoon/Source/Protocol/Relay.ts`](../../../Element/Cocoon/Source/Protocol/Relay.ts)).
-    - **Action:** `Cocoon` forwards the `MainContext` call.
-    - `Protocol/Relay` maps the shape-qualified method to Mountain's wire method
+    - **Action:** [`Cocoon`][Cocoon] 🦋 forwards the `MainContext` call.
+    - `Protocol/Relay` maps the shape-qualified method to [Mountain][Mountain] ⛰️'s wire method
       through `MethodTable`.
-    - It posts `ProcessMountainRequest` to `Mountain`'s
+    - It posts `ProcessMountainRequest` to [`Mountain`][Mountain] ⛰️'s
       `Vine.CocoonService/ProcessMountainRequest` over loopback gRPC with the
       session token.
 
-4. **Mountain Vine service and Track**
+4. **[Mountain][Mountain] ⛰️ [Vine][Vine] 🌿 service and Track**
    ([`Element/Mountain/Configuration/Source/Vine/Server/MountainVinegRPCService.rs`](../../../Element/Mountain/Configuration/Source/Vine/Server/MountainVinegRPCService.rs),
    [`Track/Effect/CreateEffectForRequest/LanguageFeatures/MainRegistration.rs`](../../../Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/LanguageFeatures/MainRegistration.rs)).
     - **Action:** `process_cocoon_request` dispatches the request through
@@ -140,10 +140,10 @@ sequenceDiagram
         - The ID of the sidecar that owns it, `cocoon-main`.
         - The registration options (for example semantic-token legends or
           trigger characters).
-    - `Mountain` now knows that for the language "mylang", `cocoon-main` has a
+    - [`Mountain`][Mountain] ⛰️ now knows that for the language "mylang", `cocoon-main` has a
       hover provider with handle `123`.
 
-**Provider surface.** `Water`'s surface dictionary has 403 rows; the generated
+**Provider surface.** [`Water`][Water] 💧's surface dictionary has 403 rows; the generated
 `ILanguageFeaturesService.rs` `FeatureSurface` map covers 32 provider variants,
 including `DocumentRangeSemanticTokens`, `NewSymbolNames`, and `StructuralDiff`.
 The generated `Surfaces.rs` has 402 rows (28 `Native` / 374 `Passthrough`).
@@ -156,7 +156,7 @@ across 9 modules: `Contract`, `DataTransfer`, `FeatureMethods`, `Lifecycle`,
 
 ## Phase 3: User Interaction and UI Request 🖱️
 
-`Sky` and `Rest` own this phase.
+[`Sky`][Sky] 🌌 and [`Rest`][Rest] ⛱️ own this phase.
 
 6. **Monaco Editor UI.**
     - **Action:** The user moves the mouse over a word in an editor showing a
@@ -166,7 +166,7 @@ across 9 modules: `Contract`, `DataTransfer`, `FeatureMethods`, `Lifecycle`,
     - This logic ultimately calls the workbench's `ILanguageFeaturesService`
       `getHover` path.
 
-7. **Sky language-feature bridge**
+7. **[Sky][Sky] 🌌 language-feature bridge**
    ([`Element/Sky/Source/Function/Sky/Bridge/InstallLanguageFeatures.ts`](../../../Element/Sky/Source/Function/Sky/Bridge/InstallLanguageFeatures.ts)).
     - **Action:** `InstallLanguageFeatures` registers wildcard providers on the
       workbench's `__CEL_SERVICES__.LanguageFeatures` registries, including
@@ -181,9 +181,9 @@ across 9 modules: `Contract`, `DataTransfer`, `FeatureMethods`, `Lifecycle`,
 
 ## Phase 4: Host-Side Orchestration 🔄
 
-`Mountain` calls into `Cocoon` and back in this phase.
+[`Mountain`][Mountain] ⛰️ calls into [`Cocoon`][Cocoon] 🦋 and back in this phase.
 
-8. **`Mountain` language-feature IPC bridge**
+8. **[`Mountain`][Mountain] ⛰️ language-feature IPC bridge**
    ([`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/LanguageFeatures/Routing/Route.rs`](../../../Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/LanguageFeatures/Routing/Route.rs)).
     - **Action:** `MountainIpcInvoke` routes `language:provideHover` to the
       language-feature bridge.
@@ -207,7 +207,7 @@ across 9 modules: `Contract`, `DataTransfer`, `FeatureMethods`, `Lifecycle`,
     - It finds the registration with handle `123` belonging to `cocoon-main`.
     - It now knows it needs to ask `cocoon-main` to do the work.
     - `InvokeProvider::Dispatch` resolves the provider's exact ext-host method
-      (`$provideHover`) and calls `ForwardCancellable`, which sends a Vine
+      (`$provideHover`) and calls `ForwardCancellable`, which sends a [Vine][Vine] 🌿
       request to `cocoon-main` with the document URI, the position, the original
       provider handle `123`, and the hover context.
 
@@ -215,11 +215,11 @@ across 9 modules: `Contract`, `DataTransfer`, `FeatureMethods`, `Lifecycle`,
 
 ## Phase 5: Extension Execution and Response ⚙️
 
-`Cocoon` owns this phase.
+[`Cocoon`][Cocoon] 🦋 owns this phase.
 
-10. **Cocoon Vine server and Reverse dispatcher**
+10. **[Cocoon][Cocoon] 🦋 [Vine][Vine] 🌿 server and Reverse dispatcher**
     ([`Element/Cocoon/Source/Protocol/Reverse/Language/Route/LanguageFeatureRoutes.ts`](../../../Element/Cocoon/Source/Protocol/Reverse/Language/Route/LanguageFeatureRoutes.ts)).
-    - **Action:** `Cocoon`'s Vine gRPC server receives the `$provideHover`
+    - **Action:** [`Cocoon`][Cocoon] 🦋's [Vine][Vine] 🌿 gRPC server receives the `$provideHover`
       request.
     - `Protocol/Reverse.ts` looks up the route in `LanguageFeatureRoutes` and
       builds the ext-host argument list: handle, normalized URI, position, the
@@ -234,23 +234,23 @@ across 9 modules: `Contract`, `DataTransfer`, `FeatureMethods`, `Lifecycle`,
     - The extension's code returns a `Hover` object, such as
       `{ contents: ['Hello World'] }`.
     - The ext host converts the `Hover` object to the wire result shape.
-    - It sends the result back to `Mountain` as the response to the Vine
+    - It sends the result back to [`Mountain`][Mountain] ⛰️ as the response to the [Vine][Vine] 🌿
       request.
 
 ---
 
 ## Phase 6: Final UI Update 🖥️
 
-`Mountain` and `Sky` own this phase.
+[`Mountain`][Mountain] ⛰️ and [`Sky`][Sky] 🌌 own this phase.
 
-12. **`Mountain` provider forward (continued).**
-    - **Action:** The Vine call to `Cocoon` resolves with the hover reply.
+12. **[`Mountain`][Mountain] ⛰️ provider forward (continued).**
+    - **Action:** The [Vine][Vine] 🌿 call to [`Cocoon`][Cocoon] 🦋 resolves with the hover reply.
     - The `ProvideHover` path succeeds, yielding the hover data.
     - The result is serialized.
     - It is sent back as the response to the original `MountainIPCInvoke` from
       step 7.
 
-13. **Sky language-feature bridge (continued).**
+13. **[Sky][Sky] 🌌 language-feature bridge (continued).**
     - **Action:** The `MountainIPCInvoke` promise resolves with the hover data.
     - The bridge passes the hover data to Monaco's hover controller.
 
@@ -297,10 +297,10 @@ These providers are used by code completion tools such as Copilot.
   `vscode.languages.registerInlineCompletionItemProvider()`:
     - The vanilla ext host registers the provider and sends the inline
       completion registration through `MainContext`.
-    - `Mountain`'s `MainRegistration` maps `registerInlineCompletionsSupport` to
+    - [`Mountain`][Mountain] ⛰️'s `MainRegistration` maps `registerInlineCompletionsSupport` to
       `ProviderType::InlineCompletion` and stores the handle in
       `LanguageProviders` under the `InlineCompletion` type.
-- `Sky`'s
+- [`Sky`][Sky] 🌌's
   [`InstallInlineCompletions.ts`](../../../Element/Sky/Source/Function/Sky/Bridge/InstallInlineCompletions.ts)
   registers a wildcard provider on
   `Services.LanguageFeatures.inlineCompletionsProvider`.
@@ -308,7 +308,7 @@ These providers are used by code completion tools such as Copilot.
       `language:provideInlineCompletions` and a unique `requestId`.
     - A cancelled token sends `language:cancelRequest`.
 - When the editor requests completions:
-    - `Mountain` routes `language:provideInlineCompletions` through
+    - [`Mountain`][Mountain] ⛰️ routes `language:provideInlineCompletions` through
       `ProvideInlineCompletionItems`, which forwards `$provideInlineCompletions`
       to the owning sidecar and annotates the reply with the provider handle and
       list/item identifiers.
@@ -351,3 +351,27 @@ These providers are used by code completion tools such as Copilot.
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
 [GitHub Repository](https://github.com/CodeEditorLand/Land) |
 [Report an Issue](https://github.com/CodeEditorLand/Land/issues)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

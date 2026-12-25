@@ -1,20 +1,20 @@
 # Inter-Component Protocol
 
-This document specifies the communication protocols used between **Land**
-components. It covers the `gRPC` service definitions (`Vine` protocol), the
-`Tauri` IPC mechanism, the `MainContext` Relay and Reverse paths, the Grove
+This document specifies the communication protocols used between [**Land**][Land] 🏞️
+components. It covers the `gRPC` service definitions ([`Vine`][Vine] 🌿 protocol), the
+`Tauri` IPC mechanism, the `MainContext` Relay and Reverse paths, the [Grove][Grove] 🌳
 Spine extension-registration channel, and connection lifecycle management.
 
-**Land** comprises 17 Elements; `Rest` owns the compiled VS Code tree consumed
-by `Cocoon` and `Sky`. `Maintain` owns the build/update/format CLI, while each
+[**Land**][Land] 🏞️ comprises 17 Elements; [`Rest`][Rest] ⛱️ owns the compiled VS Code tree consumed
+by [`Cocoon`][Cocoon] 🦋 and [`Sky`][Sky] 🌌. [`Maintain`][Maintain] 💪🏻 owns the build/update/format CLI, while each
 Element keeps its own build/smoke scripts (`prepublishOnly.sh`, and `Run.sh`
-where present). Telemetry is OTLP-only and dev opt-in: `Mountain`, `Cocoon` and
+where present). Telemetry is OTLP-only and dev opt-in: [`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋 and
 the renderer emit spans, and release builds compile telemetry out.
 `.env.Land.Telemetry` exposes `Pipe` (default `http://127.0.0.1:4318`), `Emit`,
 `Capture`, `Trace` and `Record` (`0`); the tracked overlay sets `Emit=false`,
-`Capture=false` and an empty `Trace`. Provider and `Cocoon` fallbacks are
-`Emit=true`, `Capture=true` and `Trace=all`; Common's runtime loader falls back
-to `false`/`false`. `Record` gates Mountain's dev-log file sink.
+`Capture=false` and an empty `Trace`. Provider and [`Cocoon`][Cocoon] 🦋 fallbacks are
+`Emit=true`, `Capture=true` and `Trace=all`; [Common][Common] 🧑🏻‍🏭's runtime loader falls back
+to `false`/`false`. `Record` gates [Mountain][Mountain] ⛰️'s dev-log file sink.
 
 ---
 
@@ -34,14 +34,14 @@ to `false`/`false`. `Record` gates Mountain's dev-log file sink.
 
 ## Protocol Overview 🔌
 
-**Land** uses three communication protocols operating at different abstraction
+[**Land**][Land] 🏞️ uses three communication protocols operating at different abstraction
 levels:
 
 | Protocol        | Transport            | Layer       | Components                                    | Purpose                            |
 | --------------- | -------------------- | ----------- | --------------------------------------------- | ---------------------------------- |
-| `Tauri` IPC     | In-process IPC       | Application | `Wind`/`Sky` <-> `Mountain`                   | UI-backend communication           |
-| `gRPC` (`Vine`) | TCP localhost        | Service     | `Cocoon` <-> `Mountain`, `Air` <-> `Mountain` | Inter-service RPC                  |
-| Grove `Spine`   | JSON command channel | Extension   | `Grove` <-> `Mountain`                        | Service registration and heartbeat |
+| `Tauri` IPC     | In-process IPC       | Application | [`Wind`][Wind] 🍃/[`Sky`][Sky] 🌌 <-> [`Mountain`][Mountain] ⛰️                   | UI-backend communication           |
+| `gRPC` ([`Vine`][Vine] 🌿) | TCP localhost        | Service     | [`Cocoon`][Cocoon] 🦋 <-> [`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁 <-> [`Mountain`][Mountain] | Inter-service RPC                  |
+| [Grove][Grove] 🌳 `Spine`   | JSON command channel | Extension   | [`Grove`][Grove] <-> [`Mountain`][Mountain] ⛰️                        | Service registration and heartbeat |
 
 ### Protocol Stack 🗺️
 
@@ -81,16 +81,16 @@ graph BT
 
 ### TierIPC Runtime Routing ⚙️
 
-The `TierIPC` environment variable controls how `Wind` (and `Sky` through it)
+The `TierIPC` environment variable controls how [`Wind`][Wind] 🍃 (and [`Sky`][Sky] 🌌 through it)
 routes Tauri IPC calls at runtime. No rebuild is required to switch tiers.
 
 | Value          | Behaviour                                                                                       |
 | -------------- | ----------------------------------------------------------------------------------------------- |
-| `Mountain`     | All calls route to Mountain (default)                                                           |
-| `NodeDeferred` | Mountain first; on miss or `undefined` result, falls back to Cocoon via `cocoon:request` bridge |
-| `Node`         | All calls bypass Mountain and route directly to Cocoon via `cocoon:request`                     |
+| [`Mountain`][Mountain] ⛰️     | All calls route to [Mountain][Mountain] (default)                                                           |
+| `NodeDeferred` | [Mountain][Mountain] ⛰️ first; on miss or `undefined` result, falls back to [Cocoon][Cocoon] 🦋 via `cocoon:request` bridge |
+| `Node`         | All calls bypass [Mountain][Mountain] ⛰️ and route directly to [Cocoon][Cocoon] 🦋 via `cocoon:request`                     |
 
-Both Cocoon bridges are dispatched by Mountain's `MountainIPCInvoke` handler
+Both [Cocoon][Cocoon] 🦋 bridges are dispatched by [Mountain][Mountain] ⛰️'s `MountainIPCInvoke` handler
 (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs`):
 
 - `cocoon:notify`
@@ -102,7 +102,7 @@ Both Cocoon bridges are dispatched by Mountain's `MountainIPCInvoke` handler
   waits up to 5 s for `cocoon-main` to connect, sends a request with a 30 s
   reply timeout and returns the reply.
 
-On the Cocoon side the method name is resolved by
+On the [Cocoon][Cocoon] 🦋 side the method name is resolved by
 `Element/Cocoon/Source/Protocol/Reverse.ts`, which maps Sky/Mountain calls into
 the hosted ext-host `ExtHostContext` proxies (`webview.message`,
 `webview.dispose`, `webview.viewState`, `webview.resolveView`,
@@ -125,13 +125,13 @@ share/canonical-URI providers, webview `$onMissingCsp`, native window-handle
 changes, workspace folder locations and text-search results, and task
 `$resolveTask`/`$resolveVariables`/`$findExecutable`/`$jsonTasksSupported` plus
 problem-matcher start/end notifications, each with its
-`ExtHost*$*`/`ExtHostTaskService$*` alias. Mountain senders exist for status-bar
+`ExtHost*$*`/`ExtHostTaskService$*` alias. [Mountain][Mountain] ⛰️ senders exist for status-bar
 static entries (startup replay), output visibility (reveal/close/dispose report
 the remaining visible channel), webview `$onMissingCsp` (HTML scan),
 `$onDidChangeActiveNativeWindowHandle` (window focus events),
 `$acceptWorkspaceFolderLocations` (folder locations request and folder updates)
 and local-task problem-matcher start/end; share, text-search-result and ext-host
-task-resolver helpers have no Mountain sender and document that limit, while
+task-resolver helpers have no [Mountain][Mountain] ⛰️ sender and document that limit, while
 canonical-URI has a sender (`WorkspaceProvider.ProvideCanonicalUri`) and the
 edit-session-identity callbacks are sent from `AnnounceWorkspaceFolderIdentity`
 on folder additions. Main-window focus/active state is tracked:
@@ -150,39 +150,39 @@ the reverse tables hold 347 notifications and 341 requests (684 distinct keys).
 The canonical-URI/edit-session-identity senders, comments viewlet, terminal
 shell-integration nonce, editor-inset paint and quick-input hide bridge depth
 are present. The `sky://editor/tab-close` / `sky://editor/tab-group-close` close
-intent is handled by Sky through `EditorGroups`; tab `AnyInputDto` descriptors
+intent is handled by [Sky][Sky] 🌌 through `EditorGroups`; tab `AnyInputDto` descriptors
 map to `TabInputKind` by `EditorFlow`; `WorkspaceSymbolProviderRegistry` is
 exposed for quick open; comments snapshot replay works (`sky:comments:snapshot`
 -> `CommentsProvider::CommentsSnapshot`); notebook editor-properties/document
 change forwarding works; `{ light, dark }` tree icon preservation works
-(`iconDark`); and the Air Ed25519 update verifier fails closed. The reverse
+(`iconDark`); and the [Air][Air] 🪁 Ed25519 update verifier fails closed. The reverse
 route tables hold 347 notifications, 341 requests and 684 distinct keys. The
 committed Phase 1a derived parity manifest
 `Element/Cocoon/Source/Protocol/Generated/ReverseRoutes.ts` (688 rows, 684
 distinct keys) is rendered by `Maintain Codegen Reverse` from the policy's
-authored tables plus Rest proxies/schemas and a sender scan;
+authored tables plus [Rest][Rest] ⛱️ proxies/schemas and a sender scan;
 `Element/Cocoon/Source/Protocol/Generated/ReversePolicy.ts` holds the generated
 `RouteFacts` output alongside `RouteKeyGroups` (407), `RouteBindings` (207) and
 `RouteKindOverrides` (49); `Element/Cocoon/Test/Protocol/ReverseRoutes.test.ts`
 checks parity with the live tables. `env.openExternal` routes external schemes
-(`http`/`https`/`mailto`/…) straight to Mountain's `NativeHost/OpenExternal`
-without a Sky UI request, while `file`/`untitled` open through
-`sky://editor/openDocument` and Sky's `_workbench.open`; `showTextDocument`
+(`http`/`https`/`mailto`/…) straight to [Mountain][Mountain] ⛰️'s `NativeHost/OpenExternal`
+without a [Sky][Sky] 🌌 UI request, while `file`/`untitled` open through
+`sky://editor/openDocument` and [Sky][Sky] 🌌's `_workbench.open`; `showTextDocument`
 normalizes `[uri, options]`/object payloads (0-based `position` to 1-based
 `viewColumn`), replies with the workbench `editorId` and the URI/view
-column/preserve focus, and Cocoon's `Relay` maps the URI reply to the ext-host
+column/preserve focus, and [Cocoon][Cocoon] 🦋's `Relay` maps the URI reply to the ext-host
 `land-editor-<n>` id; message actions keep their order and return the numeric
 `handle`/index or `null` on dismissal; `debug.removeBreakpoints` matches by
 preserved id, then URI + line or column (or function/data identity); and
 notebook cell status-bar `cacheId`s are released through
 `ExtHostNotebook$releaseNotebookCellStatusBarItems`. The `sky://` catalog holds
 182 wires, including the four
-`sky://notebook/kernel-registered|updated|removed|affinity` channels and Sky's
+`sky://notebook/kernel-registered|updated|removed|affinity` channels and [Sky][Sky] 🌌's
 `INotebookKernelService` registration plus
 `ExtHostNotebookKernels$executeCells`/`$cancelCells` execution bridge; workbench
 notebook cell edits are forwarded through
 `ExtHostNotebookDocuments$acceptModelChanged` and kind-1 `ModelChange`
-cell-output `valueBytes` is revived in the Cocoon override;
+cell-output `valueBytes` is revived in the [Cocoon][Cocoon] 🦋 override;
 `ExtHostComments$provideCommentingRanges` ranges are cached per
 controller/document with notebook-cell handling; dialog options are mapped
 end-to-end for `open`/`save`/`input`/`message` (filters/`filterList` and
@@ -192,13 +192,13 @@ end-to-end for `open`/`save`/`input`/`message` (filters/`filterList` and
 init (`SendDefaultProfileAtInit`, `land.default`, `DefaultProfilePhase`);
 `UriComponents` replies include on-demand tunnel resolution for `asExternalUri`;
 unknown SCM handles are refused in `UpdateSourceControl`/`RegisterInputBox`;
-Linux `notify-send` runs for `nativeHost:showToast`; Maintain updater `.sig`
+Linux `notify-send` runs for `nativeHost:showToast`; [Maintain][Maintain] 💪🏻 updater `.sig`
 minisign key ids, certificate-store thumbprints and API-key notarization are
-verified; Cocoon Relay state is reset on port close; and the stub `vsda` is
-omitted from the Rest runtime. Unmapped methods answer explicit
+verified; [Cocoon][Cocoon] 🦋 Relay state is reset on port close; and the stub `vsda` is
+omitted from the [Rest][Rest] ⛱️ runtime. Unmapped methods answer explicit
 `Cocoon:Reverse:UnmappedRequest/Notification:<method>` errors.
 
-Limits: kernel selection/execution stay workbench-owned in Sky; the Cocoon
+Limits: kernel selection/execution stay workbench-owned in [Sky][Sky] 🌌; the [Cocoon][Cocoon] 🦋
 override revives only kind-1 `ModelChange` and kinds 8/9 output items; the
 notebook execution projection handles `updateExecution` outputs (`editType` 1/2)
 and execution state (`editType` 3) into stored cells, writes the merged state to
@@ -213,24 +213,24 @@ model-content changes, `updateCommentingRanges` and snapshot refreshes;
 
 Provider and bridge limits are explicit and intentional.
 `Common::Workbench::IPC::Provider::Trait` exposes notification and request/reply
-only, so Mountain's `IPCProvider` does not expose payload-chunk streaming or
-sidecar-to-main requests (Vine's multiplexer provides transport-level streaming
+only, so [Mountain][Mountain] ⛰️'s `IPCProvider` does not expose payload-chunk streaming or
+sidecar-to-main requests ([Vine][Vine] 🌿's multiplexer provides transport-level streaming
 and `Vine::Server` handles sidecar-to-main requests; provider-level streaming
 needs a proto/trait extension). Webview custom protocols are navigation-policy
 state, Tauri 2.13 exposes no screenshot/thumbnail API, and offline mode is
-provider state plus a content-script event. Air runs native-executable plugin
+provider state plus a content-script event. [Air][Air] 🪁 runs native-executable plugin
 entries only; JavaScript/TypeScript/WASM and other non-executable entries are
-manifest-only and their lifecycle hooks refuse explicitly. Cocoon's reverse
+manifest-only and their lifecycle hooks refuse explicitly. [Cocoon][Cocoon] 🦋's reverse
 limits: `test.startContinuousRun` is capped by the 30 s `cocoon:request` timeout
 (the per-request token cancels the ext-host run), a token in a non-final
 argument position (e.g. `tree.handleDrop`) serializes as a plain cancellation
 object, a keys-only `configuration.change` is acknowledged without firing
 `onDidChangeConfiguration`, and `$deltaWorkSpaceFolders` without a `workspace`
 field needs a workspace seeded from `LAND_INIT_DATA_FILE`. Chat and
-language-model state is intentionally not forwarded to Sky: no `sky://chat/*` or
-`sky://languageModel/*` channel exists because Sky has no chat/LM UI bridge; the
+language-model state is intentionally not forwarded to [Sky][Sky] 🌌: no `sky://chat/*` or
+`sky://languageModel/*` channel exists because [Sky][Sky] 🌌 has no chat/LM UI bridge; the
 workbench reads its own services and the ext-host callbacks travel through
-Cocoon reverse routes.
+[Cocoon][Cocoon] 🦋 reverse routes.
 
 Individual subsystems have their own tier constants (e.g. `TierTerminal`,
 `TierStorage`, `TierSearch`) baked at compile time from `.env.Land`. A runtime
@@ -240,7 +240,7 @@ a rebuild. The active tier for each subsystem is logged at boot by
 
 ### Commands (Request-Response) 💻
 
-`Wind` invokes `Mountain` handlers through `@tauri-apps/api` `invoke()`. Every
+[`Wind`][Wind] 🍃 invokes [`Mountain`][Mountain] ⛰️ handlers through `@tauri-apps/api` `invoke()`. Every
 request goes through the `MountainIPCInvoke` Tauri command with
 `{ method, params, correlationId? }`; the method string is the channel wire
 name.
@@ -284,7 +284,7 @@ Tauri v2's IPC authority gates app commands through
 `Element/Mountain/permissions/default.toml`, which allows **110 app commands**
 (source of truth: the `invoke_handler` block in
 `Element/Mountain/Configuration/Source/Binary/Main/Entry/Window.rs`).
-`Element/Mountain/tauri.conf.json` aligns its CSP with Sky's shared
+`Element/Mountain/tauri.conf.json` aligns its CSP with [Sky][Sky] 🌌's shared
 `Element/Sky/Source/Function/CSP.ts`; the production bundle keeps
 `externalBin: ["Binary/node"]`, sets `createUpdaterArtifacts: false`, and uses
 the Cargo/Tauri defaults for command manifests.
@@ -308,7 +308,7 @@ secret".
 | ---------------- | ------------------------------------- | ------------ | ------------------------------------------------------------------- |
 | `file:watch`     | `[path: string, options?]`            | `void`       | Register a file watcher via `FileWatcherProvider`                   |
 | `file:unwatch`   | `[path: string]`                      | `void`       | Deregister a file watcher                                           |
-| `file:open`      | `[path: string, opts?]`               | `number`     | Open a file descriptor; fd is tracked in Mountain's fd table        |
+| `file:open`      | `[path: string, opts?]`               | `number`     | Open a file descriptor; fd is tracked in [Mountain][Mountain] ⛰️'s fd table        |
 | `file:close`     | `[fd: number]`                        | `void`       | Close a tracked file descriptor                                     |
 | `file:stat`      | `[path: string]`                      | `FileStat`   | Stat a path                                                         |
 | `file:readFile`  | `[path: string]`                      | `Uint8Array` | Read file (VS Code native path)                                     |
@@ -323,7 +323,7 @@ secret".
 | `file:exists`    | `[path: string]`                      | `boolean`    | Check existence                                                     |
 
 `file:open` / `file:close` are classified as high-frequency and short-circuit
-the Echo scheduler.
+the [Echo][Echo] 📣 scheduler.
 
 #### Terminal
 
@@ -334,8 +334,8 @@ the Echo scheduler.
 | `localPty:attachToProcess`         | `[id: number]`                         | `{ id, pid }` | Reconnect workbench to an existing live PTY after window reload                                                                           |
 | `localPty:detachFromProcess`       | `[id: number]`                         | `void`        | Detach the workbench from a PTY without killing the process                                                                               |
 | `localPty:reviveTerminalProcesses` | `[states: TerminalState[]]`            | `void`        | Re-spawn terminals from serialised state after reload; populates id-remap table                                                           |
-| `localPty:shellExecutionStart`     | `[{ id, commandLine, cwd }]`           | `void`        | Fired by Sky on OSC 633 ;C (command output begins); forwards `$acceptTerminalShellExecutionStart` to Cocoon                               |
-| `localPty:shellExecutionEnd`       | `[{ id, commandLine, cwd, exitCode }]` | `void`        | Fired by Sky on OSC 633 ;D (command finished); fans out `$acceptTerminalShellExecutionEnd` and `$acceptExecutedTerminalCommand` to Cocoon |
+| `localPty:shellExecutionStart`     | `[{ id, commandLine, cwd }]`           | `void`        | Fired by [Sky][Sky] 🌌 on OSC 633 ;C (command output begins); forwards `$acceptTerminalShellExecutionStart` to [Cocoon][Cocoon] 🦋                               |
+| `localPty:shellExecutionEnd`       | `[{ id, commandLine, cwd, exitCode }]` | `void`        | Fired by [Sky][Sky] 🌌 on OSC 633 ;D (command finished); fans out `$acceptTerminalShellExecutionEnd` and `$acceptExecutedTerminalCommand` to [Cocoon][Cocoon] 🦋 |
 | `localPty:freePortKillProcess`     | `[port: number]`                       | `void`        | Find process owning a port (lsof) and SIGKILL it                                                                                          |
 | `localPty:getDefaultShell`         | `[]`                                   | `string`      | Return the user's default login shell path                                                                                                |
 | `localPty:getEnvironment`          | `[]`                                   | `object`      | Return the login-shell environment variables                                                                                              |
@@ -405,7 +405,7 @@ the Echo scheduler.
 
 | Command                             | Parameters                 | Returns              | Purpose                                                                                                                 |
 | ----------------------------------- | -------------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `language:provideInlineCompletions` | `[uri, position, context]` | `InlineCompletion[]` | Request inline completion items via `LanguageFeatureProviderRegistry`; used by Sky's Monaco `InlineCompletionsProvider` |
+| `language:provideInlineCompletions` | `[uri, position, context]` | `InlineCompletion[]` | Request inline completion items via `LanguageFeatureProviderRegistry`; used by [Sky][Sky] 🌌's Monaco `InlineCompletionsProvider` |
 | `language:getLanguages`             | `[]`                       | `string[]`           | Return all registered Monaco language IDs                                                                               |
 
 #### Other Core Commands
@@ -415,7 +415,7 @@ the Echo scheduler.
 | `commands:execute`                                                                                                                                                                         | Execute a registered VS Code command by ID                                                                                                                                                                                                                                                                                         |
 | `configuration:get`                                                                                                                                                                        | Read a configuration value                                                                                                                                                                                                                                                                                                         |
 | `configuration:update`                                                                                                                                                                     | Write a configuration value                                                                                                                                                                                                                                                                                                        |
-| `storage:get` / `storage:set` / `storage:delete`                                                                                                                                           | Key-value storage backed by Mountain's `StorageProvider`                                                                                                                                                                                                                                                                           |
+| `storage:get` / `storage:set` / `storage:delete`                                                                                                                                           | Key-value storage backed by [Mountain][Mountain] ⛰️'s `StorageProvider`                                                                                                                                                                                                                                                                           |
 | `textFile:read` / `textFile:write` / `textFile:save`                                                                                                                                       | Editor working-copy surface                                                                                                                                                                                                                                                                                                        |
 | `output:create` / `output:append` / `output:appendLine`                                                                                                                                    | Output channel management                                                                                                                                                                                                                                                                                                          |
 | `notification:show` / `notification:showProgress`                                                                                                                                          | User-facing notifications                                                                                                                                                                                                                                                                                                          |
@@ -426,10 +426,10 @@ the Echo scheduler.
 | `keybinding:add` / `keybinding:remove` / `keybinding:lookup`                                                                                                                               | Keybinding registry                                                                                                                                                                                                                                                                                                                |
 | `lifecycle:getPhase` / `lifecycle:whenPhase`                                                                                                                                               | Workbench lifecycle phase queries                                                                                                                                                                                                                                                                                                  |
 | `model:open` / `model:get` / `model:updateContent` / `model:close` / `model:revert` / `model:setEncoding` / `model:setReadonly`                                                            | Text model management (revert, encoding and readonly routes)                                                                                                                                                                                                                                                                       |
-| `search:findFiles` / `search:findInFiles`                                                                                                                                                  | File search (routes to Cocoon when `TierSearch=Node`)                                                                                                                                                                                                                                                                              |
+| `search:findFiles` / `search:findInFiles`                                                                                                                                                  | File search (routes to [Cocoon][Cocoon] 🦋 when `TierSearch=Node`)                                                                                                                                                                                                                                                                              |
 | `update:checkForUpdates` / `update:downloadUpdate` / `update:applyUpdate` / `update:quitAndInstall` / `update:_applySpecificUpdate` / `update:_getInitialState` / `update:isLatestVersion` | Update service backed by the GitHub release feed; apply/quit select the highest-version cached installer (refusing one not newer than the running build), `_applySpecificUpdate` stages and opens the chosen package, all three verify cache containment and an optional `.sha256` sidecar, and `quitAndInstall` requests app exit |
-| `auth:getSessions` / `auth:createSession` / `auth:removeSession`                                                                                                                           | Authentication (routes to Cocoon)                                                                                                                                                                                                                                                                                                  |
-| `tasks:executeTask` / `tasks:getTasks`                                                                                                                                                     | Task execution (routes to Cocoon)                                                                                                                                                                                                                                                                                                  |
+| `auth:getSessions` / `auth:createSession` / `auth:removeSession`                                                                                                                           | Authentication (routes to [Cocoon][Cocoon] 🦋)                                                                                                                                                                                                                                                                                                  |
+| `tasks:executeTask` / `tasks:getTasks`                                                                                                                                                     | Task execution (routes to [Cocoon][Cocoon] 🦋)                                                                                                                                                                                                                                                                                                  |
 | `scm:createSourceControl` / `scm:getSourceControls`                                                                                                                                        | Source control management                                                                                                                                                                                                                                                                                                          |
 | `debug:startDebugging` / `debug:getSessions` / `debug:addBreakpoints`                                                                                                                      | Debug session management                                                                                                                                                                                                                                                                                                           |
 
@@ -438,9 +438,9 @@ the Echo scheduler.
 > mirrored in `Element/Wind/Source/IPC/Channel.ts` (TypeScript). Both must be
 > kept in lockstep - adding a channel to one requires adding it to the other.
 
-### Events (Push from Mountain) 📢
+### Events (Push from [Mountain][Mountain] ⛰️) 📢
 
-`Mountain` emits events that `Wind`/`Sky` listen to via `@tauri-apps/api/event`:
+[`Mountain`][Mountain] ⛰️ emits events that [`Wind`][Wind] 🍃/[`Sky`][Sky] 🌌 listen to via `@tauri-apps/api/event`:
 
 ```typescript
 import { listen } from "@tauri-apps/api/event";
@@ -455,12 +455,12 @@ const unlisten = await listen("configuration-changed", (event) => {
 
 | Event                   | Payload                          | Direction            | Purpose                             |
 | ----------------------- | -------------------------------- | -------------------- | ----------------------------------- |
-| `configuration-changed` | `{ keys: string[] }`             | `Mountain` -> `Wind` | Configuration updates               |
-| `extension-activated`   | `{ id: string }`                 | `Mountain` -> `Wind` | Extension activation notification   |
-| `terminal-data`         | `{ id: number, data: string }`   | `Mountain` -> `Wind` | Terminal output streaming           |
-| `file-changed`          | `{ path: string, type: string }` | `Mountain` -> `Wind` | File system watcher notification    |
-| `theme-changed`         | `{ theme: string }`              | `Mountain` -> `Wind` | Color theme change                  |
-| `window-state-changed`  | `{ state: string }`              | `Mountain` -> `Wind` | Window maximize/minimize/fullscreen |
+| `configuration-changed` | `{ keys: string[] }`             | [`Mountain`][Mountain] ⛰️ -> [`Wind`][Wind] 🍃 | Configuration updates               |
+| `extension-activated`   | `{ id: string }`                 | [`Mountain`][Mountain] ⛰️ -> [`Wind`][Wind] 🍃 | Extension activation notification   |
+| `terminal-data`         | `{ id: number, data: string }`   | [`Mountain`][Mountain] ⛰️ -> [`Wind`][Wind] 🍃 | Terminal output streaming           |
+| `file-changed`          | `{ path: string, type: string }` | [`Mountain`][Mountain] ⛰️ -> [`Wind`][Wind] 🍃 | File system watcher notification    |
+| `theme-changed`         | `{ theme: string }`              | [`Mountain`][Mountain] ⛰️ -> [`Wind`][Wind] 🍃 | Color theme change                  |
+| `window-state-changed`  | `{ state: string }`              | [`Mountain`][Mountain] ⛰️ -> [`Wind`][Wind] 🍃 | Window maximize/minimize/fullscreen |
 
 ### Serialization 🔬
 
@@ -475,13 +475,13 @@ const unlisten = await listen("configuration-changed", (event) => {
 
 ---
 
-## Vine gRPC Protocol 🔌
+## [Vine][Vine] 🌿 gRPC Protocol 🔌
 
-`Vine` defines the `gRPC` service contracts for `Mountain`-`Cocoon` and
-`Mountain`-`Air` communication. The canonical definition lives at
+[`Vine`][Vine] 🌿 defines the `gRPC` service contracts for [`Mountain`][Mountain] ⛰️-[`Cocoon`][Cocoon] 🦋 and
+[`Mountain`][Mountain] ⛰️-[`Air`][Air] 🪁 communication. The canonical definition lives at
 `Element/Vine/Proto/Vine.proto`; `Element/Vine/Configuration/Build.rs` compiles
-it with `tonic_prost_build` and emits the `Rust` stubs consumed by `Mountain`,
-`Cocoon` and `Air`.
+it with `tonic_prost_build` and emits the `Rust` stubs consumed by [`Mountain`][Mountain] ⛰️,
+[`Cocoon`][Cocoon] 🦋 and [`Air`][Air] 🪁.
 
 ### Service Definitions 🌐
 
@@ -538,26 +538,26 @@ service RendererService {
 
 ### Service: MountainService 🌐
 
-Used for `Cocoon` -> `Mountain` communication:
+Used for [`Cocoon`][Cocoon] 🦋 -> [`Mountain`][Mountain] ⛰️ communication:
 
 | RPC                      | Direction              | Trigger         | Purpose                                         |
 | ------------------------ | ---------------------- | --------------- | ----------------------------------------------- |
-| `ProcessCocoonRequest`   | `Cocoon` -> `Mountain` | Per API call    | Generic request-response for commands / queries |
-| `SendCocoonNotification` | `Cocoon` -> `Mountain` | State change    | Fire-and-forget event from extension host       |
-| `CancelOperation`        | `Cocoon` -> `Mountain` | User cancels    | Cancel an in-flight operation                   |
-| `OpenChannelFromCocoon`  | `Cocoon` -> `Mountain` | After handshake | Bidirectional multiplexed stream                |
+| `ProcessCocoonRequest`   | [`Cocoon`][Cocoon] 🦋 -> [`Mountain`][Mountain] ⛰️ | Per API call    | Generic request-response for commands / queries |
+| `SendCocoonNotification` | [`Cocoon`][Cocoon] 🦋 -> [`Mountain`][Mountain] ⛰️ | State change    | Fire-and-forget event from extension host       |
+| `CancelOperation`        | [`Cocoon`][Cocoon] 🦋 -> [`Mountain`][Mountain] ⛰️ | User cancels    | Cancel an in-flight operation                   |
+| `OpenChannelFromCocoon`  | [`Cocoon`][Cocoon] 🦋 -> [`Mountain`][Mountain] ⛰️ | After handshake | Bidirectional multiplexed stream                |
 
 ### Service: CocoonService 🌐
 
-Used for `Mountain` -> `Cocoon` communication. `Element/Vine/Proto/Vine.proto`
+Used for [`Mountain`][Mountain] ⛰️ -> [`Cocoon`][Cocoon] 🦋 communication. `Element/Vine/Proto/Vine.proto`
 declares exactly four RPCs:
 
 | RPC                        | Direction              | Trigger         | Purpose                                 |
 | -------------------------- | ---------------------- | --------------- | --------------------------------------- |
-| `ProcessMountainRequest`   | `Mountain` -> `Cocoon` | Per API call    | Generic request-response from backend   |
-| `SendMountainNotification` | `Mountain` -> `Cocoon` | Backend event   | Fire-and-forget notification to sidecar |
-| `CancelOperation`          | `Mountain` -> `Cocoon` | Backend cancel  | Cancel an in-flight extension operation |
-| `OpenChannelFromMountain`  | `Mountain` -> `Cocoon` | After handshake | Bidirectional multiplexed stream        |
+| `ProcessMountainRequest`   | [`Mountain`][Mountain] ⛰️ -> [`Cocoon`][Cocoon] 🦋 | Per API call    | Generic request-response from backend   |
+| `SendMountainNotification` | [`Mountain`][Mountain] ⛰️ -> [`Cocoon`][Cocoon] 🦋 | Backend event   | Fire-and-forget notification to sidecar |
+| `CancelOperation`          | [`Mountain`][Mountain] ⛰️ -> [`Cocoon`][Cocoon] 🦋 | Backend cancel  | Cancel an in-flight extension operation |
+| `OpenChannelFromMountain`  | [`Mountain`][Mountain] ⛰️ -> [`Cocoon`][Cocoon] 🦋 | After handshake | Bidirectional multiplexed stream        |
 
 > [!NOTE] `Element/Vine/Proto/Vine.proto` declares four generic RPCs on
 > `CocoonService`. `MainContext` methods are relayed through
@@ -573,7 +573,7 @@ declares exactly four RPCs:
 > `Element/Sky/Source/Function/Generated/SkyChannels.ts` records each channel's
 > `EmittedFrom` sources, and the live dispatch routes only
 > `terminal.sendText|show|hide|dispose`, while terminal open/close reaches the
-> workbench through the Cocoon reverse
+> workbench through the [Cocoon][Cocoon] 🦋 reverse
 > `$acceptTerminalOpened`/`$acceptTerminalClosed` callbacks. The webview
 > find-in-frame rows name their live
 > `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Editor/Webview.rs`
@@ -590,19 +590,19 @@ declares exactly four RPCs:
 
 ### Service: RendererService 🌐
 
-Used for the renderer (`Sky` / `Wind`) -> `Mountain` path.
+Used for the renderer ([`Sky`][Sky] 🌌 / [`Wind`][Wind] 🍃) -> [`Mountain`][Mountain] ⛰️ path.
 `Element/Vine/Proto/Vine.proto` declares exactly five generic RPCs (no typed
-per-method handler); `Wind`'s `GrpcChannelClient` selects it only for
+per-method handler); [`Wind`][Wind] 🍃's `GrpcChannelClient` selects it only for
 `Transport=VineGRPC|VineGRPCWeb`, while the Tauri invoke transport stays the
 default:
 
 | RPC          | Direction                 | Trigger         | Purpose                                                        |
 | ------------ | ------------------------- | --------------- | -------------------------------------------------------------- |
-| `Call`       | `Renderer` -> `Mountain`  | Per API call    | Generic request-response (stubs, tiers and routing shared)     |
-| `Notify`     | `Renderer` -> `Mountain`  | State change    | Fire-and-forget notification                                   |
-| `Cancel`     | `Renderer` -> `Mountain`  | User cancels    | Cancel an in-flight request by `RequestIdentifier`             |
-| `OpenStream` | `Renderer` <-> `Mountain` | After connect   | Bidirectional multiplexed `Envelope` channel                   |
-| `Watch`      | `Mountain` -> `Renderer`  | Event subscribe | Server-streaming event subscription; `Method` filters channels |
+| `Call`       | `Renderer` -> [`Mountain`][Mountain] ⛰️  | Per API call    | Generic request-response (stubs, tiers and routing shared)     |
+| `Notify`     | `Renderer` -> [`Mountain`][Mountain] ⛰️  | State change    | Fire-and-forget notification                                   |
+| `Cancel`     | `Renderer` -> [`Mountain`][Mountain] ⛰️  | User cancels    | Cancel an in-flight request by `RequestIdentifier`             |
+| `OpenStream` | `Renderer` <-> [`Mountain`][Mountain] ⛰️ | After connect   | Bidirectional multiplexed `Envelope` channel                   |
+| `Watch`      | [`Mountain`][Mountain] ⛰️ -> `Renderer`  | Event subscribe | Server-streaming event subscription; `Method` filters channels |
 
 ### Message Formats 📦
 
@@ -638,7 +638,7 @@ message CancelOperationRequest {
 message Empty {}
 ```
 
-Common types used across messages:
+[Common][Common] 🧑🏻‍🏭 types used across messages:
 
 ```protobuf
 message Position {
@@ -668,20 +668,20 @@ message Location { /* ... */ }
 
 | Service       | Element    | Port    | Transport |
 | ------------- | ---------- | ------- | --------- |
-| Mountain Vine | `Mountain` | `50051` | TCP       |
-| Cocoon Vine   | `Cocoon`   | `50052` | TCP       |
-| Air Vine      | `Air`      | `50053` | TCP       |
+| [Mountain][Mountain] ⛰️ [Vine][Vine] 🌿 | [`Mountain`][Mountain] | `50051` | TCP       |
+| [Cocoon][Cocoon] 🦋 [Vine][Vine] 🌿   | [`Cocoon`][Cocoon]   | `50052` | TCP       |
+| [Air][Air] 🪁 [Vine][Vine] 🌿      | [`Air`][Air]      | `50053` | TCP       |
 
-Vine's default addresses are loopback (`[::1]:50051`, `[::1]:50052`,
+[Vine][Vine] 🌿's default addresses are loopback (`[::1]:50051`, `[::1]:50052`,
 `[::1]:50053`). Runtime overrides are described in
 [`Element/Vine/Configuration/Source/Library.rs`](https://github.com/CodeEditorLand/Vine/tree/Current/Configuration/Source/Library.rs).
 
 ---
 
-## Grove Extension Protocol (Spine) 🔄
+## [Grove][Grove] 🌳 Extension Protocol (Spine) 🔄
 
-Grove registers itself with `Mountain` over the Spine JSON command channel.
-`Mountain` dispatches the `grove:*` family in
+[Grove][Grove] 🌳 registers itself with [`Mountain`][Mountain] ⛰️ over the Spine JSON command channel.
+[`Mountain`][Mountain] ⛰️ dispatches the `grove:*` family in
 `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/Grove.rs`;
 the registry is in-memory for the process lifetime, with a TTL sweep on the next
 registry command.
@@ -721,10 +721,10 @@ dispatcher.
 
 ### MainContext Relay Routing 🔀
 
-`Cocoon`'s `MainContext` table is all `Relay` (565 methods, 0 `Upstream`, six
+[`Cocoon`][Cocoon] 🦋's `MainContext` table is all `Relay` (565 methods, 0 `Upstream`, six
 authored `Native` bootstrap replies); `Element/Cocoon/Source/Protocol/Relay.ts`
-normalizes shape-aware calls into `Mountain`'s `GenericRequest`/`Track`
-dispatch. `Mountain` routes explicit method names first and falls back to
+normalizes shape-aware calls into [`Mountain`][Mountain] ⛰️'s `GenericRequest`/`Track`
+dispatch. [`Mountain`][Mountain] ⛰️ routes explicit method names first and falls back to
 `Track` for `EffectClaims`-claimed methods (29 domains, 659 claim rows, 388
 `MainThread` claims; all 565 `MainThread` methods covered by 39 explicit
 `GenericRequest` routes + 526 `Track`-claimed).
@@ -735,13 +735,13 @@ dispatch. `Mountain` routes explicit method names first and falls back to
 
 ### Mountain-Cocoon Connection 🔌
 
-**Bootstrap order (critical):** Cocoon's gRPC server (port 50052) binds beside
-the ext-host socket listener before Cocoon attempts to connect to Mountain's
-gRPC server (port 50051). Mountain allows a 30-second connection budget;
-reversing this order causes Mountain to time out before Cocoon is ready to
-accept the handshake. Mountain writes the workspace folders, extensions and
+**Bootstrap order (critical):** [Cocoon][Cocoon] 🦋's gRPC server (port 50052) binds beside
+the ext-host socket listener before [Cocoon][Cocoon] 🦋 attempts to connect to [Mountain][Mountain] ⛰️'s
+gRPC server (port 50051). [Mountain][Mountain] ⛰️ allows a 30-second connection budget;
+reversing this order causes [Mountain][Mountain] ⛰️ to time out before [Cocoon][Cocoon] 🦋 is ready to
+accept the handshake. [Mountain][Mountain] ⛰️ writes the workspace folders, extensions and
 configuration it already knows to `CocoonInitData.json` in its app-data
-directory and passes the path as `LAND_INIT_DATA_FILE`; Cocoon's `BuildInitData`
+directory and passes the path as `LAND_INIT_DATA_FILE`; [Cocoon][Cocoon] 🦋's `BuildInitData`
 uses that file instead of synthesizing empty `InitData` (a missing/unreadable
 file falls back to synthesis).
 
@@ -811,7 +811,7 @@ Normal operation:
 
 ### Heartbeat Protocol 💓
 
-Both `gRPC` connections (`Mountain`-`Cocoon`, `Mountain`-`Air`) implement a
+Both `gRPC` connections ([`Mountain`][Mountain] ⛰️-[`Cocoon`][Cocoon] 🦋, [`Mountain`][Mountain] ⛰️-[`Air`][Air] 🪁) implement a
 health monitoring protocol. Health is tracked via a per-connection
 `ConnectionMetadata` struct in
 `Element/Vine/Configuration/Source/Client/State/Shared.rs`:
@@ -855,10 +855,10 @@ Protocol definitions live in these locations:
 
 | File          | Location                                                                                                                                                                                                                                                        | Purpose                                                                                                                                           |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Vine.proto`  | `Element/Vine/Proto/Vine.proto`                                                                                                                                                                                                                                 | Core `Mountain`<->`Cocoon` and renderer `gRPC` services                                                                                           |
+| `Vine.proto`  | `Element/Vine/Proto/Vine.proto`                                                                                                                                                                                                                                 | Core [`Mountain`][Mountain] ⛰️<->[`Cocoon`][Cocoon] 🦋 and renderer `gRPC` services                                                                                           |
 | `Grove.proto` | `Element/Grove/Proto/Grove.proto`                                                                                                                                                                                                                               | Grove-specific WASM hosting extensions                                                                                                            |
-| Server impl   | `Element/Mountain/Configuration/Source/Vine/`                                                                                                                                                                                                                   | Rust `gRPC` server (`tonic`, consumes Vine stubs; `RendererService` mounted in `Element/Mountain/Configuration/Source/Vine/Server/Initialize.rs`) |
-| Client impl   | `Element/Cocoon/Source/Protocol/Relay.ts`, `Element/Cocoon/Source/Protocol/Server.ts`, `Element/Wind/Source/Service/GrpcChannelClient.ts`                                                                                                                       | TypeScript `gRPC` clients (Cocoon<->Mountain and renderer->Mountain)                                                                              |
+| Server impl   | `Element/Mountain/Configuration/Source/Vine/`                                                                                                                                                                                                                   | Rust `gRPC` server (`tonic`, consumes [Vine][Vine] 🌿 stubs; `RendererService` mounted in `Element/Mountain/Configuration/Source/Vine/Server/Initialize.rs`) |
+| Client impl   | `Element/Cocoon/Source/Protocol/Relay.ts`, `Element/Cocoon/Source/Protocol/Server.ts`, `Element/Wind/Source/Service/GrpcChannelClient.ts`                                                                                                                       | TypeScript `gRPC` clients ([Cocoon][Cocoon] 🦋<->[Mountain][Mountain] ⛰️ and renderer->[Mountain][Mountain])                                                                              |
 | Route record  | `Element/Mountain/Configuration/Source/Route.rs` (mirrored by `Element/Vine/Configuration/Source/Route.rs`, `Element/Wind/Source/Configuration/Route.ts` + `Element/Wind/Source/Configuration/RouteCatalog.ts`, `Element/Cocoon/Source/Configuration/Route.ts`) | Single Route/Variant record and R1-R43 catalog; presets, profiles and overlays preserved                                                          |
 
 ### Code Generation ⚙️
@@ -879,10 +879,10 @@ tonic_prost_build::configure()
 ```
 
 The TypeScript side shares one hand-written generic proto3 codec and gRPC
-framing module, `Element/Wind/Source/Transport/Codec.ts` (imported by Cocoon's
+framing module, `Element/Wind/Source/Transport/Codec.ts` (imported by [Cocoon][Cocoon] 🦋's
 `Element/Cocoon/Source/Protocol/Relay.ts` and
 `Element/Cocoon/Source/Protocol/Server.ts` as
-`@codeeditorland/wind/Target/Transport/Codec.js` and by Wind's
+`@codeeditorland/wind/Target/Transport/Codec.js` and by [Wind][Wind] 🍃's
 `Element/Wind/Source/Service/GrpcChannelClient.ts`); there is no generated
 TypeScript proto tree.
 
@@ -900,7 +900,7 @@ TLS (`MOUNTAIN_ENABLE_TLS`) and `LoopbackOnly=false`.
 | Auth         | Per-session token (`VINE_AUTH_TOKEN` / `x-vine-auth-token` metadata header)                    |
 | Encryption   | Optional on loopback, required on `Remote` routes (`MOUNTAIN_ENABLE_TLS`)                      |
 | Port binding | Loopback (`[::1]`/`127.0.0.1`) unless the route policy allows remote                           |
-| Loopback DNS | Optional `Mist` serves only the explicit `editor.land` zone (`MistDNS=Enabled`); no forwarding |
+| Loopback DNS | Optional [`Mist`][Mist] 🌫️ serves only the explicit `editor.land` zone (`MistDNS=Enabled`); no forwarding |
 | Timeout      | 30-second connect budget and slot-wait ceiling                                                 |
 | Backpressure | `gRPC` flow control + bounded channels                                                         |
 
@@ -923,3 +923,27 @@ TLS (`MOUNTAIN_ENABLE_TLS`) and `LoopbackOnly=false`.
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
 [GitHub Repository](https://github.com/CodeEditorLand/Land) |
 [Report an Issue](https://github.com/CodeEditorLand/Land/issues)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

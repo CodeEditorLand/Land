@@ -602,3 +602,27 @@ digest: `1157053a843b2fa99eb82d1bdc13b903768ad5948ab7a3171c76df3bc1868363`
 | { id: entry.id, title: entry.title } | `entry.group` | - | `vs/sessions/test/browser/sessionActivityBar.test.ts` | 1458 |
 | { id: entry.id, title: entry.title, icon: entry.icon } | `navigation` | `when` | `vs/sessions/contrib/chatWindow/browser/chatWindowActions.ts` | 341 |
 | { id: hideCanvasSession, title: 'Hide Canvas Session' } | - | `SessionItemHasPinnedCanvasContext` | `vs/sessions/contrib/sessions/test/browser/sessionsList.test.ts` | 3679 |
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

@@ -5,7 +5,7 @@ This directory is the generated Cargo profile surface for Land's route profiles.
 ## Authored source
 
 `profiles.toml` is the source of truth for route→compiler-profile pairings. It
-names all 48 reachable route profiles (the 39 literal Mountain table entries
+names all 48 reachable route profiles (the 39 literal [Mountain][Mountain] ⛰️ table entries
 plus the nine configured extras) and selects `dev` or `release` for each. The
 environment for a route profile is not duplicated here: `Maintain Template`
 resolves it from the route table, `.vscode/land-config.json`, and the
@@ -53,7 +53,7 @@ cargo land-production-server
 Each alias selects the generated config, so the compiler profile and the
 resolved environment travel together. The build alias also passes the route's
 real Cargo features (`Route*`, plus `DevLog` for debug profiles). The alias
-builds `Mountain`; Tauri packaging and the non-Rust stages remain in
+builds [`Mountain`][Mountain] ⛰️; Tauri packaging and the non-Rust stages remain in
 `Maintain Build`.
 
 ## Checking without building
@@ -66,7 +66,7 @@ cargo land-check-debug-electron
 cargo land-check-debug-mountain
 ```
 
-`cargo check` runs Mountain's build script and therefore sees the same profile
+`cargo check` runs [Mountain][Mountain] ⛰️'s build script and therefore sees the same profile
 environment and Cargo features. It does not package the application. For a
 direct invocation, pass the features listed in `generated/pairings.toml`:
 
@@ -79,15 +79,15 @@ Route gates are real Cargo features for generated aliases and `Maintain Build`;
 the build script keeps a fallback for an unconfigured direct `cargo build` or
 `cargo check`.
 
-## What still needs Maintain
+## What still needs [Maintain][Maintain] 💪🏻
 
 The generated aliases do not invoke `Maintain.exe`; a clean checkout can run
-`cargo land-debug-electron` without a prebuilt Maintain binary. Cargo still
-compiles the `Maintain` **library** because `Mountain` depends on it and its
-build script calls the Maintain-owned Mountain build transaction.
+`cargo land-debug-electron` without a prebuilt [Maintain][Maintain] 💪🏻 binary. Cargo still
+compiles the [`Maintain`][Maintain] 💪🏻 **library** because [`Mountain`][Mountain] ⛰️ depends on it and its
+build script calls the Maintain-owned [Mountain][Mountain] ⛰️ build transaction.
 
-The full application pipeline is still `Maintain Build` (Wind, Rest, Cocoon,
-Sky, sidecar staging and Tauri packaging). `cargo build` alone builds Rust
+The full application pipeline is still `Maintain Build` ([Wind][Wind] 🍃, [Rest][Rest] ⛱️, [Cocoon][Cocoon] 🦋,
+[Sky][Sky] 🌌, sidecar staging and Tauri packaging). `cargo build` alone builds Rust
 targets, not that pipeline.
 
 ## Two things to know
@@ -100,3 +100,27 @@ targets, not that pipeline.
   overrides such as `TierStorage=Node cargo land-debug-electron`, but a stale
   shell variable can silently win over the generated profile. The generator
   deliberately does not force values.
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker

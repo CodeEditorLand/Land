@@ -1,7 +1,7 @@
 # Production Zero: Tree-Shaking Telemetry
 
 The contract: a `cargo build --release` of any `Rust` Element and an
-`astro build` of `Sky` must contain zero telemetry SDK bytes, no `OTLP`
+`astro build` of [`Sky`][Sky] 🌌 must contain zero telemetry SDK bytes, no `OTLP`
 collector URL, and no `land:` event prefix. Telemetry is `OTLP`-only and dev
 opt-in.
 
@@ -74,7 +74,7 @@ returns early when `Allowed::OTLP::Fn()` is false, before it delegates to
 `Console::Telemetry::Emit::Traces::Span_Gated::Fn`.
 
 `Element/Mountain/Configuration/Source/Diagnostics/Emit/EmissionAllowed.rs`
-repeats the build-constant rule for the `Mountain` macros:
+repeats the build-constant rule for the [`Mountain`][Mountain] ⛰️ macros:
 
 ```rust
 pub(super) fn Fn() -> bool {
@@ -147,7 +147,7 @@ spans on `Configuration().Emit`, so the hook path is silent when the production
 define closes it.
 
 The shared scan has no `cocoon` target; the `NODE_ENV` define and the early
-return are the Cocoon production mechanism, and `Test --Telemetry` covers
+return are the [Cocoon][Cocoon] 🦋 production mechanism, and `Test --Telemetry` covers
 `mountain`, `sky` and `worker`.
 
 ---
@@ -155,7 +155,7 @@ return are the Cocoon production mechanism, and `Test --Telemetry` covers
 ## Astro Gate 📦
 
 `Vite` replaces `import.meta.env.DEV` with `false` for `astro build`. Wrap every
-`Sky` bridge import in the following guard
+[`Sky`][Sky] 🌌 bridge import in the following guard
 (`Element/Sky/Source/Workbench/TelemetryBridge.astro`):
 
 ```astro
@@ -182,7 +182,7 @@ The build defines come from
 `Element/Common/Configuration/Source/Runtime/Build/Define/Table.rs` through
 `ResolveDefines` in `Element/Sky/astro.config.ts`.
 
-Verify after a `Sky` build:
+Verify after a [`Sky`][Sky] 🌌 build:
 
 ```sh
 cargo run -p Maintain -- Test --Telemetry --Target sky
@@ -217,7 +217,7 @@ and the bridge never enters the module graph.
 also return early when `!__DEV__`, when `Emit` is false, or when `Pipe` is
 empty.
 
-Verify after a `Worker` build:
+Verify after a [`Worker`][Worker] 🍩 build:
 
 ```sh
 cargo run -p Maintain -- Test --Telemetry --Target worker
@@ -301,3 +301,27 @@ and JavaScript bundles for forbidden telemetry names.
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
 [GitHub Repository](https://github.com/CodeEditorLand/Land) |
 [Report an Issue](https://github.com/CodeEditorLand/Land/issues)
+
+---
+
+## Reference Links 🔗
+
+[Air]: https://GitHub.Com/CodeEditorLand/Air
+[Cache]: https://GitHub.Com/CodeEditorLand/Cache
+[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
+[Common]: https://GitHub.Com/CodeEditorLand/Common
+[Echo]: https://GitHub.Com/CodeEditorLand/Echo
+[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
+[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
+[Grove]: https://GitHub.Com/CodeEditorLand/Grove
+[Land]: https://GitHub.Com/CodeEditorLand/Land
+[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
+[Mist]: https://GitHub.Com/CodeEditorLand/Mist
+[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
+[Rest]: https://GitHub.Com/CodeEditorLand/Rest
+[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
+[Sky]: https://GitHub.Com/CodeEditorLand/Sky
+[Vine]: https://GitHub.Com/CodeEditorLand/Vine
+[Water]: https://GitHub.Com/CodeEditorLand/Water
+[Wind]: https://GitHub.Com/CodeEditorLand/Wind
+[Worker]: https://GitHub.Com/CodeEditorLand/Worker
