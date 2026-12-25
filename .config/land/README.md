@@ -1,0 +1,54 @@
+# Land build-profile configs
+
+This directory is the generated Cargo profile surface for Land's route profiles.
+
+## Authored source
+
+`profiles.toml` is the source of truth for route→compiler-profile pairings. It
+names all 39 route profiles and selects `dev` or `release` for each. The
+environment for a route profile is not duplicated here: `Maintain Template`
+resolves it from the route table, `.vscode/land-config.json`, and the
+`.env.Land*` files, then writes it into the generated config.
+
+## Generated output
+
+`Maintain Template` writes:
+
+- `generated/profiles/<route>.toml` — one self-contained Cargo config per route
+  profile. It contains `[build] profile = "<compiler>"` and the resolved `[env]`
+  values.
+- `generated/pairings.toml` — the resolved route→compiler→config→alias manifest.
+- `generated/aliases.toml` — the `[alias]` table exported into the root
+  `.cargo/config.toml` through its optional `include`.
+
+The generated files are checked in so a clean checkout has the aliases. Run:
+
+```sh
+cargo run -p Maintain -- Template
+```
+
+Use `--Check` to verify that the generated files are current.
+
+## Building a route profile
+
+From the Land root:
+
+```sh
+cargo land-debug-electron
+cargo land-production-server
+```
+
+Each alias selects the generated config, so the compiler profile and the
+resolved environment travel together. The alias builds `Mountain`; Tauri
+packaging and the non-Rust stages remain in `Maintain Build`.
+
+## Two things to know
+
+- **Do not add `--profile` to an alias invocation.** The alias already selects
+  the compiler profile. An extra `--profile` overrides only the compiler
+  settings while keeping the generated environment, so the two can diverge.
+- **Shell variables win over `[env]`.** Cargo `[env]` does not override an
+  already-exported variable unless `force = true`. That preserves one-off
+  overrides such as `TierStorage=Node cargo land-debug-electron`, but a stale
+  shell variable can silently win over the generated profile. The generator
+  deliberately does not force values.

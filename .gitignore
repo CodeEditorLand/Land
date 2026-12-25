@@ -61,3 +61,6 @@ Thumbs.db
 
 # Generated projection whose rows carry full write sets; unbounded in size
 Shared/Store/Model/Commitlog.md
+
+!.config
+!.config/**/*

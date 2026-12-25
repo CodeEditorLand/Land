@@ -12,6 +12,10 @@
 # Do not set `rustc-wrapper` here: sccache's server can wedge and leave cargo
 # at 0% CPU with sleeping wrappers.
 
+include = [
+	{ path = "../.config/land/generated/aliases.toml", optional = true },
+]
+
 [build]
 target-dir = "Target"
 rustdocflags = ["-Zunstable-options", "--enable-index-page"]
