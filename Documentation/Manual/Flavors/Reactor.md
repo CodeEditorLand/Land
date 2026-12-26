@@ -76,11 +76,11 @@ Maintain Build --Profile debug-bundled --Env CargoFeatures=ReactorBackend
 Maintain Icon --Flavor Reactor
 ```
 
-`Reactor` is a feature overlay, not a tier flavor. It can be combined with `RustOnly`, `NodeFirst`, `Full` and `Bundled`. It enables `ReactorBackend` (all declared `Reactor*` gates, including the `ReactorBuild` build-script lane). `LAND_REACTOR_BUILD=1` is a separate cache/timing switch and does not turn on the gated runtime by itself.
+`Reactor` is a feature overlay, not a tier flavor. It can be combined with `RustOnly`, `NodeFirst`, `Full` and `Bundled`. It enables `ReactorBackend` (all declared `Reactor*` gates, including the `ReactorBuild` build-script lane). `LAND_REACTOR_BUILD` is a separate cache/timing switch (on by default; set `0` to disable) and does not turn on the gated runtime by itself.
 
 ## Operating behavior
 
-`Reactor` is a feature overlay, not a tier-routing or packaging overlay. It sets `CargoFeatures=ReactorBackend`, enabling every declared `Reactor*` Cargo gate: the single-owner state reactors and the completion-driven proactor slices. It includes the build-script lane `ReactorBuild`, but does not by itself turn on the separate `LAND_REACTOR_BUILD=1` caches or timings. The overlay contributes the `Reactor` icon and leaves `Tier*`, `ProductFlavor`, `Pack` and `Boot` unchanged, so it can be combined with `RustOnly`, `NodeFirst`, `Full` and `Bundled`. `RestReactorBuild` is a separate Rest Cargo gate.
+`Reactor` is a feature overlay, not a tier-routing or packaging overlay. It sets `CargoFeatures=ReactorBackend`, enabling every declared `Reactor*` Cargo gate: the single-owner state reactors and the completion-driven proactor slices. It includes the build-script lane `ReactorBuild`; the separate `LAND_REACTOR_BUILD` caches and timings are enabled by default independently of the overlay (set `0` to disable). The overlay contributes the `Reactor` icon and leaves `Tier*`, `ProductFlavor`, `Pack` and `Boot` unchanged, so it can be combined with `RustOnly`, `NodeFirst`, `Full` and `Bundled`. `RestReactorBuild` is a separate Rest Cargo gate.
 
 ## Shells that default to this flavor
 

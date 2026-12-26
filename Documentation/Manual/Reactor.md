@@ -45,7 +45,7 @@ Maintain Icon --Flavor Reactor
 Maintain Manual
 ```
 
-The same identity is selected automatically when a build's `CargoFeatures` names `ReactorBackend`, any `Reactor*` or `Proactor*` gate, or `RestReactorBuild`; an explicit `IconVariant=reactor` also selects it. Reactor features take precedence over the tier or packaging icon because they change what is compiled into the binary. `LAND_REACTOR_BUILD=1` is a separate cache/timing switch for the build system, not a Cargo feature, and does not by itself change the icon.
+The same identity is selected automatically when a build's `CargoFeatures` names `ReactorBackend`, any `Reactor*` or `Proactor*` gate, or `RestReactorBuild`; an explicit `IconVariant=reactor` also selects it. Reactor features take precedence over the tier or packaging icon because they change what is compiled into the binary. `LAND_REACTOR_BUILD` is a separate cache/timing switch for the build system (on by default; set `0` to disable), not a Cargo feature, and does not by itself change the icon.
 
 ## Every base variant
 
@@ -69,7 +69,7 @@ Reactor is orthogonal to the base identity. Every base icon remains unchanged wh
 | `ReactorCommands`, `ReactorBestEffort`, `ReactorRpc`, `ReactorProviders`, other `Reactor*` leaves | Mountain Cargo feature | Compiles one independently testable state-reactor or proactor slice while leaving the legacy path in place when off. |
 | `ReactorBuild` | Mountain Cargo build-script gate | Selects the typed incremental build-script lane; it has no runtime dependency and is already a member of `ReactorBackend`. |
 | `RestReactorBuild` | Rest Cargo feature | Selects Rest's single-parse AST rebase path. It is not a Mountain runtime gate. |
-| `LAND_REACTOR_BUILD=1` | Environment variable | Enables the separate build-system caches and stage timings. It does not turn on any `Reactor*` Cargo gate. |
+| `LAND_REACTOR_BUILD` | Environment variable | Build-system caches and stage timings; enabled by default, set `0`/`false`/`off`/`no`/`disabled` to opt out. It does not turn on any `Reactor*` Cargo gate. |
 
 Reactor gates are off by default and legacy paths remain intact. Do not treat a passing default package matrix as proof that a reactor slice compiled; run the feature-on checks separately. For a focused slice, enable its leaf rather than the umbrella.
 

@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Enabled() -> bool`: true only when `LAND_REACTOR_BUILD=1`; a default
-//!   build never reads or writes the cache.
+//! - `Enabled() -> bool`: true by default; disabled only when
+//!   `LAND_REACTOR_BUILD` is `0`, `false`, `off`, `no` or `disabled`. When
+//!   disabled a build never reads or writes the cache.
 //! - `Context::Of() -> Option<Context>`: resolves the cache directory from
 //!   `LAND_REACTOR_BUILD_CACHE` (absolute, or relative to the workspace root)
 //!   or `<workspace>/Target/build-reactor/emit-cache`; the workspace root is
@@ -212,7 +213,12 @@ fn Env_U64(Name:&str) -> Option<u64> {
 
 /// Whether the reactor build cache is enabled for this process.
 pub(super) fn Enabled() -> bool {
-	std::env::var("LAND_REACTOR_BUILD").ok().as_deref() == Some("1")
+	!std::env::var("LAND_REACTOR_BUILD").ok().is_some_and(|Value| {
+		matches!(
+			Value.trim().to_ascii_lowercase().as_str(),
+			"0" | "false" | "off" | "no" | "disabled"
+		)
+	})
 }
 
 /// Print one emit-cache decision or collection summary when tracing is on.
