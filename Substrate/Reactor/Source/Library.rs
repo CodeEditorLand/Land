@@ -83,6 +83,8 @@ pub mod Schema;
 
 pub mod Conformance;
 
+pub mod Codec;
+
 #[path = "ByteRing.rs"]
 mod ByteRing_Impl;
 

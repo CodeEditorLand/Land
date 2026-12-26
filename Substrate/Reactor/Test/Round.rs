@@ -74,6 +74,9 @@ mod Capability_Plan_Resolves_And_Reports;
 #[path = "Round/Coverage_Classifies_And_Bounds.rs"]
 mod Coverage_Classifies_And_Bounds;
 
+#[path = "Round/Codec_Derives_Shapes_And_Validates.rs"]
+mod Codec_Derives_Shapes_And_Validates;
+
 #[path = "Round/Conformance_Suites_Certify.rs"]
 mod Conformance_Suites_Certify;
 
