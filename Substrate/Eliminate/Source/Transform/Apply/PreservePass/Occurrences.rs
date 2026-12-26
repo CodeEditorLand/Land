@@ -22,6 +22,13 @@ pub(in crate::Transform::Apply) fn Fn(Source:&str, Name:&str) -> usize {
 					Walk(Group.stream(), Name, Count)
 				},
 
+				proc_macro2::TokenTree::Literal(Literal) => {
+					*Count += crate::Transform::Analyze::Count::CountIdentifierInFormatLiteral::Fn(
+						&Literal.to_string(),
+						Name,
+					);
+				},
+
 				_ => {},
 			}
 		}

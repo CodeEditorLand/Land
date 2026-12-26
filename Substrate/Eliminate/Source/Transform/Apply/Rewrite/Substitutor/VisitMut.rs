@@ -386,8 +386,9 @@ impl<'a> VisitMut for Struct<'a> {
 		}
 	}
 
-	// Skip the condition and then-branch of an `if let` whose pattern binds
-	// the target; the else-branch is outside the binding's scope.
+	// Visit the scrutinee of an `if let` in the outer scope, then skip the
+	// then-branch when the pattern binds the target; the else-branch is
+	// outside the binding's scope.
 	fn visit_expr_if_mut(&mut self, Node:&mut syn::ExprIf) {
 		match self.Substituted {
 			true => return,
@@ -395,14 +396,67 @@ impl<'a> VisitMut for Struct<'a> {
 			false => {},
 		}
 
-		match Count::Pat_Binds::In_Expr(&Node.cond, self.Target) {
-			true => {
-				if let Some((_, Alt)) = &mut Node.else_branch {
-					self.visit_expr_mut(&mut **Alt);
+		let Bound = self.visit_condition_mut(&mut Node.cond);
+
+		match self.Substituted {
+			true => return,
+
+			false => {},
+		}
+
+		match Bound {
+			true => {},
+
+			false => self.visit_block_mut(&mut Node.then_branch),
+		}
+
+		match self.Substituted {
+			true => return,
+
+			false => {},
+		}
+
+		if let Some((_, Alt)) = &mut Node.else_branch {
+			self.visit_expr_mut(&mut **Alt);
+		}
+	}
+
+	// Visit a condition in evaluation order. A `let` pattern's own binding
+	// shadows the rest of the chain, but its initialiser is still an outer
+	// read. Returns true when the target became bound in the condition.
+	fn visit_condition_mut(&mut self, E:&mut syn::Expr) -> bool {
+		match E {
+			syn::Expr::Let(Let) => {
+				self.visit_expr_mut(&mut Let.expr);
+
+				Count::Pat_Binds::Fn(&Let.pat, self.Target)
+			},
+
+			syn::Expr::Binary(Binary)
+				if matches!(Binary.op, syn::BinOp::And(_)) =>
+			{
+				let Bound = self.visit_condition_mut(&mut Binary.left);
+
+				match (Bound, self.Substituted) {
+					(true, _) => true,
+
+					(false, false) => {
+						self.visit_condition_mut(&mut Binary.right)
+					},
+
+					(false, true) => false,
 				}
 			},
 
-			false => visit_mut::visit_expr_if_mut(self, Node),
+			syn::Expr::Paren(Inner) => {
+				self.visit_condition_mut(&mut Inner.expr)
+			},
+
+			_ => {
+				self.visit_expr_mut(E);
+
+				false
+			},
 		}
 	}
 
@@ -422,7 +476,8 @@ impl<'a> VisitMut for Struct<'a> {
 		}
 	}
 
-	// Skip a `while let` whose condition pattern binds the target.
+	// Visit the scrutinee of a `while let` in the outer scope and skip the
+	// loop body when the pattern binds the target.
 	fn visit_expr_while_mut(&mut self, Node:&mut syn::ExprWhile) {
 		match self.Substituted {
 			true => return,
@@ -430,10 +485,14 @@ impl<'a> VisitMut for Struct<'a> {
 			false => {},
 		}
 
-		match Count::Pat_Binds::In_Expr(&Node.cond, self.Target) {
-			true => {},
+		let Bound = self.visit_condition_mut(&mut Node.cond);
 
-			false => visit_mut::visit_expr_while_mut(self, Node),
+		match (Bound, self.Substituted) {
+			(true, _) => {},
+
+			(false, true) => {},
+
+			(false, false) => self.visit_block_mut(&mut Node.body),
 		}
 	}
 

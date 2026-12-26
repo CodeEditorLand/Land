@@ -38,10 +38,28 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 	}
 
 	// Arithmetic operands read or borrow; with `SkipOperators` they do not
-	// count as moves.
+	// count as moves. Assignments are never skipped: their place is borrowed
+	// or mutated, which still consumes the previous access.
 	fn visit_expr_binary(&mut self, Node:&'ast syn::ExprBinary) {
 		match self.SkipOperators {
-			true => {},
+			true => {
+				match Node.op {
+					syn::BinOp::AddAssign(_)
+					| syn::BinOp::SubAssign(_)
+					| syn::BinOp::MulAssign(_)
+					| syn::BinOp::DivAssign(_)
+					| syn::BinOp::RemAssign(_)
+					| syn::BinOp::BitXorAssign(_)
+					| syn::BinOp::BitAndAssign(_)
+					| syn::BinOp::BitOrAssign(_)
+					| syn::BinOp::ShlAssign(_)
+					| syn::BinOp::ShrAssign(_) => {
+						syn::visit::visit_expr_binary(self, Node);
+					},
+
+					_ => {},
+				}
+			},
 
 			false => syn::visit::visit_expr_binary(self, Node),
 		}
@@ -84,6 +102,44 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 
 				for Argument in &Node.args {
 					self.visit_expr(Argument);
+				}
+			},
+		}
+	}
+
+	// A macro's token stream is opaque to the AST visitor, but a free name
+	// mentioned there may be moved, borrowed or mutated by the expansion.
+	// Treat every mention as a by-value use so an initialiser reading that
+	// name is never moved across the macro.
+	fn visit_expr_macro(&mut self, Node:&'ast syn::ExprMacro) {
+		match self.Found {
+			true => {},
+
+			false => {
+				match crate::Transform::Analyze::Count::CountIdentifiersInTokenStream::Fn(
+					&Node.mac.tokens,
+					self.Target,
+				) {
+					0 => {},
+
+					_ => self.Found = true,
+				}
+			},
+		}
+	}
+
+	fn visit_stmt_macro(&mut self, Node:&'ast syn::StmtMacro) {
+		match self.Found {
+			true => {},
+
+			false => {
+				match crate::Transform::Analyze::Count::CountIdentifiersInTokenStream::Fn(
+					&Node.mac.tokens,
+					self.Target,
+				) {
+					0 => {},
+
+					_ => self.Found = true,
 				}
 			},
 		}

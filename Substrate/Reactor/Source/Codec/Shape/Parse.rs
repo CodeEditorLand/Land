@@ -78,6 +78,7 @@ fn Parse_At(Text:&str, Depth:usize) -> Shape {
 				.iter()
 				.map(|Part| Parse_At(Part, Depth + 1))
 				.collect();
+
 			Eliminated
 		});
 	}
@@ -103,6 +104,7 @@ fn Parse_At(Text:&str, Depth:usize) -> Shape {
 				.iter()
 				.map(|Part| Parse_At(Part, Depth + 1))
 				.collect();
+
 			Eliminated
 		});
 	}

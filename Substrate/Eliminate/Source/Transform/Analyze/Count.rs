@@ -167,9 +167,9 @@ pub mod Block_Shadows;
 
 pub mod Closure_Shadows;
 
-mod CountIdentifierInFormatLiteral;
+pub(crate) mod CountIdentifierInFormatLiteral;
 
-mod CountIdentifiersInTokenStream;
+pub(crate) mod CountIdentifiersInTokenStream;
 
 mod ExprCounter;
 

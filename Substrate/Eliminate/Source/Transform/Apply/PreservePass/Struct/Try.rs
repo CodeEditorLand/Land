@@ -88,8 +88,8 @@ impl<'a> Struct<'a> {
 						let TypeText = self.Working.get(TypeStart..TypeEnd)?;
 
 						format!(
-							"{{ let Eliminated: {TypeText} = {InitText}; \
-							 Eliminated }}"
+							"({{ let Eliminated: {TypeText} = {InitText}; \
+							 Eliminated }})"
 						)
 					},
 

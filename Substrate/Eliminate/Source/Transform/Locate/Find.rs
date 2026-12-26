@@ -64,6 +64,11 @@ pub struct Struct {
 	/// The last path segment of the macro whose token stream holds the read,
 	/// when `Macro` is true.
 	pub MacroPath:Option<String>,
+
+	/// True when the macro token stream has an identifier or named format
+	/// capture before the read: an impure initialiser moved to this read
+	/// would then be evaluated after that earlier token.
+	pub MacroPrefix:bool,
 }
 
 pub mod Fn;

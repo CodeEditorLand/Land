@@ -23,6 +23,8 @@ impl<'a, 'ast> Visit<'ast> for Struct<'a> {
 
 											Macro:false,
 
+											MacroPrefix:false,
+
 											MacroPath:None,
 
 											Shorthand:false,
@@ -304,6 +306,8 @@ impl<'a, 'ast> Visit<'ast> for Struct<'a> {
 
 									Macro:false,
 
+									MacroPrefix:false,
+
 									MacroPath:None,
 
 									Shorthand:true,
@@ -383,7 +387,8 @@ impl<'a, 'ast> Visit<'ast> for Struct<'a> {
 	}
 
 	/// An `if let` condition whose pattern binds the target shadows the
-	/// then-branch; the else-branch is outside the binding's scope.
+	/// then-branch; the scrutinee is still evaluated in the outer scope and
+	/// the else-branch is outside the binding's scope.
 	fn visit_expr_if(&mut self, Node:&'ast syn::ExprIf) {
 		match self.Found {
 			Some(_) => return,
@@ -391,14 +396,63 @@ impl<'a, 'ast> Visit<'ast> for Struct<'a> {
 			None => {},
 		}
 
-		match Count::Pat_Binds::In_Expr(&Node.cond, self.Target) {
-			true => {
-				if let Some((_, Alt)) = &Node.else_branch {
-					self.visit_expr(&**Alt);
+		let Bound = self.visit_condition(&Node.cond);
+
+		match self.Found {
+			Some(_) => return,
+
+			None => {},
+		}
+
+		match Bound {
+			true => {},
+
+			false => self.visit_block(&Node.then_branch),
+		}
+
+		match self.Found {
+			Some(_) => return,
+
+			None => {},
+		}
+
+		if let Some((_, Alt)) = &Node.else_branch {
+			self.visit_expr(&**Alt);
+		}
+	}
+
+	/// Visit a condition in evaluation order. A `let` pattern's own binding
+	/// shadows the rest of the chain, but its initialiser is still an outer
+	/// read. Returns true when the target became bound in the condition.
+	fn visit_condition(&mut self, E:&'ast syn::Expr) -> bool {
+		match E {
+			syn::Expr::Let(Let) => {
+				self.visit_expr(&Let.expr);
+
+				Count::Pat_Binds::Fn(&Let.pat, self.Target)
+			},
+
+			syn::Expr::Binary(Binary)
+				if matches!(Binary.op, syn::BinOp::And(_)) =>
+			{
+				let Bound = self.visit_condition(&Binary.left);
+
+				match (Bound, self.Found.is_some()) {
+					(true, _) => true,
+
+					(false, false) => self.visit_condition(&Binary.right),
+
+					(false, true) => false,
 				}
 			},
 
-			false => visit::visit_expr_if(self, Node),
+			syn::Expr::Paren(Inner) => self.visit_condition(&Inner.expr),
+
+			_ => {
+				self.visit_expr(E);
+
+				false
+			},
 		}
 	}
 
@@ -419,7 +473,8 @@ impl<'a, 'ast> Visit<'ast> for Struct<'a> {
 	}
 
 	/// A `while let` condition whose pattern binds the target shadows the
-	/// condition and the loop body.
+	/// rest of the condition and the loop body; the scrutinee is still
+	/// evaluated in the outer scope.
 	fn visit_expr_while(&mut self, Node:&'ast syn::ExprWhile) {
 		match self.Found {
 			Some(_) => return,
@@ -427,10 +482,14 @@ impl<'a, 'ast> Visit<'ast> for Struct<'a> {
 			None => {},
 		}
 
-		match Count::Pat_Binds::In_Expr(&Node.cond, self.Target) {
-			true => {},
+		let Bound = self.visit_condition(&Node.cond);
 
-			false => visit::visit_expr_while(self, Node),
+		match (Bound, self.Found.is_some()) {
+			(true, _) => {},
+
+			(false, true) => {},
+
+			(false, false) => self.visit_block(&Node.body),
 		}
 	}
 

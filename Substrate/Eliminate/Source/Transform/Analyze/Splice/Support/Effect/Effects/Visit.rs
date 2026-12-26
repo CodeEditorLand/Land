@@ -14,6 +14,12 @@ impl<'ast> Visit<'ast> for Struct {
 			false => visit::visit_expr(self, Node),
 		}
 	}
+
+	/// A statement macro expands to arbitrary code and can move or mutate a
+	/// free variable, so no impure initialiser may cross it.
+	fn visit_stmt_macro(&mut self, _Node:&'ast syn::StmtMacro) {
+		self.Found = true;
+	}
 }
 
 use syn::{

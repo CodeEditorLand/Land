@@ -5,6 +5,18 @@ impl<'a> Struct<'a> {
 	/// token is replaced by the initialiser, and a `{Name}` format capture
 	/// inside a string literal is renamed to a plain path or literal.
 	pub(super) fn Search_Tokens(&mut self, Tokens:&TokenStream) -> bool {
+		let mut Prefix = false;
+
+		self.Search_Tokens_With(Tokens, &mut Prefix)
+	}
+
+	/// Search `Tokens`, recording in `Prefix` whether any value-bearing token
+	/// was seen before the read.
+	fn Search_Tokens_With(
+		&mut self,
+		Tokens:&TokenStream,
+		Prefix:&mut bool,
+	) -> bool {
 		let Trees:Vec<TokenTree> = Tokens.clone().into_iter().collect();
 
 		for (Index, Tree) in Trees.iter().enumerate() {
@@ -19,6 +31,8 @@ impl<'a> Struct<'a> {
 
 								Macro:true,
 
+								MacroPrefix:*Prefix,
+
 								MacroPath:self.MacroName.clone(),
 
 								Shorthand:false,
@@ -31,12 +45,12 @@ impl<'a> Struct<'a> {
 							return true;
 						},
 
-						false => {},
+						false => *Prefix = true,
 					}
 				},
 
 				TokenTree::Group(Group) => {
-					match self.Search_Tokens(&Group.stream()) {
+					match self.Search_Tokens_With(&Group.stream(), Prefix) {
 						true => return true,
 
 						false => {},
@@ -68,6 +82,8 @@ impl<'a> Struct<'a> {
 
 										Macro:true,
 
+										MacroPrefix:*Prefix,
+
 										MacroPath:self.MacroName.clone(),
 
 										Shorthand:false,
@@ -84,7 +100,13 @@ impl<'a> Struct<'a> {
 							}
 						},
 
-						false => {},
+						false => {
+							match HasNamedCapture(&Literal.to_string()) {
+								true => *Prefix = true,
+
+								false => {},
+							}
+						},
 					}
 				},
 
@@ -94,6 +116,43 @@ impl<'a> Struct<'a> {
 
 		false
 	}
+}
+
+/// Whether a literal contains a named `{Name}` format capture.
+fn HasNamedCapture(Literal:&str) -> bool {
+	let Chars:Vec<char> = Literal.chars().collect();
+
+	let mut Position = 0usize;
+
+	while Position < Chars.len() {
+		match Chars[Position] {
+			'{' => {
+				match Chars.get(Position + 1) {
+					Some('{') => {
+						Position += 2;
+
+						continue;
+					},
+
+					Some(Next) => {
+						match Next.is_alphabetic() || *Next == '_' {
+							true => return true,
+
+							false => {},
+						}
+					},
+
+					None => {},
+				}
+
+				Position += 1;
+			},
+
+			_ => Position += 1,
+		}
+	}
+
+	false
 }
 
 use proc_macro2::{TokenStream, TokenTree};

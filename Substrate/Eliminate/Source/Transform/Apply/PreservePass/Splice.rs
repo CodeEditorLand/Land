@@ -25,7 +25,7 @@ pub(super) fn Fn(
 	let TypeText = Working.get(TypeStart..TypeEnd)?;
 
 	let Core =
-		format!("{{ let Eliminated: {TypeText} = {InitText}; Eliminated }}");
+		format!("({{ let Eliminated: {TypeText} = {InitText}; Eliminated }})");
 
 	let Replacement = match Found.Literal {
 		true => {

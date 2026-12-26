@@ -1,60 +1,59 @@
 //! # Eliminate::Transform::Analyze::Count::CountIdentifierInFormatLiteral: implicit format captures
 
 /// Count the implicit `{Target}` captures inside one format literal.
-pub(super) fn Fn(Literal:&str, Target:&str) -> usize {
-	match Literal.starts_with('"') || Literal.starts_with('r') {
-		true => {},
+///
+/// Braces are scanned left to right so `{{` escapes consume both characters:
+/// `{{{{{Key}}}}}` is two literal braces followed by a real `{Key}` capture,
+/// even though the capture's opening brace is immediately preceded by `{`.
+pub(crate) fn Fn(Literal:&str, Target:&str) -> usize {
+	let Chars:Vec<char> = Literal.chars().collect();
 
-		false => return 0,
-	}
-
-	let Inner:&str = match Literal.starts_with('"') {
-		true => &Literal[1..Literal.len().saturating_sub(1)],
-
-		false => Literal,
-	};
-
-	let SearchFor = format!("{{{Target}");
-
-	let mut Count = 0;
-
-	let Bytes = Inner.as_bytes();
-
-	let Pattern = SearchFor.as_bytes();
+	let mut Count = 0usize;
 
 	let mut Position = 0usize;
 
-	while Position + Pattern.len() <= Bytes.len() {
-		match Bytes[Position..].starts_with(Pattern) {
-			true => {
-				match Position > 0 && Bytes[Position - 1] == b'{' {
-					true => {},
+	while Position < Chars.len() {
+		match Chars[Position] {
+			'{' => {
+				match Chars.get(Position + 1) {
+					Some('{') => {
+						Position += 2;
 
-					false => {
-						let After = &Bytes[Position + Pattern.len()..];
+						continue;
+					},
 
-						match After.first() {
-							Some(Next) => {
-								match *Next == b'}'
-									|| *Next == b':'
-									|| *Next == b'!'
-								{
-									true => Count += 1,
+					_ => {},
+				}
 
-									false => {},
-								}
-							},
+				let mut End = Position + 1;
 
-							None => {},
+				let mut Name = String::new();
+
+				while End < Chars.len()
+					&& (Chars[End].is_alphanumeric() || Chars[End] == '_')
+				{
+					Name.push(Chars[End]);
+
+					End += 1;
+				}
+
+				match Name == Target {
+					true => {
+						match Chars.get(End) {
+							Some('}') | Some(':') | Some('!') => Count += 1,
+
+							_ => {},
 						}
 					},
+
+					false => {},
 				}
+
+				Position = End.max(Position + 1);
 			},
 
-			false => {},
+			_ => Position += 1,
 		}
-
-		Position += 1;
 	}
 
 	Count

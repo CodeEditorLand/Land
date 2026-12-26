@@ -66,6 +66,7 @@ pub fn Describe(This:&Shape) -> String {
 					.iter()
 					.map(|Member| Describe_Member(Member))
 					.collect();
+
 				Eliminated
 			}
 			.join(" | ")
@@ -77,6 +78,7 @@ pub fn Describe(This:&Shape) -> String {
 					.iter()
 					.map(|Member| Describe_Member(Member))
 					.collect();
+
 				Eliminated
 			}
 			.join(" & ")

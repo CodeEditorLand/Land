@@ -22,9 +22,6 @@ rustdocflags = ["-Zunstable-options", "--enable-index-page"]
 jobs = 8
 
 [env]
-# Incremental compilation is on everywhere by default. Set CARGO_INCREMENTAL=0
-# in the calling shell to opt out for one build.
-CARGO_INCREMENTAL = "1"
 # Content-addressed build caches and stage timings default on. Set
 # LAND_REACTOR_BUILD=0 in the calling shell to opt out.
 LAND_REACTOR_BUILD = "1"
@@ -59,16 +56,19 @@ debug = 0
 strip = "debuginfo"
 panic = "abort"
 
-# Dev dependencies: dev-default optimisation (0); incremental state follows
-# the global CARGO_INCREMENTAL setting. Each Element names its hot crates at
+# Dev dependencies: dev-default optimisation (0) and no incremental state.
+# Keeping incremental compilation limited to the workspace's own dev crates
+# bounds disk use; dependencies would otherwise write tens of gigabytes of
+# per-crate incremental state. Each Element names its hot crates at
 # `opt-level = 3` below; everything else stays at this fast default.
 [profile.dev.package."*"]
 opt-level = 0
+incremental = false
 
 [profile.release]
 opt-level = 3
 codegen-units = 1
-incremental = true
+incremental = false
 debug = false
 # `lto = true` is fat LTO; it ICEd on rustc 1.102.0-nightly (e25a27c33) in
 # rustc_codegen_llvm::back::lto::thin_lto - set false if it returns.

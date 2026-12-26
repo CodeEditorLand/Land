@@ -1,7 +1,7 @@
 //! # Eliminate::Transform::Analyze::Count::CountIdentifiersInTokenStream: count a macro token stream
 
 /// Count the identifiers in a macro's token stream, descending into groups.
-pub(super) fn Fn(Tokens:&TokenStream, Target:&str) -> usize {
+pub(crate) fn Fn(Tokens:&TokenStream, Target:&str) -> usize {
 	let mut Count = 0;
 
 	for Tree in Tokens.clone() {

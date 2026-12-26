@@ -1,8 +1,9 @@
 //! # Eliminate::Transform::Analyze::Splice::Support::Effect::Effectful: whether an expression can act
 
 /// Whether evaluating the expression can have an observable effect or control
-/// flow; a call to an allowlisted pure method or an expression macro is
-/// treated as effect-free.
+/// flow; a call to an allowlisted pure method is treated as effect-free, while
+/// every macro invocation and assignment is treated as effectful because its
+/// expansion or place evaluation can read, borrow or move a value.
 pub(in super::super::super) fn Fn(E:&Expr) -> bool {
 	match E {
 		Expr::Call(_)
@@ -25,13 +26,22 @@ pub(in super::super::super) fn Fn(E:&Expr) -> bool {
 
 		Expr::MethodCall(Call) => !PureMethod::Fn(&Call.method.to_string()),
 
-		Expr::Macro(Mac) => {
-			!Mac.mac
-				.path
-				.segments
-				.last()
-				.map(|Each| MacroAllowed::Fn(&Each.ident.to_string()))
-				.unwrap_or(false)
+		Expr::Macro(_) => true,
+
+		Expr::Binary(Binary) => {
+			matches!(
+				Binary.op,
+				syn::BinOp::AddAssign(_)
+					| syn::BinOp::SubAssign(_)
+					| syn::BinOp::MulAssign(_)
+					| syn::BinOp::DivAssign(_)
+					| syn::BinOp::RemAssign(_)
+					| syn::BinOp::BitXorAssign(_)
+					| syn::BinOp::BitAndAssign(_)
+					| syn::BinOp::BitOrAssign(_)
+					| syn::BinOp::ShlAssign(_)
+					| syn::BinOp::ShrAssign(_)
+			)
 		},
 
 		_ => false,
@@ -40,4 +50,4 @@ pub(in super::super::super) fn Fn(E:&Expr) -> bool {
 
 use syn::Expr;
 
-use super::{super::super::PureMethod, MacroAllowed};
+use super::super::super::PureMethod;

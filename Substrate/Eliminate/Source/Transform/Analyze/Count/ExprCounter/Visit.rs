@@ -116,16 +116,52 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 	}
 
 	/// An `if let` condition whose pattern binds the target shadows the
-	/// then-branch; the else-branch is outside the binding's scope.
+	/// then-branch; the scrutinee is still evaluated in the outer scope and
+	/// the else-branch is outside the binding's scope.
 	fn visit_expr_if(&mut self, Node:&'ast syn::ExprIf) {
-		match super::super::Pat_Binds::In_Expr(&Node.cond, self.Target) {
-			true => {
-				if let Some((_, Alt)) = &Node.else_branch {
-					self.visit_expr(&**Alt);
+		let Bound = self.visit_condition(&Node.cond);
+
+		match Bound {
+			true => {},
+
+			false => self.visit_block(&Node.then_branch),
+		}
+
+		if let Some((_, Alt)) = &Node.else_branch {
+			self.visit_expr(&**Alt);
+		}
+	}
+
+	/// Visit a condition in evaluation order. A `let` pattern's own binding
+	/// shadows the rest of the chain, but its initialiser is still an outer
+	/// read. Returns true when the target became bound in the condition.
+	fn visit_condition(&mut self, E:&'ast syn::Expr) -> bool {
+		match E {
+			syn::Expr::Let(Let) => {
+				self.visit_expr(&Let.expr);
+
+				super::super::Pat_Binds::Fn(&Let.pat, self.Target)
+			},
+
+			syn::Expr::Binary(Binary)
+				if matches!(Binary.op, syn::BinOp::And(_)) =>
+			{
+				let Bound = self.visit_condition(&Binary.left);
+
+				match Bound {
+					true => true,
+
+					false => self.visit_condition(&Binary.right),
 				}
 			},
 
-			false => visit::visit_expr_if(self, Node),
+			syn::Expr::Paren(Inner) => self.visit_condition(&Inner.expr),
+
+			_ => {
+				self.visit_expr(E);
+
+				false
+			},
 		}
 	}
 
@@ -192,21 +228,22 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 	}
 
 	/// A `while let` condition whose pattern binds the target shadows the
-	/// condition and the loop body.
+	/// rest of the condition and the loop body; the scrutinee is an outer
+	/// read and is still evaluated on every iteration.
 	fn visit_expr_while(&mut self, Node:&'ast syn::ExprWhile) {
-		match super::super::Pat_Binds::In_Expr(&Node.cond, self.Target) {
+		let Saved = self.InsideLoop;
+
+		self.InsideLoop = true;
+
+		let Bound = self.visit_condition(&Node.cond);
+
+		match Bound {
 			true => {},
 
-			false => {
-				let Saved = self.InsideLoop;
-
-				self.InsideLoop = true;
-
-				visit::visit_expr_while(self, Node);
-
-				self.InsideLoop = Saved;
-			},
+			false => self.visit_block(&Node.body),
 		}
+
+		self.InsideLoop = Saved;
 	}
 
 	fn visit_expr_loop(&mut self, Node:&'ast syn::ExprLoop) {

@@ -140,7 +140,7 @@ mod Tests {
 		assert_eq!(
 			Fn("const N: usize = 5;\n\nfn f() {\n	g(N);\n}\n", &Options::Struct::Default()).expect("transform"),
 
-			Some("\nfn f() {\n	g({ let Eliminated: usize = 5; Eliminated });\n}\n".to_string())
+			Some("\nfn f() {\n	g(({ let Eliminated: usize = 5; Eliminated }));\n}\n".to_string())
 		);
 	}
 

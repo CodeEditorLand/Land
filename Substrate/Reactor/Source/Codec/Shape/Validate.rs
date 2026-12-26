@@ -357,6 +357,7 @@ fn Quote_Short(Text:&str) -> String {
 	for (Count, Character) in Text.chars().enumerate() {
 		if Count >= {
 			let Eliminated:usize = 32;
+
 			Eliminated
 		} {
 			Out.push_str("...");

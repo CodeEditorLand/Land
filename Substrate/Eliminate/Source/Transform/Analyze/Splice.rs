@@ -75,6 +75,7 @@ pub fn Fn(
 						.map(Support::Effect::MacroAllowed::Fn)
 						.unwrap_or(false)
 						&& First
+						&& !Found.MacroPrefix
 					{
 						true => {},
 
