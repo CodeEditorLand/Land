@@ -16,6 +16,8 @@ No flavor overlay; the base `.env.Land` tiers and the selected shell's default f
 
 This flavor uses the **Default** icon (`default`). It is the default for 2 shell entries and is included in the shell default of 1 profile entries. The overlay and resolved tier tables below show exactly what changes.
 
+The `Reactor` feature overlay can be layered with `Default`: add `--Flavor Reactor` (or pass `--Env CargoFeatures=ReactorBackend`). The resolved icon becomes **Reactor** (`reactor`) without changing the base tier routing. See [Reactor and Proactor cores](../Reactor.md).
+
 No `.env.Land.*` overlay file is applied. The base environment and the shell's default flavors decide the result.
 
 | Key | Value |

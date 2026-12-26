@@ -16,6 +16,8 @@ Reactor/Proactor core overlay: enables Mountain's opt-in ReactorBackend umbrella
 
 This flavor uses the **Reactor** icon (`reactor`). It is the default for 0 shell entries and is included in the shell default of 0 profile entries. The overlay and resolved environment tables below show exactly what changes. The dedicated [Reactor and Proactor cores](../Reactor.md) page explains both execution roles, the Cargo gates, and the icon source.
 
+This is the Reactor feature overlay itself. It composes with every base identity: Default, RustOnly, NodeFirst, Full, Bundled, Embedded and Minimal. When enabled, the resolved icon is **Reactor** (`reactor`) while the base tier and packaging behavior stay unchanged. See [Reactor and Proactor cores](../Reactor.md) for the full compatibility matrix.
+
 | Overlay key | Value |
 | --- | --- |
 | `CargoFeatures` | `ReactorBackend` |

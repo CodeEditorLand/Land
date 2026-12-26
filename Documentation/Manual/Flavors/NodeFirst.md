@@ -16,6 +16,8 @@ Node-first tier routing: every subsystem routes to Cocoon's Node.js waterfall.
 
 This flavor uses the **NodeFirst** icon (`nodefirst`). It is the default for 1 shell entries and is included in the shell default of 4 profile entries. The overlay and resolved tier tables below show exactly what changes.
 
+`Reactor` is orthogonal to `NodeFirst` and can be layered with it as `NodeFirst+Reactor` (for example `--Flavor NodeFirst+Reactor`). The tier or packaging behavior of `NodeFirst` stays in effect, while the resolved icon becomes **Reactor** (`reactor`). See [Reactor and Proactor cores](../Reactor.md).
+
 | Overlay key | Value |
 | --- | --- |
 | `ProductFlavor` | `INTNNNNNNN` |

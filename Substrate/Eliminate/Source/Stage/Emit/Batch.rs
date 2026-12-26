@@ -36,9 +36,11 @@
 //!   two different spellings that resolve to one file through a link or a
 //!   different working directory are not detected.
 //! - The registry settlement fixed point (`Constructive::Registry::Fixpoint::
-//!   Settle`) routes its settled template writes through `Fn`, so a build with
+//!   Settle`) routes both its settled template writes (`Generated/`) and its
+//!   expanded target writes (`OUT_DIR/Expanded/`) through `Fn`, so a build with
 //!   `LAND_REACTOR_BUILD_PARALLEL` greater than one emits those independent
-//!   files concurrently; its expanded forms (`Write_Target`) stay sequential.
+//!   files concurrently while duplicate target names still fall back to
+//!   sequential input order.
 //!
 //! Because: generated registries and model files are independent per output
 //! path, and their inlining/formatting/writing is CPU and I/O bound; a bounded

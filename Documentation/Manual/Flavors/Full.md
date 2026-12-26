@@ -16,6 +16,8 @@ Hybrid routing: Rust where it exists, NodeDeferred IPC, Tasks/Auth on Node, and 
 
 This flavor uses the **Full** icon (`full`). It is the default for 5 shell entries and is included in the shell default of 22 profile entries. The overlay and resolved tier tables below show exactly what changes.
 
+`Reactor` is orthogonal to `Full` and can be layered with it as `Full+Reactor` (for example `--Flavor Full+Reactor`). The tier or packaging behavior of `Full` stays in effect, while the resolved icon becomes **Reactor** (`reactor`). See [Reactor and Proactor cores](../Reactor.md).
+
 | Overlay key | Value |
 | --- | --- |
 | `ProductFlavor` | `IFTNMMMMMM` |

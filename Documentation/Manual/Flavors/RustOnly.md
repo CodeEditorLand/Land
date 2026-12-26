@@ -16,6 +16,8 @@ Rust-native tier routing: every subsystem routes to Mountain, with no Node fallb
 
 This flavor uses the **RustOnly** icon (`rustonly`). It is the default for 2 shell entries and is included in the shell default of 21 profile entries. The overlay and resolved tier tables below show exactly what changes.
 
+`Reactor` is orthogonal to `RustOnly` and can be layered with it as `RustOnly+Reactor` (for example `--Flavor RustOnly+Reactor`). The tier or packaging behavior of `RustOnly` stays in effect, while the resolved icon becomes **Reactor** (`reactor`). See [Reactor and Proactor cores](../Reactor.md).
+
 | Overlay key | Value |
 | --- | --- |
 | `ProductFlavor` | `IWTAMMMMMM` |

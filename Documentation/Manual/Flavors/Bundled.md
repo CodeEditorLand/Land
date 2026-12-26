@@ -16,6 +16,8 @@ Packaging overlay: selects bundled workbench assets and boot; usually combined w
 
 This flavor uses the **Bundled** icon (`bundled`). It is the default for 4 shell entries and is included in the shell default of 20 profile entries. The overlay and resolved tier tables below show exactly what changes.
 
+`Reactor` is orthogonal to `Bundled` and can be layered with it as `Bundled+Reactor` (for example `--Flavor Bundled+Reactor`). The tier or packaging behavior of `Bundled` stays in effect, while the resolved icon becomes **Reactor** (`reactor`). See [Reactor and Proactor cores](../Reactor.md).
+
 | Overlay key | Value |
 | --- | --- |
 | `Boot` | `false` |

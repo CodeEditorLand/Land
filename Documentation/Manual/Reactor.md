@@ -24,11 +24,11 @@ The resolved icon is **Reactor** (`reactor`) with accent `#06B6D4`, generated fr
 | --- | --- | --- | --- | --- | --- |
 | <img src="Assets/Icons/reactor/icon.png" width="48" height="48" alt="Reactor icon" /> | `reactor` | Reactor | `#06B6D4` | `Element/Mountain/app-icon-reactor.svg` | [icon.png](Assets/Icons/reactor/icon.png) |
 
-The source is `Element/Mountain/app-icon-reactor.svg`. It keeps the two rounded rectangles from `Element/Mountain/app-icon.svg` and wraps them in a thick segmented reticle ring with four cardinal crosshair ticks. The variant accent colors the top rectangle and reticle; the lower rectangle keeps the template's translucent mark recipe. `Maintain Icon --Flavor Reactor` renders the desktop set, and `Maintain Manual` publishes the copy under `Documentation/Manual/Assets/Icons/reactor/`.
+The source is `Element/Mountain/app-icon-reactor.svg`. It keeps the two rounded rectangles from `Element/Mountain/app-icon.svg` at their original template scale and places three equal thick arcs of a larger radius-720 circle behind them. The arcs have flat butt caps and no straight crosshair lines; with the 112-unit stroke their outer diameter is 1552 units, leaving 164 units to each canvas edge. A knockout mask removes the arcs inside a 56-unit outline clearance around each rectangle, so the rectangles cut cleanly through the arcs as they pass in front and never show cyan through their translucent fills. The variant accent colors the top rectangle and arcs; the lower rectangle keeps the template's translucent mark recipe. `Maintain Icon --Flavor Reactor` renders the desktop set, and `Maintain Manual` publishes the copy under `Documentation/Manual/Assets/Icons/reactor/`.
 
 ## Select a reactor build
 
-The `Reactor` flavor is a feature overlay, not a tier-routing flavor. It writes `CargoFeatures=ReactorBackend` through `.env.Land.Reactor` and can be combined with `RustOnly`, `NodeFirst`, `Full` and `Bundled`. The resolved icon is **Reactor** (`reactor`) with accent `#06B6D4`. See [Reactor](Flavors/Reactor.md) for the generated overlay details.
+The `Reactor` flavor is a feature overlay, not a tier-routing flavor. It writes `CargoFeatures=ReactorBackend` through `.env.Land.Reactor` and can be combined with `RustOnly`, `NodeFirst`, `Full` and `Bundled`; `Embedded` and `Minimal` compose through the same Cargo features, and `Default` works with the overlay alone. The resolved icon is **Reactor** (`reactor`) with accent `#06B6D4`. See [Reactor](Flavors/Reactor.md) for the generated overlay details.
 
 ```sh
 # Tier flavor + Reactor feature overlay
@@ -46,6 +46,20 @@ Maintain Manual
 ```
 
 The same identity is selected automatically when a build's `CargoFeatures` names `ReactorBackend`, any `Reactor*` or `Proactor*` gate, or `RestReactorBuild`; an explicit `IconVariant=reactor` also selects it. Reactor features take precedence over the tier or packaging icon because they change what is compiled into the binary. `LAND_REACTOR_BUILD=1` is a separate cache/timing switch for the build system, not a Cargo feature, and does not by itself change the icon.
+
+## Every base variant
+
+Reactor is orthogonal to the base identity. Every base icon remains unchanged when Reactor is off; when Reactor is enabled, every row resolves to **Reactor** (`reactor`) while the base tier, packaging or preset behavior stays in effect. Each cell is the argument tail after `Maintain Build`.
+
+| Base identity | Base build selection | Reactor-enabled selection | Resolved icon |
+| --- | --- | --- | --- |
+| Default | `--Variant Browser` | `--Variant Browser --Flavor Reactor` | `reactor` |
+| RustOnly | `--Flavor RustOnly` | `--Flavor RustOnly+Reactor` | `reactor` |
+| NodeFirst | `--Flavor NodeFirst` | `--Flavor NodeFirst+Reactor` | `reactor` |
+| Full | `--Flavor Full` | `--Flavor Full+Reactor` | `reactor` |
+| Bundled | `--Flavor Full+Bundled` | `--Flavor Full+Reactor+Bundled` | `reactor` |
+| Embedded (`Embedded` preset) | `--Profile debug-embedded` | `--Profile debug-embedded --Env CargoFeatures=ReactorBackend` | `reactor` |
+| Embedded (`Minimal` preset) | `--Profile debug-minimal` | `--Profile debug-minimal --Env CargoFeatures=ReactorBackend` | `reactor` |
 
 ## Gates and boundaries
 
