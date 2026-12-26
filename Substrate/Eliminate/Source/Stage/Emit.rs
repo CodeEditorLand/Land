@@ -21,6 +21,12 @@
 //!   `false`; a miss runs the unchanged path and records the output digest.
 //!   Cache I/O failures fall back to the unchanged path. Default builds never
 //!   touch the cache.
+//! - `Batch::Fn(Jobs)`: emits independent `(At, Text, Producer)` jobs through
+//!   this same `Write` stage with bounded worker parallelism when
+//!   `LAND_REACTOR_BUILD_PARALLEL` is greater than one, returning each
+//!   `changed` flag and the first error in input order; duplicate output paths
+//!   and the default (unset/zero) worker count use the unchanged sequential
+//!   loop. Output bytes are identical for every worker count.
 //! - `MUST` write only when the final bytes differ from the file on disk
 //!   (mechanism: `Hosted::File::WriteChanged::Fn`).
 //! - `MUST` stamp provenance automatically so no emitter passes its own banner
@@ -68,6 +74,8 @@ pub fn Write(At:&Path, Text:&str, Producer:&str) -> Result::Type<bool> {
 
 	Save::Fn(At, &Final)
 }
+
+pub mod Batch;
 
 mod Cache;
 

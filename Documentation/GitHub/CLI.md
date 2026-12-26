@@ -195,19 +195,19 @@ these uses this spelling, not a synonym.
 
 `Maintain Build` and `Maintain Run` add the configuration-driven build surface:
 
-| Flag                   | Meaning                                                                                                             |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `--Variant <NAME>`     | Build one shell variant by name, or a flavor expression (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, joined by `+`) |
-| `--Flavor <NAME>`      | Select flavor overlays, joined by `+`; mutually exclusive overlays are refused                                      |
-| `--Profile <NAME>`     | Select a build profile                                                                                              |
-| `--Workbench <NAME>`   | Override the workbench type                                                                                         |
-| `--NodeVersion <VER>`  | Override the `Node.js` version                                                                                      |
-| `--Environment <NAME>` | Override the `Node.js` environment                                                                                  |
-| `--Dependency <NAME>`  | Override the dependency source                                                                                      |
-| `--Env KEY=VALUE`      | Override an environment variable; repeatable                                                                        |
-| `--MergeEnv`           | Merge the shell environment with the profile environment (default `true`)                                           |
-| `--DryRun`             | Print the resolved configuration and build nothing                                                                  |
-| `--Verbose`            | Print every resolved value                                                                                          |
+| Flag                   | Meaning                                                                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `--Variant <NAME>`     | Build one shell variant by name, or a flavor expression (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Reactor`, joined by `+`) |
+| `--Flavor <NAME>`      | Select flavor overlays, joined by `+`; mutually exclusive overlays are refused                                                 |
+| `--Profile <NAME>`     | Select a build profile                                                                                                         |
+| `--Workbench <NAME>`   | Override the workbench type                                                                                                    |
+| `--NodeVersion <VER>`  | Override the `Node.js` version                                                                                                 |
+| `--Environment <NAME>` | Override the `Node.js` environment                                                                                             |
+| `--Dependency <NAME>`  | Override the dependency source                                                                                                 |
+| `--Env KEY=VALUE`      | Override an environment variable; repeatable                                                                                   |
+| `--MergeEnv`           | Merge the shell environment with the profile environment (default `true`)                                                      |
+| `--DryRun`             | Print the resolved configuration and build nothing                                                                             |
+| `--Verbose`            | Print every resolved value                                                                                                     |
 
 ### Value Enums
 

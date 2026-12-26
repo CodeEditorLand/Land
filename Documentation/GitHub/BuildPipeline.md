@@ -235,7 +235,8 @@ production sibling. Flavor overlays are selected by `--Variant` / `--Flavor`:
 | Production / release profile or `NODE_ENV=production` | Adds `.env.Land.Production` and the `.env.Land.Production.<Domain>` siblings                                                                                                        |
 | `--Flavor RustOnly` / `NodeFirst` / `Full`            | Adds `.env.Land.RustOnly`, `.env.Land.NodeFirst`, or `.env.Land.Full`                                                                                                               |
 | `--Flavor Bundled` or a `Bundled/*` shell variant     | Adds `.env.Land.Bundled`                                                                                                                                                            |
-| `--Variant <shell>`                                   | Resolves the shell's workbench entry and tier set; `RustOnly`/`NodeFirst`/`Full`/`Bundled` may be passed as a flavor expression                                                     |
+| `--Flavor Reactor`                                    | Adds `.env.Land.Reactor` (`CargoFeatures=ReactorBackend`), enabling the opt-in Reactor/Proactor core and the `reactor` icon                                                         |
+| `--Variant <shell>`                                   | Resolves the shell's workbench entry and tier set; `RustOnly`/`NodeFirst`/`Full`/`Bundled`/`Reactor` may be passed as a flavor expression                                           |
 
 ---
 
@@ -328,21 +329,21 @@ not shell variants.
 
 The build command supports these arguments:
 
-| Flag                   | Effect                                                                                                              |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `--Variant <name>`     | Build one shell variant by name, or a flavor expression (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, joined by `+`) |
-| `--Flavor <name>`      | Select flavor overlays (`RustOnly`, `NodeFirst`, `Full`, `Bundled`), joined by `+`                                  |
-| `--Profile <name>`     | Select a build profile; 48 profiles map onto 23 route presets                                                       |
-| `--Workbench <name>`   | Override the workbench type                                                                                         |
-| `--NodeVersion <ver>`  | Override the `Node.js` version                                                                                      |
-| `--Environment <name>` | Override the `Node.js` environment                                                                                  |
-| `--Dependency <name>`  | Override the dependency source                                                                                      |
-| `--Env KEY=VALUE`      | Override an environment variable; repeatable                                                                        |
-| `--Config <path>`      | Configuration file (default `.vscode/land-config.json`)                                                             |
-| `--DryRun`             | Print the resolved configuration and build nothing                                                                  |
-| `--Verbose`            | Print every resolved value                                                                                          |
-| `--MergeEnv`           | Merge the shell environment with the profile environment (default `true`)                                           |
-| `--help`               | Show profile and flag documentation                                                                                 |
+| Flag                   | Effect                                                                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `--Variant <name>`     | Build one shell variant by name, or a flavor expression (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Reactor`, joined by `+`) |
+| `--Flavor <name>`      | Select flavor overlays (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Reactor`), joined by `+`                                  |
+| `--Profile <name>`     | Select a build profile; 48 profiles map onto 23 route presets                                                                  |
+| `--Workbench <name>`   | Override the workbench type                                                                                                    |
+| `--NodeVersion <ver>`  | Override the `Node.js` version                                                                                                 |
+| `--Environment <name>` | Override the `Node.js` environment                                                                                             |
+| `--Dependency <name>`  | Override the dependency source                                                                                                 |
+| `--Env KEY=VALUE`      | Override an environment variable; repeatable                                                                                   |
+| `--Config <path>`      | Configuration file (default `.vscode/land-config.json`)                                                                        |
+| `--DryRun`             | Print the resolved configuration and build nothing                                                                             |
+| `--Verbose`            | Print every resolved value                                                                                                     |
+| `--MergeEnv`           | Merge the shell environment with the profile environment (default `true`)                                                      |
+| `--help`               | Show profile and flag documentation                                                                                            |
 
 Short forms: `-p` for `--Profile`, `-c` for `--Config`, `-w` for `--Workbench`,
 `-n` for `--NodeVersion`, `-e` for `--Environment`, `-d` for `--Dependency`,
