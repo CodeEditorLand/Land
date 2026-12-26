@@ -32,6 +32,10 @@ where
 	pub async fn shutdown(&mut self, timeout:Duration) -> bool {
 		self.tasks.abort_all();
 
+		if timeout.is_zero() && !self.tasks.is_empty() {
+			return false;
+		}
+
 		let deadline = tokio::time::Instant::now().checked_add(timeout);
 
 		loop {

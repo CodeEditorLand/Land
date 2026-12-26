@@ -8,7 +8,9 @@
 //!   one sits inside a `move` closure (or `async` block) that captures it.
 //! - `Block_Shadows(Stmts:&[Stmt], Target:&str) -> bool` and
 //!   `Closure_Shadows(Closure:&ExprClosure, Target:&str) -> bool`: whether the
-//!   block's statements or the closure's parameters re-declare `Target`.
+//!   block's statements or the closure's parameters re-declare `Target`,
+//!   including a typed, `mut`, by-ref or destructured pattern, a block-level
+//!   item or a `use` import (mechanism: `Pat_Binds`).
 //! - `MUST` stop counting at the first statement that re-declares `Target` in
 //!   the same block, but count the reads in that binding's own initialiser,
 //!   which still refers to the outer binding (mechanism: `IsTopLevelShadow`,
@@ -16,6 +18,10 @@
 //! - `MUST` skip the statements after an inner block or closure re-declares
 //!   `Target`, but count the shadowing binding's initialiser reads (mechanism:
 //!   `IsTopLevelShadow` walk in `visit_block`, `Closure_Shadows`).
+//! - `MUST` not count a read bound by a `match` arm pattern, a `for` pattern,
+//!   an `if let` / `while let` condition or a `let` chain whose pattern binds
+//!   `Target`; an `else` branch of `if let` is outside the binding's scope and
+//!   is still walked (mechanism: `Pat_Binds`, `ExprCounter::Visit`).
 //! - `MUST` count identifiers inside macro token streams and implicit
 //!   `{Target}` format captures (mechanism: `CountIdentifiersInTokenStream`,
 //!   `CountIdentifierInFormatLiteral`).
@@ -39,6 +45,17 @@
 /// read sits inside a loop body, and whether a read sits inside a `move`
 /// closure or `async` block.
 pub fn Fn(Target:&str, Stmts:&[Stmt]) -> (usize, bool, bool, bool) {
+	// A block-level item named `Target` is in scope for the whole block, so
+	// no statement in `Stmts` reads the outer binding.
+	match Stmts
+		.iter()
+		.any(|Each| IsTopLevelShadow::Is_Item_Shadow(Each, Target))
+	{
+		true => return (0, false, false, false),
+
+		false => {},
+	}
+
 	let mut Total = 0usize;
 
 	let mut InClosure = false;
@@ -98,6 +115,14 @@ pub fn Fn(Target:&str, Stmts:&[Stmt]) -> (usize, bool, bool, bool) {
 			false => {},
 		}
 
+		// A block-level item is its own scope and cannot capture an outer
+		// local, so a name inside it never reads the outer binding.
+		match Statement {
+			Stmt::Item(_) => continue,
+
+			_ => {},
+		}
+
 		let mut Counter = ExprCounter::Struct {
 			Count:0,
 
@@ -147,6 +172,8 @@ mod CountIdentifierInFormatLiteral;
 mod CountIdentifiersInTokenStream;
 
 mod ExprCounter;
+
+pub mod Pat_Binds;
 
 mod IsTopLevelShadow;
 
@@ -317,6 +344,148 @@ mod Tests {
 		assert_eq!(Count, 0);
 
 		assert!(!InClosure);
+	}
+
+	/// A typed `mut` binding shadows the outer name just like a plain one.
+	#[test]
+	fn TypedMutShadowSkipped() {
+		let S = Stmts(
+			r#"fn f() {
+                let X = 5;
+                { let mut X: i32 = 2; g(X); }
+            }"#,
+		);
+
+		let (Count, ..) = Fn("X", &S[1..]);
+
+		assert_eq!(Count, 0, "a typed mut binding shadows the outer name");
+	}
+
+	/// A destructuring `let` that binds the name shadows the outer name.
+	#[test]
+	fn DestructuredShadowSkipped() {
+		let S = Stmts(
+			r#"fn f() {
+                let X = 5;
+                { let (X, Y) = pair(); g(X); h(Y); }
+            }"#,
+		);
+
+		let (Count, ..) = Fn("X", &S[1..]);
+
+		assert_eq!(Count, 0, "a tuple pattern binding shadows the outer name");
+	}
+
+	/// A `match` arm pattern that binds the name shadows it in the arm body.
+	#[test]
+	fn MatchArmShadowSkipped() {
+		let S = Stmts(
+			r#"fn f() {
+                let X = 5;
+                match opt() { Some(X) => g(X), None => {} }
+            }"#,
+		);
+
+		let (Count, ..) = Fn("X", &S[1..]);
+
+		assert_eq!(Count, 0, "a match arm binding shadows the outer name");
+	}
+
+	/// An `if let` pattern that binds the name shadows it in the then-branch,
+	/// while the else-branch still reads the outer name.
+	#[test]
+	fn IfLetShadowSkippedButElseCounted() {
+		let S = Stmts(
+			r#"fn f() {
+                let X = 5;
+                if let Some(X) = opt() { g(X); } else { h(X); }
+            }"#,
+		);
+
+		let (Count, ..) = Fn("X", &S[1..]);
+
+		assert_eq!(Count, 1, "only the else-branch reads the outer name");
+	}
+
+	/// A `while let` pattern that binds the name shadows the condition and
+	/// body.
+	#[test]
+	fn WhileLetShadowSkipped() {
+		let S = Stmts(
+			r#"fn f() {
+                let X = 5;
+                while let Some(X) = next() { g(X); }
+            }"#,
+		);
+
+		let (Count, ..) = Fn("X", &S[1..]);
+
+		assert_eq!(Count, 0, "a while-let binding shadows the outer name");
+	}
+
+	/// A `for` pattern that binds the name shadows the loop body, while the
+	/// iterable is still evaluated in the outer scope.
+	#[test]
+	fn ForPatternShadowSkippedButIterableCounted() {
+		let S = Stmts(
+			r#"fn f() {
+                let X = 5;
+                for X in items(X) { g(X); }
+            }"#,
+		);
+
+		let (Count, ..) = Fn("X", &S[1..]);
+
+		assert_eq!(Count, 1, "only the iterable reads the outer name");
+	}
+
+	/// A closure with a typed parameter that binds the name shadows it.
+	#[test]
+	fn ClosureTypedParamShadowSkipped() {
+		let S = Stmts("fn f() { let X = 5; apply(|X: i32| g(X)); }");
+
+		let (Count, InClosure, ..) = Fn("X", &S[1..]);
+
+		assert_eq!(Count, 0);
+
+		assert!(!InClosure);
+	}
+
+	/// A block-level `use` import or item with the name shadows the outer name.
+	#[test]
+	fn BlockItemAndUseShadowSkipped() {
+		let Imported = Stmts(
+			r#"fn f() {
+                let X = 5;
+                { use other::X; g(X); }
+            }"#,
+		);
+
+		let (Count, ..) = Fn("X", &Imported[1..]);
+
+		assert_eq!(Count, 0, "a use import shadows the outer name");
+
+		let Item = Stmts(
+			r#"fn f() {
+                let X = 5;
+                { const X: i32 = 2; g(X); }
+            }"#,
+		);
+
+		let (Count, ..) = Fn("X", &Item[1..]);
+
+		assert_eq!(Count, 0, "a block const item shadows the outer name");
+	}
+
+	/// A nested `fn` item cannot capture the outer local; its parameter with
+	/// the same name is a different binding.
+	#[test]
+	fn NestedFnParameterNotCounted() {
+		let S = Stmts("fn f() { let X = 5; fn helper(X: i32) { g(X); } }");
+
+		let (Count, ..) = Fn("X", &S[1..]);
+
+		assert_eq!(Count, 0, "a nested fn parameter is not the outer local");
 	}
 
 	/// A read inside a `for` body sets the loop flag.

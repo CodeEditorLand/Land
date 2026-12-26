@@ -1,4 +1,4 @@
-//! # Eliminate::Stage::Emit::Batch::Tests: order, error and worker-knob checks
+// # Eliminate::Stage::Emit::Batch::Tests: order, error and worker-knob checks
 
 use super::*;
 
@@ -85,13 +85,13 @@ fn Parallel_Matches_Sequential_Order() {
 
 	for (Name, Text) in Names.iter().zip(Texts.iter()) {
 		assert_eq!(
-			&Text,
+			Text,
 			&std::fs::read_to_string(Left.Out(Name)).expect("sequential read"),
 			"{Name} sequential bytes"
 		);
 
 		assert_eq!(
-			&Text,
+			Text,
 			&std::fs::read_to_string(Right.Out(Name)).expect("parallel read"),
 			"{Name} parallel bytes"
 		);
@@ -184,4 +184,56 @@ fn Parse_Workers_Clamps_And_Defaults() {
 	assert_eq!(4, Parse_Workers(Some(" 4 ")));
 
 	assert_eq!(MAX_WORKERS, Parse_Workers(Some("999")));
+}
+
+/// Lexically aliased output paths (`sub/../Same.json` names the same file as
+/// `Same.json`) fall back to the sequential input order, so the last job's
+/// text is the file's final content.
+#[test]
+fn Lexically_Aliased_Paths_Fall_Back_Sequential() {
+	let Temp = Temp::New("aliases");
+
+	std::fs::create_dir_all(Temp.Root.join("out").join("sub"))
+		.expect("alias dir");
+
+	let First = Temp.Out("Same.json");
+
+	let Alias = Temp.Root.join("out").join("sub").join("..").join("Same.json");
+
+	let Jobs = [
+		(First.as_path(), "{\"writer\":\"first\"}\n", "Test"),
+		(Alias.as_path(), "{\"writer\":\"second\"}\n", "Test"),
+	];
+
+	let Flags = Fn_With(&Jobs, 8).expect("aliased emit");
+
+	assert_eq!(vec![true, true], Flags);
+
+	assert_eq!(
+		"{\"writer\":\"second\"}\n",
+		std::fs::read_to_string(&First).expect("read aliased output"),
+		"the last job in input order wins through the lexical alias"
+	);
+}
+
+/// An empty batch writes nothing and returns no flags; a single job runs and
+/// reports its flag even when the worker count is larger than the batch.
+#[test]
+fn Empty_And_Single_Job_Batches_Report_In_Order() {
+	let Temp = Temp::New("sizes");
+
+	let Empty:[(&std::path::Path, &str, &str); 0] = [];
+
+	assert_eq!(Vec::<bool>::new(), Fn_With(&Empty, 8).expect("empty batch"));
+
+	let At = Temp.Out("Only.json");
+
+	let Jobs = [(At.as_path(), "{\"only\":1}\n", "Test")];
+
+	assert_eq!(vec![true], Fn_With(&Jobs, 32).expect("single job"));
+
+	assert_eq!(
+		"{\"only\":1}\n",
+		std::fs::read_to_string(&At).expect("read single output")
+	);
 }

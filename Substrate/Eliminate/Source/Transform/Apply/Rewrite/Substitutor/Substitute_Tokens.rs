@@ -3,7 +3,11 @@
 impl<'a> Struct<'a> {
 	/// Replace the target inside a macro token stream: an identifier token
 	/// becomes the initialiser, and a `{Name}` format capture inside a string
-	/// literal is renamed when the initialiser is a plain path or literal.
+	/// literal is renamed only when the initialiser is a bare single-segment
+	/// path, matching `Locate::Find::Struct_Finder::Search_Tokens`: the
+	/// capture grammar accepts an identifier, never a literal or a
+	/// multi-segment path (`{5}` is a positional argument index and
+	/// `{a::B}` an unknown named argument).
 	pub(super) fn Substitute_Tokens(&self, Tokens:&mut TokenStream) -> bool {
 		let mut Out = TokenStream::new();
 
@@ -65,10 +69,15 @@ impl<'a> Struct<'a> {
 
 					match Live::Captures::Fn(&Text, self.Target) {
 						true => {
-							match matches!(
-								self.Replacement,
-								Expr::Path(_) | Expr::Lit(_)
-							) {
+							let Simple = match self.Replacement {
+								Expr::Path(Path) => {
+									Path.path.get_ident().is_some()
+								},
+
+								_ => false,
+							};
+
+							match Simple {
 								true => {
 									let InitText = self
 										.Replacement

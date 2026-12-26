@@ -288,6 +288,7 @@ async fn Panicking_Restart_Factory_Is_Reported_As_Panicked() {
 	let child = supervisor.spawn_restartable(
 		move || -> std::pin::Pin<
 			Box<dyn std::future::Future<Output = u32> + Send>,
+
 		> {
 			let call = counter.fetch_add(1, Ordering::SeqCst);
 

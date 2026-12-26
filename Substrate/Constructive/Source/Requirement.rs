@@ -6,7 +6,7 @@
 //!   subject and a gate, projected to
 //!   `Substrate/Constructive/Model/Requirement.md`.
 //! - A requirement without a subject or a gate MUST be refused by the
-//!   declaration.
+//!   declaration (`Declaration::Validate::Fn`, run by `Emit::Fn`).
 //! - A stale projection MUST fail the gate when the committed file no longer
 //!   matches.
 //!

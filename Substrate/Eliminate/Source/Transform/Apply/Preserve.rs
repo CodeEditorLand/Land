@@ -215,6 +215,78 @@ mod Tests {
 		);
 	}
 
+	/// A destructured inner binding shadows the outer one; the outer value is
+	/// never spliced into the inner read.
+	#[test]
+	fn DestructuredShadowKept() {
+		assert!(
+			Fn(
+				"fn f() { let X = 5; { let (X, Y) = pair(); g(X); h(Y); } }",
+				&Options::Struct::Default()
+			)
+			.expect("transform")
+			.is_none()
+		);
+	}
+
+	/// A typed `mut` inner binding shadows the outer one; the outer value is
+	/// never spliced into the inner read.
+	#[test]
+	fn TypedMutShadowKept() {
+		assert!(
+			Fn(
+				"fn f() { let X = 5; { let mut X: i32 = 2; g(X); } }",
+				&Options::Struct::Default()
+			)
+			.expect("transform")
+			.is_none()
+		);
+	}
+
+	/// An `if let` pattern binding the name shadows the outer binding in the
+	/// then-branch, so the outer value is not spliced into that read.
+	#[test]
+	fn IfLetShadowKept() {
+		assert!(
+			Fn(
+				"fn f() { let X = 5; if let Some(X) = opt() { g(X); } }",
+				&Options::Struct::Default()
+			)
+			.expect("transform")
+			.is_none()
+		);
+	}
+
+	/// The scrutinee of an `if let` is evaluated in the outer scope, so a read
+	/// there is still inlined.
+	#[test]
+	fn IfLetScrutineeInlined() {
+		assert_eq!(
+			Fn(
+				"fn f() {\n	let X = 5;\n	if let Some(Y) = opt(X) {\n		g(Y);\n	}\n}\n",
+				&Options::Struct::Default()
+			)
+			.expect("transform"),
+			Some(
+				"fn f() {\n	if let Some(Y) = opt(5) {\n		g(Y);\n	}\n}\n"
+					.to_string()
+			)
+		);
+	}
+
+	/// A literal initialiser is never spliced into a `{X}` format capture.
+	#[test]
+	fn FormatCaptureLiteralKept() {
+		assert!(
+			Fn(
+				r#"fn f() { let X = 5; println!("{X}"); }"#,
+				&Options::Struct::Default()
+			)
+			.expect("transform")
+			.is_none()
+		);
+	}
+
 	use super::*;
 }
 

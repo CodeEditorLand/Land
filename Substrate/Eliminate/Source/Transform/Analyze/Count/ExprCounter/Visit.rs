@@ -66,6 +66,16 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 	}
 
 	fn visit_block(&mut self, Node:&'ast syn::Block) {
+		// A block-level item is in scope for the whole block, so its shadow
+		// applies to every statement, not only the ones after it.
+		match Node.stmts.iter().any(|Each| {
+			super::super::IsTopLevelShadow::Is_Item_Shadow(Each, self.Target)
+		}) {
+			true => return,
+
+			false => {},
+		}
+
 		for Statement in &Node.stmts {
 			match super::super::IsTopLevelShadow::Fn(Statement, self.Target) {
 				true => {
@@ -83,7 +93,39 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 				false => {},
 			}
 
+			// A block-level item is its own scope and cannot capture an outer
+			// local, so a name inside it never reads the outer binding.
+			match Statement {
+				Stmt::Item(_) => continue,
+
+				_ => {},
+			}
+
 			self.visit_stmt(Statement);
+		}
+	}
+
+	/// A `match` arm whose pattern binds the target reads the inner binding,
+	/// not the outer one, in its body.
+	fn visit_arm(&mut self, Node:&'ast syn::Arm) {
+		match super::super::Pat_Binds::Fn(&Node.pat, self.Target) {
+			true => {},
+
+			false => visit::visit_arm(self, Node),
+		}
+	}
+
+	/// An `if let` condition whose pattern binds the target shadows the
+	/// then-branch; the else-branch is outside the binding's scope.
+	fn visit_expr_if(&mut self, Node:&'ast syn::ExprIf) {
+		match super::super::Pat_Binds::In_Expr(&Node.cond, self.Target) {
+			true => {
+				if let Some((_, Alt)) = &Node.else_branch {
+					self.visit_expr(&**Alt);
+				}
+			},
+
+			false => visit::visit_expr_if(self, Node),
 		}
 	}
 
@@ -94,7 +136,7 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 			false => {
 				let Before = self.Count;
 
-				visit_expr_closure(self, Node);
+				visit::visit_expr_closure(self, Node);
 
 				match self.Count > Before {
 					true => {
@@ -118,7 +160,7 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 	fn visit_expr_async(&mut self, Node:&'ast syn::ExprAsync) {
 		let Before = self.Count;
 
-		visit_expr_async(self, Node);
+		visit::visit_expr_async(self, Node);
 
 		match self.Count > Before {
 			true => {
@@ -131,24 +173,40 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 		}
 	}
 
+	/// A `for` pattern that binds the target shadows the loop body; the
+	/// iterable is still evaluated in the outer scope.
 	fn visit_expr_for_loop(&mut self, Node:&'ast syn::ExprForLoop) {
-		let Saved = self.InsideLoop;
+		match super::super::Pat_Binds::Fn(&Node.pat, self.Target) {
+			true => self.visit_expr(&*Node.expr),
 
-		self.InsideLoop = true;
+			false => {
+				let Saved = self.InsideLoop;
 
-		visit_expr_for_loop(self, Node);
+				self.InsideLoop = true;
 
-		self.InsideLoop = Saved;
+				visit::visit_expr_for_loop(self, Node);
+
+				self.InsideLoop = Saved;
+			},
+		}
 	}
 
+	/// A `while let` condition whose pattern binds the target shadows the
+	/// condition and the loop body.
 	fn visit_expr_while(&mut self, Node:&'ast syn::ExprWhile) {
-		let Saved = self.InsideLoop;
+		match super::super::Pat_Binds::In_Expr(&Node.cond, self.Target) {
+			true => {},
 
-		self.InsideLoop = true;
+			false => {
+				let Saved = self.InsideLoop;
 
-		visit_expr_while(self, Node);
+				self.InsideLoop = true;
 
-		self.InsideLoop = Saved;
+				visit::visit_expr_while(self, Node);
+
+				self.InsideLoop = Saved;
+			},
+		}
 	}
 
 	fn visit_expr_loop(&mut self, Node:&'ast syn::ExprLoop) {
@@ -156,24 +214,15 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 
 		self.InsideLoop = true;
 
-		visit_expr_loop(self, Node);
+		visit::visit_expr_loop(self, Node);
 
 		self.InsideLoop = Saved;
 	}
 }
 
 use syn::{
-	Pat,
 	Stmt,
-	visit::{
-		Visit,
-		visit_block,
-		visit_expr_async,
-		visit_expr_closure,
-		visit_expr_for_loop,
-		visit_expr_loop,
-		visit_expr_while,
-	},
+	visit::{self, Visit},
 };
 
 use super::Struct;

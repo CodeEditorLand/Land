@@ -35,3 +35,15 @@ pub mod BlockConstInlined;
 
 #[path = "Basic/TopConstInlined.rs"]
 pub mod TopConstInlined;
+
+#[path = "Basic/IfLetScrutineeInlined.rs"]
+pub mod IfLetScrutineeInlined;
+
+#[path = "Basic/MatchScrutineeInlined.rs"]
+pub mod MatchScrutineeInlined;
+
+#[path = "Basic/IfLetElseInlined.rs"]
+pub mod IfLetElseInlined;
+
+#[path = "Basic/FormatCapturePathInlined.rs"]
+pub mod FormatCapturePathInlined;

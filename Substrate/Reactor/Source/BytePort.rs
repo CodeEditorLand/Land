@@ -73,7 +73,7 @@ pub struct BytePort<T> {
 	bytes:Arc<Semaphore>,
 
 	/// Per-value byte cost, shared with the receiver so releases match.
-	cost:Arc<dyn Fn(&T) -> usize + Send + Sync + 'static>,
+	cost:Arc<dyn Fn(&T) -> usize + ::std::marker::Send + Sync + 'static>,
 
 	/// Shared port-level closed mark.
 	closed:Arc<AtomicBool>,
@@ -120,7 +120,7 @@ pub struct BytePortReceiver<T> {
 	bytes:Arc<Semaphore>,
 
 	/// Per-value byte cost, matching the port's closure.
-	cost:Arc<dyn Fn(&T) -> usize + Send + Sync + 'static>,
+	cost:Arc<dyn Fn(&T) -> usize + ::std::marker::Send + Sync + 'static>,
 }
 
 impl<T> std::fmt::Debug for BytePortReceiver<T> {

@@ -20,6 +20,12 @@ pub(super) fn Fn(At:&Path, Text:String, Producer:&str, Code:bool) -> String {
 				Out.push_str(Each);
 			}
 
+			// A module doc block whose last line has no trailing newline would
+			// otherwise swallow the banner into the comment.
+			if After > 0 && !Out.ends_with('\n') {
+				Out.push('\n');
+			}
+
 			Out.push_str(&Banner);
 
 			Out.push('\n');

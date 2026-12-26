@@ -1,0 +1,119 @@
+name: Rust
+
+concurrency:
+    group: Rust-${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+permissions:
+    contents: read
+
+on:
+    pull_request:
+    workflow_dispatch:
+    workflow_call:
+
+env:
+    CARGO_TERM_COLOR: always
+    DO_NOT_TRACK: 1
+    RUST_BACKTRACE: 1
+
+jobs:
+    Format:
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+
+        steps:
+            - uses: actions/checkout@v7.0.1
+              with:
+                  submodules: false
+
+            - name: Check out the workspace submodules
+              run: |
+                  git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
+                  git submodule update --init --recursive Element Dependency
+
+            - uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
+              with:
+                  toolchain: nightly
+                  components: rustfmt
+                  cache: false
+                  build-warnings: ""
+
+            - name: Check formatting
+              run: cargo fmt --all -- --check
+
+    Lint:
+        runs-on: ubuntu-latest
+        timeout-minutes: 90
+
+        steps:
+            - uses: actions/checkout@v7.0.1
+              with:
+                  submodules: false
+
+            - name: Check out the workspace submodules
+              run: |
+                  git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
+                  git submodule update --init --recursive Element Dependency
+
+            - name: Install Linux system dependencies
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install --yes --no-install-recommends \
+                      build-essential cmake libayatana-appindicator3-dev libgtk-3-dev \
+                      libssl-dev libwebkit2gtk-4.1-dev libxdo-dev patchelf pkg-config \
+                      protobuf-compiler librsvg2-dev
+
+            - uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
+              with:
+                  toolchain: nightly
+                  components: rustfmt, clippy
+                  cache: false
+                  build-warnings: ""
+
+            - uses: Swatinem/rust-cache@v2.9.3
+              with:
+                  workspaces: ". -> Target"
+                  cache-on-failure: true
+
+            - name: Check
+              run: cargo check --workspace --all-targets --locked
+
+            - name: Clippy
+              run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+    Test:
+        runs-on: ubuntu-latest
+        timeout-minutes: 120
+
+        steps:
+            - uses: actions/checkout@v7.0.1
+              with:
+                  submodules: false
+
+            - name: Check out the workspace submodules
+              run: |
+                  git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
+                  git submodule update --init --recursive Element Dependency
+
+            - name: Install Linux system dependencies
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install --yes --no-install-recommends \
+                      build-essential cmake libayatana-appindicator3-dev libgtk-3-dev \
+                      libssl-dev libwebkit2gtk-4.1-dev libxdo-dev patchelf pkg-config \
+                      protobuf-compiler librsvg2-dev
+
+            - uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
+              with:
+                  toolchain: nightly
+                  cache: false
+                  build-warnings: ""
+
+            - uses: Swatinem/rust-cache@v2.9.3
+              with:
+                  workspaces: ". -> Target"
+                  cache-on-failure: true
+
+            - name: Test
+              run: cargo test --workspace --locked --no-fail-fast

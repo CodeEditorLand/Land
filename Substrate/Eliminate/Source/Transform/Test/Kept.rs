@@ -47,3 +47,33 @@ pub mod CloneKeptWhenShadowed;
 
 #[path = "Kept/LoopFieldReadKept.rs"]
 pub mod LoopFieldReadKept;
+
+#[path = "Kept/DestructuredShadowKept.rs"]
+pub mod DestructuredShadowKept;
+
+#[path = "Kept/TypedMutShadowKept.rs"]
+pub mod TypedMutShadowKept;
+
+#[path = "Kept/IfLetShadowKept.rs"]
+pub mod IfLetShadowKept;
+
+#[path = "Kept/MatchArmShadowKept.rs"]
+pub mod MatchArmShadowKept;
+
+#[path = "Kept/ForPatternShadowKept.rs"]
+pub mod ForPatternShadowKept;
+
+#[path = "Kept/ClosureTypedParamShadowKept.rs"]
+pub mod ClosureTypedParamShadowKept;
+
+#[path = "Kept/UseImportShadowKept.rs"]
+pub mod UseImportShadowKept;
+
+#[path = "Kept/FormatCaptureLiteralKept.rs"]
+pub mod FormatCaptureLiteralKept;
+
+#[path = "Kept/FormatCaptureMultiSegmentPathKept.rs"]
+pub mod FormatCaptureMultiSegmentPathKept;
+
+#[path = "Kept/NestedFnParameterShadowKept.rs"]
+pub mod NestedFnParameterShadowKept;

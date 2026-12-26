@@ -3,10 +3,13 @@
 //! ## Contract
 //!
 //! - `Fn(CrateDir, Revision)` renders and writes
-//!   `Substrate/Constructive/Model/Requirement.md`.
+//!   `Substrate/Constructive/Model/Requirement.md` after `Validate::Fn` accepts
+//!   the declaration table.
 
 /// Render and write `Substrate/Constructive/Model/Requirement.md`.
 pub fn Fn(CrateDir:&Path, Revision:&str) -> Result<PathBuf, String> {
+	super::Declaration::Validate::Fn(super::Declaration::Table::Spec::Const)?;
+
 	let Rows = Records();
 
 	Projective::File::Write::Fn(

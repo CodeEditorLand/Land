@@ -31,7 +31,7 @@ where
 	pub fn spawn_restartable<F, Fut>(
 		&mut self,
 
-		factory:F,
+		mut factory:F,
 
 		policy:RestartPolicy,
 	) -> ChildId

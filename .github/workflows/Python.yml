@@ -1,0 +1,37 @@
+name: Python
+
+concurrency:
+    group: Python-${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+permissions:
+    contents: read
+
+on:
+    pull_request:
+    workflow_dispatch:
+    workflow_call:
+
+env:
+    DO_NOT_TRACK: 1
+
+jobs:
+    Ruff:
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+
+        steps:
+            - uses: actions/checkout@v7.0.1
+
+            - uses: actions/setup-python@v7.1.0
+              with:
+                  python-version: "3.13"
+
+            - name: Install ruff
+              run: python -m pip install --disable-pip-version-check "ruff==0.17.7"
+
+            - name: Lint
+              run: ruff check --output-format=github .
+
+            - name: Check formatting
+              run: ruff format --check .

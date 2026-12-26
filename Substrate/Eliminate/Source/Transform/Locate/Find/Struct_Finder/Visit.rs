@@ -365,6 +365,78 @@ impl<'a, 'ast> Visit<'ast> for Struct<'a> {
 
 		self.Search_Tokens(&Node.mac.tokens);
 	}
+
+	/// A `match` arm whose pattern binds the target reads the inner binding,
+	/// not the outer one, in its body.
+	fn visit_arm(&mut self, Node:&'ast syn::Arm) {
+		match self.Found {
+			Some(_) => return,
+
+			None => {},
+		}
+
+		match Count::Pat_Binds::Fn(&Node.pat, self.Target) {
+			true => {},
+
+			false => visit::visit_arm(self, Node),
+		}
+	}
+
+	/// An `if let` condition whose pattern binds the target shadows the
+	/// then-branch; the else-branch is outside the binding's scope.
+	fn visit_expr_if(&mut self, Node:&'ast syn::ExprIf) {
+		match self.Found {
+			Some(_) => return,
+
+			None => {},
+		}
+
+		match Count::Pat_Binds::In_Expr(&Node.cond, self.Target) {
+			true => {
+				if let Some((_, Alt)) = &Node.else_branch {
+					self.visit_expr(&**Alt);
+				}
+			},
+
+			false => visit::visit_expr_if(self, Node),
+		}
+	}
+
+	/// A `for` pattern that binds the target shadows the loop body; the
+	/// iterable is still evaluated in the outer scope.
+	fn visit_expr_for_loop(&mut self, Node:&'ast syn::ExprForLoop) {
+		match self.Found {
+			Some(_) => return,
+
+			None => {},
+		}
+
+		match Count::Pat_Binds::Fn(&Node.pat, self.Target) {
+			true => self.visit_expr(&*Node.expr),
+
+			false => visit::visit_expr_for_loop(self, Node),
+		}
+	}
+
+	/// A `while let` condition whose pattern binds the target shadows the
+	/// condition and the loop body.
+	fn visit_expr_while(&mut self, Node:&'ast syn::ExprWhile) {
+		match self.Found {
+			Some(_) => return,
+
+			None => {},
+		}
+
+		match Count::Pat_Binds::In_Expr(&Node.cond, self.Target) {
+			true => {},
+
+			false => visit::visit_expr_while(self, Node),
+		}
+	}
+
+	/// A block-level item is its own scope and cannot capture an outer local,
+	/// so a name inside it never reads the outer binding.
+	fn visit_item(&mut self, _Node:&'ast syn::Item) {}
 }
 
 use proc_macro2::{Delimiter, Span, TokenStream, TokenTree};

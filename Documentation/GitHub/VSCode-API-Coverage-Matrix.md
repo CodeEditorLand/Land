@@ -223,7 +223,7 @@ Counts derived from the per-operation tables in section 1 (105 operations):
 | `vscode.debug`                                                      | 7          | 1       | 1                | 5       |
 | `vscode.tasks`                                                      | 4          | 1       | 0                | 3       |
 | `vscode.scm`                                                        | 3          | 2       | 0                | 1       |
-| `vscode.env`                                                        | 7          | 3       | 3                | 0       |
+| `vscode.env`                                                        | 7          | 3       | 4                | 0       |
 | `vscode.extensions`                                                 | 3          | 3       | 0                | 0       |
 | `vscode.authentication`                                             | 3          | 0       | 0                | 3       |
 | `vscode.notebooks`                                                  | 3          | 0       | 0                | 3       |

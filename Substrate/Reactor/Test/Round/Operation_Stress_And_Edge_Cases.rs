@@ -465,6 +465,8 @@ fn Racing_Cancel_And_Complete_Settle_Each_Operation_Exactly_Once() {
 		let mut expected_by_index:Vec<Option<Outcome<u32, String>>> =
 			vec![None; TOTAL as usize];
 
+		let mut cancelled_wins = 0u64;
+
 		for (key, index, canceler, completer) in races {
 			let cancelled =
 				tokio::time::timeout(Duration::from_secs(10), canceler)
@@ -486,6 +488,8 @@ fn Racing_Cancel_And_Complete_Settle_Each_Operation_Exactly_Once() {
 			);
 
 			let outcome = if cancelled {
+				cancelled_wins += 1;
+
 				Outcome::Cancelled
 			} else {
 				Outcome::Completed(index)
@@ -539,7 +543,7 @@ fn Racing_Cancel_And_Complete_Settle_Each_Operation_Exactly_Once() {
 
 		assert_eq!(snapshot.timed_out, 0);
 
-		assert_eq!(snapshot.stale_completions, 0);
+		assert_eq!(snapshot.stale_completions, cancelled_wins);
 
 		assert_eq!(snapshot.active, 0);
 

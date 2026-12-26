@@ -8,6 +8,9 @@
 //!   real test or check.
 //! - `Records::Fn` projects every entry with a subject and a gate to a
 //!   `Store::Projection::Requirement::Type` row.
+//! - `Validate::Fn` refuses an entry whose id, subject, predicate, expected
+//!   statement or gate is empty, and a duplicate id; `Requirement::Emit::Fn`
+//!   runs it before projecting.
 //!
 //! ## Limits
 //!
@@ -18,3 +21,5 @@ pub mod Spec;
 pub mod Table;
 
 pub mod Records;
+
+pub mod Validate;

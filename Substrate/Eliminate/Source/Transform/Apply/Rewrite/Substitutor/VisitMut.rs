@@ -369,6 +369,77 @@ impl<'a> VisitMut for Struct<'a> {
 			false => visit_mut::visit_expr_closure_mut(self, Node),
 		}
 	}
+
+	// Skip a match arm whose pattern binds the target: its body reads the
+	// inner binding, not the outer one.
+	fn visit_arm_mut(&mut self, Node:&mut syn::Arm) {
+		match self.Substituted {
+			true => return,
+
+			false => {},
+		}
+
+		match Count::Pat_Binds::Fn(&Node.pat, self.Target) {
+			true => {},
+
+			false => visit_mut::visit_arm_mut(self, Node),
+		}
+	}
+
+	// Skip the condition and then-branch of an `if let` whose pattern binds
+	// the target; the else-branch is outside the binding's scope.
+	fn visit_expr_if_mut(&mut self, Node:&mut syn::ExprIf) {
+		match self.Substituted {
+			true => return,
+
+			false => {},
+		}
+
+		match Count::Pat_Binds::In_Expr(&Node.cond, self.Target) {
+			true => {
+				if let Some((_, Alt)) = &mut Node.else_branch {
+					self.visit_expr_mut(&mut **Alt);
+				}
+			},
+
+			false => visit_mut::visit_expr_if_mut(self, Node),
+		}
+	}
+
+	// Skip a `for` body whose pattern binds the target; the iterable is still
+	// evaluated in the outer scope.
+	fn visit_expr_for_loop_mut(&mut self, Node:&mut syn::ExprForLoop) {
+		match self.Substituted {
+			true => return,
+
+			false => {},
+		}
+
+		match Count::Pat_Binds::Fn(&Node.pat, self.Target) {
+			true => self.visit_expr_mut(&mut *Node.expr),
+
+			false => visit_mut::visit_expr_for_loop_mut(self, Node),
+		}
+	}
+
+	// Skip a `while let` whose condition pattern binds the target.
+	fn visit_expr_while_mut(&mut self, Node:&mut syn::ExprWhile) {
+		match self.Substituted {
+			true => return,
+
+			false => {},
+		}
+
+		match Count::Pat_Binds::In_Expr(&Node.cond, self.Target) {
+			true => {},
+
+			false => visit_mut::visit_expr_while_mut(self, Node),
+		}
+	}
+
+	// A block-level item is its own scope and cannot capture an outer local,
+	// so a name inside it never reads the outer binding.
+	fn visit_item_mut(&mut self, _Node:&mut syn::Item) {}
 }
 
 use proc_macro2::{Group, TokenStream, TokenTree};
