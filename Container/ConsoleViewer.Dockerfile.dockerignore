@@ -9,6 +9,7 @@ Container/*
 !Container/ConsoleViewer
 Container/ConsoleViewer/*
 !Container/ConsoleViewer/Cargo.toml
+!Container/ConsoleViewer/Cargo.lock
 !Container/ConsoleViewer/Source
 !Container/ConsoleViewer/Source/**
 

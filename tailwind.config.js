@@ -1,4 +1,17 @@
-import { fontFamily } from "tailwindcss/defaultTheme";
+import aspectRatio from "@tailwindcss/aspect-ratio";
+
+import forms from "@tailwindcss/forms";
+
+import typography from "@tailwindcss/typography";
+
+import defaultTheme from "tailwindcss/defaultTheme";
+
+const { fontFamily } = defaultTheme;
+
+// This file is an ES module (`"type": "module"` in the root manifest), so
+// `__dirname` and `require` are not defined. `import.meta.dirname` is the
+// ESM spelling of the config directory.
+const Root = import.meta.dirname;
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -9,28 +22,18 @@ export default {
 
 		"./index.html",
 
-		// @ts-ignore
-		`${__dirname}/**/*.vue`,
+		`${Root}/**/*.vue`,
 
-		// @ts-ignore
-		`${__dirname}/frontend/**/*.{css,html,ts,js}`,
+		`${Root}/frontend/**/*.{css,html,ts,js}`,
 
-		// @ts-ignore
-		`${__dirname}/src/main.js`,
+		`${Root}/src/main.js`,
 
-		// @ts-ignore
-		`${__dirname}/src/{components,views}/**/*.js`,
+		`${Root}/src/{components,views}/**/*.js`,
 	],
 
 	darkMode: "media",
 
-	plugins: [
-		require("@tailwindcss/forms"),
-
-		require("@tailwindcss/typography"),
-
-		require("@tailwindcss/aspect-ratio"),
-	],
+	plugins: [forms, typography, aspectRatio],
 
 	theme: {
 		container: {

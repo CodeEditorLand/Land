@@ -11,6 +11,15 @@ features = "RouteWindow,RouteIPC,RouteCocoon"
 preset = "Bundled"
 variant = "Bundled/Workbench"
 
+[pair.bundler-preparation-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/bundler-preparation-reactor.toml"
+alias = "land-bundler-preparation-reactor"
+check_alias = "land-check-bundler-preparation-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,RouteCocoon"
+preset = "Bundled"
+variant = "Bundled/Workbench"
+
 [pair.debug]
 cargo_profile = "dev"
 config = ".config/land/generated/profiles/debug.toml"
@@ -26,6 +35,15 @@ config = ".config/land/generated/profiles/debug-browser-bundled.toml"
 alias = "land-debug-browser-bundled"
 check_alias = "land-check-debug-browser-bundled"
 features = "DevLog"
+preset = "WorkerBrowser"
+variant = "Bundled/Browser"
+
+[pair.debug-browser-bundled-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-browser-bundled-reactor.toml"
+alias = "land-debug-browser-bundled-reactor"
+check_alias = "land-check-debug-browser-bundled-reactor"
+features = "ReactorBackend,DevLog"
 preset = "WorkerBrowser"
 variant = "Bundled/Browser"
 
@@ -47,6 +65,24 @@ features = "RouteWindow,RouteIPC,RouteCocoon,DevLog"
 preset = "Bundled"
 variant = "Bundled/Workbench"
 
+[pair.debug-bundled-all-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-bundled-all-reactor.toml"
+alias = "land-debug-bundled-all-reactor"
+check_alias = "land-check-debug-bundled-all-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,RouteCocoon,DevLog"
+preset = "Bundled"
+variant = "Bundled/Workbench"
+
+[pair.debug-bundled-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-bundled-reactor.toml"
+alias = "land-debug-bundled-reactor"
+check_alias = "land-check-debug-bundled-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,RouteCocoon,DevLog"
+preset = "Bundled"
+variant = "Bundled/Workbench"
+
 [pair.debug-electron]
 cargo_profile = "dev"
 config = ".config/land/generated/profiles/debug-electron.toml"
@@ -65,12 +101,39 @@ features = "DevLog"
 preset = "Electron"
 variant = "Electron"
 
+[pair.debug-electron-bundled-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-electron-bundled-reactor.toml"
+alias = "land-debug-electron-bundled-reactor"
+check_alias = "land-check-debug-electron-bundled-reactor"
+features = "ReactorBackend,DevLog"
+preset = "Electron"
+variant = "Electron"
+
+[pair.debug-electron-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-electron-reactor.toml"
+alias = "land-debug-electron-reactor"
+check_alias = "land-check-debug-electron-reactor"
+features = "ReactorBackend,DevLog"
+preset = "Electron"
+variant = "Electron"
+
 [pair.debug-embedded]
 cargo_profile = "dev"
 config = ".config/land/generated/profiles/debug-embedded.toml"
 alias = "land-debug-embedded"
 check_alias = "land-check-debug-embedded"
 features = "RouteWindow,RouteEmbedded,RouteIPC,RouteCocoon,DevLog"
+preset = "Embedded"
+variant = "Bundled/Workbench"
+
+[pair.debug-embedded-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-embedded-reactor.toml"
+alias = "land-debug-embedded-reactor"
+check_alias = "land-check-debug-embedded-reactor"
+features = "ReactorBackend,RouteWindow,RouteEmbedded,RouteIPC,RouteCocoon,DevLog"
 preset = "Embedded"
 variant = "Bundled/Workbench"
 
@@ -83,12 +146,30 @@ features = "RouteWindow,RouteIPC,DevLog"
 preset = "Grove"
 variant = "Mountain"
 
+[pair.debug-grove-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-grove-reactor.toml"
+alias = "land-debug-grove-reactor"
+check_alias = "land-check-debug-grove-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,DevLog"
+preset = "Grove"
+variant = "Mountain"
+
 [pair.debug-grove-web]
 cargo_profile = "dev"
 config = ".config/land/generated/profiles/debug-grove-web.toml"
 alias = "land-debug-grove-web"
 check_alias = "land-check-debug-grove-web"
 features = "DevLog"
+preset = "GroveWeb"
+variant = "Bundled/Browser"
+
+[pair.debug-grove-web-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-grove-web-reactor.toml"
+alias = "land-debug-grove-web-reactor"
+check_alias = "land-check-debug-grove-web-reactor"
+features = "ReactorBackend,DevLog"
 preset = "GroveWeb"
 variant = "Bundled/Browser"
 
@@ -101,12 +182,30 @@ features = "RouteCocoon,DevLog"
 preset = "Headless"
 variant = "Node"
 
+[pair.debug-headless-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-headless-reactor.toml"
+alias = "land-debug-headless-reactor"
+check_alias = "land-check-debug-headless-reactor"
+features = "ReactorBackend,RouteCocoon,DevLog"
+preset = "Headless"
+variant = "Node"
+
 [pair.debug-ipc]
 cargo_profile = "dev"
 config = ".config/land/generated/profiles/debug-ipc.toml"
 alias = "land-debug-ipc"
 check_alias = "land-check-debug-ipc"
 features = "RouteWindow,RouteIPC,RouteCocoon,DevLog"
+preset = "IPC"
+variant = "Bundled/Workbench"
+
+[pair.debug-ipc-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-ipc-reactor.toml"
+alias = "land-debug-ipc-reactor"
+check_alias = "land-check-debug-ipc-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,RouteCocoon,DevLog"
 preset = "IPC"
 variant = "Bundled/Workbench"
 
@@ -119,6 +218,15 @@ features = "RouteWindow,RouteEmbedded,RouteIPC,DevLog"
 preset = "Minimal"
 variant = "Bundled/Workbench"
 
+[pair.debug-minimal-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-minimal-reactor.toml"
+alias = "land-debug-minimal-reactor"
+check_alias = "land-check-debug-minimal-reactor"
+features = "ReactorBackend,RouteWindow,RouteEmbedded,RouteIPC,DevLog"
+preset = "Minimal"
+variant = "Bundled/Workbench"
+
 [pair.debug-mountain]
 cargo_profile = "dev"
 config = ".config/land/generated/profiles/debug-mountain.toml"
@@ -128,12 +236,39 @@ features = "RouteWindow,RouteIPC,RouteCocoon,DevLog"
 preset = "Sidecar"
 variant = "Mountain"
 
+[pair.debug-mountain-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-mountain-reactor.toml"
+alias = "land-debug-mountain-reactor"
+check_alias = "land-check-debug-mountain-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,RouteCocoon,DevLog"
+preset = "Sidecar"
+variant = "Mountain"
+
+[pair.debug-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-reactor.toml"
+alias = "land-debug-reactor"
+check_alias = "land-check-debug-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,RouteCocoon,DevLog"
+preset = "Sidecar"
+variant = "Mountain"
+
 [pair.debug-remote]
 cargo_profile = "dev"
 config = ".config/land/generated/profiles/debug-remote.toml"
 alias = "land-debug-remote"
 check_alias = "land-check-debug-remote"
 features = "RouteWindow,DevLog"
+preset = "Remote"
+variant = "Mountain"
+
+[pair.debug-remote-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-remote-reactor.toml"
+alias = "land-debug-remote-reactor"
+check_alias = "land-check-debug-remote-reactor"
+features = "ReactorBackend,RouteWindow,DevLog"
 preset = "Remote"
 variant = "Mountain"
 
@@ -155,12 +290,39 @@ features = "RouteServer,DevLog"
 preset = "ServerNode"
 variant = "Node"
 
+[pair.debug-server-node-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-server-node-reactor.toml"
+alias = "land-debug-server-node-reactor"
+check_alias = "land-check-debug-server-node-reactor"
+features = "ReactorBackend,RouteServer,DevLog"
+preset = "ServerNode"
+variant = "Node"
+
+[pair.debug-server-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-server-reactor.toml"
+alias = "land-debug-server-reactor"
+check_alias = "land-check-debug-server-reactor"
+features = "ReactorBackend,RouteServer,RouteWindow,DevLog"
+preset = "Server"
+variant = "Mountain"
+
 [pair.debug-sessions-bundled]
 cargo_profile = "dev"
 config = ".config/land/generated/profiles/debug-sessions-bundled.toml"
 alias = "land-debug-sessions-bundled"
 check_alias = "land-check-debug-sessions-bundled"
 features = "RouteWindow,RouteIPC,RouteCocoon,DevLog"
+preset = "Bundled"
+variant = "Bundled/Workbench"
+
+[pair.debug-sessions-bundled-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-sessions-bundled-reactor.toml"
+alias = "land-debug-sessions-bundled-reactor"
+check_alias = "land-check-debug-sessions-bundled-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,RouteCocoon,DevLog"
 preset = "Bundled"
 variant = "Bundled/Workbench"
 
@@ -173,12 +335,30 @@ features = "RouteWindow,RouteIPC,RouteCocoon,DevLog"
 preset = "Sidecar"
 variant = "Mountain"
 
+[pair.debug-sidecar-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-sidecar-reactor.toml"
+alias = "land-debug-sidecar-reactor"
+check_alias = "land-check-debug-sidecar-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,RouteCocoon,DevLog"
+preset = "Sidecar"
+variant = "Mountain"
+
 [pair.debug-sky]
 cargo_profile = "dev"
 config = ".config/land/generated/profiles/debug-sky.toml"
 alias = "land-debug-sky"
 check_alias = "land-check-debug-sky"
 features = "RouteWindow,RouteCocoon,DevLog"
+preset = "Sky"
+variant = "Mountain"
+
+[pair.debug-sky-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-sky-reactor.toml"
+alias = "land-debug-sky-reactor"
+check_alias = "land-check-debug-sky-reactor"
+features = "ReactorBackend,RouteWindow,RouteCocoon,DevLog"
 preset = "Sky"
 variant = "Mountain"
 
@@ -191,12 +371,30 @@ features = "RouteWindow,RouteIPC,DevLog"
 preset = "Static"
 variant = "Mountain"
 
+[pair.debug-static-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-static-reactor.toml"
+alias = "land-debug-static-reactor"
+check_alias = "land-check-debug-static-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,DevLog"
+preset = "Static"
+variant = "Mountain"
+
 [pair.debug-vine-grpc]
 cargo_profile = "dev"
 config = ".config/land/generated/profiles/debug-vine-grpc.toml"
 alias = "land-debug-vine-grpc"
 check_alias = "land-check-debug-vine-grpc"
 features = "RouteWindow,RouteCocoon,DevLog"
+preset = "VineGRPC"
+variant = "Mountain"
+
+[pair.debug-vine-grpc-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-vine-grpc-reactor.toml"
+alias = "land-debug-vine-grpc-reactor"
+check_alias = "land-check-debug-vine-grpc-reactor"
+features = "ReactorBackend,RouteWindow,RouteCocoon,DevLog"
 preset = "VineGRPC"
 variant = "Mountain"
 
@@ -209,12 +407,30 @@ features = "RouteWindow,RouteCocoon,DevLog"
 preset = "VineGRPCWeb"
 variant = "Mountain"
 
+[pair.debug-vine-grpc-web-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-vine-grpc-web-reactor.toml"
+alias = "land-debug-vine-grpc-web-reactor"
+check_alias = "land-check-debug-vine-grpc-web-reactor"
+features = "ReactorBackend,RouteWindow,RouteCocoon,DevLog"
+preset = "VineGRPCWeb"
+variant = "Mountain"
+
 [pair.debug-workbench-bundled]
 cargo_profile = "dev"
 config = ".config/land/generated/profiles/debug-workbench-bundled.toml"
 alias = "land-debug-workbench-bundled"
 check_alias = "land-check-debug-workbench-bundled"
 features = "RouteWindow,RouteIPC,RouteCocoon,DevLog"
+preset = "Bundled"
+variant = "Bundled/Workbench"
+
+[pair.debug-workbench-bundled-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-workbench-bundled-reactor.toml"
+alias = "land-debug-workbench-bundled-reactor"
+check_alias = "land-check-debug-workbench-bundled-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,RouteCocoon,DevLog"
 preset = "Bundled"
 variant = "Bundled/Workbench"
 
@@ -227,12 +443,30 @@ features = "RouteWindow,RouteIPC,DevLog"
 preset = "Worker"
 variant = "Mountain"
 
+[pair.debug-worker-reactor]
+cargo_profile = "dev"
+config = ".config/land/generated/profiles/debug-worker-reactor.toml"
+alias = "land-debug-worker-reactor"
+check_alias = "land-check-debug-worker-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,DevLog"
+preset = "Worker"
+variant = "Mountain"
+
 [pair.oxc-bundle]
 cargo_profile = "release"
 config = ".config/land/generated/profiles/oxc-bundle.toml"
 alias = "land-oxc-bundle"
 check_alias = "land-check-oxc-bundle"
 features = "RouteWindow,RouteIPC,RouteCocoon"
+preset = "Bundled"
+variant = "Bundled/Workbench"
+
+[pair.oxc-bundle-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/oxc-bundle-reactor.toml"
+alias = "land-oxc-bundle-reactor"
+check_alias = "land-check-oxc-bundle-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,RouteCocoon"
 preset = "Bundled"
 variant = "Bundled/Workbench"
 
@@ -254,12 +488,30 @@ features = "RouteWindow,RouteIPC,RouteCocoon"
 preset = "Bundled"
 variant = "Bundled/Workbench"
 
+[pair.production-bundled-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/production-bundled-reactor.toml"
+alias = "land-production-bundled-reactor"
+check_alias = "land-check-production-bundled-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,RouteCocoon"
+preset = "Bundled"
+variant = "Bundled/Workbench"
+
 [pair.production-embedded]
 cargo_profile = "release"
 config = ".config/land/generated/profiles/production-embedded.toml"
 alias = "land-production-embedded"
 check_alias = "land-check-production-embedded"
 features = "RouteWindow,RouteEmbedded,RouteIPC,RouteCocoon"
+preset = "Embedded"
+variant = "Bundled/Workbench"
+
+[pair.production-embedded-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/production-embedded-reactor.toml"
+alias = "land-production-embedded-reactor"
+check_alias = "land-check-production-embedded-reactor"
+features = "ReactorBackend,RouteWindow,RouteEmbedded,RouteIPC,RouteCocoon"
 preset = "Embedded"
 variant = "Bundled/Workbench"
 
@@ -272,12 +524,30 @@ features = "RouteWindow,RouteIPC"
 preset = "Grove"
 variant = "Mountain"
 
+[pair.production-grove-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/production-grove-reactor.toml"
+alias = "land-production-grove-reactor"
+check_alias = "land-check-production-grove-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC"
+preset = "Grove"
+variant = "Mountain"
+
 [pair.production-grove-web]
 cargo_profile = "release"
 config = ".config/land/generated/profiles/production-grove-web.toml"
 alias = "land-production-grove-web"
 check_alias = "land-check-production-grove-web"
 features = ""
+preset = "GroveWeb"
+variant = "Bundled/Browser"
+
+[pair.production-grove-web-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/production-grove-web-reactor.toml"
+alias = "land-production-grove-web-reactor"
+check_alias = "land-check-production-grove-web-reactor"
+features = "ReactorBackend"
 preset = "GroveWeb"
 variant = "Bundled/Browser"
 
@@ -290,12 +560,30 @@ features = "RouteCocoon"
 preset = "Headless"
 variant = "Node"
 
+[pair.production-headless-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/production-headless-reactor.toml"
+alias = "land-production-headless-reactor"
+check_alias = "land-check-production-headless-reactor"
+features = "ReactorBackend,RouteCocoon"
+preset = "Headless"
+variant = "Node"
+
 [pair.production-ipc]
 cargo_profile = "release"
 config = ".config/land/generated/profiles/production-ipc.toml"
 alias = "land-production-ipc"
 check_alias = "land-check-production-ipc"
 features = "RouteWindow,RouteIPC,RouteCocoon"
+preset = "IPC"
+variant = "Bundled/Workbench"
+
+[pair.production-ipc-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/production-ipc-reactor.toml"
+alias = "land-production-ipc-reactor"
+check_alias = "land-check-production-ipc-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,RouteCocoon"
 preset = "IPC"
 variant = "Bundled/Workbench"
 
@@ -308,12 +596,39 @@ features = "RouteWindow,RouteEmbedded,RouteIPC"
 preset = "Minimal"
 variant = "Bundled/Workbench"
 
+[pair.production-minimal-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/production-minimal-reactor.toml"
+alias = "land-production-minimal-reactor"
+check_alias = "land-check-production-minimal-reactor"
+features = "ReactorBackend,RouteWindow,RouteEmbedded,RouteIPC"
+preset = "Minimal"
+variant = "Bundled/Workbench"
+
+[pair.production-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/production-reactor.toml"
+alias = "land-production-reactor"
+check_alias = "land-check-production-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,RouteCocoon"
+preset = "Sidecar"
+variant = "Mountain"
+
 [pair.production-remote]
 cargo_profile = "release"
 config = ".config/land/generated/profiles/production-remote.toml"
 alias = "land-production-remote"
 check_alias = "land-check-production-remote"
 features = "RouteWindow"
+preset = "Remote"
+variant = "Mountain"
+
+[pair.production-remote-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/production-remote-reactor.toml"
+alias = "land-production-remote-reactor"
+check_alias = "land-check-production-remote-reactor"
+features = "ReactorBackend,RouteWindow"
 preset = "Remote"
 variant = "Mountain"
 
@@ -335,12 +650,39 @@ features = "RouteServer"
 preset = "ServerNode"
 variant = "Node"
 
+[pair.production-server-node-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/production-server-node-reactor.toml"
+alias = "land-production-server-node-reactor"
+check_alias = "land-check-production-server-node-reactor"
+features = "ReactorBackend,RouteServer"
+preset = "ServerNode"
+variant = "Node"
+
+[pair.production-server-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/production-server-reactor.toml"
+alias = "land-production-server-reactor"
+check_alias = "land-check-production-server-reactor"
+features = "ReactorBackend,RouteServer,RouteWindow"
+preset = "Server"
+variant = "Mountain"
+
 [pair.production-sidecar]
 cargo_profile = "release"
 config = ".config/land/generated/profiles/production-sidecar.toml"
 alias = "land-production-sidecar"
 check_alias = "land-check-production-sidecar"
 features = "RouteWindow,RouteIPC,RouteCocoon"
+preset = "Sidecar"
+variant = "Mountain"
+
+[pair.production-sidecar-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/production-sidecar-reactor.toml"
+alias = "land-production-sidecar-reactor"
+check_alias = "land-check-production-sidecar-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,RouteCocoon"
 preset = "Sidecar"
 variant = "Mountain"
 
@@ -353,12 +695,30 @@ features = "RouteWindow,RouteCocoon"
 preset = "Sky"
 variant = "Mountain"
 
+[pair.production-sky-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/production-sky-reactor.toml"
+alias = "land-production-sky-reactor"
+check_alias = "land-check-production-sky-reactor"
+features = "ReactorBackend,RouteWindow,RouteCocoon"
+preset = "Sky"
+variant = "Mountain"
+
 [pair.production-worker]
 cargo_profile = "release"
 config = ".config/land/generated/profiles/production-worker.toml"
 alias = "land-production-worker"
 check_alias = "land-check-production-worker"
 features = "RouteWindow,RouteIPC"
+preset = "Worker"
+variant = "Mountain"
+
+[pair.production-worker-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/production-worker-reactor.toml"
+alias = "land-production-worker-reactor"
+check_alias = "land-check-production-worker-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC"
 preset = "Worker"
 variant = "Mountain"
 
@@ -380,12 +740,30 @@ features = "RouteWindow,RouteEmbedded,RouteIPC,RouteCocoon"
 preset = "Embedded"
 variant = "Bundled/Workbench"
 
+[pair.release-embedded-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/release-embedded-reactor.toml"
+alias = "land-release-embedded-reactor"
+check_alias = "land-check-release-embedded-reactor"
+features = "ReactorBackend,RouteWindow,RouteEmbedded,RouteIPC,RouteCocoon"
+preset = "Embedded"
+variant = "Bundled/Workbench"
+
 [pair.release-ipc]
 cargo_profile = "release"
 config = ".config/land/generated/profiles/release-ipc.toml"
 alias = "land-release-ipc"
 check_alias = "land-check-release-ipc"
 features = "RouteWindow,RouteIPC,RouteCocoon"
+preset = "IPC"
+variant = "Bundled/Workbench"
+
+[pair.release-ipc-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/release-ipc-reactor.toml"
+alias = "land-release-ipc-reactor"
+check_alias = "land-check-release-ipc-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,RouteCocoon"
 preset = "IPC"
 variant = "Bundled/Workbench"
 
@@ -398,12 +776,39 @@ features = "RouteWindow,RouteEmbedded,RouteIPC"
 preset = "Minimal"
 variant = "Bundled/Workbench"
 
+[pair.release-minimal-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/release-minimal-reactor.toml"
+alias = "land-release-minimal-reactor"
+check_alias = "land-check-release-minimal-reactor"
+features = "ReactorBackend,RouteWindow,RouteEmbedded,RouteIPC"
+preset = "Minimal"
+variant = "Bundled/Workbench"
+
+[pair.release-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/release-reactor.toml"
+alias = "land-release-reactor"
+check_alias = "land-check-release-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,RouteCocoon"
+preset = "Sidecar"
+variant = "Mountain"
+
 [pair.release-server]
 cargo_profile = "release"
 config = ".config/land/generated/profiles/release-server.toml"
 alias = "land-release-server"
 check_alias = "land-check-release-server"
 features = "RouteServer,RouteWindow"
+preset = "Server"
+variant = "Mountain"
+
+[pair.release-server-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/release-server-reactor.toml"
+alias = "land-release-server-reactor"
+check_alias = "land-check-release-server-reactor"
+features = "ReactorBackend,RouteServer,RouteWindow"
 preset = "Server"
 variant = "Mountain"
 
@@ -416,6 +821,15 @@ features = "RouteWindow,RouteIPC,RouteCocoon"
 preset = "Sidecar"
 variant = "Mountain"
 
+[pair.release-sidecar-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/release-sidecar-reactor.toml"
+alias = "land-release-sidecar-reactor"
+check_alias = "land-check-release-sidecar-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,RouteCocoon"
+preset = "Sidecar"
+variant = "Mountain"
+
 [pair.swc-bundle]
 cargo_profile = "release"
 config = ".config/land/generated/profiles/swc-bundle.toml"
@@ -425,11 +839,29 @@ features = "RouteWindow,RouteIPC,RouteCocoon"
 preset = "Bundled"
 variant = "Bundled/Workbench"
 
+[pair.swc-bundle-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/swc-bundle-reactor.toml"
+alias = "land-swc-bundle-reactor"
+check_alias = "land-check-swc-bundle-reactor"
+features = "ReactorBackend,RouteWindow,RouteIPC,RouteCocoon"
+preset = "Bundled"
+variant = "Bundled/Workbench"
+
 [pair.web-browser]
 cargo_profile = "release"
 config = ".config/land/generated/profiles/web-browser.toml"
 alias = "land-web-browser"
 check_alias = "land-check-web-browser"
 features = "RouteServer"
+preset = "ServerBrowser"
+variant = "Browser"
+
+[pair.web-browser-reactor]
+cargo_profile = "release"
+config = ".config/land/generated/profiles/web-browser-reactor.toml"
+alias = "land-web-browser-reactor"
+check_alias = "land-check-web-browser-reactor"
+features = "ReactorBackend,RouteServer"
 preset = "ServerBrowser"
 variant = "Browser"

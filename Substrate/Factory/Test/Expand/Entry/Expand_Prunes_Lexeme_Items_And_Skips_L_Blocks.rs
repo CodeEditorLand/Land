@@ -26,7 +26,9 @@ fn Fn() {
 	// ordinary local re-export stays.
 	let Mixed = Factory::Expand::Entry::Fn(
 		"use Lexeme::L;\nL! { local V }\npub(crate) use V;\nfn f() -> i32 { T!(Or(None, 3)) }\n",
+
 		&[],
+
 		"probe.rs",
 	)
 	.expect("mixed source expands");

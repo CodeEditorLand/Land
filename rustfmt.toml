@@ -59,7 +59,10 @@ trailing_semicolon = true
 type_punctuation_density = "Wide"
 unstable_features = true
 use_field_init_shorthand = true
-use_small_heuristics = "Default"
+# "Max" derives every width heuristic from the effective max_width. Explicit
+# heuristic overrides go stale when rustfmt reduces max_width to format macro
+# bodies, which makes it clamp and warn for every macro arm.
+use_small_heuristics = "Max"
 use_try_shorthand = true
 where_single_line = false
 wrap_comments = true
@@ -117,14 +120,3 @@ ignore = [
 	# SideCar's vendored Node distribution per platform/version.
 	"**/SideCar/*/NODE/",
 ]
-
-# Small-heuristic overrides: every construct may use the full width.
-# rustfmt rejects a heuristic equal to max_width (it clamps and warns on every
-# run), so these sit one column below it.
-array_width = 79
-attr_fn_like_width = 79
-chain_width = 79
-fn_call_width = 79
-struct_lit_width = 79
-struct_variant_width = 79
-single_line_if_else_max_width = 79

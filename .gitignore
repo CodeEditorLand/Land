@@ -21,6 +21,10 @@ Documentation/Rust/CACHEDIR.TAG
 node_modules/
 tsconfig.tsbuildinfo
 
+# The ConsoleViewer image pins its dependency graph with a committed lockfile
+# so the Docker build can run `cargo build --locked`.
+!Container/ConsoleViewer/Cargo.lock
+
 # Python bytecode cache
 __pycache__/
 

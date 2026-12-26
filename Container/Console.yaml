@@ -57,6 +57,3 @@ services:
             COLLECTOR_OTLP_ENABLED: "true"
             SPAN_STORAGE_TYPE: "memory"
             MEMORY_MAX_TRACES: "100000"
-
-volumes:
-    Land-Console-Telemetry:

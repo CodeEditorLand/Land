@@ -1552,7 +1552,7 @@ Target/release/Maintain Build --help
 | [**Tokio**](https://tokio.rs/) and [**Tonic**](https://github.com/hyperium/tonic) | The asynchronous runtime and `gRPC` framework that are the backbone of our high-performance IPC.                                    |
 | [**Astro**](https://astro.build/)                                                 | A content-driven approach that allows us to build a fast and modern user interface for the [`Sky`][Sky] 🌌 component.               |
 | [**PNPM**](https://pnpm.io/)                                                      | Efficient and reliable management of our JavaScript dependencies.                                                                   |
-| and many many more...                                                             | <!-- TODO: Add a full list -->                                                                                                      |
+| and many many more...                                                             | Enumerated in `Cargo.toml`, `package.json`, their lockfiles, and the vendored trees under `Dependency/`.                            |
 
 - We extend our sincere gratitude to the maintainers and contributors of these
   and all the other dependencies we use. ❤️

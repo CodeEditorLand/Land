@@ -4,34 +4,36 @@ export default {
 	// =========================================================================
 	// Core Formatting Options
 	// =========================================================================
-	// Max line length before wrapping. 80 is standard for readability.
+	// Always include parens for arrow functions: (x) => x.
 	arrowParens: "always",
 
-	// Use tabs for indentation (accessibility friendly).
+	// Organize Attributes plugin: group attributes by regex, case-sensitive,
+	// sorted A-Z. `$DEFAULT` catches everything not matched by a group.
 	attributeGroups: ["$DEFAULT", "^data-"],
 
-	// Number of spaces per tab (visual width).
 	attributeIgnoreCase: false,
 
-	// Always use semicolons at end of statements.
 	attributeSort: "ASC",
 
-	// Use double quotes instead of single quotes.
+	// Put `>` on the same line as the last attribute in JSX/HTML.
 	bracketSameLine: true,
 
-	// Trailing commas wherever valid (ES5+). Helps git diffs.
+	// Print spaces between brackets in object literals: { foo: bar }.
 	bracketSpacing: true,
 
-	// Put > on the same line as the last attribute in JSX/HTML.
+	// Auto-format embedded code blocks (like in Markdown).
 	embeddedLanguageFormatting: "auto",
 
-	// Print spaces between brackets in object literals. { foo: bar }
+	// Line endings: Linux/macOS style (LF).
 	endOfLine: "lf",
 
-	// Always include parens for arrow functions. (x) => x
+	// CSS-style whitespace handling in HTML (respects display: inline).
 	htmlWhitespaceSensitivity: "css",
 
-	// Line endings: Linux/macOS style (LF).
+	// =========================================================================
+	// Plugin: Sort Imports (@ianvs/prettier-plugin-sort-imports)
+	// =========================================================================
+	// Define the order of imports. Empty strings create blank lines.
 	importOrder: [
 		// Core aliases
 		"^@core/(.*)$",
@@ -57,19 +59,18 @@ export default {
 		"^[./]",
 	],
 
-	// Wrap markdown text as-is/always since some renderers require it.
+	// Parser plugins to enable for import sorting analysis.
 	importOrderParserPlugins: ["typescript", "jsx", "decorators-legacy"],
 
-	// Quote properties in objects only when necessary.
+	// TypeScript version the import sorter targets.
 	importOrderTypeScriptVersion: "5.5.4",
 
-	// =========================================================================
-	// HTML / JSX Specifics
-	// =========================================================================
-	// CSS-style whitespace handling in HTML (respects display: inline).
+	// Use double quotes in JSX attributes.
 	jsxSingleQuote: false,
 
-	// Use double quotes in JSX attributes.
+	// =========================================================================
+	// File Overrides
+	// =========================================================================
 	overrides: [
 		// JavaScript / JSX
 		{
@@ -168,7 +169,9 @@ export default {
 		},
 	],
 
-	// Indent script and style tags in Vue files.
+	// =========================================================================
+	// Plugins
+	// =========================================================================
 	plugins: [
 		"@prettier/plugin-oxc",
 
@@ -183,9 +186,10 @@ export default {
 		// package.json field ordering, alongside packagejson above.
 		"prettier-plugin-pkg",
 
-		// Shell scripts are owned by shfmt (`dum Format shell`), not by
-		// Prettier: the two disagree on redirection spacing and would fight.
-		// *.sh / *.bash are listed in .prettierignore for the same reason.
+		// Shell scripts are owned by shfmt (`Maintain Format --Only shell`),
+		// not by Prettier: the two disagree on redirection spacing and would
+		// fight. *.sh / *.bash are listed in .prettierignore for the same
+		// reason.
 
 		// Svelte components (the override below selects the parser).
 		"prettier-plugin-svelte",
@@ -200,42 +204,30 @@ export default {
 		"prettier-plugin-tailwindcss",
 	],
 
-	// Auto-format embedded code blocks (like in Markdown).
+	// Max line length before wrapping.
 	printWidth: 80,
 
-	// =========================================================================
-	// Plugins
-	// =========================================================================
-	// Note: 'prettier-plugin-tailwindcss' MUST be loaded last to work
-	// correctly with other plugins.
+	// Wrap markdown text as-is/always since some renderers require it.
 	proseWrap: "always",
 
-	// =========================================================================
-	// Plugin: Organize Attributes
-	// =========================================================================
-	// Sort attributes alphabetically? "ASC" (A-Z) or false (disabled).
+	// Quote properties in objects only when necessary.
 	quoteProps: "preserve",
 
-	// Case sensitivity for attribute sorting.
+	// Always use semicolons at end of statements.
 	semi: true,
 
-	// Group attributes using Regex. '$DEFAULT' catches everything else.
+	// Use double quotes instead of single quotes.
 	singleQuote: false,
 
-	// =========================================================================
-	// Plugin: Sort Imports (@ianvs/prettier-plugin-sort-imports)
-	// =========================================================================
-	// Define the order of imports. Empty strings create blank lines.
+	// Number of spaces per tab (visual width).
 	tabWidth: 4,
 
-	// parser plugins to enable for import sorting analysis.
+	// Trailing commas wherever valid (ES5+). Helps git diffs.
 	trailingComma: "all",
 
+	// Use tabs for indentation (accessibility friendly).
 	useTabs: true,
 
-	// =========================================================================
-	// File Overrides
-	// =========================================================================
-	// Note: tailwindConfig is only applied to files that use Tailwind CSS classes
+	// Indent the script and style blocks of Vue single-file components.
 	vueIndentScriptAndStyle: true,
 };

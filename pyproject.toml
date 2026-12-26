@@ -1,13 +1,14 @@
 # Python tooling for Land.
 #
-# The repository is not a Python project, but it carries formatter and audit
-# scripts under Documentation/. They follow the same house style as
-# everything else: 80 columns, tabs, LF, one final newline.
+# The repository is not a Python project; Python is only a formatting target
+# for `Maintain Format --Only python`, which runs `ruff format` over any
+# Python files found outside the excluded trees. They follow the same house
+# style as everything else: 80 columns, tabs, LF, one final newline.
 #
-# `dum Format` runs `Maintain Format --Only python`, which calls `ruff format`.
+# `Maintain Format` (or `pnpm Format`) includes that pass.
 
 [tool.ruff]
-# House width - the same 80 as prettier.config.mjs and rustfmt.toml.
+# House width - the same 80 as prettier.config.js and rustfmt.toml.
 line-length = 80
 
 target-version = "py312"

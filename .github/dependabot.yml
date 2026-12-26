@@ -12,7 +12,6 @@ updates:
       schedule:
           interval: "daily"
       versioning-strategy: lockfile-only
-      
 
     - package-ecosystem: "npm"
       directory: "/"
@@ -29,4 +28,3 @@ updates:
       schedule:
           interval: "daily"
       versioning-strategy: increase
-      

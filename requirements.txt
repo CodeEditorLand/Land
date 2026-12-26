@@ -2,8 +2,10 @@
 # Python
 # =============================================================================
 #
-# No external packages required. The `python` pass shells out to
-# `ruff`, which is a binary, not a package.
+# No third-party Python imports are required. The `python` pass shells out to
+# `ruff`, which is a binary rather than an importable package; it is pinned
+# below so `pip install -r requirements.txt` provisions the same formatter
+# version that `Maintain Format --Only python` invokes.
 #
 # Minimum Python version: 3.10
 #   - str | None union syntax without __future__ annotations (PEP 604, 3.10+)
@@ -41,7 +43,8 @@ ruff==0.17.7
 # pnpm      - Package manager; pinned via packageManager in package.json
 #   brew install pnpm  /  npm install -g pnpm
 #
-# lychee    - Link checker for Markdown / Rust / TS docs (Maintain/Check/Links.sh)
+# lychee    - Link checker for Markdown / Rust / TS docs; its configuration
+#             lives in `.lychee.toml` and `.lycheeignore` at the repository root
 #   macOS:  brew install lychee
 #   Linux:  cargo install lychee-cli
 #   https://github.com/lycheeverse/lychee
@@ -54,13 +57,16 @@ ruff==0.17.7
 # Node.js / pnpm ecosystem
 # =============================================================================
 #
-# Node.js 22 LTS / 24  - build and dev server runtime
-#   npm / corepack will select the version pinned by package.json
-#   packageManager: pnpm@11.3.0
+# Node.js 24  - build and dev server runtime
+#   The exact Node version is pinned in .nvmrc (24.22.3); packageManager in
+#   package.json selects pnpm@12.30.1, which corepack provisions.
 #
-# Primary workspace dependencies (installed by pnpm install):
+# Primary root workspace dependencies (installed by pnpm install):
 #   @tauri-apps/cli         - Tauri application lifecycle / build
-#   esbuild                 - TS/JS bundler used by build and scripts
 #   prettier + plugins      - code formatter for TS/JS/JSON/Markdown
+#   tailwindcss             - CSS utility engine
+#   turbo                   - task runner behind the package.json scripts
 #   typescript              - TS compiler / language services
-#   vitest / vite / jsdom   - test runner + dev server + DOM environment
+#
+# Element packages carry their own build and test tooling (esbuild, vite,
+# vitest, jsdom) in their package manifests.

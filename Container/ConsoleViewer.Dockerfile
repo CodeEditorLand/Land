@@ -15,6 +15,8 @@ WORKDIR /src
 
 COPY Container/ConsoleViewer/Cargo.toml ./Container/ConsoleViewer/Cargo.toml
 
+COPY Container/ConsoleViewer/Cargo.lock ./Container/ConsoleViewer/Cargo.lock
+
 COPY Container/ConsoleViewer/Source ./Container/ConsoleViewer/Source
 
 # The one path dependency: `Container/ConsoleViewer/Cargo.toml` names
@@ -26,10 +28,9 @@ COPY Dependency/Development/Dependency/bbtree/bbtree ./Dependency/Development/De
 
 WORKDIR /src/Container/ConsoleViewer
 
-# This crate is its own workspace and commits no Cargo.lock, so the build
-# resolves its dependency graph once. Commit a lockfile and restore `--locked`
-# to pin that resolution.
-RUN cargo build --release --bin ConsoleViewer --bin Bundle
+# This crate is its own workspace and commits its Cargo.lock, so `--locked`
+# pins the resolved dependency graph for the image build.
+RUN cargo build --release --locked --bin ConsoleViewer --bin Bundle
 
 # The bundle is keyed by hashes baked into the binary just built, so it has to
 # be written from that binary and no other.

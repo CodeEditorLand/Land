@@ -43,6 +43,11 @@ if (!Rest) {
 		stdio: "inherit",
 	});
 
+	if (Built.error) {
+		console.error(`Could not run ${Cargo}: ${Built.error.message}`);
+		process.exit(1);
+	}
+
 	if (Built.status !== 0) {
 		process.exit(Built.status ?? 1);
 	}
@@ -60,10 +65,20 @@ if (!Rest) {
 const Environment = {
 	...process.env,
 	LiveReloadPort: Port,
-	PATH: `${join(Root, "node_modules", ".bin")}${delimiter}${process.env.PATH ?? ""}`,
 	TauriDev: "true",
 	Variant,
 };
+
+// `process.env` is a case-insensitive proxy on Windows, but spreading it into
+// a plain object keeps the original casing (`Path`). Adding a second `PATH`
+// key would make the duplicate ambiguous to `spawn`, so update whichever
+// spelling already exists.
+const PathKey =
+	Object.keys(Environment).find((Name) => Name.toUpperCase() === "PATH") ??
+	"PATH";
+
+Environment[PathKey] =
+	`${join(Root, "node_modules", ".bin")}${delimiter}${Environment[PathKey] ?? ""}`;
 
 const Child = spawn(
 	Rest,
@@ -75,9 +90,19 @@ const Child = spawn(
 	},
 );
 
+Child.on("error", (Cause) => {
+	console.error(`Could not start Rest (${Rest}): ${Cause.message}`);
+	process.exit(1);
+});
+
 Child.on("exit", (Code, Signal) => {
 	if (Signal) {
-		process.kill(process.pid, Signal);
+		try {
+			process.kill(process.pid, Signal);
+		} catch {
+			process.exit(1);
+		}
+
 		return;
 	}
 
@@ -86,6 +111,8 @@ Child.on("exit", (Code, Signal) => {
 
 for (const Signal of ["SIGINT", "SIGTERM"]) {
 	process.on(Signal, () => {
-		Child.kill(Signal);
+		if (Child.exitCode === null && Child.signalCode === null) {
+			Child.kill(Signal);
+		}
 	});
 }

@@ -53,14 +53,31 @@ jobs:
         steps:
             - uses: actions/checkout@v7.0.1
 
-            - run: |
-                  echo "Update: $(date)" > .github/Update.md
+            - name: Refresh the recorded update timestamp
+              run: |
+                  python3 - <<'PY'
+                  from datetime import datetime, timezone
+                  from pathlib import Path
 
-            - run: |
+                  path = Path(".github/Update.md")
+                  lines = path.read_text(encoding="utf-8").splitlines()
+                  stamp = datetime.now(timezone.utc).strftime("%a %b %d %H:%M:%S UTC %Y")
+                  marker = "- `Update: "
+                  for index, line in enumerate(lines):
+                      if line.startswith(marker):
+                          lines[index] = f"{marker}{stamp}`"
+                          break
+                  else:
+                      lines.insert(1, f"{marker}{stamp}`")
+                  path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+                  PY
+
+            - name: Commit the refreshed timestamp
+              run: |
                   git config user.name "Auto"
                   git config user.email "Commit@PlayForm.Cloud"
-                  git add .
-                  git commit -a --allow-empty-message -m ""
+                  git add .github/Update.md
+                  git diff --cached --quiet || git commit -m "chore(auto): refresh update timestamp"
 
             - uses: ad-m/github-push-action@v1.3.0
               with:

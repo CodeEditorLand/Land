@@ -26,6 +26,26 @@ fn Fn() {
 		Flag_From_Path("Capability/"),
 		Err(String::from("capability path has no name"))
 	);
+
+	assert!(
+		Flag_From_Path("Capability/Window Close").is_err(),
+		"a name with a space is refused instead of reaching Ident::new"
+	);
+
+	assert!(
+		Flag_From_Path("Capability/9Lives").is_err(),
+		"a name starting with a digit is refused"
+	);
+
+	assert!(
+		Flag_From_Path("Capability/Window-Close").is_err(),
+		"a name with punctuation is refused"
+	);
+
+	assert_eq!(
+		Flag_From_Path("Capability/Window_2"),
+		Ok(String::from("land_cap_window_2"))
+	);
 }
 
 use crate::Flag_From_Path::Fn as Flag_From_Path;

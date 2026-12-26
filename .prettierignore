@@ -1,6 +1,6 @@
 # ===========================================================================
 # Canonical exclusions - mirrored to:
-#   Maintain/Format.sh             (shfmt / rustfmt find paths)
+#   Maintain Format                (shfmt / rustfmt find paths)
 #   .vscode/settings.json          (files.exclude / search.exclude /
 #                                   files.watcherExclude / formatFiles.*)
 #   ../.vscode/settings.json       (workspace-root settings)
@@ -122,7 +122,7 @@ Element/*/Source/Configuration/ESBuild/*.js
 # ---------------------------------------------------------------------------
 # Shell scripts
 # ---------------------------------------------------------------------------
-# shfmt owns these (`dum Format shell`, and the editor's [shellscript]
+# shfmt owns these (`Maintain Format --Only shell`, and the editor's [shellscript]
 # formatter). Prettier's shell plugin puts a space after redirection operators
 # where shfmt does not, so two formatters on one file flip it back and forth.
 *.sh

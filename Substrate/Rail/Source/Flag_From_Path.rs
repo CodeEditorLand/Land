@@ -4,8 +4,8 @@
 //!
 //! - `Fn(<Path>) -> Result<String, String>` MUST derive the cfg flag from a
 //!   `Capability/<Name>` path.
-//! - A raw `land_cap_*` flag, a path without `Capability/`, or an empty name
-//!   MUST be refused.
+//! - A raw `land_cap_*` flag, a path without `Capability/`, an empty name, or a
+//!   name that is not an identifier MUST be refused.
 //!
 //! ## Limits
 //!
@@ -26,6 +26,20 @@ pub(crate) fn Fn(Path:&str) -> Result<String, String> {
 
 	if Name.is_empty() {
 		return Err(String::from("capability path has no name"));
+	}
+
+	// The flag is handed to `proc_macro2::Ident::new`, which panics on a name
+	// that is not an identifier; refuse it as a compile error instead.
+	let mut Chars = Name.chars();
+
+	let Ident = matches!(Chars.next(), Some(First) if First.is_ascii_alphabetic() || First == '_')
+		&& Chars.all(|Each| Each.is_ascii_alphanumeric() || Each == '_');
+
+	if !Ident {
+		return Err(format!(
+			"capability name `{Name}` is not an identifier (letters, digits \
+			 and `_` only, not starting with a digit)"
+		));
 	}
 
 	Ok(Compositional::Cfg::Capability::Capability_Flag::Fn(Name))

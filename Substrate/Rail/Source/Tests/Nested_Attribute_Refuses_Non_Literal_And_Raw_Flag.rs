@@ -32,6 +32,15 @@ fn Fn() {
 		Nested_Attribute(&BadPath),
 		Err(String::from("expected a `Capability/<Name>` path"))
 	);
+
+	let BadName:TokenStream2 =
+		quote::quote! { Rail::when("Capability/Window Close") };
+
+	assert!(
+		Nested_Attribute(&BadName)
+			.expect_err("a non-identifier capability name is refused")
+			.contains("is not an identifier")
+	);
 }
 
 use proc_macro2::TokenStream as TokenStream2;

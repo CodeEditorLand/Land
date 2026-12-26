@@ -19,6 +19,7 @@ fn Fn() {
 
 	fs::write(
 		Authored.join("Library.rs"),
+
 		"/*! crate docs /* nested */ still docs ] */\n#![allow(dead_code)]\n//! line docs [with] brackets\npub fn Value() -> i32 { T!(Or(None, 1)) }\n",
 	)
 	.expect("library");
