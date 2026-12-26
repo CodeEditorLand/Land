@@ -34,15 +34,14 @@ where
 	S: FnMut(R::Event) + Send + 'static, {
 	let (port, receiver) = crate::bounded::<R::Command>(capacity);
 
-	let handle = ReactorHandle { port };
-
-	let abort = tasks.spawn(super::Runner::run::<R::Command, R::Event, _, _>(
-		move |command:R::Command, out:&mut Outbox<R::Event>| {
-			reactor.handle(command, out)
-		},
-		receiver,
-		sink,
-	));
-
-	(handle, abort)
+	(
+		ReactorHandle { port },
+		tasks.spawn(super::Runner::run::<R::Command, R::Event, _, _>(
+			move |command:R::Command, out:&mut Outbox<R::Event>| {
+				reactor.handle(command, out)
+			},
+			receiver,
+			sink,
+		)),
+	)
 }

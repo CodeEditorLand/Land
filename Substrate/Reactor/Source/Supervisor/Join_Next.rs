@@ -80,11 +80,9 @@ where
 
 					let factory = record.factory.as_mut()?;
 
-					let spawned = std::panic::catch_unwind(
+					let future = match std::panic::catch_unwind(
 						std::panic::AssertUnwindSafe(|| factory()),
-					);
-
-					let future = match spawned {
+					) {
 						Ok(future) => future,
 
 						Err(_) => {
@@ -100,27 +98,23 @@ where
 
 					let abort = self.tasks.spawn(future);
 
-					let new_task_id = abort.id();
-
 					let child = record.id;
 
-					self.children.insert(new_task_id, record);
+					self.children.insert(abort.id(), record);
 
 					self.handles.insert(child, abort);
 
 					return None;
 				}
 
-				let outcome = if error.is_panic() {
-					ChildOutcome::Panicked
-				} else {
-					ChildOutcome::Cancelled
-				};
-
 				Some(ChildExit {
 					child:record.id,
 
-					outcome,
+					outcome:if error.is_panic() {
+						ChildOutcome::Panicked
+					} else {
+						ChildOutcome::Cancelled
+					},
 
 					restarts:record.restarts,
 				})

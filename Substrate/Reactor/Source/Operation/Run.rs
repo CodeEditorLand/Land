@@ -124,7 +124,7 @@ pub(super) async fn run<T, E, F, Fut, P>(
 		// future without unsafe code.
 		let mut future = Box::pin(future);
 
-		let step = tokio::select! {
+		match tokio::select! {
 			biased;
 
 			_ = cancelled(&mut cancel) => Step::Cancelled,
@@ -136,9 +136,7 @@ pub(super) async fn run<T, E, F, Fut, P>(
 
 				Err(_) => Step::Panicked,
 			},
-		};
-
-		match step {
+		} {
 			Step::Settled(Ok(value)) => break Outcome::Completed(value),
 
 			Step::Settled(Err(error)) => {
@@ -158,7 +156,7 @@ pub(super) async fn run<T, E, F, Fut, P>(
 				let backoff = policy.backoff();
 
 				if !backoff.is_zero() {
-					let interrupted = tokio::select! {
+					if let Some(outcome) = tokio::select! {
 						biased;
 
 						_ = cancelled(&mut cancel) => Some(Outcome::Cancelled),
@@ -166,9 +164,7 @@ pub(super) async fn run<T, E, F, Fut, P>(
 						_ = deadline_at(deadline) => Some(Outcome::TimedOut),
 
 						_ = tokio::time::sleep(backoff) => None,
-					};
-
-					if let Some(outcome) = interrupted {
+					} {
 						break outcome;
 					}
 				}

@@ -36,7 +36,5 @@ where
 	S: FnMut(P::Event) + Send + 'static, {
 	let (handle, task) = spawn_proactor(proactor, capacity, sink);
 
-	let operations = Operations::new(handle, max_in_flight);
-
-	(operations, task)
+	(Operations::new(handle, max_in_flight), task)
 }

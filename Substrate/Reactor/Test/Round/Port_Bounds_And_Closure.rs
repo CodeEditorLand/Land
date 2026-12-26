@@ -32,9 +32,7 @@ async fn Bounded_Try_Send_Full_And_Async_Send() {
 
 	assert_eq!(port.capacity(), 1);
 
-	let clone = port.clone();
-
-	assert!(clone.try_send(2).is_ok());
+	assert!(port.clone().try_send(2).is_ok());
 
 	assert_eq!(port.capacity(), 0);
 

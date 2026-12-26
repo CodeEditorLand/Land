@@ -44,8 +44,6 @@ where
 
 	let cost:Arc<dyn Fn(&T) -> usize + Send + Sync + 'static> = Arc::new(cost);
 
-	let closed = Arc::new(AtomicBool::new(false));
-
 	(
 		BytePort {
 			sender,
@@ -54,7 +52,7 @@ where
 
 			cost:cost.clone(),
 
-			closed,
+			closed:Arc::new(AtomicBool::new(false)),
 
 			max_bytes,
 		},

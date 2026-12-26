@@ -40,9 +40,7 @@ impl super::Supervisor<()> {
 		let (handle, abort) =
 			crate::Actor::spawn_in(reactor, capacity, sink, &mut self.tasks);
 
-		let child = self.register(abort, None, 0);
-
-		(handle, child)
+		(handle, self.register(abort, None, 0))
 	}
 
 	/// Spawn an `Actor::Proactor` runner as a supervised child.
@@ -65,8 +63,6 @@ impl super::Supervisor<()> {
 			&mut self.tasks,
 		);
 
-		let child = self.register(abort, None, 0);
-
-		(handle, child)
+		(handle, self.register(abort, None, 0))
 	}
 }

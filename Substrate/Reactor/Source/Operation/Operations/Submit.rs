@@ -54,14 +54,12 @@ where
 
 		let mut slot = Some(future);
 
-		let factory = move |_attempt:u32| {
-			slot.take().expect("a single-attempt operation is polled once")
-		};
-
 		Ok(Admit_Impl::admit(
 			&self.inner,
 			permit,
-			factory,
+			move |_attempt:u32| {
+				slot.take().expect("a single-attempt operation is polled once")
+			},
 			RetryPolicy::none(),
 			None,
 		))

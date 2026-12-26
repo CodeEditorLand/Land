@@ -128,8 +128,9 @@ mod Tests {
 	/// No binary under a relative root keeps the bare-name PATH fallback.
 	#[test]
 	fn A_Missing_Binary_Under_A_Relative_Root_Falls_Back_To_The_Name() {
-		let Fixture = Fixture::New("missing");
-
-		assert_eq!("Rest", Fn("Rest", &Fixture.Relative(), false));
+		assert_eq!(
+			"Rest",
+			Fn("Rest", &Fixture::New("missing").Relative(), false)
+		);
 	}
 }

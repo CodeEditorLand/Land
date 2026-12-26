@@ -40,15 +40,11 @@ where
 		Fut: Future<Output = T> + Send + 'static, {
 		let mut factory:Factory<T> = Box::new(
 			move || -> Pin<Box<dyn Future<Output = T> + Send + 'static>> {
-				let future = factory();
-
-				Box::pin(future)
+				Box::pin(factory())
 			},
 		);
 
-		let first = factory();
-
-		let abort = self.tasks.spawn(first);
+		let abort = self.tasks.spawn(factory());
 
 		self.register(abort, Some(factory), policy.max_restarts())
 	}

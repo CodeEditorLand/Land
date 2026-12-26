@@ -78,9 +78,7 @@ fn From_Call(
 
 	if let Some(Arguments) = &One.type_arguments {
 		for Each in &Arguments.params {
-			let Type = From_Type(Each)?;
-
-			Generic.push(Type_Text(&Type, Allocator).ok()?);
+			Generic.push(Type_Text(&From_Type(Each)?, Allocator).ok()?);
 		}
 	}
 

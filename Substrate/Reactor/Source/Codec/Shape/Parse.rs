@@ -73,12 +73,13 @@ fn Parse_At(Text:&str, Depth:usize) -> Shape {
 		.collect();
 
 	if Union_Non_Empty.len() > 1 {
-		let Shapes:Vec<Shape> = Union_Non_Empty
-			.iter()
-			.map(|Part| Parse_At(Part, Depth + 1))
-			.collect();
-
-		return Flatten_Union(Shapes);
+		return Flatten_Union({
+			let Eliminated:Vec<Shape> = Union_Non_Empty
+				.iter()
+				.map(|Part| Parse_At(Part, Depth + 1))
+				.collect();
+			Eliminated
+		});
 	}
 
 	if let Some(Only) = Union_Non_Empty.first() {
@@ -97,12 +98,13 @@ fn Parse_At(Text:&str, Depth:usize) -> Shape {
 		.collect();
 
 	if Intersection_Non_Empty.len() > 1 {
-		let Shapes:Vec<Shape> = Intersection_Non_Empty
-			.iter()
-			.map(|Part| Parse_At(Part, Depth + 1))
-			.collect();
-
-		return Flatten_Intersection(Shapes);
+		return Flatten_Intersection({
+			let Eliminated:Vec<Shape> = Intersection_Non_Empty
+				.iter()
+				.map(|Part| Parse_At(Part, Depth + 1))
+				.collect();
+			Eliminated
+		});
 	}
 
 	if let Some(Only) = Intersection_Non_Empty.first() {
@@ -239,13 +241,11 @@ fn Is_Conditional(S:&str) -> bool {
 
 				let Next = After.chars().next();
 
-				let Boundary_Before = Before
-					.map_or(true, |Character| !Is_Ident_Continue(Character));
-
-				let Boundary_After = Next
-					.map_or(true, |Character| !Is_Ident_Continue(Character));
-
-				if Boundary_Before && Boundary_After {
+				if Before
+					.map_or(true, |Character| !Is_Ident_Continue(Character))
+					&& Next
+						.map_or(true, |Character| !Is_Ident_Continue(Character))
+				{
 					Seen_Extends = true;
 				}
 			}
@@ -290,11 +290,10 @@ fn Try_Function(S:&str, Depth:usize) -> Option<Shape> {
 
 	let Return_Text = After.strip_prefix("=>")?;
 
-	let Params = Parse_Param_Shapes(&Rest[1..Close], Depth + 1);
-
-	let Returns = Parse_At(Return_Text, Depth + 1);
-
-	Some(Shape::Function(Params, Box::new(Returns)))
+	Some(Shape::Function(
+		Parse_Param_Shapes(&Rest[1..Close], Depth + 1),
+		Box::new(Parse_At(Return_Text, Depth + 1)),
+	))
 }
 
 /// Parse the parameter list of a function type into parameter shapes.
@@ -358,19 +357,20 @@ fn Parse_Tuple(S:&str, Depth:usize) -> Shape {
 			return Shape::UnknownNamed(S.to_string());
 		}
 
-		let Type_Text = match Split_Label(Part) {
-			Some((_, Optional, Rest)) => {
-				if Optional {
-					return Shape::UnknownNamed(S.to_string());
-				}
+		Elements.push(Parse_At(
+			match Split_Label(Part) {
+				Some((_, Optional, Rest)) => {
+					if Optional {
+						return Shape::UnknownNamed(S.to_string());
+					}
 
-				Rest
+					Rest
+				},
+
+				None => Part,
 			},
-
-			None => Part,
-		};
-
-		Elements.push(Parse_At(Type_Text, Depth + 1));
+			Depth + 1,
+		));
 	}
 
 	Shape::Tuple(Elements)
@@ -473,13 +473,12 @@ fn Parse_Object_Type(S:&str, Depth:usize) -> Shape {
 				return Shape::UnknownNamed(S.to_string());
 			};
 
-			let Params = Parse_Param_Shapes(&Rest[1..Paren_Close], Depth + 1);
-
-			let Returns = Parse_At(Return_Text, Depth + 1);
-
 			Fields.push((
 				Name,
-				Shape::Function(Params, Box::new(Returns)),
+				Shape::Function(
+					Parse_Param_Shapes(&Rest[1..Paren_Close], Depth + 1),
+					Box::new(Parse_At(Return_Text, Depth + 1)),
+				),
 				Optional,
 			));
 		} else {
@@ -528,10 +527,9 @@ fn Parse_Field_Name(Member:&str) -> Option<(String, &str)> {
 		let mut End = 0usize;
 
 		for (Index, Character) in Member.char_indices() {
-			let Numeric = Character.is_ascii_alphanumeric()
-				|| matches!(Character, '_' | '.' | '+' | '-');
-
-			if !Numeric {
+			if !(Character.is_ascii_alphanumeric()
+				|| matches!(Character, '_' | '.' | '+' | '-'))
+			{
 				break;
 			}
 
@@ -583,13 +581,12 @@ fn Parse_Named(S:&str, Depth:usize) -> Shape {
 		if Is_Dotted_Identifier(Name) {
 			if let Some(Close) = Matching_Delimiter(S, Open, '<', '>') {
 				if S[Close + 1..].trim().is_empty() {
-					let Args_Text = &S[Open + 1..Close];
-
-					let Args:Vec<&str> = Split_Top_Level(Args_Text, &[','])
-						.into_iter()
-						.map(str::trim)
-						.filter(|Part| !Part.is_empty())
-						.collect();
+					let Args:Vec<&str> =
+						Split_Top_Level(&S[Open + 1..Close], &[','])
+							.into_iter()
+							.map(str::trim)
+							.filter(|Part| !Part.is_empty())
+							.collect();
 
 					match Name {
 						"Array" | "ReadonlyArray" if Args.len() == 1 => {
@@ -707,9 +704,7 @@ fn Flatten_Intersection(Shapes:Vec<Shape>) -> Shape {
 fn Strip_Keyword<'a>(Text:&'a str, Keyword:&str) -> Option<&'a str> {
 	let Rest = Text.strip_prefix(Keyword)?;
 
-	let First = Rest.chars().next()?;
-
-	if !First.is_whitespace() {
+	if !Rest.chars().next()?.is_whitespace() {
 		return None;
 	}
 
@@ -846,10 +841,8 @@ fn Split_Top_Level<'a>(Text:&'a str, Separators:&[char]) -> Vec<&'a str> {
 			'<' => Angle += 1,
 
 			'>' => {
-				let Arrow =
-					Text[..Index].trim_end().chars().next_back() == Some('=');
-
-				if !Arrow {
+				if !(Text[..Index].trim_end().chars().next_back() == Some('='))
+				{
 					Angle = Angle.saturating_sub(1);
 				}
 			},
@@ -1028,10 +1021,8 @@ fn Split_Members(Text:&str) -> Vec<&str> {
 			'<' => Angle += 1,
 
 			'>' => {
-				let Arrow =
-					Text[..Index].trim_end().chars().next_back() == Some('=');
-
-				if !Arrow {
+				if !(Text[..Index].trim_end().chars().next_back() == Some('='))
+				{
 					Angle = Angle.saturating_sub(1);
 				}
 			},
@@ -1059,16 +1050,16 @@ fn Split_Members(Text:&str) -> Vec<&str> {
 			'\n' | '\r'
 				if Angle == 0 && Paren == 0 && Brace == 0 && Bracket == 0 =>
 			{
-				let Prev = Text[..Index].trim_end().chars().next_back();
-
-				let Next = Text[Index + Character.len_utf8()..]
-					.trim_start()
-					.chars()
-					.next();
-
-				let Continuation =
-					matches!(Prev, Some('|' | '&' | ':' | '=' | '>'))
-						|| matches!(Next, Some('|' | '&'));
+				let Continuation = matches!(
+					Text[..Index].trim_end().chars().next_back(),
+					Some('|' | '&' | ':' | '=' | '>')
+				) || matches!(
+					Text[Index + Character.len_utf8()..]
+						.trim_start()
+						.chars()
+						.next(),
+					Some('|' | '&')
+				);
 
 				if !Continuation {
 					Parts.push(&Text[Start..Index]);
@@ -1240,11 +1231,11 @@ fn Parse_String_Literal(S:&str) -> Option<(String, usize)> {
 
 							Index = After_Second;
 
-							let Combined = 0x10000
-								+ ((First - 0xD800) << 10)
-								+ (Second - 0xDC00);
-
-							Value.push(char::from_u32(Combined)?);
+							Value.push(char::from_u32(
+								0x10000
+									+ ((First - 0xD800) << 10)
+									+ (Second - 0xDC00),
+							)?);
 						} else {
 							Value.push(char::from_u32(First)?);
 						}
@@ -1280,17 +1271,16 @@ fn Decode_Hex(Text:&str, Start:usize, Count:usize) -> Option<(u32, usize)> {
 	let mut Value = 0u32;
 
 	for &Byte in Slice {
-		let Digit = match Byte {
-			b'0'..=b'9' => u32::from(Byte - b'0'),
+		Value = Value * 16
+			+ (match Byte {
+				b'0'..=b'9' => u32::from(Byte - b'0'),
 
-			b'a'..=b'f' => u32::from(Byte - b'a') + 10,
+				b'a'..=b'f' => u32::from(Byte - b'a') + 10,
 
-			b'A'..=b'F' => u32::from(Byte - b'A') + 10,
+				b'A'..=b'F' => u32::from(Byte - b'A') + 10,
 
-			_ => return None,
-		};
-
-		Value = Value * 16 + Digit;
+				_ => return None,
+			});
 	}
 
 	Some((Value, End))

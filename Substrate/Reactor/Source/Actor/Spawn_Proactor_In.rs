@@ -35,16 +35,14 @@ where
 	S: FnMut(P::Event) + Send + 'static, {
 	let (port, receiver) = crate::bounded::<P::Completion>(capacity);
 
-	let handle = ProactorHandle::<P::Completion> { port };
-
-	let abort =
+	(
+		ProactorHandle::<P::Completion> { port },
 		tasks.spawn(super::Runner::run::<P::Completion, P::Event, _, _>(
 			move |completion:P::Completion, out:&mut Outbox<P::Event>| {
 				proactor.completed(completion, out)
 			},
 			receiver,
 			sink,
-		));
-
-	(handle, abort)
+		)),
+	)
 }

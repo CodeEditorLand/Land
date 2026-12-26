@@ -147,19 +147,18 @@ fn Fn() {
 		)],
 	);
 
-	let Stream = Surface::new(
-		"stream:discard-only",
-		"Streams",
-		Contract::Stream(),
-		vec![Candidate::new(
-			Route::DiscardAck,
-			"discard:stream",
-			Fidelity::Exact,
-		)],
-	);
-
 	let Plan = Plan::new(vec![
-		Stream.clone(),
+		Surface::new(
+			"stream:discard-only",
+			"Streams",
+			Contract::Stream(),
+			vec![Candidate::new(
+				Route::DiscardAck,
+				"discard:stream",
+				Fidelity::Exact,
+			)],
+		)
+		.clone(),
 		Write.clone(),
 		Event.clone(),
 		RequestDiscardOnly.clone(),
@@ -251,10 +250,10 @@ fn Fn() {
 		"NoAvailableCompatibleImplementation"
 	);
 
-	let CompatibleNotification =
-		Plan.resolve("notification:changed", &Empty, &Compatible);
-
-	assert_eq!(CompatibleNotification.route, Some(Route::DiscardAck));
+	assert_eq!(
+		Plan.resolve("notification:changed", &Empty, &Compatible).route,
+		Some(Route::DiscardAck)
+	);
 
 	// Requests and streams are never discarded, even with allow_discard.
 	let RequestGap = Plan.resolve("request:discard-only", &Empty, &Compatible);
@@ -263,9 +262,7 @@ fn Fn() {
 
 	assert_eq!(RequestGap.reason, "DiscardNotAllowedForShape");
 
-	let StreamGap = Plan.resolve("stream:discard-only", &Empty, &Compatible);
-
-	assert!(StreamGap.is_gap());
+	assert!(Plan.resolve("stream:discard-only", &Empty, &Compatible).is_gap());
 
 	let Unknown = Plan.resolve("unknown:method", &Available, &Compatible);
 

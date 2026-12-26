@@ -49,10 +49,9 @@ fn Round_Trip(Text:&str) -> Shape {
 
 	let Described = Parsed.Describe();
 
-	let Again = Shape::Parse(&Described);
-
 	assert_eq!(
-		Again, Parsed,
+		Shape::Parse(&Described),
+		Parsed,
 		"round trip failed for {Text:?} -> {Described:?}"
 	);
 
@@ -415,9 +414,7 @@ fn Parse_Unions_Intersections_And_Objects() {
 		"{ new (value: string): Foo }",
 		"{ get value(): string }",
 	] {
-		let Parsed = Shape::Parse(Text);
-
-		assert_eq!(Parsed, Named(Text), "type: {Text:?}");
+		assert_eq!(Shape::Parse(Text), Named(Text), "type: {Text:?}");
 	}
 }
 
@@ -661,9 +658,10 @@ fn Parse_Malformed_Input_Never_Panics() {
 
 #[test]
 fn Parse_Deep_Nesting_Is_Capped_And_Never_Panics() {
-	let Deep_Parens = format!("{}string{}", "(".repeat(500), ")".repeat(500));
-
-	assert_eq!(Shape::Parse(&Deep_Parens), Shape::Unknown);
+	assert_eq!(
+		Shape::Parse(&format!("{}string{}", "(".repeat(500), ")".repeat(500))),
+		Shape::Unknown
+	);
 
 	let Deep_Arrays = format!("string{}", "[]".repeat(300));
 
@@ -1042,9 +1040,11 @@ fn Validate_Objects_And_Records() {
 
 	assert!(Expect_Err(&Mixed, &json!({"a": 1})).path == Path(&["a"]));
 
-	let Closed = Shape::Parse("{ a: string; [key: string]: number }");
-
-	assert!(Closed.Validate(&json!({"a": 1})).is_err());
+	assert!(
+		Shape::Parse("{ a: string; [key: string]: number }")
+			.Validate(&json!({"a": 1}))
+			.is_err()
+	);
 
 	// The read-file result layout: `{ "buffer": base64 string }`; the informal
 	// `base64 string` type is unknown, so the buffer value is not rejected.
@@ -1132,9 +1132,7 @@ fn Validate_At_Prefixes_Paths_And_Errors_Are_Deterministic() {
 	// Repeating the same validation yields an equal error.
 	let First = Shape.Validate(&json!({"name": 5})).unwrap_err();
 
-	let Second = Shape.Validate(&json!({"name": 5})).unwrap_err();
-
-	assert_eq!(First, Second);
+	assert_eq!(First, Shape.Validate(&json!({"name": 5})).unwrap_err());
 
 	assert_eq!(First.path, Path(&["name"]));
 
@@ -1350,9 +1348,7 @@ fn Analyze_Counts_Unknowns_And_Named_References() {
 		vec!["Missing".to_string(), "Uri".to_string()]
 	);
 
-	let Deep = Shape::Parse("string[]");
-
-	assert_eq!(Deep.Unknown_Count(), 0);
+	assert_eq!(Shape::Parse("string[]").Unknown_Count(), 0);
 
 	// Deeply nested shapes are analyzed iteratively without overflowing.
 	let Deep_Arrays = Shape::Parse(&format!("string{}", "[]".repeat(300)));

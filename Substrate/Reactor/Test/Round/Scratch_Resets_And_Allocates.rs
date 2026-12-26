@@ -22,9 +22,7 @@ fn Fn() {
 
 	assert_eq!(scratch.allocated_bytes(), 0);
 
-	let text = scratch.alloc_str("reactor");
-
-	assert_eq!(text, "reactor");
+	assert_eq!(scratch.alloc_str("reactor"), "reactor");
 
 	assert!(!scratch.is_empty());
 

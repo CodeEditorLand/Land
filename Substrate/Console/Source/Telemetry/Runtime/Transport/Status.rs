@@ -13,9 +13,7 @@
 pub(super) fn Fn(Line:&str) -> bool {
 	let mut Parts = Line.split_whitespace();
 
-	let Version = Parts.next().unwrap_or("");
-
-	if !Version.starts_with("HTTP/") {
+	if !Parts.next().unwrap_or("").starts_with("HTTP/") {
 		return false;
 	}
 

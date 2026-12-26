@@ -76,9 +76,12 @@ fn Fn() {
 
 	assert_eq!(set.iter().collect::<Vec<_>>(), vec![alpha, gamma]);
 
-	let from_slice = CapabilitySet::from(&[gamma, alpha, gamma][..]);
-
-	assert_eq!(from_slice.iter().collect::<Vec<_>>(), vec![alpha, gamma]);
+	assert_eq!(
+		CapabilitySet::from(&[gamma, alpha, gamma][..])
+			.iter()
+			.collect::<Vec<_>>(),
+		vec![alpha, gamma]
+	);
 
 	let collected:CapabilitySet = [delta, alpha, delta].into_iter().collect();
 
@@ -278,12 +281,12 @@ fn Fn() {
 
 	assert_eq!(duplicate_plan.resolve(alpha), Some(Route::Unavailable));
 
-	let duplicate_reversed =
-		[Requirement::Legacy(alpha), Requirement::Unavailable(alpha)];
-
 	assert_eq!(
-		Plan::assemble(&duplicate_reversed, &CapabilitySet::new())
-			.resolve(alpha),
+		Plan::assemble(
+			&[Requirement::Legacy(alpha), Requirement::Unavailable(alpha)],
+			&CapabilitySet::new()
+		)
+		.resolve(alpha),
 		Some(Route::Legacy)
 	);
 

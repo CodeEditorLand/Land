@@ -75,7 +75,7 @@ pub fn Fn(
 
 	let mut Last_Templates:Vec<(String, String)> = Vec::new();
 
-	let Result = Kernel::Fix::Run::Fn(
+	match Kernel::Fix::Run::Fn(
 		None::<Vec<(String, String)>>,
 		8,
 		|_Previous, _Pass| {
@@ -117,9 +117,7 @@ pub fn Fn(
 
 			Ok(Some(Expanded))
 		},
-	);
-
-	match Result {
+	) {
 		Ok((Some(Expanded), Pass)) => {
 			Write_All(&Last_Templates, Dir)?;
 
@@ -191,9 +189,8 @@ fn Write_All(
 ) -> Result<Vec<bool>, String> {
 	let Paths = Paths_Of(Templates, Dir)?;
 
-	let Jobs = Jobs_Of(&Paths, Templates);
-
-	Eliminate::Stage::Emit::Batch::Fn(&Jobs).map_err(|Each| Each.to_string())
+	Eliminate::Stage::Emit::Batch::Fn(&Jobs_Of(&Paths, Templates))
+		.map_err(|Each| Each.to_string())
 }
 
 /// `Write_All` with an explicit worker count: the testable core without
@@ -207,9 +204,7 @@ fn Write_All_With(
 ) -> Result<Vec<bool>, String> {
 	let Paths = Paths_Of(Templates, Dir)?;
 
-	let Jobs = Jobs_Of(&Paths, Templates);
-
-	Eliminate::Stage::Emit::Batch::Fn_With(&Jobs, Workers)
+	Eliminate::Stage::Emit::Batch::Fn_With(&Jobs_Of(&Paths, Templates), Workers)
 		.map_err(|Each| Each.to_string())
 }
 
@@ -263,9 +258,8 @@ fn Target_Paths_In(
 fn Write_Targets(Expanded:&[(String, String)]) -> Result<Vec<bool>, String> {
 	let Paths = Target_Paths_Of(Expanded)?;
 
-	let Jobs = Jobs_Of(&Paths, Expanded);
-
-	Eliminate::Stage::Emit::Batch::Fn(&Jobs).map_err(|Each| Each.to_string())
+	Eliminate::Stage::Emit::Batch::Fn(&Jobs_Of(&Paths, Expanded))
+		.map_err(|Each| Each.to_string())
 }
 
 /// `Write_Targets` under an explicit `Out_Dir` and worker count: the testable
@@ -279,9 +273,7 @@ fn Write_Targets_Under(
 ) -> Result<Vec<bool>, String> {
 	let Paths = Target_Paths_In(Expanded, Out_Dir);
 
-	let Jobs = Jobs_Of(&Paths, Expanded);
-
-	Eliminate::Stage::Emit::Batch::Fn_With(&Jobs, Workers)
+	Eliminate::Stage::Emit::Batch::Fn_With(&Jobs_Of(&Paths, Expanded), Workers)
 		.map_err(|Each| Each.to_string())
 }
 

@@ -42,11 +42,9 @@ pub fn Fn(
 	let mut Pass = 0usize;
 
 	while Pass < 16 {
-		let Has_Calls = super::HasLexeme::Fn(&Working, &Local_Map);
-
-		let Needs_Prune = Pass == 0 && super::Prunable::Fn(&Working);
-
-		if !Has_Calls && !Needs_Prune {
+		if !super::HasLexeme::Fn(&Working, &Local_Map)
+			&& !(Pass == 0 && super::Prunable::Fn(&Working))
+		{
 			break;
 		}
 

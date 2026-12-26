@@ -61,17 +61,25 @@ pub fn Describe(This:&Shape) -> String {
 		},
 
 		Shape::Union(Members) => {
-			let Rendered:Vec<String> =
-				Members.iter().map(|Member| Describe_Member(Member)).collect();
-
-			Rendered.join(" | ")
+			{
+				let Eliminated:Vec<String> = Members
+					.iter()
+					.map(|Member| Describe_Member(Member))
+					.collect();
+				Eliminated
+			}
+			.join(" | ")
 		},
 
 		Shape::Intersection(Members) => {
-			let Rendered:Vec<String> =
-				Members.iter().map(|Member| Describe_Member(Member)).collect();
-
-			Rendered.join(" & ")
+			{
+				let Eliminated:Vec<String> = Members
+					.iter()
+					.map(|Member| Describe_Member(Member))
+					.collect();
+				Eliminated
+			}
+			.join(" & ")
 		},
 
 		Shape::Object(Fields) => {

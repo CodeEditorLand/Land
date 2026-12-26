@@ -290,9 +290,8 @@ async fn Panicking_Restart_Factory_Is_Reported_As_Panicked() {
 			Box<dyn std::future::Future<Output = u32> + Send>,
 
 		> {
-			let call = counter.fetch_add(1, Ordering::SeqCst);
 
-			if call == 0 {
+			if counter.fetch_add(1, Ordering::SeqCst) == 0 {
 				Box::pin(async { fail_child() })
 			} else {
 				panic!("restart factory panicked")

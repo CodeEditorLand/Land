@@ -47,10 +47,8 @@ where
 
 		self.next_id = self.next_id.saturating_add(1);
 
-		let task_id = abort.id();
-
 		self.children.insert(
-			task_id,
+			abort.id(),
 			ChildRecord { id, factory, restarts:0, max_restarts },
 		);
 

@@ -156,9 +156,7 @@ fn Duplicates(Jobs:&[(&std::path::Path, &str, &str)]) -> bool {
 		std::collections::BTreeSet::new();
 
 	for (At, ..) in Jobs {
-		let Key = Clean(At).to_string_lossy().to_lowercase();
-
-		if !Seen.insert(Key) {
+		if !Seen.insert(Clean(At).to_string_lossy().to_lowercase()) {
 			return true;
 		}
 	}

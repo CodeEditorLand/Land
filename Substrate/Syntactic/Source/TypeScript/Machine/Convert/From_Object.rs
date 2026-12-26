@@ -13,22 +13,23 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			return None;
 		};
 
-		let Key = match &Each.key {
-			PropertyKey::StaticStringLiteral(Text) => {
-				Text.value.as_str()?.to_string()
+		Members.push((
+			match &Each.key {
+				PropertyKey::StaticStringLiteral(Text) => {
+					Text.value.as_str()?.to_string()
+				},
+
+				PropertyKey::StaticIdentifier(ID) => ID.name.to_string(),
+
+				// A computed identifier key `[Name]` is what `Build_Object`
+				// produces for a bracketed model key; keep the brackets so the
+				// read-back equals the authored key.
+				PropertyKey::Identifier(ID) => format!("[{}]", ID.name),
+
+				_ => return None,
 			},
-
-			PropertyKey::StaticIdentifier(ID) => ID.name.to_string(),
-
-			// A computed identifier key `[Name]` is what `Build_Object`
-			// produces for a bracketed model key; keep the brackets so the
-			// read-back equals the authored key.
-			PropertyKey::Identifier(ID) => format!("[{}]", ID.name),
-
-			_ => return None,
-		};
-
-		Members.push((Key, From_Expression(&Each.value, Allocator)?));
+			From_Expression(&Each.value, Allocator)?,
+		));
 	}
 
 	Some(Model::Value::Enum::Object(Members))

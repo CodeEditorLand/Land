@@ -162,13 +162,11 @@ fn Parallel_Write_All_Matches_Sequential_Bytes_And_Flags() {
 	let Sequential_Flags = Write_All_With(&Templates, Some(&Sequential), 1)
 		.expect("sequential emit");
 
-	let Parallel_Flags =
-		Write_All_With(&Templates, Some(&Parallel), 8).expect("parallel emit");
-
 	assert_eq!(vec![true; 24], Sequential_Flags);
 
 	assert_eq!(
-		Sequential_Flags, Parallel_Flags,
+		Sequential_Flags,
+		Write_All_With(&Templates, Some(&Parallel), 8).expect("parallel emit"),
 		"flags stay in template order"
 	);
 
@@ -216,14 +214,12 @@ fn Flags_Follow_Template_Order() {
 			.expect("pre-emit odd templates")
 	);
 
-	let Flags =
-		Write_All_With(&Templates, Some(&Dir), 8).expect("parallel emit");
-
 	let Expected:Vec<bool> =
 		(0..Templates.len()).map(|Index| Index % 2 == 0).collect();
 
 	assert_eq!(
-		Expected, Flags,
+		Expected,
+		Write_All_With(&Templates, Some(&Dir), 8).expect("parallel emit"),
 		"changed flags follow template order, not worker completion order"
 	);
 }
@@ -248,9 +244,6 @@ fn First_Error_In_Input_Order_Matches_Sequential() {
 	let Sequential_Error = Write_All_With(&Templates, Some(&Dir), 1)
 		.expect_err("sequential refuses B.rs");
 
-	let Parallel_Error = Write_All_With(&Templates, Some(&Dir), 8)
-		.expect_err("parallel refuses B.rs");
-
 	assert!(
 		Sequential_Error.contains("B.rs"),
 		"the first invalid template names B.rs: {Sequential_Error}"
@@ -263,7 +256,9 @@ fn First_Error_In_Input_Order_Matches_Sequential() {
 	);
 
 	assert_eq!(
-		Sequential_Error, Parallel_Error,
+		Sequential_Error,
+		Write_All_With(&Templates, Some(&Dir), 8)
+			.expect_err("parallel refuses B.rs"),
 		"the first error in template order matches the sequential error"
 	);
 
@@ -283,19 +278,21 @@ fn Duplicate_Template_Path_Falls_Back_Sequential() {
 
 	let Reference = Temp.Dir("reference");
 
-	let First = "pub const WHO:&str = \"first\";\n";
-
-	let Second = "pub const WHO:&str = \"second\";\n";
-
 	let Templates = vec![
-		("Same.rs".to_string(), First.to_string()),
-		("Same.rs".to_string(), Second.to_string()),
+		(
+			"Same.rs".to_string(),
+			"pub const WHO:&str = \"first\";\n".to_string(),
+		),
+		(
+			"Same.rs".to_string(),
+			"pub const WHO:&str = \"second\";\n".to_string(),
+		),
 	];
 
-	let Flags =
-		Write_All_With(&Templates, Some(&Dir), 8).expect("duplicate emit");
-
-	assert_eq!(vec![true, true], Flags);
+	assert_eq!(
+		vec![true, true],
+		Write_All_With(&Templates, Some(&Dir), 8).expect("duplicate emit")
+	);
 
 	Write_All_With(&[Templates[1].clone()], Some(&Reference), 1)
 		.expect("reference emit of the last writer");
@@ -404,13 +401,12 @@ fn Parallel_Write_Targets_Matches_Sequential_Bytes_And_Flags() {
 	let Sequential_Flags = Write_Targets_Under(&Expanded, &Sequential, 1)
 		.expect("sequential target emit");
 
-	let Parallel_Flags = Write_Targets_Under(&Expanded, &Parallel, 8)
-		.expect("parallel target emit");
-
 	assert_eq!(vec![true; 24], Sequential_Flags);
 
 	assert_eq!(
-		Sequential_Flags, Parallel_Flags,
+		Sequential_Flags,
+		Write_Targets_Under(&Expanded, &Parallel, 8)
+			.expect("parallel target emit"),
 		"target flags stay in expanded order"
 	);
 
@@ -462,14 +458,13 @@ fn Target_Flags_Follow_Expanded_Order() {
 			.expect("pre-emit odd targets")
 	);
 
-	let Flags = Write_Targets_Under(&Expanded, &Out_Dir, 8)
-		.expect("parallel target emit");
-
 	let Expected:Vec<bool> =
 		(0..Expanded.len()).map(|Index| Index % 2 == 0).collect();
 
 	assert_eq!(
-		Expected, Flags,
+		Expected,
+		Write_Targets_Under(&Expanded, &Out_Dir, 8)
+			.expect("parallel target emit"),
 		"changed flags follow expanded target order, not worker completion \
 		 order"
 	);
@@ -493,9 +488,6 @@ fn Target_First_Error_In_Input_Order_Matches_Sequential() {
 	let Sequential_Error = Serial_Targets(&Expanded, &Out_Dir)
 		.expect_err("serial loop refuses B.rs");
 
-	let Parallel_Error = Write_Targets_Under(&Expanded, &Out_Dir, 8)
-		.expect_err("parallel target batch refuses B.rs");
-
 	assert!(
 		Sequential_Error.contains("B.rs"),
 		"the first invalid target names B.rs: {Sequential_Error}"
@@ -508,7 +500,9 @@ fn Target_First_Error_In_Input_Order_Matches_Sequential() {
 	);
 
 	assert_eq!(
-		Sequential_Error, Parallel_Error,
+		Sequential_Error,
+		Write_Targets_Under(&Expanded, &Out_Dir, 8)
+			.expect_err("parallel target batch refuses B.rs"),
 		"the first error in expanded target order matches the sequential error"
 	);
 
@@ -528,19 +522,22 @@ fn Duplicate_Target_Path_Falls_Back_Sequential() {
 
 	let Reference = Temp.Dir("reference");
 
-	let First = "pub const WHO:&str = \"first\";\n";
-
-	let Second = "pub const WHO:&str = \"second\";\n";
-
 	let Expanded = vec![
-		("Same.rs".to_string(), First.to_string()),
-		("Same.rs".to_string(), Second.to_string()),
+		(
+			"Same.rs".to_string(),
+			"pub const WHO:&str = \"first\";\n".to_string(),
+		),
+		(
+			"Same.rs".to_string(),
+			"pub const WHO:&str = \"second\";\n".to_string(),
+		),
 	];
 
-	let Flags = Write_Targets_Under(&Expanded, &Out_Dir, 8)
-		.expect("duplicate target emit");
-
-	assert_eq!(vec![true, true], Flags);
+	assert_eq!(
+		vec![true, true],
+		Write_Targets_Under(&Expanded, &Out_Dir, 8)
+			.expect("duplicate target emit")
+	);
 
 	Serial_Targets(&[Expanded[1].clone()], &Reference)
 		.expect("reference emit of the last writer");

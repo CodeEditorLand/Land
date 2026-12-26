@@ -146,9 +146,8 @@ fn Validate_Inner(
 		},
 
 		Shape::LiteralNumber(Expected) => {
-			let Wanted = super::Parse::Parse_Number_Literal(Expected);
-
-			match (Wanted, Value.as_f64()) {
+			match (super::Parse::Parse_Number_Literal(Expected), Value.as_f64())
+			{
 				(Some(Wanted), Some(Actual)) if Wanted == Actual => Ok(()),
 
 				_ => Err(Type_Mismatch(Path, &This.Describe(), Value)),
@@ -351,14 +350,15 @@ fn Actual_Of(Value:&Value) -> String {
 
 /// Quote a string value for diagnostics, truncating long text.
 fn Quote_Short(Text:&str) -> String {
-	const LIMIT:usize = 32;
-
 	let mut Out = String::new();
 
 	Out.push('"');
 
 	for (Count, Character) in Text.chars().enumerate() {
-		if Count >= LIMIT {
+		if Count >= {
+			let Eliminated:usize = 32;
+			Eliminated
+		} {
 			Out.push_str("...");
 
 			break;

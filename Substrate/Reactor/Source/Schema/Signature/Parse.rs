@@ -266,11 +266,10 @@ fn Find_Top_Level_Colon(Text:&str) -> Option<usize> {
 					'<' => Angle += 1,
 
 					'>' => {
-						let Arrow =
-							Text[..Index].trim_end().chars().next_back()
-								== Some('=');
-
-						if !Arrow && Angle > 0 {
+						if !(Text[..Index].trim_end().chars().next_back()
+							== Some('='))
+							&& Angle > 0
+						{
 							Angle -= 1;
 						}
 					},

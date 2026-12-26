@@ -77,11 +77,9 @@ fn Parallel_Matches_Sequential_Order() {
 
 	let Sequential = Fn_With(&Jobs_Left, 1).expect("sequential emit");
 
-	let Parallel = Fn_With(&Jobs_Right, 8).expect("parallel emit");
-
 	assert_eq!(Sequential, vec![true; 24]);
 
-	assert_eq!(Sequential, Parallel);
+	assert_eq!(Sequential, Fn_With(&Jobs_Right, 8).expect("parallel emit"));
 
 	for (Name, Text) in Names.iter().zip(Texts.iter()) {
 		assert_eq!(
@@ -121,18 +119,17 @@ fn First_Error_In_Input_Order() {
 
 	let Sequential = Fn_With(&Jobs, 1).expect_err("sequential error");
 
-	let Parallel = Fn_With(&Jobs, 4).expect_err("parallel error");
-
 	let Sequential_Text = Sequential.to_string();
-
-	let Parallel_Text = Parallel.to_string();
 
 	assert!(
 		Sequential_Text.contains("B.rs"),
 		"the first invalid job names B.rs: {Sequential_Text}"
 	);
 
-	assert_eq!(Sequential_Text, Parallel_Text);
+	assert_eq!(
+		Sequential_Text,
+		Fn_With(&Jobs, 4).expect_err("parallel error").to_string()
+	);
 
 	assert!(
 		Temp.Out("A.json").is_file(),
@@ -148,15 +145,19 @@ fn Duplicate_Path_Falls_Back_Sequential() {
 
 	let At = Temp.Out("Same.json");
 
-	let First = "{\"writer\":\"first\"}\n";
-
 	let Second = "{\"writer\":\"second\"}\n";
 
-	let Jobs = [(At.as_path(), First, "Test"), (At.as_path(), Second, "Test")];
-
-	let Flags = Fn_With(&Jobs, 8).expect("duplicate emit");
-
-	assert_eq!(vec![true, true], Flags);
+	assert_eq!(
+		vec![true, true],
+		Fn_With(
+			&[
+				(At.as_path(), "{\"writer\":\"first\"}\n", "Test"),
+				(At.as_path(), Second, "Test")
+			],
+			8
+		)
+		.expect("duplicate emit")
+	);
 
 	assert_eq!(
 		Second,
@@ -198,16 +199,26 @@ fn Lexically_Aliased_Paths_Fall_Back_Sequential() {
 
 	let First = Temp.Out("Same.json");
 
-	let Alias = Temp.Root.join("out").join("sub").join("..").join("Same.json");
-
-	let Jobs = [
-		(First.as_path(), "{\"writer\":\"first\"}\n", "Test"),
-		(Alias.as_path(), "{\"writer\":\"second\"}\n", "Test"),
-	];
-
-	let Flags = Fn_With(&Jobs, 8).expect("aliased emit");
-
-	assert_eq!(vec![true, true], Flags);
+	assert_eq!(
+		vec![true, true],
+		Fn_With(
+			&[
+				(First.as_path(), "{\"writer\":\"first\"}\n", "Test"),
+				(
+					Temp.Root
+						.join("out")
+						.join("sub")
+						.join("..")
+						.join("Same.json")
+						.as_path(),
+					"{\"writer\":\"second\"}\n",
+					"Test"
+				),
+			],
+			8
+		)
+		.expect("aliased emit")
+	);
 
 	assert_eq!(
 		"{\"writer\":\"second\"}\n",
@@ -228,9 +239,11 @@ fn Empty_And_Single_Job_Batches_Report_In_Order() {
 
 	let At = Temp.Out("Only.json");
 
-	let Jobs = [(At.as_path(), "{\"only\":1}\n", "Test")];
-
-	assert_eq!(vec![true], Fn_With(&Jobs, 32).expect("single job"));
+	assert_eq!(
+		vec![true],
+		Fn_With(&[(At.as_path(), "{\"only\":1}\n", "Test")], 32)
+			.expect("single job")
+	);
 
 	assert_eq!(
 		"{\"only\":1}\n",

@@ -55,23 +55,25 @@ fn Delivers_Success_And_Failure_By_Key() {
 
 		let first = next(&mut events).await;
 
-		let second = next(&mut events).await;
+		let delivered = [first, next(&mut events).await];
 
-		let delivered = [first, second];
+		assert_eq!(
+			delivered
+				.iter()
+				.find(|(key, _)| *key == success_key)
+				.expect("success completion keyed by the submitted key")
+				.1,
+			Outcome::Completed(7)
+		);
 
-		let success_completion = delivered
-			.iter()
-			.find(|(key, _)| *key == success_key)
-			.expect("success completion keyed by the submitted key");
-
-		assert_eq!(success_completion.1, Outcome::Completed(7));
-
-		let failure_completion = delivered
-			.iter()
-			.find(|(key, _)| *key == failure_key)
-			.expect("failure completion keyed by the submitted key");
-
-		assert_eq!(failure_completion.1, Outcome::Failed("boom".to_owned()));
+		assert_eq!(
+			delivered
+				.iter()
+				.find(|(key, _)| *key == failure_key)
+				.expect("failure completion keyed by the submitted key")
+				.1,
+			Outcome::Failed("boom".to_owned())
+		);
 
 		let snapshot = operations.metrics();
 
@@ -120,11 +122,10 @@ fn Routes_Completions_In_Settlement_Order() {
 		let immediate =
 			operations.submit(async { Ok::<u32, String>(2) }).await.unwrap();
 
-		let immediate_key = immediate.key();
-
-		let first = next(&mut events).await;
-
-		assert_eq!(first, (immediate_key, Outcome::Completed(2)));
+		assert_eq!(
+			next(&mut events).await,
+			(immediate.key(), Outcome::Completed(2))
+		);
 
 		assert_eq!(operations.in_flight(), 1);
 
@@ -132,9 +133,10 @@ fn Routes_Completions_In_Settlement_Order() {
 
 		gate.notify_one();
 
-		let second = next(&mut events).await;
-
-		assert_eq!(second, (waiting_key, Outcome::Completed(1)));
+		assert_eq!(
+			next(&mut events).await,
+			(waiting_key, Outcome::Completed(1))
+		);
 
 		assert_eq!(waiting.wait().await, Ok(1));
 
@@ -189,25 +191,25 @@ fn Closed_Mailbox_Refuses_Admission() {
 
 		eventually(|| operations.is_closed()).await;
 
-		let refused = operations.try_submit(async { Ok::<u32, String>(1) });
+		assert_eq!(
+			(match operations.try_submit(async { Ok::<u32, String>(1) }) {
+				Err(SubmitError::Closed(future)) => future,
 
-		let future = match refused {
-			Err(SubmitError::Closed(future)) => future,
+				_ => panic!("a closed mailbox refuses try_submit"),
+			})
+			.await,
+			Ok(1)
+		);
 
-			_ => panic!("a closed mailbox refuses try_submit"),
-		};
+		assert_eq!(
+			(match operations.submit(async { Ok::<u32, String>(2) }).await {
+				Err(SubmitError::Closed(future)) => future,
 
-		assert_eq!(future.await, Ok(1));
-
-		let refused = operations.submit(async { Ok::<u32, String>(2) }).await;
-
-		let future = match refused {
-			Err(SubmitError::Closed(future)) => future,
-
-			_ => panic!("a closed mailbox refuses submit"),
-		};
-
-		assert_eq!(future.await, Ok(2));
+				_ => panic!("a closed mailbox refuses submit"),
+			})
+			.await,
+			Ok(2)
+		);
 
 		assert_eq!(operations.in_flight(), 0);
 

@@ -65,12 +65,14 @@ fn Set_Used(Context:&Context, Path:&str, Used:u64) {
 
 /// Set a file's modification time to `Age` seconds before now.
 fn Age_File(At:&Path, Age:u64) {
-	let File = std::fs::OpenOptions::new().write(true).open(At).expect("open");
-
-	File.set_modified(
-		std::time::SystemTime::now() - std::time::Duration::from_secs(Age),
-	)
-	.expect("set mtime");
+	std::fs::OpenOptions::new()
+		.write(true)
+		.open(At)
+		.expect("open")
+		.set_modified(
+			std::time::SystemTime::now() - std::time::Duration::from_secs(Age),
+		)
+		.expect("set mtime");
 }
 
 /// A hex digest of `Byte` repeated 64 times.
@@ -89,16 +91,6 @@ fn Key_Changes_With_Input_Path_And_Producer() {
 
 	let Base = Key_Of(&At, Source, "Test", &Context).expect("key");
 
-	let Other_Text =
-		Key_Of(&At, "fn f() { let X = 6; g(X); }\n", "Test", &Context)
-			.expect("key");
-
-	let Other_Producer = Key_Of(&At, Source, "Other", &Context).expect("key");
-
-	let Other_Path =
-		Key_Of(&Root.join("out/Other.rs"), Source, "Test", &Context)
-			.expect("key");
-
 	assert_eq!(Base.Path, "out/Out.rs");
 
 	assert_eq!(Base.Input.len(), 64);
@@ -109,11 +101,24 @@ fn Key_Changes_With_Input_Path_And_Producer() {
 			.all(|Each| Each.is_ascii_digit() || (b'a'..=b'f').contains(&Each))
 	);
 
-	assert_ne!(Base.Input, Other_Text.Input);
+	assert_ne!(
+		Base.Input,
+		Key_Of(&At, "fn f() { let X = 6; g(X); }\n", "Test", &Context)
+			.expect("key")
+			.Input
+	);
 
-	assert_ne!(Base.Input, Other_Producer.Input);
+	assert_ne!(
+		Base.Input,
+		Key_Of(&At, Source, "Other", &Context).expect("key").Input
+	);
 
-	assert_ne!(Base.Input, Other_Path.Input);
+	assert_ne!(
+		Base.Input,
+		Key_Of(&Root.join("out/Other.rs"), Source, "Test", &Context)
+			.expect("key")
+			.Input
+	);
 
 	let Relative =
 		Key_Of(Path::new("out/Out.rs"), Source, "Test", &Context).expect("key");
@@ -122,9 +127,10 @@ fn Key_Changes_With_Input_Path_And_Producer() {
 
 	assert_eq!(Relative.Input, Base.Input);
 
-	let Again = Key_Of(&At, Source, "Test", &Context).expect("key");
-
-	assert_eq!(Again.Input, Base.Input);
+	assert_eq!(
+		Key_Of(&At, Source, "Test", &Context).expect("key").Input,
+		Base.Input
+	);
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
@@ -261,9 +267,11 @@ fn Fresh_Requires_All_Three_Conditions() {
 
 	assert!(!Fresh(None, &Key, Some(&Digest_Of('b'))));
 
-	let Stale = Entry { Input:Digest_Of('d'), Output:Digest_Of('b'), Used:0 };
-
-	assert!(!Fresh(Some(&Stale), &Key, Some(&Digest_Of('b'))));
+	assert!(!Fresh(
+		Some(&Entry { Input:Digest_Of('d'), Output:Digest_Of('b'), Used:0 }),
+		&Key,
+		Some(&Digest_Of('b'))
+	));
 }
 
 /// A hit skips the inliner and the write; a missing or tampered output, a
@@ -433,19 +441,22 @@ fn Corrupt_Manifest_And_Unwritable_Cache_Fall_Back() {
 	std::fs::write(Blocked.join("cache"), "not a directory")
 		.expect("block cache dir");
 
-	let Blocked_Context = Context {
-		Dir:Blocked.join("cache"),
-		Cwd:Blocked.clone(),
-		Workspace:Blocked.clone(),
-		Limits:Limits::default(),
-		Counters:Arc::new(Counters::default()),
-	};
-
 	let Blocked_At = Blocked.join("out/Out.rs");
 
 	assert!(
-		Write_At(&Blocked_Context, &Blocked_At, Input, "Test")
-			.expect("cache failure must not fail emit")
+		Write_At(
+			&Context {
+				Dir:Blocked.join("cache"),
+				Cwd:Blocked.clone(),
+				Workspace:Blocked.clone(),
+				Limits:Limits::default(),
+				Counters:Arc::new(Counters::default()),
+			},
+			&Blocked_At,
+			Input,
+			"Test"
+		)
+		.expect("cache failure must not fail emit")
 	);
 
 	assert!(
@@ -674,15 +685,16 @@ fn Counters_Track_Hit_Miss_Repair_And_Parity() {
 fn Evicts_By_Entries_And_Keeps_Recently_Used() {
 	let Root = Scratch("evict-entries");
 
-	let Limits = Limits {
-		Max_Entries:2,
-		Max_Age:None,
-		Max_Bytes:None,
-		Refresh:std::time::Duration::ZERO,
-		..Limits::default()
-	};
-
-	let Context = Context_With(&Root, Limits);
+	let Context = Context_With(
+		&Root,
+		Limits {
+			Max_Entries:2,
+			Max_Age:None,
+			Max_Bytes:None,
+			Refresh:std::time::Duration::ZERO,
+			..Limits::default()
+		},
+	);
 
 	let A = Emit(&Context, &Root, "A.json", "{\"A\":1}\n");
 
@@ -749,15 +761,16 @@ fn Evicts_By_Entries_And_Keeps_Recently_Used() {
 fn Evicts_By_Bytes_But_Keeps_Newest_And_Outputs() {
 	let Root = Scratch("evict-bytes");
 
-	let Limits = Limits {
-		Max_Entries:0,
-		Max_Age:None,
-		Max_Bytes:Some(25),
-		Refresh:std::time::Duration::ZERO,
-		..Limits::default()
-	};
-
-	let Context = Context_With(&Root, Limits);
+	let Context = Context_With(
+		&Root,
+		Limits {
+			Max_Entries:0,
+			Max_Age:None,
+			Max_Bytes:Some(25),
+			Refresh:std::time::Duration::ZERO,
+			..Limits::default()
+		},
+	);
 
 	let A = Emit(&Context, &Root, "A.json", "aaaaaaaaaa\n");
 
@@ -815,15 +828,16 @@ fn Evicts_By_Bytes_But_Keeps_Newest_And_Outputs() {
 fn Evicts_By_Age_And_Prunes_Legacy_Rows() {
 	let Root = Scratch("evict-age");
 
-	let Limits = Limits {
-		Max_Entries:0,
-		Max_Age:Some(std::time::Duration::from_secs(60)),
-		Max_Bytes:None,
-		Refresh:std::time::Duration::ZERO,
-		..Limits::default()
-	};
-
-	let Context = Context_With(&Root, Limits);
+	let Context = Context_With(
+		&Root,
+		Limits {
+			Max_Entries:0,
+			Max_Age:Some(std::time::Duration::from_secs(60)),
+			Max_Bytes:None,
+			Refresh:std::time::Duration::ZERO,
+			..Limits::default()
+		},
+	);
 
 	let Now = Now_Secs();
 
@@ -859,9 +873,7 @@ fn Evicts_By_Age_And_Prunes_Legacy_Rows() {
 
 	std::fs::write(Manifest_Path(&Context.Dir), Legacy).expect("legacy");
 
-	let Entries = Read(&Context.Dir);
-
-	assert_eq!(Entries["out/Legacy.json"].Used, 0);
+	assert_eq!(Read(&Context.Dir)["out/Legacy.json"].Used, 0);
 
 	let _D = Emit(&Context, &Root, "D.json", "{\"D\":4}\n");
 
@@ -947,14 +959,15 @@ fn Prunes_Stale_Temps_And_Leaves_Foreign_Files() {
 fn Lock_Contention_Skips_Recording_And_Stale_Lock_Is_Stolen() {
 	let Root = Scratch("lock");
 
-	let Limits = Limits {
-		Lock_Wait:std::time::Duration::from_millis(40),
-		Lock_Stale:std::time::Duration::from_secs(300),
-		Refresh:std::time::Duration::ZERO,
-		..Uncapped()
-	};
-
-	let Context = Context_With(&Root, Limits);
+	let Context = Context_With(
+		&Root,
+		Limits {
+			Lock_Wait:std::time::Duration::from_millis(40),
+			Lock_Stale:std::time::Duration::from_secs(300),
+			Refresh:std::time::Duration::ZERO,
+			..Uncapped()
+		},
+	);
 
 	std::fs::create_dir_all(&Context.Dir).expect("cache dir");
 
@@ -991,9 +1004,7 @@ fn Lock_Contention_Skips_Recording_And_Stale_Lock_Is_Stolen() {
 			.expect("emit after stale lock")
 	);
 
-	let Entries = Read(&Context.Dir);
-
-	assert!(Entries.contains_key("out/Out.json"));
+	assert!(Read(&Context.Dir).contains_key("out/Out.json"));
 
 	assert!(!Lock_Path.exists(), "stolen lock removed on drop");
 
@@ -1012,16 +1023,17 @@ fn Lock_Contention_Skips_Recording_And_Stale_Lock_Is_Stolen() {
 fn Concurrent_Emits_Stay_Consistent_Under_Eviction() {
 	let Root = Scratch("concurrent");
 
-	let Limits = Limits {
-		Max_Entries:2,
-		Max_Age:None,
-		Max_Bytes:None,
-		Lock_Wait:std::time::Duration::from_secs(5),
-		Refresh:std::time::Duration::ZERO,
-		..Limits::default()
-	};
-
-	let Context = Context_With(&Root, Limits);
+	let Context = Context_With(
+		&Root,
+		Limits {
+			Max_Entries:2,
+			Max_Age:None,
+			Max_Bytes:None,
+			Lock_Wait:std::time::Duration::from_secs(5),
+			Refresh:std::time::Duration::ZERO,
+			..Limits::default()
+		},
+	);
 
 	let Workers = 4usize;
 
@@ -1058,12 +1070,11 @@ fn Concurrent_Emits_Stay_Consistent_Under_Eviction() {
 	}
 
 	for Worker in 0..Workers {
-		let Name = format!("out/W{Worker}.json");
-
 		let Expected = format!("{{\"W\":{Worker},\"R\":{}}}\n", Rounds - 1);
 
 		assert_eq!(
-			std::fs::read_to_string(Root.join(&Name)).expect("final"),
+			std::fs::read_to_string(Root.join(&format!("out/W{Worker}.json")))
+				.expect("final"),
 			Expected,
 			"every worker's final output is intact"
 		);
@@ -1079,10 +1090,14 @@ fn Concurrent_Emits_Stay_Consistent_Under_Eviction() {
 		assert!(Root.join(Path).exists(), "row points at existing output");
 	}
 
-	let Text =
-		std::fs::read_to_string(Manifest_Path(&Context.Dir)).expect("manifest");
-
-	assert_eq!(Parse(&Text), Entries, "manifest is well formed and sorted");
+	assert_eq!(
+		Parse(
+			&std::fs::read_to_string(Manifest_Path(&Context.Dir))
+				.expect("manifest")
+		),
+		Entries,
+		"manifest is well formed and sorted"
+	);
 
 	let Names:Vec<String> = std::fs::read_dir(&Context.Dir)
 		.expect("dir")
@@ -1137,10 +1152,13 @@ fn Corrupt_Manifest_Is_A_Miss_Not_A_Repair_And_Is_Rewritten() {
 		(0, 1, 0, 0)
 	);
 
-	let Rewritten =
-		std::fs::read_to_string(Manifest_Path(&Context.Dir)).expect("manifest");
-
-	assert!(Parse(&Rewritten).contains_key("out/Out.json"));
+	assert!(
+		Parse(
+			&std::fs::read_to_string(Manifest_Path(&Context.Dir))
+				.expect("manifest")
+		)
+		.contains_key("out/Out.json")
+	);
 
 	assert!(!Write_At(&Context, &At, "{\"A\":1}\n", "Test").expect("hit"));
 

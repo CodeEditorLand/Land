@@ -17,12 +17,9 @@ fn Fn() {
 
 	std::fs::create_dir_all(Root.join("land.editor.browser")).expect("other");
 
-	let Base = Root.to_string_lossy().into_owned();
-
-	let Found = In(&Base).expect("a matching entry is found");
-
 	assert_eq!(
-		Found,
+		In(&Root.to_string_lossy().into_owned())
+			.expect("a matching entry is found"),
 		Root.join("land.editor.mountain-alpha").to_string_lossy().into_owned(),
 		"the first matching entry by name is selected"
 	);

@@ -57,9 +57,9 @@ pub(super) fn Fn(Tokens:&[Pm_Tree], Start:usize) -> Option<usize> {
 			},
 
 			Pm_Tree::Punct(Each) if Each.as_char() == ';' => {
-				let Ends_In_L = Parts.last().map(String::as_str) == Some("L");
-
-				return match Saw_Lexeme && Ends_In_L {
+				return match Saw_Lexeme
+					&& (Parts.last().map(String::as_str) == Some("L"))
+				{
 					true => Some(Index + 1),
 
 					false => None,

@@ -733,9 +733,11 @@ fn GapRing_Zero_Capacity_And_Concurrency() {
 
 			scope.spawn(move || {
 				for index in 0..250 {
-					let method = format!("m{}", (worker * 7 + index) % 20);
-
-					ring.record(&method, Decision::Unavailable, "concurrent");
+					ring.record(
+						&format!("m{}", (worker * 7 + index) % 20),
+						Decision::Unavailable,
+						"concurrent",
+					);
 				}
 			});
 		}

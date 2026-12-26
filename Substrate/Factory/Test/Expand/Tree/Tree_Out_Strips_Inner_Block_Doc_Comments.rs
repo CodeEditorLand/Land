@@ -24,10 +24,12 @@ fn Fn() {
 	)
 	.expect("library");
 
-	let Summary =
-		Tree::Out::Fn(&Authored, &Out, &["Library.rs"]).expect("tree expands");
-
-	assert_eq!(Summary.Authored, 1);
+	assert_eq!(
+		Tree::Out::Fn(&Authored, &Out, &["Library.rs"])
+			.expect("tree expands")
+			.Authored,
+		1
+	);
 
 	let Generated =
 		fs::read_to_string(Out.join("Library.rs")).expect("generated");

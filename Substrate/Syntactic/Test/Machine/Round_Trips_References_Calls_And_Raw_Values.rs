@@ -2,9 +2,8 @@
 
 #[test]
 fn Fn() {
-	let Source = "export const Existing = 1;\n";
-
-	let mut Machine = Machine::Read(Source).expect("reads the source");
+	let mut Machine = Machine::Read("export const Existing = 1;\n")
+		.expect("reads the source");
 
 	Machine
 		.Compose("Ref", Value::Reference(String::from("Existing")))

@@ -105,7 +105,7 @@ pub(super) async fn deliver<T, E>(
 		},
 	}
 
-	let reply = match &outcome {
+	let _ = pending.reply.send(match &outcome {
 		Outcome::Completed(value) => Ok(value.clone()),
 
 		Outcome::Failed(error) => Err(OperationError::Failed(error.clone())),
@@ -117,9 +117,7 @@ pub(super) async fn deliver<T, E>(
 		Outcome::Cancelled => Err(OperationError::Cancelled),
 
 		Outcome::TimedOut => Err(OperationError::TimedOut),
-	};
-
-	let _ = pending.reply.send(reply);
+	});
 
 	let _ = inner.mailbox.send(Completion { key, outcome }).await;
 }

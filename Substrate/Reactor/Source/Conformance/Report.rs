@@ -96,19 +96,19 @@ impl Report {
 
 		for suite in &self.suites {
 			for check in &suite.checks {
-				let Key = (check.surface.clone(), check.family.clone());
-
-				let Aggregate = Aggregates.entry(Key).or_insert_with(|| {
-					Aggregate {
-						suites:Vec::new(),
-						oracle:OracleKind::Structural,
-						checks:0,
-						passed:0,
-						failed:0,
-						unsupported:0,
-						gaps:0,
-					}
-				});
+				let Aggregate = Aggregates
+					.entry((check.surface.clone(), check.family.clone()))
+					.or_insert_with(|| {
+						Aggregate {
+							suites:Vec::new(),
+							oracle:OracleKind::Structural,
+							checks:0,
+							passed:0,
+							failed:0,
+							unsupported:0,
+							gaps:0,
+						}
+					});
 
 				if suite.is_behavioural() {
 					Aggregate.oracle = OracleKind::Behavioural;

@@ -27,15 +27,18 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			},
 		};
 
-		let Type = Each.type_annotation.as_ref().and_then(|Annotation| {
-			let Span = Annotation.type_annotation.span();
+		Push(
+			Model,
+			&Name,
+			Kind,
+			Each.type_annotation.as_ref().and_then(|Annotation| {
+				let Span = Annotation.type_annotation.span();
 
-			Source
-				.get(Span.start as usize..Span.end as usize)
-				.map(|Each| Each.trim().to_string())
-		});
-
-		Push(Model, &Name, Kind, Type);
+				Source
+					.get(Span.start as usize..Span.end as usize)
+					.map(|Each| Each.trim().to_string())
+			}),
+		);
 	}
 }
 

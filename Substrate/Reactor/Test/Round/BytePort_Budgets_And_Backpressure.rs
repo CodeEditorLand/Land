@@ -159,12 +159,13 @@ async fn Async_Send_Waits_For_Bytes_Then_Delivers() {
 
 	assert_eq!(receiver.recv().await, Some(vec![1, 2, 3, 4]));
 
-	let result = tokio::time::timeout(Duration::from_secs(5), sender)
-		.await
-		.expect("sender completes after bytes are released")
-		.unwrap();
-
-	assert!(result.is_ok());
+	assert!(
+		tokio::time::timeout(Duration::from_secs(5), sender)
+			.await
+			.expect("sender completes after bytes are released")
+			.unwrap()
+			.is_ok()
+	);
 
 	assert_eq!(receiver.recv().await, Some(vec![5, 6]));
 
@@ -300,12 +301,11 @@ async fn Dropping_Receiver_Wakes_A_Blocked_Sender_With_Closed() {
 
 	drop(receiver);
 
-	let result = tokio::time::timeout(Duration::from_secs(5), waiting)
+	match tokio::time::timeout(Duration::from_secs(5), waiting)
 		.await
 		.expect("blocked sender wakes when the receiver drops")
-		.unwrap();
-
-	match result {
+		.unwrap()
+	{
 		Err(ByteSendError::Closed(value)) => assert_eq!(value, 2),
 
 		other => panic!("expected Closed, got {other:?}"),

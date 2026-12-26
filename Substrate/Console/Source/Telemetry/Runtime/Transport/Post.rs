@@ -89,11 +89,9 @@ pub(crate) fn Fn(Base:&str, Path:&str, Body:&str) -> bool {
 		}
 	}
 
-	let Response = String::from_utf8_lossy(&Received);
-
-	let Status = Response.lines().next().unwrap_or("");
-
-	if !super::Status::Fn(Status) {
+	if !super::Status::Fn(
+		String::from_utf8_lossy(&Received).lines().next().unwrap_or(""),
+	) {
 		FAILED.fetch_add(1, Ordering::Relaxed);
 
 		return false;

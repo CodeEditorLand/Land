@@ -122,10 +122,10 @@ fn Object_Matches(
 			return false;
 		};
 
-		let Bracketed =
-			Key.strip_prefix('[').and_then(|Each| Each.strip_suffix(']'));
-
-		let Matches_Key = match (&Property.key, Bracketed) {
+		if !(match (
+			&Property.key,
+			Key.strip_prefix('[').and_then(|Each| Each.strip_suffix(']')),
+		) {
 			(PropertyKey::Identifier(ID), Some(Inner)) => {
 				ID.name.as_str() == Inner
 			},
@@ -139,9 +139,8 @@ fn Object_Matches(
 			},
 
 			_ => false,
-		};
-
-		if !Matches_Key || !Fn(Value, &Property.value, Output, Allocator) {
+		}) || !Fn(Value, &Property.value, Output, Allocator)
+		{
 			return false;
 		}
 	}

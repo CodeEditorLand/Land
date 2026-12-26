@@ -116,12 +116,11 @@ impl Router {
 				continue;
 			}
 
-			let is_open = health
+			if health
 				.get(candidate.implementation)
 				.map(|state| state.is_open())
-				.unwrap_or(false);
-
-			if is_open {
+				.unwrap_or(false)
+			{
 				saw_open = true;
 
 				continue;

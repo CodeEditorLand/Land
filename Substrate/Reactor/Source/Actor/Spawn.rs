@@ -29,15 +29,14 @@ where
 	S: FnMut(R::Event) + Send + 'static, {
 	let (port, receiver) = crate::bounded::<R::Command>(capacity);
 
-	let handle = ReactorHandle { port };
-
-	let task = tokio::spawn(super::Runner::run::<R::Command, R::Event, _, _>(
-		move |command:R::Command, out:&mut Outbox<R::Event>| {
-			reactor.handle(command, out)
-		},
-		receiver,
-		sink,
-	));
-
-	(handle, task)
+	(
+		ReactorHandle { port },
+		tokio::spawn(super::Runner::run::<R::Command, R::Event, _, _>(
+			move |command:R::Command, out:&mut Outbox<R::Event>| {
+				reactor.handle(command, out)
+			},
+			receiver,
+			sink,
+		)),
+	)
 }

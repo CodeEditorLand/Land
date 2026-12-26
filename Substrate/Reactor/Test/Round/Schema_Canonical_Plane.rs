@@ -275,10 +275,8 @@ fn Parse_Optional_Rest_String_Literals_And_Unnamed_Params() {
 		]
 	);
 
-	let Destructured = Signature::Parse("qux({ a: b }: Options): void");
-
 	assert_eq!(
-		Destructured.params,
+		Signature::Parse("qux({ a: b }: Options): void").params,
 		vec![Param_Of("{ a: b }", "Options", false, false)]
 	);
 }
@@ -425,7 +423,7 @@ fn Parse_Skips_Parentheses_In_Quoted_Method_Names_And_Comments() {
 
 #[test]
 fn ReturnKind_Classifies_By_Leading_Token() {
-	let Cases = [
+	for (Type, Expected) in [
 		("Thenable<readonly T[]>", ReturnKind::Thenable),
 		("Promise<void>", ReturnKind::Thenable),
 		("  Thenable<X>  ", ReturnKind::Thenable),
@@ -441,9 +439,7 @@ fn ReturnKind_Classifies_By_Leading_Token() {
 		("{ a: number }", ReturnKind::Value),
 		("", ReturnKind::Unknown),
 		("   ", ReturnKind::Unknown),
-	];
-
-	for (Type, Expected) in Cases {
+	] {
 		assert_eq!(ReturnKind::Classify(Type), Expected, "type: {Type:?}");
 	}
 

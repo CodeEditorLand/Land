@@ -32,10 +32,9 @@ pub(crate) fn Fn(Path:&str) -> Result<String, String> {
 	// that is not an identifier; refuse it as a compile error instead.
 	let mut Chars = Name.chars();
 
-	let Ident = matches!(Chars.next(), Some(First) if First.is_ascii_alphabetic() || First == '_')
-		&& Chars.all(|Each| Each.is_ascii_alphanumeric() || Each == '_');
-
-	if !Ident {
+	if !(matches!(Chars.next(), Some(First) if First.is_ascii_alphabetic() || First == '_')
+		&& Chars.all(|Each| Each.is_ascii_alphanumeric() || Each == '_'))
+	{
 		return Err(format!(
 			"capability name `{Name}` is not an identifier (letters, digits \
 			 and `_` only, not starting with a digit)"
