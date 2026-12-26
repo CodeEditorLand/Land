@@ -5,6 +5,8 @@
 //! - `Settled(result)` MUST carry the attempt future's own result.
 //! - `Cancelled` MUST mean the cancellation signal fired first.
 //! - `TimedOut` MUST mean the operation deadline elapsed first.
+//! - `Panicked` MUST mean the attempt factory or future unwound and was
+//!   contained at the attempt boundary.
 //!
 //! ## Limits
 //!
@@ -20,4 +22,7 @@ pub(super) enum Step<T, E> {
 
 	/// The deadline elapsed.
 	TimedOut,
+
+	/// The attempt factory or future panicked and was contained.
+	Panicked,
 }

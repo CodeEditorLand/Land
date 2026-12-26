@@ -17,6 +17,8 @@
 //!
 //! - A zero capacity is raised to one because a Tokio mpsc buffer must be
 //!   non-empty.
+//! - A capacity above Tokio's `Semaphore::MAX_PERMITS` is clamped to that
+//!   maximum; `max_capacity` reports the clamped bound.
 //! - `close` is a port-level gate: it does not close the receiving half, which
 //!   still drains queued values and ends when every `Port` clone is dropped.
 

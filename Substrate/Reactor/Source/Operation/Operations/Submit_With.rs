@@ -16,6 +16,9 @@
 //!
 //! - Waiting is done by the calling task; no future or task is buffered inside
 //!   the runtime before admission.
+//! - A caller waiting for a permit does not observe mailbox closure until a
+//!   permit is acquired; it then returns `SubmitError::Closed(factory)` without
+//!   starting the factory.
 //! - Requires a Tokio runtime context on the success path.
 
 use std::{future::Future, time::Duration};

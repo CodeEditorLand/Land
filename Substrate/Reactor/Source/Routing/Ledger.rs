@@ -56,6 +56,12 @@ pub struct Ledger {
 	inner:Mutex<State>,
 }
 
+impl std::fmt::Debug for Ledger {
+	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+		formatter.debug_struct("Ledger").finish_non_exhaustive()
+	}
+}
+
 impl Ledger {
 	/// Build a ledger retaining at most `capacity` distinct surfaces.
 	pub fn new(capacity:usize) -> Self {

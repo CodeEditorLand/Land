@@ -10,6 +10,9 @@
 //!   bytes of `bytes`.
 //! - `clear` MUST remove every retained byte; `dropped_bytes` is cumulative and
 //!   is not reset by `clear`.
+//! - `iter` MUST yield retained bytes oldest-first without copying;
+//!   `peek_front` and `peek_back` MUST borrow the oldest and newest retained
+//!   bytes without removing them.
 //!
 //! ## Limits
 //!
@@ -28,6 +31,9 @@ pub mod Dropped_Bytes;
 #[path = "ByteRing/Is_Empty.rs"]
 pub mod Is_Empty;
 
+#[path = "ByteRing/Iter.rs"]
+pub mod Iter;
+
 #[path = "ByteRing/Len.rs"]
 pub mod Len;
 
@@ -36,6 +42,12 @@ pub mod New;
 
 #[path = "ByteRing/Push_Slice.rs"]
 pub mod Push_Slice;
+
+#[path = "ByteRing/Peek_Back.rs"]
+pub mod Peek_Back;
+
+#[path = "ByteRing/Peek_Front.rs"]
+pub mod Peek_Front;
 
 #[path = "ByteRing/To_Vec.rs"]
 pub mod To_Vec;

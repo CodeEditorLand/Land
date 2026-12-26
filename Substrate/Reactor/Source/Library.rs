@@ -6,10 +6,20 @@
 //!   evict oldest first and count every eviction.
 //! - `Port<T>` MUST be a bounded typed port; `bounded` MUST return the port and
 //!   its receiver.
+//! - `BytePort<T>` MUST enforce both an item bound and a shared byte budget;
+//!   `byte_bounded` MUST return the port and its receiver, sending MUST reserve
+//!   the value's cost and receiving MUST release exactly that cost.
+//! - `Supervisor<T>` MUST own child tasks in a Tokio `JoinSet`: spawn, await
+//!   terminal exits, abort, shut down within a timeout and (for restartable
+//!   children) restart after panics up to the policy bound; normal returns and
+//!   cancellations MUST NOT be restarted.
 //! - `Latest<T>` MUST coalesce to the newest published value and MUST accept
 //!   publishes with no receivers.
 //! - `Actor::Reactor` MUST run on Tokio; `Actor::spawn` MUST drain commands in
 //!   FIFO batches of at most 64 and emit each batch's outbox events in order.
+//!   `Actor::spawn_in` / `spawn_proactor_in` MUST run the same batching runner
+//!   inside a caller-provided `tokio::task::JoinSet<()>` so a `Supervisor` can
+//!   own actor task lifetimes.
 //! - `Operation::Operations` MUST admit at most `max_in_flight` operations,
 //!   register each under a generational `RequestKey` in a `RequestSlab`, settle
 //!   each exactly once (completed, failed, degraded, timed-out, cancelled or
@@ -30,6 +40,15 @@
 //! - `Port::close` marks the port closed for future sends; it does not close
 //!   the receiving half, which drains queued values and ends when every port
 //!   clone is dropped.
+//! - `BytePort`'s byte budget is semaphore-backed and capped at `min(u32::MAX,
+//!   Semaphore::MAX_PERMITS)`; a sender reserves its bytes before waiting for
+//!   an item slot. Dropping the receiver closes the budget so byte waiters wake
+//!   with `Closed`.
+//! - `Supervisor` restarts only on panics (not on returned values or
+//!   cancellation), drops panic payloads, and relies on unwinding so under
+//!   `panic = "abort"` a panicking child aborts the process. `shutdown` returns
+//!   `false` when children outlive its timeout; dropping the supervisor aborts
+//!   whatever remains.
 //! - `Scratch` allocations live until `reset` or drop; `allocated_bytes` is the
 //!   arena's used bytes.
 
@@ -84,6 +103,28 @@ pub mod Schema;
 pub mod Conformance;
 
 pub mod Codec;
+
+#[path = "BytePort.rs"]
+mod BytePort_Impl;
+
+pub use BytePort_Impl::{
+	BytePort,
+	BytePortReceiver,
+	ByteSendError,
+	ByteTrySendError,
+	byte_bounded,
+};
+
+#[path = "Supervisor.rs"]
+mod Supervisor_Impl;
+
+pub use Supervisor_Impl::{
+	ChildExit,
+	ChildId,
+	ChildOutcome,
+	RestartPolicy,
+	Supervisor,
+};
 
 #[path = "ByteRing.rs"]
 mod ByteRing_Impl;

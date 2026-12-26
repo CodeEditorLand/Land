@@ -16,6 +16,7 @@
 //!   record it in their own counters.
 
 /// The skipped-predicate decision helper.
+#[derive(Debug, Clone, Copy, Default)]
 pub struct Skip;
 
 impl Skip {

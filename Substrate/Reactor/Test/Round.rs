@@ -9,6 +9,20 @@
 //!   dropped from the front.
 //! - `Port<T>` MUST enforce its bounded buffer and `Latest<T>` MUST coalesce
 //!   intermediate values.
+//! - `BytePort<T>` MUST enforce both its item bound and its shared byte budget,
+//!   release bytes on receive and return reservations when a send is cancelled,
+//!   closed or refused.
+//! - `Supervisor<T>` MUST own child tasks in a `JoinSet`, report terminal
+//!   exits, abort and shut down within a timeout, and restart panicking
+//!   restartable children only up to the policy bound.
+//! - `Ring` and `ByteRing` convenience helpers MUST preserve oldest-first
+//!   order, and randomized sequences MUST match a `VecDeque` reference model.
+//! - Panicking operation attempts MUST settle as `Cancelled` without leaking
+//!   slots or permits, cancellation MUST beat a zero timeout, huge backoffs
+//!   MUST be interruptible, and racing `cancel`/`complete` MUST settle each key
+//!   exactly once.
+//! - BigInt literals (`123n`) and overflowed numeric literals (`1e999`) MUST
+//!   follow the documented Codec limits.
 //! - `Actor::Reactor` and `Actor::Proactor` MUST process items in FIFO order,
 //!   in batches of at most 64, and emit outbox events in order.
 //! - `RequestSlab<T>` MUST reject stale keys and never alias a reused slot.
@@ -68,8 +82,14 @@ mod BestEffort_Degrades_Predictably;
 #[path = "Round/ByteRing_Keeps_Newest_Suffix.rs"]
 mod ByteRing_Keeps_Newest_Suffix;
 
+#[path = "Round/BytePort_Budgets_And_Backpressure.rs"]
+mod BytePort_Budgets_And_Backpressure;
+
 #[path = "Round/Capability_Plan_Resolves_And_Reports.rs"]
 mod Capability_Plan_Resolves_And_Reports;
+
+#[path = "Round/Codec_Number_Literal_Limits.rs"]
+mod Codec_Number_Literal_Limits;
 
 #[path = "Round/Coverage_Classifies_And_Bounds.rs"]
 mod Coverage_Classifies_And_Bounds;
@@ -98,6 +118,9 @@ mod Operation_Metrics_And_Retries;
 #[path = "Round/Operation_Support.rs"]
 mod Operation_Support;
 
+#[path = "Round/Operation_Stress_And_Edge_Cases.rs"]
+mod Operation_Stress_And_Edge_Cases;
+
 #[path = "Round/Port_Bounds_And_Closure.rs"]
 mod Port_Bounds_And_Closure;
 
@@ -110,6 +133,9 @@ mod RequestSlab_Rejects_Stale_Keys;
 #[path = "Round/Ring_Bounds_And_Order.rs"]
 mod Ring_Bounds_And_Order;
 
+#[path = "Round/Ring_Helpers_And_Properties.rs"]
+mod Ring_Helpers_And_Properties;
+
 #[path = "Round/Routing_Resolves_Semantics_And_Records.rs"]
 mod Routing_Resolves_Semantics_And_Records;
 
@@ -118,3 +144,6 @@ mod Scratch_Resets_And_Allocates;
 
 #[path = "Round/Schema_Canonical_Plane.rs"]
 mod Schema_Canonical_Plane;
+
+#[path = "Round/Supervisor_Supervises_Children.rs"]
+mod Supervisor_Supervises_Children;

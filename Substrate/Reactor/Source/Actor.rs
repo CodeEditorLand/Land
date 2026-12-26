@@ -16,6 +16,9 @@
 //!   completions over the bounded port, with `send` waiting for capacity and
 //!   `try_send` refusing when full; `close` refuses further sends from every
 //!   clone while queued items drain.
+//! - `spawn_in` and `spawn_proactor_in` MUST run the same batching runner as
+//!   `spawn` and `spawn_proactor`, but spawn the task into a caller-provided
+//!   `tokio::task::JoinSet<()>` so a `Supervisor` can own actor lifetimes.
 //!
 //! ## Limits
 //!
@@ -63,3 +66,13 @@ pub use Spawn_Impl::spawn;
 mod Spawn_Proactor_Impl;
 
 pub use Spawn_Proactor_Impl::spawn_proactor;
+
+#[path = "Actor/Spawn_In.rs"]
+mod Spawn_In_Impl;
+
+pub use Spawn_In_Impl::spawn_in;
+
+#[path = "Actor/Spawn_Proactor_In.rs"]
+mod Spawn_Proactor_In_Impl;
+
+pub use Spawn_Proactor_In_Impl::spawn_proactor_in;

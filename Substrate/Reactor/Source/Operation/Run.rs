@@ -7,10 +7,14 @@
 //! - Each attempt MUST race the attempt future against the cancellation signal
 //!   and the operation deadline, in that priority order.
 //! - A zero timeout MUST settle `TimedOut` before the first attempt is created,
-//!   so an already-expired deadline never polls the future.
+//!   so an already-expired deadline never polls the future; if cancellation was
+//!   already signalled first it MUST settle `Cancelled` instead.
 //! - A failed attempt MUST be retried only while attempts remain and the
 //!   policy's `should_retry` accepts the error; the backoff sleep MUST itself
 //!   be interruptible by cancellation and the deadline.
+//! - A panicking factory or attempt future MUST be contained at the attempt
+//!   boundary and settle as `Cancelled` (the runtime has no error value `E` for
+//!   a `Failed` outcome), so a panic cannot leak a slot, permit or reply.
 //! - The final outcome MUST be handed to `Settle::settle` so the single
 //!   settlement path removes the slot, replies, counts and routes the
 //!   completion.
@@ -23,10 +27,20 @@
 //!   cannot be preempted.
 //! - A deadline that would overflow the monotonic clock is treated as no
 //!   deadline (the operation is bounded only by cancellation and its policy).
+//! - Panic containment requires unwinding; in `panic = "abort"` builds a
+//!   panicking attempt aborts the process instead of settling.
+//! - Only the attempt factory and future are contained; a panic inside a
+//!   caller-provided `AttemptPolicy` method (`max_attempts`, `should_retry`,
+//!   `backoff`, `is_best_effort`) still unwinds the operation task.
+//! - Each attempt future is boxed once so it can be polled through
+//!   `catch_unwind` without unsafe pin projection.
 
 use std::{
+	any::Any,
 	future::Future,
+	pin::Pin,
 	sync::{Arc, atomic::Ordering},
+	task::{Context, Poll},
 	time::Duration,
 };
 
@@ -70,8 +84,15 @@ pub(super) async fn run<T, E, F, Fut, P>(
 
 	// An already-expired deadline never polls the future: Tokio's timer wheel
 	// may defer an immediate `sleep_until(now)`, so settle the zero case here.
+	// Cancellation still has priority when it was already signalled.
 	if timeout == Some(Duration::ZERO) {
-		settle(&inner, key, Outcome::TimedOut).await;
+		let outcome = if *cancel.borrow() {
+			Outcome::Cancelled
+		} else {
+			Outcome::TimedOut
+		};
+
+		settle(&inner, key, outcome).await;
 
 		return;
 	}
@@ -88,9 +109,20 @@ pub(super) async fn run<T, E, F, Fut, P>(
 	let outcome = loop {
 		attempt += 1;
 
-		let future = factory(attempt);
+		// Contain a panicking factory as a control outcome so the pending slot
+		// is still removed and the caller still receives a reply.
+		let future =
+			match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+				factory(attempt)
+			})) {
+				Ok(future) => future,
 
-		tokio::pin!(future);
+				Err(_) => break Outcome::Cancelled,
+			};
+
+		// Boxed once per attempt so `poll_catching` can project the pinned
+		// future without unsafe code.
+		let mut future = Box::pin(future);
 
 		let step = tokio::select! {
 			biased;
@@ -99,7 +131,11 @@ pub(super) async fn run<T, E, F, Fut, P>(
 
 			_ = deadline_at(deadline) => Step::TimedOut,
 
-			result = future.as_mut() => Step::Settled(result),
+			result = poll_catching(future.as_mut()) => match result {
+				Ok(result) => Step::Settled(result),
+
+				Err(_) => Step::Panicked,
+			},
 		};
 
 		match step {
@@ -141,10 +177,32 @@ pub(super) async fn run<T, E, F, Fut, P>(
 			Step::Cancelled => break Outcome::Cancelled,
 
 			Step::TimedOut => break Outcome::TimedOut,
+
+			Step::Panicked => break Outcome::Cancelled,
 		}
 	};
 
 	settle(&inner, key, outcome).await;
+}
+
+/// Poll `future` on wake-ups, converting a panic into `Err(payload)`.
+async fn poll_catching<Fut>(
+	mut future:Pin<&mut Fut>,
+) -> Result<Fut::Output, Box<dyn Any + Send>>
+where
+	Fut: Future, {
+	std::future::poll_fn(|cx:&mut Context<'_>| {
+		match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+			future.as_mut().poll(cx)
+		})) {
+			Ok(Poll::Ready(output)) => Poll::Ready(Ok(output)),
+
+			Ok(Poll::Pending) => Poll::Pending,
+
+			Err(payload) => Poll::Ready(Err(payload)),
+		}
+	})
+	.await
 }
 
 /// Sleep until `deadline`, or forever when there is no deadline.

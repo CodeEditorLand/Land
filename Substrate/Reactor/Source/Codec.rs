@@ -43,6 +43,11 @@
 //! - `Number` accepts any JSON number; integer, range and brand constraints are
 //!   not modeled. `Tuple` has a fixed length; tuple rest or optional elements
 //!   degrade to a permissive named shape.
+//! - Numeric literal shapes are compared as `f64`, so a literal beyond `f64`
+//!   range (for example `1e999`) parses as `LiteralNumber` but never matches a
+//!   finite JSON number. BigInt literals (`123n`) are not modeled: they are not
+//!   numeric literal shapes, degrade to a permissive `Unknown` shape, and
+//!   therefore accept every JSON value rather than validating as integers.
 //! - `Function` shapes record parameter and return shapes for metadata only;
 //!   functions are never executed or validated.
 //! - Validation never mutates or coerces the input value.

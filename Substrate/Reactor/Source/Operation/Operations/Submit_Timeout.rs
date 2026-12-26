@@ -11,6 +11,9 @@
 //!
 //! - One total deadline; there is no per-attempt timeout here.
 //! - A zero timeout settles `TimedOut` without polling the future.
+//! - A caller waiting for a permit does not observe mailbox closure until a
+//!   permit is acquired; it then returns `SubmitError::Closed(future)` without
+//!   starting the future.
 
 use std::{future::Future, time::Duration};
 

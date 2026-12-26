@@ -15,6 +15,12 @@
 //! - `clear` MUST remove every retained value; `dropped` is cumulative and is
 //!   not reset by `clear`.
 //! - `iter` MUST yield retained values oldest-first.
+//! - `peek_front` and `peek_back` MUST borrow the oldest and newest retained
+//!   values without removing them; `get(index)` MUST borrow the value at
+//!   oldest-first `index` or return `None`.
+//! - `is_full` MUST be true exactly when a non-zero capacity is filled;
+//!   `IntoIterator` for `Ring<T>` and `&Ring<T>` MUST yield values
+//!   oldest-first.
 //!
 //! ## Limits
 //!
@@ -30,8 +36,17 @@ pub mod Clear;
 #[path = "Ring/Dropped.rs"]
 pub mod Dropped;
 
+#[path = "Ring/Get.rs"]
+pub mod Get;
+
+#[path = "Ring/Into_Iter.rs"]
+pub mod Into_Iter;
+
 #[path = "Ring/Is_Empty.rs"]
 pub mod Is_Empty;
+
+#[path = "Ring/Is_Full.rs"]
+pub mod Is_Full;
 
 #[path = "Ring/Iter.rs"]
 pub mod Iter;
@@ -44,6 +59,12 @@ pub mod New;
 
 #[path = "Ring/Pop_Front.rs"]
 pub mod Pop_Front;
+
+#[path = "Ring/Peek_Back.rs"]
+pub mod Peek_Back;
+
+#[path = "Ring/Peek_Front.rs"]
+pub mod Peek_Front;
 
 #[path = "Ring/Push.rs"]
 pub mod Push;

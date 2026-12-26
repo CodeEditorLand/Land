@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `max_in_flight()` MUST return the configured in-flight bound, at least
-//!   one.
+//! - `max_in_flight()` MUST return the configured in-flight bound clamped to
+//!   `1..=Semaphore::MAX_PERMITS`.
 //!
 //! ## Limits
 //!
-//! - Fixed at construction; the bound never grows.
+//! - Fixed at construction after clamping; the bound never grows.
 
 use super::Operations;
 

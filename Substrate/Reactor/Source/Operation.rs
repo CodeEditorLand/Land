@@ -48,7 +48,18 @@
 //!   and backoff; a zero timeout settles `TimedOut` without polling the future.
 //!   A timeout so large that the deadline overflows the monotonic clock is
 //!   treated as no deadline instead of panicking. Cancellation is cooperative
-//!   at await points: a future that never yields cannot be preempted.
+//!   at await points: a future that never yields cannot be preempted. If
+//!   cancellation was already signalled before a zero timeout, the operation
+//!   settles `Cancelled` because cancellation has priority over the deadline.
+//! - A panicking attempt factory or future is contained at the attempt boundary
+//!   and settles as `Cancelled` (there is no error value `E` for a `Failed`
+//!   outcome), so its slot, permit and caller reply are still reclaimed. This
+//!   relies on unwinding; in `panic = "abort"` builds a panicking attempt
+//!   aborts the process. Each attempt future is boxed once so it can be polled
+//!   through `catch_unwind` without unsafe code. A panic inside a caller-
+//!   provided `AttemptPolicy` method is not contained.
+//! - `max_in_flight` and the proactor mailbox capacity are clamped to
+//!   `Semaphore::MAX_PERMITS` so absurd bounds cannot panic at construction.
 //! - The cancellation signal is a `tokio::sync::watch` channel; no `tokio-util`
 //!   dependency is required. The mailbox capacity is the proactor port's
 //!   capacity; a full mailbox back-pressures settlement tasks (after the

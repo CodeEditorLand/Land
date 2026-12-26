@@ -26,6 +26,7 @@
 //!   `Display` text; it does not deduplicate side effects.
 
 /// The bounded asynchronous retry helper.
+#[derive(Debug, Clone, Copy, Default)]
 pub struct Attempt;
 
 impl Attempt {

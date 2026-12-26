@@ -57,6 +57,15 @@ pub struct Router {
 	ledger:Ledger,
 }
 
+impl std::fmt::Debug for Router {
+	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+		formatter
+			.debug_struct("Router")
+			.field("threshold", &self.threshold)
+			.finish_non_exhaustive()
+	}
+}
+
 impl Router {
 	/// Build a router with the given failure threshold and ledger capacity.
 	pub fn new(plan:Plan, threshold:u32, ledger_capacity:usize) -> Self {

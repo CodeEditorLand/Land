@@ -1297,7 +1297,9 @@ fn Decode_Hex(Text:&str, Start:usize, Count:usize) -> Option<(u32, usize)> {
 }
 
 /// Whether `S` is exactly a numeric literal (decimal, hex, binary or octal,
-/// with optional `_` separators between digits).
+/// with optional `_` separators between digits). BigInt literals with a
+/// trailing `n` are intentionally not numeric literal shapes; they fall
+/// through to `Unknown`.
 fn Is_Number_Literal(S:&str) -> bool { Parse_Number_Literal(S).is_some() }
 
 /// Parse one numeric literal type text into its numeric value.
