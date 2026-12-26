@@ -8,6 +8,7 @@ pub fn Fn(
 
 	Routes:&[crate::Contract::Route::Type],
 ) -> Type {
+
 	let mut Included:Vec<String> = Vec::new();
 
 	let mut Forbidden:Vec<String> = Vec::new();
@@ -15,6 +16,7 @@ pub fn Fn(
 	for Capability in Capabilities {
 		let Present = crate::Contract::Composition::Provides_Capability::Fn(
 			Composition,
+
 			Capability,
 		);
 
@@ -32,7 +34,9 @@ pub fn Fn(
 	for Route in Routes {
 		if crate::Contract::Composition::Provides_With::Fn(
 			Capabilities,
+
 			Composition,
+
 			&Route.Capability,
 		) {
 			Included.push(format!("route:{}|{}", Route.Command, Route.Handler));

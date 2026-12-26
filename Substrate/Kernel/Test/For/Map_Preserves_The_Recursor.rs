@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Mapped = For::New(Double, 3u32).Map(|Each| Each + 1);
 
 	assert_eq!(Mapped.Recursor, Double);

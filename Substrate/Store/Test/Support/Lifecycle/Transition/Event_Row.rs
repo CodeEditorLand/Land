@@ -5,6 +5,7 @@
 //! - `Fn` provides the `Event_Row` fixture.
 
 pub fn Fn(Module:&str, Name:&str) -> Event::Type {
+
 	Event::Type {
 		Line:2,
 

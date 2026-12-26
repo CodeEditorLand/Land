@@ -2,10 +2,12 @@
 
 #[test]
 fn Fn() {
+
 	let _Guard = R!(Locked(Lock));
 
 	assert!(
 		!Post("http://no-such-host.invalid:4318", "/v1/traces", "{}"),
+
 		"an unresolvable hostname fails"
 	);
 
@@ -13,6 +15,7 @@ fn Fn() {
 
 	assert!(
 		!Post("http://127.0.0.1:1", "/v1/traces", "{}"),
+
 		"a refused connection fails"
 	);
 

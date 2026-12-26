@@ -3,6 +3,7 @@
 /// `Check`, `Code` and `ID` accept the standard forms and refuse drift.
 #[test]
 fn Fn() {
+
 	assert!(Check::Fn("the graph has a cycle").is_ok());
 
 	assert!(Check::Fn("").is_err());

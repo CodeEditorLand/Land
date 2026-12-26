@@ -9,6 +9,7 @@
 //! - Appends verbatim; no newline is added.
 
 impl Struct {
+
 	/// Appends one text fragment.
 	pub fn Text(&mut self, Value:&str) -> &mut Self {
 		self.Parts.push(Value.to_string());

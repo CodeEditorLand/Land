@@ -1,6 +1,7 @@
 //! # Graph::Vocabulary::Node::Kind: Node::Kind
 
 impl Node {
+
 	/// The variant's declared literal.
 	pub fn Kind(&self) -> &'static str {
 		match self {

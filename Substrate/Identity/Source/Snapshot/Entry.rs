@@ -17,6 +17,7 @@
 /// One path in the working tree, and the digest of its bytes.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
+
 	/// The path, relative to the package root, with `/` separators.
 	pub Path:String,
 

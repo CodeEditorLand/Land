@@ -2,6 +2,7 @@
 
 #[test]
 fn SimpleInline() {
+
 	AssertEliminates("fn f() { let X = 5; g(X); }", "fn f() { g(5); }");
 }
 

@@ -21,6 +21,7 @@ pub fn Fn<'a, T>(
 
 	Noun:&str,
 ) -> Result<Option<&'a T>, String> {
+
 	match Items {
 		[] => Ok(None),
 
@@ -31,7 +32,9 @@ pub fn Fn<'a, T>(
 
 			Err(format!(
 				"{Subject} has {} {Noun}: {}",
+
 				Many.len(),
+
 				IDs.join(", ")
 			))
 		},

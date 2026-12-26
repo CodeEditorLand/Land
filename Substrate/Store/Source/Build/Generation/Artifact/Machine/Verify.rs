@@ -1,6 +1,7 @@
 //! # LibraryStore::Build::Generation::Artifact::Machine::Verify
 
 impl<K:Kind_Trait> Struct<K> {
+
 	/// Validate the rendered text, compare it with the current text and enter
 	/// `Compared`.
 	///
@@ -28,4 +29,5 @@ impl<K:Kind_Trait> Struct<K> {
 }
 
 use super::{super::Kind::Trait as Kind_Trait, *};
+
 use crate::Build::Generation::Effect;

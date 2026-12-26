@@ -25,9 +25,13 @@ pub(super) async fn run<C, E, H, S>(
 	mut sink:S,
 ) where
 	C: Send + 'static,
+
 	E: Send + 'static,
+
 	H: FnMut(C, &mut Outbox<E>),
+
 	S: FnMut(E), {
+
 	let mut batch:Vec<C> = Vec::with_capacity(64);
 
 	loop {

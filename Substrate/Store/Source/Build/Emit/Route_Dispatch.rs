@@ -9,6 +9,7 @@ pub fn Fn(
 
 	Capabilities:&[crate::Contract::Capability::Type],
 ) -> Result<String, String> {
+
 	let mut Arms:Vec<TokenStream> = Vec::new();
 
 	for Each in Rows {
@@ -36,12 +37,14 @@ pub fn Fn(
 			.ok_or_else(|| {
 			format!(
 				"route `{Command}` names unknown capability `{}`",
+
 				Each.Capability
 			)
 		})?;
 
 		S!(Guard(
 			Found.Compiled && !Found.Feature.is_empty(),
+
 			format!(
 				"route `{Command}` depends on capability `{}`, which is not \
 				 compiled",

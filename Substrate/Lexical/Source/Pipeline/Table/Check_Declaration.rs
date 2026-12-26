@@ -7,6 +7,7 @@
 /// refusal is returned by the expander instead. The explicit `Fatal` and
 /// `Invariant` declarations are the only allowlisted names.
 pub(in crate::Pipeline::Table) fn Fn(Each:&Declaration) -> Result<(), String> {
+
 	if matches!(Each.Name.as_str(), "Fatal" | "Invariant") {
 		return Ok(());
 	}

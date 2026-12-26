@@ -11,6 +11,7 @@
 
 #[test]
 fn Fn() {
+
 	assert!(
 		Flag_From_Path("land_cap_window")
 			.expect_err("a raw flag is refused")
@@ -19,11 +20,13 @@ fn Fn() {
 
 	assert_eq!(
 		Flag_From_Path("Window"),
+
 		Err(String::from("expected a `Capability/<Name>` path"))
 	);
 
 	assert_eq!(
 		Flag_From_Path("Capability/"),
+
 		Err(String::from("capability path has no name"))
 	);
 }

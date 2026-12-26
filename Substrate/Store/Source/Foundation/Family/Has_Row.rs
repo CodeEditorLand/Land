@@ -9,6 +9,7 @@ pub fn Fn(
 
 	Key:&str,
 ) -> Result<bool, String> {
+
 	if Active.with(|Cell| Cell.borrow().is_some()) {
 		return Active.with(|Cell| {
 			let Borrow = Cell.borrow();

@@ -3,10 +3,12 @@
 use std::collections::BTreeMap;
 
 use crate::Routing::Fidelity;
+
 use super::{Certificate, OracleKind, Suite, Verdict};
 
 /// One suite's contribution to a `(surface, family)` certificate.
 struct Aggregate {
+
 	/// Contributing suite names, kept unique.
 	suites:Vec<String>,
 
@@ -32,11 +34,13 @@ struct Aggregate {
 /// A collection of conformance suites that yields certificates and fidelity.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Report {
+
 	/// Suites in the order they were added.
 	pub suites:Vec<Suite>,
 }
 
 impl Report {
+
 	/// Build a report from suites.
 	pub fn new(suites:Vec<Suite>) -> Self { Self { suites } }
 
@@ -75,7 +79,9 @@ impl Report {
 	/// suites alone never grant it.
 	pub fn is_exact(&self) -> bool {
 		!self.suites.is_empty()
+
 			&& self.suites.iter().any(Suite::is_behavioural)
+
 			&& self
 				.suites
 				.iter()

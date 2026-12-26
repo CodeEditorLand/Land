@@ -7,9 +7,12 @@
 
 #[test]
 fn Fn() {
+
 	let Rows = vec![
 		Command_Row("GitHub.copilot-chat"),
+
 		Command_Row("github.copilot-chat"),
+
 		Command_Row("github.copilot.chat"),
 	];
 
@@ -20,6 +23,7 @@ fn Fn() {
 		Text.contains(
 			"pub const GitHub_copilot_chat: &str = \"GitHub.copilot-chat\";"
 		),
+
 		"{Text}"
 	);
 
@@ -27,6 +31,7 @@ fn Fn() {
 		Text.contains(
 			"pub const github_copilot_chat_2: &str = \"github.copilot-chat\";"
 		),
+
 		"{Text}"
 	);
 
@@ -34,6 +39,7 @@ fn Fn() {
 		Text.contains(
 			"pub const github_copilot_chat_3: &str = \"github.copilot.chat\";"
 		),
+
 		"{Text}"
 	);
 
@@ -52,7 +58,9 @@ fn Fn() {
 
 	assert_eq!(
 		Names.len(),
+
 		Unique.len(),
+
 		"constants collide case-insensitively: {Names:?}"
 	);
 }

@@ -12,11 +12,14 @@ pub fn Fn<'a>(
 
 	Kind:OxcSourceType,
 ) -> ParserReturn<'a> {
+
 	Parser::new(Allocator, Text, Kind)
 		.with_config(oxc_parser::config::TokensParserConfig)
 		.parse()
 }
 
 use oxc_allocator::Allocator;
+
 use oxc_parser::{Parser, ParserReturn};
+
 use oxc_span::SourceType as OxcSourceType;

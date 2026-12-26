@@ -15,6 +15,7 @@
 /// Per-route totals for a coverage report.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct RouteCounts {
+
 	/// Samples routed to `Decision::Native`.
 	pub native:usize,
 
@@ -35,6 +36,7 @@ pub struct RouteCounts {
 }
 
 impl RouteCounts {
+
 	/// Add one sample to the counter for `decision`.
 	pub fn increment(&mut self, decision:Decision) {
 		match decision {

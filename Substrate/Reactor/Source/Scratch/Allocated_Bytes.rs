@@ -11,6 +11,7 @@
 //!   reserved chunk capacity.
 
 impl super::Scratch {
+
 	/// Return the number of bytes currently allocated from the arena.
 	pub fn allocated_bytes(&self) -> usize { self.used }
 }

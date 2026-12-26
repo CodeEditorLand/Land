@@ -2,8 +2,10 @@
 
 #[test]
 fn CloneCrossesBorrowMethodOnBase() {
+
 	AssertEliminates(
 		"fn f() { let X = A.clone(); let n = A.len(); g(X, n); }",
+
 		"fn f() { let n = A.len(); g(A.clone(), n); }",
 	);
 }

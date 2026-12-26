@@ -9,10 +9,12 @@
 /// string.
 #[test]
 fn Fn() {
+
 	assert_eq!(Markdown::Block::Document::Fn(&[]), "");
 
 	assert_eq!(
 		Markdown::Block::Document::Fn(&[Markdown::Block::Paragraph::Fn("   ")]),
+
 		""
 	);
 }

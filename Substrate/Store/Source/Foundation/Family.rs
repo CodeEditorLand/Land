@@ -342,4 +342,5 @@ macro_rules! Family {
 use std::{cell::RefCell, path::Path, sync::OnceLock};
 
 use redb::{ReadableDatabase, ReadableTable, TableDefinition};
+
 use serde::{Serialize, de::DeserializeOwned};

@@ -6,10 +6,12 @@ pub(in crate::Transform::Analyze::Live) fn Fn(
 
 	Out:&mut Vec<String>,
 ) {
+
 	let Trimmed = Literal.trim_start_matches(['r', ' ']);
 
 	let Inner =
 		match Trimmed.strip_prefix('"').and_then(|Each| Each.strip_suffix('"'))
+
 		{
 			Some(Each) => Each,
 
@@ -38,7 +40,9 @@ pub(in crate::Transform::Analyze::Live) fn Fn(
 				let mut Name = String::new();
 
 				while End < Chars.len()
+
 					&& (Chars[End].is_alphanumeric() || Chars[End] == '_')
+
 				{
 					Name.push(Chars[End]);
 

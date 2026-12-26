@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("after-fail");
 
 	Seed(&At);
@@ -24,6 +25,7 @@ fn Fn() {
 		LibraryStore::Flow::Reduction::Latest::Fn(&At, "Tree::Derive")
 			.expect("reduction")
 			> 0,
+
 		"the source step committed before the After edge failed"
 	);
 

@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(For::New(Refuse, 3u32).Apply(), Err(String::from("refused 3")));
 }
 

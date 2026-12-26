@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	assert!(Operational::Migration::Safe::Fn("AddTable"));
 
 	assert!(Operational::Migration::Safe::Fn("PrivateToPublic"));

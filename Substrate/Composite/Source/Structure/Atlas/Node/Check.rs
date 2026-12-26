@@ -1,6 +1,7 @@
 //! # Composite::Structure::Atlas::Node::Check: Node::Check
 
 impl Node {
+
 	/// Check the node's own shape.
 	pub fn Check(&self) -> Result<(), String> {
 		if self.ID.is_empty() {
@@ -12,10 +13,13 @@ impl Node {
 		}
 
 		if self.ID.chars().any(|Each| Each == '|' || Each.is_whitespace())
+
 			|| self.Kind.chars().any(|Each| Each == '|' || Each.is_whitespace())
+
 		{
 			return Err(format!(
 				"atlas node `{}` id or kind contains a delimiter",
+
 				self.ID
 			));
 		}
@@ -30,6 +34,7 @@ impl Node {
 			if Key.is_empty() {
 				return Err(format!(
 					"atlas node `{}` has an attribute without a key",
+
 					self.ID
 				));
 			}
@@ -37,19 +42,27 @@ impl Node {
 			if !Seen.insert(Key.as_str()) {
 				return Err(format!(
 					"atlas node `{}` repeats attribute `{Key}`",
+
 					self.ID
 				));
 			}
 
 			if Key.contains('|')
+
 				|| Key.contains(',')
+
 				|| Key.contains('=')
+
 				|| Key.contains('\n')
+
 				|| Value.contains('|')
+
 				|| Value.contains('\n')
+
 			{
 				return Err(format!(
 					"atlas node `{}` attribute `{Key}` contains a delimiter",
+
 					self.ID
 				));
 			}
@@ -62,4 +75,5 @@ impl Node {
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::Struct as Node;
+
 use crate::Structure::Atlas::Attributes::Fn as Attributes;

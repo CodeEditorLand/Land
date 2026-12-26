@@ -5,6 +5,7 @@
 //! - `Producer::Trait` counts calls and reports success without publishing.
 
 impl Producer_Trait for Struct {
+
 	fn Produce(
 		&self,
 

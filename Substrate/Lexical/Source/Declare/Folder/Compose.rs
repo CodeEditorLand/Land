@@ -1,6 +1,7 @@
 //! # Lexical::Declare::Folder::Compose: Compose
 
 impl<'a> super::Struct<'a> {
+
 	pub(in crate::Declare::Folder) fn Compose(
 		&self,
 
@@ -17,6 +18,7 @@ impl<'a> super::Struct<'a> {
 		if !First.Argument.is_empty() {
 			return Err(format!(
 				"pipe of `{}` must start with a parameter, not `{}(...)`",
+
 				Shape.Name, First.Name
 			));
 		}
@@ -24,6 +26,7 @@ impl<'a> super::Struct<'a> {
 		if !Shape.Parameter.iter().any(|Each| Each == &First.Name) {
 			return Err(format!(
 				"pipe of `{}` must start with a parameter, got `{}`",
+
 				Shape.Name, First.Name
 			));
 		}
@@ -37,17 +40,21 @@ impl<'a> super::Struct<'a> {
 		for Step in &Step_List[1..] {
 			if let Some(Atom) =
 				self.Lookup.Atom(Step.Name.as_str(), Step.Argument.len())
+
 			{
 				let Body::Template(Template) = &Atom.Body else {
 					return Err(format!(
 						"atom `{}` must be a `quote {{ ... }}` template",
+
 						Atom.Name
 					));
 				};
 
 				Accumulator = Substitute::Fn(
 					Template,
+
 					&Accumulator,
+
 					&{
 						let Eliminated:Vec<(String, Vec<Piece>)> = Atom
 							.Parameter
@@ -60,12 +67,14 @@ impl<'a> super::Struct<'a> {
 
 						Eliminated
 					},
+
 					None,
 				);
 			} else if let Some(Folded) = self.Lookup.Shape(Step.Name.as_str()) {
 				if Folded.Parameter.is_empty() {
 					return Err(format!(
 						"shape `{}` has no parameter to bind the pipe input",
+
 						Step.Name
 					));
 				}
@@ -77,6 +86,7 @@ impl<'a> super::Struct<'a> {
 						"shape `{}` expects {Expected} arguments after the \
 						 input, got {}",
 						Step.Name,
+
 						Step.Argument.len()
 					));
 				}
@@ -85,11 +95,13 @@ impl<'a> super::Struct<'a> {
 
 				let mut Argument_List:Vec<(String, Vec<Piece>)> = vec![(
 					Folded.Parameter[0].clone(),
+
 					Strip_Paren::Fn(&Accumulator),
 				)];
 
 				for (Parameter, Value) in
 					Folded.Parameter.iter().skip(1).zip(Step.Argument.iter())
+
 				{
 					Argument_List
 						.push((Parameter.clone(), Argument::Fn(Value, Shape)));
@@ -98,6 +110,7 @@ impl<'a> super::Struct<'a> {
 				Accumulator =
 					Substitute::Fn(&Template, &[], &Argument_List, None);
 			} else if let Some(List) = self.Lookup.Atom.get(Step.Name.as_str())
+
 			{
 				let Arity:Vec<String> = List
 					.iter()
@@ -106,13 +119,17 @@ impl<'a> super::Struct<'a> {
 
 				return Err(format!(
 					"atom `{}` expects {} arguments, got {}",
+
 					Step.Name,
+
 					Arity.join(" or "),
+
 					Step.Argument.len()
 				));
 			} else {
 				return Err(format!(
 					"shape `{}` pipes into unknown atom or shape `{}`",
+
 					Shape.Name, Step.Name
 				));
 			}

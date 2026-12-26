@@ -2,6 +2,7 @@
 
 /// Whether `Tag` is enabled through `Trace`.
 pub fn Fn(Tag:&str) -> bool {
+
 	let Tags = EnabledTags();
 
 	if Tags.is_empty() {

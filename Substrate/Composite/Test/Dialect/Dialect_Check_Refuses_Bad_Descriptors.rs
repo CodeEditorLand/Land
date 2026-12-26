@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut No_Dot = Sample();
 
 	No_Dot.Name = String::from("rest");

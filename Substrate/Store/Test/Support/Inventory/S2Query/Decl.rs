@@ -5,6 +5,7 @@
 //! - `Fn` provides the `Decl` fixture.
 
 pub fn Fn(Module:&str, Name:&str) -> Schema::Type {
+
 	Schema::Type {
 		Derivation:String::from("test"),
 

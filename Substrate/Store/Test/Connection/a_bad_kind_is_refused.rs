@@ -6,11 +6,13 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("kind");
 
 	assert!(
 		Connection::Write(
 			&At,
+
 			&[Row("Bad", "Tree::Derive", "Key::Collect", "Calls", 1)]
 		)
 		.is_err()

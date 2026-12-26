@@ -23,6 +23,7 @@ pub fn Fn(
 
 	Allowed:&[&str],
 ) -> Result<(), String> {
+
 	if Allowed.contains(&Value) {
 		return Ok(());
 	}

@@ -2,6 +2,7 @@
 
 /// Whether a literal token's text carries a `{Name}` capture of `Target`.
 pub fn Fn(Literal:&str, Target:&str) -> bool {
+
 	let mut Names = Vec::new();
 
 	CollectFormatNames::Fn(Literal, &mut Names);

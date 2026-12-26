@@ -8,6 +8,7 @@
 /// apart and fail fast instead of sleeping through the cross-process backoff
 /// on a lock the process itself holds.
 pub(in crate::Storage::Open) fn Fn() -> &'static Mutex<HashSet<PathBuf>> {
+
 	static Open:OnceLock<Mutex<HashSet<PathBuf>>> = OnceLock::new();
 
 	Open.get_or_init(|| Mutex::new(HashSet::new()))

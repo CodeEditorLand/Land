@@ -10,6 +10,7 @@
 //! - Keeps the recursor unchanged.
 
 impl<Recursor, Fact> Struct<Recursor, Fact> {
+
 	/// Transform the fact while keeping the recursor unchanged.
 	pub fn Map<Out>(
 		self,

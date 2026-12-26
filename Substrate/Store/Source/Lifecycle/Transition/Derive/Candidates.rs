@@ -2,6 +2,7 @@
 
 /// Derive the candidate transitions of one state family.
 pub fn Fn(Store:&Path, Family:&str) -> Result<Vec<Row>, String> {
+
 	let Families = crate::Lifecycle::StateFamily::Read(Store)?;
 
 	let Families:Vec<&crate::Lifecycle::StateFamily::Type> =

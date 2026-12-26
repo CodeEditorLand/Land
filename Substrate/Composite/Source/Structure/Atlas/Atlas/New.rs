@@ -1,6 +1,7 @@
 //! # Composite::Structure::Atlas::Atlas::New: Atlas::New
 
 impl Atlas {
+
 	/// Build and check one atlas.
 	pub fn New(mut Nodes:Vec<Node>) -> Result<Self, String> {
 		Nodes.sort_by(|Left, Right| Left.ID.cmp(&Right.ID));
@@ -20,6 +21,7 @@ impl Atlas {
 				if !Seen.contains(Parent) {
 					return Err(format!(
 						"atlas node `{}` names missing parent `{Parent}`",
+
 						Each.ID
 					));
 				}
@@ -32,6 +34,7 @@ impl Atlas {
 					if Current == Each.ID {
 						return Err(format!(
 							"atlas node `{}` is in a parent cycle",
+
 							Each.ID
 						));
 					}
@@ -58,6 +61,7 @@ impl Atlas {
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::Struct as Atlas;
+
 use crate::{
 	Foundation::Seal::{Digest::Type as Digest, Digest_Of::Fn as Digest_Of},
 	Structure::Atlas::Node::Struct as Node,

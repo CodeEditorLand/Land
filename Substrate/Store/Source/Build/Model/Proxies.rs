@@ -8,6 +8,7 @@ pub fn Fn(
 
 	Rows:&[crate::Contract::Proxy::Type],
 ) -> String {
+
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -22,9 +23,13 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
+
 		"Proxies",
+
 		Revision,
+
 		&["Id", "Interface", "Side", "Module:Line"],
+
 		&Table,
 	)
 }

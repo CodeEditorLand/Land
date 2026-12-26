@@ -4,8 +4,10 @@
 
 #[test]
 fn Fn() {
+
 	assert_eliminates(
 		r#"fn f() { let Dto = json!({ "k": val }); call(Dto); }"#,
+
 		r#"fn f() { call(json!({ "k": val })); }"#,
 	);
 }

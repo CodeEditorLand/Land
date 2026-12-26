@@ -2,6 +2,7 @@
 
 /// Count the implicit `{Target}` captures inside one format literal.
 pub(super) fn Fn(Literal:&str, Target:&str) -> usize {
+
 	match Literal.starts_with('"') || Literal.starts_with('r') {
 		true => {},
 

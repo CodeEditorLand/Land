@@ -9,6 +9,7 @@
 //! - A zero-length or inverted span is not live.
 
 impl super::Struct {
+
 	/// Whether the span has a non-zero duration.
 	pub fn Live(&self) -> bool { self.End > self.Start }
 }

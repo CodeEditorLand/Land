@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	assert!(Example::Probe(Path::new("")).is_ok());
 }
 

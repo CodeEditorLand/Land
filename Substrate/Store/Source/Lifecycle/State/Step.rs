@@ -12,6 +12,7 @@
 
 /// One document step as the event stream reports it.
 pub struct Struct {
+
 	/// The version the step lands on.
 	pub VersionTo:i64,
 

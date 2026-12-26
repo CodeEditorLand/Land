@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Record = Build::New();
 
 	Record.Warn("careful");
@@ -20,11 +21,17 @@ fn Fn() {
 
 	let Expected = vec![
 		String::from("cargo:rerun-if-changed=Source/Build.rs"),
+
 		String::from("cargo:rerun-if-env-changed=LAND_ROOT"),
+
 		String::from("cargo:rustc-env=LAND_MODE=release"),
+
 		String::from("cargo:rustc-cfg=mode=\"fast\""),
+
 		String::from("cargo:rustc-cfg=alpha"),
+
 		String::from("cargo:rustc-check-cfg=cfg(feature_a)"),
+
 		String::from("cargo:warning=careful"),
 	];
 

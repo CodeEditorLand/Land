@@ -10,6 +10,7 @@
 //! - Reports the first offending field.
 
 impl super::Struct {
+
 	/// Check that no field contains a tab, newline or carriage return.
 	pub fn Check(&self) -> Result<(), String> {
 		for Each in &self.Field {

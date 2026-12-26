@@ -2,18 +2,23 @@
 
 #[test]
 fn Fn() {
+
 	let mut Directives = Compositional::Build::Build::Struct::New();
 
 	let Fault = Constructive::Registry::Fixpoint::Settle::Fn(
 		&mut Directives,
+
 		std::path::Path::new("missing.redb"),
+
 		None,
+
 		&[("Bad.rs", Unfoldable_Render, Good_Template)],
 	)
 	.expect_err("an unfolded registry refuses");
 
 	assert!(
 		Fault.contains("Bad.rs") && Fault.contains("fold:"),
+
 		"the refusal names the file and the fold fault: {Fault}"
 	);
 }

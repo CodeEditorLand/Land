@@ -7,16 +7,19 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("batch");
 
 	Listener::Write(
 		&At,
+
 		&[Row("L1", "Host_Entry"), Row("L2", "Host_Entry"), Row("L3", "Menu")],
 	)
 	.expect("write listeners");
 
 	LibraryStore::Interface::Host::Declaration::Entry::Write(
 		&At,
+
 		&[LibraryStore::Interface::Host::Declaration::Entry::Type {
 			From:"a".to_string(),
 			Host:"Tauri".to_string(),

@@ -2,6 +2,7 @@
 
 #[macro_export]
 macro_rules! Recover {
+
 	(Result: $Expr:expr,Miss: | $Why:ident | $Miss:expr $(,)?) => {
 		match $Expr {
 			Ok(Each) => Each,

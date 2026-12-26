@@ -21,6 +21,7 @@ use super::super::{Param, ReturnKind};
 
 /// One scanner step: either a structural character or a skipped region.
 enum Step {
+
 	/// The scanner skipped a comment or quoted string and resumed at this byte.
 	Skip(usize),
 
@@ -29,6 +30,7 @@ enum Step {
 }
 
 impl super::Signature {
+
 	/// Parse a signature text without panicking on malformed input.
 	pub fn Parse(raw:&str) -> Self {
 		let Trimmed = raw.trim();
@@ -82,6 +84,7 @@ impl super::Signature {
 
 /// Find the `)` matching the `(` at `Open`, skipping comments and strings.
 fn Matching_Close(Text:&str, Open:usize) -> Option<usize> {
+
 	let mut Index = Open + 1;
 
 	let mut Depth:usize = 1;
@@ -115,6 +118,7 @@ fn Matching_Close(Text:&str, Open:usize) -> Option<usize> {
 
 /// Split parameter text at top-level commas and parse each piece.
 fn Split_Params(Inner:&str) -> Vec<Param> {
+
 	let mut Params:Vec<Param> = Vec::new();
 
 	let mut Start = 0usize;
@@ -141,6 +145,7 @@ fn Split_Params(Inner:&str) -> Vec<Param> {
 						// An arrow `=>` closes no angle bracket.
 						let Arrow =
 							Inner[..Index].trim_end().chars().next_back()
+
 								== Some('=');
 
 						if !Arrow && Angle > 0 {
@@ -191,6 +196,7 @@ fn Split_Params(Inner:&str) -> Vec<Param> {
 
 /// Parse one parameter piece into its name, optional/rest flags and type text.
 fn Parse_Param(Piece:&str) -> Option<Param> {
+
 	let Trimmed = Piece.trim();
 
 	if Trimmed.is_empty() {
@@ -229,6 +235,7 @@ fn Parse_Param(Piece:&str) -> Option<Param> {
 
 /// Find the first `:` outside `<>`, `()`, `{}` and `[]` nesting.
 fn Find_Top_Level_Colon(Text:&str) -> Option<usize> {
+
 	let mut Index = 0usize;
 
 	let mut Angle:usize = 0;
@@ -250,6 +257,7 @@ fn Find_Top_Level_Colon(Text:&str) -> Option<usize> {
 					'>' => {
 						let Arrow =
 							Text[..Index].trim_end().chars().next_back()
+
 								== Some('=');
 
 						if !Arrow && Angle > 0 {
@@ -290,6 +298,7 @@ fn Find_Top_Level_Colon(Text:&str) -> Option<usize> {
 
 /// Advance one scanner step, skipping comments and quoted strings.
 fn Next_Step(Text:&str, Index:usize) -> Step {
+
 	let Rest = &Text[Index..];
 
 	let Some(Character) = Rest.chars().next() else {
@@ -317,6 +326,7 @@ fn Next_Step(Text:&str, Index:usize) -> Step {
 
 /// Return the byte offset just after the `*/` closing a block comment.
 fn Skip_Block_Comment(Text:&str, Start:usize) -> usize {
+
 	match Text[Start + 2..].find("*/") {
 		Some(Offset) => Start + 2 + Offset + 2,
 
@@ -326,6 +336,7 @@ fn Skip_Block_Comment(Text:&str, Start:usize) -> usize {
 
 /// Return the byte offset just after the closing quote of a quoted region.
 fn Skip_Quoted(Text:&str, Start:usize, Quote:char) -> usize {
+
 	let mut Index = Start + Quote.len_utf8();
 
 	while Index < Text.len() {

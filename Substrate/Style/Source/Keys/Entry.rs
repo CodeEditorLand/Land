@@ -11,6 +11,7 @@
 
 /// One `key: value` entry: its byte range in the source and its sort key.
 pub struct Struct {
+
 	/// The first byte of the entry.
 	pub Start:usize,
 

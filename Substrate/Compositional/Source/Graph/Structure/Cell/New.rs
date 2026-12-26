@@ -1,6 +1,7 @@
 //! # Graph::Structure::Cell::New: Cell::New
 
 impl Cell {
+
 	/// Build one cell and canonicalize its ports and attributes.
 	pub fn New(
 		ID:String,
@@ -22,6 +23,7 @@ impl Cell {
 }
 
 use super::Struct as Cell;
+
 use crate::Graph::Structure::{
 	Attribute::Struct as Attribute,
 	Port::Struct as Port,

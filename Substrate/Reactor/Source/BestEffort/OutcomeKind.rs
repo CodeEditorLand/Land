@@ -14,6 +14,7 @@
 /// The unit category of an [`Outcome`](super::Outcome).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum OutcomeKind {
+
 	/// The work completed.
 	Delivered,
 
@@ -34,13 +35,19 @@ pub enum OutcomeKind {
 }
 
 impl OutcomeKind {
+
 	/// Every kind in declaration order.
 	pub const ALL:[Self; 6] = [
 		Self::Delivered,
+
 		Self::Queued,
+
 		Self::Degraded,
+
 		Self::Skipped,
+
 		Self::Dropped,
+
 		Self::Failed,
 	];
 
@@ -80,6 +87,7 @@ impl OutcomeKind {
 }
 
 impl std::fmt::Display for OutcomeKind {
+
 	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter.write_str(self.as_str())
 	}

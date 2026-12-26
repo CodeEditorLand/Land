@@ -12,6 +12,7 @@
 /// The package-relative path of one status entry, or none when it is outside
 /// the prefix or equals it.
 pub(super) fn Fn(Prefix:&Path, At:&str) -> Option<PathBuf> {
+
 	let Relative = Path::new(At).strip_prefix(Prefix).ok()?.to_path_buf();
 
 	match Relative.as_os_str().is_empty() {

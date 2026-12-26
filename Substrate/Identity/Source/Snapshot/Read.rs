@@ -25,6 +25,7 @@
 pub fn Fn(
 	Inventory:&super::super::Inventory::Struct,
 ) -> super::super::Error::Result::Type<Struct> {
+
 	let Package = PathBuf::from(&Inventory.Package);
 
 	let Handle = match Inventory.Repository.is_empty() {
@@ -38,6 +39,7 @@ pub fn Fn(
 			Repository::open(&Inventory.Repository).map_err(|Each| {
 				super::super::Error::Enum::Git(format!(
 					"{} is not a repository the inventory can open: {Each}",
+
 					Inventory.Repository
 				))
 			})?
@@ -60,6 +62,7 @@ pub fn Fn(
 		Err(_) => {
 			return Err(super::super::Error::Enum::Refused(format!(
 				"{} is outside the repository's working tree",
+
 				Package.display()
 			)));
 		},
@@ -73,6 +76,7 @@ pub fn Fn(
 					.flatten()
 					.unwrap_or("HEAD")
 					.to_string(),
+
 				M!(Each.target().map(|Each| Each.to_string()) |> Default),
 			)
 		},
@@ -101,6 +105,7 @@ pub fn Fn(
 			.path()
 			.ok()
 			.and_then(|At| super::Status::Fn(&Prefix, At))
+
 		{
 			Some(Each) => Each,
 

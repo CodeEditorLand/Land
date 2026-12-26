@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("refuse");
 
 	let mut Bad = Row("Bad", "2026-12-18T02:00:00Z", "Once");

@@ -6,10 +6,14 @@
 
 #[test]
 fn Fn() {
+
 	let Rows = vec![
 		Row("Document", "Clean", "Edit", "Dirty", "Change"),
+
 		Row("Document", "Dirty", "Save", "Clean", "Storage"),
+
 		Row("Window", "Absent", "Create", "Visible", "Window"),
+
 		Row("Window", "Visible", "Close", "Closed", "Window"),
 	];
 
@@ -17,24 +21,31 @@ fn Fn() {
 
 	assert_eq!(
 		Document,
+
 		vec![String::from("Clean"), String::from("Dirty")],
+
 		"Window states do not leak into Document"
 	);
 
 	for State in &Document {
 		assert!(
 			State != "Absent" && State != "Visible" && State != "Closed",
+
 			"the Window state `{State}` is excluded"
 		);
 	}
 
 	assert_eq!(
 		Machine::States::Fn(&Rows, "Window"),
+
 		vec![
 			String::from("Absent"),
+
 			String::from("Closed"),
+
 			String::from("Visible"),
 		],
+
 		"Window derives only its own states"
 	);
 

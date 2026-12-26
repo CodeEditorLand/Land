@@ -14,6 +14,7 @@
 pub(super) fn Fn(
 	Program:&str,
 ) -> super::super::super::Error::Result::Type<String> {
+
 	let Output = std::process::Command::new(Program)
 		.arg("-vV")
 		.output()

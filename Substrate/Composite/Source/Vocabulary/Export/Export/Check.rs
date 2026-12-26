@@ -1,16 +1,23 @@
 //! # Composite::Vocabulary::Export::Export::Check: Export::Check
 
 impl Export {
+
 	/// Check that the declaration names its owner, dialect, operation, schema,
 	/// version, source and lists without empty or duplicate entries.
 	pub fn Check(&self) -> Result<(), String> {
 		for (Field, Value) in [
 			("id", &self.ID),
+
 			("owner", &self.Owner),
+
 			("dialect", &self.Dialect),
+
 			("operation", &self.Operation),
+
 			("schema", &self.Schema),
+
 			("version", &self.Version),
+
 			("source", &self.Source),
 		] {
 			if Value.is_empty() {
@@ -23,6 +30,7 @@ impl Export {
 		if !self.ID.starts_with(&Head) || self.ID.len() == Head.len() {
 			return Err(format!(
 				"export id `{}` is not `{}<name>`",
+
 				self.ID, Head
 			));
 		}
@@ -30,15 +38,19 @@ impl Export {
 		if !self.Dialect.contains('.') {
 			return Err(format!(
 				"export `{}` dialect `{}` has no namespace dot",
+
 				self.ID, self.Dialect
 			));
 		}
 
 		if self.Dialect.chars().any(char::is_whitespace)
+
 			|| self.Operation.chars().any(char::is_whitespace)
+
 		{
 			return Err(format!(
 				"export `{}` dialect or operation contains whitespace",
+
 				self.ID
 			));
 		}
@@ -56,6 +68,7 @@ impl Export {
 }
 
 use super::Struct as Export;
+
 use crate::Vocabulary::{
 	Dialect::Dialect::Struct as Dialect,
 	Predicate::Match::Prefix::Struct as Prefix,

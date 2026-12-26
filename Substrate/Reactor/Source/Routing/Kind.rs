@@ -3,6 +3,7 @@
 /// The observable interaction shape of a surface.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Kind {
+
 	/// A caller awaits a result or error.
 	Request,
 
@@ -20,6 +21,7 @@ pub enum Kind {
 }
 
 impl Kind {
+
 	/// Whether a policy may explicitly discard this shape.
 	pub const fn may_discard(self) -> bool {
 		matches!(self, Self::Notification | Self::Event)

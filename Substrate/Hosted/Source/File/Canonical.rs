@@ -38,6 +38,7 @@ mod Wide;
 
 /// Canonicalises `Path`, falling back to the path itself when it cannot.
 pub fn Fn(Path:&Path) -> PathBuf {
+
 	match std::fs::canonicalize(Path) {
 		Ok(At) => Simplified::Fn(At),
 

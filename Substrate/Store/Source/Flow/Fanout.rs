@@ -18,6 +18,7 @@
 /// the hooks attached to them.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Type {
+
 	pub Table:Vec<String>,
 
 	pub Views:Vec<String>,

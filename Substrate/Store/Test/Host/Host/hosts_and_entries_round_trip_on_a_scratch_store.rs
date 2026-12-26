@@ -7,18 +7,21 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("round");
 
 	let Store = Fixture.Store();
 
 	LibraryStore::Interface::Host::Write(
 		&Store,
+
 		&LibraryStore::Interface::Host::Defaults(),
 	)
 	.expect("writes hosts");
 
 	LibraryStore::Interface::Host::Declaration::Entry::Write(
 		&Store,
+
 		&LibraryStore::Interface::Host::Declaration::Entry::Defaults(),
 	)
 	.expect("writes host entries");
@@ -32,6 +35,7 @@ fn Fn() {
 		Hosts.iter().any(|Each| {
 			Each.ID == "Tauri" && Each.FrontendDist == "Target/frontend"
 		}),
+
 		"the disk Tauri host embeds the frontend for the localhost plugin"
 	);
 
@@ -39,6 +43,7 @@ fn Fn() {
 		Hosts.iter().any(|Each| {
 			Each.ID == "Tauri-Embed" && Each.FrontendDist == "Target/frontend"
 		}),
+
 		"the embedded Tauri host names its frontend directory"
 	);
 
@@ -47,6 +52,7 @@ fn Fn() {
 			Each.ID == "Tauri-Server"
 				&& Each.FrontendDist.starts_with("http://")
 		}),
+
 		"the server Tauri host loads a URL and embeds no frontend"
 	);
 
@@ -59,7 +65,9 @@ fn Fn() {
 	for One in &Hosts {
 		assert!(
 			Entries.iter().any(|Each| Each.Host == One.ID),
+
 			"host `{}` has an entry",
+
 			One.ID
 		);
 	}
@@ -67,7 +75,9 @@ fn Fn() {
 	for One in &Entries {
 		assert!(
 			matches!(One.Mode.as_str(), "Disk" | "Embed"),
+
 			"entry `{}` has a known mode",
+
 			One.From
 		);
 	}

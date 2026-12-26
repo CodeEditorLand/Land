@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Out = Run("const X = (a(), b);\nuse(X);\n").expect("inlined");
 
 	assert!(Out.contains("use((a(), b))"), "got: {Out}");

@@ -39,12 +39,14 @@ use ::Reactor::BestEffort::{
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum TestError {
+
 	Transient,
 
 	Permanent,
 }
 
 impl std::fmt::Display for TestError {
+
 	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		match self {
 			Self::Transient => formatter.write_str("transient"),
@@ -55,11 +57,13 @@ impl std::fmt::Display for TestError {
 }
 
 impl Retryable for TestError {
+
 	fn is_retryable(&self) -> bool { matches!(self, Self::Transient) }
 }
 
 #[tokio::test]
 async fn Delivers_On_First_Success() {
+
 	let calls = AtomicU32::new(0);
 
 	let attempted = Attempt::run(RetryPolicy::new(3), |attempt| {
@@ -86,10 +90,12 @@ async fn Delivers_On_First_Success() {
 
 #[tokio::test]
 async fn Retries_Then_Succeeds_With_Backoff() {
+
 	let calls = AtomicU32::new(0);
 
 	let attempted = Attempt::run(
 		RetryPolicy::with_backoff(3, Duration::from_millis(1)),
+
 		|attempt| {
 			calls.fetch_add(1, Ordering::SeqCst);
 
@@ -115,6 +121,7 @@ async fn Retries_Then_Succeeds_With_Backoff() {
 
 #[tokio::test]
 async fn Retry_Exhaustion_Fails_With_Attempts() {
+
 	let calls = AtomicU32::new(0);
 
 	let attempted = Attempt::run(RetryPolicy::new(3), |_attempt| {
@@ -139,6 +146,7 @@ async fn Retry_Exhaustion_Fails_With_Attempts() {
 
 #[tokio::test]
 async fn Non_Retryable_Error_Stops_After_One_Attempt() {
+
 	let calls = AtomicU32::new(0);
 
 	let attempted = Attempt::run(RetryPolicy::new(5), |_attempt| {
@@ -161,11 +169,14 @@ async fn Non_Retryable_Error_Stops_After_One_Attempt() {
 
 #[tokio::test]
 async fn Run_With_Uses_Explicit_Classifier() {
+
 	let calls = AtomicU32::new(0);
 
 	let attempted = Attempt::run_with(
 		RetryPolicy::new(4),
+
 		|error:&&'static str| *error == "retry",
+
 		|attempt| {
 			calls.fetch_add(1, Ordering::SeqCst);
 
@@ -182,7 +193,9 @@ async fn Run_With_Uses_Explicit_Classifier() {
 
 	let stopped = Attempt::run_with(
 		RetryPolicy::new(4),
+
 		|_error:&&'static str| false,
+
 		|_attempt| async move { Err::<u32, &'static str>("permanent") },
 	)
 	.await;
@@ -194,10 +207,12 @@ async fn Run_With_Uses_Explicit_Classifier() {
 
 #[tokio::test]
 async fn Zero_Attempt_Policy_Is_Clamped_To_One() {
+
 	assert_eq!(RetryPolicy::new(0).max_attempts(), 1);
 
 	assert_eq!(
 		RetryPolicy::with_backoff(0, Duration::from_millis(1)).max_attempts(),
+
 		1
 	);
 
@@ -227,35 +242,42 @@ async fn Zero_Attempt_Policy_Is_Clamped_To_One() {
 
 #[test]
 fn Skip_Predicate_Decides_Delivered_Or_Skipped() {
+
 	assert_eq!(
 		Skip::guard(true, 5u32, "disabled"),
+
 		Outcome::Delivered { value:5 }
 	);
 
 	assert_eq!(
 		Skip::guard(false, 5u32, "disabled"),
+
 		Outcome::Skipped { reason:"disabled".into() }
 	);
 
 	assert_eq!(
 		Skip::filter(vec![1u32, 2], |value| value.len() == 2, "wrong shape"),
+
 		Outcome::Delivered { value:vec![1u32, 2] }
 	);
 
 	assert_eq!(
 		Skip::filter(vec![1u32, 2], |value| value.len() == 3, "wrong shape"),
+
 		Outcome::Skipped { reason:"wrong shape".into() }
 	);
 }
 
 #[test]
 fn Outcome_Helpers_Classify_Values_Details_And_Loss() {
+
 	assert_eq!(Outcome::delivered(1u32).kind(), OutcomeKind::Delivered);
 
 	assert_eq!(Outcome::queued(1u32).kind(), OutcomeKind::Queued);
 
 	assert_eq!(
 		Outcome::degraded(1u32, "fallback").kind(),
+
 		OutcomeKind::Degraded
 	);
 
@@ -322,6 +344,7 @@ fn Outcome_Helpers_Classify_Values_Details_And_Loss() {
 
 #[tokio::test]
 async fn Metrics_Count_Outcomes_And_Attempts() {
+
 	let mut metrics = Metrics::new();
 
 	assert!(metrics.is_empty());

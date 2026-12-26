@@ -11,6 +11,7 @@ pub fn Fn(
 
 	Binary:&Path,
 ) -> Result<Report, String> {
+
 	let Bytes = S!(Context(std::fs::read(Binary), Binary.display()))?;
 
 	let Forbidden_Hits:Vec<String> = Manifest
@@ -37,6 +38,7 @@ pub fn Fn(
 			.Included
 			.iter()
 			.any(|Each| *Each == format!("cap:{}", Capability.ID))
+
 		{
 			continue;
 		}

@@ -4,6 +4,7 @@
 /// the first hook's state, the hooks chain in order, the last loops back to the
 /// first (`settle` then `begin`), and every state retires to `Retired`.
 pub fn Fn(Port:&Type) -> Vec<crate::Lifecycle::Machine::Type> {
+
 	let mut Out:Vec<crate::Lifecycle::Machine::Type> = Vec::new();
 
 	let Hooks:Vec<String> = Port

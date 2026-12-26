@@ -5,6 +5,7 @@
 /// and `DIGEST` matches the `|`-joined cells. A mismatch is a failed
 /// settlement.
 pub fn Fn(Text:&str) -> Result<(usize, String, Vec<Vec<String>>), String> {
+
 	let File = syn::parse_file(Text).map_err(|Each| {
 		format!("fold: generated text does not parse: {Each}")
 	})?;
@@ -113,6 +114,7 @@ pub fn Fn(Text:&str) -> Result<(usize, String, Vec<Vec<String>>), String> {
 	if Count != Rows.len() {
 		return Err(format!(
 			"fold: COUNT {Count} does not match {} folded rows",
+
 			Rows.len()
 		));
 	}

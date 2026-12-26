@@ -3,6 +3,7 @@
 /// Write a generated file to `Dir` when given (a source-tree `Generated`
 /// directory), else to `OUT_DIR`.
 pub fn Fn(File:&str, Text:&str, Dir:Option<&Path>) -> Result<(), String> {
+
 	Eliminate::Stage::Emit::Write(
 		&(match Dir {
 			Some(Dir) => Dir.join(File),
@@ -15,7 +16,9 @@ pub fn Fn(File:&str, Text:&str, Dir:Option<&Path>) -> Result<(), String> {
 				.join(File)
 			},
 		}),
+
 		Text,
+
 		Producer,
 	)
 	.map(|_| ())

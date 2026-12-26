@@ -3,6 +3,7 @@
 /// Every record a verb, build step or telemetry plane may print.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
+
 	Kind,
 
 	Write,

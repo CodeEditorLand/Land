@@ -15,6 +15,7 @@
 
 /// An unfold from a value into a shape.
 pub trait Coalgebra<Shape, Value> {
+
 	/// Map one value to one shape.
 	fn Unfold(&self, Value:Value) -> Shape;
 }

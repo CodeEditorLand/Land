@@ -7,6 +7,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	Start:usize,
 ) -> Option<(usize, usize)> {
+
 	let Head = Source.get(..Start)?;
 
 	let LineStart = Head.rfind('\n').map(|Index| Index + 1).unwrap_or(0);
@@ -37,9 +38,13 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		}
 
 		match Trimmed.starts_with("//")
+
 			|| Trimmed.starts_with("/*")
+
 			|| Trimmed.starts_with('*')
+
 			|| Trimmed.ends_with("*/")
+
 		{
 			true => {
 				Found = true;

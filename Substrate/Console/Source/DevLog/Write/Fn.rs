@@ -3,6 +3,7 @@
 /// Print one tagged message. Short mode aliases paths and collapses
 /// consecutive identical lines; a disabled tag prints nothing.
 pub fn Fn(Tag:&str, Message:&str) {
+
 	if !IsEnabled(Tag) {
 		return;
 	}

@@ -19,6 +19,7 @@ use super::OperationError;
 
 /// The runtime's record for one in-flight operation.
 pub(super) struct Pending<T, E> {
+
 	/// Cancellation signal; sending `true` wakes the operation task.
 	pub(super) cancel:watch::Sender<bool>,
 

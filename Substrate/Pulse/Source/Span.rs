@@ -19,6 +19,7 @@ pub mod Ticks;
 /// A pure span descriptor: caller-supplied ticks, no clock.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
+
 	/// The span name.
 	pub Name:String,
 

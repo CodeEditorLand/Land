@@ -43,6 +43,7 @@ pub mod Resolve;
 /// An immutable, deterministically ordered feature plan.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Plan {
+
 	/// Resolutions sorted ascending by capability, one per capability.
 	resolutions:Vec<super::Resolution>,
 }

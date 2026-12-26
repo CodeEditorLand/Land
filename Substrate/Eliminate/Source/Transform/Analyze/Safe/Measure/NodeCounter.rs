@@ -2,6 +2,7 @@
 
 /// The visitor that counts every expression node.
 pub(in crate::Transform::Analyze::Safe) struct Struct {
+
 	pub(in crate::Transform::Analyze::Safe) Count:usize,
 }
 

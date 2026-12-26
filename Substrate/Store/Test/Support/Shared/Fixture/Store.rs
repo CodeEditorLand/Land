@@ -5,6 +5,7 @@
 //! - `Store` returns `<Root>/Knowledge.redb`.
 
 impl Struct {
+
 	/// The path of the fixture's `Knowledge.redb` store (not created until
 	/// opened).
 	pub fn Store(&self) -> PathBuf { self.Root.join("Knowledge.redb") }

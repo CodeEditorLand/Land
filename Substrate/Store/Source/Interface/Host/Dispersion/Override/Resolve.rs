@@ -12,6 +12,7 @@ pub fn Fn(
 
 	Providers:&[crate::Interface::Host::Dispersion::Provider::Type],
 ) -> Result<(String, String), String> {
+
 	let Matches:Vec<&Type> = Overrides
 		.iter()
 		.filter(|Each| Each.Contract == Contract && Each.Port == Port)
@@ -37,8 +38,11 @@ pub fn Fn(
 
 	let One = Kernel::Identity::Unique::Fn(
 		&Winners,
+
 		|Each| Each.ID.as_str(),
+
 		&format!("port `{Port}` of `{Contract}`"),
+
 		&format!("overrides at precedence {Top}"),
 	)?
 	.ok_or_else(|| {
@@ -53,6 +57,7 @@ pub fn Fn(
 		.ok_or_else(|| {
 			format!(
 				"host override `{}` names absent provider `{}`",
+
 				One.ID, One.Provider
 			)
 		})?;
@@ -60,6 +65,7 @@ pub fn Fn(
 	if Provider.State != "Active" {
 		return Err(format!(
 			"host override `{}` names provider `{}` which is {}",
+
 			One.ID, Provider.ID, Provider.State
 		));
 	}

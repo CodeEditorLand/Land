@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert!(State::Enum::Idle.Can_Transition(State::Enum::Ready));
 
 	assert!(State::Enum::Ready.Can_Transition(State::Enum::Active));
@@ -16,6 +17,7 @@ fn Fn() {
 
 	let mut Active = Activation::Struct::New(
 		Cue::Struct::New("build.cell", Machine::Enum::Build),
+
 		Guard::Struct::New("blocked", false),
 	);
 

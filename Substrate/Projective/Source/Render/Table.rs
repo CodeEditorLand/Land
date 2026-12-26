@@ -18,6 +18,7 @@ pub fn Fn(
 
 	Rows:&[serde_json::Value],
 ) -> String {
+
 	let Headers:Vec<&str> =
 		Plan.Columns.iter().map(|Each| Each.Header).collect();
 
@@ -33,9 +34,13 @@ pub fn Fn(
 
 	super::Render_Cells::Fn(
 		Plan.Element,
+
 		Plan.Title,
+
 		Revision,
+
 		&Headers,
+
 		&Table,
 	)
 }

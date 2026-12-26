@@ -18,6 +18,7 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 
 	At:usize,
 ) -> Option<usize> {
+
 	let Bytes = Source.as_bytes();
 
 	let mut At = At;

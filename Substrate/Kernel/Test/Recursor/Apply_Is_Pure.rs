@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(Double.Apply(7), Double.Apply(7));
 
 	assert_eq!(Refuse.Apply(7), Refuse.Apply(7));

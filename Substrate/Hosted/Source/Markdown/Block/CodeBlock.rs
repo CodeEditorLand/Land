@@ -14,6 +14,7 @@
 
 /// Renders a fenced code block; trailing newlines in `Code` are trimmed.
 pub fn Fn(Language:&str, Code:&str) -> String {
+
 	let Body = Code.trim_end_matches('\n');
 
 	format!("```{Language}\n{Body}\n```")

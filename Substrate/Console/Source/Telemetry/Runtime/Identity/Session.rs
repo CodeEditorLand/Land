@@ -2,6 +2,7 @@
 
 /// The root span id every command span hangs under.
 pub(in crate::Telemetry) fn Fn() -> &'static str {
+
 	SESSION.get_or_init(|| format!("{:016x}", Next()))
 }
 

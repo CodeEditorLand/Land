@@ -23,11 +23,13 @@ pub mod New;
 pub struct Capability(&'static str);
 
 impl std::fmt::Display for Capability {
+
 	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter.write_str(self.0)
 	}
 }
 
 impl From<&'static str> for Capability {
+
 	fn from(id:&'static str) -> Self { Self::new(id) }
 }

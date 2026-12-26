@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert!(Fn::Fn(&ParseExpr("42"), 100));
 }
 

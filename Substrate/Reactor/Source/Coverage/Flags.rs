@@ -18,6 +18,7 @@
 pub struct Flags(u32);
 
 impl Flags {
+
 	/// No flags set.
 	pub const EMPTY:Self = Self(0);
 
@@ -73,11 +74,13 @@ impl Flags {
 }
 
 impl std::ops::BitOr for Flags {
+
 	type Output = Self;
 
 	fn bitor(self, rhs:Self) -> Self { Self(self.0 | rhs.0) }
 }
 
 impl std::ops::BitOrAssign for Flags {
+
 	fn bitor_assign(&mut self, rhs:Self) { self.0 |= rhs.0; }
 }

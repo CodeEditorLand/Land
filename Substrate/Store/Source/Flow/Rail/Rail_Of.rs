@@ -1,6 +1,7 @@
 //! # LibraryStore::Flow::Rail::Rail_Of
 
 pub(super) fn Fn(ID:&str, State:&str, Seq:u64) -> Type {
+
 	Type {
 		Digest:Operational::Seal::Digest::Fn(&[ID, State]),
 

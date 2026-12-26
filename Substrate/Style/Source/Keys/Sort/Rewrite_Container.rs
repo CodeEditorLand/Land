@@ -19,6 +19,7 @@ pub fn Fn(
 
 	All:&[Container::Struct],
 ) -> String {
+
 	let Count = Container.Entries.len();
 
 	let mut Texts:Vec<(String, String)> = Vec::with_capacity(Count);

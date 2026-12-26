@@ -8,6 +8,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	Container:NodeId,
 ) -> Option<Span> {
+
 	for Anc in Nodes.ancestors(ID) {
 		match Nodes.parent_id(Anc.id()) == Container {
 			true => return Some(Anc.span()),
@@ -20,4 +21,5 @@ pub(in crate::Stage::TypeScript) fn Fn(
 }
 
 use oxc_semantic::{AstNodes, NodeId};
+
 use oxc_span::{GetSpan, Span};

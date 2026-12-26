@@ -7,6 +7,7 @@
 
 /// One requirement of the build system, declared with its gate.
 pub struct Struct {
+
 	pub ID:&'static str,
 
 	pub Subject:&'static str,

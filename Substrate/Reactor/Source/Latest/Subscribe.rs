@@ -10,6 +10,7 @@
 //! - The receiver does not replay values published before `subscribe`.
 
 impl<T:Clone> super::Latest<T> {
+
 	/// Return a receiver that observes the newest published value.
 	pub fn subscribe(&self) -> tokio::sync::watch::Receiver<T> {
 		self.sender.subscribe()

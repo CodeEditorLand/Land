@@ -2,8 +2,10 @@
 
 #[test]
 fn Fn() {
+
 	assert!(
 		Run("const X = 1; export default X;\n").is_none(),
+
 		"default export read must not inline"
 	);
 }

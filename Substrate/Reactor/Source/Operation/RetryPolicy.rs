@@ -28,6 +28,7 @@ pub const MAX_ATTEMPTS:u32 = 16;
 /// A bounded attempt budget with an optional fixed backoff.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct RetryPolicy {
+
 	/// Clamped attempt bound, at least one.
 	max_attempts:u32,
 
@@ -39,6 +40,7 @@ pub struct RetryPolicy {
 }
 
 impl RetryPolicy {
+
 	/// Build a policy that tries at most `max_attempts` times (clamped to
 	/// `1..=MAX_ATTEMPTS`) with no backoff.
 	pub const fn new(max_attempts:u32) -> Self {
@@ -85,10 +87,12 @@ impl RetryPolicy {
 }
 
 impl Default for RetryPolicy {
+
 	fn default() -> Self { Self::none() }
 }
 
 impl<E> AttemptPolicy<E> for RetryPolicy {
+
 	fn max_attempts(&self) -> u32 { self.max_attempts }
 
 	fn backoff(&self) -> Duration { self.backoff }
@@ -100,6 +104,7 @@ impl<E> AttemptPolicy<E> for RetryPolicy {
 
 /// Clamp an attempt request into `1..=MAX_ATTEMPTS`.
 const fn clamp_attempts(max_attempts:u32) -> u32 {
+
 	if max_attempts < 1 {
 		1
 	} else if max_attempts > MAX_ATTEMPTS {

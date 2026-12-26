@@ -14,6 +14,7 @@
 
 /// Reads and parses a JSON file.
 pub fn Fn(Path:&Path) -> Result<Value, String> {
+
 	let Text = crate::File::Read::Fn(Path)?;
 
 	super::Parse::Fn(&Text)

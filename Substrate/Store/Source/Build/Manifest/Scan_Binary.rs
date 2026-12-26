@@ -2,6 +2,7 @@
 
 /// Measure a binary against forbidden tokens (plain Rust byte scan, no tool).
 pub fn Fn(File:&Path, Forbidden:&[String]) -> Result<Vec<String>, String> {
+
 	let Bytes = S!(Context(std::fs::read(File), File.display()))?;
 
 	let mut Hits:Vec<String> = Vec::new();

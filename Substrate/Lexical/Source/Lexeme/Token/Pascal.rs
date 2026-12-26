@@ -2,6 +2,7 @@
 
 /// Splits on `-`/`_` and capitalises each part.
 pub fn Fn(Text:&str) -> String {
+
 	let mut Out = Hosted::Text::Builder::Struct::New();
 
 	for Part in Text.split(['-', '_']) {

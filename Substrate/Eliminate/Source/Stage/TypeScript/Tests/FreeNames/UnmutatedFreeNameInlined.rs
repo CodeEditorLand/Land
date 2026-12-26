@@ -4,6 +4,7 @@
 
 #[test]
 fn Fn() {
+
 	let Out = Run("const A = 1;\nconst X = A;\nexport const Y = X;\n")
 		.expect("inlined");
 

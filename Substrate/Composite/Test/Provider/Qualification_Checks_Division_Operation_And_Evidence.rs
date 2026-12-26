@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Good = Qualification::New("Archive/Store", "receipt:Archive.Store#1");
 
 	assert!(Good.Check().is_ok());

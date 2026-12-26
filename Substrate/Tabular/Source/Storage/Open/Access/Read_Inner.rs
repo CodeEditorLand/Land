@@ -3,10 +3,13 @@
 pub(in crate::Storage::Open) fn Fn(
 	Store:&Path,
 ) -> Result<ReadOnlyDatabase, String> {
+
 	S!(Guard(
 		Store.is_file(),
+
 		format!(
 			"store absent: `{}` - nothing has published yet",
+
 			Store.display()
 		)
 	));

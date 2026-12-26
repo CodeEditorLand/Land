@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Row = serde_json::json!({
 		"Array":["a b"],
 		"Bool":true,
@@ -69,6 +70,7 @@ use Projective::{
 		Table::Fn as Table,
 	},
 };
+
 use Tabular::Record::Descriptor::{
 	Key_Mode::Enum as Key_Mode,
 	Struct as Descriptor,

@@ -2,11 +2,13 @@
 
 #[test]
 fn Fn() {
+
 	// A different variable moves; the one under test is untouched.
 	let Between = ParseStmts("fn f() { let _r = Foo { other }; }");
 
 	assert!(crate::Transform::Analyze::Live::Fn::Fn(
 		&ParseExpr("path.clone()"),
+
 		&Between
 	));
 }

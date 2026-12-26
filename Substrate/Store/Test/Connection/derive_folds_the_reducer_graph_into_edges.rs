@@ -7,10 +7,12 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("derive");
 
 	LibraryStore::Flow::Reducer::Write(
 		&At,
+
 		&LibraryStore::Flow::Reducer::Defaults(),
 	)
 	.expect("write reducers");
@@ -25,6 +27,7 @@ fn Fn() {
 
 	assert_eq!(
 		Connection::Write(&At, &Rows).expect("write derived"),
+
 		Rows.len()
 	);
 

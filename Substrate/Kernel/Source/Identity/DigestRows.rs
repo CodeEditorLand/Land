@@ -11,6 +11,7 @@
 
 /// SHA-256 over `(key, bytes)` pairs sorted by key: the canonical row digest.
 pub fn Fn(mut Rows:Vec<(String, Vec<u8>)>) -> super::Digest::Type {
+
 	Rows.sort_by(|A, B| A.0.cmp(&B.0));
 
 	let mut Hasher = sha2::Sha256::new();

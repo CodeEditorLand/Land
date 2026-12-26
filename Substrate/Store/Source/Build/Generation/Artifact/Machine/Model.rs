@@ -1,6 +1,7 @@
 //! # LibraryStore::Build::Generation::Artifact::Machine::Model
 
 impl<K:Kind_Trait> Struct<K> {
+
 	/// Derive the model and enter `Derived`.
 	///
 	/// # Errors
@@ -25,4 +26,5 @@ impl<K:Kind_Trait> Struct<K> {
 }
 
 use super::{super::Kind::Trait as Kind_Trait, *};
+
 use crate::Build::Generation::Effect;

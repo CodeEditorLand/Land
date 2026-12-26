@@ -15,6 +15,7 @@ use std::sync::{Arc, atomic::AtomicBool};
 pub fn bounded<T>(
 	capacity:usize,
 ) -> (super::Port<T>, tokio::sync::mpsc::Receiver<T>) {
+
 	let (sender, receiver) = tokio::sync::mpsc::channel(capacity.max(1));
 
 	(super::Port { sender, closed:Arc::new(AtomicBool::new(false)) }, receiver)

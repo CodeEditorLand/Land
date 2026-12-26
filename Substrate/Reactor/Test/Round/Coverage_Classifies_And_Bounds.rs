@@ -22,27 +22,38 @@
 
 #[test]
 fn Policy_Priority_Is_Deterministic() {
+
 	use Reactor::Coverage::{Confidence, Decision, Flags, Policy, Rule};
 
 	let policy = Policy::new(
 		vec![
 			Rule::exact("language:provideHover", Decision::Native, "exact"),
+
 			Rule::prefix("language:", Decision::Delegate, "prefix-language"),
+
 			Rule::namespace(
 				"language",
+
 				Decision::Generic,
+
 				"namespace-language",
 			),
+
 			Rule::suffix("Hover", Decision::DiscardAck, "suffix-hover"),
+
 			Rule::predicate(
 				|method, flags| {
 					flags.contains(Flags::LOW_PRIORITY)
+
 						&& method.starts_with("sky:")
 				},
+
 				Decision::Delegate,
+
 				"predicate-sky-low",
 			),
 		],
+
 		Decision::Unavailable,
 	)
 	.with_fallback_reason("fallback");
@@ -116,36 +127,48 @@ fn Policy_Priority_Is_Deterministic() {
 
 #[test]
 fn Longest_Match_And_Declaration_Order_Break_Ties() {
+
 	use Reactor::Coverage::{Decision, Flags, Policy, Rule};
 
 	let policy = Policy::new(
 		vec![
 			Rule::prefix("language:", Decision::Delegate, "short-prefix"),
+
 			Rule::prefix("language:provide", Decision::Generic, "long-prefix"),
+
 			Rule::suffix("Hover", Decision::DiscardAck, "suffix"),
+
 			Rule::namespace(
 				"localFilesystem",
+
 				Decision::Alias("file"),
+
 				"alias",
 			),
+
 			Rule::prefix("tie:", Decision::Delegate, "first-tie"),
+
 			Rule::prefix("tie:", Decision::DiscardAck, "second-tie"),
 		],
+
 		Decision::Unavailable,
 	);
 
 	assert_eq!(
 		policy.classify("language:provideHover", Flags::EMPTY).reason(),
+
 		"long-prefix"
 	);
 
 	assert_eq!(
 		policy.classify("language:other", Flags::EMPTY).reason(),
+
 		"short-prefix"
 	);
 
 	assert_eq!(
 		policy.classify("other:Hover", Flags::EMPTY).decision(),
+
 		Decision::DiscardAck
 	);
 
@@ -184,34 +207,41 @@ fn Longest_Match_And_Declaration_Order_Break_Ties() {
 
 #[test]
 fn Required_Flags_Gate_Discard_Rules() {
+
 	use Reactor::Coverage::{Decision, Flags, Policy, Rule};
 
 	let policy = Policy::new(
 		vec![
 			Rule::prefix(
 				"telemetry:",
+
 				Decision::DiscardAck,
+
 				"telemetry-notification",
 			)
 			.requiring(Flags::NOTIFICATION),
 		],
+
 		Decision::Unavailable,
 	);
 
 	assert_eq!(
 		policy.classify("telemetry:log", Flags::NOTIFICATION).decision(),
+
 		Decision::DiscardAck
 	);
 
 	// A request-shaped call is never discarded by a notification-only row.
 	assert_eq!(
 		policy.classify("telemetry:log", Flags::REQUEST).decision(),
+
 		Decision::Unavailable
 	);
 
 	// Empty flags do not satisfy a required flag.
 	assert_eq!(
 		policy.classify("telemetry:log", Flags::EMPTY).decision(),
+
 		Decision::Unavailable
 	);
 
@@ -236,6 +266,7 @@ fn Required_Flags_Gate_Discard_Rules() {
 
 	assert_eq!(
 		mutable.bits(),
+
 		Flags::REQUEST.bits() | Flags::NOTIFICATION.bits()
 	);
 
@@ -248,6 +279,7 @@ fn Required_Flags_Gate_Discard_Rules() {
 
 #[test]
 fn Plan_Falls_Through_Missing_Implementations() {
+
 	use Reactor::Coverage::{
 		Confidence,
 		CoveragePlan,
@@ -262,9 +294,12 @@ fn Plan_Falls_Through_Missing_Implementations() {
 			.requires("native:file")
 			.or(Decision::Delegate)
 			.or(Decision::Unavailable),
+
 		Rule::exact("language:provideHover", Decision::Delegate, "ext-host"),
+
 		Rule::exact("telemetry:log", Decision::DiscardAck, "discard")
 			.requiring(Flags::NOTIFICATION),
+
 		Rule::exact("native-only", Decision::Native, "native-only")
 			.requires("native:only"),
 	];
@@ -274,6 +309,7 @@ fn Plan_Falls_Through_Missing_Implementations() {
 	// All required implementations available: primary route is used.
 	let full = CoveragePlan::new(
 		Policy::new(rules.clone(), fallback),
+
 		&["native:file", "delegate", "native:file"],
 	);
 
@@ -334,12 +370,14 @@ fn Plan_Falls_Through_Missing_Implementations() {
 	// DiscardAck and Unavailable need no implementation.
 	assert_eq!(
 		none.classify("telemetry:log", Flags::NOTIFICATION).decision(),
+
 		Decision::DiscardAck
 	);
 
 	// A rule requiring NOTIFICATION does not apply to request-shaped calls.
 	assert_eq!(
 		none.classify("telemetry:log", Flags::REQUEST).decision(),
+
 		Decision::Unavailable
 	);
 
@@ -357,6 +395,7 @@ fn Plan_Falls_Through_Missing_Implementations() {
 
 	let delegate_present = CoveragePlan::new(
 		Policy::new(Vec::new(), Decision::Delegate),
+
 		&["delegate"],
 	);
 
@@ -369,12 +408,15 @@ fn Plan_Falls_Through_Missing_Implementations() {
 	// from_rules is equivalent to new(Policy::new(...)).
 	let from_rules = CoveragePlan::from_rules(
 		vec![Rule::exact("x", Decision::Generic, "generic")],
+
 		Decision::Unavailable,
+
 		&["generic"],
 	);
 
 	assert_eq!(
 		from_rules.classify("x", Flags::EMPTY).decision(),
+
 		Decision::Generic
 	);
 
@@ -383,41 +425,57 @@ fn Plan_Falls_Through_Missing_Implementations() {
 	// A plan never claims an unavailable implementation's decision.
 	let generic_missing = CoveragePlan::from_rules(
 		vec![Rule::exact("x", Decision::Generic, "generic")],
+
 		Decision::Unavailable,
+
 		&[],
 	);
 
 	assert_eq!(
 		generic_missing.classify("x", Flags::EMPTY).decision(),
+
 		Decision::Unavailable
 	);
 }
 
 #[test]
 fn Report_Counts_Routes_And_Missing_Methods() {
+
 	use Reactor::Coverage::{CoveragePlan, Decision, Flags, Policy, Rule};
 
 	let plan = CoveragePlan::new(
 		Policy::new(
 			vec![
 				Rule::exact("a", Decision::Native, "native").requires("native"),
+
 				Rule::exact("b", Decision::Delegate, "delegate"),
+
 				Rule::exact("c", Decision::DiscardAck, "discard"),
+
 				Rule::exact("d", Decision::Alias("file"), "alias"),
+
 				Rule::exact("e", Decision::Generic, "generic"),
 			],
+
 			Decision::Unavailable,
 		),
+
 		&["native", "delegate", "alias", "generic"],
 	);
 
 	let report = plan.report(&[
 		("a", Flags::REQUEST),
+
 		("b", Flags::REQUEST),
+
 		("c", Flags::NOTIFICATION),
+
 		("d", Flags::REQUEST),
+
 		("e", Flags::REQUEST),
+
 		("missing", Flags::REQUEST),
+
 		("missing2", Flags::REQUEST),
 	]);
 
@@ -429,6 +487,7 @@ fn Report_Counts_Routes_And_Missing_Methods() {
 
 	assert_eq!(
 		report.missing(),
+
 		&["missing".to_string(), "missing2".to_string()]
 	);
 
@@ -483,6 +542,7 @@ fn Report_Counts_Routes_And_Missing_Methods() {
 
 #[test]
 fn GapRing_Is_Bounded_And_Counts() {
+
 	use Reactor::Coverage::{Decision, GapRing};
 
 	let ring = GapRing::new(2);
@@ -557,6 +617,7 @@ fn GapRing_Is_Bounded_And_Counts() {
 
 	assert_eq!(
 		entries.iter().map(|entry| entry.method()).collect::<Vec<_>>(),
+
 		vec!["b", "c"]
 	);
 
@@ -622,6 +683,7 @@ fn GapRing_Is_Bounded_And_Counts() {
 
 #[test]
 fn GapRing_Zero_Capacity_And_Concurrency() {
+
 	use Reactor::Coverage::{Decision, GapRing};
 
 	let zero = GapRing::new(0);

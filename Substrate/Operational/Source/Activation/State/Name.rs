@@ -9,6 +9,7 @@
 //! - One literal per variant.
 
 impl super::Enum {
+
 	/// The variant's declared literal.
 	pub fn Name(&self) -> &'static str {
 		match self {

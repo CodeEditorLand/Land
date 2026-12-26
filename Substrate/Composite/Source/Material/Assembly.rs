@@ -3,6 +3,7 @@
 /// A named assembly of materials and other assemblies.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Struct {
+
 	/// The assembly's name.
 	pub Name:String,
 

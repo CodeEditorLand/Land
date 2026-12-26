@@ -8,6 +8,7 @@ pub fn Fn(
 
 	Rows:&[crate::Build::Check::Type],
 ) -> String {
+
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -22,9 +23,13 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
+
 		"Checks",
+
 		Revision,
+
 		&["Id", "Subject", "Severity", "Message"],
+
 		&Table,
 	)
 }

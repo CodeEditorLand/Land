@@ -1,6 +1,7 @@
 //! # Eliminate::Test::Integration::Support::AssertUnchangedAndCompiles: Assert the input is unchanged AND that the (normalised) input compiles.
 
 pub fn Fn(Input:&str, Preamble:&str, Label:&str) {
+
 	assert_unchanged(Input);
 
 	Compile(
@@ -8,8 +9,10 @@ pub fn Fn(Input:&str, Preamble:&str, Label:&str) {
 			"#![allow(unused, dead_code, non_snake_case, \
 		 non_camel_case_types)]\n{}\n{}",
 			Preamble,
+
 			norm(Input)
 		),
+
 		Label,
 	);
 }

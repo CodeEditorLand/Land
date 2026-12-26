@@ -22,6 +22,7 @@
 /// How a rule matches a method name.
 #[derive(Clone, Copy, Debug)]
 pub enum RuleKind {
+
 	/// Match one exact method name.
 	Exact(&'static str),
 
@@ -39,6 +40,7 @@ pub enum RuleKind {
 }
 
 impl RuleKind {
+
 	/// The match specificity when this kind matches, or `None`.
 	pub fn matches(&self, method:&str, flags:Flags) -> Option<u16> {
 		match self {
@@ -115,6 +117,7 @@ impl RuleKind {
 
 /// The leading namespace segment of a method name.
 pub fn namespace_of(method:&str) -> &str {
+
 	match method.find(|character| character == ':' || character == '.') {
 		Some(index) => &method[..index],
 

@@ -10,6 +10,7 @@
 //! - Refuses empty or multi-line evidence.
 
 impl super::Struct {
+
 	/// Check that the receipt names its evidence and a valid attempt.
 	pub fn Check(&self) -> Result<(), String> {
 		self.Invocation.Check()?;
@@ -17,6 +18,7 @@ impl super::Struct {
 		if self.Evidence.is_empty() {
 			return Err(format!(
 				"receipt for `{}` has no evidence",
+
 				self.Invocation.Activation.Cue.Name
 			));
 		}

@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	// StartPort is read in both bounds of `StartPort..StartPort + 100`.
 	crate::Support::CompileSupport::AssertUnchangedAndCompiles::Fn(
 		r#"fn f() -> u16 {
@@ -12,6 +13,7 @@ fn Fn() {
             0
         }"#,
 		"",
+
 		"MultiUseKept__RangeDoubleBoundKept",
 	);
 }

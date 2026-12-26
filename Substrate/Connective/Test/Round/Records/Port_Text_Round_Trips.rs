@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Port = Port::New("input", Port_Direction::In, Port_Kind::Token);
 
 	assert_eq!(Port.Text(), "port\tinput\tin\ttoken");
@@ -44,6 +45,7 @@ use Compositional::Graph::{
 		Port_Kind::Enum as Port_Kind,
 	},
 };
+
 use Operational::Activation::{
 	Activation,
 	Cue,

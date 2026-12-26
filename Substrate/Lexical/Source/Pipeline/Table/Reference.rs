@@ -1,12 +1,16 @@
 //! # Lexical::Pipeline::Table::Reference: Reference
 
 impl super::Struct {
+
 	/// Render the lexicon reference table.
 	pub fn Reference(&self) -> String {
 		let mut Table = Hosted::Markdown::Table::Table::Struct::New(&[
 			"ID",
+
 			"Lexeme",
+
 			"Parameter",
+
 			"Composition",
 		])
 		.Align(&["---:", "---", "---", "---"]);
@@ -14,8 +18,11 @@ impl super::Struct {
 		for Each in &self.Shape {
 			Table = Table.Row(&[
 				Each.ID.to_string(),
+
 				format!("`{}`", Each.Name),
+
 				format!("`{}`", Each.Parameter.join(", ")),
+
 				format!("`{}`", Each.Composition),
 			]);
 		}
@@ -37,7 +44,9 @@ impl super::Struct {
 						false => {
 							format!(
 								"{}({})",
+
 								Each.Name,
+
 								Each.Parameter.join(", ")
 							)
 						},
@@ -56,7 +65,9 @@ impl super::Struct {
 		for Each in &self.Shape {
 			Output.Line(&format!(
 				"- `T!({}({}))`",
+
 				Each.Name,
+
 				Each.Parameter.join(", ")
 			));
 		}

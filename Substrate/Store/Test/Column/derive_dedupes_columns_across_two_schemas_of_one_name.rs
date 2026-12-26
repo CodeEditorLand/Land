@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("dedupe");
 
 	let Row = |ID:&str, Module:&str, Members:Vec<Schema::Member>| {
@@ -37,20 +38,28 @@ fn Fn() {
 
 	Schema::Write(
 		&At,
+
 		&[
 			Row(
 				"a#Position",
+
 				"a",
+
 				vec![
 					Member("line", "property", "readonly line: number;"),
+
 					Member("column", "property", "readonly column: number;"),
 				],
 			),
+
 			Row(
 				"b#Position",
+
 				"b",
+
 				vec![
 					Member("line", "property", "readonly line: number;"),
+
 					Member("offset", "property", "readonly offset: number;"),
 				],
 			),

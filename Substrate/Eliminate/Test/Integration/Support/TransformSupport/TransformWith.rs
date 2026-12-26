@@ -3,8 +3,10 @@
 //! falling back to the normalised original when no change was applied.
 
 pub fn Fn(Source:&str, ResolvedOptions:Options::Struct) -> String {
+
 	let Text = match Transform::Apply::Preserve::Fn(Source, &ResolvedOptions)
 		.expect("transform failed")
+
 	{
 		Some(Text) => Text,
 

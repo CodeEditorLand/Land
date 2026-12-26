@@ -10,6 +10,7 @@
 //! - Delegates to `Kernel::Identity::DigestOf::Fn`.
 
 impl super::Struct {
+
 	/// The invocation's stable digest over its text form.
 	pub fn Digest(&self) -> Kernel::Identity::Digest::Type {
 		Kernel::Identity::DigestOf::Fn(&self.Text())

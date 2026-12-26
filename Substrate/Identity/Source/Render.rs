@@ -44,6 +44,7 @@ pub fn Fn(
 
 	Build:&super::Digest::Type,
 ) -> String {
+
 	let Key = Short::Fn(Build);
 
 	match Projection {
@@ -56,10 +57,13 @@ pub fn Fn(
 		Projection::Enum::JSON => {
 			format!(
 				"{{\"Identity\":{},\"Build\":\"{}\"}}",
+
 				super::Canonical::Fn::Fn(
 					super::Profile::Enum::Declared,
+
 					Identity
 				),
+
 				Build.Text()
 			)
 		},
@@ -67,12 +71,19 @@ pub fn Fn(
 		Projection::Enum::Qualified(Each) => {
 			format!(
 				"{}/{}/{}/{}/{}/{}/{}/{Key}",
+
 				Identity.Product,
+
 				Each.Form,
+
 				Each.Edition,
+
 				Each.Evaluation,
+
 				Identity.Version,
+
 				Each.Target,
+
 				Each.ArtifactRole
 			)
 		},
@@ -80,12 +91,19 @@ pub fn Fn(
 		Projection::Enum::Filesystem(Each) => {
 			format!(
 				"{}-{}-{}-{}-{}-{}-{}-{Key}",
+
 				Identity.Product,
+
 				Each.Form,
+
 				Each.Edition,
+
 				Each.Evaluation,
+
 				Identity.Version,
+
 				Each.Target,
+
 				Each.ArtifactRole
 			)
 		},

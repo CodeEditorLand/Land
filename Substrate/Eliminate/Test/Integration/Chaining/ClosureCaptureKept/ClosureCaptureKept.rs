@@ -2,8 +2,10 @@
 
 #[test]
 fn ClosureCaptureKept() {
+
 	crate::Support::TransformSupport::AssertEliminates::Fn(
 		"fn f() { let X = 42i32; let F = move || X; call(F); }",
+
 		"fn f() { call(move || 42i32); }",
 	);
 }

@@ -3,13 +3,19 @@
 /// Render the terminal-state registry from `LibraryStore::Lifecycle::Terminal`
 /// rows.
 pub fn Fn(Rows:&[crate::Lifecycle::Terminal::Type]) -> Result<String, String> {
+
 	let Entries = Rows.iter().map(|Each| {
 		let (ID, Owner, Kind, Trigger, Code, Gate) = (
 			&Each.ID,
+
 			&Each.Owner,
+
 			&Each.Kind,
+
 			&Each.Trigger,
+
 			&Each.Code,
+
 			&Each.Gate,
 		);
 
@@ -28,6 +34,7 @@ pub fn Fn(Rows:&[crate::Lifecycle::Terminal::Type]) -> Result<String, String> {
 				TERMINALS.iter().find(|Each| Each.0 == ID)
 			}
 		},
+
 		&Header_Asset::Fn(Terminal_Header_Text::Const),
 	)
 }

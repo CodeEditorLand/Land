@@ -8,11 +8,14 @@ pub(in crate::TypeScript) fn Fn(
 
 	Name:String,
 ) {
+
 	Into.push(Summary::Item::Struct { Kind:Kind.to_string(), Name });
 }
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::ast::{Declaration, Statement};
+
 use oxc_span::SourceType as OxcSourceType;
 
 use crate::Summary;

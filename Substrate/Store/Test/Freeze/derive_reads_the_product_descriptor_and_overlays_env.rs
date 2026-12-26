@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let F = Fixture::New("freeze-derive");
 
 	let At = F.Dir("Target").join("Knowledge.redb");
@@ -15,6 +16,7 @@ fn Fn() {
 
 	F.File(
 		"Element/Sky/Public/product.json",
+
 		"{\n	\"dataFolderName\": \".from-file\",\n	\"enableTelemetry\": \
 		 false,\n	\"quality\": \"stable\"\n}\n",
 	);
@@ -35,8 +37,10 @@ fn Fn() {
 
 	LibraryStore::Runtime::Env::Write(
 		&At,
+
 		&[
 			Env("ProductFlavor", "macos-arm64-desktop"),
+
 			Env("ProductDataFolderName", ".from-env"),
 		],
 	)
@@ -70,12 +74,15 @@ fn Fn() {
 
 	assert_eq!(
 		Rows.iter().filter(|Each| Each.Kind == "Platform").count(),
+
 		11,
+
 		"one platform freeze per flag"
 	);
 
 	assert_eq!(
 		Find("isMacintosh").expect("isMacintosh row").Value,
+
 		match std::env::consts::OS == "macos" {
 			true => "true",
 

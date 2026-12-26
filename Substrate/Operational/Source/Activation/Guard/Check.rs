@@ -10,6 +10,7 @@
 //! - Refuses an empty name, a colon, or a tab/newline/carriage return.
 
 impl super::Struct {
+
 	/// Check that the guard is named without key delimiters.
 	pub fn Check(&self) -> Result<(), String> {
 		if self.Name.is_empty() {
@@ -17,7 +18,9 @@ impl super::Struct {
 		}
 
 		if self.Name.contains(':')
+
 			|| !Evidential::Field::Single_Line::Fn(&self.Name)
+
 		{
 			return Err(String::from(
 				"activation guard name contains a colon, tab, newline or \

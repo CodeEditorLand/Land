@@ -10,6 +10,7 @@
 //! - Borrows; does not remove.
 
 impl<T> Struct<T> {
+
 	/// The item at `Index`, or `None` when out of range.
 	pub fn At(&self, Index:usize) -> Option<&T> { self.Item.get(Index) }
 }

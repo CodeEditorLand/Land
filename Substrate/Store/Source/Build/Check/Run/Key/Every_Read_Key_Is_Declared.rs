@@ -12,6 +12,7 @@
 
 /// Every Land env key read by the source is declared.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every key the source reads in a Land-owned namespace (`Tier*`,
@@ -20,8 +21,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		for Key in crate::Runtime::Env::Undeclared::Fn(Store, Root) {
 			Out.push(One(
 				"Every_Read_Key_Is_Declared",
+
 				&Key,
+
 				"Error",
+
 				&format!(
 					"env key `{Key}` is read by the source but not declared \
 					 in a .env.Land* file"

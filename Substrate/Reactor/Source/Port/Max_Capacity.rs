@@ -10,6 +10,7 @@
 //! - The bound never changes.
 
 impl<T> super::Port<T> {
+
 	/// Return the fixed buffer capacity.
 	pub fn max_capacity(&self) -> usize { self.sender.max_capacity() }
 }

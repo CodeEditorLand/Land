@@ -15,6 +15,7 @@
 
 /// Every exit-shaped call resolves to a Terminal row.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	let Terminals = S!(crate::Lifecycle::Terminal::Read(Store) |> Default);
@@ -22,18 +23,27 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	if let Some(Root) = S!(Parented(Store)) {
 		let Patterns = [
 			"process::exit(",
+
 			"process.exit(",
+
 			"ApplicationHandle.exit(",
+
 			"app_handle.exit(",
+
 			"app_handle_clone.exit(",
+
 			"ExitRequested",
+
 			"start_kill(",
+
 			"expect(\"FATAL",
+
 			"Shutdown::Exit::Fn(",
 		];
 
 		for Element in [
 			"Element/Mountain/Configuration/Source",
+
 			"Element/SideCar/Configuration/Source",
 		] {
 			let Files =
@@ -72,11 +82,15 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 							let At = format!("{}:{}", Relative, Index + 1);
 
 							if !Terminals.iter().any(|Each| Each.Trigger == At)
+
 							{
 								Found.push(One(
 									"Every_Exit_Is_Modelled",
+
 									&At,
+
 									"Error",
+
 									"exit boundary is not modelled: add a \
 									 Terminal row with this trigger",
 								));

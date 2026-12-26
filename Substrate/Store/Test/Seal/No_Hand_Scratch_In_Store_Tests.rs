@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("Test");
 
 	let mut Bad:Vec<String> = Vec::new();
@@ -23,6 +24,7 @@ fn Fn() {
 			|| At
 				.components()
 				.any(|Each| Each.as_os_str().to_str() == Some("Support"))
+
 		{
 			continue;
 		}
@@ -42,6 +44,7 @@ fn Fn() {
 
 	assert!(
 		Bad.is_empty(),
+
 		"hand-rolled temp dirs in Store tests (use Support::Shared::Scratch/Fixture): \
 		 {Bad:?}"
 	);

@@ -14,6 +14,7 @@
 /// Child `i` replaces the parent's sentinel bit with `2 * i + 1` at the next
 /// two-bit position: `child = parent - lsb + (2i + 1) * (lsb >> 2)`.
 pub fn Fn(Parent:u64, Index:u8) -> Result<u64, String> {
+
 	if Index > 3 {
 		return Err(format!("S2 child index {Index} is not 0..=3"));
 	}

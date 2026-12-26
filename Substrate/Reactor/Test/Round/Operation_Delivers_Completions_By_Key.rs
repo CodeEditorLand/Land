@@ -23,12 +23,14 @@
 use std::sync::Arc;
 
 use ::Reactor::Operation::{OperationError, Outcome, SubmitError};
+
 use tokio::sync::Notify;
 
 use super::Operation_Support::{eventually, forward, next, runtime};
 
 #[test]
 fn Delivers_Success_And_Failure_By_Key() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(64, 8);
 
@@ -50,6 +52,7 @@ fn Delivers_Success_And_Failure_By_Key() {
 
 		assert_eq!(
 			failure.wait().await,
+
 			Err(OperationError::Failed("boom".to_owned()))
 		);
 
@@ -99,6 +102,7 @@ fn Delivers_Success_And_Failure_By_Key() {
 
 #[test]
 fn Routes_Completions_In_Settlement_Order() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(64, 8);
 
@@ -150,6 +154,7 @@ fn Routes_Completions_In_Settlement_Order() {
 
 #[test]
 fn Detach_Lets_Completion_Route_Without_Caller() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(64, 4);
 
@@ -180,6 +185,7 @@ fn Detach_Lets_Completion_Route_Without_Caller() {
 
 #[test]
 fn Closed_Mailbox_Refuses_Admission() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(8, 4);
 

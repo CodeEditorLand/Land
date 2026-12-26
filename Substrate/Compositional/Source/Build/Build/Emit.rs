@@ -1,6 +1,7 @@
 //! # Build::Build::Emit: Build::Emit
 
 impl Build {
+
 	/// Validate the record and print every rendered directive line.
 	pub fn Emit(&self) -> Result<(), String> {
 		self.Validate()?;

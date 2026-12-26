@@ -15,6 +15,7 @@ pub fn Fn<'a, T:super::super::Row::Path_Row::Trait>(
 
 	Cell:u64,
 ) -> Vec<&'a T> {
+
 	Rows.iter()
 		.filter(|Each| {
 			super::Path_Cell::Fn(Each.Path())

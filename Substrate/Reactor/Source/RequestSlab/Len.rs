@@ -9,6 +9,7 @@
 //! - Does not count stale keys.
 
 impl<T> super::RequestSlab<T> {
+
 	/// Return the number of live values.
 	pub fn len(&self) -> usize { self.entries.len() }
 }

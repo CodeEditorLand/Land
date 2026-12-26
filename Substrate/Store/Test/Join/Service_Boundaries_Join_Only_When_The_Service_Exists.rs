@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Boundary = LibraryStore::Interface::Boundary::Type {
 		Channels:vec![String::from("statusbar:set")],
 
@@ -22,6 +23,7 @@ fn Fn() {
 	assert!(
 		LibraryStore::Inventory::Join::Service_Boundaries::Fn(
 			&[Boundary.clone()],
+
 			&[]
 		)
 		.is_empty()
@@ -63,6 +65,7 @@ fn Fn() {
 
 	let Rows = LibraryStore::Inventory::Join::Service_Boundaries::Fn(
 		&[Boundary],
+
 		&[Service],
 	);
 

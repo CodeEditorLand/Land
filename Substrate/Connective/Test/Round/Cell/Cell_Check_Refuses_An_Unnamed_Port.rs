@@ -2,12 +2,17 @@
 
 #[test]
 fn Fn() {
+
 	assert!(
 		Cell::New(
 			"c".to_string(),
+
 			vec![Port::New("", Port_Direction::In, Port_Kind::Token)],
+
 			Vec::new(),
+
 			String::new(),
+
 			String::new(),
 		)
 		.Check()
@@ -16,9 +21,13 @@ fn Fn() {
 
 	let Good = Cell::New(
 		"c".to_string(),
+
 		vec![Port::New("in", Port_Direction::In, Port_Kind::Token)],
+
 		vec![Attribute::New("k", "v")],
+
 		String::new(),
+
 		String::new(),
 	);
 
@@ -48,6 +57,7 @@ use Compositional::Graph::{
 		Port_Kind::Enum as Port_Kind,
 	},
 };
+
 use Operational::Activation::{
 	Activation,
 	Cue,

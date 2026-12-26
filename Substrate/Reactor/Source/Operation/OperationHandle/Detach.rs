@@ -12,6 +12,7 @@
 //!   ignored by the runtime.
 
 impl<T, E> super::OperationHandle<T, E> {
+
 	/// Drop the reply receiver and let the operation finish without a caller.
 	pub fn detach(mut self) { self.armed = false; }
 }

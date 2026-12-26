@@ -6,8 +6,10 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		LibraryStore::Workflow::Procedure::Receipt::Fn(&[]).unwrap_err(),
+
 		"a procedure receipt needs steps"
 	);
 }

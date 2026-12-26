@@ -1,6 +1,7 @@
 //! # Composite::Vocabulary::Export::Export::Check_List: Export::Check_List
 
 impl Export {
+
 	/// Check one list for empty and duplicate entries.
 	pub(super) fn Check_List(
 		ID:&str,

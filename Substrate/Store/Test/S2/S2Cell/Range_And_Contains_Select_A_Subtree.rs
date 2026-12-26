@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Root = 1u64 << 60;
 
 	let Child =
@@ -24,6 +25,7 @@ fn Fn() {
 
 	assert!(!Spatial::Cell::Tree::Contains::Fn(
 		Child,
+
 		Spatial::Cell::Tree::Child::Fn(Root, 1).unwrap()
 	));
 
@@ -41,6 +43,7 @@ fn Fn() {
 	assert!(
 		Min.as_str() <= Grandchild_Key.as_str()
 			&& Grandchild_Key.as_str() <= Max.as_str(),
+
 		"a descendant is inside the range"
 	);
 

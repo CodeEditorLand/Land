@@ -17,6 +17,7 @@ pub(crate) fn Fn(
 
 	Canonical:&str,
 ) -> Digest::Type {
+
 	let mut Preimage = Vec::with_capacity(Domain.len() + 1 + Canonical.len());
 
 	Preimage.extend_from_slice(Domain);

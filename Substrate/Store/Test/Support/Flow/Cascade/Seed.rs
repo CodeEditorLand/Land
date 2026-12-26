@@ -5,10 +5,13 @@
 //! - `Fn` provides the `Seed` fixture.
 
 pub fn Fn(At:&std::path::Path) {
+
 	LibraryStore::Flow::Reducer::Write(
 		At,
+
 		&[
 			Reducer_Row("Tree::Derive", "Reduce", &["Tree"]),
+
 			Reducer_Row("Key::Collect", "Derive", &["Keys"]),
 		],
 	)

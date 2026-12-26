@@ -14,10 +14,12 @@ use super::{
 	Route,
 	Surface,
 };
+
 use crate::Capability::CapabilitySet;
 
 /// A plan with failure-aware route selection and bounded observation history.
 pub struct Router {
+
 	/// Immutable surface catalog.
 	plan:Plan,
 
@@ -32,6 +34,7 @@ pub struct Router {
 }
 
 impl Router {
+
 	/// Build a router with the given failure threshold and ledger capacity.
 	pub fn new(plan:Plan, threshold:u32, ledger_capacity:usize) -> Self {
 		Self {
@@ -94,8 +97,11 @@ impl Router {
 
 			return Decision::Chosen(
 				candidate.route,
+
 				candidate.implementation,
+
 				candidate.fidelity,
+
 				"SelectedHighestPriorityHealthyRoute",
 			);
 		}
@@ -112,7 +118,9 @@ impl Router {
 		self.ledger.record(observation);
 
 		if observation.implementation.is_empty()
+
 			|| matches!(observation.result, ResultKind::Gap)
+
 		{
 			return;
 		}
@@ -159,6 +167,7 @@ fn decision_reason_without_health(
 
 	policy:&Policy,
 ) -> Decision {
+
 	let required = if surface.required.rank() >= policy.minimum.rank() {
 		surface.required
 	} else {
@@ -172,12 +181,15 @@ fn decision_reason_without_health(
 	for candidate in &surface.candidates {
 		if candidate.route == Route::Unavailable
 			|| !candidate.fidelity.satisfies(required)
+
 		{
 			continue;
 		}
 
 		if candidate.route.is_discard()
+
 			&& !(surface.contract.kind.may_discard() && policy.allow_discard)
+
 		{
 			saw_discard_blocked = true;
 

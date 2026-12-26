@@ -3,6 +3,7 @@
 /// Convert a one-based line and a zero-based character column to a byte
 /// offset.
 pub(super) fn Fn(Source:&str, Line:usize, Col:usize) -> Option<usize> {
+
 	match Line {
 		0 => return None,
 

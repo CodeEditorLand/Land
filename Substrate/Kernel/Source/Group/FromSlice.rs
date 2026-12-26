@@ -9,6 +9,7 @@
 //! - Requires `T: Clone`; preserves order.
 
 impl<T> Struct<T> {
+
 	/// Build a group by cloning a slice.
 	pub fn From_Slice(Item:&[T]) -> Self
 	where

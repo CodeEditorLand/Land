@@ -10,6 +10,7 @@
 //! - Empty strings and zero seed only.
 
 impl super::Struct {
+
 	/// The host-invoked context: no sender, no connection, no auth.
 	pub fn Anonymous() -> Self {
 		Self {

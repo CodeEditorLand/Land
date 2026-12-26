@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let D = Identity::DigestOf::Fn("x");
 
 	assert!(Identity::Verify::Fn("x", &D));

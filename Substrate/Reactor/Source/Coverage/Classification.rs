@@ -17,6 +17,7 @@
 /// The outcome of classifying one method.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Classification {
+
 	/// The final route chosen.
 	pub decision:Decision,
 
@@ -34,6 +35,7 @@ pub struct Classification {
 }
 
 impl Classification {
+
 	/// A classification that used its requested decision directly.
 	pub fn direct(
 		decision:Decision,

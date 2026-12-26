@@ -16,6 +16,7 @@ use Reactor::Scratch;
 
 #[test]
 fn Fn() {
+
 	let mut scratch = Scratch::new();
 
 	assert!(scratch.is_empty());

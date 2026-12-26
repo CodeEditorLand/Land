@@ -12,6 +12,7 @@
 /// One column of a projection: the header and a template with `{Field}`
 /// placeholders.
 pub struct Struct<'a> {
+
 	pub Header:&'a str,
 
 	pub Template:&'a str,

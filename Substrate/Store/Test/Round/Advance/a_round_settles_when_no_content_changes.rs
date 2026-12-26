@@ -6,10 +6,12 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("round-settled");
 
 	LibraryStore::Flow::Rail::Write(
 		&Fixture.Store(),
+
 		&[LibraryStore::Flow::Rail::Type {
 			Digest:String::from("d1"),
 

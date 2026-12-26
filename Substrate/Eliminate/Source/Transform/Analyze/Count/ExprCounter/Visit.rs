@@ -1,6 +1,7 @@
 //! # Eliminate::Transform::Analyze::Count::ExprCounter::Visit: the identifier-counting walk
 
 impl<'ast> Visit<'ast> for Struct<'ast> {
+
 	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
 		match Node.path.get_ident() {
 			Some(Identifier) => {
@@ -26,6 +27,7 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 	fn visit_expr_macro(&mut self, Node:&'ast syn::ExprMacro) {
 		let Found = super::super::CountIdentifiersInTokenStream::Fn(
 			&Node.mac.tokens,
+
 			self.Target,
 		);
 
@@ -47,6 +49,7 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 	fn visit_stmt_macro(&mut self, Node:&'ast syn::StmtMacro) {
 		let Found = super::super::CountIdentifiersInTokenStream::Fn(
 			&Node.mac.tokens,
+
 			self.Target,
 		);
 

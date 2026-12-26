@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Root = std::env::temp_dir()
 		.join(format!("FactoryBuildProbe-{}", std::process::id()));
 
@@ -18,6 +19,7 @@ fn Fn() {
 
 	std::fs::write(
 		Authored.join("Library.rs"),
+
 		r#"pub fn f(Param:&serde_json::Value) -> &str {
 	T!(Param |> Key("value") |> Texted |> Or("fallback"))
 }"#,
@@ -26,7 +28,9 @@ fn Fn() {
 
 	let Summary = Factory::Build::Expand::Fn(
 		Authored.to_str().expect("path"),
+
 		Out.to_str().expect("path"),
+
 		&["Library.rs"],
 	)
 	.expect("build expands");

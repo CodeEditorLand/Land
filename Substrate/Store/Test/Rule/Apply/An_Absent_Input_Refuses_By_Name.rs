@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Rules = vec![Rule_Row("R", "Rail/T", "Any", &["Rail/Missing"])];
 
 	let Error =
@@ -13,6 +14,7 @@ fn Fn() {
 
 	assert!(
 		Error.contains("Rail/Missing"),
+
 		"the refusal names the absent rail: {Error}"
 	);
 }

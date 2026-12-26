@@ -12,6 +12,7 @@ pub fn Fn(
 
 	Roots:&[&str],
 ) -> LibraryStore::Contract::Composition::Type {
+
 	LibraryStore::Contract::Composition::Type {
 		Capabilities:Capabilities
 			.iter()

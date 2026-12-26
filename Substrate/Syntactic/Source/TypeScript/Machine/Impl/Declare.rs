@@ -1,6 +1,7 @@
 //! # Syntactic::TypeScript::Machine::Impl::Declare: Declare
 
 impl super::super::super::Struct {
+
 	/// Parse one authored `declare var Name: Type;` declaration into a typed
 	/// patch.
 	///
@@ -18,7 +19,9 @@ impl super::super::super::Struct {
 
 		let Parsed = crate::TypeScript::Parse::Fn::Fn(
 			&Allocator,
+
 			Text,
+
 			SourceType::ts(),
 		);
 
@@ -100,6 +103,7 @@ impl super::super::super::Struct {
 use std::{collections::BTreeSet, path::Path};
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -125,7 +129,9 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
+
 use oxc_codegen::Codegen;
+
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{Machine::Entry::Declare::Fn as Declare, Model};

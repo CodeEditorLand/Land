@@ -2,8 +2,10 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		Sample().Digest,
+
 		Atlas::New(Sample().Nodes.into_iter().rev().collect())
 			.expect("reversed")
 			.Digest

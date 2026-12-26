@@ -2,12 +2,14 @@
 
 /// Record one Console command as a span and a log record.
 pub fn Fn(Command:&str, Args:&[&str], Elapsed:Duration, Error:Option<&str>) {
+
 	Pulse::Capture::Fn::Fn(
 		match Error.is_none() {
 			true => Evidential::Record::Word::Enum::Enum::Done,
 
 			false => Evidential::Record::Word::Enum::Enum::Fail,
 		},
+
 		&[Command],
 	);
 
@@ -29,13 +31,17 @@ pub fn Fn(Command:&str, Args:&[&str], Elapsed:Duration, Error:Option<&str>) {
 
 	let mut AttributeList = vec![
 		serde_json::json!({ "key": "repl.command", "value": { "stringValue": Command } }),
+
 		serde_json::json!({ "key": "repl.args", "value": { "stringValue": Args.join(" ") } }),
+
 		serde_json::json!({ "key": "repl.outcome", "value": { "stringValue": (match Succeeded {
 		true => "ok",
 
 		false => "error",
 	}) } }),
+
 		serde_json::json!({ "key": "repl.duration_ms", "value": { "stringValue": format!("{:.3}", Elapsed.as_secs_f64() * 1000.0) } }),
+
 		serde_json::json!({ "key": "land.tier", "value": { "stringValue": "maintain" } }),
 	];
 

@@ -1,6 +1,7 @@
 //! # Composite::Foundation::Coordinate::Coordinate::Validate: Coordinate::Validate
 
 impl Coordinate {
+
 	/// Check that no segment is empty or contains a slash or line break.
 	pub fn Validate(&self) -> Result<(), String> {
 		for Segment in &self.Segments {
@@ -30,4 +31,5 @@ impl Coordinate {
 }
 
 use super::Struct as Coordinate;
+
 use crate::Vocabulary::Catalogue::Validate::Fn as Validate;

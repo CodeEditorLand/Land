@@ -2,65 +2,124 @@
 
 /// Normalise acronym segments in one generated command identifier.
 pub fn Fn(Name:&str) -> String {
+
 	const ACRONYMS:&[(&str, &str)] = &[
 		("Websocket", "WebSocket"),
+
 		("Github", "GitHub"),
+
 		("Vscode", "VSCode"),
+
 		("Ascii", "ASCII"),
+
 		("Https", "HTTPS"),
+
 		("Oauth", "OAuth"),
+
 		("Grpc", "gRPC"),
+
 		("Html", "HTML"),
+
 		("Http", "HTTP"),
+
 		("Jpeg", "JPEG"),
+
 		("Json", "JSON"),
+
 		("Mime", "MIME"),
+
 		("Otel", "OTel"),
+
 		("Rgba", "RGBA"),
+
 		("Toml", "TOML"),
+
 		("Uuid", "UUID"),
+
 		("Wasm", "WASM"),
+
 		("Yaml", "YAML"),
+
 		("Aes", "AES"),
+
 		("Api", "API"),
+
 		("Cli", "CLI"),
+
 		("Cpu", "CPU"),
+
 		("Crc", "CRC"),
+
 		("Css", "CSS"),
+
 		("Dns", "DNS"),
+
 		("Dto", "DTO"),
+
 		("Gpu", "GPU"),
+
 		("Icp", "ICP"),
+
 		("Ipc", "IPC"),
+
 		("Jwt", "JWT"),
+
 		("Lsp", "LSP"),
+
 		("Mcp", "MCP"),
+
 		("Pdf", "PDF"),
+
 		("Pem", "PEM"),
+
 		("Png", "PNG"),
+
 		("Pty", "PTY"),
+
 		("Rgb", "RGB"),
+
 		("Rpc", "RPC"),
+
 		("Rsa", "RSA"),
+
 		("Sdk", "SDK"),
+
 		("Sha", "SHA"),
+
 		("Sql", "SQL"),
+
 		("Ssl", "SSL"),
+
 		("Svg", "SVG"),
+
 		("Tcp", "TCP"),
+
 		("Tls", "TLS"),
+
 		("Tty", "TTY"),
+
 		("Udp", "UDP"),
+
 		("Uri", "URI"),
+
 		("Url", "URL"),
+
 		("Utf", "UTF"),
+
 		("Xhr", "XHR"),
+
 		("Xml", "XML"),
+
 		("Fs", "FS"),
+
 		("Id", "ID"),
+
 		("Io", "IO"),
+
 		("Ip", "IP"),
+
 		("Os", "OS"),
+
 		("Ui", "UI"),
 	];
 
@@ -107,6 +166,7 @@ pub fn Fn(Name:&str) -> String {
 
 /// Whether the acronym occurrence ends at an identifier boundary.
 fn Valid(Bytes:&[u8], Index:usize, End:usize, Old:&str) -> bool {
+
 	if End == Bytes.len() {
 		return !(Old == "Os"
 			&& Index > 0
@@ -118,7 +178,9 @@ fn Valid(Bytes:&[u8], Index:usize, End:usize, Old:&str) -> bool {
 	if Character == b'_'
 		|| Character == b'.'
 		|| Character.is_ascii_digit()
+
 		|| Character.is_ascii_uppercase()
+
 	{
 		return true;
 	}
@@ -131,9 +193,11 @@ fn Valid(Bytes:&[u8], Index:usize, End:usize, Old:&str) -> bool {
 		let After = End + 1;
 
 		return After == Bytes.len()
+
 			|| Bytes[After] == b'_'
 			|| Bytes[After] == b'.'
 			|| Bytes[After].is_ascii_digit()
+
 			|| Bytes[After].is_ascii_uppercase();
 	}
 

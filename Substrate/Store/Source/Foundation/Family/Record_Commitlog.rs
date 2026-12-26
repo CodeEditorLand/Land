@@ -3,6 +3,7 @@
 /// Append one `Commitlog` row for the transaction's write set before commit.
 /// A transaction with no writes (read-only) appends nothing.
 pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
+
 	let Writes:Vec<String> =
 		Pending_Writes.with(|Cell| Cell.borrow_mut().drain(..).collect());
 
@@ -69,6 +70,7 @@ pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
 
 	S!(Try(Meta.insert(
 		Tabular::Storage::Table::Metadata_For::Fn("commitlog").as_str(),
+
 		Schema_Bytes.as_slice(),
 	)))?;
 

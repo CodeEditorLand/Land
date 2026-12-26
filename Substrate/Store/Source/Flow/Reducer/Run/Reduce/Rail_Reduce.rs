@@ -13,6 +13,7 @@
 
 /// Reduce rails for the active selection and record touches.
 pub fn Fn(Store:&Path) -> Result<String, String> {
+
 	let Active = crate::Contract::Selection::Active::Fn(Store)?;
 
 	let Capabilities = crate::Contract::Capability::Read(Store)?;
@@ -25,9 +26,13 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	let (Rails, Touches) = crate::Flow::Rail::Reduce::Fn(
 		&Capabilities,
+
 		&Compositions,
+
 		&Routes,
+
 		&Active.Composition,
+
 		&Existing,
 	)?;
 
@@ -47,11 +52,16 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		"reduce Rail::Reduce -> {} rail(s), {} touch(es), \
 		 reduction {:?}",
 		Rails.len(),
+
 		Touches.len(),
+
 		crate::Flow::Reduction::Append::Fn(
 			Store,
+
 			"Rail::Reduce",
+
 			&Digest,
+
 			&Touch_Keys
 		)?
 	))

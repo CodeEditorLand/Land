@@ -7,14 +7,21 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		LibraryStore::Workflow::Procedure::Advance::Fn(
 			&Planned(),
+
 			"compile",
+
 			"Refused",
+
 			"",
+
 			"cmd",
+
 			"gate",
+
 			"r1",
 		)
 		.expect("a refused step needs no digest")
@@ -22,6 +29,7 @@ fn Fn() {
 		.find(|Each| Each.ID == "Procedure/Export/compile")
 		.expect("the compile step survives")
 		.Outcome,
+
 		"Refused"
 	);
 }

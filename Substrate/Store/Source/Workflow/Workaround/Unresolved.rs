@@ -4,6 +4,7 @@
 /// rows: `Obligation`, `Need` (keyed by tool) or `Decision`. Returns the
 /// unresolved causes by row id; an empty list means every cause resolves.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<String>, String> {
+
 	let Row = Read(Store)?;
 
 	let Obligations = crate::Workflow::Obligation::Read(Store)?;
@@ -18,6 +19,7 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<String>, String> {
 		let Some((Family, ID)) = Each.Cause.split_once('/') else {
 			Out.push(format!(
 				"{}: cause `{}` is not `Family/Id`",
+
 				Each.ID, Each.Cause
 			));
 
@@ -35,6 +37,7 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<String>, String> {
 		}) {
 			Out.push(format!(
 				"{}: cause `{}` does not resolve",
+
 				Each.ID, Each.Cause
 			));
 		}

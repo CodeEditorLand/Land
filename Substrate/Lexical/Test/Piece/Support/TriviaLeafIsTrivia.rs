@@ -1,6 +1,7 @@
 //! # Lexical::Test::Piece::Support::TriviaLeafIsTrivia
 
 pub fn Fn(Each:&Piece) -> bool {
+
 	match Each {
 		Piece::Leaf(Leaf) => Leaf.Trivia(),
 
@@ -9,6 +10,7 @@ pub fn Fn(Each:&Piece) -> bool {
 }
 
 use proc_macro2::{Span, TokenStream, TokenTree};
+
 use Lexical::Lexeme::{
 	Piece::{
 		Convert::{

@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Environment_Map = bbtree::unsync::BBTreeMap::new();
 
 	Environment_Map
@@ -24,6 +25,7 @@ fn Fn() {
 
 	assert_eq!(
 		Directives.Cfg,
+
 		vec![(String::from("feature"), Some(String::from("Terminal")))]
 	);
 }

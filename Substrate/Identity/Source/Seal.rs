@@ -33,9 +33,12 @@ pub fn Fn<Each:Canonical::Value + ?Sized>(
 
 	Value:&Each,
 ) -> Digest::Type {
+
 	Bytes::Fn(
 		Profile,
+
 		Domain.Text().as_bytes(),
+
 		&Canonical::Fn::Fn(Profile, Value),
 	)
 }

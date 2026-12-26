@@ -10,6 +10,7 @@
 //! - Lazily initialised once per process.
 
 pub(crate) fn Fn() -> &'static Mutex<Ring::Struct> {
+
 	super::Static.get_or_init(|| Mutex::new(Ring::Struct::New(256)))
 }
 

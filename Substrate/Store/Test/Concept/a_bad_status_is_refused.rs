@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("status");
 
 	let mut One = Concept::Defaults().remove(0);

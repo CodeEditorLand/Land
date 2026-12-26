@@ -25,8 +25,11 @@ use super::{
 impl<T, E> Operations<T, E>
 where
 	T: Clone + Send + 'static,
+
 	E: Clone + Send + 'static,
+
 {
+
 	/// Admit `future` if an in-flight permit is free, without waiting.
 	pub fn try_submit<Fut>(
 		&self,
@@ -57,9 +60,13 @@ where
 
 		Ok(Admit_Impl::admit(
 			&self.inner,
+
 			permit,
+
 			factory,
+
 			RetryPolicy::none(),
+
 			None,
 		))
 	}

@@ -11,6 +11,7 @@
 
 /// Renders the `Requirement` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
+
 	let Rows = crate::Foundation::Spec::Record::Fn();
 
 	Ok(Model::Requirement::Fn(Element, "working-tree", &Rows))

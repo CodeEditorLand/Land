@@ -30,6 +30,7 @@ use super::{
 	Outcome,
 	Pending,
 };
+
 use crate::RequestKey;
 
 /// Claim a live operation and deliver its outcome, or reject a stale key.
@@ -42,7 +43,9 @@ pub(super) async fn settle<T, E>(
 ) -> CompletionStatus
 where
 	T: Clone + Send + 'static,
+
 	E: Clone + Send + 'static, {
+
 	let pending = {
 		let mut registry = super::Lock_Impl::lock(&inner.registry);
 
@@ -79,7 +82,9 @@ pub(super) async fn deliver<T, E>(
 	outcome:Outcome<T, E>,
 ) where
 	T: Clone + Send + 'static,
+
 	E: Clone + Send + 'static, {
+
 	// Wake a still-running task so it drops its future and releases its permit.
 	let _ = pending.cancel.send(true);
 

@@ -1,6 +1,7 @@
 //! # Composite::Material::Material::Check: Material::Check
 
 impl Material {
+
 	/// Check that the material names an operation and both kinds.
 	pub fn Check(&self) -> Result<(), String> {
 		if self.Name.is_empty() {
@@ -14,8 +15,11 @@ impl Material {
 		if !self.Division.Has_Operation(&self.Operation) {
 			return Err(format!(
 				"material `{}` names Operation `{}` outside Division `{}`",
+
 				self.Name,
+
 				self.Operation,
+
 				self.Division.Name()
 			));
 		}
@@ -23,6 +27,7 @@ impl Material {
 		if self.Input.is_empty() || self.Output.is_empty() {
 			return Err(format!(
 				"material `{}` must name its input and output kinds",
+
 				self.Name
 			));
 		}
@@ -32,4 +37,5 @@ impl Material {
 }
 
 use super::Struct as Material;
+
 use crate::Vocabulary::Catalogue::Division::Enum as Division;

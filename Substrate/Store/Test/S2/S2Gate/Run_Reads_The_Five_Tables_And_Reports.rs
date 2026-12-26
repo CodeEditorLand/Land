@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("s2-gate");
 
 	S2::Family::Shape::Write(&At, &S2::Family::Shape::Defaults()).unwrap();
@@ -38,6 +39,7 @@ fn Fn() {
 
 	assert!(
 		Issues.iter().any(|Each| Each.contains("S2Sequence/Missing")),
+
 		"the broken invocation is reported: {Issues:?}"
 	);
 

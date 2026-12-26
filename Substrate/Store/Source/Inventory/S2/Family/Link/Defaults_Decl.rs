@@ -2,6 +2,7 @@
 
 /// The stored seed link: the boot program file to its control-flow template.
 pub(super) fn Fn() -> Vec<Type> {
+
 	let mut Row = Type {
 		Digest:String::new(),
 

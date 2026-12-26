@@ -9,6 +9,7 @@
 //! - Reads the stored field only.
 
 impl Struct {
+
 	/// The stored zero-based index.
 	pub fn Index(self) -> usize { self.0 }
 }

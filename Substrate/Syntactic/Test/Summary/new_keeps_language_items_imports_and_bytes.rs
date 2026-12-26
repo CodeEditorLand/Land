@@ -2,12 +2,14 @@
 
 #[test]
 fn Fn() {
+
 	let Items = vec![
 		Summary::Item::Struct {
 			Kind:String::from("struct"),
 
 			Name:String::from("Beta"),
 		},
+
 		Summary::Item::Struct {
 			Kind:String::from("fn"),
 

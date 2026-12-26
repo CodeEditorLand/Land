@@ -6,6 +6,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	Edits:Vec<(usize, usize, String)>,
 ) -> Result<String, String> {
+
 	let mut Sorted = Edits;
 
 	Sorted.sort_by_key(|Each| Each.0);

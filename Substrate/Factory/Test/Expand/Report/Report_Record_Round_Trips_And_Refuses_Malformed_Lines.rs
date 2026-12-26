@@ -7,14 +7,22 @@
 
 #[test]
 fn Fn() {
+
 	let One = Report::Record::Struct::New(
 		Word::Expanded,
+
 		"Texted",
+
 		3,
+
 		"Source/Library.rs:1:1",
+
 		"Out/Library.rs:1:1",
+
 		"Provider",
+
 		"in",
+
 		"out",
 	);
 
@@ -53,6 +61,7 @@ fn Fn() {
 		Report::Record::Struct::Parse(
 			"expanded\tTexted\t3\there\tthere\torigin\tin"
 		),
+
 		None
 	);
 
@@ -60,6 +69,7 @@ fn Fn() {
 		Report::Record::Struct::Parse(
 			"expanded\tTexted\t3\there\tthere\torigin\tin\tout\textra"
 		),
+
 		None
 	);
 
@@ -68,6 +78,7 @@ fn Fn() {
 		Report::Record::Struct::Parse(
 			"bogus\tTexted\t3\there\tthere\torigin\tin\tout"
 		),
+
 		None
 	);
 
@@ -75,6 +86,7 @@ fn Fn() {
 		Report::Record::Struct::Parse(
 			"expanded\tTexted\tx\there\tthere\torigin\tin\tout"
 		),
+
 		None
 	);
 
@@ -82,6 +94,7 @@ fn Fn() {
 		Report::Record::Struct::Parse(
 			"expanded\tTexted\t70000\there\tthere\torigin\tin\tout"
 		),
+
 		None
 	);
 
@@ -90,6 +103,7 @@ fn Fn() {
 		Report::Record::Struct::Parse(
 			"expanded\t\t3\there\tthere\torigin\tin\tout"
 		),
+
 		None
 	);
 
@@ -97,17 +111,25 @@ fn Fn() {
 		Report::Record::Struct::Parse(
 			"expanded\tTexted\t3\t\tthere\torigin\tin\tout"
 		),
+
 		None
 	);
 
 	let No_Shape = Report::Record::Struct::New(
 		Word::Expanded,
+
 		"",
+
 		0,
+
 		"Here.rs:1:1",
+
 		"",
+
 		"",
+
 		"in",
+
 		"out",
 	);
 
@@ -117,12 +139,19 @@ fn Fn() {
 
 	let No_Here = Report::Record::Struct::New(
 		Word::Expanded,
+
 		"Shape",
+
 		0,
+
 		"",
+
 		"",
+
 		"",
+
 		"in",
+
 		"out",
 	);
 
@@ -134,4 +163,5 @@ fn Fn() {
 }
 
 use Evidential::Record::Word::Enum::Enum as Word;
+
 use Factory::Report;

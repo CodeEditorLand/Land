@@ -22,13 +22,17 @@ use super::{
 	super::{Completion, Inner, Metrics, Registry},
 	Operations,
 };
+
 use crate::Actor::ProactorHandle;
 
 impl<T, E> Operations<T, E>
 where
 	T: Clone + Send + 'static,
+
 	E: Clone + Send + 'static,
+
 {
+
 	/// Build a runtime that routes completions to `proactor` and admits at
 	/// most `max_in_flight` operations at a time (zero is clamped to one).
 	pub fn new(

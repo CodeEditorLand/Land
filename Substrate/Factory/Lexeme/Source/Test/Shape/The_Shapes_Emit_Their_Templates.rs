@@ -7,12 +7,14 @@
 
 #[test]
 fn Fn() {
+
 	let Texted = Expand(r#"Texted(Param, "commandId", "")"#);
 
 	assert!(Texted.contains(". get (\"commandId\")"), "{Texted}");
 
 	assert!(
 		Texted.contains(". and_then (:: serde_json :: Value :: as_str)"),
+
 		"{Texted}"
 	);
 
@@ -22,6 +24,7 @@ fn Fn() {
 
 	assert!(
 		Digest.contains("from_slice ::<:: serde_json :: Value > (&& Prior)"),
+
 		"{Digest}"
 	);
 
@@ -41,6 +44,7 @@ fn Fn() {
 
 	assert!(
 		Spanned.contains("format ! (\"{}: {}\" , \"label\" , Problem)"),
+
 		"{Spanned}"
 	);
 
@@ -66,6 +70,7 @@ fn Fn() {
 
 	assert!(
 		Texted_List.contains(". map (| Each | Each . to_string ())"),
+
 		"{Texted_List}"
 	);
 
@@ -75,6 +80,7 @@ fn Fn() {
 
 	assert!(
 		Keyed_List.contains(". map (| Each | Each . Key ())"),
+
 		"{Keyed_List}"
 	);
 }

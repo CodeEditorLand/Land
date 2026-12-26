@@ -1,6 +1,7 @@
 //! # Graph::Vocabulary::Port_Kind::Name: Port_Kind::Name
 
 impl Port_Kind {
+
 	/// The variant's declared literal.
 	pub fn Name(&self) -> &'static str {
 		match self {

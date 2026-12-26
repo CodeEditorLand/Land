@@ -1,6 +1,7 @@
 //! # Composite::Material::Provider::Qualification::Digest: Qualification::Digest
 
 impl Qualification {
+
 	/// The qualification's stable digest over its text form.
 	pub fn Digest(&self) -> crate::Foundation::Seal::Digest::Type {
 		crate::Foundation::Seal::Digest_Of::Fn(&self.Text())
@@ -8,6 +9,7 @@ impl Qualification {
 }
 
 use super::Struct as Qualification;
+
 use crate::Foundation::Seal::{
 	Digest::Type as Digest,
 	Digest_Of::Fn as Digest_Of,

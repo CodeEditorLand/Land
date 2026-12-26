@@ -1,6 +1,7 @@
 //! # Spatial::Test::Reflow::Support::SealOf
 
 pub fn Fn(Region:&str) -> u32 {
+
 	Region.bytes().fold(2166136261u32, |Hash, Byte| {
 		(Hash ^ u32::from(Byte)).wrapping_mul(16777619)
 	})

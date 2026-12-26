@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("roundtrip");
 
 	let Store = Fixture.Store();
@@ -19,6 +20,7 @@ fn Fn() {
 	assert_eq!(
 		LibraryStore::Contract::Constraint::Read(&Store)
 			.expect("reads constraints"),
+
 		Rows
 	);
 }

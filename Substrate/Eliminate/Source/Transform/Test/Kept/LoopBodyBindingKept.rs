@@ -4,6 +4,7 @@
 
 #[test]
 fn LoopBodyBindingKept() {
+
 	AssertUnchanged(
 		r#"fn f() {
 			let X = expensive();

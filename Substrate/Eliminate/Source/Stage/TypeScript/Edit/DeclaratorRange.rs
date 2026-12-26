@@ -7,6 +7,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	Span:Span,
 ) -> Option<(usize, usize)> {
+
 	let Bytes = Source.as_bytes();
 
 	let Start = Span.start as usize;
@@ -16,6 +17,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 	let mut After = End;
 
 	while After < Bytes.len() && (Bytes[After] == b' ' || Bytes[After] == b'\t')
+
 	{
 		After += 1;
 	}
@@ -25,7 +27,9 @@ pub(in crate::Stage::TypeScript) fn Fn(
 			After += 1;
 
 			while After < Bytes.len()
+
 				&& (Bytes[After] == b' ' || Bytes[After] == b'\t')
+
 			{
 				After += 1;
 			}
@@ -40,6 +44,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	while Before > 0
 		&& (Bytes[Before - 1] == b' ' || Bytes[Before - 1] == b'\t')
+
 	{
 		Before -= 1;
 	}

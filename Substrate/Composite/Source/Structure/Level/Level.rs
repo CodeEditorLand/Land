@@ -4,6 +4,7 @@
 /// Composite.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Enum {
+
 	/// The shipped application or product.
 	Products,
 

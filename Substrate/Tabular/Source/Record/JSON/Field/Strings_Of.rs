@@ -2,6 +2,7 @@
 
 /// The strings of an array value, empty when not an array.
 pub fn Fn(Value:&Value) -> Vec<String> {
+
 	Value
 		.as_array()
 		.map(|Items| {
@@ -14,7 +15,9 @@ pub fn Fn(Value:&Value) -> Vec<String> {
 }
 
 use bbtree::unsync::BBTreeMap;
+
 use serde::Serialize;
+
 use serde_json::Value;
 
 use crate::Record::JSON::Encode::Text::Fn as Text;

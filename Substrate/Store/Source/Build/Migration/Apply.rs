@@ -14,8 +14,10 @@ pub fn Fn(
 
 	Change:&str,
 ) -> Result<bool, String> {
+
 	S!(Guard(
 		Operational::Migration::Safe::Fn(Change),
+
 		format!("schema change `{Change}` is not on the safe allow-list")
 	));
 
@@ -28,7 +30,9 @@ pub fn Fn(
 
 	crate::Foundation::Family::Write_Metadata::Fn(
 		Store,
+
 		&Tabular::Storage::Table::Metadata_For::Fn(Projection),
+
 		&serde_json::json!({ "Schema": Declared, "Scope": "global" }),
 	)?;
 

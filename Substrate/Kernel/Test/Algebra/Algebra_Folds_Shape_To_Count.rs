@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let F = Count;
 
 	assert_eq!(F.Fold(Shape::Empty), 0);

@@ -3,6 +3,7 @@
 /// A template body or a pipe body.
 #[derive(Debug, Clone)]
 pub enum Enum {
+
 	/// A `quote { ... }` template, outer trivia trimmed.
 	Template(Vec<Piece>),
 

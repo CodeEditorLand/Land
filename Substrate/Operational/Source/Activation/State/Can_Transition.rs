@@ -10,6 +10,7 @@
 //! - A closed transition table.
 
 impl super::Enum {
+
 	/// Whether the transition from `self` to `To` is legal.
 	pub fn Can_Transition(self, To:super::Enum) -> bool {
 		match self {

@@ -14,6 +14,7 @@
 
 #[test]
 fn Fn() {
+
 	let Scratch = Scratch::New("gate");
 
 	let Dir = Scratch.Path();
@@ -66,17 +67,21 @@ fn Fn() {
 
 	assert!(
 		Failure.contains(&Digest_Of(Changed)),
+
 		"names actual digest: {Failure}"
 	);
 
 	assert!(
 		Failure.contains(&Digest_Of(Expected)),
+
 		"names expected digest: {Failure}"
 	);
 
 	assert_ne!(
 		Digest_Of(Changed),
+
 		Digest_Of(Expected),
+
 		"the two digests must differ"
 	);
 
@@ -87,6 +92,7 @@ fn Fn() {
 
 	assert!(
 		!Dir.join("Model").join("Missing.md").exists(),
+
 		"gate must not create a missing projection"
 	);
 }

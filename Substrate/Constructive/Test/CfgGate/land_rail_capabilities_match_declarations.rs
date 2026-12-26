@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let (Root, Files) = All_Product_Files();
 
 	let Declarations_Text =
@@ -20,6 +21,7 @@ fn Fn() {
 
 	assert!(
 		Mut_Missing.is_empty(),
+
 		"{Declarations_Path} is missing capability declaration(s): \
 		 {Mut_Missing:?}"
 	);
@@ -28,6 +30,7 @@ fn Fn() {
 
 	for (File, Name, Line) in Rail_Paths(&Root, &Files) {
 		let Some((_, Feature)) = Declared.iter().find(|(ID, _)| ID == &Name)
+
 		else {
 			Bad.push(format!(
 				"{File}:{Line}: Capability/{Name} is not declared in \
@@ -51,6 +54,7 @@ fn Fn() {
 
 	assert!(
 		Bad.is_empty(),
+
 		"Rail capability paths do not match the declarations: {Bad:#?}"
 	);
 }

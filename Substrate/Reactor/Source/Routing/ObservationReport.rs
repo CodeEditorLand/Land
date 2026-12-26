@@ -5,6 +5,7 @@ use super::SurfaceStats;
 /// Aggregated runtime observations, sorted by surface name.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct ObservationReport {
+
 	/// Cumulative observations recorded, including evicted surfaces.
 	pub total:u64,
 
@@ -28,6 +29,7 @@ pub struct ObservationReport {
 }
 
 impl ObservationReport {
+
 	/// Number of retained surfaces.
 	pub fn len(&self) -> usize { self.surfaces.len() }
 

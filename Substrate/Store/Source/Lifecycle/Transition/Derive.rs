@@ -17,6 +17,7 @@
 
 /// One candidate transition.
 pub struct Row {
+
 	pub From:String,
 
 	pub Event:String,

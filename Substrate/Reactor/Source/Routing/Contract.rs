@@ -5,6 +5,7 @@ use super::Kind;
 /// Behavioural requirements for one surface.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Contract {
+
 	/// Request, notification, event or stream shape.
 	pub kind:Kind,
 
@@ -22,6 +23,7 @@ pub struct Contract {
 }
 
 impl Contract {
+
 	/// A conservative unary request contract.
 	pub const fn Request() -> Self {
 		Self {

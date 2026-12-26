@@ -20,6 +20,7 @@
 //!   no runtime execution.
 
 use Reactor::Codec::{CodecError, MAX_DEPTH, Shape};
+
 use serde_json::{Value, json};
 
 /// Shorthand for an `UnknownNamed` shape.
@@ -30,6 +31,7 @@ fn Num(Text:&str) -> Shape { Shape::LiteralNumber(Text.to_string()) }
 
 /// Shorthand for an object shape from `(name, shape, optional)` triples.
 fn Obj(Fields:Vec<(&str, Shape, bool)>) -> Shape {
+
 	Shape::Object(
 		Fields
 			.into_iter()
@@ -40,11 +42,13 @@ fn Obj(Fields:Vec<(&str, Shape, bool)>) -> Shape {
 
 /// Shorthand for a string path.
 fn Path(Segments:&[&str]) -> Vec<String> {
+
 	Segments.iter().map(|Segment| Segment.to_string()).collect()
 }
 
 /// Parse `Text`, describe it, re-parse the description and require equality.
 fn Round_Trip(Text:&str) -> Shape {
+
 	let Parsed = Shape::Parse(Text);
 
 	let Described = Parsed.Describe();
@@ -53,6 +57,7 @@ fn Round_Trip(Text:&str) -> Shape {
 
 	assert_eq!(
 		Again, Parsed,
+
 		"round trip failed for {Text:?} -> {Described:?}"
 	);
 
@@ -63,11 +68,13 @@ fn Round_Trip(Text:&str) -> Shape {
 
 /// Validate and expect a structured error.
 fn Expect_Err(Shape:&Shape, Value:&Value) -> CodecError {
+
 	Shape.Validate(Value).expect_err("expected validation to fail")
 }
 
 #[test]
 fn Parse_Primitives_Literals_And_Modifiers() {
+
 	assert_eq!(Shape::Parse("any"), Shape::Any);
 
 	assert_eq!(Shape::Parse("unknown"), Shape::Unknown);
@@ -96,16 +103,19 @@ fn Parse_Primitives_Literals_And_Modifiers() {
 	// String literals decode escapes and accept both quote styles.
 	assert_eq!(
 		Shape::Parse("\"file\""),
+
 		Shape::LiteralString("file".to_string())
 	);
 
 	assert_eq!(
 		Shape::Parse("'directory'"),
+
 		Shape::LiteralString("directory".to_string())
 	);
 
 	assert_eq!(
 		Shape::Parse("\"a\\\"b\\\\c\\n\""),
+
 		Shape::LiteralString("a\"b\\c\n".to_string())
 	);
 
@@ -125,16 +135,19 @@ fn Parse_Primitives_Literals_And_Modifiers() {
 	// `readonly` is a modifier on arrays and tuples.
 	assert_eq!(
 		Shape::Parse("readonly string[]"),
+
 		Shape::Array(Box::new(Shape::String))
 	);
 
 	assert_eq!(
 		Shape::Parse("readonly Breakpoint[]"),
+
 		Shape::Array(Box::new(Named("Breakpoint")))
 	);
 
 	assert_eq!(
 		Shape::Parse("readonly [string, number]"),
+
 		Shape::Tuple(vec![Shape::String, Shape::Number])
 	);
 
@@ -147,37 +160,46 @@ fn Parse_Primitives_Literals_And_Modifiers() {
 
 #[test]
 fn Parse_Arrays_Tuples_And_Generics() {
+
 	assert_eq!(Shape::Parse("string[]"), Shape::Array(Box::new(Shape::String)));
 
 	assert_eq!(
 		Shape::Parse("string[][]"),
+
 		Shape::Array(Box::new(Shape::Array(Box::new(Shape::String))))
 	);
 
 	assert_eq!(
 		Shape::Parse("(string | number)[]"),
+
 		Shape::Array(Box::new(Shape::Union(vec![
 			Shape::String,
+
 			Shape::Number
 		])))
 	);
 
 	assert_eq!(
 		Shape::Parse("Array<string | number | boolean>"),
+
 		Shape::Array(Box::new(Shape::Union(vec![
 			Shape::String,
+
 			Shape::Number,
+
 			Shape::Boolean,
 		])))
 	);
 
 	assert_eq!(
 		Shape::Parse("ReadonlyArray<Uri>"),
+
 		Shape::Array(Box::new(Named("Uri")))
 	);
 
 	assert_eq!(
 		Shape::Parse("Promise<void>"),
+
 		Shape::Promise(Box::new(Shape::Void))
 	);
 
@@ -185,6 +207,7 @@ fn Parse_Arrays_Tuples_And_Generics() {
 		Shape::Parse(
 			"Thenable<readonly AuthenticationSessionAccountInformation[]>"
 		),
+
 		Shape::Thenable(Box::new(Shape::Array(Box::new(Named(
 			"AuthenticationSessionAccountInformation"
 		)))))
@@ -192,32 +215,44 @@ fn Parse_Arrays_Tuples_And_Generics() {
 
 	assert_eq!(
 		Shape::Parse("Thenable<string | undefined>"),
+
 		Shape::Thenable(Box::new(Shape::Union(vec![
 			Shape::String,
+
 			Shape::Undefined,
 		])))
 	);
 
 	assert_eq!(
 		Shape::Parse("Record<string, number>"),
+
 		Shape::Record(Box::new(Shape::Number))
 	);
 
 	assert_eq!(
 		Shape::Parse("Record<string, Array<Uri>>"),
+
 		Shape::Record(Box::new(Shape::Array(Box::new(Named("Uri")))))
 	);
 
 	// Utility wrappers and foreign generics stay permissive named shapes.
 	for Text in [
 		"Partial<Options>",
+
 		"Required<Options>",
+
 		"Readonly<Options>",
+
 		"Pick<Options, \"a\" | \"b\">",
+
 		"Omit<Options, \"a\">",
+
 		"Map<string, Array<number>>",
+
 		"Set<Uri>",
+
 		"Event<Uri>",
+
 		"Exclude<string | number, string>",
 	] {
 		let Parsed = Shape::Parse(Text);
@@ -234,13 +269,16 @@ fn Parse_Arrays_Tuples_And_Generics() {
 
 	assert_eq!(
 		Shape::Parse("[string, number]"),
+
 		Shape::Tuple(vec![Shape::String, Shape::Number])
 	);
 
 	assert_eq!(
 		Shape::Parse("[name: string, fileType: 1|2|64]"),
+
 		Shape::Tuple(vec![
 			Shape::String,
+
 			Shape::Union(vec![Num("1"), Num("2"), Num("64")]),
 		])
 	);
@@ -249,16 +287,20 @@ fn Parse_Arrays_Tuples_And_Generics() {
 	// is itself a tuple. (An array of tuples is `[name: string, ...][]`.)
 	assert_eq!(
 		Shape::Parse("[[name: string, fileType: 1|2|64]]"),
+
 		Shape::Tuple(vec![Shape::Tuple(vec![
 			Shape::String,
+
 			Shape::Union(vec![Num("1"), Num("2"), Num("64")]),
 		])])
 	);
 
 	assert_eq!(
 		Shape::Parse("[name: string, fileType: 1|2|64][]"),
+
 		Shape::Array(Box::new(Shape::Tuple(vec![
 			Shape::String,
+
 			Shape::Union(vec![Num("1"), Num("2"), Num("64")]),
 		])))
 	);
@@ -271,36 +313,44 @@ fn Parse_Arrays_Tuples_And_Generics() {
 	// Trailing commas are tolerated.
 	assert_eq!(
 		Shape::Parse("[string, number,]"),
+
 		Shape::Tuple(vec![Shape::String, Shape::Number])
 	);
 }
 
 #[test]
 fn Parse_Unions_Intersections_And_Objects() {
+
 	assert_eq!(
 		Shape::Parse("string | undefined"),
+
 		Shape::Union(vec![Shape::String, Shape::Undefined])
 	);
 
 	// Parenthesized union members flatten.
 	assert_eq!(
 		Shape::Parse("(string | number) | boolean"),
+
 		Shape::Union(vec![Shape::String, Shape::Number, Shape::Boolean])
 	);
 
 	// Intersection binds tighter than union.
 	assert_eq!(
 		Shape::Parse("string | number & boolean"),
+
 		Shape::Union(vec![
 			Shape::String,
+
 			Shape::Intersection(vec![Shape::Number, Shape::Boolean]),
 		])
 	);
 
 	assert_eq!(
 		Shape::Parse("A & { a: string; b?: number }"),
+
 		Shape::Intersection(vec![
 			Named("A"),
+
 			Obj(vec![("a", Shape::String, false), ("b", Shape::Number, true),]),
 		])
 	);
@@ -308,19 +358,25 @@ fn Parse_Unions_Intersections_And_Objects() {
 	// Object literals: required, optional, nested, quoted keys and records.
 	assert_eq!(
 		Shape::Parse("{ a: string; b?: number }"),
+
 		Obj(vec![("a", Shape::String, false), ("b", Shape::Number, true),])
 	);
 
 	assert_eq!(
 		Shape::Parse("{ a: string; nested: { c: boolean; d: string[] } }"),
+
 		Obj(vec![
 			("a", Shape::String, false),
+
 			(
 				"nested",
+
 				Obj(vec![
 					("c", Shape::Boolean, false),
+
 					("d", Shape::Array(Box::new(Shape::String)), false),
 				]),
+
 				false,
 			),
 		])
@@ -330,23 +386,29 @@ fn Parse_Unions_Intersections_And_Objects() {
 		Shape::Parse(
 			"{ \"quoted-key\": string; 'single': number; ok: boolean }"
 		),
+
 		Obj(vec![
 			("quoted-key", Shape::String, false),
+
 			("single", Shape::Number, false),
+
 			("ok", Shape::Boolean, false),
 		])
 	);
 
 	assert_eq!(
 		Shape::Parse("{ [key: string]: number }"),
+
 		Shape::Record(Box::new(Shape::Number))
 	);
 
 	// Fields plus an index signature validate both parts.
 	assert_eq!(
 		Shape::Parse("{ a: string; [key: string]: unknown }"),
+
 		Shape::Intersection(vec![
 			Obj(vec![("a", Shape::String, false)]),
+
 			Shape::Record(Box::new(Shape::Unknown)),
 		])
 	);
@@ -354,12 +416,16 @@ fn Parse_Unions_Intersections_And_Objects() {
 	// Method signatures become function-valued fields.
 	assert_eq!(
 		Shape::Parse("{ run(a: string, b?: number): boolean }"),
+
 		Obj(vec![(
 			"run",
+
 			Shape::Function(
 				vec![Shape::String, Shape::Number],
+
 				Box::new(Shape::Boolean),
 			),
+
 			false,
 		)])
 	);
@@ -369,23 +435,29 @@ fn Parse_Unions_Intersections_And_Objects() {
 		Shape::Parse(
 			"{ /** doc with , and ; */ a: string; // line comment\n b: number, c: boolean }"
 		),
+
 		Obj(vec![
 			("a", Shape::String, false),
+
 			("b", Shape::Number, false),
+
 			("c", Shape::Boolean, false),
 		])
 	);
 
 	assert_eq!(
 		Shape::Parse("{ a: string\n b: number }"),
+
 		Obj(vec![("a", Shape::String, false), ("b", Shape::Number, false),])
 	);
 
 	// A newline continuing a union does not split the member.
 	assert_eq!(
 		Shape::Parse("{ a: string |\n number; b: boolean }"),
+
 		Obj(vec![
 			("a", Shape::Union(vec![Shape::String, Shape::Number]), false),
+
 			("b", Shape::Boolean, false),
 		])
 	);
@@ -395,14 +467,19 @@ fn Parse_Unions_Intersections_And_Objects() {
 		Shape::Parse(
 			"AuthenticationGetSessionOptions & { /** */createIfNone: true | AuthenticationGetSessionPresentationOptions }"
 		),
+
 		Shape::Intersection(vec![
 			Named("AuthenticationGetSessionOptions"),
+
 			Obj(vec![(
 				"createIfNone",
+
 				Shape::Union(vec![
 					Shape::LiteralBoolean(true),
+
 					Named("AuthenticationGetSessionPresentationOptions"),
 				]),
+
 				false,
 			)]),
 		])
@@ -411,8 +488,11 @@ fn Parse_Unions_Intersections_And_Objects() {
 	// Mapped types, call signatures and construct signatures stay permissive.
 	for Text in [
 		"{ [K in keyof T]: T[K] }",
+
 		"{ (value: string): number }",
+
 		"{ new (value: string): Foo }",
+
 		"{ get value(): string }",
 	] {
 		let Parsed = Shape::Parse(Text);
@@ -423,18 +503,23 @@ fn Parse_Unions_Intersections_And_Objects() {
 
 #[test]
 fn Parse_Functions_And_Named_References() {
+
 	assert_eq!(
 		Shape::Parse("(a: string, b?: number) => void"),
+
 		Shape::Function(
 			vec![Shape::String, Shape::Number],
+
 			Box::new(Shape::Void),
 		)
 	);
 
 	assert_eq!(
 		Shape::Parse("(...args: any[]) => any"),
+
 		Shape::Function(
 			vec![Shape::Array(Box::new(Shape::Any))],
+
 			Box::new(Shape::Any),
 		)
 	);
@@ -442,10 +527,13 @@ fn Parse_Functions_And_Named_References() {
 	// A function's return type includes the whole trailing union.
 	assert_eq!(
 		Shape::Parse("(a: string) => void | Thenable<void>"),
+
 		Shape::Function(
 			vec![Shape::String],
+
 			Box::new(Shape::Union(vec![
 				Shape::Void,
+
 				Shape::Thenable(Box::new(Shape::Void)),
 			])),
 		)
@@ -455,14 +543,19 @@ fn Parse_Functions_And_Named_References() {
 		Shape::Parse(
 			"(cells: NotebookCell[], notebook: NotebookDocument, controller: NotebookController) => void | Thenable<void>"
 		),
+
 		Shape::Function(
 			vec![
 				Shape::Array(Box::new(Named("NotebookCell"))),
+
 				Named("NotebookDocument"),
+
 				Named("NotebookController"),
 			],
+
 			Box::new(Shape::Union(vec![
 				Shape::Void,
+
 				Shape::Thenable(Box::new(Shape::Void)),
 			])),
 		)
@@ -472,12 +565,16 @@ fn Parse_Functions_And_Named_References() {
 		Shape::Parse(
 			"(textEditor: TextEditor, edit: TextEditorEdit, ...args: any[]) => void"
 		),
+
 		Shape::Function(
 			vec![
 				Named("TextEditor"),
+
 				Named("TextEditorEdit"),
+
 				Shape::Array(Box::new(Shape::Any)),
 			],
+
 			Box::new(Shape::Void),
 		)
 	);
@@ -485,8 +582,10 @@ fn Parse_Functions_And_Named_References() {
 	// A generic function type strips its type parameter list.
 	assert_eq!(
 		Shape::Parse("<T>(value: T) => Promise<T>"),
+
 		Shape::Function(
 			vec![Named("T")],
+
 			Box::new(Shape::Promise(Box::new(Named("T")))),
 		)
 	);
@@ -494,16 +593,20 @@ fn Parse_Functions_And_Named_References() {
 	// A function type inside a union or array stays parenthesized.
 	assert_eq!(
 		Shape::Parse("string | ((a: number) => void)"),
+
 		Shape::Union(vec![
 			Shape::String,
+
 			Shape::Function(vec![Shape::Number], Box::new(Shape::Void)),
 		])
 	);
 
 	assert_eq!(
 		Shape::Parse("((a: string) => void)[]"),
+
 		Shape::Array(Box::new(Shape::Function(
 			vec![Shape::String],
+
 			Box::new(Shape::Void),
 		)))
 	);
@@ -511,6 +614,7 @@ fn Parse_Functions_And_Named_References() {
 	// Constructor types reuse the function parameter syntax.
 	assert_eq!(
 		Shape::Parse("new (a: string) => Foo"),
+
 		Shape::Function(vec![Shape::String], Box::new(Named("Foo")))
 	);
 
@@ -525,17 +629,24 @@ fn Parse_Functions_And_Named_References() {
 
 	assert_eq!(
 		Shape::Parse("Map<string, number>"),
+
 		Named("Map<string, number>")
 	);
 
 	// Type operators and template literals stay permissive.
 	for Text in [
 		"keyof T",
+
 		"typeof value",
+
 		"`prefix-${string}`",
+
 		"T extends U ? X : Y",
+
 		"object",
+
 		"symbol",
+
 		"bigint",
 	] {
 		let Parsed = Shape::Parse(Text);
@@ -550,61 +661,116 @@ fn Parse_Functions_And_Named_References() {
 
 #[test]
 fn Parse_Malformed_Input_Never_Panics() {
+
 	for Text in [
 		"",
+
 		"   ",
+
 		"|",
+
 		"&",
+
 		"||",
+
 		"(",
+
 		")",
+
 		"(string",
+
 		"string)",
+
 		"(string) trailing",
+
 		"(((",
+
 		"{",
+
 		"}",
+
 		"{ a: string",
+
 		"{ a: }",
+
 		"{ : string }",
+
 		"[",
+
 		"]",
+
 		"[string",
+
 		"[string,,]",
+
 		"Foo<",
+
 		"Foo<Bar",
+
 		"Foo<Bar>>",
+
 		"Foo<Bar>)",
+
 		"Array<>",
+
 		"Record<string>",
+
 		"Record<string, number, boolean>",
+
 		"Foo<Bar, >",
+
 		"\"unterminated",
+
 		"'unterminated",
+
 		"`unterminated",
+
 		"(a: string => void",
+
 		"(a: string) =>",
+
 		"=>",
+
 		"string =>",
+
 		"123abc",
+
 		"1.",
+
 		"1e",
+
 		"1e+",
+
 		"-",
+
 		"--1",
+
 		"a b",
+
 		"a..b",
+
 		".a",
+
 		"a.",
+
 		"\"\"\"",
+
 		"{ a: string; [key: string]: }",
+
 		"{ [K in keyof T]: }",
+
 		"[...string[]",
+
 		"readonly",
+
 		"keyof",
+
 		"typeof",
+
 		"abstract new (a: string) => Foo",
+
 		"***",
+
 		"???",
 	] {
 		let Parsed = Shape::Parse(Text);
@@ -647,6 +813,7 @@ fn Parse_Malformed_Input_Never_Panics() {
 
 	assert_eq!(
 		Shape::Parse("(a: string) =>"),
+
 		Shape::Function(vec![Shape::String], Box::new(Shape::Unknown))
 	);
 
@@ -661,6 +828,7 @@ fn Parse_Malformed_Input_Never_Panics() {
 
 #[test]
 fn Parse_Deep_Nesting_Is_Capped_And_Never_Panics() {
+
 	let Deep_Parens = format!("{}string{}", "(".repeat(500), ")".repeat(500));
 
 	assert_eq!(Shape::Parse(&Deep_Parens), Shape::Unknown);
@@ -724,6 +892,7 @@ fn Parse_Deep_Nesting_Is_Capped_And_Never_Panics() {
 
 #[test]
 fn Validate_Primitives_And_Literals() {
+
 	assert!(Shape::Any.Validate(&json!(null)).is_ok());
 
 	assert!(Shape::Any.Validate(&json!({"a": 1})).is_ok());
@@ -761,6 +930,7 @@ fn Validate_Primitives_And_Literals() {
 
 	assert_eq!(
 		Expect_Err(&Shape::String, &json!(1)).path,
+
 		Vec::<String>::new()
 	);
 
@@ -817,6 +987,7 @@ fn Validate_Primitives_And_Literals() {
 
 #[test]
 fn Validate_Arrays_Tuples_Unions_And_Intersections() {
+
 	let Strings = Shape::Parse("string[]");
 
 	assert!(Strings.Validate(&json!([])).is_ok());
@@ -943,6 +1114,7 @@ fn Validate_Arrays_Tuples_Unions_And_Intersections() {
 
 #[test]
 fn Validate_Objects_And_Records() {
+
 	let Options = Shape::Parse("{ a: string; b?: number }");
 
 	assert!(Options.Validate(&json!({"a": "x"})).is_ok());
@@ -1000,6 +1172,7 @@ fn Validate_Objects_And_Records() {
 
 	assert_eq!(
 		Error.to_string(),
+
 		"at outer.inner.value: expected number, got \"x\": expected number"
 	);
 
@@ -1059,27 +1232,44 @@ fn Validate_Objects_And_Records() {
 
 #[test]
 fn Validate_Metadata_Only_Shapes_Accept_Any_Json() {
+
 	let Permissive = [
 		Shape::Any,
+
 		Shape::Unknown,
+
 		Shape::Disposable,
+
 		Named("Uri"),
+
 		Named("Partial<Options>"),
+
 		Shape::Function(vec![Shape::String], Box::new(Shape::Void)),
+
 		Shape::Thenable(Box::new(Shape::String)),
+
 		Shape::Promise(Box::new(Shape::Array(Box::new(Shape::Number)))),
 	];
 
 	let Values = [
 		json!(null),
+
 		json!(true),
+
 		json!(false),
+
 		json!(0),
+
 		json!(1.5),
+
 		json!("text"),
+
 		json!([]),
+
 		json!([1, 2, 3]),
+
 		json!({}),
+
 		json!({"any": ["thing", null]}),
 	];
 
@@ -1087,6 +1277,7 @@ fn Validate_Metadata_Only_Shapes_Accept_Any_Json() {
 		for Value in &Values {
 			assert!(
 				Shape.Validate(Value).is_ok(),
+
 				"shape {Shape} rejected {Value}"
 			);
 
@@ -1102,6 +1293,7 @@ fn Validate_Metadata_Only_Shapes_Accept_Any_Json() {
 
 #[test]
 fn Validate_At_Prefixes_Paths_And_Errors_Are_Deterministic() {
+
 	let Shape = Shape::Parse("{ name: string; tags?: string[] }");
 
 	let Prefix = Path(&["args", "[0]"]);
@@ -1118,6 +1310,7 @@ fn Validate_At_Prefixes_Paths_And_Errors_Are_Deterministic() {
 
 	assert_eq!(
 		Error.to_string(),
+
 		"at args[0].name: expected string, got 1: expected string"
 	);
 
@@ -1145,6 +1338,7 @@ fn Validate_At_Prefixes_Paths_And_Errors_Are_Deterministic() {
 
 	assert_eq!(
 		Root.to_string(),
+
 		"at $: expected string, got 1: expected string"
 	);
 
@@ -1169,6 +1363,7 @@ fn Validate_At_Prefixes_Paths_And_Errors_Are_Deterministic() {
 
 #[test]
 fn Describe_Is_Stable_And_Round_Trips() {
+
 	assert_eq!(Shape::String.Describe(), "string");
 
 	assert_eq!(Shape::Never.Describe(), "never");
@@ -1177,113 +1372,184 @@ fn Describe_Is_Stable_And_Round_Trips() {
 
 	assert_eq!(
 		Shape::Parse("Array<string | number>").Describe(),
+
 		"(string | number)[]"
 	);
 
 	assert_eq!(
 		Shape::Parse("{ a: string; b?: number }").Describe(),
+
 		"{ a: string; b?: number }"
 	);
 
 	assert_eq!(
 		Shape::Parse("{ [key: string]: number }").Describe(),
+
 		"{ [key: string]: number }"
 	);
 
 	assert_eq!(
 		Shape::Parse("(a: string, b?: number) => void").Describe(),
+
 		"(arg0: string, arg1: number) => void"
 	);
 
 	assert_eq!(
 		Shape::Parse("Thenable<readonly Uri[]>").Describe(),
+
 		"Thenable<Uri[]>"
 	);
 
 	assert_eq!(
 		Shape::Parse("Record<string, Uri>").Describe(),
+
 		"{ [key: string]: Uri }"
 	);
 
 	assert_eq!(
 		Shape::Parse("{ a: string; [key: string]: unknown }").Describe(),
+
 		"{ a: string } & { [key: string]: unknown }"
 	);
 
 	assert_eq!(
 		Shape::Parse("\"file\" | 'directory'").Describe(),
+
 		"\"file\" | \"directory\""
 	);
 
 	assert_eq!(
 		Shape::Parse("{ \"quoted-key\": string }").Describe(),
+
 		"{ \"quoted-key\": string }"
 	);
 
 	// Round-trip a broad sample of real-world and synthetic type texts.
 	for Text in [
 		"any",
+
 		"unknown",
+
 		"never",
+
 		"null",
+
 		"undefined",
+
 		"void",
+
 		"boolean",
+
 		"number",
+
 		"string",
+
 		"42",
+
 		"-1.5",
+
 		"true",
+
 		"false",
+
 		"\"file\"",
+
 		"Uri",
+
 		"T",
+
 		"Foo.Bar",
+
 		"Disposable",
+
 		"string[]",
+
 		"string[][]",
+
 		"(string | number)[]",
+
 		"Array<string | number | boolean>",
+
 		"ReadonlyArray<Uri>",
+
 		"readonly AuthenticationSessionAccountInformation[]",
+
 		"Thenable<readonly AuthenticationSessionAccountInformation[]>",
+
 		"Thenable<string | undefined>",
+
 		"Promise<void>",
+
 		"Promise<Array<Uri>>",
+
 		"Record<string, number>",
+
 		"Partial<Options>",
+
 		"Pick<Options, \"a\" | \"b\">",
+
 		"Map<string, Array<number>>",
+
 		"Event<Uri>",
+
 		"string | undefined",
+
 		"A & B & C",
+
 		"(string | number) | boolean",
+
 		"string | number & boolean",
+
 		"[string, number]",
+
 		"[]",
+
 		"[name: string, fileType: 1|2|64]",
+
 		"[[name: string, fileType: 1|2|64]]",
+
 		"{ a: string; b?: number }",
+
 		"{ a: string; nested: { c: boolean; d: string[] } }",
+
 		"{ \"quoted-key\": string; 'single': number }",
+
 		"{ [key: string]: number }",
+
 		"{ a: string; [key: string]: unknown }",
+
 		"{ run(a: string, b?: number): boolean }",
+
 		"AuthenticationGetSessionOptions & { /** */createIfNone: true | AuthenticationGetSessionPresentationOptions }",
+
 		"(a: string, b?: number) => void",
+
 		"(...args: any[]) => any",
+
 		"(a: string) => void | Thenable<void>",
+
 		"(cells: NotebookCell[], notebook: NotebookDocument, controller: NotebookController) => void | Thenable<void>",
+
 		"(textEditor: TextEditor, edit: TextEditorEdit, ...args: any[]) => void",
+
 		"<T>(value: T) => Promise<T>",
+
 		"((a: string) => void)[]",
+
 		"string | ((a: number) => void)",
+
 		"new (a: string) => Foo",
+
 		"keyof T",
+
 		"typeof value",
+
 		"`prefix-${string}`",
+
 		"T extends U ? X : Y",
+
 		"{ \"buffer\": base64 string }",
+
 		"{ \"$mid\": 1, \"scheme\": \"file\", \"authority\": string, \"path\": string, \"query\": \"\", \"fragment\": \"\" }",
 	] {
 		let _ = Round_Trip(Text);
@@ -1299,6 +1565,7 @@ fn Describe_Is_Stable_And_Round_Trips() {
 
 #[test]
 fn Analyze_Counts_Unknowns_And_Named_References() {
+
 	assert_eq!(Shape::String.Unknown_Count(), 0);
 
 	assert_eq!(Shape::String.Named_Ref_Count(), 0);
@@ -1324,6 +1591,7 @@ fn Analyze_Counts_Unknowns_And_Named_References() {
 
 	assert_eq!(
 		Nested.Named_Refs(),
+
 		vec!["MissingThing".to_string(), "Uri".to_string()]
 	);
 
@@ -1335,6 +1603,7 @@ fn Analyze_Counts_Unknowns_And_Named_References() {
 
 	assert_eq!(
 		Mixed.Named_Refs(),
+
 		vec!["Partial<Foo>".to_string(), "Uri".to_string()]
 	);
 
@@ -1347,6 +1616,7 @@ fn Analyze_Counts_Unknowns_And_Named_References() {
 
 	assert_eq!(
 		Function.Named_Refs(),
+
 		vec!["Missing".to_string(), "Uri".to_string()]
 	);
 

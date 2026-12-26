@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Same = Delta::Between(1, 1);
 
 	assert!(Same.Is_Unchanged());

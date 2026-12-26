@@ -7,11 +7,14 @@
 
 #[test]
 fn Fn() {
+
 	let (Compositions, Capabilities) = Row();
 
 	let Error = LibraryStore::Contract::Selection::Derive::Fn(
 		&Wanted("Server", &["DocumentService"], &[]),
+
 		&Compositions,
+
 		&Capabilities,
 	)
 	.expect_err("both compositions provide DocumentService");

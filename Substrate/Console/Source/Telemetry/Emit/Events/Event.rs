@@ -4,6 +4,7 @@
 /// Element/tier. Same pipe and payload as `Span_Gated`; `Tier` names the
 /// service and scope.
 pub fn Fn(Name:&str, Tier:&str, Attributes:&[(&str, &str)]) {
+
 	Event_Gated(Name, Tier, Attributes, false);
 }
 

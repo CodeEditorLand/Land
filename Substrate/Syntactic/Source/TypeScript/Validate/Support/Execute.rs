@@ -8,6 +8,7 @@ pub(in crate::TypeScript::Validate) fn Fn(
 
 	FS:Arc<dyn FS>,
 ) -> Report {
+
 	let _Guard = COMPILER_LOCK.lock().unwrap_or_else(|Each| Each.into_inner());
 
 	let Sys:&'static Capture = Box::leak(Box::new(Capture::New(Cwd, FS)));
@@ -55,12 +56,16 @@ use std::{
 };
 
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;
+
 use tsrs_core::P;
+
 use tsrs_diagnostics::Category;
+
 use tsrs_execute::{
 	execute,
 	tsc::{ReadWriteCloser, System},
 };
+
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
 use crate::TypeScript::Validate::{

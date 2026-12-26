@@ -19,11 +19,13 @@
 //!   parity or runtime availability.
 
 use crate::Routing::Kind;
+
 use super::{Mechanism, Plane, ReturnKind, Schema};
 
 /// Deterministic counts over one `Schema`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SchemaSummary {
+
 	/// Number of descriptors in the schema.
 	pub total:usize,
 
@@ -50,6 +52,7 @@ pub struct SchemaSummary {
 }
 
 impl SchemaSummary {
+
 	/// Count a schema's descriptors in deterministic order.
 	pub fn Build(Schema:&Schema) -> Self {
 		let mut By_Plane:Vec<(Plane, usize)> =
@@ -74,6 +77,7 @@ impl SchemaSummary {
 			if let Some(Slot) = By_Plane
 				.iter_mut()
 				.find(|(Plane, _)| *Plane == Descriptor.plane)
+
 			{
 				Slot.1 += 1;
 			}
@@ -81,6 +85,7 @@ impl SchemaSummary {
 			if let Some(Slot) = By_Mechanism
 				.iter_mut()
 				.find(|(Mechanism, _)| *Mechanism == Descriptor.mechanism)
+
 			{
 				Slot.1 += 1;
 			}

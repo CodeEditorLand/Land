@@ -7,8 +7,10 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		Expand_Pipeline(r#"Param |> Texted("commandId", "")"#),
+
 		Expand(r#"Texted(Param, "commandId", "")"#)
 	);
 }

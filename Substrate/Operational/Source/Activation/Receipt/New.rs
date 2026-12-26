@@ -9,6 +9,7 @@
 //! - Copies the evidence into an owned `String`.
 
 impl super::Struct {
+
 	/// Build a receipt.
 	pub fn New(
 		Invocation:super::super::Invocation::Struct,

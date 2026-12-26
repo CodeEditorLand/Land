@@ -8,6 +8,7 @@ pub fn Fn(
 
 	Rows:&[Projection_Requirement::Type],
 ) -> String {
+
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -23,9 +24,13 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
+
 		"Requirement",
+
 		Revision,
+
 		&["Id", "Subject", "Predicate", "Status", "Gate"],
+
 		&Table,
 	)
 }

@@ -8,6 +8,7 @@ pub(super) fn Fn(
 
 	Into:&mut Vec<std::path::PathBuf>,
 ) -> Result<(), String> {
+
 	for Each in std::fs::read_dir(One)
 		.map_err(|Problem| format!("{}: {Problem}", One.display()))?
 	{

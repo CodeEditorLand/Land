@@ -7,5 +7,6 @@
 
 /// Whether the compacted output contains the compacted needle.
 pub fn Fn(Out:&str, Needle:&str) -> bool {
+
 	super::Compact::Fn(Out).contains(&super::Compact::Fn(Needle))
 }

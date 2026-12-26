@@ -8,9 +8,11 @@ pub fn Fn(
 
 	To:&Type,
 ) -> Result<crate::Interface::Host::Dispersion::Substitution::Type, String> {
+
 	if From.Contract != To.Contract {
 		return Err(format!(
 			"template `{}` contract `{}` != `{}` contract `{}`",
+
 			To.ID, To.Contract, From.ID, From.Contract
 		));
 	}
@@ -24,9 +26,12 @@ pub fn Fn(
 
 	S!(Guard(
 		Missing.is_empty(),
+
 		format!(
 			"template `{}` does not bind ports: {}",
+
 			To.ID,
+
 			Missing.join(", ")
 		)
 	));

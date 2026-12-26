@@ -1,6 +1,7 @@
 //! # Composite::Structure::Proposal::Proposal::Text: Proposal::Text
 
 impl Proposal {
+
 	/// The proposal's canonical text.
 	pub fn Text(&self) -> String {
 		let mut Lines:Vec<String> =
@@ -45,6 +46,7 @@ impl Proposal {
 }
 
 use super::Struct as Proposal;
+
 use crate::{
 	Structure::Atlas::Node::Struct as Node,
 	Vocabulary::{

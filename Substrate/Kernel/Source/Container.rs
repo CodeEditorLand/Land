@@ -31,6 +31,7 @@ pub mod Take;
 /// A container holding zero or one owned value.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Enum<T> {
+
 	Empty(),
 
 	Full(T),

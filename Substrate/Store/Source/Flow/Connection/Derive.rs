@@ -7,6 +7,7 @@
 /// emitted, so the derived graph is acyclic. Existing rows win; the result is
 /// sorted by `ID`.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
+
 	let Stored = crate::Flow::Reducer::Read(Store)?;
 
 	let Reducers = if Stored.is_empty() {
@@ -22,6 +23,7 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let Rank = |ID:&str| -> usize {
 		S!(Take_Some_Or(Cascade.iter().position(|Each| Each == ID), At, {
 			Cascade.len()
+
 				+ Defaults
 					.iter()
 					.position(|Each| Each.ID == ID)

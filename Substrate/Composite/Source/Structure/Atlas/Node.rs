@@ -3,6 +3,7 @@
 /// One node of the atlas.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
+
 	/// Stable identity, usually a path such as `Element/Exchange`.
 	pub ID:String,
 

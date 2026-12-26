@@ -4,6 +4,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_unchanged(
 		r#"fn f() {
             let X = Stack.is_empty();

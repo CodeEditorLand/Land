@@ -10,6 +10,7 @@
 //! - Counts drops only; draining does not reset it.
 
 impl super::Struct {
+
 	/// Number of entries dropped because the ring was full.
 	pub fn Dropped_Count(&self) -> usize { self.Dropped }
 }

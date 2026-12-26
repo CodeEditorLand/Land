@@ -1,6 +1,7 @@
 //! # Lexical::Declare::Cursor::Peek_Ident: Peek_Ident
 
 impl<'a> super::Struct<'a> {
+
 	/// The next piece when it is an identifier, with its spelling.
 	pub fn Peek_Ident(&mut self) -> Option<&'a str> {
 		match self.Peek()? {

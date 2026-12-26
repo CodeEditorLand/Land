@@ -3,6 +3,7 @@
 //! `Rows: { ... }` blocks and mark their pattern tokens as table-owned.
 
 pub fn Fn(Tokens:&[Token]) -> (Vec<(String, usize)>, Vec<bool>) {
+
 	let mut Rows = Vec::new();
 
 	let mut Marked = vec![false; Tokens.len()];
@@ -13,6 +14,7 @@ pub fn Fn(Tokens:&[Token]) -> (Vec<(String, usize)>, Vec<bool>) {
 		if !(Tokens[i].Kind == Kind::Ident
 			&& matches!(
 				Tokens[i].Text.as_str(),
+
 				"Lookup" | "Trigger" | "Routes" | "Keyed"
 			)
 			&& i + 2 < Tokens.len()
@@ -20,6 +22,7 @@ pub fn Fn(Tokens:&[Token]) -> (Vec<(String, usize)>, Vec<bool>) {
 			&& Tokens[i + 1].Text == "!"
 			&& Tokens[i + 2].Kind == Kind::Punct
 			&& matches!(Tokens[i + 2].Text.as_str(), "{" | "(" | "["))
+
 		{
 			i += 1;
 
@@ -51,10 +54,15 @@ pub fn Fn(Tokens:&[Token]) -> (Vec<(String, usize)>, Vec<bool>) {
 				if let Some(Rows_Close) = Matching_Close(Tokens, Rows_Open) {
 					Collect_Rows(
 						Tokens,
+
 						&Macro_Name,
+
 						Rows_Open + 1,
+
 						Rows_Close,
+
 						&mut Rows,
+
 						&mut Marked,
 					);
 				}

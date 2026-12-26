@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Out = Run("function Double(A: number): number {\n	return A * 2;\n}\nconst Out = Double(3);\n").expect("inlined");
 
 	assert!(!Out.contains("function Double"), "declaration kept: {Out}");

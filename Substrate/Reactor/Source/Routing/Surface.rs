@@ -5,6 +5,7 @@ use super::{Candidate, Contract, Fidelity};
 /// A named VS Code surface and the routes that can serve it.
 #[derive(Clone, Debug)]
 pub struct Surface {
+
 	/// Canonical method, wire or event name.
 	pub name:&'static str,
 
@@ -22,6 +23,7 @@ pub struct Surface {
 }
 
 impl Surface {
+
 	/// Build a surface with the default `Equivalent` parity requirement.
 	pub fn new(
 		name:&'static str,

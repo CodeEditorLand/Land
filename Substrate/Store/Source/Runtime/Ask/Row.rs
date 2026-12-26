@@ -5,10 +5,12 @@
 /// The one parse of the artefact table: `Ask::Fn` and `Snapshot::Load` both
 /// call it, so a record cannot mean two things to two readers.
 pub fn Fn(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
+
 	// An absent table and an empty table are the same answer: nothing
 	// published, which `Row::Bytes` already answers with an empty list.
 	let Row = Tabular::Storage::Row::Bytes::Fn(
 		Read,
+
 		Table::Structure::Record::Artefact::Const,
 	)?;
 
@@ -29,8 +31,11 @@ pub fn Fn(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
 			if Schema != crate::Runtime::Publish::SCHEMA::Const {
 				return Err(format!(
 					"artefact `{}` carries schema `{}`, this build writes `{}`",
+
 					Key,
+
 					Schema,
+
 					crate::Runtime::Publish::SCHEMA::Const
 				));
 			}
@@ -40,6 +45,7 @@ pub fn Fn(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
 			if Element.is_empty() {
 				return Err(format!(
 					"artefact `{}` does not name its element",
+
 					Key
 				));
 			}

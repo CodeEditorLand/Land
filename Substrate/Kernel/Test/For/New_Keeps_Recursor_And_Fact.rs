@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let One = For::New(Double, 3u32);
 
 	assert_eq!(One.Recursor, Double);

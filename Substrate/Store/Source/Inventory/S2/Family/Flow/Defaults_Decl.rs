@@ -2,6 +2,7 @@
 
 /// The stored seed flow: the boot `Advance` sequence owned by Rest.
 pub(super) fn Fn() -> Vec<Type> {
+
 	let Root = Spatial::Cell::Address::Key::Fn(1u64 << 60);
 
 	let mut Row = Type {

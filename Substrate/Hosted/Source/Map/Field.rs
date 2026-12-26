@@ -12,6 +12,7 @@
 
 /// A string row field.
 pub fn Fn<'a>(Row:&'a Value, Key:&str) -> Option<&'a str> {
+
 	Row.get(Key).and_then(|Item| Item.as_str())
 }
 

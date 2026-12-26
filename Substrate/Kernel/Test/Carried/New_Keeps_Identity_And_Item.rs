@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let One = Carried::New(String::from("id"), 2u32);
 
 	assert_eq!(One.Identity, "id");

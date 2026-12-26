@@ -9,6 +9,7 @@
 //! - Reads the stored field only.
 
 impl Struct {
+
 	/// Whether this is the first position.
 	pub fn Is_Start(self) -> bool { self.0 == 0 }
 }

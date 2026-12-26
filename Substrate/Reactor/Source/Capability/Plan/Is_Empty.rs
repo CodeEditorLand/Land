@@ -10,6 +10,7 @@
 //! - An empty plan resolves every capability to `None`.
 
 impl super::Plan {
+
 	/// Return whether the plan holds no requirements.
 	pub fn is_empty(&self) -> bool { self.resolutions.is_empty() }
 }

@@ -9,6 +9,7 @@
 //! - One literal per variant.
 
 impl super::Enum {
+
 	/// The outcome's lowercase name.
 	pub fn Name(&self) -> &'static str {
 		match self {

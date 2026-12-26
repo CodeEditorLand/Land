@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Why = Expand_Result("Param |> Missing()").expect_err("refused");
 
 	assert!(Why.contains("unknown atom or shape `Missing`"), "{Why}");

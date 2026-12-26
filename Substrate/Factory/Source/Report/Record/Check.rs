@@ -10,6 +10,7 @@
 //! - Checks presence only; no format validation.
 
 impl Struct {
+
 	/// Check that the record names its shape and call site.
 	pub fn Check(&self) -> Result<(), String> {
 		if self.Shape.is_empty() {
@@ -19,6 +20,7 @@ impl Struct {
 		if self.Here.is_empty() {
 			return Err(format!(
 				"expansion record for `{}` has no call-site path",
+
 				self.Shape
 			));
 		}

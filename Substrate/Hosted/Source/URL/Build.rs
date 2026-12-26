@@ -25,6 +25,7 @@ pub fn Fn(
 
 	Fragment:&str,
 ) -> String {
+
 	let mut Out = format!("{Scheme}://{Authority}{Path}");
 
 	if !Query.is_empty() {

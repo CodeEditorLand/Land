@@ -13,13 +13,16 @@
 /// Remove the leading inner attributes and inner doc comments from a crate
 /// root file: `include!` cannot introduce them, so the stub carries them.
 pub(super) fn Fn(Source:&str) -> String {
+
 	let Bytes = Source.as_bytes();
 
 	let mut Index = 0usize;
 
 	loop {
 		while Index < Bytes.len()
+
 			&& matches!(Bytes[Index], b' ' | b'\t' | b'\r' | b'\n')
+
 		{
 			Index += 1;
 		}

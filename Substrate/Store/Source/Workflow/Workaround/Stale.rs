@@ -3,6 +3,7 @@
 /// Workaround rows whose `Obligation` cause is `Closed` while the row is not
 /// `Retired`: the fix landed, so the row and its code must be gone.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<String>, String> {
+
 	let Row = Read(Store)?;
 
 	let Obligations = crate::Workflow::Obligation::Read(Store)?;
@@ -22,6 +23,7 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<String>, String> {
 			if One.Status == "Closed" {
 				Out.push(format!(
 					"{}: cause `{}` is Closed but the workaround is {}",
+
 					Each.ID, Each.Cause, Each.Status
 				));
 			}

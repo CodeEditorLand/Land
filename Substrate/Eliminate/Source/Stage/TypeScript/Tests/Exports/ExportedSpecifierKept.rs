@@ -4,8 +4,10 @@
 
 #[test]
 fn Fn() {
+
 	assert!(
 		Run("var X = 1; export { X };\n").is_none(),
+
 		"export specifier read must not inline"
 	);
 }

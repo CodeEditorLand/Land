@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Deep = format!("Texted({}x{}", "(".repeat(300), ")".repeat(300));
 
 	let _ = Expand_Result(&Deep);

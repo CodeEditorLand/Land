@@ -7,10 +7,12 @@
 
 #[test]
 fn Fn() {
+
 	let Providers = Provider::Defaults();
 
 	assert!(
 		Providers.is_empty(),
+
 		"provider defaults are derived by Maintain::Derive::Provider from \
 		 Common::Route::Swallow"
 	);
@@ -18,7 +20,9 @@ fn Fn() {
 	for Each in &Providers {
 		assert!(
 			Provider::Validate(Path::new(""), Each).is_ok(),
+
 			"provider `{}` validates",
+
 			Each.ID
 		);
 	}
@@ -30,7 +34,9 @@ fn Fn() {
 	for Each in &Transition {
 		assert!(
 			Transition::Validate(Path::new(""), Each).is_ok(),
+
 			"transition `{}` validates",
+
 			Each.ID
 		);
 	}

@@ -23,6 +23,7 @@ pub mod Text;
 /// A request to activate a cell.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
+
 	/// The cue name.
 	pub Name:String,
 

@@ -33,6 +33,7 @@ use super::Operation_Support::{eventually, forward, next, runtime};
 
 #[test]
 fn Try_Submit_Is_Overloaded_At_The_Bound_And_Submit_Waits() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(16, 2);
 
@@ -145,6 +146,7 @@ fn Try_Submit_Is_Overloaded_At_The_Bound_And_Submit_Waits() {
 
 #[test]
 fn Stale_Completion_Is_Ignored_After_Slot_Reuse() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(16, 1);
 
@@ -178,6 +180,7 @@ fn Stale_Completion_Is_Ignored_After_Slot_Reuse() {
 		// proactor, nor alias the new operation occupying the same slot.
 		assert_eq!(
 			operations.complete(old_key, Outcome::Completed(99)).await,
+
 			CompletionStatus::Stale
 		);
 
@@ -196,6 +199,7 @@ fn Stale_Completion_Is_Ignored_After_Slot_Reuse() {
 		// The new operation is still pending and settles with its own key.
 		assert_eq!(
 			operations.complete(new_key, Outcome::Completed(7)).await,
+
 			CompletionStatus::Delivered
 		);
 
@@ -207,6 +211,7 @@ fn Stale_Completion_Is_Ignored_After_Slot_Reuse() {
 		// and no second completion.
 		assert_eq!(
 			operations.complete(new_key, Outcome::Completed(8)).await,
+
 			CompletionStatus::Stale
 		);
 
@@ -230,6 +235,7 @@ fn Stale_Completion_Is_Ignored_After_Slot_Reuse() {
 
 #[test]
 fn External_Completion_Wins_And_Drops_Running_Future() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(16, 2);
 
@@ -251,6 +257,7 @@ fn External_Completion_Wins_And_Drops_Running_Future() {
 
 		assert_eq!(
 			operations.complete(key, Outcome::Completed(42)).await,
+
 			CompletionStatus::Delivered
 		);
 
@@ -263,6 +270,7 @@ fn External_Completion_Wins_And_Drops_Running_Future() {
 		// The original future's late result can no longer settle the key.
 		assert_eq!(
 			operations.complete(key, Outcome::Completed(43)).await,
+
 			CompletionStatus::Stale
 		);
 

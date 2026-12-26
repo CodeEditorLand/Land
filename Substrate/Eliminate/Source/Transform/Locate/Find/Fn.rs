@@ -2,6 +2,7 @@
 
 /// The first read of `Target` in `Stmt`, with its replacement's wrap rule.
 pub fn Fn(Stmt:&Stmt, Target:&str, Initializer:&Expr) -> Option<Struct> {
+
 	let mut Finder = Struct_Finder::Struct {
 		Found:None,
 

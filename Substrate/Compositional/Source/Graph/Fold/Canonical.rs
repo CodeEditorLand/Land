@@ -2,6 +2,7 @@
 
 /// Canonical text for a sorted graph.
 pub(in crate::Graph) fn Fn(Nodes:&[Node], Connections:&[Connection]) -> String {
+
 	let mut Text = Hosted::Text::Builder::Struct::New();
 
 	for Node in Nodes {

@@ -12,6 +12,7 @@
 
 /// SHA-256 of UTF-8 text as lowercase hex.
 pub fn Fn(Text:&str) -> super::Digest::Type {
+
 	super::Hex::Fn(&sha2::Sha256::digest(Text.as_bytes()))
 }
 

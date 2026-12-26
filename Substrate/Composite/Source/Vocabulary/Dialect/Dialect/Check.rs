@@ -1,6 +1,7 @@
 //! # Composite::Vocabulary::Dialect::Dialect::Check: Dialect::Check
 
 impl Dialect {
+
 	/// Check the descriptor's shape and operation uniqueness.
 	pub fn Check(&self) -> Result<(), String> {
 		if self.Name.is_empty() {
@@ -10,6 +11,7 @@ impl Dialect {
 		if !self.Name.contains('.') {
 			return Err(format!(
 				"dialect `{}` has no namespace dot",
+
 				self.Name
 			));
 		}
@@ -25,6 +27,7 @@ impl Dialect {
 		if self.Operations.is_empty() {
 			return Err(format!(
 				"dialect `{}` declares no operation",
+
 				self.Name
 			));
 		}
@@ -35,6 +38,7 @@ impl Dialect {
 			if Operation.is_empty() {
 				return Err(format!(
 					"dialect `{}` has an empty operation",
+
 					self.Name
 				));
 			}
@@ -42,6 +46,7 @@ impl Dialect {
 			if Operation.chars().any(char::is_whitespace) {
 				return Err(format!(
 					"dialect `{}` operation `{Operation}` contains whitespace",
+
 					self.Name
 				));
 			}
@@ -49,6 +54,7 @@ impl Dialect {
 			if !Seen.insert(Operation.as_str()) {
 				return Err(format!(
 					"dialect `{}` repeats operation `{Operation}`",
+
 					self.Name
 				));
 			}
@@ -59,4 +65,5 @@ impl Dialect {
 }
 
 use super::Struct as Dialect;
+
 use crate::Vocabulary::Version::Version::Struct as Version;

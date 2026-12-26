@@ -9,6 +9,7 @@
 //! - Allocates a chunk lazily on first use.
 
 impl super::Scratch {
+
 	/// Build an empty scratch arena.
 	pub fn new() -> Self { Self { arena:bumpalo::Bump::new(), used:0 } }
 }

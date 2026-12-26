@@ -4,6 +4,7 @@
 pub(in crate::TypeScript::Machine) fn Fn(
 	Each:&Expression<'_>,
 ) -> Option<Model::Value::Enum> {
+
 	match Each {
 		Expression::StringLiteral(One) => {
 			Some(Model::Value::Enum::String(One.value.as_str()?.to_string()))
@@ -48,6 +49,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 use std::{collections::BTreeSet, path::Path};
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -73,7 +75,9 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
+
 use oxc_codegen::Codegen;
+
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

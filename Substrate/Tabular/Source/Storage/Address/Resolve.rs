@@ -6,6 +6,7 @@
 /// record stores. One resolution, so writer and reader cannot disagree about
 /// which of the two a record means.
 pub fn Fn(Store:&Path, At:&str) -> Result<(PathBuf, String), String> {
+
 	if At.is_empty() {
 		return Err(String::from("an artefact address cannot be empty"));
 	}
@@ -27,6 +28,7 @@ pub fn Fn(Store:&Path, At:&str) -> Result<(PathBuf, String), String> {
 			"artefact address `{At}` resolves to `{}`, outside the Land root \
 			 `{}`: records carry repo-relative addresses",
 			Target.display(),
+
 			Root.display()
 		)
 	})?;

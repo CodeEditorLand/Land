@@ -2,6 +2,7 @@
 
 /// The visitor that notices an `await` whose base excludes the read.
 pub(in super::super::super) struct Struct {
+
 	/// True once such an `await` is seen.
 	pub(in super::super::super) Found:bool,
 

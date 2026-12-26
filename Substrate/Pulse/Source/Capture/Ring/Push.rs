@@ -10,6 +10,7 @@
 //! - An entry that still fails its check is dropped.
 
 impl super::Struct {
+
 	/// Push one record, dropping the oldest when full.
 	/// Fields are cleaned of tabs and newlines before the entry is built; an
 	/// entry that still fails its check is dropped.

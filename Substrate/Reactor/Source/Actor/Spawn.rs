@@ -24,9 +24,12 @@ pub fn spawn<R, S>(
 
 	sink:S,
 ) -> (ReactorHandle<R::Command>, tokio::task::JoinHandle<()>)
+
 where
 	R: Reactor,
+
 	S: FnMut(R::Event) + Send + 'static, {
+
 	let (port, receiver) = crate::bounded::<R::Command>(capacity);
 
 	let handle = ReactorHandle { port };
@@ -35,7 +38,9 @@ where
 		move |command:R::Command, out:&mut Outbox<R::Event>| {
 			reactor.handle(command, out)
 		},
+
 		receiver,
+
 		sink,
 	));
 

@@ -2,8 +2,10 @@
 
 #[test]
 fn FieldCrossesEffectfulStatement() {
+
 	AssertEliminates(
 		"fn f() { let X = A.b; log(); g(X); }",
+
 		"fn f() { log(); g(A.b); }",
 	);
 }

@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Providers = vec![Provider()];
 
 	let Low = Override_Row("O/Low", "Clipboard", 1, "");
@@ -15,8 +16,11 @@ fn Fn() {
 
 	let (Provider_ID, Expr) = Host::Dispersion::Override::Resolve::Fn(
 		"Host/Contract",
+
 		"Clipboard",
+
 		&[Low.clone(), High.clone()],
+
 		&Providers,
 	)
 	.expect("resolves");
@@ -27,21 +31,28 @@ fn Fn() {
 
 	let Error = Host::Dispersion::Override::Resolve::Fn(
 		"Host/Contract",
+
 		"Clipboard",
+
 		&[Low.clone(), High, High_Clone(&Low)],
+
 		&Providers,
 	)
 	.expect_err("two at the top precedence refuse");
 
 	assert!(
 		Error.contains("overrides at precedence"),
+
 		"the refusal names the ambiguity: {Error}"
 	);
 
 	let (Provider_ID, Expr) = Host::Dispersion::Override::Resolve::Fn(
 		"Host/Contract",
+
 		"Invoke",
+
 		&[],
+
 		&Providers,
 	)
 	.expect("no override falls back to the provider");

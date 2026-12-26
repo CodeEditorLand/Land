@@ -11,6 +11,7 @@
 
 /// Renders the `Selections` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
+
 	let Rows = S!(crate::Contract::Selection::Read(Store) |> Default);
 
 	Ok(Model::Selections::Fn(Element, "working-tree", &Rows))

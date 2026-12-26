@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Out = Expand_Only(
 		r#"fn f(Param:&serde_json::Value) {
 	let _ = T!(Param |> Key("value") |> Texted |> Or(""));
@@ -16,9 +17,11 @@ fn Fn() {
 	assert!(
 		Has(
 			&Out,
+
 			"(Param).get(\"value\").and_then(::serde_json::Value::as_str).\
 			 unwrap_or(\"\")"
 		),
+
 		"{Out}"
 	);
 }

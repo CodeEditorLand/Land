@@ -10,6 +10,7 @@
 //! - Returns borrowed entries; no copy and no removal.
 
 impl super::Struct {
+
 	/// Retained entries matching a watch, oldest first.
 	pub fn Matching(
 		&self,

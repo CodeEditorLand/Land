@@ -113,6 +113,7 @@ const DEFAULT_MAX_BYTES:u64 = 512 * 1024 * 1024;
 /// Bounded lock wait and cache-growth limits for one cache context.
 #[derive(Clone, Copy, Debug)]
 pub(super) struct Limits {
+
 	/// Longest wait for the cache lock before a commit is skipped.
 	Lock_Wait:std::time::Duration,
 
@@ -139,6 +140,7 @@ pub(super) struct Limits {
 }
 
 impl Default for Limits {
+
 	fn default() -> Self {
 		Self {
 			Lock_Wait:std::time::Duration::from_millis(DEFAULT_LOCK_WAIT_MS),
@@ -161,6 +163,7 @@ impl Default for Limits {
 }
 
 impl Limits {
+
 	/// Read the cache knobs from the environment; malformed values keep the
 	/// default and zero disables the entry/age/size caps.
 	fn From_Env() -> Self {
@@ -175,6 +178,7 @@ impl Limits {
 		}
 
 		if let Some(Value) = Env_U64("LAND_REACTOR_EMIT_CACHE_TEMP_GRACE_SECS")
+
 		{
 			Out.Temp_Grace = std::time::Duration::from_secs(Value);
 		}
@@ -207,16 +211,19 @@ impl Limits {
 
 /// Parse one unsigned environment knob; unset or malformed is `None`.
 fn Env_U64(Name:&str) -> Option<u64> {
+
 	std::env::var(Name).ok()?.trim().parse::<u64>().ok()
 }
 
 /// Whether the reactor build cache is enabled for this process.
 pub(super) fn Enabled() -> bool {
+
 	std::env::var("LAND_REACTOR_BUILD").ok().as_deref() == Some("1")
 }
 
 /// Print one emit-cache decision or collection summary when tracing is on.
 fn Trace(Context:&Context, What:&str) {
+
 	if Context.Limits.Trace {
 		eprintln!("[land-reactor-build] emit-cache {What}");
 	}
@@ -225,6 +232,7 @@ fn Trace(Context:&Context, What:&str) {
 /// Where the cache lives and how output paths are normalized.
 #[derive(Clone)]
 pub(super) struct Context {
+
 	/// Cache directory holding `manifest.tsv` and the lock file.
 	Dir:PathBuf,
 
@@ -242,6 +250,7 @@ pub(super) struct Context {
 }
 
 impl Context {
+
 	/// Resolve the cache context from the environment and current directory.
 	pub(super) fn Of() -> Option<Self> {
 		let Cwd = std::env::current_dir().ok()?;
@@ -275,6 +284,7 @@ impl Context {
 
 /// Process-wide counters used by contexts resolved from the environment.
 fn Global_Counters() -> Arc<Counters> {
+
 	static GLOBAL:OnceLock<Arc<Counters>> = OnceLock::new();
 
 	GLOBAL.get_or_init(|| Arc::new(Counters::default())).clone()
@@ -283,6 +293,7 @@ fn Global_Counters() -> Arc<Counters> {
 /// Fixed-size process counters: bounded memory regardless of cache size.
 #[derive(Default)]
 struct Counters {
+
 	Hits:AtomicU64,
 
 	Misses:AtomicU64,
@@ -297,6 +308,7 @@ struct Counters {
 /// One point-in-time copy of the counters.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 struct Stats {
+
 	/// Emits served from a verified manifest row without running
 	/// `Form`/`Save`.
 	Hits:u64,
@@ -319,6 +331,7 @@ struct Stats {
 }
 
 impl Counters {
+
 	/// Record one verified hit.
 	fn Hit(&self) { self.Hits.fetch_add(1, Ordering::Relaxed); }
 
@@ -362,6 +375,7 @@ impl Counters {
 
 /// Seconds since the Unix epoch; `0` when the clock is before it.
 fn Now_Secs() -> u64 {
+
 	std::time::SystemTime::now()
 		.duration_since(std::time::UNIX_EPOCH)
 		.map(|Age| Age.as_secs())
@@ -370,6 +384,7 @@ fn Now_Secs() -> u64 {
 
 /// The nearest ancestor of `Start` whose `Cargo.toml` declares a workspace.
 fn Workspace_Root(Start:&Path) -> Option<PathBuf> {
+
 	let mut Current = Some(Start);
 
 	while let Some(Dir) = Current {
@@ -387,6 +402,7 @@ fn Workspace_Root(Start:&Path) -> Option<PathBuf> {
 
 /// One output's key: normalized path plus the digest of every input factor.
 struct Key {
+
 	Path:String,
 
 	Input:String,
@@ -396,6 +412,7 @@ struct Key {
 /// when the row was last written or used (Unix seconds).
 #[derive(Clone, Debug, PartialEq, Eq)]
 struct Entry {
+
 	Input:String,
 
 	Output:String,
@@ -405,6 +422,7 @@ struct Entry {
 
 /// What one `Write_At` call decided before doing any inlining.
 struct Plan {
+
 	Key:Key,
 
 	Context:Context,
@@ -416,13 +434,18 @@ struct Plan {
 /// `Options` that affect output, and a best-effort fingerprint of the inliner,
 /// formatting and validation source trees.
 fn Version_Tag(Workspace:&Path) -> String {
+
 	let Options = crate::Contract::Options::Struct::Default();
 
 	format!(
 		"{FORMAT}\0{INLINER}\0{}\0MaxSize={}\0InlineComments={}\0{}",
+
 		env!("CARGO_PKG_VERSION"),
+
 		Options.MaxSize,
+
 		Options.InlineComments,
+
 		Source_Tag(Workspace),
 	)
 }
@@ -430,6 +453,7 @@ fn Version_Tag(Workspace:&Path) -> String {
 /// Fingerprint of the `Eliminate`, `Hosted` and `Syntactic` source trees,
 /// cached per process; empty when those trees are not beside the workspace.
 fn Source_Tag(Workspace:&Path) -> String {
+
 	static Cached:OnceLock<(PathBuf, String)> = OnceLock::new();
 
 	let Known = Cached.get_or_init(|| {
@@ -447,6 +471,7 @@ fn Source_Tag(Workspace:&Path) -> String {
 /// every non-test `.rs` file under the inliner, formatting and validation
 /// source trees.
 fn Source_Fingerprint(Workspace:&Path) -> String {
+
 	let mut Material = Vec::new();
 
 	for Crate in ["Eliminate", "Hosted", "Syntactic"] {
@@ -488,6 +513,7 @@ fn Source_Fingerprint(Workspace:&Path) -> String {
 
 /// Collect `.rs` paths relative to `Root`, skipping `Test`/`Tests` trees.
 fn Collect_Sources(Root:&Path, Dir:&Path, Out:&mut Vec<String>) {
+
 	let Ok(Entries) = std::fs::read_dir(Dir) else {
 		return;
 	};
@@ -516,6 +542,7 @@ fn Collect_Sources(Root:&Path, Dir:&Path, Out:&mut Vec<String>) {
 /// The key of one emit: `At` normalized against the workspace, and the digest
 /// of path, producer, version tag and the exact input text bytes.
 fn Key_Of(At:&Path, Text:&str, Producer:&str, Context:&Context) -> Option<Key> {
+
 	let Path = Key_Path(At, &Context.Cwd, &Context.Workspace)?;
 
 	let Tag = Version_Tag(&Context.Workspace);
@@ -547,6 +574,7 @@ fn Key_Of(At:&Path, Text:&str, Producer:&str, Context:&Context) -> Option<Key> {
 
 /// Normalize `At` to a stable workspace-relative, forward-slash key path.
 fn Key_Path(At:&Path, Cwd:&Path, Workspace:&Path) -> Option<String> {
+
 	let Absolute =
 		if At.is_absolute() { At.to_path_buf() } else { Cwd.join(At) };
 
@@ -560,10 +588,15 @@ fn Key_Path(At:&Path, Cwd:&Path, Workspace:&Path) -> Option<String> {
 	let Text = Shown.to_string_lossy().replace('\\', "/");
 
 	if Text.is_empty()
+
 		|| Text.contains('\t')
+
 		|| Text.contains('\n')
+
 		|| Text.contains('\r')
+
 		|| Text.contains('\0')
+
 	{
 		return None;
 	}
@@ -573,6 +606,7 @@ fn Key_Path(At:&Path, Cwd:&Path, Workspace:&Path) -> Option<String> {
 
 /// Lexically remove `.` and `..` components without touching the filesystem.
 fn Clean(At:&Path) -> PathBuf {
+
 	let mut Out = PathBuf::new();
 
 	for Component in At.components() {
@@ -595,6 +629,7 @@ fn Manifest_Path(Dir:&Path) -> PathBuf { Dir.join("manifest.tsv") }
 
 /// Resolve a manifest key path to the emitted file it describes.
 fn Output_Path(Workspace:&Path, Path:&str) -> PathBuf {
+
 	let Given = PathBuf::from(Path);
 
 	if Given.is_absolute() { Given } else { Workspace.join(Given) }
@@ -603,6 +638,7 @@ fn Output_Path(Workspace:&Path, Path:&str) -> PathBuf {
 /// Read the manifest; a missing, unreadable or malformed file reads as empty
 /// (every output misses and the next commit rewrites it).
 fn Read(Dir:&Path) -> BTreeMap<String, Entry> {
+
 	let Ok(Text) = std::fs::read_to_string(Manifest_Path(Dir)) else {
 		return BTreeMap::new();
 	};
@@ -615,6 +651,7 @@ fn Read(Dir:&Path) -> BTreeMap<String, Entry> {
 /// (version 1) keeps `used = 0` so it is the first eviction candidate, while a
 /// fourth column that is not an unsigned integer rejects the row.
 fn Parse(Text:&str) -> BTreeMap<String, Entry> {
+
 	let mut Entries = BTreeMap::new();
 
 	for Line in Text.lines() {
@@ -644,6 +681,7 @@ fn Parse(Text:&str) -> BTreeMap<String, Entry> {
 
 		Entries.insert(
 			Path.to_string(),
+
 			Entry { Input:Input.to_string(), Output:Output.to_string(), Used },
 		);
 	}
@@ -653,6 +691,7 @@ fn Parse(Text:&str) -> BTreeMap<String, Entry> {
 
 /// Render the manifest deterministically: header plus rows sorted by path.
 fn Render(Entries:&BTreeMap<String, Entry>) -> String {
+
 	let mut Text = String::from(HEADER);
 
 	for (Path, Entry) in Entries {
@@ -682,6 +721,7 @@ fn Write_Manifest(
 
 	Entries:&BTreeMap<String, Entry>,
 ) -> std::io::Result<()> {
+
 	let At = Manifest_Path(Dir);
 
 	let Text = Render(Entries);
@@ -694,7 +734,9 @@ fn Write_Manifest(
 
 	let Temp = Dir.join(format!(
 		"{TEMP_PREFIX}{}-{}",
+
 		std::process::id(),
+
 		NEXT.fetch_add(1, Ordering::Relaxed)
 	));
 
@@ -713,6 +755,7 @@ fn Write_Manifest(
 
 /// A 64-character lower-case hex SHA-256.
 fn Is_Digest(Value:&str) -> bool {
+
 	Value.len() == 64
 		&& Value
 			.bytes()
@@ -721,16 +764,22 @@ fn Is_Digest(Value:&str) -> bool {
 
 /// Whether a manifest path can be stored on one TSV line.
 fn Valid_Path(Value:&str) -> bool {
+
 	!Value.is_empty()
+
 		&& !Value.contains('\t')
+
 		&& !Value.contains('\n')
+
 		&& !Value.contains('\r')
+
 		&& !Value.contains('\0')
 }
 
 /// A hit needs the recorded input digest to match this key and the existing
 /// output file's digest to match the recorded output digest.
 fn Fresh(Entry:Option<&Entry>, Key:&Key, Output:Option<&str>) -> bool {
+
 	match (Entry, Output) {
 		(Some(Entry), Some(Digest)) => {
 			Entry.Input == Key.Input && Entry.Output == Digest
@@ -744,15 +793,19 @@ fn Fresh(Entry:Option<&Entry>, Key:&Key, Output:Option<&str>) -> bool {
 /// this acquisition's token, so a lock stolen after the stale threshold is
 /// never removed by its original owner.
 struct Lock {
+
 	At:PathBuf,
 
 	Token:String,
 }
 
 impl Drop for Lock {
+
 	fn drop(&mut self) {
 		if std::fs::read_to_string(&self.At).ok().as_deref()
+
 			== Some(self.Token.as_str())
+
 		{
 			let _ = std::fs::remove_file(&self.At);
 		}
@@ -763,6 +816,7 @@ impl Drop for Lock {
 /// `None` on contention or when the cache directory cannot be written;
 /// callers then skip the cache write and keep the emitted output.
 fn Acquire(Context:&Context, Wait:std::time::Duration) -> Option<Lock> {
+
 	std::fs::create_dir_all(&Context.Dir).ok()?;
 
 	let At = Context.Dir.join(LOCK_FILE);
@@ -771,16 +825,20 @@ fn Acquire(Context:&Context, Wait:std::time::Duration) -> Option<Lock> {
 
 	loop {
 		match std::fs::OpenOptions::new().write(true).create_new(true).open(&At)
+
 		{
 			Ok(mut File) => {
 				let Token = format!(
 					"{}\t{}\n",
+
 					std::process::id(),
+
 					NEXT.fetch_add(1, Ordering::Relaxed)
 				);
 
 				if std::io::Write::write_all(&mut File, Token.as_bytes())
 					.is_err()
+
 				{
 					let _ = std::fs::remove_file(&At);
 
@@ -820,9 +878,11 @@ fn Acquire(Context:&Context, Wait:std::time::Duration) -> Option<Lock> {
 /// a non-blocking lock attempt. Best effort: a busy lock or failed write only
 /// leaves the row older, never delays or fails the hit.
 fn Refresh(Context:&Context, Key:&Key, Seen:&Entry) {
+
 	let Now = Now_Secs();
 
 	if std::time::Duration::from_secs(Now.saturating_sub(Seen.Used))
+
 		< Context.Limits.Refresh
 	{
 		return;
@@ -861,6 +921,7 @@ fn Begin_At(
 
 	Producer:&str,
 ) -> Option<Plan> {
+
 	let Key = Key_Of(At, Text, Producer, Context)?;
 
 	let Entries = Read(&Context.Dir);
@@ -897,6 +958,7 @@ fn Begin_At(
 
 /// What one collection pass removed.
 struct Collected {
+
 	Evicted:u64,
 
 	Temps:u64,
@@ -905,6 +967,7 @@ struct Collected {
 /// The oldest-used row other than `Keep`, ties broken by path so eviction is
 /// deterministic.
 fn Oldest(Entries:&BTreeMap<String, Entry>, Keep:&str) -> Option<String> {
+
 	Entries
 		.iter()
 		.filter(|(Path, _)| Path.as_str() != Keep)
@@ -918,6 +981,7 @@ fn Oldest(Entries:&BTreeMap<String, Entry>, Keep:&str) -> Option<String> {
 /// with the cache lock held; a temp file younger than the grace period may
 /// belong to a writer whose lock was stolen and is left alone.
 fn Sweep_Temps(Context:&Context) -> u64 {
+
 	let Ok(Entries) = std::fs::read_dir(&Context.Dir) else {
 		return 0;
 	};
@@ -964,6 +1028,7 @@ fn Collect(
 
 	Keep:&str,
 ) -> Collected {
+
 	let Limits = Context.Limits;
 
 	let Now = Now_Secs();
@@ -1055,6 +1120,7 @@ fn Collect(
 /// Record `Final`'s digest for a miss under the cache lock, then collect. Every
 /// cache I/O failure is ignored; the emitted output is already written.
 fn Commit(Plan:&Plan, Final:&str) {
+
 	if Plan.Hit {
 		return;
 	}
@@ -1066,6 +1132,7 @@ fn Commit(Plan:&Plan, Final:&str) {
 	let Some(_Lock) = Acquire(Context, Context.Limits.Lock_Wait) else {
 		Trace(
 			Context,
+
 			&format!("miss (lock busy; not recorded): {}", Plan.Key.Path),
 		);
 
@@ -1076,6 +1143,7 @@ fn Commit(Plan:&Plan, Final:&str) {
 
 	Entries.insert(
 		Plan.Key.Path.clone(),
+
 		Entry { Input:Plan.Key.Input.clone(), Output, Used:Now_Secs() },
 	);
 
@@ -1092,13 +1160,20 @@ fn Commit(Plan:&Plan, Final:&str) {
 
 		Trace(
 			Context,
+
 			&format!(
 				"gc: pruned {} row(s) and {} temp file(s); totals hits={} misses={} repairs={} pruned={}",
+
 				Report.Evicted,
+
 				Report.Temps,
+
 				Totals.Hits,
+
 				Totals.Misses,
+
 				Totals.Repairs,
+
 				Totals.Pruned,
 			),
 		);
@@ -1115,6 +1190,7 @@ pub(super) fn Write_At(
 
 	Producer:&str,
 ) -> Result::Type<bool> {
+
 	let Some(Plan) = Begin_At(Context, At, Text, Producer) else {
 		return Direct(At, Text, Producer);
 	};
@@ -1134,6 +1210,7 @@ pub(super) fn Write_At(
 
 /// The existing uncached path: form, then save when the bytes changed.
 fn Direct(At:&Path, Text:&str, Producer:&str) -> Result::Type<bool> {
+
 	let Final = super::Form::Fn(At, Text, Producer)?;
 
 	super::Save::Fn(At, &Final)

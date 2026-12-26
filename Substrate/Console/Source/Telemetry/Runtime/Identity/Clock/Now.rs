@@ -2,6 +2,7 @@
 
 /// Wall-clock nanoseconds since the Unix epoch.
 pub(in crate::Telemetry) fn Fn() -> u64 {
+
 	R!(
 		SystemTime::now()
 			|> Since(UNIX_EPOCH)

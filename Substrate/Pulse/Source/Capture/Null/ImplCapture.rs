@@ -9,6 +9,7 @@
 //! - No state is recorded.
 
 impl super::super::Trait::Trait for super::Struct {
+
 	fn Record(&mut self, _Word:Word, _Fields:&[&str]) {}
 }
 
