@@ -229,14 +229,15 @@ Every build loads the Core file and all six domain overlays. A production or
 release profile additionally loads the production root and each domain's
 production sibling. Flavor overlays are selected by `--Variant` / `--Flavor`:
 
-| Selection                                             | Files loaded                                                                                                                                                                        |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Any profile                                           | `.env.Land` (or `.Sample`), `.env.Land.Node`, `.env.Land.Extensions`, `.env.Land.Telemetry`, `.env.Land.Diagnostics`, `.env.Land.Bundled`, `.env.Land.Shim` (each or its `.Sample`) |
-| Production / release profile or `NODE_ENV=production` | Adds `.env.Land.Production` and the `.env.Land.Production.<Domain>` siblings                                                                                                        |
-| `--Flavor RustOnly` / `NodeFirst` / `Full`            | Adds `.env.Land.RustOnly`, `.env.Land.NodeFirst`, or `.env.Land.Full`                                                                                                               |
-| `--Flavor Bundled` or a `Bundled/*` shell variant     | Adds `.env.Land.Bundled`                                                                                                                                                            |
-| `--Flavor Reactor`                                    | Adds `.env.Land.Reactor` (`CargoFeatures=ReactorBackend`), enabling the opt-in Reactor/Proactor core and the `reactor` icon                                                         |
-| `--Variant <shell>`                                   | Resolves the shell's workbench entry and tier set; `RustOnly`/`NodeFirst`/`Full`/`Bundled`/`Reactor` may be passed as a flavor expression                                           |
+| Selection                                                                 | Files loaded                                                                                                                                                                        |
+| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Any profile                                                               | `.env.Land` (or `.Sample`), `.env.Land.Node`, `.env.Land.Extensions`, `.env.Land.Telemetry`, `.env.Land.Diagnostics`, `.env.Land.Bundled`, `.env.Land.Shim` (each or its `.Sample`) |
+| Production / release profile or `NODE_ENV=production`                     | Adds `.env.Land.Production` and the `.env.Land.Production.<Domain>` siblings                                                                                                        |
+| `--Flavor RustOnly` / `NodeFirst` / `Full`                                | Adds `.env.Land.RustOnly`, `.env.Land.NodeFirst`, or `.env.Land.Full`                                                                                                               |
+| `--Flavor Bundled` or a `Bundled/*` shell variant                         | Adds `.env.Land.Bundled`                                                                                                                                                            |
+| `--Flavor Reactor`                                                        | Adds `.env.Land.Reactor` (`CargoFeatures=ReactorBackend`) for explicit flavor composition; generated profiles already adopt it and resolve the `reactor` icon                       |
+| Generated `-reactor` profiles / `Maintain Build --Profile <name>-reactor` | Separate variation of every base profile; `[env]` carries `CargoFeatures=ReactorBackend,...` and `IconVariant=reactor`, and aliases prepend `ReactorBackend` in `--features`        |
+| `--Variant <shell>`                                                       | Resolves the shell's workbench entry and tier set; `RustOnly`/`NodeFirst`/`Full`/`Bundled`/`Reactor` may be passed as a flavor expression                                           |
 
 ---
 
@@ -333,7 +334,7 @@ The build command supports these arguments:
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `--Variant <name>`     | Build one shell variant by name, or a flavor expression (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Reactor`, joined by `+`) |
 | `--Flavor <name>`      | Select flavor overlays (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Reactor`), joined by `+`                                  |
-| `--Profile <name>`     | Select a build profile; 48 profiles map onto 23 route presets                                                                  |
+| `--Profile <name>`     | Select a build profile; 48 route profiles plus 48 `-reactor` variations map onto 23 route presets                              |
 | `--Workbench <name>`   | Override the workbench type                                                                                                    |
 | `--NodeVersion <ver>`  | Override the `Node.js` version                                                                                                 |
 | `--Environment <name>` | Override the `Node.js` environment                                                                                             |

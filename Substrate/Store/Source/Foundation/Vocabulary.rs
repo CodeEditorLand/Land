@@ -1149,6 +1149,13 @@ pub mod IPC {
 	/// Used by: Mountain (`WindServiceHandlers/Debug.rs`), Wind (`debug`).
 	pub const Debug_Add_Breakpoints:&str = "debug:addBreakpoints";
 
+	/// Wire method `debug:asDebugSourceUri`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/SourceControl/Debug/route.rs`), Grove
+	/// (`CommandSurface/DebugNamespace`).
+	pub const Debug_As_Debug_Source_URI:&str = "debug:asDebugSourceUri";
+
 	/// Wire method `debug:getBreakpoints`.
 	///
 	/// Used by: Mountain (`WindServiceHandlers/Debug.rs`), Wind (`debug`).
@@ -1611,6 +1618,14 @@ pub mod IPC {
 
 	// ---- localPty ----
 
+	/// Wire method `localPty:acceptDetachInstanceReply`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Native/Terminal/TerminalRouter.rs`), Wind
+	/// (`localPty`).
+	pub const Local_PTY_Accept_Detach_Instance_Reply:&str =
+		"localPty:acceptDetachInstanceReply";
+
 	/// Wire method `localPty:acknowledgeDataEvent`.
 	///
 	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
@@ -1623,6 +1638,13 @@ pub mod IPC {
 	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
 	/// Wind (`localPty`).
 	pub const Local_PTY_Attach_To_Process:&str = "localPty:attachToProcess";
+
+	/// Wire method `localPty:clearBuffer`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Native/Terminal/TerminalRouter.rs`), Wind
+	/// (`localPty`).
+	pub const Local_PTY_Clear_Buffer:&str = "localPty:clearBuffer";
 
 	/// Wire method `localPty:createProcess`.
 	///
@@ -1655,6 +1677,13 @@ pub mod IPC {
 	/// Wind (`localPty`).
 	pub const Local_PTY_Get_Backend_OS:&str = "localPty:getBackendOS";
 
+	/// Wire method `localPty:getCwd`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Native/Terminal/TerminalRouter.rs`), Wind
+	/// (`localPty`).
+	pub const Local_PTY_Get_Cwd:&str = "localPty:getCwd";
+
 	/// Wire method `localPty:getDefaultSystemShell`.
 	///
 	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
@@ -1667,6 +1696,13 @@ pub mod IPC {
 	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
 	/// Wind (`localPty`).
 	pub const Local_PTY_Get_Environment:&str = "localPty:getEnvironment";
+
+	/// Wire method `localPty:getInitialCwd`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Native/Terminal/TerminalRouter.rs`), Wind
+	/// (`localPty`).
+	pub const Local_PTY_Get_Initial_Cwd:&str = "localPty:getInitialCwd";
 
 	/// Wire method `localPty:getLatency`.
 	///
@@ -1700,6 +1736,13 @@ pub mod IPC {
 	/// Wind (`localPty`).
 	pub const Local_PTY_Get_Terminal_Layout_Info:&str =
 		"localPty:getTerminalLayoutInfo";
+
+	/// Wire method `localPty:getWslPath`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Native/Terminal/TerminalRouter.rs`), Wind
+	/// (`localPty`).
+	pub const Local_PTY_Get_WSL_Path:&str = "localPty:getWslPath";
 
 	/// Wire method `localPty:input`.
 	///
@@ -1745,6 +1788,14 @@ pub mod IPC {
 	/// Wind (`localPty`).
 	pub const Local_PTY_Refresh_Property:&str = "localPty:refreshProperty";
 
+	/// Wire method `localPty:requestDetachInstance`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Native/Terminal/TerminalRouter.rs`), Wind
+	/// (`localPty`).
+	pub const Local_PTY_Request_Detach_Instance:&str =
+		"localPty:requestDetachInstance";
+
 	/// Wire method `localPty:resize`.
 	///
 	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
@@ -1757,6 +1808,13 @@ pub mod IPC {
 	/// Wind (`localPty`).
 	pub const Local_PTY_Revive_Terminal_Processes:&str =
 		"localPty:reviveTerminalProcesses";
+
+	/// Wire method `localPty:sendSignal`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Native/Terminal/TerminalRouter.rs`), Wind
+	/// (`localPty`).
+	pub const Local_PTY_Send_Signal:&str = "localPty:sendSignal";
 
 	/// Wire method `localPty:serializeTerminalState`.
 	///
@@ -1783,6 +1841,20 @@ pub mod IPC {
 	/// Wind (`localPty`).
 	pub const Local_PTY_Set_Interacted:&str = "localPty:setInteracted";
 
+	/// Wire method `localPty:setNextCommandId`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Native/Terminal/TerminalRouter.rs`), Wind
+	/// (`localPty`).
+	pub const Local_PTY_Set_Next_Command_ID:&str = "localPty:setNextCommandId";
+
+	/// Wire method `localPty:setParentWindow`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Native/Terminal/TerminalRouter.rs`), Wind
+	/// (`localPty`).
+	pub const Local_PTY_Set_Parent_Window:&str = "localPty:setParentWindow";
+
 	/// Wire method `localPty:setShellIntegrationActive`.
 	///
 	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
@@ -1796,6 +1868,13 @@ pub mod IPC {
 	/// Wind (`localPty`).
 	pub const Local_PTY_Set_Terminal_Layout_Info:&str =
 		"localPty:setTerminalLayoutInfo";
+
+	/// Wire method `localPty:setUnicodeVersion`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Native/Terminal/TerminalRouter.rs`), Wind
+	/// (`localPty`).
+	pub const Local_PTY_Set_Unicode_Version:&str = "localPty:setUnicodeVersion";
 
 	/// Wire method `localPty:shellExecutionEnd`.
 	///
@@ -1815,6 +1894,13 @@ pub mod IPC {
 	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
 	/// Wind (`localPty`).
 	pub const Local_PTY_Shutdown:&str = "localPty:shutdown";
+
+	/// Wire method `localPty:shutdownAll`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Native/Terminal/TerminalRouter.rs`), Wind
+	/// (`localPty`).
+	pub const Local_PTY_Shutdown_All:&str = "localPty:shutdownAll";
 
 	/// Wire method `localPty:spawn`.
 	///

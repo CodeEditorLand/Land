@@ -19,7 +19,8 @@ formats and maintains the tree. Telemetry is `OTLP`-only and development opt-in;
 
 > The generated [`Build Manual`](../Manual/README.md) is the authoritative
 > per-build reference. It is rendered from the live route, flavor and icon
-> tables and covers all 48 profiles, 10 shell variants and every flavor icon.
+> tables and covers all 96 generated build profiles (48 base route profiles plus
+> 48 `-reactor` variations), 10 shell variants and every flavor icon.
 
 This document covers:
 
@@ -201,7 +202,7 @@ lowercase alias; the PascalCase spelling is canonical.
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--Variant <name>`     | Build one shell variant by name (`Browser`, `BrowserProxy`, `Electron`, `Mountain`, `Node`, `Bundled/Browser`, `Bundled/Electron`, `Bundled/Sessions`, `Bundled/Workbench`, `Mountain/WebviewHost`), or a flavor expression (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Reactor`, joined by `+`) |
 | `--Flavor <name>`      | Select flavor overlays (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Reactor`), joined by `+`; mutually exclusive tier overlays are refused                                                                                                                                                        |
-| `--Profile <name>`     | Select a build profile; 48 profiles map onto 23 route presets                                                                                                                                                                                                                                      |
+| `--Profile <name>`     | Select a build profile; 48 base route profiles and their 48 `-reactor` variations map onto 23 route presets                                                                                                                                                                                        |
 | `--Workbench <name>`   | Override the workbench type                                                                                                                                                                                                                                                                        |
 | `--NodeVersion <ver>`  | Override the `Node.js` version (`NODE_VERSION`)                                                                                                                                                                                                                                                    |
 | `--Environment <name>` | Override the `Node.js` environment                                                                                                                                                                                                                                                                 |
@@ -272,10 +273,10 @@ names a preset; the preset fixes the `Shell`, `Workbench`, `ExtensionHost`,
 | `web-browser`             | `ServerBrowser`       |
 
 > The table above lists the 39 profiles authored in `Profiles.rs`. The generated
-> [`Build Manual`](../Manual/README.md) lists all 48, including the nine
-> configured extras (`release-server`, `release-sidecar`, `release-minimal`,
-> `debug-server-node`, `production-server-node`, `debug-grove`,
-> `production-grove`, `debug-grove-web`, `production-grove-web`).
+> [`Build Manual`](../Manual/README.md) lists all 48 base route profiles,
+> including the nine configured extras (`release-server`, `release-sidecar`,
+> `release-minimal`, `debug-server-node`, `production-server-node`,
+> `debug-grove`, `production-grove`, `debug-grove-web`, `production-grove-web`).
 
 `debug-electron-bundled`, `debug-headless`, `production-embedded` and the other
 route profiles are profiles that resolve to a route preset; they are not the
@@ -283,14 +284,17 @@ same thing as `--Variant`, which selects one shell variant. `--Variant` and
 `--Flavor` resolve the shell variant and its flavor overlays; `--Profile`
 resolves the route and build environment.
 
-`Reactor` is an orthogonal feature overlay: it sets
-`CargoFeatures=ReactorBackend`, enabling the opt-in Reactor and Proactor core
-gates, and can be combined with `RustOnly`, `NodeFirst`, `Full` and `Bundled`.
-It also resolves the special `reactor` icon. The same icon is selected when a
-build passes a `Reactor*` or `RestReactorBuild` feature directly through
-`CargoFeatures`, or sets `IconVariant=reactor`. `LAND_REACTOR_BUILD=1` is a
-separate cache/timing switch and does not enable the gated runtime. See the
-generated [`Reactor and Proactor cores`](../Manual/Reactor.md) manual page.
+Every authored route profile generates two separate builds: the unchanged base
+profile and a `-reactor` variation. The variation has its own config, build and
+check aliases, and pairing; it prepends `ReactorBackend`, publishes
+`CargoFeatures=ReactorBackend,...` and `IconVariant=reactor` in `[env]`, and
+selects the special `reactor` icon. Base profiles keep their original icons and
+feature lists. `Maintain Build --Profile <name>-reactor` selects the same
+variation. `Reactor` remains an orthogonal flavor overlay for explicit
+composition with `RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Default`,
+`Embedded` and `Minimal`. `LAND_REACTOR_BUILD=1` is still a separate
+cache/timing switch. See the generated
+[`Reactor and Proactor cores`](../Manual/Reactor.md) manual page.
 
 ### Release Profiles ⚙️
 

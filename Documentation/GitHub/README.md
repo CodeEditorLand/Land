@@ -106,14 +106,14 @@ interactions.
 Documents covering the build pipeline, environment configuration, and build
 profiles.
 
-| Document                                             | Lines | Topics                                                                                                                                                                |
-| ---------------------------------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`Building.md`](Building.md)                         | 540+  | Prerequisites, [Maintain][Maintain] 💪🏻 Build flow, 48 profiles and 23 presets, shell variants, running the application, troubleshooting                               |
-| [`BuildMatrix.md`](BuildMatrix.md)                   | 340+  | `.env.Land*` overlays, per-Element build systems, environment variable mapping                                                                                        |
-| [`EnvironmentVariables.md`](EnvironmentVariables.md) | 780+  | Complete env var catalog, multi-file `.env.Land*` system, sourcing cascade, capability table                                                                          |
-| [`BuildPipeline.md`](BuildPipeline.md)               | 630+  | Build stages, env propagation to each Element, profile system, artifact layout, [Rest][Rest] ⛱️ compilation, [Worker][Worker] 🍩 build, [SideCar][SideCar] 🚃 staging |
-| [`CLI.md`](CLI.md)                                   | 270+  | One parser tree, PascalCase verbs and flags, lowercase aliases, standard flag vocabulary, help and README tutorial shape, migration inventory                         |
-| [`../Manual/README.md`](../Manual/README.md)         | —     | Generated manual: every profile, flavor, shell, preset and icon, plus the [Reactor and Proactor core reference](../Manual/Reactor.md), with build and launch guidance |
+| Document                                             | Lines | Topics                                                                                                                                                                   |
+| ---------------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`Building.md`](Building.md)                         | 540+  | Prerequisites, [Maintain][Maintain] 💪🏻 Build flow, 48 route profiles plus 48 Reactor variations and 23 presets, shell variants, running the application, troubleshooting |
+| [`BuildMatrix.md`](BuildMatrix.md)                   | 340+  | `.env.Land*` overlays, per-Element build systems, environment variable mapping                                                                                           |
+| [`EnvironmentVariables.md`](EnvironmentVariables.md) | 780+  | Complete env var catalog, multi-file `.env.Land*` system, sourcing cascade, capability table                                                                             |
+| [`BuildPipeline.md`](BuildPipeline.md)               | 630+  | Build stages, env propagation to each Element, profile system, artifact layout, [Rest][Rest] ⛱️ compilation, [Worker][Worker] 🍩 build, [SideCar][SideCar] 🚃 staging    |
+| [`CLI.md`](CLI.md)                                   | 270+  | One parser tree, PascalCase verbs and flags, lowercase aliases, standard flag vocabulary, help and README tutorial shape, migration inventory                            |
+| [`../Manual/README.md`](../Manual/README.md)         | —     | Generated manual: every profile, flavor, shell, preset and icon, plus the [Reactor and Proactor core reference](../Manual/Reactor.md), with build and launch guidance    |
 
 ---
 

@@ -40,9 +40,10 @@ Builds are single-Variant: `Maintain Build --Variant <name>` or
 - **Route presets** - 23 named presets in
   `Element/Mountain/Configuration/Source/Route/Table/Presets.rs`; each fixes the
   `Shell`, `Workbench`, `ExtensionHost`, `Transport` and `Compile` dimensions.
-- **Profiles** - 48 profiles: the 39 in
+- **Profiles** - 48 authored route profiles: the 39 in
   `Element/Mountain/Configuration/Source/Route/Table/Profiles.rs` plus nine
-  configured extras, each mapped onto one preset.
+  configured extras, each mapped onto one preset. Every route generates a base
+  build and a separate `-reactor` variation, for 96 generated build profiles.
   `Maintain Build --Profile <name>` selects one. The generated
   [`Build Manual`](../Manual/README.md) lists every profile and its operating
   conditions.
@@ -52,19 +53,19 @@ Builds are single-Variant: `Maintain Build --Variant <name>` or
   (`Element/Maintain/Configuration/Source/Build/Resolution/Variant/Flavor/Flavors.rs`);
   `Maintain Build --Variant <name>` or `--Flavor <name>` selects them.
 
-| Overlay            | File                                                              | Purpose                                                                                                                                                           |
-| ------------------ | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Core               | `.env.Land` (fallback `.env.Land.Sample`)                         | Product identity, tier defaults, network ports, build switches                                                                                                    |
-| Production         | `.env.Land.Production` (template `.env.Land.Production.Sample`)   | Production product identity and tier overrides                                                                                                                    |
-| Node               | `.env.Land.Node` (fallback `.env.Land.Node.Sample`)               | `Pick`, `Require`                                                                                                                                                 |
-| Extensions         | `.env.Land.Extensions` (fallback `.env.Land.Extensions.Sample`)   | `Ship`, `Lodge`, `Extend`, `Probe`, `Skip`, `Mute`, `Wire`, `Install`                                                                                             |
-| Telemetry          | `.env.Land.Telemetry` (fallback `.env.Land.Telemetry.Sample`)     | `Pipe`, `Emit`, `Capture`, `Trace`, `Record`                                                                                                                      |
-| Diagnostics        | `.env.Land.Diagnostics` (fallback `.env.Land.Diagnostics.Sample`) | `Inspect`, `Watch`, `HotReload`, `LiveReloadPort`, `DebugServer`, `LandDevURL`, `Smoke`, `Trace`, `Record`, `Disable`, `DisableUIFixes`                           |
-| Bundled            | `.env.Land.Bundled` (fallback `.env.Land.Bundled.Sample`)         | `Pack`, `Boot`                                                                                                                                                    |
-| Shim               | `.env.Land.Shim` (fallback `.env.Land.Shim.Sample`)               | `TierShim`, tier overrides, `ProductFlavor`                                                                                                                       |
-| Flavors            | `.env.Land.RustOnly`, `.env.Land.NodeFirst`, `.env.Land.Full`     | Preset tier routing (`RustOnly` all [Mountain][Mountain] ⛰️, `NodeFirst` all Node, `Full` NodeDeferred IPC + [Mist][Mist] 🌫️ WebSocket)                           |
-| Reactor            | `.env.Land.Reactor`                                               | Opt-in feature overlay: `CargoFeatures=ReactorBackend` enables the Reactor/Proactor core and selects the `reactor` icon; orthogonal to tier and packaging flavors |
-| Production domains | `.env.Land.Production.<Domain>`                                   | Per-domain production overrides (`Node`, `Extensions`, `Telemetry`, `Diagnostics`, `Bundled`, `Shim`)                                                             |
+| Overlay            | File                                                              | Purpose                                                                                                                                                                                                                     |
+| ------------------ | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Core               | `.env.Land` (fallback `.env.Land.Sample`)                         | Product identity, tier defaults, network ports, build switches                                                                                                                                                              |
+| Production         | `.env.Land.Production` (template `.env.Land.Production.Sample`)   | Production product identity and tier overrides                                                                                                                                                                              |
+| Node               | `.env.Land.Node` (fallback `.env.Land.Node.Sample`)               | `Pick`, `Require`                                                                                                                                                                                                           |
+| Extensions         | `.env.Land.Extensions` (fallback `.env.Land.Extensions.Sample`)   | `Ship`, `Lodge`, `Extend`, `Probe`, `Skip`, `Mute`, `Wire`, `Install`                                                                                                                                                       |
+| Telemetry          | `.env.Land.Telemetry` (fallback `.env.Land.Telemetry.Sample`)     | `Pipe`, `Emit`, `Capture`, `Trace`, `Record`                                                                                                                                                                                |
+| Diagnostics        | `.env.Land.Diagnostics` (fallback `.env.Land.Diagnostics.Sample`) | `Inspect`, `Watch`, `HotReload`, `LiveReloadPort`, `DebugServer`, `LandDevURL`, `Smoke`, `Trace`, `Record`, `Disable`, `DisableUIFixes`                                                                                     |
+| Bundled            | `.env.Land.Bundled` (fallback `.env.Land.Bundled.Sample`)         | `Pack`, `Boot`                                                                                                                                                                                                              |
+| Shim               | `.env.Land.Shim` (fallback `.env.Land.Shim.Sample`)               | `TierShim`, tier overrides, `ProductFlavor`                                                                                                                                                                                 |
+| Flavors            | `.env.Land.RustOnly`, `.env.Land.NodeFirst`, `.env.Land.Full`     | Preset tier routing (`RustOnly` all [Mountain][Mountain] ⛰️, `NodeFirst` all Node, `Full` NodeDeferred IPC + [Mist][Mist] 🌫️ WebSocket)                                                                                     |
+| Reactor            | `.env.Land.Reactor`                                               | Each generated `<profile>-reactor` variation adds `ReactorBackend` and selects the `reactor` icon while its base profile stays unchanged; explicit overlay for flavor composition; orthogonal to tier and packaging flavors |
+| Production domains | `.env.Land.Production.<Domain>`                                   | Per-domain production overrides (`Node`, `Extensions`, `Telemetry`, `Diagnostics`, `Bundled`, `Shim`)                                                                                                                       |
 
 Local `.env.Land*` files are gitignored; the checked-in `.Sample` files are the
 fallback when a local file is absent. Production files have no `.Sample`

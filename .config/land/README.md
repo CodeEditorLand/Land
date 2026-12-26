@@ -12,16 +12,26 @@ for each. The environment for a route profile is not duplicated here:
 `.vscode/land-config.json`, and the `.env.Land*` files, then writes it into the
 generated config.
 
+Each authored route pairing generates two separate builds: the unchanged base
+profile and a `-reactor` variation. The generator gives the variation its own
+config, aliases and pairing, prepends `ReactorBackend` to its feature list and
+publishes `CargoFeatures=ReactorBackend,...` plus `IconVariant=reactor` in its
+resolved environment. Base profiles stay non-Reactor with their original icons.
+
 ## Generated output
 
 `Maintain Codegen Profiles` writes:
 
-- `generated/profiles/<route>.toml` — one self-contained Cargo config per route
-  profile. It contains `[build] profile = "<compiler>"` and the resolved `[env]`
-  values.
-- `generated/pairings.toml` — the resolved route→compiler→config→alias manifest.
-- `generated/aliases.toml` — the `[alias]` table exported into the root
-  `.cargo/config.toml` through its optional `include`.
+- `generated/profiles/<route>.toml` — the base build for each of the 48 route
+  profiles: `[build] profile = "<compiler>"` plus the resolved `[env]`, with no
+  Reactor feature or icon override.
+- `generated/profiles/<route>-reactor.toml` — the separate Reactor variation:
+  the same route and compiler profile, with `CargoFeatures` starting at
+  `ReactorBackend` and `IconVariant = "reactor"` in `[env]`.
+- `generated/pairings.toml` — both resolved build sets (96 pairings) and their
+  feature lists.
+- `generated/aliases.toml` — the `[alias]` table for both sets, exported into
+  the root `.cargo/config.toml` through its optional `include`.
 
 The generated files are checked in so a clean checkout has the aliases. Run:
 
@@ -52,10 +62,19 @@ cargo land-production-server
 ```
 
 Each alias selects the generated config, so the compiler profile and the
-resolved environment travel together. The build alias also passes the route's
-real Cargo features (`Route*`, plus `DevLog` for debug profiles). The alias
-builds [`Mountain`][Mountain] ⛰️; Tauri packaging and the non-Rust stages remain
-in `Maintain Build`.
+resolved environment travel together. A base build alias passes the route's real
+Cargo features (`Route*`, plus `DevLog` for debug profiles). The `-reactor`
+alias passes `ReactorBackend` first followed by those same route features. The
+alias builds [`Mountain`][Mountain] ⛰️; Tauri packaging and the non-Rust stages
+remain in `Maintain Build`.
+
+To build the Reactor variation, append `-reactor`:
+
+```sh
+cargo land-debug-electron-reactor
+cargo land-check-debug-electron-reactor
+Maintain Build --Profile debug-electron-reactor
+```
 
 ## Checking without building
 
@@ -78,8 +97,9 @@ cargo --config .config/land/generated/profiles/debug-mountain.toml check \
 ```
 
 Route gates are real Cargo features for generated aliases and `Maintain Build`;
-the build script keeps a fallback for an unconfigured direct `cargo build` or
-`cargo check`.
+the build script keeps a route-only fallback for an unconfigured direct
+`cargo build` or `cargo check`. Use a generated `-reactor` profile/alias or pass
+`--features ReactorBackend` explicitly for Reactor builds.
 
 ## What still needs [Maintain][Maintain] 💪🏻
 

@@ -14,6 +14,11 @@
 # Current pairing preserves the existing build mode: debug and bundler
 # preparation routes use `dev`; production, release, web-browser and bundler
 # routes use `release`.
+#
+# Each pair expands into two generated builds: the base profile and a separate
+# `-reactor` variation. The variation starts its feature list with
+# `ReactorBackend` and publishes `CargoFeatures=ReactorBackend,...` and
+# `IconVariant=reactor` in its [env]; the base profile stays unchanged.
 
 version = 1
 
