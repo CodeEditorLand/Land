@@ -1361,3 +1361,146 @@ fn Analyze_Counts_Unknowns_And_Named_References() {
 
 	assert_eq!(Deep_Arrays.Named_Ref_Count(), 0);
 }
+
+#[test]
+fn Parse_Decodes_Unicode_And_Hex_Escapes() {
+	assert_eq!(
+		Shape::Parse("\"\\x41\\x62\""),
+		Shape::LiteralString("Ab".to_string())
+	);
+
+	assert_eq!(
+		Shape::Parse("'\\u0041\\u00e9'"),
+		Shape::LiteralString("Aé".to_string())
+	);
+
+	// Surrogate pairs combine into one scalar value; code-point escapes accept
+	// up to six hex digits.
+	assert_eq!(
+		Shape::Parse("\"\\uD83D\\uDE00\""),
+		Shape::LiteralString("😀".to_string())
+	);
+
+	assert_eq!(
+		Shape::Parse("\"\\u{1F600}\""),
+		Shape::LiteralString("😀".to_string())
+	);
+
+	assert_eq!(
+		Shape::Parse("\"\\u{41}\\b\\f\\v\""),
+		Shape::LiteralString("A\u{0008}\u{000C}\u{000B}".to_string())
+	);
+
+	// Control characters survive Describe -> Parse round trips.
+	let Control = Shape::Parse("\"\\u{1}\\u{7F}\"");
+
+	assert_eq!(Control, Shape::LiteralString("\u{0001}\u{007F}".to_string()));
+
+	assert_eq!(Round_Trip("\"\\u{1}\\u{7F}\""), Control);
+
+	assert!(Control.Accepts_Json(&json!("\u{0001}\u{007F}")));
+
+	assert!(!Control.Accepts_Json(&json!("\u{0001}")));
+
+	// Invalid escapes degrade to Unknown instead of panicking.
+	for Text in [
+		"\"\\x4\"",
+		"\"\\xZZ\"",
+		"\"\\u12\"",
+		"\"\\u{110000}\"",
+		"\"\\u{}\"",
+		"\"\\uD83D\"",
+		"\"\\uD83D\\u0041\"",
+	] {
+		assert_eq!(Shape::Parse(Text), Shape::Unknown, "text: {Text:?}");
+	}
+
+	// Escapes round-trip through Describe.
+	assert_eq!(
+		Round_Trip("\"\\u0041\""),
+		Shape::LiteralString("A".to_string())
+	);
+
+	assert_eq!(
+		Round_Trip("\"\\uD83D\\uDE00\""),
+		Shape::LiteralString("😀".to_string())
+	);
+}
+
+#[test]
+fn Parse_Extended_Numeric_Literals_And_Numeric_Field_Names() {
+	// Radix literals and digit separators are recognized as numeric literals.
+	for (Text, Value) in [
+		("0x10", 16.0),
+		("0XFF", 255.0),
+		("0b1010", 10.0),
+		("0B11", 3.0),
+		("0o17", 15.0),
+		("0O20", 16.0),
+		("1_000", 1000.0),
+		("1_000.5", 1000.5),
+		("1e1_0", 1e10),
+		("0xFF_FF", 65535.0),
+		("-0x10", -16.0),
+	] {
+		let Parsed = Shape::Parse(Text);
+
+		assert_eq!(Parsed, Num(Text), "text: {Text:?}");
+
+		assert!(Parsed.Accepts_Json(&json!(Value)), "text: {Text:?}");
+
+		assert_eq!(Round_Trip(Text), Num(Text), "text: {Text:?}");
+	}
+
+	// Numeric equality ignores the literal spelling.
+	assert!(Num("0x10").Accepts_Json(&json!(16.0)));
+
+	assert!(!Num("0x10").Accepts_Json(&json!(17)));
+
+	assert!(!Num("1_000").Accepts_Json(&json!("1000")));
+
+	// Malformed separators and radix digits are not numeric literals.
+	for Text in [
+		"0x", "0x_1", "0x1_", "0x__1", "0b102", "0o18", "1__0", "_1", "1_",
+		"1e_3", "1_.0",
+	] {
+		let Parsed = Shape::Parse(Text);
+
+		assert_ne!(Parsed, Num(Text), "text: {Text:?}");
+
+		assert!(
+			matches!(Parsed, Shape::Unknown | Shape::UnknownNamed(_)),
+			"text: {Text:?}"
+		);
+	}
+
+	// Numeric property names parse as object fields and round-trip.
+	let Numeric_Fields =
+		Shape::Parse("{ 0: string; 0x10?: number; 1.5: boolean }");
+
+	assert_eq!(
+		Numeric_Fields,
+		Obj(vec![
+			("0", Shape::String, false),
+			("0x10", Shape::Number, true),
+			("1.5", Shape::Boolean, false),
+		])
+	);
+
+	assert!(
+		Numeric_Fields
+			.Accepts_Json(&json!({ "0": "x", "0x10": 4, "1.5": true }))
+	);
+
+	// The optional numeric field may be absent, but the required one may not.
+	assert!(Numeric_Fields.Accepts_Json(&json!({ "0": "x", "1.5": true })));
+
+	assert!(
+		Numeric_Fields.Validate(&json!({ "0x10": 4, "1.5": true })).is_err()
+	);
+
+	assert_eq!(
+		Round_Trip("{ 0: string; 0x10?: number; 1.5: boolean }"),
+		Numeric_Fields
+	);
+}

@@ -71,8 +71,18 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 	] {
 		let At = Root.join(File);
 
-		let Ok(Text) = std::fs::read_to_string(&At) else {
-			continue;
+		let Text = match std::fs::read_to_string(&At) {
+			Ok(Text) => Text,
+
+			// A missing inventory file derives empty; any other read failure
+			// is reported by name rather than treated as an absent file.
+			Err(Cause) if Cause.kind() == std::io::ErrorKind::NotFound => {
+				continue;
+			},
+
+			Err(Cause) => {
+				return Err(format!("{}: {Cause}", At.display()));
+			},
 		};
 
 		let Value:serde_json::Value =

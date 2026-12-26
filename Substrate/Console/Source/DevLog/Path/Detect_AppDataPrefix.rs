@@ -1,15 +1,33 @@
 //! # DevLog::Path::Detect_AppDataPrefix: detect the app-data prefix once
+//!
+//! ## Contract
+//!
+//! - `Fn() -> Option<String>`: scans the platform app-data base directory for a
+//!   `land.editor.*mountain*` entry and returns its full path, or `None`.
+//! - `In(<Base>) -> Option<String>`: the same scan of one explicit base
+//!   directory, sorted by entry name so the choice is deterministic.
+//! - `MUST` use `$HOME/Library/Application Support` on macOS, `%APPDATA%` on
+//!   Windows, and `$XDG_DATA_HOME` (falling back to `$HOME/.local/share`) on
+//!   other Unix systems.
+//!
+//! ## Limits
+//!
+//! - The base directory is read once per process by `AppDataPrefix::Fn`.
+//! - A base directory that cannot be read is skipped.
 
 pub(in crate::DevLog) fn Fn() -> Option<String> {
-	let Ok(Home) = std::env::var("HOME") else {
-		return None;
-	};
+	for Base in Bases() {
+		if let Some(Found) = In(&Base) {
+			return Some(Found);
+		}
+	}
 
-	let Base = format!("{}/Library/Application Support", Home);
+	None
+}
 
-	let Ok(Entries) = std::fs::read_dir(&Base) else {
-		return None;
-	};
+/// Scan one explicit app-data base directory for the Mountain entry.
+pub(crate) fn In(Base:&str) -> Option<String> {
+	let Entries = std::fs::read_dir(Base).ok()?;
 
 	let mut Names:Vec<String> = Entries
 		.flatten()
@@ -23,5 +41,42 @@ pub(in crate::DevLog) fn Fn() -> Option<String> {
 
 	Names.sort();
 
-	Names.first().map(|Name| format!("{}/{}", Base, Name))
+	Names.first().map(|Name| {
+		std::path::Path::new(Base).join(Name).to_string_lossy().into_owned()
+	})
+}
+
+fn Bases() -> Vec<String> {
+	let mut Out:Vec<String> = Vec::new();
+
+	#[cfg(target_os = "macos")]
+	{
+		if let Ok(Home) = std::env::var("HOME") {
+			Out.push(format!("{Home}/Library/Application Support"));
+		}
+	}
+
+	#[cfg(windows)]
+	{
+		if let Ok(Base) = std::env::var("APPDATA") {
+			if !Base.is_empty() {
+				Out.push(Base);
+			}
+		}
+	}
+
+	#[cfg(all(unix, not(target_os = "macos")))]
+	{
+		if let Ok(Base) = std::env::var("XDG_DATA_HOME") {
+			if !Base.is_empty() {
+				Out.push(Base);
+			}
+		}
+
+		if let Ok(Home) = std::env::var("HOME") {
+			Out.push(format!("{Home}/.local/share"));
+		}
+	}
+
+	Out
 }

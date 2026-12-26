@@ -7,11 +7,12 @@
 //!   `Contract`, optional `Capability` and `Fallback`, `provider` and `source`
 //!   provenance. Text fields are owned `String`s so descriptors can be compiled
 //!   from embedded JSON facts without leaking memory or losing verbatim text.
-//! - `Signature::Parse` splits parameters at top-level commas only, tracks
-//!   `<>`, `()`, `{}` and `[]` nesting, skips quoted strings and comments, and
-//!   preserves every type text verbatim (trimmed). It never panics: malformed
-//!   input with no `(` or no matching `)` yields no parameters, an empty
-//!   `returns` and `ReturnKind::Unknown`.
+//! - `Signature::Parse` finds the opening `(` of the parameter list outside
+//!   comments and quoted strings, splits parameters at top-level commas only,
+//!   tracks `<>`, `()`, `{}` and `[]` nesting, skips quoted strings and
+//!   comments, and preserves every type text verbatim (trimmed). It never
+//!   panics: malformed input with no `(` or no matching `)` yields no
+//!   parameters, an empty `returns` and `ReturnKind::Unknown`.
 //! - `ReturnKind::Classify` maps return type text to `Thenable`, `Event`,
 //!   `Disposable`, `Void`, `Stream`, `Value` or `Unknown` by its leading type.
 //! - `Schema::new` sorts descriptors by `id` and keeps the first descriptor per

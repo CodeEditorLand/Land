@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - A `ProactorHandle<C>` MUST expose the same bounded `send`, `try_send` and
-//!   `is_closed` surface as `ReactorHandle<C>`, carrying completions of type
-//!   `C`.
+//! - A `ProactorHandle<C>` MUST expose the same bounded `send`, `try_send`,
+//!   `is_closed` and `close` surface as `ReactorHandle<C>`, carrying
+//!   completions of type `C`.
 //!
 //! ## Limits
 //!

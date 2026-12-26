@@ -5,6 +5,8 @@ pub(in crate::TypeScript::Machine) fn Fn(
 	Program:&Program<'_>,
 
 	Model:&mut Model::Source::Struct,
+
+	Source:&str,
 ) {
 	for Each in &Program.body {
 		match Each {
@@ -20,18 +22,18 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			},
 
 			Statement::ExportDeclaration(One) => {
-				Declaration(&One.declaration, Model);
+				Declaration(&One.declaration, Model, Source);
 			},
 
 			Statement::ExportDefaultDeclaration(One) => {
 				if let Some(Expression) = One.declaration.as_expression() {
-					Push(Model, "default", Expression_Kind(Expression));
+					Push(Model, "default", Expression_Kind(Expression), None);
 				}
 			},
 
 			Other => {
 				if let Some(Decl) = Other.as_declaration() {
-					Declaration(Decl, Model);
+					Declaration(Decl, Model, Source);
 				}
 			},
 		}

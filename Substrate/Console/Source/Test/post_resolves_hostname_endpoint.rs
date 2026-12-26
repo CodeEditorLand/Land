@@ -13,6 +13,8 @@ fn Fn() {
 
 	drop(Warm);
 
+	let Before = Stats().0;
+
 	assert!(
 		Post(&format!("http://localhost:{Port}"), "/v1/traces", "{}"),
 		"a hostname endpoint resolves through ToSocketAddrs and posts"
@@ -21,7 +23,7 @@ fn Fn() {
 	Server.join().expect("loopback server joins");
 
 	assert!(
-		Stats().0 >= Stats().0 + 1,
+		Stats().0 >= Before + 1,
 		"a successful hostname post increments sent"
 	);
 }

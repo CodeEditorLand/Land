@@ -10,3 +10,6 @@ pub mod Lock;
 
 #[path = "Support/ServeOnce.rs"]
 pub mod ServeOnce;
+
+#[path = "Support/ServeStatus.rs"]
+pub mod ServeStatus;

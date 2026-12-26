@@ -146,14 +146,10 @@ fn Validate_Inner(
 		},
 
 		Shape::LiteralNumber(Expected) => {
-			match Value.as_f64() {
-				Some(Actual)
-					if Expected
-						.parse::<f64>()
-						.is_ok_and(|Wanted| Wanted == Actual) =>
-				{
-					Ok(())
-				},
+			let Wanted = super::Parse::Parse_Number_Literal(Expected);
+
+			match (Wanted, Value.as_f64()) {
+				(Some(Wanted), Some(Actual)) if Wanted == Actual => Ok(()),
 
 				_ => Err(Type_Mismatch(Path, &This.Describe(), Value)),
 			}

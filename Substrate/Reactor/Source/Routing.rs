@@ -12,6 +12,9 @@
 //! - A missing surface or an exhausted candidate list MUST return a structured
 //!   `Decision` gap, never panic and never silently choose an unavailable or
 //!   semantically incompatible route.
+//! - A candidate declared `Fidelity::Incompatible` MUST NEVER be selected, even
+//!   when a surface or custom policy asks for `Incompatible`: it is counted as
+//!   a gap, and `PlanReport::gap_surfaces` lists every gap surface.
 //! - `Router` MUST skip candidates whose circuit is open after repeated
 //!   failures, record outcomes in a bounded `Ledger`, and never grow health or
 //!   ledger memory with unique surface names.

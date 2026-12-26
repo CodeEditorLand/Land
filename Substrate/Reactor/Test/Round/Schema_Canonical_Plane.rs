@@ -376,6 +376,54 @@ fn Parse_No_Return_And_Malformed_Input_Never_Panics() {
 }
 
 #[test]
+fn Parse_Skips_Parentheses_In_Quoted_Method_Names_And_Comments() {
+	// A quoted method name may itself contain parentheses; the parameter list
+	// starts at the first `(` outside the quoted name.
+	let Quoted = Signature::Parse("\"open(close)\"(value: string): number");
+
+	assert_eq!(Quoted.params, vec![Param_Of("value", "string", false, false)]);
+
+	assert_eq!(Quoted.returns, "number");
+
+	assert_eq!(Quoted.return_kind, ReturnKind::Value);
+
+	let Single = Signature::Parse("'a(b)'(flag?: boolean): void");
+
+	assert_eq!(Single.params, vec![Param_Of("flag", "boolean", true, false)]);
+
+	assert_eq!(Single.returns, "void");
+
+	assert_eq!(Single.return_kind, ReturnKind::Void);
+
+	// A comment in the leading name may contain `(` as well.
+	let Commented = Signature::Parse(
+		"method /* (ignored) */ (path: string, line?: number): Thenable<void>",
+	);
+
+	assert_eq!(
+		Commented.params,
+		vec![
+			Param_Of("path", "string", false, false),
+			Param_Of("line", "number", true, false),
+		]
+	);
+
+	assert_eq!(Commented.returns, "Thenable<void>");
+
+	assert_eq!(Commented.return_kind, ReturnKind::Thenable);
+
+	// An unterminated quote in the leading name leaves no usable parameter
+	// list.
+	let Unterminated = Signature::Parse("\"open(value: string): void");
+
+	assert!(Unterminated.params.is_empty());
+
+	assert_eq!(Unterminated.returns, "");
+
+	assert_eq!(Unterminated.return_kind, ReturnKind::Unknown);
+}
+
+#[test]
 fn ReturnKind_Classifies_By_Leading_Token() {
 	let Cases = [
 		("Thenable<readonly T[]>", ReturnKind::Thenable),

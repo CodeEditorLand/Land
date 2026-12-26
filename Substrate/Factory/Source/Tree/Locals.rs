@@ -24,11 +24,8 @@ pub(super) fn Fn(
 			continue;
 		}
 
-		let Text = match fs::read_to_string(File) {
-			Ok(Each) => Each,
-
-			Err(_) => continue,
-		};
+		let Text = fs::read_to_string(File)
+			.map_err(|Why| format!("{}: {Why}", File.display()))?;
 
 		if !Text.contains("L!") {
 			continue;

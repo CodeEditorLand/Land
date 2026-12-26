@@ -157,6 +157,10 @@ fn Quote_String(Value:&str) -> String {
 
 			'\0' => Out.push_str("\\0"),
 
+			Other if Other.is_control() => {
+				Out.push_str(&format!("\\u{{{:X}}}", Other as u32));
+			},
+
 			Other => Out.push(Other),
 		}
 	}

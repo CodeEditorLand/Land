@@ -16,6 +16,8 @@
 //!   `clear()`; `clear()` MUST drop retained entries only.
 //! - All methods MUST be safe to call from multiple threads; a poisoned lock
 //!   MUST be recovered instead of panicking.
+//! - All cumulative counters and per-method repeat counts MUST saturate at
+//!   `u64::MAX` instead of overflowing.
 //!
 //! ## Limits
 //!
@@ -120,10 +122,10 @@ impl GapRing {
 	) -> u64 {
 		let mut state = self.lock();
 
-		state.total += 1;
+		state.total = state.total.saturating_add(1);
 
 		if let Some(entry) = state.counts.get_mut(method) {
-			entry.count += 1;
+			entry.count = entry.count.saturating_add(1);
 
 			entry.route = route;
 
@@ -133,7 +135,7 @@ impl GapRing {
 		}
 
 		if state.order.capacity() == 0 {
-			state.evicted += 1;
+			state.evicted = state.evicted.saturating_add(1);
 
 			return 0;
 		}
@@ -142,7 +144,7 @@ impl GapRing {
 			if let Some(evicted_method) = state.order.push(method.to_string()) {
 				state.counts.remove(&evicted_method);
 
-				state.evicted += 1;
+				state.evicted = state.evicted.saturating_add(1);
 			}
 		} else {
 			state.order.push(method.to_string());

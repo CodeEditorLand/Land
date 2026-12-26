@@ -6,10 +6,13 @@
 //!   `<>`, `()`, `{}` and `[]` depth, skip quoted strings and comments, strip a
 //!   leading `...` rest marker and a trailing `?` optional marker before `:`,
 //!   and preserve every type text verbatim (trimmed).
-//! - `Parse` MUST take the return type from the top-level `:` after the
-//!   matching `)` of the parameter list. Without `(` or a matching `)`, or
-//!   without a return `:`, `params` is empty (for malformed lists) or parsed,
-//!   `returns` is empty and `return_kind` is `Unknown`. It MUST NOT panic.
+//! - `Parse` MUST find the parameter list's opening `(` outside comments and
+//!   quoted strings, so a quoted method name containing parentheses or a
+//!   comment containing `(` is skipped with the rest of the leading name. It
+//!   MUST take the return type from the top-level `:` after the matching `)` of
+//!   the parameter list. Without `(` or a matching `)`, or without a return
+//!   `:`, `params` is empty (for malformed lists) or parsed, `returns` is empty
+//!   and `return_kind` is `Unknown`. It MUST NOT panic.
 //! - `raw` MUST keep the original signature text verbatim.
 //!
 //! ## Limits

@@ -8,11 +8,14 @@
 //!   `undefined`, `void`, `boolean`, `number`, `string`), literals (string,
 //!   number, boolean), arrays (`T[]`, `Array<T>`, `ReadonlyArray<T>`), tuples
 //!   (`[A, B]`, including labeled elements), unions (`A | B`), intersections
-//!   (`A & B`), object literals (`{ a: string; b?: number }`), index signatures
-//!   (`{ [key: string]: T }` -> `Record(T)`), function types (`(a: string) =>
-//!   void`), `Thenable<T>`, `Promise<T>`, `Disposable`, `readonly T[]`,
-//!   `Record<string, T>` and named references (`Uri`, `TextDocument`, `T`,
-//!   `Foo<Bar>`) as `UnknownNamed`.
+//!   (`A & B`), string literals with single-character, `\xHH`, `\uHHHH`
+//!   (including surrogate pairs) and `\u{...}` escapes, decimal/`0x`/`0b`/`0o`
+//!   numeric literals with `_` separators, object literals (`{ a: string; b?:
+//!   number }` including numeric property names), index signatures (`{ [key:
+//!   string]: T }` -> `Record(T)`), function types (`(a: string) => void`),
+//!   `Thenable<T>`, `Promise<T>`, `Disposable`, `readonly T[]`, `Record<string,
+//!   T>` and named references (`Uri`, `TextDocument`, `T`, `Foo<Bar>`) as
+//!   `UnknownNamed`.
 //! - Utility wrappers such as `Partial<T>`, `Pick<T, K>` and `Omit<T, K>` are
 //!   kept as permissive `UnknownNamed` shapes: the substrate never
 //!   over-promises a structural rewrite it cannot prove.

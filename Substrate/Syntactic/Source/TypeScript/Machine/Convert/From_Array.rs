@@ -3,45 +3,17 @@
 /// Read one rendered array back into a model value.
 pub(in crate::TypeScript::Machine) fn Fn(
 	One:&oxc_ast::ast::ArrayExpression<'_>,
+
+	Allocator:&Allocator,
 ) -> Option<Model::Value::Enum> {
 	let mut Items:Vec<Model::Value::Enum> = Vec::new();
 
 	for Each in &One.elements {
-		Items.push(
-			(match Each {
-				ArrayExpressionElement::ObjectExpression(Inner) => {
-					From_Object(Inner)
-				},
-
-				ArrayExpressionElement::ArrayExpression(Inner) => Fn(Inner),
-
-				ArrayExpressionElement::StringLiteral(Inner) => {
-					Some(Model::Value::Enum::String(
-						Inner.value.as_str()?.to_string(),
-					))
-				},
-
-				ArrayExpressionElement::BooleanLiteral(Inner) => {
-					Some(Model::Value::Enum::Bool(Inner.value))
-				},
-
-				ArrayExpressionElement::NullLiteral(_) => {
-					Some(Model::Value::Enum::Null)
-				},
-
-				ArrayExpressionElement::NumericLiteral(Inner) => {
-					Some(Model::Value::Enum::Number(Inner.value))
-				},
-
-				_ => None,
-			})?,
-		);
+		Items.push(From_Expression(Each.as_expression()?, Allocator)?);
 	}
 
 	Some(Model::Value::Enum::Array(Items))
 }
-
-use std::{collections::BTreeSet, path::Path};
 
 use oxc_allocator::Allocator;
 use oxc_ast::{
@@ -74,7 +46,7 @@ use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{
 	Machine::{
-		Convert::From_Object::Fn as From_Object,
+		Convert::From_Expression::Fn as From_Expression,
 		Entry::Read::Fn as Read,
 	},
 	Model,

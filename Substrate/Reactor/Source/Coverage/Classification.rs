@@ -55,7 +55,9 @@ impl Classification {
 		}
 	}
 
-	/// A classification whose requested decision fell back to `decision`.
+	/// A classification whose requested decision resolved to `decision`;
+	/// `fell_back` is true only when the final decision differs from the
+	/// requested one.
 	pub fn fallback(
 		requested:Decision,
 
@@ -65,7 +67,17 @@ impl Classification {
 
 		confidence:Confidence,
 	) -> Self {
-		Self { decision, requested, reason, confidence, fell_back:true }
+		Self {
+			decision,
+
+			requested,
+
+			reason,
+
+			confidence,
+
+			fell_back:requested != decision,
+		}
 	}
 
 	/// The final route chosen.

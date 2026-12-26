@@ -56,3 +56,7 @@ path = "Test/Library.rs"
 [[test]]
 name = "Summary"
 path = "Test/Summary.rs"
+
+[[test]]
+name = "Machine"
+path = "Test/Machine.rs"

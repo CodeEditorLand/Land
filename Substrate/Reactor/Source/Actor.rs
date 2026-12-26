@@ -14,7 +14,8 @@
 //! - `Outbox` MUST collect events for one batch and yield them in push order.
 //! - `ReactorHandle` and `ProactorHandle` MUST send typed commands or
 //!   completions over the bounded port, with `send` waiting for capacity and
-//!   `try_send` refusing when full.
+//!   `try_send` refusing when full; `close` refuses further sends from every
+//!   clone while queued items drain.
 //!
 //! ## Limits
 //!

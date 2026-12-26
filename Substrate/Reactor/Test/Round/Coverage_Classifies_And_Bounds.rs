@@ -183,6 +183,87 @@ fn Longest_Match_And_Declaration_Order_Break_Ties() {
 }
 
 #[test]
+fn Rule_Specificity_Saturates_For_Very_Long_Matches() {
+	use Reactor::Coverage::{Decision, Flags, Rule, RuleKind};
+
+	let Long:&'static str = Box::leak("a".repeat(70_000).into_boxed_str());
+
+	assert_eq!(
+		RuleKind::Prefix(Long).matches(Long, Flags::EMPTY),
+		Some(u16::MAX)
+	);
+
+	assert_eq!(
+		RuleKind::Suffix(Long).matches(Long, Flags::EMPTY),
+		Some(u16::MAX)
+	);
+
+	assert_eq!(
+		RuleKind::Exact(Long).matches(Long, Flags::EMPTY),
+		Some(u16::MAX)
+	);
+
+	assert_eq!(
+		RuleKind::Namespace(Long).matches(Long, Flags::EMPTY),
+		Some(u16::MAX)
+	);
+
+	// A long prefix still outranks a shorter one instead of wrapping.
+	let Rule = Rule::prefix(Long, Decision::Delegate, "long");
+
+	assert_eq!(Rule.priority(Long, Flags::EMPTY), Some((3, u16::MAX)));
+}
+
+#[test]
+fn Fallback_To_The_Same_Decision_Does_Not_Report_Fell_Back() {
+	use Reactor::Coverage::{CoveragePlan, Decision, Flags, Rule};
+
+	// The primary decision requires a missing custom implementation; the
+	// declared fallback asks for the same decision through its default id.
+	let Plan = CoveragePlan::new(
+		Reactor::Coverage::Policy::new(
+			vec![
+				Rule::exact("method:delegate", Decision::Delegate, "rule")
+					.requires("custom:delegate")
+					.or(Decision::Delegate),
+			],
+			Decision::Unavailable,
+		),
+		&["delegate"],
+	);
+
+	let Classification = Plan.classify("method:delegate", Flags::REQUEST);
+
+	assert_eq!(Classification.decision(), Decision::Delegate);
+
+	assert_eq!(Classification.requested(), Decision::Delegate);
+
+	assert!(!Classification.fell_back());
+
+	assert!(Classification.is_covered());
+
+	// A fallback that changes the decision still reports that it fell back.
+	let Different = CoveragePlan::new(
+		Reactor::Coverage::Policy::new(
+			vec![
+				Rule::exact("method:native", Decision::Native, "rule")
+					.or(Decision::Delegate),
+			],
+			Decision::Unavailable,
+		),
+		&["delegate"],
+	);
+
+	let Fell_Back = Different.classify("method:native", Flags::REQUEST);
+
+	assert_eq!(Fell_Back.decision(), Decision::Delegate);
+
+	assert_eq!(Fell_Back.requested(), Decision::Native);
+
+	assert!(Fell_Back.fell_back());
+}
+
+#[test]
 fn Required_Flags_Gate_Discard_Rules() {
 	use Reactor::Coverage::{Decision, Flags, Policy, Rule};
 

@@ -4,9 +4,10 @@
 //!
 //! - `Requirement` rows MUST record one obligation per generated subject:
 //!   predicate, expected value, gate and status (`Satisfied`, `Open`,
-//!   `Refused`, `Waived`).
-//! - A requirement without a subject or gate MUST be refused; rows and metadata
-//!   MUST be replaced in one transaction.
+//!   `Refused`, `Waived`, or `Declared` for an authored declaration).
+//! - A requirement without an element, id, subject, predicate, expected value,
+//!   gate or status MUST be refused; rows and metadata MUST be replaced in one
+//!   transaction.
 //!
 //! ## Limits
 //!
@@ -60,11 +61,37 @@ Family! {
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Element.is_empty() || Each.ID.is_empty() {
-			return Err(String::from(
-				"a requirement needs an element and an id",
-			));
-		}
+		Operational::Seal::Require::Fn(
+			"a requirement",
+
+			&[
+				("Element", &Each.Element),
+
+				("Id", &Each.ID),
+
+				("Subject", &Each.Subject),
+
+				("Predicate", &Each.Predicate),
+
+				("Expected", &Each.Expected),
+
+				("Gate", &Each.Gate),
+
+				("Status", &Each.Status),
+			],
+		)?;
+
+		Operational::Seal::One_Of::Fn(
+			"requirement",
+
+			&Each.ID,
+
+			"status",
+
+			&Each.Status,
+
+			&["Satisfied", "Open", "Refused", "Waived", "Declared"],
+		)?;
 
 		Ok(())
 	},
@@ -105,3 +132,89 @@ pub fn Write_With(
 use std::path::Path;
 
 use Tabular::Storage::Table;
+
+#[cfg(test)]
+mod Tests {
+	use super::*;
+
+	#[test]
+	fn A_Requirement_Without_Subject_Predicate_Expected_Gate_Or_Status_Is_Refused()
+	 {
+		let Store = Path::new("");
+
+		let Complete = Type {
+			Element:String::from("Store"),
+
+			Expected:String::from("digest"),
+
+			Gate:String::from("Model::Gate"),
+
+			ID:String::from("Rail_Coverage"),
+
+			Predicate:String::from("Projection_Current"),
+
+			Source:String::from("plan:Store:Requirement"),
+
+			Status:String::from("Open"),
+
+			Subject:String::from("Substrate/Store/Model/Rails.md"),
+		};
+
+		assert!(Validate(Store, &Complete).is_ok());
+
+		for Missing in [
+			"Element",
+			"ID",
+			"Subject",
+			"Predicate",
+			"Expected",
+			"Gate",
+			"Status",
+		] {
+			let mut Each = Complete.clone();
+
+			match Missing {
+				"Element" => Each.Element.clear(),
+
+				"ID" => Each.ID.clear(),
+
+				"Subject" => Each.Subject.clear(),
+
+				"Predicate" => Each.Predicate.clear(),
+
+				"Expected" => Each.Expected.clear(),
+
+				"Gate" => Each.Gate.clear(),
+
+				"Status" => Each.Status.clear(),
+
+				_ => unreachable!(),
+			}
+
+			assert!(
+				Validate(Store, &Each).is_err(),
+				"a requirement without {Missing} must be refused"
+			);
+		}
+
+		let mut Unknown = Complete.clone();
+
+		Unknown.Status = String::from("Perhaps");
+
+		assert!(
+			Validate(Store, &Unknown).is_err(),
+			"a requirement with an unknown status must be refused"
+		);
+
+		for Known in ["Satisfied", "Open", "Refused", "Waived", "Declared"] {
+			let mut Each = Complete.clone();
+
+			Each.Status = String::from(Known);
+
+			assert!(
+				Validate(Store, &Each).is_ok(),
+				"status {Known} is accepted"
+			);
+		}
+	}
+}

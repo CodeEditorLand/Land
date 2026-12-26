@@ -4,19 +4,26 @@
 fn Fn() {
 	let _Guard = R!(Locked(Lock));
 
+	let Before = Stats().1;
+
 	assert!(
 		!Post("http://no-such-host.invalid:4318", "/v1/traces", "{}"),
 		"an unresolvable hostname fails"
 	);
 
-	assert!(Stats().1 >= Stats().1 + 1);
+	assert!(
+		Stats().1 >= Before + 1,
+		"an unresolvable hostname increments failed"
+	);
+
+	let Before = Stats().1;
 
 	assert!(
 		!Post("http://127.0.0.1:1", "/v1/traces", "{}"),
 		"a refused connection fails"
 	);
 
-	assert!(Stats().1 >= Stats().1 + 1);
+	assert!(Stats().1 >= Before + 1, "a refused connection increments failed");
 }
 
 use std::{

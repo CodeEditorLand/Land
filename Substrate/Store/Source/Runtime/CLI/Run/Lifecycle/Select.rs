@@ -61,9 +61,13 @@ pub fn Fn(Arguments:&[String]) {
 		},
 	};
 
-	let _ = crate::Flow::Rail::Write(Store, &Rails);
+	if let Err(Why) = crate::Flow::Rail::Write(Store, &Rails) {
+		Compositional::Fatal!("store: {Why}", 1);
+	}
 
-	let _ = crate::Flow::Rail::Write_Touches::Fn(Store, &Touches);
+	if let Err(Why) = crate::Flow::Rail::Write_Touches::Fn(Store, &Touches) {
+		Compositional::Fatal!("store: {Why}", 1);
+	}
 
 	println!(
 		"select	{} \\ {} rail(s), {} touch(es)",

@@ -16,7 +16,7 @@ impl super::Scratch {
 
 		let allocated = self.arena.alloc_str(source);
 
-		self.used += length;
+		self.used = self.used.saturating_add(length);
 
 		&*allocated
 	}

@@ -5,10 +5,12 @@ pub(in crate::TypeScript::Machine) fn Fn(
 	One:&OxcDeclaration<'_>,
 
 	Model:&mut Model::Source::Struct,
+
+	Source:&str,
 ) {
 	match One {
 		OxcDeclaration::VariableDeclaration(Decl) => {
-			Variables(Decl, Model);
+			Variables(Decl, Model, Source);
 		},
 
 		OxcDeclaration::TSInterfaceDeclaration(Decl) => {
@@ -16,6 +18,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 				Model,
 				&Decl.id.name.to_string(),
 				Model::Declare::Kind::Enum::Interface,
+				None,
 			);
 		},
 
@@ -24,6 +27,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 				Model,
 				&Decl.id.name.to_string(),
 				Model::Declare::Kind::Enum::TypeAlias,
+				None,
 			);
 		},
 
@@ -32,6 +36,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 				Model,
 				&Decl.id.name.to_string(),
 				Model::Declare::Kind::Enum::Enum,
+				None,
 			);
 		},
 
@@ -41,6 +46,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 					Model,
 					&ID.name.to_string(),
 					Model::Declare::Kind::Enum::Other,
+					None,
 				);
 			}
 		},
@@ -51,6 +57,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 					Model,
 					&ID.name.to_string(),
 					Model::Declare::Kind::Enum::Other,
+					None,
 				);
 			}
 		},

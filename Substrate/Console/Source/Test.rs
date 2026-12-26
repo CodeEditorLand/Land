@@ -30,5 +30,11 @@ pub mod post_resolves_hostname_endpoint;
 #[path = "Test/post_refuses_unresolvable_and_unreachable_endpoints.rs"]
 pub mod post_refuses_unresolvable_and_unreachable_endpoints;
 
+#[path = "Test/post_refuses_non_success_status.rs"]
+pub mod post_refuses_non_success_status;
+
+#[path = "Test/app_data_prefix_selects_mountain_entry.rs"]
+pub mod app_data_prefix_selects_mountain_entry;
+
 #[path = "Test/Support.rs"]
 pub mod Support;

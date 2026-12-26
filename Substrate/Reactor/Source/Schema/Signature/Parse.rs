@@ -2,10 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Parse(raw)` MUST find the first `(` (skipping any leading method or
-//!   function name), match its closing `)` while skipping comments and quoted
-//!   strings, split the inner text at top-level commas, and read the return
-//!   type after the top-level `:` following the closing `)`.
+//! - `Parse(raw)` MUST find the first `(` outside comments and quoted strings
+//!   (skipping any leading method or function name, even a quoted method name
+//!   containing parentheses), match its closing `)` while skipping comments and
+//!   quoted strings, split the inner text at top-level commas, and read the
+//!   return type after the top-level `:` following the closing `)`.
 //! - Malformed input (no `(`, no matching `)`, no return `:`) MUST yield empty
 //!   `returns` and `ReturnKind::Unknown`, with whatever parameters could be
 //!   parsed, and MUST NOT panic.
@@ -33,7 +34,7 @@ impl super::Signature {
 	pub fn Parse(raw:&str) -> Self {
 		let Trimmed = raw.trim();
 
-		let Some(Open) = Trimmed.find('(') else {
+		let Some(Open) = Find_Open(Trimmed) else {
 			return Self::Unparsed(raw);
 		};
 
@@ -78,6 +79,23 @@ impl super::Signature {
 			raw:raw.to_string(),
 		}
 	}
+}
+
+/// Find the first `(` outside comments and quoted strings.
+fn Find_Open(Text:&str) -> Option<usize> {
+	let mut Index = 0usize;
+
+	while Index < Text.len() {
+		match Next_Step(Text, Index) {
+			Step::Skip(Next) => Index = Next,
+
+			Step::Char('(', Next) => return Some(Index),
+
+			Step::Char(_, Next) => Index = Next,
+		}
+	}
+
+	None
 }
 
 /// Find the `)` matching the `(` at `Open`, skipping comments and strings.

@@ -4,6 +4,8 @@
 //!
 //! - `Fn(<Source>, <Local>, <Path>, <Provider>) -> Result<String, String>`:
 //!   expands one authored source string with a build-time provider for `Bind`.
+//! - `MUST` prune `L!` blocks and lexeme imports even when the source carries
+//!   no lexeme call (mechanism: the first pass runs on `Prunable`).
 //!
 //! ## Limits
 //!
@@ -37,8 +39,14 @@ pub fn Fn(
 		.parse::<Stream>()
 		.map_err(|Why| format!("{Path}: lex error: {Why}"))?;
 
-	for _ in 0..16 {
-		if !super::HasLexeme::Fn(&Working, &Local_Map) {
+	let mut Pass = 0usize;
+
+	while Pass < 16 {
+		let Has_Calls = super::HasLexeme::Fn(&Working, &Local_Map);
+
+		let Needs_Prune = Pass == 0 && super::Prunable::Fn(&Working);
+
+		if !Has_Calls && !Needs_Prune {
 			break;
 		}
 
@@ -49,6 +57,8 @@ pub fn Fn(
 			Path,
 			Provider,
 		)?;
+
+		Pass += 1;
 	}
 
 	if super::HasLexeme::Fn(&Working, &Local_Map) {

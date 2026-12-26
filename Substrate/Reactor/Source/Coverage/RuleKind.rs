@@ -10,7 +10,7 @@
 //! - `Predicate(function)` matches when the predicate accepts the method and
 //!   flags.
 //! - `matches` MUST return the match specificity (matched text length, `0` for
-//!   predicates) or `None`.
+//!   predicates, saturating at `u16::MAX`) or `None`.
 //! - `tier` MUST rank `Exact` (4) above `Namespace` and `Prefix` (3), above
 //!   `Suffix` (2), above `Predicate` (1).
 //!
@@ -44,7 +44,7 @@ impl RuleKind {
 		match self {
 			Self::Exact(value) => {
 				match method == *value {
-					true => Some(value.len() as u16),
+					true => Some(Specificity(value.len())),
 
 					false => None,
 				}
@@ -52,7 +52,7 @@ impl RuleKind {
 
 			Self::Namespace(value) => {
 				match namespace_of(method) == *value {
-					true => Some(value.len() as u16),
+					true => Some(Specificity(value.len())),
 
 					false => None,
 				}
@@ -60,7 +60,7 @@ impl RuleKind {
 
 			Self::Prefix(value) => {
 				match method.starts_with(*value) {
-					true => Some(value.len() as u16),
+					true => Some(Specificity(value.len())),
 
 					false => None,
 				}
@@ -68,7 +68,7 @@ impl RuleKind {
 
 			Self::Suffix(value) => {
 				match method.ends_with(*value) {
-					true => Some(value.len() as u16),
+					true => Some(Specificity(value.len())),
 
 					false => None,
 				}
@@ -111,6 +111,11 @@ impl RuleKind {
 			Self::Predicate(_) => "Predicate",
 		}
 	}
+}
+
+/// Clamp a matched-text length into the `u16` specificity range.
+fn Specificity(Length:usize) -> u16 {
+	u16::try_from(Length).unwrap_or(u16::MAX)
 }
 
 /// The leading namespace segment of a method name.

@@ -511,3 +511,90 @@ fn Fn() {
 
 	assert_eq!(Zero.ledger().total(), 1);
 }
+
+#[test]
+fn Incompatible_Candidates_Are_Never_Selected_And_Reports_List_Every_Gap() {
+	let Incompatible_Only = Surface::new(
+		"surface:incompatible",
+		"Tests",
+		Contract::Request(),
+		vec![
+			Candidate::new(
+				Route::Native,
+				"native:incompatible",
+				Fidelity::Incompatible,
+			),
+			Candidate::new(
+				Route::Legacy,
+				"legacy:incompatible",
+				Fidelity::Incompatible,
+			),
+		],
+	)
+	.requiring(Fidelity::Incompatible);
+
+	// Even a surface and policy that ask for `Incompatible` must not select an
+	// incompatible candidate.
+	let Lenient =
+		Policy { minimum:Fidelity::Incompatible, allow_discard:false };
+
+	let Available = CapabilitySet::new();
+
+	let Plan = Plan::new(vec![Incompatible_Only.clone()]);
+
+	let Decision = Plan.resolve("surface:incompatible", &Available, &Lenient);
+
+	assert!(Decision.is_gap());
+
+	assert_eq!(Decision.reason, "NoSemanticallyCompatibleRoute");
+
+	assert_eq!(Decision.fidelity, Fidelity::Incompatible);
+
+	let Report = Plan.report(&Available, &Lenient);
+
+	assert_eq!((Report.total, Report.gaps), (1, 1));
+
+	assert_eq!(Report.gap_surfaces, vec!["surface:incompatible"]);
+
+	assert!(!Report.is_complete());
+
+	// The router applies the same acceptance rule and returns the same gap.
+	let Router = Router::new(Plan::new(vec![Incompatible_Only]), 2, 4);
+
+	let Healthy = Router.resolve("surface:incompatible", &Available, &Lenient);
+
+	assert!(Healthy.is_gap());
+
+	assert_eq!(Healthy.reason, "NoSemanticallyCompatibleRoute");
+
+	// A compatible fallback after an incompatible candidate is still chosen.
+	let With_Fallback = Plan::new(vec![Surface::new(
+		"surface:fallback",
+		"Tests",
+		Contract::ReadOnlyRequest(),
+		vec![
+			Candidate::new(Route::Native, "native:bad", Fidelity::Incompatible),
+			Candidate::new(Route::Legacy, "legacy:ok", Fidelity::Equivalent),
+		],
+	)]);
+
+	let Chosen = With_Fallback.resolve(
+		"surface:fallback",
+		&Available,
+		&Policy::Parity(),
+	);
+
+	assert_eq!(Chosen.route, Some(Route::Legacy));
+
+	assert_eq!(Chosen.implementation, Some("legacy:ok"));
+
+	assert_eq!(Chosen.fidelity, Fidelity::Equivalent);
+
+	assert!(Chosen.is_parity());
+
+	let Report = With_Fallback.report(&Available, &Lenient);
+
+	assert_eq!((Report.gaps, Report.gap_surfaces.len()), (0, 0));
+
+	assert_eq!(Report.exact + Report.equivalent, 1);
+}

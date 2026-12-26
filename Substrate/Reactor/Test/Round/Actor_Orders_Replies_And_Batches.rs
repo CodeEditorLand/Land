@@ -273,3 +273,44 @@ fn Outbox_And_Default_On_Event_Are_Usable_For_Manual_Composition() {
 
 	assert_eq!(outbox.into_iter().collect::<Vec<_>>(), vec![5, 6, 7]);
 }
+
+#[tokio::test]
+async fn Closing_Handle_Refuses_New_Commands_And_Drains_Queued() {
+	let (handle, task) = spawn(
+		Counter { total:0, handled:Arc::new(AtomicUsize::new(0)) },
+		8,
+		|_event:Event| {},
+	);
+
+	let clone = handle.clone();
+
+	let (reply, response) = oneshot::channel();
+
+	handle.try_send(Command::Add(4, reply)).unwrap();
+
+	handle.close();
+
+	assert!(handle.is_closed());
+
+	assert!(clone.is_closed());
+
+	let (refused_reply, _refused_response) = oneshot::channel();
+
+	assert!(matches!(
+		clone.try_send(Command::Add(1, refused_reply)),
+		Err(TrySendError::Closed(_))
+	));
+
+	let (refused_reply, _refused_response) = oneshot::channel();
+
+	assert!(clone.send(Command::Add(1, refused_reply)).await.is_err());
+
+	// The already queued command still drains and replies after close.
+	assert_eq!(response.await.unwrap(), 4);
+
+	drop(clone);
+
+	drop(handle);
+
+	task.await.unwrap();
+}

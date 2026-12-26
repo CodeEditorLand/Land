@@ -31,7 +31,7 @@ impl super::super::super::Struct {
 
 		let mut Model = Model::Source::Struct::default();
 
-		Collect(&Parsed.program, &mut Model);
+		Collect(&Parsed.program, &mut Model, Text);
 
 		Model.Collisions()?;
 

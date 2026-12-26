@@ -3,7 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn(<Stream>, <Local>, <Global>, <Path>, <Provider>) -> Result<Stream,
-//!   String>`: rewrites every lexeme call in a token stream.
+//!   String>`: rewrites every lexeme call in a token stream and prunes `L!`
+//!   blocks and `use Lexeme::L;` imports.
 //!
 //! ## Limits
 //!
@@ -56,6 +57,12 @@ pub(super) fn Fn(
 				})?,
 			));
 
+			Index = End;
+
+			continue;
+		}
+
+		if let Some(End) = super::ImportAt::Fn(&Tokens, Index) {
 			Index = End;
 
 			continue;

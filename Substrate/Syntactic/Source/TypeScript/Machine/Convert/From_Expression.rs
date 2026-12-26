@@ -3,6 +3,8 @@
 /// Read one rendered expression back into a model value.
 pub(in crate::TypeScript::Machine) fn Fn(
 	Each:&Expression<'_>,
+
+	Allocator:&Allocator,
 ) -> Option<Model::Value::Enum> {
 	match Each {
 		Expression::StringLiteral(One) => {
@@ -19,12 +21,22 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			Some(Model::Value::Enum::Number(One.value))
 		},
 
-		Expression::ArrayExpression(One) => From_Array(One),
+		Expression::ArrayExpression(One) => From_Array(One, Allocator),
 
-		Expression::ObjectExpression(One) => From_Object(One),
+		Expression::ObjectExpression(One) => From_Object(One, Allocator),
+
+		Expression::Identifier(One) => {
+			Some(Model::Value::Enum::Reference(One.name.to_string()))
+		},
+
+		Expression::CallExpression(One) => From_Call(One, Allocator),
+
+		Expression::ParenthesizedExpression(One) => {
+			Fn(&One.expression, Allocator)
+		},
 
 		Expression::TSAsExpression(One) => {
-			let Inner = Fn(&One.expression)?;
+			let Inner = Fn(&One.expression, Allocator)?;
 
 			match Is_Const(&One.type_annotation) {
 				true => Some(Model::Value::Enum::AsConst(Box::new(Inner))),
@@ -34,7 +46,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 		},
 
 		Expression::TSSatisfiesExpression(One) => {
-			let Inner = Fn(&One.expression)?;
+			let Inner = Fn(&One.expression, Allocator)?;
 
 			let Tail = From_Type(&One.type_annotation)?;
 
@@ -45,7 +57,47 @@ pub(in crate::TypeScript::Machine) fn Fn(
 	}
 }
 
-use std::{collections::BTreeSet, path::Path};
+/// Read one rendered generic call back into a model call: the callee is a
+/// bare identifier, every type argument renders canonically through OXC and
+/// every argument is itself a model expression.
+fn From_Call(
+	One:&oxc_ast::ast::CallExpression<'_>,
+
+	Allocator:&Allocator,
+) -> Option<Model::Value::Enum> {
+	if One.optional {
+		return None;
+	}
+
+	let Expression::Identifier(Callee) = One.callee.without_parentheses()
+	else {
+		return None;
+	};
+
+	let mut Generic:Vec<String> = Vec::new();
+
+	if let Some(Arguments) = &One.type_arguments {
+		for Each in &Arguments.params {
+			let Type = From_Type(Each)?;
+
+			Generic.push(Type_Text(&Type, Allocator).ok()?);
+		}
+	}
+
+	let mut Args:Vec<Model::Value::Enum> = Vec::new();
+
+	for Each in &One.arguments {
+		Args.push(Fn(Each.as_expression()?, Allocator)?);
+	}
+
+	Some(Model::Value::Enum::Call {
+		Name:Callee.name.to_string(),
+
+		Generic,
+
+		Args,
+	})
+}
 
 use oxc_allocator::Allocator;
 use oxc_ast::{
@@ -77,11 +129,14 @@ use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{
-	Machine::Convert::{
-		From_Array::Fn as From_Array,
-		From_Object::Fn as From_Object,
-		From_Type::Fn as From_Type,
-		Is_Const::Fn as Is_Const,
+	Machine::{
+		Convert::{
+			From_Array::Fn as From_Array,
+			From_Object::Fn as From_Object,
+			From_Type::Fn as From_Type,
+			Is_Const::Fn as Is_Const,
+		},
+		Render::Type_Text::Fn as Type_Text,
 	},
 	Model,
 };

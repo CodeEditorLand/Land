@@ -7,13 +7,15 @@ pub(in crate::TypeScript::Machine) fn Fn(
 	Name:&str,
 
 	Kind:Model::Declare::Kind::Enum,
+
+	Type:Option<String>,
 ) {
 	Model.Declarations.push(Model::Declare::Declaration::Struct {
 		Name:Name.to_string(),
 
 		Kind,
 
-		Type:None,
+		Type,
 	});
 }
 

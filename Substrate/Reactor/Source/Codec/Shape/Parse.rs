@@ -6,6 +6,10 @@
 //!   including unterminated brackets, quotes, comments and deeply nested text.
 //! - Comments are stripped before scanning; quoted strings are skipped while
 //!   looking for separators.
+//! - String literal types decode single-character escapes plus `\xHH`, `\uHHHH`
+//!   (including surrogate pairs) and `\u{...}` code-point escapes.
+//! - Numeric literal types accept decimal, `0x`, `0b` and `0o` forms with `_`
+//!   separators between digits; numeric property names are accepted.
 //! - Function types are recognized before union/intersection splitting so the
 //!   return type of `(a: string) => void | T` is the whole union.
 //! - Recursion is capped at `MAX_DEPTH`; deeper input degrades to `Unknown`.
@@ -513,6 +517,36 @@ fn Parse_Field_Name(Member:&str) -> Option<(String, &str)> {
 		let (Name, End) = Parse_String_Literal(Member)?;
 
 		return Some((Name, &Member[End..]));
+	}
+
+	// Numeric property names (`0`, `1.5`, `0x10`).
+	if Member
+		.as_bytes()
+		.first()
+		.is_some_and(|Byte| Byte.is_ascii_digit() || *Byte == b'-')
+	{
+		let mut End = 0usize;
+
+		for (Index, Character) in Member.char_indices() {
+			let Numeric = Character.is_ascii_alphanumeric()
+				|| matches!(Character, '_' | '.' | '+' | '-');
+
+			if !Numeric {
+				break;
+			}
+
+			End = Index + Character.len_utf8();
+		}
+
+		if End > 0 {
+			let Name = &Member[..End];
+
+			if Parse_Number_Literal(Name).is_some() {
+				return Some((Name.to_string(), &Member[End..]));
+			}
+		}
+
+		return None;
 	}
 
 	let mut End = 0usize;
@@ -1150,6 +1184,12 @@ fn Parse_String_Literal(S:&str) -> Option<(String, usize)> {
 
 				'0' => Value.push('\0'),
 
+				'b' => Value.push('\u{0008}'),
+
+				'f' => Value.push('\u{000C}'),
+
+				'v' => Value.push('\u{000B}'),
+
 				'\\' => Value.push('\\'),
 
 				'\'' => Value.push('\''),
@@ -1157,6 +1197,59 @@ fn Parse_String_Literal(S:&str) -> Option<(String, usize)> {
 				'"' => Value.push('"'),
 
 				'`' => Value.push('`'),
+
+				'x' => {
+					let (Code, Next) = Decode_Hex(S, Index, 2)?;
+
+					Index = Next;
+
+					Value.push(char::from_u32(Code)?);
+				},
+
+				'u' => {
+					if S[Index..].starts_with('{') {
+						let Close = S[Index + 1..].find('}')? + Index + 1;
+
+						let Digits = &S[Index + 1..Close];
+
+						if Digits.is_empty() || Digits.len() > 6 {
+							return None;
+						}
+
+						let (Code, _) = Decode_Hex(Digits, 0, Digits.len())?;
+
+						Value.push(char::from_u32(Code)?);
+
+						Index = Close + 1;
+					} else {
+						let (First, After_First) = Decode_Hex(S, Index, 4)?;
+
+						Index = After_First;
+
+						if (0xD800..=0xDBFF).contains(&First) {
+							if !S[Index..].starts_with("\\u") {
+								return None;
+							}
+
+							let (Second, After_Second) =
+								Decode_Hex(S, Index + 2, 4)?;
+
+							if !(0xDC00..=0xDFFF).contains(&Second) {
+								return None;
+							}
+
+							Index = After_Second;
+
+							let Combined = 0x10000
+								+ ((First - 0xD800) << 10)
+								+ (Second - 0xDC00);
+
+							Value.push(char::from_u32(Combined)?);
+						} else {
+							Value.push(char::from_u32(First)?);
+						}
+					}
+				},
 
 				Other => Value.push(Other),
 			}
@@ -1176,8 +1269,152 @@ fn Parse_String_Literal(S:&str) -> Option<(String, usize)> {
 	None
 }
 
-/// Whether `S` is exactly a decimal number literal.
-fn Is_Number_Literal(S:&str) -> bool {
+/// Decode exactly `Count` hexadecimal digits starting at `Start`.
+fn Decode_Hex(Text:&str, Start:usize, Count:usize) -> Option<(u32, usize)> {
+	let Bytes = Text.as_bytes();
+
+	let End = Start.checked_add(Count)?;
+
+	let Slice = Bytes.get(Start..End)?;
+
+	let mut Value = 0u32;
+
+	for &Byte in Slice {
+		let Digit = match Byte {
+			b'0'..=b'9' => u32::from(Byte - b'0'),
+
+			b'a'..=b'f' => u32::from(Byte - b'a') + 10,
+
+			b'A'..=b'F' => u32::from(Byte - b'A') + 10,
+
+			_ => return None,
+		};
+
+		Value = Value * 16 + Digit;
+	}
+
+	Some((Value, End))
+}
+
+/// Whether `S` is exactly a numeric literal (decimal, hex, binary or octal,
+/// with optional `_` separators between digits).
+fn Is_Number_Literal(S:&str) -> bool { Parse_Number_Literal(S).is_some() }
+
+/// Parse one numeric literal type text into its numeric value.
+pub(super) fn Parse_Number_Literal(Text:&str) -> Option<f64> {
+	let Text = Text.trim();
+
+	if Text.is_empty() {
+		return None;
+	}
+
+	let (Sign, Body) = match Text.as_bytes()[0] {
+		b'-' => (-1.0f64, &Text[1..]),
+
+		b'+' => (1.0f64, &Text[1..]),
+
+		_ => (1.0f64, Text),
+	};
+
+	if Body.is_empty() {
+		return None;
+	}
+
+	if let Some(Digits) =
+		Body.strip_prefix("0x").or_else(|| Body.strip_prefix("0X"))
+	{
+		return Parse_Radix_Literal(Sign, Digits, 16);
+	}
+
+	if let Some(Digits) =
+		Body.strip_prefix("0b").or_else(|| Body.strip_prefix("0B"))
+	{
+		return Parse_Radix_Literal(Sign, Digits, 2);
+	}
+
+	if let Some(Digits) =
+		Body.strip_prefix("0o").or_else(|| Body.strip_prefix("0O"))
+	{
+		return Parse_Radix_Literal(Sign, Digits, 8);
+	}
+
+	if !Underscores_Between(Body, |Byte| Byte.is_ascii_digit()) {
+		return None;
+	}
+
+	let Clean:String =
+		Body.chars().filter(|Character| *Character != '_').collect();
+
+	if !Is_Decimal_Literal(&Clean) {
+		return None;
+	}
+
+	Clean.parse::<f64>().ok().map(|Value| Sign * Value)
+}
+
+/// Parse the digits of a `0x`/`0b`/`0o` literal into a floating value.
+fn Parse_Radix_Literal(Sign:f64, Digits:&str, Radix:u32) -> Option<f64> {
+	if Digits.is_empty() {
+		return None;
+	}
+
+	if !Underscores_Between(Digits, |Byte| char::from(Byte).is_digit(Radix)) {
+		return None;
+	}
+
+	let mut Value = 0.0f64;
+
+	let mut Any = false;
+
+	for Character in Digits.chars() {
+		if Character == '_' {
+			continue;
+		}
+
+		let Digit = Character.to_digit(Radix)?;
+
+		Value = Value * f64::from(Radix) + f64::from(Digit);
+
+		Any = true;
+	}
+
+	if !Any {
+		return None;
+	}
+
+	Some(Sign * Value)
+}
+
+/// Whether every `_` in `Text` sits between two bytes accepted by `Is_Digit`;
+/// leading, trailing and repeated separators are rejected.
+fn Underscores_Between(Text:&str, Is_Digit:impl Fn(u8) -> bool) -> bool {
+	let Bytes = Text.as_bytes();
+
+	if Bytes.first() == Some(&b'_') || Bytes.last() == Some(&b'_') {
+		return false;
+	}
+
+	for (Index, Byte) in Bytes.iter().enumerate() {
+		if *Byte != b'_' {
+			continue;
+		}
+
+		let Previous = Index.checked_sub(1).and_then(|At| Bytes.get(At));
+
+		let Next = Bytes.get(Index + 1);
+
+		if !Previous.is_some_and(|Byte| Is_Digit(*Byte))
+			|| !Next.is_some_and(|Byte| Is_Digit(*Byte))
+		{
+			return false;
+		}
+	}
+
+	true
+}
+
+/// Whether `S` is exactly a decimal numeric literal without separators.
+fn Is_Decimal_Literal(S:&str) -> bool {
 	let Bytes = S.as_bytes();
 
 	if Bytes.is_empty() {

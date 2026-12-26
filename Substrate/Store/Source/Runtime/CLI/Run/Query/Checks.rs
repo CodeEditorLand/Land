@@ -14,45 +14,52 @@ pub fn Fn(Arguments:&[String]) {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
 
-	match crate::Build::Check::Write(
-		std::path::Path::new(&Arguments[1]),
-		&crate::Build::Check::Defaults(),
-	) {
+	let Store = std::path::Path::new(&Arguments[1]);
+
+	match crate::Build::Check::Write(Store, &crate::Build::Check::Defaults()) {
 		Ok(Count) => {
-			let Terminals = crate::Lifecycle::Terminal::Write(
-				std::path::Path::new(&Arguments[1]),
+			let Terminals = match crate::Lifecycle::Terminal::Write(
+				Store,
 				&crate::Lifecycle::Terminal::Defaults(),
-			)
-			.unwrap_or(0);
+			) {
+				Ok(Written) => Written,
 
-			let Connections = crate::Flow::Connection::Write(
-				std::path::Path::new(&Arguments[1]),
+				Err(Why) => {
+					eprintln!("checks	Terminal	refused: {Why}");
+
+					0
+				},
+			};
+
+			let Connections = match crate::Flow::Connection::Write(
+				Store,
 				&crate::Flow::Connection::Defaults(),
-			)
-			.unwrap_or(0);
+			) {
+				Ok(Written) => Written,
 
-			let _ = crate::Flow::Reducer::Run(
-				std::path::Path::new(&Arguments[1]),
-				"Connection::Derive",
-			);
+				Err(Why) => {
+					eprintln!("checks	Connection	refused: {Why}");
 
+					0
+				},
+			};
+
+			// Every derivation the verb runs reports its refusal by name
+			// instead of silently leaving the derived tables incomplete.
 			for Derive in [
+				"Connection::Derive",
 				"View::Derive",
 				"Column::Derive",
 				"Index::Derive",
 				"Listener::Derive",
 			] {
-				let _ = crate::Flow::Reducer::Run(
-					std::path::Path::new(&Arguments[1]),
-					Derive,
-				);
+				if let Err(Why) = crate::Flow::Reducer::Run(Store, Derive) {
+					eprintln!("checks	{Derive}	refused: {Why}");
+				}
 			}
 
-			let Keys = crate::Flow::Reducer::Run(
-				std::path::Path::new(&Arguments[1]),
-				"Key::Collect",
-			)
-			.unwrap_or_else(|Why| Why);
+			let Keys = crate::Flow::Reducer::Run(Store, "Key::Collect")
+				.unwrap_or_else(|Why| Why);
 
 			println!(
 				"checks	{Count} check(s) written; {Terminals} terminal(s) \

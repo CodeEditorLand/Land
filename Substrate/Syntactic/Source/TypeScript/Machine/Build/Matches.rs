@@ -1,7 +1,9 @@
 //! # Syntactic::TypeScript::Machine::Build::Matches: Matches
 
-/// Whether one rendered expression carries the expected value, checking the
-/// `AsConst`/`Satisfies` wrappers structurally and the type tail by text.
+/// Whether one rendered expression carries the expected value: the
+/// `AsConst`/`Satisfies` wrappers and containers are matched structurally, a
+/// `Raw` value by its canonical OXC rendering, a reference and a generic call
+/// by their shape, and the type tail by text.
 pub(in crate::TypeScript::Machine) fn Fn(
 	Expected:&Model::Value::Enum,
 
@@ -46,13 +48,222 @@ pub(in crate::TypeScript::Machine) fn Fn(
 				&& Fn(Inner, &One.expression, Output, Allocator)
 		},
 
+		Model::Value::Enum::Raw(Text) => Raw_Matches(Text, Actual, Output),
+
+		Model::Value::Enum::Object(Members)
+		| Model::Value::Enum::Object_Compact(Members)
+		| Model::Value::Enum::Object_Spaced(Members)
+		| Model::Value::Enum::InlineObject(Members)
+		| Model::Value::Enum::InlineObject_Optional(Members) => {
+			Object_Matches(Members, Actual, Output, Allocator)
+		},
+
+		Model::Value::Enum::Array(Items)
+		| Model::Value::Enum::Array_Inline(Items)
+		| Model::Value::Enum::InlineArray(Items) => {
+			Array_Matches(Items, Actual, Output, Allocator)
+		},
+
+		Model::Value::Enum::Call { Name, Generic, Args } => {
+			Call_Matches(Name, Generic, Args, Actual, Output, Allocator)
+		},
+
+		Model::Value::Enum::Reference(Name) => {
+			matches!(Actual, Expression::Identifier(One) if One.name.as_str() == Name.as_str())
+		},
+
+		Model::Value::Enum::Union(_) => false,
+
 		Other => {
-			From_Expression(Actual).map(|Read| &Read == Other).unwrap_or(false)
+			From_Expression(Actual, Allocator)
+				.map(|Read| &Read == Other)
+				.unwrap_or(false)
 		},
 	}
 }
 
-use std::{collections::BTreeSet, path::Path};
+/// Whether a raw expression text denotes the actual expression: both render
+/// through the same OXC codegen, so spacing and quoting normalize identically.
+fn Raw_Matches(Text:&str, Actual:&Expression<'_>, Output:&str) -> bool {
+	let Span = Actual.span();
+
+	let Some(Actual_Text) = Output.get(Span.start as usize..Span.end as usize)
+	else {
+		return false;
+	};
+
+	match Value_Text(&Model::Value::Enum::Raw(Text.to_string())) {
+		Ok(Expected_Text) => Expected_Text.trim() == Actual_Text.trim(),
+
+		Err(_) => false,
+	}
+}
+
+/// Match one expected object's members, in order, against the actual object.
+fn Object_Matches(
+	Members:&[(String, Model::Value::Enum)],
+
+	Actual:&Expression<'_>,
+
+	Output:&str,
+
+	Allocator:&Allocator,
+) -> bool {
+	let Expression::ObjectExpression(One) = Actual else {
+		return false;
+	};
+
+	if One.properties.len() != Members.len() {
+		return false;
+	}
+
+	for ((Key, Value), Each) in Members.iter().zip(One.properties.iter()) {
+		let ObjectPropertyKind::ObjectProperty(Property) = Each else {
+			return false;
+		};
+
+		let Bracketed =
+			Key.strip_prefix('[').and_then(|Each| Each.strip_suffix(']'));
+
+		let Matches_Key = match (&Property.key, Bracketed) {
+			(PropertyKey::Identifier(ID), Some(Inner)) => {
+				ID.name.as_str() == Inner
+			},
+
+			(PropertyKey::StaticIdentifier(ID), None) => {
+				ID.name.as_str() == Key.as_str()
+			},
+
+			(PropertyKey::StaticStringLiteral(Text), _) => {
+				Text.value.as_str() == Some(Key.as_str())
+			},
+
+			_ => false,
+		};
+
+		if !Matches_Key || !Fn(Value, &Property.value, Output, Allocator) {
+			return false;
+		}
+	}
+
+	true
+}
+
+/// Match one expected array's items, in order, against the actual array.
+fn Array_Matches(
+	Items:&[Model::Value::Enum],
+
+	Actual:&Expression<'_>,
+
+	Output:&str,
+
+	Allocator:&Allocator,
+) -> bool {
+	let Expression::ArrayExpression(One) = Actual else {
+		return false;
+	};
+
+	if One.elements.len() != Items.len() {
+		return false;
+	}
+
+	for (Item, Each) in Items.iter().zip(One.elements.iter()) {
+		let Some(Element) = Each.as_expression() else {
+			return false;
+		};
+
+		if !Fn(Item, Element, Output, Allocator) {
+			return false;
+		}
+	}
+
+	true
+}
+
+/// Match one expected generic call against the actual call expression.
+fn Call_Matches(
+	Name:&str,
+
+	Generic:&[String],
+
+	Args:&[Model::Value::Enum],
+
+	Actual:&Expression<'_>,
+
+	Output:&str,
+
+	Allocator:&Allocator,
+) -> bool {
+	let Expression::CallExpression(One) = Actual else {
+		return false;
+	};
+
+	if One.optional {
+		return false;
+	}
+
+	let Expression::Identifier(Callee) = One.callee.without_parentheses()
+	else {
+		return false;
+	};
+
+	if Callee.name.as_str() != Name {
+		return false;
+	}
+
+	let Actual_Generic:Vec<&str> = match &One.type_arguments {
+		Some(Arguments) => {
+			let mut Out = Vec::new();
+
+			for Each in &Arguments.params {
+				let Span = Each.span();
+
+				let Some(Text) =
+					Output.get(Span.start as usize..Span.end as usize)
+				else {
+					return false;
+				};
+
+				Out.push(Text);
+			}
+
+			Out
+		},
+
+		None => Vec::new(),
+	};
+
+	if Actual_Generic.len() != Generic.len() {
+		return false;
+	}
+
+	for (Expected, Actual) in Generic.iter().zip(Actual_Generic.iter()) {
+		if Squash(Expected) != Squash(Actual) {
+			return false;
+		}
+	}
+
+	if One.arguments.len() != Args.len() {
+		return false;
+	}
+
+	for (Arg, Each) in Args.iter().zip(One.arguments.iter()) {
+		let Some(Argument) = Each.as_expression() else {
+			return false;
+		};
+
+		if !Fn(Arg, Argument, Output, Allocator) {
+			return false;
+		}
+	}
+
+	true
+}
+
+/// One type text without whitespace, so authored and codegen spacing agree.
+fn Squash(Text:&str) -> String {
+	Text.chars().filter(|Each| !Each.is_whitespace()).collect()
+}
 
 use oxc_allocator::Allocator;
 use oxc_ast::{
@@ -89,8 +300,7 @@ use crate::TypeScript::{
 			From_Expression::Fn as From_Expression,
 			Is_Const::Fn as Is_Const,
 		},
-		Entry::Read::Fn as Read,
-		Render::Type_Text::Fn as Type_Text,
+		Render::{Type_Text::Fn as Type_Text, Value_Text::Fn as Value_Text},
 	},
 	Model,
 };

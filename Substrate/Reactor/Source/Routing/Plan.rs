@@ -1,4 +1,26 @@
 //! # Reactor::Routing::Plan: deterministic surface table and resolution
+//!
+//! ## Contract
+//!
+//! - `new(surfaces)` MUST sort surfaces by name and keep the first declared
+//!   surface for a duplicate name.
+//! - `resolve(name, available, policy)` MUST pick the first declared candidate
+//!   that is not `Unavailable`, is not `Incompatible`, meets the higher of the
+//!   surface requirement and policy minimum, is allowed to discard under the
+//!   contract and policy, and whose required capability is available.
+//! - A missing surface or an exhausted candidate list MUST return a structured
+//!   `Decision` gap (`UnlistedSurface`, `NoAvailableCompatibleImplementation`,
+//!   `DiscardNotAllowedForShape` or `NoSemanticallyCompatibleRoute`).
+//! - `report` MUST count every surface exactly once and list every gap surface
+//!   name in ascending order.
+//!
+//! ## Limits
+//!
+//! - An `Incompatible` candidate is never selected, even when a surface or a
+//!   custom policy asks for `Fidelity::Incompatible`: incompatibility means the
+//!   route cannot preserve the contract.
+//! - Resolution is a pure decision over declared metadata; it never runs or
+//!   probes a candidate.
 
 use super::{Decision, Fidelity, PlanReport, Policy, Route, Surface};
 use crate::Capability::CapabilitySet;
@@ -64,6 +86,10 @@ impl Plan {
 
 		for candidate in &surface.candidates {
 			if candidate.route.is_unavailable() {
+				continue;
+			}
+
+			if candidate.fidelity == Fidelity::Incompatible {
 				continue;
 			}
 
@@ -137,7 +163,11 @@ impl Plan {
 
 				Fidelity::Unverified => report.unverified += 1,
 
-				Fidelity::Incompatible => report.gaps += 1,
+				Fidelity::Incompatible => {
+					report.gaps += 1;
+
+					report.gap_surfaces.push(surface.name);
+				},
 			}
 		}
 
@@ -162,6 +192,7 @@ impl Plan {
 		};
 
 		if candidate.route.is_unavailable()
+			|| candidate.fidelity == Fidelity::Incompatible
 			|| !candidate.fidelity.satisfies(required)
 		{
 			return false;

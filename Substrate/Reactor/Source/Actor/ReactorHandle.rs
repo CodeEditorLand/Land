@@ -5,11 +5,16 @@
 //! - `send(command)` MUST wait for capacity and enqueue the command.
 //! - `try_send(command)` MUST enqueue without waiting or refuse when full.
 //! - `is_closed()` MUST report whether the reactor's command port is closed.
+//! - `close()` MUST refuse further sends from this handle and every clone while
+//!   already queued commands continue to drain.
 //!
 //! ## Limits
 //!
 //! - Cloning shares the same bounded port; the reactor task stops once every
 //!   handle clone is dropped and the queued commands are drained.
+
+#[path = "ReactorHandle/Close.rs"]
+pub mod Close;
 
 #[path = "ReactorHandle/Is_Closed.rs"]
 pub mod Is_Closed;

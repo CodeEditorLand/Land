@@ -66,58 +66,12 @@ pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 		}
 	}
 
-	// One walk over the source for readers.
+	// One walk over the source for readers: the shared source list is the one
+	// definition of which files the reader scan visits.
 	let mut Readers:bbtree::unsync::BBTreeMap<String, String> =
 		bbtree::unsync::BBTreeMap::new();
 
-	let mut Source:Vec<std::path::PathBuf> = Vec::new();
-
-	for Dir in ["Element", "Substrate"] {
-		let Base = Root.join(Dir);
-
-		let Ok(Entries) = std::fs::read_dir(&Base) else {
-			continue;
-		};
-
-		for Entry in Entries.flatten() {
-			let At = Entry.path();
-
-			if At.is_dir() {
-				let Current = At.join("Configuration/Source");
-
-				Walk::Fn(
-					&(if Current.is_dir() {
-						Current
-					} else {
-						At.join("Source")
-					}),
-					&mut Source,
-				);
-
-				let Build = {
-					let Current = At.join("Configuration/Build.rs");
-
-					if Current.is_file() {
-						Current
-					} else {
-						At.join("Build.rs")
-					}
-				};
-
-				if Build.is_file() {
-					Source.push(Build);
-				}
-
-				let Package = At.join("package.json");
-
-				if Package.is_file() {
-					Source.push(Package);
-				}
-			}
-		}
-	}
-
-	Source.sort();
+	let Source:Vec<std::path::PathBuf> = super::Sources::Fn(Root);
 
 	for At in Source {
 		let Ok(Text) = std::fs::read_to_string(&At) else {

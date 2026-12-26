@@ -1,4 +1,22 @@
 //! # Reactor::Routing::Ledger: bounded, thread-safe routing observations
+//!
+//! ## Contract
+//!
+//! - `record` MUST count every observation in the cumulative global counters,
+//!   even when the surface is not retained.
+//! - A new surface MUST be retained in arrival order when capacity allows; at
+//!   capacity it MUST evict the oldest retained surface and count one eviction;
+//!   at zero capacity it MUST retain nothing and count the observation as
+//!   evicted.
+//! - Per-surface statistics MUST count observations by result kind and keep the
+//!   highest fidelity ever observed while retained.
+//! - `report` MUST return cumulative counters plus retained per-surface
+//!   statistics sorted by surface name.
+//!
+//! ## Limits
+//!
+//! - In-process and non-durable; all counters saturate at `u64::MAX` instead of
+//!   overflowing, and a poisoned lock is recovered.
 
 use std::{collections::HashMap, sync::Mutex};
 
@@ -79,21 +97,29 @@ impl Ledger {
 	pub fn record(&self, observation:&Observation) {
 		let mut state = self.lock();
 
-		state.total += 1;
+		state.total = state.total.saturating_add(1);
 
 		match observation.result {
-			ResultKind::Delivered => state.delivered += 1,
+			ResultKind::Delivered => {
+				state.delivered = state.delivered.saturating_add(1);
+			},
 
-			ResultKind::Degraded => state.degraded += 1,
+			ResultKind::Degraded => {
+				state.degraded = state.degraded.saturating_add(1);
+			},
 
-			ResultKind::Failed => state.failed += 1,
+			ResultKind::Failed => {
+				state.failed = state.failed.saturating_add(1);
+			},
 
-			ResultKind::Gap => state.gaps += 1,
+			ResultKind::Gap => {
+				state.gaps = state.gaps.saturating_add(1);
+			},
 		}
 
 		if !state.entries.contains_key(&observation.surface) {
 			if state.order.capacity() == 0 {
-				state.evicted += 1;
+				state.evicted = state.evicted.saturating_add(1);
 
 				return;
 			}
@@ -104,7 +130,7 @@ impl Ledger {
 				{
 					state.entries.remove(&evicted);
 
-					state.evicted += 1;
+					state.evicted = state.evicted.saturating_add(1);
 				}
 			} else {
 				state.order.push(observation.surface.clone());
@@ -116,16 +142,24 @@ impl Ledger {
 		}
 
 		if let Some(stats) = state.entries.get_mut(&observation.surface) {
-			stats.observations += 1;
+			stats.observations = stats.observations.saturating_add(1);
 
 			match observation.result {
-				ResultKind::Delivered => stats.delivered += 1,
+				ResultKind::Delivered => {
+					stats.delivered = stats.delivered.saturating_add(1);
+				},
 
-				ResultKind::Degraded => stats.degraded += 1,
+				ResultKind::Degraded => {
+					stats.degraded = stats.degraded.saturating_add(1);
+				},
 
-				ResultKind::Failed => stats.failed += 1,
+				ResultKind::Failed => {
+					stats.failed = stats.failed.saturating_add(1);
+				},
 
-				ResultKind::Gap => stats.gaps += 1,
+				ResultKind::Gap => {
+					stats.gaps = stats.gaps.saturating_add(1);
+				},
 			}
 
 			if observation.fidelity.rank() > stats.best_fidelity.rank() {

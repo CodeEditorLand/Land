@@ -5,6 +5,8 @@ pub(in crate::TypeScript::Machine) fn Fn(
 	Decl:&VariableDeclaration<'_>,
 
 	Model:&mut Model::Source::Struct,
+
+	Source:&str,
 ) {
 	for Each in &Decl.declarations {
 		let Some(ID) = Each.id.get_identifier_name() else {
@@ -25,7 +27,15 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			},
 		};
 
-		Push(Model, &Name, Kind);
+		let Type = Each.type_annotation.as_ref().and_then(|Annotation| {
+			let Span = Annotation.type_annotation.span();
+
+			Source
+				.get(Span.start as usize..Span.end as usize)
+				.map(|Each| Each.trim().to_string())
+		});
+
+		Push(Model, &Name, Kind, Type);
 	}
 }
 

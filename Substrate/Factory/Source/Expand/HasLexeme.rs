@@ -7,7 +7,9 @@
 //!
 //! ## Limits
 //!
-//! - Private to `Expand`; recurses into nested groups.
+//! - Private to `Expand`; recurses into nested groups and skips `L!` blocks,
+//!   which are lexeme declarations rather than calls and are pruned by
+//!   `Rewrite` instead.
 
 /// Whether any lexeme macro call remains in a token stream.
 pub(super) fn Fn(Stream:&Stream, Local:&BBTreeMap<String, Table>) -> bool {
@@ -16,6 +18,12 @@ pub(super) fn Fn(Stream:&Stream, Local:&BBTreeMap<String, Table>) -> bool {
 	let mut Index = 0usize;
 
 	while Index < Tokens.len() {
+		if let Some((_, End)) = super::LAt::Fn(&Tokens, Index) {
+			Index = End;
+
+			continue;
+		}
+
 		if super::CallAt::Fn(&Tokens, Index, Local).is_some() {
 			return true;
 		}

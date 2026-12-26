@@ -167,9 +167,13 @@ pub fn Fn(Arguments:&[String]) {
 		}
 	}
 
-	let _ = crate::Flow::Reducer::Run(Path, "Key::Collect");
-
-	let _ = crate::Flow::Reducer::Run(Path, "Position::Derive");
+	// The two post-seed reducers are part of the verb's work: a refusal is
+	// reported by name rather than hidden behind the final line.
+	for Derive in ["Key::Collect", "Position::Derive"] {
+		if let Err(Why) = crate::Flow::Reducer::Run(Path, Derive) {
+			eprintln!("seed	{Derive}	refused: {Why}");
+		}
+	}
 
 	println!("defaults	seeded");
 }

@@ -21,6 +21,8 @@
 //!   task beyond the policy's bounded attempt loop.
 //! - Cancellation is observed at await points only; a future that never yields
 //!   cannot be preempted.
+//! - A deadline that would overflow the monotonic clock is treated as no
+//!   deadline (the operation is bounded only by cancellation and its policy).
 
 use std::{
 	future::Future,
@@ -74,7 +76,10 @@ pub(super) async fn run<T, E, F, Fut, P>(
 		return;
 	}
 
-	let deadline = timeout.map(|duration| Instant::now() + duration);
+	// A huge timeout must never panic on clock overflow; an unrepresentable
+	// deadline is effectively no deadline.
+	let deadline =
+		timeout.and_then(|duration| Instant::now().checked_add(duration));
 
 	let max_attempts = policy.max_attempts().max(1);
 

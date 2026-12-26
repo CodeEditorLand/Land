@@ -449,3 +449,37 @@ fn Cancelled_Task_Drops_Future_And_Releases_Permit() {
 		task.await.unwrap();
 	});
 }
+
+#[test]
+fn Huge_Timeout_Is_Treated_As_No_Deadline() {
+	runtime().block_on(async {
+		let (operations, mut events, task) = forward::<u32, String>(16, 2);
+
+		// A timeout whose deadline would overflow the monotonic clock must not
+		// panic; it behaves as an unbounded operation.
+		let handle = operations
+			.submit_timeout(async { Ok::<u32, String>(11) }, Duration::MAX)
+			.await
+			.unwrap();
+
+		let key = handle.key();
+
+		assert_eq!(handle.wait().await, Ok(11));
+
+		assert_eq!(next(&mut events).await, (key, Outcome::Completed(11)));
+
+		let snapshot = operations.metrics();
+
+		assert_eq!(snapshot.submitted, 1);
+
+		assert_eq!(snapshot.completed, 1);
+
+		assert_eq!(snapshot.timed_out, 0);
+
+		assert_eq!(snapshot.active, 0);
+
+		drop(operations);
+
+		task.await.unwrap();
+	});
+}

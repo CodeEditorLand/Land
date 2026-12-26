@@ -14,3 +14,6 @@ pub mod Hash_And_Cell_Of_Hash_Are_Deterministic;
 
 #[path = "Address/Zero_Cell_Arithmetic_Is_Total.rs"]
 pub mod Zero_Cell_Arithmetic_Is_Total;
+
+#[path = "Address/Parse_Key_Refuses_Non_Canonical_Uppercase_Hex.rs"]
+pub mod Parse_Key_Refuses_Non_Canonical_Uppercase_Hex;

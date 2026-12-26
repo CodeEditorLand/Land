@@ -7,7 +7,8 @@
 //!
 //! ## Limits
 //!
-//! - The receiver does not replay values published before `subscribe`.
+//! - A receiver's `borrow()` sees the cell's current value immediately after
+//!   `subscribe`; `changed()` only notifies publishes made after subscription.
 
 impl<T:Clone> super::Latest<T> {
 	/// Return a receiver that observes the newest published value.

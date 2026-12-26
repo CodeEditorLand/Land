@@ -66,9 +66,38 @@ pub(crate) fn Fn(Base:&str, Path:&str, Body:&str) -> bool {
 		return false;
 	}
 
-	let mut Buffer = [0u8; 16];
+	let mut Buffer = [0u8; 128];
 
-	let _ = Stream.read(&mut Buffer);
+	let mut Received:Vec<u8> = Vec::new();
+
+	loop {
+		match Stream.read(&mut Buffer) {
+			Ok(0) => break,
+
+			Ok(Count) => {
+				Received.extend_from_slice(&Buffer[..Count]);
+
+				if Received.windows(2).any(|Each| Each == b"\r\n")
+					|| Received.contains(&b'\n')
+					|| Received.len() >= 64
+				{
+					break;
+				}
+			},
+
+			Err(_) => break,
+		}
+	}
+
+	let Response = String::from_utf8_lossy(&Received);
+
+	let Status = Response.lines().next().unwrap_or("");
+
+	if !super::Status::Fn(Status) {
+		FAILED.fetch_add(1, Ordering::Relaxed);
+
+		return false;
+	}
 
 	SENT.fetch_add(1, Ordering::Relaxed);
 

@@ -1,9 +1,35 @@
 //! # Reactor::Routing::Router: health-aware resolution and observation
+//!
+//! ## Contract
+//!
+//! - `resolve` MUST apply the same candidate acceptance rules as
+//!   `Plan::resolve` (availability, fidelity, discard shape, capability and
+//!   never `Incompatible`), and additionally skip candidates whose
+//!   implementation circuit is open.
+//! - When at least one compatible candidate was skipped only because its
+//!   circuit is open, `resolve` MUST return `AllCompatibleRoutesCircuitOpen`;
+//!   otherwise it MUST return the same structured gap reason as
+//!   `Plan::resolve`.
+//! - `record` MUST always append to the bounded ledger first, and then update
+//!   circuit health for non-empty implementations whose result is not `Gap`:
+//!   `Delivered` and `Degraded` record a success, `Failed` records a failure.
+//! - `health` MUST report a copy of the current state, `reset_health` MUST
+//!   close and clear an observed circuit for a probe, and `report` MUST return
+//!   a snapshot of the ledger.
+//!
+//! ## Limits
+//!
+//! - Circuit opening affects later selections only; the router never retries
+//!   and never mutates its immutable plan.
+//! - Health is bounded by the number of observed implementation ids, and the
+//!   ledger is bounded by its construction capacity; both are in-process and
+//!   non-durable, and time is caller-driven.
 
 use std::{collections::HashMap, sync::Mutex};
 
 use super::{
 	Decision,
+	Fidelity,
 	Health,
 	Ledger,
 	Observation,
@@ -171,6 +197,7 @@ fn decision_reason_without_health(
 
 	for candidate in &surface.candidates {
 		if candidate.route == Route::Unavailable
+			|| candidate.fidelity == Fidelity::Incompatible
 			|| !candidate.fidelity.satisfies(required)
 		{
 			continue;

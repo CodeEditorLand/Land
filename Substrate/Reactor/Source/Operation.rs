@@ -46,8 +46,9 @@
 //!   exactly like `Actor::spawn_proactor`.
 //! - Timeout is one total deadline for the whole operation, including retries
 //!   and backoff; a zero timeout settles `TimedOut` without polling the future.
-//!   Cancellation is cooperative at await points: a future that never yields
-//!   cannot be preempted.
+//!   A timeout so large that the deadline overflows the monotonic clock is
+//!   treated as no deadline instead of panicking. Cancellation is cooperative
+//!   at await points: a future that never yields cannot be preempted.
 //! - The cancellation signal is a `tokio::sync::watch` channel; no `tokio-util`
 //!   dependency is required. The mailbox capacity is the proactor port's
 //!   capacity; a full mailbox back-pressures settlement tasks (after the
