@@ -12,6 +12,7 @@ impl super::Requirement {
 	/// Build a requirement for `capability` with fallback policy `fallback`.
 	pub const fn new(
 		capability:super::super::Capability,
+
 		fallback:super::super::Fallback,
 	) -> Self {
 		Self { capability, fallback }

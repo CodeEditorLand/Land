@@ -15,6 +15,7 @@ impl super::Route {
 	/// Resolve the route for one requirement.
 	pub const fn Resolve(
 		available:bool,
+
 		fallback:super::super::Fallback,
 	) -> Self {
 		if available {

@@ -1,0 +1,72 @@
+//! # Reactor::Conformance: behavioural conformance suites and parity certificates
+//!
+//! ## Contract
+//!
+//! - A `Verdict` is one of `Passed`, `Failed(detail)`, `Unsupported(detail)` or
+//!   `Gap(detail)`; only `Passed` counts as evidence.
+//! - A `Check` compares one named case of one `surface` in one `family`.
+//!   `Suite::is_exact` is true only when the suite has at least one check and
+//!   every check passed.
+//! - A `Suite` is behavioural by default; `.structural()` marks routing, schema
+//!   or coverage invariants. Structural checks prove structure and MUST NOT
+//!   certify `Exact` fidelity.
+//! - A `Certificate` aggregates checks per `(surface, family)`. It is exact
+//!   only when it has at least one check, every check passed, and at least one
+//!   contributing suite is behavioural; its `fidelity()` is `Exact` only then
+//!   and `Unverified` otherwise. `Equivalent` is never granted without proof.
+//! - `Report::certificates` aggregates across every suite, sorts by `surface`
+//!   then `family`, and is deterministic for the same suites.
+//! - `Report::fidelity_for(surface)` is `Exact` only when the surface has at
+//!   least one check, every check for that surface passed, and at least one
+//!   behavioural suite covers it. Structural-only coverage stays `Unverified`.
+//! - `Report::is_exact` is true only when the report has at least one suite, at
+//!   least one behavioural suite, every suite has at least one check and every
+//!   check passed. An empty report never certifies anything.
+//! - `Report::merge` and `Report::extend` only append suites; they never
+//!   upgrade a non-passing verdict.
+//!
+//! ## Limits
+//!
+//! - Conformance results are only as strong as their oracle; the harness does
+//!   not invent expected behaviour, execute implementations or persist
+//!   certificates.
+//! - A certificate records the verdicts it was given. It does not prove that a
+//!   behavioural suite exercised every behaviour of its surface, only that
+//!   every check the suite ran passed.
+//! - Structural coverage can block `Exact` for a surface (a failing structural
+//!   check is still a non-passing check) but can never grant it on its own.
+//! - `Certificate::suite` joins the names of every contributing suite, sorted
+//!   and deduplicated, so aggregation across suites is order-independent.
+//!
+//! Because: parity is a claim about observed behaviour, so it must be earned
+//! by passing checks from an oracle that can actually observe that behaviour.
+
+#[path = "Conformance/Verdict.rs"]
+mod Verdict_Impl;
+
+pub use Verdict_Impl::Verdict;
+
+#[path = "Conformance/OracleKind.rs"]
+mod OracleKind_Impl;
+
+pub use OracleKind_Impl::OracleKind;
+
+#[path = "Conformance/Check.rs"]
+mod Check_Impl;
+
+pub use Check_Impl::Check;
+
+#[path = "Conformance/Suite.rs"]
+mod Suite_Impl;
+
+pub use Suite_Impl::Suite;
+
+#[path = "Conformance/Certificate.rs"]
+mod Certificate_Impl;
+
+pub use Certificate_Impl::Certificate;
+
+#[path = "Conformance/Report.rs"]
+mod Report_Impl;
+
+pub use Report_Impl::Report;

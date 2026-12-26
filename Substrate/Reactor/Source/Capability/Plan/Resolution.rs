@@ -14,6 +14,7 @@ impl super::Plan {
 	/// Return the full resolution for `capability`, or `None` when unplanned.
 	pub fn resolution(
 		&self,
+
 		capability:super::super::Capability,
 	) -> Option<&super::super::Resolution> {
 		self.resolutions

@@ -1,0 +1,197 @@
+//! # Reactor::Routing::Router: health-aware resolution and observation
+
+use std::{collections::HashMap, sync::Mutex};
+
+use super::{
+	Decision,
+	Health,
+	Ledger,
+	Observation,
+	ObservationReport,
+	Plan,
+	Policy,
+	ResultKind,
+	Route,
+	Surface,
+};
+use crate::Capability::CapabilitySet;
+
+/// A plan with failure-aware route selection and bounded observation history.
+pub struct Router {
+	/// Immutable surface catalog.
+	plan:Plan,
+
+	/// Failure threshold per implementation.
+	threshold:u32,
+
+	/// Circuit state keyed by implementation id.
+	health:Mutex<HashMap<&'static str, Health>>,
+
+	/// Bounded runtime observation ledger.
+	ledger:Ledger,
+}
+
+impl Router {
+	/// Build a router with the given failure threshold and ledger capacity.
+	pub fn new(plan:Plan, threshold:u32, ledger_capacity:usize) -> Self {
+		Self {
+			plan,
+
+			threshold,
+
+			health:Mutex::new(HashMap::new()),
+
+			ledger:Ledger::new(ledger_capacity),
+		}
+	}
+
+	/// The underlying surface plan.
+	pub fn plan(&self) -> &Plan { &self.plan }
+
+	/// The observation ledger.
+	pub fn ledger(&self) -> &Ledger { &self.ledger }
+
+	/// Lock health state, recovering a poisoned guard.
+	fn lock_health(
+		&self,
+	) -> std::sync::MutexGuard<'_, HashMap<&'static str, Health>> {
+		self.health.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+	}
+
+	/// Resolve a surface while skipping implementations whose circuit is open.
+	pub fn resolve(
+		&self,
+
+		name:&str,
+
+		available:&CapabilitySet,
+
+		policy:&Policy,
+	) -> Decision {
+		let Some(surface) = self.plan.find(name) else {
+			return Decision::Gap("UnlistedSurface");
+		};
+
+		let health = self.lock_health();
+
+		let mut saw_open = false;
+
+		for candidate in &surface.candidates {
+			if !Plan::accepts(surface, candidate, available, policy) {
+				continue;
+			}
+
+			let is_open = health
+				.get(candidate.implementation)
+				.map(|state| state.is_open())
+				.unwrap_or(false);
+
+			if is_open {
+				saw_open = true;
+
+				continue;
+			}
+
+			return Decision::Chosen(
+				candidate.route,
+				candidate.implementation,
+				candidate.fidelity,
+				"SelectedHighestPriorityHealthyRoute",
+			);
+		}
+
+		if saw_open {
+			Decision::Gap("AllCompatibleRoutesCircuitOpen")
+		} else {
+			decision_reason_without_health(surface, available, policy)
+		}
+	}
+
+	/// Record one outcome, updating circuit health and the bounded ledger.
+	pub fn record(&self, observation:&Observation) {
+		self.ledger.record(observation);
+
+		if observation.implementation.is_empty()
+			|| matches!(observation.result, ResultKind::Gap)
+		{
+			return;
+		}
+
+		let mut health = self.lock_health();
+
+		let state = health
+			.entry(observation.implementation)
+			.or_insert_with(|| Health::new(self.threshold));
+
+		match observation.result {
+			ResultKind::Delivered | ResultKind::Degraded => {
+				state.record_success()
+			},
+
+			ResultKind::Failed => state.record_failure(),
+
+			ResultKind::Gap => {},
+		}
+	}
+
+	/// Current health of one implementation, if it has been observed.
+	pub fn health(&self, implementation:&str) -> Option<Health> {
+		self.lock_health().get(implementation).copied()
+	}
+
+	/// Close an open circuit and clear its consecutive failures for a probe.
+	pub fn reset_health(&self, implementation:&str) {
+		if let Some(state) = self.lock_health().get_mut(implementation) {
+			state.reset();
+		}
+	}
+
+	/// Snapshot the bounded observation ledger.
+	pub fn report(&self) -> ObservationReport { self.ledger.report() }
+}
+
+/// Produce the same structured gap reason as `Plan::resolve` when health is
+/// not the limiting factor.
+fn decision_reason_without_health(
+	surface:&Surface,
+
+	available:&CapabilitySet,
+
+	policy:&Policy,
+) -> Decision {
+	let required = if surface.required.rank() >= policy.minimum.rank() {
+		surface.required
+	} else {
+		policy.minimum
+	};
+
+	let mut saw_compatible = false;
+
+	let mut saw_discard_blocked = false;
+
+	for candidate in &surface.candidates {
+		if candidate.route == Route::Unavailable
+			|| !candidate.fidelity.satisfies(required)
+		{
+			continue;
+		}
+
+		if candidate.route.is_discard()
+			&& !(surface.contract.kind.may_discard() && policy.allow_discard)
+		{
+			saw_discard_blocked = true;
+
+			continue;
+		}
+
+		saw_compatible = true;
+	}
+
+	if saw_compatible {
+		Decision::Gap("NoAvailableCompatibleImplementation")
+	} else if saw_discard_blocked {
+		Decision::Gap("DiscardNotAllowedForShape")
+	} else {
+		Decision::Gap("NoSemanticallyCompatibleRoute")
+	}
+}

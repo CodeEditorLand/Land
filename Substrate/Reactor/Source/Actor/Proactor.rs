@@ -9,6 +9,10 @@
 //!
 //! - The completion-event counterpart to `Reactor`: it handles completions
 //!   instead of commands and has no `on_event` hook.
+//! - `crate::Operation` drives this trait unchanged: its `Operations` runtime
+//!   sends typed `Completion<T, E>` values through the same bounded,
+//!   batch-of-64 runner, so a proactor state machine needs no new trait to
+//!   process operation settlements.
 
 use super::Outbox;
 

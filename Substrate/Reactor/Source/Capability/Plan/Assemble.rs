@@ -16,6 +16,7 @@ impl super::Plan {
 	/// Assemble a plan from requirements and the set of available capabilities.
 	pub fn assemble(
 		requirements:&[super::super::Requirement],
+
 		available:&super::super::CapabilitySet,
 	) -> Self {
 		let mut ordered = requirements.to_vec();

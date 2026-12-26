@@ -1,0 +1,38 @@
+//! # Reactor::Operation::AttemptPolicy: the retry and best-effort policy hook
+//!
+//! ## Contract
+//!
+//! - `max_attempts` MUST return the total attempt bound; zero MUST be treated
+//!   as one by the runtime.
+//! - `backoff` MUST return the fixed delay slept before retrying after a failed
+//!   attempt; the default is zero (no sleep).
+//! - `should_retry` MUST decide whether a failed attempt with the given error
+//!   may be retried while attempts remain.
+//! - `is_best_effort` MUST decide whether the final failure settles as
+//!   `Outcome::Degraded` (true) or `Outcome::Failed` (false).
+//!
+//! ## Limits
+//!
+//! - A generic hook, not an object-safe trait: callers implement it for a
+//!   policy type specific to their error type `E`.
+//! - `Reactor::BestEffort` plugs in by implementing this trait on an adapter
+//!   that delegates `max_attempts` / `backoff` to `BestEffort::RetryPolicy` and
+//!   `should_retry` to `BestEffort::Retryable::is_retryable`.
+
+use std::time::Duration;
+
+/// Policy hook for bounded retries of one operation attempt sequence.
+pub trait AttemptPolicy<E>: Send + Sync + 'static {
+	/// Maximum number of attempts; zero is treated as one.
+	fn max_attempts(&self) -> u32;
+
+	/// Delay slept before retrying after a failed attempt.
+	fn backoff(&self) -> Duration { Duration::ZERO }
+
+	/// Whether a failed attempt with `error` should be retried while attempts
+	/// remain.
+	fn should_retry(&self, error:&E) -> bool;
+
+	/// Whether the final failure settles as `Degraded` instead of `Failed`.
+	fn is_best_effort(&self) -> bool { false }
+}

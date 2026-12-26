@@ -1,0 +1,43 @@
+//! # Reactor::Routing::SurfaceStats: bounded per-surface observation counters
+
+use super::Fidelity;
+
+/// Counters retained for one observed surface.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SurfaceStats {
+	/// Total observations for this surface while retained.
+	pub observations:u64,
+
+	/// Normally completed observations.
+	pub delivered:u64,
+
+	/// Observations completed through a degraded path.
+	pub degraded:u64,
+
+	/// Failed observations.
+	pub failed:u64,
+
+	/// Observations with no acceptable route.
+	pub gaps:u64,
+
+	/// Highest fidelity observed for this surface.
+	pub best_fidelity:Fidelity,
+}
+
+impl Default for SurfaceStats {
+	fn default() -> Self {
+		Self {
+			observations:0,
+
+			delivered:0,
+
+			degraded:0,
+
+			failed:0,
+
+			gaps:0,
+
+			best_fidelity:Fidelity::Incompatible,
+		}
+	}
+}

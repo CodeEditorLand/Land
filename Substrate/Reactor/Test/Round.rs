@@ -17,12 +17,22 @@
 //! - `Capability::Plan` MUST resolve a requirement to `Route::Native` only when
 //!   its capability is available, otherwise to its declared fallback route, and
 //!   report missing capability ids through `Coverage`.
+//! - `Operation::Operations` MUST admit futures and retryable factories under a
+//!   bounded in-flight permit pool, register each under a generational
+//!   `RequestKey` in a `RequestSlab`, settle each exactly once (completed,
+//!   failed, degraded, timed-out, cancelled or externally completed), reply to
+//!   the caller's `OperationHandle`, route one typed `Completion` to a
+//!   `Actor::Proactor`, reject stale keys after slot reuse, clean up on handle
+//!   drop, and count every lifecycle event in `MetricsSnapshot`.
 //!
 //! ## Limits
 //!
 //! - In-process only; batching assertions rely on the current-thread Tokio test
 //!   runtime not polling the spawned runner until the test yields.
 //! - No durability, cross-process transport or timing is covered.
+//! - Operation suites share one multi-thread Tokio runtime and use short real
+//!   timeouts; they assert observable events and cleanup rather than fixed
+//!   scheduling delays.
 //!
 //! Because: the substrate is the shared bounded-window and actor runner layer,
 //! so ordering, capacity and stale-key safety are the contract.
@@ -52,14 +62,38 @@ mod Actor_Orders_Replies_And_Batches;
 #[path = "Round/Api_Surface.rs"]
 mod Api_Surface;
 
+#[path = "Round/BestEffort_Degrades_Predictably.rs"]
+mod BestEffort_Degrades_Predictably;
+
 #[path = "Round/ByteRing_Keeps_Newest_Suffix.rs"]
 mod ByteRing_Keeps_Newest_Suffix;
 
 #[path = "Round/Capability_Plan_Resolves_And_Reports.rs"]
 mod Capability_Plan_Resolves_And_Reports;
 
+#[path = "Round/Coverage_Classifies_And_Bounds.rs"]
+mod Coverage_Classifies_And_Bounds;
+
+#[path = "Round/Conformance_Suites_Certify.rs"]
+mod Conformance_Suites_Certify;
+
 #[path = "Round/Latest_Coalesces.rs"]
 mod Latest_Coalesces;
+
+#[path = "Round/Operation_Bounds_And_Rejects_Stale.rs"]
+mod Operation_Bounds_And_Rejects_Stale;
+
+#[path = "Round/Operation_Cancels_And_Times_Out.rs"]
+mod Operation_Cancels_And_Times_Out;
+
+#[path = "Round/Operation_Delivers_Completions_By_Key.rs"]
+mod Operation_Delivers_Completions_By_Key;
+
+#[path = "Round/Operation_Metrics_And_Retries.rs"]
+mod Operation_Metrics_And_Retries;
+
+#[path = "Round/Operation_Support.rs"]
+mod Operation_Support;
 
 #[path = "Round/Port_Bounds_And_Closure.rs"]
 mod Port_Bounds_And_Closure;
@@ -73,5 +107,11 @@ mod RequestSlab_Rejects_Stale_Keys;
 #[path = "Round/Ring_Bounds_And_Order.rs"]
 mod Ring_Bounds_And_Order;
 
+#[path = "Round/Routing_Resolves_Semantics_And_Records.rs"]
+mod Routing_Resolves_Semantics_And_Records;
+
 #[path = "Round/Scratch_Resets_And_Allocates.rs"]
 mod Scratch_Resets_And_Allocates;
+
+#[path = "Round/Schema_Canonical_Plane.rs"]
+mod Schema_Canonical_Plane;

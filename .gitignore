@@ -64,3 +64,8 @@ Shared/Store/Model/Commitlog.md
 
 !.config
 !.config/**/*
+
+Target-proactor-core/debug/
+Target-proactor-core/release/
+Target-proactor-core/.rustc_info.json
+Target-proactor-core/CACHEDIR.TAG

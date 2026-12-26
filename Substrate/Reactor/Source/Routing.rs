@@ -1,0 +1,112 @@
+//! # Reactor::Routing: semantic route selection, health and parity observations
+//!
+//! ## Contract
+//!
+//! - `Fidelity` MUST order route guarantees from `Incompatible` through
+//!   `Unverified`, `Degraded`, `Equivalent` and `Exact`; a route satisfies a
+//!   requirement only when its fidelity is at least that requirement.
+//! - `Plan::resolve` MUST pick the first declared candidate that is available,
+//!   meets the surface and policy fidelity, and whose contract permits its
+//!   effect. A `Request` MUST never select `DiscardAck`; discard is permitted
+//!   only for `Notification` or `Event` surfaces when the policy allows it.
+//! - A missing surface or an exhausted candidate list MUST return a structured
+//!   `Decision` gap, never panic and never silently choose an unavailable or
+//!   semantically incompatible route.
+//! - `Router` MUST skip candidates whose circuit is open after repeated
+//!   failures, record outcomes in a bounded `Ledger`, and never grow health or
+//!   ledger memory with unique surface names.
+//! - `ObservationReport` MUST count delivered, degraded, failed and gap
+//!   observations and retain at most the ledger capacity's newest surfaces.
+//!
+//! ## Limits
+//!
+//! - Fidelity is declared evidence, not a proof of behavioural equivalence;
+//!   callers supply it from descriptors or verification results.
+//! - Circuit opening affects later selections only. This layer never retries a
+//!   failed operation, because retry safety depends on the operation contract.
+//! - Health and ledgers are in-process and non-durable; time is caller-driven.
+
+#[path = "Routing/Fidelity.rs"]
+mod Fidelity_Impl;
+
+pub use Fidelity_Impl::Fidelity;
+
+#[path = "Routing/Kind.rs"]
+mod Kind_Impl;
+
+pub use Kind_Impl::Kind;
+
+#[path = "Routing/Contract.rs"]
+mod Contract_Impl;
+
+pub use Contract_Impl::Contract;
+
+#[path = "Routing/Route.rs"]
+mod Route_Impl;
+
+pub use Route_Impl::Route;
+
+#[path = "Routing/Candidate.rs"]
+mod Candidate_Impl;
+
+pub use Candidate_Impl::Candidate;
+
+#[path = "Routing/Surface.rs"]
+mod Surface_Impl;
+
+pub use Surface_Impl::Surface;
+
+#[path = "Routing/Policy.rs"]
+mod Policy_Impl;
+
+pub use Policy_Impl::Policy;
+
+#[path = "Routing/Decision.rs"]
+mod Decision_Impl;
+
+pub use Decision_Impl::Decision;
+
+#[path = "Routing/Plan.rs"]
+mod Plan_Impl;
+
+pub use Plan_Impl::Plan;
+
+#[path = "Routing/PlanReport.rs"]
+mod PlanReport_Impl;
+
+pub use PlanReport_Impl::PlanReport;
+
+#[path = "Routing/ResultKind.rs"]
+mod ResultKind_Impl;
+
+pub use ResultKind_Impl::ResultKind;
+
+#[path = "Routing/Observation.rs"]
+mod Observation_Impl;
+
+pub use Observation_Impl::Observation;
+
+#[path = "Routing/SurfaceStats.rs"]
+mod SurfaceStats_Impl;
+
+pub use SurfaceStats_Impl::SurfaceStats;
+
+#[path = "Routing/ObservationReport.rs"]
+mod ObservationReport_Impl;
+
+pub use ObservationReport_Impl::ObservationReport;
+
+#[path = "Routing/Ledger.rs"]
+mod Ledger_Impl;
+
+pub use Ledger_Impl::Ledger;
+
+#[path = "Routing/Health.rs"]
+mod Health_Impl;
+
+pub use Health_Impl::Health;
+
+#[path = "Routing/Router.rs"]
+mod Router_Impl;
+
+pub use Router_Impl::Router;
