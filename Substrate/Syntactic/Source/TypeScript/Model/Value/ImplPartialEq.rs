@@ -1,7 +1,6 @@
 //! # Syntactic::TypeScript::Model::Value::ImplPartialEq: ImplPartialEq
 
 impl PartialEq for super::Enum {
-
 	fn eq(&self, Other:&Self) -> bool {
 		match (self, Other) {
 			(Value::String(A), Value::String(B)) => A == B,
@@ -16,7 +15,6 @@ impl PartialEq for super::Enum {
 				Value::Array(A)
 				| Value::Array_Inline(A)
 				| Value::InlineArray(A),
-
 				Value::Array(B)
 				| Value::Array_Inline(B)
 				| Value::InlineArray(B),
@@ -28,7 +26,6 @@ impl PartialEq for super::Enum {
 				| Value::Object_Spaced(A)
 				| Value::InlineObject(A)
 				| Value::InlineObject_Optional(A),
-
 				Value::Object(B)
 				| Value::Object_Compact(B)
 				| Value::Object_Spaced(B)
@@ -46,7 +43,6 @@ impl PartialEq for super::Enum {
 
 			(
 				Value::Call { Name: A, Generic: GA, Args: AA },
-
 				Value::Call { Name: B, Generic: GB, Args: AB },
 			) => A == B && GA == GB && AA == AB,
 

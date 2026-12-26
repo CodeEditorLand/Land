@@ -6,7 +6,6 @@ pub(in crate::Telemetry) fn Fn(
 
 	Timeout:Duration,
 ) -> Option<Vec<SocketAddr>> {
-
 	let (Sender, Receiver) = mpsc::channel();
 
 	let Host = HostPort.to_string();

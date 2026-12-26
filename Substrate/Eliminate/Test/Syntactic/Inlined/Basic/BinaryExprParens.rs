@@ -4,10 +4,8 @@
 
 #[test]
 fn Fn() {
-
 	assert_eliminates(
 		"fn f() { let X = A + B; let _ = Y * X; }",
-
 		"fn f() { let _ = Y * (A + B); }",
 	);
 }

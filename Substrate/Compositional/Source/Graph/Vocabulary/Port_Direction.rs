@@ -3,7 +3,6 @@
 /// The direction of a cell port.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Enum {
-
 	In,
 
 	Out,

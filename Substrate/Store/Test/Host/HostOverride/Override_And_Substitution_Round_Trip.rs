@@ -6,33 +6,28 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("host-override");
 
 	Host::Dispersion::Provider::Write(
 		&At,
-
 		&Host::Dispersion::Provider::Defaults(),
 	)
 	.expect("writes providers");
 
 	Host::Dispersion::Override::Write(
 		&At,
-
 		&[Override_Row("O", "Clipboard", 1, "")],
 	)
 	.expect("writes overrides");
 
 	Host::Dispersion::Substitution::Write(
 		&At,
-
 		&[Sub_Row("Tauri-to-GPUI", "Tauri", "GPUI", "Active")],
 	)
 	.expect("writes substitutions");
 
 	assert_eq!(
 		Host::Dispersion::Override::Read(&At).expect("reads overrides").len(),
-
 		1
 	);
 
@@ -40,7 +35,6 @@ fn Fn() {
 		Host::Dispersion::Substitution::Read(&At)
 			.expect("reads substitutions")
 			.len(),
-
 		1
 	);
 

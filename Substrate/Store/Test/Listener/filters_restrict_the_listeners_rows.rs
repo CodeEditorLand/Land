@@ -6,12 +6,10 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("filtered");
 
 	LibraryStore::Projection::Filter::Write(
 		&At,
-
 		&[LibraryStore::Projection::Filter::Type {
 			Expr:"Host=Tauri".to_string(),
 			ID:"Host_Entry/TauriOnly".to_string(),
@@ -22,7 +20,6 @@ fn Fn() {
 
 	Listener::Write(
 		&At,
-
 		&[Listener::Type {
 			ID:"HostEntry/All".to_string(),
 			Table:"Host_Entry".to_string(),
@@ -34,7 +31,6 @@ fn Fn() {
 
 	LibraryStore::Interface::Host::Declaration::Entry::Write(
 		&At,
-
 		&[
 			LibraryStore::Interface::Host::Declaration::Entry::Type {
 				From:"a".to_string(),
@@ -42,7 +38,6 @@ fn Fn() {
 				Mode:"Disk".to_string(),
 				To:"b".to_string(),
 			},
-
 			LibraryStore::Interface::Host::Declaration::Entry::Type {
 				From:"c".to_string(),
 				Host:"VSCode".to_string(),

@@ -35,7 +35,6 @@ pub mod Verify;
 
 /// Resolve one need against the store.
 pub fn Fn(Store:&Path, Need:&Need<'_>) -> Result<Junction::Struct, String> {
-
 	// One reader for the whole crate: `Junction` decides nothing about the
 	// table's shape.
 	let Artefacts = crate::Runtime::Ask::Fn(Store)?;

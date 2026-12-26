@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let At =
 		std::env::temp_dir().join(format!("syntax-{}.zzz", std::process::id()));
 

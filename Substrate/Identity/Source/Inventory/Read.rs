@@ -28,7 +28,6 @@
 /// Returns `Err` when the package directory or one of its entries cannot be
 /// read.
 pub fn Fn(Package:&Path) -> super::super::Error::Result::Type<Struct> {
-
 	let mut Files:Vec<String> = Vec::new();
 
 	let mut Directories:Vec<String> = Vec::new();
@@ -44,7 +43,6 @@ pub fn Fn(Package:&Path) -> super::super::Error::Result::Type<Struct> {
 
 	let Prefix = match (
 		&Workdir,
-
 		Package.strip_prefix(Workdir.as_deref().unwrap_or(Package)),
 	) {
 		(Some(_), Ok(Each)) => Some(Each.to_path_buf()),
@@ -67,7 +65,6 @@ pub fn Fn(Package:&Path) -> super::super::Error::Result::Type<Struct> {
 		let Each = Each.map_err(|Cause| {
 			super::super::Error::Enum::IO(format!(
 				"{}: {Cause}",
-
 				Package.display()
 			))
 		})?;
@@ -142,7 +139,6 @@ pub fn Fn(Package:&Path) -> super::super::Error::Result::Type<Struct> {
 			super::Variable::Fn("CARGO_CFG_TARGET_FEATURE", Class::Enum::Cargo),
 			super::Variable::Fn(
 				"CARGO_ENCODED_RUSTFLAGS",
-
 				Class::Enum::External,
 			),
 			super::Variable::Fn("RUSTFLAGS", Class::Enum::External),

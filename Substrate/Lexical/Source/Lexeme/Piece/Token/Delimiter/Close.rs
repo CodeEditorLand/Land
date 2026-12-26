@@ -1,7 +1,6 @@
 //! # Lexical::Lexeme::Piece::Token::Delimiter::Close: Close
 
 impl super::Enum {
-
 	/// The closing spelling.
 	pub fn Close(self) -> &'static str {
 		match self {

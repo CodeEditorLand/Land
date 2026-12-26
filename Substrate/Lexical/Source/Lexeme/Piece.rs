@@ -23,7 +23,6 @@ pub mod Tree;
 /// One node of a token tree.
 #[derive(Debug, Clone)]
 pub enum Enum {
-
 	/// A leaf token.
 	Leaf(Leaf),
 

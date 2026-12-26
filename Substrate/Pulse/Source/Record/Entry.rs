@@ -17,7 +17,6 @@ pub mod Text;
 /// One captured record: a word and its cleaned fields.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The record word.
 	pub Word:Evidential::Record::Word::Enum::Enum,
 

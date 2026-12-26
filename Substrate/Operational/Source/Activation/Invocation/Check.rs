@@ -10,7 +10,6 @@
 //! - Refuses attempt zero.
 
 impl super::Struct {
-
 	/// Check that the invocation is for a valid activation and a real attempt.
 	pub fn Check(&self) -> Result<(), String> {
 		self.Activation.Check()?;

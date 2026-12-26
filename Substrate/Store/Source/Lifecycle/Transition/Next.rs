@@ -11,10 +11,8 @@ pub fn Fn<'a>(
 
 	Event:&str,
 ) -> Option<&'a Type> {
-
 	Rows.iter().find(|Each| {
 		(Each.Surface == Surface || Each.Surface == "*")
-
 			&& Each.From == From
 			&& Each.Event == Event
 	})

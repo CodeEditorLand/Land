@@ -3,7 +3,6 @@
 /// Whether the body reads `this`, `super` or `arguments`, which an arrow
 /// function does not bind of its own.
 pub(in crate::Stage::TypeScript) fn Fn(Body:&FunctionBody) -> bool {
-
 	struct Finder {
 		/// True once a forbidden read is seen.
 		Found:bool,
@@ -37,5 +36,4 @@ pub(in crate::Stage::TypeScript) fn Fn(Body:&FunctionBody) -> bool {
 }
 
 use oxc_ast::ast::{FunctionBody, IdentifierReference, Super, ThisExpression};
-
 use oxc_ast_visit::Visit;

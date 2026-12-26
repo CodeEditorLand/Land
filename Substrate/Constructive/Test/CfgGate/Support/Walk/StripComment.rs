@@ -4,7 +4,6 @@
 //! comments too, so examples in docs do not trip the gate.
 
 pub fn Fn(Line:&str) -> &str {
-
 	let Bytes = Line.as_bytes();
 
 	let mut Index = 0;

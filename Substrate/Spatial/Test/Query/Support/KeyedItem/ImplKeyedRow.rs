@@ -1,7 +1,6 @@
 //! # Spatial::Test::Query::Support::KeyedItem::ImplKeyedRow
 
 impl Spatial::Query::Row::Keyed_Row::Trait for super::Struct {
-
 	fn Key(&self) -> &str { &self.Key }
 
 	fn Value(&self) -> &str { &self.Value }

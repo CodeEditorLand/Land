@@ -3,7 +3,6 @@
 /// One typed edge between two nodes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Enum {
-
 	Requires,
 
 	Provides,

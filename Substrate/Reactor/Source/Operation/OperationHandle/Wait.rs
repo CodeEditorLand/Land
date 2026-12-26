@@ -15,7 +15,6 @@
 //!   the armed handle, which cancels the operation.
 
 impl<T, E> super::OperationHandle<T, E> {
-
 	/// Await the operation's single reply.
 	pub async fn wait(mut self) -> Result<T, super::super::OperationError<E>> {
 		let received = (&mut self.receiver).await;

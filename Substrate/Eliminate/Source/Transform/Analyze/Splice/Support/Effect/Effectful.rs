@@ -4,40 +4,23 @@
 /// flow; a call to an allowlisted pure method or an expression macro is
 /// treated as effect-free.
 pub(in super::super::super) fn Fn(E:&Expr) -> bool {
-
 	match E {
 		Expr::Call(_)
-
 		| Expr::Await(_)
-
 		| Expr::Index(_)
-
 		| Expr::Try(_)
-
 		| Expr::If(_)
-
 		| Expr::Match(_)
-
 		| Expr::Block(_)
-
 		| Expr::Loop(_)
-
 		| Expr::While(_)
-
 		| Expr::ForLoop(_)
-
 		| Expr::Unsafe(_)
-
 		| Expr::Assign(_)
-
 		| Expr::Return(_)
-
 		| Expr::Break(_)
-
 		| Expr::Continue(_)
-
 		| Expr::Async(_)
-
 		| Expr::Let(_) => true,
 
 		Expr::MethodCall(Call) => !PureMethod::Fn(&Call.method.to_string()),

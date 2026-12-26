@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Context::Random_At::Fn(42, 0), Context::Random_At::Fn(42, 0));
 
 	assert_ne!(Context::Random_At::Fn(42, 0), Context::Random_At::Fn(42, 1));
@@ -21,9 +20,7 @@ fn Fn() {
 
 	assert_eq!(
 		First,
-
 		Context::With::Fn(Ctx, || Ok(Context::Random::Fn())).expect("draw"),
-
 		"same seed, same first draw"
 	);
 
@@ -33,7 +30,6 @@ fn Fn() {
 use std::path::PathBuf;
 
 use Operational::Context;
-
 use LibraryStore::Flow::Reducer;
 
 use crate::Support::Shared::Scratch::Fn as Scratch;

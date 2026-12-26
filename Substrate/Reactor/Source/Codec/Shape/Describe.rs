@@ -17,7 +17,6 @@ use super::{Parse::Is_Identifier, Shape};
 
 /// Render the stable text form of `This`.
 pub fn Describe(This:&Shape) -> String {
-
 	match This {
 		Shape::Any => "any".to_string(),
 
@@ -46,9 +45,7 @@ pub fn Describe(This:&Shape) -> String {
 		Shape::Array(Inner) => {
 			match Inner.as_ref() {
 				Shape::Union(_)
-
 				| Shape::Intersection(_)
-
 				| Shape::Function(..) => {
 					format!("({})[]", Describe(Inner))
 				},
@@ -131,7 +128,6 @@ pub fn Describe(This:&Shape) -> String {
 /// Render one union/intersection member, parenthesizing shapes whose own
 /// top-level operator would otherwise bind differently.
 fn Describe_Member(Member:&Shape) -> String {
-
 	match Member {
 		Shape::Union(_) | Shape::Intersection(_) | Shape::Function(..) => {
 			format!("({})", Describe(Member))
@@ -143,7 +139,6 @@ fn Describe_Member(Member:&Shape) -> String {
 
 /// Quote a string literal deterministically.
 fn Quote_String(Value:&str) -> String {
-
 	let mut Out = String::with_capacity(Value.len() + 2);
 
 	Out.push('"');

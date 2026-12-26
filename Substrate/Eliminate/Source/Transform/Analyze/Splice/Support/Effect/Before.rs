@@ -2,7 +2,6 @@
 
 /// The visitor that notices an effectful expression before the read.
 pub(in super::super::super) struct Struct {
-
 	/// True once an effectful expression ending before the read is seen.
 	pub(in super::super::super) Found:bool,
 

@@ -9,20 +9,14 @@
 //! - Six states only.
 
 impl super::Enum {
-
 	/// Every state.
 	pub fn All() -> [Self; 6] {
 		[
 			Self::Idle,
-
 			Self::Ready,
-
 			Self::Active,
-
 			Self::Suspended,
-
 			Self::Stopped,
-
 			Self::Failed,
 		]
 	}

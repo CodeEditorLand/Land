@@ -33,7 +33,6 @@ pub fn Fn(
 
 	Options:&Options::Struct,
 ) -> Result::Type<Option<String>> {
-
 	let (Rewritten, _) = Counted::Fn(Source, Options)?;
 
 	Ok(Rewritten)
@@ -49,11 +48,9 @@ mod Tests {
 		assert_eq!(
 			Fn(
 				"fn f() {\n	let X = 5;\n	g(X);\n}\n",
-
 				&Options::Struct::Default()
 			)
 			.expect("transform"),
-
 			Some("fn f() {\n	g(5);\n}\n".to_string())
 		);
 	}
@@ -65,32 +62,21 @@ mod Tests {
 			Fn(
 				concat!(
 					"fn f() {\n",
-
 					"	let Flag = true;\n",
-
 					"	if Flag {\n",
-
 					"		return;\n",
-
 					"	}\n",
-
 					"}\n",
 				),
-
 				&Options::Struct::Default()
 			)
 			.expect("transform"),
-
 			Some(
 				concat!(
 					"fn f() {\n",
-
 					"	if true {\n",
-
 					"		return;\n",
-
 					"	}\n",
-
 					"}\n",
 				)
 				.to_string()
@@ -105,32 +91,21 @@ mod Tests {
 			Fn(
 				concat!(
 					"fn f() {\n",
-
 					"	let Holes = 5;\n",
-
 					"	Out.push(Type {\n",
-
 					"		Holes,\n",
-
 					"	});\n",
-
 					"}\n",
 				),
-
 				&Options::Struct::Default()
 			)
 			.expect("transform"),
-
 			Some(
 				concat!(
 					"fn f() {\n",
-
 					"	Out.push(Type {\n",
-
 					"		Holes: 5,\n",
-
 					"	});\n",
-
 					"}\n",
 				)
 				.to_string()
@@ -145,18 +120,13 @@ mod Tests {
 			Fn(
 				concat!(
 					"fn f() {\n",
-
 					"	let X = &a;\n",
-
 					"	X.to_string();\n",
-
 					"}\n",
 				),
-
 				&Options::Struct::Default()
 			)
 			.expect("transform"),
-
 			Some(
 				concat!("fn f() {\n", "	(&a).to_string();\n", "}\n",)
 					.to_string()
@@ -180,7 +150,6 @@ mod Tests {
 		assert!(
 			Fn(
 				"const N: usize = 5;\n\nfn f() {\n	g(N);\n	h(N);\n}\n",
-
 				&Options::Struct::Default()
 			)
 			.expect("transform")
@@ -194,7 +163,6 @@ mod Tests {
 		assert!(
 			Fn(
 				"pub const N: usize = 5;\n\nfn f() {\n	g(N);\n}\n",
-
 				&Options::Struct::Default()
 			)
 			.expect("transform")
@@ -208,7 +176,6 @@ mod Tests {
 		assert!(
 			Fn(
 				"fn f() {\n	// why\n	let X = 5;\n	g(X);\n}\n",
-
 				&Options::Struct::Default()
 			)
 			.expect("transform")
@@ -223,7 +190,6 @@ mod Tests {
 		assert!(
 			Fn(
 				"fn f() { let X /* note */ = 5; g(X); }",
-
 				&Options::Struct::Default()
 			)
 			.expect("transform")
@@ -238,7 +204,6 @@ mod Tests {
 		assert_eq!(
 			Fn(
 				"fn f() {\n	// why\n	let X = 5;\n	g(X);\n}\n",
-
 				&Options::Struct {
 					InlineComments:true,
 
@@ -246,7 +211,6 @@ mod Tests {
 				}
 			)
 			.expect("transform"),
-
 			Some("fn f() {\n	// why\n	g(5);\n}\n".to_string())
 		);
 	}

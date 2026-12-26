@@ -15,7 +15,6 @@ use Reactor::{RequestKey, RequestSlab};
 
 #[test]
 fn Fn() {
-
 	let mut slab:RequestSlab<String> = RequestSlab::new();
 
 	assert!(slab.is_empty());

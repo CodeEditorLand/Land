@@ -2,7 +2,6 @@
 
 /// One raw HTTP POST to the collector; returns whether it succeeded.
 pub(crate) fn Fn(Base:&str, Path:&str, Body:&str) -> bool {
-
 	let WithoutScheme = R!(Base.strip_prefix("http://") |> Or(Base));
 
 	let HostPort = match WithoutScheme.split_once('/') {
@@ -26,7 +25,6 @@ pub(crate) fn Fn(Base:&str, Path:&str, Body:&str) -> bool {
 	for Address in Addresses {
 		if let Ok(Stream) =
 			TcpStream::connect_timeout(&Address, Connect_Timeout)
-
 		{
 			Connected = Some(Stream);
 
@@ -50,15 +48,12 @@ pub(crate) fn Fn(Base:&str, Path:&str, Body:&str) -> bool {
 				"POST {} HTTP/1.1\r\nHost: {}\r\nContent-Type: \
 		 application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
 				Path,
-
 				HostPort,
-
 				Body.len()
 			)
 			.as_bytes(),
 		)
 		.is_err()
-
 	{
 		FAILED.fetch_add(1, Ordering::Relaxed);
 

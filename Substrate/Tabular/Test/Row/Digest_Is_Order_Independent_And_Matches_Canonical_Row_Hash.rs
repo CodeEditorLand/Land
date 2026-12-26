@@ -2,16 +2,13 @@
 
 #[test]
 fn Fn() {
-
 	let First = vec![
 		Item { ID:String::from("b"), N:2 },
-
 		Item { ID:String::from("a"), N:1 },
 	];
 
 	let Second = vec![
 		Item { ID:String::from("a"), N:1 },
-
 		Item { ID:String::from("b"), N:2 },
 	];
 
@@ -20,7 +17,6 @@ fn Fn() {
 
 	assert_eq!(
 		One,
-
 		Row::Digest::Fn(&Second, |Each| Each.ID.clone())
 			.expect("digest second")
 	);
@@ -34,17 +30,13 @@ fn Fn() {
 
 	assert_eq!(
 		One,
-
 		Kernel::Identity::DigestRows::Fn(vec![
 			(
 				String::from("a"),
-
 				serde_json::to_vec(&Second[0]).expect("encode a")
 			),
-
 			(
 				String::from("b"),
-
 				serde_json::to_vec(&Second[1]).expect("encode b")
 			),
 		])
@@ -52,14 +44,11 @@ fn Fn() {
 
 	assert_ne!(
 		One,
-
 		Row::Digest::Fn(
 			&vec![
 				Item { ID:String::from("b"), N:2 },
-
 				Item { ID:String::from("a"), N:9 },
 			],
-
 			|Each| Each.ID.clone()
 		)
 		.expect("digest changed")
@@ -67,9 +56,7 @@ fn Fn() {
 }
 
 use redb::{ReadableDatabase, ReadableTable};
-
 use serde::Serialize;
-
 use Tabular::Storage::{Open, Row, Table};
 
 use crate::Support::{Item::Struct as Item, Scratch::Fn as Scratch};

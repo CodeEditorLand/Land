@@ -12,7 +12,6 @@
 //!   one route should call `resolve`.
 
 impl super::Plan {
-
 	/// Summarize how this plan covers its requirements.
 	pub fn coverage(&self) -> super::super::Coverage {
 		let mut available = 0usize;

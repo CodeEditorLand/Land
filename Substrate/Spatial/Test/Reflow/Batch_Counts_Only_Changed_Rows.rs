@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Dirty = Record::New("dirty", &format!("{Root_Key}>{Child_Key}"), "");
 
 	let Clean = Apply(&Dirty);

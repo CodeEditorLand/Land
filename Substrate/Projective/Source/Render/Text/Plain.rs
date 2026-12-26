@@ -16,7 +16,6 @@
 /// reference is neutralised, Markdown inline punctuation is backslash-escaped,
 /// and `|` is escaped for the table cell boundary. Bare `&&` stays readable.
 pub(in crate::Render) fn Fn(Text:&str) -> String {
-
 	let mut Out = Hosted::Text::Builder::Struct::New();
 
 	let mut Chars = Text.chars().peekable();
@@ -32,7 +31,6 @@ pub(in crate::Render) fn Fn(Text:&str) -> String {
 					let mut Digits = 0;
 
 					while Look.peek().is_some_and(|Next| Next.is_ascii_digit())
-
 					{
 						Look.next();
 
@@ -46,7 +44,6 @@ pub(in crate::Render) fn Fn(Text:&str) -> String {
 					while Look
 						.peek()
 						.is_some_and(|Next| Next.is_ascii_alphanumeric())
-
 					{
 						Look.next();
 

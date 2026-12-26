@@ -11,7 +11,6 @@
 
 /// Whether one path component keeps its meaning outside the verbatim form.
 pub(super) fn Fn(Name:&std::ffi::OsStr) -> bool {
-
 	if Name.len() > 255 && super::Wide::Fn(Name) > 255 {
 		return false;
 	}

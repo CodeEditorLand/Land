@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	// A digest that depended on the location would make two identical trees
 	// look different, and every consumer would be right to refuse the second.
 	assert_eq!(
@@ -15,7 +14,6 @@ fn Fn() {
 			&Fixture::New("same-a").Tree()
 		))
 		.expect("a"),
-
 		LibraryStore::Runtime::Publish::Digest::Fn(Path::new(
 			&Fixture::New("same-b").Tree()
 		))

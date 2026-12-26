@@ -2,7 +2,6 @@
 
 #[test]
 fn URLPatternInlined() {
-
 	AssertEliminates(
 		r#"
 		pub async fn Fn(

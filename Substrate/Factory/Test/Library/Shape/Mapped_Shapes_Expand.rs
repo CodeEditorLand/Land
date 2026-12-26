@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Out = Expand_Only(
 		r#"fn f(Item:Vec<i32>) -> Vec<i32> { T!(Item |> Mapped(|Each| Each * 2)) }"#,
 	);

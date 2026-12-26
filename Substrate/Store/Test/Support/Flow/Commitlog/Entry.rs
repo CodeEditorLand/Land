@@ -5,7 +5,6 @@
 //! - `Fn` provides the `Entry` fixture.
 
 pub fn Fn() -> LibraryStore::Interface::Host::Declaration::Entry::Type {
-
 	LibraryStore::Interface::Host::Declaration::Entry::Type {
 		From:"a".to_string(),
 

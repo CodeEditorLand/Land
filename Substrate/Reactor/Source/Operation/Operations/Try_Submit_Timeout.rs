@@ -22,11 +22,8 @@ use super::{
 impl<T, E> Operations<T, E>
 where
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + 'static,
-
 {
-
 	/// Admit `future` if a permit is free, bounded by `timeout`.
 	pub fn try_submit_timeout<Fut>(
 		&self,
@@ -59,13 +56,9 @@ where
 
 		Ok(Admit_Impl::admit(
 			&self.inner,
-
 			permit,
-
 			factory,
-
 			RetryPolicy::none(),
-
 			Some(timeout),
 		))
 	}

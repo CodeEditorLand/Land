@@ -16,12 +16,10 @@
 //!   slab entry it names.
 
 use crate::{RequestKey, RequestSlab};
-
 use super::Pending;
 
 /// The live-operation table: a generational slab plus its current keys.
 pub(super) struct Registry<T, E> {
-
 	/// Generational slot storage; stale keys are rejected by the slab.
 	pub(super) slab:RequestSlab<Pending<T, E>>,
 
@@ -30,7 +28,6 @@ pub(super) struct Registry<T, E> {
 }
 
 impl<T, E> Registry<T, E> {
-
 	/// Build an empty registry.
 	pub(super) fn new() -> Self {
 		Self { slab:RequestSlab::new(), live:Vec::new() }

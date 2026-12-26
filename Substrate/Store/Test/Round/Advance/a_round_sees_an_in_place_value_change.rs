@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("round-value");
 
 	let One = LibraryStore::Flow::Rail::Type {

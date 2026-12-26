@@ -16,7 +16,6 @@
 /// The owner names its columns and templates (domain knowledge stays with the
 /// owner); this module owns rendering, digesting and gating.
 pub struct Struct<'a> {
-
 	pub Element:&'a str,
 
 	pub Title:&'a str,

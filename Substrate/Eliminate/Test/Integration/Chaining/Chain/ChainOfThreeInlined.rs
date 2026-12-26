@@ -2,14 +2,10 @@
 
 #[test]
 fn ChainOfThreeInlined() {
-
 	crate::Support::CompileSupport::AssertEliminatesAndCompiles::Fn(
 		"fn f() { let A = 1u32; let B = A; let C = B; use_it(C); }",
-
 		"fn f() { use_it(1u32); }",
-
 		"fn use_it(_: u32) {}",
-
 		"Chain__ChainOfThreeInlined",
 	);
 }

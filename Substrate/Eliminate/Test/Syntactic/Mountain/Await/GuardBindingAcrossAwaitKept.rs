@@ -4,7 +4,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_unchanged(
 		r#"async fn f(Entry: &Entry) {
             let Target = match Entry.Bound.lock() {

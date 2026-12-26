@@ -13,7 +13,6 @@
 //!   when the operation task is next polled.
 
 impl<T, E> std::ops::Drop for super::OperationHandle<T, E> {
-
 	fn drop(&mut self) {
 		if self.armed {
 			let _ = self.cancel.send(true);

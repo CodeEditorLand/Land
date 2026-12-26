@@ -15,7 +15,6 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 
 	Marker:&[crate::Markdown::Table::Align::Enum],
 ) -> Vec<String> {
-
 	let mut Widths:Vec<usize> = vec![3; Marker.len()];
 
 	for Row in Rows {

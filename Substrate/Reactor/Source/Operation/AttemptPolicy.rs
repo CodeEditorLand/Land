@@ -23,7 +23,6 @@ use std::time::Duration;
 
 /// Policy hook for bounded retries of one operation attempt sequence.
 pub trait AttemptPolicy<E>: Send + Sync + 'static {
-
 	/// Maximum number of attempts; zero is treated as one.
 	fn max_attempts(&self) -> u32;
 

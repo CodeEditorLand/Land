@@ -2,7 +2,6 @@
 
 /// Parse the pieces inside one `L! { ... }` group.
 pub fn Fn(Pieces:&[Piece]) -> Result<Block, String> {
-
 	let mut Cursor = Cursor::Struct::New(Pieces);
 
 	let mut Local = false;

@@ -2,7 +2,6 @@
 
 /// All 48 operation addresses in Division order.
 pub fn Fn() -> Vec<String> {
-
 	let mut Out = Vec::with_capacity(48);
 
 	for Division in Division::All() {

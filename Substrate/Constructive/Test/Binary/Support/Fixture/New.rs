@@ -1,7 +1,6 @@
 //! # Constructive::Test::Binary::Support::Fixture::New
 
 impl super::Struct {
-
 	pub fn New(Name:&str) -> Self {
 		let Root = std::env::temp_dir()
 			.join(format!("build-binary-{Name}-{}", std::process::id()));

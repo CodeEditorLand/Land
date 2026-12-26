@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("write-with");
 
 	let Store = Fixture.Store();
@@ -15,27 +14,18 @@ fn Fn() {
 	assert_eq!(
 		LibraryStore::Projection::Consumer::Write_With::Fn(
 			&Store,
-
 			&[Row(
 				"terminalService@vs/platform/terminal/common/terminal.ts",
-
 				"ITerminalService",
-
 				"vs/platform/terminal/node/terminalProcess.ts",
-
 				"node",
 			)],
-
 			10,
-
 			1,
-
 			"rest:oxc:createDecorator",
-
 			"consumers",
 		)
 		.expect("writes consumers with metadata"),
-
 		1
 	);
 
@@ -43,7 +33,6 @@ fn Fn() {
 		LibraryStore::Projection::Consumer::Read(&Store)
 			.expect("reads consumers")
 			.len(),
-
 		1
 	);
 }

@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Rows =
 		vec![Keyed("a", "first"), Keyed("a", "second"), Keyed("b", "third")];
 

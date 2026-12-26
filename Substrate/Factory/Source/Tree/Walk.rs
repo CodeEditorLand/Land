@@ -18,7 +18,6 @@ pub(super) fn Fn(
 
 	Files:&mut Vec<PathBuf>,
 ) -> Result<(), String> {
-
 	let Entries = fs::read_dir(Directory)
 		.map_err(|Why| format!("{}: {Why}", Directory.display()))?;
 
@@ -41,7 +40,6 @@ pub(super) fn Fn(
 		if File_Type.is_dir() {
 			if matches!(
 				Name.as_str(),
-
 				"Dependency"
 					| "Target"
 					| "target"

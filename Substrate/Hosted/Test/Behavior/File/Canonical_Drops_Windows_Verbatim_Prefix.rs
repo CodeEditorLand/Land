@@ -9,7 +9,6 @@
 /// to the original path when canonicalisation fails.
 #[test]
 fn Fn() {
-
 	let Root = crate::Support::Root::Fn("HostedCanonical");
 
 	let At = Hosted::File::Canonical::Fn(&Root);
@@ -18,7 +17,6 @@ fn Fn() {
 	{
 		assert!(
 			!At.to_string_lossy().starts_with("\\\\?\\"),
-
 			"canonical path kept a verbatim prefix: {At:?}"
 		);
 	}

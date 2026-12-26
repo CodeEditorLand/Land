@@ -1,13 +1,11 @@
 //! # Reactor::Routing::Candidate: one declared implementation of a surface
 
 use super::{Fidelity, Route};
-
 use crate::Capability::Capability;
 
 /// One candidate route in priority order.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Candidate {
-
 	/// Execution layer used by this candidate.
 	pub route:Route,
 
@@ -22,7 +20,6 @@ pub struct Candidate {
 }
 
 impl Candidate {
-
 	/// Build a candidate without a capability requirement.
 	pub const fn new(
 		route:Route,

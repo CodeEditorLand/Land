@@ -7,14 +7,11 @@
 
 /// Render and write `Substrate/Constructive/Model/Requirement.md`.
 pub fn Fn(CrateDir:&Path, Revision:&str) -> Result<PathBuf, String> {
-
 	let Rows = Records();
 
 	Projective::File::Write::Fn(
 		CrateDir,
-
 		"Requirement.md",
-
 		&Model::Requirement::Fn("Build", Revision, &Rows),
 	)
 }

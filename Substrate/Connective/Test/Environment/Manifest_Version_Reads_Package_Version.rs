@@ -2,12 +2,10 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Manifest_Version(
 			"[package]\nname = \"Mountain\"\nversion = \"1.2.3\"\n"
 		),
-
 		Ok(String::from("1.2.3"))
 	);
 

@@ -2,7 +2,6 @@
 
 /// The steps committed after `After`, ordered by `Seq`.
 pub fn Fn(Store:&Path, After:u64) -> Result<Vec<Step>, String> {
-
 	if !Store.exists() {
 		return Ok(Vec::new());
 	}

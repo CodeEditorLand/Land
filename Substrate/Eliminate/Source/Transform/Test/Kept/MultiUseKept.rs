@@ -2,7 +2,6 @@
 
 #[test]
 fn MultiUseKept() {
-
 	AssertUnchanged("fn f() { let X = foo(); bar(X); baz(X); }");
 }
 

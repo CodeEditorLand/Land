@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
 	let Bootstrap = B!(std::fs::read_to_string(Root.join(
@@ -11,14 +10,12 @@ fn Fn() {
 
 	assert!(
 		Bootstrap.contains("super::Registry::Routes()"),
-
 		"Mountain/Bootstrap.rs must register commands from the generated \
 		 Routes() table"
 	);
 
 	assert!(
 		!Bootstrap.contains("claude-vscode.openWalkthrough"),
-
 		"an extension's command must not be pre-registered by Mountain"
 	);
 
@@ -27,7 +24,6 @@ fn Fn() {
 			"Element/Mountain/Configuration/Source/Command/Registry.rs"
 		)) |> Default)
 		.contains("Routes.rs"),
-
 		"Mountain Command/Registry.rs must include the generated Routes.rs"
 	);
 
@@ -46,7 +42,6 @@ fn Fn() {
 			"| `workbench.action.closeActiveEditor` | `CloseDocument` | \
 			 `Sky` | `CommandRelay` | `Routed` |"
 		),
-
 		"Element/Mountain/Model/Commands.md must carry the closeActiveEditor \
 		 route owned by Sky under CommandRelay"
 	);

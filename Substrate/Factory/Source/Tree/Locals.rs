@@ -13,7 +13,6 @@
 pub(super) fn Fn(
 	Files:&[PathBuf],
 ) -> Result<BBTreeMap<PathBuf, Vec<Table>>, String> {
-
 	let mut Output:BBTreeMap<PathBuf, Vec<Table>> = BBTreeMap::new();
 
 	for File in Files {
@@ -21,7 +20,6 @@ pub(super) fn Fn(
 
 		if !(Path_Text.ends_with("Template.rs")
 			|| Path_Text.ends_with("Lexeme.rs"))
-
 		{
 			continue;
 		}
@@ -52,5 +50,4 @@ pub(super) fn Fn(
 use std::{fs, path::PathBuf};
 
 use bbtree::unsync::BBTreeMap;
-
 use Lexical::Pipeline::Table::Struct as Table;

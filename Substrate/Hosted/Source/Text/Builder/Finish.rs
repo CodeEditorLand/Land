@@ -10,7 +10,6 @@
 //! - Concatenates the appended parts in order.
 
 impl Struct {
-
 	/// Consumes the builder and returns the accumulated text.
 	pub fn Finish(self) -> String { self.Parts.join("") }
 }

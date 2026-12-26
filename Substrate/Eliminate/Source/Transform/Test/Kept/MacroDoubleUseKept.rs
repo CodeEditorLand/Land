@@ -2,7 +2,6 @@
 
 #[test]
 fn MacroDoubleUseKept() {
-
 	AssertUnchanged(
 		r#"fn f() {
 			let X = val();

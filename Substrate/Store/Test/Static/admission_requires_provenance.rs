@@ -6,24 +6,17 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("admit");
 
 	let Store = Fixture.Store();
 
 	LibraryStore::Knowledge::Candidate::Propose::Fn(
 		&Store,
-
 		"c1",
-
 		"registerFoo",
-
 		"FactKind",
-
 		"mined",
-
 		&vec![String::from("review")],
-
 		"Rest-facts",
 	)
 	.expect("proposes");
@@ -33,7 +26,6 @@ fn Fn() {
 			&Store, "c1", "", "in", "out"
 		)
 		.is_err(),
-
 		"an admission without a tool is refused"
 	);
 
@@ -42,7 +34,6 @@ fn Fn() {
 			&Store, "c1", "review", "", "out"
 		)
 		.is_err(),
-
 		"an admission without an input digest is refused"
 	);
 
@@ -63,9 +54,7 @@ fn Fn() {
 		LibraryStore::Knowledge::Candidate::Admitted::Fn(&Store)
 			.expect("admitted view")
 			.len(),
-
 		1,
-
 		"the admitted view lists it"
 	);
 }

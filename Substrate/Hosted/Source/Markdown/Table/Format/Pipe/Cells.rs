@@ -18,7 +18,6 @@
 /// span: a table row about shell pipelines is otherwise split in the wrong
 /// place and silently rewritten.
 pub(in crate::Markdown::Table::Format) fn Fn(Line:&str) -> Option<Vec<String>> {
-
 	let Chars:Vec<char> = Line.chars().collect();
 
 	let mut Found:Vec<String> = Vec::new();
@@ -96,21 +95,15 @@ pub(in crate::Markdown::Table::Format) fn Fn(Line:&str) -> Option<Vec<String>> {
 	}
 
 	if !Found.is_empty()
-
 		&& Found[0].is_empty()
-
 		&& Line.trim_start().starts_with('|')
-
 	{
 		Found.remove(0);
 	}
 
 	if !Found.is_empty()
-
 		&& Found[Found.len() - 1].is_empty()
-
 		&& Line.trim_end().ends_with('|')
-
 	{
 		Found.pop();
 	}

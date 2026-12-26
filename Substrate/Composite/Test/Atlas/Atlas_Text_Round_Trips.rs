@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Each = Sample();
 
 	let Parsed = Atlas::Parse(&Each.Text()).expect("parse");

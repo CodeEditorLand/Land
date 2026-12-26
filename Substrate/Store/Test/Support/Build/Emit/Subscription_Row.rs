@@ -5,7 +5,6 @@
 //! - `Fn` provides the `Subscription_Row` fixture.
 
 pub fn Fn(ID:&str, Rail:&str, Consumer:&str, Detail:&str) -> Subscription {
-
 	Subscription {
 		Consumer:String::from(Consumer),
 

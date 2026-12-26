@@ -1,7 +1,6 @@
 //! # Eliminate::Transform::Apply::Rewrite::Replacer::VisitMut: replace one expression
 
 impl VisitMut for Struct {
-
 	fn visit_expr_mut(&mut self, Node:&mut Expr) {
 		match self.Done {
 			true => return,

@@ -83,7 +83,6 @@ pub fn Write_With(
 
 	Projection:&str,
 ) -> Result<usize, String> {
-
 	let Count = Write(Store, Requirement)?;
 
 	let Metadata = serde_json::json!({
@@ -96,9 +95,7 @@ pub fn Write_With(
 
 	crate::Foundation::Family::Write_Metadata::Fn(
 		Store,
-
 		&Table::Metadata_For::Fn(Projection),
-
 		&Metadata,
 	)?;
 

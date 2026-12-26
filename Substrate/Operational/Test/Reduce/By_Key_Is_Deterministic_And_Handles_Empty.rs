@@ -11,7 +11,6 @@
 
 #[test]
 fn Fn() {
-
 	let Rows = vec![(2, "two"), (1, "one"), (2, "other")];
 
 	let First = By_Key(Rows.clone(), |Row| Row.0);

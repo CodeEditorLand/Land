@@ -15,7 +15,6 @@
 /// The rows one capture read, tracked.
 #[salsa::input]
 pub struct Struct {
-
 	/// Every rail row, as `Rail::Read` returned it.
 	pub Rails:Vec<Rail::Type>,
 

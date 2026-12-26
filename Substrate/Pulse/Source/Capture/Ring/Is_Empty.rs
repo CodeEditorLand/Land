@@ -9,7 +9,6 @@
 //! - Tests retained entries only.
 
 impl super::Struct {
-
 	/// Whether the ring holds no entries.
 	pub fn Is_Empty(&self) -> bool { self.Entries.is_empty() }
 }

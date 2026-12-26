@@ -1,7 +1,6 @@
 //! # Eliminate::Transform::Analyze::Live::Before::BeforeIdentifiers::Visit: the pre-read identifier walk
 
 impl<'ast> Visit<'ast> for Struct {
-
 	// Arithmetic operands read or borrow; they do not move or collide.
 	fn visit_expr_binary(&mut self, _Node:&'ast syn::ExprBinary) {}
 
@@ -18,7 +17,6 @@ impl<'ast> Visit<'ast> for Struct {
 							true => {
 								PushName::Fn(
 									&Identifier.to_string(),
-
 									&mut self.Names,
 								)
 							},
@@ -49,5 +47,4 @@ impl<'ast> Visit<'ast> for Struct {
 use syn::{spanned::Spanned, visit::Visit};
 
 use crate::Transform::Analyze::Live::Collect::PushName;
-
 use super::{super::CollectBefore, Struct};

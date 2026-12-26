@@ -6,7 +6,6 @@ pub fn Fn<'a>(
 
 	Cell:u64,
 ) -> Vec<&'a S2::Family::Flow::Type> {
-
 	Spatial::Query::Filter::In::Fn(Flows, Cell)
 }
 

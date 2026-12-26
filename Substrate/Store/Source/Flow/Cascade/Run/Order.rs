@@ -5,7 +5,6 @@
 /// reducers whose writes it reads. Ties break by the declaration order in
 /// `Reducer::Defaults()`, then by id.
 pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
-
 	let Stored = S!(crate::Flow::Reducer::Read(Store) |> Default);
 
 	let Row = if Stored.is_empty() {
@@ -48,7 +47,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 
 			return Err(format!(
 				"reducer graph has a cycle among: {}",
-
 				IDs.join(", ")
 			));
 		}

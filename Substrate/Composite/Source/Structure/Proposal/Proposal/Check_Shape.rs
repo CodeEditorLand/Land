@@ -1,16 +1,12 @@
 //! # Composite::Structure::Proposal::Proposal::Check_Shape: Proposal::Check_Shape
 
 impl Proposal {
-
 	/// Check fields and collection uniqueness without the digest.
 	pub(super) fn Check_Shape(&self) -> Result<(), String> {
 		for (Label, Value) in [
 			("id", &self.ID),
-
 			("title", &self.Title),
-
 			("intent", &self.Intent),
-
 			("owner", &self.Owner),
 		] {
 			if Value.is_empty() {
@@ -18,11 +14,8 @@ impl Proposal {
 			}
 
 			if Value.contains('|')
-
 				|| Value.contains('\n')
-
 				|| Value.contains('\r')
-
 			{
 				return Err(format!(
 					"proposal {Label} contains a line delimiter"
@@ -38,7 +31,6 @@ impl Proposal {
 			if Names.contains(&Each.Name.as_str()) {
 				return Err(format!(
 					"proposal `{}` repeats dialect `{}`",
-
 					self.ID, Each.Name
 				));
 			}
@@ -54,7 +46,6 @@ impl Proposal {
 			if IDs.contains(&Each.ID.as_str()) {
 				return Err(format!(
 					"proposal `{}` repeats export `{}`",
-
 					self.ID, Each.ID
 				));
 			}
@@ -70,7 +61,6 @@ impl Proposal {
 			if Node_IDs.contains(&Each.ID.as_str()) {
 				return Err(format!(
 					"proposal `{}` repeats node `{}`",
-
 					self.ID, Each.ID
 				));
 			}
@@ -82,17 +72,12 @@ impl Proposal {
 
 		for Each in &self.Constraints {
 			if Each.is_empty()
-
 				|| Each.contains('|')
-
 				|| Each.contains('\n')
-
 				|| Each.contains('\r')
-
 			{
 				return Err(format!(
 					"proposal `{}` has an invalid constraint",
-
 					self.ID
 				));
 			}
@@ -100,7 +85,6 @@ impl Proposal {
 			if Seen.contains(&Each.as_str()) {
 				return Err(format!(
 					"proposal `{}` repeats constraint `{Each}`",
-
 					self.ID
 				));
 			}

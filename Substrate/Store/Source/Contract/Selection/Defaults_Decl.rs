@@ -2,7 +2,6 @@
 
 /// The default selection, derived from the default `Constraint` constraints.
 pub(super) fn Fn() -> Vec<Type> {
-
 	let Wanted = crate::Contract::Constraint::Defaults();
 
 	let Active =

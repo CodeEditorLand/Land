@@ -14,7 +14,6 @@
 
 #[test]
 fn Fn() {
-
 	let One = Span::New("build", 10, 20);
 
 	assert_eq!(One.Ticks(), 10);
@@ -29,5 +28,4 @@ fn Fn() {
 }
 
 use Evidential::Record::Word::Enum::Enum as Word;
-
 use Pulse::{Record::Entry::Struct as Entry, Span::Struct as Span};

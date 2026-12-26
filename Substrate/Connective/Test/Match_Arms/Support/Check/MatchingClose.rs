@@ -1,7 +1,6 @@
 //! # Connective::Test::Match_Arms::Support::MatchingClose
 
 pub fn Fn(Tokens:&[Token], Open:usize) -> Option<usize> {
-
 	let mut Stack:Vec<char> = Vec::new();
 
 	let mut i = Open;

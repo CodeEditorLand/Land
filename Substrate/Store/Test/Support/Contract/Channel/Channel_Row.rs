@@ -11,7 +11,6 @@ pub fn Fn(
 
 	Target:&str,
 ) -> LibraryStore::Contract::Channel::Type {
-
 	LibraryStore::Contract::Channel::Type {
 		Derivation:String::from("test"),
 

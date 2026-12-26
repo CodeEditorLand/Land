@@ -1,7 +1,6 @@
 //! # Lexical::Lexeme::Piece::Token::Leaf::Token_Literal: Token_Literal
 
 impl super::Struct {
-
 	/// Build a leaf from a proc-macro literal token.
 	pub fn Token_Literal(Text:String, Span:Span) -> Self {
 		Self { Joint:false, Kind:Kind::Literal, Span, Text }

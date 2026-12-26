@@ -9,7 +9,6 @@
 //! - Counts retained entries only.
 
 impl super::Struct {
-
 	/// Number of retained entries.
 	pub fn Len(&self) -> usize { self.Entries.len() }
 }

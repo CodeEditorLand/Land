@@ -6,18 +6,13 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("satisfies");
 
 	let Published = LibraryStore::Runtime::Publish::Fn(
 		&Fixture.Store(),
-
 		"Rest",
-
 		"Tree",
-
 		&Fixture.Tree(),
-
 		"Server",
 	)
 	.expect("publishes");
@@ -29,14 +24,12 @@ fn Fn() {
 	// The consumer's side of the same sentence.
 	let Readiness = LibraryStore::Runtime::Poll::Fn(
 		&Fixture.Store(),
-
 		&[Need("Rest", "Tree", "")],
 	)
 	.expect("polls");
 
 	assert!(
 		Readiness.Ready,
-
 		"the artefact that was just published: {Readiness:?}"
 	);
 

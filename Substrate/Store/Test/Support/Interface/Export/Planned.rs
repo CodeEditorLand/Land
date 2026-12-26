@@ -6,7 +6,6 @@
 
 /// The planned steps for `Procedure/Export`.
 pub fn Fn() -> Vec<LibraryStore::Workflow::Step::Type> {
-
 	let Port = LibraryStore::Workflow::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Export")
@@ -14,9 +13,7 @@ pub fn Fn() -> Vec<LibraryStore::Workflow::Step::Type> {
 
 	LibraryStore::Workflow::Procedure::Plan::Fn(
 		&Port,
-
 		"debug-mountain",
-
 		"input-abc",
 	)
 	.expect("plans the export steps")

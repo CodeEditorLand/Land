@@ -1,19 +1,16 @@
 //! # Reactor::Routing::Plan: deterministic surface table and resolution
 
 use super::{Decision, Fidelity, PlanReport, Policy, Route, Surface};
-
 use crate::Capability::CapabilitySet;
 
 /// An immutable surface catalog sorted by name.
 #[derive(Clone, Debug, Default)]
 pub struct Plan {
-
 	/// Surfaces sorted ascending by name, first declaration wins duplicates.
 	surfaces:Vec<Surface>,
 }
 
 impl Plan {
-
 	/// Build a plan from surfaces, sorting by name and keeping the first of
 	/// duplicate names.
 	pub fn new(mut surfaces:Vec<Surface>) -> Self {
@@ -75,10 +72,8 @@ impl Plan {
 			}
 
 			if candidate.route.is_discard()
-
 				&& !(surface.contract.kind.may_discard()
 					&& policy.allow_discard)
-
 			{
 				saw_discard_blocked = true;
 
@@ -95,11 +90,8 @@ impl Plan {
 
 			return Decision::Chosen(
 				candidate.route,
-
 				candidate.implementation,
-
 				candidate.fidelity,
-
 				"SelectedHighestPriorityCompatibleRoute",
 			);
 		}
@@ -170,17 +162,13 @@ impl Plan {
 		};
 
 		if candidate.route.is_unavailable()
-
 			|| !candidate.fidelity.satisfies(required)
-
 		{
 			return false;
 		}
 
 		if candidate.route.is_discard()
-
 			&& !(surface.contract.kind.may_discard() && policy.allow_discard)
-
 		{
 			return false;
 		}

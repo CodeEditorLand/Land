@@ -7,10 +7,8 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Fix(0u32, 3, |Current, _Pass| Ok::<u32, String>(*Current + 1)),
-
 		Err(Fix_Error::Unsettled { Passes:3, State:3 })
 	);
 }

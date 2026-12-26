@@ -15,7 +15,6 @@ use tokio::sync::watch;
 
 /// Resolve when cancellation is signalled or the signal channel closes.
 pub(super) async fn cancelled(receiver:&mut watch::Receiver<bool>) {
-
 	if *receiver.borrow() {
 		return;
 	}

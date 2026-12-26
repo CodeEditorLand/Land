@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Features = vec![(String::from("tauri_ipc"), true)];
 
 	let Error =
@@ -15,7 +14,6 @@ fn Fn() {
 
 	assert!(
 		Error.contains("Electron") && Error.contains("destination"),
-
 		"error names the Electron host: {Error}"
 	);
 }

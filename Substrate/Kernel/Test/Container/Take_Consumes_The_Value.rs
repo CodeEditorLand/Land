@@ -7,10 +7,8 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Container::Full(String::from("a")).Take(),
-
 		Some(String::from("a"))
 	);
 

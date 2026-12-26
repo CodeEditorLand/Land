@@ -5,7 +5,6 @@
 //! - `Fn` provides the `Row` fixture.
 
 pub fn Fn(Name:&str, Primary:bool, Unique:bool) -> Column::Type {
-
 	Column::Type {
 		AutoInc:false,
 

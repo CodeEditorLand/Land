@@ -10,7 +10,6 @@
 //! - Keeps the item unchanged.
 
 impl<Identity, Item> Struct<Identity, Item> {
-
 	/// Replace the identity with `Identity_Of(<Item>)` after the item changed.
 	pub fn Reidentify(
 		self,

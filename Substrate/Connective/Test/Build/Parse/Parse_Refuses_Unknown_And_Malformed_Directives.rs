@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(Build::Parse("cargo:not-a-directive=x").is_err());
 
 	assert!(Build::Parse("cargo:rustc-env=LAND_MODE").is_err());

@@ -1,7 +1,6 @@
 //! # Lexical::Pipeline::Table::Expand: Expand
 
 impl super::Struct {
-
 	/// Expand one call or pipe against this table.
 	pub fn Expand(
 		&self,

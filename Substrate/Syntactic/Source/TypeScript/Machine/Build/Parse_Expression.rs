@@ -6,7 +6,6 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 	Allocator:&'a Allocator,
 ) -> Result<Expression<'a>, String> {
-
 	let Stub = Allocator.alloc_str(&format!("const __Raw = {Text};"));
 
 	let Parsed =
@@ -41,7 +40,6 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 use std::{collections::BTreeSet, path::Path};
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -67,7 +65,5 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};

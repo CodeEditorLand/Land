@@ -9,7 +9,6 @@
 //! - A freshly built or reset arena is empty.
 
 impl super::Scratch {
-
 	/// Report whether the arena has no allocations.
 	pub fn is_empty(&self) -> bool { self.used == 0 }
 }

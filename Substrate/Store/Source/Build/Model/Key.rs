@@ -8,7 +8,6 @@ pub fn Fn(
 
 	Rows:&[crate::Inventory::Key::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -18,13 +17,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Key",
-
 		Revision,
-
 		&["Family", "Id", "Source"],
-
 		&Table,
 	)
 }

@@ -22,7 +22,6 @@ pub fn Fn(
 
 	Stamp:Option<Span>,
 ) -> Vec<Piece> {
-
 	let mut Output = Vec::new();
 
 	let mut Index = 0usize;
@@ -56,7 +55,6 @@ pub fn Fn(
 
 						if let Some((_, Replacement)) =
 							Argument.iter().find(|(Each, _)| Each == Name)
-
 						{
 							Output.extend(Replacement.iter().cloned());
 

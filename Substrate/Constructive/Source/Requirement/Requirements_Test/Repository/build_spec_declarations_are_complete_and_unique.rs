@@ -2,35 +2,26 @@
 
 #[test]
 fn Fn() {
-
 	let mut Seen = std::collections::BTreeSet::new();
 
 	for Each in Spec {
 		for (Field, Value) in [
 			("Id", Each.ID),
-
 			("Subject", Each.Subject),
-
 			("Predicate", Each.Predicate),
-
 			("Expected", Each.Expected),
-
 			("Gate", Each.Gate),
 		] {
 			assert!(
 				!Value.trim().is_empty(),
-
 				"build spec `{}` has an empty {Field}",
-
 				Each.ID
 			);
 		}
 
 		assert!(
 			Seen.insert(Each.ID),
-
 			"build spec `{}` is declared twice",
-
 			Each.ID
 		);
 	}
@@ -39,9 +30,7 @@ fn Fn() {
 
 	assert_eq!(
 		Records().len(),
-
 		Spec.len(),
-
 		"every declared spec with a subject and a gate is projected"
 	);
 }

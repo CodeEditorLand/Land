@@ -2,12 +2,10 @@
 
 #[test]
 fn Fn() {
-
 	let ResolvedOptions = Options::Struct::Default();
 
 	let First = Transform::Apply::Preserve::Fn(
 		r#"fn f() { let X = 5; g(X); }"#,
-
 		&ResolvedOptions,
 	)
 	.unwrap()
@@ -17,9 +15,7 @@ fn Fn() {
 		Transform::Apply::Preserve::Fn(&First, &ResolvedOptions)
 			.unwrap()
 			.is_none(),
-
 		"second pass must be a no-op:\n{}",
-
 		First
 	);
 }

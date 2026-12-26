@@ -2,12 +2,9 @@
 
 #[test]
 fn Fn() {
-
 	let Columns = [
 		Column { Header:"Id", Template:"{Id}" },
-
 		Column { Header:"Evidence", Template:"{Evidence}" },
-
 		Column { Header:"Note", Template:"pre {Missing} {Note}" },
 	];
 
@@ -29,7 +26,6 @@ fn Fn() {
 			"Evidence":["one two"],
 			"Note":null
 		}),
-
 		serde_json::json!({
 			"Id":"beta",
 			"Evidence":{"k":"v w"},
@@ -51,19 +47,16 @@ fn Fn() {
 
 	assert!(
 		Text.contains("`[\"one two\"]`"),
-
 		"array substitution is code: {Text}"
 	);
 
 	assert!(
 		Text.contains("`{\"k\":\"v w\"}`"),
-
 		"object substitution is code: {Text}"
 	);
 
 	assert!(
 		Text.contains("pre - -"),
-
 		"missing and null fields become dash: {Text}"
 	);
 
@@ -85,7 +78,6 @@ use Projective::{
 		Table::Fn as Table,
 	},
 };
-
 use Tabular::Record::Descriptor::{
 	Key_Mode::Enum as Key_Mode,
 	Struct as Descriptor,

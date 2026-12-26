@@ -14,7 +14,6 @@
 
 /// Pass a pipe argument into a step.
 pub fn Fn(Value:&[Piece], Shape:&Declaration) -> Vec<Piece> {
-
 	let Trimmed = Normalize(Value);
 
 	let Significant:Vec<&Piece> = Trimmed
@@ -26,7 +25,6 @@ pub fn Fn(Value:&[Piece], Shape:&Declaration) -> Vec<Piece> {
 		if let Piece::Leaf(Leaf) = Significant[0] {
 			if Leaf.Kind == Kind::Ident
 				&& Shape.Parameter.iter().any(|Each| Each == &Leaf.Text)
-
 			{
 				return Hole::Fn(&Leaf.Text);
 			}

@@ -9,7 +9,6 @@ pub fn Fn(
 
 	Producer:&dyn Producer::Trait,
 ) -> Result<Junction::Struct, String> {
-
 	let First = super::Fn(Store, Need)?;
 
 	if First.State == State::Enum::Closed {
@@ -26,9 +25,7 @@ pub fn Fn(
 
 	Err(format!(
 		"junction `{}` is still {} after the producer ran",
-
 		Second.Sentence(),
-
 		Second.State.Word()
 	))
 }

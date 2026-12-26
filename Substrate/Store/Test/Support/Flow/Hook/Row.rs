@@ -5,7 +5,6 @@
 //! - `Fn` provides the `Row` fixture.
 
 pub fn Fn(ID:&str, Order:u32) -> Hook::Type {
-
 	Hook::Type {
 		Event:"Write".to_string(),
 

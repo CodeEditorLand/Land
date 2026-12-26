@@ -2,7 +2,6 @@
 
 /// Attributes as a map for callers that need lookups.
 pub fn Fn(Node:&Node) -> BTreeMap<String, String> {
-
 	Node.Attributes.iter().cloned().collect()
 }
 

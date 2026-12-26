@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let A = Count;
 
 	for Counted in 0..5 {

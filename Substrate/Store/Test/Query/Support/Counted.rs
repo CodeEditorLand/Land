@@ -6,7 +6,6 @@
 
 #[salsa::tracked]
 pub fn Fn(Database:&dyn Database::Trait::Trait, Input:Table::Struct) -> usize {
-
 	RUNS.fetch_add(1, Ordering::SeqCst);
 
 	Input.Artefacts(Database).len()
@@ -15,7 +14,6 @@ pub fn Fn(Database:&dyn Database::Trait::Trait, Input:Table::Struct) -> usize {
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use salsa::Setter;
-
 use LibraryStore::{
 	Inventory::Query::{Artefact, Cfg, Database, Table},
 	Runtime::Publish::Published::Struct as Published,

@@ -2,7 +2,6 @@
 
 /// Whether the statement re-declares `Target` at this scope depth.
 pub(super) fn Fn(Stmt:&Stmt, Target:&str) -> bool {
-
 	match Stmt {
 		Stmt::Local(Local) => {
 			match &Local.pat {

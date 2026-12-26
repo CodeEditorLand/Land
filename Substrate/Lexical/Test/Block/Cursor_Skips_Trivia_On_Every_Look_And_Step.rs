@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Trivia = || {
 		Piece::Leaf(Leaf {
 			Joint:false,
@@ -17,19 +16,13 @@ fn Fn() {
 
 	let Pieces = vec![
 		Trivia(),
-
 		Piece::Leaf(Leaf::Ident("atom")),
-
 		Trivia(),
-
 		Piece::Leaf(Leaf::Punct("(")),
-
 		Piece::Group(Group_Of(
 			Delimiter::Parenthesis,
-
 			vec![Piece::Leaf(Leaf::Ident("x"))],
 		)),
-
 		Piece::Leaf(Leaf::Ident("tail")),
 	];
 
@@ -85,7 +78,6 @@ fn Fn() {
 }
 
 use proc_macro2::{Span, TokenStream};
-
 use Lexical::{
 	Declare::{
 		Block as Block_Module,

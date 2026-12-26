@@ -9,7 +9,6 @@ pub fn Fn(
 
 	Value:&serde_json::Value,
 ) -> Result<(), String> {
-
 	let Bytes = S!(Try(serde_json::to_vec(Value)))?;
 
 	if Active.with(|Cell| Cell.borrow().is_some()) {

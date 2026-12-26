@@ -11,12 +11,10 @@
 
 #[test]
 fn Fn() {
-
 	let When:TokenStream2 = quote::quote! { Rail::when("Capability/Window") };
 
 	assert_eq!(
 		Nested_Attribute(&When),
-
 		Ok(Some((false, String::from("land_cap_window"))))
 	);
 
@@ -25,7 +23,6 @@ fn Fn() {
 
 	assert_eq!(
 		Nested_Attribute(&Unless),
-
 		Ok(Some((true, String::from("land_cap_window"))))
 	);
 

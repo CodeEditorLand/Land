@@ -9,7 +9,6 @@ pub(super) fn Fn(
 
 	Provided:&Compositional::Cfg::Cfg::Struct,
 ) -> String {
-
 	let mut Out = Hosted::Text::Builder::Struct::New();
 
 	for Line in Declared.Check_Lines() {

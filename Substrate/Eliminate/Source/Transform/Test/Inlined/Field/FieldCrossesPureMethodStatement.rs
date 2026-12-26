@@ -2,10 +2,8 @@
 
 #[test]
 fn FieldCrossesPureMethodStatement() {
-
 	AssertEliminates(
 		"fn f() { let X = A.b; let n = A.len(); g(X); }",
-
 		"fn f() { let n = A.len(); g(A.b); }",
 	);
 }

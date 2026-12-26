@@ -20,7 +20,6 @@ pub mod Is_Complete;
 /// Diagnostic coverage summary for an assembled plan.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Coverage {
-
 	/// Number of planned requirements.
 	pub total:usize,
 

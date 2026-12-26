@@ -9,7 +9,6 @@
 //! - The capacity never changes after construction.
 
 impl super::Struct {
-
 	/// The ring's fixed capacity.
 	pub fn Capacity(&self) -> usize { self.Capacity }
 }

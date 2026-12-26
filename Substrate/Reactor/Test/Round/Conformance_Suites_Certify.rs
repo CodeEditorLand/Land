@@ -7,7 +7,6 @@ use Reactor::{
 
 #[test]
 fn Fn() {
-
 	// Verdicts carry stable labels and detail only when non-passing.
 	assert!(Verdict::Passed.is_passed());
 
@@ -86,17 +85,13 @@ fn Fn() {
 
 	assert_eq!(
 		Check::new("read/binary", "file:read", "FileSystem", Verdict::Passed),
-
 		Passed
 	);
 
 	let Failed_Check = Check::Failed(
 		"read/missing",
-
 		"file:read",
-
 		"FileSystem",
-
 		"expected Err, got Ok",
 	);
 
@@ -106,17 +101,13 @@ fn Fn() {
 
 	assert_eq!(
 		Failed_Check.verdict,
-
 		Verdict::Failed("expected Err, got Ok".to_string())
 	);
 
 	let Unsupported_Check = Check::Unsupported(
 		"stat/link",
-
 		"file:stat",
-
 		"FileSystem",
-
 		"oracle absent",
 	);
 
@@ -126,11 +117,8 @@ fn Fn() {
 
 	let Gap_Check = Check::Gap(
 		"write/route",
-
 		"file:write",
-
 		"FileSystem",
-
 		"no implementation",
 	);
 
@@ -171,16 +159,11 @@ fn Fn() {
 	// Suites are behavioural by default and count each verdict exactly once.
 	let Mixed_Suite = Suite::new(
 		"Mixed",
-
 		"FileSystem",
-
 		vec![
 			Check::Passed("a", "file:a", "FileSystem"),
-
 			Check::Failed("b", "file:b", "FileSystem", "mismatch"),
-
 			Check::Unsupported("c", "file:c", "FileSystem", "no oracle"),
-
 			Check::Gap("d", "file:d", "FileSystem", "no route"),
 		],
 	);
@@ -300,7 +283,6 @@ fn Fn() {
 
 	assert_eq!(
 		Empty_Suite_Report.fidelity_for("file:read"),
-
 		Fidelity::Unverified
 	);
 
@@ -317,28 +299,20 @@ fn Fn() {
 	// Unverified.
 	let Clean_Behavioural = Suite::new(
 		"Behaviour::FileSystem",
-
 		"FileSystem",
-
 		vec![
 			Check::Passed("read/binary", "file:read", "FileSystem"),
-
 			Check::Passed("read/uri", "file:read", "FileSystem"),
-
 			Check::Passed("stat/file", "file:stat", "FileSystem"),
 		],
 	);
 
 	let Clean_Structural = Suite::new(
 		"Structure::Routing",
-
 		"Routing",
-
 		vec![
 			Check::Passed("file:read/strict", "file:read", "Routing"),
-
 			Check::Passed("rpc:invoke/compatible", "rpc:invoke", "Routing"),
-
 			Check::Passed("rpc:gap/explicit", "rpc:gap", "Routing"),
 		],
 	)
@@ -490,12 +464,9 @@ fn Fn() {
 	let Structural_Only = Report::new(vec![
 		Suite::new(
 			"Structure::Routing",
-
 			"Routing",
-
 			vec![
 				Check::Passed("file:read/strict", "file:read", "Routing"),
-
 				Check::Passed("rpc:invoke/compatible", "rpc:invoke", "Routing"),
 			],
 		)
@@ -514,7 +485,6 @@ fn Fn() {
 
 	assert_eq!(
 		Structural_Only.fidelity_for("rpc:invoke"),
-
 		Fidelity::Unverified
 	);
 
@@ -534,28 +504,20 @@ fn Fn() {
 	// report.
 	let Blocking:Vec<(Verdict, &str)> = vec![
 		(Verdict::Failed("expected 1 got 2".to_string()), "Failed"),
-
 		(Verdict::Unsupported("no oracle".to_string()), "Unsupported"),
-
 		(Verdict::Gap("no implementation".to_string()), "Gap"),
 	];
 
 	for (Verdict_Value, Label) in Blocking {
 		let Blocked = Report::new(vec![Suite::new(
 			"Behaviour::FileSystem",
-
 			"FileSystem",
-
 			vec![
 				Check::Passed("ok", "file:x", "FileSystem"),
-
 				Check::new(
 					"blocked",
-
 					"file:x",
-
 					"FileSystem",
-
 					Verdict_Value.clone(),
 				),
 			],
@@ -581,9 +543,7 @@ fn Fn() {
 
 		assert_eq!(
 			Blocked.fidelity_for("file:x"),
-
 			Fidelity::Unverified,
-
 			"{Label}"
 		);
 
@@ -612,16 +572,12 @@ fn Fn() {
 	// is the only check.
 	for Verdict_Value in [
 		Verdict::Failed("x".to_string()),
-
 		Verdict::Unsupported("x".to_string()),
-
 		Verdict::Gap("x".to_string()),
 	] {
 		let Solo = Report::new(vec![Suite::new(
 			"Behaviour::FileSystem",
-
 			"FileSystem",
-
 			vec![Check::new("only", "file:solo", "FileSystem", Verdict_Value)],
 		)]);
 
@@ -649,25 +605,17 @@ fn Fn() {
 	let Split = Report::new(vec![
 		Suite::new(
 			"Behaviour::B",
-
 			"FileSystem",
-
 			vec![Check::Unsupported(
 				"read/missing-oracle",
-
 				"file:y",
-
 				"FileSystem",
-
 				"oracle absent",
 			)],
 		),
-
 		Suite::new(
 			"Behaviour::A",
-
 			"FileSystem",
-
 			vec![Check::Passed("read/ok", "file:y", "FileSystem")],
 		),
 	]);
@@ -707,24 +655,16 @@ fn Fn() {
 	let Structural_Failure = Report::new(vec![
 		Suite::new(
 			"Behaviour::FileSystem",
-
 			"FileSystem",
-
 			vec![Check::Passed("file:z/ok", "file:z", "FileSystem")],
 		),
-
 		Suite::new(
 			"Structure::Routing",
-
 			"Routing",
-
 			vec![Check::Failed(
 				"file:z/route-drift",
-
 				"file:z",
-
 				"Routing",
-
 				"expected Native got Legacy",
 			)],
 		)
@@ -769,17 +709,12 @@ fn Fn() {
 	let Structural_Pass = Report::new(vec![
 		Suite::new(
 			"Behaviour::FileSystem",
-
 			"FileSystem",
-
 			vec![Check::Passed("file:z/ok", "file:z", "FileSystem")],
 		),
-
 		Suite::new(
 			"Structure::Routing",
-
 			"Routing",
-
 			vec![Check::Passed("file:z/strict", "file:z", "Routing")],
 		)
 		.structural(),
@@ -803,7 +738,6 @@ fn Fn() {
 
 	let Empty_Structural = Report::new(vec![
 		Passing_Suite.clone(),
-
 		Suite::new("Empty::Structure", "Routing", Vec::new()).structural(),
 	]);
 
@@ -817,37 +751,27 @@ fn Fn() {
 	// (surface, family), correct oracle promotion and per-verdict counts.
 	let Zeta = Suite::new(
 		"Zeta",
-
 		"Routing",
-
 		vec![
 			Check::Passed("c/ok", "s:c", "Routing"),
-
 			Check::Passed("a/ok", "s:a", "Routing"),
-
 			Check::Failed("b/bad", "s:b", "Routing", "expected X got Y"),
 		],
 	);
 
 	let Alpha = Suite::new(
 		"Alpha",
-
 		"FileSystem",
-
 		vec![
 			Check::Passed("a/first", "s:a", "FileSystem"),
-
 			Check::Unsupported("c/no-oracle", "s:c", "FileSystem", "no oracle"),
-
 			Check::Passed("a/second", "s:a", "FileSystem"),
 		],
 	);
 
 	let Mid = Suite::new(
 		"Mid",
-
 		"FileSystem",
-
 		vec![Check::Passed("a/structural", "s:a", "FileSystem")],
 	)
 	.structural();
@@ -879,9 +803,7 @@ fn Fn() {
 
 		assert!(
 			Ordered,
-
 			"certificates out of order: ({}, {}) then ({}, {})",
-
 			Pair[0].surface, Pair[0].family, Pair[1].surface, Pair[1].family
 		);
 	}
@@ -1008,7 +930,6 @@ fn Fn() {
 
 	assert_eq!(
 		Reversed.certificates_for_family("FileSystem"),
-
 		FileSystem_Family
 	);
 
@@ -1089,16 +1010,11 @@ fn Fn() {
 
 	let Broken_Merge = Clean_Merged.merge(Report::new(vec![Suite::new(
 		"Behaviour::Extra",
-
 		"FileSystem",
-
 		vec![Check::Gap(
 			"extra/missing",
-
 			"file:extra",
-
 			"FileSystem",
-
 			"no implementation",
 		)],
 	)]));

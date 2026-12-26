@@ -2,23 +2,18 @@
 
 #[test]
 fn Fn() {
-
 	let mut Directives = Compositional::Build::Build::Struct::New();
 
 	let Fault = Constructive::Registry::Fixpoint::Settle::Fn(
 		&mut Directives,
-
 		std::path::Path::new("missing.redb"),
-
 		None,
-
 		&[("Bad.rs", Bad_Render, Good_Template)],
 	)
 	.expect_err("a render error refuses");
 
 	assert!(
 		Fault.contains("Bad.rs") && Fault.contains("boom"),
-
 		"the refusal names the file and the error: {Fault}"
 	);
 }

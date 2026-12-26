@@ -2,14 +2,10 @@
 
 #[test]
 fn Fn() {
-
 	let Good = Provider::New(
 		"Archive.Store.Redb",
-
 		"Archive/Store",
-
 		"Shared::Store::Ledger",
-
 		Qualification::New("Archive/Store", "receipt:Archive.Store#1"),
 	);
 
@@ -24,11 +20,8 @@ fn Fn() {
 	// An unqualified provider is refused.
 	let Unqualified = Provider::New(
 		"Archive.Store.Redb",
-
 		"Archive/Store",
-
 		"Shared::Store::Ledger",
-
 		Qualification::default(),
 	);
 
@@ -39,11 +32,8 @@ fn Fn() {
 	// A qualification for another operation is refused.
 	let Mismatched = Provider::New(
 		"Archive.Store.Redb",
-
 		"Archive/Store",
-
 		"Shared::Store::Ledger",
-
 		Qualification::New("Archive/Index", "receipt:Archive.Index#1"),
 	);
 
@@ -52,11 +42,8 @@ fn Fn() {
 	// An unnamed implementation is refused.
 	let Empty = Provider::New(
 		"Archive.Store.Redb",
-
 		"Archive/Store",
-
 		"",
-
 		Qualification::New("Archive/Store", "receipt:Archive.Store#1"),
 	);
 

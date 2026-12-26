@@ -18,11 +18,9 @@ pub mod State;
 
 /// Replay the store's inputs into one state digest.
 pub fn Fn(Store:&Path) -> Result<State::Struct, String> {
-
 	let Inputs = vec![
 		(
 			String::from("Key"),
-
 			Projective::File::Digest_Of::Fn(
 				&S!(crate::Inventory::Key::Collect(Store) |> Default)
 					.iter()
@@ -31,30 +29,23 @@ pub fn Fn(Store:&Path) -> Result<State::Struct, String> {
 					.join("\n"),
 			),
 		),
-
 		(
 			String::from("Change"),
-
 			Tabular::Storage::Row::Digest::Fn(
 				&S!(crate::Knowledge::Change::Read(Store) |> Default),
-
 				|Each| Each.Key(),
 			)?,
 		),
-
 		(
 			String::from("Selection"),
-
 			Projective::File::Digest_Of::Fn(
 				&crate::Contract::Selection::Active::Fn(Store)
 					.map(|Each| format!("{}+{}", Each.Composition, Each.Host))
 					.unwrap_or_else(|_| String::from("none")),
 			),
 		),
-
 		(
 			String::from("Families"),
-
 			Projective::File::Digest_Of::Fn(
 				&crate::Foundation::Family::All::Fn()
 					.iter()
@@ -62,9 +53,7 @@ pub fn Fn(Store:&Path) -> Result<State::Struct, String> {
 					.map(|Each| {
 						format!(
 							"{}={}",
-
 							Each.Name,
-
 							(Each.Count)(Store).unwrap_or(0)
 						)
 					})

@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("every");
 
 	Schedule::Write(&At, &[Row("Every", "Every:60", "Every")])
@@ -27,7 +26,6 @@ fn Fn() {
 
 	assert_eq!(
 		Schedule::Due::Fn(&At, "2026-12-18T02:01:00Z").expect("due").len(),
-
 		1
 	);
 

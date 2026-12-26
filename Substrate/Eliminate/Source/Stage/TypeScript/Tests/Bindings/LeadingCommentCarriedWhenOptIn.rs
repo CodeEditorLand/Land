@@ -4,13 +4,10 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		crate::Stage::TypeScript::Fn::Fn(
 			"// why\nconst X = 5;\nexport const Y = X;\n",
-
 			"Test.ts",
-
 			&crate::Contract::Options::Struct {
 				InlineComments:true,
 
@@ -20,7 +17,6 @@ fn Fn() {
 		.expect("transform")
 		.0
 		.expect("inlined"),
-
 		"// why\nexport const Y = 5;\n"
 	);
 }

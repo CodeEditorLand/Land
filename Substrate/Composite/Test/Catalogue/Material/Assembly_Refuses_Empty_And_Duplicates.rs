@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(Assembly::New("").Material("Seal").Check().is_err());
 
 	assert!(Assembly::New("Core").Check().is_err());

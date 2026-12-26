@@ -8,7 +8,6 @@ pub fn Fn<T>(
 
 	Digest:impl Fn(&T) -> &str,
 ) -> String {
-
 	let mut Lines:Vec<String> = Rows
 		.iter()
 		.map(|Each| format!("{}|{}", ID(Each), Digest(Each)))

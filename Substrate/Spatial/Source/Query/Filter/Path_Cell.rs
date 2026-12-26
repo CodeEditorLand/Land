@@ -10,7 +10,6 @@
 //! - None when any segment does not parse.
 
 pub(super) fn Fn(Path:&str) -> Option<u64> {
-
 	let mut Last = None;
 
 	for Segment in crate::Cell::Region::Path_Cells::Fn(Path) {

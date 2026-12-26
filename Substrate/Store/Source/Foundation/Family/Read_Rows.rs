@@ -10,7 +10,6 @@ pub fn Fn<T:DeserializeOwned>(
 
 	_Key:impl Fn(&T) -> String,
 ) -> Result<Vec<T>, String> {
-
 	let mut Out:Vec<T> = Vec::new();
 
 	if Active.with(|Cell| Cell.borrow().is_some()) {

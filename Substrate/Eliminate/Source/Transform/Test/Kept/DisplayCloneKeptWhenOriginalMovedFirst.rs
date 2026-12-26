@@ -4,7 +4,6 @@
 
 #[test]
 fn DisplayCloneKeptWhenOriginalMovedFirst() {
-
 	AssertUnchanged(
 		r#"
 			pub async fn get_file_info(

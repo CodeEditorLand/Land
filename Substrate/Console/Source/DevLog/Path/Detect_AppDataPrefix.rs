@@ -1,7 +1,6 @@
 //! # DevLog::Path::Detect_AppDataPrefix: detect the app-data prefix once
 
 pub(in crate::DevLog) fn Fn() -> Option<String> {
-
 	let Ok(Home) = std::env::var("HOME") else {
 		return None;
 	};

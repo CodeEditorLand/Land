@@ -6,28 +6,17 @@
 
 /// One valid export row.
 pub fn Fn() -> Export::Type {
-
 	let Record = Composite::Vocabulary::Export::Export::Struct::New(
 		"Rest/transform",
-
 		"Rest",
-
 		"rest.assembly",
-
 		"capability",
-
 		"Composite/Assembly",
-
 		"0.0.1",
-
 		&[],
-
 		&[],
-
 		&["filesystem"],
-
 		&["transform"],
-
 		"Element/Rest/Configuration/Source/Assembly.rs",
 	);
 

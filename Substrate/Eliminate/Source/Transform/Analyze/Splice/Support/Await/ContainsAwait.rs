@@ -2,7 +2,6 @@
 
 /// Whether the statement contains an `await` expression anywhere.
 pub(in super::super::super) fn Fn(Use:&Stmt) -> bool {
-
 	let mut Walker = AwaitFinder::Struct { Found:false };
 
 	Walker.visit_stmt(Use);

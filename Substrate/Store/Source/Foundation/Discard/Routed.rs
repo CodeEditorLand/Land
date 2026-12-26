@@ -6,7 +6,6 @@ pub fn Fn(
 
 	Command:&str,
 ) -> Result<Value, String> {
-
 	match Outcome {
 		Some(Result) => Result,
 

@@ -21,7 +21,6 @@ pub(super) fn Fn(
 
 	Provider:&dyn Provider::Trait,
 ) -> Result<Stream, String> {
-
 	let Tokens:Vec<Pm_Tree> = Stream.into_iter().collect();
 
 	let mut Output = Stream::new();
@@ -31,7 +30,6 @@ pub(super) fn Fn(
 	while Index < Tokens.len() {
 		if let Some((Start, End, Name, Group)) =
 			super::CallAt::Fn(&Tokens, Index, Local)
-
 		{
 			Output.extend(To_Stream(
 				&super::Bind::Expand::Fn(
@@ -50,9 +48,7 @@ pub(super) fn Fn(
 							}
 						},
 					},
-
 					&From_Group(&Group).Pieces,
-
 					Provider,
 				)
 				.map_err(|Why| {
@@ -75,13 +71,9 @@ pub(super) fn Fn(
 			Pm_Tree::Group(Group) => {
 				let Inner = super::Rewrite::Fn(
 					Group.stream(),
-
 					Local,
-
 					Global,
-
 					Path,
-
 					Provider,
 				)?;
 
@@ -95,7 +87,6 @@ pub(super) fn Fn(
 
 						Pm_Delimiter::None => Pm_Delimiter::None,
 					},
-
 					Inner,
 				);
 
@@ -114,14 +105,12 @@ pub(super) fn Fn(
 }
 
 use bbtree::unsync::BBTreeMap;
-
 use proc_macro2::{
 	Delimiter as Pm_Delimiter,
 	Group as Pm_Group,
 	TokenStream as Stream,
 	TokenTree as Pm_Tree,
 };
-
 use Lexical::{
 	Lexeme::Piece::Convert::{
 		From_Group::Fn as From_Group,

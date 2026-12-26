@@ -14,7 +14,6 @@ pub fn Fn(
 
 	Options:&Options::Struct,
 ) -> crate::Contract::Result::Type<(Option<String>, usize)> {
-
 	super::Support::Entry::Run::Fn(Source, FilePath, Options, None)
 }
 

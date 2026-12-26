@@ -15,7 +15,6 @@
 
 /// Every Element with a Model has its Changes projection.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every Element with a Model directory has a Model/Changes.md headed for
@@ -37,11 +36,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			let Ok(Text) = std::fs::read_to_string(&File) else {
 				Out.push(One(
 					"Element_Changes_Projection_Current",
-
 					&format!("Element/{Name}/Model/Changes.md"),
-
 					"Error",
-
 					"Element Changes projection is missing: run store \
 					 project <Element>",
 				));
@@ -54,11 +50,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Text.contains(&Heading) {
 				Out.push(One(
 					"Element_Changes_Projection_Current",
-
 					&format!("Element/{Name}/Model/Changes.md"),
-
 					"Error",
-
 					&format!(
 						"Element Changes projection is not headed `{Heading}`"
 					),
@@ -78,11 +71,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			let Ok(Text) = std::fs::read_to_string(&Store_File) else {
 				Out.push(One(
 					"Element_Changes_Projection_Current",
-
 					"Substrate/Store/Model/Changes.md",
-
 					"Error",
-
 					"Store Changes projection is missing: run store project \
 					 Store",
 				));
@@ -93,11 +83,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Text.contains(Store_Heading) {
 				Out.push(One(
 					"Element_Changes_Projection_Current",
-
 					"Substrate/Store/Model/Changes.md",
-
 					"Error",
-
 					&format!(
 						"Store Changes projection is not headed `{Store_Heading}`"
 					),

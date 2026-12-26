@@ -11,7 +11,6 @@
 /// descriptor (a scratch store) derives from the `Product*` env keys alone.
 /// The variant's `Platform` flags follow from the host OS (`Platform_Rows`).
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
 	let Envs = crate::Runtime::Env::Read(Store)?;
 
 	let Variant = Envs
@@ -39,7 +38,6 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 				.map_err(|Cause| {
 					format!(
 						"product descriptor {}: {Cause}",
-
 						Descriptor.display()
 					)
 				})?;
@@ -50,11 +48,9 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 				for (Key, Field) in Object {
 					Fields.insert(
 						Key,
-
 						(
 							serde_json::to_string(&Field)
 								.unwrap_or_else(|_| String::from("null")),
-
 							String::from("Element/Sky/Public/product.json"),
 						),
 					);
@@ -64,7 +60,6 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			_ => {
 				return Err(format!(
 					"product descriptor {} is not an object",
-
 					Descriptor.display()
 				));
 			},
@@ -76,11 +71,9 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		Fields.insert(
 			S!(Take_Some_Or(Field_Of::Fn(&Each.Key), Each, continue))
 				.to_string(),
-
 			(
 				serde_json::to_string(&Each.Value)
 					.unwrap_or_else(|_| String::from("\"\"")),
-
 				format!("Env/{}", Each.Key),
 			),
 		);

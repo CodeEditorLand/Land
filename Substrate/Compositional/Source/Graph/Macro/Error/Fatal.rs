@@ -2,7 +2,6 @@
 
 #[macro_export]
 macro_rules! Fatal {
-
 	($Format:literal, $Code:expr $(,)?) => {{
 		eprintln!($Format);
 

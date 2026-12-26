@@ -11,7 +11,6 @@
 
 /// Renders the `Schemas` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
-
 	let Rows = S!(crate::Contract::Schema::Read(Store) |> Default);
 
 	Ok(Model::Schemas::Fn(Element, "working-tree", &Rows))

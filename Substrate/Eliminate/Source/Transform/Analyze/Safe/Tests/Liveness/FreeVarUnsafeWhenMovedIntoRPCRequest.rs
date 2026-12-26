@@ -4,7 +4,6 @@
 
 #[test]
 fn Fn() {
-
 	// The request struct moves `path` before the log line reads it.
 	let Between = ParseStmts(
 		r#"fn f() {
@@ -19,7 +18,6 @@ fn Fn() {
 
 	assert!(!crate::Transform::Analyze::Live::Fn::Fn(
 		&ParseExpr("path.clone()"),
-
 		&Between
 	));
 }

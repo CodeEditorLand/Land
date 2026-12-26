@@ -12,7 +12,6 @@
 
 /// Lowercase SHA-256 hex digest of `Bytes`.
 pub fn Fn(Bytes:&[u8]) -> String {
-
 	let Hash = sha2::Sha256::digest(Bytes);
 
 	use sha2::Digest as _;

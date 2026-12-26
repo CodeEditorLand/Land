@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		Material::New("", Division::Notation, "Seal", "token", "digest")
 			.Check()

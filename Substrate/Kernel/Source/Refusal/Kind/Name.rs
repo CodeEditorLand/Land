@@ -10,7 +10,6 @@
 //! - Fixed words: `missing`, `invalid`, `conflict`, `unsupported`.
 
 impl Enum {
-
 	/// The stable lowercase word for this kind.
 	pub fn Name(self) -> &'static str {
 		match self {

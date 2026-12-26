@@ -1,7 +1,6 @@
 //! # LibraryStore::Inventory::S2::Address::Reflow::ImplRow_Sequence: the reflow row adapter for Sequence
 
 impl Spatial::Reflow::Row::Trait for S2::Family::Sequence::Type {
-
 	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }

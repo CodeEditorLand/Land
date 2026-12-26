@@ -23,7 +23,6 @@
 /// An ordered rule table with a declared fallback.
 #[derive(Clone, Debug)]
 pub struct Policy {
-
 	/// Rules in declaration order.
 	rules:Vec<Rule>,
 
@@ -38,7 +37,6 @@ pub struct Policy {
 }
 
 impl Policy {
-
 	/// Build a policy with `rules` and a fallback decision.
 	pub fn new(rules:Vec<Rule>, fallback:Decision) -> Self {
 		Self {
@@ -116,9 +114,7 @@ impl Policy {
 			Some((_, rule)) => {
 				Classification::direct(
 					rule.decision,
-
 					rule.reason,
-
 					rule.confidence,
 				)
 			},
@@ -126,9 +122,7 @@ impl Policy {
 			None => {
 				Classification::direct(
 					self.fallback,
-
 					self.fallback_reason,
-
 					self.fallback_confidence,
 				)
 			},

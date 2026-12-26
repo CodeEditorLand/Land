@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root = 1u64 << 60;
 
 	let Child =
@@ -18,7 +17,6 @@ fn Fn() {
 
 	assert!(
 		Spatial::Cell::Tree::Child::Fn(Root, 4).is_err(),
-
 		"index 4 is not a child"
 	);
 
@@ -28,9 +26,7 @@ fn Fn() {
 
 	assert_eq!(
 		Key,
-
 		Spatial::Cell::Embed::Key_Of::Fn("RendererMain", 1),
-
 		"the embedding is deterministic"
 	);
 
@@ -46,7 +42,6 @@ fn Fn() {
 		Spatial::Cell::Address::Level::Fn(
 			Spatial::Cell::Address::Parse_Key::Fn(&Deeper).unwrap()
 		),
-
 		4
 	);
 

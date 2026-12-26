@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Text = "Land|Shared|Composite";
 
 	let Digest = Seal::Digest_Of::Fn(Text);

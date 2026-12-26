@@ -6,14 +6,10 @@
 
 #[test]
 fn Fn() {
-
 	for Hooks in [
 		vec![],
-
 		vec![String::from("begin")],
-
 		vec![String::from("begin"), String::from("retire")],
-
 		vec![String::from("a"), String::from("a")],
 	] {
 		let Port = LibraryStore::Workflow::Port::Type {
@@ -42,14 +38,12 @@ fn Fn() {
 			}
 		)
 		.is_empty(),
-
 		"no hooks, no machine"
 	);
 
 	assert!(
 		LibraryStore::Workflow::Port::Validate(
 			std::path::Path::new("."),
-
 			&LibraryStore::Workflow::Port::Type {
 				Contract:String::from("c"),
 
@@ -61,14 +55,12 @@ fn Fn() {
 			}
 		)
 		.is_err(),
-
 		"duplicate hooks are refused at write"
 	);
 
 	assert!(
 		LibraryStore::Workflow::Port::Validate(
 			std::path::Path::new("."),
-
 			&LibraryStore::Workflow::Port::Type {
 				Contract:String::from("c"),
 
@@ -80,7 +72,6 @@ fn Fn() {
 			}
 		)
 		.is_err(),
-
 		"empty hooks are refused at write"
 	);
 }

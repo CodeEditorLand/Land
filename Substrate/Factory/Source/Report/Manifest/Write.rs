@@ -10,7 +10,6 @@
 //! - Writes the rendered `Text` only.
 
 impl Struct {
-
 	/// Write the manifest to a file, creating parent directories.
 	pub fn Write(&self, Path:&std::path::Path) -> Result<(), String> {
 		if let Some(Parent) = Path.parent() {

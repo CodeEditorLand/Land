@@ -1,7 +1,6 @@
 //! # Graph::Structure::Connective::Neighbors: Connective::Neighbors
 
 impl Connective {
-
 	/// The nodes directly connected to a node by any edge.
 	pub fn Neighbors(&self, Node:&Node) -> Vec<&Node> {
 		let mut Out = Vec::new();
@@ -27,5 +26,4 @@ impl Connective {
 }
 
 use super::Struct as Connective;
-
 use crate::Graph::Vocabulary::Node::Enum as Node;

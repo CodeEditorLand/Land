@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Division::All().len(), 12);
 
 	assert_eq!(Division::Survey.Number(), "01");
@@ -21,20 +20,15 @@ fn Fn() {
 
 	assert_eq!(
 		Division::Reason.Operations(),
-
 		["Parse", "Extract", "Query", "Infer"]
 	);
 
 	assert_eq!(
 		Division::Reason.Addresses(),
-
 		[
 			"Reason/Parse".to_string(),
-
 			"Reason/Extract".to_string(),
-
 			"Reason/Query".to_string(),
-
 			"Reason/Infer".to_string()
 		]
 	);

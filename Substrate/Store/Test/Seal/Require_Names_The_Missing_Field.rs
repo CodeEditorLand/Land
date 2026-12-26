@@ -6,11 +6,9 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		Operational::Seal::Require::Fn(
 			"a rule",
-
 			&[("Id", "r"), ("Target", "t")]
 		)
 		.is_ok()
@@ -19,11 +17,9 @@ fn Fn() {
 	assert_eq!(
 		Operational::Seal::Require::Fn(
 			"a rule",
-
 			&[("Id", "r"), ("Target", "")]
 		)
 		.expect_err("an empty field refuses"),
-
 		"a rule needs a Target"
 	);
 }

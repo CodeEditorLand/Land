@@ -5,7 +5,6 @@
 /// Inside an active transaction (the cascade runs reducers in one) the touches
 /// join that transaction instead of opening the store a second time.
 pub fn Fn(Store:&Path, Row:&[Touch]) -> Result<usize, String> {
-
 	let Encoded:Vec<(String, Vec<u8>)> = Row
 		.iter()
 		.map(|Each| {
@@ -17,9 +16,7 @@ pub fn Fn(Store:&Path, Row:&[Touch]) -> Result<usize, String> {
 
 	crate::Foundation::Family::Write_Encoded::Fn(
 		Store,
-
 		Table::Structure::Flow::Touch::Const,
-
 		&Encoded,
 	)
 }

@@ -4,7 +4,6 @@
 pub(in crate::Stage::TypeScript) fn Fn(
 	Semantic:&Semantic<'_>,
 ) -> Hazards::Struct {
-
 	let Scoping = Semantic.scoping();
 
 	let Nodes = Semantic.nodes();
@@ -20,7 +19,6 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 		Bindings.push((
 			Name.clone(),
-
 			Nodes.get_node(Scoping.symbol_declaration(SymbolId)).span(),
 		));
 
@@ -59,7 +57,6 @@ pub(in crate::Stage::TypeScript) fn Fn(
 }
 
 use oxc_semantic::Semantic;
-
 use oxc_span::{GetSpan, Span};
 
 use super::Hazards;

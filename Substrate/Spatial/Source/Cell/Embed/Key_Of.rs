@@ -12,10 +12,8 @@
 /// The canonical 16-hex cell key of `Text` at `Levels` levels under the
 /// face-0 root: the deterministic address of a name in the store.
 pub fn Fn(Text:&str, Levels:u8) -> String {
-
 	super::super::Address::Key::Fn(super::Cell_Of_Hash::Fn(
 		super::Hash::Fn(Text),
-
 		Levels,
 	))
 }

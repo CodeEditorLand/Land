@@ -5,7 +5,6 @@
 //! - `Fn` provides the `Row` fixture.
 
 pub fn Fn(ID:&str, Element:&str, Reads:&[&str], Output:&str) -> View::Type {
-
 	View::Type {
 		Anonymous:false,
 

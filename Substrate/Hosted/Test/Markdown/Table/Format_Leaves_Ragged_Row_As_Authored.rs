@@ -7,10 +7,8 @@
 /// `Markdown::Table::Format::Fn` leaves a ragged row as authored.
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Markdown::Table::Format::Fn("| A | B |\n|---|---|\n| 1 | 2 | 3 |\n"),
-
 		"| A   | B   |\n| --- | --- |\n| 1 | 2 | 3 |\n"
 	);
 }

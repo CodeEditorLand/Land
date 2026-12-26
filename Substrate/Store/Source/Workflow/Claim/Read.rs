@@ -2,13 +2,10 @@
 
 /// Every claim one Element holds, sorted by key.
 pub fn Fn(Store:&Path, Element:&str) -> Result<Vec<Type>, String> {
-
 	S!(Guard(
 		Store.is_file(),
-
 		format!(
 			"store absent: `{}` - nothing has published yet",
-
 			Store.display()
 		)
 	));
@@ -20,10 +17,8 @@ pub fn Fn(Store:&Path, Element:&str) -> Result<Vec<Type>, String> {
 	let mut Out:Vec<Type> = Tabular::Storage::Row::Parse::Fn(
 		Tabular::Storage::Row::Bytes::Fn(
 			&Read,
-
 			Table::Structure::Record::Claim::Const,
 		)?,
-
 		|Key, Bytes| {
 			S!(Spanned(serde_json::from_slice(Bytes), "claim `{}`: {}", Key))
 		},

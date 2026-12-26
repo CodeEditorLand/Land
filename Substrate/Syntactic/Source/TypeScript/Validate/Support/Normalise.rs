@@ -3,7 +3,6 @@
 /// Normalise a path the way the compiler's VFS keys it: forward slashes and
 /// no leading `./`.
 pub(in crate::TypeScript::Validate) fn Fn(Path:&str) -> String {
-
 	let mut Out = Path.replace('\\', "/");
 
 	while Out.starts_with("./") {
@@ -21,14 +20,10 @@ use std::{
 };
 
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;
-
 use tsrs_core::P;
-
 use tsrs_diagnostics::Category;
-
 use tsrs_execute::{
 	execute,
 	tsc::{ReadWriteCloser, System},
 };
-
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};

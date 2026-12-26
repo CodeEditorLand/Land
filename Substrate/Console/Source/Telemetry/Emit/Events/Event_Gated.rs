@@ -5,7 +5,6 @@
 /// probe harness, a generated stub) may emit an event here without importing
 /// another crate's diagnostics layer.
 pub fn Fn(Name:&str, Tier:&str, Attributes:&[(&str, &str)], Gate:bool) {
-
 	let Now = Timestamp();
 
 	Span_Gated(Name, Tier, Now, Now, Attributes, None, Gate);

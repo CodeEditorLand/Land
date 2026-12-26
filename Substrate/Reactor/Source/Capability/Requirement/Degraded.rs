@@ -10,7 +10,6 @@
 //!   compiled and wired by the consumer.
 
 impl super::Requirement {
-
 	/// Build a requirement that uses an explicit degraded alternative.
 	pub const fn Degraded(capability:super::super::Capability) -> Self {
 		Self { capability, fallback:super::super::Fallback::Degraded }

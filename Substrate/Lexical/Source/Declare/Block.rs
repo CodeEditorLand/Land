@@ -32,7 +32,6 @@ pub mod Step;
 /// A whole `L!` block.
 #[derive(Debug, Clone)]
 pub struct Struct {
-
 	/// True for `L! { local ... }`.
 	pub Local:bool,
 

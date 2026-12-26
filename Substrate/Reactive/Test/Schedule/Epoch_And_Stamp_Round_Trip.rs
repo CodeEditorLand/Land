@@ -11,7 +11,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Epoch("1970-01-01T00:00:00Z"), Some(0));
 
 	assert_eq!(Epoch("2000-01-01T00:00:00Z"), Some(946_684_800));

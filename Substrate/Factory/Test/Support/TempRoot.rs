@@ -7,7 +7,6 @@
 
 /// A fresh scratch root keyed by process id.
 pub fn Fn(Name:&str) -> PathBuf {
-
 	let Root = std::env::temp_dir()
 		.join(format!("FactoryExpand-{Name}-{}", std::process::id()));
 

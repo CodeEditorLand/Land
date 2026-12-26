@@ -3,7 +3,6 @@
 /// One node in the connective graph.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Enum {
-
 	Material(String),
 
 	Provider(String),

@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Summary = Syntactic::TypeScript::Read::Fn::Fn(
 		r#"
 import { a } from "./a";

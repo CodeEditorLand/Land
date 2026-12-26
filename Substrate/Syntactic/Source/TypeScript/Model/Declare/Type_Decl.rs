@@ -3,7 +3,6 @@
 /// One typed `type` alias or `interface` declaration.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The declared name.
 	pub Name:String,
 

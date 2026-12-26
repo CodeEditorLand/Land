@@ -4,7 +4,6 @@
 /// state the bytes put it in.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	pub From:String,
 
 	pub Kind:String,

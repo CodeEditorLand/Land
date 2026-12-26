@@ -2,7 +2,6 @@
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Enum {
-
 	Ident,
 
 	Str,

@@ -9,7 +9,6 @@
 //! - A slab with only stale keys is empty.
 
 impl<T> super::RequestSlab<T> {
-
 	/// Report whether the slab has no live values.
 	pub fn is_empty(&self) -> bool { self.entries.is_empty() }
 }

@@ -3,7 +3,6 @@
 /// One atom or shape declaration.
 #[derive(Debug, Clone)]
 pub struct Struct {
-
 	/// True for an `atom`, false for a `shape`.
 	pub Is_Atom:bool,
 

@@ -2,11 +2,8 @@
 
 /// Whether an open error is the redb single-writer lock refusal.
 pub fn Fn(Cause:&str) -> bool {
-
 	Cause.contains("Database already open")
-
 		|| Cause.contains("Cannot acquire lock")
-
 		|| Cause.to_lowercase().contains("lock")
 }
 

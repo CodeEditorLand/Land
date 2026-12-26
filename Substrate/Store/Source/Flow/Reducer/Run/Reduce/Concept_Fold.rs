@@ -11,7 +11,6 @@
 
 /// Fold concepts.
 pub fn Fn(Store:&Path) -> Result<String, String> {
-
 	let Rows = crate::Knowledge::Concept::Fold::Fn(Store)?;
 
 	let Count = crate::Knowledge::Concept::Write(Store, &Rows)?;

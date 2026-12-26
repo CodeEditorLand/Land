@@ -15,7 +15,6 @@
 
 /// The package name and version from `<Package>/Cargo.toml`.
 pub fn Fn(Package:&Path) -> Option<(String, String)> {
-
 	let Text = std::fs::read_to_string(Package.join("Cargo.toml")).ok()?;
 
 	let Value:toml::Value = toml::from_str(&Text).ok()?;
@@ -24,7 +23,6 @@ pub fn Fn(Package:&Path) -> Option<(String, String)> {
 
 	Some((
 		Package.get("name")?.as_str()?.to_string(),
-
 		Package.get("version")?.as_str()?.to_string(),
 	))
 }

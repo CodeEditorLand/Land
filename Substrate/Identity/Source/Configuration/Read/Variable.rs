@@ -15,7 +15,6 @@ pub(super) fn Fn(
 
 	Name:&str,
 ) -> super::super::super::Error::Result::Type<String> {
-
 	match Stated.iter().find(|Each| Each.0 == Name) {
 		Some((_, Some(Each))) => Ok(Each.clone()),
 

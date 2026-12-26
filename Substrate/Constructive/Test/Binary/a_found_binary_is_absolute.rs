@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("absolute");
 
 	let Found = Fixture.Put("debug", "Rest");
@@ -14,7 +13,6 @@ fn Fn() {
 
 	assert!(
 		std::path::Path::new(&Resolved).is_absolute(),
-
 		"a target binary resolves under the root, not the caller's cwd: \
 		 {Resolved}"
 	);

@@ -29,11 +29,8 @@ use super::{
 impl<T, E> Operations<T, E>
 where
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + 'static,
-
 {
-
 	/// Admit an operation built by `factory` under `policy`, waiting for a
 	/// permit.
 	pub async fn submit_with<F, Fut, P>(
@@ -47,9 +44,7 @@ where
 	) -> Result<OperationHandle<T, E>, SubmitError<F>>
 	where
 		F: FnMut(u32) -> Fut + Send + 'static,
-
 		Fut: Future<Output = Result<T, E>> + Send + 'static,
-
 		P: AttemptPolicy<E>, {
 		if self.inner.mailbox.is_closed() {
 			return Err(SubmitError::Closed(factory));

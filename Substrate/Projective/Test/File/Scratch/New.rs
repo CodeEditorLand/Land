@@ -10,7 +10,6 @@
 //! - Removes any leftover root with the same name first.
 
 impl super::Struct {
-
 	pub(crate) fn New(Name:&str) -> Self {
 		let Root = std::env::temp_dir()
 			.join(format!("ProjectiveFile-{}-{Name}", std::process::id()));

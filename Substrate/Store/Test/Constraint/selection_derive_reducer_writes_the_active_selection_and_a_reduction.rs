@@ -8,28 +8,24 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("reducer");
 
 	let Store = Fixture.Store();
 
 	LibraryStore::Contract::Constraint::Write(
 		&Store,
-
 		&LibraryStore::Contract::Constraint::Defaults(),
 	)
 	.expect("writes constraints");
 
 	LibraryStore::Contract::Capability::Write(
 		&Store,
-
 		&LibraryStore::Contract::Capability::Defaults(),
 	)
 	.expect("writes capabilities");
 
 	LibraryStore::Contract::Composition::Write(
 		&Store,
-
 		&LibraryStore::Contract::Composition::Defaults(),
 	)
 	.expect("writes compositions");
@@ -39,7 +35,6 @@ fn Fn() {
 
 	assert!(
 		Summary.contains("Selection::Derive"),
-
 		"the summary names the reducer: {Summary}"
 	);
 
@@ -59,7 +54,6 @@ fn Fn() {
 		Reductions
 			.iter()
 			.any(|Each| Each.Reducer == "Selection::Derive" && Each.Seq == 1),
-
 		"a reduction row was appended: {Reductions:?}"
 	);
 }

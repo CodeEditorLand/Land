@@ -2,7 +2,6 @@
 
 /// The pure descriptor behind one store row.
 pub fn Fn(Each:&Type) -> Composite::Vocabulary::Dialect::Dialect::Struct {
-
 	Composite::Vocabulary::Dialect::Dialect::Struct {
 		Name:Each.Name.clone(),
 

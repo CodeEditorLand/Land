@@ -3,7 +3,6 @@
 /// The command registry as generated Rust: `DIGEST`, `COUNT`, `ALL`, `Known`,
 /// `ID::*`.
 pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
-
 	let mut IDs:Vec<(String, String)> =
 		Rows.iter().map(|Each| (Each.ID.clone(), Each.Side.clone())).collect();
 
@@ -41,7 +40,6 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 				.next()
 				.map(|Each| Each.is_ascii_digit())
 				.unwrap_or(true)
-
 			{
 				format!("_{Name}")
 			} else {
@@ -91,7 +89,6 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 				#(#Consts)*
 			}
 		},
-
 		&Header_Asset::Fn(Command_Header_Text::Const),
 	)
 }

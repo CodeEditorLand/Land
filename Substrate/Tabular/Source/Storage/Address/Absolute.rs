@@ -7,7 +7,6 @@
 /// refusal for an absent address belongs to `Digest`), and a symlink resolved
 /// on one side only would give one tree two names.
 pub(in crate::Storage::Address) fn Fn(One:&Path) -> Result<PathBuf, String> {
-
 	let Joined = if One.is_absolute() {
 		One.to_path_buf()
 	} else {
@@ -15,7 +14,6 @@ pub(in crate::Storage::Address) fn Fn(One:&Path) -> Result<PathBuf, String> {
 			.map_err(|Each| {
 				format!(
 					"cannot resolve `{}` against the working directory: {Each}",
-
 					One.display()
 				)
 			})?

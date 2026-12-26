@@ -2,10 +2,8 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Slug("Node/fs.read$Sync", &['/', '.', '$']),
-
 		"Node_fs_read_Sync"
 	);
 

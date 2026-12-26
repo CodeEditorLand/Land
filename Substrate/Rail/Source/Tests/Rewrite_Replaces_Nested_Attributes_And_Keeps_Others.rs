@@ -11,7 +11,6 @@
 
 #[test]
 fn Fn() {
-
 	let Out = Rewrite({
 		let Eliminated:TokenStream2 = quote::quote! {
 			#[Rail::when("Capability/Window")]

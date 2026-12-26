@@ -3,7 +3,6 @@
 /// One attribute on a cell.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Struct {
-
 	/// The attribute name.
 	pub Name:String,
 

@@ -2,7 +2,6 @@
 
 /// Whether the pipe is currently emitting.
 pub fn Fn() -> bool {
-
 	match ENABLED.load(Ordering::Relaxed) {
 		1 => true,
 

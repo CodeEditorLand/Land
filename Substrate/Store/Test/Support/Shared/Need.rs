@@ -12,6 +12,5 @@ pub fn Fn(
 
 	Variant:&'static str,
 ) -> LibraryStore::Runtime::Poll::Need::Struct<'static> {
-
 	LibraryStore::Runtime::Poll::Need::Struct { From, Kind, Variant }
 }

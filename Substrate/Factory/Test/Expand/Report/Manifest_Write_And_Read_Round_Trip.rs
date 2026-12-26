@@ -7,26 +7,18 @@
 
 #[test]
 fn Fn() {
-
 	let Root = Temp_Root("Manifest");
 
 	let mut Manifest = Report::Manifest::Struct::New();
 
 	Manifest.Push(Report::Record::Struct::New(
 		Word::Expanded,
-
 		"file",
-
 		0,
-
 		"Authored/Library.rs",
-
 		"Library.rs",
-
 		"authored",
-
 		"in",
-
 		"out",
 	));
 
@@ -57,7 +49,6 @@ fn Fn() {
 use std::fs;
 
 use Evidential::Record::Word::Enum::Enum as Word;
-
 use Factory::Report;
 
 use crate::Support::TempRoot::Fn as Temp_Root;

@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
 	let Knowledge = Root.join("Target/Knowledge.redb");
@@ -37,7 +36,6 @@ fn Fn() {
 		assert!(
 			Actual.contains("# Maintain - Reductions")
 				&& Actual.contains("digest: `"),
-
 			"Element/Maintain/Model/Reductions.md is not a Maintain \
 			 reductions projection"
 		);

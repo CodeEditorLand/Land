@@ -19,7 +19,6 @@ pub fn Fn(
 
 	All:&[Container::Struct],
 ) -> String {
-
 	let Range = Source.get(Start..End).unwrap_or("");
 
 	let mut Cursor = Start;
@@ -39,9 +38,7 @@ pub fn Fn(
 
 		Edits.push((
 			First - Start,
-
 			Last - Start,
-
 			super::Rewrite_Container::Fn(Source, Each, All),
 		));
 

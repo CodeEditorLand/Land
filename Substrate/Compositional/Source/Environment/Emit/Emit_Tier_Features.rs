@@ -9,7 +9,6 @@ pub fn Fn(
 
 	Declared:&BBTreeSet<String>,
 ) {
-
 	for (Key, Value) in Environment {
 		if !Key.starts_with("Tier") || Value.is_empty() {
 			continue;
@@ -25,7 +24,6 @@ pub fn Fn(
 
 		if matches!(
 			Value.as_str(),
-
 			"Disabled" | "Node" | "None" | "Off" | "false"
 		) {
 			continue;
@@ -33,10 +31,8 @@ pub fn Fn(
 
 		if matches!(
 			Value.as_str(),
-
 			"Mountain" | "Node" | "Disabled" | "Process"
 		) && Declared.contains(Base)
-
 		{
 			Directives.Cfg_Value("feature", Base);
 		}
@@ -50,7 +46,6 @@ pub fn Fn(
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::Build::Build::Struct as Build;

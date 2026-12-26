@@ -3,7 +3,6 @@
 /// The Land root for one store: the nearest ancestor holding `Element` and
 /// `Substrate`.
 pub fn Fn(Store:&Path) -> Result<PathBuf, String> {
-
 	let Absolute = Absolute(Store)?;
 
 	let Start = Absolute

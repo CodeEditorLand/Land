@@ -3,12 +3,10 @@
 use std::{collections::HashMap, sync::Mutex};
 
 use super::{Observation, ObservationReport, ResultKind, SurfaceStats};
-
 use crate::Ring;
 
 /// Mutable state protected by the ledger mutex.
 struct State {
-
 	/// Retained surface names oldest first.
 	order:Ring<String>,
 
@@ -36,13 +34,11 @@ struct State {
 
 /// A bounded observation ledger keyed by surface name.
 pub struct Ledger {
-
 	/// Guarded bounded state.
 	inner:Mutex<State>,
 }
 
 impl Ledger {
-
 	/// Build a ledger retaining at most `capacity` distinct surfaces.
 	pub fn new(capacity:usize) -> Self {
 		Self {
@@ -105,7 +101,6 @@ impl Ledger {
 			if state.order.len() >= state.order.capacity() {
 				if let Some(evicted) =
 					state.order.push(observation.surface.clone())
-
 				{
 					state.entries.remove(&evicted);
 

@@ -8,12 +8,10 @@
 
 #[test]
 fn Fn() {
-
 	let Out = Expand("Uri_Value(Param)");
 
 	assert!(
 		syn::parse_str::<syn::Expr>(&Out).is_ok(),
-
 		"Uri_Value must expand to one Rust expression: {Out}"
 	);
 

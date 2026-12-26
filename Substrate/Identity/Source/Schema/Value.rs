@@ -9,7 +9,6 @@
 //! - Reads the stored number only.
 
 impl Type {
-
 	/// The number itself.
 	pub fn Value(&self) -> u32 { self.0 }
 }

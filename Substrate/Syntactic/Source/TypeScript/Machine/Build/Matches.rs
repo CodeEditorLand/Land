@@ -11,7 +11,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 	Allocator:&Allocator,
 ) -> bool {
-
 	if let Expression::ParenthesizedExpression(One) = Actual {
 		return Fn(Expected, &One.expression, Output, Allocator);
 	}
@@ -31,7 +30,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 					let Span = One.type_annotation.span();
 
 					Output.get(Span.start as usize..Span.end as usize)
-
 						== Some(Text.as_str())
 				},
 
@@ -45,7 +43,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			};
 
 			Is_Const(&One.type_annotation)
-
 				&& Fn(Inner, &One.expression, Output, Allocator)
 		},
 
@@ -58,7 +55,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 use std::{collections::BTreeSet, path::Path};
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -84,9 +80,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

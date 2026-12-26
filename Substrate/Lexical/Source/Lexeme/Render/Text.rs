@@ -2,7 +2,6 @@
 
 /// Render a piece slice to text.
 pub fn Fn(Pieces:&[Piece]) -> String {
-
 	let mut Output = Hosted::Text::Builder::Struct::New();
 
 	for Each in Pieces {

@@ -13,7 +13,6 @@
 /// Write one projection into `<Dir>/Model/<File>` through
 /// `Hosted::File::Write_Changed`.
 pub fn Fn(Dir:&Path, File:&str, Text:&str) -> Result<PathBuf, String> {
-
 	if File.is_empty() {
 		return Err(String::from("a model projection needs a file name"));
 	}

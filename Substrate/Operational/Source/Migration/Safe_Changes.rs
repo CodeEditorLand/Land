@@ -12,18 +12,11 @@
 
 pub const Const:&[&str] = &[
 	"AddTable",
-
 	"AddIndex",
-
 	"AddAutoInc",
-
 	"RemoveAutoInc",
-
 	"PrivateToPublic",
-
 	"AddReducer",
-
 	"RemoveUnique",
-
 	"ChangeCachePolicy",
 ];

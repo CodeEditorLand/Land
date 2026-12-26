@@ -2,7 +2,6 @@
 
 /// The handler registered for `ID`, when an Element registered one.
 pub(super) fn Fn(ID:&str) -> Option<External::Type> {
-
 	(match Registered::Const
 		.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 		.lock()

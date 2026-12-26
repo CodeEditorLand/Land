@@ -10,7 +10,6 @@
 //! - The returned borrow keeps the arena mutably borrowed.
 
 impl super::Scratch {
-
 	/// Copy `source` into the arena and return it.
 	pub fn alloc_slice_copy<T:Copy>(&mut self, source:&[T]) -> &mut [T] {
 		let length = source.len() * std::mem::size_of::<T>();

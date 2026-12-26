@@ -2,10 +2,8 @@
 
 #[test]
 fn BlockConstInlined() {
-
 	AssertEliminates(
 		"fn f() { const N: usize = 5; g(N); }",
-
 		"fn f() { g({ let Eliminated: usize = 5; Eliminated }); }",
 	);
 }

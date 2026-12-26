@@ -12,15 +12,12 @@
 pub(in crate::Markdown::Table::Format) fn Fn(
 	Body:&str,
 ) -> super::super::Markup::Node::Struct {
-
 	let Bytes = Body.as_bytes();
 
 	let mut At = 0usize;
 
 	while At < Bytes.len()
-
 		&& !Bytes[At].is_ascii_whitespace()
-
 		&& Bytes[At] != b'/'
 	{
 		At += 1;
@@ -52,9 +49,7 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 		let Start = At;
 
 		while At < Bytes.len()
-
 			&& !Bytes[At].is_ascii_whitespace()
-
 			&& Bytes[At] != b'='
 			&& Bytes[At] != b'/'
 		{
@@ -79,10 +74,8 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 			}
 
 			if At < Bytes.len()
-
 				&& (Bytes[At] == super::super::Text::Double::Const
 					|| Bytes[At] == super::super::Text::Single::Const)
-
 			{
 				let Quote = Bytes[At];
 
@@ -101,9 +94,7 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 				let Start = At;
 
 				while At < Bytes.len()
-
 					&& !Bytes[At].is_ascii_whitespace()
-
 					&& Bytes[At] != b'/'
 				{
 					At += 1;

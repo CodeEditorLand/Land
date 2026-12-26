@@ -1,7 +1,6 @@
 //! # LibraryStore::Flow::Reducer::Defaults_Decl: the registered reducer declarations
 
 pub(super) fn Fn() -> Vec<Type> {
-
 	macro_rules! Rows {
 
 		($( ($ID:literal, $Element:literal, $Kind:literal, $Reads:expr, $Writes:expr) ),* $(,)?) => {

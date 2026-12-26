@@ -8,12 +8,9 @@ pub fn Fn(
 
 	References:&std::collections::HashMap<
 		String,
-
 		std::collections::HashSet<String>,
-
 	>,
 ) -> Vec<Type> {
-
 	let mut Out:Vec<Type> = Vec::new();
 
 	for One in Services {

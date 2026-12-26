@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Pieces = From_Stream(
 		r#"local M
 shape Header_Text(Value, Key) = quote { (#Value).get(#Key) };"#
@@ -22,7 +21,6 @@ shape Header_Text(Value, Key) = quote { (#Value).get(#Key) };"#
 }
 
 use proc_macro2::TokenStream as Stream;
-
 use Lexical::Lexeme::Piece::Convert::From_Stream::Fn as From_Stream;
 
 use crate::Define;

@@ -3,7 +3,6 @@
 /// Fold `Primary`/`Unique` columns into index declarations, ordered by
 /// `Table` then `Name`.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<Index>, String> {
-
 	let Row = Read(Store)?;
 
 	let mut Out:Vec<Index> = Vec::new();

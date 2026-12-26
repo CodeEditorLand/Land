@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Allocator = Allocator::default();
 
 	let Good =
@@ -15,16 +14,13 @@ fn Fn() {
 	assert!(
 		!Parse::Diagnostics::Fn(&Parse::Fn::Fn(
 			&Allocator::default(),
-
 			"const = ;\n",
-
 			oxc_span::SourceType::ts()
 		))
 		.is_empty()
 	);
 
 	use oxc_allocator::Allocator;
-
 	use Syntactic::TypeScript::Parse;
 }
 

@@ -12,7 +12,6 @@
 
 /// Run every family's Consistent validation.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// One generic pass over the declared families: each family's `Consistent`

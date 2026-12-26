@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let _Guard = R!(Locked(Lock));
 
 	let (Port, Server) = Serve_Once();
@@ -16,7 +15,6 @@ fn Fn() {
 
 	assert!(
 		Post(&format!("http://localhost:{Port}"), "/v1/traces", "{}"),
-
 		"a hostname endpoint resolves through ToSocketAddrs and posts"
 	);
 
@@ -24,7 +22,6 @@ fn Fn() {
 
 	assert!(
 		Stats().0 >= Stats().0 + 1,
-
 		"a successful hostname post increments sent"
 	);
 }

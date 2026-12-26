@@ -3,7 +3,6 @@
 /// Check every provider has a unique name and a qualification for its
 /// operation.
 pub fn Fn(Providers:&[Provider]) -> Result<(), String> {
-
 	let mut Seen = bbtree::unsync::BBTreeSet::new();
 
 	for Each in Providers {

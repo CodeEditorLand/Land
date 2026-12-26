@@ -12,7 +12,6 @@
 
 /// Every port's lifecycle machine uses only the port's hooks.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// A port is a stable lifecycle contract: the machine attached to it must
@@ -28,11 +27,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Attached.is_empty() {
 			Out.push(One(
 				"Every_Port_Has_A_Lifecycle",
-
 				&Port.ID,
-
 				"Error",
-
 				"port names a machine with no transitions in the Machine table",
 			));
 
@@ -43,14 +39,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Port.Hooks.iter().any(|Hook| Hook == &Each.Event) {
 				Out.push(One(
 					"Every_Port_Has_A_Lifecycle",
-
 					&Port.ID,
-
 					"Error",
-
 					&format!(
 						"machine `{}` uses event `{}` that is not a port hook",
-
 						Port.Lifecycle, Each.Event
 					),
 				));

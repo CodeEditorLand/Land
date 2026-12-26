@@ -3,7 +3,6 @@
 /// The stored seed sequence: the boot `Advance` invocation under the face-0
 /// root.
 pub(super) fn Fn() -> Vec<Type> {
-
 	let Root = Spatial::Cell::Address::Key::Fn(1u64 << 60);
 
 	let mut Row = Type {

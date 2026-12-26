@@ -20,7 +20,6 @@ pub(crate) fn Fn(
 
 	Provider:&dyn Provider::Trait,
 ) -> Result<Vec<Piece>, String> {
-
 	if let Some(Key) = super::Key::Fn(Pieces)? {
 		return match Provider.Resolve(&Key)? {
 			Some(Value) => Ok(Value),

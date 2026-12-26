@@ -46,23 +46,19 @@ pub mod Remove;
 /// A sorted, duplicate-free set of capability ids that are available.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct CapabilitySet {
-
 	/// Available capability ids in ascending order.
 	ids:Vec<super::Capability>,
 }
 
 impl From<&[super::Capability]> for CapabilitySet {
-
 	fn from(ids:&[super::Capability]) -> Self { ids.iter().copied().collect() }
 }
 
 impl From<Vec<super::Capability>> for CapabilitySet {
-
 	fn from(ids:Vec<super::Capability>) -> Self { ids.into_iter().collect() }
 }
 
 impl FromIterator<super::Capability> for CapabilitySet {
-
 	fn from_iter<I:IntoIterator<Item = super::Capability>>(ids:I) -> Self {
 		let mut set = Self::new();
 
@@ -73,7 +69,6 @@ impl FromIterator<super::Capability> for CapabilitySet {
 }
 
 impl Extend<super::Capability> for CapabilitySet {
-
 	fn extend<I:IntoIterator<Item = super::Capability>>(&mut self, ids:I) {
 		for id in ids {
 			self.insert(id);

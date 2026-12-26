@@ -4,11 +4,9 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		Run("let A = 1;\nconst X = A;\nA = 2;\nexport const Y = X;\n")
 			.is_none(),
-
 		"rebound free name must not inline"
 	);
 }

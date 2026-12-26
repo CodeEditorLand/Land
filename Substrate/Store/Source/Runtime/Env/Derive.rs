@@ -3,7 +3,6 @@
 /// Read every `.env.Land*` file at `Root` into one row per key, then walk the
 /// source once to find the first reader of each key.
 pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
-
 	let Ok(Entries) = std::fs::read_dir(Root) else {
 		return Ok(Vec::new());
 	};
@@ -44,11 +43,9 @@ pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 			let Key = Key.trim();
 
 			if Key.is_empty()
-
 				|| !Key
 					.chars()
 					.all(|Each| Each.is_alphanumeric() || Each == '_')
-
 			{
 				continue;
 			}
@@ -94,7 +91,6 @@ pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 					} else {
 						At.join("Source")
 					}),
-
 					&mut Source,
 				);
 

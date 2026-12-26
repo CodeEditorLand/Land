@@ -2,7 +2,6 @@
 
 #[test]
 fn SectionDisplayCloneKeptWhenOriginalMovedFirst() {
-
 	AssertUnchanged(
 		r#"
 			pub async fn get_configuration(

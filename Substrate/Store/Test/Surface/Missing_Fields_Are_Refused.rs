@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	for Clear in [0usize, 1, 2, 3, 4] {
 		let mut Each = Row();
 

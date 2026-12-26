@@ -12,7 +12,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Interval("Every:60"), Some(60));
 
 	assert_eq!(Interval("Every:5@2026-12-21T00:00:00Z"), Some(5));

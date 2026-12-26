@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let One = Refusal::New(Kind::Invalid, "");
 
 	assert!(One.Is_Empty());

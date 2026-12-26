@@ -12,7 +12,6 @@ pub(super) fn Fn(
 
 	AST:&syn::File,
 ) -> Option<String> {
-
 	for Item in &AST.items {
 		let syn::Item::Const(Const) = Item else {
 			continue;
@@ -83,15 +82,10 @@ pub(super) fn Fn(
 
 		match Splice::Fn(
 			Working,
-
 			Const,
-
 			&Name,
-
 			&Found,
-
 			Leading,
-
 			Options.InlineComments,
 		) {
 			Some(Next) => return Some(Next),
@@ -109,5 +103,4 @@ use crate::{
 	Contract::Options,
 	Transform::{Analyze::Safe, Locate::Span},
 };
-
 use super::{super::PreservePass::Occurrences, Locator, Splice};

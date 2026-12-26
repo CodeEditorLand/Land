@@ -13,7 +13,6 @@
 //!   assembled once and reused.
 
 impl super::Plan {
-
 	/// Assemble a plan from requirements and the set of available capabilities.
 	pub fn assemble(
 		requirements:&[super::super::Requirement],
@@ -31,14 +30,12 @@ impl super::Plan {
 			if resolutions
 				.last()
 				.is_some_and(|last| last.capability == requirement.capability)
-
 			{
 				continue;
 			}
 
 			let route = super::super::Route::Resolve(
 				available.contains(requirement.capability),
-
 				requirement.fallback,
 			);
 

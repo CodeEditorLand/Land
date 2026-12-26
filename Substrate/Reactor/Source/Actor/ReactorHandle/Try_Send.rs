@@ -10,7 +10,6 @@
 //! - Never waits and never drops the command silently.
 
 impl<C> super::ReactorHandle<C> {
-
 	/// Enqueue `command` if there is room, without waiting.
 	pub fn try_send(
 		&self,

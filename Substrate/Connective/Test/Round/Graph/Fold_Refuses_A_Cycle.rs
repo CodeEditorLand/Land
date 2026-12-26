@@ -2,24 +2,17 @@
 
 #[test]
 fn Fn() {
-
 	let Why = Connective_Type::Fold(
 		vec![Node::Assembly("A".to_string()), Node::Assembly("B".to_string())],
-
 		vec![
 			Connection::New(
 				Node::Assembly("A".to_string()),
-
 				Edge::Uses,
-
 				Node::Assembly("B".to_string()),
 			),
-
 			Connection::New(
 				Node::Assembly("B".to_string()),
-
 				Edge::Uses,
-
 				Node::Assembly("A".to_string()),
 			),
 		],
@@ -46,7 +39,6 @@ use Compositional::Graph::{
 		Port_Kind::Enum as Port_Kind,
 	},
 };
-
 use Operational::Activation::{
 	Activation,
 	Cue,

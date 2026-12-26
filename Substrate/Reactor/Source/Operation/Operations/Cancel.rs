@@ -20,23 +20,18 @@ use super::{
 	super::{CompletionStatus, Outcome, Settle_Impl},
 	Operations,
 };
-
 use crate::RequestKey;
 
 impl<T, E> Operations<T, E>
 where
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + 'static,
-
 {
-
 	/// Cancel the live operation addressed by `key`; returns whether it was
 	/// still live.
 	pub async fn cancel(&self, key:RequestKey) -> bool {
 		matches!(
 			Settle_Impl::settle(&self.inner, key, Outcome::Cancelled).await,
-
 			CompletionStatus::Delivered
 		)
 	}

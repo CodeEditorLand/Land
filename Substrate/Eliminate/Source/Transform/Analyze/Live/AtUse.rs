@@ -7,7 +7,6 @@
 /// would read the moved value. Arithmetic operands are skipped: `n + 1`
 /// reads a `Copy` operand or borrows, it does not move it.
 pub fn Fn(Initializer:&Expr, Use:&Stmt) -> bool {
-
 	let FreeVars = CollectFreeIdentifiers::Fn(Initializer);
 
 	for Name in &FreeVars {

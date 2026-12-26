@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Row = serde_json::json!({ "sender": "alice" });
 
 	assert!(Filter::Allows::Fn("sender=alice", &Row));

@@ -6,7 +6,6 @@ pub(in crate::Transform::Analyze::Safe) fn Fn(
 
 	Names:&[String],
 ) -> bool {
-
 	struct Walker<'a> {
 		/// The names to look for.
 		Names:&'a [String],

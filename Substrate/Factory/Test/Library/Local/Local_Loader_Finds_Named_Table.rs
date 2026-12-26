@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root = std::env::temp_dir()
 		.join(format!("FactoryLocalProbe-{}", std::process::id()));
 
@@ -17,7 +16,6 @@ fn Fn() {
 
 	std::fs::write(
 		&Source,
-
 		r#"use Lexeme::L;
 L! {
 	local V

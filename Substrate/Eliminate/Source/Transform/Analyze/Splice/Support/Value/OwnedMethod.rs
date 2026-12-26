@@ -2,10 +2,8 @@
 
 /// Methods whose result is owned, never a borrow of the receiver.
 pub(in super::super::super) fn Fn(Name:&str) -> bool {
-
 	matches!(
 		Name,
-
 		"unwrap_or"
 			| "unwrap_or_default"
 			| "unwrap_or_else"

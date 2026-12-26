@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Rows = vec![Row("Document", "Clean", "Edit", "Dirty", "Change")];
 
 	let Fault = Machine::Advance::Fn(&Rows, "Document", "Closed", "Edit")
@@ -17,7 +16,6 @@ fn Fn() {
 		Fault.contains("Document")
 			&& Fault.contains("Closed")
 			&& Fault.contains("Edit"),
-
 		"the refusal names the machine, state and event: {Fault}"
 	);
 
@@ -28,7 +26,6 @@ fn Fn() {
 		Fault.contains("Document")
 			&& Fault.contains("Clean")
 			&& Fault.contains("Save"),
-
 		"the refusal names the machine, state and event: {Fault}"
 	);
 }

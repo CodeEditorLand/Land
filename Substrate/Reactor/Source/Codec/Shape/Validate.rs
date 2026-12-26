@@ -32,7 +32,6 @@ use super::{
 
 /// Validate a JSON value at the root path.
 pub fn Validate(Shape:&Shape, Value:&Value) -> Result<(), CodecError> {
-
 	let mut Path:Vec<String> = Vec::new();
 
 	Validate_Inner(Shape, Value, &mut Path, 0)
@@ -46,7 +45,6 @@ pub fn Validate_At(
 
 	Path:&[String],
 ) -> Result<(), CodecError> {
-
 	let mut Path = Path.to_vec();
 
 	Validate_Inner(Shape, Value, &mut Path, 0)
@@ -62,15 +60,11 @@ fn Validate_Inner(
 
 	Depth:usize,
 ) -> Result<(), CodecError> {
-
 	if Depth > MAX_DEPTH {
 		return Err(CodecError::new(
 			Path,
-
 			&format!("nesting <= {MAX_DEPTH}"),
-
 			"nesting > cap",
-
 			&format!(
 				"shape nesting exceeds validation depth cap of {MAX_DEPTH}"
 			),
@@ -81,22 +75,16 @@ fn Validate_Inner(
 		Shape::Any
 		| Shape::Unknown
 		| Shape::Function(..)
-
 		| Shape::Thenable(_)
-
 		| Shape::Promise(_)
-
 		| Shape::Disposable
 		| Shape::UnknownNamed(_) => Ok(()),
 
 		Shape::Never => {
 			Err(CodecError::new(
 				Path,
-
 				"never",
-
 				&Actual_Of(Value),
-
 				"no value satisfies never",
 			))
 		},
@@ -160,7 +148,6 @@ fn Validate_Inner(
 		Shape::LiteralNumber(Expected) => {
 			match Value.as_f64() {
 				Some(Actual)
-
 					if Expected
 						.parse::<f64>()
 						.is_ok_and(|Wanted| Wanted == Actual) =>
@@ -206,16 +193,11 @@ fn Validate_Inner(
 			if Items.len() != Elements.len() {
 				return Err(CodecError::new(
 					Path,
-
 					&This.Describe(),
-
 					&format!("array of length {}", Items.len()),
-
 					&format!(
 						"tuple length mismatch: expected {}, got {}",
-
 						Elements.len(),
-
 						Items.len()
 					),
 				));
@@ -223,7 +205,6 @@ fn Validate_Inner(
 
 			for (Index, (Element, Item)) in
 				Elements.iter().zip(Items.iter()).enumerate()
-
 			{
 				Path.push(format!("[{Index}]"));
 
@@ -241,11 +222,8 @@ fn Validate_Inner(
 			if Members.is_empty() {
 				return Err(CodecError::new(
 					Path,
-
 					&This.Describe(),
-
 					&Actual_Of(Value),
-
 					"empty union accepts no value",
 				));
 			}
@@ -254,7 +232,6 @@ fn Validate_Inner(
 				let mut Probe = Path.clone();
 
 				if Validate_Inner(Member, Value, &mut Probe, Depth + 1).is_ok()
-
 				{
 					return Ok(());
 				}
@@ -262,11 +239,8 @@ fn Validate_Inner(
 
 			Err(CodecError::new(
 				Path,
-
 				&This.Describe(),
-
 				&Actual_Of(Value),
-
 				"value did not match any union member",
 			))
 		},
@@ -291,11 +265,8 @@ fn Validate_Inner(
 
 						let Result = Validate_Inner(
 							Field_Shape,
-
 							Field_Value,
-
 							Path,
-
 							Depth + 1,
 						);
 
@@ -313,11 +284,8 @@ fn Validate_Inner(
 
 						return Err(CodecError::new(
 							&Missing_Path,
-
 							&Field_Shape.Describe(),
-
 							"missing",
-
 							&format!("missing required field \"{Name}\""),
 						));
 					},
@@ -342,11 +310,8 @@ fn Validate_Inner(
 
 					let Result = Validate_Inner(
 						Value_Shape,
-
 						Field_Value,
-
 						Path,
-
 						Depth + 1,
 					);
 
@@ -363,21 +328,16 @@ fn Validate_Inner(
 
 /// Build a kind mismatch error at `Path`.
 fn Type_Mismatch(Path:&[String], Expected:&str, Value:&Value) -> CodecError {
-
 	CodecError::new(
 		Path,
-
 		Expected,
-
 		&Actual_Of(Value),
-
 		&format!("expected {Expected}"),
 	)
 }
 
 /// Short deterministic description of a JSON value.
 fn Actual_Of(Value:&Value) -> String {
-
 	match Value {
 		Value::Null => "null".to_string(),
 
@@ -395,7 +355,6 @@ fn Actual_Of(Value:&Value) -> String {
 
 /// Quote a string value for diagnostics, truncating long text.
 fn Quote_Short(Text:&str) -> String {
-
 	const LIMIT:usize = 32;
 
 	let mut Out = String::new();

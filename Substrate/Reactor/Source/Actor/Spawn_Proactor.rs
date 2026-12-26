@@ -23,12 +23,9 @@ pub fn spawn_proactor<P, S>(
 
 	sink:S,
 ) -> (ProactorHandle<P::Completion>, tokio::task::JoinHandle<()>)
-
 where
 	P: Proactor,
-
 	S: FnMut(P::Event) + Send + 'static, {
-
 	let (port, receiver) = crate::bounded::<P::Completion>(capacity);
 
 	let handle = ProactorHandle::<P::Completion> { port };
@@ -38,9 +35,7 @@ where
 			move |completion:P::Completion, out:&mut Outbox<P::Event>| {
 				proactor.completed(completion, out)
 			},
-
 			receiver,
-
 			sink,
 		));
 

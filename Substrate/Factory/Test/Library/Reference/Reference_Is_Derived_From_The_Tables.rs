@@ -7,19 +7,16 @@
 
 #[test]
 fn Fn() {
-
 	let Reference =
 		Factory::Reference::Fn().expect("the shared lexicon compiles");
 
 	assert!(
 		Reference.contains("| 1 | `Texted` | `Value, Key, Fallback` |"),
-
 		"{Reference}"
 	);
 
 	assert!(
 		Reference.contains("Key(Key) |> Texted |> Or(Fallback)"),
-
 		"{Reference}"
 	);
 
@@ -27,7 +24,6 @@ fn Fn() {
 
 	assert!(
 		Reference.contains("Atom: Key(Key), Child(Key), First, Texted"),
-
 		"{Reference}"
 	);
 }

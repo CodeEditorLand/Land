@@ -11,7 +11,6 @@
 
 /// Every local `L!` block in one source file, compiled in source order.
 pub fn Fn(Source:&str) -> Result<Vec<Table>, String> {
-
 	let All = Lexical::Pipeline::Compile::All::Fn(Source)?;
 
 	Ok(All.into_iter().filter(|Each| Each.Local).collect())

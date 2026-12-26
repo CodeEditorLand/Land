@@ -11,7 +11,6 @@
 //! - Publishing does not wait for receivers to observe the value.
 
 impl<T:Clone> super::Latest<T> {
-
 	/// Replace the current value and wake receivers with the newest value.
 	pub fn publish(&self, value:T) { let _ = self.sender.send_replace(value); }
 }

@@ -4,7 +4,6 @@
 /// the store holds in total.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	pub Junctions:Vec<Junction::Struct>,
 
 	pub Published:usize,

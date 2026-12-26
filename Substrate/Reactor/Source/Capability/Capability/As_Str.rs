@@ -9,7 +9,6 @@
 //! - The returned id lives for `'static`.
 
 impl super::Capability {
-
 	/// Return the wrapped capability id.
 	pub const fn as_str(&self) -> &'static str { self.0 }
 }

@@ -1,7 +1,6 @@
 //! # Eliminate::Transform::Locate::Find::Struct_Finder::Visit: walk a statement for one read
 
 impl<'a, 'ast> Visit<'ast> for Struct<'a> {
-
 	fn visit_expr(&mut self, Node:&'ast Expr) {
 		match self.Found {
 			Some(_) => return,
@@ -369,7 +368,6 @@ impl<'a, 'ast> Visit<'ast> for Struct<'a> {
 }
 
 use proc_macro2::{Delimiter, Span, TokenStream, TokenTree};
-
 use syn::{
 	Expr,
 	Stmt,
@@ -380,5 +378,4 @@ use crate::Transform::{
 	Analyze::{Count, Live},
 	Decide::Paren,
 };
-
 use super::{super::Struct as Located, Struct};

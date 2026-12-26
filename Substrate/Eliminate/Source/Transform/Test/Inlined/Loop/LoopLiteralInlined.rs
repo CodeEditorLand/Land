@@ -2,10 +2,8 @@
 
 #[test]
 fn LoopLiteralInlined() {
-
 	AssertEliminates(
 		"fn f() { let X = 5; for item in &collection { process(item, X); } }",
-
 		"fn f() { for item in &collection { process(item, 5); } }",
 	);
 }

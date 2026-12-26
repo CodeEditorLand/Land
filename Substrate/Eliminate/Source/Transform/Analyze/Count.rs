@@ -39,7 +39,6 @@
 /// read sits inside a loop body, and whether a read sits inside a `move`
 /// closure or `async` block.
 pub fn Fn(Target:&str, Stmts:&[Stmt]) -> (usize, bool, bool, bool) {
-
 	let mut Total = 0usize;
 
 	let mut InClosure = false;

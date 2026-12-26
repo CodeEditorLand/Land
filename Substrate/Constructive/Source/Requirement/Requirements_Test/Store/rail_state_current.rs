@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
 	let Knowledge = Root.join("Target/Knowledge.redb");
@@ -29,13 +28,9 @@ fn Fn() {
 
 	let (Expected, _) = Store::Flow::Rail::Reduce::Fn(
 		&Capabilities,
-
 		&Compositions,
-
 		&Routes,
-
 		&Active.Composition,
-
 		&Rails,
 	)
 	.expect("reduces rails");
@@ -49,11 +44,8 @@ fn Fn() {
 					panic!("rail `{}` is absent from the store", One.ID)
 				},)
 				.State,
-
 			One.State,
-
 			"rail `{}` is stale",
-
 			One.ID
 		);
 	}
@@ -66,9 +58,7 @@ fn Fn() {
 
 		assert!(
 			Rails.iter().any(|Each| Each.ID == Rail),
-
 			"compiled capability `{}` has no rail",
-
 			Capability.ID
 		);
 
@@ -80,9 +70,7 @@ fn Fn() {
 			Subscriptions
 				.iter()
 				.any(|Each| Each.Consumer == "Cfg" && Each.Detail == Flag),
-
 			"compiled capability `{}` has no Cfg subscription for `{Flag}`",
-
 			Capability.ID
 		);
 	}

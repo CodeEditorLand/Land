@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Assembly = Node::Assembly("A".to_string());
 
 	let Material = Node::Material("Seal".to_string());
@@ -12,7 +11,6 @@ fn Fn() {
 
 	let Graph = Connective_Type::Fold(
 		vec![Assembly.clone(), Material.clone(), Assembly.clone()],
-
 		vec![Connection.clone(), Connection],
 	)
 	.expect("fold");
@@ -43,7 +41,6 @@ use Compositional::Graph::{
 		Port_Kind::Enum as Port_Kind,
 	},
 };
-
 use Operational::Activation::{
 	Activation,
 	Cue,

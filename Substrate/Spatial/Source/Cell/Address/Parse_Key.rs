@@ -11,7 +11,6 @@
 
 /// Parse a canonical 16-hex cell key back to the 64-bit id.
 pub fn Fn(Cell:&str) -> Result<u64, String> {
-
 	if Cell.len() != 16 || !Cell.chars().all(|Each| Each.is_ascii_hexdigit()) {
 		return Err(format!("S2 cell key `{Cell}` is not 16 hex digits"));
 	}

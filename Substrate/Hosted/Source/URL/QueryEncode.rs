@@ -16,7 +16,6 @@
 
 /// Percent-encodes a query value, using `+` for spaces.
 pub fn Fn(Text:&str) -> String {
-
 	let mut Out = String::with_capacity(Text.len());
 
 	for Byte in Text.bytes() {

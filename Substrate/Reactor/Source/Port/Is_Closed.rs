@@ -10,11 +10,9 @@
 //! - A closed port may still have queued values waiting in its receiver.
 
 impl<T> super::Port<T> {
-
 	/// Report whether the port refuses further sends.
 	pub fn is_closed(&self) -> bool {
 		self.closed.load(std::sync::atomic::Ordering::Acquire)
-
 			|| self.sender.is_closed()
 	}
 }

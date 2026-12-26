@@ -12,7 +12,6 @@ pub fn Fn(
 
 	Forbidden:&[&str],
 ) -> LibraryStore::Contract::Constraint::Type {
-
 	LibraryStore::Contract::Constraint::Type {
 		Forbidden:Forbidden.iter().map(|Each| String::from(*Each)).collect(),
 

@@ -2,7 +2,6 @@
 
 /// Parse one Rust file.
 pub fn Fn(Text:&str) -> Result<Summary::Type::Struct, Fault> {
-
 	let File = syn::parse_file(Text)
 		.map_err(|Each| Fault::Parse(format!("{Each}")))?;
 
@@ -41,9 +40,7 @@ pub fn Fn(Text:&str) -> Result<Summary::Type::Struct, Fault> {
 			Item::Impl(One) => {
 				Push(
 					&mut Items,
-
 					"impl",
-
 					match &*One.self_ty {
 						syn::Type::Path(Path) => {
 							S!(
@@ -61,9 +58,7 @@ pub fn Fn(Text:&str) -> Result<Summary::Type::Struct, Fault> {
 			Item::Macro(One) => {
 				Push(
 					&mut Items,
-
 					"macro",
-
 					S!(
 						One.mac.path.segments.last()
 							|> Map(|Each| Each.ident.to_string())

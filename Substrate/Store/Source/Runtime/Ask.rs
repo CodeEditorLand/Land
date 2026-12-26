@@ -15,13 +15,10 @@
 
 /// Read every published artefact.
 pub fn Fn(Store:&Path) -> Result<Vec<Published>, String> {
-
 	S!(Guard(
 		Store.is_file(),
-
 		format!(
 			"store absent: `{}` - nothing has published yet",
-
 			Store.display()
 		)
 	));
@@ -38,7 +35,6 @@ pub mod Row;
 use std::path::Path;
 
 use redb::ReadableDatabase;
-
 use Tabular::Storage::Table;
 
 use crate::Runtime::Publish::Published::Struct as Published;

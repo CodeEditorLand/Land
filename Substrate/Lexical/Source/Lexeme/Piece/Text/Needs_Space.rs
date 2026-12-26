@@ -2,11 +2,9 @@
 
 /// Whether two adjacent pieces need a space between them.
 pub(in crate::Lexeme::Piece) fn Fn(Prev:&Piece, Next:&Piece) -> bool {
-
 	if let Piece::Leaf(Leaf) = Prev {
 		if matches!(
 			Leaf.Text.as_str(),
-
 			"(" | "[" | "{" | "." | "#" | "&" | "!" | "@"
 		) {
 			return false;
@@ -16,7 +14,6 @@ pub(in crate::Lexeme::Piece) fn Fn(Prev:&Piece, Next:&Piece) -> bool {
 	if let Piece::Leaf(Leaf) = Next {
 		if matches!(
 			Leaf.Text.as_str(),
-
 			"." | "," | ";" | ":" | ")" | "]" | "}" | "?" | "!"
 		) {
 			return false;

@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eliminates(
 		"async fn f() -> Result<(), E> { let X = foo().map_err(|e| e)?; \
 		 bar(X); Ok(()) }",

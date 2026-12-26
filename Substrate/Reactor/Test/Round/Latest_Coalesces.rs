@@ -17,7 +17,6 @@ use Reactor::Latest;
 
 #[tokio::test]
 async fn Coalesces_Intermediate_Values() {
-
 	let latest = Latest::new(0u32);
 
 	let mut receiver = latest.subscribe();

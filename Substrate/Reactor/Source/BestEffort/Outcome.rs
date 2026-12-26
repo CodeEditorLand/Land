@@ -23,7 +23,6 @@
 /// The predictable outcome of one best-effort operation.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Outcome<T> {
-
 	/// The work completed and produced its value.
 	Delivered { value:T },
 
@@ -45,7 +44,6 @@ pub enum Outcome<T> {
 }
 
 impl<T> Outcome<T> {
-
 	/// Build a `Delivered` outcome.
 	pub fn delivered(value:T) -> Self { Self::Delivered { value } }
 
@@ -94,7 +92,6 @@ impl<T> Outcome<T> {
 	pub fn is_ok(&self) -> bool {
 		matches!(
 			self,
-
 			Self::Delivered { .. }
 				| Self::Queued { .. }
 				| Self::Degraded { .. }
@@ -114,9 +111,7 @@ impl<T> Outcome<T> {
 	pub fn value(&self) -> Option<&T> {
 		match self {
 			Self::Delivered { value }
-
 			| Self::Queued { value }
-
 			| Self::Degraded { value, .. } => Some(value),
 
 			_ => None,
@@ -127,9 +122,7 @@ impl<T> Outcome<T> {
 	pub fn into_value(self) -> Option<T> {
 		match self {
 			Self::Delivered { value }
-
 			| Self::Queued { value }
-
 			| Self::Degraded { value, .. } => Some(value),
 
 			_ => None,

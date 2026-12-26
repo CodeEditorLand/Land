@@ -1,7 +1,6 @@
 //! # Eliminate::Test::Integration::Support::CompileSupport::ScratchDir::At: The directory path this guard owns.
 
 impl super::Struct {
-
 	pub fn At(&self) -> &std::path::Path { &self.0 }
 }
 

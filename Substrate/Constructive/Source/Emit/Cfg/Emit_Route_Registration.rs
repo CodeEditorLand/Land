@@ -8,7 +8,6 @@ pub fn Fn(
 
 	Dir:Option<&Path>,
 ) -> Result<(), String> {
-
 	Directives.Watch(&Knowledge.to_string_lossy());
 
 	let mut Rows = Vec::new();
@@ -33,17 +32,12 @@ pub fn Fn(
 				Rails = if Compositions
 					.iter()
 					.any(|Each| Each.ID == Active.Composition)
-
 				{
 					Store::Flow::Rail::Reduce::Fn(
 						&Capabilities,
-
 						&Compositions,
-
 						&Rows,
-
 						&Active.Composition,
-
 						&Existing,
 					)?
 					.0
@@ -70,15 +64,11 @@ pub fn Fn(
 
 	crate::Registry::Output::Write::Fn(
 		"Routes.rs",
-
 		&Store::Build::Emit::Route_Registration_For::Fn(
 			&Rails,
-
 			&Rows,
-
 			&Capabilities,
 		)?,
-
 		Dir,
 	)?;
 

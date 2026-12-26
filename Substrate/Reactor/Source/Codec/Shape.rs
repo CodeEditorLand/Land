@@ -35,7 +35,6 @@ mod Analyze;
 /// A structural, JSON-validating approximation of one TypeScript-ish type.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Shape {
-
 	/// Accepts every JSON value.
 	Any,
 
@@ -112,7 +111,6 @@ pub enum Shape {
 }
 
 impl Shape {
-
 	/// Parse type text into a shape without panicking.
 	pub fn Parse(Text:&str) -> Self { Parse::Parse(Text) }
 
@@ -154,7 +152,6 @@ impl Shape {
 }
 
 impl std::fmt::Display for Shape {
-
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter.write_str(&self.Describe())
 	}

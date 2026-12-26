@@ -2,11 +2,9 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		Regime::Check(&[
 			String::from("TierIPC=Node"),
-
 			String::from("TierSchemeAssets=FileSystem"),
 		])
 		.is_ok()

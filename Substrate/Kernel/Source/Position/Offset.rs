@@ -10,7 +10,6 @@
 //! - Checked bounds; no sequence length.
 
 impl Struct {
-
 	/// Move by a signed delta, returning `None` when the result is out of
 	/// range.
 	pub fn Offset(self, Delta:isize) -> Option<Self> {

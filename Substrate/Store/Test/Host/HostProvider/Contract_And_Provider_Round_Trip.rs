@@ -6,26 +6,22 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("host-provider");
 
 	Host::Declaration::Contract::Write(
 		&At,
-
 		&Host::Declaration::Contract::Defaults(),
 	)
 	.expect("writes contracts");
 
 	Host::Dispersion::Provider::Write(
 		&At,
-
 		&Host::Dispersion::Provider::Defaults(),
 	)
 	.expect("writes providers");
 
 	assert_eq!(
 		Host::Declaration::Contract::Read(&At).expect("reads contracts").len(),
-
 		1
 	);
 

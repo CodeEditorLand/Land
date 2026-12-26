@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Stream:TokenStream = "(x)".parse().expect("lexes");
 
 	let Some(TokenTree::Group(Group)) = Stream.into_iter().next() else {
@@ -23,7 +22,6 @@ fn Fn() {
 }
 
 use proc_macro2::{Span, TokenStream, TokenTree};
-
 use Lexical::Lexeme::{
 	Piece::{
 		Convert::{

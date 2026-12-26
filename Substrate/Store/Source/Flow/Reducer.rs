@@ -115,7 +115,6 @@ pub mod External_For;
 /// refused by name, naming its Element and Kind; an id the table does not know
 /// is refused too.
 pub fn Run(Store:&Path, ID:&str) -> Result<String, String> {
-
 	Run::Fn(Store, ID)
 }
 

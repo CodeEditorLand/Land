@@ -1,7 +1,6 @@
 //! # Graph::Vocabulary::Node::From_Kind: Node::From_Kind
 
 impl Node {
-
 	/// Build the variant from its kind literal and payload.
 	pub fn From_Kind(Kind:&str, Name:&str) -> Option<Self> {
 		match Kind {

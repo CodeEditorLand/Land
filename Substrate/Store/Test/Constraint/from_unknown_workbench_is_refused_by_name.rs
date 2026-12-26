@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Features = vec![(String::from("tauri_ipc"), true)];
 
 	let Error =
@@ -16,7 +15,6 @@ fn Fn() {
 
 	assert!(
 		Error.contains("Widget"),
-
 		"error names the unknown workbench: {Error}"
 	);
 }

@@ -1,7 +1,6 @@
 //! # Graph::Structure::Cell::Empty: Cell::Empty
 
 impl Cell {
-
 	/// Build an empty cell with only an identity.
 	pub fn Empty(ID:&str) -> Self {
 		Self {

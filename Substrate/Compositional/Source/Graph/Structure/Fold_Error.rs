@@ -3,7 +3,6 @@
 /// A reason the fold refused the graph.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Enum {
-
 	/// A node has no name.
 	Unnamed(String),
 

@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Set = Cfg::From_Names(&["alpha", "beta", ""]);
 
 	assert_eq!(Set.Len(), 2);

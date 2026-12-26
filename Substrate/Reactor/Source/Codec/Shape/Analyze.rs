@@ -21,7 +21,6 @@ use super::Shape;
 
 /// Count `Unknown` nodes in `Root`.
 pub fn Unknown_Count(Root:&Shape) -> usize {
-
 	let mut Count = 0usize;
 
 	let mut Stack:Vec<&Shape> = vec![Root];
@@ -39,7 +38,6 @@ pub fn Unknown_Count(Root:&Shape) -> usize {
 
 /// Count `UnknownNamed` nodes in `Root`.
 pub fn Named_Ref_Count(Root:&Shape) -> usize {
-
 	let mut Count = 0usize;
 
 	let mut Stack:Vec<&Shape> = vec![Root];
@@ -57,7 +55,6 @@ pub fn Named_Ref_Count(Root:&Shape) -> usize {
 
 /// Sorted, duplicate-free `UnknownNamed` names in `Root`.
 pub fn Named_Refs(Root:&Shape) -> Vec<String> {
-
 	let mut Names:BTreeSet<String> = BTreeSet::new();
 
 	let mut Stack:Vec<&Shape> = vec![Root];
@@ -75,20 +72,14 @@ pub fn Named_Refs(Root:&Shape) -> Vec<String> {
 
 /// Push the direct children of `This` onto `Stack`.
 fn Push_Children<'a>(This:&'a Shape, Stack:&mut Vec<&'a Shape>) {
-
 	match This {
 		Shape::Array(Inner)
-
 		| Shape::Record(Inner)
-
 		| Shape::Thenable(Inner)
-
 		| Shape::Promise(Inner) => Stack.push(Inner),
 
 		Shape::Tuple(Items)
-
 		| Shape::Union(Items)
-
 		| Shape::Intersection(Items) => {
 			for Item in Items {
 				Stack.push(Item);

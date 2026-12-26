@@ -2,6 +2,5 @@
 
 /// Whether `Value` contains no tab, newline or carriage return.
 pub fn Fn(Value:&str) -> bool {
-
 	!Value.chars().any(|Each| matches!(Each, '\t' | '\n' | '\r'))
 }

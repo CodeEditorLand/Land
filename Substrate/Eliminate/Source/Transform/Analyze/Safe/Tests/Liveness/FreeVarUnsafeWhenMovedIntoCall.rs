@@ -2,13 +2,11 @@
 
 #[test]
 fn Fn() {
-
 	// A function that takes `x` by value consumes it.
 	let Between = ParseStmts("fn f() { g(var); }");
 
 	assert!(!crate::Transform::Analyze::Live::Fn::Fn(
 		&ParseExpr("var.clone()"),
-
 		&Between
 	));
 }

@@ -10,16 +10,13 @@
 /// trailing closing fence.
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Markdown::Block::FenceBody::Fn("```rust\n//! # Title\n//! Body\n```\n"),
-
 		"//! # Title\n//! Body\n"
 	);
 
 	assert_eq!(
 		Markdown::Block::FenceBody::Fn("```text\nGenerated note.\n```\n"),
-
 		"Generated note.\n"
 	);
 
@@ -27,13 +24,11 @@ fn Fn() {
 		Markdown::Block::FenceBody::Fn(
 			"```rust\n//! # Title\n//! Body\n```\n\n---\n\n## Reference Links\n\n[Land]: https://example.test\n"
 		),
-
 		"//! # Title\n//! Body\n"
 	);
 
 	assert_eq!(
 		Markdown::Block::FenceBody::Fn("Unfenced text.\n\n"),
-
 		"Unfenced text.\n"
 	);
 }

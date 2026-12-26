@@ -10,7 +10,6 @@
 //! - Refuses idle+allowed and ready+blocked combinations.
 
 impl super::Struct {
-
 	/// Check that the activation names its cue and guard.
 	pub fn Check(&self) -> Result<(), String> {
 		self.Cue.Check()?;
@@ -22,7 +21,6 @@ impl super::Struct {
 		{
 			return Err(format!(
 				"activation `{}` is idle but claims to be allowed",
-
 				self.Cue.Name
 			));
 		}
@@ -32,7 +30,6 @@ impl super::Struct {
 		{
 			return Err(format!(
 				"activation `{}` is ready but claims to be blocked",
-
 				self.Cue.Name
 			));
 		}

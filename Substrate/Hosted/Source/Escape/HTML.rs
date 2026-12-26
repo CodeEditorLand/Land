@@ -14,7 +14,6 @@
 
 /// Escapes HTML special characters in text.
 pub fn Fn(Text:&str) -> String {
-
 	Text.replace('&', "&amp;")
 		.replace('<', "&lt;")
 		.replace('>', "&gt;")

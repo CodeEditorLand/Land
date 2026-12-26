@@ -1,7 +1,6 @@
 //! # Eliminate::Transform::Apply::Rewrite::Substitutor::VisitMut: the replacement walk
 
 impl<'a> VisitMut for Struct<'a> {
-
 	fn visit_expr_mut(&mut self, Node:&mut Expr) {
 		match self.Substituted {
 			true => return,
@@ -20,7 +19,6 @@ impl<'a> VisitMut for Struct<'a> {
 				*Node = match self.Type.is_none()
 					&& self.InOperandPosition
 					&& Paren::Need(self.Replacement)
-
 				{
 					true => {
 						Expr::Paren(syn::ExprParen {
@@ -374,9 +372,7 @@ impl<'a> VisitMut for Struct<'a> {
 }
 
 use proc_macro2::{Group, TokenStream, TokenTree};
-
 use quote::{ToTokens, quote};
-
 use syn::{
 	Expr,
 	Stmt,
@@ -387,7 +383,6 @@ use crate::Transform::{
 	Analyze::{Count, Live},
 	Decide::Paren,
 };
-
 use super::{
 	super::{IsTargetIdentifier, Typed},
 	Struct,

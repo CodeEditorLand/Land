@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Row = |Plane:&str, Mechanism:&str, Key:&str| {
 		let Plane = String::from(Plane);
 
@@ -44,9 +43,7 @@ fn Fn() {
 
 	let S2 = LibraryStore::Inventory::Join::S2_From_Surfaces::Fn(&[
 		Row("RendererMain", "ipcRenderer", "vscode:message"),
-
 		Row("RendererMain", "channel-call", "statusbar:set"),
-
 		Row("RendererExtHost", "vscode-api", "workspace.openTextDocument"),
 	]);
 
@@ -56,9 +53,7 @@ fn Fn() {
 
 	let Main = S2::Address::Query::Invocations_In::Fn(
 		&S2.Invocations,
-
 		&S2.Sequences,
-
 		Cell,
 	);
 
@@ -66,15 +61,12 @@ fn Fn() {
 
 	assert!(
 		Main.iter().all(|Each| Each.Sequence == "S2Sequence/RendererMain"),
-
 		"only the plane's invocations: {:?}",
-
 		Main.iter().map(|Each| &Each.Sequence).collect::<Vec<_>>()
 	);
 
 	assert_eq!(
 		S2::Address::Query::Sequences_In::Fn(&S2.Sequences, Cell).len(),
-
 		1
 	);
 

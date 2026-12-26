@@ -11,7 +11,6 @@ pub fn Fn(
 
 	Writes:&[&str],
 ) -> LibraryStore::Flow::Reducer::Type {
-
 	LibraryStore::Flow::Reducer::Type {
 		Element:"Store".to_string(),
 

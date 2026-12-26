@@ -5,7 +5,6 @@
 /// (`Compiled: false` until a composition selects it; `Tokens` derived from
 /// the tree's distinctive ids).
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
 	let Trees = S!(crate::Knowledge::Tree::Read(Store) |> Default);
 
 	let mut Out:Vec<Type> = Defaults();

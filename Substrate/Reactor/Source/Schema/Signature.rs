@@ -28,7 +28,6 @@ mod Parse;
 /// A signature split into typed parameters, verbatim return type and kind.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Signature {
-
 	/// Parameters in declaration order.
 	pub params:Vec<Param>,
 

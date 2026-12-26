@@ -1,7 +1,6 @@
 //! # Composite::Material::Assembly::Check: Assembly::Check
 
 impl Assembly {
-
 	/// Check that the assembly is named and has no duplicate edges.
 	pub fn Check(&self) -> Result<(), String> {
 		if self.Name.is_empty() {
@@ -18,7 +17,6 @@ impl Assembly {
 			if !Seen.insert(Material.as_str()) {
 				return Err(format!(
 					"assembly `{}` repeats material `{Material}`",
-
 					self.Name
 				));
 			}
@@ -30,7 +28,6 @@ impl Assembly {
 			if Assembly.is_empty() {
 				return Err(format!(
 					"assembly `{}` names an empty nested assembly",
-
 					self.Name
 				));
 			}
@@ -38,7 +35,6 @@ impl Assembly {
 			if !Nested.insert(Assembly.as_str()) {
 				return Err(format!(
 					"assembly `{}` repeats assembly `{Assembly}`",
-
 					self.Name
 				));
 			}
@@ -48,7 +44,6 @@ impl Assembly {
 			if Material.is_empty() {
 				return Err(format!(
 					"assembly `{}` names an empty material",
-
 					self.Name
 				));
 			}
@@ -60,7 +55,6 @@ impl Assembly {
 			if Key.is_empty() {
 				return Err(format!(
 					"assembly `{}` requires an empty key",
-
 					self.Name
 				));
 			}
@@ -68,7 +62,6 @@ impl Assembly {
 			if !Required.insert(Key.as_str()) {
 				return Err(format!(
 					"assembly `{}` repeats required key `{Key}`",
-
 					self.Name
 				));
 			}
@@ -80,7 +73,6 @@ impl Assembly {
 			if Key.is_empty() {
 				return Err(format!(
 					"assembly `{}` provides an empty key",
-
 					self.Name
 				));
 			}
@@ -88,7 +80,6 @@ impl Assembly {
 			if !Provided.insert(Key.as_str()) {
 				return Err(format!(
 					"assembly `{}` repeats provided key `{Key}`",
-
 					self.Name
 				));
 			}
@@ -99,5 +90,4 @@ impl Assembly {
 }
 
 use super::Struct as Assembly;
-
 use crate::Material::Material::Struct as Material;

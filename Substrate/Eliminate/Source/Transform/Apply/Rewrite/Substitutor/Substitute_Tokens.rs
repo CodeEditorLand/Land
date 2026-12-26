@@ -1,7 +1,6 @@
 //! # Eliminate::Transform::Apply::Rewrite::Substitutor::Substitute_Tokens: replace inside a macro
 
 impl<'a> Struct<'a> {
-
 	/// Replace the target inside a macro token stream: an identifier token
 	/// becomes the initialiser, and a `{Name}` format capture inside a string
 	/// literal is renamed when the initialiser is a plain path or literal.
@@ -68,7 +67,6 @@ impl<'a> Struct<'a> {
 						true => {
 							match matches!(
 								self.Replacement,
-
 								Expr::Path(_) | Expr::Lit(_)
 							) {
 								true => {
@@ -80,18 +78,15 @@ impl<'a> Struct<'a> {
 									let Renamed = Text
 										.replace(
 											&format!("{{{}}}", self.Target),
-
 											&format!("{{{InitText}}}"),
 										)
 										.replace(
 											&format!("{{{}:", self.Target),
-
 											&format!("{{{InitText}:"),
 										);
 
 									match Renamed
 										.parse::<proc_macro2::Literal>()
-
 									{
 										Ok(New) => {
 											New.to_tokens(&mut Out);
@@ -128,11 +123,8 @@ impl<'a> Struct<'a> {
 }
 
 use proc_macro2::{Group, TokenStream, TokenTree};
-
 use quote::ToTokens;
-
 use syn::Expr;
 
 use crate::Transform::{Analyze::Live, Decide::Paren};
-
 use super::{super::Typed, Struct};

@@ -17,7 +17,6 @@ pub fn Fn(
 
 	Validate:crate::Stage::TypeScript::Validator::Type,
 ) -> crate::Contract::Result::Type<(Option<String>, usize)> {
-
 	super::Support::Entry::Run::Fn(Source, FilePath, Options, Some(Validate))
 }
 

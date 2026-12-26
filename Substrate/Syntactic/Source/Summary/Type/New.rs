@@ -1,7 +1,6 @@
 //! # Syntactic::Summary::Type::New: New
 
 impl super::Struct {
-
 	/// Build a summary, keeping the language and the size.
 	pub fn New(
 		Language:&str,

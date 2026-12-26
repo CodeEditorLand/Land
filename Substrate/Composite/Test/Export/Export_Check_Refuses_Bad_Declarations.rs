@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Empty = Sample();
 
 	Empty.Schema.clear();

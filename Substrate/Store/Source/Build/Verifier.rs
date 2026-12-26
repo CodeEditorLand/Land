@@ -22,14 +22,11 @@ pub fn Fn(
 
 	Binary:&Path,
 ) -> Result<(bool, String), String> {
-
 	let Manifests = crate::Build::Manifest::Read(Store)?;
 
 	let Manifest = S!(Let_Some(
 		Manifests.iter().find(|Each| Each.Composition == Composition),
-
 		Manifest,
-
 		{
 			return Err(format!("manifest `{Composition}` is absent"));
 		}
@@ -52,19 +49,14 @@ pub fn Fn(
 
 	let Digest = Operational::Seal::Digest::Fn(&[
 		&Report.Composition,
-
 		&Bytes,
-
 		&Hits,
-
 		&Included,
-
 		&Tokens,
 	]);
 
 	crate::Workflow::Receipt::Write_With(
 		Store,
-
 		&[crate::Workflow::Receipt::Type {
 			Element:String::from("Build"),
 
@@ -80,9 +72,7 @@ pub fn Fn(
 
 			Verdict:String::from(if Clean { "admitted" } else { "refused" }),
 		}],
-
 		"manifest:verify",
-
 		"receipts",
 	)?;
 
@@ -92,15 +82,10 @@ pub fn Fn(
 		"verify	{} bytes {} forbidden_hits {} missing_included {} \
 		 missing_tokens {} => {}",
 		Report.Composition,
-
 		Report.Binary_Bytes,
-
 		Report.Forbidden_Hits.len(),
-
 		Report.Missing_Included.len(),
-
 		Report.Missing_Tokens.len(),
-
 		if Clean { "admitted" } else { "refused" }
 	));
 

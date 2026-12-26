@@ -11,12 +11,9 @@ pub fn Fn(
 
 	Patches:&[(String, Model::Value::Enum)],
 ) -> Result<String, String> {
-
 	Run_At(
 		Source,
-
 		Patches,
-
 		Path::new("Element/Generated/TypeScript/Generated.ts"),
 	)
 }
@@ -24,7 +21,6 @@ pub fn Fn(
 use std::{collections::BTreeSet, path::Path};
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -50,9 +46,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{Machine::Entry::Run_At::Fn as Run_At, Model};

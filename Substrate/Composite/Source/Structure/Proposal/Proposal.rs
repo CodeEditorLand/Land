@@ -3,7 +3,6 @@
 /// One feature idea expressed in the codebase's own vocabulary.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// Stable proposal id.
 	pub ID:String,
 

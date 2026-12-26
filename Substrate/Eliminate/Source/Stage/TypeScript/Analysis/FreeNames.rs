@@ -2,7 +2,6 @@
 
 /// The identifier names an expression reads.
 pub(in crate::Stage::TypeScript) fn Fn(E:&Expression) -> Vec<String> {
-
 	struct Collector {
 		/// Names seen so far, in visit order.
 		Names:Vec<String>,
@@ -28,5 +27,4 @@ pub(in crate::Stage::TypeScript) fn Fn(E:&Expression) -> Vec<String> {
 }
 
 use oxc_ast::ast::{Expression, IdentifierReference};
-
 use oxc_ast_visit::Visit;

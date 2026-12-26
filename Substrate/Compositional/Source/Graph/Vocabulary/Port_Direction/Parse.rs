@@ -1,7 +1,6 @@
 //! # Graph::Vocabulary::Port_Direction::Parse: Port_Direction::Parse
 
 impl Port_Direction {
-
 	/// Parse the variant from its declared literal.
 	pub fn Parse(Name:&str) -> Option<Self> {
 		match Name {

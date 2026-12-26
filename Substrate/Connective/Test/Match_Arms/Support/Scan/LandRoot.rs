@@ -1,7 +1,6 @@
 //! # Connective::Test::Match_Arms::Support::LandRoot
 
 pub fn Fn() -> PathBuf {
-
 	let Manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
 
 	Manifest

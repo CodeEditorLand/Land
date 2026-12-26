@@ -6,7 +6,6 @@ pub(in crate::TypeScript) fn Fn(
 
 	Text:&str,
 ) -> Summary::Type::Struct {
-
 	let mut Items:Vec<Summary::Item::Struct> = Vec::new();
 
 	let mut Imports:Vec<String> = Vec::new();
@@ -37,9 +36,7 @@ pub(in crate::TypeScript) fn Fn(
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::ast::{Declaration, Statement};
-
 use oxc_span::SourceType as OxcSourceType;
 
 use crate::{Summary, TypeScript::Read::Record::Fn as Record};

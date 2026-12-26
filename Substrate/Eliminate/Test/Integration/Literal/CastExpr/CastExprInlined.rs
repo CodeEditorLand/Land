@@ -2,10 +2,8 @@
 
 #[test]
 fn CastExprInlined() {
-
 	crate::Support::TransformSupport::AssertEliminates::Fn(
 		"fn f() { let Code = 42u64 as i32; app_exit(Code); }",
-
 		"fn f() { app_exit(42u64 as i32); }",
 	);
 }

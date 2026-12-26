@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Container::Full(2u8).Map(|Each| Each + 1), Container::Full(3u8));
 
 	let Empty = Container::<u8>::Empty().Map(|Each| Each + 1);

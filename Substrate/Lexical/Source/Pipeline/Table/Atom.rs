@@ -3,7 +3,6 @@
 /// One granular atom row.
 #[derive(Debug, Clone)]
 pub struct Struct {
-
 	/// The atom name.
 	pub Name:String,
 

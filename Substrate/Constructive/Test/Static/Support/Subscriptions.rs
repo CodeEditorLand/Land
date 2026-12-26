@@ -1,7 +1,6 @@
 //! # Constructive::Test::Static::Support::Subscriptions
 
 pub fn Fn() -> Vec<Subscription::Type> {
-
 	vec![
 		Subscription::Type {
 			ID:String::from("cfg:CommandRelay"),
@@ -12,7 +11,6 @@ pub fn Fn() -> Vec<Subscription::Type> {
 
 			Detail:String::from("land_cap_command_relay"),
 		},
-
 		Subscription::Type {
 			ID:String::from("cfg:Window"),
 

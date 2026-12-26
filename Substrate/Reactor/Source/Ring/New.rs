@@ -9,7 +9,6 @@
 //! - A zero capacity is preserved; the ring then retains nothing.
 
 impl<T> super::Ring<T> {
-
 	/// Build an empty ring bounded to `capacity`.
 	pub fn new(capacity:usize) -> Self {
 		Self {

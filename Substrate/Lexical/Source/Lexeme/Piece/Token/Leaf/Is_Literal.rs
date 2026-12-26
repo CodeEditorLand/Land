@@ -1,7 +1,6 @@
 //! # Lexical::Lexeme::Piece::Token::Leaf::Is_Literal: Is_Literal
 
 impl super::Struct {
-
 	/// Whether the leaf spells a literal.
 	pub fn Is_Literal(&self) -> bool { self.Kind == Kind::Literal }
 }

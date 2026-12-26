@@ -11,7 +11,6 @@
 
 /// Sort the keys of one script source.
 pub fn Fn(Source:&str, Path:&Path) -> String {
-
 	let Language = match super::Language::Fn(Path) {
 		Some(Each) => Each,
 

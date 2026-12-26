@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eliminates("fn f() { let X = 5; g!(X); }", "fn f() { g!(5); }");
 }
 

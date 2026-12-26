@@ -22,7 +22,6 @@ pub fn Fn(
 
 	Provider:&dyn Provider::Trait,
 ) -> Result<super::Summary::Struct, String> {
-
 	let mut Summary = super::Summary::Struct::default();
 
 	let mut Files:Vec<PathBuf> = Vec::new();
@@ -65,19 +64,12 @@ pub fn Fn(
 
 				Summary.Manifest.Push(crate::Report::Record::Struct::New(
 					Evidential::Record::Word::Enum::Enum::Expanded,
-
 					"file",
-
 					0,
-
 					Text.as_ref(),
-
 					&Relative_Text,
-
 					"authored",
-
 					&crate::Report::DigestOf::Fn(&Source),
-
 					&crate::Report::DigestOf::Fn(&Expanded),
 				));
 

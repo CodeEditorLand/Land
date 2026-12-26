@@ -2,7 +2,6 @@
 
 /// Counts silent null returns and typed null acks in Rust source.
 pub fn Fn(Source:&str) -> Result<Scan, String> {
-
 	let File = syn::parse_file(Source)
 		.map_err(|Error| format!("invalid Rust source: {}", Error))?;
 

@@ -33,12 +33,10 @@ pub mod Wait;
 use tokio::sync::{oneshot, watch};
 
 use super::OperationError;
-
 use crate::RequestKey;
 
 /// The caller's handle to one submitted operation.
 pub struct OperationHandle<T, E> {
-
 	/// Generational key of the operation in the runtime's slab.
 	key:RequestKey,
 
@@ -53,7 +51,6 @@ pub struct OperationHandle<T, E> {
 }
 
 impl<T, E> OperationHandle<T, E> {
-
 	/// Build an armed handle for an admitted operation.
 	pub(super) fn new(
 		key:RequestKey,
@@ -67,7 +64,6 @@ impl<T, E> OperationHandle<T, E> {
 }
 
 impl<T, E> std::fmt::Debug for OperationHandle<T, E> {
-
 	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter
 			.debug_struct("OperationHandle")
