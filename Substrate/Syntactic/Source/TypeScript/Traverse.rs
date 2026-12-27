@@ -12,10 +12,9 @@
 //!   pass needs resolved symbols.
 
 /// Run one OXC visitor over a parsed program.
-pub fn Fn<'a, V: Visit<'a>>(Program:&Program<'a>, Visitor:&mut V) {
+pub fn Fn<'a, V:Visit<'a>>(Program:&Program<'a>, Visitor:&mut V) {
 	Visitor.visit_program(Program);
 }
 
 pub use oxc_ast_visit::{Visit, walk};
-
 use oxc_ast::ast::Program;

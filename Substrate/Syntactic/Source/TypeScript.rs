@@ -18,12 +18,21 @@
 //!   shared in-process tsrs type-check gate with the structured diagnostic
 //!   sink, in-memory overlay and count validator); `Read::Fn::Fn` remains the
 //!   summary reader.
+//! - Declares `Traverse` (the shared OXC visitor re-export), `Rewrite` (parse
+//!   once, locate AST nodes through OXC, collect drift-proof span edits and
+//!   apply them through `Text::Patch`) and `Emit` (OXC/serde_json/lightningcss
+//!   emission for strings, expressions, programs, JSON, CSS string literals and
+//!   HTML).
 //!
 //! ## Limits
 //!
 //! - One parser shared by every Element; no hand scan.
 //! - `Fn` returns the summary shape; `Model`/`Machine` are the generation shape
 //!   over the same OXC parser.
+//! - `Rewrite` is the span-preserving edit shape; `Emit` is the emission shape.
+//!   Neither resolves modules or writes files.
+
+pub mod Emit;
 
 pub mod Machine;
 
@@ -33,6 +42,10 @@ pub mod Parse;
 
 pub mod Read;
 
+pub mod Rewrite;
+
 pub mod SourceType;
+
+pub mod Traverse;
 
 pub mod Validate;

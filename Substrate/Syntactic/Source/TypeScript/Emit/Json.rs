@@ -10,5 +10,6 @@ pub fn Fn<T:Serialize>(Value:&T) -> Result<String, Fault> {
 		.map_err(|Each| Fault::Serialize(Each.to_string()))
 }
 
-use crate::TypeScript::Emit::Fault::Enum as Fault;
 use serde::Serialize;
+
+use crate::TypeScript::Emit::Fault::Enum as Fault;

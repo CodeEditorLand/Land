@@ -6,7 +6,9 @@ pub fn Fn(Return:&ParserReturn<'_>) -> Vec<Diagnostic> {
 }
 
 /// Project a diagnostics collection returned by an OXC expression parse.
-pub fn Diagnostics(Diagnostics:&oxc_diagnostics::Diagnostics) -> Vec<Diagnostic> {
+pub fn Diagnostics(
+	Diagnostics:&oxc_diagnostics::Diagnostics,
+) -> Vec<Diagnostic> {
 	Diagnostics.iter().map(One).collect()
 }
 
@@ -32,5 +34,6 @@ pub fn One(Each:&oxc_diagnostics::OxcDiagnostic) -> Diagnostic {
 	}
 }
 
-use crate::TypeScript::Parse::Diagnostic::Struct as Diagnostic;
 use oxc_parser::ParserReturn;
+
+use crate::TypeScript::Parse::Diagnostic::Struct as Diagnostic;

@@ -13,5 +13,6 @@ pub fn Fn(Text:&str) -> Result<String, Fault> {
 		.map_err(|Each| Fault::Css(Each.to_string()))
 }
 
-use crate::TypeScript::Emit::Fault::Enum as Fault;
 use lightningcss::traits::ToCss;
+
+use crate::TypeScript::Emit::Fault::Enum as Fault;

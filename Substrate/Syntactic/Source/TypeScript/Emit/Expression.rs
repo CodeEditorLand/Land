@@ -19,7 +19,8 @@ pub fn Fn(Text:&str) -> Result<String, Fault> {
 	Ok(Codegen.into_source_text())
 }
 
-use crate::TypeScript::{Emit::Fault::Enum as Fault, Parse};
 use oxc_allocator::Allocator;
 use oxc_codegen::Codegen;
 use oxc_span::SourceType;
+
+use crate::TypeScript::{Emit::Fault::Enum as Fault, Parse};

@@ -1,8 +1,8 @@
 //! # Syntactic::TypeScript::Machine::Render::Render_Program: Render_Program
 
-/// The one `oxc_codegen` render entry for a parsed or built module.
+/// The machine's render entry; delegates to the shared OXC program emitter.
 pub(in crate::TypeScript::Machine) fn Fn(Program:&Program<'_>) -> String {
-	Codegen::new().build(Program).code
+	crate::TypeScript::Emit::Program::Fn(Program)
 }
 
 use std::{collections::BTreeSet, path::Path};

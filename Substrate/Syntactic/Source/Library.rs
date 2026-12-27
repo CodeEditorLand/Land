@@ -7,8 +7,15 @@
 //! - `TypeScript::SourceType::Fn::Fn`/`From_Extension::Fn` MUST be the one
 //!   extension-to-`SourceType` mapping, and
 //!   `TypeScript::Parse::Fn::Fn`/`File::Fn`/`Tokens::Fn` the one OXC parse
-//!   boundary and `Parse::Diagnostics::Fn` the one diagnostic boundary every
-//!   Element calls.
+//!   boundary, `Parse::Expression::Fn` the one OXC expression parse boundary,
+//!   and `Parse::Diagnostics::Fn`/`Parse::Report::Fn` the one diagnostic
+//!   boundary every Element calls.
+//! - `Text::Patch` MUST be the one validated span-edit engine;
+//!   `TypeScript::Rewrite` MUST parse once, locate nodes through OXC and apply
+//!   only validated span edits; `TypeScript::Emit` MUST render strings,
+//!   expressions, programs, JSON, CSS string literals and HTML through the
+//!   existing OXC/serde_json/lightningcss crates; `TypeScript::Traverse` MUST
+//!   re-export OXC's visitor rather than add a parallel walker.
 //! - An unknown extension MUST be refused, never guessed.
 //! - A file that does not parse or is missing MUST be reported, never treated
 //!   as empty source.
@@ -18,6 +25,9 @@
 //! - `Fn::Fn` reads source only; no type checking, no execution, no project
 //!   graph. `TypeScript::Validate` is the one shared tsrs type-check gate for
 //!   generated TypeScript.
+//! - `Rewrite` handles span-level node rewrites; `TypeScript::Machine` owns
+//!   typed declaration/value/type/module generation. `Emit` does not replace
+//!   the compiler or bundler and does not resolve modules.
 //! - Two parsers, one summary; each Element depends on this crate rather than
 //!   rolling its own scan.
 
@@ -50,5 +60,7 @@ pub mod Fn;
 pub mod Rust;
 
 pub mod Summary;
+
+pub mod Text;
 
 pub mod TypeScript;

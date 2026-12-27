@@ -8,3 +8,15 @@ pub mod the_source_type_mapper_covers_every_script_extension;
 
 #[path = "TypeScript/the_parse_entry_returns_program_and_diagnostics.rs"]
 pub mod the_parse_entry_returns_program_and_diagnostics;
+
+#[path = "TypeScript/ast_rewrite_import_and_call_helpers.rs"]
+pub mod ast_rewrite_import_and_call_helpers;
+
+#[path = "TypeScript/ast_rewrite_pass_uses_span_edits.rs"]
+pub mod ast_rewrite_pass_uses_span_edits;
+
+#[path = "TypeScript/emit_escapes_script_json_css_and_html.rs"]
+pub mod emit_escapes_script_json_css_and_html;
+
+#[path = "TypeScript/source_edit_constructor_refuses_invalid_spans.rs"]
+pub mod source_edit_constructor_refuses_invalid_spans;
