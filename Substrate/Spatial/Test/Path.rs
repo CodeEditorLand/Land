@@ -11,6 +11,7 @@
 //!   and the absolute path otherwise.
 //! - `Strip_Suffix(<Text>, <Suffix>)` MUST remove only a trailing suffix.
 //! - `Slug(<Text>, <Replaced>)` MUST replace each listed character with `_`.
+//! - `Module(<Text>)` MUST replace `\` with `/` and drop leading `./`.
 //!
 //! ## Limits
 //!
@@ -36,3 +37,6 @@ pub mod Strip_Suffix_Removes_Only_A_Trailing_Suffix;
 
 #[path = "Path/Slug_Replaces_Listed_Characters.rs"]
 pub mod Slug_Replaces_Listed_Characters;
+
+#[path = "Path/Module_Normalises_Slashes_And_Leading_Dot.rs"]
+pub mod Module_Normalises_Slashes_And_Leading_Dot;

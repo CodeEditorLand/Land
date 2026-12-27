@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Value>, <Key>) -> Option<&str>`: the string value of `Key`, or
-//!   `None` when absent or not a string.
+//! - `Fn(<Value>, <Key>) -> Option<&str>`: the string value of `Key`, or `None`
+//!   when absent or not a string.
 //!
 //! ## Limits
 //!

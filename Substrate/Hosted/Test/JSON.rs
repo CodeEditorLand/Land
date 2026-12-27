@@ -10,6 +10,8 @@
 //!   invalid text (mechanism: `Result`).
 //! - `JSON::WriteText::Fn(<Path>, <Value>)` MUST write compact JSON with no
 //!   newline.
+//! - `JSON::Field::{Str, Strings, Strings_Of, String_Map}` MUST extract string
+//!   fields without panicking on a missing or mistyped field.
 //!
 //! ## Limits
 //!
@@ -58,6 +60,32 @@ fn Fn() {
 	);
 
 	assert!(JSON::Parse::Fn("not json").is_err());
+
+	let Field_Value = serde_json::json!({
+		"name": "hosted",
+		"tags": ["a", 2, "b"],
+		"nested": { "a": "x", "b": 1 }
+	});
+
+	assert_eq!(JSON::Field::Str::Fn(&Field_Value, "name"), Some("hosted"));
+
+	assert_eq!(JSON::Field::Str::Fn(&Field_Value, "missing"), None);
+
+	assert_eq!(
+		JSON::Field::Strings::Fn(&Field_Value, "tags"),
+		vec!["a".to_string(), "b".to_string()]
+	);
+
+	assert_eq!(
+		JSON::Field::Strings_Of::Fn(&Field_Value["tags"]),
+		vec!["a".to_string(), "b".to_string()]
+	);
+
+	let Nested = JSON::Field::String_Map::Fn(&Field_Value, "nested");
+
+	assert_eq!(Nested.get("a").map(String::as_str), Some("x"));
+
+	assert_eq!(Nested.len(), 1);
 
 	let TextFile = Root.join("compact.json");
 
