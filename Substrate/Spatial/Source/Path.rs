@@ -8,6 +8,7 @@
 //!   path.
 //! - `Strip_Suffix::Fn` MUST remove one trailing suffix when present.
 //! - `Slug::Fn` MUST replace each listed character with `_`.
+//! - `Module::Fn` MUST turn `\` into `/` and drop leading `./` segments.
 //!
 //! ## Limits
 //!
@@ -16,6 +17,8 @@
 pub mod Relative;
 
 pub mod Relative_Or;
+
+pub mod Module;
 
 pub mod Slash;
 

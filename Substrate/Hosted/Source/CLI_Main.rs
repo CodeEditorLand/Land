@@ -4,7 +4,10 @@
 //!
 //! - `CLI_Main!(CLI)`: expands `fn main()` that parses `CLI::Root::Struct` via
 //!   `clap::Parser`, calls `CLI::Run::Fn(Parsed.Verb)`, and prints `Error:
-//!   {cause}` to stderr then exits 1 on `Err`.
+//!   {cause}` to stderr best-effort then exits 1 on `Err`.
+//! - `MUST` ignore a closed or broken stderr pipe (mechanism:
+//!   `$crate::Stdio::Stderr::Fn`), so a launcher that closed the inherited
+//!   handles cannot abort the CLI while it reports its failure.
 //! - `MUST` run parsing and dispatch on a worker thread with a 32 MiB stack:
 //!   Windows debug binaries get a 1 MiB main-thread stack, which the CLI's
 //!   large clap/dispatch frames exhaust before any verb can run.
@@ -35,9 +38,11 @@ macro_rules! CLI_Main {
 						Ok(()) => {},
 
 						Err(Cause) => {
-							let _ = ::std::io::Write::write_fmt(
-								&mut ::std::io::stderr(),
-								::std::format_args!("Error: {}\n", Cause),
+							let _ = $crate::Stdio::Stderr::Fn(
+								::std::format_args!(
+									"Error: {}\n",
+									Cause
+								),
 							);
 
 							std::process::exit(1);
@@ -53,8 +58,7 @@ macro_rules! CLI_Main {
 				},
 
 				Err(Cause) => {
-					let _ = ::std::io::Write::write_fmt(
-						&mut ::std::io::stderr(),
+					let _ = $crate::Stdio::Stderr::Fn(
 						::std::format_args!(
 							"Error: failed to start CLI thread: {}\n",
 							Cause

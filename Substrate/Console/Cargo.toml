@@ -23,6 +23,7 @@ path = "Source/Library.rs"
 [dependencies]
 # --- Workspace crates ---
 Evidential = { workspace = true }
+Hosted = { workspace = true }
 Lexeme = { workspace = true }
 Pulse = { workspace = true }
 

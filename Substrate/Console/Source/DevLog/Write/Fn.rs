@@ -30,9 +30,9 @@ pub fn Fn(Tag:&str, Message:&str) {
 					State.Count = 1;
 
 					if HadPrev && PrevCount > 1 {
-						let _ = ::std::io::Write::write_fmt(
-							&mut ::std::io::stderr(),
-							::std::format_args!("  (x{})\n", PrevCount),
+						Hosted::BestEffort_Stderr!(
+							"  (x{})\n",
+							PrevCount
 						);
 					}
 
@@ -42,15 +42,17 @@ pub fn Fn(Tag:&str, Message:&str) {
 
 			Err(_) => true,
 		} {
-			let _ = ::std::io::Write::write_fmt(
-				&mut ::std::io::stderr(),
-				::std::format_args!("[DEV:{}] {}\n", TagUpper, Aliased),
+			Hosted::BestEffort_Stderr!(
+				"[DEV:{}] {}\n",
+				TagUpper,
+				Aliased
 			);
 		}
 	} else {
-		let _ = ::std::io::Write::write_fmt(
-			&mut ::std::io::stderr(),
-			::std::format_args!("[DEV:{}] {}\n", TagUpper, Message),
+		Hosted::BestEffort_Stderr!(
+			"[DEV:{}] {}\n",
+			TagUpper,
+			Message
 		);
 	}
 }

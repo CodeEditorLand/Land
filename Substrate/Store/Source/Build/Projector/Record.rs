@@ -57,7 +57,7 @@ pub(super) fn Fn(Store:&Path, Element:&str, Files:&[PathBuf]) {
 		"store:project",
 		&Projection,
 	) {
-		eprintln!("store: receipt refused: {Why}");
+		Hosted::BestEffort_Stderr!("store: receipt refused: {Why}");
 	}
 }
 

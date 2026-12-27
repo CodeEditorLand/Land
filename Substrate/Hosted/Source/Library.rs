@@ -14,7 +14,8 @@
 //! - `Hex` owns lowercase hex encoding (`Fn`).
 //! - `Digest` owns SHA-256 file and byte digests (`File`, `Bytes`).
 //! - `JSON` owns JSON file reads and writes over `Tabular::Record::JSON`
-//!   (leaves `Parse`, `Read`, `ReadOptional`, `Write`, `WriteText`).
+//!   (leaves `Parse`, `Read`, `ReadOptional`, `Write`, `WriteText` and
+//!   `Field` for string-field extraction from parsed values).
 //! - `Coverage` owns `Coverage.json` observed-surface loading (leaves `Error`,
 //!   `Canonical`, `Observed`, `ReadObserved`, `ObservedIn`).
 //! - `Dictionary` owns `Dictionary.json` surface-set loading and validation
@@ -49,6 +50,12 @@
 //!   `LAND_BUILD_IDENTITY` or `CARGO_PKG_VERSION`.
 //! - `CLI_Main` owns the `CLI_Main!(CLI)` macro expanding the parse/run/exit
 //!   `main` used by the CLI binaries.
+//! - `Path` re-exports `Spatial::Path` (`Slash`, `Relative`, `Relative_Or`,
+//!   `Slug`, `Strip_Suffix`, `Module`) so every filesystem consumer shares
+//!   one path-normalisation owner.
+//! - `Stdio` owns best-effort standard stream writes and flushes (`Stderr`,
+//!   `Stdout`, `Flush`, `Warn`) and the `BestEffort_Stderr!` /
+//!   `BestEffort_Stdout!` macros.
 //!
 //! ## Limits
 //!
@@ -104,6 +111,8 @@ pub mod Predicate;
 
 pub mod SourceFamily;
 
+pub mod Stdio;
+
 pub mod Provenance;
 
 pub mod Text;
@@ -111,3 +120,5 @@ pub mod Text;
 pub mod URL;
 
 pub mod Walk;
+
+pub use Spatial::Path;

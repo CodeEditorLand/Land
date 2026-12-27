@@ -13,9 +13,8 @@
 //! - `Write::Fn::Fn(<Tag>, <Message>)` MUST print `[DEV:<TAG>] <message>` to
 //!   standard error and nothing when the tag is not enabled.
 //! - Console writes are best-effort: a closed or broken standard error pipe
-//!   MUST NOT panic or abort the host process (mechanism: ignored
-//!   `std::io::Write::write_fmt` result in `Write::Fn` and
-//!   `Write::FlushDedup`).
+//!   MUST NOT panic or abort the host process (mechanism:
+//!   `Hosted::Stdio::Stderr::Fn` in `Write::Fn` and `Write::FlushDedup`).
 //! - `Write::dev_log!(<Tag>, ...)` MUST compile to a guarded `format!` that
 //!   runs only when the tag is enabled.
 //!

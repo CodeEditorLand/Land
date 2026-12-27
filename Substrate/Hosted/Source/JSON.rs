@@ -4,7 +4,7 @@
 //!
 //! - Declares the leaves: `Parse` (JSON text), `Read` (read and parse),
 //!   `ReadOptional` (`None` on failure), `Write` (pretty) and `WriteText`
-//!   (compact).
+//!   (compact), plus `Field` (string-field extraction from parsed values).
 //! - `MUST` refuse unreadable, unparsable or unwritable JSON as `Err(String)`
 //!   (mechanism: `Result`).
 //! - `MUST` write through `File::Write`, which skips bytes that are already
@@ -23,6 +23,8 @@ pub mod Parse;
 pub mod Read;
 
 pub mod ReadOptional;
+
+pub mod Field;
 
 pub mod Write;
 

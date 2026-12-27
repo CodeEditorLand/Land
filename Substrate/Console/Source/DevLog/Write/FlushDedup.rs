@@ -5,9 +5,9 @@ pub fn Fn() {
 	match Dedup.lock() {
 		Ok(mut State) => {
 			if State.Count > 1 {
-				let _ = ::std::io::Write::write_fmt(
-					&mut ::std::io::stderr(),
-					::std::format_args!("  (x{})\n", State.Count),
+				Hosted::BestEffort_Stderr!(
+					"  (x{})\n",
+					State.Count
 				);
 			}
 

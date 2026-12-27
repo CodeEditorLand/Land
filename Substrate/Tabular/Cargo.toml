@@ -25,6 +25,7 @@ Console = ["dep:Console"]
 [dependencies]
 # --- Workspace crates ---
 Console = { workspace = true, optional = true }
+Hosted = { workspace = true }
 Kernel = { workspace = true }
 Lexeme = { workspace = true }
 

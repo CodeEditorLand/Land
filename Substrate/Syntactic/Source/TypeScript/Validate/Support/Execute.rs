@@ -8,7 +8,7 @@ pub(in crate::TypeScript::Validate) fn Fn(
 
 	FS:Arc<dyn FS>,
 ) -> Report {
-	let _Guard = COMPILER_LOCK.lock().unwrap_or_else(|Each| Each.into_inner());
+	let _Guard = S!(Locked(COMPILER_LOCK));
 
 	let Sys:&'static Capture = Box::leak(Box::new(Capture::New(Cwd, FS)));
 

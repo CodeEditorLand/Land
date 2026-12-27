@@ -243,10 +243,16 @@ async function main() {
 				cwd: process.cwd(),
 			});
 		} else if (lane === "browser") {
-			result = runBrowserLane({
+			result = await runBrowserLane({
+				out: args.out,
 				variant,
 				modules: args.modules,
 				grep: args.grep ?? null,
+				timeout,
+				includeTests: args.includeTests,
+				reporter,
+				repoRoot: REPO_ROOT,
+				cwd: process.cwd(),
 			});
 		} else {
 			result = runElectronLane({

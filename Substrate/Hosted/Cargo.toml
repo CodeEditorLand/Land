@@ -19,6 +19,9 @@ name = "Hosted"
 path = "Source/Library.rs"
 
 [dependencies]
+# --- Workspace crates ---
+Spatial = { workspace = true }
+
 # --- External crates ---
 bbtree = { workspace = true }
 hex = { workspace = true }

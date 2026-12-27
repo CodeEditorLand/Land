@@ -10,9 +10,9 @@
 //!
 //! - Returns `None` for non-string fields (numbers, booleans, objects).
 
-/// A string row field.
+/// A string row field (delegates to `Hosted::JSON::Field::Str::Fn`).
 pub fn Fn<'a>(Row:&'a Value, Key:&str) -> Option<&'a str> {
-	Row.get(Key).and_then(|Item| Item.as_str())
+	crate::JSON::Field::Str::Fn(Row, Key)
 }
 
 use serde_json::Value;
