@@ -76,6 +76,19 @@ cargo land-check-debug-electron-reactor
 Maintain Build --Profile debug-electron-reactor
 ```
 
+### Reactor variations on Rest-kind routes
+
+`ReactorBackend` is a Mountain feature and is forwarded to `pnpm tauri build`
+for Tauri and Electron routes. The Rest-kind routes (`web-browser`,
+`*-grove-web`, `*-headless`, `*-server-node`, `*-browser-bundled`) are built by
+the prebuilt `Rest` binary instead, and Rest's own compile-time gate is the
+opt-in `RestReactorBuild` feature, not `ReactorBackend`. Because the matrix
+reuses one prebuilt `Rest.exe` for every route, a Rest-kind `-reactor` profile
+currently changes only its icon/profile environment; it does not activate a
+Reactor build path in Rest. To make those variants real, build `Rest.exe` with
+`--features RestReactorBuild` (and map that gate in the Rest-kind build
+pipeline) before treating them as Reactor builds.
+
 ## Checking without building
 
 The generated config also works for `cargo check`, and each route has a check
