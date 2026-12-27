@@ -3,7 +3,7 @@
 # Store - Key
 
 revision: `working-tree`
-digest: `6b9b50a1a49c6054e6377b81e96e49f9c7c87beaf6f52306d0d79da44c156782`
+digest: `ad6af7e6b7f5adbb88ca2bcf0fae9b36280c7dbfadfc8205c1f74042ec19a87b`
 
 | Family | ID | Source |
 |---|---|---|
@@ -44769,7 +44769,7 @@ digest: `6b9b50a1a49c6054e6377b81e96e49f9c7c87beaf6f52306d0d79da44c156782`
 | `State` | `0@e3b0c44298fc` | `State` |
 | `StateFamily` | `350@aee269839822` | `StateFamily` |
 | `Surface` | `1142@ebcd3a088adc` | `Surface` |
-| `Terminal` | `CliErrorExit` | `Terminal` |
+| `Terminal` | `CLIErrorExit` | `Terminal` |
 | `Terminal` | `HardKillCocoon` | `Terminal` |
 | `Terminal` | `IPCNativeHostExit` | `Terminal` |
 | `Terminal` | `IPCQuit` | `Terminal` |
