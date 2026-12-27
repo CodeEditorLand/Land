@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";
+import { resolveNodeRuntime } from "../lib/node-lane.mjs";
 import { makeFixture, runCli, SOURCES } from "./helpers/fixture.mjs";
+import { REPO_ROOT } from "./helpers/fixture.mjs";
 
 /**
  * @param {ReturnType<typeof makeFixture>} fixture
@@ -58,7 +60,15 @@ test("node lane: passes, skips pending tests, installs upstream globals, and emi
 		name: "land-test-fixture",
 		version: "1.0.0",
 	});
-	assert.equal(result.report.nodeVersion, process.version);
+	const runtime = resolveNodeRuntime(REPO_ROOT);
+	const expectedNodeVersion =
+		runtime.source === "sidecar" && runtime.version
+			? runtime.version
+			: process.version;
+
+	assert.equal(result.report.nodeVersion, expectedNodeVersion);
+	assert.equal(result.report.nodeRuntime.source, runtime.source);
+	assert.equal(result.report.nodeRuntime.version, expectedNodeVersion);
 	assert.equal(result.report.mochaVersion, "10.8.2");
 	assert.equal(result.report.ok, true);
 	assert.deepEqual(result.report.errors, []);

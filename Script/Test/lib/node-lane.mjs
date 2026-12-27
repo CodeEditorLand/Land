@@ -97,6 +97,14 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import * as nodeModule from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import {
+	APPLICABILITY_SCHEMA,
+	applicabilityProfileDigest,
+	applicabilityProfilePath,
+	applyApplicability,
+	loadApplicabilityProfile,
+	mergeTotalsPatch,
+} from "./applicability.mjs";
 import { benignEmptyReason, nodeEligibility } from "./eligibility.mjs";
 import {
 	deriveLayer,
@@ -226,6 +234,220 @@ export function checkNodeVersion(
 	}
 
 	return { major, message: null, ok: true };
+}
+
+/**
+ * The SideCar target triple for a platform/arch pair, matching
+ * `Build::Contract::Target::Detect::Fn` in Maintain.
+ *
+ * @param {string} [platform]
+ * @param {string} [arch]
+ * @returns {string | null}
+ */
+export function sidecarTriple(
+	platform = process.platform,
+	arch = process.arch,
+) {
+	switch (`${platform}-${arch}`) {
+		case "win32-x64":
+			return "x86_64-pc-windows-msvc";
+		case "linux-x64":
+			return "x86_64-unknown-linux-gnu";
+		case "linux-arm64":
+			return "aarch64-unknown-linux-gnu";
+		case "darwin-x64":
+			return "x86_64-apple-darwin";
+		case "darwin-arm64":
+			return "aarch64-apple-darwin";
+		default:
+			return null;
+	}
+}
+
+/**
+ * The provisioned Node executable for one SideCar major, or `null`.
+ * Windows keeps `node.exe` at the version root; POSIX keeps `bin/node`.
+ *
+ * @param {string} nodeRoot `<repo>/Element/SideCar/<triple>/NODE`
+ * @param {number} major
+ * @param {string} platform
+ * @returns {string | null}
+ */
+function sidecarNodeExecutable(nodeRoot, major, platform) {
+	const candidates =
+		platform === "win32"
+			? [
+					path.join(nodeRoot, String(major), "node.exe"),
+					path.join(nodeRoot, String(major), "bin", "node.exe"),
+				]
+			: [
+					path.join(nodeRoot, String(major), "bin", "node"),
+					path.join(nodeRoot, String(major), "node"),
+				];
+
+	for (const candidate of candidates) {
+		try {
+			if (fs.statSync(candidate).isFile()) {
+				return candidate;
+			}
+		} catch {
+			// try the next layout
+		}
+	}
+
+	return null;
+}
+
+/**
+ * Numeric SideCar Node majors that have an executable provisioned, ascending.
+ * Empty/missing directories and non-numeric names are ignored.
+ *
+ * @param {string} repoRoot
+ * @param {{ platform?: string, arch?: string, triple?: string }} [options]
+ * @returns {number[]}
+ */
+export function installedSidecarNodeMajors(repoRoot, options = {}) {
+	const platform = options.platform ?? process.platform;
+	const triple =
+		options.triple ?? sidecarTriple(platform, options.arch ?? process.arch);
+
+	if (!triple) {
+		return [];
+	}
+
+	const nodeRoot = path.join(repoRoot, "Element", "SideCar", triple, "NODE");
+	/** @type {string[]} */
+	let names;
+
+	try {
+		names = fs.readdirSync(nodeRoot);
+	} catch {
+		return [];
+	}
+
+	return names
+		.filter((name) => /^\d+$/.test(name))
+		.map((name) => Number(name))
+		.filter(
+			(major) => sidecarNodeExecutable(nodeRoot, major, platform) !== null,
+		)
+		.sort((left, right) => left - right);
+}
+
+/**
+ * Resolve the newest provisioned SideCar Node runtime (highest numeric major,
+ * not lexical order), with the `Cache.json` version label when present.
+ *
+ * @param {string} repoRoot
+ * @param {{ platform?: string, arch?: string, triple?: string }} [options]
+ * @returns {{ triple: string, major: number, version: string | null, executable: string } | null}
+ */
+export function resolveSidecarNode(repoRoot, options = {}) {
+	const platform = options.platform ?? process.platform;
+	const triple =
+		options.triple ?? sidecarTriple(platform, options.arch ?? process.arch);
+
+	if (!triple) {
+		return null;
+	}
+
+	const majors = installedSidecarNodeMajors(repoRoot, {
+		...options,
+		platform,
+		triple,
+	});
+
+	if (majors.length === 0) {
+		return null;
+	}
+
+	const major = majors[majors.length - 1];
+	const nodeRoot = path.join(repoRoot, "Element", "SideCar", triple, "NODE");
+	const executable = sidecarNodeExecutable(nodeRoot, major, platform);
+
+	if (!executable) {
+		return null;
+	}
+
+	/** @type {string | null} */
+	let version = null;
+
+	try {
+		const cache = JSON.parse(
+			fs.readFileSync(path.join(repoRoot, "Element", "SideCar", "Cache.json"), "utf8"),
+		);
+		const label = cache?.Entries?.[`${triple}/NODE/${major}`];
+
+		if (typeof label === "string" && label.length > 0) {
+			version = label;
+		}
+	} catch {
+		// Cache.json is optional metadata; the executable is the authority.
+	}
+
+	return { executable, major, triple, version };
+}
+
+/**
+ * Resolve which Node executable the CLI should use for the Node lane:
+ * explicit `executable` option / `LAND_TEST_NODE` wins, then the newest
+ * provisioned SideCar runtime, then the current process. `LAND_TEST_NO_SIDECAR=1`
+ * disables the SideCar preference. Pure with respect to its `env` option.
+ *
+ * @param {string} repoRoot
+ * @param {{ executable?: string, env?: Record<string, string | undefined>, platform?: string, arch?: string, triple?: string }} [options]
+ * @returns {{ source: "explicit" | "sidecar" | "process", executable: string, version: string | null, major: number | null, triple?: string, exists: boolean }}
+ */
+export function resolveNodeRuntime(repoRoot, options = {}) {
+	const env = options.env ?? process.env;
+	const explicit =
+		typeof options.executable === "string" && options.executable.trim().length > 0
+			? options.executable.trim()
+			: typeof env.LAND_TEST_NODE === "string" && env.LAND_TEST_NODE.trim().length > 0
+				? env.LAND_TEST_NODE.trim()
+				: null;
+
+	if (explicit) {
+		const executable = path.resolve(repoRoot, explicit);
+		let exists = false;
+
+		try {
+			exists = fs.statSync(executable).isFile();
+		} catch {
+			exists = false;
+		}
+
+		return {
+			executable,
+			exists,
+			major: Number(/^v?(\d+)/.exec(path.basename(executable))?.[1]) || null,
+			source: "explicit",
+			version: null,
+		};
+	}
+
+	if (env.LAND_TEST_NO_SIDECAR !== "1") {
+		const sidecar = resolveSidecarNode(repoRoot, options);
+
+		if (sidecar) {
+			return {
+				executable: sidecar.executable,
+				exists: true,
+				major: sidecar.major,
+				source: "sidecar",
+				triple: sidecar.triple,
+				version: sidecar.version,
+			};
+		}
+	}
+
+	return {
+		executable: process.execPath,
+		exists: true,
+		major: Number(/^v?(\d+)/.exec(process.version)?.[1]) || null,
+		source: "process",
+		version: process.version,
+	};
 }
 
 /**
@@ -1350,6 +1572,12 @@ export function selectModules(manifest, filters = []) {
  *   includeTests?: boolean,
  *   repoRoot: string,
  *   cwd?: string,
+ *   applicability?: boolean,
+ *   applicabilityProfilePath?: string,
+ *   applicabilityContext?: Record<string, any>,
+ *   shardIndex?: number,
+ *   shardCount?: number,
+ *   nodeRuntime?: { source: string, executable: string, version?: string | null, major?: number | null, triple?: string },
  * }} options
  * @returns {Promise<{ exitCode: number, report: Record<string, any> }>}
  */
@@ -1364,7 +1592,35 @@ export async function runNodeLane(options) {
 		includeTests = false,
 		repoRoot,
 		cwd = process.cwd(),
+		applicability = true,
+		applicabilityProfilePath: profilePathOption = undefined,
+		applicabilityContext = {},
+		shardIndex: shardIndexOption = 0,
+		shardCount: shardCountOption = 1,
+		nodeRuntime = undefined,
 	} = options;
+	const shardCount = Math.max(
+		1,
+		Math.trunc(
+			Number.isFinite(shardCountOption) ? shardCountOption : 1,
+		),
+	);
+	const shardIndex = Math.min(
+		shardCount - 1,
+		Math.max(0, Math.trunc(Number.isFinite(shardIndexOption) ? shardIndexOption : 0)),
+	);
+	const runtimeInfo =
+		nodeRuntime ??
+		{
+			executable: process.execPath,
+			major: Number(/^v?(\d+)/.exec(process.version)?.[1]) || null,
+			source:
+				process.env.LAND_TEST_NODE_SOURCE === "sidecar" ||
+				process.env.LAND_TEST_REEXEC === "1"
+					? "sidecar"
+					: "process",
+			version: process.version,
+		};
 	const nodeVersion = process.version;
 	const requiredMajor = requiredNodeMajor(repoRoot);
 	const versionCheck = checkNodeVersion(nodeVersion, requiredMajor);
@@ -1425,6 +1681,11 @@ export async function runNodeLane(options) {
 		variant,
 		warnings: [...manifest.warnings],
 	});
+	report.nodeRuntime = runtimeInfo;
+
+	if (shardCount > 1) {
+		report.shards = { count: shardCount, index: shardIndex };
+	}
 
 	if (!versionCheck.ok) {
 		report.errors.push(versionCheck.message);
@@ -1443,7 +1704,7 @@ export async function runNodeLane(options) {
 	/** @type {Map<string, ReturnType<typeof makeModuleResult>>} */
 	const results = new Map();
 	/** @type {Array<{ record: any, file: string }>} */
-	const applicable = [];
+	let applicable = [];
 
 	for (const record of orderedRecords) {
 		const decision = nodeEligibility(record);
@@ -1507,6 +1768,14 @@ export async function runNodeLane(options) {
 		applicable.push({ file, record });
 	}
 
+	// Shard only runnable modules; host-inapplicable/missing entries are
+	// reported by every shard and de-duplicated by `mergeShardReports`.
+	if (shardCount > 1) {
+		applicable = applicable.filter(
+			(_entry, index) => index % shardCount === shardIndex,
+		);
+	}
+
 	/** @type {Array<ReturnType<typeof makeModuleResult>>} */
 	const missingEntries = missingRequested.map((requested) =>
 		makeModuleResult({
@@ -1526,7 +1795,12 @@ export async function runNodeLane(options) {
 
 	const assemble = () => {
 		report.modules = [
-			...orderedRecords.map((record) => results.get(record.module)),
+			// In a shard, runnable modules owned by another shard have no result
+			// here and are omitted; non-runnable entries have a result in every
+			// shard.
+			...orderedRecords
+				.filter((record) => results.has(record.module))
+				.map((record) => results.get(record.module)),
 			...missingEntries,
 		];
 	};
@@ -2433,6 +2707,49 @@ export async function runNodeLane(options) {
 		);
 	}
 
+	/**
+	 * Declarative post-run applicability overlay: classify only the named
+	 * failed tests as not_applicable, preserve every other failure and pass,
+	 * then recompute totals. A malformed/missing profile degrades to a warning
+	 * and masks nothing (the original failures stay failures).
+	 *
+	 * @type {ReturnType<typeof applyApplicability> | null}
+	 */
+	let overlay = null;
+
+	if (applicability !== false) {
+		const profilePath = profilePathOption
+			? path.resolve(repoRoot, profilePathOption)
+			: applicabilityProfilePath();
+
+		try {
+			const profile = loadApplicabilityProfile(profilePath);
+
+			overlay = applyApplicability(report.modules, {
+				...applicabilityContext,
+				outDir: applicabilityContext.outDir ?? resolved.outDir,
+				profilePath,
+				repoRoot: applicabilityContext.repoRoot ?? repoRoot,
+				variant:
+					applicabilityContext.variant !== undefined
+						? applicabilityContext.variant
+						: (variant ?? null),
+			});
+			report.modules = overlay.modules;
+			report.warnings.push(...overlay.warnings);
+			report.applicability = {
+				digest: applicabilityProfileDigest(profilePath),
+				matched: overlay.matched.length,
+				profile: profile.profile ?? null,
+				schema: profile.schema ?? APPLICABILITY_SCHEMA,
+			};
+		} catch (error) {
+			report.warnings.push(
+				`applicability overlay skipped: ${describeError(error).message}`,
+			);
+		}
+	}
+
 	const selectedTests = report.modules.reduce(
 		(total, module) =>
 			total + module.passed + module.failed + module.pending,
@@ -2445,7 +2762,9 @@ export async function runNodeLane(options) {
 		["failed", "error", "missing", "empty"].includes(module.state),
 	);
 
-	if (selectedTests === 0 && !allNotApplicable) {
+	// A shard with no runnable modules is merged by the parent orchestrator,
+	// which owns the global zero-selection decision.
+	if (shardCount === 1 && selectedTests === 0 && !allNotApplicable) {
 		if (grep !== null) {
 			report.errors.push(`grep ${JSON.stringify(grep)} matched no tests`);
 		} else if (!hasFailingModule) {
@@ -2454,6 +2773,10 @@ export async function runNodeLane(options) {
 	}
 
 	finalizeReport(report);
+
+	if (overlay) {
+		report.totals = mergeTotalsPatch(report.totals, overlay.totalsPatch);
+	}
 
 	return { exitCode: report.ok ? 0 : 1, report };
 }

@@ -45,7 +45,10 @@
  * ```
  *
  * Module states:
- * - `passed`: at least one test ran, none failed, not all were pending.
+ * - `passed`: at least one test ran, none failed, not all were pending. After
+ *   the declarative applicability overlay, a module whose only failures were
+ *   classified `not_applicable` keeps its passes and becomes `passed` with
+ *   `notApplicableTests` / `notApplicableFailures` recorded.
  * - `pending`: no failures, every selected test was skipped/pending.
  * - `failed`: at least one test or hook failed.
  * - `error`: the module could not be loaded or the host harness errored.
@@ -54,12 +57,31 @@
  * - `empty`: no grep was used and the module registered zero tests.
  * - `filtered`: grep was used and matched zero tests in this module.
  * - `not_applicable`: the host cannot run this module; `reason` is mandatory.
+ *   Also used for a module whose only recorded test failures were classified
+ *   by the applicability overlay (then `notApplicableTests > 0` and
+ *   `notApplicableFailures` carries the annotated entries).
  *
  * Failure entries: `{ type: "test" | "hook" | "load" | "missing" | "empty" | "error", title, message, stack? }`.
  * `stack` is truncated to `MAX_STACK_LENGTH` characters to keep the report compact.
  *
  * `totals.passed/failed/pending` count tests (and failing hooks for `failed`);
  * `totals.notApplicable` and `totals.modules` count module entries.
+ * `totals.notApplicableTests` counts individual failed tests classified by the
+ * applicability overlay (present when the overlay ran).
+ *
+ * Optional provenance fields assigned by the Node lane:
+ * - `applicability: { schema, profile, digest, matched }` — the declarative
+ *   overlay profile (`land.test.applicability.v1`), its file SHA-256 and the
+ *   number of failed tests classified as `not_applicable`.
+ * - `nodeRuntime: { source: "sidecar"|"explicit"|"process", executable,
+ *   version, major, triple? }` — the Node executable that ran the lane.
+ * - `shards: { count, index }` — shard assignment; `index: null` on a merged
+ *   report produced by `mergeShardReports`.
+ *
+ * `mergeShardReports(reports)` combines shard reports into one canonical
+ * report: modules de-duplicated by id, errors/warnings de-duplicated,
+ * `totals`/`ok` recomputed from the merged modules, and the global
+ * zero-selection decision made once.
  *
  * ## Limits
  *
@@ -346,6 +368,164 @@ export function finalizeReport(report) {
 		(selectedTests > 0 || expectedEmpty);
 
 	return report;
+}
+
+/**
+ * Prefer the record that actually ran tests when two shards both reported the
+ * same module id. Host-inapplicable/missing entries are identical in every
+ * shard and keep the first record.
+ *
+ * @param {Record<string, any>} current
+ * @param {Record<string, any>} candidate
+ */
+function preferModuleRecord(current, candidate) {
+	const score = (record) =>
+		(nonNegativeInteger(record.passed) +
+			nonNegativeInteger(record.failed) +
+			nonNegativeInteger(record.pending)) *
+			1000 +
+		(Array.isArray(record.failures) ? record.failures.length : 0) * 10 +
+		(record.durationMs > 0 ? 1 : 0);
+
+	return score(candidate) > score(current) ? candidate : current;
+}
+
+/**
+ * Merge shard reports produced by `runNodeLane({ shardIndex, shardCount })`
+ * into one `land.test.report.v1` report.
+ *
+ * - Modules are de-duplicated by module id in first-seen order; carried
+ *   (non-runnable) entries repeated by every shard collapse to one.
+ * - Errors and warnings are concatenated in shard order and de-duplicated.
+ * - `totals` and `ok` are recomputed from the merged modules, then
+ *   `notApplicableTests` is restored from the per-module overlay counters.
+ * - `applicability.matched` is summed across shards.
+ * - The global zero-selection error is decided once here, not per shard.
+ *
+ * @param {Array<Record<string, any>>} reports
+ * @param {{ grep?: string | null }} [options]
+ * @returns {Record<string, any>}
+ */
+export function mergeShardReports(reports, options = {}) {
+	if (!Array.isArray(reports) || reports.length === 0) {
+		throw new TypeError("mergeShardReports expects a non-empty report array");
+	}
+
+	const base = reports[0];
+	/** @type {Record<string, any>} */
+	const merged = {
+		...base,
+		errors: [],
+		generatedAt: new Date().toISOString(),
+		modules: [],
+		ok: false,
+		totals: computeTotals([]),
+		warnings: [],
+	};
+	delete merged.applicability;
+	delete merged.shards;
+
+	/** @type {Map<string, Record<string, any>>} */
+	const byId = new Map();
+	/** @type {string[]} */
+	const order = [];
+	/** @type {Array<Record<string, any>>} */
+	const anonymous = [];
+
+	for (const report of reports) {
+		for (const record of Array.isArray(report?.modules) ? report.modules : []) {
+			if (!record || typeof record !== "object") {
+				continue;
+			}
+
+			if (typeof record.module !== "string" || record.module.length === 0) {
+				anonymous.push(record);
+				continue;
+			}
+
+			const existing = byId.get(record.module);
+
+			if (existing) {
+				byId.set(record.module, preferModuleRecord(existing, record));
+			} else {
+				byId.set(record.module, record);
+				order.push(record.module);
+			}
+		}
+	}
+
+	merged.modules = [
+		...order.map((moduleId) => byId.get(moduleId)),
+		...anonymous,
+	];
+
+	const seenErrors = new Set();
+	const seenWarnings = new Set();
+
+	for (const report of reports) {
+		for (const error of Array.isArray(report?.errors) ? report.errors : []) {
+			if (!seenErrors.has(error)) {
+				seenErrors.add(error);
+				merged.errors.push(error);
+			}
+		}
+
+		for (const warning of Array.isArray(report?.warnings) ? report.warnings : []) {
+			if (!seenWarnings.has(warning)) {
+				seenWarnings.add(warning);
+				merged.warnings.push(warning);
+			}
+		}
+	}
+
+	const applicability = reports
+		.map((report) => report?.applicability)
+		.filter((entry) => entry && typeof entry === "object");
+
+	if (applicability.length > 0) {
+		merged.applicability = {
+			...applicability[0],
+			matched: applicability.reduce(
+				(total, entry) => total + nonNegativeInteger(entry.matched),
+				0,
+			),
+		};
+	}
+
+	const notApplicableTests = merged.modules.reduce(
+		(total, module) => total + nonNegativeInteger(module.notApplicableTests),
+		0,
+	);
+	const withApplicability = applicability.length > 0 || notApplicableTests > 0;
+
+	merged.shards = { count: reports.length, index: null };
+	finalizeReport(merged);
+
+	const selectedTests =
+		merged.totals.passed + merged.totals.failed + merged.totals.pending;
+	const allNotApplicable =
+		merged.modules.length > 0 &&
+		merged.modules.every((module) => module.state === "not_applicable");
+	const hasFailingModule = merged.modules.some((module) =>
+		FAILING_MODULE_STATES.includes(module.state),
+	);
+	const grep = options.grep ?? merged.selection?.grep ?? null;
+
+	if (selectedTests === 0 && !allNotApplicable) {
+		if (grep !== null && grep !== undefined) {
+			merged.errors.push(`grep ${JSON.stringify(grep)} matched no tests`);
+		} else if (!hasFailingModule) {
+			merged.errors.push("no tests were selected");
+		}
+
+		finalizeReport(merged);
+	}
+
+	if (withApplicability) {
+		merged.totals.notApplicableTests = notApplicableTests;
+	}
+
+	return merged;
 }
 
 /**

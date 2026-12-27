@@ -545,11 +545,16 @@ test(
 		// Excluded modules (real bugs, runner cwd, timeouts/flakes, agentService)
 		// are untouched by reference, including their failures and states.
 		for (const moduleId of EXCLUDED_MODULES) {
+			const original = report.modules.find((record) => record.module === moduleId);
 			const before = originalModules.find((record) => record.module === moduleId);
 			const after = moduleById(overlay.modules, moduleId);
 
+			assert.ok(original, moduleId);
 			assert.ok(before, moduleId);
-			assert.strictEqual(after, before, moduleId);
+			// Same object as the input (untouched), and deep-equal to the
+			// pre-classification clone.
+			assert.strictEqual(after, original, moduleId);
+			assert.deepEqual(after, before, moduleId);
 			assert.equal(after.notApplicableTests, undefined, moduleId);
 			assert.equal(after.notApplicableFailures, undefined, moduleId);
 		}
@@ -807,8 +812,12 @@ test(
 		);
 		assert.deepEqual(withOtherFixture.totalsPatch, {
 			failed: 40,
-			failedModules: 11,
-			passedModules: 1294,
+			// devContainer still recovers (its 6 matched failures are gated on
+			// devContainerCli, not on the fixture); encoding stays failed, so
+			// the original 17 failed modules drop by 7 to 10 and the original
+			// 1288 passed modules rise by 7 to 1295.
+			failedModules: 10,
+			passedModules: 1295,
 			notApplicableTests: 86,
 		});
 	},

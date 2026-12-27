@@ -109,8 +109,29 @@ export function stageHarness(outDir, options = {}) {
 			);
 		}
 
-		fs.mkdirSync(path.dirname(to), { recursive: true });
-		fs.copyFileSync(from, to);
+		// Write-if-changed: repeated `--stage` runs (and concurrent lanes
+		// sharing one staged tree) skip byte-identical harness assets instead
+		// of recopying vendor bundles such as Mocha/Sinon on every run.
+		let unchanged = false;
+
+		try {
+			const destination = fs.statSync(to);
+			const origin = fs.statSync(from);
+
+			unchanged =
+				destination.isFile() &&
+				origin.isFile() &&
+				destination.size === origin.size &&
+				fs.readFileSync(to).equals(fs.readFileSync(from));
+		} catch {
+			unchanged = false;
+		}
+
+		if (!unchanged) {
+			fs.mkdirSync(path.dirname(to), { recursive: true });
+			fs.copyFileSync(from, to);
+		}
+
 		copied.push(relative);
 	}
 

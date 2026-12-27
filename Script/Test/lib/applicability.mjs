@@ -45,7 +45,14 @@
  *   title/regex against a report so a typo cannot silently fail; it is the
  *   static companion to the runtime `warnings`.
  * - `summarizeApplicabilityProfile(profile)` reports exact rule counts per
- *   module for auditing.
+ *   module (`rules`, `ruleIds`, `classes`, `exactTitles`, `titlePatterns`)
+ *   for auditing.
+ * - `applicabilityProfileDigest(profilePath)` returns the SHA-256 of the
+ *   profile bytes so a report can record which overlay revision classified it.
+ * - A matched rule that requires a fixture digest records the *observed*
+ *   digest in the annotated failure/matched entry evidence
+ *   (`...; observed fixture sha256: <digest>`), so the evidence names the
+ *   actual bytes that satisfied the condition, not only the declared pin.
  *
  * ## Integration (node-lane)
  *
@@ -112,6 +119,23 @@ const REQUIRES_KEYS = new Set([
  */
 export function applicabilityProfilePath() {
 	return PROFILE_FILE;
+}
+
+/**
+ * SHA-256 of the applicability profile file, or `null` when it is unreadable.
+ *
+ * @param {string} [profilePath]
+ * @returns {string | null}
+ */
+export function applicabilityProfileDigest(profilePath = PROFILE_FILE) {
+	try {
+		return crypto
+			.createHash("sha256")
+			.update(fs.readFileSync(profilePath))
+			.digest("hex");
+	} catch {
+		return null;
+	}
 }
 
 /**
@@ -845,6 +869,22 @@ export function applyApplicability(modules, context = {}) {
 		);
 	const rules = normalizeApplicabilityRules(profile);
 	const activeRules = rules.filter((rule) => requiresMet(rule.requires, resolved));
+	/** @type {Map<string, string>} */
+	const evidenceByRule = new Map();
+
+	for (const rule of activeRules) {
+		let evidence = rule.evidence;
+
+		if (rule.requires.fixture) {
+			const digest = resolveFixtureDigest(rule.requires.fixture, resolved);
+
+			if (typeof digest === "string" && digest.length > 0) {
+				evidence = `${rule.evidence}; observed fixture sha256: ${digest}`;
+			}
+		}
+
+		evidenceByRule.set(rule.id, evidence);
+	}
 
 	/** @type {Map<string, ReturnType<typeof normalizeRule>[]>} */
 	const activeByModule = new Map();
@@ -1014,13 +1054,14 @@ export function applyApplicability(modules, context = {}) {
 			}
 
 			const rule = hit.rule;
+			const evidence = evidenceByRule.get(rule.id) ?? rule.evidence;
 			const annotated = {
 				...failure,
 				applicability: "not_applicable",
 				ruleId: rule.id,
 				class: rule.class,
 				reason: rule.reason,
-				evidence: rule.evidence,
+				evidence,
 			};
 
 			skippedFailures.push(annotated);
@@ -1033,7 +1074,7 @@ export function applyApplicability(modules, context = {}) {
 				ruleId: rule.id,
 				class: rule.class,
 				reason: rule.reason,
-				evidence: rule.evidence,
+				evidence,
 			};
 
 			if (typeof failure.message === "string") {
@@ -1127,11 +1168,11 @@ export function mergeTotalsPatch(totals, totalsPatch) {
  * auditing the profile.
  *
  * @param {unknown} input profile object or rules array
- * @returns {{ rules: number, exactTitles: number, titlePatterns: number, modules: Array<{ module: string, ruleIds: string[], classes: string[], exactTitles: number, titlePatterns: number, requires: Array<{ ruleId: string, requires: Record<string, any> }> }> }}
+ * @returns {{ rules: number, exactTitles: number, titlePatterns: number, modules: Array<{ module: string, rules: number, ruleIds: string[], classes: string[], exactTitles: number, titlePatterns: number, requires: Array<{ ruleId: string, requires: Record<string, any> }> }> }}
  */
 export function summarizeApplicabilityProfile(input) {
 	const rules = normalizeApplicabilityRules(input);
-	/** @type {Map<string, { module: string, ruleIds: string[], classes: string[], exactTitles: number, titlePatterns: number, requires: Array<{ ruleId: string, requires: Record<string, any> }> }>} */
+	/** @type {Map<string, { module: string, rules: number, ruleIds: string[], classes: string[], exactTitles: number, titlePatterns: number, requires: Array<{ ruleId: string, requires: Record<string, any> }> }>} */
 	const byModule = new Map();
 
 	for (const rule of rules) {
@@ -1140,6 +1181,7 @@ export function summarizeApplicabilityProfile(input) {
 		if (!entry) {
 			entry = {
 				module: rule.module,
+				rules: 0,
 				ruleIds: [],
 				classes: [],
 				exactTitles: 0,
@@ -1149,6 +1191,7 @@ export function summarizeApplicabilityProfile(input) {
 			byModule.set(rule.module, entry);
 		}
 
+		entry.rules += 1;
 		entry.ruleIds.push(rule.id);
 
 		if (!entry.classes.includes(rule.class)) {
