@@ -18,8 +18,7 @@ fn Fn() {
 		let Verbatim =
 			std::path::PathBuf::from(format!("\\\\?\\{}", Plain.display()));
 
-		std::fs::write(&Verbatim, b"x")
-			.expect("write verbatim reserved file");
+		std::fs::write(&Verbatim, b"x").expect("write verbatim reserved file");
 
 		let At = Hosted::File::Canonical::Fn(&Verbatim);
 

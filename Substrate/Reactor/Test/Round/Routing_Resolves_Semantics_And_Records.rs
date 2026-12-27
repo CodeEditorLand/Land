@@ -638,8 +638,5 @@ fn Concurrent_Records_Keep_Every_Health_Update() {
 		}
 	});
 
-	assert_eq!(
-		Shared.health("native:write").expect("health").failures(),
-		64
-	);
+	assert_eq!(Shared.health("native:write").expect("health").failures(), 64);
 }

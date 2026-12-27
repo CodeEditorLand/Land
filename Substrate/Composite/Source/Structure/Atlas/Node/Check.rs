@@ -15,11 +15,10 @@ impl Node {
 			|| self.Kind.chars().any(|Each| Each == '|' || Each.is_whitespace())
 			|| self.Parent.as_deref().is_some_and(|Parent| {
 				Parent.is_empty()
-					|| Parent.chars().any(|Each| {
-						Each == '|' || Each.is_whitespace()
-					})
-			})
-		{
+					|| Parent
+						.chars()
+						.any(|Each| Each == '|' || Each.is_whitespace())
+			}) {
 			return Err(format!(
 				"atlas node `{}` id, kind or parent contains a delimiter",
 				self.ID

@@ -41,5 +41,6 @@ fn Fn() {
 use LibraryStore::Workflow::Workaround;
 
 use crate::Support::{
-	Shared::Scratch::Fn as Scratch, Workflow::Workaround::Row::Fn as Row,
+	Shared::Scratch::Fn as Scratch,
+	Workflow::Workaround::Row::Fn as Row,
 };

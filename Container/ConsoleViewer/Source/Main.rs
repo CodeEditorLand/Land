@@ -179,11 +179,7 @@ fn Any_Value(Value:&Value) -> String {
 	if let Some(Items) = Value["arrayValue"]["values"].as_array() {
 		return format!(
 			"[{}]",
-			Items
-				.iter()
-				.map(Any_Value)
-				.collect::<Vec<_>>()
-				.join(", ")
+			Items.iter().map(Any_Value).collect::<Vec<_>>().join(", ")
 		);
 	}
 
@@ -580,11 +576,7 @@ fn Query_Value(Value:&str) -> String {
 
 /// Builds a session link that preserves the active filter.
 fn Session_Href(Trace:&str, Filter:&str) -> String {
-	format!(
-		"/?session={}&filter={}",
-		Query_Value(Trace),
-		Query_Value(Filter)
-	)
+	format!("/?session={}&filter={}", Query_Value(Trace), Query_Value(Filter))
 }
 
 /// Tailwind configuration injected into the page.
@@ -1810,8 +1802,9 @@ use topcoat::{
 
 #[cfg(test)]
 mod Tests {
-	use super::*;
 	use serde_json::json;
+
+	use super::*;
 
 	#[test]
 	fn otlp_any_value_formats_scalars_and_nested_values() {
@@ -1841,14 +1834,17 @@ mod Tests {
 					(String::from("repl.command"), String::from("build")),
 					(String::from("repl.args"), String::from("target=Land")),
 				],
+
 				Body:String::from("done"),
 				..LogRow::default()
 			}],
+
 			Spans:vec![SpanRow {
 				Attributes:vec![(
 					String::from("repl.phase"),
 					String::from("compile"),
 				)],
+
 				Name:String::from("repl.phase"),
 				..SpanRow::default()
 			}],
@@ -1856,9 +1852,13 @@ mod Tests {
 		};
 
 		assert!(Matches(&Session, "BUILD"));
+
 		assert!(Matches(&Session, "target=land"));
+
 		assert!(Matches(&Session, "compile"));
+
 		assert!(!Matches(&Session, "command"));
+
 		assert!(!Matches(&Session, "deploy"));
 	}
 
@@ -1867,6 +1867,7 @@ mod Tests {
 		let Attributes = vec![(String::from("error"), String::from("false"))];
 
 		assert_eq!(Error_Value(&Attributes), None);
+
 		assert_eq!(
 			Error_Value(&[(
 				String::from("error"),
