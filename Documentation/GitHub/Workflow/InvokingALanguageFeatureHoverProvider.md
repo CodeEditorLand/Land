@@ -190,7 +190,7 @@ phase.
     - **Action:** `MountainIPCInvoke` routes `language:provideHover` to the
       language-feature bridge.
     - The route resolves the payload's `uri` and zero-based `position` into a
-      `Position` DTO and binds the payload's `requestId` as the request
+      `Position` DTO and binds the payload's `requestID` as the request
       identifier so `language:cancelRequest` can cancel the in-flight forward.
     - It calls `ProvideRawValue` for `ProviderType::Hover` with the tagged URI,
       the one-based wire position, and the hover context.
@@ -309,7 +309,7 @@ These providers are used by code completion tools such as Copilot.
   registers a wildcard provider on
   `Services.LanguageFeatures.inlineCompletionsProvider`.
     - Each request invokes `MountainIPCInvoke` with
-      `language:provideInlineCompletions` and a unique `requestId`.
+      `language:provideInlineCompletions` and a unique `requestID`.
     - A cancelled token sends `language:cancelRequest`.
 - When the editor requests completions:
     - [`Mountain`][Mountain] ⛰️ routes `language:provideInlineCompletions`

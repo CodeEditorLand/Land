@@ -339,11 +339,11 @@ graph TB
     Service --> Route[Configuration/Route.ts]
     Service --> ChannelRoute[IPC/ChannelRoute.ts]
     Service --> TauriDispatch[TauriMountainDispatch]
-    Service --> Grpc[gRPCChannelClient]
+    Service --> gRPC[gRPCChannelClient]
     Service --> Cocoon[cocoon:request]
     Service --> Mist[Mist WebSocket transport]
     TauriDispatch --> Mountain[MountainIPCInvoke]
-    Grpc --> MountainGRPC[Vine.RendererService]
+    gRPC --> MountainGRPC[Vine.RendererService]
     Route --> Catalog[Configuration/RouteCatalog.ts]
 ```
 

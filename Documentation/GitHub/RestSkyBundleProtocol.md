@@ -65,7 +65,7 @@ The requirement is not "make [`Sky`][Sky] 🌌 call Vite with more inputs". It
 
 1. **One decision authority.** [`Maintain`][Maintain] 💪🏻 resolves one plan row
    containing `mode`, `variant`, `entry`, `shims`, `overlays`, `base`, and
-   `buildId`. [`Rest`][Rest] ⛱️ validates the plan; [`Sky`][Sky] 🌌 renders the
+   `buildID`. [`Rest`][Rest] ⛱️ validates the plan; [`Sky`][Sky] 🌌 renders the
    plan. No component infers a workbench variant from `Bundle`, `Pack`, `Boot`,
    or `Variant` flags.
 2. **[Rest][Rest] ⛱️ owns platform bundling.** [`Rest`][Rest] ⛱️ compiles,
@@ -129,7 +129,7 @@ values; [`Sky`][Sky] 🌌 consumes the resulting manifest.
 | `shims`    | `rest-payload`, `electron-ipc`                                                                    | [Rest][Rest] ⛱️                           |
 | `overlays` | `nls`, `telemetry`, `phase-advance`, `wind-preload`, `electron-bootstrap`, `skybridge`, `workers` | [Maintain][Maintain] 💪🏻 → [Sky][Sky] 🌌   |
 | `base`     | `/RestBundle/<variant>/`                                                                          | [Maintain][Maintain] 💪🏻                   |
-| `buildId`  | content/config digest                                                                             | [Maintain][Maintain] 💪🏻 → [Rest][Rest] ⛱️ |
+| `buildID`  | content/config digest                                                                             | [Maintain][Maintain] 💪🏻 → [Rest][Rest] ⛱️ |
 
 Variant rows:
 
@@ -167,7 +167,7 @@ Rules:
 - **Build ID**: stable identifier for one [Rest][Rest] ⛱️ bundle build, derived
   from the profile, route, variant, mode, source digest, and bundler
   configuration.
-- **Bundle directory**: `Element/Rest/Target/Bundle/<BuildId>/<Variant>/`.
+- **Bundle directory**: `Element/Rest/Target/Bundle/<BuildID>/<Variant>/`.
 - **Manifest**: `manifest.json` inside the bundle directory, described below.
 - **Runtime asset**: a file that is not inlined into the JS chunks but is
   required at runtime (worker, wasm, CSS, NLS, product config, extension
@@ -225,14 +225,14 @@ The request is a JSON document, passed by path (`--Request <path>`) or by the
 ```json
 {
 	"schema": "land.rest.bundle.request.v1",
-	"buildId": "production-bundled-a8c4ddc1be15",
+	"buildID": "production-bundled-a8c4ddc1be15",
 	"profile": "production-bundled",
 	"route": "Bundled",
 	"variant": "electron",
 	"mode": "bundled",
 	"entry": "workbench",
 	"outDir": "Element/Rest/Target/Bundle",
-	"baseUrl": "/RestBundle/electron/",
+	"baseURL": "/RestBundle/electron/",
 	"shims": ["rest-payload", "electron-ipc"],
 	"overlays": [
 		"nls",
@@ -322,7 +322,7 @@ published `Manifest`. [Maintain][Maintain] 💪🏻 reads and validates
 Before invoking [`Sky`][Sky] 🌌, [`Maintain`][Maintain] 💪🏻 MUST:
 
 1. Parse the manifest and validate its schema.
-2. When present, require `buildId`, `variant` and `mode` to match the plan row.
+2. When present, require `buildID`, `variant` and `mode` to match the plan row.
 3. Verify every declared file is a safe relative path, exists, and matches its
    `sha256`.
 4. Verify the entry is a safe relative path, exists, and is listed in `files`.
@@ -387,7 +387,7 @@ required beyond embedding and retaining the manifest.
 ```json
 {
 	"schema": "land.rest.bundle.v1",
-	"buildId": "production-bundled-a8c4ddc1be15",
+	"buildID": "production-bundled-a8c4ddc1be15",
 	"producer": {
 		"name": "Rest",
 		"version": "0.0.1"
@@ -437,10 +437,10 @@ Rules:
 - `files` lists every file the bundle produced; `kind` is one of `entry`,
   `chunk`, `css`, `worker`, `wasm`, `nls`, `product`, `asset`, `sourcemap`.
 - `sha256` is lowercase hex of the file bytes.
-- `buildId` and `inputs.cacheKey` are deterministic for identical inputs.
+- `buildID` and `inputs.cacheKey` are deterministic for identical inputs.
 - `runtime.vscodeFileRoot` is the root the workbench's `FileAccess` resolves
   computed imports against. In `bundled` mode the producer emits the normalised
-  request `baseUrl` (`/RestBundle/<variant>/`), so the root is the bundle mount
+  request `baseURL` (`/RestBundle/<variant>/`), so the root is the bundle mount
   and is under `base`; in `modules` mode the root is `/Static/Application/`.
   Runtime-only assets (CSS, workers, wasm, NLS, product, extensions) stay in the
   compiled tree at `/Static/Application/` and are not listed in `files`; the

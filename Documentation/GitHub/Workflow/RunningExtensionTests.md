@@ -155,7 +155,7 @@ phase.
 
 5. **Host-initiated run ([`Mountain`][Mountain] ⛰️).**
     - **Action:** A run initiated through [`Mountain`][Mountain] ⛰️'s
-      `Testing::Trait` calls `TestProvider.RunTests(controllerId, request)`.
+      `Testing::Trait` calls `TestProvider.RunTests(controllerID, request)`.
     - [`Mountain`][Mountain] ⛰️ mints a numeric `test-run-<N>` id from
       `Feature.MainThread.Testing.NextRunID`.
     - It records a `Queued` run in `Feature.MainThread.Testing.Runs` and emits

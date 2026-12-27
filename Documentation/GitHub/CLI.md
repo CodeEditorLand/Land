@@ -158,7 +158,7 @@ left at the root.
   `--Operation` does not exist.
 - **Subject** - at most one positional argument beyond the operation, for a
   required identity the verb names (`Maintain Ignore <Motif>`,
-  `Maintain Promote <Id>`). Every path, store, output, mode, filter and limit is
+  `Maintain Promote <ID>`). Every path, store, output, mode, filter and limit is
   a named flag. No positional paths.
 - **Boolean flags** are `SetTrue` and take no value. Repeatable lists use
   `Vec<String>` with `value_delimiter = ','` where a comma list is natural

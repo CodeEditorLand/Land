@@ -385,7 +385,7 @@ Common::Workbench
 
 Common::Services
     +-- Project: Workspace, Storage, SourceControlManagement, Tasks, Synchronization
-    +-- Surface: Terminal, Window, Webview, TreeView, StatusBar, UriHandler, UserInterface
+    +-- Surface: Terminal, Window, Webview, TreeView, StatusBar, URIHandler, UserInterface
     +-- Quality: Testing
 ```
 

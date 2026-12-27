@@ -176,12 +176,12 @@ checks parity with the live tables. `env.openExternal` routes external schemes
 `file`/`untitled` open through `sky://editor/openDocument` and [Sky][Sky] 🌌's
 `_workbench.open`; `showTextDocument` normalizes `[uri, options]`/object
 payloads (0-based `position` to 1-based `viewColumn`), replies with the
-workbench `editorId` and the URI/view column/preserve focus, and
+workbench `editorID` and the URI/view column/preserve focus, and
 [Cocoon][Cocoon] 🦋's `Relay` maps the URI reply to the ext-host
 `land-editor-<n>` id; message actions keep their order and return the numeric
 `handle`/index or `null` on dismissal; `debug.removeBreakpoints` matches by
 preserved id, then URI + line or column (or function/data identity); and
-notebook cell status-bar `cacheId`s are released through
+notebook cell status-bar `cacheID`s are released through
 `ExtHostNotebook$releaseNotebookCellStatusBarItems`. The `sky://` catalog holds
 182 wires, including the four
 `sky://notebook/kernel-registered|updated|removed|affinity` channels and
@@ -251,7 +251,7 @@ a rebuild. The active tier for each subsystem is logged at boot by
 
 [`Wind`][Wind] 🍃 invokes [`Mountain`][Mountain] ⛰️ handlers through
 `@tauri-apps/api` `invoke()`. Every request goes through the `MountainIPCInvoke`
-Tauri command with `{ method, params, correlationId? }`; the method string is
+Tauri command with `{ method, params, correlationID? }`; the method string is
 the channel wire name.
 
 **Wind-side invocation:**
@@ -663,12 +663,12 @@ message Range {
   Position End = 2;
 }
 
-message Uri {
+message URI {
   string Value = 1;
 }
 
 message WorkspaceFolder {
-  Uri Uri = 1;
+  URI URI = 1;
   string Name = 2;
 }
 
@@ -711,7 +711,7 @@ sequenceDiagram
     Grove->>Spine: SendRequest("grove:registerService", ServiceRegistration)
     Spine->>Mountain: grove:registerService
     Mountain-->>Grove: ServiceRegistrationResult { success, service_id, error, timestamp }
-    Grove->>Mountain: grove:heartbeat { serviceId }
+    Grove->>Mountain: grove:heartbeat { serviceID }
     Grove->>Mountain: grove:getAllServices
     Mountain-->>Grove: ServiceRegistration[]
 ```
@@ -721,10 +721,10 @@ sequenceDiagram
 | Command                   | Payload                                                                                           | Result                                                                                                                                                           |
 | ------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `grove:registerService`   | `ServiceRegistration` (`name`, `service_type`, `version`, `endpoint`, `capabilities`, `metadata`) | `ServiceRegistrationResult` with a fresh `service_id`                                                                                                            |
-| `grove:updateService`     | `{ serviceId, registration }`                                                                     | Replaces the registered service's registration                                                                                                                   |
-| `grove:heartbeat`         | `{ serviceId, timestamp? }`                                                                       | Refreshes `last_seen`                                                                                                                                            |
-| `grove:unregisterService` | `{ serviceId }`                                                                                   | Removes the service                                                                                                                                              |
-| `grove:getServiceInfo`    | `{ serviceId }`                                                                                   | Stored registration, or the placeholder `{ name: serviceId, service_type: "ExtensionHost", version: "unknown", endpoint: "", capabilities: [], metadata: null }` |
+| `grove:updateService`     | `{ serviceID, registration }`                                                                     | Replaces the registered service's registration                                                                                                                   |
+| `grove:heartbeat`         | `{ serviceID, timestamp? }`                                                                       | Refreshes `last_seen`                                                                                                                                            |
+| `grove:unregisterService` | `{ serviceID }`                                                                                   | Removes the service                                                                                                                                              |
+| `grove:getServiceInfo`    | `{ serviceID }`                                                                                   | Stored registration, or the placeholder `{ name: serviceID, service_type: "ExtensionHost", version: "unknown", endpoint: "", capabilities: [], metadata: null }` |
 | `grove:getAllServices`    | none                                                                                              | JSON array of registrations                                                                                                                                      |
 
 Every known command answers with a JSON value; an invalid payload or unknown

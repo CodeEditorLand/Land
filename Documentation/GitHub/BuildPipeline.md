@@ -522,7 +522,7 @@ then `tauri_build::build()` unless this is a doc build or a Tauri dev run. It:
 [`Vine`][Vine] 🌿's build script (`Element/Vine/Configuration/Build.rs`)
 compiles `Element/Vine/Proto/Vine.proto` with `tonic_prost_build` into `OUT_DIR`
 and, under `CARGO_FEATURE_WATER_GENERATED`, compiles
-`Element/Vine/Configuration/Generated/Water.proto` and derives the `ExtHostRpc`
+`Element/Vine/Configuration/Generated/Water.proto` and derives the `ExtHostRPC`
 dispatch. It does not bake port numbers into the stubs.
 
 ### Feature Gates ⚙️
