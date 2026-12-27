@@ -642,11 +642,11 @@ impl Machine {
 
 	/// Base key of a domain input without computing the domain.
 	pub fn Key_Of<D:Domain>(&self, Input:&D::Input) -> Result<Key, Error> {
-		let Key = self.Key_Of_Unflushed::<D>(Input)?;
+		let Base_Key = self.Key_Of_Unflushed::<D>(Input)?;
 
 		Incremental::Flush();
 
-		Ok(Key)
+		Ok(Base_Key)
 	}
 
 	fn Key_Of_Unflushed<D:Domain>(
@@ -659,8 +659,8 @@ impl Machine {
 
 		let Fingerprint = D::Fingerprint(Input)?;
 
-		if let Some(Key) = Fingerprint.Precomputed_Key() {
-			return Ok(Key.clone());
+		if let Some(Precomputed) = Fingerprint.Precomputed_Key() {
+			return Ok(Precomputed.clone());
 		}
 
 		Ok(Key::Of(&[

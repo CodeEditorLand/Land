@@ -428,7 +428,7 @@ fn Change_Time(File:&std::fs::File) -> Option<i64> {
 	};
 
 	// FileBasicInfo is class 0 in FILE_INFO_BY_HANDLE_CLASS.
-	let Ok = unsafe {
+	let Succeeded = unsafe {
 		GetFileInformationByHandleEx(
 			File.as_raw_handle() as *mut std::ffi::c_void,
 			0,
@@ -437,11 +437,91 @@ fn Change_Time(File:&std::fs::File) -> Option<i64> {
 		)
 	};
 
-	(Ok != 0).then_some(Info.Change_Time)
+	(Succeeded != 0).then_some(Info.Change_Time)
+}
+
+/// Read the Windows NTFS file index and volume serial of an open file handle.
+#[cfg(windows)]
+fn File_Identity(File:&std::fs::File) -> Option<(u64, u64)> {
+	use std::os::windows::io::AsRawHandle;
+
+	#[repr(C)]
+	struct File_Time {
+		Low:u32,
+
+		High:u32,
+	}
+
+	#[repr(C)]
+	struct By_Handle_File_Information {
+		Attributes:u32,
+
+		Creation_Time:File_Time,
+
+		Last_Access_Time:File_Time,
+
+		Last_Write_Time:File_Time,
+
+		Volume_Serial_Number:u32,
+
+		Size_High:u32,
+
+		Size_Low:u32,
+
+		Number_Of_Links:u32,
+
+		File_Index_High:u32,
+
+		File_Index_Low:u32,
+	}
+
+	#[link(name = "kernel32")]
+	unsafe extern "system" {
+		fn GetFileInformationByHandle(
+			File:*mut std::ffi::c_void,
+			Information:*mut By_Handle_File_Information,
+		) -> i32;
+	}
+
+	let mut Info = By_Handle_File_Information {
+		Attributes:0,
+
+		Creation_Time:File_Time { Low:0, High:0 },
+
+		Last_Access_Time:File_Time { Low:0, High:0 },
+
+		Last_Write_Time:File_Time { Low:0, High:0 },
+
+		Volume_Serial_Number:0,
+
+		Size_High:0,
+
+		Size_Low:0,
+
+		Number_Of_Links:0,
+
+		File_Index_High:0,
+
+		File_Index_Low:0,
+	};
+
+	let Succeeded = unsafe {
+		GetFileInformationByHandle(
+			File.as_raw_handle() as *mut std::ffi::c_void,
+			&mut Info,
+		)
+	};
+
+	(Succeeded != 0).then(|| {
+		let File_ID =
+			(u64::from(Info.File_Index_High) << 32) | u64::from(Info.File_Index_Low);
+
+		(File_ID, u64::from(Info.Volume_Serial_Number))
+	})
 }
 
 /// Read the metadata stamp of one path (Windows: includes the NTFS change
-/// time through an open handle).
+/// time and file identity through an open handle).
 #[cfg(windows)]
 fn Stamp_Of(Path:&Path) -> io::Result<Stamp> {
 	use std::os::windows::fs::MetadataExt;
@@ -450,14 +530,20 @@ fn Stamp_Of(Path:&Path) -> io::Result<Stamp> {
 
 	let Is_File = Meta.is_file();
 
-	let Change = if Is_File {
+	let (Change, File_ID, Volume) = if Is_File {
 		match std::fs::File::open(Path) {
-			Ok(File) => Change_Time(&File),
+			Ok(File) => {
+				let Change = Change_Time(&File);
 
-			Err(_) => None,
+				let (File_ID, Volume) = File_Identity(&File).unwrap_or((0, 0));
+
+				(Change, File_ID, Volume)
+			},
+
+			Err(_) => (None, 0, 0),
 		}
 	} else {
-		None
+		(None, 0, 0)
 	};
 
 	Ok(Stamp {
@@ -475,9 +561,9 @@ fn Stamp_Of(Path:&Path) -> io::Result<Stamp> {
 
 		Created_Nanos:0,
 
-		File_ID:Meta.file_index().unwrap_or(0),
+		File_ID,
 
-		Volume:Meta.volume_serial_number().unwrap_or(0) as u64,
+		Volume,
 
 		Attributes:Meta.file_attributes(),
 
@@ -671,7 +757,7 @@ impl Digest_State {
 
 	fn Insert(
 		&mut self,
-		Key:PathBuf,
+		File_Path:PathBuf,
 		Stamp:&Stamp,
 		SHA256:&str,
 		Bytes:u64,
@@ -682,7 +768,7 @@ impl Digest_State {
 		}
 
 		self.Entries.insert(
-			Key.clone(),
+			File_Path.clone(),
 			Digest_Memo { Stamp:*Stamp, SHA256:SHA256.to_string(), Bytes },
 		);
 
@@ -690,11 +776,11 @@ impl Digest_State {
 			return;
 		};
 
-		let Shard = Shard_Of(&Key);
+		let Shard = Shard_Of(&File_Path);
 
 		self.Ensure_Shard(Root, Shard);
 
-		let Path_Key = Key.to_string_lossy().into_owned();
+		let Path_Key = File_Path.to_string_lossy().into_owned();
 
 		if let Some(State) = self.Shards.get_mut(&Shard) {
 			State
@@ -724,8 +810,8 @@ fn Digest_State() -> &'static Mutex<Digest_State> {
 	STATE.get_or_init(|| Mutex::new(Digest_State::Empty()))
 }
 
-fn Shard_Of(Key:&Path) -> u8 {
-	let Text = Key.to_string_lossy();
+fn Shard_Of(Path:&Path) -> u8 {
+	let Text = Path.to_string_lossy();
 
 	let Hash = crate::Digest::Bytes::Fn(Text.as_bytes());
 
@@ -807,7 +893,7 @@ fn File_Digest_Policy(Policy:&Policy, Path:&Path) -> io::Result<(String, u64)> {
 		return Raw_Digest(Path);
 	}
 
-	let Key = Normalized_Path(Path);
+	let Path_Key = Normalized_Path(Path);
 
 	// Process-local memo first.
 	{
@@ -815,7 +901,7 @@ fn File_Digest_Policy(Policy:&Policy, Path:&Path) -> io::Result<(String, u64)> {
 
 		State.Sync_Root(Policy.Root.as_deref());
 
-		if let Some(Entry) = State.Entries.get(&Key) {
+		if let Some(Entry) = State.Entries.get(&Path_Key) {
 			if Entry.Stamp == Stamp && Policy.Mode == Mode::Auto {
 				return Ok((Entry.SHA256.clone(), Entry.Bytes));
 			}
@@ -824,7 +910,7 @@ fn File_Digest_Policy(Policy:&Policy, Path:&Path) -> io::Result<(String, u64)> {
 
 	// Persistent shard record next.
 	if let Some(Root) = &Policy.Root {
-		let Shard = Shard_Of(&Key);
+		let Shard = Shard_Of(&Path_Key);
 
 		let mut State = Lock(Digest_State());
 
@@ -836,7 +922,7 @@ fn File_Digest_Policy(Policy:&Policy, Path:&Path) -> io::Result<(String, u64)> {
 			.Shards
 			.get(&Shard)
 			.and_then(|Each| {
-				Each.Entries.get(&Key.to_string_lossy().into_owned())
+				Each.Entries.get(&Path_Key.to_string_lossy().into_owned())
 			})
 			.filter(|Record| {
 				Record.Stamp == Stamp
@@ -850,7 +936,7 @@ fn File_Digest_Policy(Policy:&Policy, Path:&Path) -> io::Result<(String, u64)> {
 			}
 
 			State.Entries.insert(
-				Key.clone(),
+				Path_Key.clone(),
 				Digest_Memo { Stamp, SHA256:SHA256.clone(), Bytes },
 			);
 
@@ -870,7 +956,7 @@ fn File_Digest_Policy(Policy:&Policy, Path:&Path) -> io::Result<(String, u64)> {
 			State.Sync_Root(Policy.Root.as_deref());
 		}
 
-		State.Insert(Key, &Stamp, &SHA256, Bytes, Policy.Root.as_deref());
+		State.Insert(Path_Key, &Stamp, &SHA256, Bytes, Policy.Root.as_deref());
 	}
 
 	Ok((SHA256, Bytes))
@@ -882,12 +968,12 @@ fn Seed_Digest(Policy:&Policy, Path:&Path, Stamp:&Stamp, Bytes:&[u8]) {
 		return;
 	}
 
-	let Key = Normalized_Path(Path);
+	let Path_Key = Normalized_Path(Path);
 
 	{
 		let State = Lock(Digest_State());
 
-		if let Some(Entry) = State.Entries.get(&Key) {
+		if let Some(Entry) = State.Entries.get(&Path_Key) {
 			if Entry.Stamp == *Stamp {
 				return;
 			}
@@ -903,7 +989,7 @@ fn Seed_Digest(Policy:&Policy, Path:&Path, Stamp:&Stamp, Bytes:&[u8]) {
 	}
 
 	State.Insert(
-		Key,
+		Path_Key,
 		Stamp,
 		&SHA256,
 		Bytes.len() as u64,
@@ -996,10 +1082,10 @@ fn Read_Key_Record(
 		return None;
 	}
 
-	let Key = Key(Record.Key);
+	let Cache_Key = Key(Record.Key);
 
-	match Key.Is_Canonical() {
-		true => Some(Key),
+	match Cache_Key.Is_Canonical() {
+		true => Some(Cache_Key),
 
 		false => None,
 	}
@@ -1409,20 +1495,24 @@ pub fn Fingerprint_With(
 	let Memo_Slot = format!("{Slot}\u{1f}{Signature}");
 
 	if Policy.Mode == Mode::Auto {
-		if let Some(Key) = Key_Memo_Get(&Memo_Slot) {
-			return Ok(Fingerprint { Bytes:Vec::new(), Precomputed:Some(Key) });
+		if let Some(Cached_Key) = Key_Memo_Get(&Memo_Slot) {
+			return Ok(Fingerprint {
+				Bytes:Vec::new(),
+
+				Precomputed:Some(Cached_Key),
+			});
 		}
 
 		if let Some(Root) = &Policy.Root {
-			if let Some(Key) = Read_Key_Record(
+			if let Some(Cached_Key) = Read_Key_Record(
 				Root, &Slot, Machine, Domain, Version, &Signature,
 			) {
-				Key_Memo_Put(Memo_Slot, Key.clone());
+				Key_Memo_Put(Memo_Slot, Cached_Key.clone());
 
 				return Ok(Fingerprint {
 					Bytes:Vec::new(),
 
-					Precomputed:Some(Key),
+					Precomputed:Some(Cached_Key),
 				});
 			}
 		}
