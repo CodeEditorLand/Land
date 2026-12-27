@@ -14,10 +14,12 @@
 //!   `Binding_For` resolves one port.
 //! - `HostSubstitution` swaps hosts reversibly with a rollback row; a malformed
 //!   binding or mismatched digest is refused.
-//! - The Tauri template's `Invoke` binding names the bridge-installed host seam
-//!   (`globalThis.__LAND_HOST__?.Invoke`); the route's bridge provides either
+//! - Every Tauri template binding names the bridge-installed host seam
+//!   (`globalThis.__LAND_HOST__?.<Port>`); the route's bridge provides either
 //!   Tauri IPC or `Vine.RendererService`, so Rest's boot/IPC programs never
-//!   hardcode `__TAURI_INTERNALS__`.
+//!   hardcode `__TAURI_INTERNALS__` or the removed eager `__TAURI__` global API
+//!   bundle. Optional ports are absent on the host object and resolve to
+//!   `undefined` through optional chaining.
 
 Family! {
 

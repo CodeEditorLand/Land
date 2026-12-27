@@ -10,10 +10,10 @@
 
 /// The platform list separator used by `PATH`-style variables.
 #[cfg(windows)]
-pub const Const: char = ';';
+pub const Const:char = ';';
 
 /// The platform list separator used by `PATH`-style variables.
 #[cfg(not(windows))]
-pub const Const: char = ':';
+pub const Const:char = ':';
 
-const _: () = assert!(Const == if cfg!(windows) { ';' } else { ':' });
+const _:() = assert!(Const == if cfg!(windows) { ';' } else { ':' });

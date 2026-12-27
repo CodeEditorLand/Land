@@ -65,7 +65,9 @@ pub fn Fn(Arguments:&[String]) {
 			Ranked.sort_by(|A, B| B.1.cmp(&A.1).then(A.0.cmp(&B.0)));
 
 			for (Key, Total) in Ranked.into_iter().take(15) {
-				let Mix = By_Service.get(&Key).unwrap();
+				let Some(Mix) = By_Service.get(&Key) else {
+					continue;
+				};
 
 				let Text = Mix
 					.iter()

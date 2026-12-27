@@ -21,21 +21,16 @@ pub(super) fn Fn() -> Vec<Type> {
 		let mut Each = Type {
 			Bindings:vec![
 				String::from("Invoke=globalThis.__LAND_HOST__?.Invoke"),
-				String::from("OpenWindow=globalThis.__TAURI__?.webviewWindow"),
-				String::from("ReadFile=globalThis.__TAURI__?.fs?.readTextFile"),
-				String::from(
-					"WriteFile=globalThis.__TAURI__?.fs?.writeTextFile",
-				),
-				String::from("ShowDialog=globalThis.__TAURI__?.dialog?.open"),
-				String::from(
-					"Clipboard=globalThis.__TAURI__?.clipboardManager?.\
-					 writeText",
-				),
-				String::from("Emit=globalThis.__TAURI__?.event?.emit"),
-				String::from("Listen=globalThis.__TAURI__?.event?.listen"),
-				String::from("Path=globalThis.__TAURI__?.path"),
-				String::from("Env=globalThis.__TAURI__?.env"),
-				String::from("Exit=globalThis.__TAURI__?.process?.exit"),
+				String::from("OpenWindow=globalThis.__LAND_HOST__?.OpenWindow"),
+				String::from("ReadFile=globalThis.__LAND_HOST__?.ReadFile"),
+				String::from("WriteFile=globalThis.__LAND_HOST__?.WriteFile"),
+				String::from("ShowDialog=globalThis.__LAND_HOST__?.ShowDialog"),
+				String::from("Clipboard=globalThis.__LAND_HOST__?.Clipboard"),
+				String::from("Emit=globalThis.__LAND_HOST__?.Emit"),
+				String::from("Listen=globalThis.__LAND_HOST__?.Listen"),
+				String::from("Path=globalThis.__LAND_HOST__?.Path"),
+				String::from("Env=globalThis.__LAND_HOST__?.Env"),
+				String::from("Exit=globalThis.__LAND_HOST__?.Exit"),
 			],
 
 			Contract:String::from("IPC"),

@@ -4,8 +4,8 @@
 //!
 //! - `Fn(<Path>) -> Result<Value, String>`: reads via `File::Read` and parses
 //!   with `Parse::Fn`.
-//! - Refuses an unreadable file or malformed JSON as `Err` (mechanism:
-//!   `Result`).
+//! - Refuses an unreadable file or malformed JSON as `Err` naming the path
+//!   (mechanism: `Result`/`map_err`).
 //!
 //! ## Limits
 //!
@@ -17,6 +17,7 @@ pub fn Fn(Path:&Path) -> Result<Value, String> {
 	let Text = crate::File::Read::Fn(Path)?;
 
 	super::Parse::Fn(&Text)
+		.map_err(|Error| format!("parse {}: {Error}", Path.display()))
 }
 
 use std::path::Path;

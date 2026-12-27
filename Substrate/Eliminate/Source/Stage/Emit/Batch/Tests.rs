@@ -10,8 +10,7 @@ struct Temp {
 impl Temp {
 	/// Create an empty scratch directory for one test.
 	fn New(Name:&str) -> Self {
-		let Root =
-			TestSupport::Scratch::Dir::Fn("eliminate-emit-batch", Name);
+		let Root = TestSupport::Scratch::Dir::Fn("eliminate-emit-batch", Name);
 
 		Self { Root }
 	}

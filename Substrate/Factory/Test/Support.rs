@@ -25,6 +25,8 @@ pub mod Has;
 
 pub mod Hex64;
 
+pub mod Parses;
+
 pub mod ShapeRows;
 
 pub mod TempRoot;

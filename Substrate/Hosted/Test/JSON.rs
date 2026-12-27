@@ -12,6 +12,8 @@
 //!   newline.
 //! - `JSON::Field::{Str, Strings, Strings_Of, String_Map}` MUST extract string
 //!   fields without panicking on a missing or mistyped field.
+//! - `JSON::Read::Fn` and `File::Read::Fn` MUST name the failing path in their
+//!   error text so a bad file is identifiable from the message alone.
 //!
 //! ## Limits
 //!
@@ -60,6 +62,24 @@ fn Fn() {
 	);
 
 	assert!(JSON::Parse::Fn("not json").is_err());
+
+	let Malformed = Root.join("malformed.json");
+
+	std::fs::write(&Malformed, "not json").unwrap();
+
+	let Parse_Error = JSON::Read::Fn(&Malformed).unwrap_err();
+
+	assert!(
+		Parse_Error.contains("malformed.json") && Parse_Error.contains("parse"),
+		"JSON read error must name the path and operation: {Parse_Error}"
+	);
+
+	let Read_Error = File::Read::Fn(&Root.join("missing.json")).unwrap_err();
+
+	assert!(
+		Read_Error.contains("missing.json"),
+		"file read error must name the path: {Read_Error}"
+	);
 
 	let Field_Value = serde_json::json!({
 		"name": "hosted",

@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Prefix>, <Name>) -> PathBuf`: a fresh
-//!   `<temp>/<Prefix>-<Name>-<pid>` directory, removed first when it exists
-//!   and recreated empty. An empty `<Name>` omits the `-<Name>` segment.
+//! - `Fn(<Prefix>, <Name>) -> PathBuf`: a fresh `<temp>/<Prefix>-<Name>-<pid>`
+//!   directory, removed first when it exists and recreated empty. An empty
+//!   `<Name>` omits the `-<Name>` segment.
 //!
 //! ## Limits
 //!

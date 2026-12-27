@@ -11,6 +11,6 @@
 
 impl super::Struct {
 	pub(crate) fn New(Name:&str) -> Self {
-		Self { Root: TestSupport::Scratch::Dir::Fn("ProjectiveFile", Name) }
+		Self { Root:TestSupport::Scratch::Dir::Fn("ProjectiveFile", Name) }
 	}
 }

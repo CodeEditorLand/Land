@@ -15,6 +15,7 @@
 //! - `Drive_End` and `Strip_Drive_Root` MUST recognise only `/X:` drive roots.
 //! - `Native` MUST follow the compile target's separator and `Ignore_Case` MUST
 //!   follow its case policy.
+//! - `Fold_Case` MUST lowercase only on targets that ignore path case.
 //!
 //! ## Limits
 //!
@@ -52,3 +53,6 @@ pub mod Native_Uses_Compile_Target_Separator;
 
 #[path = "Path/Ignore_Case_Follows_Compile_Target.rs"]
 pub mod Ignore_Case_Follows_Compile_Target;
+
+#[path = "Path/Fold_Case_Follows_Compile_Target.rs"]
+pub mod Fold_Case_Follows_Compile_Target;

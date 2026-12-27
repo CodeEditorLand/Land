@@ -8,11 +8,11 @@
 //! - `MUST` create parent directories before writing and skip the write when
 //!   the bytes already match (mechanism: `WriteChangedBytes::Fn`).
 //! - Refuses an unreadable or unwritable path as `Err(String)` (mechanism:
-//!   `Result`); `Canonical` and `Clear`'s removal step never error.
+//!   `Result`); `Clear` refuses a removal failure other than a missing
+//!   directory, and `Canonical` falls back to the original path.
 //!
 //! ## Limits
 //!
-//! - `Clear` discards the error from removing the old directory.
 //! - `Canonical` hides a canonicalisation failure behind the original path.
 //! - JSON files go through `Hosted::JSON`, which uses this module for I/O.
 //!

@@ -8,13 +8,14 @@
 //!
 //! ## Limits
 //!
-//! - Pins deterministic field order and spelling of the serializer; a DTO
-//!   need not derive `PartialEq`.
+//! - Pins deterministic field order and spelling of the serializer; a DTO need
+//!   not derive `PartialEq`.
 
 /// Serialize `Value`, deserialize it back and assert the canonical text is
 /// unchanged.
 pub fn Fn<T>(Value:&T) -> String
-where T: Serialize + DeserializeOwned {
+where
+	T: Serialize + DeserializeOwned, {
 	let First = serde_json::to_string(Value).expect("serialize");
 
 	let Parsed:T = serde_json::from_str(&First).expect("deserialize");

@@ -16,13 +16,22 @@
 //!   MUST still fall back to the original path when canonicalisation fails.
 //! - `File::Canonical::Fn` MUST keep a Windows verbatim prefix on a reserved
 //!   multi-dot device name (`CON.tar.gz`).
+//! - `Stdio::{Stdout, Stderr, Flush, Warn}` and the best-effort write macros
+//!   MUST return normally on open streams and MUST NOT panic when the inherited
+//!   stream is a closed pipe.
 //! - `File::WriteAtomic::Fn` MUST create missing parents, replace an existing
 //!   target, leave no temporary sibling behind and report a blocked parent as
 //!   an error naming the path.
+//! - `File::Clear::Fn` MUST remove a stale tree, recreate the directory empty
+//!   and treat a missing directory as already clear.
 //! - `URL::From_Path` MUST render a canonical `file:///` URL and `URL::Scheme`
 //!   MUST fold an upper-case scheme while refusing a drive.
 //! - `URL::Build_Reference` MUST emit `//` only for a non-empty authority or
 //!   the `file` scheme.
+//! - `Platform` constants MUST follow the compile target: OS/architecture
+//!   names, host predicates, `PATH` separator and executable suffix.
+//! - `Time` readings MUST convert timestamps to epoch units and saturate at `0`
+//!   before the epoch.
 //!
 //! ## Limits
 //!
@@ -30,8 +39,8 @@
 //!   per-module test files.
 //!
 //! Schema index: declares the category modules `Code`, `ExtHostRPC`, `File`,
-//! `Markdown` and `Text`, and the shared `Support` fixture; each leaf owns one
-//! test.
+//! `Markdown`, `Stdio` and `Text`, and the shared `Support` fixture; each leaf
+//! owns one test.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
@@ -47,10 +56,19 @@ pub mod File;
 #[path = "Behavior/Markdown.rs"]
 pub mod Markdown;
 
+#[path = "Behavior/Stdio.rs"]
+pub mod Stdio;
+
 #[path = "Behavior/Text.rs"]
 pub mod Text;
 
 #[path = "Behavior/URL.rs"]
 pub mod URL;
+
+#[path = "Behavior/Platform.rs"]
+pub mod Platform;
+
+#[path = "Behavior/Time.rs"]
+pub mod Time;
 
 mod Support;

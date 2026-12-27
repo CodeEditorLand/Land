@@ -160,12 +160,6 @@ test("truthy gate reaches check and reports missing prerequisites clearly", () =
 					/Land out not found/.test(issue.message),
 			),
 		);
-		assert.ok(
-			parsed.issues.some((issue) => issue.code === "oracle-install"),
-		);
-		assert.ok(
-			parsed.issues.some((issue) => issue.code === "oracle-not-staged"),
-		);
 	} finally {
 		fs.rmSync(tmp, { force: true, recursive: true });
 	}

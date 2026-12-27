@@ -8,7 +8,7 @@ pub(super) fn Fn() -> Vec<Type> {
 		crate::Interface::Host::Declaration::Template::Defaults().remove(0);
 
 	let Tokens = vec![
-		String::from("__TAURI__"),
+		String::from("__LAND_HOST__"),
 		String::from("MountainIPCInvoke"),
 		String::from("@tauri-apps/api"),
 		String::from("tauri"),

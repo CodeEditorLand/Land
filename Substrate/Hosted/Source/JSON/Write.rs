@@ -4,7 +4,8 @@
 //!
 //! - `Fn(<Path>, <Value>) -> Result<(), String>`: pretty JSON via `serde_json`,
 //!   written through `File::Write`.
-//! - Refuses a serialisation or write failure as `Err` (mechanism: `Result`).
+//! - Refuses a serialisation or write failure as `Err` naming the path
+//!   (mechanism: `Result`/`map_err`).
 //!
 //! ## Limits
 //!
@@ -14,7 +15,7 @@
 /// Renders `Value` as pretty JSON and writes it to `Path`.
 pub fn Fn<T:Serialize + ?Sized>(Path:&Path, Value:&T) -> Result<(), String> {
 	let Text = serde_json::to_string_pretty(Value)
-		.map_err(|Error| Error.to_string())?;
+		.map_err(|Error| format!("serialize {}: {Error}", Path.display()))?;
 
 	crate::File::Write::Fn(Path, &Text)
 }

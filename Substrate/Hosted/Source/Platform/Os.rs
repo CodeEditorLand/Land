@@ -10,4 +10,4 @@
 //! - Fixed at compile time; never probes the runtime host.
 
 /// The compile target's OS name (`std::env::consts::OS`).
-pub const Const: &str = std::env::consts::OS;
+pub const Const:&str = std::env::consts::OS;

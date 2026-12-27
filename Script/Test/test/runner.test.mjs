@@ -59,7 +59,7 @@ test("node lane: passes, skips pending tests, installs upstream globals, and emi
 		version: "1.0.0",
 	});
 	assert.equal(result.report.nodeVersion, process.version);
-	assert.equal(result.report.mochaVersion, "12.0.3");
+	assert.equal(result.report.mochaVersion, "10.8.2");
 	assert.equal(result.report.ok, true);
 	assert.deepEqual(result.report.errors, []);
 	assert.deepEqual(result.report.warnings, []);

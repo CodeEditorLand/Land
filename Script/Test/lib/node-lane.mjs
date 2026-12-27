@@ -5,13 +5,17 @@
  *
  * - `runNodeLane(options) -> Promise<{ exitCode, report }>`: selects manifest
  *   modules for the Node lane, refuses Node < the upstream required major,
- *   installs the upstream Node runner globals, loads each compiled module
- *   with Mocha's TDD interface events, runs Mocha once, and returns a
- *   `land.test.report.v1` report.
+ *   installs the upstream Node runner globals, then loads and runs each
+ *   compiled module in its OWN Mocha instance with Mocha's TDD interface
+ *   events, and returns a `land.test.report.v1` report.
  * - `checkNodeVersion(version, requiredMajor)`: pure runtime gate.
  * - `requiredNodeMajor(repoRoot)`: reads the upstream `remote/package.json`
  *   `nativeBuild.target` (24 today), falling back to 24.
  * - `selectModules(manifest, filters)`: module selection by manifest id.
+ * - `prepareFixtureRoot({ repoRoot, outRoot, outDir })`: builds a throwaway
+ *   upstream-shaped repo root (`out/` link to the staged tree, `node_modules/`
+ *   link, `src/vs/` read-only test assets with an overlay for snapshot
+ *   writes) so `_VSCODE_FILE_ROOT` points at a stable source/out layout.
  *
  * ## Globals installed (upstream `test/unit/node/index.ts` compatible)
  *
@@ -19,6 +23,35 @@
  * `_VSCODE_NLS_MESSAGES` (when the out root has `nls.messages.json`),
  * `__readFileInTests`, `__writeFileInTests`, `__readDirInTests`,
  * `__unlinkInTests`, `__mkdirPInTests`.
+ *
+ * ## Isolation and attribution
+ *
+ * Upstream loads every module into one Mocha instance. Mocha's TDD interface
+ * keeps a per-instance suite stack and does not pop it when a `suite()`
+ * callback throws, so one module that fails during registration (for example
+ * a fixture read from the missing `src` tree) leaks its suite as the parent
+ * of every later suite. Inherited hooks from the broken suite can then fail
+ * and Mocha aborts the whole leaked subtree, leaving later modules reported
+ * `empty`. Each module therefore gets a fresh Mocha instance: the suite stack,
+ * hook tree and run events are private to that module. A module that throws
+ * during registration is recorded as a load error and its partial suite is
+ * never run.
+ *
+ * `test.file` is the upstream module id (`vs/.../foo.test`, no `.js`), not an
+ * absolute path: upstream's snapshot helper splits `test.file` into path
+ * segments under `<file root>/../src`, which only works for module ids.
+ *
+ * ## Fixture root (read-only staging, writable scratch)
+ *
+ * `_VSCODE_FILE_ROOT` is a temporary repo-shaped root whose `out/` links to
+ * the staged out tree, whose `node_modules/` links to the staged dependencies,
+ * and whose `src/vs/` exposes the upstream test assets (snapshots, diffing
+ * fixtures, test resources) copied into a cache and linked read-only. Snapshot
+ * file operations (`__*InTests`) under that `src/` tree are redirected to a
+ * per-run overlay with whiteouts, so `.actual` files, new snapshots and old
+ * snapshot deletions never mutate the staging tree or the upstream source.
+ * The diffing fixture directory is copied per run because its test writes it
+ * through `node:fs` directly.
  *
  * ## Exit codes
  *
@@ -36,9 +69,14 @@
  *   one broken module does not hide the rest of the report; the run still
  *   fails.
  * - Parallel workers / reruns / coverage from upstream are out of scope here.
+ * - Tests that read repo-root `src` relative to their own `import.meta.url`
+ *   (e.g. `vs/code/test/node/webURLCallback.test`) still resolve against the
+ *   real staged module location; staging must provide that sibling `src` tree.
  */
 
+import crypto from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
@@ -146,16 +184,6 @@ function toPosix(value) {
 
 /**
  * @param {string} file
- * @returns {string}
- */
-function fsKey(file) {
-	const absolute = toPosix(path.resolve(file));
-
-	return process.platform === "win32" ? absolute.toLowerCase() : absolute;
-}
-
-/**
- * @param {string} file
  * @returns {any}
  */
 function readJson(file) {
@@ -166,6 +194,347 @@ function readJson(file) {
 	}
 }
 
+/** Source-file extensions never needed as test fixtures. */
+const SOURCE_CODE_EXTENSIONS = new Set([".ts", ".tsx", ".map"]);
+
+/**
+ * Link a directory to an existing directory (junction on Windows, directory
+ * symlink elsewhere), falling back to a copy when links are unavailable.
+ *
+ * @param {string} target
+ * @param {string} linkPath
+ */
+function linkDirectory(target, linkPath) {
+	const absoluteTarget = path.resolve(target);
+
+	fs.mkdirSync(path.dirname(linkPath), { recursive: true });
+
+	try {
+		fs.symlinkSync(
+			absoluteTarget,
+			linkPath,
+			process.platform === "win32" ? "junction" : "dir",
+		);
+	} catch (error) {
+		if (/** @type {any} */ (error)?.code === "EEXIST") {
+			return;
+		}
+
+		fs.cpSync(absoluteTarget, linkPath, { recursive: true });
+	}
+}
+
+/**
+ * Copy the upstream test assets a Node run can read through `src/vs`:
+ * snapshot directories, the diffing fixtures, the callback page and non-code
+ * files under `test/` directories. Returns whether anything was copied, so
+ * empty directory skeletons are pruned from the cache.
+ *
+ * @param {string} fromDir
+ * @param {string} toDir
+ * @param {string} relative
+ * @returns {boolean}
+ */
+function copyTestAssets(fromDir, toDir, relative) {
+	let copied = false;
+
+	for (const entry of fs.readdirSync(fromDir, { withFileTypes: true })) {
+		const from = path.join(fromDir, entry.name);
+		const to = path.join(toDir, entry.name);
+		const rel = relative ? `${relative}/${entry.name}` : entry.name;
+
+		if (entry.isDirectory()) {
+			if (
+				entry.name === "__snapshots__" ||
+				rel === "editor/test/node/diffing/fixtures"
+			) {
+				fs.mkdirSync(path.dirname(to), { recursive: true });
+				fs.cpSync(from, to, { recursive: true });
+				copied = true;
+			} else if (copyTestAssets(from, to, rel)) {
+				copied = true;
+			}
+		} else if (entry.isFile()) {
+			const extension = path.extname(entry.name).toLowerCase();
+			const underTest = relative.split("/").includes("test");
+
+			if (
+				rel === "code/browser/workbench/callback.html" ||
+				(underTest && !SOURCE_CODE_EXTENSIONS.has(extension))
+			) {
+				fs.mkdirSync(toDir, { recursive: true });
+				fs.copyFileSync(from, to);
+				copied = true;
+			}
+		}
+	}
+
+	return copied;
+}
+
+/**
+ * Build (once) and return a cache of the upstream Editor's test assets.
+ *
+ * @param {string} sourceRoot upstream `.../Editor/src` directory
+ * @returns {string} cached `vs` directory
+ */
+function ensureUpstreamAssetTemplate(sourceRoot) {
+	const packageJson = readJson(path.join(sourceRoot, "..", "package.json"));
+	const key = crypto
+		.createHash("sha1")
+		.update(
+			`${path.resolve(sourceRoot)}|${packageJson?.version ?? ""}|${packageJson?.distro ?? ""}`,
+		)
+		.digest("hex")
+		.slice(0, 16);
+	const cacheBase = path.join(os.tmpdir(), "land-test-assets");
+	const templateRoot = path.join(cacheBase, key);
+	const marker = path.join(templateRoot, ".complete");
+	const templateVs = path.join(templateRoot, "vs");
+
+	if (fs.existsSync(marker)) {
+		return templateVs;
+	}
+
+	fs.mkdirSync(cacheBase, { recursive: true });
+
+	const staging = fs.mkdtempSync(path.join(cacheBase, "build-"));
+	const stagingVs = path.join(staging, "vs");
+
+	try {
+		if (!copyTestAssets(path.join(sourceRoot, "vs"), stagingVs, "")) {
+			fs.mkdirSync(stagingVs, { recursive: true });
+		}
+
+		fs.writeFileSync(path.join(staging, ".complete"), "ok\n", "utf8");
+
+		try {
+			fs.renameSync(staging, templateRoot);
+		} catch (error) {
+			if (!fs.existsSync(marker)) {
+				throw error;
+			}
+
+			fs.rmSync(staging, { force: true, recursive: true });
+		}
+	} catch (error) {
+		fs.rmSync(staging, { force: true, recursive: true });
+		throw error;
+	}
+
+	return templateVs;
+}
+
+/** Path segments under `src/vs` that a test writes directly through `node:fs`. */
+const MUTABLE_FIXTURE_SEGMENTS = [
+	"editor",
+	"test",
+	"node",
+	"diffing",
+	"fixtures",
+];
+
+/**
+ * Create `<runSrc>/vs` from a read-only template: every directory is linked
+ * except the diffing fixture directory, which is copied so direct writes stay
+ * in this run's scratch root.
+ *
+ * @param {string} templateVsDir
+ * @param {string} runSrcDir
+ */
+function linkSourceTree(templateVsDir, runSrcDir) {
+	const runVsDir = path.join(runSrcDir, "vs");
+
+	if (!fs.existsSync(templateVsDir)) {
+		fs.mkdirSync(runVsDir, { recursive: true });
+		return;
+	}
+
+	/**
+	 * @param {string} templateDir
+	 * @param {string} runDir
+	 * @param {number} depth
+	 */
+	const linkLevel = (templateDir, runDir, depth) => {
+		if (depth === MUTABLE_FIXTURE_SEGMENTS.length) {
+			fs.cpSync(templateDir, runDir, { recursive: true });
+			return;
+		}
+
+		fs.mkdirSync(runDir, { recursive: true });
+
+		for (const entry of fs.readdirSync(templateDir, {
+			withFileTypes: true,
+		})) {
+			const from = path.join(templateDir, entry.name);
+			const to = path.join(runDir, entry.name);
+
+			if (
+				entry.isDirectory() &&
+				entry.name === MUTABLE_FIXTURE_SEGMENTS[depth]
+			) {
+				linkLevel(from, to, depth + 1);
+			} else if (entry.isDirectory()) {
+				linkDirectory(from, to);
+			} else if (entry.isFile()) {
+				fs.copyFileSync(from, to);
+			}
+		}
+	};
+
+	linkLevel(templateVsDir, runVsDir, 0);
+}
+
+/**
+ * Whether the compiled tree looks like the staged upstream VS Code tree (as
+ * opposed to a tiny self-test fixture), so upstream test assets are mounted.
+ *
+ * @param {string} outDir
+ */
+function looksLikeUpstreamOut(outDir) {
+	return [
+		"base/test/common/snapshot.js",
+		"editor/test/node/diffing/fixtures.test.js",
+		"platform/telemetry/test/common/telemetryUtils.test.js",
+	].some((relative) => fs.existsSync(path.join(outDir, ...relative.split("/"))));
+}
+
+/**
+ * Build a throwaway repo-shaped fixture root for the Node lane.
+ *
+ * Layout (all under a fresh temp directory, removed by `cleanup()`):
+ *
+ * - `out` -> staged out tree (contains `vs/` and `nls.messages.json`)
+ * - `node_modules` -> staged `node_modules` (when present)
+ * - `product.json`, `package.json` -> copies from the staged root
+ * - `src/vs/...` -> read-only links/copies of upstream test assets; the
+ *   diffing fixtures directory is copied fresh for this run
+ * - `.overlay/` -> scratch for `__*InTests` writes under `src`
+ *
+ * @param {{ repoRoot: string, outRoot: string, outDir: string }} options
+ */
+export function prepareFixtureRoot({ repoRoot, outRoot, outDir }) {
+	const root = fs.mkdtempSync(path.join(os.tmpdir(), "land-test-root-"));
+
+	try {
+		const runOutRoot = path.join(root, "out");
+		linkDirectory(outRoot, runOutRoot);
+
+		// Upstream layout is `<repo>/out/vs` with `<repo>/node_modules`,
+		// `package.json` and `product.json` beside `out/`. Self-test fixtures
+		// put `vs/` directly in their root, so `outRoot` is already the root.
+		const stagedRoot =
+			path.basename(outRoot).toLowerCase() === "out"
+				? path.dirname(outRoot)
+				: outRoot;
+		const stagedNodeModules = path.join(stagedRoot, "node_modules");
+
+		if (fs.existsSync(stagedNodeModules)) {
+			linkDirectory(stagedNodeModules, path.join(root, "node_modules"));
+		}
+
+		for (const name of ["product.json", "package.json"]) {
+			const source = path.join(stagedRoot, name);
+
+			if (fs.existsSync(source)) {
+				fs.copyFileSync(source, path.join(root, name));
+			}
+		}
+
+		const upstreamSrc = path.join(
+			repoRoot,
+			"Dependency",
+			"Microsoft",
+			"Dependency",
+			"Editor",
+			"src",
+		);
+		const fixtureSrc = path.join(stagedRoot, "src");
+		/** @type {string | null} */
+		let sourceRoot = null;
+		/** @type {string | null} */
+		let templateVs = null;
+
+		if (fs.existsSync(path.join(fixtureSrc, "vs"))) {
+			sourceRoot = fixtureSrc;
+			templateVs = path.join(fixtureSrc, "vs");
+		} else if (
+			looksLikeUpstreamOut(outDir) &&
+			fs.existsSync(path.join(upstreamSrc, "vs"))
+		) {
+			sourceRoot = upstreamSrc;
+			templateVs = ensureUpstreamAssetTemplate(upstreamSrc);
+		}
+
+		const srcDir = path.join(root, "src");
+
+		fs.mkdirSync(srcDir, { recursive: true });
+
+		if (templateVs) {
+			linkSourceTree(templateVs, srcDir);
+		}
+
+		const overlayDir = path.join(root, ".overlay");
+		const fileRootUrl = pathToFileURL(runOutRoot).href.endsWith("/")
+			? pathToFileURL(runOutRoot).href
+			: `${pathToFileURL(runOutRoot).href}/`;
+
+		return {
+			cleanup() {
+				fs.rmSync(root, { force: true, recursive: true });
+			},
+			fileRootUrl,
+			outDir: runOutRoot,
+			overlayDir,
+			root,
+			sourceRoot,
+			srcDir,
+		};
+	} catch (error) {
+		fs.rmSync(root, { force: true, recursive: true });
+		throw error;
+	}
+}
+
+/**
+ * Map a path under the fixture root's `src` to its overlay/tombstone path.
+ *
+ * @param {ReturnType<typeof prepareFixtureRoot>} fixture
+ * @param {string} file
+ */
+function overlayFor(fixture, file) {
+	if (!fixture) {
+		return null;
+	}
+
+	const absolute = path.resolve(file);
+	const relative = path.relative(path.resolve(fixture.srcDir), absolute);
+
+	if (!relative || relative.startsWith("..") || path.isAbsolute(relative)) {
+		return null;
+	}
+
+	const segments = relative.split(path.sep);
+
+	return {
+		overlay: path.join(fixture.overlayDir, "src", ...segments),
+		shared: absolute,
+		tombstone: path.join(fixture.overlayDir, ".deleted", "src", ...segments),
+	};
+}
+
+/**
+ * @param {string} pathValue
+ * @returns {NodeJS.ErrnoException}
+ */
+function enoent(pathValue) {
+	const error = /** @type {NodeJS.ErrnoException} */ (
+		new Error(`ENOENT: no such file or directory, open '${pathValue}'`)
+	);
+	error.code = "ENOENT";
+	return error;
+}
+
 /**
  * Resolve the upstream-compatible VS Code metadata globals for a compiled
  * `vs` directory.
@@ -173,8 +542,12 @@ function readJson(file) {
  * @param {string} repoRoot
  * @param {string} vsDir
  * @param {string} outRoot
+ * @param {{ fixtureRoot?: boolean }} [options] when `fixtureRoot` is true,
+ *   `_VSCODE_FILE_ROOT` points at a prepared upstream-shaped fixture root
+ *   instead of the raw `outRoot` (used by the Node lane; other callers keep
+ *   the plain out-root URL).
  */
-export function resolveVscodeGlobals(repoRoot, vsDir, outRoot) {
+export function resolveVscodeGlobals(repoRoot, vsDir, outRoot, options = {}) {
 	const editorRoot = path.join(
 		repoRoot,
 		"Dependency",
@@ -222,9 +595,15 @@ export function resolveVscodeGlobals(repoRoot, vsDir, outRoot) {
 
 	const nlsPath = path.join(outRoot, "nls.messages.json");
 	const nlsMessages = fs.existsSync(nlsPath) ? readJson(nlsPath) : undefined;
+	const fixture =
+		options.fixtureRoot === true
+			? prepareFixtureRoot({ outDir: vsDir, outRoot, repoRoot })
+			: null;
 
 	return {
-		fileRootUrl: pathToFileURL(outRoot).href,
+		cleanup: fixture ? () => fixture.cleanup() : undefined,
+		fixture,
+		fileRootUrl: fixture ? fixture.fileRootUrl : pathToFileURL(outRoot).href,
 		nlsMessages,
 		outRoot,
 		packageJson: packageJson?.json ?? {},
@@ -240,16 +619,106 @@ export function resolveVscodeGlobals(repoRoot, vsDir, outRoot) {
  * @param {ReturnType<typeof resolveVscodeGlobals>} globals
  */
 export function installNodeGlobals(globals) {
+	const fixture = globals.fixture ?? null;
+
+	/** @param {string} file */
+	const readFile = async (file) => {
+		const info = overlayFor(fixture, file);
+
+		if (!info) {
+			return fs.promises.readFile(file, "utf-8");
+		}
+
+		if (fs.existsSync(info.tombstone)) {
+			throw enoent(info.shared);
+		}
+
+		return fs.promises.readFile(
+			fs.existsSync(info.overlay) ? info.overlay : info.shared,
+			"utf-8",
+		);
+	};
+
+	/** @param {string} file @param {string | Buffer} contents */
+	const writeFile = async (file, contents) => {
+		const info = overlayFor(fixture, file);
+
+		if (!info) {
+			return fs.promises.writeFile(file, contents);
+		}
+
+		await fs.promises.mkdir(path.dirname(info.overlay), { recursive: true });
+		await fs.promises.rm(info.tombstone, { force: true });
+		return fs.promises.writeFile(info.overlay, contents);
+	};
+
+	/** @param {string} dir */
+	const mkdirP = async (dir) => {
+		const info = overlayFor(fixture, dir);
+		return fs.promises.mkdir(info ? info.overlay : dir, { recursive: true });
+	};
+
+	/** @param {string} dir */
+	const readDir = async (dir) => {
+		const info = overlayFor(fixture, dir);
+
+		if (!info) {
+			return fs.promises.readdir(dir);
+		}
+
+		/** @param {string} target */
+		const entries = async (target) => {
+			try {
+				return await fs.promises.readdir(target);
+			} catch (error) {
+				if (/** @type {any} */ (error)?.code === "ENOENT") {
+					return [];
+				}
+
+				throw error;
+			}
+		};
+		const shared = await entries(info.shared);
+		const overlay = await entries(info.overlay);
+		const deleted = new Set(await entries(info.tombstone));
+
+		return [
+			...new Set([...shared, ...overlay]),
+		].filter((name) => !deleted.has(name));
+	};
+
+	/** @param {string} file */
+	const unlink = async (file) => {
+		const info = overlayFor(fixture, file);
+
+		if (!info) {
+			return fs.promises.unlink(file);
+		}
+
+		if (fs.existsSync(info.overlay)) {
+			return fs.promises.unlink(info.overlay);
+		}
+
+		if (fs.existsSync(info.shared)) {
+			// Whiteout: hide the read-only shared file for this run only.
+			await fs.promises.mkdir(path.dirname(info.tombstone), {
+				recursive: true,
+			});
+			return fs.promises.writeFile(info.tombstone, "");
+		}
+
+		return fs.promises.unlink(info.shared);
+	};
+
 	Object.assign(globalThis, {
 		_VSCODE_FILE_ROOT: globals.fileRootUrl,
 		_VSCODE_PACKAGE_JSON: globals.packageJson,
 		_VSCODE_PRODUCT_JSON: globals.productJson,
-		__mkdirPInTests: (dir) => fs.promises.mkdir(dir, { recursive: true }),
-		__readDirInTests: (dir) => fs.promises.readdir(dir),
-		__readFileInTests: (file) => fs.promises.readFile(file, "utf-8"),
-		__unlinkInTests: (file) => fs.promises.unlink(file),
-		__writeFileInTests: (file, contents) =>
-			fs.promises.writeFile(file, contents),
+		__mkdirPInTests: mkdirP,
+		__readDirInTests: readDir,
+		__readFileInTests: readFile,
+		__unlinkInTests: unlink,
+		__writeFileInTests: writeFile,
 	});
 
 	if (globals.nlsMessages !== undefined) {
@@ -274,7 +743,7 @@ async function loadMocha() {
 		return Mocha;
 	} catch (error) {
 		throw new Error(
-			`cannot load mocha from workspace dependencies: ${error instanceof Error ? error.message : String(error)}. Run pnpm install (the root devDependencies pin mocha 12.0.3).`,
+			`cannot load mocha from workspace dependencies: ${error instanceof Error ? error.message : String(error)}. Run pnpm install (the root devDependencies pin the upstream Mocha 10 line).`,
 		);
 	}
 }
@@ -285,11 +754,35 @@ async function loadMocha() {
 function mochaVersion() {
 	try {
 		const require = createRequire(import.meta.url);
-		const parsed = JSON.parse(
-			fs.readFileSync(require.resolve("mocha/package.json"), "utf8"),
-		);
+		/** @type {string} */
+		let entry;
 
-		return typeof parsed.version === "string" ? parsed.version : null;
+		try {
+			entry = require.resolve("mocha/package.json");
+		} catch {
+			entry = require.resolve("mocha");
+		}
+
+		let directory = path.dirname(entry);
+
+		for (let depth = 0; depth < 6; depth++) {
+			const candidate = path.join(directory, "package.json");
+			const parsed = readJson(candidate);
+
+			if (parsed?.name === "mocha" && typeof parsed.version === "string") {
+				return parsed.version;
+			}
+
+			const parent = path.dirname(directory);
+
+			if (parent === directory) {
+				break;
+			}
+
+			directory = parent;
+		}
+
+		return null;
 	} catch {
 		return null;
 	}
@@ -452,9 +945,6 @@ export async function runNodeLane(options) {
 	const orderedRecords = manifest.modules.filter(
 		(record) => selectedIds === null || selectedIds.has(record.module),
 	);
-	const recordsById = new Map(
-		manifest.modules.map((record) => [record.module, record]),
-	);
 	/** @type {Map<string, ReturnType<typeof makeModuleResult>>} */
 	const results = new Map();
 	/** @type {Array<{ record: any, file: string }>} */
@@ -608,10 +1098,11 @@ export async function runNodeLane(options) {
 		report.mochaVersion = version;
 	}
 
-	let mocha;
-
+	// Validate the shared Mocha options once (for example a malformed grep
+	// regex) before preparing fixtures or loading any module. Each module gets
+	// its own instance later with the same options.
 	try {
-		mocha = new Mocha({
+		new Mocha({
 			color: process.stdout.isTTY === true,
 			failZero: false,
 			grep: grep ?? undefined,
@@ -652,6 +1143,7 @@ export async function runNodeLane(options) {
 		repoRoot,
 		resolved.outDir,
 		resolved.outRoot,
+		{ fixtureRoot: true },
 	);
 
 	if (!globals.productPath) {
@@ -686,346 +1178,400 @@ export async function runNodeLane(options) {
 	process.on("uncaughtException", onUncaught);
 	process.on("unhandledRejection", onUnhandled);
 
-	// Upstream installs the product unexpected-error handler so errors swallowed
-	// by VS Code's error handler still fail the run. Do the same when the
-	// compiled product tree provides it.
-	const productErrorsPath = path.join(
-		resolved.outDir,
-		"base",
-		"common",
-		"errors.js",
-	);
+	try {
+		// Upstream installs the product unexpected-error handler so errors swallowed
+		// by VS Code's error handler still fail the run. Do the same when the
+		// compiled product tree provides it.
+		const productErrorsPath = path.join(
+			resolved.outDir,
+			"base",
+			"common",
+			"errors.js",
+		);
 
-	if (fs.existsSync(productErrorsPath)) {
-		try {
-			const errorsModule = await import(
-				pathToFileURL(productErrorsPath).href
-			);
+		if (fs.existsSync(productErrorsPath)) {
+			try {
+				const errorsModule = await import(
+					pathToFileURL(productErrorsPath).href
+				);
 
-			if (typeof errorsModule.setUnexpectedErrorHandler === "function") {
-				errorsModule.setUnexpectedErrorHandler((error) => {
-					unexpectedErrors.push(describeError(error));
-				});
+				if (typeof errorsModule.setUnexpectedErrorHandler === "function") {
+					errorsModule.setUnexpectedErrorHandler((error) => {
+						unexpectedErrors.push(describeError(error));
+					});
+				}
+			} catch (error) {
+				report.warnings.push(
+					`could not install the product unexpected-error handler: ${describeError(error).message}`,
+				);
 			}
-		} catch (error) {
-			report.warnings.push(
-				`could not install the product unexpected-error handler: ${describeError(error).message}`,
-			);
-		}
-	}
-
-	/** @type {Map<string, { passed: number, failed: number, pending: number, failures: Array<Record<string, unknown>>, tests: Array<{ title: string, state: string, durationMs: number }>, testEntries: WeakMap<object, { title: string, state: string, durationMs: number }>, durationMs: number }>} */
-	const stats = new Map();
-	/** @type {Map<string, any>} */
-	const fileToRecord = new Map();
-	/** @type {WeakSet<object>} */
-	const passedTests = new WeakSet();
-
-	/**
-	 * @param {any} record
-	 */
-	const ensureStats = (record) => {
-		let entry = stats.get(record.module);
-
-		if (!entry) {
-			entry = {
-				durationMs: 0,
-				failed: 0,
-				failures: [],
-				passed: 0,
-				pending: 0,
-				testEntries: new WeakMap(),
-				tests: [],
-			};
-			stats.set(record.module, entry);
 		}
 
-		return entry;
-	};
+		const moduleMochaOptions = {
+			color: process.stdout.isTTY === true,
+			failZero: false,
+			grep: grep ?? undefined,
+			reporter: reporter === "none" ? NoopReporter : reporter,
+			timeout,
+			ui: "tdd",
+		};
 
-	/**
-	 * @param {any} runnable
-	 * @returns {string | undefined}
-	 */
-	const fileOf = (runnable) => {
-		let current = runnable;
+		/**
+		 * Root-level hooks registered by shared helper modules at import time
+		 * (for example `snapshot.js` calls `setup`/`teardown` at top level).
+		 * Node caches helper modules across test files, so only the first
+		 * importer's fresh Mocha instance receives those hooks. Upstream's
+		 * single Mocha puts them on the root suite where they apply to every
+		 * test, so collect them across instances and re-apply the ordered set
+		 * to each module's root suite before running.
+		 */
+		const ROOT_HOOK_KINDS = [
+			["_beforeAll", "beforeAll"],
+			["_beforeEach", "beforeEach"],
+			["_afterAll", "afterAll"],
+			["_afterEach", "afterEach"],
+		];
+		/** @type {Map<string, Array<{ title: string, fn: Function }>>} */
+		const rootHooks = new Map(
+			ROOT_HOOK_KINDS.map(([arrayName]) => [arrayName, []]),
+		);
 
-		while (current) {
-			if (typeof current.file === "string" && current.file.length > 0) {
-				return current.file;
+		/** @param {any} moduleMocha */
+		const collectRootHooks = (moduleMocha) => {
+			const root = moduleMocha.suite;
+
+			for (const [arrayName] of ROOT_HOOK_KINDS) {
+				const hooks = Array.isArray(root[arrayName]) ? root[arrayName] : [];
+
+				for (const hook of hooks) {
+					if (typeof hook?.fn === "function") {
+						rootHooks.get(arrayName).push({
+							fn: hook.fn,
+							title: String(hook.title ?? ""),
+						});
+					}
+				}
 			}
+		};
 
-			current = current.parent;
-		}
+		/**
+		 * Load one module into its own Mocha instance. The fresh instance owns
+		 * a private TDD suite stack and hook tree, so a throw during
+		 * registration can neither leak into nor abort another module.
+		 *
+		 * @param {any} record
+		 * @param {string} file
+		 */
+		const loadModule = async (record, file) => {
+			const moduleId = record.module;
+			/** @type {any} */
+			let moduleMocha;
 
-		return undefined;
-	};
+			try {
+				moduleMocha = new Mocha({ ...moduleMochaOptions });
+			} catch (error) {
+				const described = describeError(error);
 
-	/**
-	 * @param {any} runnable
-	 * @returns {any | undefined}
-	 */
-	const recordFor = (runnable) => {
-		const file = fileOf(runnable);
-
-		if (!file) {
-			return undefined;
-		}
-
-		const direct = fileToRecord.get(fsKey(file));
-
-		if (direct) {
-			return direct;
-		}
-
-		const relative = toPosix(
-			path.relative(resolved.outDir, path.resolve(file)),
-		).replace(/\.js$/, "");
-
-		if (relative && !relative.startsWith("..")) {
-			return (
-				recordsById.get(`vs/${relative}`) ?? recordsById.get(relative)
-			);
-		}
-
-		return undefined;
-	};
-
-	for (const { record, file } of applicable) {
-		fileToRecord.set(fsKey(file), record);
-
-		try {
-			mocha.suite.emit(
-				Mocha.Suite.constants.EVENT_FILE_PRE_REQUIRE,
-				globalThis,
-				path.resolve(file),
-				mocha,
-			);
-			const loaded = await import(pathToFileURL(path.resolve(file)).href);
-			mocha.suite.emit(
-				Mocha.Suite.constants.EVENT_FILE_REQUIRE,
-				loaded,
-				path.resolve(file),
-				mocha,
-			);
-			mocha.suite.emit(
-				Mocha.Suite.constants.EVENT_FILE_POST_REQUIRE,
-				globalThis,
-				path.resolve(file),
-				mocha,
-			);
-		} catch (error) {
-			const described = describeError(error);
-			/** @type {Record<string, unknown>} */
-			const failure = {
-				message: described.message,
-				title: record.module,
-				type: "load",
-			};
-
-			if (described.stack) {
-				failure.stack = described.stack;
+				results.set(
+					moduleId,
+					makeModuleResult({
+						failures: [
+							{
+								message: `cannot configure Mocha: ${described.message}`,
+								title: moduleId,
+								type: "load",
+							},
+						],
+						kind: record.kind,
+						layer: record.layer,
+						module: moduleId,
+						state: "error",
+					}),
+				);
+				return null;
 			}
 
-			results.set(
-				record.module,
-				makeModuleResult({
-					failures: [failure],
-					kind: record.kind,
-					layer: record.layer,
-					module: record.module,
-					state: "error",
-				}),
-			);
-		}
-	}
+			const absoluteFile = path.resolve(file);
 
-	const failureCount = await new Promise((resolve) => {
-		let runner;
-
-		try {
-			runner = mocha.run((failures) => resolve(failures));
-		} catch (error) {
-			const described = describeError(error);
-			report.errors.push(`Mocha failed to start: ${described.message}`);
-			resolve(0);
-			return;
-		}
-
-		runner.on("pass", (test) => {
-			const record = recordFor(test);
-
-			if (!record) {
-				return;
-			}
-
-			const entry = ensureStats(record);
-			entry.passed++;
-			entry.durationMs +=
-				typeof test.duration === "number" && test.duration > 0
-					? test.duration
-					: 0;
-			passedTests.add(test);
-
-			if (includeTests) {
-				const item = {
-					durationMs: test.duration ?? 0,
-					state: "passed",
-					title: test.fullTitle(),
-				};
-				entry.tests.push(item);
-				entry.testEntries.set(test, item);
-			}
-		});
-
-		runner.on("pending", (test) => {
-			const record = recordFor(test);
-
-			if (!record) {
-				return;
-			}
-
-			const entry = ensureStats(record);
-			entry.pending++;
-
-			if (includeTests) {
-				const item = {
-					durationMs: 0,
-					state: "pending",
-					title: test.fullTitle(),
-				};
-				entry.tests.push(item);
-				entry.testEntries.set(test, item);
-			}
-		});
-
-		runner.on("fail", (runnable, error) => {
-			const described = describeError(error);
-			const title =
-				typeof runnable.fullTitle === "function"
-					? runnable.fullTitle()
-					: String(runnable.title ?? "unknown");
-			const record = recordFor(runnable);
-
-			if (!record) {
+			try {
+				// Upstream emits the module-relative id (no `.js`) as `file`; the
+				// TDD interface records it as `test.file`, which the snapshot
+				// helper splits into path segments under `<file root>/../src`.
+				moduleMocha.suite.emit(
+					Mocha.Suite.constants.EVENT_FILE_PRE_REQUIRE,
+					globalThis,
+					moduleId,
+					moduleMocha,
+				);
+				const loaded = await import(pathToFileURL(absoluteFile).href);
+				moduleMocha.suite.emit(
+					Mocha.Suite.constants.EVENT_FILE_REQUIRE,
+					loaded,
+					moduleId,
+					moduleMocha,
+				);
+				moduleMocha.suite.emit(
+					Mocha.Suite.constants.EVENT_FILE_POST_REQUIRE,
+					globalThis,
+					moduleId,
+					moduleMocha,
+				);
+			} catch (error) {
+				// Registration failed: record a load error and never run the
+				// module's partial suite (its TDD stack is already corrupted).
+				const described = describeError(error);
 				/** @type {Record<string, unknown>} */
 				const failure = {
 					message: described.message,
-					title,
-					type: runnable.type === "hook" ? "hook" : "test",
+					title: moduleId,
+					type: "load",
 				};
 
 				if (described.stack) {
 					failure.stack = described.stack;
 				}
 
-				report.errors.push(
-					`unattributed failure: ${title}: ${described.message}`,
+				results.set(
+					moduleId,
+					makeModuleResult({
+						failures: [failure],
+						kind: record.kind,
+						layer: record.layer,
+						module: moduleId,
+						state: "error",
+					}),
+				);
+				// A failing module may still have imported shared helper modules
+				// whose top-level root hooks must apply to the rest of the run.
+				collectRootHooks(moduleMocha);
+				return;
+			}
+
+			collectRootHooks(moduleMocha);
+			return { moduleMocha, record };
+		};
+
+		/**
+		 * Run one loaded module in its own Mocha instance. Every pass, pending
+		 * and fail event comes from this instance only, so stats reflect exactly
+		 * the tests registered by this module.
+		 *
+		 * @param {{ moduleMocha: any, record: any }} loadedModule
+		 */
+		const runLoadedModule = async ({ moduleMocha, record }) => {
+			const moduleId = record.module;
+
+			/** @type {{ passed: number, failed: number, pending: number, failures: Array<Record<string, unknown>>, tests: Array<{ title: string, state: string, durationMs: number }>, durationMs: number }} */
+			const entry = {
+				durationMs: 0,
+				failed: 0,
+				failures: [],
+				passed: 0,
+				pending: 0,
+				tests: [],
+			};
+			/** @type {WeakMap<object, { title: string, state: string, durationMs: number }>} */
+			const testEntries = new WeakMap();
+			/** @type {WeakSet<object>} */
+			const passedTests = new WeakSet();
+			/** @type {any} */
+			let runner;
+
+			try {
+				await new Promise((resolve, reject) => {
+					try {
+						runner = moduleMocha.run((failures) => resolve(failures));
+					} catch (error) {
+						reject(error);
+						return;
+					}
+
+					runner.on("pass", (test) => {
+						entry.passed++;
+						entry.durationMs +=
+							typeof test.duration === "number" && test.duration > 0
+								? test.duration
+								: 0;
+						passedTests.add(test);
+
+						if (includeTests) {
+							const item = {
+								durationMs: test.duration ?? 0,
+								state: "passed",
+								title: test.fullTitle(),
+							};
+							entry.tests.push(item);
+							testEntries.set(test, item);
+						}
+					});
+
+					runner.on("pending", (test) => {
+						entry.pending++;
+
+						if (includeTests) {
+							const item = {
+								durationMs: 0,
+								state: "pending",
+								title: test.fullTitle(),
+							};
+							entry.tests.push(item);
+							testEntries.set(test, item);
+						}
+					});
+
+					runner.on("fail", (runnable, error) => {
+						const described = describeError(error);
+						const title =
+							typeof runnable.fullTitle === "function"
+								? runnable.fullTitle()
+								: String(runnable.title ?? "unknown");
+
+						if (runnable.type === "test" && passedTests.has(runnable)) {
+							// A test that passed and then failed in teardown is
+							// reported both ways.
+							entry.passed = Math.max(0, entry.passed - 1);
+							passedTests.delete(runnable);
+						}
+
+						entry.failed++;
+
+						/** @type {Record<string, unknown>} */
+						const failure = {
+							message: described.message,
+							title,
+							type: runnable.type === "hook" ? "hook" : "test",
+						};
+
+						if (described.stack) {
+							failure.stack = described.stack;
+						}
+
+						entry.failures.push(failure);
+
+						if (includeTests && runnable.type === "test") {
+							const item = testEntries.get(runnable);
+
+							if (item) {
+								item.state = "failed";
+								item.durationMs =
+									runnable.duration ?? item.durationMs;
+							} else {
+								entry.tests.push({
+									durationMs: runnable.duration ?? 0,
+									state: "failed",
+									title,
+								});
+							}
+						}
+					});
+
+					runner.once("end", () => {
+						if (typeof runner.dispose === "function") {
+							runner.dispose();
+						}
+					});
+				});
+			} catch (error) {
+				const described = describeError(error);
+				/** @type {Record<string, unknown>} */
+				const failure = {
+					message: `Mocha failed to run module: ${described.message}`,
+					title: moduleId,
+					type: "load",
+				};
+
+				if (described.stack) {
+					failure.stack = described.stack;
+				}
+
+				results.set(
+					moduleId,
+					makeModuleResult({
+						failures: [failure],
+						kind: record.kind,
+						layer: record.layer,
+						module: moduleId,
+						state: "error",
+					}),
 				);
 				return;
 			}
 
-			const entry = ensureStats(record);
+			/** @type {string} */
+			let state;
+			/** @type {string | null} */
+			let reason = null;
 
-			if (runnable.type === "test" && passedTests.has(runnable)) {
-				// A test that passed and then failed in teardown is reported both ways.
-				entry.passed = Math.max(0, entry.passed - 1);
-				passedTests.delete(runnable);
-			}
-
-			entry.failed++;
-
-			/** @type {Record<string, unknown>} */
-			const failure = {
-				message: described.message,
-				title,
-				type: runnable.type === "hook" ? "hook" : "test",
-			};
-
-			if (described.stack) {
-				failure.stack = described.stack;
-			}
-
-			entry.failures.push(failure);
-
-			if (includeTests && runnable.type === "test") {
-				const item = entry.testEntries.get(runnable);
-
-				if (item) {
-					item.state = "failed";
-					item.durationMs = runnable.duration ?? item.durationMs;
+			if (entry.failed > 0) {
+				state = "failed";
+			} else if (entry.passed + entry.pending === 0) {
+				if (grep !== null) {
+					state = "filtered";
+					reason = `grep matched no tests in module (grep: ${grep})`;
 				} else {
-					entry.tests.push({
-						durationMs: runnable.duration ?? 0,
-						state: "failed",
-						title,
+					state = "empty";
+					entry.failures.push({
+						message: "module registered no tests",
+						title: moduleId,
+						type: "empty",
 					});
 				}
+			} else if (entry.passed === 0 && entry.pending > 0) {
+				state = "pending";
+			} else {
+				state = "passed";
 			}
-		});
-	});
 
-	process.removeListener("uncaughtException", onUncaught);
-	process.removeListener("unhandledRejection", onUnhandled);
-
-	for (const { record } of applicable) {
-		if (results.has(record.module)) {
-			// A load error already has a result; keep it even if the partially
-			// registered suite ran some tests.
-			continue;
-		}
-
-		const entry = stats.get(record.module) ?? {
-			durationMs: 0,
-			failed: 0,
-			failures: [],
-			passed: 0,
-			pending: 0,
-			testEntries: new WeakMap(),
-			tests: [],
+			results.set(
+				moduleId,
+				makeModuleResult({
+					durationMs: entry.durationMs,
+					failed: entry.failed,
+					failures: entry.failures,
+					kind: record.kind,
+					layer: record.layer,
+					module: moduleId,
+					passed: entry.passed,
+					pending: entry.pending,
+					reason,
+					state,
+					tests: includeTests ? entry.tests : undefined,
+				}),
+			);
 		};
 
-		/** @type {string} */
-		let state;
-		/** @type {string | null} */
-		let reason = null;
+		/** @type {Array<{ moduleMocha: any, record: any }>} */
+		const loadedModules = [];
 
-		if (entry.failed > 0) {
-			state = "failed";
-		} else if (entry.passed + entry.pending === 0) {
-			if (grep !== null) {
-				state = "filtered";
-				reason = `grep matched no tests in module (grep: ${grep})`;
-			} else {
-				state = "empty";
-				entry.failures.push({
-					message: "module registered no tests",
-					title: record.module,
-					type: "empty",
-				});
+		for (const { record, file } of applicable) {
+			const loadedModule = await loadModule(record, file);
+
+			if (loadedModule) {
+				loadedModules.push(loadedModule);
 			}
-		} else if (entry.passed === 0 && entry.pending > 0) {
-			state = "pending";
-		} else {
-			state = "passed";
 		}
 
-		results.set(
-			record.module,
-			makeModuleResult({
-				durationMs: entry.durationMs,
-				failed: entry.failed,
-				failures: entry.failures,
-				kind: record.kind,
-				layer: record.layer,
-				module: record.module,
-				passed: entry.passed,
-				pending: entry.pending,
-				reason,
-				state,
-				tests: includeTests ? entry.tests : undefined,
-			}),
-		);
+		// Re-apply the collected root hooks to every module's root suite in the
+		// order they were first registered while loading modules.
+		for (const { moduleMocha } of loadedModules) {
+			const root = moduleMocha.suite;
+
+			for (const [arrayName, method] of ROOT_HOOK_KINDS) {
+				root[arrayName] = [];
+
+				for (const hook of rootHooks.get(arrayName)) {
+					root[method](hook.title, hook.fn);
+				}
+			}
+		}
+
+		for (const loadedModule of loadedModules) {
+			await runLoadedModule(loadedModule);
+		}
+	} finally {
+		process.removeListener("uncaughtException", onUncaught);
+		process.removeListener("unhandledRejection", onUnhandled);
+		globals.cleanup?.();
 	}
 
 	assemble();
@@ -1066,15 +1612,6 @@ export async function runNodeLane(options) {
 		} else if (!hasFailingModule) {
 			report.errors.push("no tests were selected");
 		}
-	}
-
-	if (
-		failureCount > 0 &&
-		report.modules.every((module) => module.failed === 0)
-	) {
-		report.errors.push(
-			`Mocha reported ${failureCount} failure(s) that were not attributed to a module`,
-		);
 	}
 
 	finalizeReport(report);

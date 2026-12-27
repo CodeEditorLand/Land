@@ -16,7 +16,9 @@ pub fn Fn<T:DeserializeOwned>(
 		Active.with(|Cell| {
 			let Borrow = Cell.borrow();
 
-			let Write = Borrow.as_ref().unwrap();
+			let Some(Write) = Borrow.as_ref() else {
+				return Err(String::from("active transaction unavailable"));
+			};
 
 			if let Ok(Table) = Write.open_table(At) {
 				for Each in S!((Table.iter()) |> Text)? {

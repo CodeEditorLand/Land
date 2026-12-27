@@ -2,7 +2,7 @@
 
 impl super::Struct {
 	pub fn New(Name:&str) -> Self {
-		Self { Root: TestSupport::Scratch::Dir::Fn("build-binary", Name) }
+		Self { Root:TestSupport::Scratch::Dir::Fn("build-binary", Name) }
 	}
 }
 

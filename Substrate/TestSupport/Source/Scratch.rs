@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Declares `Dir` (a fresh directory), `File` (a fresh file path) and
-//!   `Clean` (best-effort removal).
+//! - Declares `Dir` (a fresh directory), `File` (a fresh file path) and `Clean`
+//!   (best-effort removal).
 //!
 //! ## Limits
 //!

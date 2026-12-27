@@ -8,7 +8,9 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<Option<Vec<u8>>, String> {
 		return Active.with(|Cell| {
 			let Borrow = Cell.borrow();
 
-			let Write = Borrow.as_ref().unwrap();
+			let Some(Write) = Borrow.as_ref() else {
+				return Err(String::from("active transaction unavailable"));
+			};
 
 			let Table = S!(Try(Write.open_table(
 				Tabular::Storage::Table::Foundation::Identity::Metadata::Const

@@ -9,4 +9,4 @@
 //! - Compile-time only; branches on it fold away on other targets.
 
 /// Whether the compile target is Windows.
-pub const Const: bool = cfg!(windows);
+pub const Const:bool = cfg!(windows);

@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(<Value>) -> serde_json::Value`: serialize `<Value>` to JSON text,
-//!   deserialize it back into the same type, re-serialize and assert both
-//!   JSON values are equal; return the canonical JSON value so callers can
-//!   assert wire keys with `Wire::Key`/`Wire::Absent`.
+//!   deserialize it back into the same type, re-serialize and assert both JSON
+//!   values are equal; return the canonical JSON value so callers can assert
+//!   wire keys with `Wire::Key`/`Wire::Absent`.
 //!
 //! ## Limits
 //!
@@ -15,7 +15,8 @@
 /// Serialize `Value`, deserialize it back and assert the canonical JSON is
 /// unchanged.
 pub fn Fn<T>(Value:&T) -> Value
-where T: Serialize + DeserializeOwned {
+where
+	T: Serialize + DeserializeOwned, {
 	let Text = serde_json::to_string(Value).expect("serialize");
 
 	let Parsed:T = serde_json::from_str(&Text).expect("deserialize");

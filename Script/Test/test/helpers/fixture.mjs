@@ -25,6 +25,7 @@ export const RUNNER = path.join(REPO_ROOT, "Script", "Test", "run.mjs");
  *   manifestText?: string,
  *   schema?: number,
  *   packageJson?: Record<string, unknown>,
+ *   sourceAssets?: Record<string, string>,
  * }} [options]
  */
 export function makeFixture(options = {}) {
@@ -54,6 +55,17 @@ export function makeFixture(options = {}) {
 			.replace(/^vs\//, "")
 			.replace(/\.(?:js|ts)$/, "");
 		const file = path.join(vsDir, ...relative.split("/")) + ".js";
+
+		fs.mkdirSync(path.dirname(file), { recursive: true });
+		fs.writeFileSync(file, source, "utf8");
+	}
+
+	// Optional upstream-like `src/` tree beside the compiled `vs/` tree, used
+	// by tests for the Node lane's fixture-root (snapshots / diffing fixtures).
+	for (const [relative, source] of Object.entries(
+		options.sourceAssets ?? {},
+	)) {
+		const file = path.join(root, "src", ...relative.split("/"));
 
 		fs.mkdirSync(path.dirname(file), { recursive: true });
 		fs.writeFileSync(file, source, "utf8");

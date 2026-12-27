@@ -15,7 +15,9 @@ pub fn Fn(
 		return Active.with(|Cell| {
 			let Borrow = Cell.borrow();
 
-			let Write = Borrow.as_ref().unwrap();
+			let Some(Write) = Borrow.as_ref() else {
+				return Err(String::from("active transaction unavailable"));
+			};
 
 			let mut Table = S!(Try(Write.open_table(
 				Tabular::Storage::Table::Foundation::Identity::Metadata::Const

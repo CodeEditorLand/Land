@@ -168,14 +168,27 @@ Tabular = { path = "Substrate/Tabular" }
 TestSupport = { path = "Substrate/TestSupport" }
 
 # --- Desktop shell (Tauri) ---------------------------------------------------
-tauri = { version = "=2.13.1", features = [
-	"wry",
-	"tray-icon",
-	"devtools",
-	"rustls-tls",
-	"compression",
-	"dynamic-acl",
-], default-features = false }
+# Land compiles the vendored Tauri with `default-features = false`. The
+# workspace entry deliberately carries NO features: features are additive
+# across the whole dependency graph, so every consumer that does not need a
+# capability must stay silent about it or it leaks back into Mountain's
+# release link. Mountain (the desktop host) declares the complete set it
+# needs; Common only names `tauri::Error` and needs none.
+#
+# Land-specific pruning (kept off the whole graph, see
+# .notes/build-matrix/inspections/tauri-dce-integration.md):
+# - `dynamic-acl`: Land never calls `Manager::add_capability`; with the
+#   feature off, release builds drop the embedded raw ACL manifests and the
+#   per-invoke authority mutex (`RuntimeAuthority` is immutable).
+# - `devtools`: Tauri gates devtools APIs on `any(debug_assertions,
+#   feature = "devtools")`; debug profiles keep DevTools via
+#   `debug_assertions`, release profiles never call `open_devtools`.
+# - `rustls-tls`: only reaches Tauri's mobile-only reqwest; desktop TLS is
+#   Land's own reqwest/rustls dependency.
+# - `global-api` (new, default-on upstream): `withGlobalTauri` is false in
+#   Land, so the `bundle.global.js` / plugin `api-iife.js` embedding lane is
+#   compiled out at build-script level.
+tauri = { version = "=2.13.1", default-features = false }
 
 tauri-plugin-dialog = { version = "=2.9.0" }
 tauri-plugin-fs = { version = "=2.8.0" }
@@ -247,12 +260,15 @@ uuid = { version = "1.29.3" }
 
 # --- Logging, tracing and telemetry ------------------------------------------
 env_logger = { version = "0.11.13" }
-log = { version = "0.4.35" }
+# `release_max_level_info`: release builds compile out `debug!`/`trace!`
+# format arguments and branches in every crate before formatting. Mountain's
+# release default level is Info; debug/test profiles keep full levels.
+log = { version = "0.4.35", features = ["release_max_level_info"] }
 metrics-exporter-prometheus = { version = "0.19.0" }
 opentelemetry = { version = "0.33.1", default-features = false }
 opentelemetry-otlp = { version = "0.33.1" }
 opentelemetry-semantic-conventions = { version = "0.33.1" }
-tracing = { version = "0.1.45" }
+tracing = { version = "0.1.45", features = ["release_max_level_info"] }
 tracing-appender = { version = "0.2.6" }
 tracing-opentelemetry = { version = "0.34.0" }
 tracing-subscriber = { version = "0.3.24" }

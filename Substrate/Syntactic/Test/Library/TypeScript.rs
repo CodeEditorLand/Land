@@ -20,3 +20,12 @@ pub mod emit_escapes_script_json_css_and_html;
 
 #[path = "TypeScript/source_edit_constructor_refuses_invalid_spans.rs"]
 pub mod source_edit_constructor_refuses_invalid_spans;
+
+#[path = "TypeScript/bind_replaces_placeholders_and_minifies.rs"]
+pub mod bind_replaces_placeholders_and_minifies;
+
+#[path = "TypeScript/minified_emit_compacts_and_round_trips.rs"]
+pub mod minified_emit_compacts_and_round_trips;
+
+#[path = "TypeScript/rewritten_output_parses_and_is_not_rewritten_twice.rs"]
+pub mod rewritten_output_parses_and_is_not_rewritten_twice;

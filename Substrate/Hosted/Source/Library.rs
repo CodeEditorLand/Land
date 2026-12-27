@@ -66,8 +66,8 @@
 //!   `main` used by the CLI binaries.
 //! - `Path` re-exports `Spatial::Path` (`Slash`, `Relative`, `Relative_Or`,
 //!   `Slug`, `Strip_Suffix`, `Module`, `Drive_End`, `Strip_Drive_Root`,
-//!   `Native`, `Ignore_Case`, `Fold_Case`) so every filesystem consumer shares one
-//!   path-normalisation and compile-time platform-policy owner.
+//!   `Native`, `Ignore_Case`, `Fold_Case`) so every filesystem consumer shares
+//!   one path-normalisation and compile-time platform-policy owner.
 //! - `Stdio` owns best-effort standard stream writes and flushes (`Stderr`,
 //!   `Stdout`, `Flush`, `Warn`) and the `BestEffort_Stderr!` /
 //!   `BestEffort_Stdout!` macros.
@@ -77,6 +77,9 @@
 //! - `Platform` owns compile-time target identity and host primitives (`Os`,
 //!   `Arch`, `Is_Windows`, `Is_MacOS`, `Is_Linux`, `Path_List_Separator`,
 //!   `Exe_Suffix`) so platform policy is read from one place.
+//! - `Time` owns wall-clock epoch readings (`Now_Seconds`, `Now_Millis`,
+//!   `Now_Micros`, `Now_Nanos`, `Unix_Millis`, `Unix_Nanos`) with one pre-epoch
+//!   fallback.
 //!
 //! ## Limits
 //!
@@ -147,6 +150,8 @@ pub mod Stdio;
 pub mod Provenance;
 
 pub mod Text;
+
+pub mod Time;
 
 pub mod URL;
 

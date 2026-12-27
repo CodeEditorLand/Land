@@ -23,7 +23,7 @@ fn Fn() {
 
 	assert_eq!(Provider_ID, "Tauri");
 
-	assert!(Expr.contains("__TAURI__"));
+	assert!(Expr.contains("__LAND_HOST__"));
 
 	let Error = Host::Dispersion::Override::Resolve::Fn(
 		"Host/Contract",

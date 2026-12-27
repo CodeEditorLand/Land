@@ -123,8 +123,9 @@ pub fn Fn_With(
 
 					let Outcome = super::Write(At, Text, Producer);
 
-					let mut Slots =
-						Results.lock().unwrap_or_else(|Each| Each.into_inner());
+					let mut Slots = Results
+						.lock()
+						.unwrap_or_else(Hosted::Poison::Recover::Fn);
 
 					Slots[Index] = Some(Outcome);
 				}
@@ -133,15 +134,28 @@ pub fn Fn_With(
 	});
 
 	let mut Slots =
-		Results.into_inner().unwrap_or_else(|Each| Each.into_inner());
+		Results.into_inner().unwrap_or_else(Hosted::Poison::Recover::Fn);
 
 	let mut Out:Vec<bool> = Vec::with_capacity(Jobs.len());
 
-	for Slot in Slots.drain(..) {
-		match Slot.expect("every emit job ran") {
-			Ok(Changed) => Out.push(Changed),
+	for (Index, Slot) in Slots.drain(..).enumerate() {
+		match Slot {
+			Some(Ok(Changed)) => Out.push(Changed),
 
-			Err(Why) => return Err(Why),
+			Some(Err(Why)) => return Err(Why),
+
+			None => {
+				return Err(crate::Contract::Error::Enum::Write {
+					Path:Jobs
+						.get(Index)
+						.map(|(At, ..)| At.display().to_string())
+						.unwrap_or_default(),
+
+					Source:String::from(
+						"emit worker finished without recording an outcome",
+					),
+				});
+			},
 		}
 	}
 

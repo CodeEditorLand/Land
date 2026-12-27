@@ -4,8 +4,8 @@
 //!
 //! - `Fn(<Legacy>, <Expected>) -> serde_json::Value`: deserialize the
 //!   legacy-spelled JSON value into `T`, assert its canonical JSON equals the
-//!   canonical JSON of `<Expected>` (a `serde(alias = ...)` guard), and
-//!   return the canonical JSON.
+//!   canonical JSON of `<Expected>` (a `serde(alias = ...)` guard), and return
+//!   the canonical JSON.
 //!
 //! ## Limits
 //!
@@ -14,7 +14,8 @@
 
 /// Deserialize `Legacy` and assert it decodes to the same value as `Expected`.
 pub fn Fn<T>(Legacy:Value, Expected:&T) -> Value
-where T: Serialize + DeserializeOwned {
+where
+	T: Serialize + DeserializeOwned, {
 	let Parsed:T =
 		serde_json::from_value(Legacy).expect("legacy spelling deserializes");
 

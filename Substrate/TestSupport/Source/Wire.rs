@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Declares `Key` (a required canonical wire key) and `Absent` (a legacy
-//!   wire key that must not be emitted).
+//! - Declares `Key` (a required canonical wire key) and `Absent` (a legacy wire
+//!   key that must not be emitted).
 //!
 //! ## Limits
 //!

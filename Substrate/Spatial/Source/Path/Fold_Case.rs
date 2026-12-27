@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Text>) -> Cow<'_, str>` MUST return the Unicode-lowercased text
-//!   when `Ignore_Case::Const` is `true` and borrow the input unchanged when
-//!   it is `false`.
+//! - `Fn(<Text>) -> Cow<'_, str>` MUST return the Unicode-lowercased text when
+//!   `Ignore_Case::Const` is `true` and borrow the input unchanged when it is
+//!   `false`.
 //!
 //! ## Limits
 //!

@@ -1555,7 +1555,12 @@ export function installOracle({
 	const manifest = oracleInstallManifest();
 	fs.mkdirSync(paths.installDir, { recursive: true });
 	writeJson(path.join(paths.installDir, "package.json"), manifest);
-	const args = ["install", "--ignore-workspace"];
+	const args = [
+		"install",
+		"--ignore-workspace",
+		"--allow-build=electron",
+		"--allow-build=@vscode/windows-ca-certs",
+	];
 	if (offline) {
 		args.push("--offline");
 	}
@@ -1590,6 +1595,31 @@ export function installOracle({
 		throw new OracleError(
 			`pnpm install exited with status ${result.status}`,
 		);
+	}
+	const electronBinary = electronBinaryPath(paths.installDir);
+	const electronInstaller = path.join(
+		paths.installDir,
+		"node_modules",
+		"electron",
+		"install.js",
+	);
+	if (!fs.existsSync(electronBinary) && fs.existsSync(electronInstaller)) {
+		const download = spawnSync(process.execPath, [electronInstaller], {
+			cwd: paths.installDir,
+			env: childEnv,
+			stdio: "inherit",
+			windowsHide: true,
+		});
+		if (download.error) {
+			throw new OracleError(
+				`Electron binary installer failed to start: ${download.error.message}`,
+			);
+		}
+		if (download.status !== 0) {
+			throw new OracleError(
+				`Electron binary installer exited with status ${download.status}`,
+			);
+		}
 	}
 	const install = inspectInstall(paths);
 	if (!install.ok) {
@@ -1768,9 +1798,7 @@ export function extractMochaJson(stdout) {
 		index !== -1;
 		index = text.indexOf("{", index + 1)
 	) {
-		if (/^\s*"stats"\s*:/.test(text.slice(index + 1, index + 60))) {
-			starts.push(index);
-		}
+		starts.push(index);
 	}
 	for (const start of starts.reverse()) {
 		let depth = 0;
@@ -2218,7 +2246,7 @@ function main(argv) {
 				0,
 			);
 			console.log(
-				`Electron oracle run: exit ${result.exitCode}; ${diff.modules.length} module(s), ${failures} failure(s); normalized report ${result.meta.normalizedReportPath}`,
+				`Electron oracle run: exit ${result.exitCode}; ${Object.keys(diff.modules).length} module(s), ${failures} failure(s); normalized report ${result.meta.normalizedReportPath}`,
 			);
 			return result.exitCode === 0 ? 0 : 1;
 		}

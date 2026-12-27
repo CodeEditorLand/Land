@@ -2,19 +2,35 @@
 
 /// Whether the pipe is currently emitting.
 pub fn Fn() -> bool {
-	match ENABLED.load(Ordering::Relaxed) {
-		1 => true,
+	let mut Current = ENABLED.load(Ordering::Relaxed);
 
-		0 => false,
+	if Current < 0 {
+		let Default = matches!(
+			R!(std::env::var("ConsoleTelemetry") |> Ok).as_deref(),
+			Some("on") | Some("true") | Some("1")
+		);
 
-		_ => {
-			match R!(std::env::var("ConsoleTelemetry") |> Ok).as_deref() {
-				Some("on") | Some("true") | Some("1") => true,
+		let New = match Default {
+			true => 1,
 
-				_ => false,
-			}
-		},
+			false => 0,
+		};
+
+		// Resolve the environment default once. A concurrent explicit `Set`
+		// wins; `compare_exchange` keeps this write from overwriting it.
+		Current = match ENABLED.compare_exchange(
+			-1,
+			New,
+			Ordering::Relaxed,
+			Ordering::Relaxed,
+		) {
+			Ok(_) => New,
+
+			Err(Actual) => Actual,
+		};
 	}
+
+	Current == 1
 }
 
 use std::{

@@ -220,9 +220,12 @@ fn Backoff_Doubles_Clamps_And_Saturates() {
 fn Hex_Decodes_And_Refuses_Malformed_Text() {
 	assert_eq!(Hex::Fn(&[0xDE, 0xAD, 0xBE, 0xEF]), "deadbeef");
 
-	assert_eq!(Hex::Decode::Fn("48656c6C6f").unwrap(), b"Hello");
+	assert_eq!(Hex::Decode::Fn("48656c6C6f").unwrap(), b"Hello".as_slice());
 
-	assert_eq!(Hex::Decode::Fn("48 65\n6c\t6c 6f").unwrap(), b"Hello");
+	assert_eq!(
+		Hex::Decode::Fn("48 65\n6c\t6c 6f").unwrap(),
+		b"Hello".as_slice()
+	);
 
 	assert_eq!(Hex::Decode::Fn("").unwrap(), Vec::<u8>::new());
 
