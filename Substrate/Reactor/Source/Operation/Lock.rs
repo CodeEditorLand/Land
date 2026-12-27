@@ -10,9 +10,36 @@
 //! - A helper only; it never panics on poisoning and adds no fairness guarantee
 //!   beyond the platform mutex.
 
-use std::sync::{Mutex, MutexGuard, PoisonError};
+use std::sync::{Mutex, MutexGuard};
 
-/// Lock `mutex`, recovering the guard if a holder panicked.
+/// Lock `mutex`, recovering the guard through `Hosted::Poison::Recover::Fn`
+/// if a holder panicked.
 pub(super) fn lock<T>(mutex:&Mutex<T>) -> MutexGuard<'_, T> {
-	mutex.lock().unwrap_or_else(PoisonError::into_inner)
+	mutex.lock().unwrap_or_else(Hosted::Poison::Recover::Fn)
+}
+
+#[cfg(test)]
+mod Tests {
+	use std::sync::{Arc, Mutex};
+
+	use super::lock;
+
+	#[test]
+	fn Poisoned_Mutex_Is_Recovered() {
+		let Value = Arc::new(Mutex::new(7u32));
+
+		let Clone = Value.clone();
+
+		let Worker = std::thread::spawn(move || {
+			let _Guard = Clone.lock().unwrap();
+
+			panic!("poison the mutex");
+		});
+
+		assert!(Worker.join().is_err());
+
+		assert!(Value.is_poisoned());
+
+		assert_eq!(*lock(Value.as_ref()), 7);
+	}
 }

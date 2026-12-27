@@ -26,6 +26,11 @@
 //!   externally completed), route one typed `Completion` to the proactor,
 //!   reject stale keys after slot reuse, reclaim slots and permits on
 //!   cancellation or handle drop, and count every lifecycle event.
+//! - Retry delays MUST come from `AttemptPolicy::backoff_for_attempt`; the
+//!   default keeps a fixed delay, and `Operation::RetryPolicy` /
+//!   `BestEffort::RetryPolicy` may opt into deterministic exponential backoff
+//!   computed by `Hosted::Backoff::Exponential::Fn`. Poisoned locks in this
+//!   crate MUST be recovered through `Hosted::Poison::Recover::Fn`.
 //! - `RequestSlab<T>` MUST reject stale keys after removal or slot reuse.
 //! - `Scratch` MUST allocate strings and copied slices from a reset-able arena
 //!   without `unsafe`.

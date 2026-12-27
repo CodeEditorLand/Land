@@ -1,33 +1,48 @@
-//! # Reactor::BestEffort::RetryPolicy: a bounded attempt budget with fixed backoff
+//! # Reactor::BestEffort::RetryPolicy: a bounded attempt budget with fixed or exponential backoff
 //!
 //! ## Contract
 //!
 //! - `MAX_ATTEMPTS` MUST be a finite constant (16).
-//! - `new(max_attempts)` / `with_backoff(max_attempts, backoff)` MUST clamp
+//! - `new(max_attempts)` / `with_backoff(max_attempts, backoff)` /
+//!   `with_exponential_backoff(max_attempts, base, maximum)` MUST clamp
 //!   `max_attempts` to `1..=MAX_ATTEMPTS`: zero becomes one and anything over
 //!   the maximum becomes `MAX_ATTEMPTS`.
 //! - `none()` MUST be a single attempt with no backoff; `Default` MUST equal
 //!   `none()`.
 //! - `max_attempts` MUST return the clamped bound; `backoff` MUST return the
-//!   fixed delay slept between attempts.
+//!   fixed delay (or the exponential base delay); `max_backoff` MUST return the
+//!   largest delay the policy can sleep.
+//! - `backoff_for_attempt(attempt)` MUST return the delay after the 1-based
+//!   failed `attempt`: the fixed `backoff` for a fixed policy, and
+//!   `Hosted::Backoff::Exponential::Fn(attempt - 1, base, maximum)` for an
+//!   exponential policy (the first retry waits `base`, then doubles, clamped to
+//!   `maximum`).
 //!
 //! ## Limits
 //!
-//! - One fixed delay per retry; no exponential growth, jitter or per-error
-//!   budgets.
+//! - Backoff is deterministic: no jitter and no randomness. Per-error budgets
+//!   belong to the caller.
 //! - A policy is a value type and never schedules work itself.
 
 /// The largest attempt budget any policy can hold.
 pub const MAX_ATTEMPTS:u32 = 16;
 
-/// A bounded attempt budget with an optional fixed backoff between attempts.
+/// A bounded attempt budget with a fixed or exponential backoff between
+/// attempts.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct RetryPolicy {
 	/// Clamped attempt bound, at least one.
 	max_attempts:u32,
 
-	/// Fixed delay slept between attempts.
+	/// Fixed delay, or the base delay for an exponential policy.
 	backoff:std::time::Duration,
+
+	/// Largest delay an exponential policy sleeps; equal to `backoff` for a
+	/// fixed policy.
+	max_backoff:std::time::Duration,
+
+	/// Whether the delay doubles from `backoff` up to `max_backoff`.
+	exponential:bool,
 }
 
 impl RetryPolicy {
@@ -38,6 +53,10 @@ impl RetryPolicy {
 			max_attempts:clamp_attempts(max_attempts),
 
 			backoff:std::time::Duration::ZERO,
+
+			max_backoff:std::time::Duration::ZERO,
+
+			exponential:false,
 		}
 	}
 
@@ -48,7 +67,32 @@ impl RetryPolicy {
 
 		backoff:std::time::Duration,
 	) -> Self {
-		Self { max_attempts:clamp_attempts(max_attempts), backoff }
+		Self {
+			max_attempts:clamp_attempts(max_attempts),
+			backoff,
+			max_backoff:backoff,
+			exponential:false,
+		}
+	}
+
+	/// Build a policy with a bounded attempt count and deterministic
+	/// exponential backoff: the delay after failed attempt `n` is
+	/// `base * 2^(n - 1)` clamped to `maximum` by
+	/// `Hosted::Backoff::Exponential::Fn`. A zero `base` or zero `maximum`
+	/// sleeps zero, and `base` at or above `maximum` sleeps `maximum`.
+	pub const fn with_exponential_backoff(
+		max_attempts:u32,
+
+		base:std::time::Duration,
+
+		maximum:std::time::Duration,
+	) -> Self {
+		Self {
+			max_attempts:clamp_attempts(max_attempts),
+			backoff:base,
+			max_backoff:maximum,
+			exponential:true,
+		}
 	}
 
 	/// A single attempt with no backoff.
@@ -57,8 +101,31 @@ impl RetryPolicy {
 	/// The clamped attempt bound.
 	pub const fn max_attempts(&self) -> u32 { self.max_attempts }
 
-	/// The fixed delay slept between attempts.
+	/// The fixed delay slept between attempts, or the exponential base delay.
 	pub const fn backoff(&self) -> std::time::Duration { self.backoff }
+
+	/// The largest delay the policy can sleep between attempts.
+	pub const fn max_backoff(&self) -> std::time::Duration { self.max_backoff }
+
+	/// The delay slept before retrying after the given 1-based failed attempt.
+	///
+	/// Fixed policies return [`backoff`](Self::backoff) for every attempt.
+	/// Exponential policies delegate to `Hosted::Backoff::Exponential::Fn`
+	/// with exponent `attempt - 1`, so the first retry waits the base delay,
+	/// then the delay doubles until it reaches
+	/// [`max_backoff`](Self::max_backoff). The computation is total and
+	/// deterministic (no jitter).
+	pub fn backoff_for_attempt(&self, attempt:u32) -> std::time::Duration {
+		if self.exponential {
+			Hosted::Backoff::Exponential::Fn(
+				attempt.saturating_sub(1),
+				self.backoff,
+				self.max_backoff,
+			)
+		} else {
+			self.backoff
+		}
+	}
 }
 
 impl Default for RetryPolicy {

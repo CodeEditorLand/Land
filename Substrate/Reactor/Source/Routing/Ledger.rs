@@ -81,9 +81,10 @@ impl Ledger {
 		}
 	}
 
-	/// Lock state, recovering a poisoned guard.
+	/// Lock state, recovering a poisoned guard through
+	/// `Hosted::Poison::Recover::Fn`.
 	fn lock(&self) -> std::sync::MutexGuard<'_, State> {
-		self.inner.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+		self.inner.lock().unwrap_or_else(Hosted::Poison::Recover::Fn)
 	}
 
 	/// Fixed maximum number of retained surfaces.
@@ -202,5 +203,47 @@ impl Ledger {
 
 			surfaces,
 		}
+	}
+}
+
+#[cfg(test)]
+mod Tests {
+	use super::*;
+	use crate::Routing::{Fidelity, Route};
+
+	#[test]
+	fn Poisoned_Ledger_Lock_Is_Recovered() {
+		let Ledger = Ledger::new(4);
+
+		let Poisoned =
+			std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+				let _Guard = Ledger.lock();
+
+				panic!("poison the ledger");
+			}));
+
+		assert!(Poisoned.is_err());
+
+		assert!(Ledger.inner.is_poisoned());
+
+		Ledger.record(&Observation::new(
+			"surface:poisoned",
+			Route::Native,
+			"native:poisoned",
+			Fidelity::Exact,
+			ResultKind::Delivered,
+		));
+
+		assert_eq!(Ledger.total(), 1);
+
+		assert_eq!(Ledger.len(), 1);
+
+		let Report = Ledger.report();
+
+		assert_eq!(Report.total, 1);
+
+		assert_eq!(Report.delivered, 1);
+
+		assert_eq!(Report.surfaces[0].0, "surface:poisoned");
 	}
 }

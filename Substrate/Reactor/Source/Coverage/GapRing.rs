@@ -88,9 +88,10 @@ impl GapRing {
 		}
 	}
 
-	/// Lock the state, recovering the guard if a previous holder panicked.
+	/// Lock the state, recovering the guard through
+	/// `Hosted::Poison::Recover::Fn` if a previous holder panicked.
 	fn lock(&self) -> std::sync::MutexGuard<'_, GapState> {
-		self.inner.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+		self.inner.lock().unwrap_or_else(Hosted::Poison::Recover::Fn)
 	}
 
 	/// The fixed maximum number of retained distinct methods.
@@ -219,5 +220,43 @@ impl Clone for GapRing {
 				evicted:state.evicted,
 			}),
 		}
+	}
+}
+
+#[cfg(test)]
+mod Tests {
+	use super::*;
+
+	#[test]
+	fn Poisoned_Gap_Ring_Lock_Is_Recovered() {
+		let Ring = GapRing::new(4);
+
+		let Poisoned =
+			std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+				let _Guard = Ring.lock();
+
+				panic!("poison the gap ring");
+			}));
+
+		assert!(Poisoned.is_err());
+
+		assert!(Ring.inner.is_poisoned());
+
+		assert_eq!(
+			Ring.record("poisoned:method", Decision::Delegate, "Recovered"),
+			1
+		);
+
+		assert_eq!(Ring.total(), 1);
+
+		assert_eq!(Ring.len(), 1);
+
+		assert_eq!(Ring.count("poisoned:method"), 1);
+
+		assert_eq!(Ring.route("poisoned:method"), Some(Decision::Delegate));
+
+		assert_eq!(Ring.reason("poisoned:method"), Some("Recovered"));
+
+		assert_eq!(Ring.entries().len(), 1);
 	}
 }

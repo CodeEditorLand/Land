@@ -547,7 +547,7 @@ The `package.json` scripts coordinate the `TypeScript` build:
 | `Test`           | `turbo run test --framework-inference=false --filter=@codeeditorland/*`       |
 | `TypeCheck`      | `turbo run type-check --framework-inference=false --filter=@codeeditorland/*` |
 | `Update`         | `cargo run -p Maintain -- Update`                                             |
-| `Watch`          | `node Script/Watch.mjs`                                                       |
+| `Watch`          | `cargo run -q -p Maintain -- Watch`                                           |
 
 ### [Rest][Rest] ⛱️ Compile / Bundle ([Cocoon][Cocoon] 🦋, [Wind][Wind] 🍃, [Worker][Worker] 🍩) 📦
 

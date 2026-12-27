@@ -9,8 +9,8 @@
 //!   unbounded.
 //! - `Attempt::run` / `Attempt::run_with` MUST stop after the policy's attempt
 //!   bound, retry only errors classified as retryable, sleep the fixed backoff
-//!   between attempts, and return the outcome plus the attempt count; it MUST
-//!   NOT panic.
+//!   (or deterministic exponential delay when configured) between attempts, and
+//!   return the outcome plus the attempt count; it MUST NOT panic.
 //! - `Skip::guard` / `Skip::filter` MUST turn a false condition or predicate
 //!   into `Skipped` with the reason and pass a true one through as `Delivered`.
 //! - `Metrics` MUST count attempts and each outcome category with saturating
@@ -18,8 +18,10 @@
 //!
 //! ## Limits
 //!
-//! - In-process only; no persistence, jitter or exponential backoff.
-//! - `RetryPolicy` uses one fixed backoff delay between every pair of attempts.
+//! - In-process only; no persistence or jitter. Exponential backoff is
+//!   deterministic and capped by `RetryPolicy`'s maximum delay.
+//! - `RetryPolicy` sleeps either one fixed delay or `base * 2^(n - 1)` capped
+//!   at `maximum` after failed attempt `n`.
 //! - `Skip` is a pure decision; callers decide what a skipped item means for
 //!   their domain.
 //! - `Outcome` is a value vocabulary; it does not schedule or deliver anything

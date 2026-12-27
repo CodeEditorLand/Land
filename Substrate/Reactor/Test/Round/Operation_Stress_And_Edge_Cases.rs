@@ -6,8 +6,8 @@
 //!   leaking its slot, permit or caller reply, in unwinding builds.
 //! - A zero timeout MUST never poll the future; cancellation already signalled
 //!   before the zero timeout MUST win as `Cancelled`.
-//! - A huge retry backoff MUST be interruptible by cancellation and reclaim the
-//!   in-flight permit.
+//! - A huge retry backoff (fixed or exponential) MUST be interruptible by
+//!   cancellation and reclaim the in-flight permit.
 //! - Concurrent submits MUST respect the permit bound and settle once; racing
 //!   `cancel` and `complete` on the same key MUST deliver exactly one
 //!   settlement and one completion per key.
@@ -253,74 +253,82 @@ fn Cancellation_Signalled_Before_Zero_Timeout_Settles_Cancelled() {
 
 #[test]
 fn Huge_Backoff_Is_Interruptible_By_Cancellation() {
-	runtime().block_on(async {
-		let (operations, mut events, task) = forward::<u32, String>(16, 1);
+	for Policy in [
+		RetryPolicy::with_backoff(16, Duration::MAX),
+		RetryPolicy::with_exponential_backoff(16, Duration::MAX, Duration::MAX),
+	] {
+		runtime().block_on(async {
+			let (operations, mut events, task) = forward::<u32, String>(16, 1);
 
-		let attempts = Arc::new(AtomicU32::new(0));
+			let attempts = Arc::new(AtomicU32::new(0));
 
-		let counter = attempts.clone();
+			let counter = attempts.clone();
 
-		let handle = operations
-			.submit_with(
-				move |_attempt| {
-					let counter = counter.clone();
+			let handle = operations
+				.submit_with(
+					move |_attempt| {
+						let counter = counter.clone();
 
-					async move {
-						counter.fetch_add(1, Ordering::Relaxed);
+						async move {
+							counter.fetch_add(1, Ordering::Relaxed);
 
-						Err::<u32, String>("retry me".to_owned())
-					}
-				},
-				RetryPolicy::with_backoff(16, Duration::MAX),
-				None,
+							Err::<u32, String>("retry me".to_owned())
+						}
+					},
+					Policy,
+					None,
+				)
+				.await
+				.unwrap();
+
+			let key = handle.key();
+
+			eventually(|| operations.metrics().retries == 1).await;
+
+			assert_eq!(attempts.load(Ordering::Relaxed), 1);
+
+			assert!(operations.cancel(key).await);
+
+			assert_eq!(handle.wait().await, Err(OperationError::Cancelled));
+
+			assert_eq!(next(&mut events).await, (key, Outcome::Cancelled));
+
+			assert_eq!(attempts.load(Ordering::Relaxed), 1);
+
+			eventually(|| operations.in_flight() == 0).await;
+
+			let snapshot = operations.metrics();
+
+			assert_eq!(snapshot.timed_out, 0);
+
+			assert_eq!(snapshot.failed, 0);
+
+			assert_eq!(snapshot.active, 0);
+
+			assert_eq!(snapshot.stale_completions, 0);
+
+			let after = tokio::time::timeout(
+				Duration::from_secs(5),
+				operations.submit(async { Ok::<u32, String>(3) }),
 			)
 			.await
+			.expect("permit reclaimed after cancelling a huge backoff")
 			.unwrap();
 
-		let key = handle.key();
+			let after_key = after.key();
 
-		eventually(|| operations.metrics().retries == 1).await;
+			assert_eq!(after.wait().await, Ok(3));
 
-		assert_eq!(attempts.load(Ordering::Relaxed), 1);
+			assert_eq!(
+				next(&mut events).await,
+				(after_key, Outcome::Completed(3))
+			);
 
-		assert!(operations.cancel(key).await);
+			drop(operations);
 
-		assert_eq!(handle.wait().await, Err(OperationError::Cancelled));
-
-		assert_eq!(next(&mut events).await, (key, Outcome::Cancelled));
-
-		assert_eq!(attempts.load(Ordering::Relaxed), 1);
-
-		eventually(|| operations.in_flight() == 0).await;
-
-		let snapshot = operations.metrics();
-
-		assert_eq!(snapshot.timed_out, 0);
-
-		assert_eq!(snapshot.failed, 0);
-
-		assert_eq!(snapshot.active, 0);
-
-		assert_eq!(snapshot.stale_completions, 0);
-
-		let after = tokio::time::timeout(
-			Duration::from_secs(5),
-			operations.submit(async { Ok::<u32, String>(3) }),
-		)
-		.await
-		.expect("permit reclaimed after cancelling a huge backoff")
-		.unwrap();
-
-		let after_key = after.key();
-
-		assert_eq!(after.wait().await, Ok(3));
-
-		assert_eq!(next(&mut events).await, (after_key, Outcome::Completed(3)));
-
-		drop(operations);
-
-		task.await.unwrap();
-	});
+			task.await.unwrap();
+		});
+	}
 }
 
 #[test]

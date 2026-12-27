@@ -45,7 +45,7 @@
 		"Prune:CargoIncremental": "cargo run -q -p Maintain -- Tools PruneIncremental",
 		"Run": "turbo run Run --framework-inference=false",
 		"ServiceGraphCheck": "cargo run -q -p Maintain -- ServiceGraph",
-		"Watch": "node Script/Watch.mjs",
+		"Watch": "cargo run -q -p Maintain -- Watch",
 		"Test": "turbo run test --framework-inference=false --filter=@codeeditorland/*",
 		"Test:Oracle:Electron": "node Script/Test/ElectronOracle.mjs",
 		"Test:Upstream": "node Script/Test/run.mjs",

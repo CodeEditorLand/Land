@@ -29,9 +29,10 @@
 //!   cancellation so the pending slot and permit are reclaimed; `detach`
 //!   disarms the handle and lets the operation finish for the proactor.
 //! - `submit_with` / `try_submit_with` MUST retry a failed attempt up to the
-//!   policy's attempt bound, sleeping its backoff between attempts, and MUST
-//!   stop early when the policy declines the error. A best-effort policy
-//!   settles exhausted retries as `Degraded`, otherwise as `Failed`.
+//!   policy's attempt bound, sleeping `AttemptPolicy::backoff_for_attempt`
+//!   after each failed attempt, and MUST stop early when the policy declines
+//!   the error. A best-effort policy settles exhausted retries as `Degraded`,
+//!   otherwise as `Failed`.
 //! - Completion order MUST follow settlement order into the mailbox; the
 //!   proactor receives them through the existing FIFO, batch-of-64
 //!   `Actor::Proactor` runner and emits events to its sink in order.
@@ -71,15 +72,20 @@
 //! - `RetryPolicy` retries every error. Error classification (for example
 //!   `BestEffort::Retryable`) plugs in by implementing `AttemptPolicy<E>` on a
 //!   caller-owned policy type; `Reactor::BestEffort` is not imported here.
+//!   `RetryPolicy` offers a fixed delay or deterministic exponential backoff
+//!   (`with_exponential_backoff`, bounded by `MAX_ATTEMPTS` and a maximum
+//!   delay).
 //!
 //! ## BestEffort seam
 //!
 //! `Reactor::BestEffort` can plug into this runtime without editing either
 //! module: implement `AttemptPolicy<E>` for an adapter (or directly for a
-//! local policy) where `max_attempts` / `backoff` delegate to
-//! `BestEffort::RetryPolicy`, `should_retry` delegates to
+//! local policy) where `max_attempts` / `backoff` / `backoff_for_attempt`
+//! delegate to `BestEffort::RetryPolicy`, `should_retry` delegates to
 //! `BestEffort::Retryable::is_retryable`, and `is_best_effort` selects
-//! `Degraded` on exhaustion. Alternatively a factory passed to `submit_with`
+//! `Degraded` on exhaustion. An adapter that only delegates `backoff` keeps
+//! the fixed delay; forward `backoff_for_attempt` to preserve an exponential
+//! schedule. Alternatively a factory passed to `submit_with`
 //! may await `BestEffort::Attempt::run` itself and map its `Attempted` result
 //! into `Result<T, E>`; the runtime then owns admission, cancellation,
 //! timeout, metrics and completion routing.

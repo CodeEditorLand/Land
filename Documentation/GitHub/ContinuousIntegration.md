@@ -356,7 +356,10 @@ matrix.
   TS/Node toolchain; they are outside the validation-gate job.
 - **NLS and pruning tools.** `Maintain Tools Nls` needs a compiled Rest bundle
   (the `nls` validator reports an info skip without one);
-  `Maintain Tools PruneIncremental` is a cache utility, not a gate.
+  `Maintain Clean` (canonical target cache cleanup: `Incremental`, `Temp`,
+  `Cache` or `All`, dry run by default, `--Apply` to delete) and its
+  compatibility entry point `Maintain Tools PruneIncremental` are cache
+  utilities, not gates.
 - **Codegen check verb.** `Maintain Codegen --Check` is not wired as a
   standalone step yet; add it to the freshness steps once its contract is
   verified. (`Maintain Facts --Check` is wired above.)

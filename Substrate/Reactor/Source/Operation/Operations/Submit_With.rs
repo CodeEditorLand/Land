@@ -6,8 +6,9 @@
 //!   then call `factory(attempt)` (1-based attempt number) for each attempt the
 //!   policy allows.
 //! - A failed attempt MUST be retried only while attempts remain and
-//!   `policy.should_retry(&error)` is true; the policy's backoff is slept
-//!   between attempts, and the optional `timeout` bounds the whole sequence.
+//!   `policy.should_retry(&error)` is true;
+//!   `policy.backoff_for_attempt(attempt)` is slept after each failed attempt,
+//!   and the optional `timeout` bounds the whole sequence.
 //! - Exhausted retries MUST settle `Degraded(error)` when the policy is
 //!   best-effort, otherwise `Failed(error)`.
 //! - On overload or closed mailbox the factory MUST be returned unstarted.

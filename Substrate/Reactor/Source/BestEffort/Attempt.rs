@@ -14,8 +14,9 @@
 //!   when the attempt bound is reached, returning `Attempted { outcome: Failed
 //!   { error: error.to_string(), attempts }, attempts, last_error: Some(error)
 //!   }`.
-//! - Between two attempts it MUST sleep the policy's fixed backoff once; a zero
-//!   backoff MUST NOT sleep.
+//! - Between two attempts it MUST sleep the policy's `backoff_for_attempt`
+//!   delay for the failed 1-based attempt once (fixed by default, exponential
+//!   when configured); a zero delay MUST NOT sleep.
 //! - The helper itself MUST NOT panic, unwrap or loop without a bound.
 //!
 //! ## Limits
@@ -80,7 +81,7 @@ impl Attempt {
 						attempt < max_attempts && is_retryable(&error);
 
 					if can_retry {
-						let backoff = policy.backoff();
+						let backoff = policy.backoff_for_attempt(attempt);
 
 						if !backoff.is_zero() {
 							tokio::time::sleep(backoff).await;

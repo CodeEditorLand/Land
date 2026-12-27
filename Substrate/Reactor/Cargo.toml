@@ -19,6 +19,9 @@ name = "Reactor"
 path = "Source/Library.rs"
 
 [dependencies]
+# --- Workspace crates ---
+Hosted = { workspace = true }
+
 # --- Allocator, index and runtime ---
 bbtree = { workspace = true }
 bumpalo = { workspace = true }

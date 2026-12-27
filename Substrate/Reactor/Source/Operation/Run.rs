@@ -10,8 +10,10 @@
 //!   so an already-expired deadline never polls the future; if cancellation was
 //!   already signalled first it MUST settle `Cancelled` instead.
 //! - A failed attempt MUST be retried only while attempts remain and the
-//!   policy's `should_retry` accepts the error; the backoff sleep MUST itself
-//!   be interruptible by cancellation and the deadline.
+//!   policy's `should_retry` accepts the error; the sleep uses
+//!   `policy.backoff_for_attempt(attempt)` (fixed by default, exponential when
+//!   configured) and MUST itself be interruptible by cancellation and the
+//!   deadline.
 //! - A panicking factory or attempt future MUST be contained at the attempt
 //!   boundary and settle as `Cancelled` (the runtime has no error value `E` for
 //!   a `Failed` outcome), so a panic cannot leak a slot, permit or reply.
@@ -31,7 +33,8 @@
 //!   panicking attempt aborts the process instead of settling.
 //! - Only the attempt factory and future are contained; a panic inside a
 //!   caller-provided `AttemptPolicy` method (`max_attempts`, `should_retry`,
-//!   `backoff`, `is_best_effort`) still unwinds the operation task.
+//!   `backoff`, `backoff_for_attempt`, `is_best_effort`) still unwinds the
+//!   operation task.
 //! - Each attempt future is boxed once so it can be polled through
 //!   `catch_unwind` without unsafe pin projection.
 
@@ -153,7 +156,7 @@ pub(super) async fn run<T, E, F, Fut, P>(
 
 				inner.metrics.retries.fetch_add(1, Ordering::Relaxed);
 
-				let backoff = policy.backoff();
+				let backoff = policy.backoff_for_attempt(attempt);
 
 				if !backoff.is_zero() {
 					if let Some(outcome) = tokio::select! {

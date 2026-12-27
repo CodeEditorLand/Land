@@ -367,6 +367,35 @@ function stagedRootFor(outRoot) {
 }
 
 /**
+ * Run `fn` with `process.cwd()` temporarily set to `directory`, always
+ * restoring the previous working directory in `finally` (including when the
+ * module throws during load, a test fails, or the watchdog aborts).
+ * Upstream Node tests run from the repository root and use
+ * `join(process.cwd(), 'src')` / `'build'` as grant roots; the fixture root is
+ * the prepared repo-shaped root that exposes `src/`, `build/`, `resources/`
+ * and `out/`.
+ *
+ * @template T
+ * @param {string | null | undefined} directory
+ * @param {() => Promise<T> | T} fn
+ * @returns {Promise<T>}
+ */
+export async function withWorkingDirectory(directory, fn) {
+	if (typeof directory !== "string" || directory.length === 0) {
+		return await fn();
+	}
+
+	const previous = process.cwd();
+	process.chdir(directory);
+
+	try {
+		return await fn();
+	} finally {
+		process.chdir(previous);
+	}
+}
+
+/**
  * Read the optional Rest `Test::Stage::Runtime` companion
  * `<Target>/test-runtime.json`. Returns `null` when absent or unusable so old
  * staged trees keep working unchanged.
@@ -807,6 +836,8 @@ export function installTestRuntimeResolver({
  * - `src/vs/...` -> read-only links to the upstream source tree; the
  *   diffing fixtures directory is copied fresh for this run, and curated
  *   `<Target>/src` fixture files from `test-runtime.json` are overlaid onto it
+ * - `.build/` -> writable scratch directory (upstream tests create temporary
+ *   fixtures under `join(process.cwd(), '.build', ...)`)
  * - `.overlay/` -> scratch for `__*InTests` writes under `src`
  *
  * @param {{ repoRoot: string, outRoot: string, outDir: string }} options
@@ -930,6 +961,10 @@ export function prepareFixtureRoot({ repoRoot, outRoot, outDir }) {
 			: 0;
 
 		const overlayDir = path.join(root, ".overlay");
+		// Tests run with cwd at this fixture root and create temporary fixtures
+		// under `join(process.cwd(), '.build', ...)`. Keep that writable scratch
+		// local to the throwaway root instead of mutating the Land repository.
+		fs.mkdirSync(path.join(root, ".build"), { recursive: true });
 		const fileRootUrl = pathToFileURL(runOutRoot).href.endsWith("/")
 			? pathToFileURL(runOutRoot).href
 			: `${pathToFileURL(runOutRoot).href}/`;
@@ -1621,6 +1656,9 @@ export async function runNodeLane(options) {
 	installNodeGlobals(globals);
 
 	const stagedRoot = stagedRootFor(resolved.outRoot);
+	/** Upstream tests use process.cwd() as the repo root; the fixture root is
+	 * the prepared repo-shaped root with src/build/resources/out. */
+	const fixtureRoot = globals.fixture?.root ?? null;
 	const runtime = readTestRuntime(stagedRoot);
 	const runtimeModulesDir = runtime
 		? path.resolve(
@@ -1840,7 +1878,9 @@ export async function runNodeLane(options) {
 					record.module,
 					quarantineMocha,
 				);
-				const loaded = await import(pathToFileURL(path.resolve(file)).href);
+				const loaded = await withWorkingDirectory(fixtureRoot, () =>
+					import(pathToFileURL(path.resolve(file)).href),
+				);
 				quarantineMocha.suite.emit(
 					Mocha.Suite.constants.EVENT_FILE_REQUIRE,
 					loaded,
@@ -2325,7 +2365,9 @@ export async function runNodeLane(options) {
 		const loadedModules = [];
 
 		for (const { record, file } of applicable) {
-			const loadedModule = await loadModule(record, file);
+			const loadedModule = await withWorkingDirectory(fixtureRoot, () =>
+				loadModule(record, file),
+			);
 
 			if (loadedModule) {
 				loadedModules.push(loadedModule);
@@ -2347,7 +2389,9 @@ export async function runNodeLane(options) {
 		}
 
 		for (const loadedModule of loadedModules) {
-			await runLoadedModule(loadedModule);
+			await withWorkingDirectory(fixtureRoot, () =>
+				runLoadedModule(loadedModule),
+			);
 		}
 	} finally {
 		runtimeResolver?.deregister?.();
