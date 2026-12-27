@@ -31,3 +31,6 @@ pub mod Same_Accepts_Exact_And_Plural_Pairs;
 
 #[path = "Token/Key_Drops_Provider_Prefix_And_Keeps_Alphanumerics.rs"]
 pub mod Key_Drops_Provider_Prefix_And_Keeps_Alphanumerics;
+
+#[path = "Token/Pascal_Canonicalises_Acronym_Words.rs"]
+pub mod Pascal_Canonicalises_Acronym_Words;
