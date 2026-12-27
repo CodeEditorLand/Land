@@ -30,3 +30,6 @@ Pulse = { workspace = true }
 # --- External crates ---
 rand = { workspace = true }
 serde_json = { workspace = true }
+
+[dev-dependencies]
+TestSupport = { workspace = true }

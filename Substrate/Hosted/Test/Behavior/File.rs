@@ -7,6 +7,9 @@
 //!   original path when canonicalisation fails.
 //! - `Canonical_Keeps_Reserved_Verbatim_Path`: `File::Canonical::Fn` MUST keep
 //!   the verbatim prefix on a reserved multi-dot device name.
+//! - `WriteAtomic_Replaces_And_Reports_Errors`: `File::WriteAtomic::Fn` MUST
+//!   create missing parents, replace an existing target, leave no temporary
+//!   sibling behind and report a blocked parent as an error naming the path.
 //!
 //! ## Limits
 //!
@@ -17,3 +20,6 @@ pub mod Canonical_Drops_Windows_Verbatim_Prefix;
 
 #[path = "File/Canonical_Keeps_Reserved_Verbatim_Path.rs"]
 pub mod Canonical_Keeps_Reserved_Verbatim_Path;
+
+#[path = "File/WriteAtomic_Replaces_And_Reports_Errors.rs"]
+pub mod WriteAtomic_Replaces_And_Reports_Errors;

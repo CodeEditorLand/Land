@@ -20,9 +20,10 @@
 //!   summary reader.
 //! - Declares `Traverse` (the shared OXC visitor re-export), `Rewrite` (parse
 //!   once, locate AST nodes through OXC, collect drift-proof span edits and
-//!   apply them through `Text::Patch`) and `Emit` (OXC/serde_json/lightningcss
-//!   emission for strings, expressions, programs, JSON, CSS string literals and
-//!   HTML).
+//!   apply them through `Text::Patch`), `Bind` (the one OXC JSON-literal
+//!   binding pass for build-time compiled scripts) and `Emit`
+//!   (OXC/serde_json/lightningcss emission for strings, expressions, programs,
+//!   JSON, CSS string literals and HTML).
 //!
 //! ## Limits
 //!
@@ -31,6 +32,8 @@
 //!   over the same OXC parser.
 //! - `Rewrite` is the span-preserving edit shape; `Emit` is the emission shape.
 //!   Neither resolves modules or writes files.
+
+pub mod Bind;
 
 pub mod Emit;
 

@@ -1,12 +1,7 @@
 //! # Tabular::Test::Open::Support::Scratch
 
 pub fn Fn(Name:&str) -> std::path::PathBuf {
-	let At = std::env::temp_dir()
-		.join(format!("TabularOpen-{Name}-{}.redb", std::process::id()));
-
-	let _ = std::fs::remove_file(&At);
-
-	At
+	TestSupport::Scratch::File::Fn("TabularOpen", Name, "redb")
 }
 
 use redb::{ReadableDatabase, ReadableTable};

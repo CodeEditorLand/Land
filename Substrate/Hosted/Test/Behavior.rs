@@ -16,6 +16,13 @@
 //!   MUST still fall back to the original path when canonicalisation fails.
 //! - `File::Canonical::Fn` MUST keep a Windows verbatim prefix on a reserved
 //!   multi-dot device name (`CON.tar.gz`).
+//! - `File::WriteAtomic::Fn` MUST create missing parents, replace an existing
+//!   target, leave no temporary sibling behind and report a blocked parent as
+//!   an error naming the path.
+//! - `URL::From_Path` MUST render a canonical `file:///` URL and `URL::Scheme`
+//!   MUST fold an upper-case scheme while refusing a drive.
+//! - `URL::Build_Reference` MUST emit `//` only for a non-empty authority or
+//!   the `file` scheme.
 //!
 //! ## Limits
 //!
@@ -42,5 +49,8 @@ pub mod Markdown;
 
 #[path = "Behavior/Text.rs"]
 pub mod Text;
+
+#[path = "Behavior/URL.rs"]
+pub mod URL;
 
 mod Support;

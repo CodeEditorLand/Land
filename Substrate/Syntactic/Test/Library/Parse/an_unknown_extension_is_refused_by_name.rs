@@ -2,14 +2,13 @@
 
 #[test]
 fn Fn() {
-	let At =
-		std::env::temp_dir().join(format!("syntax-{}.zzz", std::process::id()));
+	let At = TestSupport::Scratch::File::Fn("syntax", "unknown", "zzz");
 
 	std::fs::write(&At, "whatever").expect("write");
 
 	let Fault = Syntactic::Fn::Fn(Path::new(&At)).unwrap_err();
 
-	let _ = std::fs::remove_file(&At);
+	TestSupport::Scratch::Clean::Fn(&At);
 
 	assert_eq!(Fault, Syntactic::Fault::Enum::Unknown(String::from("zzz")));
 }

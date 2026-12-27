@@ -6,13 +6,25 @@
 //!   `FilesAnySkipping`, `FilesAnyResult`, `Entries`, `Directories`).
 //! - `File` owns file reads, writes, copies and directory setup (leaves `Read`,
 //!   `ReadOptional`, `Bytes`, `Write`, `WriteChanged`, `WriteChangedBytes`,
-//!   `Ensure`, `Clear`, `Copy`, `Canonical`, `ResolveMarked`).
-//! - `Escape` owns canonical HTML and Rust-string escaping (leaves `HTML`,
-//!   `Rust`).
+//!   `WriteAtomic`, `Ensure`, `Clear`, `Copy`, `Canonical`, `ResolveMarked`).
+//! - `Escape` owns canonical HTML, XML and Rust-string escaping (leaves `HTML`,
+//!   `XML`, `Rust`).
 //! - `HTML` owns structured HTML elements and prose escaping (`Tag`, `Attr`,
 //!   `Text`, `Raw`, `Fragment`, `Escape`).
-//! - `Hex` owns lowercase hex encoding (`Fn`).
-//! - `Digest` owns SHA-256 file and byte digests (`File`, `Bytes`).
+//! - `Hex` owns lowercase hex encoding (`Fn`) and whitespace-tolerant hex
+//!   decoding (`Decode`).
+//! - `Digest` owns SHA-256 file and byte digests (`File`, `Bytes`) and their
+//!   shape validators (`Is_Valid` for either case, `Is_Canonical` for the
+//!   lowercase spelling `Bytes` emits); it is the one SHA-256 owner for every
+//!   Element and Substrate.
+//! - `MIME` owns the one static extension-to-media-type table for HTTP
+//!   `Content-Type` (`FromExtension`, `FromPath`, `FromURL`, `Bare`). Elements
+//!   MUST NOT keep a local extension table; indexing/source-language
+//!   classification is a different policy and stays with its owner.
+//! - `Backoff` owns pure exponential backoff arithmetic (`Exponential`,
+//!   `Millis`): bounded doubling with saturating overflow, no clock or sleep.
+//! - `Glob` owns the shared `*` / `?` wildcard matcher (`Match`); `globset`
+//!   callers with character classes or path semantics stay with `globset`.
 //! - `JSON` owns JSON file reads and writes over `Tabular::Record::JSON`
 //!   (leaves `Parse`, `Read`, `ReadOptional`, `Write`, `WriteText` and `Field`
 //!   for string-field extraction from parsed values).
@@ -34,9 +46,11 @@
 //!   `Bullet`, `CodeBlock`, `FenceBody`, `Document`, `Escape`, `EscapePipe`,
 //!   `InlineCode`, `Indent`, `Comment`).
 //! - `Text` owns text composition and source splicing (`Builder` and leaves
-//!   `Join`, `Splice`, `ReplaceCaseInsensitive`).
+//!   `Join`, `Splice`, `ReplaceCaseInsensitive`, `Next_Char`,
+//!   `Starts_Ignore_Ascii_Case`, `Ends_Ignore_Ascii_Case`, `Flag`, `Truthy`).
 //! - `URL` owns canonical URL and query-string assembly (leaves `Build`,
-//!   `File`, `QueryEncode`).
+//!   `Build_Reference`, `File`, `From_Path`, `Is_File`, `QueryEncode`,
+//!   `Scheme`, `Try_From_Path`).
 //! - `Line` owns line-oriented output (`Join`, `End`, `Block`).
 //! - `ProcessKind` owns event row process-kind classification (`Fn`).
 //! - `SourceFamily` owns corroboration source-family classification and
@@ -51,11 +65,18 @@
 //! - `CLI_Main` owns the `CLI_Main!(CLI)` macro expanding the parse/run/exit
 //!   `main` used by the CLI binaries.
 //! - `Path` re-exports `Spatial::Path` (`Slash`, `Relative`, `Relative_Or`,
-//!   `Slug`, `Strip_Suffix`, `Module`) so every filesystem consumer shares one
-//!   path-normalisation owner.
+//!   `Slug`, `Strip_Suffix`, `Module`, `Drive_End`, `Strip_Drive_Root`,
+//!   `Native`, `Ignore_Case`, `Fold_Case`) so every filesystem consumer shares one
+//!   path-normalisation and compile-time platform-policy owner.
 //! - `Stdio` owns best-effort standard stream writes and flushes (`Stderr`,
 //!   `Stdout`, `Flush`, `Warn`) and the `BestEffort_Stderr!` /
 //!   `BestEffort_Stdout!` macros.
+//! - `Poison` owns recovering a guard from a poisoned standard mutex/rwlock
+//!   (`Recover`), so one panicking holder cannot cascade into every later
+//!   acquisition.
+//! - `Platform` owns compile-time target identity and host primitives (`Os`,
+//!   `Arch`, `Is_Windows`, `Is_MacOS`, `Is_Linux`, `Path_List_Separator`,
+//!   `Exe_Suffix`) so platform policy is read from one place.
 //!
 //! ## Limits
 //!
@@ -77,6 +98,8 @@ pub mod Code;
 
 pub mod BuildVersion;
 
+pub mod Backoff;
+
 pub mod CLI_Main;
 
 pub mod Comparison;
@@ -93,6 +116,8 @@ pub mod ExtHostRPC;
 
 pub mod File;
 
+pub mod Glob;
+
 pub mod HTML;
 
 pub mod Hex;
@@ -101,6 +126,8 @@ pub mod JSON;
 
 pub mod Map;
 
+pub mod MIME;
+
 pub mod Markdown;
 
 pub mod Line;
@@ -108,6 +135,10 @@ pub mod Line;
 pub mod ProcessKind;
 
 pub mod Predicate;
+
+pub mod Poison;
+
+pub mod Platform;
 
 pub mod SourceFamily;
 

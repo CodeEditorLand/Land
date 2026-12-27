@@ -13,14 +13,7 @@
 /// A fresh `<temp>/<Prefix>-<pid>` directory, removed first and recreated
 /// empty.
 pub fn Fn(Prefix:&str) -> PathBuf {
-	let Root =
-		std::env::temp_dir().join(format!("{Prefix}-{}", std::process::id()));
-
-	let _ = std::fs::remove_dir_all(&Root);
-
-	std::fs::create_dir_all(&Root).expect("scratch root");
-
-	Root
+	TestSupport::Scratch::Dir::Fn(Prefix, "")
 }
 
 use std::path::PathBuf;

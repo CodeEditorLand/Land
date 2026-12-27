@@ -2,12 +2,7 @@
 
 #[test]
 fn Fn() {
-	let Root = std::env::temp_dir()
-		.join(format!("ConsoleAppDataProbe-{}", std::process::id()));
-
-	let _ = std::fs::remove_dir_all(&Root);
-
-	std::fs::create_dir_all(&Root).expect("temp root");
+	let Root = TestSupport::Scratch::Dir::Fn("ConsoleAppDataProbe", "");
 
 	std::fs::create_dir_all(Root.join("land.editor.mountain-zeta"))
 		.expect("zeta entry");
@@ -38,7 +33,7 @@ fn Fn() {
 		"an unreadable base yields none"
 	);
 
-	let _ = std::fs::remove_dir_all(&Root);
+	TestSupport::Scratch::Clean::Fn(&Root);
 }
 
 use std::{

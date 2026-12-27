@@ -11,13 +11,6 @@
 
 impl super::Struct {
 	pub(crate) fn New(Name:&str) -> Self {
-		let Root = std::env::temp_dir()
-			.join(format!("ProjectiveFile-{}-{Name}", std::process::id()));
-
-		let _ = std::fs::remove_dir_all(&Root);
-
-		std::fs::create_dir_all(&Root).expect("scratch root");
-
-		Self { Root }
+		Self { Root: TestSupport::Scratch::Dir::Fn("ProjectiveFile", Name) }
 	}
 }

@@ -48,6 +48,7 @@ members = [
 	"Substrate/Style",
 	"Substrate/Syntactic",
 	"Substrate/Tabular",
+	"Substrate/TestSupport",
 
 	"Element/Air",
 	"Element/Cache",
@@ -164,6 +165,7 @@ Store = { package = "Store", path = "Substrate/Store" }
 Style = { path = "Substrate/Style" }
 Syntactic = { path = "Substrate/Syntactic" }
 Tabular = { path = "Substrate/Tabular" }
+TestSupport = { path = "Substrate/TestSupport" }
 
 # --- Desktop shell (Tauri) ---------------------------------------------------
 tauri = { version = "=2.13.1", features = [
@@ -383,6 +385,7 @@ oxc_diagnostics = { version = "0.163.0" }
 oxc_parser = { version = "0.163.0" }
 oxc_semantic = { version = "0.163.0" }
 oxc_span = { version = "0.163.0" }
+oxc_sourcemap = { version = "11.0.0" }
 oxc_syntax = { version = "0.163.0" }
 oxc_transformer = { version = "0.163.0" }
 # --- Bundler (vendored Rolldown source, wired as a workspace dependency) ---

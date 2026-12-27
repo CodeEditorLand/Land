@@ -32,7 +32,11 @@ serde = { workspace = true }
 serde_json = { workspace = true }
 sha2 = { workspace = true }
 syn = { workspace = true }
+url = { workspace = true }
 walkdir = { workspace = true }
+
+[dev-dependencies]
+TestSupport = { workspace = true }
 
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
@@ -54,6 +58,10 @@ path = "Test/JSON.rs"
 [[test]]
 name = "Markdown"
 path = "Test/Markdown.rs"
+
+[[test]]
+name = "Primitives"
+path = "Test/Primitives.rs"
 
 [[test]]
 name = "Walk"

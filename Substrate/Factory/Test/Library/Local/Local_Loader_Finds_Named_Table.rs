@@ -7,8 +7,7 @@
 
 #[test]
 fn Fn() {
-	let Root = std::env::temp_dir()
-		.join(format!("FactoryLocalProbe-{}", std::process::id()));
+	let Root = TestSupport::Scratch::Dir::Fn("FactoryLocalProbe", "");
 
 	let Source = Root.join("Source/Template.rs");
 
@@ -32,7 +31,7 @@ L! {
 
 	assert_eq!(Table.Shape[0].Name, "Twice");
 
-	let _ = std::fs::remove_dir_all(&Root);
+	TestSupport::Scratch::Clean::Fn(&Root);
 }
 
 use Factory::Local::Find;

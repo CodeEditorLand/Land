@@ -1,0 +1,27 @@
+# TestSupport - shared fixtures for Rust test targets.
+#
+# Test-only crate: production crates may depend on it only from
+# `[dev-dependencies]`, never from `[dependencies]`.
+
+[package]
+authors.workspace = true
+description = "TestSupport 🧪 - Shared scratch-path and serde round-trip fixtures for Rust tests."
+edition.workspace = true
+license.workspace = true
+name = "TestSupport"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "TestSupport"
+path = "Source/Library.rs"
+
+[dependencies]
+# --- External crates ---
+serde = { workspace = true }
+serde_json = { workspace = true }

@@ -92,11 +92,15 @@ pub fn Fn(Name:&str) -> String {
 				}
 			}
 
-			let Character = Current[Index..].chars().next().unwrap();
+			let Some((Character, Width)) =
+				Hosted::Text::Next_Char::Fn(&Current, Index)
+			else {
+				break;
+			};
 
 			Out.push(Character);
 
-			Index += Character.len_utf8();
+			Index += Width;
 		}
 
 		Current = Out;

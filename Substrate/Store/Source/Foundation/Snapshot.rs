@@ -52,12 +52,11 @@ pub mod Emit;
 mod Test {
 	#[test]
 	fn Emit_Load_Optional_Returns_None_For_Unseeded_Store() {
-		let Path = std::env::temp_dir().join(format!(
-			"store-snapshot-unseeded-{}.redb",
-			std::process::id()
-		));
-
-		let _ = std::fs::remove_file(&Path);
+		let Path = TestSupport::Scratch::File::Fn(
+			"store-snapshot-unseeded",
+			"",
+			"redb",
+		);
 
 		{
 			drop(redb::Database::create(&Path).expect("create empty redb"));

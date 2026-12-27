@@ -12,6 +12,9 @@
 //! - `Strip_Suffix(<Text>, <Suffix>)` MUST remove only a trailing suffix.
 //! - `Slug(<Text>, <Replaced>)` MUST replace each listed character with `_`.
 //! - `Module(<Text>)` MUST replace `\` with `/` and drop leading `./`.
+//! - `Drive_End` and `Strip_Drive_Root` MUST recognise only `/X:` drive roots.
+//! - `Native` MUST follow the compile target's separator and `Ignore_Case` MUST
+//!   follow its case policy.
 //!
 //! ## Limits
 //!
@@ -40,3 +43,12 @@ pub mod Slug_Replaces_Listed_Characters;
 
 #[path = "Path/Module_Normalises_Slashes_And_Leading_Dot.rs"]
 pub mod Module_Normalises_Slashes_And_Leading_Dot;
+
+#[path = "Path/Drive_Root_Is_Detected_And_Stripped_Without_Allocation.rs"]
+pub mod Drive_Root_Is_Detected_And_Stripped_Without_Allocation;
+
+#[path = "Path/Native_Uses_Compile_Target_Separator.rs"]
+pub mod Native_Uses_Compile_Target_Separator;
+
+#[path = "Path/Ignore_Case_Follows_Compile_Target.rs"]
+pub mod Ignore_Case_Follows_Compile_Target;

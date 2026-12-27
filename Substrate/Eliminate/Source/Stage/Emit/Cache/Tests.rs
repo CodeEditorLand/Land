@@ -4,10 +4,7 @@ use super::*;
 
 /// A fresh scratch root with an `out/` directory for one test.
 fn Scratch(Name:&str) -> PathBuf {
-	let Root = std::env::temp_dir()
-		.join(format!("eliminate-emit-cache-{}-{Name}", std::process::id()));
-
-	let _ = std::fs::remove_dir_all(&Root);
+	let Root = TestSupport::Scratch::Dir::Fn("eliminate-emit-cache", Name);
 
 	let _ = std::fs::create_dir_all(Root.join("out"));
 

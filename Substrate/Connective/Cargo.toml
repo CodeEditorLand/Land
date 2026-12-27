@@ -27,6 +27,8 @@ Operational = { workspace = true }
 toml = { workspace = true }
 
 [dev-dependencies]
+TestSupport = { workspace = true }
+
 bbtree = { workspace = true }
 
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.

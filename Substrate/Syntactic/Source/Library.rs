@@ -14,8 +14,10 @@
 //!   `TypeScript::Rewrite` MUST parse once, locate nodes through OXC and apply
 //!   only validated span edits; `TypeScript::Emit` MUST render strings,
 //!   expressions, programs, JSON, CSS string literals and HTML through the
-//!   existing OXC/serde_json/lightningcss crates; `TypeScript::Traverse` MUST
-//!   re-export OXC's visitor rather than add a parallel walker.
+//!   existing OXC/serde_json/lightningcss crates; `TypeScript::Bind` MUST be
+//!   the one OXC binding pass for build-time compiled scripts;
+//!   `TypeScript::Traverse` MUST re-export OXC's visitors rather than add a
+//!   parallel walker.
 //! - An unknown extension MUST be refused, never guessed.
 //! - A file that does not parse or is missing MUST be reported, never treated
 //!   as empty source.

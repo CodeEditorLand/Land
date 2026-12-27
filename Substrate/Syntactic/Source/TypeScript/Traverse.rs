@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Visit` and `walk` MUST be OXC's own traversal re-exported under one
-//!   shared path, so Elements do not carry parallel walkers.
+//! - `Visit`, `walk`, `VisitMut` and `walk_mut` MUST be OXC's own traversal
+//!   re-exported under one shared path, so Elements do not carry parallel
+//!   walkers.
 //! - `Fn(Program, Visitor)` MUST run `visit_program` once over the parsed AST.
 //!
 //! ## Limits
@@ -16,5 +17,5 @@ pub fn Fn<'a, V:Visit<'a>>(Program:&Program<'a>, Visitor:&mut V) {
 	Visitor.visit_program(Program);
 }
 
-pub use oxc_ast_visit::{Visit, walk};
+pub use oxc_ast_visit::{Visit, VisitMut, walk, walk_mut};
 use oxc_ast::ast::Program;

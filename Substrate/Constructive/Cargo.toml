@@ -35,6 +35,8 @@ quote = { workspace = true }
 syn = { workspace = true }
 
 [dev-dependencies]
+TestSupport = { workspace = true }
+
 walkdir = { workspace = true }
 
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.

@@ -48,6 +48,9 @@ tsrs_execute = { workspace = true }
 tsrs_scanner = { workspace = true }
 tsrs_vfs = { workspace = true }
 
+[dev-dependencies]
+TestSupport = { workspace = true }
+
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 # Without this, `cargo test -p Syntactic` reports "0 passed", which reads as success
 # and is not.

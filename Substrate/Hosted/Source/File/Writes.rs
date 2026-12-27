@@ -14,6 +14,9 @@ pub mod Ensure;
 #[path = "Write.rs"]
 pub mod Write;
 
+#[path = "WriteAtomic.rs"]
+pub mod WriteAtomic;
+
 #[path = "WriteChanged.rs"]
 pub mod WriteChanged;
 

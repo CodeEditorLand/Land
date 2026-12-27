@@ -8,10 +8,7 @@ fn Fn() {
 
 	assert_eq!(Address::Root::Fn(&Store).unwrap(), Root);
 
-	let Outside = std::env::temp_dir()
-		.join(format!("TabularAddress-Outside-{}.dir", std::process::id()));
-
-	let _ = std::fs::remove_dir_all(&Outside);
+	let Outside = TestSupport::Scratch::Dir::Fn("TabularAddress-Outside", "");
 
 	let Outside_Store = Outside.join("Sub").join("Knowledge.redb");
 
@@ -20,9 +17,9 @@ fn Fn() {
 
 	assert_eq!(Address::Root::Fn(&Outside_Store).unwrap(), Outside.join("Sub"));
 
-	let _ = std::fs::remove_dir_all(&Root);
+	TestSupport::Scratch::Clean::Fn(&Root);
 
-	let _ = std::fs::remove_dir_all(&Outside);
+	TestSupport::Scratch::Clean::Fn(&Outside);
 }
 
 use Tabular::Storage::Address;

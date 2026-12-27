@@ -1,17 +1,10 @@
 //! # Connective::Test::Environment::Support::TempRoot
 
 pub fn Fn(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir()
-		.join(format!("land-environment-test-{}-{Name}", std::process::id()));
-
-	let _ = fs::remove_dir_all(&At);
-
-	fs::create_dir_all(&At).expect("temp root");
-
-	At
+	TestSupport::Scratch::Dir::Fn("land-environment-test", Name)
 }
 
-use std::{fs, path::PathBuf};
+use std::path::PathBuf;
 
 use Compositional::{
 	Build::Build::Struct as Build,

@@ -12,10 +12,7 @@ impl Struct {
 	///
 	/// Panics when the scratch directory or seed file cannot be created.
 	pub fn New(Name:&str) -> Self {
-		let Root = std::env::temp_dir()
-			.join(format!("land-fixture-{Name}-{}.dir", std::process::id()));
-
-		let _ = std::fs::remove_dir_all(&Root);
+		let Root = TestSupport::Scratch::Dir::Fn("land-fixture", Name);
 
 		std::fs::create_dir_all(Root.join("tree")).expect("scratch directory");
 

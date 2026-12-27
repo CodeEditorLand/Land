@@ -7,8 +7,7 @@
 
 #[test]
 fn Fn() {
-	let Root = std::env::temp_dir()
-		.join(format!("FactoryBuildProbe-{}", std::process::id()));
+	let Root = TestSupport::Scratch::Dir::Fn("FactoryBuildProbe", "");
 
 	let Authored = Root.join("Authored");
 
@@ -40,7 +39,7 @@ fn Fn() {
 
 	assert!(!Generated.contains("T!("), "{Generated}");
 
-	let _ = std::fs::remove_dir_all(&Root);
+	TestSupport::Scratch::Clean::Fn(&Root);
 }
 
 use crate::Support::Has::Fn as Has;

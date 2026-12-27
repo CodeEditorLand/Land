@@ -1,4 +1,4 @@
-//! # Hosted::Digest: SHA-256 file and byte digests
+//! # Hosted::Digest: SHA-256 file and byte digests and their validators
 //!
 //! ## Contract
 //!
@@ -7,6 +7,11 @@
 //!   refused as `<path>: <error>`.
 //! - `Bytes::Fn(<Bytes>) -> String`: returns the lowercase SHA-256 hex digest
 //!   of the given bytes.
+//! - `Is_Valid::Fn(<Value>) -> bool`: true exactly when `<Value>` is 64 ASCII
+//!   hex characters, in either case.
+//! - `Is_Canonical::Fn(<Value>) -> bool`: true exactly when `<Value>` is a
+//!   canonical 64-character lowercase hex digest (the spelling `Bytes::Fn`
+//!   emits).
 //! - `MUST` produce the same text for the same bytes on every call.
 //!
 //! ## Limits
@@ -14,6 +19,7 @@
 //! - Digest only: callers compare the hex text; this module does not read JSON,
 //!   normalize line endings or verify a file format.
 //! - Hashing uses `sha2`; the digest is not keyed or salted.
+//! - The validators check shape only; they never hash or read files.
 //!
 //! Schema index: this file declares its children and holds no definition of its
 //! own.
@@ -21,3 +27,7 @@
 pub mod Bytes;
 
 pub mod File;
+
+pub mod Is_Canonical;
+
+pub mod Is_Valid;

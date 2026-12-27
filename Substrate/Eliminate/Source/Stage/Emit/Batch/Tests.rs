@@ -10,14 +10,8 @@ struct Temp {
 impl Temp {
 	/// Create an empty scratch directory for one test.
 	fn New(Name:&str) -> Self {
-		let Root = std::env::temp_dir().join(format!(
-			"eliminate-emit-batch-{}-{Name}",
-			std::process::id()
-		));
-
-		let _ = std::fs::remove_dir_all(&Root);
-
-		std::fs::create_dir_all(&Root).expect("scratch root");
+		let Root =
+			TestSupport::Scratch::Dir::Fn("eliminate-emit-batch", Name);
 
 		Self { Root }
 	}
