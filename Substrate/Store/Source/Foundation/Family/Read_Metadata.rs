@@ -15,7 +15,7 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<Option<Vec<u8>>, String> {
 			)))?;
 
 			let Value =
-				Table.get(Key).map_err(|Problem| format!("{Problem}"))?;
+				S!((Table.get(Key)) |> Text)?;
 
 			Ok(Value.map(|Each| Each.value().to_vec()))
 		});
@@ -35,7 +35,7 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<Option<Vec<u8>>, String> {
 		return Ok(None);
 	};
 
-	let Value = Table.get(Key).map_err(|Problem| format!("{Problem}"))?;
+	let Value = S!((Table.get(Key)) |> Text)?;
 
 	Ok(Value.map(|Each| Each.value().to_vec()))
 }

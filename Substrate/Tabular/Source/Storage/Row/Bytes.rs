@@ -17,8 +17,8 @@ pub fn Fn(
 
 	let mut Out:Vec<(String, Vec<u8>)> = Vec::new();
 
-	for Each in Opened.iter().map_err(|Problem| format!("{Problem}"))? {
-		let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
+	for Each in S!((Opened.iter()) |> Text)? {
+		let (Key, Bytes) = S!((Each) |> Text)?;
 
 		Out.push((Key.value().to_string(), Bytes.value().to_vec()));
 	}

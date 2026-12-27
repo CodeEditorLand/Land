@@ -22,8 +22,7 @@ pub(super) fn Fn(
 	let Done:Vec<Result<(String, String), String>> = Files
 		.par_iter()
 		.map(|Each:&std::path::PathBuf| -> Result<(String, String), String> {
-			let Bytes = std::fs::read(Each)
-				.map_err(|Problem| format!("{}: {Problem}", Each.display()))?;
+			let Bytes = S!((std::fs::read(Each)) |> Context(Each.display()))?;
 
 			// The *relative path*, not the file name: two files sharing a
 			// name in different directories must not collapse, or the digest

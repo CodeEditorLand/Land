@@ -17,9 +17,8 @@ pub fn Fn(
 
 			let Table = S!(Try(Write.open_table(At)))?;
 
-			Ok(Table
-				.get(Key)
-				.map_err(|Problem| format!("{Problem}"))?
+			Ok(S!((Table
+				.get(Key)) |> Text)?
 				.is_some())
 		});
 	}
@@ -36,7 +35,7 @@ pub fn Fn(
 		return Ok(false);
 	};
 
-	Ok(Table.get(Key).map_err(|Problem| format!("{Problem}"))?.is_some())
+	Ok(S!((Table.get(Key)) |> Text)?.is_some())
 }
 
 use super::*;

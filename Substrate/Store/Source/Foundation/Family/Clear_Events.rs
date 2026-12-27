@@ -9,7 +9,7 @@ pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
 	for At in Events {
 		let mut Table = S!(Try(Write.open_table(At)))?;
 
-		Table.retain(|_, _| false).map_err(|Problem| format!("{Problem}"))?;
+		S!((Table.retain(|_, _| false)) |> Text)?;
 	}
 
 	Ok(())

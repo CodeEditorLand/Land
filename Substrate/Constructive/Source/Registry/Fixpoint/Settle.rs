@@ -104,8 +104,7 @@ pub fn Fn(
 
 			let Receipt = Settlement_Registry(&Files)?;
 
-			Fold_Registry(&Receipt)
-				.map_err(|Each| format!("Settlement.rs: {Each}"))?;
+			B!((Fold_Registry(&Receipt)) |> Context("Settlement.rs"))?;
 
 			let Receipt_Template = Settlement_Template(&Files)?;
 

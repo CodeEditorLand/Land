@@ -12,8 +12,7 @@ pub(super) fn Fn(
 ) -> Result<(), String> {
 	let Path = Tabular::Storage::Address::Locate::Fn(Store, &One.At)?;
 
-	let Actual = crate::Runtime::Publish::Digest::Fn(&Path)
-		.map_err(|Why| format!("address unreadable: {Why}"))?;
+	let Actual = S!((crate::Runtime::Publish::Digest::Fn(&Path)) |> Context("address unreadable"))?;
 
 	if Actual != One.Digest {
 		let Short = |Text:&str| -> String { Text.chars().take(12).collect() };

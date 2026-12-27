@@ -20,10 +20,10 @@ pub fn Fn<T:DeserializeOwned>(
 
 			if let Ok(Table) = Write.open_table(At) {
 				for Each in
-					Table.iter().map_err(|Problem| format!("{Problem}"))?
+					S!((Table.iter()) |> Text)?
 				{
 					let (RowKey, Bytes) =
-						Each.map_err(|Problem| format!("{Problem}"))?;
+						S!((Each) |> Text)?;
 
 					Out.push({
 						let Eliminated:T = serde_json::from_slice(
@@ -46,9 +46,9 @@ pub fn Fn<T:DeserializeOwned>(
 		let Read = S!(Try(Inner.begin_read()))?;
 
 		if let Ok(Table) = Read.open_table(At) {
-			for Each in Table.iter().map_err(|Problem| format!("{Problem}"))? {
+			for Each in S!((Table.iter()) |> Text)? {
 				let (RowKey, Bytes) =
-					Each.map_err(|Problem| format!("{Problem}"))?;
+					S!((Each) |> Text)?;
 
 				Out.push({
 					let Eliminated:T = serde_json::from_slice(Bytes.value())
