@@ -35,7 +35,10 @@ macro_rules! CLI_Main {
 						Ok(()) => {},
 
 						Err(Cause) => {
-							eprintln!("Error: {}", Cause);
+							let _ = ::std::io::Write::write_fmt(
+								&mut ::std::io::stderr(),
+								::std::format_args!("Error: {}\n", Cause),
+							);
 
 							std::process::exit(1);
 						},
@@ -50,7 +53,13 @@ macro_rules! CLI_Main {
 				},
 
 				Err(Cause) => {
-					eprintln!("Error: failed to start CLI thread: {}", Cause);
+					let _ = ::std::io::Write::write_fmt(
+						&mut ::std::io::stderr(),
+						::std::format_args!(
+							"Error: failed to start CLI thread: {}\n",
+							Cause
+						),
+					);
 
 					std::process::exit(1);
 				},

@@ -224,7 +224,10 @@ pub(super) fn Enabled() -> bool {
 /// Print one emit-cache decision or collection summary when tracing is on.
 fn Trace(Context:&Context, What:&str) {
 	if Context.Limits.Trace {
-		eprintln!("[land-reactor-build] emit-cache {What}");
+		let _ = ::std::io::Write::write_fmt(
+			&mut ::std::io::stderr(),
+			::std::format_args!("[land-reactor-build] emit-cache {}\n", What),
+		);
 	}
 }
 

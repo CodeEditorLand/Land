@@ -5,7 +5,10 @@ pub fn Fn() {
 	match Dedup.lock() {
 		Ok(mut State) => {
 			if State.Count > 1 {
-				eprintln!("  (x{})", State.Count);
+				let _ = ::std::io::Write::write_fmt(
+					&mut ::std::io::stderr(),
+					::std::format_args!("  (x{})\n", State.Count),
+				);
 			}
 
 			State.LastKey.clear();
