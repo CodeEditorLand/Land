@@ -45,7 +45,7 @@
  *   title/regex against a report so a typo cannot silently fail; it is the
  *   static companion to the runtime `warnings`.
  * - `summarizeApplicabilityProfile(profile)` reports exact rule counts per
- *   module (`rules`, `ruleIds`, `classes`, `exactTitles`, `titlePatterns`)
+ *   module (`rules`, `ruleIDs`, `classes`, `exactTitles`, `titlePatterns`)
  *   for auditing.
  * - `applicabilityProfileDigest(profilePath)` returns the SHA-256 of the
  *   profile bytes so a report can record which overlay revision classified it.
@@ -273,9 +273,9 @@ function normalizeRule(rule, index) {
 		throw new Error(`applicability rule at index ${index} must be an object`);
 	}
 
-	const moduleId = rule.module;
+	const moduleID = rule.module;
 
-	if (typeof moduleId !== "string" || moduleId.length === 0) {
+	if (typeof moduleID !== "string" || moduleID.length === 0) {
 		throw new Error(
 			`applicability rule at index ${index}: module must be a non-empty string`,
 		);
@@ -284,7 +284,7 @@ function normalizeRule(rule, index) {
 	const id =
 		typeof rule.id === "string" && rule.id.length > 0
 			? rule.id
-			: `${moduleId}#${index}`;
+			: `${moduleID}#${index}`;
 	const label = JSON.stringify(id);
 
 	if (!APPLICABILITY_CLASSES.includes(rule.class)) {
@@ -392,7 +392,7 @@ function normalizeRule(rule, index) {
 
 	return Object.freeze({
 		id,
-		module: moduleId,
+		module: moduleID,
 		class: rule.class,
 		reason: rule.reason,
 		evidence: rule.evidence,
@@ -494,7 +494,7 @@ export function loadApplicabilityProfile(profilePath = PROFILE_FILE) {
  * @param {Record<string, any>} [context]
  * @returns {{ available: boolean, expectedVersion: string, path: string | null, version: string | null, searched: string[] }}
  */
-export function probeDevContainerCli(context = {}) {
+export function probeDevContainerCLI(context = {}) {
 	const env = context.env ?? process.env;
 	/** @type {string[]} */
 	const dirs = [];
@@ -759,7 +759,7 @@ function capabilityValue(name, context) {
 	}
 
 	if (name === "devContainerCli") {
-		return probeDevContainerCli(context).available;
+		return probeDevContainerCLI(context).available;
 	}
 
 	return undefined;
@@ -852,7 +852,7 @@ function requiresMet(requires, context) {
  * @returns {{
  *   modules: Array<Record<string, any>>,
  *   totalsPatch: Record<string, number>,
- *   matched: Array<{ module: string, title: string, ruleId: string, class: string, reason: string, evidence: string, message?: string }>,
+ *   matched: Array<{ module: string, title: string, ruleID: string, class: string, reason: string, evidence: string, message?: string }>,
  *   warnings: string[],
  * }}
  */
@@ -1029,7 +1029,7 @@ export function applyApplicability(modules, context = {}) {
 	}
 
 	let totalMatched = 0;
-	/** @type {Array<{ module: string, title: string, ruleId: string, class: string, reason: string, evidence: string, message?: string }>} */
+	/** @type {Array<{ module: string, title: string, ruleID: string, class: string, reason: string, evidence: string, message?: string }>} */
 	const matched = [];
 
 	const classifiedModules = modules.map((record, moduleIndex) => {
@@ -1061,7 +1061,7 @@ export function applyApplicability(modules, context = {}) {
 			const annotated = {
 				...failure,
 				applicability: "not_applicable",
-				ruleId: rule.id,
+				ruleID: rule.id,
 				class: rule.class,
 				reason: rule.reason,
 				evidence,
@@ -1070,11 +1070,11 @@ export function applyApplicability(modules, context = {}) {
 			skippedFailures.push(annotated);
 			totalMatched += 1;
 
-			/** @type {{ module: string, title: string, ruleId: string, class: string, reason: string, evidence: string, message?: string }} */
+			/** @type {{ module: string, title: string, ruleID: string, class: string, reason: string, evidence: string, message?: string }} */
 			const entry = {
 				module: record.module,
 				title: failure.title,
-				ruleId: rule.id,
+				ruleID: rule.id,
 				class: rule.class,
 				reason: rule.reason,
 				evidence,
@@ -1171,11 +1171,11 @@ export function mergeTotalsPatch(totals, totalsPatch) {
  * auditing the profile.
  *
  * @param {unknown} input profile object or rules array
- * @returns {{ rules: number, exactTitles: number, titlePatterns: number, modules: Array<{ module: string, rules: number, ruleIds: string[], classes: string[], exactTitles: number, titlePatterns: number, requires: Array<{ ruleId: string, requires: Record<string, any> }> }> }}
+ * @returns {{ rules: number, exactTitles: number, titlePatterns: number, modules: Array<{ module: string, rules: number, ruleIDs: string[], classes: string[], exactTitles: number, titlePatterns: number, requires: Array<{ ruleID: string, requires: Record<string, any> }> }> }}
  */
 export function summarizeApplicabilityProfile(input) {
 	const rules = normalizeApplicabilityRules(input);
-	/** @type {Map<string, { module: string, rules: number, ruleIds: string[], classes: string[], exactTitles: number, titlePatterns: number, requires: Array<{ ruleId: string, requires: Record<string, any> }> }>} */
+	/** @type {Map<string, { module: string, rules: number, ruleIDs: string[], classes: string[], exactTitles: number, titlePatterns: number, requires: Array<{ ruleID: string, requires: Record<string, any> }> }>} */
 	const byModule = new Map();
 
 	for (const rule of rules) {
@@ -1185,7 +1185,7 @@ export function summarizeApplicabilityProfile(input) {
 			entry = {
 				module: rule.module,
 				rules: 0,
-				ruleIds: [],
+				ruleIDs: [],
 				classes: [],
 				exactTitles: 0,
 				titlePatterns: 0,
@@ -1195,7 +1195,7 @@ export function summarizeApplicabilityProfile(input) {
 		}
 
 		entry.rules += 1;
-		entry.ruleIds.push(rule.id);
+		entry.ruleIDs.push(rule.id);
 
 		if (!entry.classes.includes(rule.class)) {
 			entry.classes.push(rule.class);
@@ -1206,7 +1206,7 @@ export function summarizeApplicabilityProfile(input) {
 
 		if (Object.keys(rule.requires).length > 0) {
 			entry.requires.push({
-				ruleId: rule.id,
+				ruleID: rule.id,
 				requires: { ...rule.requires },
 			});
 		}
@@ -1288,7 +1288,7 @@ export function validateApplicabilityProfile(input, modules, options = {}) {
 			if (!partial) {
 				entry.missing += rule.titles.length + rule.patterns.length;
 				issues.push({
-					ruleId: rule.id,
+					ruleID: rule.id,
 					module: rule.module,
 					kind: "missing-module",
 					message: `rule ${JSON.stringify(rule.id)}: module ${rule.module} is not present in the report`,
@@ -1315,7 +1315,7 @@ export function validateApplicabilityProfile(input, modules, options = {}) {
 			if (!failedTitles.has(title)) {
 				entry.missing += 1;
 				issues.push({
-					ruleId: rule.id,
+					ruleID: rule.id,
 					module: rule.module,
 					kind: "missing-title",
 					title,
@@ -1335,7 +1335,7 @@ export function validateApplicabilityProfile(input, modules, options = {}) {
 			if (hits.length === 0) {
 				entry.missing += 1;
 				issues.push({
-					ruleId: rule.id,
+					ruleID: rule.id,
 					module: rule.module,
 					kind: "unmatched-pattern",
 					pattern: pattern.source,
@@ -1360,7 +1360,7 @@ export function validateApplicabilityProfile(input, modules, options = {}) {
 
 			if (owner !== undefined && owner !== rule.id) {
 				issues.push({
-					ruleId: rule.id,
+					ruleID: rule.id,
 					module: rule.module,
 					kind: "overlap",
 					title,

@@ -24,7 +24,7 @@ import {
 	loadApplicabilityProfile,
 	mergeTotalsPatch,
 	normalizeApplicabilityRules,
-	probeDevContainerCli,
+	probeDevContainerCLI,
 	summarizeApplicabilityProfile,
 	validateApplicabilityProfile,
 } from "../lib/applicability.mjs";
@@ -104,10 +104,10 @@ function syntheticRule(overrides = {}) {
 	};
 }
 
-function moduleById(modules, moduleId) {
-	const found = modules.find((record) => record.module === moduleId);
+function moduleByID(modules, moduleID) {
+	const found = modules.find((record) => record.module === moduleID);
 
-	assert.ok(found, `module ${moduleId} not found in report`);
+	assert.ok(found, `module ${moduleID} not found in report`);
 
 	return found;
 }
@@ -175,14 +175,14 @@ test("land.json declares the audited rules with exact per-module counts", () => 
 		[MODULE.encoding, "known-upstream-defect", 1, 0],
 	];
 
-	for (const [moduleId, klass, exactTitles, titlePatterns] of expected) {
-		const entry = byModule.get(moduleId);
+	for (const [moduleID, klass, exactTitles, titlePatterns] of expected) {
+		const entry = byModule.get(moduleID);
 
-		assert.ok(entry, `missing rule summary for ${moduleId}`);
-		assert.equal(entry.rules, 1, moduleId);
-		assert.deepEqual(entry.classes, [klass], moduleId);
-		assert.equal(entry.exactTitles, exactTitles, moduleId);
-		assert.equal(entry.titlePatterns, titlePatterns, moduleId);
+		assert.ok(entry, `missing rule summary for ${moduleID}`);
+		assert.equal(entry.rules, 1, moduleID);
+		assert.deepEqual(entry.classes, [klass], moduleID);
+		assert.equal(entry.exactTitles, exactTitles, moduleID);
+		assert.equal(entry.titlePatterns, titlePatterns, moduleID);
 	}
 
 	for (const excluded of EXCLUDED_MODULES) {
@@ -190,7 +190,7 @@ test("land.json declares the audited rules with exact per-module counts", () => 
 	}
 
 	const rules = normalizeApplicabilityRules(profile);
-	const byId = new Map(rules.map((rule) => [rule.id, rule]));
+	const byID = new Map(rules.map((rule) => [rule.id, rule]));
 
 	for (const rule of rules) {
 		assert.ok(rule.reason.trim().length > 0, `${rule.id} reason`);
@@ -198,7 +198,7 @@ test("land.json declares the audited rules with exact per-module counts", () => 
 	}
 
 	assert.match(
-		byId.get("gallery-transport-mountain-ipc").reason,
+		byID.get("gallery-transport-mountain-ipc").reason,
 		/^gallery\.transport=mountain-ipc/,
 	);
 	for (const id of [
@@ -206,23 +206,23 @@ test("land.json declares the audited rules with exact per-module counts", () => 
 		"telemetry-copilot-sku-appender-capture",
 		"telemetry-collector-appender-timeout",
 	]) {
-		assert.match(byId.get(id).reason, /^telemetry\.transport=mountain-ipc/, id);
+		assert.match(byID.get(id).reason, /^telemetry\.transport=mountain-ipc/, id);
 	}
 
-	assert.deepEqual(byId.get("brand-mission-control-host-application-names").requires, {
+	assert.deepEqual(byID.get("brand-mission-control-host-application-names").requires, {
 		brandProfile: ["land-branded"],
 	});
-	assert.deepEqual(byId.get("brand-ssh-remote-cli-data-folder").requires, {
+	assert.deepEqual(byID.get("brand-ssh-remote-cli-data-folder").requires, {
 		brandProfile: ["land-branded"],
 	});
-	assert.deepEqual(byId.get("devcontainer-cli-unavailable").requires, {
+	assert.deepEqual(byID.get("devcontainer-cli-unavailable").requires, {
 		capabilities: { devContainerCli: false },
 	});
-	assert.deepEqual(byId.get("encoding-detectbom-utf8-upstream-fixture").requires, {
+	assert.deepEqual(byID.get("encoding-detectbom-utf8-upstream-fixture").requires, {
 		fixture: { path: FIXTURE_REL, sha256: FIXTURE_SHA256 },
 	});
 	assert.deepEqual(
-		byId.get("devcontainer-cli-unavailable").patterns.map((p) => p.source),
+		byID.get("devcontainer-cli-unavailable").patterns.map((p) => p.source),
 		[
 			"^Dev Container Agent Host Main Service uses an unregistered Docker executable setting \\(.+\\) and refreshes discovery after changes$",
 		],
@@ -265,7 +265,7 @@ test(
 				entry.module,
 			);
 			// Every claimed test is a recorded failure of that module.
-			const record = moduleById(report.modules, entry.module);
+			const record = moduleByID(report.modules, entry.module);
 			assert.ok(entry.matchedTests <= record.failed, entry.module);
 		}
 
@@ -357,7 +357,7 @@ test(
 		assert.equal(validation.ok, false);
 		assert.equal(validation.issues.length, 1);
 		assert.equal(validation.issues[0].kind, "missing-title");
-		assert.equal(validation.issues[0].ruleId, "gallery-transport-mountain-ipc");
+		assert.equal(validation.issues[0].ruleID, "gallery-transport-mountain-ipc");
 		assert.equal(validation.issues[0].title, `${originalTitle} (typo)`);
 		assert.equal(validation.counts.matchedTests, 86);
 
@@ -368,7 +368,7 @@ test(
 			repoRoot: REPO_ROOT,
 			outDir: report.target?.out,
 		});
-		const gallery = moduleById(overlay.modules, MODULE.gallery);
+		const gallery = moduleByID(overlay.modules, MODULE.gallery);
 
 		assert.equal(overlay.matched.length, 86);
 		assert.equal(gallery.state, "failed");
@@ -400,7 +400,7 @@ test(
 			patternValidation.issues.some(
 				(issue) =>
 					issue.kind === "unmatched-pattern" &&
-					issue.ruleId === "devcontainer-cli-unavailable",
+					issue.ruleID === "devcontainer-cli-unavailable",
 			),
 		);
 
@@ -426,7 +426,7 @@ test(
 			overlapValidation.issues.some(
 				(issue) =>
 					issue.kind === "overlap" &&
-					issue.ruleId === "duplicate-gallery-claim",
+					issue.ruleID === "duplicate-gallery-claim",
 			),
 		);
 	},
@@ -447,7 +447,7 @@ test(
 		assert.equal(overlay.matched.length, 87);
 		assert.deepEqual(overlay.warnings, []);
 
-		const gallery = moduleById(overlay.modules, MODULE.gallery);
+		const gallery = moduleByID(overlay.modules, MODULE.gallery);
 
 		assert.equal(gallery.state, "passed");
 		assert.equal(gallery.passed, 42);
@@ -459,7 +459,7 @@ test(
 		assert.equal(gallery.notApplicableFailures[0].type, "test");
 		assert.equal(gallery.notApplicableFailures[0].applicability, "not_applicable");
 		assert.equal(
-			gallery.notApplicableFailures[0].ruleId,
+			gallery.notApplicableFailures[0].ruleID,
 			"gallery-transport-mountain-ipc",
 		);
 		assert.equal(gallery.notApplicableFailures[0].class, "intentional-variant");
@@ -486,16 +486,16 @@ test(
 			[MODULE.devContainer, { passed: 106, pending: 5, skipped: 6, klass: "environment-prerequisite" }],
 		]);
 
-		for (const [moduleId, want] of expected) {
-			const record = moduleById(overlay.modules, moduleId);
+		for (const [moduleID, want] of expected) {
+			const record = moduleByID(overlay.modules, moduleID);
 
-			assert.equal(record.state, "passed", moduleId);
-			assert.equal(record.passed, want.passed, moduleId);
-			assert.equal(record.pending, want.pending, moduleId);
-			assert.equal(record.failed, 0, moduleId);
-			assert.deepEqual(record.failures, [], moduleId);
-			assert.equal(record.notApplicableTests, want.skipped, moduleId);
-			assert.equal(record.notApplicableFailures.length, want.skipped, moduleId);
+			assert.equal(record.state, "passed", moduleID);
+			assert.equal(record.passed, want.passed, moduleID);
+			assert.equal(record.pending, want.pending, moduleID);
+			assert.equal(record.failed, 0, moduleID);
+			assert.deepEqual(record.failures, [], moduleID);
+			assert.equal(record.notApplicableTests, want.skipped, moduleID);
+			assert.equal(record.notApplicableFailures.length, want.skipped, moduleID);
 			assert.ok(
 				record.notApplicableFailures.every(
 					(failure) =>
@@ -504,11 +504,11 @@ test(
 						failure.reason.length > 0 &&
 						failure.evidence.length > 0,
 				),
-				moduleId,
+				moduleID,
 			);
 		}
 
-		const codex = moduleById(overlay.modules, MODULE.codex);
+		const codex = moduleByID(overlay.modules, MODULE.codex);
 
 		assert.match(
 			codex.notApplicableFailures[0].reason,
@@ -517,7 +517,7 @@ test(
 
 		// encoding keeps the 9 jschardet/GB failures from full2 untouched and
 		// only classifies the known upstream detectBOM fixture defect.
-		const encoding = moduleById(overlay.modules, MODULE.encoding);
+		const encoding = moduleByID(overlay.modules, MODULE.encoding);
 		const encodingOriginal = originalModules.find(
 			(record) => record.module === MODULE.encoding,
 		);
@@ -533,7 +533,7 @@ test(
 			encoding.notApplicableFailures[0].class,
 			"known-upstream-defect",
 		);
-		assert.equal(encoding.notApplicableFailures[0].ruleId, "encoding-detectbom-utf8-upstream-fixture");
+		assert.equal(encoding.notApplicableFailures[0].ruleID, "encoding-detectbom-utf8-upstream-fixture");
 		assert.ok(
 			encoding.notApplicableFailures[0].evidence.includes(FIXTURE_SHA256),
 		);
@@ -555,25 +555,25 @@ test(
 
 		// Excluded modules (real bugs, runner cwd, timeouts/flakes, agentService)
 		// are untouched by reference, including their failures and states.
-		for (const moduleId of EXCLUDED_MODULES) {
-			const original = report.modules.find((record) => record.module === moduleId);
-			const before = originalModules.find((record) => record.module === moduleId);
-			const after = moduleById(overlay.modules, moduleId);
+		for (const moduleID of EXCLUDED_MODULES) {
+			const original = report.modules.find((record) => record.module === moduleID);
+			const before = originalModules.find((record) => record.module === moduleID);
+			const after = moduleByID(overlay.modules, moduleID);
 
-			assert.ok(original, moduleId);
-			assert.ok(before, moduleId);
+			assert.ok(original, moduleID);
+			assert.ok(before, moduleID);
 			// Same object as the input (untouched), and deep-equal to the
 			// pre-classification clone.
-			assert.strictEqual(after, original, moduleId);
-			assert.deepEqual(after, before, moduleId);
-			assert.equal(after.notApplicableTests, undefined, moduleId);
-			assert.equal(after.notApplicableFailures, undefined, moduleId);
+			assert.strictEqual(after, original, moduleID);
+			assert.deepEqual(after, before, moduleID);
+			assert.equal(after.notApplicableTests, undefined, moduleID);
+			assert.equal(after.notApplicableFailures, undefined, moduleID);
 		}
 
-		assert.equal(moduleById(overlay.modules, EXCLUDED_MODULES[0]).failed, 2);
-		assert.equal(moduleById(overlay.modules, EXCLUDED_MODULES[1]).failed, 5);
-		assert.equal(moduleById(overlay.modules, EXCLUDED_MODULES[2]).failed, 10);
-		assert.equal(moduleById(overlay.modules, EXCLUDED_MODULES[3]).failed, 1);
+		assert.equal(moduleByID(overlay.modules, EXCLUDED_MODULES[0]).failed, 2);
+		assert.equal(moduleByID(overlay.modules, EXCLUDED_MODULES[1]).failed, 5);
+		assert.equal(moduleByID(overlay.modules, EXCLUDED_MODULES[2]).failed, 10);
+		assert.equal(moduleByID(overlay.modules, EXCLUDED_MODULES[3]).failed, 1);
 
 		assert.deepEqual(overlay.totalsPatch, {
 			failed: 39,
@@ -620,8 +620,8 @@ test(
 		assert.equal(focusedOverlay.matched.length, 52);
 		assert.deepEqual(focusedOverlay.warnings, []);
 
-		const gallery = moduleById(focusedOverlay.modules, MODULE.gallery);
-		const encoding = moduleById(focusedOverlay.modules, MODULE.encoding);
+		const gallery = moduleByID(focusedOverlay.modules, MODULE.gallery);
+		const encoding = moduleByID(focusedOverlay.modules, MODULE.encoding);
 
 		assert.equal(gallery.state, "passed");
 		assert.equal(gallery.passed, 42);
@@ -649,13 +649,13 @@ test(
 
 		// The tunnel load error and host-inapplicable perf module stay untouched.
 		assert.strictEqual(
-			moduleById(focusedOverlay.modules, "vs/platform/agentHost/test/node/tunnelAgentHostService.test"),
+			moduleByID(focusedOverlay.modules, "vs/platform/agentHost/test/node/tunnelAgentHostService.test"),
 			focused.modules.find(
 				(record) => record.module === "vs/platform/agentHost/test/node/tunnelAgentHostService.test",
 			),
 		);
 		assert.strictEqual(
-			moduleById(focusedOverlay.modules, "vs/base/test/common/filters.perf.test"),
+			moduleByID(focusedOverlay.modules, "vs/base/test/common/filters.perf.test"),
 			focused.modules.find(
 				(record) => record.module === "vs/base/test/common/filters.perf.test",
 			),
@@ -669,10 +669,10 @@ test(
 			repoRoot: REPO_ROOT,
 			outDir: jschardet.target?.out,
 		});
-		const recovered = moduleById(jschardet.modules, MODULE.encoding);
+		const recovered = moduleByID(jschardet.modules, MODULE.encoding);
 
 		assert.equal(jschardetOverlay.matched.length, 1);
-		assert.equal(jschardetOverlay.matched[0].ruleId, "encoding-detectbom-utf8-upstream-fixture");
+		assert.equal(jschardetOverlay.matched[0].ruleID, "encoding-detectbom-utf8-upstream-fixture");
 		assert.deepEqual(jschardetOverlay.warnings, []);
 		assert.equal(recovered.state, "passed");
 		assert.equal(recovered.passed, 70);
@@ -696,14 +696,14 @@ test(
 		assert.equal(jschardet.ok, false);
 		// The missing colorRegistryExport module is untouched.
 		assert.equal(
-			moduleById(jschardet.modules, "vs/workbench/contrib/colorTheme/common/colorRegistryExport.test").state,
+			moduleByID(jschardet.modules, "vs/workbench/contrib/colorTheme/common/colorRegistryExport.test").state,
 			"missing",
 		);
 
 		// A run selecting only gallery becomes ok after finalization.
 		const full2 = loadReport(FULL2_PATH);
 		const galleryOnly = makeReport([
-			structuredClone(moduleById(full2.modules, MODULE.gallery)),
+			structuredClone(moduleByID(full2.modules, MODULE.gallery)),
 		]);
 		const galleryOverlay = finalizeWithOverlay(galleryOnly, {
 			variant: full2.variant,
@@ -743,8 +743,8 @@ test(
 			...baseContext,
 			brandProfile: "upstream",
 		});
-		const upstreamMissionControl = moduleById(upstream.modules, MODULE.missionControl);
-		const upstreamSsh = moduleById(upstream.modules, MODULE.ssh);
+		const upstreamMissionControl = moduleByID(upstream.modules, MODULE.missionControl);
+		const upstreamSsh = moduleByID(upstream.modules, MODULE.ssh);
 
 		assert.equal(upstream.matched.length, 84);
 		assert.deepEqual(upstream.warnings, []);
@@ -760,7 +760,7 @@ test(
 		assert.equal(upstreamMissionControl.failed, 2);
 		assert.equal(upstreamSsh.state, "failed");
 		assert.equal(upstreamSsh.failed, 1);
-		assert.equal(moduleById(upstream.modules, MODULE.gallery).state, "passed");
+		assert.equal(moduleByID(upstream.modules, MODULE.gallery).state, "passed");
 		assert.deepEqual(upstream.totalsPatch, {
 			failed: 42,
 			failedModules: 12,
@@ -777,14 +777,14 @@ test(
 		assert.equal(envUpstream.matched.length, 84);
 
 		// devContainerCli available: the 6 dev-container assertions stay failures.
-		const withCli = applyApplicability(report.modules, {
+		const withCLI = applyApplicability(report.modules, {
 			...baseContext,
 			capabilities: { devContainerCli: true },
 		});
-		const devContainer = moduleById(withCli.modules, MODULE.devContainer);
+		const devContainer = moduleByID(withCLI.modules, MODULE.devContainer);
 
-		assert.equal(withCli.matched.length, 81);
-		assert.deepEqual(withCli.warnings, []);
+		assert.equal(withCLI.matched.length, 81);
+		assert.deepEqual(withCLI.warnings, []);
 		assert.strictEqual(
 			devContainer,
 			report.modules.find((record) => record.module === MODULE.devContainer),
@@ -793,9 +793,9 @@ test(
 		assert.equal(devContainer.failed, 6);
 		assert.equal(devContainer.passed, 106);
 		assert.equal(devContainer.pending, 5);
-		assert.equal(moduleById(withCli.modules, MODULE.gallery).state, "passed");
-		assert.equal(moduleById(withCli.modules, MODULE.encoding).notApplicableTests, 1);
-		assert.deepEqual(withCli.totalsPatch, {
+		assert.equal(moduleByID(withCLI.modules, MODULE.gallery).state, "passed");
+		assert.equal(moduleByID(withCLI.modules, MODULE.encoding).notApplicableTests, 1);
+		assert.deepEqual(withCLI.totalsPatch, {
 			failed: 45,
 			failedModules: 11,
 			passedModules: 1294,
@@ -807,7 +807,7 @@ test(
 			...baseContext,
 			capabilities: { fixtureDigest: () => "0".repeat(64) },
 		});
-		const encoding = moduleById(withOtherFixture.modules, MODULE.encoding);
+		const encoding = moduleByID(withOtherFixture.modules, MODULE.encoding);
 
 		assert.equal(withOtherFixture.matched.length, 86);
 		assert.deepEqual(withOtherFixture.warnings, []);
@@ -853,7 +853,7 @@ test("matched failures are removed while unknown failures and passes are preserv
 		["declared one", "declared two"],
 	);
 	assert.equal(overlay.matched[0].module, "vs/test/sample.test");
-	assert.equal(overlay.matched[0].ruleId, "synthetic-rule");
+	assert.equal(overlay.matched[0].ruleID, "synthetic-rule");
 	assert.equal(overlay.matched[0].class, "intentional-variant");
 	assert.equal(overlay.matched[0].reason, "synthetic reason: upstream assertion does not apply");
 	assert.equal(overlay.matched[0].evidence, "synthetic evidence");
@@ -867,7 +867,7 @@ test("matched failures are removed while unknown failures and passes are preserv
 	assert.equal(classified.notApplicableTests, 2);
 	assert.equal(classified.notApplicableFailures.length, 2);
 	assert.equal(classified.notApplicableFailures[0].applicability, "not_applicable");
-	assert.equal(classified.notApplicableFailures[0].ruleId, "synthetic-rule");
+	assert.equal(classified.notApplicableFailures[0].ruleID, "synthetic-rule");
 	assert.equal(classified.notApplicableFailures[0].message, "assertion failed: declared one");
 	assert.deepEqual(overlay.totalsPatch, { failed: 1, notApplicableTests: 2 });
 	assert.deepEqual(overlay.warnings, []);
@@ -1374,7 +1374,7 @@ test("default devContainerCli capability check probes the filesystem and expects
 	fs.mkdirSync(stagedOut, { recursive: true });
 	writePackage(stagedNodeModules, DEV_CONTAINER_CLI_VERSION);
 
-	const found = probeDevContainerCli({ outDir: stagedOut });
+	const found = probeDevContainerCLI({ outDir: stagedOut });
 
 	assert.equal(found.available, true);
 	assert.equal(found.version, "0.91.0");
@@ -1390,14 +1390,14 @@ test("default devContainerCli capability check probes the filesystem and expects
 	const wrongModules = path.join(wrongRoot, "node_modules");
 
 	writePackage(wrongModules, "0.90.0");
-	const wrong = probeDevContainerCli({ nodeModulesDir: wrongModules });
+	const wrong = probeDevContainerCLI({ nodeModulesDir: wrongModules });
 
 	assert.equal(wrong.available, false);
 	assert.equal(wrong.version, "0.90.0");
 	assert.equal(wrong.path, path.join(wrongModules, "@devcontainers", "cli", "devcontainer.js"));
 
 	// Absent package: unavailable.
-	const absent = probeDevContainerCli({
+	const absent = probeDevContainerCLI({
 		nodeModulesDir: path.join(root, "absent", "node_modules"),
 	});
 
@@ -1407,7 +1407,7 @@ test("default devContainerCli capability check probes the filesystem and expects
 	assert.equal(absent.expectedVersion, DEV_CONTAINER_CLI_VERSION);
 
 	// VSCODE_DEV_INJECT_NODE_MODULE_LOOKUP_PATH is honoured like the product.
-	const injected = probeDevContainerCli({
+	const injected = probeDevContainerCLI({
 		env: { VSCODE_DEV_INJECT_NODE_MODULE_LOOKUP_PATH: stagedNodeModules },
 	});
 
@@ -1523,7 +1523,7 @@ test("default fixture digest check hashes the known defective fixture", (t) => {
 		const overlay = applyApplicability(jschardet.modules, {
 			capabilities: { fixtureDigest: () => "0".repeat(64) },
 		});
-		const encoding = moduleById(overlay.modules, MODULE.encoding);
+		const encoding = moduleByID(overlay.modules, MODULE.encoding);
 
 		assert.equal(overlay.matched.length, 0);
 		assert.deepEqual(overlay.warnings, []);

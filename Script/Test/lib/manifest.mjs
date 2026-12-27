@@ -12,7 +12,7 @@
  *   manifest for a compiled `out/vs` or packaged `Static/Application/vs`
  *   directory (and for the `out` or `Static/Application` parent that contains
  *   it).
- * - `normalizeModuleId`, `deriveLayer`, `normalizeLayer`, `normalizeHosts`,
+ * - `normalizeModuleID`, `deriveLayer`, `normalizeLayer`, `normalizeHosts`,
  *   `moduleFilePath`, `toUpstreamTestPath`: shared canonicalisation helpers.
  *
  * ## Expected manifest fields
@@ -33,7 +33,7 @@
  * reserved for the same document with additive fields; this reader accepts
  * both and also tolerates:
  *
- * - `id`, `moduleId`, `path`, `name` or `file` as the module id instead of
+ * - `id`, `moduleID`, `path`, `name` or `file` as the module id instead of
  *   `module`; string module entries are allowed.
  * - `hosts`, `eligibleHosts`, `hostEligibility`, `eligible`, `lanes` or `host`
  *   (string, array, or boolean map) for explicit host eligibility.
@@ -95,7 +95,7 @@ export class ManifestError extends Error {
  * @param {unknown} raw
  * @returns {string}
  */
-export function normalizeModuleId(raw) {
+export function normalizeModuleID(raw) {
 	if (typeof raw !== "string") {
 		return "";
 	}
@@ -120,11 +120,11 @@ export function normalizeModuleId(raw) {
  * The path of a module relative to the compiled `vs` directory, without the
  * `.js` suffix: `vs/base/test/common/strings.test` -> `base/test/common/strings.test`.
  *
- * @param {string} moduleId
+ * @param {string} moduleID
  * @returns {string}
  */
-export function moduleRelativePath(moduleId) {
-	const id = normalizeModuleId(moduleId);
+export function moduleRelativePath(moduleID) {
+	const id = normalizeModuleID(moduleID);
 
 	return id.startsWith("vs/") ? id.slice(3) : id;
 }
@@ -134,11 +134,11 @@ export function moduleRelativePath(moduleId) {
  * id is empty or attempts to escape the `vs` directory.
  *
  * @param {string} vsDir
- * @param {string} moduleId
+ * @param {string} moduleID
  * @returns {string | undefined}
  */
-export function moduleFilePath(vsDir, moduleId) {
-	const relative = moduleRelativePath(moduleId);
+export function moduleFilePath(vsDir, moduleID) {
+	const relative = moduleRelativePath(moduleID);
 
 	if (!relative) {
 		return undefined;
@@ -166,11 +166,11 @@ export function moduleFilePath(vsDir, moduleId) {
  * The upstream-style path used for exclusion matching, relative to the
  * compiled `out` root: `vs/base/test/common/strings.test.js`.
  *
- * @param {string} moduleId
+ * @param {string} moduleID
  * @returns {string}
  */
-export function toUpstreamTestPath(moduleId) {
-	const id = normalizeModuleId(moduleId);
+export function toUpstreamTestPath(moduleID) {
+	const id = normalizeModuleID(moduleID);
 
 	return `${id.startsWith("vs/") ? id : `vs/${id}`}.js`;
 }
@@ -180,11 +180,11 @@ export function toUpstreamTestPath(moduleId) {
  * segment of a module id, collapsed to `common`, `browser`, `node`, `electron`
  * or `unknown`.
  *
- * @param {string} moduleId
+ * @param {string} moduleID
  * @returns {string}
  */
-export function deriveLayer(moduleId) {
-	const segments = normalizeModuleId(moduleId).split("/");
+export function deriveLayer(moduleID) {
+	const segments = normalizeModuleID(moduleID).split("/");
 	const index = segments.indexOf("test");
 
 	if (index < 0) {
@@ -218,10 +218,10 @@ export function deriveLayer(moduleId) {
  * eligibility code can fall back to path rules.
  *
  * @param {unknown} value
- * @param {string} [moduleId]
+ * @param {string} [moduleID]
  * @returns {string}
  */
-export function normalizeLayer(value, moduleId = "") {
+export function normalizeLayer(value, moduleID = "") {
 	if (typeof value === "string" && value.trim().length > 0) {
 		const layer = value.trim().toLowerCase();
 
@@ -250,7 +250,7 @@ export function normalizeLayer(value, moduleId = "") {
 		return layer;
 	}
 
-	return deriveLayer(moduleId);
+	return deriveLayer(moduleID);
 }
 
 /**
@@ -423,32 +423,32 @@ export function parseManifest(text, { source = "<manifest>" } = {}) {
 			);
 		}
 
-		const rawId =
+		const rawID =
 			entry.module ??
 			entry.id ??
-			entry.moduleId ??
+			entry.moduleID ??
 			entry.path ??
 			entry.name ??
 			entry.file ??
 			entry.spec;
-		const moduleId = normalizeModuleId(rawId);
+		const moduleID = normalizeModuleID(rawID);
 
-		if (!moduleId) {
+		if (!moduleID) {
 			throw new ManifestError(
 				`manifest ${source}: modules[${index}] has no module id`,
 			);
 		}
 
-		if (seen.has(moduleId)) {
+		if (seen.has(moduleID)) {
 			warnings.push(
-				`duplicate module id ${moduleId}; keeping the first entry`,
+				`duplicate module id ${moduleID}; keeping the first entry`,
 			);
 			continue;
 		}
 
-		seen.add(moduleId);
+		seen.add(moduleID);
 
-		const layer = normalizeLayer(entry.layer ?? entry.testLayer, moduleId);
+		const layer = normalizeLayer(entry.layer ?? entry.testLayer, moduleID);
 		const rawKind = entry.kind ?? entry.testKind ?? entry.type ?? "test";
 		const kind =
 			typeof rawKind === "string" && rawKind.trim().length > 0
@@ -484,7 +484,7 @@ export function parseManifest(text, { source = "<manifest>" } = {}) {
 		}
 
 		/** @type {{ hosts: string[] | null, kind: string, layer: string, module: string, runtime?: { available: boolean, reason?: string | null } }} */
-		const normalised = { hosts, kind, layer, module: moduleId };
+		const normalised = { hosts, kind, layer, module: moduleID };
 
 		if (runtime) {
 			normalised.runtime = runtime;

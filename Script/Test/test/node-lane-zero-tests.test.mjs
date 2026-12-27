@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { makeFixture, runCli, SOURCES } from "./helpers/fixture.mjs";
+import { makeFixture, runCLI, SOURCES } from "./helpers/fixture.mjs";
 
 /**
  * @param {ReturnType<typeof makeFixture>} fixture
  * @param {string[]} [extra]
  */
 function runNode(fixture, extra = []) {
-	return runCli(fixture, [
+	return runCLI(fixture, [
 		"--lane",
 		"node",
 		"--out",

@@ -11,7 +11,7 @@ import { parseManifest } from "../lib/manifest.mjs";
 import {
 	makeFixture,
 	REPO_ROOT,
-	runCli,
+	runCLI,
 	SOURCES,
 } from "./helpers/fixture.mjs";
 
@@ -162,7 +162,7 @@ test("node lane: runtime.available=false modules are not_applicable with the sta
 	});
 	t.after(() => fixture.cleanup());
 
-	const result = runCli(fixture, [
+	const result = runCLI(fixture, [
 		"--lane",
 		"node",
 		"--out",

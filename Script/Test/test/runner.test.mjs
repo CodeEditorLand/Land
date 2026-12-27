@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";
 import { resolveNodeRuntime } from "../lib/node-lane.mjs";
-import { makeFixture, runCli, SOURCES } from "./helpers/fixture.mjs";
+import { makeFixture, runCLI, SOURCES } from "./helpers/fixture.mjs";
 import { REPO_ROOT } from "./helpers/fixture.mjs";
 
 /**
@@ -10,7 +10,7 @@ import { REPO_ROOT } from "./helpers/fixture.mjs";
  * @param {string[]} [extra]
  */
 function runNode(fixture, extra = []) {
-	return runCli(fixture, [
+	return runCLI(fixture, [
 		"--lane",
 		"node",
 		"--out",
@@ -537,7 +537,7 @@ test("node lane: missing and malformed manifests exit 2 with a report", (t) => {
 	assert.equal(malformed.report.ok, false);
 	assert.match(malformed.report.errors.join("\n"), /manifest parse/);
 
-	const missing = runCli(fixture, [
+	const missing = runCLI(fixture, [
 		"--lane",
 		"node",
 		"--out",
@@ -562,7 +562,7 @@ test("node lane: --json - prints only the JSON report", (t) => {
 	});
 	t.after(() => fixture.cleanup());
 
-	const result = runCli(fixture, [
+	const result = runCLI(fixture, [
 		"--lane",
 		"node",
 		"--out",
@@ -597,12 +597,12 @@ test("node lane: invalid grep and CLI usage errors fail clearly", (t) => {
 		/cannot configure Mocha/,
 	);
 
-	const unknownOption = runCli(fixture, ["--lane", "node", "--bogus"]);
+	const unknownOption = runCLI(fixture, ["--lane", "node", "--bogus"]);
 
 	assert.equal(unknownOption.status, 2);
 	assert.match(unknownOption.stderr, /unknown option --bogus/);
 
-	const missingOut = runCli(fixture, ["--lane", "node"]);
+	const missingOut = runCLI(fixture, ["--lane", "node"]);
 
 	assert.equal(missingOut.status, 2);
 	assert.match(missingOut.stderr, /--out is required/);
@@ -612,7 +612,7 @@ test("browser lane rejects an empty manifest and electron lane remains gated", (
 	const fixture = makeFixture({ modules: [] });
 	t.after(() => fixture.cleanup());
 
-	const browser = runCli(fixture, [
+	const browser = runCLI(fixture, [
 		"--lane",
 		"browser",
 		"--out",
@@ -632,7 +632,7 @@ test("browser lane rejects an empty manifest and electron lane remains gated", (
 		/manifest lists no test modules/,
 	);
 
-	const electron = runCli(fixture, [
+	const electron = runCLI(fixture, [
 		"--lane",
 		"electron",
 		"--out",

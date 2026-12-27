@@ -35,8 +35,8 @@ import { makeFixture, REPO_ROOT } from "./helpers/fixture.mjs";
 const LANE_CLI = path.join(REPO_ROOT, "Script", "Test", "lanes", "browser.mjs");
 const browserPath = findBrowser();
 
-function mod(moduleId, layer = "common", extra = {}) {
-	return { kind: "test", layer, module: moduleId, ...extra };
+function mod(moduleID, layer = "common", extra = {}) {
+	return { kind: "test", layer, module: moduleID, ...extra };
 }
 
 function host(browser, extra = {}) {
@@ -49,7 +49,7 @@ function host(browser, extra = {}) {
 	};
 }
 
-function runLaneCli(fixture, args, options = {}) {
+function runLaneCLI(fixture, args, options = {}) {
 	const result = spawnSync(process.execPath, [LANE_CLI, ...args], {
 		cwd: options.cwd ?? REPO_ROOT,
 		encoding: "utf8",
@@ -745,7 +745,7 @@ test(
 		const fixture = makeBrowserFixture();
 		t.after(() => fixture.cleanup());
 
-		const result = runLaneCli(fixture, [
+		const result = runLaneCLI(fixture, [
 			"--mode",
 			"standalone",
 			"--out",

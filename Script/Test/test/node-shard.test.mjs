@@ -13,16 +13,16 @@ import { mergeShardReports, REPORT_SCHEMA } from "../lib/report.mjs";
 import {
 	makeFixture,
 	REPO_ROOT,
-	runCli,
+	runCLI,
 	SOURCES,
 } from "./helpers/fixture.mjs";
 
 /**
- * @param {string} moduleId
+ * @param {string} moduleID
  * @param {Record<string, unknown>} [extra]
  */
-function mod(moduleId, extra = {}) {
-	return { module: moduleId, layer: "common", kind: "test", ...extra };
+function mod(moduleID, extra = {}) {
+	return { module: moduleID, layer: "common", kind: "test", ...extra };
 }
 
 test("mergeShardReports: de-duplicates carried modules, recomputes totals and sums applicability", () => {
@@ -118,7 +118,7 @@ test("node lane --jobs 2: bounded shards merge into one canonical manifest-order
 	});
 	t.after(() => fixture.cleanup());
 
-	const result = runCli(fixture, [
+	const result = runCLI(fixture, [
 		"--lane",
 		"node",
 		"--out",
@@ -176,7 +176,7 @@ test("node lane --jobs 2: a failure in one shard fails the merged report with ex
 	});
 	t.after(() => fixture.cleanup());
 
-	const result = runCli(fixture, [
+	const result = runCLI(fixture, [
 		"--lane",
 		"node",
 		"--out",
@@ -219,7 +219,7 @@ test("node lane --jobs 4: host-inapplicable entries carried by every shard colla
 	});
 	t.after(() => fixture.cleanup());
 
-	const result = runCli(fixture, [
+	const result = runCLI(fixture, [
 		"--lane",
 		"node",
 		"--out",
@@ -272,7 +272,7 @@ test("node lane --shard 1/2: runs only its deterministic runnable slice and reco
 	});
 	t.after(() => fixture.cleanup());
 
-	const result = runCli(fixture, [
+	const result = runCLI(fixture, [
 		"--lane",
 		"node",
 		"--out",
@@ -310,7 +310,7 @@ test("node lane rejects out-of-range --jobs/--shard values as usage errors", (t)
 		["--shard", "x"],
 		["--jobs", "2", "--shard", "0/2"],
 	]) {
-		const result = runCli(fixture, [
+		const result = runCLI(fixture, [
 			"--lane",
 			"node",
 			"--out",
@@ -416,7 +416,7 @@ test("node lane: applicability overlay classifies declared failures, preserves p
 		module.notApplicableFailures[0].title,
 		"applicability fixture fails as expected",
 	);
-	assert.equal(module.notApplicableFailures[0].ruleId, "declared-fixture-difference");
+	assert.equal(module.notApplicableFailures[0].ruleID, "declared-fixture-difference");
 	assert.equal(module.notApplicableFailures[0].applicability, "not_applicable");
 	assert.match(result.report.applicability.digest, /^[0-9a-f]{64}$/);
 	assert.equal(result.report.applicability.matched, 1);

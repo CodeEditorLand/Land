@@ -125,7 +125,7 @@ import {
 	loadManifest,
 	ManifestError,
 	moduleFilePath,
-	normalizeModuleId,
+	normalizeModuleID,
 	packageIdentityFor,
 	resolveOut,
 } from "./manifest.mjs";
@@ -476,7 +476,7 @@ function toPosix(value) {
  * @param {string} file
  * @returns {any}
  */
-function readJson(file) {
+function readJSON(file) {
 	try {
 		return JSON.parse(fs.readFileSync(file, "utf8"));
 	} catch {
@@ -640,7 +640,7 @@ export async function withWorkingDirectory(directory, fn) {
  * @returns {{ fixtures?: { files?: string[], root?: string }, modules?: { entries?: string[], root?: string, packages?: Array<Record<string, any>> }, schema?: number, unavailable?: Record<string, string> } | null}
  */
 export function readTestRuntime(stagedRoot) {
-	const parsed = readJson(path.join(stagedRoot, "test-runtime.json"));
+	const parsed = readJSON(path.join(stagedRoot, "test-runtime.json"));
 
 	if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
 		return null;
@@ -1201,7 +1201,7 @@ export function prepareFixtureRoot({ repoRoot, outRoot, outDir }) {
 		// under `join(process.cwd(), '.build', ...)`. Keep that writable scratch
 		// local to the throwaway root instead of mutating the Land repository.
 		fs.mkdirSync(path.join(root, ".build"), { recursive: true });
-		const fileRootUrl = pathToFileURL(runOutRoot).href.endsWith("/")
+		const fileRootURL = pathToFileURL(runOutRoot).href.endsWith("/")
 			? pathToFileURL(runOutRoot).href
 			: `${pathToFileURL(runOutRoot).href}/`;
 
@@ -1209,7 +1209,7 @@ export function prepareFixtureRoot({ repoRoot, outRoot, outDir }) {
 			cleanup() {
 				fs.rmSync(root, { force: true, recursive: true });
 			},
-			fileRootUrl,
+			fileRootURL,
 			fixtureNodeModules,
 			nodeModulesDir: fixtureNodeModules,
 			outDir: runOutRoot,
@@ -1278,7 +1278,7 @@ function enoent(pathValue) {
  *   instead of the raw `outRoot` (used by the Node lane; other callers keep
  *   the plain out-root URL).
  */
-export function resolveVscodeGlobals(repoRoot, vsDir, outRoot, options = {}) {
+export function resolveVSCodeGlobals(repoRoot, vsDir, outRoot, options = {}) {
 	const editorRoot = path.join(
 		repoRoot,
 		"Dependency",
@@ -1304,10 +1304,10 @@ export function resolveVscodeGlobals(repoRoot, vsDir, outRoot, options = {}) {
 	/** @type {{ path: string, json: any } | undefined} */
 	let product;
 	/** @type {{ path: string, json: any } | undefined} */
-	let packageJson;
+	let packageJSON;
 
 	for (const candidate of productCandidates) {
-		const json = readJson(candidate);
+		const json = readJSON(candidate);
 
 		if (json && typeof json === "object") {
 			product = { json, path: candidate };
@@ -1316,16 +1316,16 @@ export function resolveVscodeGlobals(repoRoot, vsDir, outRoot, options = {}) {
 	}
 
 	for (const candidate of packageCandidates) {
-		const json = readJson(candidate);
+		const json = readJSON(candidate);
 
 		if (json && typeof json === "object") {
-			packageJson = { json, path: candidate };
+			packageJSON = { json, path: candidate };
 			break;
 		}
 	}
 
 	const nlsPath = path.join(outRoot, "nls.messages.json");
-	const nlsMessages = fs.existsSync(nlsPath) ? readJson(nlsPath) : undefined;
+	const nlsMessages = fs.existsSync(nlsPath) ? readJSON(nlsPath) : undefined;
 	const fixture =
 		options.fixtureRoot === true
 			? prepareFixtureRoot({ outDir: vsDir, outRoot, repoRoot })
@@ -1334,12 +1334,12 @@ export function resolveVscodeGlobals(repoRoot, vsDir, outRoot, options = {}) {
 	return {
 		cleanup: fixture ? () => fixture.cleanup() : undefined,
 		fixture,
-		fileRootUrl: fixture ? fixture.fileRootUrl : pathToFileURL(outRoot).href,
+		fileRootURL: fixture ? fixture.fileRootURL : pathToFileURL(outRoot).href,
 		nlsMessages,
 		outRoot,
-		packageJson: packageJson?.json ?? {},
-		packagePath: packageJson?.path ?? null,
-		productJson: product?.json ?? {},
+		packageJSON: packageJSON?.json ?? {},
+		packagePath: packageJSON?.path ?? null,
+		productJSON: product?.json ?? {},
 		productPath: product?.path ?? null,
 	};
 }
@@ -1347,7 +1347,7 @@ export function resolveVscodeGlobals(repoRoot, vsDir, outRoot, options = {}) {
 /**
  * Install the upstream Node runner globals on `globalThis`.
  *
- * @param {ReturnType<typeof resolveVscodeGlobals>} globals
+ * @param {ReturnType<typeof resolveVSCodeGlobals>} globals
  */
 export function installNodeGlobals(globals) {
 	const fixture = globals.fixture ?? null;
@@ -1442,9 +1442,9 @@ export function installNodeGlobals(globals) {
 	};
 
 	Object.assign(globalThis, {
-		_VSCODE_FILE_ROOT: globals.fileRootUrl,
-		_VSCODE_PACKAGE_JSON: globals.packageJson,
-		_VSCODE_PRODUCT_JSON: globals.productJson,
+		_VSCODE_FILE_ROOT: globals.fileRootURL,
+		_VSCODE_PACKAGE_JSON: globals.packageJSON,
+		_VSCODE_PRODUCT_JSON: globals.productJSON,
 		__mkdirPInTests: mkdirP,
 		__readDirInTests: readDir,
 		__readFileInTests: readFile,
@@ -1498,7 +1498,7 @@ function mochaVersion() {
 
 		for (let depth = 0; depth < 6; depth++) {
 			const candidate = path.join(directory, "package.json");
-			const parsed = readJson(candidate);
+			const parsed = readJSON(candidate);
 
 			if (parsed?.name === "mocha" && typeof parsed.version === "string") {
 				return parsed.version;
@@ -1527,24 +1527,24 @@ function NoopReporter() {}
  *
  * @param {{ modules: Array<{ module: string }> }} manifest
  * @param {string[]} filters
- * @returns {{ selectedIds: Set<string> | null, missingRequested: string[] }}
+ * @returns {{ selectedIDs: Set<string> | null, missingRequested: string[] }}
  */
 export function selectModules(manifest, filters = []) {
 	if (!Array.isArray(filters) || filters.length === 0) {
-		return { missingRequested: [], selectedIds: null };
+		return { missingRequested: [], selectedIDs: null };
 	}
 
-	const byId = new Map(
+	const byID = new Map(
 		manifest.modules.map((record) => [record.module, record]),
 	);
 	/** @type {Set<string>} */
-	const selectedIds = new Set();
+	const selectedIDs = new Set();
 	/** @type {string[]} */
 	const missingRequested = [];
 
 	for (const rawFilter of filters) {
 		for (const part of String(rawFilter).split(",")) {
-			const requested = normalizeModuleId(part);
+			const requested = normalizeModuleID(part);
 
 			if (!requested) {
 				continue;
@@ -1559,18 +1559,18 @@ export function selectModules(manifest, filters = []) {
 			}
 
 			const found = candidates
-				.map((candidate) => byId.get(candidate))
+				.map((candidate) => byID.get(candidate))
 				.find(Boolean);
 
 			if (found) {
-				selectedIds.add(found.module);
+				selectedIDs.add(found.module);
 			} else if (!missingRequested.includes(requested)) {
 				missingRequested.push(requested);
 			}
 		}
 	}
 
-	return { missingRequested, selectedIds };
+	return { missingRequested, selectedIDs };
 }
 
 /**
@@ -1711,12 +1711,12 @@ export async function runNodeLane(options) {
 		return { exitCode: 1, report };
 	}
 
-	const { selectedIds, missingRequested } = selectModules(
+	const { selectedIDs, missingRequested } = selectModules(
 		manifest,
 		moduleFilters,
 	);
 	const orderedRecords = manifest.modules.filter(
-		(record) => selectedIds === null || selectedIds.has(record.module),
+		(record) => selectedIDs === null || selectedIDs.has(record.module),
 	);
 	/** @type {Map<string, ReturnType<typeof makeModuleResult>>} */
 	const results = new Map();
@@ -1925,7 +1925,7 @@ export async function runNodeLane(options) {
 		return { exitCode: 2, report };
 	}
 
-	const globals = resolveVscodeGlobals(
+	const globals = resolveVSCodeGlobals(
 		repoRoot,
 		resolved.outDir,
 		resolved.outRoot,
@@ -2126,7 +2126,7 @@ export async function runNodeLane(options) {
 		// so its tests register in its own instance.
 		/** @type {Set<string>} */
 		const importedTestModules = new Set();
-		const applicableIds = new Set(applicable.map(({ record }) => record.module));
+		const applicableIDs = new Set(applicable.map(({ record }) => record.module));
 
 		for (const { record, file } of applicable) {
 			let source;
@@ -2148,7 +2148,7 @@ export async function runNodeLane(options) {
 					continue;
 				}
 
-				const resolvedId = `vs/${toPosix(
+				const resolvedID = `vs/${toPosix(
 					path.relative(
 						resolved.outDir,
 						path.resolve(path.dirname(file), specifier),
@@ -2156,10 +2156,10 @@ export async function runNodeLane(options) {
 				).replace(/\.js$/, "")}`;
 
 				if (
-					resolvedId !== record.module &&
-					applicableIds.has(resolvedId)
+					resolvedID !== record.module &&
+					applicableIDs.has(resolvedID)
 				) {
-					importedTestModules.add(resolvedId);
+					importedTestModules.add(resolvedID);
 				}
 			}
 		}
@@ -2216,7 +2216,7 @@ export async function runNodeLane(options) {
 		 * @param {string} file
 		 */
 		const loadModule = async (record, file) => {
-			const moduleId = record.module;
+			const moduleID = record.module;
 			/** @type {any} */
 			let moduleMocha;
 
@@ -2226,18 +2226,18 @@ export async function runNodeLane(options) {
 				const described = describeError(error);
 
 				results.set(
-					moduleId,
+					moduleID,
 					makeModuleResult({
 						failures: [
 							{
 								message: `cannot configure Mocha: ${described.message}`,
-								title: moduleId,
+								title: moduleID,
 								type: "load",
 							},
 						],
 						kind: record.kind,
 						layer: record.layer,
-						module: moduleId,
+						module: moduleID,
 						state: "error",
 					}),
 				);
@@ -2253,22 +2253,22 @@ export async function runNodeLane(options) {
 				moduleMocha.suite.emit(
 					Mocha.Suite.constants.EVENT_FILE_PRE_REQUIRE,
 					globalThis,
-					moduleId,
+					moduleID,
 					moduleMocha,
 				);
 				const loaded = await import(
-					`${pathToFileURL(absoluteFile).href}${importedTestModules.has(moduleId) ? "?land-test-own=1" : ""}`
+					`${pathToFileURL(absoluteFile).href}${importedTestModules.has(moduleID) ? "?land-test-own=1" : ""}`
 				);
 				moduleMocha.suite.emit(
 					Mocha.Suite.constants.EVENT_FILE_REQUIRE,
 					loaded,
-					moduleId,
+					moduleID,
 					moduleMocha,
 				);
 				moduleMocha.suite.emit(
 					Mocha.Suite.constants.EVENT_FILE_POST_REQUIRE,
 					globalThis,
-					moduleId,
+					moduleID,
 					moduleMocha,
 				);
 			} catch (error) {
@@ -2278,7 +2278,7 @@ export async function runNodeLane(options) {
 				/** @type {Record<string, unknown>} */
 				const failure = {
 					message: described.message,
-					title: moduleId,
+					title: moduleID,
 					type: "load",
 				};
 
@@ -2287,12 +2287,12 @@ export async function runNodeLane(options) {
 				}
 
 				results.set(
-					moduleId,
+					moduleID,
 					makeModuleResult({
 						failures: [failure],
 						kind: record.kind,
 						layer: record.layer,
-						module: moduleId,
+						module: moduleID,
 						state: "error",
 					}),
 				);
@@ -2314,7 +2314,7 @@ export async function runNodeLane(options) {
 		 * @param {{ moduleMocha: any, record: any }} loadedModule
 		 */
 		const runLoadedModule = async ({ moduleMocha, record }) => {
-			const moduleId = record.module;
+			const moduleID = record.module;
 
 			/** @type {{ passed: number, failed: number, pending: number, failures: Array<Record<string, unknown>>, tests: Array<{ title: string, state: string, durationMs: number }>, durationMs: number }} */
 			const entry = {
@@ -2346,7 +2346,7 @@ export async function runNodeLane(options) {
 					: null;
 
 			if (trace) {
-				process.stderr.write(`land-test[node] start ${moduleId}\n`);
+				process.stderr.write(`land-test[node] start ${moduleID}\n`);
 			}
 
 			try {
@@ -2549,7 +2549,7 @@ export async function runNodeLane(options) {
 			} catch (error) {
 				if (trace) {
 					process.stderr.write(
-						`land-test[node] error ${moduleId} ${describeError(error).message}\n`,
+						`land-test[node] error ${moduleID} ${describeError(error).message}\n`,
 					);
 				}
 
@@ -2557,7 +2557,7 @@ export async function runNodeLane(options) {
 				/** @type {Record<string, unknown>} */
 				const failure = {
 					message: `Mocha failed to run module: ${described.message}`,
-					title: moduleId,
+					title: moduleID,
 					type: "load",
 				};
 
@@ -2566,12 +2566,12 @@ export async function runNodeLane(options) {
 				}
 
 				results.set(
-					moduleId,
+					moduleID,
 					makeModuleResult({
 						failures: [failure],
 						kind: record.kind,
 						layer: record.layer,
-						module: moduleId,
+						module: moduleID,
 						state: "error",
 					}),
 				);
@@ -2582,18 +2582,18 @@ export async function runNodeLane(options) {
 				const message = `module made no test progress within the watchdog window${timedOutAt ? ` while running "${timedOutAt}"` : ""}; aborted`;
 				const failures = [
 					...entry.failures,
-					{ message, title: moduleId, type: "timeout" },
+					{ message, title: moduleID, type: "timeout" },
 				];
 
 				results.set(
-					moduleId,
+					moduleID,
 					makeModuleResult({
 						durationMs: Date.now() - startedAt,
 						failed: entry.failed + 1,
 						failures,
 						kind: record.kind,
 						layer: record.layer,
-						module: moduleId,
+						module: moduleID,
 						passed: entry.passed,
 						pending: entry.pending,
 						state: "failed",
@@ -2602,7 +2602,7 @@ export async function runNodeLane(options) {
 
 				if (trace) {
 					process.stderr.write(
-						`land-test[node] timeout ${moduleId} ${message}\n`,
+						`land-test[node] timeout ${moduleID} ${message}\n`,
 					);
 				}
 
@@ -2621,7 +2621,7 @@ export async function runNodeLane(options) {
 					state = "filtered";
 					reason = `grep matched no tests in module (grep: ${grep})`;
 				} else {
-					const benignReason = benignEmptyReason(moduleId);
+					const benignReason = benignEmptyReason(moduleID);
 
 					if (benignReason) {
 						// Upstream does not fail a module that registers no tests.
@@ -2633,7 +2633,7 @@ export async function runNodeLane(options) {
 						state = "empty";
 						entry.failures.push({
 							message: "module registered no tests",
-							title: moduleId,
+							title: moduleID,
 							type: "empty",
 						});
 					}
@@ -2645,14 +2645,14 @@ export async function runNodeLane(options) {
 			}
 
 			results.set(
-				moduleId,
+				moduleID,
 				makeModuleResult({
 					durationMs: entry.durationMs,
 					failed: entry.failed,
 					failures: entry.failures,
 					kind: record.kind,
 					layer: record.layer,
-					module: moduleId,
+					module: moduleID,
 					passed: entry.passed,
 					pending: entry.pending,
 					reason,
@@ -2663,7 +2663,7 @@ export async function runNodeLane(options) {
 
 			if (trace) {
 				process.stderr.write(
-					`land-test[node] done ${moduleId} state=${state} passed=${entry.passed} failed=${entry.failed} pending=${entry.pending} ms=${Date.now() - startedAt}\n`,
+					`land-test[node] done ${moduleID} state=${state} passed=${entry.passed} failed=${entry.failed} pending=${entry.pending} ms=${Date.now() - startedAt}\n`,
 				);
 			}
 		};

@@ -7,7 +7,7 @@ import {
 	deriveLayer,
 	ManifestError,
 	moduleFilePath,
-	normalizeModuleId,
+	normalizeModuleID,
 	packageIdentityFor,
 	parseManifest,
 	resolveOut,
@@ -82,7 +82,7 @@ test("tolerates likely schema-2 field names and string module entries", () => {
 					layer: "common",
 				},
 				"vs/base/test/common/b.test.js",
-				{ hosts: "node", moduleId: "vs/base/test/node/c.test.ts" },
+				{ hosts: "node", moduleID: "vs/base/test/node/c.test.ts" },
 				{
 					host: { browser: true, node: false },
 					path: "src/vs/base/test/common/d.test",
@@ -286,22 +286,22 @@ test("refuses unknown future schemas and malformed manifests", () => {
 
 test("normalises module ids without losing the vs prefix", () => {
 	assert.equal(
-		normalizeModuleId("vs/base/test/common/strings.test"),
+		normalizeModuleID("vs/base/test/common/strings.test"),
 		"vs/base/test/common/strings.test",
 	);
 	assert.equal(
-		normalizeModuleId("src/vs/base/test/common/strings.test.ts"),
+		normalizeModuleID("src/vs/base/test/common/strings.test.ts"),
 		"vs/base/test/common/strings.test",
 	);
 	assert.equal(
-		normalizeModuleId("./vs\\base\\test\\common\\strings.test.js"),
+		normalizeModuleID("./vs\\base\\test\\common\\strings.test.js"),
 		"vs/base/test/common/strings.test",
 	);
 	assert.equal(
-		normalizeModuleId("vs/base/test/common/strings.test.d.ts"),
+		normalizeModuleID("vs/base/test/common/strings.test.d.ts"),
 		"vs/base/test/common/strings.test",
 	);
-	assert.equal(normalizeModuleId(42), "");
+	assert.equal(normalizeModuleID(42), "");
 	assert.equal(
 		toUpstreamTestPath("vs/base/test/common/strings.test"),
 		"vs/base/test/common/strings.test.js",
@@ -572,15 +572,15 @@ test("node eligibility excludes the upstream Node runner's explicit globs and no
 		],
 	];
 
-	for (const [moduleId, pattern] of cases) {
+	for (const [moduleID, pattern] of cases) {
 		const decision = nodeEligibility({
 			hosts: null,
 			kind: "test",
 			layer: "common",
-			module: moduleId,
+			module: moduleID,
 		});
-		assert.equal(decision.applicable, false, moduleId);
-		assert.match(decision.reason, pattern, moduleId);
+		assert.equal(decision.applicable, false, moduleID);
+		assert.match(decision.reason, pattern, moduleID);
 	}
 
 	const fixture = nodeEligibility({

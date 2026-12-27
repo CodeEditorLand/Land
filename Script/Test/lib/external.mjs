@@ -30,7 +30,7 @@
  *   or Electron. The lane CLIs are stubs until a host adapter is wired.
  */
 
-import { deriveLayer, normalizeLayer, normalizeModuleId } from "./manifest.mjs";
+import { deriveLayer, normalizeLayer, normalizeModuleID } from "./manifest.mjs";
 import {
 	createReport,
 	describeError,
@@ -63,7 +63,7 @@ export function adaptWorkbenchModuleReport(raw, fallback = {}) {
 		);
 	}
 
-	const moduleID = normalizeModuleId(raw.module ?? fallback.module ?? "");
+	const moduleID = normalizeModuleID(raw.module ?? fallback.module ?? "");
 
 	if (!moduleID) {
 		throw new TypeError(

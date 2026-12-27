@@ -108,7 +108,7 @@ export function makeFixture(options = {}) {
  * @param {string[]} args
  * @param {{ cwd?: string, env?: Record<string, string | undefined> }} [options]
  */
-export function runCli(fixture, args, options = {}) {
+export function runCLI(fixture, args, options = {}) {
 	const jsonIndex = args.indexOf("--json");
 	const reportPath =
 		jsonIndex >= 0 && args[jsonIndex + 1] && args[jsonIndex + 1] !== "-"

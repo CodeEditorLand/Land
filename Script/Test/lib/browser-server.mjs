@@ -38,7 +38,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { resolveVscodeGlobals } from "./node-lane.mjs";
+import { resolveVSCodeGlobals } from "./node-lane.mjs";
 
 /** The Sky harness source directory. */
 export const HARNESS_SOURCE = path.resolve(
@@ -312,11 +312,11 @@ export async function startStaticServer(options) {
 
 	if (!explicitEnv) {
 		try {
-			const globals = resolveVscodeGlobals(repoRoot, outDir, outRoot);
+			const globals = resolveVSCodeGlobals(repoRoot, outDir, outRoot);
 
 			resolvedEnv = {
-				package: globals.packageJson,
-				product: globals.productJson,
+				package: globals.packageJSON,
+				product: globals.productJSON,
 			};
 
 			if (globals.nlsMessages !== undefined) {

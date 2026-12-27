@@ -221,7 +221,7 @@ shape) as numeric, numeric string, `v1`, or `land.test.manifest.v2`. Unknown
 future schemas are refused rather than guessed at; a missing schema is assumed
 to be 1 with a warning. Tolerated aliases:
 
-- module id: `module`, `id`, `moduleId`, `path`, `name`, `file`, or a bare
+- module id: `module`, `id`, `moduleID`, `path`, `name`, `file`, or a bare
   string entry; `.js`/`.ts` suffixes, `./`, leading `/`, backslashes and a
   leading `src/` are normalised away.
 - host eligibility: `hosts`, `eligibleHosts`, `hostEligibility`, `eligible`,
@@ -392,7 +392,7 @@ themselves were reused).
 - `totals.notApplicableTests` counts individual failed tests classified by the
   applicability overlay; each affected module carries `notApplicableTests` and
   `notApplicableFailures: [{ ...failure, applicability: "not_applicable",
-  ruleId, class, reason, evidence }]`. `applicability.matched` is the same
+  ruleID, class, reason, evidence }]`. `applicability.matched` is the same
   total for the run (summed across shards).
 - `nodeRuntime` records the Node executable/source/version that executed the
   lane. `shards: { count, index }` records the shard assignment; a merged

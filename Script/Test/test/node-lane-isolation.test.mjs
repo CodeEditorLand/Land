@@ -2,14 +2,14 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
-import { makeFixture, runCli } from "./helpers/fixture.mjs";
+import { makeFixture, runCLI } from "./helpers/fixture.mjs";
 
 /**
  * @param {ReturnType<typeof makeFixture>} fixture
  * @param {string[]} [extra]
  */
 function runNode(fixture, extra = []) {
-	return runCli(fixture, [
+	return runCLI(fixture, [
 		"--lane",
 		"node",
 		"--out",
@@ -349,7 +349,7 @@ test("node lane: a module that disables the Mocha timeout and never settles is b
 	});
 	t.after(() => fixture.cleanup());
 
-	const result = runCli(
+	const result = runCLI(
 		fixture,
 		[
 			"--lane",

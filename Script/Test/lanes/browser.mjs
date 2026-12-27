@@ -88,7 +88,7 @@ import {
 	loadManifest,
 	ManifestError,
 	moduleFilePath,
-	normalizeModuleId,
+	normalizeModuleID,
 	packageIdentityFor,
 	resolveOut,
 } from "../lib/manifest.mjs";
@@ -189,10 +189,10 @@ function readRawManifestEntries(manifestPath) {
 				continue;
 			}
 
-			const id = normalizeModuleId(
+			const id = normalizeModuleID(
 				raw.module ??
 					raw.id ??
-					raw.moduleId ??
+					raw.moduleID ??
 					raw.path ??
 					raw.name ??
 					raw.file ??
@@ -478,12 +478,12 @@ async function runBrowserLaneAsync(options) {
 	});
 
 	const rawEntries = readRawManifestEntries(resolved.manifestPath);
-	const { selectedIds, missingRequested } = selectModules(
+	const { selectedIDs, missingRequested } = selectModules(
 		manifest,
 		moduleFilters,
 	);
 	const orderedRecords = manifest.modules.filter(
-		(record) => selectedIds === null || selectedIds.has(record.module),
+		(record) => selectedIDs === null || selectedIDs.has(record.module),
 	);
 	const harnessPath = path.resolve(
 		cwd,
