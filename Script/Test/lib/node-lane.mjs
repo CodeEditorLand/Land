@@ -74,7 +74,6 @@
  *   real staged module location; staging must provide that sibling `src` tree.
  */
 
-import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -194,9 +193,6 @@ function readJson(file) {
 	}
 }
 
-/** Source-file extensions never needed as test fixtures. */
-const SOURCE_CODE_EXTENSIONS = new Set([".ts", ".tsx", ".map"]);
-
 /**
  * Link a directory to an existing directory (junction on Windows, directory
  * symlink elsewhere), falling back to a copy when links are unavailable.
@@ -224,107 +220,6 @@ function linkDirectory(target, linkPath) {
 	}
 }
 
-/**
- * Copy the upstream test assets a Node run can read through `src/vs`:
- * snapshot directories, the diffing fixtures, the callback page and non-code
- * files under `test/` directories. Returns whether anything was copied, so
- * empty directory skeletons are pruned from the cache.
- *
- * @param {string} fromDir
- * @param {string} toDir
- * @param {string} relative
- * @returns {boolean}
- */
-function copyTestAssets(fromDir, toDir, relative) {
-	let copied = false;
-
-	for (const entry of fs.readdirSync(fromDir, { withFileTypes: true })) {
-		const from = path.join(fromDir, entry.name);
-		const to = path.join(toDir, entry.name);
-		const rel = relative ? `${relative}/${entry.name}` : entry.name;
-
-		if (entry.isDirectory()) {
-			if (
-				entry.name === "__snapshots__" ||
-				rel === "editor/test/node/diffing/fixtures"
-			) {
-				fs.mkdirSync(path.dirname(to), { recursive: true });
-				fs.cpSync(from, to, { recursive: true });
-				copied = true;
-			} else if (copyTestAssets(from, to, rel)) {
-				copied = true;
-			}
-		} else if (entry.isFile()) {
-			const extension = path.extname(entry.name).toLowerCase();
-			const underTest = relative.split("/").includes("test");
-
-			if (
-				rel === "code/browser/workbench/callback.html" ||
-				(underTest && !SOURCE_CODE_EXTENSIONS.has(extension))
-			) {
-				fs.mkdirSync(toDir, { recursive: true });
-				fs.copyFileSync(from, to);
-				copied = true;
-			}
-		}
-	}
-
-	return copied;
-}
-
-/**
- * Build (once) and return a cache of the upstream Editor's test assets.
- *
- * @param {string} sourceRoot upstream `.../Editor/src` directory
- * @returns {string} cached `vs` directory
- */
-function ensureUpstreamAssetTemplate(sourceRoot) {
-	const packageJson = readJson(path.join(sourceRoot, "..", "package.json"));
-	const key = crypto
-		.createHash("sha1")
-		.update(
-			`${path.resolve(sourceRoot)}|${packageJson?.version ?? ""}|${packageJson?.distro ?? ""}`,
-		)
-		.digest("hex")
-		.slice(0, 16);
-	const cacheBase = path.join(os.tmpdir(), "land-test-assets");
-	const templateRoot = path.join(cacheBase, key);
-	const marker = path.join(templateRoot, ".complete");
-	const templateVs = path.join(templateRoot, "vs");
-
-	if (fs.existsSync(marker)) {
-		return templateVs;
-	}
-
-	fs.mkdirSync(cacheBase, { recursive: true });
-
-	const staging = fs.mkdtempSync(path.join(cacheBase, "build-"));
-	const stagingVs = path.join(staging, "vs");
-
-	try {
-		if (!copyTestAssets(path.join(sourceRoot, "vs"), stagingVs, "")) {
-			fs.mkdirSync(stagingVs, { recursive: true });
-		}
-
-		fs.writeFileSync(path.join(staging, ".complete"), "ok\n", "utf8");
-
-		try {
-			fs.renameSync(staging, templateRoot);
-		} catch (error) {
-			if (!fs.existsSync(marker)) {
-				throw error;
-			}
-
-			fs.rmSync(staging, { force: true, recursive: true });
-		}
-	} catch (error) {
-		fs.rmSync(staging, { force: true, recursive: true });
-		throw error;
-	}
-
-	return templateVs;
-}
-
 /** Path segments under `src/vs` that a test writes directly through `node:fs`. */
 const MUTABLE_FIXTURE_SEGMENTS = [
 	"editor",
@@ -335,9 +230,11 @@ const MUTABLE_FIXTURE_SEGMENTS = [
 ];
 
 /**
- * Create `<runSrc>/vs` from a read-only template: every directory is linked
- * except the diffing fixture directory, which is copied so direct writes stay
- * in this run's scratch root.
+ * Create `<runSrc>/vs` from a read-only upstream `vs` tree: every directory
+ * is linked (so source files, snapshots, extension resources and fixtures are
+ * visible) except the diffing fixture directory, which is copied so direct
+ * `node:fs` writes stay in this run's scratch root. Writes through the
+ * `__*InTests` globals are redirected to the overlay by `installNodeGlobals`.
  *
  * @param {string} templateVsDir
  * @param {string} runSrcDir
@@ -406,8 +303,10 @@ function looksLikeUpstreamOut(outDir) {
  *
  * - `out` -> staged out tree (contains `vs/` and `nls.messages.json`)
  * - `node_modules` -> staged `node_modules` (when present)
+ * - `extensions` -> staged `extensions` (when present)
+ * - `build` -> upstream Editor `build` (policy data read by agentHost tests)
  * - `product.json`, `package.json` -> copies from the staged root
- * - `src/vs/...` -> read-only links/copies of upstream test assets; the
+ * - `src/vs/...` -> read-only links to the upstream source tree; the
  *   diffing fixtures directory is copied fresh for this run
  * - `.overlay/` -> scratch for `__*InTests` writes under `src`
  *
@@ -433,6 +332,12 @@ export function prepareFixtureRoot({ repoRoot, outRoot, outDir }) {
 			linkDirectory(stagedNodeModules, path.join(root, "node_modules"));
 		}
 
+		const stagedExtensions = path.join(stagedRoot, "extensions");
+
+		if (fs.existsSync(stagedExtensions)) {
+			linkDirectory(stagedExtensions, path.join(root, "extensions"));
+		}
+
 		for (const name of ["product.json", "package.json"]) {
 			const source = path.join(stagedRoot, name);
 
@@ -449,6 +354,19 @@ export function prepareFixtureRoot({ repoRoot, outRoot, outDir }) {
 			"Editor",
 			"src",
 		);
+		const upstreamBuild = path.join(
+			repoRoot,
+			"Dependency",
+			"Microsoft",
+			"Dependency",
+			"Editor",
+			"build",
+		);
+
+		if (fs.existsSync(upstreamBuild)) {
+			linkDirectory(upstreamBuild, path.join(root, "build"));
+		}
+
 		const fixtureSrc = path.join(stagedRoot, "src");
 		/** @type {string | null} */
 		let sourceRoot = null;
@@ -463,7 +381,7 @@ export function prepareFixtureRoot({ repoRoot, outRoot, outDir }) {
 			fs.existsSync(path.join(upstreamSrc, "vs"))
 		) {
 			sourceRoot = upstreamSrc;
-			templateVs = ensureUpstreamAssetTemplate(upstreamSrc);
+			templateVs = path.join(upstreamSrc, "vs");
 		}
 
 		const srcDir = path.join(root, "src");
@@ -1254,6 +1172,96 @@ export async function runNodeLane(options) {
 			}
 		};
 
+		// Some upstream test files import another `.test.js` file for helper
+		// exports (e.g. `getBracketPairsInRange.test` imports `tokenizer.test`,
+		// `nodejsWatcher.test` imports `parcelWatcher.test`). With Node's ESM
+		// cache the imported file's top-level `suite()` would register its tests
+		// into the importer's Mocha instance and the imported module's own turn
+		// would find the module cached and register nothing. Pre-evaluate those
+		// imported test modules in a throwaway Mocha (so the importer sees only
+		// cached exports), then import each with a distinct URL on its own turn
+		// so its tests register in its own instance.
+		/** @type {Set<string>} */
+		const importedTestModules = new Set();
+		const applicableIds = new Set(applicable.map(({ record }) => record.module));
+
+		for (const { record, file } of applicable) {
+			let source;
+
+			try {
+				source = fs.readFileSync(file, "utf8");
+			} catch {
+				continue;
+			}
+
+			const importPattern =
+				/(?:from\s+|import\s*\(\s*)["']([^"']+\.test\.js)["']/g;
+			let match;
+
+			while ((match = importPattern.exec(source))) {
+				const specifier = match[1];
+
+				if (!specifier.startsWith(".")) {
+					continue;
+				}
+
+				const resolvedId = `vs/${toPosix(
+					path.relative(
+						resolved.outDir,
+						path.resolve(path.dirname(file), specifier),
+					),
+				).replace(/\.js$/, "")}`;
+
+				if (
+					resolvedId !== record.module &&
+					applicableIds.has(resolvedId)
+				) {
+					importedTestModules.add(resolvedId);
+				}
+			}
+		}
+
+		for (const { record, file } of applicable) {
+			if (!importedTestModules.has(record.module)) {
+				continue;
+			}
+
+			/** @type {any} */
+			let quarantineMocha;
+
+			try {
+				quarantineMocha = new Mocha({ ...moduleMochaOptions });
+			} catch {
+				continue;
+			}
+
+			try {
+				quarantineMocha.suite.emit(
+					Mocha.Suite.constants.EVENT_FILE_PRE_REQUIRE,
+					globalThis,
+					record.module,
+					quarantineMocha,
+				);
+				const loaded = await import(pathToFileURL(path.resolve(file)).href);
+				quarantineMocha.suite.emit(
+					Mocha.Suite.constants.EVENT_FILE_REQUIRE,
+					loaded,
+					record.module,
+					quarantineMocha,
+				);
+				quarantineMocha.suite.emit(
+					Mocha.Suite.constants.EVENT_FILE_POST_REQUIRE,
+					globalThis,
+					record.module,
+					quarantineMocha,
+				);
+			} catch {
+				// The module's own turn re-evaluates it and reports the error.
+			}
+
+			collectRootHooks(quarantineMocha);
+		}
+
 		/**
 		 * Load one module into its own Mocha instance. The fresh instance owns
 		 * a private TDD suite stack and hook tree, so a throw during
@@ -1303,7 +1311,9 @@ export async function runNodeLane(options) {
 					moduleId,
 					moduleMocha,
 				);
-				const loaded = await import(pathToFileURL(absoluteFile).href);
+				const loaded = await import(
+					`${pathToFileURL(absoluteFile).href}${importedTestModules.has(moduleId) ? "?land-test-own=1" : ""}`
+				);
 				moduleMocha.suite.emit(
 					Mocha.Suite.constants.EVENT_FILE_REQUIRE,
 					loaded,

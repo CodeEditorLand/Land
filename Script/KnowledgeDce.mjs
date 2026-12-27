@@ -39,11 +39,20 @@
  *   `Profiles[<name>].Defines` maps a define name to the exact JS literal a
  *   bundler should substitute; `DynamicDefines` names literals that are not
  *   frozen (`__INCREMENT__` for non-production without an explicit Increment).
+ *   `Summary.ProfileAssets[<name>]` is `{ EmbeddedAssets, SchemeAssets }`
+ *   derived from the resolved host (`Build::Resolution::Host::Resolve`:
+ *   `Tauri-Server` for `Product=Server`, `Tauri` for `FileSystem` without the
+ *   `Embedded`/`Minimal` preset, otherwise `Tauri-Embed`).
+ *   `Summary.ProfileIpcTiers[<name>]` is `{ Tiers, Prefixes,
+ *   ReachableRoutePrefixes }`: the distinct dispatch values (plus the global
+ *   IPC fallback), every dispatch prefix, and the prefixes that resolve to a
+ *   host tier (`Mountain`/`Node`/`NodeDeferred`/`WebSocket`).
  *   `Variants["<profile>+<Overlay>"]` applies one tier-changing flavor overlay
- *   on top of the profile tiers and records the delta against the profile:
- *   `Tiers` (resolved), `ChangedTiers`, `Defines` (only literals that differ
- *   from `Profiles[Profile].Defines`), `RouteDispatch`/`FallbackPrefixes`
- *   (null when unchanged), `NodePrefixes`, `DeadBranches`.
+ *   on top of the profile tiers and records only the delta against the
+ *   profile: `ChangedTiers` (resolved tiers = `Profiles[Profile].Tiers`
+ *   overlaid with `ChangedTiers`), `Defines` (only literals that differ from
+ *   `Profiles[Profile].Defines`), `RouteDispatch`/`FallbackPrefixes` (null
+ *   when unchanged), `NodePrefixes`, `DeadBranches`.
  * - `Certificate.json`: input digests, stage keys/digests, plan digest,
  *   invariant results and counts. Deterministic for a given input set.
  * - `State.json`: the content-addressed cache (stage keys + cached service
@@ -79,7 +88,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { ExtractRustDefineTable } from "./Validate/lib/Extract.mjs";
 
 /** Bump when a semantic change alters the emitted plan. */
-export const MachineVersion = "knowledge-dce/3";
+export const MachineVersion = "knowledge-dce/5";
 
 /** Generated output directory, relative to the Land root. */
 export const ArtifactDirectory = ".config/land/generated/knowledge-dce";
@@ -178,6 +187,11 @@ function SortKeys(Value) {
 /** Deterministic pretty JSON with a trailing newline. */
 export function PrettyJson(Value) {
 	return `${JSON.stringify(SortKeys(Value), null, 2)}\n`;
+}
+
+/** Deterministic compact JSON (sorted keys) with a trailing newline. */
+export function CompactJson(Value) {
+	return `${JSON.stringify(SortKeys(Value))}\n`;
 }
 
 /** Inner text of the balanced `{...}` starting at `Start`; `End` is the closing index. */
@@ -637,6 +651,32 @@ export function ReachableSidesOf(Descriptor) {
 	return Sides;
 }
 
+/**
+ * Resolved host adapter for one profile, mirroring `Build::Resolution::Host::Resolve`:
+ * `Product=Server` -> `Tauri-Server`; `TierSchemeAssets=FileSystem` without the
+ * `Embedded`/`Minimal` preset -> `Tauri`; otherwise `Tauri-Embed`. The frontend
+ * is embedded in the binary when the host is `Tauri-Embed`, or when `Tauri` is
+ * forced to embed by the `Embedded`/`Minimal` preset.
+ */
+export function ResolveHostOf(Descriptor, Env, Tiers) {
+	const EmbeddedPreset = ["Embedded", "Minimal"].includes(
+		Env["LandPreset"] ?? Descriptor.Preset,
+	);
+	const Product = Env["Product"] ?? Descriptor.Product ?? "";
+	const SchemeAssets = Tiers["SchemeAssets"] ?? "Embedded";
+	const Host =
+		Product === "Server"
+			? "Tauri-Server"
+			: SchemeAssets === "FileSystem" && !EmbeddedPreset
+				? "Tauri"
+				: "Tauri-Embed";
+	return {
+		Host,
+		EmbeddedAssets: Host === "Tauri-Embed" || (Host === "Tauri" && EmbeddedPreset),
+		SchemeAssets,
+	};
+}
+
 /** Decide one profile (optionally under one flavor overlay's tier delta). */
 function DecideOne(Descriptor, Env, Overlay, Values) {
 	const Tiers = {};
@@ -776,6 +816,8 @@ function DecideOne(Descriptor, Env, Overlay, Values) {
 		});
 	}
 
+	const HostInfo = ResolveHostOf(Descriptor, Env, Tiers);
+
 	return {
 		Descriptor: {
 			Name: Descriptor.Name,
@@ -801,6 +843,8 @@ function DecideOne(Descriptor, Env, Overlay, Values) {
 		},
 		Tiers,
 		TierExtras,
+		Host: HostInfo.Host,
+		EmbeddedAssets: HostInfo.EmbeddedAssets,
 		ProductFlavor:
 			Overlay?.ProductFlavor ?? Env["ProductFlavor"] ?? Descriptor.Flavor ?? null,
 		Defines: SortedDefines,
@@ -1024,6 +1068,8 @@ export function BuildPlan(Graph, Decisions, Services) {
 			Descriptor: Decision.Descriptor,
 			Tiers: Decision.Tiers,
 			TierExtras: Decision.TierExtras,
+			Host: Decision.Host,
+			EmbeddedAssets: Decision.EmbeddedAssets,
 			ProductFlavor: Decision.ProductFlavor,
 			Defines: Decision.Defines,
 			DynamicDefines: Decision.DynamicDefines,
@@ -1064,7 +1110,6 @@ export function BuildPlan(Graph, Decisions, Services) {
 			Profile: Decision.Profile,
 			Overlay: Decision.Overlay,
 			ProductFlavor: Decision.ProductFlavor,
-			Tiers: Decision.Tiers,
 			ChangedTiers,
 			Defines: ChangedDefines,
 			DynamicDefines: Decision.DynamicDefines,
@@ -1093,6 +1138,29 @@ export function BuildPlan(Graph, Decisions, Services) {
 		}
 	}
 
+	const HostTiers = new Set(["Mountain", "Node", "NodeDeferred", "WebSocket"]);
+	const ProfileAssets = {};
+	const ProfileIpcTiers = {};
+	for (const [Name, Decision] of Object.entries(Decisions.Profiles)) {
+		ProfileAssets[Name] = {
+			EmbeddedAssets: Decision.EmbeddedAssets,
+			SchemeAssets: Decision.Tiers["SchemeAssets"] ?? "Embedded",
+		};
+		const Prefixes = Object.keys(Decision.RouteDispatch).sort();
+		ProfileIpcTiers[Name] = {
+			Tiers: [
+				...new Set([
+					...Object.values(Decision.RouteDispatch),
+					Decision.Tiers["IPC"] ?? "Mountain",
+				]),
+			].sort(),
+			Prefixes,
+			ReachableRoutePrefixes: Prefixes.filter((Prefix) =>
+				HostTiers.has(Decision.RouteDispatch[Prefix]),
+			),
+		};
+	}
+
 	const Summary = {
 		Profiles: Object.keys(Profiles).length,
 		Variants: Object.keys(Variants).length,
@@ -1109,6 +1177,8 @@ export function BuildPlan(Graph, Decisions, Services) {
 		TierChangingOverlays: Graph.TierChangingOverlays,
 		DeadBranchProfiles,
 		DeadBranchVariants,
+		ProfileAssets,
+		ProfileIpcTiers,
 		Facts: {
 			Services: Graph.Facts.Services,
 			Consumers: Graph.Facts.Consumers,
@@ -1385,6 +1455,93 @@ export function ValidatePlan(Graph, Decisions, Plan, Values, Services) {
 			: `mismatch: ${BadProjection.slice(0, 5).join(", ")}`,
 	);
 
+	const HostIssues = [];
+	const EmbeddedCounts = { true: 0, false: 0 };
+	for (const [Name, Decision] of ProfileDecisions) {
+		const Env = Values.ProfileEnvs[Name]?.env ?? {};
+		const EmbeddedPreset = ["Embedded", "Minimal"].includes(
+			Env["LandPreset"] ?? Decision.Descriptor.Preset,
+		);
+		const Product = Env["Product"] ?? Decision.Descriptor.Product ?? "";
+		const SchemeAssets = Decision.Tiers["SchemeAssets"] ?? "Embedded";
+		const ExpectedHost =
+			Product === "Server"
+				? "Tauri-Server"
+				: SchemeAssets === "FileSystem" && !EmbeddedPreset
+					? "Tauri"
+					: "Tauri-Embed";
+		const ExpectedEmbedded =
+			ExpectedHost === "Tauri-Embed" ||
+			(ExpectedHost === "Tauri" && EmbeddedPreset);
+		if (
+			Decision.Host !== ExpectedHost ||
+			Decision.EmbeddedAssets !== ExpectedEmbedded
+		) {
+			HostIssues.push(`${Name}:${Decision.Host}/${ExpectedHost}`);
+		}
+		EmbeddedCounts[String(Decision.EmbeddedAssets)]++;
+	}
+	Add(
+		"host-embedded-derivation",
+		HostIssues.length === 0 &&
+			EmbeddedCounts["true"] > 0 &&
+			EmbeddedCounts["false"] > 0,
+		HostIssues.length === 0
+			? `${EmbeddedCounts["true"]} profiles embed the frontend (host Tauri-Embed or forced by the Embedded/Minimal preset), ${EmbeddedCounts["false"]} do not (Tauri-Server or FileSystem Tauri)`
+			: `mismatch: ${HostIssues.slice(0, 5).join(", ")}`,
+	);
+
+	const SummaryIssues = [];
+	const AssetsSummary = Plan.Summary.ProfileAssets ?? {};
+	const IpcSummary = Plan.Summary.ProfileIpcTiers ?? {};
+	if (
+		CanonicalJson(Object.keys(AssetsSummary).sort()) !==
+		CanonicalJson(ProfileNames)
+	) {
+		SummaryIssues.push("profile-assets-keys");
+	}
+	if (
+		CanonicalJson(Object.keys(IpcSummary).sort()) !==
+		CanonicalJson(ProfileNames)
+	) {
+		SummaryIssues.push("profile-ipc-keys");
+	}
+	for (const [Name, Decision] of ProfileDecisions) {
+		const ExpectedAssets = {
+			EmbeddedAssets: Decision.EmbeddedAssets,
+			SchemeAssets: Decision.Tiers["SchemeAssets"] ?? "Embedded",
+		};
+		if (CanonicalJson(AssetsSummary[Name]) !== CanonicalJson(ExpectedAssets)) {
+			SummaryIssues.push(`${Name}:assets`);
+		}
+		const ExpectedIpc = {
+			Tiers: [
+				...new Set([
+					...Object.values(Decision.RouteDispatch),
+					Decision.Tiers["IPC"] ?? "Mountain",
+				]),
+			].sort(),
+			Prefixes: Object.keys(Decision.RouteDispatch).sort(),
+			ReachableRoutePrefixes: Object.keys(Decision.RouteDispatch)
+				.filter((Prefix) =>
+					["Mountain", "Node", "NodeDeferred", "WebSocket"].includes(
+						Decision.RouteDispatch[Prefix],
+					),
+				)
+				.sort(),
+		};
+		if (CanonicalJson(IpcSummary[Name]) !== CanonicalJson(ExpectedIpc)) {
+			SummaryIssues.push(`${Name}:ipc`);
+		}
+	}
+	Add(
+		"summary-profile-tables",
+		SummaryIssues.length === 0,
+		SummaryIssues.length === 0
+			? `Summary.ProfileAssets and Summary.ProfileIpcTiers cover all ${ProfileNames.length} profiles and equal the profile decisions`
+			: `mismatch: ${SummaryIssues.slice(0, 5).join(", ")}`,
+	);
+
 	const ExpectedVariants = ProfileNames.flatMap((Name) =>
 		Graph.TierChangingOverlays.map((Overlay) => `${Name}+${Overlay}`),
 	);
@@ -1589,7 +1746,7 @@ export async function Run(Root, Options = {}) {
 		: Sha256(CanonicalJson([MachineVersion, "services", "skipped"]));
 
 	const Plan = BuildPlan(Graph, Decisions, Services);
-	const PlanText = PrettyJson(Plan);
+	const PlanText = CompactJson(Plan);
 	const PlanDigest = Sha256(PlanText);
 	const PlanKey = Sha256(
 		CanonicalJson([

@@ -382,3 +382,49 @@ test("node lane: a module that disables the Mocha timeout and never settles is b
 	assert.equal(afterHang.state, "passed");
 	assert.equal(afterHang.passed, 1);
 });
+
+test("node lane: a test module imported by another test module for helpers keeps its own stats", (t) => {
+	const fixture = makeFixture({
+		files: {
+			"vs/base/test/common/helperWithTests.test": `export class Helper {
+	value() {
+		return 42;
+	}
+}
+
+suite("helper module tests", () => {
+	test("helper test runs once", () => {});
+});
+`,
+			"vs/base/test/common/importer.test": `import assert from "node:assert/strict";
+import { Helper } from "./helperWithTests.test.js";
+
+suite("importer tests", () => {
+	test("uses the helper export without absorbing its tests", () => {
+		assert.equal(new Helper().value(), 42);
+	});
+});
+`,
+		},
+		modules: [
+			mod("vs/base/test/common/importer.test"),
+			mod("vs/base/test/common/helperWithTests.test"),
+		],
+	});
+	t.after(() => fixture.cleanup());
+
+	const result = runNode(fixture);
+
+	assert.equal(result.status, 0, result.stderr);
+	assert.ok(result.report, result.stderr);
+	assert.equal(result.report.ok, true);
+	assert.equal(result.report.totals.passed, 2);
+	assert.equal(result.report.totals.passedModules, 2);
+	assert.deepEqual(
+		result.report.modules.map((module) => [module.module, module.passed]),
+		[
+			["vs/base/test/common/importer.test", 1],
+			["vs/base/test/common/helperWithTests.test", 1],
+		],
+	);
+});

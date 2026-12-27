@@ -92,6 +92,16 @@
       "Ok": true
     },
     {
+      "Detail": "42 profiles embed the frontend (host Tauri-Embed or forced by the Embedded/Minimal preset), 54 do not (Tauri-Server or FileSystem Tauri)",
+      "Id": "host-embedded-derivation",
+      "Ok": true
+    },
+    {
+      "Detail": "Summary.ProfileAssets and Summary.ProfileIpcTiers cover all 96 profiles and equal the profile decisions",
+      "Id": "summary-profile-tables",
+      "Ok": true
+    },
+    {
       "Detail": "672 profile x overlay variants (Bundled, Full, NodeFirst, Production, Production.Shim, RustOnly, Shim)",
       "Id": "variant-overlay-coverage",
       "Ok": true
@@ -112,33 +122,33 @@
       "Ok": true
     }
   ],
-  "PlanDigest": "22eb3be45d6fde1443310bd66cb208d58c1f1ee7b1e4628ee75b46dc490c38ef",
+  "PlanDigest": "13f5acdc89e5e445a35e5e7471ee17c3a54427288513559db7fe99a6f7f0cc79",
   "Stages": [
     {
       "Digest": "d70b80354df71e94e20040a1e4694fd404952f4d320dbd62895e28b1e0f854c6",
-      "Key": "d5b01c917dece10012273084ac82031e9102d392788bec7c596a743f8ed2d096",
+      "Key": "e1f848bd418bac24d0b89284823a4872417025a6d4b6e40f83cb433f6f14f8f7",
       "Name": "ingest"
     },
     {
       "Digest": "49fba9b9bb62830ae9dcb57f411238041a1d809b25f161937ee6b25daa44cca9",
-      "Key": "5a03c5d014c6951eecf7cf53514c58b3d5090cd6dbd96b9728b79cedff69e35b",
+      "Key": "0e7f594b43162dfb628af2813b968891ca6294ae9c501bd74dc3a88c09fc7043",
       "Name": "knowledge"
     },
     {
       "Digest": "6b34cd4e92ee092cff10978c16062006dacc3a5b7cb2b5e2c5e044fd72a3d0a0",
-      "Key": "fdb7b5e1574146458cdb29a008569c98cab6039bbac6f4cb0d85281f111a0cb4",
+      "Key": "2db58b81e30ba38d1f1dae34fa901d4ba179750a9d220f745d059c20c4468276",
       "Name": "decide"
     },
     {
       "Digest": "35ac6cddb94346ccd4fbf62fd25b434470e366cfd1e6367a8156f80fb6e81728",
-      "Key": "7a1e15c557985d9830e9bca7f5e625d964d2013d91a94c91ce4be4681b14cd50",
+      "Key": "68740381403863fef912fe20cdfe7fa000fec620c9bf875ec718cc7c1628a229",
       "Name": "services"
     },
     {
-      "Digest": "22eb3be45d6fde1443310bd66cb208d58c1f1ee7b1e4628ee75b46dc490c38ef",
-      "Key": "32643cf378c3ab67b861aaa843301b93af5e35b4f50e7cc0348d2c2bb64141a8",
+      "Digest": "13f5acdc89e5e445a35e5e7471ee17c3a54427288513559db7fe99a6f7f0cc79",
+      "Key": "af1bd3a8513d364229169bf92fa5615ad88d782435dc6d0ce3cac4d09e0f71d3",
       "Name": "plan"
     }
   ],
-  "Version": "knowledge-dce/3"
+  "Version": "knowledge-dce/5"
 }

@@ -240,6 +240,51 @@ export function Run(Options = {}) {
 		`planDigest=${Cert?.PlanDigest} stage=${PlanStage?.Digest}`,
 	);
 
+	const PlanBytesDigest = Sha256(PlanPath);
+
+	Report.Check(
+		"Certificate.PlanDigest equals sha256 of Plan.json bytes",
+		String(Cert?.PlanDigest ?? "").toLowerCase() === PlanBytesDigest,
+		`certificate=${Cert?.PlanDigest} actual=${PlanBytesDigest}`,
+	);
+
+	const StatePath = join(Directory, "State.json");
+
+	if (IsFile(StatePath)) {
+		const StateParsed = ReadJson(StatePath);
+
+		if (!StateParsed.Ok) {
+			Report.Error("parse knowledge-dce/State.json", StateParsed.Error);
+		} else {
+			const State = StateParsed.Value;
+			const StateProblems = [];
+
+			if (State?.PlanDigest !== Cert?.PlanDigest) {
+				StateProblems.push(`PlanDigest state=${State?.PlanDigest} certificate=${Cert?.PlanDigest}`);
+			}
+
+			const CertificateBytesDigest = Sha256(CertificatePath);
+
+			if (String(State?.CertificateDigest ?? "").toLowerCase() !== CertificateBytesDigest) {
+				StateProblems.push(
+					`CertificateDigest state=${State?.CertificateDigest} actual=${CertificateBytesDigest}`,
+				);
+			}
+
+			if (State?.Version !== Cert?.Version) {
+				StateProblems.push(`Version state=${State?.Version} certificate=${Cert?.Version}`);
+			}
+
+			Report.Check(
+				"State.json cache metadata agrees with Certificate.json and its file digests",
+				StateProblems.length === 0,
+				StateProblems.join("; "),
+			);
+		}
+	} else {
+		Report.Info("knowledge-dce/State.json", "not present; cache metadata check skipped");
+	}
+
 	// ---- Certificate input freshness (non-glob entries) ---------------------
 
 	const Inputs = Cert?.Inputs && typeof Cert.Inputs === "object" ? Cert.Inputs : {};
@@ -328,11 +373,15 @@ export function Run(Options = {}) {
 		if (Findings.length < 400) Findings.push(`${Where}: ${Message}`);
 	};
 	const DeadBranchCounts = {};
+	const VariantBranchCounts = {};
 	const PruneTotal = { Count: 0 };
 	const PruneIds = new Set();
 	const DefineCounts = new Set();
 
-	const ValidateDecision = (Kind, Name, Decision, RequireAll) => {
+	// Profiles carry the full Tiers/Defines/RouteDispatch decision. Variants
+	// (plan v4) are sparse overlay deltas: ChangedTiers, a Defines delta and an
+	// optional RouteDispatch delta, so coverage is required only for profiles.
+	const ValidateDecision = (Kind, Name, Decision, Full) => {
 		const Where = `${Kind}/${Name}`;
 
 		if (!Decision || typeof Decision !== "object") {
@@ -341,6 +390,10 @@ export function Run(Options = {}) {
 		}
 
 		const Tiers = Decision.Tiers && typeof Decision.Tiers === "object" ? Decision.Tiers : {};
+		const ChangedTiers =
+			Decision.ChangedTiers && typeof Decision.ChangedTiers === "object"
+				? Decision.ChangedTiers
+				: {};
 		const Defines = Decision.Defines && typeof Decision.Defines === "object" ? Decision.Defines : {};
 		const Dynamic = new Set(Array.isArray(Decision.DynamicDefines) ? Decision.DynamicDefines : []);
 		const RouteDispatch =
@@ -348,42 +401,61 @@ export function Run(Options = {}) {
 				? Decision.RouteDispatch
 				: {};
 
-		DefineCounts.add(Object.keys(Defines).length);
+		if (Full) DefineCounts.add(Object.keys(Defines).length);
 
-		// Tiers: every capability has an allowed value.
-		for (const [Capability, Allowed] of Unions) {
-			if (!(Capability in Tiers)) {
-				Fail(Where, `Tiers missing capability '${Capability}'`);
-				continue;
+		if (Full) {
+			// Profiles: every Tier.ts capability has an allowed value.
+			for (const [Capability, Allowed] of Unions) {
+				if (!(Capability in Tiers)) {
+					Fail(Where, `Tiers missing capability '${Capability}'`);
+					continue;
+				}
+
+				const Value = Tiers[Capability];
+
+				if (typeof Value !== "string" || !Allowed.has(Value)) {
+					Fail(Where, `Tiers.${Capability}='${Value}' is not allowed [${[...Allowed].join(", ")}]`);
+				}
 			}
 
-			const Value = Tiers[Capability];
+			// Every Tiers key (including TierExtras/Shim) emits both defines.
+			for (const [Capability, Value] of Object.entries(Tiers)) {
+				if (typeof Value !== "string" || Value.length === 0) {
+					Fail(Where, `Tiers.${Capability} is not a non-empty string`);
+				}
 
-			if (typeof Value !== "string" || !Allowed.has(Value)) {
-				Fail(Where, `Tiers.${Capability}='${Value}' is not allowed [${[...Allowed].join(", ")}]`);
+				for (const Key of [`__LandTier_${Capability}__`, `import.meta.env.Tier${Capability}`]) {
+					if (!(Key in Defines)) {
+						Fail(Where, `Defines missing '${Key}' for Tiers key '${Capability}'`);
+					} else if (Defines[Key] !== JSON.stringify(Value)) {
+						Fail(
+							Where,
+							`Defines['${Key}']=${JSON.stringify(Defines[Key])} != JSON.stringify(Tiers.${Capability})`,
+						);
+					}
+				}
 			}
-		}
+		} else {
+			// Variants: ChangedTiers deltas must stay inside the capability union.
+			for (const [Capability, Value] of Object.entries(ChangedTiers)) {
+				if (typeof Value !== "string" || Value.length === 0) {
+					Fail(Where, `ChangedTiers.${Capability} is not a non-empty string`);
+					continue;
+				}
 
-		// Every Tiers key (including TierExtras/Shim) emits both defines.
-		for (const [Capability, Value] of Object.entries(Tiers)) {
-			if (typeof Value !== "string" || Value.length === 0) {
-				Fail(Where, `Tiers.${Capability} is not a non-empty string`);
-			}
+				const Allowed = Unions.get(Capability);
 
-			for (const Key of [`__LandTier_${Capability}__`, `import.meta.env.Tier${Capability}`]) {
-				if (!(Key in Defines)) {
-					Fail(Where, `Defines missing '${Key}' for Tiers key '${Capability}'`);
-				} else if (Defines[Key] !== JSON.stringify(Value)) {
+				if (Allowed && !Allowed.has(Value)) {
 					Fail(
 						Where,
-						`Defines['${Key}']=${JSON.stringify(Defines[Key])} != JSON.stringify(Tiers.${Capability})`,
+						`ChangedTiers.${Capability}='${Value}' is not allowed [${[...Allowed].join(", ")}]`,
 					);
 				}
 			}
 		}
 
-		// Shared define vocabulary.
-		if (RequireAll) {
+		// Shared define vocabulary (profiles only).
+		if (Full) {
 			for (const Define of SharedDefines) {
 				if (!(Define in Defines)) {
 					Fail(Where, `Defines missing shared row '${Define}'`);
@@ -406,20 +478,38 @@ export function Run(Options = {}) {
 			}
 		}
 
-		// Route dispatch covers every ChannelRouteTier prefix with an allowed value.
-		for (const [Prefix, Capability] of Routes) {
-			if (!(Prefix in RouteDispatch)) {
-				Fail(Where, `RouteDispatch missing prefix '${Prefix}'`);
-				continue;
+		if (Full) {
+			// Route dispatch covers every ChannelRouteTier prefix with an allowed value.
+			for (const [Prefix, Capability] of Routes) {
+				if (!(Prefix in RouteDispatch)) {
+					Fail(Where, `RouteDispatch missing prefix '${Prefix}'`);
+					continue;
+				}
+
+				const Allowed = Unions.get(Capability);
+
+				if (Allowed && !Allowed.has(RouteDispatch[Prefix])) {
+					Fail(
+						Where,
+						`RouteDispatch.${Prefix}='${RouteDispatch[Prefix]}' not allowed for ${Capability} [${[...Allowed].join(", ")}]`,
+					);
+				}
 			}
+		} else {
+			// Variants: only the dispatched prefixes present in the delta are checked.
+			for (const [Prefix, Value] of Object.entries(RouteDispatch)) {
+				const Capability = Routes.get(Prefix);
 
-			const Allowed = Unions.get(Capability);
+				if (!Capability) continue;
 
-			if (Allowed && !Allowed.has(RouteDispatch[Prefix])) {
-				Fail(
-					Where,
-					`RouteDispatch.${Prefix}='${RouteDispatch[Prefix]}' not allowed for ${Capability} [${[...Allowed].join(", ")}]`,
-				);
+				const Allowed = Unions.get(Capability);
+
+				if (Allowed && !Allowed.has(Value)) {
+					Fail(
+						Where,
+						`RouteDispatch.${Prefix}='${Value}' not allowed for ${Capability} [${[...Allowed].join(", ")}]`,
+					);
+				}
 			}
 		}
 
@@ -430,8 +520,12 @@ export function Run(Options = {}) {
 		}
 
 		for (const Branch of Array.isArray(Decision.DeadBranches) ? Decision.DeadBranches : []) {
-			if (Kind === "profile" && Branch?.Id) {
+			if (!Branch?.Id) continue;
+
+			if (Kind === "profile") {
 				DeadBranchCounts[Branch.Id] = (DeadBranchCounts[Branch.Id] ?? 0) + 1;
+			} else {
+				VariantBranchCounts[Branch.Id] = (VariantBranchCounts[Branch.Id] ?? 0) + 1;
 			}
 		}
 
@@ -508,6 +602,28 @@ export function Run(Options = {}) {
 		"Certificate.Counts.DeadBranchProfiles equals the Plan dead-branch counts",
 		DeadProblems.length === 0,
 		DeadProblems.join("; "),
+	);
+
+	const ExpectedVariantDead = Counts.DeadBranchVariants ?? {};
+	const VariantDeadProblems = [];
+
+	for (const Id of new Set([
+		...Object.keys(ExpectedVariantDead),
+		...Object.keys(VariantBranchCounts),
+	])) {
+		if (
+			Number(ExpectedVariantDead[Id] ?? 0) !== (VariantBranchCounts[Id] ?? 0)
+		) {
+			VariantDeadProblems.push(
+				`${Id}: certificate=${ExpectedVariantDead[Id] ?? 0} plan=${VariantBranchCounts[Id] ?? 0}`,
+			);
+		}
+	}
+
+	Report.Check(
+		"Certificate.Counts.DeadBranchVariants equals the Plan variant dead-branch counts",
+		VariantDeadProblems.length === 0,
+		VariantDeadProblems.join("; "),
 	);
 
 	const Services = Plan?.Services && typeof Plan.Services === "object" ? Plan.Services : {};

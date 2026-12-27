@@ -936,6 +936,42 @@ export function validateRepository(repoRoot = REPO_ROOT) {
 				`${PATHS.tauriConfigs.base}: dangerousDisableAssetCspModification disables Tauri's CSP nonce/hash injection; CSP is static and must stay reviewed`,
 			);
 		}
+		// Optional cross-check against Rest's reflected tauriConfig fact. The
+		// generator deliberately reads the canonical config, not the fact; a
+		// stale fact is reported so consumers of the fact do not drift.
+		const factRelativePath = "Element/Rest/Generated/Fact/tauriConfig.json";
+		if (existsSync(join(repoRoot, factRelativePath))) {
+			try {
+				const rows = JSON.parse(read(repoRoot, factRelativePath));
+				if (Array.isArray(rows)) {
+					const byKey = new Map(rows.map((row) => [row.Key, row.Value]));
+					for (const [directive, rawValue] of Object.entries(baseCsp)) {
+						const expectedValue = Array.isArray(rawValue)
+							? rawValue.join(" ")
+							: rawValue;
+						const factKey = `app.security.csp.${directive}`;
+						if (byKey.get(factKey) !== expectedValue) {
+							warnings.push(
+								`${factRelativePath}: CSP fact "${factKey}" disagrees with ${PATHS.tauriConfigs.base}; refresh the Rest tauriConfig fact`,
+							);
+						}
+					}
+					const hasDevCspRows = rows.some((row) =>
+						String(row.Key).startsWith("app.security.devCsp"),
+					);
+					if (hasDevCspRows && baseConfig.app?.security?.devCsp === undefined) {
+						warnings.push(
+							`${factRelativePath}: fact still carries app.security.devCsp rows after devCsp was removed from ${PATHS.tauriConfigs.base}; refresh the Rest tauriConfig fact`,
+						);
+					}
+					info.tauriConfigFactRows = rows.length;
+				}
+			} catch (cause) {
+				warnings.push(
+					`${factRelativePath}: cannot cross-check CSP fact (${cause.message})`,
+				);
+			}
+		}
 	}
 	for (const key of ["prod", "store"]) {
 		const relativePath = PATHS.tauriConfigs[key];
