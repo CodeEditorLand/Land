@@ -37,7 +37,7 @@ pub fn Fn(
 			.strip_prefix(Authored)
 			.map_err(|Why| format!("{}: {Why}", File.display()))?;
 
-		let Relative_Text = Relative.to_string_lossy().replace('\\', "/");
+		let Relative_Text = Spatial::Path::Slash::Fn(&Relative.to_string_lossy());
 
 		let Target = Out.join(Relative);
 

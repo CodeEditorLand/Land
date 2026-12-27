@@ -67,7 +67,7 @@
 		"prettier-plugin-tailwindcss": "0.8.1",
 		"prettier-plugin-toml": "4.1.0",
 		"sinon": "22.1.0",
-		"sinon-test": "3.1.6",
+		"sinon-test": "4.0.0",
 		"tailwindcss": "4.3.5",
 		"turbo": "2.11.17",
 		"typescript": "7.1.2"

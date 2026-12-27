@@ -17,9 +17,11 @@ fn Fn() {
 
 	let Bad:Vec<String> = All
 		.iter()
-		.filter(|Path| !B!(Path |> Lossy).replace('\\', "/").contains("/Test/"))
+		.filter(|Path| {
+			!Hosted::Path::Slash::Fn(&B!(Path |> Lossy)).contains("/Test/")
+		})
 		.filter(|Path| matches!(B!(Extension(Path)), Some("py") | Some("mjs")))
-		.map(|Path| B!(Path |> Lossy).replace('\\', "/"))
+		.map(|Path| Hosted::Path::Slash::Fn(&B!(Path |> Lossy)))
 		.collect();
 
 	assert!(Bad.is_empty(), "script helpers present: {Bad:?}");

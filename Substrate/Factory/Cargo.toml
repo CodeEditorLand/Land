@@ -24,6 +24,7 @@ Compositional = { workspace = true }
 Connective = { workspace = true }
 Evidential = { workspace = true }
 Lexical = { workspace = true }
+Spatial = { workspace = true }
 
 # --- External crates ---
 bbtree = { workspace = true }

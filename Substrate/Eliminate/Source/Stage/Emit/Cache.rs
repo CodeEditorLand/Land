@@ -516,7 +516,7 @@ fn Collect_Sources(Root:&Path, Dir:&Path, Out:&mut Vec<String>) {
 			Collect_Sources(Root, &Path, Out);
 		} else if Name.ends_with(".rs") {
 			if let Ok(Rel) = Path.strip_prefix(Root) {
-				Out.push(Rel.to_string_lossy().replace('\\', "/"));
+				Out.push(Hosted::Path::Slash::Fn(&Rel.to_string_lossy()));
 			}
 		}
 	}
@@ -566,7 +566,7 @@ fn Key_Path(At:&Path, Cwd:&Path, Workspace:&Path) -> Option<String> {
 		.map(Path::to_path_buf)
 		.unwrap_or(Cleaned);
 
-	let Text = Shown.to_string_lossy().replace('\\', "/");
+	let Text = Hosted::Path::Slash::Fn(&Shown.to_string_lossy());
 
 	if Text.is_empty()
 		|| Text.contains('\t')

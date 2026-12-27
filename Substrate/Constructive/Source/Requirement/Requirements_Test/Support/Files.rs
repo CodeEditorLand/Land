@@ -8,7 +8,7 @@ pub fn Fn(Root:&Path, Out:&mut Vec<std::path::PathBuf>) {
 	for Each in Entries.flatten() {
 		let Path = Each.path();
 
-		let Text = Path.to_string_lossy().replace('\\', "/");
+		let Text = Hosted::Path::Slash::Fn(&Path.to_string_lossy());
 
 		if Text.contains("/Target/")
 			|| Text.contains("/Dependency/")

@@ -18,7 +18,7 @@ fn Fn() {
 	let Bad:Vec<String> = All
 		.iter()
 		.filter(|Path| B!(Extension(Path)) == Some("json"))
-		.map(|Path| B!(Path |> Lossy).replace('\\', "/"))
+		.map(|Path| Hosted::Path::Slash::Fn(&B!(Path |> Lossy)))
 		.filter(|Text| {
 			Text.contains("/Model/")
 				|| Text.contains("/Store/Facts/")

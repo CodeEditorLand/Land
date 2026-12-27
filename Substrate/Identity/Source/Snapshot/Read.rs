@@ -114,7 +114,7 @@ pub fn Fn(
 				false => super::File::Fn(&Package.join(&Relative))?,
 			},
 
-			Path:Relative.to_string_lossy().replace('\\', "/"),
+			Path:Hosted::Path::Slash::Fn(&Relative.to_string_lossy()),
 		});
 	}
 

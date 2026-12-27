@@ -3,13 +3,7 @@
 /// Normalise a path the way the compiler's VFS keys it: forward slashes and
 /// no leading `./`.
 pub(in crate::TypeScript::Validate) fn Fn(Path:&str) -> String {
-	let mut Out = Path.replace('\\', "/");
-
-	while Out.starts_with("./") {
-		Out = Out[2..].to_string();
-	}
-
-	Out
+	Spatial::Path::Module::Fn(Path)
 }
 
 use std::{
