@@ -1,0 +1,14 @@
+//! # Syntactic::TypeScript::Emit::Json: serialized JSON
+
+/// Serialize one value as JSON through `serde_json`.
+///
+/// # Errors
+///
+/// Returns `Fault::Serialize` when the serializer refuses the value.
+pub fn Fn<T:Serialize>(Value:&T) -> Result<String, Fault> {
+	serde_json::to_string(Value)
+		.map_err(|Each| Fault::Serialize(Each.to_string()))
+}
+
+use crate::TypeScript::Emit::Fault::Enum as Fault;
+use serde::Serialize;

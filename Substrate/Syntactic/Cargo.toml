@@ -28,12 +28,16 @@ Lexeme = { workspace = true }
 
 # --- External crates ---
 bbtree = { workspace = true }
+lightningcss = { workspace = true }
 oxc_allocator = { workspace = true }
 oxc_ast = { workspace = true }
+oxc_ast_visit = { workspace = true }
 oxc_codegen = { workspace = true }
+oxc_diagnostics = { workspace = true }
 oxc_parser = { workspace = true }
 oxc_span = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
 syn = { workspace = true, features = ["full", "parsing"] }
 tsrs_ast = { workspace = true }
 tsrs_contentmapper = { workspace = true }
@@ -42,9 +46,6 @@ tsrs_diagnostics = { workspace = true }
 tsrs_execute = { workspace = true }
 tsrs_scanner = { workspace = true }
 tsrs_vfs = { workspace = true }
-
-[dev-dependencies]
-serde_json = { workspace = true }
 
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 # Without this, `cargo test -p Syntactic` reports "0 passed", which reads as success

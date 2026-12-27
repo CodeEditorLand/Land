@@ -1,8 +1,14 @@
 //! # Syntactic::TypeScript::Parse::Diagnostics: Diagnostics
 
 /// The diagnostics of one parse, one message per diagnostic.
+///
+/// The structured form is `Parse::Report::Fn`; this keeps the historical
+/// string projection for callers that only need messages.
 pub fn Fn(Return:&ParserReturn<'_>) -> Vec<String> {
-	Return.diagnostics.iter().map(|Each| Each.to_string()).collect()
+	crate::TypeScript::Parse::Report::Fn(Return)
+		.into_iter()
+		.map(|Each| Each.Message)
+		.collect()
 }
 
 use oxc_allocator::Allocator;

@@ -1,0 +1,21 @@
+//! # Syntactic::TypeScript::Traverse: one shared OXC traversal entry
+//!
+//! ## Contract
+//!
+//! - `Visit` and `walk` MUST be OXC's own traversal re-exported under one
+//!   shared path, so Elements do not carry parallel walkers.
+//! - `Fn(Program, Visitor)` MUST run `visit_program` once over the parsed AST.
+//!
+//! ## Limits
+//!
+//! - Traversal only; no semantic scoping. Use OXC's `SemanticBuilder` when a
+//!   pass needs resolved symbols.
+
+/// Run one OXC visitor over a parsed program.
+pub fn Fn<'a, V: Visit<'a>>(Program:&Program<'a>, Visitor:&mut V) {
+	Visitor.visit_program(Program);
+}
+
+pub use oxc_ast_visit::{Visit, walk};
+
+use oxc_ast::ast::Program;

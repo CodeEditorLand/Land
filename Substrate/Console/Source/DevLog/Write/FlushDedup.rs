@@ -5,10 +5,7 @@ pub fn Fn() {
 	match Dedup.lock() {
 		Ok(mut State) => {
 			if State.Count > 1 {
-				Hosted::BestEffort_Stderr!(
-					"  (x{})\n",
-					State.Count
-				);
+				Hosted::BestEffort_Stderr!("  (x{})\n", State.Count);
 			}
 
 			State.LastKey.clear();

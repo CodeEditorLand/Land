@@ -5,6 +5,9 @@
 //! - `Fn::Fn`, `Tokens::Fn` and `File::Fn` MUST be the one OXC `Parser::new`
 //!   boundary; `Diagnostics::Fn` MUST be the one diagnostic-to-string
 //!   projection.
+//! - `Expression::Fn` MUST be the one OXC expression parse boundary, and
+//!   `Report::Fn`/`Report::Diagnostics` the structured diagnostic projection
+//!   over the same OXC diagnostics.
 //! - An unknown file extension keeps the historical unambiguous JavaScript
 //!   fallback in `File::Fn`.
 //!
@@ -14,8 +17,14 @@
 
 pub mod Diagnostics;
 
+pub mod Diagnostic;
+
+pub mod Expression;
+
 pub mod File;
 
 pub mod Fn;
+
+pub mod Report;
 
 pub mod Tokens;

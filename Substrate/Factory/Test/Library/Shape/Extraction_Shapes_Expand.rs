@@ -37,10 +37,7 @@ fn Fn() {
 	);
 
 	assert!(
-		Has(
-			&Numbered,
-			".and_then(::serde_json::Value::as_u64).unwrap_or(0)"
-		),
+		Has(&Numbered, ".and_then(::serde_json::Value::as_u64).unwrap_or(0)"),
 		"{Numbered}"
 	);
 
@@ -61,10 +58,7 @@ fn Fn() {
 	);
 
 	assert!(
-		Has(
-			&Valued,
-			".cloned().unwrap_or(::serde_json::Value::Null)"
-		),
+		Has(&Valued, ".cloned().unwrap_or(::serde_json::Value::Null)"),
 		"{Valued}"
 	);
 
@@ -73,10 +67,7 @@ fn Fn() {
 	);
 
 	assert!(
-		Has(
-			&Child,
-			".get(\"files\").and_then(|Each| Each.get(\"icon\"))"
-		),
+		Has(&Child, ".get(\"files\").and_then(|Each| Each.get(\"icon\"))"),
 		"{Child}"
 	);
 

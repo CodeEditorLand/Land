@@ -30,10 +30,7 @@ pub fn Fn(Tag:&str, Message:&str) {
 					State.Count = 1;
 
 					if HadPrev && PrevCount > 1 {
-						Hosted::BestEffort_Stderr!(
-							"  (x{})\n",
-							PrevCount
-						);
+						Hosted::BestEffort_Stderr!("  (x{})\n", PrevCount);
 					}
 
 					true
@@ -42,18 +39,10 @@ pub fn Fn(Tag:&str, Message:&str) {
 
 			Err(_) => true,
 		} {
-			Hosted::BestEffort_Stderr!(
-				"[DEV:{}] {}\n",
-				TagUpper,
-				Aliased
-			);
+			Hosted::BestEffort_Stderr!("[DEV:{}] {}\n", TagUpper, Aliased);
 		}
 	} else {
-		Hosted::BestEffort_Stderr!(
-			"[DEV:{}] {}\n",
-			TagUpper,
-			Message
-		);
+		Hosted::BestEffort_Stderr!("[DEV:{}] {}\n", TagUpper, Message);
 	}
 }
 

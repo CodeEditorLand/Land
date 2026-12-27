@@ -39,10 +39,7 @@ macro_rules! CLI_Main {
 
 						Err(Cause) => {
 							let _ = $crate::Stdio::Stderr::Fn(
-								::std::format_args!(
-									"Error: {}\n",
-									Cause
-								),
+								::std::format_args!("Error: {}\n", Cause),
 							);
 
 							std::process::exit(1);
@@ -58,12 +55,10 @@ macro_rules! CLI_Main {
 				},
 
 				Err(Cause) => {
-					let _ = $crate::Stdio::Stderr::Fn(
-						::std::format_args!(
-							"Error: failed to start CLI thread: {}\n",
-							Cause
-						),
-					);
+					let _ = $crate::Stdio::Stderr::Fn(::std::format_args!(
+						"Error: failed to start CLI thread: {}\n",
+						Cause
+					));
 
 					std::process::exit(1);
 				},
