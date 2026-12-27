@@ -51,7 +51,7 @@ sequenceDiagram
     end
     Mountain->>Mountain: Allocate TerminalID<br/>resolve default shell profile<br/>openpty with portable-pty
     Mountain->>PTY: Spawn shell as PTY child
-    Mountain->>Mountain: Create TerminalStateDto<br/>spawn input, output, exit tasks
+    Mountain->>Mountain: Create TerminalStateDTO<br/>spawn input, output, exit tasks
     Mountain->>Cocoon: $acceptDefaultProfile<br/>$acceptTerminalOpened<br/>$acceptTerminalProcessId
     Mountain->>Sky: Emit sky://terminal/create
 
@@ -137,7 +137,7 @@ phase.
       applies the registered `TerminalEnvironmentCollection` mutations, and sets
       `TERM=xterm-256color` on Unix, `TERM_PROGRAM`, `COLORTERM=truecolor`,
       shell-integration scripts and a per-terminal `VSCODE_NONCE`.
-    - It stores a `TerminalStateDto` in `AppState.ActiveTerminals` with the
+    - It stores a `TerminalStateDTO` in `AppState.ActiveTerminals` with the
       terminal ID, the OS process ID (`pid`), and the PTY master's input, output
       and lifecycle handles.
     - It returns `{ id, name, pid }`.
@@ -154,16 +154,16 @@ phase.
         - **Exit Task:** Awaits the child shell process. On exit it removes the
           terminal entry, drops the replay buffer, emits `sky://terminal/exit`
           and sends `$acceptTerminalClosed` to [`Cocoon`][Cocoon] 🦋.
-    - The `TerminalStateDto` holds the input channel and task handles.
+    - The `TerminalStateDTO` holds the input channel and task handles.
 
 4. **Extension pseudoterminals ([`Mountain`][Mountain] ⛰️).**
     - When the launch options mark an extension custom PTY terminal,
       `CreateTerminal` allocates an id in `ExtensionTerminals` without spawning
       a native PTY.
-    - It sends `$acceptTerminalOpened` with `extHostTerminalId`, calls
+    - It sends `$acceptTerminalOpened` with `extHostTerminalID`, calls
       `$startExtensionTerminal` (request) so the extension's
       `Pseudoterminal.open` runs, and emits `sky://terminal/create` with
-      `{ id, name, pid: 0, isExtensionTerminal: true, extHostTerminalId }`.
+      `{ id, name, pid: 0, isExtensionTerminal: true, extHostTerminalID }`.
     - Extension pseudoterminal input, resize and shutdown forward to the
       extension host (`$acceptProcessInput`, `$acceptProcessResize`,
       `$acceptProcessShutdown`, `$acceptTerminalClosed`, `$closeTerminal`)
@@ -174,11 +174,11 @@ phase.
     - **Action:** The handler sends `$acceptDefaultProfile` with the resolved
       default and automation profiles as `[{ path, args, name }, ...]`.
     - It sends `$acceptTerminalOpened` with the terminal ID, its name and
-      `extHostTerminalId`, so the ext host resolves its terminal id before the
+      `extHostTerminalID`, so the ext host resolves its terminal id before the
       create RPC completes.
     - It sends `$acceptTerminalProcessId` with the OS-level `pid`.
     - It emits `sky://terminal/create` with
-      `{ id, name, pid, extHostTerminalId, isExtensionTerminal, shellIntegrationNonce }`;
+      `{ id, name, pid, extHostTerminalID, isExtensionTerminal, shellIntegrationNonce }`;
       the nonce lets [`Sky`][Sky] 🌌 mark OSC 633 environment reports trusted.
     - It returns the creation details as the successful result of the original
       request: the ID, the name, and the PID.
@@ -224,7 +224,7 @@ phase.
       `resize`, `show`, `hide` and `property-changed`.
     - It relays every payload as a `cel:terminal:*` DOM event.
     - When `__CEL_SERVICES__.Terminal.createTerminal` exists, it creates the
-      workbench terminal instance. Extension terminals use `extHostTerminalId`
+      workbench terminal instance. Extension terminals use `extHostTerminalID`
       and a `customPtyImplementation`; native extension terminals keep the
       `localPty` path and reuse the already-spawned PTY.
     - It maps the host terminal id to the workbench instance id.
@@ -255,7 +255,7 @@ phase.
     - **Action:** `localPty:input` and `localPty:write` are dispatched by
       `TerminalRouter`.
     - The router calls `TerminalProvider.SendTextToTerminal(id, text)`.
-    - The provider looks up the `TerminalStateDto` for the given terminal ID in
+    - The provider looks up the `TerminalStateDTO` for the given terminal ID in
       `AppState.ActiveTerminals`.
     - It sends the input string, `ls -la\r`, to the input channel stored in the
       state.

@@ -301,7 +301,7 @@ pwsh -NoProfile -File Script/CI/Run-Gates.ps1
 The script runs every gate even after a failure and prints a summary. Use
 `-Strict` to make warnings fail, or `-SkipBuild -SkipTests` to reuse an existing
 build. Individual commands (`cargo run -q -p Maintain -- Validate`, `Gate`,
-`KnowledgeDce --Check`, `FactKeys --Check`, `Provenance --Check`, `Tools
+`KnowledgeDCE --Check`, `FactKeys --Check`, `Provenance --Check`, `Tools
 TauriSurface Verify`, ...), the generator commands, and the current list of
 known blockers are documented in
 [`Documentation/GitHub/ContinuousIntegration.md`](Documentation/GitHub/ContinuousIntegration.md).

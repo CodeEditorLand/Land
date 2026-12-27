@@ -273,7 +273,7 @@ does not implement.
 | `Element/Wind/Source/Service/TauriMainProcessService.ts`                                | Barrel for the `IMainProcessService`/`IChannel` bridge; implementation in `Element/Wind/Source/Service/TauriMainProcessService/`. |
 | `Element/Wind/Source/Service/TauriMainProcessService/Service/TauriChannel.ts`           | Per-channel dispatch: stubs, tier selection, `MountainIPCInvoke`/`cocoon:request`/Mist WebSocket.                                 |
 | `Element/Wind/Source/Service/TauriMainProcessService/Dispatch/TauriMountainDispatch.ts` | Tauri `MountainIPCInvoke` dispatch through the correlation seam.                                                                  |
-| `Element/Wind/Source/Service/GrpcChannelClient.ts`                                      | `Vine.RendererService` client for `Transport=VineGRPC                                                                             | VineGRPCWeb`. |
+| `Element/Wind/Source/Service/gRPCChannelClient.ts`                                      | `Vine.RendererService` client for `Transport=VineGRPC                                                                             | VineGRPCWeb`. |
 | `Element/Wind/Source/Service/MistWebSocketTransport.ts`                                 | [`Mist`][Mist] 🌫️ WebSocket transport, gated off by default.                                                                      |
 | `Element/Wind/Source/Service/Correlation.ts`                                            | Correlation id, cancellation and timeout race.                                                                                    |
 | `Element/Wind/Source/IPC/ChannelRoute.ts`                                               | Maps a VS Code channel name to a [`Mountain`][Mountain] ⛰️ route prefix.                                                          |
@@ -312,7 +312,7 @@ call to [`Mountain`][Mountain] ⛰️ or [`Cocoon`][Cocoon] 🦋.
 1. `Element/Wind/Source/Preload.ts` installs `window.vscode` and the
    `ipcMessagePort` handshake.
 2. `Element/Wind/Source/Function/Install/Function/Install.ts` installs the
-   preload globals and the host invoke seam (`TauriBridge`, `GrpcBridge` or
+   preload globals and the host invoke seam (`TauriBridge`, `gRPCBridge` or
    `BrowserBridge`).
 3. `Element/Wind/Source/Configuration/Route.ts` resolves the single Route record
    and `Element/Wind/Source/Configuration/RouteCatalog.ts` holds the R1-R43
@@ -339,7 +339,7 @@ graph TB
     Service --> Route[Configuration/Route.ts]
     Service --> ChannelRoute[IPC/ChannelRoute.ts]
     Service --> TauriDispatch[TauriMountainDispatch]
-    Service --> Grpc[GrpcChannelClient]
+    Service --> Grpc[gRPCChannelClient]
     Service --> Cocoon[cocoon:request]
     Service --> Mist[Mist WebSocket transport]
     TauriDispatch --> Mountain[MountainIPCInvoke]
@@ -350,7 +350,7 @@ graph TB
 > [!NOTE]
 >
 > The route record selects the renderer bridge; `TauriBridge` wraps the host
-> `invoke`/`listen`, `GrpcBridge` maps `MountainIPCInvoke` to
+> `invoke`/`listen`, `gRPCBridge` maps `MountainIPCInvoke` to
 > `RendererService.Call` and `listen` to `RendererService.Watch`, and
 > `BrowserBridge` uses `__LAND_BROWSER_HOST__`.
 
@@ -386,7 +386,7 @@ selection and the transport seam.
   `MountainIPCInvoke`.
 - Every request goes through the `MountainDispatch` seam: the default
   `TauriMountainDispatch` sends `MountainIPCInvoke` via
-  `RequestWithCorrelation`, while `CreateGrpcMountainDispatch(client)` sends the
+  `RequestWithCorrelation`, while `CreategRPCMountainDispatch(client)` sends the
   same methods through `Vine.RendererService.Call`/`Notify`.
 - `Element/Wind/Source/Service/Correlation.ts` attaches the correlation id and
   races the request against a signal, token or timeout.

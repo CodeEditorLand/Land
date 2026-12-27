@@ -160,7 +160,7 @@ phase.
           and returns `{ stdout, stderr, exitCode }`.
     - `TierSCM` selects where the SCM IPC runs. With the default
       `TierSCM=Mountain`, [`Mountain`][Mountain] ⛰️ answers the native SCM and
-      git commands; with `TierSCM=Node`, `MountainIpcInvoke` forwards `scm:*`
+      git commands; with `TierSCM=Node`, `MountainIPCInvoke` forwards `scm:*`
       commands to [`Cocoon`][Cocoon] 🦋.
 
 5. **Native Git Execution ([`Mountain`][Mountain] ⛰️).**

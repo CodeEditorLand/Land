@@ -187,7 +187,7 @@ phase.
 
 8. **[`Mountain`][Mountain] ⛰️ language-feature IPC bridge**
    ([`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/LanguageFeatures/Routing/Route.rs`](../../../Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/LanguageFeatures/Routing/Route.rs)).
-    - **Action:** `MountainIpcInvoke` routes `language:provideHover` to the
+    - **Action:** `MountainIPCInvoke` routes `language:provideHover` to the
       language-feature bridge.
     - The route resolves the payload's `uri` and zero-based `position` into a
       `Position` DTO and binds the payload's `requestId` as the request

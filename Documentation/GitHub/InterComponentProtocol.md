@@ -138,7 +138,7 @@ focus events), `$acceptWorkspaceFolderLocations` (folder locations request and
 folder updates) and local-task problem-matcher start/end; share,
 text-search-result and ext-host task-resolver helpers have no
 [Mountain][Mountain] ⛰️ sender and document that limit, while canonical-URI has
-a sender (`WorkspaceProvider.ProvideCanonicalUri`) and the edit-session-identity
+a sender (`WorkspaceProvider.ProvideCanonicalURI`) and the edit-session-identity
 callbacks are sent from `AnnounceWorkspaceFolderIdentity` on folder additions.
 Main-window focus/active state is tracked: `WorkspaceState::SetWindowFocused`
 records Tauri `WindowEvent::Focused` events,
@@ -156,7 +156,7 @@ the reverse tables hold 347 notifications and 341 requests (684 distinct keys).
 The canonical-URI/edit-session-identity senders, comments viewlet, terminal
 shell-integration nonce, editor-inset paint and quick-input hide bridge depth
 are present. The `sky://editor/tab-close` / `sky://editor/tab-group-close` close
-intent is handled by [Sky][Sky] 🌌 through `EditorGroups`; tab `AnyInputDto`
+intent is handled by [Sky][Sky] 🌌 through `EditorGroups`; tab `AnyInputDTO`
 descriptors map to `TabInputKind` by `EditorFlow`;
 `WorkspaceSymbolProviderRegistry` is exposed for quick open; comments snapshot
 replay works (`sky:comments:snapshot` -> `CommentsProvider::CommentsSnapshot`);
@@ -195,7 +195,7 @@ controller/document with notebook-cell handling; dialog options are mapped
 end-to-end for `open`/`save`/`input`/`message` (filters/`filterList` and
 `properties` aliases, `UriComponents` replies, modal prompt); init-data
 `appLanguage`/`appUriScheme` resolve through
-`ResolveLanguage`/`ResolveUriScheme`; the terminal default profile is sent at
+`ResolveLanguage`/`ResolveURIScheme`; the terminal default profile is sent at
 init (`SendDefaultProfileAtInit`, `land.default`, `DefaultProfilePhase`);
 `UriComponents` replies include on-demand tunnel resolution for `asExternalUri`;
 unknown SCM handles are refused in `UpdateSourceControl`/`RegisterInputBox`;
@@ -605,7 +605,7 @@ Used for [`Mountain`][Mountain] ⛰️ -> [`Cocoon`][Cocoon] 🦋 communicat
 Used for the renderer ([`Sky`][Sky] 🌌 / [`Wind`][Wind] 🍃) ->
 [`Mountain`][Mountain] ⛰️ path. `Element/Vine/Proto/Vine.proto` declares exactly
 five generic RPCs (no typed per-method handler); [`Wind`][Wind] 🍃's
-`GrpcChannelClient` selects it only for `Transport=VineGRPC|VineGRPCWeb`, while
+`gRPCChannelClient` selects it only for `Transport=VineGRPC|VineGRPCWeb`, while
 the Tauri invoke transport stays the default:
 
 | RPC          | Direction                                | Trigger         | Purpose                                                        |
@@ -873,7 +873,7 @@ Protocol definitions live in these locations:
 | `Vine.proto`  | `Element/Vine/Proto/Vine.proto`                                                                                                                                                                                                                                 | Core [`Mountain`][Mountain] ⛰️<->[`Cocoon`][Cocoon] 🦋 and renderer `gRPC` services                                                                          |
 | `Grove.proto` | `Element/Grove/Proto/Grove.proto`                                                                                                                                                                                                                               | Grove-specific WASM hosting extensions                                                                                                                       |
 | Server impl   | `Element/Mountain/Configuration/Source/Vine/`                                                                                                                                                                                                                   | Rust `gRPC` server (`tonic`, consumes [Vine][Vine] 🌿 stubs; `RendererService` mounted in `Element/Mountain/Configuration/Source/Vine/Server/Initialize.rs`) |
-| Client impl   | `Element/Cocoon/Source/Protocol/Relay.ts`, `Element/Cocoon/Source/Protocol/Server.ts`, `Element/Wind/Source/Service/GrpcChannelClient.ts`                                                                                                                       | TypeScript `gRPC` clients ([Cocoon][Cocoon] 🦋<->[Mountain][Mountain] ⛰️ and renderer->[Mountain][Mountain])                                                 |
+| Client impl   | `Element/Cocoon/Source/Protocol/Relay.ts`, `Element/Cocoon/Source/Protocol/Server.ts`, `Element/Wind/Source/Service/gRPCChannelClient.ts`                                                                                                                       | TypeScript `gRPC` clients ([Cocoon][Cocoon] 🦋<->[Mountain][Mountain] ⛰️ and renderer->[Mountain][Mountain])                                                 |
 | Route record  | `Element/Mountain/Configuration/Source/Route.rs` (mirrored by `Element/Vine/Configuration/Source/Route.rs`, `Element/Wind/Source/Configuration/Route.ts` + `Element/Wind/Source/Configuration/RouteCatalog.ts`, `Element/Cocoon/Source/Configuration/Route.ts`) | Single Route/Variant record and R1-R43 catalog; presets, profiles and overlays preserved                                                                     |
 
 ### Code Generation ⚙️
@@ -898,7 +898,7 @@ framing module, `Element/Wind/Source/Transport/Codec.ts` (imported by
 [Cocoon][Cocoon] 🦋's `Element/Cocoon/Source/Protocol/Relay.ts` and
 `Element/Cocoon/Source/Protocol/Server.ts` as
 `@codeeditorland/wind/Target/Transport/Codec.js` and by [Wind][Wind] 🍃's
-`Element/Wind/Source/Service/GrpcChannelClient.ts`); there is no generated
+`Element/Wind/Source/Service/gRPCChannelClient.ts`); there is no generated
 TypeScript proto tree.
 
 ---

@@ -99,7 +99,7 @@ sequenceDiagram
       resource-provider state when the Accounts or Sync UI is opened.
 
 2. **Dispatch ([`Mountain`][Mountain] ⛰️).**
-    - **Action:** `MountainIpcInvoke`
+    - **Action:** `MountainIPCInvoke`
       (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs`)
       matches the `userDataSync:`, `userDataSyncAccount:`,
       `userDataSyncStoreManagement:`, `userDataSyncMachines:`,

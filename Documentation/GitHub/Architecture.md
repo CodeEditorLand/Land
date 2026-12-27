@@ -512,7 +512,7 @@ reveal/close/dispose reporting the remaining visible channel), webview
 events), `$acceptWorkspaceFolderLocations` (workspace
 `getWorkspaceFolderLocations` and folder updates) and task problem-matcher
 start/end for local tasks that declare matchers. `$provideCanonicalUri` has a
-[Mountain][Mountain] ⛰️ sender (`WorkspaceProvider.ProvideCanonicalUri`, invoked
+[Mountain][Mountain] ⛰️ sender (`WorkspaceProvider.ProvideCanonicalURI`, invoked
 by `IsResourceTrusted` for non-`file` schemes); `$handleTextSearchResult`,
 `$provideShare`, `$resolveTask`, `$resolveVariables`, `$findExecutable` and
 `$jsonTasksSupported` still have no [Mountain][Mountain] ⛰️ sender and document
@@ -540,14 +540,14 @@ save targeting exists (`workspace.save(uri)`/`saveAs(uri)` target
 `InstallEditorAndOutput` resolves the payload URI), extension tab/group close
 exists (`MainThreadEditors` emits `sky://editor/tab-close` /
 `sky://editor/tab-group-close`; `InstallEditorOperations` closes through the
-exposed `EditorGroups`), per-tab `AnyInputDto` descriptors map to `TabInputKind`
+exposed `EditorGroups`), per-tab `AnyInputDTO` descriptors map to `TabInputKind`
 by `EditorFlow`, `WorkspaceSymbolProviderRegistry` exposure and quick-open
 registration exist, comments snapshot replay works (`sky:comments:snapshot` ->
 `CommentsProvider::CommentsSnapshot`), notebook editor-properties/document
 change forwarding works, `{ light, dark }` tree icon preservation works
 (`iconDark`), search pagination follows a deterministic sort, per-entry
 keybinding recovery works, sync `updatedAt`/`data` envelope validation works,
-DAP observer routing goes through `ObserveDapMessage`, localization `{0}`/`{1}`
+DAP observer routing goes through `ObserveDAPMessage`, localization `{0}`/`{1}`
 placeholder substitution works, non-path dialog refusal works, and [Air][Air] 🪁
 Ed25519 update verification fails closed. Main-window focus/active state is
 real: `WindowStateDTO`/`WorkspaceState` track Tauri `WindowEvent::Focused`
@@ -576,7 +576,7 @@ checks parity with the live tables and
 forwarding exist (with kind-1 `ModelChange` cell-output buffer revival in
 [Cocoon][Cocoon] 🦋), alongside commenting-range caching with notebook-cell
 handling, end-to-end dialog options, init-data
-`ResolveLanguage`/`ResolveUriScheme`, terminal default-profile init,
+`ResolveLanguage`/`ResolveURIScheme`, terminal default-profile init,
 `asExternalUri` tunnel/`UriComponents` replies, SCM unknown-handle refusals,
 Linux `notify-send` toasts, [Maintain][Maintain] 💪🏻 updater minisign
 key-id/thumbprint/API-key notarization, [Cocoon][Cocoon] 🦋 Relay reset on port

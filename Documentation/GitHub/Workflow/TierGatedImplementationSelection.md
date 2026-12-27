@@ -164,7 +164,7 @@ sequenceDiagram
           authentication service.
     - `TierSCM` defaults to [`Mountain`][Mountain] ⛰️.
         - [`Mountain`][Mountain] ⛰️ answers native SCM and git commands; with `TierSCM=Node`,
-          `MountainIpcInvoke` forwards `scm:*` commands to [`Cocoon`][Cocoon] 🦋.
+          `MountainIPCInvoke` forwards `scm:*` commands to [`Cocoon`][Cocoon] 🦋.
 
 2. **Naming convention.** - Variables use `PascalCase` with the `Tier` prefix. -
 Infrastructure values use `Layer2..Layer5`: - L2 is a round-trip RPC. - L3 is a
@@ -317,7 +317,7 @@ tables above show which set applies to each variable.
       in the `.env.Land*` files, emits `cargo:rustc-env` for every resolved
       `Tier*` value, and watches each key for changes.
 
-2. **Runtime dispatch in `MountainIpcInvoke`
+2. **Runtime dispatch in `MountainIPCInvoke`
    (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs`).**
     - Per-subsystem dispatch arms read a baked constant such as `TierSCM::Const`
       (defined with `env!("TierSCM", "Mountain")`) and call
@@ -450,7 +450,7 @@ tables above show which set applies to each variable.
         - Add the feature to `Mountain/Cargo.toml [features]`.
         - Add the matching `(Key, Value, Feature)` row to
           `Element/Maintain/Configuration/Source/Codegen/Output/Tier/CargoFeatures.rs`.
-    - Add the runtime dispatch arm in `MountainIpcInvoke` using
+    - Add the runtime dispatch arm in `MountainIPCInvoke` using
       `TierRoutesToNode` and a baked `Tier<Name>` constant.
 
 4. **Extend the TypeScript type declarations.**
