@@ -4,7 +4,7 @@
 //!
 //! - `Scratch::{Dir, File, Clean}` own temporary paths: a fresh directory, a
 //!   fresh file path and best-effort removal.
-//! - `RoundTrip::{Json, Text, Legacy}` own serde round-trip guards: canonical
+//! - `RoundTrip::{JSON, Text, Legacy}` own serde round-trip guards: canonical
 //!   wire JSON, stable wire text and legacy-spelling acceptance.
 //! - `Wire::{Key, Absent}` own wire-key assertions: a required canonical key
 //!   and an absent legacy key.

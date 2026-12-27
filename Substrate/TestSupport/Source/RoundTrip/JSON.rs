@@ -1,4 +1,4 @@
-//! # TestSupport::RoundTrip::Json: serialize, deserialize and compare
+//! # TestSupport::RoundTrip::JSON: serialize, deserialize and compare
 //!
 //! ## Contract
 //!
