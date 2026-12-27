@@ -39,6 +39,10 @@
  *   (string, array, or boolean map) for explicit host eligibility.
  * - `schema` as a number, numeric string, `v1`, or `land.test.manifest.v1`.
  * - `testModules` / `tests` as aliases for the `modules` array.
+ * - `runtime: { available: boolean, reason?: string }` on a module entry
+ *   (Rest `Test::Stage::Runtime` companion). It is preserved on the
+ *   normalised module only when present, so manifests without it keep their
+ *   existing shape.
  *
  * An unknown future schema is refused rather than guessed at. A missing
  * schema is assumed to be 1 and recorded as a warning.
@@ -337,7 +341,7 @@ function optionalStringArray(value) {
  *
  * @param {string} text
  * @param {{ source?: string }} [options]
- * @returns {{ schema: number, generator: string | null, roots: string[], harness: string[], modules: Array<{ module: string, layer: string, kind: string, hosts: string[] | null }>, warnings: string[] }}
+ * @returns {{ schema: number, generator: string | null, roots: string[], harness: string[], modules: Array<{ module: string, layer: string, kind: string, hosts: string[] | null, runtime?: { available: boolean, reason?: string | null } }>, warnings: string[] }}
  */
 export function parseManifest(text, { source = "<manifest>" } = {}) {
 	let root;
@@ -389,7 +393,7 @@ export function parseManifest(text, { source = "<manifest>" } = {}) {
 		throw new ManifestError(`manifest ${source}: no modules array`);
 	}
 
-	/** @type {Array<{ module: string, layer: string, kind: string, hosts: string[] | null }>} */
+	/** @type {Array<{ module: string, layer: string, kind: string, hosts: string[] | null, runtime?: { available: boolean, reason?: string | null } }>} */
 	const modules = [];
 	/** @type {Set<string>} */
 	const seen = new Set();
@@ -453,7 +457,34 @@ export function parseManifest(text, { source = "<manifest>" } = {}) {
 				entry.host,
 		);
 
-		modules.push({ hosts, kind, layer, module: moduleId });
+		/** @type {{ available: boolean, reason?: string | null } | undefined} */
+		let runtime;
+
+		if (
+			entry.runtime &&
+			typeof entry.runtime === "object" &&
+			!Array.isArray(entry.runtime)
+		) {
+			const rawRuntime = /** @type {{ available?: unknown, reason?: unknown }} */ (
+				entry.runtime
+			);
+			const available = rawRuntime.available !== false;
+
+			runtime = { available };
+
+			if (!available || typeof rawRuntime.reason === "string") {
+				runtime.reason = optionalString(rawRuntime.reason);
+			}
+		}
+
+		/** @type {{ hosts: string[] | null, kind: string, layer: string, module: string, runtime?: { available: boolean, reason?: string | null } }} */
+		const normalised = { hosts, kind, layer, module: moduleId };
+
+		if (runtime) {
+			normalised.runtime = runtime;
+		}
+
+		modules.push(normalised);
 	}
 
 	return {

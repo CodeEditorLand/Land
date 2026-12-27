@@ -27,8 +27,12 @@ impl<'a> Visit<'a> for Struct {
 	}
 }
 
-use oxc_ast::{AstKind, ast::UnaryOperator};
-use oxc_ast_visit::Visit;
-use oxc_span::GetSpan;
+use Syntactic::TypeScript::{
+	Oxc::{
+		Ast::{AstKind, ast::UnaryOperator},
+		GetSpan,
+	},
+	Traverse::Visit,
+};
 
 use super::Struct;

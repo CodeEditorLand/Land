@@ -7,24 +7,34 @@
 //! - `File` owns file reads, writes, copies and directory setup (leaves `Read`,
 //!   `ReadOptional`, `Bytes`, `Write`, `WriteChanged`, `WriteChangedBytes`,
 //!   `WriteAtomic`, `Ensure`, `Clear`, `Copy`, `Canonical`, `ResolveMarked`).
-//! - `Escape` owns canonical HTML, XML and Rust-string escaping (leaves `HTML`,
-//!   `XML`, `Rust`).
+//! - `Escape` owns canonical HTML, XML, Rust-string and one-line record
+//!   escaping (leaves `HTML` with `Entity`/`With_Apostrophe`, `Record`, `XML`,
+//!   `Rust`).
 //! - `HTML` owns structured HTML elements and prose escaping (`Tag`, `Attr`,
 //!   `Text`, `Raw`, `Fragment`, `Escape`).
 //! - `Hex` owns lowercase hex encoding (`Fn`) and whitespace-tolerant hex
 //!   decoding (`Decode`).
-//! - `Digest` owns SHA-256 file and byte digests (`File`, `Bytes`) and their
-//!   shape validators (`Is_Valid` for either case, `Is_Canonical` for the
-//!   lowercase spelling `Bytes` emits); it is the one SHA-256 owner for every
+//! - `Digest` owns SHA-256 file, byte and incremental stream digests (`File`,
+//!   `Bytes`, `Stream`), one-shot SHA-512 (`Sha512`) and the SHA-256 shape
+//!   validators (`Is_Valid` for either case, `Is_Canonical` for the lowercase
+//!   spelling `Bytes` emits); it is the one unkeyed digest owner for every
 //!   Element and Substrate.
+//! - `Derivation` owns the shared typed, content-addressed compile-time
+//!   derivation engine (`Machine`, `Domain`, `Context`, `Key`, `Fingerprint`,
+//!   `Outcome`, `Emission`, `Artifact`, `Certificate`, `Finding`, `Store` and
+//!   `FileStore`): one callable path for generator, validator, build script and
+//!   downstream Element, with in-memory memoization, optional persistent
+//!   records and write-if-changed emission from the typed result.
 //! - `MIME` owns the one static extension-to-media-type table for HTTP
-//!   `Content-Type` (`FromExtension`, `FromPath`, `FromURL`, `Bare`). Elements
-//!   MUST NOT keep a local extension table; indexing/source-language
-//!   classification is a different policy and stays with its owner.
+//!   `Content-Type` (`FromExtension` with `Bare`, `FromPath`, `FromURL`,
+//!   `Bare`). Elements MUST NOT keep a local extension table; indexing/
+//!   source-language classification is a different policy and stays with its
+//!   owner as explicit override rows only.
 //! - `Backoff` owns pure exponential backoff arithmetic (`Exponential`,
 //!   `Millis`): bounded doubling with saturating overflow, no clock or sleep.
-//! - `Glob` owns the shared `*` / `?` wildcard matcher (`Match`); `globset`
-//!   callers with character classes or path semantics stay with `globset`.
+//! - `Glob` owns the shared wildcard matchers (`Match`, escape-aware
+//!   `Match_Escaped`, and `**`-aware `Match_Segments`); `globset` callers with
+//!   character classes or full shell syntax stay with `globset`.
 //! - `JSON` owns JSON file reads and writes over `Tabular::Record::JSON`
 //!   (leaves `Parse`, `Read`, `ReadOptional`, `Write`, `WriteText` and `Field`
 //!   for string-field extraction from parsed values).
@@ -99,6 +109,8 @@
 
 pub mod Code;
 
+pub mod Certificate;
+
 pub mod BuildVersion;
 
 pub mod Backoff;
@@ -113,9 +125,13 @@ pub mod Dictionary;
 
 pub mod Digest;
 
+pub mod Derivation;
+
 pub mod Escape;
 
 pub mod ExtHostRPC;
+
+pub mod FactSnapshot;
 
 pub mod File;
 

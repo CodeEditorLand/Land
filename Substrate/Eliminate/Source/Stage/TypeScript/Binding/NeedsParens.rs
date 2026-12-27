@@ -69,6 +69,9 @@ pub(in crate::Stage::TypeScript) fn Fn(
 	}
 }
 
-use oxc_ast::{AstKind, ast::Expression};
-use oxc_semantic::{AstNodes, NodeId};
-use oxc_span::{GetSpan, Span};
+use Syntactic::TypeScript::Oxc::{
+	Ast::{AstKind, ast::Expression},
+	GetSpan,
+	Semantic::{AstNodes, NodeId},
+	Span,
+};

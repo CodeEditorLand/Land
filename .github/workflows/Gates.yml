@@ -1,0 +1,210 @@
+name: Gates
+
+# Validation gates for Land. Documentation/GitHub/ContinuousIntegration.md holds
+# the command contract, required secrets, local run instructions and the current
+# list of pre-enable blockers (stale generated artifacts and tracked warnings).
+#
+# Drift-gate contract: CI never regenerates artifacts. Every check runs against
+# the committed tree, and the final step fails if a check rewrote a tracked or
+# untracked file.
+
+concurrency:
+    group: Gates-${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+permissions:
+    contents: read
+
+on:
+    workflow_dispatch:
+        inputs:
+            strict:
+                description: "Run Maintain Validate --Strict (warnings fail). Enable once the tracked warnings are retired."
+                type: boolean
+                default: false
+    pull_request:
+    push:
+        branches:
+            - Current
+
+env:
+    CARGO_INCREMENTAL: "0"
+    CARGO_TERM_COLOR: always
+    RUST_BACKTRACE: "1"
+
+jobs:
+    Maintain:
+        runs-on: windows-latest
+        timeout-minutes: 180
+
+        steps:
+            - name: Point submodule SSH URLs at HTTPS
+              run: |
+                  git config --global --add url."https://github.com/".insteadOf "ssh://git@github.com/"
+                  git config --global --add url."https://github.com/".insteadOf "git@github.com:"
+
+            - name: Check out the repository and every submodule
+              uses: actions/checkout@v7.0.1
+              with:
+                  submodules: recursive
+                  fetch-depth: 1
+                  persist-credentials: false
+                  # A PAT (contents: read on the CodeEditorLand,
+                  # DependencyCodeEditorLand and DocumentationCodeEditorLand
+                  # repositories) is only needed when a submodule is private;
+                  # public submodules clone with the default token.
+                  token: ${{ secrets.LAND_SUBMODULES_TOKEN || github.token }}
+
+            - name: Restore Cargo registry, git checkout cache and Rust toolchains
+              uses: actions/cache@v4
+              with:
+                  path: |
+                      ~/.cargo/registry
+                      ~/.cargo/git
+                      ~/.rustup/toolchains
+                  key: ${{ runner.os }}-rust-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+                  restore-keys: |
+                      ${{ runner.os }}-rust-
+
+            - name: Restore the Cargo target directory
+              uses: actions/cache@v4
+              with:
+                  path: Target
+                  key: ${{ runner.os }}-target-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml', '.cargo/config.toml') }}
+                  restore-keys: |
+                      ${{ runner.os }}-target-
+
+            - name: Install and show the Rust toolchain pinned by rust-toolchain.toml
+              run: |
+                  rustup show
+                  rustc --version
+                  cargo --version
+
+            - name: Verify submodules are checked out at their recorded gitlinks
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  status="$(git submodule status --recursive)"
+                  printf '%s\n' "$status"
+                  if printf '%s\n' "$status" | grep -Eq '^[+-U]'; then
+                      echo "::error::A submodule is missing, uninitialised or ahead of its recorded gitlink."
+                      exit 1
+                  fi
+
+            # Advisory until the submodule pins are consolidated into a lockstep
+            # policy: every branch-tracked submodule pin is compared with its
+            # upstream branch tip through git ls-remote (no fetch, no writes).
+            # It runs only on push to Current and workflow_dispatch, never as a
+            # required pull-request check.
+            - name: Submodule pin freshness against upstream branch tips (advisory)
+              if: ${{ github.event_name != 'pull_request' }}
+              continue-on-error: true
+              shell: bash
+              run: |
+                  set -uo pipefail
+                  out="$(git submodule foreach --recursive --quiet '
+                    branch="$(git config -f "$toplevel/.gitmodules" --get "submodule.$name.branch" 2>/dev/null || true)"
+                    [ -n "$branch" ] || exit 0
+                    pin="$(git rev-parse HEAD)"
+                    tip="$(git ls-remote origin "refs/heads/$branch" 2>/dev/null | cut -f1 | head -n 1)"
+                    if [ -z "$tip" ]; then echo "UNKNOWN $displaypath branch=$branch pin=${pin:0:8}";
+                    elif [ "$pin" != "$tip" ]; then echo "STALE $displaypath pin=${pin:0:8} tip=${tip:0:8} branch=$branch"; fi
+                  ')"
+                  code=$?
+                  printf '%s\n' "$out"
+                  if [ "$code" -ne 0 ] || printf '%s\n' "$out" | grep -Eq '^(STALE|UNKNOWN) '; then
+                      echo "::warning::Submodule pins differ from upstream branch tips or a tip could not be read; see the STALE/UNKNOWN rows above. Advisory until pins are consolidated."
+                      exit 1
+                  fi
+
+            - name: Use the Node version pinned by .nvmrc
+              uses: actions/setup-node@v4
+              with:
+                  node-version-file: .nvmrc
+
+            - name: Node self-tests for the test runner toolkit and Tauri IPC transport
+              run: node --test Script/Test/test
+
+            - name: Build the Maintain gate binary
+              run: cargo build --locked -p Maintain
+
+            - name: Maintain derivation, validation and gate test targets
+              run: >-
+                  cargo test --locked -p Maintain --no-fail-fast
+                  --test Validate --test FactKeys --test ServiceGraph --test KnowledgeDce
+                  --test Deriver --test DerivationStatic --test FeatureMatrix
+
+            # Specific freshness and tooling gates run before the aggregate
+            # Validate and Gate steps so a stale artifact fails with its exact
+            # regeneration command instead of a summary line.
+
+            - name: Rest fact snapshot freshness
+              run: cargo run -q --locked -p Maintain -- Facts --Check
+
+            - name: Fact-derived keys freshness
+              run: cargo run -q --locked -p Maintain -- FactKeys --Check
+
+            - name: Knowledge-DCE freshness
+              run: cargo run -q --locked -p Maintain -- KnowledgeDce --Check
+
+            - name: Static service graph (errors fail; warnings are advisory)
+              run: cargo run -q --locked -p Maintain -- ServiceGraph
+
+            - name: Generated-artifact provenance freshness
+              run: cargo run -q --locked -p Maintain -- Provenance --Check
+
+            - name: Feature matrix freshness
+              run: cargo run -q --locked -p Maintain -- FeatureMatrix --Check
+
+            - name: Contribution graph freshness
+              run: cargo run -q --locked -p Maintain -- ContributionGraph Check
+
+            - name: Tauri surface verification (ACL, CSP, MIME, certificate)
+              run: cargo run -q --locked -p Maintain -- Tools TauriSurface Verify
+
+            - name: Tauri surface generation freshness (write-if-changed check)
+              run: cargo run -q --locked -p Maintain -- Tools TauriSurface Generate --Check
+
+            - name: Tauri embedded scripts check
+              run: cargo run -q --locked -p Maintain -- Tools TauriScripts
+
+            - name: Tauri lazy global API policy
+              run: cargo run -q --locked -p Maintain -- Tools TauriGlobalApi
+
+            - name: Tauri patch boundary registry
+              run: cargo run -q --locked -p Maintain -- Tools TauriPatchBoundary
+
+            - name: Cargo and Tauri build configuration invariants
+              run: cargo run -q --locked -p Maintain -- Tools BuildConfig
+
+            - name: VS Code API coverage matrix tables
+              run: cargo run -q --locked -p Maintain -- Tools CoverageMatrix
+
+            - name: Static validation registry (all validators; tracked debt stays a warning)
+              run: cargo run -q --locked -p Maintain -- Validate
+
+            - name: Strict validation (warnings fail; opt-in until tracked debt is retired)
+              if: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.strict == 'true') || vars.LAND_CI_STRICT == 'true' }}
+              run: cargo run -q --locked -p Maintain -- Validate --Strict
+
+            - name: Shared-model gates (includes the validation registry and derivation rows)
+              run: cargo run -q --locked -p Maintain -- Gate
+
+            - name: Ensure the gates did not rewrite the working tree
+              if: ${{ !cancelled() }}
+              shell: bash
+              run: |
+                  set -euo pipefail
+                  # .gitmodules sets ignore = all, so --ignore-submodules=none is
+                  # required for a dirty submodule or a moved gitlink to show up.
+                  dirty="$(git status --porcelain --ignore-submodules=none --untracked-files=all)"
+                  if [ -n "$dirty" ]; then
+                      printf '%s\n' "$dirty"
+                      git diff --stat || true
+                      echo "::error::A gate rewrote tracked or untracked files. Regenerate the artifacts locally and commit them; CI must not refresh them."
+                      exit 1
+                  fi
+                  if ! git submodule foreach --recursive --quiet 'test -z "$(git status --porcelain)" || { echo "DIRTY $displaypath"; exit 1; }'; then
+                      echo "::error::A gate left a submodule working tree dirty. Regenerate the artifacts locally and commit them; CI must not refresh them."
+                      exit 1
+                  fi

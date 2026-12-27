@@ -1,0 +1,142 @@
+{
+  "Schema": "Land.Certificate/1",
+  "Machine": "land-derivation/1",
+  "Domain": "Maintain.ContributionGraph",
+  "Generator": "Maintain ContributionGraph",
+  "Version": "contribution-graph/1",
+  "Input": "293905dc7f29c599516dff1cfdf7d74c66e5d01657fca873322171564944519f",
+  "Key": "293905dc7f29c599516dff1cfdf7d74c66e5d01657fca873322171564944519f",
+  "Dependencies": [],
+  "Stages": [],
+  "Inputs": [
+    {
+      "Path": "Element/Rest/Generated/Fact/commands.json",
+      "Kind": "File",
+      "Sha256": "d3d9b02d0dc5782130056e70a0dda9cffb96d30ae9992d500b092fa1e8afad42",
+      "Bytes": 870946
+    },
+    {
+      "Path": "Element/Rest/Generated/Fact/contributions.json",
+      "Kind": "File",
+      "Sha256": "84c43dfcbd3ed01e5983d123d2c846d8a9a23f84a2734659dabfea1a7c88eaa2",
+      "Bytes": 8077752
+    },
+    {
+      "Path": "Element/Rest/Generated/Fact/extensionpoints.json",
+      "Kind": "File",
+      "Sha256": "ca0d266e64ccc850c8d93a2951cd42466fe0291c160afb250d7d3ed9c7236753",
+      "Bytes": 12083
+    },
+    {
+      "Path": "Element/Rest/Generated/Fact/keybindings.json",
+      "Kind": "File",
+      "Sha256": "2111dc7f908fca56c7853e3b3ebbf34f467484d1aa0cdcbabcb73c2c690935fe",
+      "Bytes": 63310
+    },
+    {
+      "Path": "Element/Rest/Generated/Fact/menus.json",
+      "Kind": "File",
+      "Sha256": "dc1aab3f30f995c556663c979105021f10fd08e0584461b09111ec29df7952c7",
+      "Bytes": 226003
+    }
+  ],
+  "Outputs": [
+    {
+      "Path": "Element/Maintain/Configuration/Generated/ContributionGraph.rs",
+      "Kind": "File",
+      "Sha256": "1a0e7cad02ecd424e739b5b56f7588d7844f7b8bf44c2e76c7bd1057d3ced10e",
+      "Bytes": 4722446,
+      "Policy": "CheckedIn"
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Generated/ContributionGraph.ts",
+      "Kind": "File",
+      "Sha256": "933a6c63ed39d169f5f5ee77eab07d639d34118bcaf2f2070f46ca311a56872b",
+      "Bytes": 9988484,
+      "Policy": "CheckedIn"
+    },
+    {
+      "Path": ".config/land/generated/contribution-graph/Report.json",
+      "Kind": "File",
+      "Sha256": "1c52417908318624427c8c62958f48be02d92709516cfdeac1a6fcdc5234b85d",
+      "Bytes": 1566474,
+      "Policy": "CheckedIn"
+    }
+  ],
+  "Findings": [
+    {
+      "Domain": "Maintain.ContributionGraph",
+      "Severity": "Warning",
+      "Code": "command-reference-unresolved",
+      "Message": "608 menu row(s) and 0 keybinding row(s) reference a command with no registration in the graph",
+      "Subject": null
+    },
+    {
+      "Domain": "Maintain.ContributionGraph",
+      "Severity": "Warning",
+      "Code": "module-unreachable",
+      "Message": "120 module(s) carrying contribution facts are not reachable from any workbench entry",
+      "Subject": null
+    },
+    {
+      "Domain": "Maintain.ContributionGraph",
+      "Severity": "Warning",
+      "Code": "view-container-unresolved",
+      "Message": "4 manifest view(s) name a container with no registration in the graph",
+      "Subject": null
+    },
+    {
+      "Domain": "Maintain.ContributionGraph",
+      "Severity": "Warning",
+      "Code": "manifest-skipped",
+      "Message": "1 built-in extension manifest(s) were unreadable or unparseable",
+      "Subject": null
+    }
+  ],
+  "Invariants": [
+    {
+      "Id": "Digest",
+      "Ok": true,
+      "Detail": "4d5a16086cbc6fc300c5137a9adaedada19d274f92f948b477a6e631d6ec2561"
+    },
+    {
+      "Id": "Schema",
+      "Ok": true,
+      "Detail": "Land.ContributionGraph/1"
+    },
+    {
+      "Id": "Counts",
+      "Ok": true,
+      "Detail": "commands=3253 profiles=96 orphans=3855 prune=3195"
+    }
+  ],
+  "Regen": "cargo run -q -p Maintain -- ContributionGraph Emit",
+  "Policy": "CheckedIn",
+  "Metadata": {
+    "Counts": {
+      "ActivationEvents": 661,
+      "ApiProposals": 193,
+      "Commands": 3253,
+      "Configurations": 1179,
+      "ContextKeys": 1281,
+      "Edges": 19613,
+      "ExtensionDependencies": 2,
+      "ExtensionPoints": 57,
+      "Extensions": 96,
+      "Grammars": 89,
+      "Keybindings": 335,
+      "Languages": 74,
+      "Menus": 1423,
+      "Orphans": 3855,
+      "Profiles": 96,
+      "PruneCandidates": 3195,
+      "Themes": 24,
+      "ViewContainers": 8,
+      "Views": 10,
+      "WorkbenchModules": 6138
+    },
+    "Digest": "4d5a16086cbc6fc300c5137a9adaedada19d274f92f948b477a6e631d6ec2561",
+    "Findings": 4,
+    "Schema": "Land.ContributionGraph/1"
+  }
+}

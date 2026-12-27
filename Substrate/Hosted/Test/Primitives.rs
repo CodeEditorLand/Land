@@ -7,12 +7,23 @@
 //!   parameters only in `Bare`.
 //! - `Glob::Match` MUST match `*` and `?` over whole Unicode text, including
 //!   empty text and trailing `*`.
+//! - `Glob::Match_Escaped` MUST treat `\*`, `\?`, `\\` and any other escaped
+//!   character literally, keep a trailing `\` literal, and keep `*`/`?`
+//!   wildcards Unicode-aware.
+//! - `Glob::Match_Segments` MUST let `**` span zero or more segments, delegate
+//!   other segments to `Match_Escaped`, and match an empty pattern only against
+//!   an empty entry.
 //! - `Backoff::{Exponential, Millis}` MUST double, clamp to the maximum, and
 //!   saturate on a huge attempt without panicking.
 //! - `Hex::Decode` MUST round-trip `Hex::Fn`, ignore whitespace, and refuse an
 //!   odd digit count or a non-hex character with a descriptive error.
+//! - `Hex::Decode::Strict` MUST accept only contiguous hex digits and refuse
+//!   whitespace.
 //! - `Digest::Bytes` MUST stay the one SHA-256 byte owner with standard
 //!   vectors.
+//! - `Digest::Sha512` MUST keep the standard unkeyed SHA-512 vectors.
+//! - `Digest::Stream` MUST equal `Digest::Bytes` over the concatenated chunks
+//!   regardless of how the bytes are split across `Update` calls.
 //! - `Digest::Is_Canonical` MUST accept only lowercase 64-digit hex while
 //!   `Digest::Is_Valid` MUST accept either case and reject wrong shapes.
 //! - `Poison::Recover::Fn` MUST return the guard carried by a `PoisonError`
@@ -21,6 +32,13 @@
 //!   return `None` at the end or inside a UTF-8 character.
 //! - `Escape::XML` MUST escape all five predefined XML entities while
 //!   `Escape::HTML` MUST leave `'` alone.
+//! - `Escape::HTML::With_Apostrophe` MUST escape `'` as `&#39;` and
+//!   `Escape::HTML::Entity` MUST be the single source of those spellings.
+//! - `Escape::Record` MUST round-trip every string, escape only `\`, tab,
+//!   newline and carriage return, and refuse unknown escapes or a trailing
+//!   backslash.
+//! - `MIME::FromExtension::Bare` MUST equal the canonical row with parameters
+//!   removed, for every extension in `ROWS`.
 //!
 //! ## Limits
 //!
@@ -240,6 +258,21 @@ fn Hex_Decodes_And_Refuses_Malformed_Text() {
 	let Invalid = Hex::Decode::Fn("zz").unwrap_err();
 
 	assert!(Invalid.contains("invalid hex digit 'z'"), "{Invalid}");
+
+	assert_eq!(
+		Hex::Decode::Strict::Fn("48656c6C6f").unwrap(),
+		b"Hello".as_slice()
+	);
+
+	assert_eq!(Hex::Decode::Strict::Fn("").unwrap(), Vec::<u8>::new());
+
+	assert!(Hex::Decode::Strict::Fn("48 65").is_err());
+
+	assert!(Hex::Decode::Strict::Fn("48\n65").is_err());
+
+	assert!(Hex::Decode::Strict::Fn("abc").is_err());
+
+	assert!(Hex::Decode::Strict::Fn("zz").is_err());
 }
 
 #[test]
@@ -264,6 +297,24 @@ fn Digest_Bytes_Keeps_The_Standard_Vectors() {
 	assert_eq!(
 		Digest::Bytes::Fn(b"The quick brown fox jumps over the lazy dog"),
 		"d7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592"
+	);
+}
+
+#[test]
+fn Digest_Sha512_Keeps_The_Standard_Vectors() {
+	assert_eq!(
+		Digest::Sha512::Fn(b""),
+		"cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"
+	);
+
+	assert_eq!(
+		Digest::Sha512::Fn(b"abc"),
+		"ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f"
+	);
+
+	assert_eq!(
+		Digest::Sha512::Fn(b"The quick brown fox jumps over the lazy dog"),
+		"07e547d9586f6a73f73fbac0435ed76951218fb7d0c8d788a309d785436bbb642e93a252a954f23912547d1e8a3b5ed6e1bfd7097821233fa0538f3db854fee6"
 	);
 }
 
@@ -346,4 +397,249 @@ fn Digest_Validators_Check_Shape_Only() {
 	assert!(!Digest::Is_Valid::Fn(&"g".repeat(64)));
 
 	assert!(!Digest::Is_Valid::Fn(&"é".repeat(32)));
+}
+
+#[test]
+fn Glob_Match_Escaped_Treats_Backslash_As_Escape() {
+	assert!(Glob::Match_Escaped::Fn("a\\*b", "a*b"));
+
+	assert!(!Glob::Match_Escaped::Fn("a\\*b", "axb"));
+
+	assert!(Glob::Match_Escaped::Fn("a\\?b", "a?b"));
+
+	assert!(!Glob::Match_Escaped::Fn("a\\?b", "axb"));
+
+	assert!(Glob::Match_Escaped::Fn("a\\\\b", "a\\b"));
+
+	assert!(!Glob::Match_Escaped::Fn("a\\\\b", "ab"));
+
+	assert!(Glob::Match_Escaped::Fn("a\\a", "aa"));
+
+	assert!(!Glob::Match_Escaped::Fn("a\\a", "a\\a"));
+
+	assert!(Glob::Match_Escaped::Fn("trailing\\", "trailing\\"));
+
+	assert!(!Glob::Match_Escaped::Fn("trailing\\", "trailing"));
+
+	assert!(Glob::Match_Escaped::Fn("*.json", "package.json"));
+
+	assert!(Glob::Match_Escaped::Fn("*.json", ".json"));
+
+	assert!(!Glob::Match_Escaped::Fn("*.json", "package.json.bak"));
+
+	assert!(Glob::Match_Escaped::Fn("a*b*c", "axxbyyc"));
+
+	assert!(Glob::Match_Escaped::Fn("a**b", "ab"));
+
+	assert!(Glob::Match_Escaped::Fn("a**b", "axxxb"));
+
+	assert!(Glob::Match_Escaped::Fn("?.txt", "é.txt"));
+
+	assert!(Glob::Match_Escaped::Fn("??.txt", "éé.txt"));
+
+	assert!(!Glob::Match_Escaped::Fn("??.txt", "é.txt"));
+
+	assert!(Glob::Match_Escaped::Fn("a*\\*b", "ax*b"));
+
+	assert!(!Glob::Match_Escaped::Fn("a*\\*b", "axxb"));
+
+	assert!(Glob::Match_Escaped::Fn("*", ""));
+
+	assert!(Glob::Match_Escaped::Fn("", ""));
+
+	assert!(!Glob::Match_Escaped::Fn("", "x"));
+}
+
+#[test]
+fn Glob_Match_Segments_Spans_Double_Star_Segments() {
+	fn Segments(Text:&str) -> Vec<&str> { Text.split('/').collect() }
+
+	let Pattern = Segments;
+
+	let Entry = Segments;
+
+	assert!(Glob::Match_Segments::Fn(
+		&Pattern("**/*.rs"),
+		&Entry("Source/Library.rs")
+	));
+
+	assert!(Glob::Match_Segments::Fn(
+		&Pattern("**/main.rs"),
+		&Entry("src/main.rs")
+	));
+
+	assert!(Glob::Match_Segments::Fn(
+		&Pattern("**/main.rs"),
+		&Entry("main.rs")
+	));
+
+	assert!(Glob::Match_Segments::Fn(&Pattern("docs/**"), &Entry("docs/a.md")));
+
+	assert!(Glob::Match_Segments::Fn(&Pattern("docs/**"), &Entry("docs")));
+
+	assert!(Glob::Match_Segments::Fn(
+		&Pattern("src/????.rs"),
+		&Entry("src/main.rs")
+	));
+
+	assert!(!Glob::Match_Segments::Fn(
+		&Pattern("src/???.rs"),
+		&Entry("src/main.rs")
+	));
+
+	assert!(Glob::Match_Segments::Fn(
+		&Pattern("*.json"),
+		&Entry("package.json")
+	));
+
+	assert!(!Glob::Match_Segments::Fn(&Pattern("*.md"), &Entry("docs/a.md")));
+
+	assert!(Glob::Match_Segments::Fn(&Pattern("a\\*b.txt"), &Entry("a*b.txt")));
+
+	assert!(!Glob::Match_Segments::Fn(&Pattern("a\\*b.md"), &Entry("a*b.txt")));
+
+	assert!(Glob::Match_Segments::Fn(&Pattern("**"), &Entry("a/b/c")));
+
+	assert!(Glob::Match_Segments::Fn(&Pattern("a/**/b"), &Entry("a/b")));
+
+	assert!(Glob::Match_Segments::Fn(&Pattern("a/**/b"), &Entry("a/x/y/b")));
+
+	assert!(!Glob::Match_Segments::Fn(&Pattern("a/**/b"), &Entry("a/x/y/c")));
+
+	assert!(Glob::Match_Segments::Fn(&[], &[]));
+
+	assert!(!Glob::Match_Segments::Fn(&[], &Entry("a")));
+
+	assert!(!Glob::Match_Segments::Fn(&Pattern("a"), &[]));
+
+	assert!(!Glob::Match_Segments::Fn(&Pattern("A"), &Entry("a")));
+}
+
+#[test]
+fn Escape_HTML_Entity_Table_And_Apostrophe_Variant() {
+	assert_eq!(Escape::HTML::Entity::Ampersand, "&amp;");
+
+	assert_eq!(Escape::HTML::Entity::Less_Than, "&lt;");
+
+	assert_eq!(Escape::HTML::Entity::Greater_Than, "&gt;");
+
+	assert_eq!(Escape::HTML::Entity::Quote, "&quot;");
+
+	assert_eq!(Escape::HTML::Entity::Apostrophe, "&#39;");
+
+	assert_eq!(Escape::HTML::Entity::Fn('&'), Some("&amp;"));
+
+	assert_eq!(Escape::HTML::Entity::Fn('x'), None);
+
+	assert_eq!(
+		Escape::HTML::With_Apostrophe::Fn("<a href=\"x\">a & 'b'</a>"),
+		"&lt;a href=&quot;x&quot;&gt;a &amp; &#39;b&#39;&lt;/a&gt;"
+	);
+
+	assert_eq!(
+		Escape::HTML::Fn("<a href=\"x\">a & 'b'</a>"),
+		"&lt;a href=&quot;x&quot;&gt;a &amp; 'b'&lt;/a&gt;"
+	);
+
+	assert_eq!(Escape::HTML::With_Apostrophe::Fn("plain"), "plain");
+}
+
+#[test]
+fn Escape_Record_Round_Trips_And_Refuses_Unknown_Escapes() {
+	assert_eq!(Escape::Record::Fn("a\\b\tc\nd\re"), "a\\\\b\\tc\\nd\\re");
+
+	assert_eq!(
+		Escape::Record::Unescape("a\\\\b\\tc\\nd\\re"),
+		Some("a\\b\tc\nd\re".to_string())
+	);
+
+	for Value in [
+		"",
+		"plain",
+		"a\\b\tc\nd\re",
+		"日本語\t\\n",
+		"no trailing slash \\",
+		"two\\\\slashes",
+	] {
+		assert_eq!(
+			Escape::Record::Unescape(&Escape::Record::Fn(Value)),
+			Some(Value.to_string()),
+			"{Value:?}"
+		);
+	}
+
+	assert_eq!(Escape::Record::Unescape("a\\tb"), Some("a\tb".to_string()));
+
+	assert_eq!(Escape::Record::Unescape("a\\xb"), None);
+
+	assert_eq!(Escape::Record::Unescape("a\\"), None);
+
+	assert_eq!(Escape::Record::Unescape("a\\0"), None);
+
+	assert_eq!(Escape::Record::Fn("&<>\"'"), "&<>\"'");
+}
+
+#[test]
+fn MIME_FromExtension_Bare_Strips_Only_Parameters() {
+	assert_eq!(
+		MIME::FromExtension::Bare::Fn("js"),
+		Some("application/javascript")
+	);
+
+	assert_eq!(
+		MIME::FromExtension::Bare::Fn(".MJS"),
+		Some("application/javascript")
+	);
+
+	assert_eq!(MIME::FromExtension::Bare::Fn("json"), Some("application/json"));
+
+	assert_eq!(MIME::FromExtension::Bare::Fn("woff2"), Some("font/woff2"));
+
+	assert_eq!(MIME::FromExtension::Bare::Fn("unknown"), None);
+
+	assert_eq!(MIME::FromExtension::Bare::Fn(""), None);
+
+	assert_eq!(MIME::FromExtension::Bare::Fn("."), None);
+
+	for (Extension, MediaType) in MIME::FromExtension::ROWS {
+		assert_eq!(
+			MIME::FromExtension::Bare::Fn(Extension),
+			Some(MIME::Bare::Fn(*MediaType))
+		);
+	}
+}
+
+#[test]
+fn Digest_Stream_Equals_Bytes_For_Every_Chunking() {
+	assert_eq!(Digest::Stream::Struct::New().Finish(), Digest::Bytes::Fn(b""));
+
+	let Input = b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq";
+
+	let Whole = Digest::Bytes::Fn(Input);
+
+	let mut One = Digest::Stream::Struct::New();
+
+	One.Update(Input);
+
+	assert_eq!(One.Finish(), Whole);
+
+	let mut Split = Digest::Stream::Struct::New();
+
+	for Chunk in Input.chunks(7) {
+		Split.Update(Chunk);
+	}
+
+	assert_eq!(Split.Finish(), Whole);
+
+	let mut Empty = Digest::Stream::Struct::New();
+
+	Empty.Update(b"");
+
+	assert_eq!(Empty.Finish(), Digest::Bytes::Fn(b""));
+
+	let mut Chained = Digest::Stream::Struct::New();
+
+	Chained.Update(b"ab").Update(b"c");
+
+	assert_eq!(Chained.Finish(), Digest::Bytes::Fn(b"abc"));
 }

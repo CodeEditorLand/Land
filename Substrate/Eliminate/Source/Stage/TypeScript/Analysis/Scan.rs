@@ -13,4 +13,4 @@ pub(in crate::Stage::TypeScript) struct Struct {
 #[path = "Scan/Visit.rs"]
 mod Visit;
 
-use oxc_span::Span;
+use Syntactic::TypeScript::Oxc::Span;

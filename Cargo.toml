@@ -417,8 +417,37 @@ rolldown = { path = "Dependency/Rolldown/Dependency/Rolldown/crates/rolldown" }
 
 # --- WebAssembly runtime -----------------------------------------------------
 wasmparser = { version = "0.264.0" }
-wasmtime = { version = "52.0.0" }
-wasmtime-wasi = { version = "52.0.0" }
+# Grove is the only consumer of both wasmtime entries. The workspace entry
+# owns the default-feature decision: a member's `default-features = false` is
+# only unambiguous when this table disables them too (edition 2024 packages
+# override it, older editions/Cargo < 1.99 ignore the member key).
+#
+# `wasmtime` defaults pull 27 features (gc-copying/gc-null, wat, profiling,
+# parallel-compilation, pooling-allocator, demangle, addr2line, coredump,
+# debug-builtins, component-model-async, stack-switching, compile-time-builtins,
+# wit-parser, ...). Grove's source only needs:
+#   async, cache, component-model, cranelift, debug, runtime, std
+#   threads  - `Config::wasm_threads` is #[cfg(feature = "threads")]
+#   gc, gc-drc - `Config::wasm_reference_types` is #[cfg(feature = "gc")];
+#               gc-drc keeps the default deferred-RC collector available
+#               (gc-copying/gc-null are optional collectors Grove never selects)
+# `wasmtime-wasi` p1 already enables wasmtime/component-model and wasmtime/async.
+wasmtime = { version = "52.0.0", default-features = false, features = [
+	"async",
+	"cache",
+	"component-model",
+	"cranelift",
+	"debug",
+	"gc",
+	"gc-drc",
+	"runtime",
+	"std",
+	"threads",
+] }
+# `wasmtime-wasi` defaults enable p1, p2 and p3. p1 (the only preview surface
+# Grove uses) already implies p2; p3 alone adds wasmtime's component-model-async
+# and component-model-bytes features, which nothing in Land calls.
+wasmtime-wasi = { version = "52.0.0", default-features = false, features = ["p1"] }
 
 # --- Version control ---------------------------------------------------------
 # The `ssh` feature compiles libssh2 into libgit2: every `Source` remote is

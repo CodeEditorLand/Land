@@ -24,6 +24,13 @@
 //!   binding pass for build-time compiled scripts) and `Emit`
 //!   (OXC/serde_json/lightningcss emission for strings, expressions, programs,
 //!   JSON, CSS string literals and HTML).
+//! - Declares `Oxc`, the one raw-toolkit re-export boundary: OXC AST nodes,
+//!   allocator, spans, semantic/syntax data, codegen, parser, transformer,
+//!   diagnostics, source maps, `lightningcss` and tsrs items are reached
+//!   through `Oxc::*`; no Element imports an upstream crate directly (the
+//!   Maintain `oxc-facade` validator ratchets it).
+//! - `Traverse::Fn(Program, Visitor)` is the shared program-walk entry and
+//!   `Emit::Node::Fn(Node, Context)` is the shared single-node emitter.
 //!
 //! ## Limits
 //!
@@ -40,6 +47,9 @@ pub mod Emit;
 pub mod Machine;
 
 pub mod Model;
+
+/// Raw-toolkit re-export boundary (`oxc_*`, tsrs, `lightningcss`).
+pub mod Oxc;
 
 pub mod Parse;
 

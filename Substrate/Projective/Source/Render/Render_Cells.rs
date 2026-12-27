@@ -158,7 +158,7 @@ pub fn Fn(
 	// generated projection is aligned by construction.
 	let Body = Hosted::Markdown::Table::Format::Fn(&Body);
 
-	let Digest = Hex(&sha2::Sha256::digest(Body.as_bytes()));
+	let Digest = Hosted::Digest::Bytes::Fn(Body.as_bytes());
 
 	let mut Out = Hosted::Text::Builder::Struct::New();
 
@@ -176,6 +176,3 @@ pub fn Fn(
 
 	Out.Finish()
 }
-
-use Hosted::Hex::Fn as Hex;
-use sha2::Digest as _;

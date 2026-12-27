@@ -57,6 +57,6 @@ pub(in crate::Stage::TypeScript) fn Fn(
 	}
 }
 
-use oxc_ast::ast::Expression;
+use Syntactic::TypeScript::Oxc::Ast::ast::Expression;
 
 use crate::Stage::TypeScript::Support::Analysis::Hazards;

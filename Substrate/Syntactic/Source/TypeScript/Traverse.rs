@@ -6,6 +6,9 @@
 //!   re-exported under one shared path, so Elements do not carry parallel
 //!   walkers.
 //! - `Fn(Program, Visitor)` MUST run `visit_program` once over the parsed AST.
+//! - A visitor file imports `Visit`/`walk`/`walk_mut` from here and never names
+//!   `oxc_ast_visit`; `Traverse::Fn(Program, &mut Visitor)` is the shared walk
+//!   entry (equivalent to `Visitor.visit_program(Program)`).
 //!
 //! ## Limits
 //!

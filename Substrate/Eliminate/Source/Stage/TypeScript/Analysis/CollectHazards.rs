@@ -56,7 +56,6 @@ pub(in crate::Stage::TypeScript) fn Fn(
 	Hazards::Struct { Writes, Bindings, Refs }
 }
 
-use oxc_semantic::Semantic;
-use oxc_span::{GetSpan, Span};
+use Syntactic::TypeScript::Oxc::{GetSpan, Semantic::Semantic, Span};
 
 use super::Hazards;

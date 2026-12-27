@@ -9,13 +9,23 @@
 //!   diagnostics.
 //! - `Program::Fn` MUST print a parsed or generated OXC `Program` through
 //!   `oxc_codegen`; it is the whole-program formatter, not a minimal patch.
+//! - `Node::Fn` MUST print one OXC AST node through `oxc_codegen`'s `Gen` with
+//!   the caller's `Context`, so typed node emitters do not open-code the
+//!   `Codegen::new()`/`print`/`into_source_text` sequence.
 //! - `Json::Fn` MUST serialize through `serde_json`; `Html_Json::Fn` MUST
 //!   escape `<`, `>`, `&`, U+2028 and U+2029 after JSON serialization so the
 //!   result can sit in a `<script>` or HTML data block.
 //! - `Css_String::Fn` MUST render a CSS string literal through `lightningcss`,
 //!   never a hand-written CSS escaper.
 //! - `Html_Text::Fn`/`Html_Attribute::Fn` MUST escape the HTML metacharacters
-//!   `&`, `<`, `>`, `"` and `'` for text and quoted attribute values.
+//!   `&`, `<`, `>`, `"` and `'` for text and quoted attribute values through
+//!   `Hosted::Escape::HTML::With_Apostrophe::Fn`.
+//! - `Template::Fn` MUST escape a value for a template-literal quasi (`\`,
+//!   newline, CR, tab, U+2028, U+2029, `$` and backtick) so it cannot open an
+//!   expression or close the literal.
+//! - `Regex::Fn` MUST backslash-escape every regular-expression metacharacter
+//!   (`\ ^ $ . | ? * + ( ) [ ] { } /`) so a value matches literally inside a
+//!   JavaScript regex literal.
 //!
 //! ## Limits
 //!
@@ -44,6 +54,12 @@ pub mod Html_Text;
 
 pub mod Json;
 
+pub mod Node;
+
 pub mod Program;
 
+pub mod Regex;
+
 pub mod String;
+
+pub mod Template;

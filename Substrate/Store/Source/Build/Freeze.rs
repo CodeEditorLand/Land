@@ -156,6 +156,8 @@ pub mod Set_Digest;
 
 pub mod Derive;
 
+pub mod Platform;
+
 pub mod Platform_Rows;
 
 pub mod Field_Of;

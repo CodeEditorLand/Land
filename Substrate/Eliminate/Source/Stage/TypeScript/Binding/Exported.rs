@@ -11,5 +11,7 @@ pub(in crate::Stage::TypeScript) fn Fn(Nodes:&AstNodes, ID:NodeId) -> bool {
 	)
 }
 
-use oxc_ast::AstKind;
-use oxc_semantic::{AstNodes, NodeId};
+use Syntactic::TypeScript::Oxc::{
+	Ast::AstKind,
+	Semantic::{AstNodes, NodeId},
+};

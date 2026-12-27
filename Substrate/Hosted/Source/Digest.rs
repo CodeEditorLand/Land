@@ -7,6 +7,12 @@
 //!   refused as `<path>: <error>`.
 //! - `Bytes::Fn(<Bytes>) -> String`: returns the lowercase SHA-256 hex digest
 //!   of the given bytes.
+//! - `Sha512::Fn(<Bytes>) -> String`: returns the lowercase SHA-512 hex digest
+//!   of the given bytes (the unkeyed SHA-512 sibling of `Bytes`).
+//! - `Stream::Struct`: incremental SHA-256 over ordered chunks: `New() ->
+//!   Struct`, `Update(<Bytes>) -> &mut Struct` and `Finish() -> String` (the
+//!   same lowercase SHA-256 hex text as `Bytes::Fn` for the concatenated
+//!   chunks).
 //! - `Is_Valid::Fn(<Value>) -> bool`: true exactly when `<Value>` is 64 ASCII
 //!   hex characters, in either case.
 //! - `Is_Canonical::Fn(<Value>) -> bool`: true exactly when `<Value>` is a
@@ -31,3 +37,7 @@ pub mod File;
 pub mod Is_Canonical;
 
 pub mod Is_Valid;
+
+pub mod Sha512;
+
+pub mod Stream;

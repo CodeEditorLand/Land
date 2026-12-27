@@ -19,5 +19,8 @@ pub(in crate::Stage::TypeScript) fn Fn(
 	None
 }
 
-use oxc_semantic::{AstNodes, NodeId};
-use oxc_span::{GetSpan, Span};
+use Syntactic::TypeScript::Oxc::{
+	GetSpan,
+	Semantic::{AstNodes, NodeId},
+	Span,
+};

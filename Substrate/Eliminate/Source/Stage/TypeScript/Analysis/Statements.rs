@@ -24,5 +24,4 @@ pub(in crate::Stage::TypeScript) fn Fn(Kind:&AstKind<'_>) -> Option<Vec<Span>> {
 	}
 }
 
-use oxc_ast::AstKind;
-use oxc_span::{GetSpan, Span};
+use Syntactic::TypeScript::Oxc::{Ast::AstKind, GetSpan, Span};

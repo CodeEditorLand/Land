@@ -40,21 +40,21 @@ pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
 
 	S!(Try(Table.insert(Row.Key().as_str(), Bytes.as_slice())))?;
 
-	let mut Hasher = sha2::Sha256::new();
+	let mut Hasher = Hosted::Digest::Stream::Struct::New();
 
 	for Each in S!(Try(Table.iter()))? {
 		let (Key, Value) = S!(Try(Each))?;
 
-		Hasher.update(Key.value().as_bytes());
+		Hasher.Update(Key.value().as_bytes());
 
-		Hasher.update([0u8]);
+		Hasher.Update(&[0u8]);
 
-		Hasher.update(Value.value());
+		Hasher.Update(Value.value());
 
-		Hasher.update([b'\n']);
+		Hasher.Update(&[b'\n']);
 	}
 
-	let Table_Digest = Projective::File::Hex::Fn(&Hasher.finalize());
+	let Table_Digest = Hasher.Finish();
 
 	let mut Meta = S!(Try(Write.open_table(
 		Tabular::Storage::Table::Foundation::Identity::Metadata::Const
@@ -85,7 +85,6 @@ pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
 	// canonical digest here, in the same transaction. The table iterates in
 	// key order already, so the digest is computed in one streaming pass
 	// instead of copying every row into memory.
-	use sha2::Digest as _;
 
 	Ok(())
 }

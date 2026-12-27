@@ -47,21 +47,19 @@ pub fn Fn(At:&Path) -> Result<String, String> {
 
 	// Fold in path order: the same tree hashes the same however the threads
 	// ran.
-	let mut Hasher = sha2::Sha256::new();
+	let mut Hasher = Hosted::Digest::Stream::Struct::New();
 
 	for (Relative, File_Digest) in Hashed {
-		Hasher.update(Relative.as_bytes());
+		Hasher.Update(Relative.as_bytes());
 
-		Hasher.update([0u8]);
+		Hasher.Update(&[0u8]);
 
-		Hasher.update(File_Digest.as_bytes());
+		Hasher.Update(File_Digest.as_bytes());
 
-		Hasher.update([0u8]);
+		Hasher.Update(&[0u8]);
 	}
 
-	use sha2::Digest as _;
-
-	Ok(Hex::Fn(&Hasher.finalize()))
+	Ok(Hasher.Finish())
 }
 
 use super::*;

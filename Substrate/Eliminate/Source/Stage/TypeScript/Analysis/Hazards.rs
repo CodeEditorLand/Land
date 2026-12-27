@@ -13,4 +13,4 @@ pub(in crate::Stage::TypeScript) struct Struct {
 	pub(in crate::Stage::TypeScript) Refs:Vec<(String, Span)>,
 }
 
-use oxc_span::Span;
+use Syntactic::TypeScript::Oxc::Span;

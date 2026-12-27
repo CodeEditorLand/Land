@@ -27,6 +27,25 @@ fn Fn() {
 
 	assert_eq!(Emit::Html_Attribute::Fn("a'b"), "a&#39;b");
 
+	assert_eq!(
+		Emit::Template::Fn("a`b${c}\\d\ne\r\t\u{2028}\u{2029}$"),
+		"a\\`b\\${c}\\\\d\\ne\\r\\t\\u2028\\u2029\\$"
+	);
+
+	assert_eq!(Emit::Template::Fn("plain text"), "plain text");
+
+	assert_eq!(
+		Emit::Regex::Fn("vscode-file://vscode-app/Static/Application/"),
+		"vscode-file:\\/\\/vscode-app\\/Static\\/Application\\/"
+	);
+
+	assert_eq!(
+		Emit::Regex::Fn("a.b*c?d+e(f)[g]{h}|i^j$k\\l"),
+		"a\\.b\\*c\\?d\\+e\\(f\\)\\[g\\]\\{h\\}\\|i\\^j\\$k\\\\l"
+	);
+
+	assert_eq!(Emit::Regex::Fn("plain-text"), "plain-text");
+
 	let Css = Emit::Css_String::Fn("a\"b\n").expect("css");
 
 	assert!(Css.starts_with('"') && Css.ends_with('"'));

@@ -11,6 +11,15 @@
  * - `nodeEligibility(module) -> { applicable, reason? }`: the Node lane's
  *   host-eligibility decision, with an explicit reason for every
  *   `not_applicable` module.
+ *   A manifest module whose `runtime.available` is false (Rest
+ *   `Test::Stage::Runtime` could not stage a required test-only package) is
+ *   `not_applicable` with the staged runtime reason, never loaded or failed.
+ * - `BENIGN_EMPTY_MODULES` / `benignEmptyReason(moduleId)`: the narrow,
+ *   documented allowlist of upstream Node test modules that register zero
+ *   tests by design (perf gates, env gates, helper-only or placeholder files).
+ *   Upstream's single Mocha run does not fail when a module adds no tests, so
+ *   these are reported `not_applicable` instead of failing `empty`; any other
+ *   zero-test module still fails.
  *
  * ## Rules
  *
@@ -196,13 +205,26 @@ export function matchesGlob(filePath, pattern) {
 /**
  * Decide whether a manifest module can run on the Node lane.
  *
- * @param {{ module: string, layer?: string, kind?: string, hosts?: string[] | null }} module
+ * @param {{ module: string, layer?: string, kind?: string, hosts?: string[] | null, runtime?: { available?: boolean, reason?: string | null } | null }} module
  * @returns {{ applicable: true } | { applicable: false, reason: string }}
  */
 export function nodeEligibility(module) {
 	const moduleId = module.module;
 	const layer = module.layer ?? "unknown";
 	const kind = module.kind ?? "test";
+
+	if (module.runtime && module.runtime.available === false) {
+		const runtimeReason =
+			typeof module.runtime.reason === "string" &&
+			module.runtime.reason.length > 0
+				? module.runtime.reason
+				: `test runtime unavailable for module ${moduleId}`;
+
+		return {
+			applicable: false,
+			reason: runtimeReason,
+		};
+	}
 
 	if (kind !== "test" && kind !== "unit") {
 		return {
@@ -253,4 +275,41 @@ export function nodeEligibility(module) {
 	}
 
 	return { applicable: true };
+}
+
+/**
+ * Upstream Node test modules that register zero tests by design. Each entry
+ * records why the module is benign; the runner only consults this list when a
+ * module loaded cleanly and registered no tests (a load error or failing hook
+ * still fails). Deliberately narrow: an unlisted zero-test module remains an
+ * `empty` failure so staging or compilation gaps are never hidden.
+ *
+ * @type {Readonly<Record<string, string>>}
+ */
+export const BENIGN_EMPTY_MODULES = Object.freeze({
+	"vs/base/test/common/filters.perf.test":
+		"benign zero-test module: performance benchmark is disabled at compile time (`_enablePerf = false`), so upstream registers no tests",
+	"vs/base/test/node/uri.perf.test":
+		"benign zero-test module: performance benchmark is commented out behind an unconditional early return (`if (1) return;`), so upstream registers no tests",
+	"vs/platform/agentHost/test/node/mapSessionEvents.perf.test":
+		"benign zero-test module: performance benchmark only registers its suite when VSCODE_AGENT_HOST_EVENTS_JSONL is set, so upstream registers no tests by default",
+	"vs/workbench/contrib/themes/test/node/colorRegistryExport.test":
+		"benign zero-test module: environment-gated export helper only registers a test when VSCODE_COLOR_REGISTRY_EXPORT is set, so upstream registers no tests by default",
+	"vs/platform/agentHost/test/node/pluginStorage.test":
+		"benign zero-test module: placeholder only; plugin storage logic was folded into AgentPluginManager (covered by agentPluginManager.test), so upstream registers no tests",
+	"vs/workbench/services/textfile/test/common/textFileService.io.test":
+		"benign zero-test module: helper-only module exporting createSuite for sibling textFileService tests, so upstream registers no tests at module load",
+});
+
+/**
+ * The benign zero-test reason for a module id, or `null` when the module is
+ * not on the allowlist.
+ *
+ * @param {string} moduleId
+ * @returns {string | null}
+ */
+export function benignEmptyReason(moduleId) {
+	return Object.hasOwn(BENIGN_EMPTY_MODULES, moduleId)
+		? BENIGN_EMPTY_MODULES[moduleId]
+		: null;
 }

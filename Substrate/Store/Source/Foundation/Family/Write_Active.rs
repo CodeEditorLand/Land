@@ -81,23 +81,21 @@ pub(super) fn Fn(
 			// scoped write hashes the open table in one streaming pass; a
 			// replacing write hashes the rows it already serialized.
 			let Digest = if Append || Owners.is_some() {
-				let mut Hasher = sha2::Sha256::new();
+				let mut Hasher = Hosted::Digest::Stream::Struct::New();
 
 				for Each in S!(Try(Table.iter()))? {
 					let (RowKey, Value) = S!(Try(Each))?;
 
-					Hasher.update(RowKey.value().as_bytes());
+					Hasher.Update(RowKey.value().as_bytes());
 
-					Hasher.update([0u8]);
+					Hasher.Update(&[0u8]);
 
-					Hasher.update(Value.value());
+					Hasher.Update(Value.value());
 
-					Hasher.update([b'\n']);
+					Hasher.Update(&[b'\n']);
 				}
 
-				use sha2::Digest as _;
-
-				Projective::File::Hex::Fn(&Hasher.finalize())
+				Hasher.Finish()
 			} else {
 				let mut Sorted = Encoded.to_vec();
 

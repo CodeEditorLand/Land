@@ -13,7 +13,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	Options:&Options::Struct,
 
-	Semantic:&oxc_semantic::Semantic<'_>,
+	Semantic:&Syntactic::TypeScript::Oxc::Semantic::Semantic<'_>,
 
 	SymbolId:SymbolId,
 
@@ -289,10 +289,14 @@ pub(in crate::Stage::TypeScript) fn Fn(
 	}
 }
 
-use oxc_ast::{AstKind, ast::*};
-use oxc_ast_visit::Visit;
-use oxc_semantic::SymbolId;
-use oxc_span::GetSpan;
+use Syntactic::TypeScript::{
+	Oxc::{
+		Ast::{AstKind, ast::*},
+		GetSpan,
+		Semantic::SymbolId,
+	},
+	Traverse::Visit,
+};
 
 use crate::{
 	Contract::Options,

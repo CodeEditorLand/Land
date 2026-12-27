@@ -35,5 +35,7 @@ pub(in crate::Stage::TypeScript) fn Fn(Body:&FunctionBody) -> bool {
 	Finder.Found
 }
 
-use oxc_ast::ast::{FunctionBody, IdentifierReference, Super, ThisExpression};
-use oxc_ast_visit::Visit;
+use Syntactic::TypeScript::{
+	Oxc::Ast::ast::{FunctionBody, IdentifierReference, Super, ThisExpression},
+	Traverse::Visit,
+};

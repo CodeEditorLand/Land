@@ -13,21 +13,17 @@
 pub fn Fn(mut Rows:Vec<(String, Vec<u8>)>) -> super::Digest::Type {
 	Rows.sort_by(|A, B| A.0.cmp(&B.0));
 
-	let mut Hasher = sha2::Sha256::new();
+	let mut Hasher = Hosted::Digest::Stream::Struct::New();
 
 	for (Key, Bytes) in &Rows {
-		Hasher.update(Key.as_bytes());
+		Hasher.Update(Key.as_bytes());
 
-		Hasher.update([0u8]);
+		Hasher.Update(&[0u8]);
 
-		Hasher.update(Bytes);
+		Hasher.Update(Bytes);
 
-		Hasher.update([b'\n']);
+		Hasher.Update(&[b'\n']);
 	}
 
-	let Bytes = Hasher.finalize();
-
-	Hosted::Hex::Fn(&Bytes)
+	Hasher.Finish()
 }
-
-use sha2::Digest as _;

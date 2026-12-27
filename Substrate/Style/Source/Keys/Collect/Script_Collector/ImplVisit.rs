@@ -9,13 +9,13 @@
 //!
 //! - Skips a container with fewer than two entries or a spread/computed key.
 
-impl<'a> oxc_ast_visit::Visit<'a> for super::Struct<'a> {
+impl<'a> Syntactic::TypeScript::Traverse::Visit<'a> for super::Struct<'a> {
 	/// Collect one object literal whose properties are all static keys, then
 	/// walk its children.
 	fn visit_object_expression(
 		&mut self,
 
-		Node:&oxc_ast::ast::ObjectExpression<'a>,
+		Node:&Syntactic::TypeScript::Oxc::Ast::ast::ObjectExpression<'a>,
 	) {
 		if Node.properties.len() >= 2 {
 			let mut Entries:Vec<super::super::super::Entry::Struct> =
@@ -25,7 +25,7 @@ impl<'a> oxc_ast_visit::Visit<'a> for super::Struct<'a> {
 
 			for Each in &Node.properties {
 				let Property = match Each {
-					oxc_ast::ast::ObjectPropertyKind::ObjectProperty(Each) => {
+					Syntactic::TypeScript::Oxc::Ast::ast::ObjectPropertyKind::ObjectProperty(Each) => {
 						Each
 					},
 
@@ -37,15 +37,15 @@ impl<'a> oxc_ast_visit::Visit<'a> for super::Struct<'a> {
 				};
 
 				let Key = match &Property.key {
-					oxc_ast::ast::PropertyKey::StaticIdentifier(Ident) => {
+					Syntactic::TypeScript::Oxc::Ast::ast::PropertyKey::StaticIdentifier(Ident) => {
 						Ident.name.to_string()
 					},
 
-					oxc_ast::ast::PropertyKey::StaticStringLiteral(Text) => {
+					Syntactic::TypeScript::Oxc::Ast::ast::PropertyKey::StaticStringLiteral(Text) => {
 						Text.value.as_str().unwrap_or("").to_string()
 					},
 
-					oxc_ast::ast::PropertyKey::StaticNumericLiteral(Number) => {
+					Syntactic::TypeScript::Oxc::Ast::ast::PropertyKey::StaticNumericLiteral(Number) => {
 						Number.value.to_string()
 					},
 
@@ -76,6 +76,8 @@ impl<'a> oxc_ast_visit::Visit<'a> for super::Struct<'a> {
 			}
 		}
 
-		oxc_ast_visit::walk::walk_object_expression(self, Node);
+		Syntactic::TypeScript::Traverse::walk::walk_object_expression(
+			self, Node,
+		);
 	}
 }

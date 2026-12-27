@@ -40,7 +40,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	let mut Scanner = Scan::Struct { Effects:vec![], Names:vec![] };
 
-	Scanner.visit_program(&Program);
+	Syntactic::TypeScript::Traverse::Fn(&Program, &mut Scanner);
 
 	let Hazards = CollectHazards::Fn(&Semantic);
 
@@ -371,11 +371,17 @@ pub(in crate::Stage::TypeScript) fn Fn(
 	Ok(None)
 }
 
-use oxc_allocator::Allocator;
-use oxc_ast::{AstKind, ast::*};
-use oxc_ast_visit::Visit;
-use oxc_semantic::{AstNode, AstNodes, NodeId, SemanticBuilder, SymbolId};
-use oxc_span::{GetSpan, SourceType, Span};
+use Syntactic::TypeScript::{
+	Oxc::{
+		Allocator,
+		Ast::{AstKind, ast::*},
+		GetSpan,
+		Semantic::{AstNode, AstNodes, NodeId, SemanticBuilder, SymbolId},
+		SourceType,
+		Span,
+	},
+	Traverse::Visit,
+};
 
 use crate::{
 	Contract::Options,

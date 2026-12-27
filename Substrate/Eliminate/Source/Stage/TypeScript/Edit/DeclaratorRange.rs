@@ -51,4 +51,4 @@ pub(in crate::Stage::TypeScript) fn Fn(
 	}
 }
 
-use oxc_span::Span;
+use Syntactic::TypeScript::Oxc::Span;

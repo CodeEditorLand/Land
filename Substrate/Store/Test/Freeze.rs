@@ -56,3 +56,6 @@ pub mod lock_verify_detects_a_changed_freeze;
 
 #[path = "Freeze/derive_reads_the_product_descriptor_and_overlays_env.rs"]
 pub mod derive_reads_the_product_descriptor_and_overlays_env;
+
+#[path = "Freeze/platform_flags_follow_the_build_target.rs"]
+pub mod platform_flags_follow_the_build_target;

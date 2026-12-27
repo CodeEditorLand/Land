@@ -17,7 +17,7 @@ pub fn Fn(Source:&str, Path:&Path) -> String {
 		None => return Source.to_string(),
 	};
 
-	let Allocator = oxc_allocator::Allocator::default();
+	let Allocator = Syntactic::TypeScript::Oxc::Allocator::default();
 
 	let Parsed =
 		Syntactic::TypeScript::Parse::Fn::Fn(&Allocator, Source, Language);
@@ -31,7 +31,7 @@ pub fn Fn(Source:&str, Path:&Path) -> String {
 	let mut Collector =
 		super::Script_Collector::Struct { Source, Containers:Vec::new() };
 
-	oxc_ast_visit::Visit::visit_program(&mut Collector, &Parsed.program);
+	Syntactic::TypeScript::Traverse::Fn(&Parsed.program, &mut Collector);
 
 	let Comments:Vec<(usize, usize)> = Parsed
 		.program

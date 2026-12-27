@@ -32,5 +32,7 @@ pub(in crate::Stage::TypeScript) fn Fn<'a>(
 	true
 }
 
-use oxc_ast::AstKind;
-use oxc_semantic::{AstNodes, NodeId};
+use Syntactic::TypeScript::Oxc::{
+	Ast::AstKind,
+	Semantic::{AstNodes, NodeId},
+};

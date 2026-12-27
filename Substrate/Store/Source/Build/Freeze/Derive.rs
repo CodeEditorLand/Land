@@ -9,9 +9,13 @@
 /// (`ProductDataFolderName` -> `dataFolderName`, ...), so the freeze records
 /// what the build reads after Maintain's merge. A store with no product
 /// descriptor (a scratch store) derives from the `Product*` env keys alone.
-/// The variant's `Platform` flags follow from the host OS (`Platform_Rows`).
+/// The variant's `Platform` flags are derived from the pinned VS Code
+/// `platform.ts` for the resolved build target (OS, host mode, CI and mobile
+/// axes from the build environment) through `Platform_Rows`/`Platform`.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let Envs = crate::Runtime::Env::Read(Store)?;
+
+	let Root = Tabular::Storage::Address::Root::Fn(Store).ok();
 
 	let Variant = Envs
 		.iter()
@@ -106,10 +110,10 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		})
 		.collect();
 
-	// The platform constants the host build proves, for the same variant. A
-	// target axis does not exist yet, so a native build freezes the host's
-	// platform; cross-compiling needs a declared target instead of this host.
-	Rows.extend(Platform_Rows::Fn(&Variant));
+	// The platform constants the build target proves, for the same variant:
+	// the flag list and expressions come from the pinned `platform.ts`, the
+	// target axes from the build environment (`Platform::Target`).
+	Rows.extend(Platform_Rows::Fn(Root.as_deref(), &Variant, &Envs)?);
 
 	crate::Foundation::Family::Sort_By::Fn(&mut Rows, |Each| Each.ID.clone());
 

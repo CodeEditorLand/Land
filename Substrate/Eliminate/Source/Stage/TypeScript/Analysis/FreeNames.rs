@@ -26,5 +26,7 @@ pub(in crate::Stage::TypeScript) fn Fn(E:&Expression) -> Vec<String> {
 	Collector.Names
 }
 
-use oxc_ast::ast::{Expression, IdentifierReference};
-use oxc_ast_visit::Visit;
+use Syntactic::TypeScript::{
+	Oxc::Ast::ast::{Expression, IdentifierReference},
+	Traverse::Visit,
+};

@@ -59,6 +59,23 @@
  * unexpected zero tests, Node too old); 2 = usage/manifest error; 3 = lane
  * host adapter not wired (stubs only).
  *
+ * ## Zero-test modules and cancellation noise
+ *
+ * Upstream runs every module in one Mocha instance and only fails on failing
+ * tests/hooks, so a module that registers no tests is benign there. The Node
+ * lane still fails an unlisted zero-test module as `empty` (to catch staging
+ * and compilation gaps), but the documented benign perf/env/helper-only
+ * modules in `BENIGN_EMPTY_MODULES` are reported `not_applicable` with their
+ * reason and never count as failures. Load errors and failing hooks in those
+ * modules still fail.
+ *
+ * Top-level `unhandledRejection` events are collected and deduplicated. A
+ * rejection with the product cancellation shape (`Canceled` message, and a
+ * cancellation/default error name or a bare `"Canceled"` string) is benign
+ * noise from cancelled async work: it is counted in one warning and never
+ * fails the run. Any other unhandled rejection stays a failing top-level
+ * error, deduplicated to one entry per distinct message.
+ *
  * ## Limits / deliberate deviations from upstream
  *
  * - Upstream's `Loader` and `Errors` synthetic suites are represented as
@@ -78,8 +95,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { pathToFileURL } from "node:url";
-import { nodeEligibility } from "./eligibility.mjs";
+import * as nodeModule from "node:module";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { benignEmptyReason, nodeEligibility } from "./eligibility.mjs";
 import {
 	deriveLayer,
 	loadManifest,
@@ -97,6 +115,43 @@ import {
 } from "./report.mjs";
 
 export const NODE_LANE = "node";
+
+/**
+ * Whether an `unhandledRejection` reason is the product's benign cancellation
+ * pattern. Matches the canonical `CancellationError` shape (`name` is
+ * `Canceled`/`CancellationError` and `message` is exactly `Canceled`), a bare
+ * `Error("Canceled")`, and the bare string `"Canceled"`. Real rejections
+ * (other messages, other error names) stay failing.
+ *
+ * @param {unknown} reason
+ * @returns {boolean}
+ */
+export function isBenignCancellation(reason) {
+	if (typeof reason === "string") {
+		return reason === "Canceled";
+	}
+
+	if (!reason || typeof reason !== "object") {
+		return false;
+	}
+
+	const candidate = /** @type {{ message?: unknown, name?: unknown }} */ (
+		reason
+	);
+
+	if (candidate.message !== "Canceled") {
+		return false;
+	}
+
+	const name = typeof candidate.name === "string" ? candidate.name : "";
+
+	return (
+		name === "" ||
+		name === "Canceled" ||
+		name === "CancellationError" ||
+		name === "Error"
+	);
+}
 
 /** Fallback required major if the upstream `remote/package.json` is absent. */
 export const DEFAULT_REQUIRED_NODE_MAJOR = 24;
@@ -297,17 +352,425 @@ function looksLikeUpstreamOut(outDir) {
 }
 
 /**
+ * The staged package root (`<Target>`) that owns `out/`, `node_modules/`,
+ * `test-runtime.json`, `src/` and `test-runtime/node_modules/`. For the tiny
+ * self-test fixtures `outRoot` is already the fixture root; for upstream-shaped
+ * trees `outRoot` is `<Target>/out`.
+ *
+ * @param {string} outRoot
+ * @returns {string}
+ */
+function stagedRootFor(outRoot) {
+	return path.basename(outRoot).toLowerCase() === "out"
+		? path.dirname(outRoot)
+		: outRoot;
+}
+
+/**
+ * Read the optional Rest `Test::Stage::Runtime` companion
+ * `<Target>/test-runtime.json`. Returns `null` when absent or unusable so old
+ * staged trees keep working unchanged.
+ *
+ * @param {string} stagedRoot
+ * @returns {{ fixtures?: { files?: string[], root?: string }, modules?: { entries?: string[], root?: string, packages?: Array<Record<string, any>> }, schema?: number, unavailable?: Record<string, string> } | null}
+ */
+export function readTestRuntime(stagedRoot) {
+	const parsed = readJson(path.join(stagedRoot, "test-runtime.json"));
+
+	if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+		return null;
+	}
+
+	if (
+		parsed.schema !== undefined &&
+		parsed.schema !== null &&
+		parsed.schema !== 1
+	) {
+		return null;
+	}
+
+	return parsed;
+}
+
+/**
+ * Replace a linked (symlink/junction) directory in the scratch tree with a
+ * real directory whose entries link back to the upstream template, so an
+ * overlay file can be written inside it without mutating the read-only tree.
+ *
+ * @param {string} runDir
+ * @param {string} templateDir
+ */
+function materializeLinkedDirectory(runDir, templateDir) {
+	let stat;
+
+	try {
+		stat = fs.lstatSync(runDir);
+	} catch {
+		fs.mkdirSync(runDir, { recursive: true });
+		return;
+	}
+
+	if (!stat.isSymbolicLink()) {
+		return;
+	}
+
+	try {
+		fs.unlinkSync(runDir);
+	} catch {
+		fs.rmdirSync(runDir);
+	}
+
+	fs.mkdirSync(runDir, { recursive: true });
+
+	if (!fs.existsSync(templateDir)) {
+		return;
+	}
+
+	for (const entry of fs.readdirSync(templateDir, { withFileTypes: true })) {
+		const from = path.join(templateDir, entry.name);
+		const to = path.join(runDir, entry.name);
+
+		if (entry.isDirectory()) {
+			linkDirectory(from, to);
+		} else if (entry.isFile()) {
+			fs.copyFileSync(from, to);
+		}
+	}
+}
+
+/**
+ * Overlay the curated `<Target>/src` fixture files listed in
+ * `test-runtime.json` onto the fixture root's scratch `src/vs` tree. The
+ * upstream source tree stays read-only: every directory on an overlay path is
+ * materialised as a real scratch directory first.
+ *
+ * @param {string} templateVsDir
+ * @param {string} runVsDir
+ * @param {string} overlaySrcDir
+ * @param {string[]} files
+ * @returns {number} number of fixture files copied
+ */
+function overlayRuntimeFixtures(
+	templateVsDir,
+	runVsDir,
+	overlaySrcDir,
+	files,
+) {
+	let copied = 0;
+	const templateSrcDir = path.dirname(templateVsDir);
+	const runSrcDir = path.dirname(runVsDir);
+
+	for (const rawFile of Array.isArray(files) ? files : []) {
+		if (typeof rawFile !== "string" || rawFile.length === 0) {
+			continue;
+		}
+
+		const segments = rawFile.replace(/\\/g, "/").split("/");
+
+		if (
+			segments.length < 2 ||
+			segments[0] !== "vs" ||
+			segments.some(
+				(segment) =>
+					segment.length === 0 ||
+					segment === "." ||
+					segment === ".." ||
+					segment.includes(":") ||
+					segment.includes("\0"),
+			)
+		) {
+			continue;
+		}
+
+		const source = path.join(overlaySrcDir, ...segments);
+
+		if (!fs.existsSync(source) || !fs.statSync(source).isFile()) {
+			continue;
+		}
+
+		let runDir = runSrcDir;
+		let templateDir = templateSrcDir;
+
+		for (let index = 0; index < segments.length - 1; index++) {
+			const segment = segments[index];
+
+			runDir = path.join(runDir, segment);
+			templateDir = path.join(templateDir, segment);
+
+			if (!fs.existsSync(runDir)) {
+				fs.mkdirSync(runDir, { recursive: true });
+				continue;
+			}
+
+			materializeLinkedDirectory(runDir, templateDir);
+		}
+
+		const destination = path.join(runDir, segments[segments.length - 1]);
+
+		fs.mkdirSync(path.dirname(destination), { recursive: true });
+		fs.rmSync(destination, { force: true, recursive: true });
+		fs.copyFileSync(source, destination);
+		copied++;
+	}
+
+	return copied;
+}
+
+/**
+ * Build `<fixture>/node_modules` as a real directory that merges the product's
+ * staged packages with the test-runtime packages at package level. Scope
+ * directories (`@vscode`, `@microsoft`, ...) are never replaced wholesale, so
+ * a test-runtime package can join a scope that already holds product packages.
+ * Product packages win on a same-name collision; the runtime only fills gaps.
+ *
+ * @param {{ destination: string, productDir?: string | null, runtimeDir?: string | null, runtimeEntries?: string[] }} options
+ * @returns {{ linked: string[], skipped: string[] }}
+ */
+export function mergeFixtureNodeModules({
+	destination,
+	productDir,
+	runtimeDir,
+	runtimeEntries,
+}) {
+	const linked = [];
+	const skipped = [];
+	fs.mkdirSync(destination, { recursive: true });
+
+	/** @param {string} source @param {string} target @param {string} label */
+	const linkPackage = (source, target, label) => {
+		if (!fs.existsSync(source)) {
+			return;
+		}
+
+		if (fs.existsSync(target)) {
+			skipped.push(label);
+			return;
+		}
+
+		linkDirectory(source, target);
+		linked.push(label);
+	};
+
+	/** @param {string | null | undefined} sourceDir */
+	const addDirectory = (sourceDir) => {
+		if (!sourceDir || !fs.existsSync(sourceDir)) {
+			return;
+		}
+
+		for (const entry of fs.readdirSync(sourceDir, {
+			withFileTypes: true,
+		})) {
+			if (!entry.isDirectory()) {
+				continue;
+			}
+
+			const from = path.join(sourceDir, entry.name);
+			const to = path.join(destination, entry.name);
+
+			if (entry.name.startsWith("@")) {
+				fs.mkdirSync(to, { recursive: true });
+
+				for (const child of fs.readdirSync(from, {
+					withFileTypes: true,
+				})) {
+					if (!child.isDirectory()) {
+						continue;
+					}
+
+					linkPackage(
+						path.join(from, child.name),
+						path.join(to, child.name),
+						`${entry.name}/${child.name}`,
+					);
+				}
+			} else {
+				linkPackage(from, to, entry.name);
+			}
+		}
+	};
+
+	addDirectory(productDir);
+
+	if (Array.isArray(runtimeEntries) && runtimeEntries.length > 0) {
+		for (const rawName of runtimeEntries) {
+			if (typeof rawName !== "string" || rawName.length === 0) {
+				continue;
+			}
+
+			const segments = rawName.replace(/\\/g, "/").split("/");
+
+			if (
+				segments.some(
+					(segment) =>
+						segment.length === 0 ||
+						segment === "." ||
+						segment === ".." ||
+						segment.includes(":"),
+				)
+			) {
+				continue;
+			}
+
+			if (segments.length === 1) {
+				linkPackage(
+					path.join(runtimeDir ?? "", segments[0]),
+					path.join(destination, segments[0]),
+					segments[0],
+				);
+			} else if (segments.length === 2 && segments[0].startsWith("@")) {
+				const scopeDir = path.join(destination, segments[0]);
+				fs.mkdirSync(scopeDir, { recursive: true });
+				linkPackage(
+					path.join(runtimeDir ?? "", segments[0], segments[1]),
+					path.join(scopeDir, segments[1]),
+					`${segments[0]}/${segments[1]}`,
+				);
+			}
+		}
+	} else {
+		addDirectory(runtimeDir);
+	}
+
+	return { linked, skipped };
+}
+
+/**
+ * Install a Node `module.registerHooks` resolver fallback so bare ESM/CJS
+ * imports from modules whose real path is under the staged out tree can
+ * resolve packages that Rest staged only under
+ * `<Target>/test-runtime/node_modules`. Normal resolution always wins; the
+ * fallback only runs when it fails, for a bare specifier, from a parent under
+ * `outDir`.
+ *
+ * @param {{ outDir: string, runtimeModulesDir: string | null | undefined }} options
+ * @returns {{ deregister: () => void } | null}
+ */
+export function installTestRuntimeResolver({ outDir, runtimeModulesDir }) {
+	const registerHooks = nodeModule.registerHooks;
+
+	if (
+		typeof registerHooks !== "function" ||
+		!runtimeModulesDir ||
+		!fs.existsSync(runtimeModulesDir)
+	) {
+		return null;
+	}
+
+	/** @param {string} value */
+	const real = (value) => {
+		try {
+			return fs.realpathSync.native(value);
+		} catch {
+			return path.resolve(value);
+		}
+	};
+	const realOutDir = real(outDir);
+	const realRuntimeDir = real(runtimeModulesDir);
+	const syntheticParent = pathToFileURL(
+		path.join(realRuntimeDir, "__land_test_runtime_parent__.mjs"),
+	).href;
+	const syntheticRequire = createRequire(syntheticParent);
+
+	/** @param {string} specifier */
+	const isBareSpecifier = (specifier) =>
+		typeof specifier === "string" &&
+		specifier.length > 0 &&
+		!specifier.startsWith(".") &&
+		!specifier.startsWith("/") &&
+		!specifier.startsWith("\\") &&
+		!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(specifier);
+
+	/** @param {unknown} parentURL */
+	const parentIsStagedOut = (parentURL) => {
+		if (typeof parentURL !== "string" || !parentURL.startsWith("file:")) {
+			return false;
+		}
+
+		try {
+			const parentPath = real(
+				fileURLToPath(/** @type {string} */ (parentURL)),
+			);
+			return (
+				parentPath === realOutDir ||
+				parentPath.startsWith(realOutDir + path.sep)
+			);
+		} catch {
+			return false;
+		}
+	};
+
+	const handle = registerHooks({
+		resolve(specifier, context, nextResolve) {
+			try {
+				return nextResolve(specifier, context);
+			} catch (error) {
+				if (
+					!isBareSpecifier(specifier) ||
+					!parentIsStagedOut(context?.parentURL)
+				) {
+					throw error;
+				}
+
+				try {
+					// CJS `require` keeps the original Require stack when
+					// nextResolve is retried with another parentURL, so resolve
+					// the package through a synthetic require parent instead and
+					// hand Node the concrete file URL.
+					if (
+						Array.isArray(context?.conditions) &&
+						context.conditions.includes("require")
+					) {
+						const resolvedPath = syntheticRequire.resolve(specifier);
+						const extension = path.extname(resolvedPath).toLowerCase();
+						/** @type {Record<string, unknown>} */
+						const result = {
+							shortCircuit: true,
+							url: pathToFileURL(resolvedPath).href,
+						};
+
+						if (extension === ".cjs") {
+							result.format = "commonjs";
+						} else if (extension === ".mjs") {
+							result.format = "module";
+						}
+
+						return result;
+					}
+
+					return nextResolve(specifier, {
+						...context,
+						parentURL: syntheticParent,
+					});
+				} catch {
+					throw error;
+				}
+			}
+		},
+	});
+
+	return {
+		deregister() {
+			handle?.deregister?.();
+		},
+	};
+}
+
+/**
  * Build a throwaway repo-shaped fixture root for the Node lane.
  *
  * Layout (all under a fresh temp directory, removed by `cleanup()`):
  *
  * - `out` -> staged out tree (contains `vs/` and `nls.messages.json`)
- * - `node_modules` -> staged `node_modules` (when present)
+ * - `node_modules` -> real directory merging staged product packages with
+ *   `<Target>/test-runtime/node_modules` packages at package level (scopes are
+ *   merged, never replaced)
  * - `extensions` -> staged `extensions` (when present)
  * - `build` -> upstream Editor `build` (policy data read by agentHost tests)
+ * - `resources` -> staged repo-root `resources` (when present)
  * - `product.json`, `package.json` -> copies from the staged root
  * - `src/vs/...` -> read-only links to the upstream source tree; the
- *   diffing fixtures directory is copied fresh for this run
+ *   diffing fixtures directory is copied fresh for this run, and curated
+ *   `<Target>/src` fixture files from `test-runtime.json` are overlaid onto it
  * - `.overlay/` -> scratch for `__*InTests` writes under `src`
  *
  * @param {{ repoRoot: string, outRoot: string, outDir: string }} options
@@ -322,20 +785,43 @@ export function prepareFixtureRoot({ repoRoot, outRoot, outDir }) {
 		// Upstream layout is `<repo>/out/vs` with `<repo>/node_modules`,
 		// `package.json` and `product.json` beside `out/`. Self-test fixtures
 		// put `vs/` directly in their root, so `outRoot` is already the root.
-		const stagedRoot =
-			path.basename(outRoot).toLowerCase() === "out"
-				? path.dirname(outRoot)
-				: outRoot;
+		const stagedRoot = stagedRootFor(outRoot);
+		const runtime = readTestRuntime(stagedRoot);
 		const stagedNodeModules = path.join(stagedRoot, "node_modules");
+		const runtimeModulesDir = runtime
+			? path.resolve(
+					stagedRoot,
+					runtime.modules?.root ?? "test-runtime/node_modules",
+				)
+			: null;
+		const fixtureNodeModules = path.join(root, "node_modules");
 
-		if (fs.existsSync(stagedNodeModules)) {
-			linkDirectory(stagedNodeModules, path.join(root, "node_modules"));
+		if (
+			fs.existsSync(stagedNodeModules) ||
+			(runtimeModulesDir && fs.existsSync(runtimeModulesDir))
+		) {
+			mergeFixtureNodeModules({
+				destination: fixtureNodeModules,
+				productDir: stagedNodeModules,
+				runtimeDir: runtimeModulesDir,
+				runtimeEntries: runtime?.modules?.entries,
+			});
 		}
 
 		const stagedExtensions = path.join(stagedRoot, "extensions");
 
 		if (fs.existsSync(stagedExtensions)) {
 			linkDirectory(stagedExtensions, path.join(root, "extensions"));
+		}
+
+		// WebClientServer resolves `/static/resources/server/...` against the
+		// parent of FileAccess's out root (APP_ROOT = dirname(out)), so the
+		// fixture root must expose the staged repo-root `resources/` directory
+		// beside `out/` just like a real upstream checkout.
+		const stagedResources = path.join(stagedRoot, "resources");
+
+		if (fs.existsSync(stagedResources)) {
+			linkDirectory(stagedResources, path.join(root, "resources"));
 		}
 
 		for (const name of ["product.json", "package.json"]) {
@@ -373,15 +859,19 @@ export function prepareFixtureRoot({ repoRoot, outRoot, outDir }) {
 		/** @type {string | null} */
 		let templateVs = null;
 
-		if (fs.existsSync(path.join(fixtureSrc, "vs"))) {
-			sourceRoot = fixtureSrc;
-			templateVs = path.join(fixtureSrc, "vs");
-		} else if (
+		// The new Rest runtime stages only curated fixture files under
+		// `<Target>/src`; those are an overlay, not a complete source tree.
+		// Prefer the real upstream source as the link template whenever the
+		// compiled tree looks like upstream, then overlay the staged fixtures.
+		if (
 			looksLikeUpstreamOut(outDir) &&
 			fs.existsSync(path.join(upstreamSrc, "vs"))
 		) {
 			sourceRoot = upstreamSrc;
 			templateVs = path.join(upstreamSrc, "vs");
+		} else if (fs.existsSync(path.join(fixtureSrc, "vs"))) {
+			sourceRoot = fixtureSrc;
+			templateVs = path.join(fixtureSrc, "vs");
 		}
 
 		const srcDir = path.join(root, "src");
@@ -391,6 +881,17 @@ export function prepareFixtureRoot({ repoRoot, outRoot, outDir }) {
 		if (templateVs) {
 			linkSourceTree(templateVs, srcDir);
 		}
+
+		const overlayedFixtures = templateVs
+			? overlayRuntimeFixtures(
+					templateVs,
+					path.join(srcDir, "vs"),
+					runtime?.fixtures?.root
+						? path.resolve(stagedRoot, runtime.fixtures.root)
+						: fixtureSrc,
+					runtime?.fixtures?.files ?? [],
+				)
+			: 0;
 
 		const overlayDir = path.join(root, ".overlay");
 		const fileRootUrl = pathToFileURL(runOutRoot).href.endsWith("/")
@@ -402,9 +903,14 @@ export function prepareFixtureRoot({ repoRoot, outRoot, outDir }) {
 				fs.rmSync(root, { force: true, recursive: true });
 			},
 			fileRootUrl,
+			fixtureNodeModules,
+			nodeModulesDir: fixtureNodeModules,
 			outDir: runOutRoot,
 			overlayDir,
+			overlayedFixtures,
 			root,
+			runtime,
+			runtimeModulesDir,
 			sourceRoot,
 			srcDir,
 		};
@@ -1078,17 +1584,67 @@ export async function runNodeLane(options) {
 
 	installNodeGlobals(globals);
 
+	const stagedRoot = stagedRootFor(resolved.outRoot);
+	const runtime = readTestRuntime(stagedRoot);
+	const runtimeModulesDir = runtime
+		? path.resolve(
+				stagedRoot,
+				runtime.modules?.root ?? "test-runtime/node_modules",
+			)
+		: null;
+	/** @type {{ deregister: () => void } | null} */
+	let runtimeResolver = null;
+
+	if (
+		runtimeModulesDir &&
+		fs.existsSync(runtimeModulesDir)
+	) {
+		runtimeResolver = installTestRuntimeResolver({
+			outDir: resolved.outDir,
+			runtimeModulesDir,
+		});
+
+		if (!runtimeResolver) {
+			report.warnings.push(
+				"test-runtime packages are staged but this Node runtime has no module.registerHooks; bare-import fallback is disabled",
+			);
+		}
+	}
+
 	/** @type {Array<{ kind: string, message: string, stack?: string }>} */
 	const processErrors = [];
 	/** @type {Array<{ message: string, stack?: string }>} */
 	const unexpectedErrors = [];
+	/** @type {{ suppressed: number }} */
+	const cancellationNoise = { suppressed: 0 };
+	/**
+	 * Mocha's Runner listens for Node's `unhandledRejection` and re-emits it
+	 * on `process` so host listeners see it. Track the promise identity so
+	 * each rejected promise is handled once (the original Node event plus
+	 * Mocha's re-emit both arrive here).
+	 * @type {WeakSet<object>}
+	 */
+	const seenRejections = new WeakSet();
 
 	const onUncaught = (error) => {
 		const described = describeError(error);
 		processErrors.push({ kind: "uncaughtException", ...described });
 	};
 
-	const onUnhandled = (reason) => {
+	const onUnhandled = (reason, promise) => {
+		if (promise && typeof promise === "object") {
+			if (seenRejections.has(promise)) {
+				return;
+			}
+
+			seenRejections.add(promise);
+		}
+
+		if (isBenignCancellation(reason)) {
+			cancellationNoise.suppressed++;
+			return;
+		}
+
 		const described = describeError(reason);
 		processErrors.push({ kind: "unhandledRejection", ...described });
 	};
@@ -1676,12 +2232,22 @@ export async function runNodeLane(options) {
 					state = "filtered";
 					reason = `grep matched no tests in module (grep: ${grep})`;
 				} else {
-					state = "empty";
-					entry.failures.push({
-						message: "module registered no tests",
-						title: moduleId,
-						type: "empty",
-					});
+					const benignReason = benignEmptyReason(moduleId);
+
+					if (benignReason) {
+						// Upstream does not fail a module that registers no tests.
+						// Only the documented benign modules get the non-failing
+						// state; unlisted zero-test modules remain `empty`.
+						state = "not_applicable";
+						reason = benignReason;
+					} else {
+						state = "empty";
+						entry.failures.push({
+							message: "module registered no tests",
+							title: moduleId,
+							type: "empty",
+						});
+					}
 				}
 			} else if (entry.passed === 0 && entry.pending > 0) {
 				state = "pending";
@@ -1742,6 +2308,7 @@ export async function runNodeLane(options) {
 			await runLoadedModule(loadedModule);
 		}
 	} finally {
+		runtimeResolver?.deregister?.();
 		process.removeListener("uncaughtException", onUncaught);
 		process.removeListener("unhandledRejection", onUnhandled);
 		globals.cleanup?.();
@@ -1754,17 +2321,30 @@ export async function runNodeLane(options) {
 			module.failures.map((failure) => String(failure.message ?? "")),
 		),
 	);
+	const reportedErrors = new Set();
 
 	for (const unexpected of unexpectedErrors) {
-		if (!failureMessages.has(unexpected.message)) {
-			report.errors.push(`unexpected error: ${unexpected.message}`);
+		const line = `unexpected error: ${unexpected.message}`;
+
+		if (!failureMessages.has(unexpected.message) && !reportedErrors.has(line)) {
+			reportedErrors.add(line);
+			report.errors.push(line);
 		}
 	}
 
 	for (const processError of processErrors) {
-		if (!failureMessages.has(processError.message)) {
-			report.errors.push(`${processError.kind}: ${processError.message}`);
+		const line = `${processError.kind}: ${processError.message}`;
+
+		if (!failureMessages.has(processError.message) && !reportedErrors.has(line)) {
+			reportedErrors.add(line);
+			report.errors.push(line);
 		}
+	}
+
+	if (cancellationNoise.suppressed > 0) {
+		report.warnings.push(
+			`suppressed ${cancellationNoise.suppressed} benign unhandledRejection(s) with message "Canceled"`,
+		);
 	}
 
 	const selectedTests = report.modules.reduce(

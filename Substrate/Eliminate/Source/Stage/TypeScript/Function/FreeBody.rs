@@ -48,5 +48,7 @@ pub(in crate::Stage::TypeScript) fn Fn(Body:&FunctionBody) -> Vec<String> {
 		.collect()
 }
 
-use oxc_ast::ast::{BindingIdentifier, FunctionBody, IdentifierReference};
-use oxc_ast_visit::Visit;
+use Syntactic::TypeScript::{
+	Oxc::Ast::ast::{BindingIdentifier, FunctionBody, IdentifierReference},
+	Traverse::Visit,
+};

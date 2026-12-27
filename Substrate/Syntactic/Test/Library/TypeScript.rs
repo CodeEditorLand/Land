@@ -29,3 +29,6 @@ pub mod minified_emit_compacts_and_round_trips;
 
 #[path = "TypeScript/rewritten_output_parses_and_is_not_rewritten_twice.rs"]
 pub mod rewritten_output_parses_and_is_not_rewritten_twice;
+
+#[path = "TypeScript/facade_reexports_preserve_upstream_types.rs"]
+pub mod facade_reexports_preserve_upstream_types;

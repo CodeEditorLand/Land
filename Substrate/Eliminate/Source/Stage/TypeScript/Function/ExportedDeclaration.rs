@@ -11,4 +11,4 @@ pub(in crate::Stage::TypeScript) fn Fn(Source:&str, Span:Span) -> bool {
 	Trimmed.ends_with("export") || Trimmed.ends_with("export default")
 }
 
-use oxc_span::Span;
+use Syntactic::TypeScript::Oxc::Span;

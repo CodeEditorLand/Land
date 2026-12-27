@@ -68,7 +68,7 @@ Reactor is orthogonal to the base identity. Every base icon remains unchanged wh
 | `ReactorBackend` | Mountain Cargo umbrella | Enables every declared `Reactor*` leaf, including `ReactorBuild`. Use it for integration builds and experiments. |
 | `ReactorCommands`, `ReactorBestEffort`, `ReactorRpc`, `ReactorProviders`, other `Reactor*` leaves | Mountain Cargo feature | Compiles one independently testable state-reactor or proactor slice while leaving the legacy path in place when off. |
 | `ReactorBuild` | Mountain Cargo build-script gate | Selects the typed incremental build-script lane; it has no runtime dependency and is already a member of `ReactorBackend`. |
-| `RestReactorBuild` | Rest Cargo feature | Selects Rest's single-parse AST rebase path. It is not a Mountain runtime gate. |
+| `RestReactorBuild` | Rest Cargo feature | Selects Rest's single-parse AST rebase path. It is not a Mountain runtime gate; Rest-kind (`Browser`/`Node`) `-reactor` profiles select it. |
 | `LAND_REACTOR_BUILD` | Environment variable | Build-system caches and stage timings; enabled by default, set `0`/`false`/`off`/`no`/`disabled` to opt out. It does not turn on any `Reactor*` Cargo gate. |
 
 Reactor gates are off by default and legacy paths remain intact. Do not treat a passing default package matrix as proof that a reactor slice compiled; run the feature-on checks separately. For a focused slice, enable its leaf rather than the umbrella.

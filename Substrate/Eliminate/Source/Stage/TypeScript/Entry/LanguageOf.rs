@@ -18,4 +18,4 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 use std::path::Path;
 
-use oxc_span::SourceType;
+use Syntactic::TypeScript::Oxc::SourceType;

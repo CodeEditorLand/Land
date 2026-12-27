@@ -193,5 +193,7 @@ pub(super) fn Fn(
 	Info
 }
 
-use oxc_ast::ast::{CommentKind, Statement};
-use oxc_parser::{Kind, ParserReturn};
+use Syntactic::TypeScript::Oxc::{
+	Ast::ast::{CommentKind, Statement},
+	Parser::{Kind, ParserReturn},
+};

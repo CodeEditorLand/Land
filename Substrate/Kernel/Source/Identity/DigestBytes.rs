@@ -10,7 +10,5 @@
 
 /// SHA-256 of raw bytes as lowercase hex.
 pub fn Fn(Bytes:&[u8]) -> super::Digest::Type {
-	super::Hex::Fn(&sha2::Sha256::digest(Bytes))
+	Hosted::Digest::Bytes::Fn(Bytes)
 }
-
-use sha2::Digest as _;

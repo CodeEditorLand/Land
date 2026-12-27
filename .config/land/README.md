@@ -16,7 +16,9 @@ Each authored route pairing generates two separate builds: the unchanged base
 profile and a `-reactor` variation. The generator gives the variation its own
 config, aliases and pairing, prepends `ReactorBackend` to its feature list and
 publishes `CargoFeatures=ReactorBackend,...` plus `IconVariant=reactor` in its
-resolved environment. Base profiles stay non-Reactor with their original icons.
+resolved environment. A Rest-kind (`Browser`/`Node` shell) variation also
+appends `RestReactorBuild` after the route gates and before `DevLog`; base
+profiles stay non-Reactor with their original icons.
 
 ## Generated output
 
@@ -65,8 +67,10 @@ Each alias selects the generated config, so the compiler profile and the
 resolved environment travel together. A base build alias passes the route's real
 Cargo features (`Route*`, plus `DevLog` for debug profiles). The `-reactor`
 alias passes `ReactorBackend` first followed by those same route features. The
-alias builds [`Mountain`][Mountain] ⛰️; Tauri packaging and the non-Rust stages
-remain in `Maintain Build`.
+alias builds [`Mountain`][Mountain] ⛰️ for Tauri and Electron shells; a
+Rest-kind (`Browser`/`Node` shell) alias targets [`Rest`][Rest] ⛱️ instead,
+passing only the Rest-declared features (`RestReactorBuild` for a Reactor
+variation). Tauri packaging and the non-Rust stages remain in `Maintain Build`.
 
 To build the Reactor variation, append `-reactor`:
 
@@ -81,13 +85,20 @@ Maintain Build --Profile debug-electron-reactor
 `ReactorBackend` is a Mountain feature and is forwarded to `pnpm tauri build`
 for Tauri and Electron routes. The Rest-kind routes (`web-browser`,
 `*-grove-web`, `*-headless`, `*-server-node`, `*-browser-bundled`) are built by
-the prebuilt `Rest` binary instead, and Rest's own compile-time gate is the
-opt-in `RestReactorBuild` feature, not `ReactorBackend`. Because the matrix
-reuses one prebuilt `Rest.exe` for every route, a Rest-kind `-reactor` profile
-currently changes only its icon/profile environment; it does not activate a
-Reactor build path in Rest. To make those variants real, build `Rest.exe` with
-`--features RestReactorBuild` (and map that gate in the Rest-kind build
-pipeline) before treating them as Reactor builds.
+the `Rest` binary instead, and Rest's own compile-time gate is the opt-in
+`RestReactorBuild` feature, not `ReactorBackend`.
+
+The shared feature composer appends `RestReactorBuild` to every Rest-kind
+`-reactor` profile, so the generated descriptor, profile environment, pairings
+entry and alias all carry it. Rest-kind aliases target `-p Rest` with only the
+features Rest declares: a base Rest alias runs `cargo ... build -p Rest` and a
+`-reactor` alias runs `cargo ... build -p Rest --features RestReactorBuild`.
+`Maintain Build` resolves the same Rest-only feature list and rebuilds
+`Rest.exe` with it before running `Rest server`, so switching between base and
+Reactor Rest-kind profiles toggles the Rest crate's feature set (an incremental
+Rust rebuild of Rest, with dependencies cached). The shared `CargoFeatures`
+list keeps the Mountain-side gates (`ReactorBackend`, route gates, `DevLog`)
+for descriptor/gate parity; they are never passed to the Rest compiler.
 
 ## Checking without building
 

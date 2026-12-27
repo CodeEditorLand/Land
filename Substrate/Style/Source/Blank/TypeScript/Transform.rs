@@ -102,5 +102,4 @@ pub fn Fn(Source:&str) -> String {
 	Out.join("\n")
 }
 
-use oxc_allocator::Allocator;
-use oxc_span::SourceType;
+use Syntactic::TypeScript::Oxc::{Allocator, SourceType};

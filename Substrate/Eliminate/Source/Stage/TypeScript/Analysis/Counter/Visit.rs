@@ -4,7 +4,6 @@ impl<'a> Visit<'a> for Struct {
 	fn enter_node(&mut self, _Kind:AstKind<'a>) { self.Nodes += 1; }
 }
 
-use oxc_ast::AstKind;
-use oxc_ast_visit::Visit;
+use Syntactic::TypeScript::{Oxc::Ast::AstKind, Traverse::Visit};
 
 use super::Struct;

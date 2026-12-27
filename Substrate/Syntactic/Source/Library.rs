@@ -18,6 +18,11 @@
 //!   the one OXC binding pass for build-time compiled scripts;
 //!   `TypeScript::Traverse` MUST re-export OXC's visitors rather than add a
 //!   parallel walker.
+//! - `TypeScript::Oxc` MUST be the one raw-toolkit re-export boundary for OXC
+//!   AST/allocator/span/semantic/syntax/codegen/parser/transformer,
+//!   `lightningcss` and tsrs items, preserving upstream type identity; no
+//!   Element imports `oxc_*`, `tsrs_*` or `lightningcss` directly (the Maintain
+//!   `oxc-facade` validator ratchets direct imports).
 //! - An unknown extension MUST be refused, never guessed.
 //! - A file that does not parse or is missing MUST be reported, never treated
 //!   as empty source.

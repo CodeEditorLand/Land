@@ -370,12 +370,7 @@ impl Counters {
 }
 
 /// Seconds since the Unix epoch; `0` when the clock is before it.
-fn Now_Secs() -> u64 {
-	std::time::SystemTime::now()
-		.duration_since(std::time::UNIX_EPOCH)
-		.map(|Age| Age.as_secs())
-		.unwrap_or(0)
-}
+fn Now_Secs() -> u64 { Hosted::Time::Now_Seconds::Fn() }
 
 /// The nearest ancestor of `Start` whose `Cargo.toml` declares a workspace.
 fn Workspace_Root(Start:&Path) -> Option<PathBuf> {

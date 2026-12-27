@@ -48,6 +48,10 @@ name = "Code"
 path = "Test/Code.rs"
 
 [[test]]
+name = "Derivation"
+path = "Test/Derivation.rs"
+
+[[test]]
 name = "Coverage"
 path = "Test/Coverage.rs"
 

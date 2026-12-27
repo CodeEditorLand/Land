@@ -1,52 +1,33 @@
 //! # LibraryStore::Build::Freeze::Platform_Rows
+//!
+//! ## Contract
+//!
+//! - `Fn(Root, Variant, Env) -> Result<Vec<Freeze>, String>`: the Freeze
+//!   consumer leaf; delegates to `Platform::Rows::Fn` so the row derivation has
+//!   one owner (`Platform`) and one certificate domain
+//!   (`Platform::Derivation::PlatformFreeze`).
+//! - `MUST NOT` hold a flag list of its own: every flag name, value and
+//!   derivation label comes from `Platform::Source`/`Platform::Values`.
+//!
+//! ## Limits
+//!
+//! - Kept as a thin named seam because `Derive.rs` and the `Freeze` contract
+//!   refer to `Platform_Rows`; the logic lives in `Platform`.
 
-/// The `platform.ts` exports a native desktop build proves: one `Platform`
-/// freeze per flag, `true` for the host OS and `false` for the other arms.
-pub(super) fn Fn(Variant:&str) -> Vec<Type> {
-	let OS = std::env::consts::OS;
+/// Emit the Platform Freeze rows for one variant.
+///
+/// # Errors
+///
+/// Returns the derivation error when a present `platform.ts` no longer
+/// exports a core flag.
+pub(super) fn Fn(
+	Root:Option<&std::path::Path>,
 
-	{
-		let Eliminated:[(&str, bool); 11] = [
-			("isWindows", OS == "windows"),
-			("isMacintosh", OS == "macos"),
-			("isLinux", OS == "linux"),
-			("isLinuxSnap", false),
-			("isChromeOS", false),
-			("isNative", true),
-			("isElectron", false),
-			("isWeb", false),
-			("isIOS", false),
-			("isMobile", false),
-			("isCI", false),
-		];
+	Variant:&str,
 
-		Eliminated
-	}
-	.iter()
-	.map(|(Key, Value)| {
-		let mut Row = Type {
-			Derivation:format!("platform.ts/host/{OS}"),
-
-			Digest:String::new(),
-
-			ID:format!("{Variant}/Platform/vs/base/common/platform/{Key}"),
-
-			Key:Key.to_string(),
-
-			Kind:"Platform".to_string(),
-
-			Target:"vs/base/common/platform".to_string(),
-
-			Value:Value.to_string(),
-
-			Variant:Variant.to_string(),
-		};
-
-		Row.Digest = Digest_For::Fn(&Row);
-
-		Row
-	})
-	.collect()
+	Envs:&[crate::Runtime::Env::Type],
+) -> Result<Vec<Type>, String> {
+	super::Platform::Rows::Fn(Root, Variant, Envs)
 }
 
 use super::*;

@@ -17,4 +17,4 @@ pub(in crate::Stage::TypeScript) fn Fn(Source:&str, FilePath:&str) -> bool {
 	}
 }
 
-use oxc_allocator::Allocator;
+use Syntactic::TypeScript::Oxc::Allocator;

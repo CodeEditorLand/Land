@@ -40,4 +40,4 @@ pub(in crate::Stage::TypeScript) fn Fn(E:&Expression) -> bool {
 	)
 }
 
-use oxc_ast::ast::Expression;
+use Syntactic::TypeScript::Oxc::Ast::ast::Expression;

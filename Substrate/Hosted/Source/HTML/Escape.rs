@@ -23,7 +23,9 @@ pub fn Fn(Text:&str) -> String {
 		match Chars[At] {
 			'&' => {
 				if super::EntityAt::Fn(&Chars, At + 1) {
-					Parts.push(String::from("&amp;"));
+					Parts.push(String::from(
+						crate::Escape::HTML::Entity::Ampersand,
+					));
 				} else {
 					Parts.push(String::from("&"));
 				}
@@ -32,7 +34,8 @@ pub fn Fn(Text:&str) -> String {
 			},
 
 			'<' => {
-				Parts.push(String::from("&lt;"));
+				Parts
+					.push(String::from(crate::Escape::HTML::Entity::Less_Than));
 
 				At += 1;
 			},

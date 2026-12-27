@@ -7,6 +7,8 @@
 //! - `Fn(<Extension>) -> Option<&'static str>`: accepts an extension with or
 //!   without a leading `.`, compares ASCII case-insensitively without
 //!   allocating, and returns `None` for an empty or unknown extension.
+//! - `Bare::Fn(<Extension>) -> Option<&'static str>`: the same lookup followed
+//!   by `super::super::Bare::Fn`, so the result carries no parameters.
 //!
 //! ## Limits
 //!
@@ -41,6 +43,8 @@ pub const ROWS:&[(&str, &str)] = &[
 	("woff2", "font/woff2"),
 	("xml", "application/xml"),
 ];
+
+pub mod Bare;
 
 /// Media type for one extension, or `None` when the table has no row.
 pub fn Fn(Extension:&str) -> Option<&'static str> {

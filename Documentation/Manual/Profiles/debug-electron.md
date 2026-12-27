@@ -130,7 +130,7 @@ cargo land-debug-electron
 cargo land-check-debug-electron
 ```
 
-The app runs through the Electron shell. The workbench entry is `Desktop`; build the desktop workbench and launch it through Electron rather than the Tauri binary.
+The build runs the Tauri pipeline and emits the native binary `Element/Mountain/Target/debug/Mountain` (`.exe` on Windows) with the Tauri resource set; package it as Tauri. The shell variant is `Electron` and the workbench entry is `Desktop`.
 
 - [Build manual index](../README.md)
 - [All build profiles](README.md)

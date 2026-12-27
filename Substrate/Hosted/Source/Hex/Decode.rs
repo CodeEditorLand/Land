@@ -5,6 +5,8 @@
 //! - `Fn(<Content>) -> Result<Vec<u8>, String>`: ignores whitespace, accepts
 //!   upper- and lower-case ASCII hex digits in pairs, and returns the decoded
 //!   bytes.
+//! - `Strict::Fn(<Content>) -> Result<Vec<u8>, String>`: the same decoding
+//!   without the whitespace tolerance; any non-hex character is refused.
 //! - Refuses an odd number of digits as `hex content has an odd number of
 //!   digits`, and a non-hex character as `invalid hex digit '<char>'`
 //!   (mechanism: `Result`).
@@ -15,6 +17,8 @@
 //! - The error text carries no caller prefix; a caller with a product error
 //!   prefix adds it when mapping the error.
 //! - Whitespace is skipped everywhere, so `48 65` and `4865` decode alike.
+
+pub mod Strict;
 
 /// Decode hexadecimal text into bytes, ignoring whitespace.
 ///

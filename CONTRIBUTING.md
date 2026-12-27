@@ -285,6 +285,33 @@ Element/Maintain/Target/release/Maintain Format --Only Prettier
 > Each `--Only` pass is optional; with no flag the pass runs every formatter in
 > turn.
 
+### Validation Gates ✅
+
+Before opening a pull request, run the same validation gates as CI. The script
+builds `Maintain`, runs its derivation and validation test targets, then runs
+every freshness, provenance, service-graph and Tauri tooling gate against the
+committed tree:
+
+**`Terminal`**
+
+```powershell
+pwsh -NoProfile -File Script/CI/Run-Gates.ps1
+```
+
+The script runs every gate even after a failure and prints a summary. Use
+`-Strict` to make warnings fail, or `-SkipBuild -SkipTests` to reuse an existing
+build. Individual commands (`cargo run -q -p Maintain -- Validate`, `Gate`,
+`KnowledgeDce --Check`, `FactKeys --Check`, `Provenance --Check`, `Tools
+TauriSurface Verify`, ...), the generator commands, and the current list of
+known blockers are documented in
+[`Documentation/GitHub/ContinuousIntegration.md`](Documentation/GitHub/ContinuousIntegration.md).
+
+> [!NOTE]
+>
+> CI never regenerates artifacts. When a source change legitimately changes a
+> generated artifact, regenerate it locally, review the diff and commit it; the
+> workflow's final step fails if a check rewrites the working tree.
+
 ### Link Convention 🔗
 
 Documentation in this repository links to source files by their full address on
