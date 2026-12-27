@@ -115,7 +115,7 @@ export const DEFAULT_BRIDGE_URL =
 export const WIRING_HINT =
 	"browser lane is not wired through this Script/Test/run.mjs invocation: --out was not forwarded, so no manifest can be resolved. " +
 	"Invoke the host adapter directly (node Script/Test/lanes/browser.mjs --mode standalone --out <out/vs> ... or --mode tauri --port <DebugREPL port> --out <out/vs>) " +
-	"or call runBrowserLane({ out, ... }) from run.mjs.";
+	"or call runBrowserLane({ out, ... }) from run.mjs. Host reports are adapted through Script/Test/lib/external.mjs (adaptWorkbenchModuleReport).";
 
 const REPO_ROOT = path.resolve(
 	fileURLToPath(new URL("../../../", import.meta.url)),

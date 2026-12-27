@@ -365,10 +365,10 @@ test("DebugREPL client speaks the line protocol and decodes eval values", async 
 					continue;
 				}
 				if (request.form === "eval" && /typeof m\.run/.test(request.js)) {
-					socket.write(`${JSON.stringify({ id: 1, undefined: false, value: "function" })}\n`);
+					socket.write(`ok ${JSON.stringify({ id: 1, undefined: false, value: "function" })}\n`);
 				} else if (request.form === "eval" && /__LAND_TEST__\.run/.test(request.js)) {
 					socket.write(
-						`${JSON.stringify({
+						`ok ${JSON.stringify({
 							id: 2,
 							undefined: false,
 							value: { failed: 0, module: "vs/base/test/common/a.test", passed: 1, state: "passed" },
@@ -701,7 +701,11 @@ test(
 		);
 		const report = JSON.parse(fs.readFileSync(fixture.reportPath, "utf8"));
 
-		assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+		assert.equal(
+			result.status,
+			0,
+			`${result.stdout}\n${result.stderr}\n${JSON.stringify(report.errors)}`,
+		);
 		assert.equal(report.lane, "browser");
 		assert.equal(report.ok, true);
 		assert.equal(report.modules.length, 1);
@@ -709,7 +713,7 @@ test(
 		assert.equal(pass.module, "vs/base/test/common/pass.test");
 		assert.equal(pass.state, "passed");
 		assert.equal(pass.passed, 2);
-		assert.equal(pass.pending, 0);
+		assert.equal(pass.pending, 1);
 		assert.equal(report.selection.grep, "/SYNC PASSES|this\\.skip/i");
 	},
 );

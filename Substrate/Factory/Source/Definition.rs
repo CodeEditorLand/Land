@@ -437,4 +437,16 @@ L! {
 			return Err(#Value);
 		}
 	};
+
+	// Best-effort side effect: run a fallible expression for its effect, hand
+	// any `Err` to `Handler`, and discard both values. The failure never
+	// propagates and the `Ok` value is ignored, so a best-effort call site
+	// states its one error policy instead of hand-writing the `if let Err`
+	// match. `Handler` receives the error by value and may be any callable
+	// (for example `|Error| dev_log!(...)`).
+	shape Best_Effort(Value, Handler) = quote {
+		if let Err(Problem) = (#Value) {
+			(#Handler)(Problem);
+		}
+	};
 }

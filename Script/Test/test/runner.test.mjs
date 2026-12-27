@@ -598,7 +598,7 @@ test("node lane: invalid grep and CLI usage errors fail clearly", (t) => {
 	assert.match(missingOut.stderr, /--out is required/);
 });
 
-test("browser and electron CLI lanes exit 3 with a clear not-wired message", (t) => {
+test("browser lane rejects an empty manifest and electron lane remains gated", (t) => {
 	const fixture = makeFixture({ modules: [] });
 	t.after(() => fixture.cleanup());
 
@@ -613,12 +613,14 @@ test("browser and electron CLI lanes exit 3 with a clear not-wired message", (t)
 		"Full",
 	]);
 
-	assert.equal(browser.status, 3, browser.stderr);
+	assert.equal(browser.status, 1, browser.stderr);
 	assert.ok(browser.report);
 	assert.equal(browser.report.lane, "browser");
 	assert.equal(browser.report.ok, false);
-	assert.match(browser.report.errors.join("\n"), /not wired/);
-	assert.match(browser.stderr, /not wired/);
+	assert.match(
+		browser.report.errors.join("\n"),
+		/manifest lists no test modules/,
+	);
 
 	const electron = runCli(fixture, [
 		"--lane",
