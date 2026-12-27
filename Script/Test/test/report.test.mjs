@@ -23,9 +23,9 @@ import { REPO_ROOT } from "./helpers/fixture.mjs";
 test("finalizeReport computes totals and ok for mixed module states", () => {
 	const report = createReport({
 		lane: "node",
-		variant: "Full",
-		packageIdentity: { name: "@codeeditorland/land", version: "0.0.1" },
 		nodeVersion: "v26.15.1",
+		packageIdentity: { name: "@codeeditorland/land", version: "0.0.1" },
+		variant: "Full",
 	});
 
 	assert.equal(report.schema, REPORT_SCHEMA);
@@ -39,23 +39,23 @@ test("finalizeReport computes totals and ok for mixed module states", () => {
 
 	report.modules = [
 		makeModuleResult({
-			module: "vs/base/test/common/a.test",
 			layer: "common",
-			state: "passed",
+			module: "vs/base/test/common/a.test",
 			passed: 3,
 			pending: 1,
+			state: "passed",
 		}),
 		makeModuleResult({
-			module: "vs/base/test/browser/b.test",
 			layer: "browser",
-			state: "not_applicable",
+			module: "vs/base/test/browser/b.test",
 			reason: "layer browser",
+			state: "not_applicable",
 		}),
 		makeModuleResult({
-			module: "vs/base/test/node/c.test",
 			layer: "node",
-			state: "filtered",
+			module: "vs/base/test/node/c.test",
 			reason: "grep matched no tests",
+			state: "filtered",
 		}),
 	];
 
@@ -63,18 +63,18 @@ test("finalizeReport computes totals and ok for mixed module states", () => {
 
 	assert.equal(finalized.ok, true);
 	assert.deepEqual(finalized.totals, {
-		modules: 3,
-		passed: 3,
-		failed: 0,
-		pending: 1,
-		notApplicable: 1,
-		passedModules: 1,
-		pendingModules: 0,
-		failedModules: 0,
-		errorModules: 0,
-		missingModules: 0,
 		emptyModules: 0,
+		errorModules: 0,
+		failed: 0,
+		failedModules: 0,
 		filteredModules: 1,
+		missingModules: 0,
+		modules: 3,
+		notApplicable: 1,
+		passed: 3,
+		passedModules: 1,
+		pending: 1,
+		pendingModules: 0,
 	});
 });
 
@@ -84,10 +84,10 @@ test("finalizeReport fails on failing states, top-level errors, and unexpected e
 	const failed = base();
 	failed.modules = [
 		makeModuleResult({
-			module: "vs/base/test/common/a.test",
-			state: "failed",
-			passed: 1,
 			failed: 1,
+			module: "vs/base/test/common/a.test",
+			passed: 1,
+			state: "failed",
 		}),
 	];
 	assert.equal(finalizeReport(failed).ok, false);
@@ -123,8 +123,8 @@ test("finalizeReport fails on failing states, top-level errors, and unexpected e
 	filteredOnly.modules = [
 		makeModuleResult({
 			module: "vs/base/test/common/a.test",
-			state: "filtered",
 			reason: "grep",
+			state: "filtered",
 		}),
 	];
 	filteredOnly.errors.push("grep matched no tests");
@@ -134,8 +134,8 @@ test("finalizeReport fails on failing states, top-level errors, and unexpected e
 	expectedEmpty.modules = [
 		makeModuleResult({
 			module: "vs/base/test/browser/a.test",
-			state: "not_applicable",
 			reason: "browser only",
+			state: "not_applicable",
 		}),
 	];
 	assert.equal(finalizeReport(expectedEmpty).ok, true);
@@ -145,8 +145,8 @@ test("finalizeReport fails on failing states, top-level errors, and unexpected e
 	withError.modules = [
 		makeModuleResult({
 			module: "vs/base/test/common/a.test",
-			state: "passed",
 			passed: 1,
+			state: "passed",
 		}),
 	];
 	withError.errors.push("unexpected error");
@@ -170,18 +170,18 @@ test("not_applicable modules require an explicit reason", () => {
 
 test("computeTotals counts module states and test outcomes separately", () => {
 	const totals = computeTotals([
-		makeModuleResult({ module: "a", state: "pending", pending: 2 }),
+		makeModuleResult({ module: "a", pending: 2, state: "pending" }),
 		makeModuleResult({
-			module: "b",
-			state: "failed",
-			passed: 1,
 			failed: 2,
+			module: "b",
+			passed: 1,
 			pending: 1,
+			state: "failed",
 		}),
 		makeModuleResult({
 			module: "c",
-			state: "not_applicable",
 			reason: "host",
+			state: "not_applicable",
 		}),
 		makeModuleResult({ module: "d", state: "missing" }),
 	]);
@@ -198,18 +198,18 @@ test("computeTotals counts module states and test outcomes separately", () => {
 
 test("adapts Sky workbench module reports into the shared report shape", () => {
 	const passed = adaptWorkbenchModuleReport({
-		schema: 1,
-		module: "vs/base/test/common/strings.test",
-		layer: "common",
-		host: "workbench-iframe",
-		state: "passed",
-		passed: 3,
-		failed: 0,
-		pending: 1,
-		filtered: 0,
 		duration_ms: 12,
-		failures: [],
 		error: null,
+		failed: 0,
+		failures: [],
+		filtered: 0,
+		host: "workbench-iframe",
+		layer: "common",
+		module: "vs/base/test/common/strings.test",
+		passed: 3,
+		pending: 1,
+		schema: 1,
+		state: "passed",
 	});
 
 	assert.equal(passed.state, "passed");
@@ -219,30 +219,30 @@ test("adapts Sky workbench module reports into the shared report shape", () => {
 	assert.deepEqual(passed.failures, []);
 
 	const failed = adaptWorkbenchModuleReport({
-		module: "vs/base/test/common/arrays.test",
-		layer: "common",
-		state: "failed",
-		passed: 1,
-		failed: 1,
-		pending: 0,
 		duration_ms: 5,
+		error: null,
+		failed: 1,
 		failures: [
 			{
-				suite: "arrays",
-				title: "fails",
 				full_title: "arrays fails",
 				message: "boom",
 				stack: "Error: boom\n    at x",
+				suite: "arrays",
+				title: "fails",
 			},
 			{
-				suite: "arrays",
-				title: "teardown",
 				full_title: "arrays (suiteTeardown)",
 				message: "teardown boom",
 				stack: "",
+				suite: "arrays",
+				title: "teardown",
 			},
 		],
-		error: null,
+		layer: "common",
+		module: "vs/base/test/common/arrays.test",
+		passed: 1,
+		pending: 0,
+		state: "failed",
 	});
 
 	assert.equal(failed.state, "failed");
@@ -254,15 +254,15 @@ test("adapts Sky workbench module reports into the shared report shape", () => {
 	assert.equal(failed.failures[0].stack, "Error: boom\n    at x");
 
 	const errored = adaptWorkbenchModuleReport({
-		module: "vs/base/test/common/loadError.test",
-		layer: "common",
-		state: "errored",
-		passed: 0,
-		failed: 0,
-		pending: 0,
 		duration_ms: 0,
-		failures: [],
 		error: "Cannot find module",
+		failed: 0,
+		failures: [],
+		layer: "common",
+		module: "vs/base/test/common/loadError.test",
+		passed: 0,
+		pending: 0,
+		state: "errored",
 	});
 
 	assert.equal(errored.state, "error");
@@ -271,24 +271,24 @@ test("adapts Sky workbench module reports into the shared report shape", () => {
 	assert.match(errored.failures[0].message, /Cannot find module/);
 
 	const pendingOnly = adaptWorkbenchModuleReport({
-		module: "vs/base/test/common/pending.test",
-		state: "passed",
-		passed: 0,
-		failed: 0,
-		pending: 2,
 		duration_ms: 1,
+		failed: 0,
 		failures: [],
+		module: "vs/base/test/common/pending.test",
+		passed: 0,
+		pending: 2,
+		state: "passed",
 	});
 
 	assert.equal(pendingOnly.state, "pending");
 
 	const notApplicable = adaptWorkbenchModuleReport({
-		module: "vs/base/test/browser/dom.test",
-		state: "not_applicable",
-		passed: 0,
 		failed: 0,
-		pending: 0,
 		failures: [],
+		module: "vs/base/test/browser/dom.test",
+		passed: 0,
+		pending: 0,
+		state: "not_applicable",
 	});
 
 	assert.equal(notApplicable.state, "not_applicable");
@@ -297,32 +297,32 @@ test("adapts Sky workbench module reports into the shared report shape", () => {
 
 test("buildExternalLaneReport merges host module reports and errors", () => {
 	const report = buildExternalLaneReport({
+		errors: ["host disconnected after module a"],
 		lane: "browser",
-		variant: "Full",
-		packageIdentity: { name: "land", version: "0.0.1" },
 		moduleReports: [
 			{
-				module: "vs/base/test/common/a.test",
-				layer: "common",
-				state: "passed",
-				passed: 2,
-				failed: 0,
-				pending: 0,
 				duration_ms: 4,
+				failed: 0,
 				failures: [],
+				layer: "common",
+				module: "vs/base/test/common/a.test",
+				passed: 2,
+				pending: 0,
+				state: "passed",
 			},
 			{
-				module: "vs/base/test/common/b.test",
-				layer: "common",
-				state: "failed",
-				passed: 0,
-				failed: 1,
-				pending: 0,
 				duration_ms: 3,
+				failed: 1,
 				failures: [{ full_title: "b fails", message: "nope" }],
+				layer: "common",
+				module: "vs/base/test/common/b.test",
+				passed: 0,
+				pending: 0,
+				state: "failed",
 			},
 		],
-		errors: ["host disconnected after module a"],
+		packageIdentity: { name: "land", version: "0.0.1" },
+		variant: "Full",
 	});
 
 	assert.equal(report.schema, REPORT_SCHEMA);
@@ -337,8 +337,8 @@ test("buildExternalLaneReport merges host module reports and errors", () => {
 
 test("browser and electron lane stubs exit 3 with a clear not-wired error", () => {
 	const browser = runBrowserLane({
-		variant: "Full",
 		modules: ["vs/base/test/browser/dom.test"],
+		variant: "Full",
 	});
 
 	assert.equal(browser.exitCode, 3);
@@ -414,6 +414,6 @@ test("writeReport writes a stable JSON document and supports '-'", () => {
 		assert.equal(inline.path, "-");
 		assert.equal(JSON.parse(inline.text).schema, REPORT_SCHEMA);
 	} finally {
-		fs.rmSync(root, { recursive: true, force: true });
+		fs.rmSync(root, { force: true, recursive: true });
 	}
 });

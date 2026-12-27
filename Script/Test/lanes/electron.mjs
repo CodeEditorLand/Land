@@ -41,13 +41,13 @@ export function runElectronLane(options = {}) {
 	} = options;
 	const report = createReport({
 		lane: LANE,
-		variant,
-		packageIdentity,
 		nodeVersion: process.version,
+		packageIdentity,
 		selection: {
-			modules: modules.length > 0 ? [...modules] : null,
 			grep: grep ?? null,
+			modules: modules.length > 0 ? [...modules] : null,
 		},
+		variant,
 	});
 
 	report.errors.push(WIRING_HINT);

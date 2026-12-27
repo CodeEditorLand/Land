@@ -49,6 +49,42 @@ missing module, unexpected zero tests, Node < 24); `2` usage or manifest error;
 `.../Static/Application`; the manifest is located at
 `<vs>/land-test/manifest.json`.
 
+## Opt-in test build
+
+Normal developer and product builds do nothing test-related. The single gate is
+`LandTestMode=1`; unset builds publish `LandTestMode=0`, skip discovery,
+compilation and harness staging, and refuse to package a tree containing
+`vs/land-test`.
+
+```powershell
+# Test-staged compiled tree: all 3,430 upstream unit files + helpers/fixtures.
+$env:LandTestMode = '1'
+$env:LandTestRoots = 'all'
+cargo run -p Maintain -- Build --Profile debug-bundled -- --no-bundle
+Remove-Item Env:LandTestMode, Env:LandTestRoots
+
+# Real Mocha, Node-selected subset. Uses host Node >= 24.
+pnpm Test:Upstream:Node -- --out Element/Rest/Target/Microsoft/VSCode/out/vs --variant Full
+
+# Real Mocha in a headless installed browser (standalone), or a Tauri DebugREPL.
+pnpm Test:Upstream:Browser -- --out Element/Rest/Target/Microsoft/VSCode/out/vs --variant Full
+$env:LAND_TEST_BROWSER_MODE = 'tauri'; $env:LAND_REPL_PORT = '5051'
+
+# Test packages are a separate artifact root; product packaging refuses test trees.
+pwsh -File ..\.notes\scripts\Package-Variant.ps1 -Variant Bundled -Flavor Bundled `
+  -Profile debug-bundled -TestBuild -Force
+
+# Electron oracle is separately gated and never runs automatically.
+$env:LAND_ELECTRON_ORACLE = '1'
+pnpm Test:Oracle:Electron -- check
+```
+
+Test-build identity (`mode + roots + harness`) is part of Rest's reuse marker,
+the frontend fingerprint and the bundle-cache fingerprint. Production/release
+profiles refuse test staging. `-TestBuild` packages under `built-test` by
+default and records the manifest summary in `BUILD.json`; normal packaging
+refuses a target containing the test harness.
+
 ## Manifest contract
 
 Rest `Test::Stage::Manifest` writes `<out>/vs/land-test/manifest.json`. The

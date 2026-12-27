@@ -170,20 +170,20 @@ export function createReport({
 	warnings = [],
 }) {
 	return {
-		schema: REPORT_SCHEMA,
+		errors: [],
 		generatedAt: new Date().toISOString(),
 		lane,
-		variant: variant ?? null,
-		package: packageIdentity ?? null,
-		nodeVersion: nodeVersion ?? process.version,
-		target: target ?? null,
 		manifest: manifestInfo ?? null,
-		selection: selection ?? { modules: null, grep: null },
-		ok: false,
-		totals: computeTotals([]),
-		errors: [],
-		warnings: [...warnings],
 		modules: [],
+		nodeVersion: nodeVersion ?? process.version,
+		ok: false,
+		package: packageIdentity ?? null,
+		schema: REPORT_SCHEMA,
+		selection: selection ?? { grep: null, modules: null },
+		target: target ?? null,
+		totals: computeTotals([]),
+		variant: variant ?? null,
+		warnings: [...warnings],
 	};
 }
 
@@ -230,9 +230,9 @@ export function makeModuleResult({
 
 	/** @type {Record<string, unknown>} */
 	const result = {
-		module,
-		layer,
 		kind,
+		layer,
+		module,
 		state,
 	};
 
@@ -248,9 +248,9 @@ export function makeModuleResult({
 
 	if (Array.isArray(tests)) {
 		result.tests = tests.map((test) => ({
-			title: String(test.title),
-			state: String(test.state),
 			durationMs: nonNegativeInteger(test.durationMs),
+			state: String(test.state),
+			title: String(test.title),
 		}));
 	}
 
@@ -265,18 +265,18 @@ export function makeModuleResult({
 export function computeTotals(modules) {
 	/** @type {Record<string, number>} */
 	const totals = {
-		modules: modules.length,
-		passed: 0,
-		failed: 0,
-		pending: 0,
-		notApplicable: 0,
-		passedModules: 0,
-		pendingModules: 0,
-		failedModules: 0,
-		errorModules: 0,
-		missingModules: 0,
 		emptyModules: 0,
+		errorModules: 0,
+		failed: 0,
+		failedModules: 0,
 		filteredModules: 0,
+		missingModules: 0,
+		modules: modules.length,
+		notApplicable: 0,
+		passed: 0,
+		passedModules: 0,
+		pending: 0,
+		pendingModules: 0,
 	};
 
 	for (const module of modules) {

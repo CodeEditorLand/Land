@@ -109,8 +109,7 @@ export const DEFAULT_RUN_TIMEOUT = 60000;
 
 export const DEFAULT_REPL_PORT = 5051;
 
-export const DEFAULT_BRIDGE_URL =
-	"/Static/Application/vs/land-test/bridge.js";
+export const DEFAULT_BRIDGE_URL = "/Static/Application/vs/land-test/bridge.js";
 
 export const WIRING_HINT =
 	"browser lane is not wired through this Script/Test/run.mjs invocation: --out was not forwarded, so no manifest can be resolved. " +
@@ -178,7 +177,8 @@ function readRawManifestEntries(manifestPath) {
 
 	try {
 		const parsed = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-		const rawModules = parsed?.modules ?? parsed?.testModules ?? parsed?.tests;
+		const rawModules =
+			parsed?.modules ?? parsed?.testModules ?? parsed?.tests;
 
 		if (!Array.isArray(rawModules)) {
 			return entries;
@@ -278,11 +278,7 @@ function errorRawReport(module, layer, error, host) {
  * @param {{ variant?: string | null, modules?: string[], grep?: string | null }} options
  */
 function legacyResult(options = {}) {
-	const {
-		variant = null,
-		modules = [],
-		grep = null,
-	} = options;
+	const { variant = null, modules = [], grep = null } = options;
 	const report = createReport({
 		lane: LANE,
 		nodeVersion: process.version,
@@ -327,7 +323,8 @@ function legacyResult(options = {}) {
  * @returns {{ exitCode: number, report: Record<string, any> } | Promise<{ exitCode: number, report: Record<string, any> }>}
  */
 export function runBrowserLane(options = {}) {
-	const hasOut = typeof options.out === "string" && options.out.trim().length > 0;
+	const hasOut =
+		typeof options.out === "string" && options.out.trim().length > 0;
 	const modeHint =
 		options.mode ??
 		process.env.LAND_TEST_BROWSER_MODE ??
@@ -335,7 +332,13 @@ export function runBrowserLane(options = {}) {
 			? "tauri"
 			: undefined);
 
-	if (!hasOut && !options.mode && options.replPort === undefined && !process.env.LAND_TEST_BROWSER_MODE && !process.env.LAND_REPL_PORT) {
+	if (
+		!hasOut &&
+		!options.mode &&
+		options.replPort === undefined &&
+		!process.env.LAND_TEST_BROWSER_MODE &&
+		!process.env.LAND_REPL_PORT
+	) {
 		return legacyResult(options);
 	}
 
@@ -567,7 +570,10 @@ async function runBrowserLaneAsync(options) {
 			continue;
 		}
 
-		if (mode === "standalone" || fs.existsSync(path.join(harnessPath, "harness.html"))) {
+		if (
+			mode === "standalone" ||
+			fs.existsSync(path.join(harnessPath, "harness.html"))
+		) {
 			const missingAssets = browserRequirementAssets(rawEntry).filter(
 				(asset) =>
 					!fs.existsSync(
@@ -749,7 +755,8 @@ async function runBrowserLaneAsync(options) {
 				if (report.errors.length === 0 && session) {
 					for (const { record } of applicable) {
 						if (!session) {
-							const message = "headless browser session ended before this module ran";
+							const message =
+								"headless browser session ended before this module ran";
 
 							rawReports.set(
 								record.module,
@@ -830,7 +837,10 @@ async function runBrowserLaneAsync(options) {
 				report.errors.push(message);
 
 				for (const { record } of applicable) {
-					if (!rawReports.has(record.module) && !results.has(record.module)) {
+					if (
+						!rawReports.has(record.module) &&
+						!results.has(record.module)
+					) {
 						rawReports.set(
 							record.module,
 							errorRawReport(
@@ -861,7 +871,8 @@ async function runBrowserLaneAsync(options) {
 			}
 		}
 	} else {
-		const rawPort = options.replPort ?? env.LAND_REPL_PORT ?? DEFAULT_REPL_PORT;
+		const rawPort =
+			options.replPort ?? env.LAND_REPL_PORT ?? DEFAULT_REPL_PORT;
 		const port = Number(rawPort);
 
 		if (!Number.isInteger(port) || port <= 0 || port > 65535) {
@@ -948,7 +959,9 @@ async function runBrowserLaneAsync(options) {
 									: String(error);
 
 							if (
-								/timed out|closed|abandon|DebugREPL/i.test(message)
+								/timed out|closed|abandon|DebugREPL/i.test(
+									message,
+								)
 							) {
 								connectionBroken = true;
 							}
@@ -1062,8 +1075,8 @@ class CliUsageError extends Error {}
  */
 function parseCliArgs(argv) {
 	const args = {
-		browser: undefined,
 		bridgeUrl: undefined,
+		browser: undefined,
 		grep: undefined,
 		harnessDir: undefined,
 		help: false,
@@ -1176,21 +1189,31 @@ async function main() {
 
 	const ci = Boolean(
 		process.env.BUILD_ARTIFACTSTAGINGDIRECTORY ||
-			process.env.GITHUB_WORKSPACE,
+		process.env.GITHUB_WORKSPACE,
 	);
-	const timeout = args.timeout !== undefined ? Number(args.timeout) : ci ? 30000 : 5000;
+	const timeout =
+		args.timeout !== undefined ? Number(args.timeout) : ci ? 30000 : 5000;
 	const runTimeout =
 		args.runTimeout !== undefined
 			? Number(args.runTimeout)
 			: DEFAULT_RUN_TIMEOUT;
 	const jsonPath =
 		args.json ??
-		path.join(REPO_ROOT, "Target", "tmp", "land-test", "browser.report.json");
-	const reporter =
-		args.reporter ?? (jsonPath === "-" ? "none" : "spec");
+		path.join(
+			REPO_ROOT,
+			"Target",
+			"tmp",
+			"land-test",
+			"browser.report.json",
+		);
+	const reporter = args.reporter ?? (jsonPath === "-" ? "none" : "spec");
 	const variant = args.variant ?? process.env.LAND_TEST_VARIANT ?? null;
 
-	if (!Number.isFinite(timeout) || timeout < 0 || !Number.isInteger(timeout)) {
+	if (
+		!Number.isFinite(timeout) ||
+		timeout < 0 ||
+		!Number.isInteger(timeout)
+	) {
 		console.error(
 			`land-test[browser]: --timeout must be a non-negative integer number of milliseconds (got ${JSON.stringify(args.timeout)})`,
 		);
@@ -1214,20 +1237,21 @@ async function main() {
 
 	try {
 		result = await runBrowserLane({
-			browser: args.browser ?? null,
 			bridgeUrl: args.bridgeUrl,
+			browser: args.browser ?? null,
 			cwd: process.cwd(),
 			grep: args.grep ?? null,
 			harnessDir: args.harnessDir,
 			includeTests: args.includeTests,
 			logger: reporter === "none" ? null : (line) => console.log(line),
-			mode: args.mode ?? process.env.LAND_TEST_BROWSER_MODE ?? "standalone",
+			mode:
+				args.mode ?? process.env.LAND_TEST_BROWSER_MODE ?? "standalone",
 			modules: args.modules,
 			out: args.out,
 			replHost: args.replHost,
 			replPort: args.port !== undefined ? Number(args.port) : undefined,
-			reporter,
 			repoRoot: REPO_ROOT,
+			reporter,
 			runTimeout,
 			stageHarness: args.stageHarness,
 			timeout,

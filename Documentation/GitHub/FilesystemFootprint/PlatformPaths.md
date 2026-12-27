@@ -379,16 +379,16 @@ What the temp-dir writes do:
 
 What dotfile resolution does:
 
-- It expands `~/.fiddee/` to the caller's home directory identically on all three
-  platforms.
+- It expands `~/.fiddee/` to the caller's home directory identically on all
+  three platforms.
 - No OS-specific branch is needed.
 
 The `~/.fiddee/` tree resolves the same way on every OS. See
 [`UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md)
 for the table.
 
-| OS      | Resolves to             |
-| ------- | ----------------------- |
+| OS      | Resolves to                |
+| ------- | -------------------------- |
 | macOS   | `/Users/<user>/.fiddee/`   |
 | Linux   | `/home/<user>/.fiddee/`    |
 | Windows | `C:\Users\<user>\.fiddee\` |

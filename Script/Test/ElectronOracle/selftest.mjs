@@ -51,7 +51,7 @@ if (!isOracleEnabled(process.env)) {
 
 const tests = [];
 function test(name, fn) {
-	tests.push({ name, fn });
+	tests.push({ fn, name });
 }
 
 function tempDir() {
@@ -67,15 +67,15 @@ function write(file, content) {
 
 function makeManifest(modules) {
 	return JSON.stringify({
-		schema: 1,
 		generator: "Rest Test::Stage",
-		roots: ["vs/base/test/common"],
 		harness: ["harness.html", "runner.js", "bridge.js", "assert.js"],
 		modules: modules.map((module) => ({
-			module,
-			layer: "common",
 			kind: "test",
+			layer: "common",
+			module,
 		})),
+		roots: ["vs/base/test/common"],
+		schema: 1,
 	});
 }
 
@@ -121,15 +121,15 @@ test("every CLI subcommand refuses without the gate", () => {
 			["--help"],
 		]) {
 			const result = spawnSync(process.execPath, [CLI, ...args], {
-				env,
 				encoding: "utf8",
+				env,
 			});
 			assert.equal(result.status, 2, args.join(" "));
 			assert.match(result.stderr, /Refusing to run the Electron oracle/);
 			assert.match(result.stderr, new RegExp(GATE_VARIABLE));
 		}
 	} finally {
-		fs.rmSync(tmp, { recursive: true, force: true });
+		fs.rmSync(tmp, { force: true, recursive: true });
 	}
 });
 
@@ -146,8 +146,8 @@ test("truthy gate reaches check and reports missing prerequisites clearly", () =
 				"--json",
 			],
 			{
-				env: { ...process.env, [GATE_VARIABLE]: "1" },
 				encoding: "utf8",
+				env: { ...process.env, [GATE_VARIABLE]: "1" },
 			},
 		);
 		assert.equal(result.status, 1, result.stderr);
@@ -167,7 +167,7 @@ test("truthy gate reaches check and reports missing prerequisites clearly", () =
 			parsed.issues.some((issue) => issue.code === "oracle-not-staged"),
 		);
 	} finally {
-		fs.rmSync(tmp, { recursive: true, force: true });
+		fs.rmSync(tmp, { force: true, recursive: true });
 	}
 });
 
@@ -216,7 +216,7 @@ test("manifest -> runlist is deterministic and rejects unsafe ids", () => {
 	assert.throws(
 		() =>
 			parseManifest(
-				JSON.stringify({ schema: 1, modules: [] }),
+				JSON.stringify({ modules: [], schema: 1 }),
 				"fixture",
 			),
 		/lists no modules/,
@@ -228,38 +228,38 @@ test("oracle normalization derives modules, states and signatures", () => {
 	const outDir = path.join(tempDir(), "out");
 	const file = (module) => path.join(outDir, ...`${module}.js`.split("/"));
 	const raw = {
-		stats: { suites: 2, tests: 3, passes: 1, pending: 1, failures: 1 },
-		passes: [
-			{
-				title: "passes",
-				fullTitle: "suite passes",
-				file: file("vs/base/test/common/strings.test"),
-				duration: 3,
-			},
-		],
 		failures: [
 			{
-				title: "fails",
-				fullTitle: "suite fails",
-				file: file("vs/base/test/common/strings.test"),
 				duration: 4,
 				err: {
-					name: "AssertionError",
 					code: "ERR_ASSERTION",
 					message:
 						"expected 1 to equal 2\n    at Object.<anonymous> (x.js:1:1)",
+					name: "AssertionError",
 					stack: "AssertionError: expected 1 to equal 2\n    at x",
 				},
+				file: file("vs/base/test/common/strings.test"),
+				fullTitle: "suite fails",
+				title: "fails",
+			},
+		],
+		passes: [
+			{
+				duration: 3,
+				file: file("vs/base/test/common/strings.test"),
+				fullTitle: "suite passes",
+				title: "passes",
 			},
 		],
 		pending: [
 			{
-				title: "skips",
-				fullTitle: "suite skips",
-				file: file("vs/base/test/common/arrays.test"),
 				duration: null,
+				file: file("vs/base/test/common/arrays.test"),
+				fullTitle: "suite skips",
+				title: "skips",
 			},
 		],
+		stats: { failures: 1, passes: 1, pending: 1, suites: 2, tests: 3 },
 	};
 	const normalized = normalizeOracleReport(raw, {
 		landOut: outDir,
@@ -298,7 +298,7 @@ test("oracle normalization derives modules, states and signatures", () => {
 		"TypeError: boom",
 	);
 	assert.equal(
-		normalizeError({ name: "AssertionError", message: "x\r\n  y" })
+		normalizeError({ message: "x\r\n  y", name: "AssertionError" })
 			.signature,
 		"AssertionError: x",
 	);
@@ -307,33 +307,33 @@ test("oracle normalization derives modules, states and signatures", () => {
 test("Land normalization handles failures, module errors and shared-report aliases", () => {
 	const land = normalizeLandReports([
 		{
-			schema: 1,
-			module: "vs/base/test/common/strings.test",
-			layer: "common",
-			host: "workbench-iframe",
-			state: "failed",
-			passed: 1,
+			error: null,
 			failed: 1,
-			pending: 0,
 			failures: [
 				{
-					suite: "suite",
-					title: "fails",
 					full_title: "suite fails",
 					message: "AssertionError: expected 1 to equal 2\n at x",
 					stack: "AssertionError: expected 1 to equal 2\n at x",
+					suite: "suite",
+					title: "fails",
 				},
 			],
-			error: null,
+			host: "workbench-iframe",
+			layer: "common",
+			module: "vs/base/test/common/strings.test",
+			passed: 1,
+			pending: 0,
+			schema: 1,
+			state: "failed",
 		},
 		{
-			module: "vs/base/test/common/arrays.test",
-			state: "errored",
-			passed: 0,
-			failed: 0,
-			pending: 0,
-			failures: [],
 			error: "Error: Cannot find module\n at x",
+			failed: 0,
+			failures: [],
+			module: "vs/base/test/common/arrays.test",
+			passed: 0,
+			pending: 0,
+			state: "errored",
 		},
 	]);
 	assert.equal(land.schema, REPORT_SCHEMA);
@@ -360,20 +360,24 @@ test("diff classifies every category", () => {
 		path.join(outDir, "vs", "base", "test", "common", `${name}.test.js`);
 	const mod = (name) => `vs/base/test/common/${name}.test`;
 	const pass = (name, title) => ({
-		title,
-		fullTitle: `suite ${name} ${title}`,
-		file: file(name),
 		duration: 1,
+		file: file(name),
+		fullTitle: `suite ${name} ${title}`,
+		title,
 	});
 	const fail = (name, title, message) => ({
-		title,
-		fullTitle: `suite ${name} ${title}`,
-		file: file(name),
 		duration: 1,
-		err: { name: "AssertionError", message },
+		err: { message, name: "AssertionError" },
+		file: file(name),
+		fullTitle: `suite ${name} ${title}`,
+		title,
 	});
 	const oracleRaw = {
-		stats: {},
+		failures: [
+			fail("b", "fails", "boom"),
+			fail("d", "fails", "only oracle"),
+			fail("e", "fails", "oracle boom"),
+		],
 		passes: [
 			pass("a", "one"),
 			pass("a", "two"),
@@ -382,19 +386,15 @@ test("diff classifies every category", () => {
 			pass("i", "one"),
 			pass("i", "two"),
 		],
-		failures: [
-			fail("b", "fails", "boom"),
-			fail("d", "fails", "only oracle"),
-			fail("e", "fails", "oracle boom"),
-		],
 		pending: [
 			{
-				title: "skips",
-				fullTitle: "suite h skips",
-				file: file("h"),
 				duration: null,
+				file: file("h"),
+				fullTitle: "suite h skips",
+				title: "skips",
 			},
 		],
+		stats: {},
 	};
 	const oracle = normalizeOracleReport(oracleRaw, {
 		landOut: outDir,
@@ -402,83 +402,83 @@ test("diff classifies every category", () => {
 	});
 	const land = normalizeLandReports([
 		{
-			module: mod("a"),
-			state: "passed",
-			passed: 2,
 			failed: 0,
-			pending: 0,
 			failures: [],
+			module: mod("a"),
+			passed: 2,
+			pending: 0,
+			state: "passed",
 		},
 		{
-			module: mod("b"),
-			state: "failed",
-			passed: 0,
 			failed: 1,
-			pending: 0,
 			failures: [
 				{
 					full_title: "suite b fails",
 					message: "AssertionError: boom",
 				},
 			],
+			module: mod("b"),
+			passed: 0,
+			pending: 0,
+			state: "failed",
 		},
 		{
-			module: mod("c"),
-			state: "failed",
-			passed: 0,
 			failed: 1,
-			pending: 0,
 			failures: [
 				{
 					full_title: "suite c fails",
 					message: "AssertionError: only land",
 				},
 			],
-		},
-		{
-			module: mod("d"),
-			state: "passed",
-			passed: 1,
-			failed: 0,
-			pending: 0,
-			failures: [],
-		},
-		{
-			module: mod("e"),
-			state: "failed",
+			module: mod("c"),
 			passed: 0,
-			failed: 1,
 			pending: 0,
+			state: "failed",
+		},
+		{
+			failed: 0,
+			failures: [],
+			module: mod("d"),
+			passed: 1,
+			pending: 0,
+			state: "passed",
+		},
+		{
+			failed: 1,
 			failures: [
 				{
 					full_title: "suite e fails",
 					message: "AssertionError: land boom",
 				},
 			],
+			module: mod("e"),
+			passed: 0,
+			pending: 0,
+			state: "failed",
 		},
 		{
+			failed: 0,
+			failures: [],
 			module: mod("f"),
-			state: "passed",
 			passed: 1,
-			failed: 0,
 			pending: 0,
-			failures: [],
+			state: "passed",
 		},
 		{
+			failed: 0,
+			failures: [],
 			module: mod("h"),
-			state: "passed",
 			passed: 1,
-			failed: 0,
 			pending: 0,
-			failures: [],
+			state: "passed",
 		},
 		{
-			module: mod("i"),
-			state: "passed",
-			passed: 1,
 			failed: 0,
-			pending: 0,
 			failures: [],
+			module: mod("i"),
+			passed: 1,
+			pending: 0,
+			state: "passed",
 		},
 	]);
 	const diff = diffReports(oracle, land, {
@@ -521,15 +521,15 @@ test("diff classifies every category", () => {
 test("pins and install manifest stay fixed to the upstream Electron build", () => {
 	const pkg = {
 		name: "code-oss-dev",
-		version: ORACLE_PINS.upstreamVersion,
-		packageManager: `pnpm@${ORACLE_PINS.pnpm}`,
 		nativeBuild: {
-			runtime: "electron",
-			target: ORACLE_PINS.electronVersion,
+			buildFromSource: true,
 			disturl: ORACLE_PINS.electronDistUrl,
 			msBuildId: ORACLE_PINS.electronMsBuildId,
-			buildFromSource: true,
+			runtime: "electron",
+			target: ORACLE_PINS.electronVersion,
 		},
+		packageManager: `pnpm@${ORACLE_PINS.pnpm}`,
+		version: ORACLE_PINS.upstreamVersion,
 	};
 	const remote = {
 		nativeBuild: { runtime: "node", target: ORACLE_PINS.nodeVersion },
@@ -561,10 +561,10 @@ test("pins and install manifest stay fixed to the upstream Electron build", () =
 
 test("Mocha JSON extraction tolerates leading Electron noise", () => {
 	const report = {
-		stats: { tests: 1 },
-		passes: [{ fullTitle: "x", file: "vs/base/test/common/x.test.js" }],
 		failures: [],
+		passes: [{ file: "vs/base/test/common/x.test.js", fullTitle: "x" }],
 		pending: [],
+		stats: { tests: 1 },
 	};
 	const stdout = `some Electron log\n${JSON.stringify(report, null, 2)}\n`;
 	assert.deepEqual(extractMochaJson(stdout), report);
@@ -590,50 +590,50 @@ test("CLI diff loads raw Mocha JSON and Land NDJSON fixtures", () => {
 		write(
 			oracleFile,
 			JSON.stringify({
-				stats: { tests: 2, passes: 1, failures: 1, pending: 0 },
-				passes: [
-					{
-						title: "one",
-						fullTitle: "suite a one",
-						file: file("a"),
-						duration: 1,
-					},
-				],
 				failures: [
 					{
-						title: "fails",
-						fullTitle: "suite b fails",
-						file: file("b"),
 						duration: 1,
-						err: { name: "AssertionError", message: "boom" },
+						err: { message: "boom", name: "AssertionError" },
+						file: file("b"),
+						fullTitle: "suite b fails",
+						title: "fails",
+					},
+				],
+				passes: [
+					{
+						duration: 1,
+						file: file("a"),
+						fullTitle: "suite a one",
+						title: "one",
 					},
 				],
 				pending: [],
+				stats: { failures: 1, passes: 1, pending: 0, tests: 2 },
 			}),
 		);
 		write(
 			landFile,
 			[
 				JSON.stringify({
-					module: "vs/base/test/common/a.test",
-					state: "passed",
-					passed: 1,
 					failed: 0,
-					pending: 0,
 					failures: [],
+					module: "vs/base/test/common/a.test",
+					passed: 1,
+					pending: 0,
+					state: "passed",
 				}),
 				JSON.stringify({
-					module: "vs/base/test/common/b.test",
-					state: "failed",
-					passed: 0,
 					failed: 1,
-					pending: 0,
 					failures: [
 						{
 							full_title: "suite b fails",
 							message: "AssertionError: boom",
 						},
 					],
+					module: "vs/base/test/common/b.test",
+					passed: 0,
+					pending: 0,
+					state: "failed",
 				}),
 				"",
 			].join("\n"),
@@ -654,8 +654,8 @@ test("CLI diff loads raw Mocha JSON and Land NDJSON fixtures", () => {
 				"--json",
 			],
 			{
-				env: { ...process.env, [GATE_VARIABLE]: "1" },
 				encoding: "utf8",
+				env: { ...process.env, [GATE_VARIABLE]: "1" },
 			},
 		);
 		assert.equal(result.status, 0, result.stderr);
@@ -667,7 +667,7 @@ test("CLI diff loads raw Mocha JSON and Land NDJSON fixtures", () => {
 			DIFF_SCHEMA,
 		);
 	} finally {
-		fs.rmSync(tmp, { recursive: true, force: true });
+		fs.rmSync(tmp, { force: true, recursive: true });
 	}
 });
 
@@ -702,15 +702,15 @@ test("stage copies pinned blobs, links Land out, and never deletes the target on
 			`${JSON.stringify(
 				{
 					name: "code-oss-dev",
-					version: ORACLE_PINS.upstreamVersion,
-					packageManager: `pnpm@${ORACLE_PINS.pnpm}`,
 					nativeBuild: {
-						runtime: "electron",
-						target: ORACLE_PINS.electronVersion,
+						buildFromSource: true,
 						disturl: ORACLE_PINS.electronDistUrl,
 						msBuildId: ORACLE_PINS.electronMsBuildId,
-						buildFromSource: true,
+						runtime: "electron",
+						target: ORACLE_PINS.electronVersion,
 					},
+					packageManager: `pnpm@${ORACLE_PINS.pnpm}`,
+					version: ORACLE_PINS.upstreamVersion,
 				},
 				null,
 				2,
@@ -806,9 +806,9 @@ test("stage copies pinned blobs, links Land out, and never deletes the target on
 		}
 
 		const receipt = stageOracleRoot({
+			landOut,
 			repoRoot: repo,
 			upstreamDir: upstream,
-			landOut,
 		});
 		const paths = oraclePaths(repo);
 		assert.equal(receipt.upstreamCommit, commit);
@@ -871,7 +871,7 @@ test("stage copies pinned blobs, links Land out, and never deletes the target on
 		assert.equal(fs.existsSync(path.join(upstream, "out")), false);
 
 		// Restaging must remove only the link, never the Land out target.
-		stageOracleRoot({ repoRoot: repo, upstreamDir: upstream, landOut });
+		stageOracleRoot({ landOut, repoRoot: repo, upstreamDir: upstream });
 		assert.equal(
 			fs.existsSync(path.join(landOut, ...`${moduleId}.js`.split("/"))),
 			true,
@@ -885,10 +885,10 @@ test("stage copies pinned blobs, links Land out, and never deletes the target on
 
 		// Safe copy mode must produce a real directory, not a link.
 		stageOracleRoot({
+			copyOut: true,
+			landOut,
 			repoRoot: repo,
 			upstreamDir: upstream,
-			landOut,
-			copyOut: true,
 		});
 		assert.equal(
 			fs.lstatSync(path.join(paths.rootDir, "out")).isSymbolicLink(),
@@ -908,7 +908,7 @@ test("stage copies pinned blobs, links Land out, and never deletes the target on
 		);
 		assert.equal(git(["status", "--porcelain"]), "");
 	} finally {
-		fs.rmSync(tmp, { recursive: true, force: true });
+		fs.rmSync(tmp, { force: true, recursive: true });
 	}
 });
 

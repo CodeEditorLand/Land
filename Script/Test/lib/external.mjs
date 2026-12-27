@@ -123,9 +123,9 @@ export function adaptWorkbenchModuleReport(raw, fallback = {}) {
 
 			/** @type {Record<string, unknown>} */
 			const entry = {
-				type: looksLikeHook ? "hook" : "test",
-				title: title || suite || moduleId,
 				message: String(failure.message ?? ""),
+				title: title || suite || moduleId,
+				type: looksLikeHook ? "hook" : "test",
 			};
 			const stack = truncateStack(failure.stack);
 
@@ -140,7 +140,7 @@ export function adaptWorkbenchModuleReport(raw, fallback = {}) {
 	if (raw.error) {
 		const error = describeError(raw.error);
 		/** @type {Record<string, unknown>} */
-		const entry = { type: "load", title: moduleId, message: error.message };
+		const entry = { message: error.message, title: moduleId, type: "load" };
 
 		if (error.stack) {
 			entry.stack = error.stack;
@@ -158,16 +158,16 @@ export function adaptWorkbenchModuleReport(raw, fallback = {}) {
 
 	/** @type {Record<string, unknown>} */
 	const input = {
-		module: moduleId,
-		layer,
-		kind: typeof raw.kind === "string" ? raw.kind : "test",
-		state,
-		reason,
-		passed,
-		failed,
-		pending,
 		durationMs: nonNegativeInteger(raw.durationMs ?? raw.duration_ms),
+		failed,
 		failures,
+		kind: typeof raw.kind === "string" ? raw.kind : "test",
+		layer,
+		module: moduleId,
+		passed,
+		pending,
+		reason,
+		state,
 	};
 
 	if (Array.isArray(raw.tests)) {
@@ -207,12 +207,12 @@ export function buildExternalLaneReport({
 }) {
 	const report = createReport({
 		lane,
-		variant,
-		packageIdentity,
-		nodeVersion,
-		target,
 		manifestInfo,
+		nodeVersion,
+		packageIdentity,
 		selection,
+		target,
+		variant,
 		warnings,
 	});
 

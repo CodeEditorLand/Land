@@ -187,7 +187,9 @@ export function resolveFixturePath(rawPath, outRoot) {
 	const resolved = path.resolve(root, text);
 
 	if (!isInside(root, resolved)) {
-		throw new Error(`fixture path escapes the compiled out tree: ${rawPath}`);
+		throw new Error(
+			`fixture path escapes the compiled out tree: ${rawPath}`,
+		);
 	}
 
 	return resolved;
@@ -306,7 +308,12 @@ export async function startStaticServer(options) {
 
 	let baseUrl = "";
 
-	const send = (response, status, body, type = "text/plain; charset=utf-8") => {
+	const send = (
+		response,
+		status,
+		body,
+		type = "text/plain; charset=utf-8",
+	) => {
 		response.writeHead(status, {
 			"Cache-Control": "no-store",
 			"Content-Type": type,
@@ -363,10 +370,11 @@ export async function startStaticServer(options) {
 			}
 
 			if (pathname === "/vs/land-test/env.json") {
-				const env = explicitEnv ?? resolvedEnv ?? {
-					package: {},
-					product: {},
-				};
+				const env = explicitEnv ??
+					resolvedEnv ?? {
+						package: {},
+						product: {},
+					};
 				const payload = {
 					...env,
 					fileRoot: new URL("/", baseUrl).href,
@@ -436,7 +444,9 @@ export async function startStaticServer(options) {
 				send(
 					response,
 					500,
-					error instanceof Error ? error.stack || error.message : String(error),
+					error instanceof Error
+						? error.stack || error.message
+						: String(error),
 				);
 			} else {
 				response.destroy();
@@ -455,14 +465,14 @@ export async function startStaticServer(options) {
 	baseUrl = `http://127.0.0.1:${port}`;
 
 	return {
-		outRoot,
-		port,
-		url: baseUrl,
 		close: () =>
 			new Promise((resolve) => {
 				server.close(() => resolve());
 				server.closeAllConnections?.();
 				server.closeIdleConnections?.();
 			}),
+		outRoot,
+		port,
+		url: baseUrl,
 	};
 }

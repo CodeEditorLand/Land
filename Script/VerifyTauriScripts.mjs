@@ -136,14 +136,12 @@ const MakeEnv = (Options = {}) => {
 	const Warnings = [];
 	const State = { FetchCalls: 0 };
 	const Env = {
+		Headers,
 		console: {
 			warn: (...Args) => Warnings.push(Args),
 			debug() {},
 			error: (...Args) => Events.push(["error", ...Args]),
 		},
-		Headers,
-		setTimeout,
-		location: { protocol: Options.protocol ?? "http:" },
 		fetch: Options.fetch
 			? (...Args) => {
 					State.FetchCalls++;
@@ -152,21 +150,23 @@ const MakeEnv = (Options = {}) => {
 			: () => {
 					throw new Error("fetch not stubbed");
 				},
+		location: { protocol: Options.protocol ?? "http:" },
+		setTimeout,
 	};
 	Env.window = {
-		location: Env.location,
 		__TAURI_INTERNALS__: {
 			convertFileSrc: (Cmd, Protocol) =>
 				`http://${Protocol}.localhost/${encodeURIComponent(Cmd)}`,
 			runCallback: (Id, Data) => Events.push(["callback", Id, Data]),
 		},
+		addEventListener: (Name, Fn) => {
+			(Listeners[Name] ||= []).push(Fn);
+		},
 		ipc: {
 			postMessage: (Data) =>
 				Events.push(["postMessage", JSON.parse(Data)]),
 		},
-		addEventListener: (Name, Fn) => {
-			(Listeners[Name] ||= []).push(Fn);
-		},
+		location: Env.location,
 	};
 	Env.window.window = Env.window;
 	Env.window.Headers = Headers;
@@ -179,13 +179,13 @@ const MakeEnv = (Options = {}) => {
 	const Run = () => vm.runInNewContext(IpcSource, Env.window);
 	const Send = (Cmd = "test", Payload = { a: 1 }) =>
 		Env.window.__TAURI_INTERNALS__.postMessage({
-			cmd: Cmd,
 			callback: 11,
+			cmd: Cmd,
 			error: 22,
-			payload: Payload,
 			options: undefined,
+			payload: Payload,
 		});
-	return { Env, State, Events, Warnings, Dispatch, Run, Send };
+	return { Dispatch, Env, Events, Run, Send, State, Warnings };
 };
 
 const Deferred = () => {
@@ -195,7 +195,7 @@ const Deferred = () => {
 		Resolve = Res;
 		Reject = Rej;
 	});
-	return { Promise: PromiseValue, Resolve, Reject };
+	return { Promise: PromiseValue, Reject, Resolve };
 };
 
 const RunHarness = async () => {
@@ -285,11 +285,11 @@ const RunHarness = async () => {
 	{
 		let Calls = 0;
 		const E = MakeEnv({
-			protocol: "https:",
 			fetch: () => {
 				Calls++;
 				return Promise.reject(new TypeError("should not fetch"));
 			},
+			protocol: "https:",
 		});
 		E.Run();
 		E.Send("https-cmd");

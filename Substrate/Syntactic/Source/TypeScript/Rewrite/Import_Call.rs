@@ -48,6 +48,7 @@ pub fn Fn(
 /// The computed-import argument spans one walk found.
 struct Collector {
 	Argument:String,
+
 	Spans:Vec<Span>,
 }
 

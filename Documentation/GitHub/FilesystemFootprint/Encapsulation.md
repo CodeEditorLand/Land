@@ -63,7 +63,7 @@ simplify cleanup, or unblock versioning.
 
 | ID  | Direction                                                                 | Effort | Impact                                             | Risk                             |
 | --- | ------------------------------------------------------------------------- | ------ | -------------------------------------------------- | -------------------------------- |
-| A   | Single product root (`~/.fiddee/<profile>/`)                                 | L      | One-line uninstall                                 | `Tauri` / `WKWebView` sandboxing |
+| A   | Single product root (`~/.fiddee/<profile>/`)                              | L      | One-line uninstall                                 | `Tauri` / `WKWebView` sandboxing |
 | B   | Stable short bundle identifier                                            | M      | Eliminates per-profile path explosion              | Existing-install migration       |
 | C   | Log rotation + retention                                                  | S      | Bounds disk growth from `Trace=`                   | Low                              |
 | D   | Versioned userdata schema                                                 | M      | Safe forward / backward migrations                 | Low                              |
@@ -103,8 +103,9 @@ resolver. That resolver returns:
 - `~/.fiddee/<profile>/cache/`
 - `~/.fiddee/<profile>/logs/`
 
-Extension-host storage folds in naturally as `~/.fiddee/<profile>/globalStorage/`,
-`~/.fiddee/<profile>/workspaceStorage/`, and similar leaves.
+Extension-host storage folds in naturally as
+`~/.fiddee/<profile>/globalStorage/`, `~/.fiddee/<profile>/workspaceStorage/`,
+and similar leaves.
 
 - Webview-managed paths such as `Library/WebKit/<bundle>/` and equivalents stay
   where the OS puts them. [`Land`][Land] 🏞️ cannot rename those.
@@ -187,8 +188,8 @@ run forever. The fix is mechanical once the log root is single-source.
 
 ## D. Versioned Userdata Schema 🔢
 
-Stamp `~/.fiddee/<profile>/data/.schema-version`. In the current layout the marker
-would sit at `<app_data_dir>/<bundle>/User/.schema-version`.
+Stamp `~/.fiddee/<profile>/data/.schema-version`. In the current layout the
+marker would sit at `<app_data_dir>/<bundle>/User/.schema-version`.
 
 - Boot-time migrations move data forward.
 - Backward-incompatible changes write to `User-vN+1/` and leave the older
@@ -370,8 +371,8 @@ Once option A lands, the versioning story becomes straightforward:
 
 1. **`.schema-version` markers** at the root of each owned tree:
    `~/.fiddee/.schema-version`, `~/.fiddee/<profile>/data/.schema-version`, and
-   `~/.fiddee/<profile>/.machine-id-version`. Version-aware migrations run at boot
-   when the marker is missing or stale.
+   `~/.fiddee/<profile>/.machine-id-version`. Version-aware migrations run at
+   boot when the marker is missing or stale.
 2. **Per-document version fields** on every JSON file [`Land`][Land] 🏞️ writes:
    `settings.json`, `keybindings.json`, `tasks.json`, `mcp.json`,
    `RecentlyOpened.json`, and every memento file. Add a top-level `_v` key.

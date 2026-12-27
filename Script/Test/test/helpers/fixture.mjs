@@ -84,7 +84,7 @@ export function makeFixture(options = {}) {
 		manifestPath,
 		reportPath: path.join(root, "report.json"),
 		cleanup() {
-			fs.rmSync(root, { recursive: true, force: true });
+			fs.rmSync(root, { force: true, recursive: true });
 		},
 	};
 }
@@ -105,8 +105,8 @@ export function runCli(fixture, args, options = {}) {
 	const result = spawnSync(process.execPath, [RUNNER, ...args], {
 		cwd: options.cwd ?? REPO_ROOT,
 		encoding: "utf8",
-		timeout: 120_000,
 		env: { ...process.env, ...(options.env ?? {}) },
+		timeout: 120_000,
 	});
 
 	let report = null;
@@ -120,29 +120,17 @@ export function runCli(fixture, args, options = {}) {
 	}
 
 	return {
-		status: result.status,
-		signal: result.signal,
-		stdout: result.stdout ?? "",
-		stderr: result.stderr ?? "",
 		report,
 		reportPath,
+		signal: result.signal,
+		status: result.status,
+		stderr: result.stderr ?? "",
+		stdout: result.stdout ?? "",
 	};
 }
 
 /** Common tiny fixture sources. */
 export const SOURCES = {
-	pass: `import assert from "node:assert/strict";
-
-suite("pass suite", () => {
-	test("passes one", () => {
-		assert.equal(1 + 1, 2);
-	});
-
-	test("passes two", () => {
-		assert.ok(true);
-	});
-});
-`,
 	fail: `import assert from "node:assert/strict";
 
 suite("fail suite", () => {
@@ -153,32 +141,6 @@ suite("fail suite", () => {
 	test("fails as expected", () => {
 		assert.equal(1, 2, "one is not two");
 	});
-});
-`,
-	pending: `suite("pending suite", () => {
-	test("pending without function");
-
-	test.skip("pending via skip", () => {});
-
-	test("pending via this.skip", function () {
-		this.skip();
-	});
-});
-`,
-	loadError: `throw new Error("fixture load boom");
-`,
-	grep: `suite("grep suite", () => {
-	test("needle alpha", () => {});
-
-	test("other beta", () => {});
-});
-`,
-	hookFailure: `suite("hook failure suite", () => {
-	suiteSetup(() => {
-		throw new Error("hook boom");
-	});
-
-	test("never runs because the hook failed", () => {});
 });
 `,
 	globals: `import assert from "node:assert/strict";
@@ -210,6 +172,44 @@ suite("upstream globals", () => {
 		assert.deepEqual(await globalThis.__readDirInTests(dir), ["probe.txt"]);
 		await globalThis.__unlinkInTests(file);
 		assert.deepEqual(await globalThis.__readDirInTests(dir), []);
+	});
+});
+`,
+	grep: `suite("grep suite", () => {
+	test("needle alpha", () => {});
+
+	test("other beta", () => {});
+});
+`,
+	hookFailure: `suite("hook failure suite", () => {
+	suiteSetup(() => {
+		throw new Error("hook boom");
+	});
+
+	test("never runs because the hook failed", () => {});
+});
+`,
+	loadError: `throw new Error("fixture load boom");
+`,
+	pass: `import assert from "node:assert/strict";
+
+suite("pass suite", () => {
+	test("passes one", () => {
+		assert.equal(1 + 1, 2);
+	});
+
+	test("passes two", () => {
+		assert.ok(true);
+	});
+});
+`,
+	pending: `suite("pending suite", () => {
+	test("pending without function");
+
+	test.skip("pending via skip", () => {});
+
+	test("pending via this.skip", function () {
+		this.skip();
 	});
 });
 `,

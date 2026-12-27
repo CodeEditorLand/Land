@@ -5,6 +5,7 @@
 /// Expands to `Hosted::Stdio::Stderr::Fn(std::format_args!(...))`.
 #[macro_export]
 macro_rules! BestEffort_Stderr {
+
 	($($Argument:tt)*) => {{
 		let _ =
 			$crate::Stdio::Stderr::Fn(::std::format_args!($($Argument)*));

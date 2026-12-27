@@ -313,7 +313,7 @@ Cross-OS summary of what a complete cleanup touches.
 
 | Domain                   | What `rm -rf` clears                                                          | What survives intentionally                                                                                        |
 | ------------------------ | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Product dotfile          | `~/.fiddee/` (extensions, cache, workspaces, metadata, sync)                     | -                                                                                                                  |
+| Product dotfile          | `~/.fiddee/` (extensions, cache, workspaces, metadata, sync)                  | -                                                                                                                  |
 | Compatibility user roots | `~/.fiddee/`, `~/.land/`                                                      | -                                                                                                                  |
 | Workbench userdata       | `<app_data_dir>/<bundle>/` (machine-id, settings, profiles, storage, Backups) | -                                                                                                                  |
 | Workbench caches         | `<app_cache_dir>/<bundle>/`                                                   | -                                                                                                                  |

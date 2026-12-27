@@ -58,6 +58,7 @@ pub fn Fn(
 /// The module-source literal spans one walk found.
 struct Collector {
 	From:String,
+
 	Spans:Vec<Span>,
 }
 

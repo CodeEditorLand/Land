@@ -73,16 +73,16 @@ const LANE_ALIASES = new Map([
  */
 function parseArgs(argv) {
 	const args = {
-		lane: "node",
-		out: undefined,
-		variant: undefined,
-		modules: [],
 		grep: undefined,
-		json: undefined,
-		timeout: undefined,
-		reporter: undefined,
-		includeTests: false,
 		help: false,
+		includeTests: false,
+		json: undefined,
+		lane: "node",
+		modules: [],
+		out: undefined,
+		reporter: undefined,
+		timeout: undefined,
+		variant: undefined,
 	};
 
 	for (let index = 0; index < argv.length; index++) {
@@ -232,33 +232,33 @@ async function main() {
 	try {
 		if (lane === "node") {
 			result = await runNodeLane({
-				out: args.out,
-				variant,
-				modules: args.modules,
-				grep: args.grep ?? null,
-				timeout,
-				reporter,
-				includeTests: args.includeTests,
-				repoRoot: REPO_ROOT,
 				cwd: process.cwd(),
+				grep: args.grep ?? null,
+				includeTests: args.includeTests,
+				modules: args.modules,
+				out: args.out,
+				repoRoot: REPO_ROOT,
+				reporter,
+				timeout,
+				variant,
 			});
 		} else if (lane === "browser") {
 			result = await runBrowserLane({
-				out: args.out,
-				variant,
-				modules: args.modules,
-				grep: args.grep ?? null,
-				timeout,
-				includeTests: args.includeTests,
-				reporter,
-				repoRoot: REPO_ROOT,
 				cwd: process.cwd(),
+				grep: args.grep ?? null,
+				includeTests: args.includeTests,
+				modules: args.modules,
+				out: args.out,
+				repoRoot: REPO_ROOT,
+				reporter,
+				timeout,
+				variant,
 			});
 		} else {
 			result = runElectronLane({
-				variant,
-				modules: args.modules,
 				grep: args.grep ?? null,
+				modules: args.modules,
+				variant,
 			});
 		}
 	} catch (error) {

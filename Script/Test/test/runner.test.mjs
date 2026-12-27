@@ -32,16 +32,16 @@ function mod(moduleId, layer = "common", extra = {}) {
 
 test("node lane: passes, skips pending tests, installs upstream globals, and emits the report schema", (t) => {
 	const fixture = makeFixture({
+		files: {
+			"vs/base/test/common/globals.test": SOURCES.globals,
+			"vs/base/test/common/pass.test": SOURCES.pass,
+			"vs/base/test/common/pending.test": SOURCES.pending,
+		},
 		modules: [
 			mod("vs/base/test/common/pass.test"),
 			mod("vs/base/test/common/pending.test"),
 			mod("vs/base/test/common/globals.test"),
 		],
-		files: {
-			"vs/base/test/common/pass.test": SOURCES.pass,
-			"vs/base/test/common/pending.test": SOURCES.pending,
-			"vs/base/test/common/globals.test": SOURCES.globals,
-		},
 	});
 	t.after(() => fixture.cleanup());
 
@@ -65,7 +65,7 @@ test("node lane: passes, skips pending tests, installs upstream globals, and emi
 	assert.deepEqual(result.report.warnings, []);
 	assert.equal(result.report.manifest.schema, 1);
 	assert.equal(result.report.manifest.moduleCount, 3);
-	assert.deepEqual(result.report.selection, { modules: null, grep: null });
+	assert.deepEqual(result.report.selection, { grep: null, modules: null });
 	assert.equal(
 		result.report.target.manifest,
 		fixture.manifestPath.replace(/\\/g, "/"),
@@ -97,16 +97,16 @@ test("node lane: passes, skips pending tests, installs upstream globals, and emi
 
 test("node lane: failing tests and failing hooks fail the run with per-test failure details", (t) => {
 	const fixture = makeFixture({
-		modules: [
-			mod("vs/base/test/common/fail.test"),
-			mod("vs/base/test/common/hookFailure.test"),
-			mod("vs/base/test/common/pass.test"),
-		],
 		files: {
 			"vs/base/test/common/fail.test": SOURCES.fail,
 			"vs/base/test/common/hookFailure.test": SOURCES.hookFailure,
 			"vs/base/test/common/pass.test": SOURCES.pass,
 		},
+		modules: [
+			mod("vs/base/test/common/fail.test"),
+			mod("vs/base/test/common/hookFailure.test"),
+			mod("vs/base/test/common/pass.test"),
+		],
 	});
 	t.after(() => fixture.cleanup());
 
@@ -155,15 +155,15 @@ test("node lane: failing tests and failing hooks fail the run with per-test fail
 
 test("node lane: load errors and missing compiled modules are failures, not passes", (t) => {
 	const fixture = makeFixture({
+		files: {
+			"vs/base/test/common/loadError.test": SOURCES.loadError,
+			"vs/base/test/common/pass.test": SOURCES.pass,
+		},
 		modules: [
 			mod("vs/base/test/common/loadError.test"),
 			mod("vs/base/test/common/missing.test"),
 			mod("vs/base/test/common/pass.test"),
 		],
-		files: {
-			"vs/base/test/common/loadError.test": SOURCES.loadError,
-			"vs/base/test/common/pass.test": SOURCES.pass,
-		},
 	});
 	t.after(() => fixture.cleanup());
 
@@ -199,14 +199,14 @@ test("node lane: load errors and missing compiled modules are failures, not pass
 
 test("node lane: grep filters tests, marks modules filtered, and fails when nothing matches", (t) => {
 	const fixture = makeFixture({
-		modules: [
-			mod("vs/base/test/common/grep.test"),
-			mod("vs/base/test/common/pass.test"),
-		],
 		files: {
 			"vs/base/test/common/grep.test": SOURCES.grep,
 			"vs/base/test/common/pass.test": SOURCES.pass,
 		},
+		modules: [
+			mod("vs/base/test/common/grep.test"),
+			mod("vs/base/test/common/pass.test"),
+		],
 	});
 	t.after(() => fixture.cleanup());
 
@@ -262,15 +262,15 @@ test("node lane: grep filters tests, marks modules filtered, and fails when noth
 
 test("node lane: module filters select only the named manifest modules and fail on unknown ids", (t) => {
 	const fixture = makeFixture({
+		files: {
+			"vs/base/test/common/grep.test": SOURCES.grep,
+			"vs/base/test/common/pass.test": SOURCES.pass,
+		},
 		modules: [
 			mod("vs/base/test/common/pass.test"),
 			mod("vs/base/test/common/grep.test"),
 			mod("vs/base/test/browser/browserOnly.test", "browser"),
 		],
-		files: {
-			"vs/base/test/common/pass.test": SOURCES.pass,
-			"vs/base/test/common/grep.test": SOURCES.grep,
-		},
 	});
 	t.after(() => fixture.cleanup());
 
@@ -332,6 +332,17 @@ test("node lane: module filters select only the named manifest modules and fail 
 
 test("node lane: host-inapplicable modules are not_applicable with reasons and are never loaded", (t) => {
 	const fixture = makeFixture({
+		files: {
+			"vs/base/test/browser/browserOnly.test":
+				'throw new Error("browser module must not be loaded by the node lane");',
+			"vs/base/test/common/explicitBrowser.test":
+				'throw new Error("host-ineligible module must not be loaded");',
+			"vs/base/test/common/pass.test": SOURCES.pass,
+			"vs/base/test/electron-browser/electronOnly.test":
+				'throw new Error("electron module must not be loaded by the node lane");',
+			"vs/platform/environment/test/node/nativeModules.test":
+				'throw new Error("native module test must not be loaded");',
+		},
 		modules: [
 			mod("vs/base/test/common/pass.test"),
 			mod("vs/base/test/browser/browserOnly.test", "browser"),
@@ -341,17 +352,6 @@ test("node lane: host-inapplicable modules are not_applicable with reasons and a
 				hosts: ["browser"],
 			}),
 		],
-		files: {
-			"vs/base/test/common/pass.test": SOURCES.pass,
-			"vs/base/test/browser/browserOnly.test":
-				'throw new Error("browser module must not be loaded by the node lane");',
-			"vs/base/test/electron-browser/electronOnly.test":
-				'throw new Error("electron module must not be loaded by the node lane");',
-			"vs/platform/environment/test/node/nativeModules.test":
-				'throw new Error("native module test must not be loaded");',
-			"vs/base/test/common/explicitBrowser.test":
-				'throw new Error("host-ineligible module must not be loaded");',
-		},
 	});
 	t.after(() => fixture.cleanup());
 
@@ -394,11 +394,11 @@ test("node lane: host-inapplicable modules are not_applicable with reasons and a
 
 test("node lane: a manifest with only host-inapplicable modules is an expected empty run", (t) => {
 	const fixture = makeFixture({
-		modules: [mod("vs/base/test/browser/browserOnly.test", "browser")],
 		files: {
 			"vs/base/test/browser/browserOnly.test":
 				'throw new Error("must not load");',
 		},
+		modules: [mod("vs/base/test/browser/browserOnly.test", "browser")],
 	});
 	t.after(() => fixture.cleanup());
 
@@ -417,44 +417,10 @@ test("node lane: a manifest with only host-inapplicable modules is an expected e
 
 test("node lane: tolerates schema-2 id/hosts fields and string module entries end to end", (t) => {
 	const fixture = makeFixture({
-		manifestText: `${JSON.stringify(
-			{
-				schema: "land.test.manifest.v2",
-				generator: "future Rest Test::Stage",
-				roots: ["vs/base/test/common", "vs/base/test/node"],
-				modules: [
-					{
-						id: "vs/base/test/common/pass.test",
-						layer: "common",
-						kind: "test",
-						host: {
-							browser: false,
-							electron: true,
-							electronOnly: false,
-							node: true,
-						},
-					},
-					{
-						id: "vs/base/test/common/explicitBrowser.test",
-						layer: "common",
-						kind: "test",
-						host: {
-							browser: true,
-							electron: true,
-							electronOnly: false,
-							node: false,
-						},
-					},
-					"vs/base/test/node/nodeOnly.test",
-				],
-			},
-			null,
-			2,
-		)}\n`,
 		files: {
-			"vs/base/test/common/pass.test": SOURCES.pass,
 			"vs/base/test/common/explicitBrowser.test":
 				'throw new Error("must not load");',
+			"vs/base/test/common/pass.test": SOURCES.pass,
 			"vs/base/test/node/nodeOnly.test": `import assert from "node:assert/strict";
 
 suite("node-only fixture", () => {
@@ -462,6 +428,40 @@ suite("node-only fixture", () => {
 });
 `,
 		},
+		manifestText: `${JSON.stringify(
+			{
+				generator: "future Rest Test::Stage",
+				modules: [
+					{
+						host: {
+							browser: false,
+							electron: true,
+							electronOnly: false,
+							node: true,
+						},
+						id: "vs/base/test/common/pass.test",
+						kind: "test",
+						layer: "common",
+					},
+					{
+						host: {
+							browser: true,
+							electron: true,
+							electronOnly: false,
+							node: false,
+						},
+						id: "vs/base/test/common/explicitBrowser.test",
+						kind: "test",
+						layer: "common",
+					},
+					"vs/base/test/node/nodeOnly.test",
+				],
+				roots: ["vs/base/test/common", "vs/base/test/node"],
+				schema: "land.test.manifest.v2",
+			},
+			null,
+			2,
+		)}\n`,
 	});
 	t.after(() => fixture.cleanup());
 
@@ -494,8 +494,8 @@ suite("node-only fixture", () => {
 
 test("node lane: a module with no tests is an unexpected empty run", (t) => {
 	const fixture = makeFixture({
-		modules: [mod("vs/base/test/common/empty.test")],
 		files: { "vs/base/test/common/empty.test": "// registers no tests\n" },
+		modules: [mod("vs/base/test/common/empty.test")],
 	});
 	t.after(() => fixture.cleanup());
 
@@ -547,8 +547,8 @@ test("node lane: missing and malformed manifests exit 2 with a report", (t) => {
 
 test("node lane: --json - prints only the JSON report", (t) => {
 	const fixture = makeFixture({
-		modules: [mod("vs/base/test/common/pass.test")],
 		files: { "vs/base/test/common/pass.test": SOURCES.pass },
+		modules: [mod("vs/base/test/common/pass.test")],
 	});
 	t.after(() => fixture.cleanup());
 
@@ -572,8 +572,8 @@ test("node lane: --json - prints only the JSON report", (t) => {
 
 test("node lane: invalid grep and CLI usage errors fail clearly", (t) => {
 	const fixture = makeFixture({
-		modules: [mod("vs/base/test/common/pass.test")],
 		files: { "vs/base/test/common/pass.test": SOURCES.pass },
+		modules: [mod("vs/base/test/common/pass.test")],
 	});
 	t.after(() => fixture.cleanup());
 

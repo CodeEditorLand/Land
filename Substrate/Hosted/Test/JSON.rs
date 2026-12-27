@@ -63,8 +63,8 @@ fn Fn() {
 
 	let Field_Value = serde_json::json!({
 		"name": "hosted",
-		"tags": ["a", 2, "b"],
-		"nested": { "a": "x", "b": 1 }
+		"nested": { "a": "x", "b": 1 },
+		"tags": ["a", 2, "b"]
 	});
 
 	assert_eq!(JSON::Field::Str::Fn(&Field_Value, "name"), Some("hosted"));

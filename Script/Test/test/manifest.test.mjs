@@ -55,16 +55,16 @@ test("parses the current Rest schema-1 manifest exactly", () => {
 	]);
 	assert.deepEqual(manifest.modules, [
 		{
-			module: "vs/base/test/common/strings.test",
-			layer: "common",
-			kind: "test",
 			hosts: null,
+			kind: "test",
+			layer: "common",
+			module: "vs/base/test/common/strings.test",
 		},
 		{
-			module: "vs/base/test/browser/dom.test",
-			layer: "browser",
-			kind: "test",
 			hosts: null,
+			kind: "test",
+			layer: "browser",
+			module: "vs/base/test/browser/dom.test",
 		},
 	]);
 	assert.deepEqual(manifest.warnings, []);
@@ -73,27 +73,27 @@ test("parses the current Rest schema-1 manifest exactly", () => {
 test("tolerates likely schema-2 field names and string module entries", () => {
 	const manifest = parseManifest(
 		JSON.stringify({
-			schema: "land.test.manifest.v2",
 			generator: "Rest Test::Stage",
-			roots: "vs/base/test/common",
 			modules: [
 				{
-					id: "vs/base/test/common/a.test",
-					layer: "common",
-					kind: "test",
 					hosts: ["node", "browser"],
+					id: "vs/base/test/common/a.test",
+					kind: "test",
+					layer: "common",
 				},
 				"vs/base/test/common/b.test.js",
-				{ moduleId: "vs/base/test/node/c.test.ts", hosts: "node" },
+				{ hosts: "node", moduleId: "vs/base/test/node/c.test.ts" },
 				{
-					path: "src/vs/base/test/common/d.test",
 					host: { browser: true, node: false },
+					path: "src/vs/base/test/common/d.test",
 				},
 				{
-					module: "vs/base/test/common/e.test",
 					hostEligibility: { node: true },
+					module: "vs/base/test/common/e.test",
 				},
 			],
+			roots: "vs/base/test/common",
+			schema: "land.test.manifest.v2",
 		}),
 	);
 
@@ -101,45 +101,45 @@ test("tolerates likely schema-2 field names and string module entries", () => {
 	assert.deepEqual(manifest.roots, ["vs/base/test/common"]);
 	assert.deepEqual(manifest.modules, [
 		{
-			module: "vs/base/test/common/a.test",
-			layer: "common",
-			kind: "test",
 			hosts: ["node", "browser"],
+			kind: "test",
+			layer: "common",
+			module: "vs/base/test/common/a.test",
 		},
 		{
-			module: "vs/base/test/common/b.test",
-			layer: "common",
-			kind: "test",
 			hosts: null,
+			kind: "test",
+			layer: "common",
+			module: "vs/base/test/common/b.test",
 		},
 		{
-			module: "vs/base/test/node/c.test",
+			hosts: ["node"],
+			kind: "test",
 			layer: "node",
-			kind: "test",
-			hosts: ["node"],
+			module: "vs/base/test/node/c.test",
 		},
 		{
-			module: "vs/base/test/common/d.test",
-			layer: "common",
-			kind: "test",
 			hosts: ["browser"],
+			kind: "test",
+			layer: "common",
+			module: "vs/base/test/common/d.test",
 		},
 		{
-			module: "vs/base/test/common/e.test",
-			layer: "common",
-			kind: "test",
 			hosts: ["node"],
+			kind: "test",
+			layer: "common",
+			module: "vs/base/test/common/e.test",
 		},
 	]);
 });
 
 test("accepts numeric-string and v-prefixed schema versions", () => {
 	assert.equal(
-		parseManifest(JSON.stringify({ schema: "2", modules: [] })).schema,
+		parseManifest(JSON.stringify({ modules: [], schema: "2" })).schema,
 		2,
 	);
 	assert.equal(
-		parseManifest(JSON.stringify({ schema: "v1", modules: [] })).schema,
+		parseManifest(JSON.stringify({ modules: [], schema: "v1" })).schema,
 		1,
 	);
 });
@@ -149,10 +149,6 @@ test("consumes Rest's emitted schema-2 shape with host maps and requirements", (
 		JSON.stringify({
 			generator: "Rest Test::Stage",
 			harness: ["harness.html", "runner.js", "bridge.js", "assert.js"],
-			roots: ["vs/base/test/common", "vs/base/test/browser"],
-			schema: 2,
-			selector: "vs/base/test/common",
-			summary: { browser: 1, node: 1, tests: 2 },
 			modules: [
 				{
 					bytes: 1234,
@@ -205,6 +201,10 @@ test("consumes Rest's emitted schema-2 shape with host maps and requirements", (
 					status: "compiled",
 				},
 			],
+			roots: ["vs/base/test/common", "vs/base/test/browser"],
+			schema: 2,
+			selector: "vs/base/test/common",
+			summary: { browser: 1, node: 1, tests: 2 },
 		}),
 	);
 
@@ -233,11 +233,11 @@ test("assumes schema 1 with a warning when schema is missing", () => {
 test("warns and keeps the first duplicate module id", () => {
 	const manifest = parseManifest(
 		JSON.stringify({
-			schema: 1,
 			modules: [
 				"vs/base/test/common/a.test",
 				"vs/base/test/common/a.test.js",
 			],
+			schema: 1,
 		}),
 	);
 
@@ -247,7 +247,7 @@ test("warns and keeps the first duplicate module id", () => {
 
 test("refuses unknown future schemas and malformed manifests", () => {
 	assert.throws(
-		() => parseManifest(JSON.stringify({ schema: 99, modules: [] })),
+		() => parseManifest(JSON.stringify({ modules: [], schema: 99 })),
 		(error) =>
 			error instanceof ManifestError &&
 			/unsupported schema/.test(error.message),
@@ -256,8 +256,8 @@ test("refuses unknown future schemas and malformed manifests", () => {
 		() =>
 			parseManifest(
 				JSON.stringify({
-					schema: "land.test.manifest.v3",
 					modules: [],
+					schema: "land.test.manifest.v3",
 				}),
 			),
 		(error) =>
@@ -277,7 +277,7 @@ test("refuses unknown future schemas and malformed manifests", () => {
 			/no modules array/.test(error.message),
 	);
 	assert.throws(
-		() => parseManifest(JSON.stringify({ schema: 1, modules: [{}] })),
+		() => parseManifest(JSON.stringify({ modules: [{}], schema: 1 })),
 		(error) =>
 			error instanceof ManifestError &&
 			/has no module id/.test(error.message),
@@ -337,7 +337,7 @@ test("resolves out/vs, its parent, and the land-test directory", () => {
 		fs.mkdirSync(path.dirname(manifest), { recursive: true });
 		fs.writeFileSync(
 			manifest,
-			JSON.stringify({ schema: 1, modules: [] }),
+			JSON.stringify({ modules: [], schema: 1 }),
 			"utf8",
 		);
 
@@ -355,7 +355,7 @@ test("resolves out/vs, its parent, and the land-test directory", () => {
 				/test manifest not found/.test(error.message),
 		);
 	} finally {
-		fs.rmSync(root, { recursive: true, force: true });
+		fs.rmSync(root, { force: true, recursive: true });
 	}
 });
 
@@ -394,7 +394,7 @@ test("package identity skips the upstream VS Code package in favour of the Land 
 			version: "1.0.0",
 		});
 	} finally {
-		fs.rmSync(root, { recursive: true, force: true });
+		fs.rmSync(root, { force: true, recursive: true });
 	}
 });
 
@@ -470,65 +470,65 @@ test("glob matcher understands the upstream exclusion globs", () => {
 
 test("node eligibility marks browser/electron layers not_applicable with reasons", () => {
 	const browser = nodeEligibility({
-		module: "vs/base/test/browser/dom.test",
-		layer: "browser",
-		kind: "test",
 		hosts: null,
+		kind: "test",
+		layer: "browser",
+		module: "vs/base/test/browser/dom.test",
 	});
 	assert.equal(browser.applicable, false);
 	assert.match(browser.reason, /layer "browser"/);
 
 	const electron = nodeEligibility({
-		module: "vs/workbench/test/electron-browser/main.test",
-		layer: "electron",
-		kind: "test",
 		hosts: null,
+		kind: "test",
+		layer: "electron",
+		module: "vs/workbench/test/electron-browser/main.test",
 	});
 	assert.equal(electron.applicable, false);
 	assert.match(electron.reason, /layer "electron"/);
 
 	const common = nodeEligibility({
-		module: "vs/base/test/common/strings.test",
-		layer: "common",
-		kind: "test",
 		hosts: null,
+		kind: "test",
+		layer: "common",
+		module: "vs/base/test/common/strings.test",
 	});
 	assert.deepEqual(common, { applicable: true });
 
 	const node = nodeEligibility({
-		module: "vs/base/test/node/foo.test",
-		layer: "node",
-		kind: "test",
 		hosts: null,
+		kind: "test",
+		layer: "node",
+		module: "vs/base/test/node/foo.test",
 	});
 	assert.deepEqual(node, { applicable: true });
 });
 
 test("node eligibility respects explicit host eligibility before the layer heuristic", () => {
 	const browserOnly = nodeEligibility({
-		module: "vs/base/test/common/strings.test",
-		layer: "common",
-		kind: "test",
 		hosts: ["browser"],
+		kind: "test",
+		layer: "common",
+		module: "vs/base/test/common/strings.test",
 	});
 	assert.equal(browserOnly.applicable, false);
 	assert.match(browserOnly.reason, /host eligibility excludes the node lane/);
 
 	const nodeAllowed = nodeEligibility({
+		hosts: ["node"],
+		kind: "test",
+		layer: "browser",
 		// A manifest may mark a module Node-eligible explicitly even when its
 		// layer label is browser; upstream path exclusion globs still win.
 		module: "vs/base/test/common/explicitNode.test",
-		layer: "browser",
-		kind: "test",
-		hosts: ["node"],
 	});
 	assert.deepEqual(nodeAllowed, { applicable: true });
 
 	const upstreamGlobStillWins = nodeEligibility({
-		module: "vs/base/test/browser/dom.test",
-		layer: "browser",
-		kind: "test",
 		hosts: ["node"],
+		kind: "test",
+		layer: "browser",
+		module: "vs/base/test/browser/dom.test",
 	});
 	assert.equal(upstreamGlobStillWins.applicable, false);
 	assert.match(
@@ -537,18 +537,18 @@ test("node eligibility respects explicit host eligibility before the layer heuri
 	);
 
 	const universal = nodeEligibility({
-		module: "vs/base/test/common/strings.test",
-		layer: "common",
-		kind: "test",
 		hosts: ["all"],
+		kind: "test",
+		layer: "common",
+		module: "vs/base/test/common/strings.test",
 	});
 	assert.deepEqual(universal, { applicable: true });
 
 	const none = nodeEligibility({
-		module: "vs/base/test/common/strings.test",
-		layer: "common",
-		kind: "test",
 		hosts: [],
+		kind: "test",
+		layer: "common",
+		module: "vs/base/test/common/strings.test",
 	});
 	assert.equal(none.applicable, false);
 	assert.match(none.reason, /lists no hosts/);
@@ -574,29 +574,29 @@ test("node eligibility excludes the upstream Node runner's explicit globs and no
 
 	for (const [moduleId, pattern] of cases) {
 		const decision = nodeEligibility({
-			module: moduleId,
-			layer: "common",
-			kind: "test",
 			hosts: null,
+			kind: "test",
+			layer: "common",
+			module: moduleId,
 		});
 		assert.equal(decision.applicable, false, moduleId);
 		assert.match(decision.reason, pattern, moduleId);
 	}
 
 	const fixture = nodeEligibility({
-		module: "vs/base/test/common/fixture.test",
-		layer: "common",
-		kind: "fixture",
 		hosts: null,
+		kind: "fixture",
+		layer: "common",
+		module: "vs/base/test/common/fixture.test",
 	});
 	assert.equal(fixture.applicable, false);
 	assert.match(fixture.reason, /kind "fixture"/);
 
 	const outsideTestGlob = nodeEligibility({
-		module: "vs/base/common/notATest",
-		layer: "unknown",
-		kind: "test",
 		hosts: null,
+		kind: "test",
+		layer: "unknown",
+		module: "vs/base/common/notATest",
 	});
 	assert.equal(outsideTestGlob.applicable, false);
 	assert.match(outsideTestGlob.reason, /upstream Node test glob/);

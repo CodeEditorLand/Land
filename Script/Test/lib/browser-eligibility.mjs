@@ -107,9 +107,7 @@ export function browserEligibility(module, rawEntry = null) {
 			};
 		}
 
-		if (
-			!module.hosts.some((host) => BROWSER_HOST_ALIASES.includes(host))
-		) {
+		if (!module.hosts.some((host) => BROWSER_HOST_ALIASES.includes(host))) {
 			return {
 				applicable: false,
 				reason: `manifest host eligibility excludes the browser lane (hosts: ${module.hosts.join(", ")})`,

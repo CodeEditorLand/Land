@@ -53,7 +53,9 @@ pub fn Fn(
 /// The argument spans one walk found.
 struct Collector {
 	Callee:String,
+
 	Index:usize,
+
 	Spans:Vec<Span>,
 }
 

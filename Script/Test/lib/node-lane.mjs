@@ -119,21 +119,21 @@ export function checkNodeVersion(
 
 	if (!Number.isFinite(major)) {
 		return {
-			ok: false,
 			major: null,
 			message: `cannot determine the Node.js major version from ${JSON.stringify(version)}; the node lane requires Node >= ${requiredMajor}`,
+			ok: false,
 		};
 	}
 
 	if (major < requiredMajor) {
 		return {
-			ok: false,
 			major,
 			message: `node.js unit tests require a major node.js version of ${requiredMajor} (your version is: ${major}); refusing to bypass the upstream runtime check`,
+			ok: false,
 		};
 	}
 
-	return { ok: true, major, message: null };
+	return { major, message: null, ok: true };
 }
 
 /**
@@ -206,7 +206,7 @@ export function resolveVscodeGlobals(repoRoot, vsDir, outRoot) {
 		const json = readJson(candidate);
 
 		if (json && typeof json === "object") {
-			product = { path: candidate, json };
+			product = { json, path: candidate };
 			break;
 		}
 	}
@@ -215,7 +215,7 @@ export function resolveVscodeGlobals(repoRoot, vsDir, outRoot) {
 		const json = readJson(candidate);
 
 		if (json && typeof json === "object") {
-			packageJson = { path: candidate, json };
+			packageJson = { json, path: candidate };
 			break;
 		}
 	}
@@ -224,13 +224,13 @@ export function resolveVscodeGlobals(repoRoot, vsDir, outRoot) {
 	const nlsMessages = fs.existsSync(nlsPath) ? readJson(nlsPath) : undefined;
 
 	return {
-		outRoot,
-		productPath: product?.path ?? null,
-		packagePath: packageJson?.path ?? null,
-		productJson: product?.json ?? {},
-		packageJson: packageJson?.json ?? {},
 		fileRootUrl: pathToFileURL(outRoot).href,
 		nlsMessages,
+		outRoot,
+		packageJson: packageJson?.json ?? {},
+		packagePath: packageJson?.path ?? null,
+		productJson: product?.json ?? {},
+		productPath: product?.path ?? null,
 	};
 }
 
@@ -241,15 +241,15 @@ export function resolveVscodeGlobals(repoRoot, vsDir, outRoot) {
  */
 export function installNodeGlobals(globals) {
 	Object.assign(globalThis, {
-		_VSCODE_PRODUCT_JSON: globals.productJson,
-		_VSCODE_PACKAGE_JSON: globals.packageJson,
 		_VSCODE_FILE_ROOT: globals.fileRootUrl,
+		_VSCODE_PACKAGE_JSON: globals.packageJson,
+		_VSCODE_PRODUCT_JSON: globals.productJson,
+		__mkdirPInTests: (dir) => fs.promises.mkdir(dir, { recursive: true }),
+		__readDirInTests: (dir) => fs.promises.readdir(dir),
 		__readFileInTests: (file) => fs.promises.readFile(file, "utf-8"),
+		__unlinkInTests: (file) => fs.promises.unlink(file),
 		__writeFileInTests: (file, contents) =>
 			fs.promises.writeFile(file, contents),
-		__readDirInTests: (dir) => fs.promises.readdir(dir),
-		__unlinkInTests: (file) => fs.promises.unlink(file),
-		__mkdirPInTests: (dir) => fs.promises.mkdir(dir, { recursive: true }),
 	});
 
 	if (globals.nlsMessages !== undefined) {
@@ -307,7 +307,7 @@ function NoopReporter() {}
  */
 export function selectModules(manifest, filters = []) {
 	if (!Array.isArray(filters) || filters.length === 0) {
-		return { selectedIds: null, missingRequested: [] };
+		return { missingRequested: [], selectedIds: null };
 	}
 
 	const byId = new Map(
@@ -346,7 +346,7 @@ export function selectModules(manifest, filters = []) {
 		}
 	}
 
-	return { selectedIds, missingRequested };
+	return { missingRequested, selectedIds };
 }
 
 /**
@@ -393,20 +393,20 @@ export async function runNodeLane(options) {
 		const message = error instanceof Error ? error.message : String(error);
 		const report = createReport({
 			lane: NODE_LANE,
-			variant,
-			packageIdentity: null,
+			manifestInfo: null,
 			nodeVersion,
+			packageIdentity: null,
+			selection: {
+				grep: grep ?? null,
+				modules: moduleFilters.length > 0 ? [...moduleFilters] : null,
+			},
 			target: resolved
 				? {
-						out: toPosix(resolved.outDir),
 						manifest: toPosix(resolved.manifestPath),
+						out: toPosix(resolved.outDir),
 					}
 				: null,
-			manifestInfo: null,
-			selection: {
-				modules: moduleFilters.length > 0 ? [...moduleFilters] : null,
-				grep: grep ?? null,
-			},
+			variant,
 			warnings: [],
 		});
 		report.errors.push(message);
@@ -416,25 +416,25 @@ export async function runNodeLane(options) {
 	}
 
 	const manifestInfo = {
-		schema: manifest.schema,
 		generator: manifest.generator,
-		roots: manifest.roots,
 		moduleCount: manifest.modules.length,
+		roots: manifest.roots,
+		schema: manifest.schema,
 	};
 	const report = createReport({
 		lane: NODE_LANE,
-		variant,
-		packageIdentity: packageIdentityFor(resolved.outDir, repoRoot),
-		nodeVersion,
-		target: {
-			out: toPosix(resolved.outDir),
-			manifest: toPosix(resolved.manifestPath),
-		},
 		manifestInfo,
+		nodeVersion,
+		packageIdentity: packageIdentityFor(resolved.outDir, repoRoot),
 		selection: {
-			modules: moduleFilters.length > 0 ? [...moduleFilters] : null,
 			grep: grep ?? null,
+			modules: moduleFilters.length > 0 ? [...moduleFilters] : null,
 		},
+		target: {
+			manifest: toPosix(resolved.manifestPath),
+			out: toPosix(resolved.outDir),
+		},
+		variant,
 		warnings: [...manifest.warnings],
 	});
 
@@ -467,11 +467,11 @@ export async function runNodeLane(options) {
 			results.set(
 				record.module,
 				makeModuleResult({
-					module: record.module,
-					layer: record.layer,
 					kind: record.kind,
-					state: "not_applicable",
+					layer: record.layer,
+					module: record.module,
 					reason: decision.reason,
+					state: "not_applicable",
 				}),
 			);
 			continue;
@@ -483,17 +483,17 @@ export async function runNodeLane(options) {
 			results.set(
 				record.module,
 				makeModuleResult({
-					module: record.module,
-					layer: record.layer,
-					kind: record.kind,
-					state: "error",
 					failures: [
 						{
-							type: "load",
-							title: record.module,
 							message: `invalid module id: ${record.module}`,
+							title: record.module,
+							type: "load",
 						},
 					],
+					kind: record.kind,
+					layer: record.layer,
+					module: record.module,
+					state: "error",
 				}),
 			);
 			continue;
@@ -503,39 +503,39 @@ export async function runNodeLane(options) {
 			results.set(
 				record.module,
 				makeModuleResult({
-					module: record.module,
-					layer: record.layer,
-					kind: record.kind,
-					state: "missing",
 					failures: [
 						{
-							type: "missing",
-							title: record.module,
 							message: `compiled module not found: ${toPosix(file)}`,
+							title: record.module,
+							type: "missing",
 						},
 					],
+					kind: record.kind,
+					layer: record.layer,
+					module: record.module,
+					state: "missing",
 				}),
 			);
 			continue;
 		}
 
-		applicable.push({ record, file });
+		applicable.push({ file, record });
 	}
 
 	/** @type {Array<ReturnType<typeof makeModuleResult>>} */
 	const missingEntries = missingRequested.map((requested) =>
 		makeModuleResult({
-			module: requested,
-			layer: deriveLayer(requested),
-			kind: "test",
-			state: "missing",
 			failures: [
 				{
-					type: "missing",
-					title: requested,
 					message: `module not found in manifest: ${requested}`,
+					title: requested,
+					type: "missing",
 				},
 			],
+			kind: "test",
+			layer: deriveLayer(requested),
+			module: requested,
+			state: "missing",
 		}),
 	);
 
@@ -580,17 +580,17 @@ export async function runNodeLane(options) {
 			results.set(
 				record.module,
 				makeModuleResult({
-					module: record.module,
-					layer: record.layer,
-					kind: record.kind,
-					state: "error",
 					failures: [
 						{
-							type: "load",
-							title: record.module,
 							message: described.message,
+							title: record.module,
+							type: "load",
 						},
 					],
+					kind: record.kind,
+					layer: record.layer,
+					module: record.module,
+					state: "error",
 				}),
 			);
 		}
@@ -612,12 +612,12 @@ export async function runNodeLane(options) {
 
 	try {
 		mocha = new Mocha({
-			ui: "tdd",
-			grep: grep ?? undefined,
-			timeout,
-			reporter: reporter === "none" ? NoopReporter : reporter,
 			color: process.stdout.isTTY === true,
 			failZero: false,
+			grep: grep ?? undefined,
+			reporter: reporter === "none" ? NoopReporter : reporter,
+			timeout,
+			ui: "tdd",
 		});
 	} catch (error) {
 		const described = describeError(error);
@@ -627,17 +627,17 @@ export async function runNodeLane(options) {
 			results.set(
 				record.module,
 				makeModuleResult({
-					module: record.module,
-					layer: record.layer,
-					kind: record.kind,
-					state: "error",
 					failures: [
 						{
-							type: "load",
-							title: record.module,
 							message: `not run: ${described.message}`,
+							title: record.module,
+							type: "load",
 						},
 					],
+					kind: record.kind,
+					layer: record.layer,
+					module: record.module,
+					state: "error",
 				}),
 			);
 		}
@@ -729,13 +729,13 @@ export async function runNodeLane(options) {
 
 		if (!entry) {
 			entry = {
-				passed: 0,
-				failed: 0,
-				pending: 0,
-				failures: [],
-				tests: [],
-				testEntries: new WeakMap(),
 				durationMs: 0,
+				failed: 0,
+				failures: [],
+				passed: 0,
+				pending: 0,
+				testEntries: new WeakMap(),
+				tests: [],
 			};
 			stats.set(record.module, entry);
 		}
@@ -818,9 +818,9 @@ export async function runNodeLane(options) {
 			const described = describeError(error);
 			/** @type {Record<string, unknown>} */
 			const failure = {
-				type: "load",
-				title: record.module,
 				message: described.message,
+				title: record.module,
+				type: "load",
 			};
 
 			if (described.stack) {
@@ -830,11 +830,11 @@ export async function runNodeLane(options) {
 			results.set(
 				record.module,
 				makeModuleResult({
-					module: record.module,
-					layer: record.layer,
-					kind: record.kind,
-					state: "error",
 					failures: [failure],
+					kind: record.kind,
+					layer: record.layer,
+					module: record.module,
+					state: "error",
 				}),
 			);
 		}
@@ -869,9 +869,9 @@ export async function runNodeLane(options) {
 
 			if (includeTests) {
 				const item = {
-					title: test.fullTitle(),
-					state: "passed",
 					durationMs: test.duration ?? 0,
+					state: "passed",
+					title: test.fullTitle(),
 				};
 				entry.tests.push(item);
 				entry.testEntries.set(test, item);
@@ -890,9 +890,9 @@ export async function runNodeLane(options) {
 
 			if (includeTests) {
 				const item = {
-					title: test.fullTitle(),
-					state: "pending",
 					durationMs: 0,
+					state: "pending",
+					title: test.fullTitle(),
 				};
 				entry.tests.push(item);
 				entry.testEntries.set(test, item);
@@ -910,9 +910,9 @@ export async function runNodeLane(options) {
 			if (!record) {
 				/** @type {Record<string, unknown>} */
 				const failure = {
-					type: runnable.type === "hook" ? "hook" : "test",
-					title,
 					message: described.message,
+					title,
+					type: runnable.type === "hook" ? "hook" : "test",
 				};
 
 				if (described.stack) {
@@ -937,9 +937,9 @@ export async function runNodeLane(options) {
 
 			/** @type {Record<string, unknown>} */
 			const failure = {
-				type: runnable.type === "hook" ? "hook" : "test",
-				title,
 				message: described.message,
+				title,
+				type: runnable.type === "hook" ? "hook" : "test",
 			};
 
 			if (described.stack) {
@@ -956,9 +956,9 @@ export async function runNodeLane(options) {
 					item.durationMs = runnable.duration ?? item.durationMs;
 				} else {
 					entry.tests.push({
-						title,
-						state: "failed",
 						durationMs: runnable.duration ?? 0,
+						state: "failed",
+						title,
 					});
 				}
 			}
@@ -976,13 +976,13 @@ export async function runNodeLane(options) {
 		}
 
 		const entry = stats.get(record.module) ?? {
-			passed: 0,
-			failed: 0,
-			pending: 0,
-			failures: [],
-			tests: [],
-			testEntries: new WeakMap(),
 			durationMs: 0,
+			failed: 0,
+			failures: [],
+			passed: 0,
+			pending: 0,
+			testEntries: new WeakMap(),
+			tests: [],
 		};
 
 		/** @type {string} */
@@ -999,9 +999,9 @@ export async function runNodeLane(options) {
 			} else {
 				state = "empty";
 				entry.failures.push({
-					type: "empty",
-					title: record.module,
 					message: "module registered no tests",
+					title: record.module,
+					type: "empty",
 				});
 			}
 		} else if (entry.passed === 0 && entry.pending > 0) {
@@ -1013,16 +1013,16 @@ export async function runNodeLane(options) {
 		results.set(
 			record.module,
 			makeModuleResult({
-				module: record.module,
-				layer: record.layer,
-				kind: record.kind,
-				state,
-				reason,
-				passed: entry.passed,
-				failed: entry.failed,
-				pending: entry.pending,
 				durationMs: entry.durationMs,
+				failed: entry.failed,
 				failures: entry.failures,
+				kind: record.kind,
+				layer: record.layer,
+				module: record.module,
+				passed: entry.passed,
+				pending: entry.pending,
+				reason,
+				state,
 				tests: includeTests ? entry.tests : undefined,
 			}),
 		);

@@ -453,15 +453,15 @@ export function parseManifest(text, { source = "<manifest>" } = {}) {
 				entry.host,
 		);
 
-		modules.push({ module: moduleId, layer, kind, hosts });
+		modules.push({ hosts, kind, layer, module: moduleId });
 	}
 
 	return {
-		schema,
 		generator: optionalString(root.generator),
-		roots: optionalStringArray(root.roots),
 		harness: optionalStringArray(root.harness),
 		modules,
+		roots: optionalStringArray(root.roots),
+		schema,
 		warnings,
 	};
 }
@@ -511,31 +511,31 @@ export function resolveOut(out, cwd = process.cwd()) {
 
 	if (path.basename(absolute).toLowerCase() === "land-test") {
 		candidates.push({
-			outDir: path.dirname(absolute),
 			manifestPath: path.join(absolute, "manifest.json"),
+			outDir: path.dirname(absolute),
 		});
 	}
 
 	candidates.push(
 		{
-			outDir: absolute,
 			manifestPath: path.join(absolute, MANIFEST_RELATIVE_PATH),
+			outDir: absolute,
 		},
 		{
-			outDir: path.join(absolute, "vs"),
 			manifestPath: path.join(absolute, "vs", MANIFEST_RELATIVE_PATH),
+			outDir: path.join(absolute, "vs"),
 		},
 	);
 
 	for (const candidate of candidates) {
 		if (fs.existsSync(candidate.manifestPath)) {
 			return {
+				manifestPath: candidate.manifestPath,
 				outDir: candidate.outDir,
 				outRoot:
 					path.basename(candidate.outDir).toLowerCase() === "vs"
 						? path.dirname(candidate.outDir)
 						: candidate.outDir,
-				manifestPath: candidate.manifestPath,
 			};
 		}
 	}

@@ -103,7 +103,7 @@ The domain rule:
 
 | Status     | Domain                 | Owner                  | Path family                              | Survives uninstall? |
 | ---------- | ---------------------- | ---------------------- | ---------------------------------------- | ------------------- |
-| full       | Product dotfile        | [`Land`][Land] 🏞️ code | `~/.fiddee/`                                | yes (intentional)   |
+| full       | Product dotfile        | [`Land`][Land] 🏞️ code | `~/.fiddee/`                             | yes (intentional)   |
 | partial    | Workbench userdata     | Bundled VS Code        | `<app_data_dir>/<bundle>/`               | yes (intentional)   |
 | pending    | Webview / OS state     | OS / `WKWebView`       | `<webview-storage>/`, plist, Saved State | yes (OS rules)      |
 | build-only | Build / temp / scratch | Toolchain / shell      | `<tmp>/land-*`, `Element/*/Target/`      | no, but not pruned  |
@@ -113,9 +113,9 @@ Three observations follow from this split:
 - The bundled VS Code expects a per-instance `app_data_dir`-style root for
   settings, keybindings, and profiles. `Tauri`'s `PathResolver` resolves it per
   OS, so one tree exists per build profile with an OS-specific leaf.
-- [`Land`][Land] 🏞️'s own product state lives under `~/.fiddee/` across operating
-  systems. That tree is shared across every build profile of the editor a user
-  runs.
+- [`Land`][Land] 🏞️'s own product state lives under `~/.fiddee/` across
+  operating systems. That tree is shared across every build profile of the
+  editor a user runs.
 - The webview half writes through the OS-native webview. Its persisted state
   lands in OS-controlled directories. [`Land`][Land] 🏞️ cannot rename those
   locations but can configure what the webview writes into them.
@@ -274,7 +274,7 @@ tour, or jump to whichever matches the task at hand.
 
 | Document                                                                                                                                                              | Topic                                                                                                                                                                                                                                                                    |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`FilesystemFootprint/UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md)                   | `~/.fiddee/` tree, compatibility scan roots, cross-OS resolution, extension storage roots                                                                                                                                                                                   |
+| [`FilesystemFootprint/UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md)                   | `~/.fiddee/` tree, compatibility scan roots, cross-OS resolution, extension storage roots                                                                                                                                                                                |
 | [`FilesystemFootprint/PlatformPaths.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md)               | Per-OS Library / XDG / AppData paths, OS-managed state, temp-dir conventions                                                                                                                                                                                             |
 | [`FilesystemFootprint/PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md)                     | Write-site index by Element ([`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃, [`Air`][Air] 🪁, [`SideCar`][SideCar] 🚃, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻, [`Exchange`][Exchange] 🔁, [`Water`][Water] 💧, and others) |
 | [`FilesystemFootprint/EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/EnvironmentVariables.md) | Path-shaping env vars catalogued by Element and role                                                                                                                                                                                                                     |

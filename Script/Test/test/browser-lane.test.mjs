@@ -9,10 +9,7 @@ import {
 	browserEligibility,
 	browserRequirementAssets,
 } from "../lib/browser-eligibility.mjs";
-import {
-	findBrowser,
-	launchHeadlessBrowser,
-} from "../lib/browser-cdp.mjs";
+import { findBrowser, launchHeadlessBrowser } from "../lib/browser-cdp.mjs";
 import {
 	evalInWebView,
 	loadBridge,
@@ -43,7 +40,13 @@ function mod(moduleId, layer = "common", extra = {}) {
 }
 
 function host(browser, extra = {}) {
-	return { browser, electron: true, electronOnly: false, node: false, ...extra };
+	return {
+		browser,
+		electron: true,
+		electronOnly: false,
+		node: false,
+		...extra,
+	};
 }
 
 function runLaneCli(fixture, args, options = {}) {
@@ -64,7 +67,13 @@ function runLaneCli(fixture, args, options = {}) {
 		}
 	}
 
-	return { report, signal: result.signal, status: result.status, stderr: result.stderr, stdout: result.stdout };
+	return {
+		report,
+		signal: result.signal,
+		status: result.status,
+		stderr: result.stderr,
+		stdout: result.stdout,
+	};
 }
 
 function byModule(report) {
@@ -76,14 +85,21 @@ function byModule(report) {
 test("browser eligibility: schema-2 host flags win; requirements and layers exclude", () => {
 	assert.deepEqual(
 		browserEligibility(
-			mod("vs/base/test/common/a.test", "common", { hosts: ["browser", "node", "electron"] }),
+			mod("vs/base/test/common/a.test", "common", {
+				hosts: ["browser", "node", "electron"],
+			}),
 			{ host: { browser: true, node: true }, requirements: {} },
 		),
 		{ applicable: true },
 	);
 	const excluded = browserEligibility(
-		mod("vs/base/test/common/a.test", "common", { hosts: ["node", "electron"] }),
-		{ host: { browser: false, node: true }, requirements: { nodeBuiltin: true } },
+		mod("vs/base/test/common/a.test", "common", {
+			hosts: ["node", "electron"],
+		}),
+		{
+			host: { browser: false, node: true },
+			requirements: { nodeBuiltin: true },
+		},
 	);
 	assert.equal(excluded.applicable, false);
 	assert.match(excluded.reason, /Node builtin/);
@@ -111,12 +127,22 @@ test("browser eligibility: schema-2 host flags win; requirements and layers excl
 		["vs/sessions/test/web.test", "unknown", true],
 		["vs/foo/test/common/node/helper.test", "common", false],
 	]) {
-		const decision = browserEligibility({ hosts: null, kind: "test", layer, module: id }, null);
-		assert.equal(decision.applicable, expected, `${id}: ${decision.reason ?? "eligible"}`);
+		const decision = browserEligibility(
+			{ hosts: null, kind: "test", layer, module: id },
+			null,
+		);
+		assert.equal(
+			decision.applicable,
+			expected,
+			`${id}: ${decision.reason ?? "eligible"}`,
+		);
 	}
 
 	const notTest = browserEligibility(
-		mod("vs/base/test/common/helper.test", "common", { hosts: ["browser"], kind: "helper" }),
+		mod("vs/base/test/common/helper.test", "common", {
+			hosts: ["browser"],
+			kind: "helper",
+		}),
 		null,
 	);
 	assert.equal(notTest.applicable, false);
@@ -125,14 +151,19 @@ test("browser eligibility: schema-2 host flags win; requirements and layers excl
 
 test("browser requirement assets: sinon and sinon-test map to vendored bundles", () => {
 	assert.deepEqual(
-		browserRequirementAssets({ requirements: { sinon: true, sinonTest: true, css: true } }),
+		browserRequirementAssets({
+			requirements: { css: true, sinon: true, sinonTest: true },
+		}),
 		[
 			{ asset: "sinon-esm.js", packageName: "sinon" },
 			{ asset: "sinon-test-es.js", packageName: "sinon-test" },
 		],
 	);
 	assert.deepEqual(browserRequirementAssets(null), []);
-	assert.deepEqual(browserRequirementAssets({ requirements: { css: true } }), []);
+	assert.deepEqual(
+		browserRequirementAssets({ requirements: { css: true } }),
+		[],
+	);
 });
 
 test("adaptBrowserModuleReport maps host states and empty/filtered modules", () => {
@@ -159,10 +190,19 @@ test("adaptBrowserModuleReport maps host states and empty/filtered modules", () 
 	assert.equal(passed.passed, 2);
 	assert.equal(passed.pending, 1);
 	assert.equal(passed.durationMs, 12);
-	assert.deepEqual(passed.tests, [{ durationMs: 1, state: "passed", title: "a" }]);
+	assert.deepEqual(passed.tests, [
+		{ durationMs: 1, state: "passed", title: "a" },
+	]);
 
 	const empty = adaptBrowserModuleReport(
-		{ failed: 0, failures: [], module: "vs/base/test/common/e.test", passed: 0, pending: 0, state: "passed" },
+		{
+			failed: 0,
+			failures: [],
+			module: "vs/base/test/common/e.test",
+			passed: 0,
+			pending: 0,
+			state: "passed",
+		},
 		{ layer: "common", module: "vs/base/test/common/e.test" },
 		{ grep: null },
 	);
@@ -170,7 +210,14 @@ test("adaptBrowserModuleReport maps host states and empty/filtered modules", () 
 	assert.equal(empty.failures[0].type, "empty");
 
 	const filtered = adaptBrowserModuleReport(
-		{ failed: 0, failures: [], module: "vs/base/test/common/f.test", passed: 0, pending: 0, state: "passed" },
+		{
+			failed: 0,
+			failures: [],
+			module: "vs/base/test/common/f.test",
+			passed: 0,
+			pending: 0,
+			state: "passed",
+		},
 		{ layer: "common", module: "vs/base/test/common/f.test" },
 		{ grep: "nomatch" },
 	);
@@ -178,7 +225,12 @@ test("adaptBrowserModuleReport maps host states and empty/filtered modules", () 
 	assert.match(filtered.reason, /grep matched no tests/);
 
 	const errored = adaptBrowserModuleReport(
-		{ error: "load boom", failures: [], module: "vs/base/test/common/x.test", state: "errored" },
+		{
+			error: "load boom",
+			failures: [],
+			module: "vs/base/test/common/x.test",
+			state: "errored",
+		},
 		{ layer: "common", module: "vs/base/test/common/x.test" },
 	);
 	assert.equal(errored.state, "error");
@@ -254,20 +306,52 @@ test("fixture RPC paths map upstream snapshot paths into the compiled out tree",
 		);
 		assert.equal(
 			mapped,
-			path.join(fixture.root, "vs", "base", "test", "common", "__snapshots__", "a.snap"),
+			path.join(
+				fixture.root,
+				"vs",
+				"base",
+				"test",
+				"common",
+				"__snapshots__",
+				"a.snap",
+			),
 		);
 		assert.throws(
 			() => resolveFixturePath("../../outside.txt", fixture.root),
 			/escapes the compiled out tree/,
 		);
 
-		const dir = path.join(fixture.vsDir, "base/test/common/__fixtures_tmp__");
+		const dir = path.join(
+			fixture.vsDir,
+			"base/test/common/__fixtures_tmp__",
+		);
 		await runFixtureMethod("__mkdirPInTests", [dir], fixture.root);
-		await runFixtureMethod("__writeFileInTests", [dir + "/data.txt", "hello"], fixture.root);
-		assert.equal(await runFixtureMethod("__readFileInTests", [dir + "/data.txt"], fixture.root), "hello");
-		assert.deepEqual(await runFixtureMethod("__readDirInTests", [dir], fixture.root), ["data.txt"]);
-		await runFixtureMethod("__unlinkInTests", [dir + "/data.txt"], fixture.root);
-		assert.deepEqual(await runFixtureMethod("__readDirInTests", [dir], fixture.root), []);
+		await runFixtureMethod(
+			"__writeFileInTests",
+			[dir + "/data.txt", "hello"],
+			fixture.root,
+		);
+		assert.equal(
+			await runFixtureMethod(
+				"__readFileInTests",
+				[dir + "/data.txt"],
+				fixture.root,
+			),
+			"hello",
+		);
+		assert.deepEqual(
+			await runFixtureMethod("__readDirInTests", [dir], fixture.root),
+			["data.txt"],
+		);
+		await runFixtureMethod(
+			"__unlinkInTests",
+			[dir + "/data.txt"],
+			fixture.root,
+		);
+		assert.deepEqual(
+			await runFixtureMethod("__readDirInTests", [dir], fixture.root),
+			[],
+		);
 	} finally {
 		fixture.cleanup();
 	}
@@ -280,8 +364,14 @@ test("static server serves out tree, env.json and fixture RPC over loopback", as
 		JSON.stringify({ nameShort: "Land Static Fixture" }),
 	);
 	fs.mkdirSync(path.join(fixture.vsDir, "land-test"), { recursive: true });
-	fs.writeFileSync(path.join(fixture.vsDir, "land-test", "harness.html"), "<!doctype html>ok");
-	fs.writeFileSync(path.join(fixture.vsDir, "base-fixture.js"), "export const value = 7;\n");
+	fs.writeFileSync(
+		path.join(fixture.vsDir, "land-test", "harness.html"),
+		"<!doctype html>ok",
+	);
+	fs.writeFileSync(
+		path.join(fixture.vsDir, "base-fixture.js"),
+		"export const value = 7;\n",
+	);
 
 	let server;
 
@@ -303,7 +393,9 @@ test("static server serves out tree, env.json and fixture RPC over loopback", as
 		assert.match(module.headers.get("content-type"), /javascript/);
 		assert.match(await module.text(), /value = 7/);
 
-		const env = await (await fetch(`${server.url}/vs/land-test/env.json`)).json();
+		const env = await (
+			await fetch(`${server.url}/vs/land-test/env.json`)
+		).json();
 		assert.equal(env.product.nameShort, "Land Static Fixture");
 		assert.equal(env.package.name, "land-test-fixture");
 		assert.equal(env.fileRoot, `${server.url}/`);
@@ -311,30 +403,42 @@ test("static server serves out tree, env.json and fixture RPC over loopback", as
 		const missing = await fetch(`${server.url}/vs/nope.js`);
 		assert.equal(missing.status, 404);
 
-		const write = await fetch(`${server.url}/vs/remoteMethod/__writeFileInTests`, {
-			body: JSON.stringify(["vs/rpc-fixture.txt", "written by rpc"]),
-			headers: { "Content-Type": "application/json" },
-			method: "POST",
-		});
+		const write = await fetch(
+			`${server.url}/vs/remoteMethod/__writeFileInTests`,
+			{
+				body: JSON.stringify(["vs/rpc-fixture.txt", "written by rpc"]),
+				headers: { "Content-Type": "application/json" },
+				method: "POST",
+			},
+		);
 		assert.equal(write.status, 200);
 		assert.equal(await write.json(), null);
 		assert.equal(
-			fs.readFileSync(path.join(fixture.vsDir, "rpc-fixture.txt"), "utf8"),
+			fs.readFileSync(
+				path.join(fixture.vsDir, "rpc-fixture.txt"),
+				"utf8",
+			),
 			"written by rpc",
 		);
 
-		const read = await fetch(`${server.url}/vs/remoteMethod/__readFileInTests`, {
-			body: JSON.stringify(["vs/rpc-fixture.txt"]),
-			headers: { "Content-Type": "application/json" },
-			method: "POST",
-		});
+		const read = await fetch(
+			`${server.url}/vs/remoteMethod/__readFileInTests`,
+			{
+				body: JSON.stringify(["vs/rpc-fixture.txt"]),
+				headers: { "Content-Type": "application/json" },
+				method: "POST",
+			},
+		);
 		assert.equal(await read.json(), "written by rpc");
 
-		const escape = await fetch(`${server.url}/vs/remoteMethod/__readFileInTests`, {
-			body: JSON.stringify(["../../outside.txt"]),
-			headers: { "Content-Type": "application/json" },
-			method: "POST",
-		});
+		const escape = await fetch(
+			`${server.url}/vs/remoteMethod/__readFileInTests`,
+			{
+				body: JSON.stringify(["../../outside.txt"]),
+				headers: { "Content-Type": "application/json" },
+				method: "POST",
+			},
+		);
 		assert.equal(escape.status, 500);
 		assert.match(await escape.text(), /escapes the compiled out tree/);
 	} finally {
@@ -361,21 +465,34 @@ test("DebugREPL client speaks the line protocol and decodes eval values", async 
 				try {
 					request = JSON.parse(line);
 				} catch {
-					socket.write("err {\"kind\":\"usage\"}\n");
+					socket.write('err {"kind":"usage"}\n');
 					continue;
 				}
-				if (request.form === "eval" && /typeof m\.run/.test(request.js)) {
-					socket.write(`ok ${JSON.stringify({ id: 1, undefined: false, value: "function" })}\n`);
-				} else if (request.form === "eval" && /__LAND_TEST__\.run/.test(request.js)) {
+				if (
+					request.form === "eval" &&
+					/typeof m\.run/.test(request.js)
+				) {
+					socket.write(
+						`ok ${JSON.stringify({ id: 1, undefined: false, value: "function" })}\n`,
+					);
+				} else if (
+					request.form === "eval" &&
+					/__LAND_TEST__\.run/.test(request.js)
+				) {
 					socket.write(
 						`ok ${JSON.stringify({
 							id: 2,
 							undefined: false,
-							value: { failed: 0, module: "vs/base/test/common/a.test", passed: 1, state: "passed" },
+							value: {
+								failed: 0,
+								module: "vs/base/test/common/a.test",
+								passed: 1,
+								state: "passed",
+							},
 						})}\n`,
 					);
 				} else {
-					socket.write("err {\"kind\":\"eval_error\",\"id\":1}\n");
+					socket.write('err {"kind":"eval_error","id":1}\n');
 				}
 			}
 		});
@@ -401,15 +518,20 @@ test("DebugREPL client speaks the line protocol and decodes eval values", async 
 		assert.match(requests[0], /typeof m\.run/);
 		assert.match(requests[1], /__LAND_TEST__\.run/);
 
-		const value = await evalInWebView(client, "1 + 1", 1000).catch(() => null);
+		const value = await evalInWebView(client, "1 + 1", 1000).catch(
+			() => null,
+		);
 		assert.equal(value, null); // fake server answered err for unknown js
 
-		assert.deepEqual(parseReplReply('ok {"id":1,"value":42,"undefined":false}'), {
-			ok: true,
-			payload: { id: 1, undefined: false, value: 42 },
-			value: 42,
-		});
-		assert.equal(parseReplReply("err {\"kind\":\"timeout\"}").ok, false);
+		assert.deepEqual(
+			parseReplReply('ok {"id":1,"value":42,"undefined":false}'),
+			{
+				ok: true,
+				payload: { id: 1, undefined: false, value: 42 },
+				value: 42,
+			},
+		);
+		assert.equal(parseReplReply('err {"kind":"timeout"}').ok, false);
 	} finally {
 		client?.close();
 		await new Promise((resolve) => server.close(resolve));
@@ -430,18 +552,32 @@ test("DebugREPL client reports a clear error when nothing is listening", async (
 // ---- real headless browser end-to-end --------------------------------------
 
 const browserFixtureModules = [
-	mod("vs/base/test/common/pass.test", "common", { host: host(true, { node: true }) }),
+	mod("vs/base/test/common/pass.test", "common", {
+		host: host(true, { node: true }),
+	}),
 	mod("vs/base/test/browser/domish.test", "browser", { host: host(true) }),
 	mod("vs/base/test/common/sinon.test", "common", {
 		host: host(true),
 		requirements: { sinon: true, sinonTest: true },
 	}),
-	mod("vs/base/test/common/env.test", "common", { host: host(true, { node: true }) }),
-	mod("vs/base/test/common/css.test", "common", { host: host(true), requirements: { css: true } }),
-	mod("vs/base/test/common/rpc.test", "common", { host: host(true), requirements: { fileAccess: true, fixture: true } }),
+	mod("vs/base/test/common/env.test", "common", {
+		host: host(true, { node: true }),
+	}),
+	mod("vs/base/test/common/css.test", "common", {
+		host: host(true),
+		requirements: { css: true },
+	}),
+	mod("vs/base/test/common/rpc.test", "common", {
+		host: host(true),
+		requirements: { fileAccess: true, fixture: true },
+	}),
 	mod("vs/base/test/common/uncaught.test", "common", { host: host(true) }),
-	mod("vs/base/test/common/fail.test", "common", { host: host(true, { node: true }) }),
-	mod("vs/base/test/common/empty.test", "common", { host: host(true, { node: true }) }),
+	mod("vs/base/test/common/fail.test", "common", {
+		host: host(true, { node: true }),
+	}),
+	mod("vs/base/test/common/empty.test", "common", {
+		host: host(true, { node: true }),
+	}),
 	mod("vs/base/test/node/nodeonly.test", "node", {
 		host: host(false, { node: true }),
 		requirements: { nodeBuiltin: true },
@@ -453,6 +589,59 @@ const browserFixtureModules = [
 ];
 
 const browserFixtureFiles = {
+	"vs/base/test/browser/domish.test": `
+import assert from 'assert';
+suite('browser dom', () => {
+	test('has a document and product safety overrides', () => {
+		assert.strictEqual(typeof document, 'object');
+		assert.throws(() => window.alert('x'), /not supported in tests/);
+		assert.throws(() => window.confirm('x'), /not supported in tests/);
+		assert.throws(() => window.open('x'), /not supported in tests/);
+	});
+	test('upstream renderer timing hook is installed', () => {
+		assert.strictEqual(typeof Mocha.Runner.immediately, 'function');
+	});
+	test('upstream CSS loader hooks exist', () => {
+		assert.strictEqual(typeof globalThis._VSCODE_CSS_LOAD, 'function');
+		assert.strictEqual(typeof globalThis._LOAD_CSS_WORKER, 'function');
+	});
+});
+`,
+	"vs/base/test/common/css.test": `
+import assert from 'assert';
+globalThis._LOAD_CSS_WORKER?.(new URL('./fixture.css', import.meta.url).pathname);
+suite('css', () => {
+	test('rewritten css loader loaded the stylesheet', () => {
+		const el = document.createElement('div');
+		el.className = 'land-fixture-css';
+		document.body.appendChild(el);
+		assert.strictEqual(getComputedStyle(el).color, 'rgb(1, 2, 3)');
+		el.remove();
+	});
+});
+`,
+	"vs/base/test/common/empty.test": `
+// registers no tests
+export const nothing = 1;
+`,
+	"vs/base/test/common/env.test": `
+import assert from 'assert';
+suite('host env', () => {
+	test('product and package JSON are applied before import', () => {
+		assert.strictEqual(globalThis._VSCODE_PACKAGE_JSON.name, 'land-test-fixture');
+		assert.strictEqual(globalThis._VSCODE_PACKAGE_JSON.version, '1.0.0');
+		assert.strictEqual(globalThis._VSCODE_PRODUCT_JSON.nameShort, 'Land Browser Fixture');
+	});
+});
+`,
+	"vs/base/test/common/fail.test": `
+import assert from 'assert';
+suite('failing suite', () => {
+	test('passes', () => {});
+	test('fails with assertion', () => { assert.strictEqual(1, 2, 'one is not two'); });
+	test('async rejects', async () => { throw new Error('async boom'); });
+});
+`,
 	"vs/base/test/common/pass.test": `
 import assert from 'assert';
 suite('real mocha', () => {
@@ -471,21 +660,17 @@ suite('real mocha', () => {
 	test('this.timeout accepted', async function () { this.timeout(1000); await Promise.resolve(); });
 });
 `,
-	"vs/base/test/browser/domish.test": `
+	"vs/base/test/common/rpc.test": `
 import assert from 'assert';
-suite('browser dom', () => {
-	test('has a document and product safety overrides', () => {
-		assert.strictEqual(typeof document, 'object');
-		assert.throws(() => window.alert('x'), /not supported in tests/);
-		assert.throws(() => window.confirm('x'), /not supported in tests/);
-		assert.throws(() => window.open('x'), /not supported in tests/);
-	});
-	test('upstream renderer timing hook is installed', () => {
-		assert.strictEqual(typeof Mocha.Runner.immediately, 'function');
-	});
-	test('upstream CSS loader hooks exist', () => {
-		assert.strictEqual(typeof globalThis._VSCODE_CSS_LOAD, 'function');
-		assert.strictEqual(typeof globalThis._LOAD_CSS_WORKER, 'function');
+suite('fixture rpc', () => {
+	test('reads, writes, lists and removes files under out root', async () => {
+		const dir = 'vs/base/test/common/__fixtures_tmp__';
+		await __mkdirPInTests(dir);
+		await __writeFileInTests(dir + '/data.txt', 'hello fixture');
+		assert.strictEqual(await __readFileInTests(dir + '/data.txt'), 'hello fixture');
+		const entries = await __readDirInTests(dir);
+		assert.ok(entries.includes('data.txt'));
+		await __unlinkInTests(dir + '/data.txt');
 	});
 });
 `,
@@ -510,43 +695,6 @@ suite('sinon', () => {
 	}));
 });
 `,
-	"vs/base/test/common/env.test": `
-import assert from 'assert';
-suite('host env', () => {
-	test('product and package JSON are applied before import', () => {
-		assert.strictEqual(globalThis._VSCODE_PACKAGE_JSON.name, 'land-test-fixture');
-		assert.strictEqual(globalThis._VSCODE_PACKAGE_JSON.version, '1.0.0');
-		assert.strictEqual(globalThis._VSCODE_PRODUCT_JSON.nameShort, 'Land Browser Fixture');
-	});
-});
-`,
-	"vs/base/test/common/css.test": `
-import assert from 'assert';
-globalThis._LOAD_CSS_WORKER?.(new URL('./fixture.css', import.meta.url).pathname);
-suite('css', () => {
-	test('rewritten css loader loaded the stylesheet', () => {
-		const el = document.createElement('div');
-		el.className = 'land-fixture-css';
-		document.body.appendChild(el);
-		assert.strictEqual(getComputedStyle(el).color, 'rgb(1, 2, 3)');
-		el.remove();
-	});
-});
-`,
-	"vs/base/test/common/rpc.test": `
-import assert from 'assert';
-suite('fixture rpc', () => {
-	test('reads, writes, lists and removes files under out root', async () => {
-		const dir = 'vs/base/test/common/__fixtures_tmp__';
-		await __mkdirPInTests(dir);
-		await __writeFileInTests(dir + '/data.txt', 'hello fixture');
-		assert.strictEqual(await __readFileInTests(dir + '/data.txt'), 'hello fixture');
-		const entries = await __readDirInTests(dir);
-		assert.ok(entries.includes('data.txt'));
-		await __unlinkInTests(dir + '/data.txt');
-	});
-});
-`,
 	"vs/base/test/common/uncaught.test": `
 import assert from 'assert';
 suite('uncaught attribution', () => {
@@ -557,23 +705,11 @@ suite('uncaught attribution', () => {
 	});
 });
 `,
-	"vs/base/test/common/fail.test": `
-import assert from 'assert';
-suite('failing suite', () => {
-	test('passes', () => {});
-	test('fails with assertion', () => { assert.strictEqual(1, 2, 'one is not two'); });
-	test('async rejects', async () => { throw new Error('async boom'); });
-});
-`,
-	"vs/base/test/common/empty.test": `
-// registers no tests
-export const nothing = 1;
+	"vs/base/test/electron-browser/electrononly.test": `
+throw new Error('electron-only module must never be imported in browser lane');
 `,
 	"vs/base/test/node/nodeonly.test": `
 throw new Error('node-only module must never be imported in browser lane');
-`,
-	"vs/base/test/electron-browser/electrononly.test": `
-throw new Error('electron-only module must never be imported in browser lane');
 `,
 };
 
@@ -583,7 +719,9 @@ function makeBrowserFixture(options = {}) {
 		modules: options.modules ?? browserFixtureModules,
 		schema: 2,
 	});
-	fs.mkdirSync(path.join(fixture.vsDir, "base/test/common"), { recursive: true });
+	fs.mkdirSync(path.join(fixture.vsDir, "base/test/common"), {
+		recursive: true,
+	});
 	fs.writeFileSync(
 		path.join(fixture.vsDir, "base/test/common/fixture.css"),
 		".land-fixture-css { color: rgb(1, 2, 3); }\n",
@@ -598,17 +736,26 @@ function makeBrowserFixture(options = {}) {
 
 test(
 	"standalone browser lane runs real Mocha in headless Chromium and emits the shared report",
-	{ skip: !browserPath && "no installed Chromium-family browser (Edge/Chrome/Chromium/Brave)" },
+	{
+		skip:
+			!browserPath &&
+			"no installed Chromium-family browser (Edge/Chrome/Chromium/Brave)",
+	},
 	(t) => {
 		const fixture = makeBrowserFixture();
 		t.after(() => fixture.cleanup());
 
 		const result = runLaneCli(fixture, [
-			"--mode", "standalone",
-			"--out", fixture.vsDir,
-			"--json", fixture.reportPath,
-			"--variant", "Full",
-			"--timeout", "3000",
+			"--mode",
+			"standalone",
+			"--out",
+			fixture.vsDir,
+			"--json",
+			fixture.reportPath,
+			"--variant",
+			"Full",
+			"--timeout",
+			"3000",
 			"--include-tests",
 		]);
 
@@ -620,7 +767,10 @@ test(
 		assert.equal(report.schema, "land.test.report.v1");
 		assert.equal(report.lane, "browser");
 		assert.equal(report.variant, "Full");
-		assert.deepEqual(report.package, { name: "land-test-fixture", version: "1.0.0" });
+		assert.deepEqual(report.package, {
+			name: "land-test-fixture",
+			version: "1.0.0",
+		});
 		assert.equal(report.manifest.schema, 2);
 		assert.equal(report.manifest.moduleCount, browserFixtureModules.length);
 		assert.equal(report.ok, false);
@@ -634,27 +784,49 @@ test(
 		assert.equal(pass.failed, 0);
 		assert.equal(pass.tests.length, 7);
 
-		assert.equal(modules.get("vs/base/test/browser/domish.test").state, "passed");
+		assert.equal(
+			modules.get("vs/base/test/browser/domish.test").state,
+			"passed",
+		);
 		assert.equal(modules.get("vs/base/test/common/domish.test"), undefined);
 
 		const sinonEntry = modules.get("vs/base/test/common/sinon.test");
-		assert.equal(sinonEntry.state, "passed", JSON.stringify(sinonEntry.failures));
+		assert.equal(
+			sinonEntry.state,
+			"passed",
+			JSON.stringify(sinonEntry.failures),
+		);
 		assert.equal(sinonEntry.passed, 2);
 
-		assert.equal(modules.get("vs/base/test/common/env.test").state, "passed");
-		assert.equal(modules.get("vs/base/test/common/css.test").state, "passed");
-		assert.equal(modules.get("vs/base/test/common/rpc.test").state, "passed");
+		assert.equal(
+			modules.get("vs/base/test/common/env.test").state,
+			"passed",
+		);
+		assert.equal(
+			modules.get("vs/base/test/common/css.test").state,
+			"passed",
+		);
+		assert.equal(
+			modules.get("vs/base/test/common/rpc.test").state,
+			"passed",
+		);
 
 		const uncaught = modules.get("vs/base/test/common/uncaught.test");
 		assert.equal(uncaught.state, "failed");
 		assert.equal(uncaught.failed, 1);
-		assert.match(uncaught.failures.map((failure) => failure.message).join("\n"), /late uncaught boom/);
+		assert.match(
+			uncaught.failures.map((failure) => failure.message).join("\n"),
+			/late uncaught boom/,
+		);
 
 		const failing = modules.get("vs/base/test/common/fail.test");
 		assert.equal(failing.state, "failed");
 		assert.equal(failing.passed, 1);
 		assert.equal(failing.failed, 2);
-		assert.match(failing.failures.map((failure) => failure.message).join("\n"), /one is not two/);
+		assert.match(
+			failing.failures.map((failure) => failure.message).join("\n"),
+			/one is not two/,
+		);
 
 		const empty = modules.get("vs/base/test/common/empty.test");
 		assert.equal(empty.state, "empty");
@@ -688,14 +860,22 @@ test(
 			process.execPath,
 			[
 				path.join(REPO_ROOT, "Script", "Test", "run.mjs"),
-				"--lane", "browser",
-				"--out", fixture.vsDir,
-				"--module", "vs/base/test/common/pass.test",
-				"--grep", "/SYNC PASSES|this\\.skip/i",
-				"--timeout", "2000",
-				"--json", fixture.reportPath,
-				"--variant", "Full",
-				"--reporter", "none",
+				"--lane",
+				"browser",
+				"--out",
+				fixture.vsDir,
+				"--module",
+				"vs/base/test/common/pass.test",
+				"--grep",
+				"/SYNC PASSES|this\\.skip/i",
+				"--timeout",
+				"2000",
+				"--json",
+				fixture.reportPath,
+				"--variant",
+				"Full",
+				"--reporter",
+				"none",
 			],
 			{ cwd: REPO_ROOT, encoding: "utf8", timeout: 180_000 },
 		);
@@ -724,8 +904,12 @@ test(
 	async (t) => {
 		const fixture = makeBrowserFixture({
 			modules: [
-				mod("vs/base/test/common/pass.test", "common", { host: host(true, { node: true }) }),
-				mod("vs/base/test/common/parent-env.test", "common", { host: host(true, { node: true }) }),
+				mod("vs/base/test/common/pass.test", "common", {
+					host: host(true, { node: true }),
+				}),
+				mod("vs/base/test/common/parent-env.test", "common", {
+					host: host(true, { node: true }),
+				}),
 			],
 		});
 		t.after(() => fixture.cleanup());
@@ -743,11 +927,35 @@ suite('parent env', () => {
 `,
 		);
 		// Rewrite the manifest module list to include the parent-env module.
-		const manifestPath = path.join(fixture.vsDir, "land-test", "manifest.json");
+		const manifestPath = path.join(
+			fixture.vsDir,
+			"land-test",
+			"manifest.json",
+		);
 		const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 		manifest.modules = [
-			{ host: { browser: true, electron: true, electronOnly: false, node: true }, kind: "test", layer: "common", module: "vs/base/test/common/pass.test" },
-			{ host: { browser: true, electron: true, electronOnly: false, node: true }, kind: "test", layer: "common", module: "vs/base/test/common/parent-env.test" },
+			{
+				host: {
+					browser: true,
+					electron: true,
+					electronOnly: false,
+					node: true,
+				},
+				kind: "test",
+				layer: "common",
+				module: "vs/base/test/common/pass.test",
+			},
+			{
+				host: {
+					browser: true,
+					electron: true,
+					electronOnly: false,
+					node: true,
+				},
+				kind: "test",
+				layer: "common",
+				module: "vs/base/test/common/parent-env.test",
+			},
 		];
 		fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
 		fs.writeFileSync(
@@ -799,11 +1007,15 @@ suite('parent env', () => {
 		assert.equal(ready, true, "bridge host page did not load bridge.js");
 
 		const evaluate = async (expression) => {
-			const response = await session.send("Runtime.evaluate", {
-				awaitPromise: true,
-				expression,
-				returnByValue: true,
-			}, 60_000);
+			const response = await session.send(
+				"Runtime.evaluate",
+				{
+					awaitPromise: true,
+					expression,
+					returnByValue: true,
+				},
+				60_000,
+			);
 			if (response.exceptionDetails) {
 				throw new Error(
 					response.exceptionDetails.exception?.description ??
@@ -813,14 +1025,20 @@ suite('parent env', () => {
 			return response.result?.value;
 		};
 
-		const inventory = await evaluate("globalThis.__LAND_TEST__.inventory()");
+		const inventory = await evaluate(
+			"globalThis.__LAND_TEST__.inventory()",
+		);
 		assert.equal(inventory.schema, 2);
 		assert.equal(inventory.modules.length, 2);
 
 		const parentReport = await evaluate(
 			"globalThis.__LAND_TEST__.run('vs/base/test/common/parent-env.test', { timeout_ms: 20000 })",
 		);
-		assert.equal(parentReport.state, "passed", parentReport.error ?? JSON.stringify(parentReport.failures));
+		assert.equal(
+			parentReport.state,
+			"passed",
+			parentReport.error ?? JSON.stringify(parentReport.failures),
+		);
 		assert.equal(parentReport.host, "workbench-iframe");
 		assert.equal(parentReport.passed, 1);
 
@@ -836,7 +1054,9 @@ suite('parent env', () => {
 		assert.equal(last.module, "vs/base/test/common/pass.test");
 		assert.equal(last.state, "passed");
 
-		const bad = await evaluate("globalThis.__LAND_TEST__.run('../etc/passwd')");
+		const bad = await evaluate(
+			"globalThis.__LAND_TEST__.run('../etc/passwd')",
+		);
 		assert.equal(bad.state, "errored");
 		assert.match(bad.error, /invalid module id/);
 	},
@@ -845,11 +1065,18 @@ suite('parent env', () => {
 test("staging is opt-in: missing harness yields a clear lane error, no files copied", async () => {
 	const fixture = makeFixture({
 		files: browserFixtureFiles,
-		modules: [mod("vs/base/test/common/pass.test", "common", { host: host(true) })],
+		modules: [
+			mod("vs/base/test/common/pass.test", "common", {
+				host: host(true),
+			}),
+		],
 		schema: 2,
 	});
 	try {
-		assert.equal(fs.existsSync(path.join(fixture.vsDir, "land-test", "vendor")), false);
+		assert.equal(
+			fs.existsSync(path.join(fixture.vsDir, "land-test", "vendor")),
+			false,
+		);
 		const result = await runBrowserLane({
 			env: {},
 			out: fixture.vsDir,
@@ -860,7 +1087,10 @@ test("staging is opt-in: missing harness yields a clear lane error, no files cop
 		const entry = result.report.modules[0];
 		assert.equal(entry.state, "error");
 		assert.match(entry.failures[0].message, /harness is not staged/);
-		assert.equal(fs.existsSync(path.join(fixture.vsDir, "land-test", "vendor")), false);
+		assert.equal(
+			fs.existsSync(path.join(fixture.vsDir, "land-test", "vendor")),
+			false,
+		);
 	} finally {
 		fixture.cleanup();
 	}
@@ -873,7 +1103,10 @@ test("harness file list covers every staged asset and excludes docs/self-tests",
 	assert.equal(HARNESS_FILES.includes("selftest.mjs"), false);
 	const fixture = makeFixture({ modules: [] });
 	try {
-		assert.equal(missingHarnessFiles(fixture.vsDir).length, HARNESS_FILES.length);
+		assert.equal(
+			missingHarnessFiles(fixture.vsDir).length,
+			HARNESS_FILES.length,
+		);
 		const copied = stageHarness(fixture.vsDir);
 		assert.deepEqual(copied, [...HARNESS_FILES]);
 		assert.deepEqual(missingHarnessFiles(fixture.vsDir), []);

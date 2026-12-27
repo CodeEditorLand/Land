@@ -133,7 +133,9 @@ export class ReplClient {
 					this.pending = null;
 					clearTimeout(pending.timer);
 					pending.reject(
-						new Error(`DebugREPL connection error: ${error.message}`),
+						new Error(
+							`DebugREPL connection error: ${error.message}`,
+						),
 					);
 				}
 			});
@@ -191,7 +193,9 @@ export class ReplClient {
 			} catch (error) {
 				this.pending = null;
 				clearTimeout(timer);
-				reject(error instanceof Error ? error : new Error(String(error)));
+				reject(
+					error instanceof Error ? error : new Error(String(error)),
+				);
 			}
 		});
 	}
@@ -238,14 +242,15 @@ export function parseReplReply(reply) {
 		try {
 			const payload = JSON.parse(body);
 
-			if (payload && typeof payload === "object" && !Array.isArray(payload)) {
+			if (
+				payload &&
+				typeof payload === "object" &&
+				!Array.isArray(payload)
+			) {
 				return {
 					ok: true,
 					payload,
-					value:
-						"value" in payload
-							? payload.value
-							: payload,
+					value: "value" in payload ? payload.value : payload,
 				};
 			}
 

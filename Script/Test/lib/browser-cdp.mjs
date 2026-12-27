@@ -51,7 +51,10 @@ function sleep(ms) {
  * @param {string} [platform]
  * @returns {string[]}
  */
-export function browserCandidates(env = process.env, platform = process.platform) {
+export function browserCandidates(
+	env = process.env,
+	platform = process.platform,
+) {
 	/** @type {string[]} */
 	const candidates = [];
 	const push = (...paths) => {
@@ -62,11 +65,7 @@ export function browserCandidates(env = process.env, platform = process.platform
 		}
 	};
 
-	for (const variable of [
-		"LAND_TEST_BROWSER",
-		"CHROME_PATH",
-		"EDGE_PATH",
-	]) {
+	for (const variable of ["LAND_TEST_BROWSER", "CHROME_PATH", "EDGE_PATH"]) {
 		const value = env[variable];
 
 		if (typeof value === "string" && value.trim().length > 0) {
@@ -81,19 +80,85 @@ export function browserCandidates(env = process.env, platform = process.platform
 		const localAppData = env.LOCALAPPDATA ?? "";
 
 		push(
-			path.join(programFilesX86, "Microsoft", "Edge", "Application", "msedge.exe"),
-			path.join(programFiles, "Microsoft", "Edge", "Application", "msedge.exe"),
-			path.join(localAppData, "Microsoft", "Edge", "Application", "msedge.exe"),
-			path.join(programFiles, "Google", "Chrome", "Application", "chrome.exe"),
-			path.join(programFilesX86, "Google", "Chrome", "Application", "chrome.exe"),
-			path.join(localAppData, "Google", "Chrome", "Application", "chrome.exe"),
+			path.join(
+				programFilesX86,
+				"Microsoft",
+				"Edge",
+				"Application",
+				"msedge.exe",
+			),
+			path.join(
+				programFiles,
+				"Microsoft",
+				"Edge",
+				"Application",
+				"msedge.exe",
+			),
+			path.join(
+				localAppData,
+				"Microsoft",
+				"Edge",
+				"Application",
+				"msedge.exe",
+			),
+			path.join(
+				programFiles,
+				"Google",
+				"Chrome",
+				"Application",
+				"chrome.exe",
+			),
+			path.join(
+				programFilesX86,
+				"Google",
+				"Chrome",
+				"Application",
+				"chrome.exe",
+			),
+			path.join(
+				localAppData,
+				"Google",
+				"Chrome",
+				"Application",
+				"chrome.exe",
+			),
 			path.join(programFiles, "Chromium", "Application", "chrome.exe"),
 			path.join(programFilesX86, "Chromium", "Application", "chrome.exe"),
-			path.join(programFiles, "BraveSoftware", "Brave-Browser", "Application", "brave.exe"),
-			path.join(programFiles, "BraveSoftware", "Brave-Browser-Nightly", "Application", "brave.exe"),
-			path.join(programFilesX86, "BraveSoftware", "Brave-Browser", "Application", "brave.exe"),
-			path.join(localAppData, "BraveSoftware", "Brave-Browser", "Application", "brave.exe"),
-			path.join(localAppData, "BraveSoftware", "Brave-Browser-Nightly", "Application", "brave.exe"),
+			path.join(
+				programFiles,
+				"BraveSoftware",
+				"Brave-Browser",
+				"Application",
+				"brave.exe",
+			),
+			path.join(
+				programFiles,
+				"BraveSoftware",
+				"Brave-Browser-Nightly",
+				"Application",
+				"brave.exe",
+			),
+			path.join(
+				programFilesX86,
+				"BraveSoftware",
+				"Brave-Browser",
+				"Application",
+				"brave.exe",
+			),
+			path.join(
+				localAppData,
+				"BraveSoftware",
+				"Brave-Browser",
+				"Application",
+				"brave.exe",
+			),
+			path.join(
+				localAppData,
+				"BraveSoftware",
+				"Brave-Browser-Nightly",
+				"Application",
+				"brave.exe",
+			),
 		);
 	} else if (platform === "darwin") {
 		push(
@@ -262,7 +327,9 @@ class CdpConnection {
 
 				if (!opened) {
 					reject(
-						new Error(`browser CDP connection to ${url} closed before opening`),
+						new Error(
+							`browser CDP connection to ${url} closed before opening`,
+						),
 					);
 				}
 			});
@@ -270,7 +337,9 @@ class CdpConnection {
 			socket.addEventListener("error", () => {
 				if (!opened) {
 					clearTimeout(timer);
-					reject(new Error(`cannot connect to browser CDP at ${url}`));
+					reject(
+						new Error(`cannot connect to browser CDP at ${url}`),
+					);
 				}
 			});
 		});
@@ -284,7 +353,9 @@ class CdpConnection {
 	 */
 	send(method, params = {}, timeoutMs = 30000) {
 		if (this.closed) {
-			return Promise.reject(new Error("browser CDP connection is closed"));
+			return Promise.reject(
+				new Error("browser CDP connection is closed"),
+			);
 		}
 
 		const id = this.nextId++;
@@ -293,9 +364,7 @@ class CdpConnection {
 			const timer = setTimeout(() => {
 				this.pending.delete(id);
 				reject(
-					new Error(
-						`CDP ${method} timed out after ${timeoutMs}ms`,
-					),
+					new Error(`CDP ${method} timed out after ${timeoutMs}ms`),
 				);
 			}, timeoutMs);
 
@@ -306,7 +375,9 @@ class CdpConnection {
 			} catch (error) {
 				this.pending.delete(id);
 				clearTimeout(timer);
-				reject(error instanceof Error ? error : new Error(String(error)));
+				reject(
+					error instanceof Error ? error : new Error(String(error)),
+				);
 			}
 		});
 	}
@@ -343,7 +414,9 @@ export async function launchHeadlessBrowser(options) {
 		throw new Error(`browser executable not found: ${browserPath}`);
 	}
 
-	const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), "land-test-browser-"));
+	const profileDir = fs.mkdtempSync(
+		path.join(os.tmpdir(), "land-test-browser-"),
+	);
 	const args = [
 		"--headless=new",
 		"--disable-gpu",
@@ -516,11 +589,10 @@ export async function launchHeadlessBrowser(options) {
 
 		if (child.exitCode === null && process.platform === "win32") {
 			try {
-				spawnSync(
-					"taskkill",
-					["/PID", String(child.pid), "/T", "/F"],
-					{ stdio: "ignore", windowsHide: true },
-				);
+				spawnSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], {
+					stdio: "ignore",
+					windowsHide: true,
+				});
 			} catch {
 				// ignore
 			}
@@ -559,7 +631,9 @@ export async function navigateHarness(session, url, timeoutMs = 15000) {
 	const navigation = await session.send("Page.navigate", { url }, timeoutMs);
 
 	if (navigation.errorText) {
-		throw new Error(`browser navigation to ${url} failed: ${navigation.errorText}`);
+		throw new Error(
+			`browser navigation to ${url} failed: ${navigation.errorText}`,
+		);
 	}
 
 	const deadline = Date.now() + timeoutMs;
@@ -585,7 +659,8 @@ export async function navigateHarness(session, url, timeoutMs = 15000) {
 			}
 		} catch (error) {
 			// "Execution context was destroyed" during navigation is expected.
-			const message = error instanceof Error ? error.message : String(error);
+			const message =
+				error instanceof Error ? error.message : String(error);
 
 			if (
 				!/context|navigat|Cannot find|detached/i.test(message) &&

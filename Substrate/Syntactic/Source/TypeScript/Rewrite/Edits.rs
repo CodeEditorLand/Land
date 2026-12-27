@@ -20,6 +20,7 @@ impl<'a> Struct<'a> {
 	/// Returns `Fault::Refusal` when the span is invalid for this source.
 	pub fn Replace(
 		&mut self,
+
 		Span:Span,
 
 		Replacement:impl Into<String>,
@@ -54,7 +55,9 @@ impl<'a> Struct<'a> {
 	/// a UTF-8 code point.
 	pub fn Insert(
 		&mut self,
+
 		At:usize,
+
 		Text:impl Into<String>,
 	) -> Result<(), Fault> {
 		let Item =

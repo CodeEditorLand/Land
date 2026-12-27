@@ -26,10 +26,15 @@ pub fn One(Each:&oxc_diagnostics::OxcDiagnostic) -> Diagnostic {
 
 	Diagnostic {
 		Message:Each.message.to_string(),
+
 		Severity:format!("{:?}", Each.severity).to_lowercase(),
+
 		Code:Each.code.is_some().then(|| Each.code.to_string()),
+
 		Start,
+
 		End,
+
 		Help:Each.help.as_ref().map(|Each| Each.to_string()),
 	}
 }

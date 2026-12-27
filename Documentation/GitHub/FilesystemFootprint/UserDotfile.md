@@ -36,7 +36,8 @@
 
 # **User Dotfile** 🏞️
 
-The `~/.fiddee/` tree, [`Land`][Land] 🏞️'s primary product-owned filesystem domain.
+The `~/.fiddee/` tree, [`Land`][Land] 🏞️'s primary product-owned filesystem
+domain.
 
 [Back to Filesystem Footprint index](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint.md)
 
@@ -70,7 +71,7 @@ The `~/.fiddee/` tree, [`Land`][Land] 🏞️'s primary product-owned filesyst
 | Source of truth                   | File                                                                                                   |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | `Rust`, [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/FiddeeRoot.rs`    |
-| Constant                          | `FiddeeRoot::Name::Const = ".fiddee"`                                                                     |
+| Constant                          | `FiddeeRoot::Name::Const = ".fiddee"`                                                                  |
 | Product identity                  | `ProductDataFolderName = ".fiddee"` (identity string; the path atom above is the filesystem authority) |
 
 ```mermaid
@@ -89,8 +90,8 @@ graph LR
 
 The dotfile root resolves to the user's home directory with `.fiddee` appended.
 
-| OS      | Resolves to                                            |
-| ------- | ------------------------------------------------------ |
+| OS      | Resolves to                                                  |
+| ------- | ------------------------------------------------------------ |
 | macOS   | `$HOME/.fiddee/`, that is `/Users/<user>/.fiddee/`           |
 | Linux   | `$HOME/.fiddee/`, that is `/home/<user>/.fiddee/`            |
 | Windows | `%USERPROFILE%\.fiddee\`, that is `C:\Users\<user>\.fiddee\` |
@@ -107,8 +108,8 @@ Fallback order:
 
 ## Sub-Directory Map 🗂️
 
-| Path                                        | Producer                                                                                                                                                                                             | Purpose                                                                                                         |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Path                                           | Producer                                                                                                                                                                                             | Purpose                                                                                                         |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `.fiddee/extensions/<publisher>.<name>-<ver>/` | `Element/Mountain/Configuration/Source/ExtensionManagement/VSIXInstaller/Install/InstallVSIX.rs`                                                                                                     | Primary user-extension root. VSIX archive extraction target. Sets executable bits through `HealExecutableBits`. |
 | `.fiddee/cache/extensions/`                    | `Element/Mountain/Configuration/Source/ExtensionManagement/Gallery/Api/Download/Download.rs`                                                                                                         | Downloaded VSIX cache for gallery installs.                                                                     |
 | `.fiddee/extensions.metadata.json`             | `Element/Mountain/Configuration/Source/ExtensionManagement/Enablement/Metadata/Store/Path.rs`                                                                                                        | Extension enablement metadata keyed by extension identifier.                                                    |
@@ -130,7 +131,7 @@ moving the storage trees.
 
 | Variable | Effect                                                                                       | Default                         |
 | -------- | -------------------------------------------------------------------------------------------- | ------------------------------- |
-| `Lodge`  | Replaces the user-extensions root (`FiddeeRoot()/extensions`).                               | `~/.fiddee/extensions`             |
+| `Lodge`  | Replaces the user-extensions root (`FiddeeRoot()/extensions`).                               | `~/.fiddee/extensions`          |
 | `Extend` | Adds extra extension scan paths, `:`-separated on POSIX and `;`-separated on Windows.        | unset                           |
 | `Probe`  | Adds one development extensions root.                                                        | unset                           |
 | `Ship`   | Replaces the built-in extension source directory.                                            | executable-relative probe chain |
@@ -179,8 +180,8 @@ Some user roots are scanned but never written by the runtime.
 
 - `ScanPathConfigure` adds `~/.land/extensions/` when that directory exists.
 - `IsUserExtensionScanPath` recognises it as a user scan path.
-- **Read-only:** new VSIX installs land under `~/.fiddee/extensions/`, never in the
-  compatibility roots.
+- **Read-only:** new VSIX installs land under `~/.fiddee/extensions/`, never in
+  the compatibility roots.
 - [`Rest`][Rest] ⛱️'s build-time manifest derivation also reads `~/.land`,
   `~/.fiddee`, and `~/.vscode` user roots to collect extension manifests.
 - Existing installs in `~/.land/extensions/` are still scanned and activated
@@ -216,8 +217,8 @@ Retirement plan, deferred: a one-shot migration that moves
   `.fiddee/extensions.metadata.json`.
 - **Secrets:** secret values go to the OS keyring; key names are recorded in
   `.fiddee/secrets.keys.json`.
-- **Sync snapshot:** `PushUserData` writes `.fiddee/sync/userdata.json` through a
-  staging file and rename.
+- **Sync snapshot:** `PushUserData` writes `.fiddee/sync/userdata.json` through
+  a staging file and rename.
 
 ---
 
