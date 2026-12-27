@@ -428,7 +428,7 @@ end-to-end:
   language-feature RPC methods, and rolled the `dev_log!` macro across 170 files
   so every `IPC` arm tags into a tag-filterable stream.
 
-- **`Cocoon.`** We split `GRPCServerService` into 7 dedicated handlers and the
+- **`Cocoon.`** We split `gRPCServerService` into 7 dedicated handlers and the
   `vscode` API shim into 10 namespaces:
 
     - `Window`
@@ -526,7 +526,7 @@ We took these from "renders empty" to "fully working" inside this sprint window:
 The deferral logic now lives in
 [`Source/Services/Dual/Track.ts`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Services/Dual/Track.ts),
 and the heuristic Proxy in
-[`Source/Services/Handler/VscodeAPI/Wrap/Namespace/With/Heuristics.ts`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Services/Handler/VscodeAPI/Wrap/Namespace/With/Heuristics.ts).
+[`Source/Services/Handler/VSCodeAPI/Wrap/Namespace/With/Heuristics.ts`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Services/Handler/VSCodeAPI/Wrap/Namespace/With/Heuristics.ts).
 
 ```ts
 export const IsRustDeferralEnabled = (Method: string): boolean => {

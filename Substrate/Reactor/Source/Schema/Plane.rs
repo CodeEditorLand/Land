@@ -78,13 +78,13 @@ impl Plane {
 	/// Map a report label or Rest fact label to a plane.
 	pub fn From_Label(Label:&str) -> Self {
 		match Label {
-			"VSCodeAPI" | "VscodeApi" | "vscode-api" => Self::VSCodeAPI,
+			"VSCodeAPI" | "vscode-api" => Self::VSCodeAPI,
 
 			"RendererMain" | "renderer-main" => Self::RendererMain,
 
 			"RendererExtHost" | "renderer-ext-host" => Self::RendererExtHost,
 
-			"ExtHostRPC" | "ExtHostRpc" | "ext-host-rpc" => Self::ExtHostRPC,
+			"ExtHostRPC" | "ext-host-rpc" => Self::ExtHostRPC,
 
 			"Wind" | "wind" => Self::Wind,
 
