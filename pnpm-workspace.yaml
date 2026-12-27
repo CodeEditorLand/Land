@@ -31,6 +31,16 @@ overrides:
     # for it; pin the one published version so a fresh install resolves.
     "@emmetio/stream-reader-utils": "0.1.0"
 
+# `@vscode/extension-telemetry@0.9.9` requires
+# `@microsoft/applicationinsights-common` at run time without declaring it in
+# its published manifest. Mirror the pinned upstream editor's
+# `packageExtensions` so pnpm resolves and locks the same edge as the editor
+# checkout instead of leaving the package as an unreferenced store entry.
+packageExtensions:
+    "@vscode/extension-telemetry":
+        dependencies:
+            "@microsoft/applicationinsights-common": "3.4.8"
+
 linkWorkspacePackages: deep
 preferWorkspacePackages: true
 
