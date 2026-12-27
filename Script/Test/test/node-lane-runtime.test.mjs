@@ -274,11 +274,17 @@ test("fixture root: curated test-runtime fixtures overlay the upstream src scrat
 	}
 });
 
-test("fixture root: node_modules merges product packages and test-runtime packages at package level without replacing scopes", (t) => {
+test("fixture root: node_modules merges product and test-runtime packages, runtime overrides same-name packages, scopes are preserved", (t) => {
 	const fixture = makeFixture({ modules: [] });
 	t.after(() => fixture.cleanup());
 
 	writeFile(fixture.root, "node_modules/product-only/index.js", "export default 'product';\n");
+	writeFile(
+		fixture.root,
+		"node_modules/jschardet/package.json",
+		JSON.stringify({ name: "jschardet", version: "4.1.0" }),
+	);
+	writeFile(fixture.root, "node_modules/jschardet/index.js", "export default 'product-jschardet-4.1.0';\n");
 	writeFile(
 		fixture.root,
 		"node_modules/@vscode/copilot-api/package.json",
@@ -287,10 +293,22 @@ test("fixture root: node_modules merges product packages and test-runtime packag
 	writeFile(fixture.root, "node_modules/@vscode/copilot-api/index.js", "export default 'copilot-api';\n");
 	writeFile(
 		fixture.root,
-		"test-runtime/node_modules/@vscode/diff/package.json",
-		JSON.stringify({ name: "@vscode/diff", version: "0.0.2-0" }),
+		"node_modules/@vscode/diff/package.json",
+		JSON.stringify({ name: "@vscode/diff", version: "0.0.1-product" }),
 	);
-	writeFile(fixture.root, "test-runtime/node_modules/@vscode/diff/dist/index.js", "export default 'diff';\n");
+	writeFile(fixture.root, "node_modules/@vscode/diff/dist/index.js", "export default 'product-diff';\n");
+	writeFile(
+		fixture.root,
+		"test-runtime/node_modules/@vscode/diff/package.json",
+		JSON.stringify({ name: "@vscode/diff", version: "0.0.2-184" }),
+	);
+	writeFile(fixture.root, "test-runtime/node_modules/@vscode/diff/dist/index.js", "export default 'runtime-diff';\n");
+	writeFile(
+		fixture.root,
+		"test-runtime/node_modules/jschardet/package.json",
+		JSON.stringify({ name: "jschardet", version: "3.1.4" }),
+	);
+	writeFile(fixture.root, "test-runtime/node_modules/jschardet/index.js", "export default 'runtime-jschardet-3.1.4';\n");
 	writeFile(fixture.root, "test-runtime/node_modules/runtime-only/index.js", "export default 'runtime';\n");
 	writeFile(
 		fixture.root,
@@ -301,7 +319,7 @@ test("fixture root: node_modules merges product packages and test-runtime packag
 			fixtures: { root: "src", files: [] },
 			modules: {
 				root: "test-runtime/node_modules",
-				entries: ["@vscode/diff", "runtime-only"],
+				entries: ["@vscode/diff", "jschardet", "runtime-only"],
 				packages: [],
 			},
 			unavailable: {},
@@ -322,10 +340,34 @@ test("fixture root: node_modules merges product packages and test-runtime packag
 	assert.ok(fs.existsSync(path.join(vscodeScope, "copilot-api", "index.js")));
 	assert.equal(
 		fs.readFileSync(path.join(vscodeScope, "diff", "dist", "index.js"), "utf8"),
-		"export default 'diff';\n",
+		"export default 'runtime-diff';\n",
+		"runtime @vscode/diff must override the product package in the same scope",
+	);
+	assert.equal(
+		JSON.parse(fs.readFileSync(path.join(vscodeScope, "diff", "package.json"), "utf8")).version,
+		"0.0.2-184",
+	);
+	assert.equal(
+		fs.readFileSync(path.join(nodeModules, "jschardet", "index.js"), "utf8"),
+		"export default 'runtime-jschardet-3.1.4';\n",
+		"runtime jschardet 3.1.4 must override the product-staged 4.1.0",
+	);
+	assert.equal(
+		JSON.parse(fs.readFileSync(path.join(nodeModules, "jschardet", "package.json"), "utf8")).version,
+		"3.1.4",
 	);
 	assert.ok(fs.existsSync(path.join(nodeModules, "product-only", "index.js")));
 	assert.ok(fs.existsSync(path.join(nodeModules, "runtime-only", "index.js")));
+	// Replacing the fixture-root link must never delete the staged product
+	// package it overrode.
+	assert.equal(
+		JSON.parse(fs.readFileSync(path.join(fixture.root, "node_modules", "jschardet", "package.json"), "utf8")).version,
+		"4.1.0",
+	);
+	assert.equal(
+		fs.readFileSync(path.join(fixture.root, "node_modules", "@vscode", "diff", "dist", "index.js"), "utf8"),
+		"export default 'product-diff';\n",
+	);
 });
 
 test("node lane: bare ESM and CJS imports from real staged out paths fall back to test-runtime/node_modules", async (t) => {
@@ -379,6 +421,91 @@ suite("runtime resolver", () => {
 				main: "index.cjs",
 			}),
 			"runtime-cjs-pkg/index.cjs": 'module.exports = { value: "cjs-ok" };\n',
+		},
+	});
+	t.after(() => fixture.cleanup());
+
+	const result = await runNodeLane({
+		cwd: process.cwd(),
+		grep: null,
+		includeTests: false,
+		modules: [],
+		out: fixture.outDir,
+		repoRoot: REPO_ROOT,
+		reporter: "none",
+		timeout: 5000,
+		variant: null,
+	});
+
+	assert.equal(
+		result.exitCode,
+		0,
+		JSON.stringify({
+			errors: result.report.errors,
+			failures: result.report.modules[0]?.failures,
+		}),
+	);
+	assert.equal(result.report.ok, true);
+	assert.equal(result.report.totals.passed, 1);
+	assert.equal(result.report.totals.failed, 0);
+	assert.equal(result.report.modules[0].state, "passed");
+	assert.deepEqual(result.report.errors, []);
+});
+
+test("node lane: a CJS product package under staged node_modules resolves its test-runtime dependency", async (t) => {
+	const fixture = makeUpstreamFixture({
+		files: {
+			"base/test/common/productCjsParent.test.js": `import assert from "node:assert/strict";
+import productValue from "product-cjs-parent";
+import productEsmValue from "product-esm-parent";
+
+suite("product package runtime deps", () => {
+	test("CJS and ESM product packages under staged node_modules resolve test-runtime deps", () => {
+		assert.equal(productValue, "cjs-parent-ok:runtime-cjs-dep-ok");
+		assert.equal(productEsmValue, "esm-parent-ok:runtime-esm-dep-ok");
+	});
+});
+`,
+		},
+		modules: [
+			{
+				module: "vs/base/test/common/productCjsParent.test",
+				layer: "common",
+				kind: "test",
+				runtime: { available: true },
+			},
+		],
+		productModules: {
+			"product-cjs-parent/package.json": JSON.stringify({
+				name: "product-cjs-parent",
+				version: "1.0.0",
+				main: "index.cjs",
+			}),
+			"product-cjs-parent/index.cjs":
+				'const dep = require("runtime-cjs-dep"); module.exports = `cjs-parent-ok:${dep.value}`;\n',
+			"product-esm-parent/package.json": JSON.stringify({
+				name: "product-esm-parent",
+				version: "1.0.0",
+				type: "module",
+				exports: "./index.js",
+			}),
+			"product-esm-parent/index.js":
+				'import dep from "runtime-esm-dep"; export default `esm-parent-ok:${dep.value}`;\n',
+		},
+		runtimeModules: {
+			"runtime-cjs-dep/package.json": JSON.stringify({
+				name: "runtime-cjs-dep",
+				version: "1.0.0",
+				main: "index.cjs",
+			}),
+			"runtime-cjs-dep/index.cjs": 'module.exports = { value: "runtime-cjs-dep-ok" };\n',
+			"runtime-esm-dep/package.json": JSON.stringify({
+				name: "runtime-esm-dep",
+				version: "1.0.0",
+				type: "module",
+				exports: "./index.js",
+			}),
+			"runtime-esm-dep/index.js": 'export default { value: "runtime-esm-dep-ok" };\n',
 		},
 	});
 	t.after(() => fixture.cleanup());

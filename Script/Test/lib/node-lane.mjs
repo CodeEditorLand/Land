@@ -521,10 +521,12 @@ function overlayRuntimeFixtures(
  * staged packages with the test-runtime packages at package level. Scope
  * directories (`@vscode`, `@microsoft`, ...) are never replaced wholesale, so
  * a test-runtime package can join a scope that already holds product packages.
- * Product packages win on a same-name collision; the runtime only fills gaps.
+ * Test-runtime packages override same-name product packages (for example
+ * `jschardet` 3.1.4 over a product-staged 4.1.0); product packages that are
+ * not overridden stay available.
  *
  * @param {{ destination: string, productDir?: string | null, runtimeDir?: string | null, runtimeEntries?: string[] }} options
- * @returns {{ linked: string[], skipped: string[] }}
+ * @returns {{ linked: string[], replaced: string[], skipped: string[] }}
  */
 export function mergeFixtureNodeModules({
 	destination,
@@ -533,26 +535,42 @@ export function mergeFixtureNodeModules({
 	runtimeEntries,
 }) {
 	const linked = [];
+	const replaced = [];
 	const skipped = [];
 	fs.mkdirSync(destination, { recursive: true });
 
-	/** @param {string} source @param {string} target @param {string} label */
-	const linkPackage = (source, target, label) => {
+	/**
+	 * @param {string} source
+	 * @param {string} target
+	 * @param {string} label
+	 * @param {boolean} [override]
+	 */
+	const linkPackage = (source, target, label, override = false) => {
 		if (!fs.existsSync(source)) {
 			return;
 		}
 
 		if (fs.existsSync(target)) {
-			skipped.push(label);
-			return;
+			if (!override) {
+				skipped.push(label);
+				return;
+			}
+
+			// The target is a package-level link/junction (never a scope
+			// directory); replace only this package so the rest of the scope
+			// and all other product packages remain linked.
+			fs.rmSync(target, { force: true, recursive: true });
+			replaced.push(label);
 		}
 
 		linkDirectory(source, target);
-		linked.push(label);
+		if (!replaced.includes(label)) {
+			linked.push(label);
+		}
 	};
 
-	/** @param {string | null | undefined} sourceDir */
-	const addDirectory = (sourceDir) => {
+	/** @param {string | null | undefined} sourceDir @param {boolean} [override] */
+	const addDirectory = (sourceDir, override = false) => {
 		if (!sourceDir || !fs.existsSync(sourceDir)) {
 			return;
 		}
@@ -581,10 +599,11 @@ export function mergeFixtureNodeModules({
 						path.join(from, child.name),
 						path.join(to, child.name),
 						`${entry.name}/${child.name}`,
+						override,
 					);
 				}
 			} else {
-				linkPackage(from, to, entry.name);
+				linkPackage(from, to, entry.name, override);
 			}
 		}
 	};
@@ -616,6 +635,7 @@ export function mergeFixtureNodeModules({
 					path.join(runtimeDir ?? "", segments[0]),
 					path.join(destination, segments[0]),
 					segments[0],
+					true,
 				);
 			} else if (segments.length === 2 && segments[0].startsWith("@")) {
 				const scopeDir = path.join(destination, segments[0]);
@@ -624,28 +644,34 @@ export function mergeFixtureNodeModules({
 					path.join(runtimeDir ?? "", segments[0], segments[1]),
 					path.join(scopeDir, segments[1]),
 					`${segments[0]}/${segments[1]}`,
+					true,
 				);
 			}
 		}
 	} else {
-		addDirectory(runtimeDir);
+		addDirectory(runtimeDir, true);
 	}
 
-	return { linked, skipped };
+	return { linked, replaced, skipped };
 }
 
 /**
  * Install a Node `module.registerHooks` resolver fallback so bare ESM/CJS
- * imports from modules whose real path is under the staged out tree can
- * resolve packages that Rest staged only under
- * `<Target>/test-runtime/node_modules`. Normal resolution always wins; the
- * fallback only runs when it fails, for a bare specifier, from a parent under
- * `outDir`.
+ * imports from modules whose real path is under the staged out tree, product
+ * `node_modules`, `extensions`, or fixture root can resolve packages that Rest
+ * staged only under `<Target>/test-runtime/node_modules` (for example a
+ * product CJS package under `node_modules/@microsoft/...` requiring
+ * `@microsoft/dev-tunnels-ssh`). Normal resolution always wins; the fallback
+ * only runs when it fails, for a bare specifier, from an allowed parent root.
  *
- * @param {{ outDir: string, runtimeModulesDir: string | null | undefined }} options
+ * @param {{ outDir: string, runtimeModulesDir: string | null | undefined, parentRoots?: Array<string | null | undefined> }} options
  * @returns {{ deregister: () => void } | null}
  */
-export function installTestRuntimeResolver({ outDir, runtimeModulesDir }) {
+export function installTestRuntimeResolver({
+	outDir,
+	runtimeModulesDir,
+	parentRoots = [],
+}) {
 	const registerHooks = nodeModule.registerHooks;
 
 	if (
@@ -664,7 +690,16 @@ export function installTestRuntimeResolver({ outDir, runtimeModulesDir }) {
 			return path.resolve(value);
 		}
 	};
-	const realOutDir = real(outDir);
+	const allowedRoots = [
+		...new Set(
+			[outDir, ...parentRoots]
+				.filter(
+					(root) =>
+						typeof root === "string" && root.length > 0,
+				)
+				.map(real),
+		),
+	];
 	const realRuntimeDir = real(runtimeModulesDir);
 	const syntheticParent = pathToFileURL(
 		path.join(realRuntimeDir, "__land_test_runtime_parent__.mjs"),
@@ -681,7 +716,7 @@ export function installTestRuntimeResolver({ outDir, runtimeModulesDir }) {
 		!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(specifier);
 
 	/** @param {unknown} parentURL */
-	const parentIsStagedOut = (parentURL) => {
+	const parentIsAllowed = (parentURL) => {
 		if (typeof parentURL !== "string" || !parentURL.startsWith("file:")) {
 			return false;
 		}
@@ -690,9 +725,10 @@ export function installTestRuntimeResolver({ outDir, runtimeModulesDir }) {
 			const parentPath = real(
 				fileURLToPath(/** @type {string} */ (parentURL)),
 			);
-			return (
-				parentPath === realOutDir ||
-				parentPath.startsWith(realOutDir + path.sep)
+			return allowedRoots.some(
+				(root) =>
+					parentPath === root ||
+					parentPath.startsWith(root + path.sep),
 			);
 		} catch {
 			return false;
@@ -706,7 +742,7 @@ export function installTestRuntimeResolver({ outDir, runtimeModulesDir }) {
 			} catch (error) {
 				if (
 					!isBareSpecifier(specifier) ||
-					!parentIsStagedOut(context?.parentURL)
+					!parentIsAllowed(context?.parentURL)
 				) {
 					throw error;
 				}
@@ -1601,6 +1637,12 @@ export async function runNodeLane(options) {
 	) {
 		runtimeResolver = installTestRuntimeResolver({
 			outDir: resolved.outDir,
+			parentRoots: [
+				resolved.outRoot,
+				path.join(stagedRoot, "node_modules"),
+				path.join(stagedRoot, "extensions"),
+				globals.fixture?.root,
+			],
 			runtimeModulesDir,
 		});
 
