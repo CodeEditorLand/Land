@@ -7,6 +7,23 @@ impl Material {
 			return Err(String::from("material has no name"));
 		}
 
+		for (Label, Value) in [
+			("name", &self.Name),
+			("operation", &self.Operation),
+			("input", &self.Input),
+			("output", &self.Output),
+		] {
+			if Value.contains('|')
+				|| Value.contains('\n')
+				|| Value.contains('\r')
+			{
+				return Err(format!(
+					"material `{}` {Label} contains a delimiter",
+					self.Name
+				));
+			}
+		}
+
 		if self.Operation.is_empty() {
 			return Err(format!("material `{}` has no Operation", self.Name));
 		}

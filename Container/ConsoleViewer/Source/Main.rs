@@ -149,6 +149,68 @@ fn Shared() -> &'static Hub {
 	})
 }
 
+/// Formats one OTLP `AnyValue`, including scalar, array and key/value-list
+/// variants, as display text.
+fn Any_Value(Value:&Value) -> String {
+	if let Some(Text) = Value["stringValue"].as_str() {
+		return Text.to_string();
+	}
+
+	if let Some(Integer) = Value["intValue"].as_i64() {
+		return Integer.to_string();
+	}
+
+	if let Some(Integer) = Value["intValue"].as_str() {
+		return Integer.to_string();
+	}
+
+	if let Some(Number) = Value["doubleValue"].as_f64() {
+		return Number.to_string();
+	}
+
+	if let Some(Boolean) = Value["boolValue"].as_bool() {
+		return Boolean.to_string();
+	}
+
+	if let Some(Bytes) = Value["bytesValue"].as_str() {
+		return Bytes.to_string();
+	}
+
+	if let Some(Items) = Value["arrayValue"]["values"].as_array() {
+		return format!(
+			"[{}]",
+			Items
+				.iter()
+				.map(Any_Value)
+				.collect::<Vec<_>>()
+				.join(", ")
+		);
+	}
+
+	if let Some(Items) = Value["kvlistValue"]["values"].as_array() {
+		let Pairs:Vec<String> = Items
+			.iter()
+			.filter_map(|Item| {
+				let Key = Item["key"].as_str()?;
+
+				Some(format!("{}={}", Key, Any_Value(&Item["value"])))
+			})
+			.collect();
+
+		return format!("{{{}}}", Pairs.join(", "));
+	}
+
+	if let Some(Text) = Value.as_str() {
+		return Text.to_string();
+	}
+
+	match Value.is_null() {
+		true => String::new(),
+
+		false => Value.to_string(),
+	}
+}
+
 /// Extracts OTLP attribute key/value pairs from a JSON attribute list,
 /// dropping entries with an empty key.
 fn Attrs(List:&Value) -> Vec<(String, String)> {
@@ -159,13 +221,7 @@ fn Attrs(List:&Value) -> Vec<(String, String)> {
 			let Key = Item["key"].as_str().unwrap_or("");
 
 			if !Key.is_empty() {
-				Out.push((
-					Key.to_string(),
-					Item["value"]["stringValue"]
-						.as_str()
-						.unwrap_or("")
-						.to_string(),
-				));
+				Out.push((Key.to_string(), Any_Value(&Item["value"])));
 			}
 		}
 	}
@@ -176,6 +232,14 @@ fn Attrs(List:&Value) -> Vec<(String, String)> {
 /// Looks up the first attribute value for `Name`.
 fn Attr(Row:&[(String, String)], Name:&str) -> Option<String> {
 	Row.iter().find(|(Key, _)| Key == Name).map(|(_, Value)| Value.clone())
+}
+
+/// Returns the first non-false error attribute, or `None` when the span
+/// carries no error.
+fn Error_Value(Row:&[(String, String)]) -> Option<String> {
+	Attr(Row, "error")
+		.or_else(|| Attr(Row, "repl.error"))
+		.filter(|Value| !Value.is_empty() && Value != "false" && Value != "0")
 }
 
 /// Reads `service.name` from a resource's attributes, defaulting to
@@ -242,10 +306,7 @@ fn Ingest_Logs(Parsed:&Value) {
 									Entry.Logs.push(LogRow {
 										Attributes:Attrs(&Record["attributes"]),
 
-										Body:Record["body"]["stringValue"]
-											.as_str()
-											.unwrap_or("")
-											.to_string(),
+										Body:Any_Value(&Record["body"]),
 
 										Service:Name.clone(),
 
@@ -295,8 +356,7 @@ fn Ingest_Spans(Parsed:&Value) {
 
 							let Attributes = Attrs(&Span["attributes"]);
 
-							let Error = Attr(&Attributes, "error")
-								.or_else(|| Attr(&Attributes, "repl.error"));
+							let Error = Error_Value(&Attributes);
 
 							let Start = Nano(&Span["startTimeUnixNano"]);
 
@@ -464,7 +524,7 @@ fn Millis(Start:u64, End:u64) -> String {
 }
 
 /// Whether a session matches a case-insensitive filter over its trace id,
-/// service, span names and log bodies.
+/// service, span names and attributes, and log bodies and attributes.
 fn Matches(Session:&Session, Filter:&str) -> bool {
 	if Filter.is_empty() {
 		return true;
@@ -472,24 +532,59 @@ fn Matches(Session:&Session, Filter:&str) -> bool {
 
 	let Needle = Filter.to_lowercase();
 
-	if format!(
-		"{} {} {}",
-		Session.Trace,
-		Session.Service,
-		Session
-			.Spans
-			.iter()
-			.map(|Each| Each.Name.clone())
-			.collect::<Vec<_>>()
-			.join(" ")
-	)
-	.to_lowercase()
-	.contains(&Needle)
-	{
-		return true;
+	let mut Haystack = format!("{} {}", Session.Trace, Session.Service);
+
+	for Span in &Session.Spans {
+		Haystack.push(' ');
+		Haystack.push_str(&Span.Name);
+		Haystack.push(' ');
+		Haystack.push_str(&Span.Service);
+
+		for (_, Value) in &Span.Attributes {
+			Haystack.push(' ');
+			Haystack.push_str(Value);
+		}
 	}
 
-	Session.Logs.iter().any(|Each| Each.Body.to_lowercase().contains(&Needle))
+	for Log in &Session.Logs {
+		Haystack.push(' ');
+		Haystack.push_str(&Log.Body);
+		Haystack.push(' ');
+		Haystack.push_str(&Log.Service);
+
+		for (_, Value) in &Log.Attributes {
+			Haystack.push(' ');
+			Haystack.push_str(Value);
+		}
+	}
+
+	Haystack.to_lowercase().contains(&Needle)
+}
+
+/// Percent-encodes one query-string value.
+fn Query_Value(Value:&str) -> String {
+	let mut Out = String::new();
+
+	for Byte in Value.bytes() {
+		match Byte.is_ascii_alphanumeric()
+			|| matches!(Byte, b'-' | b'_' | b'.' | b'~')
+		{
+			true => Out.push(char::from(Byte)),
+
+			false => Out.push_str(&format!("%{:02X}", Byte)),
+		}
+	}
+
+	Out
+}
+
+/// Builds a session link that preserves the active filter.
+fn Session_Href(Trace:&str, Filter:&str) -> String {
+	format!(
+		"/?session={}&filter={}",
+		Query_Value(Trace),
+		Query_Value(Filter)
+	)
 }
 
 /// Tailwind configuration injected into the page.
@@ -882,7 +977,7 @@ async fn Render_Main(
 			StreamEntry {
 				Error:CommandError,
 
-				Href:format!("/?session={}&filter={}", Trace, Filter),
+				Href:Session_Href(&Trace, &Filter),
 
 				Time:Clock(Time),
 
@@ -973,7 +1068,7 @@ async fn Render_Main(
 
 				IndexLabel:format!("{:02}", Index + 1),
 
-				Href:format!("/?session={}&filter={}", Session.Trace, Filter),
+				Href:Session_Href(&Session.Trace, &Filter),
 
 				Active,
 
@@ -1712,3 +1807,80 @@ use topcoat::{
 	runtime::{RuntimeLayer, connected},
 	view::{Unescaped, View, class, component, emit, live, view},
 };
+
+#[cfg(test)]
+mod Tests {
+	use super::*;
+	use serde_json::json;
+
+	#[test]
+	fn otlp_any_value_formats_scalars_and_nested_values() {
+		assert_eq!(Any_Value(&json!({"stringValue":"hello"})), "hello");
+		assert_eq!(Any_Value(&json!({"intValue":"42"})), "42");
+		assert_eq!(Any_Value(&json!({"doubleValue":1.5})), "1.5");
+		assert_eq!(Any_Value(&json!({"boolValue":true})), "true");
+		assert_eq!(
+			Any_Value(&json!({
+				"arrayValue":{"values":[{"stringValue":"a"},{"intValue":2}]}
+			})),
+			"[a, 2]"
+		);
+		assert_eq!(
+			Any_Value(&json!({
+				"kvlistValue":{"values":[{"key":"k","value":{"boolValue":false}}]}
+			})),
+			"{k=false}"
+		);
+	}
+
+	#[test]
+	fn filter_searches_command_and_span_attributes() {
+		let Session = Session {
+			Logs:vec![LogRow {
+				Attributes:vec![
+					(String::from("repl.command"), String::from("build")),
+					(String::from("repl.args"), String::from("target=Land")),
+				],
+				Body:String::from("done"),
+				..LogRow::default()
+			}],
+			Spans:vec![SpanRow {
+				Attributes:vec![(
+					String::from("repl.phase"),
+					String::from("compile"),
+				)],
+				Name:String::from("repl.phase"),
+				..SpanRow::default()
+			}],
+			..Session::default()
+		};
+
+		assert!(Matches(&Session, "BUILD"));
+		assert!(Matches(&Session, "target=land"));
+		assert!(Matches(&Session, "compile"));
+		assert!(!Matches(&Session, "command"));
+		assert!(!Matches(&Session, "deploy"));
+	}
+
+	#[test]
+	fn false_error_attributes_do_not_mark_spans_failed() {
+		let Attributes = vec![(String::from("error"), String::from("false"))];
+
+		assert_eq!(Error_Value(&Attributes), None);
+		assert_eq!(
+			Error_Value(&[(
+				String::from("error"),
+				String::from("connection refused")
+			)]),
+			Some(String::from("connection refused"))
+		);
+	}
+
+	#[test]
+	fn session_href_encodes_filter_metacharacters() {
+		assert_eq!(
+			Session_Href("abc123", "build & test#1"),
+			"/?session=abc123&filter=build%20%26%20test%231"
+		);
+	}
+}

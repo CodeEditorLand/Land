@@ -15,6 +15,20 @@ impl Provider {
 			));
 		}
 
+		for (Label, Value) in
+			[("name", &self.Name), ("implementation", &self.Implementation)]
+		{
+			if Value.contains('|')
+				|| Value.contains('\n')
+				|| Value.contains('\r')
+			{
+				return Err(format!(
+					"provider `{}` {Label} contains a delimiter",
+					self.Name
+				));
+			}
+		}
+
 		self.Qualification.Check()?;
 
 		if self.Qualification.Operation != self.Operation {

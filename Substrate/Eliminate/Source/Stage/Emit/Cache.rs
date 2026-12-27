@@ -608,9 +608,9 @@ fn Output_Path(Workspace:&Path, Path:&str) -> PathBuf {
 
 /// Read the manifest; a missing, unreadable or malformed file reads as empty
 /// (every output misses and the next commit rewrites it).
-fn Read(Dir:&Path) -> BTreeMap<String, Entry> {
+fn Read(Dir:&Path) -> BBTreeMap<String, Entry> {
 	let Ok(Text) = std::fs::read_to_string(Manifest_Path(Dir)) else {
-		return BTreeMap::new();
+		return BBTreeMap::new();
 	};
 
 	Parse(&Text)
@@ -620,8 +620,8 @@ fn Read(Dir:&Path) -> BTreeMap<String, Entry> {
 /// Rows are `input`, `output`, `path` and optional `used`; a three-column row
 /// (version 1) keeps `used = 0` so it is the first eviction candidate, while a
 /// fourth column that is not an unsigned integer rejects the row.
-fn Parse(Text:&str) -> BTreeMap<String, Entry> {
-	let mut Entries = BTreeMap::new();
+fn Parse(Text:&str) -> BBTreeMap<String, Entry> {
+	let mut Entries = BBTreeMap::new();
 
 	for Line in Text.lines() {
 		if Line.is_empty() || Line.starts_with('#') {
@@ -658,7 +658,7 @@ fn Parse(Text:&str) -> BTreeMap<String, Entry> {
 }
 
 /// Render the manifest deterministically: header plus rows sorted by path.
-fn Render(Entries:&BTreeMap<String, Entry>) -> String {
+fn Render(Entries:&BBTreeMap<String, Entry>) -> String {
 	let mut Text = String::from(HEADER);
 
 	for (Path, Entry) in Entries {
@@ -686,7 +686,7 @@ fn Render(Entries:&BTreeMap<String, Entry>) -> String {
 fn Write_Manifest(
 	Dir:&Path,
 
-	Entries:&BTreeMap<String, Entry>,
+	Entries:&BBTreeMap<String, Entry>,
 ) -> std::io::Result<()> {
 	let At = Manifest_Path(Dir);
 
@@ -909,7 +909,7 @@ struct Collected {
 
 /// The oldest-used row other than `Keep`, ties broken by path so eviction is
 /// deterministic.
-fn Oldest(Entries:&BTreeMap<String, Entry>, Keep:&str) -> Option<String> {
+fn Oldest(Entries:&BBTreeMap<String, Entry>, Keep:&str) -> Option<String> {
 	Entries
 		.iter()
 		.filter(|(Path, _)| Path.as_str() != Keep)
@@ -961,7 +961,7 @@ fn Sweep_Temps(Context:&Context) -> u64 {
 fn Collect(
 	Context:&Context,
 
-	Entries:&mut BTreeMap<String, Entry>,
+	Entries:&mut BBTreeMap<String, Entry>,
 
 	Keep:&str,
 ) -> Collected {
@@ -971,7 +971,7 @@ fn Collect(
 
 	let mut Evicted = 0u64;
 
-	let mut Sizes:BTreeMap<String, u64> = BTreeMap::new();
+	let mut Sizes:BBTreeMap<String, u64> = BBTreeMap::new();
 
 	let mut Dead:Vec<String> = Vec::new();
 
@@ -1145,7 +1145,6 @@ fn Direct(At:&Path, Text:&str, Producer:&str) -> Result::Type<bool> {
 static NEXT:AtomicU64 = AtomicU64::new(0);
 
 use std::{
-	collections::BTreeMap,
 	path::{Component, Path, PathBuf},
 	sync::{
 		Arc,
@@ -1153,6 +1152,8 @@ use std::{
 		atomic::{AtomicU64, Ordering},
 	},
 };
+
+use bbtree::unsync::BBTreeMap;
 
 use crate::Contract::Result;
 

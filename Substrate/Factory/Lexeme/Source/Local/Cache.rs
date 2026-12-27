@@ -10,10 +10,12 @@
 //! - One cache per thread; no cross-thread sharing.
 
 thread_local! {
-	pub(super) static LOCAL:RefCell<HashMap<String, Rc<Table>>> =
-		RefCell::new(HashMap::new());
+	pub(super) static LOCAL:RefCell<BBTreeMap<String, Rc<Table>>> =
+		RefCell::new(BBTreeMap::new());
 }
 
-use std::{cell::RefCell, collections::HashMap, rc::Rc};
+use std::{cell::RefCell, rc::Rc};
+
+use bbtree::unsync::BBTreeMap;
 
 use Lexical::Pipeline::Table::Struct as Table;

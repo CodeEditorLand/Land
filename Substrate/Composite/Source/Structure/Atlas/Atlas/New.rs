@@ -5,7 +5,7 @@ impl Atlas {
 	pub fn New(mut Nodes:Vec<Node>) -> Result<Self, String> {
 		Nodes.sort_by(|Left, Right| Left.ID.cmp(&Right.ID));
 
-		let mut Seen:BTreeSet<String> = BTreeSet::new();
+		let mut Seen:BBTreeSet<String> = BBTreeSet::new();
 
 		for Each in &Nodes {
 			Each.Check()?;
@@ -26,7 +26,7 @@ impl Atlas {
 
 				let mut Walk:Option<String> = Some(Parent.clone());
 
-				let mut Visited:BTreeSet<String> = BTreeSet::new();
+				let mut Visited:BBTreeSet<String> = BBTreeSet::new();
 
 				while let Some(Current) = Walk {
 					if Current == Each.ID {
@@ -55,7 +55,7 @@ impl Atlas {
 	}
 }
 
-use std::collections::{BTreeMap, BTreeSet};
+use bbtree::unsync::BBTreeSet;
 
 use super::Struct as Atlas;
 use crate::{

@@ -13,7 +13,7 @@ impl super::Enum {
 			| Value::Object_Spaced(Members)
 			| Value::InlineObject(Members)
 			| Value::InlineObject_Optional(Members) => {
-				let mut Keys:BTreeSet<&str> = BTreeSet::new();
+				let mut Keys:BBTreeSet<&str> = BBTreeSet::new();
 
 				for (Key, Item) in Members {
 					if !Keys.insert(Key.as_str()) {
@@ -61,6 +61,6 @@ impl super::Enum {
 	}
 }
 
-use std::collections::BTreeSet;
+use bbtree::unsync::BBTreeSet;
 
 use crate::TypeScript::Model::Value::Enum as Value;

@@ -24,6 +24,9 @@ Compositional = { workspace = true }
 Evidential = { workspace = true }
 Kernel = { workspace = true }
 
+# --- External crates ---
+bbtree = { workspace = true }
+
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
 name = "Context"

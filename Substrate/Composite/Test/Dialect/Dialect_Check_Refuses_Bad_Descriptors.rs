@@ -31,6 +31,27 @@ fn Fn() {
 	Whitespace.Operations.push(String::from("bad op"));
 
 	assert!(Whitespace.Check().is_err(), "whitespace must be refused");
+
+	let mut At_Name = Sample();
+
+	At_Name.Name = String::from("rest@assembly");
+
+	assert!(At_Name.Check().is_err(), "at-sign in name must be refused");
+
+	let mut Pipe_Version = Sample();
+
+	Pipe_Version.Version = String::from("0.1|x");
+
+	assert!(Pipe_Version.Check().is_err(), "pipe in version must be refused");
+
+	let mut Comma_Operation = Sample();
+
+	Comma_Operation.Operations.push(String::from("a,b"));
+
+	assert!(
+		Comma_Operation.Check().is_err(),
+		"comma in operation must be refused"
+	);
 }
 
 use Composite::Vocabulary::{

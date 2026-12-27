@@ -50,6 +50,20 @@ fn Fn() {
 		.is_err(),
 		"duplicate attribute must be refused"
 	);
+
+	assert!(
+		Node::New("Land/File", "File", Some("Land|Parent"), &[])
+			.Check()
+			.is_err(),
+		"pipe in parent must be refused"
+	);
+
+	assert!(
+		Node::New("Land/File", "File", None, &[("kind", "one,two")])
+			.Check()
+			.is_err(),
+		"comma in attribute value must be refused"
+	);
 }
 
 use Composite::Structure::Atlas::{

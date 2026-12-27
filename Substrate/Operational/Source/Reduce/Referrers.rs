@@ -16,7 +16,7 @@ pub fn Fn<I, S>(Files:I, Own:&str) -> usize
 where
 	I: IntoIterator<Item = S>,
 	S: AsRef<str>, {
-	let mut Seen = std::collections::BTreeSet::new();
+	let mut Seen = bbtree::unsync::BBTreeSet::new();
 
 	for File in Files {
 		let Name = File.as_ref();

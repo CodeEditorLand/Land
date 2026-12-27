@@ -13,9 +13,15 @@ impl Node {
 
 		if self.ID.chars().any(|Each| Each == '|' || Each.is_whitespace())
 			|| self.Kind.chars().any(|Each| Each == '|' || Each.is_whitespace())
+			|| self.Parent.as_deref().is_some_and(|Parent| {
+				Parent.is_empty()
+					|| Parent.chars().any(|Each| {
+						Each == '|' || Each.is_whitespace()
+					})
+			})
 		{
 			return Err(format!(
-				"atlas node `{}` id or kind contains a delimiter",
+				"atlas node `{}` id, kind or parent contains a delimiter",
 				self.ID
 			));
 		}
@@ -24,7 +30,7 @@ impl Node {
 			return Err(format!("atlas node `{}` is its own parent", self.ID));
 		}
 
-		let mut Seen:BTreeSet<&str> = BTreeSet::new();
+		let mut Seen:BBTreeSet<&str> = BBTreeSet::new();
 
 		for (Key, Value) in &self.Attributes {
 			if Key.is_empty() {
@@ -45,8 +51,11 @@ impl Node {
 				|| Key.contains(',')
 				|| Key.contains('=')
 				|| Key.contains('\n')
+				|| Key.contains('\r')
 				|| Value.contains('|')
+				|| Value.contains(',')
 				|| Value.contains('\n')
+				|| Value.contains('\r')
 			{
 				return Err(format!(
 					"atlas node `{}` attribute `{Key}` contains a delimiter",
@@ -59,7 +68,7 @@ impl Node {
 	}
 }
 
-use std::collections::{BTreeMap, BTreeSet};
+use bbtree::unsync::BBTreeSet;
 
 use super::Struct as Node;
 use crate::Structure::Atlas::Attributes::Fn as Attributes;

@@ -48,3 +48,6 @@ pub mod Unknown_Regime_Token_Is_Refused;
 
 #[path = "Workaround/Unknown_Kind_And_Status_Are_Refused.rs"]
 pub mod Unknown_Kind_And_Status_Are_Refused;
+
+#[path = "Workaround/Census_Excludes_Retired_Rows.rs"]
+pub mod Census_Excludes_Retired_Rows;

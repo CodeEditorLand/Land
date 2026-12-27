@@ -152,8 +152,8 @@ pub fn Fn_With(
 /// case-insensitively so Windows spellings cannot alias two workers onto one
 /// file.
 fn Duplicates(Jobs:&[(&std::path::Path, &str, &str)]) -> bool {
-	let mut Seen:std::collections::BTreeSet<String> =
-		std::collections::BTreeSet::new();
+	let mut Seen:bbtree::unsync::BBTreeSet<String> =
+		bbtree::unsync::BBTreeSet::new();
 
 	for (At, ..) in Jobs {
 		if !Seen.insert(Clean(At).to_string_lossy().to_lowercase()) {

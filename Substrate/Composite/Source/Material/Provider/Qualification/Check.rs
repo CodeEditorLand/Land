@@ -11,6 +11,16 @@ impl Qualification {
 			));
 		}
 
+		if self.Evidence.contains('|')
+			|| self.Evidence.contains('\n')
+			|| self.Evidence.contains('\r')
+		{
+			return Err(format!(
+				"qualification for `{}` evidence contains a delimiter",
+				self.Operation
+			));
+		}
+
 		let (Division_Name, Operation_Name) =
 			self.Operation.split_once('/').ok_or_else(|| {
 				format!(

@@ -15,7 +15,7 @@
 //!   but are not counted as unknown; callers that need "opaque" counts combine
 //!   the accessors they care about.
 
-use std::collections::BTreeSet;
+use bbtree::unsync::BBTreeSet;
 
 use super::Shape;
 
@@ -55,7 +55,7 @@ pub fn Named_Ref_Count(Root:&Shape) -> usize {
 
 /// Sorted, duplicate-free `UnknownNamed` names in `Root`.
 pub fn Named_Refs(Root:&Shape) -> Vec<String> {
-	let mut Names:BTreeSet<String> = BTreeSet::new();
+	let mut Names:BBTreeSet<String> = BBTreeSet::new();
 
 	let mut Stack:Vec<&Shape> = vec![Root];
 

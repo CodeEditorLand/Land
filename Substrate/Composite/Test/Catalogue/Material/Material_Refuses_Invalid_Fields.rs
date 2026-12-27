@@ -40,6 +40,20 @@ fn Fn() {
 	assert_eq!(Material::Parse("Seal|Notation|Locate|token|digest"), None);
 
 	assert_eq!(Material::Parse("Seal|Notation|Seal||digest"), None);
+
+	assert!(
+		Material::New("Seal|x", Division::Notation, "Seal", "token", "digest")
+			.Check()
+			.is_err(),
+		"pipe in material name must be refused"
+	);
+
+	assert!(
+		Material::New("Seal", Division::Notation, "Seal", "to|ken", "digest")
+			.Check()
+			.is_err(),
+		"pipe in material input must be refused"
+	);
 }
 
 use Composite::{

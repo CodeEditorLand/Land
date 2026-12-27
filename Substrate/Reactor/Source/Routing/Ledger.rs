@@ -18,7 +18,9 @@
 //! - In-process and non-durable; all counters saturate at `u64::MAX` instead of
 //!   overflowing, and a poisoned lock is recovered.
 
-use std::{collections::HashMap, sync::Mutex};
+use std::sync::Mutex;
+
+use bbtree::unsync::BBTreeMap;
 
 use super::{Observation, ObservationReport, ResultKind, SurfaceStats};
 use crate::Ring;
@@ -29,7 +31,7 @@ struct State {
 	order:Ring<String>,
 
 	/// Per-surface counters for retained names.
-	entries:HashMap<String, SurfaceStats>,
+	entries:BBTreeMap<String, SurfaceStats>,
 
 	/// Cumulative observations.
 	total:u64,
@@ -68,7 +70,7 @@ impl Ledger {
 		Self {
 			inner:Mutex::new(State {
 				order:Ring::new(capacity),
-				entries:HashMap::new(),
+				entries:BBTreeMap::new(),
 				total:0,
 				delivered:0,
 				degraded:0,
@@ -178,13 +180,12 @@ impl Ledger {
 	pub fn report(&self) -> ObservationReport {
 		let state = self.lock();
 
-		let mut surfaces:Vec<(String, SurfaceStats)> = state
+		// BBTreeMap iterates in key order, so the report is sorted by surface.
+		let surfaces:Vec<(String, SurfaceStats)> = state
 			.entries
 			.iter()
 			.map(|(name, stats)| (name.clone(), stats.clone()))
 			.collect();
-
-		surfaces.sort_by(|left, right| left.0.cmp(&right.0));
 
 		ObservationReport {
 			total:state.total,

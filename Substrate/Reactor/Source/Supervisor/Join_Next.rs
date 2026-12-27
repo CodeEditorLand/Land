@@ -50,9 +50,7 @@ where
 	) -> Option<ChildExit<T>> {
 		match joined {
 			Ok((task_id, value)) => {
-				let record = self.children.remove(&task_id)?;
-
-				self.handles.remove(&record.id);
+				let record = self.untrack(&task_id)?;
 
 				Some(ChildExit {
 					child:record.id,
@@ -66,9 +64,7 @@ where
 			Err(error) => {
 				let task_id = error.id();
 
-				let mut record = self.children.remove(&task_id)?;
-
-				self.handles.remove(&record.id);
+				let mut record = self.untrack(&task_id)?;
 
 				if error.is_panic()
 					&& record.restarts < record.max_restarts
@@ -100,9 +96,7 @@ where
 
 					let child = record.id;
 
-					self.children.insert(abort.id(), record);
-
-					self.handles.insert(child, abort);
+					self.track(abort.id(), child, record, abort);
 
 					return None;
 				}

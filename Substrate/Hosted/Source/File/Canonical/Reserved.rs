@@ -17,15 +17,16 @@ pub(super) fn Fn(Name:&std::ffi::OsStr) -> bool {
 		"LPT6", "LPT7", "LPT8", "LPT9",
 	];
 
-	let Some(Stem) = Path::new(Name).file_stem().and_then(|Each| Each.to_str())
-	else {
+	let Some(Text) = Name.to_str() else {
 		return false;
 	};
+
+	// Windows reserves the name before the first dot, not only before the
+	// last one: `CON.tar.gz` names the console device just like `CON`.
+	let Stem = Text.split('.').next().unwrap_or(Text);
 
 	let Trimmed = Stem.trim_end_matches([' ', '.']);
 
 	Trimmed.len() <= 4
 		&& Names.iter().any(|Each| Trimmed.eq_ignore_ascii_case(Each))
 }
-
-use std::path::Path;

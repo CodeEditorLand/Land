@@ -16,6 +16,13 @@ impl Export {
 			if Value.is_empty() {
 				return Err(format!("export has no {Field}"));
 			}
+
+			if Value.contains('\n')
+				|| Value.contains('\r')
+				|| (Field != "source" && Value.contains('|'))
+			{
+				return Err(format!("export has a delimiter in its {Field}"));
+			}
 		}
 
 		let Head = format!("{}/", self.Owner);

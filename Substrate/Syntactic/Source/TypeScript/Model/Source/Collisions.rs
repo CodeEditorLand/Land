@@ -7,7 +7,7 @@ impl super::Struct {
 	///
 	/// Returns the name and classes of the first duplicated symbol.
 	pub fn Collisions(&self) -> Result<(), String> {
-		let mut Seen:BTreeSet<&str> = BTreeSet::new();
+		let mut Seen:BBTreeSet<&str> = BBTreeSet::new();
 
 		for Each in &self.Declarations {
 			if !Seen.insert(Each.Name.as_str()) {
@@ -23,6 +23,6 @@ impl super::Struct {
 	}
 }
 
-use std::collections::BTreeSet;
+use bbtree::unsync::BBTreeSet;
 
 use crate::TypeScript::Model::Declare::Kind::Enum as Kind;

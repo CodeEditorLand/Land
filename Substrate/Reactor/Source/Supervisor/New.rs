@@ -17,9 +17,9 @@ impl<T> super::Supervisor<T> {
 		Self {
 			tasks:tokio::task::JoinSet::new(),
 
-			children:std::collections::HashMap::new(),
+			children:bbtree::unsync::BBTreeMap::new(),
 
-			handles:std::collections::HashMap::new(),
+			handles:bbtree::unsync::BBTreeMap::new(),
 
 			next_id:0,
 

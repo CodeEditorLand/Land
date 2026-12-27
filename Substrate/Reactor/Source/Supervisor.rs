@@ -101,8 +101,9 @@ pub mod Try_Join_Next;
 #[path = "Supervisor/Wait_All.rs"]
 pub mod Wait_All;
 
-use std::{collections::HashMap, future::Future, pin::Pin};
+use std::{future::Future, pin::Pin};
 
+use bbtree::unsync::BBTreeMap;
 use tokio::task::{AbortHandle, Id, JoinSet};
 
 /// A boxed child factory that can be invoked again after a panic.
@@ -133,16 +134,51 @@ pub struct Supervisor<T> {
 	pub(super) tasks:JoinSet<T>,
 
 	/// Child bookkeeping keyed by the current Tokio task id.
-	pub(super) children:HashMap<Id, ChildRecord<T>>,
+	pub(super) children:BBTreeMap<Id, ChildRecord<T>>,
 
 	/// Current abort handles keyed by supervisor-local child id.
-	pub(super) handles:HashMap<ChildId, AbortHandle>,
+	pub(super) handles:BBTreeMap<ChildId, AbortHandle>,
 
 	/// Next supervisor-local child id.
 	pub(super) next_id:u64,
 
 	/// Cumulative restarts across every child.
 	pub(super) restarts_total:u64,
+}
+
+impl<T> Supervisor<T> {
+	/// Track one child under its current task id and supervisor-local id.
+	pub(super) fn track(
+		&mut self,
+
+		task_id:Id,
+
+		child:ChildId,
+
+		record:ChildRecord<T>,
+
+		abort:AbortHandle,
+	) {
+		self.children.insert(task_id, record);
+
+		self.handles.insert(child, abort);
+	}
+
+	/// Stop tracking one task and its abort handle, returning its record.
+	pub(super) fn untrack(&mut self, task_id:&Id) -> Option<ChildRecord<T>> {
+		let record = self.children.remove(task_id)?;
+
+		self.handles.remove(&record.id);
+
+		Some(record)
+	}
+
+	/// Drop all child and abort-handle bookkeeping.
+	pub(super) fn clear_tracking(&mut self) {
+		self.children.clear();
+
+		self.handles.clear();
+	}
 }
 
 impl<T> std::fmt::Debug for Supervisor<T> {

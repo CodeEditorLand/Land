@@ -15,7 +15,7 @@
 
 /// Refuse an incomplete or duplicate requirement declaration.
 pub fn Fn(Specs:&[super::Spec::Struct]) -> Result<(), String> {
-	let mut Seen = std::collections::BTreeSet::new();
+	let mut Seen = bbtree::unsync::BBTreeSet::new();
 
 	for Each in Specs {
 		for (Field, Value) in [

@@ -23,9 +23,9 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 	let Pairs:Vec<TokenStream> =
 		S!(Mapped(IDs, |(ID, Side)| quote! { (#ID, #Side) }));
 
-	let mut Seen = std::collections::HashSet::new();
+	let mut Seen = bbtree::unsync::BBTreeSet::new();
 
-	let mut Emitted = std::collections::HashSet::new();
+	let mut Emitted = bbtree::unsync::BBTreeSet::new();
 
 	let Consts:Vec<TokenStream> = IDs
 		.iter()

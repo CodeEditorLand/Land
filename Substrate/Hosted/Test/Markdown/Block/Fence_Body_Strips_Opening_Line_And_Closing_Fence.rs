@@ -5,6 +5,7 @@
 //! - `Markdown::Block::FenceBody::Fn(<Text>)` MUST strip a leading fenced
 //!   opening line and its closing fence line, preserving one trailing newline,
 //!   and MUST ignore content after the closing fence.
+//! - Unfenced text MUST keep literal trailing backticks.
 
 /// `Markdown::Block::FenceBody::Fn` strips a leading fenced opening line and
 /// trailing closing fence.
@@ -30,6 +31,12 @@ fn Fn() {
 	assert_eq!(
 		Markdown::Block::FenceBody::Fn("Unfenced text.\n\n"),
 		"Unfenced text.\n"
+	);
+
+	assert_eq!(
+		Markdown::Block::FenceBody::Fn("Unfenced text ending in ```\n"),
+		"Unfenced text ending in ```\n",
+		"unfenced text keeps its literal trailing backticks"
 	);
 }
 

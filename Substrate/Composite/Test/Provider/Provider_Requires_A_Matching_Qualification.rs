@@ -48,6 +48,24 @@ fn Fn() {
 	);
 
 	assert!(Empty.Check().is_err());
+
+	let Piped_Name = Provider::New(
+		"Archive|Store",
+		"Archive/Store",
+		"Shared::Store::Ledger",
+		Qualification::New("Archive/Store", "receipt:Archive.Store#1"),
+	);
+
+	assert!(Piped_Name.Check().is_err());
+
+	let Piped_Evidence = Provider::New(
+		"Archive.Store.Redb",
+		"Archive/Store",
+		"Shared::Store::Ledger",
+		Qualification::New("Archive/Store", "receipt|split"),
+	);
+
+	assert!(Piped_Evidence.Check().is_err());
 }
 
 use Composite::Material::Provider::{

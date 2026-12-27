@@ -16,6 +16,16 @@ impl Export {
 				return Err(format!("export `{ID}` has an empty {Label}"));
 			}
 
+			if Each.contains(',')
+				|| Each.contains('|')
+				|| Each.contains('\n')
+				|| Each.contains('\r')
+			{
+				return Err(format!(
+					"export `{ID}` {Label} `{Each}` contains a delimiter"
+				));
+			}
+
 			if !Seen.insert(Each.as_str()) {
 				return Err(format!("export `{ID}` repeats {Label} `{Each}`"));
 			}

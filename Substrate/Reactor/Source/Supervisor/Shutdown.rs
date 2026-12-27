@@ -40,9 +40,7 @@ where
 
 		loop {
 			if self.tasks.is_empty() {
-				self.children.clear();
-
-				self.handles.clear();
+				self.clear_tracking();
 
 				return true;
 			}
@@ -74,9 +72,7 @@ where
 				},
 
 				None => {
-					self.children.clear();
-
-					self.handles.clear();
+					self.clear_tracking();
 
 					return true;
 				},
@@ -86,8 +82,6 @@ where
 
 	/// Drop bookkeeping for one joined task without reporting or restarting.
 	pub(super) fn forget_task(&mut self, task_id:Id) {
-		if let Some(record) = self.children.remove(&task_id) {
-			self.handles.remove(&record.id);
-		}
+		let _ = self.untrack(&task_id);
 	}
 }

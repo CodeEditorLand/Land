@@ -27,7 +27,9 @@
 //! - The ring stores method names and static metadata only, never arguments or
 //!   payloads.
 
-use std::{collections::HashMap, sync::Mutex};
+use std::sync::Mutex;
+
+use bbtree::unsync::BBTreeMap;
 
 use super::{Decision, GapEntry};
 use crate::Ring;
@@ -52,7 +54,7 @@ struct GapState {
 	order:Ring<String>,
 
 	/// Counts keyed by retained method name; never larger than capacity.
-	counts:HashMap<String, GapCounts>,
+	counts:BBTreeMap<String, GapCounts>,
 
 	/// Cumulative number of `record` calls.
 	total:u64,
@@ -77,7 +79,7 @@ impl GapRing {
 			inner:Mutex::new(GapState {
 				order:Ring::new(capacity),
 
-				counts:HashMap::new(),
+				counts:BBTreeMap::new(),
 
 				total:0,
 

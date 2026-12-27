@@ -37,7 +37,7 @@
 //! - `Source::Struct::Check`: refuse a duplicate declaration, a patch whose
 //!   name is already bound to a non-value declaration (symbol collision), a
 //!   duplicate generated name and a patch whose value is malformed (a duplicate
-//!   object key) (mechanism: `BTreeSet` and `Result`).
+//!   object key) (mechanism: `BBTreeSet` and `Result`).
 //! - `MUST` keep the model free of OXC AST lifetimes so a generator can build
 //!   it from typed Rust facts before any parser runs (mechanism: owned fields).
 //! - `MUST NOT` read files, parse TypeScript or render text; `Machine` owns the

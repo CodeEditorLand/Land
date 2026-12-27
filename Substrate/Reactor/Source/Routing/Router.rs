@@ -24,8 +24,11 @@
 //! - Health is bounded by the number of observed implementation ids, and the
 //!   ledger is bounded by its construction capacity; both are in-process and
 //!   non-durable, and time is caller-driven.
+//! - Health is updated per implementation: concurrent `record` calls on one
+//!   implementation do not lose updates, while a `resolve` may observe
+//!   different implementations at different instants.
 
-use std::{collections::HashMap, sync::Mutex};
+use bbtree::BBTreeMap;
 
 use super::{
 	Decision,
@@ -51,7 +54,7 @@ pub struct Router {
 	threshold:u32,
 
 	/// Circuit state keyed by implementation id.
-	health:Mutex<HashMap<&'static str, Health>>,
+	health:BBTreeMap<&'static str, Health>,
 
 	/// Bounded runtime observation ledger.
 	ledger:Ledger,
@@ -74,7 +77,7 @@ impl Router {
 
 			threshold,
 
-			health:Mutex::new(HashMap::new()),
+			health:BBTreeMap::new(),
 
 			ledger:Ledger::new(ledger_capacity),
 		}
@@ -85,13 +88,6 @@ impl Router {
 
 	/// The observation ledger.
 	pub fn ledger(&self) -> &Ledger { &self.ledger }
-
-	/// Lock health state, recovering a poisoned guard.
-	fn lock_health(
-		&self,
-	) -> std::sync::MutexGuard<'_, HashMap<&'static str, Health>> {
-		self.health.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
-	}
 
 	/// Resolve a surface while skipping implementations whose circuit is open.
 	pub fn resolve(
@@ -107,8 +103,6 @@ impl Router {
 			return Decision::Gap("UnlistedSurface");
 		};
 
-		let health = self.lock_health();
-
 		let mut saw_open = false;
 
 		for candidate in &surface.candidates {
@@ -116,9 +110,9 @@ impl Router {
 				continue;
 			}
 
-			if health
-				.get(candidate.implementation)
-				.map(|state| state.is_open())
+			if self
+				.health
+				.read(candidate.implementation, |_, state| state.is_open())
 				.unwrap_or(false)
 			{
 				saw_open = true;
@@ -151,37 +145,42 @@ impl Router {
 			return;
 		}
 
-		let mut health = self.lock_health();
+		let mut Fresh = Health::new(self.threshold);
 
-		let state = health
-			.entry(observation.implementation)
-			.or_insert_with(|| Health::new(self.threshold));
+		apply_result(&mut Fresh, observation.result);
 
-		match observation.result {
-			ResultKind::Delivered | ResultKind::Degraded => {
-				state.record_success()
-			},
-
-			ResultKind::Failed => state.record_failure(),
-
-			ResultKind::Gap => {},
-		}
+		// An allocator failure leaves health unchanged; the ledger already
+		// recorded the observation.
+		let _ = self.health.update_or_insert(
+			observation.implementation,
+			Fresh,
+			|_, state, _| apply_result(state, observation.result),
+		);
 	}
 
 	/// Current health of one implementation, if it has been observed.
 	pub fn health(&self, implementation:&str) -> Option<Health> {
-		self.lock_health().get(implementation).copied()
+		self.health.get_copied(implementation)
 	}
 
 	/// Close an open circuit and clear its consecutive failures for a probe.
 	pub fn reset_health(&self, implementation:&str) {
-		if let Some(state) = self.lock_health().get_mut(implementation) {
-			state.reset();
-		}
+		let _ = self.health.update(implementation, |_, state| state.reset());
 	}
 
 	/// Snapshot the bounded observation ledger.
 	pub fn report(&self) -> ObservationReport { self.ledger.report() }
+}
+
+/// Apply one observation's outcome to a circuit health state.
+fn apply_result(state:&mut Health, result:ResultKind) {
+	match result {
+		ResultKind::Delivered | ResultKind::Degraded => state.record_success(),
+
+		ResultKind::Failed => state.record_failure(),
+
+		ResultKind::Gap => {},
+	}
 }
 
 /// Produce the same structured gap reason as `Plan::resolve` when health is

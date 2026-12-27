@@ -5,6 +5,8 @@
 //! - `Canonical_Drops_Windows_Verbatim_Prefix`: `File::Canonical::Fn` MUST drop
 //!   a Windows `\\?\` verbatim disk prefix and MUST still fall back to the
 //!   original path when canonicalisation fails.
+//! - `Canonical_Keeps_Reserved_Verbatim_Path`: `File::Canonical::Fn` MUST keep
+//!   the verbatim prefix on a reserved multi-dot device name.
 //!
 //! ## Limits
 //!
@@ -12,3 +14,6 @@
 
 #[path = "File/Canonical_Drops_Windows_Verbatim_Prefix.rs"]
 pub mod Canonical_Drops_Windows_Verbatim_Prefix;
+
+#[path = "File/Canonical_Keeps_Reserved_Verbatim_Path.rs"]
+pub mod Canonical_Keeps_Reserved_Verbatim_Path;

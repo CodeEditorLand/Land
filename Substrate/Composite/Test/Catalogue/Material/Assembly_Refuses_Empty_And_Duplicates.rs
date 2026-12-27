@@ -48,6 +48,21 @@ fn Fn() {
 		Assembly::New("Core").Material("Seal").Provide("").Check().is_err()
 	);
 
+	assert!(
+		Assembly::New("Core|x").Material("Seal").Check().is_err(),
+		"pipe in assembly name must be refused"
+	);
+
+	assert!(
+		Assembly::New("Core").Material("Seal,two").Check().is_err(),
+		"comma in material name must be refused"
+	);
+
+	assert!(
+		Assembly::New("Core").Material("Seal").Require("a|b").Check().is_err(),
+		"pipe in required key must be refused"
+	);
+
 	assert_eq!(Assembly::Parse("Core|m:Seal|a:|r:|p:|x:extra"), None);
 
 	assert_eq!(Assembly::Parse("Core|m:Seal|a:|r:|"), None);

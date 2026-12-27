@@ -1,6 +1,6 @@
 //! # Reactor::Conformance::Report: suite aggregation, certificates and fidelity
 
-use std::collections::BTreeMap;
+use bbtree::unsync::BBTreeMap;
 
 use crate::Routing::Fidelity;
 use super::{Certificate, OracleKind, Suite, Verdict};
@@ -91,8 +91,8 @@ impl Report {
 	/// Certificates aggregated per `(surface, family)` across every suite,
 	/// sorted ascending by `surface` then `family`.
 	pub fn certificates(&self) -> Vec<Certificate> {
-		let mut Aggregates:BTreeMap<(String, String), Aggregate> =
-			BTreeMap::new();
+		let mut Aggregates:BBTreeMap<(String, String), Aggregate> =
+			BBTreeMap::new();
 
 		for suite in &self.suites {
 			for check in &suite.checks {

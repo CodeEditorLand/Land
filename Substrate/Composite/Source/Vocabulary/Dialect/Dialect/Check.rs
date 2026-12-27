@@ -18,8 +18,24 @@ impl Dialect {
 			return Err(format!("dialect `{}` contains whitespace", self.Name));
 		}
 
+		if self.Name.contains('@') || self.Name.contains('|') {
+			return Err(format!(
+				"dialect `{}` contains a text delimiter",
+				self.Name
+			));
+		}
+
 		if self.Version.is_empty() {
 			return Err(format!("dialect `{}` has no version", self.Name));
+		}
+
+		if self.Version.chars().any(char::is_whitespace)
+			|| self.Version.contains('|')
+		{
+			return Err(format!(
+				"dialect `{}` version contains whitespace or a text delimiter",
+				self.Name
+			));
 		}
 
 		if self.Operations.is_empty() {
@@ -39,9 +55,12 @@ impl Dialect {
 				));
 			}
 
-			if Operation.chars().any(char::is_whitespace) {
+			if Operation.chars().any(char::is_whitespace)
+				|| Operation.contains(',')
+			{
 				return Err(format!(
-					"dialect `{}` operation `{Operation}` contains whitespace",
+					"dialect `{}` operation `{Operation}` contains whitespace \
+					 or a list delimiter",
 					self.Name
 				));
 			}

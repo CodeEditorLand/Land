@@ -595,3 +595,51 @@ fn Incompatible_Candidates_Are_Never_Selected_And_Reports_List_Every_Gap() {
 
 	assert_eq!(Report.exact + Report.equivalent, 1);
 }
+
+/// Concurrent observations of one implementation lose no health update.
+#[test]
+fn Concurrent_Records_Keep_Every_Health_Update() {
+	let Shared = Router::new(
+		Plan::new(vec![Surface::new(
+			"file:write",
+			"FileSystem",
+			Contract::Request(),
+			vec![Candidate::new(
+				Route::Native,
+				"native:write",
+				Fidelity::Exact,
+			)],
+		)]),
+		64,
+		0,
+	);
+
+	let Failed = Observation::new(
+		"file:write",
+		Route::Native,
+		"native:write",
+		Fidelity::Exact,
+		ResultKind::Failed,
+	);
+
+	std::thread::scope(|Scope| {
+		let mut Handles = Vec::new();
+
+		for _ in 0..8 {
+			Handles.push(Scope.spawn(|| {
+				for _ in 0..8 {
+					Shared.record(&Failed);
+				}
+			}));
+		}
+
+		for Handle in Handles {
+			Handle.join().expect("worker");
+		}
+	});
+
+	assert_eq!(
+		Shared.health("native:write").expect("health").failures(),
+		64
+	);
+}

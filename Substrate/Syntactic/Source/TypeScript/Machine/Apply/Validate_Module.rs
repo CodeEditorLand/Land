@@ -23,7 +23,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 		return Err(format!("generated TypeScript does not parse: {Messages}"));
 	}
 
-	let mut Names:BTreeSet<String> = BTreeSet::new();
+	let mut Names:BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in &Module.Sections {
 		match Each {
@@ -47,7 +47,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 				}
 
 				if Declaration.Alias.is_none() {
-					let mut Members:BTreeSet<&str> = BTreeSet::new();
+					let mut Members:BBTreeSet<&str> = BBTreeSet::new();
 
 					for Member in &Declaration.Members {
 						if !Members.insert(Member.Name.as_str()) {
@@ -68,8 +68,9 @@ pub(in crate::TypeScript::Machine) fn Fn(
 	Ok(())
 }
 
-use std::{collections::BTreeSet, path::Path};
+use std::path::Path;
 
+use bbtree::unsync::BBTreeSet;
 use oxc_allocator::Allocator;
 use oxc_ast::{
 	ast::{

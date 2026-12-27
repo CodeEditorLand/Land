@@ -11,3 +11,6 @@
 
 #[path = "Text/Splice_Refuses_Multibyte_Boundary.rs"]
 pub mod Splice_Refuses_Multibyte_Boundary;
+
+#[path = "Text/Splice_Refuses_Equal_Zero_Length_Spans.rs"]
+pub mod Splice_Refuses_Equal_Zero_Length_Spans;

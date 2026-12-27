@@ -56,12 +56,6 @@ pub fn Fn(Text:&str) -> String {
 
 	let Body = Body.trim_end();
 
-	let Body = match Trimmed.starts_with("```") {
-		true => Body,
-
-		false => Body.strip_suffix("```").unwrap_or(Body).trim_end(),
-	};
-
 	if Body.is_empty() {
 		return String::new();
 	}

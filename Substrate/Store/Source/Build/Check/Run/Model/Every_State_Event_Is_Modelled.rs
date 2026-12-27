@@ -19,8 +19,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	if let Some(Root) = S!(Parented(Store)) {
 		let Vs = Root.join("Dependency/Microsoft/Dependency/Editor/src");
 
-		let mut Cache:std::collections::HashMap<String, Vec<String>> =
-			std::collections::HashMap::new();
+		let mut Cache:bbtree::unsync::BBTreeMap<String, Vec<String>> =
+			bbtree::unsync::BBTreeMap::new();
 
 		for Each in S!(crate::Lifecycle::Event::Read(Store) |> Default) {
 			if !Cache

@@ -144,7 +144,7 @@ fn Manifest_Sorted_Round_Trip_And_Corruption() {
 
 	let Mid = Entry { Input:Digest_Of('e'), Output:Digest_Of('f'), Used:22 };
 
-	let mut Entries = BTreeMap::new();
+	let mut Entries = BBTreeMap::new();
 
 	Entries.insert("z/Last.rs".to_string(), Last.clone());
 
@@ -213,7 +213,7 @@ fn Manifest_Write_Atomic_And_Tamper_Recovery() {
 
 	assert!(Read(&Dir).is_empty());
 
-	let mut Entries = BTreeMap::new();
+	let mut Entries = BBTreeMap::new();
 
 	Entries.insert(
 		"out/A.rs".to_string(),
@@ -388,7 +388,7 @@ fn Hit_Skips_Inliner_Even_For_Unparseable_Input() {
 
 	let Key = Key_Of(&At, Input, "Test", &Context).expect("key");
 
-	let mut Entries = BTreeMap::new();
+	let mut Entries = BBTreeMap::new();
 
 	Entries.insert(
 		Key.Path.clone(),

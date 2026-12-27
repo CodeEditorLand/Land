@@ -14,6 +14,10 @@ fn Fn() {
 
 	assert!(Qualification::New("Archive/Store", "").Check().is_err());
 
+	assert!(
+		Qualification::New("Archive/Store", "receipt|split").Check().is_err()
+	);
+
 	let Parsed = Qualification::Parse(&Good.Text()).expect("parse");
 
 	assert_eq!(Parsed, Good);

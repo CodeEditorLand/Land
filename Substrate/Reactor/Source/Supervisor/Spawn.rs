@@ -47,12 +47,12 @@ where
 
 		self.next_id = self.next_id.saturating_add(1);
 
-		self.children.insert(
+		self.track(
 			abort.id(),
+			id,
 			ChildRecord { id, factory, restarts:0, max_restarts },
+			abort,
 		);
-
-		self.handles.insert(id, abort);
 
 		id
 	}

@@ -1,11 +1,11 @@
 //! # Composite::Structure::Atlas::Attributes: Attributes
 
 /// Attributes as a map for callers that need lookups.
-pub fn Fn(Node:&Node) -> BTreeMap<String, String> {
+pub fn Fn(Node:&Node) -> BBTreeMap<String, String> {
 	Node.Attributes.iter().cloned().collect()
 }
 
-use std::collections::{BTreeMap, BTreeSet};
+use bbtree::unsync::BBTreeMap;
 
 use crate::Structure::Atlas::{
 	Attributes::Fn as Attributes,

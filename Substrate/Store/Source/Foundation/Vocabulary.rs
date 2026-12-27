@@ -3014,6 +3014,12 @@ pub mod IPC {
 
 	// ---- tree ----
 
+	/// Wire method `tree:checkboxChanged`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`tree`).
+	pub const Tree_Checkbox_Changed:&str = "tree:checkboxChanged";
+
 	/// Wire method `tree:collapseElement`.
 	///
 	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
@@ -3031,6 +3037,12 @@ pub mod IPC {
 	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
 	/// (`tree`).
 	pub const Tree_Get_Children:&str = "tree:getChildren";
+
+	/// Wire method `tree:hasResolve`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`tree`).
+	pub const Tree_Has_Resolve:&str = "tree:hasResolve";
 
 	/// Wire method `tree:reveal`.
 	///

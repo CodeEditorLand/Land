@@ -21,10 +21,13 @@ pub fn Fn(
 ) -> Result<String, String> {
 	let mut Last = 0usize;
 
+	let mut Last_Empty = false;
+
 	for (Start, End, _) in Edits {
 		match *Start < Last
 			|| *End < *Start
 			|| *End > Source.len()
+			|| (*Start == *End && *Start == Last && Last_Empty)
 			|| !Source.is_char_boundary(*Start)
 			|| !Source.is_char_boundary(*End)
 		{
@@ -34,6 +37,8 @@ pub fn Fn(
 		}
 
 		Last = *End;
+
+		Last_Empty = *Start == *End;
 	}
 
 	let mut Out = super::Builder::Struct::New();
