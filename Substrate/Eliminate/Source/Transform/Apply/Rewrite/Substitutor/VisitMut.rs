@@ -421,45 +421,6 @@ impl<'a> VisitMut for Struct<'a> {
 		}
 	}
 
-	// Visit a condition in evaluation order. A `let` pattern's own binding
-	// shadows the rest of the chain, but its initialiser is still an outer
-	// read. Returns true when the target became bound in the condition.
-	fn visit_condition_mut(&mut self, E:&mut syn::Expr) -> bool {
-		match E {
-			syn::Expr::Let(Let) => {
-				self.visit_expr_mut(&mut Let.expr);
-
-				Count::Pat_Binds::Fn(&Let.pat, self.Target)
-			},
-
-			syn::Expr::Binary(Binary)
-				if matches!(Binary.op, syn::BinOp::And(_)) =>
-			{
-				let Bound = self.visit_condition_mut(&mut Binary.left);
-
-				match (Bound, self.Substituted) {
-					(true, _) => true,
-
-					(false, false) => {
-						self.visit_condition_mut(&mut Binary.right)
-					},
-
-					(false, true) => false,
-				}
-			},
-
-			syn::Expr::Paren(Inner) => {
-				self.visit_condition_mut(&mut Inner.expr)
-			},
-
-			_ => {
-				self.visit_expr_mut(E);
-
-				false
-			},
-		}
-	}
-
 	// Skip a `for` body whose pattern binds the target; the iterable is still
 	// evaluated in the outer scope.
 	fn visit_expr_for_loop_mut(&mut self, Node:&mut syn::ExprForLoop) {
@@ -499,6 +460,47 @@ impl<'a> VisitMut for Struct<'a> {
 	// A block-level item is its own scope and cannot capture an outer local,
 	// so a name inside it never reads the outer binding.
 	fn visit_item_mut(&mut self, _Node:&mut syn::Item) {}
+}
+
+impl<'a> Struct<'a> {
+	// Visit a condition in evaluation order. A `let` pattern's own binding
+	// shadows the rest of the chain, but its initialiser is still an outer
+	// read. Returns true when the target became bound in the condition.
+	fn visit_condition_mut(&mut self, E:&mut syn::Expr) -> bool {
+		match E {
+			syn::Expr::Let(Let) => {
+				self.visit_expr_mut(&mut Let.expr);
+
+				Count::Pat_Binds::Fn(&Let.pat, self.Target)
+			},
+
+			syn::Expr::Binary(Binary)
+				if matches!(Binary.op, syn::BinOp::And(_)) =>
+			{
+				let Bound = self.visit_condition_mut(&mut Binary.left);
+
+				match (Bound, self.Substituted) {
+					(true, _) => true,
+
+					(false, false) => {
+						self.visit_condition_mut(&mut Binary.right)
+					},
+
+					(false, true) => false,
+				}
+			},
+
+			syn::Expr::Paren(Inner) => {
+				self.visit_condition_mut(&mut Inner.expr)
+			},
+
+			_ => {
+				self.visit_expr_mut(E);
+
+				false
+			},
+		}
+	}
 }
 
 use proc_macro2::{Group, TokenStream, TokenTree};

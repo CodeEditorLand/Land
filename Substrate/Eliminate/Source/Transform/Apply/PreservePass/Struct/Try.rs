@@ -87,10 +87,16 @@ impl<'a> Struct<'a> {
 
 						let TypeText = self.Working.get(TypeStart..TypeEnd)?;
 
-						format!(
-							"({{ let Eliminated: {TypeText} = {InitText}; \
-							 Eliminated }})"
-						)
+						let Block = format!(
+							"{{ let Eliminated: {TypeText} = {InitText}; \
+							 Eliminated }}"
+						);
+
+						match Found.Operand {
+							true => format!("({Block})"),
+
+							false => Block,
+						}
 					},
 
 					None => {

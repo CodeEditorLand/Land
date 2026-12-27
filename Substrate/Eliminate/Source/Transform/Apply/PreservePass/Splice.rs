@@ -24,8 +24,14 @@ pub(super) fn Fn(
 
 	let TypeText = Working.get(TypeStart..TypeEnd)?;
 
-	let Core =
-		format!("({{ let Eliminated: {TypeText} = {InitText}; Eliminated }})");
+	let Block =
+		format!("{{ let Eliminated: {TypeText} = {InitText}; Eliminated }}");
+
+	let Core = match Found.Operand {
+		true => format!("({Block})"),
+
+		false => Block,
+	};
 
 	let Replacement = match Found.Literal {
 		true => {

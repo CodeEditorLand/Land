@@ -132,39 +132,6 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 		}
 	}
 
-	/// Visit a condition in evaluation order. A `let` pattern's own binding
-	/// shadows the rest of the chain, but its initialiser is still an outer
-	/// read. Returns true when the target became bound in the condition.
-	fn visit_condition(&mut self, E:&'ast syn::Expr) -> bool {
-		match E {
-			syn::Expr::Let(Let) => {
-				self.visit_expr(&Let.expr);
-
-				super::super::Pat_Binds::Fn(&Let.pat, self.Target)
-			},
-
-			syn::Expr::Binary(Binary)
-				if matches!(Binary.op, syn::BinOp::And(_)) =>
-			{
-				let Bound = self.visit_condition(&Binary.left);
-
-				match Bound {
-					true => true,
-
-					false => self.visit_condition(&Binary.right),
-				}
-			},
-
-			syn::Expr::Paren(Inner) => self.visit_condition(&Inner.expr),
-
-			_ => {
-				self.visit_expr(E);
-
-				false
-			},
-		}
-	}
-
 	fn visit_expr_closure(&mut self, Node:&'ast syn::ExprClosure) {
 		match super::super::Closure_Shadows::Fn(Node, self.Target) {
 			true => {},
@@ -254,6 +221,41 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 		visit::visit_expr_loop(self, Node);
 
 		self.InsideLoop = Saved;
+	}
+}
+
+impl<'ast> Struct<'ast> {
+	/// Visit a condition in evaluation order. A `let` pattern's own binding
+	/// shadows the rest of the chain, but its initialiser is still an outer
+	/// read. Returns true when the target became bound in the condition.
+	fn visit_condition(&mut self, E:&'ast syn::Expr) -> bool {
+		match E {
+			syn::Expr::Let(Let) => {
+				self.visit_expr(&Let.expr);
+
+				super::super::Pat_Binds::Fn(&Let.pat, self.Target)
+			},
+
+			syn::Expr::Binary(Binary)
+				if matches!(Binary.op, syn::BinOp::And(_)) =>
+			{
+				let Bound = self.visit_condition(&Binary.left);
+
+				match Bound {
+					true => true,
+
+					false => self.visit_condition(&Binary.right),
+				}
+			},
+
+			syn::Expr::Paren(Inner) => self.visit_condition(&Inner.expr),
+
+			_ => {
+				self.visit_expr(E);
+
+				false
+			},
+		}
 	}
 }
 

@@ -14,7 +14,9 @@ impl<'a> Struct<'a> {
 	/// was seen before the read.
 	fn Search_Tokens_With(
 		&mut self,
+
 		Tokens:&TokenStream,
+
 		Prefix:&mut bool,
 	) -> bool {
 		let Trees:Vec<TokenTree> = Tokens.clone().into_iter().collect();
@@ -34,6 +36,8 @@ impl<'a> Struct<'a> {
 								MacroPrefix:*Prefix,
 
 								MacroPath:self.MacroName.clone(),
+
+								Operand:true,
 
 								Shorthand:false,
 
@@ -85,6 +89,8 @@ impl<'a> Struct<'a> {
 										MacroPrefix:*Prefix,
 
 										MacroPath:self.MacroName.clone(),
+
+										Operand:false,
 
 										Shorthand:false,
 

@@ -52,9 +52,8 @@ fn Try_Submit_Is_Overloaded_At_The_Bound_And_Submit_Waits() {
 
 		assert_eq!(operations.max_in_flight(), 2);
 
-		let refused = operations.try_submit(async { Ok::<u32, String>(9) });
-
-		let future = match refused {
+		let future = match operations.try_submit(async { Ok::<u32, String>(9) })
+		{
 			Err(SubmitError::Overloaded(future)) => future,
 
 			_ => panic!("the third concurrent try_submit must be overloaded"),

@@ -140,7 +140,7 @@ mod Tests {
 		assert_eq!(
 			Fn("const N: usize = 5;\n\nfn f() {\n	g(N);\n}\n", &Options::Struct::Default()).expect("transform"),
 
-			Some("\nfn f() {\n	g(({ let Eliminated: usize = 5; Eliminated }));\n}\n".to_string())
+			Some("\nfn f() {\n	g({ let Eliminated: usize = 5; Eliminated });\n}\n".to_string())
 		);
 	}
 
@@ -280,6 +280,126 @@ mod Tests {
 		assert!(
 			Fn(
 				r#"fn f() { let X = 5; println!("{X}"); }"#,
+				&Options::Struct::Default()
+			)
+			.expect("transform")
+			.is_none()
+		);
+	}
+
+	/// An impure read is not moved across an assert macro that changes it.
+	#[test]
+	fn ImpureReadKeptPastAssertMacro() {
+		assert!(
+			Fn(
+				"fn f() { let Before = stats().0; assert!(post()); assert!(stats().0 >= Before + 1); }",
+
+				&Options::Struct::Default()
+			)
+			.expect("transform")
+			.is_none()
+		);
+	}
+
+	/// A free name moved inside a macro still kills an initialiser moved past
+	/// it.
+	#[test]
+	fn BorrowKeptPastMacroMove() {
+		assert!(
+			Fn(
+				"fn f() { let R = &Handle; assert!(consume(Handle)); g(R); }",
+				&Options::Struct::Default()
+			)
+			.expect("transform")
+			.is_none()
+		);
+	}
+
+	/// The scrutinee of an `if let` that shadows the same name still reads the
+	/// outer binding, so a second outer read keeps it.
+	#[test]
+	fn IfLetScrutineeReadsOuterBinding() {
+		assert!(
+			Fn(
+				"fn f() { let X = make(); g(X); if let Some(X) = X { h(X); } }",
+				&Options::Struct::Default()
+			)
+			.expect("transform")
+			.is_none()
+		);
+	}
+
+	/// Escaped braces before a real capture do not hide the capture from the
+	/// use count.
+	#[test]
+	fn EscapedBracesCountFormatCapture() {
+		assert!(
+			Fn(
+				r#"fn f() { let Key = After.trim(); let Some(Value) = Values.get(Key) else { return Err(format!("{{{{{Key}}}}}")); }; }"#,
+
+				&Options::Struct::Default()
+			)
+			.expect("transform")
+			.is_none()
+		);
+	}
+
+	/// A private top-level const read explicitly and through a format capture
+	/// is read twice and kept.
+	#[test]
+	fn TopConstFormatCaptureKeepsConst() {
+		assert!(
+			Fn(
+				"const S: &str = \"x\";\n\nfn f() -> String { g(S); format!(\"{S}\") }\n",
+				&Options::Struct::Default()
+			)
+			.expect("transform")
+			.is_none()
+		);
+	}
+
+	/// A block const spliced as an index base keeps the typed block grouped.
+	#[test]
+	fn BlockConstIndexIsParenthesised() {
+		let Output = Fn(
+			"fn Hex(N:u8) -> char { const DIGITS:&[u8;16] = b\"0123456789ABCDEF\"; DIGITS[(N&15) as usize] as char }",
+
+			&Options::Struct::Default(),
+		)
+		.expect("transform")
+		.expect("inlined");
+
+		assert!(
+			Output.contains(
+				"({ let Eliminated: &[u8;16] = b\"0123456789ABCDEF\"; Eliminated })[(N&15) as usize]"
+			),
+
+			"unexpected output: {Output}"
+		);
+	}
+
+	/// An impure initialiser is not moved behind an earlier value in a macro
+	/// argument list.
+	#[test]
+	fn ImpureMacroArgumentKeptWhenPrefixValue() {
+		assert!(
+			Fn(
+				"fn f() { let X = make(); assert_eq!(side(), X); }",
+				&Options::Struct::Default()
+			)
+			.expect("transform")
+			.is_none()
+		);
+	}
+
+	/// An impure index expression is not moved into an assignment whose place
+	/// already borrows the base.
+	#[test]
+	fn AssignmentIndexKeepsImpureLength() {
+		assert!(
+			Fn(
+				"fn f() { let mut Data = vec![1u8]; let Last = Data.len() - 1; Data[Last] ^= 1; }",
+
 				&Options::Struct::Default()
 			)
 			.expect("transform")

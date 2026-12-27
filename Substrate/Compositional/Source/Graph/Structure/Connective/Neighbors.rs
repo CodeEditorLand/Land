@@ -6,15 +6,13 @@ impl Connective {
 		let mut Out = Vec::new();
 
 		for Each in &self.Connections {
-			let Target = if &Each.From == Node {
+			if let Some(Target) = if &Each.From == Node {
 				Some(&Each.To)
 			} else if &Each.To == Node {
 				Some(&Each.From)
 			} else {
 				None
-			};
-
-			if let Some(Target) = Target {
+			} {
 				if !Out.iter().any(|Existing:&&Node| *Existing == Target) {
 					Out.push(Target);
 				}

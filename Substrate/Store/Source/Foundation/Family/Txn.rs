@@ -29,9 +29,7 @@ pub fn Fn<T>(
 
 	match Work() {
 		Ok(Value) => {
-			let Write = Active.with(|Cell| Cell.borrow_mut().take());
-
-			if let Some(Write) = Write {
+			if let Some(Write) = Active.with(|Cell| Cell.borrow_mut().take()) {
 				Record_Commitlog::Fn(&Write)?;
 
 				Clear_Events::Fn(&Write)?;

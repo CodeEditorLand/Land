@@ -7,6 +7,8 @@ pub fn Fn(Stmt:&Stmt, Target:&str, Initializer:&Expr) -> Option<Struct> {
 
 		InBorrow:false,
 
+		InIndexBase:false,
+
 		InOperand:false,
 
 		Initializer,

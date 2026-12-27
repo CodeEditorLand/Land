@@ -114,14 +114,15 @@ pub(super) fn Fn(
 			// is recorded beside the new one before it is replaced.
 			let Digest_Key = format!("Metadata/{Projection_Name}/digest");
 
-			let Prior:Option<Vec<u8>> =
-				match S!(Try(Meta.get(Digest_Key.as_str())))? {
-					Some(Value) => Some(Value.value().to_vec()),
+			if let Some(Prior) = {
+				let Eliminated:Option<Vec<u8>> =
+					match S!(Try(Meta.get(Digest_Key.as_str())))? {
+						Some(Value) => Some(Value.value().to_vec()),
 
-					None => None,
-				};
-
-			if let Some(Prior) = Prior {
+						None => None,
+					};
+				Eliminated
+			} {
 				S!(Try(Meta.insert(
 					format!("Metadata/{Projection_Name}/previous").as_str(),
 					Prior.as_slice(),

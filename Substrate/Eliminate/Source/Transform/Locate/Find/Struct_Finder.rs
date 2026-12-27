@@ -17,6 +17,10 @@ pub(super) struct Struct<'a> {
 	/// True while the visitor is inside a borrowing position.
 	pub(super) InBorrow:bool,
 
+	/// True while the visitor is descending into the base of an index
+	/// expression, where a block replacement must be parenthesised.
+	pub(super) InIndexBase:bool,
+
 	/// The last path segment of the macro whose tokens are being searched.
 	pub(super) MacroName:Option<String>,
 }

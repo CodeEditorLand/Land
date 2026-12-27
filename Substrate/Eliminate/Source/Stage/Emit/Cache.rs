@@ -976,12 +976,12 @@ fn Collect(
 	let mut Dead:Vec<String> = Vec::new();
 
 	for (Path, _) in Entries.iter() {
-		let Size = std::fs::metadata(Output_Path(&Context.Workspace, Path))
-			.ok()
-			.filter(|Meta| Meta.is_file())
-			.map(|Meta| Meta.len());
-
-		if let Some(Size) = Size {
+		if let Some(Size) =
+			std::fs::metadata(Output_Path(&Context.Workspace, Path))
+				.ok()
+				.filter(|Meta| Meta.is_file())
+				.map(|Meta| Meta.len())
+		{
 			Sizes.insert(Path.clone(), Size);
 		} else if Path.as_str() != Keep {
 			Dead.push(Path.clone());

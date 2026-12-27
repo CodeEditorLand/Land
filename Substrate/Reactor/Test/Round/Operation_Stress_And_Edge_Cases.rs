@@ -343,21 +343,19 @@ fn Concurrent_Submits_Respect_Permit_Bound_And_Settle_Once() {
 
 				let key = handle.key();
 
-				let value = handle.wait().await.expect("operation succeeds");
-
-				(key, value)
+				(key, handle.wait().await.expect("operation succeeds"))
 			}));
 		}
 
 		let mut results:Vec<(RequestKey, u32)> = Vec::new();
 
 		for worker in workers {
-			let result = tokio::time::timeout(Duration::from_secs(20), worker)
-				.await
-				.expect("submit worker completes")
-				.unwrap();
-
-			results.push(result);
+			results.push(
+				tokio::time::timeout(Duration::from_secs(20), worker)
+					.await
+					.expect("submit worker completes")
+					.unwrap(),
+			);
 		}
 
 		assert_eq!(results.len(), TOTAL as usize);
@@ -474,13 +472,13 @@ fn Racing_Cancel_And_Complete_Settle_Each_Operation_Exactly_Once() {
 					.expect("cancel racer completes")
 					.unwrap();
 
-			let status =
+			let delivered = matches!(
 				tokio::time::timeout(Duration::from_secs(10), completer)
 					.await
 					.expect("complete racer completes")
-					.unwrap();
-
-			let delivered = matches!(status, CompletionStatus::Delivered);
+					.unwrap(),
+				CompletionStatus::Delivered
+			);
 
 			assert!(
 				cancelled ^ delivered,
@@ -571,13 +569,11 @@ fn Overload_Refusals_Do_Not_Start_Futures_Or_Leak_Permits() {
 		for _ in 0..64 {
 			let flag = started.clone();
 
-			let refused = operations.try_submit(async move {
+			match operations.try_submit(async move {
 				flag.store(true, Ordering::SeqCst);
 
 				Ok::<u32, String>(1)
-			});
-
-			match refused {
+			}) {
 				Err(SubmitError::Overloaded(future)) => {
 					drop(future);
 				},
@@ -645,10 +641,14 @@ fn Absurd_In_Flight_Bound_Is_Clamped_Not_A_Panic() {
 			tokio::sync::Semaphore::MAX_PERMITS
 		);
 
-		let handle =
-			operations.try_submit(async { Ok::<u32, String>(1) }).unwrap();
-
-		assert_eq!(handle.wait().await, Ok(1));
+		assert_eq!(
+			operations
+				.try_submit(async { Ok::<u32, String>(1) })
+				.unwrap()
+				.wait()
+				.await,
+			Ok(1)
+		);
 
 		drop(operations);
 

@@ -112,12 +112,19 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 	// Treat every mention as a by-value use so an initialiser reading that
 	// name is never moved across the macro.
 	fn visit_expr_macro(&mut self, Node:&'ast syn::ExprMacro) {
+		match self.SkipOperators {
+			true => return,
+
+			false => {},
+		}
+
 		match self.Found {
 			true => {},
 
 			false => {
 				match crate::Transform::Analyze::Count::CountIdentifiersInTokenStream::Fn(
 					&Node.mac.tokens,
+
 					self.Target,
 				) {
 					0 => {},
@@ -129,12 +136,19 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 	}
 
 	fn visit_stmt_macro(&mut self, Node:&'ast syn::StmtMacro) {
+		match self.SkipOperators {
+			true => return,
+
+			false => {},
+		}
+
 		match self.Found {
 			true => {},
 
 			false => {
 				match crate::Transform::Analyze::Count::CountIdentifiersInTokenStream::Fn(
 					&Node.mac.tokens,
+
 					self.Target,
 				) {
 					0 => {},

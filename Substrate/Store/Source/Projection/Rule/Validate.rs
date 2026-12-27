@@ -36,15 +36,13 @@ pub fn Fn(
 		return Err(format!("rule `{}` names no input rail", Each.ID));
 	}
 
-	let Needed = match Each.Kind.as_str() {
+	if let Some(Needed) = match Each.Kind.as_str() {
 		"Not" => Some(1),
 
 		"Implies" | "Unless" => Some(2),
 
 		_ => None,
-	};
-
-	if let Some(Needed) = Needed {
+	} {
 		if Each.Inputs.len() != Needed {
 			return Err(format!(
 				"rule `{}` kind `{}` needs {Needed} input(s), got {}",

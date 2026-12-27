@@ -69,6 +69,10 @@ pub struct Struct {
 	/// capture before the read: an impure initialiser moved to this read
 	/// would then be evaluated after that earlier token.
 	pub MacroPrefix:bool,
+
+	/// True when the read sits in an operand position where a block
+	/// replacement needs parentheses to stay one expression.
+	pub Operand:bool,
 }
 
 pub mod Fn;
