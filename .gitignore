@@ -6,6 +6,7 @@
 /Target/
 .turbo/
 .ruff_cache/
+.build/logs/integration-tests/
 
 # Rust compiler ICE dumps (compiler panics write rustc-ice-*.txt into the cwd)
 rustc-ice-*.txt
