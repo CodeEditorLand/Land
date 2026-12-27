@@ -10,16 +10,16 @@
  *   node Script/CheckServiceGraph.mjs --Root <Land root>
  *
  * Errors (exit code 1): a Sky/Wind `__CEL_SERVICES__` read the accessor never
- * populates; a read absent from the declared bag and not in the known-drift
- * allowlist; a declared bag key the accessor never populates; a `Resolve()`
- * exposed service with no registrant; a `registerSingleton` whose decorator
- * resolves to no service fact; a `State<T>` consumer type with no declared
- * `.manage()` provider; a declared provider expression that no longer exists.
+ * populates; a `Resolve()` exposed service with no registrant; a
+ * `registerSingleton` decorator that resolves to no service fact; a `State<T>`
+ * consumer type with no derived `.manage()` provider.
  *
- * Warnings (exit code 0): zero-dependent services (prune candidates),
- * duplicate service ids/symbols, consumed services with only dynamic
- * registrations, multi-module registrants, unread accessor keys, and the
- * impact of Rest's `Disable::Witness` modules.
+ * Warnings (exit code 0): bag reads not declared in `CelServicesProbe` and
+ * declared keys the accessor never populates (derived drift, no allowlist);
+ * zero-dependent services (prune candidates); duplicate service ids/symbols;
+ * consumed services with only dynamic registrations; multi-module registrants;
+ * unread accessor keys; `.manage()` providers whose type is not derivable from
+ * the Rust source; and the impact of Rest's `Disable::Witness` modules.
  *
  * Read-only. Writes only the `--Out` file when given.
  */
@@ -30,6 +30,7 @@ import { fileURLToPath } from "node:url";
 
 import {
 	DisabledImpact,
+	ProfileReachability,
 	Validate,
 } from "./ServiceGraph.mjs";
 
@@ -44,6 +45,8 @@ function Usage() {
 		"  --Out <file>       Also write the JSON report to <file>.",
 		"  --Disabled <list>  Comma-separated disabled modules; print registrations",
 		"                     they would remove while outside consumers remain.",
+		"  --Sides <list>     Comma-separated reachable sides (browser, node, both);",
+		"                     include the per-profile pruneCandidates view.",
 		"  --NoWitness        Skip the Disable::Witness impact warnings.",
 		"  --Help             Show this help.",
 	].join("\n");
@@ -55,6 +58,7 @@ function Arguments(Argv) {
 		Json: false,
 		Out: null,
 		Disabled: [],
+		Sides: [],
 		Witness: true,
 		Help: false,
 	};
@@ -86,6 +90,14 @@ function Arguments(Argv) {
 			if (!Value) throw new Error("--Disabled needs a comma-separated module list");
 
 			Options.Disabled = Value.split(",")
+				.map((Each) => Each.trim())
+				.filter(Boolean);
+		} else if (Argument === "--Sides" || Argument === "--sides") {
+			const Value = Argv[++Index];
+
+			if (!Value) throw new Error("--Sides needs a comma-separated side list");
+
+			Options.Sides = Value.split(",")
 				.map((Each) => Each.trim())
 				.filter(Boolean);
 		} else {
@@ -133,11 +145,19 @@ const Report = {
 		exposed: Result.Bag.Exposed,
 	},
 	tauri: {
+		providers: Result.Tauri.Providers,
 		missingProviders: Result.Tauri.MissingProviders,
-		staleProviders: Result.Tauri.StaleProviders,
+		unresolvedProviders: Result.Tauri.UnresolvedProviders,
 		managedWithoutConsumers: Result.Tauri.ManagedWithoutConsumers,
 	},
 	disabledImpact: Disabled,
+	profile:
+		Options.Sides.length > 0
+			? ProfileReachability(Result, {
+					ReachableSides: Options.Sides,
+					DisabledModules: Options.Disabled,
+				})
+			: null,
 };
 
 if (Options.Out) {
@@ -172,7 +192,7 @@ if (Options.Json) {
 	);
 
 	console.log(
-		`  tauri: ${Summary.tauri.manageCalls} .manage() providers, ${Summary.tauri.declaredManaged} declared managed states, ${Summary.tauri.stateConsumerTypes} State<T> consumer types across ${Summary.tauri.stateConsumerFiles} files; ${Summary.tauri.missingProviders} unmanaged, ${Summary.tauri.staleProviders} stale`,
+		`  tauri: ${Summary.tauri.manageCalls} .manage() providers, ${Summary.tauri.derivedManagedTypes} managed types derived from Rust, ${Summary.tauri.stateConsumerTypes} State<T> consumer types across ${Summary.tauri.stateConsumerFiles} files; ${Summary.tauri.missingProviders} unmanaged, ${Summary.tauri.unresolvedProviders} untyped providers`,
 	);
 
 	if (Errors.length) {
@@ -199,6 +219,12 @@ if (Options.Json) {
 				`  ${Entry.service}: registered only by ${Entry.registrants.join(", ")}; ${Entry.consumersOutside.length} outside consumers remain (${Entry.consumersOutside.slice(0, 6).join(", ")}${Entry.consumersOutside.length > 6 ? ", ..." : ""})`,
 			);
 		}
+	}
+
+	if (Report.profile) {
+		console.log(
+			`\nProfile sides=[${Report.profile.reachableSides.join(", ")}]: ${Report.profile.pruneCandidates.length} prune candidates (zero-dependent services reachable on these sides)`,
+		);
 	}
 
 	if (Options.Out) console.log(`\nJSON report: ${Options.Out}`);

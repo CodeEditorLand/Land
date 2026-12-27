@@ -440,10 +440,10 @@ export function FeatureTable(Manifest) {
 		return new Map();
 	}
 
-	const Map = new Map();
+	const Table = new globalThis.Map();
 
 	for (const [Name, Value] of Object.entries(Features)) {
-		Map.set(
+		Table.set(
 			Name,
 			Array.isArray(Value)
 				? Value.filter((Each) => typeof Each === "string")
@@ -451,7 +451,7 @@ export function FeatureTable(Manifest) {
 		);
 	}
 
-	return Map;
+	return Table;
 }
 
 /**

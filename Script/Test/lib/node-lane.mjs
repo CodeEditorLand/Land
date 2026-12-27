@@ -1376,17 +1376,125 @@ export async function runNodeLane(options) {
 			const passedTests = new WeakSet();
 			/** @type {any} */
 			let runner;
+			let settled = false;
+			let timedOut = false;
+			/** @type {string | null} */
+			let timedOutAt = null;
+			const trace = process.env.LAND_TEST_TRACE_MODULES === "1";
+			const startedAt = Date.now();
+			const watchdogOverride = Number(
+				process.env.LAND_TEST_WATCHDOG_MS ?? "",
+			);
+			const watchdogLimit =
+				Number.isFinite(watchdogOverride) && watchdogOverride > 0
+					? watchdogOverride
+					: null;
+
+			if (trace) {
+				process.stderr.write(`land-test[node] start ${moduleId}\n`);
+			}
 
 			try {
 				await new Promise((resolve, reject) => {
+					/** @type {ReturnType<typeof setInterval> | null} */
+					let watchdog = null;
+					const baseTimeout = timeout > 0 ? timeout : 5000;
+					let lastActivity = Date.now();
+					const touch = () => {
+						lastActivity = Date.now();
+					};
+
 					try {
-						runner = moduleMocha.run((failures) => resolve(failures));
+						runner = moduleMocha.run((failures) => {
+							if (settled) {
+								return;
+							}
+
+							settled = true;
+
+							if (watchdog) {
+								clearInterval(watchdog);
+							}
+
+							resolve(failures);
+						});
 					} catch (error) {
 						reject(error);
 						return;
 					}
 
+					// Reset the inactivity watchdog on every runner event. Mocha's
+					// own per-test timeout cannot fire when a hook/test disables it
+					// or an async step never settles; this keeps one stuck module
+					// from hanging the whole lane.
+					for (const eventName of [
+						"test",
+						"test end",
+						"hook",
+						"hook end",
+						"suite",
+						"suite end",
+						"pass",
+						"pending",
+						"fail",
+						"retry",
+					]) {
+						runner.on(eventName, touch);
+					}
+
+					watchdog = setInterval(() => {
+						if (settled) {
+							return;
+						}
+
+						let effective = baseTimeout;
+						const runnable = runner.test ?? runner.currentRunnable;
+
+						try {
+							const value = runnable?.timeout?.();
+
+							if (typeof value === "number" && value > 0) {
+								effective = Math.max(baseTimeout, value);
+							}
+						} catch {
+							// keep the base timeout
+						}
+
+						const limit =
+							watchdogLimit ?? Math.max(effective + 10000, 15000);
+
+						if (Date.now() - lastActivity <= limit) {
+							return;
+						}
+
+						settled = true;
+						timedOut = true;
+						timedOutAt =
+							typeof runnable?.fullTitle === "function"
+								? runnable.fullTitle()
+								: null;
+
+						try {
+							runner.abort?.();
+						} catch {
+							// best effort
+						}
+
+						try {
+							runner.dispose?.();
+						} catch {
+							// best effort
+						}
+
+						resolve(undefined);
+					}, watchdogLimit ? 100 : 1000);
+					watchdog.unref?.();
+
 					runner.on("pass", (test) => {
+						if (settled) {
+							return;
+						}
+
 						entry.passed++;
 						entry.durationMs +=
 							typeof test.duration === "number" && test.duration > 0
@@ -1406,6 +1514,10 @@ export async function runNodeLane(options) {
 					});
 
 					runner.on("pending", (test) => {
+						if (settled) {
+							return;
+						}
+
 						entry.pending++;
 
 						if (includeTests) {
@@ -1420,6 +1532,10 @@ export async function runNodeLane(options) {
 					});
 
 					runner.on("fail", (runnable, error) => {
+						if (settled) {
+							return;
+						}
+
 						const described = describeError(error);
 						const title =
 							typeof runnable.fullTitle === "function"
@@ -1466,12 +1582,22 @@ export async function runNodeLane(options) {
 					});
 
 					runner.once("end", () => {
+						if (watchdog) {
+							clearInterval(watchdog);
+						}
+
 						if (typeof runner.dispose === "function") {
 							runner.dispose();
 						}
 					});
 				});
 			} catch (error) {
+				if (trace) {
+					process.stderr.write(
+						`land-test[node] error ${moduleId} ${describeError(error).message}\n`,
+					);
+				}
+
 				const described = describeError(error);
 				/** @type {Record<string, unknown>} */
 				const failure = {
@@ -1494,6 +1620,37 @@ export async function runNodeLane(options) {
 						state: "error",
 					}),
 				);
+				return;
+			}
+
+			if (timedOut) {
+				const message = `module made no test progress within the watchdog window${timedOutAt ? ` while running "${timedOutAt}"` : ""}; aborted`;
+				const failures = [
+					...entry.failures,
+					{ message, title: moduleId, type: "timeout" },
+				];
+
+				results.set(
+					moduleId,
+					makeModuleResult({
+						durationMs: Date.now() - startedAt,
+						failed: entry.failed + 1,
+						failures,
+						kind: record.kind,
+						layer: record.layer,
+						module: moduleId,
+						passed: entry.passed,
+						pending: entry.pending,
+						state: "failed",
+					}),
+				);
+
+				if (trace) {
+					process.stderr.write(
+						`land-test[node] timeout ${moduleId} ${message}\n`,
+					);
+				}
+
 				return;
 			}
 
@@ -1538,6 +1695,12 @@ export async function runNodeLane(options) {
 					tests: includeTests ? entry.tests : undefined,
 				}),
 			);
+
+			if (trace) {
+				process.stderr.write(
+					`land-test[node] done ${moduleId} state=${state} passed=${entry.passed} failed=${entry.failed} pending=${entry.pending} ms=${Date.now() - startedAt}\n`,
+				);
+			}
 		};
 
 		/** @type {Array<{ moduleMocha: any, record: any }>} */

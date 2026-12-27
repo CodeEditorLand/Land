@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 
 import {
+	BuildTauriStateGraph,
 	CreateDecoratorResolver,
 	DisabledImpact,
 	MatchingBrace,
-	MountainManagedStates,
 	ParseAccessorBagKeys,
 	ParseAccessorResolves,
 	ParseBagDeclaration,
@@ -13,7 +16,10 @@ import {
 	ParseManageCalls,
 	ParseRefinedDecorators,
 	ParseRegisterSingletonCalls,
+	ParseRustAliases,
+	ParseRustTypeNames,
 	ParseStateConsumers,
+	ProfileReachability,
 	SplitArguments,
 	StripRustComments,
 } from "../../ServiceGraph.mjs";
@@ -363,12 +369,149 @@ test("StripRustComments hides documented State types", () => {
 	]);
 });
 
-test("MountainManagedStates entries are complete", () => {
-	for (const State of MountainManagedStates) {
-		assert.ok(State.type.length > 0);
-		assert.ok(State.expression.length > 0);
-		assert.match(State.site, /\.rs$/);
+test("ParseRustAliases and ParseRustTypeNames read use/struct/type declarations", () => {
+	const Text = [
+		"use crate::state::SharedApplicationState::Type as SharedApplicationState;",
+		"use crate::Binary::ServiceRegistry::Struct as ServiceRegistryFn;",
+		"pub struct Prepared { pub AppStateArc: SharedApplicationState }",
+		"pub enum Mode { A }",
+		"pub type Shared = Arc<Mutex<State>>;",
+	].join("\n");
+
+	const Aliases = ParseRustAliases(Text);
+
+	assert.equal(
+		Aliases.get("SharedApplicationState"),
+		"crate::state::SharedApplicationState::Type",
+	);
+
+	assert.equal(
+		Aliases.get("ServiceRegistryFn"),
+		"crate::Binary::ServiceRegistry::Struct",
+	);
+
+	const Names = ParseRustTypeNames(Text);
+
+	assert.ok(Names.has("Prepared"));
+	assert.ok(Names.has("Mode"));
+	assert.ok(Names.has("Shared"));
+});
+
+test("Tauri managed state types are derived from Rust source", () => {
+	const Root = mkdtempSync(join(tmpdir(), "land-service-graph-"));
+
+	try {
+		mkdirSync(join(Root, "state"), { recursive: true });
+
+		writeFileSync(
+			join(Root, "state", "SharedApplicationState.rs"),
+			"pub type Type = Arc<ApplicationState>;\n",
+		);
+
+		writeFileSync(
+			join(Root, "state", "Prepared.rs"),
+			[
+				"use crate::state::SharedApplicationState::Type as SharedApplicationState;",
+				"pub struct Struct { pub AppStateArc:SharedApplicationState }",
+			].join("\n"),
+		);
+
+		writeFileSync(
+			join(Root, "main.rs"),
+			[
+				"use crate::state::Prepared::Struct as Prepared;",
+				"pub struct ApplicationRunTime {}",
+				"pub struct DNSPort(pub u16);",
+				"fn boot(prepared: Prepared) {",
+				"  let Runtime = Arc::new(ApplicationRunTime::Create(1));",
+				"  app.manage(Runtime.clone());",
+				"  app.manage(prepared.AppStateArc.clone());",
+				"  app.manage(DNSPort::Struct(0));",
+				"}",
+			].join("\n"),
+		);
+
+		writeFileSync(
+			join(Root, "cmd.rs"),
+			[
+				"pub struct ApplicationState {}",
+				"fn ok(runtime: State<'_, Arc<ApplicationRunTime>>, state: State<'_, Arc<ApplicationState>>, dns: State<'_, DNSPort>) {}",
+				"fn bad(ghost: State<'_, GhostState>) {}",
+			].join("\n"),
+		);
+
+		const Graph = BuildTauriStateGraph(Root, { MountainSource: "." });
+
+		const ProviderTypes = Graph.Providers.map(
+			(Provider) => Provider.type,
+		).sort();
+
+		assert.deepEqual(ProviderTypes, [
+			"Arc<ApplicationRunTime>",
+			"Arc<ApplicationState>",
+			"DNSPort",
+		]);
+
+		assert.deepEqual(
+			Graph.MissingProviders.map((Entry) => Entry.type),
+			["GhostState"],
+		);
+
+		assert.deepEqual(Graph.UnresolvedProviders, []);
+	} finally {
+		rmSync(Root, { recursive: true, force: true });
 	}
+});
+
+test("ProfileReachability filters unused services by reachable side", () => {
+	const Result = {
+		Analysis: {
+			Unused: [
+				{
+					id: "browserOnly",
+					module: "m1",
+					side: "browser",
+					registrations: [
+						{
+							registrant: "r1",
+							mode: "Delayed",
+							kind: "registerSingleton",
+						},
+					],
+				},
+				{ id: "nodeOnly", module: "m2", side: "node", registrations: [] },
+				{ id: "bothSides", module: "m3", side: "both", registrations: [] },
+				{
+					id: "unknownSide",
+					module: "m4",
+					side: "unknown",
+					registrations: [],
+				},
+			],
+		},
+		Graph: { Registrations: [], RegistrantsById: new Map(), Consumers: [] },
+	};
+
+	const Browser = ProfileReachability(Result, { ReachableSides: ["browser"] });
+
+	assert.deepEqual(Browser.reachableSides, ["browser"]);
+
+	assert.deepEqual(
+		Browser.pruneCandidates.map((Candidate) => Candidate.id),
+		["browserOnly", "bothSides"],
+	);
+
+	assert.deepEqual(Browser.disabledImpact, []);
+
+	const Node = ProfileReachability(Result, {
+		ReachableSides: ["node"],
+		IncludeUnknown: true,
+	});
+
+	assert.deepEqual(
+		Node.pruneCandidates.map((Candidate) => Candidate.id),
+		["nodeOnly", "bothSides", "unknownSide"],
+	);
 });
 
 test("MatchingBrace respects strings and comments", () => {

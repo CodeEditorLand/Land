@@ -394,20 +394,20 @@ test("writeReport writes a stable JSON document and supports '-'", () => {
 		assert.equal(parsed.schema, REPORT_SCHEMA);
 		assert.equal(parsed.lane, "node");
 		assert.deepEqual(Object.keys(parsed), [
-			"schema",
+			"errors",
 			"generatedAt",
 			"lane",
-			"variant",
-			"package",
-			"nodeVersion",
-			"target",
 			"manifest",
-			"selection",
-			"ok",
-			"totals",
-			"errors",
-			"warnings",
 			"modules",
+			"nodeVersion",
+			"ok",
+			"package",
+			"schema",
+			"selection",
+			"target",
+			"totals",
+			"variant",
+			"warnings",
 		]);
 
 		const inline = writeReport("-", report);

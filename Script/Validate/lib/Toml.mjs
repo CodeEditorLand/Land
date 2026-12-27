@@ -36,8 +36,8 @@ export function ParseToml(Input, Source = "<toml>") {
 	const Text = Input.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
 	const Length = Text.length;
 	let Pos = 0;
-	let Current = {};
 	const Root = {};
+	let Current = Root;
 
 	const Line = (At = Pos) => {
 		let Number = 1;

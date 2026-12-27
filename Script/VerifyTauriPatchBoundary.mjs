@@ -421,6 +421,30 @@ if (HandlerMatch) {
 	);
 }
 
+// ---- 4. Mountain artifact reuse: diagnostic keys are not baked ------------
+
+// `Profile`, `Pack`, `Bundle` and `Compiler` only feed the debug startup
+// banner. Baking them as `cargo:rustc-env` split Mountain's compile fingerprint
+// between variants that differ only in `Pack` (debug-bundled vs
+// debug-bundled-all), so they must stay runtime reads.
+{
+	const BuildScript = Read(`${Mountain}/Configuration/Build.rs`);
+	const Banner = Read(
+		`${Mountain}/Configuration/Source/Binary/Main/Entry/Parse/Run.rs`,
+	);
+	for (const Key of ["Profile", "Pack", "Bundle", "Compiler"]) {
+		Check(
+			`mountain: ${Key} is not baked as a compile-time input`,
+			!BuildScript.includes(`"${Key}"`),
+		);
+		Check(
+			`mountain: startup banner reads ${Key} at runtime, not via option_env!`,
+			!Banner.includes(`option_env!("${Key}")`) &&
+				Banner.includes(`std::env::var("${Key}")`),
+		);
+	}
+}
+
 for (const Name of Passed) console.log(`PASS ${Name}`);
 for (const Name of Warnings) console.log(`WARN ${Name}`);
 for (const Name of Failed) console.log(`FAIL ${Name}`);

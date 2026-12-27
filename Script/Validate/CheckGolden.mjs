@@ -43,6 +43,13 @@ export const GoldenRelative =
 /** Relative directory whose every file is snapshotted. */
 export const ArtifactRelative = ".config/land/generated";
 
+/**
+ * Subtrees owned by another freshness mechanism. `knowledge-dce/` carries its
+ * own Certificate/Plan digests validated by `Script/CheckKnowledgeDce.mjs`
+ * (knowledge-dce-machine); snapshotting it here would double-own its update.
+ */
+const ExcludedPrefixes = [".config/land/generated/knowledge-dce/"];
+
 /** Collect the current artifact digest map. */
 export function CollectArtifacts(Root) {
 	const Directory = join(Root, ArtifactRelative);
@@ -50,6 +57,10 @@ export function CollectArtifacts(Root) {
 
 	for (const File of WalkFiles(Directory, { IgnoreDirs: [] })) {
 		const Relative = RelativeTo(Root, File);
+
+		if (ExcludedPrefixes.some((Prefix) => Relative.startsWith(Prefix))) {
+			continue;
+		}
 
 		Artifacts[Relative] = {
 			bytes: statSync(File).size,

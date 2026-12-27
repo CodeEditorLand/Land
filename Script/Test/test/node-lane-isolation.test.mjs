@@ -326,3 +326,59 @@ import "./sharedHooks.js";
 		],
 	);
 });
+
+test("node lane: a module that disables the Mocha timeout and never settles is bounded by the watchdog", (t) => {
+	const fixture = makeFixture({
+		files: {
+			"vs/base/test/common/hang.test": `suite("hanging suite", () => {
+	test("never settles and disables the timeout", function () {
+		this.timeout(0);
+		return new Promise(() => {});
+	});
+});
+`,
+			"vs/base/test/common/afterHang.test": `suite("after hang", () => {
+	test("still runs after a stuck module", () => {});
+});
+`,
+		},
+		modules: [
+			mod("vs/base/test/common/hang.test"),
+			mod("vs/base/test/common/afterHang.test"),
+		],
+	});
+	t.after(() => fixture.cleanup());
+
+	const result = runCli(
+		fixture,
+		[
+			"--lane",
+			"node",
+			"--out",
+			fixture.vsDir,
+			"--json",
+			fixture.reportPath,
+			"--reporter",
+			"none",
+		],
+		{ env: { LAND_TEST_WATCHDOG_MS: "1500" } },
+	);
+
+	assert.equal(result.status, 1, result.stderr);
+	assert.ok(result.report, result.stderr);
+	assert.equal(result.report.ok, false);
+	assert.equal(result.report.totals.modules, 2);
+	assert.equal(result.report.totals.failedModules, 1);
+	assert.equal(result.report.totals.passedModules, 1);
+	assert.equal(result.report.totals.passed, 1);
+
+	const [hang, afterHang] = result.report.modules;
+
+	assert.equal(hang.module, "vs/base/test/common/hang.test");
+	assert.equal(hang.state, "failed");
+	assert.equal(hang.failures.at(-1).type, "timeout");
+	assert.match(hang.failures.at(-1).message, /watchdog window/);
+	assert.equal(afterHang.module, "vs/base/test/common/afterHang.test");
+	assert.equal(afterHang.state, "passed");
+	assert.equal(afterHang.passed, 1);
+});

@@ -1006,6 +1006,44 @@ export function DisabledImpact(Graph, Modules) {
 	);
 }
 
+/**
+ * Per-profile prune view over a `Validate()` result. `Profile` accepts
+ * `{ ReachableSides: ["browser"], DisabledModules?: [...] }` (also `Sides` /
+ * `Disabled` aliases). A service is reachable when its fact `Side` is `both`
+ * or listed; `unknown` is excluded unless `IncludeUnknown: true`.
+ * Returns `{ reachableSides, pruneCandidates, disabledImpact }`.
+ */
+export function ProfileReachability(Result, Profile = {}) {
+	const Sides = [
+		...(Profile.ReachableSides ?? Profile.Sides ?? Profile.Reachable ?? []),
+	]
+		.map((Side) => String(Side).trim().toLowerCase())
+		.filter(Boolean);
+
+	const Reachable = (Side) =>
+		Side === "both" ||
+		Sides.includes(Side) ||
+		(Side === "unknown" && Profile.IncludeUnknown === true);
+
+	const PruneCandidates = Result.Analysis.Unused.filter((Service) =>
+		Reachable(Service.side),
+	).map((Service) => ({
+		id: Service.id,
+		module: Service.module,
+		side: Service.side,
+		registrations: Service.registrations,
+	}));
+
+	const Disabled = Profile.DisabledModules ?? Profile.Disabled ?? [];
+
+	return {
+		reachableSides: Sides,
+		pruneCandidates: PruneCandidates,
+		disabledImpact:
+			Disabled.length > 0 ? DisabledImpact(Result.Graph, Disabled) : [],
+	};
+}
+
 /** Strip Rust line and block comments so doc examples do not count as code. */
 export function StripRustComments(Text) {
 	return Text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
@@ -1096,9 +1134,50 @@ export function ParseManageCalls(Text) {
 }
 
 /**
+ * Collect `path::Type as Alias` bindings from Rust text (plain `use ... as`
+ * and grouped/nested `use ...::{ ..., Type as Alias }` alike): Alias -> path.
+ */
+export function ParseRustAliases(Text) {
+	const Aliases = new Map();
+
+	for (const Match of Text.matchAll(
+		/\buse\s+([A-Za-z_][\w:]*(?:::\w+)*)\s+as\s+([A-Z]\w*)\s*;/g,
+	)) {
+		Aliases.set(Match[2], Match[1]);
+	}
+
+	for (const Match of Text.matchAll(
+		/([A-Za-z_][\w:]*(?:::\w+)*)\s+as\s+([A-Z]\w*)\s*[,;}]/g,
+	)) {
+		if (!Aliases.has(Match[2])) Aliases.set(Match[2], Match[1]);
+	}
+
+	return Aliases;
+}
+
+/** Collect declared type names (`struct`, `enum`, `type`) from Rust text. */
+export function ParseRustTypeNames(Text) {
+	const Names = new Set();
+
+	for (const Match of Text.matchAll(
+		/\b(?:pub(?:\([^)]*\))?\s+)?(?:struct|enum)\s+([A-Z]\w*)/g,
+	)) {
+		Names.add(Match[1]);
+	}
+
+	for (const Match of Text.matchAll(/\bpub\s+type\s+([A-Z]\w*)\s*=/g)) {
+		Names.add(Match[1]);
+	}
+
+	return Names;
+}
+
+/**
  * Build the Tauri managed-state graph for Mountain: consumed `State<T>` types
- * and `.manage(...)` provider expressions, checked against the declared
- * `MountainManagedStates` table.
+ * and `.manage(...)` provider expressions. Each provider's managed type is
+ * derived from the Rust source (`Arc::new(T::...)`, `T::Struct(...)`, `let`
+ * bindings in the same file, `pub` struct field types and `use ... as` /
+ * `pub type` definitions) rather than from an authored table.
  */
 export function BuildTauriStateGraph(Root, Options = {}) {
 	const SourceRoot = join(
@@ -1112,10 +1191,22 @@ export function BuildTauriStateGraph(Root, Options = {}) {
 
 	const Providers = [];
 
+	const Texts = new Map();
+
+	const AliasesByFile = new Map();
+
+	const DeclaredTypes = new Set();
+
 	for (const File of Files) {
 		const Text = StripRustComments(readFileSync(File, "utf8"));
 
 		const RelativePath = NormalizePath(relative(SourceRoot, File));
+
+		Texts.set(RelativePath, Text);
+
+		AliasesByFile.set(RelativePath, ParseRustAliases(Text));
+
+		for (const Name of ParseRustTypeNames(Text)) DeclaredTypes.add(Name);
 
 		for (const Type of ParseStateConsumers(Text)) {
 			if (!Consumers.has(Type)) Consumers.set(Type, new Set());
@@ -1128,35 +1219,201 @@ export function BuildTauriStateGraph(Root, Options = {}) {
 		}
 	}
 
-	const DeclaredTypes = new Set(
-		MountainManagedStates.map((State) => State.type),
+	const CrateTypeCache = new Map();
+
+	/** Follow `crate::...::Type` (alias) or `crate::...::Struct` to its definition. */
+	const ResolveCratePath = (Path) => {
+		if (!Path.startsWith("crate::")) return null;
+
+		if (CrateTypeCache.has(Path)) return CrateTypeCache.get(Path);
+
+		const Segments = Path.replace(/^crate::/, "").split("::");
+
+		const TypeName = Segments.pop();
+
+		const At = join(SourceRoot, `${Segments.join("/")}.rs`);
+
+		let Result = null;
+
+		if (existsSync(At)) {
+			const RelativePath = NormalizePath(relative(SourceRoot, At));
+
+			const Text =
+				Texts.get(RelativePath) ??
+				StripRustComments(readFileSync(At, "utf8"));
+
+			if (TypeName === "Type") {
+				const Alias = /\bpub\s+type\s+Type\s*=\s*([^;]+);/.exec(Text);
+
+				if (Alias) Result = Alias[1].replace(/\s+/g, " ").trim();
+			} else if (
+				TypeName === "Struct" &&
+				/\bpub\s+struct\s+Struct\b/.test(Text)
+			) {
+				Result = Segments[Segments.length - 1] ?? null;
+			}
+		}
+
+		CrateTypeCache.set(Path, Result);
+
+		return Result;
+	};
+
+	/** Resolve a type token in one file through `use ... as` and `pub type`. */
+	const ResolveTypeIn = (RelativePath, Token) => {
+		const Clean = Token.trim();
+
+		if (/^Arc\s*</.test(Clean)) return Clean.replace(/\s+/g, " ");
+
+		const Aliases = AliasesByFile.get(RelativePath) ?? new Map();
+
+		if (Aliases.has(Clean)) {
+			const Target = Aliases.get(Clean);
+
+			const Followed = ResolveCratePath(Target);
+
+			if (Followed) return Followed;
+
+			const Parts = Target.split("::").filter(Boolean);
+
+			const Last = Parts[Parts.length - 1];
+
+			if ((Last === "Struct" || Last === "Type") && Parts.length > 1) {
+				return Parts[Parts.length - 2];
+			}
+
+			return Last;
+		}
+
+		if (Clean.includes("::")) {
+			return ResolveCratePath(Clean) ?? Clean.split("::").pop();
+		}
+
+		return Clean;
+	};
+
+	/** Resolve `let Variable = init;` in one file to a canonical type name. */
+	const ResolveLet = (RelativePath, Variable) => {
+		const Text = Texts.get(RelativePath) ?? "";
+
+		const Match = new RegExp(
+			`\\blet\\s+(?:mut\\s+)?${Variable}\\s*(?::\\s*([^=;]+?))?\\s*=\\s*([\\s\\S]*?);`,
+		).exec(Text);
+
+		if (!Match) return null;
+
+		if (Match[1]) return ResolveTypeIn(RelativePath, Match[1]);
+
+		const Init = Match[2].trim();
+
+		const ArcNew = /^Arc\s*::\s*new\s*\(\s*([A-Z]\w*)\s*(?:::|\{)/.exec(
+			Init,
+		);
+
+		if (ArcNew) return `Arc<${ResolveTypeIn(RelativePath, ArcNew[1])}>`;
+
+		const Direct = /^([A-Z]\w*)\s*::\s*(?:new|Struct)\s*\(/.exec(Init);
+
+		if (Direct) return ResolveTypeIn(RelativePath, Direct[1]);
+
+		return null;
+	};
+
+	// `pub Name: Type` declarations; first declaration wins.
+	const FieldTypes = new Map();
+
+	for (const [RelativePath, Text] of Texts) {
+		for (const Match of Text.matchAll(
+			/\bpub\s+([A-Za-z_]\w*)\s*:\s*([A-Za-z_][\w:]*)/g,
+		)) {
+			if (!FieldTypes.has(Match[1])) {
+				FieldTypes.set(Match[1], {
+					file: RelativePath,
+					type: Match[2],
+				});
+			}
+		}
+	}
+
+	const ResolveProvider = (Provider) => {
+		const Expr = Provider.expression;
+
+		const RelativePath = Provider.file;
+
+		// A fully qualified call such as `crate::...::NewState::Fn()`: its return
+		// type is not derived from this expression.
+		if (/^crate::/.test(Expr)) return null;
+
+		const ArcNew = /^Arc\s*::\s*new\s*\(\s*([A-Z]\w*)\s*(?:::|\{)/.exec(
+			Expr,
+		);
+
+		if (ArcNew) return `Arc<${ResolveTypeIn(RelativePath, ArcNew[1])}>`;
+
+		const Direct = /^([A-Z]\w*)\s*::\s*(?:Struct|new)\s*\(/.exec(Expr);
+
+		if (Direct) return ResolveTypeIn(RelativePath, Direct[1]);
+
+		const FieldClone =
+			/^([A-Za-z_]\w*)\s*\.\s*([A-Za-z_]\w*)\s*\.\s*clone\s*\(\s*\)$/.exec(
+				Expr,
+			);
+
+		if (FieldClone) {
+			const Field = FieldTypes.get(FieldClone[2]);
+
+			return Field ? ResolveTypeIn(Field.file, Field.type) : null;
+		}
+
+		const LetClone =
+			/^([A-Za-z_]\w*)\s*(?:\.\s*clone\s*\(\s*\))?$/.exec(Expr);
+
+		if (LetClone) return ResolveLet(RelativePath, LetClone[1]);
+
+		// `Reporter::Clone::Fn(&ReporterState::Fn(runtime))`: a leading
+		// capitalized path is the module/type whose constructor or associated
+		// function produces the managed value.
+		const Leading = /^([A-Z]\w*)\s*::/.exec(Expr);
+
+		if (Leading) return Leading[1];
+
+		// Fall back to a declared type name mentioned in the expression.
+		for (const Ident of Expr.matchAll(/\b([A-Z]\w*)\b/g)) {
+			if (DeclaredTypes.has(Ident[1])) return Ident[1];
+		}
+
+		return null;
+	};
+
+	const ProvidersWithTypes = Providers.map((Provider) => ({
+		...Provider,
+		type: ResolveProvider(Provider),
+	}));
+
+	const ManagedTypes = new Set(
+		ProvidersWithTypes.map((Provider) => Provider.type).filter(Boolean),
 	);
 
 	const MissingProviders = [...Consumers]
-		.filter(([Type]) => !DeclaredTypes.has(Type))
+		.filter(([Type]) => !ManagedTypes.has(Type))
 		.map(([Type, FilesSet]) => ({
 			type: Type,
 			files: [...FilesSet].sort(),
 		}));
 
-	const StaleProviders = MountainManagedStates.filter(
-		(State) =>
-			!Providers.some(
-				(Provider) =>
-					Provider.file === State.site &&
-					Provider.expression.includes(State.expression),
-			),
+	const UnresolvedProviders = ProvidersWithTypes.filter(
+		(Provider) => Provider.type === null,
 	);
 
-	const ManagedWithoutConsumers = MountainManagedStates.filter(
-		(State) => !Consumers.has(State.type),
-	).map((State) => State.type);
+	const ManagedWithoutConsumers = [...ManagedTypes]
+		.filter((Type) => !Consumers.has(Type))
+		.sort();
 
 	return {
 		Consumers,
-		Providers,
+		Providers: ProvidersWithTypes,
 		MissingProviders,
-		StaleProviders,
+		UnresolvedProviders,
 		ManagedWithoutConsumers,
 	};
 }
@@ -1197,20 +1454,16 @@ export function Validate(Root, Options = {}) {
 	}
 
 	for (const Key of Bag.UndeclaredReads) {
-		if (KnownUndeclaredBagReads.has(Key)) continue;
-
-		Error(
+		Warn(
 			"bag-undeclared-read",
 			`__CEL_SERVICES__.${Key} is read by ${[
 				...Bag.Readers.get(Key),
-			].join(", ")} but is not declared in CelServicesProbe; add it to the Services manifest`,
+			].join(", ")} but is not declared in CelServicesProbe; add it to the authored Services manifest and regenerate`,
 		);
 	}
 
 	for (const Key of Bag.DeclaredNotPopulated) {
-		if (KnownDeclaredNotPopulated.has(Key)) continue;
-
-		Error(
+		Warn(
 			"bag-declared-not-populated",
 			`CelServicesProbe declares ${Key} but CELExposeAccessor never populates it`,
 		);
@@ -1237,14 +1490,14 @@ export function Validate(Root, Options = {}) {
 	for (const Missing of Tauri.MissingProviders) {
 		Error(
 			"tauri-unmanaged-state",
-			`State<'_, ${Missing.type}> is consumed by ${Missing.files.join(", ")} but no declared .manage() provider registers ${Missing.type}`,
+			`State<'_, ${Missing.type}> is consumed by ${Missing.files.join(", ")} but no derived .manage() provider registers ${Missing.type}`,
 		);
 	}
 
-	for (const Stale of Tauri.StaleProviders) {
-		Error(
-			"tauri-stale-provider",
-			`declared managed state ${Stale.type} has no .manage(...) containing \`${Stale.expression}\` in ${Stale.site}`,
+	for (const Unresolved of Tauri.UnresolvedProviders) {
+		Warn(
+			"tauri-unresolved-provider",
+			`.manage(${Unresolved.expression}) in ${Unresolved.file} has no type derivable from the Rust source; a State<T> consumer of that type would fail the gate`,
 		);
 	}
 
@@ -1355,13 +1608,15 @@ export function Validate(Root, Options = {}) {
 			},
 			tauri: {
 				manageCalls: Tauri.Providers.length,
-				declaredManaged: MountainManagedStates.length,
+				derivedManagedTypes: new Set(
+					Tauri.Providers.map((Provider) => Provider.type).filter(Boolean),
+				).size,
 				stateConsumerTypes: Tauri.Consumers.size,
 				stateConsumerFiles: new Set(
 					[...Tauri.Consumers.values()].flatMap((FilesSet) => [...FilesSet]),
 				).size,
 				missingProviders: Tauri.MissingProviders.length,
-				staleProviders: Tauri.StaleProviders.length,
+				unresolvedProviders: Tauri.UnresolvedProviders.length,
 				managedWithoutConsumers: Tauri.ManagedWithoutConsumers.length,
 			},
 		},

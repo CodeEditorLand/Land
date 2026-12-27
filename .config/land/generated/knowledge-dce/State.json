@@ -1,0 +1,351 @@
+{
+  "CertificateDigest": "ea48cffe2646b1611d130e7272aae3ca7b5ef9b92e80f4f49178c326186cf970",
+  "PlanDigest": "22eb3be45d6fde1443310bd66cb208d58c1f1ee7b1e4628ee75b46dc490c38ef",
+  "Services": {
+    "Key": "7a1e15c557985d9830e9bca7f5e625d964d2013d91a94c91ce4be4681b14cd50",
+    "Result": {
+      "BySides": {
+        "browser": [
+          {
+            "id": "ICodeCompareModelService",
+            "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatTextEditContentPart.ts",
+            "side": "browser"
+          },
+          {
+            "id": "IEditorCancelService",
+            "module": "vs/editor/contrib/editorState/browser/keybindingCancellation.ts",
+            "side": "browser"
+          },
+          {
+            "id": "IExtHostTimeline",
+            "module": "vs/workbench/api/common/extHostTimeline.ts",
+            "side": "both"
+          },
+          {
+            "id": "IInlayHintsCache",
+            "module": "vs/editor/contrib/inlayHints/browser/inlayHintsController.ts",
+            "side": "browser"
+          },
+          {
+            "id": "ITroubleshootIssueService",
+            "module": "vs/workbench/contrib/issue/browser/issueTroubleshoot.ts",
+            "side": "browser"
+          },
+          {
+            "id": "agentHostWorktreeLocationsCache",
+            "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostWorktreeFolderChoices.ts",
+            "side": "browser"
+          },
+          {
+            "id": "embeddingsService",
+            "module": "vs/workbench/api/browser/mainThreadEmbeddings.ts",
+            "side": "browser"
+          },
+          {
+            "id": "privateBreakpointWidgetService",
+            "module": "vs/workbench/contrib/debug/browser/breakpointWidget.ts",
+            "side": "browser"
+          },
+          {
+            "id": "worktreeSendChoiceTargetService",
+            "module": "vs/workbench/contrib/chat/browser/agentSessions/worktreeSendChoiceTarget.ts",
+            "side": "browser"
+          }
+        ],
+        "browser+node": [
+          {
+            "id": "ICodeCompareModelService",
+            "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatTextEditContentPart.ts",
+            "side": "browser"
+          },
+          {
+            "id": "IEditorCancelService",
+            "module": "vs/editor/contrib/editorState/browser/keybindingCancellation.ts",
+            "side": "browser"
+          },
+          {
+            "id": "IExtHostTimeline",
+            "module": "vs/workbench/api/common/extHostTimeline.ts",
+            "side": "both"
+          },
+          {
+            "id": "IInlayHintsCache",
+            "module": "vs/editor/contrib/inlayHints/browser/inlayHintsController.ts",
+            "side": "browser"
+          },
+          {
+            "id": "ITroubleshootIssueService",
+            "module": "vs/workbench/contrib/issue/browser/issueTroubleshoot.ts",
+            "side": "browser"
+          },
+          {
+            "id": "agentHostAutomationService",
+            "module": "vs/platform/agentHost/node/agentHostAutomationService.ts",
+            "side": "node"
+          },
+          {
+            "id": "agentHostWorktreeLocationsCache",
+            "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostWorktreeFolderChoices.ts",
+            "side": "browser"
+          },
+          {
+            "id": "embeddingsService",
+            "module": "vs/workbench/api/browser/mainThreadEmbeddings.ts",
+            "side": "browser"
+          },
+          {
+            "id": "otelSqliteStore",
+            "module": "vs/platform/otel/node/sqlite/otelSqliteStore.ts",
+            "side": "node"
+          },
+          {
+            "id": "privateBreakpointWidgetService",
+            "module": "vs/workbench/contrib/debug/browser/breakpointWidget.ts",
+            "side": "browser"
+          },
+          {
+            "id": "serverAgentHostManager",
+            "module": "vs/server/node/serverAgentHostManager.ts",
+            "side": "node"
+          },
+          {
+            "id": "worktreeSendChoiceTargetService",
+            "module": "vs/workbench/contrib/chat/browser/agentSessions/worktreeSendChoiceTarget.ts",
+            "side": "browser"
+          }
+        ],
+        "node": [
+          {
+            "id": "IExtHostTimeline",
+            "module": "vs/workbench/api/common/extHostTimeline.ts",
+            "side": "both"
+          },
+          {
+            "id": "agentHostAutomationService",
+            "module": "vs/platform/agentHost/node/agentHostAutomationService.ts",
+            "side": "node"
+          },
+          {
+            "id": "otelSqliteStore",
+            "module": "vs/platform/otel/node/sqlite/otelSqliteStore.ts",
+            "side": "node"
+          },
+          {
+            "id": "serverAgentHostManager",
+            "module": "vs/server/node/serverAgentHostManager.ts",
+            "side": "node"
+          }
+        ]
+      },
+      "DisabledImpact": [
+        {
+          "consumersOutside": [
+            "vs/workbench/contrib/issue/browser/issueFormService.ts",
+            "vs/workbench/contrib/issue/electron-browser/nativeGitHubUploadService.ts",
+            "vs/workbench/contrib/issue/electron-browser/nativeIssueFormService.ts"
+          ],
+          "registrants": [
+            "vs/workbench/contrib/issue/browser/issue.contribution.ts",
+            "vs/workbench/contrib/issue/electron-browser/issue.contribution.ts"
+          ],
+          "service": "githubUploadService"
+        },
+        {
+          "consumersOutside": [
+            "vs/workbench/contrib/issue/browser/baseIssueReporterService.ts",
+            "vs/workbench/contrib/issue/browser/issueFormService.ts",
+            "vs/workbench/contrib/issue/browser/issueReporterService.ts",
+            "vs/workbench/contrib/issue/browser/issueService.ts",
+            "vs/workbench/contrib/issue/electron-browser/issueReporterController.ts",
+            "vs/workbench/contrib/issue/electron-browser/issueReporterService.ts",
+            "vs/workbench/contrib/issue/electron-browser/issueService.ts",
+            "vs/workbench/contrib/issue/electron-browser/nativeIssueFormService.ts"
+          ],
+          "registrants": [
+            "vs/workbench/contrib/issue/browser/issue.contribution.ts",
+            "vs/workbench/contrib/issue/electron-browser/issue.contribution.ts"
+          ],
+          "service": "issueFormService"
+        },
+        {
+          "consumersOutside": [
+            "vs/workbench/contrib/issue/electron-browser/issueReporterController.ts",
+            "vs/workbench/contrib/issue/electron-browser/nativeRecordingService.ts"
+          ],
+          "registrants": [
+            "vs/workbench/contrib/issue/browser/issue.contribution.ts",
+            "vs/workbench/contrib/issue/electron-browser/issue.contribution.ts"
+          ],
+          "service": "recordingService"
+        }
+      ],
+      "DisabledModules": [
+        "vs/workbench/contrib/update/browser/update.contribution.ts",
+        "vs/workbench/contrib/update/electron-browser/update.contribution.ts",
+        "vs/workbench/contrib/issue/browser/issue.contribution.ts",
+        "vs/workbench/contrib/issue/electron-browser/issue.contribution.ts",
+        "vs/workbench/contrib/userDataSync/browser/userDataSync.contribution.ts",
+        "vs/workbench/contrib/processExplorer/electron-browser/processExplorer.contribution.ts"
+      ],
+      "Errors": [],
+      "MissingWitnessModules": [
+        "vs/workbench/contrib/update/electron-browser/update.contribution.ts"
+      ],
+      "Ok": true,
+      "Summary": {
+        "bag": {
+          "declared": 106,
+          "declaredNotPopulated": 2,
+          "populated": 151,
+          "read": 46,
+          "undeclaredReads": 10,
+          "unpopulatedReads": 0,
+          "unreadAccessorKeys": 105
+        },
+        "facts": {
+          "consumers": 23579,
+          "services": 815,
+          "uniqueServiceIds": 811
+        },
+        "tauri": {
+          "derivedManagedTypes": 8,
+          "manageCalls": 12,
+          "managedWithoutConsumers": 5,
+          "missingProviders": 0,
+          "stateConsumerFiles": 37,
+          "stateConsumerTypes": 3,
+          "unresolvedProviders": 1
+        },
+        "workbench": {
+          "collectionSet": 469,
+          "distinctRegistered": 791,
+          "duplicateIds": 3,
+          "duplicateSymbols": 3,
+          "dynamic": 3,
+          "dynamicOnly": 14,
+          "exposedRegistered": 69,
+          "exposedResolved": 69,
+          "exposedUnregistered": 0,
+          "files": 11727,
+          "multiRegistrant": 262,
+          "registerSingleton": 904,
+          "registrations": 1373,
+          "unresolved": 0,
+          "unused": 16,
+          "unusedRegistered": 10
+        }
+      },
+      "Unused": [
+        {
+          "id": "ICodeCompareModelService",
+          "module": "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatTextEditContentPart.ts",
+          "side": "browser"
+        },
+        {
+          "id": "IEditorCancelService",
+          "module": "vs/editor/contrib/editorState/browser/keybindingCancellation.ts",
+          "side": "browser"
+        },
+        {
+          "id": "IExtHostTimeline",
+          "module": "vs/workbench/api/common/extHostTimeline.ts",
+          "side": "both"
+        },
+        {
+          "id": "IInlayHintsCache",
+          "module": "vs/editor/contrib/inlayHints/browser/inlayHintsController.ts",
+          "side": "browser"
+        },
+        {
+          "id": "ITroubleshootIssueService",
+          "module": "vs/workbench/contrib/issue/browser/issueTroubleshoot.ts",
+          "side": "browser"
+        },
+        {
+          "id": "agentHostAutomationService",
+          "module": "vs/platform/agentHost/node/agentHostAutomationService.ts",
+          "side": "node"
+        },
+        {
+          "id": "agentHostProfileService",
+          "module": "vs/workbench/contrib/chat/electron-browser/actions/profileAgentHostAction.ts",
+          "side": "unknown"
+        },
+        {
+          "id": "agentHostWorktreeLocationsCache",
+          "module": "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostWorktreeFolderChoices.ts",
+          "side": "browser"
+        },
+        {
+          "id": "agentsLauncherService",
+          "module": "vs/sessions/contrib/agentsLauncher/electron-browser/agentsLauncher.contribution.ts",
+          "side": "unknown"
+        },
+        {
+          "id": "browserAutoReloadService",
+          "module": "vs/workbench/contrib/browserView/electron-browser/features/browserAutoReloadFeatures.ts",
+          "side": "unknown"
+        },
+        {
+          "id": "browserOverlayManager",
+          "module": "vs/workbench/contrib/browserView/electron-browser/overlayManager.ts",
+          "side": "unknown"
+        },
+        {
+          "id": "embeddingsService",
+          "module": "vs/workbench/api/browser/mainThreadEmbeddings.ts",
+          "side": "browser"
+        },
+        {
+          "id": "otelSqliteStore",
+          "module": "vs/platform/otel/node/sqlite/otelSqliteStore.ts",
+          "side": "node"
+        },
+        {
+          "id": "privateBreakpointWidgetService",
+          "module": "vs/workbench/contrib/debug/browser/breakpointWidget.ts",
+          "side": "browser"
+        },
+        {
+          "id": "serverAgentHostManager",
+          "module": "vs/server/node/serverAgentHostManager.ts",
+          "side": "node"
+        },
+        {
+          "id": "worktreeSendChoiceTargetService",
+          "module": "vs/workbench/contrib/chat/browser/agentSessions/worktreeSendChoiceTarget.ts",
+          "side": "browser"
+        }
+      ],
+      "WarningCount": 38
+    }
+  },
+  "Stages": [
+    {
+      "Digest": "d70b80354df71e94e20040a1e4694fd404952f4d320dbd62895e28b1e0f854c6",
+      "Key": "d5b01c917dece10012273084ac82031e9102d392788bec7c596a743f8ed2d096",
+      "Name": "ingest"
+    },
+    {
+      "Digest": "49fba9b9bb62830ae9dcb57f411238041a1d809b25f161937ee6b25daa44cca9",
+      "Key": "5a03c5d014c6951eecf7cf53514c58b3d5090cd6dbd96b9728b79cedff69e35b",
+      "Name": "knowledge"
+    },
+    {
+      "Digest": "6b34cd4e92ee092cff10978c16062006dacc3a5b7cb2b5e2c5e044fd72a3d0a0",
+      "Key": "fdb7b5e1574146458cdb29a008569c98cab6039bbac6f4cb0d85281f111a0cb4",
+      "Name": "decide"
+    },
+    {
+      "Digest": "35ac6cddb94346ccd4fbf62fd25b434470e366cfd1e6367a8156f80fb6e81728",
+      "Key": "7a1e15c557985d9830e9bca7f5e625d964d2013d91a94c91ce4be4681b14cd50",
+      "Name": "services"
+    },
+    {
+      "Digest": "22eb3be45d6fde1443310bd66cb208d58c1f1ee7b1e4628ee75b46dc490c38ef",
+      "Key": "32643cf378c3ab67b861aaa843301b93af5e35b4f50e7cc0348d2c2bb64141a8",
+      "Name": "plan"
+    }
+  ],
+  "Version": "knowledge-dce/3"
+}

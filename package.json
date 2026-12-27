@@ -36,6 +36,10 @@
 		"Test:Upstream:Self": "node --test Script/Test/test",
 		"TypeCheck": "turbo run type-check --framework-inference=false --filter=@codeeditorland/*",
 		"Update": "cargo run -p Maintain -- Update",
+		"Validate": "node Script/Validate/RunAll.mjs",
+		"Validate:Golden": "node Script/Validate/CheckGolden.mjs --Update",
+		"Validate:Self": "node --test Script/Validate/test",
+		"Validate:Strict": "node Script/Validate/RunAll.mjs --Strict",
 		"Verify:TauriSurface": "node Script/VerifyTauriSurface.mjs",
 		"prepublishOnly": "turbo run prepublishOnly --framework-inference=false"
 	},

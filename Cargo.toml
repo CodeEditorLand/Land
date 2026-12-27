@@ -175,8 +175,8 @@ TestSupport = { path = "Substrate/TestSupport" }
 # release link. Mountain (the desktop host) declares the complete set it
 # needs; Common only names `tauri::Error` and needs none.
 #
-# Land-specific pruning (kept off the whole graph, see
-# .notes/build-matrix/inspections/tauri-dce-integration.md):
+# Land-specific pruning (kept off the whole graph; see the
+# `tauri-dce-integration` inspection report under build-matrix/inspections):
 # - `dynamic-acl`: Land never calls `Manager::add_capability`; with the
 #   feature off, release builds drop the embedded raw ACL manifests and the
 #   per-invoke authority mutex (`RuntimeAuthority` is immutable).
@@ -346,7 +346,15 @@ notify = { version = "9.0.1" }
 open = { version = "5.4.5" }
 prun = { version = "0.5.1", default-features = false }
 shellexpand = { version = "3.1.2" }
-sysinfo = { version = "0.40.5" }
+# Only Mountain uses sysinfo, and it reads `System` / `ProcessesToUpdate` /
+# `Pid` / `get_current_pid` / `Components` / `Disks` (verified by grep).
+# Default `gpu`, `network` and `user` are unused and would drag in WMI/DXGI/
+# IpHelper/NetManagement Windows APIs. Keep the feature set explicit.
+sysinfo = { version = "0.40.5", default-features = false, features = [
+	"system",
+	"disk",
+	"component",
+] }
 systemstat = { version = "0.2.8" }
 walkdir = { version = "3.1.1" }
 

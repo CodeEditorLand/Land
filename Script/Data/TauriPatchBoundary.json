@@ -6,36 +6,29 @@
 		"Dependency/Tauri/Dependency/Tauri": {
 			"upstreamBranch": "Current",
 			"patched": [
+				"crates/tauri-build/src/lib.rs",
+				"crates/tauri-plugin/Cargo.toml",
+				"crates/tauri-plugin/src/build/mod.rs",
 				"crates/tauri-runtime-wry/src/lib.rs",
 				"crates/tauri-utils/build.rs",
 				"crates/tauri-utils/src/config.rs",
 				"crates/tauri-utils/src/diagnostics.rs",
 				"crates/tauri-utils/src/lib.rs",
+				"crates/tauri/Cargo.toml",
 				"crates/tauri/build.rs",
 				"crates/tauri/scripts/core.js",
 				"crates/tauri/scripts/ipc-protocol.js",
 				"crates/tauri/src/app.rs",
 				"crates/tauri/src/image/mod.rs",
+				"crates/tauri/src/ipc/authority.rs",
+				"crates/tauri/src/ipc/mod.rs",
 				"crates/tauri/src/ipc/protocol.rs",
 				"crates/tauri/src/ipc/protocol/preflight.rs",
+				"crates/tauri/src/manager/mod.rs",
 				"crates/tauri/src/webview/mod.rs",
 				"crates/tauri/src/webview/webview_window.rs"
 			],
-			"pending": {
-				"tauri-dce-integration": [
-					"crates/tauri/Cargo.toml",
-					"crates/tauri/build.rs",
-					"crates/tauri-build/src/lib.rs",
-					"crates/tauri-codegen/src/context.rs",
-					"crates/tauri-plugin/Cargo.toml",
-					"crates/tauri-plugin/src/build/mod.rs",
-					"crates/tauri/src/ipc/authority.rs",
-					"crates/tauri/src/ipc/mod.rs",
-					"crates/tauri/src/lib.rs",
-					"crates/tauri/src/manager/mod.rs",
-					"crates/tauri/src/plugin.rs"
-				]
-			}
+			"pending": {}
 		},
 		"Dependency/Tauri/Dependency/Wry": {
 			"upstreamBranch": "Current",
@@ -59,14 +52,13 @@
 		"Dependency/Tauri/Dependency/PluginsWorkspace": {
 			"upstreamBranch": "Current",
 			"patched": [
+				"Cargo.toml",
 				"plugins/localhost/src/lib.rs",
 				"plugins/localhost/src/pool.rs",
 				"plugins/log/src/best_effort.rs",
 				"plugins/log/src/lib.rs"
 			],
-			"pending": {
-				"tauri-dce-integration": ["Cargo.toml"]
-			}
+			"pending": {}
 		},
 		"Dependency/Tauri/Dependency/Muda": {
 			"upstreamBranch": "Current",

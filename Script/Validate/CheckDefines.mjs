@@ -39,12 +39,12 @@ import {
 } from "./lib/Extract.mjs";
 import { CreateReport, Main } from "./lib/Harness.mjs";
 import {
+	IsDirectory,
 	IsFile,
 	LineAt,
 	ReadText,
 	RelativeTo,
 	RepoRoot,
-	Sample,
 	WalkFiles,
 } from "./lib/Repository.mjs";
 
@@ -55,6 +55,7 @@ const ViteBuiltins = new Set(["BASE_URL", "DEV", "MODE", "PROD", "SSR"]);
 
 /** Build-time Node modules in Sky allowed to read `process.env`. */
 const SkyBuildTimePrefixes = [
+	"Source/Function/BuildWithMemory.js",
 	"Source/Function/Debug/",
 	"Source/Function/Shared/",
 	"Source/Function/RestBundle/",
@@ -270,7 +271,7 @@ export function Run(Options = {}) {
 	for (const Tree of ClientTrees) {
 		const Directory = join(Root, Tree.Directory);
 
-		if (!IsFile(Directory) && !WalkFiles(Directory).length) continue;
+		if (!IsDirectory(Directory)) continue;
 
 		for (const File of WalkFiles(Directory, {
 			Extensions: Tree.Extensions,
@@ -284,9 +285,9 @@ export function Run(Options = {}) {
 			ScannedFiles++;
 
 			if (Tree.ForbidProcessEnv) {
-				const RelativeToTree = Relative.slice(
-					`${Tree.Directory}/`.length,
-				);
+				// Allowlist prefixes are relative to `Element/Sky/` (the
+				// build-time module layout), not to `Source/`.
+				const RelativeToTree = Relative.slice("Element/Sky/".length);
 				const Allowed = SkyBuildTimePrefixes.some((Prefix) =>
 					RelativeToTree.startsWith(Prefix),
 				);

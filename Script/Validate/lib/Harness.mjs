@@ -239,6 +239,12 @@ export function Main(Definition) {
 			Update: Flags.Has("update"),
 			UpdateBaseline: Flags.Has("updatebaseline"),
 			...Object.fromEntries(
+				(Definition.Booleans ?? []).map((Name) => [
+					Name,
+					Flags.Has(Name),
+				]),
+			),
+			...Object.fromEntries(
 				(Definition.Values ?? []).map((Name) => [
 					Name,
 					Flags.Get(Name),
