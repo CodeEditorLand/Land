@@ -116,7 +116,7 @@ and the final cleanliness guard enforces that.
 | Step | Command |
 | --- | --- |
 | Build | `cargo build --locked -p Maintain` |
-| Test targets | `cargo test --locked -p Maintain --no-fail-fast --test Validate --test FactKeys --test ServiceGraph --test KnowledgeDce --test Deriver --test DerivationStatic --test FeatureMatrix` |
+| Test targets | `cargo test --locked -p Maintain --no-fail-fast --test Validate --test FactKeys --test ServiceGraph --test KnowledgeDCE --test Deriver --test DerivationStatic --test FeatureMatrix` |
 
 `--no-fail-fast` runs every listed target and reports all failures. The test
 targets cover the Rust ports of the validation harness, fact-derived keys,
@@ -134,9 +134,9 @@ Add it back once the gate is green.
 | --- | --- | --- |
 | Static validation registry | `cargo run -q --locked -p Maintain -- Validate` | Any validator reports an `Error` row. Warnings stay advisory. |
 | Strict validation (opt-in) | `cargo run -q --locked -p Maintain -- Validate --Strict` | Any error **or warning** row. |
-| Shared-model gates | `cargo run -q --locked -p Maintain -- Gate` | Any gate outcome fails. Includes `ValidationHarnessCheck` (the whole `Validate` registry, non-strict), `KnowledgeDceGate`, `ServiceGraphGate`, `FeatureMatrixCheck`, `ContributionGraphCheck`, `BuildEnvReadCheck`, `GenerationProvenanceFreshnessCheck`, `ProfileMatrixCheck`, `TemplateCheck`, `DTOParity`, `TypeScriptValidity`, `MountainSourceGeneratedCheck`, `MountainEffectClaimsCheck`, `TrackModelCheck`, and the derivation catalog rows. |
+| Shared-model gates | `cargo run -q --locked -p Maintain -- Gate` | Any gate outcome fails. Includes `ValidationHarnessCheck` (the whole `Validate` registry, non-strict), `KnowledgeDCEGate`, `ServiceGraphGate`, `FeatureMatrixCheck`, `ContributionGraphCheck`, `BuildEnvReadCheck`, `GenerationProvenanceFreshnessCheck`, `ProfileMatrixCheck`, `TemplateCheck`, `DTOParity`, `TypeScriptValidity`, `MountainSourceGeneratedCheck`, `MountainEffectClaimsCheck`, `TrackModelCheck`, and the derivation catalog rows. |
 | Rest fact snapshot freshness | `cargo run -q --locked -p Maintain -- Facts --Check` | `Element/Rest/Generated/Fact` is stale against the Editor sources: missing or invalid `manifest.json`, a table or side-pass input digest mismatch, an upstream commit mismatch, or a row's `SourceSHA256` no longer matches the current source. Read-only; names the exact regeneration instruction. |
-| Knowledge-DCE freshness | `cargo run -q --locked -p Maintain -- KnowledgeDce --Check` | Any invariant fails or the committed Plan, Certificate, State or generated `RouteDispatch.ts` is stale. |
+| Knowledge-DCE freshness | `cargo run -q --locked -p Maintain -- KnowledgeDCE --Check` | Any invariant fails or the committed Plan, Certificate, State or generated `RouteDispatch.ts` is stale. |
 | Fact-derived keys freshness | `cargo run -q --locked -p Maintain -- FactKeys --Check` | `Element/Mountain/Configuration/Generated/Fact/Keys.rs` or `Keys.certificate.json` differs from a fresh derivation. |
 | Static service graph | `cargo run -q --locked -p Maintain -- ServiceGraph` | Any error-severity finding (`di-unresolved-registration`, ...). Warnings are advisory and exit 0. |
 | Provenance freshness | `cargo run -q --locked -p Maintain -- Provenance --Check` | Any finding: `Element/Maintain/Model/Provenance.json` metadata, certificate links, generated-file headers or any recorded input/output SHA-256 is stale. Each finding prints its regeneration command. |
@@ -145,7 +145,7 @@ Add it back once the gate is green.
 | Tauri surface verification | `cargo run -q --locked -p Maintain -- Tools TauriSurface Verify` | ACL, CSP, MIME rows, command registry or the surface certificate disagree. |
 | Tauri surface generation freshness | `cargo run -q --locked -p Maintain -- Tools TauriSurface Generate --Check` | A generated surface artifact would change (write-if-changed check; writes nothing). |
 | Tauri scripts | `cargo run -q --locked -p Maintain -- Tools TauriScripts` | Embedded-script tracking, placeholders or OXC parse checks fail. |
-| Tauri global API | `cargo run -q --locked -p Maintain -- Tools TauriGlobalApi` | The lazy global API policy is violated. |
+| Tauri global API | `cargo run -q --locked -p Maintain -- Tools TauriGlobalAPI` | The lazy global API policy is violated. |
 | Tauri patch boundary | `cargo run -q --locked -p Maintain -- Tools TauriPatchBoundary` | The vendored Tauri/Tao/Wry/plugin patch registry or helper wiring drifts. |
 | Build configuration | `cargo run -q --locked -p Maintain -- Tools BuildConfig` | Cargo config/profile invariants or the single Tauri `beforeBuildCommand` owner are violated. |
 | Coverage matrix | `cargo run -q --locked -p Maintain -- Tools CoverageMatrix` | Derived VS Code API coverage-matrix tables differ from section 1. |
@@ -168,7 +168,7 @@ fact-snapshot freshness gate; it never writes facts and never invokes the
 regeneration prelude. `oxc-facade` is the shared OXC Syntactic facade guard.
 
 `bundle-dce` skips cleanly without a built bundle. `nls` reports an info skip
-when no compiled Rest bundle exists, so the standalone `Tools Nls` command is
+when no compiled Rest bundle exists, so the standalone `Tools NLS` command is
 not run in CI (it exits 1 when no output directory exists).
 
 ### Post-check cleanliness guard
@@ -220,7 +220,7 @@ cargo run -q -p Maintain -- Validate
 cargo run -q -p Maintain -- Validate --Strict
 cargo run -q -p Maintain -- Gate
 cargo run -q -p Maintain -- Facts --Check
-cargo run -q -p Maintain -- KnowledgeDce --Check
+cargo run -q -p Maintain -- KnowledgeDCE --Check
 cargo run -q -p Maintain -- FactKeys --Check
 cargo run -q -p Maintain -- ServiceGraph
 cargo run -q -p Maintain -- Provenance --Check
@@ -229,7 +229,7 @@ cargo run -q -p Maintain -- ContributionGraph Check
 cargo run -q -p Maintain -- Tools TauriSurface Verify
 cargo run -q -p Maintain -- Tools TauriSurface Generate --Check
 cargo run -q -p Maintain -- Tools TauriScripts
-cargo run -q -p Maintain -- Tools TauriGlobalApi
+cargo run -q -p Maintain -- Tools TauriGlobalAPI
 cargo run -q -p Maintain -- Tools TauriPatchBoundary
 cargo run -q -p Maintain -- Tools BuildConfig
 cargo run -q -p Maintain -- Tools CoverageMatrix
@@ -237,10 +237,10 @@ cargo run -q -p Maintain -- Tools CoverageMatrix
 
 The root `package.json` exposes the same entry points for pnpm users: `Gate`,
 `Validate`, `Validate:Strict`, `Validate:Self`, `FactsCheck`,
-`KnowledgeDceCheck`, `FactKeysCheck`, `ServiceGraphCheck`, `ProvenanceCheck`,
+`KnowledgeDCECheck`, `FactKeysCheck`, `ServiceGraphCheck`, `ProvenanceCheck`,
 `FeatureMatrixCheck`, `ContributionGraphCheck`, `Generate:ContributionGraph`,
 `Generate:Facts`, `Verify:TauriSurface`, `Generate:TauriSurface`,
-`Verify:TauriScripts`, `Verify:TauriGlobalApi`, `Verify:TauriPatchBoundary`,
+`Verify:TauriScripts`, `Verify:TauriGlobalAPI`, `Verify:TauriPatchBoundary`,
 `Verify:BuildConfig`, `MatrixCheck` and `Derive:Self`.
 
 ### When a generator or source changes intentionally
@@ -250,7 +250,7 @@ these writers.
 
 | Artifact | Regenerate with |
 | --- | --- |
-| Knowledge-DCE Plan/Certificate/State and `RouteDispatch.ts` | `cargo run -q -p Maintain -- KnowledgeDce` |
+| Knowledge-DCE Plan/Certificate/State and `RouteDispatch.ts` | `cargo run -q -p Maintain -- KnowledgeDCE` |
 | Fact-derived key tables and certificate | `cargo run -q -p Maintain -- FactKeys` |
 | Feature matrix and certificate | `cargo run -q -p Maintain -- FeatureMatrix` |
 | Contribution graph projections, report and certificate | `cargo run -q -p Maintain -- ContributionGraph Emit` |
@@ -276,7 +276,7 @@ matrix.
    be committed bottom-up (`Element/*` -> `Element` -> root) before CI reflects
    the migration. Owner: `gitlink-consolidation-plan`.
 2. **Rust ports are not yet compiled.** The new Maintain modules (`Validate`,
-   `KnowledgeDce`, `FactKeys`, `ServiceGraph`, `Tools`, `Provenance`,
+   `KnowledgeDCE`, `FactKeys`, `ServiceGraph`, `Tools`, `Provenance`,
    `FeatureMatrix`, `Facts`, `ContributionGraph`, the derivation domains and their tests) were authored with
    builds paused. The first CI run is their first real compile and test run;
    expect type and test fixes. Cargo runs with `--locked`, so any new dependency
@@ -288,7 +288,7 @@ matrix.
    stale snapshot. `di-unresolved-registration` for `IModelRouterIconService`
    in the stale `services.json` fails `Maintain ServiceGraph`, the
    `service-graph` validator inside `Maintain Validate`, and `ServiceGraphGate`
-   inside `Maintain Gate`. `Maintain KnowledgeDce --Check` also fails its
+   inside `Maintain Gate`. `Maintain KnowledgeDCE --Check` also fails its
    `service-graph-health` invariant until the facts and the knowledge-DCE
    artifacts are refreshed. Refresh locally with the rebuilt Rest generator
    (`Maintain Facts` or `Rest.exe Fact`), then commit the fact tree and the
@@ -296,9 +296,9 @@ matrix.
    `facts-auto-regeneration`.
 4. **Knowledge-DCE artifacts are stale.** The services stage key moved to the
    Rust formula and the committed Plan/Certificate/State predate the rebuilt
-   generator. `KnowledgeDce --Check`, `Gate`'s `KnowledgeDceGate`, the
+   generator. `KnowledgeDCE --Check`, `Gate`'s `KnowledgeDCEGate`, the
    `knowledge-dce` and `derivations` validators and some test targets
-   (`Validate`, `KnowledgeDce`, ...) can stay red until `Maintain KnowledgeDce`
+   (`Validate`, `KnowledgeDCE`, ...) can stay red until `Maintain KnowledgeDCE`
    regenerates them with the rebuilt binary. Owner:
    `migrate-knowledge-dce-rust`.
 5. **Feature-matrix artifacts are not committed.** `Maintain FeatureMatrix
@@ -308,12 +308,12 @@ matrix.
 6. **Provenance manifest is not fresh.** `Maintain Provenance --Check` and the
    `GenerationProvenanceFreshnessCheck` row in `Gate` fail until the manifest is
    generated with the rebuilt binary after the FeatureMatrix, ContributionGraph
-   and KnowledgeDce outputs exist. Owner: `generated-provenance-gate`.
+   and KnowledgeDCE outputs exist. Owner: `generated-provenance-gate`.
 7. **Profile matrix mismatches.** `Gate`'s `ProfileMatrixCheck` has 12 known
    mismatches being reconciled. Owner: `profile-matrix-reconcile`.
 8. **Tracked warnings keep `--Strict` red.** `Maintain Validate` has 6 tracked
    `runtime-ts` warnings (5 debug-host `Script::Bind` call sites in
-   `WebKitServer/HandleConnection.rs` and `DebugREPL/Forms/{Eval,Ui}.rs`, plus
+   `WebKitServer/HandleConnection.rs` and `DebugREPL/Forms/{Eval,UI}.rs`, plus
    `Element/Rest/package.json`'s runtime `typescript` dependency). The static
    service graph adds advisory warnings (41 at the last read-only baseline).
    Non-strict `Validate` passes with them; `Validate --Strict` fails until they
@@ -354,7 +354,7 @@ matrix.
 - **Formatting, type-check and pnpm workspace tests.** `FormatCheck`,
   `TypeCheck`, `Test` and the turbo tasks need `pnpm install` and a much larger
   TS/Node toolchain; they are outside the validation-gate job.
-- **NLS and pruning tools.** `Maintain Tools Nls` needs a compiled Rest bundle
+- **NLS and pruning tools.** `Maintain Tools NLS` needs a compiled Rest bundle
   (the `nls` validator reports an info skip without one);
   `Maintain Clean` (canonical target cache cleanup: `Incremental`, `Temp`,
   `Cache` or `All`, dry run by default, `--Apply` to delete) and its

@@ -523,7 +523,7 @@ additions), comments viewlet exposure/seed/active-thread wiring
 (`ICommentService` in `CELExposeAccessor` + `InstallComments`), terminal
 shell-integration nonce injection and nonce-matched `isTrusted`
 (`TerminalProvider` + `InstallProgressTerminalWorkSpace`), AI settings-search
-cancellation (`startAiSettingsSearch` `{ cancel: true, searchId }` during or
+cancellation (`startAISettingsSearch` `{ cancel: true, searchID }` during or
 between provider calls; the in-flight provider call is aborted through a watch
 signal -> [Vine][Vine] 🌿 `SendRequest::Cancellable` -> `CancelOperation` ->
 [Cocoon][Cocoon] 🦋 `CancellationTokenStub`), editor-inset view-zone paint

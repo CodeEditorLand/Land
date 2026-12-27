@@ -119,7 +119,7 @@ try {
     if (-not $SkipTests) {
         Invoke-Gate -Name 'Maintain tests' -Exe 'cargo' -Arguments @(
             'test', '--locked', '-p', 'Maintain', '--no-fail-fast',
-            '--test', 'Validate', '--test', 'FactKeys', '--test', 'ServiceGraph', '--test', 'KnowledgeDce',
+            '--test', 'Validate', '--test', 'FactKeys', '--test', 'ServiceGraph', '--test', 'KnowledgeDCE',
             '--test', 'Deriver', '--test', 'DerivationStatic', '--test', 'FeatureMatrix'
         )
     }
@@ -128,7 +128,7 @@ try {
     # and Gate steps, mirroring .github/workflows/Gates.yml.
     Invoke-Maintain -Name 'Facts --Check' -MaintainArgs @('Facts', '--Check')
     Invoke-Maintain -Name 'FactKeys --Check' -MaintainArgs @('FactKeys', '--Check')
-    Invoke-Maintain -Name 'KnowledgeDce --Check' -MaintainArgs @('KnowledgeDce', '--Check')
+    Invoke-Maintain -Name 'KnowledgeDCE --Check' -MaintainArgs @('KnowledgeDCE', '--Check')
     Invoke-Maintain -Name 'ServiceGraph' -MaintainArgs @('ServiceGraph')
     Invoke-Maintain -Name 'Provenance --Check' -MaintainArgs @('Provenance', '--Check')
     Invoke-Maintain -Name 'FeatureMatrix --Check' -MaintainArgs @('FeatureMatrix', '--Check')
@@ -136,7 +136,7 @@ try {
     Invoke-Maintain -Name 'Tools TauriSurface Verify' -MaintainArgs @('Tools', 'TauriSurface', 'Verify')
     Invoke-Maintain -Name 'Tools TauriSurface Generate --Check' -MaintainArgs @('Tools', 'TauriSurface', 'Generate', '--Check')
     Invoke-Maintain -Name 'Tools TauriScripts' -MaintainArgs @('Tools', 'TauriScripts')
-    Invoke-Maintain -Name 'Tools TauriGlobalApi' -MaintainArgs @('Tools', 'TauriGlobalApi')
+    Invoke-Maintain -Name 'Tools TauriGlobalAPI' -MaintainArgs @('Tools', 'TauriGlobalAPI')
     Invoke-Maintain -Name 'Tools TauriPatchBoundary' -MaintainArgs @('Tools', 'TauriPatchBoundary')
     Invoke-Maintain -Name 'Tools BuildConfig' -MaintainArgs @('Tools', 'BuildConfig')
     Invoke-Maintain -Name 'Tools CoverageMatrix' -MaintainArgs @('Tools', 'CoverageMatrix')
