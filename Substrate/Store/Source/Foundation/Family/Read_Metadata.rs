@@ -14,8 +14,7 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<Option<Vec<u8>>, String> {
 				Tabular::Storage::Table::Foundation::Identity::Metadata::Const
 			)))?;
 
-			let Value =
-				S!((Table.get(Key)) |> Text)?;
+			let Value = S!((Table.get(Key)) |> Text)?;
 
 			Ok(Value.map(|Each| Each.value().to_vec()))
 		});

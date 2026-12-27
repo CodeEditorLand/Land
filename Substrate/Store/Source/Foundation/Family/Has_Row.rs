@@ -19,7 +19,7 @@ pub fn Fn(
 
 			Ok(S!((Table
 				.get(Key)) |> Text)?
-				.is_some())
+			.is_some())
 		});
 	}
 

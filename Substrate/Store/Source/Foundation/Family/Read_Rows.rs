@@ -19,11 +19,8 @@ pub fn Fn<T:DeserializeOwned>(
 			let Write = Borrow.as_ref().unwrap();
 
 			if let Ok(Table) = Write.open_table(At) {
-				for Each in
-					S!((Table.iter()) |> Text)?
-				{
-					let (RowKey, Bytes) =
-						S!((Each) |> Text)?;
+				for Each in S!((Table.iter()) |> Text)? {
+					let (RowKey, Bytes) = S!((Each) |> Text)?;
 
 					Out.push({
 						let Eliminated:T = serde_json::from_slice(
@@ -47,8 +44,7 @@ pub fn Fn<T:DeserializeOwned>(
 
 		if let Ok(Table) = Read.open_table(At) {
 			for Each in S!((Table.iter()) |> Text)? {
-				let (RowKey, Bytes) =
-					S!((Each) |> Text)?;
+				let (RowKey, Bytes) = S!((Each) |> Text)?;
 
 				Out.push({
 					let Eliminated:T = serde_json::from_slice(Bytes.value())

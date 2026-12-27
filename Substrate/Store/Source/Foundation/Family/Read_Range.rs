@@ -24,8 +24,7 @@ pub fn Fn<T:DeserializeOwned>(
 				for Each in S!((Table
 					.range(Start..=End)) |> Text)?
 				{
-					let (RowKey, Bytes) =
-						S!((Each) |> Text)?;
+					let (RowKey, Bytes) = S!((Each) |> Text)?;
 
 					Out.push({
 						let Eliminated:T = serde_json::from_slice(
@@ -51,8 +50,7 @@ pub fn Fn<T:DeserializeOwned>(
 			for Each in S!((Table
 				.range(Start..=End)) |> Text)?
 			{
-				let (RowKey, Bytes) =
-					S!((Each) |> Text)?;
+				let (RowKey, Bytes) = S!((Each) |> Text)?;
 
 				Out.push({
 					let Eliminated:T = serde_json::from_slice(Bytes.value())

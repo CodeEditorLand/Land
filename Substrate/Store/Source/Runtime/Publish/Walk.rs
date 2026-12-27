@@ -8,10 +8,8 @@ pub(super) fn Fn(
 
 	Into:&mut Vec<std::path::PathBuf>,
 ) -> Result<(), String> {
-	for Each in S!((std::fs::read_dir(One)) |> Context(One.display()))?
-	{
-		let Each =
-			S!((Each) |> Context(One.display()))?;
+	for Each in S!((std::fs::read_dir(One)) |> Context(One.display()))? {
+		let Each = S!((Each) |> Context(One.display()))?;
 
 		let Path = Each.path();
 
