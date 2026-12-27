@@ -205,7 +205,7 @@
         "facts": {
           "consumers": 23579,
           "services": 815,
-          "uniqueServiceIds": 811
+          "uniqueServiceIDs": 811
         },
         "tauri": {
           "derivedManagedTypes": 8,
@@ -219,7 +219,7 @@
         "workbench": {
           "collectionSet": 469,
           "distinctRegistered": 791,
-          "duplicateIds": 3,
+          "duplicateIDs": 3,
           "duplicateSymbols": 3,
           "dynamic": 3,
           "dynamicOnly": 14,
