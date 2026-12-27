@@ -36,5 +36,8 @@ pub mod post_refuses_non_success_status;
 #[path = "Test/app_data_prefix_selects_mountain_entry.rs"]
 pub mod app_data_prefix_selects_mountain_entry;
 
+#[path = "Test/metric_emits_otlp_payload.rs"]
+pub mod metric_emits_otlp_payload;
+
 #[path = "Test/Support.rs"]
 pub mod Support;

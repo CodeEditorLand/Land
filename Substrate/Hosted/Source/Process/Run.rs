@@ -1,0 +1,444 @@
+//! # Hosted::Process::Run: spawn, read, wait, terminate and settle one child
+//!
+//! ## Contract
+//!
+//! - `Await(&Specification, &Cancellation) -> Result<Outcome, Error>`: spawns
+//!   the child with `kill_on_drop`, hidden console on Windows and its own
+//!   process group on Unix, then reads stdout and stderr concurrently while
+//!   selecting on cancellation, the one total deadline and the child's exit.
+//! - The first of cancellation, deadline or natural exit settles the run;
+//!   cancellation wins ties. Cancellation and timeout terminate the tree via
+//!   `Terminate::Stop_Async`, reap the child, drain readers for at most
+//!   `Drain_Grace` and report `Status::Cancelled` or `Status::TimedOut`.
+//! - A natural exit reports the real exit code, kills remaining Unix
+//!   process-group members and drains readers.
+//! - `Block(&Specification, &Cancellation)`: runs `Await` on a private named
+//!   thread with a current-thread Tokio runtime and joins it, so synchronous
+//!   callers (including callers already inside a Tokio runtime or blocking
+//!   pool) get the same outcome without nesting runtimes on the caller thread.
+//! - Dropping the `Await` future aborts readers and drops the armed tree guard,
+//!   which terminates the whole tree synchronously; `kill_on_drop` on the Tokio
+//!   child then reaps the direct child.
+//! - `Capture` readers keep at most `OutputLimit` bytes, keep counting `Total`
+//!   and keep draining after truncation, so a chatty child never blocks on a
+//!   full pipe. `Stream` senders await bounded-channel capacity.
+//! - `Stdin::Bytes` spawns an owned writer task that writes the bytes and
+//!   closes the pipe; it runs concurrently with stdout/stderr readers, is
+//!   aborted with them on drop or termination, and any write error is reported
+//!   as `Outcome::InputError` rather than failing the run.
+//!
+//! ## Limits
+//!
+//! - Spawn and wait failures are `Error::Spawn` and `Error::Wait`; a kill
+//!   command that fails is ignored because the direct child is still killed and
+//!   reaped.
+//! - `Block` waits for its worker even if the caller stops polling; it cannot
+//!   be cancelled by dropping its future, only through the token.
+//! - Reader drain is bounded: a stream still open after `Drain_Grace` has its
+//!   reader aborted and its partial capture returned.
+
+use std::{
+	process::{ExitStatus, Stdio},
+	sync::{Arc, Mutex},
+	time::{Duration, Instant},
+};
+
+use tokio::{
+	io::{AsyncRead, AsyncReadExt},
+	process::{Child, Command},
+	task::JoinHandle,
+};
+
+use super::{
+	Cancellation,
+	Capture,
+	Error,
+	Outcome,
+	Output,
+	Specification,
+	Status,
+	Stdin,
+	Terminate,
+};
+use crate::Poison::Recover::Fn as Recover;
+
+/// Bytes requested from one pipe read; also the maximum forwarded chunk.
+const CHUNK:usize = 8192;
+
+/// How long readers may keep draining after the child or tree is gone.
+const DRAIN_GRACE:Duration = Duration::from_millis(200);
+
+/// Runs `Specification` to a structured outcome asynchronously.
+pub async fn Await(
+	Specification:&Specification,
+	Cancel:&Cancellation,
+) -> Result<Outcome, Error> {
+	let Started = Instant::now();
+
+	let mut Spawn = Command::new(&Specification.Program);
+
+	Spawn
+		.args(&Specification.Arguments)
+		.stdin(match &Specification.Stdin {
+			Stdin::Null => Stdio::null(),
+
+			Stdin::Inherit => Stdio::inherit(),
+
+			Stdin::Bytes(_) => Stdio::piped(),
+		})
+		.stdout(Stdio_Of(&Specification.Stdout))
+		.stderr(Stdio_Of(&Specification.Stderr))
+		.kill_on_drop(true);
+
+	if let Some(Directory) = &Specification.WorkingDirectory {
+		Spawn.current_dir(Directory);
+	}
+
+	if Specification.ClearEnvironment {
+		Spawn.env_clear();
+	}
+
+	Spawn.envs(
+		Specification
+			.Environment
+			.iter()
+			.map(|(Key, Value)| (Key.as_str(), Value.as_str())),
+	);
+
+	#[cfg(windows)]
+	if Specification.HideConsole {
+		Spawn.creation_flags(Terminate::CREATE_NO_WINDOW);
+	}
+
+	#[cfg(unix)]
+	Spawn.process_group(0);
+
+	let mut Child = Spawn.spawn().map_err(|Cause| {
+		Error::Spawn {
+			Program:Specification.Program.display().to_string(),
+			Message:Cause.to_string(),
+		}
+	})?;
+
+	let PID = Child.id();
+
+	let mut Guard = Terminate::Guard::New(PID, Specification.KillGrace);
+
+	let Input_Error = Arc::new(Mutex::new(None::<String>));
+
+	let mut Input_Task = Spawn_Writer(
+		Child.stdin.take(),
+		&Specification.Stdin,
+		Arc::clone(&Input_Error),
+	);
+
+	let Stdout = Arc::new(Mutex::new(Capture::New()));
+
+	let Stderr = Arc::new(Mutex::new(Capture::New()));
+
+	let mut Stdout_Task = Spawn_Reader(
+		Child.stdout.take(),
+		Specification.Stdout.clone(),
+		Specification.OutputLimit,
+		Arc::clone(&Stdout),
+	);
+
+	let mut Stderr_Task = Spawn_Reader(
+		Child.stderr.take(),
+		Specification.Stderr.clone(),
+		Specification.OutputLimit,
+		Arc::clone(&Stderr),
+	);
+
+	let Deadline = Specification
+		.Timeout
+		.and_then(|Timeout| tokio::time::Instant::now().checked_add(Timeout));
+
+	enum Stop {
+		Exited(std::io::Result<ExitStatus>),
+
+		Cancelled,
+
+		TimedOut,
+	}
+
+	let Stop = {
+		let Wait = Child.wait();
+
+		tokio::pin!(Wait);
+
+		let Deadline_Future = async {
+			match Deadline {
+				Some(At) => tokio::time::sleep_until(At).await,
+
+				None => std::future::pending::<()>().await,
+			}
+		};
+
+		tokio::pin!(Deadline_Future);
+
+		tokio::select! {
+			biased;
+
+			_ = Cancel.Wait() => Stop::Cancelled,
+
+			_ = &mut Deadline_Future => Stop::TimedOut,
+
+			Result = &mut Wait => Stop::Exited(Result),
+		}
+	};
+
+	let mut Settled = Status::Exited;
+
+	let Exit = match Stop {
+		Stop::Exited(Result) => Result,
+
+		Stop::Cancelled => {
+			Settled = Status::Cancelled;
+
+			Terminate::Stop_Async(&mut Child, PID, Specification.KillGrace)
+				.await
+		},
+
+		Stop::TimedOut => {
+			Settled = Status::TimedOut;
+
+			Terminate::Stop_Async(&mut Child, PID, Specification.KillGrace)
+				.await
+		},
+	};
+
+	if matches!(Settled, Status::Exited) {
+		if Exit.is_err() {
+			// The wait itself failed: make sure the child and its tree do
+			// not outlive the error path.
+			let _ =
+				Terminate::Stop_Async(&mut Child, PID, Specification.KillGrace)
+					.await;
+		} else {
+			Terminate::Reap(PID);
+		}
+	}
+
+	Guard.Disarm();
+
+	Drain(&mut Stdout_Task, &mut Stderr_Task, &mut Input_Task).await;
+
+	let Exit =
+		Exit.map_err(|Cause| Error::Wait { Message:Cause.to_string() })?;
+
+	let ExitCode = Exit.code();
+
+	let Success = matches!(Settled, Status::Exited) && ExitCode == Some(0);
+
+	let Stdout = Stdout.lock().unwrap_or_else(Recover).clone();
+
+	let Stderr = Stderr.lock().unwrap_or_else(Recover).clone();
+
+	let InputError = Input_Error.lock().unwrap_or_else(Recover).clone();
+
+	Ok(Outcome {
+		Status:Settled,
+		ExitCode,
+		Success,
+		Stdout,
+		Stderr,
+		InputError,
+		Elapsed:Started.elapsed(),
+	})
+}
+
+/// Runs `Specification` on a private runtime thread and blocks for the outcome.
+pub fn Block(
+	Specification:&Specification,
+	Cancel:&Cancellation,
+) -> Result<Outcome, Error> {
+	let Owned_Specification = Specification.clone();
+
+	let Owned_Cancel = Cancel.clone();
+
+	let Worker = std::thread::Builder::new()
+		.name(String::from("HostedProcessBlock"))
+		.spawn(move || -> Result<Outcome, Error> {
+			let Runtime = tokio::runtime::Builder::new_current_thread()
+				.enable_all()
+				.build()
+				.map_err(|Cause| {
+					Error::Runtime { Message:Cause.to_string() }
+				})?;
+
+			Runtime.block_on(Await(&Owned_Specification, &Owned_Cancel))
+		})
+		.map_err(|Cause| Error::Runtime { Message:Cause.to_string() })?;
+
+	match Worker.join() {
+		Ok(Result) => Result,
+
+		Err(_) => {
+			Err(Error::Runtime {
+				Message:String::from("blocking process worker panicked"),
+			})
+		},
+	}
+}
+
+/// Pipes a stream unless the caller chose to inherit it.
+fn Stdio_Of(Mode:&Output) -> Stdio {
+	match Mode {
+		Output::Inherit => Stdio::inherit(),
+
+		_ => Stdio::piped(),
+	}
+}
+
+/// Owns one reader task and aborts it if the run future is dropped.
+struct Abort_On_Drop {
+	/// Reader task, if this stream is piped.
+	Task:Option<JoinHandle<()>>,
+}
+
+impl Abort_On_Drop {
+	/// A slot with no task (inherited stream).
+	fn Empty() -> Self { Self { Task:None } }
+
+	/// Takes the task handle out, leaving the slot empty.
+	fn Take(&mut self) -> Option<JoinHandle<()>> { self.Task.take() }
+}
+
+impl Drop for Abort_On_Drop {
+	fn drop(&mut self) {
+		if let Some(Task) = self.Task.take() {
+			Task.abort();
+		}
+	}
+}
+
+/// Spawns a reader for one piped stream; inherited streams have no task.
+fn Spawn_Reader<R>(
+	Stream:Option<R>,
+	Mode:Output,
+	Limit:usize,
+	Capture:Arc<Mutex<Capture>>,
+) -> Abort_On_Drop
+where
+	R: AsyncRead + Unpin + Send + 'static, {
+	let Some(Reader) = Stream else {
+		return Abort_On_Drop::Empty();
+	};
+
+	let Task = tokio::spawn(async move {
+		Read_All(Reader, Mode, Limit, Capture).await;
+	});
+
+	Abort_On_Drop { Task:Some(Task) }
+}
+
+/// Spawns the stdin writer for `Stdin::Bytes`; other modes have no task.
+fn Spawn_Writer(
+	Sink:Option<tokio::process::ChildStdin>,
+	Mode:&Stdin,
+	Slot:Arc<Mutex<Option<String>>>,
+) -> Abort_On_Drop {
+	let Stdin::Bytes(Bytes) = Mode else {
+		return Abort_On_Drop::Empty();
+	};
+
+	let Some(mut Sink) = Sink else {
+		return Abort_On_Drop::Empty();
+	};
+
+	let Bytes = Bytes.to_vec();
+
+	let Task = tokio::spawn(async move {
+		use tokio::io::AsyncWriteExt;
+
+		if let Err(Cause) = Sink.write_all(&Bytes).await {
+			*Slot.lock().unwrap_or_else(Recover) = Some(Cause.to_string());
+		}
+
+		let _ = Sink.shutdown().await;
+	});
+
+	Abort_On_Drop { Task:Some(Task) }
+}
+
+/// Reads one stream to EOF, applying the capture limit and stream forwarding.
+async fn Read_All<R>(
+	mut Reader:R,
+	Mode:Output,
+	Limit:usize,
+	Capture:Arc<Mutex<Capture>>,
+) where
+	R: AsyncRead + Unpin, {
+	let mut Buffer = vec![0u8; CHUNK];
+
+	let mut Sender = match Mode {
+		Output::Stream(Sender) => Some(Sender),
+
+		_ => None,
+	};
+
+	loop {
+		let Read = match Reader.read(&mut Buffer).await {
+			Ok(0) | Err(_) => break,
+
+			Ok(Read) => Read,
+		};
+
+		{
+			let mut Guard = Capture.lock().unwrap_or_else(Recover);
+
+			Guard.Push(&Buffer[..Read], Limit);
+		}
+
+		if let Some(Channel) = Sender.take() {
+			let Chunk = Buffer[..Read].to_vec();
+
+			if Channel.send(Chunk).await.is_ok() {
+				Sender = Some(Channel);
+			}
+		}
+	}
+}
+
+/// Waits for reader and writer tasks up to `DRAIN_GRACE`, then aborts what
+/// remains.
+async fn Drain(
+	Stdout:&mut Abort_On_Drop,
+	Stderr:&mut Abort_On_Drop,
+	Input:&mut Abort_On_Drop,
+) {
+	let Wait = async {
+		if let Some(Task) = Stdout.Task.as_mut() {
+			let _ = Task.await;
+		}
+
+		if let Some(Task) = Stderr.Task.as_mut() {
+			let _ = Task.await;
+		}
+
+		if let Some(Task) = Input.Task.as_mut() {
+			let _ = Task.await;
+		}
+	};
+
+	if tokio::time::timeout(DRAIN_GRACE, Wait).await.is_err() {
+		if let Some(Task) = Stdout.Take() {
+			Task.abort();
+		}
+
+		if let Some(Task) = Stderr.Take() {
+			Task.abort();
+		}
+
+		if let Some(Task) = Input.Take() {
+			Task.abort();
+		}
+	} else {
+		Stdout.Take();
+
+		Stderr.Take();
+
+		Input.Take();
+	}
+}

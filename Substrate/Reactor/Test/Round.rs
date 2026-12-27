@@ -31,6 +31,13 @@
 //! - `Capability::Plan` MUST resolve a requirement to `Route::Native` only when
 //!   its capability is available, otherwise to its declared fallback route, and
 //!   report missing capability ids through `Coverage`.
+//! - `Job::start` MUST own one keyed single-flight broker: coalesce duplicate
+//!   keys into one flight with shared replies, refuse distinct keys at the
+//!   permit bound without running them, bound every flight by one total
+//!   deadline, signal a cooperative `CancelToken`, reject stale operation keys
+//!   and older generations, record outcomes in a bounded ledger with
+//!   cumulative counters and a `Latest<Snapshot>`, and shut down gracefully
+//!   when the last handle is dropped.
 //! - `Operation::Operations` MUST admit futures and retryable factories under a
 //!   bounded in-flight permit pool, register each under a generational
 //!   `RequestKey` in a `RequestSlab`, settle each exactly once (completed,
@@ -99,6 +106,24 @@ mod Codec_Derives_Shapes_And_Validates;
 
 #[path = "Round/Conformance_Suites_Certify.rs"]
 mod Conformance_Suites_Certify;
+
+#[path = "Round/Job_Broker_Bounds_And_Rejects.rs"]
+mod Job_Broker_Bounds_And_Rejects;
+
+#[path = "Round/Job_Broker_Cancels_And_Times_Out.rs"]
+mod Job_Broker_Cancels_And_Times_Out;
+
+#[path = "Round/Job_Broker_Coalesces_And_Replies.rs"]
+mod Job_Broker_Coalesces_And_Replies;
+
+#[path = "Round/Job_Broker_Invalidates_And_Rejects_Stale.rs"]
+mod Job_Broker_Invalidates_And_Rejects_Stale;
+
+#[path = "Round/Job_Broker_Shuts_Down_And_Publishes.rs"]
+mod Job_Broker_Shuts_Down_And_Publishes;
+
+#[path = "Round/Job_Support.rs"]
+mod Job_Support;
 
 #[path = "Round/Latest_Coalesces.rs"]
 mod Latest_Coalesces;

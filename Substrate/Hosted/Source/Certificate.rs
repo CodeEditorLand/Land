@@ -9,21 +9,34 @@
 //!   owns the content-addressed `Input`/`Key` model.
 //! - `DigestRow`: one content-addressed input or output row (`Path`, `Kind`,
 //!   `SHA256`, `Bytes`, `Policy`); the same shape is used by the provenance
-//!   manifest entries.
+//!   manifest entries. `SHA256` is the canonical field spelling; `Parse` also
+//!   accepts the legacy `Sha256` alias and `JSON` always emits `SHA256`.
 //! - `Stage`: one keyed internal derivation stage (`Name`, `Key`, `Digest`).
 //! - `Invariant`: one recorded domain invariant (`ID`, `Ok`, `Detail`).
 //! - `Problem`: one deterministic verification finding (`Code`, `Path`,
 //!   `Detail`, `Regen`).
 //! - `JSON(&Certificate)`: deterministic pretty JSON with a trailing newline;
 //!   no timestamps, field order owned by the `Certificate` struct.
+//! - `Canonicalize(&mut Certificate)` / `Canonical_JSON(&Certificate)`: sort
+//!   dependencies, digest rows, stages, invariants and findings into their
+//!   canonical order before rendering, so two certificates with the same rows
+//!   in different producer order render identical bytes.
 //! - `Parse`/`Read`: decode a canonical certificate document.
 //! - `Verify(&Certificate)`: structural checks (schema tag, machine version,
 //!   domain/generator/version, canonical keys, folded final key, sorted
-//!   dependencies, policy vocabulary, digest-row shapes).
-//! - `Fresh(&Certificate, Root)`: recompute every recorded file input/output
-//!   digest and report stale, drifted or missing rows.
+//!   dependencies, policy vocabulary, closed row-kind vocabulary, digest-row
+//!   shapes).
+//! - `Fresh(&Certificate, Root)`: recompute every recorded `File`, `Section`,
+//!   `Directory` and `Glob` input/output digest and report stale, drifted or
+//!   missing rows. Rows are verified in parallel with a bounded worker pool;
+//!   results are sorted and deduplicated deterministically.
+//! - `Fresh_Batch` / `Verify_Artifact_Batch`: verify many certificates in one
+//!   call while preserving input order.
 //! - `Verify_Artifact(Root, Relative)`: read, `Verify` and `Fresh` one
 //!   checked-in certificate file; the single verifier for provenance gates.
+//! - `Check_Generator` / `Verify_Authority`: compare a certificate's
+//!   `Generator` (and optionally `Domain`) with the authoritative producer
+//!   supplied by the caller's ledger or registry.
 //! - `Attach(&mut Certificate, &Certificate)`: copy the provenance fields
 //!   (`Generator`, `Stages`, `Inputs`, `Outputs`, `Invariants`, `Regen`,
 //!   `Policy`, `Metadata`) from a parsed domain certificate onto the engine's
@@ -31,9 +44,10 @@
 //!
 //! ## Limits
 //!
-//! - `Fresh` re-hashes `File` rows only; tree/glob/section rows are classified
-//!   and digested by the owning generator (`Kind` records how the digest was
-//!   produced) and are shape-checked here.
+//! - `Fresh` recomputes `File`, `Section`, `Directory` and `Glob` rows through
+//!   `Hosted::Digest::Tree`, the same owner the provenance manifest uses.
+//!   `Symbolic` rows are skipped by design; `Missing` rows are reported as
+//!   missing (output `BuildOnly` rows are exempt).
 //! - Verification proves digest and structure consistency, not semantic
 //!   invariants; each generator keeps its own semantic check.
 
@@ -53,6 +67,10 @@ pub const Digest_Algorithm:&str = "sha256";
 pub const Policies:&[&str] =
 	&["CheckedIn", "BuildOnly", "Mixed", "DirectiveOnly"];
 
+/// Closed digest-row kind vocabulary.
+pub const Kinds:&[&str] =
+	&["File", "Directory", "Glob", "Section", "Missing", "Symbolic"];
+
 /// One recorded input or output digest row.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DigestRow {
@@ -64,7 +82,7 @@ pub struct DigestRow {
 	pub Kind:String,
 
 	/// Lowercase SHA-256 hex; empty for `Symbolic` and `Missing`.
-	#[serde(default)]
+	#[serde(rename = "SHA256", alias = "Sha256", default)]
 	pub SHA256:String,
 
 	/// Total bytes hashed; zero for `Symbolic` and `Missing`.
@@ -91,6 +109,44 @@ impl DigestRow {
 	/// Digest UTF-8 text as a `File` row.
 	pub fn From_Text(Path:&str, Text:&str) -> Self {
 		Self::From_Bytes(Path, "File", Text.as_bytes())
+	}
+
+	/// Digest one directory tree below `Root` as a `Directory` row.
+	///
+	/// # Errors
+	///
+	/// Returns a message naming `Relative` when the tree cannot be read.
+	pub fn From_Directory(Root:&Path, Relative:&str) -> Result<Self, String> {
+		let (SHA256, Bytes) =
+			crate::Digest::Tree::Directory(&Root.join(Relative))
+				.map_err(|Why| format!("{Relative}: {Why}"))?;
+
+		Ok(DigestRow {
+			Path:Relative.to_string(),
+			Kind:String::from("Directory"),
+			SHA256,
+			Bytes,
+			Policy:String::new(),
+		})
+	}
+
+	/// Digest the files matched by one root-relative pattern as a `Glob` row.
+	///
+	/// # Errors
+	///
+	/// Returns a message naming `Pattern` when the glob is invalid or a
+	/// matched file cannot be read.
+	pub fn From_Glob(Root:&Path, Pattern:&str) -> Result<Self, String> {
+		let (SHA256, Bytes) = crate::Digest::Tree::Glob(Root, Pattern)
+			.map_err(|Why| format!("{Pattern}: {Why}"))?;
+
+		Ok(DigestRow {
+			Path:Pattern.to_string(),
+			Kind:String::from("Glob"),
+			SHA256,
+			Bytes,
+			Policy:String::new(),
+		})
 	}
 
 	/// Read and digest one file below `Root` as a `File` row.
@@ -125,9 +181,13 @@ impl DigestRow {
 	/// Whether the row carries the digest shape its `Kind` requires.
 	pub fn Is_Well_Formed(&self) -> bool {
 		match self.Kind.as_str() {
-			"Symbolic" | "Missing" => self.SHA256.is_empty(),
+			"Symbolic" | "Missing" => self.SHA256.is_empty() && self.Bytes == 0,
 
-			_ => crate::Digest::Is_Canonical::Fn(&self.SHA256),
+			"File" | "Directory" | "Glob" | "Section" => {
+				crate::Digest::Is_Canonical::Fn(&self.SHA256)
+			},
+
+			_ => false,
 		}
 	}
 }
@@ -204,6 +264,88 @@ fn Regen_Of(Certificate:&Certificate) -> &str {
 	}
 }
 
+/// The authoritative producer identity a caller's ledger or registry expects.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Authority {
+	/// Expected derivation domain id.
+	pub Domain:String,
+
+	/// Expected generator name.
+	pub Generator:String,
+}
+
+impl Authority {
+	/// Build an authority row from a domain id and generator name.
+	pub fn New(Domain:&str, Generator:&str) -> Self {
+		Authority { Domain:Domain.to_string(), Generator:Generator.to_string() }
+	}
+}
+
+/// Compare a certificate's `Generator` with the authoritative producer name.
+pub fn Check_Generator(
+	Certificate:&Certificate,
+	Expected:&str,
+) -> Option<Problem> {
+	let Regen = Regen_Of(Certificate);
+
+	if Expected.is_empty() {
+		return Some(Problem::New(
+			"GeneratorAuthority",
+			"Generator",
+			String::from("authoritative generator name is empty"),
+			Regen,
+		));
+	}
+
+	if Certificate.Generator != Expected {
+		return Some(Problem::New(
+			"GeneratorMismatch",
+			"Generator",
+			format!(
+				"certificate generator `{}` differs from authoritative \
+				 generator `{Expected}`",
+				Certificate.Generator
+			),
+			Regen,
+		));
+	}
+
+	None
+}
+
+/// Check both domain and generator against the caller's authority row.
+pub fn Verify_Authority(
+	Certificate:&Certificate,
+	Authority:&Authority,
+) -> Vec<Problem> {
+	let Regen = Regen_Of(Certificate);
+
+	let mut Problems:Vec<Problem> = Vec::new();
+
+	if Certificate.Domain != Authority.Domain {
+		Problems.push(Problem::New(
+			"DomainMismatch",
+			"Domain",
+			format!(
+				"certificate domain `{}` differs from authoritative domain \
+				 `{}`",
+				Certificate.Domain, Authority.Domain
+			),
+			Regen,
+		));
+	}
+
+	if let Some(Problem) = Check_Generator(Certificate, &Authority.Generator) {
+		Problems.push(Problem);
+	}
+
+	Problems.sort();
+
+	Problems.dedup();
+
+	Problems
+}
+
 fn Check_Key(Value:&Key, Field:&str, Problems:&mut Vec<Problem>, Regen:&str) {
 	if !Value.Is_Canonical() {
 		Problems.push(Problem::New(
@@ -230,6 +372,60 @@ pub fn JSON(Certificate:&Certificate) -> Result<String, String> {
 	Text.push('\n');
 
 	Ok(Text)
+}
+
+/// Sort every set-like certificate field into canonical order.
+pub fn Canonicalize(Certificate:&mut Certificate) {
+	Certificate.Dependencies.sort();
+
+	Certificate.Dependencies.dedup();
+
+	let Row_Order = |A:&DigestRow, B:&DigestRow| {
+		A.Path.cmp(&B.Path).then(A.Kind.cmp(&B.Kind))
+	};
+
+	Certificate.Inputs.sort_by(&Row_Order);
+
+	Certificate.Outputs.sort_by(&Row_Order);
+
+	Certificate.Stages.sort();
+
+	Certificate.Invariants.sort_by(|A, B| {
+		A.ID.cmp(&B.ID).then(A.Ok.cmp(&B.Ok)).then(A.Detail.cmp(&B.Detail))
+	});
+
+	let Severity_Order = |Value:&crate::Derivation::Severity| {
+		match Value {
+			crate::Derivation::Severity::Error => 0u8,
+
+			crate::Derivation::Severity::Warning => 1,
+
+			crate::Derivation::Severity::Note => 2,
+		}
+	};
+
+	Certificate.Findings.sort_by(|A, B| {
+		A.Domain
+			.cmp(&B.Domain)
+			.then(Severity_Order(&A.Severity).cmp(&Severity_Order(&B.Severity)))
+			.then(A.Code.cmp(&B.Code))
+			.then(A.Message.cmp(&B.Message))
+			.then(A.Subject.cmp(&B.Subject))
+	});
+}
+
+/// Render a canonicalized clone as deterministic pretty JSON with a trailing
+/// newline.
+///
+/// # Errors
+///
+/// Returns a message when the certificate cannot be serialized.
+pub fn Canonical_JSON(Certificate:&Certificate) -> Result<String, String> {
+	let mut Canonical = Certificate.clone();
+
+	Canonicalize(&mut Canonical);
+
+	JSON(&Canonical)
 }
 
 /// Parse one canonical certificate document.
@@ -280,13 +476,24 @@ fn Verify_Rows(
 			));
 		}
 
-		if !Row.Is_Well_Formed() {
+		if !Kinds.contains(&Row.Kind.as_str()) {
+			Problems.push(Problem::New(
+				"InvalidKind",
+				&Row.Path,
+				format!(
+					"{Section} `{}` has unknown kind `{}`",
+					Row.Path, Row.Kind
+				),
+				Regen,
+			));
+		} else if !Row.Is_Well_Formed() {
 			Problems.push(Problem::New(
 				"InvalidDigest",
 				&Row.Path,
 				format!(
-					"{Section} `{}` has kind `{}` with digest `{}`",
-					Row.Path, Row.Kind, Row.SHA256
+					"{Section} `{}` has kind `{}` with digest `{}` and \
+					 {} bytes",
+					Row.Path, Row.Kind, Row.SHA256, Row.Bytes
 				),
 				Regen,
 			));
@@ -500,11 +707,11 @@ pub fn Verify(Certificate:&Certificate) -> Vec<Problem> {
 	Problems
 }
 
-fn Read_Row(
+fn Read_Path(
 	Root:&Path,
-	Row:&DigestRow,
+	Path_Text:&str,
 ) -> Result<Option<(String, u64)>, String> {
-	let At = Root.join(&Row.Path);
+	let At = Root.join(Path_Text);
 
 	// Metadata-validated SHA-256 of the raw file bytes (opt-in cache; the
 	// digest is identical to reading and hashing the file every time).
@@ -513,38 +720,223 @@ fn Read_Row(
 
 		Err(Why) if Why.kind() == std::io::ErrorKind::NotFound => Ok(None),
 
-		Err(Why) => Err(format!("{}: {Why}", Row.Path)),
+		Err(Why) => Err(format!("{Path_Text}: {Why}")),
 	}
 }
 
-/// Recompute every recorded `File` digest below `Root` and report stale,
-/// drifted or missing rows.
+fn Row_Path(Row:&DigestRow) -> &str {
+	if Row.Kind == "Section" {
+		Row.Path
+			.split_once('#')
+			.map(|(Path, _)| Path)
+			.unwrap_or(Row.Path.as_str())
+	} else {
+		Row.Path.as_str()
+	}
+}
+
+#[derive(Clone, Copy)]
+enum Task<'a> {
+	Input(&'a DigestRow),
+
+	Output(&'a DigestRow),
+}
+
+fn Same_Row(Row:&DigestRow, SHA:&str, Bytes:u64) -> bool {
+	// The SHA-256 digest is the freshness authority. `Bytes` is auxiliary
+	// metadata: legacy glob rows recorded `0` as an unspecified byte count, so
+	// zero stays compatible while a non-zero recorded count must match.
+	Row.SHA256 == SHA && (Row.Bytes == 0 || Row.Bytes == Bytes)
+}
+
+fn Verify_Task<F>(
+	Task:Task<'_>,
+	Root:&Path,
+	Regen:&str,
+	Resolve:&F,
+) -> Option<Problem>
+where
+	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
+	let (Row, Is_Input) = match Task {
+		Task::Input(Row) => (Row, true),
+
+		Task::Output(Row) => (Row, false),
+	};
+
+	let Build_Only = !Is_Input && Row.Policy == "BuildOnly";
+
+	let (Subject, Missing_Code, Drift_Code, Unreadable_Code) = match Is_Input {
+		true => ("input", "MissingInput", "StaleInput", "UnreadableInput"),
+
+		false => {
+			("output", "MissingOutput", "DriftedOutput", "UnreadableOutput")
+		},
+	};
+
+	let Drift = |Kind:&str, SHA:&str, Bytes:u64| {
+		Problem::New(
+			Drift_Code,
+			&Row.Path,
+			format!(
+				"{Subject} {Kind} `{}`: recorded {} ({} bytes) now {} ({} \
+				 bytes)",
+				Row.Path, Row.SHA256, Row.Bytes, SHA, Bytes
+			),
+			Regen,
+		)
+	};
+
+	let Missing = |Kind:&str| {
+		if Build_Only {
+			None
+		} else {
+			Some(Problem::New(
+				Missing_Code,
+				&Row.Path,
+				format!(
+					"{Subject} {Kind} `{}` is missing (recorded {})",
+					Row.Path, Row.SHA256
+				),
+				Regen,
+			))
+		}
+	};
+
+	// A generator may own a digest convention that is not the canonical tree
+	// row stream (for example a composite JSON digest over selected files).
+	// The caller's resolver answers those rows; `None` falls through to the
+	// canonical `Hosted::Digest::Tree` verification below.
+	if let Some(Custom) = Resolve(Row, Root) {
+		let Kind_Label = Row.Kind.to_ascii_lowercase();
+
+		return match Custom {
+			Ok((SHA, Bytes)) => {
+				match Same_Row(Row, &SHA, Bytes) {
+					true => None,
+
+					false => Some(Drift(&Kind_Label, &SHA, Bytes)),
+				}
+			},
+
+			Err(Why) => {
+				Some(Problem::New(Unreadable_Code, &Row.Path, Why, Regen))
+			},
+		};
+	}
+
+	match Row.Kind.as_str() {
+		"File" | "Section" => {
+			match Read_Path(Root, Row_Path(Row)) {
+				Ok(Some((SHA, Bytes))) => {
+					match Same_Row(Row, &SHA, Bytes) {
+						true => None,
+
+						false => Some(Drift("file", &SHA, Bytes)),
+					}
+				},
+
+				Ok(None) => Missing("file"),
+
+				Err(Why) => {
+					Some(Problem::New(Unreadable_Code, &Row.Path, Why, Regen))
+				},
+			}
+		},
+
+		"Directory" => {
+			let Full = Root.join(&Row.Path);
+
+			if !Full.is_dir() {
+				return Missing("directory");
+			}
+
+			match crate::Digest::Tree::Directory(&Full) {
+				Ok((SHA, Bytes)) => {
+					match Same_Row(Row, &SHA, Bytes) {
+						true => None,
+
+						false => Some(Drift("directory", &SHA, Bytes)),
+					}
+				},
+
+				Err(Why) => {
+					Some(Problem::New(Unreadable_Code, &Row.Path, Why, Regen))
+				},
+			}
+		},
+
+		"Glob" => {
+			match crate::Digest::Tree::Glob(Root, &Row.Path) {
+				Ok((SHA, Bytes)) if SHA.is_empty() => {
+					if Row.SHA256.is_empty() && Row.Bytes == 0 {
+						None
+					} else if Build_Only {
+						None
+					} else {
+						Some(Problem::New(
+							Drift_Code,
+							&Row.Path,
+							format!(
+								"{Subject} glob `{}`: recorded {} ({} bytes) now \
+							 matches nothing",
+								Row.Path, Row.SHA256, Row.Bytes
+							),
+							Regen,
+						))
+					}
+				},
+
+				Ok((SHA, Bytes)) => {
+					match Same_Row(Row, &SHA, Bytes) {
+						true => None,
+
+						false => Some(Drift("glob", &SHA, Bytes)),
+					}
+				},
+
+				Err(Why) => {
+					Some(Problem::New(Unreadable_Code, &Row.Path, Why, Regen))
+				},
+			}
+		},
+
+		_ => None,
+	}
+}
+
+/// Recompute every recorded `File`, `Section`, `Directory` and `Glob` digest
+/// below `Root` and report stale, drifted or missing rows. Rows are verified
+/// in parallel; the returned problems are sorted and deduplicated.
 pub fn Fresh(Certificate:&Certificate, Root:&Path) -> Vec<Problem> {
+	Fresh_With(Certificate, Root, |_, _| None)
+}
+
+/// `Fresh` with a caller-supplied digest resolver for rows whose digest
+/// convention is owned by the generator instead of `Hosted::Digest::Tree`.
+///
+/// `Resolve(Row, Root)` returns `Some(Ok((SHA256, Bytes)))` for a row the
+/// caller owns, `Some(Err(message))` when that custom digest cannot be
+/// computed, or `None` to let the canonical verifier handle the row.
+pub fn Fresh_With<F>(
+	Certificate:&Certificate,
+	Root:&Path,
+	Resolve:F,
+) -> Vec<Problem>
+where
+	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
 	let Regen = Regen_Of(Certificate);
 
 	let mut Problems:Vec<Problem> = Vec::new();
 
-	for Row in &Certificate.Inputs {
-		if Row.Kind != "File" {
-			continue;
-		}
+	let mut Tasks:Vec<Task<'_>> = Vec::new();
 
-		match Read_Row(Root, Row) {
-			Ok(Some((SHA, Bytes))) => {
-				if SHA != Row.SHA256 {
-					Problems.push(Problem::New(
-						"StaleInput",
-						&Row.Path,
-						format!(
-							"input `{}`: recorded {} now {} ({} bytes)",
-							Row.Path, Row.SHA256, SHA, Bytes
-						),
-						Regen,
-					));
-				}
+	for Row in &Certificate.Inputs {
+		match Row.Kind.as_str() {
+			"File" | "Section" | "Directory" | "Glob" => {
+				Tasks.push(Task::Input(Row));
 			},
 
-			Ok(None) => {
+			"Missing" => {
 				Problems.push(Problem::New(
 					"MissingInput",
 					&Row.Path,
@@ -553,65 +945,18 @@ pub fn Fresh(Certificate:&Certificate, Root:&Path) -> Vec<Problem> {
 				))
 			},
 
-			Err(Why) => {
-				Problems.push(Problem::New(
-					"UnreadableInput",
-					&Row.Path,
-					Why,
-					Regen,
-				))
-			},
+			_ => {},
 		}
 	}
 
 	for Row in &Certificate.Outputs {
-		let Build_Only = Row.Policy == "BuildOnly";
-
 		match Row.Kind.as_str() {
-			"File" => {
-				match Read_Row(Root, Row) {
-					Ok(Some((SHA, Bytes))) => {
-						if SHA != Row.SHA256 {
-							Problems.push(Problem::New(
-								"DriftedOutput",
-								&Row.Path,
-								format!(
-									"output `{}`: recorded {} now {} ({} \
-									 bytes)",
-									Row.Path, Row.SHA256, SHA, Bytes
-								),
-								Regen,
-							));
-						}
-					},
-
-					Ok(None) => {
-						if !Build_Only {
-							Problems.push(Problem::New(
-								"MissingOutput",
-								&Row.Path,
-								format!(
-									"output `{}` is missing (recorded {})",
-									Row.Path, Row.SHA256
-								),
-								Regen,
-							));
-						}
-					},
-
-					Err(Why) => {
-						Problems.push(Problem::New(
-							"UnreadableOutput",
-							&Row.Path,
-							Why,
-							Regen,
-						))
-					},
-				}
+			"File" | "Section" | "Directory" | "Glob" => {
+				Tasks.push(Task::Output(Row));
 			},
 
 			"Missing" => {
-				if !Build_Only {
+				if Row.Policy != "BuildOnly" {
 					Problems.push(Problem::New(
 						"MissingOutput",
 						&Row.Path,
@@ -625,11 +970,27 @@ pub fn Fresh(Certificate:&Certificate, Root:&Path) -> Vec<Problem> {
 		}
 	}
 
+	let Results = crate::Derivation::Incremental::Parallel_Map(
+		&Tasks,
+		crate::Derivation::Incremental::Workers(),
+		|_, Task| Verify_Task(*Task, Root, Regen, &Resolve),
+	);
+
+	Problems.extend(Results.into_iter().flatten());
+
 	Problems.sort();
 
 	Problems.dedup();
 
 	Problems
+}
+
+/// Verify freshness for many certificates in input order.
+pub fn Fresh_Batch(
+	Certificates:&[&Certificate],
+	Root:&Path,
+) -> Vec<Vec<Problem>> {
+	Certificates.iter().map(|Each| Fresh(Each, Root)).collect()
 }
 
 /// Read, structurally verify and freshness-check one checked-in certificate.
@@ -652,6 +1013,22 @@ pub fn Verify_Artifact(
 	Problems.dedup();
 
 	Ok(Problems)
+}
+
+/// Read, structurally verify and freshness-check many checked-in certificates
+/// in parallel; results keep the input order.
+pub fn Verify_Artifact_Batch(
+	Root:&Path,
+	Relatives:&[&str],
+) -> Vec<Result<Vec<Problem>, String>> {
+	let Items:Vec<String> =
+		Relatives.iter().map(|Each| (*Each).to_string()).collect();
+
+	crate::Derivation::Incremental::Parallel_Map(
+		&Items,
+		crate::Derivation::Incremental::Workers(),
+		|_, Relative| Verify_Artifact(Root, Relative),
+	)
 }
 
 /// Copy the provenance fields from a parsed domain certificate onto the

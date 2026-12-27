@@ -3,8 +3,11 @@
 //! ## Contract
 //!
 //! - Declares the leaves: `Read`, `ReadOptional`, `Bytes`, `Write`,
-//!   `WriteChanged`, `WriteChangedBytes`, `WriteAtomic`, `Ensure`, `Clear`,
-//!   `Copy`, `Canonical` and `ResolveMarked` (`Fn`).
+//!   `WriteChanged`, `WriteChangedAtomic`, `WriteChangedBytes`, `WriteAtomic`,
+//!   `WriteAtomicBytes`, `Ensure`, `Clear`, `Copy`, `Canonical` and
+//!   `ResolveMarked` (`Fn`). `WriteAtomic` delegates to `WriteAtomicBytes`;
+//!   `WriteChanged`/`WriteChangedBytes`/`WriteChangedAtomic` write atomically
+//!   only when the bytes differ.
 //! - `MUST` create parent directories before writing and skip the write when
 //!   the bytes already match (mechanism: `WriteChangedBytes::Fn`).
 //! - Refuses an unreadable or unwritable path as `Err(String)` (mechanism:
@@ -21,7 +24,8 @@
 //! - `Reads` groups `Bytes`, `Canonical`, `Read`, `ReadOptional` and
 //!   `ResolveMarked`.
 //! - `Writes` groups `Clear`, `Copy`, `Ensure`, `Write`, `WriteAtomic`,
-//!   `WriteChanged` and `WriteChangedBytes`.
+//!   `WriteAtomicBytes`, `WriteChanged`, `WriteChangedAtomic` and
+//!   `WriteChangedBytes`.
 //!
 //! Both categories are public and re-exported at this root, so every original
 //! path (`File::<Child>`) remains valid.

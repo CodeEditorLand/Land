@@ -1,12 +1,14 @@
-//! # Hosted::File::WriteChangedBytes: write bytes and report change
+//! # Hosted::File::WriteChangedBytes: write bytes atomically and report change
 //!
 //! ## Contract
 //!
 //! - `Fn(<Path>, <Bytes>) -> Result<bool, String>`: creates parent directories
-//!   and writes `Bytes` to `Path` when they differ; answers whether the file
-//!   changed.
+//!   and writes `Bytes` to `Path` through `Hosted::File::WriteAtomicBytes::Fn`
+//!   (unique sibling temporary + rename) when they differ; answers whether the
+//!   file changed.
 //! - `MUST` skip the write when existing bytes equal `Bytes` (mechanism: the
-//!   `Existing == Bytes` early return).
+//!   `Existing == Bytes` early return); `WriteChanged::Fn` and
+//!   `WriteChangedAtomic::Fn` delegate here.
 //!
 //! ## Limits
 //!
@@ -25,15 +27,7 @@ pub fn Fn(Path:&Path, Bytes:&[u8]) -> Result<bool, String> {
 		_ => {},
 	}
 
-	if let Some(Parent) = Path.parent() {
-		if !Parent.as_os_str().is_empty() {
-			std::fs::create_dir_all(Parent)
-				.map_err(|Error| format!("{}: {Error}", Parent.display()))?;
-		}
-	}
-
-	std::fs::write(Path, Bytes)
-		.map_err(|Error| format!("{}: {Error}", Path.display()))?;
+	super::WriteAtomicBytes::Fn(Path, Bytes)?;
 
 	Ok(true)
 }

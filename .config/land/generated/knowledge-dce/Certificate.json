@@ -4,47 +4,47 @@
   "Domain": "Maintain.KnowledgeDCE",
   "Generator": "Maintain KnowledgeDCE",
   "Version": "knowledge-dce/5",
-  "Input": "7181a4af76ae018210e64ab747602d79b23c4fc771ff1ef3c46fd9ebb1868f93",
-  "Key": "7181a4af76ae018210e64ab747602d79b23c4fc771ff1ef3c46fd9ebb1868f93",
+  "Input": "ef0a4dac0c6a2913d4ca76aea633278df78aec8ce5547ef53c75ce1b4d7649a2",
+  "Key": "ef0a4dac0c6a2913d4ca76aea633278df78aec8ce5547ef53c75ce1b4d7649a2",
   "Dependencies": [],
   "Stages": [
     {
       "Name": "ingest",
-      "Key": "e1f848bd418bac24d0b89284823a4872417025a6d4b6e40f83cb433f6f14f8f7",
-      "Digest": "d70b80354df71e94e20040a1e4694fd404952f4d320dbd62895e28b1e0f854c6"
+      "Key": "0ba7811cbf57d162e15498c3a7383ec71ad4db57f9562f65c4abd27301d3735a",
+      "Digest": "26f38c5e7e47796446293bb84169cf9a3e8a5e2bb4aa8e192c2270fa316dc191"
     },
     {
       "Name": "knowledge",
-      "Key": "0e7f594b43162dfb628af2813b968891ca6294ae9c501bd74dc3a88c09fc7043",
-      "Digest": "49fba9b9bb62830ae9dcb57f411238041a1d809b25f161937ee6b25daa44cca9"
+      "Key": "5c20db458c03c18edcf1005d45608a59f4fe36f5379f6d979e4ee8dff930f80d",
+      "Digest": "de4b14ce54056c7d4ef028bc170aa95d71c1a45e6c4bfaf262758f73086ad435"
     },
     {
       "Name": "decide",
-      "Key": "2db58b81e30ba38d1f1dae34fa901d4ba179750a9d220f745d059c20c4468276",
-      "Digest": "6b34cd4e92ee092cff10978c16062006dacc3a5b7cb2b5e2c5e044fd72a3d0a0"
+      "Key": "77c4f24a3e5a2a136a2d1bd16c9e92d611c4f1e54a82bd84a34efda2c37e86c4",
+      "Digest": "b61cf3457a6743e667584674fdc1fe7f0f444dbde1fe6e1e9ffeff4ad1a5af8c"
     },
     {
       "Name": "services",
-      "Key": "93d1b82887aa33a2585f32ce59b01aebefc99767a8401a23c7793b6f53587dd2",
-      "Digest": "35ac6cddb94346ccd4fbf62fd25b434470e366cfd1e6367a8156f80fb6e81728"
+      "Key": "69ff8a07f007dfd4098cf828436639708e4e159e14052647d6e8ac0ba1b98ab3",
+      "Digest": "8c4e055fd73b2e75b8d0362c66276c1e3b73fd0c202222f5f7a839de4be48086"
     },
     {
       "Name": "plan",
-      "Key": "0479257a8f1f40d0eaf770a2ed945d6809354c2dcaac269d3e6e92cb66366fa8",
-      "Digest": "13f5acdc89e5e445a35e5e7471ee17c3a54427288513559db7fe99a6f7f0cc79"
+      "Key": "337c2ab22bf8309a5302f842adbc60921fcc10c6c69d18fa6f48218b5d21e168",
+      "Digest": "59eb716a40bb545c9a5383ff38b5323185f5ad57ab3f78a7494fb0117ead084e"
     }
   ],
   "Inputs": [
     {
       "Path": ".config/land/generated/Profile_Descriptors.rs",
       "Kind": "File",
-      "SHA256": "d6cd2de3bb240a1c48f38de055a33e1178c4c7d4f6691360cbb2a6f878e9e32e",
-      "Bytes": 183429
+      "SHA256": "15b5e1d06dc4f7a5333ea6bcb780c6e697749613d540af3ee3993587f91745d3",
+      "Bytes": 185293
     },
     {
       "Path": ".config/land/generated/profiles/*",
       "Kind": "Glob",
-      "SHA256": "d2d10e88ce06d3c9bfe68d39166a667e955bc0e02d5d5fd1431a97e1c2081439",
+      "SHA256": "0eed9e085fff1a57ef6368c2bf0b5a70d9525d843f63fbad179fdf528703510e",
       "Bytes": 0
     },
     {
@@ -56,7 +56,7 @@
     {
       "Path": "Element/Rest/Generated/Fact/*",
       "Kind": "Glob",
-      "SHA256": "dfeebb929f92d6edad5a03408efd79e7c31fc85e19aaa688c7909a55950001df",
+      "SHA256": "f3b6a1b226d9e5329e6760e3ee9b6a9855470d46f0511a0d205e3db95e5b40ad",
       "Bytes": 0
     },
     {
@@ -68,7 +68,7 @@
     {
       "Path": "Element/Wind/Source/IPC/Channel.ts",
       "Kind": "File",
-      "SHA256": "be20a269d69ca7e78bdab92b61230415bbcf4e327a471ae8243a7f69219b67f0",
+      "SHA256": "d51cf2f51a4b25523217d763cd961bc812c7545f43b8d36188c049fd135b981a",
       "Bytes": 31564
     },
     {
@@ -92,22 +92,22 @@
     {
       "Path": "Element/Wind/Source/Utility/Tier.ts",
       "Kind": "File",
-      "SHA256": "dc2dd76e7b0ce8ad9cc4874e6e4e49f8751ed693c072e4ea23f5c3be74a1c31b",
-      "Bytes": 7959
+      "SHA256": "c738ab38c117addbd80dd8aebdf0881e69fbd744b263d215ab5504d1c922d401",
+      "Bytes": 7884
     }
   ],
   "Outputs": [
     {
       "Path": ".config/land/generated/knowledge-dce/Plan.json",
       "Kind": "File",
-      "SHA256": "13f5acdc89e5e445a35e5e7471ee17c3a54427288513559db7fe99a6f7f0cc79",
-      "Bytes": 2237506,
+      "SHA256": "59eb716a40bb545c9a5383ff38b5323185f5ad57ab3f78a7494fb0117ead084e",
+      "Bytes": 2235825,
       "Policy": "CheckedIn"
     },
     {
       "Path": "Element/Wind/Source/Service/TauriMainProcessService/Tier/Generated/RouteDispatch.ts",
       "Kind": "File",
-      "SHA256": "4deb2780a0a0bd15cc997a068b517bc4a54adb52ce3d4422a19012b23546d6a8",
+      "SHA256": "15e832c24257354a2fb179c154c82fab24e18b40ec0f2f566077bc83e2d4ea1c",
       "Bytes": 1618,
       "Policy": "CheckedIn"
     }
@@ -172,7 +172,7 @@
     {
       "ID": "host-embedded-derivation",
       "Ok": true,
-      "Detail": "42 profiles embed the frontend (host Tauri-Embed or forced by the Embedded/Minimal preset), 54 do not (Tauri-Server or FileSystem Tauri)"
+      "Detail": "84 profiles embed the frontend (host Tauri or Tauri-Embed), 12 do not (Tauri-Server URL)"
     },
     {
       "ID": "summary-profile-tables",
@@ -192,12 +192,12 @@
     {
       "ID": "witness-modules-audited",
       "Ok": true,
-      "Detail": "stale Disable::Witness entries (differential evidence only, outside this plan): vs/workbench/contrib/update/electron-browser/update.contribution.ts"
+      "Detail": "3 Disable::Witness modules exist in the vendored editor source"
     },
     {
       "ID": "service-graph-health",
       "Ok": true,
-      "Detail": "PASS (0 errors, 38 warnings, 16 zero-dependent services)"
+      "Detail": "PASS (0 errors, 27 warnings, 16 zero-dependent services)"
     }
   ],
   "Regen": "cargo run -q -p Maintain -- KnowledgeDCE",
@@ -216,7 +216,7 @@
         "websocket:mist-unreachable": 576
       },
       "DefinesPerProfile": 84,
-      "DisabledModules": 6,
+      "DisabledModules": 3,
       "PinnedPrefixes": 4,
       "Profiles": 96,
       "PruneCandidates": 16,
@@ -227,7 +227,7 @@
       ],
       "Variants": 672
     },
-    "PlanDigest": "13f5acdc89e5e445a35e5e7471ee17c3a54427288513559db7fe99a6f7f0cc79",
-    "OutputSchema": "knowledge-dce/5"
+    "OutputSchema": "knowledge-dce/5",
+    "PlanDigest": "59eb716a40bb545c9a5383ff38b5323185f5ad57ab3f78a7494fb0117ead084e"
   }
 }

@@ -643,3 +643,513 @@ fn Digest_Stream_Equals_Bytes_For_Every_Chunking() {
 
 	assert_eq!(Chained.Finish(), Digest::Bytes::Fn(b"abc"));
 }
+
+#[test]
+fn Glob_Compiled_Matches_Linearly_Without_Backtracking() {
+	let Long = "a".repeat(2000);
+
+	let Pattern = Glob::Compile::Fn("*a*a*a*a*a*a*a*a*b", true);
+
+	assert!(!Pattern.Matches(&Long));
+
+	assert!(Pattern.Matches(&format!("{Long}b")));
+
+	let Escaped = Glob::Compile::Fn("a\\*b", true);
+
+	assert!(Escaped.Matches("a*b"));
+
+	assert!(!Escaped.Matches("axb"));
+
+	// Without escape semantics a backslash is literal and `*` stays a wildcard.
+	let Plain = Glob::Compile::Fn("a\\*b", false);
+
+	assert!(Plain.Matches("a\\xb"));
+
+	assert!(!Plain.Matches("a*b"));
+
+	assert_eq!(
+		Glob::Compile::Fn("a**b", true),
+		Glob::Compile::Fn("a*b", true)
+	);
+
+	assert!(Glob::Compile::Fn("??", true).Matches("文é"));
+
+	assert!(!Glob::Compile::Fn("??", true).Matches("文"));
+
+	// Wildcard tokens match literal wildcard characters in the text (the
+	// previous greedy loop compared `*` literally before treating it as a star).
+	assert!(Glob::Match::Fn("*", "*a"));
+
+	assert!(Glob::Match::Fn("a?c", "a*c"));
+
+	assert!(Glob::Match::Fn("a*c", "a*bc"));
+
+	assert!(Glob::Match_Escaped::Fn("*", "*a"));
+}
+
+#[test]
+fn Glob_Cache_Is_Bounded_And_Reuses_Compiled_Patterns() {
+	Glob::Cache::Clear();
+
+	let First = Glob::Cache::Fn("cache-probe-*.rs", true);
+
+	let Again = Glob::Cache::Fn("cache-probe-*.rs", true);
+
+	assert!(std::sync::Arc::ptr_eq(&First, &Again));
+
+	for Index in 0..(Glob::Cache::Capacity + 32) {
+		let Pattern = format!("generated-{Index}-*.bin");
+
+		assert!(Glob::Cache::Fn(&Pattern, true).Matches(&format!(
+			"generated-{Index}-x.bin"
+		)));
+	}
+
+	assert!(Glob::Cache::Len() <= Glob::Cache::Capacity);
+
+	assert_eq!(Glob::Cache::Len(), Glob::Cache::Capacity);
+
+	// The least recently used entries were evicted; fresh lookups still work.
+	let Evicted = Glob::Cache::Fn("cache-probe-*.rs", true);
+
+	assert!(Evicted.Matches("cache-probe-1.rs"));
+}
+
+#[test]
+fn Glob_Escape_Round_Trips_Literal_Text() {
+	for Text in ["a*b", "a?b", "a\\b", "plain.txt", "**/*"] {
+		let Escaped = Glob::Escape::Fn(Text);
+
+		assert!(Glob::Match_Escaped::Fn(&Escaped, Text));
+
+		assert!(!Glob::Match_Escaped::Fn(&Escaped, &format!("{Text}x")));
+
+		assert!(Glob::Match_Segments::Fn(&[Escaped.as_str()], &[Text]));
+	}
+
+	assert_eq!(Glob::Escape::Fn("a*b?c\\d"), "a\\*b\\?c\\\\d");
+
+	assert!(!Glob::Match_Escaped::Fn(&Glob::Escape::Fn("a*b"), "axb"));
+}
+
+#[test]
+fn Glob_Segments_Match_With_Dynamic_Programming() {
+	assert!(Glob::Match_Segments::Fn(
+		&["a", "**", "**", "b"],
+		&["a", "x", "y", "b"]
+	));
+
+	assert!(Glob::Match_Segments::Fn(
+		&["**", "a", "**", "b", "**"],
+		&["a", "b"]
+	));
+
+	assert!(!Glob::Match_Segments::Fn(
+		&["**", "a", "**", "b", "**"],
+		&["a", "x", "y", "c"]
+	));
+
+	assert!(Glob::Match_Segments::Fn(&["**"], &[]));
+
+	assert!(!Glob::Match_Segments::Fn(&[], &["a"]));
+
+	assert!(Glob::Match_Segments::Fn(
+		&["*", "**", "?.txt"],
+		&["docs", "nested", "é.txt"]
+	));
+
+	let Many = vec!["**"; 64];
+
+	let Entry = vec!["segment"; 128];
+
+	assert!(Glob::Match_Segments::Fn(&Many, &Entry));
+}
+
+#[test]
+fn Regex_Compiles_Matches_Finds_Replaces_And_Escapes() {
+	assert!(Hosted::Regex::Compile::Fn("^a+$").is_ok());
+
+	assert!(Hosted::Regex::Compile::Fn("(").is_err());
+
+	let Nested = format!("{}a{}", "(".repeat(200), ")".repeat(200));
+
+	assert!(Hosted::Regex::Compile::Fn(&Nested).is_err());
+
+	assert!(Hosted::Regex::Is_Match::Fn("^a+$", "aaa"));
+
+	assert!(!Hosted::Regex::Is_Match::Fn("^a+$", "aab"));
+
+	assert!(!Hosted::Regex::Is_Match::Fn("(", "anything"));
+
+	assert_eq!(
+		Hosted::Regex::Find::Fn("[0-9]+", "abc123def"),
+		Some(String::from("123"))
+	);
+
+	assert_eq!(Hosted::Regex::Find::Fn("[0-9]+", "abc"), None);
+
+	assert_eq!(
+		Hosted::Regex::Replace_All::Fn("[0-9]+", "a1b22", "#"),
+		"a#b#"
+	);
+
+	assert_eq!(
+		Hosted::Regex::Replace_All::Fn("(", "a1b22", "#"),
+		"a1b22"
+	);
+
+	for Literal in ["a.b*c", "a+b?c", "[x](y){2}", "plain"] {
+		let Escaped = Hosted::Regex::Escape::Fn(Literal);
+
+		assert!(Hosted::Regex::Is_Match::Fn(
+			&format!("^{Escaped}$"),
+			Literal
+		));
+
+		assert!(!Hosted::Regex::Is_Match::Fn(
+			&format!("^{Escaped}$"),
+			&format!("{Literal}x")
+		));
+	}
+
+	// Rust regex is linear-time: a classic backtracking bomb completes quickly.
+	let Bomb = format!("{}!", "a".repeat(2000));
+
+	assert!(!Hosted::Regex::Is_Match::Fn("^(a+)+$", &Bomb));
+}
+
+#[test]
+fn Regex_Cache_Is_Bounded_And_Reuses_Compiled_Patterns() {
+	Hosted::Regex::Cache::Clear();
+
+	let First = Hosted::Regex::Cache::Fn("^cache-probe-[0-9]+$").expect("regex");
+
+	let Again = Hosted::Regex::Cache::Fn("^cache-probe-[0-9]+$").expect("regex");
+
+	assert!(std::sync::Arc::ptr_eq(&First, &Again));
+
+	assert!(Hosted::Regex::Cache::Fn("(").is_err());
+
+	for Index in 0..(Hosted::Regex::Cache::Capacity + 32) {
+		let Pattern = format!("^generated-{Index}-[a-z]+$");
+
+		assert!(Hosted::Regex::Cache::Fn(&Pattern).expect("regex").is_match(
+			&format!("generated-{Index}-ok")
+		));
+	}
+
+	assert!(Hosted::Regex::Cache::Len() <= Hosted::Regex::Cache::Capacity);
+
+	assert_eq!(Hosted::Regex::Cache::Len(), Hosted::Regex::Cache::Capacity);
+
+	let Evicted =
+		Hosted::Regex::Cache::Fn("^cache-probe-[0-9]+$").expect("regex");
+
+	assert!(Evicted.is_match("cache-probe-7"));
+}
+
+#[test]
+fn URL_PercentDecode_Matches_VSCode_Graceful_Rules() {
+	use Hosted::URL::PercentDecode;
+
+	assert_eq!(PercentDecode::Fn("/some/a%20b.txt"), "/some/a b.txt");
+
+	assert_eq!(PercentDecode::Fn("%C3%BC"), "ü");
+
+	assert_eq!(PercentDecode::Fn("%c3%a4"), "ä");
+
+	assert_eq!(PercentDecode::Fn("%25"), "%");
+
+	assert_eq!(PercentDecode::Fn("/some/%A0.txt"), "/some/%A0.txt");
+
+	assert_eq!(PercentDecode::Fn("%41%2G"), "%41%2G");
+
+	assert_eq!(PercentDecode::Fn("%2G%41"), "%2GA");
+
+	assert_eq!(PercentDecode::Fn("%A0%C3%BC"), "%A0ü");
+
+	assert_eq!(PercentDecode::Fn("%C3%BC%A0"), "%C3%BC%A0");
+
+	assert_eq!(PercentDecode::Fn("%C3%28"), "%C3(");
+
+	assert_eq!(PercentDecode::Fn("%"), "%");
+
+	assert_eq!(PercentDecode::Fn("%2"), "%2");
+
+	assert_eq!(PercentDecode::Fn("plain"), "plain");
+
+	// Long malformed runs stay literal without recursive stack growth.
+	let Malformed = "%A0".repeat(5000);
+
+	assert_eq!(PercentDecode::Fn(&Malformed), Malformed);
+}
+
+#[test]
+fn URL_PercentEncode_Matches_VSCode_Table() {
+	use Hosted::URL::PercentEncode;
+
+	assert_eq!(PercentEncode::Fn("a-b_c.d~e"), "a-b_c.d~e");
+
+	assert_eq!(
+		PercentEncode::Fn("a b/c?d#e[f]@g!$&'()*+,;=:"),
+		"a%20b%2Fc%3Fd%23e%5Bf%5D%40g%21%24%26%27%28%29%2A%2B%2C%3B%3D%3A"
+	);
+
+	assert_eq!(PercentEncode::Fn("ü"), "%C3%BC");
+
+	assert_eq!(
+		PercentEncode::Fn_With("a b/c?d", true, false, false),
+		"a%20b/c%3Fd"
+	);
+
+	assert_eq!(
+		PercentEncode::Fn_With("[::1]:8080", false, true, false),
+		"[::1]:8080"
+	);
+
+	assert_eq!(PercentEncode::Minimal::Fn("a?b#c d/ü"), "a%3Fb%23c d/ü");
+
+	assert_eq!(
+		PercentEncode::Fn_With("a?b#c", false, false, true),
+		"a%3Fb%23c"
+	);
+
+	assert_eq!(
+		Hosted::URL::PercentDecode::Fn(&PercentEncode::Fn("a b/ü?c")),
+		"a b/ü?c"
+	);
+}
+
+#[test]
+fn URL_Fs_Path_And_File_Path_Conversion() {
+	use Hosted::URL::{
+		Fs_Path,
+		Split_File_Path,
+		To_Path,
+	};
+
+	let Lower = Fs_Path::Fn("file", "", "/C:/win/path");
+
+	let Keep = Fs_Path::Fn_With("file", "", "/C:/win/path", true);
+
+	let Unc = Fs_Path::Fn("file", "server", "/share/file.txt");
+
+	#[cfg(windows)]
+	{
+		assert_eq!(Lower, "c:\\win\\path");
+
+		assert_eq!(Keep, "C:\\win\\path");
+
+		assert_eq!(Unc, "\\\\server\\share\\file.txt");
+
+		assert_eq!(
+			Split_File_Path::Fn("C:\\win\\path"),
+			(String::from(""), String::from("/C:/win/path"))
+		);
+
+		assert_eq!(
+			To_Path::Fn("file:///C:/win/a%20b.txt"),
+			Some(std::path::PathBuf::from("C:\\win\\a b.txt"))
+		);
+	}
+
+	#[cfg(not(windows))]
+	{
+		assert_eq!(Lower, "c:/win/path");
+
+		assert_eq!(Keep, "C:/win/path");
+
+		assert_eq!(Unc, "//server/share/file.txt");
+
+		assert_eq!(
+			Split_File_Path::Fn("C:\\win\\path"),
+			(String::from(""), String::from("/C:\\win\\path"))
+		);
+
+		assert_eq!(
+			To_Path::Fn("file:///C:/win/a%20b.txt"),
+			Some(std::path::PathBuf::from("/C:/win/a b.txt"))
+		);
+	}
+
+	assert_eq!(
+		Split_File_Path::Fn("//server/share/file"),
+		(String::from("server"), String::from("/share/file"))
+	);
+
+	assert_eq!(
+		Split_File_Path::Fn("//shares"),
+		(String::from("shares"), String::from("/"))
+	);
+
+	assert_eq!(
+		Split_File_Path::Fn("a.file"),
+		(String::from(""), String::from("/a.file"))
+	);
+
+	assert_eq!(
+		Split_File_Path::Fn(""),
+		(String::from(""), String::from("/"))
+	);
+
+	assert_eq!(To_Path::Fn("https://example.com/a"), None);
+
+	assert_eq!(To_Path::Fn("relative/path"), None);
+
+	assert_eq!(Fs_Path::Fn("file", "", "relative/path"), "relative/path");
+}
+
+#[test]
+fn Template_Placeholder_Renders_Deterministically() {
+	use Hosted::Template::Placeholder;
+
+	let Rendered = Placeholder::Fn(
+		"pub const {{ Name }}: &str = \"{{Value}}\";\n",
+		&[("Name", "Label"), ("Value", "hello")],
+	)
+	.expect("placeholder");
+
+	assert_eq!(Rendered, "pub const Label: &str = \"hello\";\n");
+
+	assert_eq!(Placeholder::Fn("plain text", &[]).expect("plain"), "plain text");
+
+	assert_eq!(
+		Placeholder::Fn("{{A}}", &[("A", "{{B}}"), ("B", "bad")])
+			.expect("nested value is not rescanned"),
+		"{{B}}"
+	);
+
+	assert_eq!(
+		Placeholder::Fn("{{A}}", &[("A", "first"), ("A", "second")])
+			.expect("first wins"),
+		"first"
+	);
+
+	let Missing = Placeholder::Fn("x {{Missing}}", &[]).unwrap_err();
+
+	assert!(Missing.contains("Missing"));
+
+	let Unclosed = Placeholder::Fn("x {{Name", &[("Name", "v")]).unwrap_err();
+
+	assert!(Unclosed.contains("unclosed"));
+
+	let Invalid = Placeholder::Fn("x {{bad name}}", &[]).unwrap_err();
+
+	assert!(Invalid.contains("invalid"));
+}
+
+#[test]
+fn Template_Escape_And_Certificate_Render_For_Targets() {
+	use Hosted::Template::{
+		Certificate,
+		Escape,
+		Mode,
+		Render,
+	};
+
+	assert_eq!(Escape::Fn(&Mode::Enum::Raw, "a\"b"), "a\"b");
+
+	assert_eq!(Escape::Fn(&Mode::Enum::Rust, "a\"b\\c\n"), "a\\\"b\\\\c\\n");
+
+	assert_eq!(Escape::Fn(&Mode::Enum::JSON, "a\"b\\c\n"), "a\\\"b\\\\c\\n");
+
+	let Rust = Render::Fn(
+		"pub const LABEL: &str = \"{{Value}}\";\n",
+		&[("Value", "a\"b\n")],
+		&Mode::Enum::Rust,
+	)
+	.expect("rust");
+
+	assert_eq!(Rust, "pub const LABEL: &str = \"a\\\"b\\n\";\n");
+
+	let Certificate_Text = Certificate::Fn(
+		"{\"Name\":\"{{Name}}\"}",
+		&[("Name", "a\"b")],
+	)
+	.expect("certificate");
+
+	assert_eq!(Certificate_Text, "{\"Name\":\"a\\\"b\"}\n");
+
+	assert_eq!(
+		Certificate::Fn("{\"Name\":\"{{Name}}\"}\n", &[("Name", "x")])
+			.expect("trailing newline kept"),
+		"{\"Name\":\"x\"}\n"
+	);
+
+	assert!(Render::Fn("{{Missing}}", &[], &Mode::Enum::Raw).is_err());
+}
+
+#[test]
+fn Template_Indent_Prefixes_NonEmpty_Lines() {
+	use Hosted::Template::Indent;
+
+	assert_eq!(Indent::Fn("a\n\nb\n", "  "), "  a\n\n  b\n");
+
+	assert_eq!(Indent::Fn("a\nb", "\t"), "\ta\n\tb");
+
+	assert_eq!(Indent::Fn("", "  "), "");
+
+	assert_eq!(Indent::Fn("a\nb", ""), "a\nb");
+
+	assert_eq!(Indent::Fn("\n", "  "), "\n");
+}
+
+#[test]
+fn Regex_Escape_JavaScript_Quotes_Literal_Metacharacters() {
+	use Hosted::Regex::Escape_JavaScript;
+
+	assert_eq!(
+		Escape_JavaScript::Fn("a.b/c+d?e[f](g){h}|i^j$k*l"),
+		"a\\.b\\/c\\+d\\?e\\[f\\]\\(g\\)\\{h\\}\\|i\\^j\\$k\\*l"
+	);
+
+	assert_eq!(Escape_JavaScript::Fn("plain-_:="), "plain-_:=");
+}
+
+#[test]
+fn Template_JSON_Escape_Body_Parity_With_JSON_String_Literal() {
+	use Hosted::Template::{
+		Escape,
+		Mode,
+	};
+
+	for Sample in [
+		"",
+		"plain",
+		"a\"b",
+		"a\\b",
+		"line\nbreak\ttab",
+		"Zürich/ü",
+		"control\u{0001}",
+	] {
+		let Body = Escape::Fn(&Mode::Enum::JSON, Sample);
+
+		let Quoted = serde_json::to_string(Sample).expect("json string");
+
+		assert_eq!(format!("\"{Body}\""), Quoted);
+	}
+}
+
+#[test]
+fn URL_QueryEncode_Reuses_PercentEncode_With_Plus_For_Space() {
+	use Hosted::URL::{
+		PercentEncode,
+		QueryEncode,
+	};
+
+	for Sample in [
+		"",
+		"plain",
+		"a b",
+		"a b&c=d/e?f#g",
+		"a+b%20c",
+		"Zürich / ü",
+		"tab\tnewline\n",
+	] {
+		let Expected = PercentEncode::Fn(Sample).replace("%20", "+");
+
+		assert_eq!(QueryEncode::Fn(Sample), Expected);
+	}
+
+	assert_eq!(QueryEncode::Fn("a b&c=d/ü"), "a+b%26c%3Dd%2F%C3%BC");
+}

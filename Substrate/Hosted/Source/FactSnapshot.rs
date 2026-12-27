@@ -10,8 +10,10 @@
 //! - `Manifest::Read(Dir)` parses `<Dir>/manifest.json`; a missing or malformed
 //!   manifest is an `Err` naming the path.
 //! - `Manifest::Write(Dir)` writes `<Dir>/manifest.json` through
-//!   `Hosted::File::WriteAtomic` (unique sibling temporary + rename), so a
-//!   reader never observes a half-written manifest.
+//!   `Hosted::File::WriteChangedAtomic` (unique sibling temporary + rename,
+//!   skipped when the existing bytes already match), so a reader never observes
+//!   a half-written manifest and an unchanged manifest keeps its mtime for
+//!   downstream content-addressed caches.
 //! - `Check(Dir, Root, Sources)` is read-only and returns every freshness
 //!   problem instead of stopping at the first: missing/invalid manifest, table
 //!   digest drift or missing table, upstream commit drift, input digest drift,
@@ -224,7 +226,8 @@ impl Manifest {
 		Ok(Manifest)
 	}
 
-	/// Write `<Dir>/manifest.json` atomically (temporary sibling + rename).
+	/// Write `<Dir>/manifest.json` atomically (temporary sibling + rename)
+	/// when its bytes differ from the existing manifest.
 	///
 	/// # Errors
 	///
@@ -233,7 +236,8 @@ impl Manifest {
 		let Text = serde_json::to_string_pretty(self)
 			.map_err(|Why| format!("fact manifest: {Why}"))?;
 
-		crate::File::WriteAtomic::Fn(&Dir.join(File_Name), &Text)
+		crate::File::WriteChangedAtomic::Fn(&Dir.join(File_Name), &Text)
+			.map(|_Changed| ())
 	}
 
 	/// Check every recorded table against its recorded digest.

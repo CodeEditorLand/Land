@@ -935,26 +935,30 @@ impl Machine {
 
 		let Artifacts = D::Artifacts(Input, &Outcome.Value);
 
-		let mut Emitted:Vec<Emitted> = Vec::with_capacity(Artifacts.len());
+		// One all-or-nothing batch: unchanged artifacts are skipped, changed
+		// artifacts are staged to sibling temporaries and committed together;
+		// a failure rolls every destination back to its previous bytes.
+		let mut Transaction = crate::File::Transaction::Transaction::New();
 
-		for Each in Artifacts {
-			let Existing = std::fs::read(&Each.Path).ok();
-
-			let Changed = match Existing.as_deref() {
-				Some(Bytes) if Bytes == Each.Text.as_bytes() => false,
-
-				_ => {
-					crate::File::WriteAtomic::Fn(&Each.Path, &Each.Text)
-						.map_err(|Why| {
-							Error::New(D::ID, ErrorKind::Emit, Why)
-						})?;
-
-					true
-				},
-			};
-
-			Emitted.push(Emitted { Path:Each.Path, Changed });
+		for Each in &Artifacts {
+			Transaction
+				.Stage_Text(Each.Path.clone(), &Each.Text)
+				.map_err(|Why| Error::New(D::ID, ErrorKind::Emit, Why))?;
 		}
+
+		let Report = Transaction.Commit().map_err(|Failure| {
+			Error::New(D::ID, ErrorKind::Emit, Failure.Message)
+		})?;
+
+		let Emitted:Vec<Emitted> = Artifacts
+			.into_iter()
+			.zip(Report.Entries)
+			.map(|(Each, Entry)| Emitted {
+				Path:Each.Path,
+				Changed:crate::File::Transaction::Entry_State::Committed
+					== Entry.State,
+			})
+			.collect();
 
 		let Count = Emitted.len() as u64;
 

@@ -1,0 +1,115 @@
+//! # Hosted::Process: one child command with bounded output, cancellation, deadline and tree kill
+//!
+//! ## Contract
+//!
+//! - `Specification::Struct`: the program, arguments, working directory,
+//!   environment, stdin/stdout/stderr modes, optional total `Timeout`, bounded
+//!   per-stream `OutputLimit`, `KillGrace` and `HideConsole`. `New(Program)`
+//!   starts from safe defaults: null stdin, captured stdout/stderr, no
+//!   deadline, a 1 MiB capture limit, a 250 ms kill grace and a hidden console
+//!   on Windows.
+//! - `Cancellation::Struct`: a cloneable cancellation token. `Cancel()` is
+//!   idempotent and reports whether this call requested cancellation;
+//!   `Is_Cancelled()` reads the flag; `Wait()` resolves once cancellation has
+//!   been requested (immediately when it already has).
+//! - `Run::Await(&Specification, &Cancellation) -> Result<Outcome, Error>`:
+//!   spawns the child in its own process group (Unix) with a hidden console
+//!   (Windows), reads stdout/stderr concurrently, and settles exactly once:
+//!   `Status::Exited` with the real exit code, `Status::TimedOut` when the
+//!   total deadline passes, or `Status::Cancelled` when the token is cancelled.
+//!   Timeout and cancellation terminate the whole process tree (Unix: `SIGTERM`
+//!   to the group, `KillGrace`, then `SIGKILL`; Windows: `taskkill /PID <pid>
+//!   /T /F`), reap the direct child and stop reading.
+//! - `Run::Block(&Specification, &Cancellation) -> Result<Outcome, Error>`: the
+//!   blocking form for synchronous callers; it runs the same runner on a
+//!   private thread with a current-thread Tokio runtime, so it is safe to call
+//!   from a blocking pool or from inside another runtime.
+//! - `Outcome::Struct`: `Status`, `ExitCode` (`None` when the child died by
+//!   signal), `Success` (only `Status::Exited` with code `0`), bounded
+//!   `Stdout`/`Stderr` `Capture`s, `InputError` (a failed `Stdin::Bytes` write)
+//!   and `Elapsed`.
+//! - `Capture::Struct`: `Bytes` (at most `OutputLimit`), `Total` bytes read
+//!   from the stream and `Truncated` when more bytes arrived than were kept.
+//!   `Text()` decodes lossily.
+//! - `Output::Enum`: `Capture` (bounded into the outcome), `Inherit` (the child
+//!   writes to the parent's stream; outcome capture stays empty), `Discard`
+//!   (drained and counted, not kept) or `Stream(Sender)` (each read chunk is
+//!   forwarded to a caller-owned bounded Tokio channel; the outcome keeps no
+//!   bytes for that stream but still counts `Total`).
+//! - Dropping the `Await` future (for example on task abort) synchronously
+//!   terminates the process tree and aborts the reader tasks; dropping the
+//!   `Block` caller is not observed until the worker finishes.
+//! - `Terminate::Tree(PID, Grace)`: the same tree termination for a PID a
+//!   caller owns outside this runner (for example a previously handed-off child
+//!   PID).
+//! - `MUST` never panic on a child that ignores `SIGTERM`, closes its pipes
+//!   early, exits before the deadline or never writes output: the grace elapses
+//!   into `SIGKILL` / `taskkill /F`, readers treat EOF and read errors as the
+//!   end of the stream, and a bounded drain waits only `Drain_Grace` before
+//!   aborting readers.
+//!
+//! ## Limits
+//!
+//! - Non-zero exits are structured `Ok(Outcome)` values, not `Error`s; only
+//!   spawn failure, wait failure and blocking-runtime setup failure are
+//!   `Error`s.
+//! - Stdin is null, inherited or a one-shot `Stdin::Bytes` payload written from
+//!   an owned writer task and then closed; interactive duplex conversations
+//!   stay with the caller.
+//! - On Windows a natural parent exit cannot enumerate a dead parent's
+//!   surviving descendants without a job object, so only cancellation, timeout
+//!   and drop tree-kill there; Unix also `SIGKILL`s the remaining process group
+//!   after a natural exit.
+//! - Streaming uses backpressure: a full bounded channel pauses the reader
+//!   until the receiver drains it, while timeout, cancellation and drop still
+//!   terminate the child. `Inherit` and `Stream` do not populate the outcome
+//!   capture for that stream.
+//! - Native targets only (the module is absent on `wasm` targets); console
+//!   hiding is a Windows `CREATE_NO_WINDOW` flag and is a no-op elsewhere.
+//!
+//! Schema index: this file declares its children and holds no definition of its
+//! own.
+
+#[path = "Process/Cancellation.rs"]
+mod Cancellation_Impl;
+
+pub use Cancellation_Impl::Cancellation;
+
+#[path = "Process/Capture.rs"]
+mod Capture_Impl;
+
+pub use Capture_Impl::Capture;
+
+#[path = "Process/Error.rs"]
+mod Error_Impl;
+
+pub use Error_Impl::Error;
+
+#[path = "Process/Outcome.rs"]
+mod Outcome_Impl;
+
+pub use Outcome_Impl::Outcome;
+
+#[path = "Process/Output.rs"]
+mod Output_Impl;
+
+pub use Output_Impl::Output;
+
+pub mod Run;
+
+#[path = "Process/Specification.rs"]
+mod Specification_Impl;
+
+pub use Specification_Impl::Specification;
+
+#[path = "Process/Status.rs"]
+mod Status_Impl;
+
+pub use Status_Impl::Status;
+
+#[path = "Process/Stdin.rs"]
+mod Stdin_Impl;
+
+pub use Stdin_Impl::Stdin;
+
+pub mod Terminate;

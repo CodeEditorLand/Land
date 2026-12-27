@@ -1,4 +1,4 @@
-//! # Hosted::Glob::Match_Segments: `**`-aware path-segment matching
+//! # Hosted::Glob::Match_Segments: cached `**`-aware path-segment matching
 //!
 //! ## Contract
 //!
@@ -7,7 +7,9 @@
 //!   other segment matches exactly one entry segment through
 //!   `super::Match_Escaped::Fn` (so `*`, `?` and `\` escapes apply within a
 //!   segment). An empty pattern matches only an empty entry.
-//! - `MUST` be iterative and total: no recursion, no panic, and case-sensitive.
+//! - `MUST` be total: no recursion, no panic, and case-sensitive.
+//! - `MUST` run a dynamic-programming table over segments (no backtracking)
+//!   and reuse the bounded compiled-segment cache for each non-`**` segment.
 //!
 //! ## Limits
 //!
@@ -18,39 +20,40 @@
 
 /// Whether `/`-split `Entry` matches `Pattern`, where `**` spans segments.
 pub fn Fn(Pattern:&[&str], Entry:&[&str]) -> bool {
-	let (mut PatternIndex, mut EntryIndex) = (0usize, 0usize);
+	let Width = Pattern.len();
 
-	let (mut Star, mut Mark) = (usize::MAX, 0usize);
+	// `Current[Index]` is whether the first `Index` pattern segments match the
+	// entry prefix consumed so far. A `**` segment may consume zero entries.
+	let mut Current:Vec<bool> = vec![false; Width + 1];
 
-	while EntryIndex < Entry.len() {
-		if PatternIndex < Pattern.len() && Pattern[PatternIndex] == "**" {
-			Star = PatternIndex;
+	Current[0] = true;
 
-			Mark = EntryIndex;
-
-			PatternIndex += 1;
-		} else if PatternIndex < Pattern.len()
-			&& super::Match_Escaped::Fn(
-				Pattern[PatternIndex],
-				Entry[EntryIndex],
-			) {
-			PatternIndex += 1;
-
-			EntryIndex += 1;
-		} else if Star != usize::MAX {
-			Mark += 1;
-
-			EntryIndex = Mark;
-
-			PatternIndex = Star + 1;
-		} else {
-			return false;
+	for Index in 1..=Width {
+		if Pattern[Index - 1] == "**" {
+			Current[Index] = Current[Index - 1];
 		}
 	}
 
-	while PatternIndex < Pattern.len() && Pattern[PatternIndex] == "**" {
-		PatternIndex += 1;
+	let mut Next:Vec<bool> = vec![false; Width + 1];
+
+	for Segment in Entry {
+		Next[0] = false;
+
+		for Index in 1..=Width {
+			let Wanted = Pattern[Index - 1];
+
+			Next[Index] = if Wanted == "**" {
+				// Zero more entries (`Next[Index - 1]`) or one more entry
+				// consumed by the same `**` (`Current[Index]`).
+				Next[Index - 1] || Current[Index]
+			} else {
+				Current[Index - 1]
+					&& super::Cache::Fn(Wanted, true).Matches(Segment)
+			};
+		}
+
+		std::mem::swap(&mut Current, &mut Next);
 	}
 
-	PatternIndex == Pattern.len()
+	Current[Width]
 }

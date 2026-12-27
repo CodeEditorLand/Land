@@ -13,3 +13,6 @@ pub mod ServeOnce;
 
 #[path = "Support/ServeStatus.rs"]
 pub mod ServeStatus;
+
+#[path = "Support/ServeCapture.rs"]
+pub mod ServeCapture;

@@ -436,19 +436,19 @@ fn Exponential_Backoff_Is_Clamped_Capped_And_Deterministic() {
 
 	// The schedule is exactly Hosted::Backoff::Exponential arithmetic and is
 	// deterministic: repeated evaluation returns the same delay (no jitter).
-	for Attempt in [1u32, 2, 3, 4, 30, u32::MAX] {
+	for Each in [1u32, 2, 3, 4, 30, u32::MAX] {
 		assert_eq!(
-			Policy.backoff_for_attempt(Attempt),
+			Policy.backoff_for_attempt(Each),
 			Hosted::Backoff::Exponential::Fn(
-				Attempt.saturating_sub(1),
+				Each.saturating_sub(1),
 				Base,
 				Maximum,
 			)
 		);
 
 		assert_eq!(
-			Policy.backoff_for_attempt(Attempt),
-			Policy.backoff_for_attempt(Attempt)
+			Policy.backoff_for_attempt(Each),
+			Policy.backoff_for_attempt(Each)
 		);
 	}
 

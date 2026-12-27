@@ -5,40 +5,26 @@
 //! - `Fn(<Text>) -> String`: percent-encodes a query value, keeping ASCII
 //!   alphanumerics, `-`, `_`, `.` and `~`, using `+` for spaces and uppercase
 //!   hex escapes.
-//! - `MUST` encode UTF-8 bytes one at a time as `%XX` uppercase (mechanism:
-//!   `write!` with `:02X`).
+//! - Reuses `PercentEncode::Fn` for the unreserved set, the RFC 3986 reserved
+//!   table and UTF-8 byte escapes, then maps each `%20` (which only a literal
+//!   space can produce, because a literal `%` is already `%25`) to `+`.
+//! - `MUST` encode UTF-8 bytes one at a time as `%XX` uppercase.
 //!
 //! ## Limits
 //!
 //! - Encodes bytes, not characters: a multi-byte character becomes one `%XX`
 //!   per byte.
-//! - Does not decode.
+//! - Does not decode. Unlike `PercentEncode::Fn` (used for URI components,
+//!   space `%20`), this is the `application/x-www-form-urlencoded` query-value
+//!   spelling with space `+`.
 
 /// Percent-encodes a query value, using `+` for spaces.
 pub fn Fn(Text:&str) -> String {
-	let mut Out = String::with_capacity(Text.len());
+	let Encoded = super::PercentEncode::Fn(Text);
 
-	for Byte in Text.bytes() {
-		match Byte {
-			b'A'..=b'Z'
-			| b'a'..=b'z'
-			| b'0'..=b'9'
-			| b'-'
-			| b'_'
-			| b'.'
-			| b'~' => {
-				Out.push(Byte as char);
-			},
-
-			b' ' => Out.push('+'),
-
-			_ => {
-				let _ = write!(Out, "%{Byte:02X}");
-			},
-		}
+	if Encoded.contains("%20") {
+		Encoded.replace("%20", "+")
+	} else {
+		Encoded
 	}
-
-	Out
 }
-
-use std::fmt::Write as _;

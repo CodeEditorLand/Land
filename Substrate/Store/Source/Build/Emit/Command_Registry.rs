@@ -96,6 +96,9 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 	)
 }
 
-mod Acronym;
+/// The canonical acronym casing owner: mapping tables, boundary rule and
+/// normalization shared by the command registry generator and Maintain's
+/// naming validator.
+pub mod Acronym;
 
 use super::*;

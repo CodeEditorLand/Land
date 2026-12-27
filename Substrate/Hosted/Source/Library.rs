@@ -5,8 +5,9 @@
 //! - `Walk` owns sorted directory traversal (leaves `Files`, `FilesAny`,
 //!   `FilesAnySkipping`, `FilesAnyResult`, `Entries`, `Directories`).
 //! - `File` owns file reads, writes, copies and directory setup (leaves `Read`,
-//!   `ReadOptional`, `Bytes`, `Write`, `WriteChanged`, `WriteChangedBytes`,
-//!   `WriteAtomic`, `Ensure`, `Clear`, `Copy`, `Canonical`, `ResolveMarked`).
+//!   `ReadOptional`, `Bytes`, `Write`, `WriteChanged`, `WriteChangedAtomic`,
+//!   `WriteChangedBytes`, `WriteAtomic`, `WriteAtomicBytes`, `Ensure`, `Clear`,
+//!   `Copy`, `Canonical`, `ResolveMarked`).
 //! - `Escape` owns canonical HTML, XML, Rust-string and one-line record
 //!   escaping (leaves `HTML` with `Entity`/`With_Apostrophe`, `Record`, `XML`,
 //!   `Rust`).
@@ -29,6 +30,22 @@
 //!   default `off`) metadata-validated incremental fingerprint and file-digest
 //!   cache: raw-byte key parity, bounded ordered worker pool, no repository
 //!   writes (cache lives under the OS temp directory or an env override).
+//! - `FactScan` owns the reusable content-addressed per-file fact-scan cache
+//!   (`Configuration`, `Version`, `Key`, `Digest`, `Record`, `Store`, `Lock`,
+//!   `Parallel`, `Stats`): opt-in environment configuration, executable-stamped
+//!   collector versions, NUL-separated key material, generic identity
+//!   envelopes, atomic sharded records, locked GC/clear, bounded rayon pools
+//!   and typed scan counters. Fact producers (Rest, Maintain and future
+//!   scanners) delegate to it instead of keeping local cache copies.
+//! - `Debounce` owns bounded latest-value keyed coalescing (`Coalescer`,
+//!   `Options`, `Arm`, `Stats`, `Submit_Outcome`, `Tick_Outcome`,
+//!   `Dispose_Outcome`) with generation-checked ticks and one owned Tokio
+//!   timer (`Timer`); native targets only.
+//! - `Process` owns the child-command runner (`Specification`, `Cancellation`,
+//!   `Run::{Await, Block}`, `Outcome`, `Status`, `Capture`, `Output`, `Stdin`,
+//!   `Error`, `Terminate::Tree`): bounded capture or streamed chunks, one
+//!   total deadline, cancellation, process-tree kill and structured exit
+//!   facts; native targets only, usable from both legacy and Reactor paths.
 //! - `MIME` owns the one static extension-to-media-type table for HTTP
 //!   `Content-Type` (`FromExtension` with `Bare`, `FromPath`, `FromURL`,
 //!   `Bare`). Elements MUST NOT keep a local extension table; indexing/
@@ -36,9 +53,15 @@
 //!   owner as explicit override rows only.
 //! - `Backoff` owns pure exponential backoff arithmetic (`Exponential`,
 //!   `Millis`): bounded doubling with saturating overflow, no clock or sleep.
-//! - `Glob` owns the shared wildcard matchers (`Match`, escape-aware
-//!   `Match_Escaped`, and `**`-aware `Match_Segments`); `globset` callers with
-//!   character classes or full shell syntax stay with `globset`.
+//! - `Glob` owns the shared wildcard matchers (`Compile` linear-time tables,
+//!   bounded `Cache`, `Escape`, `Match`, escape-aware `Match_Escaped`, and
+//!   `**`-aware `Match_Segments`); `globset` callers with character classes
+//!   or full shell syntax stay with `globset`.
+//! - `Regex` owns bounded regular-expression compilation and the bounded
+//!   precompiled pattern `Cache` (`Compile`, `Cache`, `Escape`, `Is_Match`,
+//!   `Find`, `Replace_All`).
+//! - `Template` owns deterministic generator rendering (`Mode`, `Escape`,
+//!   `Placeholder`, `Render`, `Certificate`, `Indent`).
 //! - `JSON` owns JSON file reads and writes over `Tabular::Record::JSON`
 //!   (leaves `Parse`, `Read`, `ReadOptional`, `Write`, `WriteText` and `Field`
 //!   for string-field extraction from parsed values).
@@ -62,9 +85,11 @@
 //! - `Text` owns text composition and source splicing (`Builder` and leaves
 //!   `Join`, `Splice`, `ReplaceCaseInsensitive`, `Next_Char`,
 //!   `Starts_Ignore_ASCII_Case`, `Ends_Ignore_ASCII_Case`, `Flag`, `Truthy`).
-//! - `URL` owns canonical URL and query-string assembly (leaves `Build`,
-//!   `Build_Reference`, `File`, `From_Path`, `Is_File`, `QueryEncode`,
-//!   `Scheme`, `Try_From_Path`).
+//! - `URL` owns canonical URL and query-string assembly, VS Code-compatible
+//!   percent encode/decode and file-path conversion (leaves `Build`,
+//!   `Build_Reference`, `File`, `From_Path`, `Fs_Path`, `Is_File`,
+//!   `PercentDecode`, `PercentEncode`, `QueryEncode`, `Scheme`,
+//!   `Split_File_Path`, `To_Path`, `Try_From_Path`).
 //! - `Line` owns line-oriented output (`Join`, `End`, `Block`).
 //! - `ProcessKind` owns event row process-kind classification (`Fn`).
 //! - `SourceFamily` owns corroboration source-family classification and
@@ -131,15 +156,22 @@ pub mod Digest;
 
 pub mod Derivation;
 
+#[cfg(not(target_family = "wasm"))]
+pub mod Debounce;
+
 pub mod Escape;
 
 pub mod ExtHostRPC;
 
 pub mod FactSnapshot;
 
+pub mod FactScan;
+
 pub mod File;
 
 pub mod Glob;
+
+pub mod Regex;
 
 pub mod HTML;
 
@@ -154,6 +186,9 @@ pub mod MIME;
 pub mod Markdown;
 
 pub mod Line;
+
+#[cfg(not(target_family = "wasm"))]
+pub mod Process;
 
 pub mod ProcessKind;
 
@@ -170,6 +205,8 @@ pub mod Stdio;
 pub mod Provenance;
 
 pub mod Text;
+
+pub mod Template;
 
 pub mod Time;
 

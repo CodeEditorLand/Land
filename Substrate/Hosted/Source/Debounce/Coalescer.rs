@@ -1,0 +1,297 @@
+//! # Hosted::Debounce::Coalescer: bounded latest-value pending map with generations
+//!
+//! ## Contract
+//!
+//! - `New(Options)`: an open, empty coalescer at generation `0`.
+//! - `Submit(Key, Value, Now) -> Submit_Outcome`: inserts a new key (deadline
+//!   `Now + Delay`) while under capacity, or replaces an existing key's value
+//!   and deadline (latest value wins, counted coalesced). Refuses a new key at
+//!   capacity as `Full` and anything after dispose as `Closed`.
+//! - `Arm_After(Now) -> Option<Arm>`: earliest remaining delay and the
+//!   generation to carry, or `None` when empty or closed.
+//! - `Tick(Generation, Now) -> Tick_Outcome`: rejects a generation mismatch as
+//!   `Stale`; on a match advances the generation and returns every entry with
+//!   `Deadline <= Now` as `Ready` in ascending key order, or `Pending` when
+//!   none is ready. `Closed` after dispose.
+//! - `Flush(Now) -> Vec<(Key, Value)>`: drains every pending entry in ascending
+//!   key order and advances the generation so older ticks are stale; empty when
+//!   closed or already empty.
+//! - `Dispose() -> Dispose_Outcome`: closes permanently, advances the
+//!   generation, clears and counts pending entries.
+//! - `Stats()`, `Pending()`, `Generation()`, `Is_Closed()`: read-only views.
+//!
+//! ## Limits
+//!
+//! - No clock and no timer task: the caller passes `Now` and owns the timer.
+//! - Values are replaced, not merged; keys are ordered (`Ord`), not hashed.
+//! - All counters saturate; deadlines that overflow `Instant` fall back to
+//!   `Now` (ready immediately).
+
+use std::{
+	collections::BTreeMap,
+	time::{Duration, Instant},
+};
+
+use super::{
+	Arm,
+	Dispose_Outcome,
+	Options,
+	Stats as Statistics,
+	Submit_Outcome,
+	Tick_Outcome,
+};
+
+/// One pending key: latest value, its sliding deadline and coalesce count.
+struct Entry<Value> {
+	/// Latest submitted value.
+	Value:Value,
+
+	/// When this entry becomes ready.
+	Deadline:Instant,
+
+	/// How many later submissions replaced this entry's value.
+	Superseded:u64,
+}
+
+/// Single owner of bounded latest-value pending work.
+pub struct Coalescer<Key, Value> {
+	/// Delay and capacity.
+	Options:Options,
+
+	/// Pending entries in ascending key order.
+	Entries:BTreeMap<Key, Entry<Value>>,
+
+	/// Generation the next accepted tick must carry.
+	Generation:u64,
+
+	/// Permanent closed flag set by `Dispose`.
+	Closed:bool,
+
+	/// Cumulative counters and mirrored gauges.
+	Counters:Statistics,
+}
+
+impl<Key, Value> Coalescer<Key, Value>
+where
+	Key: Ord + Clone,
+{
+	/// Creates an open, empty coalescer.
+	pub fn New(Options:Options) -> Self {
+		Self {
+			Options,
+			Entries:BTreeMap::new(),
+			Generation:0,
+			Closed:false,
+			Counters:Statistics::default(),
+		}
+	}
+
+	/// Submits the latest value for `Key` observed at `Now`.
+	pub fn Submit(
+		&mut self,
+		Key:Key,
+		Value:Value,
+		Now:Instant,
+	) -> Submit_Outcome {
+		if self.Closed {
+			self.Counters.Rejected_Closed =
+				self.Counters.Rejected_Closed.saturating_add(1);
+
+			self.Sync_Gauges();
+
+			return Submit_Outcome::Closed;
+		}
+
+		let Deadline = Now.checked_add(self.Options.Delay).unwrap_or(Now);
+
+		if let Some(Existing) = self.Entries.get_mut(&Key) {
+			Existing.Value = Value;
+
+			Existing.Deadline = Deadline;
+
+			Existing.Superseded = Existing.Superseded.saturating_add(1);
+
+			self.Counters.Coalesced = self.Counters.Coalesced.saturating_add(1);
+
+			self.Sync_Gauges();
+
+			return Submit_Outcome::Coalesced;
+		}
+
+		if self.Entries.len() >= self.Options.Capacity {
+			self.Counters.Rejected_Full =
+				self.Counters.Rejected_Full.saturating_add(1);
+
+			self.Sync_Gauges();
+
+			return Submit_Outcome::Full;
+		}
+
+		self.Entries.insert(Key, Entry { Value, Deadline, Superseded:0 });
+
+		self.Counters.Accepted = self.Counters.Accepted.saturating_add(1);
+
+		self.Sync_Gauges();
+
+		Submit_Outcome::Accepted
+	}
+
+	/// The earliest remaining delay and generation to arm, if any.
+	pub fn Arm_After(&self, Now:Instant) -> Option<Arm> {
+		if self.Closed {
+			return None;
+		}
+
+		let Earliest =
+			self.Entries.values().map(|Entry| Entry.Deadline).min()?;
+
+		Some(Arm {
+			Delay:Earliest.saturating_duration_since(Now),
+			Generation:self.Generation,
+		})
+	}
+
+	/// Handles one timer tick carrying `Generation` observed at `Now`.
+	pub fn Tick(
+		&mut self,
+		Generation:u64,
+		Now:Instant,
+	) -> Tick_Outcome<Key, Value> {
+		if self.Closed {
+			return Tick_Outcome::Closed;
+		}
+
+		if Generation != self.Generation {
+			self.Counters.Stale_Ticks =
+				self.Counters.Stale_Ticks.saturating_add(1);
+
+			self.Sync_Gauges();
+
+			return Tick_Outcome::Stale;
+		}
+
+		self.Counters.Ticks = self.Counters.Ticks.saturating_add(1);
+
+		self.Generation = self.Generation.saturating_add(1);
+
+		let Aged:Vec<Key> = self
+			.Entries
+			.iter()
+			.filter(|(_, Entry)| Entry.Deadline <= Now)
+			.map(|(Key, _)| Key.clone())
+			.collect();
+
+		if Aged.is_empty() {
+			self.Counters.Idle_Ticks =
+				self.Counters.Idle_Ticks.saturating_add(1);
+
+			self.Sync_Gauges();
+
+			return Tick_Outcome::Pending;
+		}
+
+		let mut Ready = Vec::with_capacity(Aged.len());
+
+		for Key in Aged {
+			if let Some(Entry) = self.Entries.remove(&Key) {
+				Ready.push((Key, Entry.Value));
+			}
+		}
+
+		let Count = Ready.len() as u64;
+
+		self.Counters.Flushes = self.Counters.Flushes.saturating_add(1);
+
+		self.Counters.Flushed_Entries =
+			self.Counters.Flushed_Entries.saturating_add(Count);
+
+		self.Sync_Gauges();
+
+		Tick_Outcome::Ready { Entries:Ready }
+	}
+
+	/// Drains every pending entry in ascending key order and invalidates
+	/// timers.
+	pub fn Flush(&mut self, _Now:Instant) -> Vec<(Key, Value)> {
+		if self.Closed {
+			return Vec::new();
+		}
+
+		self.Generation = self.Generation.saturating_add(1);
+
+		if self.Entries.is_empty() {
+			self.Sync_Gauges();
+
+			return Vec::new();
+		}
+
+		let Ready:Vec<(Key, Value)> = std::mem::take(&mut self.Entries)
+			.into_iter()
+			.map(|(Key, Entry)| (Key, Entry.Value))
+			.collect();
+
+		let Count = Ready.len() as u64;
+
+		self.Counters.Manual_Flushes =
+			self.Counters.Manual_Flushes.saturating_add(1);
+
+		self.Counters.Flushed_Entries =
+			self.Counters.Flushed_Entries.saturating_add(Count);
+
+		self.Sync_Gauges();
+
+		Ready
+	}
+
+	/// Permanently closes the coalescer and discards pending entries.
+	pub fn Dispose(&mut self) -> Dispose_Outcome {
+		if self.Closed {
+			return Dispose_Outcome::Already_Closed;
+		}
+
+		self.Closed = true;
+
+		self.Generation = self.Generation.saturating_add(1);
+
+		let Discarded = self.Entries.len();
+
+		self.Entries.clear();
+
+		self.Counters.Discarded_Entries =
+			self.Counters.Discarded_Entries.saturating_add(Discarded as u64);
+
+		self.Sync_Gauges();
+
+		Dispose_Outcome::Disposed { Discarded }
+	}
+
+	/// Typed snapshot of counters and gauges.
+	pub fn Stats(&self) -> Statistics { self.Counters }
+
+	/// Current number of pending keys.
+	pub fn Pending(&self) -> usize { self.Entries.len() }
+
+	/// Current generation.
+	pub fn Generation(&self) -> u64 { self.Generation }
+
+	/// Whether `Dispose` has closed this coalescer.
+	pub fn Is_Closed(&self) -> bool { self.Closed }
+
+	/// Mirrors the owned state into the snapshot gauges.
+	fn Sync_Gauges(&mut self) {
+		self.Counters.Pending = self.Entries.len();
+
+		self.Counters.Generation = self.Generation;
+
+		self.Counters.Closed = self.Closed;
+	}
+}
+
+impl<Key, Value> Coalescer<Key, Value>
+where
+	Key: Ord + Clone,
+{
+	/// The configured delay (used by tests and owners that report their
+	/// bounds).
+	pub fn Delay(&self) -> Duration { self.Options.Delay }
+}

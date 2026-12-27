@@ -918,7 +918,7 @@ fn Incremental_Parallel_Map_Is_Ordered_Bounded_And_Cancellable() {
 
 	let Calls = AtomicUsize::new(0);
 
-	let Cancelled:Map_Outcome<usize, usize> = Parallel_Try_Map(
+	let Cancelled_Result:Map_Outcome<usize, usize> = Parallel_Try_Map(
 		&Items,
 		4,
 		|_, _| {
@@ -929,7 +929,7 @@ fn Incremental_Parallel_Map_Is_Ordered_Bounded_And_Cancellable() {
 		Some(&Cancel),
 	);
 
-	assert!(matches!(Cancelled, Map_Outcome::Cancelled));
+	assert!(matches!(Cancelled_Result, Map_Outcome::Cancelled));
 	assert_eq!(Calls.load(Ordering::SeqCst), 0);
 }
 

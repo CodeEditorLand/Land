@@ -14,6 +14,9 @@
 //!   Struct`, `Update(<Bytes>) -> &mut Struct` and `Finish() -> String` (the
 //!   same lowercase SHA-256 hex text as `Bytes::Fn` for the concatenated
 //!   chunks).
+//! - `Tree::{File, Directory, Glob}`: deterministic SHA-256 over one file,
+//!   one pruned directory tree or one root-relative glob; the shared owner for
+//!   certificate `File`/`Directory`/`Glob` rows and the provenance manifest.
 //! - `Is_Valid::Fn(<Value>) -> bool`: true exactly when `<Value>` is 64 ASCII
 //!   hex characters, in either case.
 //! - `Is_Canonical::Fn(<Value>) -> bool`: true exactly when `<Value>` is a
@@ -42,3 +45,5 @@ pub mod Is_Valid;
 pub mod SHA512;
 
 pub mod Stream;
+
+pub mod Tree;

@@ -24,15 +24,26 @@ Spatial = { workspace = true }
 
 # --- External crates ---
 bbtree = { workspace = true }
+globset = { workspace = true }
 hex = { workspace = true }
 prettyplease = { workspace = true }
 proc-macro2 = { workspace = true }
+regex = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 sha2 = { workspace = true }
 syn = { workspace = true }
 url = { workspace = true }
 walkdir = { workspace = true }
+
+# --- Runtime primitives (native targets only; wasm targets omit these modules) ---
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+rayon = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+
+[target.'cfg(all(unix, not(target_family = "wasm")))'.dependencies]
+libc = { workspace = true }
 
 [dev-dependencies]
 quote = { workspace = true }
@@ -52,6 +63,10 @@ name = "Derivation"
 path = "Test/Derivation.rs"
 
 [[test]]
+name = "FactScan"
+path = "Test/FactScan.rs"
+
+[[test]]
 name = "Coverage"
 path = "Test/Coverage.rs"
 
@@ -68,5 +83,25 @@ name = "Primitives"
 path = "Test/Primitives.rs"
 
 [[test]]
+name = "RegexOptions"
+path = "Test/RegexOptions.rs"
+
+[[test]]
 name = "Walk"
 path = "Test/Walk.rs"
+
+[[test]]
+name = "Certificate"
+path = "Test/Certificate.rs"
+
+[[test]]
+name = "Transaction"
+path = "Test/Transaction.rs"
+
+[[test]]
+name = "Process"
+path = "Test/Process.rs"
+
+[[test]]
+name = "Debounce"
+path = "Test/Debounce.rs"

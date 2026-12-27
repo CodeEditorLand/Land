@@ -4,22 +4,22 @@
   "Domain": "Maintain.ContributionGraph",
   "Generator": "Maintain ContributionGraph",
   "Version": "contribution-graph/1",
-  "Input": "293905dc7f29c599516dff1cfdf7d74c66e5d01657fca873322171564944519f",
-  "Key": "293905dc7f29c599516dff1cfdf7d74c66e5d01657fca873322171564944519f",
+  "Input": "5e09e8e0377374c9a498e7dfc5c22178112449cfa0453700f7d08aa72668fa8c",
+  "Key": "5e09e8e0377374c9a498e7dfc5c22178112449cfa0453700f7d08aa72668fa8c",
   "Dependencies": [],
   "Stages": [],
   "Inputs": [
     {
       "Path": "Element/Rest/Generated/Fact/commands.json",
       "Kind": "File",
-      "SHA256": "d3d9b02d0dc5782130056e70a0dda9cffb96d30ae9992d500b092fa1e8afad42",
+      "SHA256": "2c31eecb954c211630db83a02450fe09ce9aeccba636414fe4f65f96d1999018",
       "Bytes": 870946
     },
     {
       "Path": "Element/Rest/Generated/Fact/contributions.json",
       "Kind": "File",
-      "SHA256": "84c43dfcbd3ed01e5983d123d2c846d8a9a23f84a2734659dabfea1a7c88eaa2",
-      "Bytes": 8077752
+      "SHA256": "b7d0b2a776da031a60b58f9324ddb2e4db0f392dd18b1c09e9dd5675076d49e4",
+      "Bytes": 8085878
     },
     {
       "Path": "Element/Rest/Generated/Fact/extensionpoints.json",
@@ -44,22 +44,36 @@
     {
       "Path": "Element/Maintain/Configuration/Generated/ContributionGraph.rs",
       "Kind": "File",
-      "SHA256": "1a0e7cad02ecd424e739b5b56f7588d7844f7b8bf44c2e76c7bd1057d3ced10e",
-      "Bytes": 4722446,
+      "SHA256": "8b633890a9c1db91e107eb51ec5d7a272c55b1a04d94221deba9a70152ec77b7",
+      "Bytes": 4721363,
       "Policy": "CheckedIn"
     },
     {
       "Path": "Element/Maintain/Configuration/Generated/ContributionGraph.ts",
       "Kind": "File",
-      "SHA256": "933a6c63ed39d169f5f5ee77eab07d639d34118bcaf2f2070f46ca311a56872b",
-      "Bytes": 9988484,
+      "SHA256": "20feae15d1514c4014e477c5b5ba6b12eadc032825ca9f2a92f9cfa864552776",
+      "Bytes": 9987161,
+      "Policy": "CheckedIn"
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Generated/ContributionGraphLiveness.ts",
+      "Kind": "File",
+      "SHA256": "5d66a3f6fcf84f175f5629d65fbccdcf8038a1b7b957b43a967d235e8aeb5a65",
+      "Bytes": 61265,
+      "Policy": "CheckedIn"
+    },
+    {
+      "Path": "Element/Rest/Configuration/Generated/ContributionLiveness.rs",
+      "Kind": "File",
+      "SHA256": "0548af49c133b3fdec7a538bb6861ef9b9be1956713573e8bcc8bfbd8d62a73f",
+      "Bytes": 42591,
       "Policy": "CheckedIn"
     },
     {
       "Path": ".config/land/generated/contribution-graph/Report.json",
       "Kind": "File",
-      "SHA256": "1c52417908318624427c8c62958f48be02d92709516cfdeac1a6fcdc5234b85d",
-      "Bytes": 1566474,
+      "SHA256": "bfa26bafe510fe22be7cda573370318372910de18e088910282ab14fcc98837f",
+      "Bytes": 1564186,
       "Policy": "CheckedIn"
     }
   ],
@@ -97,7 +111,7 @@
     {
       "ID": "Digest",
       "Ok": true,
-      "Detail": "4d5a16086cbc6fc300c5137a9adaedada19d274f92f948b477a6e631d6ec2561"
+      "Detail": "e4106ce7f223d4614d808b0db66cae4c8b892f37faf49c090b2c8ea314a680c7"
     },
     {
       "ID": "Schema",
@@ -114,28 +128,28 @@
   "Policy": "CheckedIn",
   "Metadata": {
     "Counts": {
-      "ActivationEvents": 661,
-      "APIProposals": 193,
       "Commands": 3253,
-      "Configurations": 1179,
-      "ContextKeys": 1281,
-      "Edges": 19613,
-      "ExtensionDependencies": 2,
-      "ExtensionPoints": 57,
-      "Extensions": 96,
-      "Grammars": 89,
-      "Keybindings": 335,
-      "Languages": 74,
       "Menus": 1423,
-      "Orphans": 3855,
-      "Profiles": 96,
-      "PruneCandidates": 3195,
-      "Themes": 24,
-      "ViewContainers": 8,
+      "Keybindings": 335,
+      "ExtensionPoints": 57,
+      "Configurations": 1179,
       "Views": 10,
-      "WorkbenchModules": 6138
+      "ViewContainers": 8,
+      "ContextKeys": 1281,
+      "APIProposals": 193,
+      "ActivationEvents": 661,
+      "ExtensionDependencies": 2,
+      "Languages": 74,
+      "Grammars": 89,
+      "Themes": 24,
+      "Extensions": 96,
+      "WorkbenchModules": 6138,
+      "Edges": 19613,
+      "Orphans": 3855,
+      "PruneCandidates": 3195,
+      "Profiles": 96
     },
-    "Digest": "4d5a16086cbc6fc300c5137a9adaedada19d274f92f948b477a6e631d6ec2561",
+    "Digest": "e4106ce7f223d4614d808b0db66cae4c8b892f37faf49c090b2c8ea314a680c7",
     "Findings": 4,
     "Schema": "Land.ContributionGraph/1"
   }

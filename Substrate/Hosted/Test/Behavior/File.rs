@@ -10,6 +10,10 @@
 //! - `WriteAtomic_Replaces_And_Reports_Errors`: `File::WriteAtomic::Fn` MUST
 //!   create missing parents, replace an existing target, leave no temporary
 //!   sibling behind and report a blocked parent as an error naming the path.
+//! - `WriteChangedAtomic_Preserves_Identical_And_Replaces_Changed`:
+//!   `File::WriteChangedAtomic::Fn` MUST create missing parents, replace a
+//!   differing target atomically, report `false` and leave an identical target
+//!   untouched (mtime preserved), and leave no temporary sibling behind.
 //! - `Clear_Removes_And_Recreates`: `File::Clear::Fn` MUST remove a stale tree,
 //!   recreate the directory empty and treat a missing directory as clear.
 //!
@@ -25,6 +29,9 @@ pub mod Canonical_Keeps_Reserved_Verbatim_Path;
 
 #[path = "File/WriteAtomic_Replaces_And_Reports_Errors.rs"]
 pub mod WriteAtomic_Replaces_And_Reports_Errors;
+
+#[path = "File/WriteChangedAtomic_Preserves_Identical_And_Replaces_Changed.rs"]
+pub mod WriteChangedAtomic_Preserves_Identical_And_Replaces_Changed;
 
 #[path = "File/Clear_Removes_And_Recreates.rs"]
 pub mod Clear_Removes_And_Recreates;

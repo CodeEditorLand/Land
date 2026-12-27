@@ -1,8 +1,8 @@
 {
-  "CertificateDigest": "50234ee3f8a899301b561ce57154279f81e1be1bd4dcaf239ddc7f320c2c66dd",
-  "PlanDigest": "13f5acdc89e5e445a35e5e7471ee17c3a54427288513559db7fe99a6f7f0cc79",
+  "CertificateDigest": "2ff4bb7a9c2618f0f0f55d5216bfb24550e4838e0cb102709d43cf600a95b8c7",
+  "PlanDigest": "59eb716a40bb545c9a5383ff38b5323185f5ad57ab3f78a7494fb0117ead084e",
   "Services": {
-    "Key": "93d1b82887aa33a2585f32ce59b01aebefc99767a8401a23c7793b6f53587dd2",
+    "Key": "69ff8a07f007dfd4098cf828436639708e4e159e14052647d6e8ac0ba1b98ab3",
     "Result": {
       "BySides": {
         "browser": [
@@ -180,32 +180,27 @@
         }
       ],
       "DisabledModules": [
-        "vs/workbench/contrib/update/browser/update.contribution.ts",
-        "vs/workbench/contrib/update/electron-browser/update.contribution.ts",
         "vs/workbench/contrib/issue/browser/issue.contribution.ts",
         "vs/workbench/contrib/issue/electron-browser/issue.contribution.ts",
-        "vs/workbench/contrib/userDataSync/browser/userDataSync.contribution.ts",
         "vs/workbench/contrib/processExplorer/electron-browser/processExplorer.contribution.ts"
       ],
       "Errors": [],
-      "MissingWitnessModules": [
-        "vs/workbench/contrib/update/electron-browser/update.contribution.ts"
-      ],
+      "MissingWitnessModules": [],
       "Ok": true,
       "Summary": {
         "bag": {
-          "declared": 106,
-          "declaredNotPopulated": 2,
-          "populated": 151,
-          "read": 46,
-          "undeclaredReads": 10,
+          "declared": 126,
+          "declaredNotPopulated": 1,
+          "populated": 128,
+          "read": 17,
+          "undeclaredReads": 0,
           "unpopulatedReads": 0,
-          "unreadAccessorKeys": 105
+          "unreadAccessorKeys": 111
         },
         "facts": {
-          "consumers": 23579,
-          "services": 815,
-          "uniqueServiceIDs": 811
+          "consumers": 23611,
+          "services": 817,
+          "uniqueServiceIDs": 813
         },
         "tauri": {
           "derivedManagedTypes": 8,
@@ -218,18 +213,18 @@
         },
         "workbench": {
           "collectionSet": 469,
-          "distinctRegistered": 791,
+          "distinctRegistered": 793,
           "duplicateIDs": 3,
           "duplicateSymbols": 3,
           "dynamic": 3,
           "dynamicOnly": 14,
-          "exposedRegistered": 69,
-          "exposedResolved": 69,
+          "exposedRegistered": 70,
+          "exposedResolved": 70,
           "exposedUnregistered": 0,
-          "files": 11727,
-          "multiRegistrant": 262,
-          "registerSingleton": 904,
-          "registrations": 1373,
+          "files": 11752,
+          "multiRegistrant": 261,
+          "registerSingleton": 905,
+          "registrations": 1374,
           "unresolved": 0,
           "unused": 16,
           "unusedRegistered": 10
@@ -317,33 +312,33 @@
           "side": "browser"
         }
       ],
-      "WarningCount": 38
+      "WarningCount": 27
     }
   },
   "Stages": [
     {
-      "Digest": "d70b80354df71e94e20040a1e4694fd404952f4d320dbd62895e28b1e0f854c6",
-      "Key": "e1f848bd418bac24d0b89284823a4872417025a6d4b6e40f83cb433f6f14f8f7",
+      "Digest": "26f38c5e7e47796446293bb84169cf9a3e8a5e2bb4aa8e192c2270fa316dc191",
+      "Key": "0ba7811cbf57d162e15498c3a7383ec71ad4db57f9562f65c4abd27301d3735a",
       "Name": "ingest"
     },
     {
-      "Digest": "49fba9b9bb62830ae9dcb57f411238041a1d809b25f161937ee6b25daa44cca9",
-      "Key": "0e7f594b43162dfb628af2813b968891ca6294ae9c501bd74dc3a88c09fc7043",
+      "Digest": "de4b14ce54056c7d4ef028bc170aa95d71c1a45e6c4bfaf262758f73086ad435",
+      "Key": "5c20db458c03c18edcf1005d45608a59f4fe36f5379f6d979e4ee8dff930f80d",
       "Name": "knowledge"
     },
     {
-      "Digest": "6b34cd4e92ee092cff10978c16062006dacc3a5b7cb2b5e2c5e044fd72a3d0a0",
-      "Key": "2db58b81e30ba38d1f1dae34fa901d4ba179750a9d220f745d059c20c4468276",
+      "Digest": "b61cf3457a6743e667584674fdc1fe7f0f444dbde1fe6e1e9ffeff4ad1a5af8c",
+      "Key": "77c4f24a3e5a2a136a2d1bd16c9e92d611c4f1e54a82bd84a34efda2c37e86c4",
       "Name": "decide"
     },
     {
-      "Digest": "35ac6cddb94346ccd4fbf62fd25b434470e366cfd1e6367a8156f80fb6e81728",
-      "Key": "93d1b82887aa33a2585f32ce59b01aebefc99767a8401a23c7793b6f53587dd2",
+      "Digest": "8c4e055fd73b2e75b8d0362c66276c1e3b73fd0c202222f5f7a839de4be48086",
+      "Key": "69ff8a07f007dfd4098cf828436639708e4e159e14052647d6e8ac0ba1b98ab3",
       "Name": "services"
     },
     {
-      "Digest": "13f5acdc89e5e445a35e5e7471ee17c3a54427288513559db7fe99a6f7f0cc79",
-      "Key": "0479257a8f1f40d0eaf770a2ed945d6809354c2dcaac269d3e6e92cb66366fa8",
+      "Digest": "59eb716a40bb545c9a5383ff38b5323185f5ad57ab3f78a7494fb0117ead084e",
+      "Key": "337c2ab22bf8309a5302f842adbc60921fcc10c6c69d18fa6f48218b5d21e168",
       "Name": "plan"
     }
   ],
