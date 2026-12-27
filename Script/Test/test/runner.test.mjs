@@ -24,12 +24,12 @@ function runNode(fixture, extra = []) {
 }
 
 /**
- * @param {string} moduleId
+ * @param {string} moduleID
  * @param {string} [layer]
  * @param {Record<string, unknown>} [extra]
  */
-function mod(moduleId, layer = "common", extra = {}) {
-	return { module: moduleId, layer, kind: "test", ...extra };
+function mod(moduleID, layer = "common", extra = {}) {
+	return { module: moduleID, layer, kind: "test", ...extra };
 }
 
 test("node lane: passes, skips pending tests, installs upstream globals, and emits the report schema", (t) => {
@@ -380,7 +380,7 @@ test("node lane: host-inapplicable modules are not_applicable with reasons and a
 		result.report.modules.map((module) => [module.module, module]),
 	);
 
-	for (const [moduleId, pattern] of [
+	for (const [moduleID, pattern] of [
 		["vs/base/test/browser/browserOnly.test", /layer "browser"/],
 		["vs/base/test/electron-browser/electronOnly.test", /layer "electron"/],
 		[
@@ -392,13 +392,13 @@ test("node lane: host-inapplicable modules are not_applicable with reasons and a
 			/host eligibility excludes the node lane/,
 		],
 	]) {
-		const entry = byModule[moduleId];
+		const entry = byModule[moduleID];
 
-		assert.equal(entry.state, "not_applicable", moduleId);
-		assert.match(entry.reason, pattern, moduleId);
-		assert.equal(entry.passed, 0, moduleId);
-		assert.equal(entry.failed, 0, moduleId);
-		assert.deepEqual(entry.failures, [], moduleId);
+		assert.equal(entry.state, "not_applicable", moduleID);
+		assert.match(entry.reason, pattern, moduleID);
+		assert.equal(entry.passed, 0, moduleID);
+		assert.equal(entry.failed, 0, moduleID);
+		assert.deepEqual(entry.failures, [], moduleID);
 	}
 });
 

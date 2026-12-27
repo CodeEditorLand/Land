@@ -70,7 +70,7 @@ export const REQUIREMENT_ASSETS = Object.freeze({
  * @returns {{ applicable: true } | { applicable: false, reason: string }}
  */
 export function browserEligibility(module, rawEntry = null) {
-	const moduleId = String(module?.module ?? "");
+	const moduleID = String(module?.module ?? "");
 	const layer = module?.layer ?? "unknown";
 	const kind = module?.kind ?? "test";
 	const requirements =
@@ -131,7 +131,7 @@ export function browserEligibility(module, rawEntry = null) {
 		};
 	}
 
-	const upstreamPath = toUpstreamTestPath(moduleId);
+	const upstreamPath = toUpstreamTestPath(moduleID);
 	const excluded = BROWSER_EXCLUDED_SEGMENTS.find((segment) =>
 		upstreamPath.split("/").includes(segment),
 	);

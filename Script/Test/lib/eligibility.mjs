@@ -14,7 +14,7 @@
  *   A manifest module whose `runtime.available` is false (Rest
  *   `Test::Stage::Runtime` could not stage a required test-only package) is
  *   `not_applicable` with the staged runtime reason, never loaded or failed.
- * - `BENIGN_EMPTY_MODULES` / `benignEmptyReason(moduleId)`: the narrow,
+ * - `BENIGN_EMPTY_MODULES` / `benignEmptyReason(moduleID)`: the narrow,
  *   documented allowlist of upstream Node test modules that register zero
  *   tests by design (perf gates, env gates, helper-only or placeholder files).
  *   Upstream's single Mocha run does not fail when a module adds no tests, so
@@ -209,7 +209,7 @@ export function matchesGlob(filePath, pattern) {
  * @returns {{ applicable: true } | { applicable: false, reason: string }}
  */
 export function nodeEligibility(module) {
-	const moduleId = module.module;
+	const moduleID = module.module;
 	const layer = module.layer ?? "unknown";
 	const kind = module.kind ?? "test";
 
@@ -218,7 +218,7 @@ export function nodeEligibility(module) {
 			typeof module.runtime.reason === "string" &&
 			module.runtime.reason.length > 0
 				? module.runtime.reason
-				: `test runtime unavailable for module ${moduleId}`;
+				: `test runtime unavailable for module ${moduleID}`;
 
 		return {
 			applicable: false,
@@ -254,7 +254,7 @@ export function nodeEligibility(module) {
 		};
 	}
 
-	const upstreamPath = toUpstreamTestPath(moduleId);
+	const upstreamPath = toUpstreamTestPath(moduleID);
 
 	if (!matchesGlob(upstreamPath, UPSTREAM_NODE_TEST_GLOB)) {
 		return {
@@ -305,11 +305,11 @@ export const BENIGN_EMPTY_MODULES = Object.freeze({
  * The benign zero-test reason for a module id, or `null` when the module is
  * not on the allowlist.
  *
- * @param {string} moduleId
+ * @param {string} moduleID
  * @returns {string | null}
  */
-export function benignEmptyReason(moduleId) {
-	return Object.hasOwn(BENIGN_EMPTY_MODULES, moduleId)
-		? BENIGN_EMPTY_MODULES[moduleId]
+export function benignEmptyReason(moduleID) {
+	return Object.hasOwn(BENIGN_EMPTY_MODULES, moduleID)
+		? BENIGN_EMPTY_MODULES[moduleID]
 		: null;
 }

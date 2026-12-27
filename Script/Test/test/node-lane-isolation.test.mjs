@@ -23,11 +23,11 @@ function runNode(fixture, extra = []) {
 }
 
 /**
- * @param {string} moduleId
+ * @param {string} moduleID
  * @param {Record<string, unknown>} [extra]
  */
-function mod(moduleId, extra = {}) {
-	return { module: moduleId, layer: "common", kind: "test", ...extra };
+function mod(moduleID, extra = {}) {
+	return { module: moduleID, layer: "common", kind: "test", ...extra };
 }
 
 test("node lane: a module throwing during suite registration cannot poison or absorb later modules", (t) => {
@@ -100,18 +100,18 @@ test("node lane: a module throwing during suite registration cannot poison or ab
 	assert.equal(leak.failures[0].type, "load");
 	assert.match(leak.failures[0].message, /registration boom/);
 
-	for (const [moduleId, passed] of [
+	for (const [moduleID, passed] of [
 		["vs/base/test/common/after.test", 2],
 		["vs/base/test/common/rootLater.test", 1],
 		["vs/base/test/common/sameTitleA.test", 1],
 		["vs/base/test/common/sameTitleB.test", 1],
 	]) {
-		const entry = byModule[moduleId];
+		const entry = byModule[moduleID];
 
-		assert.equal(entry.state, "passed", moduleId);
-		assert.equal(entry.passed, passed, moduleId);
-		assert.equal(entry.failed, 0, moduleId);
-		assert.deepEqual(entry.failures, [], moduleId);
+		assert.equal(entry.state, "passed", moduleID);
+		assert.equal(entry.passed, passed, moduleID);
+		assert.equal(entry.failed, 0, moduleID);
+		assert.deepEqual(entry.failures, [], moduleID);
 	}
 });
 

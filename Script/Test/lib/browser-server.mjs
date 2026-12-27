@@ -254,7 +254,7 @@ export async function runFixtureMethod(method, args, outRoot) {
  * @param {http.IncomingMessage} request
  * @returns {Promise<any[]>}
  */
-function readJsonBody(request) {
+function readJSONBody(request) {
 	return new Promise((resolve, reject) => {
 		const chunks = [];
 		let size = 0;
@@ -327,7 +327,7 @@ export async function startStaticServer(options) {
 		}
 	}
 
-	let baseUrl = "";
+	let baseURL = "";
 
 	const send = (
 		response,
@@ -361,7 +361,7 @@ export async function startStaticServer(options) {
 				const method = rpc[2];
 
 				try {
-					const args = await readJsonBody(request);
+					const args = await readJSONBody(request);
 					const result = await runFixtureMethod(
 						method,
 						args,
@@ -398,7 +398,7 @@ export async function startStaticServer(options) {
 					};
 				const payload = {
 					...env,
-					fileRoot: new URL("/", baseUrl).href,
+					fileRoot: new URL("/", baseURL).href,
 				};
 
 				send(
@@ -483,7 +483,7 @@ export async function startStaticServer(options) {
 	const address = server.address();
 	const port = typeof address === "object" && address ? address.port : 0;
 
-	baseUrl = `http://127.0.0.1:${port}`;
+	baseURL = `http://127.0.0.1:${port}`;
 
 	return {
 		close: () =>
@@ -494,6 +494,6 @@ export async function startStaticServer(options) {
 			}),
 		outRoot,
 		port,
-		url: baseUrl,
+		url: baseURL,
 	};
 }

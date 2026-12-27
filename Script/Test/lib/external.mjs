@@ -63,9 +63,9 @@ export function adaptWorkbenchModuleReport(raw, fallback = {}) {
 		);
 	}
 
-	const moduleId = normalizeModuleId(raw.module ?? fallback.module ?? "");
+	const moduleID = normalizeModuleId(raw.module ?? fallback.module ?? "");
 
-	if (!moduleId) {
+	if (!moduleID) {
 		throw new TypeError(
 			"adaptWorkbenchModuleReport: host report has no module id",
 		);
@@ -78,8 +78,8 @@ export function adaptWorkbenchModuleReport(raw, fallback = {}) {
 			? raw.layer
 			: fallback.layer;
 	const layer = rawLayer
-		? normalizeLayer(rawLayer, moduleId)
-		: deriveLayer(moduleId);
+		? normalizeLayer(rawLayer, moduleID)
+		: deriveLayer(moduleID);
 	const passed = nonNegativeInteger(raw.passed);
 	const failed = nonNegativeInteger(raw.failed);
 	const pending = nonNegativeInteger(raw.pending);
@@ -124,7 +124,7 @@ export function adaptWorkbenchModuleReport(raw, fallback = {}) {
 			/** @type {Record<string, unknown>} */
 			const entry = {
 				message: String(failure.message ?? ""),
-				title: title || suite || moduleId,
+				title: title || suite || moduleID,
 				type: looksLikeHook ? "hook" : "test",
 			};
 			const stack = truncateStack(failure.stack);
@@ -140,7 +140,7 @@ export function adaptWorkbenchModuleReport(raw, fallback = {}) {
 	if (raw.error) {
 		const error = describeError(raw.error);
 		/** @type {Record<string, unknown>} */
-		const entry = { message: error.message, title: moduleId, type: "load" };
+		const entry = { message: error.message, title: moduleID, type: "load" };
 
 		if (error.stack) {
 			entry.stack = error.stack;
@@ -163,7 +163,7 @@ export function adaptWorkbenchModuleReport(raw, fallback = {}) {
 		failures,
 		kind: typeof raw.kind === "string" ? raw.kind : "test",
 		layer,
-		module: moduleId,
+		module: moduleID,
 		passed,
 		pending,
 		reason,

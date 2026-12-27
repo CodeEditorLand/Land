@@ -21,11 +21,11 @@ function runNode(fixture, extra = []) {
 }
 
 /**
- * @param {string} moduleId
+ * @param {string} moduleID
  * @param {Record<string, unknown>} [extra]
  */
-function mod(moduleId, extra = {}) {
-	return { module: moduleId, layer: "common", kind: "test", ...extra };
+function mod(moduleID, extra = {}) {
+	return { module: moduleID, layer: "common", kind: "test", ...extra };
 }
 
 const BENIGN_EMPTIES = [
@@ -60,9 +60,9 @@ test("node lane: documented benign zero-test modules are non-failing not_applica
 	/** @type {Array<Record<string, unknown>>} */
 	const modules = [mod("vs/base/test/common/pass.test")];
 
-	for (const [moduleId] of BENIGN_EMPTIES) {
-		files[moduleId] = "// registers no tests by design\nexport {};\n";
-		modules.push(mod(moduleId));
+	for (const [moduleID] of BENIGN_EMPTIES) {
+		files[moduleID] = "// registers no tests by design\nexport {};\n";
+		modules.push(mod(moduleID));
 	}
 
 	const fixture = makeFixture({ files, modules });
@@ -84,23 +84,23 @@ test("node lane: documented benign zero-test modules are non-failing not_applica
 		result.report.modules.map((module) => [module.module, module]),
 	);
 
-	for (const [moduleId, pattern] of BENIGN_EMPTIES) {
-		const entry = byModule[moduleId];
+	for (const [moduleID, pattern] of BENIGN_EMPTIES) {
+		const entry = byModule[moduleID];
 
-		assert.equal(entry.state, "not_applicable", moduleId);
-		assert.match(entry.reason, /benign zero-test module/, moduleId);
-		assert.match(entry.reason, pattern, moduleId);
-		assert.deepEqual(entry.failures, [], moduleId);
-		assert.equal(entry.passed, 0, moduleId);
-		assert.equal(entry.failed, 0, moduleId);
+		assert.equal(entry.state, "not_applicable", moduleID);
+		assert.match(entry.reason, /benign zero-test module/, moduleID);
+		assert.match(entry.reason, pattern, moduleID);
+		assert.deepEqual(entry.failures, [], moduleID);
+		assert.equal(entry.passed, 0, moduleID);
+		assert.equal(entry.failed, 0, moduleID);
 	}
 });
 
 test("node lane: a run of only benign zero-test modules is an expected non-failing empty run", (t) => {
-	const moduleId = "vs/base/test/common/filters.perf.test";
+	const moduleID = "vs/base/test/common/filters.perf.test";
 	const fixture = makeFixture({
-		files: { [moduleId]: "// perf gate is off\nexport {};\n" },
-		modules: [mod(moduleId)],
+		files: { [moduleID]: "// perf gate is off\nexport {};\n" },
+		modules: [mod(moduleID)],
 	});
 	t.after(() => fixture.cleanup());
 

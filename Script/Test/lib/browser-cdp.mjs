@@ -14,10 +14,10 @@
  *   target with Node's built-in WebSocket (no Playwright dependency), and
  *   returns a session `{ pid, port, send(method, params, timeoutMs),
  *   close() }`.
- * - `runModuleInBrowser(session, baseUrl, moduleId, runnerOptions, opts)`:
+ * - `runModuleInBrowser(session, baseURL, moduleID, runnerOptions, opts)`:
  *   navigates a fresh harness page (`/vs/land-test/harness.html?run=<nonce>`)
  *   so Mocha/module state is clean, waits for `__LAND_TEST_RUN__`, evaluates
- *   `__LAND_TEST_RUN__(moduleId, runnerOptions)` with `awaitPromise`, and
+ *   `__LAND_TEST_RUN__(moduleID, runnerOptions)` with `awaitPromise`, and
  *   returns the harness report object. Throws only for host/navigation
  *   errors; test failures are inside the report.
  *
@@ -213,7 +213,7 @@ export function findBrowser(options = {}) {
  * @param {string} port
  * @returns {Promise<any>}
  */
-async function fetchJson(url) {
+async function fetchJSON(url) {
 	const response = await fetch(url);
 
 	if (!response.ok) {
@@ -232,7 +232,7 @@ class CdpConnection {
 	 */
 	constructor(url) {
 		this.url = url;
-		this.nextId = 1;
+		this.nextID = 1;
 		/** @type {Map<number, { resolve: (value: any) => void, reject: (error: Error) => void, timer: NodeJS.Timeout }>} */
 		this.pending = new Map();
 		this.closed = false;
@@ -358,7 +358,7 @@ class CdpConnection {
 			);
 		}
 
-		const id = this.nextId++;
+		const id = this.nextID++;
 
 		return new Promise((resolve, reject) => {
 			const timer = setTimeout(() => {
@@ -510,8 +510,8 @@ export async function launchHeadlessBrowser(options) {
 		}
 
 		try {
-			await fetchJson(`http://127.0.0.1:${port}/json/version`);
-			const targets = await fetchJson(
+			await fetchJSON(`http://127.0.0.1:${port}/json/version`);
+			const targets = await fetchJSON(
 				`http://127.0.0.1:${port}/json/list`,
 			);
 			page = targets.find(
@@ -682,29 +682,29 @@ export async function navigateHarness(session, url, timeoutMs = 15000) {
  * Run one module in a fresh harness page and return its raw report.
  *
  * @param {Awaited<ReturnType<typeof launchHeadlessBrowser>>} session
- * @param {string} baseUrl
- * @param {string} moduleId
+ * @param {string} baseURL
+ * @param {string} moduleID
  * @param {Record<string, unknown>} runnerOptions
  * @param {{ runTimeout?: number, loadTimeout?: number }} [options]
  * @returns {Promise<Record<string, any>>}
  */
 export async function runModuleInBrowser(
 	session,
-	baseUrl,
-	moduleId,
+	baseURL,
+	moduleID,
 	runnerOptions = {},
 	options = {},
 ) {
 	const runTimeout = Math.max(1000, Number(options.runTimeout) || 60000);
 	const loadTimeout = Math.max(1000, Number(options.loadTimeout) || 15000);
 	const nonce = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
-	const url = new URL("/vs/land-test/harness.html", baseUrl);
+	const url = new URL("/vs/land-test/harness.html", baseURL);
 
 	url.searchParams.set("run", nonce);
 
 	await navigateHarness(session, url.href, loadTimeout);
 
-	const expression = `globalThis.__LAND_TEST_RUN__(${JSON.stringify(moduleId)}, ${JSON.stringify(runnerOptions)})`;
+	const expression = `globalThis.__LAND_TEST_RUN__(${JSON.stringify(moduleID)}, ${JSON.stringify(runnerOptions)})`;
 
 	/** @type {any} */
 	let response;
@@ -750,7 +750,7 @@ export async function runModuleInBrowser(
 			"unknown exception";
 
 		throw new Error(
-			`harness threw while running ${moduleId}: ${description}`,
+			`harness threw while running ${moduleID}: ${description}`,
 		);
 	}
 
@@ -758,7 +758,7 @@ export async function runModuleInBrowser(
 
 	if (!value || typeof value !== "object") {
 		throw new Error(
-			`harness returned no report for ${moduleId} (result type ${response.result?.type ?? "unknown"})`,
+			`harness returned no report for ${moduleID} (result type ${response.result?.type ?? "unknown"})`,
 		);
 	}
 

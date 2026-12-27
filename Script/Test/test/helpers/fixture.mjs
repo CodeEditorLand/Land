@@ -24,7 +24,7 @@ export const RUNNER = path.join(REPO_ROOT, "Script", "Test", "run.mjs");
  *   manifest?: Record<string, unknown>,
  *   manifestText?: string,
  *   schema?: number,
- *   packageJson?: Record<string, unknown>,
+ *   packageJSON?: Record<string, unknown>,
  *   sourceAssets?: Record<string, string>,
  * }} [options]
  */
@@ -42,7 +42,7 @@ export function makeFixture(options = {}) {
 				version: "1.0.0",
 				type: "module",
 				private: true,
-				...options.packageJson,
+				...options.packageJSON,
 			},
 			null,
 			2,
@@ -50,8 +50,8 @@ export function makeFixture(options = {}) {
 		"utf8",
 	);
 
-	for (const [moduleId, source] of Object.entries(options.files ?? {})) {
-		const relative = moduleId
+	for (const [moduleID, source] of Object.entries(options.files ?? {})) {
+		const relative = moduleID
 			.replace(/^vs\//, "")
 			.replace(/\.(?:js|ts)$/, "");
 		const file = path.join(vsDir, ...relative.split("/")) + ".js";

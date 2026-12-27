@@ -312,7 +312,7 @@ function legacyResult(options = {}) {
  *   browser?: string | null,
  *   replHost?: string,
  *   replPort?: number,
- *   bridgeUrl?: string,
+ *   bridgeURL?: string,
  *   harnessDir?: string,
  *   stageHarness?: boolean,
  *   repoRoot?: string,
@@ -362,7 +362,7 @@ async function runBrowserLaneAsync(options) {
 		mode,
 		browser = null,
 		replHost = "127.0.0.1",
-		bridgeUrl = env.LAND_TEST_BRIDGE_URL ?? DEFAULT_BRIDGE_URL,
+		bridgeURL = env.LAND_TEST_BRIDGE_URL ?? DEFAULT_BRIDGE_URL,
 		harnessDir,
 		stageHarness: stage = false,
 		repoRoot = REPO_ROOT,
@@ -897,7 +897,7 @@ async function runBrowserLaneAsync(options) {
 					host: replHost,
 					port,
 				});
-				await loadBridge(client, bridgeUrl);
+				await loadBridge(client, bridgeURL);
 			} catch (error) {
 				const message = describeError(error).message;
 
@@ -1068,14 +1068,14 @@ Options:
 Environment: LAND_TEST_BROWSER_MODE, LAND_TEST_BROWSER, LAND_REPL_PORT, LAND_TEST_BRIDGE_URL.
 Exit codes: 0 ok; 1 test/run failure; 2 usage/manifest error; 3 legacy no-out invocation.`;
 
-class CliUsageError extends Error {}
+class CLIUsageError extends Error {}
 
 /**
  * @param {string[]} argv
  */
-function parseCliArgs(argv) {
+function parseCLIArgs(argv) {
 	const args = {
-		bridgeUrl: undefined,
+		bridgeURL: undefined,
 		browser: undefined,
 		grep: undefined,
 		harnessDir: undefined,
@@ -1105,7 +1105,7 @@ function parseCliArgs(argv) {
 		["--reporter", "reporter"],
 		["--browser", "browser"],
 		["--port", "port"],
-		["--bridge-url", "bridgeUrl"],
+		["--bridge-url", "bridgeURL"],
 		["--harness", "harnessDir"],
 		["--repl-host", "replHost"],
 	]);
@@ -1129,7 +1129,7 @@ function parseCliArgs(argv) {
 		}
 
 		if (arg === "--") {
-			throw new CliUsageError(
+			throw new CLIUsageError(
 				"positional arguments are not supported; use --out, --module and --grep",
 			);
 		}
@@ -1149,12 +1149,12 @@ function parseCliArgs(argv) {
 		const key = values.get(name);
 
 		if (!key) {
-			throw new CliUsageError(`unknown option ${name}`);
+			throw new CLIUsageError(`unknown option ${name}`);
 		}
 
 		if (value === undefined) {
 			if (index + 1 >= argv.length) {
-				throw new CliUsageError(`option ${name} requires a value`);
+				throw new CLIUsageError(`option ${name} requires a value`);
 			}
 
 			value = argv[++index];
@@ -1174,7 +1174,7 @@ async function main() {
 	let args;
 
 	try {
-		args = parseCliArgs(process.argv.slice(2));
+		args = parseCLIArgs(process.argv.slice(2));
 	} catch (error) {
 		console.error(`land-test[browser]: ${error.message}`);
 		console.error(USAGE);
@@ -1237,7 +1237,7 @@ async function main() {
 
 	try {
 		result = await runBrowserLane({
-			bridgeUrl: args.bridgeUrl,
+			bridgeURL: args.bridgeURL,
 			browser: args.browser ?? null,
 			cwd: process.cwd(),
 			grep: args.grep ?? null,

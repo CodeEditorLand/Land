@@ -426,7 +426,7 @@ export function mergeShardReports(reports, options = {}) {
 	delete merged.shards;
 
 	/** @type {Map<string, Record<string, any>>} */
-	const byId = new Map();
+	const byID = new Map();
 	/** @type {string[]} */
 	const order = [];
 	/** @type {Array<Record<string, any>>} */
@@ -443,19 +443,19 @@ export function mergeShardReports(reports, options = {}) {
 				continue;
 			}
 
-			const existing = byId.get(record.module);
+			const existing = byID.get(record.module);
 
 			if (existing) {
-				byId.set(record.module, preferModuleRecord(existing, record));
+				byID.set(record.module, preferModuleRecord(existing, record));
 			} else {
-				byId.set(record.module, record);
+				byID.set(record.module, record);
 				order.push(record.module);
 			}
 		}
 	}
 
 	merged.modules = [
-		...order.map((moduleId) => byId.get(moduleId)),
+		...order.map((moduleID) => byID.get(moduleID)),
 		...anonymous,
 	];
 

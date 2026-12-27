@@ -24,10 +24,10 @@ function writeFile(root, relative, contents) {
 }
 
 /**
- * @param {string} moduleId
+ * @param {string} moduleID
  */
-function mod(moduleId) {
-	return { module: moduleId, layer: "common", kind: "test" };
+function mod(moduleID) {
+	return { module: moduleID, layer: "common", kind: "test" };
 }
 
 test("node lane: each module runs with cwd at the prepared fixture root and cwd is restored after pass, failure, and load error", async (t) => {
@@ -78,10 +78,10 @@ suite("fixture cwd failure", () => {
 	// The fixture root exposes the staged repo-root resources/ directory.
 	writeFile(fixture.root, "resources/server/cwd-marker.txt", "marker\n");
 
-	const originalCwd = process.cwd();
+	const originalCWD = process.cwd();
 
 	const passResult = await runNodeLane({
-		cwd: originalCwd,
+		cwd: originalCWD,
 		grep: null,
 		includeTests: false,
 		modules: ["vs/base/test/common/cwdPass.test"],
@@ -99,10 +99,10 @@ suite("fixture cwd failure", () => {
 			JSON.stringify(passResult.report.modules[0]?.failures),
 	);
 	assert.equal(passResult.report.totals.passed, 1);
-	assert.equal(process.cwd(), originalCwd, "cwd must be restored after a passing module");
+	assert.equal(process.cwd(), originalCWD, "cwd must be restored after a passing module");
 
 	const failResult = await runNodeLane({
-		cwd: originalCwd,
+		cwd: originalCWD,
 		grep: null,
 		includeTests: false,
 		modules: ["vs/base/test/common/cwdFail.test"],
@@ -115,10 +115,10 @@ suite("fixture cwd failure", () => {
 
 	assert.equal(failResult.exitCode, 1);
 	assert.equal(failResult.report.totals.failed, 1);
-	assert.equal(process.cwd(), originalCwd, "cwd must be restored after a failing module");
+	assert.equal(process.cwd(), originalCWD, "cwd must be restored after a failing module");
 
 	const loadResult = await runNodeLane({
-		cwd: originalCwd,
+		cwd: originalCWD,
 		grep: null,
 		includeTests: false,
 		modules: ["vs/base/test/common/cwdLoadError.test"],
@@ -132,11 +132,11 @@ suite("fixture cwd failure", () => {
 	assert.equal(loadResult.exitCode, 1);
 	assert.equal(loadResult.report.totals.errorModules, 1);
 	assert.match(loadResult.report.modules[0].failures[0].message, /cwd load boom at .*land-test-root-/);
-	assert.equal(process.cwd(), originalCwd, "cwd must be restored after a module load error");
+	assert.equal(process.cwd(), originalCWD, "cwd must be restored after a module load error");
 });
 
 test("withWorkingDirectory restores the previous cwd when the callback throws", async () => {
-	const originalCwd = process.cwd();
+	const originalCWD = process.cwd();
 	const target = fs.mkdtempSync(path.join(os.tmpdir(), "land-test-cwd-"));
 
 	try {
@@ -147,7 +147,7 @@ test("withWorkingDirectory restores the previous cwd when the callback throws", 
 			}),
 			/callback boom/,
 		);
-		assert.equal(process.cwd(), originalCwd);
+		assert.equal(process.cwd(), originalCWD);
 	} finally {
 		fs.rmSync(target, { force: true, recursive: true });
 	}

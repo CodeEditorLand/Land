@@ -14,9 +14,9 @@
  *   awaited value. DebugREPL compiles expressions with an async function
  *   constructor and awaits them, so `import(...).then(...)` and
  *   `__LAND_TEST__.run(...)` both resolve to their values.
- * - `loadBridge(client, bridgeUrl)`: imports the staged `bridge.js` into the
+ * - `loadBridge(client, bridgeURL)`: imports the staged `bridge.js` into the
  *   live workbench page and checks it exposes `run`.
- * - `runModuleViaRepl(client, moduleId, runnerOptions, { runTimeout })`: runs
+ * - `runModuleViaRepl(client, moduleID, runnerOptions, { runTimeout })`: runs
  *   one module through `__LAND_TEST__.run` and returns the raw host report.
  *
  * ## Limits
@@ -297,16 +297,16 @@ export async function evalInWebView(client, js, timeoutMs = 15000) {
  * Import the staged bridge into the workbench main world.
  *
  * @param {ReplClient} client
- * @param {string} bridgeUrl
+ * @param {string} bridgeURL
  * @returns {Promise<void>}
  */
-export async function loadBridge(client, bridgeUrl) {
-	const js = `import(${JSON.stringify(bridgeUrl)}).then((m) => typeof m.run)`;
+export async function loadBridge(client, bridgeURL) {
+	const js = `import(${JSON.stringify(bridgeURL)}).then((m) => typeof m.run)`;
 	const value = await evalInWebView(client, js, 15000);
 
 	if (value !== "function") {
 		throw new Error(
-			`bridge did not load from ${bridgeUrl} (got ${JSON.stringify(value)}; is vs/land-test staged in the running package?)`,
+			`bridge did not load from ${bridgeURL} (got ${JSON.stringify(value)}; is vs/land-test staged in the running package?)`,
 		);
 	}
 }
@@ -315,24 +315,24 @@ export async function loadBridge(client, bridgeUrl) {
  * Run one module through the workbench bridge.
  *
  * @param {ReplClient} client
- * @param {string} moduleId
+ * @param {string} moduleID
  * @param {Record<string, unknown>} runnerOptions
  * @param {{ runTimeout?: number }} [options]
  * @returns {Promise<Record<string, any>>}
  */
 export async function runModuleViaRepl(
 	client,
-	moduleId,
+	moduleID,
 	runnerOptions = {},
 	options = {},
 ) {
 	const runTimeout = Math.max(1000, Number(options.runTimeout) || 60000);
-	const js = `globalThis.__LAND_TEST__.run(${JSON.stringify(moduleId)}, ${JSON.stringify(runnerOptions)})`;
+	const js = `globalThis.__LAND_TEST__.run(${JSON.stringify(moduleID)}, ${JSON.stringify(runnerOptions)})`;
 	const value = await evalInWebView(client, js, runTimeout + 15000);
 
 	if (!value || typeof value !== "object") {
 		throw new Error(
-			`workbench bridge returned no report for ${moduleId} (got ${JSON.stringify(value)})`,
+			`workbench bridge returned no report for ${moduleID} (got ${JSON.stringify(value)})`,
 		);
 	}
 
