@@ -9,7 +9,7 @@
 //!
 //! ## Limits
 //!
-//! - Ids are caller-defined strings; the substrate assigns no meaning to them.
+//! - IDs are caller-defined strings; the substrate assigns no meaning to them.
 //! - Two capabilities are equal only when their ids are byte-identical.
 
 #[path = "Capability/As_Str.rs"]

@@ -30,7 +30,7 @@ use std::{
 
 use ::Reactor::{
 	Actor::{Outbox, Proactor, ProactorHandle, Reactor, ReactorHandle},
-	ChildId,
+	ChildID,
 	ChildOutcome,
 	RestartPolicy,
 	Supervisor,
@@ -496,7 +496,7 @@ async fn Supervises_Reactor_And_Proactor_Tasks() {
 
 	let (events_tx, mut events_rx) = tokio::sync::mpsc::unbounded_channel();
 
-	let (handle, child):(ReactorHandle<u32>, ChildId) = supervisor
+	let (handle, child):(ReactorHandle<u32>, ChildID) = supervisor
 		.spawn_reactor(Echo, 8, move |event:u32| {
 			let _ = events_tx.send(event);
 		});
@@ -521,7 +521,7 @@ async fn Supervises_Reactor_And_Proactor_Tasks() {
 
 	let (events_tx, mut events_rx) = tokio::sync::mpsc::unbounded_channel();
 
-	let (handle, child):(ProactorHandle<u32>, ChildId) = supervisor
+	let (handle, child):(ProactorHandle<u32>, ChildID) = supervisor
 		.spawn_proactor(Forward, 8, move |event:u32| {
 			let _ = events_tx.send(event);
 		});
@@ -545,7 +545,7 @@ async fn Supervises_Reactor_And_Proactor_Tasks() {
 	assert!(supervisor.is_empty());
 
 	// Aborting a supervised actor cancels its runner task.
-	let (handle, child):(ReactorHandle<u32>, ChildId) =
+	let (handle, child):(ReactorHandle<u32>, ChildID) =
 		supervisor.spawn_reactor(Echo, 8, |_event:u32| {});
 
 	assert!(supervisor.abort(child));

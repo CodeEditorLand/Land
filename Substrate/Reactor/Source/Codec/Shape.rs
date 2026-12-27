@@ -6,7 +6,7 @@
 //!   shape; it is total and never panics.
 //! - `Shape::Validate` / `Validate_At` validate a JSON value against the shape
 //!   and report a `CodecError` with the path where the value failed.
-//! - `Shape::Describe` (and `Display`) renders stable text; `Accepts_Json` is
+//! - `Shape::Describe` (and `Display`) renders stable text; `Accepts_JSON` is
 //!   the boolean form of `Validate`.
 //! - `Unknown_Count`, `Named_Ref_Count` and `Named_Refs` summarize how much of
 //!   a shape is opaque metadata rather than a structural predicate.
@@ -137,7 +137,7 @@ impl Shape {
 	}
 
 	/// Whether the value passes validation.
-	pub fn Accepts_Json(&self, Value:&Value) -> bool {
+	pub fn Accepts_JSON(&self, Value:&Value) -> bool {
 		self.Validate(Value).is_ok()
 	}
 

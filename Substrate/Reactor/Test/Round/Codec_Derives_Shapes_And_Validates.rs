@@ -223,9 +223,9 @@ fn Parse_Arrays_Tuples_And_Generics() {
 
 		assert_eq!(Parsed, Named(Text), "type: {Text:?}");
 
-		assert!(Parsed.Accepts_Json(&json!(null)));
+		assert!(Parsed.Accepts_JSON(&json!(null)));
 
-		assert!(Parsed.Accepts_Json(&json!({"any": [1, 2, 3]})));
+		assert!(Parsed.Accepts_JSON(&json!({"any": [1, 2, 3]})));
 	}
 
 	// Empty and labeled tuples.
@@ -539,9 +539,9 @@ fn Parse_Functions_And_Named_References() {
 
 		assert_eq!(Parsed, Named(Text), "type: {Text:?}");
 
-		assert!(Parsed.Accepts_Json(&json!(123)));
+		assert!(Parsed.Accepts_JSON(&json!(123)));
 
-		assert!(Parsed.Accepts_Json(&json!({"any": true})));
+		assert!(Parsed.Accepts_JSON(&json!({"any": true})));
 	}
 }
 
@@ -1058,7 +1058,7 @@ fn Validate_Objects_And_Records() {
 }
 
 #[test]
-fn Validate_Metadata_Only_Shapes_Accept_Any_Json() {
+fn Validate_Metadata_Only_Shapes_Accept_Any_JSON() {
 	let Permissive = [
 		Shape::Any,
 		Shape::Unknown,
@@ -1090,7 +1090,7 @@ fn Validate_Metadata_Only_Shapes_Accept_Any_Json() {
 				"shape {Shape} rejected {Value}"
 			);
 
-			assert!(Shape.Accepts_Json(Value));
+			assert!(Shape.Accepts_JSON(Value));
 		}
 	}
 
@@ -1146,11 +1146,11 @@ fn Validate_At_Prefixes_Paths_And_Errors_Are_Deterministic() {
 		"at $: expected string, got 1: expected string"
 	);
 
-	// `Accepts_Json` is the boolean form of `Validate`.
+	// `Accepts_JSON` is the boolean form of `Validate`.
 	for Value in
 		[json!(null), json!({"name": "a"}), json!({"name": 1}), json!({})]
 	{
-		assert_eq!(Shape.Accepts_Json(&Value), Shape.Validate(&Value).is_ok());
+		assert_eq!(Shape.Accepts_JSON(&Value), Shape.Validate(&Value).is_ok());
 	}
 
 	// Long strings are truncated in the `actual` description.
@@ -1394,9 +1394,9 @@ fn Parse_Decodes_Unicode_And_Hex_Escapes() {
 
 	assert_eq!(Round_Trip("\"\\u{1}\\u{7F}\""), Control);
 
-	assert!(Control.Accepts_Json(&json!("\u{0001}\u{007F}")));
+	assert!(Control.Accepts_JSON(&json!("\u{0001}\u{007F}")));
 
-	assert!(!Control.Accepts_Json(&json!("\u{0001}")));
+	assert!(!Control.Accepts_JSON(&json!("\u{0001}")));
 
 	// Invalid escapes degrade to Unknown instead of panicking.
 	for Text in [
@@ -1443,17 +1443,17 @@ fn Parse_Extended_Numeric_Literals_And_Numeric_Field_Names() {
 
 		assert_eq!(Parsed, Num(Text), "text: {Text:?}");
 
-		assert!(Parsed.Accepts_Json(&json!(Value)), "text: {Text:?}");
+		assert!(Parsed.Accepts_JSON(&json!(Value)), "text: {Text:?}");
 
 		assert_eq!(Round_Trip(Text), Num(Text), "text: {Text:?}");
 	}
 
 	// Numeric equality ignores the literal spelling.
-	assert!(Num("0x10").Accepts_Json(&json!(16.0)));
+	assert!(Num("0x10").Accepts_JSON(&json!(16.0)));
 
-	assert!(!Num("0x10").Accepts_Json(&json!(17)));
+	assert!(!Num("0x10").Accepts_JSON(&json!(17)));
 
-	assert!(!Num("1_000").Accepts_Json(&json!("1000")));
+	assert!(!Num("1_000").Accepts_JSON(&json!("1000")));
 
 	// Malformed separators and radix digits are not numeric literals.
 	for Text in [
@@ -1485,11 +1485,11 @@ fn Parse_Extended_Numeric_Literals_And_Numeric_Field_Names() {
 
 	assert!(
 		Numeric_Fields
-			.Accepts_Json(&json!({ "0": "x", "0x10": 4, "1.5": true }))
+			.Accepts_JSON(&json!({ "0": "x", "0x10": 4, "1.5": true }))
 	);
 
 	// The optional numeric field may be absent, but the required one may not.
-	assert!(Numeric_Fields.Accepts_Json(&json!({ "0": "x", "1.5": true })));
+	assert!(Numeric_Fields.Accepts_JSON(&json!({ "0": "x", "1.5": true })));
 
 	assert!(
 		Numeric_Fields.Validate(&json!({ "0x10": 4, "1.5": true })).is_err()

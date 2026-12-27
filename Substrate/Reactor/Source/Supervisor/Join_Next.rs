@@ -5,7 +5,7 @@
 //! - `join_next()` MUST await the next finished child and return its terminal
 //!   `ChildExit`, or `None` when no child remains.
 //! - When a restartable child panics and restarts remain, `join_next()` MUST
-//!   invoke its factory, spawn the replacement under the same `ChildId`, and
+//!   invoke its factory, spawn the replacement under the same `ChildID`, and
 //!   keep waiting for a terminal exit instead of reporting the restart.
 //! - A panicking factory during a restart MUST be reported as a terminal
 //!   `ChildOutcome::Panicked` with the restarts already spent; it MUST NOT

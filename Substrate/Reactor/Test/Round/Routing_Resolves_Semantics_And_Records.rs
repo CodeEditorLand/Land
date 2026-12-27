@@ -18,7 +18,7 @@ use Reactor::{
 	},
 };
 
-fn Cap(Id:&'static str) -> Capability { Capability::new(Id) }
+fn Cap(ID:&'static str) -> Capability { Capability::new(ID) }
 
 #[test]
 fn Fn() {

@@ -21,7 +21,7 @@
 //!   would need a fresh state factory and is left to the caller.
 //! - Requires a Tokio runtime context; panics otherwise.
 
-use super::ChildId;
+use super::ChildID;
 
 impl super::Supervisor<()> {
 	/// Spawn an `Actor::Reactor` runner as a supervised child.
@@ -33,7 +33,7 @@ impl super::Supervisor<()> {
 		capacity:usize,
 
 		sink:S,
-	) -> (crate::Actor::ReactorHandle<R::Command>, ChildId)
+	) -> (crate::Actor::ReactorHandle<R::Command>, ChildID)
 	where
 		R: crate::Actor::Reactor,
 		S: FnMut(R::Event) + Send + 'static, {
@@ -52,7 +52,7 @@ impl super::Supervisor<()> {
 		capacity:usize,
 
 		sink:S,
-	) -> (crate::Actor::ProactorHandle<P::Completion>, ChildId)
+	) -> (crate::Actor::ProactorHandle<P::Completion>, ChildID)
 	where
 		P: crate::Actor::Proactor,
 		S: FnMut(P::Event) + Send + 'static, {

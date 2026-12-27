@@ -45,7 +45,7 @@ fn Param_Of(Name:&str, Type:&str, Optional:bool, Rest:bool) -> Param {
 
 /// A descriptor skeleton with a conservative request contract and no signature.
 fn Base(
-	Id:&str,
+	ID:&str,
 
 	Plane:Plane,
 
@@ -56,7 +56,7 @@ fn Base(
 	Name:&str,
 ) -> Descriptor {
 	Descriptor {
-		id:Id.to_string(),
+		id:ID.to_string(),
 
 		plane:Plane,
 
@@ -466,7 +466,7 @@ fn Schema_Sorts_Dedups_Filters_And_Summarizes() {
 	let Thenable_Signature = Signature::Parse("read(): Thenable<string>");
 
 	let mut First_A =
-		Base("a", Plane::RendererExtHost, Mechanism::VscodeApi, "ns", "a");
+		Base("a", Plane::RendererExtHost, Mechanism::VSCodeAPI, "ns", "a");
 
 	First_A.signature = Some(Event_Signature);
 
@@ -479,7 +479,7 @@ fn Schema_Sorts_Dedups_Filters_And_Summarizes() {
 	Duplicate_A.contract = Unknown_Contract();
 
 	let mut B =
-		Base("b", Plane::RendererExtHost, Mechanism::VscodeApi, "ns", "b");
+		Base("b", Plane::RendererExtHost, Mechanism::VSCodeAPI, "ns", "b");
 
 	B.signature = Some(Thenable_Signature);
 
@@ -498,10 +498,10 @@ fn Schema_Sorts_Dedups_Filters_And_Summarizes() {
 
 	assert!(!Built.is_empty());
 
-	let Ids:Vec<&str> =
+	let IDs:Vec<&str> =
 		Built.iter().map(|Descriptor| Descriptor.id.as_str()).collect();
 
-	assert_eq!(Ids, vec!["a", "b", "c"]);
+	assert_eq!(IDs, vec!["a", "b", "c"]);
 
 	// The first descriptor for a duplicate id is kept.
 	assert_eq!(Built.find("a"), Some(&First_A));
@@ -514,41 +514,41 @@ fn Schema_Sorts_Dedups_Filters_And_Summarizes() {
 
 	assert_eq!(Built.find("").is_none(), true);
 
-	let Plane_Ids = |Plane:Plane| -> Vec<String> {
+	let Plane_IDs = |Plane:Plane| -> Vec<String> {
 		Built.by_plane(Plane).map(|Descriptor| Descriptor.id.clone()).collect()
 	};
 
-	assert_eq!(Plane_Ids(Plane::RendererExtHost), vec!["a", "b"]);
+	assert_eq!(Plane_IDs(Plane::RendererExtHost), vec!["a", "b"]);
 
-	assert_eq!(Plane_Ids(Plane::Wind), vec!["c"]);
+	assert_eq!(Plane_IDs(Plane::Wind), vec!["c"]);
 
-	assert_eq!(Plane_Ids(Plane::State).len(), 0);
+	assert_eq!(Plane_IDs(Plane::State).len(), 0);
 
-	let Mechanism_Ids = |Mechanism:Mechanism| -> Vec<String> {
+	let Mechanism_IDs = |Mechanism:Mechanism| -> Vec<String> {
 		Built
 			.by_mechanism(Mechanism)
 			.map(|Descriptor| Descriptor.id.clone())
 			.collect()
 	};
 
-	assert_eq!(Mechanism_Ids(Mechanism::VscodeApi), vec!["a", "b"]);
+	assert_eq!(Mechanism_IDs(Mechanism::VSCodeAPI), vec!["a", "b"]);
 
-	assert_eq!(Mechanism_Ids(Mechanism::Descriptor), vec!["c"]);
+	assert_eq!(Mechanism_IDs(Mechanism::Descriptor), vec!["c"]);
 
-	assert_eq!(Mechanism_Ids(Mechanism::EffectClaim).len(), 0);
+	assert_eq!(Mechanism_IDs(Mechanism::EffectClaim).len(), 0);
 
-	let Namespace_Ids = |Namespace:&str| -> Vec<String> {
+	let Namespace_IDs = |Namespace:&str| -> Vec<String> {
 		Built
 			.by_namespace(Namespace)
 			.map(|Descriptor| Descriptor.id.clone())
 			.collect()
 	};
 
-	assert_eq!(Namespace_Ids("ns"), vec!["a", "b"]);
+	assert_eq!(Namespace_IDs("ns"), vec!["a", "b"]);
 
-	assert_eq!(Namespace_Ids("file"), vec!["c"]);
+	assert_eq!(Namespace_IDs("file"), vec!["c"]);
 
-	assert_eq!(Namespace_Ids("kept-out").len(), 0);
+	assert_eq!(Namespace_IDs("kept-out").len(), 0);
 
 	let Summary = Built.summary();
 
@@ -561,10 +561,10 @@ fn Schema_Sorts_Dedups_Filters_And_Summarizes() {
 	assert_eq!(
 		Summary.by_plane,
 		vec![
-			(Plane::VscodeApi, 0),
+			(Plane::VSCodeAPI, 0),
 			(Plane::RendererMain, 0),
 			(Plane::RendererExtHost, 2),
-			(Plane::ExtHostRpc, 0),
+			(Plane::ExtHostRPC, 0),
 			(Plane::Wind, 1),
 			(Plane::Contribution, 0),
 			(Plane::State, 0),
@@ -575,10 +575,10 @@ fn Schema_Sorts_Dedups_Filters_And_Summarizes() {
 	assert_eq!(
 		Summary.by_mechanism,
 		vec![
-			(Mechanism::VscodeApi, 2),
+			(Mechanism::VSCodeAPI, 2),
 			(Mechanism::ChannelCall, 0),
 			(Mechanism::ChannelEvent, 0),
-			(Mechanism::ExtHostRpc, 0),
+			(Mechanism::ExtHostRPC, 0),
 			(Mechanism::Command, 0),
 			(Mechanism::Contribution, 0),
 			(Mechanism::EffectClaim, 0),
@@ -670,10 +670,10 @@ fn Plane_And_Mechanism_Labels_Round_Trip() {
 	assert_eq!(
 		Plane_Labels,
 		vec![
-			"VscodeApi",
+			"VSCodeAPI",
 			"RendererMain",
 			"RendererExtHost",
-			"ExtHostRpc",
+			"ExtHostRPC",
 			"Wind",
 			"Contribution",
 			"State",
@@ -687,7 +687,7 @@ fn Plane_And_Mechanism_Labels_Round_Trip() {
 
 	assert_eq!(Plane::From_Label("renderer-ext-host"), Plane::RendererExtHost);
 
-	assert_eq!(Plane::From_Label("vscode-api"), Plane::VscodeApi);
+	assert_eq!(Plane::From_Label("vscode-api"), Plane::VSCodeAPI);
 
 	assert_eq!(Plane::From_Label("bogus"), Plane::Unknown);
 
@@ -702,10 +702,10 @@ fn Plane_And_Mechanism_Labels_Round_Trip() {
 	assert_eq!(
 		Mechanism_Labels,
 		vec![
-			"VscodeApi",
+			"VSCodeAPI",
 			"ChannelCall",
 			"ChannelEvent",
-			"ExtHostRpc",
+			"ExtHostRPC",
 			"Command",
 			"Contribution",
 			"EffectClaim",
@@ -718,13 +718,13 @@ fn Plane_And_Mechanism_Labels_Round_Trip() {
 		assert_eq!(Mechanism::From_Label(Mechanism.as_str()), Mechanism);
 	}
 
-	assert_eq!(Mechanism::From_Label("vscode-api"), Mechanism::VscodeApi);
+	assert_eq!(Mechanism::From_Label("vscode-api"), Mechanism::VSCodeAPI);
 
 	assert_eq!(Mechanism::From_Label("channel-call"), Mechanism::ChannelCall);
 
 	assert_eq!(Mechanism::From_Label("channel-event"), Mechanism::ChannelEvent);
 
-	assert_eq!(Mechanism::From_Label("ext-host-rpc"), Mechanism::ExtHostRpc);
+	assert_eq!(Mechanism::From_Label("ext-host-rpc"), Mechanism::ExtHostRPC);
 
 	assert_eq!(Mechanism::From_Label("command"), Mechanism::Command);
 

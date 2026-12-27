@@ -17,7 +17,7 @@
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Plane {
 	/// The embedded `vscode.d.ts` API surface.
-	VscodeApi,
+	VSCodeAPI,
 
 	/// Main-thread renderer surfaces.
 	RendererMain,
@@ -26,7 +26,7 @@ pub enum Plane {
 	RendererExtHost,
 
 	/// Extension-host RPC surfaces.
-	ExtHostRpc,
+	ExtHostRPC,
 
 	/// Wind IPC command surfaces.
 	Wind,
@@ -44,10 +44,10 @@ pub enum Plane {
 impl Plane {
 	/// Every plane in declaration order.
 	pub const ALL:[Plane; 8] = [
-		Self::VscodeApi,
+		Self::VSCodeAPI,
 		Self::RendererMain,
 		Self::RendererExtHost,
-		Self::ExtHostRpc,
+		Self::ExtHostRPC,
 		Self::Wind,
 		Self::Contribution,
 		Self::State,
@@ -57,13 +57,13 @@ impl Plane {
 	/// Stable label for reports and diagnostics.
 	pub const fn as_str(self) -> &'static str {
 		match self {
-			Self::VscodeApi => "VscodeApi",
+			Self::VSCodeAPI => "VSCodeAPI",
 
 			Self::RendererMain => "RendererMain",
 
 			Self::RendererExtHost => "RendererExtHost",
 
-			Self::ExtHostRpc => "ExtHostRpc",
+			Self::ExtHostRPC => "ExtHostRPC",
 
 			Self::Wind => "Wind",
 
@@ -78,13 +78,13 @@ impl Plane {
 	/// Map a report label or Rest fact label to a plane.
 	pub fn From_Label(Label:&str) -> Self {
 		match Label {
-			"VscodeApi" | "vscode-api" => Self::VscodeApi,
+			"VSCodeAPI" | "VscodeApi" | "vscode-api" => Self::VSCodeAPI,
 
 			"RendererMain" | "renderer-main" => Self::RendererMain,
 
 			"RendererExtHost" | "renderer-ext-host" => Self::RendererExtHost,
 
-			"ExtHostRpc" | "ext-host-rpc" => Self::ExtHostRpc,
+			"ExtHostRPC" | "ExtHostRpc" | "ext-host-rpc" => Self::ExtHostRPC,
 
 			"Wind" | "wind" => Self::Wind,
 

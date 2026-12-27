@@ -17,7 +17,7 @@
 //!   before the method yields, so callers never observe the gap.
 //! - `restarts` is cumulative for the supervisor's lifetime and never resets.
 
-use super::ChildId;
+use super::ChildID;
 
 impl<T> super::Supervisor<T> {
 	/// Number of child tasks still tracked by the set.
@@ -30,7 +30,7 @@ impl<T> super::Supervisor<T> {
 	pub fn restarts(&self) -> u64 { self.restarts_total }
 
 	/// Whether `child` is currently tracked by this supervisor.
-	pub fn contains(&self, child:ChildId) -> bool {
+	pub fn contains(&self, child:ChildID) -> bool {
 		self.handles.contains_key(&child)
 	}
 }

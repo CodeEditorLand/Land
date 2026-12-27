@@ -4,7 +4,7 @@
 //!
 //! - `Supervisor::new()` MUST build an empty supervisor that owns no tasks.
 //! - `spawn(future)` MUST spawn one child on the current Tokio runtime, assign
-//!   it a supervisor-local `ChildId`, and return that id.
+//!   it a supervisor-local `ChildID`, and return that id.
 //! - `spawn_restartable(factory, policy)` MUST spawn a child whose factory is
 //!   invoked again when the child task panics, up to `policy.max_restarts()`
 //!   restarts; a normal return, an abort and a cancelled task MUST NEVER be
@@ -62,10 +62,10 @@ mod ChildExit_Impl;
 
 pub use ChildExit_Impl::ChildExit;
 
-#[path = "Supervisor/ChildId.rs"]
-mod ChildId_Impl;
+#[path = "Supervisor/ChildID.rs"]
+mod ChildID_Impl;
 
-pub use ChildId_Impl::ChildId;
+pub use ChildID_Impl::ChildID;
 
 #[path = "Supervisor/ChildOutcome.rs"]
 mod ChildOutcome_Impl;
@@ -116,7 +116,7 @@ pub(super) type Factory<T> = Box<
 /// Bookkeeping for one tracked child, keyed by its current Tokio task id.
 pub(super) struct ChildRecord<T> {
 	/// Supervisor-local child id.
-	pub(super) id:ChildId,
+	pub(super) id:ChildID,
 
 	/// Restart factory for restartable children; `None` for plain children.
 	pub(super) factory:Option<Factory<T>>,
@@ -137,7 +137,7 @@ pub struct Supervisor<T> {
 	pub(super) children:BBTreeMap<Id, ChildRecord<T>>,
 
 	/// Current abort handles keyed by supervisor-local child id.
-	pub(super) handles:BBTreeMap<ChildId, AbortHandle>,
+	pub(super) handles:BBTreeMap<ChildID, AbortHandle>,
 
 	/// Next supervisor-local child id.
 	pub(super) next_id:u64,
@@ -153,7 +153,7 @@ impl<T> Supervisor<T> {
 
 		task_id:Id,
 
-		child:ChildId,
+		child:ChildID,
 
 		record:ChildRecord<T>,
 

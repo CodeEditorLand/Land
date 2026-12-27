@@ -20,14 +20,14 @@
 //!   on the task; its actual result is still reported when joined.
 //! - Aborted children are never restarted, even with restart budget left.
 
-use super::ChildId;
+use super::ChildID;
 
 impl<T> super::Supervisor<T>
 where
 	T: 'static,
 {
 	/// Request cancellation of the addressed tracked child.
-	pub fn abort(&mut self, child:ChildId) -> bool {
+	pub fn abort(&mut self, child:ChildID) -> bool {
 		match self.handles.get(&child) {
 			Some(handle) => {
 				handle.abort();

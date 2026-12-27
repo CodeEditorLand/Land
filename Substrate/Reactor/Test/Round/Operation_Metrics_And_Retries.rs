@@ -354,9 +354,9 @@ fn Retry_Policy_Clamps_And_Caller_Policy_Classifies_Errors() {
 }
 
 /// Adapter that plugs `Reactor::BestEffort` into the operation runtime.
-struct IoBestEffort(BestEffortRetryPolicy);
+struct IOBestEffort(BestEffortRetryPolicy);
 
-impl AttemptPolicy<Arc<std::io::Error>> for IoBestEffort {
+impl AttemptPolicy<Arc<std::io::Error>> for IOBestEffort {
 	fn max_attempts(&self) -> u32 { self.0.max_attempts() }
 
 	fn backoff(&self) -> Duration { self.0.backoff() }
@@ -376,14 +376,14 @@ impl AttemptPolicy<Arc<std::io::Error>> for IoBestEffort {
 fn BestEffort_Adapter_Plugs_Into_AttemptPolicy() {
 	runtime().block_on(async {
 		let Exponential =
-			IoBestEffort(BestEffortRetryPolicy::with_exponential_backoff(
+			IOBestEffort(BestEffortRetryPolicy::with_exponential_backoff(
 				4,
 				Duration::from_millis(5),
 				Duration::from_millis(15),
 			));
 
 		assert_eq!(
-			<IoBestEffort as AttemptPolicy<Arc<std::io::Error>>>::backoff_for_attempt(
+			<IOBestEffort as AttemptPolicy<Arc<std::io::Error>>>::backoff_for_attempt(
 				&Exponential,
 				2,
 			),
@@ -391,7 +391,7 @@ fn BestEffort_Adapter_Plugs_Into_AttemptPolicy() {
 		);
 
 		assert_eq!(
-			<IoBestEffort as AttemptPolicy<Arc<std::io::Error>>>::backoff_for_attempt(
+			<IOBestEffort as AttemptPolicy<Arc<std::io::Error>>>::backoff_for_attempt(
 				&Exponential,
 				3,
 			),
@@ -405,7 +405,7 @@ fn BestEffort_Adapter_Plugs_Into_AttemptPolicy() {
 
 		let counter = attempts.clone();
 
-		let policy = IoBestEffort(BestEffortRetryPolicy::with_backoff(
+		let policy = IOBestEffort(BestEffortRetryPolicy::with_backoff(
 			3,
 			Duration::from_millis(1),
 		));

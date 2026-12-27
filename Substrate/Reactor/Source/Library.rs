@@ -125,7 +125,7 @@ mod Supervisor_Impl;
 
 pub use Supervisor_Impl::{
 	ChildExit,
-	ChildId,
+	ChildID,
 	ChildOutcome,
 	RestartPolicy,
 	Supervisor,

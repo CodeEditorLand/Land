@@ -6,7 +6,7 @@
 //!   invoke it once for the first attempt, spawn that future as a child, and
 //!   register the factory and `policy.max_restarts()` for later panics.
 //! - When the child panics and restarts remain, the supervisor MUST invoke the
-//!   factory again and spawn the new future under the same `ChildId`.
+//!   factory again and spawn the new future under the same `ChildID`.
 //! - Normal completion, abort and cancellation MUST NOT invoke the factory
 //!   again.
 //!
@@ -21,7 +21,7 @@
 
 use std::{future::Future, pin::Pin};
 
-use super::{ChildId, Factory, RestartPolicy};
+use super::{ChildID, Factory, RestartPolicy};
 
 impl<T> super::Supervisor<T>
 where
@@ -34,7 +34,7 @@ where
 		mut factory:F,
 
 		policy:RestartPolicy,
-	) -> ChildId
+	) -> ChildID
 	where
 		F: FnMut() -> Fut + Send + 'static,
 		Fut: Future<Output = T> + Send + 'static, {

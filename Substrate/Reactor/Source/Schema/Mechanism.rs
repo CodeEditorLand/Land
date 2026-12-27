@@ -17,7 +17,7 @@
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Mechanism {
 	/// A `vscode.d.ts` API method or member.
-	VscodeApi,
+	VSCodeAPI,
 
 	/// A request/response channel call.
 	ChannelCall,
@@ -26,7 +26,7 @@ pub enum Mechanism {
 	ChannelEvent,
 
 	/// An extension-host RPC method, handler or gap row.
-	ExtHostRpc,
+	ExtHostRPC,
 
 	/// A registered command surface.
 	Command,
@@ -47,10 +47,10 @@ pub enum Mechanism {
 impl Mechanism {
 	/// Every mechanism in declaration order.
 	pub const ALL:[Mechanism; 9] = [
-		Self::VscodeApi,
+		Self::VSCodeAPI,
 		Self::ChannelCall,
 		Self::ChannelEvent,
-		Self::ExtHostRpc,
+		Self::ExtHostRPC,
 		Self::Command,
 		Self::Contribution,
 		Self::EffectClaim,
@@ -61,13 +61,13 @@ impl Mechanism {
 	/// Stable label for reports and diagnostics.
 	pub const fn as_str(self) -> &'static str {
 		match self {
-			Self::VscodeApi => "VscodeApi",
+			Self::VSCodeAPI => "VSCodeAPI",
 
 			Self::ChannelCall => "ChannelCall",
 
 			Self::ChannelEvent => "ChannelEvent",
 
-			Self::ExtHostRpc => "ExtHostRpc",
+			Self::ExtHostRPC => "ExtHostRPC",
 
 			Self::Command => "Command",
 
@@ -84,13 +84,13 @@ impl Mechanism {
 	/// Map a report label or Rest fact label to a mechanism.
 	pub fn From_Label(Label:&str) -> Self {
 		match Label {
-			"VscodeApi" | "vscode-api" => Self::VscodeApi,
+			"VSCodeAPI" | "VscodeApi" | "vscode-api" => Self::VSCodeAPI,
 
 			"ChannelCall" | "channel-call" => Self::ChannelCall,
 
 			"ChannelEvent" | "channel-event" => Self::ChannelEvent,
 
-			"ExtHostRpc" | "ext-host-rpc" => Self::ExtHostRpc,
+			"ExtHostRPC" | "ExtHostRpc" | "ext-host-rpc" => Self::ExtHostRPC,
 
 			"Command" | "command" => Self::Command,
 

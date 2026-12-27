@@ -49,9 +49,9 @@ impl Schema {
 	}
 
 	/// Look up one descriptor by exact id.
-	pub fn find(&self, Id:&str) -> Option<&Descriptor> {
+	pub fn find(&self, ID:&str) -> Option<&Descriptor> {
 		self.descriptors
-			.binary_search_by(|Descriptor| Descriptor.id.as_str().cmp(Id))
+			.binary_search_by(|Descriptor| Descriptor.id.as_str().cmp(ID))
 			.ok()
 			.map(|Index| &self.descriptors[Index])
 	}
