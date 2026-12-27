@@ -1,4 +1,4 @@
-//! # Hosted::Test::Behavior::Text::Ascii_Case_Prefix_And_Suffix_Ignore_Case
+//! # Hosted::Test::Behavior::Text::ASCII_Case_Prefix_And_Suffix_Ignore_Case
 
 #[test]
 fn Fn() {
@@ -24,6 +24,6 @@ fn Fn() {
 }
 
 use Hosted::Text::{
-	Ends_Ignore_Ascii_Case::Fn as Ends,
-	Starts_Ignore_Ascii_Case::Fn as Starts,
+	Ends_Ignore_ASCII_Case::Fn as Ends,
+	Starts_Ignore_ASCII_Case::Fn as Starts,
 };

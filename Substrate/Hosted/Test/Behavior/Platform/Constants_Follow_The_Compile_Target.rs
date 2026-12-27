@@ -2,7 +2,7 @@
 
 #[test]
 fn Fn() {
-	assert_eq!(Os, std::env::consts::OS);
+	assert_eq!(OS, std::env::consts::OS);
 	assert_eq!(Arch, std::env::consts::ARCH);
 	assert_eq!(Is_Windows, cfg!(windows));
 	assert_eq!(Is_MacOS, cfg!(target_os = "macos"));
@@ -19,6 +19,6 @@ use Hosted::Platform::{
 	Is_Linux::Const as Is_Linux,
 	Is_MacOS::Const as Is_MacOS,
 	Is_Windows::Const as Is_Windows,
-	Os::Const as Os,
+	OS::Const as OS,
 	Path_List_Separator::Const as Path_List_Separator,
 };

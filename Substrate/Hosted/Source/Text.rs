@@ -6,7 +6,7 @@
 //!   (apply sorted byte edits) and `ReplaceCaseInsensitive` (case-insensitive
 //!   replacement), `Flag` (strict boolean-token parsing) and `Truthy`
 //!   (permissive environment/configuration truthiness),
-//!   `Starts_Ignore_Ascii_Case` and `Ends_Ignore_Ascii_Case` (allocation-free
+//!   `Starts_Ignore_ASCII_Case` and `Ends_Ignore_ASCII_Case` (allocation-free
 //!   ASCII case-insensitive prefix/suffix checks) and `Next_Char` (checked
 //!   UTF-8 character advance at a byte offset, `None` off the end or inside a
 //!   character).
@@ -36,8 +36,8 @@ pub mod ReplaceCaseInsensitive;
 
 pub mod Splice;
 
-pub mod Starts_Ignore_Ascii_Case;
+pub mod Starts_Ignore_ASCII_Case;
 
-pub mod Ends_Ignore_Ascii_Case;
+pub mod Ends_Ignore_ASCII_Case;
 
 pub mod Truthy;

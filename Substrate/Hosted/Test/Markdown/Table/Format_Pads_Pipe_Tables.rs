@@ -10,9 +10,9 @@
 fn Fn() {
 	assert_eq!(
 		Markdown::Table::Format::Fn(
-			"| Id | Name |\n|---|---|\n| `a` | long value |\n"
+			"| ID | Name |\n|---|---|\n| `a` | long value |\n"
 		),
-		"| Id  | Name       |\n| --- | ---------- |\n| `a` | long value |\n"
+		"| ID  | Name       |\n| --- | ---------- |\n| `a` | long value |\n"
 	);
 }
 

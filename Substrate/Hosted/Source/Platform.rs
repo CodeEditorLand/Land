@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Os::Const` MUST be the compile target's OS name in Rust's spelling
+//! - `OS::Const` MUST be the compile target's OS name in Rust's spelling
 //!   (`windows`, `macos`, `linux`, ...).
 //! - `Arch::Const` MUST be the compile target's architecture in Rust's spelling
 //!   (`x86_64`, `aarch64`, `x86`, ...).
@@ -17,7 +17,7 @@
 //! - Product naming schemes (update asset names, Node triples, VS Code target
 //!   platforms) stay with their owners and derive from these constants.
 
-pub mod Os;
+pub mod OS;
 
 pub mod Arch;
 

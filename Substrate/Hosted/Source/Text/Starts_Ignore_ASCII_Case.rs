@@ -1,4 +1,4 @@
-//! # Hosted::Text::Starts_Ignore_Ascii_Case: case-insensitive ASCII prefix
+//! # Hosted::Text::Starts_Ignore_ASCII_Case: case-insensitive ASCII prefix
 //!
 //! ## Contract
 //!

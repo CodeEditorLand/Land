@@ -1,4 +1,4 @@
-//! # Hosted::Platform::Os: compile-time target OS name
+//! # Hosted::Platform::OS: compile-time target OS name
 //!
 //! ## Contract
 //!
