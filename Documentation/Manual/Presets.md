@@ -13,7 +13,7 @@ A preset fixes the five route dimensions. A profile selects exactly one preset; 
 | Preset | Shell | Workbench | Extension host | Transport | Compile | Profiles |
 | --- | --- | --- | --- | --- | --- | --- |
 | `Bundled` | `Tauri` | `Bundled` | `CocoonNode` | `TauriIPC` | `Static,ExtensionHost` | [bundler-preparation](Profiles/bundler-preparation.md), [debug-bundled](Profiles/debug-bundled.md), [debug-bundled-all](Profiles/debug-bundled-all.md), [debug-sessions-bundled](Profiles/debug-sessions-bundled.md), [debug-workbench-bundled](Profiles/debug-workbench-bundled.md), [oxc-bundle](Profiles/oxc-bundle.md), [production-bundled](Profiles/production-bundled.md), [swc-bundle](Profiles/swc-bundle.md) |
-| `BundledVineGRPCWeb` | `Tauri` | `Bundled` | `CocoonNode` | `VineGRPCWeb` | `Static,ExtensionHost` | — |
+| `BundledVinegRPCWeb` | `Tauri` | `Bundled` | `CocoonNode` | `VinegRPCWeb` | `Static,ExtensionHost` | — |
 | `Electron` | `Electron` | `Desktop` | `ServerNode` | `ElectronIPC` | `Desktop` | [debug-electron](Profiles/debug-electron.md), [debug-electron-bundled](Profiles/debug-electron-bundled.md) |
 | `Embedded` | `Tauri` | `Embedded` | `CocoonNode` | `TauriIPC` | `Static,ExtensionHost` | [debug-embedded](Profiles/debug-embedded.md), [production-embedded](Profiles/production-embedded.md), [release-embedded](Profiles/release-embedded.md) |
 | `Grove` | `Tauri` | `Static` | `GroveWASM` | `TauriIPC` | `Static,ExtensionHost` | [debug-grove](Profiles/debug-grove.md), [production-grove](Profiles/production-grove.md) |
@@ -28,13 +28,13 @@ A preset fixes the five route dimensions. A profile selects exactly one preset; 
 | `ServerNode` | `Node` | `Server` | `ServerNode` | `ServerWS` | `Server` | [debug-server-node](Profiles/debug-server-node.md), [production-server-node](Profiles/production-server-node.md) |
 | `Sidecar` | `Tauri` | `Static` | `CocoonNode` | `TauriIPC` | `Static,ExtensionHost` | [debug](Profiles/debug.md), [debug-mountain](Profiles/debug-mountain.md), [debug-sidecar](Profiles/debug-sidecar.md), [production](Profiles/production.md), [production-sidecar](Profiles/production-sidecar.md), [release](Profiles/release.md), [release-sidecar](Profiles/release-sidecar.md) |
 | `Sky` | `Tauri` | `Sky` | `CocoonNode` | `TauriIPC` | `Static,ExtensionHost` | [debug-sky](Profiles/debug-sky.md), [production-sky](Profiles/production-sky.md) |
-| `SkyVineGRPCWeb` | `Tauri` | `Sky` | `CocoonNode` | `VineGRPCWeb` | `Static,ExtensionHost` | — |
+| `SkyVinegRPCWeb` | `Tauri` | `Sky` | `CocoonNode` | `VinegRPCWeb` | `Static,ExtensionHost` | — |
 | `Static` | `Tauri` | `Static` | `None` | `TauriIPC` | `Static` | [debug-static](Profiles/debug-static.md) |
-| `VineGRPC` | `Tauri` | `Static` | `CocoonNode` | `VineGRPC` | `Static,ExtensionHost` | [debug-vine-grpc](Profiles/debug-vine-grpc.md) |
-| `VineGRPCWeb` | `Tauri` | `Static` | `CocoonNode` | `VineGRPCWeb` | `Static,ExtensionHost` | [debug-vine-grpc-web](Profiles/debug-vine-grpc-web.md) |
+| `VinegRPC` | `Tauri` | `Static` | `CocoonNode` | `VinegRPC` | `Static,ExtensionHost` | [debug-vine-grpc](Profiles/debug-vine-grpc.md) |
+| `VinegRPCWeb` | `Tauri` | `Static` | `CocoonNode` | `VinegRPCWeb` | `Static,ExtensionHost` | [debug-vine-grpc-web](Profiles/debug-vine-grpc-web.md) |
 | `Worker` | `Tauri` | `Static` | `WebWorker` | `TauriIPC` | `Static,ExtensionHostWorker` | [debug-worker](Profiles/debug-worker.md), [production-worker](Profiles/production-worker.md) |
 | `WorkerBrowser` | `Browser` | `Bundled` | `WebWorker` | `WebSocketDirect` | `Static,ExtensionHostWorker` | [debug-browser-bundled](Profiles/debug-browser-bundled.md) |
-| `WorkerVineGRPCWeb` | `Tauri` | `Static` | `WebWorker` | `VineGRPCWeb` | `Static,ExtensionHostWorker` | — |
+| `WorkerVinegRPCWeb` | `Tauri` | `Static` | `WebWorker` | `VinegRPCWeb` | `Static,ExtensionHostWorker` | — |
 
 - [Build manual index](README.md)
 - [All build profiles](Profiles/README.md)

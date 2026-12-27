@@ -173,7 +173,7 @@ filesystem destination is the webview's per-bundle storage tree:
 | `Element/Sky/Source/Function/SmokeTest/Run/Command/Catalog/Smoke/Test.ts`                                                       | `Smoke`          | Sticky smoke-test gate.                                                                                |
 | Workbench-internal VS Code `LocalStorageService`                                                                                | many             | Editor state, layout, opened editors, and more. Not enumerable from source without runtime inspection. |
 
-- `Element/Sky/Source/Workbench/Electron/OTELBridge.ts` observes `land:*`
+- `Element/Sky/Source/Workbench/Electron/OTelBridge.ts` observes `land:*`
   performance marks and POSTs OTLP spans to `Pipe` in development builds. It
   keeps no local queue.
 - [`Sky`][Sky] 🌌 does **not** make direct filesystem writes. Every write goes

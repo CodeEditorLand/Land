@@ -65,7 +65,7 @@ TierIPC=Mountain
 graph TB
     subgraph Mountain["Mountain (Native Backend - Rust/Tauri)"]
         AppState["AppState<br/>(Configuration, Extensions, Workspace)"]
-        GRPC["gRPC Server<br/>(Vine protocol, port 50051)"]
+        gRPC["gRPC Server<br/>(Vine protocol, port 50051)"]
         ProcMgr["Process Manager<br/>(Cocoon, Air sidecar launch)"]
         TauriCmd["Tauri Commands<br/>(IPC handler registration)"]
         TauriEvt["Tauri Events<br/>(push to WebView)"]
@@ -416,11 +416,11 @@ graph LR
     Service --> Route[Configuration/Route.ts]
     Service --> ChannelRoute[IPC/ChannelRoute.ts]
     Service --> Mountain[MountainIPCInvoke]
-    Service --> GRPC[Vine.RendererService]
+    Service --> gRPC[Vine.RendererService]
     Service --> Cocoon[cocoon:request]
     Service -.-> Shim[TierShim interceptors]
     Mountain --> MountainBackend[Mountain]
-    GRPC --> MountainBackend
+    gRPC --> MountainBackend
 ```
 
 The optional shim layer is selected by `TierShim` (default `None`); with `None`

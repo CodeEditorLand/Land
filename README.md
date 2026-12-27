@@ -1304,7 +1304,7 @@ graph TB
         Mountain["Mountain (Tauri App)"]
         CommonCrate["Common Crate"]
         TrackDispatcher["Track Dispatcher"]
-        VineGRPCServer["Vine gRPC Server"]
+        VinegRPCServer["Vine gRPC Server"]
         NativeHandlers["Native Logic Handlers"]
         ProcessMgmt["Process Management"]
     end
@@ -1314,20 +1314,20 @@ graph TB
     end
     subgraph Host["Extension Host (Node.js Sidecar)"]
         Cocoon["Cocoon Process"]
-        VineGRPCClient["Vine gRPC Client"]
+        VinegRPCClient["Vine gRPC Client"]
         VSCodeAPI["vanilla extensionHostProcess.js"]
         Extension["Extension Code"]
     end
     Mountain --> TrackDispatcher
     TrackDispatcher --> NativeHandlers
     Mountain --> CommonCrate
-    Mountain --> VineGRPCServer
+    Mountain --> VinegRPCServer
     Mountain --> ProcessMgmt
     WindServices --> SkyUI
     ProcessMgmt --> Cocoon
     WindServices --> TrackDispatcher
-    VineGRPCClient <--> VineGRPCServer
-    Cocoon --> VineGRPCClient
+    VinegRPCClient <--> VinegRPCServer
+    Cocoon --> VinegRPCClient
     Cocoon --> VSCodeAPI
     VSCodeAPI --> Extension
 ```

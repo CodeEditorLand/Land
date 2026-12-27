@@ -30,7 +30,7 @@ nanoseconds.
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------ |
 | Span creation (Rust)     | `otel_span!` / `otel_event!` (`Element/Mountain/Configuration/Source/Diagnostics/Macro/OTelSpan.rs`, `OTelEvent.rs`)     | `OTLP` collector   |
 | Span creation (Node)     | `CaptureSpan` / `WithSpan` (`Element/Cocoon/Source/Telemetry/OTLPBridge/Function/`)                                      | `OTLP` collector   |
-| Span creation (Renderer) | `land:*` performance entries observed by `OTELBridge`                                                                    | `OTLP` collector   |
+| Span creation (Renderer) | `land:*` performance entries observed by `OTelBridge`                                                                    | `OTLP` collector   |
 | Sidecar events           | `Common::Telemetry::Capture::Event::Fn` (`Element/Common/Configuration/Source/Communication/Telemetry/Capture/Event.rs`) | `OTLP` collector   |
 | Transport                | one JSON `resourceSpans` POST to `<Pipe>/v1/traces`                                                                      | collector          |
 | Build-time elimination   | `cfg!(debug_assertions)`, `feature = "Telemetry"`, `NODE_ENV`, `import.meta.env.DEV`, `__DEV__`                          | none in production |
@@ -40,7 +40,7 @@ graph TB
     Mountain[Mountain Rust spans] --> Console[Console::Telemetry /v1/traces]
     Common[Common sidecar events] --> Console
     Cocoon[Cocoon OTLPBridge] --> Collector[OTLP collector :4318]
-    Sky[Sky OTELBridge] --> Collector
+    Sky[Sky OTelBridge] --> Collector
     Worker[Worker Bridge] --> Collector
     Console --> Collector
     Collector --> Jaeger[Jaeger UI :16686]
@@ -182,12 +182,12 @@ the workbench layouts:
 <script type="module">
 	if (import.meta.env.DEV) {
 		// OTLP Bridge - PerformanceObserver for land:* marks → OTLP/HTTP
-		await import("../Workbench/Electron/OTELBridge.js");
+		await import("../Workbench/Electron/OTelBridge.js");
 	}
 </script>
 ```
 
-`Element/Sky/Source/Workbench/Electron/OTELBridge.ts` installs a
+`Element/Sky/Source/Workbench/Electron/OTelBridge.ts` installs a
 `PerformanceObserver` for buffered `mark` and `measure` entries whose names
 start with `land:`:
 
@@ -271,7 +271,7 @@ every span it emits.
 | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------- | ---------------------------------------- |
 | [`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁, [`Rest`][Rest] ⛱️, [`Grove`][Grove] 🌳, [`SideCar`][SideCar] 🚃 | `Runtime::Identity::Trace::Fn` (`Substrate/Console/Source/Telemetry/Runtime/Identity/Trace.rs`) | `Identity::Clock::Next::Fn` | `Identity::Session::Fn` (`parentSpanId`) |
 | [`Cocoon`][Cocoon] 🦋                                                                                       | `TraceIdentifier` (`Element/Cocoon/Source/Telemetry/OTLPBridge/Function/TraceIdentifier.ts`)    | `RandomHex(8)`              | none                                     |
-| [`Sky`][Sky] 🌌                                                                                             | `TraceID` in `Element/Sky/Source/Workbench/Electron/OTELBridge.ts`                              | `MakeSpanID()`              | none                                     |
+| [`Sky`][Sky] 🌌                                                                                             | `TraceID` in `Element/Sky/Source/Workbench/Electron/OTelBridge.ts`                              | `MakeSpanID()`              | none                                     |
 | [`Worker`][Worker] 🍩                                                                                       | `TraceIdentifier` (`Element/Worker/Source/Telemetry/Bridge/TraceIdentifier.ts`)                 | `RandomHex(8)`              | none                                     |
 
 `Common::Telemetry::EmitOTLPSpan::Span::Fn` delegates to `Console::Telemetry`,

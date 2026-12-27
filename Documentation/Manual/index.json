@@ -720,10 +720,10 @@
 				"compile": "Static,ExtensionHost",
 				"extensionHost": "CocoonNode",
 				"shell": "Tauri",
-				"transport": "VineGRPCWeb",
+				"transport": "VinegRPCWeb",
 				"workbench": "Bundled"
 			},
-			"name": "BundledVineGRPCWeb",
+			"name": "BundledVinegRPCWeb",
 			"profiles": []
 		},
 		{
@@ -901,10 +901,10 @@
 				"compile": "Static,ExtensionHost",
 				"extensionHost": "CocoonNode",
 				"shell": "Tauri",
-				"transport": "VineGRPCWeb",
+				"transport": "VinegRPCWeb",
 				"workbench": "Sky"
 			},
-			"name": "SkyVineGRPCWeb",
+			"name": "SkyVinegRPCWeb",
 			"profiles": []
 		},
 		{
@@ -923,10 +923,10 @@
 				"compile": "Static,ExtensionHost",
 				"extensionHost": "CocoonNode",
 				"shell": "Tauri",
-				"transport": "VineGRPC",
+				"transport": "VinegRPC",
 				"workbench": "Static"
 			},
-			"name": "VineGRPC",
+			"name": "VinegRPC",
 			"profiles": ["debug-vine-grpc"]
 		},
 		{
@@ -934,10 +934,10 @@
 				"compile": "Static,ExtensionHost",
 				"extensionHost": "CocoonNode",
 				"shell": "Tauri",
-				"transport": "VineGRPCWeb",
+				"transport": "VinegRPCWeb",
 				"workbench": "Static"
 			},
-			"name": "VineGRPCWeb",
+			"name": "VinegRPCWeb",
 			"profiles": ["debug-vine-grpc-web"]
 		},
 		{
@@ -967,10 +967,10 @@
 				"compile": "Static,ExtensionHostWorker",
 				"extensionHost": "WebWorker",
 				"shell": "Tauri",
-				"transport": "VineGRPCWeb",
+				"transport": "VinegRPCWeb",
 				"workbench": "Static"
 			},
-			"name": "WorkerVineGRPCWeb",
+			"name": "WorkerVinegRPCWeb",
 			"profiles": []
 		}
 	],
@@ -3534,7 +3534,7 @@
 				"compile": "Static,ExtensionHost",
 				"extensionHost": "CocoonNode",
 				"shell": "Tauri",
-				"transport": "VineGRPC",
+				"transport": "VinegRPC",
 				"workbench": "Static"
 			},
 			"environment": {
@@ -3558,10 +3558,10 @@
 				"LandBundleOverlays": "nls telemetry phase-advance wind-preload electron-bootstrap skybridge workers",
 				"LandBundleProfile": "debug-vine-grpc",
 				"LandBundleRelease": "false",
-				"LandBundleRoute": "VineGRPC",
+				"LandBundleRoute": "VinegRPC",
 				"LandBundleShims": "rest-payload electron-ipc",
 				"LandBundleVariant": "electron",
-				"LandPreset": "VineGRPC",
+				"LandPreset": "VinegRPC",
 				"LandRoute": "R3",
 				"LiveReloadPort": "8129",
 				"MOUNTAIN_BUNDLE_ID_PREFIX": "land.editor.binary",
@@ -3639,7 +3639,7 @@
 			"name": "debug-vine-grpc",
 			"pack": "",
 			"page": "Documentation/Manual/Profiles/debug-vine-grpc.md",
-			"preset": "VineGRPC",
+			"preset": "VinegRPC",
 			"product": "Static",
 			"variant": "Mountain"
 		},
@@ -3652,7 +3652,7 @@
 				"compile": "Static,ExtensionHost",
 				"extensionHost": "CocoonNode",
 				"shell": "Tauri",
-				"transport": "VineGRPCWeb",
+				"transport": "VinegRPCWeb",
 				"workbench": "Static"
 			},
 			"environment": {
@@ -3676,10 +3676,10 @@
 				"LandBundleOverlays": "nls telemetry workers",
 				"LandBundleProfile": "debug-vine-grpc-web",
 				"LandBundleRelease": "false",
-				"LandBundleRoute": "VineGRPCWeb",
+				"LandBundleRoute": "VinegRPCWeb",
 				"LandBundleShims": "rest-payload",
 				"LandBundleVariant": "browser",
-				"LandPreset": "VineGRPCWeb",
+				"LandPreset": "VinegRPCWeb",
 				"LandRoute": "R3",
 				"LiveReloadPort": "8129",
 				"MOUNTAIN_BUNDLE_ID_PREFIX": "land.editor.binary",
@@ -3757,7 +3757,7 @@
 			"name": "debug-vine-grpc-web",
 			"pack": "",
 			"page": "Documentation/Manual/Profiles/debug-vine-grpc-web.md",
-			"preset": "VineGRPCWeb",
+			"preset": "VinegRPCWeb",
 			"product": "Static",
 			"variant": "Mountain"
 		},

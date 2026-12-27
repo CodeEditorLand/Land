@@ -605,7 +605,7 @@ Used for [`Mountain`][Mountain] ⛰️ -> [`Cocoon`][Cocoon] 🦋 communicat
 Used for the renderer ([`Sky`][Sky] 🌌 / [`Wind`][Wind] 🍃) ->
 [`Mountain`][Mountain] ⛰️ path. `Element/Vine/Proto/Vine.proto` declares exactly
 five generic RPCs (no typed per-method handler); [`Wind`][Wind] 🍃's
-`gRPCChannelClient` selects it only for `Transport=VineGRPC|VineGRPCWeb`, while
+`gRPCChannelClient` selects it only for `Transport=VinegRPC|VinegRPCWeb`, while
 the Tauri invoke transport stays the default:
 
 | RPC          | Direction                                | Trigger         | Purpose                                                        |

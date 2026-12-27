@@ -492,7 +492,7 @@ release builds compile telemetry out. The configuration keys are read from
 `.env.Land.Telemetry`. The current overlay sets `Pipe=http://127.0.0.1:4318`,
 `Emit=false`, `Capture=false`, `Trace=` (empty) and `Record=0`; the
 [`Cocoon`][Cocoon] 🦋 code fallbacks are `Emit=true`, `Capture=true` and
-`Trace=all`; [`Sky`][Sky] 🌌's OTEL bridge enables export only when both
+`Trace=all`; [`Sky`][Sky] 🌌's OTel bridge enables export only when both
 `Capture` and `Emit` are `true` in its build environment.
 
 | Key       | Current overlay         | [`Cocoon`][Cocoon] 🦋 fallback | Role                                                                                      |

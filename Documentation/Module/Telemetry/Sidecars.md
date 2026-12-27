@@ -224,7 +224,7 @@ Every span from one `Rust` sidecar shares that process's Console trace ID.
 - [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌 and [`Worker`][Worker] 🍩 each mint
   their own trace ID
   (`Element/Cocoon/Source/Telemetry/OTLPBridge/Function/TraceIdentifier.ts`,
-  `Element/Sky/Source/Workbench/Electron/OTELBridge.ts`,
+  `Element/Sky/Source/Workbench/Electron/OTelBridge.ts`,
   `Element/Worker/Source/Telemetry/Bridge/TraceIdentifier.ts`).
 - The W3C `traceparent` helpers in
   `Element/Common/Configuration/Source/Communication/Telemetry/Traceparent/` and

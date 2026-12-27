@@ -583,7 +583,7 @@ with the stock `RPCProtocol`, `MainContext` and `ExtHostContext` from
 
 - [`Cocoon`][Cocoon] 🦋 <-> [`Mountain`][Mountain] ⛰️ is `gRPC` (`Vine.proto`).
 - [`Sky`][Sky] 🌌 <-> [`Mountain`][Mountain] ⛰️ is `Tauri` IPC, or the
-  route-selected renderer bridge (`gRPC` for `VineGRPC`/`VineGRPCWeb`, browser
+  route-selected renderer bridge (`gRPC` for `VinegRPC`/`VinegRPCWeb`, browser
   host for browser routes).
 - [`Sky`][Sky] 🌌 <-> [`Cocoon`][Cocoon] 🦋 goes through
   [`Mountain`][Mountain] ⛰️'s `cocoon:notify` / `cocoon:request` IPC.

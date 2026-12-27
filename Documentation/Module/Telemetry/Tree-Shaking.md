@@ -162,12 +162,12 @@ covers `mountain`, `sky` and `worker`.
 <script type="module">
 	if (import.meta.env.DEV) {
 		// OTLP Bridge - PerformanceObserver for land:* marks → OTLP/HTTP
-		await import("../Workbench/Electron/OTELBridge.js");
+		await import("../Workbench/Electron/OTelBridge.js");
 	}
 </script>
 ```
 
-`Element/Sky/Source/Workbench/Electron/OTELBridge.ts` repeats the guard and
+`Element/Sky/Source/Workbench/Electron/OTelBridge.ts` repeats the guard and
 checks the build-baked `Capture` and `Emit` values before it arms the observer:
 
 ```ts

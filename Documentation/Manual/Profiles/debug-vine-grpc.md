@@ -6,17 +6,17 @@
 
 [Manual index](../README.md) · [Profiles](../Profiles/README.md) · [Flavors](../Flavors/README.md) · [Shells](../Shells/README.md) · [Presets](../Presets.md) · [Reactor/Proactor](../Reactor.md)
 
-**Profile:** `debug-vine-grpc` · **Preset:** [`VineGRPC`](../Presets.md) · **Shell variant:** [Mountain](../Shells/Mountain.md) · **Shell default flavor:** [RustOnly](../Flavors/RustOnly.md) · **Icon:** RustOnly
+**Profile:** `debug-vine-grpc` · **Preset:** [`VinegRPC`](../Presets.md) · **Shell variant:** [Mountain](../Shells/Mountain.md) · **Shell default flavor:** [RustOnly](../Flavors/RustOnly.md) · **Icon:** RustOnly
 
 ## When to use this build
 
 Use this when the renderer should talk to the backend over [Vine][Vine] 🌿 gRPC instead of Tauri IPC.
 
-This profile selects the **VineGRPC** preset and resolves to the `Mountain` shell with the **RustOnly** icon (`rustonly`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [Rest][Rest] ⛱️ product.
+This profile selects the **VinegRPC** preset and resolves to the `Mountain` shell with the **RustOnly** icon (`rustonly`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [Rest][Rest] ⛱️ product.
 
 ## How this build operates
 
-This profile selects the **VineGRPC** preset: shell `Tauri`, workbench `Static`, extension host `CocoonNode`, transport `VineGRPC`, compile `Static,ExtensionHost`.
+This profile selects the **VinegRPC** preset: shell `Tauri`, workbench `Static`, extension host `CocoonNode`, transport `VinegRPC`, compile `Static,ExtensionHost`.
 
 The app runs inside the native Tauri shell. Mountain supplies the native backend and the WebView loads the workbench.
 
@@ -35,7 +35,7 @@ The shell's default flavor list is `RustOnly`. It applies when you build through
 | Property | Value |
 | --- | --- |
 | Profile | `debug-vine-grpc` |
-| Route preset | [`VineGRPC`](../Presets.md) |
+| Route preset | [`VinegRPC`](../Presets.md) |
 | LandRoute | `R3` |
 | Shell variant | [Mountain](../Shells/Mountain.md) |
 | Shell default flavor (via --Variant) | [RustOnly](../Flavors/RustOnly.md) |
@@ -51,7 +51,7 @@ The shell's default flavor list is `RustOnly`. It applies when you build through
 | Shell | `Tauri` |
 | Workbench | `Static` |
 | Extension host | `CocoonNode` |
-| Transport | `VineGRPC` |
+| Transport | `VinegRPC` |
 | Compile | `Static,ExtensionHost` |
 
 | Key | Value |
@@ -95,7 +95,7 @@ The shell's default flavor list is `RustOnly`. It applies when you build through
 | Key | Value |
 | --- | --- |
 | `LandRoute` | `R3` |
-| `LandPreset` | `VineGRPC` |
+| `LandPreset` | `VinegRPC` |
 | `Variant` | `Mountain` |
 | `Product` | `Static` |
 | `Pack` | — |

@@ -56,12 +56,12 @@ service-worker Elements.
 | [`Cocoon`][Cocoon] 🦋     | `Element/Cocoon/Source/Telemetry/OTLPBridge.ts`                                          | `OTLP`                            |
 | [`Cocoon`][Cocoon] 🦋     | `Element/Cocoon/Source/Hooks/Telemetry.ts`                                               | `OTLP` (hook)                     |
 | [`Sky`][Sky] 🌌           | `Element/Sky/Source/Workbench/TelemetryBridge.astro`                                     | `OTLP`                            |
-| [`Sky`][Sky] 🌌           | `Element/Sky/Source/Workbench/Electron/OTELBridge.ts`                                    | `OTLP`                            |
+| [`Sky`][Sky] 🌌           | `Element/Sky/Source/Workbench/Electron/OTelBridge.ts`                                    | `OTLP`                            |
 | [`Worker`][Worker] 🍩     | `Element/Worker/Source/Telemetry/Bridge.ts`                                              | `OTLP`                            |
 | `Sidecars`                | `Element/Common/Configuration/Source/Communication/Telemetry/`                           | `OTLP`                            |
 | `Console`                 | `Substrate/Console/Source/Telemetry.rs`                                                  | `OTLP` (`/v1/traces`, `/v1/logs`) |
 
-[`Sky`][Sky] 🌌 loads `Element/Sky/Source/Workbench/Electron/OTELBridge.ts` from
+[`Sky`][Sky] 🌌 loads `Element/Sky/Source/Workbench/Electron/OTelBridge.ts` from
 `Element/Sky/Source/Workbench/TelemetryBridge.astro` behind
 `import.meta.env.DEV`. [`Rest`][Rest] ⛱️ owns the compiled VS Code tree.
 
@@ -167,7 +167,7 @@ Every layer compiles the telemetry stack out of release builds.
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | `Rust`                | `cfg!(debug_assertions)` in `Element/Common/Configuration/Source/Communication/Telemetry/Allowed/OTLP.rs` and `Element/Mountain/Configuration/Source/Diagnostics/Emit/EmissionAllowed.rs`; `feature = "Telemetry"` in `Element/Mountain/Configuration/Source/Diagnostics/Macro/OTelSpan.rs` | Release builds return before any POST; span macros compile to nothing without the feature |
 | `TypeScript`          | `process.env["NODE_ENV"] === "production"` early return in `Element/Cocoon/Source/Telemetry/OTLPBridge/Function/CaptureSpan.ts`; `Emit` includes `process.env["NODE_ENV"] !== "production"` in `Element/Cocoon/Source/Telemetry/Configuration/Function/ReadConfiguration.ts`                | The bundler `define` folds the guard and drops the payload code                           |
-| [`Sky`][Sky] 🌌       | `import.meta.env.DEV` in `Element/Sky/Source/Workbench/TelemetryBridge.astro` and `Element/Sky/Source/Workbench/Electron/OTELBridge.ts`                                                                                                                                                     | `astro build` drops the bridge import                                                     |
+| [`Sky`][Sky] 🌌       | `import.meta.env.DEV` in `Element/Sky/Source/Workbench/TelemetryBridge.astro` and `Element/Sky/Source/Workbench/Electron/OTelBridge.ts`                                                                                                                                                     | `astro build` drops the bridge import                                                     |
 | [`Worker`][Worker] 🍩 | `__DEV__` lazy import in `Element/Worker/Source/Worker.ts` and `!__DEV__` early return in `Element/Worker/Source/Telemetry/Bridge/CaptureSpan.ts`                                                                                                                                           | The production bundle never imports the bridge                                            |
 | `Release`             | `.env.Land.Production.Telemetry` sets `Capture=false` and `Emit=false`                                                                                                                                                                                                                      | Runtime belt-and-braces switch on top of the compile-time gates                           |
 

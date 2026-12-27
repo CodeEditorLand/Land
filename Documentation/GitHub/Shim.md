@@ -104,7 +104,7 @@ sequenceDiagram
     participant RB as RedirectBus
     participant IPC as IPCInterceptor
     participant MOUNTAIN as Mountain
-    participant VSCODE as VS Code Workbench
+    participant VSCode as VS Code Workbench
 
     BUNDLE->>TMP: construct MainProcessService
     alt TierShim != None

@@ -254,7 +254,7 @@ the route dimensions:
 | Preset                | Shell      | Workbench       | ExtensionHost | Transport         | Compile                      |
 | --------------------- | ---------- | --------------- | ------------- | ----------------- | ---------------------------- |
 | `Bundled`             | `Tauri`    | `Bundled`       | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
-| `BundledVineGRPCWeb`  | `Tauri`    | `Bundled`       | `CocoonNode`  | `VineGRPCWeb`     | `Static,ExtensionHost`       |
+| `BundledVinegRPCWeb`  | `Tauri`    | `Bundled`       | `CocoonNode`  | `VinegRPCWeb`     | `Static,ExtensionHost`       |
 | `Electron`            | `Electron` | `Desktop`       | `ServerNode`  | `ElectronIPC`     | `Desktop`                    |
 | `Embedded`            | `Tauri`    | `Embedded`      | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
 | [`Grove`][Grove] 🌳   | `Tauri`    | `Static`        | `GroveWASM`   | `TauriIPC`        | `Static,ExtensionHost`       |
@@ -269,13 +269,13 @@ the route dimensions:
 | `ServerNode`          | `Node`     | `Server`        | `ServerNode`  | `ServerWS`        | `Server`                     |
 | `Sidecar`             | `Tauri`    | `Static`        | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
 | [`Sky`][Sky] 🌌       | `Tauri`    | [`Sky`][Sky]    | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
-| `SkyVineGRPCWeb`      | `Tauri`    | [`Sky`][Sky] 🌌 | `CocoonNode`  | `VineGRPCWeb`     | `Static,ExtensionHost`       |
+| `SkyVinegRPCWeb`      | `Tauri`    | [`Sky`][Sky] 🌌 | `CocoonNode`  | `VinegRPCWeb`     | `Static,ExtensionHost`       |
 | `Static`              | `Tauri`    | `Static`        | `None`        | `TauriIPC`        | `Static`                     |
-| `VineGRPC`            | `Tauri`    | `Static`        | `CocoonNode`  | `VineGRPC`        | `Static,ExtensionHost`       |
-| `VineGRPCWeb`         | `Tauri`    | `Static`        | `CocoonNode`  | `VineGRPCWeb`     | `Static,ExtensionHost`       |
+| `VinegRPC`            | `Tauri`    | `Static`        | `CocoonNode`  | `VinegRPC`        | `Static,ExtensionHost`       |
+| `VinegRPCWeb`         | `Tauri`    | `Static`        | `CocoonNode`  | `VinegRPCWeb`     | `Static,ExtensionHost`       |
 | [`Worker`][Worker] 🍩 | `Tauri`    | `Static`        | `WebWorker`   | `TauriIPC`        | `Static,ExtensionHostWorker` |
 | `WorkerBrowser`       | `Browser`  | `Bundled`       | `WebWorker`   | `WebSocketDirect` | `Static,ExtensionHostWorker` |
-| `WorkerVineGRPCWeb`   | `Tauri`    | `Static`        | `WebWorker`   | `VineGRPCWeb`     | `Static,ExtensionHostWorker` |
+| `WorkerVinegRPCWeb`   | `Tauri`    | `Static`        | `WebWorker`   | `VinegRPCWeb`     | `Static,ExtensionHostWorker` |
 
 The profiles mapped onto these presets are:
 
@@ -299,8 +299,8 @@ The profiles mapped onto these presets are:
 | `debug-sidecar`           | `Sidecar`             |
 | `debug-sky`               | [`Sky`][Sky] 🌌       |
 | `debug-static`            | `Static`              |
-| `debug-vine-grpc`         | `VineGRPC`            |
-| `debug-vine-grpc-web`     | `VineGRPCWeb`         |
+| `debug-vine-grpc`         | `VinegRPC`            |
+| `debug-vine-grpc-web`     | `VinegRPCWeb`         |
 | `debug-workbench-bundled` | `Bundled`             |
 | `debug-worker`            | [`Worker`][Worker] 🍩 |
 | `oxc-bundle`              | `Bundled`             |

@@ -250,8 +250,8 @@ names a preset; the preset fixes the `Shell`, `Workbench`, `ExtensionHost`,
 | `debug-sidecar`           | `Sidecar`             |
 | `debug-sky`               | [`Sky`][Sky] 🌌       |
 | `debug-static`            | `Static`              |
-| `debug-vine-grpc`         | `VineGRPC`            |
-| `debug-vine-grpc-web`     | `VineGRPCWeb`         |
+| `debug-vine-grpc`         | `VinegRPC`            |
+| `debug-vine-grpc-web`     | `VinegRPCWeb`         |
 | `debug-workbench-bundled` | `Bundled`             |
 | `debug-worker`            | [`Worker`][Worker] 🍩 |
 | `oxc-bundle`              | `Bundled`             |

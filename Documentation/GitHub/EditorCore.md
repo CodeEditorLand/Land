@@ -273,7 +273,7 @@ does not implement.
 | `Element/Wind/Source/Service/TauriMainProcessService.ts`                                | Barrel for the `IMainProcessService`/`IChannel` bridge; implementation in `Element/Wind/Source/Service/TauriMainProcessService/`. |
 | `Element/Wind/Source/Service/TauriMainProcessService/Service/TauriChannel.ts`           | Per-channel dispatch: stubs, tier selection, `MountainIPCInvoke`/`cocoon:request`/Mist WebSocket.                                 |
 | `Element/Wind/Source/Service/TauriMainProcessService/Dispatch/TauriMountainDispatch.ts` | Tauri `MountainIPCInvoke` dispatch through the correlation seam.                                                                  |
-| `Element/Wind/Source/Service/gRPCChannelClient.ts`                                      | `Vine.RendererService` client for `Transport=VineGRPC                                                                             | VineGRPCWeb`. |
+| `Element/Wind/Source/Service/gRPCChannelClient.ts`                                      | `Vine.RendererService` client for `Transport=VinegRPC                                                                             | VinegRPCWeb`. |
 | `Element/Wind/Source/Service/MistWebSocketTransport.ts`                                 | [`Mist`][Mist] 🌫️ WebSocket transport, gated off by default.                                                                      |
 | `Element/Wind/Source/Service/Correlation.ts`                                            | Correlation id, cancellation and timeout race.                                                                                    |
 | `Element/Wind/Source/IPC/ChannelRoute.ts`                                               | Maps a VS Code channel name to a [`Mountain`][Mountain] ⛰️ route prefix.                                                          |
@@ -343,7 +343,7 @@ graph TB
     Service --> Cocoon[cocoon:request]
     Service --> Mist[Mist WebSocket transport]
     TauriDispatch --> Mountain[MountainIPCInvoke]
-    gRPC --> MountainGRPC[Vine.RendererService]
+    gRPC --> MountaingRPC[Vine.RendererService]
     Route --> Catalog[Configuration/RouteCatalog.ts]
 ```
 
