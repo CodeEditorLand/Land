@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Take_Ok_Or`, `Take_Ok`, `Take_Some_Or`, `Let_Some` and `Guard` expand to
-//!   their `match`, `let ... else` and `if !` forms.
+//! - `Take_Ok_Or`, `Take_Ok`, `Take_Some_Or`, `Let_Some`, `Guard` and
+//!   `Best_Effort` expand to their `match`, `let ... else`, `if !` and `if let
+//!   Err` forms.
 
 #[test]
 fn Fn() {
@@ -84,6 +85,20 @@ fn f(Empty:bool) -> Result<(), String> {
 	assert!(
 		Has(&Guard, "if ! (Empty) { return Err (\"empty\".to_string ()); }"),
 		"{Guard}"
+	);
+
+	let Best = Expand_Only(
+		r#"use Factory::T;
+
+fn f(Result:Result<(), String>) {
+	T!(Result |> Best_Effort(Report));
+}
+"#,
+	);
+
+	assert!(
+		Has(&Best, "if let Err (Problem) = (Result) { (Report) (Problem); }"),
+		"{Best}"
 	);
 }
 
