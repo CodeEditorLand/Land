@@ -22,6 +22,9 @@
 //!   emitted/changed counters untouched, and reports a fresh artifact clean.
 //! - `Cycle_Is_Refused`: a domain that nests itself on the same key returns
 //!   `ErrorKind::Cycle` rather than recursing.
+//! - `Fingerprint_Path_Folds_Raw_Bytes_And_Refuses_Missing_Files`: `Path`
+//!   appends the file's raw bytes as one length-prefixed part and leaves the
+//!   fingerprint empty when the file is missing.
 //!
 //! ## Limits
 //!
@@ -199,6 +202,35 @@ fn input(Name:&str, Text:&str) -> TextInput {
 		Out:Scratch::File::Fn("hosted-derivation", Name, "txt"),
 		Counter:Arc::new(AtomicUsize::new(0)),
 	}
+}
+
+#[test]
+fn Fingerprint_Path_Folds_Raw_Bytes_And_Refuses_Missing_Files() {
+	let At = Scratch::File::Fn("hosted-derivation", "fingerprint-path", "txt");
+
+	std::fs::write(&At, b"abc").expect("write fingerprinted file");
+
+	let mut Fp = Fingerprint::New();
+
+	Fp.Path(&At).expect("fingerprint existing file");
+
+	let mut Expected = Fingerprint::New();
+
+	Expected.Bytes(b"abc");
+
+	assert_eq!(Fp.As_Bytes(), Expected.As_Bytes());
+
+	let mut Missing = Fingerprint::New();
+
+	assert!(
+		Missing
+			.Path(&At.with_file_name("absent-hosted-derivation.txt"))
+			.is_err()
+	);
+
+	assert!(Missing.Is_Empty());
+
+	Scratch::Clean::Fn(&At);
 }
 
 #[test]

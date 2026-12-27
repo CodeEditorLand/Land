@@ -342,7 +342,7 @@ fn domain_is_callable_through_shared_machine() {
 
 	assert!(Parsed.Key.Is_Canonical());
 
-	assert_eq!(Parsed.Policy, "CheckedIn");
+	assert_eq!(Parsed.Policy, "BuildOnly");
 
 	assert!(!Parsed.Regen.is_empty());
 

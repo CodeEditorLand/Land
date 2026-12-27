@@ -246,7 +246,10 @@ impl PlatformFreeze {
 
 		Certificate.Regen = REGEN.to_string();
 
-		Certificate.Policy = String::from("CheckedIn");
+		// Build-time artifact: emitted per build target/variant by
+		// `PlatformFreeze::Emit` (or `Maintain Derivations Emit --Only
+		// Store.Freeze.Platform`), never a committed file.
+		Certificate.Policy = String::from("BuildOnly");
 
 		let Source_Row = |Bytes:Option<Vec<u8>>| {
 			match Bytes {
