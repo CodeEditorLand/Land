@@ -25,6 +25,10 @@
 //!   `FileStore`): one callable path for generator, validator, build script and
 //!   downstream Element, with in-memory memoization, optional persistent
 //!   records and write-if-changed emission from the typed result.
+//!   `Derivation::Incremental` is its opt-in (`LAND_DERIVER_CACHE=auto|verify`,
+//!   default `off`) metadata-validated incremental fingerprint and file-digest
+//!   cache: raw-byte key parity, bounded ordered worker pool, no repository
+//!   writes (cache lives under the OS temp directory or an env override).
 //! - `MIME` owns the one static extension-to-media-type table for HTTP
 //!   `Content-Type` (`FromExtension` with `Bare`, `FromPath`, `FromURL`,
 //!   `Bare`). Elements MUST NOT keep a local extension table; indexing/

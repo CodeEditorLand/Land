@@ -34,7 +34,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadManifest, resolveOut } from "./lib/manifest.mjs";
 import { resolveNodeRuntime, runNodeLane } from "./lib/node-lane.mjs";
-import { mergeShardReports, writeReport } from "./lib/report.mjs";
+import {
+	createReport,
+	finalizeReport,
+	mergeShardReports,
+	writeReport,
+} from "./lib/report.mjs";
 import { runBrowserLane } from "./lanes/browser.mjs";
 import { runElectronLane } from "./lanes/electron.mjs";
 
@@ -59,7 +64,7 @@ Options:
   --jobs <n>          node lane: run n bounded shard child processes and merge (1..32; default 1)
   --shard <i>/<n>     node lane: run only shard i (0-based) of n directly (CI matrix)
   --node <path>       node executable for the node lane (default: newest SideCar runtime; env LAND_TEST_NODE)
-  --applicability-profile <path>  declarative applicability profile (default Script/Test/applicability/land.json)
+  --applicability-profile <path>  declarative applicability profile (default Element/Rest/Test/Upstream/Applicability/land.json)
   --no-applicability  disable the post-run applicability overlay
   --help, -h          show this help
 
@@ -295,6 +300,12 @@ function validateArgs(args) {
 			"--jobs, --shard and --node are only supported for the node lane",
 		);
 	}
+
+	if (args.jobs > 1 && args.shard !== undefined) {
+		throw new UsageError(
+			"--jobs and --shard cannot be combined (use --jobs n to run and merge all shards, or --shard i/n for one slice)",
+		);
+	}
 }
 
 /**
@@ -489,12 +500,13 @@ async function runNodeShards(args, runtime, options) {
 		}
 
 		if (reports.length === 0) {
-			const report = {
-				errors: [...failures],
-				modules: [],
-				ok: false,
-				totals: {},
-			};
+			const report = createReport({
+				lane: "node",
+				selection: { grep: args.grep ?? null, modules: null },
+				variant: options.variant,
+			});
+			report.errors.push(...failures);
+			finalizeReport(report);
 			return { exitCode: 1, report, workerStatuses: outcomes.map((o) => o.status) };
 		}
 
@@ -573,7 +585,10 @@ async function main() {
 	const reporter = args.reporter ?? (jsonPath === "-" ? "none" : "spec");
 	const variant = args.variant ?? process.env.LAND_TEST_VARIANT ?? null;
 	const nodeRuntime = resolveNodeRuntime(REPO_ROOT, {
-		executable: args.node,
+		executable:
+			typeof args.node === "string" && args.node.trim().length > 0
+				? path.resolve(process.cwd(), args.node)
+				: undefined,
 	});
 
 	if (lane === "node" && nodeRuntime.source === "explicit" && !nodeRuntime.exists) {

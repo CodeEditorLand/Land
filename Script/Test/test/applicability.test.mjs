@@ -141,7 +141,18 @@ test("land.json declares the audited rules with exact per-module counts", () => 
 
 	assert.equal(profile.schema, APPLICABILITY_SCHEMA);
 	assert.equal(profile.profile, "land");
-	assert.equal(applicabilityProfilePath(), path.join(REPO_ROOT, "Script", "Test", "applicability", "land.json"));
+	assert.equal(
+		applicabilityProfilePath(),
+		path.join(
+			REPO_ROOT,
+			"Element",
+			"Rest",
+			"Test",
+			"Upstream",
+			"Applicability",
+			"land.json",
+		),
+	);
 
 	const summary = summarizeApplicabilityProfile(profile);
 

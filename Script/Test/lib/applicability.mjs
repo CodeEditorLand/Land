@@ -3,7 +3,7 @@
  *
  * ## Contract
  *
- * - `land.json` (`Script/Test/applicability/land.json`, schema
+ * - `land.json` (`Element/Rest/Test/Upstream/Applicability/land.json`, schema
  *   `land.test.applicability.v1`) is the declarative list of upstream Node test
  *   cases that are intentionally inapplicable in Land. Each rule names one
  *   report module, a class, a precise reason, the evidence behind it, optional
@@ -84,7 +84,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { computeTotals } from "./report.mjs";
 
-/** Schema id of `Script/Test/applicability/*.json`. */
+/** Schema id of the owner-local applicability profile (`Element/Rest/Test/Upstream/Applicability/*.json`). */
 export const APPLICABILITY_SCHEMA = "land.test.applicability.v1";
 
 /** Allowed `class` values for a rule. */
@@ -102,7 +102,10 @@ export const DEFAULT_BRAND_PROFILE = "land-branded";
 export const DEV_CONTAINER_CLI_VERSION = "0.91.0";
 
 const PROFILE_FILE = fileURLToPath(
-	new URL("../applicability/land.json", import.meta.url),
+	new URL(
+		"../../../Element/Rest/Test/Upstream/Applicability/land.json",
+		import.meta.url,
+	),
 );
 
 const REQUIRES_KEYS = new Set([

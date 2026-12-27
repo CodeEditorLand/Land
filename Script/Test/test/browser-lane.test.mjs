@@ -1114,3 +1114,36 @@ test("harness file list covers every staged asset and excludes docs/self-tests",
 		fixture.cleanup();
 	}
 });
+
+test("stageHarness is write-if-changed: identical assets are not recopied and stale ones are restored", () => {
+	const fixture = makeFixture({ modules: [] });
+	try {
+		stageHarness(fixture.vsDir);
+		const target = path.join(fixture.vsDir, "land-test");
+		const unchanged = path.join(target, "harness.html");
+		const stale = path.join(target, "vendor", "mocha.js");
+		const past = new Date("2000-01-01T00:00:00.000Z");
+
+		// Backdate both files; a skipped copy leaves the mtime untouched.
+		fs.utimesSync(unchanged, past, past);
+		fs.writeFileSync(stale, "stale vendor bytes", "utf8");
+		fs.utimesSync(stale, past, past);
+
+		const copied = stageHarness(fixture.vsDir);
+
+		assert.deepEqual(copied, [...HARNESS_FILES]);
+		assert.equal(
+			fs.statSync(unchanged).mtimeMs,
+			past.getTime(),
+			"byte-identical harness asset must not be recopied",
+		);
+		assert.notEqual(
+			fs.readFileSync(stale, "utf8"),
+			"stale vendor bytes",
+			"changed/stale harness asset must be overwritten",
+		);
+		assert.deepEqual(missingHarnessFiles(fixture.vsDir), []);
+	} finally {
+		fixture.cleanup();
+	}
+});

@@ -43,6 +43,12 @@
  *   (Rest `Test::Stage::Runtime` companion). It is preserved on the
  *   normalised module only when present, so manifests without it keep their
  *   existing shape.
+ * - Additive build-time-import provenance: a module `provenance` object
+ *   (`{ sourceSHA256, outputSHA256, map? }`) is preserved per module, and a
+ *   top-level `build` object (`{ schema, program, artifact, certificate?,
+ *   digest, configDigest, planDigest? }`)
+ *   is preserved on the normalised manifest. Both are optional; older
+ *   manifests keep their existing shape.
  *
  * An unknown future schema is refused rather than guessed at. A missing
  * schema is assumed to be 1 and recorded as a warning.
@@ -484,10 +490,18 @@ export function parseManifest(text, { source = "<manifest>" } = {}) {
 			normalised.runtime = runtime;
 		}
 
+		if (
+			entry.provenance &&
+			typeof entry.provenance === "object" &&
+			!Array.isArray(entry.provenance)
+		) {
+			normalised.provenance = entry.provenance;
+		}
+
 		modules.push(normalised);
 	}
 
-	return {
+	const normalisedManifest = {
 		generator: optionalString(root.generator),
 		harness: optionalStringArray(root.harness),
 		modules,
@@ -495,6 +509,12 @@ export function parseManifest(text, { source = "<manifest>" } = {}) {
 		schema,
 		warnings,
 	};
+
+	if (root.build && typeof root.build === "object" && !Array.isArray(root.build)) {
+		normalisedManifest.build = root.build;
+	}
+
+	return normalisedManifest;
 }
 
 /**

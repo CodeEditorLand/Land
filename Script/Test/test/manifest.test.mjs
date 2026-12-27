@@ -601,3 +601,49 @@ test("node eligibility excludes the upstream Node runner's explicit globs and no
 	assert.equal(outsideTestGlob.applicable, false);
 	assert.match(outsideTestGlob.reason, /upstream Node test glob/);
 });
+
+test("preserves additive build-time-import provenance without changing older manifests", () => {
+	const build = {
+		schema: 1,
+		artifact: "vs/land-test/test-build.certificate.json",
+		digest: "a".repeat(64),
+		certificate: "Land.Certificate/1",
+	};
+	const provenance = {
+		sourceSHA256: "b".repeat(64),
+		outputSHA256: "c".repeat(64),
+		map: "strings.test.js.map",
+	};
+	const manifest = parseManifest(
+		JSON.stringify({
+			schema: 2,
+			generator: "Rest Test::Stage",
+			roots: ["vs/base/test/common"],
+			build,
+			modules: [
+				{
+					module: "vs/base/test/common/strings.test",
+					layer: "common",
+					kind: "test",
+					provenance,
+				},
+			],
+		}),
+	);
+
+	assert.deepEqual(manifest.build, build);
+	assert.deepEqual(manifest.modules[0].provenance, provenance);
+
+	const older = parseManifest(
+		JSON.stringify({
+			schema: 2,
+			generator: "Rest Test::Stage",
+			modules: [
+				{ module: "vs/base/test/common/strings.test", layer: "common", kind: "test" },
+			],
+		}),
+	);
+
+	assert.equal("build" in older, false);
+	assert.equal("provenance" in older.modules[0], false);
+});

@@ -16,6 +16,20 @@
  *   upstream-shaped repo root (`out/` link to the staged tree, `node_modules/`
  *   link, `src/vs/` read-only test assets with an overlay for snapshot
  *   writes) so `_VSCODE_FILE_ROOT` points at a stable source/out layout.
+ * - `resolveSidecarNode(repoRoot)` / `resolveNodeRuntime(repoRoot)`: newest
+ *   provisioned SideCar Node runtime (`Element/SideCar/<triple>/NODE/<major>`,
+ *   highest numeric major, `node.exe` on Windows or `bin/node` on POSIX);
+ *   explicit `LAND_TEST_NODE` wins, `LAND_TEST_NO_SIDECAR=1` keeps the
+ *   current process. `run.mjs` re-executes under that runtime once.
+ * - `runNodeLane({ ..., applicability, applicabilityProfilePath, shardIndex,
+ *   shardCount })`: after the run, the declarative
+ *   `land.test.applicability.v1` overlay classifies only named failed tests as
+ *   `not_applicable` (preserving passes and every other failure), recomputes
+ *   totals and records `report.applicability` provenance. A malformed profile
+ *   degrades to a warning and masks nothing. With `shardCount > 1`, only
+ *   `runnable[index % count]` modules are executed in this process;
+ *   host-inapplicable entries are carried by every shard and collapsed by
+ *   `mergeShardReports`.
  *
  * ## Globals installed (upstream `test/unit/node/index.ts` compatible)
  *
@@ -1660,6 +1674,9 @@ export async function runNodeLane(options) {
 	}
 
 	const manifestInfo = {
+		...(manifest.build && typeof manifest.build === "object"
+			? { build: manifest.build }
+			: {}),
 		generator: manifest.generator,
 		moduleCount: manifest.modules.length,
 		roots: manifest.roots,
@@ -1934,6 +1951,22 @@ export async function runNodeLane(options) {
 	 * the prepared repo-shaped root with src/build/resources/out. */
 	const fixtureRoot = globals.fixture?.root ?? null;
 	const runtime = readTestRuntime(stagedRoot);
+	if (runtime) {
+		report.testRuntime = {
+			digest: typeof runtime.digest === "string" ? runtime.digest : null,
+			fixtures: Array.isArray(runtime.fixtures?.files)
+				? runtime.fixtures.files.length
+				: 0,
+			packages: Array.isArray(runtime.modules?.entries)
+				? runtime.modules.entries.length
+				: 0,
+			schema: runtime.schema ?? 1,
+			unavailable:
+				runtime.unavailable && typeof runtime.unavailable === "object"
+					? Object.keys(runtime.unavailable).length
+					: 0,
+		};
+	}
 	const runtimeModulesDir = runtime
 		? path.resolve(
 				stagedRoot,

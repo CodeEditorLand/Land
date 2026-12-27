@@ -20,7 +20,6 @@ path = "Source/Library.rs"
 
 [dependencies]
 # --- Workspace crates ---
-Compositional = { workspace = true }
 Evidential = { workspace = true }
 Kernel = { workspace = true }
 

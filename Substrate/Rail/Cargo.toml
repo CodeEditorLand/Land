@@ -22,7 +22,6 @@ proc-macro = true
 [dependencies]
 # --- Workspace crates ---
 Compositional = { workspace = true }
-Connective = { workspace = true }
 
 # --- External crates ---
 proc-macro2 = { workspace = true }

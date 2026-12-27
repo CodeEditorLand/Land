@@ -27,7 +27,6 @@ bbtree = { workspace = true }
 hex = { workspace = true }
 prettyplease = { workspace = true }
 proc-macro2 = { workspace = true }
-quote = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 sha2 = { workspace = true }
@@ -36,6 +35,7 @@ url = { workspace = true }
 walkdir = { workspace = true }
 
 [dev-dependencies]
+quote = { workspace = true }
 TestSupport = { workspace = true }
 
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.

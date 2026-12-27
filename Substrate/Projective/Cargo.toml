@@ -28,11 +28,8 @@ Tabular = { workspace = true }
 
 # --- External crates ---
 serde_json = { workspace = true }
-sha2 = { workspace = true }
 
 [dev-dependencies]
-TestSupport = { workspace = true }
-
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
 name = "File"

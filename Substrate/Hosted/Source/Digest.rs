@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `File::Fn(<Path>) -> Result<String, String>`: reads the file's raw bytes
-//!   and returns their lowercase SHA-256 hex digest; an unreadable path is
-//!   refused as `<path>: <error>`.
+//! - `File::Fn(<Path>) -> Result<String, String>`: returns the lowercase
+//!   SHA-256 hex digest of the file's raw bytes (identical whether or not the
+//!   opt-in metadata-validated memo in `Derivation::Incremental` is enabled);
+//!   an unreadable path is refused as `<path>: read <path>: <error>`.
 //! - `Bytes::Fn(<Bytes>) -> String`: returns the lowercase SHA-256 hex digest
 //!   of the given bytes.
 //! - `Sha512::Fn(<Bytes>) -> String`: returns the lowercase SHA-512 hex digest

@@ -29,6 +29,3 @@ bbtree = { workspace = true }
 proc-macro2 = { workspace = true }
 quote = { workspace = true }
 syn = { workspace = true, features = ["parsing"] }
-
-[dev-dependencies]
-serde_json = { workspace = true }

@@ -1,23 +1,42 @@
-# Land test runner toolkit (`Script/Test`)
+# Land shared test runtime harness (`Script/Test`)
 
-Repo-owned runner for upstream VS Code tests staged by Rest (`LandTestMode=1`)
-into Land's compiled tree. It runs real Mocha against the staged manifest,
-reuses upstream Node-runner globals and exclusion rules, and emits one
-machine-readable report shape for every lane.
+Thin shared runtime harness for upstream VS Code tests staged by Rest
+(`LandTestMode=1`) into Land's compiled tree. It runs real Mocha against the
+staged manifest, reuses upstream Node-runner globals and exclusion rules, and
+emits one machine-readable report shape for every lane. Owner-specific assets
+and entry points live with their owning Element (see "Owner-local entry points"
+below); this directory keeps only the generic `lib/**`, `lanes/**`, `run.mjs`,
+`test/**` and this README.
 
 ## Layout
 
 | File                              | Role                                                                                      |
 | --------------------------------- | ----------------------------------------------------------------------------------------- |
-| `Script/Test/run.mjs`             | CLI entry point (`--lane node`, browser/electron stubs).                                  |
+| `Script/Test/run.mjs`             | CLI entry point: SideCar Node selection, node/browser/electron lanes, bounded `--jobs` shard fan-out and merge. |
 | `Script/Test/lib/manifest.mjs`    | Tolerant, versioned manifest reader; module-id/layer helpers; `--out` resolution.         |
 | `Script/Test/lib/eligibility.mjs` | Upstream Node exclusion globs and `nodeEligibility()` with explicit reasons.              |
-| `Script/Test/lib/report.mjs`      | `land.test.report.v1` builder, totals, `ok`, JSON writer.                                 |
-| `Script/Test/lib/node-lane.mjs`   | Real Mocha TDD Node lane, upstream globals, Node runtime gate.                            |
+| `Script/Test/lib/report.mjs`      | `land.test.report.v1` builder, totals, `ok`, `mergeShardReports()`, JSON writer.          |
+| `Script/Test/lib/applicability.mjs` | Declarative post-run applicability overlay (`land.test.applicability.v1`): classify named failed tests as `not_applicable`, preserve passes/unknown failures, totals patch, provenance digest. |
+| `Script/Test/lib/node-lane.mjs`   | Real Mocha TDD Node lane, upstream globals, Node runtime gate, SideCar runtime resolution, per-module isolation, sharding and overlay integration. |
 | `Script/Test/lib/external.mjs`    | Shared adapter for browser/WebView and Electron-oracle host reports.                      |
-| `Script/Test/lanes/browser.mjs`   | Browser/WebView lane seam: stub, exits 3 until a host adapter is wired.                   |
+| `Script/Test/lanes/browser.mjs`   | Browser/WebView lane over the Sky TestHarness (headless CDP or Tauri DebugREPL).           |
 | `Script/Test/lanes/electron.mjs`  | Electron-oracle lane seam: stub, exits 3 until a host adapter is wired.                   |
-| `Script/Test/test/*.test.mjs`     | Node-built-in `node:test` self-tests with tiny temporary fixtures (no Land build needed). |
+| `Script/Test/test/*.test.mjs`     | Node-built-in `node:test` self-tests with tiny temporary fixtures (no Land build needed; nothing written under `Target`). |
+
+The default applicability profile is owner-local:
+`Element/Rest/Test/Upstream/Applicability/land.json` (the audited Land profile:
+8 rules / 86 declarations for intentional variant, branding,
+environment-prerequisite and known-upstream-defect cases). The Electron oracle
+driver is owner-local at `Element/Rest/Test/Upstream/ElectronOracle.mjs`.
+
+### Owner-local entry points
+
+| Owner | Entry points |
+| --- | --- |
+| Rest (upstream VS Code tests) | `Element/Rest/Test/Upstream/Run.mjs` (spawns this shared `Script/Test/run.mjs` with Rest defaults: `--out Element/Rest/Target/Microsoft/VSCode/out/vs`, `--applicability-profile Element/Rest/Test/Upstream/Applicability/land.json`), `Element/Rest/Test/Upstream/Build.ps1`, `Element/Rest/Test/Upstream/Applicability/land.json`, `Element/Rest/Test/Upstream/ElectronOracle.mjs`, `Element/Rest/Test/Upstream/ElectronOracle/selftest.mjs`, `Element/Rest/Test/Upstream/ServerSmoke.mjs` |
+| Mountain | `Element/Mountain/Test/Run.ps1` + `Element/Mountain/Test/App/**` |
+| Cocoon | vitest via `pnpm --filter @codeeditorland/cocoon test` |
+| Sky workbench harness | `Element/Sky/Source/Workbench/TestHarness/selftest.mjs` |
 
 ## CLI
 
@@ -38,6 +57,11 @@ node Script/Test/run.mjs --lane <node|browser|electron> --out <compiled out/vs o
   --timeout <ms>      Mocha test timeout (default 5000; 30000 when BUILD_ARTIFACTSTAGINGDIRECTORY/GITHUB_WORKSPACE is set)
   --reporter <name>   Mocha console reporter for the node lane, or 'none' (default: spec)
   --include-tests     include per-test outcomes in each module entry (larger report)
+  --jobs <n>          node lane: run n bounded shard child processes (1..32) and merge into one report (default 1)
+  --shard <i>/<n>     node lane: run only shard i (0-based) of n directly (CI matrix); --jobs runs all n and merges
+  --node <path>       node executable for the node lane (default: newest SideCar runtime; env LAND_TEST_NODE also wins)
+  --applicability-profile <path>  declarative applicability profile (default Element/Rest/Test/Upstream/Applicability/land.json)
+  --no-applicability  disable the post-run applicability overlay (for example to inspect raw upstream failures)
   --help, -h
 ```
 
@@ -49,7 +73,36 @@ missing module, unexpected zero tests, Node < 24); `2` usage or manifest error;
 `.../Static/Application`; the manifest is located at
 `<vs>/land-test/manifest.json`.
 
+### Node runtime (SideCar)
+
+For `--lane node`, `run.mjs` resolves the newest provisioned SideCar Node
+runtime by highest numeric major under
+`Element/SideCar/<triple>/NODE/<major>/` (`node.exe` on Windows, `bin/node` on
+POSIX; triple mapping matches Maintain's `Target::Detect`). It re-executes
+itself once under that executable, so `nodeVersion` and `nodeRuntime` in the
+report name the runtime that actually ran the tests (v24.24.0 on the audited
+host). Precedence: `--node <path>` / `LAND_TEST_NODE` (explicit, must exist) →
+newest SideCar runtime → current process. `LAND_TEST_NO_SIDECAR=1` keeps the
+current process runtime. A SideCar runtime older than the upstream required
+major is refused by the normal version gate rather than silently bypassed.
+
 ## Opt-in test build
+
+**Default-off gates.** Nothing in `Script/Test` runs from a normal/default
+build or package: the harness is an explicitly invoked program/script
+(`run.mjs`, `lanes/browser.mjs`, the owner-local Rest entry points such as
+`Element/Rest/Test/Upstream/Run.mjs` and `ElectronOracle.mjs`, or the explicit
+`Test:Upstream*` package scripts). The build-side gates stay owned by their
+elements: Rest compiles/stages tests, `test-runtime.json`, curated fixtures and
+test-only packages only when `LandTestMode=1` (unset/0 skips discovery,
+compilation, harness staging and refuses to package a tree containing
+`vs/land-test`); Electron oracle requires `LAND_ELECTRON_ORACLE=1`; the browser
+harness copy is opt-in (`--stage-harness`, default false). Runner-side features
+are opt-in too: `--jobs` defaults to 1, `--shard` defaults to 1/1, `--node`
+defaults to the SideCar runtime only when the runner is already invoked, and
+the applicability overlay runs only inside an explicit Node-lane invocation
+(`--no-applicability` disables it). No test-only dependency or fixture is
+staged by a default build.
 
 Normal developer and product builds do nothing test-related. The single gate is
 `LandTestMode=1`; unset builds publish `LandTestMode=0`, skip discovery,
@@ -63,8 +116,11 @@ $env:LandTestRoots = 'all'
 cargo run -p Maintain -- Build --Profile debug-bundled -- --no-bundle
 Remove-Item Env:LandTestMode, Env:LandTestRoots
 
-# Real Mocha, Node-selected subset. Uses host Node >= 24.
+# Real Mocha, Node-selected subset. Uses newest SideCar Node >= 24 (or --node).
 pnpm Test:Upstream:Node -- --out Element/Rest/Target/Microsoft/VSCode/out/vs --variant Full
+
+# Parallel shard fan-out (bounded 1..32) merged into the same canonical report.
+node Script/Test/run.mjs --lane node --out Element/Rest/Target/Microsoft/VSCode/out/vs --variant Full --jobs 4
 
 # Real Mocha in a headless installed browser (standalone), or a Tauri DebugREPL.
 pnpm Test:Upstream:Browser -- --out Element/Rest/Target/Microsoft/VSCode/out/vs --variant Full
@@ -191,9 +247,40 @@ to be 1 with a warning. Tolerated aliases:
   installed when present (upstream's `Errors` check is reported as a top-level
   error instead of a synthetic test).
 - **Runtime gate**: upstream `remote/package.json` `nativeBuild.target` is
-  `24.23.0`, so the required major is 24. The host Node 26.15.1 passes; Node <
-  24 is refused with exit 1 and a clear error (no bypass flag or env var).
-  `nodeVersion` is always recorded in the report.
+  `24.23.0`, so the required major is 24. `run.mjs` prefers the newest numeric
+  SideCar runtime (v24.24.0 on the audited host; see above) and records both
+  `nodeVersion` and `nodeRuntime { source, executable, version, major, triple? }`.
+  Node < 24 is refused with exit 1 and a clear error (no bypass flag or env var).
+- **Declarative applicability overlay**: after all modules run and unexpected
+  process errors are reconciled, `runNodeLane` applies
+  `Element/Rest/Test/Upstream/Applicability/land.json` (`land.test.applicability.v1`) to the
+  assembled module records. Only failed tests of `type: "test"` named by an
+  active rule (exact title or regex, with optional `requires` on
+  brandProfile/variant/capabilities/fixture SHA-256) are reclassified: they are
+  removed from `failures`/`failed`, recorded in `notApplicableTests` /
+  `notApplicableFailures` with rule id, class, reason and evidence, and a module
+  with remaining passes stays `passed` (a module with only matched failures
+  becomes `not_applicable` with a reason). Hooks, load/timeout/missing/empty
+  failures, passes and unknown failures are never masked. `finalizeReport`
+  recomputes totals/`ok`, then `totals.notApplicableTests` is added; the report
+  records `applicability { schema, profile, digest, matched }`. A missing or
+  malformed profile degrades to an `applicability overlay skipped: ...` warning
+  and masks nothing. `--no-applicability` disables classification;
+  `--applicability-profile <path>` selects another profile (tests use this).
+  Rules for modules absent from a partial run are skipped; a rule that declares
+  a title which matches no failed test in a present module emits a warning.
+- **Speed, sharding and isolation**: the manifest and `test-runtime.json` are
+  read once per lane process; the fixture root (upstream `src` links, merged
+  product + test-runtime `node_modules`, curated fixture overlay) is prepared
+  once per process and cleaned in `finally`. `--jobs n` spawns at most n
+  bounded shard children (each with its own fixture root and module globals);
+  shard `i` runs runnable module `index % n === i`. Host-inapplicable/missing
+  entries are carried by every shard and collapsed by `mergeShardReports`,
+  which recomputes totals/`ok`, de-duplicates errors/warnings, restores
+  canonical manifest order and makes the global zero-selection decision once.
+  `--shard i/n` runs one slice directly for a CI matrix. The browser lane's
+  `stageHarness` is write-if-changed: byte-identical vendor/harness assets are
+  not recopied on repeated `--stage` runs, while stale files are restored.
 - **Selection**: only manifest modules are run. `--module` selects by manifest
   id (repeatable/comma-separated); an id not in the manifest is a `missing`
   module failure. `--grep` follows Mocha full-title matching; modules with no
@@ -255,6 +342,8 @@ themselves were reused).
 	"selection": { "modules": null, "grep": null },
 	"ok": true,
 	"mochaVersion": "12.0.3",
+	"nodeRuntime": { "source": "sidecar", "executable": ".../Element/SideCar/x86_64-pc-windows-msvc/NODE/24/node.exe", "version": "v24.24.0", "major": 24, "triple": "x86_64-pc-windows-msvc" },
+	"applicability": { "schema": "land.test.applicability.v1", "profile": "land", "digest": "<sha256 of land.json>", "matched": 0 },
 	"totals": {
 		"modules": 1,
 		"passed": 2,
@@ -300,6 +389,22 @@ themselves were reused).
   `tests: [{ title, state, durationMs }]` per module.
 - `ok` is true only with no `errors`, no failing module state, and either at
   least one selected test or only `not_applicable` modules.
+- `totals.notApplicableTests` counts individual failed tests classified by the
+  applicability overlay; each affected module carries `notApplicableTests` and
+  `notApplicableFailures: [{ ...failure, applicability: "not_applicable",
+  ruleId, class, reason, evidence }]`. `applicability.matched` is the same
+  total for the run (summed across shards).
+- `nodeRuntime` records the Node executable/source/version that executed the
+  lane. `shards: { count, index }` records the shard assignment; a merged
+  `--jobs` report has `index: null` and manifest-ordered modules.
+- Optional provenance from the additive build-time-import contract is
+  surfaced without changing older manifests: `manifest.build { schema,
+  program, artifact, certificate, digest, configDigest, planDigest? }` and
+  per-module `provenance { sourceSHA256, outputSHA256, map? }` are preserved by the
+  manifest reader; the Node report records `testRuntime { schema, digest,
+  fixtures, packages, unavailable }` when `<Target>/test-runtime.json` exists
+  (schema 1 fields stay authoritative; additive `digest`/per-fixture digests
+  are tolerated).
 
 ## Self-tests
 
@@ -317,7 +422,13 @@ Coverage: schema-1 parse, tolerant schema-2/id/hosts/string entries, unknown
 schema refusal, duplicate warning, id/layer helpers, `--out` resolution,
 traversal refusal, upstream glob matching and eligibility reasons; report
 totals/ok, Sky report adapter, browser/electron stubs, Node runtime gate, report
-writer; end-to-end CLI for pass, pending/skip (`test.skip`, `this.skip()`),
+writer; applicability overlay matching/preservation/conditions/totals/provenance
+against synthetic and report-backed fixtures (16 tests); newest SideCar runtime
+resolution (numeric majors, Windows/POSIX layouts, explicit/no-SideCar
+overrides); bounded `--jobs`/`--shard` merge, failure totals and usage errors;
+Node-lane overlay integration, unknown-failure preservation and malformed-profile
+degradation; browser harness write-if-changed staging; end-to-end CLI for pass,
+pending/skip (`test.skip`, `this.skip()`),
 failing test, failing hook, load error, missing compiled module, missing
 requested module, grep match/no-match/regex literal, module filter
 (single/comma/repeated/unknown), `not_applicable` (layer, explicit hosts,
@@ -348,8 +459,8 @@ exit 3.
   `Script/Test/lib/external.mjs`, then return `{exitCode, report}` from
   `lanes/browser.mjs`'s `runBrowserLane`. Until then the CLI exits 3 with a
   clear not-wired error. Do not add a competing browser harness here.
-- **Electron-oracle lane**: the opt-in oracle driver is
-  `Script/Test/ElectronOracle.mjs` (gate `LAND_ELECTRON_ORACLE`; commands
+- **Electron-oracle lane**: the opt-in oracle driver is owner-local at
+  `Element/Rest/Test/Upstream/ElectronOracle.mjs` (gate `LAND_ELECTRON_ORACLE`; commands
   `check`, `install`, `stage`, `run`, `diff`; its own
   `land.electron-oracle.report.v1` / `diff.v1` shapes). It is separate from this
   CLI. To expose the oracle through `run.mjs --lane electron`, wire

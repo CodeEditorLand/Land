@@ -18,15 +18,11 @@ workspace = true
 name = "Connective"
 path = "Source/Library.rs"
 
-[dependencies]
+[dev-dependencies]
 # --- Workspace crates ---
 Compositional = { workspace = true }
 Operational = { workspace = true }
 
-# --- External crates ---
-toml = { workspace = true }
-
-[dev-dependencies]
 TestSupport = { workspace = true }
 
 bbtree = { workspace = true }

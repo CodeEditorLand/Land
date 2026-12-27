@@ -37,7 +37,7 @@ use std::{
 	path::PathBuf,
 	sync::{
 		Arc,
-		atomic::{AtomicUsize, Ordering},
+		atomic::{AtomicBool, AtomicUsize, Ordering},
 	},
 };
 
@@ -502,4 +502,475 @@ fn Prelude_Error_Aborts_Before_Compute() {
 
 	assert!(Outcome.is_err());
 	assert_eq!(Input.Counter.load(Ordering::SeqCst), 0);
+}
+
+// --- Hosted::Derivation::Incremental: opt-in fingerprint/digest acceleration
+// ---
+
+#[derive(Clone)]
+struct CachedInput {
+	Cache:PathBuf,
+
+	Mode:Hosted::Derivation::Incremental::Mode,
+
+	Files:Vec<(String, PathBuf)>,
+
+	Descriptor:String,
+
+	Counter:Arc<AtomicUsize>,
+}
+
+struct CachedDomain;
+
+fn parts_of(Input:&CachedInput) -> Vec<Hosted::Derivation::Incremental::Part> {
+	use Hosted::Derivation::Incremental::Part;
+
+	let mut Parts = vec![
+		Part::Text(CachedDomain::ID),
+		Part::Text(CachedDomain::VERSION),
+		Part::Text(&Input.Descriptor),
+	];
+
+	for (Label, Path) in &Input.Files {
+		Parts.push(Part::Labeled(Label.clone(), Path.clone()));
+	}
+
+	Parts
+}
+
+impl Domain for CachedDomain {
+	type Input = CachedInput;
+
+	type Output = usize;
+
+	const ID:&'static str = "Test.Incremental";
+
+	const VERSION:&'static str = "1";
+
+	fn Fingerprint(Input:&Self::Input) -> Result<Fingerprint, Error> {
+		use Hosted::Derivation::Incremental::Policy;
+
+		let Parts = parts_of(Input);
+
+		let Policy = Policy {
+			Mode:Input.Mode,
+			Root:Some(Input.Cache.clone()),
+			Workers:4,
+		};
+
+		Hosted::Derivation::Incremental::Fingerprint_With(
+			&Policy,
+			Self::ID,
+			Self::VERSION,
+			&Input.Descriptor,
+			&Parts,
+		)
+	}
+
+	fn Derive(
+		Input:&Self::Input,
+		_Context:&Context<'_>,
+	) -> Result<Self::Output, Error> {
+		Input.Counter.fetch_add(1, Ordering::SeqCst);
+
+		Ok(Input.Files.len())
+	}
+}
+
+fn raw_fingerprint(Input:&CachedInput) -> Fingerprint {
+	let mut Fp = Fingerprint::New();
+
+	Fp.Text(CachedDomain::ID);
+	Fp.Text(CachedDomain::VERSION);
+	Fp.Text(&Input.Descriptor);
+
+	for (Label, Path) in &Input.Files {
+		Fp.Text(Label);
+		Fp.Path(Path).expect("raw path");
+	}
+
+	Fp
+}
+
+fn manual_key(Machine:&str, Input:&CachedInput) -> Hosted::Derivation::Key {
+	let Fp = raw_fingerprint(Input);
+
+	Hosted::Derivation::Key::Of(&[
+		Machine.as_bytes(),
+		CachedDomain::ID.as_bytes(),
+		CachedDomain::VERSION.as_bytes(),
+		Fp.As_Bytes(),
+	])
+}
+
+#[test]
+fn Incremental_Fingerprint_Matches_Raw_Key_And_Machine_Version() {
+	use Hosted::Derivation::Incremental::{self, Mode, Policy};
+
+	let Dir = Scratch::Dir::Fn("hosted-incremental", "parity");
+
+	let Cache = Scratch::Dir::Fn("hosted-incremental", "parity-cache");
+
+	let A = Dir.join("a.txt");
+
+	let B = Dir.join("b.bin");
+
+	std::fs::write(&A, b"alpha").expect("write a");
+
+	std::fs::write(&B, [0u8, 1, 2, 255]).expect("write b");
+
+	let Input = CachedInput {
+		Cache:Cache.clone(),
+
+		Mode:Mode::Auto,
+
+		Files:vec![
+			("a.txt".to_string(), A.clone()),
+			("b.bin".to_string(), B.clone()),
+		],
+
+		Descriptor:"parity".to_string(),
+
+		Counter:Arc::new(AtomicUsize::new(0)),
+	};
+
+	let Expected = raw_fingerprint(&Input);
+
+	let Parts = parts_of(&Input);
+
+	// Off and a direct helper call outside a machine scope both return the
+	// exact raw bytes of Text/Path.
+	let Off = Incremental::Fingerprint_With(
+		&Policy::Off(),
+		CachedDomain::ID,
+		CachedDomain::VERSION,
+		&Input.Descriptor,
+		&Parts,
+	)
+	.expect("off fingerprint");
+
+	assert_eq!(Off.As_Bytes(), Expected.As_Bytes());
+
+	let Outside = Incremental::Fingerprint_With(
+		&Policy::With_Root(Cache.clone()),
+		CachedDomain::ID,
+		CachedDomain::VERSION,
+		&Input.Descriptor,
+		&Parts,
+	)
+	.expect("outside fingerprint");
+
+	assert_eq!(Outside.As_Bytes(), Expected.As_Bytes());
+	assert!(Outside.Precomputed_Key().is_none());
+
+	let Machine = Machine::New();
+
+	let First = Machine.Key_Of::<CachedDomain>(&Input).expect("first key");
+
+	assert_eq!(First, manual_key(Hosted::Derivation::MachineVersion, &Input));
+
+	let Derived = Machine.Derive::<CachedDomain>(&Input).expect("derive");
+
+	assert_eq!(Derived.Key, First);
+	assert_eq!(Input.Counter.load(Ordering::SeqCst), 1);
+
+	// A persistent base-key record was written for the first call.
+	assert!(
+		std::fs::read_dir(Cache.join("keys"))
+			.map(|mut Each| Each.next().is_some())
+			.unwrap_or(false),
+		"key record expected"
+	);
+
+	// A fresh machine with the same cache returns the same key.
+	let Second = Machine::New();
+
+	assert_eq!(
+		Second.Key_Of::<CachedDomain>(&Input).expect("second key"),
+		First
+	);
+
+	// Audit mode recomputes the raw bytes and agrees.
+	let Verify = CachedInput { Mode:Mode::Verify, ..Input.clone() };
+
+	assert_eq!(
+		Machine::New().Key_Of::<CachedDomain>(&Verify).expect("verify key"),
+		First
+	);
+
+	// A custom machine version is folded into the key and into the cache
+	// addressing, never served from the default-version record.
+	let Other = Machine::With_Version("test-version/2");
+
+	let Other_Key = Other.Key_Of::<CachedDomain>(&Input).expect("other key");
+
+	assert_eq!(Other_Key, manual_key("test-version/2", &Input));
+	assert_ne!(Other_Key, First);
+
+	Incremental::Clear(&Cache);
+
+	Scratch::Clean::Fn(&Dir);
+
+	Scratch::Clean::Fn(&Cache);
+}
+
+#[test]
+fn Incremental_Fingerprint_Invalidates_On_Content_Mtime_And_Size() {
+	use Hosted::Derivation::Incremental::{self, Mode};
+
+	let Dir = Scratch::Dir::Fn("hosted-incremental", "invalidate");
+
+	let Cache = Scratch::Dir::Fn("hosted-incremental", "invalidate-cache");
+
+	let File = Dir.join("f.txt");
+
+	std::fs::write(&File, b"aaaa").expect("write");
+
+	let Input = CachedInput {
+		Cache:Cache.clone(),
+
+		Mode:Mode::Auto,
+
+		Files:vec![("f.txt".to_string(), File.clone())],
+
+		Descriptor:"invalidate".to_string(),
+
+		Counter:Arc::new(AtomicUsize::new(0)),
+	};
+
+	let Machine = Machine::New();
+
+	let K0 = Machine.Key_Of::<CachedDomain>(&Input).expect("k0");
+
+	assert_eq!(K0, manual_key(Hosted::Derivation::MachineVersion, &Input));
+
+	let Old =
+		std::fs::metadata(&File).expect("metadata").modified().expect("mtime");
+
+	// Same size, different content, restored mtime: a spoofed timestamp must
+	// not reuse the previous key (ctime on Unix, change time on Windows).
+	std::fs::write(&File, b"bbbb").expect("rewrite");
+
+	std::fs::OpenOptions::new()
+		.write(true)
+		.open(&File)
+		.expect("open")
+		.set_modified(Old)
+		.expect("restore mtime");
+
+	let K1 = Machine.Key_Of::<CachedDomain>(&Input).expect("k1");
+
+	assert_ne!(K1, K0, "same-size rewrite with restored mtime must invalidate");
+	assert_eq!(K1, manual_key(Hosted::Derivation::MachineVersion, &Input));
+
+	// Size change invalidates.
+	std::fs::write(&File, b"bbbbb").expect("grow");
+
+	let K2 = Machine.Key_Of::<CachedDomain>(&Input).expect("k2");
+
+	assert_ne!(K2, K1);
+	assert_eq!(K2, manual_key(Hosted::Derivation::MachineVersion, &Input));
+
+	// Restoring the original bytes restores the original key.
+	std::fs::write(&File, b"aaaa").expect("restore");
+
+	let K3 = Machine.Key_Of::<CachedDomain>(&Input).expect("k3");
+
+	assert_eq!(K3, K0);
+
+	Incremental::Clear(&Cache);
+
+	Scratch::Clean::Fn(&Dir);
+
+	Scratch::Clean::Fn(&Cache);
+}
+
+#[test]
+fn Incremental_Digest_Cache_Parity_And_Invalidation() {
+	use Hosted::Derivation::Incremental::{self, Policy};
+
+	let Dir = Scratch::Dir::Fn("hosted-incremental", "digest");
+
+	let Cache = Scratch::Dir::Fn("hosted-incremental", "digest-cache");
+
+	let File = Dir.join("d.bin");
+
+	std::fs::write(&File, b"hello").expect("write");
+
+	let Policy = Policy::With_Root(Cache.clone());
+
+	let Expected = (Hosted::Digest::Bytes::Fn(b"hello"), 5u64);
+
+	assert_eq!(
+		Incremental::File_Digest_With(&Policy, &File).expect("digest"),
+		Expected
+	);
+	assert_eq!(
+		Incremental::File_Digest_With(&Policy::Off(), &File).expect("raw"),
+		Expected
+	);
+	assert_eq!(Incremental::File_Digest(&File).expect("env digest"), Expected);
+
+	Incremental::Flush();
+
+	let Shards:Vec<PathBuf> = std::fs::read_dir(Cache.join("digests"))
+		.map(|Each| Each.flatten().map(|Entry| Entry.path()).collect())
+		.unwrap_or_default();
+
+	assert!(!Shards.is_empty(), "flushed digest shard expected");
+
+	let Old =
+		std::fs::metadata(&File).expect("metadata").modified().expect("mtime");
+
+	// Same size, restored mtime: digest must still change.
+	std::fs::write(&File, b"world").expect("rewrite");
+
+	std::fs::OpenOptions::new()
+		.write(true)
+		.open(&File)
+		.expect("open")
+		.set_modified(Old)
+		.expect("restore mtime");
+
+	let Changed =
+		Incremental::File_Digest_With(&Policy, &File).expect("changed");
+
+	assert_eq!(Changed, (Hosted::Digest::Bytes::Fn(b"world"), 5));
+	assert_ne!(Changed.0, Expected.0);
+
+	let Verified = Incremental::File_Digest_With(
+		&Policy::Verify_With_Root(Cache.clone()),
+		&File,
+	)
+	.expect("verify");
+
+	assert_eq!(Verified, Changed);
+
+	std::fs::write(&File, b"world!").expect("grow");
+
+	let Grown = Incremental::File_Digest_With(&Policy, &File).expect("grown");
+
+	assert_eq!(Grown, (Hosted::Digest::Bytes::Fn(b"world!"), 6));
+
+	assert_eq!(
+		Hosted::Digest::File::Fn(&File).expect("hosted digest"),
+		Hosted::Digest::Bytes::Fn(b"world!")
+	);
+
+	Incremental::Clear(&Cache);
+
+	Scratch::Clean::Fn(&Dir);
+
+	Scratch::Clean::Fn(&Cache);
+}
+
+#[test]
+fn Incremental_Parallel_Map_Is_Ordered_Bounded_And_Cancellable() {
+	use Hosted::Derivation::Incremental::{
+		Map_Outcome,
+		Parallel_Map,
+		Parallel_Try_Map,
+	};
+
+	let Items:Vec<usize> = (0..257).collect();
+
+	let One:Vec<(usize, usize)> =
+		Parallel_Map(&Items, 1, |Index, Value| (Index, *Value * 3));
+
+	let Many:Vec<(usize, usize)> =
+		Parallel_Map(&Items, 8, |Index, Value| (Index, *Value * 3));
+
+	assert_eq!(One, Many);
+	assert_eq!(Many.len(), Items.len());
+
+	let Active = AtomicUsize::new(0);
+
+	let Peak = AtomicUsize::new(0);
+
+	let _ = Parallel_Map(&Items, 4, |_, _| {
+		let Now = Active.fetch_add(1, Ordering::SeqCst) + 1;
+
+		Peak.fetch_max(Now, Ordering::SeqCst);
+
+		std::thread::yield_now();
+
+		Active.fetch_sub(1, Ordering::SeqCst);
+	});
+
+	assert!(Peak.load(Ordering::SeqCst) <= 4, "worker pool must stay bounded");
+
+	let Outcome:Map_Outcome<usize, usize> = Parallel_Try_Map(
+		&Items,
+		4,
+		|Index, _| {
+			if Index == 7 || Index == 3 { Err(Index) } else { Ok(Index) }
+		},
+		None,
+	);
+
+	match Outcome {
+		Map_Outcome::Failed(Why) => assert_eq!(Why, 3),
+
+		_ => panic!("expected the lowest-index failure"),
+	}
+
+	let Cancel = AtomicBool::new(true);
+
+	let Calls = AtomicUsize::new(0);
+
+	let Cancelled:Map_Outcome<usize, usize> = Parallel_Try_Map(
+		&Items,
+		4,
+		|_, _| {
+			Calls.fetch_add(1, Ordering::SeqCst);
+
+			Ok(0)
+		},
+		Some(&Cancel),
+	);
+
+	assert!(matches!(Cancelled, Map_Outcome::Cancelled));
+	assert_eq!(Calls.load(Ordering::SeqCst), 0);
+}
+
+#[test]
+fn Incremental_Walk_Files_Is_Deterministic() {
+	use Hosted::Derivation::Incremental::Walk_Files;
+
+	let Dir = Scratch::Dir::Fn("hosted-incremental", "walk");
+
+	std::fs::create_dir_all(Dir.join("nested/deep")).expect("dirs");
+
+	for (Relative, Text) in [
+		("one.txt", "1"),
+		("nested/two.txt", "2"),
+		("nested/deep/three.rs", "3"),
+	] {
+		std::fs::write(Dir.join(Relative), Text).expect("write");
+	}
+
+	let One = Walk_Files(&[Dir.clone()], true, 1);
+
+	let Many = Walk_Files(&[Dir.clone()], true, 8);
+
+	assert_eq!(One, Many);
+	assert_eq!(One.len(), 3);
+
+	let mut Expected = vec![
+		Dir.join("one.txt"),
+		Dir.join("nested/two.txt"),
+		Dir.join("nested/deep/three.rs"),
+	];
+
+	Expected.sort();
+
+	assert_eq!(One, Expected);
+
+	// Symlink-skipping mode matches walkdir's default listing.
+	assert_eq!(
+		Walk_Files(&[Dir.clone()], false, 4),
+		Hosted::Walk::FilesAny::Fn(&Dir, &[])
+	);
+
+	Scratch::Clean::Fn(&Dir);
 }

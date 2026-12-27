@@ -40,6 +40,18 @@
 //!   reentrant nested derivations and concurrent callers cannot deadlock. Two
 //!   concurrent first calls for the same key may compute once each and store
 //!   the identical deterministic result; later calls hit memory.
+//! - `Incremental` (opt-in, `LAND_DERIVER_CACHE=auto|verify`, default `off`)
+//!   accelerates fingerprinting without changing keys: domains build an ordered
+//!   `Incremental::Part` list and call `Incremental::Fingerprint_Of`, which
+//!   reuses a previously computed base key when every file's metadata stamp
+//!   (size, mtime, ctime/change time, file id, ...) is unchanged and otherwise
+//!   builds the exact raw fingerprint bytes (parallel reads, deterministic
+//!   order). `Fingerprint::Path` semantics are unchanged;
+//!   `Incremental::File_Digest_IO` is the metadata-validated SHA-256 file
+//!   digest cache used by `Digest::File`, `Certificate::Fresh`,
+//!   `FactSnapshot::Check` and `Provenance::Digest`. A cache hit returns a
+//!   `Fingerprint` carrying the precomputed key; `Machine::Key_Of` returns it
+//!   directly. See `Incremental` for the trust model, bounds and fallbacks.
 //!
 //! ## Limits
 //!
@@ -69,6 +81,8 @@ use std::{
 
 use serde::{Deserialize, Serialize};
 
+pub mod Incremental;
+
 /// Engine version folded into every cache key and persistent record.
 pub const MachineVersion:&str = "land-derivation/1";
 
@@ -87,14 +101,14 @@ impl Key {
 	/// Length-prefixed SHA-256 of the ordered parts; unambiguous across
 	/// concatenation.
 	pub fn Of(Parts:&[&[u8]]) -> Self {
-		let mut Buffer:Vec<u8> = Vec::new();
+		let mut Stream = crate::Digest::Stream::Struct::New();
 
 		for Part in Parts {
-			Buffer.extend_from_slice(&(Part.len() as u64).to_le_bytes());
-			Buffer.extend_from_slice(Part);
+			Stream.Update(&(Part.len() as u64).to_le_bytes());
+			Stream.Update(Part);
 		}
 
-		Key(crate::Digest::Bytes::Fn(&Buffer))
+		Key(Stream.Finish())
 	}
 
 	/// The lowercase hex text.
@@ -163,6 +177,10 @@ impl std::error::Error for Error {}
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Fingerprint {
 	Bytes:Vec<u8>,
+
+	/// Base key already computed by `Incremental::Fingerprint_Of` for this
+	/// exact fingerprint; `Machine::Key_Of` returns it without re-hashing.
+	Precomputed:Option<Key>,
 }
 
 impl Fingerprint {
@@ -170,6 +188,7 @@ impl Fingerprint {
 
 	/// Append length-prefixed bytes.
 	pub fn Bytes(&mut self, Bytes:&[u8]) -> &mut Self {
+		self.Precomputed = None;
 		self.Bytes.extend_from_slice(&(Bytes.len() as u64).to_le_bytes());
 		self.Bytes.extend_from_slice(Bytes);
 		self
@@ -238,7 +257,13 @@ impl Fingerprint {
 
 	pub fn As_Bytes(&self) -> &[u8] { &self.Bytes }
 
-	pub fn Is_Empty(&self) -> bool { self.Bytes.is_empty() }
+	pub fn Is_Empty(&self) -> bool {
+		self.Bytes.is_empty() && self.Precomputed.is_none()
+	}
+
+	/// The base key precomputed by `Incremental::Fingerprint_Of`, when this
+	/// fingerprint was served from the incremental cache.
+	pub fn Precomputed_Key(&self) -> Option<&Key> { self.Precomputed.as_ref() }
 }
 
 /// Severity of one derivation finding.
@@ -617,7 +642,26 @@ impl Machine {
 
 	/// Base key of a domain input without computing the domain.
 	pub fn Key_Of<D:Domain>(&self, Input:&D::Input) -> Result<Key, Error> {
+		let Key = self.Key_Of_Unflushed::<D>(Input)?;
+
+		Incremental::Flush();
+
+		Ok(Key)
+	}
+
+	fn Key_Of_Unflushed<D:Domain>(
+		&self,
+		Input:&D::Input,
+	) -> Result<Key, Error> {
+		// The incremental base-key cache is only consulted inside this
+		// fingerprint scope; direct helper calls always return raw bytes.
+		let _Scope = Incremental::Enter_Machine(&self.Version);
+
 		let Fingerprint = D::Fingerprint(Input)?;
+
+		if let Some(Key) = Fingerprint.Precomputed_Key() {
+			return Ok(Key.clone());
+		}
 
 		Ok(Key::Of(&[
 			self.Version.as_bytes(),
@@ -769,7 +813,11 @@ impl Machine {
 		&self,
 		Input:&D::Input,
 	) -> Result<Outcome<D::Output>, Error> {
-		self.Derive_At::<D>(Input, &[])
+		let Outcome = self.Derive_At::<D>(Input, &[]);
+
+		Incremental::Flush();
+
+		Outcome
 	}
 
 	fn Derive_At<D:Domain>(
@@ -781,7 +829,7 @@ impl Machine {
 			Prelude.Prepare(D::ID)?;
 		}
 
-		let Base = self.Key_Of::<D>(Input)?;
+		let Base = self.Key_Of_Unflushed::<D>(Input)?;
 
 		if Path.iter().any(|Each| Each == &Base) {
 			return Err(Error::New(

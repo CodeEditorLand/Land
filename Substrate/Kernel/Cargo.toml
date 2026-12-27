@@ -23,9 +23,6 @@ path = "Source/Library.rs"
 Evidential = { workspace = true }
 Hosted = { workspace = true }
 
-# --- External crates ---
-sha2 = { workspace = true }
-
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
 name = "Algebra"

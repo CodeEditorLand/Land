@@ -99,10 +99,20 @@ impl DigestRow {
 	///
 	/// Returns a message naming `Relative` when the file cannot be read.
 	pub fn From_File(Root:&Path, Relative:&str) -> Result<Self, String> {
-		let Bytes = std::fs::read(Root.join(Relative))
-			.map_err(|Why| format!("{Relative}: {Why}"))?;
+		// Metadata-validated SHA-256 of the raw bytes (opt-in cache; identical
+		// row whether the file was read or served from the digest memo).
+		let (Sha256, Bytes) = crate::Derivation::Incremental::File_Digest_IO(
+			&Root.join(Relative),
+		)
+		.map_err(|Why| format!("{Relative}: {Why}"))?;
 
-		Ok(Self::From_Bytes(Relative, "File", &Bytes))
+		Ok(DigestRow {
+			Path:Relative.to_string(),
+			Kind:String::from("File"),
+			Sha256,
+			Bytes,
+			Policy:String::new(),
+		})
 	}
 
 	/// Mark a row with an output commit policy.
@@ -496,12 +506,10 @@ fn Read_Row(
 ) -> Result<Option<(String, u64)>, String> {
 	let At = Root.join(&Row.Path);
 
-	match std::fs::read(&At) {
-		Ok(Bytes) => {
-			let Sha = crate::Digest::Bytes::Fn(&Bytes);
-
-			Ok(Some((Sha, Bytes.len() as u64)))
-		},
+	// Metadata-validated SHA-256 of the raw file bytes (opt-in cache; the
+	// digest is identical to reading and hashing the file every time).
+	match crate::Derivation::Incremental::File_Digest_IO(&At) {
+		Ok((Sha, Bytes)) => Ok(Some((Sha, Bytes))),
 
 		Err(Why) if Why.kind() == std::io::ErrorKind::NotFound => Ok(None),
 

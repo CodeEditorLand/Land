@@ -22,9 +22,11 @@ proc-macro = true
 [dependencies]
 # --- Workspace crates ---
 Lexeme = { workspace = true }
-Projective = { workspace = true }
 Store = { workspace = true }
 
 # --- External crates ---
 quote = { workspace = true }
 syn = { workspace = true }
+
+[dev-dependencies]
+Projective = { workspace = true }

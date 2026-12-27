@@ -247,10 +247,8 @@ impl Manifest {
 
 			let Path = Dir.join(Name);
 
-			match std::fs::read(&Path) {
-				Ok(Bytes) => {
-					let Actual = crate::Digest::Bytes::Fn(&Bytes);
-
+			match crate::Derivation::Incremental::File_Digest_IO(&Path) {
+				Ok((Actual, _)) => {
 					if !Actual.eq_ignore_ascii_case(&Table.SHA256) {
 						Problems.push(Problem::New(
 							"table-digest",
@@ -281,10 +279,8 @@ impl Manifest {
 		for (Relative, Recorded) in &self.Inputs {
 			let Path = Root.join(Relative);
 
-			match std::fs::read(&Path) {
-				Ok(Bytes) => {
-					let Actual = crate::Digest::Bytes::Fn(&Bytes);
-
+			match crate::Derivation::Incremental::File_Digest_IO(&Path) {
+				Ok((Actual, _)) => {
 					if !Actual.eq_ignore_ascii_case(Recorded) {
 						Problems.push(Problem::New(
 							"input-digest",

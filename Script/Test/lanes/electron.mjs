@@ -4,7 +4,7 @@
  * The Electron-oracle lane runs staged modules in the packaged/real Electron
  * (or packaged Land oracle) host and records results in the shared
  * `land.test.report.v1` shape. The opt-in oracle driver itself lives at
- * `Script/Test/ElectronOracle.mjs` (gate `LAND_ELECTRON_ORACLE`, commands
+ * `Element/Rest/Test/Upstream/ElectronOracle.mjs` (gate `LAND_ELECTRON_ORACLE`, commands
  * check/install/stage/run/diff, its own `land.electron-oracle.*` schemas).
  * This module is only the shared-report seam: it is a stub and launches no
  * Electron process.
@@ -25,7 +25,7 @@ export const HOST_ADAPTER_WIRED = false;
 export const WIRING_HINT =
 	"electron-oracle lane host adapter is not wired yet: no Electron/oracle adapter is configured. " +
 	"The shared report adapter is Script/Test/lib/external.mjs (adaptWorkbenchModuleReport, buildExternalLaneReport); " +
-	"the opt-in oracle driver is Script/Test/ElectronOracle.mjs (gate LAND_ELECTRON_ORACLE); " +
+	"the opt-in oracle driver is Element/Rest/Test/Upstream/ElectronOracle.mjs (gate LAND_ELECTRON_ORACLE); " +
 	"an adapter should feed its per-module results into the shared report. This CLI does not launch Electron.";
 
 /**
