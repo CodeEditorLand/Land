@@ -7,7 +7,7 @@ fn Fn() {
 	assert_unchanged(
 		r#"async fn f(State: &Mutex<State>) -> String {
             let Body = match State.lock() {
-                Ok(State) => State.Json(),
+                Ok(State) => State.JSON(),
                 Err(_) => String::from("{}"),
             };
 

@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Param |> Texted("commandId", "")` expands to the same tokens as
-//!   `Texted(Param, "commandId", "")`.
+//! - `Param |> Texted("commandID", "")` expands to the same tokens as
+//!   `Texted(Param, "commandID", "")`.
 
 #[test]
 fn Fn() {
 	assert_eq!(
-		Expand_Pipeline(r#"Param |> Texted("commandId", "")"#),
-		Expand(r#"Texted(Param, "commandId", "")"#)
+		Expand_Pipeline(r#"Param |> Texted("commandID", "")"#),
+		Expand(r#"Texted(Param, "commandID", "")"#)
 	);
 }
 

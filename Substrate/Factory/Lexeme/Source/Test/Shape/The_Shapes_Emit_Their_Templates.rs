@@ -7,9 +7,9 @@
 
 #[test]
 fn Fn() {
-	let Texted = Expand(r#"Texted(Param, "commandId", "")"#);
+	let Texted = Expand(r#"Texted(Param, "commandID", "")"#);
 
-	assert!(Texted.contains(". get (\"commandId\")"), "{Texted}");
+	assert!(Texted.contains(". get (\"commandID\")"), "{Texted}");
 
 	assert!(
 		Texted.contains(". and_then (:: serde_json :: Value :: as_str)"),

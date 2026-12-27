@@ -15,7 +15,7 @@ fn Scratch(Name:&str) -> PathBuf {
 fn Context_With(Root:&Path, Limits:Limits) -> Context {
 	Context {
 		Dir:Root.join("cache"),
-		Cwd:Root.to_path_buf(),
+		CWD:Root.to_path_buf(),
 		Workspace:Root.to_path_buf(),
 		Limits,
 		Counters:Arc::new(Counters::default()),
@@ -444,7 +444,7 @@ fn Corrupt_Manifest_And_Unwritable_Cache_Fall_Back() {
 		Write_At(
 			&Context {
 				Dir:Blocked.join("cache"),
-				Cwd:Blocked.clone(),
+				CWD:Blocked.clone(),
 				Workspace:Blocked.clone(),
 				Limits:Limits::default(),
 				Counters:Arc::new(Counters::default()),

@@ -219,7 +219,7 @@ pub const Const:&[Spec] = &[
 
 		ID:"Mountain_Commands_Derived",
 
-		Predicate:"No_Literal_Command_Ids",
+		Predicate:"No_Literal_Command_IDs",
 
 		Subject:"Element/Mountain/Command",
 	},

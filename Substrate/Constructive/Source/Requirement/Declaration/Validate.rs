@@ -117,7 +117,7 @@ mod Tests {
 
 	/// A duplicate id is refused.
 	#[test]
-	fn Refuses_A_Duplicate_Id() {
+	fn Refuses_A_Duplicate_ID() {
 		let Fault = super::Fn(&[Valid("Same"), Valid("Same")])
 			.expect_err("duplicate id refused");
 

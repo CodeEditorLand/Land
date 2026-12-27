@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `T!(Texted(Param, "commandId", ""))` expands to the named shape's method
+//! - `T!(Texted(Param, "commandID", ""))` expands to the named shape's method
 //!   chain.
 
 #[test]
@@ -12,7 +12,7 @@ fn Fn() {
 use Factory::T;
 
 fn f(Param:&serde_json::Value) -> &str {
-	T!(Texted(Param, "commandId", ""))
+	T!(Texted(Param, "commandID", ""))
 }
 "#,
 	);
@@ -22,7 +22,7 @@ fn f(Param:&serde_json::Value) -> &str {
 	assert!(
 		Has(
 			&Out,
-			"(Param).get(\"commandId\").and_then(::serde_json::Value::as_str).\
+			"(Param).get(\"commandID\").and_then(::serde_json::Value::as_str).\
 			 unwrap_or(\"\")"
 		),
 		"{Out}"

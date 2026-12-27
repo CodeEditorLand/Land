@@ -73,9 +73,9 @@ mod Tests {
 	impl Fixture {
 		/// Create the scratch root with a `Target/debug` directory.
 		fn New(Name:&str) -> Self {
-			let Cwd = std::env::current_dir().expect("current dir");
+			let CWD = std::env::current_dir().expect("current dir");
 
-			let Root = Cwd.join("Target").join(format!(
+			let Root = CWD.join("Target").join(format!(
 				"constructive-binary-unit-{}-{Name}",
 				std::process::id()
 			));
@@ -90,9 +90,9 @@ mod Tests {
 
 		/// The root spelled relative to the current directory.
 		fn Relative(&self) -> std::path::PathBuf {
-			let Cwd = std::env::current_dir().expect("current dir");
+			let CWD = std::env::current_dir().expect("current dir");
 
-			self.Root.strip_prefix(&Cwd).expect("under cwd").to_path_buf()
+			self.Root.strip_prefix(&CWD).expect("under cwd").to_path_buf()
 		}
 	}
 

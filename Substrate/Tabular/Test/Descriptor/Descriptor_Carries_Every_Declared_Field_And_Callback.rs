@@ -26,7 +26,7 @@ fn Fn() {
 
 	assert!(!D.Event);
 
-	assert_eq!(D.Field, &["Id", "Code"]);
+	assert_eq!(D.Field, &["ID", "Code"]);
 
 	assert_eq!(D.Check, "Error_Consistent");
 

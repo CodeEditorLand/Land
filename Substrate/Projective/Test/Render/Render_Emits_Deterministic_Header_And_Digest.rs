@@ -6,7 +6,7 @@ fn Fn() {
 		"Probe",
 		"Items",
 		"r1",
-		&["Id", "Count", "Why"],
+		&["ID", "Count", "Why"],
 		&[
 			vec![
 				String::from("alpha"),
@@ -22,7 +22,7 @@ fn Fn() {
 	);
 
 	let Body = concat!(
-		"| Id      | Count | Why        |\n",
+		"| ID      | Count | Why        |\n",
 		"| ------- | ----: | ---------- |\n",
 		"| `alpha` | 3     | two words  |\n",
 		"| `beta`  | 12    | plain text |\n",
@@ -43,7 +43,7 @@ fn Fn() {
 			"Probe",
 			"Items",
 			"r1",
-			&["Id", "Count", "Why"],
+			&["ID", "Count", "Why"],
 			&[
 				vec![
 					String::from("alpha"),

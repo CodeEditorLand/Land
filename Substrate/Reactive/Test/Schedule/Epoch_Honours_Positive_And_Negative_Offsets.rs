@@ -12,11 +12,11 @@
 
 #[test]
 fn Fn() {
-	let Utc = Epoch("2026-12-21T05:00:00Z");
+	let UTC = Epoch("2026-12-21T05:00:00Z");
 
-	assert_eq!(Epoch("2026-12-21T00:00:00-05:00"), Utc);
+	assert_eq!(Epoch("2026-12-21T00:00:00-05:00"), UTC);
 
-	assert_eq!(Epoch("2026-12-21T10:30:00+05:30"), Utc);
+	assert_eq!(Epoch("2026-12-21T10:30:00+05:30"), UTC);
 
 	assert_eq!(
 		Epoch("2026-12-20T18:30:00-10:30"),

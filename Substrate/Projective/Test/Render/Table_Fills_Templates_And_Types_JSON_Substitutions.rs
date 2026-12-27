@@ -3,7 +3,7 @@
 #[test]
 fn Fn() {
 	let Columns = [
-		Column { Header:"Id", Template:"{Id}" },
+		Column { Header:"ID", Template:"{ID}" },
 		Column { Header:"Evidence", Template:"{Evidence}" },
 		Column { Header:"Note", Template:"pre {Missing} {Note}" },
 	];
@@ -22,12 +22,12 @@ fn Fn() {
 
 	let Rows = vec![
 		serde_json::json!({
-			"Id":"alpha",
+			"ID":"alpha",
 			"Evidence":["one two"],
 			"Note":null
 		}),
 		serde_json::json!({
-			"Id":"beta",
+			"ID":"beta",
 			"Evidence":{"k":"v w"},
 			"Note":"plain note"
 		}),
@@ -37,7 +37,7 @@ fn Fn() {
 
 	assert!(Text.contains("# Store - Candidates"), "{Text}");
 
-	assert!(Text.contains("| Id"), "{Text}");
+	assert!(Text.contains("| ID"), "{Text}");
 
 	assert!(Text.contains("| Evidence"), "{Text}");
 

@@ -1,7 +1,7 @@
 //! # Tabular::Test::Descriptor::Support::Rows
 
 pub fn Fn(_:&Path) -> Result<Vec<serde_json::Value>, String> {
-	Ok(vec![serde_json::json!({ "Id": "Error/E1", "Code": "E1" })])
+	Ok(vec![serde_json::json!({ "ID": "Error/E1", "Code": "E1" })])
 }
 
 use std::path::Path;

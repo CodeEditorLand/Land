@@ -8,7 +8,7 @@ pub fn Fn(Text:&str) -> Vec<(String, String)> {
 	for Line in Text.lines() {
 		let Code = Strip_Comment(Line);
 
-		if let Some(ID) = Quoted_After(Code, "Id:String::from(\"") {
+		if let Some(ID) = Quoted_After(Code, "ID:String::from(\"") {
 			Pending = Some(ID);
 		}
 

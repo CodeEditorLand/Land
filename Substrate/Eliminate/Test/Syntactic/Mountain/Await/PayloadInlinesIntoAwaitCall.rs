@@ -5,7 +5,7 @@
 #[test]
 fn Fn() {
 	assert_eliminates(
-		r#"async fn f(uri: &Url) {
+		r#"async fn f(uri: &URL) {
             let payload = json!([uri.to_string()]);
 
             match Send(payload).await {
@@ -16,7 +16,7 @@ fn Fn() {
                 Ok(_) => {},
             }
         }"#,
-		r#"async fn f(uri: &Url) {
+		r#"async fn f(uri: &URL) {
             match Send(json!([uri.to_string()])).await {
                 Err(error) => {
                     dev_log!("model", "error: {}", uri);

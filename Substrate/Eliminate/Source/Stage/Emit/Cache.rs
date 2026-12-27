@@ -238,7 +238,7 @@ pub(super) struct Context {
 	Dir:PathBuf,
 
 	/// Directory relative `At` paths resolve against.
-	Cwd:PathBuf,
+	CWD:PathBuf,
 
 	/// Workspace root: output paths under it are keyed repo-relative.
 	Workspace:PathBuf,
@@ -253,9 +253,9 @@ pub(super) struct Context {
 impl Context {
 	/// Resolve the cache context from the environment and current directory.
 	pub(super) fn Of() -> Option<Self> {
-		let Cwd = std::env::current_dir().ok()?;
+		let CWD = std::env::current_dir().ok()?;
 
-		let Workspace = Workspace_Root(&Cwd).unwrap_or_else(|| Cwd.clone());
+		let Workspace = Workspace_Root(&CWD).unwrap_or_else(|| CWD.clone());
 
 		let Dir = match std::env::var("LAND_REACTOR_BUILD_CACHE") {
 			Ok(Explicit) if !Explicit.trim().is_empty() => {
@@ -274,7 +274,7 @@ impl Context {
 
 		Some(Self {
 			Dir,
-			Cwd,
+			CWD,
 			Workspace,
 			Limits:Limits::From_Env(),
 			Counters:Global_Counters(),
@@ -520,7 +520,7 @@ fn Collect_Sources(Root:&Path, Dir:&Path, Out:&mut Vec<String>) {
 /// The key of one emit: `At` normalized against the workspace, and the digest
 /// of path, producer, version tag and the exact input text bytes.
 fn Key_Of(At:&Path, Text:&str, Producer:&str, Context:&Context) -> Option<Key> {
-	let Path = Key_Path(At, &Context.Cwd, &Context.Workspace)?;
+	let Path = Key_Path(At, &Context.CWD, &Context.Workspace)?;
 
 	let Tag = Version_Tag(&Context.Workspace);
 
@@ -550,9 +550,9 @@ fn Key_Of(At:&Path, Text:&str, Producer:&str, Context:&Context) -> Option<Key> {
 }
 
 /// Normalize `At` to a stable workspace-relative, forward-slash key path.
-fn Key_Path(At:&Path, Cwd:&Path, Workspace:&Path) -> Option<String> {
+fn Key_Path(At:&Path, CWD:&Path, Workspace:&Path) -> Option<String> {
 	let Absolute =
-		if At.is_absolute() { At.to_path_buf() } else { Cwd.join(At) };
+		if At.is_absolute() { At.to_path_buf() } else { CWD.join(At) };
 
 	let Cleaned = Clean(&Absolute);
 

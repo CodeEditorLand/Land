@@ -6,7 +6,7 @@
 fn Fn() {
 	assert_unchanged(
 		r#"async fn f(State: &Mutex<State>) -> String {
-            let Body = State.lock().unwrap().Json();
+            let Body = State.lock().unwrap().JSON();
 
             return Respond(Stream, 200, "application/json", Body.as_bytes()).await;
         }"#,
