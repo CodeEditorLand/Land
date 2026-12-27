@@ -78,3 +78,15 @@ Target-debugrepl-gates/debug/
 Target-debugrepl-gates/release/
 Target-debugrepl-gates/.rustc_info.json
 Target-debugrepl-gates/CACHEDIR.TAG
+
+# Machine-local runtime state, databases, debug symbols and notes.
+# Never commit files that can carry local paths, usernames or machine state.
+*.redb
+*.sqlite
+*.sqlite3
+*.db
+*.pdb
+*.dmp
+*.node
+.notes/
+.inspections/
