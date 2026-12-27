@@ -55,7 +55,7 @@ Read before running anything below:
    macOS and outright fail on Windows. Check with
    `ps -A | grep -iE "Mountain|Cocoon"` (POSIX) or `Get-Process Mountain,Cocoon`
    (PowerShell).
-2. **Archive before deleting.** `~/.fcd/extensions/` can be several GB of
+2. **Archive before deleting.** `~/.fiddee/extensions/` can be several GB of
    user-installed extensions. Lose it once, lose hours of reinstall time.
 3. **Cleanup targets one bundle profile by default.** Each
    [`Maintain`][Maintain] 💪🏻 build profile produces its own per-bundle tree.
@@ -143,7 +143,7 @@ done
 for f in "$HOME/Library/Preferences/"{land,fiddee}.editor.binary*.plist; do
 	[ -f "$f" ] && cp -p "$f" "$ARCH/Library/Preferences/$(basename "$f")"
 done
-[ -d "$HOME/.fcd" ] && ditto "$HOME/.fcd" "$ARCH/Home/.fcd"
+[ -d "$HOME/.fiddee" ] && ditto "$HOME/.fiddee" "$ARCH/Home/.fiddee"
 [ -d "$HOME/.fiddee" ] && ditto "$HOME/.fiddee" "$ARCH/Home/.fiddee"
 [ -d "$HOME/.land" ] && ditto "$HOME/.land" "$ARCH/Home/.land"
 
@@ -155,7 +155,7 @@ rm -rf "$HOME/Library/WebKit/"{land,fiddee}.editor.binary*
 rm -rf "$HOME/Library/HTTPStorages/"{land,fiddee}.editor.binary* 2> /dev/null
 rm -rf "$HOME/Library/Saved Application State/"{land,fiddee}.editor.binary* 2> /dev/null
 rm -f "$HOME/Library/Preferences/"{land,fiddee}.editor.binary*.plist
-rm -rf "$HOME/.fcd"
+rm -rf "$HOME/.fiddee"
 rm -rf "$HOME/.fiddee"
 rm -rf "$HOME/.land"
 
@@ -203,7 +203,7 @@ for d in "$XDG_CONFIG"/{land,fiddee}.editor.binary* "$XDG_DATA"/{land,fiddee}.ed
 	mkdir -p "$(dirname "$target")"
 	cp -a "$d" "$target"
 done
-[ -d "$HOME/.fcd" ] && cp -a "$HOME/.fcd" "$ARCH/Home/.fcd"
+[ -d "$HOME/.fiddee" ] && cp -a "$HOME/.fiddee" "$ARCH/Home/.fiddee"
 [ -d "$HOME/.fiddee" ] && cp -a "$HOME/.fiddee" "$ARCH/Home/.fiddee"
 [ -d "$HOME/.land" ] && cp -a "$HOME/.land" "$ARCH/Home/.land"
 
@@ -211,7 +211,7 @@ done
 rm -rf "$XDG_CONFIG"/{land,fiddee}.editor.binary*
 rm -rf "$XDG_DATA"/{land,fiddee}.editor.binary*
 rm -rf "$XDG_CACHE"/{land,fiddee}.editor.binary*
-rm -rf "$HOME/.fcd"
+rm -rf "$HOME/.fiddee"
 rm -rf "$HOME/.fiddee"
 rm -rf "$HOME/.land"
 
@@ -263,7 +263,7 @@ Get-ChildItem -Path "$Roaming" -Directory -ErrorAction SilentlyContinue |
 Get-ChildItem -Path "$Local" -Directory -ErrorAction SilentlyContinue |
 	Where-Object { $_.Name -like 'land.editor.binary*' -or $_.Name -like 'fiddee.editor.binary*' } |
 	ForEach-Object { Copy-Item -Recurse -Force $_.FullName "$ArchRoot\AppData\Local\$($_.Name)" }
-if (Test-Path "$Home\.fcd")    { Copy-Item -Recurse -Force "$Home\.fcd"    "$ArchRoot\Home\.fcd" }
+if (Test-Path "$Home\.fiddee")    { Copy-Item -Recurse -Force "$Home\.fiddee"    "$ArchRoot\Home\.fiddee" }
 if (Test-Path "$Home\.fiddee") { Copy-Item -Recurse -Force "$Home\.fiddee" "$ArchRoot\Home\.fiddee" }
 if (Test-Path "$Home\.land")   { Copy-Item -Recurse -Force "$Home\.land"   "$ArchRoot\Home\.land" }
 
@@ -274,7 +274,7 @@ Get-ChildItem -Path "$Roaming" -Directory -ErrorAction SilentlyContinue |
 Get-ChildItem -Path "$Local" -Directory -ErrorAction SilentlyContinue |
 	Where-Object { $_.Name -like 'land.editor.binary*' -or $_.Name -like 'fiddee.editor.binary*' } |
 	Remove-Item -Recurse -Force
-Remove-Item -Recurse -Force "$Home\.fcd"    -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force "$Home\.fiddee"    -ErrorAction SilentlyContinue
 Remove-Item -Recurse -Force "$Home\.fiddee" -ErrorAction SilentlyContinue
 Remove-Item -Recurse -Force "$Home\.land"   -ErrorAction SilentlyContinue
 
@@ -313,7 +313,7 @@ Cross-OS summary of what a complete cleanup touches.
 
 | Domain                   | What `rm -rf` clears                                                          | What survives intentionally                                                                                        |
 | ------------------------ | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Product dotfile          | `~/.fcd/` (extensions, cache, workspaces, metadata, sync)                     | -                                                                                                                  |
+| Product dotfile          | `~/.fiddee/` (extensions, cache, workspaces, metadata, sync)                     | -                                                                                                                  |
 | Compatibility user roots | `~/.fiddee/`, `~/.land/`                                                      | -                                                                                                                  |
 | Workbench userdata       | `<app_data_dir>/<bundle>/` (machine-id, settings, profiles, storage, Backups) | -                                                                                                                  |
 | Workbench caches         | `<app_cache_dir>/<bundle>/`                                                   | -                                                                                                                  |
@@ -333,7 +333,7 @@ Cross-OS summary of what a complete cleanup touches.
 [`Element/Mountain/Configuration/Source/Environment/Language/SecretProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Environment/Language/SecretProvider.rs)
 writes through the `keyring_core` crate. That crate delegates to the OS backends
 below. [`Land`][Land] 🏞️ also records secret key names in
-`~/.fcd/secrets.keys.json`; values stay in the OS keyring.
+`~/.fiddee/secrets.keys.json`; values stay in the OS keyring.
 
 | OS      | Backend                                      | Survives `rm -rf`? |
 | ------- | -------------------------------------------- | ------------------ |
@@ -382,7 +382,7 @@ $ARCH/
 |   +-- WebKit/
 |       +-- land.editor.binary.<profile>.mountain/
 +-- Home/
-    +-- .fcd/
+    +-- .fiddee/
     |   +-- extensions/
     |   +-- cache/
     |   +-- workspaces/
@@ -399,7 +399,7 @@ Restoration, if needed:
 ```bash
 ditto "$ARCH/Library/Application Support/<bundle>" \
 	"$HOME/Library/Application Support/<bundle>"
-ditto "$ARCH/Home/.fcd" "$HOME/.fcd"
+ditto "$ARCH/Home/.fiddee" "$HOME/.fiddee"
 ditto "$ARCH/Home/.fiddee" "$HOME/.fiddee"
 ditto "$ARCH/Home/.land" "$HOME/.land"
 ```
@@ -427,7 +427,7 @@ This is an in-tree developer artefact. It is never written inside the installed
 ## Related Documentation 📚
 
 - [`UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md) -
-  what is inside `~/.fcd/`.
+  what is inside `~/.fiddee/`.
 - [`PlatformPaths.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md) -
   what is inside each per-OS path.
 - [`PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md) -

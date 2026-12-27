@@ -379,19 +379,19 @@ What the temp-dir writes do:
 
 What dotfile resolution does:
 
-- It expands `~/.fcd/` to the caller's home directory identically on all three
+- It expands `~/.fiddee/` to the caller's home directory identically on all three
   platforms.
 - No OS-specific branch is needed.
 
-The `~/.fcd/` tree resolves the same way on every OS. See
+The `~/.fiddee/` tree resolves the same way on every OS. See
 [`UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md)
 for the table.
 
 | OS      | Resolves to             |
 | ------- | ----------------------- |
-| macOS   | `/Users/<user>/.fcd/`   |
-| Linux   | `/home/<user>/.fcd/`    |
-| Windows | `C:\Users\<user>\.fcd\` |
+| macOS   | `/Users/<user>/.fiddee/`   |
+| Linux   | `/home/<user>/.fiddee/`    |
+| Windows | `C:\Users\<user>\.fiddee\` |
 
 `~/.land/extensions/`, the compatibility scan root, follows the same convention.
 
@@ -470,7 +470,7 @@ du -sh Element/Mountain/Target Element/Sky/Target
 ## Related Documentation 📚
 
 - [`UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md) -
-  the `~/.fcd/` tree, cross-OS.
+  the `~/.fiddee/` tree, cross-OS.
 - [`PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md) -
   which Element writes which path.
 - [`Cleanup.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Cleanup.md) -

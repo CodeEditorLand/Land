@@ -103,7 +103,7 @@ The domain rule:
 
 | Status     | Domain                 | Owner                  | Path family                              | Survives uninstall? |
 | ---------- | ---------------------- | ---------------------- | ---------------------------------------- | ------------------- |
-| full       | Product dotfile        | [`Land`][Land] 🏞️ code | `~/.fcd/`                                | yes (intentional)   |
+| full       | Product dotfile        | [`Land`][Land] 🏞️ code | `~/.fiddee/`                                | yes (intentional)   |
 | partial    | Workbench userdata     | Bundled VS Code        | `<app_data_dir>/<bundle>/`               | yes (intentional)   |
 | pending    | Webview / OS state     | OS / `WKWebView`       | `<webview-storage>/`, plist, Saved State | yes (OS rules)      |
 | build-only | Build / temp / scratch | Toolchain / shell      | `<tmp>/land-*`, `Element/*/Target/`      | no, but not pruned  |
@@ -113,7 +113,7 @@ Three observations follow from this split:
 - The bundled VS Code expects a per-instance `app_data_dir`-style root for
   settings, keybindings, and profiles. `Tauri`'s `PathResolver` resolves it per
   OS, so one tree exists per build profile with an OS-specific leaf.
-- [`Land`][Land] 🏞️'s own product state lives under `~/.fcd/` across operating
+- [`Land`][Land] 🏞️'s own product state lives under `~/.fiddee/` across operating
   systems. That tree is shared across every build profile of the editor a user
   runs.
 - The webview half writes through the OS-native webview. Its persisted state
@@ -123,7 +123,7 @@ Three observations follow from this split:
 ```mermaid
 graph TB
     R[Path request] --> D{Ownership domain}
-    D -->|product| P[Product dotfile ~/.fcd]
+    D -->|product| P[Product dotfile ~/.fiddee]
     D -->|workbench| U[Workbench userdata app_data_dir]
     D -->|webview| W[OS / WKWebView state]
     D -->|toolchain| T[Build / temp / scratch]
@@ -137,13 +137,13 @@ graph TB
 
 ### Dotfile root resolution 🏠
 
-The `~/.fcd/` root is a single atom in [`Mountain`][Mountain] ⛰️. There is no
+The `~/.fiddee/` root is a single atom in [`Mountain`][Mountain] ⛰️. There is no
 `TypeScript` mirror: [`Cocoon`][Cocoon] 🦋 receives its storage and log roots
 through the init data that [`Mountain`][Mountain] ⛰️ supplies.
 
 ```rust
-/// Returns `$HOME/.fcd` (or `$USERPROFILE/.fcd`), falling back to a relative
-/// `.fcd` when no home variable resolves.
+/// Returns `$HOME/.fiddee` (or `$USERPROFILE/.fiddee`), falling back to a relative
+/// `.fiddee` when no home variable resolves.
 pub fn Fn() -> PathBuf {
 ```
 
@@ -151,7 +151,7 @@ pub fn Fn() -> PathBuf {
 >
 > This is the `Rust` atom in
 > [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/FiddeeRoot.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/FiddeeRoot.rs).
-> `FiddeeRoot::Name::Const` is the single spelling of the leaf, `.fcd`. The
+> `FiddeeRoot::Name::Const` is the single spelling of the leaf, `.fiddee`. The
 > product identity string `ProductDataFolderName` is `.fiddee`; the path atom is
 > the filesystem authority.
 
@@ -274,7 +274,7 @@ tour, or jump to whichever matches the task at hand.
 
 | Document                                                                                                                                                              | Topic                                                                                                                                                                                                                                                                    |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`FilesystemFootprint/UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md)                   | `~/.fcd/` tree, compatibility scan roots, cross-OS resolution, extension storage roots                                                                                                                                                                                   |
+| [`FilesystemFootprint/UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md)                   | `~/.fiddee/` tree, compatibility scan roots, cross-OS resolution, extension storage roots                                                                                                                                                                                   |
 | [`FilesystemFootprint/PlatformPaths.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md)               | Per-OS Library / XDG / AppData paths, OS-managed state, temp-dir conventions                                                                                                                                                                                             |
 | [`FilesystemFootprint/PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md)                     | Write-site index by Element ([`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃, [`Air`][Air] 🪁, [`SideCar`][SideCar] 🚃, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻, [`Exchange`][Exchange] 🔁, [`Water`][Water] 💧, and others) |
 | [`FilesystemFootprint/EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/EnvironmentVariables.md) | Path-shaping env vars catalogued by Element and role                                                                                                                                                                                                                     |
@@ -297,15 +297,15 @@ least two ownership domains:
   roughly 200 MB compound quickly.
 - **Two userdata bases per profile.** `<app_data_dir>/<bundle>/` comes from
   `Tauri`, is per-profile, and holds machine-id plus workbench userdata.
-  `~/.fcd/` is product-wide, shared across profiles, and holds extensions,
+  `~/.fiddee/` is product-wide, shared across profiles, and holds extensions,
   extension metadata, workspaces, secret-key names, and the sync snapshot.
   Wiping the app's state requires touching both plus OS-managed locations.
-- **Two extension roots.** `~/.fcd/extensions/` is the primary root.
+- **Two extension roots.** `~/.fiddee/extensions/` is the primary root.
   `~/.land/extensions/` is a read-only compatibility scan root. Both are scanned
   when present. Only the primary root is written. [`Rest`][Rest] ⛱️'s build-time
   manifest derivation also scans `~/.land`, `~/.fiddee`, and `~/.vscode` user
   roots.
-- **Two FIDDEE roots.** [`Mountain`][Mountain] ⛰️ owns `~/.fcd/`. The
+- **Two FIDDEE roots.** [`Mountain`][Mountain] ⛰️ owns `~/.fiddee/`. The
   [`Air`][Air] 🪁 background daemon uses `<config_dir>/Air/` for configuration
   and daemon state, and `<config_dir>/FIDDEE/` plus `<data_local_dir>/FIDDEE/`
   for update backups and rollback targets. Reconciliation is a `Branch H`
@@ -326,7 +326,7 @@ least two ownership domains:
   [`Cocoon`][Cocoon] 🦋 cleanup.
 - **Extension storage lives outside the bundle.** [`Mountain`][Mountain] ⛰️
   supplies `globalStorageHome`, `workspaceStorageHome`, and `logsLocation` in
-  the init data. Extension bundles under `~/.fcd/extensions/` hold code and
+  the init data. Extension bundles under `~/.fiddee/extensions/` hold code and
   assets; their persistent state lives under
   `<app_data_dir>/<bundle>/User/globalStorage/` and `User/workspaceStorage/`.
 - **Bundle identifier explosion.** Each [`Maintain`][Maintain] 💪🏻 profile

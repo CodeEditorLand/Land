@@ -44,7 +44,7 @@ simplify cleanup, or unblock versioning.
 ## Table of Contents 📑
 
 1. [At-a-Glance Roadmap](#at-a-glance-roadmap)
-2. [A. Single Product Root (`~/.fcd/<profile>/`)](#a-single-product-root-fcdprofile)
+2. [A. Single Product Root (`~/.fiddee/<profile>/`)](#a-single-product-root-fiddeeprofile)
 3. [B. Stable Short Bundle Identifier](#b-stable-short-bundle-identifier)
 4. [C. Log Rotation and Retention](#c-log-rotation-and-retention)
 5. [D. Versioned Userdata Schema](#d-versioned-userdata-schema)
@@ -63,7 +63,7 @@ simplify cleanup, or unblock versioning.
 
 | ID  | Direction                                                                 | Effort | Impact                                             | Risk                             |
 | --- | ------------------------------------------------------------------------- | ------ | -------------------------------------------------- | -------------------------------- |
-| A   | Single product root (`~/.fcd/<profile>/`)                                 | L      | One-line uninstall                                 | `Tauri` / `WKWebView` sandboxing |
+| A   | Single product root (`~/.fiddee/<profile>/`)                                 | L      | One-line uninstall                                 | `Tauri` / `WKWebView` sandboxing |
 | B   | Stable short bundle identifier                                            | M      | Eliminates per-profile path explosion              | Existing-install migration       |
 | C   | Log rotation + retention                                                  | S      | Bounds disk growth from `Trace=`                   | Low                              |
 | D   | Versioned userdata schema                                                 | M      | Safe forward / backward migrations                 | Low                              |
@@ -93,24 +93,24 @@ graph LR
 
 ---
 
-## A. Single Product Root (`~/.fcd/<profile>/`) 🏞️
+## A. Single Product Root (`~/.fiddee/<profile>/`) 🏞️
 
-**Move every per-bundle path under `~/.fcd/<profile>/`.** Replace `Tauri`'s
+**Move every per-bundle path under `~/.fiddee/<profile>/`.** Replace `Tauri`'s
 `app_data_dir()`, `app_cache_dir()`, and `app_log_dir()` calls with an internal
 resolver. That resolver returns:
 
-- `~/.fcd/<profile>/data/`
-- `~/.fcd/<profile>/cache/`
-- `~/.fcd/<profile>/logs/`
+- `~/.fiddee/<profile>/data/`
+- `~/.fiddee/<profile>/cache/`
+- `~/.fiddee/<profile>/logs/`
 
-Extension-host storage folds in naturally as `~/.fcd/<profile>/globalStorage/`,
-`~/.fcd/<profile>/workspaceStorage/`, and similar leaves.
+Extension-host storage folds in naturally as `~/.fiddee/<profile>/globalStorage/`,
+`~/.fiddee/<profile>/workspaceStorage/`, and similar leaves.
 
 - Webview-managed paths such as `Library/WebKit/<bundle>/` and equivalents stay
   where the OS puts them. [`Land`][Land] 🏞️ cannot rename those.
 - Everything else is ours.
 
-**Win:** Uninstall becomes `rm -rf ~/.fcd` plus a documented short list of
+**Win:** Uninstall becomes `rm -rf ~/.fiddee` plus a documented short list of
 OS-managed cleanups.
 
 **Risk:** `Tauri`'s webview bridge expects `app_data_dir` to be the OS-blessed
@@ -135,7 +135,7 @@ location for some sandboxing-related operations. An experiment must confirm that
 Stop encoding the build matrix into the `Tauri` `identifier`. Use a single
 identifier such as `cloud.fiddee.editor`. Represent the profile as a
 subdirectory or env var. Per-profile separation is preserved via
-`~/.fcd/<profile>/` from option A, rather than via separate Library trees.
+`~/.fiddee/<profile>/` from option A, rather than via separate Library trees.
 
 **Win:**
 
@@ -163,7 +163,7 @@ handling so settings do not reset.
 
 ## C. Log Rotation and Retention 🪵
 
-A single `~/.fcd/<profile>/logs/<ts>/` tree from option A opens the door to:
+A single `~/.fiddee/<profile>/logs/<ts>/` tree from option A opens the door to:
 
 - Boot-time pruning of sessions older than `LogRetention=<days>`.
 - Size-bounded ring buffers via the existing
@@ -187,7 +187,7 @@ run forever. The fix is mechanical once the log root is single-source.
 
 ## D. Versioned Userdata Schema 🔢
 
-Stamp `~/.fcd/<profile>/data/.schema-version`. In the current layout the marker
+Stamp `~/.fiddee/<profile>/data/.schema-version`. In the current layout the marker
 would sit at `<app_data_dir>/<bundle>/User/.schema-version`.
 
 - Boot-time migrations move data forward.
@@ -240,7 +240,7 @@ runners that should not accumulate state.
 `fiddee --uninstall`, or a menu item, walks the
 [`PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md)
 tables and removes every path it owns. It optionally archives to
-`~/.fcd-archive-<ts>/` first. This matches the procedure in
+`~/.fiddee-archive-<ts>/` first. This matches the procedure in
 [`Cleanup.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Cleanup.md)
 done by hand.
 
@@ -281,18 +281,18 @@ Default tier value: `On`, for backwards-compatible boot behaviour.
 
 ## H. FIDDEE Root Reconciliation ([`Air`][Air] 🪁 vs [`Mountain`][Mountain] ⛰️) 🫱
 
-[`Mountain`][Mountain] ⛰️ owns `~/.fcd/` (lowercase dotfile). The
+[`Mountain`][Mountain] ⛰️ owns `~/.fiddee/` (lowercase dotfile). The
 [`Air`][Air] 🪁 background daemon uses `<config_dir>/Air/` for configuration and
 daemon state, and writes update backups and rollback targets to
 `<config_dir>/FIDDEE/` and `<data_local_dir>/FIDDEE/`, plus `~/.config/land/`
 and `~/.local/share/land/`.
 
-Two products, several roots. Cleanup recipes that target `~/.fcd/` miss
+Two products, several roots. Cleanup recipes that target `~/.fiddee/` miss
 [`Air`][Air] 🪁's state and vice versa.
 
 **Proposed:**
 
-- [`Air`][Air] 🪁 migrates to `~/.fcd/air/` or `~/.fcd/daemon/` so both
+- [`Air`][Air] 🪁 migrates to `~/.fiddee/air/` or `~/.fiddee/daemon/` so both
   processes share one root.
 - Alternatively, if [`Air`][Air] 🪁 needs the OS config dir specifically, such
   as for a system-service installation, [`Mountain`][Mountain] ⛰️ also writes a
@@ -323,7 +323,7 @@ Two products, several roots. Cleanup recipes that target `~/.fcd/` miss
 [`Element/Mountain/Configuration/Source/Environment/Language/SecretProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Environment/Language/SecretProvider.rs)
 writes through `keyring_core`, and
 `Element/Mountain/Configuration/Source/Environment/Language/SecretProvider/Keys_Path.rs`
-records key names in `~/.fcd/secrets.keys.json`. [`Land`][Land] 🏞️ does not
+records key names in `~/.fiddee/secrets.keys.json`. [`Land`][Land] 🏞️ does not
 enumerate the keychain entries it creates. A complete uninstall requires either
 user-side commands or per-OS API enumeration:
 
@@ -333,7 +333,7 @@ user-side commands or per-OS API enumeration:
 
 **Proposed:**
 
-- `fiddee --uninstall` from option F reads `~/.fcd/secrets.keys.json` and
+- `fiddee --uninstall` from option F reads `~/.fiddee/secrets.keys.json` and
   removes each entry through the platform keyring API.
 - Extend the index with the service name used for each extension so deletion
   does not depend on re-deriving it.
@@ -369,8 +369,8 @@ If we tackle these, the natural order is:
 Once option A lands, the versioning story becomes straightforward:
 
 1. **`.schema-version` markers** at the root of each owned tree:
-   `~/.fcd/.schema-version`, `~/.fcd/<profile>/data/.schema-version`, and
-   `~/.fcd/<profile>/.machine-id-version`. Version-aware migrations run at boot
+   `~/.fiddee/.schema-version`, `~/.fiddee/<profile>/data/.schema-version`, and
+   `~/.fiddee/<profile>/.machine-id-version`. Version-aware migrations run at boot
    when the marker is missing or stale.
 2. **Per-document version fields** on every JSON file [`Land`][Land] 🏞️ writes:
    `settings.json`, `keybindings.json`, `tasks.json`, `mcp.json`,
@@ -392,7 +392,7 @@ across all four ownership domains.
 ## Related Documentation 📚
 
 - [`UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md) -
-  the `~/.fcd/` tree, which is option A's target shape.
+  the `~/.fiddee/` tree, which is option A's target shape.
 - [`PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md) -
   per-Element write-site inventory.
 - [`Cleanup.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Cleanup.md) -

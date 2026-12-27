@@ -36,7 +36,7 @@
 
 # **User Dotfile** 🏞️
 
-The `~/.fcd/` tree, [`Land`][Land] 🏞️'s primary product-owned filesystem domain.
+The `~/.fiddee/` tree, [`Land`][Land] 🏞️'s primary product-owned filesystem domain.
 
 [Back to Filesystem Footprint index](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint.md)
 
@@ -58,9 +58,9 @@ The `~/.fcd/` tree, [`Land`][Land] 🏞️'s primary product-owned filesystem 
 
 ## At a Glance 🗺️
 
-`~/.fcd/` is centralised by **one atom**, `FiddeeRoot::Fn` in `Rust`:
+`~/.fiddee/` is centralised by **one atom**, `FiddeeRoot::Fn` in `Rust`:
 
-- `FiddeeRoot::Name::Const` is the single spelling of the leaf: `.fcd`.
+- `FiddeeRoot::Name::Const` is the single spelling of the leaf: `.fiddee`.
 - Every [`Mountain`][Mountain] ⛰️ call site resolves sub-paths through this
   atom.
 - [`Cocoon`][Cocoon] 🦋 does not resolve the dotfile itself;
@@ -70,13 +70,13 @@ The `~/.fcd/` tree, [`Land`][Land] 🏞️'s primary product-owned filesystem 
 | Source of truth                   | File                                                                                                   |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | `Rust`, [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/FiddeeRoot.rs`    |
-| Constant                          | `FiddeeRoot::Name::Const = ".fcd"`                                                                     |
+| Constant                          | `FiddeeRoot::Name::Const = ".fiddee"`                                                                     |
 | Product identity                  | `ProductDataFolderName = ".fiddee"` (identity string; the path atom above is the filesystem authority) |
 
 ```mermaid
 graph LR
     C[Land call site] --> R[Mountain FiddeeRoot::Fn]
-    R --> D[~/.fcd root]
+    R --> D[~/.fiddee root]
     D --> E[extensions / extensions.metadata.json]
     D --> W[workspaces / RecentlyOpened.json]
     D --> K[cache / extensions]
@@ -87,20 +87,20 @@ graph LR
 
 ## Cross-OS Resolution 🌐
 
-The dotfile root resolves to the user's home directory with `.fcd` appended.
+The dotfile root resolves to the user's home directory with `.fiddee` appended.
 
 | OS      | Resolves to                                            |
 | ------- | ------------------------------------------------------ |
-| macOS   | `$HOME/.fcd/`, that is `/Users/<user>/.fcd/`           |
-| Linux   | `$HOME/.fcd/`, that is `/home/<user>/.fcd/`            |
-| Windows | `%USERPROFILE%\.fcd\`, that is `C:\Users\<user>\.fcd\` |
+| macOS   | `$HOME/.fiddee/`, that is `/Users/<user>/.fiddee/`           |
+| Linux   | `$HOME/.fiddee/`, that is `/home/<user>/.fiddee/`            |
+| Windows | `%USERPROFILE%\.fiddee\`, that is `C:\Users\<user>\.fiddee\` |
 
 Fallback order:
 
 1. `dirs::home_dir()` is the primary resolver.
 2. If it returns `None`, the code falls back to `$HOME`.
 3. The next fallback is `$USERPROFILE`; Windows uses the latter.
-4. A final fallback to a relative `.fcd` keeps callers receiving a valid
+4. A final fallback to a relative `.fiddee` keeps callers receiving a valid
    `PathBuf`.
 
 ---
@@ -109,12 +109,12 @@ Fallback order:
 
 | Path                                        | Producer                                                                                                                                                                                             | Purpose                                                                                                         |
 | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `.fcd/extensions/<publisher>.<name>-<ver>/` | `Element/Mountain/Configuration/Source/ExtensionManagement/VSIXInstaller/Install/InstallVSIX.rs`                                                                                                     | Primary user-extension root. VSIX archive extraction target. Sets executable bits through `HealExecutableBits`. |
-| `.fcd/cache/extensions/`                    | `Element/Mountain/Configuration/Source/ExtensionManagement/Gallery/Api/Download/Download.rs`                                                                                                         | Downloaded VSIX cache for gallery installs.                                                                     |
-| `.fcd/extensions.metadata.json`             | `Element/Mountain/Configuration/Source/ExtensionManagement/Enablement/Metadata/Store/Path.rs`                                                                                                        | Extension enablement metadata keyed by extension identifier.                                                    |
-| `.fcd/workspaces/RecentlyOpened.json`       | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/RecentlyOpened/Path.rs` and `.../ApplicationState/State/WorkspaceState/WorkSpaceDelta/PersistRecentlyOpened.rs` | Up to 50 most-recent workspace folder URIs with labels. Pretty-printed JSON.                                    |
-| `.fcd/secrets.keys.json`                    | `Element/Mountain/Configuration/Source/Environment/Language/SecretProvider/Keys_Path.rs`                                                                                                             | Index of extension secret key names. Values remain in the OS keyring.                                           |
-| `.fcd/sync/userdata.json`                   | `Element/Mountain/Configuration/Source/Environment/Workspace/SynchronizationProvider/SnapshotPath.rs`                                                                                                | Local Settings Sync snapshot envelope (`data`, `updatedAt`), written atomically through a sibling `.tmp` file.  |
+| `.fiddee/extensions/<publisher>.<name>-<ver>/` | `Element/Mountain/Configuration/Source/ExtensionManagement/VSIXInstaller/Install/InstallVSIX.rs`                                                                                                     | Primary user-extension root. VSIX archive extraction target. Sets executable bits through `HealExecutableBits`. |
+| `.fiddee/cache/extensions/`                    | `Element/Mountain/Configuration/Source/ExtensionManagement/Gallery/Api/Download/Download.rs`                                                                                                         | Downloaded VSIX cache for gallery installs.                                                                     |
+| `.fiddee/extensions.metadata.json`             | `Element/Mountain/Configuration/Source/ExtensionManagement/Enablement/Metadata/Store/Path.rs`                                                                                                        | Extension enablement metadata keyed by extension identifier.                                                    |
+| `.fiddee/workspaces/RecentlyOpened.json`       | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/RecentlyOpened/Path.rs` and `.../ApplicationState/State/WorkspaceState/WorkSpaceDelta/PersistRecentlyOpened.rs` | Up to 50 most-recent workspace folder URIs with labels. Pretty-printed JSON.                                    |
+| `.fiddee/secrets.keys.json`                    | `Element/Mountain/Configuration/Source/Environment/Language/SecretProvider/Keys_Path.rs`                                                                                                             | Index of extension secret key names. Values remain in the OS keyring.                                           |
+| `.fiddee/sync/userdata.json`                   | `Element/Mountain/Configuration/Source/Environment/Workspace/SynchronizationProvider/SnapshotPath.rs`                                                                                                | Local Settings Sync snapshot envelope (`data`, `updatedAt`), written atomically through a sibling `.tmp` file.  |
 
 Typical footprint after a few months of use:
 
@@ -130,7 +130,7 @@ moving the storage trees.
 
 | Variable | Effect                                                                                       | Default                         |
 | -------- | -------------------------------------------------------------------------------------------- | ------------------------------- |
-| `Lodge`  | Replaces the user-extensions root (`FiddeeRoot()/extensions`).                               | `~/.fcd/extensions`             |
+| `Lodge`  | Replaces the user-extensions root (`FiddeeRoot()/extensions`).                               | `~/.fiddee/extensions`             |
 | `Extend` | Adds extra extension scan paths, `:`-separated on POSIX and `;`-separated on Windows.        | unset                           |
 | `Probe`  | Adds one development extensions root.                                                        | unset                           |
 | `Ship`   | Replaces the built-in extension source directory.                                            | executable-relative probe chain |
@@ -163,7 +163,7 @@ tree, not inside the extension's own directory.
   writes the init-data file and passes its path to [`Cocoon`][Cocoon] 🦋.
 - The fallback branch creates `globalStorage`, `workspaceStorage`, and the logs
   directory under the temporary defaults.
-- Extension bundles under `.fcd/extensions/` hold code and assets; their
+- Extension bundles under `.fiddee/extensions/` hold code and assets; their
   persistent state lives under the app-data storage roots above.
 
 ---
@@ -179,7 +179,7 @@ Some user roots are scanned but never written by the runtime.
 
 - `ScanPathConfigure` adds `~/.land/extensions/` when that directory exists.
 - `IsUserExtensionScanPath` recognises it as a user scan path.
-- **Read-only:** new VSIX installs land under `~/.fcd/extensions/`, never in the
+- **Read-only:** new VSIX installs land under `~/.fiddee/extensions/`, never in the
   compatibility roots.
 - [`Rest`][Rest] ⛱️'s build-time manifest derivation also reads `~/.land`,
   `~/.fiddee`, and `~/.vscode` user roots to collect extension manifests.
@@ -189,10 +189,10 @@ Some user roots are scanned but never written by the runtime.
 The compatibility paths are documented because:
 
 1. Existing installs can live there. Removing the scan would hide them.
-2. Cleanup recipes targeting only `~/.fcd/` will miss them.
+2. Cleanup recipes targeting only `~/.fiddee/` will miss them.
 
 Retirement plan, deferred: a one-shot migration that moves
-`~/.land/extensions/*` to `~/.fcd/extensions/`, then removes the scan path.
+`~/.land/extensions/*` to `~/.fiddee/extensions/`, then removes the scan path.
 
 ---
 
@@ -200,9 +200,9 @@ Retirement plan, deferred: a one-shot migration that moves
 
 - **First boot:** `FiddeeRoot::Fn()` is resolved lazily. Sub-paths are created
   on first use, for example the first gallery install creates
-  `.fcd/cache/extensions/`.
+  `.fiddee/cache/extensions/`.
 - **Extension install:** `InstallVSIX` extracts archives to
-  `.fcd/extensions/<id>/`. It then runs `HealExecutableBits` on `bin/`,
+  `.fiddee/extensions/<id>/`. It then runs `HealExecutableBits` on `bin/`,
   `server/`, `tools/`, and other directories to promote `0o644` to `0o755` on
   ELF, Mach-O, and shebang files.
 - **Extension activation:** [`Mountain`][Mountain] ⛰️ supplies
@@ -210,26 +210,26 @@ Retirement plan, deferred: a one-shot migration that moves
   data. [`Cocoon`][Cocoon] 🦋 passes them to the vanilla extension host; the
   extension bundle directory is not used for storage.
 - **Recently-opened update:** `PersistRecentlyOpened` updates
-  `.fcd/workspaces/RecentlyOpened.json` whenever a workspace folder is added.
+  `.fiddee/workspaces/RecentlyOpened.json` whenever a workspace folder is added.
   Entries are deduped by URI, truncated to 50, and pretty-printed.
 - **Enablement metadata:** extension enable/disable state persists in
-  `.fcd/extensions.metadata.json`.
+  `.fiddee/extensions.metadata.json`.
 - **Secrets:** secret values go to the OS keyring; key names are recorded in
-  `.fcd/secrets.keys.json`.
-- **Sync snapshot:** `PushUserData` writes `.fcd/sync/userdata.json` through a
+  `.fiddee/secrets.keys.json`.
+- **Sync snapshot:** `PushUserData` writes `.fiddee/sync/userdata.json` through a
   staging file and rename.
 
 ---
 
 ## Open Questions ❓
 
-- The path atom resolves `.fcd`, while the product identity carries
+- The path atom resolves `.fiddee`, while the product identity carries
   `ProductDataFolderName = ".fiddee"`. The atom is the filesystem authority; the
   identity string is display metadata. Keeping those two spellings aligned is an
   open naming question.
 - [`Air`][Air] 🪁 uses `<config_dir>/FIDDEE/` and `<data_local_dir>/FIDDEE/` for
   its daemon state and update backups, while [`Mountain`][Mountain] ⛰️ uses
-  `~/.fcd/`. See section [Air][Air] 🪁 of
+  `~/.fiddee/`. See section [Air][Air] 🪁 of
   [`PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md)
   for the divergence.
 
@@ -238,14 +238,14 @@ Retirement plan, deferred: a one-shot migration that moves
 ## Related Documentation 📚
 
 - [`PlatformPaths.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md) -
-  per-OS Library / XDG / AppData paths that coexist with `~/.fcd/`.
+  per-OS Library / XDG / AppData paths that coexist with `~/.fiddee/`.
 - [`PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md) -
   which Element writes which sub-path.
 - [`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/EnvironmentVariables.md) -
   `Lodge`, `Extend`, `Probe`, `Ship`, `Skip`, `LAND_STORAGE_HOME`, and
   `LAND_LOGS_DIR`.
 - [`Cleanup.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Cleanup.md) -
-  per-OS recipes that include `~/.fcd/`.
+  per-OS recipes that include `~/.fiddee/`.
 - [`FilesystemFootprint.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint.md) -
   the ownership-domain index.
 
