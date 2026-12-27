@@ -318,7 +318,8 @@ extended renderer `process` object; and
 `Element/Rest/Configuration/Source/Rewrite/Pass/` (`Builtin`, `Search`,
 `Telemetry`, `ExtHostShim`, `Asset`) and the payload table
 (`Element/Rest/Configuration/Source/Rewrite/Shapes/Payload/Table/Payload_Table.rs`,
-15 entries) apply the marker- or content-guarded workbench patches.
+14 entries, one of them currently disabled) apply the marker- or
+content-guarded workbench patches.
 
 `Substitute` places the real provider modules (4 realised contracts across 3
 providers: telemetry, both update variants and extension gallery) and runs in
@@ -348,6 +349,16 @@ skips only the UI/rendering payloads. Both are build-time flags read by
 [`Rest`][Rest] ⛱️ and by [`Sky`][Sky] 🌌 (`import.meta.env.Disable`);
 [`Sky`][Sky] 🌌 skips its telemetry bridge, [Wind][Wind] 🍃 bootstrap and
 `SkyBridge` when `Disable=true`.
+
+For a single payload, `Payload_Table::Disabled` lists names that are
+temporarily switched off without deleting their definitions;
+`Payload::Entries()` filters those names out, so a disabled payload emits
+neither its program nor its marker. `PartZIndex` is currently listed there:
+the injected z-index ladder broke workbench layering (HTML
+`.monaco-action-bar` menus rendered behind the workbench), and its stylesheet
+now lives in `Program/Payload/PartZIndex.css`, embedded with `include_str!` by
+`Shapes/Payload/Entry/Part_Z.rs`. Remove `"PartZIndex"` from `Disabled` to
+re-enable it.
 
 ### [Cocoon][Cocoon] 🦋 `console.*` Replacement 🧩
 

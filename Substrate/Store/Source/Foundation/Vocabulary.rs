@@ -305,7 +305,9 @@ pub mod Marker {
 	/// The `PartZIndex` payload marker.
 	///
 	/// Used by: Rest (`Rewrite::Shapes::Payload`), the `Payload/PartZIndex.ts`
-	/// program.
+	/// program. The payload is currently disabled in
+	/// `Rewrite::Shapes::Payload::Table::Payload_Table::Disabled`, so this
+	/// marker is not emitted until `"PartZIndex"` is removed from that list.
 	pub const Payload_Part_Z:&str = "__LAND_PART_ZINDEX__";
 
 	/// The `TelemetryConsentOff` payload marker.
