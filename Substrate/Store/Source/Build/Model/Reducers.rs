@@ -25,7 +25,7 @@ pub fn Fn(
 		Element,
 		"Reducers",
 		Revision,
-		&["Id", "Element", "Kind", "Reads", "Writes"],
+		&["ID", "Element", "Kind", "Reads", "Writes"],
 		&Table,
 	)
 }

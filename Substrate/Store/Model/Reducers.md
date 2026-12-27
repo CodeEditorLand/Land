@@ -3,9 +3,9 @@
 # Store - Reducers
 
 revision: `working-tree`
-digest: `c182e4cd0b187a3b92cab0bf9f44abf08244d1ba392ff75d3cb3bf852abcba17`
+digest: `dc1125d36cc7b24ca5dde2b3c523a8ea070b50f495c7f372a4654feca5aac75f`
 
-| Id | Element | Kind | Reads | Writes |
+| ID | Element | Kind | Reads | Writes |
 |---|---|---|---|---|
 | `Capability::Derive` | `Store` | `Reduce` | `Tree` | `Capability` |
 | `Cascade::Run` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection,Subscription,Manifest` | `Rail,Touch,Reduction,Manifest,Diagnostic` |

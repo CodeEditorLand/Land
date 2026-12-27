@@ -20,7 +20,7 @@ pub fn Fn(Element:&str, Revision:&str, Rows:&[Receipt::Type]) -> String {
 		Element,
 		"Receipts",
 		Revision,
-		&["Id", "Rule", "Revision", "Output", "Gate", "Verdict"],
+		&["ID", "Rule", "Revision", "Output", "Gate", "Verdict"],
 		&Table,
 	)
 }

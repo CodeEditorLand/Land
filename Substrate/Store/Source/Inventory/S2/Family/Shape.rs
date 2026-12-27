@@ -66,7 +66,7 @@ Family! {
 		Operational::Seal::Require::Fn(
 			"an S2 shape",
 
-			&[("Id", &Each.ID), ("Name", &Each.Name), ("Kind", &Each.Kind)],
+			&[("ID", &Each.ID), ("Name", &Each.Name), ("Kind", &Each.Kind)],
 		)?;
 
 		Operational::Seal::One_Of::Fn(

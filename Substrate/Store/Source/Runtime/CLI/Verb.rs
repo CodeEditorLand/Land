@@ -131,7 +131,7 @@ pub enum Enum {
 		Store:String,
 
 		/// The plan id
-		#[arg(long = "Id", alias = "id")]
+		#[arg(long = "ID", alias = "id")]
 		ID:String,
 	},
 
@@ -231,7 +231,7 @@ pub enum Enum {
 		Store:String,
 
 		/// The host id
-		#[arg(long = "Id", alias = "id")]
+		#[arg(long = "ID", alias = "id")]
 		ID:String,
 	},
 
@@ -319,7 +319,7 @@ pub enum Enum {
 		Store:String,
 
 		/// The composition id
-		#[arg(long = "Id", alias = "id")]
+		#[arg(long = "ID", alias = "id")]
 		ID:String,
 
 		/// Where the crate is written
@@ -487,7 +487,7 @@ pub enum Enum {
 		Store:String,
 
 		/// The plan id
-		#[arg(long = "Id", alias = "id")]
+		#[arg(long = "ID", alias = "id")]
 		ID:String,
 
 		/// The plan file to read

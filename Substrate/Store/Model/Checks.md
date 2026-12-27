@@ -3,9 +3,9 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `6fdc159960ef0233539a2050deb302f8a678e4f57a8a8c44d26de8d28d5a8fb8`
+digest: `8a72143835daec78dbb62a8f48019970c5cd4deb468c094aa4ee094af4ce96b9`
 
-| Id | Subject | Severity | Message |
+| ID | Subject | Severity | Message |
 |---|---|---|---|
 | `Adapter_Consistent` | `Substrate/Store::Adapter` | `Error` | every adapter names its id, element, root, phases, derive, gate, metric and apply |
 | `Boundary_Consistent` | `Substrate/Store::Boundary` | `Error` | every boundary names its service, channels, proxies, schemas and hole count |

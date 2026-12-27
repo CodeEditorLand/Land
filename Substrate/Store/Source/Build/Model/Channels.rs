@@ -24,7 +24,7 @@ pub fn Fn(
 		Element,
 		"Channels",
 		Revision,
-		&["Id", "Service", "Side", "Module:Line"],
+		&["ID", "Service", "Side", "Module:Line"],
 		&Table,
 	)
 }

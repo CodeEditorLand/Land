@@ -19,7 +19,7 @@ pub fn Fn(
 		Element,
 		"Selections",
 		Revision,
-		&["Id", "Composition", "Host"],
+		&["ID", "Composition", "Host"],
 		&Table,
 	)
 }

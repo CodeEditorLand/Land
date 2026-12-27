@@ -24,7 +24,7 @@ pub fn Fn(
 		Element,
 		"Schemas",
 		Revision,
-		&["Id", "Kind", "Side", "Module:Line"],
+		&["ID", "Kind", "Side", "Module:Line"],
 		&Table,
 	)
 }

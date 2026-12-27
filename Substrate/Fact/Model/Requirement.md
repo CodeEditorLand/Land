@@ -4,9 +4,9 @@
 
 revision: `working-tree`
 
-digest: `a088a7d3c49d18ab29c6e8975f464e9c71882d762c627de63d4fecc0101fa980`
+digest: `a04229c8506bdb2df1bdec5298d9cae0671b5e1d0352b4fcd952d66dc9a42878`
 
-| Id                | Subject                    | Predicate               | Status     | Gate                           |
+| ID                | Subject                    | Predicate               | Status     | Gate                           |
 | ----------------- | -------------------------- | ----------------------- | ---------- | ------------------------------ |
 | `Services_Expand` | `Substrate/Fact::Services` | `Expands_From_Snapshot` | `Declared` | cargo test -p Rest --test Fact |
 | `Snapshot_Once`   | `Substrate/Fact`           | `Reads_One_Snapshot`    | `Declared` | cargo test -p Store            |

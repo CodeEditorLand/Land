@@ -31,7 +31,7 @@ pub fn Fn(
 		Element,
 		"Features",
 		Revision,
-		&["Id", "Element", "Capability", "Reducer", "Macro", "Type", "Rails"],
+		&["ID", "Element", "Capability", "Reducer", "Macro", "Type", "Rails"],
 		&Table,
 	)
 }

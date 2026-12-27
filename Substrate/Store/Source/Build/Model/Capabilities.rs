@@ -25,7 +25,7 @@ pub fn Fn(
 		Element,
 		"Capabilities",
 		Revision,
-		&["Id", "Provided_By", "Compiled", "Feature", "Tokens"],
+		&["ID", "Provided_By", "Compiled", "Feature", "Tokens"],
 		&Table,
 	)
 }

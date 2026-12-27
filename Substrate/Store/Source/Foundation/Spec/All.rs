@@ -69,7 +69,7 @@ pub const Const:&[Spec] = &[
 		Subject:"Substrate/Store::Address",
 	},
 	Spec {
-		Expected:"Capability/<Id> rail exists; a Cfg subscription names its \
+		Expected:"Capability/<ID> rail exists; a Cfg subscription names its \
 		          flag; Reduce is pure and idempotent",
 
 		Gate:"cargo test -p Store",

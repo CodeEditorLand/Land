@@ -3,9 +3,9 @@
 # Store - Features
 
 revision: `working-tree`
-digest: `3c9141de6d8fae4214c7fcd81469e713c6bdc9c6c3725287a32f4915208fbee8`
+digest: `062c248e33bccef035e9f77c323be6001833be84be56bfec128c1b06a9d5d363`
 
-| Id | Element | Capability | Reducer | Macro | Type | Rails |
+| ID | Element | Capability | Reducer | Macro | Type | Rails |
 |---|---|---|---|---|---|---|
 
 ---

@@ -71,7 +71,7 @@ Family! {
 		Operational::Seal::Require::Fn(
 			"an S2 flow",
 
-			&[("Id", &Each.ID), ("Element", &Each.Element)],
+			&[("ID", &Each.ID), ("Element", &Each.Element)],
 		)?;
 
 		Spatial::Cell::Region::Validate_Path::Fn(&Each.Path)?;

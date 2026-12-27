@@ -53,7 +53,7 @@ Family! {
 		Operational::Seal::Require::Fn(
 			"an S2 sequence",
 
-			&[("Id", &Each.ID), ("Path", &Each.Path)],
+			&[("ID", &Each.ID), ("Path", &Each.Path)],
 		)?;
 
 		Spatial::Cell::Region::Validate_Path::Fn(&Each.Path)?;

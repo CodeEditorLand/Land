@@ -24,7 +24,7 @@ pub fn Fn(
 		Element,
 		"Proxies",
 		Revision,
-		&["Id", "Interface", "Side", "Module:Line"],
+		&["ID", "Interface", "Side", "Module:Line"],
 		&Table,
 	)
 }

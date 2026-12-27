@@ -51,7 +51,7 @@ Family! {
 		Operational::Seal::Require::Fn(
 			"a host contract",
 
-			&[("Id", &Each.ID), ("Version", &Each.Version)],
+			&[("ID", &Each.ID), ("Version", &Each.Version)],
 		)?;
 
 		if Each.Operations.is_empty() {

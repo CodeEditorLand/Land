@@ -43,7 +43,7 @@ fn Fn() {
 		Resolution:Service::Resolution {
 			Evidence:String::from("registerSingleton(...)"),
 
-			Key:String::from("Id"),
+			Key:String::from("ID"),
 
 			Mechanism:String::from("registerSingleton"),
 

@@ -28,7 +28,7 @@ pub(super) fn Fn() -> Vec<Type> {
 			&[],
 		),
 		Row::Fn(
-			"CliErrorExit",
+			"CLIErrorExit",
 			"Mountain",
 			"ExitCode",
 			"Element/Mountain/Configuration/Source/Binary/Main/Entry.rs:440",
@@ -104,7 +104,7 @@ pub(super) fn Fn() -> Vec<Type> {
 			&[],
 		),
 		Row::Fn(
-			"CliRunErrorExit",
+			"CLIRunErrorExit",
 			"Mountain",
 			"ExitCode",
 			"Element/Mountain/Configuration/Source/Binary/Main/Entry.rs:463",
@@ -144,7 +144,7 @@ pub(super) fn Fn() -> Vec<Type> {
 			&[],
 		),
 		Row::Fn(
-			"SideCarCliErrorExit",
+			"SideCarCLIErrorExit",
 			"SideCar",
 			"ExitCode",
 			"Element/SideCar/Configuration/Source/Main.rs:57",

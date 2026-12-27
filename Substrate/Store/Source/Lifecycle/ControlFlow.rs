@@ -60,7 +60,7 @@ Family! {
 		Operational::Seal::Require::Fn(
 			"a control-flow template",
 
-			&[("Id", &Each.ID), ("Kind", &Each.Kind)],
+			&[("ID", &Each.ID), ("Kind", &Each.Kind)],
 		)?;
 
 		Operational::Seal::One_Of::Fn(

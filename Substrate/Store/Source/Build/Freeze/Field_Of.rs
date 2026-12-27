@@ -20,7 +20,7 @@ pub(super) fn Fn(Key:&str) -> Option<&'static str> {
 
 		"ProductSharedDataFolderName" => Some("sharedDataFolderName"),
 
-		"ProductUrlProtocol" => Some("urlProtocol"),
+		"ProductURLProtocol" => Some("urlProtocol"),
 
 		"ProductServerApplicationName" => Some("serverApplicationName"),
 

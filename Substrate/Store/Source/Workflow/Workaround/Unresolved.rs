@@ -17,7 +17,7 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<String>, String> {
 	for Each in Row {
 		let Some((Family, ID)) = Each.Cause.split_once('/') else {
 			Out.push(format!(
-				"{}: cause `{}` is not `Family/Id`",
+				"{}: cause `{}` is not `Family/ID`",
 				Each.ID, Each.Cause
 			));
 

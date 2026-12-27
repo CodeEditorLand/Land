@@ -21,7 +21,7 @@ pub fn Fn(
 ) -> Result<(), String> {
 	Operational::Seal::Require::Fn(
 		"a rule",
-		&[("Id", &Each.ID), ("Target", &Each.Target), ("Kind", &Each.Kind)],
+		&[("ID", &Each.ID), ("Target", &Each.Target), ("Kind", &Each.Kind)],
 	)?;
 
 	Operational::Seal::One_Of::Fn(

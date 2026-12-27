@@ -53,7 +53,7 @@ pub fn Fn(Arguments:&[String]) {
 	let Value = serde_json::json!({
 		"Entries":Entries,
 		"FrontendDist":Host.FrontendDist,
-		"Id":Host.ID,
+		"ID":Host.ID,
 		"Root":Host.Root,
 	});
 

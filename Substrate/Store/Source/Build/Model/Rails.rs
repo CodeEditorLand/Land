@@ -24,7 +24,7 @@ pub fn Fn(
 		Element,
 		"Rails",
 		Revision,
-		&["Id", "State", "Seq", "Digest"],
+		&["ID", "State", "Seq", "Digest"],
 		&Table,
 	)
 }

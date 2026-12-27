@@ -1684,7 +1684,7 @@ pub mod IPC {
 	/// Used by: Mountain
 	/// (`WindServiceHandlers/Native/Terminal/TerminalRouter.rs`), Wind
 	/// (`localPty`).
-	pub const Local_PTY_Get_Cwd:&str = "localPty:getCwd";
+	pub const Local_PTY_Get_CWD:&str = "localPty:getCwd";
 
 	/// Wire method `localPty:getDefaultSystemShell`.
 	///
@@ -1704,7 +1704,7 @@ pub mod IPC {
 	/// Used by: Mountain
 	/// (`WindServiceHandlers/Native/Terminal/TerminalRouter.rs`), Wind
 	/// (`localPty`).
-	pub const Local_PTY_Get_Initial_Cwd:&str = "localPty:getInitialCwd";
+	pub const Local_PTY_Get_Initial_CWD:&str = "localPty:getInitialCwd";
 
 	/// Wire method `localPty:getLatency`.
 	///
@@ -1835,7 +1835,7 @@ pub mod IPC {
 	///
 	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
 	/// Wind (`localPty`).
-	pub const Local_PTY_Set_Cwd:&str = "localPty:setCwd";
+	pub const Local_PTY_Set_CWD:&str = "localPty:setCwd";
 
 	/// Wire method `localPty:setInteracted`.
 	///
@@ -2790,7 +2790,7 @@ pub mod IPC {
 	///
 	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
 	/// (`process`).
-	pub const Process_Get_Pid:&str = "process:getPid";
+	pub const Process_Get_PID:&str = "process:getPid";
 
 	/// Wire method `process:getPlatform`.
 	///
@@ -2838,19 +2838,19 @@ pub mod IPC {
 	///
 	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
 	/// (`scm`).
-	pub const Scm_Create_Source_Control:&str = "scm:createSourceControl";
+	pub const SCM_Create_Source_Control:&str = "scm:createSourceControl";
 
 	/// Wire method `scm:getSourceControls`.
 	///
 	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
 	/// (`scm`).
-	pub const Scm_Get_Source_Controls:&str = "scm:getSourceControls";
+	pub const SCM_Get_Source_Controls:&str = "scm:getSourceControls";
 
 	/// Wire method `scm:setActiveProvider`.
 	///
 	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
 	/// (`scm`).
-	pub const Scm_Set_Active_Provider:&str = "scm:setActiveProvider";
+	pub const SCM_Set_Active_Provider:&str = "scm:setActiveProvider";
 
 	// ---- storage ----
 

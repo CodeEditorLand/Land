@@ -26,7 +26,7 @@ pub fn Fn(
 		Element,
 		"Terminals",
 		Revision,
-		&["Id", "Owner", "Kind", "Trigger", "Code", "Cleanup"],
+		&["ID", "Owner", "Kind", "Trigger", "Code", "Cleanup"],
 		&Table,
 	)
 }
