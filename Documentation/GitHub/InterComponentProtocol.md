@@ -176,12 +176,12 @@ checks parity with the live tables. `env.openExternal` routes external schemes
 `file`/`untitled` open through `sky://editor/openDocument` and [Sky][Sky] 🌌's
 `_workbench.open`; `showTextDocument` normalizes `[uri, options]`/object
 payloads (0-based `position` to 1-based `viewColumn`), replies with the
-workbench `editorID` and the URI/view column/preserve focus, and
+workbench `editorId` and the URI/view column/preserve focus, and
 [Cocoon][Cocoon] 🦋's `Relay` maps the URI reply to the ext-host
 `land-editor-<n>` id; message actions keep their order and return the numeric
 `handle`/index or `null` on dismissal; `debug.removeBreakpoints` matches by
 preserved id, then URI + line or column (or function/data identity); and
-notebook cell status-bar `cacheID`s are released through
+notebook cell status-bar `cacheId`s are released through
 `ExtHostNotebook$releaseNotebookCellStatusBarItems`. The `sky://` catalog holds
 182 wires, including the four
 `sky://notebook/kernel-registered|updated|removed|affinity` channels and

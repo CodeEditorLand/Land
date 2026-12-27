@@ -63,7 +63,7 @@ sequenceDiagram
 
     Ext->>Cocoon: vscode.scm.createSourceControl('git', 'Git')
     Cocoon->>Mountain: Relay $scm:registerSourceControl
-    Mountain->>Sky: sky://scm/register {scmID, handle, label, rootURI}
+    Mountain->>Sky: sky://scm/register {scmId, handle, label, rootUri}
     Sky->>Sky: Register shim ISCMProvider with ISCMService
 
     Ext->>Ext: Git extension probes .git<br/>and runs git status --porcelain -z
@@ -106,7 +106,7 @@ phase.
     - [`Mountain`][Mountain] ⛰️'s Track SCM effect
       (`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/SCM.rs`)
       stores the provider and emits `sky://scm/register` with
-      `{ extensionID, handle, iconPath, inputBoxDocumentURI, label, rootURI }`.
+      `{ extensionId, handle, iconPath, inputBoxDocumentUri, label, rootUri }`.
     - [`Sky`][Sky] 🌌's `InstallSCM` handles the event. When
       `__CEL_SERVICES__.SCM` is present, it registers a shim `ISCMProvider` with
       the live `ISCMService`, keyed by `scm<handle>` when a handle is supplied
@@ -209,7 +209,7 @@ phase.
       `Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/Protocol/GenericNotification/SCM/UpdateSCMGroup.rs`
       resolves the provider and group handles, persists the group markers, and
       emits `sky://scm/updateGroup` with
-      `{ groupHandle, groupID, providerID, resourceStates, scmHandle }`.
+      `{ groupHandle, groupId, providerId, resourceStates, scmHandle }`.
     - For the Track path, [`Mountain`][Mountain] ⛰️ sends the SCM UI request
       through `sky://scm/command` and awaits the reply.
     - The provider state is keyed by the numeric handle; the provider label and

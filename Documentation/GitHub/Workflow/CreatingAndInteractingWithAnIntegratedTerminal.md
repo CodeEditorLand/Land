@@ -160,10 +160,10 @@ phase.
     - When the launch options mark an extension custom PTY terminal,
       `CreateTerminal` allocates an id in `ExtensionTerminals` without spawning
       a native PTY.
-    - It sends `$acceptTerminalOpened` with `extHostTerminalID`, calls
+    - It sends `$acceptTerminalOpened` with `extHostTerminalId`, calls
       `$startExtensionTerminal` (request) so the extension's
       `Pseudoterminal.open` runs, and emits `sky://terminal/create` with
-      `{ id, name, pid: 0, isExtensionTerminal: true, extHostTerminalID }`.
+      `{ id, name, pid: 0, isExtensionTerminal: true, extHostTerminalId }`.
     - Extension pseudoterminal input, resize and shutdown forward to the
       extension host (`$acceptProcessInput`, `$acceptProcessResize`,
       `$acceptProcessShutdown`, `$acceptTerminalClosed`, `$closeTerminal`)
@@ -174,11 +174,11 @@ phase.
     - **Action:** The handler sends `$acceptDefaultProfile` with the resolved
       default and automation profiles as `[{ path, args, name }, ...]`.
     - It sends `$acceptTerminalOpened` with the terminal ID, its name and
-      `extHostTerminalID`, so the ext host resolves its terminal id before the
+      `extHostTerminalId`, so the ext host resolves its terminal id before the
       create RPC completes.
     - It sends `$acceptTerminalProcessId` with the OS-level `pid`.
     - It emits `sky://terminal/create` with
-      `{ id, name, pid, extHostTerminalID, isExtensionTerminal, shellIntegrationNonce }`;
+      `{ id, name, pid, extHostTerminalId, isExtensionTerminal, shellIntegrationNonce }`;
       the nonce lets [`Sky`][Sky] 🌌 mark OSC 633 environment reports trusted.
     - It returns the creation details as the successful result of the original
       request: the ID, the name, and the PID.
@@ -224,7 +224,7 @@ phase.
       `resize`, `show`, `hide` and `property-changed`.
     - It relays every payload as a `cel:terminal:*` DOM event.
     - When `__CEL_SERVICES__.Terminal.createTerminal` exists, it creates the
-      workbench terminal instance. Extension terminals use `extHostTerminalID`
+      workbench terminal instance. Extension terminals use `extHostTerminalId`
       and a `customPtyImplementation`; native extension terminals keep the
       `localPty` path and reuse the already-spawned PTY.
     - It maps the host terminal id to the workbench instance id.
