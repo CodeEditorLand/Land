@@ -91,15 +91,15 @@ impl<'a> VisitMut<'a> for Binder<'a> {
 		if let Some(Name) = Name {
 			let Values = self.Values;
 
-			let Json = Values
+			let JSON = Values
 				.iter()
 				.find(|(Key, _)| Key.as_str() == Name)
-				.map(|(_, Json)| Json.as_str());
+				.map(|(_, JSON)| JSON.as_str());
 
-			if let Some(Json) = Json {
+			if let Some(JSON) = JSON {
 				let Allocator = self.Allocator;
 
-				match Parse::Expression::Fn(Allocator, Json, SourceType::mjs())
+				match Parse::Expression::Fn(Allocator, JSON, SourceType::mjs())
 				{
 					Ok(Value) => {
 						*It = Value;

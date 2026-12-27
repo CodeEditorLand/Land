@@ -1,4 +1,4 @@
-//! # Syntactic::TypeScript::Emit::Html_Json: JSON safe for HTML script blocks
+//! # Syntactic::TypeScript::Emit::HTML_JSON: JSON safe for HTML script blocks
 
 /// Serialize JSON, then escape characters that could close an HTML script or
 /// break a JavaScript string literal.
@@ -7,11 +7,11 @@
 ///
 /// Returns `Fault::Serialize` when the serializer refuses the value.
 pub fn Fn<T:Serialize>(Value:&T) -> Result<String, Fault> {
-	let Json = Json::Fn(Value)?;
+	let JSON = JSON::Fn(Value)?;
 
-	let mut Out = String::with_capacity(Json.len());
+	let mut Out = String::with_capacity(JSON.len());
 
-	for Character in Json.chars() {
+	for Character in JSON.chars() {
 		match Character {
 			'<' => Out.push_str("\\u003c"),
 
@@ -32,4 +32,4 @@ pub fn Fn<T:Serialize>(Value:&T) -> Result<String, Fault> {
 
 use serde::Serialize;
 
-use crate::TypeScript::Emit::{Fault::Enum as Fault, Json};
+use crate::TypeScript::Emit::{Fault::Enum as Fault, JSON};

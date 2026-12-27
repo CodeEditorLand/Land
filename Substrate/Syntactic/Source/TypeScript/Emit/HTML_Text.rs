@@ -1,4 +1,4 @@
-//! # Syntactic::TypeScript::Emit::Html_Text: escaped HTML text
+//! # Syntactic::TypeScript::Emit::HTML_Text: escaped HTML text
 //!
 //! ## Contract
 //!

@@ -5,7 +5,7 @@ impl System for super::Struct {
 
 	fn default_library_path(&self) -> &str { &self.Library }
 
-	fn get_current_directory(&self) -> &str { &self.Cwd }
+	fn get_current_directory(&self) -> &str { &self.CWD }
 
 	fn write(&self, Text:&str) {
 		match self.Buffer.lock() {

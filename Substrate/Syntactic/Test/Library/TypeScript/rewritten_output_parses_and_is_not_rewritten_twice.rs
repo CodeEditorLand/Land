@@ -8,12 +8,12 @@
 
 #[test]
 fn Fn() {
-	let Imported = "const result = await import(workbenchUrl);\n";
+	let Imported = "const result = await import(workbenchURL);\n";
 
 	let First = Rewrite::Import_Call::Fn(
 		Imported,
 		"entry.js",
-		"workbenchUrl",
+		"workbenchURL",
 		"../main.js",
 	)
 	.expect("import rewritten");
@@ -31,7 +31,7 @@ fn Fn() {
 		Rewrite::Import_Call::Fn(
 			&First,
 			"entry.js",
-			"workbenchUrl",
+			"workbenchURL",
 			"../main.js"
 		)
 		.is_err(),

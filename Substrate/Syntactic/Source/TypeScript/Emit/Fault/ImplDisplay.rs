@@ -16,7 +16,7 @@ impl fmt::Display for super::Enum {
 				write!(Form, "JSON emission refused: {Why}")
 			},
 
-			Fault::Css(Why) => {
+			Fault::CSS(Why) => {
 				write!(Form, "CSS string emission refused: {Why}")
 			},
 		}

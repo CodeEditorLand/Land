@@ -12,12 +12,12 @@
 //! - `Node::Fn` MUST print one OXC AST node through `oxc_codegen`'s `Gen` with
 //!   the caller's `Context`, so typed node emitters do not open-code the
 //!   `Codegen::new()`/`print`/`into_source_text` sequence.
-//! - `Json::Fn` MUST serialize through `serde_json`; `Html_Json::Fn` MUST
+//! - `JSON::Fn` MUST serialize through `serde_json`; `HTML_JSON::Fn` MUST
 //!   escape `<`, `>`, `&`, U+2028 and U+2029 after JSON serialization so the
 //!   result can sit in a `<script>` or HTML data block.
-//! - `Css_String::Fn` MUST render a CSS string literal through `lightningcss`,
+//! - `CSS_String::Fn` MUST render a CSS string literal through `lightningcss`,
 //!   never a hand-written CSS escaper.
-//! - `Html_Text::Fn`/`Html_Attribute::Fn` MUST escape the HTML metacharacters
+//! - `HTML_Text::Fn`/`HTML_Attribute::Fn` MUST escape the HTML metacharacters
 //!   `&`, `<`, `>`, `"` and `'` for text and quoted attribute values through
 //!   `Hosted::Escape::HTML::With_Apostrophe::Fn`.
 //! - `Template::Fn` MUST escape a value for a template-literal quasi (`\`,
@@ -29,9 +29,9 @@
 //!
 //! ## Limits
 //!
-//! - `Html_*` covers text, quoted attribute and quoted JSON contexts only; URL,
+//! - `HTML_*` covers text, quoted attribute and quoted JSON contexts only; URL,
 //!   event-handler and raw script/style contexts remain caller policy.
-//! - `Css_String` is a CSS string literal, not a whole stylesheet or a
+//! - `CSS_String` is a CSS string literal, not a whole stylesheet or a
 //!   `<style>` embedding. Use `lightningcss` stylesheet parsing/printing for
 //!   full sheets.
 //! - `Program` normalises whitespace and comment placement; use
@@ -40,19 +40,19 @@
 //! - `Expression` prints an expression, not a statement; use `Program` or
 //!   `Machine` for declarations and modules.
 
-pub mod Css_String;
+pub mod CSS_String;
 
 pub mod Expression;
 
 pub mod Fault;
 
-pub mod Html_Attribute;
+pub mod HTML_Attribute;
 
-pub mod Html_Json;
+pub mod HTML_JSON;
 
-pub mod Html_Text;
+pub mod HTML_Text;
 
-pub mod Json;
+pub mod JSON;
 
 pub mod Node;
 

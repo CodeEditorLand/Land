@@ -54,9 +54,9 @@ struct Collector {
 
 impl<'a> Visit<'a> for Collector {
 	fn visit_import_expression(&mut self, It:&ImportExpression<'a>) {
-		if let Expression::Identifier(Id) = &It.source {
-			if Id.name.as_str() == self.Argument.as_str() {
-				self.Spans.push(Id.span);
+		if let Expression::Identifier(ID) = &It.source {
+			if ID.name.as_str() == self.Argument.as_str() {
+				self.Spans.push(ID.span);
 			}
 		}
 

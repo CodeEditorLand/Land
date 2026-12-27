@@ -12,7 +12,7 @@ pub enum Enum {
 	Serialize(String),
 
 	/// CSS string serialization refused.
-	Css(String),
+	CSS(String),
 }
 
 use crate::TypeScript::Parse::Diagnostic::Struct as Diagnostic;

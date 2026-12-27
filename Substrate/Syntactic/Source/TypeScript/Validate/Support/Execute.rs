@@ -4,13 +4,13 @@
 pub(in crate::TypeScript::Validate) fn Fn(
 	Arguments:Vec<String>,
 
-	Cwd:String,
+	CWD:String,
 
 	FS:Arc<dyn FS>,
 ) -> Report {
 	let _Guard = S!(Locked(COMPILER_LOCK));
 
-	let Sys:&'static Capture = Box::leak(Box::new(Capture::New(Cwd, FS)));
+	let Sys:&'static Capture = Box::leak(Box::new(Capture::New(CWD, FS)));
 
 	let Context = tsrs_core::context::Context::default();
 

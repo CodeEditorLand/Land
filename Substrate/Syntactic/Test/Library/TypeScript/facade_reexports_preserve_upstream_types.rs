@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `TypeScript::Oxc::Ast::ast::Program`, `Oxc::Allocator`, `Oxc::Span`,
-//!   `Oxc::Codegen::Context`, `Oxc::Css::stylesheet::StyleSheet` and
+//!   `Oxc::Codegen::Context`, `Oxc::CSS::stylesheet::StyleSheet` and
 //!   `Oxc::Tsrs::Ast::Diagnostic` MUST be the upstream types themselves, so a
 //!   consumer that migrates its imports to the facade compiles unchanged.
 //! - `TypeScript::Traverse::Fn` MUST run a `Traverse::Visit` implementation
@@ -50,8 +50,8 @@ fn Takes_Upstream(Program:&oxc_ast::ast::Program<'_>) -> usize {
 	Program.body.len()
 }
 
-fn Same_Css<'i>(
-	Sheet:Syntactic::TypeScript::Oxc::Css::stylesheet::StyleSheet<'i>,
+fn Same_CSS<'i>(
+	Sheet:Syntactic::TypeScript::Oxc::CSS::stylesheet::StyleSheet<'i>,
 ) -> lightningcss::stylesheet::StyleSheet<'i> {
 	Sheet
 }

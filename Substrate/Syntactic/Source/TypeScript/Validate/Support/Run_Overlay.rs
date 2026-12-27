@@ -9,12 +9,12 @@ pub(in crate::TypeScript::Validate) fn Fn(
 
 	mut Arguments:Vec<String>,
 ) -> Result<Report, String> {
-	let Cwd = Current()?;
+	let CWD = Current()?;
 
 	let Absolute = match Path.is_absolute() {
 		true => Path.to_path_buf(),
 
-		false => PathBuf::from(&Cwd).join(Path),
+		false => PathBuf::from(&CWD).join(Path),
 	};
 
 	let Overlay = Normalise(&Absolute.display().to_string());
@@ -133,7 +133,7 @@ pub(in crate::TypeScript::Validate) fn Fn(
 
 	Arguments.push(Overlay);
 
-	Ok(Execute(Arguments, Cwd, Arc::new(Wrapped)))
+	Ok(Execute(Arguments, CWD, Arc::new(Wrapped)))
 }
 
 use std::{

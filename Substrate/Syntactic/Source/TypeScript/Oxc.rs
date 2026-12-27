@@ -8,13 +8,13 @@
 //!   or `Validate`, never from the upstream crate names directly.
 //! - Every item below is the upstream item re-exported unchanged, so type
 //!   identity is preserved: `Oxc::Ast::ast::Program` is
-//!   `oxc_ast::ast::Program`, `Oxc::Css::stylesheet::StyleSheet` is
+//!   `oxc_ast::ast::Program`, `Oxc::CSS::stylesheet::StyleSheet` is
 //!   `lightningcss::stylesheet::StyleSheet`, and so on.
 //! - `Ast` mirrors the `oxc_ast` crate root (`ast::*`, `builder::AstBuilder`,
 //!   `AstKind`, ...). `Allocator` items (`Allocator`, `Vec`, `Box`, ...) and
 //!   span items (`Span`, `SPAN`, `SourceType`, `GetSpan`, ...) are flat on
 //!   `Oxc`. `Codegen`, `Semantic`, `Syntax`, `Parser`, `Transformer`,
-//!   `Diagnostics` and `SourceMap` mirror their crates. `Css` mirrors
+//!   `Diagnostics` and `SourceMap` mirror their crates. `CSS` mirrors
 //!   `lightningcss` (including the `visit_types!` macro). `Tsrs` nests the tsrs
 //!   crates by name.
 //! - `Traverse::{Visit, VisitMut, walk, walk_mut}` is the one visitor import; a
@@ -70,7 +70,7 @@ pub mod SourceMap {
 
 /// Raw `lightningcss` items: `stylesheet`, `bundler`, `rules`, `targets`,
 /// `visitor`, the `visit_types!` macro and the rest of its crate root.
-pub mod Css {
+pub mod CSS {
 	pub use lightningcss::*;
 }
 

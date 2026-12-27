@@ -10,22 +10,22 @@ fn Fn() {
 
 	assert!(Emit::Expression::Fn("const = ;").is_err());
 
-	let Json =
-		Emit::Json::Fn(&serde_json::json!({"tag":"</script>&"})).expect("json");
+	let JSON =
+		Emit::JSON::Fn(&serde_json::json!({"tag":"</script>&"})).expect("json");
 
-	assert_eq!(Json, "{\"tag\":\"</script>&\"}");
+	assert_eq!(JSON, "{\"tag\":\"</script>&\"}");
 
-	let Html = Emit::Html_Json::Fn(&serde_json::json!({"tag":"</script>&"}))
+	let HTML = Emit::HTML_JSON::Fn(&serde_json::json!({"tag":"</script>&"}))
 		.expect("html json");
 
-	assert_eq!(Html, "{\"tag\":\"\\u003c/script\\u003e\\u0026\"}");
+	assert_eq!(HTML, "{\"tag\":\"\\u003c/script\\u003e\\u0026\"}");
 
 	assert_eq!(
-		Emit::Html_Text::Fn("<a & \"b\">"),
+		Emit::HTML_Text::Fn("<a & \"b\">"),
 		"&lt;a &amp; &quot;b&quot;&gt;"
 	);
 
-	assert_eq!(Emit::Html_Attribute::Fn("a'b"), "a&#39;b");
+	assert_eq!(Emit::HTML_Attribute::Fn("a'b"), "a&#39;b");
 
 	assert_eq!(
 		Emit::Template::Fn("a`b${c}\\d\ne\r\t\u{2028}\u{2029}$"),
@@ -46,11 +46,11 @@ fn Fn() {
 
 	assert_eq!(Emit::Regex::Fn("plain-text"), "plain-text");
 
-	let Css = Emit::Css_String::Fn("a\"b\n").expect("css");
+	let CSS = Emit::CSS_String::Fn("a\"b\n").expect("css");
 
-	assert!(Css.starts_with('"') && Css.ends_with('"'));
+	assert!(CSS.starts_with('"') && CSS.ends_with('"'));
 
-	assert!(!Css.contains('\n'));
+	assert!(!CSS.contains('\n'));
 }
 
 use Syntactic::TypeScript::Emit;

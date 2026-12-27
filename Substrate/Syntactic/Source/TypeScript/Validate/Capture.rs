@@ -23,7 +23,7 @@ pub(in crate::TypeScript::Validate) struct Struct {
 	Library:String,
 
 	/// The working directory reported to the compiler.
-	Cwd:String,
+	CWD:String,
 
 	/// When this capture system was created, for `since_start`.
 	Start:Instant,

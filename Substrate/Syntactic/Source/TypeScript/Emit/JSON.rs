@@ -1,4 +1,4 @@
-//! # Syntactic::TypeScript::Emit::Json: serialized JSON
+//! # Syntactic::TypeScript::Emit::JSON: serialized JSON
 
 /// Serialize one value as JSON through `serde_json`.
 ///

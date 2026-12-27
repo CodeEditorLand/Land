@@ -1,9 +1,9 @@
 //! # Syntactic::TypeScript::Validate::Capture::New: New
 
 impl super::Struct {
-	/// Build the capture system for one compiler run in `Cwd` over `FS`.
+	/// Build the capture system for one compiler run in `CWD` over `FS`.
 	pub(in crate::TypeScript::Validate) fn New(
-		Cwd:String,
+		CWD:String,
 
 		FS:Arc<dyn FS>,
 	) -> Self {
@@ -15,7 +15,7 @@ impl super::Struct {
 		Self {
 			Buffer:Arc::new(Mutex::new(String::new())),
 
-			Cwd,
+			CWD,
 
 			Diagnostics,
 

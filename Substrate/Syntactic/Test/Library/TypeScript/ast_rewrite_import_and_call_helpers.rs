@@ -2,14 +2,14 @@
 
 #[test]
 fn Fn() {
-	let Source = "const result = await import(workbenchUrl);\n\
-		const Other = import( workbenchUrl );\n\
-		const Local = workbenchUrl;\n";
+	let Source = "const result = await import(workbenchURL);\n\
+		const Other = import( workbenchURL );\n\
+		const Local = workbenchURL;\n";
 
 	let Next = Rewrite::Import_Call::Fn(
 		Source,
 		"entry.js",
-		"workbenchUrl",
+		"workbenchURL",
 		"../main.js",
 	)
 	.expect("rewritten");
@@ -18,14 +18,14 @@ fn Fn() {
 		Next,
 		"const result = await import(\"../main.js\");\n\
 		 const Other = import( \"../main.js\" );\n\
-		 const Local = workbenchUrl;\n"
+		 const Local = workbenchURL;\n"
 	);
 
 	assert!(
 		Rewrite::Import_Call::Fn(
-			"const result = await import(otherUrl);",
+			"const result = await import(otherURL);",
 			"entry.js",
-			"workbenchUrl",
+			"workbenchURL",
 			"../main.js",
 		)
 		.is_err()
