@@ -27,6 +27,11 @@
 		"Run": "turbo run Run --framework-inference=false",
 		"Watch": "node Script/Watch.mjs",
 		"Test": "turbo run test --framework-inference=false --filter=@codeeditorland/*",
+		"Test:Oracle:Electron": "node Script/Test/ElectronOracle.mjs",
+		"Test:Upstream": "node Script/Test/run.mjs",
+		"Test:Upstream:Browser": "node Script/Test/run.mjs --lane browser",
+		"Test:Upstream:Node": "node Script/Test/run.mjs --lane node",
+		"Test:Upstream:Self": "node --test Script/Test/test",
 		"TypeCheck": "turbo run type-check --framework-inference=false --filter=@codeeditorland/*",
 		"Update": "cargo run -p Maintain -- Update",
 		"prepublishOnly": "turbo run prepublishOnly --framework-inference=false"

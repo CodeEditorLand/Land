@@ -70,7 +70,9 @@ L! {
 	atom Text = quote { #Input.map_err(|Each| format!("{Each}")) };
 
 	atom Context(Message) = quote {
-		#Input.map_err(|Each| format!("{}: {Each}", #Message))
+		#Input.map_err(|__Context_Cause| {
+			format!("{}: {}", #Message, __Context_Cause)
+		})
 	};
 
 	atom Lock = quote { #Input.lock().unwrap_or_else(|Each| Each.into_inner()) };
