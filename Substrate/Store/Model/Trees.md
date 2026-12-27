@@ -4,9 +4,9 @@
 
 revision: `working-tree`
 
-digest: `1dbaaaf9b8b03e2f1e1c89e1f581b9c6a574060f9f4160e75a380114b4d02983`
+digest: `6c1aef77ba2e2030d69b3e5d5b7f8aa56a115caf350f9d962d03253b9c3aed42`
 
-| Id                               | Prefixes                                                                                                                           | Element    | Services | Channels | Proxies | Schemas | Commands | Conditions | Events | StateFamilies | Keybindings | ExtensionPoints | Menus |
+| ID                               | Prefixes                                                                                                                           | Element    | Services | Channels | Proxies | Schemas | Commands | Conditions | Events | StateFamilies | Keybindings | ExtensionPoints | Menus |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------- | -------: | -------: | ------: | ------: | -------: | ---------: | -----: | ------------: | ----------: | --------------: | ----: |
 | `accessibility`                  | `["vs/platform/accessibility","vs/workbench/contrib/accessibility","vs/workbench/services/accessibility"]`                         | [`Sky`][Sky] 🌌      | 3        | 0        | 0       | 55      | 8        | 4          | 12     | 0             | 0           | 0               | 0     |
 | `accessibilitySignal`            | `["vs/platform/accessibilitySignal"]`                                                                                              | [`Wind`][Wind] 🍃     | 1        | 0        | 0       | 9       | 0        | 0          | 0      | 0             | 0           | 0               | 0     |

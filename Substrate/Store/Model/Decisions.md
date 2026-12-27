@@ -3,9 +3,9 @@
 # Store - Decisions
 
 revision: `working-tree`
-digest: `bc599e2df9264e7e187bb85db9c20ef47b47e847f0534b8c3551a987e232b81d`
+digest: `28ebb3a6a5a57b64f0abc5cdb8b076d9ae6030cc9834c9fd4f35649527b4e4bd`
 
-| Id | Subject | Kind | Why | Gate |
+| ID | Subject | Kind | Why | Gate |
 |---|---|---|---|---|
 
 ---
