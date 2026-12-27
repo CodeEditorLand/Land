@@ -533,9 +533,9 @@ fn Normalized_Path(Path:&Path) -> PathBuf {
 fn Raw_Digest(Path:&Path) -> io::Result<(String, u64)> {
 	let Bytes = std::fs::read(Path)?;
 
-	let Sha = crate::Digest::Bytes::Fn(&Bytes);
+	let SHA = crate::Digest::Bytes::Fn(&Bytes);
 
-	Ok((Sha, Bytes.len() as u64))
+	Ok((SHA, Bytes.len() as u64))
 }
 
 /// Lowercase SHA-256 hex and byte length of one file's raw bytes.
@@ -574,14 +574,14 @@ struct Digest_Record {
 	#[serde(flatten)]
 	Stamp:Stamp,
 
-	Sha256:String,
+	SHA256:String,
 
 	Bytes:u64,
 }
 
 impl Digest_Record {
-	fn Of(Stamp:&Stamp, Sha256:&str, Bytes:u64) -> Self {
-		Digest_Record { Stamp:*Stamp, Sha256:Sha256.to_string(), Bytes }
+	fn Of(Stamp:&Stamp, SHA256:&str, Bytes:u64) -> Self {
+		Digest_Record { Stamp:*Stamp, SHA256:SHA256.to_string(), Bytes }
 	}
 }
 
@@ -608,7 +608,7 @@ struct Shard_State {
 struct Digest_Memo {
 	Stamp:Stamp,
 
-	Sha256:String,
+	SHA256:String,
 
 	Bytes:u64,
 }
@@ -673,7 +673,7 @@ impl Digest_State {
 		&mut self,
 		Key:PathBuf,
 		Stamp:&Stamp,
-		Sha256:&str,
+		SHA256:&str,
 		Bytes:u64,
 		Root:Option<&Path>,
 	) {
@@ -683,7 +683,7 @@ impl Digest_State {
 
 		self.Entries.insert(
 			Key.clone(),
-			Digest_Memo { Stamp:*Stamp, Sha256:Sha256.to_string(), Bytes },
+			Digest_Memo { Stamp:*Stamp, SHA256:SHA256.to_string(), Bytes },
 		);
 
 		let Some(Root) = Root else {
@@ -699,7 +699,7 @@ impl Digest_State {
 		if let Some(State) = self.Shards.get_mut(&Shard) {
 			State
 				.Entries
-				.insert(Path_Key, Digest_Record::Of(Stamp, Sha256, Bytes));
+				.insert(Path_Key, Digest_Record::Of(Stamp, SHA256, Bytes));
 
 			State.Dirty += 1;
 
@@ -817,7 +817,7 @@ fn File_Digest_Policy(Policy:&Policy, Path:&Path) -> io::Result<(String, u64)> {
 
 		if let Some(Entry) = State.Entries.get(&Key) {
 			if Entry.Stamp == Stamp && Policy.Mode == Mode::Auto {
-				return Ok((Entry.Sha256.clone(), Entry.Bytes));
+				return Ok((Entry.SHA256.clone(), Entry.Bytes));
 			}
 		}
 	}
@@ -840,28 +840,28 @@ fn File_Digest_Policy(Policy:&Policy, Path:&Path) -> io::Result<(String, u64)> {
 			})
 			.filter(|Record| {
 				Record.Stamp == Stamp
-					&& crate::Digest::Is_Canonical::Fn(&Record.Sha256)
+					&& crate::Digest::Is_Canonical::Fn(&Record.SHA256)
 			})
-			.map(|Record| (Record.Sha256.clone(), Record.Bytes));
+			.map(|Record| (Record.SHA256.clone(), Record.Bytes));
 
-		if let Some((Sha256, Bytes)) = Hit {
+		if let Some((SHA256, Bytes)) = Hit {
 			if State.Entries.len() >= DIGEST_MEMO_BOUND {
 				State.Entries.clear();
 			}
 
 			State.Entries.insert(
 				Key.clone(),
-				Digest_Memo { Stamp, Sha256:Sha256.clone(), Bytes },
+				Digest_Memo { Stamp, SHA256:SHA256.clone(), Bytes },
 			);
 
 			if Policy.Mode == Mode::Auto {
-				return Ok((Sha256, Bytes));
+				return Ok((SHA256, Bytes));
 			}
 		}
 	}
 
 	// Miss (or audit mode): read and hash the file.
-	let (Sha256, Bytes) = Raw_Digest(Path)?;
+	let (SHA256, Bytes) = Raw_Digest(Path)?;
 
 	{
 		let mut State = Lock(Digest_State());
@@ -870,10 +870,10 @@ fn File_Digest_Policy(Policy:&Policy, Path:&Path) -> io::Result<(String, u64)> {
 			State.Sync_Root(Policy.Root.as_deref());
 		}
 
-		State.Insert(Key, &Stamp, &Sha256, Bytes, Policy.Root.as_deref());
+		State.Insert(Key, &Stamp, &SHA256, Bytes, Policy.Root.as_deref());
 	}
 
-	Ok((Sha256, Bytes))
+	Ok((SHA256, Bytes))
 }
 
 /// Seed the digest cache from bytes already read for a raw fingerprint.
@@ -894,7 +894,7 @@ fn Seed_Digest(Policy:&Policy, Path:&Path, Stamp:&Stamp, Bytes:&[u8]) {
 		}
 	}
 
-	let Sha256 = crate::Digest::Bytes::Fn(Bytes);
+	let SHA256 = crate::Digest::Bytes::Fn(Bytes);
 
 	let mut State = Lock(Digest_State());
 
@@ -905,7 +905,7 @@ fn Seed_Digest(Policy:&Policy, Path:&Path, Stamp:&Stamp, Bytes:&[u8]) {
 	State.Insert(
 		Key,
 		Stamp,
-		&Sha256,
+		&SHA256,
 		Bytes.len() as u64,
 		Policy.Root.as_deref(),
 	);

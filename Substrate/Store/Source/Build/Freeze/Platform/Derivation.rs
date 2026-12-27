@@ -267,7 +267,7 @@ impl PlatformFreeze {
 
 						Kind:String::from("Missing"),
 
-						Sha256:String::new(),
+						SHA256:String::new(),
 
 						Bytes:0,
 
@@ -283,7 +283,7 @@ impl PlatformFreeze {
 
 		Certificate.Invariants = vec![
 			Invariant {
-				Id:String::from("Flags"),
+				ID:String::from("Flags"),
 
 				Ok:Counts.Flags == Output.Flags.len()
 					&& Counts.True + Counts.False == Counts.Flags,
@@ -294,7 +294,7 @@ impl PlatformFreeze {
 				),
 			},
 			Invariant {
-				Id:String::from("Source"),
+				ID:String::from("Source"),
 
 				Ok:Output.Source.is_some() == Output.Source_Digest.is_some(),
 
@@ -305,7 +305,7 @@ impl PlatformFreeze {
 				),
 			},
 			Invariant {
-				Id:String::from("Digest"),
+				ID:String::from("Digest"),
 
 				Ok:!Digest.is_empty(),
 

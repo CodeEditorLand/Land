@@ -15,7 +15,7 @@
 //! - `Hex` owns lowercase hex encoding (`Fn`) and whitespace-tolerant hex
 //!   decoding (`Decode`).
 //! - `Digest` owns SHA-256 file, byte and incremental stream digests (`File`,
-//!   `Bytes`, `Stream`), one-shot SHA-512 (`Sha512`) and the SHA-256 shape
+//!   `Bytes`, `Stream`), one-shot SHA-512 (`SHA512`) and the SHA-256 shape
 //!   validators (`Is_Valid` for either case, `Is_Canonical` for the lowercase
 //!   spelling `Bytes` emits); it is the one unkeyed digest owner for every
 //!   Element and Substrate.
@@ -61,7 +61,7 @@
 //!   `InlineCode`, `Indent`, `Comment`).
 //! - `Text` owns text composition and source splicing (`Builder` and leaves
 //!   `Join`, `Splice`, `ReplaceCaseInsensitive`, `Next_Char`,
-//!   `Starts_Ignore_Ascii_Case`, `Ends_Ignore_Ascii_Case`, `Flag`, `Truthy`).
+//!   `Starts_Ignore_ASCII_Case`, `Ends_Ignore_ASCII_Case`, `Flag`, `Truthy`).
 //! - `URL` owns canonical URL and query-string assembly (leaves `Build`,
 //!   `Build_Reference`, `File`, `From_Path`, `Is_File`, `QueryEncode`,
 //!   `Scheme`, `Try_From_Path`).
@@ -88,7 +88,7 @@
 //! - `Poison` owns recovering a guard from a poisoned standard mutex/rwlock
 //!   (`Recover`), so one panicking holder cannot cascade into every later
 //!   acquisition.
-//! - `Platform` owns compile-time target identity and host primitives (`Os`,
+//! - `Platform` owns compile-time target identity and host primitives (`OS`,
 //!   `Arch`, `Is_Windows`, `Is_MacOS`, `Is_Linux`, `Path_List_Separator`,
 //!   `Exe_Suffix`) so platform policy is read from one place.
 //! - `Time` owns wall-clock epoch readings (`Now_Seconds`, `Now_Millis`,

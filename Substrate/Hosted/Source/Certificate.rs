@@ -3,15 +3,15 @@
 //! ## Contract
 //!
 //! - `Schema`: the canonical certificate schema tag `Land.Certificate/1`. Every
-//!   generated-artifact certificate (`Keys.certificate.json`, KnowledgeDce
+//!   generated-artifact certificate (`Keys.certificate.json`, KnowledgeDCE
 //!   `Certificate.json`, Tauri `Certificate.json`, ...) is a projection of one
 //!   `Hosted::Derivation::Certificate` serialized with this tag; the Deriver
 //!   owns the content-addressed `Input`/`Key` model.
 //! - `DigestRow`: one content-addressed input or output row (`Path`, `Kind`,
-//!   `Sha256`, `Bytes`, `Policy`); the same shape is used by the provenance
+//!   `SHA256`, `Bytes`, `Policy`); the same shape is used by the provenance
 //!   manifest entries.
 //! - `Stage`: one keyed internal derivation stage (`Name`, `Key`, `Digest`).
-//! - `Invariant`: one recorded domain invariant (`Id`, `Ok`, `Detail`).
+//! - `Invariant`: one recorded domain invariant (`ID`, `Ok`, `Detail`).
 //! - `Problem`: one deterministic verification finding (`Code`, `Path`,
 //!   `Detail`, `Regen`).
 //! - `JSON(&Certificate)`: deterministic pretty JSON with a trailing newline;
@@ -46,7 +46,7 @@ use crate::Derivation::{Certificate, Key};
 /// Canonical certificate schema tag.
 pub const Schema:&str = "Land.Certificate/1";
 
-/// Digest algorithm recorded for every `Sha256` field.
+/// Digest algorithm recorded for every `SHA256` field.
 pub const Digest_Algorithm:&str = "sha256";
 
 /// Closed policy vocabulary shared by certificates and the generation ledger.
@@ -65,7 +65,7 @@ pub struct DigestRow {
 
 	/// Lowercase SHA-256 hex; empty for `Symbolic` and `Missing`.
 	#[serde(default)]
-	pub Sha256:String,
+	pub SHA256:String,
 
 	/// Total bytes hashed; zero for `Symbolic` and `Missing`.
 	#[serde(default)]
@@ -82,7 +82,7 @@ impl DigestRow {
 		DigestRow {
 			Path:Path.to_string(),
 			Kind:Kind.to_string(),
-			Sha256:crate::Digest::Bytes::Fn(Bytes),
+			SHA256:crate::Digest::Bytes::Fn(Bytes),
 			Bytes:Bytes.len() as u64,
 			Policy:String::new(),
 		}
@@ -101,7 +101,7 @@ impl DigestRow {
 	pub fn From_File(Root:&Path, Relative:&str) -> Result<Self, String> {
 		// Metadata-validated SHA-256 of the raw bytes (opt-in cache; identical
 		// row whether the file was read or served from the digest memo).
-		let (Sha256, Bytes) = crate::Derivation::Incremental::File_Digest_IO(
+		let (SHA256, Bytes) = crate::Derivation::Incremental::File_Digest_IO(
 			&Root.join(Relative),
 		)
 		.map_err(|Why| format!("{Relative}: {Why}"))?;
@@ -109,7 +109,7 @@ impl DigestRow {
 		Ok(DigestRow {
 			Path:Relative.to_string(),
 			Kind:String::from("File"),
-			Sha256,
+			SHA256,
 			Bytes,
 			Policy:String::new(),
 		})
@@ -125,9 +125,9 @@ impl DigestRow {
 	/// Whether the row carries the digest shape its `Kind` requires.
 	pub fn Is_Well_Formed(&self) -> bool {
 		match self.Kind.as_str() {
-			"Symbolic" | "Missing" => self.Sha256.is_empty(),
+			"Symbolic" | "Missing" => self.SHA256.is_empty(),
 
-			_ => crate::Digest::Is_Canonical::Fn(&self.Sha256),
+			_ => crate::Digest::Is_Canonical::Fn(&self.SHA256),
 		}
 	}
 }
@@ -151,7 +151,7 @@ pub struct Stage {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Invariant {
 	/// Stable invariant id.
-	pub Id:String,
+	pub ID:String,
 
 	/// Whether the invariant holds.
 	pub Ok:bool,
@@ -286,7 +286,7 @@ fn Verify_Rows(
 				&Row.Path,
 				format!(
 					"{Section} `{}` has kind `{}` with digest `{}`",
-					Row.Path, Row.Kind, Row.Sha256
+					Row.Path, Row.Kind, Row.SHA256
 				),
 				Regen,
 			));
@@ -463,9 +463,9 @@ pub fn Verify(Certificate:&Certificate) -> Vec<Problem> {
 	}
 
 	for Each in &Certificate.Invariants {
-		if Each.Id.is_empty() {
+		if Each.ID.is_empty() {
 			Problems.push(Problem::New(
-				"InvariantId",
+				"InvariantID",
 				"Invariants",
 				String::from("invariant row has an empty id"),
 				Regen,
@@ -475,7 +475,7 @@ pub fn Verify(Certificate:&Certificate) -> Vec<Problem> {
 		if !Each.Ok {
 			Problems.push(Problem::New(
 				"InvariantFailed",
-				&Each.Id,
+				&Each.ID,
 				Each.Detail.clone(),
 				Regen,
 			));
@@ -509,7 +509,7 @@ fn Read_Row(
 	// Metadata-validated SHA-256 of the raw file bytes (opt-in cache; the
 	// digest is identical to reading and hashing the file every time).
 	match crate::Derivation::Incremental::File_Digest_IO(&At) {
-		Ok((Sha, Bytes)) => Ok(Some((Sha, Bytes))),
+		Ok((SHA, Bytes)) => Ok(Some((SHA, Bytes))),
 
 		Err(Why) if Why.kind() == std::io::ErrorKind::NotFound => Ok(None),
 
@@ -530,14 +530,14 @@ pub fn Fresh(Certificate:&Certificate, Root:&Path) -> Vec<Problem> {
 		}
 
 		match Read_Row(Root, Row) {
-			Ok(Some((Sha, Bytes))) => {
-				if Sha != Row.Sha256 {
+			Ok(Some((SHA, Bytes))) => {
+				if SHA != Row.SHA256 {
 					Problems.push(Problem::New(
 						"StaleInput",
 						&Row.Path,
 						format!(
 							"input `{}`: recorded {} now {} ({} bytes)",
-							Row.Path, Row.Sha256, Sha, Bytes
+							Row.Path, Row.SHA256, SHA, Bytes
 						),
 						Regen,
 					));
@@ -570,15 +570,15 @@ pub fn Fresh(Certificate:&Certificate, Root:&Path) -> Vec<Problem> {
 		match Row.Kind.as_str() {
 			"File" => {
 				match Read_Row(Root, Row) {
-					Ok(Some((Sha, Bytes))) => {
-						if Sha != Row.Sha256 {
+					Ok(Some((SHA, Bytes))) => {
+						if SHA != Row.SHA256 {
 							Problems.push(Problem::New(
 								"DriftedOutput",
 								&Row.Path,
 								format!(
 									"output `{}`: recorded {} now {} ({} \
 									 bytes)",
-									Row.Path, Row.Sha256, Sha, Bytes
+									Row.Path, Row.SHA256, SHA, Bytes
 								),
 								Regen,
 							));
@@ -592,7 +592,7 @@ pub fn Fresh(Certificate:&Certificate, Root:&Path) -> Vec<Problem> {
 								&Row.Path,
 								format!(
 									"output `{}` is missing (recorded {})",
-									Row.Path, Row.Sha256
+									Row.Path, Row.SHA256
 								),
 								Regen,
 							));

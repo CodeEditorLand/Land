@@ -8,7 +8,7 @@
 //!   an unreadable path is refused as `<path>: read <path>: <error>`.
 //! - `Bytes::Fn(<Bytes>) -> String`: returns the lowercase SHA-256 hex digest
 //!   of the given bytes.
-//! - `Sha512::Fn(<Bytes>) -> String`: returns the lowercase SHA-512 hex digest
+//! - `SHA512::Fn(<Bytes>) -> String`: returns the lowercase SHA-512 hex digest
 //!   of the given bytes (the unkeyed SHA-512 sibling of `Bytes`).
 //! - `Stream::Struct`: incremental SHA-256 over ordered chunks: `New() ->
 //!   Struct`, `Update(<Bytes>) -> &mut Struct` and `Finish() -> String` (the
@@ -39,6 +39,6 @@ pub mod Is_Canonical;
 
 pub mod Is_Valid;
 
-pub mod Sha512;
+pub mod SHA512;
 
 pub mod Stream;

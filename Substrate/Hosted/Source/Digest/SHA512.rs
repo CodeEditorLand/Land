@@ -1,4 +1,4 @@
-//! # Hosted::Digest::Sha512: SHA-512 digest of bytes
+//! # Hosted::Digest::SHA512: SHA-512 digest of bytes
 //!
 //! ## Contract
 //!
