@@ -17,6 +17,12 @@
 //! - `Tree::{File, Directory, Glob}`: deterministic SHA-256 over one file, one
 //!   pruned directory tree or one root-relative glob; the shared owner for
 //!   certificate `File`/`Directory`/`Glob` rows and the provenance manifest.
+//! - `Fnv32::Fn(<Bytes>) -> String`: lowercase 8-character FNV-1a 32-bit hex
+//!   digest (non-cryptographic; the one owner for frame fingerprints and
+//!   bounded previews).
+//! - `Fnv64::Fn(<Bytes>) -> String`: lowercase 16-character FNV-1a 64-bit hex
+//!   digest (non-cryptographic; the one owner for value identities and cache
+//!   keys).
 //! - `Is_Valid::Fn(<Value>) -> bool`: true exactly when `<Value>` is 64 ASCII
 //!   hex characters, in either case.
 //! - `Is_Canonical::Fn(<Value>) -> bool`: true exactly when `<Value>` is a
@@ -37,6 +43,10 @@
 pub mod Bytes;
 
 pub mod File;
+
+pub mod Fnv32;
+
+pub mod Fnv64;
 
 pub mod Is_Canonical;
 

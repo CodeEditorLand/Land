@@ -157,6 +157,12 @@ fn Kind_Tag(Kind:Kind::Enum) -> u8 {
 		Kind::Enum::CrossLanguage => 3,
 		Kind::Enum::MainThreadProtocol => 4,
 		Kind::Enum::ConfigurationModel => 5,
+		Kind::Enum::FeatureGraph => 6,
+		Kind::Enum::KnowledgeDCEPlan => 7,
+		Kind::Enum::KnowledgeDCEState => 8,
+		Kind::Enum::ContributionGraphReport => 9,
+		Kind::Enum::ProvenanceLedger => 10,
+		Kind::Enum::IdentifierVocabulary => 11,
 	}
 }
 
@@ -167,6 +173,12 @@ fn Kind_From_Tag(Tag:u8) -> Result<Kind::Enum, String> {
 		3 => Ok(Kind::Enum::CrossLanguage),
 		4 => Ok(Kind::Enum::MainThreadProtocol),
 		5 => Ok(Kind::Enum::ConfigurationModel),
+		6 => Ok(Kind::Enum::FeatureGraph),
+		7 => Ok(Kind::Enum::KnowledgeDCEPlan),
+		8 => Ok(Kind::Enum::KnowledgeDCEState),
+		9 => Ok(Kind::Enum::ContributionGraphReport),
+		10 => Ok(Kind::Enum::ProvenanceLedger),
+		11 => Ok(Kind::Enum::IdentifierVocabulary),
 		Other => Err(format!("derived row: unknown kind tag {Other}")),
 	}
 }

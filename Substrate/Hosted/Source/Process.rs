@@ -56,10 +56,13 @@
 //! - Stdin is null, inherited or a one-shot `Stdin::Bytes` payload written from
 //!   an owned writer task and then closed; interactive duplex conversations
 //!   stay with the caller.
-//! - On Windows a natural parent exit cannot enumerate a dead parent's
-//!   surviving descendants without a job object, so only cancellation, timeout
-//!   and drop tree-kill there; Unix also `SIGKILL`s the remaining process group
-//!   after a natural exit.
+//! - On Windows `Run::Await` attaches the child to a kill-on-close job lease
+//!   from `Hosted::Platform::Process`; closing the lease at the end of the run
+//!   terminates descendants that outlived a natural exit, and cancellation,
+//!   timeout and drop close it immediately. If job attachment fails, the
+//!   `Hosted::Platform::Process::Terminate_Tree` snapshot walk remains the
+//!   fallback. Unix also `SIGKILL`s the remaining process group after a natural
+//!   exit.
 //! - Streaming uses backpressure: a full bounded channel pauses the reader
 //!   until the receiver drains it, while timeout, cancellation and drop still
 //!   terminate the child. `Inherit` and `Stream` do not populate the outcome

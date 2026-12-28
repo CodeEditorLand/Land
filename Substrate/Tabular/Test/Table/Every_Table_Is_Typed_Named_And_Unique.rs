@@ -220,9 +220,93 @@ fn Fn() {
 			DerivedConfigurationModel,
 			Tabular::Storage::Table::Derived::ConfigurationModel::Const
 		),
+		(
+			DerivedFeatureGraph,
+			Tabular::Storage::Table::Derived::FeatureGraph::Const
+		),
+		(
+			DerivedKnowledgeDCEPlan,
+			Tabular::Storage::Table::Derived::KnowledgeDCEPlan::Const
+		),
+		(
+			DerivedKnowledgeDCEState,
+			Tabular::Storage::Table::Derived::KnowledgeDCEState::Const
+		),
+		(
+			DerivedContributionGraphReport,
+			Tabular::Storage::Table::Derived::ContributionGraphReport::Const
+		),
+		(
+			DerivedProvenanceLedger,
+			Tabular::Storage::Table::Derived::ProvenanceLedger::Const
+		),
+		(
+			DerivedIdentifierVocabulary,
+			Tabular::Storage::Table::Derived::IdentifierVocabulary::Const
+		),
+		(
+			UpstreamConstant,
+			Tabular::Storage::Table::Upstream::Constant::Const
+		),
+		(
+			UpstreamEffectClaim,
+			Tabular::Storage::Table::Upstream::EffectClaim::Const
+		),
+		(
+			UpstreamLifecyclePhase,
+			Tabular::Storage::Table::Upstream::LifecyclePhase::Const
+		),
+		(
+			UpstreamPackageReach,
+			Tabular::Storage::Table::Upstream::PackageReach::Const
+		),
+		(
+			UpstreamPromptLocation,
+			Tabular::Storage::Table::Upstream::PromptLocation::Const
+		),
+		(
+			UpstreamRouteShell,
+			Tabular::Storage::Table::Upstream::RouteShell::Const
+		),
+		(
+			UpstreamTauriConfig,
+			Tabular::Storage::Table::Upstream::TauriConfig::Const
+		),
+		(
+			UpstreamContributionExtension,
+			Tabular::Storage::Table::Upstream::ContributionExtension::Const
+		),
+		(
+			UpstreamContributionConfigurationKey,
+			Tabular::Storage::Table::Upstream::ContributionConfigurationKey::Const
+		),
+		(
+			UpstreamContributionView,
+			Tabular::Storage::Table::Upstream::ContributionView::Const
+		),
+		(
+			UpstreamContributionViewContainer,
+			Tabular::Storage::Table::Upstream::ContributionViewContainer::Const
+		),
+		(
+			UpstreamContributionContextKey,
+			Tabular::Storage::Table::Upstream::ContributionContextKey::Const
+		),
+		(
+			UpstreamContributionAPIProposal,
+			Tabular::Storage::Table::Upstream::ContributionAPIProposal::Const
+		),
+		(
+			UpstreamContributionWorkbenchModule,
+			Tabular::Storage::Table::Upstream::ContributionWorkbenchModule::Const
+		),
+		(
+			UpstreamContributionMeta,
+			Tabular::Storage::Table::Upstream::ContributionMeta::Const
+		),
 	];
 
-	assert_eq!(Tables.len(), 111);
+	assert_eq!(Tables.len(), 132);
 
 	let mut Seen = BTreeSet::new();
 

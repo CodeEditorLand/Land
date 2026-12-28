@@ -26,7 +26,10 @@
 //!   emits (no-op when the files already match).
 //! - `Machine::Check::<D>(&input)` derives once and compares `D::Artifacts`
 //!   with the bytes on disk without writing; each returned `Emitted.Changed`
-//!   marks an artifact that is missing or stale.
+//!   marks an artifact that is missing or stale. The comparison and the
+//!   declared-input/output/row/certificate drift findings live in `Drift`
+//!   (`Hosted::Derivation::Drift`), the one freshness verifier shared by the
+//!   machine, generators and gates.
 //! - `Context::Derive` is the only nested-derivation entry: it carries the
 //!   ancestor key path for cycle detection. Domains MUST NOT call
 //!   `Machine::Derive` directly from inside `Domain::Derive`.
@@ -80,6 +83,8 @@ use std::{
 };
 
 use serde::{Deserialize, Serialize};
+
+pub mod Drift;
 
 pub mod Incremental;
 
@@ -1042,18 +1047,7 @@ impl Machine {
 
 		let Artifacts = D::Artifacts(Input, &Outcome.Value);
 
-		Ok(Artifacts
-			.into_iter()
-			.map(|Each| {
-				let Changed = match std::fs::read(&Each.Path) {
-					Ok(Bytes) => Bytes != Each.Text.as_bytes(),
-
-					Err(_) => true,
-				};
-
-				Emitted { Path:Each.Path, Changed }
-			})
-			.collect())
+		Ok(Drift::Check_Artifacts(&Artifacts))
 	}
 
 	/// Drop every in-memory memo entry; persistent records are kept.

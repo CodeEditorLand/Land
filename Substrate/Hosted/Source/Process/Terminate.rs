@@ -3,28 +3,33 @@
 //! ## Contract
 //!
 //! - `Tree(PID, Grace)`: synchronously terminates the process tree rooted at
-//!   `PID`. On Unix the child is a process-group leader, so the whole group
-//!   receives `SIGTERM`, is probed until it disappears or `Grace` elapses, and
-//!   then receives `SIGKILL`. On Windows `taskkill /PID <pid> /T /F` runs with
-//!   a hidden console and null stdio. Other platforms do nothing.
+//!   `PID` through `Hosted::Platform::Process::Terminate_Tree`: on Unix the
+//!   child is a process-group leader, so the whole group receives `SIGTERM`, is
+//!   probed until it disappears or `Grace` elapses, and then receives
+//!   `SIGKILL`; on Windows the descendants and root are terminated with
+//!   `TerminateProcess` from a Toolhelp snapshot (no `taskkill` process).
 //! - `Guard::New(PID, Grace)` / `Disarm()`: an armed guard terminates the tree
 //!   synchronously when dropped; disarming on normal settlement prevents a
 //!   second kill.
 //! - `Stop_Async(&mut Child, PID, Grace)`: the async cancellation/timeout path.
 //!   Unix sends `SIGTERM` to the group, waits up to `Grace` for the direct
 //!   child, then `SIGKILL`s the whole group (including descendants that
-//!   outlived a graceful leader) and reaps the child. Windows runs `taskkill /T
-//!   /F`, then ensures the direct child is killed and reaped.
+//!   outlived a graceful leader) and reaps the child. Windows runs
+//!   `Hosted::Platform::Process::Terminate_Tree`, then ensures the direct child
+//!   is killed and reaped.
 //! - `Reap(PID)`: after a natural exit, Unix sends `SIGKILL` to any remaining
-//!   process-group member; Windows has no equivalent without a job object.
+//!   process-group member; Windows descendants are covered by the job lease
+//!   `Run::Await` retains and releases when the run ends.
 //!
 //! ## Limits
 //!
 //! - Unix descendants that call `setsid` leave the process group and survive;
-//!   Windows descendants that break away from the parent chain can outlive
-//!   `taskkill /T`; both are outside this tree definition.
+//!   Windows descendants that are re-parented before the snapshot can outlive
+//!   the tree walk; both are outside this tree definition. Owned children
+//!   additionally hold a kill-on-close job lease from `Run::Await`.
 //! - `Tree` and the drop guard block for at most `Grace` on Unix while waiting
-//!   for `SIGTERM`; Windows `taskkill` is a bounded synchronous call.
+//!   for `SIGTERM`; Windows termination is a bounded synchronous snapshot and
+//!   `TerminateProcess` walk.
 //! - Kill-command failures are ignored: the direct child is still reaped and
 //!   the structured outcome reports timeout or cancellation, not kill errors.
 
@@ -62,52 +67,7 @@ impl Drop for Guard {
 
 /// Synchronously terminates the process tree rooted at `PID`.
 pub fn Tree(PID:u32, Grace:Duration) {
-	#[cfg(unix)]
-	{
-		let Group = -(PID as i32);
-
-		// SAFETY: `kill` is an async-signal-safe syscall over plain integers;
-		// a negative PID addresses the child's own process group.
-		unsafe {
-			libc::kill(Group, libc::SIGTERM);
-		}
-
-		let Deadline = std::time::Instant::now() + Grace;
-
-		loop {
-			let Alive = unsafe { libc::kill(Group, 0) } == 0;
-
-			if !Alive || std::time::Instant::now() >= Deadline {
-				break;
-			}
-
-			std::thread::sleep(Duration::from_millis(10));
-		}
-
-		unsafe {
-			libc::kill(Group, libc::SIGKILL);
-		}
-	}
-
-	#[cfg(windows)]
-	{
-		let _ = Grace;
-
-		use std::os::windows::process::CommandExt;
-
-		let _ = std::process::Command::new(TaskKill_Program())
-			.args(["/PID", &PID.to_string(), "/T", "/F"])
-			.stdin(std::process::Stdio::null())
-			.stdout(std::process::Stdio::null())
-			.stderr(std::process::Stdio::null())
-			.creation_flags(CREATE_NO_WINDOW)
-			.status();
-	}
-
-	#[cfg(not(any(unix, windows)))]
-	{
-		let _ = (PID, Grace);
-	}
+	let _ = crate::Platform::Process::Terminate_Tree(PID, Grace);
 }
 
 /// Async cancellation/timeout termination: kill the tree and reap the child.
@@ -161,18 +121,7 @@ pub(crate) async fn Stop_Async(
 		let _ = Grace;
 
 		if let Some(PID) = PID {
-			let mut Killer = tokio::process::Command::new(TaskKill_Program());
-
-			Killer
-				.args(["/PID", &PID.to_string(), "/T", "/F"])
-				.stdin(std::process::Stdio::null())
-				.stdout(std::process::Stdio::null())
-				.stderr(std::process::Stdio::null())
-				.kill_on_drop(true);
-
-			Killer.creation_flags(CREATE_NO_WINDOW);
-
-			let _ = Killer.status().await;
+			let _ = crate::Platform::Process::Terminate_Tree(PID, Grace);
 		}
 
 		let _ = Child.start_kill();
@@ -202,20 +151,4 @@ pub(crate) fn Reap(PID:Option<u32>) {
 
 	#[cfg(not(unix))]
 	let _ = PID;
-}
-
-/// The `taskkill` executable, preferring the system copy over `PATH`.
-#[cfg(windows)]
-fn TaskKill_Program() -> std::path::PathBuf {
-	if let Some(Root) = std::env::var_os("SystemRoot") {
-		let Candidate = std::path::PathBuf::from(Root)
-			.join("System32")
-			.join("taskkill.exe");
-
-		if Candidate.is_file() {
-			return Candidate;
-		}
-	}
-
-	std::path::PathBuf::from("taskkill")
 }

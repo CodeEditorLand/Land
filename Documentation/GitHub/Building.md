@@ -222,11 +222,11 @@ Short forms: `-p`/`--Profile`, `-c`/`--Config`, `-w`/`--Workbench`,
 
 `Maintain Build --Profile <name>` selects one of **48 build profiles**: the 39
 profiles defined in
-`Element/Mountain/Configuration/Source/Route/Table/Profiles.rs` plus nine
+`Element/Common/Configuration/Source/Domain/Route/Profiles.rs` (re-exported by Mountain's `Route::Table`) plus nine
 configured extras in
 `Element/Maintain/Configuration/Source/Build/Resolution/Route/Parse/EXTRA_PROFILES.rs`,
 mapped onto **23 route presets** in
-`Element/Mountain/Configuration/Source/Route/Table/Presets.rs`. Each profile
+`Element/Common/Configuration/Source/Domain/Route/Presets.rs`. Each profile
 names a preset; the preset fixes the `Shell`, `Workbench`, `ExtensionHost`,
 `Transport` and `Compile` dimensions.
 

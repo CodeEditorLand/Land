@@ -5,6 +5,11 @@
 //! - `OperationClass::{Interactive, Activation, Background, Stream}` each map
 //!   to one `Policy` with a bounded total budget, attempt timeout, attempt
 //!   ceiling and backoff bounds.
+//! - `Operation_Classes` is the single authored timeout/retry table. It is also
+//!   the only decision family projected by `Maintain.DecisionPolicy`;
+//!   `Class_Ceilings` reads its rows for every shared value so class budgets
+//!   and operation exceptions cannot drift apart. `Policy::Resolve(Class)`
+//!   reads `Class_Ceilings`, never a second hand-written numeric table.
 //! - `Policy::Backoff(FailedAttempt)` delegates to
 //!   `Backoff::Exponential::Fn(FailedAttempt - 1, BackoffBase,
 //!   BackoffMaximum)`.
@@ -50,6 +55,250 @@ pub enum OperationClass {
 	Stream,
 }
 
+/// One authored operation-class timeout/retry policy exception.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Operation_Class {
+	/// Operation class key, e.g. `Rpc.Request`.
+	pub Class:&'static str,
+
+	/// Timeout in milliseconds (0 = no timeout).
+	pub Timeout_Milliseconds:u64,
+
+	/// Retry/backoff interval in milliseconds (0 = no retry interval).
+	pub Retry_Milliseconds:u64,
+
+	/// Why the class holds and which literals it replaces.
+	pub Reason:&'static str,
+}
+
+/// The single authored timeout/retry table. `Maintain.DecisionPolicy`
+/// re-exports these rows as its only decision family, and `Class_Ceilings`
+/// reads the same rows for shared values. Every timeout or retry literal a
+/// consumer needs must resolve to one of these rows by class; never keep a
+/// local literal or a second numeric table.
+pub const Operation_Classes:&[Operation_Class] = &[
+	Operation_Class {
+		Class:"Rpc.Request",
+		Timeout_Milliseconds:15_000,
+		Retry_Milliseconds:0,
+		Reason:"UI request relay timeout; replaces InstallUIRequests.ts and InstallTests.ts literals",
+	},
+	Operation_Class {
+		Class:"Rpc.Notification",
+		Timeout_Milliseconds:5_000,
+		Retry_Milliseconds:0,
+		Reason:"Notification relay timeout; replaces RelayNotificationToMountain.ts literal",
+	},
+	Operation_Class {
+		Class:"Rpc.EditorFlow.ResolveEditorIDForURI",
+		Timeout_Milliseconds:4_000,
+		Retry_Milliseconds:0,
+		Reason:"Editor identifier resolution timeout; replaces ResolveEditorIDForURI.ts default",
+	},
+	Operation_Class {
+		Class:"Rpc.ReactorBestEffort.Backoff",
+		Timeout_Milliseconds:0,
+		Retry_Milliseconds:25,
+		Reason:"Best-effort reactor backoff; replaces ReactorBestEffort/Config.rs constant",
+	},
+	Operation_Class {
+		Class:"Boot.ServiceReadiness",
+		Timeout_Milliseconds:5_000,
+		Retry_Milliseconds:0,
+		Reason:"Service readiness wait budget; replaces Sky WaitForServices/WaitForHostInvoke/WaitForTauriInvoke defaults",
+	},
+	Operation_Class {
+		Class:"Bridge.ServiceReadiness.Retry",
+		Timeout_Milliseconds:0,
+		Retry_Milliseconds:500,
+		Reason:"Service readiness poll interval; replaces InstallTaskService.ts retry literal",
+	},
+	Operation_Class {
+		Class:"Bridge.WiringRetry",
+		Timeout_Milliseconds:0,
+		Retry_Milliseconds:250,
+		Reason:"Sky bridge wiring retry delay; replaces InstallSkyBridge.ts literal",
+	},
+	Operation_Class {
+		Class:"ProblemMatcher.Ready",
+		Timeout_Milliseconds:1_500,
+		Retry_Milliseconds:0,
+		Reason:"Problem matcher readiness timeout; replaces InstallTaskService.ts literal",
+	},
+	Operation_Class {
+		Class:"Storage.Flush",
+		Timeout_Milliseconds:1_500,
+		Retry_Milliseconds:0,
+		Reason:"Storage flush timeout; replaces Cocoon Main.ts literal",
+	},
+	Operation_Class {
+		Class:"Search.CancelPoll",
+		Timeout_Milliseconds:25,
+		Retry_Milliseconds:0,
+		Reason:"Search cancellation poll interval; replaces SearchLane.rs constant",
+	},
+	Operation_Class {
+		Class:"Telemetry.RetryBase",
+		Timeout_Milliseconds:0,
+		Retry_Milliseconds:100,
+		Reason:"OTLP retry base delay; replaces CaptureSpan.ts literal",
+	},
+	Operation_Class {
+		Class:"Telemetry.RetryCap",
+		Timeout_Milliseconds:0,
+		Retry_Milliseconds:2_000,
+		Reason:"OTLP retry cap delay; replaces CaptureSpan.ts literal",
+	},
+	Operation_Class {
+		Class:"DebugREPL.Eval",
+		Timeout_Milliseconds:5_000,
+		Retry_Milliseconds:0,
+		Reason:"DebugREPL eval form timeout; replaces Forms/Eval.rs literal",
+	},
+	Operation_Class {
+		Class:"DebugREPL.Call",
+		Timeout_Milliseconds:30_000,
+		Retry_Milliseconds:0,
+		Reason:"DebugREPL call form timeout; replaces Forms/Call.rs literal",
+	},
+	Operation_Class {
+		Class:"DebugREPL.UI",
+		Timeout_Milliseconds:15_000,
+		Retry_Milliseconds:0,
+		Reason:"DebugREPL UI form timeout; replaces Forms/UI.rs literal",
+	},
+	Operation_Class {
+		Class:"DebugREPL.Snapshot",
+		Timeout_Milliseconds:5_000,
+		Retry_Milliseconds:0,
+		Reason:"DebugREPL snapshot form timeout; replaces Snapshot/Commands.rs and Snapshot/Icons.rs literals",
+	},
+	Operation_Class {
+		Class:"DebugREPL.Snapshot.Documents",
+		Timeout_Milliseconds:2_000,
+		Retry_Milliseconds:0,
+		Reason:"DebugREPL document snapshot timeout; replaces Snapshot/Documents.rs literal",
+	},
+];
+
+/// One authored ceiling row for a generic `OperationClass`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Class_Ceiling {
+	/// Generic class that owns these ceilings.
+	pub Class:OperationClass,
+
+	/// Total budget across attempts, backoff and nested calls.
+	pub Total_Budget_Milliseconds:u64,
+
+	/// Per-attempt timeout, clamped to the remaining total budget.
+	pub Attempt_Timeout_Milliseconds:u64,
+
+	/// Attempt ceiling, including the first attempt.
+	pub Max_Attempts:u32,
+
+	/// First retry delay; doubles per failed attempt.
+	pub Backoff_Base_Milliseconds:u64,
+
+	/// Upper bound for the exponential retry delay.
+	pub Backoff_Maximum_Milliseconds:u64,
+}
+
+/// Byte equality usable from the const ceiling table.
+const fn Bytes_Equal(Left:&[u8], Right:&[u8]) -> bool {
+	if Left.len() != Right.len() {
+		return false;
+	}
+
+	let mut Index = 0;
+
+	while Index < Left.len() {
+		if Left[Index] != Right[Index] {
+			return false;
+		}
+
+		Index += 1;
+	}
+
+	true
+}
+
+/// Authored timeout of `Class` in `Operation_Classes`.
+const fn Timeout_Of(Class:&str) -> u64 {
+	let Target = Class.as_bytes();
+
+	let mut Index = 0;
+
+	while Index < Operation_Classes.len() {
+		let Row = &Operation_Classes[Index];
+
+		if Bytes_Equal(Row.Class.as_bytes(), Target) {
+			return Row.Timeout_Milliseconds;
+		}
+
+		Index += 1;
+	}
+
+	panic!("operation class has no authored timeout row");
+}
+
+/// Authored retry of `Class` in `Operation_Classes`.
+const fn Retry_Of(Class:&str) -> u64 {
+	let Target = Class.as_bytes();
+
+	let mut Index = 0;
+
+	while Index < Operation_Classes.len() {
+		let Row = &Operation_Classes[Index];
+
+		if Bytes_Equal(Row.Class.as_bytes(), Target) {
+			return Row.Retry_Milliseconds;
+		}
+
+		Index += 1;
+	}
+
+	panic!("operation class has no authored retry row");
+}
+
+/// The single authored class-ceiling table. Every value shared with an
+/// `Operation_Classes` row is read from that row; only class-only values
+/// (budgets, attempt ceilings and the activation/stream bounds) are authored
+/// here.
+pub const Class_Ceilings:&[Class_Ceiling] = &[
+	Class_Ceiling {
+		Class:OperationClass::Interactive,
+		Total_Budget_Milliseconds:Timeout_Of("Rpc.Request"),
+		Attempt_Timeout_Milliseconds:Timeout_Of("Rpc.Notification"),
+		Max_Attempts:2,
+		Backoff_Base_Milliseconds:Retry_Of("Rpc.ReactorBestEffort.Backoff"),
+		Backoff_Maximum_Milliseconds:Retry_Of("Telemetry.RetryBase"),
+	},
+	Class_Ceiling {
+		Class:OperationClass::Activation,
+		Total_Budget_Milliseconds:20_000,
+		Attempt_Timeout_Milliseconds:10_000,
+		Max_Attempts:3,
+		Backoff_Base_Milliseconds:Retry_Of("Telemetry.RetryBase"),
+		Backoff_Maximum_Milliseconds:1_000,
+	},
+	Class_Ceiling {
+		Class:OperationClass::Background,
+		Total_Budget_Milliseconds:120_000,
+		Attempt_Timeout_Milliseconds:Timeout_Of("Rpc.Request"),
+		Max_Attempts:4,
+		Backoff_Base_Milliseconds:Retry_Of("Telemetry.RetryBase"),
+		Backoff_Maximum_Milliseconds:Retry_Of("Telemetry.RetryCap"),
+	},
+	Class_Ceiling {
+		Class:OperationClass::Stream,
+		Total_Budget_Milliseconds:300_000,
+		Attempt_Timeout_Milliseconds:300_000,
+		Max_Attempts:1,
+		Backoff_Base_Milliseconds:0,
+		Backoff_Maximum_Milliseconds:0,
+	},
+];
+
 /// Resolved policy for one operation class.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Policy {
@@ -75,50 +324,31 @@ pub struct Policy {
 impl Policy {
 	/// Resolve the single bounded policy for `Class`.
 	pub fn Resolve(Class:OperationClass) -> Self {
-		match Class {
-			OperationClass::Interactive => {
-				Self {
-					Class,
-					TotalBudget:Duration::from_millis(15_000),
-					AttemptTimeout:Duration::from_millis(5_000),
-					MaxAttempts:2,
-					BackoffBase:Duration::from_millis(25),
-					BackoffMaximum:Duration::from_millis(100),
-				}
-			},
+		let Ceiling = Class_Ceilings
+			.iter()
+			.find(|Each| Each.Class == Class)
+			.expect("every operation class has one authored ceiling");
 
-			OperationClass::Activation => {
-				Self {
-					Class,
-					TotalBudget:Duration::from_millis(20_000),
-					AttemptTimeout:Duration::from_millis(10_000),
-					MaxAttempts:3,
-					BackoffBase:Duration::from_millis(100),
-					BackoffMaximum:Duration::from_millis(1_000),
-				}
-			},
+		Self {
+			Class,
 
-			OperationClass::Background => {
-				Self {
-					Class,
-					TotalBudget:Duration::from_millis(120_000),
-					AttemptTimeout:Duration::from_millis(15_000),
-					MaxAttempts:4,
-					BackoffBase:Duration::from_millis(100),
-					BackoffMaximum:Duration::from_millis(2_000),
-				}
-			},
+			TotalBudget:Duration::from_millis(
+				Ceiling.Total_Budget_Milliseconds,
+			),
 
-			OperationClass::Stream => {
-				Self {
-					Class,
-					TotalBudget:Duration::from_millis(300_000),
-					AttemptTimeout:Duration::from_millis(300_000),
-					MaxAttempts:1,
-					BackoffBase:Duration::ZERO,
-					BackoffMaximum:Duration::ZERO,
-				}
-			},
+			AttemptTimeout:Duration::from_millis(
+				Ceiling.Attempt_Timeout_Milliseconds,
+			),
+
+			MaxAttempts:Ceiling.Max_Attempts,
+
+			BackoffBase:Duration::from_millis(
+				Ceiling.Backoff_Base_Milliseconds,
+			),
+
+			BackoffMaximum:Duration::from_millis(
+				Ceiling.Backoff_Maximum_Milliseconds,
+			),
 		}
 	}
 

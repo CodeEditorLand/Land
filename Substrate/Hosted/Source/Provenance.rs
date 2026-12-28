@@ -8,8 +8,10 @@
 //!   not edit. -->` for Markdown files.
 //! - `Line::Versioned::Fn(Producer, Version)` / `Markdown::Versioned::Fn`: the
 //!   same banner with a ` (v<Version>)` suffix before `; do not edit.`.
+//! - `Hash::Fn(Producer)` / `Hash::Versioned::Fn(Producer, Version)`: the same
+//!   banner spelled with a `#` comment for TOML, shell, Python and YAML files.
 //! - `Parse::Fn(Line) -> Option<Banner>`: recover the producer and optional
-//!   version from a code or Markdown banner; `Match::Fn(Line, Producer,
+//!   version from a code, hash or Markdown banner; `Match::Fn(Line, Producer,
 //!   Version)` accepts an unversioned banner for a versioned producer and
 //!   requires the exact version when the banner carries one.
 //! - `MUST` be the only source of banner wording; emitters pass a Producer name
@@ -32,6 +34,10 @@ pub mod Line;
 
 pub mod Markdown;
 
+pub mod Hash;
+
 pub mod Parse;
 
 pub mod Match;
+
+pub mod Emit;

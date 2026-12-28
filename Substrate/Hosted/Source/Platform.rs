@@ -10,9 +10,9 @@
 //!   compile-time booleans for the target OS.
 //! - `Path_List_Separator::Const` MUST be `;` on Windows and `:` elsewhere;
 //!   `Exe_Suffix::Const` MUST be `.exe` on Windows and empty elsewhere.
-//! - `Path_Key::{Fn, Same}`: one canonical comparison key for local paths
-//!   (real path for existing paths, longest existing ancestor for missing
-//!   paths, `/` separators, no Windows verbatim prefix, target case folding).
+//! - `Path_Key::{Fn, Same}`: one canonical comparison key for local paths (real
+//!   path for existing paths, longest existing ancestor for missing paths, `/`
+//!   separators, no Windows verbatim prefix, target case folding).
 //! - `Retry_Lock::{Fn, Write, Rename, Is_Transient, Policy}`: bounded,
 //!   deterministic retry for transient sharing/mapping/busy filesystem locks
 //!   (`Default`: 13 attempts, 25 ms initial, 200 ms maximum).
@@ -24,6 +24,13 @@
 //! - `Resolve_Alias::{Fn, Same}`: OS real-path resolution for existing paths
 //!   (junctions, symlinks, short names, drive-letter casing) with a safe
 //!   Windows verbatim prefix simplification.
+//! - `Process::{Lease, Policy, Registry, Expected, Observed, Verdict,
+//!   Sweep_Report, Sweep_Listener, Terminate_Tree, Observe, Is_Alive,
+//!   Listener_PIDs, Current_Created_At, Classify, Install_Exit_Hook}`: the one
+//!   owner for long-lived child process ownership (Windows kill-on-close Job
+//!   Object with retained handle, Unix process-group termination), verified
+//!   stale-owner sweep (image, command-line and creation-time match; never a
+//!   blind port kill), named lease registry and panic/exit release hooks.
 //!
 //! ## Limits
 //!
@@ -57,3 +64,5 @@ pub mod Replace;
 pub mod Release_Directory;
 
 pub mod Resolve_Alias;
+
+pub mod Process;

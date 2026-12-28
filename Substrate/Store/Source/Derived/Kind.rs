@@ -3,8 +3,10 @@
 //! ## Contract
 //!
 //! - `Enum` MUST stay the closed set of derived derivations: `DecisionPolicy`,
-//!   `StateAuthority`, `CrossLanguage`, `MainThreadProtocol` and
-//!   `ConfigurationModel`.
+//!   `StateAuthority`, `CrossLanguage`, `MainThreadProtocol`,
+//!   `ConfigurationModel`, `FeatureGraph`, `KnowledgeDCEPlan`,
+//!   `KnowledgeDCEState`, `ContributionGraphReport`, `ProvenanceLedger` and
+//!   `IdentifierVocabulary`.
 //! - `Name`, `Schema` and `Table` MUST map each variant to its stable label,
 //!   schema tag and redb table definition.
 //!
@@ -29,6 +31,27 @@ pub enum Enum {
 
 	/// Configuration model rows.
 	ConfigurationModel,
+
+	/// Canonical feature graph nodes and edges (feature -> dependencies ->
+	/// profiles -> capabilities -> gates -> projections).
+	FeatureGraph,
+
+	/// Knowledge-driven DCE plan rows (summary, profiles, variants, overlays).
+	KnowledgeDCEPlan,
+
+	/// Knowledge-driven DCE state rows (stage keys, digests, services cache).
+	KnowledgeDCEState,
+
+	/// Contribution graph report rows (counts, liveness, orphans, gates).
+	ContributionGraphReport,
+
+	/// Provenance manifest entries over the generation ledger.
+	ProvenanceLedger,
+
+	/// Store-backed VS Code identifier vocabulary rows (command, menu,
+	/// keybinding, view, configuration, context and status-bar identifiers);
+	/// the compile-time folded `LanguageID` enum is not stored.
+	IdentifierVocabulary,
 }
 
 impl Enum {
@@ -40,6 +63,18 @@ impl Enum {
 			Enum::CrossLanguage => "CrossLanguage",
 			Enum::MainThreadProtocol => "MainThreadProtocol",
 			Enum::ConfigurationModel => "ConfigurationModel",
+
+			Enum::FeatureGraph => "FeatureGraph",
+
+			Enum::KnowledgeDCEPlan => "KnowledgeDCEPlan",
+
+			Enum::KnowledgeDCEState => "KnowledgeDCEState",
+
+			Enum::ContributionGraphReport => "ContributionGraphReport",
+
+			Enum::ProvenanceLedger => "ProvenanceLedger",
+
+			Enum::IdentifierVocabulary => "IdentifierVocabulary",
 		}
 	}
 
@@ -70,18 +105,48 @@ impl Enum {
 			Enum::ConfigurationModel => {
 				Tabular::Storage::Table::Derived::ConfigurationModel::Const
 			},
+
+			Enum::FeatureGraph => {
+				Tabular::Storage::Table::Derived::FeatureGraph::Const
+			},
+
+			Enum::KnowledgeDCEPlan => {
+				Tabular::Storage::Table::Derived::KnowledgeDCEPlan::Const
+			},
+
+			Enum::KnowledgeDCEState => {
+				Tabular::Storage::Table::Derived::KnowledgeDCEState::Const
+			},
+
+			Enum::ContributionGraphReport => {
+				Tabular::Storage::Table::Derived::ContributionGraphReport::Const
+			},
+
+			Enum::ProvenanceLedger => {
+				Tabular::Storage::Table::Derived::ProvenanceLedger::Const
+			},
+
+			Enum::IdentifierVocabulary => {
+				Tabular::Storage::Table::Derived::IdentifierVocabulary::Const
+			},
 		}
 	}
 }
 
 /// Every derived kind, in stable table order.
-pub fn All() -> [Enum; 5] {
+pub fn All() -> [Enum; 11] {
 	[
 		Enum::DecisionPolicy,
 		Enum::StateAuthority,
 		Enum::CrossLanguage,
 		Enum::MainThreadProtocol,
 		Enum::ConfigurationModel,
+		Enum::FeatureGraph,
+		Enum::KnowledgeDCEPlan,
+		Enum::KnowledgeDCEState,
+		Enum::ContributionGraphReport,
+		Enum::ProvenanceLedger,
+		Enum::IdentifierVocabulary,
 	]
 }
 

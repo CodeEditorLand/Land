@@ -16,10 +16,15 @@
 //! - `Hex` owns lowercase hex encoding (`Fn`) and whitespace-tolerant hex
 //!   decoding (`Decode`).
 //! - `Digest` owns SHA-256 file, byte and incremental stream digests (`File`,
-//!   `Bytes`, `Stream`), one-shot SHA-512 (`SHA512`) and the SHA-256 shape
-//!   validators (`Is_Valid` for either case, `Is_Canonical` for the lowercase
-//!   spelling `Bytes` emits); it is the one unkeyed digest owner for every
-//!   Element and Substrate.
+//!   `Bytes`, `Stream`), one-shot SHA-512 (`SHA512`), FNV-1a 32/64-bit digests
+//!   (`Fnv32`, `Fnv64`) and the SHA-256 shape validators (`Is_Valid` for either
+//!   case, `Is_Canonical` for the lowercase spelling `Bytes` emits); it is the
+//!   one digest owner for every Element and Substrate.
+//! - `Identity` owns typed identifier newtypes (`RequestID`, `SessionID`,
+//!   `RunID`, `CorrelationID`), UUID v4 minting and validation (`UUID`),
+//!   OS-backed random bytes/hex (`Random`), a thread-safe monotonic `Counter`
+//!   and the process-salted monotonic `CorrelationID::Next`; Elements call it
+//!   instead of keeping local counters, salts or UUID formatting.
 //! - `Derivation` owns the shared typed, content-addressed compile-time
 //!   derivation engine (`Machine`, `Domain`, `Context`, `Key`, `Fingerprint`,
 //!   `Outcome`, `Emission`, `Artifact`, `Certificate`, `Finding`, `Store` and
@@ -41,6 +46,11 @@
 //!   `Options`, `Arm`, `Stats`, `Submit_Outcome`, `Tick_Outcome`,
 //!   `Dispose_Outcome`) with generation-checked ticks and one owned Tokio timer
 //!   (`Timer`); native targets only.
+//! - `Watch` owns the shared filesystem-watch primitive (`Kind`, `Event`,
+//!   `Ignore`, `Session`, `Adapter`, `Submit_Outcome`, `Tick_Outcome`):
+//!   event-driven callback adaptation over `Debounce::Coalescer`, the shared
+//!   default skip predicate, bounded backpressure and session-scoped disposal;
+//!   native targets only.
 //! - `Process` owns the child-command runner (`Specification`, `Cancellation`,
 //!   `Run::{Await, Block}`, `Outcome`, `Status`, `Capture`, `Output`, `Stdin`,
 //!   `Error`, `Terminate::Tree`): bounded capture or streamed chunks, one total
@@ -55,6 +65,10 @@
 //!   `Millis`) and the typed operation-class retry/budget ledger (`Policy`):
 //!   bounded doubling with saturating overflow, nested retry clamping and no
 //!   clock or sleep.
+//! - `Boundary` owns the strict JSON boundary runtime (`Decode`, `Encode`,
+//!   `Check`, `Record`, `Limit`, `Error`, `Scan`): typed error codes, byte and
+//!   depth/node/collection limits, forbidden prototype keys and unknown-field
+//!   policy shared by generated DTO checks and protocol handlers.
 //! - `Cache` owns the shared content-addressed skip-cache mechanics (`Limits`,
 //!   `Lock`, `Enabled`, `Clean`, `Collect_Sources`, `Valid_Path`,
 //!   `Sweep_Temps`): env-bounded limits, token-checked advisory lock, lexical
@@ -124,14 +138,23 @@
 //!   `Element/Common/TypeScript/Function/RecordDiagnostic.ts`: stable `Code`
 //!   registry, `Severity`, `Correlation` IDs, `Registry` with bounded counters
 //!   and recent records, and canonical `Render_JSON` / `Render_Text` output.
+//! - `ErrorTaxonomy` owns the one authored error-code taxonomy (`ENTRIES`,
+//!   `Find`, `Classify`, `Failure`, `Map_Result`, `Map_Error`) with its
+//!   gRPC/HTTP/Tauri/RPC mappings and renders the generated Rust and TypeScript
+//!   projections consumed by Common and every Element.
 //! - `Platform` owns compile-time target identity and host primitives (`OS`,
 //!   `Arch`, `Is_Windows`, `Is_MacOS`, `Is_Linux`, `Path_List_Separator`,
 //!   `Exe_Suffix`) and the runtime compatibility helpers (`Path_Key`,
-//!   `Retry_Lock`, `Replace`, `Release_Directory`, `Resolve_Alias`) so
-//!   platform policy is read from one place.
+//!   `Retry_Lock`, `Replace`, `Release_Directory`, `Resolve_Alias`) so platform
+//!   policy is read from one place. `Platform::Process` owns child process
+//!   leases (Windows kill-on-close Job Objects, Unix process groups),
+//!   cross-platform tree termination, verified stale-owner sweeps and the
+//!   panic/exit release hook.
 //! - `Time` owns wall-clock epoch readings (`Now_Seconds`, `Now_Millis`,
 //!   `Now_Micros`, `Now_Nanos`, `Unix_Millis`, `Unix_Nanos`) with one pre-epoch
-//!   fallback.
+//!   fallback, injectable clocks (`Clock`, `System_Clock`, `Manual_Clock`),
+//!   cancellable sleep (`Cancellation`, `Sleep`) and UTC/fixed-offset local
+//!   formatting (`Format`).
 //!
 //! ## Limits
 //!
@@ -157,6 +180,8 @@ pub mod BuildVersion;
 
 pub mod Backoff;
 
+pub mod Boundary;
+
 pub mod Cache;
 
 pub mod CLI_Main;
@@ -176,9 +201,16 @@ pub mod Diagnostic;
 #[cfg(not(target_family = "wasm"))]
 pub mod Debounce;
 
+#[cfg(not(target_family = "wasm"))]
+pub mod Watch;
+
+pub mod ErrorTaxonomy;
+
 pub mod Escape;
 
 pub mod ExtHostRPC;
+
+pub mod ExtensionManifest;
 
 pub mod FactSnapshot;
 
@@ -193,6 +225,8 @@ pub mod Regex;
 pub mod HTML;
 
 pub mod Hex;
+
+pub mod Identity;
 
 pub mod JSON;
 

@@ -11,7 +11,9 @@
 //!   `Terminate::Stop_Async`, reap the child, drain readers for at most
 //!   `Drain_Grace` and report `Status::Cancelled` or `Status::TimedOut`.
 //! - A natural exit reports the real exit code, kills remaining Unix
-//!   process-group members and drains readers.
+//!   process-group members and drains readers. On Windows the child is also
+//!   attached to a kill-on-close job lease, so closing it at the end of the run
+//!   terminates descendants that outlived the direct child.
 //! - `Block(&Specification, &Cancellation)`: runs `Await` on a private named
 //!   thread with a current-thread Tokio runtime and joins it, so synchronous
 //!   callers (including callers already inside a Tokio runtime or blocking
@@ -124,6 +126,20 @@ pub async fn Await(
 	let PID = Child.id();
 
 	let mut Guard = Terminate::Guard::New(PID, Specification.KillGrace);
+
+	// Windows: retain a kill-on-close job lease for the child's whole tree so
+	// a natural exit, timeout, cancellation, drop or host exit cannot leave
+	// descendants behind. Failure to attach keeps the existing tree guard and
+	// direct-child kill as the fallback.
+	#[cfg(windows)]
+	let _Process_Lease = PID.and_then(|PID| {
+		crate::Platform::Process::Lease::Attach(
+			PID,
+			crate::Platform::Process::Policy::Owned,
+			Specification.KillGrace,
+		)
+		.ok()
+	});
 
 	let Input_Error = Arc::new(Mutex::new(None::<String>));
 

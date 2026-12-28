@@ -13,6 +13,10 @@
 //!   without counting the skipped wait.
 //! - `Policy::Resolve` MUST expose one bounded default per operation class and
 //!   `Narrow` MUST clamp overrides instead of widening them.
+//! - `Operation_Classes` MUST be the single authored timeout/retry table:
+//!   `Class_Ceilings` reads its shared rows and `Policy::Resolve` reads
+//!   `Class_Ceilings`, so budgets and backoff values cannot drift from the
+//!   operation-class rows projected by `Maintain.DecisionPolicy`.
 //!
 //! ## Limits
 //!
@@ -454,4 +458,139 @@ fn Resolve_Classes_Have_Bounded_Defaults_And_Narrow_Clamps() {
 	assert_eq!(Background.Backoff(10), Ms(2_000));
 
 	assert_eq!(Stream.Backoff(1), Duration::ZERO);
+}
+
+#[test]
+fn Authored_Operation_Classes_Back_Class_Ceilings() {
+	assert_eq!(Operation_Classes.len(), 17);
+
+	let mut Classes:Vec<&str> =
+		Operation_Classes.iter().map(|Each| Each.Class).collect();
+
+	Classes.sort_unstable();
+
+	let Before = Classes.len();
+
+	Classes.dedup();
+
+	assert_eq!(Classes.len(), Before, "duplicate operation class");
+
+	for Each in Operation_Classes {
+		assert!(Each.Timeout_Milliseconds > 0 || Each.Retry_Milliseconds > 0);
+
+		assert!(!Each.Reason.trim().is_empty());
+	}
+
+	assert_eq!(Class_Ceilings.len(), 4);
+
+	for Class in [
+		OperationClass::Interactive,
+		OperationClass::Activation,
+		OperationClass::Background,
+		OperationClass::Stream,
+	] {
+		assert_eq!(
+			Class_Ceilings.iter().filter(|Each| Each.Class == Class).count(),
+			1,
+			"one authored ceiling per class"
+		);
+
+		let Resolved = Policy::Resolve(Class);
+
+		let Ceiling = Class_Ceilings
+			.iter()
+			.find(|Each| Each.Class == Class)
+			.expect("ceiling");
+
+		assert_eq!(Resolved.TotalBudget, Ms(Ceiling.Total_Budget_Milliseconds));
+
+		assert_eq!(
+			Resolved.AttemptTimeout,
+			Ms(Ceiling.Attempt_Timeout_Milliseconds)
+		);
+
+		assert_eq!(Resolved.MaxAttempts, Ceiling.Max_Attempts);
+
+		assert_eq!(Resolved.BackoffBase, Ms(Ceiling.Backoff_Base_Milliseconds));
+
+		assert_eq!(
+			Resolved.BackoffMaximum,
+			Ms(Ceiling.Backoff_Maximum_Milliseconds)
+		);
+	}
+
+	let Timeout = |Class:&str| {
+		Operation_Classes
+			.iter()
+			.find(|Each| Each.Class == Class)
+			.expect("operation class row")
+			.Timeout_Milliseconds
+	};
+
+	let Retry = |Class:&str| {
+		Operation_Classes
+			.iter()
+			.find(|Each| Each.Class == Class)
+			.expect("operation class row")
+			.Retry_Milliseconds
+	};
+
+	assert_eq!(Timeout("Rpc.Request"), 15_000);
+
+	assert_eq!(Timeout("Rpc.Notification"), 5_000);
+
+	assert_eq!(Retry("Rpc.ReactorBestEffort.Backoff"), 25);
+
+	assert_eq!(Retry("Telemetry.RetryBase"), 100);
+
+	assert_eq!(Retry("Telemetry.RetryCap"), 2_000);
+
+	let Interactive = Class_Ceilings
+		.iter()
+		.find(|Each| Each.Class == OperationClass::Interactive)
+		.expect("interactive ceiling");
+
+	assert_eq!(Interactive.Total_Budget_Milliseconds, Timeout("Rpc.Request"));
+
+	assert_eq!(
+		Interactive.Attempt_Timeout_Milliseconds,
+		Timeout("Rpc.Notification")
+	);
+
+	assert_eq!(
+		Interactive.Backoff_Base_Milliseconds,
+		Retry("Rpc.ReactorBestEffort.Backoff")
+	);
+
+	assert_eq!(
+		Interactive.Backoff_Maximum_Milliseconds,
+		Retry("Telemetry.RetryBase")
+	);
+
+	let Background = Class_Ceilings
+		.iter()
+		.find(|Each| Each.Class == OperationClass::Background)
+		.expect("background ceiling");
+
+	assert_eq!(Background.Attempt_Timeout_Milliseconds, Timeout("Rpc.Request"));
+
+	assert_eq!(
+		Background.Backoff_Base_Milliseconds,
+		Retry("Telemetry.RetryBase")
+	);
+
+	assert_eq!(
+		Background.Backoff_Maximum_Milliseconds,
+		Retry("Telemetry.RetryCap")
+	);
+
+	let Activation = Class_Ceilings
+		.iter()
+		.find(|Each| Each.Class == OperationClass::Activation)
+		.expect("activation ceiling");
+
+	assert_eq!(
+		Activation.Backoff_Base_Milliseconds,
+		Retry("Telemetry.RetryBase")
+	);
 }

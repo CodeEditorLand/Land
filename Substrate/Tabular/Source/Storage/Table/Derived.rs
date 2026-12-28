@@ -19,6 +19,18 @@ pub mod CrossLanguage;
 
 pub mod DecisionPolicy;
 
+pub mod FeatureGraph;
+
+pub mod ContributionGraphReport;
+
+pub mod IdentifierVocabulary;
+
+pub mod KnowledgeDCEPlan;
+
+pub mod KnowledgeDCEState;
+
 pub mod MainThreadProtocol;
+
+pub mod ProvenanceLedger;
 
 pub mod StateAuthority;

@@ -34,6 +34,7 @@ serde_json = { workspace = true }
 sha2 = { workspace = true }
 syn = { workspace = true }
 url = { workspace = true }
+uuid = { workspace = true, features = ["v4"] }
 walkdir = { workspace = true }
 
 # --- Runtime primitives (native targets only; wasm targets omit these modules) ---
@@ -53,6 +54,10 @@ TestSupport = { workspace = true }
 [[test]]
 name = "Behavior"
 path = "Test/Behavior.rs"
+
+[[test]]
+name = "Cache"
+path = "Test/Cache.rs"
 
 [[test]]
 name = "Code"
@@ -107,9 +112,25 @@ name = "Debounce"
 path = "Test/Debounce.rs"
 
 [[test]]
+name = "Watch"
+path = "Test/Watch.rs"
+
+[[test]]
 name = "Platform"
 path = "Test/Platform.rs"
 
 [[test]]
 name = "Policy"
 path = "Test/Policy.rs"
+
+[[test]]
+name = "ErrorTaxonomy"
+path = "Test/ErrorTaxonomy.rs"
+
+[[test]]
+name = "Identity"
+path = "Test/Identity.rs"
+
+[[test]]
+name = "Boundary"
+path = "Test/Boundary.rs"

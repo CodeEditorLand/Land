@@ -8,6 +8,10 @@
 //! ## Limits
 //!
 //! - Truncates sub-nanosecond precision; wall-clock, not monotonic.
+//! - Delegates to `System_Clock::Wall_Nanos_Now`, the single ambient wall read;
+//!   inject `Clock` for deterministic tests.
 
 /// Current wall-clock time in nanoseconds since the Unix epoch.
-pub fn Fn() -> u128 { super::Unix_Nanos::Fn(std::time::SystemTime::now()) }
+pub fn Fn() -> u128 { System_Clock::Wall_Nanos_Now() }
+
+use super::System_Clock;

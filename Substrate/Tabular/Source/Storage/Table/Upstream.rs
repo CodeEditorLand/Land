@@ -1,0 +1,44 @@
+//! # Tabular::Storage::Table::Upstream: the reflected upstream fact tables
+//!
+//! ## Contract
+//!
+//! - Each child `Const` MUST be a `TableDefinition<'static, &'static str,
+//!   &'static [u8]>`; the key is the row's semantic identity and the value is
+//!   the canonical JSON encoding of the typed `LibraryStore::Upstream` row.
+//! - These tables replace the staged `Element/Rest/Generated/Fact/*.json`
+//!   side-pass files; Rest publishes them and every reader reads typed rows.
+//!
+//! ## Limits
+//!
+//! - Definitions only; row schemas, validation and readers live in
+//!   `LibraryStore::Upstream`.
+
+pub mod Constant;
+
+pub mod ContributionAPIProposal;
+
+pub mod ContributionConfigurationKey;
+
+pub mod ContributionContextKey;
+
+pub mod ContributionExtension;
+
+pub mod ContributionMeta;
+
+pub mod ContributionView;
+
+pub mod ContributionViewContainer;
+
+pub mod ContributionWorkbenchModule;
+
+pub mod EffectClaim;
+
+pub mod LifecyclePhase;
+
+pub mod PackageReach;
+
+pub mod PromptLocation;
+
+pub mod RouteShell;
+
+pub mod TauriConfig;

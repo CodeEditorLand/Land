@@ -244,8 +244,8 @@ graph LR
 ## Profile Coverage 📊
 
 Telemetry follows the processes a profile runs.
-`Element/Mountain/Configuration/Source/Route/Table/Presets.rs` defines the route
-dimensions; `Element/Mountain/Configuration/Source/Route/Table/Profiles.rs` maps
+`Element/Common/Configuration/Source/Domain/Route/Presets.rs` defines the route
+dimensions; `Element/Common/Configuration/Source/Domain/Route/Profiles.rs` maps
 every profile to a preset.
 
 | Profile(s)                                                                                                                               | Preset                      | Extension host              | Renderer                                          | Tiers that emit                                                                                                 |

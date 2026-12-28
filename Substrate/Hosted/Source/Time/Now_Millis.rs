@@ -8,6 +8,10 @@
 //! ## Limits
 //!
 //! - Truncates sub-millisecond precision; wall-clock, not monotonic.
+//! - Delegates to `System_Clock::Wall_Millis_Now`, the single ambient wall
+//!   read; inject `Clock` for deterministic tests.
 
 /// Current wall-clock time in milliseconds since the Unix epoch.
-pub fn Fn() -> u64 { super::Unix_Millis::Fn(std::time::SystemTime::now()) }
+pub fn Fn() -> u64 { System_Clock::Wall_Millis_Now() }
+
+use super::System_Clock;

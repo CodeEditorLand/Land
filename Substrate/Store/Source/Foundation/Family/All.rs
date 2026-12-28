@@ -101,6 +101,21 @@ pub fn Fn() -> Vec<Tabular::Record::Descriptor::Struct> {
 		crate::Contract::Schema::Descriptor(),
 		crate::Contract::Service::Descriptor(),
 		crate::Projection::Subscription::Descriptor(),
+		crate::Upstream::Constant::Descriptor(),
+		crate::Upstream::EffectClaim::Descriptor(),
+		crate::Upstream::LifecyclePhase::Descriptor(),
+		crate::Upstream::PackageReach::Descriptor(),
+		crate::Upstream::PromptLocation::Descriptor(),
+		crate::Upstream::RouteShell::Descriptor(),
+		crate::Upstream::TauriConfig::Descriptor(),
+		crate::Upstream::ContributionExtension::Descriptor(),
+		crate::Upstream::ContributionConfigurationKey::Descriptor(),
+		crate::Upstream::ContributionView::Descriptor(),
+		crate::Upstream::ContributionViewContainer::Descriptor(),
+		crate::Upstream::ContributionContextKey::Descriptor(),
+		crate::Upstream::ContributionAPIProposal::Descriptor(),
+		crate::Upstream::ContributionWorkbenchModule::Descriptor(),
+		crate::Upstream::ContributionMeta::Descriptor(),
 	]
 }
 

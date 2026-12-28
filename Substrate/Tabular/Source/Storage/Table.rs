@@ -32,3 +32,5 @@ pub mod Model;
 pub mod S2;
 
 pub mod Structure;
+
+pub mod Upstream;

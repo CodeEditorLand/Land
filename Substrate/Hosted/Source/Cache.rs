@@ -17,11 +17,31 @@
 //!   `Test`/`Tests` directories.
 //! - `Valid_Path::Fn`: whether a path fits on one TSV manifest line.
 //! - `Sweep_Temps::Fn`: removes temp files with a prefix older than a grace.
+//! - `Manager::Manager`: the one typed cache owner over these mechanics.
+//!   `New(Root, Policy)` opens a root; `Write<T>(Key, Value)` atomically
+//!   replaces an entry through a `.land-cache-*` sibling temp; `Read<T>(Key)`
+//!   returns `Hit`, `Miss`, `Stale` or `Corrupt` after validating the schema,
+//!   slot and full producer/source identity; `Lease(Key)` takes an advisory
+//!   slot lease; `Evict(Key)`, `Collect()` and `Clear()` are the one guarded
+//!   eviction/GC/clean API that refuses actively leased entries and counts
+//!   refusals; `Close_Session()` ends session retention; `Stats()` returns
+//!   decision counters plus on-disk entries, bytes and leases.
+//! - `Key::Key::Of(Namespace, Name, Producer_Digest, Source_Digest)` builds a
+//!   validated namespaced key whose slot hashes namespace and name while the
+//!   envelope records both digests. `Policy::Struct` carries `Limits`,
+//!   `Retention` (`Persistent` or `Session(Id)`) and `Lease_Ttl`.
+//! - `Entry::Entry`: `land.cache-entry/1` envelope (`Schema`, identity,
+//!   `Session`, `Updated` milliseconds, typed `Payload`).
+//! - `Lease::{Acquire, Active, Sweep, Count}`: advisory per-slot lease files.
+//! - `Stats::{Counters, Snapshot}`: atomic decision counters and plain snapshot
+//!   with a tab-free `Line`.
 //!
 //! ## Limits
 //!
-//! - File layout, manifest rows, keys and eviction policy stay with the cache
-//!   owner; this module owns only the shared filesystem/lock mechanics.
+//! - Callers with their own on-disk manifest (Rest build cache, Maintain
+//!   bundle cache, extension archive cache) keep their manifest rows until
+//!   migrated; `Manager` is the shared layout, identity, lease, retention,
+//!   atomic write, eviction and stats owner for new and migrated wrappers.
 
 #[path = "Cache/Limits.rs"]
 mod Limits_Impl;
@@ -38,6 +58,18 @@ pub mod Clean;
 pub mod Collect_Sources;
 
 pub mod Enabled;
+
+pub mod Entry;
+
+pub mod Key;
+
+pub mod Lease;
+
+pub mod Manager;
+
+pub mod Policy;
+
+pub mod Stats;
 
 pub mod Sweep_Temps;
 

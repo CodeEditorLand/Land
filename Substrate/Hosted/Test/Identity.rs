@@ -1,0 +1,173 @@
+//! # Hosted::Test::Identity: typed identity, UUID/random, counter and FNV gates
+//!
+//! ## Contract
+//!
+//! - `Identity::{RequestID, SessionID, RunID, CorrelationID}` MUST preserve
+//!   parsed text, refuse blank text and mint distinct random UUID v4 values.
+//! - `Identity::CorrelationID::Next` MUST mint `<prefix>-<salt>-<counter>` with
+//!   one shared salt and strictly increasing counters.
+//! - `Identity::Counter` MUST start at zero, return one on the first `Next` and
+//!   keep increasing across threads.
+//! - `Identity::UUID::Mint` MUST produce lowercase hyphenated version-4 UUIDs
+//!   that `UUID::Is_Valid` accepts.
+//! - `Identity::Random` MUST return the requested number of bytes and lowercase
+//!   hex text of twice that length.
+//! - `Digest::Fnv32` and `Digest::Fnv64` MUST match the standard FNV-1a test
+//!   vectors and stay deterministic.
+//!
+//! ## Limits
+//!
+//! - Random-minting tests assert shape, uniqueness and monotonicity; they do
+//!   not assert random byte values.
+
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
+
+#[test]
+fn Identity_Types_Preserve_Text_And_Refuse_Blank() {
+	assert_eq!(
+		Identity::RequestID::Parse("req-1").map(|Value| Value.Into_String()),
+		Some("req-1".to_string())
+	);
+
+	assert_eq!(
+		Identity::SessionID::Parse("  ").map(|Value| Value.Into_String()),
+		None
+	);
+
+	assert!(Identity::RunID::from_str("").is_err());
+
+	assert_eq!(
+		Identity::CorrelationID::from_str("corr-1")
+			.expect("non-blank id")
+			.As_Str(),
+		"corr-1"
+	);
+
+	assert!(Identity::RequestID::try_from(String::new()).is_err());
+}
+
+#[test]
+fn Identity_Types_Mint_Distinct_UUID_V4_Values() {
+	let Request = Identity::RequestID::Mint();
+	let Session = Identity::SessionID::Mint();
+	let Run = Identity::RunID::Mint();
+	let Correlation = Identity::CorrelationID::Mint();
+
+	for Value in
+		[Request.As_Str(), Session.As_Str(), Run.As_Str(), Correlation.As_Str()]
+	{
+		assert!(Identity::UUID::Is_Valid(Value));
+
+		assert_eq!(Value.len(), 36);
+
+		assert_eq!(Value.as_bytes()[14], b'4');
+	}
+
+	assert_ne!(Request.As_Str(), Session.As_Str());
+	assert_ne!(Session.As_Str(), Run.As_Str());
+	assert_ne!(Run.As_Str(), Correlation.As_Str());
+}
+
+#[test]
+fn Identity_UUID_Mints_And_Validates() {
+	let Value = Identity::UUID::Mint();
+
+	assert!(Identity::UUID::Is_Valid(&Value));
+
+	assert!(Identity::UUID::Is_Valid(&Value.to_uppercase()));
+
+	assert!(!Identity::UUID::Is_Valid("not-a-uuid"));
+}
+
+#[test]
+fn Identity_Correlation_Next_Is_Salted_And_Monotonic() {
+	let First = Identity::CorrelationID::Next("wind");
+	let Second = Identity::CorrelationID::Next("wind");
+
+	let FirstParts = First.As_Str().split('-').collect::<Vec<_>>();
+	let SecondParts = Second.As_Str().split('-').collect::<Vec<_>>();
+
+	assert_eq!(FirstParts.len(), 3);
+	assert_eq!(SecondParts.len(), 3);
+	assert_eq!(FirstParts[0], "wind");
+	assert_eq!(FirstParts[1], SecondParts[1]);
+	assert_eq!(FirstParts[1].len(), 8);
+	assert!(
+		FirstParts[1].chars().all(|Character| Character.is_ascii_hexdigit())
+	);
+	assert!(
+		SecondParts[1].chars().all(|Character| Character.is_ascii_hexdigit())
+	);
+
+	let FirstCount = FirstParts[2].parse::<u64>().expect("counter");
+	let SecondCount = SecondParts[2].parse::<u64>().expect("counter");
+
+	assert!(SecondCount > FirstCount);
+}
+
+#[test]
+fn Identity_Counter_Is_Monotonic_Across_Threads() {
+	let Counter = Arc::new(Identity::Counter::New());
+
+	assert_eq!(Counter.Current(), 0);
+	assert_eq!(Counter.Next(), 1);
+	assert_eq!(Counter.Next(), 2);
+	assert_eq!(Counter.Current(), 2);
+
+	let Shared = Arc::clone(&Counter);
+	let Workers = (0..4)
+		.map(|_| {
+			let Handle = Arc::clone(&Shared);
+
+			thread::spawn(move || {
+				(0..100).map(|_| Handle.Next()).collect::<Vec<_>>()
+			})
+		})
+		.collect::<Vec<_>>();
+
+	let mut Values = Workers
+		.into_iter()
+		.flat_map(|Worker| Worker.join().expect("worker"))
+		.collect::<Vec<_>>();
+
+	Values.sort_unstable();
+
+	assert_eq!(Values.first(), Some(&3));
+	assert_eq!(Values.last(), Some(&402));
+	assert_eq!(Values.len(), 400);
+	assert_eq!(Counter.Current(), 402);
+}
+
+#[test]
+fn Identity_Random_Returns_Requested_Bytes_And_Hex() {
+	let Bytes = Identity::Random::Bytes::<7>();
+	let Hex = Identity::Random::Hex::<7>();
+
+	assert_eq!(Bytes.len(), 7);
+	assert_eq!(Hex.len(), 14);
+	assert!(Hex.chars().all(|Character| {
+		Character.is_ascii_hexdigit() && !Character.is_ascii_uppercase()
+	}));
+}
+
+#[test]
+fn Digest_Fnv32_Matches_Standard_Vectors() {
+	assert_eq!(Digest::Fnv32::Fn(b""), "811c9dc5");
+	assert_eq!(Digest::Fnv32::Fn(b"a"), "e40c292c");
+	assert_eq!(Digest::Fnv32::Fn(b"foobar"), "bf9cf968");
+	assert_eq!(Digest::Fnv32::Fn(b"foobar"), Digest::Fnv32::Fn(b"foobar"));
+	assert_ne!(Digest::Fnv32::Fn(b"foobar"), Digest::Fnv32::Fn(b"foobaz"));
+}
+
+#[test]
+fn Digest_Fnv64_Matches_Standard_Vectors() {
+	assert_eq!(Digest::Fnv64::Fn(b""), "cbf29ce484222325");
+	assert_eq!(Digest::Fnv64::Fn(b"a"), "af63dc4c8601ec8c");
+	assert_eq!(Digest::Fnv64::Fn(b"foobar"), "85944171f73967e8");
+	assert_eq!(Digest::Fnv64::Fn(b"foobar"), Digest::Fnv64::Fn(b"foobar"));
+	assert_ne!(Digest::Fnv64::Fn(b"foobar"), Digest::Fnv64::Fn(b"foobaz"));
+}
+
+use std::{str::FromStr, sync::Arc, thread};
+
+use Hosted::{Digest, Identity};
