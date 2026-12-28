@@ -1,0 +1,149 @@
+//! # LibraryStore::Test::Derived::roundtrip: publish typed rows and read them back sorted
+
+#[test]
+fn Fn() {
+	let Store = crate::Support::Shared::Scratch::Fn("derived-roundtrip");
+
+	let Digest = "a".repeat(64);
+
+	let Rows = vec![
+		Row::Type {
+			Kind:Kind::Enum::DecisionPolicy,
+
+			Key:String::from("z.method"),
+
+			Values:vec![
+				Column::Type {
+					Name:String::from("Owner"),
+
+					Value:Value::Enum::Text(String::from("Sky")),
+				},
+				Column::Type {
+					Name:String::from("Classified"),
+
+					Value:Value::Enum::Flag(true),
+				},
+			],
+
+			Provenance:String::from(
+				"Maintain.DecisionPolicy@decision-policy/1",
+			),
+
+			Source_Digest:Digest.clone(),
+		},
+		Row::Type {
+			Kind:Kind::Enum::DecisionPolicy,
+
+			Key:String::from("a.method"),
+
+			Values:vec![
+				Column::Type {
+					Name:String::from("Owner"),
+
+					Value:Value::Enum::Text(String::from("Sky")),
+				},
+				Column::Type {
+					Name:String::from("Count"),
+
+					Value:Value::Enum::Unsigned(3),
+				},
+				Column::Type {
+					Name:String::from("Owners"),
+
+					Value:Value::Enum::TextList(vec![
+						String::from("Sky"),
+						String::from("Cocoon"),
+					]),
+				},
+			],
+
+			Provenance:String::from(
+				"Maintain.DecisionPolicy@decision-policy/1",
+			),
+
+			Source_Digest:String::new(),
+		},
+		Row::Type {
+			Kind:Kind::Enum::StateAuthority,
+
+			Key:String::from("terminal"),
+
+			Values:vec![Column::Type {
+				Name:String::from("Authority"),
+
+				Value:Value::Enum::Text(String::from("Mountain")),
+			}],
+
+			Provenance:String::from(
+				"Maintain.StateAuthority@state-authority/1",
+			),
+
+			Source_Digest:Digest.clone(),
+		},
+	];
+
+	let Count =
+		LibraryStore::Derived::Publish::Fn(&Store, &Rows).expect("publishes");
+
+	assert_eq!(Count, 3);
+
+	let Read =
+		LibraryStore::Derived::Read::Fn(&Store, Kind::Enum::DecisionPolicy)
+			.expect("reads DecisionPolicy");
+
+	assert_eq!(Read.len(), 2);
+
+	assert_eq!(Read[0].Key, "a.method");
+
+	assert_eq!(Read[1].Key, "z.method");
+
+	assert_eq!(Read[0], Rows[1]);
+
+	assert_eq!(Read[1], Rows[0]);
+
+	let All = LibraryStore::Derived::Read::All::Fn(&Store).expect("reads all");
+
+	assert_eq!(All.len(), 3);
+
+	assert_eq!(All[0].Kind, Kind::Enum::DecisionPolicy);
+
+	assert_eq!(All[2].Kind, Kind::Enum::StateAuthority);
+
+	let View = LibraryStore::Derived::View::Fn(&Store).expect("builds view");
+
+	assert_eq!(View.Len(Kind::Enum::DecisionPolicy), 2);
+
+	assert_eq!(View.Len(Kind::Enum::StateAuthority), 1);
+
+	assert_eq!(View.Len(Kind::Enum::CrossLanguage), 0);
+
+	assert_eq!(
+		View.Rows(Kind::Enum::DecisionPolicy)
+			.iter()
+			.map(|Row| Row.Key.as_str())
+			.collect::<Vec<_>>(),
+		vec!["a.method", "z.method"]
+	);
+
+	assert_eq!(
+		View.Get(Kind::Enum::DecisionPolicy, "z.method")
+			.map(|Row| Row.Key.as_str()),
+		Some("z.method")
+	);
+
+	assert!(View.Get(Kind::Enum::DecisionPolicy, "absent").is_none());
+
+	let Indexed = View.Index(Kind::Enum::DecisionPolicy, "Owner");
+
+	assert_eq!(Indexed.get("Sky").map(|Each| Each.len()), Some(2));
+
+	let Listed = View.Index(Kind::Enum::DecisionPolicy, "Owners");
+
+	assert_eq!(Listed.get("Cocoon").map(|Each| Each.len()), Some(1));
+
+	assert!(Listed.get("Sky").is_some());
+
+	let _ = std::fs::remove_file(&Store);
+}
+
+use LibraryStore::Derived::{Column, Kind, Row, Value};

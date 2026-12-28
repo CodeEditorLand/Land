@@ -1,0 +1,145 @@
+//! # LibraryStore::Derived::Read: read typed derived rows back from redb
+//!
+//! ## Contract
+//!
+//! - `Fn(<Store>, <Kind>) -> Result<Vec<Row::Type>, String>` MUST open the
+//!   store read-only, verify `Metadata/derived/<Kind>` schema, decode every row
+//!   with `Codec::Decode`, verify the stored key equals `Row.Key`, and return
+//!   rows sorted by key.
+//! - An absent table with absent metadata yields an empty vector; rows without
+//!   metadata or metadata with a different schema are refused.
+//! - `All::Fn(<Store>) -> Result<Vec<Row::Type>, String>` MUST load every kind
+//!   in one read-only open.
+//!
+//! ## Limits
+//!
+//! - Reads the whole kind; no range or filter API (use `View` for in-memory
+//!   indexes).
+
+pub mod All;
+
+/// Read one derived kind, sorted by key.
+pub fn Fn(Store:&Path, Kind:Kind::Enum) -> Result<Vec<Row::Type>, String> {
+	let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
+
+	let Read = Inner
+		.begin_read()
+		.map_err(|Problem| format!("begin derived read: {Problem}"))?;
+
+	Read_Kind(&Read, Kind)
+}
+
+/// Read one kind from an already-open read transaction.
+pub(super) fn Read_Kind(
+	Read:&redb::ReadTransaction,
+
+	Kind:Kind::Enum,
+) -> Result<Vec<Row::Type>, String> {
+	let Metadata_Key = format!("Metadata/derived/{}", Kind.Name());
+
+	let Metadata_Bytes = match Read.open_table(
+		Tabular::Storage::Table::Foundation::Identity::Metadata::Const,
+	) {
+		Ok(Table) => {
+			Table
+				.get(Metadata_Key.as_str())
+				.map_err(|Problem| format!("read `{Metadata_Key}`: {Problem}"))?
+				.map(|Guard| Guard.value().to_vec())
+		},
+
+		Err(redb::TableError::TableDoesNotExist(_)) => None,
+
+		Err(Problem) => {
+			return Err(format!("open Metadata table: {Problem}"));
+		},
+	};
+
+	let mut Metadata_Checked = false;
+
+	if let Some(Bytes) = Metadata_Bytes {
+		let Metadata:serde_json::Value = serde_json::from_slice(&Bytes)
+			.map_err(|Problem| format!("decode `{Metadata_Key}`: {Problem}"))?;
+
+		let Stored =
+			Metadata.get("Schema").and_then(|Each| Each.as_str()).unwrap_or("");
+
+		let Expected = Kind.Schema();
+
+		if Stored != Expected.as_str() {
+			return Err(format!(
+				"derived kind `{}` metadata schema `{Stored}` is not `{}`",
+				Kind.Name(),
+				Expected
+			));
+		}
+
+		Metadata_Checked = true;
+	}
+
+	let mut Out:Vec<Row::Type> = Vec::new();
+
+	match Read.open_table(Kind.Table()) {
+		Ok(Table) => {
+			for Each in Table.iter().map_err(|Problem| {
+				format!("iterate derived table `{}`: {Problem}", Kind.Name())
+			})? {
+				let (Row_Key, Bytes) = Each.map_err(|Problem| {
+					format!("read derived table `{}`: {Problem}", Kind.Name())
+				})?;
+
+				let Row = Codec::Decode(Bytes.value()).map_err(|Problem| {
+					format!(
+						"derived table `{}` row `{}`: {Problem}",
+						Kind.Name(),
+						Row_Key.value()
+					)
+				})?;
+
+				if Row.Kind != Kind {
+					return Err(format!(
+						"derived table `{}` holds a `{}` row at `{}`",
+						Kind.Name(),
+						Row.Kind.Name(),
+						Row_Key.value()
+					));
+				}
+
+				if Row.Key != Row_Key.value() {
+					return Err(format!(
+						"derived table `{}` key `{}` does not match row key `{}`",
+						Kind.Name(),
+						Row_Key.value(),
+						Row.Key
+					));
+				}
+
+				Out.push(Row);
+			}
+		},
+
+		Err(redb::TableError::TableDoesNotExist(_)) => {},
+
+		Err(Problem) => {
+			return Err(format!(
+				"open derived table `{}`: {Problem}",
+				Kind.Name()
+			));
+		},
+	}
+
+	if !Out.is_empty() && !Metadata_Checked {
+		return Err(format!(
+			"derived kind `{}` has {} row(s) but no `{Metadata_Key}` metadata",
+			Kind.Name(),
+			Out.len()
+		));
+	}
+
+	Ok(Out)
+}
+
+use std::path::Path;
+
+use redb::ReadableTable;
+
+use super::{Codec, Kind, Row};

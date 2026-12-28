@@ -43,6 +43,8 @@ pub mod Build;
 
 pub mod Contract;
 
+pub mod Derived;
+
 pub mod Flow;
 
 pub mod Interface;

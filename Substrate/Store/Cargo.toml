@@ -98,6 +98,10 @@ name = "Concept"
 path = "Test/Concept.rs"
 
 [[test]]
+name = "Derived"
+path = "Test/Derived.rs"
+
+[[test]]
 name = "Connection"
 path = "Test/Connection.rs"
 
