@@ -2,6 +2,8 @@
 
 pub mod ImplDeref;
 
+pub mod ImplDerefMut;
+
 pub mod ImplDrop;
 
 /// The writer handle `Write` returns.

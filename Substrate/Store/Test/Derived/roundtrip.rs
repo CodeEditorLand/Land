@@ -14,14 +14,24 @@ fn Fn() {
 
 			Values:vec![
 				Column::Type {
-					Name:String::from("Owner"),
+					Name:String::from("Kind"),
 
-					Value:Value::Enum::Text(String::from("Sky")),
+					Value:Value::Enum::Text(String::from("OperationClass")),
 				},
 				Column::Type {
-					Name:String::from("Classified"),
+					Name:String::from("Key"),
 
-					Value:Value::Enum::Flag(true),
+					Value:Value::Enum::Text(String::from("z.method")),
+				},
+				Column::Type {
+					Name:String::from("Value"),
+
+					Value:Value::Enum::Text(String::from("TimeoutMs=1")),
+				},
+				Column::Type {
+					Name:String::from("Reason"),
+
+					Value:Value::Enum::Text(String::from("sample")),
 				},
 			],
 
@@ -38,22 +48,26 @@ fn Fn() {
 
 			Values:vec![
 				Column::Type {
-					Name:String::from("Owner"),
+					Name:String::from("Kind"),
 
-					Value:Value::Enum::Text(String::from("Sky")),
+					Value:Value::Enum::Text(String::from("OperationClass")),
 				},
 				Column::Type {
-					Name:String::from("Count"),
+					Name:String::from("Key"),
 
-					Value:Value::Enum::Unsigned(3),
+					Value:Value::Enum::Text(String::from("a.method")),
 				},
 				Column::Type {
-					Name:String::from("Owners"),
+					Name:String::from("Value"),
 
-					Value:Value::Enum::TextList(vec![
-						String::from("Sky"),
-						String::from("Cocoon"),
-					]),
+					Value:Value::Enum::Text(String::from(
+						"TimeoutMs=2;RetryMs=3",
+					)),
+				},
+				Column::Type {
+					Name:String::from("Reason"),
+
+					Value:Value::Enum::Text(String::from("sample")),
 				},
 			],
 
@@ -133,15 +147,16 @@ fn Fn() {
 
 	assert!(View.Get(Kind::Enum::DecisionPolicy, "absent").is_none());
 
-	let Indexed = View.Index(Kind::Enum::DecisionPolicy, "Owner");
+	let Indexed = View.Index(Kind::Enum::DecisionPolicy, "Kind");
 
-	assert_eq!(Indexed.get("Sky").map(|Each| Each.len()), Some(2));
+	assert_eq!(
+		Indexed.get("OperationClass").map(|Each| Each.len()),
+		Some(2)
+	);
 
-	let Listed = View.Index(Kind::Enum::DecisionPolicy, "Owners");
+	let Listed = View.Index(Kind::Enum::StateAuthority, "Authority");
 
-	assert_eq!(Listed.get("Cocoon").map(|Each| Each.len()), Some(1));
-
-	assert!(Listed.get("Sky").is_some());
+	assert_eq!(Listed.get("Mountain").map(|Each| Each.len()), Some(1));
 
 	let _ = std::fs::remove_file(&Store);
 }

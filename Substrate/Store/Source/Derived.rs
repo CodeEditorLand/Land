@@ -8,12 +8,21 @@
 //!   canonical row digest.
 //! - Rows MUST be the typed `Row::Type` encoded by `Codec::Encode` as versioned
 //!   compact binary (`LDK1`), never JSON blobs.
+//! - `Schema::All::Fn` MUST declare every kind's closed column set and schema
+//!   version; `Publish`/`Replace` MUST validate every row against its kind's
+//!   declaration, and `Kind::Schema` MUST render the metadata tag from that
+//!   registry.
 //! - `Read::Fn`, `Read::All::Fn` and `View::Fn` MUST verify the stored schema
-//!   and decode every row back into typed records; `View::From_Rows` builds the
-//!   same BTreeMap index purely in memory.
+//!   and digest, decode every row back into typed records, and migrate a
+//!   behind-version kind in memory through `Migration`; `View::From_Rows` builds
+//!   the same BTreeMap index purely in memory.
 //! - Consumers read `View::Rows(<Kind>)` (sorted rows), `View::Get(<Kind>,
 //!   <Key>)` or `View::Index(<Kind>, <Column>)`; producers publish from their
 //!   Rest/Maintain derivation step, never through a manual script.
+//! - `Migration::Run` persists pending schema migrations atomically;
+//!   `Compact::Fn` reclaims free pages; `Collect::Fn` removes orphan metadata
+//!   and retired derived tables; `Repair::Fn` verifies the file and re-seals
+//!   derived metadata from rows; `Audit::Fn` reports problems without writing.
 //!
 //! ## Limits
 //!
@@ -21,19 +30,33 @@
 //!   derivation logic and the typed Rust/TS source projections stay in their
 //!   producing lanes.
 
+pub mod Audit;
+
 pub mod Codec;
+
+pub mod Collect;
 
 pub mod Column;
 
+pub mod Compact;
+
+pub mod Digest;
+
 pub mod Kind;
+
+pub mod Migration;
 
 pub mod Publish;
 
 pub mod Read;
 
+pub mod Repair;
+
 pub mod Replace;
 
 pub mod Row;
+
+pub mod Schema;
 
 pub mod Value;
 

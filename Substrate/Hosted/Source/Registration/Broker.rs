@@ -198,11 +198,15 @@ impl Broker {
 			));
 		}
 
-		let Removed = Guard.Entries.remove(&Slot);
+		match Guard.Entries.remove(&Slot) {
+			Some(Removed) => {
+				Guard.Generation = Guard.Generation.wrapping_add(1);
 
-		Guard.Generation = Guard.Generation.wrapping_add(1);
+				Ok(Removed)
+			},
 
-		Ok(Removed.expect("existing registration"))
+			None => Err(Refusal::Unknown(Family, Key)),
+		}
 	}
 
 	/// Returns the registration under `(Family, Key)`.

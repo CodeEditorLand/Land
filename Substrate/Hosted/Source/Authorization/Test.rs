@@ -316,11 +316,8 @@ fn Read_Manifest_Projects_Parsed_Manifest_And_Denies_Undeclared_Permission() {
 
 	assert_eq!(Facts.VirtualWorkspaces, WorkspaceSupport::Unsupported);
 
-	let Policy = Policy {
-		ManifestPermissions:&Facts.Permissions,
-
-		..Default::default()
-	};
+	let Policy =
+		Policy { ManifestPermissions:&Facts.Permissions, ..Default::default() };
 
 	assert!(Permits(
 		&[Requirement::ManifestPermission(

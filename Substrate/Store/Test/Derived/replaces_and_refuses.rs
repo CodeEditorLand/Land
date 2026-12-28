@@ -11,9 +11,9 @@ fn Fn() {
 			Key:Key.to_string(),
 
 			Values:vec![Column::Type {
-				Name:String::from("Owner"),
+				Name:String::from("Kind"),
 
-				Value:Value::Enum::Text(String::from("Sky")),
+				Value:Value::Enum::Text(String::from("Test")),
 			}],
 
 			Provenance:String::from("Test.Derived"),

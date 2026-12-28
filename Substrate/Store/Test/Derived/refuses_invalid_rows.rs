@@ -14,7 +14,7 @@ fn Fn() {
 				Value:Value::Enum::Text(String::from("CocoonToMain")),
 			},
 			Column::Type {
-				Name:String::from("Parameters"),
+				Name:String::from("ParameterShape"),
 
 				Value:Value::Enum::TextList(vec![
 					String::from("id"),
@@ -22,9 +22,9 @@ fn Fn() {
 				]),
 			},
 			Column::Type {
-				Name:String::from("Arity"),
+				Name:String::from("Event"),
 
-				Value:Value::Enum::Unsigned(2),
+				Value:Value::Enum::Flag(true),
 			},
 		],
 

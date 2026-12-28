@@ -62,6 +62,10 @@
 //!   `Bare`). Elements MUST NOT keep a local extension table; indexing/
 //!   source-language classification is a different policy and stays with its
 //!   owner as explicit override rows only.
+//! - `Object` owns the per-object ownership ledger (`Registry`, `Key`, `Owner`,
+//!   `Entry`, `Rejection`, `Dom`): one owner per stable `<family>:<id>` object,
+//!   exclusive/upsert registration, owner-scoped update and disposal, unique
+//!   DOM handle association and orphan DOM handle audit.
 //! - `Backoff` owns pure exponential backoff arithmetic (`Exponential`,
 //!   `Millis`) and the typed operation-class retry/budget ledger (`Policy`):
 //!   bounded doubling with saturating overflow, nested retry clamping and no
@@ -263,6 +267,8 @@ pub mod Map;
 pub mod MIME;
 
 pub mod Object;
+
+pub mod Registration;
 
 pub mod Markdown;
 

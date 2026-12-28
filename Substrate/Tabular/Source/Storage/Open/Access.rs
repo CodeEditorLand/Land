@@ -14,6 +14,8 @@ pub mod Read;
 
 pub mod Read_Inner;
 
+pub mod Repair;
+
 pub mod Write;
 
 pub mod Write_Db;
