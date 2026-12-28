@@ -5,9 +5,9 @@
 //! - `Policy_Row` MUST carry the class, primary action, exhausted action,
 //!   retryability, idempotency, shared backoff class, jitter mode, diagnostic
 //!   code and optional fallback route.
-//! - `Backoff_Class` MUST name a `Hosted::Backoff::Policy::OperationClass`
-//!   row; `Policy::Resolve` reads that class's ceiling instead of duplicating
-//!   any budget number here.
+//! - `Backoff_Class` MUST name a `Hosted::Backoff::Policy::OperationClass` row;
+//!   `Policy::Resolve` reads that class's ceiling instead of duplicating any
+//!   budget number here.
 //! - `Diagnostic_Code` MUST name a `Hosted::ErrorTaxonomy::ENTRIES` code and
 //!   `Fallback_Route` MUST be empty unless the action is `Fallback` or the
 //!   exhausted action is `Fallback`.
@@ -17,13 +17,11 @@
 //! - A const row; it holds no resolved budget until `Policy::Resolve`.
 
 use super::{Action, Idempotency, Jitter, OperationClass, Retryability};
-
 use crate::Backoff::Policy::OperationClass as Backoff_Class;
 
 /// One authored recovery policy for an operation class.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Policy_Row {
-
 	/// Operation family that owns this policy.
 	pub Class:OperationClass,
 

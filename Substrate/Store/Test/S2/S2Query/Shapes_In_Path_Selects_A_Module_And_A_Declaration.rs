@@ -7,12 +7,9 @@
 
 #[test]
 fn Fn() {
-
 	let Schemas = vec![
 		Decl("src/statusbar.ts", "IStatusbar"),
-
 		Decl("src/statusbar.ts", "EntryKind"),
-
 		Decl("src/other.ts", "IOther"),
 	];
 
@@ -25,17 +22,13 @@ fn Fn() {
 
 	assert_eq!(
 		Module.len(),
-
 		2,
-
 		"both statusbar declarations: {:?}",
-
 		Module.iter().map(|Each| &Each.Name).collect::<Vec<_>>()
 	);
 
 	let One = S2::Address::Query::Shapes_In_Path::Fn(
 		&Shapes,
-
 		&["src/statusbar.ts", "IStatusbar"],
 	)
 	.expect("the declaration path fits");

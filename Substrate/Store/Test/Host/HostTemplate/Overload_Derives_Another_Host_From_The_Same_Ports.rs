@@ -7,16 +7,12 @@
 
 #[test]
 fn Fn() {
-
 	let Tauri = Host::Declaration::Template::Defaults().remove(0);
 
 	let Web = Host::Declaration::Template::Overload::Fn(
 		&Tauri,
-
 		"Web",
-
 		&[String::from("Invoke=fetch('/invoke')")],
-
 		"Wind/Host/Web",
 	);
 

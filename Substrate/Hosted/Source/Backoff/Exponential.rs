@@ -20,7 +20,6 @@ pub const MAX_SHIFT:u32 = 30;
 
 /// `Base * 2^min(Attempt, 30)` clamped to `Maximum`, saturating on overflow.
 pub fn Fn(Attempt:u32, Base:Duration, Maximum:Duration) -> Duration {
-
 	if Base.is_zero() || Maximum.is_zero() {
 		return Duration::ZERO;
 	}

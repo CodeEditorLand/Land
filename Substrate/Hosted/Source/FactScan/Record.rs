@@ -25,7 +25,6 @@ use serde::{Deserialize, Serialize};
 /// One cache record: an identity envelope and the cached value.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Struct<Payload> {
-
 	/// Record schema tag (`FactScan::Schema`).
 	pub Schema:String,
 
@@ -52,7 +51,6 @@ pub struct Struct<Payload> {
 }
 
 impl<Payload> Struct<Payload> {
-
 	/// Build a record envelope with the shared schema tag.
 	pub fn New(
 		Key:&str,
@@ -126,7 +124,6 @@ impl<Payload> Struct<Payload> {
 		Enums_SHA256:&str,
 	) -> bool {
 		self.Matches_Content(Key, Version, Relative, Content_SHA256)
-
 			&& self.Kinds_SHA256 == Kinds_SHA256
 			&& self.Enums_SHA256 == Enums_SHA256
 	}
@@ -149,15 +146,10 @@ impl<Payload> Struct<Payload> {
 	) -> Option<Payload> {
 		if !self.Matches(
 			Key,
-
 			Version,
-
 			Relative,
-
 			Content_SHA256,
-
 			Kinds_SHA256,
-
 			Enums_SHA256,
 		) {
 			return None;

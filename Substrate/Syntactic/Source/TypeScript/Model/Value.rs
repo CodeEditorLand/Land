@@ -7,7 +7,6 @@ pub mod ImplPartialEq;
 /// One TypeScript value a generator composes.
 #[derive(Debug, Clone)]
 pub enum Enum {
-
 	/// A string literal.
 	String(String),
 

@@ -7,26 +7,19 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Emit::Cfg_Flags_From::Fn(
 			&vec![Rail_Row("Capability/Alpha", "On")],
-
 			&vec![
 				Subscription_Row(
 					"projection:Rails",
-
 					"Capability/Alpha",
-
 					"Projection",
-
 					"Rails.md",
 				),
-
 				Subscription_Row("cfg:Empty", "Capability/Alpha", "Cfg", ""),
 			]
 		),
-
 		""
 	);
 

@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Tauri = Host::Declaration::Template::Defaults().remove(0);
 
 	let Base = LibraryStore::Interface::Host::Dispersion::Provider::Defaults()
@@ -15,18 +14,12 @@ fn Fn() {
 	assert_eq!(
 		Host::Declaration::Template::Provider_For::Fn(
 			&Tauri,
-
 			&Base.Contract,
-
 			&Base.Requires,
-
 			&Base.Tokens,
-
 			&Base.Owner,
 		),
-
 		Base,
-
 		"the Tauri template and the Tauri provider row are one authority"
 	);
 }

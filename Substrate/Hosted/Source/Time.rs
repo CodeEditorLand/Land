@@ -75,7 +75,6 @@ mod Scope_Impl;
 
 #[cfg(not(target_family = "wasm"))]
 pub use Scope_Impl::{
-
 	Cleanup_Guard,
 
 	Reason as Cancel_Reason,
@@ -84,7 +83,6 @@ pub use Scope_Impl::{
 
 	Snapshot as Scope_Snapshot,
 };
-
 #[cfg(not(target_family = "wasm"))]
 pub use Scope_Impl::Scope as Cancellation;
 
@@ -94,6 +92,5 @@ mod Sleep_Impl;
 
 #[cfg(not(target_family = "wasm"))]
 pub use Sleep_Impl::Fn as Sleep;
-
 #[cfg(not(target_family = "wasm"))]
 pub use Sleep_Impl::Outcome as Sleep_Outcome;

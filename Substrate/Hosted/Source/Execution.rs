@@ -8,9 +8,9 @@
 //!   (`Runtime::Tauri_Handle`, `Runtime::Tauri_Handle_Of`), the shared Rayon
 //!   pool builder (`Rayon::Build`, `Rayon::Build_With`, `Rayon::Install`),
 //!   bounded admission lanes (`Lane`, `Capacity`, `Handle`, `Global`, `InLane`,
-//!   `Metrics`), the typed spawn policy (`Spawn`), the predictable
-//!   best-effort vocabulary and bounded retry helper (`BestEffort`), and the
-//!   typed recovery policy per operation class (`Recovery`).
+//!   `Metrics`), the typed spawn policy (`Spawn`), the predictable best-effort
+//!   vocabulary and bounded retry helper (`BestEffort`), and the typed recovery
+//!   policy per operation class (`Recovery`).
 //! - `Topology` resolves pool sizes and thread names; `Environment` is the only
 //!   execution-tuning reader and delegates to `Hosted::Environment::Read`, so
 //!   this module contains no raw `std::env` access.

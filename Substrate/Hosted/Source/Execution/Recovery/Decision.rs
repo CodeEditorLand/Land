@@ -9,8 +9,8 @@
 //! - A non-`Retry` policy action MUST return that action with no delay.
 //! - A `Retry` policy MUST return `Action::Retry` with the policy's jittered
 //!   delay only when `Should_Retry` holds and the delay is strictly smaller
-//!   than `Remaining`; otherwise it MUST return the policy's `Exhausted`
-//!   action with no delay.
+//!   than `Remaining`; otherwise it MUST return the policy's `Exhausted` action
+//!   with no delay.
 //! - `Diagnostic_Code` MUST be the failure class's canonical code when it has
 //!   one and the policy's diagnostic code otherwise.
 //! - `Retry_Available` MUST be true exactly when `Action` is `Retry` and
@@ -20,14 +20,13 @@
 //!
 //! - Pure decision only: no clock, sleep, attempt or counter mutation.
 
-use super::{Action, Failure_Class, Policy};
-
 use std::time::Duration;
+
+use super::{Action, Failure_Class, Policy};
 
 /// One pure recovery decision.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Decision {
-
 	/// Recovery action to take.
 	pub Action:Action,
 
@@ -57,10 +56,7 @@ pub fn Decide(
 
 	Seed:u64,
 ) -> Decision {
-
-	let Code = Failure
-		.Diagnostic_Code()
-		.unwrap_or(Policy.Diagnostic_Code);
+	let Code = Failure.Diagnostic_Code().unwrap_or(Policy.Diagnostic_Code);
 
 	if Failure == Failure_Class::Cancelled {
 		return Decision {

@@ -2,14 +2,12 @@
 
 #[test]
 fn Fn() {
-
 	let Root = Scratch("locate");
 
 	let Store = Root.join("Substrate").join("Store").join("Knowledge.redb");
 
 	assert_eq!(
 		Address::Locate::Fn(&Store, "Substrate/Store/Nested/Row.rs").unwrap(),
-
 		Root.join("Substrate").join("Store").join("Nested").join("Row.rs")
 	);
 

@@ -26,7 +26,6 @@
 
 /// Splits a filesystem path into `(authority, path)` in decoded URI form.
 pub fn Fn(Text:&str) -> (String, String) {
-
 	#[cfg(windows)]
 	let Normalized = crate::Path::Slash::Fn(Text);
 

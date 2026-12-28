@@ -30,21 +30,17 @@ thread_local! {
 
 /// True when the current task or blocking closure is an admitted task.
 pub fn Fn() -> bool {
-
 	INSIDE_LANE.try_with(|_| ()).is_ok()
-
 		|| INSIDE_BLOCKING.with(|Flag| Flag.get())
 }
 
 /// Runs `Operation` with the async in-lane marker set.
 pub async fn Scope<F:Future>(Operation:F) -> F::Output {
-
 	INSIDE_LANE.scope((), Operation).await
 }
 
 /// Runs `Work` with the blocking in-lane marker set.
 pub fn Blocking_Scope<F:FnOnce() -> R, R>(Work:F) -> R {
-
 	struct Reset;
 
 	impl Drop for Reset {

@@ -21,7 +21,6 @@ pub fn Fn(
 
 	Entries:&mut [Entry::Struct],
 ) {
-
 	let Count = Entries.len();
 
 	for Index in 0..Count {
@@ -47,9 +46,7 @@ pub fn Fn(
 
 				match (Gap.chars().all(|Each| Each.is_whitespace())
 					&& Gap.matches('\n').count() <= 1)
-
 					&& super::super::Rule::Own_Line::Fn(Source, *Begin)
-
 				{
 					true => Found = Some(*Begin),
 
@@ -80,7 +77,6 @@ pub fn Fn(
 				.unwrap_or("")
 				.chars()
 				.all(|Each| Each == ',' || Each == ' ' || Each == '\t')
-
 			{
 				true => {
 					Entries[Index].Comment = Some((*Begin, *Finish));

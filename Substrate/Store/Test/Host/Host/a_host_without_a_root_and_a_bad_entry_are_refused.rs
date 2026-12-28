@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("refuse");
 
 	let Store = Fixture.Store();
@@ -20,20 +19,17 @@ fn Fn() {
 
 	let Fault = LibraryStore::Interface::Host::Declaration::Entry::Write(
 		&Store,
-
 		&[Entry("Tauri", "", "x", "Disk")],
 	)
 	.unwrap_err();
 
 	assert!(
 		Fault.contains("source address"),
-
 		"error names the source address: {Fault}"
 	);
 
 	let Fault = LibraryStore::Interface::Host::Declaration::Entry::Write(
 		&Store,
-
 		&[Entry("Tauri", "a", "b", "Magic")],
 	)
 	.unwrap_err();

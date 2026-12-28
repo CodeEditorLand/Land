@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Each = ControlFlow::Defaults().remove(0);
 
 	Each.Kind = String::from("Goto");

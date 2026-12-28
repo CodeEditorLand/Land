@@ -11,7 +11,6 @@
 
 /// Removes a Windows verbatim disk prefix when the regular form is safe.
 pub(super) fn Fn(At:PathBuf) -> PathBuf {
-
 	#[cfg(not(windows))]
 	{
 		At

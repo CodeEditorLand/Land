@@ -14,6 +14,5 @@
 
 /// Whether `Value` is a 64-character hexadecimal SHA-256 spelling.
 pub fn Fn(Value:&str) -> bool {
-
 	Value.len() == 64 && Value.bytes().all(|Byte| Byte.is_ascii_hexdigit())
 }

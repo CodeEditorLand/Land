@@ -247,7 +247,8 @@ pub fn ReadLandTree() -> Option<String> { Read::String(LandTree) }
 
 pub const Node:&str = "Node";
 
-/// Node: Node executable override for the SideCar serve binary.
+/// Node: Node executable override for toolchain probes and the SideCar serve
+/// binary.
 pub fn ReadNode() -> Option<String> { Read::String(Node) }
 
 pub const Port:&str = "Port";
@@ -964,5 +965,93 @@ pub const TierCommandEventBroadcast:&str = "TierCommandEventBroadcast";
 pub fn ReadTierCommandEventBroadcast() -> Option<String> {
 	Read::String(TierCommandEventBroadcast)
 }
+
+pub const CARGO:&str = "CARGO";
+
+/// CARGO: Cargo executable override for toolchain probes and build launchers.
+pub fn ReadCargo() -> Option<String> { Read::String(CARGO) }
+
+pub const RUSTC:&str = "RUSTC";
+
+/// RUSTC: rustc executable override for toolchain probes.
+pub fn ReadRustc() -> Option<String> { Read::String(RUSTC) }
+
+pub const RUSTDOC:&str = "RUSTDOC";
+
+/// RUSTDOC: rustdoc executable override for documentation verification.
+pub fn ReadRustdoc() -> Option<String> { Read::String(RUSTDOC) }
+
+pub const RUSTUP_TOOLCHAIN:&str = "RUSTUP_TOOLCHAIN";
+
+/// RUSTUP_TOOLCHAIN: Rust toolchain channel override for cargo, rustc and
+/// rustdoc probes.
+pub fn ReadRustupToolchain() -> Option<String> {
+	Read::String(RUSTUP_TOOLCHAIN)
+}
+
+pub const NPM:&str = "NPM";
+
+/// NPM: npm executable override for host engine checks.
+pub fn ReadNpm() -> Option<String> { Read::String(NPM) }
+
+pub const PNPM:&str = "PNPM";
+
+/// PNPM: pnpm executable override for toolchain probes and launchers.
+pub fn ReadPnpm() -> Option<String> { Read::String(PNPM) }
+
+pub const LAND_NODE_VERSION:&str = "LAND_NODE_VERSION";
+
+/// LAND_NODE_VERSION: Node host version override for package engine checks.
+pub fn ReadLandNodeVersion() -> Option<String> {
+	Read::String(LAND_NODE_VERSION)
+}
+
+pub const LAND_NPM_VERSION:&str = "LAND_NPM_VERSION";
+
+/// LAND_NPM_VERSION: npm host version override for package engine checks.
+pub fn ReadLandNpmVersion() -> Option<String> { Read::String(LAND_NPM_VERSION) }
+
+pub const LAND_LINKER:&str = "LAND_LINKER";
+
+/// LAND_LINKER: Linker executable override for toolchain probes.
+pub fn ReadLandLinker() -> Option<String> { Read::String(LAND_LINKER) }
+
+pub const PROTOC:&str = "PROTOC";
+
+/// PROTOC: protoc executable override for proto capability probes.
+pub fn ReadProtoc() -> Option<String> { Read::String(PROTOC) }
+
+pub const TAURI_CLI:&str = "TAURI_CLI";
+
+/// TAURI_CLI: Tauri CLI executable override for toolchain probes.
+pub fn ReadTauriCLI() -> Option<String> { Read::String(TAURI_CLI) }
+
+pub const VCINSTALLDIR:&str = "VCINSTALLDIR";
+
+/// VCINSTALLDIR: Visual C++ installation root used for MSVC capability probes.
+pub fn ReadVisualCInstallDirectory() -> Option<String> {
+	Read::String(VCINSTALLDIR)
+}
+
+pub const VSINSTALLDIR:&str = "VSINSTALLDIR";
+
+/// VSINSTALLDIR: Visual Studio installation root used for MSVC capability
+/// probes.
+pub fn ReadVisualStudioInstallDirectory() -> Option<String> {
+	Read::String(VSINSTALLDIR)
+}
+
+pub const VCToolsInstallDir:&str = "VCToolsInstallDir";
+
+/// VCToolsInstallDir: Visual C++ tools installation root used for MSVC
+/// capability probes.
+pub fn ReadVisualCToolsInstallDirectory() -> Option<String> {
+	Read::String(VCToolsInstallDir)
+}
+
+pub const LLVM_CONFIG:&str = "LLVM_CONFIG";
+
+/// LLVM_CONFIG: llvm-config executable override for LLVM capability probes.
+pub fn ReadLLVMConfiguration() -> Option<String> { Read::String(LLVM_CONFIG) }
 
 use super::Read;

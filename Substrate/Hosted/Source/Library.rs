@@ -145,6 +145,14 @@
 //!   session state (`Insert`/`Add`/`Get`/`Contains`/`Remove`/`Clear`/
 //!   `Generation` plus `_At_Generation` fenced forms), replacing ad-hoc
 //!   `OnceLock<Mutex<HashSet<...>>>` registries.
+//! - `Authorization` owns the one typed authorization evaluator
+//!   (`Policy`, `Requirement`, `Decision`, `PromptReason`, `DenyReason`,
+//!   `Audit`, `Outcome`, `ManifestFacts`, `Decide`, `Evaluate`, `Permits`,
+//!   `Read_Manifest`, `Workspace_Support`,
+//!   `ContentSecurityPolicy::Detect`): it folds manifest permissions, profile
+//!   capabilities, workspace trust, user consent, VSIX signature trust and
+//!   webview CSP/Tauri capabilities into Allow/Prompt/Deny with a
+//!   `Hosted::Diagnostic` audit record.
 //! - `Diagnostic` owns the structured diagnostic primitive shared with
 //!   `Element/Common/TypeScript/Function/RecordDiagnostic.ts`: stable `Code`
 //!   registry, `Severity`, `Correlation` IDs, `Registry` with bounded counters
@@ -187,6 +195,8 @@
 )]
 
 pub mod Code;
+
+pub mod Authorization;
 
 pub mod Certificate;
 
@@ -252,6 +262,8 @@ pub mod JSON;
 pub mod Map;
 
 pub mod MIME;
+
+pub mod Object;
 
 pub mod Markdown;
 

@@ -15,7 +15,6 @@ use std::time::Duration;
 /// Delay and generation an owner hands to its timer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Arm {
-
 	/// Remaining time until the earliest pending deadline.
 	pub Delay:Duration,
 

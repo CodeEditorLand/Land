@@ -22,7 +22,6 @@
 
 /// Machine parallelism, clamped to at least one.
 pub fn Available_Parallelism() -> usize {
-
 	std::thread::available_parallelism()
 		.map(|Count| Count.get())
 		.unwrap_or(1)
@@ -31,23 +30,19 @@ pub fn Available_Parallelism() -> usize {
 
 /// Resolves the Mountain boot runtime topology from the process environment.
 pub fn Runtime_Topology() -> super::Topology::Tokio {
-
 	let Workers = Read::String("LAND_RUNTIME_WORKERS");
 
 	let MaxBlocking = Read::String("LAND_RUNTIME_MAX_BLOCKING");
 
 	super::Topology::Tokio::Resolve(
 		Workers.as_deref(),
-
 		MaxBlocking.as_deref(),
-
 		Available_Parallelism(),
 	)
 }
 
 /// Resolves the Maintain worker limit from `MAINTAIN_WORKERS`.
 pub fn Maintain_Workers() -> usize {
-
 	let Raw = Read::String("MAINTAIN_WORKERS");
 
 	super::Topology::Rayon::Resolve(Raw.as_deref(), Available_Parallelism())
@@ -56,7 +51,6 @@ pub fn Maintain_Workers() -> usize {
 
 /// Resolves the configured capacity for `Lane`.
 pub fn Lane_Capacity(Lane:Lane::Enum) -> usize {
-
 	let Name = match Lane {
 		Lane::Enum::Interactive => "LAND_REACTOR_LANES_INTERACTIVE_CAPACITY",
 
@@ -72,5 +66,4 @@ pub fn Lane_Capacity(Lane:Lane::Enum) -> usize {
 }
 
 use crate::Environment::Read;
-
 use super::{Capacity, Lane};

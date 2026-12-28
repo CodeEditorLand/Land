@@ -10,10 +10,8 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Script("const X = { b: 1, a: 2 };\n"),
-
 		"const X = { a: 2, b: 1 };\n"
 	);
 }

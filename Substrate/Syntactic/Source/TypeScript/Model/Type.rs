@@ -3,7 +3,6 @@
 /// One TypeScript type tail a `Satisfies` wrapper names.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Enum {
-
 	/// A named or authored type expression (`string`, `Readonly<Record<...>>`).
 	Named(String),
 

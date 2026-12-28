@@ -11,7 +11,6 @@
 
 /// The array of strings under `Key`, empty when missing or mistyped.
 pub fn Fn(Value:&Value, Key:&str) -> Vec<String> {
-
 	Value.get(Key).map(super::Strings_Of::Fn).unwrap_or_default()
 }
 

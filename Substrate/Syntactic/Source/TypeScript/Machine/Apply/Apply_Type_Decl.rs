@@ -9,15 +9,12 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 	Allocator:&'a Allocator,
 ) -> Result<(), String> {
-
 	for Each in &mut Program.body {
 		match Each {
 			Statement::ExportDeclaration(One) => {
 				match &mut One.declaration {
 					OxcDeclaration::TSTypeAliasDeclaration(Decl)
-
 						if Decl.id.name.as_str()
-
 							== Declaration.Name.as_str() =>
 					{
 						if let Some(Alias) = &Declaration.Alias {
@@ -29,15 +26,12 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 					},
 
 					OxcDeclaration::TSInterfaceDeclaration(Decl)
-
 						if Decl.id.name.as_str()
-
 							== Declaration.Name.as_str() =>
 					{
 						if Declaration.Alias.is_none() {
 							Decl.body = Build_Interface_Body(
 								&Declaration.Members,
-
 								Allocator,
 							)?;
 
@@ -50,7 +44,6 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 			},
 
 			Statement::TSTypeAliasDeclaration(Decl)
-
 				if Decl.id.name.as_str() == Declaration.Name.as_str() =>
 			{
 				if let Some(Alias) = &Declaration.Alias {
@@ -61,7 +54,6 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 			},
 
 			Statement::TSInterfaceDeclaration(Decl)
-
 				if Decl.id.name.as_str() == Declaration.Name.as_str() =>
 			{
 				if Declaration.Alias.is_none() {
@@ -78,7 +70,6 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 	Err(format!(
 		"TypeScript machine: rendered module has no type declaration `{}`",
-
 		Declaration.Name
 	))
 }
@@ -86,7 +77,6 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 use std::{collections::BTreeSet, path::Path};
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -112,9 +102,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

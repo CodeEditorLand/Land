@@ -20,7 +20,6 @@ use std::fmt;
 /// Runner failure that prevented a structured outcome.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Error {
-
 	/// The child could not be spawned.
 	Spawn {
 		/// Program text as requested.
@@ -44,7 +43,6 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-
 	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result {
 		match self {
 			Self::Spawn { Program, Message } => {

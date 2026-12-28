@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("turn");
 
 	let Store = Fixture.Store();
@@ -17,60 +16,40 @@ fn Fn() {
 	assert_eq!(
 		LibraryStore::Knowledge::Turn::Record::Fn(
 			&Store,
-
 			"s1",
-
 			"Model",
-
 			"state",
-
 			&[],
-
 			"a",
-
 			"b",
-
 			&[],
-
 			"ok",
 		)
 		.expect("first turn")
 		.Seq,
-
 		1
 	);
 
 	assert_eq!(
 		LibraryStore::Knowledge::Turn::Record::Fn(
 			&Store,
-
 			"s1",
-
 			"Model",
-
 			"diff",
-
 			&[],
-
 			"b",
-
 			"c",
-
 			&[],
-
 			"ok",
 		)
 		.expect("second turn")
 		.Seq,
-
 		2
 	);
 
 	assert_eq!(
 		LibraryStore::Knowledge::Turn::Read(&Store).expect("reads turns").len(),
-
 		2,
-
 		"append mode keeps both turns"
 	);
 
@@ -79,9 +58,7 @@ fn Fn() {
 			.expect("exports")
 			.lines()
 			.count(),
-
 		2,
-
 		"one JSONL line per turn"
 	);
 

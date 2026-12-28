@@ -8,14 +8,11 @@
 
 #[test]
 fn Fn() {
-
 	let (Compositions, Capabilities) = Row();
 
 	let Selection = LibraryStore::Contract::Selection::Derive::Fn(
 		&Wanted("Desktop", &["Window"], &[]),
-
 		&Compositions,
-
 		&Capabilities,
 	)
 	.expect("Desktop+Sky provides Window");

@@ -3,7 +3,6 @@
 /// One typed member of a generated interface.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The member key.
 	pub Name:String,
 

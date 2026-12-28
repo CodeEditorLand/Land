@@ -9,10 +9,8 @@ macro_rules! Table_Pairs {
 
 #[test]
 fn Fn() {
-
 	let Tables:Vec<(
 		&str,
-
 		redb::TableDefinition<'static, &'static str, &'static [u8]>,
 	)> = Table_Pairs![
 		(
@@ -624,5 +622,4 @@ fn Fn() {
 use std::collections::BTreeSet;
 
 use redb::TableHandle;
-
 use Tabular::Storage::Table;

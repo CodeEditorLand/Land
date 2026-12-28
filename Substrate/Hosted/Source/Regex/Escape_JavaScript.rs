@@ -18,7 +18,6 @@
 
 /// Escapes a value for the body of a JavaScript regular-expression literal.
 pub fn Fn(Value:&str) -> String {
-
 	let mut Out = String::with_capacity(Value.len());
 
 	for Character in Value.chars() {

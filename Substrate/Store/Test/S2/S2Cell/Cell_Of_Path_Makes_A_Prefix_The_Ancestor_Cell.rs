@@ -7,13 +7,11 @@
 
 #[test]
 fn Fn() {
-
 	let Module = Spatial::Cell::Embed::Cell_Of_Path::Fn(&["src/statusbar.ts"])
 		.expect("one part fits");
 
 	let Declaration = Spatial::Cell::Embed::Cell_Of_Path::Fn(&[
 		"src/statusbar.ts",
-
 		"IStatusbar",
 	])
 	.expect("two parts fit");
@@ -22,30 +20,25 @@ fn Fn() {
 
 	assert_eq!(
 		Spatial::Cell::Address::Level::Fn(Module),
-
 		Spatial::Cell::Embed::Part_Levels::Const
 	);
 
 	assert_eq!(
 		Spatial::Cell::Address::Level::Fn(Declaration),
-
 		Spatial::Cell::Embed::Part_Levels::Const * 2
 	);
 
 	assert_eq!(
 		Spatial::Cell::Embed::Key_Of_Path::Fn(&[
 			"src/statusbar.ts",
-
 			"IStatusbar"
 		])
 		.unwrap(),
-
 		Spatial::Cell::Address::Key::Fn(Declaration)
 	);
 
 	assert!(
 		Spatial::Cell::Embed::Cell_Of_Path::Fn(&vec!["p"; 8]).is_err(),
-
 		"8 parts * 4 levels exceeds 30"
 	);
 }

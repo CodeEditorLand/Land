@@ -21,7 +21,6 @@ pub fn Fn<Payload:DeserializeOwned>(
 
 	Key:&str,
 ) -> Option<super::super::Record::Struct<Payload>> {
-
 	let Path = super::Path::Fn(Configuration, Key);
 
 	let Bytes = std::fs::read(&Path).ok()?;

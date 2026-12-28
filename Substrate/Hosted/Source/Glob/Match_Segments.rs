@@ -20,7 +20,6 @@
 
 /// Whether `/`-split `Entry` matches `Pattern`, where `**` spans segments.
 pub fn Fn(Pattern:&[&str], Entry:&[&str]) -> bool {
-
 	let Width = Pattern.len();
 
 	// `Current[Index]` is whether the first `Index` pattern segments match the

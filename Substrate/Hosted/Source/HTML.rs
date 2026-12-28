@@ -40,5 +40,4 @@ pub mod Elements;
 pub mod Escaping;
 
 pub use Elements::*;
-
 pub use Escaping::*;

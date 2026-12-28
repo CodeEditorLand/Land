@@ -7,14 +7,12 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("export-dialect-check");
 
 	assert!(
 		Check::Evaluators::Fn()
 			.iter()
 			.any(|Each| Each == "Every_Export_Has_A_Dialect"),
-
 		"the check has a registered evaluator"
 	);
 
@@ -24,7 +22,6 @@ fn Fn() {
 
 	Export::Write(
 		&At,
-
 		&[Export_Row("Rest/transform", "rest.assembly", "capability")],
 	)
 	.expect("write valid export");
@@ -33,13 +30,11 @@ fn Fn() {
 
 	assert!(
 		Clean.is_empty(),
-
 		"an export with a declared dialect and operation is clean: {Clean:?}"
 	);
 
 	Export::Write(
 		&At,
-
 		&[Export_Row("Rest/unknown-dialect", "rest.unknown", "capability")],
 	)
 	.expect("write export with unknown dialect");
@@ -48,9 +43,7 @@ fn Fn() {
 
 	assert_eq!(
 		Unknown.len(),
-
 		1,
-
 		"an unknown dialect is diagnosed once: {Unknown:?}"
 	);
 
@@ -58,15 +51,12 @@ fn Fn() {
 
 	assert!(
 		Unknown[0].Message.contains("rest.unknown"),
-
 		"the diagnostic names the unknown dialect: {}",
-
 		Unknown[0].Message
 	);
 
 	Export::Write(
 		&At,
-
 		&[Export_Row("Rest/unknown-operation", "rest.assembly", "undeclared")],
 	)
 	.expect("write export with undeclared operation");
@@ -75,9 +65,7 @@ fn Fn() {
 
 	assert_eq!(
 		Operation.len(),
-
 		1,
-
 		"an undeclared operation is diagnosed once: {Operation:?}"
 	);
 
@@ -85,9 +73,7 @@ fn Fn() {
 
 	assert!(
 		Operation[0].Message.contains("undeclared"),
-
 		"the diagnostic names the undeclared operation: {}",
-
 		Operation[0].Message
 	);
 

@@ -7,25 +7,18 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("reading");
 
 	View::Write(
 		&At,
-
 		&[
 			Row(
 				"Store/Services",
-
 				"Store",
-
 				&["Service", "Boundary"],
-
 				"Services.md",
 			),
-
 			Row("Store/Schemas", "Store", &["Schema"], "Schemas.md"),
-
 			Row("Store/Both", "Store", &["Schema", "Service"], "Both.md"),
 		],
 	)

@@ -30,7 +30,6 @@ pub fn Build(
 
 	StackBytes:usize,
 ) -> Result<rayon::ThreadPool, rayon::ThreadPoolBuildError> {
-
 	rayon::ThreadPoolBuilder::new()
 		.num_threads(Workers.max(1))
 		.stack_size(StackBytes.max(1))
@@ -41,7 +40,6 @@ pub fn Build(
 pub fn Build_With(
 	Shape:super::Topology::Rayon,
 ) -> Result<rayon::ThreadPool, rayon::ThreadPoolBuildError> {
-
 	let Shape = Shape.Clamped();
 
 	Build(Shape.Workers, Shape.StackBytes)
@@ -55,7 +53,6 @@ pub fn Build_Named(
 
 	ThreadName:&'static str,
 ) -> Result<rayon::ThreadPool, rayon::ThreadPoolBuildError> {
-
 	rayon::ThreadPoolBuilder::new()
 		.num_threads(Workers.max(1))
 		.stack_size(StackBytes.max(1))
@@ -67,9 +64,7 @@ pub fn Build_Named(
 pub fn Install<F, R>(Pool:Option<&rayon::ThreadPool>, Work:F) -> R
 where
 	F: FnOnce() -> R + Send,
-
 	R: Send, {
-
 	match Pool {
 		Some(Pool) => Pool.install(Work),
 

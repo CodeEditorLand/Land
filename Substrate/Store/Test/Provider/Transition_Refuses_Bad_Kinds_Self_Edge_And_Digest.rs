@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Each = Transition::Defaults().remove(0);
 
 	Each.To = String::from("Nowhere");

@@ -12,7 +12,6 @@
 pub(in crate::Markdown::Table::Format) fn Fn(
 	Text:String,
 ) -> super::Node::Struct {
-
 	super::Node::Struct {
 		Attrs:Vec::new(),
 

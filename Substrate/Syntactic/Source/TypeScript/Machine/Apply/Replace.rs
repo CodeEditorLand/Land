@@ -8,7 +8,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 	Value:&Model::Value::Enum,
 ) -> Result<String, String> {
-
 	let Allocator = Allocator::default();
 
 	let Parsed =
@@ -49,7 +48,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 use std::{collections::BTreeSet, path::Path};
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -75,9 +73,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

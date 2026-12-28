@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Capabilities = LibraryStore::Contract::Capability::Defaults();
 
 	let Compositions = LibraryStore::Contract::Composition::Defaults();
@@ -30,7 +29,6 @@ fn Fn() {
 		LibraryStore::Contract::Composition::Provides_Capability::Fn(
 			Headless, Doc
 		),
-
 		"the files root provides DocumentService"
 	);
 
@@ -46,30 +44,24 @@ fn Fn() {
 		!LibraryStore::Contract::Composition::Provides_Capability::Fn(
 			&Unknown, Doc
 		),
-
 		"an unknown root provides nothing"
 	);
 
 	assert!(!LibraryStore::Contract::Composition::Provides_With::Fn(
 		&Capabilities,
-
 		&Unknown,
-
 		"DocumentService"
 	));
 
 	assert!(LibraryStore::Contract::Composition::Provides_With::Fn(
 		&Capabilities,
-
 		&Desktop,
-
 		"DocumentService"
 	));
 
 	assert!(
 		!LibraryStore::Contract::Composition::Provides_Capability::Fn(
 			&Unknown,
-
 			&LibraryStore::Contract::Capability::Type {
 				Compiled:false,
 
@@ -84,13 +76,11 @@ fn Fn() {
 				Tree:String::new(),
 			}
 		),
-
 		"a capability without a tree is not provided by roots"
 	);
 
 	assert!(
 		LibraryStore::Contract::Composition::Provides::Fn(&Unknown, ""),
-
 		"an empty capability id is always provided"
 	);
 }

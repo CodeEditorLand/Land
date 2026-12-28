@@ -15,7 +15,6 @@
 
 /// Escapes `Text` as a value body for `Mode`.
 pub fn Fn(Mode:&super::Mode::Enum, Text:&str) -> String {
-
 	match Mode {
 		super::Mode::Enum::Raw => Text.to_string(),
 

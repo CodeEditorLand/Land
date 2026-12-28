@@ -7,7 +7,6 @@ pub mod New;
 /// What one source file declares.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
-
 	/// `Rust` or `TypeScript`.
 	pub Language:String,
 

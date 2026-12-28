@@ -17,7 +17,6 @@
 /// Lenient top-level `observed` extraction: missing/mistyped arrays,
 /// non-strings and non-canonical bare names are ignored.
 pub fn Fn(Value:&Value) -> BBTreeSet<String> {
-
 	Value
 		.get("observed")
 		.and_then(|Item| Item.as_array())
@@ -33,5 +32,4 @@ pub fn Fn(Value:&Value) -> BBTreeSet<String> {
 }
 
 use bbtree::unsync::BBTreeSet;
-
 use serde_json::Value;

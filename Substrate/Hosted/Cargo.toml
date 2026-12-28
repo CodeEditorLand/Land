@@ -134,3 +134,7 @@ path = "Test/Identity.rs"
 [[test]]
 name = "Boundary"
 path = "Test/Boundary.rs"
+
+[[test]]
+name = "Toolchain"
+path = "Test/Toolchain.rs"

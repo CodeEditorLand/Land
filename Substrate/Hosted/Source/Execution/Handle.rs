@@ -44,19 +44,16 @@
 /// A shared registry of the three bounded execution lanes.
 #[derive(Clone)]
 pub struct Handle {
-
 	State:Arc<State>,
 }
 
 struct State {
-
 	Lanes:[LaneState; 3],
 
 	Tracked:AtomicUsize,
 }
 
 struct LaneState {
-
 	Semaphore:Arc<Semaphore>,
 
 	Capacity:usize,
@@ -81,7 +78,6 @@ struct LaneState {
 /// A lane refused a try-admission because all permits were held.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct Overloaded {
-
 	/// The saturated lane.
 	pub Lane:Lane,
 
@@ -90,13 +86,10 @@ pub struct Overloaded {
 }
 
 impl std::fmt::Display for Overloaded {
-
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		write!(
 			Formatter,
-
 			"execution lane {:?} is at capacity {}",
-
 			self.Lane, self.Capacity
 		)
 	}
@@ -109,7 +102,6 @@ impl std::error::Error for Overloaded {}
 pub struct Unavailable;
 
 impl std::fmt::Display for Unavailable {
-
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter.write_str("no Tokio runtime is current for this spawn")
 	}
@@ -118,7 +110,6 @@ impl std::fmt::Display for Unavailable {
 impl std::error::Error for Unavailable {}
 
 impl Handle {
-
 	/// Builds a handle with explicit `[Interactive, Normal, Background]`
 	/// capacities.
 	///
@@ -128,7 +119,6 @@ impl Handle {
 	pub fn New(Capacities:[usize; 3]) -> Self {
 		assert!(
 			Capacities.iter().all(|Each| *Each > 0),
-
 			"Hosted::Execution lane capacities must be positive"
 		);
 
@@ -178,7 +168,6 @@ impl Handle {
 	) -> JoinHandle<F::Output>
 	where
 		F: Future + Send + 'static,
-
 		F::Output: Send + 'static, {
 		let Permit = self.Acquire(Lane).await;
 
@@ -195,7 +184,6 @@ impl Handle {
 	) -> Result<JoinHandle<F::Output>, Overloaded>
 	where
 		F: Future + Send + 'static,
-
 		F::Output: Send + 'static, {
 		let Permit = self
 			.Try_Acquire(Lane)
@@ -214,7 +202,6 @@ impl Handle {
 	) -> JoinHandle<T>
 	where
 		F: FnOnce() -> T + Send + 'static,
-
 		T: Send + 'static, {
 		let Permit = self.Acquire(Lane).await;
 
@@ -231,7 +218,6 @@ impl Handle {
 	) -> Result<JoinHandle<T>, Overloaded>
 	where
 		F: FnOnce() -> T + Send + 'static,
-
 		T: Send + 'static, {
 		let Permit = self
 			.Try_Acquire(Lane)
@@ -273,7 +259,6 @@ impl Handle {
 	) -> Option<JoinHandle<F::Output>>
 	where
 		F: Future + Send + 'static,
-
 		F::Output: Send + 'static, {
 		let Runtime = super::Runtime::Current()?;
 
@@ -294,7 +279,6 @@ impl Handle {
 	) -> Result<JoinHandle<F::Output>, Overloaded>
 	where
 		F: Future + Send + 'static,
-
 		F::Output: Send + 'static, {
 		match Backpressure {
 			super::Spawn::Backpressure::Wait => {
@@ -404,7 +388,6 @@ impl Handle {
 	) -> JoinHandle<F::Output>
 	where
 		F: Future + Send + 'static,
-
 		F::Output: Send + 'static, {
 		self.State.Lanes[Lane.Index()]
 			.Submitted
@@ -442,7 +425,6 @@ impl Handle {
 	) -> JoinHandle<T>
 	where
 		F: FnOnce() -> T + Send + 'static,
-
 		T: Send + 'static, {
 		let LaneState = &self.State.Lanes[Lane.Index()];
 
@@ -474,12 +456,10 @@ impl Handle {
 struct WaitingGuard<'a>(&'a AtomicU64);
 
 impl Drop for WaitingGuard<'_> {
-
 	fn drop(&mut self) { self.0.fetch_sub(1, Ordering::Relaxed); }
 }
 
 struct SettleGuard {
-
 	State:Arc<State>,
 
 	Lane:Lane,
@@ -488,7 +468,6 @@ struct SettleGuard {
 }
 
 impl Drop for SettleGuard {
-
 	fn drop(&mut self) {
 		let LaneState = &self.State.Lanes[self.Lane.Index()];
 
@@ -511,7 +490,6 @@ mod Test {
 	use tokio::sync::Semaphore;
 
 	use super::Handle;
-
 	use crate::Execution::{InLane, Lane::Enum as Lane};
 
 	#[tokio::test]
@@ -520,7 +498,6 @@ mod Test {
 
 		assert_eq!(
 			Lanes.Submit(Lane::Normal, async { 7_u32 }).await.await.unwrap(),
-
 			7
 		);
 

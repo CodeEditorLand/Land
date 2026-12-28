@@ -11,7 +11,6 @@
 pub(in crate::TypeScript::Machine) fn Fn(
 	Declaration:&Model::Declare::Patch::Struct,
 ) -> Result<String, String> {
-
 	let mut Out = String::new();
 
 	if let Some(Doc) = &Declaration.Doc {
@@ -115,7 +114,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 use std::{collections::BTreeSet, path::Path};
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -141,9 +139,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{Machine::Read::Declaration::Fn as Declaration, Model};

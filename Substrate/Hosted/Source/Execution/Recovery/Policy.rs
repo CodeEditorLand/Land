@@ -9,8 +9,8 @@
 //!   is `Retry`, retryability is `Retryable`, attempts remain under the shared
 //!   budget, the failure class is retryable and the idempotency class allows
 //!   replay of that failure.
-//! - `Delay(Failed_Attempt, Seed)` MUST clamp the attempt to at least one,
-//!   read the shared exponential backoff for that failed attempt and apply the
+//! - `Delay(Failed_Attempt, Seed)` MUST clamp the attempt to at least one, read
+//!   the shared exponential backoff for that failed attempt and apply the
 //!   policy jitter; it MUST never panic or exceed the shared backoff maximum.
 //!
 //! ## Limits
@@ -18,19 +18,22 @@
 //! - A value type; `Decide` owns the pure decision and callers own timing and
 //!   execution.
 
+use std::time::Duration;
+
 use super::{
-	Action, Failure_Class, Idempotency, Jitter, OperationClass, Policies,
+	Action,
+	Failure_Class,
+	Idempotency,
+	Jitter,
+	OperationClass,
+	Policies,
 	Retryability,
 };
-
 use crate::Backoff::Policy::Policy as Backoff_Policy;
-
-use std::time::Duration;
 
 /// One resolved recovery policy for an operation class.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Policy {
-
 	/// Operation family that owns this policy.
 	pub Class:OperationClass,
 
@@ -60,13 +63,11 @@ pub struct Policy {
 }
 
 impl Policy {
-
 	/// Resolve the one authored policy for `Class`.
 	pub fn Resolve(Class:OperationClass) -> Self {
-		let Row = Policies
-			.iter()
-			.find(|Each| Each.Class == Class)
-			.expect("every recovery operation class has one authored policy row");
+		let Row = Policies.iter().find(|Each| Each.Class == Class).expect(
+			"every recovery operation class has one authored policy row",
+		);
 
 		Self {
 			Class:Row.Class,
@@ -117,7 +118,6 @@ impl Policy {
 			&& self.Retryability == Retryability::Retryable
 			&& Attempts_Used < self.Budget.MaxAttempts
 			&& Failure.is_retryable()
-
 			&& self.Idempotency.allows_replay(Failure)
 	}
 }

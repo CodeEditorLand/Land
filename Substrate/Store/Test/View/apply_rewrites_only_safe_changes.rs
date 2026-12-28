@@ -6,12 +6,10 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("apply");
 
 	View::Write(
 		&At,
-
 		&[Row("Store/Services", "Store", &["Service"], "Services.md")],
 	)
 	.expect("write views");
@@ -20,17 +18,13 @@ fn Fn() {
 		Migration::Stored_Schema::Fn(&At, "views")
 			.expect("stored schema")
 			.as_deref(),
-
 		Some("Land.Knowledge.View/dev")
 	);
 
 	let Err(Why) = Migration::Apply::Fn(
 		&At,
-
 		"views",
-
 		"Land.Knowledge.View/v2",
-
 		"DropColumn",
 	) else {
 		panic!("an unsafe change must be refused");
@@ -41,11 +35,8 @@ fn Fn() {
 	assert!(
 		Migration::Apply::Fn(
 			&At,
-
 			"views",
-
 			"Land.Knowledge.View/v2",
-
 			"AddTable"
 		)
 		.expect("apply safe change")
@@ -53,18 +44,14 @@ fn Fn() {
 
 	assert_eq!(
 		Migration::Stored_Schema::Fn(&At, "views").expect("stored").as_deref(),
-
 		Some("Land.Knowledge.View/v2")
 	);
 
 	assert!(
 		!Migration::Apply::Fn(
 			&At,
-
 			"views",
-
 			"Land.Knowledge.View/v2",
-
 			"AddTable"
 		)
 		.expect("no-op")

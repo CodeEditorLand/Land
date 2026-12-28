@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("produce");
 
 	Fixture.Init();
@@ -16,9 +15,7 @@ fn Fn() {
 
 	let One = Junction::Close::Fn(
 		&Fixture.Store(),
-
 		&Need("Rest", "Tree", ""),
-
 		&Producer,
 	)
 	.expect("closes");

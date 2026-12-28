@@ -15,6 +15,5 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 
 	Widths:&[usize],
 ) -> String {
-
 	crate::Markdown::Table::Rule::Fn(Marker, Widths)
 }

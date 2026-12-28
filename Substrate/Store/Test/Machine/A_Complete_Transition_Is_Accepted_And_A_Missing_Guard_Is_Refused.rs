@@ -8,7 +8,6 @@
 
 #[test]
 fn Fn() {
-
 	let Each = Row("Document", "Clean", "Edit", "Dirty", "Change");
 
 	assert!(Machine::Validate(Path::new(""), &Each).is_ok());
@@ -22,7 +21,6 @@ fn Fn() {
 
 	assert!(
 		Fault.contains("Document:Clean:Edit") && Fault.contains("no guard"),
-
 		"the refusal names the transition and the missing guard: {Fault}"
 	);
 }

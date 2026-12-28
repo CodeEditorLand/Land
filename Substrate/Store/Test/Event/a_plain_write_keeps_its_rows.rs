@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("plain");
 
 	Write(&At, false).expect("write plain");
@@ -17,7 +16,6 @@ fn Fn() {
 		})
 		.expect("read probe")
 		.len(),
-
 		2
 	);
 
@@ -27,7 +25,6 @@ fn Fn() {
 use std::path::PathBuf;
 
 use redb::TableDefinition;
-
 use LibraryStore::Foundation::Family;
 
 use crate::Support::{

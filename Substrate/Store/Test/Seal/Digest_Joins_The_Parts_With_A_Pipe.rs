@@ -6,10 +6,8 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Operational::Seal::Digest::Fn(&["a", "b", "c"]),
-
 		Projective::File::Digest_Of::Fn("a|b|c")
 	);
 }

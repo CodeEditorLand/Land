@@ -6,17 +6,13 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("edges");
 
 	Connection::Write(
 		&At,
-
 		&[
 			Row("B", "Tree::Derive", "Key::Collect", "After", 2),
-
 			Row("A", "Tree::Derive", "Check::Run", "After", 1),
-
 			Row("Other", "Cascade::Run", "Check::Run", "Compose", 1),
 		],
 	)

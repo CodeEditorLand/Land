@@ -22,7 +22,6 @@
 /// The ConsoleViewer verbs, one command seam at a time.
 #[derive(Subcommand, Debug, Clone)]
 pub enum Enum {
-
 	/// Start the live telemetry view
 	#[command(name = "Serve")]
 	Serve,

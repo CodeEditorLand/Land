@@ -27,7 +27,6 @@ use tokio::task::JoinHandle;
 /// Owned single-shot timer task.
 #[derive(Default)]
 pub struct Timer {
-
 	/// The sleeping task, when armed.
 	Task:Option<JoinHandle<()>>,
 
@@ -39,7 +38,6 @@ pub struct Timer {
 }
 
 impl Timer {
-
 	/// An idle timer.
 	pub fn New() -> Self { Self::default() }
 
@@ -111,6 +109,5 @@ impl Timer {
 }
 
 impl Drop for Timer {
-
 	fn drop(&mut self) { self.Disarm(); }
 }

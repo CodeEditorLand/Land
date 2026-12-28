@@ -14,7 +14,6 @@
 
 /// Whether `Value` is a 64-character lowercase hexadecimal SHA-256 digest.
 pub fn Fn(Value:&str) -> bool {
-
 	Value.len() == 64
 		&& Value
 			.bytes()

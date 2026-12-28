@@ -47,7 +47,6 @@ pub const Schema:&str = "land.fact-snapshot/1";
 /// One table file recorded in a manifest.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Table {
-
 	/// Number of rows the writer emitted (informational; the digest is the
 	/// authority).
 	#[serde(default)]
@@ -60,7 +59,6 @@ pub struct Table {
 /// The upstream source a fact tree was derived from.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Upstream {
-
 	/// Upstream root relative to the Land root (for example
 	/// `Dependency/Microsoft/Dependency/Editor`).
 	#[serde(default)]
@@ -82,7 +80,6 @@ pub struct Upstream {
 /// The content-addressed snapshot of one generated fact tree.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Manifest {
-
 	/// `Schema` tag.
 	pub Schema:String,
 
@@ -109,7 +106,6 @@ pub struct Manifest {
 /// One freshness finding.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Problem {
-
 	/// Stable machine-readable code.
 	pub Code:String,
 
@@ -118,7 +114,6 @@ pub struct Problem {
 }
 
 impl Problem {
-
 	/// Build one problem.
 	pub fn New(Code:&str, Detail:impl Into<String>) -> Self {
 		Problem { Code:Code.to_string(), Detail:Detail.into() }
@@ -128,7 +123,6 @@ impl Problem {
 /// The result of a read-only freshness check.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Freshness {
-
 	/// True exactly when no problem was found.
 	pub Fresh:bool,
 
@@ -150,7 +144,6 @@ pub struct Freshness {
 
 /// How `Check` resolves and digests row-bearing upstream source files.
 pub struct Sources<'a> {
-
 	/// Fact table names whose rows carry `Module` + `SourceSHA256`.
 	pub Tables:&'a [&'a str],
 
@@ -163,7 +156,6 @@ pub struct Sources<'a> {
 }
 
 impl Manifest {
-
 	/// Start an empty manifest for one generator.
 	pub fn New(Generator:&str, Version:&str) -> Self {
 		Manifest {
@@ -185,7 +177,6 @@ impl Manifest {
 	pub fn Add_Table(&mut self, Name:&str, Rows:usize, Bytes:&[u8]) {
 		self.Tables.insert(
 			Name.to_string(),
-
 			Table { Rows, SHA256:crate::Digest::Bytes::Fn(Bytes) },
 		);
 	}
@@ -212,10 +203,8 @@ impl Manifest {
 					if !Actual.eq_ignore_ascii_case(&Table.SHA256) {
 						Problems.push(Problem::New(
 							"table-digest",
-
 							format!(
 								"{Name}: manifest={} actual={Actual}",
-
 								Table.SHA256
 							),
 						));
@@ -225,7 +214,6 @@ impl Manifest {
 				Err(Why) => {
 					Problems.push(Problem::New(
 						"table-missing",
-
 						format!("{Name}: {Why}"),
 					))
 				},
@@ -247,7 +235,6 @@ impl Manifest {
 					if !Actual.eq_ignore_ascii_case(Recorded) {
 						Problems.push(Problem::New(
 							"input-digest",
-
 							format!(
 								"{Relative}: manifest={Recorded} actual={Actual}"
 							),
@@ -258,7 +245,6 @@ impl Manifest {
 				Err(Why) => {
 					Problems.push(Problem::New(
 						"input-missing",
-
 						format!("{Relative}: {Why}"),
 					))
 				},
@@ -284,23 +270,18 @@ impl Manifest {
 			.arg(&Upstream)
 			.args(["rev-parse", "HEAD"])
 			.output()
-
 		{
 			Ok(Output) if Output.status.success() => {
 				let Current =
 					String::from_utf8_lossy(&Output.stdout).trim().to_string();
 
 				if !Current.is_empty()
-
 					&& !Current.eq_ignore_ascii_case(&self.Upstream.Commit)
-
 				{
 					Problems.push(Problem::New(
 						"upstream-commit",
-
 						format!(
 							"{}: manifest={} current={Current}",
-
 							self.Upstream.Root, self.Upstream.Commit
 						),
 					));
@@ -339,7 +320,6 @@ impl Manifest {
 				Err(Why) => {
 					Problems.push(Problem::New(
 						"source-table-missing",
-
 						format!("{Name}.json: {Why}"),
 					));
 
@@ -353,7 +333,6 @@ impl Manifest {
 				Err(Why) => {
 					Problems.push(Problem::New(
 						"source-table-invalid",
-
 						format!("{Name}.json: {Why}"),
 					));
 
@@ -367,7 +346,6 @@ impl Manifest {
 				None => {
 					Problems.push(Problem::New(
 						"source-table-invalid",
-
 						format!("{Name}.json: top level is not an array"),
 					));
 
@@ -379,12 +357,9 @@ impl Manifest {
 				if Table.Rows != Rows.len() {
 					Problems.push(Problem::New(
 						"table-rows",
-
 						format!(
 							"{Name}.json: manifest={} actual={}",
-
 							Table.Rows,
-
 							Rows.len()
 						),
 					));
@@ -397,7 +372,6 @@ impl Manifest {
 			for Row in Rows {
 				let Some(Recorded) =
 					Row.get("SourceSHA256").and_then(|Each| Each.as_str())
-
 				else {
 					continue;
 				};
@@ -412,7 +386,6 @@ impl Manifest {
 				if Module.is_empty() {
 					Problems.push(Problem::New(
 						"source-module-missing",
-
 						format!(
 							"{Name}.json: a row with SourceSHA256 has no Module"
 						),
@@ -450,7 +423,6 @@ impl Manifest {
 						if Reported.insert(Key) {
 							Problems.push(Problem::New(
 								"source-missing",
-
 								format!("{Name}.json: {Module} is missing"),
 							));
 						}
@@ -463,7 +435,6 @@ impl Manifest {
 							if Reported.insert(Key) {
 								Problems.push(Problem::New(
 									"source-digest",
-
 									format!(
 										"{Name}.json: {Module} recorded={Recorded} actual={Actual}"
 									),
@@ -491,16 +462,13 @@ pub fn Check_Manifest(
 
 	Sources:&Sources<'_>,
 ) -> Freshness {
-
 	let mut Problems:Vec<Problem> = Vec::new();
 
 	if Manifest.Schema != Schema {
 		Problems.push(Problem::New(
 			"manifest",
-
 			format!(
 				"fact snapshot schema `{}` is not `{Schema}`",
-
 				Manifest.Schema
 			),
 		));

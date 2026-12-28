@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Port = LibraryStore::Workflow::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Assembly")
@@ -41,9 +40,7 @@ fn Fn() {
 	for Each in &Machine {
 		assert!(
 			Port.Hooks.contains(&Each.Event),
-
 			"machine event `{}` is not a port hook",
-
 			Each.Event
 		);
 	}

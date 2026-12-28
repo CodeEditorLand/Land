@@ -20,16 +20,13 @@ pub fn Fn(
 
 	Limit:&super::Limit::BoundaryLimit,
 ) -> Result<serde_json::Value, super::Error::BoundaryError> {
-
 	super::Check::Text(Text, Limit)?;
 
 	let Value:serde_json::Value =
 		serde_json::from_str(Text).map_err(|Error| {
 			super::Error::BoundaryError::New(
 				super::Error::ErrorCode::MalformedJSON,
-
 				"$",
-
 				Error.to_string(),
 			)
 		})?;

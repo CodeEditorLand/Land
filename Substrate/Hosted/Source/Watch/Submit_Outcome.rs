@@ -16,7 +16,6 @@
 /// What one `Session::Submit` did.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Submit_Outcome {
-
 	/// A new pending path was admitted.
 	Accepted,
 

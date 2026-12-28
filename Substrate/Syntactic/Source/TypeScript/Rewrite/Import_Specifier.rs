@@ -17,14 +17,11 @@
 
 /// Every module specifier in one module, in source order.
 pub fn Fn(Text:&str, Source:&Path) -> Vec<String> {
-
 	let Allocator = Allocator::default();
 
 	let Parsed = crate::TypeScript::Parse::File::Fn(
 		&Allocator,
-
 		Text,
-
 		&Source.to_string_lossy(),
 	);
 
@@ -37,13 +34,11 @@ pub fn Fn(Text:&str, Source:&Path) -> Vec<String> {
 
 /// The specifiers one walk found.
 struct Collector {
-
 	/// The specifiers in source order.
 	Out:Vec<String>,
 }
 
 impl<'a> Visit<'a> for Collector {
-
 	fn visit_import_declaration(&mut self, It:&ImportDeclaration<'a>) {
 		match It.source.value.as_str() {
 			Some(Each) => {
@@ -130,7 +125,6 @@ impl<'a> Visit<'a> for Collector {
 use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::ast::{
 	Argument,
 	CallExpression,

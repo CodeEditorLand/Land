@@ -7,10 +7,10 @@
 //! - `OperationClass` names every operation family that owns a recovery
 //!   decision; `Policies` is the single authored table with exactly one
 //!   `Policy_Row` per class.
-//! - `Policy::Resolve(Class)` MUST return one `Policy` per class whose
-//!   `Budget` is `Hosted::Backoff::Policy::Policy::Resolve(Row.Backoff_Class)`,
-//!   so attempts, total budget, attempt timeout and backoff bounds stay owned
-//!   by the shared backoff operation-class table and never drift.
+//! - `Policy::Resolve(Class)` MUST return one `Policy` per class whose `Budget`
+//!   is `Hosted::Backoff::Policy::Policy::Resolve(Row.Backoff_Class)`, so
+//!   attempts, total budget, attempt timeout and backoff bounds stay owned by
+//!   the shared backoff operation-class table and never drift.
 //! - `Policy` MUST carry retryability, idempotency, jitter, a diagnostic code
 //!   from `Hosted::ErrorTaxonomy::ENTRIES` and an optional fallback route.
 //! - `Decide(Policy, Failure_Class, Attempts_Used, Remaining, Seed)` MUST be

@@ -6,16 +6,11 @@
 
 #[test]
 fn Fn() {
-
 	let Text = Projective::Render::Render::Fn(
 		"Store",
-
 		"Probe",
-
 		"working-tree",
-
 		&["Key"],
-
 		&[vec![String::from(
 			"KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.LeftArrow",
 		)]],
@@ -26,7 +21,6 @@ fn Fn() {
 			"`KeyMod.CtrlCmd`<br>&nbsp;&nbsp;&nbsp;&nbsp;`\\| \
 			 KeyMod.Shift`<br>&nbsp;&nbsp;&nbsp;&nbsp;`\\| KeyCode.LeftArrow`"
 		),
-
 		"a chord breaks one key part per indented line: {Text}"
 	);
 }

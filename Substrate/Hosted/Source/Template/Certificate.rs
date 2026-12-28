@@ -14,7 +14,6 @@
 
 /// Renders certificate text with JSON-escaped values and one trailing newline.
 pub fn Fn(Template:&str, Values:&[(&str, &str)]) -> Result<String, String> {
-
 	let Rendered =
 		super::Render::Fn(Template, Values, &super::Mode::Enum::JSON)?;
 

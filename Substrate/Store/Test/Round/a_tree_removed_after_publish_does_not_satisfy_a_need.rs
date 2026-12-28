@@ -7,18 +7,13 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("gone");
 
 	LibraryStore::Runtime::Publish::Fn(
 		&Fixture.Store(),
-
 		"Rest",
-
 		"Tree",
-
 		&Fixture.Tree(),
-
 		"Server",
 	)
 	.expect("publishes");
@@ -27,7 +22,6 @@ fn Fn() {
 
 	let Readiness = LibraryStore::Runtime::Poll::Fn(
 		&Fixture.Store(),
-
 		&[Need("Rest", "Tree", "")],
 	)
 	.expect("polls");
@@ -36,9 +30,7 @@ fn Fn() {
 
 	assert!(
 		Readiness.Waiting[0].contains("unreadable"),
-
 		"the refusal must name why, got: {:?}",
-
 		Readiness.Waiting
 	);
 }

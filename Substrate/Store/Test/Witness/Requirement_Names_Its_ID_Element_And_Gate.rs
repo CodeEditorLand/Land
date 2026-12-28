@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Row = Example::Requirement();
 
 	assert_eq!(Example::ID, "Example_Probe");

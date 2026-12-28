@@ -12,6 +12,5 @@
 
 /// Escape one text node for HTML.
 pub fn Fn(Text:&str) -> String {
-
 	Hosted::Escape::HTML::With_Apostrophe::Fn(Text)
 }

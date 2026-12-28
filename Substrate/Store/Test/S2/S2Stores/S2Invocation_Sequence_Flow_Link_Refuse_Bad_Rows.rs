@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Each = S2::Family::Invocation::Defaults().remove(0);
 
 	Each.Shape.clear();

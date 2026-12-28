@@ -7,12 +7,10 @@
 
 #[test]
 fn Fn() {
-
 	let Pending = Planned();
 
 	assert_eq!(
 		LibraryStore::Workflow::Procedure::Receipt::Fn(&Pending).unwrap_err(),
-
 		"step `Procedure/Export/resolve` is Pending: only a settled plan has \
 		 a receipt"
 	);
@@ -25,7 +23,6 @@ fn Fn() {
 			.expect("moves derive to Ran")
 		)
 		.unwrap_err(),
-
 		"step `Procedure/Export/resolve` is Pending: only a settled plan has \
 		 a receipt"
 	);
@@ -46,7 +43,6 @@ fn Fn() {
 
 	assert_eq!(
 		LibraryStore::Workflow::Procedure::Receipt::Fn(&Ran_Only).unwrap_err(),
-
 		"step `Procedure/Export/derive` is Ran: only a settled plan has a \
 		 receipt"
 	);

@@ -13,8 +13,8 @@
 //! - `Of_Code` MUST classify every `Hosted::ErrorTaxonomy::ENTRIES` code
 //!   without panicking, resolving unknown codes to `Internal`.
 //! - `Diagnostic_Code` MUST return the canonical taxonomy code for
-//!   cancellation, timeout and overload, and `None` for classes that report
-//!   the policy's own diagnostic code.
+//!   cancellation, timeout and overload, and `None` for classes that report the
+//!   policy's own diagnostic code.
 //!
 //! ## Limits
 //!
@@ -24,7 +24,6 @@
 /// How a failed operation may be recovered.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Failure_Class {
-
 	/// The request provably never reached its effect; replay cannot duplicate.
 	Not_Committed,
 
@@ -48,21 +47,14 @@ pub enum Failure_Class {
 }
 
 impl Failure_Class {
-
 	/// Every class in declaration order.
 	pub const ALL:[Self; 7] = [
 		Self::Not_Committed,
-
 		Self::Transient,
-
 		Self::Timeout,
-
 		Self::Overloaded,
-
 		Self::Cancelled,
-
 		Self::Permanent,
-
 		Self::Internal,
 	];
 
@@ -89,7 +81,6 @@ impl Failure_Class {
 	pub const fn is_retryable(self) -> bool {
 		matches!(
 			self,
-
 			Self::Not_Committed
 				| Self::Transient
 				| Self::Timeout

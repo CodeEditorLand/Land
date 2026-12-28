@@ -7,13 +7,11 @@
 
 #[test]
 fn Fn() {
-
 	let Error = LibraryStore::Contract::Constraint::From::Fn("Browser", &[])
 		.expect_err("a profile with no features has no host");
 
 	assert!(
 		Error.contains("no features") && Error.contains("bundler"),
-
 		"error names the bundler profile: {Error}"
 	);
 }

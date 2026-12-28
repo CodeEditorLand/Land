@@ -14,7 +14,6 @@ use std::path::Path;
 
 /// Collect `.rs` paths relative to `Root`, skipping `Test`/`Tests` trees.
 pub fn Fn(Root:&Path, Directory:&Path, Out:&mut Vec<String>) {
-
 	let Ok(Entries) = std::fs::read_dir(Directory) else {
 		return;
 	};

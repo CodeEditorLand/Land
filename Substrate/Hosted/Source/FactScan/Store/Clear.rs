@@ -30,7 +30,6 @@ pub fn Fn(
 
 	Clock:&dyn Clock,
 ) -> Result<usize, String> {
-
 	let Records = Configuration.Directory.join(super::super::Record_Directory);
 
 	if !Records.is_dir() {
@@ -39,13 +38,9 @@ pub fn Fn(
 
 	let _Guard = super::super::Lock::Exclusive::Fn(
 		&Configuration.Directory.join(super::super::Lock_File),
-
 		Lock_Wait,
-
 		Lock_Stale,
-
 		None,
-
 		Clock,
 	)?;
 
@@ -70,9 +65,7 @@ pub fn Fn(
 			.unwrap_or_default();
 
 		if (Name.ends_with(".json") || Name.ends_with(".tmp"))
-
 			&& std::fs::remove_file(&Path).is_ok()
-
 		{
 			Removed += 1;
 		}
@@ -84,7 +77,6 @@ pub fn Fn(
 /// Collect every entry below `Dir` into `Out`; unreadable directories are
 /// skipped.
 fn Collect(Dir:&Path, Out:&mut Vec<PathBuf>) {
-
 	let Ok(Entries) = std::fs::read_dir(Dir) else {
 		return;
 	};

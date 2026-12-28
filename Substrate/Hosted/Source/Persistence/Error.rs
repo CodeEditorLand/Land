@@ -3,7 +3,6 @@
 /// Failure returned by a `Hosted::Persistence` operation.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Error {
-
 	/// A filesystem read, directory creation, temporary write or rename failed.
 	FileSystemIO {
 		/// Human-readable operation and OS error.
@@ -85,7 +84,6 @@ pub enum Error {
 }
 
 impl std::fmt::Display for Error {
-
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		match self {
 			Error::FileSystemIO { Description, Path } => {
@@ -99,13 +97,9 @@ impl std::fmt::Display for Error {
 			Error::SchemaMismatch { Path, Expected, Actual } => {
 				write!(
 					Formatter,
-
 					"{}: schema mismatch: expected '{}', live store is '{}'",
-
 					Path.display(),
-
 					Expected,
-
 					Actual
 				)
 			},
@@ -113,11 +107,8 @@ impl std::fmt::Display for Error {
 			Error::UnsupportedFormat { Path, Format } => {
 				write!(
 					Formatter,
-
 					"{}: unsupported persistence format '{}'",
-
 					Path.display(),
-
 					Format
 				)
 			},
@@ -125,11 +116,8 @@ impl std::fmt::Display for Error {
 			Error::UnsupportedVersion { Path, Version } => {
 				write!(
 					Formatter,
-
 					"{}: unsupported persistence version {}",
-
 					Path.display(),
-
 					Version
 				)
 			},
@@ -137,9 +125,7 @@ impl std::fmt::Display for Error {
 			Error::Migration { From, To, Description } => {
 				write!(
 					Formatter,
-
 					"migration {} -> {} failed: {}",
-
 					From, To, Description
 				)
 			},
@@ -147,13 +133,9 @@ impl std::fmt::Display for Error {
 			Error::Validation { Path, Schema, Description } => {
 				write!(
 					Formatter,
-
 					"{}: persisted '{}' record is invalid: {}",
-
 					Path.display(),
-
 					Schema,
-
 					Description
 				)
 			},
@@ -161,9 +143,7 @@ impl std::fmt::Display for Error {
 			Error::InvalidSchema { Path } => {
 				write!(
 					Formatter,
-
 					"{}: schema identifier is empty",
-
 					Path.display()
 				)
 			},

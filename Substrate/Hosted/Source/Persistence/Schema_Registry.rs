@@ -30,7 +30,6 @@ pub const UI_State_Version:u32 = 2;
 /// Every declared persisted domain schema.
 pub const All:&[Schema] = &[
 	Schema {
-
 		Identifier:"memento",
 
 		Version:1,
@@ -43,9 +42,7 @@ pub const All:&[Schema] = &[
 
 		Migrate:Migrate_None,
 	},
-
 	Schema {
-
 		Identifier:"extension-metadata",
 
 		Version:1,
@@ -58,9 +55,7 @@ pub const All:&[Schema] = &[
 
 		Migrate:Migrate_None,
 	},
-
 	Schema {
-
 		Identifier:"secret-index",
 
 		Version:1,
@@ -73,9 +68,7 @@ pub const All:&[Schema] = &[
 
 		Migrate:Migrate_None,
 	},
-
 	Schema {
-
 		Identifier:"recently-opened",
 
 		Version:1,
@@ -84,7 +77,6 @@ pub const All:&[Schema] = &[
 
 		Fields:&[
 			Field { Name:"workspaces", Kind:Field_Kind::Array, Required:false },
-
 			Field { Name:"files", Kind:Field_Kind::Array, Required:false },
 		],
 
@@ -92,9 +84,7 @@ pub const All:&[Schema] = &[
 
 		Migrate:Migrate_None,
 	},
-
 	Schema {
-
 		Identifier:"sync-userdata",
 
 		Version:1,
@@ -103,7 +93,6 @@ pub const All:&[Schema] = &[
 
 		Fields:&[
 			Field { Name:"data", Kind:Field_Kind::Object, Required:true },
-
 			Field { Name:"updatedAt", Kind:Field_Kind::Number, Required:true },
 		],
 
@@ -111,9 +100,7 @@ pub const All:&[Schema] = &[
 
 		Migrate:Migrate_None,
 	},
-
 	Schema {
-
 		Identifier:"dynamic-keybindings",
 
 		Version:1,
@@ -132,9 +119,7 @@ pub const All:&[Schema] = &[
 
 		Migrate:Migrate_None,
 	},
-
 	Schema {
-
 		Identifier:"ui-state",
 
 		Version:UI_State_Version,
@@ -151,18 +136,15 @@ pub const All:&[Schema] = &[
 
 /// Resolves `Identifier` to its declared schema, or the generic fallback.
 pub fn Resolve(Identifier:&str) -> &'static Schema {
-
 	Find(Identifier).unwrap_or(&Fallback)
 }
 
 /// Finds `Identifier` in the declared registry.
 pub fn Find(Identifier:&str) -> Option<&'static Schema> {
-
 	All.iter().find(|Schema| Schema.Identifier == Identifier)
 }
 
 static Fallback:Schema = Schema {
-
 	Identifier:"",
 
 	Version:super::Record::CurrentVersion,
@@ -177,14 +159,12 @@ static Fallback:Schema = Schema {
 };
 
 fn Validate_Any(_Entries:&BTreeMap<String, Value>) -> Result<(), String> {
-
 	Ok(())
 }
 
 fn Validate_Sync_Userdata(
 	Entries:&BTreeMap<String, Value>,
 ) -> Result<(), String> {
-
 	match Entries.get("data") {
 		Some(Value::Object(_)) => {},
 
@@ -221,7 +201,6 @@ fn Validate_Sync_Userdata(
 fn Validate_Dynamic_Keybindings(
 	Entries:&BTreeMap<String, Value>,
 ) -> Result<(), String> {
-
 	match Entries.get("bindings") {
 		Some(Value::Array(_)) => Ok(()),
 
@@ -232,7 +211,6 @@ fn Validate_Dynamic_Keybindings(
 }
 
 fn Validate_UI_State(Entries:&BTreeMap<String, Value>) -> Result<(), String> {
-
 	if let Some(Marker) = Entries.get("$land.schemaVersion") {
 		if Marker.as_u64() != Some(u64::from(UI_State_Version)) {
 			return Err(format!(
@@ -249,7 +227,6 @@ fn Migrate_None(
 
 	_From:u32,
 ) -> Result<bool, String> {
-
 	Ok(false)
 }
 
@@ -258,11 +235,9 @@ fn Migrate_UI_State(
 
 	From:u32,
 ) -> Result<bool, String> {
-
 	if From == 1 {
 		Entries.insert(
 			"$land.schemaVersion".to_string(),
-
 			serde_json::json!(UI_State_Version),
 		);
 

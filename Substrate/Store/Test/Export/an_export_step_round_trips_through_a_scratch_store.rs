@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("roundtrip");
 
 	let Store = Fixture.Store();
@@ -19,7 +18,6 @@ fn Fn() {
 
 	assert_eq!(
 		LibraryStore::Workflow::Step::Read(&Store).expect("reads the steps"),
-
 		vec![Row]
 	);
 }

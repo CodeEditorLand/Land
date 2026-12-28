@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Routes = LibraryStore::Contract::Route::Defaults();
 
 	Routes.push(LibraryStore::Contract::Route::Type {
@@ -21,7 +20,6 @@ fn Fn() {
 	assert!(
 		Emit::Route_Dispatch::Fn(
 			&Routes,
-
 			&LibraryStore::Contract::Capability::Defaults()
 		)
 		.is_err()

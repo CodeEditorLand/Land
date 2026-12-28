@@ -7,13 +7,11 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("proc-txn");
 
 	LibraryStore::Foundation::Family::Txn::Fn(&At, || {
 		let Err(Why) = LibraryStore::Workflow::Procedure::Dispatch::Fn(
 			&At,
-
 			"Key::Collect",
 		) else {
 			panic!("a procedure must not run inside a transaction");
