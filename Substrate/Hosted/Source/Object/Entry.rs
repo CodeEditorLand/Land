@@ -15,10 +15,7 @@
 //! - `Value` defaults to `()` for a payload-free ownership ledger; payload maps
 //!   remain with their runtime registries.
 
-use super::{
-	Key::Key,
-	Owner::Owner,
-};
+use super::{Key::Key, Owner::Owner};
 
 /// One owned object.
 #[derive(Debug, Clone)]

@@ -4,10 +4,17 @@
 //!
 //! - `Fn(<Store>, <Kind>) -> Result<Vec<Row::Type>, String>` MUST open the
 //!   store read-only, verify `Metadata/derived/<Kind>` schema, decode every row
-//!   with `Codec::Decode`, verify the stored key equals `Row.Key`, and return
+//!   with `Codec::Decode`, verify the stored key equals `Row.Key`, verify the
+//!   stored row count and digest when the metadata carries them, and return
 //!   rows sorted by key.
 //! - An absent table with absent metadata yields an empty vector; rows without
 //!   metadata or metadata with a different schema are refused.
+//! - A stored schema version behind the declared version MUST migrate in
+//!   memory through `Derived::Migration::Steps` and validate against the
+//!   declared schema; a version ahead of the declared one, or a gap with no
+//!   migration step, MUST be refused. A metadata row without `Digest` or
+//!   `DigestAlgorithm` is legacy and stays readable; an unknown
+//!   `DigestAlgorithm` or a digest/row-count mismatch MUST be refused.
 //! - `All::Fn(<Store>) -> Result<Vec<Row::Type>, String>` MUST load every kind
 //!   in one read-only open.
 //!
@@ -54,6 +61,12 @@ pub(super) fn Read_Kind(
 		},
 	};
 
+	let mut Stored_Version:Option<u32> = None;
+
+	let mut Metadata_Digest:Option<String> = None;
+
+	let mut Metadata_Rows:Option<u64> = None;
+
 	let mut Metadata_Checked = false;
 
 	if let Some(Bytes) = Metadata_Bytes {
@@ -66,17 +79,61 @@ pub(super) fn Read_Kind(
 		let Expected = Kind.Schema();
 
 		if Stored != Expected.as_str() {
-			return Err(format!(
-				"derived kind `{}` metadata schema `{Stored}` is not `{}`",
-				Kind.Name(),
-				Expected
-			));
+			let Current = Schema::For::Fn(Kind).Version;
+
+			let Version = Migration::Version::Fn(Kind, Stored)?;
+
+			if Version > Current {
+				return Err(format!(
+					"derived kind `{}` metadata schema `{Stored}` is newer than `{Expected}`",
+					Kind.Name()
+				));
+			}
+
+			if Version < Current {
+				let Steps = Migration::Steps::Fn(Kind, Version, Current)?;
+
+				if Steps.is_empty() {
+					return Err(format!(
+						"derived kind `{}` metadata schema `{Stored}` is behind `{Expected}` and has no migration step",
+						Kind.Name()
+					));
+				}
+
+				Stored_Version = Some(Version);
+			} else {
+				return Err(format!(
+					"derived kind `{}` metadata schema `{Stored}` is not `{Expected}`",
+					Kind.Name()
+				));
+			}
 		}
+
+		if let Some(Algorithm) =
+			Metadata.get("DigestAlgorithm").and_then(|Each| Each.as_str())
+		{
+			if Algorithm != Digest::Algorithm {
+				return Err(format!(
+					"derived kind `{}` metadata digest algorithm `{Algorithm}` is not `{}`",
+					Kind.Name(),
+					Digest::Algorithm
+				));
+			}
+		}
+
+		Metadata_Digest = Metadata
+			.get("Digest")
+			.and_then(|Each| Each.as_str())
+			.map(|Each| Each.to_string());
+
+		Metadata_Rows = Metadata.get("Rows").and_then(|Each| Each.as_u64());
 
 		Metadata_Checked = true;
 	}
 
 	let mut Out:Vec<Row::Type> = Vec::new();
+
+	let mut Encoded:Vec<(String, Vec<u8>)> = Vec::new();
 
 	match Read.open_table(Kind.Table()) {
 		Ok(Table) => {
@@ -87,11 +144,15 @@ pub(super) fn Read_Kind(
 					format!("read derived table `{}`: {Problem}", Kind.Name())
 				})?;
 
-				let Row = Codec::Decode(Bytes.value()).map_err(|Problem| {
+				let Key = Row_Key.value().to_string();
+
+				let Raw = Bytes.value().to_vec();
+
+				let Row = Codec::Decode(&Raw).map_err(|Problem| {
 					format!(
 						"derived table `{}` row `{}`: {Problem}",
 						Kind.Name(),
-						Row_Key.value()
+						Key
 					)
 				})?;
 
@@ -100,18 +161,20 @@ pub(super) fn Read_Kind(
 						"derived table `{}` holds a `{}` row at `{}`",
 						Kind.Name(),
 						Row.Kind.Name(),
-						Row_Key.value()
+						Key
 					));
 				}
 
-				if Row.Key != Row_Key.value() {
+				if Row.Key != Key {
 					return Err(format!(
 						"derived table `{}` key `{}` does not match row key `{}`",
 						Kind.Name(),
-						Row_Key.value(),
+						Key,
 						Row.Key
 					));
 				}
+
+				Encoded.push((Key, Raw));
 
 				Out.push(Row);
 			}
@@ -135,6 +198,45 @@ pub(super) fn Read_Kind(
 		));
 	}
 
+	if Metadata_Checked {
+		if let Some(Expected_Rows) = Metadata_Rows {
+			if Expected_Rows != Out.len() as u64 {
+				return Err(format!(
+					"derived kind `{}` metadata rows {Expected_Rows} does not match {} stored row(s)",
+					Kind.Name(),
+					Out.len()
+				));
+			}
+		}
+
+		if let Some(Stored_Digest) = &Metadata_Digest {
+			let Computed = Digest::Rows(&Encoded);
+
+			if Stored_Digest != &Computed {
+				return Err(format!(
+					"derived kind `{}` metadata digest `{Stored_Digest}` does not match stored rows `{Computed}`",
+					Kind.Name()
+				));
+			}
+		}
+	}
+
+	if let Some(Version) = Stored_Version {
+		let Current = Schema::For::Fn(Kind).Version;
+
+		let Steps = Migration::Steps::Fn(Kind, Version, Current)?;
+
+		for Row in &mut Out {
+			let mut Migrated = Row.clone();
+
+			Migration::Transform::Fn(&mut Migrated, &Steps)?;
+
+			Schema::Validate::Fn(&Migrated)?;
+
+			*Row = Migrated;
+		}
+	}
+
 	Ok(Out)
 }
 
@@ -142,4 +244,4 @@ use std::path::Path;
 
 use redb::{ReadableDatabase, ReadableTable};
 
-use super::{Codec, Kind, Row};
+use super::{Codec, Digest, Kind, Migration, Row, Schema};

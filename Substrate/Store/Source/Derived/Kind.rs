@@ -8,7 +8,9 @@
 //!   `KnowledgeDCEState`, `ContributionGraphReport`, `ProvenanceLedger` and
 //!   `IdentifierVocabulary`, `ContributionRegistry`.
 //! - `Name`, `Schema` and `Table` MUST map each variant to its stable label,
-//!   schema tag and redb table definition.
+//!   schema tag and redb table definition; `Schema` MUST render the tag from
+//!   the `Derived::Schema` registry, so the declared version and the metadata
+//!   tag cannot disagree.
 //!
 //! ## Limits
 //!
@@ -91,7 +93,10 @@ impl Enum {
 	}
 
 	/// The kind's metadata schema tag.
-	pub fn Schema(&self) -> String { format!("Land.Derived.{}/1", self.Name()) }
+	pub fn Schema(&self) -> String { Schema::For::Fn(*self).Tag() }
+
+	/// The kind's declared schema version.
+	pub fn Version(&self) -> u32 { Schema::For::Fn(*self).Version }
 
 	/// The redb table definition that owns the kind's rows.
 	pub fn Table(
@@ -168,3 +173,5 @@ pub fn All() -> [Enum; 12] {
 }
 
 use redb::TableDefinition;
+
+use super::Schema;

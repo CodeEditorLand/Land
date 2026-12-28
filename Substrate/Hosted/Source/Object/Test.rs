@@ -12,7 +12,12 @@ fn Register_Refuses_Duplicate_And_Counts() {
 
 	assert_eq!(First.Sequence, 1);
 
-	let Second = Ledger.Register("status-item", "entry-1", Owner_Of("extension:two"), ());
+	let Second = Ledger.Register(
+		"status-item",
+		"entry-1",
+		Owner_Of("extension:two"),
+		(),
+	);
 
 	match Second {
 		Err(Rejection::Duplicate {
@@ -50,11 +55,21 @@ fn Upsert_Replaces_Same_Owner_And_Refuses_Another_Owner() {
 	let Ledger:Registry<String> = Registry::New();
 
 	let First = Ledger
-		.Upsert("command", "workbench.action.save", Owner_Of("extension:one"), "first".to_string())
+		.Upsert(
+			"command",
+			"workbench.action.save",
+			Owner_Of("extension:one"),
+			"first".to_string(),
+		)
 		.expect("first upsert registers");
 
 	let Second = Ledger
-		.Upsert("command", "workbench.action.save", Owner_Of("extension:one"), "second".to_string())
+		.Upsert(
+			"command",
+			"workbench.action.save",
+			Owner_Of("extension:one"),
+			"second".to_string(),
+		)
 		.expect("same-owner upsert updates");
 
 	assert_eq!(Second.Sequence, First.Sequence);
@@ -99,7 +114,8 @@ fn Update_And_Dispose_Require_The_Owner() {
 
 	assert_eq!(Right_Update.Sequence, 1);
 
-	let Wrong_Dispose = Ledger.Dispose("webview", "panel-1", &Owner_Of("extension:two"));
+	let Wrong_Dispose =
+		Ledger.Dispose("webview", "panel-1", &Owner_Of("extension:two"));
 
 	assert!(matches!(Wrong_Dispose, Err(Rejection::Not_Owner { .. })));
 
@@ -113,7 +129,8 @@ fn Update_And_Dispose_Require_The_Owner() {
 
 	assert!(Ledger.Is_Empty());
 
-	let Missing = Ledger.Dispose("webview", "panel-1", &Owner_Of("extension:one"));
+	let Missing =
+		Ledger.Dispose("webview", "panel-1", &Owner_Of("extension:one"));
 
 	assert!(matches!(Missing, Err(Rejection::Unknown { .. })));
 
@@ -124,11 +141,17 @@ fn Update_And_Dispose_Require_The_Owner() {
 fn Dispose_Owner_Removes_Only_That_Owners_Objects() {
 	let Ledger:Registry = Registry::New();
 
-	Ledger.Register("terminal", "1", Owner_Of("extension:one"), ()).expect("register");
+	Ledger
+		.Register("terminal", "1", Owner_Of("extension:one"), ())
+		.expect("register");
 
-	Ledger.Register("terminal", "2", Owner_Of("extension:one"), ()).expect("register");
+	Ledger
+		.Register("terminal", "2", Owner_Of("extension:one"), ())
+		.expect("register");
 
-	Ledger.Register("terminal", "3", Owner_Of("extension:two"), ()).expect("register");
+	Ledger
+		.Register("terminal", "3", Owner_Of("extension:two"), ())
+		.expect("register");
 
 	assert_eq!(Ledger.Count_For_Owner(&Owner_Of("extension:one")), 2);
 
@@ -136,7 +159,10 @@ fn Dispose_Owner_Removes_Only_That_Owners_Objects() {
 
 	assert_eq!(Ledger.Len(), 1);
 
-	assert_eq!(Ledger.Owner_Of("terminal", "3"), Some(Owner_Of("extension:two")));
+	assert_eq!(
+		Ledger.Owner_Of("terminal", "3"),
+		Some(Owner_Of("extension:two"))
+	);
 
 	assert_eq!(Ledger.Counters().Disposals, 2);
 }
@@ -145,9 +171,13 @@ fn Dispose_Owner_Removes_Only_That_Owners_Objects() {
 fn Dom_Association_Is_Unique_And_Audit_Reports_Orphans_Missing_Duplicates() {
 	let Ledger:Registry = Registry::New();
 
-	Ledger.Register("scm-provider", "0", Owner_Of("stock:renderer"), ()).expect("register");
+	Ledger
+		.Register("scm-provider", "0", Owner_Of("stock:renderer"), ())
+		.expect("register");
 
-	Ledger.Register("scm-provider", "1", Owner_Of("stock:renderer"), ()).expect("register");
+	Ledger
+		.Register("scm-provider", "1", Owner_Of("stock:renderer"), ())
+		.expect("register");
 
 	let Owner = Owner_Of("stock:renderer");
 
@@ -208,7 +238,8 @@ fn Dom_Association_Is_Unique_And_Audit_Reports_Orphans_Missing_Duplicates() {
 
 	assert!(Clean.Is_Clean());
 
-	let Detached = Ledger.Detach_Dom("scm-provider", "1", &Owner).expect("detach");
+	let Detached =
+		Ledger.Detach_Dom("scm-provider", "1", &Owner).expect("detach");
 
 	assert_eq!(Detached, Some("scm1".to_string()));
 
@@ -239,10 +270,17 @@ fn Invalid_Key_Owner_And_Dom_Are_Refused() {
 		Err(Rejection::Invalid_Owner { .. })
 	));
 
-	Ledger.Register("status-item", "id", Owner_Of("extension:one"), ()).expect("register");
+	Ledger
+		.Register("status-item", "id", Owner_Of("extension:one"), ())
+		.expect("register");
 
 	assert!(matches!(
-		Ledger.Attach_Dom("status-item", "id", &Owner_Of("extension:one"), "bad handle"),
+		Ledger.Attach_Dom(
+			"status-item",
+			"id",
+			&Owner_Of("extension:one"),
+			"bad handle"
+		),
 		Err(Rejection::Invalid_Dom { .. })
 	));
 
@@ -278,13 +316,20 @@ fn Clear_Keeps_Sequence_Monotonic_And_Disposes_Dom() {
 fn Entries_Are_Ordered_And_Filtered_By_Family_Owner() {
 	let Ledger:Registry<u32> = Registry::New();
 
-	Ledger.Register("webview", "b", Owner_Of("extension:one"), 2).expect("register");
+	Ledger
+		.Register("webview", "b", Owner_Of("extension:one"), 2)
+		.expect("register");
 
-	Ledger.Register("command", "a", Owner_Of("extension:two"), 1).expect("register");
+	Ledger
+		.Register("command", "a", Owner_Of("extension:two"), 1)
+		.expect("register");
 
-	Ledger.Register("webview", "a", Owner_Of("extension:two"), 3).expect("register");
+	Ledger
+		.Register("webview", "a", Owner_Of("extension:two"), 3)
+		.expect("register");
 
-	let Keys:Vec<String> = Ledger.Entries().into_iter().map(|Entry| Entry.Key.Text()).collect();
+	let Keys:Vec<String> =
+		Ledger.Entries().into_iter().map(|Entry| Entry.Key.Text()).collect();
 
 	assert_eq!(Keys, vec!["command:a", "webview:a", "webview:b"]);
 
@@ -292,10 +337,7 @@ fn Entries_Are_Ordered_And_Filtered_By_Family_Owner() {
 
 	assert_eq!(Ledger.Count_For_Owner(&Owner_Of("extension:two")), 2);
 
-	assert_eq!(
-		Ledger.Get("command", "a").map(|Entry| Entry.Value),
-		Some(1)
-	);
+	assert_eq!(Ledger.Get("command", "a").map(|Entry| Entry.Value), Some(1));
 
 	assert!(Ledger.Contains("webview", "b"));
 

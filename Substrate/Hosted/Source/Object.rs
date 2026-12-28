@@ -14,12 +14,12 @@
 //!   monotonic sequence. `Register` is exclusive (a duplicate attempt is
 //!   refused with `Rejection::Duplicate` and counted); `Upsert` replaces the
 //!   value of the same owner and refuses a different owner; `Update` requires
-//!   the same owner; `Dispose` removes only for the owning owner; `Dispose_Owner`
-//!   removes every object of one owner. `Attach_Dom` associates one unique DOM
-//!   handle with the object (a handle already owned by another object is
-//!   refused with `Rejection::Dom_Conflict`); `Audit_Dom` reports observed DOM
-//!   handles with no registered owner (orphans), registered DOM handles not
-//!   observed, and duplicate observed handles.
+//!   the same owner; `Dispose` removes only for the owning owner;
+//!   `Dispose_Owner` removes every object of one owner. `Attach_Dom` associates
+//!   one unique DOM handle with the object (a handle already owned by another
+//!   object is refused with `Rejection::Dom_Conflict`); `Audit_Dom` reports
+//!   observed DOM handles with no registered owner (orphans), registered DOM
+//!   handles not observed, and duplicate observed handles.
 //! - `MUST` be the only per-object ownership ledger: object payload maps stay
 //!   with their existing runtime registries, which call this ledger for
 //!   registration, update and disposal; the contract family rows live in
@@ -62,17 +62,8 @@ pub mod Registry;
 mod Test;
 
 pub use Dom::Audit as Dom_Audit;
-
-pub use Entry::{
-	Counters,
-	Entry,
-	Receipt,
-};
-
+pub use Entry::{Counters, Entry, Receipt};
 pub use Key::Key;
-
 pub use Owner::Owner;
-
 pub use Registry::Registry;
-
 pub use Rejection::Rejection;

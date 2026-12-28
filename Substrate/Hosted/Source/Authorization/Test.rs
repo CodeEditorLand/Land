@@ -291,6 +291,58 @@ fn Manifest_Permissions_Project_Proposals_And_Capabilities() {
 }
 
 #[test]
+fn Read_Manifest_Projects_Parsed_Manifest_And_Denies_Undeclared_Permission() {
+	let Source = json!({
+		"name": "sample",
+		"publisher": "sample",
+		"version": "1.0.0",
+		"enabledApiProposals": ["workspaceFolderLocations"],
+		"capabilities": {
+			"untrustedWorkspaces": {"supported": "limited"},
+			"virtualWorkspaces": false
+		}
+	});
+
+	let Parsed = crate::ExtensionManifest::Parse("sample", &Source);
+
+	let Facts = Read_Manifest(&Parsed);
+
+	assert_eq!(
+		Facts.Permissions,
+		vec![String::from("apiProposal:workspaceFolderLocations")]
+	);
+
+	assert_eq!(Facts.UntrustedWorkspaces, WorkspaceSupport::Limited);
+
+	assert_eq!(Facts.VirtualWorkspaces, WorkspaceSupport::Unsupported);
+
+	let Policy = Policy {
+		ManifestPermissions:&Facts.Permissions,
+
+		..Default::default()
+	};
+
+	assert!(Permits(
+		&[Requirement::ManifestPermission(
+			"apiProposal:workspaceFolderLocations"
+		)],
+		&Policy
+	));
+
+	assert_eq!(
+		Decide(
+			&[Requirement::ManifestPermission(
+				"apiProposal:chatParticipantPrivate"
+			)],
+			&Policy
+		),
+		Decision::Deny(DenyReason::ManifestPermissionUndeclared {
+			Permission:String::from("apiProposal:chatParticipantPrivate"),
+		})
+	);
+}
+
+#[test]
 fn Workspace_Support_Reads_Boolean_And_Object_Shapes() {
 	assert_eq!(Workspace_Support(None), WorkspaceSupport::Unsupported);
 

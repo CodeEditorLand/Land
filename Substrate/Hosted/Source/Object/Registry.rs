@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Registry<Value = ()>`: a thread-safe ordered ledger keyed by
-//!   `Key { Family, Id }`. Every operation recovers a poisoned lock through
+//! - `Registry<Value = ()>`: a thread-safe ordered ledger keyed by `Key {
+//!   Family, Id }`. Every operation recovers a poisoned lock through
 //!   `Hosted::Poison::Recover`.
 //! - `Register`: exclusive registration; an already-owned key is refused with
 //!   `Rejection::Duplicate` and increments `Duplicates_Refused`.
@@ -29,31 +29,14 @@
 //! - The registry does not expire entries; owners dispose or clear them.
 
 use std::{
-	collections::{
-		BTreeMap,
-		BTreeSet,
-	},
-	sync::{
-		Mutex,
-		MutexGuard,
-	},
+	collections::{BTreeMap, BTreeSet},
+	sync::{Mutex, MutexGuard},
 };
 
 use super::{
-	Dom::{
-		Audit as Dom_Audit,
-		Handle_Is_Valid,
-	},
-	Entry::{
-		Counters,
-		Entry,
-		Receipt,
-	},
-	Key::{
-		Family_Is_Valid,
-		Id_Is_Valid,
-		Key,
-	},
+	Dom::{Audit as Dom_Audit, Handle_Is_Valid},
+	Entry::{Counters, Entry, Receipt},
+	Key::{Family_Is_Valid, Id_Is_Valid, Key},
 	Owner::Owner,
 	Rejection::Rejection,
 };
@@ -187,7 +170,6 @@ impl<Value> Registry<Value> {
 
 		State.Entries.insert(
 			Key.clone(),
-
 			Entry {
 				Key:Key.clone(),
 
@@ -264,7 +246,6 @@ impl<Value> Registry<Value> {
 
 		State.Entries.insert(
 			Key.clone(),
-
 			Entry {
 				Key:Key.clone(),
 
@@ -663,11 +644,7 @@ impl<Value> Registry<Value> {
 
 	/// Returns how many objects the family currently owns.
 	pub fn Count_For_Family(&self, Family:&str) -> usize {
-		self.Lock()
-			.Entries
-			.keys()
-			.filter(|Key| Key.Family == Family)
-			.count()
+		self.Lock().Entries.keys().filter(|Key| Key.Family == Family).count()
 	}
 
 	/// Returns a copy of the lifetime counters.

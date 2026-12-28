@@ -17,7 +17,8 @@
 //! - `Evaluate` returns the decision plus an `Audit` carrying the stable
 //!   `Diagnostic` code (`AuthorizationAllowed` or `AuthorizationRefused`), the
 //!   decision word, the reason variant and the evaluated requirements;
-//!   `Audit::Record` emits that diagnostic through `Hosted::Diagnostic`.
+//!   `Audit::Record` records and emits that event through
+//!   `Hosted::Diagnostic::Log::Event`.
 //! - `Permits` is the allocation-free-on-allow boolean form used by hot
 //!   enforcement gates (`Is_Allowed_Command`). Every enforcement site MUST
 //!   decide through this module instead of re-deriving a permission, trust,
@@ -382,9 +383,11 @@ pub struct Audit {
 }
 
 impl Audit {
-	/// Emit this audit record through `Hosted::Diagnostic`.
+	/// Record and emit this audit event through
+	/// `Hosted::Diagnostic::Log::Event` (process-global registry plus the
+	/// installed sink).
 	pub fn Record(&self) -> Diagnostic::Record {
-		Diagnostic::Record(
+		Diagnostic::Log::Event(
 			self.Code,
 			&self.Message,
 			&[

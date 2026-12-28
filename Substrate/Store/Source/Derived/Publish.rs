@@ -10,7 +10,11 @@
 //!   the write lock while encoding.
 //! - Rows are stored as `Codec::Encode` bytes; no JSON value is written for row
 //!   data. The metadata rows follow the store's existing JSON metadata
-//!   convention (`Schema`, `Scope: "global"`, `Digest`, `Rows`, `Provenance`).
+//!   convention (`Schema`, `Scope: "global"`, `Digest`, `DigestAlgorithm`,
+//!   `Rows`, `Provenance`).
+//! - Every row MUST validate against its kind's declared schema
+//!   (`Derived::Schema::Validate`) before it is encoded; an undeclared column
+//!   or a wrong value shape is refused without opening the transaction.
 //!
 //! ## Limits
 //!
@@ -46,6 +50,8 @@ pub(super) fn Write(
 		let mut Encoded:Vec<(String, Vec<u8>)> = Vec::with_capacity(Rows.len());
 
 		for Row in Rows {
+			Schema::Validate::Fn(Row)?;
+
 			if !Seen.insert(Row.Key.as_str()) {
 				return Err(format!(
 					"duplicate key `{}` in derived kind `{}`: a kind table holds one row per key",
@@ -86,7 +92,7 @@ pub(super) fn Write(
 			}
 		}
 
-		let Digest = Operational::Seal::Digest_Rows::Fn(Encoded.clone());
+		let Digest = Digest::Rows(Encoded);
 
 		let mut Provenance:BBTreeSet<&str> = BBTreeSet::new();
 
@@ -97,6 +103,7 @@ pub(super) fn Write(
 
 		let Metadata = serde_json::json!({
 			"Digest": Digest,
+			"DigestAlgorithm": Digest::Algorithm,
 			"Provenance": Provenance.into_iter().collect::<Vec<_>>().join(","),
 			"Rows": Encoded.len(),
 			"Schema": Kind.Schema(),
@@ -145,4 +152,4 @@ use std::path::Path;
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use redb::ReadableTable;
 
-use super::{Codec, Kind, Row};
+use super::{Codec, Digest, Kind, Row, Schema};

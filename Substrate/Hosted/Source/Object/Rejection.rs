@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Rejection`: every refused ownership operation: `Duplicate` (a second
-//!   registration for an owned object or a different-owner upsert),
-//!   `Not_Owner` (an update, DOM attach or disposal by a non-owner), `Unknown`
-//!   (an operation on an unregistered object), `Invalid_Key`, `Invalid_Owner`,
+//!   registration for an owned object or a different-owner upsert), `Not_Owner`
+//!   (an update, DOM attach or disposal by a non-owner), `Unknown` (an
+//!   operation on an unregistered object), `Invalid_Key`, `Invalid_Owner`,
 //!   `Dom_Conflict` (a DOM handle already associated with another object) and
 //!   `Invalid_Dom` (empty or malformed handle text).
 //! - `Code()` maps every refusal to an existing `Hosted::ErrorTaxonomy` code:
@@ -131,30 +131,32 @@ impl Display for Rejection {
 				Id,
 				Existing_Owner,
 				Attempting_Owner,
-			} => write!(
-				Output,
-				"duplicate ownership registration for {Family}:{Id}: owned by {Existing_Owner}, attempted by {Attempting_Owner}"
-			),
+			} => {
+				write!(
+					Output,
+					"duplicate ownership registration for {Family}:{Id}: owned by {Existing_Owner}, attempted by {Attempting_Owner}"
+				)
+			},
 
 			Self::Not_Owner {
 				Family,
 				Id,
 				Existing_Owner,
 				Attempting_Owner,
-			} => write!(
-				Output,
-				"ownership violation for {Family}:{Id}: owned by {Existing_Owner}, attempted by {Attempting_Owner}"
-			),
+			} => {
+				write!(
+					Output,
+					"ownership violation for {Family}:{Id}: owned by {Existing_Owner}, attempted by {Attempting_Owner}"
+				)
+			},
 
 			Self::Unknown { Family, Id } => {
 				write!(Output, "unregistered object {Family}:{Id}")
 			},
 
-			Self::Invalid_Key {
-				Family,
-				Id,
-				Reason,
-			} => write!(Output, "invalid object key {Family}:{Id}: {Reason}"),
+			Self::Invalid_Key { Family, Id, Reason } => {
+				write!(Output, "invalid object key {Family}:{Id}: {Reason}")
+			},
 
 			Self::Invalid_Owner { Owner } => {
 				write!(Output, "invalid owner {Owner}")
@@ -166,10 +168,12 @@ impl Display for Rejection {
 				Existing_Id,
 				Attempting_Family,
 				Attempting_Id,
-			} => write!(
-				Output,
-				"DOM handle {Handle} is already owned by {Existing_Family}:{Existing_Id}, attempted by {Attempting_Family}:{Attempting_Id}"
-			),
+			} => {
+				write!(
+					Output,
+					"DOM handle {Handle} is already owned by {Existing_Family}:{Existing_Id}, attempted by {Attempting_Family}:{Attempting_Id}"
+				)
+			},
 
 			Self::Invalid_Dom { Handle, Reason } => {
 				write!(Output, "invalid DOM handle {Handle}: {Reason}")
