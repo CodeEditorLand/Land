@@ -52,7 +52,9 @@
 //!   source-language classification is a different policy and stays with its
 //!   owner as explicit override rows only.
 //! - `Backoff` owns pure exponential backoff arithmetic (`Exponential`,
-//!   `Millis`): bounded doubling with saturating overflow, no clock or sleep.
+//!   `Millis`) and the typed operation-class retry/budget ledger (`Policy`):
+//!   bounded doubling with saturating overflow, nested retry clamping and no
+//!   clock or sleep.
 //! - `Cache` owns the shared content-addressed skip-cache mechanics (`Limits`,
 //!   `Lock`, `Enabled`, `Clean`, `Collect_Sources`, `Valid_Path`,
 //!   `Sweep_Temps`): env-bounded limits, token-checked advisory lock, lexical
@@ -118,9 +120,15 @@
 //! - `Poison` owns recovering a guard from a poisoned standard mutex/rwlock
 //!   (`Recover`), so one panicking holder cannot cascade into every later
 //!   acquisition.
+//! - `Diagnostic` owns the structured diagnostic primitive shared with
+//!   `Element/Common/TypeScript/Function/RecordDiagnostic.ts`: stable `Code`
+//!   registry, `Severity`, `Correlation` IDs, `Registry` with bounded counters
+//!   and recent records, and canonical `Render_JSON` / `Render_Text` output.
 //! - `Platform` owns compile-time target identity and host primitives (`OS`,
 //!   `Arch`, `Is_Windows`, `Is_MacOS`, `Is_Linux`, `Path_List_Separator`,
-//!   `Exe_Suffix`) so platform policy is read from one place.
+//!   `Exe_Suffix`) and the runtime compatibility helpers (`Path_Key`,
+//!   `Retry_Lock`, `Replace`, `Release_Directory`, `Resolve_Alias`) so
+//!   platform policy is read from one place.
 //! - `Time` owns wall-clock epoch readings (`Now_Seconds`, `Now_Millis`,
 //!   `Now_Micros`, `Now_Nanos`, `Unix_Millis`, `Unix_Nanos`) with one pre-epoch
 //!   fallback.
@@ -162,6 +170,8 @@ pub mod Dictionary;
 pub mod Digest;
 
 pub mod Derivation;
+
+pub mod Diagnostic;
 
 #[cfg(not(target_family = "wasm"))]
 pub mod Debounce;

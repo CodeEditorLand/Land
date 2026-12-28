@@ -1,0 +1,597 @@
+{
+	"Schema": "Land.StateAuthority/1",
+	"GeneratedBy": ".config/land/state-authority/Generate.mjs",
+	"DerivedFrom": {
+		"UpstreamServices": "Element/Sky/Model/Services.json",
+		"CocoonOwnershipPolicy": "Element/Cocoon/Source/Protocol/Ownership/MainThreadOwnership.ts",
+		"SkyBridgeDirectory": "Element/Sky/Source/Function/Sky/Bridge"
+	},
+	"Summary": {
+		"Domains": 9,
+		"Deleted": 4,
+		"Gated": 6,
+		"Pending": 2,
+		"ReportOnly": 3,
+		"UpstreamLanguageMethods": 36,
+		"UpstreamDiagnosticsMethods": 2,
+		"UpstreamDecorationMethods": 3
+	},
+	"SourceDigests": {
+		"Element/Cocoon/Source/Protocol/Ownership/MainThreadOwnership.ts": "92088bcb210f0eb239b7174ac0117f3333444b2e641e910a4d6690bd17088439",
+		"Element/Sky/Model/Services.json": "24f2c43322244cfe7ddc4053059ea29c133245a73a37c1127985c6d293985a25",
+		"Element/Sky/Source/Function/Sky/Bridge/Function/InstallSkyBridge.ts": "9c9c8afaa9cb3e4a52745daa2df6aa20ee843e61dd5458e640050823c15a64d8",
+		"Element/Sky/Source/Function/Sky/Bridge/InstallDeadChannelListeners.ts": "2f1d812bf4bae0053b314c8e044d78b3059efeffdd2dffda3c0bb4bea59fc3b5",
+		"Element/Sky/Source/Function/Sky/Bridge/InstallDiagnostics.ts": "ab9113f527f97b4171c829ef414382612a5d5d762668f3b931c73ebf5f19531f",
+		"Element/Sky/Source/Function/Sky/Bridge/InstallInlineCompletions.ts": "c056ba82ac0bff0bcffcb6765a9d3564b241e00aba105a760925bce796b3265c",
+		"Element/Sky/Source/Function/Sky/Bridge/InstallLanguageFeatures.ts": "c245eb568e3c31ccfd22e2577c40e37b425037a67f58a591438ec905bf080a6f",
+		"Element/Sky/Source/Function/Sky/Bridge/InstallProgressTerminalWorkSpace.ts": "46e11d0fee3cda8de2e8f16564000c6f1ab83054458dad6cfa94e05d58e74461",
+		"Element/Sky/Source/Function/Sky/Bridge/InstallSCM.ts": "a97a2493ed1612716ab0fe61cacb5af1bc6dc9022a338b3ef54dbdac6f005eca",
+		"Element/Sky/Source/Function/Sky/Bridge/InstallStatusbar.ts": "ce2f34ec2c7dd169e887a019036a3b863cf102d5699cba255dfa4c25478b5927",
+		"Element/Sky/Source/Function/Sky/Bridge/InstallTasksAndDecorations.ts": "2d60741fbbe491f36fe7e9eae823a48c5ef5aed0fa499ed9d0b8e09c47619cb5",
+		"Element/Wind/Source/IPC/SkyEvent.ts": "60a39d375f579d045b2fc9b0d6515152b7dffae6e8855bab171774fff8649a34"
+	},
+	"Domains": [
+		{
+			"Domain": "statusbar.entries",
+			"Authority": "stock-renderer:MainThreadStatusBar (native RPC)",
+			"Services": [
+				{
+					"BagKey": "Statusbar",
+					"Present": true,
+					"Upstream": {
+						"Table": "services",
+						"ID": "statusbarService",
+						"Symbol": "IStatusbarService",
+						"Module": "vs/workbench/services/statusbar/browser/statusbar.ts",
+						"Line": 15,
+						"SourceSHA256": "4237db95f7c771035d8fac3a37572909423cc18c4c796d1d00b2c97a0c06c9c3"
+					}
+				}
+			],
+			"CocoonOwnership": null,
+			"Projections": [
+				{
+					"Component": "Sky",
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallStatusbar.ts",
+					"Role": "message-only IStatusbarService projection plus no-op entry handlers for the cel:statusbar:* DOM diagnostic relay",
+					"Gate": {
+						"Symbol": "IgnoreOwnedEntry",
+						"Expression": "no-op",
+						"Present": true,
+						"NativeRPC": true
+					}
+				}
+			],
+			"Channels": [
+				"SkyEvent.StatusBarUpdate",
+				"SkyEvent.StatusBarSetEntry",
+				"SkyEvent.StatusBarDispose",
+				"SkyEvent.StatusBarDisposeEntry",
+				"SkyEvent.StatusBarSetMessage",
+				"SkyEvent.StatusBarDisposeMessage"
+			],
+			"DomMirrors": [
+				{
+					"Channel": "SkyEvent.StatusBarUpdate",
+					"DomEvent": null
+				},
+				{
+					"Channel": "SkyEvent.StatusBarSetEntry",
+					"DomEvent": "cel:statusbar:set-entry"
+				},
+				{
+					"Channel": "SkyEvent.StatusBarDispose",
+					"DomEvent": "cel:statusbar:dispose"
+				},
+				{
+					"Channel": "SkyEvent.StatusBarDisposeEntry",
+					"DomEvent": "cel:statusbar:dispose-entry"
+				},
+				{
+					"Channel": "SkyEvent.StatusBarSetMessage",
+					"DomEvent": null
+				},
+				{
+					"Channel": "SkyEvent.StatusBarDisposeMessage",
+					"DomEvent": null
+				}
+			],
+			"RemovedSymbols": [
+				{
+					"Symbol": "StatusbarAccessors",
+					"Absent": true
+				},
+				{
+					"Symbol": "StatusbarGate",
+					"Absent": true
+				},
+				{
+					"Symbol": "ApplyEntry",
+					"Absent": true
+				},
+				{
+					"Symbol": "BuildEntry",
+					"Absent": true
+				},
+				{
+					"Symbol": "NormalizeColor",
+					"Absent": true
+				},
+				{
+					"Symbol": "AlignmentToNumber",
+					"Absent": true
+				},
+				{
+					"Symbol": "SetOrUpdateEntry =",
+					"Absent": true
+				}
+			],
+			"Mirrors": [
+				{
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallStatusbar.ts",
+					"Symbol": "StatusbarAccessors map",
+					"Status": "deleted"
+				},
+				{
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallStatusbar.ts",
+					"Symbol": "StatusbarGate readiness gate",
+					"Status": "deleted"
+				},
+				{
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallStatusbar.ts",
+					"Symbol": "BuildEntry/NormalizeColor/AlignmentToNumber/ApplyEntry/DisposeEntry",
+					"Status": "deleted"
+				},
+				{
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallStatusbar.ts",
+					"Symbol": "SetOrUpdateEntry entry write",
+					"Status": "deleted (explicit no-op)"
+				}
+			]
+		},
+		{
+			"Domain": "scm.repositories",
+			"Authority": "stock-renderer:MainThreadSCM (native RPC)",
+			"Services": [
+				{
+					"BagKey": "SCM",
+					"Present": true,
+					"Upstream": {
+						"Table": "services",
+						"ID": "scm",
+						"Symbol": "ISCMService",
+						"Module": "vs/workbench/contrib/scm/common/scm.ts",
+						"Line": 35,
+						"SourceSHA256": "67498123371d51b49b7dcbab3e0486fd3189184520b6fa78a2594a54d02bada8"
+					}
+				}
+			],
+			"CocoonOwnership": null,
+			"Projections": [
+				{
+					"Component": "Sky",
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallSCM.ts",
+					"Role": "diagnostic cel:scm:* DOM relay only; ISCMService provider registration is disabled",
+					"Gate": {
+						"Symbol": "NativeSCMProviderOwnsRepository",
+						"Expression": "true",
+						"Present": true,
+						"NativeRPC": true
+					}
+				}
+			],
+			"Channels": [
+				"SkyEvent.SCMRegister",
+				"SkyEvent.SCMRegisterGroup",
+				"SkyEvent.SCMUnregister",
+				"SkyEvent.SCMUpdateGroup",
+				"SkyEvent.SCMCommand",
+				"SkyEvent.SCMProviderChanged"
+			],
+			"DomMirrors": [
+				{
+					"Channel": "SkyEvent.SCMRegister",
+					"DomEvent": null
+				},
+				{
+					"Channel": "SkyEvent.SCMRegisterGroup",
+					"DomEvent": null
+				},
+				{
+					"Channel": "SkyEvent.SCMUnregister",
+					"DomEvent": null
+				},
+				{
+					"Channel": "SkyEvent.SCMUpdateGroup",
+					"DomEvent": null
+				},
+				{
+					"Channel": "SkyEvent.SCMCommand",
+					"DomEvent": null
+				},
+				{
+					"Channel": "SkyEvent.SCMProviderChanged",
+					"DomEvent": null
+				}
+			],
+			"Mirrors": [
+				{
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallSCM.ts",
+					"Symbol": "ISCMService.registerSCMProvider shim",
+					"Status": "disabled (NativeSCMProviderOwnsRepository = true; dead body retained)"
+				},
+				{
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallSCM.ts",
+					"Symbol": "SCMShimRegistry/SCMShimByHandle/SCMShimByRepository maps",
+					"Status": "unreachable while gate is true; candidate for later deletion"
+				}
+			]
+		},
+		{
+			"Domain": "scm.quickDiff",
+			"Authority": "stock-renderer:MainThreadQuickDiff (native RPC)",
+			"Services": [
+				{
+					"BagKey": "QuickDiff",
+					"Present": true,
+					"Upstream": {
+						"Table": "services",
+						"ID": "quickDiff",
+						"Symbol": "IQuickDiffService",
+						"Module": "vs/workbench/contrib/scm/common/quickDiff.ts",
+						"Line": 23,
+						"SourceSHA256": "72145b7459dba5639f980136699857ad2f34e5e33ca53816c14effbc14a68cdc"
+					}
+				}
+			],
+			"CocoonOwnership": null,
+			"Projections": [
+				{
+					"Component": "Sky",
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallSCM.ts",
+					"Role": "cel:scm:quickDiff:* DOM relay; IQuickDiffService registration skipped under native RPC",
+					"Gate": {
+						"Symbol": "NativeExtensionHostOwnsQuickDiff",
+						"Expression": "IsNativeExtensionHostRPC()",
+						"Present": true,
+						"NativeRPC": true
+					}
+				}
+			],
+			"Channels": [],
+			"DomMirrors": [],
+			"Mirrors": [
+				{
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallSCM.ts",
+					"Symbol": "IQuickDiffService.addQuickDiffProvider registration (primary/secondary/contributed)",
+					"Status": "gated by NativeExtensionHostOwnsQuickDiff"
+				}
+			]
+		},
+		{
+			"Domain": "diagnostics.markers",
+			"Authority": "stock-renderer:MainThreadDiagnostics for ext-host owners (native RPC); Mountain-native task owners ($) retained",
+			"Services": [
+				{
+					"BagKey": "Markers",
+					"Present": true,
+					"Upstream": {
+						"Table": "services",
+						"ID": "markerService",
+						"Symbol": "IMarkerService",
+						"Module": "vs/platform/markers/common/markers.ts",
+						"Line": 219,
+						"SourceSHA256": "1a9d9aa8de259806acc79be04ad6003deb220619a23ee36e5c11b144940cf859"
+					}
+				}
+			],
+			"CocoonOwnership": {
+				"Source": "Element/Cocoon/Source/Protocol/Ownership/MainThreadOwnership.ts",
+				"Set": "StockRendererDiagnosticsMethods",
+				"Methods": 2,
+				"MethodNames": [
+					"changeMany",
+					"clear"
+				],
+				"Present": true
+			},
+			"Projections": [
+				{
+					"Component": "Sky",
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallDiagnostics.ts",
+					"Role": "Mountain-origin IMarkerService projection; ext-host-shaped owners skipped under native RPC; $-prefixed task owners still mirrored",
+					"Gate": {
+						"Symbol": "NativeExtensionHostOwnsDiagnostics",
+						"Expression": "IsNativeExtensionHostRPC()",
+						"Present": true,
+						"NativeRPC": true
+					},
+					"TaskOwnerPredicate": "(Owner: string): boolean => Owner.startsWith(\"$\")"
+				}
+			],
+			"Channels": [
+				"SkyEvent.DiagnosticsChanged"
+			],
+			"DomMirrors": [
+				{
+					"Channel": "SkyEvent.DiagnosticsChanged",
+					"DomEvent": "cel:diagnostics:changed"
+				}
+			],
+			"Mirrors": [
+				{
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallDiagnostics.ts",
+					"Symbol": "Markers.changeOne mirror for ext-host owners",
+					"Status": "disabled when NativeExtensionHostOwnsDiagnostics and owner is not $-prefixed"
+				}
+			]
+		},
+		{
+			"Domain": "decorations.providers",
+			"Authority": "stock-renderer:MainThreadDecorations (native RPC)",
+			"Services": [
+				{
+					"BagKey": "Decorations",
+					"Present": true,
+					"Upstream": {
+						"Table": "services",
+						"ID": "IFileDecorationsService",
+						"Symbol": "IDecorationsService",
+						"Module": "vs/workbench/services/decorations/common/decorations.ts",
+						"Line": 14,
+						"SourceSHA256": "1e4e724e7ac87a549c6d1a6b3e0d36a202faa7360551f5d9728ff12cdb4f34fb"
+					}
+				}
+			],
+			"CocoonOwnership": {
+				"Source": "Element/Cocoon/Source/Protocol/Ownership/MainThreadOwnership.ts",
+				"Set": "StockRendererDecorationsMethods",
+				"Methods": 3,
+				"MethodNames": [
+					"registerDecorationProvider",
+					"unregisterDecorationProvider",
+					"onDidChange"
+				],
+				"Present": true
+			},
+			"Projections": [
+				{
+					"Component": "Sky",
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallTasksAndDecorations.ts",
+					"Role": "task/decoration/output DOM relays; IDecorationsService provider registration skipped under native RPC",
+					"Gate": {
+						"Symbol": "NativeExtensionHostOwnsDecorations",
+						"Expression": "IsNativeExtensionHostRPC()",
+						"Present": true,
+						"NativeRPC": true
+					}
+				}
+			],
+			"Channels": [],
+			"DomMirrors": [],
+			"Mirrors": [
+				{
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallTasksAndDecorations.ts",
+					"Symbol": "IDecorationsService.registerDecorationsProvider provider",
+					"Status": "gated by NativeExtensionHostOwnsDecorations (yielded by earlier Sky lane)"
+				}
+			]
+		},
+		{
+			"Domain": "language.providers",
+			"Authority": "stock-renderer:MainThreadLanguageFeatures (native RPC)",
+			"Services": [
+				{
+					"BagKey": "LanguageFeatures",
+					"Present": true,
+					"Upstream": {
+						"Table": "services",
+						"ID": "ILanguageFeaturesService",
+						"Symbol": "ILanguageFeaturesService",
+						"Module": "vs/editor/common/services/languageFeatures.ts",
+						"Line": 10,
+						"SourceSHA256": "5844acc736bedea1258aa19a8a45636f80a075c824d61fa3fccc6d2dc03bc4c0"
+					}
+				}
+			],
+			"CocoonOwnership": {
+				"Source": "Element/Cocoon/Source/Protocol/Ownership/MainThreadOwnership.ts",
+				"Set": "StockRendererLanguageMethods",
+				"Methods": 36,
+				"MethodNames": [
+					"registerDocumentSymbolProvider",
+					"registerStructuralDiffProvider",
+					"registerCodeLensSupport",
+					"registerDefinitionSupport",
+					"registerDeclarationSupport",
+					"registerImplementationSupport",
+					"registerTypeDefinitionSupport",
+					"registerHoverProvider",
+					"registerEvaluatableExpressionProvider",
+					"registerInlineValuesProvider",
+					"registerDocumentHighlightProvider",
+					"registerMultiDocumentHighlightProvider",
+					"registerLinkedEditingRangeProvider",
+					"registerReferenceSupport",
+					"registerCodeActionSupport",
+					"registerPasteEditProvider",
+					"registerDocumentFormattingSupport",
+					"registerRangeFormattingSupport",
+					"registerOnTypeFormattingSupport",
+					"registerNavigateTypeSupport",
+					"registerRenameSupport",
+					"registerNewSymbolNamesProvider",
+					"registerDocumentSemanticTokensProvider",
+					"registerDocumentRangeSemanticTokensProvider",
+					"registerCompletionsProvider",
+					"registerInlineCompletionsSupport",
+					"registerSignatureHelpProvider",
+					"registerInlayHintsProvider",
+					"registerDocumentLinkProvider",
+					"registerDocumentColorProvider",
+					"registerFoldingRangeProvider",
+					"registerSelectionRangeProvider",
+					"registerCallHierarchyProvider",
+					"registerTypeHierarchyProvider",
+					"registerDocumentOnDropEditProvider",
+					"unregister"
+				],
+				"Present": true
+			},
+			"Projections": [
+				{
+					"Component": "Sky",
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallLanguageFeatures.ts",
+					"Role": "wildcard Monaco language-feature providers; no native-ownership gate yet",
+					"Gate": {
+						"Symbol": "NativeExtensionHostOwnsLanguageFeatures",
+						"Expression": null,
+						"Present": false,
+						"NativeRPC": false
+					}
+				},
+				{
+					"Component": "Sky",
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallInlineCompletions.ts",
+					"Role": "wildcard inline-completions provider; no native-ownership gate yet",
+					"Gate": {
+						"Symbol": "NativeExtensionHostOwnsInlineCompletions",
+						"Expression": null,
+						"Present": false,
+						"NativeRPC": false
+					}
+				}
+			],
+			"Channels": [],
+			"DomMirrors": [],
+			"InstallSites": [
+				{
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallLanguageFeatures.ts",
+					"Symbol": "InstallLanguageFeatures",
+					"NativeGatePresent": false
+				},
+				{
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallInlineCompletions.ts",
+					"Symbol": "InstallInlineCompletions",
+					"NativeGatePresent": false
+				}
+			],
+			"Mirrors": [
+				{
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallLanguageFeatures.ts",
+					"Symbol": "wildcard ILanguageFeaturesService provider registrations",
+					"Status": "pending native-RPC gate"
+				},
+				{
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallInlineCompletions.ts",
+					"Symbol": "wildcard inline-completions provider registration",
+					"Status": "pending native-RPC gate"
+				}
+			]
+		},
+		{
+			"Domain": "terminal.state",
+			"Authority": "stock-renderer:MainThreadTerminalService (native RPC)",
+			"Services": [
+				{
+					"BagKey": "Terminal",
+					"Present": true,
+					"Upstream": {
+						"Table": "services",
+						"ID": "terminalService",
+						"Symbol": "ITerminalService",
+						"Module": "vs/workbench/contrib/terminal/browser/terminal.ts",
+						"Line": 40,
+						"SourceSHA256": "5a368b4e1e5448142ae2b93afc0dbf56aaf0de23c22e96348bbb79dade329af2"
+					}
+				}
+			],
+			"CocoonOwnership": null,
+			"Projections": [
+				{
+					"Component": "Sky",
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallProgressTerminalWorkSpace.ts",
+					"Role": "DOM terminal relays; ext-host terminal ownership yielded to stock terminal bridge",
+					"Gate": {
+						"Symbol": "NativeTerminalStockOwnsExtHost",
+						"Expression": "true",
+						"Present": true,
+						"NativeRPC": true
+					}
+				}
+			],
+			"Channels": [],
+			"DomMirrors": [],
+			"Mirrors": [
+				{
+					"Path": "Element/Sky/Source/Function/Sky/Bridge/InstallProgressTerminalWorkSpace.ts",
+					"Symbol": "ext-host terminal state mirror",
+					"Status": "gated by NativeTerminalStockOwnsExtHost (yielded by earlier Sky lane)"
+				}
+			]
+		},
+		{
+			"Domain": "configuration.caches",
+			"Authority": "stock-renderer:ConfigurationService read model plus Mountain configuration store for process-side consumers",
+			"Services": [
+				{
+					"BagKey": "Configuration",
+					"Present": true,
+					"Upstream": {
+						"Table": "services",
+						"ID": "configurationService",
+						"Symbol": "IConfigurationService",
+						"Module": "vs/platform/configuration/common/configuration.ts",
+						"Line": 15,
+						"SourceSHA256": "d4697b2d545924bc8d285f4ace61673dcad9d2e727230e7eb29b03ebaba4d5cc"
+					}
+				}
+			],
+			"CocoonOwnership": null,
+			"Projections": [],
+			"Channels": [],
+			"DomMirrors": [],
+			"Mirrors": [
+				{
+					"Path": "Element/Mountain/Configuration",
+					"Symbol": "Mountain configuration cache/store",
+					"Status": "report-only: no Sky gate; ownership split is by consumer (renderer read model vs process host)"
+				}
+			]
+		},
+		{
+			"Domain": "extension.registries",
+			"Authority": "cocoon:Context.ExtensionRegistry for extension contributions; stock renderer ExtensionService/ExtensionGalleryService read model; Mountain registry for native command dispatch",
+			"Services": [
+				{
+					"BagKey": "Extension",
+					"Present": true,
+					"Upstream": {
+						"Table": "services",
+						"ID": "extensionService",
+						"Symbol": "IExtensionService",
+						"Module": "vs/workbench/services/extensions/common/extensions.ts",
+						"Line": 39,
+						"SourceSHA256": "c71ed7d001729f3973c201363fe8469f520f65884ef5342b824dee2d9195161e"
+					}
+				}
+			],
+			"CocoonOwnership": null,
+			"Projections": [],
+			"Channels": [],
+			"DomMirrors": [],
+			"Mirrors": [
+				{
+					"Path": "Element/Cocoon",
+					"Symbol": "Context.ExtensionRegistry",
+					"Status": "report-only: authoritative for ext-host contributions; Mountain and renderer registries are read models"
+				},
+				{
+					"Path": "Element/Mountain",
+					"Symbol": "extension registry/cache",
+					"Status": "report-only: native command dispatch projection"
+				}
+			]
+		}
+	]
+}

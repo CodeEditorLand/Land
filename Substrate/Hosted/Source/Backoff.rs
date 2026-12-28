@@ -12,12 +12,17 @@
 //!
 //! ## Limits
 //!
-//! - Pure delay arithmetic only: no clock, no sleep, no retry budget and no
-//!   jitter. Callers own when to wait and how to randomise; scheduling stays
-//!   with `Reactor`/`Reactive`.
+//! - `Policy` owns the named operation-class budgets, retry ledger and
+//!   nested-call guard over this arithmetic; it is also pure and takes
+//!   caller-supplied monotonic milliseconds.
+//! - Pure delay arithmetic and policy ledger only: no clock, no sleep, no
+//!   jitter and no future polling. Callers own timers, cancellation select and
+//!   scheduling through `Reactor`/`Reactive`.
 //! - The exponent is capped at 30 so the factor always fits `u32`; a caller
 //!   whose `Maximum` exceeds `Base * 2^30` cannot ask for a larger step.
 
 pub mod Exponential;
 
 pub mod Millis;
+
+pub mod Policy;

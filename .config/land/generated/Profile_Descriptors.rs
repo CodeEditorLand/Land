@@ -66,7 +66,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"rustonly",
 		Route_Features:&["RouteWindow", "RouteIPC", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-browser-bundled",
@@ -132,7 +132,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"bundled",
 		Route_Features:&["RouteWindow", "RouteIPC", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-bundled-all",
@@ -154,7 +154,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"bundled",
 		Route_Features:&["RouteWindow", "RouteIPC", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-bundled-all-reactor",
@@ -176,7 +176,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&["RouteWindow", "RouteIPC", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-bundled-reactor",
@@ -198,7 +198,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&["RouteWindow", "RouteIPC", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-electron",
@@ -220,7 +220,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"full",
 		Route_Features:&[],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-electron-bundled",
@@ -242,7 +242,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"full",
 		Route_Features:&[],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-electron-bundled-reactor",
@@ -264,7 +264,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&[],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-electron-reactor",
@@ -286,7 +286,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&[],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-embedded",
@@ -308,7 +308,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"embedded",
 		Route_Features:&["RouteWindow", "RouteEmbedded", "RouteIPC", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-embedded-reactor",
@@ -330,7 +330,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&["RouteWindow", "RouteEmbedded", "RouteIPC", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-grove",
@@ -352,7 +352,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"rustonly",
 		Route_Features:&["RouteWindow", "RouteIPC"],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-grove-reactor",
@@ -374,7 +374,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&["RouteWindow", "RouteIPC"],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-grove-web",
@@ -484,7 +484,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"bundled",
 		Route_Features:&["RouteWindow", "RouteIPC", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-ipc-reactor",
@@ -506,7 +506,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&["RouteWindow", "RouteIPC", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-minimal",
@@ -528,7 +528,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"embedded",
 		Route_Features:&["RouteWindow", "RouteEmbedded", "RouteIPC"],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-minimal-reactor",
@@ -550,7 +550,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&["RouteWindow", "RouteEmbedded", "RouteIPC"],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-mountain",
@@ -572,7 +572,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"rustonly",
 		Route_Features:&["RouteWindow", "RouteIPC", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-mountain-reactor",
@@ -594,7 +594,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&["RouteWindow", "RouteIPC", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-reactor",
@@ -616,7 +616,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&["RouteWindow", "RouteIPC", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-remote",
@@ -638,7 +638,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"rustonly",
 		Route_Features:&["RouteWindow"],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-remote-reactor",
@@ -660,7 +660,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&["RouteWindow"],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-server",
@@ -682,7 +682,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"rustonly",
 		Route_Features:&["RouteServer", "RouteWindow"],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-server-node",
@@ -748,7 +748,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&["RouteServer", "RouteWindow"],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-sessions-bundled",
@@ -770,7 +770,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"bundled",
 		Route_Features:&["RouteWindow", "RouteIPC", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-sessions-bundled-reactor",
@@ -792,7 +792,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&["RouteWindow", "RouteIPC", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-sidecar",
@@ -814,7 +814,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"rustonly",
 		Route_Features:&["RouteWindow", "RouteIPC", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-sidecar-reactor",
@@ -836,7 +836,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&["RouteWindow", "RouteIPC", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-sky",
@@ -858,7 +858,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"rustonly",
 		Route_Features:&["RouteWindow", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-sky-reactor",
@@ -880,7 +880,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&["RouteWindow", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-static",
@@ -902,7 +902,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"rustonly",
 		Route_Features:&["RouteWindow", "RouteIPC"],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-static-reactor",
@@ -924,7 +924,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&["RouteWindow", "RouteIPC"],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-vine-grpc",
@@ -946,7 +946,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"rustonly",
 		Route_Features:&["RouteWindow", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-vine-grpc-reactor",
@@ -968,7 +968,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&["RouteWindow", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-vine-grpc-web",
@@ -990,7 +990,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"rustonly",
 		Route_Features:&["RouteWindow", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-vine-grpc-web-reactor",
@@ -1012,7 +1012,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&["RouteWindow", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-workbench-bundled",
@@ -1034,7 +1034,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"bundled",
 		Route_Features:&["RouteWindow", "RouteIPC", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-workbench-bundled-reactor",
@@ -1056,7 +1056,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&["RouteWindow", "RouteIPC", "RouteCocoon"],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-worker",
@@ -1078,7 +1078,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"rustonly",
 		Route_Features:&["RouteWindow", "RouteIPC"],
 		DevLog:true,
-		Features:&["FeatureCore", "DevLog"],
+		Features:&["FeatureCore", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"debug-worker-reactor",
@@ -1100,7 +1100,7 @@ pub(crate) const Const:[super::Descriptor; 96] = [
 		Icon:"reactor",
 		Route_Features:&["RouteWindow", "RouteIPC"],
 		DevLog:true,
-		Features:&["FeatureCore", "ReactorBackend", "DevLog"],
+		Features:&["FeatureCore", "ReactorBackend", "DebugREPL", "DevLog"],
 	},
 	super::Descriptor {
 		Name:"oxc-bundle",

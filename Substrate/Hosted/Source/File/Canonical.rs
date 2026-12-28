@@ -4,6 +4,11 @@
 //!
 //! - `Fn(<Path>) -> PathBuf`: canonicalises, falling back to `<Path>` itself
 //!   when it cannot.
+//! - `Resolve(<Path>) -> io::Result<PathBuf>`: canonicalises and simplifies a
+//!   safe Windows verbatim disk prefix, propagating the OS error when the path
+//!   cannot be resolved.
+//! - `Simplify(<PathBuf>) -> PathBuf`: simplifies a safe Windows verbatim disk
+//!   prefix on an already-canonical path without touching the filesystem.
 //! - `MUST` hide a canonicalisation failure behind the original path
 //!   (mechanism: `match` in `Fn`).
 //! - `MUST` return a Windows canonical path without the `\\?\` verbatim disk
@@ -38,11 +43,22 @@ mod Wide;
 
 /// Canonicalises `Path`, falling back to the path itself when it cannot.
 pub fn Fn(Path:&Path) -> PathBuf {
-	match std::fs::canonicalize(Path) {
-		Ok(At) => Simplified::Fn(At),
+	match Resolve(Path) {
+		Ok(At) => At,
 
 		Err(_) => Path.to_path_buf(),
 	}
+}
+
+/// Canonicalises `Path` and simplifies a safe Windows verbatim disk prefix,
+/// returning the OS error when the path cannot be resolved.
+pub fn Resolve(Path:&Path) -> std::io::Result<PathBuf> {
+	std::fs::canonicalize(Path).map(Simplified::Fn)
+}
+
+/// Simplifies a safe Windows verbatim disk prefix on an already-canonical path.
+pub fn Simplify(Path:PathBuf) -> PathBuf {
+	Simplified::Fn(Path)
 }
 
 use std::path::{Path, PathBuf};

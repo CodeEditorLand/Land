@@ -10,12 +10,29 @@
 //!   compile-time booleans for the target OS.
 //! - `Path_List_Separator::Const` MUST be `;` on Windows and `:` elsewhere;
 //!   `Exe_Suffix::Const` MUST be `.exe` on Windows and empty elsewhere.
+//! - `Path_Key::{Fn, Same}`: one canonical comparison key for local paths
+//!   (real path for existing paths, longest existing ancestor for missing
+//!   paths, `/` separators, no Windows verbatim prefix, target case folding).
+//! - `Retry_Lock::{Fn, Write, Rename, Is_Transient, Policy}`: bounded,
+//!   deterministic retry for transient sharing/mapping/busy filesystem locks
+//!   (`Default`: 13 attempts, 25 ms initial, 200 ms maximum).
+//! - `Replace::{Fn, Write}`: atomic replace through a sibling temporary file
+//!   with the bounded lock retry on write and rename.
+//! - `Release_Directory::{Read, Release, Remove}`: close a directory listing
+//!   handle before removal, move the process current directory out of a tree
+//!   being removed, and remove a tree under the bounded lock retry.
+//! - `Resolve_Alias::{Fn, Same}`: OS real-path resolution for existing paths
+//!   (junctions, symlinks, short names, drive-letter casing) with a safe
+//!   Windows verbatim prefix simplification.
 //!
 //! ## Limits
 //!
 //! - No runtime OS probing: every value is fixed by the build target.
 //! - Product naming schemes (update asset names, Node triples, VS Code target
 //!   platforms) stay with their owners and derive from these constants.
+//! - The runtime compatibility helpers are synchronous and filesystem-local;
+//!   they do not replace `File::Transaction` rollback journals or the redb
+//!   store lock retry in `Tabular::Storage::Open::Lock::Retry`.
 
 pub mod OS;
 
@@ -30,3 +47,13 @@ pub mod Is_Linux;
 pub mod Path_List_Separator;
 
 pub mod Exe_Suffix;
+
+pub mod Path_Key;
+
+pub mod Retry_Lock;
+
+pub mod Replace;
+
+pub mod Release_Directory;
+
+pub mod Resolve_Alias;

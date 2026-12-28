@@ -105,3 +105,11 @@ path = "Test/Process.rs"
 [[test]]
 name = "Debounce"
 path = "Test/Debounce.rs"
+
+[[test]]
+name = "Platform"
+path = "Test/Platform.rs"
+
+[[test]]
+name = "Policy"
+path = "Test/Policy.rs"
