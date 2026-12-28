@@ -4,6 +4,8 @@
 
 Domain `Maintain.FeatureConformance`, version `feature-conformance/1`, digest `17ae2bd2a5f5ab940ca7c05a45e996345112a428bebd5beb3885352f0debf8ec`.
 
+> Classification note: `Electron` is the legacy Electron-compat shim flavor on Tauri. The four Electron-labeled profiles are Tauri-built Mountain packages; Wind installs Electron globals over Tauri, Rest polyfills `ipcRenderer`/`process`, and Sky's Electron layout uses Tauri events. No profile runs Electron.
+
 ## Summary
 
 | Measure | Count |

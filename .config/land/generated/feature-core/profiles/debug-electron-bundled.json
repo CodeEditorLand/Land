@@ -7,6 +7,7 @@
   "Workbench": "Desktop",
   "ExtensionHost": "ServerNode",
   "Transport": "ElectronIPC",
+  "Classification": "legacy Electron-compat shim on Tauri: Tauri-built Mountain package with Electron-shaped shims (Wind installs Electron globals over Tauri, Rest polyfills ipcRenderer/process, Sky Electron layout uses Tauri events); no Electron runtime is used",
   "Reactor": false,
   "CargoProfile": "dev",
   "CargoFeatures": [

@@ -12032,7 +12032,7 @@
       "keybindings": 221,
       "menus": 608,
       "mined": 2281,
-      "packages": 0,
+      "packages": 61,
       "proxies": 170,
       "services": 817,
       "statefamilies": 350,
@@ -12125,10 +12125,6 @@
   ],
   "Gaps": [
     {
-      "ID": "optional-fact-absent:packages",
-      "Detail": "`packages.json` is not emitted by plain `Rest Fact` (only `Rest Service Server Fact`); recorded count 0 with no fabricated rows"
-    },
-    {
       "ID": "opt-in-features-unselected",
       "Detail": "12 declared feature(s) are compiled only when an explicit `--features`/CargoFeatures opt-in names them; no generated profile selects them: Debug(14 cfg), DebugREPL(8 cfg), ResearchPreview(10 cfg), PluginFS(2 cfg), MistDNS(11 cfg), MistWebSocket(3 cfg), TauriProfileACL(14 cfg), trace(7 cfg), cocoon(3 cfg), grove(3 cfg), Telemetry(54 cfg), Test(1 cfg)"
     },
@@ -12147,7 +12143,7 @@
     "FeaturesSelected": 56,
     "FeaturesOptIn": 12,
     "Capabilities": 33,
-    "KnowledgeRows": 9006
+    "KnowledgeRows": 9067
   },
-  "Digest": "2eaf6da64cf4fcfa4f6170fbb8fd7b4b5538e5041bd08de58018dbb5d458c738"
+  "Digest": "433647f612a345a85684bb92a3c5fd04ef1482b800e167f821684bd590d85e15"
 }

@@ -302,6 +302,12 @@ pub mod Marker {
 	/// `Payload/MacTitlebarOffset.ts` program.
 	pub const Payload_Mac_Titlebar:&str = "__LAND_MAC_TITLEBAR_OFFSET__";
 
+	/// The `TitlebarIcon` payload marker.
+	///
+	/// Used by: Rest (`Rewrite::Shapes::Payload`), the
+	/// `Payload/TitlebarIcon.ts` program.
+	pub const Payload_Titlebar_Icon:&str = "__LAND_TITLEBAR_ICON__";
+
 	/// The `PartZIndex` payload marker.
 	///
 	/// Used by: Rest (`Rewrite::Shapes::Payload`), the `Payload/PartZIndex.ts`

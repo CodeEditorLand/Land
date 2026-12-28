@@ -4,8 +4,8 @@
   "Domain": "Maintain.FeatureCore",
   "Generator": "Maintain FeatureCore",
   "Version": "feature-core/1",
-  "Input": "f2a464a25fa7eedc0609030d0ef93271f47d9c65f9c331603fd4a7a3ca8d55e0",
-  "Key": "f2a464a25fa7eedc0609030d0ef93271f47d9c65f9c331603fd4a7a3ca8d55e0",
+  "Input": "947d318dd62c15c4da1b1d9f13d3d65e24b11d024f5e78a121b51aaad868ce44",
+  "Key": "947d318dd62c15c4da1b1d9f13d3d65e24b11d024f5e78a121b51aaad868ce44",
   "Dependencies": [],
   "Stages": [],
   "Inputs": [
@@ -36,8 +36,8 @@
     {
       "Path": "Element/Rest/Cargo.toml",
       "Kind": "File",
-      "SHA256": "0e24443c477737844330248b9ac371b7105b298b674532ccd248b48fc99d7398",
-      "Bytes": 7641
+      "SHA256": "fb5a79f6f2ea35ea569e3373a95deff6174f1787597128a10a302fde5e8f2c42",
+      "Bytes": 7699
     },
     {
       "Path": "Element/Maintain/Cargo.toml",
@@ -636,38 +636,38 @@
     {
       "Path": "Element/Maintain/Configuration/Source/FeatureCore/Derive.rs",
       "Kind": "File",
-      "SHA256": "008aa5252ee62aff97ff76c68dd77470060bc678101d79c791e1dd3b908dce93",
-      "Bytes": 6655
+      "SHA256": "a28f3a81415cf25f583b227a46eb8cf6d45dea1020d5c74984ab136900c9cf84",
+      "Bytes": 6722
     },
     {
       "Path": "Element/Maintain/Configuration/Source/FeatureCore/Model.rs",
       "Kind": "File",
-      "SHA256": "8d12168541ff0154e5908221f80bb48a44d47b3b2a8f0ebe825e110f095149a8",
-      "Bytes": 18128
+      "SHA256": "7ee0023e24ab70191ef4e4dd5da31ae4a8891e6af9416f4312458af3cf634cfe",
+      "Bytes": 20485
     },
     {
       "Path": "Element/Maintain/Configuration/Source/FeatureCore/Registry.rs",
       "Kind": "File",
-      "SHA256": "490ed28a237f63daf63ad3814111c5c4a11fbc4416c7e5369fab996108d94619",
-      "Bytes": 43622
+      "SHA256": "f688a9dcb0c26233e2dd49697ef12a083215d5066dd3f733c15f3f60caef30af",
+      "Bytes": 44202
     },
     {
       "Path": "Element/Maintain/Configuration/Source/FeatureCore/Render.rs",
       "Kind": "File",
-      "SHA256": "8e9b89f6d7aadf0af3d07749a5ee35ec527c8a56e8eba03d244f774c472f6020",
-      "Bytes": 17177
+      "SHA256": "b6ec30dcfdedab0e5492e56060df13d5f5fcc5e3390118bfbae9c894aa39b00c",
+      "Bytes": 17488
     },
     {
       "Path": "Element/Maintain/Configuration/Source/FeatureCore/Resolve.rs",
       "Kind": "File",
-      "SHA256": "d3f5bab0fa2c0c7ee99eecf976d5b870dda764426cb0611c8b0c593199650813",
-      "Bytes": 10710
+      "SHA256": "8d7ce7bf50cba7ac4d11c688ae64b28fd3788b5ff8d1ef4a984c8830250ef7a0",
+      "Bytes": 11192
     },
     {
       "Path": "Element/Maintain/Configuration/Source/FeatureCore/Tests.rs",
       "Kind": "File",
-      "SHA256": "a8a95b65470831e131f3c00afba67dc991f6d67f2f70982e4c14638879d9d3ca",
-      "Bytes": 7988
+      "SHA256": "27f057ccb0c7adb813b5356f8fc15f349f1fb481ef6828041d7c26f47819dbfa",
+      "Bytes": 8020
     },
     {
       "Path": "Element/Maintain/Configuration/Source/FeatureCore/Validate.rs",
@@ -680,22 +680,22 @@
     {
       "Path": ".config/land/generated/feature-core/FeatureCore.json",
       "Kind": "File",
-      "SHA256": "403714a30537dbd2204c5e0355388d195c928bc6ccc7a6473475796460ab1ecf",
-      "Bytes": 4097579,
+      "SHA256": "4983accbdd261c332d62beca8c0fc144725cf8f79e63b30d0e4a01aebd87a9ff",
+      "Bytes": 4101598,
       "Policy": "CheckedIn"
     },
     {
       "Path": "Element/Mountain/Configuration/Generated/FeatureCore/Manifest.rs",
       "Kind": "File",
-      "SHA256": "9ed395b60e5c9cc51bd496c750ab61de4ab275ee4bf588ad590fcbc64fd9c79a",
-      "Bytes": 1421259,
+      "SHA256": "7325c963f7715ee0faa8c980e21e2bb1359c582f0068c21912b4affaa86e0bd4",
+      "Bytes": 1421540,
       "Policy": "CheckedIn"
     },
     {
       "Path": "Element/Sky/Source/Generated/FeatureCore/Defines.ts",
       "Kind": "File",
-      "SHA256": "281a3bffc4d44f4243ac089b22f956c55a48de45e13a3465a5c7b24cf6e7aece",
-      "Bytes": 132892,
+      "SHA256": "4a34796cadca06727f6851f6b960abb6d2c29c3f887c889cdf2b43afa08009c4",
+      "Bytes": 133173,
       "Policy": "CheckedIn"
     }
   ],
@@ -787,6 +787,7 @@
   "Regen": "cargo run -q -p Maintain -- FeatureCore",
   "Policy": "CheckedIn",
   "Metadata": {
+    "Classification": "All 96 profiles are Tauri, Rest or headless builds; Shell=Electron, Workbench=Desktop, Transport=ElectronIPC and Variant=Electron are legacy Electron-compat shim labels on Tauri (Tauri-built Mountain package with Electron-shaped shims); no profile runs Electron",
     "Counts": {
       "Profiles": 96,
       "Features": 83,
@@ -796,7 +797,7 @@
       "NativeStrategies": 75,
       "UpstreamShimStrategies": 39
     },
-    "Digest": "b19e9d93019e5ee413cc63fc51ed49fd7f9a489d4bac5772ab67bc501363e45e",
+    "Digest": "f875e7a4a1572cc5dd4b577453661659d961d6211dc46c3f37aef8df5dacdc4c",
     "Gaps": [
       {
         "ID": "opt-in-features-unselected",

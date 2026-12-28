@@ -7,6 +7,7 @@
   "Workbench": "Sky",
   "ExtensionHost": "CocoonNode",
   "Transport": "TauriIPC",
+  "Classification": "",
   "Reactor": false,
   "CargoProfile": "dev",
   "CargoFeatures": [

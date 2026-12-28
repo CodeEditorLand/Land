@@ -4,8 +4,8 @@
   "Domain": "Maintain::FeatureMatrix",
   "Generator": "Maintain FeatureMatrix",
   "Version": "feature-matrix/1",
-  "Input": "55b346faa367414e0fad3e011c089ffde56913ff45c7a7db20b2ba60de81d2f1",
-  "Key": "55b346faa367414e0fad3e011c089ffde56913ff45c7a7db20b2ba60de81d2f1",
+  "Input": "43ce8c0212776075425ed4f4e01287540be5f6727f005c340448ac055b6bde6f",
+  "Key": "43ce8c0212776075425ed4f4e01287540be5f6727f005c340448ac055b6bde6f",
   "Dependencies": [],
   "Stages": [],
   "Inputs": [
@@ -690,7 +690,7 @@
     {
       "Path": "Element/Rest/Generated/Fact/manifest.json",
       "Kind": "File",
-      "SHA256": "bcbdc610a34b985b8c1ee4b0fe343312dda6c2194cdc5ec3347935bbb6f13e14",
+      "SHA256": "ffc17515dd17009eac16f11f6ea9da17ea7d9b91048b9ba11e09fa6b9d0b80f7",
       "Bytes": 105899
     },
     {
@@ -710,6 +710,12 @@
       "Kind": "File",
       "SHA256": "752253ffb92e1e488b58dba79a590965cba077da78e52141010331f9d412e2ad",
       "Bytes": 411200
+    },
+    {
+      "Path": "Element/Rest/Generated/Fact/packages.json",
+      "Kind": "File",
+      "SHA256": "2a33da4d82444cf6c5df68ae91c914e227c74018420ce5b917376ac091bf1c9b",
+      "Bytes": 7038
     },
     {
       "Path": "Element/Rest/Generated/Fact/promptLocations.json",
@@ -794,19 +800,12 @@
     {
       "Path": ".config/land/generated/feature-matrix/FeatureMatrix.json",
       "Kind": "File",
-      "SHA256": "b2115702bd85fdcf1381afa1e35c915b734b588017caa704b71fd4362f34a21a",
-      "Bytes": 341376,
+      "SHA256": "65350705b27e880efb866603b453b0df049258c996352c2600ec010a8f0a2287",
+      "Bytes": 341173,
       "Policy": "CheckedIn"
     }
   ],
   "Findings": [
-    {
-      "Domain": "Maintain::FeatureMatrix",
-      "Severity": "Note",
-      "Code": "feature-matrix-gap",
-      "Message": "`packages.json` is not emitted by plain `Rest Fact` (only `Rest Service Server Fact`); recorded count 0 with no fabricated rows",
-      "Subject": "optional-fact-absent:packages"
-    },
     {
       "Domain": "Maintain::FeatureMatrix",
       "Severity": "Note",
@@ -905,14 +904,10 @@
       "FeaturesSelected": 56,
       "FeaturesOptIn": 12,
       "Capabilities": 33,
-      "KnowledgeRows": 9006
+      "KnowledgeRows": 9067
     },
-    "Digest": "2eaf6da64cf4fcfa4f6170fbb8fd7b4b5538e5041bd08de58018dbb5d458c738",
+    "Digest": "433647f612a345a85684bb92a3c5fd04ef1482b800e167f821684bd590d85e15",
     "Gaps": [
-      {
-        "ID": "optional-fact-absent:packages",
-        "Detail": "`packages.json` is not emitted by plain `Rest Fact` (only `Rest Service Server Fact`); recorded count 0 with no fabricated rows"
-      },
       {
         "ID": "opt-in-features-unselected",
         "Detail": "12 declared feature(s) are compiled only when an explicit `--features`/CargoFeatures opt-in names them; no generated profile selects them: Debug(14 cfg), DebugREPL(8 cfg), ResearchPreview(10 cfg), PluginFS(2 cfg), MistDNS(11 cfg), MistWebSocket(3 cfg), TauriProfileACL(14 cfg), trace(7 cfg), cocoon(3 cfg), grove(3 cfg), Telemetry(54 cfg), Test(1 cfg)"

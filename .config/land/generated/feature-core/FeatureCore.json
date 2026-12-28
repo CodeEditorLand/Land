@@ -2,6 +2,7 @@
   "Schema": "land.feature-core/1",
   "Version": "feature-core/1",
   "Domain": "Maintain.FeatureCore",
+  "Classification": "All 96 profiles are Tauri, Rest or headless builds; Shell=Electron, Workbench=Desktop, Transport=ElectronIPC and Variant=Electron are legacy Electron-compat shim labels on Tauri (Tauri-built Mountain package with Electron-shaped shims); no profile runs Electron",
   "Features": [
     {
       "ID": "FeatureCore",
@@ -2349,7 +2350,7 @@
         "import.meta.env.TierIPC"
       ],
       "Strategy": "RustNativeHostBoundary",
-      "NonReactor": "Upstream VS Code IPC TypeScript shim over the Tauri/Electron/Wind channel host boundary",
+      "NonReactor": "Upstream VS Code IPC TypeScript shim over the Tauri/Wind channel host boundary; legacy ElectronIPC profiles are Electron-shaped shims over Tauri events, not Electron IPC",
       "Reactor": "ReactorIPC slice at the host boundary; upstream TypeScript shim unchanged",
       "TestHooks": [
         "feature-core-conformance"
@@ -2685,6 +2686,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -3696,6 +3698,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -5060,6 +5063,7 @@
       "Workbench": "Static",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -6080,6 +6084,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "WebWorker",
       "Transport": "WebSocketDirect",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -7100,6 +7105,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "WebWorker",
       "Transport": "WebSocketDirect",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -8482,6 +8488,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -9502,6 +9509,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -10522,6 +10530,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -11895,6 +11904,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -13268,6 +13278,7 @@
       "Workbench": "Desktop",
       "ExtensionHost": "ServerNode",
       "Transport": "ElectronIPC",
+      "Classification": "legacy Electron-compat shim on Tauri: Tauri-built Mountain package with Electron-shaped shims (Wind installs Electron globals over Tauri, Rest polyfills ipcRenderer/process, Sky Electron layout uses Tauri events); no Electron runtime is used",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -14288,6 +14299,7 @@
       "Workbench": "Desktop",
       "ExtensionHost": "ServerNode",
       "Transport": "ElectronIPC",
+      "Classification": "legacy Electron-compat shim on Tauri: Tauri-built Mountain package with Electron-shaped shims (Wind installs Electron globals over Tauri, Rest polyfills ipcRenderer/process, Sky Electron layout uses Tauri events); no Electron runtime is used",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -15308,6 +15320,7 @@
       "Workbench": "Desktop",
       "ExtensionHost": "ServerNode",
       "Transport": "ElectronIPC",
+      "Classification": "legacy Electron-compat shim on Tauri: Tauri-built Mountain package with Electron-shaped shims (Wind installs Electron globals over Tauri, Rest polyfills ipcRenderer/process, Sky Electron layout uses Tauri events); no Electron runtime is used",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -16681,6 +16694,7 @@
       "Workbench": "Desktop",
       "ExtensionHost": "ServerNode",
       "Transport": "ElectronIPC",
+      "Classification": "legacy Electron-compat shim on Tauri: Tauri-built Mountain package with Electron-shaped shims (Wind installs Electron globals over Tauri, Rest polyfills ipcRenderer/process, Sky Electron layout uses Tauri events); no Electron runtime is used",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -18054,6 +18068,7 @@
       "Workbench": "Embedded",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -19074,6 +19089,7 @@
       "Workbench": "Embedded",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -20447,6 +20463,7 @@
       "Workbench": "Static",
       "ExtensionHost": "GroveWASM",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -21467,6 +21484,7 @@
       "Workbench": "Static",
       "ExtensionHost": "GroveWASM",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -22840,6 +22858,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "GroveWASM",
       "Transport": "WebSocketDirect",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -23860,6 +23879,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "GroveWASM",
       "Transport": "WebSocketDirect",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -25242,6 +25262,7 @@
       "Workbench": "None",
       "ExtensionHost": "CocoonNode",
       "Transport": "WebSocketDirect",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -26262,6 +26283,7 @@
       "Workbench": "None",
       "ExtensionHost": "CocoonNode",
       "Transport": "WebSocketDirect",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -27644,6 +27666,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriChannel",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -28664,6 +28687,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriChannel",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -30037,6 +30061,7 @@
       "Workbench": "Embedded",
       "ExtensionHost": "None",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -31057,6 +31082,7 @@
       "Workbench": "Embedded",
       "ExtensionHost": "None",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -32430,6 +32456,7 @@
       "Workbench": "Static",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -33450,6 +33477,7 @@
       "Workbench": "Static",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -34823,6 +34851,7 @@
       "Workbench": "Static",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -36196,6 +36225,7 @@
       "Workbench": "RemoteWeb",
       "ExtensionHost": "ServerNode",
       "Transport": "ServerWS",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -37216,6 +37246,7 @@
       "Workbench": "RemoteWeb",
       "ExtensionHost": "ServerNode",
       "Transport": "ServerWS",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -38589,6 +38620,7 @@
       "Workbench": "Server",
       "ExtensionHost": "ServerNode",
       "Transport": "ServerWS",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -39609,6 +39641,7 @@
       "Workbench": "Server",
       "ExtensionHost": "ServerNode",
       "Transport": "ServerWS",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -40629,6 +40662,7 @@
       "Workbench": "Server",
       "ExtensionHost": "ServerNode",
       "Transport": "ServerWS",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -42011,6 +42045,7 @@
       "Workbench": "Server",
       "ExtensionHost": "ServerNode",
       "Transport": "ServerWS",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -43384,6 +43419,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -44404,6 +44440,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -45777,6 +45814,7 @@
       "Workbench": "Static",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -46797,6 +46835,7 @@
       "Workbench": "Static",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -48170,6 +48209,7 @@
       "Workbench": "Sky",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -49190,6 +49230,7 @@
       "Workbench": "Sky",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -50563,6 +50604,7 @@
       "Workbench": "Static",
       "ExtensionHost": "None",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -51583,6 +51625,7 @@
       "Workbench": "Static",
       "ExtensionHost": "None",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -52956,6 +52999,7 @@
       "Workbench": "Static",
       "ExtensionHost": "CocoonNode",
       "Transport": "VinegRPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -53976,6 +54020,7 @@
       "Workbench": "Static",
       "ExtensionHost": "CocoonNode",
       "Transport": "VinegRPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -55349,6 +55394,7 @@
       "Workbench": "Static",
       "ExtensionHost": "CocoonNode",
       "Transport": "VinegRPCWeb",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -56369,6 +56415,7 @@
       "Workbench": "Static",
       "ExtensionHost": "CocoonNode",
       "Transport": "VinegRPCWeb",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -57742,6 +57789,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -58762,6 +58810,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -60135,6 +60184,7 @@
       "Workbench": "Static",
       "ExtensionHost": "WebWorker",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -61155,6 +61205,7 @@
       "Workbench": "Static",
       "ExtensionHost": "WebWorker",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "dev",
       "CargoFeatures": [
@@ -62528,6 +62579,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -63539,6 +63591,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -64903,6 +64956,7 @@
       "Workbench": "Static",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -65914,6 +65968,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -66925,6 +66980,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -68289,6 +68345,7 @@
       "Workbench": "Embedded",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -69300,6 +69357,7 @@
       "Workbench": "Embedded",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -70664,6 +70722,7 @@
       "Workbench": "Static",
       "ExtensionHost": "GroveWASM",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -71675,6 +71734,7 @@
       "Workbench": "Static",
       "ExtensionHost": "GroveWASM",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -73039,6 +73099,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "GroveWASM",
       "Transport": "WebSocketDirect",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -74050,6 +74111,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "GroveWASM",
       "Transport": "WebSocketDirect",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -75423,6 +75485,7 @@
       "Workbench": "None",
       "ExtensionHost": "CocoonNode",
       "Transport": "WebSocketDirect",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -76434,6 +76497,7 @@
       "Workbench": "None",
       "ExtensionHost": "CocoonNode",
       "Transport": "WebSocketDirect",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -77807,6 +77871,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriChannel",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -78818,6 +78883,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriChannel",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -80182,6 +80248,7 @@
       "Workbench": "Embedded",
       "ExtensionHost": "None",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -81193,6 +81260,7 @@
       "Workbench": "Embedded",
       "ExtensionHost": "None",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -82557,6 +82625,7 @@
       "Workbench": "Static",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -83921,6 +83990,7 @@
       "Workbench": "RemoteWeb",
       "ExtensionHost": "ServerNode",
       "Transport": "ServerWS",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -84932,6 +85002,7 @@
       "Workbench": "RemoteWeb",
       "ExtensionHost": "ServerNode",
       "Transport": "ServerWS",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -86296,6 +86367,7 @@
       "Workbench": "Server",
       "ExtensionHost": "ServerNode",
       "Transport": "ServerWS",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -87307,6 +87379,7 @@
       "Workbench": "Server",
       "ExtensionHost": "ServerNode",
       "Transport": "ServerWS",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -88318,6 +88391,7 @@
       "Workbench": "Server",
       "ExtensionHost": "ServerNode",
       "Transport": "ServerWS",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -89691,6 +89765,7 @@
       "Workbench": "Server",
       "ExtensionHost": "ServerNode",
       "Transport": "ServerWS",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -91055,6 +91130,7 @@
       "Workbench": "Static",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -92066,6 +92142,7 @@
       "Workbench": "Static",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -93430,6 +93507,7 @@
       "Workbench": "Sky",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -94441,6 +94519,7 @@
       "Workbench": "Sky",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -95805,6 +95884,7 @@
       "Workbench": "Static",
       "ExtensionHost": "WebWorker",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -96816,6 +96896,7 @@
       "Workbench": "Static",
       "ExtensionHost": "WebWorker",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -98180,6 +98261,7 @@
       "Workbench": "Static",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -99191,6 +99273,7 @@
       "Workbench": "Embedded",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -100202,6 +100285,7 @@
       "Workbench": "Embedded",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -101566,6 +101650,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriChannel",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -102577,6 +102662,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriChannel",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -103941,6 +104027,7 @@
       "Workbench": "Embedded",
       "ExtensionHost": "None",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -104952,6 +105039,7 @@
       "Workbench": "Embedded",
       "ExtensionHost": "None",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -106316,6 +106404,7 @@
       "Workbench": "Static",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -107680,6 +107769,7 @@
       "Workbench": "Server",
       "ExtensionHost": "ServerNode",
       "Transport": "ServerWS",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -108691,6 +108781,7 @@
       "Workbench": "Server",
       "ExtensionHost": "ServerNode",
       "Transport": "ServerWS",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -110055,6 +110146,7 @@
       "Workbench": "Static",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -111066,6 +111158,7 @@
       "Workbench": "Static",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -112430,6 +112523,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -113441,6 +113535,7 @@
       "Workbench": "Bundled",
       "ExtensionHost": "CocoonNode",
       "Transport": "TauriIPC",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -114805,6 +114900,7 @@
       "Workbench": "Server",
       "ExtensionHost": "ServerNode",
       "Transport": "ServerWS",
+      "Classification": "",
       "Reactor": false,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -115816,6 +115912,7 @@
       "Workbench": "Server",
       "ExtensionHost": "ServerNode",
       "Transport": "ServerWS",
+      "Classification": "",
       "Reactor": true,
       "CargoProfile": "release",
       "CargoFeatures": [
@@ -117266,5 +117363,5 @@
     "NativeStrategies": 75,
     "UpstreamShimStrategies": 39
   },
-  "Digest": "b19e9d93019e5ee413cc63fc51ed49fd7f9a489d4bac5772ab67bc501363e45e"
+  "Digest": "f875e7a4a1572cc5dd4b577453661659d961d6211dc46c3f37aef8df5dacdc4c"
 }

@@ -7,6 +7,7 @@
   "Workbench": "Bundled",
   "ExtensionHost": "WebWorker",
   "Transport": "WebSocketDirect",
+  "Classification": "",
   "Reactor": false,
   "CargoProfile": "dev",
   "CargoFeatures": [
