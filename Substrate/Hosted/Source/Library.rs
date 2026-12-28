@@ -53,6 +53,11 @@
 //!   owner as explicit override rows only.
 //! - `Backoff` owns pure exponential backoff arithmetic (`Exponential`,
 //!   `Millis`): bounded doubling with saturating overflow, no clock or sleep.
+//! - `Cache` owns the shared content-addressed skip-cache mechanics (`Limits`,
+//!   `Lock`, `Enabled`, `Clean`, `Collect_Sources`, `Valid_Path`,
+//!   `Sweep_Temps`): env-bounded limits, token-checked advisory lock, lexical
+//!   path cleanup, Rust source collection and stale temp sweeping used by the
+//!   Rest build cache and Eliminate emit cache.
 //! - `Glob` owns the shared wildcard matchers (`Compile` linear-time tables,
 //!   bounded `Cache`, `Escape`, `Match`, escape-aware `Match_Escaped`, and
 //!   `**`-aware `Match_Segments`); `globset` callers with character classes
@@ -143,6 +148,8 @@ pub mod Certificate;
 pub mod BuildVersion;
 
 pub mod Backoff;
+
+pub mod Cache;
 
 pub mod CLI_Main;
 

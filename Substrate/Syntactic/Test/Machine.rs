@@ -40,3 +40,6 @@ mod Read_Collects_Type_Annotations;
 
 #[path = "Machine/Round_Trips_References_Calls_And_Raw_Values.rs"]
 mod Round_Trips_References_Calls_And_Raw_Values;
+
+#[path = "Machine/Append_Builds_Typed_Declaration_And_Raw_Expression.rs"]
+mod Append_Builds_Typed_Declaration_And_Raw_Expression;

@@ -12,6 +12,8 @@
 //! - `Node::Fn` MUST print one OXC AST node through `oxc_codegen`'s `Gen` with
 //!   the caller's `Context`, so typed node emitters do not open-code the
 //!   `Codegen::new()`/`print`/`into_source_text` sequence.
+//! - `Const::Fn` MUST build one `const` declaration as a typed OXC AST node
+//!   (`Declaration`) so generators never hand-print a declaration wrapper.
 //! - `JSON::Fn` MUST serialize through `serde_json`; `HTML_JSON::Fn` MUST
 //!   escape `<`, `>`, `&`, U+2028 and U+2029 after JSON serialization so the
 //!   result can sit in a `<script>` or HTML data block.
@@ -41,6 +43,8 @@
 //!   `Machine` for declarations and modules.
 
 pub mod CSS_String;
+
+pub mod Const;
 
 pub mod Expression;
 

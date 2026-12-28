@@ -20,8 +20,9 @@ use std::path::{Path, PathBuf};
 
 /// Resolve the cache configuration from the environment.
 pub fn Fn(Fallback_Directory:&Path, Version:&str) -> super::Struct {
-	let Enabled =
-		std::env::var(super::Gate_Env).ok().is_some_and(|Value| Truthy(&Value));
+	let Enabled = std::env::var(super::Gate_Env)
+		.ok()
+		.is_some_and(|Value| crate::Text::Truthy::Fn(&Value));
 
 	let Directory = std::env::var_os(super::Directory_Env)
 		.filter(|Each| !Each.is_empty())
@@ -51,14 +52,6 @@ pub fn Fn(Fallback_Directory:&Path, Version:&str) -> super::Struct {
 
 		Threads,
 	}
-}
-
-/// The truthy spellings of the gate.
-fn Truthy(Value:&str) -> bool {
-	matches!(
-		Value.trim().to_ascii_lowercase().as_str(),
-		"1" | "true" | "on" | "yes" | "enabled"
-	)
 }
 
 /// The default cache directory under the configured target.

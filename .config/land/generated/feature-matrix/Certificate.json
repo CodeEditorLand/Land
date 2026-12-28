@@ -4,8 +4,8 @@
   "Domain": "Maintain::FeatureMatrix",
   "Generator": "Maintain FeatureMatrix",
   "Version": "feature-matrix/1",
-  "Input": "205abad7f8f7289ae413d4207c6ca9d67593ff14d65e357522ec402aa9a110ba",
-  "Key": "205abad7f8f7289ae413d4207c6ca9d67593ff14d65e357522ec402aa9a110ba",
+  "Input": "94a4d9fc5f1f7855a0eb6e4af1f9343a2d87378c17b3ce10cc887107fe9d7177",
+  "Key": "94a4d9fc5f1f7855a0eb6e4af1f9343a2d87378c17b3ce10cc887107fe9d7177",
   "Dependencies": [],
   "Stages": [],
   "Inputs": [
@@ -30,8 +30,8 @@
     {
       "Path": "Element/Mountain/Cargo.toml",
       "Kind": "File",
-      "SHA256": "d88ec90f8f7f2a33f40f73bb8fb07d0bd34b084802b50da2789f5987f397eb06",
-      "Bytes": 18096
+      "SHA256": "3d222134e4a281e7efb33e833726d72ad592c22151dd385a8308b374fcd16f5d",
+      "Bytes": 18171
     },
     {
       "Path": "Element/Maintain/Configuration/Source/Codegen/Output/Tier/Table/Capabilities.rs",
@@ -48,578 +48,578 @@
     {
       "Path": ".config/land/generated/profiles/bundler-preparation-reactor.toml",
       "Kind": "File",
-      "SHA256": "2fec531c29e7023151a8b0a966d5eae08d10bd90dfe84606704a7d2457477ce8",
-      "Bytes": 3135
+      "SHA256": "69a0505044afbe06742e7aa9dd3ff86a92bd5bd023cf4a9fae991b83e2e0102a",
+      "Bytes": 3341
     },
     {
       "Path": ".config/land/generated/profiles/bundler-preparation.toml",
       "Kind": "File",
-      "SHA256": "fbad8e4082691189ccc4490de963d3311760ed45a86aa3829f7b8dd3e6b6a260",
-      "Bytes": 3058
+      "SHA256": "326e708400be2fde21d9af358dc6fb27aa979f2a4489b2ce5200e895e0b6e12d",
+      "Bytes": 3204
     },
     {
       "Path": ".config/land/generated/profiles/debug-browser-bundled-reactor.toml",
       "Kind": "File",
-      "SHA256": "5829abf5426f722265da4ed1533152572812ba90c6abc3d1c1aa43bb9d0271e3",
-      "Bytes": 2964
+      "SHA256": "2cb6528c0369212cedbc33fab28e23b4a318ff1ab32dabe7b18e5df9e7cbc69d",
+      "Bytes": 3127
     },
     {
       "Path": ".config/land/generated/profiles/debug-browser-bundled.toml",
       "Kind": "File",
-      "SHA256": "96ff97eb78395017a6f51d3f57dc92aa4c93ef5da262fcc4d217bcee12ee76aa",
-      "Bytes": 2863
+      "SHA256": "7b87abd40e51295bf79072c3aa7c7f55b32aaee560cd915221d19d6d9c49ca28",
+      "Bytes": 3026
     },
     {
       "Path": ".config/land/generated/profiles/debug-bundled-all-reactor.toml",
       "Kind": "File",
-      "SHA256": "5af74ffefaa8e8e09b847abd9cbc3d85865f1d1063521f1dd78f61ca07e874fa",
-      "Bytes": 3025
+      "SHA256": "0b4bae83f72462b5a4dcb5fd78c4f482e02285e8ba29d016b891b4dd12fc1000",
+      "Bytes": 3229
     },
     {
       "Path": ".config/land/generated/profiles/debug-bundled-all.toml",
       "Kind": "File",
-      "SHA256": "9e155e44c08713e33c1c6370df19a4cba3c35592cbc446be597d1f7b5e77a73f",
-      "Bytes": 2941
+      "SHA256": "0e34dfc54776d40edf0113f6d04cdda8c267f1fa47a71e588d88f19981c75850",
+      "Bytes": 3085
     },
     {
       "Path": ".config/land/generated/profiles/debug-bundled-reactor.toml",
       "Kind": "File",
-      "SHA256": "95fd513d241145cc20a45d7540e5e6b5ddc0ef079251ff9d56c37729b53cc729",
-      "Bytes": 2987
+      "SHA256": "db581c2f685b20ca8997e22f0aaf550361352745b672db578e35188544810e85",
+      "Bytes": 3187
     },
     {
       "Path": ".config/land/generated/profiles/debug-bundled.toml",
       "Kind": "File",
-      "SHA256": "ba2d772a48fd193a346135c3e3e319c64cb021b7d37b8e7d2d833179ff055d22",
-      "Bytes": 2903
+      "SHA256": "da504c1967acdd981a07bd65697bbbc7b897df32e106bdde9002ed90bc050aa3",
+      "Bytes": 3043
     },
     {
       "Path": ".config/land/generated/profiles/debug-electron-bundled-reactor.toml",
       "Kind": "File",
-      "SHA256": "202e59af30964365f1f00b58002fd33efb777a478417ab461b53f1b108098fdf",
-      "Bytes": 3006
+      "SHA256": "7b57e2f8365182234ec6a9a331ec85a382ab64d3f3a9d06c1e153186ec57a036",
+      "Bytes": 3208
     },
     {
       "Path": ".config/land/generated/profiles/debug-electron-bundled.toml",
       "Kind": "File",
-      "SHA256": "b9265394680e63e0e6e338ae8176adafebd33938ac521c5b8d63013921364aeb",
-      "Bytes": 2922
+      "SHA256": "cc3e44c1c5fa2694abc549f63736085b8058e86d43dba2408bca978e81c13ff6",
+      "Bytes": 3064
     },
     {
       "Path": ".config/land/generated/profiles/debug-electron-reactor.toml",
       "Kind": "File",
-      "SHA256": "935a302abce86461047cbe25250ec3a5ba6c2010ea23cca043fac99f25ad3be2",
-      "Bytes": 3140
+      "SHA256": "f194a4ee41c6d3838ac22d353f7445363528013e1f14e248ad681a0fa313bf4c",
+      "Bytes": 3334
     },
     {
       "Path": ".config/land/generated/profiles/debug-electron.toml",
       "Kind": "File",
-      "SHA256": "35128ffe9771044d59a6b5091294e08c95b3e68c7951934b142edb47a2956401",
-      "Bytes": 3056
+      "SHA256": "456647388713092606d233e33b692c4a9b8089532f6367451b2a2dc3fc2602fa",
+      "Bytes": 3190
     },
     {
       "Path": ".config/land/generated/profiles/debug-embedded-reactor.toml",
       "Kind": "File",
-      "SHA256": "76d4782764757a8fd4f135132ad4ed856a2c964540aad5d7f4c70126d2a76152",
-      "Bytes": 2992
+      "SHA256": "c61865dd76a2ad53de54eb7434a7b98327b26abd14758ffbf3f4de9544ee7f87",
+      "Bytes": 3194
     },
     {
       "Path": ".config/land/generated/profiles/debug-embedded.toml",
       "Kind": "File",
-      "SHA256": "111cdbe312131715d9f1b5b79bb5872fdb3c1994d38d8f7286ca87d2fcd2404e",
-      "Bytes": 2908
+      "SHA256": "089fb963118c1aa32db06d4cf8305ddb79fc589bbb90132e47e245b1f94ddd09",
+      "Bytes": 3050
     },
     {
       "Path": ".config/land/generated/profiles/debug-grove-reactor.toml",
       "Kind": "File",
-      "SHA256": "0d55d7049d12abaafd9660a94334481eafe4c456c1960f5a9a6e58a03b13c697",
-      "Bytes": 3070
+      "SHA256": "b7303c63b41fca0a5e88affa18119d6787eb6d3d146b429246f0867478956724",
+      "Bytes": 3267
     },
     {
       "Path": ".config/land/generated/profiles/debug-grove-web-reactor.toml",
       "Kind": "File",
-      "SHA256": "e7e019f481b5041f0a183fad3d8cd31010d48d26533723f772d30439b36c4642",
-      "Bytes": 3048
+      "SHA256": "289b67744ff855c68f4b182bffa92cb0f521bdb6863e7ad750758727dbc929ea",
+      "Bytes": 3199
     },
     {
       "Path": ".config/land/generated/profiles/debug-grove-web.toml",
       "Kind": "File",
-      "SHA256": "9748449ff9a7f8d1b611e356dceed92e331a6601fb0eb089465318bbd62404de",
-      "Bytes": 2947
+      "SHA256": "a9c24ce693ee7ba1c2f43408e5fdd402559010fad15471f6401b16c9dcf8a820",
+      "Bytes": 3098
     },
     {
       "Path": ".config/land/generated/profiles/debug-grove.toml",
       "Kind": "File",
-      "SHA256": "815c6a9632497b90d834971d81b3cf0243c32221008f0f46506fbec0dd823825",
-      "Bytes": 2986
+      "SHA256": "792589812b4855fff7cf7bf48db572925879f3fb7b2c93bc969c7141c3e2665e",
+      "Bytes": 3123
     },
     {
       "Path": ".config/land/generated/profiles/debug-headless-reactor.toml",
       "Kind": "File",
-      "SHA256": "6b5bb8c36927ec677ad45bc63ab71decfea1b3972a63c187a5e5d5a29e64cbb3",
-      "Bytes": 2928
+      "SHA256": "220a16534d4242785e2dd2120832caadbff9ebcba03d788bef26d73b4fc3dd24",
+      "Bytes": 3065
     },
     {
       "Path": ".config/land/generated/profiles/debug-headless.toml",
       "Kind": "File",
-      "SHA256": "aa0efe3e52aeb486e3d4fcfef9068ec6bdd967b4481ee76e76686032094269a6",
-      "Bytes": 2827
+      "SHA256": "547da8a165254362a76546a750d3110aa1616c61f0c07a65a2af686451d0afc7",
+      "Bytes": 2964
     },
     {
       "Path": ".config/land/generated/profiles/debug-ipc-reactor.toml",
       "Kind": "File",
-      "SHA256": "97b3cbff8ce2326c096732c52e2504bbebf4bfab14f930a076c047ea2ea78d47",
-      "Bytes": 2963
+      "SHA256": "2657a8c531a91573d44641b5c2f44f5081f32decc5759ade946e9ba26792804b",
+      "Bytes": 3146
     },
     {
       "Path": ".config/land/generated/profiles/debug-ipc.toml",
       "Kind": "File",
-      "SHA256": "c6b93989d82cd59b56d5dadf94d07d092648e460376b8805ce8a7aec89934098",
-      "Bytes": 2879
+      "SHA256": "87fff8f8f4f878d5d146cf752cda26a63f913cc3d0e6de84007868748ec7103c",
+      "Bytes": 3002
     },
     {
       "Path": ".config/land/generated/profiles/debug-minimal-reactor.toml",
       "Kind": "File",
-      "SHA256": "de65c86ea4f0bfda03b6a758ba9678178444538834b0cbbc8e018f8c3e90f35f",
-      "Bytes": 2981
+      "SHA256": "fc67fc919b67278fc9e6e614f5ddf603784b9dd780fabc1b9115ec747a2f04b5",
+      "Bytes": 3168
     },
     {
       "Path": ".config/land/generated/profiles/debug-minimal.toml",
       "Kind": "File",
-      "SHA256": "e2ec3beb4db7c8f570f42613d55b5a38e7ef75411ebc29573d0e2d1af39692af",
-      "Bytes": 2897
+      "SHA256": "ba4b304ae207a01c54ca1a25e9e40a0d9e9e0d362255cdc2873afe8d7395f190",
+      "Bytes": 3024
     },
     {
       "Path": ".config/land/generated/profiles/debug-mountain-reactor.toml",
       "Kind": "File",
-      "SHA256": "3c1afec8d72a49247d8305cf28195b80f0dae7bb0acfa8ad6554d3137c9e2311",
-      "Bytes": 3137
+      "SHA256": "3a7703a5395c50785f234f7a3f2abc786fd66c680cbc31e90510ddf023d859ac",
+      "Bytes": 3337
     },
     {
       "Path": ".config/land/generated/profiles/debug-mountain.toml",
       "Kind": "File",
-      "SHA256": "0097b0701570bfc4991631cf20e2d5acaa5929b275867a319aeb296ed5cd45f9",
-      "Bytes": 3053
+      "SHA256": "ab27f54f4d55b6a10bf9b4e3e4ba7899c0655d613a44eac2bafb34956540c4a1",
+      "Bytes": 3193
     },
     {
       "Path": ".config/land/generated/profiles/debug-reactor.toml",
       "Kind": "File",
-      "SHA256": "3af40d7c35aea3c8c82e8df1bbe4ff9870dc4f5a12b90bc8c0785d1abceed074",
-      "Bytes": 3150
+      "SHA256": "db152a44dc0f469ec0b3d7b81ffc2f8aa9825d53a596fd271208ab2435c577ce",
+      "Bytes": 3341
     },
     {
       "Path": ".config/land/generated/profiles/debug-remote-reactor.toml",
       "Kind": "File",
-      "SHA256": "1a8925d445f6f362d83369d854c7644d8120af1053b9aab07d405df5d3cd31d2",
-      "Bytes": 2965
+      "SHA256": "c2c9dd2ef4b52adf3cba740a5029b4e6e1fcce5d55055560690661fee280e709",
+      "Bytes": 3152
     },
     {
       "Path": ".config/land/generated/profiles/debug-remote.toml",
       "Kind": "File",
-      "SHA256": "d5bce00ea97870a34f86a4fb8f4fcf9545ea50b2ad632180ee762812c7db1429",
-      "Bytes": 2881
+      "SHA256": "fb5192e28326f4c54a181fa44e6389df28eac4593bfeabacabf1012a3a15c7cd",
+      "Bytes": 3008
     },
     {
       "Path": ".config/land/generated/profiles/debug-server-node-reactor.toml",
       "Kind": "File",
-      "SHA256": "e9332ac8290c9478ba8e60eda1fd9641b88fcf3d9e4172a8fcf09e7c39f53136",
-      "Bytes": 2934
+      "SHA256": "7f74e11890d72c88e46d840b36983f201d9d5db324293a8f7e218b1b8e29438e",
+      "Bytes": 3062
     },
     {
       "Path": ".config/land/generated/profiles/debug-server-node.toml",
       "Kind": "File",
-      "SHA256": "54a6554d049b5580d746392640b12d5acbaf959372f8a544e89f61fe06b936c6",
-      "Bytes": 2833
+      "SHA256": "7a6d55dc9aaafc3631c9263905d258f1bf5e37c94b7ae8dea7895c0ba66c0e4d",
+      "Bytes": 2961
     },
     {
       "Path": ".config/land/generated/profiles/debug-server-reactor.toml",
       "Kind": "File",
-      "SHA256": "06dffef7cdbef98b166109225ed84c75c42bb22f9faaa65494672622daa33586",
-      "Bytes": 2964
+      "SHA256": "f27147fb45374c6347688b71b6bb2f3a2df3449d714f963be819309aecd24bff",
+      "Bytes": 3148
     },
     {
       "Path": ".config/land/generated/profiles/debug-server.toml",
       "Kind": "File",
-      "SHA256": "05a8c4fb0ee9ee7943aa5dda2efc3bf8a30505725abf92ead455dad6e8c03fed",
-      "Bytes": 2880
+      "SHA256": "f3acc7c87ac59b5bcd5c01de0713ffd4da52d1024b717dbaf6b6014cf9a20b4e",
+      "Bytes": 3004
     },
     {
       "Path": ".config/land/generated/profiles/debug-sessions-bundled-reactor.toml",
       "Kind": "File",
-      "SHA256": "1e840adf7c79b9a3a5fdae588a104f2a743afbb114327d5a52b86fc82866a519",
-      "Bytes": 2945
+      "SHA256": "f5d310f8dc7d781b0e789a6d06c4a3b21e887e4af8066b1dfa6fbb7efdcf1905",
+      "Bytes": 3154
     },
     {
       "Path": ".config/land/generated/profiles/debug-sessions-bundled.toml",
       "Kind": "File",
-      "SHA256": "ab1effcf30bcdef95301b869e76c3a0e5299b20794e345dda54fa25645c93dce",
-      "Bytes": 2861
+      "SHA256": "1b1e4f6e23c2dd8df4bffef245586c33065718828c8865f48258d0e8b03244d1",
+      "Bytes": 3010
     },
     {
       "Path": ".config/land/generated/profiles/debug-sidecar-reactor.toml",
       "Kind": "File",
-      "SHA256": "a27673f518018aadee7bd71f93ea36050c9a197bbab2ef012b4941529083d4c2",
-      "Bytes": 2969
+      "SHA256": "614a1ec5f7468dab09fff8ba167717f5dea0f416f9bb87349bd951ac18c71ba4",
+      "Bytes": 3168
     },
     {
       "Path": ".config/land/generated/profiles/debug-sidecar.toml",
       "Kind": "File",
-      "SHA256": "343c5737b43b2aec79b9fb009ecd539103e01eee2de58c63c1f58da774eed6ca",
-      "Bytes": 2885
+      "SHA256": "df4a38bf82f4d731d7416f9fa299f1ac1c59d13539accdc67d39ad8f411cb9ea",
+      "Bytes": 3024
     },
     {
       "Path": ".config/land/generated/profiles/debug-sky-reactor.toml",
       "Kind": "File",
-      "SHA256": "e01f1ba41da3dbfc50068dace97a7ceb6213e5c41d5fef5be3477d48e7dad585",
-      "Bytes": 2950
+      "SHA256": "0e7fa785291d3d7e827a9ef000909e52c4e0ce4c219cddcc37df93e0e0eb7a6a",
+      "Bytes": 3142
     },
     {
       "Path": ".config/land/generated/profiles/debug-sky.toml",
       "Kind": "File",
-      "SHA256": "cfccef9cea9d34656c513b9b1d6f6ee1567c1523351801fe0387a4ed4310b63c",
-      "Bytes": 2866
+      "SHA256": "a66123c9ed6389657ae9767ae525c5219b59b21bf1edbed141f4d23755b22038",
+      "Bytes": 2998
     },
     {
       "Path": ".config/land/generated/profiles/debug-static-reactor.toml",
       "Kind": "File",
-      "SHA256": "f50dfe0a77c1efa29c28bcdebc5cc3dbd6f9a62213a7f82464f877ca5098541c",
-      "Bytes": 2958
+      "SHA256": "fdc0b1d2ba85aa56efccea2f926651ca74a23b034ce42063af98fa7351c07c92",
+      "Bytes": 3142
     },
     {
       "Path": ".config/land/generated/profiles/debug-static.toml",
       "Kind": "File",
-      "SHA256": "d08a42c5a18ac35f9df7624e4f30e29b4db276a6bd5d8a49cb0681a37b5f7e9a",
-      "Bytes": 2874
+      "SHA256": "1e11070f79e9ce96f5fbd7c43b9756066e1599db65bf5d67ef12c21adf166010",
+      "Bytes": 2998
     },
     {
       "Path": ".config/land/generated/profiles/debug-vine-grpc-reactor.toml",
       "Kind": "File",
-      "SHA256": "90c6ecb100fadea44c232da1ec275aa511c4be897035ed2b1cd70cc2da7a13df",
-      "Bytes": 2977
+      "SHA256": "cf7da98891cdee23d9ad6b02599364a5b5f5cb95f405fc10585f313a9e2f4075",
+      "Bytes": 3178
     },
     {
       "Path": ".config/land/generated/profiles/debug-vine-grpc-web-reactor.toml",
       "Kind": "File",
-      "SHA256": "abbeb53b9c86e699ec3566470bab8bb021b81271e4784a0a3abe66c04b899f66",
-      "Bytes": 2924
+      "SHA256": "e998bc61748652e649b4501b9b23ae961451931c4db518aaef06d20295bde54e",
+      "Bytes": 3132
     },
     {
       "Path": ".config/land/generated/profiles/debug-vine-grpc-web.toml",
       "Kind": "File",
-      "SHA256": "22fe80c0824cf3f57fa549176cd4e338e854993e07f554c6c52951e69723d056",
-      "Bytes": 2840
+      "SHA256": "46e1300fc55f9b122ebedf46a90f6a85b7bd421124d76fa7b274634f483aa3c3",
+      "Bytes": 2988
     },
     {
       "Path": ".config/land/generated/profiles/debug-vine-grpc.toml",
       "Kind": "File",
-      "SHA256": "2cbf81e0b3c3e0a907aba2fe0e3586dcb6d7eb05693dbdad784720489bd7bce2",
-      "Bytes": 2893
+      "SHA256": "19d454bc905274c63cb26cfc9390c4a9cf428032c7365ede4fba5d4168a4f662",
+      "Bytes": 3034
     },
     {
       "Path": ".config/land/generated/profiles/debug-workbench-bundled-reactor.toml",
       "Kind": "File",
-      "SHA256": "776ee3afebdb6e5de01f0ae0ae29fb74c22ce85055dbec2491a57bdad1f24a36",
-      "Bytes": 2950
+      "SHA256": "7bdced3996f850dcd5a4dc4c7851b464887a8a5f3ae09fc68fa0938fed0922e0",
+      "Bytes": 3160
     },
     {
       "Path": ".config/land/generated/profiles/debug-workbench-bundled.toml",
       "Kind": "File",
-      "SHA256": "519f866347cea36975602f5f6ffd3fc0c485e4595bb620edb3389203748a763a",
-      "Bytes": 2866
+      "SHA256": "dcef174eb28422dd6b0d2b0fed34d390b5ba9fa4445415aa7cd82677e94d2eda",
+      "Bytes": 3016
     },
     {
       "Path": ".config/land/generated/profiles/debug-worker-reactor.toml",
       "Kind": "File",
-      "SHA256": "558d120278815738620bfac0dd6fbecb22f4769a19359e138ee901a0071ec378",
-      "Bytes": 2964
+      "SHA256": "02c221d1caa28eaf6178b2acd22658477ff82fdc8f965654a2e0d52d47c0af2e",
+      "Bytes": 3168
     },
     {
       "Path": ".config/land/generated/profiles/debug-worker.toml",
       "Kind": "File",
-      "SHA256": "b186a04f2efe56a513befc708ba0b439e1b328c424ef290d9ac525daef3a670e",
-      "Bytes": 2880
+      "SHA256": "18c1a23c87d12bd1b60b48aa111d953009b8f05ffdd445f0ecba1bba1481f869",
+      "Bytes": 3024
     },
     {
       "Path": ".config/land/generated/profiles/debug.toml",
       "Kind": "File",
-      "SHA256": "fafde2cb427b12dba20cdd1505827f9021799fb9311e83db9b03797eb4fa9781",
-      "Bytes": 3066
+      "SHA256": "159d83836ed0defc96c5ba84b71a4a254fc594e4c8485e2f768af8cec59ddde5",
+      "Bytes": 3197
     },
     {
       "Path": ".config/land/generated/profiles/oxc-bundle-reactor.toml",
       "Kind": "File",
-      "SHA256": "44a0f1a426d1d75fa3fa856fc18034d3f9c19731a3d03809d62bd6a64de8efa4",
-      "Bytes": 3186
+      "SHA256": "9a0977fd1a7c17c6cd973991ebf643a6fc2ca5f2ed3d6da74ff5003ba0fb60ec",
+      "Bytes": 3383
     },
     {
       "Path": ".config/land/generated/profiles/oxc-bundle.toml",
       "Kind": "File",
-      "SHA256": "20a067d8c90b40bbe3b4b02e02a1858f1e9c45361134f40b97b9282316e5bdc4",
-      "Bytes": 3109
+      "SHA256": "19648cf6a1b8733f9435262b68e3f3183191b761a733be527be0429e208cddb8",
+      "Bytes": 3246
     },
     {
       "Path": ".config/land/generated/profiles/production-bundled-reactor.toml",
       "Kind": "File",
-      "SHA256": "5a06d150d15f7914f828ce469a0921c6ce88966a0489d837b7ca4d73ef7cb357",
-      "Bytes": 3054
+      "SHA256": "f37e943e2ce8e7c011770ceec70d9d73cf2a80f38896109ee405f771560bc7d1",
+      "Bytes": 3259
     },
     {
       "Path": ".config/land/generated/profiles/production-bundled.toml",
       "Kind": "File",
-      "SHA256": "045e2d58638a03c8c91b114e7a3a9e212c4efa7504adf942999b8db5990b7935",
-      "Bytes": 2977
+      "SHA256": "d57f388980ccb1411c56d545abceea3ba2a36ab47739a8fc3b9c20051e02282a",
+      "Bytes": 3122
     },
     {
       "Path": ".config/land/generated/profiles/production-embedded-reactor.toml",
       "Kind": "File",
-      "SHA256": "341974155e5da0a42eb09eef0abac71e7d7686fc9712effa0d0b5f4e1bbe19f3",
-      "Bytes": 3059
+      "SHA256": "0f9a08868d56ee175481cfe1da23318aea40a522d65a4f1a3c9291ada768e1b7",
+      "Bytes": 3266
     },
     {
       "Path": ".config/land/generated/profiles/production-embedded.toml",
       "Kind": "File",
-      "SHA256": "35875ea44e59a428441cb1b475d94e8c6f1e0128ee4ae4b731e4f28dfbe56dd6",
-      "Bytes": 2982
+      "SHA256": "2aea5bb4dca8a1d7a656728efbe9728f82c9d2affacc9582dc0a6ab8aa8a09a4",
+      "Bytes": 3129
     },
     {
       "Path": ".config/land/generated/profiles/production-grove-reactor.toml",
       "Kind": "File",
-      "SHA256": "eec37facfb5d37a0539bb95bbeb686b28ea2b3af9c641162d5a77db441486e92",
-      "Bytes": 3137
+      "SHA256": "91fd4534d4464e33ba39b3f60c7ff84705a5bbffbbd0c24a93f057c5adedadfd",
+      "Bytes": 3339
     },
     {
       "Path": ".config/land/generated/profiles/production-grove-web-reactor.toml",
       "Kind": "File",
-      "SHA256": "7cc546934b98eab765b8c78818faa14977a712e5b94aa2c3f7b9953b32dae544",
-      "Bytes": 3115
+      "SHA256": "d29c4b4c57123951b2f0e03d10c4b3e989500d61f2644aafd1ff47aebeb67b4f",
+      "Bytes": 3271
     },
     {
       "Path": ".config/land/generated/profiles/production-grove-web.toml",
       "Kind": "File",
-      "SHA256": "3836f5053c23104a8636e279451aa039d755216e7b2bc78420afbf85d040958b",
-      "Bytes": 3021
+      "SHA256": "93ad2e10b65c053ba9e336c4b3fba3db198919827a3c0fa14c39881f99b8f85c",
+      "Bytes": 3177
     },
     {
       "Path": ".config/land/generated/profiles/production-grove.toml",
       "Kind": "File",
-      "SHA256": "e7d3d21dde57865bf9e4d687afe095197442377cdde849b7f5e164b73c95b503",
-      "Bytes": 3060
+      "SHA256": "919baf184c2c452b0182b2b8d469f8cb49054dd4c0a45dff40c3b23b97db5f42",
+      "Bytes": 3202
     },
     {
       "Path": ".config/land/generated/profiles/production-headless-reactor.toml",
       "Kind": "File",
-      "SHA256": "12ef4fc3d3e1adac7b44e595b364017188b2d3de90d84388b52609c429285a59",
-      "Bytes": 2995
+      "SHA256": "c7ab6c17555251491604cb2add476991315fc27fab5a8a24a9453fedfec75706",
+      "Bytes": 3137
     },
     {
       "Path": ".config/land/generated/profiles/production-headless.toml",
       "Kind": "File",
-      "SHA256": "e3685ca6659772f70b92dda2b533b8f2d4578eaa2f3e1adc1da5dbb7a741e87a",
-      "Bytes": 2901
+      "SHA256": "81b4aeabbea4a108bb254722bbc132dbcd0ad1ca23b96d0dcfd32c02ed00ed4d",
+      "Bytes": 3043
     },
     {
       "Path": ".config/land/generated/profiles/production-ipc-reactor.toml",
       "Kind": "File",
-      "SHA256": "552f8c9f385385103728d2e96c0afd9578d90226f8a3d4610c47499735e2383f",
-      "Bytes": 3030
+      "SHA256": "2b80684e2ca9955f709b918661b3a8fe37229e4c04d46f66f98f4cf3f852bc12",
+      "Bytes": 3218
     },
     {
       "Path": ".config/land/generated/profiles/production-ipc.toml",
       "Kind": "File",
-      "SHA256": "fd5b391d661e41f4f746467b481eee8145acdd80ff0cd0ee60d28cfe413f844d",
-      "Bytes": 2953
+      "SHA256": "1f5a8a23928f94c928acb4fe0d688d9e6453fa84153797b8b00188384c797c56",
+      "Bytes": 3081
     },
     {
       "Path": ".config/land/generated/profiles/production-minimal-reactor.toml",
       "Kind": "File",
-      "SHA256": "24937f10cd9de86a888ee2858fe9622da3dae400f806dab68d840cbb17df0985",
-      "Bytes": 3048
+      "SHA256": "02150be56943be916a2759d076f335dbbe1b52fa51ac0a354ecfd84adcb5ccfd",
+      "Bytes": 3240
     },
     {
       "Path": ".config/land/generated/profiles/production-minimal.toml",
       "Kind": "File",
-      "SHA256": "b5f97a6d2fd4c6c47582934eab7ba5c64e9f74d8e4071a09b36728714942781f",
-      "Bytes": 2971
+      "SHA256": "10a14ca24b29fc2dca00bc1ad2fcd1f93c755cebfd91747875b128fc13d7032b",
+      "Bytes": 3103
     },
     {
       "Path": ".config/land/generated/profiles/production-reactor.toml",
       "Kind": "File",
-      "SHA256": "2607e125ebbf08712084e3858c39523a46b1b8c6f75523b8f67b2ee190f21ff6",
-      "Bytes": 3182
+      "SHA256": "d5fe96ba336958e98caebb3954df0840427c416e8b0735bfa2c96fed11a226c1",
+      "Bytes": 3378
     },
     {
       "Path": ".config/land/generated/profiles/production-remote-reactor.toml",
       "Kind": "File",
-      "SHA256": "a2fa2a9e8d55fff29e10f6e29a32c43fe4e24ab108c008b06bff7fcb4ef7955a",
-      "Bytes": 3032
+      "SHA256": "d95e750d80da5e39581cfea430730bbee5339a57026fab65d799721aaf5d9f97",
+      "Bytes": 3224
     },
     {
       "Path": ".config/land/generated/profiles/production-remote.toml",
       "Kind": "File",
-      "SHA256": "37ed74f1edde920c0e4a7f70373ae12861fc87e0320185a3f4497333ce357b2c",
-      "Bytes": 2955
+      "SHA256": "03466ffdb854be7870e8e5d0201451d4c2ce6907555e24b915963e0e9cfd05ac",
+      "Bytes": 3087
     },
     {
       "Path": ".config/land/generated/profiles/production-server-node-reactor.toml",
       "Kind": "File",
-      "SHA256": "7338bfa1a5e43256724df8e5eac56a2284d70240ee19532dafa5b2dddb40c9b8",
-      "Bytes": 3001
+      "SHA256": "b5ed067aa6c5f617ce0b156a8cca7821fb9e034ec11d9ecb29212ce1402f9000",
+      "Bytes": 3134
     },
     {
       "Path": ".config/land/generated/profiles/production-server-node.toml",
       "Kind": "File",
-      "SHA256": "74e6abd0cb760c924a2ff04afa8eccbc9eaabd2aa3d387108b8c20d4f7091581",
-      "Bytes": 2907
+      "SHA256": "30bd1727bae2d6b2646b8a60f783e2200533459395495a1d17c410d28872880d",
+      "Bytes": 3040
     },
     {
       "Path": ".config/land/generated/profiles/production-server-reactor.toml",
       "Kind": "File",
-      "SHA256": "12d7dff32c634c9565c505b987a8539c6ab2bb2426d063f5daab76891d1900a6",
-      "Bytes": 3031
+      "SHA256": "589f0f261c2bc56f1b1202e439463ad8d6a8b6dc04b9dbcd23378bb919267873",
+      "Bytes": 3220
     },
     {
       "Path": ".config/land/generated/profiles/production-server.toml",
       "Kind": "File",
-      "SHA256": "3ea294e36af7715306c66efc676d31f32067c69b1b55e01d40adcff1b3ecad8e",
-      "Bytes": 2954
+      "SHA256": "31aff49ae51365f0f8beafc124e714a7aa1c40e4c879c08be885b3a4da9d9a51",
+      "Bytes": 3083
     },
     {
       "Path": ".config/land/generated/profiles/production-sidecar-reactor.toml",
       "Kind": "File",
-      "SHA256": "3ecc92f0d33db7a4882426695c971e8f6c08a11ca2beab85a03835a33225e9c7",
-      "Bytes": 3036
+      "SHA256": "031cfe9b72e05f45e0bdf218e5e235f5a7c0a4266850587b3339327869d4b021",
+      "Bytes": 3240
     },
     {
       "Path": ".config/land/generated/profiles/production-sidecar.toml",
       "Kind": "File",
-      "SHA256": "4aeeb93c3aba5a96b833c5e9d2c69c93980ce73e9922a9c18240264fba8c527a",
-      "Bytes": 2959
+      "SHA256": "6e6c13f8edcc125e6cc61b95bbc3f61b327c80a1463b217d69b56acb2495d369",
+      "Bytes": 3103
     },
     {
       "Path": ".config/land/generated/profiles/production-sky-reactor.toml",
       "Kind": "File",
-      "SHA256": "16389bb54d0e5eeafa8016d54a150b0977ecdd59e4cb13255b1f0bff6cc6232c",
-      "Bytes": 3017
+      "SHA256": "2f405638a28bfc89c2fe7d0a1b3e3dfc809a5c317f149dffd36af15238fed288",
+      "Bytes": 3214
     },
     {
       "Path": ".config/land/generated/profiles/production-sky.toml",
       "Kind": "File",
-      "SHA256": "2a535010784b8406357789793a5e8a6c1c94f776152ee73365ba87d0078f4485",
-      "Bytes": 2940
+      "SHA256": "6a228cb06589c94d62e1c101471d2d1c8e3bfae570dcc62ad20e011539a38a93",
+      "Bytes": 3077
     },
     {
       "Path": ".config/land/generated/profiles/production-worker-reactor.toml",
       "Kind": "File",
-      "SHA256": "be72f02408e07cfeb58eede85bf14e3b9fbceb969c76045f56df705c93513946",
-      "Bytes": 3031
+      "SHA256": "61bcbc728373a86c11ed67a773f6e2fc2bcb7ccec9ef7387b9e17f15f27b729c",
+      "Bytes": 3240
     },
     {
       "Path": ".config/land/generated/profiles/production-worker.toml",
       "Kind": "File",
-      "SHA256": "64332eaeb4629e61f26d87559bf7f7206c983b3d093a2343dec9af620274ad70",
-      "Bytes": 2954
+      "SHA256": "3f865adcbcf4d53fc2fedf3bd13e224273810b39d80ac4b5cb2de427da2b2e4f",
+      "Bytes": 3103
     },
     {
       "Path": ".config/land/generated/profiles/production.toml",
       "Kind": "File",
-      "SHA256": "da9456d3a01eeb27048754e731011288d7e476b7a5398ff9afb7e394e4be96ae",
-      "Bytes": 3105
+      "SHA256": "6d06d16d96098abe979b33e12caa7b569cd6262584a9dd9040c47135ccf428d1",
+      "Bytes": 3241
     },
     {
       "Path": ".config/land/generated/profiles/release-embedded-reactor.toml",
       "Kind": "File",
-      "SHA256": "d33352d52823955b446aad55441cbbad063f7e83ed7445e85263ebd60a6d2d23",
-      "Bytes": 3050
+      "SHA256": "b748a88bf6d908a191ecdcc2cb474da09cc7e4e57a212ad63375a5d29f2c8db8",
+      "Bytes": 3254
     },
     {
       "Path": ".config/land/generated/profiles/release-embedded.toml",
       "Kind": "File",
-      "SHA256": "903c9a0ed6f1025044634923253b82467d1cfe77bb04d93bebb407beb9458702",
-      "Bytes": 2973
+      "SHA256": "e2c6bc34108c16766d7fd7cc9631714bd31830efdb311ec70b4e07e268d1bf86",
+      "Bytes": 3117
     },
     {
       "Path": ".config/land/generated/profiles/release-ipc-reactor.toml",
       "Kind": "File",
-      "SHA256": "0ce08ada37dbeb76d939734c8959ec9c2fcce371c896f140f38db4e278b82b44",
-      "Bytes": 3021
+      "SHA256": "89cf6cbe8eca3b032e1ef02e78bfbb61a341be3ebf47fa526ce4a7f304425f60",
+      "Bytes": 3206
     },
     {
       "Path": ".config/land/generated/profiles/release-ipc.toml",
       "Kind": "File",
-      "SHA256": "4b1b4a8007d5ebddc473625ddf397a74f385c3dc67f15ccff0103602cd6bfddb",
-      "Bytes": 2944
+      "SHA256": "66a69b7a9b21b58ebc83bf8654b62faa4475e3fb4b1ee292e21406146ab4610c",
+      "Bytes": 3069
     },
     {
       "Path": ".config/land/generated/profiles/release-minimal-reactor.toml",
       "Kind": "File",
-      "SHA256": "366a36721b1cc7d41bb75a0074220cc2d656e3744e7f25344d1af967027912bc",
-      "Bytes": 3039
+      "SHA256": "9ba48f5c9cd5136f7609a739244771e4d648f705cc0099491c9b026a20119b4b",
+      "Bytes": 3228
     },
     {
       "Path": ".config/land/generated/profiles/release-minimal.toml",
       "Kind": "File",
-      "SHA256": "4ba8d042c227ebb76d77a8fcc9a99fa58556363754260a79484b1c1b0f8cb3e6",
-      "Bytes": 2962
+      "SHA256": "5b0178c570895d3af347ef863c87f4790d06c7a65a7467e7df3f888d281a603e",
+      "Bytes": 3091
     },
     {
       "Path": ".config/land/generated/profiles/release-reactor.toml",
       "Kind": "File",
-      "SHA256": "d0e7bdecdef67b7edf64e746442e6dd96245ea4738b96b27cfefad595dfc9bd6",
-      "Bytes": 3173
+      "SHA256": "84cdd72a25121c8dd81afe1d0aa8a036472b76a07dc46ec15c30b2cb64454089",
+      "Bytes": 3366
     },
     {
       "Path": ".config/land/generated/profiles/release-server-reactor.toml",
       "Kind": "File",
-      "SHA256": "73d185731d4af1e43a402d18dbd850ced944f40ee8df090326cb49841c229638",
-      "Bytes": 3022
+      "SHA256": "be76ed256b4e745490f40dcb21817e56f96fe325cbe5f88c5df9d5e20fcfce57",
+      "Bytes": 3208
     },
     {
       "Path": ".config/land/generated/profiles/release-server.toml",
       "Kind": "File",
-      "SHA256": "22be56fdff10e4db5c86b6d83dc195ca8af79ed587d649b9065a5e919686bc7f",
-      "Bytes": 2945
+      "SHA256": "42ca2b1dfeea22344a71bff74cd5853b79053ab0e13c9f58b222fbdc8de3c6b3",
+      "Bytes": 3071
     },
     {
       "Path": ".config/land/generated/profiles/release-sidecar-reactor.toml",
       "Kind": "File",
-      "SHA256": "c46aabac5af8fb6cedda22a93e814d561a083f2c99a114fc9ff1da9f4c1d39ff",
-      "Bytes": 3027
+      "SHA256": "b913920752cbb5b43ddfb533d73108a01c10c7b5356dcfc52b3d5c5b8e0d6a0d",
+      "Bytes": 3228
     },
     {
       "Path": ".config/land/generated/profiles/release-sidecar.toml",
       "Kind": "File",
-      "SHA256": "b256ede7eebdc967049026da0a2055b683ad9cfcf826d4b754eba2907132aec4",
-      "Bytes": 2950
+      "SHA256": "1a2fa34f8b4a64c285a3c30c6afcae7ed333e913041ad12fd9d177d0744fd492",
+      "Bytes": 3091
     },
     {
       "Path": ".config/land/generated/profiles/release.toml",
       "Kind": "File",
-      "SHA256": "2d553679a9ea4b368e8c085ef58e637609396b22ce887f3660d333b32eafbc6c",
-      "Bytes": 3096
+      "SHA256": "aab95ad1f79cf3f925726c78cf2a779b3c1b6e0eab6d2f68c9e19deac8a8fd62",
+      "Bytes": 3229
     },
     {
       "Path": ".config/land/generated/profiles/swc-bundle-reactor.toml",
       "Kind": "File",
-      "SHA256": "677cc026b194f0a5e22ad9082a016abfacb9ef25b69cdafc0706127ce695b5a7",
-      "Bytes": 3184
+      "SHA256": "b535d895f0cd08bad14be118d39401241aaaf554abf761e721396663a6d14b05",
+      "Bytes": 3381
     },
     {
       "Path": ".config/land/generated/profiles/swc-bundle.toml",
       "Kind": "File",
-      "SHA256": "df7bb707ed64cecc8768f3c5254724ee21eb201f65cc6acb659af3ed4905b146",
-      "Bytes": 3107
+      "SHA256": "9defba39b835f66fa648ad9c0d16df0d6451dc47fbc8b7775e33bcf1a43b06bb",
+      "Bytes": 3244
     },
     {
       "Path": ".config/land/generated/profiles/web-browser-reactor.toml",
       "Kind": "File",
-      "SHA256": "9c28c59cce5b36ee097a4ef10c2fcd08946c6e4057f68b7fa56195023f5cf601",
-      "Bytes": 3075
+      "SHA256": "e93dd566bf390c37ef015c99a51f5317a4cb52092fd67e4a1d0ff97ad939d2dc",
+      "Bytes": 3200
     },
     {
       "Path": ".config/land/generated/profiles/web-browser.toml",
       "Kind": "File",
-      "SHA256": "9a8d081f494758d95ae6ca016be069bfc0e34b9c0a95d92c76ed481ac6b46d08",
-      "Bytes": 2981
+      "SHA256": "a5c183a53af42369cbe5647c46effb5a6c3e55e641aeb9ea7b6aaa792dd19228",
+      "Bytes": 3106
     },
     {
       "Path": "Element/Rest/Generated/Fact/channels.json",
@@ -690,8 +690,8 @@
     {
       "Path": "Element/Rest/Generated/Fact/manifest.json",
       "Kind": "File",
-      "SHA256": "99f8fb77823ace37bab7ddac5182c9eb861e1bddb6c6d92ca7e5f1f25aa3812a",
-      "Bytes": 105899
+      "SHA256": "83c5ee996ca0e4ed95d884f2412845ad7de43b087654018a8ce806f53e518c8c",
+      "Bytes": 106091
     },
     {
       "Path": "Element/Rest/Generated/Fact/menus.json",
@@ -714,8 +714,8 @@
     {
       "Path": "Element/Rest/Generated/Fact/packages.json",
       "Kind": "File",
-      "SHA256": "2a33da4d82444cf6c5df68ae91c914e227c74018420ce5b917376ac091bf1c9b",
-      "Bytes": 7038
+      "SHA256": "b2caff4398ac6f240880fe2732410a9258f46b74345539e5c4e68c32cfb94a42",
+      "Bytes": 10075
     },
     {
       "Path": "Element/Rest/Generated/Fact/promptLocations.json",
@@ -800,8 +800,8 @@
     {
       "Path": ".config/land/generated/feature-matrix/FeatureMatrix.json",
       "Kind": "File",
-      "SHA256": "65350705b27e880efb866603b453b0df049258c996352c2600ec010a8f0a2287",
-      "Bytes": 341173,
+      "SHA256": "87a4360a3d1382a6097f461320eec268c26c43e27b971b43a4824f731c272060",
+      "Bytes": 346312,
       "Policy": "CheckedIn"
     }
   ],
@@ -901,12 +901,12 @@
     "Counts": {
       "Profiles": 96,
       "Features": 71,
-      "FeaturesSelected": 56,
+      "FeaturesSelected": 59,
       "FeaturesOptIn": 12,
       "Capabilities": 33,
-      "KnowledgeRows": 9067
+      "KnowledgeRows": 9091
     },
-    "Digest": "433647f612a345a85684bb92a3c5fd04ef1482b800e167f821684bd590d85e15",
+    "Digest": "5751010e6d4dcfbec6e7d571aafeb89d237d5253efe011f82332b35043b9a69d",
     "Gaps": [
       {
         "ID": "opt-in-features-unselected",

@@ -7,7 +7,7 @@ pub(in crate::Stage::TypeScript) mod Apply;
 pub(in crate::Stage::TypeScript) mod DeclaratorRange;
 
 #[path = "Edit/Leading.rs"]
-pub(in crate::Stage::TypeScript) mod Leading;
+pub(crate) mod Leading;
 
 #[path = "Edit/LineRange.rs"]
 pub(in crate::Stage::TypeScript) mod LineRange;

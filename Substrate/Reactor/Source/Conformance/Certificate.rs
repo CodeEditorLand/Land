@@ -3,7 +3,8 @@
 use crate::Routing::Fidelity;
 use super::OracleKind;
 
-/// Fidelity evidence aggregated for one `(surface, family)` pair.
+/// Fidelity evidence aggregated for one `(surface, family)` pair, identified
+/// ASCII case-insensitively.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Certificate {
 	/// Surface the certificate covers.

@@ -32,3 +32,9 @@ pub mod rewritten_output_parses_and_is_not_rewritten_twice;
 
 #[path = "TypeScript/facade_reexports_preserve_upstream_types.rs"]
 pub mod facade_reexports_preserve_upstream_types;
+
+#[path = "TypeScript/parse_type_and_emit_const_helpers.rs"]
+pub mod parse_type_and_emit_const_helpers;
+
+#[path = "TypeScript/import_specifier_collects_ast_specifiers.rs"]
+pub mod import_specifier_collects_ast_specifiers;

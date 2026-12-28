@@ -94,7 +94,9 @@ fn Defaults_Decl() -> Vec<Type> {
 			FrontendDist:String::new(),
 		},
 		// Tauri-Server: the `Server` route (`Workbench=Server`,
-		// `ExtensionHost=ServerNode`). Tauri owns the window, the vanilla
+		// `ExtensionHost=ServerNode`) and the `Remote` route
+		// (`Workbench=RemoteWeb`, whose window loads the local server URL when
+		// `LandRemoteURL` is unset). Tauri owns the window, the vanilla
 		// Node server owns the workbench and the extension host, so the
 		// bundle carries the server tree beside the binary instead of the
 		// static workbench. `FrontendDist` is a URL: the window loads the

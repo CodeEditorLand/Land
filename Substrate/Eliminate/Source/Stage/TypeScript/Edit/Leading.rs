@@ -1,12 +1,11 @@
 //! # Eliminate::Stage::TypeScript::Edit::Leading: the comment block above a declaration
+//!
+//! Shared owner for the leading-comment byte range used by both the
+//! TypeScript stage and `Transform::Apply::PreservePass`.
 
 /// The byte range of the contiguous comment lines directly above `Start`,
 /// when the line directly above is a comment; `None` otherwise.
-pub(in crate::Stage::TypeScript) fn Fn(
-	Source:&str,
-
-	Start:usize,
-) -> Option<(usize, usize)> {
+pub(crate) fn Fn(Source:&str, Start:usize) -> Option<(usize, usize)> {
 	let Head = Source.get(..Start)?;
 
 	let LineStart = Head.rfind('\n').map(|Index| Index + 1).unwrap_or(0);

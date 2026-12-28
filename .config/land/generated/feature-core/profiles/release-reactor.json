@@ -65,7 +65,11 @@
     "ReactorExtensionMetadata",
     "ReactorMementos",
     "ReactorDomainCommands",
-    "ReactorBuild"
+    "ReactorSCMReplay",
+    "ReactorNotificationProgress",
+    "ReactorGitProcess",
+    "ReactorBuild",
+    "ReactorIndexing"
   ],
   "ProfileFeatures": [
     "FeatureCore",
@@ -807,32 +811,32 @@
     {
       "ID": "ReactorSCMReplay",
       "Owner": "Mountain",
-      "Enabled": false,
+      "Enabled": true,
       "Reachable": true,
       "Strategy": "RustNativeHostBoundary",
-      "Availability": "Unavailable",
-      "Implementation": "",
-      "Reason": "available opt-in; not selected by this profile"
+      "Availability": "Reactor",
+      "Implementation": "ReactorSCMReplay single-owner retained replay actor",
+      "Reason": "enabled"
     },
     {
       "ID": "ReactorNotificationProgress",
       "Owner": "Mountain",
-      "Enabled": false,
+      "Enabled": true,
       "Reachable": true,
       "Strategy": "RustNativeHostBoundary",
-      "Availability": "Unavailable",
-      "Implementation": "",
-      "Reason": "available opt-in; not selected by this profile"
+      "Availability": "Reactor",
+      "Implementation": "ReactorNotificationProgress coalescing actor",
+      "Reason": "enabled"
     },
     {
       "ID": "ReactorGitProcess",
       "Owner": "Mountain",
-      "Enabled": false,
+      "Enabled": true,
       "Reachable": true,
       "Strategy": "RustNativeHostBoundary",
-      "Availability": "Unavailable",
-      "Implementation": "",
-      "Reason": "available opt-in; not selected by this profile"
+      "Availability": "Reactor",
+      "Implementation": "ReactorGitProcess single-owner git process actor",
+      "Reason": "enabled"
     },
     {
       "ID": "ReactorBuild",
@@ -927,12 +931,12 @@
     {
       "ID": "ReactorIndexing",
       "Owner": "Air",
-      "Enabled": false,
+      "Enabled": true,
       "Reachable": true,
       "Strategy": "RustNativeHostBoundary",
-      "Availability": "Unavailable",
-      "Implementation": "",
-      "Reason": "available opt-in; not selected by this profile"
+      "Availability": "Reactor",
+      "Implementation": "Air ReactorIndexer single-owner indexing reactor under ReactorIndexing",
+      "Reason": "enabled"
     },
     {
       "ID": "MistDNS",
@@ -1030,7 +1034,7 @@
       "Family": "feature-gate-honesty,air-indexing",
       "Availability": "UpstreamShim",
       "NonReactor": "Upstream VS Code file-search shim backed by Air",
-      "Reactor": "Same upstream shim; Air ReactorIndexer slice under ReactorIndexing"
+      "Reactor": "Same upstream shim; Air ReactorIndexer slice under ReactorIndexing for desktop -reactor profiles"
     },
     {
       "Feature": "terminals",
@@ -1348,6 +1352,27 @@
       "Reactor": "ReactorDomainCommands slice"
     },
     {
+      "Feature": "ReactorSCMReplay",
+      "Family": "feature-gate-honesty,reactor-conformance",
+      "Availability": "Reactor",
+      "NonReactor": "Legacy inline SCM replay emit (unchanged default)",
+      "Reactor": "ReactorSCMReplay single-owner retained replay actor"
+    },
+    {
+      "Feature": "ReactorNotificationProgress",
+      "Family": "feature-gate-honesty,reactor-conformance",
+      "Availability": "Reactor",
+      "NonReactor": "Legacy inline notification progress emit (unchanged default)",
+      "Reactor": "ReactorNotificationProgress coalescing actor"
+    },
+    {
+      "Feature": "ReactorGitProcess",
+      "Family": "feature-gate-honesty,reactor-conformance",
+      "Availability": "Reactor",
+      "NonReactor": "Legacy global git PID map (unchanged default)",
+      "Reactor": "ReactorGitProcess single-owner git process actor"
+    },
+    {
       "Feature": "ReactorBuild",
       "Family": "feature-gate-honesty,reactor-conformance",
       "Availability": "Reactor",
@@ -1360,6 +1385,13 @@
       "Availability": "Reactor",
       "NonReactor": "Legacy non-reactor implementations (unchanged default)",
       "Reactor": "ReactorBackend umbrella composing every Reactor* slice member"
+    },
+    {
+      "Feature": "ReactorIndexing",
+      "Family": "feature-gate-honesty,air-indexing-reactor",
+      "Availability": "Reactor",
+      "NonReactor": "Legacy inline Air indexing (unchanged when ReactorIndexing is off)",
+      "Reactor": "Air ReactorIndexer single-owner indexing reactor under ReactorIndexing"
     }
   ]
 }

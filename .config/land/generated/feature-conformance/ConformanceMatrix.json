@@ -131,7 +131,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -168,7 +172,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 57,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -366,6 +370,9 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
         "RestReactorBuild",
         "DevLog"
@@ -405,7 +412,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 52,
+      "AvailableFeatures": 55,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -603,8 +610,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -641,7 +652,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 54,
+      "AvailableFeatures": 58,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -711,8 +722,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -749,7 +764,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 54,
+      "AvailableFeatures": 58,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -947,8 +962,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -985,7 +1004,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 51,
+      "AvailableFeatures": 55,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -1055,8 +1074,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -1093,7 +1116,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 51,
+      "AvailableFeatures": 55,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -1227,8 +1250,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -1265,7 +1292,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 55,
+      "AvailableFeatures": 59,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -1399,8 +1426,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -1437,7 +1468,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 57,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -1571,6 +1602,9 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
         "RestReactorBuild",
         "DevLog"
@@ -1610,7 +1644,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 52,
+      "AvailableFeatures": 55,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -1744,6 +1778,9 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
         "RestReactorBuild",
         "DevLog"
@@ -1783,7 +1820,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 56,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -1917,8 +1954,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -1955,7 +1996,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 54,
+      "AvailableFeatures": 58,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -2089,8 +2130,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -2127,7 +2172,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 54,
+      "AvailableFeatures": 58,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -2261,8 +2306,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -2299,7 +2348,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 54,
+      "AvailableFeatures": 58,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -2369,8 +2418,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -2407,7 +2460,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 54,
+      "AvailableFeatures": 58,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -2541,8 +2594,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -2579,7 +2636,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 52,
+      "AvailableFeatures": 56,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -2777,6 +2834,9 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
         "RestReactorBuild",
         "DevLog"
@@ -2816,7 +2876,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 56,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -2886,8 +2946,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -2924,7 +2988,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 57,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -3058,8 +3122,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -3096,7 +3164,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 54,
+      "AvailableFeatures": 58,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -3230,8 +3298,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -3268,7 +3340,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 54,
+      "AvailableFeatures": 58,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -3402,8 +3474,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -3440,7 +3516,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 57,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -3574,8 +3650,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -3612,7 +3692,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 57,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -3746,8 +3826,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -3784,7 +3868,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 57,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -3918,8 +4002,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -3956,7 +4044,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 57,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -4090,8 +4178,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -4128,7 +4220,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 54,
+      "AvailableFeatures": 58,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -4262,8 +4354,12 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
-        "DevLog"
+        "DevLog",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -4300,7 +4396,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 57,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -4433,7 +4529,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -4470,7 +4570,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 57,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -4666,7 +4766,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -4703,7 +4807,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 57,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -4836,7 +4940,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -4873,7 +4981,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 54,
+      "AvailableFeatures": 58,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -5006,7 +5114,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -5043,7 +5155,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 52,
+      "AvailableFeatures": 56,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -5176,6 +5288,9 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
         "RestReactorBuild"
       ],
@@ -5214,7 +5329,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 51,
+      "AvailableFeatures": 54,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -5347,6 +5462,9 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
         "RestReactorBuild"
       ],
@@ -5385,7 +5503,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 52,
+      "AvailableFeatures": 55,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -5518,7 +5636,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -5555,7 +5677,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 57,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -5688,7 +5810,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -5725,7 +5851,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 57,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -5795,7 +5921,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -5832,7 +5962,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 57,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -5965,7 +6095,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -6002,7 +6136,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 51,
+      "AvailableFeatures": 55,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -6198,6 +6332,9 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
         "RestReactorBuild"
       ],
@@ -6236,7 +6373,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 52,
+      "AvailableFeatures": 55,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -6306,7 +6443,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -6343,7 +6484,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 52,
+      "AvailableFeatures": 56,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -6476,7 +6617,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -6513,7 +6658,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 57,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -6646,7 +6791,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -6683,7 +6832,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 52,
+      "AvailableFeatures": 56,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -6816,7 +6965,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -6853,7 +7006,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 52,
+      "AvailableFeatures": 56,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -7049,7 +7202,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -7086,7 +7243,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 54,
+      "AvailableFeatures": 58,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -7219,7 +7376,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -7256,7 +7417,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 57,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -7389,7 +7550,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -7426,7 +7591,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 57,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -7496,7 +7661,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -7533,7 +7702,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 57,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -7666,7 +7835,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -7703,7 +7876,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 52,
+      "AvailableFeatures": 56,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -7836,7 +8009,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -7873,7 +8050,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 57,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -8006,7 +8183,11 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
-        "ReactorBuild"
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
+        "ReactorBuild",
+        "ReactorIndexing"
       ],
       "Tiers": {
         "Auth": "Node",
@@ -8043,7 +8224,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 53,
+      "AvailableFeatures": 57,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -8176,6 +8357,9 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild",
         "RestReactorBuild"
       ],
@@ -8214,7 +8398,7 @@
         "TreeView": "Mountain",
         "WebSocket": "Disabled"
       },
-      "AvailableFeatures": 52,
+      "AvailableFeatures": 55,
       "TotalFeatures": 83,
       "AvailableCapabilities": 33,
       "TotalCapabilities": 33
@@ -21828,97 +22012,97 @@
         {
           "Plan": "Reactor",
           "Flavor": "Tauri",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 27 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "27/27 profiles available",
           "Profiles": 27,
-          "Available": 0,
+          "Available": 27,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "Electron",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "2/2 profiles available",
           "Profiles": 2,
-          "Available": 0,
+          "Available": 2,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "RestNode",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "2/2 profiles available",
           "Profiles": 2,
-          "Available": 0,
+          "Available": 2,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "RestBrowser",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "4/4 profiles available",
           "Profiles": 4,
-          "Available": 0,
+          "Available": 4,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "Headless",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "2/2 profiles available",
           "Profiles": 2,
-          "Available": 0,
+          "Available": 2,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "Embedded",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 3 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "3/3 profiles available",
           "Profiles": 3,
-          "Available": 0,
+          "Available": 3,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "Minimal",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "4/4 profiles available",
           "Profiles": 4,
-          "Available": 0,
+          "Available": 4,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "GroveWASMWorker",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "4/4 profiles available",
           "Profiles": 4,
-          "Available": 0,
+          "Available": 4,
           "MissingProfiles": []
         }
       ]
@@ -22030,97 +22214,97 @@
         {
           "Plan": "Reactor",
           "Flavor": "Tauri",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 27 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "27/27 profiles available",
           "Profiles": 27,
-          "Available": 0,
+          "Available": 27,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "Electron",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "2/2 profiles available",
           "Profiles": 2,
-          "Available": 0,
+          "Available": 2,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "RestNode",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "2/2 profiles available",
           "Profiles": 2,
-          "Available": 0,
+          "Available": 2,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "RestBrowser",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "4/4 profiles available",
           "Profiles": 4,
-          "Available": 0,
+          "Available": 4,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "Headless",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "2/2 profiles available",
           "Profiles": 2,
-          "Available": 0,
+          "Available": 2,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "Embedded",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 3 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "3/3 profiles available",
           "Profiles": 3,
-          "Available": 0,
+          "Available": 3,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "Minimal",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "4/4 profiles available",
           "Profiles": 4,
-          "Available": 0,
+          "Available": 4,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "GroveWASMWorker",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "4/4 profiles available",
           "Profiles": 4,
-          "Available": 0,
+          "Available": 4,
           "MissingProfiles": []
         }
       ]
@@ -22232,97 +22416,97 @@
         {
           "Plan": "Reactor",
           "Flavor": "Tauri",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 27 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "27/27 profiles available",
           "Profiles": 27,
-          "Available": 0,
+          "Available": 27,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "Electron",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "2/2 profiles available",
           "Profiles": 2,
-          "Available": 0,
+          "Available": 2,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "RestNode",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "2/2 profiles available",
           "Profiles": 2,
-          "Available": 0,
+          "Available": 2,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "RestBrowser",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "4/4 profiles available",
           "Profiles": 4,
-          "Available": 0,
+          "Available": 4,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "Headless",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "2/2 profiles available",
           "Profiles": 2,
-          "Available": 0,
+          "Available": 2,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "Embedded",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 3 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "3/3 profiles available",
           "Profiles": 3,
-          "Available": 0,
+          "Available": 3,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "Minimal",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "4/4 profiles available",
           "Profiles": 4,
-          "Available": 0,
+          "Available": 4,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "GroveWASMWorker",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
+          "Selection": "Default",
+          "Policy": "Reactor",
+          "Reason": "4/4 profiles available",
           "Profiles": 4,
-          "Available": 0,
+          "Available": 4,
           "MissingProfiles": []
         }
       ]
@@ -22578,6 +22762,9 @@
         "ReactorExtensionMetadata",
         "ReactorMementos",
         "ReactorDomainCommands",
+        "ReactorSCMReplay",
+        "ReactorNotificationProgress",
+        "ReactorGitProcess",
         "ReactorBuild"
       ],
       "Cells": [
@@ -24296,25 +24483,25 @@
         {
           "Plan": "Reactor",
           "Flavor": "Tauri",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 27 profiles in this plan/flavor select it",
+          "Selection": "OptIn",
+          "Policy": "OptIn",
+          "Reason": "27/27 profiles available",
           "Profiles": 27,
-          "Available": 0,
+          "Available": 27,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "Electron",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
+          "Selection": "OptIn",
+          "Policy": "OptIn",
+          "Reason": "2/2 profiles available",
           "Profiles": 2,
-          "Available": 0,
+          "Available": 2,
           "MissingProfiles": []
         },
         {
@@ -24356,37 +24543,37 @@
         {
           "Plan": "Reactor",
           "Flavor": "Embedded",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 3 profiles in this plan/flavor select it",
+          "Selection": "OptIn",
+          "Policy": "OptIn",
+          "Reason": "3/3 profiles available",
           "Profiles": 3,
-          "Available": 0,
+          "Available": 3,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "Minimal",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
+          "Selection": "OptIn",
+          "Policy": "OptIn",
+          "Reason": "4/4 profiles available",
           "Profiles": 4,
-          "Available": 0,
+          "Available": 4,
           "MissingProfiles": []
         },
         {
           "Plan": "Reactor",
           "Flavor": "GroveWASMWorker",
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "Unavailable",
-          "Policy": "OptInRequired",
-          "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
+          "Selection": "OptIn",
+          "Policy": "OptIn",
+          "Reason": "4/4 profiles available",
           "Profiles": 4,
-          "Available": 0,
+          "Available": 4,
           "MissingProfiles": []
         }
       ]
@@ -32734,9 +32921,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -32744,7 +32931,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -32779,9 +32966,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -32819,9 +33006,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -34501,9 +34688,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -34546,9 +34733,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -34586,9 +34773,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -36268,9 +36455,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -36278,7 +36465,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -36313,9 +36500,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -36353,9 +36540,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -36857,9 +37044,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -36867,7 +37054,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -36902,9 +37089,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -36942,9 +37129,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -38624,9 +38811,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -38634,7 +38821,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -38669,9 +38856,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -38709,9 +38896,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -39213,9 +39400,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -39223,7 +39410,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -39258,9 +39445,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -39298,9 +39485,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -40391,9 +40578,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -40401,7 +40588,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -40436,9 +40623,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -40476,9 +40663,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -41569,9 +41756,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -41579,7 +41766,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -41614,9 +41801,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -41654,9 +41841,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -42747,9 +42934,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -42792,9 +42979,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -42832,9 +43019,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -43925,9 +44112,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -43970,9 +44157,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -44010,9 +44197,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -45103,9 +45290,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -45113,7 +45300,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -45148,9 +45335,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -45188,9 +45375,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -46281,9 +46468,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -46291,7 +46478,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -46326,9 +46513,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -46366,9 +46553,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -47459,9 +47646,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -47469,7 +47656,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -47504,9 +47691,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -47544,9 +47731,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -48048,9 +48235,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -48058,7 +48245,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -48093,9 +48280,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -48133,9 +48320,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -49226,9 +49413,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -49236,7 +49423,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -49271,9 +49458,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -49311,9 +49498,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -50993,9 +51180,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -51038,9 +51225,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -51078,9 +51265,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -51582,9 +51769,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -51592,7 +51779,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -51627,9 +51814,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -51667,9 +51854,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -52760,9 +52947,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -52770,7 +52957,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -52805,9 +52992,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -52845,9 +53032,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -53938,9 +54125,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -53948,7 +54135,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -53983,9 +54170,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -54023,9 +54210,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -55116,9 +55303,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -55126,7 +55313,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -55161,9 +55348,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -55201,9 +55388,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -56294,9 +56481,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -56304,7 +56491,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -56339,9 +56526,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -56379,9 +56566,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -57472,9 +57659,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -57482,7 +57669,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -57517,9 +57704,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -57557,9 +57744,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -58650,9 +58837,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -58660,7 +58847,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -58695,9 +58882,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -58735,9 +58922,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -59828,9 +60015,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -59838,7 +60025,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -59873,9 +60060,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -59913,9 +60100,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -61006,9 +61193,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -61016,7 +61203,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -61051,9 +61238,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -61091,9 +61278,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -62184,9 +62371,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -62194,7 +62381,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -62229,9 +62416,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -62269,9 +62456,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -63951,9 +64138,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -63961,7 +64148,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -63996,9 +64183,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -64036,9 +64223,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -65129,9 +65316,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -65139,7 +65326,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -65174,9 +65361,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -65214,9 +65401,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -66307,9 +66494,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -66317,7 +66504,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -66352,9 +66539,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -66392,9 +66579,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -67485,9 +67672,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -67530,9 +67717,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -67570,9 +67757,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -68663,9 +68850,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -68708,9 +68895,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -68748,9 +68935,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -69841,9 +70028,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -69851,7 +70038,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -69886,9 +70073,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -69926,9 +70113,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -71019,9 +71206,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -71029,7 +71216,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -71064,9 +71251,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -71104,9 +71291,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -71608,9 +71795,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -71618,7 +71805,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -71653,9 +71840,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -71693,9 +71880,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -72786,9 +72973,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -72796,7 +72983,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -72831,9 +73018,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -72871,9 +73058,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -74553,9 +74740,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -74598,9 +74785,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -74638,9 +74825,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -75142,9 +75329,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -75152,7 +75339,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -75187,9 +75374,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -75227,9 +75414,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -76320,9 +76507,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -76330,7 +76517,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -76365,9 +76552,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -76405,9 +76592,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -77498,9 +77685,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -77508,7 +77695,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -77543,9 +77730,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -77583,9 +77770,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -78676,9 +78863,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -78686,7 +78873,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -78721,9 +78908,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -78761,9 +78948,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -80443,9 +80630,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -80453,7 +80640,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -80488,9 +80675,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -80528,9 +80715,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -81621,9 +81808,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -81631,7 +81818,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -81666,9 +81853,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -81706,9 +81893,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -82799,9 +82986,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -82809,7 +82996,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -82844,9 +83031,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -82884,9 +83071,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -83388,9 +83575,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -83398,7 +83585,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -83433,9 +83620,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -83473,9 +83660,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -84566,9 +84753,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -84576,7 +84763,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -84611,9 +84798,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -84651,9 +84838,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -85744,9 +85931,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -85754,7 +85941,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -85789,9 +85976,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -85829,9 +86016,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -86922,9 +87109,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -86932,7 +87119,7 @@
           "Selection": "Default"
         },
         "ReactorIndexing": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
           "Selection": "OptIn"
         },
@@ -86967,9 +87154,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -87007,9 +87194,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -88100,9 +88287,9 @@
           "Selection": "Default"
         },
         "ReactorGitProcess": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorIPC": {
           "Availability": "Reactor",
@@ -88145,9 +88332,9 @@
           "Selection": "Default"
         },
         "ReactorNotificationProgress": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorObservation": {
           "Availability": "Reactor",
@@ -88185,9 +88372,9 @@
           "Selection": "Default"
         },
         "ReactorSCMReplay": {
-          "Availability": "Unavailable",
+          "Availability": "Reactor",
           "Strategy": "rust-native-host-boundary",
-          "Selection": "OptIn"
+          "Selection": "Default"
         },
         "ReactorSchema": {
           "Availability": "Reactor",
@@ -93783,78 +93970,6 @@
     },
     {
       "Kind": "Feature",
-      "ID": "ReactorSCMReplay",
-      "Plan": "Reactor",
-      "Flavor": "Tauri",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 27 profiles in this plan/flavor select it",
-      "Profiles": 27
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorSCMReplay",
-      "Plan": "Reactor",
-      "Flavor": "Electron",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
-      "Profiles": 2
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorSCMReplay",
-      "Plan": "Reactor",
-      "Flavor": "RestNode",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
-      "Profiles": 2
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorSCMReplay",
-      "Plan": "Reactor",
-      "Flavor": "RestBrowser",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
-      "Profiles": 4
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorSCMReplay",
-      "Plan": "Reactor",
-      "Flavor": "Headless",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
-      "Profiles": 2
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorSCMReplay",
-      "Plan": "Reactor",
-      "Flavor": "Embedded",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 3 profiles in this plan/flavor select it",
-      "Profiles": 3
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorSCMReplay",
-      "Plan": "Reactor",
-      "Flavor": "Minimal",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
-      "Profiles": 4
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorSCMReplay",
-      "Plan": "Reactor",
-      "Flavor": "GroveWASMWorker",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
-      "Profiles": 4
-    },
-    {
-      "Kind": "Feature",
       "ID": "ReactorNotificationProgress",
       "Plan": "Legacy",
       "Flavor": "Tauri",
@@ -93927,78 +94042,6 @@
     },
     {
       "Kind": "Feature",
-      "ID": "ReactorNotificationProgress",
-      "Plan": "Reactor",
-      "Flavor": "Tauri",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 27 profiles in this plan/flavor select it",
-      "Profiles": 27
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorNotificationProgress",
-      "Plan": "Reactor",
-      "Flavor": "Electron",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
-      "Profiles": 2
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorNotificationProgress",
-      "Plan": "Reactor",
-      "Flavor": "RestNode",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
-      "Profiles": 2
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorNotificationProgress",
-      "Plan": "Reactor",
-      "Flavor": "RestBrowser",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
-      "Profiles": 4
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorNotificationProgress",
-      "Plan": "Reactor",
-      "Flavor": "Headless",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
-      "Profiles": 2
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorNotificationProgress",
-      "Plan": "Reactor",
-      "Flavor": "Embedded",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 3 profiles in this plan/flavor select it",
-      "Profiles": 3
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorNotificationProgress",
-      "Plan": "Reactor",
-      "Flavor": "Minimal",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
-      "Profiles": 4
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorNotificationProgress",
-      "Plan": "Reactor",
-      "Flavor": "GroveWASMWorker",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
-      "Profiles": 4
-    },
-    {
-      "Kind": "Feature",
       "ID": "ReactorGitProcess",
       "Plan": "Legacy",
       "Flavor": "Tauri",
@@ -94067,78 +94110,6 @@
       "Flavor": "GroveWASMWorker",
       "Policy": "ReactorOnly",
       "Reason": "reactor slice compiled only under ReactorBackend / -reactor profiles",
-      "Profiles": 4
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorGitProcess",
-      "Plan": "Reactor",
-      "Flavor": "Tauri",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 27 profiles in this plan/flavor select it",
-      "Profiles": 27
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorGitProcess",
-      "Plan": "Reactor",
-      "Flavor": "Electron",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
-      "Profiles": 2
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorGitProcess",
-      "Plan": "Reactor",
-      "Flavor": "RestNode",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
-      "Profiles": 2
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorGitProcess",
-      "Plan": "Reactor",
-      "Flavor": "RestBrowser",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
-      "Profiles": 4
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorGitProcess",
-      "Plan": "Reactor",
-      "Flavor": "Headless",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
-      "Profiles": 2
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorGitProcess",
-      "Plan": "Reactor",
-      "Flavor": "Embedded",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 3 profiles in this plan/flavor select it",
-      "Profiles": 3
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorGitProcess",
-      "Plan": "Reactor",
-      "Flavor": "Minimal",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
-      "Profiles": 4
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorGitProcess",
-      "Plan": "Reactor",
-      "Flavor": "GroveWASMWorker",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
       "Profiles": 4
     },
     {
@@ -95342,24 +95313,6 @@
       "Kind": "Feature",
       "ID": "ReactorIndexing",
       "Plan": "Reactor",
-      "Flavor": "Tauri",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 27 profiles in this plan/flavor select it",
-      "Profiles": 27
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorIndexing",
-      "Plan": "Reactor",
-      "Flavor": "Electron",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
-      "Profiles": 2
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorIndexing",
-      "Plan": "Reactor",
       "Flavor": "RestNode",
       "Policy": "OptInRequired",
       "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
@@ -95382,33 +95335,6 @@
       "Policy": "OptInRequired",
       "Reason": "reachable opt-in; 0 of 2 profiles in this plan/flavor select it",
       "Profiles": 2
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorIndexing",
-      "Plan": "Reactor",
-      "Flavor": "Embedded",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 3 profiles in this plan/flavor select it",
-      "Profiles": 3
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorIndexing",
-      "Plan": "Reactor",
-      "Flavor": "Minimal",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
-      "Profiles": 4
-    },
-    {
-      "Kind": "Feature",
-      "ID": "ReactorIndexing",
-      "Plan": "Reactor",
-      "Flavor": "GroveWASMWorker",
-      "Policy": "OptInRequired",
-      "Reason": "reachable opt-in; 0 of 4 profiles in this plan/flavor select it",
-      "Profiles": 4
     },
     {
       "Kind": "Feature",
@@ -100745,8 +100671,8 @@
       "ID": "ReactorSCMReplay",
       "Flavor": "Tauri",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100754,8 +100680,8 @@
       "ID": "ReactorSCMReplay",
       "Flavor": "Electron",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100763,8 +100689,8 @@
       "ID": "ReactorSCMReplay",
       "Flavor": "RestNode",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100772,8 +100698,8 @@
       "ID": "ReactorSCMReplay",
       "Flavor": "RestBrowser",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100781,8 +100707,8 @@
       "ID": "ReactorSCMReplay",
       "Flavor": "Headless",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100790,8 +100716,8 @@
       "ID": "ReactorSCMReplay",
       "Flavor": "Embedded",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100799,8 +100725,8 @@
       "ID": "ReactorSCMReplay",
       "Flavor": "Minimal",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100808,8 +100734,8 @@
       "ID": "ReactorSCMReplay",
       "Flavor": "GroveWASMWorker",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100817,8 +100743,8 @@
       "ID": "ReactorNotificationProgress",
       "Flavor": "Tauri",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100826,8 +100752,8 @@
       "ID": "ReactorNotificationProgress",
       "Flavor": "Electron",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100835,8 +100761,8 @@
       "ID": "ReactorNotificationProgress",
       "Flavor": "RestNode",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100844,8 +100770,8 @@
       "ID": "ReactorNotificationProgress",
       "Flavor": "RestBrowser",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100853,8 +100779,8 @@
       "ID": "ReactorNotificationProgress",
       "Flavor": "Headless",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100862,8 +100788,8 @@
       "ID": "ReactorNotificationProgress",
       "Flavor": "Embedded",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100871,8 +100797,8 @@
       "ID": "ReactorNotificationProgress",
       "Flavor": "Minimal",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100880,8 +100806,8 @@
       "ID": "ReactorNotificationProgress",
       "Flavor": "GroveWASMWorker",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100889,8 +100815,8 @@
       "ID": "ReactorGitProcess",
       "Flavor": "Tauri",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100898,8 +100824,8 @@
       "ID": "ReactorGitProcess",
       "Flavor": "Electron",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100907,8 +100833,8 @@
       "ID": "ReactorGitProcess",
       "Flavor": "RestNode",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100916,8 +100842,8 @@
       "ID": "ReactorGitProcess",
       "Flavor": "RestBrowser",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100925,8 +100851,8 @@
       "ID": "ReactorGitProcess",
       "Flavor": "Headless",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100934,8 +100860,8 @@
       "ID": "ReactorGitProcess",
       "Flavor": "Embedded",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100943,8 +100869,8 @@
       "ID": "ReactorGitProcess",
       "Flavor": "Minimal",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -100952,8 +100878,8 @@
       "ID": "ReactorGitProcess",
       "Flavor": "GroveWASMWorker",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "ReactorOnly",
       "Policy": "Reactor"
     },
     {
@@ -101609,8 +101535,8 @@
       "ID": "ReactorIndexing",
       "Flavor": "Tauri",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "LegacyOptIn",
       "Policy": "OptIn"
     },
     {
@@ -101618,8 +101544,8 @@
       "ID": "ReactorIndexing",
       "Flavor": "Electron",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "LegacyOptIn",
       "Policy": "OptIn"
     },
     {
@@ -101654,8 +101580,8 @@
       "ID": "ReactorIndexing",
       "Flavor": "Embedded",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "LegacyOptIn",
       "Policy": "OptIn"
     },
     {
@@ -101663,8 +101589,8 @@
       "ID": "ReactorIndexing",
       "Flavor": "Minimal",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "LegacyOptIn",
       "Policy": "OptIn"
     },
     {
@@ -101672,8 +101598,8 @@
       "ID": "ReactorIndexing",
       "Flavor": "GroveWASMWorker",
       "Legacy": "Unavailable",
-      "Reactor": "Unavailable",
-      "Status": "OptInOnly",
+      "Reactor": "Reactor",
+      "Status": "LegacyOptIn",
       "Policy": "OptIn"
     },
     {
@@ -104376,7 +104302,7 @@
     {
       "ID": "Omissions",
       "Ok": true,
-      "Detail": "829 unavailable cells all carry an accepted omission policy (0 unclassified)"
+      "Detail": "800 unavailable cells all carry an accepted omission policy (0 unclassified)"
     },
     {
       "ID": "Parity",
@@ -104421,7 +104347,7 @@
     {
       "ID": "Findings",
       "Ok": true,
-      "Detail": "0 error findings (0 warning(s), 3 note(s))"
+      "Detail": "0 error findings (0 warning(s), 2 note(s))"
     }
   ],
   "Findings": [
@@ -104434,14 +104360,8 @@
     {
       "Severity": "Note",
       "Code": "feature-core-gap",
-      "Message": "23 opt-in feature(s) are compiled only when an explicit `--features`/CargoFeatures opt-in names them; no generated profile selects them: Mountain::Debug, Mountain::DebugREPL, Mountain::ResearchPreview, Mountain::PluginFS, Mountain::MistDNS, Mountain::MistWebSocket, Mountain::TauriProfileACL, Mountain::trace, Mountain::cocoon, Mountain::grove, Mountain::Telemetry, Mountain::Test, Rest::TestStage, Rest::Console, Rest::FactScanCacheTest, Maintain::Reactor, Maintain::TestStage, Maintain::Query, Air::ReactorIndexing, Air::MistDNS, Air::appimage, Air::deb, Air::rpm",
+      "Message": "22 opt-in feature(s) are compiled only when an explicit `--features`/CargoFeatures opt-in names them; no generated profile selects them: Mountain::Debug, Mountain::DebugREPL, Mountain::ResearchPreview, Mountain::PluginFS, Mountain::MistDNS, Mountain::MistWebSocket, Mountain::TauriProfileACL, Mountain::trace, Mountain::cocoon, Mountain::grove, Mountain::Telemetry, Mountain::Test, Rest::TestStage, Rest::Console, Rest::FactScanCacheTest, Maintain::Reactor, Maintain::TestStage, Maintain::Query, Air::MistDNS, Air::appimage, Air::deb, Air::rpm",
       "Subject": "FeatureCore:opt-in-features-unselected"
-    },
-    {
-      "Severity": "Note",
-      "Code": "feature-core-gap",
-      "Message": "declared Reactor* slices intentionally outside ReactorBackend until their focused tests pass: ReactorSCMReplay, ReactorNotificationProgress, ReactorGitProcess",
-      "Subject": "FeatureCore:reactor-not-umbrella"
     }
   ],
   "Counts": {
@@ -104450,15 +104370,15 @@
     "Capabilities": 33,
     "Cells": 1856,
     "Assignments": 11136,
-    "Available": 6124,
-    "Unavailable": 5012,
-    "Default": 6076,
-    "OptIn": 48,
-    "Omissions": 829,
+    "Available": 6308,
+    "Unavailable": 4828,
+    "Default": 6220,
+    "OptIn": 88,
+    "Omissions": 800,
     "Unclassified": 0,
     "Regressions": 0,
     "Errors": 0,
     "Warnings": 0
   },
-  "Digest": "17ae2bd2a5f5ab940ca7c05a45e996345112a428bebd5beb3885352f0debf8ec"
+  "Digest": "b8ef04d6dfc55dd9ac3505870de0abef58a32324602ab47e2c8bc3df0ebfd5ef"
 }

@@ -1,6 +1,7 @@
 //! # Syntactic::TypeScript::Machine::Apply::Append: Append
 
-/// Append one new declaration rendered through an OXC-parsed stub.
+/// Append one new declaration built as a typed OXC AST node and rendered
+/// through the shared program emitter.
 pub(in crate::TypeScript::Machine) fn Fn(
 	Source:&str,
 
@@ -8,50 +9,47 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 	Value:&Model::Value::Enum,
 ) -> Result<String, String> {
-	let Stub = format!("export const {Name} = 0;");
+	let Allocator = Allocator::default();
 
-	let Code = Render_Stub(&Stub, Value)?;
+	let Init = Build(Value, &Allocator)?;
+
+	let Declaration = Const(Name, Init, &Allocator);
+
+	let Builder = AstBuilder::new(&Allocator);
+
+	let Export =
+		Statement::new_export_declaration(SPAN, Declaration, &Builder);
+
+	let Program = Program::new(
+		SPAN,
+		SourceType::ts(),
+		"",
+		[],
+		None,
+		[],
+		[Export],
+		&Builder,
+	);
+
+	let Code = Render_Program(&Program);
 
 	let Declaration = Code.trim_end();
 
 	Ok(format!("{}\n\n{Declaration}\n", Source.trim_end()))
 }
 
-use std::{collections::BTreeSet, path::Path};
-
 use oxc_allocator::Allocator;
 use oxc_ast::{
-	ast::{
-		Argument,
-		ArrayExpressionElement,
-		Declaration as OxcDeclaration,
-		Expression,
-		ObjectExpression,
-		ObjectPropertyKind,
-		Program,
-		PropertyKey,
-		Statement,
-		TSInterfaceBody,
-		TSLiteral,
-		TSSignature,
-		TSTupleElement,
-		TSType,
-		TSTypeAliasDeclaration,
-		TSTypeAnnotation,
-		TSTypeName,
-		TSTypeOperatorOperator,
-		TSTypeParameterInstantiation,
-		VariableDeclaration,
-	},
+	ast::{Program, Statement},
 	builder::AstBuilder,
 };
-use oxc_codegen::Codegen;
-use oxc_span::{GetSpan, SPAN, SourceType};
+use oxc_span::{SPAN, SourceType};
 
 use crate::TypeScript::{
+	Emit::Const::Fn as Const,
 	Machine::{
-		Read::Declaration::Fn as Declaration,
-		Render::Render_Stub::Fn as Render_Stub,
+		Build::Build::Fn as Build,
+		Render::Render_Program::Fn as Render_Program,
 	},
 	Model,
 };

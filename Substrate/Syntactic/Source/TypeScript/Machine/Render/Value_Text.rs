@@ -1,10 +1,25 @@
 //! # Syntactic::TypeScript::Machine::Render::Value_Text: Value_Text
 
-/// Render one value expression as text through a parsed stub program.
+/// Render one value expression as text through the typed OXC AST builder and
+/// the shared single-node emitter.
+///
+/// The expression is built inside a typed `const __Value = <Value>;`
+/// declaration and printed in initializer position (the same context the
+/// machine's program renderer uses), then the fixed declaration wrapper is
+/// removed; no stub source text is parsed to obtain an initializer slot.
 pub(in crate::TypeScript::Machine) fn Fn(
 	Value:&Model::Value::Enum,
 ) -> Result<String, String> {
-	let Code = Render_Stub("const __Value = 0;", Value)?;
+	let Allocator = Allocator::default();
+
+	let Built = Build(Value, &Allocator)?;
+
+	let Declaration = Const("__Value", Built, &Allocator);
+
+	let Statement = Statement::from(Declaration);
+
+	let Code =
+		crate::TypeScript::Emit::Node::Fn(&Statement, Context::default());
 
 	Ok(Code
 		.strip_prefix("const __Value = ")
@@ -13,38 +28,12 @@ pub(in crate::TypeScript::Machine) fn Fn(
 		.to_string())
 }
 
-use std::{collections::BTreeSet, path::Path};
-
 use oxc_allocator::Allocator;
-use oxc_ast::{
-	ast::{
-		Argument,
-		ArrayExpressionElement,
-		Declaration as OxcDeclaration,
-		Expression,
-		ObjectExpression,
-		ObjectPropertyKind,
-		Program,
-		PropertyKey,
-		Statement,
-		TSInterfaceBody,
-		TSLiteral,
-		TSSignature,
-		TSTupleElement,
-		TSType,
-		TSTypeAliasDeclaration,
-		TSTypeAnnotation,
-		TSTypeName,
-		TSTypeOperatorOperator,
-		TSTypeParameterInstantiation,
-		VariableDeclaration,
-	},
-	builder::AstBuilder,
-};
-use oxc_codegen::Codegen;
-use oxc_span::{GetSpan, SPAN, SourceType};
+use oxc_ast::ast::Statement;
+use oxc_codegen::Context;
 
 use crate::TypeScript::{
-	Machine::Render::Render_Stub::Fn as Render_Stub,
+	Emit::Const::Fn as Const,
+	Machine::Build::Build::Fn as Build,
 	Model,
 };

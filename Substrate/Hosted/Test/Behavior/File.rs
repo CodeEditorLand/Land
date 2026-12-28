@@ -16,6 +16,8 @@
 //!   untouched (mtime preserved), and leave no temporary sibling behind.
 //! - `Clear_Removes_And_Recreates`: `File::Clear::Fn` MUST remove a stale tree,
 //!   recreate the directory empty and treat a missing directory as clear.
+//! - `Workspace_Root_Finds_Workspace_Ancestor`: `File::Workspace_Root::Fn` MUST
+//!   return the nearest ancestor whose `Cargo.toml` declares `[workspace]`.
 //!
 //! ## Limits
 //!
@@ -35,3 +37,6 @@ pub mod WriteChangedAtomic_Preserves_Identical_And_Replaces_Changed;
 
 #[path = "File/Clear_Removes_And_Recreates.rs"]
 pub mod Clear_Removes_And_Recreates;
+
+#[path = "File/Workspace_Root_Finds_Workspace_Ancestor.rs"]
+pub mod Workspace_Root_Finds_Workspace_Ancestor;

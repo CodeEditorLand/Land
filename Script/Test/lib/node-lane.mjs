@@ -1057,6 +1057,72 @@ export function installTestRuntimeResolver({
 }
 
 /**
+ * Remove a throwaway tree, tolerating transient Windows sharing violations.
+ *
+ * Git and other test child processes can briefly keep handles on files under
+ * the fixture root after a module finishes (`EPERM`, `EBUSY`, `ENOTEMPTY`
+ * from `fs.rmSync`). `maxRetries`/`retryDelay` make Node itself back off for
+ * those codes; the outer loop adds a bounded synchronous backoff and reports
+ * whether the tree is gone instead of throwing, so a completed run always
+ * keeps its original test result and report.
+ *
+ * @param {string} target
+ * @param {{ attempts?: number, delayMs?: number }} [options]
+ * @returns {boolean} true when the tree is gone
+ */
+export function removeTreeWithRetry(target, { attempts = 8, delayMs = 125 } = {}) {
+	/** @type {NodeJS.ErrnoException | undefined} */
+	let lastError;
+	const retryable = new Set([
+		"EBUSY",
+		"EPERM",
+		"ENOTEMPTY",
+		"EACCES",
+		"EMFILE",
+		"ENFILE",
+	]);
+
+	for (let attempt = 0; attempt < attempts; attempt++) {
+		try {
+			fs.rmSync(target, {
+				force: true,
+				maxRetries: 4,
+				recursive: true,
+				retryDelay: delayMs,
+			});
+			return true;
+		} catch (error) {
+			lastError = /** @type {NodeJS.ErrnoException} */ (error);
+
+			if (!retryable.has(lastError?.code ?? "")) {
+				break;
+			}
+
+			if (attempt + 1 < attempts) {
+				// Synchronous short backoff: cleanup runs in a `finally` block
+				// that cannot await, and the run has already produced its result.
+				Atomics.wait(
+					new Int32Array(new SharedArrayBuffer(4)),
+					0,
+					0,
+					delayMs * (attempt + 1),
+				);
+			}
+		}
+	}
+
+	if (!fs.existsSync(target)) {
+		return true;
+	}
+
+	process.stderr.write(
+		`land-test: warning: could not remove fixture root ${target}: ${lastError?.message ?? lastError}\n`,
+	);
+
+	return false;
+}
+
+/**
  * Build a throwaway repo-shaped fixture root for the Node lane.
  *
  * Layout (all under a fresh temp directory, removed by `cleanup()`):
@@ -1207,7 +1273,9 @@ export function prepareFixtureRoot({ repoRoot, outRoot, outDir }) {
 
 		return {
 			cleanup() {
-				fs.rmSync(root, { force: true, recursive: true });
+				// Never throw: a transient Windows lock on a leftover temp file
+				// must not discard the result of an otherwise completed run.
+				removeTreeWithRetry(root);
 			},
 			fileRootURL,
 			fixtureNodeModules,
@@ -1222,7 +1290,7 @@ export function prepareFixtureRoot({ repoRoot, outRoot, outDir }) {
 			srcDir,
 		};
 	} catch (error) {
-		fs.rmSync(root, { force: true, recursive: true });
+		removeTreeWithRetry(root);
 		throw error;
 	}
 }

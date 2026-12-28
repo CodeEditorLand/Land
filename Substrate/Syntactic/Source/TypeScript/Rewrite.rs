@@ -15,6 +15,10 @@
 //! - `Module::Source::Fn` MUST locate static import and re-export source
 //!   literals through OXC and replace only each literal span, preserving the
 //!   surrounding text and quote style.
+//! - `Import_Specifier::Fn` MUST collect every static import, `export ... from`,
+//!   literal dynamic `import()` and literal `require()`/`importAMDNodeModule()`
+//!   specifier of one module by walking the OXC AST, never by regex or byte
+//!   scan; consumers that only need the specifiers share this one walk.
 //! - `Call::Argument::Fn` MUST replace the selected call argument at its parsed
 //!   span with an OXC-rendered expression; `Call::String_Argument::Fn` replaces
 //!   it with an OXC-rendered JavaScript string literal.
@@ -38,5 +42,7 @@ pub mod Fault;
 pub mod Fn;
 
 pub mod Import_Call;
+
+pub mod Import_Specifier;
 
 pub mod Module;

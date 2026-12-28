@@ -985,7 +985,7 @@
       "Family": "feature-gate-honesty,air-indexing",
       "Availability": "UpstreamShim",
       "NonReactor": "Upstream VS Code file-search shim backed by Air",
-      "Reactor": "Same upstream shim; Air ReactorIndexer slice under ReactorIndexing"
+      "Reactor": "Same upstream shim; Air ReactorIndexer slice under ReactorIndexing for desktop -reactor profiles"
     },
     {
       "Feature": "terminals",

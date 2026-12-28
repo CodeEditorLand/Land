@@ -90,136 +90,10 @@ const LOCK_FILE:&str = ".land-emit-cache.lock";
 /// Prefix of sibling manifest temporary files written by `Write_Manifest`.
 const TEMP_PREFIX:&str = ".manifest.tsv.land-emit-tmp-";
 
-/// Default bounded wait for the cache lock before skipping a record.
-const DEFAULT_LOCK_WAIT_MS:u64 = 2_000;
-
-/// Default age after which a lock left by a crashed process may be stolen.
-const DEFAULT_LOCK_STALE_MS:u64 = 300_000;
-
-/// Default age after which a leftover manifest temp file may be pruned.
-const DEFAULT_TEMP_GRACE_SECS:u64 = 300;
-
-/// Default minimum interval between last-used refreshes of one hit row.
-const DEFAULT_REFRESH_SECS:u64 = 300;
-
-/// Default maximum number of manifest rows kept (`0` disables the cap).
-const DEFAULT_MAX_ENTRIES:usize = 4_096;
-
-/// Default age after which a manifest row is evicted (`0` disables the cap).
-const DEFAULT_MAX_AGE_SECS:u64 = 30 * 24 * 60 * 60;
-
-/// Default maximum total size of referenced output files (`0` disables it).
-const DEFAULT_MAX_BYTES:u64 = 512 * 1024 * 1024;
-
-/// Bounded lock wait and cache-growth limits for one cache context.
-#[derive(Clone, Copy, Debug)]
-pub(super) struct Limits {
-	/// Longest wait for the cache lock before a commit is skipped.
-	Lock_Wait:std::time::Duration,
-
-	/// Age after which an existing lock file may be stolen.
-	Lock_Stale:std::time::Duration,
-
-	/// Age after which a leftover manifest temp file may be removed.
-	Temp_Grace:std::time::Duration,
-
-	/// Minimum interval between last-used refreshes of one hit row.
-	Refresh:std::time::Duration,
-
-	/// Maximum number of manifest rows kept; `0` means unbounded.
-	Max_Entries:usize,
-
-	/// Maximum row age; `None` means no age eviction.
-	Max_Age:Option<std::time::Duration>,
-
-	/// Maximum total size of referenced output files; `None` is unbounded.
-	Max_Bytes:Option<u64>,
-
-	/// Whether per-decision and collection traces print to stderr.
-	Trace:bool,
-}
-
-impl Default for Limits {
-	fn default() -> Self {
-		Self {
-			Lock_Wait:std::time::Duration::from_millis(DEFAULT_LOCK_WAIT_MS),
-
-			Lock_Stale:std::time::Duration::from_millis(DEFAULT_LOCK_STALE_MS),
-
-			Temp_Grace:std::time::Duration::from_secs(DEFAULT_TEMP_GRACE_SECS),
-
-			Refresh:std::time::Duration::from_secs(DEFAULT_REFRESH_SECS),
-
-			Max_Entries:DEFAULT_MAX_ENTRIES,
-
-			Max_Age:Some(std::time::Duration::from_secs(DEFAULT_MAX_AGE_SECS)),
-
-			Max_Bytes:Some(DEFAULT_MAX_BYTES),
-
-			Trace:false,
-		}
-	}
-}
-
-impl Limits {
-	/// Read the cache knobs from the environment; malformed values keep the
-	/// default and zero disables the entry/age/size caps.
-	fn From_Env() -> Self {
-		let mut Out = Self::default();
-
-		if let Some(Value) = Env_U64("LAND_REACTOR_EMIT_CACHE_LOCK_MS") {
-			Out.Lock_Wait = std::time::Duration::from_millis(Value);
-		}
-
-		if let Some(Value) = Env_U64("LAND_REACTOR_EMIT_CACHE_LOCK_STALE_MS") {
-			Out.Lock_Stale = std::time::Duration::from_millis(Value);
-		}
-
-		if let Some(Value) = Env_U64("LAND_REACTOR_EMIT_CACHE_TEMP_GRACE_SECS")
-		{
-			Out.Temp_Grace = std::time::Duration::from_secs(Value);
-		}
-
-		if let Some(Value) = Env_U64("LAND_REACTOR_EMIT_CACHE_REFRESH_SECS") {
-			Out.Refresh = std::time::Duration::from_secs(Value);
-		}
-
-		if let Some(Value) = Env_U64("LAND_REACTOR_EMIT_CACHE_MAX_ENTRIES") {
-			Out.Max_Entries = Value as usize;
-		}
-
-		if let Some(Value) = Env_U64("LAND_REACTOR_EMIT_CACHE_MAX_AGE_SECS") {
-			Out.Max_Age =
-				(Value > 0).then(|| std::time::Duration::from_secs(Value));
-		}
-
-		if let Some(Value) = Env_U64("LAND_REACTOR_EMIT_CACHE_MAX_BYTES") {
-			Out.Max_Bytes = (Value > 0).then_some(Value);
-		}
-
-		Out.Trace = std::env::var("LAND_REACTOR_EMIT_CACHE_TRACE")
-			.ok()
-			.map(|Value| Value.trim() == "1")
-			.unwrap_or(false);
-
-		Out
-	}
-}
-
-/// Parse one unsigned environment knob; unset or malformed is `None`.
-fn Env_U64(Name:&str) -> Option<u64> {
-	std::env::var(Name).ok()?.trim().parse::<u64>().ok()
-}
+use Hosted::Cache::{Limits, Lock};
 
 /// Whether the reactor build cache is enabled for this process.
-pub(super) fn Enabled() -> bool {
-	!std::env::var("LAND_REACTOR_BUILD").ok().is_some_and(|Value| {
-		matches!(
-			Value.trim().to_ascii_lowercase().as_str(),
-			"0" | "false" | "off" | "no" | "disabled"
-		)
-	})
-}
+pub(super) fn Enabled() -> bool { Hosted::Cache::Enabled::Fn() }
 
 /// Print one emit-cache decision or collection summary when tracing is on.
 fn Trace(Context:&Context, What:&str) {
@@ -255,7 +129,8 @@ impl Context {
 	pub(super) fn Of() -> Option<Self> {
 		let CWD = std::env::current_dir().ok()?;
 
-		let Workspace = Workspace_Root(&CWD).unwrap_or_else(|| CWD.clone());
+		let Workspace = Hosted::File::Workspace_Root::Fn(&CWD)
+			.unwrap_or_else(|| CWD.clone());
 
 		let Dir = match std::env::var("LAND_REACTOR_BUILD_CACHE") {
 			Ok(Explicit) if !Explicit.trim().is_empty() => {
@@ -276,7 +151,7 @@ impl Context {
 			Dir,
 			CWD,
 			Workspace,
-			Limits:Limits::From_Env(),
+			Limits:Limits::From_Env("LAND_REACTOR_EMIT_CACHE"),
 			Counters:Global_Counters(),
 		})
 	}
@@ -372,23 +247,6 @@ impl Counters {
 /// Seconds since the Unix epoch; `0` when the clock is before it.
 fn Now_Secs() -> u64 { Hosted::Time::Now_Seconds::Fn() }
 
-/// The nearest ancestor of `Start` whose `Cargo.toml` declares a workspace.
-fn Workspace_Root(Start:&Path) -> Option<PathBuf> {
-	let mut Current = Some(Start);
-
-	while let Some(Dir) = Current {
-		if let Ok(Text) = std::fs::read_to_string(Dir.join("Cargo.toml")) {
-			if Text.lines().any(|Line| Line.trim() == "[workspace]") {
-				return Some(Dir.to_path_buf());
-			}
-		}
-
-		Current = Dir.parent();
-	}
-
-	None
-}
-
 /// One output's key: normalized path plus the digest of every input factor.
 struct Key {
 	Path:String,
@@ -458,7 +316,7 @@ fn Source_Fingerprint(Workspace:&Path) -> String {
 
 		let mut Files = Vec::new();
 
-		Collect_Sources(&Root, &Root, &mut Files);
+		Hosted::Cache::Collect_Sources::Fn(&Root, &Root, &mut Files);
 
 		Files.sort();
 
@@ -488,33 +346,6 @@ fn Source_Fingerprint(Workspace:&Path) -> String {
 	}
 
 	Hosted::Digest::Bytes::Fn(&Material)
-}
-
-/// Collect `.rs` paths relative to `Root`, skipping `Test`/`Tests` trees.
-fn Collect_Sources(Root:&Path, Dir:&Path, Out:&mut Vec<String>) {
-	let Ok(Entries) = std::fs::read_dir(Dir) else {
-		return;
-	};
-
-	for Entry in Entries.flatten() {
-		let Path = Entry.path();
-
-		let Name = Entry.file_name();
-
-		let Name = Name.to_string_lossy();
-
-		if Path.is_dir() {
-			if Name == "Test" || Name == "Tests" {
-				continue;
-			}
-
-			Collect_Sources(Root, &Path, Out);
-		} else if Name.ends_with(".rs") {
-			if let Ok(Rel) = Path.strip_prefix(Root) {
-				Out.push(Hosted::Path::Slash::Fn(&Rel.to_string_lossy()));
-			}
-		}
-	}
 }
 
 /// The key of one emit: `At` normalized against the workspace, and the digest
@@ -554,7 +385,7 @@ fn Key_Path(At:&Path, CWD:&Path, Workspace:&Path) -> Option<String> {
 	let Absolute =
 		if At.is_absolute() { At.to_path_buf() } else { CWD.join(At) };
 
-	let Cleaned = Clean(&Absolute);
+	let Cleaned = Hosted::Cache::Clean::Fn(&Absolute);
 
 	let Shown = Cleaned
 		.strip_prefix(Workspace)
@@ -573,25 +404,6 @@ fn Key_Path(At:&Path, CWD:&Path, Workspace:&Path) -> Option<String> {
 	}
 
 	Some(Text)
-}
-
-/// Lexically remove `.` and `..` components without touching the filesystem.
-fn Clean(At:&Path) -> PathBuf {
-	let mut Out = PathBuf::new();
-
-	for Component in At.components() {
-		match Component {
-			Component::CurDir => {},
-
-			Component::ParentDir => {
-				let _ = Out.pop();
-			},
-
-			Other => Out.push(Other.as_os_str()),
-		}
-	}
-
-	Out
 }
 
 /// The manifest file inside the cache directory.
@@ -642,7 +454,10 @@ fn Parse(Text:&str) -> BBTreeMap<String, Entry> {
 			_ => continue,
 		};
 
-		if !Is_Digest(Input) || !Is_Digest(Output) || !Valid_Path(Path) {
+		if !Is_Digest(Input)
+			|| !Is_Digest(Output)
+			|| !Hosted::Cache::Valid_Path::Fn(Path)
+		{
 			continue;
 		}
 
@@ -723,15 +538,6 @@ fn Is_Digest(Value:&str) -> bool {
 			.all(|Each| Each.is_ascii_digit() || (b'a'..=b'f').contains(&Each))
 }
 
-/// Whether a manifest path can be stored on one TSV line.
-fn Valid_Path(Value:&str) -> bool {
-	!Value.is_empty()
-		&& !Value.contains('\t')
-		&& !Value.contains('\n')
-		&& !Value.contains('\r')
-		&& !Value.contains('\0')
-}
-
 /// A hit needs the recorded input digest to match this key and the existing
 /// output file's digest to match the recorded output digest.
 fn Fresh(Entry:Option<&Entry>, Key:&Key, Output:Option<&str>) -> bool {
@@ -744,79 +550,11 @@ fn Fresh(Entry:Option<&Entry>, Key:&Key, Output:Option<&str>) -> bool {
 	}
 }
 
-/// The held cache lock; removes its file on drop only while it still carries
-/// this acquisition's token, so a lock stolen after the stale threshold is
-/// never removed by its original owner.
-struct Lock {
-	At:PathBuf,
-
-	Token:String,
-}
-
-impl Drop for Lock {
-	fn drop(&mut self) {
-		if std::fs::read_to_string(&self.At).ok().as_deref()
-			== Some(self.Token.as_str())
-		{
-			let _ = std::fs::remove_file(&self.At);
-		}
-	}
-}
-
 /// Acquire the per-directory cache lock, waiting at most `Wait`. Returns
 /// `None` on contention or when the cache directory cannot be written;
 /// callers then skip the cache write and keep the emitted output.
 fn Acquire(Context:&Context, Wait:std::time::Duration) -> Option<Lock> {
-	std::fs::create_dir_all(&Context.Dir).ok()?;
-
-	let At = Context.Dir.join(LOCK_FILE);
-
-	let Deadline = std::time::Instant::now() + Wait;
-
-	loop {
-		match std::fs::OpenOptions::new().write(true).create_new(true).open(&At)
-		{
-			Ok(mut File) => {
-				let Token = format!(
-					"{}\t{}\n",
-					std::process::id(),
-					NEXT.fetch_add(1, Ordering::Relaxed)
-				);
-
-				if std::io::Write::write_all(&mut File, Token.as_bytes())
-					.is_err()
-				{
-					let _ = std::fs::remove_file(&At);
-
-					return None;
-				}
-
-				return Some(Lock { At, Token });
-			},
-
-			Err(Why) if Why.kind() == std::io::ErrorKind::AlreadyExists => {
-				if std::fs::metadata(&At)
-					.ok()
-					.and_then(|Meta| Meta.modified().ok())
-					.and_then(|Time| Time.elapsed().ok())
-					.map(|Age| Age >= Context.Limits.Lock_Stale)
-					.unwrap_or(false)
-				{
-					let _ = std::fs::remove_file(&At);
-
-					continue;
-				}
-
-				if std::time::Instant::now() >= Deadline {
-					return None;
-				}
-
-				std::thread::sleep(std::time::Duration::from_millis(20));
-			},
-
-			Err(_) => return None,
-		}
-	}
+	Lock::Acquire(&Context.Dir, LOCK_FILE, Wait, Context.Limits.Lock_Stale)
 }
 
 /// Refresh one hit row's last-used timestamp at most once per `Refresh`, under
@@ -921,33 +659,11 @@ fn Oldest(Entries:&BBTreeMap<String, Entry>, Keep:&str) -> Option<String> {
 /// with the cache lock held; a temp file younger than the grace period may
 /// belong to a writer whose lock was stolen and is left alone.
 fn Sweep_Temps(Context:&Context) -> u64 {
-	let Ok(Entries) = std::fs::read_dir(&Context.Dir) else {
-		return 0;
-	};
-
-	let Now = std::time::SystemTime::now();
-
-	let mut Removed = 0u64;
-
-	for Entry in Entries.flatten() {
-		if !Entry.file_name().to_string_lossy().starts_with(TEMP_PREFIX) {
-			continue;
-		}
-
-		if Entry
-			.metadata()
-			.ok()
-			.and_then(|Meta| Meta.modified().ok())
-			.and_then(|Time| Now.duration_since(Time).ok())
-			.map(|Age| Age >= Context.Limits.Temp_Grace)
-			.unwrap_or(false)
-			&& std::fs::remove_file(Entry.path()).is_ok()
-		{
-			Removed += 1;
-		}
-	}
-
-	Removed
+	Hosted::Cache::Sweep_Temps::Fn(
+		&Context.Dir,
+		TEMP_PREFIX,
+		Context.Limits.Temp_Grace,
+	)
 }
 
 /// Enforce the entry/age/size limits on `Entries`, drop rows whose output file
@@ -1143,7 +859,7 @@ fn Direct(At:&Path, Text:&str, Producer:&str) -> Result::Type<bool> {
 static NEXT:AtomicU64 = AtomicU64::new(0);
 
 use std::{
-	path::{Component, Path, PathBuf},
+	path::{Path, PathBuf},
 	sync::{
 		Arc,
 		OnceLock,

@@ -19,7 +19,9 @@ include = [
 [build]
 target-dir = "Target"
 rustdocflags = ["-Zunstable-options", "--enable-index-page"]
-jobs = 8
+# `jobs` is intentionally unset: Cargo defaults to the host's logical CPU
+# count (12 on the matrix host), while a hardcoded 8 left a third of the
+# machine idle on every cold compile.
 
 [env]
 # Incremental compilation is off everywhere: it writes per-crate state that
@@ -65,15 +67,13 @@ panic = "abort"
 [profile.dev.package."*"]
 opt-level = 0
 incremental = false
-[profile.release]
-opt-level = 3
-codegen-units = 1
-debug = false
-# `lto = true` is fat LTO; it ICEd on rustc 1.102.0-nightly (e25a27c33) in
-# rustc_codegen_llvm::back::lto::thin_lto - set false if it returns.
-lto = true
-panic = "abort"
-strip = true
+
+# `[profile.release]` lives only in the workspace manifest (`Cargo.toml`).
+# Cargo lets config profile settings override the manifest, so repeating the
+# table here silently won: this file's `lto = true` overrode the manifest's
+# documented `lto = false` (disabled after the rustc 1.102 nightly ICE in
+# `rustc_codegen_llvm::back::lto::thin_lto`). One owner for the release
+# profile: the manifest. Do not re-add `[profile.release]` here.
 
 [target.wasm32-wasi]
 rustflags = ["-C", "link-arg=-zstack-size=1048576"]

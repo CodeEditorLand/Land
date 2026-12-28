@@ -537,7 +537,19 @@ async function runNodeShards(args, runtime, options) {
 			workerStatuses: outcomes.map((o) => o.status),
 		};
 	} finally {
-		fs.rmSync(tempRoot, { force: true, recursive: true });
+		try {
+			fs.rmSync(tempRoot, {
+				force: true,
+				maxRetries: 10,
+				recursive: true,
+				retryDelay: 125,
+			});
+		} catch (error) {
+			// A locked shard scratch directory must not discard the merged report.
+			process.stderr.write(
+				`land-test: warning: could not remove shard scratch ${tempRoot}: ${error?.message ?? error}\n`,
+			);
+		}
 	}
 }
 

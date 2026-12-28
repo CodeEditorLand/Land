@@ -7,6 +7,14 @@ use super::{Certificate, OracleKind, Suite, Verdict};
 
 /// One suite's contribution to a `(surface, family)` certificate.
 struct Aggregate {
+	/// Canonical surface spelling of the group: the lexicographically smallest
+	/// raw spelling that contributed a check.
+	surface:String,
+
+	/// Canonical family spelling of the group: the lexicographically smallest
+	/// raw spelling that contributed a check.
+	family:String,
+
 	/// Contributing suite names, kept unique.
 	suites:Vec<String>,
 
@@ -90,25 +98,44 @@ impl Report {
 
 	/// Certificates aggregated per `(surface, family)` across every suite,
 	/// sorted ascending by `surface` then `family`.
+	///
+	/// `(surface, family)` identity is ASCII case-insensitive: spellings that
+	/// differ only in ASCII letter case certify one canonical group, and every
+	/// check of every spelling is summed into that group so distinct routes
+	/// stay counted. The group reports the lexicographically smallest raw
+	/// surface and family spelling among its checks.
 	pub fn certificates(&self) -> Vec<Certificate> {
 		let mut Aggregates:BBTreeMap<(String, String), Aggregate> =
 			BBTreeMap::new();
 
 		for suite in &self.suites {
 			for check in &suite.checks {
-				let Aggregate = Aggregates
-					.entry((check.surface.clone(), check.family.clone()))
-					.or_insert_with(|| {
-						Aggregate {
-							suites:Vec::new(),
-							oracle:OracleKind::Structural,
-							checks:0,
-							passed:0,
-							failed:0,
-							unsupported:0,
-							gaps:0,
-						}
-					});
+				let Key = (
+					check.surface.to_ascii_lowercase(),
+					check.family.to_ascii_lowercase(),
+				);
+
+				let Aggregate = Aggregates.entry(Key).or_insert_with(|| {
+					Aggregate {
+						surface:check.surface.clone(),
+						family:check.family.clone(),
+						suites:Vec::new(),
+						oracle:OracleKind::Structural,
+						checks:0,
+						passed:0,
+						failed:0,
+						unsupported:0,
+						gaps:0,
+					}
+				});
+
+				if check.surface < Aggregate.surface {
+					Aggregate.surface = check.surface.clone();
+				}
+
+				if check.family < Aggregate.family {
+					Aggregate.family = check.family.clone();
+				}
 
 				if suite.is_behavioural() {
 					Aggregate.oracle = OracleKind::Behavioural;
@@ -132,9 +159,19 @@ impl Report {
 			}
 		}
 
-		Aggregates
+		let mut Rows:Vec<(String, String, Aggregate)> = Aggregates
 			.into_iter()
-			.map(|((surface, family), Aggregate)| {
+			.map(|(_, Aggregate)| {
+				(Aggregate.surface.clone(), Aggregate.family.clone(), Aggregate)
+			})
+			.collect();
+
+		Rows.sort_by(|Left, Right| {
+			Left.0.cmp(&Right.0).then_with(|| Left.1.cmp(&Right.1))
+		});
+
+		Rows.into_iter()
+			.map(|(surface, family, Aggregate)| {
 				let mut Suites = Aggregate.suites;
 
 				Suites.sort();
@@ -154,18 +191,21 @@ impl Report {
 			.collect()
 	}
 
-	/// Certificates whose family equals `family`, sorted like
-	/// `certificates()`.
+	/// Certificates whose family equals `family` under ASCII case-insensitive
+	/// comparison, sorted like `certificates()`.
 	pub fn certificates_for_family(&self, family:&str) -> Vec<Certificate> {
 		self.certificates()
 			.into_iter()
-			.filter(|certificate| certificate.family == family)
+			.filter(|certificate| {
+				certificate.family.eq_ignore_ascii_case(family)
+			})
 			.collect()
 	}
 
-	/// Fidelity earned by one surface across every family: `Exact` only when
-	/// at least one check covers the surface, every check for it passed, and
-	/// at least one behavioural suite covers it; otherwise `Unverified`.
+	/// Fidelity earned by one surface across every family, matching `surface`
+	/// ASCII case-insensitively: `Exact` only when at least one check covers
+	/// the surface, every check for it passed, and at least one behavioural
+	/// suite covers it; otherwise `Unverified`.
 	pub fn fidelity_for(&self, surface:&str) -> Fidelity {
 		let mut Checks = 0usize;
 
@@ -175,7 +215,7 @@ impl Report {
 
 		for suite in &self.suites {
 			for check in &suite.checks {
-				if check.surface != surface {
+				if !check.surface.eq_ignore_ascii_case(surface) {
 					continue;
 				}
 

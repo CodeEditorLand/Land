@@ -411,6 +411,12 @@ pub mod Marker {
 	/// Used by: Rest (`Rewrite::Resource::Icon`).
 	pub const Icon_Theme:&str = "/* __LAND_FILE_ICON_THEME_URL_REWRITE_V2__ */";
 
+	/// The file-icon-theme storage URL rebase marker in `fileIconThemeData.js`.
+	///
+	/// Used by: Rest (`Rewrite::Resource::Icon`).
+	pub const Icon_Theme_Storage:&str =
+		"/* __LAND_FILE_ICON_THEME_STORAGE_REBASE_V1__ */";
+
 	/// The `performance.mark` prefix for a rejected promise.
 	///
 	/// Used by: Rest (`Boot/Listeners.ts`), Mountain (diagnostics reader).

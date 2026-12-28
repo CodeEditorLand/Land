@@ -18,7 +18,7 @@ This shell uses the workbench entry `Element/Sky/Source/Workbench/Electron/Layou
 
 Legacy Electron-compat shim label on Tauri: the Tauri-built Mountain package loads the desktop workbench with Electron-shaped globals and polyfills; no Electron runtime is used.
 
-The app runs inside a Tauri-built Mountain package. The `Electron` shell label is a legacy Electron-compat shim: Wind installs Electron globals over Tauri, Rest polyfills `ipcRenderer`/`process`, and Sky's Electron layout uses Tauri events. No Electron runtime is used.
+The `Electron` shell label is a legacy Electron-compat label on a Tauri-built Mountain package: Wind installs Electron globals over Tauri, Rest polyfills `ipcRenderer`/`process`, and Sky's Electron layout uses Tauri events. No Electron runtime is launched, Mountain opens no window for `Shell=Electron` (`Route::Branch::Predicate::Opens_Window` is false; the runtime path is `electron-service`), and Wind/Sky construct no `ElectronIPC` renderer transport. The profile builds and packages, but it is unsupported at runtime.
 
 The shell page is `Element/Sky/Source/Shell/Electron.astro` and the workbench entry is `Element/Sky/Source/Workbench/Electron/Layout.astro`.
 

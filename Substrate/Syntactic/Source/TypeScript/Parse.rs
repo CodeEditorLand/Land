@@ -8,6 +8,9 @@
 //! - `Expression::Fn` MUST be the one OXC expression parse boundary, and
 //!   `Report::Fn`/`Report::Diagnostics` the structured diagnostic projection
 //!   over the same OXC diagnostics.
+//! - `Type::Fn` MUST be the one type-text parse boundary; OXC 0.163 has no
+//!   public single-type parser, so the shared `type __Tail = <Text>;` wrapper
+//!   is the documented residual and every type-text caller goes through it.
 //! - An unknown file extension keeps the historical unambiguous JavaScript
 //!   fallback in `File::Fn`.
 //!
@@ -28,3 +31,5 @@ pub mod Fn;
 pub mod Report;
 
 pub mod Tokens;
+
+pub mod Type;

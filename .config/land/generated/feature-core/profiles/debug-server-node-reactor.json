@@ -65,6 +65,9 @@
     "ReactorExtensionMetadata",
     "ReactorMementos",
     "ReactorDomainCommands",
+    "ReactorSCMReplay",
+    "ReactorNotificationProgress",
+    "ReactorGitProcess",
     "ReactorBuild",
     "RestReactorBuild",
     "DevLog"
@@ -811,32 +814,32 @@
     {
       "ID": "ReactorSCMReplay",
       "Owner": "Mountain",
-      "Enabled": false,
+      "Enabled": true,
       "Reachable": true,
       "Strategy": "RustNativeHostBoundary",
-      "Availability": "Unavailable",
-      "Implementation": "",
-      "Reason": "available opt-in; not selected by this profile"
+      "Availability": "Reactor",
+      "Implementation": "ReactorSCMReplay single-owner retained replay actor",
+      "Reason": "enabled"
     },
     {
       "ID": "ReactorNotificationProgress",
       "Owner": "Mountain",
-      "Enabled": false,
+      "Enabled": true,
       "Reachable": true,
       "Strategy": "RustNativeHostBoundary",
-      "Availability": "Unavailable",
-      "Implementation": "",
-      "Reason": "available opt-in; not selected by this profile"
+      "Availability": "Reactor",
+      "Implementation": "ReactorNotificationProgress coalescing actor",
+      "Reason": "enabled"
     },
     {
       "ID": "ReactorGitProcess",
       "Owner": "Mountain",
-      "Enabled": false,
+      "Enabled": true,
       "Reachable": true,
       "Strategy": "RustNativeHostBoundary",
-      "Availability": "Unavailable",
-      "Implementation": "",
-      "Reason": "available opt-in; not selected by this profile"
+      "Availability": "Reactor",
+      "Implementation": "ReactorGitProcess single-owner git process actor",
+      "Reason": "enabled"
     },
     {
       "ID": "ReactorBuild",
@@ -1041,7 +1044,7 @@
       "Family": "feature-gate-honesty,air-indexing",
       "Availability": "UpstreamShim",
       "NonReactor": "Upstream VS Code file-search shim backed by Air",
-      "Reactor": "Same upstream shim; Air ReactorIndexer slice under ReactorIndexing"
+      "Reactor": "Same upstream shim; Air ReactorIndexer slice under ReactorIndexing for desktop -reactor profiles"
     },
     {
       "Feature": "terminals",
@@ -1357,6 +1360,27 @@
       "Availability": "Reactor",
       "NonReactor": "Legacy non-reactor domain command path (unchanged default)",
       "Reactor": "ReactorDomainCommands slice"
+    },
+    {
+      "Feature": "ReactorSCMReplay",
+      "Family": "feature-gate-honesty,reactor-conformance",
+      "Availability": "Reactor",
+      "NonReactor": "Legacy inline SCM replay emit (unchanged default)",
+      "Reactor": "ReactorSCMReplay single-owner retained replay actor"
+    },
+    {
+      "Feature": "ReactorNotificationProgress",
+      "Family": "feature-gate-honesty,reactor-conformance",
+      "Availability": "Reactor",
+      "NonReactor": "Legacy inline notification progress emit (unchanged default)",
+      "Reactor": "ReactorNotificationProgress coalescing actor"
+    },
+    {
+      "Feature": "ReactorGitProcess",
+      "Family": "feature-gate-honesty,reactor-conformance",
+      "Availability": "Reactor",
+      "NonReactor": "Legacy global git PID map (unchanged default)",
+      "Reactor": "ReactorGitProcess single-owner git process actor"
     },
     {
       "Feature": "ReactorBuild",

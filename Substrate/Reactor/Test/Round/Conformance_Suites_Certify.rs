@@ -1029,4 +1029,109 @@ fn Fn() {
 	assert_eq!(Broken_Merge.fidelity_for("file:extra"), Fidelity::Unverified);
 
 	assert_eq!(Broken_Merge.fidelity_for("file:read"), Fidelity::Exact);
+
+	// Case-variant spellings of one (surface, family) certify one canonical
+	// group: every check is summed so distinct routes stay counted, the
+	// smallest raw spelling is the canonical surface and family, and lookups
+	// match ASCII case-insensitively.
+	let Case_Routing = Suite::new(
+		"Routing::Policy",
+		"Routing",
+		vec![
+			Check::Passed("upper/reveal", "Window.RevealRange", "Routing"),
+			Check::Passed("lower/reveal", "window.revealRange", "Routing"),
+			Check::Passed("mixed/reveal", "Window.RevealRange", "routing"),
+			Check::Passed("upper/show", "Window.ShowTextDocument", "Routing"),
+			Check::Passed("lower/show", "window.showTextDocument", "Routing"),
+			Check::Passed("distinct/open", "Window.OpenUri", "Routing"),
+			Check::Passed("upper/beh", "Window.Behavioural", "Routing"),
+		],
+	)
+	.structural();
+
+	let Case_Behavioural = Suite::new(
+		"Behaviour::Certify",
+		"Routing",
+		vec![Check::Passed("lower/beh", "window.behavioural", "Routing")],
+	);
+
+	let Case_Report =
+		Report::new(vec![Case_Behavioural.clone(), Case_Routing.clone()]);
+
+	let Case_Certificates = Case_Report.certificates();
+
+	assert_eq!(Case_Certificates.len(), 4);
+
+	let Case_Rows:Vec<(&str, &str, usize, usize, OracleKind, &str)> =
+		Case_Certificates
+			.iter()
+			.map(|Certificate| {
+				(
+					Certificate.surface.as_str(),
+					Certificate.family.as_str(),
+					Certificate.checks,
+					Certificate.passed,
+					Certificate.oracle,
+					Certificate.suite.as_str(),
+				)
+			})
+			.collect();
+
+	assert_eq!(
+		Case_Rows,
+		vec![
+			(
+				"Window.Behavioural",
+				"Routing",
+				2,
+				2,
+				OracleKind::Behavioural,
+				"Behaviour::Certify, Routing::Policy"
+			),
+			(
+				"Window.OpenUri",
+				"Routing",
+				1,
+				1,
+				OracleKind::Structural,
+				"Routing::Policy"
+			),
+			(
+				"Window.RevealRange",
+				"Routing",
+				3,
+				3,
+				OracleKind::Structural,
+				"Routing::Policy"
+			),
+			(
+				"Window.ShowTextDocument",
+				"Routing",
+				2,
+				2,
+				OracleKind::Structural,
+				"Routing::Policy"
+			),
+		]
+	);
+
+	assert!(Case_Certificates[0].is_exact());
+
+	assert_eq!(Case_Certificates[0].fidelity(), Fidelity::Exact);
+
+	assert_eq!(Case_Report.fidelity_for("window.behavioural"), Fidelity::Exact);
+
+	assert_eq!(Case_Report.fidelity_for("WINDOW.BEHAVIOURAL"), Fidelity::Exact);
+
+	assert_eq!(
+		Case_Report.fidelity_for("window.revealRange"),
+		Fidelity::Unverified
+	);
+
+	assert_eq!(Case_Report.certificates_for_family("routing").len(), 4);
+
+	assert_eq!(
+		Report::new(vec![Case_Routing, Case_Behavioural]).certificates(),
+		Case_Certificates
+	);
 }

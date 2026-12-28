@@ -4,47 +4,47 @@
   "Domain": "Maintain.KnowledgeDCE",
   "Generator": "Maintain KnowledgeDCE",
   "Version": "knowledge-dce/5",
-  "Input": "ef0a4dac0c6a2913d4ca76aea633278df78aec8ce5547ef53c75ce1b4d7649a2",
-  "Key": "ef0a4dac0c6a2913d4ca76aea633278df78aec8ce5547ef53c75ce1b4d7649a2",
+  "Input": "95772f6a0177044e229bed1371971cbb9170d6c46385858f7465b3b222c13593",
+  "Key": "95772f6a0177044e229bed1371971cbb9170d6c46385858f7465b3b222c13593",
   "Dependencies": [],
   "Stages": [
     {
       "Name": "ingest",
-      "Key": "0ba7811cbf57d162e15498c3a7383ec71ad4db57f9562f65c4abd27301d3735a",
-      "Digest": "26f38c5e7e47796446293bb84169cf9a3e8a5e2bb4aa8e192c2270fa316dc191"
+      "Key": "fa5c46d59ef02c8a15afcd6d97a4659b251dadb4f2cb6107eb8cb2deba0f15a0",
+      "Digest": "fb6cb52d7c8a7c1390aa00781424aca73d0811d93d6657c80b6144b752749025"
     },
     {
       "Name": "knowledge",
-      "Key": "5c20db458c03c18edcf1005d45608a59f4fe36f5379f6d979e4ee8dff930f80d",
+      "Key": "89bc414165f12d5da5c4eab6360e94a2cbf65d06120517a22cea46a213b875bc",
       "Digest": "de4b14ce54056c7d4ef028bc170aa95d71c1a45e6c4bfaf262758f73086ad435"
     },
     {
       "Name": "decide",
-      "Key": "77c4f24a3e5a2a136a2d1bd16c9e92d611c4f1e54a82bd84a34efda2c37e86c4",
+      "Key": "1785bc05f8f5d39464c7fd44fe6f0ea682372366cc2e3f61a0685a1b7667b77a",
       "Digest": "b61cf3457a6743e667584674fdc1fe7f0f444dbde1fe6e1e9ffeff4ad1a5af8c"
     },
     {
       "Name": "services",
-      "Key": "69ff8a07f007dfd4098cf828436639708e4e159e14052647d6e8ac0ba1b98ab3",
-      "Digest": "8c4e055fd73b2e75b8d0362c66276c1e3b73fd0c202222f5f7a839de4be48086"
+      "Key": "b53c7be00f8127d52f7ff2779dc698103a7b4f4f9fb3cb45e0d7bd3e9add20dc",
+      "Digest": "620902ee1e42f5a70a055789bd4fce1c5b51f4201ee80f5eda964c787759f278"
     },
     {
       "Name": "plan",
-      "Key": "337c2ab22bf8309a5302f842adbc60921fcc10c6c69d18fa6f48218b5d21e168",
-      "Digest": "59eb716a40bb545c9a5383ff38b5323185f5ad57ab3f78a7494fb0117ead084e"
+      "Key": "a57f3da5897734102088e5fa62958c77fc25113c564f80ffcd994e9645d93709",
+      "Digest": "1da634c6c9e56279e2e48bb559092db7efc4af95c3cbc9127ed0aa7cd6a707cc"
     }
   ],
   "Inputs": [
     {
       "Path": ".config/land/generated/Profile_Descriptors.rs",
       "Kind": "File",
-      "SHA256": "15b5e1d06dc4f7a5333ea6bcb780c6e697749613d540af3ee3993587f91745d3",
-      "Bytes": 185293
+      "SHA256": "c1703a50765c92d1ca918659c6d5c1dc0bc1cf9e518b0af4f3d3d37251409f84",
+      "Bytes": 188269
     },
     {
       "Path": ".config/land/generated/profiles/*",
       "Kind": "Glob",
-      "SHA256": "0eed9e085fff1a57ef6368c2bf0b5a70d9525d843f63fbad179fdf528703510e",
+      "SHA256": "073bc58bccad1b274bca1207c4a62cdce13534ca2035118a1eb935d365d4ed51",
       "Bytes": 0
     },
     {
@@ -92,16 +92,16 @@
     {
       "Path": "Element/Wind/Source/Utility/Tier.ts",
       "Kind": "File",
-      "SHA256": "c738ab38c117addbd80dd8aebdf0881e69fbd744b263d215ab5504d1c922d401",
-      "Bytes": 7884
+      "SHA256": "a72a565380eeee62f5c11d353d891ea168e51bdaf1d2457aaff67558e8151eb8",
+      "Bytes": 9081
     }
   ],
   "Outputs": [
     {
       "Path": ".config/land/generated/knowledge-dce/Plan.json",
       "Kind": "File",
-      "SHA256": "59eb716a40bb545c9a5383ff38b5323185f5ad57ab3f78a7494fb0117ead084e",
-      "Bytes": 2235825,
+      "SHA256": "1da634c6c9e56279e2e48bb559092db7efc4af95c3cbc9127ed0aa7cd6a707cc",
+      "Bytes": 2235849,
       "Policy": "CheckedIn"
     },
     {
@@ -172,7 +172,7 @@
     {
       "ID": "host-embedded-derivation",
       "Ok": true,
-      "Detail": "84 profiles embed the frontend (host Tauri or Tauri-Embed), 12 do not (Tauri-Server URL)"
+      "Detail": "80 profiles embed the frontend (host Tauri or Tauri-Embed), 16 do not (Tauri-Server URL)"
     },
     {
       "ID": "summary-profile-tables",
@@ -228,6 +228,6 @@
       "Variants": 672
     },
     "OutputSchema": "knowledge-dce/5",
-    "PlanDigest": "59eb716a40bb545c9a5383ff38b5323185f5ad57ab3f78a7494fb0117ead084e"
+    "PlanDigest": "1da634c6c9e56279e2e48bb559092db7efc4af95c3cbc9127ed0aa7cd6a707cc"
   }
 }

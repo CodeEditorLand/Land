@@ -10,15 +10,19 @@
 //! - A `Suite` is behavioural by default; `.structural()` marks routing, schema
 //!   or coverage invariants. Structural checks prove structure and MUST NOT
 //!   certify `Exact` fidelity.
-//! - A `Certificate` aggregates checks per `(surface, family)`. It is exact
-//!   only when it has at least one check, every check passed, and at least one
-//!   contributing suite is behavioural; its `fidelity()` is `Exact` only then
-//!   and `Unverified` otherwise. `Equivalent` is never granted without proof.
+//! - A `Certificate` aggregates checks per `(surface, family)`, matching both
+//!   ASCII case-insensitively so spellings that differ only in letter case
+//!   certify one canonical group and every distinct route stays counted. It is
+//!   exact only when it has at least one check, every check passed, and at
+//!   least one contributing suite is behavioural; its `fidelity()` is `Exact`
+//!   only then and `Unverified` otherwise. `Equivalent` is never granted
+//!   without proof.
 //! - `Report::certificates` aggregates across every suite, sorts by `surface`
 //!   then `family`, and is deterministic for the same suites.
-//! - `Report::fidelity_for(surface)` is `Exact` only when the surface has at
-//!   least one check, every check for that surface passed, and at least one
-//!   behavioural suite covers it. Structural-only coverage stays `Unverified`.
+//! - `Report::fidelity_for(surface)` matches the surface ASCII
+//!   case-insensitively and is `Exact` only when the surface has at least one
+//!   check, every check for that surface passed, and at least one behavioural
+//!   suite covers it. Structural-only coverage stays `Unverified`.
 //! - `Report::is_exact` is true only when the report has at least one suite, at
 //!   least one behavioural suite, every suite has at least one check and every
 //!   check passed. An empty report never certifies anything.

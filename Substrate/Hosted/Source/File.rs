@@ -4,8 +4,9 @@
 //!
 //! - Declares the leaves: `Read`, `ReadOptional`, `Bytes`, `Write`,
 //!   `WriteChanged`, `WriteChangedAtomic`, `WriteChangedBytes`, `WriteAtomic`,
-//!   `WriteAtomicBytes`, `Ensure`, `Clear`, `Copy`, `Canonical` and
-//!   `ResolveMarked` (`Fn`). `WriteAtomic` delegates to `WriteAtomicBytes`;
+//!   `WriteAtomicBytes`, `Ensure`, `Clear`, `Copy`, `Canonical`,
+//!   `ResolveMarked` and `Workspace_Root` (`Fn`). `WriteAtomic` delegates to
+//!   `WriteAtomicBytes`;
 //!   `WriteChanged`/`WriteChangedBytes`/`WriteChangedAtomic` write atomically
 //!   only when the bytes differ.
 //! - `MUST` create parent directories before writing and skip the write when
@@ -21,8 +22,8 @@
 //!
 //! ## Categories
 //!
-//! - `Reads` groups `Bytes`, `Canonical`, `Read`, `ReadOptional` and
-//!   `ResolveMarked`.
+//! - `Reads` groups `Bytes`, `Canonical`, `Read`, `ReadOptional`,
+//!   `ResolveMarked` and `Workspace_Root`.
 //! - `Writes` groups `Clear`, `Copy`, `Ensure`, `Write`, `WriteAtomic`,
 //!   `WriteAtomicBytes`, `WriteChanged`, `WriteChangedAtomic` and
 //!   `WriteChangedBytes`.
