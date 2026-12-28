@@ -2,6 +2,7 @@
 
 /// Render one string as a JavaScript string literal with the chosen quote.
 pub fn Fn(Text:&str, Single:bool) -> String {
+
 	let mut Codegen = Codegen::new();
 
 	if Single {

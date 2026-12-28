@@ -26,11 +26,13 @@ pub fn UTC_Millis(Millis:u64) -> String { Format_With_Offset(Millis, 0, true) }
 
 /// Formats epoch milliseconds in a fixed offset from UTC in minutes.
 pub fn Local_Millis(Millis:u64, Offset_Minutes:i32) -> String {
+
 	Format_With_Offset(Millis, Offset_Minutes.clamp(-1439, 1439), false)
 }
 
 /// Renders a fixed UTC offset as `+HH:MM` or `-HH:MM`.
 pub fn Offset_Text(Offset_Minutes:i32) -> String {
+
 	let Offset = Offset_Minutes.clamp(-1439, 1439);
 
 	let Sign = if Offset < 0 { '-' } else { '+' };
@@ -42,6 +44,7 @@ pub fn Offset_Text(Offset_Minutes:i32) -> String {
 
 /// Formats one instant with an explicit offset and UTC/local suffix choice.
 fn Format_With_Offset(Millis:u64, Offset_Minutes:i32, UTC:bool) -> String {
+
 	let Shifted = i128::from(Millis) + i128::from(Offset_Minutes) * 60_000;
 
 	let Seconds = Shifted.div_euclid(1000);
@@ -71,6 +74,7 @@ fn Format_With_Offset(Millis:u64, Offset_Minutes:i32, UTC:bool) -> String {
 /// Converts days since 1970-01-01 to a proleptic Gregorian `(Year, Month,
 /// Day)`.
 fn Civil_From_Days(Days:i128) -> (i128, i128, i128) {
+
 	let Z = Days + 719_468;
 
 	let Era = Z.div_euclid(146_097);
@@ -79,6 +83,7 @@ fn Civil_From_Days(Days:i128) -> (i128, i128, i128) {
 
 	let Year_Of_Era = (Day_Of_Era - Day_Of_Era / 1460 + Day_Of_Era / 36_524
 		- Day_Of_Era / 146_096)
+
 		/ 365;
 
 	let Year = Year_Of_Era + Era * 400;

@@ -8,8 +8,9 @@
 //!   (`Runtime::Tauri_Handle`, `Runtime::Tauri_Handle_Of`), the shared Rayon
 //!   pool builder (`Rayon::Build`, `Rayon::Build_With`, `Rayon::Install`),
 //!   bounded admission lanes (`Lane`, `Capacity`, `Handle`, `Global`, `InLane`,
-//!   `Metrics`), the typed spawn policy (`Spawn`) and the predictable
-//!   best-effort vocabulary and bounded retry helper (`BestEffort`).
+//!   `Metrics`), the typed spawn policy (`Spawn`), the predictable
+//!   best-effort vocabulary and bounded retry helper (`BestEffort`), and the
+//!   typed recovery policy per operation class (`Recovery`).
 //! - `Topology` resolves pool sizes and thread names; `Environment` is the only
 //!   execution-tuning reader and delegates to `Hosted::Environment::Read`, so
 //!   this module contains no raw `std::env` access.
@@ -20,10 +21,12 @@
 //!   `tokio::task::spawn_blocking`, Tokio runtime builders and Rayon pool
 //!   builders belong here. The `Execution_Spawn` ratchet enforces this for
 //!   every file outside `Substrate/Hosted/Source/Execution*`.
-//! - Cancellation is cooperative through `Hosted::Time::Cancellation`;
-//!   backpressure is explicit (`Backpressure::Wait` or `Backpressure::Refuse`);
-//!   every lane records capacity, active, waiting, submitted, completed,
-//!   panicked, dropped, rejected, blocking and direct-spawn counters.
+//! - Cancellation is cooperative through the one `Hosted::Time::Scope` tree
+//!   (aliased `Cancellation`), so spawn policies inherit typed reasons,
+//!   parent/child propagation and monotonic deadlines; backpressure is explicit
+//!   (`Backpressure::Wait` or `Backpressure::Refuse`); every lane records
+//!   capacity, active, waiting, submitted, completed, panicked, dropped,
+//!   rejected, blocking and direct-spawn counters.
 //! - `Reactor::BestEffort` re-exports `Hosted::Execution::BestEffort`; there is
 //!   no second copy of the vocabulary, retry policy or counters.
 //! - `Tauri_Handle` / `Tauri_Handle_Of` name the only Tokio handle Mountain
@@ -59,6 +62,8 @@ pub mod Lane;
 pub mod Metrics;
 
 pub mod Rayon;
+
+pub mod Recovery;
 
 pub mod Runtime;
 

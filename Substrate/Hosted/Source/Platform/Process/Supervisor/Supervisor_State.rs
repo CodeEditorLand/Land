@@ -58,6 +58,7 @@
 /// One generation's lifecycle phase.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Phase {
+
 	/// No child has been started yet.
 	Idle,
 
@@ -81,6 +82,7 @@ pub enum Phase {
 }
 
 impl Phase {
+
 	/// Whether an active child attempt exists (including one being stopped).
 	pub fn Is_Active(&self) -> bool {
 		matches!(self, Self::Starting | Self::Ready | Self::Stopping)
@@ -109,6 +111,7 @@ impl Phase {
 /// Readiness outcome of the current generation.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Readiness_State {
+
 	/// The probe has not succeeded or failed yet.
 	Pending,
 
@@ -122,6 +125,7 @@ pub enum Readiness_State {
 /// Settled facts of one ended generation.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Exit_Facts {
+
 	/// Direct child PID that ended.
 	pub PID:u32,
 
@@ -141,6 +145,7 @@ pub struct Exit_Facts {
 /// Cloneable typed view of one named supervisor.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Supervisor_Snapshot {
+
 	/// Stable child identity.
 	pub Name:String,
 
@@ -196,6 +201,7 @@ pub struct Supervisor_Snapshot {
 /// What the runtime must do for a stop request.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Stop_Effect {
+
 	/// Cancel the active child attempt (with its last known PID).
 	Cancel_Child {
 		/// Last known direct child PID.
@@ -212,6 +218,7 @@ pub(crate) enum Stop_Effect {
 /// Mutable state owned by one named supervisor.
 #[derive(Clone, Debug)]
 pub struct Supervisor_State {
+
 	/// Stable child identity.
 	pub Name:String,
 
@@ -268,6 +275,7 @@ pub struct Supervisor_State {
 }
 
 impl Supervisor_State {
+
 	/// An idle supervisor state for `Name`.
 	pub fn New(Name:&str) -> Self {
 		Self {
@@ -538,8 +546,11 @@ impl Supervisor_State {
 
 				Restart_Policy::Backoff {
 					Initial,
+
 					Maximum,
+
 					Maximum_Attempts,
+
 					Quiet_Window,
 					..
 				} => (Initial, Maximum, Maximum_Attempts, Quiet_Window),
@@ -723,6 +734,7 @@ mod Test {
 
 		assert_eq!(
 			State.Decide_Restart(Now_At(10)),
+
 			Restart_Decision::Do_Not_Restart {
 				Reason:Restart_Refusal::Exhausted
 			}
@@ -739,11 +751,13 @@ mod Test {
 
 		assert!(matches!(
 			State.Decide_Restart(Now_At(0)),
+
 			Restart_Decision::Restart_After { .. }
 		));
 
 		assert!(matches!(
 			State.Decide_Restart(Now_At(1)),
+
 			Restart_Decision::Do_Not_Restart {
 				Reason:Restart_Refusal::Exhausted
 			}
@@ -765,6 +779,7 @@ mod Test {
 
 		assert!(matches!(
 			State.Decide_Restart(Now_At(3)),
+
 			Restart_Decision::Do_Not_Restart {
 				Reason:Restart_Refusal::Exhausted
 			}
@@ -773,6 +788,7 @@ mod Test {
 		// A quiet window longer than 300 s resets the budget again.
 		assert!(matches!(
 			State.Decide_Restart(Now_At(300_003)),
+
 			Restart_Decision::Restart_After { .. }
 		));
 	}
@@ -789,6 +805,7 @@ mod Test {
 
 		assert_eq!(
 			State.Decide_Restart(Now_At(0)),
+
 			Restart_Decision::Do_Not_Restart {
 				Reason:Restart_Refusal::Suppressed
 			}
@@ -805,6 +822,7 @@ mod Test {
 
 		assert_eq!(
 			State.Decide_Restart(Now_At(0)),
+
 			Restart_Decision::Do_Not_Restart {
 				Reason:Restart_Refusal::Policy_Never
 			}
@@ -872,6 +890,7 @@ mod Test {
 
 		assert_eq!(
 			State.Request_Stop(),
+
 			Stop_Effect::Cancel_Child { PID:Some(77) }
 		);
 
@@ -910,6 +929,7 @@ mod Test {
 
 		assert_eq!(
 			State.Decide_Restart(Now_At(1)),
+
 			Restart_Decision::Do_Not_Restart {
 				Reason:Restart_Refusal::Suppressed
 			}
@@ -938,6 +958,7 @@ mod Test {
 
 		assert_eq!(
 			State.Request_Stop(),
+
 			Stop_Effect::Cancel_Child { PID:Some(31) }
 		);
 
@@ -953,6 +974,7 @@ mod Test {
 
 		assert_eq!(
 			State.Decide_Restart(Now_At(1)),
+
 			Restart_Decision::Do_Not_Restart {
 				Reason:Restart_Refusal::Suppressed
 			}

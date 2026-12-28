@@ -30,6 +30,7 @@ pub const Nest_Limit:u32 = 128;
 
 /// Compiles one bounded regular expression.
 pub fn Fn(Pattern:&str) -> Result<regex::Regex, String> {
+
 	regex::RegexBuilder::new(Pattern)
 		.size_limit(Size_Limit)
 		.dfa_size_limit(DFA_Size_Limit)

@@ -96,11 +96,11 @@ pub(super) fn Write(
 		}
 
 		let Metadata = serde_json::json!({
+			"Digest": Digest,
+			"Provenance": Provenance.into_iter().collect::<Vec<_>>().join(","),
+			"Rows": Encoded.len(),
 			"Schema": Kind.Schema(),
 			"Scope": "global",
-			"Provenance": Provenance.into_iter().collect::<Vec<_>>().join(","),
-			"Digest": Digest,
-			"Rows": Encoded.len(),
 		});
 
 		let Metadata_Bytes =

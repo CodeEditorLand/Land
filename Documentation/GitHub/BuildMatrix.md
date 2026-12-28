@@ -38,15 +38,16 @@ Builds are single-Variant: `Maintain Build --Variant <name>` or
 [`Land`][Land] 🏞️ resolves a build through three layers:
 
 - **Route presets** - 23 named presets in
-  `Element/Common/Configuration/Source/Domain/Route/Presets.rs` (re-exported by Mountain's `Route::Table`); each fixes the
-  `Shell`, `Workbench`, `ExtensionHost`, `Transport` and `Compile` dimensions.
+  `Element/Common/Configuration/Source/Domain/Route/Presets.rs` (re-exported by
+  Mountain's `Route::Table`); each fixes the `Shell`, `Workbench`,
+  `ExtensionHost`, `Transport` and `Compile` dimensions.
 - **Profiles** - 48 authored route profiles: the 39 in
-  `Element/Common/Configuration/Source/Domain/Route/Profiles.rs` (re-exported by Mountain's `Route::Table`) plus nine
-  configured extras, each mapped onto one preset. Every route generates a base
-  build and a separate `-reactor` variation, for 96 generated build profiles.
-  `Maintain Build --Profile <name>` selects one. The generated
-  [`Build Manual`](../Manual/README.md) lists every profile and its operating
-  conditions.
+  `Element/Common/Configuration/Source/Domain/Route/Profiles.rs` (re-exported by
+  Mountain's `Route::Table`) plus nine configured extras, each mapped onto one
+  preset. Every route generates a base build and a separate `-reactor`
+  variation, for 96 generated build profiles. `Maintain Build --Profile <name>`
+  selects one. The generated [`Build Manual`](../Manual/README.md) lists every
+  profile and its operating conditions.
 - **Overlays** - the `.env.Land*` files loaded by
   `Substrate/Compositional/Source/Environment/Resolve/Resolve_Files.rs`. Flavor
   overlays are `RustOnly`, `NodeFirst`, `Full`, `Bundled` and `Reactor`

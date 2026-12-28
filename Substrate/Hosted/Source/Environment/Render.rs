@@ -173,5 +173,9 @@ pub fn TypeScript() -> String {
 		}
 	}
 
+	while Out.ends_with("\n\n") {
+		Out.pop();
+	}
+
 	Out
 }

@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `admit` MUST create the cancellation watch and reply oneshot, insert a
-//!   `Pending` into the registry under a fresh key, count `submitted` and
-//!   `active`, build the armed `OperationHandle`, and spawn the attempt loop
-//!   with the already-acquired permit.
+//! - `admit` MUST create the shared cancellation scope handle and reply
+//!   oneshot, insert a `Pending` into the registry under a fresh key, count
+//!   `submitted` and `active`, build the armed `OperationHandle`, and spawn the
+//!   attempt loop with the already-acquired permit.
 //! - No await point may occur between inserting the pending entry and spawning
 //!   the task, so a concurrent settlement cannot race admission.
 //!
@@ -22,7 +22,7 @@ use std::{
 	time::Duration,
 };
 
-use tokio::sync::{OwnedSemaphorePermit, oneshot, watch};
+use tokio::sync::{OwnedSemaphorePermit, oneshot};
 
 use super::super::{
 	AttemptPolicy,
@@ -51,7 +51,7 @@ where
 	F: FnMut(u32) -> Fut + Send + 'static,
 	Fut: Future<Output = Result<T, E>> + Send + 'static,
 	P: AttemptPolicy<E>, {
-	let (cancel, cancel_receiver) = watch::channel(false);
+	let cancel = Cancellation::New();
 
 	let (reply, receiver) = oneshot::channel();
 
@@ -67,13 +67,13 @@ where
 		key
 	};
 
-	let handle = OperationHandle::new(key, receiver, cancel);
+	let handle = OperationHandle::new(key, receiver, cancel.clone());
 
 	tokio::spawn(Run_Impl::run(
 		inner.clone(),
 		key,
 		permit,
-		cancel_receiver,
+		cancel,
 		factory,
 		policy,
 		timeout,
@@ -81,3 +81,5 @@ where
 
 	handle
 }
+
+use Hosted::Time::Cancellation;

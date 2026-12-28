@@ -9,6 +9,10 @@
 //!   together, `Set_Wall_Millis` moves wall only, deadlines use uptime,
 //!   `System_Clock` reads the real clock, `Format` renders canonical UTC and
 //!   fixed-offset timestamps, and `Sleep` resolves `Elapsed` or `Cancelled`.
+//! - `Scope_Tree`: one typed cancellation/disposal scope tree propagates
+//!   cancellation and typed reasons to descendants, expires monotonic deadlines
+//!   on the injected clock, runs cleanup guards once in LIFO order, closes
+//!   reply channels on cancellation and reports its state.
 //!
 //! ## Limits
 //!
@@ -19,3 +23,6 @@ pub mod Epoch_Conversions_Saturate_Before_The_Epoch;
 
 #[path = "Time/Clock_And_Format.rs"]
 pub mod Clock_And_Format;
+
+#[path = "Time/Scope_Tree.rs"]
+pub mod Scope_Tree;

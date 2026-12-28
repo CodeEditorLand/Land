@@ -13,6 +13,7 @@
 
 /// Joins blocks with blank lines and ends the document with one newline.
 pub fn Fn(Blocks:&[String]) -> String {
+
 	let Blocks:Vec<&str> = Blocks
 		.iter()
 		.map(|Block| Block.trim())

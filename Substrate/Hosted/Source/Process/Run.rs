@@ -70,6 +70,7 @@ use super::{
 	Stdin,
 	Terminate,
 };
+
 use crate::Poison::Recover::Fn as Recover;
 
 /// Bytes requested from one pipe read; also the maximum forwarded chunk.
@@ -84,6 +85,7 @@ pub async fn Await(
 
 	Cancel:&Cancellation,
 ) -> Result<Outcome, Error> {
+
 	Await_Observed(Specification, Cancel, &|_PID:u32| {}).await
 }
 
@@ -96,6 +98,7 @@ pub async fn Await_Observed(
 
 	Observed:&(dyn Fn(u32) + Send + Sync),
 ) -> Result<Outcome, Error> {
+
 	let Started = Instant::now();
 
 	let mut Spawn = Command::new(&Specification.Program);
@@ -157,7 +160,9 @@ pub async fn Await_Observed(
 	let _Process_Lease = PID.and_then(|PID| {
 		crate::Platform::Process::Lease::Attach(
 			PID,
+
 			crate::Platform::Process::Policy::Owned,
+
 			Specification.KillGrace,
 		)
 		.ok()
@@ -173,7 +178,9 @@ pub async fn Await_Observed(
 
 			_ => Input_Handle.take(),
 		},
+
 		&Specification.Stdin,
+
 		Arc::clone(&Input_Error),
 	);
 
@@ -187,15 +194,21 @@ pub async fn Await_Observed(
 
 	let mut Stdout_Task = Spawn_Reader(
 		Child.stdout.take(),
+
 		Specification.Stdout.clone(),
+
 		Specification.OutputLimit,
+
 		Arc::clone(&Stdout),
 	);
 
 	let mut Stderr_Task = Spawn_Reader(
 		Child.stderr.take(),
+
 		Specification.Stderr.clone(),
+
 		Specification.OutputLimit,
+
 		Arc::clone(&Stderr),
 	);
 
@@ -303,6 +316,7 @@ pub fn Block(
 
 	Cancel:&Cancellation,
 ) -> Result<Outcome, Error> {
+
 	let Owned_Specification = Specification.clone();
 
 	let Owned_Cancel = Cancel.clone();
@@ -334,6 +348,7 @@ pub fn Block(
 
 /// Pipes a stream unless the caller chose to inherit it.
 fn Stdio_Of(Mode:&Output) -> Stdio {
+
 	match Mode {
 		Output::Inherit => Stdio::inherit(),
 
@@ -343,11 +358,13 @@ fn Stdio_Of(Mode:&Output) -> Stdio {
 
 /// Owns one reader task and aborts it if the run future is dropped.
 struct Abort_On_Drop {
+
 	/// Reader task, if this stream is piped.
 	Task:Option<JoinHandle<()>>,
 }
 
 impl Abort_On_Drop {
+
 	/// A slot with no task (inherited stream).
 	fn Empty() -> Self { Self { Task:None } }
 
@@ -356,6 +373,7 @@ impl Abort_On_Drop {
 }
 
 impl Drop for Abort_On_Drop {
+
 	fn drop(&mut self) {
 		if let Some(Task) = self.Task.take() {
 			Task.abort();
@@ -375,6 +393,7 @@ fn Spawn_Reader<R>(
 ) -> Abort_On_Drop
 where
 	R: AsyncRead + Unpin + Send + 'static, {
+
 	let Some(Reader) = Stream else {
 		return Abort_On_Drop::Empty();
 	};
@@ -394,6 +413,7 @@ fn Spawn_Writer(
 
 	Slot:Arc<Mutex<Option<String>>>,
 ) -> Abort_On_Drop {
+
 	let Stdin::Bytes(Bytes) = Mode else {
 		return Abort_On_Drop::Empty();
 	};
@@ -428,6 +448,7 @@ async fn Read_All<R>(
 	Capture:Arc<Mutex<Capture>>,
 ) where
 	R: AsyncRead + Unpin, {
+
 	let mut Buffer = vec![0u8; CHUNK];
 
 	let mut Sender = match Mode {
@@ -468,6 +489,7 @@ async fn Drain(
 
 	Input:&mut Abort_On_Drop,
 ) {
+
 	let Wait = async {
 		if let Some(Task) = Stdout.Task.as_mut() {
 			let _ = Task.await;

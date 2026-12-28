@@ -25,6 +25,7 @@
 ///
 /// Returns `<path>: read <path>: <error>` when the file cannot be read.
 pub fn Fn(Path:&Path) -> Result<String, String> {
+
 	crate::Derivation::Incremental::File_Digest_IO(Path)
 		.map(|(SHA, _)| SHA)
 		.map_err(|Error| {

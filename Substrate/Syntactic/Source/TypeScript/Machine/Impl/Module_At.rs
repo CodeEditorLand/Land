@@ -1,6 +1,7 @@
 //! # Syntactic::TypeScript::Machine::Impl::Module_At: Module_At
 
 impl super::super::super::Struct {
+
 	/// Render one whole module and type-check it as if it were written at `At`.
 	///
 	/// # Errors
@@ -17,7 +18,9 @@ impl super::super::super::Struct {
 
 		let Parsed = crate::TypeScript::Parse::Fn::Fn(
 			&Allocator,
+
 			&Source,
+
 			SourceType::ts(),
 		);
 
@@ -47,6 +50,7 @@ impl super::super::super::Struct {
 				},
 
 				Model::Module::Section::Enum::Text(_)
+
 				| Model::Module::Section::Enum::Import(_) => {},
 			}
 		}
@@ -64,6 +68,7 @@ impl super::super::super::Struct {
 use std::{collections::BTreeSet, path::Path};
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -89,7 +94,9 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
+
 use oxc_codegen::Codegen;
+
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

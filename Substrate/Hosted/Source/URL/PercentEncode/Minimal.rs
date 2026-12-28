@@ -13,8 +13,10 @@
 
 /// Encodes only `?` and `#`, leaving every other character unchanged.
 pub fn Fn(Text:&str) -> String {
+
 	let Start = match Text
 		.find(|Character:char| Character == '?' || Character == '#')
+
 	{
 		Some(Index) => Index,
 

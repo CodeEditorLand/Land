@@ -8,6 +8,7 @@
 /// apart and fail fast instead of sleeping through the cross-process backoff
 /// on a lock the process itself holds.
 pub(in crate::Storage::Open) fn Fn() -> &'static Mutex<BBTreeSet<PathBuf>> {
+
 	static Open:OnceLock<Mutex<BBTreeSet<PathBuf>>> = OnceLock::new();
 
 	Open.get_or_init(|| Mutex::new(BBTreeSet::new()))
@@ -20,4 +21,5 @@ use std::{
 };
 
 use bbtree::unsync::BBTreeSet;
+
 use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};

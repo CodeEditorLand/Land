@@ -7,20 +7,24 @@
 
 #[test]
 fn Fn() {
+
 	let Rows = vec![
 		Row("Document", "Clean", "Edit", "Dirty", "Change"),
+
 		Row("Document", "Dirty", "Save", "Clean", "Storage"),
 	];
 
 	assert_eq!(
 		Machine::Advance::Fn(&Rows, "Document", "Clean", "Edit")
 			.expect("the declared transition fires"),
+
 		"Dirty"
 	);
 
 	assert_eq!(
 		Machine::Advance::Fn(&Rows, "Document", "Dirty", "Save")
 			.expect("the return transition fires"),
+
 		"Clean"
 	);
 }

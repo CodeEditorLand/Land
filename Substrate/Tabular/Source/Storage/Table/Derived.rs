@@ -23,6 +23,8 @@ pub mod FeatureGraph;
 
 pub mod ContributionGraphReport;
 
+pub mod ContributionRegistry;
+
 pub mod IdentifierVocabulary;
 
 pub mod KnowledgeDCEPlan;

@@ -682,3 +682,450 @@ fn Manual_Clock_Drives_Governor_Deadline_And_Wall_Jump_Does_Not_Extend_It() {
 		Other => panic!("expected budget exhaustion, got {Other:?}"),
 	}
 }
+
+mod Recovery {
+	use std::time::Duration;
+
+	use Hosted::{
+		Backoff::Policy::Policy as Backoff_Policy,
+		ErrorTaxonomy,
+		Execution::{
+			BestEffort::{Outcome as BestEffort_Outcome, OutcomeKind},
+			Recovery::{
+				Action,
+				Decide,
+				Failure_Class,
+				Idempotency,
+				Jitter,
+				OperationClass,
+				Policies,
+				Policy,
+				Retryability,
+			},
+		},
+	};
+
+	fn Ms(Value:u64) -> Duration { Duration::from_millis(Value) }
+
+	#[test]
+	fn One_Policy_Per_Class_And_All_Actions_Represented() {
+		assert_eq!(Policies.len(), OperationClass::ALL.len());
+
+		for (Index, Class) in OperationClass::ALL.iter().enumerate() {
+			assert_eq!(Policies[Index].Class, *Class);
+
+			let Resolved = Policy::Resolve(*Class);
+
+			assert_eq!(Resolved.Class, *Class);
+
+			assert_eq!(
+				Resolved.Budget,
+				Backoff_Policy::Resolve(Policies[Index].Backoff_Class)
+			);
+
+			assert!(
+				ErrorTaxonomy::Find(Policies[Index].Diagnostic_Code).is_some(),
+				"{}",
+				Policies[Index].Diagnostic_Code
+			);
+
+			if Policies[Index].Action != Action::Retry {
+				assert_eq!(Policies[Index].Exhausted, Policies[Index].Action);
+			}
+
+			if !Policies[Index].Fallback_Route.is_empty() {
+				assert!(
+					Policies[Index].Action == Action::Fallback
+						|| Policies[Index].Exhausted == Action::Fallback
+				);
+			}
+		}
+
+		for Each in Action::ALL {
+			assert!(Policies.iter().any(|Row| Row.Action == Each), "{Each:?}");
+		}
+
+		assert_eq!(Action::ALL.len(), 6);
+
+		for (Index, Each) in Action::ALL.iter().enumerate() {
+			assert_eq!(Each.index(), Index);
+
+			assert!(!Each.as_str().is_empty());
+		}
+	}
+
+	#[test]
+	fn Idempotent_Retry_Uses_Shared_Backoff_And_Budget() {
+		let Policy = Policy::Resolve(OperationClass::File_Read);
+
+		assert_eq!(Policy.Action, Action::Retry);
+
+		assert_eq!(Policy.Idempotency, Idempotency::Idempotent);
+
+		assert_eq!(Policy.Jitter, Jitter::None);
+
+		assert_eq!(Policy.Max_Attempts(), Policy.Budget.MaxAttempts);
+
+		let Delay = Policy.Delay(1, 42);
+
+		assert_eq!(Delay, Policy.Budget.Backoff(1));
+
+		let Decision =
+			Decide(&Policy, Failure_Class::Transient, 1, Ms(120_000), 42);
+
+		assert_eq!(Decision.Action, Action::Retry);
+
+		assert_eq!(Decision.Delay, Some(Delay));
+
+		assert!(Decision.Retry_Available);
+
+		assert_eq!(Decision.Attempts_Used, 1);
+
+		assert_eq!(Decision.Diagnostic_Code, "common.filesystem.io");
+	}
+
+	#[test]
+	fn Non_Idempotent_Class_Only_Retries_Not_Committed_Failures() {
+		let Policy = Policy::Resolve(OperationClass::IPC_Request);
+
+		assert_eq!(Policy.Action, Action::Retry);
+
+		assert_eq!(Policy.Idempotency, Idempotency::Not_Idempotent);
+
+		assert_eq!(Policy.Exhausted, Action::Report);
+
+		let Transient =
+			Decide(&Policy, Failure_Class::Transient, 1, Ms(15_000), 7);
+
+		assert_eq!(Transient.Action, Action::Report);
+
+		assert_eq!(Transient.Delay, None);
+
+		assert!(!Transient.Retry_Available);
+
+		let Timeout = Decide(&Policy, Failure_Class::Timeout, 1, Ms(15_000), 7);
+
+		assert_eq!(Timeout.Action, Action::Report);
+
+		assert_eq!(Timeout.Diagnostic_Code, "common.transport.timeout");
+
+		let Not_Committed =
+			Decide(&Policy, Failure_Class::Not_Committed, 1, Ms(15_000), 7);
+
+		assert_eq!(Not_Committed.Action, Action::Retry);
+
+		assert_eq!(Not_Committed.Delay, Some(Policy.Delay(1, 7)));
+
+		let Cancelled =
+			Decide(&Policy, Failure_Class::Cancelled, 1, Ms(15_000), 7);
+
+		assert_eq!(Cancelled.Action, Action::Refuse);
+
+		assert_eq!(Cancelled.Diagnostic_Code, "common.transport.cancelled");
+
+		assert_eq!(Cancelled.Delay, None);
+	}
+
+	#[test]
+	fn Budget_Exhaustion_And_Remaining_Budget_Take_Exhausted_Action() {
+		let Policy = Policy::Resolve(OperationClass::File_Read);
+
+		let Exhausted = Decide(
+			&Policy,
+			Failure_Class::Transient,
+			Policy.Max_Attempts(),
+			Ms(120_000),
+			1,
+		);
+
+		assert_eq!(Exhausted.Action, Action::Report);
+
+		assert_eq!(Exhausted.Delay, None);
+
+		assert!(!Exhausted.Retry_Available);
+
+		let Tight =
+			Decide(&Policy, Failure_Class::Transient, 1, Policy.Delay(1, 1), 1);
+
+		assert_eq!(Tight.Action, Action::Report);
+
+		assert_eq!(Tight.Delay, None);
+
+		let Permanent =
+			Decide(&Policy, Failure_Class::Permanent, 1, Ms(120_000), 1);
+
+		assert_eq!(Permanent.Action, Action::Report);
+
+		assert_eq!(Permanent.Delay, None);
+	}
+
+	#[test]
+	fn Jitter_Is_Deterministic_And_Bounded() {
+		let Base = Ms(200);
+
+		assert_eq!(Jitter::None.Apply(Base, 1, 9), Base);
+
+		let Full = Jitter::Full.Apply(Base, 1, 9);
+
+		assert!(Full <= Base);
+
+		assert_eq!(Full, Jitter::Full.Apply(Base, 1, 9));
+
+		let Equal = Jitter::Equal.Apply(Base, 1, 9);
+
+		assert!(Equal >= Base / 2);
+
+		assert!(Equal <= Base);
+
+		assert_eq!(Equal, Jitter::Equal.Apply(Base, 1, 9));
+
+		assert!(
+			(0..64u64).any(|Seed| Jitter::Full.Apply(Base, 1, Seed) != Full)
+		);
+
+		let Probe = Policy::Resolve(OperationClass::Readiness_Probe);
+
+		assert_eq!(Probe.Jitter, Jitter::Equal);
+
+		let Base = Probe.Budget.Backoff(1);
+
+		let Delay = Probe.Delay(1, 9);
+
+		assert!(Delay >= Base / 2 && Delay <= Base);
+
+		assert_eq!(Delay, Probe.Delay(1, 9));
+	}
+
+	#[test]
+	fn Best_Effort_Outcome_Decisions_Have_One_Owner() {
+		use Hosted::Execution::Recovery::Outcome as Recovery_Outcome;
+
+		assert_eq!(Recovery_Outcome::Label(OutcomeKind::Delivered), "accepted");
+
+		assert_eq!(Recovery_Outcome::Label(OutcomeKind::Queued), "accepted");
+
+		assert_eq!(Recovery_Outcome::Label(OutcomeKind::Degraded), "degraded");
+
+		assert_eq!(Recovery_Outcome::Label(OutcomeKind::Dropped), "dropped");
+
+		assert_eq!(Recovery_Outcome::Label(OutcomeKind::Skipped), "skipped");
+
+		assert_eq!(Recovery_Outcome::Label(OutcomeKind::Failed), "error");
+
+		let Queued:BestEffort_Outcome<()> = BestEffort_Outcome::queued(());
+
+		let Delivered:BestEffort_Outcome<()> =
+			BestEffort_Outcome::delivered(());
+
+		let Degraded:BestEffort_Outcome<()> =
+			BestEffort_Outcome::degraded((), "fallback route");
+
+		let Dropped:BestEffort_Outcome<()> =
+			BestEffort_Outcome::dropped("lane full");
+
+		let Skipped:BestEffort_Outcome<()> =
+			BestEffort_Outcome::skipped("disabled");
+
+		let Failed:BestEffort_Outcome<()> =
+			BestEffort_Outcome::failed("boom", 2);
+
+		assert!(Recovery_Outcome::Describe(&Queued).is_none());
+
+		assert!(Recovery_Outcome::Describe(&Delivered).is_none());
+
+		assert_eq!(
+			Recovery_Outcome::Describe(&Degraded).as_deref(),
+			Some("fallback route (kind=degraded)")
+		);
+
+		assert_eq!(
+			Recovery_Outcome::Describe(&Dropped).as_deref(),
+			Some("lane full (kind=dropped)")
+		);
+
+		assert_eq!(
+			Recovery_Outcome::Describe(&Skipped).as_deref(),
+			Some("disabled (kind=skipped)")
+		);
+
+		assert_eq!(
+			Recovery_Outcome::Describe(&Failed).as_deref(),
+			Some("boom (kind=failed)")
+		);
+
+		assert!(
+			Recovery_Outcome::Failure_Detail(&Queued, "fallback").is_none()
+		);
+
+		assert_eq!(
+			Recovery_Outcome::Failure_Detail(&Degraded, "fallback").as_deref(),
+			Some("fallback route")
+		);
+
+		assert_eq!(
+			Recovery_Outcome::Failure_Detail(&Failed, "fallback").as_deref(),
+			Some("boom")
+		);
+
+		assert_eq!(Recovery_Outcome::Classify(OutcomeKind::Delivered), None);
+
+		assert_eq!(Recovery_Outcome::Classify(OutcomeKind::Queued), None);
+
+		assert_eq!(
+			Recovery_Outcome::Classify(OutcomeKind::Degraded),
+			Some(Failure_Class::Transient)
+		);
+
+		assert_eq!(
+			Recovery_Outcome::Classify(OutcomeKind::Skipped),
+			Some(Failure_Class::Permanent)
+		);
+
+		assert_eq!(
+			Recovery_Outcome::Classify(OutcomeKind::Dropped),
+			Some(Failure_Class::Overloaded)
+		);
+
+		assert_eq!(
+			Recovery_Outcome::Classify(OutcomeKind::Failed),
+			Some(Failure_Class::Internal)
+		);
+
+		let Long = "é".repeat(200);
+
+		let Bounded = Recovery_Outcome::Describe_Bounded(
+			&BestEffort_Outcome::degraded((), Long),
+			160,
+		)
+		.expect("degraded outcome must be described");
+
+		assert!(Bounded.ends_with(" (kind=degraded)"));
+
+		let Prefix = Bounded.trim_end_matches(" (kind=degraded)");
+
+		assert!(Prefix.len() <= 160);
+
+		assert!(Prefix.chars().all(|Each| Each == 'é'));
+
+		let Clipped = Recovery_Outcome::Describe_Clipped(
+			&BestEffort_Outcome::failed("é".repeat(160), 1),
+			160,
+		)
+		.expect("failed outcome must be described");
+
+		assert!(Clipped.ends_with("… (kind=failed)"));
+
+		let Body = Clipped
+			.strip_suffix(" (kind=failed)")
+			.and_then(|Text| Text.strip_suffix('…'))
+			.expect("clipped body keeps the ellipsis");
+
+		assert!(Body.len() <= 160);
+
+		assert!(Body.chars().all(|Each| Each == 'é'));
+	}
+
+	#[test]
+	fn IO_And_Taxonomy_Failures_Classify_Without_Panicking() {
+		assert_eq!(
+			Failure_Class::Of_IO(&std::io::Error::new(
+				std::io::ErrorKind::TimedOut,
+				"t"
+			)),
+			Failure_Class::Timeout
+		);
+
+		assert_eq!(
+			Failure_Class::Of_IO(&std::io::Error::new(
+				std::io::ErrorKind::ConnectionReset,
+				"r"
+			)),
+			Failure_Class::Transient
+		);
+
+		assert_eq!(
+			Failure_Class::Of_IO(&std::io::Error::new(
+				std::io::ErrorKind::NotFound,
+				"n"
+			)),
+			Failure_Class::Permanent
+		);
+
+		assert_eq!(
+			Failure_Class::Of_IO(&std::io::Error::new(
+				std::io::ErrorKind::InvalidInput,
+				"i"
+			)),
+			Failure_Class::Permanent
+		);
+
+		for Entry in ErrorTaxonomy::ENTRIES {
+			let Class = Failure_Class::Of_Code(Entry.Code);
+
+			assert!(Failure_Class::ALL.contains(&Class), "{}", Entry.Code);
+		}
+
+		assert_eq!(
+			Failure_Class::Of_Code("common.transport.timeout"),
+			Failure_Class::Timeout
+		);
+
+		assert_eq!(
+			Failure_Class::Of_Code("common.transport.cancelled"),
+			Failure_Class::Cancelled
+		);
+
+		assert_eq!(
+			Failure_Class::Of_Code("common.transport.unavailable"),
+			Failure_Class::Transient
+		);
+
+		assert_eq!(
+			Failure_Class::Of_Code("common.filesystem.not-found"),
+			Failure_Class::Permanent
+		);
+
+		assert_eq!(
+			Failure_Class::Of_Code("common.internal.unknown"),
+			Failure_Class::Internal
+		);
+
+		assert_eq!(
+			Failure_Class::Of_Code("common.no-such-code"),
+			Failure_Class::Internal
+		);
+	}
+
+	#[test]
+	fn Idempotency_And_Retryability_Matrix_Is_Explicit() {
+		assert!(
+			Idempotency::Idempotent.allows_replay(Failure_Class::Transient)
+		);
+
+		assert!(
+			!Idempotency::Not_Idempotent
+				.allows_replay(Failure_Class::Transient)
+		);
+
+		assert!(
+			Idempotency::Not_Idempotent
+				.allows_replay(Failure_Class::Not_Committed)
+		);
+
+		for Each in Idempotency::ALL {
+			assert!(!Each.allows_replay(Failure_Class::Cancelled));
+
+			assert!(!Each.allows_replay(Failure_Class::Permanent));
+
+			assert!(!Each.allows_replay(Failure_Class::Internal));
+		}
+
+		assert_eq!(Retryability::Retryable.as_str(), "retryable");
+
+		assert_eq!(Retryability::Permanent.as_str(), "permanent");
+
+		for Each in Failure_Class::ALL {
+			assert!(!Each.as_str().is_empty());
+		}
+	}
+}

@@ -2,8 +2,10 @@
 
 #[test]
 fn Fn() {
+
 	let Fault = Row::Parse::Fn(
 		vec![(String::from("ok"), vec![1u8]), (String::from("bad"), vec![2u8])],
+
 		|Key, _| {
 			if Key == "bad" {
 				Err(format!("row {Key} is unreadable"))
@@ -24,6 +26,7 @@ fn Fn() {
 
 			Eliminated
 		},
+
 		|Key, _| {
 			if Key == "150" {
 				Err(String::from("parallel row failed"))
@@ -38,7 +41,9 @@ fn Fn() {
 }
 
 use redb::{ReadableDatabase, ReadableTable};
+
 use serde::Serialize;
+
 use Tabular::Storage::{Open, Row, Table};
 
 use crate::Support::{Item::Struct as Item, Scratch::Fn as Scratch};

@@ -1,6 +1,7 @@
 //! # Tabular::Storage::Open::Access::Write_Db::ImplDrop: ImplDrop
 
 impl Drop for super::Struct {
+
 	fn drop(&mut self) {
 		if let Ok(mut Set) = Open_Set().lock() {
 			Set.remove(&self.Key);

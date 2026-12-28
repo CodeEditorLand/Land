@@ -2,6 +2,7 @@
 
 /// Sort rows in place by a projected key.
 pub fn Fn<T, K:Ord>(Rows:&mut [T], Key:impl Fn(&T) -> K) {
+
 	// Cache each projected key once instead of recomputing it on every
 	// comparison: callers project owned tuples and strings, so the naive
 	// comparator allocated two keys per comparison.

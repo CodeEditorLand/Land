@@ -163,9 +163,12 @@
 //!   panic/exit release hook.
 //! - `Time` owns wall-clock epoch readings (`Now_Seconds`, `Now_Millis`,
 //!   `Now_Micros`, `Now_Nanos`, `Unix_Millis`, `Unix_Nanos`) with one pre-epoch
-//!   fallback, injectable clocks (`Clock`, `System_Clock`, `Manual_Clock`),
-//!   cancellable sleep (`Cancellation`, `Sleep`) and UTC/fixed-offset local
-//!   formatting (`Format`).
+//!   fallback, injectable clocks (`Clock`, `System_Clock`, `Manual_Clock`), the
+//!   one typed cancellation/disposal scope tree (`Scope`, aliased
+//!   `Cancellation`, with `Cancel_Reason`, `Cleanup_Guard` and `Scope_Snapshot`
+//!   for parent/child propagation, injected-clock deadlines, typed reasons and
+//!   exactly-once cleanup), cancellable sleep (`Sleep`) and UTC/fixed-offset
+//!   local formatting (`Format`).
 //!
 //! ## Limits
 //!

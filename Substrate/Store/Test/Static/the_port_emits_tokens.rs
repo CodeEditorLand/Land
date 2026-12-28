@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Port = LibraryStore::Workflow::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Assembly")
@@ -16,11 +17,17 @@ fn Fn() {
 
 	for Expected in [
 		"pub const PORT",
+
 		"Procedure/Assembly",
+
 		"pub const LIFECYCLE",
+
 		"pub const HOOKS",
+
 		"pub const TRANSITION",
+
 		"hook:retire",
+
 		"Retired",
 	] {
 		assert!(Text.contains(Expected), "missing `{Expected}` in:\n{Text}");

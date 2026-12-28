@@ -10,6 +10,7 @@
 
 /// One object-like container: its entries in source order.
 pub struct Struct {
+
 	/// The container's entries, in source order.
 	pub Entries:Vec<super::Entry::Struct>,
 }

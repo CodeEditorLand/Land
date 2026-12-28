@@ -15,6 +15,7 @@ static Test_Lock:Mutex<()> = Mutex::new(());
 
 #[test]
 fn legacy_map_migrates_and_saves_versioned_envelope() {
+
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -65,6 +66,7 @@ fn legacy_map_migrates_and_saves_versioned_envelope() {
 
 	assert_eq!(
 		Raw.get("version").and_then(Value::as_u64),
+
 		Some(u64::from(CurrentVersion))
 	);
 
@@ -72,6 +74,7 @@ fn legacy_map_migrates_and_saves_versioned_envelope() {
 		Raw.get("entries")
 			.and_then(Value::as_object)
 			.map(|Entries| Entries.len()),
+
 		Some(3)
 	);
 
@@ -96,6 +99,7 @@ fn legacy_map_migrates_and_saves_versioned_envelope() {
 
 #[test]
 fn corrupt_payload_is_backed_up_and_future_version_is_refused() {
+
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -127,6 +131,7 @@ fn corrupt_payload_is_backed_up_and_future_version_is_refused() {
 
 	assert_eq!(
 		fs::read_to_string(Parent.join(&Backups[0])).expect("read backup"),
+
 		"{ not json"
 	);
 
@@ -136,12 +141,13 @@ fn corrupt_payload_is_backed_up_and_future_version_is_refused() {
 
 	fs::write(
 		&Future_Path,
+
 		serde_json::to_string(&json!({
+			"entries": {},
 			"format": Format,
 			"schema": "memento",
-			"version": CurrentVersion + 1,
 			"updated": 0,
-			"entries": {},
+			"version": CurrentVersion + 1,
 		}))
 		.expect("encode future record"),
 	)
@@ -152,11 +158,13 @@ fn corrupt_payload_is_backed_up_and_future_version_is_refused() {
 
 	assert!(matches!(
 		Future_Store.Load(),
+
 		Err(Error::UnsupportedVersion { .. })
 	));
 
 	assert!(matches!(
 		Store::Open(&Path, Options::New("other-schema")),
+
 		Err(Error::SchemaMismatch { .. })
 	));
 
@@ -165,6 +173,7 @@ fn corrupt_payload_is_backed_up_and_future_version_is_refused() {
 
 #[test]
 fn change_notifications_report_set_and_clear() {
+
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -228,6 +237,7 @@ fn change_notifications_report_set_and_clear() {
 	assert!(Seen.iter().any(|Event| {
 		matches!(
 			&Event.Kind,
+
 			Kind::Set { Key, Old:Some(Old), New }
 				if Key.as_str() == "alpha" && *Old == json!(1) && *New == json!(3)
 		)
@@ -236,6 +246,7 @@ fn change_notifications_report_set_and_clear() {
 	assert!(Seen.iter().any(|Event| {
 		matches!(
 			&Event.Kind,
+
 			Kind::Clear { Key, Old }
 				if Key.as_str() == "beta" && *Old == json!(2)
 		)
@@ -244,6 +255,7 @@ fn change_notifications_report_set_and_clear() {
 	assert!(Seen.iter().any(|Event| {
 		matches!(
 			&Event.Kind,
+
 			Kind::Set { Key, Old:None, New }
 				if Key.as_str() == "gamma" && *New == json!(4)
 		)
@@ -253,6 +265,7 @@ fn change_notifications_report_set_and_clear() {
 
 	assert!(
 		Receiver.try_recv().is_err(),
+
 		"unchanged snapshot must not emit a change event"
 	);
 
@@ -261,6 +274,7 @@ fn change_notifications_report_set_and_clear() {
 
 #[test]
 fn queued_snapshot_coalesces_latest_and_stale_queue_cannot_overwrite_save() {
+
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -276,6 +290,7 @@ fn queued_snapshot_coalesces_latest_and_stale_queue_cannot_overwrite_save() {
 	Runtime.block_on(async {
 		let Store = Store::Open(
 			&Path,
+
 			Options::New("memento").With_Debounce_Millis(60_000),
 		)
 		.expect("open store");
@@ -309,6 +324,7 @@ fn queued_snapshot_coalesces_latest_and_stale_queue_cannot_overwrite_save() {
 
 		assert!(
 			Store.Flush().expect("flush stale snapshot").is_none(),
+
 			"stale queued snapshot must be skipped"
 		);
 
@@ -324,6 +340,7 @@ fn queued_snapshot_coalesces_latest_and_stale_queue_cannot_overwrite_save() {
 
 #[test]
 fn shared_store_per_path_shares_ordering_and_notifications() {
+
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -349,6 +366,7 @@ fn shared_store_per_path_shares_ordering_and_notifications() {
 
 	assert!(matches!(
 		Store::Open(&Path, Options::New("other-schema")),
+
 		Err(Error::SchemaMismatch { .. })
 	));
 
@@ -357,6 +375,7 @@ fn shared_store_per_path_shares_ordering_and_notifications() {
 
 #[test]
 fn lazy_queue_reads_snapshot_at_flush_time() {
+
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -372,6 +391,7 @@ fn lazy_queue_reads_snapshot_at_flush_time() {
 	Runtime.block_on(async {
 		let Store = Store::Open(
 			&Path,
+
 			Options::New("memento").With_Debounce_Millis(60_000),
 		)
 		.expect("open store");
@@ -403,6 +423,7 @@ fn lazy_queue_reads_snapshot_at_flush_time() {
 
 #[test]
 fn flush_all_flushes_pending_live_stores() {
+
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -418,6 +439,7 @@ fn flush_all_flushes_pending_live_stores() {
 	Runtime.block_on(async {
 		let Store = Store::Open(
 			&Path,
+
 			Options::New("memento").With_Debounce_Millis(60_000),
 		)
 		.expect("open store");
@@ -438,13 +460,20 @@ fn flush_all_flushes_pending_live_stores() {
 
 #[test]
 fn schema_registry_declares_every_persisted_domain() {
+
 	for (Identifier, Version) in [
 		("memento", 1u32),
+
 		("extension-metadata", 1),
+
 		("secret-index", 1),
+
 		("recently-opened", 1),
+
 		("sync-userdata", 1),
+
 		("dynamic-keybindings", 1),
+
 		("ui-state", 2),
 	] {
 		let Schema =
@@ -466,7 +495,35 @@ fn schema_registry_declares_every_persisted_domain() {
 }
 
 #[test]
+fn schema_codec_round_trips_and_validates_entries() {
+
+	let Schema = Schema_Registry::Resolve("sync-userdata");
+
+	let Valid =
+		Entries(&[("data", json!({"theme":"dark"})), ("updatedAt", json!(10))]);
+
+	let Text = Codec::Encode(Schema, &Valid).expect("encode entries");
+
+	assert_eq!(Codec::Decode(Schema, &Text).expect("decode entries"), Valid);
+
+	assert!(Codec::Decode(Schema, r#"{"data":[],"updatedAt":1}"#).is_err());
+
+	assert!(Codec::Encode(Schema, &Entries(&[("data", json!({}))])).is_err());
+
+	let Dynamic = Schema_Registry::Resolve("dynamic-keybindings");
+
+	assert!(
+		Codec::Encode(Dynamic, &Entries(&[("bindings", json!([]))])).is_ok()
+	);
+
+	assert!(
+		Codec::Encode(Dynamic, &Entries(&[("bindings", json!({}))])).is_err()
+	);
+}
+
+#[test]
 fn dynamic_keybindings_legacy_array_migrates_and_non_array_is_refused() {
+
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -490,6 +547,7 @@ fn dynamic_keybindings_legacy_array_migrates_and_non_array_is_refused() {
 
 	assert_eq!(
 		Loaded.Record.Entries.get("bindings"),
+
 		Some(&json!([{"command":"alpha","key":"ctrl+a"}]))
 	);
 
@@ -503,6 +561,7 @@ fn dynamic_keybindings_legacy_array_migrates_and_non_array_is_refused() {
 
 	assert_eq!(
 		Raw.get("schema").and_then(Value::as_str),
+
 		Some("dynamic-keybindings")
 	);
 
@@ -511,6 +570,7 @@ fn dynamic_keybindings_legacy_array_migrates_and_non_array_is_refused() {
 			.and_then(|Entries| Entries.get("bindings"))
 			.and_then(Value::as_array)
 			.map(Vec::len),
+
 		Some(1)
 	);
 
@@ -530,6 +590,7 @@ fn dynamic_keybindings_legacy_array_migrates_and_non_array_is_refused() {
 
 	assert!(matches!(
 		Store.Save(&Missing_Bindings),
+
 		Err(Error::Validation { .. })
 	));
 
@@ -538,6 +599,7 @@ fn dynamic_keybindings_legacy_array_migrates_and_non_array_is_refused() {
 
 #[test]
 fn sync_userdata_legacy_envelope_validates_and_saves_typed_record() {
+
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -549,6 +611,7 @@ fn sync_userdata_legacy_envelope_validates_and_saves_typed_record() {
 
 	fs::write(
 		&Path,
+
 		r#"{ "data": {"theme":"dark"}, "updatedAt": 1700000000 }"#,
 	)
 	.expect("write legacy sync envelope");
@@ -564,16 +627,19 @@ fn sync_userdata_legacy_envelope_validates_and_saves_typed_record() {
 
 	assert_eq!(
 		Loaded.Record.Entries.get("data"),
+
 		Some(&json!({"theme":"dark"}))
 	);
 
 	assert_eq!(
 		Loaded.Record.Entries.get("updatedAt"),
+
 		Some(&json!(1700000000))
 	);
 
 	let Next = Entries(&[
 		("data", json!({"theme":"light"})),
+
 		("updatedAt", json!(1700000001u64)),
 	]);
 
@@ -587,11 +653,13 @@ fn sync_userdata_legacy_envelope_validates_and_saves_typed_record() {
 
 	assert_eq!(
 		Raw.get("schema").and_then(Value::as_str),
+
 		Some("sync-userdata")
 	);
 
 	assert_eq!(
 		Raw.get("entries").and_then(|Entries| Entries.get("data")),
+
 		Some(&json!({"theme":"light"}))
 	);
 
@@ -606,6 +674,7 @@ fn sync_userdata_legacy_envelope_validates_and_saves_typed_record() {
 
 	assert!(matches!(
 		Invalid_Stamp_Store.Load(),
+
 		Err(Error::Validation { .. })
 	));
 
@@ -619,6 +688,7 @@ fn sync_userdata_legacy_envelope_validates_and_saves_typed_record() {
 
 #[test]
 fn modify_runs_atomic_read_modify_write_and_reports_changes() {
+
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -660,6 +730,7 @@ fn modify_runs_atomic_read_modify_write_and_reports_changes() {
 
 	assert!(matches!(
 		&Event.Kind,
+
 		Kind::Set { Key, New, .. }
 			if Key.as_str() == "workspaces" && *New == json!(["/workspace"])
 	));
@@ -674,6 +745,7 @@ fn modify_runs_atomic_read_modify_write_and_reports_changes() {
 
 	assert!(
 		Receiver.try_recv().is_err(),
+
 		"an unchanged mutation must not emit a change event"
 	);
 
@@ -681,6 +753,7 @@ fn modify_runs_atomic_read_modify_write_and_reports_changes() {
 
 	assert_eq!(
 		Reloaded.Record.Entries.get("workspaces"),
+
 		Some(&json!(["/workspace"]))
 	);
 
@@ -689,6 +762,7 @@ fn modify_runs_atomic_read_modify_write_and_reports_changes() {
 
 #[test]
 fn concurrent_modify_keeps_every_update() {
+
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -717,6 +791,7 @@ fn concurrent_modify_keeps_every_update() {
 						if let Some(Array) = Entries
 							.get_mut("workspaces")
 							.and_then(Value::as_array_mut)
+
 						{
 							Array.push(json!(format!("{Index}-{Step}")));
 						}
@@ -741,6 +816,7 @@ fn concurrent_modify_keeps_every_update() {
 			.get("workspaces")
 			.and_then(Value::as_array)
 			.map(Vec::len),
+
 		Some(80)
 	);
 
@@ -748,7 +824,54 @@ fn concurrent_modify_keeps_every_update() {
 }
 
 #[test]
+fn modify_starts_empty_when_missing_and_leaves_record_on_validation_error() {
+
+	let _Guard =
+		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
+
+	let Path = Temp_Path("modify-missing");
+
+	let Parent = Path.parent().expect("temp parent").to_path_buf();
+
+	fs::create_dir_all(&Parent).expect("create temp directory");
+
+	let Store = Store::Open(&Path, Options::New("recently-opened"))
+		.expect("open store");
+
+	let Created = Store
+		.Modify(|Entries| {
+			assert!(Entries.is_empty());
+
+			Entries.insert("workspaces".to_string(), json!([]));
+
+			Entries.insert("files".to_string(), json!([]));
+
+			(42, true)
+		})
+		.expect("modify missing record");
+
+	assert_eq!(Created.Value, 42);
+
+	assert!(Created.Written);
+
+	let Rejected = Store.Modify(|Entries| {
+		Entries.insert("workspaces".to_string(), json!("not-an-array"));
+
+		((), true)
+	});
+
+	assert!(matches!(Rejected, Err(Error::Validation { .. })));
+
+	let Loaded = Store.Load().expect("load after rejected modify");
+
+	assert_eq!(Loaded.Record.Entries.get("workspaces"), Some(&json!([])));
+
+	let _ = fs::remove_dir_all(&Parent);
+}
+
+#[test]
 fn ui_state_schema_migrates_version_one_to_two() {
+
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -760,12 +883,13 @@ fn ui_state_schema_migrates_version_one_to_two() {
 
 	fs::write(
 		&Path,
+
 		serde_json::to_string(&json!({
+			"entries": { "workbench.panel.height": 300 },
 			"format": Format,
 			"schema": "ui-state",
-			"version": 1,
 			"updated": 0,
-			"entries": { "workbench.panel.height": 300 },
+			"version": 1,
 		}))
 		.expect("encode version one record"),
 	)
@@ -782,11 +906,13 @@ fn ui_state_schema_migrates_version_one_to_two() {
 
 	assert_eq!(
 		Loaded.Record.Entries.get("$land.schemaVersion"),
+
 		Some(&json!(2))
 	);
 
 	assert_eq!(
 		Loaded.Record.Entries.get("workbench.panel.height"),
+
 		Some(&json!(300))
 	);
 
@@ -794,12 +920,13 @@ fn ui_state_schema_migrates_version_one_to_two() {
 
 	fs::write(
 		&Invalid_Marker,
+
 		serde_json::to_string(&json!({
+			"entries": { "$land.schemaVersion": 1 },
 			"format": Format,
 			"schema": "ui-state",
-			"version": 2,
 			"updated": 0,
-			"entries": { "$land.schemaVersion": 1 },
+			"version": 2,
 		}))
 		.expect("encode invalid marker record"),
 	)
@@ -811,6 +938,7 @@ fn ui_state_schema_migrates_version_one_to_two() {
 
 	assert!(matches!(
 		Invalid_Marker_Store.Load(),
+
 		Err(Error::Validation { .. })
 	));
 
@@ -818,12 +946,14 @@ fn ui_state_schema_migrates_version_one_to_two() {
 }
 
 fn Temp_Path(Name:&str) -> PathBuf {
+
 	static Next:AtomicU64 = AtomicU64::new(0);
 
 	let ID = Next.fetch_add(1, Ordering::Relaxed);
 
 	let Directory = std::env::temp_dir().join(format!(
 		"land-hosted-persistence-{Name}-{}-{ID}",
+
 		std::process::id()
 	));
 
@@ -831,6 +961,7 @@ fn Temp_Path(Name:&str) -> PathBuf {
 }
 
 fn Entries(Pairs:&[(&str, Value)]) -> BTreeMap<String, Value> {
+
 	Pairs
 		.iter()
 		.map(|(Key, Value)| ((*Key).to_string(), Value.clone()))
@@ -852,6 +983,7 @@ use serde_json::{Value, json};
 
 use super::{
 	Change::Kind,
+	Codec,
 	Error::Error,
 	Options::Options,
 	Record::{CurrentVersion, Format},

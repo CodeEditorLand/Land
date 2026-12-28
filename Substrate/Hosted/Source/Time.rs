@@ -13,10 +13,14 @@
 //!   `Remaining`/`Expired` measure a monotonic deadline without reading the
 //!   host clock. `System_Clock` is the real clock; `Manual_Clock` is the
 //!   deterministic test clock advanced only by `Advance`/`Set_Wall_Millis`.
-//! - `Cancellation`: cloneable cooperative cancellation token with `Cancel`,
-//!   `Is_Cancelled`, `Cancelled().await` and `Child`. `Sleep(Delay,
-//!   &Cancellation) -> Sleep_Outcome` is the cancellable Tokio sleep helper
-//!   returning `Elapsed` or `Cancelled`.
+//! - `Scope`: one typed cancellation/disposal scope tree with parent/child
+//!   nesting, monotonic deadlines measured on the injected `Clock`, typed
+//!   `Cancel_Reason` values, exactly-once `Cleanup_Guard` cleanups and
+//!   propagation to every descendant. `Cancellation` is the same type (an alias
+//!   kept for existing callers): `Cancel`, `Cancel_With`, `Is_Cancelled`,
+//!   `Wait`, `Cancelled().await` and `Child`. `Sleep(Delay, &Cancellation) ->
+//!   Sleep_Outcome` is the cancellable Tokio sleep helper returning `Elapsed`
+//!   or `Cancelled`.
 //! - `Format::UTC_Millis`, `Format::Local_Millis(Millis, Offset_Minutes)` and
 //!   `Format::Offset_Text` render canonical RFC 3339 timestamps for UTC or an
 //!   explicit fixed UTC offset.
@@ -31,7 +35,7 @@
 //!   year 584,942,417); `Now_Micros`/`Now_Nanos` keep `u128`.
 //! - For elapsed durations use `Clock::Uptime` (or `Instant::elapsed()` at the
 //!   caller) rather than wall readings.
-//! - `Cancellation`/`Sleep` are native-only (Tokio runtime dependency);
+//! - `Scope`/`Cancellation`/`Sleep` are native-only (Tokio runtime dependency);
 //!   `Clock`, `Manual_Clock`, `System_Clock` and `Format` are portable.
 //! - `Format::Local_Millis` takes an explicit fixed offset; it does not read
 //!   the host timezone or daylight-saving rules.
@@ -66,11 +70,23 @@ pub use Manual_Clock_Impl::Manual_Clock;
 pub mod Format;
 
 #[cfg(not(target_family = "wasm"))]
-#[path = "Time/Cancellation.rs"]
-mod Cancellation_Impl;
+#[path = "Time/Scope.rs"]
+mod Scope_Impl;
 
 #[cfg(not(target_family = "wasm"))]
-pub use Cancellation_Impl::Cancellation;
+pub use Scope_Impl::{
+
+	Cleanup_Guard,
+
+	Reason as Cancel_Reason,
+
+	Scope,
+
+	Snapshot as Scope_Snapshot,
+};
+
+#[cfg(not(target_family = "wasm"))]
+pub use Scope_Impl::Scope as Cancellation;
 
 #[cfg(not(target_family = "wasm"))]
 #[path = "Time/Sleep.rs"]
@@ -78,5 +94,6 @@ mod Sleep_Impl;
 
 #[cfg(not(target_family = "wasm"))]
 pub use Sleep_Impl::Fn as Sleep;
+
 #[cfg(not(target_family = "wasm"))]
 pub use Sleep_Impl::Outcome as Sleep_Outcome;

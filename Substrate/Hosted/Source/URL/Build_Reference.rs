@@ -27,6 +27,7 @@ pub fn Fn(
 
 	Fragment:&str,
 ) -> String {
+
 	let mut Out = String::with_capacity(
 		Scheme.len()
 			+ Authority.len()

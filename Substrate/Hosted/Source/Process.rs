@@ -8,10 +8,11 @@
 //!   starts from safe defaults: null stdin, captured stdout/stderr, no
 //!   deadline, a 1 MiB capture limit, a 250 ms kill grace and a hidden console
 //!   on Windows.
-//! - `Cancellation::Struct`: a cloneable cancellation token. `Cancel()` is
-//!   idempotent and reports whether this call requested cancellation;
-//!   `Is_Cancelled()` reads the flag; `Wait()` resolves once cancellation has
-//!   been requested (immediately when it already has).
+//! - `Cancellation`: the one `Hosted::Time::Scope` cancellation/disposal tree
+//!   (re-exported, not a second token). `Cancel()` is idempotent and reports
+//!   whether this call requested cancellation; `Is_Cancelled()` reads the flag;
+//!   `Wait()` resolves once cancellation has been requested (immediately when
+//!   it already has) with the typed `Hosted::Time::Cancel_Reason`.
 //! - `Run::Await(&Specification, &Cancellation) -> Result<Outcome, Error>`:
 //!   spawns the child in its own process group (Unix) with a hidden console
 //!   (Windows), reads stdout/stderr concurrently, and settles exactly once:
@@ -79,10 +80,7 @@
 //! Schema index: this file declares its children and holds no definition of its
 //! own.
 
-#[path = "Process/Cancellation.rs"]
-mod Cancellation_Impl;
-
-pub use Cancellation_Impl::Cancellation;
+pub use crate::Time::Cancellation;
 
 #[path = "Process/Capture.rs"]
 mod Capture_Impl;

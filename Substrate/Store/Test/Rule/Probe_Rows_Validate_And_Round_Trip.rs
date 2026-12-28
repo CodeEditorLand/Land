@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Each = Probe::Type {
 		ID:String::from("Boot.Advance.Sent"),
 

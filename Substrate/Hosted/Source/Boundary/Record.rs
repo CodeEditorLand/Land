@@ -20,17 +20,25 @@
 /// Validates one object and returns its fields for typed decoding.
 pub fn Fn<'a>(
 	Value:&'a serde_json::Value,
+
 	Path:&str,
+
 	Allowed:Option<&[&str]>,
+
 	Limit:&super::Limit::BoundaryLimit,
 ) -> Result<
 	&'a serde_json::Map<String, serde_json::Value>,
+
 	super::Error::BoundaryError,
+
 > {
+
 	let Fields = Value.as_object().ok_or_else(|| {
 		super::Error::BoundaryError::New(
 			super::Error::ErrorCode::InvalidType,
+
 			Path,
+
 			"expected an object",
 		)
 	})?;
@@ -38,7 +46,9 @@ pub fn Fn<'a>(
 	if Fields.len() > Limit.MaxObjectKeys {
 		return Err(super::Error::BoundaryError::New(
 			super::Error::ErrorCode::SizeExceeded,
+
 			Path,
+
 			format!("object key count exceeds limit {}", Limit.MaxObjectKeys),
 		));
 	}
@@ -55,19 +65,24 @@ pub fn Fn<'a>(
 		if Forbidden.contains(Key.as_str()) {
 			return Err(super::Error::BoundaryError::New(
 				super::Error::ErrorCode::ForbiddenKey,
+
 				KeyPath,
+
 				format!("forbidden key \"{Key}\""),
 			));
 		}
 
 		if let Some(AllowedSet) = &AllowedSet {
 			if !AllowedSet.contains(Key.as_str())
+
 				&& Limit.UnknownFields
 					== super::Limit::UnknownFieldPolicy::Reject
 			{
 				return Err(super::Error::BoundaryError::New(
 					super::Error::ErrorCode::UnknownField,
+
 					KeyPath,
+
 					"unknown field",
 				));
 			}

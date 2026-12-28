@@ -3,6 +3,7 @@
 /// One OXC parse diagnostic with its source span.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
+
 	/// The diagnostic message.
 	pub Message:String,
 

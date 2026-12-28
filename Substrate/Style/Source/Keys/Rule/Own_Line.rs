@@ -11,6 +11,7 @@
 
 /// Whether only whitespace precedes a comment on its line.
 pub fn Fn(Source:&str, At:usize) -> bool {
+
 	let Head = Source.get(..At).unwrap_or("");
 
 	match Head.rfind('\n') {

@@ -6,10 +6,12 @@
 
 #[test]
 fn Fn() {
+
 	let Row = S2::Family::Policy::Defaults();
 
 	assert_eq!(
 		S2::Family::Policy::State_Of::Fn(&Row, "Rail/Capability.TauriIPC"),
+
 		Some("On")
 	);
 

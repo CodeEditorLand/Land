@@ -48,8 +48,11 @@ Family! {
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Name.is_empty()
+
 			|| Each.Path.is_empty()
+
 			|| Each.Origin.is_empty()
+
 		{
 			return Err(String::from(
 				"a prompt location needs a name, path and origin",

@@ -2,30 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `cancelled(receiver)` MUST resolve once the watched value is `true` or the
-//!   signal channel closes.
+//! - `cancelled(cancel)` MUST resolve once the shared `Hosted::Time::Scope`
+//!   handle is cancelled (including its deadline expiry).
 //! - It MUST be cancel-safe: dropping the returned future MUST NOT lose a later
 //!   notification.
 //!
 //! ## Limits
 //!
-//! - One watch receiver; the signal is sticky (`true` stays `true`).
+//! - One scope handle; cancellation is sticky and typed.
 
-use tokio::sync::watch;
+use Hosted::Time::Cancellation;
 
-/// Resolve when cancellation is signalled or the signal channel closes.
-pub(super) async fn cancelled(receiver:&mut watch::Receiver<bool>) {
-	if *receiver.borrow() {
-		return;
-	}
-
-	loop {
-		if receiver.changed().await.is_err() {
-			return;
-		}
-
-		if *receiver.borrow() {
-			return;
-		}
-	}
+/// Resolve when the scope is cancelled.
+pub(super) async fn cancelled(cancel:&Cancellation) {
+	cancel.Cancelled().await;
 }

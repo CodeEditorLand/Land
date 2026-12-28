@@ -1,6 +1,7 @@
 //! # Syntactic::TypeScript::Model::Source::Check: Check
 
 impl super::Struct {
+
 	/// Refuse one patch that collides with the source or with an earlier
 	/// generated patch.
 	///
@@ -11,6 +12,7 @@ impl super::Struct {
 		if Earlier.iter().any(|Each| Each == &Patch.Name) {
 			return Err(format!(
 				"duplicate generated declaration `{}`",
+
 				Patch.Name
 			));
 		}
@@ -19,7 +21,9 @@ impl super::Struct {
 			if !Each.Kind.Value() {
 				return Err(format!(
 					"symbol collision: `{}` is already a {}",
+
 					Patch.Name,
+
 					Each.Kind.Text()
 				));
 			}

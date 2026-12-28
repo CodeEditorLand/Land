@@ -16,14 +16,17 @@
 
 /// Classification of an error as retryable or permanent.
 pub trait Retryable {
+
 	/// Whether another attempt could succeed.
 	fn is_retryable(&self) -> bool;
 }
 
 impl Retryable for std::io::Error {
+
 	fn is_retryable(&self) -> bool {
 		matches!(
 			self.kind(),
+
 			std::io::ErrorKind::TimedOut
 				| std::io::ErrorKind::Interrupted
 				| std::io::ErrorKind::WouldBlock

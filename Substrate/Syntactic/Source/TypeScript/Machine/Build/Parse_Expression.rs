@@ -7,11 +7,14 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 	Allocator:&'a Allocator,
 ) -> Result<Expression<'a>, String> {
+
 	let Source = Allocator.alloc_str(Text);
 
 	match crate::TypeScript::Parse::Expression::Fn(
 		Allocator,
+
 		Source,
+
 		SourceType::ts(),
 	) {
 		Ok(Expression) => Ok(Expression),
@@ -31,5 +34,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 }
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::ast::Expression;
+
 use oxc_span::SourceType;

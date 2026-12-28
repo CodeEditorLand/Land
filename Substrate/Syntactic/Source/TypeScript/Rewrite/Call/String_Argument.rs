@@ -16,13 +16,18 @@ pub fn Fn(
 
 	Value:&str,
 ) -> Result<String, Fault> {
+
 	let Replacement = Emit::String::Fn(Value);
 
 	crate::TypeScript::Rewrite::Call::Argument::Fn(
 		Source,
+
 		FilePath,
+
 		Callee,
+
 		Index,
+
 		&Replacement,
 	)
 }

@@ -13,4 +13,5 @@ pub mod Minified;
 pub fn Fn(Program:&Program<'_>) -> String { Codegen::new().build(Program).code }
 
 use oxc_ast::ast::Program;
+
 use oxc_codegen::Codegen;

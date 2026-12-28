@@ -9,11 +9,14 @@
 //! - `Attempt::run_with(policy, is_retryable, operation)` MUST do the same with
 //!   an explicit classifier closure instead of the `Retryable` trait.
 //! - `Attempt::run_with_cancellation(policy, cancellation, is_retryable,
-//!   operation)` is the injectable-cancellation form: the backoff wait is
-//!   `crate::Time::Sleep(backoff, cancellation)`, so cancelling the token
-//!   during a retry delay stops further attempts and returns `Failed` with the
-//!   last error and the attempts already spent. `run`/`run_with` keep their
-//!   signatures and use a fresh never-cancelled token, preserving behaviour.
+//!   operation)` is the injectable-cancellation form: `cancellation` is the one
+//!   `Hosted::Time::Scope` handle (aliased `Cancellation`, so its typed
+//!   reasons, parent/child propagation and monotonic deadline apply); the
+//!   backoff wait is `crate::Time::Sleep(backoff, cancellation)`, so cancelling
+//!   the scope (or its deadline expiring) during a retry delay stops further
+//!   attempts and returns `Failed` with the last error and the attempts already
+//!   spent. `run`/`run_with` keep their signatures and use a fresh
+//!   never-cancelled scope, preserving behaviour.
 //! - On `Ok(value)` it MUST return `Attempted { outcome: Delivered(value),
 //!   attempts, last_error: None }`.
 //! - On an error it MUST stop immediately when the error is not retryable or
@@ -38,6 +41,7 @@
 pub struct Attempt;
 
 impl Attempt {
+
 	/// Run `operation` under `policy`, retrying only `Retryable` errors.
 	pub async fn run<T, E, F, Fut>(
 		policy:super::RetryPolicy,
@@ -46,14 +50,19 @@ impl Attempt {
 	) -> super::Attempted<T, E>
 	where
 		E: super::Retryable + std::fmt::Display,
+
 		F: FnMut(u32) -> Fut,
+
 		Fut: std::future::Future<Output = Result<T, E>>, {
 		let Cancellation = Cancellation::New();
 
 		Self::run_with_cancellation(
 			policy,
+
 			&Cancellation,
+
 			|error:&E| error.is_retryable(),
+
 			operation,
 		)
 		.await
@@ -70,15 +79,21 @@ impl Attempt {
 	) -> super::Attempted<T, E>
 	where
 		E: std::fmt::Display,
+
 		C: FnMut(&E) -> bool,
+
 		F: FnMut(u32) -> Fut,
+
 		Fut: std::future::Future<Output = Result<T, E>>, {
 		let Cancellation = Cancellation::New();
 
 		Self::run_with_cancellation(
 			policy,
+
 			&Cancellation,
+
 			is_retryable,
+
 			operation,
 		)
 		.await
@@ -97,8 +112,11 @@ impl Attempt {
 	) -> super::Attempted<T, E>
 	where
 		E: std::fmt::Display,
+
 		C: FnMut(&E) -> bool,
+
 		F: FnMut(u32) -> Fut,
+
 		Fut: std::future::Future<Output = Result<T, E>>, {
 		let max_attempts = policy.max_attempts();
 
@@ -128,6 +146,7 @@ impl Attempt {
 						if !backoff.is_zero() {
 							if matches!(
 								Sleep(backoff, cancellation).await,
+
 								Sleep_Outcome::Cancelled
 							) {
 								let detail = error.to_string();

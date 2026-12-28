@@ -63,11 +63,14 @@
 //!   are bounded (`1..=4096`); `max_in_flight` is clamped `1..=64`; `ledger` is
 //!   clamped `0..=1024`; `timeout` is one total deadline per flight and a zero
 //!   timeout settles `TimedOut` without polling the job.
-//! - Cancellation is cooperative: `CancelToken` is set when the admitted job
+//! - Cancellation is cooperative: `CancelToken` is a compatibility view over
+//!   the one `Hosted::Time::Scope` owner and is set when the admitted job
 //!   future is dropped (cancellation, timeout, supersession or runtime
-//!   teardown). A job that never yields cannot be preempted; CPU-bound or
-//!   blocking work must poll `CancelToken::is_cancelled` itself (for example
-//!   from a `spawn_blocking` worker).
+//!   teardown); supersession carries `Cancel_Reason::Superseded`, shutdown
+//!   carries `Cancel_Reason::Shutdown`, and `reason()` reports the typed cause.
+//!   A job that never yields cannot be preempted; CPU-bound or blocking work
+//!   must poll `CancelToken::is_cancelled` itself (for example from a
+//!   `spawn_blocking` worker).
 //! - Dropping a caller's `submit` future only drops that caller's reply; the
 //!   flight keeps running for its other waiters and the session. Use `cancel`,
 //!   `cancel_key` or `cancel_all` to stop work.

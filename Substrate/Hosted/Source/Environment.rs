@@ -11,6 +11,9 @@
 //!   (`Element/Common/TypeScript/Generated/EnvironmentRegistry.ts`) accessor
 //!   projections from `Registry::Rows()`.
 //! - `Typed`: generated Rust accessors; edit the registry row, never this file.
+//! - `Toolchain`: the one typed toolchain descriptor, executable search,
+//!   capability probe and resolution owner; every override name is a
+//!   `Registry` row and every probe reads through `Read`.
 //!
 //! ## Limits
 //!
@@ -28,3 +31,6 @@ pub mod Registry;
 pub mod Render;
 
 pub mod Typed;
+
+#[cfg(not(target_family = "wasm"))]
+pub mod Toolchain;

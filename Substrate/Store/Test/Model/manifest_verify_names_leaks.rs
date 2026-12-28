@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Dir = Scratch("manifest-verify");
 
 	let Capabilities = LibraryStore::Contract::Capability::Defaults();
@@ -19,7 +20,9 @@ fn Fn() {
 
 	let Manifest = LibraryStore::Build::Manifest::Derive::Fn(
 		&Headless,
+
 		&Capabilities,
+
 		&Routes,
 	);
 
@@ -38,6 +41,7 @@ fn Fn() {
 			.Included
 			.iter()
 			.any(|Each| *Each == format!("cap:{}", Capability.ID))
+
 		{
 			for Token in &Capability.Tokens {
 				Clean.push_str(Token);
@@ -51,7 +55,9 @@ fn Fn() {
 
 	let Report = LibraryStore::Build::Manifest::Verify::Fn(
 		&Manifest,
+
 		&Capabilities,
+
 		&Dir,
 	)
 	.expect("verifies");
@@ -63,7 +69,9 @@ fn Fn() {
 
 	let Report = LibraryStore::Build::Manifest::Verify::Fn(
 		&Manifest,
+
 		&Capabilities,
+
 		&Dir,
 	)
 	.expect("verifies");
@@ -86,25 +94,31 @@ fn Fn() {
 
 	let Manifest = LibraryStore::Build::Manifest::Derive::Fn(
 		&Desktop,
+
 		&Capabilities,
+
 		&Routes,
 	);
 
 	std::fs::write(
 		&Dir,
+
 		b"binary with sky://command/execute and CloseDocument",
 	)
 	.expect("writes probe");
 
 	let Report = LibraryStore::Build::Manifest::Verify::Fn(
 		&Manifest,
+
 		&Capabilities,
+
 		&Dir,
 	)
 	.expect("verifies");
 
 	assert!(
 		Report.Forbidden_Hits.is_empty(),
+
 		"Desktop must have no forbidden hits"
 	);
 
@@ -113,6 +127,7 @@ fn Fn() {
 			.Missing_Included
 			.iter()
 			.any(|Each| Each.contains("workbench.action.files.save")),
+
 		"missing included routes must be named: {Report:?}"
 	);
 }

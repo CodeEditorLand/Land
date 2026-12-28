@@ -6,7 +6,7 @@
 //!   `StateAuthority`, `CrossLanguage`, `MainThreadProtocol`,
 //!   `ConfigurationModel`, `FeatureGraph`, `KnowledgeDCEPlan`,
 //!   `KnowledgeDCEState`, `ContributionGraphReport`, `ProvenanceLedger` and
-//!   `IdentifierVocabulary`.
+//!   `IdentifierVocabulary`, `ContributionRegistry`.
 //! - `Name`, `Schema` and `Table` MUST map each variant to its stable label,
 //!   schema tag and redb table definition.
 //!
@@ -52,6 +52,12 @@ pub enum Enum {
 	/// keybinding, view, configuration, context and status-bar identifiers);
 	/// the compile-time folded `LanguageID` enum is not stored.
 	IdentifierVocabulary,
+
+	/// Contribution registry rows (commands, menus, keybindings, when-clauses,
+	/// configuration keys, views and activation events) projected from the
+	/// contribution facts and the shared store; the runtime command gateway
+	/// keeps only its folded routed/relay rows.
+	ContributionRegistry,
 }
 
 impl Enum {
@@ -59,9 +65,13 @@ impl Enum {
 	pub fn Name(&self) -> &'static str {
 		match self {
 			Enum::DecisionPolicy => "DecisionPolicy",
+
 			Enum::StateAuthority => "StateAuthority",
+
 			Enum::CrossLanguage => "CrossLanguage",
+
 			Enum::MainThreadProtocol => "MainThreadProtocol",
+
 			Enum::ConfigurationModel => "ConfigurationModel",
 
 			Enum::FeatureGraph => "FeatureGraph",
@@ -75,6 +85,8 @@ impl Enum {
 			Enum::ProvenanceLedger => "ProvenanceLedger",
 
 			Enum::IdentifierVocabulary => "IdentifierVocabulary",
+
+			Enum::ContributionRegistry => "ContributionRegistry",
 		}
 	}
 
@@ -129,12 +141,16 @@ impl Enum {
 			Enum::IdentifierVocabulary => {
 				Tabular::Storage::Table::Derived::IdentifierVocabulary::Const
 			},
+
+			Enum::ContributionRegistry => {
+				Tabular::Storage::Table::Derived::ContributionRegistry::Const
+			},
 		}
 	}
 }
 
 /// Every derived kind, in stable table order.
-pub fn All() -> [Enum; 11] {
+pub fn All() -> [Enum; 12] {
 	[
 		Enum::DecisionPolicy,
 		Enum::StateAuthority,
@@ -147,6 +163,7 @@ pub fn All() -> [Enum; 11] {
 		Enum::ContributionGraphReport,
 		Enum::ProvenanceLedger,
 		Enum::IdentifierVocabulary,
+		Enum::ContributionRegistry,
 	]
 }
 

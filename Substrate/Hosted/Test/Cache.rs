@@ -204,14 +204,14 @@ fn Write_Read_Hit_Miss_Stale_And_Corruption() {
 	fs::write(
 		&Path,
 		serde_json::to_vec(&serde_json::json!({
-			"Schema":"land.cache-entry/foreign",
-			"Namespace":"rest-test",
 			"Name":"module.js",
+			"Namespace":"rest-test",
+			"Payload":{"Count":1,"Title":"x"},
 			"Producer":"producer-2",
-			"Source":"source-1",
+			"Schema":"land.cache-entry/foreign",
 			"Session":null,
-			"Updated":0,
-			"Payload":{"Title":"x","Count":1}
+			"Source":"source-1",
+			"Updated":0
 		}))
 		.expect("json"),
 	)
@@ -603,7 +603,7 @@ fn Entry_Envelope_Validation_And_Lease_Helpers() {
 	let Entry = Envelope::New(
 		&Key,
 		Some("build-1".to_string()),
-		serde_json::json!({"Title":"x","Count":1}),
+		serde_json::json!({"Count":1,"Title":"x"}),
 		42,
 	);
 

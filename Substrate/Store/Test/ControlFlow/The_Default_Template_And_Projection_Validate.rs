@@ -7,10 +7,13 @@
 
 #[test]
 fn Fn() {
+
 	for Each in &ControlFlow::Defaults() {
 		assert!(
 			ControlFlow::Validate(Path::new(""), Each).is_ok(),
+
 			"template `{}` validates",
+
 			Each.ID
 		);
 	}
@@ -18,7 +21,9 @@ fn Fn() {
 	for Each in &FlowProjection::Defaults() {
 		assert!(
 			FlowProjection::Validate(Path::new(""), Each).is_ok(),
+
 			"projection `{}` validates",
+
 			Each.ID
 		);
 	}

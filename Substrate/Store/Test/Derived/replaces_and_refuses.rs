@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Store = crate::Support::Shared::Scratch::Fn("derived-replace");
 
 	let Make = |Kind:Kind::Enum, Key:&str| {
@@ -24,12 +25,15 @@ fn Fn() {
 
 	let First = vec![
 		Make(Kind::Enum::DecisionPolicy, "one"),
+
 		Make(Kind::Enum::DecisionPolicy, "two"),
+
 		Make(Kind::Enum::CrossLanguage, "dto"),
 	];
 
 	assert_eq!(
 		LibraryStore::Derived::Publish::Fn(&Store, &First).expect("publishes"),
+
 		3
 	);
 
@@ -39,10 +43,13 @@ fn Fn() {
 	assert_eq!(
 		LibraryStore::Derived::Replace::Fn(
 			&Store,
+
 			Kind::Enum::DecisionPolicy,
+
 			&Second
 		)
 		.expect("replaces"),
+
 		1
 	);
 
@@ -64,10 +71,13 @@ fn Fn() {
 	assert_eq!(
 		LibraryStore::Derived::Replace::Fn(
 			&Store,
+
 			Kind::Enum::DecisionPolicy,
+
 			&[]
 		)
 		.expect("clears"),
+
 		0
 	);
 
@@ -80,6 +90,7 @@ fn Fn() {
 	// Duplicate keys in one publish are refused.
 	let Duplicate = vec![
 		Make(Kind::Enum::DecisionPolicy, "same"),
+
 		Make(Kind::Enum::DecisionPolicy, "same"),
 	];
 
@@ -89,7 +100,9 @@ fn Fn() {
 	assert!(
 		LibraryStore::Derived::Replace::Fn(
 			&Store,
+
 			Kind::Enum::StateAuthority,
+
 			&[Make(Kind::Enum::DecisionPolicy, "wrong")]
 		)
 		.is_err()
@@ -100,11 +113,13 @@ fn Fn() {
 		LibraryStore::Derived::Read::Fn(&Store, Kind::Enum::CrossLanguage)
 			.expect("reads cross-language")
 			.len(),
+
 		1
 	);
 
 	assert_eq!(
 		LibraryStore::Derived::Publish::Fn(&Store, &[]).expect("empty publish"),
+
 		0
 	);
 

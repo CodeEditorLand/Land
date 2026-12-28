@@ -15,9 +15,13 @@ fn Scratch(Name:&str) -> PathBuf {
 fn Context_With(Root:&Path, Limits:Limits) -> Context {
 	Context {
 		Dir:Root.join("cache"),
+
 		CWD:Root.to_path_buf(),
+
 		Workspace:Root.to_path_buf(),
+
 		Limits,
+
 		Counters:Arc::new(Counters::default()),
 	}
 }
@@ -29,8 +33,11 @@ fn Context_For(Root:&Path) -> Context { Context_With(Root, Limits::default()) }
 fn Uncapped() -> Limits {
 	Limits {
 		Max_Entries:0,
+
 		Max_Age:None,
+
 		Max_Bytes:None,
+
 		Refresh:std::time::Duration::ZERO,
 		..Limits::default()
 	}

@@ -441,7 +441,15 @@ where
 				error:None,
 			});
 
-			flight.token.cancel();
+			flight.token.cancel_with(match cause {
+				RecordCause::Shutdown => Hosted::Time::Cancel_Reason::Shutdown,
+
+				RecordCause::Superseded => {
+					Hosted::Time::Cancel_Reason::Superseded
+				},
+
+				_ => Hosted::Time::Cancel_Reason::Requested,
+			});
 
 			for waiter in flight.waiters {
 				let _ = waiter.send(Err(error.clone()));

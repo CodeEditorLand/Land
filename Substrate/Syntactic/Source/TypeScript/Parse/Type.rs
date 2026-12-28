@@ -13,6 +13,7 @@ pub fn Fn<'a>(
 
 	Text:&str,
 ) -> Result<TSType<'a>, Vec<Diagnostic>> {
+
 	let Stub = Allocator.alloc_str(&format!("type __Tail = {Text};"));
 
 	let Parsed =
@@ -56,7 +57,9 @@ pub fn Fn<'a>(
 }
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::ast::{Statement, TSType};
+
 use oxc_span::SourceType;
 
 use crate::TypeScript::Parse::Diagnostic::Struct as Diagnostic;

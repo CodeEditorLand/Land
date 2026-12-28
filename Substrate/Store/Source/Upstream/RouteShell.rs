@@ -54,9 +54,13 @@ Family! {
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Variant.is_empty()
+
 			|| Each.Page.is_empty()
+
 			|| Each.RouteID.is_empty()
+
 			|| Each.Origin.is_empty()
+
 		{
 			return Err(String::from(
 				"a route shell needs a variant, page, route id and origin",

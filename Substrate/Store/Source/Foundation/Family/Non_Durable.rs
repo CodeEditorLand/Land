@@ -16,8 +16,8 @@ pub(super) fn Fn() -> bool {
 		Hosted::Environment::Read::String(
 			Hosted::Environment::Typed::LAND_STORE_DURABILITY,
 		)
-			.map(|Value| Value.eq_ignore_ascii_case("none"))
-			.unwrap_or(false)
+		.map(|Value| Value.eq_ignore_ascii_case("none"))
+		.unwrap_or(false)
 	})
 }
 

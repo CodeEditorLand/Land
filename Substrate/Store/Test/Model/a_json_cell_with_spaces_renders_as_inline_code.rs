@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Row = vec![serde_json::json!({
 		"ID": "motif-probe",
 		"Subject": "probe",
@@ -24,18 +25,23 @@ fn Fn() {
 
 	let Text = Projective::Render::Family::Fn(
 		"Store",
+
 		"working-tree",
+
 		&LibraryStore::Knowledge::Candidate::Descriptor(),
+
 		&Row,
 	);
 
 	assert!(
 		Text.contains("`[\"count=15 modules=5 sample=vs/file.ts:89\"]`"),
+
 		"a JSON cell with spaces is inline code: {Text}"
 	);
 
 	assert!(
 		Text.contains("| proposed during review |"),
+
 		"prose stays plain: {Text}"
 	);
 }

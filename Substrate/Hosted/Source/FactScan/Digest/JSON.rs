@@ -11,6 +11,7 @@
 
 /// The digest of the serialized value, or `None` when it cannot be serialized.
 pub fn Fn<Value:serde::Serialize + ?Sized>(Value:&Value) -> Option<String> {
+
 	let Bytes = serde_json::to_vec(Value).ok()?;
 
 	Some(crate::Digest::Bytes::Fn(&Bytes))

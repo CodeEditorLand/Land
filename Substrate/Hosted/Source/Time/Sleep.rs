@@ -20,6 +20,7 @@
 /// Why a cancellable sleep finished.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Outcome {
+
 	/// The full delay elapsed.
 	Elapsed,
 
@@ -29,6 +30,7 @@ pub enum Outcome {
 
 /// Sleeps `Delay` unless `Cancellation` is cancelled first.
 pub async fn Fn(Delay:Duration, Cancellation:&Cancellation) -> Outcome {
+
 	if Cancellation.Is_Cancelled() {
 		return Outcome::Cancelled;
 	}

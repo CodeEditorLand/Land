@@ -11,6 +11,7 @@
 
 /// The text with every pipe table padded and its delimiter rows rebuilt.
 pub(in crate::Markdown::Table::Format) fn Fn(Text:&str) -> String {
+
 	let Lines:Vec<&str> = Text.split('\n').collect();
 
 	let mut Out:Vec<String> = Vec::new();

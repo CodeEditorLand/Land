@@ -10,6 +10,4 @@
 //! - Reads the environment on every call.
 
 /// Whether the reactor build cache is enabled for this process.
-pub fn Fn() -> bool {
-	crate::Environment::Typed::ReadLandReactorBuild()
-}
+pub fn Fn() -> bool { crate::Environment::Typed::ReadLandReactorBuild() }

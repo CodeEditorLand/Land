@@ -19,16 +19,18 @@ include = [
 [build]
 target-dir = "Target"
 rustdocflags = ["-Zunstable-options", "--enable-index-page"]
-# Two parallel jobs, not Cargo's logical-CPU default (12 on the matrix host):
-# this host has no pagefile, so the commit limit equals physical RAM (32 GB)
-# and ~12 GB stays committed by the desktop. A cold dev build that runs
-# rolldown, the rolldown plugins and the large Substrate/Element rustc
-# processes at once exhausts that commit limit; rustc then dies with
-# `memory allocation of 2097152 bytes failed` / STATUS_STACK_BUFFER_OVERRUN.
-# Two jobs bound the peak commit charge while still overlapping rustc with
-# build scripts. Override per shell with `CARGO_BUILD_JOBS` or `--jobs` on a
-# host that has a pagefile or more free memory.
-jobs = 2
+# One parallel job, not Cargo's logical-CPU default (12 on the matrix host):
+# this host has no pagefile, so the commit limit equals physical RAM (32.66 GB)
+# and the desktop plus a running game already commit ~27-30 GB. Measured with
+# the game running: two rustc processes pushed commit to 32.3 GB of 32.66 GB
+# (350 MB headroom), while one rolldown-scale rustc peaked at ~2.5 GB. A cold
+# dev build at Cargo's default 12 jobs exhausted that commit limit; rustc then
+# died with `memory allocation of 2097152 bytes failed` /
+# STATUS_STACK_BUFFER_OVERRUN. One job bounds the peak commit charge so the
+# build survives alongside the desktop. Override per shell with
+# `CARGO_BUILD_JOBS` or `--jobs` on a host that has a pagefile or more free
+# memory.
+jobs = 1
 
 [env]
 # Incremental compilation is off everywhere: it writes per-crate state that
@@ -37,6 +39,16 @@ jobs = 2
 CARGO_INCREMENTAL = "0"
 # Common / Mountain: pin the macOS deployment target for C dependencies.
 MACOSX_DEPLOYMENT_TARGET = { value = "10.13", force = true }
+# Maintain's pools (Format's external formatters, Rayon/Tokio scans) read
+# MAINTAIN_WORKERS; unset, they size to the host's 12 logical CPUs. Format
+# runs that many prettier processes at once: measured with the desktop plus a
+# running game already committing ~27.5 GB of the 32.66 GB no-pagefile limit,
+# 12 prettier processes spiked commit to 32.3 GB in 3 s and Node workers died
+# with `FATAL ERROR: ... JavaScript heap out of memory` / `Zone Allocation
+# failed`. Two workers keep the spike near ~1 GB while still overlapping
+# formatter batches. Override per shell (e.g. MAINTAIN_WORKERS=4) on a host
+# with more commit headroom.
+MAINTAIN_WORKERS = "2"
 # Mountain: Miri needs OS-call isolation disabled so Tauri's
 # `_NSGetExecutablePath` / `std::env::current_exe()` calls succeed.
 MIRIFLAGS = { value = "-Zmiri-disable-isolation", force = false }

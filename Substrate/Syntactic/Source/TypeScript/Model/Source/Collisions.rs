@@ -1,6 +1,7 @@
 //! # Syntactic::TypeScript::Model::Source::Collisions: Collisions
 
 impl super::Struct {
+
 	/// Refuse duplicate declarations in the parsed module.
 	///
 	/// # Errors
@@ -13,7 +14,9 @@ impl super::Struct {
 			if !Seen.insert(Each.Name.as_str()) {
 				return Err(format!(
 					"duplicate declaration `{}` ({})",
+
 					Each.Name,
+
 					Each.Kind.Text()
 				));
 			}

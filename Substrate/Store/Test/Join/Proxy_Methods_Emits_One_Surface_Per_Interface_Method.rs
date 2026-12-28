@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Proxy = Proxy::Type {
 		Derivation:String::from("oxc:proxy"),
 
@@ -49,6 +50,7 @@ fn Fn() {
 					"setEntry(entry: IStatusbarEntry): void",
 				),
 			},
+
 			Schema::Member {
 				Name:String::from("isVisible"),
 
@@ -74,8 +76,11 @@ fn Fn() {
 
 	assert_eq!(
 		Rows.len(),
+
 		1,
+
 		"only method members become surfaces: {:?}",
+
 		Rows.iter().map(|Each| &Each.ID).collect::<Vec<_>>()
 	);
 
@@ -90,6 +95,7 @@ fn Fn() {
 	assert!(
 		LibraryStore::Inventory::Mechanism::Planes::Const
 			.contains(&Rows[0].Plane.as_str()),
+
 		"Proxy plane must be in Mechanism::Planes"
 	);
 
@@ -97,6 +103,7 @@ fn Fn() {
 		LibraryStore::Inventory::Mechanism::Defaults().iter().any(|Each| {
 			Each.ID == Rows[0].Mechanism && Each.Plane == Rows[0].Plane
 		}),
+
 		"proxy-method must be a declared Mechanism row"
 	);
 }

@@ -39,6 +39,7 @@ Family! {
 
 	Key: |Each: &Type| format!(
 		"{}@{}@{}",
+
 		Each.Name, Each.Family, Each.Origin
 	),
 
@@ -46,9 +47,13 @@ Family! {
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Name.is_empty()
+
 			|| Each.Value.is_empty()
+
 			|| Each.Family.is_empty()
+
 			|| Each.Origin.is_empty()
+
 		{
 			return Err(String::from(
 				"a reflected constant needs a name, value, family and origin",

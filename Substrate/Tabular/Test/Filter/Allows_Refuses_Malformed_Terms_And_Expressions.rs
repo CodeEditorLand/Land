@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Row = json!({ "sender": "alice" });
 
 	assert!(!Allows("sender alice", &Row));
@@ -24,4 +25,5 @@ fn Fn() {
 }
 
 use serde_json::json;
+
 use Tabular::Query::Filter::Allows::Fn as Allows;

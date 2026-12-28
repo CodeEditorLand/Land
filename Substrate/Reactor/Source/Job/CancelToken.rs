@@ -1,41 +1,63 @@
-//! # Reactor::Job::CancelToken: cooperative cancellation signal for one job
+//! # Reactor::Job::CancelToken: cooperative cancellation view over Hosted::Time::Scope
 //!
 //! ## Contract
 //!
-//! - `new()` MUST return a fresh uncancelled token; clones share one flag.
-//! - `is_cancelled()` MUST report whether the token has been cancelled.
-//! - `cancel()` MUST set the shared flag; setting it twice is a no-op.
+//! - `new()` MUST return a fresh uncancelled token; clones share one scope.
+//! - `is_cancelled()` MUST report whether the token's scope has been cancelled
+//!   (including a deadline expiry or an ancestor cancellation).
+//! - `cancel()` MUST cancel the shared scope with `Cancel_Reason::Requested`;
+//!   cancelling twice is a no-op.
+//! - `reason()` MUST report the typed `Hosted::Time::Cancel_Reason` once the
+//!   token is cancelled (`Requested`, `Superseded`, `Shutdown`, `Deadline`,
+//!   ...).
 //! - `CancelGuard` MUST cancel its token when dropped, so dropping an admitted
 //!   job future (cancellation, timeout, supersession or teardown) sets the flag
 //!   the job factory received.
 //!
 //! ## Limits
 //!
-//! - The flag is a relaxed atomic bool: cancellation is cooperative and
-//!   observed by polling `is_cancelled`; the token does not wake a blocked
-//!   worker by itself.
+//! - This is a compatibility view over the single `Hosted::Time::Scope` owner:
+//!   it holds no flag, counter or reason of its own. Cancellation is
+//!   cooperative and observed by polling `is_cancelled`, awaiting `wait()`, or
+//!   registering a cleanup guard; the token does not wake a blocked worker by
+//!   itself unless the job awaits the scope.
+//!
+//! Because: `CancelToken` used to own a private `Arc<AtomicBool>` beside the
+//! Hosted cancellation token, so a job could not carry a reason, deadline or
+//! child scope; delegating keeps the job API while one owner owns the state.
 
-use std::sync::{
-	Arc,
-	atomic::{AtomicBool, Ordering},
-};
+use Hosted::Time::{Cancel_Reason, Scope};
 
-/// A cloneable cooperative cancellation flag passed to every admitted job.
+/// A cloneable cooperative cancellation view passed to every admitted job.
 #[derive(Clone, Debug)]
 pub struct CancelToken {
-	/// Shared cancellation flag.
-	flag:Arc<AtomicBool>,
+	/// Single cancellation/disposal scope owner.
+	Scope:Scope,
 }
 
 impl CancelToken {
 	/// Create a fresh uncancelled token.
-	pub fn new() -> Self { Self { flag:Arc::new(AtomicBool::new(false)) } }
+	pub fn new() -> Self { Self { Scope:Scope::New() } }
 
 	/// Whether cancellation has been signalled.
-	pub fn is_cancelled(&self) -> bool { self.flag.load(Ordering::Relaxed) }
+	pub fn is_cancelled(&self) -> bool { self.Scope.Is_Cancelled() }
 
 	/// Signal cancellation to every holder of this token.
-	pub fn cancel(&self) { self.flag.store(true, Ordering::Relaxed); }
+	pub fn cancel(&self) { let _ = self.Scope.Cancel(); }
+
+	/// Signal cancellation with a typed reason; first reason wins.
+	pub fn cancel_with(&self, Reason:Cancel_Reason) {
+		let _ = self.Scope.Cancel_With(Reason);
+	}
+
+	/// Typed reason once cancelled, or `None` while live.
+	pub fn reason(&self) -> Option<Cancel_Reason> { self.Scope.Reason() }
+
+	/// The underlying scope, for cleanup guards and child scopes.
+	pub fn scope(&self) -> Scope { self.Scope.clone() }
+
+	/// Waits until cancellation and returns the typed reason.
+	pub async fn wait(&self) -> Cancel_Reason { self.Scope.Wait().await }
 }
 
 impl Default for CancelToken {
@@ -55,4 +77,30 @@ impl CancelGuard {
 
 impl Drop for CancelGuard {
 	fn drop(&mut self) { self.token.cancel(); }
+}
+
+#[cfg(test)]
+mod Test {
+	use Hosted::Time::Cancel_Reason;
+
+	use super::CancelToken;
+
+	#[test]
+	fn Cancel_Carries_First_Reason_And_Is_Idempotent() {
+		let Token = CancelToken::new();
+
+		assert!(!Token.is_cancelled());
+
+		assert_eq!(Token.reason(), None);
+
+		Token.cancel_with(Cancel_Reason::Superseded);
+
+		assert!(Token.is_cancelled());
+
+		assert_eq!(Token.reason(), Some(Cancel_Reason::Superseded));
+
+		Token.cancel();
+
+		assert_eq!(Token.reason(), Some(Cancel_Reason::Superseded));
+	}
 }

@@ -12,9 +12,9 @@
 //! - `Release_Directory::{Read, Release, Remove}` MUST close the listing handle
 //!   before removal, move a current directory out of the removed tree and
 //!   delete nested contents; removing an absent directory is a no-op.
-//! - `Resolve_Alias::{Fn, Same}` MUST resolve existing junction/symlink
-//!   aliases to one physical path, return a regular Windows path without a
-//!   verbatim prefix when safe, and fail for a missing path.
+//! - `Resolve_Alias::{Fn, Same}` MUST resolve existing junction/symlink aliases
+//!   to one physical path, return a regular Windows path without a verbatim
+//!   prefix when safe, and fail for a missing path.
 //!
 //! ## Limits
 //!
@@ -25,17 +25,19 @@
 
 use std::{
 	fs,
-
 	io,
-
 	path::{Path, PathBuf},
-
 	sync::atomic::{AtomicU64, Ordering},
-
 	time::Duration,
 };
 
-use Hosted::Platform::{Path_Key, Release_Directory, Replace, Resolve_Alias, Retry_Lock};
+use Hosted::Platform::{
+	Path_Key,
+	Release_Directory,
+	Replace,
+	Resolve_Alias,
+	Retry_Lock,
+};
 
 static NEXT:AtomicU64 = AtomicU64::new(0);
 
@@ -60,9 +62,7 @@ impl Scratch {
 }
 
 impl Drop for Scratch {
-	fn drop(&mut self) {
-		let _ = fs::remove_dir_all(&self.0);
-	}
+	fn drop(&mut self) { let _ = fs::remove_dir_all(&self.0); }
 }
 
 /// Creates a directory alias (junction on Windows, symlink elsewhere).
@@ -75,12 +75,18 @@ fn Link_Directory(Target:&Path, Alias:&Path) {
 		.status()
 		.expect("run mklink /J");
 
-	assert!(Status.success(), "junction {} -> {} is created", Alias.display(), Target.display());
+	assert!(
+		Status.success(),
+		"junction {} -> {} is created",
+		Alias.display(),
+		Target.display()
+	);
 }
 
 #[cfg(unix)]
 fn Link_Directory(Target:&Path, Alias:&Path) {
-	std::os::unix::fs::symlink(Target, Alias).expect("create directory symlink");
+	std::os::unix::fs::symlink(Target, Alias)
+		.expect("create directory symlink");
 }
 
 #[test]
@@ -101,9 +107,11 @@ fn Path_Key_And_Resolve_Alias_Collapse_Directory_Aliases() {
 
 	let Alias_File = Alias.join("file.txt");
 
-	let Resolved_Real = Resolve_Alias::Fn(&Real_File).expect("resolve real file");
+	let Resolved_Real =
+		Resolve_Alias::Fn(&Real_File).expect("resolve real file");
 
-	let Resolved_Alias = Resolve_Alias::Fn(&Alias_File).expect("resolve alias file");
+	let Resolved_Alias =
+		Resolve_Alias::Fn(&Alias_File).expect("resolve alias file");
 
 	assert_eq!(Resolved_Real, Resolved_Alias);
 
@@ -128,10 +136,7 @@ fn Path_Key_And_Resolve_Alias_Collapse_Directory_Aliases() {
 		"missing paths must not silently resolve"
 	);
 
-	assert!(!Resolve_Alias::Same(
-		&Real_File,
-		&Real.join("absent.txt")
-	));
+	assert!(!Resolve_Alias::Same(&Real_File, &Real.join("absent.txt")));
 
 	let Key = Path_Key::Fn(&Real_File);
 
@@ -298,10 +303,7 @@ fn Replace_Writes_New_And_Existing_Files_Without_Temporary_Leftovers() {
 	let Siblings:Vec<String> = fs::read_dir(Nested.parent().expect("parent"))
 		.expect("list parent")
 		.map(|Each| {
-			Each.expect("entry")
-				.file_name()
-				.to_string_lossy()
-				.into_owned()
+			Each.expect("entry").file_name().to_string_lossy().into_owned()
 		})
 		.collect();
 
@@ -344,7 +346,8 @@ fn Release_Directory_Reads_Closes_And_Removes_A_Tree() {
 	assert!(!Root.0.exists(), "tree is removed");
 
 	// Removing an already absent directory is a no-op.
-	Release_Directory::Remove(&Root.0).expect("absent directory is already removed");
+	Release_Directory::Remove(&Root.0)
+		.expect("absent directory is already removed");
 }
 
 #[test]
@@ -363,9 +366,11 @@ fn Release_Directory_Moves_Current_Directory_Out_Of_Removed_Tree() {
 
 	let Removed = Release_Directory::Remove(&Root.0);
 
-	let After = std::env::current_dir().expect("read current directory after release");
+	let After =
+		std::env::current_dir().expect("read current directory after release");
 
-	std::env::set_current_dir(&Previous).expect("restore original current directory");
+	std::env::set_current_dir(&Previous)
+		.expect("restore original current directory");
 
 	Removed.expect("remove tree that holds the current directory");
 

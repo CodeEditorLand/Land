@@ -4,8 +4,7 @@
 pub fn Fn() -> bool {
 	let Node = Hosted::Environment::Typed::ReadNodeEnvironment();
 
-	let Profile =
-		Hosted::Environment::Typed::ReadProfile().unwrap_or_default();
+	let Profile = Hosted::Environment::Typed::ReadProfile().unwrap_or_default();
 
 	Node == "production"
 		|| Profile.contains("release")

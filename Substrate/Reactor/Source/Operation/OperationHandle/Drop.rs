@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Dropping an armed handle MUST send `true` on the shared cancellation
-//!   signal so the operation task settles `Cancelled` and reclaims its slot and
+//! - Dropping an armed handle MUST cancel the shared `Hosted::Time::Scope`
+//!   handle so the operation task settles `Cancelled` and reclaims its slot and
 //!   permit.
 //! - Dropping a disarmed handle (after `wait` or `detach`) MUST NOT signal.
 //!
@@ -15,7 +15,7 @@
 impl<T, E> std::ops::Drop for super::OperationHandle<T, E> {
 	fn drop(&mut self) {
 		if self.armed {
-			let _ = self.cancel.send(true);
+			let _ = self.cancel.Cancel();
 		}
 	}
 }

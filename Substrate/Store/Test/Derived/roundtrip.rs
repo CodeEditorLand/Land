@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Store = crate::Support::Shared::Scratch::Fn("derived-roundtrip");
 
 	let Digest = "a".repeat(64);
@@ -18,6 +19,7 @@ fn Fn() {
 
 					Value:Value::Enum::Text(String::from("Sky")),
 				},
+
 				Column::Type {
 					Name:String::from("Classified"),
 
@@ -31,6 +33,7 @@ fn Fn() {
 
 			Source_Digest:Digest.clone(),
 		},
+
 		Row::Type {
 			Kind:Kind::Enum::DecisionPolicy,
 
@@ -42,16 +45,19 @@ fn Fn() {
 
 					Value:Value::Enum::Text(String::from("Sky")),
 				},
+
 				Column::Type {
 					Name:String::from("Count"),
 
 					Value:Value::Enum::Unsigned(3),
 				},
+
 				Column::Type {
 					Name:String::from("Owners"),
 
 					Value:Value::Enum::TextList(vec![
 						String::from("Sky"),
+
 						String::from("Cocoon"),
 					]),
 				},
@@ -63,6 +69,7 @@ fn Fn() {
 
 			Source_Digest:String::new(),
 		},
+
 		Row::Type {
 			Kind:Kind::Enum::StateAuthority,
 
@@ -122,12 +129,14 @@ fn Fn() {
 			.iter()
 			.map(|Row| Row.Key.as_str())
 			.collect::<Vec<_>>(),
+
 		vec!["a.method", "z.method"]
 	);
 
 	assert_eq!(
 		View.Get(Kind::Enum::DecisionPolicy, "z.method")
 			.map(|Row| Row.Key.as_str()),
+
 		Some("z.method")
 	);
 

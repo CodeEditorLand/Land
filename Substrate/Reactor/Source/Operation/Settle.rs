@@ -81,7 +81,19 @@ pub(super) async fn deliver<T, E>(
 	T: Clone + Send + 'static,
 	E: Clone + Send + 'static, {
 	// Wake a still-running task so it drops its future and releases its permit.
-	let _ = pending.cancel.send(true);
+	// A deadline settlement carries the typed deadline reason; every other
+	// settlement cancels the scope with the default request reason.
+	match &outcome {
+		Outcome::TimedOut => {
+			let _ = pending
+				.cancel
+				.Cancel_With(Hosted::Time::Cancel_Reason::Deadline);
+		},
+
+		_ => {
+			let _ = pending.cancel.Cancel();
+		},
+	}
 
 	match &outcome {
 		Outcome::Completed(_) => {

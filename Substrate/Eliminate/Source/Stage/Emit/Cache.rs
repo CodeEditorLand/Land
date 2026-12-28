@@ -138,7 +138,8 @@ impl Context {
 		let Workspace = Hosted::File::Workspace_Root::Fn(&CWD)
 			.unwrap_or_else(|| CWD.clone());
 
-		let Dir = match Hosted::Environment::Typed::ReadLandReactorBuildCache() {
+		let Dir = match Hosted::Environment::Typed::ReadLandReactorBuildCache()
+		{
 			Some(Explicit) if !Explicit.trim().is_empty() => {
 				let Given = PathBuf::from(Explicit.trim());
 
@@ -434,6 +435,7 @@ fn Manager_For(Context:&Context) -> Hosted::Cache::Manager::Manager {
 /// The shared manager over this context's cache directory with `Limits`.
 fn Manager_With_Limits(
 	Context:&Context,
+
 	Limits:Limits,
 ) -> Hosted::Cache::Manager::Manager {
 	Hosted::Cache::Manager::Manager::New(
@@ -532,7 +534,9 @@ fn Fresh(Entry:Option<&Entry>, Key:&Key, Output:Option<&str>) -> bool {
 /// write only leaves the row older, never delays or fails the hit.
 fn Refresh(
 	Context:&Context,
+
 	Manager_Key:&Hosted::Cache::Key::Key,
+
 	Seen:&Entry,
 ) {
 	let Now = Hosted::Time::Now_Millis::Fn();

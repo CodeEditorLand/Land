@@ -172,6 +172,41 @@ async fn Cancellation_Stops_Retry_Backoff_Through_Shared_Sleep() {
 }
 
 #[tokio::test]
+async fn Scope_Deadline_Stops_Retry_Backoff_Through_Shared_Sleep() {
+	use std::sync::Arc;
+
+	use Hosted::Time::{Manual_Clock, Scope};
+
+	let Manual = Arc::new(Manual_Clock::New(0));
+
+	let Cancellation = Scope::With_Clock(Manual.clone());
+
+	Cancellation.Set_Deadline(Duration::ZERO);
+
+	let calls = AtomicU32::new(0);
+
+	let attempted = Attempt::run_with_cancellation(
+		RetryPolicy::with_backoff(3, Duration::from_millis(30)),
+		&Cancellation,
+		|_error:&TestError| true,
+		|_attempt| {
+			calls.fetch_add(1, Ordering::SeqCst);
+
+			async move { Err::<u32, TestError>(TestError::Transient) }
+		},
+	)
+	.await;
+
+	assert_eq!(attempted.outcome, Outcome::failed("transient", 1));
+
+	assert_eq!(attempted.attempts(), 1);
+
+	assert_eq!(attempted.last_error, Some(TestError::Transient));
+
+	assert_eq!(calls.load(Ordering::SeqCst), 1);
+}
+
+#[tokio::test]
 async fn Non_Retryable_Error_Stops_After_One_Attempt() {
 	let calls = AtomicU32::new(0);
 

@@ -20,6 +20,7 @@
 use std::{path::PathBuf, time::Instant};
 
 use super::{Event, Ignore, Kind, Submit_Outcome, Tick_Outcome};
+
 use crate::Debounce::{
 	Arm,
 	Coalescer,
@@ -32,6 +33,7 @@ use crate::Debounce::{
 
 /// One debounced watch scope with the shared skip predicate applied.
 pub struct Session {
+
 	/// Bounded pending map keyed by path.
 	Pending:Coalescer<PathBuf, Kind>,
 
@@ -40,6 +42,7 @@ pub struct Session {
 }
 
 impl Session {
+
 	/// Builds an open, empty session.
 	pub fn New(Options:Options) -> Self {
 		Self { Pending:Coalescer::New(Options), Filtered:0 }
@@ -55,8 +58,11 @@ impl Session {
 
 		match self.Pending.Submit(Event.Path, Event.Kind, Now) {
 			Coalescer_Outcome::Accepted => Submit_Outcome::Accepted,
+
 			Coalescer_Outcome::Coalesced => Submit_Outcome::Coalesced,
+
 			Coalescer_Outcome::Full => Submit_Outcome::Full,
+
 			Coalescer_Outcome::Closed => Submit_Outcome::Closed,
 		}
 	}

@@ -3,8 +3,12 @@
 /// Options bound when a store is opened for one path.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Options {
+
 	/// Domain schema identifier stored in the record envelope and enforced on
-	/// every load and shared-store open.
+	/// every load and shared-store open. Declared identifiers resolve through
+	/// `Schema_Registry`; an undeclared identifier uses the generic fallback
+	/// (version `Record::CurrentVersion`, bare-map legacy payload, open
+	/// entries, no domain validation).
 	pub Schema:String,
 
 	/// Delay before a queued snapshot is written by the debounced flush.
@@ -15,6 +19,7 @@ pub struct Options {
 }
 
 impl Options {
+
 	/// Creates options for `Schema` with a 100 ms debounce and 256-event
 	/// notification capacity.
 	pub fn New(Schema:impl Into<String>) -> Self {

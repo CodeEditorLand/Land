@@ -23,6 +23,7 @@
 
 /// The collector version, package version and running executable stamp.
 pub fn Fn(Collector_Version:&str, Package_Version:&str) -> String {
+
 	let Stamp = std::env::current_exe()
 		.ok()
 		.and_then(|Path| std::fs::metadata(Path).ok())

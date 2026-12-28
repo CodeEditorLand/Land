@@ -38,6 +38,7 @@ Family! {
 
 	Key: |Each: &Type| format!(
 		"{}@{}@{}",
+
 		Each.Domain, Each.Method, Each.Kind
 	),
 
@@ -45,8 +46,11 @@ Family! {
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Domain.is_empty()
+
 			|| Each.Method.is_empty()
+
 			|| Each.Kind.is_empty()
+
 		{
 			return Err(String::from(
 				"an effect claim needs a domain, method and kind",

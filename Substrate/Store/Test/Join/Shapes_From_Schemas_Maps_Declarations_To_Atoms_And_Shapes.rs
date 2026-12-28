@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Interface = Schema::Type {
 		Derivation:String::from("oxc:schema"),
 
@@ -78,6 +79,7 @@ fn Fn() {
 	assert!(
 		LibraryStore::Inventory::S2::Family::Shape::Validate(
 			Path::new(""),
+
 			Shape
 		)
 		.is_ok()

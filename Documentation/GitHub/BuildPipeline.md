@@ -246,8 +246,9 @@ production sibling. Flavor overlays are selected by `--Variant` / `--Flavor`:
 ### Available Build Profiles 📦
 
 Profiles are defined in
-`Element/Common/Configuration/Source/Domain/Route/Profiles.rs` (39 profiles, re-exported by Mountain's `Route::Table`)
-plus nine configured extras (48 total), and mapped onto the 23 presets in
+`Element/Common/Configuration/Source/Domain/Route/Profiles.rs` (39 profiles,
+re-exported by Mountain's `Route::Table`) plus nine configured extras (48
+total), and mapped onto the 23 presets in
 `Element/Common/Configuration/Source/Domain/Route/Presets.rs`. The preset fixes
 the route dimensions:
 

@@ -30,6 +30,7 @@ pub fn Os(Name:&str) -> Option<std::ffi::OsString> { std::env::var_os(Name) }
 
 /// A boolean switch: recognised true/false spellings, else `Default`.
 pub fn Boolean(Name:&str, Default:bool) -> bool {
+
 	match String(Name) {
 		Some(Value) => {
 			match Value.trim().to_ascii_lowercase().as_str() {
@@ -47,15 +48,19 @@ pub fn Boolean(Name:&str, Default:bool) -> bool {
 
 /// An unsigned integer value, or `None` when unset or unparsable.
 pub fn Integer(Name:&str) -> Option<u64> {
+
 	String(Name).and_then(|Value| Value.trim().parse::<u64>().ok())
 }
 
 /// One of the allowed string values, else `Default`.
 pub fn Enum(
 	Name:&str,
+
 	Allowed:&[&'static str],
+
 	Default:&'static str,
 ) -> &'static str {
+
 	String(Name)
 		.and_then(|Value| {
 			let Trimmed = Value.trim();

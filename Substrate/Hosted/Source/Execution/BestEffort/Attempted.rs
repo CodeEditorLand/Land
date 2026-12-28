@@ -16,6 +16,7 @@
 /// The result of running an operation under a bounded retry policy.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Attempted<T, E> {
+
 	/// What the bounded operation produced.
 	pub outcome:super::Outcome<T>,
 
@@ -27,6 +28,7 @@ pub struct Attempted<T, E> {
 }
 
 impl<T, E> Attempted<T, E> {
+
 	/// The number of attempts spent.
 	pub fn attempts(&self) -> u32 { self.attempts }
 

@@ -6,6 +6,10 @@
 //!   parse the text, read `COUNT`, `DIGEST` and `ALL`, and verify that `COUNT`
 //!   matches the row count and `DIGEST` matches the `|`-joined cells. A
 //!   mismatch is a failed settlement.
+//! - A store-backed compact table declares `STORED = true` with an empty `ALL`:
+//!   its `COUNT` and `DIGEST` are the semantic values over rows that live in
+//!   `Knowledge.redb`, so they are returned without an `ALL` row comparison; a
+//!   stored table that carries rows is refused.
 //! - `MUST` refuse a malformed shape rather than fold around it: a `COUNT` that
 //!   is not an unsigned integer literal, a `DIGEST` that is not a string
 //!   literal, an `ALL` that is not an array literal, an `ALL` element that is
@@ -31,6 +35,8 @@ pub fn Fn(Text:&str) -> Result<(usize, String, Vec<Vec<String>>), String> {
 	let mut Digest:Option<String> = None;
 
 	let mut Rows:Option<Vec<Vec<String>>> = None;
+
+	let mut Stored:Option<bool> = None;
 
 	for Item in File.items {
 		let Item = match Item {
@@ -166,8 +172,50 @@ pub fn Fn(Text:&str) -> Result<(usize, String, Vec<Vec<String>>), String> {
 				Rows = Some(Folded);
 			},
 
+			"STORED" => {
+				match Stored.is_some() {
+					true => return Err(
+						"fold: generated text declares STORED more than once"
+							.to_string(),
+					),
+
+					false => {},
+				}
+
+				match *Item.expr {
+					syn::Expr::Lit(syn::ExprLit {
+						lit: syn::Lit::Bool(Value),
+						..
+					}) => Stored = Some(Value.value),
+
+					_ => {
+						return Err(
+							"fold: STORED is not a bool literal".to_string()
+						);
+					},
+				}
+			},
+
 			_ => {},
 		}
+	}
+
+	let Stored = Stored.unwrap_or(false);
+
+	if Stored {
+		let Rows = Rows.unwrap_or_default();
+
+		if !Rows.is_empty() {
+			return Err(
+				"fold: a STORED table must not carry compiled rows".to_string()
+			);
+		}
+
+		let Count = Count.ok_or("fold: generated text has no COUNT")?;
+
+		let Digest = Digest.ok_or("fold: generated text has no DIGEST")?;
+
+		return Ok((Count, Digest, Rows));
 	}
 
 	let Rows = Rows.ok_or("fold: generated text has no ALL array")?;
@@ -307,5 +355,36 @@ mod Tests {
 				"{Name}: {Fault}"
 			);
 		}
+	}
+
+	/// A store-backed compact table folds its semantic count and digest with
+	/// an empty `ALL`, and refuses compiled rows when `STORED` is true.
+	#[test]
+	fn Folds_Stored_Table_Without_Rows() {
+		let Text = "pub const DIGEST:&str = \"936516b60d7b5f6268f5cdd86d65c30a3bb259bff5334e3968e5b5c918b62ed7\";\n\
+		            pub const COUNT:usize = 23579usize;\n\
+		            pub const STORED:bool = true;\n\
+		            pub const ALL:&[(&str, &str)] = &[];\n";
+
+		let (Count, Digest, Rows) =
+			super::Fn(Text).expect("stored table folds");
+
+		assert_eq!(Count, 23579);
+
+		assert_eq!(
+			Digest,
+			"936516b60d7b5f6268f5cdd86d65c30a3bb259bff5334e3968e5b5c918b62ed7"
+		);
+
+		assert!(Rows.is_empty());
+
+		let Carrying = "pub const DIGEST:&str = \"x\";\n\
+		                 pub const COUNT:usize = 1usize;\n\
+		                 pub const STORED:bool = true;\n\
+		                 pub const ALL:&[(&str, &str)] = &[(\"a\", \"b\")];\n";
+
+		let Fault = super::Fn(Carrying).expect_err("stored rows refused");
+
+		assert!(Fault.contains("must not carry compiled rows"), "{Fault}");
 	}
 }

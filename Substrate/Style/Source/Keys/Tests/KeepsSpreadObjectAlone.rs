@@ -10,6 +10,7 @@
 
 #[test]
 fn Fn() {
+
 	let Source = "const X = { b: 1, ...Y };\n";
 
 	assert_eq!(Script(Source), Source);

@@ -6,22 +6,31 @@
 
 #[test]
 fn Fn() {
+
 	let Errors = LibraryStore::Foundation::Error::Defaults();
 
 	let Text = Emit::Error_Enums::Fn(&Errors).expect("emits error enums");
 
 	for Boundary in [
 		"Document",
+
 		"IPC",
+
 		"ExtensionHost",
+
 		"Configuration",
+
 		"Storage",
+
 		"Route",
+
 		"Lifecycle",
+
 		"Terminal",
 	] {
 		assert!(
 			Text.contains(&format!("pub enum {Boundary}")),
+
 			"missing enum {Boundary}"
 		);
 	}

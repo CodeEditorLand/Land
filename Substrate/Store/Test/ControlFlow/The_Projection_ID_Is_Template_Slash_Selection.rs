@@ -7,8 +7,10 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		FlowProjection::ID_Of::Fn("ControlFlow/Boot.Advance", "Desktop"),
+
 		"ControlFlow/Boot.Advance/Desktop"
 	);
 }

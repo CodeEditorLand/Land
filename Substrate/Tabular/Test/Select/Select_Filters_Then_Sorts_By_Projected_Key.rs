@@ -2,17 +2,24 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		Select::Select::Fn(
 			vec![
 				Row("c", "keep"),
+
 				Row("a", "drop"),
+
 				Row("b", "keep"),
+
 				Row("d", "keep"),
 			],
+
 			|Each| Each.1 == "keep",
+
 			|Each| Each.0.clone()
 		),
+
 		vec![Row("b", "keep"), Row("c", "keep"), Row("d", "keep")]
 	);
 }

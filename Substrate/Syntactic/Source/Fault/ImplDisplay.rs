@@ -1,6 +1,7 @@
 //! # Syntactic::Fault::ImplDisplay: ImplDisplay
 
 impl fmt::Display for super::Enum {
+
 	fn fmt(&self, Form:&mut fmt::Formatter<'_>) -> fmt::Result {
 		match self {
 			Fault::Missing(At) => write!(Form, "source absent: `{At}`"),

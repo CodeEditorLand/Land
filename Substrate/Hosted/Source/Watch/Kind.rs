@@ -17,6 +17,7 @@
 /// One filesystem change kind.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Kind {
+
 	/// A path appeared.
 	Create,
 
@@ -31,12 +32,16 @@ pub enum Kind {
 }
 
 impl Kind {
+
 	/// The canonical lowercase spelling.
 	pub fn As_Str(&self) -> &'static str {
 		match self {
 			Self::Create => "create",
+
 			Self::Modify => "modify",
+
 			Self::Remove => "remove",
+
 			Self::Rename => "rename",
 		}
 	}
@@ -45,11 +50,15 @@ impl Kind {
 	pub fn From_Str(Text:&str) -> Option<Self> {
 		match Text.to_ascii_lowercase().as_str() {
 			"create" | "created" | "added" => Some(Self::Create),
+
 			"modify" | "modified" | "change" | "changed" | "updated" => {
 				Some(Self::Modify)
 			},
+
 			"remove" | "removed" | "delete" | "deleted" => Some(Self::Remove),
+
 			"rename" | "renamed" | "move" | "moved" => Some(Self::Rename),
+
 			_ => None,
 		}
 	}

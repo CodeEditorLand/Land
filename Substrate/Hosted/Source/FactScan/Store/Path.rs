@@ -16,6 +16,7 @@ pub fn Fn(
 
 	Key:&str,
 ) -> std::path::PathBuf {
+
 	let Shard:&str = &Key[..Key.len().min(2)];
 
 	Configuration

@@ -21,12 +21,14 @@
 /// A compiled wildcard pattern.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Pattern {
+
 	Tokens:Vec<Token>,
 }
 
 /// One compiled pattern token.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Token {
+
 	/// A literal Unicode scalar value.
 	Literal(char),
 
@@ -39,6 +41,7 @@ enum Token {
 
 /// Compiles `Pattern` into a reusable matcher.
 pub fn Fn(Pattern:&str, Escaped:bool) -> Pattern {
+
 	let mut Tokens:Vec<Token> = Vec::new();
 
 	let mut Characters = Pattern.chars();
@@ -71,6 +74,7 @@ pub fn Fn(Pattern:&str, Escaped:bool) -> Pattern {
 }
 
 impl Pattern {
+
 	/// Whether `Text` matches this compiled pattern in full.
 	pub fn Matches(&self, Text:&str) -> bool {
 		let Width = self.Tokens.len();

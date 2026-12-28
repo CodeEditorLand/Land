@@ -12,6 +12,7 @@
 
 /// One ordered element attribute.
 pub struct Struct {
+
 	/// Attribute name.
 	pub Name:String,
 

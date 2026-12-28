@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Steps = Planned();
 
 	let Fault = LibraryStore::Workflow::Procedure::Advance::Fn(
@@ -17,6 +18,7 @@ fn Fn() {
 	assert!(
 		Fault.contains("Procedure/Export/derive")
 			&& Fault.contains("needs a digest"),
+
 		"the refusal must name the step and the digest, got: {Fault}"
 	);
 
@@ -33,6 +35,7 @@ fn Fn() {
 	assert!(
 		Fault.contains("Procedure/Export/derive")
 			&& Fault.contains("needs a digest"),
+
 		"a Settled step also needs a digest, got: {Fault}"
 	);
 }

@@ -15,6 +15,7 @@
 
 /// Media type for the final path segment of a URL, or `None` when unknown.
 pub fn Fn(URL:&str) -> Option<&'static str> {
+
 	let WithoutSuffix = URL.split(['?', '#']).next().unwrap_or(URL);
 
 	let Segment = WithoutSuffix.rsplit(['/', '\\']).next().unwrap_or("");

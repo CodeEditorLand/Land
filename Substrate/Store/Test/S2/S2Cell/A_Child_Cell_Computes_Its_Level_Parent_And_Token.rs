@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Root = (1u64 << 60) | (0u64 << 61);
 
 	let ID = Spatial::Cell::Address::Parse_Key::Fn(
@@ -21,6 +22,7 @@ fn Fn() {
 	assert_eq!(
 		Spatial::Cell::Tree::Parent::Fn(ID)
 			.map(Spatial::Cell::Address::Key::Fn),
+
 		Some(Spatial::Cell::Address::Key::Fn(Root))
 	);
 

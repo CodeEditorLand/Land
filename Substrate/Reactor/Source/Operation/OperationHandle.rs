@@ -6,8 +6,8 @@
 //!   operation was registered.
 //! - `wait()` MUST resolve with the operation's result or `OperationError` and
 //!   disarm the handle so the final drop does not signal cancellation.
-//! - Dropping an armed handle MUST send `true` on the shared cancellation
-//!   signal, so the runtime settles the operation as `Cancelled`, removes its
+//! - Dropping an armed handle MUST cancel the shared `Hosted::Time::Scope`
+//!   handle, so the runtime settles the operation as `Cancelled`, removes its
 //!   pending slot and releases its permit.
 //! - `detach()` MUST disarm the handle and drop the reply receiver without
 //!   cancelling, letting the operation finish for the proactor.
@@ -30,7 +30,8 @@ pub mod Key;
 #[path = "OperationHandle/Wait.rs"]
 pub mod Wait;
 
-use tokio::sync::{oneshot, watch};
+use tokio::sync::oneshot;
+use Hosted::Time::Cancellation;
 
 use super::OperationError;
 use crate::RequestKey;
@@ -43,8 +44,8 @@ pub struct OperationHandle<T, E> {
 	/// Receives the caller's result.
 	receiver:oneshot::Receiver<Result<T, OperationError<E>>>,
 
-	/// Cancellation signal shared with the pending slot and the task.
-	cancel:watch::Sender<bool>,
+	/// Cancellation scope shared with the pending slot and the task.
+	cancel:Cancellation,
 
 	/// Whether dropping this handle should signal cancellation.
 	armed:bool,
@@ -57,7 +58,7 @@ impl<T, E> OperationHandle<T, E> {
 
 		receiver:oneshot::Receiver<Result<T, OperationError<E>>>,
 
-		cancel:watch::Sender<bool>,
+		cancel:Cancellation,
 	) -> Self {
 		Self { key, receiver, cancel, armed:true }
 	}

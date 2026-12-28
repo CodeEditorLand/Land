@@ -222,8 +222,8 @@ Short forms: `-p`/`--Profile`, `-c`/`--Config`, `-w`/`--Workbench`,
 
 `Maintain Build --Profile <name>` selects one of **48 build profiles**: the 39
 profiles defined in
-`Element/Common/Configuration/Source/Domain/Route/Profiles.rs` (re-exported by Mountain's `Route::Table`) plus nine
-configured extras in
+`Element/Common/Configuration/Source/Domain/Route/Profiles.rs` (re-exported by
+Mountain's `Route::Table`) plus nine configured extras in
 `Element/Maintain/Configuration/Source/Build/Resolution/Route/Parse/EXTRA_PROFILES.rs`,
 mapped onto **23 route presets** in
 `Element/Common/Configuration/Source/Domain/Route/Presets.rs`. Each profile

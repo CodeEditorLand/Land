@@ -47,10 +47,8 @@ use std::{
 	time::Duration,
 };
 
-use tokio::{
-	sync::{OwnedSemaphorePermit, watch},
-	time::Instant,
-};
+use tokio::{sync::OwnedSemaphorePermit, time::Instant};
+use Hosted::Time::Cancellation;
 
 use super::{
 	AttemptPolicy,
@@ -69,7 +67,7 @@ pub(super) async fn run<T, E, F, Fut, P>(
 
 	permit:OwnedSemaphorePermit,
 
-	mut cancel:watch::Receiver<bool>,
+	cancel:Cancellation,
 
 	mut factory:F,
 
@@ -89,7 +87,7 @@ pub(super) async fn run<T, E, F, Fut, P>(
 	// may defer an immediate `sleep_until(now)`, so settle the zero case here.
 	// Cancellation still has priority when it was already signalled.
 	if timeout == Some(Duration::ZERO) {
-		let outcome = if *cancel.borrow() {
+		let outcome = if cancel.Is_Cancelled() {
 			Outcome::Cancelled
 		} else {
 			Outcome::TimedOut
@@ -130,7 +128,7 @@ pub(super) async fn run<T, E, F, Fut, P>(
 		match tokio::select! {
 			biased;
 
-			_ = cancelled(&mut cancel) => Step::Cancelled,
+			_ = cancelled(&cancel) => Step::Cancelled,
 
 			_ = deadline_at(deadline) => Step::TimedOut,
 
@@ -162,7 +160,7 @@ pub(super) async fn run<T, E, F, Fut, P>(
 					if let Some(outcome) = tokio::select! {
 						biased;
 
-						_ = cancelled(&mut cancel) => Some(Outcome::Cancelled),
+						_ = cancelled(&cancel) => Some(Outcome::Cancelled),
 
 						_ = deadline_at(deadline) => Some(Outcome::TimedOut),
 

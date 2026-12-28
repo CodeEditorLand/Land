@@ -7,14 +7,18 @@
 
 #[test]
 fn Fn() {
+
 	RUNS.store(0, Ordering::SeqCst);
 
 	let mut Database = Database::Store::Struct::default();
 
 	let Input = Table::Struct::new(
 		&Database,
+
 		Vec::new(),
+
 		Vec::new(),
+
 		vec![Row("Rest", "Tree", "aaaa")],
 	);
 
@@ -26,7 +30,9 @@ fn Fn() {
 
 	assert_eq!(
 		RUNS.load(Ordering::SeqCst),
+
 		1,
+
 		"a memoised query must not run again"
 	);
 
@@ -43,6 +49,7 @@ fn Fn() {
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use salsa::Setter;
+
 use LibraryStore::{
 	Inventory::Query::{Artefact, Cfg, Database, Table},
 	Runtime::Publish::Published::Struct as Published,

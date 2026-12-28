@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Source = "const A = 1;\nconst B = 2;\n";
 
 	let Next = Rewrite::Fn::Fn(Source, "entry.js", |Program, Edits| {
@@ -41,7 +42,9 @@ fn Fn() {
 }
 
 use oxc_ast::ast::NumericLiteral;
+
 use oxc_span::Span;
+
 use Syntactic::TypeScript::{
 	Rewrite,
 	Traverse::{self, Visit, walk},

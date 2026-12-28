@@ -1205,6 +1205,7 @@ mod Test {
 				.iter()
 				.filter(|Each| Each.Kind == Kind::StaleOutput)
 				.count(),
+
 			1
 		);
 
@@ -1283,9 +1284,13 @@ mod Test {
 
 		let Missing = DigestRow {
 			Path:String::from("Absent.txt"),
+
 			Kind:String::from("File"),
+
 			SHA256:Digest_Text("x"),
+
 			Bytes:1,
+
 			Policy:String::new(),
 		};
 
@@ -1319,7 +1324,9 @@ mod Test {
 
 		Certificate.Invariants = vec![crate::Certificate::Invariant {
 			ID:String::from("ok"),
+
 			Ok:true,
+
 			Detail:String::from("ok"),
 		}];
 
@@ -1348,6 +1355,7 @@ mod Test {
 			Drifted_Fresh
 				.iter()
 				.any(|Each| Each.Kind == Kind::CertificateDrift),
+
 			"{Drifted_Fresh:?}"
 		);
 
@@ -1358,6 +1366,7 @@ mod Test {
 
 		assert!(
 			Drifted.iter().any(|Each| Each.Kind == Kind::CertificateProblem),
+
 			"{Drifted:?}"
 		);
 

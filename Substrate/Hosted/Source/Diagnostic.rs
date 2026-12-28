@@ -62,6 +62,7 @@ pub mod Log;
 /// Severity levels in increasing order of importance.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Severity {
+
 	Debug,
 
 	Info,
@@ -72,12 +73,16 @@ pub enum Severity {
 }
 
 impl Severity {
+
 	/// Canonical lowercase severity word used in JSON and the text prefix.
 	pub fn As_Str(self) -> &'static str {
 		match self {
 			Severity::Debug => "debug",
+
 			Severity::Info => "info",
+
 			Severity::Warn => "warn",
+
 			Severity::Error => "error",
 		}
 	}
@@ -85,57 +90,109 @@ impl Severity {
 
 Define_Diagnostic_Codes! {
 	BridgeDiagnosticDeliveryFailed => "sky.bridge.diagnostic-delivery-failed", Warn, "SkyBridge could not deliver a diagnostic line to Mountain";
+
 	BridgeHandlerFailed => "sky.bridge.handler-failed", Error, "A SkyBridge channel handler threw";
+
 	BridgeListenerRegisterFailed => "sky.bridge.listener-register-failed", Error, "A SkyBridge channel listener could not be registered";
+
 	BridgeReplayEventsFailed => "sky.bridge.replay-events-failed", Warn, "SkyBridge replay-events invocation failed";
+
 	BridgeServiceCallFailed => "sky.bridge.service-call-failed", Warn, "A Sky bridge installer could not complete a workbench service call";
+
 	ProgressResolveServiceFailed => "sky.progress.resolve-service", Warn, "Sky progress could not read the workbench Progress service";
+
 	ProgressWithProgressFailed => "sky.progress.with-progress", Error, "Sky progress withProgress threw or rejected";
+
 	ProgressReportPendingFailed => "sky.progress.report-pending", Warn, "Sky progress could not replay a pending progress update";
+
 	ProgressReportUpdateFailed => "sky.progress.report-update", Warn, "Sky progress could not report a progress update";
+
 	ProgressNotifyCancelFailed => "sky.progress.notify-cancel", Warn, "Sky progress could not deliver the cancellation notification";
+
 	SCMRegisterFailed => "sky.scm.register-failed", Error, "Sky SCM provider registration was rejected; CustomEvent fallback kept";
+
 	SCMEmitterFailed => "sky.scm.emitter-failed", Warn, "Sky SCM shim emitter fire failed";
+
 	MistMalformedReply => "wind.mist.malformed-reply", Warn, "MistWebSocketTransport dropped a malformed reply";
+
 	MistMalformedReplySuppressed => "wind.mist.malformed-reply-suppressed", Info, "MistWebSocketTransport suppressed repeated malformed-reply warnings";
+
 	MistInvokeDisconnected => "wind.mist.invoke-disconnected", Warn, "MistWebSocketTransport refused an RPC while disconnected";
+
 	MistRequestTimeout => "wind.mist.request-timeout", Warn, "MistWebSocketTransport timed out waiting for a reply";
+
 	WindCancelFailed => "wind.correlation.cancel-failed", Warn, "Wind could not deliver a Cancel envelope for a rejected request";
+
 	CocoonBridgeRequestFailed => "cocoon.bridge.request-failed", Error, "Cocoon could not complete a bridged request";
+
 	MountainIPCDispatchFailed => "mountain.ipc.dispatch-failed", Error, "Mountain IPC dispatch failed";
+
 	MountainLifecycleStartupFailed => "mountain.lifecycle.startup-failed", Error, "Mountain runtime startup failed";
+
 	MountainLifecycleShutdownFailed => "mountain.lifecycle.shutdown-failed", Error, "Mountain runtime shutdown failed";
+
 	MountainSkyEmitDelivered => "mountain.sky-emit.delivered", Debug, "Mountain delivered a renderer event on a sky:// channel";
+
 	MountainSkyEmitDeliveryFailed => "mountain.sky-emit.delivery-failed", Warn, "Mountain failed to emit a renderer event on a sky:// channel";
+
 	MountainStatusBarUnknownSuffix => "mountain.status-bar.unknown-suffix", Warn, "Mountain received a statusBar notification with an unknown suffix";
+
 	MountainWebviewUnknownSuffix => "mountain.webview.unknown-suffix", Warn, "Mountain received a webview lifecycle notification with an unknown suffix";
+
 	MountainSCMRegisterSkipped => "mountain.scm.register-skipped", Info, "Mountain skipped SCM provider registration because scm_id is missing";
+
 	MountainSCMCreateSourceControlFailed => "mountain.scm.create-source-control-failed", Warn, "Mountain could not create source control while registering an SCM provider";
+
 	MountainSCMProviderRegistered => "mountain.scm.provider-registered", Debug, "Mountain registered an SCM provider and emitted sky://scm/register";
+
 	MountainSCMGroupRegisterSkipped => "mountain.scm.group-register-skipped", Info, "Mountain skipped SCM resource-group registration because group_id is missing";
+
 	MountainSCMUpdateGroupFailed => "mountain.scm.update-group-failed", Warn, "Mountain could not update an SCM resource group while registering it";
+
 	MountainSCMGroupRegistered => "mountain.scm.group-registered", Debug, "Mountain registered an SCM resource group and emitted sky://scm/registerGroup";
+
 	MountainSCMUnregisterSkipped => "mountain.scm.unregister-skipped", Info, "Mountain skipped SCM provider unregistration because handle and scmID are missing";
+
 	MountainSCMDisposeFailed => "mountain.scm.dispose-failed", Warn, "Mountain could not dispose source control while unregistering an SCM provider";
+
 	MountainSCMProviderUnregistered => "mountain.scm.provider-unregistered", Debug, "Mountain unregistered an SCM provider and emitted sky://scm/unregister";
+
 	MountainCommandProgress => "mountain.commands.progress", Debug, "Mountain native command progress trace";
+
 	MountainCommandSaveDocumentWillSaveFailed => "mountain.commands.save-document-will-save-failed", Warn, "document.willSave notification timed out or failed before Save Document continued";
+
 	MountainCommandSaveDocumentSaveRequestFailed => "mountain.commands.save-document-save-request-failed", Warn, "Sky did not answer sky://workspace/save so Save Document fell back to the input URI";
+
 	MountainCommandSaveDocumentAcceptModelSavedNotifyFailed => "mountain.commands.save-document-accept-model-saved-notify-failed", Warn, "$acceptModelSaved notification failed after Save Document";
+
 	MountainCommandTreeViewRevealFailed => "mountain.commands.tree-view-reveal-failed", Error, "The native RevealTreeViewItem command failed";
+
 	MountainCommandTreeViewRefreshFailed => "mountain.commands.tree-view-refresh-failed", Error, "The native RefreshTreeView command failed";
+
 	MountainLifecycleStartupTrace => "mountain.lifecycle.startup-trace", Debug, "Mountain startup progress trace";
+
 	MountainLifecycleStatusReporterRegisterFailed => "mountain.lifecycle.status-reporter-register-failed", Error, "Mountain could not register the lifecycle status reporter";
+
 	MountainLifecycleAdvancedFeaturesRegisterFailed => "mountain.lifecycle.advanced-features-register-failed", Error, "Mountain could not register lifecycle advanced features";
+
 	MountainLifecycleWindSyncRegisterFailed => "mountain.lifecycle.wind-sync-register-failed", Error, "Mountain could not register Wind advanced sync";
+
 	MountainLifecycleWindShimsSkipped => "mountain.lifecycle.wind-shims-skipped", Info, "Mountain skipped Wind shims for a route that does not use them";
+
 	MountainLifecycleTrayEnableFailed => "mountain.lifecycle.tray-enable-failed", Error, "Mountain could not enable the system tray";
+
 	MountainLifecycleCommandRegisterFailed => "mountain.lifecycle.command-register-failed", Error, "Mountain could not register native commands";
+
 	MountainLifecycleIPCServerRegisterFailed => "mountain.lifecycle.ipc-server-register-failed", Error, "Mountain could not register the Mountain IPC server";
+
 	MountainChannelFrameEmitFailed => "mountain.channel.frame-emit-failed", Warn, "Mountain failed to emit a server-pushed channel frame";
+
 	MountainDiagnosticLogMessage => "mountain.diagnostic.message", Debug, "A plain webview diagnostic line was forwarded to Mountain";
+
 	MountainDiagnosticLogWarning => "mountain.diagnostic.warning", Warn, "A webview warning line was forwarded to Mountain";
+
 	MountainDiagnosticLogError => "mountain.diagnostic.error", Error, "A webview error line was forwarded to Mountain";
+
 	MountainNotebookCloseEffectFailed => "mountain.ipc.notebook-close-failed", Warn, "Mountain failed to run the notebook close effect for sky:notebook:closed";
 }
 
@@ -143,6 +200,7 @@ Define_Diagnostic_Codes! {
 /// event.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Correlation {
+
 	pub SessionID:Option<String>,
 
 	pub RunID:Option<String>,
@@ -153,6 +211,7 @@ pub struct Correlation {
 /// Bounds applied by one registry.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Limits {
+
 	pub Code:usize,
 
 	pub Recent:usize,
@@ -167,6 +226,7 @@ pub struct Limits {
 }
 
 impl Default for Limits {
+
 	fn default() -> Self {
 		Limits {
 			Code:MAXIMUM_DIAGNOSTIC_CODE,
@@ -187,6 +247,7 @@ impl Default for Limits {
 /// One normalized diagnostic event.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Record {
+
 	pub TimestampMillis:u64,
 
 	pub Severity:Severity,
@@ -203,6 +264,7 @@ pub struct Record {
 /// Defensive snapshot of one registry.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Snapshot {
+
 	pub Total:u64,
 
 	pub Dropped:u64,
@@ -216,6 +278,7 @@ pub struct Snapshot {
 
 /// Bounded diagnostic recorder with ambient correlation.
 pub struct Registry {
+
 	Total:u64,
 
 	Dropped:u64,
@@ -230,6 +293,7 @@ pub struct Registry {
 }
 
 impl Registry {
+
 	/// Create an empty registry with the default bounds.
 	pub const fn New() -> Self {
 		Registry {
@@ -297,8 +361,11 @@ impl Registry {
 	/// Record one structured diagnostic event in this registry.
 	pub fn Record(
 		&mut self,
+
 		Code:Code,
+
 		Message:&str,
+
 		Fields:&[(&str, &str)],
 	) -> Record {
 		let Record = Record {
@@ -373,6 +440,7 @@ impl Registry {
 
 /// Render one record as a single-line canonical JSON object.
 pub fn Render_JSON(Record:&Record) -> String {
+
 	let mut Out = String::from("{\"timestampMillis\":");
 
 	Out.push_str(&Record.TimestampMillis.to_string());
@@ -420,9 +488,12 @@ pub fn Render_JSON(Record:&Record) -> String {
 
 /// Render one record as a human-readable `[SEVERITY] code "message" ...` line.
 pub fn Render_Text(Record:&Record) -> String {
+
 	let mut Parts:Vec<String> = vec![
 		format!("[{}]", Record.Severity.As_Str().to_uppercase()),
+
 		Record.Code.As_Str().to_string(),
+
 		Quote(&Record.Message),
 	];
 
@@ -452,6 +523,7 @@ pub fn Render_Text(Record:&Record) -> String {
 static GLOBAL:Mutex<Registry> = Mutex::new(Registry::New());
 
 fn Lock() -> MutexGuard<'static, Registry> {
+
 	match GLOBAL.lock() {
 		Ok(Guard) => Guard,
 
@@ -461,6 +533,7 @@ fn Lock() -> MutexGuard<'static, Registry> {
 
 /// Record one event in the process-global registry.
 pub fn Record(Code:Code, Message:&str, Fields:&[(&str, &str)]) -> Record {
+
 	Lock().Record(Code, Message, Fields)
 }
 
@@ -471,6 +544,7 @@ pub fn With_Correlation<Result>(
 
 	Action:impl FnOnce(&mut Registry) -> Result,
 ) -> Result {
+
 	Lock().With_Correlation(Correlation, Action)
 }
 
@@ -481,13 +555,16 @@ pub fn Read() -> Snapshot { Lock().Read() }
 pub fn Reset() { Lock().Reset(); }
 
 fn Bound_Text(Value:&str, Maximum:usize) -> String {
+
 	Value.chars().take(Maximum).collect()
 }
 
 fn Normalize_Identifier(
 	Value:&Option<String>,
+
 	Maximum:usize,
 ) -> Option<String> {
+
 	let Text = Value.as_deref()?;
 
 	let Bounded = Bound_Text(Text, Maximum);
@@ -497,9 +574,12 @@ fn Normalize_Identifier(
 
 fn Merge_Correlation(
 	Ambient:&Correlation,
+
 	Explicit:&Correlation,
+
 	Maximum:usize,
 ) -> Correlation {
+
 	Correlation {
 		SessionID:Normalize_Identifier(&Explicit.SessionID, Maximum)
 			.or_else(|| Normalize_Identifier(&Ambient.SessionID, Maximum)),
@@ -514,8 +594,10 @@ fn Merge_Correlation(
 
 fn Normalize_Fields(
 	Fields:&[(&str, &str)],
+
 	Limits:Limits,
 ) -> Vec<(String, String)> {
+
 	let mut Normalized:Vec<(String, String)> = Vec::new();
 
 	for (Raw_Key, Raw_Value) in Fields {
@@ -524,16 +606,19 @@ fn Normalize_Fields(
 		}
 
 		if Raw_Key.is_empty()
+
 			|| *Raw_Key == "__proto__"
 			|| *Raw_Key == "constructor"
 			|| *Raw_Key == "prototype"
 			|| Normalized.iter().any(|(Key, _)| Key.as_str() == *Raw_Key)
+
 		{
 			continue;
 		}
 
 		Normalized.push((
 			Bound_Text(Raw_Key, Limits.FieldText),
+
 			Bound_Text(Raw_Value, Limits.FieldText),
 		));
 	}
@@ -544,6 +629,7 @@ fn Normalize_Fields(
 }
 
 fn Push_Correlation_JSON(Out:&mut String, Key:&str, Value:&Option<String>) {
+
 	if let Some(Text) = Value {
 		Out.push(',');
 
@@ -556,6 +642,7 @@ fn Push_Correlation_JSON(Out:&mut String, Key:&str, Value:&Option<String>) {
 }
 
 fn Quote(Value:&str) -> String {
+
 	let mut Out = String::with_capacity(Value.len() + 2);
 
 	Out.push('"');
@@ -609,46 +696,55 @@ mod Test {
 
 		assert_eq!(
 			Code::BridgeDiagnosticDeliveryFailed.Default_Severity(),
+
 			Severity::Warn
 		);
 
 		assert_eq!(
 			Code::BridgeHandlerFailed.Default_Severity(),
+
 			Severity::Error
 		);
 
 		assert_eq!(
 			Code::MistMalformedReplySuppressed.Default_Severity(),
+
 			Severity::Info
 		);
 
 		assert_eq!(
 			Code::BridgeServiceCallFailed.Default_Severity(),
+
 			Severity::Warn
 		);
 
 		assert_eq!(
 			Code::ProgressResolveServiceFailed.Default_Severity(),
+
 			Severity::Warn
 		);
 
 		assert_eq!(
 			Code::ProgressWithProgressFailed.Default_Severity(),
+
 			Severity::Error
 		);
 
 		assert_eq!(
 			Code::ProgressReportPendingFailed.Default_Severity(),
+
 			Severity::Warn
 		);
 
 		assert_eq!(
 			Code::ProgressReportUpdateFailed.Default_Severity(),
+
 			Severity::Warn
 		);
 
 		assert_eq!(
 			Code::ProgressNotifyCancelFailed.Default_Severity(),
+
 			Severity::Warn
 		);
 
@@ -660,21 +756,25 @@ mod Test {
 
 		assert_eq!(
 			Code::MountainSkyEmitDelivered.Default_Severity(),
+
 			Severity::Debug
 		);
 
 		assert_eq!(
 			Code::MountainSCMRegisterSkipped.Default_Severity(),
+
 			Severity::Info
 		);
 
 		assert_eq!(
 			Code::MountainSkyEmitDeliveryFailed.Default_Severity(),
+
 			Severity::Warn
 		);
 
 		assert_eq!(
 			Code::MountainCommandTreeViewRevealFailed.Default_Severity(),
+
 			Severity::Error
 		);
 
@@ -709,7 +809,9 @@ mod Test {
 
 			let Alias_Line = if 7
 				+ Entry.TypeScript_Alias.chars().count()
+
 				+ Quoted.chars().count()
+
 				> 80
 			{
 				format!("\t{}:\n\t\t{},", Entry.TypeScript_Alias, Quoted)
@@ -721,6 +823,7 @@ mod Test {
 
 			assert!(Checked_In.contains(&format!(
 				"Severity: {:?},",
+
 				Entry.Severity.As_Str()
 			)));
 		}
@@ -739,7 +842,9 @@ mod Test {
 		for Index in 0..5 {
 			Registry.Record(
 				Code::MistMalformedReply,
+
 				&format!("event {}", Index),
+
 				&[("method", "getThing")],
 			);
 		}
@@ -760,6 +865,7 @@ mod Test {
 
 		assert_eq!(
 			Snapshot.Counters,
+
 			vec![(Code::MistMalformedReply, 5), (Code::MistRequestTimeout, 2)]
 		);
 
@@ -805,6 +911,7 @@ mod Test {
 
 					RequestID:Some("request-9".into()),
 				},
+
 				|Registry| {
 					Registry.Record(Code::MistRequestTimeout, "inner", &[]);
 				},
@@ -865,6 +972,7 @@ mod Test {
 
 			Fields:vec![
 				("method".into(), "getThing".into()),
+
 				("id".into(), "7".into()),
 			],
 		};
@@ -875,11 +983,13 @@ mod Test {
 
 		assert_eq!(
 			Json,
+
 			"{\"timestampMillis\":1234,\"severity\":\"warn\",\"code\":\"wind.mist.request-timeout\",\"message\":\"RPC timed out \\\"quoted\\\"\\nline\",\"sessionID\":\"session-1\",\"runID\":\"run-2\",\"fields\":{\"id\":\"7\",\"method\":\"getThing\"}}"
 		);
 
 		assert_eq!(
 			Render_Text(&Record),
+
 			"[WARN] wind.mist.request-timeout \"RPC timed out \\\"quoted\\\"\\nline\" sessionID=\"session-1\" runID=\"run-2\" id=\"7\" method=\"getThing\""
 		);
 
@@ -893,11 +1003,13 @@ mod Test {
 
 		assert_eq!(
 			Render_JSON(&Bare),
+
 			"{\"timestampMillis\":1234,\"severity\":\"warn\",\"code\":\"wind.mist.request-timeout\",\"message\":\"RPC timed out \\\"quoted\\\"\\nline\",\"fields\":{}}"
 		);
 
 		assert_eq!(
 			Render_Text(&Bare),
+
 			"[WARN] wind.mist.request-timeout \"RPC timed out \\\"quoted\\\"\\nline\""
 		);
 	}
@@ -909,16 +1021,22 @@ mod Test {
 		let Fields = Normalize_Fields(
 			&[
 				("zeta", "123456"),
+
 				("alpha", "ok"),
+
 				("alpha", "duplicate"),
+
 				("beta", "third"),
+
 				("__proto__", "forbidden"),
 			],
+
 			Limits,
 		);
 
 		assert_eq!(
 			Fields,
+
 			vec![("alph".into(), "ok".into()), ("zeta".into(), "1234".into())]
 		);
 	}
@@ -929,7 +1047,9 @@ mod Test {
 
 		let Record = super::Record(
 			Code::BridgeHandlerFailed,
+
 			"handler threw",
+
 			&[("channel", "sky://a")],
 		);
 

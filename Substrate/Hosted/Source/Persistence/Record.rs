@@ -19,6 +19,7 @@ pub const CurrentVersion:u32 = 1;
 /// `Migration::Apply`.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct Record {
+
 	/// Envelope format marker (`Format`).
 	#[serde(rename = "format")]
 	pub Format:String,
@@ -44,6 +45,7 @@ pub struct Record {
 /// Result of decoding one persisted payload.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Decoded {
+
 	/// Migrated current-version record.
 	pub Record:Record,
 
@@ -52,6 +54,7 @@ pub struct Decoded {
 }
 
 impl Record {
+
 	/// Creates an empty current-version record for `Schema`.
 	pub fn Empty(Schema:&str) -> Record {
 		Record {
@@ -112,6 +115,7 @@ impl Record {
 			Error::Serialization {
 				Description:format!(
 					"parse persisted record '{}': {Cause}",
+
 					Path.display()
 				),
 
@@ -139,6 +143,7 @@ impl Record {
 				Error::Serialization {
 					Description:format!(
 						"decode persisted record '{}': {Cause}",
+
 						Path.display()
 					),
 
@@ -194,6 +199,7 @@ impl Record {
 						return Err(Error::Serialization {
 							Description:format!(
 								"persisted record '{}' must be a JSON object",
+
 								Path.display()
 							),
 

@@ -153,32 +153,57 @@ pub fn Decode(Bytes:&[u8]) -> Result<Row::Type, String> {
 fn Kind_Tag(Kind:Kind::Enum) -> u8 {
 	match Kind {
 		Kind::Enum::DecisionPolicy => 1,
+
 		Kind::Enum::StateAuthority => 2,
+
 		Kind::Enum::CrossLanguage => 3,
+
 		Kind::Enum::MainThreadProtocol => 4,
+
 		Kind::Enum::ConfigurationModel => 5,
+
 		Kind::Enum::FeatureGraph => 6,
+
 		Kind::Enum::KnowledgeDCEPlan => 7,
+
 		Kind::Enum::KnowledgeDCEState => 8,
+
 		Kind::Enum::ContributionGraphReport => 9,
+
 		Kind::Enum::ProvenanceLedger => 10,
+
 		Kind::Enum::IdentifierVocabulary => 11,
+
+		Kind::Enum::ContributionRegistry => 12,
 	}
 }
 
 fn Kind_From_Tag(Tag:u8) -> Result<Kind::Enum, String> {
 	match Tag {
 		1 => Ok(Kind::Enum::DecisionPolicy),
+
 		2 => Ok(Kind::Enum::StateAuthority),
+
 		3 => Ok(Kind::Enum::CrossLanguage),
+
 		4 => Ok(Kind::Enum::MainThreadProtocol),
+
 		5 => Ok(Kind::Enum::ConfigurationModel),
+
 		6 => Ok(Kind::Enum::FeatureGraph),
+
 		7 => Ok(Kind::Enum::KnowledgeDCEPlan),
+
 		8 => Ok(Kind::Enum::KnowledgeDCEState),
+
 		9 => Ok(Kind::Enum::ContributionGraphReport),
+
 		10 => Ok(Kind::Enum::ProvenanceLedger),
+
 		11 => Ok(Kind::Enum::IdentifierVocabulary),
+
+		12 => Ok(Kind::Enum::ContributionRegistry),
+
 		Other => Err(format!("derived row: unknown kind tag {Other}")),
 	}
 }

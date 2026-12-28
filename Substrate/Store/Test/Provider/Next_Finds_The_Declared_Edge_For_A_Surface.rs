@@ -7,28 +7,37 @@
 
 #[test]
 fn Fn() {
+
 	let Row = Transition::Defaults();
 
 	assert_eq!(
 		Transition::Next::Fn(
 			&Row,
+
 			"RendererMain/statusbar:set",
+
 			"Emulated",
+
 			"Handler_Exists",
 		)
 		.expect("the mock-to-native edge applies to every surface")
 		.To,
+
 		"Native"
 	);
 
 	assert!(
 		Transition::Next::Fn(
 			&Row,
+
 			"RendererMain/statusbar:set",
+
 			"Native",
+
 			"Handler_Exists"
 		)
 		.is_none(),
+
 		"a native provider has no native-to-native edge"
 	);
 }

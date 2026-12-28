@@ -5,6 +5,7 @@ pub mod ImplDisplay;
 /// What stopped an AST-located rewrite.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Enum {
+
 	/// The source did not parse.
 	Parse(Vec<Diagnostic>),
 
@@ -19,6 +20,7 @@ pub enum Enum {
 }
 
 impl From<Emit_Fault> for Enum {
+
 	fn from(Each:Emit_Fault) -> Self { Self::Emit(Each) }
 }
 

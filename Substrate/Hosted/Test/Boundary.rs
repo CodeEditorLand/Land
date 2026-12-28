@@ -93,6 +93,7 @@ fn RoundTripsAndRejectsMalformed() {
 		let Error = Decode::Fn(Text, &Limit).unwrap_err();
 
 		assert_eq!(Error.Code, Error::ErrorCode::MalformedJSON);
+
 		assert_eq!(Error.Path, "$");
 	}
 
@@ -206,7 +207,7 @@ fn EnforcesLimitsAndForbiddenKeys() {
 fn ChecksRecordPolicy() {
 	let Limit = Limit::Default::Fn();
 
-	let Value = serde_json::json!({ "Known": 1, "Extra": 2 });
+	let Value = serde_json::json!({ "Extra": 2, "Known": 1 });
 
 	assert_eq!(
 		Record::Fn(&Value, "DTO", Some(&["Known"]), &Limit).unwrap_err().Code,
@@ -261,12 +262,15 @@ fn ScansRawTokens() {
 	assert_eq!(Hits.len(), 3);
 
 	assert_eq!(Hits[0].Line, 1);
+
 	assert_eq!(Hits[0].Token, "JSON.parse(");
 
 	assert_eq!(Hits[1].Line, 4);
+
 	assert_eq!(Hits[1].Token, "serde_json::json!");
 
 	assert_eq!(Hits[2].Line, 5);
+
 	assert_eq!(Hits[2].Token, "serde_json::from_str");
 
 	assert!(Scan::Fn("", Scan::DefaultTokens).is_empty());

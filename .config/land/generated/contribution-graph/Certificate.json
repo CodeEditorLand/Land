@@ -44,15 +44,15 @@
     {
       "Path": "Element/Maintain/Configuration/Generated/ContributionGraph.rs",
       "Kind": "File",
-      "SHA256": "8b633890a9c1db91e107eb51ec5d7a272c55b1a04d94221deba9a70152ec77b7",
-      "Bytes": 4721363,
+      "SHA256": "199ff1c97c12d6ddc1c5ef017bc52d7bcc543f0a7d3a567d876db69ecfed2f3b",
+      "Bytes": 1493,
       "Policy": "CheckedIn"
     },
     {
       "Path": "Element/Maintain/Configuration/Generated/ContributionGraph.ts",
       "Kind": "File",
-      "SHA256": "20feae15d1514c4014e477c5b5ba6b12eadc032825ca9f2a92f9cfa864552776",
-      "Bytes": 9987161,
+      "SHA256": "12a8820848e3b3cfcac4e0c404d43538214a4273b4a755ac20cbabb7c07a9f37",
+      "Bytes": 5567,
       "Policy": "CheckedIn"
     },
     {
@@ -67,13 +67,6 @@
       "Kind": "File",
       "SHA256": "75b13f63bbd793973db4330e74aac1ad19fae52cfb8986a4a5cc5e94e2a8a50f",
       "Bytes": 42553,
-      "Policy": "CheckedIn"
-    },
-    {
-      "Path": ".config/land/generated/contribution-graph/Report.json",
-      "Kind": "File",
-      "SHA256": "bfa26bafe510fe22be7cda573370318372910de18e088910282ab14fcc98837f",
-      "Bytes": 1564186,
       "Policy": "CheckedIn"
     }
   ],

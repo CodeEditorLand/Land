@@ -16,6 +16,7 @@ use super::Event;
 /// What one `Session::Tick` did.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Tick_Outcome {
+
 	/// Aged events ready for delivery.
 	Ready {
 		/// The ready events in ascending path order.

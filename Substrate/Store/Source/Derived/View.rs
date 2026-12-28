@@ -67,7 +67,9 @@ impl Type {
 	/// One sorted multimap from column index key to rows.
 	pub fn Index(
 		&self,
+
 		Kind:Kind::Enum,
+
 		Column:&str,
 	) -> BBTreeMap<String, Vec<&Row::Type>> {
 		let mut Out:BBTreeMap<String, Vec<&Row::Type>> = BBTreeMap::new();
