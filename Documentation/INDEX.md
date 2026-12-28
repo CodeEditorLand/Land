@@ -84,7 +84,6 @@ graph TB
 | [`GitHub/Workflow/OpeningAFileFromTheUI.md`](GitHub/Workflow/OpeningAFileFromTheUI.md)                                                   | File opening from the UI                           |
 | [`GitHub/Workflow/RunningExtensionTests.md`](GitHub/Workflow/RunningExtensionTests.md)                                                   | Extension test execution                           |
 | [`GitHub/Workflow/SavingAFileWithSaveParticipants.md`](GitHub/Workflow/SavingAFileWithSaveParticipants.md)                               | Save flow with save participants                   |
-| [`GitHub/Workflow/SourceControlManagementSCM.md`](GitHub/Workflow/SourceControlManagementSCM.md)                                         | Source control management flow                     |
 | [`GitHub/Workflow/TierGatedImplementationSelection.md`](GitHub/Workflow/TierGatedImplementationSelection.md)                             | Tier-gated implementation selection                |
 | [`GitHub/Workflow/UserDataSynchronization.md`](GitHub/Workflow/UserDataSynchronization.md)                                               | User data synchronization                          |
 

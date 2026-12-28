@@ -55,6 +55,6 @@ pub fn Fn(Store:&Path, Kind:Kind::Enum) -> Result<Option<u32>, String> {
 
 use std::path::Path;
 
-use redb::ReadableTable;
+use redb::{ReadableDatabase, ReadableTable};
 
 use crate::Derived::Kind;

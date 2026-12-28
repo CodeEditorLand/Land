@@ -465,7 +465,7 @@ fn Resolve_Classes_Have_Bounded_Defaults_And_Narrow_Clamps() {
 
 #[test]
 fn Authored_Operation_Classes_Back_Class_Ceilings() {
-	assert_eq!(Operation_Classes.len(), 18);
+	assert_eq!(Operation_Classes.len(), 23);
 
 	let mut Classes:Vec<&str> =
 		Operation_Classes.iter().map(|Each| Each.Class).collect();
@@ -548,6 +548,16 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 
 	assert_eq!(Retry("Telemetry.RetryCap"), 2_000);
 
+	assert_eq!(Timeout("Relay.Request"), 5_000);
+
+	assert_eq!(Timeout("Relay.ShowMessage"), 300_000);
+
+	assert_eq!(Timeout("Relay.Activation"), 30_000);
+
+	assert_eq!(Retry("Relay.RetryBase"), 20);
+
+	assert_eq!(Retry("Relay.RetryCap"), 200);
+
 	assert_eq!(
 		Operation_Timeout_Milliseconds("Rpc.Request"),
 		Timeout("Rpc.Request")
@@ -556,6 +566,10 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 	assert_eq!(Operation_Timeout_Milliseconds("Document.MissingRetry"), 400);
 
 	assert_eq!(Operation_Retry_Milliseconds("Document.MissingRetry"), 80);
+
+	assert_eq!(Operation_Timeout_Milliseconds("Relay.ShowMessage"), 300_000);
+
+	assert_eq!(Operation_Retry_Milliseconds("Relay.RetryCap"), 200);
 
 	assert_eq!(
 		Operation_Retry_Milliseconds("Bridge.WiringRetry"),

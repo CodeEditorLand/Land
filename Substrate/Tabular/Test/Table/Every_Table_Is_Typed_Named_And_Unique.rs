@@ -406,6 +406,12 @@ fn Fn() {
 		),
 
 		(
+			DerivedImplementationState,
+
+			Tabular::Storage::Table::Derived::ImplementationState::Const
+		),
+
+		(
 			UpstreamConstant,
 
 			Tabular::Storage::Table::Upstream::Constant::Const
@@ -604,7 +610,7 @@ fn Fn() {
 		),
 	];
 
-	assert_eq!(Tables.len(), 150);
+	assert_eq!(Tables.len(), 151);
 
 	let mut Seen = BTreeSet::new();
 

@@ -8,6 +8,10 @@
 //!   `ReadOptional`, `Bytes`, `Write`, `WriteChanged`, `WriteChangedAtomic`,
 //!   `WriteChangedBytes`, `WriteAtomic`, `WriteAtomicBytes`, `Ensure`, `Clear`,
 //!   `Copy`, `Canonical`, `ResolveMarked`).
+//! - `File::Port` owns the one typed file-operation contract (`Request`,
+//!   `Response`, `Error`, `Kind`, `Metadata`, `Entry`) with the `Local`,
+//!   `Virtual` and `Remote` adapters, the asynchronous execution facet
+//!   (`Async`) and the filtered watch scope (`Watch`).
 //! - `Escape` owns canonical HTML, XML, Rust-string and one-line record
 //!   escaping (leaves `HTML` with `Entity`/`With_Apostrophe`, `Record`, `XML`,
 //!   `Rust`).

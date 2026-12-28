@@ -92,9 +92,7 @@ fn Unregister_IsOwnerCheckedAndReleaseIsNot() {
 
 	assert_eq!(Unknown.Kind, Refusal_Kind::Unknown);
 
-	Table
-		.Register("tasks", Handle(3), "cocoon-main")
-		.expect("register");
+	Table.Register("tasks", Handle(3), "cocoon-main").expect("register");
 
 	assert!(Table.Release("tasks", &Handle(3)).is_some());
 

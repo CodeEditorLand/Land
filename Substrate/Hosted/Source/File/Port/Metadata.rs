@@ -17,10 +17,6 @@
 //! - Does not carry OS permissions bits or ACLs; only `Read_Only`.
 //! - The virtual adapter has no clock, so its timestamps are `None`.
 
-use std::time::SystemTime;
-
-use super::Entry_Kind::Enum as Entry_Kind;
-
 /// Adapter-independent metadata for one path.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Struct {
@@ -72,9 +68,7 @@ impl Struct {
 	}
 
 	/// Modification time in milliseconds since the Unix epoch, or `0`.
-	pub fn Modified_Millis(&self) -> u64 {
-		Millis(self.Modification)
-	}
+	pub fn Modified_Millis(&self) -> u64 { Millis(self.Modification) }
 
 	/// Creation time in milliseconds since the Unix epoch, or `0`.
 	pub fn Created_Millis(&self) -> u64 { Millis(self.Creation) }
@@ -90,3 +84,7 @@ fn Millis(Time:Option<SystemTime>) -> u64 {
 	Time.and_then(|Each| Each.duration_since(SystemTime::UNIX_EPOCH).ok())
 		.map_or(0, |Duration| Duration.as_millis() as u64)
 }
+
+use std::time::SystemTime;
+
+use super::Entry_Kind::Enum as Entry_Kind;

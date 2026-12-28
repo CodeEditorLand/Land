@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Enum` is the closed error type of every adapter: `Not_Found`,
-//!   `Permission_Denied`, `Already_Exists`, `Not_A_Directory`, `Is_A_Directory`,
-//!   `IO`, `Invalid_Path`, `Not_Supported`, `Remote` and
+//!   `Permission_Denied`, `Already_Exists`, `Not_A_Directory`,
+//!   `Is_A_Directory`, `IO`, `Invalid_Path`, `Not_Supported`, `Remote` and
 //!   `Unexpected_Response`.
 //! - `Code(&self) -> &'static str` maps every variant to its stable
 //!   `Hosted::ErrorTaxonomy` code (`common.filesystem.not-found`,
@@ -24,10 +24,6 @@
 //!   need the full descriptor look up `Code` through `ErrorTaxonomy::Find`.
 //! - `Not_Supported` and `Remote` are classified as feature/IPC failures
 //!   because the taxonomy has no dedicated provider-capability category.
-
-use std::path::{Path, PathBuf};
-
-use super::Kind::Enum as Operation;
 
 /// One typed file-operation failure.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -101,7 +97,7 @@ pub enum Enum {
 
 impl Enum {
 	/// The stable `Hosted::ErrorTaxonomy` code for this error.
-	pub const fn Code(&self) -> &'static str {
+	pub fn Code(&self) -> &'static str {
 		match self {
 			Self::Not_Found(_) => "common.filesystem.not-found",
 
@@ -136,7 +132,7 @@ impl Enum {
 			| Self::Is_A_Directory(Path)
 			| Self::Permission_Denied { Path, .. }
 			| Self::IO { Path, .. }
-			| Self::Invalid_Path { Path, .. } => Some(Path),
+			| Self::Invalid_Path { Path, .. } => Some(Path.as_path()),
 
 			Self::Not_Supported { .. }
 			| Self::Remote { .. }
@@ -145,16 +141,20 @@ impl Enum {
 	}
 
 	/// Maps one OS error to the typed taxonomy.
-	pub fn From_IO(Error:&std::io::Error, Path:&Path, Operation:Operation) -> Self {
+	pub fn From_IO(
+		Error:&std::io::Error,
+		Path:&Path,
+		Operation:Operation,
+	) -> Self {
 		match Error.kind() {
-			std::io::ErrorKind::NotFound => {
-				Self::Not_Found(Path.to_path_buf())
-			},
+			std::io::ErrorKind::NotFound => Self::Not_Found(Path.to_path_buf()),
 
-			std::io::ErrorKind::PermissionDenied => Self::Permission_Denied {
-				Path:Path.to_path_buf(),
+			std::io::ErrorKind::PermissionDenied => {
+				Self::Permission_Denied {
+					Path:Path.to_path_buf(),
 
-				Reason:Error.to_string(),
+					Reason:Error.to_string(),
+				}
 			},
 
 			std::io::ErrorKind::AlreadyExists => {
@@ -169,14 +169,16 @@ impl Enum {
 				Self::Is_A_Directory(Path.to_path_buf())
 			},
 
-			_ => Self::IO {
-				Path:Path.to_path_buf(),
+			_ => {
+				Self::IO {
+					Path:Path.to_path_buf(),
 
-				Description:format!(
-					"Operation '{}' failed: {}",
-					Operation.As_Str(),
-					Error
-				),
+					Description:format!(
+						"Operation '{}' failed: {}",
+						Operation.As_Str(),
+						Error
+					),
+				}
 			},
 		}
 	}
@@ -189,12 +191,14 @@ impl std::fmt::Display for Enum {
 				write!(Formatter, "Resource not found: {}", Path.display())
 			},
 
-			Self::Permission_Denied { Path, Reason } => write!(
-				Formatter,
-				"Permission denied for operation on '{}': {}",
-				Path.display(),
-				Reason
-			),
+			Self::Permission_Denied { Path, Reason } => {
+				write!(
+					Formatter,
+					"Permission denied for operation on '{}': {}",
+					Path.display(),
+					Reason
+				)
+			},
 
 			Self::Already_Exists(Path) => {
 				write!(Formatter, "Resource already exists: {}", Path.display())
@@ -204,48 +208,64 @@ impl std::fmt::Display for Enum {
 				write!(Formatter, "Path is not a directory: {}", Path.display())
 			},
 
-			Self::Is_A_Directory(Path) => write!(
-				Formatter,
-				"Path is a directory (expected a file): {}",
-				Path.display()
-			),
+			Self::Is_A_Directory(Path) => {
+				write!(
+					Formatter,
+					"Path is a directory (expected a file): {}",
+					Path.display()
+				)
+			},
 
-			Self::IO { Path, Description } => write!(
-				Formatter,
-				"FileSystem I/O error for '{}': {}",
-				Path.display(),
-				Description
-			),
+			Self::IO { Path, Description } => {
+				write!(
+					Formatter,
+					"FileSystem I/O error for '{}': {}",
+					Path.display(),
+					Description
+				)
+			},
 
-			Self::Invalid_Path { Path, Reason } => write!(
-				Formatter,
-				"Invalid path '{}': {}",
-				Path.display(),
-				Reason
-			),
+			Self::Invalid_Path { Path, Reason } => {
+				write!(
+					Formatter,
+					"Invalid path '{}': {}",
+					Path.display(),
+					Reason
+				)
+			},
 
-			Self::Not_Supported { Operation, Reason } => write!(
-				Formatter,
-				"Operation '{}' is not supported: {}",
-				Operation.As_Str(),
-				Reason
-			),
+			Self::Not_Supported { Operation, Reason } => {
+				write!(
+					Formatter,
+					"Operation '{}' is not supported: {}",
+					Operation.As_Str(),
+					Reason
+				)
+			},
 
-			Self::Remote { Operation, Description } => write!(
-				Formatter,
-				"Remote operation '{}' failed: {}",
-				Operation.As_Str(),
-				Description
-			),
+			Self::Remote { Operation, Description } => {
+				write!(
+					Formatter,
+					"Remote operation '{}' failed: {}",
+					Operation.As_Str(),
+					Description
+				)
+			},
 
-			Self::Unexpected_Response { Operation, Expected } => write!(
-				Formatter,
-				"Operation '{}' returned an unexpected response; expected {}",
-				Operation.As_Str(),
-				Expected
-			),
+			Self::Unexpected_Response { Operation, Expected } => {
+				write!(
+					Formatter,
+					"Operation '{}' returned an unexpected response; expected {}",
+					Operation.As_Str(),
+					Expected
+				)
+			},
 		}
 	}
 }
 
 impl std::error::Error for Enum {}
+
+use std::path::{Path, PathBuf};
+
+use super::Kind::Enum as Operation;

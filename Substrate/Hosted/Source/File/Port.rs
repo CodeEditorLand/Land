@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Kind::Enum` is the closed operation vocabulary: `Read`, `Write`, `Stat`,
-//!   `Read_Directory`, `Atomic_Replace`, `Glob`, `Canonical`, `Exists`,
-//!   `Create_Directory`, `Delete`, `Rename` and `Copy`.
+//!   `Link_Stat`, `Read_Directory`, `Atomic_Replace`, `Glob`, `Canonical`,
+//!   `Exists`, `Create_Directory`, `Delete`, `Rename` and `Copy`.
 //! - `Request::Enum` and `Response::Enum` are the typed request/response
 //!   shapes; `Error::Enum` is the error taxonomy whose `Code` maps every
 //!   variant to a stable `Hosted::ErrorTaxonomy` code.
@@ -19,9 +19,9 @@
 //! - `Watch::Struct` attaches a filtered `Hosted::Watch::Session` to a root so
 //!   watcher events use the same root/pattern containment as the port.
 //! - `Local` reuses `Hosted::File::WriteAtomicBytes` for `Atomic_Replace` and
-//!   `Hosted::File::Canonical::Resolve` for `Canonical`; both local and
-//!   virtual `Glob` use `Hosted::Glob::Match_Segments` and local `Glob` walks
-//!   with `Hosted::Walk::Files`.
+//!   `Hosted::File::Canonical::Resolve` for `Canonical`; both local and virtual
+//!   `Glob` use `Hosted::Glob::Match_Segments` and local `Glob` walks with
+//!   `Hosted::Walk::Files`.
 //! - `MUST` keep every Element on this one contract instead of adding a
 //!   per-Element file wrapper or a second atomic-write implementation.
 //!

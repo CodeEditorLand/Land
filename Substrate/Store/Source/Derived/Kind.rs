@@ -6,7 +6,7 @@
 //!   `StateAuthority`, `CrossLanguage`, `MainThreadProtocol`,
 //!   `ConfigurationModel`, `FeatureGraph`, `KnowledgeDCEPlan`,
 //!   `KnowledgeDCEState`, `ContributionGraphReport`, `ProvenanceLedger` and
-//!   `IdentifierVocabulary`, `ContributionRegistry`.
+//!   `IdentifierVocabulary`, `ContributionRegistry`, `ImplementationState`.
 //! - `Name`, `Schema` and `Table` MUST map each variant to its stable label,
 //!   schema tag and redb table definition; `Schema` MUST render the tag from
 //!   the `Derived::Schema` registry, so the declared version and the metadata
@@ -60,6 +60,12 @@ pub enum Enum {
 	/// contribution facts and the shared store; the runtime command gateway
 	/// keeps only its folded routed/relay rows.
 	ContributionRegistry,
+
+	/// Implementation-state ledger rows (metadata, states, transitions,
+	/// invariants, sources, module trees, counts, per-entity rows, missing ids,
+	/// in-flight changes, candidates, verification and completed changes)
+	/// derived by Maintain from the committed tables and facts.
+	ImplementationState,
 }
 
 impl Enum {
@@ -89,6 +95,8 @@ impl Enum {
 			Enum::IdentifierVocabulary => "IdentifierVocabulary",
 
 			Enum::ContributionRegistry => "ContributionRegistry",
+
+			Enum::ImplementationState => "ImplementationState",
 		}
 	}
 
@@ -150,12 +158,16 @@ impl Enum {
 			Enum::ContributionRegistry => {
 				Tabular::Storage::Table::Derived::ContributionRegistry::Const
 			},
+
+			Enum::ImplementationState => {
+				Tabular::Storage::Table::Derived::ImplementationState::Const
+			},
 		}
 	}
 }
 
 /// Every derived kind, in stable table order.
-pub fn All() -> [Enum; 12] {
+pub fn All() -> [Enum; 13] {
 	[
 		Enum::DecisionPolicy,
 		Enum::StateAuthority,
@@ -169,6 +181,7 @@ pub fn All() -> [Enum; 12] {
 		Enum::ProvenanceLedger,
 		Enum::IdentifierVocabulary,
 		Enum::ContributionRegistry,
+		Enum::ImplementationState,
 	]
 }
 

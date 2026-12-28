@@ -4,16 +4,16 @@
 //!
 //! - `Struct` implements `Provider::Trait` over the local filesystem using
 //!   `std::fs` for every operation.
-//! - `Atomic_Replace` delegates to `Hosted::File::WriteAtomicBytes::Fn`, so
-//!   the shared sibling-temporary-and-rename writer is the one atomic replace
+//! - `Atomic_Replace` delegates to `Hosted::File::WriteAtomicBytes::Fn`, so the
+//!   shared sibling-temporary-and-rename writer is the one atomic replace
 //!   implementation for every Element.
 //! - `Canonical` delegates to `Hosted::File::Canonical::Resolve`, so the shared
 //!   Windows verbatim-prefix simplification applies to every caller.
-//! - `Read` refuses a directory with `Is_A_Directory`; `Stat` follows
-//!   symbolic links for `Kind`/`Size` and reports `Symlink` separately;
-//!   `Read_Directory` reports each entry without following links and sorts by
-//!   name; `Glob` walks recursively with `Hosted::Walk::Files` and matches
-//!   through `Hosted::Glob::Match_Segments`.
+//! - `Read` refuses a directory with `Is_A_Directory`; `Stat` follows symbolic
+//!   links for `Kind`/`Size` and reports `Symlink` separately; `Read_Directory`
+//!   reports each entry without following links and sorts by name; `Glob` walks
+//!   recursively with `Hosted::Walk::Files` and matches through
+//!   `Hosted::Glob::Match_Segments`.
 //! - Every OS failure is mapped through `Error::From_IO` with the operation
 //!   kind, preserving the stable error-taxonomy code.
 //!
@@ -27,19 +27,6 @@
 //!   iteratively; it does not preserve ACLs or timestamps beyond
 //!   `std::fs::copy`.
 
-use std::path::{Path, PathBuf};
-
-use super::{
-	Entry,
-	Entry_Kind,
-	Error,
-	Kind,
-	Metadata,
-	Provider,
-	Request,
-	Response,
-};
-
 /// The local-disk adapter.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Struct;
@@ -50,8 +37,11 @@ impl Struct {
 }
 
 impl Provider::Trait for Struct {
-	fn Execute(&self, Request:Request::Enum) -> Result<Response::Enum, Error::Enum> {
-		match Request {
+	fn Execute(
+		&self,
+		Operation:Request::Enum,
+	) -> Result<Response::Enum, Error::Enum> {
+		match Operation {
 			Request::Enum::Read(Path) => {
 				let Metadata = std::fs::metadata(&Path).map_err(|Error| {
 					Error::Enum::From_IO(&Error, &Path, Kind::Enum::Read)
@@ -94,9 +84,30 @@ impl Provider::Trait for Struct {
 				)))
 			},
 
+			Request::Enum::Link_Stat(Path) => {
+				let Link =
+					std::fs::symlink_metadata(&Path).map_err(|Error| {
+						Error::Enum::From_IO(
+							&Error,
+							&Path,
+							Kind::Enum::Link_Stat,
+						)
+					})?;
+
+				let Symlink = Link.file_type().is_symlink();
+
+				Ok(Response::Enum::Metadata(Metadata::Struct::From_Std(
+					&Link, Symlink,
+				)))
+			},
+
 			Request::Enum::Read_Directory(Path) => {
 				let Metadata = std::fs::metadata(&Path).map_err(|Error| {
-					Error::Enum::From_IO(&Error, &Path, Kind::Enum::Read_Directory)
+					Error::Enum::From_IO(
+						&Error,
+						&Path,
+						Kind::Enum::Read_Directory,
+					)
 				})?;
 
 				if !Metadata.is_dir() {
@@ -104,7 +115,11 @@ impl Provider::Trait for Struct {
 				}
 
 				let Iterator = std::fs::read_dir(&Path).map_err(|Error| {
-					Error::Enum::From_IO(&Error, &Path, Kind::Enum::Read_Directory)
+					Error::Enum::From_IO(
+						&Error,
+						&Path,
+						Kind::Enum::Read_Directory,
+					)
 				})?;
 
 				let mut Entries:Vec<Entry::Struct> = Vec::new();
@@ -137,10 +152,8 @@ impl Provider::Trait for Struct {
 
 			Request::Enum::Atomic_Replace { Path, Bytes } => {
 				super::super::WriteAtomicBytes::Fn(&Path, &Bytes).map_err(
-					|Description| Error::Enum::IO {
-						Path:Path.clone(),
-
-						Description,
+					|Description| {
+						Error::Enum::IO { Path:Path.clone(), Description }
 					},
 				)?;
 
@@ -156,8 +169,10 @@ impl Provider::Trait for Struct {
 					return Err(Error::Enum::Not_A_Directory(Root));
 				}
 
-				let Pattern_Segments:Vec<&str> =
-					Pattern.split('/').filter(|Each| !Each.is_empty()).collect();
+				let Pattern_Segments:Vec<&str> = Pattern
+					.split('/')
+					.filter(|Each| !Each.is_empty())
+					.collect();
 
 				let Files = crate::Walk::Files::Fn(&Root, None);
 
@@ -170,11 +185,15 @@ impl Provider::Trait for Struct {
 
 					let Text = Relative.to_string_lossy().replace('\\', "/");
 
-					let Segments:Vec<&str> =
-						Text.split('/').filter(|Each| !Each.is_empty()).collect();
+					let Segments:Vec<&str> = Text
+						.split('/')
+						.filter(|Each| !Each.is_empty())
+						.collect();
 
-					if crate::Glob::Match_Segments::Fn(&Pattern_Segments, &Segments)
-					{
+					if crate::Glob::Match_Segments::Fn(
+						&Pattern_Segments,
+						&Segments,
+					) {
 						Matches.push(File);
 					}
 				}
@@ -185,17 +204,20 @@ impl Provider::Trait for Struct {
 			},
 
 			Request::Enum::Canonical(Path) => {
-				let Canonical = super::super::Canonical::Resolve(&Path).map_err(
-					|Error| {
-						Error::Enum::From_IO(&Error, &Path, Kind::Enum::Canonical)
-					},
-				)?;
+				let Canonical = super::super::Canonical::Resolve(&Path)
+					.map_err(|Error| {
+						Error::Enum::From_IO(
+							&Error,
+							&Path,
+							Kind::Enum::Canonical,
+						)
+					})?;
 
 				Ok(Response::Enum::Canonical(Canonical))
 			},
 
 			Request::Enum::Exists(Path) => {
-				let Exists = std::fs::try_exists(&Path).map_err(|Error| {
+				let Exists = Path.try_exists().map_err(|Error| {
 					Error::Enum::From_IO(&Error, &Path, Kind::Enum::Exists)
 				})?;
 
@@ -225,9 +247,10 @@ impl Provider::Trait for Struct {
 			},
 
 			Request::Enum::Delete { Path, Recursive } => {
-				let Metadata = std::fs::symlink_metadata(&Path).map_err(|Error| {
-					Error::Enum::From_IO(&Error, &Path, Kind::Enum::Delete)
-				})?;
+				let Metadata =
+					std::fs::symlink_metadata(&Path).map_err(|Error| {
+						Error::Enum::From_IO(&Error, &Path, Kind::Enum::Delete)
+					})?;
 
 				if Metadata.is_dir() {
 					if Recursive {
@@ -256,13 +279,8 @@ impl Provider::Trait for Struct {
 				Ok(Response::Enum::Written)
 			},
 
-			Request::Enum::Rename {
-				Source,
-				Destination,
-				Overwrite,
-			} => {
-				if !Overwrite
-					&& std::fs::symlink_metadata(&Destination).is_ok()
+			Request::Enum::Rename { Source, Destination, Overwrite } => {
+				if !Overwrite && std::fs::symlink_metadata(&Destination).is_ok()
 				{
 					return Err(Error::Enum::Already_Exists(Destination));
 				}
@@ -274,13 +292,8 @@ impl Provider::Trait for Struct {
 				Ok(Response::Enum::Written)
 			},
 
-			Request::Enum::Copy {
-				Source,
-				Destination,
-				Overwrite,
-			} => {
-				if !Overwrite
-					&& std::fs::symlink_metadata(&Destination).is_ok()
+			Request::Enum::Copy { Source, Destination, Overwrite } => {
+				if !Overwrite && std::fs::symlink_metadata(&Destination).is_ok()
 				{
 					return Err(Error::Enum::Already_Exists(Destination));
 				}
@@ -362,13 +375,15 @@ fn Copy_Directory(
 
 			if File_Type.is_dir() {
 				if !Destination_Path.exists() {
-					std::fs::create_dir(&Destination_Path).map_err(|Error| {
-						Error::Enum::From_IO(
-							&Error,
-							&Destination_Path,
-							Kind::Enum::Copy,
-						)
-					})?;
+					std::fs::create_dir(&Destination_Path).map_err(
+						|Error| {
+							Error::Enum::From_IO(
+								&Error,
+								&Destination_Path,
+								Kind::Enum::Copy,
+							)
+						},
+					)?;
 				}
 
 				Stack.push((Source_Path, Destination_Path));
@@ -392,3 +407,16 @@ fn Copy_Directory(
 
 	Ok(())
 }
+
+use std::path::{Path, PathBuf};
+
+use super::{
+	Entry,
+	Entry_Kind,
+	Error,
+	Kind,
+	Metadata,
+	Provider,
+	Request,
+	Response,
+};

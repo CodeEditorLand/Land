@@ -175,6 +175,8 @@ fn Kind_Tag(Kind:Kind::Enum) -> u8 {
 		Kind::Enum::IdentifierVocabulary => 11,
 
 		Kind::Enum::ContributionRegistry => 12,
+
+		Kind::Enum::ImplementationState => 13,
 	}
 }
 
@@ -203,6 +205,8 @@ fn Kind_From_Tag(Tag:u8) -> Result<Kind::Enum, String> {
 		11 => Ok(Kind::Enum::IdentifierVocabulary),
 
 		12 => Ok(Kind::Enum::ContributionRegistry),
+
+		13 => Ok(Kind::Enum::ImplementationState),
 
 		Other => Err(format!("derived row: unknown kind tag {Other}")),
 	}

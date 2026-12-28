@@ -113,10 +113,6 @@ Define_Diagnostic_Codes! {
 
 	ProgressNotifyCancelFailed => "sky.progress.notify-cancel", Warn, "Sky progress could not deliver the cancellation notification";
 
-	SCMRegisterFailed => "sky.scm.register-failed", Error, "Sky SCM provider registration was rejected; CustomEvent fallback kept";
-
-	SCMEmitterFailed => "sky.scm.emitter-failed", Warn, "Sky SCM shim emitter fire failed";
-
 	MistMalformedReply => "wind.mist.malformed-reply", Warn, "MistWebSocketTransport dropped a malformed reply";
 
 	MistMalformedReplySuppressed => "wind.mist.malformed-reply-suppressed", Info, "MistWebSocketTransport suppressed repeated malformed-reply warnings";
@@ -142,24 +138,6 @@ Define_Diagnostic_Codes! {
 	MountainStatusBarUnknownSuffix => "mountain.status-bar.unknown-suffix", Warn, "Mountain received a statusBar notification with an unknown suffix";
 
 	MountainWebviewUnknownSuffix => "mountain.webview.unknown-suffix", Warn, "Mountain received a webview lifecycle notification with an unknown suffix";
-
-	MountainSCMRegisterSkipped => "mountain.scm.register-skipped", Info, "Mountain skipped SCM provider registration because scm_id is missing";
-
-	MountainSCMCreateSourceControlFailed => "mountain.scm.create-source-control-failed", Warn, "Mountain could not create source control while registering an SCM provider";
-
-	MountainSCMProviderRegistered => "mountain.scm.provider-registered", Debug, "Mountain registered an SCM provider and emitted sky://scm/register";
-
-	MountainSCMGroupRegisterSkipped => "mountain.scm.group-register-skipped", Info, "Mountain skipped SCM resource-group registration because group_id is missing";
-
-	MountainSCMUpdateGroupFailed => "mountain.scm.update-group-failed", Warn, "Mountain could not update an SCM resource group while registering it";
-
-	MountainSCMGroupRegistered => "mountain.scm.group-registered", Debug, "Mountain registered an SCM resource group and emitted sky://scm/registerGroup";
-
-	MountainSCMUnregisterSkipped => "mountain.scm.unregister-skipped", Info, "Mountain skipped SCM provider unregistration because handle and scmID are missing";
-
-	MountainSCMDisposeFailed => "mountain.scm.dispose-failed", Warn, "Mountain could not dispose source control while unregistering an SCM provider";
-
-	MountainSCMProviderUnregistered => "mountain.scm.provider-unregistered", Debug, "Mountain unregistered an SCM provider and emitted sky://scm/unregister";
 
 	MountainCommandProgress => "mountain.commands.progress", Debug, "Mountain native command progress trace";
 
@@ -728,20 +706,11 @@ mod Test {
 			Severity::Warn
 		);
 
-		assert_eq!(Code::SCMRegisterFailed.Default_Severity(), Severity::Error);
-
-		assert_eq!(Code::SCMEmitterFailed.Default_Severity(), Severity::Warn);
-
 		assert_eq!(Code::WindCancelFailed.Default_Severity(), Severity::Warn);
 
 		assert_eq!(
 			Code::MountainSkyEmitDelivered.Default_Severity(),
 			Severity::Debug
-		);
-
-		assert_eq!(
-			Code::MountainSCMRegisterSkipped.Default_Severity(),
-			Severity::Info
 		);
 
 		assert_eq!(
@@ -754,7 +723,7 @@ mod Test {
 			Severity::Error
 		);
 
-		assert_eq!(Code::All.len(), 57);
+		assert_eq!(Code::All.len(), 46);
 	}
 
 	#[test]

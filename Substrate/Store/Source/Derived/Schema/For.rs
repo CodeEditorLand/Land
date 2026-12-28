@@ -20,4 +20,4 @@ pub fn Fn(Kind:Kind::Enum) -> &'static Declaration::Type {
 }
 
 use super::All;
-use crate::Derived::{Declaration, Kind};
+use crate::Derived::{Kind, Schema::Declaration};

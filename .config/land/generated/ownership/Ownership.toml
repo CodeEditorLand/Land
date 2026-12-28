@@ -163,6 +163,22 @@ Inputs = ["Target/Knowledge.redb"]
 Outputs = ["Element/Mountain/Configuration/Generated/Rest/EffectClaims.rs"]
 
 [[Producers]]
+ID = "Maintain.Build.Mountain.MainThreadOwnership"
+Kind = "Generator"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Producer = "Mountain Build"
+Source = "Element/Maintain/Configuration/Source/Build/Transaction/Mountain/Fact/MainThreadOwnership/Fn.rs"
+Version = "1.0.0"
+Schema = "Land.Mountain.MainThreadOwnership/1"
+Certificate = ""
+Gate = "MountainSourceGeneratedCheck"
+Regen = "cargo run -p Maintain -- Build --Profile debug-mountain"
+Policy = "CheckedIn"
+Inputs = ["Target/Knowledge.redb#MainThreadProtocol"]
+Outputs = ["Element/Mountain/Configuration/Generated/Rest/MainThreadOwnership.rs"]
+
+[[Producers]]
 ID = "Maintain.Build.Mountain.Environment"
 Kind = "Generator"
 Owner = "Maintain"
@@ -225,22 +241,6 @@ Regen = "cargo run -p Maintain -- Build --Profile debug-mountain"
 Policy = "CheckedIn"
 Inputs = ["Target/Knowledge.redb (all registry families)"]
 Outputs = ["Element/Mountain/Configuration/Generated/Rest/Events.rs","Element/Mountain/Configuration/Generated/Rest/Conditions.rs","Element/Mountain/Configuration/Generated/Rest/Mined.rs","Element/Mountain/Configuration/Generated/Rest/Consumers.rs","Element/Mountain/Configuration/Generated/Rest/Schemas.rs","Element/Mountain/Configuration/Generated/Rest/Services.rs","Element/Mountain/Configuration/Generated/Rest/Boundaries.rs","Element/Mountain/Configuration/Generated/Rest/Channels.rs","Element/Mountain/Configuration/Generated/Rest/Proxies.rs","Element/Mountain/Configuration/Generated/Rest/ExtensionPoints.rs","Element/Mountain/Configuration/Generated/Rest/StateFamilies.rs","Element/Mountain/Configuration/Generated/Rest/Menus.rs","Element/Mountain/Configuration/Generated/Rest/Hosts.rs","Element/Mountain/Configuration/Generated/Rest/HostEntries.rs","Element/Mountain/Configuration/Generated/Rest/Capabilities.rs","Element/Mountain/Configuration/Generated/Rest/Extensions.rs","Element/Mountain/Configuration/Generated/Rest/Keybindings.rs","Element/Mountain/Configuration/Generated/Rest/Requirement.rs","Element/Mountain/Configuration/Generated/Rest/Hooks.rs","Element/Mountain/Configuration/Generated/Rest/Compositions.rs","Element/Mountain/Configuration/Generated/Rest/Selections.rs","Element/Mountain/Configuration/Generated/Rest/Rails.rs","Element/Mountain/Configuration/Generated/Rest/Subscriptions.rs","Element/Mountain/Configuration/Generated/Rest/Connections.rs","Element/Mountain/Configuration/Generated/Rest/Freezes.rs","Element/Mountain/Configuration/Generated/Rest/Locks.rs","Element/Mountain/Configuration/Generated/Rest/Views.rs","Element/Mountain/Configuration/Generated/Rest/Concepts.rs","Element/Mountain/Configuration/Generated/Rest/Columns.rs","Element/Mountain/Configuration/Generated/Rest/Filters.rs","Element/Mountain/Configuration/Generated/Rest/Listeners.rs","Element/Mountain/Configuration/Generated/Rest/Indexes.rs","Element/Mountain/Configuration/Generated/Rest/Settlement.rs"]
-
-[[Producers]]
-ID = "Maintain.Build.Mountain.RouteRegistration"
-Kind = "Generator"
-Owner = "Maintain"
-Crate = "LibraryMaintain"
-Producer = "Model from Knowledge.redb"
-Source = "Element/Maintain/Configuration/Source/Build/Transaction/Mountain/Registry.rs"
-Version = "1.0.0"
-Schema = "Land.Mountain.RouteRegistration/1"
-Certificate = ""
-Gate = "MountainSourceGeneratedCheck"
-Regen = "cargo run -p Maintain -- Build --Profile debug-mountain"
-Policy = "CheckedIn"
-Inputs = ["Target/Knowledge.redb (routes, capabilities and rails)"]
-Outputs = []
 
 [[Producers]]
 ID = "Maintain.Build.Mountain.Tauri"
@@ -323,6 +323,38 @@ Inputs = ["Element/Common/Configuration/DTO.json","Element/Common/Configuration/
 Outputs = ["Element/Sky/Source/Generated/DTO","Element/Mountain/Configuration/Generated/DTO","Element/Sky/Source/Generated/DTO/Certificate.json","Element/Common/TypeScript/Generated/Contract/CrossLanguage.ts","Element/Common/Configuration/Source/Generated/Contract/CrossLanguage.rs","Element/Common/Configuration/Source/Generated/Contract.rs"]
 
 [[Producers]]
+ID = "Maintain.Codegen.DiagnosticRegistry"
+Kind = "Generator"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Producer = "Maintain Codegen DiagnosticRegistry"
+Source = "Element/Maintain/Configuration/Source/Codegen/Generator/DiagnosticRegistry.rs"
+Version = "1.0.0"
+Schema = "Land.Codegen.DiagnosticRegistry/1"
+Certificate = ""
+Gate = "CodegenCheck"
+Regen = "cargo run -q -p Maintain -- Codegen DiagnosticRegistry"
+Policy = "CheckedIn"
+Inputs = ["Substrate/Hosted/Source/Diagnostic/CodeRegistry.rs"]
+Outputs = ["Element/Common/TypeScript/Function/DiagnosticRegistry.ts"]
+
+[[Producers]]
+ID = "Maintain.Codegen.EnvironmentRegistry"
+Kind = "Generator"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Producer = "Maintain Codegen EnvironmentRegistry"
+Source = "Element/Maintain/Configuration/Source/Codegen/Generator/EnvironmentRegistry.rs"
+Version = "1.0.0"
+Schema = "Land.Codegen.EnvironmentRegistry/1"
+Certificate = ""
+Gate = "CodegenCheck"
+Regen = "cargo run -q -p Maintain -- Codegen EnvironmentRegistry"
+Policy = "CheckedIn"
+Inputs = ["Substrate/Hosted/Source/Environment/Registry.rs","Substrate/Hosted/Source/Environment/Render.rs"]
+Outputs = ["Substrate/Hosted/Source/Environment/Typed.rs","Element/Common/TypeScript/Generated/EnvironmentRegistry.ts"]
+
+[[Producers]]
 ID = "Maintain.Codegen.DirectoryFence"
 Kind = "Generator"
 Owner = "Maintain"
@@ -367,8 +399,8 @@ Certificate = ""
 Gate = "CodegenCheck"
 Regen = "cargo run -q -p Maintain -- Codegen Identity"
 Policy = "Mixed"
-Inputs = ["Element/Sky/Public/product.json"]
-Outputs = ["Element/Common/TypeScript/Generated/ProductIdentity.ts","Element/Common/Configuration/Source/Generated/ProductIdentity.rs","Element/Common/Configuration/Source/Generated/IdentifierVocabulary.rs","Target/Knowledge.redb#DerivedIdentifierVocabulary","Element/Mountain/Target/release/product.json","Element/Mountain/Target/debug/product.json","Element/Sky/Target/product.json","Target/release/product.json","Target/debug/product.json"]
+Inputs = ["Element/Sky/Public/product.json","LandBuildDate/LandBuildKind/LandBuildPlatform/LandBuildFeatures environment variables"]
+Outputs = ["Element/Common/TypeScript/Generated/ProductIdentity.ts","Element/Common/Configuration/Source/Generated/ProductIdentity.rs","Element/Common/Configuration/Source/Generated/BuildInfo.rs","Element/Common/TypeScript/Generated/BuildInfo.ts","Documentation/Generated/BuildInfo.md","Element/Mountain/tauri.conf.json","Element/Common/Configuration/Source/Generated/IdentifierVocabulary.rs","Target/Knowledge.redb#DerivedIdentifierVocabulary","Element/Mountain/Target/release/product.json","Element/Mountain/Target/debug/product.json","Element/Sky/Target/product.json","Target/release/product.json","Target/debug/product.json"]
 
 [[Producers]]
 ID = "Maintain.Codegen.MainThreadProtocol"
@@ -783,7 +815,7 @@ Certificate = ""
 Gate = "ServiceGraphGate"
 Regen = "cargo run -q -p Maintain -- ServiceGraph"
 Policy = "DirectiveOnly"
-Inputs = ["Dependency/Microsoft/Dependency/Editor/src","Element/Sky/Source","Element/Wind/Source","Element/Mountain/Configuration/Source","Target/Knowledge.redb","Element/Rest/Generated/Fact"]
+Inputs = ["Dependency/Microsoft/Dependency/Editor/src","Element/Sky/Source","Element/Wind/Source","Element/Mountain/Configuration/Source","Target/Knowledge.redb"]
 Outputs = []
 
 [[Producers]]
@@ -1023,7 +1055,7 @@ Certificate = ""
 Gate = "facts"
 Regen = "cargo run -q -p Maintain -- Facts"
 Policy = "CheckedIn"
-Inputs = ["Target/Knowledge.redb#Upstream.Contribution","Element/Rest/Generated/Fact/contributions.json","Element/Rest/Configuration/Source/Fact/Upstream/Contribution.rs"]
+Inputs = ["Target/Knowledge.redb#Upstream.Contribution","Element/Rest/Configuration/Source/Fact/Upstream/Contribution.rs"]
 Outputs = ["Element/Rest/Configuration/Generated/ConfigurationModel.rs","Element/Rest/Configuration/Generated/ContributionRegistry.rs","Element/Sky/Source/Generated/ContributionRegistry.ts"]
 
 [[Producers]]
@@ -15555,4 +15587,3 @@ Path = "Element/Mountain/Configuration/Generated/DecisionPolicy/DecisionPolicy.r
 Producer = "Maintain.DecisionPolicy"
 Consumer = ""
 Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- DecisionPolicy`"
-

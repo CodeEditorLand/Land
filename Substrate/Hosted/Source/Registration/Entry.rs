@@ -4,16 +4,16 @@
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Entry {
 	/// Family name.
-	pub Family: String,
+	pub Family:String,
 
 	/// Registered key.
-	pub Key: Key,
+	pub Key:Key,
 
 	/// Owner that registered the key.
-	pub Owner: String,
+	pub Owner:String,
 
 	/// Monotonic registration generation.
-	pub Generation: u64,
+	pub Generation:u64,
 }
 
 use super::Key::Key;

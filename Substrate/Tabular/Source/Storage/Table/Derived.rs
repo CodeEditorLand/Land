@@ -27,6 +27,8 @@ pub mod ContributionRegistry;
 
 pub mod IdentifierVocabulary;
 
+pub mod ImplementationState;
+
 pub mod KnowledgeDCEPlan;
 
 pub mod KnowledgeDCEState;

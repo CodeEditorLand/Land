@@ -244,6 +244,51 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"Transient missing-document provider retry budget and initial backoff; replaces RetryMissingDocument.ts defaults",
 	},
+	Operation_Class {
+		Class:"Relay.Request",
+
+		Timeout_Milliseconds:5_000,
+
+		Retry_Milliseconds:0,
+
+		Reason:"Default Cocoon Relay RPC timeout; replaces CreateRelay.ts default literal",
+	},
+	Operation_Class {
+		Class:"Relay.ShowMessage",
+
+		Timeout_Milliseconds:300_000,
+
+		Retry_Milliseconds:0,
+
+		Reason:"Relay showMessage user-reply wait budget; replaces CreateRelay.ts showMessage default literal",
+	},
+	Operation_Class {
+		Class:"Relay.Activation",
+
+		Timeout_Milliseconds:30_000,
+
+		Retry_Milliseconds:0,
+
+		Reason:"Relay extension activation-critical call budget; replaces CreateRelay.ts activation default literal",
+	},
+	Operation_Class {
+		Class:"Relay.RetryBase",
+
+		Timeout_Milliseconds:0,
+
+		Retry_Milliseconds:20,
+
+		Reason:"Relay flow-controller exponential retry base delay; replaces Flow/Limits.ts RetryBaseDelayMs literal",
+	},
+	Operation_Class {
+		Class:"Relay.RetryCap",
+
+		Timeout_Milliseconds:0,
+
+		Retry_Milliseconds:200,
+
+		Reason:"Relay flow-controller exponential retry delay ceiling; replaces Flow/Limits.ts RetryMaxDelayMs literal",
+	},
 ];
 
 /// One authored ceiling row for a generic `OperationClass`.

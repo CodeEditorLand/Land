@@ -21,9 +21,8 @@
 //!   render the code's generated `MessageCatalog` default template and record
 //!   it through `Event` / `Trace`.
 //! - `Legacy_Tag(Code) -> Option<&'static str>` reads the generated
-//!   `MessageCatalog` log projection: for a canonical
-//!   `mountain.<tag>.<event>` code the tag is the second dotted segment. There
-//!   is no second tag table.
+//!   `MessageCatalog` log projection: for a canonical `mountain.<tag>.<event>`
+//!   code the tag is the second dotted segment. There is no second tag table.
 //! - `Render_Legacy_Body(Record) -> String` renders `<severity>: <message>
 //!   key=value...` (the body `dev_log!` prints after `[DEV:<TAG>]`);
 //!   `Render_Legacy(Record) -> String` prepends `[DEV:<TAG>] `. `warn: ` and
@@ -466,11 +465,6 @@ mod Test {
 		);
 
 		assert_eq!(
-			Legacy_Tag(Code::MountainSCMCreateSourceControlFailed),
-			Some("scm")
-		);
-
-		assert_eq!(
 			Legacy_Tag(Code::MountainLifecycleStartupTrace),
 			Some("lifecycle")
 		);
@@ -586,11 +580,11 @@ mod Test {
 		let _Guard = Begin();
 
 		let Record = Diagnostic_Log!(
-			Code::MountainSCMRegisterSkipped,
-			"[ProviderRegister] scm skip: missing scm_id"
+			Code::MountainIPCRequestFallback,
+			"Mountain IPC request fell back after a renderer failure"
 		);
 
-		assert_eq!(Record.Severity, Severity::Info);
+		assert_eq!(Record.Severity, Severity::Warn);
 
 		assert!(Record.Fields.is_empty());
 

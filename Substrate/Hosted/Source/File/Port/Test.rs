@@ -15,33 +15,13 @@
 //!   forwards typed requests and keeps the transport's error.
 //! - `Watch_Filters_Root_Recursion_And_Pattern`: the attached watch scope
 //!   accepts only contained matching paths and drains in path order.
-//! - `Async_Adapter_Reads_Virtual`: the blocking-pool facet preserves the
-//!   typed contract.
+//! - `Async_Adapter_Reads_Virtual`: the blocking-pool facet preserves the typed
+//!   contract.
 //!
 //! ## Limits
 //!
 //! - Local tests write only under a unique OS scratch directory and remove it;
 //!   a panic leaves the scratch tree behind.
-
-use std::{
-	path::{Path, PathBuf},
-	time::{Duration, Instant},
-};
-
-use super::{
-	Entry_Kind,
-	Error,
-	Kind,
-	Local,
-	Provider,
-	Remote,
-	Request,
-	Response,
-	Virtual,
-	Watch,
-};
-use super::Provider::Trait as Provider_Trait;
-use crate::Debounce::Options;
 
 #[test]
 fn Error_Codes_Exist_In_Taxonomy() {
@@ -94,19 +74,24 @@ fn Error_Codes_Exist_In_Taxonomy() {
 		.Path()
 		.is_none()
 	);
+
+	assert_eq!(
+		Error::Enum::From_IO(
+			&std::io::Error::new(std::io::ErrorKind::NotFound, "gone"),
+			Path::new("x"),
+			Kind::Enum::Read,
+		),
+		Error::Enum::Not_Found(PathBuf::from("x"))
+	);
 }
 
 #[test]
 fn Virtual_Read_Write_Stat_Read_Directory_And_Glob() {
 	let Virtual = Virtual::Struct::New();
 
-	Virtual
-		.Write(Path::new("a/one.txt"), b"one")
-		.expect("write one");
+	Virtual.Write(Path::new("a/one.txt"), b"one").expect("write one");
 
-	Virtual
-		.Write(Path::new("a/b/two.txt"), b"two")
-		.expect("write two");
+	Virtual.Write(Path::new("a/b/two.txt"), b"two").expect("write two");
 
 	assert_eq!(
 		Virtual.Read(Path::new("a/one.txt")).expect("read one"),
@@ -148,16 +133,12 @@ fn Virtual_Read_Write_Stat_Read_Directory_And_Glob() {
 		b"changed".to_vec()
 	);
 
-	let Matches = Virtual
-		.Glob(Path::new("a"), "**/*.txt")
-		.expect("glob text files");
+	let Matches =
+		Virtual.Glob(Path::new("a"), "**/*.txt").expect("glob text files");
 
 	assert_eq!(
 		Matches,
-		vec![
-			PathBuf::from("a/b/two.txt"),
-			PathBuf::from("a/one.txt"),
-		]
+		vec![PathBuf::from("a/b/two.txt"), PathBuf::from("a/one.txt"),]
 	);
 
 	let Every = Virtual.Glob(Path::new("a"), "**").expect("glob every");
@@ -165,16 +146,12 @@ fn Virtual_Read_Write_Stat_Read_Directory_And_Glob() {
 	assert_eq!(Every.len(), 2);
 
 	assert_eq!(
-		Virtual
-			.Read(Path::new("a"))
-			.expect_err("read directory as file"),
+		Virtual.Read(Path::new("a")).expect_err("read directory as file"),
 		Error::Enum::Is_A_Directory(PathBuf::from("a"))
 	);
 
 	assert_eq!(
-		Virtual
-			.Read(Path::new("../escape"))
-			.expect_err("parent traversal"),
+		Virtual.Read(Path::new("../escape")).expect_err("parent traversal"),
 		Error::Enum::Invalid_Path {
 			Path:PathBuf::from("../escape"),
 			Reason:"parent traversal is not allowed in the virtual adapter"
@@ -189,9 +166,7 @@ fn Virtual_Rename_Copy_Delete_And_Canonical() {
 
 	Virtual.Write(Path::new("tree/a.txt"), b"a").expect("write a");
 
-	Virtual
-		.Write(Path::new("tree/sub/b.txt"), b"b")
-		.expect("write b");
+	Virtual.Write(Path::new("tree/sub/b.txt"), b"b").expect("write b");
 
 	Virtual
 		.Copy(Path::new("tree"), Path::new("copy"), true)
@@ -206,9 +181,7 @@ fn Virtual_Rename_Copy_Delete_And_Canonical() {
 		.Rename(Path::new("copy"), Path::new("moved"), true)
 		.expect("rename tree");
 
-	assert!(
-		Virtual.Exists(Path::new("copy")).expect("copy gone") == false
-	);
+	assert!(Virtual.Exists(Path::new("copy")).expect("copy gone") == false);
 
 	assert!(
 		Virtual
@@ -223,9 +196,7 @@ fn Virtual_Rename_Copy_Delete_And_Canonical() {
 		Error::Enum::Already_Exists(PathBuf::from("moved"))
 	);
 
-	Virtual
-		.Delete(Path::new("moved"), true)
-		.expect("delete tree");
+	Virtual.Delete(Path::new("moved"), true).expect("delete tree");
 
 	assert!(
 		Virtual
@@ -268,9 +239,7 @@ fn Local_Round_Trip_Through_Shared_Atomic_Write_And_Canonical() {
 
 	let Two = Root.join("nested").join("two.txt");
 
-	Local
-		.Atomic_Replace(&One, b"one")
-		.expect("atomic replace one");
+	Local.Atomic_Replace(&One, b"one").expect("atomic replace one");
 
 	Local.Write(&Two, b"two").expect("write two");
 
@@ -282,6 +251,12 @@ fn Local_Round_Trip_Through_Shared_Atomic_Write_And_Canonical() {
 
 	assert_eq!(Metadata.Size, 3);
 
+	let Link = Local.Link_Stat(&One).expect("link stat one");
+
+	assert_eq!(Link.Kind, Entry_Kind::Enum::File);
+
+	assert!(!Link.Symlink);
+
 	let Entries = Local.Read_Directory(&Root.join("nested")).expect("readdir");
 
 	assert_eq!(
@@ -289,9 +264,7 @@ fn Local_Round_Trip_Through_Shared_Atomic_Write_And_Canonical() {
 		vec!["one.txt", "two.txt"]
 	);
 
-	let Matches = Local
-		.Glob(&Root, "**/*.txt")
-		.expect("glob text files");
+	let Matches = Local.Glob(&Root, "**/*.txt").expect("glob text files");
 
 	assert_eq!(Matches.len(), 2);
 
@@ -299,14 +272,27 @@ fn Local_Round_Trip_Through_Shared_Atomic_Write_And_Canonical() {
 
 	assert!(Canonical.is_absolute());
 
-	Local
-		.Atomic_Replace(&One, b"replaced")
-		.expect("atomic replace again");
+	Local.Atomic_Replace(&One, b"replaced").expect("atomic replace again");
 
-	assert_eq!(
-		Local.Read(&One).expect("read replaced"),
-		b"replaced".to_vec()
-	);
+	assert_eq!(Local.Read(&One).expect("read replaced"), b"replaced".to_vec());
+
+	let Copied = Root.join("nested").join("copy.txt");
+
+	Local.Copy(&One, &Copied, false).expect("copy one");
+
+	assert_eq!(Local.Read(&Copied).expect("read copy"), b"replaced".to_vec());
+
+	let Renamed = Root.join("nested").join("renamed.txt");
+
+	Local.Rename(&Copied, &Renamed, false).expect("rename copy");
+
+	assert!(Local.Exists(&Renamed).expect("renamed exists"));
+
+	assert!(!Local.Exists(&Copied).expect("copy gone"));
+
+	Local.Delete(&Renamed, false).expect("delete renamed");
+
+	assert!(!Local.Exists(&Renamed).expect("deleted gone"));
 
 	let Siblings:Vec<PathBuf> = std::fs::read_dir(&Root.join("nested"))
 		.expect("list siblings")
@@ -326,20 +312,28 @@ fn Local_Round_Trip_Through_Shared_Atomic_Write_And_Canonical() {
 
 #[test]
 fn Remote_Delegates_And_Preserves_Errors() {
-	let Remote = Remote::Struct::From_Function(|Request| match Request {
-		Request::Enum::Read(Path) => {
-			Ok(Response::Enum::Bytes(Path.to_string_lossy().into_owned().into_bytes()))
-		},
+	let Remote = Remote::Struct::From_Function(|Operation| {
+		match Operation {
+			Request::Enum::Read(Path) => {
+				Ok(Response::Enum::Bytes(
+					Path.to_string_lossy().into_owned().into_bytes(),
+				))
+			},
 
-		Request::Enum::Stat(Path) => Err(Error::Enum::Remote {
-			Operation:Kind::Enum::Stat,
-			Description:format!("missing {}", Path.display()),
-		}),
+			Request::Enum::Stat(Path) => {
+				Err(Error::Enum::Remote {
+					Operation:Kind::Enum::Stat,
+					Description:format!("missing {}", Path.display()),
+				})
+			},
 
-		Other => Err(Error::Enum::Not_Supported {
-			Operation:Other.Kind(),
-			Reason:"test transport".to_string(),
-		}),
+			Other => {
+				Err(Error::Enum::Not_Supported {
+					Operation:Other.Kind(),
+					Reason:"test transport".to_string(),
+				})
+			},
+		}
 	});
 
 	assert_eq!(
@@ -403,7 +397,11 @@ fn Watch_Filters_Root_Recursion_And_Pattern() {
 	);
 
 	assert_eq!(
-		Watch.Notify(Path::new("elsewhere/a.txt"), crate::Watch::Kind::Create, Now),
+		Watch.Notify(
+			Path::new("elsewhere/a.txt"),
+			crate::Watch::Kind::Create,
+			Now
+		),
 		crate::Watch::Submit_Outcome::Ignored
 	);
 
@@ -420,9 +418,7 @@ fn Watch_Filters_Root_Recursion_And_Pattern() {
 #[cfg(not(target_family = "wasm"))]
 #[test]
 fn Async_Adapter_Reads_Virtual() {
-	use super::Async;
-
-	use super::Async::Trait as Async_Trait;
+	use super::{Async, Async::Trait as Async_Trait};
 
 	let Runtime = tokio::runtime::Builder::new_current_thread()
 		.enable_all()
@@ -438,7 +434,10 @@ fn Async_Adapter_Reads_Virtual() {
 			.expect("async write");
 
 		assert_eq!(
-			Provider.Read(Path::new("async/one.txt")).await.expect("async read"),
+			Provider
+				.Read(Path::new("async/one.txt"))
+				.await
+				.expect("async read"),
 			b"async".to_vec()
 		);
 
@@ -447,3 +446,23 @@ fn Async_Adapter_Reads_Virtual() {
 		);
 	});
 }
+
+use std::{
+	path::{Path, PathBuf},
+	time::{Duration, Instant},
+};
+
+use super::{
+	Entry_Kind,
+	Error,
+	Kind,
+	Local,
+	Provider,
+	Provider::Trait as Provider_Trait,
+	Remote,
+	Request,
+	Response,
+	Virtual,
+	Watch,
+};
+use crate::Debounce::Options;

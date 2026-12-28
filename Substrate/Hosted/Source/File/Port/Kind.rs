@@ -26,6 +26,9 @@ pub enum Enum {
 	/// Read metadata for a path.
 	Stat,
 
+	/// Read metadata for a path without following a symbolic link.
+	Link_Stat,
+
 	/// List the direct entries of a directory.
 	Read_Directory,
 
@@ -64,6 +67,8 @@ impl Enum {
 
 			Self::Stat => "stat",
 
+			Self::Link_Stat => "link_stat",
+
 			Self::Read_Directory => "read_directory",
 
 			Self::Atomic_Replace => "atomic_replace",
@@ -92,6 +97,8 @@ impl Enum {
 			"write" => Some(Self::Write),
 
 			"stat" => Some(Self::Stat),
+
+			"link_stat" => Some(Self::Link_Stat),
 
 			"read_directory" => Some(Self::Read_Directory),
 

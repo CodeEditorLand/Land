@@ -21,23 +21,6 @@
 //!   `Symlink: false`.
 //! - Not persistent; a new `Struct` starts empty.
 
-use std::{
-	collections::{BTreeMap, BTreeSet},
-	path::{Path, PathBuf},
-	sync::RwLock,
-};
-
-use super::{
-	Entry,
-	Entry_Kind,
-	Error,
-	Kind,
-	Metadata,
-	Provider,
-	Request,
-	Response,
-};
-
 #[derive(Default)]
 struct State {
 	Files:BTreeMap<PathBuf, Vec<u8>>,
@@ -69,8 +52,11 @@ impl Struct {
 }
 
 impl Provider::Trait for Struct {
-	fn Execute(&self, Request:Request::Enum) -> Result<Response::Enum, Error::Enum> {
-		match Request {
+	fn Execute(
+		&self,
+		Operation:Request::Enum,
+	) -> Result<Response::Enum, Error::Enum> {
+		match Operation {
 			Request::Enum::Read(Path) => {
 				let Path = Normalize(&Path)?;
 
@@ -91,7 +77,10 @@ impl Provider::Trait for Struct {
 				let Path = Normalize(&Path)?;
 
 				if Path.as_os_str().is_empty() {
-					return Err(Invalid(&Path, "cannot write the virtual root"));
+					return Err(Invalid(
+						&Path,
+						"cannot write the virtual root",
+					));
 				}
 
 				let mut State = Lock_Write(&self.State);
@@ -109,7 +98,7 @@ impl Provider::Trait for Struct {
 				Ok(Response::Enum::Written)
 			},
 
-			Request::Enum::Stat(Path) => {
+			Request::Enum::Stat(Path) | Request::Enum::Link_Stat(Path) => {
 				let Path = Normalize(&Path)?;
 
 				let State = Lock_Read(&self.State);
@@ -171,7 +160,6 @@ impl Provider::Trait for Struct {
 							Key.file_name()
 								.map(|Each| Each.to_string_lossy().into_owned())
 								.unwrap_or_default(),
-
 							Entry_Kind::Enum::File,
 						);
 					}
@@ -183,7 +171,6 @@ impl Provider::Trait for Struct {
 							Key.file_name()
 								.map(|Each| Each.to_string_lossy().into_owned())
 								.unwrap_or_default(),
-
 							Entry_Kind::Enum::Directory,
 						);
 					}
@@ -210,8 +197,10 @@ impl Provider::Trait for Struct {
 					return Err(Error::Enum::Not_A_Directory(Root));
 				}
 
-				let Pattern_Segments:Vec<&str> =
-					Pattern.split('/').filter(|Each| !Each.is_empty()).collect();
+				let Pattern_Segments:Vec<&str> = Pattern
+					.split('/')
+					.filter(|Each| !Each.is_empty())
+					.collect();
 
 				let mut Matches:Vec<PathBuf> = Vec::new();
 
@@ -222,11 +211,15 @@ impl Provider::Trait for Struct {
 
 					let Text = Relative.to_string_lossy().replace('\\', "/");
 
-					let Segments:Vec<&str> =
-						Text.split('/').filter(|Each| !Each.is_empty()).collect();
+					let Segments:Vec<&str> = Text
+						.split('/')
+						.filter(|Each| !Each.is_empty())
+						.collect();
 
-					if crate::Glob::Match_Segments::Fn(&Pattern_Segments, &Segments)
-					{
+					if crate::Glob::Match_Segments::Fn(
+						&Pattern_Segments,
+						&Segments,
+					) {
 						Matches.push(Key.clone());
 					}
 				}
@@ -241,7 +234,8 @@ impl Provider::Trait for Struct {
 
 				let State = Lock_Read(&self.State);
 
-				if State.Files.contains_key(&Path) || Is_Directory(&State, &Path)
+				if State.Files.contains_key(&Path)
+					|| Is_Directory(&State, &Path)
 				{
 					return Ok(Response::Enum::Canonical(Path));
 				}
@@ -254,8 +248,8 @@ impl Provider::Trait for Struct {
 
 				let State = Lock_Read(&self.State);
 
-				let Exists =
-					State.Files.contains_key(&Path) || Is_Directory(&State, &Path);
+				let Exists = State.Files.contains_key(&Path)
+					|| Is_Directory(&State, &Path);
 
 				Ok(Response::Enum::Exists(Exists))
 			},
@@ -322,11 +316,7 @@ impl Provider::Trait for Struct {
 				Ok(Response::Enum::Written)
 			},
 
-			Request::Enum::Rename {
-				Source,
-				Destination,
-				Overwrite,
-			} => {
+			Request::Enum::Rename { Source, Destination, Overwrite } => {
 				let Source = Normalize(&Source)?;
 
 				let Destination = Normalize(&Destination)?;
@@ -363,11 +353,7 @@ impl Provider::Trait for Struct {
 				Ok(Response::Enum::Written)
 			},
 
-			Request::Enum::Copy {
-				Source,
-				Destination,
-				Overwrite,
-			} => {
+			Request::Enum::Copy { Source, Destination, Overwrite } => {
 				let Source = Normalize(&Source)?;
 
 				let Destination = Normalize(&Destination)?;
@@ -455,7 +441,7 @@ fn Is_Directory(State:&State, Path:&Path) -> bool {
 		return true;
 	}
 
-	State.Files.keys().any(|Key| Key.starts_with(Path))
+	State.Files.keys().any(|Key| Key.starts_with(Path) && Key.as_path() != Path)
 		|| State
 			.Directories
 			.iter()
@@ -463,10 +449,7 @@ fn Is_Directory(State:&State, Path:&Path) -> bool {
 }
 
 fn Has_Children(State:&State, Path:&Path) -> bool {
-	State
-		.Files
-		.keys()
-		.any(|Key| Key.starts_with(Path) && Key.as_path() != Path)
+	State.Files.keys().any(|Key| Key.starts_with(Path) && Key.as_path() != Path)
 		|| State
 			.Directories
 			.iter()
@@ -511,12 +494,7 @@ fn Remove_Subtree(State:&mut State, Path:&Path) {
 	}
 }
 
-fn Remap_Subtree(
-	State:&mut State,
-	Source:&Path,
-	Destination:&Path,
-	Copy:bool,
-) {
+fn Remap_Subtree(State:&mut State, Source:&Path, Destination:&Path, Copy:bool) {
 	let Files:Vec<(PathBuf, Vec<u8>)> = State
 		.Files
 		.iter()
@@ -556,10 +534,29 @@ fn Remap_Subtree(
 
 fn Remap(Source:&Path, Destination:&Path, Path:&Path) -> PathBuf {
 	match Path.strip_prefix(Source) {
-		Ok(Suffix) if Suffix.as_os_str().is_empty() => Destination.to_path_buf(),
+		Ok(Suffix) if Suffix.as_os_str().is_empty() => {
+			Destination.to_path_buf()
+		},
 
 		Ok(Suffix) => Destination.join(Suffix),
 
 		Err(_) => Path.to_path_buf(),
 	}
 }
+
+use std::{
+	collections::{BTreeMap, BTreeSet},
+	path::{Path, PathBuf},
+	sync::RwLock,
+};
+
+use super::{
+	Entry,
+	Entry_Kind,
+	Error,
+	Kind,
+	Metadata,
+	Provider,
+	Request,
+	Response,
+};

@@ -19,18 +19,7 @@ include = [
 [build]
 target-dir = "Target"
 rustdocflags = ["-Zunstable-options", "--enable-index-page"]
-# One parallel job, not Cargo's logical-CPU default (12 on the matrix host):
-# this host originally had no pagefile, so the commit limit equalled physical
-# RAM (32.66 GB) and the desktop plus a running game committed ~27-30 GB.
-# Measured then: two rustc processes pushed commit to 32.3 GB of 32.66 GB
-# (350 MB headroom), while one rolldown-scale rustc peaked at ~2.5-3.5 GB. A
-# cold dev build at Cargo's default 12 jobs exhausted that commit limit; rustc
-# then died with `memory allocation of 2097152 bytes failed` /
-# STATUS_STACK_BUFFER_OVERRUN. One job bounds the peak commit charge so the
-# build survives alongside the desktop. A pagefile is now enabled (commit
-# limit ~37.6 GB); override per shell with `CARGO_BUILD_JOBS` or `--jobs` when
-# that headroom is free.
-jobs = 1
+jobs = 8
 
 [env]
 # Incremental compilation is off everywhere: it writes per-crate state that
@@ -39,17 +28,6 @@ jobs = 1
 CARGO_INCREMENTAL = "0"
 # Common / Mountain: pin the macOS deployment target for C dependencies.
 MACOSX_DEPLOYMENT_TARGET = { value = "10.13", force = true }
-# Maintain's pools (Format's external formatters, Rayon/Tokio scans) read
-# MAINTAIN_WORKERS; unset, they size to the host's 12 logical CPUs. Format
-# runs that many prettier processes at once: measured with the desktop plus a
-# running game already committing ~27.5 GB of the 32.66 GB no-pagefile limit,
-# 12 prettier processes spiked commit to 32.3 GB in 3 s and Node workers died
-# with `FATAL ERROR: ... JavaScript heap out of memory` / `Zone Allocation
-# failed`. With two workers, Format ran two prettier processes at a time
-# (measured peak 3.95 GB across both) and the whole command peaked at 31.3 GB
-# of the 37.6 GB pagefile-backed limit while still overlapping formatter
-# batches. Override per shell (e.g. MAINTAIN_WORKERS=4) on a host with more
-# commit headroom.
 MAINTAIN_WORKERS = "2"
 # Mountain: Miri needs OS-call isolation disabled so Tauri's
 # `_NSGetExecutablePath` / `std::env::current_exe()` calls succeed.

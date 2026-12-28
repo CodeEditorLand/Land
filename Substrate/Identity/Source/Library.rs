@@ -52,6 +52,8 @@ pub mod Template;
 
 pub mod Canonical;
 
+pub mod BuildInfo;
+
 pub mod Capture;
 
 pub mod Configuration;

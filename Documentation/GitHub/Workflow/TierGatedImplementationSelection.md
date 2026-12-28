@@ -557,7 +557,6 @@ tables above show which set applies to each variable.
   Workflow #6
 - [Creating and Interacting with an Integrated Terminal](CreatingAndInteractingWithAnIntegratedTerminal.md) -
   Workflow #7
-- [Source Control Management (SCM)](SourceControlManagementSCM.md) - Workflow #8
 - [User Data Synchronization](UserDataSynchronization.md) - Workflow #9
 - [Running Extension Tests](RunningExtensionTests.md) - Workflow #10
 - [InterComponentProtocol](../InterComponentProtocol.md) - Tauri IPC, gRPC, and

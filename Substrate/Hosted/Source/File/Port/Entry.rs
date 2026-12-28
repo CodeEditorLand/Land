@@ -9,8 +9,6 @@
 //!
 //! - No metadata beyond the kind; callers issue `Stat` for size and times.
 
-use super::Entry_Kind::Enum as Entry_Kind;
-
 /// One direct directory entry.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Struct {
@@ -20,3 +18,5 @@ pub struct Struct {
 	/// The entry's kind without following symbolic links.
 	pub Kind:Entry_Kind,
 }
+
+use super::Entry_Kind::Enum as Entry_Kind;

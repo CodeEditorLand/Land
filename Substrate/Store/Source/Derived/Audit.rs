@@ -251,6 +251,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 
 use std::path::Path;
 
-use redb::{ReadableTable, TableHandle};
+use redb::{ReadableDatabase, ReadableTable, TableHandle};
 
 use super::{Codec, Digest, Kind, Schema};

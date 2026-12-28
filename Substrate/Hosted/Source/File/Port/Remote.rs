@@ -17,10 +17,6 @@
 //! - Does not choose a wire encoding or map method names; the transport owns
 //!   the remote protocol.
 
-use std::sync::Arc;
-
-use super::{Error, Provider, Request, Response};
-
 /// One synchronous remote transport.
 pub trait Transport_Trait: Send + Sync {
 	/// Executes one typed request against the remote provider.
@@ -44,7 +40,7 @@ impl Struct {
 	/// Builds a remote adapter over one closure.
 	pub fn From_Function<Function>(Function:Function) -> Self
 	where
-		Function:Fn(Request::Enum) -> Result<Response::Enum, Error::Enum>
+		Function: Fn(Request::Enum) -> Result<Response::Enum, Error::Enum>
 			+ Send
 			+ Sync
 			+ 'static, {
@@ -53,8 +49,11 @@ impl Struct {
 }
 
 impl Provider::Trait for Struct {
-	fn Execute(&self, Request:Request::Enum) -> Result<Response::Enum, Error::Enum> {
-		self.Transport.Execute(Request)
+	fn Execute(
+		&self,
+		Operation:Request::Enum,
+	) -> Result<Response::Enum, Error::Enum> {
+		self.Transport.Execute(Operation)
 	}
 }
 
@@ -64,11 +63,17 @@ struct Function_Transport<Function> {
 
 impl<Function> Transport_Trait for Function_Transport<Function>
 where
-	Function:Fn(Request::Enum) -> Result<Response::Enum, Error::Enum>
-		+ Send
-		+ Sync,
+	Function:
+		Fn(Request::Enum) -> Result<Response::Enum, Error::Enum> + Send + Sync,
 {
-	fn Execute(&self, Request:Request::Enum) -> Result<Response::Enum, Error::Enum> {
+	fn Execute(
+		&self,
+		Request:Request::Enum,
+	) -> Result<Response::Enum, Error::Enum> {
 		(self.Function)(Request)
 	}
 }
+
+use std::sync::Arc;
+
+use super::{Error, Provider, Request, Response};

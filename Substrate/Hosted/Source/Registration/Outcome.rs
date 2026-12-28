@@ -4,11 +4,11 @@
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Outcome {
 	/// The accepted registration.
-	pub Entry: Entry,
+	pub Entry:Entry,
 
 	/// `true` when the key was absent and inserted; `false` when `Replace`
 	/// updated an existing registration owned by the same owner.
-	pub Created: bool,
+	pub Created:bool,
 }
 
 use super::Entry::Entry;

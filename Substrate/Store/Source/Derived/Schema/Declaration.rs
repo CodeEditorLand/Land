@@ -39,7 +39,7 @@ impl Type {
 
 	/// The declared column with the given name, when one exists.
 	pub fn Find(&self, Name:&str) -> Option<&'static Column::Type> {
-		self.Columns.iter().find(|Each| Each.Name == Name).copied()
+		self.Columns.iter().find(|Each| Each.Name == Name)
 	}
 
 	/// Validate one row against this declaration.

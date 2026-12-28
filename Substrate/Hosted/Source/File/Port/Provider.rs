@@ -18,21 +18,13 @@
 //!   (`Async_Adapter` over a synchronous provider or an asynchronous remote
 //!   transport).
 
-use std::path::{Path, PathBuf};
-
-use super::{
-	Entry,
-	Error,
-	Kind,
-	Metadata,
-	Request,
-	Response,
-};
-
 /// The one typed file-operation contract.
 pub trait Trait {
 	/// Executes one typed request.
-	fn Execute(&self, Request:Request::Enum) -> Result<Response::Enum, Error::Enum>;
+	fn Execute(
+		&self,
+		Request:Request::Enum,
+	) -> Result<Response::Enum, Error::Enum>;
 
 	/// Reads the whole file as bytes.
 	fn Read(&self, Path:&Path) -> Result<Vec<u8>, Error::Enum> {
@@ -62,6 +54,15 @@ pub trait Trait {
 			Response::Enum::Metadata(Metadata) => Ok(Metadata),
 
 			_ => Err(Unexpected(Kind::Enum::Stat, "metadata")),
+		}
+	}
+
+	/// Reads metadata for one path without following a symbolic link.
+	fn Link_Stat(&self, Path:&Path) -> Result<Metadata::Struct, Error::Enum> {
+		match self.Execute(Request::Enum::Link_Stat(Path.to_path_buf()))? {
+			Response::Enum::Metadata(Metadata) => Ok(Metadata),
+
+			_ => Err(Unexpected(Kind::Enum::Link_Stat, "metadata")),
 		}
 	}
 
@@ -95,7 +96,11 @@ pub trait Trait {
 	}
 
 	/// Matches paths below `Root` against a `/`-separated glob pattern.
-	fn Glob(&self, Root:&Path, Pattern:&str) -> Result<Vec<PathBuf>, Error::Enum> {
+	fn Glob(
+		&self,
+		Root:&Path,
+		Pattern:&str,
+	) -> Result<Vec<PathBuf>, Error::Enum> {
 		match self.Execute(Request::Enum::Glob {
 			Root:Root.to_path_buf(),
 
@@ -199,3 +204,7 @@ pub trait Trait {
 fn Unexpected(Operation:Kind::Enum, Expected:&'static str) -> Error::Enum {
 	Error::Enum::Unexpected_Response { Operation, Expected }
 }
+
+use std::path::{Path, PathBuf};
+
+use super::{Entry, Error, Kind, Metadata, Request, Response};

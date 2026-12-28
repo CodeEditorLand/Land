@@ -6,17 +6,13 @@
 //!   `Stat`, `Read_Directory`, `Atomic_Replace`, `Glob`, `Canonical`, `Exists`,
 //!   `Create_Directory`, `Delete`, `Rename` and `Copy`.
 //! - `Kind(&self) -> Kind::Enum` names the operation.
-//! - `Path(&self) -> &Path` returns the primary path for single-path
-//!   operations and the source path for `Rename`/`Copy`.
+//! - `Path(&self) -> &Path` returns the primary path for single-path operations
+//!   and the source path for `Rename`/`Copy`.
 //!
 //! ## Limits
 //!
 //! - Paths are plain `PathBuf`; scheme or authority handling stays with the
 //!   consumer that chooses the adapter.
-
-use std::path::{Path, PathBuf};
-
-use super::Kind::Enum as Kind;
 
 /// One typed file operation.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -35,6 +31,9 @@ pub enum Enum {
 
 	/// Read metadata for a path.
 	Stat(PathBuf),
+
+	/// Read metadata for a path without following a symbolic link.
+	Link_Stat(PathBuf),
 
 	/// List the direct entries of a directory.
 	Read_Directory(PathBuf),
@@ -117,6 +116,8 @@ impl Enum {
 
 			Self::Stat(_) => Kind::Stat,
 
+			Self::Link_Stat(_) => Kind::Link_Stat,
+
 			Self::Read_Directory(_) => Kind::Read_Directory,
 
 			Self::Atomic_Replace { .. } => Kind::Atomic_Replace,
@@ -142,6 +143,7 @@ impl Enum {
 		match self {
 			Self::Read(Path)
 			| Self::Stat(Path)
+			| Self::Link_Stat(Path)
 			| Self::Read_Directory(Path)
 			| Self::Canonical(Path)
 			| Self::Exists(Path)
@@ -156,3 +158,7 @@ impl Enum {
 		}
 	}
 }
+
+use std::path::{Path, PathBuf};
+
+use super::Kind::Enum as Kind;

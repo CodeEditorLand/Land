@@ -4,25 +4,25 @@
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Refusal {
 	/// Why the operation was refused.
-	pub Kind: Refusal_Kind,
+	pub Kind:Refusal_Kind,
 
 	/// Stable dotted diagnostic code.
-	pub Code: &'static str,
+	pub Code:&'static str,
 
 	/// Family name the operation targeted.
-	pub Family: String,
+	pub Family:String,
 
 	/// Canonical key text the operation targeted.
-	pub Key: String,
+	pub Key:String,
 
 	/// Owner that already holds the key, when one does.
-	pub Existing_Owner: Option<String>,
+	pub Existing_Owner:Option<String>,
 
 	/// Owner that attempted the operation, when one did.
-	pub Attempted_Owner: Option<String>,
+	pub Attempted_Owner:Option<String>,
 
 	/// Human-readable diagnostic message.
-	pub Message: String,
+	pub Message:String,
 }
 
 impl Refusal {
@@ -138,13 +138,7 @@ impl Refusal {
 	}
 
 	/// Refuses a key whose kind does not match the family's declared kind.
-	pub fn Key_Kind(
-		Family:&str,
-
-		Key:&Key,
-
-		Expected:Key_Kind,
-	) -> Self {
+	pub fn Key_Kind(Family:&str, Key:&Key, Expected:Key_Kind) -> Self {
 		let Key_Text = Key.As_Str();
 
 		let Actual = Key.Kind();
@@ -180,8 +174,4 @@ impl std::fmt::Display for Refusal {
 
 impl std::error::Error for Refusal {}
 
-use super::{
-	Key::Key,
-	Key_Kind::Key_Kind,
-	Refusal_Kind::Refusal_Kind,
-};
+use super::{Key::Key, Key_Kind::Key_Kind, Refusal_Kind::Refusal_Kind};

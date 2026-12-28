@@ -2,29 +2,31 @@
 //!
 //! ## Contract
 //!
-//! - `Rows()` is the one generated message catalog: every `Hosted::Diagnostic::Code`
-//!   row (severity from `Code::Default_Severity`) followed by every
-//!   `Hosted::ErrorTaxonomy::ENTRIES` row. Each row carries `Family`, stable
-//!   `Code`, `Variant`, `Severity`, `Default_Template`, `Fields` (name, kind,
-//!   required), `NLS_Key`, `Telemetry` and `Log` projections.
+//! - `Rows()` is the one generated message catalog: every
+//!   `Hosted::Diagnostic::Code` row (severity from `Code::Default_Severity`)
+//!   followed by every `Hosted::ErrorTaxonomy::ENTRIES` row. Each row carries
+//!   `Family`, stable `Code`, `Variant`, `Severity`, `Default_Template`,
+//!   `Fields` (name, kind, required), `NLS_Key`, `Telemetry` and `Log`
+//!   projections.
 //! - Diagnostic default templates and field schemas are authored once in
 //!   `Define_Message_Catalog!` below; code text and severity are never repeated
 //!   here. Error rows derive template and fields from the authored
 //!   `Hosted::ErrorTaxonomy::ENTRIES` table, so there is no second error table.
-//! - `NLS_Key` is `diagnostic.<code>` for diagnostic rows and `error.<code>` for
-//!   error rows. `Telemetry` maps Warn/Error rows to the authored
-//!   `land:{tier}:error` event with `error_tag = code` and
-//!   `error_message = rendered message`; Debug/Info rows are not
-//!   telemetry-emitted and carry an empty event. `Log` maps every row to the
-//!   structured log event `code`, its severity and its legacy tag.
+//! - `NLS_Key` is `diagnostic.<code>` for diagnostic rows and `error.<code>`
+//!   for error rows. `Telemetry` maps Warn/Error rows to the authored
+//!   `land:{tier}:error` event with `error_tag = code` and `error_message =
+//!   rendered message`; Debug/Info rows are not telemetry-emitted and carry an
+//!   empty event. `Log` maps every row to the structured log event `code`, its
+//!   severity and its legacy tag.
 //! - `Render(Code, Values)` and `Render_Diagnostic(Code, Values)` fill
 //!   `{Placeholder}` names through `Hosted::ErrorTaxonomy::Render_Template`;
 //!   unknown placeholders stay verbatim and an unknown code renders as the code
 //!   itself. `Code` gains `Default_Template`, `Field_Schema`, `NLS_Key`,
 //!   `Telemetry`, `Log` and `Render_Default` accessors.
 //! - `Render_TypeScript_Additions()` renders the catalog and formatter section
-//!   appended to the checked-in `Element/Common/TypeScript/Function/DiagnosticRegistry.ts`
-//!   by `Hosted::Diagnostic::CodeRegistry::Render_TypeScript()`.
+//!   appended to the checked-in
+//!   `Element/Common/TypeScript/Function/DiagnosticRegistry.ts` by
+//!   `Hosted::Diagnostic::CodeRegistry::Render_TypeScript()`.
 //!
 //! ## Limits
 //!
@@ -32,8 +34,8 @@
 //! - Field `Required` is derived from placeholder presence in the default
 //!   template; fields declared for call-site metadata but absent from the
 //!   template stay optional.
-//! - Error field kinds are strings; the error taxonomy templates only interpolate
-//!   textual placeholders.
+//! - Error field kinds are strings; the error taxonomy templates only
+//!   interpolate textual placeholders.
 
 /// Family of one message catalog row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -80,70 +82,70 @@ impl Field_Kind {
 /// One declared field of a default message template.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Field_Definition {
-	pub Name: &'static str,
+	pub Name:&'static str,
 
-	pub Kind: Field_Kind,
+	pub Kind:Field_Kind,
 
-	pub Required: bool,
+	pub Required:bool,
 }
 
 /// Telemetry projection of one catalog row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Telemetry_Projection {
-	pub Event: &'static str,
+	pub Event:&'static str,
 
-	pub Tag: &'static str,
+	pub Tag:&'static str,
 
-	pub Tag_Property: &'static str,
+	pub Tag_Property:&'static str,
 
-	pub Message_Property: &'static str,
+	pub Message_Property:&'static str,
 }
 
 /// Structured log projection of one catalog row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Log_Projection {
-	pub Event: &'static str,
+	pub Event:&'static str,
 
-	pub Level: super::Severity,
+	pub Level:super::Severity,
 
-	pub Tag: &'static str,
+	pub Tag:&'static str,
 }
 
 /// One generated message catalog row.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Row {
-	pub Code: &'static str,
+	pub Code:&'static str,
 
-	pub Variant: &'static str,
+	pub Variant:&'static str,
 
-	pub Family: Family,
+	pub Family:Family,
 
-	pub Severity: super::Severity,
+	pub Severity:super::Severity,
 
-	pub Default_Template: &'static str,
+	pub Default_Template:&'static str,
 
-	pub Fields: Vec<Field_Definition>,
+	pub Fields:Vec<Field_Definition>,
 
-	pub NLS_Key: String,
+	pub NLS_Key:String,
 
-	pub Telemetry: Telemetry_Projection,
+	pub Telemetry:Telemetry_Projection,
 
-	pub Log: Log_Projection,
+	pub Log:Log_Projection,
 }
 
 /// One authored diagnostic message row before projection.
 pub struct Diagnostic_Row {
-	pub Code: super::Code,
+	pub Code:super::Code,
 
-	pub Variant: &'static str,
+	pub Variant:&'static str,
 
-	pub Template: &'static str,
+	pub Template:&'static str,
 
-	pub Fields: &'static [Field_Definition],
+	pub Fields:&'static [Field_Definition],
 }
 
-const fn Field(Name: &'static str, Kind: Field_Kind) -> Field_Definition {
-	Field_Definition { Name, Kind, Required: false }
+const fn Field(Name:&'static str, Kind:Field_Kind) -> Field_Definition {
+	Field_Definition { Name, Kind, Required:false }
 }
 
 /// Expand the authored diagnostic message rows into `DIAGNOSTIC_MESSAGE_ROWS`.
@@ -188,10 +190,6 @@ Define_Message_Catalog! {
 
 	ProgressNotifyCancelFailed => "Sky progress could not deliver the cancellation notification: {FailureName} ({Source})", [("FailureName", String), ("Policy", String), ("Source", String)];
 
-	SCMRegisterFailed => "Sky SCM provider registration was rejected; CustomEvent fallback kept", [];
-
-	SCMEmitterFailed => "Sky SCM shim emitter fire failed", [];
-
 	MistMalformedReply => "[MistWS] malformed reply dropped", [("ID", String), ("Method", String), ("Preview", String)];
 
 	MistMalformedReplySuppressed => "[MistWS] suppressed {Suppressed} malformed reply warning(s)", [("Suppressed", Integer)];
@@ -217,24 +215,6 @@ Define_Message_Catalog! {
 	MountainStatusBarUnknownSuffix => "Mountain received a statusBar notification with an unknown suffix: {method} {suffix}", [("method", String), ("suffix", String)];
 
 	MountainWebviewUnknownSuffix => "Mountain received a webview lifecycle notification with an unknown suffix: {method} {suffix}", [("method", String), ("suffix", String)];
-
-	MountainSCMRegisterSkipped => "Mountain skipped SCM provider registration because scm_id is missing", [];
-
-	MountainSCMCreateSourceControlFailed => "Mountain could not create source control while registering an SCM provider", [];
-
-	MountainSCMProviderRegistered => "Mountain registered an SCM provider and emitted sky://scm/register", [];
-
-	MountainSCMGroupRegisterSkipped => "Mountain skipped SCM resource-group registration because group_id is missing", [];
-
-	MountainSCMUpdateGroupFailed => "Mountain could not update an SCM resource group while registering it", [];
-
-	MountainSCMGroupRegistered => "Mountain registered an SCM resource group and emitted sky://scm/registerGroup", [];
-
-	MountainSCMUnregisterSkipped => "Mountain skipped SCM provider unregistration because handle and scmID are missing", [];
-
-	MountainSCMDisposeFailed => "Mountain could not dispose source control while unregistering an SCM provider", [];
-
-	MountainSCMProviderUnregistered => "Mountain unregistered an SCM provider and emitted sky://scm/unregister", [];
 
 	MountainCommandProgress => "Mountain native command progress trace: {command} {stage}", [("command", String), ("itemHandle", String), ("stage", String), ("viewID", String)];
 
@@ -284,13 +264,15 @@ Define_Message_Catalog! {
 }
 
 /// Stable NLS key for one diagnostic code.
-pub fn Diagnostic_NLS_Key(Code: &str) -> String { format!("diagnostic.{Code}") }
+pub fn Diagnostic_NLS_Key(Code:&str) -> String { format!("diagnostic.{Code}") }
 
-fn Template_Contains(Template: &str, Name: &str) -> bool {
+fn Template_Contains(Template:&str, Name:&str) -> bool {
 	Template.contains(&format!("{{{Name}}}"))
 }
 
-fn Convert_Severity(Severity: crate::ErrorTaxonomy::Severity) -> super::Severity {
+fn Convert_Severity(
+	Severity:crate::ErrorTaxonomy::Severity,
+) -> super::Severity {
 	match Severity {
 		crate::ErrorTaxonomy::Severity::Debug => super::Severity::Debug,
 
@@ -302,9 +284,12 @@ fn Convert_Severity(Severity: crate::ErrorTaxonomy::Severity) -> super::Severity
 	}
 }
 
-fn Telemetry_For(Code: &'static str, Severity: super::Severity) -> Telemetry_Projection {
+fn Telemetry_For(
+	Code:&'static str,
+	Severity:super::Severity,
+) -> Telemetry_Projection {
 	Telemetry_Projection {
-		Event: match Severity {
+		Event:match Severity {
 			super::Severity::Warn | super::Severity::Error => {
 				crate::ErrorTaxonomy::TELEMETRY_ERROR_EVENT
 			},
@@ -312,21 +297,21 @@ fn Telemetry_For(Code: &'static str, Severity: super::Severity) -> Telemetry_Pro
 			_ => "",
 		},
 
-		Tag: Code,
+		Tag:Code,
 
-		Tag_Property: "error_tag",
+		Tag_Property:"error_tag",
 
-		Message_Property: "error_message",
+		Message_Property:"error_message",
 	}
 }
 
-fn Log_For(Code: &'static str, Severity: super::Severity) -> Log_Projection {
+fn Log_For(Code:&'static str, Severity:super::Severity) -> Log_Projection {
 	Log_Projection {
-		Event: Code,
+		Event:Code,
 
-		Level: Severity,
+		Level:Severity,
 
-		Tag: crate::ErrorTaxonomy::Log_Tag(Code),
+		Tag:crate::ErrorTaxonomy::Log_Tag(Code),
 	}
 }
 
@@ -342,31 +327,33 @@ pub fn Diagnostic_Rows() -> Vec<Row> {
 			let Fields = Each
 				.Fields
 				.iter()
-				.map(|Field| Field_Definition {
-					Required: Template_Contains(Each.Template, Field.Name),
+				.map(|Field| {
+					Field_Definition {
+						Required:Template_Contains(Each.Template, Field.Name),
 
-					..*Field
+						..*Field
+					}
 				})
 				.collect();
 
 			Row {
-				Code: Text,
+				Code:Text,
 
-				Variant: Each.Variant,
+				Variant:Each.Variant,
 
-				Family: Family::Diagnostic,
+				Family:Family::Diagnostic,
 
 				Severity,
 
-				Default_Template: Each.Template,
+				Default_Template:Each.Template,
 
 				Fields,
 
-				NLS_Key: Diagnostic_NLS_Key(Text),
+				NLS_Key:Diagnostic_NLS_Key(Text),
 
-				Telemetry: Telemetry_For(Text, Severity),
+				Telemetry:Telemetry_For(Text, Severity),
 
-				Log: Log_For(Text, Severity),
+				Log:Log_For(Text, Severity),
 			}
 		})
 		.collect()
@@ -381,35 +368,38 @@ pub fn Error_Rows() -> Vec<Row> {
 
 			let Fields = crate::ErrorTaxonomy::Field_Names(Entry)
 				.into_iter()
-				.map(|Name| Field_Definition {
-					Name,
+				.map(|Name| {
+					Field_Definition {
+						Name,
 
-					Kind: Field_Kind::String,
+						Kind:Field_Kind::String,
 
-					Required: crate::ErrorTaxonomy::Field_Required(
-						Entry.Message, Name,
-					),
+						Required:crate::ErrorTaxonomy::Field_Required(
+							Entry.Message,
+							Name,
+						),
+					}
 				})
 				.collect();
 
 			Row {
-				Code: Entry.Code,
+				Code:Entry.Code,
 
-				Variant: Entry.Variant,
+				Variant:Entry.Variant,
 
-				Family: Family::Error,
+				Family:Family::Error,
 
 				Severity,
 
-				Default_Template: Entry.Message,
+				Default_Template:Entry.Message,
 
 				Fields,
 
-				NLS_Key: crate::ErrorTaxonomy::NLS_Key(Entry.Code),
+				NLS_Key:crate::ErrorTaxonomy::NLS_Key(Entry.Code),
 
-				Telemetry: Telemetry_For(Entry.Code, Severity),
+				Telemetry:Telemetry_For(Entry.Code, Severity),
 
-				Log: Log_For(Entry.Code, Severity),
+				Log:Log_For(Entry.Code, Severity),
 			}
 		})
 		.collect()
@@ -425,25 +415,24 @@ pub fn Rows() -> Vec<Row> {
 }
 
 /// Find one catalog row by stable code.
-pub fn Find(Code: &str) -> Option<Row> {
+pub fn Find(Code:&str) -> Option<Row> {
 	Rows().into_iter().find(|Row| Row.Code == Code)
 }
 
 /// Render one code's default template with `{Placeholder}` values; an unknown
 /// code renders as the code itself.
-pub fn Render(Code: &str, Values: &[(&str, &str)]) -> String {
+pub fn Render(Code:&str, Values:&[(&str, &str)]) -> String {
 	match Find(Code) {
-		Some(Row) => crate::ErrorTaxonomy::Render_Template(
-			Row.Default_Template,
-			Values,
-		),
+		Some(Row) => {
+			crate::ErrorTaxonomy::Render_Template(Row.Default_Template, Values)
+		},
 
 		None => Code.to_string(),
 	}
 }
 
 /// Render one diagnostic code's default template.
-pub fn Render_Diagnostic(Code: super::Code, Values: &[(&str, &str)]) -> String {
+pub fn Render_Diagnostic(Code:super::Code, Values:&[(&str, &str)]) -> String {
 	Code.Render_Default(Values)
 }
 
@@ -486,11 +475,8 @@ impl super::Code {
 	}
 
 	/// Render this diagnostic code's default template.
-	pub fn Render_Default(self, Values: &[(&str, &str)]) -> String {
-		crate::ErrorTaxonomy::Render_Template(
-			self.Default_Template(),
-			Values,
-		)
+	pub fn Render_Default(self, Values:&[(&str, &str)]) -> String {
+		crate::ErrorTaxonomy::Render_Template(self.Default_Template(), Values)
 	}
 }
 
@@ -647,9 +633,7 @@ export function ProjectDiagnosticLog(Code: string): MessageLogProjection | undef
 
 #[cfg(test)]
 mod Test {
-	use super::*;
-
-	use super::super::Code;
+	use super::{super::Code, *};
 
 	#[test]
 	fn Catalog_Covers_Every_Diagnostic_And_Error_Code_Exactly_Once() {
@@ -703,10 +687,9 @@ mod Test {
 			assert!(!Keys.contains(&Row.NLS_Key), "duplicate {}", Row.NLS_Key);
 
 			match Row.Family {
-				Family::Diagnostic => assert_eq!(
-					Row.NLS_Key,
-					format!("diagnostic.{}", Row.Code)
-				),
+				Family::Diagnostic => {
+					assert_eq!(Row.NLS_Key, format!("diagnostic.{}", Row.Code))
+				},
 
 				Family::Error => {
 					assert_eq!(Row.NLS_Key, format!("error.{}", Row.Code))
@@ -739,10 +722,9 @@ mod Test {
 			for Field in &Row.Fields {
 				assert!(
 					Field.Required
-						== Row.Default_Template.contains(&format!(
-							"{{{}}}",
-							Field.Name
-						)),
+						== Row
+							.Default_Template
+							.contains(&format!("{{{}}}", Field.Name)),
 					"{} required mismatch for {}",
 					Row.Code,
 					Field.Name
@@ -762,10 +744,7 @@ mod Test {
 		);
 
 		assert_eq!(
-			Render(
-				"common.filesystem.not-found",
-				&[("Path", "/tmp/a")]
-			),
+			Render("common.filesystem.not-found", &[("Path", "/tmp/a")]),
 			"Resource not found: /tmp/a"
 		);
 
@@ -820,10 +799,7 @@ mod Test {
 
 		assert_eq!(Error.Log.Tag, "common");
 
-		assert_eq!(
-			Code::MountainSkyEmitDeliveryFailed.Log().Tag,
-			"sky-emit"
-		);
+		assert_eq!(Code::MountainSkyEmitDeliveryFailed.Log().Tag, "sky-emit");
 	}
 
 	#[test]

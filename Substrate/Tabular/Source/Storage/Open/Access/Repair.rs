@@ -50,7 +50,7 @@ pub fn Fn(Store:&Path) -> Result<bool, String> {
 					Set.insert(Key.clone());
 				}
 
-				let mut Handle = Write_Db::Struct { Inner, Key:Key.clone() };
+				let mut Handle = Write_Db { Inner, Key:Key.clone() };
 
 				let Outcome = Handle.check_integrity();
 

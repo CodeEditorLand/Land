@@ -21,11 +21,7 @@ impl Broker {
 	/// Creates an empty broker at generation `0`.
 	pub const fn New() -> Self {
 		Self {
-			State:Mutex::new(State {
-				Entries:BTreeMap::new(),
-
-				Generation:0,
-			}),
+			State:Mutex::new(State { Entries:BTreeMap::new(), Generation:0 }),
 		}
 	}
 
@@ -35,13 +31,7 @@ impl Broker {
 	}
 
 	/// Validates the family, key and owner before a write.
-	fn Validate(
-		Family:&str,
-
-		Key:&Key,
-
-		Owner:&str,
-	) -> Result<(), Refusal> {
+	fn Validate(Family:&str, Key:&Key, Owner:&str) -> Result<(), Refusal> {
 		if Family.trim().is_empty() {
 			return Err(Refusal::Invalid(
 				Family,
@@ -213,10 +203,7 @@ impl Broker {
 
 	/// Returns the registration under `(Family, Key)`.
 	pub fn Get(&self, Family:&str, Key:&Key) -> Option<Entry> {
-		self.Lock()
-			.Entries
-			.get(&(Family.to_string(), Key.clone()))
-			.cloned()
+		self.Lock().Entries.get(&(Family.to_string(), Key.clone())).cloned()
 	}
 
 	/// Returns the owner of `(Family, Key)`.
@@ -229,9 +216,7 @@ impl Broker {
 
 	/// Reports whether `(Family, Key)` is registered.
 	pub fn Contains(&self, Family:&str, Key:&Key) -> bool {
-		self.Lock()
-			.Entries
-			.contains_key(&(Family.to_string(), Key.clone()))
+		self.Lock().Entries.contains_key(&(Family.to_string(), Key.clone()))
 	}
 
 	/// Returns every registration of `Family` in ascending key order.
@@ -276,9 +261,4 @@ use std::{
 	sync::{Mutex, MutexGuard},
 };
 
-use super::{
-	Entry::Entry,
-	Key::Key,
-	Outcome::Outcome,
-	Refusal::Refusal,
-};
+use super::{Entry::Entry, Key::Key, Outcome::Outcome, Refusal::Refusal};

@@ -18,8 +18,8 @@
 //!   `provider.registration.not-owner`, `provider.registration.unknown`,
 //!   `provider.registration.invalid`, `provider.registration.key-kind`).
 //! - `Broker`: `Register` refuses any existing key with `Duplicate` (including
-//!   the same owner); `Replace` updates an existing key only for the same
-//!   owner and refuses a different owner with `Duplicate`; `Unregister` is the
+//!   the same owner); `Replace` updates an existing key only for the same owner
+//!   and refuses a different owner with `Duplicate`; `Unregister` is the
 //!   owner-checked removal (`Unknown` when absent, `Not_Owner` when another
 //!   owner holds the key); `Release` removes a key for the owning state
 //!   teardown without an owner check. `Get`, `Owner`, `Contains`, `Entries`,
@@ -33,8 +33,8 @@
 //!   payload. The owning state map keeps the payload keyed by the same key.
 //! - The family table that declares each product family's key kind is
 //!   `Common::Provider::Registration`; this module is domain-neutral.
-//! - Entries leave only through `Unregister`, `Release` or `Clear`; there is
-//!   no time-based expiry.
+//! - Entries leave only through `Unregister`, `Release` or `Clear`; there is no
+//!   time-based expiry.
 
 pub mod Broker;
 

@@ -4,19 +4,15 @@
 //!
 //! - `Enum` is the closed response set: `Bytes`, `Written`, `Metadata`,
 //!   `Entries`, `Matches`, `Exists` and `Canonical`.
-//! - Every successful `Request` maps to exactly one response variant:
-//!   `Read` -> `Bytes`, `Write`/`Atomic_Replace`/`Create_Directory`/`Delete`/
-//!   `Rename`/`Copy` -> `Written`, `Stat` -> `Metadata`, `Read_Directory` ->
-//!   `Entries`, `Glob` -> `Matches`, `Exists` -> `Exists`, `Canonical` ->
-//!   `Canonical`.
+//! - Every successful `Request` maps to exactly one response variant: `Read` ->
+//!   `Bytes`, `Write`/`Atomic_Replace`/`Create_Directory`/`Delete`/
+//!   `Rename`/`Copy` -> `Written`, `Stat`/`Link_Stat` -> `Metadata`,
+//!   `Read_Directory` -> `Entries`, `Glob` -> `Matches`, `Exists` -> `Exists`,
+//!   `Canonical` -> `Canonical`.
 //!
 //! ## Limits
 //!
 //! - No streaming response; every payload is materialized in memory.
-
-use std::path::PathBuf;
-
-use super::{Entry, Metadata};
 
 /// One typed file-operation response.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -42,3 +38,7 @@ pub enum Enum {
 	/// The canonical path.
 	Canonical(PathBuf),
 }
+
+use std::path::PathBuf;
+
+use super::{Entry, Metadata};
