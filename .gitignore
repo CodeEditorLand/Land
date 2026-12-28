@@ -4,6 +4,7 @@
 
 # Build output
 /Target/
+/built/
 .turbo/
 .ruff_cache/
 .build/logs/integration-tests/

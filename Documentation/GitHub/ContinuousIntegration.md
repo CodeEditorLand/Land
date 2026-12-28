@@ -158,14 +158,12 @@ aggregate `Validate` step (and `--Strict` when enabled), then `Gate`, then the
 cleanliness guard. Specific gates run before the aggregates so a stale artifact
 fails with its exact regeneration command instead of a summary line.
 
-`Maintain Validate` runs every registered validator in order: `profiles`,
-`golden`, `defines`, `tauri-config`, `dto-contracts`, `runtime-ts`, `fact-keys`,
-`facts`, `knowledge-dce`, `shared-framework`, `bundle-dce`, `derivations`,
-`provenance`, `tauri-surface`, `tauri-scripts`, `tauri-global-api`,
-`tauri-patch-boundary`, `build-config`, `nls`, `coverage-matrix`,
-`service-graph` and `oxc-facade`. The `facts` validator is the read-only
-fact-snapshot freshness gate; it never writes facts and never invokes the
-regeneration prelude. `oxc-facade` is the shared OXC Syntactic facade guard.
+`Maintain Validate` runs every validator registered in
+`crate::Registry::Validators()` (`Element/Maintain/Configuration/Source/Registry.rs`)
+in registry order; `Validate::Registry::All()` projects that single table, so
+this document does not keep a second name list. The `facts` validator is the
+read-only fact-snapshot freshness gate; it never writes facts and never invokes
+the regeneration prelude. `oxc-facade` is the shared OXC Syntactic facade guard.
 
 `bundle-dce` skips cleanly without a built bundle. `nls` reports an info skip
 when no compiled Rest bundle exists, so the standalone `Tools NLS` command is
