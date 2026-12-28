@@ -360,7 +360,7 @@ fn Store_Writes_Reads_Heals_Prunes_And_Clears() {
 	let Temps:Vec<PathBuf> = std::fs::read_dir(&Records)
 		.expect("records directory")
 		.flatten()
-		.flat_map(|Entry| {
+		.flat_map(|Entry| -> Vec<PathBuf> {
 			std::fs::read_dir(Entry.path())
 				.map(|Each| Each.flatten().map(|One| One.path()).collect())
 				.unwrap_or_default()
@@ -579,9 +579,7 @@ fn Stats_Render_The_Diagnostic_Line_And_Version_Is_Stamped() {
 
 	assert_eq!(Stamped, Version::Fn("collector/2", "pkg/1.2.3"));
 
-	assert!(
-		Stamped.ends_with(":unknown") || Stamped.rsplit(':').next().is_some()
-	);
+	assert_eq!(Stamped.split('|').count(), 3);
 }
 
 #[test]
@@ -681,9 +679,9 @@ fn Configuration_Resolve_Reads_Gate_And_Overrides() {
 		// SAFETY: restore the exact value this test observed.
 		unsafe {
 			match Value {
-				Some(Value) => std::env::set_var(Name, Value),
+				Some(Value) => std::env::set_var(*Name, Value),
 
-				None => std::env::remove_var(Name),
+				None => std::env::remove_var(*Name),
 			}
 		}
 	}
