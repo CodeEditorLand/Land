@@ -4,8 +4,9 @@
 //!
 //! - Every table MUST be a `const TableDefinition<'static, &'static str,
 //!   &'static [u8]>`; names are compile-time constants.
-//! - Values MUST be canonical JSON bytes; keys MUST be the semantic identity
-//!   string.
+//! - Keys MUST be the semantic identity string. Family tables hold canonical
+//!   JSON bytes; `Derived` tables hold the versioned compact binary row of
+//!   `LibraryStore::Derived::Codec`, never JSON.
 //! - Adding or renaming a table MUST be treated as a migration of the stored
 //!   format.
 //! - `Metadata_For::Fn` MUST build the per-projection metadata key.
@@ -17,6 +18,8 @@
 //! - No runtime table construction and no second value encoding.
 
 pub mod Contract;
+
+pub mod Derived;
 
 pub mod Foundation;
 

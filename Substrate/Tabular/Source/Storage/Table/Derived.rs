@@ -1,0 +1,24 @@
+//! # Tabular::Storage::Table::Derived: the typed derived-knowledge tables
+//!
+//! ## Contract
+//!
+//! - Each child `Const` MUST be a `TableDefinition<'static, &'static str,
+//!   &'static [u8]>`; the key is the row's semantic identity and the value is
+//!   the versioned compact binary row owned by `LibraryStore::Derived`.
+//! - Values MUST NOT be JSON: the only encoder and decoder is
+//!   `LibraryStore::Derived::Codec`.
+//!
+//! ## Limits
+//!
+//! - Definitions only; the row codec, validation, metadata and BTreeMap views
+//!   live in `LibraryStore::Derived`.
+
+pub mod ConfigurationModel;
+
+pub mod CrossLanguage;
+
+pub mod DecisionPolicy;
+
+pub mod MainThreadProtocol;
+
+pub mod StateAuthority;

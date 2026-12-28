@@ -200,9 +200,29 @@ fn Fn() {
 		(S2Sequence, Tabular::Storage::Table::S2::Cell::S2Sequence::Const),
 		(S2Flow, Tabular::Storage::Table::S2::Cell::S2Flow::Const),
 		(S2Link, Tabular::Storage::Table::S2::Cell::S2Link::Const),
+		(
+			DerivedDecisionPolicy,
+			Tabular::Storage::Table::Derived::DecisionPolicy::Const
+		),
+		(
+			DerivedStateAuthority,
+			Tabular::Storage::Table::Derived::StateAuthority::Const
+		),
+		(
+			DerivedCrossLanguage,
+			Tabular::Storage::Table::Derived::CrossLanguage::Const
+		),
+		(
+			DerivedMainThreadProtocol,
+			Tabular::Storage::Table::Derived::MainThreadProtocol::Const
+		),
+		(
+			DerivedConfigurationModel,
+			Tabular::Storage::Table::Derived::ConfigurationModel::Const
+		),
 	];
 
-	assert_eq!(Tables.len(), 106);
+	assert_eq!(Tables.len(), 111);
 
 	let mut Seen = BTreeSet::new();
 
