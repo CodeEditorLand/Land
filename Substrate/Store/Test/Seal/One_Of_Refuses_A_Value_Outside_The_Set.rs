@@ -6,17 +6,12 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		Operational::Seal::One_Of::Fn(
 			"rule",
-
 			"R",
-
 			"kind",
-
 			"Not",
-
 			&["Not", "All"]
 		)
 		.is_ok()
@@ -25,17 +20,12 @@ fn Fn() {
 	assert_eq!(
 		Operational::Seal::One_Of::Fn(
 			"rule",
-
 			"R",
-
 			"kind",
-
 			"Maybe",
-
 			&["Not", "All"],
 		)
 		.expect_err("an unknown value refuses"),
-
 		"rule `R` has unknown kind `Maybe`"
 	);
 }

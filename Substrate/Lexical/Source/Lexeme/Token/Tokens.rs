@@ -2,7 +2,6 @@
 
 /// Splits a PascalCase name into lowercase tokens.
 pub fn Fn(Name:&str) -> Vec<String> {
-
 	let mut Out:Vec<String> = Vec::new();
 
 	let mut Current = String::new();

@@ -6,7 +6,6 @@ pub fn Fn(
 
 	Commands:&[Command::Type],
 ) -> Vec<Surface::Type> {
-
 	let mut Out:Vec<Surface::Type> = Vec::new();
 
 	let Plane = String::from("Route");
@@ -16,9 +15,7 @@ pub fn Fn(
 	for Each in Routes {
 		let Command = S!(Let_Some(
 			Commands.iter().find(|One| One.ID == Each.Command),
-
 			Command,
-
 			{
 				continue;
 			}

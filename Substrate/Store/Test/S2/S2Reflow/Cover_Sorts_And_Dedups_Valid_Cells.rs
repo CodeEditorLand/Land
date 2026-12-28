@@ -6,18 +6,13 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Spatial::Cell::Region::Cover::Fn(&[
 			String::from(Root),
-
 			String::from(Child),
-
 			String::from(Root),
-
 			String::from("zz"),
 		]),
-
 		"0c00000000000000,1000000000000000"
 	);
 }

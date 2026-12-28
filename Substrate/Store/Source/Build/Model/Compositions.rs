@@ -8,7 +8,6 @@ pub fn Fn(
 
 	Rows:&[crate::Contract::Composition::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| vec![Each.ID.clone(), Each.Capabilities.join(", ")])
@@ -16,13 +15,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Compositions",
-
 		Revision,
-
 		&["ID", "Capabilities"],
-
 		&Table,
 	)
 }

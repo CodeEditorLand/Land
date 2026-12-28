@@ -2,7 +2,6 @@
 
 /// The store row for one pure proposal, starting at `Proposed`.
 pub fn Fn(Each:&Composite::Structure::Proposal::Proposal::Struct) -> Type {
-
 	Type {
 		ID:Each.ID.clone(),
 

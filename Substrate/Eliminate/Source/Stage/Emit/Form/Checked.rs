@@ -15,7 +15,6 @@ pub fn Fn(
 
 	Producer:&str,
 ) -> Result::Type<String> {
-
 	super::Transform::Fn(At, Text, Some(Validate), Producer)
 }
 

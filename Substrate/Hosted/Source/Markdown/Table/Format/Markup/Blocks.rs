@@ -10,7 +10,6 @@
 
 /// The text with every `<table>` block re-rendered.
 pub(in crate::Markdown::Table::Format) fn Fn(Text:&str) -> String {
-
 	let mut Out = crate::Text::Builder::Struct::New();
 
 	let mut At = 0usize;

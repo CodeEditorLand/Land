@@ -2,7 +2,6 @@
 
 /// Every table the build-script emitters read together, loaded once.
 pub struct Struct {
-
 	pub Rails:Vec<crate::Flow::Rail::Type>,
 
 	pub Subscriptions:Vec<crate::Projection::Subscription::Type>,

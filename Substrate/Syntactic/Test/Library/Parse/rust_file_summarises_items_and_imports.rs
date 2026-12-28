@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Summary = Syntactic::Rust::Fn::Fn(
 		r#"
 use std::fmt;

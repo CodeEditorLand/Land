@@ -16,7 +16,6 @@
 
 /// One requirement of the store, declared with its gate.
 pub struct Spec {
-
 	pub ID:&'static str,
 
 	pub Subject:&'static str,

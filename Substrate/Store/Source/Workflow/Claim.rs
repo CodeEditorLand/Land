@@ -27,7 +27,6 @@ pub mod SCHEMA;
 /// One subscription.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Type {
-
 	pub Schema:String,
 
 	/// The Element that needs it.
@@ -46,7 +45,5 @@ pub struct Type {
 use std::path::Path;
 
 use redb::ReadableDatabase;
-
 use serde::{Deserialize, Serialize};
-
 use Tabular::Storage::Table;

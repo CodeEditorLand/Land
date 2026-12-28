@@ -68,7 +68,6 @@ pub mod Log;
 /// Severity levels in increasing order of importance.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Severity {
-
 	Debug,
 
 	Info,
@@ -79,7 +78,6 @@ pub enum Severity {
 }
 
 impl Severity {
-
 	/// Canonical lowercase severity word used in JSON and the text prefix.
 	pub fn As_Str(self) -> &'static str {
 		match self {
@@ -192,7 +190,6 @@ Define_Diagnostic_Codes! {
 /// event.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Correlation {
-
 	pub SessionID:Option<String>,
 
 	pub RunID:Option<String>,
@@ -203,7 +200,6 @@ pub struct Correlation {
 /// Bounds applied by one registry.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Limits {
-
 	pub Code:usize,
 
 	pub Recent:usize,
@@ -218,7 +214,6 @@ pub struct Limits {
 }
 
 impl Default for Limits {
-
 	fn default() -> Self {
 		Limits {
 			Code:MAXIMUM_DIAGNOSTIC_CODE,
@@ -239,7 +234,6 @@ impl Default for Limits {
 /// One normalized diagnostic event.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Record {
-
 	pub TimestampMillis:u64,
 
 	pub Severity:Severity,
@@ -256,7 +250,6 @@ pub struct Record {
 /// Defensive snapshot of one registry.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Snapshot {
-
 	pub Total:u64,
 
 	pub Dropped:u64,
@@ -270,7 +263,6 @@ pub struct Snapshot {
 
 /// Bounded diagnostic recorder with ambient correlation.
 pub struct Registry {
-
 	Total:u64,
 
 	Dropped:u64,
@@ -285,7 +277,6 @@ pub struct Registry {
 }
 
 impl Registry {
-
 	/// Create an empty registry with the default bounds.
 	pub const fn New() -> Self {
 		Registry {
@@ -432,7 +423,6 @@ impl Registry {
 
 /// Render one record as a single-line canonical JSON object.
 pub fn Render_JSON(Record:&Record) -> String {
-
 	let mut Out = String::from("{\"timestampMillis\":");
 
 	Out.push_str(&Record.TimestampMillis.to_string());
@@ -480,12 +470,9 @@ pub fn Render_JSON(Record:&Record) -> String {
 
 /// Render one record as a human-readable `[SEVERITY] code "message" ...` line.
 pub fn Render_Text(Record:&Record) -> String {
-
 	let mut Parts:Vec<String> = vec![
 		format!("[{}]", Record.Severity.As_Str().to_uppercase()),
-
 		Record.Code.As_Str().to_string(),
-
 		Quote(&Record.Message),
 	];
 
@@ -515,7 +502,6 @@ pub fn Render_Text(Record:&Record) -> String {
 static GLOBAL:Mutex<Registry> = Mutex::new(Registry::New());
 
 fn Lock() -> MutexGuard<'static, Registry> {
-
 	match GLOBAL.lock() {
 		Ok(Guard) => Guard,
 
@@ -525,7 +511,6 @@ fn Lock() -> MutexGuard<'static, Registry> {
 
 /// Record one event in the process-global registry.
 pub fn Record(Code:Code, Message:&str, Fields:&[(&str, &str)]) -> Record {
-
 	Lock().Record(Code, Message, Fields)
 }
 
@@ -536,7 +521,6 @@ pub fn With_Correlation<Result>(
 
 	Action:impl FnOnce(&mut Registry) -> Result,
 ) -> Result {
-
 	Lock().With_Correlation(Correlation, Action)
 }
 
@@ -547,7 +531,6 @@ pub fn Read() -> Snapshot { Lock().Read() }
 pub fn Reset() { Lock().Reset(); }
 
 fn Bound_Text(Value:&str, Maximum:usize) -> String {
-
 	Value.chars().take(Maximum).collect()
 }
 
@@ -556,7 +539,6 @@ fn Normalize_Identifier(
 
 	Maximum:usize,
 ) -> Option<String> {
-
 	let Text = Value.as_deref()?;
 
 	let Bounded = Bound_Text(Text, Maximum);
@@ -571,7 +553,6 @@ fn Merge_Correlation(
 
 	Maximum:usize,
 ) -> Correlation {
-
 	Correlation {
 		SessionID:Normalize_Identifier(&Explicit.SessionID, Maximum)
 			.or_else(|| Normalize_Identifier(&Ambient.SessionID, Maximum)),
@@ -589,7 +570,6 @@ fn Normalize_Fields(
 
 	Limits:Limits,
 ) -> Vec<(String, String)> {
-
 	let mut Normalized:Vec<(String, String)> = Vec::new();
 
 	for (Raw_Key, Raw_Value) in Fields {
@@ -598,19 +578,16 @@ fn Normalize_Fields(
 		}
 
 		if Raw_Key.is_empty()
-
 			|| *Raw_Key == "__proto__"
 			|| *Raw_Key == "constructor"
 			|| *Raw_Key == "prototype"
 			|| Normalized.iter().any(|(Key, _)| Key.as_str() == *Raw_Key)
-
 		{
 			continue;
 		}
 
 		Normalized.push((
 			Bound_Text(Raw_Key, Limits.FieldText),
-
 			Bound_Text(Raw_Value, Limits.FieldText),
 		));
 	}
@@ -621,7 +598,6 @@ fn Normalize_Fields(
 }
 
 fn Push_Correlation_JSON(Out:&mut String, Key:&str, Value:&Option<String>) {
-
 	if let Some(Text) = Value {
 		Out.push(',');
 
@@ -634,7 +610,6 @@ fn Push_Correlation_JSON(Out:&mut String, Key:&str, Value:&Option<String>) {
 }
 
 fn Quote(Value:&str) -> String {
-
 	let mut Out = String::with_capacity(Value.len() + 2);
 
 	Out.push('"');
@@ -688,55 +663,46 @@ mod Test {
 
 		assert_eq!(
 			Code::BridgeDiagnosticDeliveryFailed.Default_Severity(),
-
 			Severity::Warn
 		);
 
 		assert_eq!(
 			Code::BridgeHandlerFailed.Default_Severity(),
-
 			Severity::Error
 		);
 
 		assert_eq!(
 			Code::MistMalformedReplySuppressed.Default_Severity(),
-
 			Severity::Info
 		);
 
 		assert_eq!(
 			Code::BridgeServiceCallFailed.Default_Severity(),
-
 			Severity::Warn
 		);
 
 		assert_eq!(
 			Code::ProgressResolveServiceFailed.Default_Severity(),
-
 			Severity::Warn
 		);
 
 		assert_eq!(
 			Code::ProgressWithProgressFailed.Default_Severity(),
-
 			Severity::Error
 		);
 
 		assert_eq!(
 			Code::ProgressReportPendingFailed.Default_Severity(),
-
 			Severity::Warn
 		);
 
 		assert_eq!(
 			Code::ProgressReportUpdateFailed.Default_Severity(),
-
 			Severity::Warn
 		);
 
 		assert_eq!(
 			Code::ProgressNotifyCancelFailed.Default_Severity(),
-
 			Severity::Warn
 		);
 
@@ -744,19 +710,16 @@ mod Test {
 
 		assert_eq!(
 			Code::MountainSkyEmitDelivered.Default_Severity(),
-
 			Severity::Debug
 		);
 
 		assert_eq!(
 			Code::MountainSkyEmitDeliveryFailed.Default_Severity(),
-
 			Severity::Warn
 		);
 
 		assert_eq!(
 			Code::MountainCommandTreeViewRevealFailed.Default_Severity(),
-
 			Severity::Error
 		);
 
@@ -791,9 +754,7 @@ mod Test {
 
 			let Alias_Line = if 7
 				+ Entry.TypeScript_Alias.chars().count()
-
 				+ Quoted.chars().count()
-
 				> 80
 			{
 				format!("\t{}:\n\t\t{},", Entry.TypeScript_Alias, Quoted)
@@ -805,7 +766,6 @@ mod Test {
 
 			assert!(Checked_In.contains(&format!(
 				"Severity: {:?},",
-
 				Entry.Severity.As_Str()
 			)));
 		}
@@ -824,9 +784,7 @@ mod Test {
 		for Index in 0..5 {
 			Registry.Record(
 				Code::MistMalformedReply,
-
 				&format!("event {}", Index),
-
 				&[("method", "getThing")],
 			);
 		}
@@ -847,7 +805,6 @@ mod Test {
 
 		assert_eq!(
 			Snapshot.Counters,
-
 			vec![(Code::MistMalformedReply, 5), (Code::MistRequestTimeout, 2)]
 		);
 
@@ -893,7 +850,6 @@ mod Test {
 
 					RequestID:Some("request-9".into()),
 				},
-
 				|Registry| {
 					Registry.Record(Code::MistRequestTimeout, "inner", &[]);
 				},
@@ -954,7 +910,6 @@ mod Test {
 
 			Fields:vec![
 				("method".into(), "getThing".into()),
-
 				("id".into(), "7".into()),
 			],
 		};
@@ -965,13 +920,11 @@ mod Test {
 
 		assert_eq!(
 			Json,
-
 			"{\"timestampMillis\":1234,\"severity\":\"warn\",\"code\":\"wind.mist.request-timeout\",\"message\":\"RPC timed out \\\"quoted\\\"\\nline\",\"sessionID\":\"session-1\",\"runID\":\"run-2\",\"fields\":{\"id\":\"7\",\"method\":\"getThing\"}}"
 		);
 
 		assert_eq!(
 			Render_Text(&Record),
-
 			"[WARN] wind.mist.request-timeout \"RPC timed out \\\"quoted\\\"\\nline\" sessionID=\"session-1\" runID=\"run-2\" id=\"7\" method=\"getThing\""
 		);
 
@@ -985,13 +938,11 @@ mod Test {
 
 		assert_eq!(
 			Render_JSON(&Bare),
-
 			"{\"timestampMillis\":1234,\"severity\":\"warn\",\"code\":\"wind.mist.request-timeout\",\"message\":\"RPC timed out \\\"quoted\\\"\\nline\",\"fields\":{}}"
 		);
 
 		assert_eq!(
 			Render_Text(&Bare),
-
 			"[WARN] wind.mist.request-timeout \"RPC timed out \\\"quoted\\\"\\nline\""
 		);
 	}
@@ -1003,22 +954,16 @@ mod Test {
 		let Fields = Normalize_Fields(
 			&[
 				("zeta", "123456"),
-
 				("alpha", "ok"),
-
 				("alpha", "duplicate"),
-
 				("beta", "third"),
-
 				("__proto__", "forbidden"),
 			],
-
 			Limits,
 		);
 
 		assert_eq!(
 			Fields,
-
 			vec![("alph".into(), "ok".into()), ("zeta".into(), "1234".into())]
 		);
 	}
@@ -1029,9 +974,7 @@ mod Test {
 
 		let Record = super::Record(
 			Code::BridgeHandlerFailed,
-
 			"handler threw",
-
 			&[("channel", "sky://a")],
 		);
 

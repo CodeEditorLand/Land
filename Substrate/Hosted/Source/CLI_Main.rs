@@ -25,7 +25,6 @@
 /// Expands the standard CLI `main` for the named `CLI` module.
 #[macro_export]
 macro_rules! CLI_Main {
-
 	($CLI:ident) => {
 		fn main() {
 			let Worker = std::thread::Builder::new()
@@ -58,7 +57,6 @@ macro_rules! CLI_Main {
 				Err(Cause) => {
 					let _ = $crate::Stdio::Stderr::Fn(::std::format_args!(
 						"Error: failed to start CLI thread: {}\n",
-
 						Cause
 					));
 

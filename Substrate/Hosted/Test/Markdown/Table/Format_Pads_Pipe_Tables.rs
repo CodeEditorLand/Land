@@ -8,12 +8,10 @@
 /// `Markdown::Table::Format::Fn` pads pipe tables to their column widths.
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Markdown::Table::Format::Fn(
 			"| ID | Name |\n|---|---|\n| `a` | long value |\n"
 		),
-
 		"| ID  | Name       |\n| --- | ---------- |\n| `a` | long value |\n"
 	);
 }

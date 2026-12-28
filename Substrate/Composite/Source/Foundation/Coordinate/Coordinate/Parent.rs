@@ -1,7 +1,6 @@
 //! # Composite::Foundation::Coordinate::Coordinate::Parent: Coordinate::Parent
 
 impl Coordinate {
-
 	/// The parent coordinate, or `None` for the root.
 	pub fn Parent(&self) -> Option<Self> {
 		if self.Segments.len() <= 1 {

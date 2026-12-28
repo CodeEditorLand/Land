@@ -30,7 +30,6 @@
 /// Declarative specification of one supervised child process.
 #[derive(Clone)]
 pub struct ChildSpecification {
-
 	/// Stable child identity: lease registry name, snapshot key and log
 	/// correlation prefix.
 	pub Name:String,
@@ -61,7 +60,6 @@ pub struct ChildSpecification {
 }
 
 impl ChildSpecification {
-
 	/// A specification for `Name` running `Command` with documented defaults.
 	pub fn New(
 		Name:impl Into<String>,
@@ -140,7 +138,6 @@ impl ChildSpecification {
 }
 
 impl std::fmt::Debug for ChildSpecification {
-
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter
 			.debug_struct("ChildSpecification")
@@ -159,5 +156,4 @@ impl std::fmt::Debug for ChildSpecification {
 use std::{sync::Arc, time::Duration};
 
 use super::{Event_Sink, Readiness_Probe, Restart_Policy};
-
 use crate::Platform::Process::Policy;

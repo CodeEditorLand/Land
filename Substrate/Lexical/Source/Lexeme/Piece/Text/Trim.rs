@@ -2,7 +2,6 @@
 
 /// Drop leading and trailing trivia from a piece slice.
 pub fn Fn(Pieces:&[Piece]) -> Vec<Piece> {
-
 	let mut Start = 0usize;
 
 	let mut End = Pieces.len();

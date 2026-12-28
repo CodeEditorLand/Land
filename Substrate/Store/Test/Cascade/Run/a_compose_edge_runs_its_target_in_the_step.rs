@@ -7,14 +7,12 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("compose");
 
 	Seed(&At);
 
 	Connection::Write(
 		&At,
-
 		&[Edge("C", "Tree::Derive", "Key::Collect", "Compose")],
 	)
 	.expect("write connection");
@@ -23,7 +21,6 @@ fn Fn() {
 
 	assert!(
 		!LibraryStore::Inventory::Key::Read(&At).expect("keys").is_empty(),
-
 		"the Compose target ran"
 	);
 

@@ -5,7 +5,6 @@
 /// family name, `Source` = `land`, `Definition` = the family message,
 /// `Status` = `Adopted`), sealed with `Digest_For`. Existing concepts win.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
 	let mut Out:Vec<Type> = Read(Store)?;
 
 	let Covered:Vec<String> =

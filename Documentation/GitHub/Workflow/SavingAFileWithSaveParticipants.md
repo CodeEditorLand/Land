@@ -282,7 +282,7 @@ The workspace save methods route through `MainContext` and
   [`Element/Mountain/Configuration/Source/Tile/Layer/Manual_Handle.rs`](../../../Element/Mountain/Configuration/Source/Tile/Layer/Manual_Handle.rs)
   (`VSCodeAPI/workspace/applyEdit` and `VSCodeAPI/workspace/saveAll`).
 
-| Extension API               | MainContext shape method                          | Relay wire method       | [Sky][Sky] 🌌 channel        |
+| Extension API               | MainContext shape method                          | Relay wire method       | [Sky][Sky] 🌌 channel       |
 | --------------------------- | ------------------------------------------------- | ----------------------- | --------------------------- |
 | `workspace.save(uri)`       | `MainThreadWorkspaceShape.$save`                  | `Workspace.Save`        | `sky://workspace/save`      |
 | `workspace.saveAs(uri)`     | `MainThreadWorkspaceShape.$save` (saveAs)         | `Workspace.SaveAs`      | `sky://workspace/saveAs`    |

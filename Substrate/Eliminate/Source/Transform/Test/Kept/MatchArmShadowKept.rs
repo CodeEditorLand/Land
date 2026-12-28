@@ -2,7 +2,6 @@
 
 #[test]
 fn MatchArmShadowKept() {
-
 	AssertUnchanged(
 		"fn f() { let X = 5; match opt() { Some(X) => g(X), None => {} } }",
 	);

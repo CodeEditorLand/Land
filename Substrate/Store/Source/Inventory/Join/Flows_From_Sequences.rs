@@ -6,7 +6,6 @@
 pub fn Fn(
 	Sequences:&[S2::Family::Sequence::Type],
 ) -> Vec<S2::Family::Flow::Type> {
-
 	let mut Out:Vec<S2::Family::Flow::Type> = Vec::new();
 
 	for Each in Sequences {

@@ -13,16 +13,12 @@
 
 /// Apply a validated step chain to one row.
 pub fn Fn(Row:&mut Row::Type, Steps:&[Step::Type]) -> Result<(), String> {
-
 	for Step in Steps {
 		if Step.Kind != Row.Kind {
 			return Err(format!(
 				"migration step `{}` for kind `{}` cannot transform a `{}` row",
-
 				Step.Change,
-
 				Step.Kind.Name(),
-
 				Row.Kind.Name()
 			));
 		}
@@ -34,5 +30,4 @@ pub fn Fn(Row:&mut Row::Type, Steps:&[Step::Type]) -> Result<(), String> {
 }
 
 use super::Step;
-
 use crate::Derived::Row;

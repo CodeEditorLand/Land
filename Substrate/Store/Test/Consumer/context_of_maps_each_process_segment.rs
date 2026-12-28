@@ -6,12 +6,10 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		LibraryStore::Projection::Consumer::Context_Of::Fn(
 			"vs/platform/x/node/y.ts"
 		),
-
 		"node"
 	);
 
@@ -19,7 +17,6 @@ fn Fn() {
 		LibraryStore::Projection::Consumer::Context_Of::Fn(
 			"vs/code/electron-main/main.ts"
 		),
-
 		"electron-main"
 	);
 
@@ -27,7 +24,6 @@ fn Fn() {
 		LibraryStore::Projection::Consumer::Context_Of::Fn(
 			"vs/code/electron-utility/sharedProcess/sharedProcessMain.ts"
 		),
-
 		"electron-utility"
 	);
 
@@ -35,7 +31,6 @@ fn Fn() {
 		LibraryStore::Projection::Consumer::Context_Of::Fn(
 			"vs/platform/browserView/electron-browser/x.ts"
 		),
-
 		"electron-browser"
 	);
 
@@ -43,7 +38,6 @@ fn Fn() {
 		LibraryStore::Projection::Consumer::Context_Of::Fn(
 			"vs/workbench/api/worker/extensionHostWorkerMain.ts"
 		),
-
 		"worker"
 	);
 
@@ -51,7 +45,6 @@ fn Fn() {
 		LibraryStore::Projection::Consumer::Context_Of::Fn(
 			"vs/workbench/contrib/foo/browser/x.ts"
 		),
-
 		"browser/common"
 	);
 }

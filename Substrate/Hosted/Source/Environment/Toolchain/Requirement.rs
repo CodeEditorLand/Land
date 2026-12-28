@@ -17,7 +17,6 @@
 /// One required tool version.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Requirement {
-
 	/// No version constraint.
 	Any,
 
@@ -32,7 +31,6 @@ pub enum Requirement {
 }
 
 impl Requirement {
-
 	/// Stable requirement text for diagnostics and Build Plan rows.
 	pub fn Text(self) -> &'static str {
 		match self {
@@ -81,7 +79,6 @@ impl Requirement {
 
 /// Trim and strip one leading `v` from version text.
 fn Normalize(Text:&str) -> String {
-
 	Text.trim().trim_start_matches('v').to_string()
 }
 

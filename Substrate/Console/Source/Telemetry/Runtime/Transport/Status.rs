@@ -11,7 +11,6 @@
 
 /// Whether an HTTP status line reports a successful (2xx) response.
 pub(super) fn Fn(Line:&str) -> bool {
-
 	let mut Parts = Line.split_whitespace();
 
 	if !Parts.next().unwrap_or("").starts_with("HTTP/") {

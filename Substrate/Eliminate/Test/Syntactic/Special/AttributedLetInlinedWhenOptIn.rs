@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		transform_with(
 			r#"fn f() {
@@ -16,7 +15,6 @@ fn Fn() {
 				..Options::Struct::Default()
 			}
 		),
-
 		norm("fn f() { g(5); }")
 	);
 }

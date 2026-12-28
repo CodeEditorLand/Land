@@ -4,7 +4,6 @@
 
 #[test]
 fn StructFieldsInlined() {
-
 	crate::Support::TransformSupport::AssertEliminates::Fn(
 		r#"fn make(n: u32) -> Point {
             let X = n * 2;

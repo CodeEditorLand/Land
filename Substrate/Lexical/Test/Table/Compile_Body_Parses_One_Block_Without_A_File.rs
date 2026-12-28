@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Parsed =
 		Compile::Body::Fn(&Pieces("atom A() = quote { a };")).expect("parses");
 
@@ -14,7 +13,6 @@ fn Fn() {
 }
 
 use proc_macro2::TokenStream;
-
 use Lexical::{
 	Lexeme::Render,
 	Pipeline::{Compile, Expand, Table},

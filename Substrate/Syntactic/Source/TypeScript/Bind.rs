@@ -27,7 +27,6 @@
 /// Returns a message when `Values` is not an object, the script does not
 /// parse, or one binding is not a serialisable JavaScript expression.
 pub fn Fn(Source:&str, Values:&serde_json::Value) -> Result<String, String> {
-
 	let Some(Object) = Values.as_object() else {
 		return Err(String::from("script bindings must be a JSON object"));
 	};
@@ -41,7 +40,6 @@ pub fn Fn(Source:&str, Values:&serde_json::Value) -> Result<String, String> {
 	if !Diagnostics.is_empty() {
 		return Err(format!(
 			"script does not parse: {}",
-
 			Diagnostics.join("; ")
 		));
 	}
@@ -73,7 +71,6 @@ pub fn Fn(Source:&str, Values:&serde_json::Value) -> Result<String, String> {
 
 /// AST visitor that swaps placeholder identifier expressions for JSON literals.
 struct Binder<'a> {
-
 	Allocator:&'a Allocator,
 
 	Values:&'a [(String, String)],
@@ -82,7 +79,6 @@ struct Binder<'a> {
 }
 
 impl<'a> VisitMut<'a> for Binder<'a> {
-
 	fn visit_expression(&mut self, It:&mut Expression<'a>) {
 		let Name = match &*It {
 			Expression::Identifier(Identifier) => {
@@ -104,7 +100,6 @@ impl<'a> VisitMut<'a> for Binder<'a> {
 				let Allocator = self.Allocator;
 
 				match Parse::Expression::Fn(Allocator, JSON, SourceType::mjs())
-
 				{
 					Ok(Value) => {
 						*It = Value;
@@ -118,7 +113,6 @@ impl<'a> VisitMut<'a> for Binder<'a> {
 
 						self.Error = Some(format!(
 							"value for `{Name}` is not a JavaScript expression: {}",
-
 							Messages.join("; ")
 						));
 					},
@@ -133,9 +127,7 @@ impl<'a> VisitMut<'a> for Binder<'a> {
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::ast::Expression;
-
 use oxc_span::SourceType;
 
 use crate::TypeScript::{

@@ -3,7 +3,6 @@
 /// Thread-safe registration table keyed by `(Family, Key)`.
 #[derive(Debug)]
 pub struct Broker {
-
 	/// Entries and generation under one lock.
 	State:Mutex<State>,
 }
@@ -11,7 +10,6 @@ pub struct Broker {
 /// Entries and generation protected by the broker lock.
 #[derive(Debug)]
 struct State {
-
 	/// Registrations in ascending `(Family, Key)` order.
 	Entries:BTreeMap<(String, Key), Entry>,
 
@@ -20,7 +18,6 @@ struct State {
 }
 
 impl Broker {
-
 	/// Creates an empty broker at generation `0`.
 	pub const fn New() -> Self {
 		Self {
@@ -38,9 +35,7 @@ impl Broker {
 		if Family.trim().is_empty() {
 			return Err(Refusal::Invalid(
 				Family,
-
 				&Key.As_Str(),
-
 				"family must not be empty",
 			));
 		}
@@ -48,9 +43,7 @@ impl Broker {
 		if Owner.trim().is_empty() {
 			return Err(Refusal::Invalid(
 				Family,
-
 				&Key.As_Str(),
-
 				"owner must not be empty",
 			));
 		}
@@ -58,9 +51,7 @@ impl Broker {
 		if !Key.Is_Valid() {
 			return Err(Refusal::Invalid(
 				Family,
-
 				&Key.As_Str(),
-
 				"key text must not be empty",
 			));
 		}
@@ -87,11 +78,8 @@ impl Broker {
 		if let Some(Existing) = Guard.Entries.get(&Slot) {
 			return Err(Refusal::Duplicate(
 				Family,
-
 				&Key,
-
 				&Existing.Owner,
-
 				Owner,
 			));
 		}
@@ -134,11 +122,8 @@ impl Broker {
 			if Existing.Owner != Owner {
 				return Err(Refusal::Duplicate(
 					Family,
-
 					&Key,
-
 					&Existing.Owner,
-
 					Owner,
 				));
 			}
@@ -199,11 +184,8 @@ impl Broker {
 		if Existing.Owner != Owner {
 			return Err(Refusal::Not_Owner(
 				Family,
-
 				Key,
-
 				&Existing.Owner,
-
 				Owner,
 			));
 		}
@@ -271,7 +253,6 @@ impl Broker {
 }
 
 impl Default for Broker {
-
 	fn default() -> Self { Self::New() }
 }
 

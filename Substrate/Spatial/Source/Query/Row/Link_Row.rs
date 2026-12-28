@@ -10,6 +10,5 @@
 
 /// One row linking to a target row by id.
 pub trait Trait {
-
 	fn Target(&self) -> &str;
 }

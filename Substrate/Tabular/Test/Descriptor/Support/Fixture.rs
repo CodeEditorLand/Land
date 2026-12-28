@@ -1,7 +1,6 @@
 //! # Tabular::Test::Descriptor::Support::Fixture
 
 pub fn Fn() -> Descriptor {
-
 	Descriptor {
 		Name:"Error",
 
@@ -44,7 +43,6 @@ pub fn Fn() -> Descriptor {
 use std::path::Path;
 
 use redb::TableHandle;
-
 use Tabular::Record::Descriptor::{
 	Key_Mode::Enum as Key_Mode,
 	Struct as Descriptor,

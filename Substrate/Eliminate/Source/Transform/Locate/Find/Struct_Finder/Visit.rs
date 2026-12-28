@@ -1,7 +1,6 @@
 //! # Eliminate::Transform::Locate::Find::Struct_Finder::Visit: walk a statement for one read
 
 impl<'a, 'ast> Visit<'ast> for Struct<'a> {
-
 	fn visit_expr(&mut self, Node:&'ast Expr) {
 		match self.Found {
 			Some(_) => return,
@@ -479,7 +478,6 @@ impl<'a, 'ast> Visit<'ast> for Struct<'a> {
 }
 
 impl<'a> Struct<'a> {
-
 	/// Visit a condition in evaluation order. A `let` pattern's own binding
 	/// shadows the rest of the chain, but its initialiser is still an outer
 	/// read. Returns true when the target became bound in the condition.
@@ -492,7 +490,6 @@ impl<'a> Struct<'a> {
 			},
 
 			syn::Expr::Binary(Binary)
-
 				if matches!(Binary.op, syn::BinOp::And(_)) =>
 			{
 				let Bound = self.visit_condition(&Binary.left);
@@ -518,7 +515,6 @@ impl<'a> Struct<'a> {
 }
 
 use proc_macro2::{Delimiter, Span, TokenStream, TokenTree};
-
 use syn::{
 	Expr,
 	Stmt,
@@ -529,5 +525,4 @@ use crate::Transform::{
 	Analyze::{Count, Live},
 	Decide::Paren,
 };
-
 use super::{super::Struct as Located, Struct};

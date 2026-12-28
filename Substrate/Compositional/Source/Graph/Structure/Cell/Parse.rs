@@ -1,7 +1,6 @@
 //! # Graph::Structure::Cell::Parse: Cell::Parse
 
 impl Cell {
-
 	/// Parse a cell from its canonical description.
 	pub fn Parse(Text:&str) -> Option<Self> {
 		let mut Lines = Text.lines();
@@ -23,9 +22,7 @@ impl Cell {
 				["port", Name, Direction, Kind] => {
 					Ports.push(Port::New(
 						Name,
-
 						Port_Direction::Parse(Direction)?,
-
 						Port_Kind::Parse(Kind)?,
 					));
 				},
@@ -51,7 +48,6 @@ impl Cell {
 }
 
 use super::Struct as Cell;
-
 use crate::Graph::{
 	Structure::{Attribute::Struct as Attribute, Port::Struct as Port},
 	Vocabulary::{

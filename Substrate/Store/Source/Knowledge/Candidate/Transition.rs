@@ -9,10 +9,8 @@ pub fn Fn(
 
 	Status:&str,
 ) -> Result<Type, String> {
-
 	S!(Guard(
 		["Proposed", "Admitted", "Refused", "Retired"].contains(&Status),
-
 		format!("unknown candidate status `{Status}`")
 	));
 

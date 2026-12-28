@@ -18,7 +18,6 @@ use std::sync::{Arc, atomic::AtomicBool};
 pub fn bounded<T>(
 	capacity:usize,
 ) -> (super::Port<T>, tokio::sync::mpsc::Receiver<T>) {
-
 	let capacity = capacity.clamp(1, tokio::sync::Semaphore::MAX_PERMITS);
 
 	let (sender, receiver) = tokio::sync::mpsc::channel(capacity);

@@ -8,7 +8,6 @@
 /// `File::Clear::Fn` empties an existing tree and creates a missing one.
 #[test]
 fn Fn() {
-
 	let Root = crate::Support::Root::Fn("HostedClear");
 
 	let At = Root.join("target");
@@ -24,9 +23,7 @@ fn Fn() {
 
 	assert_eq!(
 		std::fs::read_dir(&At).expect("list cleared").count(),
-
 		0,
-
 		"clear must remove the stale tree"
 	);
 

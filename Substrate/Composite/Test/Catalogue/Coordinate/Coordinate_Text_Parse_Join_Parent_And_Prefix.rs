@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root = Coordinate::Parse("");
 
 	assert!(Root.Is_Root());

@@ -23,7 +23,6 @@
 /// Snapshot of one coalescer's cumulative counters and current gauges.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Stats {
-
 	/// New keys admitted.
 	pub Accepted:u64,
 

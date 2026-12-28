@@ -2,10 +2,8 @@
 
 #[test]
 fn Fn() {
-
 	let Graph = Connective_Type::Fold(
 		vec![Node::Assembly("Cache".to_string())],
-
 		Vec::new(),
 	)
 	.expect("fold");
@@ -34,7 +32,6 @@ use Compositional::Graph::{
 		Port_Kind::Enum as Port_Kind,
 	},
 };
-
 use Operational::Activation::{
 	Activation,
 	Cue,

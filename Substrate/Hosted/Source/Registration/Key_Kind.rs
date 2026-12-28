@@ -3,7 +3,6 @@
 /// The kind of a registration key.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Key_Kind {
-
 	/// Numeric provider handle.
 	Handle,
 
@@ -15,7 +14,6 @@ pub enum Key_Kind {
 }
 
 impl Key_Kind {
-
 	/// Canonical lowercase word shared with the TypeScript adapter.
 	pub const fn As_Str(self) -> &'static str {
 		match self {
@@ -42,7 +40,6 @@ impl Key_Kind {
 }
 
 impl std::fmt::Display for Key_Kind {
-
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter.write_str(self.As_Str())
 	}

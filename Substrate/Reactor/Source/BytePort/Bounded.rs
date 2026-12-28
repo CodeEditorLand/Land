@@ -31,10 +31,8 @@ pub fn byte_bounded<T, F>(
 
 	cost:F,
 ) -> (BytePort<T>, BytePortReceiver<T>)
-
 where
 	F: Fn(&T) -> usize + Send + Sync + 'static, {
-
 	let capacity = capacity.clamp(1, Semaphore::MAX_PERMITS);
 
 	let max_bytes =
@@ -58,7 +56,6 @@ where
 
 			max_bytes,
 		},
-
 		BytePortReceiver { receiver, bytes, cost },
 	)
 }

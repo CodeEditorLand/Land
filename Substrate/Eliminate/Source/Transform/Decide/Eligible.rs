@@ -35,7 +35,6 @@
 /// One binding that passed every predicate and the statement that reads it.
 #[derive(Debug, Clone)]
 pub struct Struct {
-
 	/// The binding: its name, statement index and cloned initialiser.
 	pub Candidate:Candidate::Struct,
 

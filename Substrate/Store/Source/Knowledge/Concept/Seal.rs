@@ -7,7 +7,6 @@
 pub fn Fn(
 	Store:&std::path::Path,
 ) -> Result<crate::Build::Freeze::Type, String> {
-
 	let Rows = Read(Store)?;
 
 	let Value = serde_json::to_string(&Set_Digest::Fn(&Rows))

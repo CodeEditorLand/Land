@@ -10,10 +10,8 @@
 
 /// The text of one cell before rendering.
 pub(in crate::Render) fn Fn(Cell:&super::super::Cell::Enum) -> &str {
-
 	match Cell {
 		super::super::Cell::Enum::Auto(Text)
-
 		| super::super::Cell::Enum::Code(Text) => Text,
 	}
 }

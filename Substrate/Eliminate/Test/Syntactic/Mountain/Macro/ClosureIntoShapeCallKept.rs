@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_unchanged(
 		r#"fn f() {
             let F = |a, b| a + b;

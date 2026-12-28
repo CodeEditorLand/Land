@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Double.Apply(3), 6);
 
 	assert_eq!(Refuse.Apply(3), Err(String::from("refused 3")));

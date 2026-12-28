@@ -12,44 +12,31 @@ pub fn Fn<'a>(
 
 	Allocator:&'a Allocator,
 ) -> Declaration<'a> {
-
 	let Builder = AstBuilder::new(Allocator);
 
 	let Declarator = VariableDeclarator::new(
 		SPAN,
-
 		BindingPattern::new_binding_identifier(
 			SPAN,
-
 			Allocator.alloc_str(Name),
-
 			&Builder,
 		),
-
 		None,
-
 		Some(Value),
-
 		false,
-
 		&Builder,
 	);
 
 	Declaration::new_variable_declaration(
 		SPAN,
-
 		VariableDeclarationKind::Const,
-
 		[Declarator],
-
 		false,
-
 		&Builder,
 	)
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		BindingPattern,
@@ -60,5 +47,4 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_span::SPAN;

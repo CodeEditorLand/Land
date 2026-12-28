@@ -2,7 +2,6 @@
 
 /// Every key the source reads literally in the Land-owned namespaces.
 pub fn Fn(Root:&std::path::Path) -> Vec<String> {
-
 	let mut Out:bbtree::unsync::BBTreeSet<String> =
 		bbtree::unsync::BBTreeSet::new();
 

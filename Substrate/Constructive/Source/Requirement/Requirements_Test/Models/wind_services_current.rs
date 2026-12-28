@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
 	let Knowledge = Root.join("Target/Knowledge.redb");
@@ -15,16 +14,12 @@ fn Fn() {
 
 	assert_eq!(
 		B!(std::fs::read_to_string(&Root.join("Element/Wind/Model/Services.md")) |> Default),
-
 		Store::Build::Model::Services::Fn(
 			"Wind",
-
 			"working-tree",
-
 			&Store::Contract::Service::Read(&Knowledge)
 				.expect("reads services")
 		),
-
 		"Element/Wind/Model/Services.md is stale: re-run `Store project \
 		 <store> Wind Element/Wind`"
 	);

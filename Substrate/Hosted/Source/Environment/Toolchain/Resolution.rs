@@ -17,7 +17,6 @@
 /// Where a resolved executable came from.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Source {
-
 	/// An environment override variable named the path.
 	Override(&'static str),
 
@@ -29,7 +28,6 @@ pub enum Source {
 }
 
 impl Source {
-
 	/// Stable lowercase source word.
 	pub fn As_Str(self) -> &'static str {
 		match self {
@@ -45,7 +43,6 @@ impl Source {
 /// The outcome of one tool resolution.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Status {
-
 	/// The executable exists and the requirement is satisfied.
 	Present,
 
@@ -60,7 +57,6 @@ pub enum Status {
 }
 
 impl Status {
-
 	/// Stable lowercase status word.
 	pub fn As_Str(self) -> &'static str {
 		match self {
@@ -78,7 +74,6 @@ impl Status {
 /// One complete tool resolution.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Resolution {
-
 	/// The resolved tool.
 	pub Tool:Tool,
 
@@ -108,7 +103,6 @@ pub struct Resolution {
 }
 
 impl Resolution {
-
 	/// Whether the tool is present and satisfies its requirement.
 	pub fn Satisfied(&self) -> bool { self.Status == Status::Present }
 
@@ -124,17 +118,11 @@ impl Resolution {
 
 		format!(
 			"tool={} status={} source={} version={} required={} program={}",
-
 			self.Tool.As_Str(),
-
 			self.Status.As_Str(),
-
 			self.Source.As_Str(),
-
 			Version,
-
 			self.Required.Text(),
-
 			Program
 		)
 	}

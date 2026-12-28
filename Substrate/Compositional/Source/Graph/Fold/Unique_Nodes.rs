@@ -2,7 +2,6 @@
 
 /// A set of nodes, used by censuses and gates.
 pub fn Fn(Nodes:&[Node]) -> BBTreeSet<String> {
-
 	Nodes.iter().map(Node::Key).collect()
 }
 

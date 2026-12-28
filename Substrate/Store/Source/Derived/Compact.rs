@@ -17,11 +17,9 @@
 
 /// Compact the store file, reclaiming free pages.
 pub fn Fn(Store:&Path) -> Result<bool, String> {
-
 	if !Store.is_file() {
 		return Err(format!(
 			"store absent: `{}` - nothing to compact",
-
 			Store.display()
 		));
 	}

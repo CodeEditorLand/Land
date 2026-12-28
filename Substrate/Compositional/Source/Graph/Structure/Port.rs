@@ -3,7 +3,6 @@
 /// One port on a cell.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Struct {
-
 	/// The port name.
 	pub Name:String,
 

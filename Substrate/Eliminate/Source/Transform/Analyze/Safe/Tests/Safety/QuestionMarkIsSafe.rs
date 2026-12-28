@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(Fn::Fn(&ParseExpr("foo().map_err(|e| e)?"), 100));
 }
 

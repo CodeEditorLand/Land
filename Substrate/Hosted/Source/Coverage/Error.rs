@@ -17,7 +17,6 @@ pub mod Message;
 /// A coverage read or parse failure.
 #[derive(Debug)]
 pub enum Enum {
-
 	/// The file could not be read.
 	Read(String),
 

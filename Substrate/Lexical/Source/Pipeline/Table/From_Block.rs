@@ -2,7 +2,6 @@
 
 /// Compile one parsed block into a table.
 pub fn Fn(Block:Block) -> Result<Table, String> {
-
 	let Atom_List:Vec<Declaration> =
 		Block.Entry.iter().filter(|Each| Each.Is_Atom).cloned().collect();
 
@@ -17,9 +16,7 @@ pub fn Fn(Block:Block) -> Result<Table, String> {
 		if Atom_Seen.contains(&Key) {
 			return Err(format!(
 				"atom `{}` with {} parameters is declared more than once",
-
 				Each.Name,
-
 				Each.Parameter.len()
 			));
 		}
@@ -33,7 +30,6 @@ pub fn Fn(Block:Block) -> Result<Table, String> {
 		if Shape_Seen.contains(&Each.Name.as_str()) {
 			return Err(format!(
 				"shape `{}` is declared more than once",
-
 				Each.Name
 			));
 		}
@@ -51,7 +47,6 @@ pub fn Fn(Block:Block) -> Result<Table, String> {
 		let Body::Template(Template) = &Each.Body else {
 			return Err(format!(
 				"atom `{}` must be a `quote {{ ... }}` template",
-
 				Each.Name
 			));
 		};

@@ -25,7 +25,6 @@ use super::{Key, Limits};
 /// How long entries written through one manager live.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Retention {
-
 	/// Entries live until a cap or age evicts them.
 	Persistent,
 
@@ -36,7 +35,6 @@ pub enum Retention {
 /// Complete policy for one managed cache root.
 #[derive(Clone, Debug)]
 pub struct Struct {
-
 	/// Shared lock, temp grace and growth limits.
 	pub Limits:Limits,
 
@@ -48,12 +46,10 @@ pub struct Struct {
 }
 
 impl Default for Struct {
-
 	fn default() -> Self { Self::Persistent() }
 }
 
 impl Struct {
-
 	/// Persistent retention with default limits.
 	pub fn Persistent() -> Self {
 		Struct {

@@ -16,7 +16,6 @@
 /// How a descriptor's surface is declared or carried.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Mechanism {
-
 	/// A `vscode.d.ts` API method or member.
 	VSCodeAPI,
 
@@ -46,25 +45,16 @@ pub enum Mechanism {
 }
 
 impl Mechanism {
-
 	/// Every mechanism in declaration order.
 	pub const ALL:[Mechanism; 9] = [
 		Self::VSCodeAPI,
-
 		Self::ChannelCall,
-
 		Self::ChannelEvent,
-
 		Self::ExtHostRPC,
-
 		Self::Command,
-
 		Self::Contribution,
-
 		Self::EffectClaim,
-
 		Self::Descriptor,
-
 		Self::Unknown,
 	];
 

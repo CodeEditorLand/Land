@@ -9,7 +9,6 @@
 //! - Copies the name into an owned `String`.
 
 impl super::Struct {
-
 	/// Build a cue for one machine.
 	pub fn New(Name:&str, Machine:super::super::Machine::Enum) -> Self {
 		Self { Machine, Name:Name.to_string() }

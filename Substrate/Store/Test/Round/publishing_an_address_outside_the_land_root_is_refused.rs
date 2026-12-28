@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("outside");
 
 	let Beyond = Fixture::New("beyond");
@@ -18,20 +17,15 @@ fn Fn() {
 
 	let Fault = LibraryStore::Runtime::Publish::Fn(
 		&Fixture.Store(),
-
 		"Rest",
-
 		"Tree",
-
 		&Outside.display().to_string(),
-
 		"Server",
 	)
 	.unwrap_err();
 
 	assert!(
 		Fault.contains("outside the Land root"),
-
 		"expected a refusal naming the root, got: {Fault}"
 	);
 }

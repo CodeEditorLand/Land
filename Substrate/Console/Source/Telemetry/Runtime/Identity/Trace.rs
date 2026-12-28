@@ -2,7 +2,6 @@
 
 /// The process-wide trace id for one Console session.
 pub(in crate::Telemetry) fn Fn() -> &'static str {
-
 	TRACE.get_or_init(|| {
 		format!("{:032x}", ((Next() as u128) << 64) | (Next() as u128))
 	})

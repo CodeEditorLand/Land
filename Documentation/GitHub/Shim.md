@@ -216,22 +216,22 @@ between four outcomes:
 | IPC family / method                                 | Action      | Redirect To               | VS Code sees?            |
 | --------------------------------------------------- | ----------- | ------------------------- | ------------------------ |
 | `MountainIPCInvoke`                                 | SWALLOW     | [`Mountain`][Mountain] ⛰️ | No (forwarded unchanged) |
-| `$setStatusBarMessage` / `$disposeStatusBarMessage` | SWALLOW     | [`Wind`][Wind] 🍃          | No                       |
-| `statusbar:*`                                       | SWALLOW     | [`Wind`][Wind] 🍃          | No                       |
-| `$scm:` / `scm:`                                    | SWALLOW     | [`Cocoon`][Cocoon] 🦋      | No                       |
-| `configuration:*`                                   | SWALLOW     | [`Wind`][Wind] 🍃          | No                       |
+| `$setStatusBarMessage` / `$disposeStatusBarMessage` | SWALLOW     | [`Wind`][Wind] 🍃         | No                       |
+| `statusbar:*`                                       | SWALLOW     | [`Wind`][Wind] 🍃         | No                       |
+| `$scm:` / `scm:`                                    | SWALLOW     | [`Cocoon`][Cocoon] 🦋     | No                       |
+| `configuration:*`                                   | SWALLOW     | [`Wind`][Wind] 🍃         | No                       |
 | `dialog:*`, `showOpenDialog`, `showSaveDialog`      | SWALLOW     | [`Mountain`][Mountain] ⛰️ | No                       |
 | `file:*`                                            | SWALLOW     | [`Mountain`][Mountain] ⛰️ | No                       |
-| `keybinding:*`                                      | SWALLOW     | [`Wind`][Wind] 🍃          | No                       |
-| `notification:*`                                    | SWALLOW     | [`Wind`][Wind] 🍃          | No                       |
+| `keybinding:*`                                      | SWALLOW     | [`Wind`][Wind] 🍃         | No                       |
+| `notification:*`                                    | SWALLOW     | [`Wind`][Wind] 🍃         | No                       |
 | `output:*`, `sky:output`                            | SWALLOW     | [`Mountain`][Mountain] ⛰️ | No                       |
 | `product:*`                                         | SWALLOW     | [`Mountain`][Mountain] ⛰️ | No                       |
-| `quickInput:*`, `quickpick:*`                       | SWALLOW     | [`Wind`][Wind] 🍃          | No                       |
+| `quickInput:*`, `quickpick:*`                       | SWALLOW     | [`Wind`][Wind] 🍃         | No                       |
 | `search:*`                                          | SWALLOW     | [`Mountain`][Mountain] ⛰️ | No                       |
 | `telemetry:*`                                       | DISCARD     | `None`                    | No                       |
 | `terminal:*`                                        | SWALLOW     | [`Mountain`][Mountain] ⛰️ | No                       |
-| `theme:*`, `workbenchTheme:*`                       | SWALLOW     | [`Wind`][Wind] 🍃          | No                       |
-| `extensionGallery:*`, `extensionsGallery:*`         | SWALLOW     | [`Wind`][Wind] 🍃          | No                       |
+| `theme:*`, `workbenchTheme:*`                       | SWALLOW     | [`Wind`][Wind] 🍃         | No                       |
+| `extensionGallery:*`, `extensionsGallery:*`         | SWALLOW     | [`Wind`][Wind] 🍃         | No                       |
 | `workspace:find`                                    | SWALLOW     | [`Mountain`][Mountain] ⛰️ | No                       |
 | any unmatched method                                | PASSTHROUGH | `None`                    | Yes                      |
 
@@ -367,11 +367,11 @@ Each `Element` implements a different part of the `shim` system:
 
 | Element                   | Role                     | Key Files                                                                                                                                                                              |
 | ------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`Wind`][Wind] 🍃          | Coverage hub             | `Element/Wind/Source/Shim/`: `SwallowMap`, `RedirectBus`, `IPCInterceptor`, `EventInterceptor`, `NetworkProxy`, `AsyncProxy`, `QuickInputRedirect`, `ServiceRedirects`, `Gate`, `Type` |
-| [`Cocoon`][Cocoon] 🦋      | No shim-specific modules | Hosts the vanilla extension host in-process; the `vscode` API is stock                                                                                                                 |
+| [`Wind`][Wind] 🍃         | Coverage hub             | `Element/Wind/Source/Shim/`: `SwallowMap`, `RedirectBus`, `IPCInterceptor`, `EventInterceptor`, `NetworkProxy`, `AsyncProxy`, `QuickInputRedirect`, `ServiceRedirects`, `Gate`, `Type` |
+| [`Cocoon`][Cocoon] 🦋     | No shim-specific modules | Hosts the vanilla extension host in-process; the `vscode` API is stock                                                                                                                 |
 | [`Mountain`][Mountain] ⛰️ | Rust-side `SwallowMap`   | `Element/Mountain/Configuration/Source/Shim/` (`Gate`, `NativeBus`, `SwallowMap`), `IPC`-level routing and native dispatch                                                             |
-| [`Sky`][Sky] 🌌            | `UI` integration         | No shim-specific modules; receives events from [`Mountain`][Mountain] ⛰️ through `SkyBridge`                                                                                           |
-| [`Worker`][Worker] 🍩      | Service worker           | No shim-specific modules, not affected by engine hooks                                                                                                                                 |
+| [`Sky`][Sky] 🌌           | `UI` integration         | No shim-specific modules; receives events from [`Mountain`][Mountain] ⛰️ through `SkyBridge`                                                                                           |
+| [`Worker`][Worker] 🍩     | Service worker           | No shim-specific modules, not affected by engine hooks                                                                                                                                 |
 
 Elements not listed above ([`Air`][Air] 🪁, [`Cache`][Cache] 📦,
 [`Common`][Common] 🧑🏻‍🏭, [`Echo`][Echo] 📣, [`Exchange`][Exchange] 🔁,

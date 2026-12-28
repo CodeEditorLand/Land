@@ -16,7 +16,6 @@
 //! - A base directory that cannot be read is skipped.
 
 pub(in crate::DevLog) fn Fn() -> Option<String> {
-
 	for Base in Bases() {
 		if let Some(Found) = In(&Base) {
 			return Some(Found);
@@ -28,7 +27,6 @@ pub(in crate::DevLog) fn Fn() -> Option<String> {
 
 /// Scan one explicit app-data base directory for the Mountain entry.
 pub(crate) fn In(Base:&str) -> Option<String> {
-
 	let Entries = std::fs::read_dir(Base).ok()?;
 
 	let mut Names:Vec<String> = Entries
@@ -49,7 +47,6 @@ pub(crate) fn In(Base:&str) -> Option<String> {
 }
 
 fn Bases() -> Vec<String> {
-
 	let mut Out:Vec<String> = Vec::new();
 
 	#[cfg(target_os = "macos")]

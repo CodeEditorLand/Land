@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Empty = Sample();
 
 	Empty.Schema.clear();
@@ -51,7 +50,6 @@ fn Fn() {
 
 	assert!(
 		Newline_Source.Check().is_err(),
-
 		"newline in source must be refused"
 	);
 

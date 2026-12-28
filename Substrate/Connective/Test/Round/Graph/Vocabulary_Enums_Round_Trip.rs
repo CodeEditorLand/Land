@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	for Each in Edge::All() {
 		assert_eq!(Edge::Parse(Each.Name()), Some(Each));
 	}
@@ -31,7 +30,6 @@ use Compositional::Graph::{
 		Port_Kind::Enum as Port_Kind,
 	},
 };
-
 use Operational::Activation::{
 	Activation,
 	Cue,

@@ -7,7 +7,6 @@
 
 /// The requirement records for this declaration.
 pub fn Fn() -> Vec<Requirement::Type> {
-
 	B!(
 		Spec
 			|> Iterate

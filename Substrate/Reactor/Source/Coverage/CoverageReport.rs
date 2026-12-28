@@ -17,7 +17,6 @@
 /// A coverage summary: per-route totals and the missing methods.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct CoverageReport {
-
 	/// Per-route totals.
 	pub counts:RouteCounts,
 
@@ -26,7 +25,6 @@ pub struct CoverageReport {
 }
 
 impl CoverageReport {
-
 	/// Build a report from counts and missing method names.
 	pub fn new(counts:RouteCounts, missing:Vec<String>) -> Self {
 		Self { counts, missing }

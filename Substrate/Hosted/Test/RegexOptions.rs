@@ -17,7 +17,6 @@ use Hosted::Regex::Compile::{Options, With_Options};
 
 #[test]
 pub fn Fn() {
-
 	let Default = Options::Struct::default();
 
 	assert_eq!(Default, Options::Struct::New(false, false, false));

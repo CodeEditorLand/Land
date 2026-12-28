@@ -2,10 +2,8 @@
 
 #[test]
 fn Fn() {
-
 	assert_eliminates(
 		"fn f() { let X = &foo; bar(X); }",
-
 		"fn f() { bar(&foo); }",
 	);
 }

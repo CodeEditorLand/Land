@@ -2,10 +2,8 @@
 
 #[test]
 fn Fn() {
-
 	let First = Invocation::Struct::New(Activation::Struct::New(
 		Cue::Struct::New("build.cell", Machine::Enum::Build),
-
 		Guard::Struct::New("allowed", true),
 	));
 
@@ -22,7 +20,6 @@ fn Fn() {
 		}
 		.Next()
 		.Attempt,
-
 		u32::MAX
 	);
 }

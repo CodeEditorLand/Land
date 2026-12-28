@@ -13,7 +13,6 @@
 
 /// Raw 64-bit FNV-1a value of `Bytes`.
 pub fn Fn(Bytes:&[u8]) -> u64 {
-
 	let mut Hash:u64 = 0xCBF29CE484222325;
 
 	for Byte in Bytes {

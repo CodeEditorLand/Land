@@ -9,7 +9,6 @@ pub fn Fn<F:Fn(&Token) -> bool>(
 
 	Predicate:F,
 ) -> Option<usize> {
-
 	let mut Depth = 0usize;
 
 	let mut i = Start;

@@ -6,16 +6,13 @@
 
 #[test]
 fn Fn() {
-
 	let Why = Factory::Expand::WithProvider::Fn(
 		r#"fn f() -> bool {
 	T!(Bind("absent"))
 }
 "#,
 		&[],
-
 		"test.rs",
-
 		&Flags,
 	)
 	.expect_err("missing bind must refuse");

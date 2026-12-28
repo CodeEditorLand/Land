@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(!Fn::Fn(&ParseExpr("unsafe { *ptr }"), 100));
 }
 

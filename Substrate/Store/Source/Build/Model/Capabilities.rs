@@ -8,7 +8,6 @@ pub fn Fn(
 
 	Rows:&[crate::Contract::Capability::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -24,13 +23,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Capabilities",
-
 		Revision,
-
 		&["ID", "Provided_By", "Compiled", "Feature", "Tokens"],
-
 		&Table,
 	)
 }

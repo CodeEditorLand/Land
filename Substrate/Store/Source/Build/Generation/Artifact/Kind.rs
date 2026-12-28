@@ -2,7 +2,6 @@
 
 /// One artifact kind the generic machine drives.
 pub trait Trait {
-
 	/// The typed generator input (facts, ledgers, assembly records).
 	type Input;
 

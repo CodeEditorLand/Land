@@ -19,6 +19,5 @@ pub const Algorithm:&str = "Land.Derived.Digest/1";
 
 /// The canonical digest over encoded `(key, bytes)` rows.
 pub fn Rows(Encoded:&[(String, Vec<u8>)]) -> String {
-
 	Operational::Seal::Digest_Rows::Fn(Encoded.to_vec())
 }

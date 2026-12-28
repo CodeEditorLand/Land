@@ -15,7 +15,6 @@
 /// The answer an evaluation can give.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
-
 	/// The predicate accepts the method.
 	True,
 

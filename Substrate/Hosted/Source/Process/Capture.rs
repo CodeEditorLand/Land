@@ -20,7 +20,6 @@
 /// Bounded captured bytes plus the totals that explain truncation.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Capture {
-
 	/// Bytes kept, at most the configured limit.
 	pub Bytes:Vec<u8>,
 
@@ -32,7 +31,6 @@ pub struct Capture {
 }
 
 impl Capture {
-
 	/// An empty capture.
 	pub fn New() -> Self { Self::default() }
 

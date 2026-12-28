@@ -7,12 +7,10 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("last");
 
 	LibraryStore::Interface::Host::Declaration::Entry::Write(
 		&At,
-
 		&[LibraryStore::Interface::Host::Declaration::Entry::Type {
 			From:"a".to_string(),
 			Host:"Tauri".to_string(),
@@ -28,7 +26,6 @@ fn Fn() {
 
 	assert_eq!(
 		Fanout::Last::Fn(&At).expect("last fanout").Table,
-
 		vec!["Host_Entry"]
 	);
 

@@ -7,22 +7,14 @@
 
 #[test]
 fn Fn() {
-
 	let Dirty = Report::Record::Struct::New(
 		Word::Expanded,
-
 		"Shape\tName",
-
 		0,
-
 		"Here\nPath",
-
 		"There\tSite",
-
 		"Origin",
-
 		"in",
-
 		"out",
 	);
 
@@ -43,5 +35,4 @@ fn Fn() {
 }
 
 use Evidential::Record::Word::Enum::Enum as Word;
-
 use Factory::Report;

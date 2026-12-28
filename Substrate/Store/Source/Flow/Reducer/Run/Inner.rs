@@ -6,7 +6,6 @@
 
 /// Run one reducer id inside the shared transaction.
 pub(super) fn Fn(Store:&Path, ID:&str) -> Result<String, String> {
-
 	// A reducer is one transaction: every `Write_Rows` inside joins it and a
 	// failure (including a hook's) rolls the whole reducer back.
 	crate::Foundation::Family::Txn::Fn(Store, || {

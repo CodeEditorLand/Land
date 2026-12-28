@@ -1,7 +1,6 @@
 //! # Tabular::Storage::Open::Access::Write_Inner: Write_Inner
 
 pub(in crate::Storage::Open) fn Fn(Store:&Path) -> Result<Write_Db, String> {
-
 	let Key = Canonical(Store);
 
 	if Open_Set().lock().map(|Set| Set.contains(&Key)).unwrap_or(false) {

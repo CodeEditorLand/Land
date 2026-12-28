@@ -36,7 +36,6 @@ pub mod Eval;
 
 /// One derived value: the text, its input tables with digests, and the reducer.
 pub struct Value {
-
 	pub Text:String,
 
 	pub Inputs:Vec<(String, String)>,

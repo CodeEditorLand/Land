@@ -2,11 +2,9 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		Run("function F(): number {\n	return F();\n}\nconst Out = F();\n")
 			.is_none(),
-
 		"recursive call must not inline"
 	);
 }

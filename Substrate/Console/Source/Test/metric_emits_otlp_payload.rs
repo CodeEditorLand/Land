@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let _Guard = R!(Locked(Lock));
 
 	let Was = Enabled();
@@ -16,15 +15,10 @@ fn Fn() {
 
 	Metric_Gated(
 		"mountain.actor.settled",
-
 		"mountain",
-
 		3,
-
 		12.5,
-
 		&[("actor.kind", "install")],
-
 		true,
 	);
 
@@ -38,9 +32,7 @@ fn Fn() {
 
 	assert!(
 		Head.starts_with("POST /v1/metrics HTTP/1.1"),
-
 		"metric posts to the OTLP metrics path: {}",
-
 		Head.lines().next().unwrap_or("")
 	);
 
@@ -56,7 +48,6 @@ fn Fn() {
 
 	assert_eq!(
 		Metric["sum"]["dataPoints"][0]["attributes"][0]["value"]["stringValue"],
-
 		"install"
 	);
 
@@ -69,7 +60,6 @@ fn Fn() {
 			Each["key"] == "land.metric.count"
 				&& Each["value"]["intValue"] == "3"
 		}),
-
 		"the observation count travels as land.metric.count"
 	);
 
@@ -78,13 +68,11 @@ fn Fn() {
 			Each["key"] == "land.tier"
 				&& Each["value"]["stringValue"] == "mountain"
 		}),
-
 		"the tier travels as land.tier"
 	);
 
 	assert_eq!(
 		Payload["resourceMetrics"][0]["resource"]["attributes"][0]["value"]["stringValue"],
-
 		"land-editor-mountain"
 	);
 

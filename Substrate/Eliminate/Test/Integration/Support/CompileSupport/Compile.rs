@@ -9,7 +9,6 @@
 //! Set `SKIP_COMPILE=1` to bypass the compile step.
 
 pub fn Fn(Code:&str, Label:&str) {
-
 	if std::env::var("SKIP_COMPILE").as_deref() == Ok("1") {
 		return;
 	}
@@ -57,11 +56,8 @@ pub fn Fn(Code:&str, Label:&str) {
 			"transformed code did not compile for {} (scratch kept at \
 			 {}):\n\nSOURCE:\n{}\n\nSTDERR:\n{}",
 			Label,
-
 			Kept.display(),
-
 			Code,
-
 			String::from_utf8_lossy(&Out.stderr),
 		);
 	}

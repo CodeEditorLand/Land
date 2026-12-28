@@ -5,7 +5,6 @@
 /// needs the desktop shell. A profile with no features has no host; `Electron`
 /// has no destination yet; any other workbench is refused by name.
 pub fn Fn(Workbench:&str, Features:&[(String, bool)]) -> Result<Type, String> {
-
 	if Features.is_empty() {
 		return Err(String::from(
 			"profile declares no features: a bundler profile has no host",
@@ -22,9 +21,7 @@ pub fn Fn(Workbench:&str, Features:&[(String, bool)]) -> Result<Type, String> {
 
 			Required:vec![
 				String::from("CommandRelay"),
-
 				String::from("Window"),
-
 				String::from("DocumentService"),
 			],
 		}

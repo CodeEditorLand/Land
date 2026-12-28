@@ -32,7 +32,6 @@ pub mod Push;
 /// A bounded ring of captured records.
 #[derive(Debug, Clone)]
 pub struct Struct {
-
 	/// Maximum entries retained.
 	pub Capacity:usize,
 

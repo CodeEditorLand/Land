@@ -4,7 +4,6 @@
 /// there is one (a check running inside a reducer sees its uncommitted
 /// writes), else from a read-only snapshot.
 pub fn Fn(Store:&Path, Key:&str) -> Result<Option<Vec<u8>>, String> {
-
 	if Active.with(|Cell| Cell.borrow().is_some()) {
 		return Active.with(|Cell| {
 			let Borrow = Cell.borrow();

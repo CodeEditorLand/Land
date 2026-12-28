@@ -10,7 +10,6 @@
 //! - Test helper only.
 
 pub(super) fn Fn(Name:&str, Seed:u64) -> Type {
-
 	let mut Out = Type::Anonymous();
 
 	Out.Sender = Name.to_string();

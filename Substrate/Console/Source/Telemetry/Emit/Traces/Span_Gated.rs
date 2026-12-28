@@ -19,14 +19,12 @@ pub fn Fn(
 
 	Gate:bool,
 ) {
-
 	Pulse::Capture::Fn::Fn(
 		match Error {
 			None => Evidential::Record::Word::Enum::Enum::Pass,
 
 			Some(_) => Evidential::Record::Word::Enum::Enum::Fail,
 		},
-
 		&[Name, Tier],
 	);
 

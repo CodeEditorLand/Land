@@ -5,7 +5,6 @@
 //! - `Algebra<Shape, usize>::Fold` returns the shape's count.
 
 impl Algebra<Shape, usize> for Struct {
-
 	fn Fold(&self, Item:Shape) -> usize { Item.Count() }
 }
 

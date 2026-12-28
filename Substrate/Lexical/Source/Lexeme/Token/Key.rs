@@ -3,7 +3,6 @@
 /// The whole-name key: lowercase alphanumeric, `provide`/`prepare` prefix
 /// removed.
 pub fn Fn(Name:&str) -> String {
-
 	let Lower = Name.to_lowercase();
 
 	Lower

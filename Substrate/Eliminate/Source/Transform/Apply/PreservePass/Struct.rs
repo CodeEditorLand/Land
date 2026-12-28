@@ -2,7 +2,6 @@
 
 /// The visitor that stops at the first block with a usable binding.
 pub(super) struct Struct<'a> {
-
 	/// The options the eligibility decision reads.
 	pub(super) Options:&'a Options::Struct,
 

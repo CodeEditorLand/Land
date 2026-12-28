@@ -12,7 +12,6 @@
 /// Print one host adapter and its entries as JSON: the reader for the non-Rust
 /// Elements (Sky's build, scripts) that place artefacts from the contract.
 pub fn Fn(Arguments:&[String]) {
-
 	if Arguments.len() < 3 {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
@@ -32,11 +31,8 @@ pub fn Fn(Arguments:&[String]) {
 
 	let Entries = S!(Take_Ok(
 		crate::Interface::Host::Declaration::Entry::Read(Store),
-
 		Rows,
-
 		Why,
-
 		{
 			Compositional::Fatal!("store: {Why}", 1);
 		}

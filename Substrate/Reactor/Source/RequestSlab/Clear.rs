@@ -10,7 +10,6 @@
 //! - Keys issued before `clear` never become live again.
 
 impl<T> super::RequestSlab<T> {
-
 	/// Remove every value and invalidate every outstanding key.
 	pub fn clear(&mut self) { self.entries.clear(); }
 }

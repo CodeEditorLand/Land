@@ -35,7 +35,6 @@ pub mod Read;
 /// One compilation's parameters, as a value.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Struct {
-
 	/// The target triple the build was made for.
 	pub Target:String,
 

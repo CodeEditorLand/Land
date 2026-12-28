@@ -16,7 +16,6 @@ pub(in super::super::super) fn Fn(
 
 	Read:proc_macro2::Span,
 ) -> bool {
-
 	match Temporary::Fn(Initializer) && ContainsAwait::Fn(Use) {
 		true => return true,
 

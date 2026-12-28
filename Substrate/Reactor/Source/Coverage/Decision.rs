@@ -21,7 +21,6 @@
 /// The route chosen for one method.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Decision {
-
 	/// The in-process native implementation handles the method.
 	Native,
 
@@ -42,7 +41,6 @@ pub enum Decision {
 }
 
 impl Decision {
-
 	/// The default implementation id this route needs, if any.
 	pub fn required_implementation(&self) -> Option<&'static str> {
 		match self {

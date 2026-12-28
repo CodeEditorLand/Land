@@ -10,7 +10,6 @@
 pub(in crate::TypeScript::Machine) fn Fn(
 	Value:&Model::Value::Enum,
 ) -> Result<String, String> {
-
 	let Allocator = Allocator::default();
 
 	let Built = Build(Value, &Allocator)?;
@@ -30,9 +29,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::ast::Statement;
-
 use oxc_codegen::Context;
 
 use crate::TypeScript::{

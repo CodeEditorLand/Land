@@ -17,7 +17,6 @@ pub(in crate::Render) fn Fn(
 
 	Row:&serde_json::Value,
 ) -> super::super::Cell::Enum {
-
 	let mut Out = Hosted::Text::Builder::Struct::New();
 
 	let mut Code = false;
@@ -39,7 +38,6 @@ pub(in crate::Render) fn Fn(
 
 		if matches!(
 			Row.get(Field),
-
 			Some(serde_json::Value::Array(_))
 				| Some(serde_json::Value::Object(_))
 		) {

@@ -11,7 +11,6 @@ pub(in crate::Environment) fn Fn(
 
 	Raw:&str,
 ) -> Result<(), String> {
-
 	let Trimmed = Raw.trim();
 
 	if Trimmed.is_empty() || Trimmed.starts_with('#') {
@@ -30,7 +29,6 @@ pub(in crate::Environment) fn Fn(
 		None => {
 			return Err(format!(
 				"{}:{Line}: expected `key=value`",
-
 				At.display()
 			));
 		},
@@ -41,7 +39,6 @@ pub(in crate::Environment) fn Fn(
 	if !Valid_Key(Key) {
 		return Err(format!(
 			"{}:{Line}: `{Key}` is not a shell variable name",
-
 			At.display()
 		));
 	}
@@ -58,7 +55,6 @@ pub(in crate::Environment) fn Fn(
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::{

@@ -2,7 +2,6 @@
 
 /// The digest recorded for a family in `Metadata/<Family>/digest`, if any.
 pub fn Fn(Store:&Path, Name:&str) -> Result<Option<String>, String> {
-
 	let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
 
 	let Read = S!(Try(Inner.begin_read()))?;

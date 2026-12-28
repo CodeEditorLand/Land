@@ -35,7 +35,6 @@ pub mod Transition;
 /// One activation: a cue, its guard, its state and its reason.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The cue that selected the cell.
 	pub Cue:super::Cue::Struct,
 

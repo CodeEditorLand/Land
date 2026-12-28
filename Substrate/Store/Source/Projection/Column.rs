@@ -76,7 +76,6 @@ Family! {
 /// One index declaration folded from the columns' `Primary`/`Unique` flags.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Index {
-
 	pub Table:String,
 
 	pub Name:String,

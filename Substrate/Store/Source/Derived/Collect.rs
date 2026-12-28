@@ -19,7 +19,6 @@
 /// What one garbage collection removed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Outcome {
-
 	/// Number of orphan or stale metadata rows removed.
 	pub Metadata_Removed:usize,
 
@@ -29,11 +28,9 @@ pub struct Outcome {
 
 /// Remove orphan derived metadata and retired derived tables.
 pub fn Fn(Store:&Path) -> Result<Outcome, String> {
-
 	if !Store.is_file() {
 		return Err(format!(
 			"store absent: `{}` - nothing to collect",
-
 			Store.display()
 		));
 	}

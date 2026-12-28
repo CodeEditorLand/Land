@@ -17,7 +17,6 @@ mod Test {
 	fn Taxonomy_Module_Compiles_With_Generated_Consumers() {
 		assert_eq!(
 			Hosted::ErrorTaxonomy::Classify("common.no-such-code").Code,
-
 			Hosted::ErrorTaxonomy::UNKNOWN_CODE
 		);
 	}

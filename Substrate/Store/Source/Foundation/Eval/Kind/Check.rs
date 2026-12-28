@@ -11,7 +11,6 @@
 
 /// Evaluate a Check key.
 pub fn Fn(Store:&Path, ID:&str) -> Result<String, String> {
-
 	let mut Out = Hosted::Text::Builder::Struct::New();
 
 	match crate::Build::Check::Read(Store)?.iter().find(|Each| Each.ID == ID) {

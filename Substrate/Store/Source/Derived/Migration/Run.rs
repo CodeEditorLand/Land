@@ -14,7 +14,6 @@
 
 /// Persist every pending migration, in stable kind order.
 pub fn Fn(Store:&Path) -> Result<Vec<(String, bool)>, String> {
-
 	let mut Out:Vec<(String, bool)> = Vec::new();
 
 	if !Store.is_file() {
@@ -33,5 +32,4 @@ pub fn Fn(Store:&Path) -> Result<Vec<(String, bool)>, String> {
 use std::path::Path;
 
 use super::Apply;
-
 use crate::Derived::Kind;

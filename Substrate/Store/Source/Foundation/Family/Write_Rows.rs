@@ -24,7 +24,6 @@ pub fn Fn<T:Serialize>(
 
 	Event:bool,
 ) -> Result<usize, String> {
-
 	// Validate before opening the write transaction: a cross-table validation
 	// reads other tables, and redb refuses a second handle on the same file
 	// while one is open.
@@ -42,7 +41,6 @@ pub fn Fn<T:Serialize>(
 
 		S!(Guard(
 			Seen.insert(At.clone()),
-
 			format!(
 				"duplicate key `{At}`: a family table holds one row per key"
 			)
@@ -82,9 +80,7 @@ pub fn Fn<T:Serialize>(
 		Pending_Writes.with(|Cell| {
 			Cell.borrow_mut().push(format!(
 				"{Name}:{Count}\u{1}{}\u{1}{}",
-
 				Added.join("\u{2}"),
-
 				Removed.join("\u{2}")
 			));
 		});

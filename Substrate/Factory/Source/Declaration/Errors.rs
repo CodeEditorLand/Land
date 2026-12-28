@@ -12,7 +12,6 @@
 
 /// Every `Declare! { Error Name { Code: ..., Message: ..., ... } }` block.
 pub fn Fn(Source:&str) -> Result<Vec<super::ErrorDeclaration::Struct>, String> {
-
 	let mut Out:Vec<super::ErrorDeclaration::Struct> = Vec::new();
 
 	let mut Names:Vec<String> = Vec::new();
@@ -53,7 +52,6 @@ pub fn Fn(Source:&str) -> Result<Vec<super::ErrorDeclaration::Struct>, String> {
 		if Names.iter().any(|Each| Each == &Declaration.Name) {
 			return Err(format!(
 				"error `{}` is declared twice",
-
 				Declaration.Name
 			));
 		}

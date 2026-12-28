@@ -123,9 +123,8 @@ sequenceDiagram
     - **Action:** `process_cocoon_request` dispatches the request through
       `Track::SideCarRequest`.
     - The camelCase MainThread `$register*` wires are StockRenderer-owned
-      generated facts (`MainThreadOwnership::Rows`); the Track
-      language-feature effect constructor no longer builds registration
-      effects for them.
+      generated facts (`MainThreadOwnership::Rows`); the Track language-feature
+      effect constructor no longer builds registration effects for them.
     - The provider catalog derives the wire's provider kind from the generated
       Rest ownership rows, `Registration::Const` and the generated Water facts.
 

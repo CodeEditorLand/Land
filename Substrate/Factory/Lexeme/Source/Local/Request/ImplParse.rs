@@ -6,7 +6,6 @@
 //!   body.
 
 impl Parse for Struct {
-
 	fn parse(Input:ParseStream) -> syn::Result<Self> {
 		let Name:SynIdent = Input.parse()?;
 
@@ -24,7 +23,6 @@ impl Parse for Struct {
 }
 
 use proc_macro2::TokenStream as Stream;
-
 use syn::{
 	Ident as SynIdent,
 	Token,

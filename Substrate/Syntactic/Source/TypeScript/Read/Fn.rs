@@ -2,7 +2,6 @@
 
 /// Parse one TypeScript or JavaScript file.
 pub fn Fn(Text:&str) -> Result<Summary::Type::Struct, Fault> {
-
 	// `ts()` first: it reads `<T>value` as a type assertion. A file that fails
 	// there may be JSX, where `<T>` opens an element - so the second attempt is
 	// deliberate and named, not a fallback hidden in a loop.
@@ -21,9 +20,7 @@ pub fn Fn(Text:&str) -> Result<Summary::Type::Struct, Fault> {
 			if Second.diagnostics.has_errors() {
 				return Err(Fault::Parse(format!(
 					"{} diagnostic(s), first: {:?}",
-
 					Second.diagnostics.len(),
-
 					Second
 						.diagnostics
 						.iter()
@@ -40,9 +37,7 @@ pub fn Fn(Text:&str) -> Result<Summary::Type::Struct, Fault> {
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::ast::{Declaration, Statement};
-
 use oxc_span::SourceType as OxcSourceType;
 
 use crate::{

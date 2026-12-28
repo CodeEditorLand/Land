@@ -2,7 +2,6 @@
 
 #[test]
 fn DestructuredShadowKept() {
-
 	AssertUnchanged(
 		"fn f() { let X = 5; { let (X, Y) = pair(); g(X); h(Y); } }",
 	);

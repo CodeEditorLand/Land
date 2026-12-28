@@ -18,10 +18,8 @@
 
 /// Whether the expression must be parenthesised when it becomes an operand.
 pub fn Need(E:&Expr) -> bool {
-
 	matches!(
 		E,
-
 		Expr::Binary(_)
 			| Expr::Range(_)
 			| Expr::Closure(_)

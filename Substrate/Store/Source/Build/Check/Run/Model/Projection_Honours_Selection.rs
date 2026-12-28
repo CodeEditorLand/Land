@@ -12,7 +12,6 @@
 
 /// Projection receipts name their output digest.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every projection receipt names the output digest it measured: the id is
@@ -25,19 +24,14 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Each.ID
 			!= format!(
 				"project:{}",
-
 				Each.Output.chars().take(12).collect::<String>()
 			)
-
 			|| Each.Output.len() != 64
 		{
 			Out.push(One(
 				"Projection_Honours_Selection",
-
 				&Each.ID,
-
 				"Error",
-
 				"projection receipt id does not match its output digest",
 			));
 		}

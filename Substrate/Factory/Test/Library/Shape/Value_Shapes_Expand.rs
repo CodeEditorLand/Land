@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Text_Value = Expand_Only(
 		r#"fn f(V:&serde_json::Value) -> &str {
 	T!(Text_Value(V, "value"))
@@ -17,11 +16,9 @@ fn Fn() {
 	assert!(
 		Has(
 			&Text_Value,
-
 			"(V).as_str().or_else(|| (V).get(\"value\").\
 			 and_then(::serde_json::Value::as_str)).unwrap_or(\"\")"
 		),
-
 		"{Text_Value}"
 	);
 
@@ -32,11 +29,9 @@ fn Fn() {
 	assert!(
 		Has(
 			&Path_Value,
-
 			"(V).as_str().or_else(|| (V).get(\"path\").\
 			 and_then(::serde_json::Value::as_str)).unwrap_or(\"\")"
 		),
-
 		"{Path_Value}"
 	);
 
@@ -49,11 +44,9 @@ fn Fn() {
 	assert!(
 		Has(
 			&Text_Nested,
-
 			"(V).get(\"label\").and_then(|Each| Each.get(\"value\").or(Some(Each))).\
 			 and_then(::serde_json::Value::as_str).unwrap_or(\"\")"
 		),
-
 		"{Text_Nested}"
 	);
 
@@ -64,12 +57,10 @@ fn Fn() {
 	assert!(
 		Has(
 			&Bytes,
-
 			"(V).get(\"data\").and_then(::serde_json::Value::as_array).\
 			 map(|A| A.iter().filter_map(|B| B.as_u64().map(|N| N as u8)).collect()).\
 			 unwrap_or_default()"
 		),
-
 		"{Bytes}"
 	);
 

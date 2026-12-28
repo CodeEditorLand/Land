@@ -1,7 +1,6 @@
 //! # LibraryStore::Test::Derived::digest_compatibility: legacy metadata stays readable, tampering is refused
 
 fn Metadata_Value(Store:&std::path::Path, Key:&str) -> Option<Vec<u8>> {
-
 	let DB = redb::Database::open(Store).expect("opens");
 
 	let Read = DB.begin_read().expect("begins");
@@ -18,7 +17,6 @@ fn Metadata_Value(Store:&std::path::Path, Key:&str) -> Option<Vec<u8>> {
 }
 
 fn Put_Metadata(Store:&std::path::Path, Key:&str, Bytes:&[u8]) {
-
 	let DB = redb::Database::open(Store).expect("opens");
 
 	let Write = DB.begin_write().expect("begins");
@@ -26,11 +24,8 @@ fn Put_Metadata(Store:&std::path::Path, Key:&str, Bytes:&[u8]) {
 	{
 		let Metadata:redb::TableDefinition<
 			'static,
-
 			&'static str,
-
 			&'static [u8],
-
 		> = redb::TableDefinition::new("Metadata");
 
 		let mut Table = Write.open_table(Metadata).expect("opens");
@@ -42,7 +37,6 @@ fn Put_Metadata(Store:&std::path::Path, Key:&str, Bytes:&[u8]) {
 }
 
 fn Remove_Metadata(Store:&std::path::Path, Key:&str) {
-
 	let DB = redb::Database::open(Store).expect("opens");
 
 	let Write = DB.begin_write().expect("begins");
@@ -50,11 +44,8 @@ fn Remove_Metadata(Store:&std::path::Path, Key:&str) {
 	{
 		let Metadata:redb::TableDefinition<
 			'static,
-
 			&'static str,
-
 			&'static [u8],
-
 		> = redb::TableDefinition::new("Metadata");
 
 		let mut Table = Write.open_table(Metadata).expect("opens");
@@ -66,7 +57,6 @@ fn Remove_Metadata(Store:&std::path::Path, Key:&str) {
 }
 
 fn Put_Row(Store:&std::path::Path, Key:&str, Bytes:&[u8]) {
-
 	let DB = redb::Database::open(Store).expect("opens");
 
 	let Write = DB.begin_write().expect("begins");
@@ -86,7 +76,6 @@ fn Put_Row(Store:&std::path::Path, Key:&str, Bytes:&[u8]) {
 
 #[test]
 fn Fn() {
-
 	let Store = crate::Support::Shared::Scratch::Fn("derived-digest");
 
 	let Valid = Row::Type {
@@ -100,13 +89,11 @@ fn Fn() {
 
 				Value:Value::Enum::Text(String::from("CocoonToMain")),
 			},
-
 			Column::Type {
 				Name:String::from("ParameterShape"),
 
 				Value:Value::Enum::TextList(vec![String::from("id")]),
 			},
-
 			Column::Type {
 				Name:String::from("Event"),
 
@@ -123,7 +110,6 @@ fn Fn() {
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::Enum::MainThreadProtocol).expect("reads"),
-
 		vec![Valid.clone()]
 	);
 
@@ -145,16 +131,13 @@ fn Fn() {
 
 	Put_Metadata(
 		&Store,
-
 		"Metadata/derived/MainThreadProtocol",
-
 		&serde_json::to_vec(&Legacy).expect("encodes"),
 	);
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::Enum::MainThreadProtocol)
 			.expect("legacy metadata readable"),
-
 		vec![Valid.clone()]
 	);
 
@@ -166,9 +149,7 @@ fn Fn() {
 
 	Put_Metadata(
 		&Store,
-
 		"Metadata/derived/MainThreadProtocol",
-
 		&serde_json::to_vec(&Bad_Digest).expect("encodes"),
 	);
 
@@ -182,7 +163,6 @@ fn Fn() {
 			.expect("audits")
 			.iter()
 			.any(|Each| Each.contains("digest")),
-
 		"audit reports the digest mismatch"
 	);
 
@@ -195,9 +175,7 @@ fn Fn() {
 
 	Put_Metadata(
 		&Store,
-
 		"Metadata/derived/MainThreadProtocol",
-
 		&serde_json::to_vec(&Bad_Algorithm).expect("encodes"),
 	);
 
@@ -211,7 +189,6 @@ fn Fn() {
 			.expect("audits")
 			.iter()
 			.any(|Each| Each.contains("digest algorithm")),
-
 		"audit reports the unknown algorithm"
 	);
 
@@ -223,9 +200,7 @@ fn Fn() {
 
 	Put_Metadata(
 		&Store,
-
 		"Metadata/derived/MainThreadProtocol",
-
 		&serde_json::to_vec(&Bad_Count).expect("encodes"),
 	);
 
@@ -239,7 +214,6 @@ fn Fn() {
 			.expect("audits")
 			.iter()
 			.any(|Each| Each.contains("metadata rows")),
-
 		"audit reports the row-count mismatch"
 	);
 
@@ -260,7 +234,6 @@ fn Fn() {
 			.expect("audits")
 			.iter()
 			.any(|Each| Each.contains("does not decode")),
-
 		"audit reports the corrupted row"
 	);
 
@@ -281,7 +254,6 @@ fn Fn() {
 	assert_eq!(
 		Read::Fn(&Store, Kind::Enum::MainThreadProtocol)
 			.expect("reads after repair"),
-
 		vec![Valid]
 	);
 

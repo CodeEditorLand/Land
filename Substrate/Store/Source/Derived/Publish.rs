@@ -24,7 +24,6 @@
 
 /// Publish rows for every kind present, replacing each kind's table.
 pub fn Fn(Store:&Path, Rows:&[Row::Type]) -> Result<usize, String> {
-
 	let mut By_Kind:BBTreeMap<Kind::Enum, Vec<&Row::Type>> = BBTreeMap::new();
 
 	for Row in Rows {
@@ -42,7 +41,6 @@ pub(super) fn Write(
 
 	By_Kind:&BBTreeMap<Kind::Enum, Vec<&Row::Type>>,
 ) -> Result<usize, String> {
-
 	let mut Encoded_By_Kind:BBTreeMap<Kind::Enum, Vec<(String, Vec<u8>)>> =
 		BBTreeMap::new();
 
@@ -57,9 +55,7 @@ pub(super) fn Write(
 			if !Seen.insert(Row.Key.as_str()) {
 				return Err(format!(
 					"duplicate key `{}` in derived kind `{}`: a kind table holds one row per key",
-
 					Row.Key,
-
 					Kind.Name()
 				));
 			}
@@ -101,7 +97,6 @@ pub(super) fn Write(
 		let mut Provenance:BBTreeSet<&str> = BBTreeSet::new();
 
 		for Row in By_Kind.get(Kind).map(|Each| Each.as_slice()).unwrap_or(&[])
-
 		{
 			Provenance.insert(Row.Provenance.as_str());
 		}
@@ -156,7 +151,6 @@ pub(super) fn Write(
 use std::path::Path;
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use redb::ReadableTable;
 
 use super::{Codec, Digest, Kind, Row, Schema};

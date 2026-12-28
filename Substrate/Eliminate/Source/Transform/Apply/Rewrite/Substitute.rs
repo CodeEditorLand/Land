@@ -10,7 +10,6 @@ pub(super) fn Fn(
 
 	Type:Option<&syn::Type>,
 ) -> bool {
-
 	let mut Visitor = Substitutor::Struct {
 		InBorrowPosition:false,
 

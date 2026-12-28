@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let _Guard = R!(Locked(Lock));
 
 	Set(true);

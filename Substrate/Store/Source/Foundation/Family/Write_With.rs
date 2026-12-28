@@ -19,7 +19,6 @@ pub fn Fn<T>(
 
 	Write_Rows:fn(&Path, &[T]) -> Result<usize, String>,
 ) -> Result<usize, String> {
-
 	let Count = Write_Rows(Store, Row)?;
 
 	let Metadata = serde_json::json!({
@@ -33,9 +32,7 @@ pub fn Fn<T>(
 
 	Write_Metadata::Fn(
 		Store,
-
 		&Tabular::Storage::Table::Metadata_For::Fn(Projection),
-
 		&Metadata,
 	)?;
 

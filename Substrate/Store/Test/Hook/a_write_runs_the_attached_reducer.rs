@@ -6,14 +6,12 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("write");
 
 	Hook::Write(&At, &[Row("Store/HostEntry/Keys", 1)]).expect("write hook");
 
 	LibraryStore::Interface::Host::Declaration::Entry::Write(
 		&At,
-
 		&[LibraryStore::Interface::Host::Declaration::Entry::Type {
 			From:"a".to_string(),
 			Host:"Tauri".to_string(),
@@ -25,7 +23,6 @@ fn Fn() {
 
 	assert!(
 		!LibraryStore::Inventory::Key::Read(&At).expect("keys").is_empty(),
-
 		"the attached Key::Collect reducer ran"
 	);
 

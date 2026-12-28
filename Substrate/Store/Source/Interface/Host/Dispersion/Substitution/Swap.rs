@@ -4,7 +4,6 @@
 /// `Rollback`, a `~rollback` id suffix and a recomputed digest. The original
 /// row is untouched, so the swap stays reversible.
 pub fn Fn(One:&Type) -> Type {
-
 	let mut Out = Type {
 		Contract:One.Contract.clone(),
 

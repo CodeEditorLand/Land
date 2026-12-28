@@ -17,7 +17,6 @@ const MARKER:&str = "LAND_TESTSUPPORT_STDIO_CLOSED_PIPE";
 
 #[test]
 fn Fn() {
-
 	if std::env::var_os(MARKER).is_some() {
 		let Path = std::env::var_os("LAND_TESTSUPPORT_STDIO_MARKER")
 			.expect("marker path");
@@ -70,13 +69,11 @@ fn Fn() {
 
 	assert!(
 		Status.success(),
-
 		"closed-pipe child exited with {Status:?}; marker written: {Wrote}"
 	);
 
 	assert!(
 		Wrote,
-
 		"the child did not reach the end of its Stdio calls (a call panicked or aborted)"
 	);
 }

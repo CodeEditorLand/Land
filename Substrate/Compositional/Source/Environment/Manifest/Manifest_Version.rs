@@ -6,7 +6,6 @@
 /// it from the enclosing workspace root's `[workspace.package].version`,
 /// walking up from the current directory (the crate root in a build script).
 pub fn Fn(Manifest:&str) -> Result<String, String> {
-
 	let Value:toml::Value = toml::from_str(Manifest)
 		.map_err(|Why| format!("Cargo.toml does not parse: {Why}"))?;
 
@@ -14,9 +13,7 @@ pub fn Fn(Manifest:&str) -> Result<String, String> {
 		Some(toml::Value::String(Version)) => Ok(Version.clone()),
 
 		Some(toml::Value::Table(Table))
-
 			if Table.get("workspace").and_then(|Each| Each.as_bool())
-
 				== Some(true) =>
 		{
 			let Ok(Start) = std::env::current_dir() else {
@@ -31,7 +28,6 @@ pub fn Fn(Manifest:&str) -> Result<String, String> {
 			while let Some(At) = Cursor {
 				if let Ok(Text) =
 					std::fs::read_to_string(&At.join("Cargo.toml"))
-
 				{
 					if let Ok(Root) = toml::from_str::<toml::Value>(&Text) {
 						if let Some(Version) = Root
@@ -39,7 +35,6 @@ pub fn Fn(Manifest:&str) -> Result<String, String> {
 							.and_then(|Each| Each.get("package"))
 							.and_then(|Each| Each.get("version"))
 							.and_then(|Each| Each.as_str())
-
 						{
 							return Ok(Version.to_string());
 						}
@@ -62,7 +57,6 @@ pub fn Fn(Manifest:&str) -> Result<String, String> {
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::Build::Build::Struct as Build;

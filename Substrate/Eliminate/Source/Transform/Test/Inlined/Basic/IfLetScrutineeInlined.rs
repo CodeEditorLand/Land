@@ -2,7 +2,6 @@
 
 #[test]
 fn IfLetScrutineeInlined() {
-
 	AssertEliminates(
 		r#"fn f() {
 			let X = 5;

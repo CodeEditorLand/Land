@@ -9,7 +9,6 @@
 //! - Borrows the ring; no snapshot is made.
 
 impl<T> super::Ring<T> {
-
 	/// Iterate over retained values oldest-first.
 	pub fn iter(&self) -> impl Iterator<Item = &T> { self.entries.iter() }
 }

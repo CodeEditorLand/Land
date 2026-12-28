@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Store = crate::Support::Shared::Scratch::Fn("derived-roundtrip");
 
 	let Digest = "a".repeat(64);
@@ -19,19 +18,16 @@ fn Fn() {
 
 					Value:Value::Enum::Text(String::from("OperationClass")),
 				},
-
 				Column::Type {
 					Name:String::from("Key"),
 
 					Value:Value::Enum::Text(String::from("z.method")),
 				},
-
 				Column::Type {
 					Name:String::from("Value"),
 
 					Value:Value::Enum::Text(String::from("TimeoutMs=1")),
 				},
-
 				Column::Type {
 					Name:String::from("Reason"),
 
@@ -45,7 +41,6 @@ fn Fn() {
 
 			Source_Digest:Digest.clone(),
 		},
-
 		Row::Type {
 			Kind:Kind::Enum::DecisionPolicy,
 
@@ -57,13 +52,11 @@ fn Fn() {
 
 					Value:Value::Enum::Text(String::from("OperationClass")),
 				},
-
 				Column::Type {
 					Name:String::from("Key"),
 
 					Value:Value::Enum::Text(String::from("a.method")),
 				},
-
 				Column::Type {
 					Name:String::from("Value"),
 
@@ -71,7 +64,6 @@ fn Fn() {
 						"TimeoutMs=2;RetryMs=3",
 					)),
 				},
-
 				Column::Type {
 					Name:String::from("Reason"),
 
@@ -85,7 +77,6 @@ fn Fn() {
 
 			Source_Digest:String::new(),
 		},
-
 		Row::Type {
 			Kind:Kind::Enum::StateAuthority,
 
@@ -145,14 +136,12 @@ fn Fn() {
 			.iter()
 			.map(|Row| Row.Key.as_str())
 			.collect::<Vec<_>>(),
-
 		vec!["a.method", "z.method"]
 	);
 
 	assert_eq!(
 		View.Get(Kind::Enum::DecisionPolicy, "z.method")
 			.map(|Row| Row.Key.as_str()),
-
 		Some("z.method")
 	);
 

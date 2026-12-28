@@ -13,7 +13,6 @@
 
 /// Lists the direct children of `Dir`, sorted.
 pub fn Fn(Dir:&Path) -> Vec<PathBuf> {
-
 	let Ok(Items) = std::fs::read_dir(Dir) else {
 		return Vec::new();
 	};

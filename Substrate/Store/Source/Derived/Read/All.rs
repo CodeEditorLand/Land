@@ -12,7 +12,6 @@
 
 /// Read every derived kind, sorted by kind then key.
 pub fn Fn(Store:&Path) -> Result<Vec<Row::Type>, String> {
-
 	let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
 
 	let Read = Inner

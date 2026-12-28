@@ -1,7 +1,6 @@
 //! # Composite::Vocabulary::Version::Version::Compatible_With: Version::Compatible_With
 
 impl Version {
-
 	/// Whether this consumer version is compatible with `Provider`.
 	///
 	/// The major MUST match. A higher provider minor is compatible; an equal
@@ -21,5 +20,4 @@ impl Version {
 }
 
 use super::Struct as Version;
-
 use crate::Material::Provider::Provider::Struct as Provider;

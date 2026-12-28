@@ -2,10 +2,8 @@
 
 /// Methods treated as effect-free: read-only or allocating standard methods.
 pub(in crate::Transform::Analyze) fn Fn(Name:&str) -> bool {
-
 	matches!(
 		Name,
-
 		"to_string"
 			| "to_owned"
 			| "clone"

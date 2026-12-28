@@ -1,7 +1,6 @@
 //! # Eliminate::Transform::Apply::PreservePass::Locator::Visit: walk a file for the read
 
 impl<'a, 'ast> Visit<'ast> for Struct<'a> {
-
 	fn visit_block(&mut self, Block:&'ast syn::Block) {
 		for Stmt in &Block.stmts {
 			match self.Found {
@@ -22,5 +21,4 @@ impl<'a, 'ast> Visit<'ast> for Struct<'a> {
 use syn::visit::{self, Visit};
 
 use crate::Transform::Locate::Find;
-
 use super::Struct;

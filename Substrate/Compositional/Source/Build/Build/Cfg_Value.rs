@@ -1,7 +1,6 @@
 //! # Build::Build::Cfg_Value: Build::Cfg_Value
 
 impl Build {
-
 	/// Add one more enabled `Key="Value"` cfg pair, keeping earlier pairs of
 	/// the same key: several features may be enabled at once
 	/// (`cargo:rustc-cfg=feature="A"`, `cargo:rustc-cfg=feature="B"`), which

@@ -16,7 +16,6 @@
 pub fn Fn<T>(Legacy:Value, Expected:&T) -> Value
 where
 	T: Serialize + DeserializeOwned, {
-
 	let Parsed:T =
 		serde_json::from_value(Legacy).expect("legacy spelling deserializes");
 
@@ -28,7 +27,6 @@ where
 
 	assert_eq!(
 		Canonical, Expected_JSON,
-
 		"legacy spelling decoded to another value"
 	);
 
@@ -36,5 +34,4 @@ where
 }
 
 use serde::{Serialize, de::DeserializeOwned};
-
 use serde_json::Value;

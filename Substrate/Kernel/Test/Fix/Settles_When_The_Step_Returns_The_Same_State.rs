@@ -7,10 +7,8 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Fix(0u32, 5, |Current, _Pass| Ok::<u32, String>((*Current + 1).min(3))),
-
 		Ok((3, 4))
 	);
 }

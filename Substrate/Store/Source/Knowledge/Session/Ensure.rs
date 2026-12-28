@@ -12,10 +12,8 @@ pub fn Fn(
 
 	Selection:&str,
 ) -> Result<Type, String> {
-
 	if let Some(One) =
 		S!(Read(Store) |> Default).iter().find(|Each| Each.ID == ID)
-
 	{
 		return Ok(One.clone());
 	}

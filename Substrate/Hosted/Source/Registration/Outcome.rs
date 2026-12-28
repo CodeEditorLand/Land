@@ -3,7 +3,6 @@
 /// Result of an accepted registration.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Outcome {
-
 	/// The accepted registration.
 	pub Entry:Entry,
 

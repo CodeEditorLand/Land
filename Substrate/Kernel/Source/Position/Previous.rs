@@ -10,7 +10,6 @@
 //! - Checked subtraction.
 
 impl Struct {
-
 	/// The previous position, or `None` at zero.
 	pub fn Previous(self) -> Option<Self> { self.0.checked_sub(1).map(Self) }
 }

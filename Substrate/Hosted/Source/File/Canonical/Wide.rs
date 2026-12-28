@@ -10,7 +10,6 @@
 
 /// A Windows `OsStr` length in UTF-16 code units.
 pub(super) fn Fn(Text:&std::ffi::OsStr) -> usize {
-
 	use std::os::windows::ffi::OsStrExt;
 
 	Text.encode_wide().count()

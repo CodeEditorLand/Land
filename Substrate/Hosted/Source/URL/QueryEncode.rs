@@ -20,7 +20,6 @@
 
 /// Percent-encodes a query value, using `+` for spaces.
 pub fn Fn(Text:&str) -> String {
-
 	let Encoded = super::PercentEncode::Fn(Text);
 
 	if Encoded.contains("%20") { Encoded.replace("%20", "+") } else { Encoded }

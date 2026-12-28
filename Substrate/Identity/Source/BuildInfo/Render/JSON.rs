@@ -8,7 +8,6 @@
 
 /// Render the build info as pretty JSON with a trailing newline.
 pub fn Fn(Info:&Struct) -> String {
-
 	let mut Text = serde_json::to_string_pretty(Info)
 		.unwrap_or_else(|_| String::from("{\"schema\":\"land.build-info/1\"}"));
 

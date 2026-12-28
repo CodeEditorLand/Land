@@ -9,7 +9,6 @@
 //! - Appends at the end.
 
 impl<T> Struct<T> {
-
 	/// Append one item.
 	pub fn Push(&mut self, One:T) { self.Item.push(One); }
 }

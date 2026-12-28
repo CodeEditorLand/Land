@@ -21,7 +21,6 @@ pub fn Fn(
 
 	Provider:&dyn Provider::Trait,
 ) -> Result<String, String> {
-
 	let Global_Table = Global::Load::Fn()?;
 
 	let mut Local_Map:BBTreeMap<String, Table> = BBTreeMap::new();
@@ -44,22 +43,16 @@ pub fn Fn(
 
 	while Pass < 16 {
 		if !super::HasLexeme::Fn(&Working, &Local_Map)
-
 			&& !(Pass == 0 && super::Prunable::Fn(&Working))
-
 		{
 			break;
 		}
 
 		Working = super::Rewrite::Fn(
 			Working,
-
 			&Local_Map,
-
 			&Global_Table,
-
 			Path,
-
 			Provider,
 		)?;
 
@@ -74,9 +67,7 @@ pub fn Fn(
 }
 
 use bbtree::unsync::BBTreeMap;
-
 use proc_macro2::TokenStream as Stream;
-
 use Lexical::Pipeline::Table::Struct as Table;
 
 use crate::{Global, Provider::Provider};

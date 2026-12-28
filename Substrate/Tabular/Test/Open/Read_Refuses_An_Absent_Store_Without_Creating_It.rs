@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("absent");
 
 	assert!(!At.is_file());
@@ -19,7 +18,6 @@ fn Fn() {
 }
 
 use redb::{ReadableDatabase, ReadableTable};
-
 use Tabular::Storage::{Open, Table};
 
 use crate::Support::Scratch::Fn as Scratch;

@@ -8,7 +8,6 @@ pub fn Fn(
 
 	ID:&str,
 ) -> Result<Vec<serde_json::Value>, String> {
-
 	let One = Read(Store)?
 		.into_iter()
 		.find(|Each| Each.ID == ID)
@@ -20,7 +19,6 @@ pub fn Fn(
 		.ok_or_else(|| {
 			format!(
 				"listener `{ID}` watches `{}`, which no family owns",
-
 				One.Table
 			)
 		})?;
@@ -31,9 +29,7 @@ pub fn Fn(
 
 	for Row in Rows {
 		if !One.Where.is_empty()
-
 			&& !crate::Projection::Filter::Allows::Fn(&One.Where, &Row)
-
 		{
 			continue;
 		}

@@ -2,7 +2,6 @@
 
 /// How many expression nodes the tree contains.
 pub(in crate::Transform::Analyze::Safe) fn Fn(E:&Expr) -> usize {
-
 	let mut Counter = NodeCounter::Struct { Count:0 };
 
 	Counter.visit_expr(E);

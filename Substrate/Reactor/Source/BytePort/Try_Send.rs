@@ -22,7 +22,6 @@ use tokio::sync::{TryAcquireError, mpsc::error::TrySendError};
 use super::ByteTrySendError;
 
 impl<T> super::BytePort<T> {
-
 	/// Enqueue `value` if item room and byte budget allow, without waiting.
 	pub fn try_send(&self, value:T) -> Result<(), ByteTrySendError<T>> {
 		if self.closed.load(Ordering::Acquire) || self.sender.is_closed() {

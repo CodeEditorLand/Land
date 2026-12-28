@@ -20,7 +20,6 @@
 pub struct Skip;
 
 impl Skip {
-
 	/// Pass `value` through when `condition` holds, otherwise skip it with
 	/// `reason`.
 	pub fn guard<T>(

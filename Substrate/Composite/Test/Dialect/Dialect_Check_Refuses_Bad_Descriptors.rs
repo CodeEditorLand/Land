@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut No_Dot = Sample();
 
 	No_Dot.Name = String::from("rest");
@@ -51,7 +50,6 @@ fn Fn() {
 
 	assert!(
 		Comma_Operation.Check().is_err(),
-
 		"comma in operation must be refused"
 	);
 }

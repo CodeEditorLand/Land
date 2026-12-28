@@ -4,7 +4,6 @@
 /// watched table, naming every listener whose table changed (deduped,
 /// sorted). Commits that touch no watched table yield no update.
 pub fn Fn(Store:&std::path::Path, After:u64) -> Result<Vec<Update>, String> {
-
 	let Listeners = Read(Store)?;
 
 	let mut Out:Vec<Update> = Vec::new();
@@ -14,9 +13,7 @@ pub fn Fn(Store:&std::path::Path, After:u64) -> Result<Vec<Update>, String> {
 
 		for Each in &Listeners {
 			if Step.Table.iter().any(|Table| *Table == Each.Table)
-
 				&& !Hit.contains(&Each.ID)
-
 			{
 				Hit.push(Each.ID.clone());
 			}

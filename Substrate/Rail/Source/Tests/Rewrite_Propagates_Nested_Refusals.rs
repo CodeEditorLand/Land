@@ -10,7 +10,6 @@
 
 #[test]
 fn Fn() {
-
 	let Why = Rewrite({
 		let Eliminated:TokenStream2 = quote::quote! {
 			#[Rail::unless("land_cap_window")]

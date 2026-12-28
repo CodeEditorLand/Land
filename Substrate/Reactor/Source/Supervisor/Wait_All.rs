@@ -18,9 +18,7 @@ use super::ChildExit;
 impl<T> super::Supervisor<T>
 where
 	T: Send + 'static,
-
 {
-
 	/// Await and collect every terminal child exit.
 	pub async fn wait_all(&mut self) -> Vec<ChildExit<T>> {
 		let mut exits = Vec::new();

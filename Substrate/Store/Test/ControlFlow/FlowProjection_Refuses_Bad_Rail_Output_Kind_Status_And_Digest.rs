@@ -8,7 +8,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Each = FlowProjection::Defaults().remove(0);
 
 	Each.Rails = vec![String::from("Rail/Capability.TauriIPC")];
@@ -17,7 +16,6 @@ fn Fn() {
 
 	assert!(
 		FlowProjection::Validate(Path::new(""), &Each).is_err(),
-
 		"a rail must be Rail=State"
 	);
 

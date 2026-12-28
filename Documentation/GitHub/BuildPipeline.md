@@ -252,75 +252,75 @@ total), and mapped onto the 23 presets in
 `Element/Common/Configuration/Source/Domain/Route/Presets.rs`. The preset fixes
 the route dimensions:
 
-| Preset               | Shell      | Workbench      | ExtensionHost | Transport         | Compile                      |
-| -------------------- | ---------- | -------------- | ------------- | ----------------- | ---------------------------- |
-| `Bundled`            | `Tauri`    | `Bundled`      | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
-| `BundledVinegRPCWeb` | `Tauri`    | `Bundled`      | `CocoonNode`  | `VinegRPCWeb`     | `Static,ExtensionHost`       |
-| `Electron`           | `Electron` | `Desktop`      | `ServerNode`  | `ElectronIPC`     | `Desktop`                    |
-| `Embedded`           | `Tauri`    | `Embedded`     | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
-| [`Grove`][Grove] 🌳   | `Tauri`    | `Static`       | `GroveWASM`   | `TauriIPC`        | `Static,ExtensionHost`       |
-| `GroveWeb`           | `Browser`  | `Bundled`      | `GroveWASM`   | `WebSocketDirect` | `Static,ExtensionHost`       |
-| `Headless`           | `Node`     | `None`         | `CocoonNode`  | `WebSocketDirect` | `ExtensionHost`              |
-| `HeadlessWorker`     | `Node`     | `None`         | `WebWorker`   | `WebSocketDirect` | `Static,ExtensionHostWorker` |
-| `IPC`                | `Tauri`    | `Bundled`      | `CocoonNode`  | `TauriChannel`    | `IPC`                        |
-| `Minimal`            | `Tauri`    | `Embedded`     | `None`        | `TauriIPC`        | `Static`                     |
-| `Remote`             | `Tauri`    | `RemoteWeb`    | `ServerNode`  | `ServerWS`        | `Static`                     |
-| `Server`             | `Tauri`    | `Server`       | `ServerNode`  | `ServerWS`        | `Server`                     |
-| `ServerBrowser`      | `Browser`  | `Server`       | `ServerNode`  | `ServerWS`        | `Server`                     |
-| `ServerNode`         | `Node`     | `Server`       | `ServerNode`  | `ServerWS`        | `Server`                     |
-| `Sidecar`            | `Tauri`    | `Static`       | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
-| [`Sky`][Sky] 🌌       | `Tauri`    | [`Sky`][Sky]   | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
-| `SkyVinegRPCWeb`     | `Tauri`    | [`Sky`][Sky] 🌌 | `CocoonNode`  | `VinegRPCWeb`     | `Static,ExtensionHost`       |
-| `Static`             | `Tauri`    | `Static`       | `None`        | `TauriIPC`        | `Static`                     |
-| `VinegRPC`           | `Tauri`    | `Static`       | `CocoonNode`  | `VinegRPC`        | `Static,ExtensionHost`       |
-| `VinegRPCWeb`        | `Tauri`    | `Static`       | `CocoonNode`  | `VinegRPCWeb`     | `Static,ExtensionHost`       |
-| [`Worker`][Worker] 🍩 | `Tauri`    | `Static`       | `WebWorker`   | `TauriIPC`        | `Static,ExtensionHostWorker` |
-| `WorkerBrowser`      | `Browser`  | `Bundled`      | `WebWorker`   | `WebSocketDirect` | `Static,ExtensionHostWorker` |
-| `WorkerVinegRPCWeb`  | `Tauri`    | `Static`       | `WebWorker`   | `VinegRPCWeb`     | `Static,ExtensionHostWorker` |
+| Preset                | Shell      | Workbench       | ExtensionHost | Transport         | Compile                      |
+| --------------------- | ---------- | --------------- | ------------- | ----------------- | ---------------------------- |
+| `Bundled`             | `Tauri`    | `Bundled`       | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
+| `BundledVinegRPCWeb`  | `Tauri`    | `Bundled`       | `CocoonNode`  | `VinegRPCWeb`     | `Static,ExtensionHost`       |
+| `Electron`            | `Electron` | `Desktop`       | `ServerNode`  | `ElectronIPC`     | `Desktop`                    |
+| `Embedded`            | `Tauri`    | `Embedded`      | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
+| [`Grove`][Grove] 🌳   | `Tauri`    | `Static`        | `GroveWASM`   | `TauriIPC`        | `Static,ExtensionHost`       |
+| `GroveWeb`            | `Browser`  | `Bundled`       | `GroveWASM`   | `WebSocketDirect` | `Static,ExtensionHost`       |
+| `Headless`            | `Node`     | `None`          | `CocoonNode`  | `WebSocketDirect` | `ExtensionHost`              |
+| `HeadlessWorker`      | `Node`     | `None`          | `WebWorker`   | `WebSocketDirect` | `Static,ExtensionHostWorker` |
+| `IPC`                 | `Tauri`    | `Bundled`       | `CocoonNode`  | `TauriChannel`    | `IPC`                        |
+| `Minimal`             | `Tauri`    | `Embedded`      | `None`        | `TauriIPC`        | `Static`                     |
+| `Remote`              | `Tauri`    | `RemoteWeb`     | `ServerNode`  | `ServerWS`        | `Static`                     |
+| `Server`              | `Tauri`    | `Server`        | `ServerNode`  | `ServerWS`        | `Server`                     |
+| `ServerBrowser`       | `Browser`  | `Server`        | `ServerNode`  | `ServerWS`        | `Server`                     |
+| `ServerNode`          | `Node`     | `Server`        | `ServerNode`  | `ServerWS`        | `Server`                     |
+| `Sidecar`             | `Tauri`    | `Static`        | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
+| [`Sky`][Sky] 🌌       | `Tauri`    | [`Sky`][Sky]    | `CocoonNode`  | `TauriIPC`        | `Static,ExtensionHost`       |
+| `SkyVinegRPCWeb`      | `Tauri`    | [`Sky`][Sky] 🌌 | `CocoonNode`  | `VinegRPCWeb`     | `Static,ExtensionHost`       |
+| `Static`              | `Tauri`    | `Static`        | `None`        | `TauriIPC`        | `Static`                     |
+| `VinegRPC`            | `Tauri`    | `Static`        | `CocoonNode`  | `VinegRPC`        | `Static,ExtensionHost`       |
+| `VinegRPCWeb`         | `Tauri`    | `Static`        | `CocoonNode`  | `VinegRPCWeb`     | `Static,ExtensionHost`       |
+| [`Worker`][Worker] 🍩 | `Tauri`    | `Static`        | `WebWorker`   | `TauriIPC`        | `Static,ExtensionHostWorker` |
+| `WorkerBrowser`       | `Browser`  | `Bundled`       | `WebWorker`   | `WebSocketDirect` | `Static,ExtensionHostWorker` |
+| `WorkerVinegRPCWeb`   | `Tauri`    | `Static`        | `WebWorker`   | `VinegRPCWeb`     | `Static,ExtensionHostWorker` |
 
 The profiles mapped onto these presets are:
 
-| Profile                   | Preset               |
-| ------------------------- | -------------------- |
-| `bundler-preparation`     | `Bundled`            |
-| `debug`                   | `Sidecar`            |
-| `debug-bundled`           | `Bundled`            |
-| `debug-bundled-all`       | `Bundled`            |
-| `debug-browser-bundled`   | `WorkerBrowser`      |
-| `debug-electron`          | `Electron`           |
-| `debug-electron-bundled`  | `Electron`           |
-| `debug-embedded`          | `Embedded`           |
-| `debug-headless`          | `Headless`           |
-| `debug-ipc`               | `IPC`                |
-| `debug-minimal`           | `Minimal`            |
-| `debug-mountain`          | `Sidecar`            |
-| `debug-remote`            | `Remote`             |
-| `debug-server`            | `Server`             |
-| `debug-sessions-bundled`  | `Bundled`            |
-| `debug-sidecar`           | `Sidecar`            |
+| Profile                   | Preset                |
+| ------------------------- | --------------------- |
+| `bundler-preparation`     | `Bundled`             |
+| `debug`                   | `Sidecar`             |
+| `debug-bundled`           | `Bundled`             |
+| `debug-bundled-all`       | `Bundled`             |
+| `debug-browser-bundled`   | `WorkerBrowser`       |
+| `debug-electron`          | `Electron`            |
+| `debug-electron-bundled`  | `Electron`            |
+| `debug-embedded`          | `Embedded`            |
+| `debug-headless`          | `Headless`            |
+| `debug-ipc`               | `IPC`                 |
+| `debug-minimal`           | `Minimal`             |
+| `debug-mountain`          | `Sidecar`             |
+| `debug-remote`            | `Remote`              |
+| `debug-server`            | `Server`              |
+| `debug-sessions-bundled`  | `Bundled`             |
+| `debug-sidecar`           | `Sidecar`             |
 | `debug-sky`               | [`Sky`][Sky] 🌌       |
-| `debug-static`            | `Static`             |
-| `debug-vine-grpc`         | `VinegRPC`           |
-| `debug-vine-grpc-web`     | `VinegRPCWeb`        |
-| `debug-workbench-bundled` | `Bundled`            |
+| `debug-static`            | `Static`              |
+| `debug-vine-grpc`         | `VinegRPC`            |
+| `debug-vine-grpc-web`     | `VinegRPCWeb`         |
+| `debug-workbench-bundled` | `Bundled`             |
 | `debug-worker`            | [`Worker`][Worker] 🍩 |
-| `oxc-bundle`              | `Bundled`            |
-| `production`              | `Sidecar`            |
-| `production-bundled`      | `Bundled`            |
-| `production-embedded`     | `Embedded`           |
-| `production-headless`     | `Headless`           |
-| `production-ipc`          | `IPC`                |
-| `production-minimal`      | `Minimal`            |
-| `production-remote`       | `Remote`             |
-| `production-server`       | `Server`             |
-| `production-sidecar`      | `Sidecar`            |
+| `oxc-bundle`              | `Bundled`             |
+| `production`              | `Sidecar`             |
+| `production-bundled`      | `Bundled`             |
+| `production-embedded`     | `Embedded`            |
+| `production-headless`     | `Headless`            |
+| `production-ipc`          | `IPC`                 |
+| `production-minimal`      | `Minimal`             |
+| `production-remote`       | `Remote`              |
+| `production-server`       | `Server`              |
+| `production-sidecar`      | `Sidecar`             |
 | `production-sky`          | [`Sky`][Sky] 🌌       |
 | `production-worker`       | [`Worker`][Worker] 🍩 |
-| `release`                 | `Sidecar`            |
-| `release-embedded`        | `Embedded`           |
-| `release-ipc`             | `IPC`                |
-| `swc-bundle`              | `Bundled`            |
-| `web-browser`             | `ServerBrowser`      |
+| `release`                 | `Sidecar`             |
+| `release-embedded`        | `Embedded`            |
+| `release-ipc`             | `IPC`                 |
+| `swc-bundle`              | `Bundled`             |
+| `web-browser`             | `ServerBrowser`       |
 
 `Maintain Build --help` and `Maintain Build --Profile <name> --DryRun` print the
 resolved profile and route. `debug-electron-bundled`, `debug-headless`,
@@ -464,7 +464,7 @@ file. [`Cocoon`][Cocoon] 🦋 consumes the build-time defines (`CocoonTierDefi
 | Element                   | Banner Mechanism            |
 | ------------------------- | --------------------------- |
 | [`Mountain`][Mountain] ⛰️ | `Rust` `LandFixTier` banner |
-| [`Wind`][Wind] 🍃          | `console.info` banner       |
+| [`Wind`][Wind] 🍃         | `console.info` banner       |
 
 ---
 
@@ -648,14 +648,14 @@ Complete artifact path map:
 | [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Target/<level>/Mountain`                      | Native binary                                                                                                                                              |
 | [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Target/<level>/bundle/macos/*.app`            | `.app` bundle                                                                                                                                              |
 | [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Target/<level>/extensions.manifest.json`      | Extension manifest placed from the [Rest][Rest] ⛱️ tree                                                                                                    |
-| [`Air`][Air] 🪁            | `Element/Air/Target/`                                           | [`Air`][Air] build output                                                                                                                                  |
-| [`Cocoon`][Cocoon] 🦋      | `Element/Cocoon/Target/Bootstrap/Implementation/Cocoon/Main.js` | Extension host bundle                                                                                                                                      |
-| [`Cocoon`][Cocoon] 🦋      | `Element/Cocoon/Target/**`                                      | Unminified per-file dev tree                                                                                                                               |
+| [`Air`][Air] 🪁           | `Element/Air/Target/`                                           | [`Air`][Air] build output                                                                                                                                  |
+| [`Cocoon`][Cocoon] 🦋     | `Element/Cocoon/Target/Bootstrap/Implementation/Cocoon/Main.js` | Extension host bundle                                                                                                                                      |
+| [`Cocoon`][Cocoon] 🦋     | `Element/Cocoon/Target/**`                                      | Unminified per-file dev tree                                                                                                                               |
 | [`Rest`][Rest] ⛱️         | `Element/Rest/Target/Microsoft/VSCode/`                         | Compiled VS Code tree (`out/`, `extensions/`, `extensions.manifest.json`, `product.json`, `package.json`, `node_modules`, `node_modules.asar`, `serve.js`) |
-| [`Sky`][Sky] 🌌            | `Element/Sky/Target/Static/Bundled/<Variant>/`                  | Bundled workbench for `Electron`, `Browser`, `Sessions`, `Workbench`                                                                                       |
-| [`Sky`][Sky] 🌌            | `Element/Sky/Target/Static/Application/`                        | Workbench assets                                                                                                                                           |
-| [`Wind`][Wind] 🍃          | `Element/Wind/Target/`                                          | Compiled [Wind][Wind] modules                                                                                                                              |
-| [`Worker`][Worker] 🍩      | `Element/Worker/Target/`                                        | Compiled service worker                                                                                                                                    |
+| [`Sky`][Sky] 🌌           | `Element/Sky/Target/Static/Bundled/<Variant>/`                  | Bundled workbench for `Electron`, `Browser`, `Sessions`, `Workbench`                                                                                       |
+| [`Sky`][Sky] 🌌           | `Element/Sky/Target/Static/Application/`                        | Workbench assets                                                                                                                                           |
+| [`Wind`][Wind] 🍃         | `Element/Wind/Target/`                                          | Compiled [Wind][Wind] modules                                                                                                                              |
+| [`Worker`][Worker] 🍩     | `Element/Worker/Target/`                                        | Compiled service worker                                                                                                                                    |
 
 Notable artifacts:
 

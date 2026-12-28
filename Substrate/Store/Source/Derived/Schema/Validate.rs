@@ -11,10 +11,8 @@
 
 /// Validate one derived row against its kind's declared schema.
 pub fn Fn(Row:&Row::Type) -> Result<(), String> {
-
 	For::Fn(Row.Kind).Validate(Row)
 }
 
 use super::For;
-
 use crate::Derived::Row;

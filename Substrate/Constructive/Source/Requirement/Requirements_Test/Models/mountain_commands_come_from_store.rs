@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
 	let Bootstrap = B!(std::fs::read_to_string(Root.join(
@@ -14,7 +13,6 @@ fn Fn() {
 	{
 		assert!(
 			!Bootstrap.contains(Forbidden),
-
 			"literal command id {Forbidden} remains in \
 			 Mountain/Bootstrap.rs"
 		);
@@ -38,7 +36,6 @@ fn Fn() {
 
 			assert!(
 				Literal.contains(char::is_whitespace) || Literal.ends_with('.'),
-
 				"literal command id \"{Literal}\" remains in \
 				 Mountain/Bootstrap.rs:{}",
 				Index + 1
@@ -53,7 +50,6 @@ fn Fn() {
 			"Element/Mountain/Configuration/Source/Command/Registry.rs"
 		)) |> Default)
 		.contains("Generated/Commands.rs"),
-
 		"Mountain Command/Registry.rs must include the generated registry"
 	);
 }

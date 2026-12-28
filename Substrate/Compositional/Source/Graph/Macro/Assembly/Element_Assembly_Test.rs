@@ -2,7 +2,6 @@
 
 #[macro_export]
 macro_rules! Element_Assembly_Test {
-
 	($Crate:ident, $Name:literal) => {
 		#[test]
 		fn Assembly_Graph_Validates() {
@@ -36,7 +35,6 @@ macro_rules! Element_Assembly_Test {
 							Each.clone(),
 						)
 					}),
-
 					"material `{Each}` is in the closure"
 				);
 			}
@@ -48,7 +46,6 @@ macro_rules! Element_Assembly_Test {
 							Each.clone(),
 						)
 					}),
-
 					"provider `{Each}` is in the closure"
 				);
 			}
@@ -60,9 +57,7 @@ macro_rules! Element_Assembly_Test {
 							Each.Name.clone(),
 						)
 					}),
-
 					"material provider `{}` is in the closure",
-
 					Each.Name
 				);
 			}

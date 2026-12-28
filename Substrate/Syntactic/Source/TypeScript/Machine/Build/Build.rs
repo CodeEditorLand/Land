@@ -6,18 +6,14 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 	Allocator:&'a Allocator,
 ) -> Result<Expression<'a>, String> {
-
 	let Builder = AstBuilder::new(Allocator);
 
 	match Value {
 		Model::Value::Enum::String(Text) => {
 			Ok(Expression::new_string_literal(
 				SPAN,
-
 				Allocator.alloc_str(Text),
-
 				None,
-
 				&Builder,
 			))
 		},
@@ -35,9 +31,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 		},
 
 		Model::Value::Enum::Array(Items)
-
 		| Model::Value::Enum::Array_Inline(Items)
-
 		| Model::Value::Enum::InlineArray(Items) => Build_Array(Items, Allocator),
 
 		Model::Value::Enum::Object(Members) => {
@@ -45,11 +39,8 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 		},
 
 		Model::Value::Enum::Object_Compact(Members)
-
 		| Model::Value::Enum::Object_Spaced(Members)
-
 		| Model::Value::Enum::InlineObject(Members)
-
 		| Model::Value::Enum::InlineObject_Optional(Members) => {
 			Build_Object(Members, true, Allocator)
 		},
@@ -59,17 +50,12 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 			let Const = TSType::new_ts_type_reference(
 				SPAN,
-
 				TSTypeName::new_identifier_reference(
 					SPAN,
-
 					Allocator.alloc_str("const"),
-
 					&Builder,
 				),
-
 				None,
-
 				&Builder,
 			);
 
@@ -89,9 +75,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 		Model::Value::Enum::Reference(Name) => {
 			Ok(Expression::new_identifier(
 				SPAN,
-
 				Allocator.alloc_str(Name),
-
 				&Builder,
 			))
 		},
@@ -99,9 +83,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 		Model::Value::Enum::Call { Name, Generic, Args } => {
 			let Callee = Expression::new_identifier(
 				SPAN,
-
 				Allocator.alloc_str(Name),
-
 				&Builder,
 			);
 
@@ -131,15 +113,10 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 			Ok(Expression::new_call_expression(
 				SPAN,
-
 				Callee,
-
 				Type_Arguments,
-
 				Arguments,
-
 				false,
-
 				&Builder,
 			))
 		},
@@ -157,7 +134,6 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 use std::{collections::BTreeSet, path::Path};
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -183,9 +159,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

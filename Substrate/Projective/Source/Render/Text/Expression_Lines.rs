@@ -19,7 +19,6 @@ pub(in crate::Render) fn Fn(
 
 	Break_Pipe:bool,
 ) -> Vec<(usize, String)> {
-
 	let mut Lines:Vec<(usize, String)> = Vec::new();
 
 	let mut Level = 0usize;

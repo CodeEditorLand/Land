@@ -27,7 +27,6 @@ pub(super) fn Fn(
 
 	Envs:&[crate::Runtime::Env::Type],
 ) -> Result<Vec<Type>, String> {
-
 	super::Platform::Rows::Fn(Root, Variant, Envs)
 }
 

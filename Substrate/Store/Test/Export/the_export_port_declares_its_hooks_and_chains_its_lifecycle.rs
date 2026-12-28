@@ -8,7 +8,6 @@
 
 #[test]
 fn Fn() {
-
 	let Port = LibraryStore::Workflow::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Export")
@@ -16,27 +15,17 @@ fn Fn() {
 
 	assert_eq!(
 		Port.Hooks,
-
 		vec![
 			String::from("resolve"),
-
 			String::from("derive"),
-
 			String::from("compile"),
-
 			String::from("stage"),
-
 			String::from("build"),
-
 			String::from("package"),
-
 			String::from("verify"),
-
 			String::from("settle"),
-
 			String::from("retire"),
 		],
-
 		"the export port has its nine hooks"
 	);
 
@@ -58,7 +47,6 @@ fn Fn() {
 
 	for Hook in [
 		"resolve", "derive", "compile", "stage", "build", "package", "verify",
-
 		"settle", "resolve",
 	] {
 		State = Step(&State, Hook);
@@ -70,14 +58,11 @@ fn Fn() {
 
 	for Source in [
 		"Idle", "Resolve", "Derive", "Compile", "Stage", "Build", "Package",
-
 		"Verify", "Settle",
 	] {
 		assert_eq!(
 			Step(Source, "retire"),
-
 			"Retired",
-
 			"retire is terminal from `{Source}`"
 		);
 	}
@@ -85,9 +70,7 @@ fn Fn() {
 	for Each in &Machine {
 		assert!(
 			Port.Hooks.contains(&Each.Event),
-
 			"machine event `{}` is not a port hook",
-
 			Each.Event
 		);
 	}

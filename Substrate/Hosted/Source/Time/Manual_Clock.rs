@@ -21,7 +21,6 @@
 /// Deterministic clock advanced only by explicit calls.
 #[derive(Debug)]
 pub struct Manual_Clock {
-
 	/// Guarded wall and monotonic readings.
 	State:Mutex<State>,
 }
@@ -29,7 +28,6 @@ pub struct Manual_Clock {
 /// Mutable readings owned by a `Manual_Clock`.
 #[derive(Debug)]
 struct State {
-
 	/// Wall-clock duration since the Unix epoch.
 	Wall:Duration,
 
@@ -38,7 +36,6 @@ struct State {
 }
 
 impl Manual_Clock {
-
 	/// Creates a manual clock at `Wall_Millis` with zero uptime.
 	pub fn New(Wall_Millis:u64) -> Self {
 		Self {
@@ -90,12 +87,10 @@ impl Manual_Clock {
 }
 
 impl Default for Manual_Clock {
-
 	fn default() -> Self { Self::New(0) }
 }
 
 impl Clock for Manual_Clock {
-
 	fn Wall_Millis(&self) -> u64 { Manual_Clock::Wall_Millis(self) }
 
 	fn Wall_Nanos(&self) -> u128 { Manual_Clock::Wall_Nanos(self) }

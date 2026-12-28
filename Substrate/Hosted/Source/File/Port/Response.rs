@@ -17,7 +17,6 @@
 /// One typed file-operation response.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Enum {
-
 	/// The whole file bytes.
 	Bytes(Vec<u8>),
 

@@ -20,7 +20,6 @@ pub fn Fn(
 
 	All:&[Container::Struct],
 ) -> String {
-
 	let Count = Container.Entries.len();
 
 	let mut Texts:Vec<(String, String, bool)> = Vec::with_capacity(Count);
@@ -64,7 +63,6 @@ pub fn Fn(
 				.as_bytes()
 				.get(At)
 				.is_some_and(|Byte| *Byte == b' ' || *Byte == b'\t')
-
 			{
 				At += 1;
 			}
@@ -100,9 +98,7 @@ pub fn Fn(
 						match Tail.starts_with('\n') {
 							true => {
 								while Each.ends_with(' ')
-
 									|| Each.ends_with('\t')
-
 								{
 									Each.pop();
 								}

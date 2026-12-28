@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Module = Cell_Of_Path(&["src/statusbar.ts"]).expect("module cell");
 
 	let Declaration = Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
@@ -15,24 +14,20 @@ fn Fn() {
 			|Min, Max| {
 				assert_eq!(
 					(Min, Max),
-
 					(Expected_Min.as_str(), Expected_Max.as_str())
 				);
 
 				Ok(vec![1u8, 2, 3])
 			},
-
 			Declaration,
 		)
 		.expect("reader succeeds"),
-
 		vec![1u8, 2, 3]
 	);
 
 	assert_eq!(
 		Cells_In::<Vec<u8>>(|_, _| Err(String::from("read failed")), Module)
 			.expect_err("reader error propagates"),
-
 		"read failed"
 	);
 
@@ -43,17 +38,14 @@ fn Fn() {
 			|Min, Max| {
 				assert_eq!(
 					(Min, Max),
-
 					(Expected_Min.as_str(), Expected_Max.as_str())
 				);
 
 				Ok(vec!["row"])
 			},
-
 			&["src/statusbar.ts", "IStatusbar"],
 		)
 		.expect("path reader succeeds"),
-
 		vec!["row"]
 	);
 
@@ -61,7 +53,6 @@ fn Fn() {
 
 	let Why = Cells_In_Path::<Vec<u8>>(
 		|_, _| Err(String::from("reader must not run")),
-
 		&Too_Deep,
 	)
 	.expect_err("too deep refused before reading");

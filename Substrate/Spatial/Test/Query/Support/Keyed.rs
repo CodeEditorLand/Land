@@ -1,7 +1,6 @@
 //! # Spatial::Test::Query::Support::Keyed
 
 pub fn Fn(Key:&str, Value:&str) -> Keyed_Item {
-
 	Keyed_Item { Key:Key.to_string(), Value:Value.to_string() }
 }
 

@@ -6,21 +6,16 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("keys");
 
 	let Store = Fixture.Store();
 
 	LibraryStore::Projection::Consumer::Write(
 		&Store,
-
 		&[Row(
 			"terminalService@vs/platform/terminal/common/terminal.ts",
-
 			"ITerminalService",
-
 			"vs/platform/terminal/node/terminalProcess.ts",
-
 			"node",
 		)],
 	)
@@ -34,9 +29,7 @@ fn Fn() {
 
 	assert_eq!(
 		Consumer_Keys.len(),
-
 		1,
-
 		"one consumer key is collected: {Consumer_Keys:?}"
 	);
 

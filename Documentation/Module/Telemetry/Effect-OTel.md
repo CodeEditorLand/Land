@@ -267,12 +267,12 @@ false, or when `Pipe` is empty.
 Each tier mints one trace ID for its process, page or worker and reuses it for
 every span it emits.
 
-| Tier                                                                                                     | Trace ID                                                                                        | Span ID                     | Parent span                              |
-| -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------- | ---------------------------------------- |
+| Tier                                                                                                        | Trace ID                                                                                        | Span ID                     | Parent span                              |
+| ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------- | ---------------------------------------- |
 | [`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁, [`Rest`][Rest] ⛱️, [`Grove`][Grove] 🌳, [`SideCar`][SideCar] 🚃 | `Runtime::Identity::Trace::Fn` (`Substrate/Console/Source/Telemetry/Runtime/Identity/Trace.rs`) | `Identity::Clock::Next::Fn` | `Identity::Session::Fn` (`parentSpanId`) |
-| [`Cocoon`][Cocoon] 🦋                                                                                     | `TraceIdentifier` (`Element/Cocoon/Source/Telemetry/OTLPBridge/Function/TraceIdentifier.ts`)    | `RandomHex(8)`              | none                                     |
-| [`Sky`][Sky] 🌌                                                                                           | `TraceID` in `Element/Sky/Source/Workbench/Electron/OTelBridge.ts`                              | `MakeSpanID()`              | none                                     |
-| [`Worker`][Worker] 🍩                                                                                     | `TraceIdentifier` (`Element/Worker/Source/Telemetry/Bridge/TraceIdentifier.ts`)                 | `RandomHex(8)`              | none                                     |
+| [`Cocoon`][Cocoon] 🦋                                                                                       | `TraceIdentifier` (`Element/Cocoon/Source/Telemetry/OTLPBridge/Function/TraceIdentifier.ts`)    | `RandomHex(8)`              | none                                     |
+| [`Sky`][Sky] 🌌                                                                                             | `TraceID` in `Element/Sky/Source/Workbench/Electron/OTelBridge.ts`                              | `MakeSpanID()`              | none                                     |
+| [`Worker`][Worker] 🍩                                                                                       | `TraceIdentifier` (`Element/Worker/Source/Telemetry/Bridge/TraceIdentifier.ts`)                 | `RandomHex(8)`              | none                                     |
 
 `Common::Telemetry::EmitOTLPSpan::Span::Fn` delegates to `Console::Telemetry`,
 so all spans emitted by a `Rust` sidecar share the Console process trace ID and

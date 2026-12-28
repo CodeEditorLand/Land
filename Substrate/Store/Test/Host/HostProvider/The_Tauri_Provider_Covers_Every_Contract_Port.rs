@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Contract = Host::Declaration::Contract::Defaults()
 		.into_iter()
 		.next()
@@ -21,7 +20,6 @@ fn Fn() {
 
 	assert!(
 		Missing.is_empty(),
-
 		"the Tauri provider leaves no port unbound: {Missing:?}"
 	);
 }

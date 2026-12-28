@@ -10,7 +10,6 @@
 //! - Does not normalise column widths; `Markdown::Table::Format::Fn` does.
 
 impl Struct {
-
 	/// Renders the table, every line terminated by a newline.
 	pub fn Text(&self) -> String { format!("{}\n", self.Lines.join("\n")) }
 }

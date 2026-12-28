@@ -1,7 +1,6 @@
 //! # Composite::Vocabulary::Export::Export::Parse: Export::Parse
 
 impl Export {
-
 	/// Parse one declaration from its single-line text form.
 	pub fn Parse(Text:&str) -> Option<Self> {
 		let Parts:Vec<&str> = Text.splitn(11, '|').collect();
@@ -61,7 +60,6 @@ impl Export {
 }
 
 use super::Struct as Export;
-
 use crate::Vocabulary::{
 	Dialect::Dialect::Struct as Dialect,
 	Predicate::Match::Prefix::Struct as Prefix,

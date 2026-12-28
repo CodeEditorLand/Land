@@ -17,7 +17,6 @@
 pub fn Fn<T>(Value:&T) -> Value
 where
 	T: Serialize + DeserializeOwned, {
-
 	let Text = serde_json::to_string(Value).expect("serialize");
 
 	let Parsed:T = serde_json::from_str(&Text).expect("deserialize");
@@ -33,5 +32,4 @@ where
 }
 
 use serde::{Serialize, de::DeserializeOwned};
-
 use serde_json::Value;

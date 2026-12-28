@@ -12,7 +12,6 @@
 //!   behaviour to the handle.
 
 impl<C> super::ReactorHandle<C> {
-
 	/// Borrow the bounded port behind this handle for in-crate composition.
 	pub(crate) fn port(&self) -> &crate::Port<C> { &self.port }
 }

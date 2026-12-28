@@ -9,7 +9,6 @@
 //! - `dropped` is cumulative and is not reset by `clear`.
 
 impl<T> super::Ring<T> {
-
 	/// Remove every retained value.
 	pub fn clear(&mut self) { self.entries.clear(); }
 }

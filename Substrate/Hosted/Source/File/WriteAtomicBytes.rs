@@ -28,7 +28,6 @@ use std::{
 
 /// Writes `Bytes` to `At` through a unique sibling temporary file and a rename.
 pub fn Fn(At:&Path, Bytes:&[u8]) -> Result<(), String> {
-
 	if let Some(Parent) = At.parent() {
 		if !Parent.as_os_str().is_empty() {
 			std::fs::create_dir_all(Parent).map_err(|Error| {
@@ -71,7 +70,6 @@ pub fn Fn(At:&Path, Bytes:&[u8]) -> Result<(), String> {
 
 					Err(format!(
 						"replace {}: rename failed: {First}; retry: {Second}",
-
 						At.display()
 					))
 				},
@@ -82,7 +80,6 @@ pub fn Fn(At:&Path, Bytes:&[u8]) -> Result<(), String> {
 
 /// A collision-free temporary sibling beside `At`.
 fn Temp_Path(At:&Path) -> PathBuf {
-
 	static NEXT:AtomicU64 = AtomicU64::new(0);
 
 	let Name = At

@@ -13,7 +13,6 @@
 
 /// The declared schema of one derived kind.
 pub fn Fn(Kind:Kind::Enum) -> &'static Declaration::Type {
-
 	All::Fn()
 		.iter()
 		.find(|Each| Each.Kind == Kind)
@@ -21,5 +20,4 @@ pub fn Fn(Kind:Kind::Enum) -> &'static Declaration::Type {
 }
 
 use super::All;
-
 use crate::Derived::{Kind, Schema::Declaration};

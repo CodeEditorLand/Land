@@ -11,7 +11,6 @@
 
 /// Capture one record into the process-wide development ring.
 pub fn Fn(Word:Word, Field:&[&str]) {
-
 	if let Ok(mut Each) = crate::Plane::Fn::Fn().lock() {
 		Each.Push(Word, Field);
 	}

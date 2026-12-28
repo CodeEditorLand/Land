@@ -14,7 +14,6 @@ pub fn Fn(
 
 	Output:&str,
 ) -> Result<Type, String> {
-
 	if Tool.is_empty() || Input.is_empty() || Output.is_empty() {
 		return Err(String::from(
 			"admission needs a tool, an input digest and an output digest",

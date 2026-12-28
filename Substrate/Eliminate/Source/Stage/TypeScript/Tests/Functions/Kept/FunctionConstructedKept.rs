@@ -4,13 +4,11 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		Run(
 			"function F(): number {\n	return 1;\n}\nexport const X = new F();\n"
 		)
 		.is_none(),
-
 		"new target must not inline"
 	);
 }

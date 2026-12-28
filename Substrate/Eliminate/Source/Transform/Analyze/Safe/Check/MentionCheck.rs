@@ -2,7 +2,6 @@
 
 /// The visitor that notices any mention of a protected name.
 pub(in crate::Transform::Analyze::Safe) struct Struct<'a> {
-
 	/// The names to look for.
 	pub(in crate::Transform::Analyze::Safe) Names:&'a [String],
 

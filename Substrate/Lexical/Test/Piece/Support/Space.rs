@@ -1,7 +1,6 @@
 //! # Lexical::Test::Piece::Support::Space
 
 pub fn Fn() -> Piece {
-
 	Piece::Leaf(Leaf {
 		Joint:false,
 
@@ -14,7 +13,6 @@ pub fn Fn() -> Piece {
 }
 
 use proc_macro2::{Span, TokenStream, TokenTree};
-
 use Lexical::Lexeme::{
 	Piece::{
 		Convert::{

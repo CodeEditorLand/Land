@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Hash(""), 0xCBF29CE484222325);
 
 	assert_eq!(Hash("a"), 0xAF63DC4C8601EC8C);
@@ -11,7 +10,6 @@ fn Fn() {
 
 	assert_eq!(
 		Cell_Of_Hash(Hash("RendererMain"), 1),
-
 		Parse_Key(&Key_Of("RendererMain", 1)).expect("key parses")
 	);
 
@@ -21,7 +19,6 @@ fn Fn() {
 
 	assert_eq!(
 		Cell_Of_Hash(Hash("RendererMain"), 99),
-
 		Cell_Of_Hash(Hash("RendererMain"), 30)
 	);
 

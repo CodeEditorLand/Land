@@ -1,7 +1,6 @@
 //! # LibraryStore::Build::Check::Derive
 
 pub fn Fn() -> Vec<Type> {
-
 	crate::Foundation::Family::All::Fn()
 		.into_iter()
 		.map(|Each| {

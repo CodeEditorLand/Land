@@ -6,7 +6,6 @@
 
 /// One valid step row.
 pub fn Fn() -> LibraryStore::Workflow::Step::Type {
-
 	LibraryStore::Workflow::Step::Type {
 		Command:String::from("store export"),
 

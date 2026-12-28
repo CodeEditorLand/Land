@@ -1,7 +1,6 @@
 //! # Graph::Structure::Connective::Has: Connective::Has
 
 impl Connective {
-
 	/// Whether a node is present.
 	pub fn Has(&self, Node:&Node) -> bool {
 		self.Nodes.iter().any(|Each| Each == Node)
@@ -9,5 +8,4 @@ impl Connective {
 }
 
 use super::Struct as Connective;
-
 use crate::Graph::Vocabulary::Node::Enum as Node;

@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let CrateDir = Path::new(env!("CARGO_MANIFEST_DIR"));
 
 	let Rows = Records();
@@ -33,7 +32,6 @@ fn Fn() {
 
 	assert!(
 		Landed.iter().any(|Each| Each.Element == "Build"),
-
 		"build requirements are rows in the Requirement table"
 	);
 }

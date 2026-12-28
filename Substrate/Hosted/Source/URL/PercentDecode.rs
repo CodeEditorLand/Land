@@ -25,7 +25,6 @@
 /// Decode percent-encoded characters in URI paths the way VS Code's
 /// `percentDecode` does.
 pub fn Fn(Input:&str) -> String {
-
 	let Bytes = Input.as_bytes();
 
 	let mut Output = String::with_capacity(Input.len());
@@ -61,19 +60,15 @@ pub fn Fn(Input:&str) -> String {
 
 /// Whether `Bytes[Index..]` starts a `%[0-9A-Za-z][0-9A-Za-z]` triplet.
 fn Is_Escape_At(Bytes:&[u8], Index:usize) -> bool {
-
 	Index + 2 < Bytes.len()
-
 		&& Bytes[Index] == b'%'
 		&& Bytes[Index + 1].is_ascii_alphanumeric()
-
 		&& Bytes[Index + 2].is_ascii_alphanumeric()
 }
 
 /// `decodeURIComponentGraceful`: append the decoded run, keeping the leading
 /// triplet literal whenever the remaining run is not valid UTF-8 escapes.
 fn Decode_Graceful_Into(Run:&str, Output:&mut String) {
-
 	let mut Remaining = Run;
 
 	loop {
@@ -100,7 +95,6 @@ fn Decode_Graceful_Into(Run:&str, Output:&mut String) {
 /// `decodeURIComponent(Run)` for an escape-only run: `None` when an escape is
 /// not hex or the decoded bytes are not valid UTF-8.
 fn Decode_Whole(Run:&str) -> Option<String> {
-
 	let Bytes = Run.as_bytes();
 
 	if Bytes.len() % 3 != 0 {
@@ -128,7 +122,6 @@ fn Decode_Whole(Run:&str) -> Option<String> {
 
 /// Maps one ASCII hex digit to its nibble, or `None` for a non-hex byte.
 fn Hex_Digit(Byte:u8) -> Option<u8> {
-
 	match Byte {
 		b'0'..=b'9' => Some(Byte - b'0'),
 

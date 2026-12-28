@@ -19,7 +19,6 @@
 /// The readable axes of one build address.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// Desktop, Server, Agent, Web, CLI or Library.
 	pub Form:String,
 

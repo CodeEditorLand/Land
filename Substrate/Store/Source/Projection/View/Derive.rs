@@ -5,7 +5,6 @@
 /// `Store`, `Reads` `[Family]`, `Output` `<Title>.md`, `Derivation`
 /// `LibraryStore::Build::Model`, shared (`Anonymous: true`). Sorted by `ID`.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
 	let _ = Store;
 
 	let mut Out:Vec<Type> = Vec::new();

@@ -22,7 +22,6 @@ pub fn Fn(
 
 	Options:&Options::Struct,
 ) -> Result<regex::Regex, String> {
-
 	regex::RegexBuilder::new(Pattern)
 		.case_insensitive(Options.Case_Insensitive)
 		.multi_line(Options.Multi_Line)

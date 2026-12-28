@@ -9,7 +9,6 @@
 //! - True iff `Len` is zero.
 
 impl Struct {
-
 	/// Whether the manifest holds no records.
 	pub fn Is_Empty(&self) -> bool { self.Entries.is_empty() }
 }

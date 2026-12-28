@@ -10,7 +10,6 @@
 //! - Writes the thread-local state only.
 
 impl Drop for super::Struct {
-
 	fn drop(&mut self) {
 		super::super::Local::Draws.with(|Cell| Cell.set(self.Draws));
 

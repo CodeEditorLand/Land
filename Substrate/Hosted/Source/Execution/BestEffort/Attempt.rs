@@ -41,7 +41,6 @@
 pub struct Attempt;
 
 impl Attempt {
-
 	/// Run `operation` under `policy`, retrying only `Retryable` errors.
 	pub async fn run<T, E, F, Fut>(
 		policy:super::RetryPolicy,
@@ -50,19 +49,14 @@ impl Attempt {
 	) -> super::Attempted<T, E>
 	where
 		E: super::Retryable + std::fmt::Display,
-
 		F: FnMut(u32) -> Fut,
-
 		Fut: std::future::Future<Output = Result<T, E>>, {
 		let Cancellation = Cancellation::New();
 
 		Self::run_with_cancellation(
 			policy,
-
 			&Cancellation,
-
 			|error:&E| error.is_retryable(),
-
 			operation,
 		)
 		.await
@@ -79,21 +73,15 @@ impl Attempt {
 	) -> super::Attempted<T, E>
 	where
 		E: std::fmt::Display,
-
 		C: FnMut(&E) -> bool,
-
 		F: FnMut(u32) -> Fut,
-
 		Fut: std::future::Future<Output = Result<T, E>>, {
 		let Cancellation = Cancellation::New();
 
 		Self::run_with_cancellation(
 			policy,
-
 			&Cancellation,
-
 			is_retryable,
-
 			operation,
 		)
 		.await
@@ -112,11 +100,8 @@ impl Attempt {
 	) -> super::Attempted<T, E>
 	where
 		E: std::fmt::Display,
-
 		C: FnMut(&E) -> bool,
-
 		F: FnMut(u32) -> Fut,
-
 		Fut: std::future::Future<Output = Result<T, E>>, {
 		let max_attempts = policy.max_attempts();
 
@@ -146,7 +131,6 @@ impl Attempt {
 						if !backoff.is_zero() {
 							if matches!(
 								Sleep(backoff, cancellation).await,
-
 								Sleep_Outcome::Cancelled
 							) {
 								let detail = error.to_string();

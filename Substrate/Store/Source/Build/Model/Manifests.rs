@@ -8,7 +8,6 @@ pub fn Fn(
 
 	Rows:&[crate::Build::Manifest::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -22,13 +21,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Manifests",
-
 		Revision,
-
 		&["Composition", "Included", "Forbidden"],
-
 		&Table,
 	)
 }

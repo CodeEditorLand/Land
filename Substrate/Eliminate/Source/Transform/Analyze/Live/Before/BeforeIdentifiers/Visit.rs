@@ -1,30 +1,20 @@
 //! # Eliminate::Transform::Analyze::Live::Before::BeforeIdentifiers::Visit: the pre-read identifier walk
 
 impl<'ast> Visit<'ast> for Struct {
-
 	// Arithmetic operands read or borrow; they do not move or collide.
 	// An assignment's place is evaluated before its right-hand side and
 	// borrows or mutates the base, so it must be walked.
 	fn visit_expr_binary(&mut self, Node:&'ast syn::ExprBinary) {
 		match Node.op {
 			syn::BinOp::AddAssign(_)
-
 			| syn::BinOp::SubAssign(_)
-
 			| syn::BinOp::MulAssign(_)
-
 			| syn::BinOp::DivAssign(_)
-
 			| syn::BinOp::RemAssign(_)
-
 			| syn::BinOp::BitXorAssign(_)
-
 			| syn::BinOp::BitAndAssign(_)
-
 			| syn::BinOp::BitOrAssign(_)
-
 			| syn::BinOp::ShlAssign(_)
-
 			| syn::BinOp::ShrAssign(_) => {
 				syn::visit::visit_expr_binary(self, Node);
 			},
@@ -54,7 +44,6 @@ impl<'ast> Visit<'ast> for Struct {
 							true => {
 								PushName::Fn(
 									&Identifier.to_string(),
-
 									&mut self.Names,
 								)
 							},
@@ -85,5 +74,4 @@ impl<'ast> Visit<'ast> for Struct {
 use syn::{spanned::Spanned, visit::Visit};
 
 use crate::Transform::Analyze::Live::Collect::PushName;
-
 use super::{super::CollectBefore, Struct};

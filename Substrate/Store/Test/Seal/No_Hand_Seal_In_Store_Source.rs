@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("Source");
 
 	let mut Bad:Vec<String> = Vec::new();
@@ -32,13 +31,9 @@ fn Fn() {
 			}
 
 			if Line.contains("for (Field, Value) in")
-
 				|| Line.contains("!= Computed")
-
 				|| Line.contains("Model::Digest_Of(&format!")
-
 				|| Line.contains("S!(crate::Foundation::Family::Has_Row")
-
 			{
 				Bad.push(format!("{}:{}", At.display(), Index + 1));
 			}
@@ -47,7 +42,6 @@ fn Fn() {
 
 	assert!(
 		Bad.is_empty(),
-
 		"hand-rolled seal checks in Store code (use LibraryStore::Foundation::Seal): {Bad:?}"
 	);
 }

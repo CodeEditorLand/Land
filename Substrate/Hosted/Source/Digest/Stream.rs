@@ -20,12 +20,10 @@ use sha2::Digest as _;
 
 /// Incremental SHA-256 hasher.
 pub struct Struct {
-
 	Inner:sha2::Sha256,
 }
 
 impl Struct {
-
 	/// An empty SHA-256 stream.
 	pub fn New() -> Self { Self { Inner:sha2::Sha256::new() } }
 
@@ -41,6 +39,5 @@ impl Struct {
 }
 
 impl Default for Struct {
-
 	fn default() -> Self { Self::New() }
 }

@@ -10,7 +10,6 @@
 //! - Refuses an unknown machine or an invalid cue.
 
 impl super::Struct {
-
 	/// Parse a cue from its single-line text form.
 	pub fn Parse(Text:&str) -> Option<Self> {
 		let (Name, Machine) = Text.rsplit_once(':')?;

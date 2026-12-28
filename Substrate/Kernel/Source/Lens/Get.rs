@@ -9,7 +9,6 @@
 //! - Calls the stored getter only.
 
 impl<Whole, Part> Struct<Whole, Part> {
-
 	/// Read the part without mutating the whole.
 	pub fn Get(&self, Whole:&Whole) -> Part { (self.Get)(Whole) }
 }

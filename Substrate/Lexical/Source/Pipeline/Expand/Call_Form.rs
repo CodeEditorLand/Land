@@ -4,7 +4,6 @@
 pub(in crate::Pipeline::Expand) fn Fn(
 	Input:&[Piece],
 ) -> Option<(String, Span, Vec<Vec<Piece>>)> {
-
 	let mut Cursor = Cursor::Struct::New(Input);
 
 	let Name = Cursor.Peek_Ident()?.to_string();

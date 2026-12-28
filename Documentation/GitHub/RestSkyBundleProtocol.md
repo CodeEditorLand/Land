@@ -40,11 +40,11 @@ its module graph, extensions, workers, wasm, NLS, and product configuration.
 
 The protocol separates three authorities:
 
-| Actor                                                   | Authority                                                                                                                                                               |
-| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`Maintain`][Maintain] 💪🏻 (`Build::Contract::Decision`) | Resolve profile, route, variant, mode, defines, and output policy.                                                                                                      |
-| [`Rest`][Rest] ⛱️                                       | Compile the VS Code platform; plan and bundle the workbench closure; emit the manifest and files.                                                                       |
-| [`Sky`][Sky] 🌌                                          | Build the shell, pages, [Wind][Wind] 🍃 UI, and [Worker][Worker] 🍩 UI; load the [Rest][Rest] ⛱️ bundle from its manifest; never resolve `out/vs/**` for a bundled route. |
+| Actor                                                   | Authority                                                                                                                                                                 |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`Maintain`][Maintain] 💪🏻 (`Build::Contract::Decision`) | Resolve profile, route, variant, mode, defines, and output policy.                                                                                                        |
+| [`Rest`][Rest] ⛱️                                       | Compile the VS Code platform; plan and bundle the workbench closure; emit the manifest and files.                                                                         |
+| [`Sky`][Sky] 🌌                                         | Build the shell, pages, [Wind][Wind] 🍃 UI, and [Worker][Worker] 🍩 UI; load the [Rest][Rest] ⛱️ bundle from its manifest; never resolve `out/vs/**` for a bundled route. |
 
 The protocol is **transport-neutral**: it is a directory + manifest contract. It
 can be carried by a CLI invocation, a Rust function call, or an environment
@@ -103,7 +103,7 @@ The requirement is not "make [`Sky`][Sky] 🌌 call Vite with more inputs". It
 
 ### Actor swimlanes
 
-| Step | [Maintain][Maintain] 💪🏻                     | [Rest][Rest] ⛱️                  | [Sky][Sky] 🌌                      | Tauri/Mountain          |
+| Step | [Maintain][Maintain] 💪🏻                     | [Rest][Rest] ⛱️                  | [Sky][Sky] 🌌                     | Tauri/Mountain          |
 | ---- | ------------------------------------------- | -------------------------------- | --------------------------------- | ----------------------- |
 | 1    | Resolve profile/route into one plan row     | —                                | —                                 | —                       |
 | 2    | Write `BundleRequest` / pass explicit flags | —                                | —                                 | —                       |
@@ -127,13 +127,13 @@ values; [`Sky`][Sky] 🌌 consumes the resulting manifest.
 | `variant`  | `electron`, `browser`, `workbench`, `sessions`                                                    | [Maintain][Maintain] 💪🏻                   |
 | `entry`    | logical entry (`workbench`)                                                                       | [Maintain][Maintain] 💪🏻 → [Rest][Rest] ⛱️ |
 | `shims`    | `rest-payload`, `electron-ipc`                                                                    | [Rest][Rest] ⛱️                           |
-| `overlays` | `nls`, `telemetry`, `phase-advance`, `wind-preload`, `electron-bootstrap`, `skybridge`, `workers` | [Maintain][Maintain] 💪🏻 → [Sky][Sky] 🌌    |
+| `overlays` | `nls`, `telemetry`, `phase-advance`, `wind-preload`, `electron-bootstrap`, `skybridge`, `workers` | [Maintain][Maintain] 💪🏻 → [Sky][Sky] 🌌   |
 | `base`     | `/RestBundle/<variant>/`                                                                          | [Maintain][Maintain] 💪🏻                   |
 | `buildID`  | content/config digest                                                                             | [Maintain][Maintain] 💪🏻 → [Rest][Rest] ⛱️ |
 
 Variant rows:
 
-| Variant     | [Rest][Rest] ⛱️ entry (after compile/shim)                                                                                            | [Rest][Rest] shims             | [Sky][Sky] 🌌 overlays                                                                             |
+| Variant     | [Rest][Rest] ⛱️ entry (after compile/shim)                                                                                            | [Rest][Rest] shims             | [Sky][Sky] 🌌 overlays                                                                            |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------- |
 | `electron`  | `vs/code/electron-browser/workbench/workbench.js`                                                                                     | `rest-payload`, `electron-ipc` | `nls`, `telemetry`, `phase-advance`, `wind-preload`, `electron-bootstrap`, `skybridge`, `workers` |
 | `browser`   | `vs/code/browser/workbench/workbench.js`                                                                                              | `rest-payload`                 | `nls`, `telemetry`, `workers`                                                                     |
@@ -516,9 +516,9 @@ not read by [`Sky`][Sky] 🌌 in manifest mode.
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | Compiled [Rest][Rest] ⛱️ tree or entry missing                    | [Rest][Rest] `WorkbenchBundle` fails; no manifest.                                          |
 | [Rest][Rest] ⛱️ bundle fails                                      | Build fails; no manifest; the staging directory is removed and the previous bundle remains. |
-| Manifest missing/invalid                                          | [Maintain][Maintain] 💪🏻 fails before [Sky][Sky] 🌌; no page emitted.                         |
+| Manifest missing/invalid                                          | [Maintain][Maintain] 💪🏻 fails before [Sky][Sky] 🌌; no page emitted.                        |
 | File hash mismatch                                                | [Maintain][Maintain] 💪🏻 fails; no page emitted.                                             |
-| `runtime.vscodeFileRoot` not under `base` in bundled mode         | [Maintain][Maintain] 💪🏻 fails; [Sky][Sky] 🌌 also rejects the manifest.                      |
+| `runtime.vscodeFileRoot` not under `base` in bundled mode         | [Maintain][Maintain] 💪🏻 fails; [Sky][Sky] 🌌 also rejects the manifest.                     |
 | Unknown variant/mode, non-workbench entry, or non-empty externals | [Rest][Rest] ⛱️ refuses; no manifest.                                                       |
 | Publish rename fails                                              | The previous bundle is restored; build fails.                                               |
 | Cache hit with changed defines/config                             | Cache key changes; rebuild.                                                                 |

@@ -12,7 +12,6 @@
 
 #[test]
 fn Fn() {
-
 	for Phase in ["Init", "Upgrade"] {
 		let Out = For_Lifecycle(Phase, "store-owner", "conn-1");
 

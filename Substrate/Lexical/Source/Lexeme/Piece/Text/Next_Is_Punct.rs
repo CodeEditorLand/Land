@@ -2,7 +2,6 @@
 
 /// Whether the next non-trivia piece is punctuation.
 pub(in crate::Lexeme::Piece) fn Fn(Pieces:&[Piece], Start:usize) -> bool {
-
 	let mut Index = Start;
 
 	while Index < Pieces.len() {

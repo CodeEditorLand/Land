@@ -13,7 +13,6 @@
 pub(in crate::Markdown::Table::Format) fn Fn(
 	Source:&str,
 ) -> Option<super::super::Markup::Node::Struct> {
-
 	let mut Root:Option<super::super::Markup::Node::Struct> = None;
 
 	let mut Stack:Vec<super::super::Markup::Node::Struct> = Vec::new();
@@ -30,9 +29,7 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 
 			super::super::Markup::Append::Fn(
 				&mut Root,
-
 				&mut Stack,
-
 				super::super::Markup::Literal::Fn(Source[At..End].to_string()),
 			);
 
@@ -83,9 +80,7 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 
 		super::super::Markup::Append::Fn(
 			&mut Root,
-
 			&mut Stack,
-
 			super::Element::Fn(&Source[At + 1..Stop]),
 		);
 

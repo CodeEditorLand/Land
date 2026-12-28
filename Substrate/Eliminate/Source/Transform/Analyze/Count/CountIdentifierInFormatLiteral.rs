@@ -6,7 +6,6 @@
 /// `{{{{{Key}}}}}` is two literal braces followed by a real `{Key}` capture,
 /// even though the capture's opening brace is immediately preceded by `{`.
 pub(crate) fn Fn(Literal:&str, Target:&str) -> usize {
-
 	let Chars:Vec<char> = Literal.chars().collect();
 
 	let mut Count = 0usize;
@@ -31,9 +30,7 @@ pub(crate) fn Fn(Literal:&str, Target:&str) -> usize {
 				let mut Name = String::new();
 
 				while End < Chars.len()
-
 					&& (Chars[End].is_alphanumeric() || Chars[End] == '_')
-
 				{
 					Name.push(Chars[End]);
 

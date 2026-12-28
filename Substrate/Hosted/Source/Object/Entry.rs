@@ -20,7 +20,6 @@ use super::{Key::Key, Owner::Owner};
 /// One owned object.
 #[derive(Debug, Clone)]
 pub struct Entry<Value = ()> {
-
 	/// Stable object key.
 	pub Key:Key,
 
@@ -40,7 +39,6 @@ pub struct Entry<Value = ()> {
 /// Answer to a successful register or update.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Receipt {
-
 	/// Stable object key.
 	pub Key:Key,
 
@@ -54,7 +52,6 @@ pub struct Receipt {
 /// Lifetime counters of one registry.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Counters {
-
 	/// Successful registrations (exclusive or first upsert).
 	pub Registrations:u64,
 

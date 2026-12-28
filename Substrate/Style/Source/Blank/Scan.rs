@@ -13,7 +13,6 @@
 /// What one line did to the depths.
 #[derive(Debug, Clone, Default)]
 pub struct Struct {
-
 	/// How many parentheses the line opened, less how many it closed.
 	pub Paren:i64,
 

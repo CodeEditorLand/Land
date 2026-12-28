@@ -46,12 +46,10 @@ pub mod Try_Send;
 use std::sync::{Arc, atomic::AtomicBool};
 
 pub use Bounded::bounded;
-
 use tokio::sync::mpsc;
 
 /// A cloneable bounded typed port.
 pub struct Port<T> {
-
 	/// The underlying bounded sender.
 	sender:mpsc::Sender<T>,
 
@@ -60,14 +58,12 @@ pub struct Port<T> {
 }
 
 impl<T> Clone for Port<T> {
-
 	fn clone(&self) -> Self {
 		Self { sender:self.sender.clone(), closed:self.closed.clone() }
 	}
 }
 
 impl<T> std::fmt::Debug for Port<T> {
-
 	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter
 			.debug_struct("Port")

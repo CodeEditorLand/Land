@@ -14,7 +14,6 @@ pub fn Fn(
 
 	Existing:&[Type],
 ) -> Result<(Vec<Type>, Vec<Touch>), String> {
-
 	let Composition = Compositions
 		.iter()
 		.find(|Each| Each.ID == Active)
@@ -25,15 +24,12 @@ pub fn Fn(
 	for Capability in Capabilities {
 		let Present = crate::Contract::Composition::Provides_Capability::Fn(
 			Composition,
-
 			Capability,
 		);
 
 		Desired.push(Rail_Of::Fn(
 			&format!("Capability/{}", Capability.ID),
-
 			if Present { "On" } else { "Off" },
-
 			0,
 		));
 	}
@@ -41,17 +37,13 @@ pub fn Fn(
 	for Route in Routes {
 		let Present = crate::Contract::Composition::Provides_With::Fn(
 			Capabilities,
-
 			Composition,
-
 			&Route.Capability,
 		) && Route.State != "Refused";
 
 		Desired.push(Rail_Of::Fn(
 			&format!("Route/{}", Route.Command),
-
 			if Present { "On" } else { "Off" },
-
 			0,
 		));
 	}

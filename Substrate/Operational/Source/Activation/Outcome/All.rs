@@ -9,7 +9,6 @@
 //! - Three outcomes only.
 
 impl super::Enum {
-
 	/// Every outcome.
 	pub fn All() -> [Self; 3] { [Self::Completed, Self::Refused, Self::Failed] }
 }

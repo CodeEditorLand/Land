@@ -36,14 +36,12 @@ use ::Reactor::Job::{
 	RecordCause,
 	RecordKind,
 };
-
 use tokio::sync::oneshot;
 
 use super::Job_Support::{eventually, next, runtime, start};
 
 #[test]
 fn Zero_Timeout_Settles_TimedOut_Without_Polling_The_Job() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
@@ -84,7 +82,6 @@ fn Zero_Timeout_Settles_TimedOut_Without_Polling_The_Job() {
 
 		assert_eq!(
 			next(&mut events).await,
-
 			Event::Settled {
 				key:"alpha",
 				op,
@@ -119,7 +116,6 @@ fn Zero_Timeout_Settles_TimedOut_Without_Polling_The_Job() {
 
 #[test]
 fn Timeout_Signals_Cooperative_Token_And_Reclaims_The_Permit() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
@@ -175,7 +171,6 @@ fn Timeout_Signals_Cooperative_Token_And_Reclaims_The_Permit() {
 
 		assert_eq!(
 			next(&mut events).await,
-
 			Event::Settled {
 				key:"alpha",
 				op,
@@ -198,7 +193,6 @@ fn Timeout_Signals_Cooperative_Token_And_Reclaims_The_Permit() {
 					async { Ok::<u32, String>(8) }
 				})
 				.await,
-
 			Ok(8)
 		);
 
@@ -210,7 +204,6 @@ fn Timeout_Signals_Cooperative_Token_And_Reclaims_The_Permit() {
 
 		assert_eq!(
 			view.ledger.iter().map(|row| row.kind).collect::<Vec<_>>(),
-
 			vec![RecordKind::TimedOut, RecordKind::Completed]
 		);
 
@@ -225,7 +218,6 @@ fn Timeout_Signals_Cooperative_Token_And_Reclaims_The_Permit() {
 
 #[test]
 fn Cancel_By_Operation_Key_And_Logical_Key_Rejects_Stale_Keys() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
@@ -276,7 +268,6 @@ fn Cancel_By_Operation_Key_And_Logical_Key_Rejects_Stale_Keys() {
 
 		assert_eq!(
 			next(&mut events).await,
-
 			Event::Settled {
 				key:"alpha",
 				op,
@@ -355,7 +346,6 @@ fn Cancel_By_Operation_Key_And_Logical_Key_Rejects_Stale_Keys() {
 
 		assert_eq!(
 			next(&mut events).await,
-
 			Event::Settled {
 				key:"alpha",
 				op:new_op,
@@ -378,7 +368,6 @@ fn Cancel_By_Operation_Key_And_Logical_Key_Rejects_Stale_Keys() {
 
 #[test]
 fn Cancel_All_Cancels_Every_Live_Flight() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
@@ -472,7 +461,6 @@ fn Cancel_All_Cancels_Every_Live_Flight() {
 
 #[test]
 fn Panicking_Job_Settles_Cancelled_And_Broker_Keeps_Serving() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options::default());
@@ -504,7 +492,6 @@ fn Panicking_Job_Settles_Cancelled_And_Broker_Keeps_Serving() {
 
 		assert_eq!(
 			next(&mut events).await,
-
 			Event::Settled {
 				key:"boom",
 				op,
@@ -529,7 +516,6 @@ fn Panicking_Job_Settles_Cancelled_And_Broker_Keeps_Serving() {
 					async { Ok::<u32, String>(3) }
 				})
 				.await,
-
 			Ok(3)
 		);
 

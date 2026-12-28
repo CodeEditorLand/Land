@@ -16,7 +16,6 @@ pub fn Fn(
 
 	Guard:&str,
 ) -> Machine::Type {
-
 	Machine::Type {
 		Event:String::from(Event),
 

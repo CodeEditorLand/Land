@@ -5,7 +5,6 @@
 //! - `Dir(<Relative>)` creates and returns `<Root>/<Relative>` as a directory.
 
 impl Struct {
-
 	/// Create and return `<Root>/<Relative>` as a directory.
 	///
 	/// # Panics

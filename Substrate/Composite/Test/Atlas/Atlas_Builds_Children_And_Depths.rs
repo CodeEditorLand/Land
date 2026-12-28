@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Each = Sample();
 
 	assert_eq!(Each.Count(), 4);

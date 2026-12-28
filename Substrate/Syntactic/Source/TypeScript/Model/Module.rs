@@ -15,7 +15,6 @@ pub mod Section;
 /// declarations.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Struct {
-
 	/// The ordered module sections.
 	pub Sections:Vec<Section::Enum>,
 }

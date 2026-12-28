@@ -23,7 +23,6 @@ pub fn Fn(
 
 	Provider:&dyn Provider::Trait,
 ) -> Result<Tree::Summary::Struct, String> {
-
 	let Authored = Path::new(Authored_Dir);
 
 	if !Authored.is_dir() {
@@ -42,11 +41,8 @@ pub fn Fn(
 
 	Tree::OutWith::Fn(
 		Authored,
-
 		&Path::new(Out_Dir).join("Factory"),
-
 		Roots,
-
 		Provider,
 	)
 }

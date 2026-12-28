@@ -13,7 +13,6 @@
 //!   `iter()`.
 
 impl<T> IntoIterator for super::Ring<T> {
-
 	type Item = T;
 
 	type IntoIter = std::collections::vec_deque::IntoIter<T>;
@@ -22,7 +21,6 @@ impl<T> IntoIterator for super::Ring<T> {
 }
 
 impl<'a, T> IntoIterator for &'a super::Ring<T> {
-
 	type Item = &'a T;
 
 	type IntoIter = std::collections::vec_deque::Iter<'a, T>;

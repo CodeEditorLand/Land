@@ -35,22 +35,18 @@ pub const Directory:&str = "leases";
 
 /// The held lease; removes its file on drop.
 pub struct Guard {
-
 	At:PathBuf,
 }
 
 /// Acquire one advisory lease on `Slot` under `Root`.
 pub fn Acquire(Root:&Path, Slot:&str, _Ttl:Duration) -> Option<Guard> {
-
 	let Directory_Path = Root.join(Directory);
 
 	std::fs::create_dir_all(&Directory_Path).ok()?;
 
 	let At = Directory_Path.join(format!(
 		"{Slot}.{}.{}.lease",
-
 		std::process::id(),
-
 		NEXT.fetch_add(1, Ordering::Relaxed)
 	));
 
@@ -61,7 +57,6 @@ pub fn Acquire(Root:&Path, Slot:&str, _Ttl:Duration) -> Option<Guard> {
 
 /// Whether any live lease file for `Slot` is younger than `Ttl`.
 pub fn Active(Root:&Path, Slot:&str, Ttl:Duration) -> bool {
-
 	if Ttl.is_zero() {
 		return false;
 	}
@@ -91,7 +86,6 @@ pub fn Active(Root:&Path, Slot:&str, Ttl:Duration) -> bool {
 
 /// Remove every lease file at least `Ttl` old; returns how many were removed.
 pub fn Sweep(Root:&Path, Ttl:Duration) -> u64 {
-
 	let Ok(Entries) = std::fs::read_dir(Root.join(Directory)) else {
 		return 0;
 	};
@@ -108,9 +102,7 @@ pub fn Sweep(Root:&Path, Ttl:Duration) -> u64 {
 		}
 
 		if Expired(&Entry.path(), Ttl)
-
 			&& std::fs::remove_file(Entry.path()).is_ok()
-
 		{
 			Removed += 1;
 		}
@@ -121,7 +113,6 @@ pub fn Sweep(Root:&Path, Ttl:Duration) -> u64 {
 
 /// Number of lease files currently present below `Root/leases`.
 pub fn Count(Root:&Path) -> u64 {
-
 	let Ok(Entries) = std::fs::read_dir(Root.join(Directory)) else {
 		return 0;
 	};
@@ -134,9 +125,7 @@ pub fn Count(Root:&Path) -> u64 {
 
 /// Whether a lease file is missing or at least `Ttl` old.
 fn Expired(At:&Path, Ttl:Duration) -> bool {
-
 	let Ok(Modified) = std::fs::metadata(At).and_then(|Meta| Meta.modified())
-
 	else {
 		return true;
 	};
@@ -149,6 +138,5 @@ fn Expired(At:&Path, Ttl:Duration) -> bool {
 }
 
 impl Drop for Guard {
-
 	fn drop(&mut self) { let _ = std::fs::remove_file(&self.At); }
 }

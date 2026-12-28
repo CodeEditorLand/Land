@@ -2,7 +2,6 @@
 
 /// Edits collected while walking one parsed source.
 pub struct Struct<'a> {
-
 	/// The source revision the spans belong to.
 	pub Source:&'a str,
 
@@ -11,7 +10,6 @@ pub struct Struct<'a> {
 }
 
 impl<'a> Struct<'a> {
-
 	/// Start an empty edit set for one source revision.
 	pub fn New(Source:&'a str) -> Self { Self { Source, Items:Vec::new() } }
 
@@ -29,11 +27,8 @@ impl<'a> Struct<'a> {
 	) -> Result<(), Fault> {
 		let Item = Edit::New(
 			self.Source,
-
 			Span.start as usize,
-
 			Span.end as usize,
-
 			Replacement,
 		)
 		.map_err(Fault::Refusal)?;

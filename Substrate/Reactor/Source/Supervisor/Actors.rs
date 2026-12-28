@@ -24,7 +24,6 @@
 use super::ChildID;
 
 impl super::Supervisor<()> {
-
 	/// Spawn an `Actor::Reactor` runner as a supervised child.
 	pub fn spawn_reactor<R, S>(
 		&mut self,
@@ -35,10 +34,8 @@ impl super::Supervisor<()> {
 
 		sink:S,
 	) -> (crate::Actor::ReactorHandle<R::Command>, ChildID)
-
 	where
 		R: crate::Actor::Reactor,
-
 		S: FnMut(R::Event) + Send + 'static, {
 		let (handle, abort) =
 			crate::Actor::spawn_in(reactor, capacity, sink, &mut self.tasks);
@@ -56,18 +53,13 @@ impl super::Supervisor<()> {
 
 		sink:S,
 	) -> (crate::Actor::ProactorHandle<P::Completion>, ChildID)
-
 	where
 		P: crate::Actor::Proactor,
-
 		S: FnMut(P::Event) + Send + 'static, {
 		let (handle, abort) = crate::Actor::spawn_proactor_in(
 			proactor,
-
 			capacity,
-
 			sink,
-
 			&mut self.tasks,
 		);
 

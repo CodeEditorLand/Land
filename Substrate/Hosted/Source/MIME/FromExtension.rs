@@ -19,51 +19,28 @@
 /// Every canonical extension row: `(extension without dot, media type)`.
 pub const ROWS:&[(&str, &str)] = &[
 	("cjs", "application/javascript; charset=utf-8"),
-
 	("css", "text/css; charset=utf-8"),
-
 	("eot", "application/vnd.ms-fontobject"),
-
 	("gif", "image/gif"),
-
 	("htm", "text/html; charset=utf-8"),
-
 	("html", "text/html; charset=utf-8"),
-
 	("ico", "image/x-icon"),
-
 	("jpeg", "image/jpeg"),
-
 	("jpg", "image/jpeg"),
-
 	("js", "application/javascript; charset=utf-8"),
-
 	("json", "application/json; charset=utf-8"),
-
 	("map", "application/json; charset=utf-8"),
-
 	("md", "text/markdown; charset=utf-8"),
-
 	("mjs", "application/javascript; charset=utf-8"),
-
 	("otf", "font/otf"),
-
 	("png", "image/png"),
-
 	("svg", "image/svg+xml"),
-
 	("ttf", "font/ttf"),
-
 	("txt", "text/plain; charset=utf-8"),
-
 	("wasm", "application/wasm"),
-
 	("webp", "image/webp"),
-
 	("woff", "font/woff"),
-
 	("woff2", "font/woff2"),
-
 	("xml", "application/xml"),
 ];
 
@@ -71,7 +48,6 @@ pub mod Bare;
 
 /// Media type for one extension, or `None` when the table has no row.
 pub fn Fn(Extension:&str) -> Option<&'static str> {
-
 	let Extension = Extension.strip_prefix('.').unwrap_or(Extension);
 
 	if Extension.is_empty() {

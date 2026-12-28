@@ -29,7 +29,6 @@ pub fn Parse(Text:&str) -> Shape { Parse_At(Text, 0) }
 
 /// Depth-capped recursive parser.
 fn Parse_At(Text:&str, Depth:usize) -> Shape {
-
 	if Depth > MAX_DEPTH {
 		return Shape::Unknown;
 	}
@@ -228,13 +227,11 @@ fn Parse_At(Text:&str, Depth:usize) -> Shape {
 
 /// Whether `S` has a `=>` at top level.
 fn Has_Top_Level_Arrow(S:&str) -> bool {
-
 	Top_Level_Positions(S).into_iter().any(|Index| S[Index..].starts_with("=>"))
 }
 
 /// Whether `S` is a top-level conditional type `T extends U ? X : Y`.
 fn Is_Conditional(S:&str) -> bool {
-
 	let mut Seen_Extends = false;
 
 	for Index in Top_Level_Positions(S) {
@@ -248,10 +245,8 @@ fn Is_Conditional(S:&str) -> bool {
 
 				if Before
 					.map_or(true, |Character| !Is_Ident_Continue(Character))
-
 					&& Next
 						.map_or(true, |Character| !Is_Ident_Continue(Character))
-
 				{
 					Seen_Extends = true;
 				}
@@ -266,7 +261,6 @@ fn Is_Conditional(S:&str) -> bool {
 
 /// Try to parse `S` as a function or constructor type.
 fn Try_Function(S:&str, Depth:usize) -> Option<Shape> {
-
 	let mut Rest = S;
 
 	// Leading generic type parameters: `<T>(a: T) => T`.
@@ -300,14 +294,12 @@ fn Try_Function(S:&str, Depth:usize) -> Option<Shape> {
 
 	Some(Shape::Function(
 		Parse_Param_Shapes(&Rest[1..Close], Depth + 1),
-
 		Box::new(Parse_At(Return_Text, Depth + 1)),
 	))
 }
 
 /// Parse the parameter list of a function type into parameter shapes.
 fn Parse_Param_Shapes(Inner:&str, Depth:usize) -> Vec<Shape> {
-
 	let mut Shapes:Vec<Shape> = Vec::new();
 
 	for Piece in Split_Top_Level(Inner, &[',']) {
@@ -339,7 +331,6 @@ fn Parse_Param_Shapes(Inner:&str, Depth:usize) -> Vec<Shape> {
 
 /// Parse a tuple literal `[A, B, ...]`; labeled elements use `name: Type`.
 fn Parse_Tuple(S:&str, Depth:usize) -> Shape {
-
 	let Some(Close) = Matching_Delimiter(S, 0, '[', ']') else {
 		return Shape::Unknown;
 	};
@@ -380,7 +371,6 @@ fn Parse_Tuple(S:&str, Depth:usize) -> Shape {
 
 				None => Part,
 			},
-
 			Depth + 1,
 		));
 	}
@@ -391,7 +381,6 @@ fn Parse_Tuple(S:&str, Depth:usize) -> Shape {
 /// Parse an object literal type with fields, method signatures and index
 /// signatures.
 fn Parse_Object_Type(S:&str, Depth:usize) -> Shape {
-
 	let Some(Close) = Matching_Delimiter(S, 0, '{', '}') else {
 		return Shape::Unknown;
 	};
@@ -426,10 +415,8 @@ fn Parse_Object_Type(S:&str, Depth:usize) -> Shape {
 		// Construct signatures `new (...) : T` have no structural field model.
 		if let Some(After) = Member.strip_prefix("new") {
 			if After.is_empty()
-
 				|| After.chars().next().is_some_and(|Character| {
 					Character.is_whitespace()
-
 						|| Character == '('
 						|| Character == '<'
 				}) {
@@ -440,7 +427,6 @@ fn Parse_Object_Type(S:&str, Depth:usize) -> Shape {
 		// Index signature `[key: string]: T` or mapped type `[K in ...]: T`.
 		if Member.starts_with('[') {
 			let Some(Bracket_Close) = Matching_Delimiter(Member, 0, '[', ']')
-
 			else {
 				return Shape::UnknownNamed(S.to_string());
 			};
@@ -479,7 +465,6 @@ fn Parse_Object_Type(S:&str, Depth:usize) -> Shape {
 		} else if Rest.starts_with('(') {
 			// Method signature `name(params): Return`.
 			let Some(Paren_Close) = Matching_Delimiter(Rest, 0, '(', ')')
-
 			else {
 				return Shape::UnknownNamed(S.to_string());
 			};
@@ -492,13 +477,10 @@ fn Parse_Object_Type(S:&str, Depth:usize) -> Shape {
 
 			Fields.push((
 				Name,
-
 				Shape::Function(
 					Parse_Param_Shapes(&Rest[1..Paren_Close], Depth + 1),
-
 					Box::new(Parse_At(Return_Text, Depth + 1)),
 				),
-
 				Optional,
 			));
 		} else {
@@ -532,7 +514,6 @@ fn Parse_Object_Type(S:&str, Depth:usize) -> Shape {
 /// Parse a field name (identifier or quoted string) and return the remaining
 /// text after it.
 fn Parse_Field_Name(Member:&str) -> Option<(String, &str)> {
-
 	if Member.starts_with('"') || Member.starts_with('\'') {
 		let (Name, End) = Parse_String_Literal(Member)?;
 
@@ -544,14 +525,12 @@ fn Parse_Field_Name(Member:&str) -> Option<(String, &str)> {
 		.as_bytes()
 		.first()
 		.is_some_and(|Byte| Byte.is_ascii_digit() || *Byte == b'-')
-
 	{
 		let mut End = 0usize;
 
 		for (Index, Character) in Member.char_indices() {
 			if !(Character.is_ascii_alphanumeric()
 				|| matches!(Character, '_' | '.' | '+' | '-'))
-
 			{
 				break;
 			}
@@ -594,7 +573,6 @@ fn Parse_Field_Name(Member:&str) -> Option<(String, &str)> {
 /// Parse a generic application (`Array<T>`, `Record<K, V>`, `Promise<T>`, ...)
 /// or a dotted named reference.
 fn Parse_Named(S:&str, Depth:usize) -> Shape {
-
 	let Generic_Open = Top_Level_Positions(S)
 		.into_iter()
 		.find(|Index| S[*Index..].starts_with('<'));
@@ -616,7 +594,6 @@ fn Parse_Named(S:&str, Depth:usize) -> Shape {
 						"Array" | "ReadonlyArray" if Args.len() == 1 => {
 							return Shape::Array(Box::new(Parse_At(
 								Args[0],
-
 								Depth + 1,
 							)));
 						},
@@ -624,7 +601,6 @@ fn Parse_Named(S:&str, Depth:usize) -> Shape {
 						"Promise" if Args.len() == 1 => {
 							return Shape::Promise(Box::new(Parse_At(
 								Args[0],
-
 								Depth + 1,
 							)));
 						},
@@ -632,7 +608,6 @@ fn Parse_Named(S:&str, Depth:usize) -> Shape {
 						"Thenable" if Args.len() == 1 => {
 							return Shape::Thenable(Box::new(Parse_At(
 								Args[0],
-
 								Depth + 1,
 							)));
 						},
@@ -640,7 +615,6 @@ fn Parse_Named(S:&str, Depth:usize) -> Shape {
 						"Record" if Args.len() == 2 => {
 							return Shape::Record(Box::new(Parse_At(
 								Args[1],
-
 								Depth + 1,
 							)));
 						},
@@ -664,7 +638,6 @@ fn Parse_Named(S:&str, Depth:usize) -> Shape {
 /// Split a labeled element `name: Type` or `name?: Type` at its top-level
 /// colon; returns `(label, optional, type text)`.
 fn Split_Label(Part:&str) -> Option<(&str, bool, &str)> {
-
 	let Colon = Find_Top_Level_Colon(Part)?;
 
 	let mut Label = Part[..Colon].trim();
@@ -686,7 +659,6 @@ fn Split_Label(Part:&str) -> Option<(&str, bool, &str)> {
 
 /// Find the first `:` at top level.
 fn Find_Top_Level_Colon(Text:&str) -> Option<usize> {
-
 	Top_Level_Positions(Text)
 		.into_iter()
 		.find(|Index| Text[*Index..].starts_with(':'))
@@ -694,7 +666,6 @@ fn Find_Top_Level_Colon(Text:&str) -> Option<usize> {
 
 /// Flatten nested unions produced by parenthesized members.
 fn Flatten_Union(Shapes:Vec<Shape>) -> Shape {
-
 	let mut Flat:Vec<Shape> = Vec::new();
 
 	for Item in Shapes {
@@ -714,7 +685,6 @@ fn Flatten_Union(Shapes:Vec<Shape>) -> Shape {
 
 /// Flatten nested intersections produced by parenthesized members.
 fn Flatten_Intersection(Shapes:Vec<Shape>) -> Shape {
-
 	let mut Flat:Vec<Shape> = Vec::new();
 
 	for Item in Shapes {
@@ -734,7 +704,6 @@ fn Flatten_Intersection(Shapes:Vec<Shape>) -> Shape {
 
 /// Strip `Keyword` when it is a whole word followed by whitespace.
 fn Strip_Keyword<'a>(Text:&'a str, Keyword:&str) -> Option<&'a str> {
-
 	let Rest = Text.strip_prefix(Keyword)?;
 
 	if !Rest.chars().next()?.is_whitespace() {
@@ -746,7 +715,6 @@ fn Strip_Keyword<'a>(Text:&'a str, Keyword:&str) -> Option<&'a str> {
 
 /// Replace comments with spaces, preserving newlines and quoted strings.
 fn Strip_Comments(Text:&str) -> String {
-
 	let mut Out = String::with_capacity(Text.len());
 
 	let mut Chars = Text.chars().peekable();
@@ -840,7 +808,6 @@ fn Strip_Comments(Text:&str) -> String {
 
 /// Split `Text` at top-level separators, skipping quoted strings and `=>`.
 fn Split_Top_Level<'a>(Text:&'a str, Separators:&[char]) -> Vec<&'a str> {
-
 	let mut Parts:Vec<&'a str> = Vec::new();
 
 	let mut Start = 0usize;
@@ -877,7 +844,6 @@ fn Split_Top_Level<'a>(Text:&'a str, Separators:&[char]) -> Vec<&'a str> {
 
 			'>' => {
 				if !(Text[..Index].trim_end().chars().next_back() == Some('='))
-
 				{
 					Angle = Angle.saturating_sub(1);
 				}
@@ -917,7 +883,6 @@ fn Split_Top_Level<'a>(Text:&'a str, Separators:&[char]) -> Vec<&'a str> {
 
 /// Byte indices of characters outside quotes and at zero bracket depth.
 fn Top_Level_Positions(Text:&str) -> Vec<usize> {
-
 	let mut Positions:Vec<usize> = Vec::new();
 
 	let mut Angle = 0usize;
@@ -1023,7 +988,6 @@ fn Top_Level_Positions(Text:&str) -> Vec<usize> {
 /// Split object members at top-level `;`, `,` or newline; a newline that
 /// continues a union/intersection or arrow is not a separator.
 fn Split_Members(Text:&str) -> Vec<&str> {
-
 	let mut Parts:Vec<&str> = Vec::new();
 
 	let mut Start = 0usize;
@@ -1060,7 +1024,6 @@ fn Split_Members(Text:&str) -> Vec<&str> {
 
 			'>' => {
 				if !(Text[..Index].trim_end().chars().next_back() == Some('='))
-
 				{
 					Angle = Angle.saturating_sub(1);
 				}
@@ -1091,14 +1054,12 @@ fn Split_Members(Text:&str) -> Vec<&str> {
 			{
 				let Continuation = matches!(
 					Text[..Index].trim_end().chars().next_back(),
-
 					Some('|' | '&' | ':' | '=' | '>')
 				) || matches!(
 					Text[Index + Character.len_utf8()..]
 						.trim_start()
 						.chars()
 						.next(),
-
 					Some('|' | '&')
 				);
 
@@ -1128,7 +1089,6 @@ fn Matching_Delimiter(
 
 	Close:char,
 ) -> Option<usize> {
-
 	let mut Depth = 0usize;
 
 	let mut Quote:Option<char> = None;
@@ -1166,7 +1126,6 @@ fn Matching_Delimiter(
 			// The `>` of an arrow `=>` closes no angle bracket.
 			if Close == '>'
 				&& Text[..Index].trim_end().chars().next_back() == Some('=')
-
 			{
 				continue;
 			}
@@ -1185,7 +1144,6 @@ fn Matching_Delimiter(
 /// Parse a quoted string literal; returns the unescaped value and the byte
 /// offset just after the closing quote.
 fn Parse_String_Literal(S:&str) -> Option<(String, usize)> {
-
 	let Quote = S.chars().next()?;
 
 	if Quote != '"' && Quote != '\'' && Quote != '`' {
@@ -1306,7 +1264,6 @@ fn Parse_String_Literal(S:&str) -> Option<(String, usize)> {
 
 /// Decode exactly `Count` hexadecimal digits starting at `Start`.
 fn Decode_Hex(Text:&str, Start:usize, Count:usize) -> Option<(u32, usize)> {
-
 	let Bytes = Text.as_bytes();
 
 	let End = Start.checked_add(Count)?;
@@ -1339,7 +1296,6 @@ fn Is_Number_Literal(S:&str) -> bool { Parse_Number_Literal(S).is_some() }
 
 /// Parse one numeric literal type text into its numeric value.
 pub(super) fn Parse_Number_Literal(Text:&str) -> Option<f64> {
-
 	let Text = Text.trim();
 
 	if Text.is_empty() {
@@ -1360,21 +1316,18 @@ pub(super) fn Parse_Number_Literal(Text:&str) -> Option<f64> {
 
 	if let Some(Digits) =
 		Body.strip_prefix("0x").or_else(|| Body.strip_prefix("0X"))
-
 	{
 		return Parse_Radix_Literal(Sign, Digits, 16);
 	}
 
 	if let Some(Digits) =
 		Body.strip_prefix("0b").or_else(|| Body.strip_prefix("0B"))
-
 	{
 		return Parse_Radix_Literal(Sign, Digits, 2);
 	}
 
 	if let Some(Digits) =
 		Body.strip_prefix("0o").or_else(|| Body.strip_prefix("0O"))
-
 	{
 		return Parse_Radix_Literal(Sign, Digits, 8);
 	}
@@ -1395,7 +1348,6 @@ pub(super) fn Parse_Number_Literal(Text:&str) -> Option<f64> {
 
 /// Parse the digits of a `0x`/`0b`/`0o` literal into a floating value.
 fn Parse_Radix_Literal(Sign:f64, Digits:&str, Radix:u32) -> Option<f64> {
-
 	if Digits.is_empty() {
 		return None;
 	}
@@ -1430,7 +1382,6 @@ fn Parse_Radix_Literal(Sign:f64, Digits:&str, Radix:u32) -> Option<f64> {
 /// Whether every `_` in `Text` sits between two bytes accepted by `Is_Digit`;
 /// leading, trailing and repeated separators are rejected.
 fn Underscores_Between(Text:&str, Is_Digit:impl Fn(u8) -> bool) -> bool {
-
 	let Bytes = Text.as_bytes();
 
 	if Bytes.first() == Some(&b'_') || Bytes.last() == Some(&b'_') {
@@ -1447,9 +1398,7 @@ fn Underscores_Between(Text:&str, Is_Digit:impl Fn(u8) -> bool) -> bool {
 		let Next = Bytes.get(Index + 1);
 
 		if !Previous.is_some_and(|Byte| Is_Digit(*Byte))
-
 			|| !Next.is_some_and(|Byte| Is_Digit(*Byte))
-
 		{
 			return false;
 		}
@@ -1460,7 +1409,6 @@ fn Underscores_Between(Text:&str, Is_Digit:impl Fn(u8) -> bool) -> bool {
 
 /// Whether `S` is exactly a decimal numeric literal without separators.
 fn Is_Decimal_Literal(S:&str) -> bool {
-
 	let Bytes = S.as_bytes();
 
 	if Bytes.is_empty() {
@@ -1501,7 +1449,6 @@ fn Is_Decimal_Literal(S:&str) -> bool {
 		Index += 1;
 
 		if Index < Bytes.len() && (Bytes[Index] == b'+' || Bytes[Index] == b'-')
-
 		{
 			Index += 1;
 		}
@@ -1522,19 +1469,16 @@ fn Is_Decimal_Literal(S:&str) -> bool {
 
 /// Whether `Character` can start an identifier.
 fn Is_Ident_Start(Character:char) -> bool {
-
 	Character.is_ascii_alphabetic() || Character == '_' || Character == '$'
 }
 
 /// Whether `Character` can continue an identifier.
 fn Is_Ident_Continue(Character:char) -> bool {
-
 	Character.is_ascii_alphanumeric() || Character == '_' || Character == '$'
 }
 
 /// Whether `Text` is one identifier.
 pub(super) fn Is_Identifier(Text:&str) -> bool {
-
 	let mut Chars = Text.chars();
 
 	let Some(First) = Chars.next() else {
@@ -1550,6 +1494,5 @@ pub(super) fn Is_Identifier(Text:&str) -> bool {
 
 /// Whether `Text` is dot-separated identifiers (`Foo`, `Foo.Bar`).
 fn Is_Dotted_Identifier(Text:&str) -> bool {
-
 	!Text.is_empty() && Text.split('.').all(Is_Identifier)
 }

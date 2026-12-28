@@ -35,7 +35,6 @@ pub fn Configure(
 
 	Shape:super::Topology::Tokio,
 ) -> tokio::runtime::Builder {
-
 	let Shape = Shape.Clamped();
 
 	Builder
@@ -50,7 +49,6 @@ pub fn Configure(
 pub fn Build(
 	Shape:super::Topology::Tokio,
 ) -> std::io::Result<tokio::runtime::Runtime> {
-
 	Configure(tokio::runtime::Builder::new_multi_thread(), Shape)
 		.enable_all()
 		.build()
@@ -58,13 +56,11 @@ pub fn Build(
 
 /// Builds a current-thread Tokio runtime with every driver enabled.
 pub fn Current_Thread() -> std::io::Result<tokio::runtime::Runtime> {
-
 	tokio::runtime::Builder::new_current_thread().enable_all().build()
 }
 
 /// The one process-wide shared multi-thread runtime.
 pub fn Shared() -> &'static tokio::runtime::Runtime {
-
 	static SHARED:OnceLock<tokio::runtime::Runtime> = OnceLock::new();
 
 	SHARED.get_or_init(|| {
@@ -83,13 +79,11 @@ pub fn Tauri_Handle() -> tokio::runtime::Handle { Handle() }
 pub fn Tauri_Handle_Of(
 	Runtime:&tokio::runtime::Runtime,
 ) -> tokio::runtime::Handle {
-
 	Runtime.handle().clone()
 }
 
 /// The current Tokio handle, when this thread is inside a runtime.
 pub fn Current() -> Option<tokio::runtime::Handle> {
-
 	tokio::runtime::Handle::try_current().ok()
 }
 
@@ -98,7 +92,6 @@ pub fn Available() -> bool { Current().is_some() }
 
 /// Drives `Future` to completion on the shared runtime.
 pub fn Block_On<F:std::future::Future>(Future:F) -> F::Output {
-
 	Shared().block_on(Future)
 }
 

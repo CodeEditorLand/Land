@@ -15,7 +15,6 @@
 pub(in crate::Markdown::Table::Format) fn Fn(
 	Line:&str,
 ) -> Option<Vec<crate::Markdown::Table::Align::Enum>> {
-
 	let Found = super::Cells::Fn(Line)?;
 
 	if Found.is_empty() {

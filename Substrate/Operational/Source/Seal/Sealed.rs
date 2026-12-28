@@ -18,6 +18,5 @@ pub fn Fn(
 
 	Computed:&str,
 ) -> Result<(), String> {
-
 	Kernel::Identity::Sealed::Fn(Subject, ID, Stored, Computed)
 }

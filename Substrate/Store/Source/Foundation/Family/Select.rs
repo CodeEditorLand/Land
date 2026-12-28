@@ -9,7 +9,6 @@ pub fn Fn<T, K:Ord>(
 
 	Key:impl Fn(&T) -> K,
 ) -> Vec<T> {
-
 	Tabular::Query::Select::Select::Fn(Rows, Predicate, Key)
 }
 

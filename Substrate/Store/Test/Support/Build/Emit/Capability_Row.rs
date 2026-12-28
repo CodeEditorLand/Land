@@ -5,7 +5,6 @@
 //! - `Fn` provides the `Capability_Row` fixture.
 
 pub fn Fn(ID:&str, Compiled:bool, Feature:&str, Tree:&str) -> Capability {
-
 	Capability {
 		Compiled,
 

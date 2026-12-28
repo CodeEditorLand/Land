@@ -9,7 +9,6 @@
 //! - Appends exactly one character.
 
 impl Struct {
-
 	/// Appends one character.
 	pub fn Char(&mut self, Value:char) -> &mut Self {
 		self.Parts.push(Value.to_string());

@@ -2,7 +2,6 @@
 
 #[derive(Clone, Debug)]
 pub struct Struct {
-
 	pub File:String,
 
 	pub Literal:String,

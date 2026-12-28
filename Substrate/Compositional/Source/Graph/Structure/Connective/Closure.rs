@@ -1,7 +1,6 @@
 //! # Graph::Structure::Connective::Closure: Connective::Closure
 
 impl Connective {
-
 	/// The transitive dependency closure of a node: the node itself plus every
 	/// node reachable from it through `Requires`, `Uses`, `Includes` or
 	/// `Provides` edges.
@@ -22,7 +21,6 @@ impl Connective {
 
 				if !matches!(
 					Each.Edge,
-
 					Edge::Requires
 						| Edge::Uses
 						| Edge::Includes
@@ -42,5 +40,4 @@ impl Connective {
 }
 
 use super::Struct as Connective;
-
 use crate::Graph::Vocabulary::{Edge::Enum as Edge, Node::Enum as Node};

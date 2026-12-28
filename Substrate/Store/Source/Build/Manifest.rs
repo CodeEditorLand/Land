@@ -64,7 +64,6 @@ pub mod Derive_From_Rails;
 /// The measured comparison of a built binary against an expected manifest.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Report {
-
 	pub Composition:String,
 
 	pub Binary_Bytes:u64,

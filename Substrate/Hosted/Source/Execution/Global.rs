@@ -15,15 +15,12 @@
 
 /// Returns the process-wide bounded lane handle, initializing it once.
 pub fn Fn() -> &'static Handle {
-
 	static GLOBAL:OnceLock<Handle> = OnceLock::new();
 
 	GLOBAL.get_or_init(|| {
 		Handle::New([
 			Capacity::Fn(Lane::Interactive),
-
 			Capacity::Fn(Lane::Normal),
-
 			Capacity::Fn(Lane::Background),
 		])
 	})
@@ -33,9 +30,7 @@ pub fn Fn() -> &'static Handle {
 pub async fn Submit<F>(Lane:Lane, Operation:F) -> JoinHandle<F::Output>
 where
 	F: Future + Send + 'static,
-
 	F::Output: Send + 'static, {
-
 	Fn().Submit(Lane, Operation).await
 }
 
@@ -47,9 +42,7 @@ pub fn Try_Submit<F>(
 ) -> Result<JoinHandle<F::Output>, Overloaded>
 where
 	F: Future + Send + 'static,
-
 	F::Output: Send + 'static, {
-
 	Fn().Try_Submit(Lane, Operation)
 }
 
@@ -57,9 +50,7 @@ where
 pub async fn Submit_Blocking<F, T>(Lane:Lane, Work:F) -> JoinHandle<T>
 where
 	F: FnOnce() -> T + Send + 'static,
-
 	T: Send + 'static, {
-
 	Fn().Submit_Blocking(Lane, Work).await
 }
 
@@ -71,9 +62,7 @@ pub fn Try_Submit_Blocking<F, T>(
 ) -> Result<JoinHandle<T>, Overloaded>
 where
 	F: FnOnce() -> T + Send + 'static,
-
 	T: Send + 'static, {
-
 	Fn().Try_Submit_Blocking(Lane, Work)
 }
 

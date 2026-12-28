@@ -2,7 +2,6 @@
 
 #[test]
 fn Dependencies_Are_The_Minimal_Closure() {
-
 	let Text = Manifest();
 
 	let Deps =
@@ -41,7 +40,6 @@ fn Dependencies_Are_The_Minimal_Closure() {
 
 	assert_eq!(
 		Found, Allowed,
-
 		"Composite dependency closure must stay {{Evidential, Kernel, bbtree}}"
 	);
 }

@@ -2,7 +2,6 @@
 
 /// Count the identifiers in a macro's token stream, descending into groups.
 pub(crate) fn Fn(Tokens:&TokenStream, Target:&str) -> usize {
-
 	let mut Count = 0;
 
 	for Tree in Tokens.clone() {
@@ -18,7 +17,6 @@ pub(crate) fn Fn(Tokens:&TokenStream, Target:&str) -> usize {
 			TokenTree::Literal(Literal) => {
 				Count += super::CountIdentifierInFormatLiteral::Fn(
 					&Literal.to_string(),
-
 					Target,
 				);
 			},

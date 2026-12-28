@@ -5,7 +5,6 @@
 /// The AST visitor tracks these positions on parsed expressions; a macro's
 /// tokens are flat, so the neighbouring tokens decide instead.
 pub(super) fn Fn(Trees:&[TokenTree], Index:usize) -> bool {
-
 	let Before = match Index {
 		0 => None,
 

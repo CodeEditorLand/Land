@@ -7,28 +7,23 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Report::DigestOf::Fn("abc"),
-
 		Compositional::Graph::Fold::Digest_Of::Fn("abc")
 	);
 
 	assert_eq!(
 		Report::DigestOf::Fn(""),
-
 		Compositional::Graph::Fold::Digest_Of::Fn("")
 	);
 
 	assert_eq!(
 		Report::DigestOf::Fn("abc"),
-
 		"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
 	);
 
 	assert_eq!(
 		Report::DigestOf::Fn(""),
-
 		"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 	);
 

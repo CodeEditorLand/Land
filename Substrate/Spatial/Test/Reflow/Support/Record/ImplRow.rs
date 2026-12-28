@@ -1,7 +1,6 @@
 //! # Spatial::Test::Reflow::Support::Record::ImplRow
 
 impl Row for super::Struct {
-
 	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }

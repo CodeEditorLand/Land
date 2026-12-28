@@ -33,7 +33,6 @@ type Key = (bool, String);
 
 /// Bounded least-recently-used cache state.
 struct State {
-
 	Entries:HashMap<Key, Arc<Compile::Pattern>>,
 
 	Order:VecDeque<Key>,
@@ -46,7 +45,6 @@ static Shared:LazyLock<Mutex<State>> = LazyLock::new(|| {
 
 /// Returns the cached compiled pattern, compiling it on a miss.
 pub fn Fn(Pattern:&str, Escaped:bool) -> Arc<Compile::Pattern> {
-
 	let Key = (Escaped, Pattern.to_string());
 
 	{
@@ -56,7 +54,6 @@ pub fn Fn(Pattern:&str, Escaped:bool) -> Arc<Compile::Pattern> {
 		if let Some(Existing) = State.Entries.get(&Key).cloned() {
 			if let Some(Position) =
 				State.Order.iter().position(|Each| Each == &Key)
-
 			{
 				if let Some(Touched) = State.Order.remove(Position) {
 					State.Order.push_back(Touched);
@@ -96,13 +93,11 @@ pub fn Fn(Pattern:&str, Escaped:bool) -> Arc<Compile::Pattern> {
 
 /// Number of compiled patterns currently cached.
 pub fn Len() -> usize {
-
 	Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn).Entries.len()
 }
 
 /// Empties the shared cache.
 pub fn Clear() {
-
 	let mut State = Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn);
 
 	State.Entries.clear();

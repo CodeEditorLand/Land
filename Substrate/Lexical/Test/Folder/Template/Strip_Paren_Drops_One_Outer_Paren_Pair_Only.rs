@@ -2,39 +2,31 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Render::Text::Fn(&Strip_Paren::Fn(&[Piece::Group(Group_Of(
 			Delimiter::Parenthesis,
-
 			vec![
 				Piece::Group(Group_Of(Delimiter::Parenthesis, vec![Word("x")]))
 					.clone()
 			]
 		))])),
-
 		"(x)"
 	);
 
 	assert_eq!(
 		Render::Text::Fn(&Strip_Paren::Fn(&[
 			Punct("("),
-
 			Word("x"),
-
 			Punct(")")
 		])),
-
 		"(x)"
 	);
 
 	assert_eq!(
 		Render::Text::Fn(&Strip_Paren::Fn(&[Piece::Group(Group_Of(
 			Delimiter::Bracket,
-
 			vec![Word("x")],
 		))])),
-
 		"[x]"
 	);
 
@@ -49,9 +41,7 @@ fn Fn() {
 
 				Text:String::from(" "),
 			}),
-
 			Word("y"),
-
 			Piece::Leaf(Leaf {
 				Joint:false,
 
@@ -62,13 +52,11 @@ fn Fn() {
 				Text:String::from(" "),
 			}),
 		])),
-
 		"y"
 	);
 }
 
 use proc_macro2::{Span, TokenStream};
-
 use Lexical::{
 	Declare::{
 		Block as Block_Module,

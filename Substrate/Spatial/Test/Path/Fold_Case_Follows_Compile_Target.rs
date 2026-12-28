@@ -2,14 +2,12 @@
 
 #[test]
 fn Fn() {
-
 	#[cfg(target_os = "linux")]
 	{
 		assert_eq!(&*Fold_Case("Src/App.Rs"), "Src/App.Rs");
 
 		assert!(matches!(
 			Fold_Case("Src/App.Rs"),
-
 			std::borrow::Cow::Borrowed(_)
 		));
 	}

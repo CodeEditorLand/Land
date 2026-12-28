@@ -5,7 +5,6 @@
 //! - `Fn` provides the `Row` fixture.
 
 pub fn Fn(Element:&str, Kind:&str, Digest:&str) -> Published {
-
 	Published {
 		At:format!("Element/{Element}/Target/{Kind}"),
 
@@ -22,7 +21,6 @@ pub fn Fn(Element:&str, Kind:&str, Digest:&str) -> Published {
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use salsa::Setter;
-
 use LibraryStore::{
 	Inventory::Query::{Artefact, Cfg, Database, Table},
 	Runtime::Publish::Published::Struct as Published,

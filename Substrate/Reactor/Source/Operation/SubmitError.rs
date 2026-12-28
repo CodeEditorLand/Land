@@ -16,7 +16,6 @@
 
 /// Why an operation could not be admitted to the runtime.
 pub enum SubmitError<F> {
-
 	/// Every in-flight permit was taken; the unstarted operation is returned.
 	Overloaded(F),
 
@@ -26,7 +25,6 @@ pub enum SubmitError<F> {
 }
 
 impl<F> SubmitError<F> {
-
 	/// Recover the unstarted future or factory.
 	pub fn into_inner(self) -> F {
 		match self {
@@ -42,7 +40,6 @@ impl<F> SubmitError<F> {
 }
 
 impl<F> std::fmt::Debug for SubmitError<F> {
-
 	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		match self {
 			Self::Overloaded(_) => {

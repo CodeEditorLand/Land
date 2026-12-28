@@ -61,17 +61,17 @@ simplify cleanup, or unblock versioning.
 
 ## At-a-Glance Roadmap 🗺️
 
-| ID  | Direction                                                                | Effort | Impact                                             | Risk                             |
-| --- | ------------------------------------------------------------------------ | ------ | -------------------------------------------------- | -------------------------------- |
-| A   | Single product root (`~/.fiddee/<profile>/`)                             | L      | One-line uninstall                                 | `Tauri` / `WKWebView` sandboxing |
-| B   | Stable short bundle identifier                                           | M      | Eliminates per-profile path explosion              | Existing-install migration       |
-| C   | Log rotation + retention                                                 | S      | Bounds disk growth from `Trace=`                   | Low                              |
-| D   | Versioned userdata schema                                                | M      | Safe forward / backward migrations                 | Low                              |
-| E   | Tier parity for every location                                           | S      | Portable / sandboxed installs                      | Low                              |
-| F   | Self-uninstall command                                                   | S      | One-step user-facing cleanup                       | Low                              |
-| G   | Foreign-tool probe tier-gate                                             | S      | Stops creating `.claude/agents`, `.copilot/agents` | Low                              |
+| ID  | Direction                                                                 | Effort | Impact                                             | Risk                             |
+| --- | ------------------------------------------------------------------------- | ------ | -------------------------------------------------- | -------------------------------- |
+| A   | Single product root (`~/.fiddee/<profile>/`)                              | L      | One-line uninstall                                 | `Tauri` / `WKWebView` sandboxing |
+| B   | Stable short bundle identifier                                            | M      | Eliminates per-profile path explosion              | Existing-install migration       |
+| C   | Log rotation + retention                                                  | S      | Bounds disk growth from `Trace=`                   | Low                              |
+| D   | Versioned userdata schema                                                 | M      | Safe forward / backward migrations                 | Low                              |
+| E   | Tier parity for every location                                            | S      | Portable / sandboxed installs                      | Low                              |
+| F   | Self-uninstall command                                                    | S      | One-step user-facing cleanup                       | Low                              |
+| G   | Foreign-tool probe tier-gate                                              | S      | Stops creating `.claude/agents`, `.copilot/agents` | Low                              |
 | H   | FIDDEE root reconciliation ([`Air`][Air] 🪁 vs [`Mountain`][Mountain] ⛰️) | M      | One product root across daemon + editor            | [`Air`][Air] daemon migration    |
-| I   | OS keychain enumeration                                                  | M      | Cleanup recipes can clear secrets too              | Per-OS API surface               |
+| I   | OS keychain enumeration                                                   | M      | Cleanup recipes can clear secrets too              | Per-OS API surface               |
 
 Effort legend:
 
@@ -221,13 +221,13 @@ without `Tauri`-level config changes.
 
 Add equivalent overrides for every location:
 
-| Existing | Proposed           | Role                       |
-| -------- | ------------------ | -------------------------- |
-| `Lodge`  | already done       | Extensions root            |
-| -        | `Lair`             | Workbench userdata root    |
-| -        | `Hive`             | Logs root                  |
+| Existing | Proposed            | Role                       |
+| -------- | ------------------- | -------------------------- |
+| `Lodge`  | already done        | Extensions root            |
+| -        | `Lair`              | Workbench userdata root    |
+| -        | `Hive`              | Logs root                  |
 | -        | [`Cache`][Cache] 📦 | Cache root                 |
-| -        | `Storage`          | Per-extension storage root |
+| -        | `Storage`           | Per-extension storage root |
 
 Pair each with a registry entry in
 [`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EnvironmentVariables.md).

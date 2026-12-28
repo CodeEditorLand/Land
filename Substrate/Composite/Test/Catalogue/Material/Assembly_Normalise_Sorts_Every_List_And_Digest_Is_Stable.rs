@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut A = Assembly::New("Core");
 
 	A.Material("Zeta")
@@ -18,13 +17,11 @@ fn Fn() {
 
 	assert_eq!(
 		Normalised.Materials,
-
 		vec!["Alpha".to_string(), "Zeta".to_string()]
 	);
 
 	assert_eq!(
 		Normalised.Assemblies,
-
 		vec!["First".to_string(), "Second".to_string()]
 	);
 

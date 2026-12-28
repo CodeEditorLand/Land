@@ -8,7 +8,6 @@
 /// `Markdown::Table::Format::Fn` keeps a bar inside a code span in its cell.
 #[test]
 fn Fn() {
-
 	let Out =
 		Markdown::Table::Format::Fn("| A | B |\n|---|---|\n| `x|y` | z |\n");
 

@@ -31,7 +31,6 @@
 
 #[test]
 fn Cancel_Propagates_To_Descendants_With_Reason() {
-
 	let Root = Scope::New();
 
 	let Child = Root.Child();
@@ -101,7 +100,6 @@ fn Cancel_Propagates_To_Descendants_With_Reason() {
 
 #[test]
 fn Deadline_Uses_Injected_Clock_And_Expires_The_Subtree() {
-
 	let Manual = Arc::new(Manual_Clock::New(1_000));
 
 	let Root = Scope::With_Clock(Manual.clone())
@@ -146,7 +144,6 @@ fn Deadline_Uses_Injected_Clock_And_Expires_The_Subtree() {
 
 #[test]
 fn Tightest_Deadline_Wins_And_Is_Inherited_After_Child_Creation() {
-
 	let Manual = Arc::new(Manual_Clock::New(0));
 
 	let Root = Scope::With_Clock(Manual.clone());
@@ -190,7 +187,6 @@ fn Tightest_Deadline_Wins_And_Is_Inherited_After_Child_Creation() {
 
 #[test]
 fn Cleanup_Guards_Run_Lifo_Exactly_Once() {
-
 	let Events:Arc<Mutex<Vec<&'static str>>> = Arc::new(Mutex::new(Vec::new()));
 
 	let Scope = Scope::New();
@@ -237,7 +233,6 @@ fn Cleanup_Guards_Run_Lifo_Exactly_Once() {
 
 #[test]
 fn Cleanup_Guard_Runs_Now_And_After_Cancel_Defer_Runs_Immediately() {
-
 	let Ran = Arc::new(AtomicUsize::new(0));
 
 	let Scope = Scope::New();
@@ -283,7 +278,6 @@ fn Cleanup_Guard_Runs_Now_And_After_Cancel_Defer_Runs_Immediately() {
 
 #[tokio::test]
 async fn Wait_Returns_Typed_Reason_And_No_Late_Reply() {
-
 	let Root = Scope::New();
 
 	let Child = Root.Child();
@@ -317,7 +311,6 @@ async fn Wait_Returns_Typed_Reason_And_No_Late_Reply() {
 
 #[tokio::test]
 async fn Cancelled_Wakes_On_Cancel_With() {
-
 	let Scope = Scope::New();
 
 	let Child = Scope.Child();
@@ -343,7 +336,6 @@ async fn Cancelled_Wakes_On_Cancel_With() {
 
 #[test]
 fn Snapshot_Reports_Tree_State() {
-
 	let Scope = Scope::New();
 
 	let _Child = Scope.Child();

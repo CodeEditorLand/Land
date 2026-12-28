@@ -5,7 +5,6 @@
 pub(in crate::TypeScript::Machine) fn Fn(
 	Expression:&Expression,
 ) -> Model::Declare::Kind::Enum {
-
 	match Expression {
 		Expression::ObjectExpression(_) => Model::Declare::Kind::Enum::Object,
 
@@ -22,7 +21,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 use std::{collections::BTreeSet, path::Path};
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -48,9 +46,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::Model;

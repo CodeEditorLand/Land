@@ -10,7 +10,6 @@
 //! - Does not validate the combination; callers call `Check`.
 
 impl super::Struct {
-
 	/// Build an activation from its four parts.
 	pub fn New_With(
 		Cue:super::super::Cue::Struct,

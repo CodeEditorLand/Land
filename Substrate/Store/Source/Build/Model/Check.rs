@@ -14,7 +14,6 @@ pub fn Fn(
 
 	Expected:&str,
 ) -> Projection_Requirement::Type {
-
 	let Subject = format!("Element/{Element}/Model/{File}");
 
 	let Digest = Projective::File::Digest_Of::Fn(Expected);

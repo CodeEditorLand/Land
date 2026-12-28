@@ -1,7 +1,6 @@
 //! # Graph::Vocabulary::Edge::Parse: Edge::Parse
 
 impl Edge {
-
 	/// Parse the variant from its declared literal.
 	pub fn Parse(Name:&str) -> Option<Self> {
 		match Name {

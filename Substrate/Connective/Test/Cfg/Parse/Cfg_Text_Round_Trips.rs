@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Original = Cfg::New();
 
 	Original.Flag("alpha");

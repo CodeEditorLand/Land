@@ -16,7 +16,6 @@
 
 #[test]
 fn set_form_adds_contains_removes_and_clears() {
-
 	let Scope:SessionScope<String> = SessionScope::New();
 
 	assert_eq!(Scope.Generation(), 0);
@@ -50,7 +49,6 @@ fn set_form_adds_contains_removes_and_clears() {
 
 #[test]
 fn map_form_inserts_gets_removes_and_orders_entries() {
-
 	let Scope:SessionScope<String, u64> = SessionScope::New();
 
 	assert_eq!(Scope.Insert("terminal.b".to_string(), 2), None);
@@ -65,7 +63,6 @@ fn map_form_inserts_gets_removes_and_orders_entries() {
 
 	assert_eq!(
 		Scope.Entries(),
-
 		vec![("terminal.a".to_string(), 1), ("terminal.b".to_string(), 9)]
 	);
 
@@ -84,7 +81,6 @@ fn map_form_inserts_gets_removes_and_orders_entries() {
 
 #[test]
 fn clear_on_empty_scope_still_advances_generation() {
-
 	let Scope:SessionScope<String> = SessionScope::New();
 
 	assert_eq!(Scope.Clear(), 0);
@@ -98,14 +94,12 @@ fn clear_on_empty_scope_still_advances_generation() {
 
 #[test]
 fn stale_generation_is_refused_without_mutating() {
-
 	let Scope:SessionScope<String, u64> = SessionScope::New();
 
 	let First = Scope.Generation();
 
 	assert_eq!(
 		Scope.Insert_At_Generation(First, "old".to_string(), 1),
-
 		Ok(None)
 	);
 
@@ -117,37 +111,31 @@ fn stale_generation_is_refused_without_mutating() {
 
 	assert_eq!(
 		Scope.Insert_At_Generation(First, "stale".to_string(), 2),
-
 		Err(Stale_Generation { Supplied:First, Current:Second })
 	);
 
 	assert_eq!(
 		Scope.Get_At_Generation(First, &"old".to_string()),
-
 		Err(Stale_Generation { Supplied:First, Current:Second })
 	);
 
 	assert_eq!(
 		Scope.Contains_At_Generation(First, &"stale".to_string()),
-
 		Err(Stale_Generation { Supplied:First, Current:Second })
 	);
 
 	assert_eq!(
 		Scope.Remove_At_Generation(First, &"stale".to_string()),
-
 		Err(Stale_Generation { Supplied:First, Current:Second })
 	);
 
 	assert_eq!(
 		Scope.Clear_At_Generation(First),
-
 		Err(Stale_Generation { Supplied:First, Current:Second })
 	);
 
 	assert_eq!(
 		Scope.Add_At_Generation(First, "stale".to_string()),
-
 		Err(Stale_Generation { Supplied:First, Current:Second })
 	);
 
@@ -157,25 +145,21 @@ fn stale_generation_is_refused_without_mutating() {
 
 	assert_eq!(
 		Scope.Insert_At_Generation(Second, "fresh".to_string(), 3),
-
 		Ok(None)
 	);
 
 	assert_eq!(
 		Scope.Get_At_Generation(Second, &"fresh".to_string()),
-
 		Ok(Some(3))
 	);
 
 	assert_eq!(
 		Scope.Contains_At_Generation(Second, &"fresh".to_string()),
-
 		Ok(true)
 	);
 
 	assert_eq!(
 		Scope.Remove_At_Generation(Second, &"fresh".to_string()),
-
 		Ok(Some(3))
 	);
 
@@ -186,7 +170,6 @@ fn stale_generation_is_refused_without_mutating() {
 
 #[test]
 fn two_restarts_leave_no_stale_handles_providers_or_terminals() {
-
 	let Terminals:SessionScope<String, u64> = SessionScope::New();
 
 	let Providers:SessionScope<u32> = SessionScope::New();
@@ -198,7 +181,6 @@ fn two_restarts_leave_no_stale_handles_providers_or_terminals() {
 
 	assert_eq!(
 		Terminals.Insert_At_Generation(First, "ext-terminal-1".to_string(), 10),
-
 		Ok(None)
 	);
 
@@ -227,12 +209,9 @@ fn two_restarts_leave_no_stale_handles_providers_or_terminals() {
 	assert_eq!(
 		Terminals.Insert_At_Generation(
 			Second,
-
 			"ext-terminal-2".to_string(),
-
 			20
 		),
-
 		Ok(None)
 	);
 
@@ -284,7 +263,6 @@ fn two_restarts_leave_no_stale_handles_providers_or_terminals() {
 	// Session three reattaches with fresh entries only.
 	assert_eq!(
 		Terminals.Insert_At_Generation(Third, "ext-terminal-3".to_string(), 30),
-
 		Ok(None)
 	);
 
@@ -315,7 +293,6 @@ fn two_restarts_leave_no_stale_handles_providers_or_terminals() {
 
 #[test]
 fn concurrent_inserts_and_clears_stay_consistent() {
-
 	let Scope:SessionScope<String> = SessionScope::New();
 
 	let Handles:Vec<_> = (0..8)
@@ -349,7 +326,6 @@ static Process_Wide:SessionScope<String> = SessionScope::New();
 
 #[test]
 fn static_declaration_uses_const_constructor() {
-
 	assert!(Process_Wide.Add("static.entry".to_string()));
 
 	assert!(Process_Wide.Contains(&"static.entry".to_string()));

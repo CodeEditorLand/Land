@@ -3,7 +3,6 @@
 /// One generated declaration to compose into a source or module.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Struct {
-
 	/// The declaration the value replaces or introduces.
 	pub Name:String,
 

@@ -19,7 +19,6 @@
 
 /// Classifies a corroboration source label into its declared family.
 pub fn Fn(Source:&str) -> &'static str {
-
 	let Trimmed = Source.trim();
 
 	if let Some((Prefix, _)) = Trimmed.split_once(':') {

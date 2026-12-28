@@ -13,7 +13,6 @@
 /// Whether an operation class permits automatic retries at all.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Retryability {
-
 	/// Transient failures may be retried under the policy budget.
 	Retryable,
 
@@ -22,7 +21,6 @@ pub enum Retryability {
 }
 
 impl Retryability {
-
 	/// Every retryability class in declaration order.
 	pub const ALL:[Self; 2] = [Self::Retryable, Self::Permanent];
 

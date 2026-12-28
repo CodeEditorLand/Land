@@ -7,12 +7,10 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("machine");
 
 	let Rows = vec![
 		Row("Document", "Clean", "Edit", "Dirty", "Change"),
-
 		Row("Document", "Dirty", "Save", "Clean", "Storage"),
 	];
 

@@ -2,7 +2,6 @@
 
 /// The visitor that notices a by-value use of one identifier.
 pub(in crate::Transform::Analyze::Live) struct Struct<'a> {
-
 	/// The identifier name being watched.
 	pub(in crate::Transform::Analyze::Live) Target:&'a str,
 

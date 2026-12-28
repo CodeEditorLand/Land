@@ -2,7 +2,6 @@
 
 #[test]
 fn FormatCaptureLiteralKept() {
-
 	AssertUnchanged(r#"fn f() { let X = 5; println!("{X}"); }"#);
 }
 

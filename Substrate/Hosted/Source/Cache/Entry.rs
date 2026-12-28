@@ -27,7 +27,6 @@ pub const Schema:&str = "land.cache-entry/1";
 /// One managed cache entry: identity, retention stamp and typed payload.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Entry {
-
 	/// Envelope schema tag (`Schema`).
 	pub Schema:String,
 
@@ -54,7 +53,6 @@ pub struct Entry {
 }
 
 impl Entry {
-
 	/// Build an envelope for `Key` at `Updated` milliseconds.
 	pub fn New(
 		Key:&Key,
@@ -98,7 +96,6 @@ impl Entry {
 		if Entry.Schema != Schema {
 			return Err(format!(
 				"foreign cache entry schema: {}",
-
 				Entry.Schema
 			));
 		}

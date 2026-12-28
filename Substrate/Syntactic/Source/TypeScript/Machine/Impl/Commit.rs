@@ -1,7 +1,6 @@
 //! # Syntactic::TypeScript::Machine::Impl::Commit: Commit
 
 impl super::super::super::Struct {
-
 	/// Return the commit intent and enter `Commit`, or `Check` in a dry run.
 	///
 	/// # Errors
@@ -11,7 +10,6 @@ impl super::super::super::Struct {
 		if self.State != State::Diff {
 			return Err(format!(
 				"TypeScript machine: Commit is not legal from {:?}",
-
 				self.State
 			));
 		}
@@ -33,7 +31,6 @@ impl super::super::super::Struct {
 use std::{collections::BTreeSet, path::Path};
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -59,9 +56,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::Machine::Contract::{

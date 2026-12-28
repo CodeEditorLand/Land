@@ -2,27 +2,20 @@
 
 #[test]
 fn Fn() {
-
 	let Text = Render(
 		"Store",
-
 		"Probe",
-
 		"working-tree",
-
 		&["When", "Key"],
-
 		&[
 			vec![
 				String::from(
 					"ContextKeyExpr.and(\n\t// note, with ( paren\n\tA,\n\tB\n)",
 				),
-
 				String::from(
 					"KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.LeftArrow",
 				),
 			],
-
 			vec![String::from("negate()"), String::from("KeyA | KeyB")],
 		],
 	);
@@ -45,7 +38,6 @@ fn Fn() {
 
 	assert!(
 		Text.contains("`negate()`"),
-
 		"empty argument list stays inline: {Text}"
 	);
 }
@@ -65,7 +57,6 @@ use Projective::{
 		Table::Fn as Table,
 	},
 };
-
 use Tabular::Record::Descriptor::{
 	Key_Mode::Enum as Key_Mode,
 	Struct as Descriptor,

@@ -16,7 +16,6 @@
 /// One member of a declaration.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Member {
-
 	pub Name:String,
 
 	/// `method` | `property` | `call` | `construct` | `index` | `enum`.
@@ -92,5 +91,4 @@ Family! {
 use std::path::Path;
 
 use serde::{Deserialize, Serialize};
-
 use Tabular::Storage::Table;

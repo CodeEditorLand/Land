@@ -7,9 +7,7 @@ pub fn Fn(
 
 	Capability:&crate::Contract::Capability::Type,
 ) -> bool {
-
 	Provides::Fn(Composition, &Capability.ID)
-
 		|| (!Capability.Tree.is_empty()
 			&& Composition.Roots.iter().any(|Root| Root == &Capability.Tree))
 }

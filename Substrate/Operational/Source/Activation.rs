@@ -29,5 +29,4 @@ pub mod Lifecycle;
 pub mod Receipts;
 
 pub use Lifecycle::*;
-
 pub use Receipts::*;

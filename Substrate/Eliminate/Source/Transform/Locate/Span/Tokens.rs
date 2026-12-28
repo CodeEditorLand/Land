@@ -2,7 +2,6 @@
 
 /// The byte range covering a node's first through last token.
 pub fn Fn<T:ToTokens>(Node:&T, Source:&str) -> Option<(usize, usize)> {
-
 	let mut Stream = proc_macro2::TokenStream::new();
 
 	Node.to_tokens(&mut Stream);

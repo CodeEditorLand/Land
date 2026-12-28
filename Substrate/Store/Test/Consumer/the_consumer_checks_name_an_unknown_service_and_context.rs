@@ -7,42 +7,36 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("checks");
 
 	let Store = Fixture.Store();
 
 	LibraryStore::Contract::Capability::Write(
 		&Store,
-
 		&LibraryStore::Contract::Capability::Defaults(),
 	)
 	.expect("writes capabilities");
 
 	LibraryStore::Contract::Composition::Write(
 		&Store,
-
 		&LibraryStore::Contract::Composition::Defaults(),
 	)
 	.expect("writes compositions");
 
 	LibraryStore::Contract::Route::Write(
 		&Store,
-
 		&LibraryStore::Contract::Route::Defaults(),
 	)
 	.expect("writes routes");
 
 	LibraryStore::Contract::Selection::Write(
 		&Store,
-
 		&LibraryStore::Contract::Selection::Defaults(),
 	)
 	.expect("writes selections");
 
 	LibraryStore::Contract::Service::Write(
 		&Store,
-
 		&[LibraryStore::Contract::Service::Type {
 			Dependents:1,
 
@@ -79,35 +73,23 @@ fn Fn() {
 
 	LibraryStore::Projection::Consumer::Write(
 		&Store,
-
 		&[
 			Row(
 				"terminalService@vs/platform/terminal/common/terminal.ts",
-
 				"ITerminalService",
-
 				"vs/platform/terminal/node/terminalProcess.ts",
-
 				"node",
 			),
-
 			Row(
 				"missingService@vs/other/thing.ts",
-
 				"IMissing",
-
 				"vs/platform/terminal/node/terminalProcess.ts",
-
 				"node",
 			),
-
 			Row(
 				"terminalService@vs/platform/terminal/common/terminal.ts",
-
 				"ITerminalService",
-
 				"vs/workbench/contrib/a/browser/a.ts",
-
 				"cosmic",
 			),
 		],
@@ -127,9 +109,7 @@ fn Fn() {
 
 	assert_eq!(
 		Bad.len(),
-
 		2,
-
 		"one unknown service and one unknown context: {Bad:?}"
 	);
 

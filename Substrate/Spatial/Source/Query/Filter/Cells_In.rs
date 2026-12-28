@@ -15,7 +15,6 @@ pub fn Fn<T>(
 
 	Cell:u64,
 ) -> Result<Vec<T>, String> {
-
 	let (Min, Max) = crate::Cell::Tree::Range::Fn(Cell);
 
 	Read(&Min, &Max)

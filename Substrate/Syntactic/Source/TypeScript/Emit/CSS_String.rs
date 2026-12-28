@@ -6,7 +6,6 @@
 ///
 /// Returns `Fault::CSS` when the CSS printer refuses the string.
 pub fn Fn(Text:&str) -> Result<String, Fault> {
-
 	let Literal = lightningcss::values::string::CSSString::from(Text);
 
 	Literal

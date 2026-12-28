@@ -32,7 +32,6 @@ use Reactor::{
 
 /// Shorthand for an expected parsed parameter.
 fn Param_Of(Name:&str, Type:&str, Optional:bool, Rest:bool) -> Param {
-
 	Param {
 		name:Name.to_string(),
 
@@ -56,7 +55,6 @@ fn Base(
 
 	Name:&str,
 ) -> Descriptor {
-
 	Descriptor {
 		id:ID.to_string(),
 
@@ -84,7 +82,6 @@ fn Base(
 
 /// Conservative unknown contract used by generated surfaces.
 fn Unknown_Contract() -> Contract {
-
 	Contract {
 		kind:Kind::Unknown,
 
@@ -100,7 +97,6 @@ fn Unknown_Contract() -> Contract {
 
 #[test]
 fn Parse_Method_With_Generics() {
-
 	let Raw = "getAccounts(providerId: string): Thenable<readonly AuthenticationSessionAccountInformation[]>";
 
 	let Parsed = Signature::Parse(Raw);
@@ -109,7 +105,6 @@ fn Parse_Method_With_Generics() {
 
 	assert_eq!(
 		Parsed.returns,
-
 		"Thenable<readonly AuthenticationSessionAccountInformation[]>"
 	);
 
@@ -117,7 +112,6 @@ fn Parse_Method_With_Generics() {
 
 	assert_eq!(
 		Parsed.params,
-
 		vec![Param_Of("providerId", "string", false, false)]
 	);
 
@@ -131,28 +125,20 @@ fn Parse_Method_With_Generics() {
 
 	assert_eq!(
 		Nested.params[0],
-
 		Param_Of(
 			"items",
-
 			"readonly Map<string, Array<T | undefined>>",
-
 			false,
-
 			false
 		)
 	);
 
 	assert_eq!(
 		Nested.params[1],
-
 		Param_Of(
 			"options",
-
 			"{ callback: (value: T) => void; nested?: { a: [number, string] } }",
-
 			false,
-
 			false,
 		)
 	);
@@ -164,7 +150,6 @@ fn Parse_Method_With_Generics() {
 
 #[test]
 fn Parse_Object_Literals_Arrow_Types_And_Comments() {
-
 	let Parsed = Signature::Parse(
 		"(x: {a:number; b:string}, y?: number, ...rest: string[]): void",
 	);
@@ -173,7 +158,6 @@ fn Parse_Object_Literals_Arrow_Types_And_Comments() {
 
 	assert_eq!(
 		Parsed.params[0],
-
 		Param_Of("x", "{a:number; b:string}", false, false)
 	);
 
@@ -196,14 +180,10 @@ fn Parse_Object_Literals_Arrow_Types_And_Comments() {
 
 	assert_eq!(
 		Arrow.params[1],
-
 		Param_Of(
 			"callback",
-
 			"(textEditor: TextEditor, edit: TextEditorEdit, ...args: any[]) => void",
-
 			false,
-
 			false,
 		)
 	);
@@ -226,7 +206,6 @@ fn Parse_Object_Literals_Arrow_Types_And_Comments() {
 
 	assert_eq!(
 		Commented.params[1],
-
 		Param_Of("provider", "WebviewViewProvider", false, false)
 	);
 
@@ -253,7 +232,6 @@ fn Parse_Object_Literals_Arrow_Types_And_Comments() {
 
 #[test]
 fn Parse_Optional_Rest_String_Literals_And_Unnamed_Params() {
-
 	let Literals = Signature::Parse(
 		"foo(x: \"a,b(c)\", y: 'd,e}', z: { a: number }, ...rest: string[]): Promise<string>",
 	);
@@ -266,7 +244,6 @@ fn Parse_Optional_Rest_String_Literals_And_Unnamed_Params() {
 
 	assert_eq!(
 		Literals.params[2],
-
 		Param_Of("z", "{ a: number }", false, false)
 	);
 
@@ -281,7 +258,6 @@ fn Parse_Optional_Rest_String_Literals_And_Unnamed_Params() {
 
 	assert_eq!(
 		Template.params,
-
 		vec![Param_Of("value", "`a,b${string}`", false, false)]
 	);
 
@@ -293,24 +269,20 @@ fn Parse_Optional_Rest_String_Literals_And_Unnamed_Params() {
 
 	assert_eq!(
 		Bare.params,
-
 		vec![
 			Param_Of("flag", "", true, false),
-
 			Param_Of("args", "", false, true),
 		]
 	);
 
 	assert_eq!(
 		Signature::Parse("qux({ a: b }: Options): void").params,
-
 		vec![Param_Of("{ a: b }", "Options", false, false)]
 	);
 }
 
 #[test]
 fn Parse_No_Return_And_Malformed_Input_Never_Panics() {
-
 	// A valid parameter list without a return annotation.
 	let No_Return = Signature::Parse("bar(x: number)");
 
@@ -325,21 +297,13 @@ fn Parse_No_Return_And_Malformed_Input_Never_Panics() {
 	// Text with no `(` at all: parameters and return are both empty.
 	for Raw in [
 		"just text",
-
 		"",
-
 		"   ",
-
 		"foo",
-
 		"foo)",
-
 		"foo(x: number",
-
 		"foo(",
-
 		"(((",
-
 		"foo(x: \"unterminated, y: number): void",
 	] {
 		let Parsed = Signature::Parse(Raw);
@@ -357,18 +321,14 @@ fn Parse_No_Return_And_Malformed_Input_Never_Panics() {
 	// leaves the return empty and unknown.
 	for Raw in [
 		"foo(x: number)): void",
-
 		"foo(x: number) => void",
-
 		"foo(x: number) garbage",
 	] {
 		let Parsed = Signature::Parse(Raw);
 
 		assert_eq!(
 			Parsed.params,
-
 			vec![Param_Of("x", "number", false, false)],
-
 			"raw: {Raw:?}"
 		);
 
@@ -415,7 +375,6 @@ fn Parse_No_Return_And_Malformed_Input_Never_Panics() {
 
 #[test]
 fn Parse_Skips_Parentheses_In_Quoted_Method_Names_And_Comments() {
-
 	// A quoted method name may itself contain parentheses; the parameter list
 	// starts at the first `(` outside the quoted name.
 	let Quoted = Signature::Parse("\"open(close)\"(value: string): number");
@@ -441,10 +400,8 @@ fn Parse_Skips_Parentheses_In_Quoted_Method_Names_And_Comments() {
 
 	assert_eq!(
 		Commented.params,
-
 		vec![
 			Param_Of("path", "string", false, false),
-
 			Param_Of("line", "number", true, false),
 		]
 	);
@@ -466,36 +423,21 @@ fn Parse_Skips_Parentheses_In_Quoted_Method_Names_And_Comments() {
 
 #[test]
 fn ReturnKind_Classifies_By_Leading_Token() {
-
 	for (Type, Expected) in [
 		("Thenable<readonly T[]>", ReturnKind::Thenable),
-
 		("Promise<void>", ReturnKind::Thenable),
-
 		("  Thenable<X>  ", ReturnKind::Thenable),
-
 		("Event<Uri>", ReturnKind::Event),
-
 		("Disposable", ReturnKind::Disposable),
-
 		("Disposable | undefined", ReturnKind::Disposable),
-
 		("void", ReturnKind::Void),
-
 		("undefined", ReturnKind::Void),
-
 		("AsyncIterable<string>", ReturnKind::Stream),
-
 		("Iterable<number>", ReturnKind::Stream),
-
 		("ReadableStream<Uint8Array>", ReturnKind::Stream),
-
 		("string", ReturnKind::Value),
-
 		("{ a: number }", ReturnKind::Value),
-
 		("", ReturnKind::Unknown),
-
 		("   ", ReturnKind::Unknown),
 	] {
 		assert_eq!(ReturnKind::Classify(Type), Expected, "type: {Type:?}");
@@ -518,7 +460,6 @@ fn ReturnKind_Classifies_By_Leading_Token() {
 
 #[test]
 fn Schema_Sorts_Dedups_Filters_And_Summarizes() {
-
 	let Event_Signature =
 		Signature::Parse("onDidChange(handler: (e: Uri) => void): Event<Uri>");
 
@@ -619,59 +560,40 @@ fn Schema_Sorts_Dedups_Filters_And_Summarizes() {
 
 	assert_eq!(
 		Summary.by_plane,
-
 		vec![
 			(Plane::VSCodeAPI, 0),
-
 			(Plane::RendererMain, 0),
-
 			(Plane::RendererExtHost, 2),
-
 			(Plane::ExtHostRPC, 0),
-
 			(Plane::Wind, 1),
-
 			(Plane::Contribution, 0),
-
 			(Plane::State, 0),
-
 			(Plane::Unknown, 0),
 		]
 	);
 
 	assert_eq!(
 		Summary.by_mechanism,
-
 		vec![
 			(Mechanism::VSCodeAPI, 2),
-
 			(Mechanism::ChannelCall, 0),
-
 			(Mechanism::ChannelEvent, 0),
-
 			(Mechanism::ExtHostRPC, 0),
-
 			(Mechanism::Command, 0),
-
 			(Mechanism::Contribution, 0),
-
 			(Mechanism::EffectClaim, 0),
-
 			(Mechanism::Descriptor, 1),
-
 			(Mechanism::Unknown, 0),
 		]
 	);
 
 	assert_eq!(
 		Summary.by_plane.iter().map(|(_, Count)| Count).sum::<usize>(),
-
 		3
 	);
 
 	assert_eq!(
 		Summary.by_mechanism.iter().map(|(_, Count)| Count).sum::<usize>(),
-
 		3
 	);
 
@@ -681,7 +603,6 @@ fn Schema_Sorts_Dedups_Filters_And_Summarizes() {
 
 	assert_eq!(
 		Summary.with_signature + Summary.without_signature,
-
 		Summary.total
 	);
 
@@ -718,7 +639,6 @@ fn Schema_Sorts_Dedups_Filters_And_Summarizes() {
 
 	assert_eq!(
 		Empty_Summary.by_plane.iter().map(|(_, Count)| Count).sum::<usize>(),
-
 		0
 	);
 
@@ -728,7 +648,6 @@ fn Schema_Sorts_Dedups_Filters_And_Summarizes() {
 			.iter()
 			.map(|(_, Count)| Count)
 			.sum::<usize>(),
-
 		0
 	);
 
@@ -745,28 +664,19 @@ fn Schema_Sorts_Dedups_Filters_And_Summarizes() {
 
 #[test]
 fn Plane_And_Mechanism_Labels_Round_Trip() {
-
 	let Plane_Labels:Vec<&str> =
 		Plane::ALL.iter().map(|Plane| Plane.as_str()).collect();
 
 	assert_eq!(
 		Plane_Labels,
-
 		vec![
 			"VSCodeAPI",
-
 			"RendererMain",
-
 			"RendererExtHost",
-
 			"ExtHostRPC",
-
 			"Wind",
-
 			"Contribution",
-
 			"State",
-
 			"Unknown",
 		]
 	);
@@ -783,7 +693,6 @@ fn Plane_And_Mechanism_Labels_Round_Trip() {
 
 	assert_eq!(
 		Plane::ALL.iter().copied().collect::<BTreeSet<_>>().len(),
-
 		Plane::ALL.len()
 	);
 
@@ -792,24 +701,15 @@ fn Plane_And_Mechanism_Labels_Round_Trip() {
 
 	assert_eq!(
 		Mechanism_Labels,
-
 		vec![
 			"VSCodeAPI",
-
 			"ChannelCall",
-
 			"ChannelEvent",
-
 			"ExtHostRPC",
-
 			"Command",
-
 			"Contribution",
-
 			"EffectClaim",
-
 			"Descriptor",
-
 			"Unknown",
 		]
 	);
@@ -838,7 +738,6 @@ fn Plane_And_Mechanism_Labels_Round_Trip() {
 
 	assert_eq!(
 		Mechanism::ALL.iter().copied().collect::<BTreeSet<_>>().len(),
-
 		Mechanism::ALL.len()
 	);
 }

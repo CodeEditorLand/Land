@@ -18,7 +18,6 @@
 /// One derived kind's declared schema.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Type {
-
 	/// The derived kind that owns the schema.
 	pub Kind:Kind::Enum,
 
@@ -33,7 +32,6 @@ pub struct Type {
 }
 
 impl Type {
-
 	/// The metadata schema tag: `Land.Derived.<Kind>/<Version>`.
 	pub fn Tag(&self) -> String {
 		format!("Land.Derived.{}/{}", self.Kind.Name(), self.Version)
@@ -49,11 +47,8 @@ impl Type {
 		if Row.Kind != self.Kind {
 			return Err(format!(
 				"derived row `{}` belongs to kind `{}`, not `{}`",
-
 				Row.Key,
-
 				Row.Kind.Name(),
-
 				self.Kind.Name()
 			));
 		}
@@ -62,11 +57,8 @@ impl Type {
 			let Some(Declared) = self.Find(Each.Name.as_str()) else {
 				return Err(format!(
 					"derived kind `{}` row `{}` has undeclared column `{}`",
-
 					self.Kind.Name(),
-
 					Row.Key,
-
 					Each.Name
 				));
 			};
@@ -83,13 +75,9 @@ impl Type {
 
 				return Err(format!(
 					"derived kind `{}` row `{}` column `{}` has shape `{}`, declared `{Allowed}`",
-
 					self.Kind.Name(),
-
 					Row.Key,
-
 					Each.Name,
-
 					Shape::Name(Value_Shape)
 				));
 			}
@@ -100,5 +88,4 @@ impl Type {
 }
 
 use super::{Column, Shape};
-
 use crate::Derived::{Kind, Row};

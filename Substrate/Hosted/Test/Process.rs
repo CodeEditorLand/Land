@@ -42,12 +42,10 @@ use Hosted::Process::{
 	Status,
 	Stdin,
 };
-
 use tokio::sync::mpsc;
 
 /// A shell command specification for `Script`.
 fn Shell_Specification(Script:&str) -> Specification {
-
 	#[cfg(windows)]
 	{
 		Specification::New("cmd").With_Arguments(["/C", Script])
@@ -61,7 +59,6 @@ fn Shell_Specification(Script:&str) -> Specification {
 
 /// A shell script that prints its sleeping grandchild's PID then waits.
 fn Tree_Script() -> &'static str {
-
 	#[cfg(windows)]
 	{
 		"$p = Start-Process -FilePath powershell -ArgumentList '-NoProfile','-NonInteractive','-Command','Start-Sleep -Seconds 60' -PassThru -WindowStyle Hidden; [Console]::Out.WriteLine($p.Id); [Console]::Out.Flush(); Start-Sleep -Seconds 60"
@@ -75,17 +72,13 @@ fn Tree_Script() -> &'static str {
 
 /// A specification that runs `Tree_Script` with the requested stdout mode.
 fn Tree_Specification(Stdout:Output) -> Specification {
-
 	#[cfg(windows)]
 	{
 		Specification::New("powershell")
 			.With_Arguments([
 				"-NoProfile",
-
 				"-NonInteractive",
-
 				"-Command",
-
 				Tree_Script(),
 			])
 			.With_Stdout(Stdout)
@@ -105,7 +98,6 @@ async fn Read_PID(
 
 	Buffer:&mut String,
 ) -> u32 {
-
 	loop {
 		let Chunk =
 			tokio::time::timeout(Duration::from_secs(15), Receiver.recv())
@@ -125,7 +117,6 @@ async fn Read_PID(
 
 /// Whether `PID` still names a live process.
 fn Process_Alive(PID:u32) -> bool {
-
 	#[cfg(windows)]
 	{
 		use std::os::windows::process::CommandExt;
@@ -165,7 +156,6 @@ fn Process_Alive(PID:u32) -> bool {
 
 /// Polls until `PID` is gone or three seconds pass.
 fn Wait_Dead(PID:u32) -> bool {
-
 	let Deadline = Instant::now() + Duration::from_secs(3);
 
 	loop {
@@ -183,7 +173,6 @@ fn Wait_Dead(PID:u32) -> bool {
 
 /// A unique temporary directory for the working-directory test.
 fn Scratch_Directory() -> std::path::PathBuf {
-
 	let Unique = std::time::SystemTime::now()
 		.duration_since(std::time::UNIX_EPOCH)
 		.map(|Elapsed| Elapsed.as_nanos())
@@ -199,15 +188,11 @@ fn Scratch_Directory() -> std::path::PathBuf {
 
 /// A specification that echoes `Bytes` from stdin to stdout and exits.
 fn Stdin_Echo_Specification(Bytes:Vec<u8>) -> Specification {
-
 	#[cfg(windows)]
 	let mut Specification = Specification::New("powershell").With_Arguments([
 		"-NoProfile",
-
 		"-NonInteractive",
-
 		"-Command",
-
 		"$t=[Console]::In.ReadToEnd(); [Console]::Out.Write($t)",
 	]);
 
@@ -221,7 +206,6 @@ fn Stdin_Echo_Specification(Bytes:Vec<u8>) -> Specification {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn Captures_Stdout_And_Exit_Code() {
-
 	let Spec = Shell_Specification("echo hello");
 
 	let Outcome =
@@ -246,7 +230,6 @@ async fn Captures_Stdout_And_Exit_Code() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn Reports_Nonzero_Exit_As_Structured_Outcome() {
-
 	let Spec = Shell_Specification("exit 7");
 
 	let Outcome = Run::Await(&Spec, &Cancellation::New())
@@ -262,7 +245,6 @@ async fn Reports_Nonzero_Exit_As_Structured_Outcome() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn Captures_Stderr_Separately() {
-
 	let Spec = Shell_Specification("echo oops 1>&2");
 
 	let Outcome = Run::Await(&Spec, &Cancellation::New())
@@ -278,7 +260,6 @@ async fn Captures_Stderr_Separately() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn Applies_Environment_And_WorkingDirectory() {
-
 	let Directory = Scratch_Directory();
 
 	#[cfg(windows)]
@@ -309,7 +290,6 @@ async fn Applies_Environment_And_WorkingDirectory() {
 
 	assert_eq!(
 		Lines.get(1).map(String::as_str),
-
 		Some(Directory.display().to_string().as_str())
 	);
 
@@ -318,7 +298,6 @@ async fn Applies_Environment_And_WorkingDirectory() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn Bounds_Captured_Output_And_Keeps_Draining() {
-
 	#[cfg(windows)]
 	let Script = "for /L %i in (1,1,200) do @echo 0123456789";
 
@@ -345,7 +324,6 @@ async fn Bounds_Captured_Output_And_Keeps_Draining() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn Streams_Chunks_To_Bounded_Channel() {
-
 	let (Sender, mut Receiver) = mpsc::channel::<Vec<u8>>(2);
 
 	let Spec = Shell_Specification("echo alpha & echo beta")
@@ -385,7 +363,6 @@ async fn Streams_Chunks_To_Bounded_Channel() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn Dropped_Stream_Receiver_Still_Drains() {
-
 	let (Sender, Receiver) = mpsc::channel::<Vec<u8>>(1);
 
 	drop(Receiver);
@@ -414,7 +391,6 @@ async fn Dropped_Stream_Receiver_Still_Drains() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn Times_Out_And_Kills_Grandchild() {
-
 	let (Sender, mut Receiver) = mpsc::channel::<Vec<u8>>(8);
 
 	let Spec = Tree_Specification(Output::Stream(Sender))
@@ -445,7 +421,6 @@ async fn Times_Out_And_Kills_Grandchild() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn Cancels_Running_Tree_And_Kills_Grandchild() {
-
 	let Cancel = Cancellation::New();
 
 	let Trigger = Cancel.clone();
@@ -479,7 +454,6 @@ async fn Cancels_Running_Tree_And_Kills_Grandchild() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn Dropping_Run_Future_Kills_Grandchild() {
-
 	let (Sender, mut Receiver) = mpsc::channel::<Vec<u8>>(8);
 
 	let Spec = Tree_Specification(Output::Stream(Sender));
@@ -504,14 +478,12 @@ async fn Dropping_Run_Future_Kills_Grandchild() {
 
 	assert!(
 		Wait_Dead(PID),
-
 		"grandchild {PID} survived dropping the run future"
 	);
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn Pre_Cancelled_Token_Wins_And_Is_Not_Success() {
-
 	let Cancel = Cancellation::New();
 
 	assert!(Cancel.Cancel());
@@ -529,7 +501,6 @@ async fn Pre_Cancelled_Token_Wins_And_Is_Not_Success() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn Zero_Timeout_Settles_TimedOut() {
-
 	let Spec = Tree_Specification(Output::Discard).With_Timeout(Duration::ZERO);
 
 	let Outcome = Run::Await(&Spec, &Cancellation::New())
@@ -543,7 +514,6 @@ async fn Zero_Timeout_Settles_TimedOut() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn Spawn_Failure_Is_An_Error() {
-
 	let Spec = Specification::New("land-hosted-process-missing-executable-xyz");
 
 	let Failure = Run::Await(&Spec, &Cancellation::New())
@@ -565,7 +535,6 @@ async fn Spawn_Failure_Is_An_Error() {
 
 #[test]
 fn Block_Runs_From_Synchronous_Code() {
-
 	let Outcome =
 		Run::Block(&Shell_Specification("echo blocked"), &Cancellation::New())
 			.expect("blocking run succeeds");
@@ -577,7 +546,6 @@ fn Block_Runs_From_Synchronous_Code() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn Block_Is_Safe_Inside_A_Runtime() {
-
 	let Outcome =
 		Run::Block(&Shell_Specification("echo nested"), &Cancellation::New())
 			.expect("blocking run inside a runtime succeeds");
@@ -589,7 +557,6 @@ async fn Block_Is_Safe_Inside_A_Runtime() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn Writes_Stdin_Bytes_And_Closes_Pipe() {
-
 	let Spec = Stdin_Echo_Specification(b"hello stdin".to_vec());
 
 	let Outcome =
@@ -604,7 +571,6 @@ async fn Writes_Stdin_Bytes_And_Closes_Pipe() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn Writes_Large_Stdin_Concurrently_With_Capture() {
-
 	let Payload = vec![b'x'; 128 * 1024];
 
 	let Spec = Stdin_Echo_Specification(Payload.clone())
@@ -625,7 +591,6 @@ async fn Writes_Large_Stdin_Concurrently_With_Capture() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn Reports_Stdin_Write_Error_Without_Failing_Run() {
-
 	let mut Spec = Shell_Specification("exit 0");
 
 	Spec.Stdin = Stdin::Bytes(vec![b'y'; 1024 * 1024]);
@@ -638,14 +603,12 @@ async fn Reports_Stdin_Write_Error_Without_Failing_Run() {
 
 	assert!(
 		Outcome.InputError.is_some(),
-
 		"a child that never reads stdin should surface a broken-pipe write error"
 	);
 }
 
 #[test]
 fn Capture_Bounds_Bytes_And_Reports_Truncation() {
-
 	let mut Capture = Capture::New();
 
 	Capture.Push(b"abc", 4);
@@ -681,7 +644,6 @@ fn Capture_Bounds_Bytes_And_Reports_Truncation() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn Await_Observed_Reports_The_Spawned_PID_Once_Before_Settlement() {
-
 	use std::sync::{
 		Arc,
 		atomic::{AtomicU32, Ordering},
@@ -718,7 +680,6 @@ async fn Await_Observed_Reports_The_Spawned_PID_Once_Before_Settlement() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn Piped_Stdin_Stays_Open_Without_Writing_Until_Cancelled() {
-
 	#[cfg(windows)]
 	let Script = "more > nul & echo done";
 
@@ -742,7 +703,6 @@ async fn Piped_Stdin_Stays_Open_Without_Writing_Until_Cancelled() {
 
 	assert!(
 		Early.is_err(),
-
 		"a piped stdin must stay open without EOF until the run settles"
 	);
 

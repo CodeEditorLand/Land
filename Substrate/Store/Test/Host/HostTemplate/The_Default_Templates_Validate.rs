@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Row = Host::Declaration::Template::Defaults();
 
 	assert_eq!(Row.len(), 2, "the Tauri template and the Mock overload");
@@ -14,9 +13,7 @@ fn Fn() {
 	for Each in &Row {
 		assert!(
 			Host::Declaration::Template::Validate(Path::new(""), Each).is_ok(),
-
 			"template `{}` validates",
-
 			Each.ID
 		);
 	}

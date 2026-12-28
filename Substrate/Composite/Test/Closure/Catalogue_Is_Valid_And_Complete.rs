@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Catalogue::Validate::Fn(), Ok(()));
 
 	assert_eq!(Catalogue::Lookup::Count::Fn(), 48);

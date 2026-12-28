@@ -16,9 +16,7 @@
 /// dash. A JSON array or object is code by its type (`Cell::Code`), never by
 /// parsing its rendered text.
 pub(in crate::Render) fn Fn(Text:&str) -> bool {
-
 	!Text.chars().any(char::is_whitespace)
-
 		&& !Text
 			.chars()
 			.all(|Each| Each.is_ascii_digit() || Each == '.' || Each == '-')

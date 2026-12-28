@@ -12,7 +12,6 @@
 
 #[test]
 fn Fn() {
-
 	let _ = Pulse::Capture::Drain::Fn();
 
 	Pulse::Capture::Fn::Fn(Word::Note, &["one\ttwo"]);

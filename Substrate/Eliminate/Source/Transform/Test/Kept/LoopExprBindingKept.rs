@@ -2,7 +2,6 @@
 
 #[test]
 fn LoopExprBindingKept() {
-
 	AssertUnchanged(
 		r#"fn f() {
 			let X = expensive();

@@ -9,7 +9,6 @@
 //! - Touching endpoints do not overlap.
 
 impl super::Struct {
-
 	/// Whether two spans overlap in time.
 	pub fn Overlaps(&self, Other:&super::Struct) -> bool {
 		self.Start < Other.End && Other.Start < self.End

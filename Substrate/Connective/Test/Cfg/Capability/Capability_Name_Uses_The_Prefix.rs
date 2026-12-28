@@ -2,10 +2,8 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Compositional::Cfg::Capability::Capability_Name::Fn("window"),
-
 		"land_cap_window"
 	);
 }

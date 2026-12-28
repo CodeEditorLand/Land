@@ -2,7 +2,6 @@
 
 #[test]
 fn FieldKeptWhenBaseMutated() {
-
 	AssertUnchanged("fn f() { let X = A.b; A.b = 2; g(X); }");
 }
 

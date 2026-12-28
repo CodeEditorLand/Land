@@ -6,7 +6,6 @@
 /// comparison is ASCII case-insensitive without allocating a lowercased copy
 /// of `Tag` on every `dev_log!` check.
 pub fn Fn(Tag:&str) -> bool {
-
 	let Tags = EnabledTags();
 
 	if Tags.is_empty() {

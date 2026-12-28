@@ -3,7 +3,6 @@
 /// One sorted node set with its digest.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// Nodes sorted by id.
 	pub Nodes:Vec<Node>,
 

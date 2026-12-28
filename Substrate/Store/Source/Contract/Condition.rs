@@ -77,10 +77,8 @@ pub fn Write_With(
 
 	Projection:&str,
 ) -> Result<usize, String> {
-
 	crate::Foundation::Family::Write_With::Fn(
 		Store, Conditions, SCHEMA, Scanned, Skipped, Derivation, Projection,
-
 		Write,
 	)
 }

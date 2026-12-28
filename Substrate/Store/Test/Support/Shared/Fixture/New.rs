@@ -6,7 +6,6 @@
 //!   `tree/one.js`.
 
 impl Struct {
-
 	/// Create a fresh fixture directory with a seeded `tree/one.js`.
 	///
 	/// # Panics

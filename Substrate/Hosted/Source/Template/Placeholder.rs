@@ -19,7 +19,6 @@
 
 /// Replaces every `{{Name}}` placeholder in `Template` with its value.
 pub fn Fn(Template:&str, Values:&[(&str, &str)]) -> Result<String, String> {
-
 	let mut Rendered = String::with_capacity(Template.len());
 
 	let mut Cursor = 0usize;
@@ -42,10 +41,8 @@ pub fn Fn(Template:&str, Values:&[(&str, &str)]) -> Result<String, String> {
 		let Name = Raw_Name.trim();
 
 		let Valid = !Name.is_empty()
-
 			&& Name.chars().all(|Character| {
 				Character.is_ascii_alphanumeric()
-
 					|| matches!(Character, '_' | '.' | '-')
 			});
 

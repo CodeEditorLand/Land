@@ -12,16 +12,13 @@
 //!   before the runner is polled.
 
 use Reactor::Actor::{Outbox, Proactor, ProactorHandle, spawn_proactor};
-
 use tokio::sync::mpsc;
 
 enum Completion {
-
 	Done(u32),
 }
 
 enum Event {
-
 	BatchStart,
 
 	Done(u32),
@@ -30,7 +27,6 @@ enum Event {
 struct Collector;
 
 impl Proactor for Collector {
-
 	type Completion = Completion;
 
 	type Event = Event;
@@ -48,7 +44,6 @@ impl Proactor for Collector {
 
 #[tokio::test]
 async fn Orders_And_Batches_Completions() {
-
 	let (sender, mut receiver) = mpsc::unbounded_channel();
 
 	let (handle, task):(ProactorHandle<Completion>, _) =

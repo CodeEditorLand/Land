@@ -2,7 +2,6 @@
 
 /// One parse report as structured diagnostics.
 pub fn Fn(Return:&ParserReturn<'_>) -> Vec<Diagnostic> {
-
 	Diagnostics(&Return.diagnostics)
 }
 
@@ -10,13 +9,11 @@ pub fn Fn(Return:&ParserReturn<'_>) -> Vec<Diagnostic> {
 pub fn Diagnostics(
 	Diagnostics:&oxc_diagnostics::Diagnostics,
 ) -> Vec<Diagnostic> {
-
 	Diagnostics.iter().map(One).collect()
 }
 
 /// Project one OXC diagnostic, keeping its first label as a byte span.
 pub fn One(Each:&oxc_diagnostics::OxcDiagnostic) -> Diagnostic {
-
 	let (Start, End) = Each
 		.labels
 		.first()

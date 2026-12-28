@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eliminates(
 		r#"fn f() {
             let IsKnown = ALLOWED.contains(&Scheme.as_str());

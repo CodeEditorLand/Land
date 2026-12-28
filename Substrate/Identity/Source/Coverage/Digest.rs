@@ -10,7 +10,6 @@
 //! - Reads the variant payload only.
 
 impl Enum {
-
 	/// The digest behind this domain, or none when it established nothing.
 	pub fn Digest(&self) -> Option<&super::super::Digest::Type> {
 		match self {

@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Out = Expand_Only(r#"fn f() -> i32 { T!(Or(T!(Or(Some(1), 0)), 2)) }"#);
 
 	assert!(!Out.contains("T!("), "{Out}");

@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Good = LibraryStore::Knowledge::Adapter::Type {
 		Apply:String::from("apply"),
 
@@ -28,81 +27,69 @@ fn Fn() {
 	assert!(
 		LibraryStore::Knowledge::Adapter::Validate(
 			std::path::Path::new("."),
-
 			&Good
 		)
 		.is_ok(),
-
 		"a relative element root is valid"
 	);
 
 	assert!(
 		LibraryStore::Knowledge::Adapter::Validate(
 			std::path::Path::new("."),
-
 			&LibraryStore::Knowledge::Adapter::Type {
 				Root:String::from("/Users/x/Land"),
 				..Good.clone()
 			}
 		)
 		.is_err(),
-
 		"an absolute root is refused"
 	);
 
 	assert!(
 		LibraryStore::Knowledge::Adapter::Validate(
 			std::path::Path::new("."),
-
 			&LibraryStore::Knowledge::Adapter::Type {
 				Root:String::from("~/Land"),
 				..Good.clone()
 			}
 		)
 		.is_err(),
-
 		"a home root is refused"
 	);
 
 	assert!(
 		LibraryStore::Knowledge::Adapter::Validate(
 			std::path::Path::new("."),
-
 			&LibraryStore::Knowledge::Adapter::Type {
 				Root:String::from("C:\\Users\\x\\Land"),
 				..Good.clone()
 			}
 		)
 		.is_err(),
-
 		"a Windows absolute root is refused"
 	);
 
 	assert!(
 		LibraryStore::Knowledge::Adapter::Validate(
 			std::path::Path::new("."),
-
 			&LibraryStore::Knowledge::Adapter::Type {
 				Root:String::from("C:/Land"),
 				..Good.clone()
 			}
 		)
 		.is_err(),
-
 		"a drive-letter root is refused"
 	);
 
 	assert!(
 		LibraryStore::Knowledge::Adapter::Validate(
 			std::path::Path::new("."),
-
 			&LibraryStore::Knowledge::Adapter::Type {
 				Phases:Vec::new(),
 				..Good.clone()
 			}
 		)
 		.is_err(),
-
 		"an adapter without phases is refused"
 	);
 }

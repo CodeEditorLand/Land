@@ -24,7 +24,6 @@
 /// Typed counters and timings of one scan pass.
 #[derive(Clone, Debug, Default, serde::Serialize, serde::Deserialize)]
 pub struct Struct {
-
 	/// Candidate files returned by the walk.
 	pub Files:usize,
 
@@ -81,7 +80,6 @@ pub struct Struct {
 }
 
 impl Struct {
-
 	/// One tab-free `key=value` line describing the scan.
 	pub fn Line(&self) -> String {
 		format!(
@@ -90,39 +88,22 @@ impl Struct {
 			 cache_writes={} cache_errors={} pruned={} cache={} threads={} \
 			 read_ms={} symbols_ms={} collect_ms={} merge_ms={}",
 			self.Files,
-
 			self.Scanned,
-
 			self.Skipped,
-
 			self.Cached,
-
 			self.Parsed,
-
 			self.Symbols_Cached,
-
 			self.Symbols_Parsed,
-
 			self.Bytes_Read,
-
 			self.Bytes_Cached,
-
 			self.Cache_Writes,
-
 			self.Cache_Errors,
-
 			self.Pruned,
-
 			if self.Cache_Enabled { "on" } else { "off" },
-
 			self.Threads,
-
 			self.Read_Ms,
-
 			self.Symbols_Ms,
-
 			self.Collect_Ms,
-
 			self.Merge_Ms,
 		)
 	}

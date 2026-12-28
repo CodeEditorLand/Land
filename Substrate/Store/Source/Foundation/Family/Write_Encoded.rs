@@ -13,7 +13,6 @@ pub fn Fn(
 
 	Encoded:&[(String, Vec<u8>)],
 ) -> Result<usize, String> {
-
 	if !In_Txn::Fn() {
 		let Inner = Tabular::Storage::Open::Access::Write::Fn(Store)?;
 

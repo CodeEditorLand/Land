@@ -24,16 +24,16 @@ pub mod Standard;
 /// Capture `Package`'s identity and set the identity directives on
 /// `Directives`.
 pub fn Fn(Directives:&mut Build, Package:&Path) -> Result<(), String> {
-
 	let Inventory = super::Inventory::Read::Fn(Package).map_err(|Each| {
 		format!("the build inventory cannot be read: {Each:?}")
 	})?;
 
-	let (Identity, _Evidence) =
-		super::Capture::Fn(&Inventory, |Name| Hosted::Environment::Read::String(Name))
-			.map_err(|Each| {
-				format!("the build identity cannot be captured: {Each:?}")
-			})?;
+	let (Identity, _Evidence) = super::Capture::Fn(&Inventory, |Name| {
+		Hosted::Environment::Read::String(Name)
+	})
+	.map_err(|Each| {
+		format!("the build identity cannot be captured: {Each:?}")
+	})?;
 
 	Directives.Merge(&Build::Parse(
 		&super::Inventory::Directive::Fn(&Inventory).join("\n"),
@@ -43,17 +43,13 @@ pub fn Fn(Directives:&mut Build, Package:&Path) -> Result<(), String> {
 
 	let Version = super::Render::Fn(
 		super::Render::Projection::Enum::Version,
-
 		&Identity,
-
 		&Build,
 	);
 
 	let JSON = super::Render::Fn(
 		super::Render::Projection::Enum::JSON,
-
 		&Identity,
-
 		&Build,
 	);
 

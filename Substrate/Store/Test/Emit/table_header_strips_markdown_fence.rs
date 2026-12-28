@@ -6,12 +6,10 @@
 
 #[test]
 fn Fn() {
-
 	let Text = Emit::Table_Header::Fn("Command", "Row", "Known");
 
 	assert!(
 		Text.starts_with("// # Surface::Command: the derived Command table\n"),
-
 		"unexpected header: {Text}"
 	);
 

@@ -1,7 +1,6 @@
 //! # Lexical::Lexeme::Piece::Token::Leaf::Is_Ident: Is_Ident
 
 impl super::Struct {
-
 	/// Whether the leaf spells an identifier or keyword.
 	pub fn Is_Ident(&self) -> bool {
 		self.Kind == Kind::Ident || self.Text == "_"

@@ -2,20 +2,14 @@
 
 #[test]
 fn Fn() {
-
 	let R = Receipt::Struct::New(
 		Invocation::Struct::New(Activation::Struct::New_With(
 			Cue::Struct::New("build", Machine::Enum::Build),
-
 			Guard::Struct::New("allowed", true),
-
 			State::Enum::Active,
-
 			Reason::Enum::Allowed,
 		)),
-
 		Outcome::Enum::Completed,
-
 		"evidence",
 	);
 
@@ -43,7 +37,6 @@ use Compositional::Graph::{
 		Port_Kind::Enum as Port_Kind,
 	},
 };
-
 use Operational::Activation::{
 	Activation,
 	Cue,

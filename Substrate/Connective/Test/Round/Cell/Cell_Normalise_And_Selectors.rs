@@ -2,20 +2,14 @@
 
 #[test]
 fn Fn() {
-
 	let Cell = Cell::New(
 		"c".to_string(),
-
 		vec![
 			Port::New("z", Port_Direction::Out, Port_Kind::Token),
-
 			Port::New("a", Port_Direction::In, Port_Kind::Token),
 		],
-
 		vec![Attribute::New("k2", "v"), Attribute::New("k1", "v")],
-
 		String::new(),
-
 		String::new(),
 	);
 
@@ -57,7 +51,6 @@ use Compositional::Graph::{
 		Port_Kind::Enum as Port_Kind,
 	},
 };
-
 use Operational::Activation::{
 	Activation,
 	Cue,

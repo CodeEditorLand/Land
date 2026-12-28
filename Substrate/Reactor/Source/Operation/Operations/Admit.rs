@@ -47,15 +47,10 @@ pub(super) fn admit<T, E, F, Fut, P>(
 ) -> OperationHandle<T, E>
 where
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + 'static,
-
 	F: FnMut(u32) -> Fut + Send + 'static,
-
 	Fut: Future<Output = Result<T, E>> + Send + 'static,
-
 	P: AttemptPolicy<E>, {
-
 	let cancel = Cancellation::New();
 
 	let (reply, receiver) = oneshot::channel();
@@ -76,17 +71,11 @@ where
 
 	tokio::spawn(Run_Impl::run(
 		inner.clone(),
-
 		key,
-
 		permit,
-
 		cancel,
-
 		factory,
-
 		policy,
-
 		timeout,
 	));
 

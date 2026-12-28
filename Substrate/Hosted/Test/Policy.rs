@@ -35,7 +35,6 @@ fn Ms(Value:u64) -> Duration { Duration::from_millis(Value) }
 
 #[test]
 fn Retries_Transient_Failure_With_Bounded_Backoff() {
-
 	let Policy = Policy {
 		Class:OperationClass::Activation,
 
@@ -54,31 +53,26 @@ fn Retries_Transient_Failure_With_Bounded_Backoff() {
 
 	assert_eq!(
 		Ledger.Next(None, 0),
-
 		Decision::Run { Attempt:1, Timeout:Ms(100) }
 	);
 
 	assert_eq!(
 		Ledger.Next(Some(AttemptOutcome::Failed), 0),
-
 		Decision::Wait { Delay:Ms(10) }
 	);
 
 	assert_eq!(
 		Ledger.Next(None, 10),
-
 		Decision::Run { Attempt:2, Timeout:Ms(100) }
 	);
 
 	assert_eq!(
 		Ledger.Next(Some(AttemptOutcome::Failed), 10),
-
 		Decision::Wait { Delay:Ms(20) }
 	);
 
 	assert_eq!(
 		Ledger.Next(None, 30),
-
 		Decision::Run { Attempt:3, Timeout:Ms(100) }
 	);
 
@@ -109,7 +103,6 @@ fn Retries_Transient_Failure_With_Bounded_Backoff() {
 
 #[test]
 fn Budget_Exhaustion_Bounds_Hanging_Attempts() {
-
 	let Policy = Policy {
 		Class:OperationClass::Background,
 
@@ -128,31 +121,26 @@ fn Budget_Exhaustion_Bounds_Hanging_Attempts() {
 
 	assert_eq!(
 		Ledger.Next(None, 0),
-
 		Decision::Run { Attempt:1, Timeout:Ms(30) }
 	);
 
 	assert_eq!(
 		Ledger.Next(Some(AttemptOutcome::TimedOut), 30),
-
 		Decision::Wait { Delay:Ms(10) }
 	);
 
 	assert_eq!(
 		Ledger.Next(None, 40),
-
 		Decision::Run { Attempt:2, Timeout:Ms(30) }
 	);
 
 	assert_eq!(
 		Ledger.Next(Some(AttemptOutcome::TimedOut), 70),
-
 		Decision::Wait { Delay:Ms(10) }
 	);
 
 	assert_eq!(
 		Ledger.Next(None, 80),
-
 		Decision::Run { Attempt:3, Timeout:Ms(20) }
 	);
 
@@ -179,7 +167,6 @@ fn Budget_Exhaustion_Bounds_Hanging_Attempts() {
 
 #[test]
 fn Nested_Retry_Clamped_To_One_Attempt_And_Parent_Deadline() {
-
 	let OuterPolicy = Policy {
 		Class:OperationClass::Activation,
 
@@ -212,7 +199,6 @@ fn Nested_Retry_Clamped_To_One_Attempt_And_Parent_Deadline() {
 
 	assert_eq!(
 		Outer.Next(None, 0),
-
 		Decision::Run { Attempt:1, Timeout:Ms(200) }
 	);
 
@@ -287,7 +273,6 @@ fn Nested_Retry_Clamped_To_One_Attempt_And_Parent_Deadline() {
 		if OuterAttempt == 1 {
 			assert_eq!(
 				Outer.Next(None, OuterNow + 10),
-
 				Decision::Run { Attempt:2, Timeout:Ms(200) }
 			);
 		}
@@ -299,7 +284,6 @@ fn Nested_Retry_Clamped_To_One_Attempt_And_Parent_Deadline() {
 
 	assert_eq!(
 		NearDeadline.Next(None, 490),
-
 		Decision::Run { Attempt:1, Timeout:Ms(10) }
 	);
 
@@ -336,7 +320,6 @@ fn Nested_Retry_Clamped_To_One_Attempt_And_Parent_Deadline() {
 
 #[test]
 fn Cancellation_Stops_Attempts_And_Waits() {
-
 	let Policy = Policy::Resolve(OperationClass::Interactive);
 
 	let mut Ledger = Governor::New(Policy, 0, None);
@@ -381,7 +364,6 @@ fn Cancellation_Stops_Attempts_And_Waits() {
 
 	assert_eq!(
 		Waiting.Next(Some(AttemptOutcome::Failed), 0),
-
 		Decision::Wait { Delay:Ms(100) }
 	);
 
@@ -406,7 +388,6 @@ fn Cancellation_Stops_Attempts_And_Waits() {
 
 #[test]
 fn Resolve_Classes_Have_Bounded_Defaults_And_Narrow_Clamps() {
-
 	let Interactive = Policy::Resolve(OperationClass::Interactive);
 
 	assert_eq!(Interactive.TotalBudget, Ms(15_000));
@@ -441,13 +422,11 @@ fn Resolve_Classes_Have_Bounded_Defaults_And_Narrow_Clamps() {
 
 	assert_eq!(
 		Interactive.Narrow(Some(Ms(999_999)), Some(Ms(999_999)), Some(99)),
-
 		Interactive
 	);
 
 	assert_eq!(
 		Activation.Narrow(Some(Ms(500)), Some(Ms(250)), Some(2)),
-
 		Policy {
 			TotalBudget:Ms(500),
 
@@ -486,7 +465,6 @@ fn Resolve_Classes_Have_Bounded_Defaults_And_Narrow_Clamps() {
 
 #[test]
 fn Authored_Operation_Classes_Back_Class_Ceilings() {
-
 	assert_eq!(Operation_Classes.len(), 23);
 
 	let mut Classes:Vec<&str> =
@@ -510,18 +488,13 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 
 	for Class in [
 		OperationClass::Interactive,
-
 		OperationClass::Activation,
-
 		OperationClass::Background,
-
 		OperationClass::Stream,
 	] {
 		assert_eq!(
 			Class_Ceilings.iter().filter(|Each| Each.Class == Class).count(),
-
 			1,
-
 			"one authored ceiling per class"
 		);
 
@@ -536,7 +509,6 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 
 		assert_eq!(
 			Resolved.AttemptTimeout,
-
 			Ms(Ceiling.Attempt_Timeout_Milliseconds)
 		);
 
@@ -546,7 +518,6 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 
 		assert_eq!(
 			Resolved.BackoffMaximum,
-
 			Ms(Ceiling.Backoff_Maximum_Milliseconds)
 		);
 	}
@@ -589,7 +560,6 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 
 	assert_eq!(
 		Operation_Timeout_Milliseconds("Rpc.Request"),
-
 		Timeout("Rpc.Request")
 	);
 
@@ -603,7 +573,6 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 
 	assert_eq!(
 		Operation_Retry_Milliseconds("Bridge.WiringRetry"),
-
 		Retry("Bridge.WiringRetry")
 	);
 
@@ -616,19 +585,16 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 
 	assert_eq!(
 		Interactive.Attempt_Timeout_Milliseconds,
-
 		Timeout("Rpc.Notification")
 	);
 
 	assert_eq!(
 		Interactive.Backoff_Base_Milliseconds,
-
 		Retry("Rpc.ReactorBestEffort.Backoff")
 	);
 
 	assert_eq!(
 		Interactive.Backoff_Maximum_Milliseconds,
-
 		Retry("Telemetry.RetryBase")
 	);
 
@@ -641,13 +607,11 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 
 	assert_eq!(
 		Background.Backoff_Base_Milliseconds,
-
 		Retry("Telemetry.RetryBase")
 	);
 
 	assert_eq!(
 		Background.Backoff_Maximum_Milliseconds,
-
 		Retry("Telemetry.RetryCap")
 	);
 
@@ -658,14 +622,12 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 
 	assert_eq!(
 		Activation.Backoff_Base_Milliseconds,
-
 		Retry("Telemetry.RetryBase")
 	);
 }
 
 #[test]
 fn Manual_Clock_Drives_Governor_Deadline_And_Wall_Jump_Does_Not_Extend_It() {
-
 	let Clock = Manual_Clock::New(1_700_000_000_000);
 
 	let Policy = Policy {
@@ -686,7 +648,6 @@ fn Manual_Clock_Drives_Governor_Deadline_And_Wall_Jump_Does_Not_Extend_It() {
 
 	assert_eq!(
 		Ledger.Next(None, Clock.Uptime_Millis()),
-
 		Decision::Run { Attempt:1, Timeout:Ms(60) }
 	);
 
@@ -703,7 +664,6 @@ fn Manual_Clock_Drives_Governor_Deadline_And_Wall_Jump_Does_Not_Extend_It() {
 
 	assert_eq!(
 		Ledger.Next(Some(AttemptOutcome::TimedOut), Clock.Uptime_Millis()),
-
 		Decision::Wait { Delay:Ms(10) }
 	);
 
@@ -711,7 +671,6 @@ fn Manual_Clock_Drives_Governor_Deadline_And_Wall_Jump_Does_Not_Extend_It() {
 
 	assert_eq!(
 		Ledger.Next(None, Clock.Uptime_Millis()),
-
 		Decision::Run { Attempt:2, Timeout:Ms(50) }
 	);
 
@@ -775,15 +734,12 @@ mod Recovery {
 
 			assert_eq!(
 				Resolved.Budget,
-
 				Backoff_Policy::Resolve(Policies[Index].Backoff_Class)
 			);
 
 			assert!(
 				ErrorTaxonomy::Find(Policies[Index].Diagnostic_Code).is_some(),
-
 				"{}",
-
 				Policies[Index].Diagnostic_Code
 			);
 
@@ -890,13 +846,9 @@ mod Recovery {
 
 		let Exhausted = Decide(
 			&Policy,
-
 			Failure_Class::Transient,
-
 			Policy.Max_Attempts(),
-
 			Ms(120_000),
-
 			1,
 		);
 
@@ -997,25 +949,21 @@ mod Recovery {
 
 		assert_eq!(
 			Recovery_Outcome::Describe(&Degraded).as_deref(),
-
 			Some("fallback route (kind=degraded)")
 		);
 
 		assert_eq!(
 			Recovery_Outcome::Describe(&Dropped).as_deref(),
-
 			Some("lane full (kind=dropped)")
 		);
 
 		assert_eq!(
 			Recovery_Outcome::Describe(&Skipped).as_deref(),
-
 			Some("disabled (kind=skipped)")
 		);
 
 		assert_eq!(
 			Recovery_Outcome::Describe(&Failed).as_deref(),
-
 			Some("boom (kind=failed)")
 		);
 
@@ -1025,13 +973,11 @@ mod Recovery {
 
 		assert_eq!(
 			Recovery_Outcome::Failure_Detail(&Degraded, "fallback").as_deref(),
-
 			Some("fallback route")
 		);
 
 		assert_eq!(
 			Recovery_Outcome::Failure_Detail(&Failed, "fallback").as_deref(),
-
 			Some("boom")
 		);
 
@@ -1041,25 +987,21 @@ mod Recovery {
 
 		assert_eq!(
 			Recovery_Outcome::Classify(OutcomeKind::Degraded),
-
 			Some(Failure_Class::Transient)
 		);
 
 		assert_eq!(
 			Recovery_Outcome::Classify(OutcomeKind::Skipped),
-
 			Some(Failure_Class::Permanent)
 		);
 
 		assert_eq!(
 			Recovery_Outcome::Classify(OutcomeKind::Dropped),
-
 			Some(Failure_Class::Overloaded)
 		);
 
 		assert_eq!(
 			Recovery_Outcome::Classify(OutcomeKind::Failed),
-
 			Some(Failure_Class::Internal)
 		);
 
@@ -1067,7 +1009,6 @@ mod Recovery {
 
 		let Bounded = Recovery_Outcome::Describe_Bounded(
 			&BestEffort_Outcome::degraded((), Long),
-
 			160,
 		)
 		.expect("degraded outcome must be described");
@@ -1082,7 +1023,6 @@ mod Recovery {
 
 		let Clipped = Recovery_Outcome::Describe_Clipped(
 			&BestEffort_Outcome::failed("é".repeat(160), 1),
-
 			160,
 		)
 		.expect("failed outcome must be described");
@@ -1104,40 +1044,32 @@ mod Recovery {
 		assert_eq!(
 			Failure_Class::Of_IO(&std::io::Error::new(
 				std::io::ErrorKind::TimedOut,
-
 				"t"
 			)),
-
 			Failure_Class::Timeout
 		);
 
 		assert_eq!(
 			Failure_Class::Of_IO(&std::io::Error::new(
 				std::io::ErrorKind::ConnectionReset,
-
 				"r"
 			)),
-
 			Failure_Class::Transient
 		);
 
 		assert_eq!(
 			Failure_Class::Of_IO(&std::io::Error::new(
 				std::io::ErrorKind::NotFound,
-
 				"n"
 			)),
-
 			Failure_Class::Permanent
 		);
 
 		assert_eq!(
 			Failure_Class::Of_IO(&std::io::Error::new(
 				std::io::ErrorKind::InvalidInput,
-
 				"i"
 			)),
-
 			Failure_Class::Permanent
 		);
 
@@ -1149,37 +1081,31 @@ mod Recovery {
 
 		assert_eq!(
 			Failure_Class::Of_Code("common.transport.timeout"),
-
 			Failure_Class::Timeout
 		);
 
 		assert_eq!(
 			Failure_Class::Of_Code("common.transport.cancelled"),
-
 			Failure_Class::Cancelled
 		);
 
 		assert_eq!(
 			Failure_Class::Of_Code("common.transport.unavailable"),
-
 			Failure_Class::Transient
 		);
 
 		assert_eq!(
 			Failure_Class::Of_Code("common.filesystem.not-found"),
-
 			Failure_Class::Permanent
 		);
 
 		assert_eq!(
 			Failure_Class::Of_Code("common.internal.unknown"),
-
 			Failure_Class::Internal
 		);
 
 		assert_eq!(
 			Failure_Class::Of_Code("common.no-such-code"),
-
 			Failure_Class::Internal
 		);
 	}

@@ -6,16 +6,11 @@
 
 #[test]
 fn Fn() {
-
 	let Issues = S2::Address::Gate::Check::Fn(
 		&S2::Family::Shape::Defaults(),
-
 		&S2::Family::Invocation::Defaults(),
-
 		&S2::Family::Sequence::Defaults(),
-
 		&S2::Family::Flow::Defaults(),
-
 		&S2::Family::Policy::Defaults(),
 	);
 

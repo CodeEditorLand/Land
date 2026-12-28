@@ -2,10 +2,8 @@
 
 #[test]
 fn Fn() {
-
 	assert_eliminates(
 		"fn f() { let X = val() as u16; let _ = X + 1; }",
-
 		"fn f() { let _ = (val() as u16) + 1; }",
 	);
 }

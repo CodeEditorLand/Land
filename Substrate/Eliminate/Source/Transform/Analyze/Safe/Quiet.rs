@@ -3,7 +3,6 @@
 /// Whether the intervening statements neither write nor shadow a free name of
 /// the initialiser.
 pub fn Fn(E:&Expr, Stmts:&[Stmt]) -> bool {
-
 	let mut Names = Vec::new();
 
 	let mut Collector = FreeNames::Struct { Names:&mut Names };

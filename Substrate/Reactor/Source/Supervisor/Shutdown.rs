@@ -27,9 +27,7 @@ use tokio::task::Id;
 impl<T> super::Supervisor<T>
 where
 	T: Send + 'static,
-
 {
-
 	/// Abort every child and wait up to `timeout` for all of them to finish.
 	pub async fn shutdown(&mut self, timeout:Duration) -> bool {
 		self.tasks.abort_all();
@@ -51,7 +49,6 @@ where
 				Some(at) => {
 					match tokio::time::timeout_at(
 						at,
-
 						self.tasks.join_next_with_id(),
 					)
 					.await

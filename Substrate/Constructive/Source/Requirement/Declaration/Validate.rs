@@ -15,26 +15,20 @@
 
 /// Refuse an incomplete or duplicate requirement declaration.
 pub fn Fn(Specs:&[super::Spec::Struct]) -> Result<(), String> {
-
 	let mut Seen = bbtree::unsync::BBTreeSet::new();
 
 	for Each in Specs {
 		for (Field, Value) in [
 			("ID", Each.ID),
-
 			("Subject", Each.Subject),
-
 			("Predicate", Each.Predicate),
-
 			("Expected", Each.Expected),
-
 			("Gate", Each.Gate),
 		] {
 			match Value.trim().is_empty() {
 				true => {
 					return Err(format!(
 						"requirement `{}` has an empty {Field}",
-
 						Each.ID
 					));
 				},
@@ -49,7 +43,6 @@ pub fn Fn(Specs:&[super::Spec::Struct]) -> Result<(), String> {
 			false => {
 				return Err(format!(
 					"requirement `{}` is declared twice",
-
 					Each.ID
 				));
 			},
@@ -83,7 +76,6 @@ mod Tests {
 	fn Accepts_A_Complete_Declaration() {
 		assert_eq!(
 			Ok::<(), String>(()),
-
 			super::Fn(&[Valid("One"), Valid("Two")])
 		);
 	}
@@ -96,7 +88,6 @@ mod Tests {
 
 		assert!(
 			Fault.contains("No_Subject") && Fault.contains("Subject"),
-
 			"{Fault}"
 		);
 	}
@@ -115,9 +106,7 @@ mod Tests {
 	fn Refuses_Other_Empty_Fields() {
 		for (Field, Each) in [
 			("ID", Spec { ID:"", ..Valid("x") }),
-
 			("Predicate", Spec { Predicate:" ", ..Valid("P") }),
-
 			("Expected", Spec { Expected:"\t", ..Valid("E") }),
 		] {
 			let Fault = super::Fn(&[Each]).expect_err("empty field refused");

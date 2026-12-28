@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let (Recursor, Fact) = For::New(Double, 3u32).Into_Parts();
 
 	assert_eq!(Recursor, Double);

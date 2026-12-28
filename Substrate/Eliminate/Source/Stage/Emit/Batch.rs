@@ -62,14 +62,12 @@ const PARALLEL_ENV:&str = "LAND_REACTOR_BUILD_PARALLEL";
 pub fn Fn(
 	Jobs:&[(&std::path::Path, &str, &str)],
 ) -> crate::Contract::Result::Type<Vec<bool>> {
-
 	Fn_With(Jobs, Workers())
 }
 
 /// Parse the worker count from one environment value: unset, malformed or `0`
 /// means one worker; larger values are clamped to `MAX_WORKERS`.
 pub(crate) fn Parse_Workers(Value:Option<&str>) -> usize {
-
 	match Value.map(str::trim).and_then(|Each| Each.parse::<usize>().ok()) {
 		Some(Count) if Count > 0 => Count.min(MAX_WORKERS),
 
@@ -79,7 +77,6 @@ pub(crate) fn Parse_Workers(Value:Option<&str>) -> usize {
 
 /// The configured worker count for this process.
 fn Workers() -> usize {
-
 	Parse_Workers(Hosted::Environment::Read::String(PARALLEL_ENV).as_deref())
 }
 
@@ -91,7 +88,6 @@ pub fn Fn_With(
 
 	Workers:usize,
 ) -> crate::Contract::Result::Type<Vec<bool>> {
-
 	if Workers <= 1 || Jobs.len() <= 1 || Duplicates(Jobs) {
 		let mut Out:Vec<bool> = Vec::with_capacity(Jobs.len());
 
@@ -108,7 +104,6 @@ pub fn Fn_With(
 
 	let Results:std::sync::Mutex<
 		Vec<Option<Result<bool, crate::Contract::Error::Enum>>>,
-
 	> = std::sync::Mutex::new(
 		std::iter::repeat_with(|| None).take(Jobs.len()).collect(),
 	);
@@ -171,7 +166,6 @@ pub fn Fn_With(
 /// case-insensitively so Windows spellings cannot alias two workers onto one
 /// file.
 fn Duplicates(Jobs:&[(&std::path::Path, &str, &str)]) -> bool {
-
 	let mut Seen:bbtree::unsync::BBTreeSet<String> =
 		bbtree::unsync::BBTreeSet::new();
 
@@ -186,7 +180,6 @@ fn Duplicates(Jobs:&[(&std::path::Path, &str, &str)]) -> bool {
 
 /// Lexically remove `.` and `..` components without touching the filesystem.
 fn Clean(At:&std::path::Path) -> std::path::PathBuf {
-
 	let mut Out = std::path::PathBuf::new();
 
 	for Component in At.components() {

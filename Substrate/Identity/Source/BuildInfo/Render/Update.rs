@@ -8,7 +8,6 @@
 
 /// Render the update feed projection.
 pub fn Fn(Info:&Struct) -> String {
-
 	serde_json::json!({
 		"channel": Info.Channel,
 		"commit": Info.Commit,

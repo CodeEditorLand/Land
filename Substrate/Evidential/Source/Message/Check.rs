@@ -3,7 +3,6 @@
 /// Check a message fragment: non-empty, one line, no trailing period, no
 /// `FATAL:` or `Cannot X.` drift.
 pub fn Fn(Text:&str) -> Result<(), String> {
-
 	if Text.is_empty() {
 		return Err(String::from("message is empty"));
 	}

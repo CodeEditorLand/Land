@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
 	let mut Manifests:Vec<std::path::PathBuf> = Vec::new();
@@ -34,7 +33,6 @@ fn Fn() {
 
 	assert!(
 		Bad.is_empty(),
-
 		"Substrate crates depending on an Element: {Bad:?}"
 	);
 }

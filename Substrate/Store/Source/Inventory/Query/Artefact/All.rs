@@ -7,7 +7,6 @@ pub fn Fn(
 
 	Input:super::super::Table::Struct,
 ) -> Vec<Published> {
-
 	let mut Row = Input.Artefacts(Database).clone();
 
 	Row.sort_by(|A, B| (&A.Element, &A.Kind).cmp(&(&B.Element, &B.Kind)));

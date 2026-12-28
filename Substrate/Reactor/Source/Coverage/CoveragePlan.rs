@@ -27,7 +27,6 @@
 /// A policy together with the implementation ids that are available at runtime.
 #[derive(Clone, Debug)]
 pub struct CoveragePlan {
-
 	/// The classification policy.
 	policy:Policy,
 
@@ -36,7 +35,6 @@ pub struct CoveragePlan {
 }
 
 impl CoveragePlan {
-
 	/// Assemble a plan from a policy and the available implementation ids.
 	pub fn new(policy:Policy, available:&[&'static str]) -> Self {
 		let mut sorted = available.to_vec();
@@ -102,11 +100,8 @@ impl CoveragePlan {
 				let Some(primary) = candidates.next() else {
 					return Classification::fallback(
 						rule.decision,
-
 						Decision::Unavailable,
-
 						rule.reason,
-
 						rule.confidence,
 					);
 				};
@@ -114,9 +109,7 @@ impl CoveragePlan {
 				if self.available_for(rule.requires, primary) {
 					return Classification::direct(
 						primary,
-
 						rule.reason,
-
 						rule.confidence,
 					);
 				}
@@ -125,11 +118,8 @@ impl CoveragePlan {
 					if self.available_for(None, candidate) {
 						return Classification::fallback(
 							primary,
-
 							candidate,
-
 							rule.reason,
-
 							rule.confidence,
 						);
 					}
@@ -137,11 +127,8 @@ impl CoveragePlan {
 
 				Classification::fallback(
 					primary,
-
 					Decision::Unavailable,
-
 					rule.reason,
-
 					rule.confidence,
 				)
 			},
@@ -153,9 +140,7 @@ impl CoveragePlan {
 					true => {
 						Classification::direct(
 							fallback,
-
 							self.policy.fallback_reason,
-
 							self.policy.fallback_confidence,
 						)
 					},
@@ -163,11 +148,8 @@ impl CoveragePlan {
 					false => {
 						Classification::fallback(
 							fallback,
-
 							Decision::Unavailable,
-
 							self.policy.fallback_reason,
-
 							self.policy.fallback_confidence,
 						)
 					},

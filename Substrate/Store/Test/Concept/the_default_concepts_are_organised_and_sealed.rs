@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("defaults");
 
 	Concept::Write(&At, &Concept::Defaults()).expect("write concepts");

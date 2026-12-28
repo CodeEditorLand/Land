@@ -1,7 +1,6 @@
 //! # Lexical::Pipeline::Table::Neutral: Neutral
 
 impl super::Struct {
-
 	/// A copy whose templates carry only call-site spans. Safe to cache in a
 	/// proc macro across invocations, where the expander stamps each token
 	/// with the call-site shape span anyway.

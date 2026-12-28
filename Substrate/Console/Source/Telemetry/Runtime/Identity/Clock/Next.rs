@@ -2,7 +2,6 @@
 
 /// A per-span id.
 pub(in crate::Telemetry) fn Fn() -> u64 {
-
 	let mut Hasher = DefaultHasher::new();
 
 	std::process::id().hash(&mut Hasher);

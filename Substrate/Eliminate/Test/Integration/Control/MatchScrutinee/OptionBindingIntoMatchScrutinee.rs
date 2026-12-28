@@ -2,7 +2,6 @@
 
 #[test]
 fn OptionBindingIntoMatchScrutinee() {
-
 	crate::Support::TransformSupport::AssertEliminates::Fn(
 		r#"fn f(items: &[u64]) -> Result<u64, String> {
             let TermID = items.iter().copied().find(|x| *x > 0);

@@ -15,7 +15,6 @@
 /// Converts `/` separators to the compile target's native separator.
 #[cfg(windows)]
 pub fn Fn(Text:&str) -> std::borrow::Cow<'_, str> {
-
 	if Text.contains('/') {
 		std::borrow::Cow::Owned(Text.replace('/', "\\"))
 	} else {
@@ -26,6 +25,5 @@ pub fn Fn(Text:&str) -> std::borrow::Cow<'_, str> {
 /// Targets that already use `/` borrow the input unchanged.
 #[cfg(not(windows))]
 pub fn Fn(Text:&str) -> std::borrow::Cow<'_, str> {
-
 	std::borrow::Cow::Borrowed(Text)
 }

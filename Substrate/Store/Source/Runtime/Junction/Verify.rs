@@ -10,7 +10,6 @@ pub(super) fn Fn(
 
 	One:&crate::Runtime::Publish::Published::Struct,
 ) -> Result<(), String> {
-
 	let Path = Tabular::Storage::Address::Locate::Fn(Store, &One.At)?;
 
 	let Actual = S!((crate::Runtime::Publish::Digest::Fn(&Path)) |> Context("address unreadable"))?;
@@ -20,9 +19,7 @@ pub(super) fn Fn(
 
 		return Err(format!(
 			"digest mismatch: record {}, bytes {}",
-
 			Short(&One.Digest),
-
 			Short(&Actual)
 		));
 	}

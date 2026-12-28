@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root = TestSupport::Scratch::Dir::Fn("FactoryBuildProbe", "");
 
 	let Authored = Root.join("Authored");
@@ -18,7 +17,6 @@ fn Fn() {
 
 	std::fs::write(
 		Authored.join("Library.rs"),
-
 		r#"pub fn f(Param:&serde_json::Value) -> &str {
 	T!(Param |> Key("value") |> Texted |> Or("fallback"))
 }"#,
@@ -27,9 +25,7 @@ fn Fn() {
 
 	let Summary = Factory::Build::Expand::Fn(
 		Authored.to_str().expect("path"),
-
 		Out.to_str().expect("path"),
-
 		&["Library.rs"],
 	)
 	.expect("build expands");

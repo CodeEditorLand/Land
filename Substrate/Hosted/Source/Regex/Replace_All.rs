@@ -12,7 +12,6 @@
 
 /// Replaces every match of `Pattern` in `Text` with `Replacement`.
 pub fn Fn(Pattern:&str, Text:&str, Replacement:&str) -> String {
-
 	match super::Cache::Fn(Pattern) {
 		Ok(Compiled) => Compiled.replace_all(Text, Replacement).into_owned(),
 

@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("checks");
 
 	let Store = Fixture.Store();
@@ -16,28 +15,24 @@ fn Fn() {
 	// the default composition chain.
 	LibraryStore::Contract::Capability::Write(
 		&Store,
-
 		&LibraryStore::Contract::Capability::Defaults(),
 	)
 	.expect("writes capabilities");
 
 	LibraryStore::Contract::Composition::Write(
 		&Store,
-
 		&LibraryStore::Contract::Composition::Defaults(),
 	)
 	.expect("writes compositions");
 
 	LibraryStore::Contract::Route::Write(
 		&Store,
-
 		&LibraryStore::Contract::Route::Defaults(),
 	)
 	.expect("writes routes");
 
 	LibraryStore::Contract::Selection::Write(
 		&Store,
-
 		&LibraryStore::Contract::Selection::Defaults(),
 	)
 	.expect("writes selections");
@@ -48,17 +43,14 @@ fn Fn() {
 
 	LibraryStore::Interface::Host::Write(
 		&Store,
-
 		&[Host("Tauri", "Contents/Resources", ""), Host("Empty", "Out", "")],
 	)
 	.expect("writes hosts");
 
 	LibraryStore::Interface::Host::Declaration::Entry::Write(
 		&Store,
-
 		&[
 			Entry("Tauri", "tree/one.js", "one.js", "Disk"),
-
 			Entry("Tauri", "tree/missing.js", "missing.js", "Disk"),
 		],
 	)

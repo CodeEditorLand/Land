@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Out = Run("async function Load(): Promise<number> {\n	return 1;\n}\nconst Out = Load();\n").expect("inlined");
 
 	assert!(Out.contains("async (): Promise<number> =>"), "got: {Out}");

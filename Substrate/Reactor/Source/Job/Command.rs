@@ -27,7 +27,6 @@ use std::{
 use tokio::sync::oneshot;
 
 use super::{CancelToken_Impl::CancelToken, JobError_Impl::JobError};
-
 use crate::{Actor::ReactorHandle, Completion, RequestKey};
 
 /// Type-erased future produced by an admitted job factory.
@@ -47,13 +46,11 @@ pub(super) type ActorSlot<K, T, E> =
 pub(super) fn lock_slot<K, T, E>(
 	slot:&Mutex<Option<ReactorHandle<Command<K, T, E>>>>,
 ) -> std::sync::MutexGuard<'_, Option<ReactorHandle<Command<K, T, E>>>> {
-
 	slot.lock().unwrap_or_else(|each| each.into_inner())
 }
 
 /// Typed commands accepted by the job session actor.
 pub(super) enum Command<K, T, E> {
-
 	/// Admit a new flight or coalesce onto the live flight for `key`.
 	Submit {
 		key:K,

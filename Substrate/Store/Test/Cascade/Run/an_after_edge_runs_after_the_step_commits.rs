@@ -7,14 +7,12 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("after");
 
 	Seed(&At);
 
 	Connection::Write(
 		&At,
-
 		&[Edge("A", "Tree::Derive", "Key::Collect", "After")],
 	)
 	.expect("write connection");
@@ -23,7 +21,6 @@ fn Fn() {
 
 	assert!(
 		!LibraryStore::Inventory::Key::Read(&At).expect("keys").is_empty(),
-
 		"the After target ran"
 	);
 

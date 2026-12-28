@@ -12,11 +12,8 @@
 /// Whether `Cell` is inside the subtree of `Parent` (same face, level at or
 /// below `Parent`): the cell's numeric range contains it.
 pub fn Fn(Parent:u64, Cell:u64) -> bool {
-
 	if super::super::Address::Face::Fn(Parent)
-
 		!= super::super::Address::Face::Fn(Cell)
-
 	{
 		return false;
 	}

@@ -1,7 +1,6 @@
 //! # Graph::Vocabulary::Node::Parse: Node::Parse
 
 impl Node {
-
 	/// Parse a node from `kind:name`, the same form `Key` emits.
 	///
 	/// The name must pass `Check`: non-empty, free of `:`/`|` key delimiters

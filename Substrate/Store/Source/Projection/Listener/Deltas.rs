@@ -9,7 +9,6 @@ pub fn Fn(
 
 	After:u64,
 ) -> Result<Vec<Delta::Struct>, String> {
-
 	let Listeners = Read(Store)?;
 
 	let mut Out:Vec<Delta::Struct> = Vec::new();

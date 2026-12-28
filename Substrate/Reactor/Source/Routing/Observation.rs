@@ -5,7 +5,6 @@ use super::{Fidelity, ResultKind, Route};
 /// One runtime outcome for a surface and route.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Observation {
-
 	/// Surface name; dynamic unknown names are allowed.
 	pub surface:String,
 
@@ -23,7 +22,6 @@ pub struct Observation {
 }
 
 impl Observation {
-
 	/// Build an observation from a routing decision and an outcome.
 	pub fn new(
 		surface:impl Into<String>,

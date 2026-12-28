@@ -50,7 +50,6 @@ mod Status;
 /// The source of one build, as a value.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Struct {
-
 	/// The reference `HEAD` names, or `HEAD` itself when it is detached.
 	pub Reference:String,
 

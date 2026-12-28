@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(Validate(Path::new(""), &Row()).is_ok());
 }
 

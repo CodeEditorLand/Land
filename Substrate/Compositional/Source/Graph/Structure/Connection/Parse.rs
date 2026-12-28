@@ -1,7 +1,6 @@
 //! # Graph::Structure::Connection::Parse: Connection::Parse
 
 impl Connection {
-
 	/// Parse a connection from the canonical key form.
 	pub fn Parse(Text:&str) -> Option<Self> {
 		let mut Parts = Text.split('|');
@@ -21,5 +20,4 @@ impl Connection {
 }
 
 use super::Struct as Connection;
-
 use crate::Graph::Vocabulary::{Edge::Enum as Edge, Node::Enum as Node};

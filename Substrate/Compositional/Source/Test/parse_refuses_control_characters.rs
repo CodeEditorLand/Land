@@ -2,13 +2,10 @@
 
 #[test]
 fn Fn() {
-
 	for Name in ["a\tb", "a\nb", "a\rb"] {
 		assert_eq!(
 			Node::Parse(&format!("material:{Name}")),
-
 			None,
-
 			"control characters in `{Name:?}` are refused"
 		);
 	}

@@ -6,12 +6,10 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("host-template");
 
 	Host::Declaration::Template::Write(
 		&At,
-
 		&Host::Declaration::Template::Defaults(),
 	)
 	.expect("writes templates");

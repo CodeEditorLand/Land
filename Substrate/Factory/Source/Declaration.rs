@@ -36,7 +36,6 @@ pub mod Unquote;
 /// One authored declaration: an open kind, a name and its fields.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	pub Kind:String,
 
 	pub Name:String,

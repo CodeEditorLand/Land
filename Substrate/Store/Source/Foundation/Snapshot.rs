@@ -23,7 +23,6 @@
 
 /// Every table a consumer usually needs together, loaded once.
 pub struct Type {
-
 	pub Services:Vec<Service::Type>,
 
 	pub Claims:Vec<Claim::Type>,
@@ -55,9 +54,7 @@ mod Test {
 	fn Emit_Load_Optional_Returns_None_For_Unseeded_Store() {
 		let Path = TestSupport::Scratch::File::Fn(
 			"store-snapshot-unseeded",
-
 			"",
-
 			"redb",
 		);
 
@@ -67,13 +64,11 @@ mod Test {
 
 		assert!(
 			Emit_Load_Optional::Fn(&Path).expect("optional load").is_none(),
-
 			"a store without an Active selection row must yield Ok(None)"
 		);
 
 		assert!(
 			Emit_Load::Fn(&Path).is_err(),
-
 			"the strict loader keeps refusing an unseeded store"
 		);
 
@@ -86,7 +81,6 @@ mod Test {
 use std::path::Path;
 
 use redb::ReadableDatabase;
-
 use Tabular::Storage::Table;
 
 use crate::{

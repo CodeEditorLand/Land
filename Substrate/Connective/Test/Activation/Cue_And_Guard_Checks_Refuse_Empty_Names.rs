@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(Cue::Struct::New("", Machine::Enum::Build).Check().is_err());
 
 	assert!(

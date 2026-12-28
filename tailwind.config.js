@@ -15,7 +15,6 @@ const Root = import.meta.dirname;
 
 /** @type {import('tailwindcss').Config} */
 export default {
-
 	content: [
 		"./Public/**/*.html",
 

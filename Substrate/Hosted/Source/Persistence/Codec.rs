@@ -24,7 +24,6 @@ pub fn Validate(
 
 	Entries:&BTreeMap<String, Value>,
 ) -> Result<(), String> {
-
 	(Schema.Validate)(Entries)
 }
 
@@ -34,7 +33,6 @@ pub fn Validate_Write(
 
 	Entries:&BTreeMap<String, Value>,
 ) -> Result<(), String> {
-
 	for Field in Schema.Fields {
 		match Entries.get(Field.Name) {
 			Some(Value) => Check_Field(Field, Value)?,
@@ -42,7 +40,6 @@ pub fn Validate_Write(
 			None if Field.Required => {
 				return Err(format!(
 					"required entry '{}' is missing",
-
 					Field.Name
 				));
 			},
@@ -60,7 +57,6 @@ pub fn Encode(
 
 	Entries:&BTreeMap<String, Value>,
 ) -> Result<String, String> {
-
 	Validate_Write(Schema, Entries)?;
 
 	serde_json::to_string_pretty(Entries)
@@ -73,7 +69,6 @@ pub fn Decode(
 
 	Text:&str,
 ) -> Result<BTreeMap<String, Value>, String> {
-
 	let Parsed:Value = serde_json::from_str(Text)
 		.map_err(|Cause| format!("parse persisted entries: {Cause}"))?;
 
@@ -89,7 +84,6 @@ pub fn Decode(
 }
 
 fn Check_Field(Field:&Field, Value:&Value) -> Result<(), String> {
-
 	let Matches = match Field.Kind {
 		Field_Kind::Any => true,
 

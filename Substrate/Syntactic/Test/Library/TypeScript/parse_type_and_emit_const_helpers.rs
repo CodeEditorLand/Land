@@ -10,26 +10,22 @@
 
 #[test]
 fn Fn() {
-
 	let Allocator = Syntactic::TypeScript::Oxc::Allocator::default();
 
 	let Type = Syntactic::TypeScript::Parse::Type::Fn(
 		&Allocator,
-
 		"ReadonlyArray<string>",
 	)
 	.expect("a valid type text parses");
 
 	let Printed = Syntactic::TypeScript::Emit::Node::Fn(
 		&Type,
-
 		Syntactic::TypeScript::Oxc::Codegen::Context::default()
 			.with_typescript(),
 	);
 
 	assert!(
 		Printed.contains("string"),
-
 		"the parsed type prints through OXC: {Printed}"
 	);
 
@@ -40,7 +36,6 @@ fn Fn() {
 
 	assert_eq!(
 		Diagnostics[0].Message, "invalid type `not a type !!!`",
-
 		"the shared type boundary keeps the structured message"
 	);
 
@@ -50,11 +45,8 @@ fn Fn() {
 	let Value =
 		Syntactic::TypeScript::Oxc::Ast::ast::Expression::new_numeric_literal(
 			Syntactic::TypeScript::Oxc::SPAN,
-
 			7.0,
-
 			None,
-
 			&Builder,
 		);
 
@@ -66,7 +58,6 @@ fn Fn() {
 
 	let Printed = Syntactic::TypeScript::Emit::Node::Fn(
 		&Statement,
-
 		Syntactic::TypeScript::Oxc::Codegen::Context::default()
 			.with_typescript(),
 	);

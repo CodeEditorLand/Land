@@ -58,7 +58,6 @@ mod Variable;
 /// Everything one capture reads.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Struct {
-
 	/// The absolute package directory the capture reads from.
 	pub Package:String,
 

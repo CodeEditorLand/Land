@@ -11,7 +11,6 @@
 
 /// Seal one concept freeze row.
 pub fn Fn(Store:&Path) -> Result<String, String> {
-
 	let Row = crate::Knowledge::Concept::Seal::Fn(Store)?;
 
 	crate::Build::Freeze::Write(Store, &[Row])?;

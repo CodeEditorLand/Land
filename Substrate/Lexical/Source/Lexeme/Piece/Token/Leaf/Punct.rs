@@ -1,7 +1,6 @@
 //! # Lexical::Lexeme::Piece::Token::Leaf::Punct: Punct
 
 impl super::Struct {
-
 	/// Build a synthetic punctuation leaf.
 	pub fn Punct(Text:&str) -> Self {
 		Self {

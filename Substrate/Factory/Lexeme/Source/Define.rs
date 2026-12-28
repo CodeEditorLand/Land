@@ -14,7 +14,6 @@
 
 /// Compile a local block into a forwarding wrapper token stream.
 pub(crate) fn Fn(Pieces:&[Piece]) -> Result<Stream, String> {
-
 	let Block = Lexical::Declare::Block::Fn::Fn(Pieces)?;
 
 	if !Block.Local {
@@ -50,7 +49,5 @@ use proc_macro2::{
 	Span,
 	TokenStream as Stream,
 };
-
 use quote::quote;
-
 use Lexical::Lexeme::Piece::Enum as Piece;

@@ -15,12 +15,10 @@
 //!   overflowed literals; it does not claim arbitrary-precision validation.
 
 use ::Reactor::Codec::Shape;
-
 use serde_json::json;
 
 #[test]
 fn Numeric_Literals_Still_Validate_Equal_JSON_Numbers() {
-
 	assert_eq!(Shape::Parse("123"), Shape::LiteralNumber("123".to_owned()));
 
 	assert!(Shape::Parse("123").Accepts_JSON(&json!(123)));
@@ -43,7 +41,6 @@ fn Numeric_Literals_Still_Validate_Equal_JSON_Numbers() {
 
 #[test]
 fn BigInt_Literals_Degrade_To_Permissive_Unknown() {
-
 	let shape = Shape::Parse("123n");
 
 	assert_eq!(shape, Shape::Unknown);
@@ -66,7 +63,6 @@ fn BigInt_Literals_Degrade_To_Permissive_Unknown() {
 
 #[test]
 fn Huge_Numeric_Literals_Never_Match_Finite_JSON_Numbers() {
-
 	let shape = Shape::Parse("1e999");
 
 	assert_eq!(shape, Shape::LiteralNumber("1e999".to_owned()));

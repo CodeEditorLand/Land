@@ -2,7 +2,6 @@
 
 /// Every touch the store holds, sorted by rail then sequence.
 pub fn Fn(Store:&Path) -> Result<Vec<Touch>, String> {
-
 	let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
 
 	let Read = S!(Try(Inner.begin_read()))?;
@@ -10,10 +9,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Touch>, String> {
 	let mut Out:Vec<Touch> = Tabular::Storage::Row::Parse::Fn(
 		Tabular::Storage::Row::Bytes::Fn(
 			&Read,
-
 			Table::Structure::Flow::Touch::Const,
 		)?,
-
 		|Key, Bytes| {
 			S!(Spanned(serde_json::from_slice(Bytes), "touch `{}`: {}", Key))
 		},

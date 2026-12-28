@@ -19,7 +19,6 @@ pub fn Fn(
 
 	Rows:&[serde_json::Value],
 ) -> String {
-
 	let Headers:Vec<&str> = Family.Field.to_vec();
 
 	let Table:Vec<Vec<super::super::Cells::Cell::Enum>> = Rows
@@ -35,13 +34,9 @@ pub fn Fn(
 
 	super::super::Cells::Render_Cells::Fn(
 		Element,
-
 		Family.Title,
-
 		Revision,
-
 		&Headers,
-
 		&Table,
 	)
 }

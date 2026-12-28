@@ -19,7 +19,6 @@
 /// A point-in-time copy of an operation runtime's atomic counters.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct MetricsSnapshot {
-
 	/// Operations admitted (permit acquired and slot inserted).
 	pub submitted:u64,
 

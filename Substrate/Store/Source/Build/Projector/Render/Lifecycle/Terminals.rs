@@ -11,7 +11,6 @@
 
 /// Renders the `Terminals` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
-
 	let Rows = S!(crate::Lifecycle::Terminal::Read(Store) |> Default);
 
 	Ok(Model::Terminals::Fn(Element, "working-tree", &Rows))

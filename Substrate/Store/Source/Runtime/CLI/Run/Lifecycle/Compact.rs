@@ -11,7 +11,6 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
-
 	let Store = super::Store_Path::Fn(Arguments);
 
 	let Compacted = super::Unwrap::Fn(crate::Derived::Compact::Fn(Store));

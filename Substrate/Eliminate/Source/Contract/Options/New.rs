@@ -1,7 +1,6 @@
 //! # Eliminate::Contract::Options::New: the rules an inlining pass starts from
 
 impl Struct {
-
 	/// The rules an inlining pass starts from.
 	///
 	/// An inherent constructor rather than a `Default` impl: the trait
@@ -12,5 +11,4 @@ impl Struct {
 }
 
 use crate::Fallback::Size;
-
 use super::Struct;

@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("order");
 
 	Hook::Write(&At, &[Row("B", 2), Row("A", 1)]).expect("write hooks");

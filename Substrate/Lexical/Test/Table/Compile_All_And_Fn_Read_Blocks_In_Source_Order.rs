@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Source = r#"
 		fn Nested() {
 			L! { atom First() = quote { first }; }
@@ -22,7 +21,6 @@ fn Fn() {
 
 	assert_eq!(
 		Compile::Fn::Fn(Source).expect("first block").Atom[0].Name,
-
 		"First"
 	);
 
@@ -48,7 +46,6 @@ fn Fn() {
 }
 
 use proc_macro2::TokenStream;
-
 use Lexical::{
 	Lexeme::Render,
 	Pipeline::{Compile, Expand, Table},

@@ -15,7 +15,6 @@ pub fn Fn(
 
 	Value:&str,
 ) -> Freeze::Type {
-
 	let mut Each = Freeze::Type {
 		Derivation:"platform.ts".to_string(),
 

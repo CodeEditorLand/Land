@@ -1,9 +1,7 @@
 //! # Connective::Test::Match_Arms::Support::AtArrow
 
 pub fn Fn(Tokens:&[Token], From:usize) -> bool {
-
 	if From + 1 < Tokens.len()
-
 		&& Tokens[From].Kind == Kind::Punct
 		&& Tokens[From].Text == "="
 		&& Tokens[From + 1].Kind == Kind::Punct
@@ -13,7 +11,6 @@ pub fn Fn(Tokens:&[Token], From:usize) -> bool {
 	}
 
 	if From < Tokens.len()
-
 		&& Tokens[From].Kind == Kind::Ident
 		&& Tokens[From].Text == "if"
 	{

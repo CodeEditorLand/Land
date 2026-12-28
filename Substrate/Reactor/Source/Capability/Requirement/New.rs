@@ -9,7 +9,6 @@
 //! - The requirement is a plain value; nothing is registered by building it.
 
 impl super::Requirement {
-
 	/// Build a requirement for `capability` with fallback policy `fallback`.
 	pub const fn new(
 		capability:super::super::Capability,

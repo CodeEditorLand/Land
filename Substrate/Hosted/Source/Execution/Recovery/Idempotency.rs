@@ -19,7 +19,6 @@ use super::Failure_Class;
 /// Whether replaying a failed operation can duplicate its effect.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Idempotency {
-
 	/// Replaying the operation cannot duplicate an effect.
 	Idempotent,
 
@@ -28,7 +27,6 @@ pub enum Idempotency {
 }
 
 impl Idempotency {
-
 	/// Every idempotency class in declaration order.
 	pub const ALL:[Self; 2] = [Self::Idempotent, Self::Not_Idempotent];
 

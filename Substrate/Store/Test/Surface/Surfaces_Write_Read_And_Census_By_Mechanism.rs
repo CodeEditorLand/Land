@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("surface");
 
 	Mechanism::Write(&At, &Mechanism::Defaults()).expect("writes mechanisms");
@@ -31,9 +30,7 @@ fn Fn() {
 
 	assert_eq!(
 		Surface::Read(&At).expect("reads surfaces").len(),
-
 		2,
-
 		"both surfaces round-trip"
 	);
 

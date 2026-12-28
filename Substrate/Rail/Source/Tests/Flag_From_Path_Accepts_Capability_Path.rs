@@ -11,16 +11,13 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Flag_From_Path("Capability/Window"),
-
 		Ok(String::from("land_cap_window"))
 	);
 
 	assert_eq!(
 		Flag_From_Path("Capability/CommandRelay"),
-
 		Ok(String::from("land_cap_command_relay"))
 	);
 }

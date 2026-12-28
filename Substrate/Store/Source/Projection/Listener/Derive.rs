@@ -4,7 +4,6 @@
 /// `View/<view.ID>`, `Table` its first read, `Where` empty, `View` its
 /// output). Existing listeners win; sorted by `ID`.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
 	let mut Out:Vec<Type> = Read(Store)?;
 
 	for Each in crate::Projection::View::Read(Store)? {

@@ -19,7 +19,6 @@ pub mod New;
 pub mod Path;
 
 pub(super) struct Struct {
-
 	pub(super) Root:PathBuf,
 }
 

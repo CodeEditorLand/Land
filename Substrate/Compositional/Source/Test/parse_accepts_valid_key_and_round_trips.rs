@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Parsed = Node::Parse("material:surface").expect("a valid node parses");
 
 	assert_eq!(Parsed, Node::Material(String::from("surface")));

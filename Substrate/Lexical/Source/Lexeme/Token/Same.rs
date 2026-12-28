@@ -2,7 +2,6 @@
 
 /// True when two tokens are equal or differ only by a plural suffix.
 pub fn Fn(A:&str, B:&str) -> bool {
-
 	if A == B {
 		return true;
 	}

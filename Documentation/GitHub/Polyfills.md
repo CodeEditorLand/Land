@@ -437,13 +437,13 @@ Structured diagnostic logging spans the `Rust` and `TypeScript` processes:
 
 ### Diagnostic Tag System 🏷️
 
-| Tag                      | Source                                         | Purpose                                        |
-| ------------------------ | ---------------------------------------------- | ---------------------------------------------- |
+| Tag                      | Source                                          | Purpose                                        |
+| ------------------------ | ----------------------------------------------- | ---------------------------------------------- |
 | `preload-shim`           | [`Wind`][Wind] 🍃 `Preload.ts`                  | Confirms `window.vscode` installation          |
 | `[LandFix:Tier]`         | [`Mountain`][Mountain] ⛰️ and [`Wind`][Wind] 🍃 | Runtime tier banner                            |
 | `[LandFix:<Tag>]`        | [`Cocoon`][Cocoon] 🦋 `LandFixLog`              | Structured log controlled by `Mend`            |
 | `[DEV:<TAG>]`            | [`Cocoon`][Cocoon] 🦋 `CocoonDevLog`            | Tag-filtered dev log controlled by `Trace`     |
-| `Mountain.dev.log` lines | [`Mountain`][Mountain] ⛰️ `dev_log!`           | Backend lifecycle, IPC and service diagnostics |
+| `Mountain.dev.log` lines | [`Mountain`][Mountain] ⛰️ `dev_log!`            | Backend lifecycle, IPC and service diagnostics |
 
 ### Runtime Tier Banner 📈
 
@@ -494,12 +494,12 @@ release builds compile telemetry out. The configuration keys are read from
 `Capture` and `Emit` are `true` in its build environment.
 
 | Key       | Current overlay         | [`Cocoon`][Cocoon] 🦋 fallback | Role                                                                                      |
-| --------- | ----------------------- | ----------------------------- | ----------------------------------------------------------------------------------------- |
-| `Pipe`    | `http://127.0.0.1:4318` | `http://127.0.0.1:4318`       | `OTLP` HTTP collector endpoint                                                            |
-| `Emit`    | `false`                 | `true`                        | `OTLP` exporter toggle                                                                    |
-| `Capture` | `false`                 | `true`                        | Master telemetry kill switch; `Capture=false` stops `OTLP` everywhere                     |
-| `Trace`   | (empty)                 | `all`                         | Span/element filter                                                                       |
-| `Record`  | `0`                     | `0`                           | Gates [`Mountain`][Mountain] ⛰️'s dev-log file sink (`Record=1` opens `Mountain.dev.log`) |
+| --------- | ----------------------- | ------------------------------ | ----------------------------------------------------------------------------------------- |
+| `Pipe`    | `http://127.0.0.1:4318` | `http://127.0.0.1:4318`        | `OTLP` HTTP collector endpoint                                                            |
+| `Emit`    | `false`                 | `true`                         | `OTLP` exporter toggle                                                                    |
+| `Capture` | `false`                 | `true`                         | Master telemetry kill switch; `Capture=false` stops `OTLP` everywhere                     |
+| `Trace`   | (empty)                 | `all`                          | Span/element filter                                                                       |
+| `Record`  | `0`                     | `0`                            | Gates [`Mountain`][Mountain] ⛰️'s dev-log file sink (`Record=1` opens `Mountain.dev.log`) |
 
 [`Cocoon`][Cocoon] 🦋's `ReadConfiguration`
 (`Element/Cocoon/Source/Telemetry/Configuration/Function/ReadConfiguration.ts`)

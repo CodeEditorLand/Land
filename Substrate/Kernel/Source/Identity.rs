@@ -45,5 +45,4 @@ pub mod Digests;
 pub mod Checks;
 
 pub use Digests::*;
-
 pub use Checks::*;

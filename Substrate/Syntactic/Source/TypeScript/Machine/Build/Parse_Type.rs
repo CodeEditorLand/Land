@@ -7,14 +7,12 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 	Allocator:&'a Allocator,
 ) -> Result<TSType<'a>, String> {
-
 	match crate::TypeScript::Parse::Type::Fn(Allocator, Text) {
 		Ok(Type) => Ok(Type),
 
 		Err(Diagnostics) => {
 			Err(format!(
 				"TypeScript machine: {}",
-
 				Diagnostics
 					.first()
 					.map(|Each| Each.Message.as_str())
@@ -25,5 +23,4 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::ast::TSType;

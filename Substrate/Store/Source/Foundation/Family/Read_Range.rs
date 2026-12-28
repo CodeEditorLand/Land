@@ -12,7 +12,6 @@ pub fn Fn<T:DeserializeOwned>(
 
 	End:&str,
 ) -> Result<Vec<T>, String> {
-
 	let mut Out:Vec<T> = Vec::new();
 
 	if Active.with(|Cell| Cell.borrow().is_some()) {

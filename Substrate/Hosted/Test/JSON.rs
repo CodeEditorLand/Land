@@ -31,14 +31,12 @@ mod Support;
 
 #[test]
 fn Fn() {
-
 	let Root = crate::Support::Root::Fn("HostedJSON");
 
 	let File = Root.join("nested").join("value.json");
 
 	JSON::Write::Fn(
 		&File,
-
 		&serde_json::json!({ "a": [1, 2], "name": "hosted" }),
 	)
 	.unwrap();
@@ -48,7 +46,6 @@ fn Fn() {
 			.unwrap()
 			.get("name")
 			.and_then(|Item| Item.as_str()),
-
 		Some("hosted")
 	);
 
@@ -61,7 +58,6 @@ fn Fn() {
 			.unwrap()
 			.get("a")
 			.and_then(|Item| Item.as_u64()),
-
 		Some(1)
 	);
 
@@ -75,7 +71,6 @@ fn Fn() {
 
 	assert!(
 		Parse_Error.contains("malformed.json") && Parse_Error.contains("parse"),
-
 		"JSON read error must name the path and operation: {Parse_Error}"
 	);
 
@@ -83,7 +78,6 @@ fn Fn() {
 
 	assert!(
 		Read_Error.contains("missing.json"),
-
 		"file read error must name the path: {Read_Error}"
 	);
 
@@ -99,13 +93,11 @@ fn Fn() {
 
 	assert_eq!(
 		JSON::Field::Strings::Fn(&Field_Value, "tags"),
-
 		vec!["a".to_string(), "b".to_string()]
 	);
 
 	assert_eq!(
 		JSON::Field::Strings_Of::Fn(&Field_Value["tags"]),
-
 		vec!["a".to_string(), "b".to_string()]
 	);
 

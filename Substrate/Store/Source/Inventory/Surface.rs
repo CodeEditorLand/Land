@@ -197,7 +197,6 @@ pub mod Census;
 /// One census row: a mechanism and its surface counts by status.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Census_Row {
-
 	pub Mechanism:String,
 
 	pub Total:usize,

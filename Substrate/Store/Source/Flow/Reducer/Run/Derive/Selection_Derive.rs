@@ -13,7 +13,6 @@
 
 /// Derive the active selection and record the reduction.
 pub fn Fn(Store:&Path) -> Result<String, String> {
-
 	let Wanted = crate::Contract::Constraint::Read(Store)?
 		.into_iter()
 		.find(|Each| Each.ID == "Active")
@@ -30,9 +29,7 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	let Row = crate::Contract::Selection::Derive::Fn(
 		&Wanted,
-
 		&Compositions,
-
 		&Capabilities,
 	)?;
 
@@ -43,18 +40,12 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	Ok(format!(
 		"reduce Selection::Derive -> {} for {}, reduction {:?}",
-
 		Row.Composition,
-
 		Row.Host,
-
 		crate::Flow::Reduction::Append::Fn(
 			Store,
-
 			"Selection::Derive",
-
 			&Digest,
-
 			&[]
 		)?
 	))

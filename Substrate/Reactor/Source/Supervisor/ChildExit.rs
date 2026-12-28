@@ -16,7 +16,6 @@
 /// A terminal exit reported by `Supervisor::join_next` or `wait_all`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ChildExit<T> {
-
 	/// The supervisor-local id of the child that ended.
 	pub child:super::ChildID,
 

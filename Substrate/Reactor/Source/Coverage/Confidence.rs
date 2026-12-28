@@ -13,7 +13,6 @@
 /// How sure a rule or fallback is about its route.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Confidence {
-
 	/// The route is derived from an authoritative table or explicit policy.
 	#[default]
 	Certain,
@@ -26,7 +25,6 @@ pub enum Confidence {
 }
 
 impl Confidence {
-
 	/// A stable label for logs and reports.
 	pub fn as_str(&self) -> &'static str {
 		match self {

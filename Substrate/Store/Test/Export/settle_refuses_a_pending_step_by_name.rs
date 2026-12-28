@@ -6,15 +6,12 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		LibraryStore::Workflow::Procedure::Settle::Fn(
 			&Planned(),
-
 			"debug-mountain-abc"
 		)
 		.unwrap_err(),
-
 		"step `Procedure/Export/resolve` is Pending: only a ran step settles"
 	);
 }

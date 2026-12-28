@@ -17,7 +17,6 @@
 /// One typed file operation.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Enum {
-
 	/// Read the whole file as bytes.
 	Read,
 
@@ -59,7 +58,6 @@ pub enum Enum {
 }
 
 impl Enum {
-
 	/// The canonical lowercase spelling.
 	pub const fn As_Str(self) -> &'static str {
 		match self {
