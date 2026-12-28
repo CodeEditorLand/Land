@@ -113,14 +113,23 @@ where
 
 		Self {
 			options,
+
 			operations:Some(operations),
+
 			forward_task:Some(forward_task),
+
 			actor_slot,
+
 			view,
+
 			in_flight:HashMap::new(),
+
 			generation:0,
+
 			ledger,
+
 			counters:Counters::default(),
+
 			closed:false,
 		}
 	}
@@ -129,12 +138,19 @@ where
 	fn publish(&self) {
 		let snapshot = Snapshot {
 			generation:self.generation,
+
 			in_flight:self.in_flight.len(),
+
 			closed:self.closed,
+
 			max_in_flight:self.options.max_in_flight,
+
 			counters:self.counters,
+
 			ledger:self.ledger.iter().cloned().collect(),
+
 			ledger_dropped:self.ledger.dropped(),
+
 			runtime:self
 				.operations
 				.as_ref()
@@ -152,7 +168,9 @@ where
 	/// Record a completion that no live flight or generation owns.
 	fn stale_completion(
 		&mut self,
+
 		op:RequestKey,
+
 		out:&mut Outbox<Event<K, E>>,
 	) {
 		self.counters.stale += 1;
@@ -500,7 +518,9 @@ where
 
 	fn handle(
 		&mut self,
+
 		message:Command<K, T, E>,
+
 		out:&mut Outbox<Event<K, E>>,
 	) {
 		match message {

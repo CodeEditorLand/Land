@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Source, Comments, Entries)` MUST extend each entry over the comments
-//!   the parser attached to it: the comment-only lines directly above it
-//!   (leading) and a same-line comment after it (trailing), so comments travel
-//!   with the key they document.
+//! - `Fn(Source, Comments, Entries)` MUST extend each entry's `Start` over the
+//!   comment-only lines directly above it (leading) and record a same-line
+//!   comment after it (trailing) without consuming the comma before it, so
+//!   comments travel with the key and separators stay in their slots.
 //!
 //! ## Limits
 //!
@@ -79,7 +79,7 @@ pub fn Fn(
 				.all(|Each| Each == ',' || Each == ' ' || Each == '\t')
 			{
 				true => {
-					Entries[Index].End = *Finish;
+					Entries[Index].Comment = Some((*Begin, *Finish));
 
 					break;
 				},

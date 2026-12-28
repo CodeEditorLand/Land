@@ -16,7 +16,7 @@ fn Fn() {
 		}\n";
 
 	let Values = serde_json::json!({
-		"payload": { "kind": "ok", "count": 2 }
+		"payload": { "count": 2, "kind": "ok" }
 	});
 
 	let Bound = Bind::Fn(Source, &Values).expect("bindings");

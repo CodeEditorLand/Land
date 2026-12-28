@@ -447,7 +447,9 @@ wasmtime = { version = "52.0.0", default-features = false, features = [
 # `wasmtime-wasi` defaults enable p1, p2 and p3. p1 (the only preview surface
 # Grove uses) already implies p2; p3 alone adds wasmtime's component-model-async
 # and component-model-bytes features, which nothing in Land calls.
-wasmtime-wasi = { version = "52.0.0", default-features = false, features = ["p1"] }
+wasmtime-wasi = { version = "52.0.0", default-features = false, features = [
+	"p1"
+] }
 
 # --- Version control ---------------------------------------------------------
 # The `ssh` feature compiles libssh2 into libgit2: every `Source` remote is

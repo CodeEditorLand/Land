@@ -129,6 +129,7 @@ const LANE_ALIASES = new Map([
  */
 function parseArgs(argv) {
 	const args = {
+		applicabilityProfile: undefined,
 		grep: undefined,
 		help: false,
 		includeTests: false,
@@ -136,10 +137,9 @@ function parseArgs(argv) {
 		json: undefined,
 		lane: "node",
 		modules: [],
-		node: undefined,
 		noApplicability: false,
+		node: undefined,
 		out: undefined,
-		applicabilityProfile: undefined,
 		reporter: undefined,
 		shard: undefined,
 		timeout: undefined,
@@ -420,12 +420,17 @@ function workerInvocation(args, shard) {
  */
 async function runNodeShards(args, runtime, options) {
 	const jobs = args.jobs;
-	const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "land-test-shards-"));
+	const tempRoot = fs.mkdtempSync(
+		path.join(os.tmpdir(), "land-test-shards-"),
+	);
 
 	try {
 		const outcomes = await Promise.all(
 			Array.from({ length: jobs }, (_unused, index) => {
-				const reportPath = path.join(tempRoot, `shard-${index}.report.json`);
+				const reportPath = path.join(
+					tempRoot,
+					`shard-${index}.report.json`,
+				);
 				const argv = workerInvocation(args, {
 					count: jobs,
 					index,
@@ -453,7 +458,10 @@ async function runNodeShards(args, runtime, options) {
 						});
 					} catch (error) {
 						resolve({
-							error: error instanceof Error ? error.message : String(error),
+							error:
+								error instanceof Error
+									? error.message
+									: String(error),
 							index,
 							reportPath,
 							status: null,
@@ -462,7 +470,12 @@ async function runNodeShards(args, runtime, options) {
 					}
 
 					child.once("error", (error) => {
-						resolve({ error: error.message, index, reportPath, status: null });
+						resolve({
+							error: error.message,
+							index,
+							reportPath,
+							status: null,
+						});
 					});
 					child.once("exit", (status, signal) => {
 						resolve({
@@ -485,7 +498,9 @@ async function runNodeShards(args, runtime, options) {
 			let report = null;
 
 			try {
-				report = JSON.parse(fs.readFileSync(outcome.reportPath, "utf8"));
+				report = JSON.parse(
+					fs.readFileSync(outcome.reportPath, "utf8"),
+				);
 			} catch {
 				report = null;
 			}
@@ -507,11 +522,17 @@ async function runNodeShards(args, runtime, options) {
 			});
 			report.errors.push(...failures);
 			finalizeReport(report);
-			return { exitCode: 1, report, workerStatuses: outcomes.map((o) => o.status) };
+			return {
+				exitCode: 1,
+				report,
+				workerStatuses: outcomes.map((o) => o.status),
+			};
 		}
 
 		const merged = mergeShardReports(reports, { grep: args.grep ?? null });
-		merged.errors.push(...failures.filter((line) => !merged.errors.includes(line)));
+		merged.errors.push(
+			...failures.filter((line) => !merged.errors.includes(line)),
+		);
 
 		// Restore canonical manifest module order (the parent reads the
 		// manifest once; workers read the same immutable file).
@@ -530,7 +551,9 @@ async function runNodeShards(args, runtime, options) {
 			// The merged report already carries the manifest error from workers.
 		}
 
-		const allManifestErrors = outcomes.every((outcome) => outcome.status === 2);
+		const allManifestErrors = outcomes.every(
+			(outcome) => outcome.status === 2,
+		);
 		return {
 			exitCode: merged.ok ? 0 : allManifestErrors ? 2 : 1,
 			report: merged,
@@ -603,7 +626,11 @@ async function main() {
 				: undefined,
 	});
 
-	if (lane === "node" && nodeRuntime.source === "explicit" && !nodeRuntime.exists) {
+	if (
+		lane === "node" &&
+		nodeRuntime.source === "explicit" &&
+		!nodeRuntime.exists
+	) {
 		console.error(
 			`land-test: node executable not found: ${nodeRuntime.executable} (from --node/LAND_TEST_NODE)`,
 		);
@@ -635,7 +662,10 @@ async function main() {
 					args,
 					{
 						executable: nodeRuntime.executable,
-						source: nodeRuntime.source === "process" ? "process" : nodeRuntime.source,
+						source:
+							nodeRuntime.source === "process"
+								? "process"
+								: nodeRuntime.source,
 					},
 					{ cwd: process.cwd(), reporter, timeout, variant },
 				);
@@ -647,11 +677,13 @@ async function main() {
 							: nodeRuntime.executable,
 					major:
 						process.env.LAND_TEST_REEXEC === "1"
-							? Number(/^v?(\d+)/.exec(process.version)?.[1]) || null
+							? Number(/^v?(\d+)/.exec(process.version)?.[1]) ||
+								null
 							: nodeRuntime.major,
 					source:
 						process.env.LAND_TEST_REEXEC === "1"
-							? (process.env.LAND_TEST_NODE_SOURCE ?? nodeRuntime.source)
+							? (process.env.LAND_TEST_NODE_SOURCE ??
+								nodeRuntime.source)
 							: nodeRuntime.source,
 					triple: nodeRuntime.triple,
 					version:

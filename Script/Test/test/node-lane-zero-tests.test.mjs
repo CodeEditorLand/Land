@@ -29,10 +29,7 @@ function mod(moduleID, extra = {}) {
 }
 
 const BENIGN_EMPTIES = [
-	[
-		"vs/base/test/common/filters.perf.test",
-		/_enablePerf = false/,
-	],
+	["vs/base/test/common/filters.perf.test", /_enablePerf = false/],
 	["vs/base/test/node/uri.perf.test", /unconditional early return/],
 	[
 		"vs/platform/agentHost/test/node/mapSessionEvents.perf.test",
@@ -117,7 +114,9 @@ test("node lane: a run of only benign zero-test modules is an expected non-faili
 
 test("node lane: an unlisted zero-test module still fails as empty", (t) => {
 	const fixture = makeFixture({
-		files: { "vs/base/test/common/mystery.test": "// registers no tests\n" },
+		files: {
+			"vs/base/test/common/mystery.test": "// registers no tests\n",
+		},
 		modules: [mod("vs/base/test/common/mystery.test")],
 	});
 	t.after(() => fixture.cleanup());

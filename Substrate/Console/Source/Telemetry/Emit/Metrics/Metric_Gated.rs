@@ -60,21 +60,21 @@ pub fn Fn(
 				],
 			},
 			"scopeMetrics": [{
-				"scope": { "name": format!("land.{}", Tier), "version": env!("CARGO_PKG_VERSION") },
 				"metrics": [{
 					"name": Name,
-					"unit": "1",
 					"sum": {
 						"aggregationTemporality": 1,
-						"isMonotonic": false,
 						"dataPoints": [{
+							"asDouble": Sum,
 							"attributes": AttributeList,
 							"startTimeUnixNano": Now.to_string(),
 							"timeUnixNano": Now.to_string(),
-							"asDouble": Sum,
 						}],
+						"isMonotonic": false,
 					},
+					"unit": "1",
 				}],
+				"scope": { "name": format!("land.{}", Tier), "version": env!("CARGO_PKG_VERSION") },
 			}],
 		}],
 	})

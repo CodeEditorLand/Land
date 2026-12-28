@@ -42,6 +42,7 @@ impl Cancellation {
 	pub fn New() -> Self {
 		Self {
 			Token:CancellationToken::new(),
+
 			Transitioned:Arc::new(AtomicBool::new(false)),
 		}
 	}

@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Text>, <Prefix>) -> String`: prefixes each non-empty line of
-//!   `<Text>` with `<Prefix>`, keeping empty lines empty and preserving a
-//!   trailing newline. An empty prefix or empty text returns the input.
+//! - `Fn(<Text>, <Prefix>) -> String`: prefixes each non-empty line of `<Text>`
+//!   with `<Prefix>`, keeping empty lines empty and preserving a trailing
+//!   newline. An empty prefix or empty text returns the input.
 //! - `MUST` never add or remove newline characters.
 //!
 //! ## Limits

@@ -9,8 +9,8 @@
 //! - `MUST` never panic: an empty pattern matches only empty text, `*` matches
 //!   the empty text, and a trailing run of `*` is accepted.
 //! - `MUST` compare Unicode scalar values, not bytes, match case-sensitively
-//!   and run through the bounded `Cache` of compiled `Compile::Pattern`
-//!   tables without recursive or exponential backtracking.
+//!   and run through the bounded `Cache` of compiled `Compile::Pattern` tables
+//!   without recursive or exponential backtracking.
 //!
 //! ## Limits
 //!

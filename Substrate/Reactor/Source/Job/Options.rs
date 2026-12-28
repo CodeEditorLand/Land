@@ -45,10 +45,15 @@ impl Default for Options {
 	fn default() -> Self {
 		Self {
 			capacity:64,
+
 			completion_capacity:64,
+
 			max_in_flight:2,
+
 			timeout:Duration::from_secs(3600),
+
 			ledger:32,
+
 			ledger_rejected:true,
 		}
 	}

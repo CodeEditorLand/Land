@@ -13,6 +13,7 @@
 /// The record path for `Key` under the cache directory.
 pub fn Fn(
 	Configuration:&super::super::Configuration::Struct,
+
 	Key:&str,
 ) -> std::path::PathBuf {
 	let Shard:&str = &Key[..Key.len().min(2)];

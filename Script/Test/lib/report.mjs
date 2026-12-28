@@ -408,7 +408,9 @@ function preferModuleRecord(current, candidate) {
  */
 export function mergeShardReports(reports, options = {}) {
 	if (!Array.isArray(reports) || reports.length === 0) {
-		throw new TypeError("mergeShardReports expects a non-empty report array");
+		throw new TypeError(
+			"mergeShardReports expects a non-empty report array",
+		);
 	}
 
 	const base = reports[0];
@@ -433,12 +435,17 @@ export function mergeShardReports(reports, options = {}) {
 	const anonymous = [];
 
 	for (const report of reports) {
-		for (const record of Array.isArray(report?.modules) ? report.modules : []) {
+		for (const record of Array.isArray(report?.modules)
+			? report.modules
+			: []) {
 			if (!record || typeof record !== "object") {
 				continue;
 			}
 
-			if (typeof record.module !== "string" || record.module.length === 0) {
+			if (
+				typeof record.module !== "string" ||
+				record.module.length === 0
+			) {
 				anonymous.push(record);
 				continue;
 			}
@@ -463,14 +470,18 @@ export function mergeShardReports(reports, options = {}) {
 	const seenWarnings = new Set();
 
 	for (const report of reports) {
-		for (const error of Array.isArray(report?.errors) ? report.errors : []) {
+		for (const error of Array.isArray(report?.errors)
+			? report.errors
+			: []) {
 			if (!seenErrors.has(error)) {
 				seenErrors.add(error);
 				merged.errors.push(error);
 			}
 		}
 
-		for (const warning of Array.isArray(report?.warnings) ? report.warnings : []) {
+		for (const warning of Array.isArray(report?.warnings)
+			? report.warnings
+			: []) {
 			if (!seenWarnings.has(warning)) {
 				seenWarnings.add(warning);
 				merged.warnings.push(warning);
@@ -493,10 +504,12 @@ export function mergeShardReports(reports, options = {}) {
 	}
 
 	const notApplicableTests = merged.modules.reduce(
-		(total, module) => total + nonNegativeInteger(module.notApplicableTests),
+		(total, module) =>
+			total + nonNegativeInteger(module.notApplicableTests),
 		0,
 	);
-	const withApplicability = applicability.length > 0 || notApplicableTests > 0;
+	const withApplicability =
+		applicability.length > 0 || notApplicableTests > 0;
 
 	merged.shards = { count: reports.length, index: null };
 	finalizeReport(merged);

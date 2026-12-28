@@ -10,6 +10,10 @@
 
 mod KeepsSpreadObjectAlone;
 
+mod MovesTrailingCommentWithKey;
+
+mod PreservesTrailingCommentSeparator;
+
 mod Script;
 
 mod SortsNestedTypeScriptObjectKeys;

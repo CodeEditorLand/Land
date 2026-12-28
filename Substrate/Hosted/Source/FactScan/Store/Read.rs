@@ -18,6 +18,7 @@ use serde::de::DeserializeOwned;
 /// Read and decode one cache record, or return `None` on any failure.
 pub fn Fn<Payload:DeserializeOwned>(
 	Configuration:&super::super::Configuration::Struct,
+
 	Key:&str,
 ) -> Option<super::super::Record::Struct<Payload>> {
 	let Path = super::Path::Fn(Configuration, Key);

@@ -53,7 +53,10 @@ test("removeTreeWithRetry retries transient EPERM/EBUSY and removes the tree", (
 				return original.call(fs, target, options);
 			},
 		() => {
-			assert.equal(removeTreeWithRetry(root, { attempts: 5, delayMs: 2 }), true);
+			assert.equal(
+				removeTreeWithRetry(root, { attempts: 5, delayMs: 2 }),
+				true,
+			);
 			assert.equal(calls, 3);
 			assert.equal(fs.existsSync(root), false);
 		},
@@ -102,7 +105,10 @@ test("removeTreeWithRetry returns true for a missing tree and ignores unrelated 
 		os.tmpdir(),
 		`land-test-cleanup-missing-${process.pid}-${Date.now()}`,
 	);
-	assert.equal(removeTreeWithRetry(missing, { attempts: 1, delayMs: 1 }), true);
+	assert.equal(
+		removeTreeWithRetry(missing, { attempts: 1, delayMs: 1 }),
+		true,
+	);
 
 	const root = makeTempTree("land-test-cleanup-other-");
 	let calls = 0;
@@ -111,13 +117,18 @@ test("removeTreeWithRetry returns true for a missing tree and ignores unrelated 
 		() =>
 			function () {
 				calls++;
-				const error = new Error("simulated ENOENT-style unrelated failure");
+				const error = new Error(
+					"simulated ENOENT-style unrelated failure",
+				);
 				// @ts-ignore test-only errno code
 				error.code = "EINVAL";
 				throw error;
 			},
 		() => {
-			assert.equal(removeTreeWithRetry(root, { attempts: 4, delayMs: 2 }), false);
+			assert.equal(
+				removeTreeWithRetry(root, { attempts: 4, delayMs: 2 }),
+				false,
+			);
 			assert.equal(calls, 1, "non-retryable codes are not retried");
 		},
 	);

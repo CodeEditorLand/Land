@@ -18,11 +18,7 @@
 //! - No conditionals, loops, filters or nested placeholders.
 
 /// Replaces every `{{Name}}` placeholder in `Template` with its value.
-pub fn Fn(
-	Template:&str,
-
-	Values:&[(&str, &str)],
-) -> Result<String, String> {
+pub fn Fn(Template:&str, Values:&[(&str, &str)]) -> Result<String, String> {
 	let mut Rendered = String::with_capacity(Template.len());
 
 	let mut Cursor = 0usize;
@@ -60,7 +56,9 @@ pub fn Fn(
 			Some((_, Value)) => Rendered.push_str(Value),
 
 			None => {
-				return Err(format!("unknown placeholder '{Name}' at byte {Open}"));
+				return Err(format!(
+					"unknown placeholder '{Name}' at byte {Open}"
+				));
 			},
 		}
 

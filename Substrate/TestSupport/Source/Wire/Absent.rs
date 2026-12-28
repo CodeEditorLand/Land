@@ -12,7 +12,7 @@
 /// Assert the legacy wire key is not emitted.
 pub fn Fn(JSON:&Value, Key:&str) {
 	assert!(
-	JSON.get(Key).is_none(),
+		JSON.get(Key).is_none(),
 		"legacy wire key `{Key}` was emitted in {JSON}"
 	);
 }

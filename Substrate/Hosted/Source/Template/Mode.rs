@@ -12,7 +12,8 @@
 //! - TypeScript/JavaScript string-literal and template-quasi escaping is owned
 //!   by `Syntactic::TypeScript::Emit::{String, Template}` (OXC codegen); Hosted
 //!   does not duplicate it. TypeScript generators compose `Raw` placeholders
-//!   with those emitters (or build typed `Syntactic::TypeScript::Model` values).
+//!   with those emitters (or build typed `Syntactic::TypeScript::Model`
+//!   values).
 
 /// Escaping context for substituted placeholder values.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

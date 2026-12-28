@@ -19,10 +19,15 @@
 /// The content-addressed cache key of one file.
 pub fn Of(
 	Schema:&str,
+
 	Kind:&str,
+
 	Version:&str,
+
 	Relative:&str,
+
 	Content_SHA256:&str,
+
 	Extras:&[&str],
 ) -> String {
 	let mut Material =

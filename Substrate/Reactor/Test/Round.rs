@@ -35,9 +35,9 @@
 //!   keys into one flight with shared replies, refuse distinct keys at the
 //!   permit bound without running them, bound every flight by one total
 //!   deadline, signal a cooperative `CancelToken`, reject stale operation keys
-//!   and older generations, record outcomes in a bounded ledger with
-//!   cumulative counters and a `Latest<Snapshot>`, and shut down gracefully
-//!   when the last handle is dropped.
+//!   and older generations, record outcomes in a bounded ledger with cumulative
+//!   counters and a `Latest<Snapshot>`, and shut down gracefully when the last
+//!   handle is dropped.
 //! - `Operation::Operations` MUST admit futures and retryable factories under a
 //!   bounded in-flight permit pool, register each under a generational
 //!   `RequestKey` in a `RequestSlab`, settle each exactly once (completed,

@@ -178,7 +178,9 @@ function normalizeRequires(requires, label) {
 	}
 
 	if (typeof requires !== "object" || Array.isArray(requires)) {
-		throw new Error(`applicability rule ${label}: requires must be an object`);
+		throw new Error(
+			`applicability rule ${label}: requires must be an object`,
+		);
 	}
 
 	for (const key of Object.keys(requires)) {
@@ -270,7 +272,9 @@ function normalizeRequires(requires, label) {
  */
 function normalizeRule(rule, index) {
 	if (!rule || typeof rule !== "object" || Array.isArray(rule)) {
-		throw new Error(`applicability rule at index ${index} must be an object`);
+		throw new Error(
+			`applicability rule at index ${index} must be an object`,
+		);
 	}
 
 	const moduleID = rule.module;
@@ -299,7 +303,10 @@ function normalizeRule(rule, index) {
 		);
 	}
 
-	if (typeof rule.evidence !== "string" || rule.evidence.trim().length === 0) {
+	if (
+		typeof rule.evidence !== "string" ||
+		rule.evidence.trim().length === 0
+	) {
 		throw new Error(
 			`applicability rule ${label}: evidence must be a non-empty string`,
 		);
@@ -382,7 +389,7 @@ function normalizeRule(rule, index) {
 
 	const patterns = patternSources.map((source) => {
 		try {
-			return Object.freeze({ source, regex: new RegExp(source) });
+			return Object.freeze({ regex: new RegExp(source), source });
 		} catch (error) {
 			throw new Error(
 				`applicability rule ${label}: invalid title pattern ${JSON.stringify(source)}: ${error instanceof Error ? error.message : String(error)}`,
@@ -391,14 +398,14 @@ function normalizeRule(rule, index) {
 	});
 
 	return Object.freeze({
+		class: rule.class,
+		evidence: rule.evidence,
 		id,
 		module: moduleID,
-		class: rule.class,
-		reason: rule.reason,
-		evidence: rule.evidence,
-		titles: Object.freeze(titles),
 		patterns: Object.freeze(patterns),
+		reason: rule.reason,
 		requires: normalizeRequires(rule.requires, label),
+		titles: Object.freeze(titles),
 	});
 }
 
@@ -433,7 +440,9 @@ export function normalizeApplicabilityRules(input) {
 
 	for (const rule of rules) {
 		if (ids.has(rule.id)) {
-			throw new Error(`applicability profile has duplicate rule id ${JSON.stringify(rule.id)}`);
+			throw new Error(
+				`applicability profile has duplicate rule id ${JSON.stringify(rule.id)}`,
+			);
 		}
 
 		ids.add(rule.id);
@@ -472,7 +481,9 @@ export function loadApplicabilityProfile(profilePath = PROFILE_FILE) {
 	}
 
 	if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-		throw new Error(`applicability profile ${profilePath} must be a JSON object`);
+		throw new Error(
+			`applicability profile ${profilePath} must be a JSON object`,
+		);
 	}
 
 	if (parsed.schema !== APPLICABILITY_SCHEMA) {
@@ -519,7 +530,9 @@ export function probeDevContainerCLI(context = {}) {
 		// and the merged test-runtime packages.
 		pushDir(path.resolve(outDir, "..", "..", "node_modules"));
 		pushDir(path.resolve(outDir, "..", "node_modules"));
-		pushDir(path.resolve(outDir, "..", "..", "test-runtime", "node_modules"));
+		pushDir(
+			path.resolve(outDir, "..", "..", "test-runtime", "node_modules"),
+		);
 	}
 
 	if (typeof context.repoRoot === "string" && context.repoRoot.length > 0) {
@@ -652,7 +665,10 @@ export function defaultFixtureDigest(fixturePath, context = {}) {
 		}
 	};
 
-	if (typeof context.fixturePath === "string" && context.fixturePath.length > 0) {
+	if (
+		typeof context.fixturePath === "string" &&
+		context.fixturePath.length > 0
+	) {
 		push(context.fixturePath);
 	}
 
@@ -723,17 +739,17 @@ function resolveContext(context) {
 	const env = context.env ?? process.env;
 
 	return {
-		env,
-		variant: context.variant ?? env.LAND_VARIANT ?? null,
 		brandProfile:
 			context.brandProfile ??
 			env.LAND_BRAND_PROFILE ??
 			DEFAULT_BRAND_PROFILE,
-		repoRoot: context.repoRoot ?? null,
-		outDir: context.outDir ?? null,
-		nodeModulesDir: context.nodeModulesDir ?? null,
-		fixturePath: context.fixturePath ?? null,
 		capabilities: context.capabilities ?? {},
+		env,
+		fixturePath: context.fixturePath ?? null,
+		nodeModulesDir: context.nodeModulesDir ?? null,
+		outDir: context.outDir ?? null,
+		repoRoot: context.repoRoot ?? null,
+		variant: context.variant ?? env.LAND_VARIANT ?? null,
 	};
 }
 
@@ -868,10 +884,14 @@ export function applyApplicability(modules, context = {}) {
 		context.profile ??
 		context.rules ??
 		loadApplicabilityProfile(
-			typeof context.profilePath === "string" ? context.profilePath : PROFILE_FILE,
+			typeof context.profilePath === "string"
+				? context.profilePath
+				: PROFILE_FILE,
 		);
 	const rules = normalizeApplicabilityRules(profile);
-	const activeRules = rules.filter((rule) => requiresMet(rule.requires, resolved));
+	const activeRules = rules.filter((rule) =>
+		requiresMet(rule.requires, resolved),
+	);
 	/** @type {Map<string, string>} */
 	const evidenceByRule = new Map();
 
@@ -879,7 +899,10 @@ export function applyApplicability(modules, context = {}) {
 		let evidence = rule.evidence;
 
 		if (rule.requires.fixture) {
-			const digest = resolveFixtureDigest(rule.requires.fixture, resolved);
+			const digest = resolveFixtureDigest(
+				rule.requires.fixture,
+				resolved,
+			);
 
 			if (typeof digest === "string" && digest.length > 0) {
 				evidence = `${rule.evidence}; observed fixture sha256: ${digest}`;
@@ -931,7 +954,11 @@ export function applyApplicability(modules, context = {}) {
 		const perFailure = new Map();
 
 		if (record.state === "failed") {
-			for (let failureIndex = 0; failureIndex < failures.length; failureIndex++) {
+			for (
+				let failureIndex = 0;
+				failureIndex < failures.length;
+				failureIndex++
+			) {
 				const failure = failures[failureIndex];
 
 				// Only recorded failed *tests* are eligible; load/hook/timeout/
@@ -960,7 +987,7 @@ export function applyApplicability(modules, context = {}) {
 					}
 
 					if (exact || patternSource !== null) {
-						hits.push({ rule, exact, patternSource });
+						hits.push({ exact, patternSource, rule });
 					}
 				}
 
@@ -1047,7 +1074,11 @@ export function applyApplicability(modules, context = {}) {
 		/** @type {Array<Record<string, any>>} */
 		const skippedFailures = [];
 
-		for (let failureIndex = 0; failureIndex < originalFailures.length; failureIndex++) {
+		for (
+			let failureIndex = 0;
+			failureIndex < originalFailures.length;
+			failureIndex++
+		) {
 			const failure = originalFailures[failureIndex];
 			const hit = perFailure.get(failureIndex);
 
@@ -1072,12 +1103,12 @@ export function applyApplicability(modules, context = {}) {
 
 			/** @type {{ module: string, title: string, ruleID: string, class: string, reason: string, evidence: string, message?: string }} */
 			const entry = {
-				module: record.module,
-				title: failure.title,
-				ruleID: rule.id,
 				class: rule.class,
-				reason: rule.reason,
 				evidence,
+				module: record.module,
+				reason: rule.reason,
+				ruleID: rule.id,
+				title: failure.title,
 			};
 
 			if (typeof failure.message === "string") {
@@ -1102,7 +1133,8 @@ export function applyApplicability(modules, context = {}) {
 				? record.passed
 				: 0;
 		const pending =
-			typeof record.pending === "number" && Number.isFinite(record.pending)
+			typeof record.pending === "number" &&
+			Number.isFinite(record.pending)
 				? record.pending
 				: 0;
 
@@ -1124,7 +1156,9 @@ export function applyApplicability(modules, context = {}) {
 			next.state = "pending";
 		} else {
 			next.state = "not_applicable";
-			const reasons = [...new Set(skippedFailures.map((item) => item.reason))];
+			const reasons = [
+				...new Set(skippedFailures.map((item) => item.reason)),
+			];
 			next.reason = `not_applicable: ${reasons.join("; ")}`;
 		}
 
@@ -1146,9 +1180,9 @@ export function applyApplicability(modules, context = {}) {
 	totalsPatch.notApplicableTests = totalMatched;
 
 	return {
+		matched,
 		modules: classifiedModules,
 		totalsPatch,
-		matched,
 		warnings,
 	};
 }
@@ -1183,13 +1217,13 @@ export function summarizeApplicabilityProfile(input) {
 
 		if (!entry) {
 			entry = {
-				module: rule.module,
-				rules: 0,
-				ruleIDs: [],
 				classes: [],
 				exactTitles: 0,
-				titlePatterns: 0,
+				module: rule.module,
 				requires: [],
+				ruleIDs: [],
+				rules: 0,
+				titlePatterns: 0,
 			};
 			byModule.set(rule.module, entry);
 		}
@@ -1206,8 +1240,8 @@ export function summarizeApplicabilityProfile(input) {
 
 		if (Object.keys(rule.requires).length > 0) {
 			entry.requires.push({
-				ruleID: rule.id,
 				requires: { ...rule.requires },
+				ruleID: rule.id,
 			});
 		}
 	}
@@ -1215,13 +1249,16 @@ export function summarizeApplicabilityProfile(input) {
 	const modules = [...byModule.values()];
 
 	return {
+		exactTitles: modules.reduce(
+			(total, entry) => total + entry.exactTitles,
+			0,
+		),
+		modules,
 		rules: rules.length,
-		exactTitles: modules.reduce((total, entry) => total + entry.exactTitles, 0),
 		titlePatterns: modules.reduce(
 			(total, entry) => total + entry.titlePatterns,
 			0,
 		),
-		modules,
 	};
 }
 
@@ -1249,7 +1286,11 @@ export function validateApplicabilityProfile(input, modules, options = {}) {
 	const records = new Map();
 
 	for (const record of modules) {
-		if (record && typeof record.module === "string" && !records.has(record.module)) {
+		if (
+			record &&
+			typeof record.module === "string" &&
+			!records.has(record.module)
+		) {
 			records.set(record.module, record);
 		}
 	}
@@ -1266,12 +1307,12 @@ export function validateApplicabilityProfile(input, modules, options = {}) {
 
 		if (!entry) {
 			entry = {
-				module: rule.module,
-				rules: 0,
 				exactTitles: 0,
-				titlePatterns: 0,
 				matchedTests: 0,
 				missing: 0,
+				module: rule.module,
+				rules: 0,
+				titlePatterns: 0,
 			};
 			byModule.set(rule.module, entry);
 		}
@@ -1288,10 +1329,10 @@ export function validateApplicabilityProfile(input, modules, options = {}) {
 			if (!partial) {
 				entry.missing += rule.titles.length + rule.patterns.length;
 				issues.push({
-					ruleID: rule.id,
-					module: rule.module,
 					kind: "missing-module",
 					message: `rule ${JSON.stringify(rule.id)}: module ${rule.module} is not present in the report`,
+					module: rule.module,
+					ruleID: rule.id,
 				});
 			}
 
@@ -1315,11 +1356,11 @@ export function validateApplicabilityProfile(input, modules, options = {}) {
 			if (!failedTitles.has(title)) {
 				entry.missing += 1;
 				issues.push({
-					ruleID: rule.id,
-					module: rule.module,
 					kind: "missing-title",
-					title,
 					message: `rule ${JSON.stringify(rule.id)}: declared title ${JSON.stringify(title)} is not a failed test in ${rule.module}`,
+					module: rule.module,
+					ruleID: rule.id,
+					title,
 				});
 				continue;
 			}
@@ -1335,11 +1376,11 @@ export function validateApplicabilityProfile(input, modules, options = {}) {
 			if (hits.length === 0) {
 				entry.missing += 1;
 				issues.push({
-					ruleID: rule.id,
-					module: rule.module,
 					kind: "unmatched-pattern",
-					pattern: pattern.source,
 					message: `rule ${JSON.stringify(rule.id)}: pattern /${pattern.source}/ matches no failed test in ${rule.module}`,
+					module: rule.module,
+					pattern: pattern.source,
+					ruleID: rule.id,
 				});
 			} else {
 				for (const hit of hits) {
@@ -1360,11 +1401,11 @@ export function validateApplicabilityProfile(input, modules, options = {}) {
 
 			if (owner !== undefined && owner !== rule.id) {
 				issues.push({
-					ruleID: rule.id,
-					module: rule.module,
 					kind: "overlap",
-					title,
 					message: `rule ${JSON.stringify(rule.id)}: failed test ${JSON.stringify(title)} in ${rule.module} is already claimed by rule ${JSON.stringify(owner)}`,
+					module: rule.module,
+					ruleID: rule.id,
+					title,
 				});
 			} else {
 				moduleClaims.set(title, rule.id);
@@ -1377,20 +1418,23 @@ export function validateApplicabilityProfile(input, modules, options = {}) {
 	const countsByModule = [...byModule.values()];
 
 	return {
-		ok: issues.length === 0,
-		issues,
 		counts: {
-			rules: rules.length,
-			exactTitles: rules.reduce((total, rule) => total + rule.titles.length, 0),
-			titlePatterns: rules.reduce(
-				(total, rule) => total + rule.patterns.length,
+			byModule: countsByModule,
+			exactTitles: rules.reduce(
+				(total, rule) => total + rule.titles.length,
 				0,
 			),
 			matchedTests: countsByModule.reduce(
 				(total, entry) => total + entry.matchedTests,
 				0,
 			),
-			byModule: countsByModule,
+			rules: rules.length,
+			titlePatterns: rules.reduce(
+				(total, rule) => total + rule.patterns.length,
+				0,
+			),
 		},
+		issues,
+		ok: issues.length === 0,
 	};
 }

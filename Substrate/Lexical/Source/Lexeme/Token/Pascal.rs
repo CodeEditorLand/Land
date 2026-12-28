@@ -75,79 +75,153 @@ fn Canonical(Word:&str) -> String {
 fn Lookup(Word:&str) -> Option<&'static str> {
 	match Word {
 		"aes" => Some("AES"),
+
 		"ai" => Some("AI"),
+
 		"api" => Some("API"),
+
 		"ascii" => Some("ASCII"),
+
 		"cli" => Some("CLI"),
+
 		"cpu" => Some("CPU"),
+
 		"crc" => Some("CRC"),
+
 		"css" => Some("CSS"),
+
 		"cwd" => Some("CWD"),
+
 		"dap" => Some("DAP"),
+
 		"dce" => Some("DCE"),
+
 		"dns" => Some("DNS"),
+
 		"dto" => Some("DTO"),
+
 		"ffi" => Some("FFI"),
+
 		"fs" => Some("FS"),
+
 		"github" => Some("GitHub"),
+
 		"gpu" => Some("GPU"),
+
 		"graphql" => Some("GraphQL"),
+
 		"grpc" => Some("gRPC"),
+
 		"html" => Some("HTML"),
+
 		"http" => Some("HTTP"),
+
 		"https" => Some("HTTPS"),
+
 		"icp" => Some("ICP"),
+
 		"id" => Some("ID"),
+
 		"io" => Some("IO"),
+
 		"ip" => Some("IP"),
+
 		"ipc" => Some("IPC"),
+
 		"jpeg" => Some("JPEG"),
+
 		"json" => Some("JSON"),
+
 		"jsonc" => Some("JSONC"),
+
 		"jwt" => Some("JWT"),
+
 		"llm" => Some("LLM"),
+
 		"lsp" => Some("LSP"),
+
 		"mcp" => Some("MCP"),
+
 		"mime" => Some("MIME"),
+
 		"ml" => Some("ML"),
+
 		"mlir" => Some("MLIR"),
+
 		"nls" => Some("NLS"),
+
 		"oauth" => Some("OAuth"),
+
 		"os" => Some("OS"),
+
 		"otel" => Some("OTel"),
+
 		"pdf" => Some("PDF"),
+
 		"pem" => Some("PEM"),
+
 		"pid" => Some("PID"),
+
 		"png" => Some("PNG"),
+
 		"pty" => Some("PTY"),
+
 		"rfc" => Some("RFC"),
+
 		"rgb" => Some("RGB"),
+
 		"rgba" => Some("RGBA"),
+
 		"rpc" => Some("RPC"),
+
 		"rsa" => Some("RSA"),
+
 		"scm" => Some("SCM"),
+
 		"sdk" => Some("SDK"),
+
 		"sha" => Some("SHA"),
+
 		"sql" => Some("SQL"),
+
 		"ssl" => Some("SSL"),
+
 		"svg" => Some("SVG"),
+
 		"tcp" => Some("TCP"),
+
 		"tls" => Some("TLS"),
+
 		"toml" => Some("TOML"),
+
 		"tty" => Some("TTY"),
+
 		"udp" => Some("UDP"),
+
 		"ui" => Some("UI"),
+
 		"uri" => Some("URI"),
+
 		"url" => Some("URL"),
+
 		"utc" => Some("UTC"),
+
 		"utf" => Some("UTF"),
+
 		"uuid" => Some("UUID"),
+
 		"vscode" => Some("VSCode"),
+
 		"wasm" => Some("WASM"),
+
 		"websocket" => Some("WebSocket"),
+
 		"xhr" => Some("XHR"),
+
 		"xml" => Some("XML"),
+
 		"yaml" => Some("YAML"),
+
 		_ => None,
 	}
 }

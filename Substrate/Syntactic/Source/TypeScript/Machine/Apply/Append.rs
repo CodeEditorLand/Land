@@ -17,8 +17,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 	let Builder = AstBuilder::new(&Allocator);
 
-	let Export =
-		Statement::new_export_declaration(SPAN, Declaration, &Builder);
+	let Export = Statement::new_export_declaration(SPAN, Declaration, &Builder);
 
 	let Program = Program::new(
 		SPAN,

@@ -8,8 +8,7 @@ pub fn Fn() -> (u16, std::thread::JoinHandle<String>) {
 	(
 		Port,
 		std::thread::spawn(move || {
-			let (mut Stream, _) =
-				Listener.accept().expect("accept one client");
+			let (mut Stream, _) = Listener.accept().expect("accept one client");
 
 			let _ = Stream.set_read_timeout(Some(Duration::from_secs(2)));
 
@@ -31,12 +30,8 @@ pub fn Fn() -> (u16, std::thread::JoinHandle<String>) {
 				{
 					let Length = String::from_utf8_lossy(&Buffer[..Head])
 						.lines()
-						.find_map(|Line| {
-							Line.strip_prefix("Content-Length: ")
-						})
-						.and_then(|Value| {
-							Value.trim().parse::<usize>().ok()
-						})
+						.find_map(|Line| Line.strip_prefix("Content-Length: "))
+						.and_then(|Value| Value.trim().parse::<usize>().ok())
 						.unwrap_or(0);
 
 					if Buffer.len() >= Head + 4 + Length {

@@ -284,7 +284,9 @@ impl Transaction {
 	/// Queue one target and its new bytes. Rejects duplicate targets.
 	pub fn Stage(
 		&mut self,
+
 		Target:impl Into<PathBuf>,
+
 		Bytes:impl Into<Vec<u8>>,
 	) -> Result<(), String> {
 		let Target = Absolute(&Target.into())?;
@@ -311,7 +313,9 @@ impl Transaction {
 	/// Queue one UTF-8 target.
 	pub fn Stage_Text(
 		&mut self,
+
 		Target:impl Into<PathBuf>,
+
 		Text:&str,
 	) -> Result<(), String> {
 		self.Stage(Target, Text.as_bytes().to_vec())
@@ -531,7 +535,9 @@ impl Transaction {
 
 		let Journal_Record = Journal {
 			Schema:Journal_Schema.to_string(),
+
 			ID:ID.clone(),
+
 			Entries:Journal_Entries.clone(),
 		};
 
@@ -716,6 +722,7 @@ fn Cleanup_Staged(Staged:&[PathBuf]) {
 
 fn Rolled_Report(
 	Reports:&mut [Option<Entry_Report>],
+
 	Changed:&[usize],
 ) -> Vec<Entry_Report> {
 	for Index in Changed {
@@ -729,10 +736,15 @@ fn Rolled_Report(
 
 fn Fail_Report(
 	ID:String,
+
 	Reports:&mut [Option<Entry_Report>],
+
 	Changed:&[usize],
+
 	State_Of_Changed:Entry_State,
+
 	Journal:Option<PathBuf>,
+
 	Problems:Vec<String>,
 ) -> Report {
 	for Index in Changed {
@@ -743,9 +755,13 @@ fn Fail_Report(
 
 	Report {
 		ID,
+
 		State:State::Rolled_Back,
+
 		Entries:Reports.iter_mut().filter_map(Option::take).collect::<Vec<_>>(),
+
 		Journal,
+
 		Problems,
 	}
 }
@@ -812,8 +828,11 @@ pub fn Is_Leftover_Name(Name:&str) -> bool {
 
 fn Stage_Temp(
 	Target:&Path,
+
 	Temp:&Path,
+
 	Bytes:&[u8],
+
 	Durable:bool,
 ) -> Result<(), String> {
 	if let Some(Parent) = Target.parent() {
@@ -850,7 +869,9 @@ fn Stage_Temp(
 
 fn Write_Journal(
 	At:&Path,
+
 	Record:&Journal,
+
 	Durable:bool,
 ) -> Result<(), String> {
 	if let Some(Parent) = At.parent() {
@@ -1137,7 +1158,9 @@ pub fn Recover(Directory:&Path) -> Recovery_Report {
 
 				for Entry in &Record.Entries {
 					Protected.insert(PathBuf::from(&Entry.Target));
+
 					Protected.insert(PathBuf::from(&Entry.Temp));
+
 					Protected.insert(PathBuf::from(&Entry.Backup));
 				}
 

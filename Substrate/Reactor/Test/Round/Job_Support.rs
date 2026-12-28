@@ -81,6 +81,7 @@ pub async fn eventually(mut condition:impl FnMut() -> bool) {
 /// Await a published snapshot that satisfies `condition`.
 pub async fn wait_for<K, E>(
 	view:&mut watch::Receiver<std::sync::Arc<Snapshot<K, E>>>,
+
 	condition:impl Fn(&Snapshot<K, E>) -> bool,
 ) where
 	K: Clone + Send + Sync + 'static,

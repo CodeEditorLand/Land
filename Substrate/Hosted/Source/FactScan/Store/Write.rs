@@ -30,6 +30,7 @@ static NEXT:AtomicU64 = AtomicU64::new(0);
 /// Write one record atomically, healing a differing record under the same key.
 pub fn Fn<Payload:serde::Serialize>(
 	Configuration:&super::super::Configuration::Struct,
+
 	Record:&super::super::Record::Struct<Payload>,
 ) -> Result<bool, String> {
 	if Record.Schema != super::super::Schema {

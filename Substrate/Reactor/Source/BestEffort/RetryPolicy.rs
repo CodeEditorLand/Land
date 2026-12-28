@@ -69,8 +69,11 @@ impl RetryPolicy {
 	) -> Self {
 		Self {
 			max_attempts:clamp_attempts(max_attempts),
+
 			backoff,
+
 			max_backoff:backoff,
+
 			exponential:false,
 		}
 	}
@@ -89,8 +92,11 @@ impl RetryPolicy {
 	) -> Self {
 		Self {
 			max_attempts:clamp_attempts(max_attempts),
+
 			backoff:base,
+
 			max_backoff:maximum,
+
 			exponential:true,
 		}
 	}

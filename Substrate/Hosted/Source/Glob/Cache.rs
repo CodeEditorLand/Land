@@ -5,8 +5,8 @@
 //! - `Capacity::Const` is the hard upper bound on cached compiled patterns
 //!   (`256`).
 //! - `Fn(<Pattern>, <Escaped>) -> Arc<Compile::Pattern>` returns the cached
-//!   compiled pattern, compiling on a miss and evicting the least recently
-//!   used entry when the cache is full.
+//!   compiled pattern, compiling on a miss and evicting the least recently used
+//!   entry when the cache is full.
 //! - `Len::Fn() -> usize` reports the current entry count (`<= Capacity`);
 //!   `Clear::Fn()` empties the cache.
 //! - `MUST` recover a poisoned cache lock instead of panicking, and never hold
@@ -48,7 +48,8 @@ pub fn Fn(Pattern:&str, Escaped:bool) -> Arc<Compile::Pattern> {
 	let Key = (Escaped, Pattern.to_string());
 
 	{
-		let mut State = Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn);
+		let mut State =
+			Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn);
 
 		if let Some(Existing) = State.Entries.get(&Key).cloned() {
 			if let Some(Position) =

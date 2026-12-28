@@ -8,8 +8,8 @@
 //!   `super::Match_Escaped::Fn` (so `*`, `?` and `\` escapes apply within a
 //!   segment). An empty pattern matches only an empty entry.
 //! - `MUST` be total: no recursion, no panic, and case-sensitive.
-//! - `MUST` run a dynamic-programming table over segments (no backtracking)
-//!   and reuse the bounded compiled-segment cache for each non-`**` segment.
+//! - `MUST` run a dynamic-programming table over segments (no backtracking) and
+//!   reuse the bounded compiled-segment cache for each non-`**` segment.
 //!
 //! ## Limits
 //!

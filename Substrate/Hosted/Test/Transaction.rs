@@ -287,14 +287,14 @@ fn Recover_Rolls_Back_Prepared_Journal_And_Finalizes_Committed() {
 	std::fs::write(&A_Backup, "old-a").expect("write backup a");
 
 	let Prepared = serde_json::json!({
-		"Schema": Journal_Schema,
-		"ID": Prepared_ID,
 		"Entries": [{
-			"Target": A.to_string_lossy(),
-			"Temp": A_Temp.to_string_lossy(),
 			"Backup": A_Backup.to_string_lossy(),
-			"Existed": true
-		}]
+			"Existed": true,
+			"Target": A.to_string_lossy(),
+			"Temp": A_Temp.to_string_lossy()
+		}],
+		"ID": Prepared_ID,
+		"Schema": Journal_Schema
 	});
 
 	std::fs::write(
@@ -328,14 +328,14 @@ fn Recover_Rolls_Back_Prepared_Journal_And_Finalizes_Committed() {
 	std::fs::write(&Committed_Marker, "committed\n").expect("write marker");
 
 	let Committed = serde_json::json!({
-		"Schema": Journal_Schema,
-		"ID": Committed_ID,
 		"Entries": [{
-			"Target": B.to_string_lossy(),
-			"Temp": B_Temp.to_string_lossy(),
 			"Backup": B_Backup.to_string_lossy(),
-			"Existed": true
-		}]
+			"Existed": true,
+			"Target": B.to_string_lossy(),
+			"Temp": B_Temp.to_string_lossy()
+		}],
+		"ID": Committed_ID,
+		"Schema": Journal_Schema
 	});
 
 	std::fs::write(

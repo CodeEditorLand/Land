@@ -10,13 +10,15 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 	match crate::TypeScript::Parse::Type::Fn(Allocator, Text) {
 		Ok(Type) => Ok(Type),
 
-		Err(Diagnostics) => Err(format!(
-			"TypeScript machine: {}",
-			Diagnostics
-				.first()
-				.map(|Each| Each.Message.as_str())
-				.unwrap_or("invalid type")
-		)),
+		Err(Diagnostics) => {
+			Err(format!(
+				"TypeScript machine: {}",
+				Diagnostics
+					.first()
+					.map(|Each| Each.Message.as_str())
+					.unwrap_or("invalid type")
+			))
+		},
 	}
 }
 

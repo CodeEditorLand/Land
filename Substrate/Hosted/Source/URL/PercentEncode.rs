@@ -3,12 +3,12 @@
 //! ## Contract
 //!
 //! - `Fn(<Text>) -> String`: encodes one URI component like VS Code's
-//!   `encodeURIComponentFast`: unreserved `A-Za-z0-9-._~` stay literal, the
-//!   RFC 3986 reserved table (`: / ? # [ ] @ ! $ & ' ( ) * + , ; =` and space)
-//!   uses uppercase `%XX`, and every other character is encoded as its UTF-8
-//!   bytes in uppercase hex.
-//! - `Fn_With(<Text>, <IsPath>, <IsAuthority>, <SkipEncoding>) -> String`:
-//!   when `SkipEncoding` is true, only `?` and `#` are encoded (VS Code's
+//!   `encodeURIComponentFast`: unreserved `A-Za-z0-9-._~` stay literal, the RFC
+//!   3986 reserved table (`: / ? # [ ] @ ! $ & ' ( ) * + , ; =` and space) uses
+//!   uppercase `%XX`, and every other character is encoded as its UTF-8 bytes
+//!   in uppercase hex.
+//! - `Fn_With(<Text>, <IsPath>, <IsAuthority>, <SkipEncoding>) -> String`: when
+//!   `SkipEncoding` is true, only `?` and `#` are encoded (VS Code's
 //!   `encodeURIComponentMinimal`); otherwise `IsPath` keeps `/` literal and
 //!   `IsAuthority` keeps `[`, `]` and `:` literal.
 //! - `Minimal::Fn(<Text>) -> String`: encodes only `?` and `#`; every other
@@ -42,8 +42,7 @@ pub fn Fn_With(
 		&& !Text.chars().any(|Character| {
 			!(Character.is_ascii_alphanumeric()
 				|| matches!(Character, '-' | '.' | '_' | '~' | '/'))
-		})
-	{
+		}) {
 		return Text.to_string();
 	}
 

@@ -172,10 +172,15 @@ impl Manifest {
 	pub fn New(Generator:&str, Version:&str) -> Self {
 		Manifest {
 			Schema:Schema.to_string(),
+
 			Generator:Generator.to_string(),
+
 			Version:Version.to_string(),
+
 			Upstream:Upstream::default(),
+
 			Tables:BTreeMap::new(),
+
 			Inputs:BTreeMap::new(),
 		}
 	}
@@ -353,7 +358,9 @@ impl Manifest {
 	/// upstream source file. Returns `(problems, rows_checked, files_hashed)`.
 	pub fn Verify_Sources(
 		&self,
+
 		Dir:&Path,
+
 		Sources:&Sources<'_>,
 	) -> (Vec<Problem>, usize, usize) {
 		let mut Problems:Vec<Problem> = Vec::new();
@@ -515,10 +522,15 @@ pub fn Check(Dir:&Path, Root:&Path, Sources:&Sources<'_>) -> Freshness {
 
 			return Freshness {
 				Fresh:false,
+
 				Problems,
+
 				Manifest:None,
+
 				Tables:0,
+
 				Rows:0,
+
 				Files:0,
 			};
 		},

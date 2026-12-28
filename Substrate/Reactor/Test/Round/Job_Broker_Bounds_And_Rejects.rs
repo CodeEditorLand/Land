@@ -191,10 +191,15 @@ fn Refuses_Distinct_Key_At_Permit_Bound_But_Coalesces_Same_Key() {
 fn Options_Normalize_Every_Bound() {
 	let low = Options {
 		capacity:0,
+
 		completion_capacity:usize::MAX,
+
 		max_in_flight:0,
+
 		timeout:Duration::from_millis(7),
+
 		ledger:usize::MAX,
+
 		ledger_rejected:false,
 	}
 	.normalized();
@@ -213,10 +218,15 @@ fn Options_Normalize_Every_Bound() {
 
 	let high = Options {
 		capacity:usize::MAX,
+
 		completion_capacity:0,
+
 		max_in_flight:usize::MAX,
+
 		timeout:Duration::ZERO,
+
 		ledger:0,
+
 		ledger_rejected:true,
 	}
 	.normalized();

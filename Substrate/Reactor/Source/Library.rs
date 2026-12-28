@@ -35,10 +35,10 @@
 //!   duplicate requests onto a live flight and reply to every waiter, bound
 //!   admissions by a permit pool (refusing overload without running the job),
 //!   bound each flight by one total deadline, pass a cooperative `CancelToken`,
-//!   reject stale or older-generation completions, record every transition in
-//!   a bounded ledger with cumulative counters and a `Latest<Snapshot>`,
-//!   support `cancel`/`cancel_key`/`cancel_all`/`invalidate`, and shut down
-//!   gracefully when the last handle is dropped.
+//!   reject stale or older-generation completions, record every transition in a
+//!   bounded ledger with cumulative counters and a `Latest<Snapshot>`, support
+//!   `cancel`/`cancel_key`/`cancel_all`/`invalidate`, and shut down gracefully
+//!   when the last handle is dropped.
 //! - `RequestSlab<T>` MUST reject stale keys after removal or slot reuse.
 //! - `Scratch` MUST allocate strings and copied slices from a reset-able arena
 //!   without `unsafe`.

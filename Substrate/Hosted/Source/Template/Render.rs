@@ -10,8 +10,8 @@
 //!
 //! ## Limits
 //!
-//! - Escapes only substituted values; literal template text is emitted
-//!   verbatim and is the caller's responsibility to keep valid for the target.
+//! - Escapes only substituted values; literal template text is emitted verbatim
+//!   and is the caller's responsibility to keep valid for the target.
 
 /// Escapes each value for `Mode` and renders `Template`.
 pub fn Fn(

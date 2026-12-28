@@ -2,21 +2,21 @@
 //!
 //! ## Contract
 //!
-//! - `Registry_Mappings`: the canonical mixed-case acronym token table
-//!   (`Json` → `JSON`, `Id` → `ID`, `Grpc` → `gRPC`, ...). `Fn` uses exactly
-//!   this table so generated command identifiers stay byte-identical.
+//! - `Registry_Mappings`: the canonical mixed-case acronym token table (`Json`
+//!   → `JSON`, `Id` → `ID`, `Grpc` → `gRPC`, ...). `Fn` uses exactly this table
+//!   so generated command identifiers stay byte-identical.
 //! - `Internal_Mappings`: the first-party internal tokens outside the registry
-//!   baseline (`Scm` → `SCM`, `Llm` → `LLM`, `Ai` → `AI`, `Ml` → `ML`,
-//!   `Mlir` → `MLIR`, `Dce` → `DCE`, `Nls` → `NLS`, `Dap` → `DAP`, `Ffi` →
-//!   `FFI`, `Utc` → `UTC`, `Rfc` → `RFC`, `Pid` → `PID`, `Cwd` → `CWD`,
-//!   `Jsonc` → `JSONC`, `GraphQl` → `GraphQL`, `Acl` → `ACL`).
+//!   baseline (`Scm` → `SCM`, `Llm` → `LLM`, `Ai` → `AI`, `Ml` → `ML`, `Mlir` →
+//!   `MLIR`, `Dce` → `DCE`, `Nls` → `NLS`, `Dap` → `DAP`, `Ffi` → `FFI`, `Utc`
+//!   → `UTC`, `Rfc` → `RFC`, `Pid` → `PID`, `Cwd` → `CWD`, `Jsonc` → `JSONC`,
+//!   `GraphQl` → `GraphQL`, `Acl` → `ACL`).
 //! - `All_Caps_Improper`: the all-caps improper variants (`GRPC`, `OTEL`,
 //!   `VSCODE`, `GITHUB`, `WEBSOCKET`, `OAUTH`, `GRAPHQL`) that normalize to the
 //!   same canonical forms.
 //! - `Valid`: boundary rule shared by every consumer — a token matches at the
 //!   end of an identifier or before `_`, `.`, an ASCII digit or an ASCII
-//!   uppercase letter; a plural `s` is accepted only before a boundary; `Os`
-//!   at the end is not matched when preceded by an uppercase letter.
+//!   uppercase letter; a plural `s` is accepted only before a boundary; `Os` at
+//!   the end is not matched when preceded by an uppercase letter.
 //! - `Fn`: normalize one generated command identifier with `Registry_Mappings`
 //!   only (unchanged output).
 //! - `Find_Improper`: the first non-canonical token in an identifier with its
@@ -25,8 +25,8 @@
 //! - `Normalize`: apply all three tables repeatedly until stable; used for
 //!   canonical suggestions and by naming checks.
 //! - `Replace`: boundary-aware single-token replacement used by `Fn`,
-//!   `Normalize` and `Find_Improper`; it never rewrites inside a word where
-//!   the boundary rule rejects the token.
+//!   `Normalize` and `Find_Improper`; it never rewrites inside a word where the
+//!   boundary rule rejects the token.
 //!
 //! ## Limits
 //!
@@ -165,10 +165,7 @@ pub fn Valid(Bytes:&[u8], Index:usize, End:usize, Old:&str) -> bool {
 	}
 
 	if Character == b's' {
-		if Old != "Id"
-			&& Index > 0
-			&& Bytes[Index - 1].is_ascii_uppercase()
-		{
+		if Old != "Id" && Index > 0 && Bytes[Index - 1].is_ascii_uppercase() {
 			return false;
 		}
 
@@ -211,8 +208,7 @@ pub fn Replace(Name:&str, Old:&str, New:&str) -> String {
 			}
 		}
 
-		let Some((Character, Width)) =
-			Hosted::Text::Next_Char::Fn(Name, Index)
+		let Some((Character, Width)) = Hosted::Text::Next_Char::Fn(Name, Index)
 		else {
 			break;
 		};

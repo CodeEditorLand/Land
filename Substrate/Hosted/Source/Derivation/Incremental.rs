@@ -148,8 +148,10 @@ fn Lock<T>(Value:&Mutex<T>) -> MutexGuard<'_, T> {
 pub enum Mode {
 	/// No cache is read or written; the raw path runs unchanged.
 	Off,
+
 	/// Metadata-validated reuse of cached base keys and file digests.
 	Auto,
+
 	/// Recompute the raw value on every call and compare/repair the cache.
 	Verify,
 }
@@ -409,8 +411,11 @@ fn Change_Time(File:&std::fs::File) -> Option<i64> {
 	unsafe extern "system" {
 		fn GetFileInformationByHandleEx(
 			File:*mut std::ffi::c_void,
+
 			Class:u32,
+
 			Buffer:*mut std::ffi::c_void,
+
 			Size:u32,
 		) -> i32;
 	}
@@ -479,6 +484,7 @@ fn File_Identity(File:&std::fs::File) -> Option<(u64, u64)> {
 	unsafe extern "system" {
 		fn GetFileInformationByHandle(
 			File:*mut std::ffi::c_void,
+
 			Information:*mut By_Handle_File_Information,
 		) -> i32;
 	}
@@ -513,8 +519,8 @@ fn File_Identity(File:&std::fs::File) -> Option<(u64, u64)> {
 	};
 
 	(Succeeded != 0).then(|| {
-		let File_ID =
-			(u64::from(Info.File_Index_High) << 32) | u64::from(Info.File_Index_Low);
+		let File_ID = (u64::from(Info.File_Index_High) << 32)
+			| u64::from(Info.File_Index_Low);
 
 		(File_ID, u64::from(Info.Volume_Serial_Number))
 	})
@@ -640,6 +646,7 @@ pub fn File_Digest_IO(Path:&Path) -> io::Result<(String, u64)> {
 /// Returns the underlying I/O error when the file cannot be read.
 pub fn File_Digest_With(
 	Policy:&Policy,
+
 	Path:&Path,
 ) -> io::Result<(String, u64)> {
 	File_Digest_Policy(Policy, Path)
@@ -711,7 +718,9 @@ impl Digest_State {
 	fn Empty() -> Self {
 		Digest_State {
 			Root:None,
+
 			Entries:HashMap::new(),
+
 			Shards:HashMap::new(),
 		}
 	}
@@ -757,10 +766,15 @@ impl Digest_State {
 
 	fn Insert(
 		&mut self,
+
 		File_Path:PathBuf,
+
 		Stamp:&Stamp,
+
 		SHA256:&str,
+
 		Bytes:u64,
+
 		Root:Option<&Path>,
 	) {
 		if self.Entries.len() >= DIGEST_MEMO_BOUND {
@@ -1063,10 +1077,15 @@ fn Key_Record_Path(Root:&Path, Slot:&str) -> PathBuf {
 
 fn Read_Key_Record(
 	Root:&Path,
+
 	Slot:&str,
+
 	Machine:&str,
+
 	Domain:&str,
+
 	Version:&str,
+
 	Signature:&str,
 ) -> Option<Key> {
 	let Text = std::fs::read_to_string(Key_Record_Path(Root, Slot)).ok()?;
@@ -1093,11 +1112,17 @@ fn Read_Key_Record(
 
 fn Write_Key_Record(
 	Root:&Path,
+
 	Slot:&str,
+
 	Machine:&str,
+
 	Domain:&str,
+
 	Version:&str,
+
 	Signature:&str,
+
 	Value:&Key,
 ) {
 	let Record = Key_Record {
@@ -1201,10 +1226,15 @@ fn Feed_Stamp(Stream:&mut crate::Digest::Stream::Struct, Stamp:&Stamp) {
 
 fn Signature_Of(
 	Machine:&str,
+
 	Domain:&str,
+
 	Version:&str,
+
 	Descriptor:&str,
+
 	Parts:&[Part],
+
 	Stamps:&[Stamp],
 ) -> String {
 	let mut Stream = crate::Digest::Stream::Struct::New();
@@ -1264,7 +1294,9 @@ fn Signature_Of(
 /// parallel batches and appending them in part order.
 fn Build_Raw(
 	Parts:&[Part],
+
 	Workers:usize,
+
 	Seed:Option<(&Policy, &[Stamp])>,
 ) -> Result<Fingerprint, Error> {
 	let Total_Files =
@@ -1394,8 +1426,11 @@ fn Build_Raw(
 /// be read.
 pub fn Fingerprint_Of(
 	Domain:&str,
+
 	Version:&str,
+
 	Descriptor:&str,
+
 	Parts:&[Part],
 ) -> Result<Fingerprint, Error> {
 	Fingerprint_With(&Policy::From_Env(), Domain, Version, Descriptor, Parts)
@@ -1415,9 +1450,13 @@ pub fn Fingerprint_Of(
 /// be read.
 pub fn Fingerprint_With(
 	Policy:&Policy,
+
 	Domain:&str,
+
 	Version:&str,
+
 	Descriptor:&str,
+
 	Parts:&[Part],
 ) -> Result<Fingerprint, Error> {
 	let Machine = Current_Machine();
@@ -1558,7 +1597,9 @@ pub enum Map_Outcome<R, E> {
 /// returned in item order regardless of scheduling.
 pub fn Parallel_Map<T, R>(
 	Items:&[T],
+
 	Workers:usize,
+
 	Work:impl Fn(usize, &T) -> R + Sync,
 ) -> Vec<R>
 where
@@ -1624,8 +1665,11 @@ where
 /// error was recorded.
 pub fn Parallel_Try_Map<T, R, E>(
 	Items:&[T],
+
 	Workers:usize,
+
 	Work:impl Fn(usize, &T) -> Result<R, E> + Sync,
+
 	Cancel:Option<&AtomicBool>,
 ) -> Map_Outcome<R, E>
 where
@@ -1743,7 +1787,9 @@ where
 
 fn Visit_Directories(
 	Queue:&Mutex<Vec<PathBuf>>,
+
 	Out:&Mutex<Vec<PathBuf>>,
+
 	Follow_Links:bool,
 ) {
 	loop {
@@ -1798,7 +1844,9 @@ fn Visit_Directories(
 /// when false.
 pub fn Walk_Files(
 	Roots:&[PathBuf],
+
 	Follow_Links:bool,
+
 	Workers:usize,
 ) -> Vec<PathBuf> {
 	let Queue:Mutex<Vec<PathBuf>> = Mutex::new(Vec::new());

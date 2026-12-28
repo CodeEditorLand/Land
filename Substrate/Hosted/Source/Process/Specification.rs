@@ -79,16 +79,27 @@ impl Specification {
 	pub fn New(Program:impl Into<PathBuf>) -> Self {
 		Self {
 			Program:Program.into(),
+
 			Arguments:Vec::new(),
+
 			WorkingDirectory:None,
+
 			Environment:Vec::new(),
+
 			ClearEnvironment:false,
+
 			Stdin:Stdin::Null,
+
 			Stdout:Output::Capture,
+
 			Stderr:Output::Capture,
+
 			Timeout:None,
+
 			OutputLimit:DEFAULT_OUTPUT_LIMIT,
+
 			KillGrace:DEFAULT_KILL_GRACE,
+
 			HideConsole:true,
 		}
 	}
@@ -106,6 +117,7 @@ impl Specification {
 	/// Replaces the working directory.
 	pub fn With_WorkingDirectory(
 		mut self,
+
 		Directory:impl Into<PathBuf>,
 	) -> Self {
 		self.WorkingDirectory = Some(Directory.into());

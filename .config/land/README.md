@@ -96,9 +96,9 @@ features Rest declares: a base Rest alias runs `cargo ... build -p Rest` and a
 `Maintain Build` resolves the same Rest-only feature list and rebuilds
 `Rest.exe` with it before running `Rest server`, so switching between base and
 Reactor Rest-kind profiles toggles the Rest crate's feature set (an incremental
-Rust rebuild of Rest, with dependencies cached). The shared `CargoFeatures`
-list keeps the Mountain-side gates (`ReactorBackend`, route gates, `DevLog`)
-for descriptor/gate parity; they are never passed to the Rest compiler.
+Rust rebuild of Rest, with dependencies cached). The shared `CargoFeatures` list
+keeps the Mountain-side gates (`ReactorBackend`, route gates, `DevLog`) for
+descriptor/gate parity; they are never passed to the Rest compiler.
 
 ## Checking without building
 

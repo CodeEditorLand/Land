@@ -71,6 +71,7 @@ const DRAIN_GRACE:Duration = Duration::from_millis(200);
 /// Runs `Specification` to a structured outcome asynchronously.
 pub async fn Await(
 	Specification:&Specification,
+
 	Cancel:&Cancellation,
 ) -> Result<Outcome, Error> {
 	let Started = Instant::now();
@@ -251,6 +252,7 @@ pub async fn Await(
 /// Runs `Specification` on a private runtime thread and blocks for the outcome.
 pub fn Block(
 	Specification:&Specification,
+
 	Cancel:&Cancellation,
 ) -> Result<Outcome, Error> {
 	let Owned_Specification = Specification.clone();
@@ -316,8 +318,11 @@ impl Drop for Abort_On_Drop {
 /// Spawns a reader for one piped stream; inherited streams have no task.
 fn Spawn_Reader<R>(
 	Stream:Option<R>,
+
 	Mode:Output,
+
 	Limit:usize,
+
 	Capture:Arc<Mutex<Capture>>,
 ) -> Abort_On_Drop
 where
@@ -336,7 +341,9 @@ where
 /// Spawns the stdin writer for `Stdin::Bytes`; other modes have no task.
 fn Spawn_Writer(
 	Sink:Option<tokio::process::ChildStdin>,
+
 	Mode:&Stdin,
+
 	Slot:Arc<Mutex<Option<String>>>,
 ) -> Abort_On_Drop {
 	let Stdin::Bytes(Bytes) = Mode else {
@@ -365,8 +372,11 @@ fn Spawn_Writer(
 /// Reads one stream to EOF, applying the capture limit and stream forwarding.
 async fn Read_All<R>(
 	mut Reader:R,
+
 	Mode:Output,
+
 	Limit:usize,
+
 	Capture:Arc<Mutex<Capture>>,
 ) where
 	R: AsyncRead + Unpin, {
@@ -405,7 +415,9 @@ async fn Read_All<R>(
 /// remains.
 async fn Drain(
 	Stdout:&mut Abort_On_Drop,
+
 	Stderr:&mut Abort_On_Drop,
+
 	Input:&mut Abort_On_Drop,
 ) {
 	let Wait = async {

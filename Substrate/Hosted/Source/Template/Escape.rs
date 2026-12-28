@@ -22,11 +22,13 @@ pub fn Fn(Mode:&super::Mode::Enum, Text:&str) -> String {
 
 		super::Mode::Enum::JSON => {
 			match serde_json::to_string(Text) {
-				Ok(Quoted) => Quoted
-					.strip_prefix('"')
-					.and_then(|Rest| Rest.strip_suffix('"'))
-					.unwrap_or(Text)
-					.to_string(),
+				Ok(Quoted) => {
+					Quoted
+						.strip_prefix('"')
+						.and_then(|Rest| Rest.strip_suffix('"'))
+						.unwrap_or(Text)
+						.to_string()
+				},
 
 				Err(_) => Text.to_string(),
 			}

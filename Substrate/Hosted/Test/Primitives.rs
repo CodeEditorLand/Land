@@ -667,17 +667,15 @@ fn Glob_Compiled_Matches_Linearly_Without_Backtracking() {
 
 	assert!(!Plain.Matches("a*b"));
 
-	assert_eq!(
-		Glob::Compile::Fn("a**b", true),
-		Glob::Compile::Fn("a*b", true)
-	);
+	assert_eq!(Glob::Compile::Fn("a**b", true), Glob::Compile::Fn("a*b", true));
 
 	assert!(Glob::Compile::Fn("??", true).Matches("文é"));
 
 	assert!(!Glob::Compile::Fn("??", true).Matches("文"));
 
 	// Wildcard tokens match literal wildcard characters in the text (the
-	// previous greedy loop compared `*` literally before treating it as a star).
+	// previous greedy loop compared `*` literally before treating it as a
+	// star).
 	assert!(Glob::Match::Fn("*", "*a"));
 
 	assert!(Glob::Match::Fn("a?c", "a*c"));
@@ -700,9 +698,10 @@ fn Glob_Cache_Is_Bounded_And_Reuses_Compiled_Patterns() {
 	for Index in 0..(Glob::Cache::Capacity + 32) {
 		let Pattern = format!("generated-{Index}-*.bin");
 
-		assert!(Glob::Cache::Fn(&Pattern, true).Matches(&format!(
-			"generated-{Index}-x.bin"
-		)));
+		assert!(
+			Glob::Cache::Fn(&Pattern, true)
+				.Matches(&format!("generated-{Index}-x.bin"))
+		);
 	}
 
 	assert!(Glob::Cache::Len() <= Glob::Cache::Capacity);
@@ -788,23 +787,14 @@ fn Regex_Compiles_Matches_Finds_Replaces_And_Escapes() {
 
 	assert_eq!(Hosted::Regex::Find::Fn("[0-9]+", "abc"), None);
 
-	assert_eq!(
-		Hosted::Regex::Replace_All::Fn("[0-9]+", "a1b22", "#"),
-		"a#b#"
-	);
+	assert_eq!(Hosted::Regex::Replace_All::Fn("[0-9]+", "a1b22", "#"), "a#b#");
 
-	assert_eq!(
-		Hosted::Regex::Replace_All::Fn("(", "a1b22", "#"),
-		"a1b22"
-	);
+	assert_eq!(Hosted::Regex::Replace_All::Fn("(", "a1b22", "#"), "a1b22");
 
 	for Literal in ["a.b*c", "a+b?c", "[x](y){2}", "plain"] {
 		let Escaped = Hosted::Regex::Escape::Fn(Literal);
 
-		assert!(Hosted::Regex::Is_Match::Fn(
-			&format!("^{Escaped}$"),
-			Literal
-		));
+		assert!(Hosted::Regex::Is_Match::Fn(&format!("^{Escaped}$"), Literal));
 
 		assert!(!Hosted::Regex::Is_Match::Fn(
 			&format!("^{Escaped}$"),
@@ -822,9 +812,11 @@ fn Regex_Compiles_Matches_Finds_Replaces_And_Escapes() {
 fn Regex_Cache_Is_Bounded_And_Reuses_Compiled_Patterns() {
 	Hosted::Regex::Cache::Clear();
 
-	let First = Hosted::Regex::Cache::Fn("^cache-probe-[0-9]+$").expect("regex");
+	let First =
+		Hosted::Regex::Cache::Fn("^cache-probe-[0-9]+$").expect("regex");
 
-	let Again = Hosted::Regex::Cache::Fn("^cache-probe-[0-9]+$").expect("regex");
+	let Again =
+		Hosted::Regex::Cache::Fn("^cache-probe-[0-9]+$").expect("regex");
 
 	assert!(std::sync::Arc::ptr_eq(&First, &Again));
 
@@ -833,9 +825,11 @@ fn Regex_Cache_Is_Bounded_And_Reuses_Compiled_Patterns() {
 	for Index in 0..(Hosted::Regex::Cache::Capacity + 32) {
 		let Pattern = format!("^generated-{Index}-[a-z]+$");
 
-		assert!(Hosted::Regex::Cache::Fn(&Pattern).expect("regex").is_match(
-			&format!("generated-{Index}-ok")
-		));
+		assert!(
+			Hosted::Regex::Cache::Fn(&Pattern)
+				.expect("regex")
+				.is_match(&format!("generated-{Index}-ok"))
+		);
 	}
 
 	assert!(Hosted::Regex::Cache::Len() <= Hosted::Regex::Cache::Capacity);
@@ -922,11 +916,7 @@ fn URL_PercentEncode_Matches_VSCode_Table() {
 
 #[test]
 fn URL_Fs_Path_And_File_Path_Conversion() {
-	use Hosted::URL::{
-		Fs_Path,
-		Split_File_Path,
-		To_Path,
-	};
+	use Hosted::URL::{Fs_Path, Split_File_Path, To_Path};
 
 	let Lower = Fs_Path::Fn("file", "", "/C:/win/path");
 
@@ -987,10 +977,7 @@ fn URL_Fs_Path_And_File_Path_Conversion() {
 		(String::from(""), String::from("/a.file"))
 	);
 
-	assert_eq!(
-		Split_File_Path::Fn(""),
-		(String::from(""), String::from("/"))
-	);
+	assert_eq!(Split_File_Path::Fn(""), (String::from(""), String::from("/")));
 
 	assert_eq!(To_Path::Fn("https://example.com/a"), None);
 
@@ -1011,7 +998,10 @@ fn Template_Placeholder_Renders_Deterministically() {
 
 	assert_eq!(Rendered, "pub const Label: &str = \"hello\";\n");
 
-	assert_eq!(Placeholder::Fn("plain text", &[]).expect("plain"), "plain text");
+	assert_eq!(
+		Placeholder::Fn("plain text", &[]).expect("plain"),
+		"plain text"
+	);
 
 	assert_eq!(
 		Placeholder::Fn("{{A}}", &[("A", "{{B}}"), ("B", "bad")])
@@ -1040,12 +1030,7 @@ fn Template_Placeholder_Renders_Deterministically() {
 
 #[test]
 fn Template_Escape_And_Certificate_Render_For_Targets() {
-	use Hosted::Template::{
-		Certificate,
-		Escape,
-		Mode,
-		Render,
-	};
+	use Hosted::Template::{Certificate, Escape, Mode, Render};
 
 	assert_eq!(Escape::Fn(&Mode::Enum::Raw, "a\"b"), "a\"b");
 
@@ -1062,11 +1047,9 @@ fn Template_Escape_And_Certificate_Render_For_Targets() {
 
 	assert_eq!(Rust, "pub const LABEL: &str = \"a\\\"b\\n\";\n");
 
-	let Certificate_Text = Certificate::Fn(
-		"{\"Name\":\"{{Name}}\"}",
-		&[("Name", "a\"b")],
-	)
-	.expect("certificate");
+	let Certificate_Text =
+		Certificate::Fn("{\"Name\":\"{{Name}}\"}", &[("Name", "a\"b")])
+			.expect("certificate");
 
 	assert_eq!(Certificate_Text, "{\"Name\":\"a\\\"b\"}\n");
 
@@ -1108,10 +1091,7 @@ fn Regex_Escape_JavaScript_Quotes_Literal_Metacharacters() {
 
 #[test]
 fn Template_JSON_Escape_Body_Parity_With_JSON_String_Literal() {
-	use Hosted::Template::{
-		Escape,
-		Mode,
-	};
+	use Hosted::Template::{Escape, Mode};
 
 	for Sample in [
 		"",
@@ -1132,10 +1112,7 @@ fn Template_JSON_Escape_Body_Parity_With_JSON_String_Literal() {
 
 #[test]
 fn URL_QueryEncode_Reuses_PercentEncode_With_Plus_For_Space() {
-	use Hosted::URL::{
-		PercentEncode,
-		QueryEncode,
-	};
+	use Hosted::URL::{PercentEncode, QueryEncode};
 
 	for Sample in [
 		"",

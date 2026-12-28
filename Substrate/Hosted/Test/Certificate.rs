@@ -56,24 +56,41 @@ fn Sample(Inputs:Vec<DigestRow>, Outputs:Vec<DigestRow>) -> Certificate {
 
 	Certificate {
 		Schema:Hosted::Certificate::Schema.to_string(),
+
 		Machine:MachineVersion.to_string(),
+
 		Domain:String::from("Test.Certificate"),
+
 		Generator:String::from("Hosted Test Generator"),
+
 		Version:String::from("1"),
+
 		Input:Input.clone(),
+
 		Key:Final_Key,
+
 		Dependencies:Vec::new(),
+
 		Stages:Vec::new(),
+
 		Inputs,
+
 		Outputs,
+
 		Findings:Vec::new(),
+
 		Invariants:vec![Invariant {
 			ID:String::from("schema"),
+
 			Ok:true,
+
 			Detail:String::from("ok"),
 		}],
+
 		Regen:String::from("Maintain Test"),
+
 		Policy:String::from("CheckedIn"),
+
 		Metadata:BTreeMap::new(),
 	}
 }
@@ -345,25 +362,37 @@ fn Fresh_Verifies_File_Directory_Glob_And_Section_Rows() {
 	Certificate.Outputs = vec![
 		DigestRow {
 			Path:String::from("build/artifact.bin"),
+
 			Kind:String::from("File"),
+
 			SHA256:Hosted::Digest::Bytes::Fn(b"x"),
+
 			Bytes:1,
+
 			Policy:String::from("BuildOnly"),
 		},
 		DigestRow {
 			Path:String::from("gone.bin"),
+
 			Kind:String::from("Missing"),
+
 			SHA256:String::new(),
+
 			Bytes:0,
+
 			Policy:String::from("CheckedIn"),
 		},
 	];
 
 	Certificate.Inputs = vec![DigestRow {
 		Path:String::from("missing.txt"),
+
 		Kind:String::from("Missing"),
+
 		SHA256:String::new(),
+
 		Bytes:0,
+
 		Policy:String::new(),
 	}];
 

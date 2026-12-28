@@ -3,7 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(Source, Start, End, All) -> String` MUST rewrite one range of the
-//!   source, handling containers at this level through `Rewrite_Container::Fn`.
+//!   source, handling containers at this level through `Rewrite_Container::Fn`,
+//!   including the last entry's trailing comment and trailing comma in the
+//!   rewritten extent.
 //!
 //! ## Limits
 //!
@@ -28,7 +30,29 @@ pub fn Fn(
 	for Each in All {
 		let First = Each.Entries[0].Start;
 
-		let Last = Each.Entries[Each.Entries.len() - 1].End;
+		let Last_Entry = &Each.Entries[Each.Entries.len() - 1];
+
+		let Last = match Last_Entry.Comment {
+			Some((_, Finish)) => Finish,
+
+			None => {
+				let mut At = Last_Entry.End;
+
+				while Source
+					.as_bytes()
+					.get(At)
+					.is_some_and(|Byte| *Byte == b' ' || *Byte == b'\t')
+				{
+					At += 1;
+				}
+
+				match Source.as_bytes().get(At) == Some(&b',') {
+					true => At + 1,
+
+					false => Last_Entry.End,
+				}
+			},
+		};
 
 		match First < Start || Last > End || First < Cursor {
 			true => continue,

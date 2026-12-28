@@ -44,8 +44,11 @@ impl Timer {
 	/// Arms (or re-arms) the timer to call `Wake(Generation)` after `Delay`.
 	pub fn Arm<Wake>(
 		&mut self,
+
 		Delay:Duration,
+
 		Generation:u64,
+
 		Wake:Wake,
 	) -> bool
 	where

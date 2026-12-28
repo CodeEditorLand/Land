@@ -4,8 +4,8 @@
 //!
 //! - `Fn(<Text>, <Path>) -> Vec<String>`: every static `import`, `export ...
 //!   from`, literal dynamic `import()` and literal `require()`/
-//!   `importAMDNodeModule()` specifier in one module, in source order, collected
-//!   by walking the OXC AST.
+//!   `importAMDNodeModule()` specifier in one module, in source order,
+//!   collected by walking the OXC AST.
 //! - `MUST` see a specifier across lines, with single or double quotes and in
 //!   side-effect imports (mechanism: OXC parser and `Visit`).
 //!

@@ -343,7 +343,8 @@ export function installedSidecarNodeMajors(repoRoot, options = {}) {
 		.filter((name) => /^\d+$/.test(name))
 		.map((name) => Number(name))
 		.filter(
-			(major) => sidecarNodeExecutable(nodeRoot, major, platform) !== null,
+			(major) =>
+				sidecarNodeExecutable(nodeRoot, major, platform) !== null,
 		)
 		.sort((left, right) => left - right);
 }
@@ -388,7 +389,10 @@ export function resolveSidecarNode(repoRoot, options = {}) {
 
 	try {
 		const cache = JSON.parse(
-			fs.readFileSync(path.join(repoRoot, "Element", "SideCar", "Cache.json"), "utf8"),
+			fs.readFileSync(
+				path.join(repoRoot, "Element", "SideCar", "Cache.json"),
+				"utf8",
+			),
 		);
 		const label = cache?.Entries?.[`${triple}/NODE/${major}`];
 
@@ -415,9 +419,11 @@ export function resolveSidecarNode(repoRoot, options = {}) {
 export function resolveNodeRuntime(repoRoot, options = {}) {
 	const env = options.env ?? process.env;
 	const explicit =
-		typeof options.executable === "string" && options.executable.trim().length > 0
+		typeof options.executable === "string" &&
+		options.executable.trim().length > 0
 			? options.executable.trim()
-			: typeof env.LAND_TEST_NODE === "string" && env.LAND_TEST_NODE.trim().length > 0
+			: typeof env.LAND_TEST_NODE === "string" &&
+				  env.LAND_TEST_NODE.trim().length > 0
 				? env.LAND_TEST_NODE.trim()
 				: null;
 
@@ -434,7 +440,8 @@ export function resolveNodeRuntime(repoRoot, options = {}) {
 		return {
 			executable,
 			exists,
-			major: Number(/^v?(\d+)/.exec(path.basename(executable))?.[1]) || null,
+			major:
+				Number(/^v?(\d+)/.exec(path.basename(executable))?.[1]) || null,
 			source: "explicit",
 			version: null,
 		};
@@ -584,7 +591,9 @@ function looksLikeUpstreamOut(outDir) {
 		"base/test/common/snapshot.js",
 		"editor/test/node/diffing/fixtures.test.js",
 		"platform/telemetry/test/common/telemetryUtils.test.js",
-	].some((relative) => fs.existsSync(path.join(outDir, ...relative.split("/"))));
+	].some((relative) =>
+		fs.existsSync(path.join(outDir, ...relative.split("/"))),
+	);
 }
 
 /**
@@ -715,12 +724,7 @@ function materializeLinkedDirectory(runDir, templateDir) {
  * @param {string[]} files
  * @returns {number} number of fixture files copied
  */
-function overlayRuntimeFixtures(
-	templateVsDir,
-	runVsDir,
-	overlaySrcDir,
-	files,
-) {
+function overlayRuntimeFixtures(templateVsDir, runVsDir, overlaySrcDir, files) {
 	let copied = 0;
 	const templateSrcDir = path.dirname(templateVsDir);
 	const runSrcDir = path.dirname(runVsDir);
@@ -958,10 +962,7 @@ export function installTestRuntimeResolver({
 	const allowedRoots = [
 		...new Set(
 			[outDir, ...parentRoots]
-				.filter(
-					(root) =>
-						typeof root === "string" && root.length > 0,
-				)
+				.filter((root) => typeof root === "string" && root.length > 0)
 				.map(real),
 		),
 	];
@@ -1021,8 +1022,11 @@ export function installTestRuntimeResolver({
 						Array.isArray(context?.conditions) &&
 						context.conditions.includes("require")
 					) {
-						const resolvedPath = syntheticRequire.resolve(specifier);
-						const extension = path.extname(resolvedPath).toLowerCase();
+						const resolvedPath =
+							syntheticRequire.resolve(specifier);
+						const extension = path
+							.extname(resolvedPath)
+							.toLowerCase();
 						/** @type {Record<string, unknown>} */
 						const result = {
 							shortCircuit: true,
@@ -1070,7 +1074,10 @@ export function installTestRuntimeResolver({
  * @param {{ attempts?: number, delayMs?: number }} [options]
  * @returns {boolean} true when the tree is gone
  */
-export function removeTreeWithRetry(target, { attempts = 8, delayMs = 125 } = {}) {
+export function removeTreeWithRetry(
+	target,
+	{ attempts = 8, delayMs = 125 } = {},
+) {
 	/** @type {NodeJS.ErrnoException | undefined} */
 	let lastError;
 	const retryable = new Set([
@@ -1318,7 +1325,12 @@ function overlayFor(fixture, file) {
 	return {
 		overlay: path.join(fixture.overlayDir, "src", ...segments),
 		shared: absolute,
-		tombstone: path.join(fixture.overlayDir, ".deleted", "src", ...segments),
+		tombstone: path.join(
+			fixture.overlayDir,
+			".deleted",
+			"src",
+			...segments,
+		),
 	};
 }
 
@@ -1401,8 +1413,10 @@ export function resolveVSCodeGlobals(repoRoot, vsDir, outRoot, options = {}) {
 
 	return {
 		cleanup: fixture ? () => fixture.cleanup() : undefined,
+		fileRootURL: fixture
+			? fixture.fileRootURL
+			: pathToFileURL(outRoot).href,
 		fixture,
-		fileRootURL: fixture ? fixture.fileRootURL : pathToFileURL(outRoot).href,
 		nlsMessages,
 		outRoot,
 		packageJSON: packageJSON?.json ?? {},
@@ -1446,7 +1460,9 @@ export function installNodeGlobals(globals) {
 			return fs.promises.writeFile(file, contents);
 		}
 
-		await fs.promises.mkdir(path.dirname(info.overlay), { recursive: true });
+		await fs.promises.mkdir(path.dirname(info.overlay), {
+			recursive: true,
+		});
 		await fs.promises.rm(info.tombstone, { force: true });
 		return fs.promises.writeFile(info.overlay, contents);
 	};
@@ -1454,7 +1470,9 @@ export function installNodeGlobals(globals) {
 	/** @param {string} dir */
 	const mkdirP = async (dir) => {
 		const info = overlayFor(fixture, dir);
-		return fs.promises.mkdir(info ? info.overlay : dir, { recursive: true });
+		return fs.promises.mkdir(info ? info.overlay : dir, {
+			recursive: true,
+		});
 	};
 
 	/** @param {string} dir */
@@ -1481,9 +1499,9 @@ export function installNodeGlobals(globals) {
 		const overlay = await entries(info.overlay);
 		const deleted = new Set(await entries(info.tombstone));
 
-		return [
-			...new Set([...shared, ...overlay]),
-		].filter((name) => !deleted.has(name));
+		return [...new Set([...shared, ...overlay])].filter(
+			(name) => !deleted.has(name),
+		);
 	};
 
 	/** @param {string} file */
@@ -1568,7 +1586,10 @@ function mochaVersion() {
 			const candidate = path.join(directory, "package.json");
 			const parsed = readJSON(candidate);
 
-			if (parsed?.name === "mocha" && typeof parsed.version === "string") {
+			if (
+				parsed?.name === "mocha" &&
+				typeof parsed.version === "string"
+			) {
 				return parsed.version;
 			}
 
@@ -1683,26 +1704,27 @@ export async function runNodeLane(options) {
 	} = options;
 	const shardCount = Math.max(
 		1,
-		Math.trunc(
-			Number.isFinite(shardCountOption) ? shardCountOption : 1,
-		),
+		Math.trunc(Number.isFinite(shardCountOption) ? shardCountOption : 1),
 	);
 	const shardIndex = Math.min(
 		shardCount - 1,
-		Math.max(0, Math.trunc(Number.isFinite(shardIndexOption) ? shardIndexOption : 0)),
+		Math.max(
+			0,
+			Math.trunc(
+				Number.isFinite(shardIndexOption) ? shardIndexOption : 0,
+			),
+		),
 	);
-	const runtimeInfo =
-		nodeRuntime ??
-		{
-			executable: process.execPath,
-			major: Number(/^v?(\d+)/.exec(process.version)?.[1]) || null,
-			source:
-				process.env.LAND_TEST_NODE_SOURCE === "sidecar" ||
-				process.env.LAND_TEST_REEXEC === "1"
-					? "sidecar"
-					: "process",
-			version: process.version,
-		};
+	const runtimeInfo = nodeRuntime ?? {
+		executable: process.execPath,
+		major: Number(/^v?(\d+)/.exec(process.version)?.[1]) || null,
+		source:
+			process.env.LAND_TEST_NODE_SOURCE === "sidecar" ||
+			process.env.LAND_TEST_REEXEC === "1"
+				? "sidecar"
+				: "process",
+		version: process.version,
+	};
 	const nodeVersion = process.version;
 	const requiredMajor = requiredNodeMajor(repoRoot);
 	const versionCheck = checkNodeVersion(nodeVersion, requiredMajor);
@@ -2044,10 +2066,7 @@ export async function runNodeLane(options) {
 	/** @type {{ deregister: () => void } | null} */
 	let runtimeResolver = null;
 
-	if (
-		runtimeModulesDir &&
-		fs.existsSync(runtimeModulesDir)
-	) {
+	if (runtimeModulesDir && fs.existsSync(runtimeModulesDir)) {
 		runtimeResolver = installTestRuntimeResolver({
 			outDir: resolved.outDir,
 			parentRoots: [
@@ -2124,7 +2143,9 @@ export async function runNodeLane(options) {
 					pathToFileURL(productErrorsPath).href
 				);
 
-				if (typeof errorsModule.setUnexpectedErrorHandler === "function") {
+				if (
+					typeof errorsModule.setUnexpectedErrorHandler === "function"
+				) {
 					errorsModule.setUnexpectedErrorHandler((error) => {
 						unexpectedErrors.push(describeError(error));
 					});
@@ -2170,7 +2191,9 @@ export async function runNodeLane(options) {
 			const root = moduleMocha.suite;
 
 			for (const [arrayName] of ROOT_HOOK_KINDS) {
-				const hooks = Array.isArray(root[arrayName]) ? root[arrayName] : [];
+				const hooks = Array.isArray(root[arrayName])
+					? root[arrayName]
+					: [];
 
 				for (const hook of hooks) {
 					if (typeof hook?.fn === "function") {
@@ -2194,7 +2217,9 @@ export async function runNodeLane(options) {
 		// so its tests register in its own instance.
 		/** @type {Set<string>} */
 		const importedTestModules = new Set();
-		const applicableIDs = new Set(applicable.map(({ record }) => record.module));
+		const applicableIDs = new Set(
+			applicable.map(({ record }) => record.module),
+		);
 
 		for (const { record, file } of applicable) {
 			let source;
@@ -2253,8 +2278,9 @@ export async function runNodeLane(options) {
 					record.module,
 					quarantineMocha,
 				);
-				const loaded = await withWorkingDirectory(fixtureRoot, () =>
-					import(pathToFileURL(path.resolve(file)).href),
+				const loaded = await withWorkingDirectory(
+					fixtureRoot,
+					() => import(pathToFileURL(path.resolve(file)).href),
 				);
 				quarantineMocha.suite.emit(
 					Mocha.Suite.constants.EVENT_FILE_REQUIRE,
@@ -2465,52 +2491,57 @@ export async function runNodeLane(options) {
 						runner.on(eventName, touch);
 					}
 
-					watchdog = setInterval(() => {
-						if (settled) {
-							return;
-						}
-
-						let effective = baseTimeout;
-						const runnable = runner.test ?? runner.currentRunnable;
-
-						try {
-							const value = runnable?.timeout?.();
-
-							if (typeof value === "number" && value > 0) {
-								effective = Math.max(baseTimeout, value);
+					watchdog = setInterval(
+						() => {
+							if (settled) {
+								return;
 							}
-						} catch {
-							// keep the base timeout
-						}
 
-						const limit =
-							watchdogLimit ?? Math.max(effective + 10000, 15000);
+							let effective = baseTimeout;
+							const runnable =
+								runner.test ?? runner.currentRunnable;
 
-						if (Date.now() - lastActivity <= limit) {
-							return;
-						}
+							try {
+								const value = runnable?.timeout?.();
 
-						settled = true;
-						timedOut = true;
-						timedOutAt =
-							typeof runnable?.fullTitle === "function"
-								? runnable.fullTitle()
-								: null;
+								if (typeof value === "number" && value > 0) {
+									effective = Math.max(baseTimeout, value);
+								}
+							} catch {
+								// keep the base timeout
+							}
 
-						try {
-							runner.abort?.();
-						} catch {
-							// best effort
-						}
+							const limit =
+								watchdogLimit ??
+								Math.max(effective + 10000, 15000);
 
-						try {
-							runner.dispose?.();
-						} catch {
-							// best effort
-						}
+							if (Date.now() - lastActivity <= limit) {
+								return;
+							}
 
-						resolve(undefined);
-					}, watchdogLimit ? 100 : 1000);
+							settled = true;
+							timedOut = true;
+							timedOutAt =
+								typeof runnable?.fullTitle === "function"
+									? runnable.fullTitle()
+									: null;
+
+							try {
+								runner.abort?.();
+							} catch {
+								// best effort
+							}
+
+							try {
+								runner.dispose?.();
+							} catch {
+								// best effort
+							}
+
+							resolve(undefined);
+						},
+						watchdogLimit ? 100 : 1000,
+					);
 					watchdog.unref?.();
 
 					runner.on("pass", (test) => {
@@ -2520,7 +2551,8 @@ export async function runNodeLane(options) {
 
 						entry.passed++;
 						entry.durationMs +=
-							typeof test.duration === "number" && test.duration > 0
+							typeof test.duration === "number" &&
+							test.duration > 0
 								? test.duration
 								: 0;
 						passedTests.add(test);
@@ -2565,7 +2597,10 @@ export async function runNodeLane(options) {
 								? runnable.fullTitle()
 								: String(runnable.title ?? "unknown");
 
-						if (runnable.type === "test" && passedTests.has(runnable)) {
+						if (
+							runnable.type === "test" &&
+							passedTests.has(runnable)
+						) {
 							// A test that passed and then failed in teardown is
 							// reported both ways.
 							entry.passed = Math.max(0, entry.passed - 1);
@@ -2787,7 +2822,10 @@ export async function runNodeLane(options) {
 	for (const unexpected of unexpectedErrors) {
 		const line = `unexpected error: ${unexpected.message}`;
 
-		if (!failureMessages.has(unexpected.message) && !reportedErrors.has(line)) {
+		if (
+			!failureMessages.has(unexpected.message) &&
+			!reportedErrors.has(line)
+		) {
 			reportedErrors.add(line);
 			report.errors.push(line);
 		}
@@ -2796,7 +2834,10 @@ export async function runNodeLane(options) {
 	for (const processError of processErrors) {
 		const line = `${processError.kind}: ${processError.message}`;
 
-		if (!failureMessages.has(processError.message) && !reportedErrors.has(line)) {
+		if (
+			!failureMessages.has(processError.message) &&
+			!reportedErrors.has(line)
+		) {
 			reportedErrors.add(line);
 			report.errors.push(line);
 		}

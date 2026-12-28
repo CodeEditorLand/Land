@@ -293,10 +293,10 @@ export const BENIGN_EMPTY_MODULES = Object.freeze({
 		"benign zero-test module: performance benchmark is commented out behind an unconditional early return (`if (1) return;`), so upstream registers no tests",
 	"vs/platform/agentHost/test/node/mapSessionEvents.perf.test":
 		"benign zero-test module: performance benchmark only registers its suite when VSCODE_AGENT_HOST_EVENTS_JSONL is set, so upstream registers no tests by default",
-	"vs/workbench/contrib/themes/test/node/colorRegistryExport.test":
-		"benign zero-test module: environment-gated export helper only registers a test when VSCODE_COLOR_REGISTRY_EXPORT is set, so upstream registers no tests by default",
 	"vs/platform/agentHost/test/node/pluginStorage.test":
 		"benign zero-test module: placeholder only; plugin storage logic was folded into AgentPluginManager (covered by agentPluginManager.test), so upstream registers no tests",
+	"vs/workbench/contrib/themes/test/node/colorRegistryExport.test":
+		"benign zero-test module: environment-gated export helper only registers a test when VSCODE_COLOR_REGISTRY_EXPORT is set, so upstream registers no tests by default",
 	"vs/workbench/services/textfile/test/common/textFileService.io.test":
 		"benign zero-test module: helper-only module exporting createSuite for sibling textFileService tests, so upstream registers no tests at module load",
 });

@@ -385,16 +385,20 @@ fn BestEffort_Adapter_Plugs_Into_AttemptPolicy() {
 		assert_eq!(
 			<IOBestEffort as AttemptPolicy<Arc<std::io::Error>>>::backoff_for_attempt(
 				&Exponential,
+
 				2,
 			),
+
 			Duration::from_millis(10)
 		);
 
 		assert_eq!(
 			<IOBestEffort as AttemptPolicy<Arc<std::io::Error>>>::backoff_for_attempt(
 				&Exponential,
+
 				3,
 			),
+
 			Duration::from_millis(15)
 		);
 

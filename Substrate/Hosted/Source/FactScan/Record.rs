@@ -54,11 +54,17 @@ impl<Payload> Struct<Payload> {
 	/// Build a record envelope with the shared schema tag.
 	pub fn New(
 		Key:&str,
+
 		Version:&str,
+
 		Relative:&str,
+
 		Content_SHA256:&str,
+
 		Kinds_SHA256:&str,
+
 		Enums_SHA256:&str,
+
 		Data:Payload,
 	) -> Self {
 		Struct {
@@ -84,9 +90,13 @@ impl<Payload> Struct<Payload> {
 	/// `Content_SHA256`) equals the lookup that produced this record.
 	pub fn Matches_Content(
 		&self,
+
 		Key:&str,
+
 		Version:&str,
+
 		Relative:&str,
+
 		Content_SHA256:&str,
 	) -> bool {
 		self.Schema == super::Schema
@@ -100,11 +110,17 @@ impl<Payload> Struct<Payload> {
 	/// record.
 	pub fn Matches(
 		&self,
+
 		Key:&str,
+
 		Version:&str,
+
 		Relative:&str,
+
 		Content_SHA256:&str,
+
 		Kinds_SHA256:&str,
+
 		Enums_SHA256:&str,
 	) -> bool {
 		self.Matches_Content(Key, Version, Relative, Content_SHA256)
@@ -115,11 +131,17 @@ impl<Payload> Struct<Payload> {
 	/// Accept this record as the value of the lookup, or reject it as a miss.
 	pub fn Into_Data(
 		self,
+
 		Key:&str,
+
 		Version:&str,
+
 		Relative:&str,
+
 		Content_SHA256:&str,
+
 		Kinds_SHA256:&str,
+
 		Enums_SHA256:&str,
 	) -> Option<Payload> {
 		if !self.Matches(

@@ -79,9 +79,13 @@ where
 	pub fn New(Options:Options) -> Self {
 		Self {
 			Options,
+
 			Entries:BTreeMap::new(),
+
 			Generation:0,
+
 			Closed:false,
+
 			Counters:Statistics::default(),
 		}
 	}
@@ -89,8 +93,11 @@ where
 	/// Submits the latest value for `Key` observed at `Now`.
 	pub fn Submit(
 		&mut self,
+
 		Key:Key,
+
 		Value:Value,
+
 		Now:Instant,
 	) -> Submit_Outcome {
 		if self.Closed {
@@ -154,7 +161,9 @@ where
 	/// Handles one timer tick carrying `Generation` observed at `Now`.
 	pub fn Tick(
 		&mut self,
+
 		Generation:u64,
+
 		Now:Instant,
 	) -> Tick_Outcome<Key, Value> {
 		if self.Closed {

@@ -57,6 +57,8 @@ impl<'a> Syntactic::TypeScript::Traverse::Visit<'a> for super::Struct<'a> {
 				};
 
 				Entries.push(super::super::super::Entry::Struct {
+					Comment:None,
+
 					End:Property.span.end as usize,
 
 					Key,

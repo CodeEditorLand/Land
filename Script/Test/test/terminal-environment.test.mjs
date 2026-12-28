@@ -11,8 +11,7 @@ const Root = path.resolve(
 	"../../..",
 );
 
-const Read = (Relative) =>
-	fs.readFileSync(path.join(Root, Relative), "utf8");
+const Read = (Relative) => fs.readFileSync(path.join(Root, Relative), "utf8");
 
 const FullPath =
 	"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\Windows\\System32;C:\\Windows";
@@ -200,10 +199,7 @@ test("source fixes stay in place", () => {
 		/for \(Key, Val\) in &MergedEnvironment \{/,
 		"Command.env must not iterate the randomized HashMap directly",
 	);
-	assert.doesNotMatch(
-		Provider,
-		/MergedEnvironment\.insert\("TERM_PROGRAM"/,
-	);
+	assert.doesNotMatch(Provider, /MergedEnvironment\.insert\("TERM_PROGRAM"/);
 
 	const CreateProcessHandler = Read(
 		"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Native/Terminal/LocalPTY/LocalPTYCreateProcess.rs",

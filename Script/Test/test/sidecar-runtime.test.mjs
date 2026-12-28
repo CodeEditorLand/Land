@@ -38,20 +38,29 @@ test("sidecarTriple maps the supported platforms to Maintain's Tauri triples", (
 });
 
 test("resolveSidecarNode picks the highest numeric major and reads Cache.json labels", (t) => {
-	const root = fs.mkdtempSync(path.join(os.tmpdir(), "land-sidecar-runtime-"));
+	const root = fs.mkdtempSync(
+		path.join(os.tmpdir(), "land-sidecar-runtime-"),
+	);
 	t.after(() => fs.rmSync(root, { force: true, recursive: true }));
 	const triple = "x86_64-pc-windows-msvc";
 
 	for (const major of [9, 22, 24]) {
-		write(root, `Element/SideCar/${triple}/NODE/${major}/node.exe`, `node-${major}`);
+		write(
+			root,
+			`Element/SideCar/${triple}/NODE/${major}/node.exe`,
+			`node-${major}`,
+		);
 	}
 	// Empty and non-numeric directories are ignored, not selected.
 	fs.mkdirSync(path.join(root, "Element", "SideCar", triple, "NODE", "25"), {
 		recursive: true,
 	});
-	fs.mkdirSync(path.join(root, "Element", "SideCar", triple, "NODE", "not-a-major"), {
-		recursive: true,
-	});
+	fs.mkdirSync(
+		path.join(root, "Element", "SideCar", triple, "NODE", "not-a-major"),
+		{
+			recursive: true,
+		},
+	);
 	write(
 		root,
 		"Element/SideCar/Cache.json",
@@ -64,28 +73,46 @@ test("resolveSidecarNode picks the highest numeric major and reads Cache.json la
 	);
 
 	assert.deepEqual(
-		installedSidecarNodeMajors(root, { platform: "win32", arch: "x64" }),
+		installedSidecarNodeMajors(root, { arch: "x64", platform: "win32" }),
 		[9, 22, 24],
 	);
-	const resolved = resolveSidecarNode(root, { platform: "win32", arch: "x64" });
+	const resolved = resolveSidecarNode(root, {
+		arch: "x64",
+		platform: "win32",
+	});
 	assert.ok(resolved);
 	assert.equal(resolved.major, 24);
 	assert.equal(resolved.triple, triple);
 	assert.equal(resolved.version, "v24.24.0");
-	assert.equal(resolved.executable, path.join(root, "Element", "SideCar", triple, "NODE", "24", "node.exe"));
+	assert.equal(
+		resolved.executable,
+		path.join(root, "Element", "SideCar", triple, "NODE", "24", "node.exe"),
+	);
 });
 
 test("resolveSidecarNode supports the POSIX bin/node layout and returns null when nothing is provisioned", (t) => {
-	const root = fs.mkdtempSync(path.join(os.tmpdir(), "land-sidecar-runtime-"));
+	const root = fs.mkdtempSync(
+		path.join(os.tmpdir(), "land-sidecar-runtime-"),
+	);
 	t.after(() => fs.rmSync(root, { force: true, recursive: true }));
 	const triple = "x86_64-unknown-linux-gnu";
 
-	assert.equal(resolveSidecarNode(root, { platform: "linux", arch: "x64" }), null);
+	assert.equal(
+		resolveSidecarNode(root, { arch: "x64", platform: "linux" }),
+		null,
+	);
 
-	const executable = write(root, `Element/SideCar/${triple}/NODE/24/bin/node`, "node");
+	const executable = write(
+		root,
+		`Element/SideCar/${triple}/NODE/24/bin/node`,
+		"node",
+	);
 	write(root, `Element/SideCar/${triple}/NODE/24/node.exe`, "wrong-platform");
 
-	const resolved = resolveSidecarNode(root, { platform: "linux", arch: "x64" });
+	const resolved = resolveSidecarNode(root, {
+		arch: "x64",
+		platform: "linux",
+	});
 	assert.ok(resolved);
 	assert.equal(resolved.major, 24);
 	assert.equal(resolved.executable, executable);
@@ -93,7 +120,9 @@ test("resolveSidecarNode supports the POSIX bin/node layout and returns null whe
 });
 
 test("resolveNodeRuntime: explicit LAND_TEST_NODE wins, then SideCar, then the current process", (t) => {
-	const root = fs.mkdtempSync(path.join(os.tmpdir(), "land-sidecar-runtime-"));
+	const root = fs.mkdtempSync(
+		path.join(os.tmpdir(), "land-sidecar-runtime-"),
+	);
 	t.after(() => fs.rmSync(root, { force: true, recursive: true }));
 	const triple = "x86_64-pc-windows-msvc";
 	write(root, `Element/SideCar/${triple}/NODE/24/node.exe`, "node");
@@ -106,7 +135,10 @@ test("resolveNodeRuntime: explicit LAND_TEST_NODE wins, then SideCar, then the c
 	});
 	assert.equal(sidecar.source, "sidecar");
 	assert.equal(sidecar.major, 24);
-	assert.equal(sidecar.executable, path.join(root, "Element", "SideCar", triple, "NODE", "24", "node.exe"));
+	assert.equal(
+		sidecar.executable,
+		path.join(root, "Element", "SideCar", triple, "NODE", "24", "node.exe"),
+	);
 	assert.equal(sidecar.exists, true);
 
 	const explicitRuntime = resolveNodeRuntime(root, {

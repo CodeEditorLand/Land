@@ -33,6 +33,15 @@ function mod(moduleID, extra = {}) {
 test("node lane: a module throwing during suite registration cannot poison or absorb later modules", (t) => {
 	const fixture = makeFixture({
 		files: {
+			"vs/base/test/common/after.test": `suite("later suite", () => {
+	setup(() => {});
+	teardown(() => {});
+	test("later module test", () => {});
+	suite("nested", () => {
+		test("nested test", () => {});
+	});
+});
+`,
 			"vs/base/test/common/leak.test": `suite("leaking suite", () => {
 	teardown(function () {
 		if (this.currentTest && this.currentTest.title === "later module test") {
@@ -42,15 +51,6 @@ test("node lane: a module throwing during suite registration cannot poison or ab
 	test("partial test registered before the throw", () => {});
 	test("another partial test", () => {});
 	throw new Error("registration boom");
-});
-`,
-			"vs/base/test/common/after.test": `suite("later suite", () => {
-	setup(() => {});
-	teardown(() => {});
-	test("later module test", () => {});
-	suite("nested", () => {
-		test("nested test", () => {});
-	});
 });
 `,
 			"vs/base/test/common/rootLater.test": `test("root-level later test", () => {});
@@ -217,11 +217,11 @@ suite("relative file id and fixture root", () => {
 });
 `,
 		},
+		modules: [mod("vs/base/test/common/relative.test")],
 		sourceAssets: {
 			"vs/base/test/common/__snapshots__/relative.test.0.snap":
 				"hello snapshot\n",
 		},
-		modules: [mod("vs/base/test/common/relative.test")],
 	});
 	t.after(() => fixture.cleanup());
 
@@ -261,10 +261,7 @@ suite("relative file id and fixture root", () => {
 	assert.equal(entry.module, "vs/base/test/common/relative.test");
 	assert.equal(entry.state, "passed");
 	assert.equal(entry.passed, 3);
-	assert.equal(
-		fs.readFileSync(originalSnapshot, "utf8"),
-		"hello snapshot\n",
-	);
+	assert.equal(fs.readFileSync(originalSnapshot, "utf8"), "hello snapshot\n");
 	assert.equal(fs.existsSync(originalSnapshot + ".actual"), false);
 	assert.equal(
 		fs.existsSync(
@@ -278,10 +275,13 @@ suite("relative file id and fixture root", () => {
 test("node lane: root hooks registered by a cached helper module apply to every module once, like upstream's single Mocha", (t) => {
 	const fixture = makeFixture({
 		files: {
-			"vs/base/test/common/sharedHooks.js": `globalThis.__landRootHookRuns = 0;
+			"vs/base/test/common/importsHelper.test": `import assert from "node:assert/strict";
+import "./sharedHooks.js";
 
-setup(() => {
-	globalThis.__landRootHookRuns++;
+	suite("imports helper", () => {
+		test("runs the helper setup hook once", () => {
+		assert.equal(globalThis.__landRootHookRuns, 2);
+	});
 });
 `,
 			// Loaded before the helper is imported: upstream runs all loaded
@@ -294,13 +294,10 @@ setup(() => {
 	});
 });
 `,
-			"vs/base/test/common/importsHelper.test": `import assert from "node:assert/strict";
-import "./sharedHooks.js";
+			"vs/base/test/common/sharedHooks.js": `globalThis.__landRootHookRuns = 0;
 
-	suite("imports helper", () => {
-		test("runs the helper setup hook once", () => {
-		assert.equal(globalThis.__landRootHookRuns, 2);
-	});
+setup(() => {
+	globalThis.__landRootHookRuns++;
 });
 `,
 		},
@@ -330,15 +327,15 @@ import "./sharedHooks.js";
 test("node lane: a module that disables the Mocha timeout and never settles is bounded by the watchdog", (t) => {
 	const fixture = makeFixture({
 		files: {
+			"vs/base/test/common/afterHang.test": `suite("after hang", () => {
+	test("still runs after a stuck module", () => {});
+});
+`,
 			"vs/base/test/common/hang.test": `suite("hanging suite", () => {
 	test("never settles and disables the timeout", function () {
 		this.timeout(0);
 		return new Promise(() => {});
 	});
-});
-`,
-			"vs/base/test/common/afterHang.test": `suite("after hang", () => {
-	test("still runs after a stuck module", () => {});
 });
 `,
 		},

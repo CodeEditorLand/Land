@@ -3,13 +3,21 @@
 #[test]
 fn Fn() {
 	assert_eq!(OS, std::env::consts::OS);
+
 	assert_eq!(Arch, std::env::consts::ARCH);
+
 	assert_eq!(Is_Windows, cfg!(windows));
+
 	assert_eq!(Is_MacOS, cfg!(target_os = "macos"));
+
 	assert_eq!(Is_Linux, cfg!(target_os = "linux"));
+
 	assert_eq!(Path_List_Separator, if cfg!(windows) { ';' } else { ':' });
+
 	assert_eq!(Exe_Suffix, if cfg!(windows) { ".exe" } else { "" });
+
 	assert_eq!(Is_Windows, Exe_Suffix == ".exe");
+
 	assert_eq!(Is_Windows, Path_List_Separator == ';');
 }
 

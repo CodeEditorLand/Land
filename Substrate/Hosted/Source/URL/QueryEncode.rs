@@ -22,9 +22,5 @@
 pub fn Fn(Text:&str) -> String {
 	let Encoded = super::PercentEncode::Fn(Text);
 
-	if Encoded.contains("%20") {
-		Encoded.replace("%20", "+")
-	} else {
-		Encoded
-	}
+	if Encoded.contains("%20") { Encoded.replace("%20", "+") } else { Encoded }
 }

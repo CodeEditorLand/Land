@@ -90,8 +90,11 @@ impl Domain for TextDomain {
 		let mut Fp = Fingerprint::New();
 
 		Fp.Text(Self::ID);
+
 		Fp.Text(Self::VERSION);
+
 		Fp.Text(&Input.Text);
+
 		Fp.Text(&Input.Tag);
 
 		Ok(Fp)
@@ -99,6 +102,7 @@ impl Domain for TextDomain {
 
 	fn Derive(
 		Input:&Self::Input,
+
 		Context:&Context<'_>,
 	) -> Result<Self::Output, Error> {
 		Input.Counter.fetch_add(1, Ordering::SeqCst);
@@ -146,8 +150,11 @@ impl Domain for UpperDomain {
 		let mut Fp = Fingerprint::New();
 
 		Fp.Text(Self::ID);
+
 		Fp.Text(Self::VERSION);
+
 		Fp.Text(&Input.Upstream.Text);
+
 		Fp.Text(&Input.Upstream.Tag);
 
 		Ok(Fp)
@@ -155,6 +162,7 @@ impl Domain for UpperDomain {
 
 	fn Derive(
 		Input:&Self::Input,
+
 		Context:&Context<'_>,
 	) -> Result<Self::Output, Error> {
 		let Upstream = Context.Derive::<TextDomain>(&Input.Upstream)?;
@@ -187,6 +195,7 @@ impl Domain for LoopDomain {
 
 	fn Derive(
 		Input:&Self::Input,
+
 		Context:&Context<'_>,
 	) -> Result<Self::Output, Error> {
 		let Next = Context.Derive::<LoopDomain>(Input)?;
@@ -198,8 +207,11 @@ impl Domain for LoopDomain {
 fn input(Name:&str, Text:&str) -> TextInput {
 	TextInput {
 		Text:Text.to_string(),
+
 		Tag:"one".to_string(),
+
 		Out:Scratch::File::Fn("hosted-derivation", Name, "txt"),
+
 		Counter:Arc::new(AtomicUsize::new(0)),
 	}
 }
@@ -236,41 +248,60 @@ fn Fingerprint_Path_Folds_Raw_Bytes_And_Refuses_Missing_Files() {
 #[test]
 fn Memory_Cache_Reuses_Typed_Output_Findings_And_Key() {
 	let Machine = Machine::New();
+
 	let Input = input("memory", "abc");
 
 	let First = Machine.Derive::<TextDomain>(&Input).expect("first derive");
 
 	assert_eq!(First.Cache, Cache::Computed);
+
 	assert_eq!(First.Value, Value { Label:"ABC".to_string(), Count:3 });
+
 	assert!(First.Key.Is_Canonical());
+
 	assert_eq!(First.Key, First.Input);
+
 	assert_eq!(First.Findings.len(), 1);
+
 	assert_eq!(First.Certificate.Findings, First.Findings);
+
 	assert_eq!(First.Certificate.Key, First.Key);
+
 	assert_eq!(Input.Counter.load(Ordering::SeqCst), 1);
 
 	let Second = Machine.Derive::<TextDomain>(&Input).expect("cached derive");
 
 	assert_eq!(Second.Cache, Cache::Memory);
+
 	assert_eq!(Second.Value, First.Value);
+
 	assert_eq!(Second.Key, First.Key);
+
 	assert_eq!(Second.Findings, First.Findings);
+
 	assert_eq!(Input.Counter.load(Ordering::SeqCst), 1);
+
 	assert_eq!(Machine.Stats().Computed, 1);
+
 	assert_eq!(Machine.Stats().MemoryHits, 1);
 }
 
 #[test]
 fn Input_And_Version_Changes_Invalidate() {
 	let Machine = Machine::New();
+
 	let First = input("invalidate-a", "abc");
+
 	let Second = input("invalidate-b", "abcd");
 
 	let A = Machine.Derive::<TextDomain>(&First).expect("a");
+
 	let B = Machine.Derive::<TextDomain>(&Second).expect("b");
 
 	assert_ne!(A.Key, B.Key);
+
 	assert_ne!(A.Value, B.Value);
+
 	assert_eq!(Second.Counter.load(Ordering::SeqCst), 1);
 
 	let Other = Machine::With_Version("test-version/2");
@@ -283,12 +314,14 @@ fn Input_And_Version_Changes_Invalidate() {
 	let Recomputed = Other.Derive::<TextDomain>(&First).expect("recompute");
 
 	assert_eq!(Recomputed.Cache, Cache::Computed);
+
 	assert_eq!(First.Counter.load(Ordering::SeqCst), 2);
 }
 
 #[test]
 fn Nested_Derivation_Folds_Predecessor_Key() {
 	let Machine = Machine::New();
+
 	let Input = input("nested", "abc");
 
 	let Upper = Machine
@@ -296,11 +329,17 @@ fn Nested_Derivation_Folds_Predecessor_Key() {
 		.expect("upper");
 
 	assert_eq!(Upper.Value.Label, "ABC!");
+
 	assert_eq!(Upper.Dependencies.len(), 1);
+
 	assert_eq!(Upper.Dependencies[0].Domain, TextDomain::ID);
+
 	assert_ne!(Upper.Key, Upper.Input);
+
 	assert_eq!(Upper.Findings.len(), 1);
+
 	assert_eq!(Upper.Certificate.Dependencies, Upper.Dependencies);
+
 	assert_eq!(Input.Counter.load(Ordering::SeqCst), 1);
 
 	let Again = Machine
@@ -308,7 +347,9 @@ fn Nested_Derivation_Folds_Predecessor_Key() {
 		.expect("upper cached");
 
 	assert_eq!(Again.Cache, Cache::Memory);
+
 	assert_eq!(Again.Key, Upper.Key);
+
 	assert_eq!(Input.Counter.load(Ordering::SeqCst), 1);
 
 	let Changed = input("nested-changed", "abcd");
@@ -318,13 +359,16 @@ fn Nested_Derivation_Folds_Predecessor_Key() {
 		.expect("upper changed");
 
 	assert_ne!(Other.Key, Upper.Key);
+
 	assert_eq!(Other.Value.Label, "ABCD!");
 }
 
 #[test]
 fn Persistent_Store_Roundtrips_Typed_Output_Across_Machines() {
 	let CacheDir = Scratch::Dir::Fn("hosted-derivation", "cache");
+
 	let Store:Arc<dyn Store> = Arc::new(FileStore::New(CacheDir.clone()));
+
 	let Input = input("persistent", "abc");
 
 	let First = Machine::With_Store(Store.clone())
@@ -332,6 +376,7 @@ fn Persistent_Store_Roundtrips_Typed_Output_Across_Machines() {
 		.expect("first");
 
 	assert_eq!(First.Cache, Cache::Computed);
+
 	assert_eq!(Input.Counter.load(Ordering::SeqCst), 1);
 
 	let Second = Machine::With_Store(Store)
@@ -339,10 +384,15 @@ fn Persistent_Store_Roundtrips_Typed_Output_Across_Machines() {
 		.expect("second");
 
 	assert_eq!(Second.Cache, Cache::Persistent);
+
 	assert_eq!(Second.Value, First.Value);
+
 	assert_eq!(Second.Key, First.Key);
+
 	assert_eq!(Second.Findings, First.Findings);
+
 	assert_eq!(Second.Dependencies, First.Dependencies);
+
 	assert_eq!(Input.Counter.load(Ordering::SeqCst), 1);
 
 	Scratch::Clean::Fn(&CacheDir);
@@ -351,8 +401,11 @@ fn Persistent_Store_Roundtrips_Typed_Output_Across_Machines() {
 #[test]
 fn Corrupt_Record_Is_A_Miss() {
 	let CacheDir = Scratch::Dir::Fn("hosted-derivation", "corrupt-cache");
+
 	let Store:Arc<dyn Store> = Arc::new(FileStore::New(CacheDir.clone()));
+
 	let Input = input("corrupt", "abc");
+
 	let Base = Machine::New().Key_Of::<TextDomain>(&Input).expect("base key");
 
 	Store.Put(TextDomain::ID, &Base, b"not-json").expect("seed corrupt record");
@@ -362,7 +415,9 @@ fn Corrupt_Record_Is_A_Miss() {
 		.expect("recomputes");
 
 	assert_eq!(Outcome.Cache, Cache::Computed);
+
 	assert_eq!(Outcome.Value.Label, "ABC");
+
 	assert_eq!(Input.Counter.load(Ordering::SeqCst), 1);
 
 	Scratch::Clean::Fn(&CacheDir);
@@ -371,13 +426,17 @@ fn Corrupt_Record_Is_A_Miss() {
 #[test]
 fn Emit_Is_Write_If_Changed() {
 	let Machine = Machine::New();
+
 	let Input = input("emit", "abc");
 
 	let First = Machine.Emit::<TextDomain>(&Input).expect("first emit");
 
 	assert_eq!(First.Cache, Cache::Computed);
+
 	assert_eq!(First.Emitted.len(), 1);
+
 	assert!(First.Emitted[0].Changed);
+
 	assert_eq!(
 		std::fs::read_to_string(&Input.Out).expect("emitted file"),
 		"ABC"
@@ -386,9 +445,13 @@ fn Emit_Is_Write_If_Changed() {
 	let Second = Machine.Emit::<TextDomain>(&Input).expect("second emit");
 
 	assert_eq!(Second.Cache, Cache::Memory);
+
 	assert_eq!(Second.Emitted.len(), 1);
+
 	assert!(!Second.Emitted[0].Changed);
+
 	assert_eq!(Machine.Stats().Emitted, 2);
+
 	assert_eq!(Machine.Stats().Changed, 1);
 
 	Scratch::Clean::Fn(&Input.Out);
@@ -397,6 +460,7 @@ fn Emit_Is_Write_If_Changed() {
 #[test]
 fn Check_Reports_Stale_Artifacts_Without_Writing() {
 	let Machine = Machine::New();
+
 	let Input = input("check", "abc");
 
 	let _ = std::fs::remove_file(&Input.Out);
@@ -404,10 +468,15 @@ fn Check_Reports_Stale_Artifacts_Without_Writing() {
 	let Missing = Machine.Check::<TextDomain>(&Input).expect("check missing");
 
 	assert_eq!(Missing.len(), 1);
+
 	assert!(Missing[0].Changed);
+
 	assert_eq!(Missing[0].Path, Input.Out);
+
 	assert!(!Input.Out.exists());
+
 	assert_eq!(Machine.Stats().Emitted, 0);
+
 	assert_eq!(Machine.Stats().Changed, 0);
 
 	Machine.Emit::<TextDomain>(&Input).expect("emit");
@@ -415,8 +484,11 @@ fn Check_Reports_Stale_Artifacts_Without_Writing() {
 	let Clean = Machine.Check::<TextDomain>(&Input).expect("check clean");
 
 	assert_eq!(Clean.len(), 1);
+
 	assert!(!Clean[0].Changed);
+
 	assert_eq!(Machine.Stats().Emitted, 1);
+
 	assert_eq!(Machine.Stats().Changed, 1);
 
 	std::fs::write(&Input.Out, "stale").expect("write stale bytes");
@@ -424,12 +496,16 @@ fn Check_Reports_Stale_Artifacts_Without_Writing() {
 	let Stale = Machine.Check::<TextDomain>(&Input).expect("check stale");
 
 	assert_eq!(Stale.len(), 1);
+
 	assert!(Stale[0].Changed);
+
 	assert_eq!(
 		std::fs::read_to_string(&Input.Out).expect("stale file kept"),
 		"stale"
 	);
+
 	assert_eq!(Machine.Stats().Emitted, 1);
+
 	assert_eq!(Machine.Stats().Changed, 1);
 
 	Scratch::Clean::Fn(&Input.Out);
@@ -476,12 +552,15 @@ fn Prelude_Runs_Before_Every_Derivation_Attempt() {
 
 	let Machine =
 		Machine::With_Prelude(Arc::new(Recorder { Calls:Calls.clone() }));
+
 	let Input = input("prelude", "abc");
 
 	let First = Machine.Derive::<TextDomain>(&Input).expect("first");
+
 	let Second = Machine.Derive::<TextDomain>(&Input).expect("cached");
 
 	assert_eq!(First.Cache, Cache::Computed);
+
 	assert_eq!(Second.Cache, Cache::Memory);
 
 	let Seen =
@@ -501,6 +580,7 @@ fn Prelude_Error_Aborts_Before_Compute() {
 		Machine::With_Prelude(Arc::new(Refusing)).Derive::<TextDomain>(&Input);
 
 	assert!(Outcome.is_err());
+
 	assert_eq!(Input.Counter.load(Ordering::SeqCst), 0);
 }
 
@@ -554,7 +634,9 @@ impl Domain for CachedDomain {
 
 		let Policy = Policy {
 			Mode:Input.Mode,
+
 			Root:Some(Input.Cache.clone()),
+
 			Workers:4,
 		};
 
@@ -569,6 +651,7 @@ impl Domain for CachedDomain {
 
 	fn Derive(
 		Input:&Self::Input,
+
 		_Context:&Context<'_>,
 	) -> Result<Self::Output, Error> {
 		Input.Counter.fetch_add(1, Ordering::SeqCst);
@@ -581,11 +664,14 @@ fn raw_fingerprint(Input:&CachedInput) -> Fingerprint {
 	let mut Fp = Fingerprint::New();
 
 	Fp.Text(CachedDomain::ID);
+
 	Fp.Text(CachedDomain::VERSION);
+
 	Fp.Text(&Input.Descriptor);
 
 	for (Label, Path) in &Input.Files {
 		Fp.Text(Label);
+
 		Fp.Path(Path).expect("raw path");
 	}
 
@@ -661,6 +747,7 @@ fn Incremental_Fingerprint_Matches_Raw_Key_And_Machine_Version() {
 	.expect("outside fingerprint");
 
 	assert_eq!(Outside.As_Bytes(), Expected.As_Bytes());
+
 	assert!(Outside.Precomputed_Key().is_none());
 
 	let Machine = Machine::New();
@@ -672,6 +759,7 @@ fn Incremental_Fingerprint_Matches_Raw_Key_And_Machine_Version() {
 	let Derived = Machine.Derive::<CachedDomain>(&Input).expect("derive");
 
 	assert_eq!(Derived.Key, First);
+
 	assert_eq!(Input.Counter.load(Ordering::SeqCst), 1);
 
 	// A persistent base-key record was written for the first call.
@@ -705,6 +793,7 @@ fn Incremental_Fingerprint_Matches_Raw_Key_And_Machine_Version() {
 	let Other_Key = Other.Key_Of::<CachedDomain>(&Input).expect("other key");
 
 	assert_eq!(Other_Key, manual_key("test-version/2", &Input));
+
 	assert_ne!(Other_Key, First);
 
 	Incremental::Clear(&Cache);
@@ -761,6 +850,7 @@ fn Incremental_Fingerprint_Invalidates_On_Content_Mtime_And_Size() {
 	let K1 = Machine.Key_Of::<CachedDomain>(&Input).expect("k1");
 
 	assert_ne!(K1, K0, "same-size rewrite with restored mtime must invalidate");
+
 	assert_eq!(K1, manual_key(Hosted::Derivation::MachineVersion, &Input));
 
 	// Size change invalidates.
@@ -769,6 +859,7 @@ fn Incremental_Fingerprint_Invalidates_On_Content_Mtime_And_Size() {
 	let K2 = Machine.Key_Of::<CachedDomain>(&Input).expect("k2");
 
 	assert_ne!(K2, K1);
+
 	assert_eq!(K2, manual_key(Hosted::Derivation::MachineVersion, &Input));
 
 	// Restoring the original bytes restores the original key.
@@ -805,10 +896,12 @@ fn Incremental_Digest_Cache_Parity_And_Invalidation() {
 		Incremental::File_Digest_With(&Policy, &File).expect("digest"),
 		Expected
 	);
+
 	assert_eq!(
 		Incremental::File_Digest_With(&Policy::Off(), &File).expect("raw"),
 		Expected
 	);
+
 	assert_eq!(Incremental::File_Digest(&File).expect("env digest"), Expected);
 
 	Incremental::Flush();
@@ -836,6 +929,7 @@ fn Incremental_Digest_Cache_Parity_And_Invalidation() {
 		Incremental::File_Digest_With(&Policy, &File).expect("changed");
 
 	assert_eq!(Changed, (Hosted::Digest::Bytes::Fn(b"world"), 5));
+
 	assert_ne!(Changed.0, Expected.0);
 
 	let Verified = Incremental::File_Digest_With(
@@ -881,6 +975,7 @@ fn Incremental_Parallel_Map_Is_Ordered_Bounded_And_Cancellable() {
 		Parallel_Map(&Items, 8, |Index, Value| (Index, *Value * 3));
 
 	assert_eq!(One, Many);
+
 	assert_eq!(Many.len(), Items.len());
 
 	let Active = AtomicUsize::new(0);
@@ -930,6 +1025,7 @@ fn Incremental_Parallel_Map_Is_Ordered_Bounded_And_Cancellable() {
 	);
 
 	assert!(matches!(Cancelled_Result, Map_Outcome::Cancelled));
+
 	assert_eq!(Calls.load(Ordering::SeqCst), 0);
 }
 
@@ -954,6 +1050,7 @@ fn Incremental_Walk_Files_Is_Deterministic() {
 	let Many = Walk_Files(&[Dir.clone()], true, 8);
 
 	assert_eq!(One, Many);
+
 	assert_eq!(One.len(), 3);
 
 	let mut Expected = vec![

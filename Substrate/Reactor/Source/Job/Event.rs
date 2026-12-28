@@ -42,9 +42,13 @@ pub enum Event<K, E = ()> {
 	/// A flight settled with its final record kind, cause and optional error.
 	Settled {
 		key:K,
+
 		op:RequestKey,
+
 		kind:RecordKind,
+
 		cause:RecordCause,
+
 		error:Option<E>,
 	},
 

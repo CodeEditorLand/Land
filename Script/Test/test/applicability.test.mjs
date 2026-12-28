@@ -42,18 +42,17 @@ const FIXTURE_SHA256 =
 	"896241a4368d367c9d3cfafb1eb8ab974062fbb76e5352d7a3e45a806da029de";
 
 const MODULE = Object.freeze({
-	gallery:
-		"vs/platform/extensionManagement/test/common/extensionGalleryService.test",
-	codex: "vs/platform/agentHost/test/node/codex/codexSkuTelemetry.test",
-	copilot: "vs/platform/agentHost/test/node/copilotAgent.test",
 	agentHostTelemetry:
 		"vs/platform/agentHost/test/node/agentHostTelemetryService.test",
-	missionControl: "vs/platform/agentHost/test/node/missionControlHost.test",
-	ssh: "vs/platform/agentHost/test/node/sshRemoteAgentHostService.test",
+	codex: "vs/platform/agentHost/test/node/codex/codexSkuTelemetry.test",
+	copilot: "vs/platform/agentHost/test/node/copilotAgent.test",
 	devContainer:
 		"vs/platform/agentHost/test/node/devContainerAgentHostService.test",
-	encoding:
-		"vs/workbench/services/textfile/test/node/encoding/encoding.test",
+	encoding: "vs/workbench/services/textfile/test/node/encoding/encoding.test",
+	gallery:
+		"vs/platform/extensionManagement/test/common/extensionGalleryService.test",
+	missionControl: "vs/platform/agentHost/test/node/missionControlHost.test",
+	ssh: "vs/platform/agentHost/test/node/sshRemoteAgentHostService.test",
 });
 
 const EXCLUDED_MODULES = Object.freeze([
@@ -89,7 +88,7 @@ function moduleRecord(overrides = {}) {
 }
 
 function testFailure(title, message = `assertion failed: ${title}`) {
-	return { type: "test", title, message };
+	return { message, title, type: "test" };
 }
 
 function syntheticRule(overrides = {}) {
@@ -186,7 +185,11 @@ test("land.json declares the audited rules with exact per-module counts", () => 
 	}
 
 	for (const excluded of EXCLUDED_MODULES) {
-		assert.equal(byModule.has(excluded), false, `must not carry a rule: ${excluded}`);
+		assert.equal(
+			byModule.has(excluded),
+			false,
+			`must not carry a rule: ${excluded}`,
+		);
 	}
 
 	const rules = normalizeApplicabilityRules(profile);
@@ -206,21 +209,31 @@ test("land.json declares the audited rules with exact per-module counts", () => 
 		"telemetry-copilot-sku-appender-capture",
 		"telemetry-collector-appender-timeout",
 	]) {
-		assert.match(byID.get(id).reason, /^telemetry\.transport=mountain-ipc/, id);
+		assert.match(
+			byID.get(id).reason,
+			/^telemetry\.transport=mountain-ipc/,
+			id,
+		);
 	}
 
-	assert.deepEqual(byID.get("brand-mission-control-host-application-names").requires, {
-		brandProfile: ["land-branded"],
-	});
+	assert.deepEqual(
+		byID.get("brand-mission-control-host-application-names").requires,
+		{
+			brandProfile: ["land-branded"],
+		},
+	);
 	assert.deepEqual(byID.get("brand-ssh-remote-cli-data-folder").requires, {
 		brandProfile: ["land-branded"],
 	});
 	assert.deepEqual(byID.get("devcontainer-cli-unavailable").requires, {
 		capabilities: { devContainerCli: false },
 	});
-	assert.deepEqual(byID.get("encoding-detectbom-utf8-upstream-fixture").requires, {
-		fixture: { path: FIXTURE_REL, sha256: FIXTURE_SHA256 },
-	});
+	assert.deepEqual(
+		byID.get("encoding-detectbom-utf8-upstream-fixture").requires,
+		{
+			fixture: { path: FIXTURE_REL, sha256: FIXTURE_SHA256 },
+		},
+	);
 	assert.deepEqual(
 		byID.get("devcontainer-cli-unavailable").patterns.map((p) => p.source),
 		[
@@ -312,7 +325,8 @@ test(
 		assert.ok(
 			strictFocused.issues.some(
 				(issue) =>
-					issue.kind === "missing-module" && issue.module === MODULE.codex,
+					issue.kind === "missing-module" &&
+					issue.module === MODULE.codex,
 			),
 		);
 
@@ -357,16 +371,19 @@ test(
 		assert.equal(validation.ok, false);
 		assert.equal(validation.issues.length, 1);
 		assert.equal(validation.issues[0].kind, "missing-title");
-		assert.equal(validation.issues[0].ruleID, "gallery-transport-mountain-ipc");
+		assert.equal(
+			validation.issues[0].ruleID,
+			"gallery-transport-mountain-ipc",
+		);
 		assert.equal(validation.issues[0].title, `${originalTitle} (typo)`);
 		assert.equal(validation.counts.matchedTests, 86);
 
 		// The typo is inert at runtime: it warns and leaves the real failure alone.
 		const overlay = applyApplicability(report.modules, {
-			profile: typoProfile,
-			variant: report.variant,
-			repoRoot: REPO_ROOT,
 			outDir: report.target?.out,
+			profile: typoProfile,
+			repoRoot: REPO_ROOT,
+			variant: report.variant,
 		});
 		const gallery = moduleByID(overlay.modules, MODULE.gallery);
 
@@ -379,7 +396,10 @@ test(
 		assert.equal(gallery.notApplicableTests, 50);
 		assert.equal(overlay.warnings.length, 1);
 		assert.match(overlay.warnings[0], /gallery-transport-mountain-ipc/);
-		assert.match(overlay.warnings[0], /1 of 51 declared title\(s\)\/pattern\(s\) matched no failed test/);
+		assert.match(
+			overlay.warnings[0],
+			/1 of 51 declared title\(s\)\/pattern\(s\) matched no failed test/,
+		);
 		assert.match(overlay.warnings[0], /mask nothing/);
 
 		// A regex that matches nothing is reported the same way.
@@ -408,11 +428,11 @@ test(
 		const overlapProfile = structuredClone(profile);
 
 		overlapProfile.rules.push({
+			class: "intentional-variant",
+			evidence: "overlap probe",
 			id: "duplicate-gallery-claim",
 			module: MODULE.gallery,
-			class: "intentional-variant",
 			reason: "overlap probe",
-			evidence: "overlap probe",
 			titles: [originalTitle],
 		});
 
@@ -439,9 +459,9 @@ test(
 		const report = loadReport(FULL2_PATH);
 		const originalModules = structuredClone(report.modules);
 		const overlay = applyApplicability(report.modules, {
-			variant: report.variant,
-			repoRoot: REPO_ROOT,
 			outDir: report.target?.out,
+			repoRoot: REPO_ROOT,
+			variant: report.variant,
 		});
 
 		assert.equal(overlay.matched.length, 87);
@@ -457,12 +477,18 @@ test(
 		assert.equal(gallery.notApplicableTests, 51);
 		assert.equal(gallery.notApplicableFailures.length, 51);
 		assert.equal(gallery.notApplicableFailures[0].type, "test");
-		assert.equal(gallery.notApplicableFailures[0].applicability, "not_applicable");
+		assert.equal(
+			gallery.notApplicableFailures[0].applicability,
+			"not_applicable",
+		);
 		assert.equal(
 			gallery.notApplicableFailures[0].ruleID,
 			"gallery-transport-mountain-ipc",
 		);
-		assert.equal(gallery.notApplicableFailures[0].class, "intentional-variant");
+		assert.equal(
+			gallery.notApplicableFailures[0].class,
+			"intentional-variant",
+		);
 		assert.match(
 			gallery.notApplicableFailures[0].reason,
 			/^gallery\.transport=mountain-ipc/,
@@ -470,7 +496,9 @@ test(
 		assert.ok(gallery.notApplicableFailures[0].evidence.length > 0);
 		assert.equal(typeof gallery.notApplicableFailures[0].message, "string");
 		assert.deepEqual(
-			gallery.notApplicableFailures.map((failure) => failure.title).sort(),
+			gallery.notApplicableFailures
+				.map((failure) => failure.title)
+				.sort(),
 			originalModules
 				.find((record) => record.module === MODULE.gallery)
 				.failures.map((failure) => failure.title)
@@ -478,12 +506,60 @@ test(
 		);
 
 		const expected = new Map([
-			[MODULE.codex, { passed: 1, pending: 0, skipped: 23, klass: "intentional-variant" }],
-			[MODULE.copilot, { passed: 1249, pending: 0, skipped: 2, klass: "intentional-variant" }],
-			[MODULE.agentHostTelemetry, { passed: 12, pending: 0, skipped: 1, klass: "intentional-variant" }],
-			[MODULE.missionControl, { passed: 43, pending: 0, skipped: 2, klass: "intentional-branding" }],
-			[MODULE.ssh, { passed: 117, pending: 1, skipped: 1, klass: "intentional-branding" }],
-			[MODULE.devContainer, { passed: 106, pending: 5, skipped: 6, klass: "environment-prerequisite" }],
+			[
+				MODULE.codex,
+				{
+					klass: "intentional-variant",
+					passed: 1,
+					pending: 0,
+					skipped: 23,
+				},
+			],
+			[
+				MODULE.copilot,
+				{
+					klass: "intentional-variant",
+					passed: 1249,
+					pending: 0,
+					skipped: 2,
+				},
+			],
+			[
+				MODULE.agentHostTelemetry,
+				{
+					klass: "intentional-variant",
+					passed: 12,
+					pending: 0,
+					skipped: 1,
+				},
+			],
+			[
+				MODULE.missionControl,
+				{
+					klass: "intentional-branding",
+					passed: 43,
+					pending: 0,
+					skipped: 2,
+				},
+			],
+			[
+				MODULE.ssh,
+				{
+					klass: "intentional-branding",
+					passed: 117,
+					pending: 1,
+					skipped: 1,
+				},
+			],
+			[
+				MODULE.devContainer,
+				{
+					klass: "environment-prerequisite",
+					passed: 106,
+					pending: 5,
+					skipped: 6,
+				},
+			],
 		]);
 
 		for (const [moduleID, want] of expected) {
@@ -495,7 +571,11 @@ test(
 			assert.equal(record.failed, 0, moduleID);
 			assert.deepEqual(record.failures, [], moduleID);
 			assert.equal(record.notApplicableTests, want.skipped, moduleID);
-			assert.equal(record.notApplicableFailures.length, want.skipped, moduleID);
+			assert.equal(
+				record.notApplicableFailures.length,
+				want.skipped,
+				moduleID,
+			);
 			assert.ok(
 				record.notApplicableFailures.every(
 					(failure) =>
@@ -528,27 +608,38 @@ test(
 		assert.equal(encoding.failures.length, 9);
 		assert.equal(encoding.notApplicableTests, 1);
 		assert.equal(encoding.notApplicableFailures.length, 1);
-		assert.equal(encoding.notApplicableFailures[0].title, "Encoding detectBOM UTF-8");
+		assert.equal(
+			encoding.notApplicableFailures[0].title,
+			"Encoding detectBOM UTF-8",
+		);
 		assert.equal(
 			encoding.notApplicableFailures[0].class,
 			"known-upstream-defect",
 		);
-		assert.equal(encoding.notApplicableFailures[0].ruleID, "encoding-detectbom-utf8-upstream-fixture");
+		assert.equal(
+			encoding.notApplicableFailures[0].ruleID,
+			"encoding-detectbom-utf8-upstream-fixture",
+		);
 		assert.ok(
 			encoding.notApplicableFailures[0].evidence.includes(FIXTURE_SHA256),
 		);
 		assert.ok(
-			!encoding.failures.some((failure) => failure.title === "Encoding detectBOM UTF-8"),
+			!encoding.failures.some(
+				(failure) => failure.title === "Encoding detectBOM UTF-8",
+			),
 		);
 		assert.ok(
 			encoding.failures.some(
-				(failure) => failure.title === "Encoding autoGuessEncoding (ShiftJIS)",
+				(failure) =>
+					failure.title === "Encoding autoGuessEncoding (ShiftJIS)",
 			),
 		);
 		assert.deepEqual(
 			encoding.failures.map((failure) => failure.title).sort(),
 			encodingOriginal.failures
-				.filter((failure) => failure.title !== "Encoding detectBOM UTF-8")
+				.filter(
+					(failure) => failure.title !== "Encoding detectBOM UTF-8",
+				)
 				.map((failure) => failure.title)
 				.sort(),
 		);
@@ -556,8 +647,12 @@ test(
 		// Excluded modules (real bugs, runner cwd, timeouts/flakes, agentService)
 		// are untouched by reference, including their failures and states.
 		for (const moduleID of EXCLUDED_MODULES) {
-			const original = report.modules.find((record) => record.module === moduleID);
-			const before = originalModules.find((record) => record.module === moduleID);
+			const original = report.modules.find(
+				(record) => record.module === moduleID,
+			);
+			const before = originalModules.find(
+				(record) => record.module === moduleID,
+			);
 			const after = moduleByID(overlay.modules, moduleID);
 
 			assert.ok(original, moduleID);
@@ -570,25 +665,37 @@ test(
 			assert.equal(after.notApplicableFailures, undefined, moduleID);
 		}
 
-		assert.equal(moduleByID(overlay.modules, EXCLUDED_MODULES[0]).failed, 2);
-		assert.equal(moduleByID(overlay.modules, EXCLUDED_MODULES[1]).failed, 5);
-		assert.equal(moduleByID(overlay.modules, EXCLUDED_MODULES[2]).failed, 10);
-		assert.equal(moduleByID(overlay.modules, EXCLUDED_MODULES[3]).failed, 1);
+		assert.equal(
+			moduleByID(overlay.modules, EXCLUDED_MODULES[0]).failed,
+			2,
+		);
+		assert.equal(
+			moduleByID(overlay.modules, EXCLUDED_MODULES[1]).failed,
+			5,
+		);
+		assert.equal(
+			moduleByID(overlay.modules, EXCLUDED_MODULES[2]).failed,
+			10,
+		);
+		assert.equal(
+			moduleByID(overlay.modules, EXCLUDED_MODULES[3]).failed,
+			1,
+		);
 
 		assert.deepEqual(overlay.totalsPatch, {
 			failed: 39,
 			failedModules: 10,
-			passedModules: 1295,
 			notApplicableTests: 87,
+			passedModules: 1295,
 		});
 
 		// The documented finalize sequence produces the same totals and keeps
 		// unrelated report errors/ok untouched.
 		const finalReport = loadReport(FULL2_PATH);
 		const finalOverlay = finalizeWithOverlay(finalReport, {
-			variant: finalReport.variant,
-			repoRoot: REPO_ROOT,
 			outDir: finalReport.target?.out,
+			repoRoot: REPO_ROOT,
+			variant: finalReport.variant,
 		});
 
 		assert.equal(finalOverlay.matched.length, 87);
@@ -612,9 +719,9 @@ test(
 	() => {
 		const focused = loadReport(FOCUSED_PATH);
 		const focusedOverlay = applyApplicability(focused.modules, {
-			variant: focused.variant,
-			repoRoot: REPO_ROOT,
 			outDir: focused.target?.out,
+			repoRoot: REPO_ROOT,
+			variant: focused.variant,
 		});
 
 		assert.equal(focusedOverlay.matched.length, 52);
@@ -633,7 +740,9 @@ test(
 		assert.equal(encoding.failures.length, 16);
 		assert.equal(encoding.notApplicableTests, 1);
 		assert.ok(
-			!encoding.failures.some((failure) => failure.title === "Encoding detectBOM UTF-8"),
+			!encoding.failures.some(
+				(failure) => failure.title === "Encoding detectBOM UTF-8",
+			),
 		);
 		assert.ok(
 			encoding.failures.some((failure) =>
@@ -643,21 +752,30 @@ test(
 		assert.deepEqual(focusedOverlay.totalsPatch, {
 			failed: 16,
 			failedModules: 1,
-			passedModules: 6,
 			notApplicableTests: 52,
+			passedModules: 6,
 		});
 
 		// The tunnel load error and host-inapplicable perf module stay untouched.
 		assert.strictEqual(
-			moduleByID(focusedOverlay.modules, "vs/platform/agentHost/test/node/tunnelAgentHostService.test"),
+			moduleByID(
+				focusedOverlay.modules,
+				"vs/platform/agentHost/test/node/tunnelAgentHostService.test",
+			),
 			focused.modules.find(
-				(record) => record.module === "vs/platform/agentHost/test/node/tunnelAgentHostService.test",
+				(record) =>
+					record.module ===
+					"vs/platform/agentHost/test/node/tunnelAgentHostService.test",
 			),
 		);
 		assert.strictEqual(
-			moduleByID(focusedOverlay.modules, "vs/base/test/common/filters.perf.test"),
+			moduleByID(
+				focusedOverlay.modules,
+				"vs/base/test/common/filters.perf.test",
+			),
 			focused.modules.find(
-				(record) => record.module === "vs/base/test/common/filters.perf.test",
+				(record) =>
+					record.module === "vs/base/test/common/filters.perf.test",
 			),
 		);
 
@@ -665,14 +783,17 @@ test(
 		// left: it becomes passed with all 70 passes preserved.
 		const jschardet = loadReport(JSCHARDET_PATH);
 		const jschardetOverlay = finalizeWithOverlay(jschardet, {
-			variant: jschardet.variant,
-			repoRoot: REPO_ROOT,
 			outDir: jschardet.target?.out,
+			repoRoot: REPO_ROOT,
+			variant: jschardet.variant,
 		});
 		const recovered = moduleByID(jschardet.modules, MODULE.encoding);
 
 		assert.equal(jschardetOverlay.matched.length, 1);
-		assert.equal(jschardetOverlay.matched[0].ruleID, "encoding-detectbom-utf8-upstream-fixture");
+		assert.equal(
+			jschardetOverlay.matched[0].ruleID,
+			"encoding-detectbom-utf8-upstream-fixture",
+		);
 		assert.deepEqual(jschardetOverlay.warnings, []);
 		assert.equal(recovered.state, "passed");
 		assert.equal(recovered.passed, 70);
@@ -684,8 +805,8 @@ test(
 		assert.deepEqual(jschardetOverlay.totalsPatch, {
 			failed: 0,
 			failedModules: 0,
-			passedModules: 3,
 			notApplicableTests: 1,
+			passedModules: 3,
 		});
 		assert.equal(jschardet.totals.failed, 0);
 		assert.equal(jschardet.totals.failedModules, 0);
@@ -696,7 +817,10 @@ test(
 		assert.equal(jschardet.ok, false);
 		// The missing colorRegistryExport module is untouched.
 		assert.equal(
-			moduleByID(jschardet.modules, "vs/workbench/contrib/colorTheme/common/colorRegistryExport.test").state,
+			moduleByID(
+				jschardet.modules,
+				"vs/workbench/contrib/colorTheme/common/colorRegistryExport.test",
+			).state,
 			"missing",
 		);
 
@@ -706,9 +830,9 @@ test(
 			structuredClone(moduleByID(full2.modules, MODULE.gallery)),
 		]);
 		const galleryOverlay = finalizeWithOverlay(galleryOnly, {
-			variant: full2.variant,
-			repoRoot: REPO_ROOT,
 			outDir: full2.target?.out,
+			repoRoot: REPO_ROOT,
+			variant: full2.variant,
 		});
 
 		assert.equal(galleryOverlay.matched.length, 51);
@@ -728,9 +852,9 @@ test(
 	() => {
 		const report = loadReport(FULL2_PATH);
 		const baseContext = {
-			variant: report.variant,
-			repoRoot: REPO_ROOT,
 			outDir: report.target?.out,
+			repoRoot: REPO_ROOT,
+			variant: report.variant,
 		};
 
 		// Default brand profile is land-branded: all 87 declarations apply.
@@ -743,14 +867,19 @@ test(
 			...baseContext,
 			brandProfile: "upstream",
 		});
-		const upstreamMissionControl = moduleByID(upstream.modules, MODULE.missionControl);
+		const upstreamMissionControl = moduleByID(
+			upstream.modules,
+			MODULE.missionControl,
+		);
 		const upstreamSsh = moduleByID(upstream.modules, MODULE.ssh);
 
 		assert.equal(upstream.matched.length, 84);
 		assert.deepEqual(upstream.warnings, []);
 		assert.strictEqual(
 			upstreamMissionControl,
-			report.modules.find((record) => record.module === MODULE.missionControl),
+			report.modules.find(
+				(record) => record.module === MODULE.missionControl,
+			),
 		);
 		assert.strictEqual(
 			upstreamSsh,
@@ -760,12 +889,15 @@ test(
 		assert.equal(upstreamMissionControl.failed, 2);
 		assert.equal(upstreamSsh.state, "failed");
 		assert.equal(upstreamSsh.failed, 1);
-		assert.equal(moduleByID(upstream.modules, MODULE.gallery).state, "passed");
+		assert.equal(
+			moduleByID(upstream.modules, MODULE.gallery).state,
+			"passed",
+		);
 		assert.deepEqual(upstream.totalsPatch, {
 			failed: 42,
 			failedModules: 12,
-			passedModules: 1293,
 			notApplicableTests: 84,
+			passedModules: 1293,
 		});
 
 		// LAND_BRAND_PROFILE also selects the brand profile.
@@ -787,19 +919,27 @@ test(
 		assert.deepEqual(withCLI.warnings, []);
 		assert.strictEqual(
 			devContainer,
-			report.modules.find((record) => record.module === MODULE.devContainer),
+			report.modules.find(
+				(record) => record.module === MODULE.devContainer,
+			),
 		);
 		assert.equal(devContainer.state, "failed");
 		assert.equal(devContainer.failed, 6);
 		assert.equal(devContainer.passed, 106);
 		assert.equal(devContainer.pending, 5);
-		assert.equal(moduleByID(withCLI.modules, MODULE.gallery).state, "passed");
-		assert.equal(moduleByID(withCLI.modules, MODULE.encoding).notApplicableTests, 1);
+		assert.equal(
+			moduleByID(withCLI.modules, MODULE.gallery).state,
+			"passed",
+		);
+		assert.equal(
+			moduleByID(withCLI.modules, MODULE.encoding).notApplicableTests,
+			1,
+		);
 		assert.deepEqual(withCLI.totalsPatch, {
 			failed: 45,
 			failedModules: 11,
-			passedModules: 1294,
 			notApplicableTests: 81,
+			passedModules: 1294,
 		});
 
 		// A different fixture digest: the detectBOM failure stays among encoding's 10.
@@ -819,7 +959,9 @@ test(
 		assert.equal(encoding.failed, 10);
 		assert.equal(encoding.passed, 52);
 		assert.ok(
-			encoding.failures.some((failure) => failure.title === "Encoding detectBOM UTF-8"),
+			encoding.failures.some(
+				(failure) => failure.title === "Encoding detectBOM UTF-8",
+			),
 		);
 		assert.deepEqual(withOtherFixture.totalsPatch, {
 			failed: 40,
@@ -828,21 +970,21 @@ test(
 			// the original 17 failed modules drop by 7 to 10 and the original
 			// 1288 passed modules rise by 7 to 1295.
 			failedModules: 10,
-			passedModules: 1295,
 			notApplicableTests: 86,
+			passedModules: 1295,
 		});
 	},
 );
 
 test("matched failures are removed while unknown failures and passes are preserved", () => {
 	const record = moduleRecord({
-		passed: 5,
 		failed: 3,
 		failures: [
 			testFailure("declared one"),
 			testFailure("undeclared unknown failure"),
 			testFailure("declared two"),
 		],
+		passed: 5,
 	});
 	const overlay = applyApplicability([record], { rules: [syntheticRule()] });
 	const classified = overlay.modules[0];
@@ -855,28 +997,39 @@ test("matched failures are removed while unknown failures and passes are preserv
 	assert.equal(overlay.matched[0].module, "vs/test/sample.test");
 	assert.equal(overlay.matched[0].ruleID, "synthetic-rule");
 	assert.equal(overlay.matched[0].class, "intentional-variant");
-	assert.equal(overlay.matched[0].reason, "synthetic reason: upstream assertion does not apply");
+	assert.equal(
+		overlay.matched[0].reason,
+		"synthetic reason: upstream assertion does not apply",
+	);
 	assert.equal(overlay.matched[0].evidence, "synthetic evidence");
 	assert.match(overlay.matched[0].message, /declared one/);
 	assert.equal(classified.state, "failed");
 	assert.equal(classified.passed, 5);
 	assert.equal(classified.failed, 1);
 	assert.equal(classified.pending, 0);
-	assert.deepEqual(classified.failures, [testFailure("undeclared unknown failure")]);
+	assert.deepEqual(classified.failures, [
+		testFailure("undeclared unknown failure"),
+	]);
 	assert.strictEqual(classified.failures[0], record.failures[1]);
 	assert.equal(classified.notApplicableTests, 2);
 	assert.equal(classified.notApplicableFailures.length, 2);
-	assert.equal(classified.notApplicableFailures[0].applicability, "not_applicable");
+	assert.equal(
+		classified.notApplicableFailures[0].applicability,
+		"not_applicable",
+	);
 	assert.equal(classified.notApplicableFailures[0].ruleID, "synthetic-rule");
-	assert.equal(classified.notApplicableFailures[0].message, "assertion failed: declared one");
+	assert.equal(
+		classified.notApplicableFailures[0].message,
+		"assertion failed: declared one",
+	);
 	assert.deepEqual(overlay.totalsPatch, { failed: 1, notApplicableTests: 2 });
 	assert.deepEqual(overlay.warnings, []);
 
 	// A module with remaining passes becomes passed; passes are never changed.
 	const passingRecord = moduleRecord({
-		passed: 7,
 		failed: 2,
 		failures: [testFailure("declared one"), testFailure("declared two")],
+		passed: 7,
 	});
 	const passingOverlay = applyApplicability([passingRecord], {
 		rules: [syntheticRule()],
@@ -892,18 +1045,18 @@ test("matched failures are removed while unknown failures and passes are preserv
 	assert.deepEqual(passingOverlay.totalsPatch, {
 		failed: 0,
 		failedModules: 0,
-		passedModules: 1,
 		notApplicableTests: 2,
+		passedModules: 1,
 	});
 
 	// A title declared by a rule that only passed is never reclassified: the
 	// rule warns and the passing module is returned unchanged.
 	const alreadyPassing = moduleRecord({
-		module: "vs/test/sample.test",
-		state: "passed",
-		passed: 3,
 		failed: 0,
 		failures: [],
+		module: "vs/test/sample.test",
+		passed: 3,
+		state: "passed",
 	});
 	const passingRuleOverlay = applyApplicability([alreadyPassing], {
 		rules: [syntheticRule({ titles: ["declared one"] })],
@@ -921,13 +1074,17 @@ test("matched failures are removed while unknown failures and passes are preserv
 
 test("only failed tests of type test are eligible; hooks, timeouts and load errors are never masked", () => {
 	const record = moduleRecord({
-		passed: 2,
 		failed: 3,
 		failures: [
-			{ type: "hook", title: "declared one", message: "hook failed" },
+			{ message: "hook failed", title: "declared one", type: "hook" },
 			testFailure("declared two"),
-			{ type: "timeout", title: "declared one", message: "watchdog timeout" },
+			{
+				message: "watchdog timeout",
+				title: "declared one",
+				type: "timeout",
+			},
 		],
+		passed: 2,
 	});
 	const overlay = applyApplicability([record], {
 		rules: [syntheticRule()],
@@ -945,16 +1102,19 @@ test("only failed tests of type test are eligible; hooks, timeouts and load erro
 	// "declared one" only appears as hook/timeout failures, so its declaration
 	// is unmatched and warns rather than masking them.
 	assert.equal(overlay.warnings.length, 1);
-	assert.match(overlay.warnings[0], /1 of 2 declared title\(s\)\/pattern\(s\) matched no failed test/);
+	assert.match(
+		overlay.warnings[0],
+		/1 of 2 declared title\(s\)\/pattern\(s\) matched no failed test/,
+	);
 
 	// Load/missing/error modules without test failures stay untouched.
 	for (const state of ["error", "missing", "empty"]) {
 		const untouched = moduleRecord({
-			state,
 			failed: 0,
 			failures: [
-				{ type: "load", title: "declared one", message: "cannot load" },
+				{ message: "cannot load", title: "declared one", type: "load" },
 			],
+			state,
 		});
 		const result = applyApplicability([untouched], {
 			rules: [syntheticRule({ titles: ["declared one"] })],
@@ -968,10 +1128,10 @@ test("only failed tests of type test are eligible; hooks, timeouts and load erro
 
 test("a module with only matched failures becomes not_applicable with a precise reason", () => {
 	const onlySkips = moduleRecord({
-		passed: 0,
-		pending: 0,
 		failed: 2,
 		failures: [testFailure("declared one"), testFailure("declared two")],
+		passed: 0,
+		pending: 0,
 	});
 	const overlay = applyApplicability([onlySkips], {
 		rules: [syntheticRule()],
@@ -1014,10 +1174,10 @@ test("a module with only matched failures becomes not_applicable with a precise 
 	// A failed module that still has pending tests keeps pending, not
 	// not_applicable, while the matched failure is removed.
 	const withPending = moduleRecord({
-		passed: 0,
-		pending: 2,
 		failed: 1,
 		failures: [testFailure("declared one")],
+		passed: 0,
+		pending: 2,
 	});
 	const pendingOverlay = applyApplicability([withPending], {
 		rules: [syntheticRule({ titles: ["declared one"] })],
@@ -1032,17 +1192,17 @@ test("a module with only matched failures becomes not_applicable with a precise 
 	assert.deepEqual(pendingOverlay.totalsPatch, {
 		failed: 0,
 		failedModules: 0,
-		pendingModules: 1,
 		notApplicableTests: 1,
+		pendingModules: 1,
 	});
 });
 
 test("unmatched and inactive rules are inert and never mask failures", () => {
 	const unknownFailure = testFailure("unexpected unknown failure");
 	const record = moduleRecord({
-		passed: 2,
 		failed: 2,
 		failures: [testFailure("declared one"), unknownFailure],
+		passed: 2,
 	});
 
 	// A typo'd title matches nothing: warning, no mutation, no masking.
@@ -1067,14 +1227,19 @@ test("unmatched and inactive rules are inert and never mask failures", () => {
 	const partialOverlay = applyApplicability(
 		[
 			moduleRecord({
-				passed: 3,
 				failed: 2,
-				failures: [testFailure("declared one"), testFailure("declared two")],
+				failures: [
+					testFailure("declared one"),
+					testFailure("declared two"),
+				],
+				passed: 3,
 			}),
 		],
 		{
 			rules: [
-				syntheticRule({ titles: ["declared one", "declared two (typo)"] }),
+				syntheticRule({
+					titles: ["declared one", "declared two (typo)"],
+				}),
 			],
 		},
 	);
@@ -1093,7 +1258,7 @@ test("unmatched and inactive rules are inert and never mask failures", () => {
 
 	// A rule for a module absent from a partial run is skipped silently.
 	const absentOverlay = applyApplicability(
-		[moduleRecord({ module: "vs/other.test", state: "passed", passed: 1 })],
+		[moduleRecord({ module: "vs/other.test", passed: 1, state: "passed" })],
 		{ rules: [syntheticRule()] },
 	);
 
@@ -1102,10 +1267,12 @@ test("unmatched and inactive rules are inert and never mask failures", () => {
 	assert.deepEqual(absentOverlay.totalsPatch, { notApplicableTests: 0 });
 
 	// An inactive condition is not an unmatched rule: no warning, no match.
-	const brandRule = syntheticRule({ requires: { brandProfile: "land-branded" } });
+	const brandRule = syntheticRule({
+		requires: { brandProfile: "land-branded" },
+	});
 	const inactiveBrand = applyApplicability([record], {
-		rules: [brandRule],
 		brandProfile: "upstream",
+		rules: [brandRule],
 	});
 
 	assert.equal(inactiveBrand.matched.length, 0);
@@ -1116,60 +1283,113 @@ test("unmatched and inactive rules are inert and never mask failures", () => {
 
 test("conditions: brandProfile, variant, capabilities and fixture digest are injectable", () => {
 	const record = moduleRecord({
-		passed: 4,
 		failed: 1,
 		failures: [testFailure("declared one")],
+		passed: 4,
 	});
 
-	const brandRule = syntheticRule({ requires: { brandProfile: "land-branded" } });
+	const brandRule = syntheticRule({
+		requires: { brandProfile: "land-branded" },
+	});
 
 	assert.equal(
 		applyApplicability([record], { rules: [brandRule] }).matched.length,
 		1,
 	);
 	assert.equal(
-		applyApplicability([record], { rules: [brandRule], brandProfile: "land-branded" }).matched.length,
+		applyApplicability([record], {
+			brandProfile: "land-branded",
+			rules: [brandRule],
+		}).matched.length,
 		1,
 	);
 	assert.equal(
-		applyApplicability([record], { rules: [brandRule], brandProfile: "upstream" }).matched.length,
+		applyApplicability([record], {
+			brandProfile: "upstream",
+			rules: [brandRule],
+		}).matched.length,
 		0,
 	);
 	assert.equal(
-		applyApplicability([record], { rules: [brandRule], env: { LAND_BRAND_PROFILE: "land-branded" } }).matched.length,
+		applyApplicability([record], {
+			env: { LAND_BRAND_PROFILE: "land-branded" },
+			rules: [brandRule],
+		}).matched.length,
 		1,
 	);
 	assert.equal(
-		applyApplicability([record], { rules: [brandRule], env: { LAND_BRAND_PROFILE: "upstream" } }).matched.length,
+		applyApplicability([record], {
+			env: { LAND_BRAND_PROFILE: "upstream" },
+			rules: [brandRule],
+		}).matched.length,
 		0,
 	);
 
-	const variantRule = syntheticRule({ requires: { variant: ["Full", "Minimal"] } });
+	const variantRule = syntheticRule({
+		requires: { variant: ["Full", "Minimal"] },
+	});
 
-	assert.equal(applyApplicability([record], { rules: [variantRule], variant: "Full" }).matched.length, 1);
-	assert.equal(applyApplicability([record], { rules: [variantRule], variant: "Minimal" }).matched.length, 1);
-	assert.equal(applyApplicability([record], { rules: [variantRule], variant: "RustOnly" }).matched.length, 0);
-	assert.equal(applyApplicability([record], { rules: [variantRule] }).matched.length, 0);
-	assert.equal(applyApplicability([record], { rules: [variantRule], env: { LAND_VARIANT: "Full" } }).matched.length, 1);
+	assert.equal(
+		applyApplicability([record], { rules: [variantRule], variant: "Full" })
+			.matched.length,
+		1,
+	);
+	assert.equal(
+		applyApplicability([record], {
+			rules: [variantRule],
+			variant: "Minimal",
+		}).matched.length,
+		1,
+	);
+	assert.equal(
+		applyApplicability([record], {
+			rules: [variantRule],
+			variant: "RustOnly",
+		}).matched.length,
+		0,
+	);
+	assert.equal(
+		applyApplicability([record], { rules: [variantRule] }).matched.length,
+		0,
+	);
+	assert.equal(
+		applyApplicability([record], {
+			env: { LAND_VARIANT: "Full" },
+			rules: [variantRule],
+		}).matched.length,
+		1,
+	);
 
 	const absentRule = syntheticRule({
 		requires: { capabilities: { devContainerCli: false } },
 	});
 
 	assert.equal(
-		applyApplicability([record], { rules: [absentRule], capabilities: { devContainerCli: false } }).matched.length,
+		applyApplicability([record], {
+			capabilities: { devContainerCli: false },
+			rules: [absentRule],
+		}).matched.length,
 		1,
 	);
 	assert.equal(
-		applyApplicability([record], { rules: [absentRule], capabilities: { devContainerCli: true } }).matched.length,
+		applyApplicability([record], {
+			capabilities: { devContainerCli: true },
+			rules: [absentRule],
+		}).matched.length,
 		0,
 	);
 	assert.equal(
-		applyApplicability([record], { rules: [absentRule], capabilities: { devContainerCli: () => false } }).matched.length,
+		applyApplicability([record], {
+			capabilities: { devContainerCli: () => false },
+			rules: [absentRule],
+		}).matched.length,
 		1,
 	);
 	assert.equal(
-		applyApplicability([record], { rules: [absentRule], capabilities: { devContainerCli: () => true } }).matched.length,
+		applyApplicability([record], {
+			capabilities: { devContainerCli: () => true },
+			rules: [absentRule],
+		}).matched.length,
 		0,
 	);
 
@@ -1178,19 +1398,29 @@ test("conditions: brandProfile, variant, capabilities and fixture digest are inj
 	});
 
 	assert.equal(
-		applyApplicability([record], { rules: [presentRule], capabilities: { optionalTool: true } }).matched.length,
+		applyApplicability([record], {
+			capabilities: { optionalTool: true },
+			rules: [presentRule],
+		}).matched.length,
 		1,
 	);
 	assert.equal(
-		applyApplicability([record], { rules: [presentRule], capabilities: { optionalTool: false } }).matched.length,
+		applyApplicability([record], {
+			capabilities: { optionalTool: false },
+			rules: [presentRule],
+		}).matched.length,
 		0,
 	);
 	assert.equal(
-		applyApplicability([record], { rules: [presentRule], capabilities: { optionalTool: () => true } }).matched.length,
+		applyApplicability([record], {
+			capabilities: { optionalTool: () => true },
+			rules: [presentRule],
+		}).matched.length,
 		1,
 	);
 	assert.equal(
-		applyApplicability([record], { rules: [presentRule], capabilities: {} }).matched.length,
+		applyApplicability([record], { capabilities: {}, rules: [presentRule] })
+			.matched.length,
 		0,
 	);
 
@@ -1200,23 +1430,38 @@ test("conditions: brandProfile, variant, capabilities and fixture digest are inj
 	});
 
 	assert.equal(
-		applyApplicability([record], { rules: [fixtureRule], capabilities: { fixtureDigest: () => sha } }).matched.length,
+		applyApplicability([record], {
+			capabilities: { fixtureDigest: () => sha },
+			rules: [fixtureRule],
+		}).matched.length,
 		1,
 	);
 	assert.equal(
-		applyApplicability([record], { rules: [fixtureRule], capabilities: { fixtureDigest: sha.toUpperCase() } }).matched.length,
+		applyApplicability([record], {
+			capabilities: { fixtureDigest: sha.toUpperCase() },
+			rules: [fixtureRule],
+		}).matched.length,
 		1,
 	);
 	assert.equal(
-		applyApplicability([record], { rules: [fixtureRule], capabilities: { fixtureDigest: () => "b".repeat(64) } }).matched.length,
+		applyApplicability([record], {
+			capabilities: { fixtureDigest: () => "b".repeat(64) },
+			rules: [fixtureRule],
+		}).matched.length,
 		0,
 	);
 	assert.equal(
-		applyApplicability([record], { rules: [fixtureRule], capabilities: { fixtureDigest: null } }).matched.length,
+		applyApplicability([record], {
+			capabilities: { fixtureDigest: null },
+			rules: [fixtureRule],
+		}).matched.length,
 		0,
 	);
 	assert.equal(
-		applyApplicability([record], { rules: [fixtureRule], fixturePath: "/does/not/exist.css" }).matched.length,
+		applyApplicability([record], {
+			fixturePath: "/does/not/exist.css",
+			rules: [fixtureRule],
+		}).matched.length,
 		0,
 	);
 
@@ -1224,43 +1469,72 @@ test("conditions: brandProfile, variant, capabilities and fixture digest are inj
 	const combinedRule = syntheticRule({
 		requires: {
 			brandProfile: "land-branded",
-			variant: "Full",
 			capabilities: { devContainerCli: false },
+			variant: "Full",
 		},
 	});
-	const context = { brandProfile: "land-branded", variant: "Full", capabilities: { devContainerCli: false } };
+	const context = {
+		brandProfile: "land-branded",
+		capabilities: { devContainerCli: false },
+		variant: "Full",
+	};
 
-	assert.equal(applyApplicability([record], { ...context, rules: [combinedRule] }).matched.length, 1);
-	assert.equal(applyApplicability([record], { ...context, brandProfile: "upstream", rules: [combinedRule] }).matched.length, 0);
-	assert.equal(applyApplicability([record], { ...context, variant: "Minimal", rules: [combinedRule] }).matched.length, 0);
-	assert.equal(applyApplicability([record], { ...context, capabilities: { devContainerCli: true }, rules: [combinedRule] }).matched.length, 0);
+	assert.equal(
+		applyApplicability([record], { ...context, rules: [combinedRule] })
+			.matched.length,
+		1,
+	);
+	assert.equal(
+		applyApplicability([record], {
+			...context,
+			brandProfile: "upstream",
+			rules: [combinedRule],
+		}).matched.length,
+		0,
+	);
+	assert.equal(
+		applyApplicability([record], {
+			...context,
+			variant: "Minimal",
+			rules: [combinedRule],
+		}).matched.length,
+		0,
+	);
+	assert.equal(
+		applyApplicability([record], {
+			...context,
+			capabilities: { devContainerCli: true },
+			rules: [combinedRule],
+		}).matched.length,
+		0,
+	);
 });
 
 test("applyApplicability is pure: inputs are not mutated and results are deterministic", () => {
 	const modules = [
 		moduleRecord({
-			passed: 5,
 			failed: 3,
 			failures: [
 				testFailure("declared one"),
 				testFailure("undeclared unknown failure"),
 				testFailure("declared two"),
 			],
+			passed: 5,
 		}),
 		moduleRecord({
+			failed: 0,
+			failures: [],
 			module: "vs/test/untouched.test",
-			state: "passed",
 			passed: 4,
-			failed: 0,
-			failures: [],
+			state: "passed",
 		}),
 		moduleRecord({
-			module: "vs/test/other.test",
-			state: "not_applicable",
-			reason: "browser-only",
-			passed: 0,
 			failed: 0,
 			failures: [],
+			module: "vs/test/other.test",
+			passed: 0,
+			reason: "browser-only",
+			state: "not_applicable",
 		}),
 	];
 	const rules = [
@@ -1295,9 +1569,9 @@ test("applyApplicability is pure: inputs are not mutated and results are determi
 
 test("malformed rules, profiles and arguments are rejected loudly", () => {
 	const record = moduleRecord({
-		passed: 1,
 		failed: 1,
 		failures: [testFailure("declared one")],
+		passed: 1,
 	});
 	const apply = (rule) => applyApplicability([record], { rules: [rule] });
 
@@ -1306,26 +1580,49 @@ test("malformed rules, profiles and arguments are rejected loudly", () => {
 		/invalid title pattern/,
 	);
 	assert.throws(
-		() => apply(syntheticRule({ requires: { brandProfiles: "land-branded" } })),
+		() =>
+			apply(
+				syntheticRule({ requires: { brandProfiles: "land-branded" } }),
+			),
 		/unknown requires key "brandProfiles"/,
 	);
 	assert.throws(
-		() => apply(syntheticRule({ requires: { capabilities: { devContainerCli: "no" } } })),
+		() =>
+			apply(
+				syntheticRule({
+					requires: { capabilities: { devContainerCli: "no" } },
+				}),
+			),
 		/requires\.capabilities\.devContainerCli must be a boolean/,
 	);
 	assert.throws(
-		() => apply(syntheticRule({ requires: { fixture: { path: "x.css", sha256: "abc" } } })),
+		() =>
+			apply(
+				syntheticRule({
+					requires: { fixture: { path: "x.css", sha256: "abc" } },
+				}),
+			),
 		/requires\.fixture\.sha256 must be a 64-character hex SHA-256/,
 	);
-	assert.throws(() => apply(syntheticRule({ reason: "  " })), /reason must be a non-empty string/);
-	assert.throws(() => apply(syntheticRule({ evidence: "" })), /evidence must be a non-empty string/);
-	assert.throws(() => apply(syntheticRule({ class: "flaky" })), /class must be one of/);
 	assert.throws(
-		() => apply(syntheticRule({ titles: [], titlePatterns: [] })),
+		() => apply(syntheticRule({ reason: "  " })),
+		/reason must be a non-empty string/,
+	);
+	assert.throws(
+		() => apply(syntheticRule({ evidence: "" })),
+		/evidence must be a non-empty string/,
+	);
+	assert.throws(
+		() => apply(syntheticRule({ class: "flaky" })),
+		/class must be one of/,
+	);
+	assert.throws(
+		() => apply(syntheticRule({ titlePatterns: [], titles: [] })),
 		/declares no title/,
 	);
 	assert.throws(
-		() => apply(syntheticRule({ titles: ["declared one", "declared one"] })),
+		() =>
+			apply(syntheticRule({ titles: ["declared one", "declared one"] })),
 		/duplicate title/,
 	);
 	assert.throws(
@@ -1345,20 +1642,29 @@ test("malformed rules, profiles and arguments are rejected loudly", () => {
 		TypeError,
 	);
 	assert.throws(
-		() => loadApplicabilityProfile(path.join(os.tmpdir(), "no-such-applicability-profile.json")),
+		() =>
+			loadApplicabilityProfile(
+				path.join(os.tmpdir(), "no-such-applicability-profile.json"),
+			),
 		/cannot read applicability profile/,
 	);
 });
 
 test("default devContainerCli capability check probes the filesystem and expects 0.91.0", (t) => {
-	const root = fs.mkdtempSync(path.join(os.tmpdir(), "land-applicability-cli-"));
+	const root = fs.mkdtempSync(
+		path.join(os.tmpdir(), "land-applicability-cli-"),
+	);
 	t.after(() => fs.rmSync(root, { force: true, recursive: true }));
 
 	const writePackage = (dir, version) => {
 		const packageDir = path.join(dir, "@devcontainers", "cli");
 
 		fs.mkdirSync(packageDir, { recursive: true });
-		fs.writeFileSync(path.join(packageDir, "devcontainer.js"), "// fixture\n", "utf8");
+		fs.writeFileSync(
+			path.join(packageDir, "devcontainer.js"),
+			"// fixture\n",
+			"utf8",
+		);
 		fs.writeFileSync(
 			path.join(packageDir, "package.json"),
 			JSON.stringify({ name: "@devcontainers/cli", version }),
@@ -1381,7 +1687,12 @@ test("default devContainerCli capability check probes the filesystem and expects
 	assert.equal(found.expectedVersion, DEV_CONTAINER_CLI_VERSION);
 	assert.equal(
 		found.path,
-		path.join(stagedNodeModules, "@devcontainers", "cli", "devcontainer.js"),
+		path.join(
+			stagedNodeModules,
+			"@devcontainers",
+			"cli",
+			"devcontainer.js",
+		),
 	);
 	assert.ok(found.searched.includes(found.path));
 
@@ -1394,7 +1705,10 @@ test("default devContainerCli capability check probes the filesystem and expects
 
 	assert.equal(wrong.available, false);
 	assert.equal(wrong.version, "0.90.0");
-	assert.equal(wrong.path, path.join(wrongModules, "@devcontainers", "cli", "devcontainer.js"));
+	assert.equal(
+		wrong.path,
+		path.join(wrongModules, "@devcontainers", "cli", "devcontainer.js"),
+	);
 
 	// Absent package: unavailable.
 	const absent = probeDevContainerCLI({
@@ -1419,27 +1733,38 @@ test("default devContainerCli capability check probes the filesystem and expects
 		requires: { capabilities: { devContainerCli: false } },
 	});
 	const record = moduleRecord({
-		passed: 4,
 		failed: 1,
 		failures: [testFailure("declared one")],
+		passed: 4,
 	});
 
 	assert.equal(
-		applyApplicability([record], { rules: [rule], nodeModulesDir: stagedNodeModules }).matched.length,
+		applyApplicability([record], {
+			nodeModulesDir: stagedNodeModules,
+			rules: [rule],
+		}).matched.length,
 		0,
 	);
 	assert.equal(
-		applyApplicability([record], { rules: [rule], nodeModulesDir: wrongModules }).matched.length,
+		applyApplicability([record], {
+			nodeModulesDir: wrongModules,
+			rules: [rule],
+		}).matched.length,
 		1,
 	);
 	assert.equal(
-		applyApplicability([record], { rules: [rule], nodeModulesDir: path.join(root, "absent") }).matched.length,
+		applyApplicability([record], {
+			nodeModulesDir: path.join(root, "absent"),
+			rules: [rule],
+		}).matched.length,
 		1,
 	);
 });
 
 test("default fixture digest check hashes the known defective fixture", (t) => {
-	const root = fs.mkdtempSync(path.join(os.tmpdir(), "land-applicability-fixture-"));
+	const root = fs.mkdtempSync(
+		path.join(os.tmpdir(), "land-applicability-fixture-"),
+	);
 	t.after(() => fs.rmSync(root, { force: true, recursive: true }));
 
 	const content = Buffer.from("/* fixture without a BOM */\n", "utf8");
@@ -1448,31 +1773,44 @@ test("default fixture digest check hashes the known defective fixture", (t) => {
 
 	fs.writeFileSync(fixtureFile, content);
 
-	assert.equal(defaultFixtureDigest("vs/fixtures/some.css", { fixturePath: fixtureFile }), digest);
+	assert.equal(
+		defaultFixtureDigest("vs/fixtures/some.css", {
+			fixturePath: fixtureFile,
+		}),
+		digest,
+	);
 
 	const rule = syntheticRule({
 		requires: { fixture: { path: "vs/fixtures/some.css", sha256: digest } },
 	});
 	const record = moduleRecord({
-		passed: 4,
 		failed: 1,
 		failures: [testFailure("declared one")],
+		passed: 4,
 	});
 
 	// With the fixturePath override and no injected capability, the default
 	// SHA-256 check activates the rule; a mismatched known digest does not.
 	assert.equal(
-		applyApplicability([record], { rules: [rule], fixturePath: fixtureFile }).matched.length,
+		applyApplicability([record], {
+			fixturePath: fixtureFile,
+			rules: [rule],
+		}).matched.length,
 		1,
 	);
 	assert.equal(
 		applyApplicability([record], {
+			fixturePath: fixtureFile,
 			rules: [
 				syntheticRule({
-					requires: { fixture: { path: "vs/fixtures/some.css", sha256: "0".repeat(64) } },
+					requires: {
+						fixture: {
+							path: "vs/fixtures/some.css",
+							sha256: "0".repeat(64),
+						},
+					},
 				}),
 			],
-			fixturePath: fixtureFile,
 		}).matched.length,
 		0,
 	);
@@ -1493,15 +1831,18 @@ test("default fixture digest check hashes the known defective fixture", (t) => {
 		return;
 	}
 
-	assert.equal(defaultFixtureDigest(FIXTURE_REL, { repoRoot: REPO_ROOT }), FIXTURE_SHA256);
+	assert.equal(
+		defaultFixtureDigest(FIXTURE_REL, { repoRoot: REPO_ROOT }),
+		FIXTURE_SHA256,
+	);
 	assert.deepEqual(
 		[...fs.readFileSync(sourceFixture).subarray(0, 2)],
 		[0x2f, 0x2a],
 	);
 
-	const encodingRule = normalizeApplicabilityRules(loadApplicabilityProfile()).find(
-		(rule) => rule.id === "encoding-detectbom-utf8-upstream-fixture",
-	);
+	const encodingRule = normalizeApplicabilityRules(
+		loadApplicabilityProfile(),
+	).find((rule) => rule.id === "encoding-detectbom-utf8-upstream-fixture");
 
 	assert.equal(encodingRule.requires.fixture.sha256, FIXTURE_SHA256);
 
@@ -1511,7 +1852,10 @@ test("default fixture digest check hashes the known defective fixture", (t) => {
 
 		if (typeof outDir === "string" && outDir.length > 0) {
 			assert.equal(
-				defaultFixtureDigest(FIXTURE_REL, { outDir, repoRoot: REPO_ROOT }),
+				defaultFixtureDigest(FIXTURE_REL, {
+					outDir,
+					repoRoot: REPO_ROOT,
+				}),
 				FIXTURE_SHA256,
 			);
 		}

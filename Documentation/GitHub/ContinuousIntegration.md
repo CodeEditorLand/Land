@@ -12,10 +12,10 @@ output is committed.
 
 ## Triggers and concurrency
 
-| Trigger | Behaviour |
-| --- | --- |
-| `pull_request` | Every pull request runs the full job. |
-| `push` to `Current` | Every push to the default branch runs the full job. |
+| Trigger             | Behaviour                                                                              |
+| ------------------- | -------------------------------------------------------------------------------------- |
+| `pull_request`      | Every pull request runs the full job.                                                  |
+| `push` to `Current` | Every push to the default branch runs the full job.                                    |
 | `workflow_dispatch` | Manual run. The boolean `strict` input additionally runs `Maintain Validate --Strict`. |
 
 `concurrency` keeps one run per workflow and ref and cancels an in-progress run
@@ -36,23 +36,24 @@ primary Land build host and the target pinned in `.cargo/config.toml`
 not wired yet because Maintain's vendored build closure has not been verified
 there.
 
-The checkout is recursive because the workspace references vendored crates
-under `Dependency/` (`Tauri`, `Rolldown`, `tsrs`, `rowan`, `napi-rs`, ...), the
-17 Elements under `Element/`, and the Editor sources read by validation. Root
-and nested `.gitmodules` use `ssh://git@github.com/...` URLs; the first step
+The checkout is recursive because the workspace references vendored crates under
+`Dependency/` (`Tauri`, `Rolldown`, `tsrs`, `rowan`, `napi-rs`, ...), the 17
+Elements under `Element/`, and the Editor sources read by validation. Root and
+nested `.gitmodules` use `ssh://git@github.com/...` URLs; the first step
 rewrites those to HTTPS so a GitHub-hosted runner can fetch them without an SSH
 key:
 
 ```yaml
-git config --global --add url."https://github.com/".insteadOf "ssh://git@github.com/"
-git config --global --add url."https://github.com/".insteadOf "git@github.com:"
+git config --global --add url."https://github.com/".insteadOf
+"ssh://git@github.com/" git config --global --add
+url."https://github.com/".insteadOf "git@github.com:"
 ```
 
-| Secret / variable | Required | Purpose |
-| --- | --- | --- |
-| `GITHUB_TOKEN` | automatic | Read-only checkout of `Land`; fallback token for submodules. |
-| `LAND_SUBMODULES_TOKEN` | only when a submodule is private | PAT (or GitHub App token) with `contents: read` on the `CodeEditorLand`, `DependencyCodeEditorLand` and `DocumentationCodeEditorLand` repositories. Public submodules clone with the fallback `GITHUB_TOKEN`. |
-| `LAND_CI_STRICT` (variable) | no | Set to `true` to run `Validate --Strict` on every event. |
+| Secret / variable           | Required                         | Purpose                                                                                                                                                                                                       |
+| --------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GITHUB_TOKEN`              | automatic                        | Read-only checkout of `Land`; fallback token for submodules.                                                                                                                                                  |
+| `LAND_SUBMODULES_TOKEN`     | only when a submodule is private | PAT (or GitHub App token) with `contents: read` on the `CodeEditorLand`, `DependencyCodeEditorLand` and `DocumentationCodeEditorLand` repositories. Public submodules clone with the fallback `GITHUB_TOKEN`. |
+| `LAND_CI_STRICT` (variable) | no                               | Set to `true` to run `Validate --Strict` on every event.                                                                                                                                                      |
 
 No self-hosted runner labels and no other secrets are needed. The runner needs
 network access to `github.com` and `crates.io` (and the Rust toolchain
@@ -67,8 +68,8 @@ the recorded gitlink is the commit the team intended (see the gitlink blocker
 below). In a fresh recursive checkout every submodule sits at its recorded
 (possibly stale) gitlink, so this step passes even when pins lag upstream.
 
-A second, **advisory** step, *Submodule pin freshness against upstream branch
-tips*, runs only on `push` to `Current` and `workflow_dispatch` (never as a
+A second, **advisory** step, _Submodule pin freshness against upstream branch
+tips_, runs only on `push` to `Current` and `workflow_dispatch` (never as a
 required pull-request check) with `continue-on-error: true`. For every
 branch-tracked submodule it compares the checked-out pin with
 `git ls-remote origin refs/heads/<branch>` (no fetch, no writes) and prints
@@ -91,15 +92,15 @@ toolchain file is shared.
 
 Node comes from `.nvmrc` through `actions/setup-node@v4`. The job runs
 `node --test Script/Test/test` (the `Test:Upstream:Self` package script): the
-Node self-tests for the test runner toolkit and the Tauri IPC transport
-harness. These are the only JS checks in CI; the static Tauri checks are Rust.
+Node self-tests for the test runner toolkit and the Tauri IPC transport harness.
+These are the only JS checks in CI; the static Tauri checks are Rust.
 
 Two `actions/cache@v4` entries are restored before the toolchain step:
 
-| Cache | Paths | Key |
-| --- | --- | --- |
-| Rust toolchains and Cargo downloads | `~/.cargo/registry`, `~/.cargo/git`, `~/.rustup/toolchains` | `runner.os` + hash of `Cargo.lock` and `rust-toolchain.toml` |
-| Cargo build tree | `Target` | `runner.os` + hash of `Cargo.lock`, `rust-toolchain.toml` and `.cargo/config.toml` |
+| Cache                               | Paths                                                       | Key                                                                                |
+| ----------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Rust toolchains and Cargo downloads | `~/.cargo/registry`, `~/.cargo/git`, `~/.rustup/toolchains` | `runner.os` + hash of `Cargo.lock` and `rust-toolchain.toml`                       |
+| Cargo build tree                    | `Target`                                                    | `runner.os` + hash of `Cargo.lock`, `rust-toolchain.toml` and `.cargo/config.toml` |
 
 The job sets `CARGO_INCREMENTAL=0`, `CARGO_TERM_COLOR=always` and
 `RUST_BACKTRACE=1`. Cargo commands use `--locked` so a stale `Cargo.lock` fails
@@ -113,15 +114,15 @@ and the final cleanliness guard enforces that.
 
 ### Build and tests
 
-| Step | Command |
-| --- | --- |
-| Build | `cargo build --locked -p Maintain` |
+| Step         | Command                                                                                                                                                                              |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Build        | `cargo build --locked -p Maintain`                                                                                                                                                   |
 | Test targets | `cargo test --locked -p Maintain --no-fail-fast --test Validate --test FactKeys --test ServiceGraph --test KnowledgeDCE --test Deriver --test DerivationStatic --test FeatureMatrix` |
 
 `--no-fail-fast` runs every listed target and reports all failures. The test
 targets cover the Rust ports of the validation harness, fact-derived keys,
-service graph, knowledge-DCE machine, the shared derivation machine and
-catalog, the static derivation catalog scan, and the feature matrix.
+service graph, knowledge-DCE machine, the shared derivation machine and catalog,
+the static derivation catalog scan, and the feature matrix.
 
 `--test Gate` is deliberately not in CI yet: `Gate_Checks_All_Pass` asserts that
 every outcome in `Gate::Fn()` passed, so it is red for the same stale artifacts
@@ -130,33 +131,32 @@ Add it back once the gate is green.
 
 ### Gates
 
-| Step | Command | Fails when |
-| --- | --- | --- |
-| Static validation registry | `cargo run -q --locked -p Maintain -- Validate` | Any validator reports an `Error` row. Warnings stay advisory. |
-| Strict validation (opt-in) | `cargo run -q --locked -p Maintain -- Validate --Strict` | Any error **or warning** row. |
-| Shared-model gates | `cargo run -q --locked -p Maintain -- Gate` | Any gate outcome fails. Includes `ValidationHarnessCheck` (the whole `Validate` registry, non-strict), `KnowledgeDCEGate`, `ServiceGraphGate`, `FeatureMatrixCheck`, `ContributionGraphCheck`, `BuildEnvReadCheck`, `GenerationProvenanceFreshnessCheck`, `ProfileMatrixCheck`, `TemplateCheck`, `DTOParity`, `TypeScriptValidity`, `MountainSourceGeneratedCheck`, `MountainEffectClaimsCheck`, `TrackModelCheck`, and the derivation catalog rows. |
-| Rest fact snapshot freshness | `cargo run -q --locked -p Maintain -- Facts --Check` | `Element/Rest/Generated/Fact` is stale against the Editor sources: missing or invalid `manifest.json`, a table or side-pass input digest mismatch, an upstream commit mismatch, or a row's `SourceSHA256` no longer matches the current source. Read-only; names the exact regeneration instruction. |
-| Knowledge-DCE freshness | `cargo run -q --locked -p Maintain -- KnowledgeDCE --Check` | Any invariant fails or the committed Plan, Certificate, State or generated `RouteDispatch.ts` is stale. |
-| Fact-derived keys freshness | `cargo run -q --locked -p Maintain -- FactKeys --Check` | `Element/Mountain/Configuration/Generated/Fact/Keys.rs` or `Keys.certificate.json` differs from a fresh derivation. |
-| Static service graph | `cargo run -q --locked -p Maintain -- ServiceGraph` | Any error-severity finding (`di-unresolved-registration`, ...). Warnings are advisory and exit 0. |
-| Provenance freshness | `cargo run -q --locked -p Maintain -- Provenance --Check` | Any finding: `Element/Maintain/Model/Provenance.json` metadata, certificate links, generated-file headers or any recorded input/output SHA-256 is stale. Each finding prints its regeneration command. |
-| Feature matrix freshness | `cargo run -q --locked -p Maintain -- FeatureMatrix --Check` | `.config/land/generated/feature-matrix/{FeatureMatrix.json,Certificate.json}` is stale or missing. |
-| Contribution graph freshness | `cargo run -q --locked -p Maintain -- ContributionGraph Check` | The VS Code contribution graph projections, report or certificate are stale or an invariant fails. Read-only; `ContributionGraph Emit` is the writer. |
-| Tauri surface verification | `cargo run -q --locked -p Maintain -- Tools TauriSurface Verify` | ACL, CSP, MIME rows, command registry or the surface certificate disagree. |
-| Tauri surface generation freshness | `cargo run -q --locked -p Maintain -- Tools TauriSurface Generate --Check` | A generated surface artifact would change (write-if-changed check; writes nothing). |
-| Tauri scripts | `cargo run -q --locked -p Maintain -- Tools TauriScripts` | Embedded-script tracking, placeholders or OXC parse checks fail. |
-| Tauri global API | `cargo run -q --locked -p Maintain -- Tools TauriGlobalAPI` | The lazy global API policy is violated. |
-| Tauri patch boundary | `cargo run -q --locked -p Maintain -- Tools TauriPatchBoundary` | The vendored Tauri/Tao/Wry/plugin patch registry or helper wiring drifts. |
-| Build configuration | `cargo run -q --locked -p Maintain -- Tools BuildConfig` | Cargo config/profile invariants or the single Tauri `beforeBuildCommand` owner are violated. |
-| Coverage matrix | `cargo run -q --locked -p Maintain -- Tools CoverageMatrix` | Derived VS Code API coverage-matrix tables differ from section 1. |
+| Step                               | Command                                                                    | Fails when                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ---------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Static validation registry         | `cargo run -q --locked -p Maintain -- Validate`                            | Any validator reports an `Error` row. Warnings stay advisory.                                                                                                                                                                                                                                                                                                                                                                                        |
+| Strict validation (opt-in)         | `cargo run -q --locked -p Maintain -- Validate --Strict`                   | Any error **or warning** row.                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Shared-model gates                 | `cargo run -q --locked -p Maintain -- Gate`                                | Any gate outcome fails. Includes `ValidationHarnessCheck` (the whole `Validate` registry, non-strict), `KnowledgeDCEGate`, `ServiceGraphGate`, `FeatureMatrixCheck`, `ContributionGraphCheck`, `BuildEnvReadCheck`, `GenerationProvenanceFreshnessCheck`, `ProfileMatrixCheck`, `TemplateCheck`, `DTOParity`, `TypeScriptValidity`, `MountainSourceGeneratedCheck`, `MountainEffectClaimsCheck`, `TrackModelCheck`, and the derivation catalog rows. |
+| Rest fact snapshot freshness       | `cargo run -q --locked -p Maintain -- Facts --Check`                       | `Element/Rest/Generated/Fact` is stale against the Editor sources: missing or invalid `manifest.json`, a table or side-pass input digest mismatch, an upstream commit mismatch, or a row's `SourceSHA256` no longer matches the current source. Read-only; names the exact regeneration instruction.                                                                                                                                                 |
+| Knowledge-DCE freshness            | `cargo run -q --locked -p Maintain -- KnowledgeDCE --Check`                | Any invariant fails or the committed Plan, Certificate, State or generated `RouteDispatch.ts` is stale.                                                                                                                                                                                                                                                                                                                                              |
+| Fact-derived keys freshness        | `cargo run -q --locked -p Maintain -- FactKeys --Check`                    | `Element/Mountain/Configuration/Generated/Fact/Keys.rs` or `Keys.certificate.json` differs from a fresh derivation.                                                                                                                                                                                                                                                                                                                                  |
+| Static service graph               | `cargo run -q --locked -p Maintain -- ServiceGraph`                        | Any error-severity finding (`di-unresolved-registration`, ...). Warnings are advisory and exit 0.                                                                                                                                                                                                                                                                                                                                                    |
+| Provenance freshness               | `cargo run -q --locked -p Maintain -- Provenance --Check`                  | Any finding: `Element/Maintain/Model/Provenance.json` metadata, certificate links, generated-file headers or any recorded input/output SHA-256 is stale. Each finding prints its regeneration command.                                                                                                                                                                                                                                               |
+| Feature matrix freshness           | `cargo run -q --locked -p Maintain -- FeatureMatrix --Check`               | `.config/land/generated/feature-matrix/{FeatureMatrix.json,Certificate.json}` is stale or missing.                                                                                                                                                                                                                                                                                                                                                   |
+| Contribution graph freshness       | `cargo run -q --locked -p Maintain -- ContributionGraph Check`             | The VS Code contribution graph projections, report or certificate are stale or an invariant fails. Read-only; `ContributionGraph Emit` is the writer.                                                                                                                                                                                                                                                                                                |
+| Tauri surface verification         | `cargo run -q --locked -p Maintain -- Tools TauriSurface Verify`           | ACL, CSP, MIME rows, command registry or the surface certificate disagree.                                                                                                                                                                                                                                                                                                                                                                           |
+| Tauri surface generation freshness | `cargo run -q --locked -p Maintain -- Tools TauriSurface Generate --Check` | A generated surface artifact would change (write-if-changed check; writes nothing).                                                                                                                                                                                                                                                                                                                                                                  |
+| Tauri scripts                      | `cargo run -q --locked -p Maintain -- Tools TauriScripts`                  | Embedded-script tracking, placeholders or OXC parse checks fail.                                                                                                                                                                                                                                                                                                                                                                                     |
+| Tauri global API                   | `cargo run -q --locked -p Maintain -- Tools TauriGlobalAPI`                | The lazy global API policy is violated.                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Tauri patch boundary               | `cargo run -q --locked -p Maintain -- Tools TauriPatchBoundary`            | The vendored Tauri/Tao/Wry/plugin patch registry or helper wiring drifts.                                                                                                                                                                                                                                                                                                                                                                            |
+| Build configuration                | `cargo run -q --locked -p Maintain -- Tools BuildConfig`                   | Cargo config/profile invariants or the single Tauri `beforeBuildCommand` owner are violated.                                                                                                                                                                                                                                                                                                                                                         |
+| Coverage matrix                    | `cargo run -q --locked -p Maintain -- Tools CoverageMatrix`                | Derived VS Code API coverage-matrix tables differ from section 1.                                                                                                                                                                                                                                                                                                                                                                                    |
 
 The steps run in the table's logical order: build and tests first, then the
 specific freshness and tooling gates (facts, fact-keys, knowledge-DCE, service
 graph, provenance, feature matrix, contribution graph, Tauri tools), then the
-aggregate `Validate`
-step (and `--Strict` when enabled), then `Gate`, then the cleanliness guard.
-Specific gates run before the aggregates so a stale artifact fails with its
-exact regeneration command instead of a summary line.
+aggregate `Validate` step (and `--Strict` when enabled), then `Gate`, then the
+cleanliness guard. Specific gates run before the aggregates so a stale artifact
+fails with its exact regeneration command instead of a summary line.
 
 `Maintain Validate` runs every registered validator in order: `profiles`,
 `golden`, `defines`, `tauri-config`, `dto-contracts`, `runtime-ts`, `fact-keys`,
@@ -248,25 +248,25 @@ The root `package.json` exposes the same entry points for pnpm users: `Gate`,
 Regenerate locally, review the diff, and commit the artifacts. CI does not run
 these writers.
 
-| Artifact | Regenerate with |
-| --- | --- |
-| Knowledge-DCE Plan/Certificate/State and `RouteDispatch.ts` | `cargo run -q -p Maintain -- KnowledgeDCE` |
-| Fact-derived key tables and certificate | `cargo run -q -p Maintain -- FactKeys` |
-| Feature matrix and certificate | `cargo run -q -p Maintain -- FeatureMatrix` |
-| Contribution graph projections, report and certificate | `cargo run -q -p Maintain -- ContributionGraph Emit` |
-| Generated-artifact provenance manifest | `cargo run -q -p Maintain -- Provenance` |
-| Tauri surface (ACL, CSP, MIME, certificate) | `cargo run -q -p Maintain -- Tools TauriSurface Generate` |
-| Rest fact tables | `cargo run -q -p Maintain -- Facts` (builds nothing itself: it invokes the existing `Rest.exe Fact` generator from `Element/Rest`, so `cargo build -p Rest --bin Rest` first). `LAND_REST_BIN` overrides the binary path; `LAND_FACTS_MODE=auto\|check\|off` selects the prelude mode. |
+| Artifact                                                    | Regenerate with                                                                                                                                                                                                                                                                        |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Knowledge-DCE Plan/Certificate/State and `RouteDispatch.ts` | `cargo run -q -p Maintain -- KnowledgeDCE`                                                                                                                                                                                                                                             |
+| Fact-derived key tables and certificate                     | `cargo run -q -p Maintain -- FactKeys`                                                                                                                                                                                                                                                 |
+| Feature matrix and certificate                              | `cargo run -q -p Maintain -- FeatureMatrix`                                                                                                                                                                                                                                            |
+| Contribution graph projections, report and certificate      | `cargo run -q -p Maintain -- ContributionGraph Emit`                                                                                                                                                                                                                                   |
+| Generated-artifact provenance manifest                      | `cargo run -q -p Maintain -- Provenance`                                                                                                                                                                                                                                               |
+| Tauri surface (ACL, CSP, MIME, certificate)                 | `cargo run -q -p Maintain -- Tools TauriSurface Generate`                                                                                                                                                                                                                              |
+| Rest fact tables                                            | `cargo run -q -p Maintain -- Facts` (builds nothing itself: it invokes the existing `Rest.exe Fact` generator from `Element/Rest`, so `cargo build -p Rest --bin Rest` first). `LAND_REST_BIN` overrides the binary path; `LAND_FACTS_MODE=auto\|check\|off` selects the prelude mode. |
 
-Then rerun `pwsh -NoProfile -File Script/CI/Run-Gates.ps1 -SkipBuild` and confirm
-the working tree contains only the intended regeneration before committing.
+Then rerun `pwsh -NoProfile -File Script/CI/Run-Gates.ps1 -SkipBuild` and
+confirm the working tree contains only the intended regeneration before
+committing.
 
 ## Pre-enable blockers
 
 Snapshot: 2026-12-27, builds and tests were paused while the Rust validation
-ports landed. The blockers below are expected to make the first CI run red;
-none is suppressed in the workflow. Owners are listed in the integration
-matrix.
+ports landed. The blockers below are expected to make the first CI run red; none
+is suppressed in the workflow. Owners are listed in the integration matrix.
 
 1. **Gitlinks pin old code.** Root `HEAD` records `Element` at an older commit
    than the checked-out Element, and Element records older commits for all 17
@@ -277,23 +277,24 @@ matrix.
    the migration. Owner: `gitlink-consolidation-plan`.
 2. **Rust ports are not yet compiled.** The new Maintain modules (`Validate`,
    `KnowledgeDCE`, `FactKeys`, `ServiceGraph`, `Tools`, `Provenance`,
-   `FeatureMatrix`, `Facts`, `ContributionGraph`, the derivation domains and their tests) were authored with
-   builds paused. The first CI run is their first real compile and test run;
-   expect type and test fixes. Cargo runs with `--locked`, so any new dependency
-   must already be reflected in `Cargo.lock` or the build fails instead of
-   rewriting it. Owners: `migrate-*`, `shared-deriver-primitive`.
+   `FeatureMatrix`, `Facts`, `ContributionGraph`, the derivation domains and
+   their tests) were authored with builds paused. The first CI run is their
+   first real compile and test run; expect type and test fixes. Cargo runs with
+   `--locked`, so any new dependency must already be reflected in `Cargo.lock`
+   or the build fails instead of rewriting it. Owners: `migrate-*`,
+   `shared-deriver-primitive`.
 3. **Rest facts are stale.** Facts on disk lag the Editor HEAD and may lack the
-   fact manifest/source digests the new snapshot check expects. `Maintain Facts
-   --Check` and the `facts` validator inside `Maintain Validate` fail on the
-   stale snapshot. `di-unresolved-registration` for `IModelRouterIconService`
-   in the stale `services.json` fails `Maintain ServiceGraph`, the
-   `service-graph` validator inside `Maintain Validate`, and `ServiceGraphGate`
-   inside `Maintain Gate`. `Maintain KnowledgeDCE --Check` also fails its
-   `service-graph-health` invariant until the facts and the knowledge-DCE
-   artifacts are refreshed. Refresh locally with the rebuilt Rest generator
-   (`Maintain Facts` or `Rest.exe Fact`), then commit the fact tree and the
-   dependent certificates. Owners: `rest-fact-regeneration`,
-   `facts-auto-regeneration`.
+   fact manifest/source digests the new snapshot check expects.
+   `Maintain Facts --Check` and the `facts` validator inside `Maintain Validate`
+   fail on the stale snapshot. `di-unresolved-registration` for
+   `IModelRouterIconService` in the stale `services.json` fails
+   `Maintain ServiceGraph`, the `service-graph` validator inside
+   `Maintain Validate`, and `ServiceGraphGate` inside `Maintain Gate`.
+   `Maintain KnowledgeDCE --Check` also fails its `service-graph-health`
+   invariant until the facts and the knowledge-DCE artifacts are refreshed.
+   Refresh locally with the rebuilt Rest generator (`Maintain Facts` or
+   `Rest.exe Fact`), then commit the fact tree and the dependent certificates.
+   Owners: `rest-fact-regeneration`, `facts-auto-regeneration`.
 4. **Knowledge-DCE artifacts are stale.** The services stage key moved to the
    Rust formula and the committed Plan/Certificate/State predate the rebuilt
    generator. `KnowledgeDCE --Check`, `Gate`'s `KnowledgeDCEGate`, the
@@ -301,10 +302,11 @@ matrix.
    (`Validate`, `KnowledgeDCE`, ...) can stay red until `Maintain KnowledgeDCE`
    regenerates them with the rebuilt binary. Owner:
    `migrate-knowledge-dce-rust`.
-5. **Feature-matrix artifacts are not committed.** `Maintain FeatureMatrix
-   --Check` fails until `.config/land/generated/feature-matrix/` is materialized
-   with `Maintain FeatureMatrix`; `Provenance --Check` also expects them.
-   Owner: `integration-conductor` / `shared-deriver-primitive`.
+5. **Feature-matrix artifacts are not committed.**
+   `Maintain FeatureMatrix --Check` fails until
+   `.config/land/generated/feature-matrix/` is materialized with
+   `Maintain FeatureMatrix`; `Provenance --Check` also expects them. Owner:
+   `integration-conductor` / `shared-deriver-primitive`.
 6. **Provenance manifest is not fresh.** `Maintain Provenance --Check` and the
    `GenerationProvenanceFreshnessCheck` row in `Gate` fail until the manifest is
    generated with the rebuilt binary after the FeatureMatrix, ContributionGraph
@@ -320,9 +322,9 @@ matrix.
    are retired.
 9. **Gitlink pin freshness is advisory, not a gate.** There is no landed
    read-only Maintain drift verb: `Repository Status` only prints changed paths
-   and initialised-submodule state, while `Repository Pin` and `Repository
-   Advance` mutate the index/repositories and must never run in CI. The
-   workflow keeps the `git submodule status --recursive` checkout-integrity
+   and initialised-submodule state, while `Repository Pin` and
+   `Repository Advance` mutate the index/repositories and must never run in CI.
+   The workflow keeps the `git submodule status --recursive` checkout-integrity
    step and adds the non-PR advisory `git ls-remote` pin-freshness step above.
    At the 18:56 snapshot there were 24 drifted gitlinks (17 `Element/*`,
    `Element` itself, the Tauri aggregate, four Tauri forks and the Editor); all
@@ -331,8 +333,8 @@ matrix.
    adopted, so it must stay `continue-on-error` and out of required PR checks.
    Owner: `gitlink-consolidation-plan`.
 10. **Contribution-graph artifacts may be missing or stale.**
-    `Maintain ContributionGraph Check` and `Gate`'s `ContributionGraphCheck`
-    row fail until the projections, report and certificate are emitted with
+    `Maintain ContributionGraph Check` and `Gate`'s `ContributionGraphCheck` row
+    fail until the projections, report and certificate are emitted with
     `Maintain ContributionGraph Emit` and committed. Owner:
     `integration-conductor` / `vscode-contribution-deriver`. The new
     `oxc-facade` validator is part of `Maintain Validate`; its current status
@@ -347,19 +349,19 @@ matrix.
   targets (Knowledge, Repository, Codegen, ...) are candidates once the first
   full build is green.
 - **Upstream VS Code lanes.** `pnpm Test:Upstream*` (`Script/Test/run.mjs`)
-  needs a compiled `out/vs` tree or a staged package; it is not a pre-build gate.
-- **Bundle DCE budget.** `Maintain Validate --Only bundle-dce --Dir <dir>
-  --MaxTotalBytes <n> --MaxFileBytes <n> --Require --Production` needs a real
-  built bundle; CI has none.
+  needs a compiled `out/vs` tree or a staged package; it is not a pre-build
+  gate.
+- **Bundle DCE budget.**
+  `Maintain Validate --Only bundle-dce --Dir <dir> --MaxTotalBytes <n> --MaxFileBytes <n> --Require --Production`
+  needs a real built bundle; CI has none.
 - **Formatting, type-check and pnpm workspace tests.** `FormatCheck`,
   `TypeCheck`, `Test` and the turbo tasks need `pnpm install` and a much larger
   TS/Node toolchain; they are outside the validation-gate job.
 - **NLS and pruning tools.** `Maintain Tools NLS` needs a compiled Rest bundle
-  (the `nls` validator reports an info skip without one);
-  `Maintain Clean` (canonical target cache cleanup: `Incremental`, `Temp`,
-  `Cache` or `All`, dry run by default, `--Apply` to delete) and its
-  compatibility entry point `Maintain Tools PruneIncremental` are cache
-  utilities, not gates.
+  (the `nls` validator reports an info skip without one); `Maintain Clean`
+  (canonical target cache cleanup: `Incremental`, `Temp`, `Cache` or `All`, dry
+  run by default, `--Apply` to delete) and its compatibility entry point
+  `Maintain Tools PruneIncremental` are cache utilities, not gates.
 - **Codegen check verb.** `Maintain Codegen --Check` is not wired as a
   standalone step yet; add it to the freshness steps once its contract is
   verified. (`Maintain Facts --Check` is wired above.)

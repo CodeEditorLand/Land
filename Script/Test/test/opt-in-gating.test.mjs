@@ -191,9 +191,7 @@ test("Rest compiles the test stage only under the TestStage feature", () => {
 		"a binary without TestStage refuses a truthy LandTestMode loudly",
 	);
 
-	const CallSites = [
-		...Run.matchAll(/crate::Test::Stage::Run::Fn\(/g),
-	];
+	const CallSites = [...Run.matchAll(/crate::Test::Stage::Run::Fn\(/g)];
 
 	assert.equal(CallSites.length, 1, "one stage call site");
 
@@ -262,7 +260,10 @@ test("Rest purges stale test artifacts from additive staging before product phas
 
 	const Compile = Run.indexOf("Compiler::Lifecycle::Run::Fn::Fn(");
 
-	assert.ok(Copy > 0 && Purge > Copy && Compile > Purge, "copy -> purge -> compile");
+	assert.ok(
+		Copy > 0 && Purge > Copy && Compile > Purge,
+		"copy -> purge -> compile",
+	);
 
 	for (const Marker of [
 		"out/vs/land-test",
@@ -332,7 +333,10 @@ test("test-only root pins stay devDependencies and no lifecycle hook runs tests"
 		"Test:Upstream:Self",
 		"Test:Oracle:Electron",
 	]) {
-		assert.ok(Root.scripts[Script], `${Script} is an explicit opt-in script`);
+		assert.ok(
+			Root.scripts[Script],
+			`${Script} is an explicit opt-in script`,
+		);
 	}
 });
 
@@ -429,7 +433,12 @@ test("Mountain default features do not enable the test-only gates", () => {
 
 	const Default = featureNames(Features.get("default") ?? "[]");
 
-	for (const Gate of ["Test", "TestStage", "TestBuild", "ReactorTestProvider"]) {
+	for (const Gate of [
+		"Test",
+		"TestStage",
+		"TestBuild",
+		"ReactorTestProvider",
+	]) {
 		assert.ok(!Default.includes(Gate), `Mountain default excludes ${Gate}`);
 	}
 
@@ -520,7 +529,9 @@ test("Sky build inputs cannot pick up the TestHarness", () => {
 	const Source = path.join(REPO_ROOT, "Element/Sky/Source");
 
 	const Walk = (Directory) => {
-		for (const Entry of fs.readdirSync(Directory, { withFileTypes: true })) {
+		for (const Entry of fs.readdirSync(Directory, {
+			withFileTypes: true,
+		})) {
 			if (Entry.name === "TestHarness" || Entry.name === "node_modules")
 				continue;
 

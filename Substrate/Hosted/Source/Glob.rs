@@ -6,9 +6,8 @@
 //!   pattern once into a linear-time dynamic-programming matcher;
 //!   `Pattern::Matches(<Text>) -> bool` matches the whole text.
 //! - `Cache::Fn(<Pattern>, <Escaped>) -> Arc<Pattern>`: process-wide bounded
-//!   (least-recently-used, `Cache::Capacity = 256`) cache of compiled
-//!   patterns; `Cache::Len::Fn()` and `Cache::Clear::Fn()` inspect and reset
-//!   it.
+//!   (least-recently-used, `Cache::Capacity = 256`) cache of compiled patterns;
+//!   `Cache::Len::Fn()` and `Cache::Clear::Fn()` inspect and reset it.
 //! - `Match::Fn(<Pattern>, <Text>) -> bool`: matches the whole text against a
 //!   pattern where `*` matches any run of zero or more characters and `?`
 //!   matches exactly one character; every other character is literal.

@@ -39,13 +39,13 @@
 //!   scanners) delegate to it instead of keeping local cache copies.
 //! - `Debounce` owns bounded latest-value keyed coalescing (`Coalescer`,
 //!   `Options`, `Arm`, `Stats`, `Submit_Outcome`, `Tick_Outcome`,
-//!   `Dispose_Outcome`) with generation-checked ticks and one owned Tokio
-//!   timer (`Timer`); native targets only.
+//!   `Dispose_Outcome`) with generation-checked ticks and one owned Tokio timer
+//!   (`Timer`); native targets only.
 //! - `Process` owns the child-command runner (`Specification`, `Cancellation`,
 //!   `Run::{Await, Block}`, `Outcome`, `Status`, `Capture`, `Output`, `Stdin`,
-//!   `Error`, `Terminate::Tree`): bounded capture or streamed chunks, one
-//!   total deadline, cancellation, process-tree kill and structured exit
-//!   facts; native targets only, usable from both legacy and Reactor paths.
+//!   `Error`, `Terminate::Tree`): bounded capture or streamed chunks, one total
+//!   deadline, cancellation, process-tree kill and structured exit facts;
+//!   native targets only, usable from both legacy and Reactor paths.
 //! - `MIME` owns the one static extension-to-media-type table for HTTP
 //!   `Content-Type` (`FromExtension` with `Bare`, `FromPath`, `FromURL`,
 //!   `Bare`). Elements MUST NOT keep a local extension table; indexing/
@@ -60,8 +60,8 @@
 //!   Rest build cache and Eliminate emit cache.
 //! - `Glob` owns the shared wildcard matchers (`Compile` linear-time tables,
 //!   bounded `Cache`, `Escape`, `Match`, escape-aware `Match_Escaped`, and
-//!   `**`-aware `Match_Segments`); `globset` callers with character classes
-//!   or full shell syntax stay with `globset`.
+//!   `**`-aware `Match_Segments`); `globset` callers with character classes or
+//!   full shell syntax stay with `globset`.
 //! - `Regex` owns bounded regular-expression compilation and the bounded
 //!   precompiled pattern `Cache` (`Compile`, `Cache`, `Escape`, `Is_Match`,
 //!   `Find`, `Replace_All`).

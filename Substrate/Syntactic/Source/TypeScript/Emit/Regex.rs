@@ -6,8 +6,8 @@
 //!   (`\ ^ $ . | ? * + ( ) [ ] { } /`) with `\` so the value matches literally
 //!   inside a JavaScript regular-expression literal.
 //! - Delegates the single escape table to
-//!   `Hosted::Regex::Escape_JavaScript::Fn`; `MUST` leave every other
-//!   character unchanged.
+//!   `Hosted::Regex::Escape_JavaScript::Fn`; `MUST` leave every other character
+//!   unchanged.
 //!
 //! ## Limits
 //!

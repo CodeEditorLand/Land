@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Text>) -> String`: mirrors VS Code's `encodeURIComponentMinimal`:
-//!   `?` becomes `%3F`, `#` becomes `%23`, and every other character is
-//!   copied unchanged.
+//! - `Fn(<Text>) -> String`: mirrors VS Code's `encodeURIComponentMinimal`: `?`
+//!   becomes `%3F`, `#` becomes `%23`, and every other character is copied
+//!   unchanged.
 //!
 //! ## Limits
 //!
-//! - Deliberately not a full URI encoder: it is the `SkipEncoding` fast path
-//!   of `URI.toString(true)`.
+//! - Deliberately not a full URI encoder: it is the `SkipEncoding` fast path of
+//!   `URI.toString(true)`.
 
 /// Encodes only `?` and `#`, leaving every other character unchanged.
 pub fn Fn(Text:&str) -> String {

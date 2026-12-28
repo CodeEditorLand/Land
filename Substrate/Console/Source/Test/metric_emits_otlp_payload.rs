@@ -24,10 +24,7 @@ fn Fn() {
 
 	let Request = Server.join().expect("loopback server joins");
 
-	assert!(
-		Stats().0 >= Before.0 + 1,
-		"an emitted metric increments sent"
-	);
+	assert!(Stats().0 >= Before.0 + 1, "an emitted metric increments sent");
 
 	let (Head, Body) = Request
 		.split_once("\r\n\r\n")
@@ -39,10 +36,11 @@ fn Fn() {
 		Head.lines().next().unwrap_or("")
 	);
 
-	let Payload: serde_json::Value =
+	let Payload:serde_json::Value =
 		serde_json::from_str(Body).expect("metric body is JSON");
 
-	let Metric = &Payload["resourceMetrics"][0]["scopeMetrics"][0]["metrics"][0];
+	let Metric =
+		&Payload["resourceMetrics"][0]["scopeMetrics"][0]["metrics"][0];
 
 	assert_eq!(Metric["name"], "mountain.actor.settled");
 
@@ -74,8 +72,7 @@ fn Fn() {
 	);
 
 	assert_eq!(
-		Payload["resourceMetrics"][0]["resource"]["attributes"][0]["value"]
-			["stringValue"],
+		Payload["resourceMetrics"][0]["resource"]["attributes"][0]["value"]["stringValue"],
 		"land-editor-mountain"
 	);
 
@@ -103,7 +100,5 @@ use crate::{
 		},
 		Emit::Metrics::Metric_Gated::Fn as Metric_Gated,
 	},
-	Test::Support::{
-		Lock::Const as Lock, ServeCapture::Fn as Serve_Capture,
-	},
+	Test::Support::{Lock::Const as Lock, ServeCapture::Fn as Serve_Capture},
 };

@@ -211,6 +211,7 @@ impl PlatformFreeze {
 	/// the only emitted artifact is the certificate itself.
 	pub fn Stamp(
 		Output:&Output,
+
 		Certificate:&mut Hosted::Derivation::Certificate,
 	) {
 		use Hosted::Certificate::{DigestRow, Invariant};
@@ -352,6 +353,7 @@ impl PlatformFreeze {
 	/// engine identity (machine, domain, version, base key) plus `Stamp`.
 	pub fn Certificate(
 		Input:&Input,
+
 		Output:&Output,
 	) -> Hosted::Derivation::Certificate {
 		let Key = Hosted::Derivation::Machine::New()
@@ -467,6 +469,7 @@ impl DomainTrait for PlatformFreeze {
 
 	fn Derive(
 		Input:&Self::Input,
+
 		_Context:&Context<'_>,
 	) -> Result<Self::Output, Error> {
 		Self::Compute(Input).map_err(|Why| Error::Fn(Self::ID, Why))
@@ -482,7 +485,9 @@ impl DomainTrait for PlatformFreeze {
 
 	fn Provenance(
 		_Input:&Self::Input,
+
 		Output:&Self::Output,
+
 		Certificate:&mut Hosted::Derivation::Certificate,
 	) {
 		Self::Stamp(Output, Certificate);

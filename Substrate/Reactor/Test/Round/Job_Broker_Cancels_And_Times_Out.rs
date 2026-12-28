@@ -466,11 +466,15 @@ fn Panicking_Job_Settles_Cancelled_And_Broker_Keeps_Serving() {
 			start::<&'static str, u32, String>(Options::default());
 
 		let result = handle
-			.submit("boom", |_token:CancelToken| async move {
-				std::future::poll_fn(|_| -> std::task::Poll<Result<u32, String>> {
-					panic!("job exploded")
-				})
-				.await
+			.submit("boom", |_token:CancelToken| {
+				async move {
+					std::future::poll_fn(
+						|_| -> std::task::Poll<Result<u32, String>> {
+							panic!("job exploded")
+						},
+					)
+					.await
+				}
 			})
 			.await;
 

@@ -11,9 +11,9 @@
 //! ## Limits
 //!
 //! - Pure conversion; does not check that the path exists.
-//! - Uses the `url` crate's conversion (which lowercases or preserves the
-//!   drive letter per platform); VS Code `URI.parse` + `fsPath` parity that
-//!   also lowercases the drive letter on every platform lives in
+//! - Uses the `url` crate's conversion (which lowercases or preserves the drive
+//!   letter per platform); VS Code `URI.parse` + `fsPath` parity that also
+//!   lowercases the drive letter on every platform lives in
 //!   `Hosted::URL::Fs_Path`.
 
 /// Converts a `file:` URL string to a native filesystem path.

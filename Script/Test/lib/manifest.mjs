@@ -471,9 +471,10 @@ export function parseManifest(text, { source = "<manifest>" } = {}) {
 			typeof entry.runtime === "object" &&
 			!Array.isArray(entry.runtime)
 		) {
-			const rawRuntime = /** @type {{ available?: unknown, reason?: unknown }} */ (
-				entry.runtime
-			);
+			const rawRuntime =
+				/** @type {{ available?: unknown, reason?: unknown }} */ (
+					entry.runtime
+				);
 			const available = rawRuntime.available !== false;
 
 			runtime = { available };
@@ -510,7 +511,11 @@ export function parseManifest(text, { source = "<manifest>" } = {}) {
 		warnings,
 	};
 
-	if (root.build && typeof root.build === "object" && !Array.isArray(root.build)) {
+	if (
+		root.build &&
+		typeof root.build === "object" &&
+		!Array.isArray(root.build)
+	) {
 		normalisedManifest.build = root.build;
 	}
 

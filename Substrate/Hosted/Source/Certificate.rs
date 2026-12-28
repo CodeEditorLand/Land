@@ -99,9 +99,13 @@ impl DigestRow {
 	pub fn From_Bytes(Path:&str, Kind:&str, Bytes:&[u8]) -> Self {
 		DigestRow {
 			Path:Path.to_string(),
+
 			Kind:Kind.to_string(),
+
 			SHA256:crate::Digest::Bytes::Fn(Bytes),
+
 			Bytes:Bytes.len() as u64,
+
 			Policy:String::new(),
 		}
 	}
@@ -709,6 +713,7 @@ pub fn Verify(Certificate:&Certificate) -> Vec<Problem> {
 
 fn Read_Path(
 	Root:&Path,
+
 	Path_Text:&str,
 ) -> Result<Option<(String, u64)>, String> {
 	let At = Root.join(Path_Text);
@@ -751,8 +756,11 @@ fn Same_Row(Row:&DigestRow, SHA:&str, Bytes:u64) -> bool {
 
 fn Verify_Task<F>(
 	Task:Task<'_>,
+
 	Root:&Path,
+
 	Regen:&str,
+
 	Resolve:&F,
 ) -> Option<Problem>
 where
@@ -919,7 +927,9 @@ pub fn Fresh(Certificate:&Certificate, Root:&Path) -> Vec<Problem> {
 /// computed, or `None` to let the canonical verifier handle the row.
 pub fn Fresh_With<F>(
 	Certificate:&Certificate,
+
 	Root:&Path,
+
 	Resolve:F,
 ) -> Vec<Problem>
 where
@@ -988,6 +998,7 @@ where
 /// Verify freshness for many certificates in input order.
 pub fn Fresh_Batch(
 	Certificates:&[&Certificate],
+
 	Root:&Path,
 ) -> Vec<Vec<Problem>> {
 	Certificates.iter().map(|Each| Fresh(Each, Root)).collect()
@@ -1000,6 +1011,7 @@ pub fn Fresh_Batch(
 /// Returns a message when the certificate file is missing or malformed.
 pub fn Verify_Artifact(
 	Root:&Path,
+
 	Relative:&str,
 ) -> Result<Vec<Problem>, String> {
 	let Certificate = Read(Root, Relative)?;
@@ -1019,6 +1031,7 @@ pub fn Verify_Artifact(
 /// in parallel; results keep the input order.
 pub fn Verify_Artifact_Batch(
 	Root:&Path,
+
 	Relatives:&[&str],
 ) -> Vec<Result<Vec<Problem>, String>> {
 	let Items:Vec<String> =

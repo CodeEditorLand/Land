@@ -54,7 +54,9 @@ pub(super) enum Command<K, T, E> {
 	/// Admit a new flight or coalesce onto the live flight for `key`.
 	Submit {
 		key:K,
+
 		reply:oneshot::Sender<Result<T, JobError<E>>>,
+
 		job:JobFactory<T, E>,
 	},
 

@@ -10,12 +10,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { resolveNodeRuntime, runNodeLane } from "../lib/node-lane.mjs";
 import { mergeShardReports, REPORT_SCHEMA } from "../lib/report.mjs";
-import {
-	makeFixture,
-	REPO_ROOT,
-	runCLI,
-	SOURCES,
-} from "./helpers/fixture.mjs";
+import { makeFixture, REPO_ROOT, runCLI, SOURCES } from "./helpers/fixture.mjs";
 
 /**
  * @param {string} moduleID
@@ -27,23 +22,28 @@ function mod(moduleID, extra = {}) {
 
 test("mergeShardReports: de-duplicates carried modules, recomputes totals and sums applicability", () => {
 	const hostEntry = {
-		failures: [],
 		failed: 0,
+		failures: [],
 		kind: "test",
 		layer: "common",
 		module: "vs/host/inapplicable.test",
 		passed: 0,
 		pending: 0,
-		reason: "layer \"browser\" is browser-only",
+		reason: 'layer "browser" is browser-only',
 		state: "not_applicable",
 	};
 	const shard0 = {
-		applicability: { digest: "abc", matched: 1, profile: "land", schema: "land.test.applicability.v1" },
+		applicability: {
+			digest: "abc",
+			matched: 1,
+			profile: "land",
+			schema: "land.test.applicability.v1",
+		},
 		errors: [],
 		modules: [
 			{
-				failures: [],
 				failed: 0,
+				failures: [],
 				module: "vs/a.test",
 				notApplicableTests: 1,
 				passed: 2,
@@ -57,12 +57,17 @@ test("mergeShardReports: de-duplicates carried modules, recomputes totals and su
 		warnings: ["shared warning"],
 	};
 	const shard1 = {
-		applicability: { digest: "abc", matched: 2, profile: "land", schema: "land.test.applicability.v1" },
+		applicability: {
+			digest: "abc",
+			matched: 2,
+			profile: "land",
+			schema: "land.test.applicability.v1",
+		},
 		errors: ["shard error"],
 		modules: [
 			{
-				failures: [{ message: "boom", title: "fails", type: "test" }],
 				failed: 1,
+				failures: [{ message: "boom", title: "fails", type: "test" }],
 				module: "vs/b.test",
 				passed: 1,
 				pending: 0,
@@ -152,7 +157,11 @@ test("node lane --jobs 2: bounded shards merge into one canonical manifest-order
 		JSON.stringify(result.report.modules),
 	);
 	assert.deepEqual(result.report.shards, { count: 2, index: null });
-	assert.equal(result.report.errors.length, 0, JSON.stringify(result.report.errors));
+	assert.equal(
+		result.report.errors.length,
+		0,
+		JSON.stringify(result.report.errors),
+	);
 	assert.deepEqual(result.report.warnings, []);
 	// The report records the runtime that actually executed the workers.
 	const runtime = resolveNodeRuntime(REPO_ROOT);
@@ -213,7 +222,11 @@ test("node lane --jobs 4: host-inapplicable entries carried by every shard colla
 		},
 		modules: [
 			mod("vs/base/test/common/a.test"),
-			{ module: "vs/base/test/browser/dom.test", layer: "browser", kind: "test" },
+			{
+				kind: "test",
+				layer: "browser",
+				module: "vs/base/test/browser/dom.test",
+			},
 			mod("vs/base/test/common/b.test"),
 		],
 	});
@@ -354,7 +367,9 @@ test("node lane: applicability overlay classifies declared failures, preserves p
 		},
 		modules: [mod("vs/base/test/common/mixed.test")],
 	});
-	const profileRoot = fs.mkdtempSync(path.join(os.tmpdir(), "land-test-profile-"));
+	const profileRoot = fs.mkdtempSync(
+		path.join(os.tmpdir(), "land-test-profile-"),
+	);
 	t.after(() => {
 		fixture.cleanup();
 		fs.rmSync(profileRoot, { force: true, recursive: true });
@@ -363,18 +378,18 @@ test("node lane: applicability overlay classifies declared failures, preserves p
 	fs.writeFileSync(
 		profilePath,
 		JSON.stringify({
-			schema: "land.test.applicability.v1",
 			profile: "shard-test",
 			rules: [
 				{
+					class: "intentional-variant",
+					evidence: "test-only evidence",
 					id: "declared-fixture-difference",
 					module: "vs/base/test/common/mixed.test",
-					class: "intentional-variant",
 					reason: "test-only: declared fixture difference",
-					evidence: "test-only evidence",
 					titles: ["applicability fixture fails as expected"],
 				},
 			],
+			schema: "land.test.applicability.v1",
 		}),
 		"utf8",
 	);
@@ -395,7 +410,10 @@ test("node lane: applicability overlay classifies declared failures, preserves p
 	assert.equal(
 		result.exitCode,
 		0,
-		JSON.stringify({ errors: result.report.errors, warnings: result.report.warnings }),
+		JSON.stringify({
+			errors: result.report.errors,
+			warnings: result.report.warnings,
+		}),
 	);
 	assert.equal(result.report.ok, true);
 	assert.deepEqual(result.report.errors, []);
@@ -416,12 +434,21 @@ test("node lane: applicability overlay classifies declared failures, preserves p
 		module.notApplicableFailures[0].title,
 		"applicability fixture fails as expected",
 	);
-	assert.equal(module.notApplicableFailures[0].ruleID, "declared-fixture-difference");
-	assert.equal(module.notApplicableFailures[0].applicability, "not_applicable");
+	assert.equal(
+		module.notApplicableFailures[0].ruleID,
+		"declared-fixture-difference",
+	);
+	assert.equal(
+		module.notApplicableFailures[0].applicability,
+		"not_applicable",
+	);
 	assert.match(result.report.applicability.digest, /^[0-9a-f]{64}$/);
 	assert.equal(result.report.applicability.matched, 1);
 	assert.equal(result.report.applicability.profile, "shard-test");
-	assert.equal(result.report.applicability.schema, "land.test.applicability.v1");
+	assert.equal(
+		result.report.applicability.schema,
+		"land.test.applicability.v1",
+	);
 });
 
 test("node lane: an unknown failure beside a declared one still fails the module", async (t) => {
@@ -446,7 +473,9 @@ suite("applicability fixture", () => {
 		},
 		modules: [mod("vs/base/test/common/mixed.test")],
 	});
-	const profileRoot = fs.mkdtempSync(path.join(os.tmpdir(), "land-test-profile-"));
+	const profileRoot = fs.mkdtempSync(
+		path.join(os.tmpdir(), "land-test-profile-"),
+	);
 	t.after(() => {
 		fixture.cleanup();
 		fs.rmSync(profileRoot, { force: true, recursive: true });
@@ -455,18 +484,18 @@ suite("applicability fixture", () => {
 	fs.writeFileSync(
 		profilePath,
 		JSON.stringify({
-			schema: "land.test.applicability.v1",
 			profile: "shard-test",
 			rules: [
 				{
+					class: "intentional-variant",
+					evidence: "test-only evidence",
 					id: "declared-fixture-difference",
 					module: "vs/base/test/common/mixed.test",
-					class: "intentional-variant",
 					reason: "test-only: declared fixture difference",
-					evidence: "test-only evidence",
 					titles: ["applicability fixture fails as expected"],
 				},
 			],
+			schema: "land.test.applicability.v1",
 		}),
 		"utf8",
 	);
@@ -511,7 +540,9 @@ test("node lane: a malformed applicability profile warns and masks nothing", asy
 		},
 		modules: [mod("vs/base/test/common/mixed.test")],
 	});
-	const profileRoot = fs.mkdtempSync(path.join(os.tmpdir(), "land-test-profile-"));
+	const profileRoot = fs.mkdtempSync(
+		path.join(os.tmpdir(), "land-test-profile-"),
+	);
 	t.after(() => {
 		fixture.cleanup();
 		fs.rmSync(profileRoot, { force: true, recursive: true });
@@ -519,7 +550,10 @@ test("node lane: a malformed applicability profile warns and masks nothing", asy
 	const profilePath = path.join(profileRoot, "profile.json");
 	fs.writeFileSync(
 		profilePath,
-		JSON.stringify({ schema: "land.test.applicability.v1", rules: [{ id: "bad" }] }),
+		JSON.stringify({
+			rules: [{ id: "bad" }],
+			schema: "land.test.applicability.v1",
+		}),
 		"utf8",
 	);
 

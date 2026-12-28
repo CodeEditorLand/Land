@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(<Pattern>, <Escaped>) -> Pattern`: compiles `*` (any run), `?` (one
-//!   character) and, when `Escaped` is true, `\` escapes (`\*`, `\?`, `\\`
-//!   and any other escaped character match literally; a trailing `\` is a
-//!   literal backslash).
+//!   character) and, when `Escaped` is true, `\` escapes (`\*`, `\?`, `\\` and
+//!   any other escaped character match literally; a trailing `\` is a literal
+//!   backslash).
 //! - `Pattern::Matches(<Text>) -> bool`: whole-text, case-sensitive match over
 //!   Unicode scalar values using a dynamic-programming table, never recursive
 //!   backtracking.
@@ -97,7 +97,8 @@ impl Pattern {
 				Next[Index] = match self.Tokens[Index - 1] {
 					Token::Star => {
 						// Zero characters (`Next[Index - 1]`) or one more
-						// character consumed by the same star (`Current[Index]`).
+						// character consumed by the same star
+						// (`Current[Index]`).
 						Next[Index - 1] || Current[Index]
 					},
 

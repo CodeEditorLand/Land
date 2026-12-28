@@ -685,7 +685,9 @@ impl Machine {
 
 		for Each in Dependencies {
 			Parts.push(Each.Domain.as_bytes());
+
 			Parts.push(Each.Key.As_Str().as_bytes());
+
 			Parts.push(Each.Version.as_bytes());
 		}
 
@@ -694,6 +696,7 @@ impl Machine {
 
 	fn Memo_Get<D:Domain>(
 		&self,
+
 		Input:&Key,
 	) -> Option<Arc<MemoEntry<D::Output>>> {
 		let Memo = Lock(&self.Memo);
@@ -715,6 +718,7 @@ impl Machine {
 
 	fn Store_Get<D:Domain>(
 		&self,
+
 		Base:&Key,
 	) -> Option<Arc<MemoEntry<D::Output>>> {
 		let Store = self.Store.as_ref()?;
@@ -732,6 +736,7 @@ impl Machine {
 		}
 
 		Certificate.Dependencies.sort();
+
 		Certificate.Dependencies.dedup();
 
 		if Certificate.Machine != self.Version
@@ -757,7 +762,9 @@ impl Machine {
 
 	fn Store_Put<D:Domain>(
 		&self,
+
 		Base:&Key,
+
 		Entry:&MemoEntry<D::Output>,
 	) -> Result<(), Error> {
 		let Store = match &self.Store {
@@ -774,6 +781,7 @@ impl Machine {
 
 		let Record = Record {
 			Certificate:Entry.Certificate.clone(),
+
 			Output:crate::Hex::Fn(&Bytes),
 		};
 
@@ -788,16 +796,24 @@ impl Machine {
 
 	fn Outcome<D:Domain>(
 		Entry:Arc<MemoEntry<D::Output>>,
+
 		Base:Key,
+
 		Cache:Cache,
 	) -> Outcome<D::Output> {
 		Outcome {
 			Value:Entry.Value.clone(),
+
 			Key:Entry.Certificate.Key.clone(),
+
 			Input:Base,
+
 			Cache,
+
 			Dependencies:Entry.Certificate.Dependencies.clone(),
+
 			Findings:Entry.Certificate.Findings.clone(),
+
 			Certificate:Entry.Certificate.clone(),
 		}
 	}
@@ -811,6 +827,7 @@ impl Machine {
 	/// refuses, or when a nested derivation would form a cycle.
 	pub fn Derive<D:Domain>(
 		&self,
+
 		Input:&D::Input,
 	) -> Result<Outcome<D::Output>, Error> {
 		let Outcome = self.Derive_At::<D>(Input, &[]);
@@ -822,7 +839,9 @@ impl Machine {
 
 	fn Derive_At<D:Domain>(
 		&self,
+
 		Input:&D::Input,
+
 		Path:&[Key],
 	) -> Result<Outcome<D::Output>, Error> {
 		if let Some(Prelude) = &self.Prelude {
@@ -842,6 +861,7 @@ impl Machine {
 		if let Some(Entry) = self.Memo_Get::<D>(&Base) {
 			{
 				let mut Stats = Lock(&self.Stats);
+
 				Stats.MemoryHits += 1;
 			}
 
@@ -853,6 +873,7 @@ impl Machine {
 
 			{
 				let mut Stats = Lock(&self.Stats);
+
 				Stats.PersistentHits += 1;
 			}
 
@@ -875,20 +896,35 @@ impl Machine {
 
 		let mut Certificate = Certificate {
 			Schema:crate::Certificate::Schema.to_string(),
+
 			Machine:self.Version.clone(),
+
 			Domain:D::ID.to_string(),
+
 			Generator:String::new(),
+
 			Version:D::VERSION.to_string(),
+
 			Input:Base.clone(),
+
 			Key:Final.clone(),
+
 			Dependencies:Dependencies.clone(),
+
 			Stages:Vec::new(),
+
 			Inputs:Vec::new(),
+
 			Outputs:Vec::new(),
+
 			Findings:Findings.clone(),
+
 			Invariants:Vec::new(),
+
 			Regen:String::new(),
+
 			Policy:String::new(),
+
 			Metadata:std::collections::BTreeMap::new(),
 		};
 
@@ -903,6 +939,7 @@ impl Machine {
 
 		{
 			let mut Stats = Lock(&self.Stats);
+
 			Stats.Computed += 1;
 		}
 
@@ -929,6 +966,7 @@ impl Machine {
 	/// could not be written.
 	pub fn Emit<D:Domain>(
 		&self,
+
 		Input:&D::Input,
 	) -> Result<Emission<D::Output>, Error> {
 		let Outcome = self.Derive::<D>(Input)?;
@@ -953,10 +991,12 @@ impl Machine {
 		let Emitted:Vec<Emitted> = Artifacts
 			.into_iter()
 			.zip(Report.Entries)
-			.map(|(Each, Entry)| Emitted {
-				Path:Each.Path,
-				Changed:crate::File::Transaction::Entry_State::Committed
-					== Entry.State,
+			.map(|(Each, Entry)| {
+				Emitted {
+					Path:Each.Path,
+					Changed:crate::File::Transaction::Entry_State::Committed
+						== Entry.State,
+				}
 			})
 			.collect();
 
@@ -966,7 +1006,9 @@ impl Machine {
 
 		{
 			let mut Stats = Lock(&self.Stats);
+
 			Stats.Emitted += Count;
+
 			Stats.Changed += Changed;
 		}
 
@@ -993,6 +1035,7 @@ impl Machine {
 	/// computation refuses.
 	pub fn Check<D:Domain>(
 		&self,
+
 		Input:&D::Input,
 	) -> Result<Vec<Emitted>, Error> {
 		let Outcome = self.Derive::<D>(Input)?;
@@ -1051,9 +1094,13 @@ pub fn Fold_Key(Base:&Key, Dependencies:&[Dependency]) -> Key {
 /// Per-derivation context: nested typed derivations, findings and dependencies.
 pub struct Context<'a> {
 	Machine:&'a Machine,
+
 	Path:Vec<Key>,
+
 	Domain:&'static str,
+
 	Dependencies:Mutex<Vec<Dependency>>,
+
 	Findings:Mutex<Vec<Finding>>,
 }
 
@@ -1061,9 +1108,13 @@ impl<'a> Context<'a> {
 	fn New(Machine:&'a Machine, Path:Vec<Key>, Domain:&'static str) -> Self {
 		Context {
 			Machine,
+
 			Path,
+
 			Domain,
+
 			Dependencies:Mutex::new(Vec::new()),
+
 			Findings:Mutex::new(Vec::new()),
 		}
 	}
@@ -1077,6 +1128,7 @@ impl<'a> Context<'a> {
 	/// already an ancestor of this derivation.
 	pub fn Derive<D:Domain>(
 		&self,
+
 		Input:&D::Input,
 	) -> Result<Outcome<D::Output>, Error> {
 		let Outcome = self.Machine.Derive_At::<D>(Input, &self.Path)?;
@@ -1092,6 +1144,7 @@ impl<'a> Context<'a> {
 			});
 
 			Dependencies.sort();
+
 			Dependencies.dedup();
 		}
 
@@ -1120,9 +1173,13 @@ impl<'a> Context<'a> {
 	/// Record an explicit predecessor by its parts.
 	pub fn Depend_On(
 		&self,
+
 		Domain:&str,
+
 		Version:&str,
+
 		Input:&Key,
+
 		Output:&Key,
 	) {
 		self.Depend(Dependency {
@@ -1136,9 +1193,13 @@ impl<'a> Context<'a> {
 	/// Record one diagnostic owned by the current domain.
 	pub fn Finding(
 		&self,
+
 		Severity:Severity,
+
 		Code:&str,
+
 		Message:impl Into<String>,
+
 		Subject:Option<&str>,
 	) {
 		let Finding =
@@ -1155,6 +1216,7 @@ impl<'a> Context<'a> {
 		let mut Dependencies = Lock(&self.Dependencies).clone();
 
 		Dependencies.sort();
+
 		Dependencies.dedup();
 
 		Dependencies

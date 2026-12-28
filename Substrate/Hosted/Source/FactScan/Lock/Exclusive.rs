@@ -32,8 +32,11 @@ impl Drop for Guard {
 /// lock older than `Stale`.
 pub fn Fn(
 	Path:&Path,
+
 	Wait:Duration,
+
 	Stale:Duration,
+
 	Cancel:Option<&AtomicBool>,
 ) -> Result<Guard, String> {
 	if let Some(Parent) = Path.parent() {

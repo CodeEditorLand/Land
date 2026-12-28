@@ -14,9 +14,9 @@
 //!   emit a zero-duration span (a point event) through the same pipe; it is the
 //!   host-neutral observation call any crate (a host, a probe harness, a
 //!   generated stub) may use without importing another crate's diagnostics.
-//! - `Emit::Metrics::Metric_Gated::Fn(<Name>, <Tier>, <Count>, <Sum>, <Attributes>, <Gate>)`
-//!   MUST emit one OTLP sum data point to `/v1/metrics` under the same gate and
-//!   pipe; an empty name is refused.
+//! - `Emit::Metrics::Metric_Gated::Fn(<Name>, <Tier>, <Count>, <Sum>,
+//!   <Attributes>, <Gate>)` MUST emit one OTLP sum data point to `/v1/metrics`
+//!   under the same gate and pipe; an empty name is refused.
 //! - `MUST` keep policy (compile-time features, `Trace` tags, per-host
 //!   constants) with the caller; this module owns only the pipe and its gating
 //!   switch.
