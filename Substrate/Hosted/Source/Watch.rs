@@ -5,9 +5,10 @@
 //! - `Kind::Enum`: the closed change vocabulary (`Create`, `Modify`, `Remove`,
 //!   `Rename`) with `As_Str` and `From_Str` for backend adapter mapping.
 //! - `Event::Struct`: one path plus its `Kind`.
-//! - `Ignore::Fn(Path, Segments) -> bool` and `Ignore::Default(Path) -> bool`:
-//!   the shared skip predicate over default build/metadata segments; `true`
-//!   means the event is ignored. Matching is ASCII case-insensitive on Windows.
+//! - `Ignore::Fn(Path, &[&str])`, `Ignore::Fn_Owned(Path, &[String])` and
+//!   `Ignore::Default(Path) -> bool`: the shared skip predicate over default
+//!   build/metadata segments; `true` means the event is ignored. Matching is
+//!   ASCII case-insensitive on Windows and boundary-matched on both ends.
 //! - `Session::Struct`: the single owner of pending watch work. It reuses
 //!   `Hosted::Debounce::Coalescer` for bounded latest-value debounce, so
 //!   `Options` (delay and capacity), generation-checked ticks, `Full`

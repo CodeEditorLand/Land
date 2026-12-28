@@ -34,9 +34,7 @@ pub fn Fn(At:&Path) -> String {
 
 /// Whether `Left` and `Right` name the same local path under the target's
 /// comparison policy.
-pub fn Same(Left:&Path, Right:&Path) -> bool {
-	Fn(Left) == Fn(Right)
-}
+pub fn Same(Left:&Path, Right:&Path) -> bool { Fn(Left) == Fn(Right) }
 
 /// Resolves `At`, or its longest existing ancestor with the tail appended.
 fn Resolve_Nearest(At:&Path) -> PathBuf {

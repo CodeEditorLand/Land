@@ -2,12 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Configuration>) -> Result<usize, String>`: walks
+//! - `Fn(<Configuration>, <Clock>) -> Result<usize, String>`: walks
 //!   `<Directory>/records`; removes `*.tmp` files older than one hour
 //!   (abandoned interrupted writes); when `Max_Bytes > 0` and the `*.json`
 //!   records exceed the budget, removes the oldest records (by modification
 //!   time, path as tie-break) until the total fits; returns the number of files
 //!   removed.
+//! - Temporary-file age, lock wait and stale-lock age are measured against the
+//!   injected `Clock` (`Wall_Millis` for file ages, `Uptime` for the wait).
 //! - `MUST` touch only `*.tmp` and `*.json` files below `<Directory>/records`
 //!   plus its own lock file `<Directory>/cache.lock`; a missing records
 //!   directory is `Ok(0)` and creates nothing.
@@ -25,11 +27,6 @@
 //! - Record reads and writes are lock-free: a concurrent reader may miss a
 //!   record this prune removes.
 
-use std::{
-	path::{Path, PathBuf},
-	time::{Duration, SystemTime, UNIX_EPOCH},
-};
-
 /// Age after which a `*.tmp` file is abandoned.
 const Temp_Stale:Duration = Duration::from_secs(3600);
 
@@ -42,6 +39,8 @@ const Lock_Stale:Duration = Duration::from_secs(3600);
 /// Prune the cache directory to its byte budget.
 pub fn Fn(
 	Configuration:&super::super::Configuration::Struct,
+
+	Clock:&dyn Clock,
 ) -> Result<usize, String> {
 	let Records = Configuration.Directory.join(super::super::Record_Directory);
 
@@ -54,15 +53,16 @@ pub fn Fn(
 		Lock_Wait,
 		Lock_Stale,
 		None,
+		Clock,
 	)?;
 
-	let Now = SystemTime::now();
+	let Now_Millis = Clock.Wall_Millis();
 
 	let mut Files:Vec<PathBuf> = Vec::new();
 
 	Collect(&Records, &mut Files);
 
-	let mut Records_Kept:Vec<(PathBuf, u64, SystemTime)> = Vec::new();
+	let mut Records_Kept:Vec<(PathBuf, u64, u64)> = Vec::new();
 
 	let mut Removed = 0usize;
 
@@ -80,11 +80,17 @@ pub fn Fn(
 			.map(|Each| Each.to_string_lossy().into_owned())
 			.unwrap_or_default();
 
-		let Modified = Meta.modified().unwrap_or(UNIX_EPOCH);
+		let Modified = Meta
+			.modified()
+			.ok()
+			.and_then(|Each| Each.duration_since(UNIX_EPOCH).ok())
+			.map(|Each| Each.as_millis() as u64)
+			.unwrap_or(0);
 
 		if Name.ends_with(".tmp") {
 			let Abandoned =
-				Now.duration_since(Modified).is_ok_and(|Age| Age > Temp_Stale);
+				Duration::from_millis(Now_Millis.saturating_sub(Modified))
+					> Temp_Stale;
 
 			if Abandoned && std::fs::remove_file(&Path).is_ok() {
 				Removed += 1;
@@ -144,3 +150,10 @@ fn Collect(Dir:&Path, Out:&mut Vec<PathBuf>) {
 		}
 	}
 }
+
+use std::{
+	path::{Path, PathBuf},
+	time::{Duration, UNIX_EPOCH},
+};
+
+use super::super::super::Time::Clock;

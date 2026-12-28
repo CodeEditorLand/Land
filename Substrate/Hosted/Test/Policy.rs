@@ -25,7 +25,10 @@
 
 use std::time::Duration;
 
-use Hosted::Backoff::Policy::*;
+use Hosted::{
+	Backoff::Policy::*,
+	Time::{Clock, Manual_Clock},
+};
 
 /// Shorthand for millisecond durations.
 fn Ms(Value:u64) -> Duration { Duration::from_millis(Value) }
@@ -462,7 +465,7 @@ fn Resolve_Classes_Have_Bounded_Defaults_And_Narrow_Clamps() {
 
 #[test]
 fn Authored_Operation_Classes_Back_Class_Ceilings() {
-	assert_eq!(Operation_Classes.len(), 17);
+	assert_eq!(Operation_Classes.len(), 18);
 
 	let mut Classes:Vec<&str> =
 		Operation_Classes.iter().map(|Each| Each.Class).collect();
@@ -545,6 +548,20 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 
 	assert_eq!(Retry("Telemetry.RetryCap"), 2_000);
 
+	assert_eq!(
+		Operation_Timeout_Milliseconds("Rpc.Request"),
+		Timeout("Rpc.Request")
+	);
+
+	assert_eq!(Operation_Timeout_Milliseconds("Document.MissingRetry"), 400);
+
+	assert_eq!(Operation_Retry_Milliseconds("Document.MissingRetry"), 80);
+
+	assert_eq!(
+		Operation_Retry_Milliseconds("Bridge.WiringRetry"),
+		Retry("Bridge.WiringRetry")
+	);
+
 	let Interactive = Class_Ceilings
 		.iter()
 		.find(|Each| Each.Class == OperationClass::Interactive)
@@ -593,4 +610,75 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 		Activation.Backoff_Base_Milliseconds,
 		Retry("Telemetry.RetryBase")
 	);
+}
+
+#[test]
+fn Manual_Clock_Drives_Governor_Deadline_And_Wall_Jump_Does_Not_Extend_It() {
+	let Clock = Manual_Clock::New(1_700_000_000_000);
+
+	let Policy = Policy {
+		Class:OperationClass::Activation,
+
+		TotalBudget:Ms(100),
+
+		AttemptTimeout:Ms(60),
+
+		MaxAttempts:3,
+
+		BackoffBase:Ms(10),
+
+		BackoffMaximum:Ms(10),
+	};
+
+	let mut Ledger = Governor::New(Policy, Clock.Uptime_Millis(), None);
+
+	assert_eq!(
+		Ledger.Next(None, Clock.Uptime_Millis()),
+		Decision::Run { Attempt:1, Timeout:Ms(60) }
+	);
+
+	Clock.Advance_Millis(40);
+
+	assert!(!Clock.Expired(Duration::from_millis(100)));
+
+	assert_eq!(Clock.Remaining(Duration::from_millis(100)), Ms(60));
+
+	// A backward wall-clock jump must not move the monotonic budget.
+	Clock.Set_Wall_Millis(0);
+
+	assert_eq!(Clock.Uptime_Millis(), 40);
+
+	assert_eq!(
+		Ledger.Next(Some(AttemptOutcome::TimedOut), Clock.Uptime_Millis()),
+		Decision::Wait { Delay:Ms(10) }
+	);
+
+	Clock.Advance_Millis(10);
+
+	assert_eq!(
+		Ledger.Next(None, Clock.Uptime_Millis()),
+		Decision::Run { Attempt:2, Timeout:Ms(50) }
+	);
+
+	Clock.Advance_Millis(50);
+
+	assert!(Clock.Expired(Duration::from_millis(100)));
+
+	assert_eq!(Clock.Remaining(Duration::from_millis(100)), Duration::ZERO);
+
+	match Ledger.Next(Some(AttemptOutcome::TimedOut), Clock.Uptime_Millis()) {
+		Decision::Done { Settlement, Counters } => {
+			assert_eq!(Settlement, Settlement::BudgetExhausted);
+
+			assert_eq!(Counters.Attempts, 2);
+
+			assert_eq!(Counters.TimedOut, 1);
+
+			assert_eq!(Counters.BudgetExhausted, 1);
+
+			assert_eq!(Counters.BackoffWaitMillis, 10);
+		},
+
+		Other => panic!("expected budget exhaustion, got {Other:?}"),
+	}
 }

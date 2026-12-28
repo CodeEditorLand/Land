@@ -12,8 +12,9 @@
 //!   once per process and the counter is monotonic process-wide, so a reloaded
 //!   peer cannot collide with a stale id.
 //! - `UUID::Mint() -> String`: lowercase hyphenated UUID v4.
-//!   `UUID::Is_Valid(<Value>) -> bool`: true for any UUID spelling accepted by
-//!   the `uuid` crate.
+//!   `UUID::Mint_Simple() -> String`: the same UUID without hyphens (32
+//!   lowercase hex characters). `UUID::Is_Valid(<Value>) -> bool`: true for any
+//!   UUID spelling accepted by the `uuid` crate.
 //! - `Random::Bytes::<N>() -> [u8; N]`: `N` OS-backed random bytes.
 //!   `Random::Hex::<N>() -> String`: the same bytes as lowercase hex.
 //! - `Counter::New() -> Counter`, `Next(&self) -> u64` (first value `1`,
@@ -142,8 +143,13 @@ pub mod UUID {
 	/// Lowercase hyphenated random UUID v4.
 	pub fn Mint() -> String { Uuid::new_v4().hyphenated().to_string() }
 
+	/// Lowercase random UUID v4 without hyphens (32 hex characters).
+	pub fn Mint_Simple() -> String { Uuid::new_v4().simple().to_string() }
+
 	/// Whether `Value` is a UUID spelling accepted by the `uuid` crate.
 	pub fn Is_Valid(Value:&str) -> bool { Uuid::parse_str(Value).is_ok() }
+
+	use uuid::Uuid;
 }
 
 /// OS-backed random bytes and their lowercase hex spelling.
@@ -167,6 +173,8 @@ pub mod Random {
 
 	/// `N` random bytes as lowercase hex text (two characters per byte).
 	pub fn Hex<const N: usize>() -> String { crate::Hex::Fn(&Bytes::<N>()) }
+
+	use uuid::Uuid;
 }
 
 /// Thread-safe monotonic counter starting at zero (first `Next` is one).
@@ -181,7 +189,7 @@ impl Counter {
 	/// Advance and return the next counter value, saturating at `u64::MAX`.
 	pub fn Next(&self) -> u64 {
 		self.Value
-			.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |Current| {
+			.try_update(Ordering::Relaxed, Ordering::Relaxed, |Current| {
 				Current.checked_add(1)
 			})
 			.map_or(u64::MAX, |Previous| Previous.saturating_add(1))

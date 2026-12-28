@@ -37,10 +37,8 @@ pub fn Fn(At:&Path, Bytes:&[u8]) -> Result<(), String> {
 
 	let Written = super::Retry_Lock::Fn(
 		|| -> std::io::Result<()> {
-			let mut File = OpenOptions::new()
-				.write(true)
-				.create_new(true)
-				.open(&Temp)?;
+			let mut File =
+				OpenOptions::new().write(true).create_new(true).open(&Temp)?;
 
 			File.write_all(Bytes)?;
 
@@ -94,7 +92,8 @@ fn Replace_Once(Temp:&Path, At:&Path) -> std::io::Result<()> {
 			match std::fs::remove_file(At) {
 				Ok(()) => {},
 
-				Err(Remove) if Remove.kind() == std::io::ErrorKind::NotFound => {},
+				Err(Remove)
+					if Remove.kind() == std::io::ErrorKind::NotFound => {},
 
 				Err(Remove) => {
 					return Err(std::io::Error::new(

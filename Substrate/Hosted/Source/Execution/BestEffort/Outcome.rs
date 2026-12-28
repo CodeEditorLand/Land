@@ -1,4 +1,4 @@
-//! # Reactor::BestEffort::Outcome: the predictable degradation vocabulary
+//! # Hosted::Execution::BestEffort::Outcome: the predictable degradation vocabulary
 //!
 //! ## Contract
 //!

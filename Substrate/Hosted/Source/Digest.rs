@@ -23,6 +23,8 @@
 //! - `Fnv64::Fn(<Bytes>) -> String`: lowercase 16-character FNV-1a 64-bit hex
 //!   digest (non-cryptographic; the one owner for value identities and cache
 //!   keys).
+//! - `Fnv64::Value::Fn(<Bytes>) -> u64`: the raw 64-bit FNV-1a value behind
+//!   that hex spelling, for numeric consumers.
 //! - `Is_Valid::Fn(<Value>) -> bool`: true exactly when `<Value>` is 64 ASCII
 //!   hex characters, in either case.
 //! - `Is_Canonical::Fn(<Value>) -> bool`: true exactly when `<Value>` is a

@@ -57,8 +57,6 @@ pub fn Resolve(Path:&Path) -> std::io::Result<PathBuf> {
 }
 
 /// Simplifies a safe Windows verbatim disk prefix on an already-canonical path.
-pub fn Simplify(Path:PathBuf) -> PathBuf {
-	Simplified::Fn(Path)
-}
+pub fn Simplify(Path:PathBuf) -> PathBuf { Simplified::Fn(Path) }
 
 use std::path::{Path, PathBuf};

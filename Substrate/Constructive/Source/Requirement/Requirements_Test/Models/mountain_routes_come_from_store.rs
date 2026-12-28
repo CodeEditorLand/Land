@@ -4,18 +4,18 @@
 fn Fn() {
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
-	let Bootstrap = B!(std::fs::read_to_string(Root.join(
-		"Element/Mountain/Configuration/Source/Command/Bootstrap.rs"
+	let Registration = B!(std::fs::read_to_string(Root.join(
+		"Element/Mountain/Configuration/Source/Command/Bootstrap/Registration/RegisterNativeCommands.rs"
 	)) |> Default);
 
 	assert!(
-		Bootstrap.contains("super::Registry::Routes()"),
-		"Mountain/Bootstrap.rs must register commands from the generated \
-		 Routes() table"
+		Registration.contains("Contribution_Gateway_Routed()"),
+		"Mountain/RegisterNativeCommands.rs must register commands from the \
+		 generated command gateway descriptors"
 	);
 
 	assert!(
-		!Bootstrap.contains("claude-vscode.openWalkthrough"),
+		!Registration.contains("claude-vscode.openWalkthrough"),
 		"an extension's command must not be pre-registered by Mountain"
 	);
 
@@ -23,8 +23,9 @@ fn Fn() {
 		B!(std::fs::read_to_string(Root.join(
 			"Element/Mountain/Configuration/Source/Command/Registry.rs"
 		)) |> Default)
-		.contains("Routes.rs"),
-		"Mountain Command/Registry.rs must include the generated Routes.rs"
+		.contains("ContributionRegistry.rs"),
+		"Mountain Command/Registry.rs must include the generated \
+		 ContributionRegistry.rs gateway"
 	);
 
 	// The route projection is a checked-in generated artifact; read it

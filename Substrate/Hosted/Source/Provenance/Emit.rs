@@ -213,7 +213,7 @@ pub fn Draft(
 
 	Dependencies.dedup();
 
-	let Key = Fold_Key(Input, &Dependencies);
+	let Fold_Key_Value = Fold_Key(Input, &Dependencies);
 
 	Certificate {
 		Schema:Generator.Schema.clone(),
@@ -228,7 +228,7 @@ pub fn Draft(
 
 		Input:Input.clone(),
 
-		Key,
+		Key:Fold_Key_Value,
 
 		Dependencies,
 

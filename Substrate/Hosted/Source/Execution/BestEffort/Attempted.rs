@@ -1,4 +1,4 @@
-//! # Reactor::BestEffort::Attempted: an outcome plus its attempt count
+//! # Hosted::Execution::BestEffort::Attempted: an outcome plus its attempt count
 //!
 //! ## Contract
 //!

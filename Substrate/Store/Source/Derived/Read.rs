@@ -140,6 +140,6 @@ pub(super) fn Read_Kind(
 
 use std::path::Path;
 
-use redb::ReadableTable;
+use redb::{ReadableDatabase, ReadableTable};
 
 use super::{Codec, Kind, Row};

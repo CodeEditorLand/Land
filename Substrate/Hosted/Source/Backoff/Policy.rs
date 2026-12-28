@@ -10,6 +10,11 @@
 //!   `Class_Ceilings` reads its rows for every shared value so class budgets
 //!   and operation exceptions cannot drift apart. `Policy::Resolve(Class)`
 //!   reads `Class_Ceilings`, never a second hand-written numeric table.
+//! - `Operation_Timeout_Milliseconds(Class)` and
+//!   `Operation_Retry_Milliseconds(Class)` are the const lookup API over
+//!   `Operation_Classes`, usable in `const` initializers so consumers never
+//!   restate a timeout or retry literal. An unknown class panics at compile
+//!   time (const context) or runtime; every consumer names an authored row.
 //! - `Policy::Backoff(FailedAttempt)` delegates to
 //!   `Backoff::Exponential::Fn(FailedAttempt - 1, BackoffBase,
 //!   BackoffMaximum)`.
@@ -179,6 +184,12 @@ pub const Operation_Classes:&[Operation_Class] = &[
 		Retry_Milliseconds:0,
 		Reason:"DebugREPL document snapshot timeout; replaces Snapshot/Documents.rs literal",
 	},
+	Operation_Class {
+		Class:"Document.MissingRetry",
+		Timeout_Milliseconds:400,
+		Retry_Milliseconds:80,
+		Reason:"Transient missing-document provider retry budget and initial backoff; replaces RetryMissingDocument.ts defaults",
+	},
 ];
 
 /// One authored ceiling row for a generic `OperationClass`.
@@ -259,6 +270,14 @@ const fn Retry_Of(Class:&str) -> u64 {
 
 	panic!("operation class has no authored retry row");
 }
+
+/// Authored timeout of `Class` in milliseconds from `Operation_Classes`.
+pub const fn Operation_Timeout_Milliseconds(Class:&str) -> u64 {
+	Timeout_Of(Class)
+}
+
+/// Authored retry interval of `Class` in milliseconds from `Operation_Classes`.
+pub const fn Operation_Retry_Milliseconds(Class:&str) -> u64 { Retry_Of(Class) }
 
 /// The single authored class-ceiling table. Every value shared with an
 /// `Operation_Classes` row is read from that row; only class-only values

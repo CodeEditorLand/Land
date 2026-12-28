@@ -70,6 +70,46 @@ fn Ignore_Skips_Default_Build_Segments_And_Keeps_Sources() {
 }
 
 #[test]
+fn Ignore_Matches_Leading_Segments_And_Owned_Segment_Lists() {
+	// The ignored segment is the first component after the root/leading
+	// separator: it must still match at that boundary.
+	assert!(Ignore::Default(std::path::Path::new("/target/out.ts")));
+
+	assert!(Ignore::Default(std::path::Path::new("target/out.ts")));
+
+	assert!(Ignore::Default(std::path::Path::new(".git/objects/ab/cdef")));
+
+	assert!(!Ignore::Default(std::path::Path::new("/target-info/out.ts")));
+
+	assert!(!Ignore::Default(std::path::Path::new("target-info/out.ts")));
+
+	// Owned segment lists (for example a process-environment override) share
+	// the same boundary matcher without a parallel implementation.
+	let Owned:Vec<String> =
+		vec!["build".to_string(), ".git\\objects".to_string()];
+
+	assert!(Ignore::Fn_Owned(
+		std::path::Path::new("/repo/build/out.js"),
+		&Owned
+	));
+
+	assert!(Ignore::Fn_Owned(
+		std::path::Path::new("/repo/.git/objects/ab"),
+		&Owned
+	));
+
+	assert!(!Ignore::Fn_Owned(
+		std::path::Path::new("/repo/builder/out.js"),
+		&Owned
+	));
+
+	assert!(!Ignore::Fn_Owned(
+		std::path::Path::new("/repo/target/out.js"),
+		&Owned
+	));
+}
+
+#[test]
 fn Ignored_Events_Do_Not_Consume_Capacity() {
 	let mut Watched = Session::New(Options::New(Duration::from_millis(100), 1));
 

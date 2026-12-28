@@ -6,7 +6,9 @@
 //!   `Rest Inspect Fact` publishes into `Target/Knowledge.redb` in the same
 //!   pass that derives it: effect claims, Tauri configuration, Sky route
 //!   shells, VS Code lifecycle phases, prompt locations, exported constants,
-//!   server package reach and the normalized VS Code contributions fact.
+//!   server package reach, the normalized VS Code contributions fact, the
+//!   parsed VS Code protocol/schema/types/API/d.ts side-pass facts and the
+//!   fact-pass snapshot and scan coverage metadata.
 //! - A family MUST be declared through `Family!` and registered in
 //!   `Foundation::Family::All::Fn`; readers call `Read(Store)` and never parse
 //!   a JSON fact file.
@@ -39,6 +41,10 @@ pub mod ContributionWorkbenchModule;
 
 pub mod EffectClaim;
 
+pub mod FactScan;
+
+pub mod FactSnapshot;
+
 pub mod LifecyclePhase;
 
 pub mod PackageReach;
@@ -48,3 +54,39 @@ pub mod PromptLocation;
 pub mod RouteShell;
 
 pub mod TauriConfig;
+
+pub mod VSCodeAPI;
+
+pub mod VSCodeDTS;
+
+pub mod VSCodeDTSSurface;
+
+pub mod VSCodeProtocol;
+
+pub mod VSCodeProtocolAlias;
+
+pub mod VSCodeProtocolChannel;
+
+pub mod VSCodeProtocolInventory;
+
+pub mod VSCodeProtocolMethod;
+
+pub mod VSCodeProtocolProxy;
+
+pub mod VSCodeProtocolProxyOrder;
+
+pub mod VSCodeProtocolShape;
+
+pub mod VSCodeSchema;
+
+pub mod VSCodeSchemaAPI;
+
+pub mod VSCodeSchemaInterface;
+
+pub mod VSCodeSchemaMeta;
+
+pub mod VSCodeSchemaMethod;
+
+pub mod VSCodeSchemaType;
+
+pub mod VSCodeType;

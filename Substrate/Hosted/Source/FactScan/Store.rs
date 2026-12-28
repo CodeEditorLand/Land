@@ -11,14 +11,16 @@
 //!   record's JSON through a unique temporary sibling and a rename; `Ok(true)`
 //!   when this call created or healed the record, `Ok(false)` when the exact
 //!   bytes already existed.
-//! - `Prune::Fn(<Configuration>) -> Result<usize, String>`: removes abandoned
-//!   temporary files older than one hour, then, when `Max_Bytes > 0` and the
-//!   records exceed the budget, removes the oldest records until the total
-//!   fits; returns the number of files removed. It holds the cache lock
-//!   `<Directory>/cache.lock` while pruning.
-//! - `Clear::Fn(<Configuration>) -> Result<usize, String>`: removes every
-//!   `*.json` record and `*.tmp` file below `<Directory>/records` under the
-//!   same cache lock; returns the number of files removed.
+//! - `Prune::Fn(<Configuration>, <Clock>) -> Result<usize, String>`: removes
+//!   abandoned temporary files older than one hour, then, when `Max_Bytes > 0`
+//!   and the records exceed the budget, removes the oldest records until the
+//!   total fits; returns the number of files removed. It holds the cache lock
+//!   `<Directory>/cache.lock` while pruning; file ages and lock timing come
+//!   from the injected `Hosted::Time::Clock`.
+//! - `Clear::Fn(<Configuration>, <Clock>) -> Result<usize, String>`: removes
+//!   every `*.json` record and `*.tmp` file below `<Directory>/records` under
+//!   the same cache lock with the injected clock; returns the number of files
+//!   removed.
 //!
 //! ## Limits
 //!

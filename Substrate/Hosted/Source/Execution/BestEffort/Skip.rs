@@ -1,4 +1,4 @@
-//! # Reactor::BestEffort::Skip: the skipped-predicate decision helper
+//! # Hosted::Execution::BestEffort::Skip: the skipped-predicate decision helper
 //!
 //! ## Contract
 //!

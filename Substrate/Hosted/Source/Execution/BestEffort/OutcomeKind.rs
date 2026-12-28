@@ -1,4 +1,4 @@
-//! # Reactor::BestEffort::OutcomeKind: the unit category of an outcome
+//! # Hosted::Execution::BestEffort::OutcomeKind: the unit category of an outcome
 //!
 //! ## Contract
 //!

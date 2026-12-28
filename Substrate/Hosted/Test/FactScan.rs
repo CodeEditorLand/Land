@@ -27,16 +27,19 @@
 
 use std::{path::PathBuf, sync::atomic::AtomicBool, time::Duration};
 
-use Hosted::FactScan::{
-	Configuration,
-	Digest,
-	Key,
-	Lock,
-	Parallel,
-	Record,
-	Stats,
-	Store,
-	Version,
+use Hosted::{
+	FactScan::{
+		Configuration,
+		Digest,
+		Key,
+		Lock,
+		Parallel,
+		Record,
+		Stats,
+		Store,
+		Version,
+	},
+	Time::{Manual_Clock, System_Clock},
 };
 use serde::{Deserialize, Serialize};
 use TestSupport::Scratch;
@@ -396,7 +399,9 @@ fn Store_Writes_Reads_Heals_Prunes_And_Clears() {
 
 	Budget.Max_Bytes = 1;
 
-	assert_eq!(Store::Prune::Fn(&Budget), Ok(2));
+	let Clock = Manual_Clock::New(1_700_000_000_000);
+
+	assert_eq!(Store::Prune::Fn(&Budget, &Clock), Ok(2));
 
 	assert!(Store::Read::Fn::<Payload>(&Configuration, &Key).is_none());
 
@@ -412,7 +417,7 @@ fn Store_Writes_Reads_Heals_Prunes_And_Clears() {
 	// Clear removes records and temporaries alike under its lock.
 	assert_eq!(Store::Write::Fn(&Configuration, &Record), Ok(true));
 
-	assert_eq!(Store::Clear::Fn(&Configuration), Ok(2));
+	assert_eq!(Store::Clear::Fn(&Configuration, &Clock), Ok(2));
 
 	assert!(Store::Read::Fn::<Payload>(&Configuration, &Key).is_none());
 
@@ -426,9 +431,9 @@ fn Store_Writes_Reads_Heals_Prunes_And_Clears() {
 	// A missing records directory creates nothing and removes nothing.
 	let Missing = configuration(Root.join("missing"));
 
-	assert_eq!(Store::Prune::Fn(&Missing), Ok(0));
+	assert_eq!(Store::Prune::Fn(&Missing, &Clock), Ok(0));
 
-	assert_eq!(Store::Clear::Fn(&Missing), Ok(0));
+	assert_eq!(Store::Clear::Fn(&Missing, &Clock), Ok(0));
 
 	assert!(!Missing.Directory.exists());
 
@@ -446,6 +451,7 @@ fn Exclusive_Lock_Is_RAII_Refuses_Live_Stale_And_Cancelled() {
 		Duration::from_millis(50),
 		Duration::from_secs(3600),
 		None,
+		&System_Clock::New(),
 	)
 	.expect("first lock");
 
@@ -456,6 +462,7 @@ fn Exclusive_Lock_Is_RAII_Refuses_Live_Stale_And_Cancelled() {
 		Duration::from_millis(25),
 		Duration::from_secs(3600),
 		None,
+		&System_Clock::New(),
 	);
 
 	assert!(Held.is_err());
@@ -476,6 +483,7 @@ fn Exclusive_Lock_Is_RAII_Refuses_Live_Stale_And_Cancelled() {
 		Duration::from_millis(25),
 		Duration::from_secs(3600),
 		Some(&Cancel),
+		&System_Clock::New(),
 	);
 
 	assert!(Cancelled.is_err());
@@ -490,6 +498,7 @@ fn Exclusive_Lock_Is_RAII_Refuses_Live_Stale_And_Cancelled() {
 		Duration::from_millis(25),
 		Duration::ZERO,
 		None,
+		&System_Clock::New(),
 	)
 	.expect("stale lock is taken over");
 
@@ -498,6 +507,66 @@ fn Exclusive_Lock_Is_RAII_Refuses_Live_Stale_And_Cancelled() {
 	drop(Taken);
 
 	assert!(!Path.exists());
+
+	Scratch::Clean::Fn(&Root);
+}
+
+#[test]
+fn Manual_Clock_Drives_Lock_Wait_And_Stale_Takeover_Without_Sleeping() {
+	let Root = Scratch::Dir::Fn("hosted-factscan", "manual-lock");
+
+	let Path = Root.join("cache.lock");
+
+	let Live = Lock::Exclusive::Fn(
+		&Path,
+		Duration::from_millis(50),
+		Duration::from_secs(3600),
+		None,
+		&Manual_Clock::New(1_700_000_000_000),
+	)
+	.expect("first lock");
+
+	// A zero wait is already expired on the manual clock, so the live holder is
+	// refused immediately without the real 25 ms poll sleep.
+	let Refused = Lock::Exclusive::Fn(
+		&Path,
+		Duration::ZERO,
+		Duration::from_secs(3600),
+		None,
+		&Manual_Clock::New(1_700_000_000_000),
+	);
+
+	assert!(Refused.is_err());
+
+	assert!(Refused.err().expect("held error").contains("held by another run"));
+
+	drop(Live);
+
+	// Seed an unowned lock file; its modification time is the host's, while the
+	// injected wall reading is far past it.
+	std::fs::write(&Path, b"stale").expect("seed stale lock");
+
+	// The manual wall reading is far past the file's modification time, so the
+	// same lock is taken over as stale without reading the host clock.
+	let Future = Manual_Clock::New(10_000_000_000_000_000);
+
+	let Taken = Lock::Exclusive::Fn(
+		&Path,
+		Duration::ZERO,
+		Duration::from_secs(3600),
+		None,
+		&Future,
+	)
+	.expect("stale lock is taken over on manual wall time");
+
+	let Text = std::fs::read_to_string(&Path).expect("lock text");
+
+	assert!(
+		Text.contains(&format!("at={}", Future.Wall_Seconds())),
+		"lock timestamp comes from the injected clock: {Text}"
+	);
+
+	drop(Taken);
 
 	Scratch::Clean::Fn(&Root);
 }

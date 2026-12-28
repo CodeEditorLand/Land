@@ -641,3 +641,76 @@ fn Capture_Bounds_Bytes_And_Reports_Truncation() {
 
 	assert!(Empty.Truncated);
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn Await_Observed_Reports_The_Spawned_PID_Once_Before_Settlement() {
+	use std::sync::{
+		Arc,
+		atomic::{AtomicU32, Ordering},
+	};
+
+	let Observed = Arc::new(AtomicU32::new(0));
+
+	let Calls = Arc::new(AtomicU32::new(0));
+
+	let Observer_Observed = Arc::clone(&Observed);
+
+	let Observer_Calls = Arc::clone(&Calls);
+
+	let Spec = Shell_Specification("echo observed");
+
+	let Observer = move |PID:u32| {
+		Observer_Observed.store(PID, Ordering::SeqCst);
+
+		Observer_Calls.fetch_add(1, Ordering::SeqCst);
+	};
+
+	let Outcome = Run::Await_Observed(&Spec, &Cancellation::New(), &Observer)
+		.await
+		.expect("observed echo runs");
+
+	assert_eq!(Observer_Calls.load(Ordering::SeqCst), 1);
+
+	assert_ne!(Observed.load(Ordering::SeqCst), 0);
+
+	assert!(Outcome.Success);
+
+	assert_eq!(Outcome.Stdout.Text().trim(), "observed");
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn Piped_Stdin_Stays_Open_Without_Writing_Until_Cancelled() {
+	#[cfg(windows)]
+	let Script = "more > nul & echo done";
+
+	#[cfg(unix)]
+	let Script = "cat >/dev/null; echo done";
+
+	let mut Spec = Shell_Specification(Script);
+
+	Spec.Stdin = Stdin::Piped;
+
+	Spec.KillGrace = Duration::from_millis(100);
+
+	let Cancel = Cancellation::New();
+
+	let Await_Run = Run::Await(&Spec, &Cancel);
+
+	tokio::pin!(Await_Run);
+
+	let Early =
+		tokio::time::timeout(Duration::from_millis(300), &mut Await_Run).await;
+
+	assert!(
+		Early.is_err(),
+		"a piped stdin must stay open without EOF until the run settles"
+	);
+
+	Cancel.Cancel();
+
+	let Outcome = Await_Run.await.expect("cancelled piped run settles");
+
+	assert_eq!(Outcome.Status, Status::Cancelled);
+
+	assert_eq!(Outcome.InputError, None);
+}

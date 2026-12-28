@@ -21,11 +21,15 @@
 //!   `New(Root, Policy)` opens a root; `Write<T>(Key, Value)` atomically
 //!   replaces an entry through a `.land-cache-*` sibling temp; `Read<T>(Key)`
 //!   returns `Hit`, `Miss`, `Stale` or `Corrupt` after validating the schema,
-//!   slot and full producer/source identity; `Lease(Key)` takes an advisory
-//!   slot lease; `Evict(Key)`, `Collect()` and `Clear()` are the one guarded
-//!   eviction/GC/clean API that refuses actively leased entries and counts
-//!   refusals; `Close_Session()` ends session retention; `Stats()` returns
-//!   decision counters plus on-disk entries, bytes and leases.
+//!   slot and full producer/source identity; `Read_Entry(Key)` returns the
+//!   validated envelope; `Lease(Key)` takes an advisory slot lease;
+//!   `Evict(Key)`, `Collect()`, `Collect_Keeping(Key)` and `Clear()` are the
+//!   one guarded eviction/GC/clean API that refuses actively leased entries and
+//!   counts refusals; `Refresh(Key)` re-stamps one matching entry's last-used
+//!   time under the lock; `Entries()` lists every decodable entry for
+//!   blob-reference collection; `Close_Session()` ends session retention;
+//!   `Stats()` returns decision counters plus on-disk entries, bytes and
+//!   leases.
 //! - `Key::Key::Of(Namespace, Name, Producer_Digest, Source_Digest)` builds a
 //!   validated namespaced key whose slot hashes namespace and name while the
 //!   envelope records both digests. `Policy::Struct` carries `Limits`,
@@ -38,10 +42,10 @@
 //!
 //! ## Limits
 //!
-//! - Callers with their own on-disk manifest (Rest build cache, Maintain
-//!   bundle cache, extension archive cache) keep their manifest rows until
-//!   migrated; `Manager` is the shared layout, identity, lease, retention,
-//!   atomic write, eviction and stats owner for new and migrated wrappers.
+//! - Content-addressed blob files (`objects/`, `blobs/`) stay consumer-owned
+//!   beside the manager entries; the manager owns record identity, atomic
+//!   writes, leases, retention, guarded eviction/GC and stats, and consumers
+//!   use `Entries()` to decide which blobs are still referenced.
 
 #[path = "Cache/Limits.rs"]
 mod Limits_Impl;

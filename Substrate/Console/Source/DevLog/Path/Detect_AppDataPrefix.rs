@@ -51,14 +51,14 @@ fn Bases() -> Vec<String> {
 
 	#[cfg(target_os = "macos")]
 	{
-		if let Ok(Home) = std::env::var("HOME") {
+		if let Some(Home) = Hosted::Environment::Typed::ReadHomeDirectory() {
 			Out.push(format!("{Home}/Library/Application Support"));
 		}
 	}
 
 	#[cfg(windows)]
 	{
-		if let Ok(Base) = std::env::var("APPDATA") {
+		if let Some(Base) = Hosted::Environment::Typed::ReadAppDataDirectory() {
 			if !Base.is_empty() {
 				Out.push(Base);
 			}
@@ -67,13 +67,13 @@ fn Bases() -> Vec<String> {
 
 	#[cfg(all(unix, not(target_os = "macos")))]
 	{
-		if let Ok(Base) = std::env::var("XDG_DATA_HOME") {
+		if let Some(Base) = Hosted::Environment::Typed::ReadXDGDataHome() {
 			if !Base.is_empty() {
 				Out.push(Base);
 			}
 		}
 
-		if let Ok(Home) = std::env::var("HOME") {
+		if let Some(Home) = Hosted::Environment::Typed::ReadHomeDirectory() {
 			Out.push(format!("{Home}/.local/share"));
 		}
 	}

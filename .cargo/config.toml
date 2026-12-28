@@ -19,9 +19,16 @@ include = [
 [build]
 target-dir = "Target"
 rustdocflags = ["-Zunstable-options", "--enable-index-page"]
-# `jobs` is intentionally unset: Cargo defaults to the host's logical CPU
-# count (12 on the matrix host), while a hardcoded 8 left a third of the
-# machine idle on every cold compile.
+# Two parallel jobs, not Cargo's logical-CPU default (12 on the matrix host):
+# this host has no pagefile, so the commit limit equals physical RAM (32 GB)
+# and ~12 GB stays committed by the desktop. A cold dev build that runs
+# rolldown, the rolldown plugins and the large Substrate/Element rustc
+# processes at once exhausts that commit limit; rustc then dies with
+# `memory allocation of 2097152 bytes failed` / STATUS_STACK_BUFFER_OVERRUN.
+# Two jobs bound the peak commit charge while still overlapping rustc with
+# build scripts. Override per shell with `CARGO_BUILD_JOBS` or `--jobs` on a
+# host that has a pagefile or more free memory.
+jobs = 2
 
 [env]
 # Incremental compilation is off everywhere: it writes per-crate state that

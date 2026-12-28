@@ -5,8 +5,9 @@
 //! - `New(Program)` starts from the safe defaults: no arguments, inherited
 //!   working directory and environment, null stdin, captured stdout/stderr, no
 //!   deadline, a 1 MiB per-stream capture limit, a 250 ms kill grace and a
-//!   hidden console on Windows. `Stdin` may be set to `Null`, `Inherit` or
-//!   `Bytes` (written to a piped stdin and then closed).
+//!   hidden console on Windows. `Stdin` may be set to `Null`, `Inherit`,
+//!   `Bytes` (written to a piped stdin and then closed) or `Piped` (piped and
+//!   kept open, nothing written).
 //! - `With_Arguments`, `With_WorkingDirectory`, `With_Environment`,
 //!   `With_Stdout`, `With_Stderr`, `With_Timeout` and `With_OutputLimit` return
 //!   the specification with that field replaced.
@@ -22,7 +23,8 @@
 //!
 //! - The program is executed directly, never through a shell; arguments are
 //!   passed verbatim.
-//! - Stdin input is written once and closed; it is not interactive.
+//! - Stdin input is written once and closed, or held open without writing for
+//!   `Stdin::Piped`; it is not interactive.
 
 use std::{path::PathBuf, time::Duration};
 

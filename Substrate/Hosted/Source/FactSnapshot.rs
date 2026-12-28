@@ -2,23 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Manifest` records one fact tree as `Tables` (file name → row count and
-//!   lowercase SHA-256 of the exact file bytes), `Inputs` (root-relative input
-//!   path → SHA-256) and `Upstream` (source root, commit, scanned/skipped
-//!   coverage). It is written last, after every table, as the commit marker of
-//!   a fact generation.
-//! - `Manifest::Read(Dir)` parses `<Dir>/manifest.json`; a missing or malformed
-//!   manifest is an `Err` naming the path.
-//! - `Manifest::Write(Dir)` writes `<Dir>/manifest.json` through
-//!   `Hosted::File::WriteChangedAtomic` (unique sibling temporary + rename,
-//!   skipped when the existing bytes already match), so a reader never observes
-//!   a half-written manifest and an unchanged manifest keeps its mtime for
-//!   downstream content-addressed caches.
-//! - `Check(Dir, Root, Sources)` is read-only and returns every freshness
-//!   problem instead of stopping at the first: missing/invalid manifest, table
-//!   digest drift or missing table, upstream commit drift, input digest drift,
-//!   and per-row `SourceSHA256` drift against the current upstream source for
-//!   the tables named in `Sources.Tables`.
+//! - `Manifest` records one fact snapshot as `Tables` (file name → row count
+//!   and lowercase SHA-256 of the exact file bytes), `Inputs` (root-relative
+//!   input path → SHA-256) and `Upstream` (source root, commit, scanned/skipped
+//!   coverage). The typed `Store::Upstream::FactSnapshot` row is the single
+//!   stored form; this module owns the value type and its verification only,
+//!   and reads/writes no JSON file.
+//! - `Check_Manifest(&Manifest, Dir, Root, Sources)` is read-only and returns
+//!   every freshness problem instead of stopping at the first: table digest
+//!   drift or missing table, upstream commit drift, input digest drift, and
+//!   per-row `SourceSHA256` drift against the current upstream source for the
+//!   tables named in `Sources.Tables`.
 //! - `MUST` compare digests over raw bytes; no line-ending or whitespace
 //!   normalisation.
 //! - `MUST NOT` write, rename or delete anything; verification is a pure read
@@ -26,11 +20,8 @@
 //!
 //! ## Limits
 //!
-//! - Multi-file replacement is atomic per file (rename) and all-or-nothing by
-//!   protocol: the manifest is committed last and every table digest must match
-//!   it, so a crash between table renames leaves a manifest mismatch that the
-//!   next freshness check reports as stale and regenerates. It cannot make an
-//!   arbitrary set of renames one filesystem transaction.
+//! - The caller owns the store read/write of the typed snapshot row; this
+//!   module verifies the manifest value it is given.
 //! - The upstream commit check runs `git -C <Upstream.Root> rev-parse HEAD` and
 //!   is skipped when `Upstream.Commit` is empty or git cannot answer; the
 //!   per-row `SourceSHA256` check remains authoritative for row-bearing files.
@@ -52,9 +43,6 @@ use serde::{Deserialize, Serialize};
 
 /// Schema tag of a fact snapshot manifest.
 pub const Schema:&str = "land.fact-snapshot/1";
-
-/// File name of the manifest inside a fact tree.
-pub const File_Name:&str = "manifest.json";
 
 /// One table file recorded in a manifest.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -197,52 +185,6 @@ impl Manifest {
 	pub fn Add_Input(&mut self, Relative:&str, Bytes:&[u8]) {
 		self.Inputs
 			.insert(Relative.to_string(), crate::Digest::Bytes::Fn(Bytes));
-	}
-
-	/// Parse `<Dir>/manifest.json`.
-	///
-	/// # Errors
-	///
-	/// Returns a message naming the manifest path when it is missing,
-	/// unreadable or not a valid manifest.
-	pub fn Read(Dir:&Path) -> Result<Manifest, String> {
-		let Path = Dir.join(File_Name);
-
-		let Text = std::fs::read_to_string(&Path).map_err(|Why| {
-			format!(
-				"fact manifest {}: {Why} (regenerate: run `Maintain Facts`, or \
-				 `Rest.exe Fact` from Element/Rest)",
-				Path.display()
-			)
-		})?;
-
-		let Manifest:Manifest = serde_json::from_str(&Text).map_err(|Why| {
-			format!("fact manifest {}: {Why}", Path.display())
-		})?;
-
-		if Manifest.Schema != Schema {
-			return Err(format!(
-				"fact manifest {}: schema `{}` is not `{Schema}`",
-				Path.display(),
-				Manifest.Schema
-			));
-		}
-
-		Ok(Manifest)
-	}
-
-	/// Write `<Dir>/manifest.json` atomically (temporary sibling + rename)
-	/// when its bytes differ from the existing manifest.
-	///
-	/// # Errors
-	///
-	/// Returns the write or serialisation error naming the manifest.
-	pub fn Write(&self, Dir:&Path) -> Result<(), String> {
-		let Text = serde_json::to_string_pretty(self)
-			.map_err(|Why| format!("fact manifest: {Why}"))?;
-
-		crate::File::WriteChangedAtomic::Fn(&Dir.join(File_Name), &Text)
-			.map(|_Changed| ())
 	}
 
 	/// Check every recorded table against its recorded digest.
@@ -510,31 +452,38 @@ impl Manifest {
 	}
 }
 
-/// Run the full read-only freshness check over one fact tree.
-pub fn Check(Dir:&Path, Root:&Path, Sources:&Sources<'_>) -> Freshness {
+/// Run the full read-only freshness check over one fact snapshot value.
+pub fn Check_Manifest(
+	Manifest:&Manifest,
+	Dir:&Path,
+	Root:&Path,
+	Sources:&Sources<'_>,
+) -> Freshness {
 	let mut Problems:Vec<Problem> = Vec::new();
 
-	let Manifest = match Manifest::Read(Dir) {
-		Ok(Manifest) => Manifest,
+	if Manifest.Schema != Schema {
+		Problems.push(Problem::New(
+			"manifest",
+			format!(
+				"fact snapshot schema `{}` is not `{Schema}`",
+				Manifest.Schema
+			),
+		));
 
-		Err(Why) => {
-			Problems.push(Problem::New("manifest", Why));
+		return Freshness {
+			Fresh:false,
 
-			return Freshness {
-				Fresh:false,
+			Problems,
 
-				Problems,
+			Manifest:None,
 
-				Manifest:None,
+			Tables:0,
 
-				Tables:0,
+			Rows:0,
 
-				Rows:0,
-
-				Files:0,
-			};
-		},
-	};
+			Files:0,
+		};
+	}
 
 	let (Table_Problems, Tables) = Manifest.Verify_Tables(Dir);
 
@@ -550,5 +499,12 @@ pub fn Check(Dir:&Path, Root:&Path, Sources:&Sources<'_>) -> Freshness {
 
 	let Fresh = Problems.is_empty();
 
-	Freshness { Fresh, Problems, Manifest:Some(Manifest), Tables, Rows, Files }
+	Freshness {
+		Fresh,
+		Problems,
+		Manifest:Some((*Manifest).clone()),
+		Tables,
+		Rows,
+		Files,
+	}
 }

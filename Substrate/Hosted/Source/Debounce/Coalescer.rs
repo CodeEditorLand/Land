@@ -18,6 +18,9 @@
 //!   closed or already empty.
 //! - `Dispose() -> Dispose_Outcome`: closes permanently, advances the
 //!   generation, clears and counts pending entries.
+//! - `Get(&Key) -> Option<&Value>`: read-only view of a pending value so an
+//!   owner that merges values (for example maximum change kind) can fold the
+//!   previous value into the next `Submit` without a second pending map.
 //! - `Stats()`, `Pending()`, `Generation()`, `Is_Closed()`: read-only views.
 //!
 //! ## Limits
@@ -303,4 +306,9 @@ where
 	/// The configured delay (used by tests and owners that report their
 	/// bounds).
 	pub fn Delay(&self) -> Duration { self.Options.Delay }
+
+	/// Read-only view of the pending value for `Key`, if any.
+	pub fn Get(&self, Key:&Key) -> Option<&Value> {
+		self.Entries.get(Key).map(|Entry| &Entry.Value)
+	}
 }

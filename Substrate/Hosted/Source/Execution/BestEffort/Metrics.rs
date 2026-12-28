@@ -1,4 +1,4 @@
-//! # Reactor::BestEffort::Metrics: typed outcome and attempt counters
+//! # Hosted::Execution::BestEffort::Metrics: typed outcome and attempt counters
 //!
 //! ## Contract
 //!

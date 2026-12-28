@@ -2,12 +2,12 @@
 
 pub(in crate::DevLog) fn Fn() -> &'static Vec<String> {
 	TagCache.get_or_init(|| {
-		match std::env::var("Trace") {
-			Ok(Val) => {
+		match Hosted::Environment::Typed::ReadTrace() {
+			Some(Val) => {
 				Val.split(',').map(|Each| Each.trim().to_lowercase()).collect()
 			},
 
-			Err(_) => vec![],
+			None => vec![],
 		}
 	})
 }

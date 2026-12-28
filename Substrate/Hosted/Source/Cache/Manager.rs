@@ -30,16 +30,16 @@
 //!   actively leased entry. Lock contention records `Locked_Refused` and
 //!   changes nothing.
 //! - `Collect_Keeping(Key) / Collect_Keeping_At(Key, Now_Millis)`: `Collect`
-//!   with one protected key whose entry is never evicted by age or a
-//!   count/byte cap (the just-recorded entry of a producer); it still counts
-//!   toward the cap and can still be removed explicitly with `Evict`.
+//!   with one protected key whose entry is never evicted by age or a count/byte
+//!   cap (the just-recorded entry of a producer); it still counts toward the
+//!   cap and can still be removed explicitly with `Evict`.
 //! - `Refresh(Key) -> bool`: under the cache lock, re-stamp one matching
 //!   entry's `Updated` time to now without changing its payload; a missing,
 //!   stale, corrupt or lock-contended entry is left untouched and returns
 //!   `false`.
 //! - `Entries() -> Vec<Entry::Entry>`: every decodable, slot-consistent entry
-//!   under the root, for consumers that garbage-collect content-addressed
-//!   blobs referenced by their typed payloads.
+//!   under the root, for consumers that garbage-collect content-addressed blobs
+//!   referenced by their typed payloads.
 //! - `Clear() -> Stats::Snapshot`: under the cache lock removes every unleased
 //!   entry (`Cleared`), corrupt entries (`Corrupt_Removed`) and stale temps.
 //! - `Close_Session() -> Stats::Snapshot`: removes the owning session marker
@@ -160,6 +160,8 @@ struct Candidate {
 
 	Slot:String,
 
+	Name:String,
+
 	Leased:bool,
 }
 
@@ -198,6 +200,17 @@ impl Manager {
 
 	/// Store `Value` under `Key` through an atomic temporary sibling rename.
 	pub fn Write<T:Serialize>(&self, Key:&Key, Value:&T) -> Result<(), String> {
+		self.Write_At(Key, Value, Now_Millis())
+	}
+
+	/// Store `Value` under `Key` stamped `Updated_Millis` since the UNIX epoch.
+	/// Used to seed or age an entry with an explicit last-used time.
+	pub fn Write_At<T:Serialize>(
+		&self,
+		Key:&Key,
+		Value:&T,
+		Updated_Millis:u64,
+	) -> Result<(), String> {
 		let Payload = serde_json::to_value(Value)
 			.map_err(|Cause| format!("encode cache payload: {Cause}"))?;
 
@@ -207,7 +220,7 @@ impl Manager {
 			Retention::Session(Id) => Some(Id.clone()),
 		};
 
-		let Entry = Envelope::New(Key, Session, Payload, Now_Millis());
+		let Entry = Envelope::New(Key, Session, Payload, Updated_Millis);
 
 		self.Write_Envelope(Key, &Entry)?;
 
@@ -382,11 +395,15 @@ impl Manager {
 
 	/// Re-stamp one matching entry's `Updated` time to now under the cache
 	/// lock without changing its payload; `false` when absent, stale, corrupt
-	/// or locked.
+	/// or locked. The lock attempt does not wait: a hit refresh is best effort
+	/// and must never delay the caller.
 	pub fn Refresh(&self, Key:&Key) -> bool {
-		let Some(_Guard) = self.Lock() else {
-			self.Inner.Counters.Locked_Refused.fetch_add(1, Ordering::Relaxed);
-
+		let Some(_Guard) = Lock::Acquire(
+			&self.Inner.Root,
+			Lock_File,
+			std::time::Duration::ZERO,
+			self.Inner.Policy.Limits.Lock_Stale,
+		) else {
 			return false;
 		};
 
@@ -609,18 +626,19 @@ impl Manager {
 
 			let Protected = Keep.is_some_and(|Each| Each == Slot.as_str());
 
-			let Expired = !Protected && (self.Session_Closed(&Entry.Session) || {
-				match self.Inner.Policy.Limits.Max_Age {
-					None => false,
+			let Expired = !Protected
+				&& (self.Session_Closed(&Entry.Session) || {
+					match self.Inner.Policy.Limits.Max_Age {
+						None => false,
 
-					Some(Max_Age) => {
-						let Age = u64::try_from(Max_Age.as_millis())
-							.unwrap_or(u64::MAX);
+						Some(Max_Age) => {
+							let Age = u64::try_from(Max_Age.as_millis())
+								.unwrap_or(u64::MAX);
 
-						Now.saturating_sub(Entry.Updated) >= Age
-					},
-				}
-			});
+							Now.saturating_sub(Entry.Updated) >= Age
+						},
+					}
+				});
 
 			if Expired {
 				if Leased {
@@ -649,6 +667,8 @@ impl Manager {
 
 				Slot,
 
+				Name:Entry.Name,
+
 				Leased,
 			});
 		}
@@ -656,7 +676,7 @@ impl Manager {
 		Kept.sort_by(|Left, Right| {
 			Left.Updated
 				.cmp(&Right.Updated)
-				.then_with(|| Left.Path.cmp(&Right.Path))
+				.then_with(|| Left.Name.cmp(&Right.Name))
 		});
 
 		let mut Count = Kept.len() as u64;

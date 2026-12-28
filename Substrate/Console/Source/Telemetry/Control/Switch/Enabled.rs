@@ -6,7 +6,10 @@ pub fn Fn() -> bool {
 
 	if Current < 0 {
 		let Default = matches!(
-			R!(std::env::var("ConsoleTelemetry") |> Ok).as_deref(),
+			Hosted::Environment::Read::String(
+				Hosted::Environment::Typed::ConsoleTelemetry
+			)
+			.as_deref(),
 			Some("on") | Some("true") | Some("1")
 		);
 

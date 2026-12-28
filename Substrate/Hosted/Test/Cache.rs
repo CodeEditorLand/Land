@@ -642,3 +642,71 @@ fn Entry_Envelope_Validation_And_Lease_Helpers() {
 
 	Scratch::Clean::Fn(&Root);
 }
+
+#[test]
+fn Protected_Key_Refresh_And_Entry_Listing() {
+	let Root = Root_Of("protected-refresh");
+
+	let mut Limits = Unbounded_Limits();
+
+	Limits.Max_Entries = 1;
+
+	let Manager = Manager::New(&Root, Policy::Persistent().With_Limits(Limits));
+
+	let Old = Key_Of("old", "producer", "source");
+
+	let Keep = Key_Of("keep", "producer", "source");
+
+	Manager.Write(&Old, &Sample_Of("old", 1)).expect("old");
+
+	thread::sleep(Duration::from_millis(5));
+
+	Manager.Write(&Keep, &Sample_Of("keep", 2)).expect("keep");
+
+	let Before = match Manager.Read_Entry(&Keep) {
+		Read::Hit(Entry) => Entry,
+
+		Other => panic!("expected entry hit, got {Other:?}"),
+	};
+
+	assert_eq!(Before.Payload["Title"].as_str(), Some("keep"));
+
+	let After = Manager.Collect_Keeping(&Keep);
+
+	assert_eq!(After.Entries, 1);
+
+	assert_eq!(After.Evicted, 1);
+
+	assert!(matches!(Manager.Read::<Sample>(&Keep), Read::Hit(_)));
+
+	assert!(matches!(Manager.Read::<Sample>(&Old), Read::Miss));
+
+	let Listed = Manager.Entries();
+
+	assert_eq!(Listed.len(), 1);
+
+	assert_eq!(Listed[0].Name, "keep");
+
+	thread::sleep(Duration::from_millis(5));
+
+	assert!(Manager.Refresh(&Keep));
+
+	match Manager.Read_Entry(&Keep) {
+		Read::Hit(Entry) => {
+			assert!(Entry.Updated >= Before.Updated);
+
+			assert_eq!(Entry.Payload, Before.Payload);
+		},
+
+		Other => panic!("expected refreshed entry, got {Other:?}"),
+	}
+
+	let Stale = Key::Of("rest-test", "keep", "producer", "other-source")
+		.expect("valid key");
+
+	assert!(!Manager.Refresh(&Stale));
+
+	assert!(!Manager.Refresh(&Key_Of("missing", "producer", "source")));
+
+	Scratch::Clean::Fn(&Root);
+}

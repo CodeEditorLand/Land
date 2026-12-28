@@ -21,10 +21,11 @@
 //!   case, `Is_Canonical` for the lowercase spelling `Bytes` emits); it is the
 //!   one digest owner for every Element and Substrate.
 //! - `Identity` owns typed identifier newtypes (`RequestID`, `SessionID`,
-//!   `RunID`, `CorrelationID`), UUID v4 minting and validation (`UUID`),
-//!   OS-backed random bytes/hex (`Random`), a thread-safe monotonic `Counter`
-//!   and the process-salted monotonic `CorrelationID::Next`; Elements call it
-//!   instead of keeping local counters, salts or UUID formatting.
+//!   `RunID`, `CorrelationID`), UUID v4 minting (hyphenated and simple) and
+//!   validation (`UUID`), OS-backed random bytes/hex (`Random`), a thread-safe
+//!   monotonic `Counter` and the process-salted monotonic
+//!   `CorrelationID::Next`; Elements call it instead of keeping local counters,
+//!   salts or UUID formatting.
 //! - `Derivation` owns the shared typed, content-addressed compile-time
 //!   derivation engine (`Machine`, `Domain`, `Context`, `Key`, `Fingerprint`,
 //!   `Outcome`, `Emission`, `Artifact`, `Certificate`, `Finding`, `Store` and
@@ -74,6 +75,12 @@
 //!   `Sweep_Temps`): env-bounded limits, token-checked advisory lock, lexical
 //!   path cleanup, Rust source collection and stale temp sweeping used by the
 //!   Rest build cache and Eliminate emit cache.
+//! - `Persistence` owns the one typed versioned record persistence layer
+//!   (`Record`, `Migration`, `Options`, `Change`, `Error`, `Store`): schema and
+//!   version envelope with legacy bare-map migration, atomic writes through
+//!   `File::WriteAtomic`, corruption backups, shared per-path stores, coalesced
+//!   debounced flush with generation ordering, and committed key-level change
+//!   notifications.
 //! - `Glob` owns the shared wildcard matchers (`Compile` linear-time tables,
 //!   bounded `Cache`, `Escape`, `Match`, escape-aware `Match_Escaped`, and
 //!   `**`-aware `Match_Segments`); `globset` callers with character classes or
@@ -134,6 +141,10 @@
 //! - `Poison` owns recovering a guard from a poisoned standard mutex/rwlock
 //!   (`Recover`), so one panicking holder cannot cascade into every later
 //!   acquisition.
+//! - `SessionScope` owns one generation-fenced typed set/map for ext-host
+//!   session state (`Insert`/`Add`/`Get`/`Contains`/`Remove`/`Clear`/
+//!   `Generation` plus `_At_Generation` fenced forms), replacing ad-hoc
+//!   `OnceLock<Mutex<HashSet<...>>>` registries.
 //! - `Diagnostic` owns the structured diagnostic primitive shared with
 //!   `Element/Common/TypeScript/Function/RecordDiagnostic.ts`: stable `Code`
 //!   registry, `Severity`, `Correlation` IDs, `Registry` with bounded counters
@@ -208,9 +219,14 @@ pub mod ErrorTaxonomy;
 
 pub mod Escape;
 
+#[cfg(not(target_family = "wasm"))]
+pub mod Execution;
+
 pub mod ExtHostRPC;
 
 pub mod ExtensionManifest;
+
+pub mod Environment;
 
 pub mod FactSnapshot;
 
@@ -245,6 +261,9 @@ pub mod ProcessKind;
 
 pub mod Predicate;
 
+#[cfg(not(target_family = "wasm"))]
+pub mod Persistence;
+
 pub mod Poison;
 
 pub mod Platform;
@@ -265,4 +284,8 @@ pub mod URL;
 
 pub mod Walk;
 
+#[path = "SessionScope.rs"]
+mod SessionScope_Impl;
+
+pub use SessionScope_Impl::{SessionScope, Stale_Generation};
 pub use Spatial::Path;

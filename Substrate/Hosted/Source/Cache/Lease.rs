@@ -40,11 +40,11 @@ pub struct Guard {
 
 /// Acquire one advisory lease on `Slot` under `Root`.
 pub fn Acquire(Root:&Path, Slot:&str, _Ttl:Duration) -> Option<Guard> {
-	let Directory = Root.join(Directory);
+	let Directory_Path = Root.join(Directory);
 
-	std::fs::create_dir_all(&Directory).ok()?;
+	std::fs::create_dir_all(&Directory_Path).ok()?;
 
-	let At = Directory.join(format!(
+	let At = Directory_Path.join(format!(
 		"{Slot}.{}.{}.lease",
 		std::process::id(),
 		NEXT.fetch_add(1, Ordering::Relaxed)

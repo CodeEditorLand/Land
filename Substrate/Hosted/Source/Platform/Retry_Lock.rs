@@ -3,27 +3,28 @@
 //! ## Contract
 //!
 //! - `Policy`: `Attempts` total tries (at least one), `Initial` first delay and
-//!   `Maximum` delay ceiling; `Default` is 13 attempts, 25 ms initial and
-//!   200 ms maximum, matching Maintain's historical Windows mapping-lock write.
-//! - `Fn(<Operation>, <Transient>, <Policy>) -> Result<T, E>`: runs `Operation`,
-//!   returns the first success, retries only while `Transient(&Error)` is true
-//!   and attempts remain, and returns the final error unchanged. Delays come
-//!   from `Hosted::Backoff::Exponential::Fn` and sleep the calling thread.
+//!   `Maximum` delay ceiling; `Default` is 13 attempts, 25 ms initial and 200
+//!   ms maximum, matching Maintain's historical Windows mapping-lock write.
+//! - `Fn(<Operation>, <Transient>, <Policy>) -> Result<T, E>`: runs
+//!   `Operation`, returns the first success, retries only while
+//!   `Transient(&Error)` is true and attempts remain, and returns the final
+//!   error unchanged. Delays come from `Hosted::Backoff::Exponential::Fn` and
+//!   sleep the calling thread.
 //! - `Is_Transient(<io::Error>) -> bool`: true for `Interrupted`, `WouldBlock`,
 //!   Windows raw OS errors `5` (access denied / mapping lock), `32` (sharing
 //!   violation), `33` (lock violation) and `1224` (user-mapped file), and Unix
 //!   `EBUSY` (`16`) and `ETXTBSY` (`26`). Every other error is permanent.
-//! - `Write(<Path>, <Bytes>) -> io::Result<()>` and
-//!   `Rename(<From>, <To>) -> io::Result<()>`: `std::fs::write` / `rename`
-//!   under `Is_Transient` and the default policy.
+//! - `Write(<Path>, <Bytes>) -> io::Result<()>` and `Rename(<From>, <To>) ->
+//!   io::Result<()>`: `std::fs::write` / `rename` under `Is_Transient` and the
+//!   default policy.
 //!
 //! ## Limits
 //!
 //! - Synchronous only: the calling thread sleeps between attempts. Async or
 //!   actor callers must schedule their own timers instead.
 //! - Bounded and deterministic: no jitter, no infinite retry, no file locking
-//!   of its own and no classification beyond OS error codes/kinds. A
-//!   permanent permission error on Unix is never retried.
+//!   of its own and no classification beyond OS error codes/kinds. A permanent
+//!   permission error on Unix is never retried.
 
 /// Bounds for one transient-lock retry operation.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -112,11 +113,7 @@ pub fn Write(At:&Path, Bytes:&[u8]) -> std::io::Result<()> {
 
 /// Renames `From` to `To`, retrying transient mapping/sharing locks.
 pub fn Rename(From:&Path, To:&Path) -> std::io::Result<()> {
-	Fn(
-		|| std::fs::rename(From, To),
-		Is_Transient,
-		Policy::default(),
-	)
+	Fn(|| std::fs::rename(From, To), Is_Transient, Policy::default())
 }
 
 use std::{path::Path, time::Duration};

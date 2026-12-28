@@ -2,11 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Exclusive::Fn(Path, Wait, Stale, Cancel) -> Result<Guard, String>`:
-//!   creates `Path` with `create_new` and writes `pid=<pid> at=<unix seconds>`;
-//!   an existing lock younger than `Stale` is waited on up to `Wait`, an
-//!   existing lock older than `Stale` is removed and retried, and `Cancel`
-//!   stops the wait cooperatively.
+//! - `Exclusive::Fn(Path, Wait, Stale, Cancel, Clock) -> Result<Guard,
+//!   String>`: creates `Path` with `create_new` and writes `pid=<pid> at=<unix
+//!   seconds>` from `Clock::Wall_Seconds`; an existing lock younger than
+//!   `Stale` is waited on up to `Wait` (monotonic `Clock::Uptime`), an existing
+//!   lock older than `Stale` (wall reading against the file modification time)
+//!   is removed and retried, and `Cancel` stops the wait cooperatively.
 //! - `Guard` is the ownership token: dropping it removes the lock file.
 //! - `MUST` remove the lock file on drop and `MUST NOT` leave a half-created
 //!   lock on failure.

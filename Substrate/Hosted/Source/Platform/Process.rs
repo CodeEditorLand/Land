@@ -72,6 +72,15 @@
 //!   `Port_From_Network_Order`, `Select_Listener_PIDs`, `Collect_Descendants`
 //!   and `File_Time_To_Unix_Millis` carry the classification/ownership logic
 //!   with no OS calls so they can be compiled and tested in isolation.
+//! - `Supervisor` is the one typed supervisor/state machine for named
+//!   long-lived children (Cocoon, Air, the vanilla server, sidecars):
+//!   `ChildSpecification` (shared `Hosted::Process::Specification` command,
+//!   readiness probe, restart/backoff policy, shutdown order, ownership, lease
+//!   grace, bounded log channel and correlated `Event_Sink`),
+//!   `Start`/`Handle`/`Stop`/`Stop_All`, named restart controls, ordered
+//!   shutdown, correlated `Log_Record`/`Supervisor_Event` streams and the pure
+//!   `Supervisor_State` machine. It reuses this module's `Lease`, `Registry`,
+//!   `Terminate_Tree` and `Is_Alive` for orphan prevention and settlement.
 //!
 //! ## Limits
 //!
@@ -98,7 +107,10 @@
 //! - No Element, product or author names live here; callers pass their own
 //!   registry names, image names and command-line fragments.
 //!
-//! Schema index: this file is the whole owner and declares no child modules.
+//! Schema index: this file declares its child `Supervisor` and holds the
+//! lease, sweep, observation and termination items directly.
+
+pub mod Supervisor;
 
 /// How an owned process relates to its host lifetime.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

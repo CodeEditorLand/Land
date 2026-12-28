@@ -64,6 +64,12 @@ pub const REGEN:&str =
 pub const Artifact_Path:&str =
 	".config/land/generated/platform-freeze/Certificate.json";
 
+/// The shared provenance identity of this generator.
+fn Provenance_Generator() -> Hosted::Provenance::Emit::Generator {
+	Hosted::Provenance::Emit::Generator::New(GENERATOR, VERSION, ID, REGEN)
+		.With_Policy("BuildOnly")
+}
+
 /// The typed input of one platform-freeze derivation.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Input {
@@ -243,14 +249,10 @@ impl PlatformFreeze {
 			Present:Output.Source.is_some(),
 		};
 
-		Certificate.Generator = GENERATOR.to_string();
-
-		Certificate.Regen = REGEN.to_string();
-
 		// Build-time artifact: emitted per build target/variant by
 		// `PlatformFreeze::Emit` (or `Maintain Derivations Emit --Only
 		// Store.Freeze.Platform`), never a committed file.
-		Certificate.Policy = String::from("BuildOnly");
+		Hosted::Provenance::Emit::Attach(&Provenance_Generator(), Certificate);
 
 		let Source_Row = |Bytes:Option<Vec<u8>>| {
 			match Bytes {
@@ -360,39 +362,8 @@ impl PlatformFreeze {
 			.Key_Of::<Self>(Input)
 			.unwrap_or_else(|_| Hosted::Derivation::Key(String::new()));
 
-		let mut Certificate = Hosted::Derivation::Certificate {
-			Schema:SCHEMA.to_string(),
-
-			Machine:Hosted::Derivation::MachineVersion.to_string(),
-
-			Domain:ID.to_string(),
-
-			Generator:String::new(),
-
-			Version:VERSION.to_string(),
-
-			Input:Key.clone(),
-
-			Key,
-
-			Dependencies:Vec::new(),
-
-			Stages:Vec::new(),
-
-			Inputs:Vec::new(),
-
-			Outputs:Vec::new(),
-
-			Findings:Vec::new(),
-
-			Invariants:Vec::new(),
-
-			Regen:String::new(),
-
-			Policy:String::new(),
-
-			Metadata:std::collections::BTreeMap::new(),
-		};
+		let mut Certificate =
+			Hosted::Provenance::Emit::Draft(&Provenance_Generator(), &Key, &[]);
 
 		Self::Stamp(Output, &mut Certificate);
 
@@ -401,7 +372,7 @@ impl PlatformFreeze {
 
 	/// Render the canonical certificate document as deterministic pretty JSON.
 	pub fn Render_Certificate(Input:&Input, Output:&Output) -> String {
-		Hosted::Certificate::JSON(&Self::Certificate(Input, Output))
+		Hosted::Provenance::Emit::JSON(&Self::Certificate(Input, Output))
 			.unwrap_or_default()
 	}
 

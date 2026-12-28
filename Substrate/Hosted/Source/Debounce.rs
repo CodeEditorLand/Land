@@ -14,6 +14,8 @@
 //!   counted (drop-newest policy, no eviction).
 //! - `Coalescer::Submit(Key, Value, Now) -> Submit_Outcome`: `Accepted`,
 //!   `Coalesced`, `Full` or `Closed`.
+//! - `Coalescer::Get(&Key) -> Option<&Value>`: read-only view of a pending
+//!   value for an owner that merges the previous value before `Submit`.
 //! - `Coalescer::Arm_After(Now) -> Option<Arm>`: the earliest remaining delay
 //!   and the generation a timer must carry, or `None` when closed or empty.
 //! - `Coalescer::Tick(Generation, Now) -> Tick_Outcome`: a tick whose

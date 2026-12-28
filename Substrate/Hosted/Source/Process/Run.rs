@@ -6,6 +6,11 @@
 //!   the child with `kill_on_drop`, hidden console on Windows and its own
 //!   process group on Unix, then reads stdout and stderr concurrently while
 //!   selecting on cancellation, the one total deadline and the child's exit.
+//! - `Await_Observed(&Specification, &Cancellation, &Observer)`: the same run
+//!   with a synchronous `Observer(PID)` called immediately after a successful
+//!   spawn and before any tree guard, lease or IO forwarding, so a supervisor
+//!   can attach its named lease and publish the PID before descendants or
+//!   output exist. `Await` is `Await_Observed` with a no-op observer.
 //! - The first of cancellation, deadline or natural exit settles the run;
 //!   cancellation wins ties. Cancellation and timeout terminate the tree via
 //!   `Terminate::Stop_Async`, reap the child, drain readers for at most
@@ -28,6 +33,9 @@
 //!   closes the pipe; it runs concurrently with stdout/stderr readers, is
 //!   aborted with them on drop or termination, and any write error is reported
 //!   as `Outcome::InputError` rather than failing the run.
+//! - `Stdin::Piped` pipes stdin and keeps the write end open for the whole run
+//!   without writing; the handle closes when the run settles or its future is
+//!   dropped.
 //!
 //! ## Limits
 //!
@@ -76,6 +84,18 @@ pub async fn Await(
 
 	Cancel:&Cancellation,
 ) -> Result<Outcome, Error> {
+	Await_Observed(Specification, Cancel, &|_PID:u32| {}).await
+}
+
+/// Runs `Specification` and reports the spawned PID to `Observed` immediately
+/// after a successful spawn.
+pub async fn Await_Observed(
+	Specification:&Specification,
+
+	Cancel:&Cancellation,
+
+	Observed:&(dyn Fn(u32) + Send + Sync),
+) -> Result<Outcome, Error> {
 	let Started = Instant::now();
 
 	let mut Spawn = Command::new(&Specification.Program);
@@ -87,7 +107,7 @@ pub async fn Await(
 
 			Stdin::Inherit => Stdio::inherit(),
 
-			Stdin::Bytes(_) => Stdio::piped(),
+			Stdin::Bytes(_) | Stdin::Piped => Stdio::piped(),
 		})
 		.stdout(Stdio_Of(&Specification.Stdout))
 		.stderr(Stdio_Of(&Specification.Stderr))
@@ -125,6 +145,8 @@ pub async fn Await(
 
 	let PID = Child.id();
 
+	Observed(PID.unwrap_or(0));
+
 	let mut Guard = Terminate::Guard::New(PID, Specification.KillGrace);
 
 	// Windows: retain a kill-on-close job lease for the child's whole tree so
@@ -143,11 +165,21 @@ pub async fn Await(
 
 	let Input_Error = Arc::new(Mutex::new(None::<String>));
 
+	let mut Input_Handle = Child.stdin.take();
+
 	let mut Input_Task = Spawn_Writer(
-		Child.stdin.take(),
+		match &Specification.Stdin {
+			Stdin::Piped => None,
+
+			_ => Input_Handle.take(),
+		},
 		&Specification.Stdin,
 		Arc::clone(&Input_Error),
 	);
+
+	// `Stdin::Piped` keeps the write end open for the whole run: the handle
+	// lives until `Await_Observed` returns or its future is dropped.
+	let _Held_Input = Input_Handle;
 
 	let Stdout = Arc::new(Mutex::new(Capture::New()));
 

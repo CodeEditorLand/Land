@@ -20,25 +20,31 @@
 //! - `MUST` never fail a build because cache I/O failed: an unreadable,
 //!   malformed or unwritable manifest degrades to a miss and the existing path
 //!   still writes the output.
-//! - `MUST` leave rows sorted by output path and rewrite the manifest only when
-//!   its text changed (mechanism: `Render`, `Write_Manifest`).
-//! - `MUST` bound cache growth: after recording a miss, under the per-cache
-//!   lock, collection removes rows whose output file is gone, evicts rows older
-//!   than `LAND_REACTOR_EMIT_CACHE_MAX_AGE_SECS` (default 30 days) or beyond
-//!   `LAND_REACTOR_EMIT_CACHE_MAX_ENTRIES` (default 4096) or beyond
+//! - Records are typed `Hosted::Cache::Manager` entries under namespace
+//!   `eliminate-emit` (name the normalized output path, producer `FORMAT`,
+//!   source the input digest, payload `{ Input, Output }`); the manager owns
+//!   atomic replacement, identity validation, leases, eviction and the temp
+//!   sweep.
+//! - `MUST` bound cache growth: after recording a miss, collection removes rows
+//!   whose output file is gone through guarded `Manager::Evict`, collects rows
+//!   older than `LAND_REACTOR_EMIT_CACHE_MAX_AGE_SECS` (default 30 days) or
+//!   beyond `LAND_REACTOR_EMIT_CACHE_MAX_ENTRIES` (default 4096) or beyond
 //!   `LAND_REACTOR_EMIT_CACHE_MAX_BYTES` (default 512 MiB of referenced output
-//!   files), oldest-used first, and removes stale temporary files. A value of
-//!   `0` disables the corresponding cap. The just-recorded row is never
-//!   evicted. Collection only edits the manifest and its own temp files; it
-//!   never deletes an emitted output file.
-//! - `MUST` serialize manifest commits, hit-timestamp refreshes and collection
-//!   per cache directory with `<dir>/.land-emit-cache.lock`, acquired around
-//!   cache work only (never around `Form`/`Save`). Contention waits a bounded
-//!   time (`LAND_REACTOR_EMIT_CACHE_LOCK_MS`, default 2000 ms) and then skips
-//!   recording while the output is still written; a lock older than
+//!   files) through `Manager::Collect_Keeping` / guarded `Manager::Evict`,
+//!   oldest-used first, and sweeps stale `.land-cache-*` temporary files. A
+//!   value of `0` disables the corresponding cap. The just-recorded row is
+//!   protected and never evicted. Collection only edits manager entries and its
+//!   own temp files; it never deletes an emitted output file.
+//! - `MUST` serialize collection and hit-timestamp refreshes with the shared
+//!   manager lock `<dir>/.land-cache.lock`, acquired around cache work only
+//!   (never around `Form`/`Save`). Entry publication is an atomic temp-sibling
+//!   rename, so recording never waits on the lock and a busy lock never loses
+//!   the emitted output. Collection waits a bounded time
+//!   (`LAND_REACTOR_EMIT_CACHE_LOCK_MS`, default 2000 ms) and then leaves
+//!   collection best effort; a lock older than
 //!   `LAND_REACTOR_EMIT_CACHE_LOCK_STALE_MS` (default 300000 ms) may be stolen.
-//!   Hits read the atomically replaced manifest without the lock; a hit
-//!   refreshes its row's last-used timestamp at most once per
+//!   Hits read the atomically replaced entry without the lock and refresh their
+//!   last-used time through `Manager::Refresh` at most once per
 //!   `LAND_REACTOR_EMIT_CACHE_REFRESH_SECS` (default 300 s) using a
 //!   non-blocking lock attempt, so a busy lock never delays a hit.
 //! - Counters `Hits`, `Misses`, `Repairs` (a miss whose row matched this input
@@ -53,11 +59,12 @@
 //! - Only `Stage::Emit::Write` is cached; `Write_Checked::Fn` carries a
 //!   caller-supplied validator with no stable identity, so it always runs the
 //!   existing path.
-//! - Cache layout: `<dir>/manifest.tsv` maps output path to input digest,
-//!   output digest and last-used Unix seconds (four TSV columns; a legacy
-//!   three-column row parses with last-used `0`); emitted files stay at their
+//! - Cache layout: manager entries under `entries/eliminate-emit/<slot>/...`
+//!   (`land.cache-entry/1` envelope with producer `FORMAT`, source the input
+//!   digest and typed payload `{ Input, Output }`); emitted files stay at their
 //!   real output paths and are never stored as blobs or deleted by collection.
-//!   Any other file in the cache directory is left untouched.
+//!   The retired `manifest.tsv` and `.land-emit-cache.lock` are inert unknown
+//!   files; any other file in the cache directory is left untouched.
 //! - `MAX_BYTES` bounds the total size of output files referenced by manifest
 //!   rows, not bytes stored inside the cache directory; evicting a row only
 //!   makes the next emit at that path a miss.
@@ -70,27 +77,26 @@
 //!   commits stay best effort and temp files younger than
 //!   `LAND_REACTOR_EMIT_CACHE_TEMP_GRACE_SECS` (default 300 s) are never
 //!   pruned.
-//! - Format version 2 adds the last-used column and is part of the key tag, so
-//!   a version 1 manifest is a one-time miss that collection then prunes.
+//! - Format version 2 is part of the key tag and is the manager producer; the
+//!   retired TSV manifest is never read, so the first run after migration is a
+//!   one-time miss that records a manager entry.
 
-/// Manifest/key format version. Bump it when the key or manifest semantics
-/// change.
+/// Record/key format version and manager producer identity. Bump it when the
+/// key or record semantics change.
 const FORMAT:&str = "land-emit-cache/2";
 
 /// Inliner/format version tag. Bump it whenever the output of `Form`/`Save`
 /// changes; the source fingerprint below catches most edits automatically.
 const INLINER:&str = "eliminate-inliner/1";
 
-/// The manifest header line.
-const HEADER:&str = "# land-emit-cache manifest v2\n";
+/// Cache namespace of emit records in the shared manager.
+const NAMESPACE:&str = "eliminate-emit";
 
-/// Lock file inside the cache directory, held only around cache work.
-const LOCK_FILE:&str = ".land-emit-cache.lock";
+/// Prefix of sibling temp files swept by the shared manager (test seam).
+#[cfg(test)]
+const TEMP_PREFIX:&str = Hosted::Cache::Manager::Temp_Prefix;
 
-/// Prefix of sibling manifest temporary files written by `Write_Manifest`.
-const TEMP_PREFIX:&str = ".manifest.tsv.land-emit-tmp-";
-
-use Hosted::Cache::{Limits, Lock};
+use Hosted::Cache::Limits;
 
 /// Whether the reactor build cache is enabled for this process.
 pub(super) fn Enabled() -> bool { Hosted::Cache::Enabled::Fn() }
@@ -108,7 +114,7 @@ fn Trace(Context:&Context, What:&str) {
 /// Where the cache lives and how output paths are normalized.
 #[derive(Clone)]
 pub(super) struct Context {
-	/// Cache directory holding `manifest.tsv` and the lock file.
+	/// Cache directory holding manager `entries/` and the lock file.
 	Dir:PathBuf,
 
 	/// Directory relative `At` paths resolve against.
@@ -132,8 +138,8 @@ impl Context {
 		let Workspace = Hosted::File::Workspace_Root::Fn(&CWD)
 			.unwrap_or_else(|| CWD.clone());
 
-		let Dir = match std::env::var("LAND_REACTOR_BUILD_CACHE") {
-			Ok(Explicit) if !Explicit.trim().is_empty() => {
+		let Dir = match Hosted::Environment::Typed::ReadLandReactorBuildCache() {
+			Some(Explicit) if !Explicit.trim().is_empty() => {
 				let Given = PathBuf::from(Explicit.trim());
 
 				if Given.is_absolute() { Given } else { Workspace.join(Given) }
@@ -244,9 +250,6 @@ impl Counters {
 	}
 }
 
-/// Seconds since the Unix epoch; `0` when the clock is before it.
-fn Now_Secs() -> u64 { Hosted::Time::Now_Seconds::Fn() }
-
 /// One output's key: normalized path plus the digest of every input factor.
 struct Key {
 	Path:String,
@@ -254,8 +257,18 @@ struct Key {
 	Input:String,
 }
 
-/// One manifest row: the input digest that produced `Output` at this path and
-/// when the row was last written or used (Unix seconds).
+/// Typed manager payload of one record: the input digest that produced
+/// `Output` at this path.
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+struct Payload {
+	Input:String,
+
+	Output:String,
+}
+
+/// One record view: the input digest that produced `Output` at this path and
+/// when the entry was last written or used (Unix milliseconds, the manager's
+/// `Updated` stamp).
 #[derive(Clone, Debug, PartialEq, Eq)]
 struct Entry {
 	Input:String,
@@ -406,128 +419,92 @@ fn Key_Path(At:&Path, CWD:&Path, Workspace:&Path) -> Option<String> {
 	Some(Text)
 }
 
-/// The manifest file inside the cache directory.
-fn Manifest_Path(Dir:&Path) -> PathBuf { Dir.join("manifest.tsv") }
-
-/// Resolve a manifest key path to the emitted file it describes.
+/// Resolve a record key path to the emitted file it describes.
 fn Output_Path(Workspace:&Path, Path:&str) -> PathBuf {
 	let Given = PathBuf::from(Path);
 
 	if Given.is_absolute() { Given } else { Workspace.join(Given) }
 }
 
-/// Read the manifest; a missing, unreadable or malformed file reads as empty
-/// (every output misses and the next commit rewrites it).
-fn Read(Dir:&Path) -> BBTreeMap<String, Entry> {
-	let Ok(Text) = std::fs::read_to_string(Manifest_Path(Dir)) else {
-		return BBTreeMap::new();
-	};
-
-	Parse(&Text)
+/// The shared manager over this context's cache directory and limits.
+fn Manager_For(Context:&Context) -> Hosted::Cache::Manager::Manager {
+	Manager_With_Limits(Context, Context.Limits)
 }
 
-/// Parse manifest text, ignoring comments, blank lines and malformed rows.
-/// Rows are `input`, `output`, `path` and optional `used`; a three-column row
-/// (version 1) keeps `used = 0` so it is the first eviction candidate, while a
-/// fourth column that is not an unsigned integer rejects the row.
-fn Parse(Text:&str) -> BBTreeMap<String, Entry> {
+/// The shared manager over this context's cache directory with `Limits`.
+fn Manager_With_Limits(
+	Context:&Context,
+	Limits:Limits,
+) -> Hosted::Cache::Manager::Manager {
+	Hosted::Cache::Manager::Manager::New(
+		&Context.Dir,
+		Hosted::Cache::Policy::Struct::Persistent().With_Limits(Limits),
+	)
+}
+
+/// The manager key of one emit record.
+fn Manager_Key(Key:&Key) -> Option<Hosted::Cache::Key::Key> {
+	Hosted::Cache::Key::Key::Of(NAMESPACE, &Key.Path, FORMAT, &Key.Input).ok()
+}
+
+/// The manager key naming an existing envelope.
+fn Manager_Key_Of_Envelope(
+	Envelope:&Hosted::Cache::Entry::Entry,
+) -> Option<Hosted::Cache::Key::Key> {
+	Hosted::Cache::Key::Key::Of(
+		&Envelope.Namespace,
+		&Envelope.Name,
+		&Envelope.Producer,
+		&Envelope.Source,
+	)
+	.ok()
+}
+
+/// Decode one envelope's typed record; malformed payloads, non-canonical
+/// digests or a payload whose input differs from the envelope source are
+/// ignored.
+fn Decode_Envelope(Envelope:&Hosted::Cache::Entry::Entry) -> Option<Entry> {
+	if Envelope.Producer != FORMAT || Envelope.Namespace != NAMESPACE {
+		return None;
+	}
+
+	let Payload:Payload =
+		serde_json::from_value(Envelope.Payload.clone()).ok()?;
+
+	if !Is_Digest(&Payload.Input)
+		|| !Is_Digest(&Payload.Output)
+		|| Payload.Input != Envelope.Source
+	{
+		return None;
+	}
+
+	Some(Entry {
+		Input:Payload.Input,
+
+		Output:Payload.Output,
+
+		Used:Envelope.Updated,
+	})
+}
+
+/// Read every valid record as a path map (tests and inspection).
+#[cfg(test)]
+fn Read(Dir:&Path) -> BBTreeMap<String, Entry> {
+	let Manager = Hosted::Cache::Manager::Manager::New(
+		Dir,
+		Hosted::Cache::Policy::Struct::Persistent()
+			.With_Limits(Limits::default()),
+	);
+
 	let mut Entries = BBTreeMap::new();
 
-	for Line in Text.lines() {
-		if Line.is_empty() || Line.starts_with('#') {
-			continue;
+	for Envelope in Manager.Entries() {
+		if let Some(Entry) = Decode_Envelope(&Envelope) {
+			Entries.insert(Envelope.Name, Entry);
 		}
-
-		let Parts:Vec<&str> = Line.split('\t').collect();
-
-		let (Input, Output, Path, Used) = match Parts.as_slice() {
-			[Input, Output, Path] => (*Input, *Output, *Path, 0),
-
-			[Input, Output, Path, Used] => {
-				let Ok(Used) = Used.parse::<u64>() else {
-					continue;
-				};
-
-				(*Input, *Output, *Path, Used)
-			},
-
-			_ => continue,
-		};
-
-		if !Is_Digest(Input)
-			|| !Is_Digest(Output)
-			|| !Hosted::Cache::Valid_Path::Fn(Path)
-		{
-			continue;
-		}
-
-		Entries.insert(
-			Path.to_string(),
-			Entry { Input:Input.to_string(), Output:Output.to_string(), Used },
-		);
 	}
 
 	Entries
-}
-
-/// Render the manifest deterministically: header plus rows sorted by path.
-fn Render(Entries:&BBTreeMap<String, Entry>) -> String {
-	let mut Text = String::from(HEADER);
-
-	for (Path, Entry) in Entries {
-		Text.push_str(&Entry.Input);
-
-		Text.push('\t');
-
-		Text.push_str(&Entry.Output);
-
-		Text.push('\t');
-
-		Text.push_str(Path);
-
-		Text.push('\t');
-
-		Text.push_str(&Entry.Used.to_string());
-
-		Text.push('\n');
-	}
-
-	Text
-}
-
-/// Write the manifest atomically, leaving identical bytes untouched.
-fn Write_Manifest(
-	Dir:&Path,
-
-	Entries:&BBTreeMap<String, Entry>,
-) -> std::io::Result<()> {
-	let At = Manifest_Path(Dir);
-
-	let Text = Render(Entries);
-
-	if std::fs::read_to_string(&At).ok().as_deref() == Some(Text.as_str()) {
-		return Ok(());
-	}
-
-	std::fs::create_dir_all(Dir)?;
-
-	let Temp = Dir.join(format!(
-		"{TEMP_PREFIX}{}-{}",
-		std::process::id(),
-		NEXT.fetch_add(1, Ordering::Relaxed)
-	));
-
-	std::fs::write(&Temp, Text.as_bytes())?;
-
-	match std::fs::rename(&Temp, &At) {
-		Ok(()) => Ok(()),
-
-		Err(Why) => {
-			let _ = std::fs::remove_file(&Temp);
-
-			Err(Why)
-		},
-	}
 }
 
 /// A 64-character lower-case hex SHA-256.
@@ -550,46 +527,24 @@ fn Fresh(Entry:Option<&Entry>, Key:&Key, Output:Option<&str>) -> bool {
 	}
 }
 
-/// Acquire the per-directory cache lock, waiting at most `Wait`. Returns
-/// `None` on contention or when the cache directory cannot be written;
-/// callers then skip the cache write and keep the emitted output.
-fn Acquire(Context:&Context, Wait:std::time::Duration) -> Option<Lock> {
-	Lock::Acquire(&Context.Dir, LOCK_FILE, Wait, Context.Limits.Lock_Stale)
-}
-
 /// Refresh one hit row's last-used timestamp at most once per `Refresh`, under
-/// a non-blocking lock attempt. Best effort: a busy lock or failed write only
-/// leaves the row older, never delays or fails the hit.
-fn Refresh(Context:&Context, Key:&Key, Seen:&Entry) {
-	let Now = Now_Secs();
+/// the manager's non-blocking refresh. Best effort: a busy lock or failed
+/// write only leaves the row older, never delays or fails the hit.
+fn Refresh(
+	Context:&Context,
+	Manager_Key:&Hosted::Cache::Key::Key,
+	Seen:&Entry,
+) {
+	let Now = Hosted::Time::Now_Millis::Fn();
 
-	if std::time::Duration::from_secs(Now.saturating_sub(Seen.Used))
-		< Context.Limits.Refresh
-	{
+	let Interval =
+		u64::try_from(Context.Limits.Refresh.as_millis()).unwrap_or(u64::MAX);
+
+	if Now.saturating_sub(Seen.Used) < Interval {
 		return;
 	}
 
-	let Some(_Lock) = Acquire(Context, std::time::Duration::ZERO) else {
-		return;
-	};
-
-	let mut Entries = Read(&Context.Dir);
-
-	let Some(Current) = Entries.get_mut(&Key.Path) else {
-		return;
-	};
-
-	if Current.Input != Key.Input || Current.Output != Seen.Output {
-		return;
-	}
-
-	if Now <= Current.Used {
-		return;
-	}
-
-	Current.Used = Now;
-
-	let _ = Write_Manifest(&Context.Dir, &Entries);
+	let _ = Manager_For(Context).Refresh(Manager_Key);
 }
 
 /// Decide hit or miss for one emit without running the inliner or writing.
@@ -604,22 +559,33 @@ fn Begin_At(
 ) -> Option<Plan> {
 	let Key = Key_Of(At, Text, Producer, Context)?;
 
-	let Entries = Read(&Context.Dir);
+	let Manager_Key = Manager_Key(&Key)?;
+
+	let Manager = Manager_For(Context);
+
+	let Existing = match Manager.Read_Entry(&Manager_Key) {
+		Hosted::Cache::Manager::Read::Hit(Envelope) => {
+			Decode_Envelope(&Envelope).filter(|Entry| Entry.Input == Key.Input)
+		},
+
+		_ => None,
+	};
 
 	let Output = Hosted::Digest::File::Fn(At).ok();
 
-	let Existing = Entries.get(&Key.Path);
+	let Hit = Fresh(Existing.as_ref(), &Key, Output.as_deref());
 
-	let Hit = Fresh(Existing, &Key, Output.as_deref());
-
-	let Repair =
-		!Hit && Existing.map(|Entry| Entry.Input == Key.Input).unwrap_or(false);
+	let Repair = !Hit
+		&& Existing
+			.as_ref()
+			.map(|Entry| Entry.Input == Key.Input)
+			.unwrap_or(false);
 
 	if Hit {
 		Context.Counters.Hit();
 
-		if let Some(Entry) = Existing {
-			Refresh(Context, &Key, Entry);
+		if let Some(Entry) = &Existing {
+			Refresh(Context, &Manager_Key, Entry);
 		}
 
 		Trace(Context, &format!("hit: {}", Key.Path));
@@ -643,132 +609,144 @@ struct Collected {
 	Temps:u64,
 }
 
-/// The oldest-used row other than `Keep`, ties broken by path so eviction is
-/// deterministic.
-fn Oldest(Entries:&BBTreeMap<String, Entry>, Keep:&str) -> Option<String> {
-	Entries
-		.iter()
-		.filter(|(Path, _)| Path.as_str() != Keep)
-		.min_by(|(Path_A, A), (Path_B, B)| {
-			A.Used.cmp(&B.Used).then_with(|| Path_A.cmp(Path_B))
-		})
-		.map(|(Path, _)| Path.clone())
-}
-
-/// Remove leftover manifest temp files older than `Temp_Grace`. Must be called
-/// with the cache lock held; a temp file younger than the grace period may
-/// belong to a writer whose lock was stolen and is left alone.
-fn Sweep_Temps(Context:&Context) -> u64 {
-	Hosted::Cache::Sweep_Temps::Fn(
-		&Context.Dir,
-		TEMP_PREFIX,
-		Context.Limits.Temp_Grace,
-	)
-}
-
-/// Enforce the entry/age/size limits on `Entries`, drop rows whose output file
-/// is gone, and prune stale manifest temp files. Must be called with the cache
-/// lock held. Only manifest rows and this cache's own temp files are removed:
-/// emitted output files are never deleted, and unknown files in the cache
-/// directory are left untouched. `Keep` (the row just recorded) is never
-/// evicted, even when it alone exceeds a cap.
+/// Enforce dead-row, age, entry-count and referenced-output-byte limits through
+/// the shared manager's guarded collection/eviction, and sweep stale
+/// `.land-cache-*` temp files. Only records and this cache's own temp files
+/// are removed: emitted output files are never deleted, and unknown files in
+/// the cache directory are left untouched. `Keep` (the record just written) is
+/// protected and never evicted, even when it alone exceeds a cap.
 fn Collect(
 	Context:&Context,
 
-	Entries:&mut BBTreeMap<String, Entry>,
+	Manager:&Hosted::Cache::Manager::Manager,
 
-	Keep:&str,
+	Keep:&Key,
 ) -> Collected {
 	let Limits = Context.Limits;
 
-	let Now = Now_Secs();
-
 	let mut Evicted = 0u64;
 
-	let mut Sizes:BBTreeMap<String, u64> = BBTreeMap::new();
+	// Dead rows: the referenced output file is gone.
+	let mut Dead:Vec<Hosted::Cache::Key::Key> = Vec::new();
 
-	let mut Dead:Vec<String> = Vec::new();
+	for Envelope in Manager.Entries() {
+		if Decode_Envelope(&Envelope).is_none() {
+			continue;
+		}
 
-	for (Path, _) in Entries.iter() {
-		if let Some(Size) =
-			std::fs::metadata(Output_Path(&Context.Workspace, Path))
+		if Envelope.Name == Keep.Path {
+			continue;
+		}
+
+		let Present =
+			std::fs::metadata(Output_Path(&Context.Workspace, &Envelope.Name))
 				.ok()
 				.filter(|Meta| Meta.is_file())
-				.map(|Meta| Meta.len())
-		{
-			Sizes.insert(Path.clone(), Size);
-		} else if Path.as_str() != Keep {
-			Dead.push(Path.clone());
-		} else {
-			Sizes.insert(Path.clone(), 0);
+				.is_some();
+
+		if !Present {
+			if let Some(Dead_Key) = Manager_Key_Of_Envelope(&Envelope) {
+				Dead.push(Dead_Key);
+			}
 		}
 	}
 
-	for Path in Dead {
-		Entries.remove(&Path);
-
-		Evicted += 1;
-	}
-
-	if let Some(Max_Age) = Limits.Max_Age {
-		let Stale:Vec<String> = Entries
-			.iter()
-			.filter(|(Path, Entry)| {
-				Path.as_str() != Keep
-					&& std::time::Duration::from_secs(
-						Now.saturating_sub(Entry.Used),
-					) >= Max_Age
-			})
-			.map(|(Path, _)| Path.clone())
-			.collect();
-
-		for Path in Stale {
-			Entries.remove(&Path);
-
-			Sizes.remove(&Path);
-
-			Evicted += 1;
+	for Dead_Key in Dead {
+		if matches!(
+			Manager.Evict(&Dead_Key),
+			Hosted::Cache::Manager::Evict::Removed
+				| Hosted::Cache::Manager::Evict::Absent
+		) {
+			Evicted = Evicted.saturating_add(1);
 		}
 	}
 
-	if Limits.Max_Entries > 0 {
-		while Entries.len() > Limits.Max_Entries {
-			let Some(Victim) = Oldest(Entries, Keep) else {
-				break;
-			};
+	// Age and entry-count collection plus stale temp sweep; the manager's
+	// entry-byte cap is disabled because `Max_Bytes` bounds the referenced
+	// emitted output files enforced below.
+	let Count_Limits = Hosted::Cache::Limits { Max_Bytes:None, ..Limits };
 
-			Entries.remove(&Victim);
+	let Count_Manager = Manager_With_Limits(Context, Count_Limits);
 
-			Sizes.remove(&Victim);
+	let Snapshot = match Manager_Key(Keep) {
+		Some(Keep_Key) => Count_Manager.Collect_Keeping(&Keep_Key),
 
-			Evicted += 1;
-		}
-	}
+		None => Count_Manager.Collect(),
+	};
 
+	Evicted = Evicted
+		.saturating_add(Snapshot.Expired)
+		.saturating_add(Snapshot.Evicted)
+		.saturating_add(Snapshot.Corrupt_Removed);
+
+	let Temps = Snapshot.Temps_Removed;
+
+	// Referenced-output byte cap, oldest-used first, ties by logical path.
 	if let Some(Max_Bytes) = Limits.Max_Bytes {
-		let mut Total = Sizes
-			.values()
-			.copied()
-			.fold(0u64, |Sum, Size| Sum.saturating_add(Size));
+		let mut Survivors:Vec<(String, u64, u64, Hosted::Cache::Key::Key)> =
+			Vec::new();
 
-		while Total > Max_Bytes {
-			let Some(Victim) = Oldest(Entries, Keep) else {
-				break;
+		for Envelope in Manager.Entries() {
+			if Decode_Envelope(&Envelope).is_none() {
+				continue;
+			}
+
+			let Some(Record_Key) = Manager_Key_Of_Envelope(&Envelope) else {
+				continue;
 			};
 
-			Entries.remove(&Victim);
+			let Size = std::fs::metadata(Output_Path(
+				&Context.Workspace,
+				&Envelope.Name,
+			))
+			.ok()
+			.filter(|Meta| Meta.is_file())
+			.map(|Meta| Meta.len())
+			.unwrap_or(0);
 
-			Total = Total.saturating_sub(Sizes.remove(&Victim).unwrap_or(0));
+			Survivors.push((
+				Envelope.Name.clone(),
+				Envelope.Updated,
+				Size,
+				Record_Key,
+			));
+		}
 
-			Evicted += 1;
+		let mut Total =
+			Survivors.iter().map(|Each| Each.2).fold(0u64, u64::saturating_add);
+
+		if Total > Max_Bytes {
+			Survivors.sort_by(|Left, Right| {
+				Left.1.cmp(&Right.1).then_with(|| Left.0.cmp(&Right.0))
+			});
+
+			for Each in Survivors {
+				if Total <= Max_Bytes {
+					break;
+				}
+
+				if Each.0 == Keep.Path {
+					continue;
+				}
+
+				if matches!(
+					Manager.Evict(&Each.3),
+					Hosted::Cache::Manager::Evict::Removed
+						| Hosted::Cache::Manager::Evict::Absent
+				) {
+					Evicted = Evicted.saturating_add(1);
+
+					Total = Total.saturating_sub(Each.2);
+				}
+			}
 		}
 	}
 
-	Collected { Evicted, Temps:Sweep_Temps(Context) }
+	Collected { Evicted, Temps }
 }
 
-/// Record `Final`'s digest for a miss under the cache lock, then collect. Every
-/// cache I/O failure is ignored; the emitted output is already written.
+/// Record `Final`'s digest for a miss through the shared manager, then collect.
+/// Every cache I/O failure is ignored; the emitted output is already written.
 fn Commit(Plan:&Plan, Final:&str) {
 	if Plan.Hit {
 		return;
@@ -778,29 +756,29 @@ fn Commit(Plan:&Plan, Final:&str) {
 
 	let Output = Hosted::Digest::Bytes::Fn(Final.as_bytes());
 
-	let Some(_Lock) = Acquire(Context, Context.Limits.Lock_Wait) else {
-		Trace(
-			Context,
-			&format!("miss (lock busy; not recorded): {}", Plan.Key.Path),
-		);
-
+	let Some(Manager_Key) = Manager_Key(&Plan.Key) else {
 		return;
 	};
 
-	let mut Entries = Read(&Context.Dir);
+	let Manager = Manager_For(Context);
 
-	Entries.insert(
-		Plan.Key.Path.clone(),
-		Entry { Input:Plan.Key.Input.clone(), Output, Used:Now_Secs() },
-	);
+	let Row = Payload { Input:Plan.Key.Input.clone(), Output };
 
-	let Report = Collect(Context, &mut Entries, &Plan.Key.Path);
+	if Manager.Write(&Manager_Key, &Row).is_err() {
+		Trace(
+			Context,
+			&format!(
+				"miss (cache write failed; not recorded): {}",
+				Plan.Key.Path
+			),
+		);
 
-	let Written = Write_Manifest(&Context.Dir, &Entries).is_ok();
+		return;
+	}
 
-	Context
-		.Counters
-		.Pruned(if Written { Report.Evicted } else { 0 }, Report.Temps);
+	let Report = Collect(Context, &Manager, &Plan.Key);
+
+	Context.Counters.Pruned(Report.Evicted, Report.Temps);
 
 	if Report.Evicted > 0 || Report.Temps > 0 {
 		let Totals = Context.Counters.Snapshot();
@@ -854,10 +832,6 @@ fn Direct(At:&Path, Text:&str, Producer:&str) -> Result::Type<bool> {
 	super::Save::Fn(At, &Final)
 }
 
-/// Distinguishes sibling manifest temporary files and lock tokens written by
-/// one process.
-static NEXT:AtomicU64 = AtomicU64::new(0);
-
 use std::{
 	path::{Path, PathBuf},
 	sync::{
@@ -867,6 +841,7 @@ use std::{
 	},
 };
 
+#[cfg(test)]
 use bbtree::unsync::BBTreeMap;
 
 use crate::Contract::Result;

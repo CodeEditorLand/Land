@@ -21,17 +21,23 @@
 //!   when the manifest has neither `main` nor `browser`.
 //! - `ToFactRow(&Manifest, <Directory>) -> Value` projects the exact
 //!   `Land.VSCodeContributions/1` manifest row Rest publishes.
-//! - `Normalized(&Manifest) -> Value` and `ContributionRows(&Manifest) ->
-//!   Value` project the typed rows into the camelCase wire shape Mountain's
-//!   `ExtensionDescriptionStateDTO` and Cocoon's InitData consume; no consumer
-//!   re-parses raw `package.json` or re-derives activation events.
+//! - `Normalized(&Manifest) -> Value` projects the typed manifest into the one
+//!   cross-Element boundary row tagged `Land.ExtensionManifest/1` (identity,
+//!   entries, engines, contributes, activation events, typed contribution rows
+//!   and every manifest metadata field Mountain's
+//!   `ExtensionDescriptionStateDTO` and Cocoon's InitData carry);
+//!   `ParseNormalized(&Value) -> Option<Manifest>` is the inverse for a
+//!   boundary row, so caches and scanners consume the typed row instead of
+//!   rehydrating raw `package.json` values. `ContributionRows(&Manifest) ->
+//!   Value` projects the camelCase contribution rows embedded in the boundary.
 //! - `Messages(&Value) -> Map`, `Resolve(&mut Value, &Map)`,
 //!   `ResolveCounted(...)` and `ContainsPlaceholders(&Value)` own NLS
 //!   flattening and `%key%` substitution for Rest and Mountain.
 //! - `IsDeniedDirectory`, `IsTestOnlyExtension` and
-//!   `IsShippedBuiltin(<Directory>, &[String], <Deny>, <TestOnly>) -> bool` are
-//!   the one built-in inventory predicate shared by Rest's build-time manifest
-//!   scan and Mountain's runtime scan; the policy lists stay owned by
+//!   `IsIncludedBuiltin(<Directory>, &[String], <Deny>, <TestOnly>,
+//!   <IncludeTestOnly>) -> bool` are the one built-in inventory predicate
+//!   shared by Rest's build-time manifest scan and Mountain's runtime scan;
+//!   `IsShippedBuiltin` is the Test-off default. The policy lists stay owned by
 //!   `Common::Probe::ExtensionScan::Deny`.
 //! - Refuses nothing: a malformed or partial manifest yields the deterministic
 //!   fallbacks upstream uses (publisher from directory, name from directory,
@@ -97,14 +103,27 @@ pub fn IsShippedBuiltin(
 	Deny:&[&str],
 	TestOnly:&[&str],
 ) -> bool {
+	IsIncludedBuiltin(Directory, Excluded, Deny, TestOnly, false)
+}
+
+/// Whether a built-in directory belongs to the scanned inventory under the
+/// launch's test-extension policy: not denied, not hidden, not excluded by the
+/// build, and test-only names are admitted only when `IncludeTestOnly` is set.
+pub fn IsIncludedBuiltin(
+	Directory:&str,
+	Excluded:&[String],
+	Deny:&[&str],
+	TestOnly:&[&str],
+	IncludeTestOnly:bool,
+) -> bool {
 	!Directory.starts_with('.')
 		&& !IsDeniedDirectory(Directory, Deny)
-		&& !IsTestOnlyExtension(Directory, TestOnly)
+		&& (IncludeTestOnly || !IsTestOnlyExtension(Directory, TestOnly))
 		&& !Excluded.iter().any(|Each| Each == Directory)
 }
 
 /// One menu row from `contributes.menus`.
-#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MenuRow {
 	pub Command:String,
 	pub Group:String,
@@ -113,7 +132,7 @@ pub struct MenuRow {
 }
 
 /// One keybinding row from `contributes.keybindings`.
-#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct KeybindingRow {
 	pub Command:String,
 	pub Key:String,
@@ -122,7 +141,7 @@ pub struct KeybindingRow {
 }
 
 /// One configuration property row from `contributes.configuration`.
-#[derive(Clone, Debug, Default, PartialEq, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct ConfigurationRow {
 	pub Key:String,
 	pub Type:String,
@@ -143,14 +162,14 @@ pub struct ConfigurationRow {
 }
 
 /// One language-scoped default row from `contributes.configurationDefaults`.
-#[derive(Clone, Debug, Default, PartialEq, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct ConfigurationDefaultRow {
 	pub Key:String,
 	pub Value:Value,
 }
 
 /// One view row from `contributes.views`.
-#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ViewRow {
 	pub Container:String,
 	pub ID:String,
@@ -159,7 +178,7 @@ pub struct ViewRow {
 }
 
 /// One view container row from `contributes.viewsContainers`.
-#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ViewContainerRow {
 	pub ID:String,
 	pub Location:String,
@@ -167,7 +186,7 @@ pub struct ViewContainerRow {
 }
 
 /// One language row from `contributes.languages`.
-#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LanguageRow {
 	pub Aliases:Vec<String>,
 	pub Extensions:Vec<String>,
@@ -177,7 +196,7 @@ pub struct LanguageRow {
 }
 
 /// One grammar row from `contributes.grammars`.
-#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct GrammarRow {
 	pub Language:String,
 	pub Path:String,
@@ -186,7 +205,7 @@ pub struct GrammarRow {
 
 /// One theme row from `contributes.themes` / `iconThemes` /
 /// `productIconThemes`.
-#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ThemeRow {
 	pub ID:String,
 	pub Kind:String,
@@ -196,7 +215,7 @@ pub struct ThemeRow {
 }
 
 /// One contributes section count.
-#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SectionRow {
 	pub Count:usize,
 	pub Name:String,
@@ -219,8 +238,24 @@ pub struct Manifest {
 	pub ImplicitActivationEvents:Vec<String>,
 	pub NormalizedActivationEvents:Vec<String>,
 	pub ExtensionDependencies:Vec<String>,
+	pub ExtensionDependenciesDeclared:bool,
 	pub ExtensionPack:Vec<String>,
+	pub ExtensionPackDeclared:bool,
 	pub EnabledAPIProposals:Vec<String>,
+	pub ModuleType:Option<String>,
+	pub IsUnderDevelopment:Option<bool>,
+	pub Categories:Option<Vec<String>>,
+	pub Keywords:Option<Vec<String>>,
+	pub Repository:Option<Value>,
+	pub Bugs:Option<Value>,
+	pub Homepage:Option<String>,
+	pub License:Option<String>,
+	pub Icon:Option<String>,
+	pub AIKey:Option<String>,
+	pub ExtensionKind:Option<Value>,
+	pub Capabilities:Option<Value>,
+	pub Preview:Option<bool>,
+	pub API:Option<String>,
 	pub Commands:Vec<String>,
 	pub Menus:Vec<MenuRow>,
 	pub Keybindings:Vec<KeybindingRow>,
@@ -259,6 +294,35 @@ fn Strings(Value:&Value, Key:&str) -> Vec<String> {
 	Out.dedup();
 
 	Out
+}
+
+/// Optional string array preserving declaration order and presence: absent or
+/// non-array fields yield `None`, an explicit array yields `Some`.
+fn OptionalStrings(Value:&Value, Key:&str) -> Option<Vec<String>> {
+	Value.get(Key).and_then(Value::as_array).map(|Items| {
+		Items
+			.iter()
+			.filter_map(|Each| Each.as_str().map(str::to_string))
+			.collect()
+	})
+}
+
+/// Optional non-null value copied from the raw manifest.
+fn OptionalValue(Value:&Value, Key:&str) -> Option<Value> {
+	Value.get(Key).filter(|Each| !Each.is_null()).cloned()
+}
+
+/// Read a string array out of an already-decoded normalized value.
+fn StringsOf(Value:Option<&Value>) -> Vec<String> {
+	Value
+		.and_then(Value::as_array)
+		.map(|Items| {
+			Items
+				.iter()
+				.filter_map(|Each| Each.as_str().map(str::to_string))
+				.collect()
+		})
+		.unwrap_or_default()
 }
 
 fn Array<'a>(Value:&'a Value, Key:&str) -> &'a [Value] {
@@ -746,8 +810,28 @@ pub fn Parse(Directory:&str, Source:&Value) -> Manifest {
 		ImplicitActivationEvents:Implicit,
 		NormalizedActivationEvents:Normalized,
 		ExtensionDependencies:Strings(Source, "extensionDependencies"),
+		ExtensionDependenciesDeclared:Source
+			.get("extensionDependencies")
+			.is_some(),
 		ExtensionPack:Strings(Source, "extensionPack"),
+		ExtensionPackDeclared:Source.get("extensionPack").is_some(),
 		EnabledAPIProposals:Enabled,
+		ModuleType:Text(Source, "type"),
+		IsUnderDevelopment:Source
+			.get("isUnderDevelopment")
+			.and_then(Value::as_bool),
+		Categories:OptionalStrings(Source, "categories"),
+		Keywords:OptionalStrings(Source, "keywords"),
+		Repository:OptionalValue(Source, "repository"),
+		Bugs:OptionalValue(Source, "bugs"),
+		Homepage:Text(Source, "homepage"),
+		License:Text(Source, "license"),
+		Icon:Text(Source, "icon"),
+		AIKey:Text(Source, "aiKey"),
+		ExtensionKind:OptionalValue(Source, "extensionKind"),
+		Capabilities:OptionalValue(Source, "capabilities"),
+		Preview:Source.get("preview").and_then(Value::as_bool),
+		API:Text(Source, "api"),
 		Commands,
 		Menus,
 		Keybindings,
@@ -813,28 +897,260 @@ pub fn ContributionRows(Manifest:&Manifest) -> Value {
 }
 
 /// Project the typed manifest into the camelCase normalized extension row
-/// (identity, entries, activation events, contributions) used by generated
-/// rows and the Cocoon InitData boundary.
+/// tagged `Land.ExtensionManifest/1`: identity, entries, engines, contributes,
+/// activation events, contribution rows and every manifest metadata field
+/// Mountain's `ExtensionDescriptionStateDTO` and Cocoon's InitData carry.
+/// Optional fields are omitted when absent so the row preserves the raw
+/// manifest's absent-versus-empty distinction.
 pub fn Normalized(Manifest:&Manifest) -> Value {
-	json!({
-		"activationEvents": &Manifest.NormalizedActivationEvents,
-		"browser": &Manifest.Browser,
-		"contributes": &Manifest.Contributes,
-		"contributionRows": ContributionRows(Manifest),
-		"declaredActivationEvents": &Manifest.ActivationEvents,
-		"description": Manifest.Description.clone().unwrap_or_default(),
-		"displayName": Manifest.DisplayName.clone().unwrap_or_else(|| Manifest.Name.clone()),
-		"enabledApiProposals": &Manifest.EnabledAPIProposals,
-		"engines": &Manifest.Engines,
-		"extensionDependencies": &Manifest.ExtensionDependencies,
-		"extensionPack": &Manifest.ExtensionPack,
-		"identifier": { "_lower": Manifest.ID.to_lowercase(), "value": &Manifest.ID },
-		"implicitActivationEvents": &Manifest.ImplicitActivationEvents,
-		"main": &Manifest.Main,
-		"name": &Manifest.Name,
-		"publisher": &Manifest.Publisher,
-		"schema": Schema,
-		"version": &Manifest.Version,
+	let mut Out = Map::new();
+
+	Out.insert(
+		String::from("activationEvents"),
+		json!(&Manifest.NormalizedActivationEvents),
+	);
+
+	if let Some(Value) = &Manifest.AIKey {
+		Out.insert(String::from("aiKey"), json!(Value));
+	}
+
+	if let Some(Value) = &Manifest.API {
+		Out.insert(String::from("api"), json!(Value));
+	}
+
+	if let Some(Value) = &Manifest.Browser {
+		Out.insert(String::from("browser"), json!(Value));
+	}
+
+	if let Some(Value) = &Manifest.Bugs {
+		Out.insert(String::from("bugs"), json!(Value));
+	}
+
+	if let Some(Value) = &Manifest.Capabilities {
+		Out.insert(String::from("capabilities"), json!(Value));
+	}
+
+	if let Some(Value) = &Manifest.Categories {
+		Out.insert(String::from("categories"), json!(Value));
+	}
+
+	Out.insert(String::from("contributes"), Manifest.Contributes.clone());
+
+	Out.insert(String::from("contributionRows"), ContributionRows(Manifest));
+
+	Out.insert(
+		String::from("declaredActivationEvents"),
+		json!(&Manifest.ActivationEvents),
+	);
+
+	if let Some(Value) = &Manifest.Description {
+		Out.insert(String::from("description"), json!(Value));
+	}
+
+	if let Some(Value) = &Manifest.DisplayName {
+		Out.insert(String::from("displayName"), json!(Value));
+	}
+
+	Out.insert(
+		String::from("enabledApiProposals"),
+		json!(&Manifest.EnabledAPIProposals),
+	);
+
+	Out.insert(String::from("engines"), Manifest.Engines.clone());
+
+	if Manifest.ExtensionDependenciesDeclared {
+		Out.insert(
+			String::from("extensionDependencies"),
+			json!(&Manifest.ExtensionDependencies),
+		);
+	}
+
+	if let Some(Value) = &Manifest.ExtensionKind {
+		Out.insert(String::from("extensionKind"), json!(Value));
+	}
+
+	if Manifest.ExtensionPackDeclared {
+		Out.insert(
+			String::from("extensionPack"),
+			json!(&Manifest.ExtensionPack),
+		);
+	}
+
+	if let Some(Value) = &Manifest.Homepage {
+		Out.insert(String::from("homepage"), json!(Value));
+	}
+
+	if let Some(Value) = &Manifest.Icon {
+		Out.insert(String::from("icon"), json!(Value));
+	}
+
+	Out.insert(
+		String::from("identifier"),
+		json!({ "_lower": Manifest.ID.to_lowercase(), "value": &Manifest.ID }),
+	);
+
+	Out.insert(
+		String::from("implicitActivationEvents"),
+		json!(&Manifest.ImplicitActivationEvents),
+	);
+
+	if let Some(Value) = &Manifest.IsUnderDevelopment {
+		Out.insert(String::from("isUnderDevelopment"), json!(Value));
+	}
+
+	if let Some(Value) = &Manifest.Keywords {
+		Out.insert(String::from("keywords"), json!(Value));
+	}
+
+	if let Some(Value) = &Manifest.License {
+		Out.insert(String::from("license"), json!(Value));
+	}
+
+	if let Some(Value) = &Manifest.Main {
+		Out.insert(String::from("main"), json!(Value));
+	}
+
+	Out.insert(String::from("name"), json!(&Manifest.Name));
+
+	if let Some(Value) = &Manifest.Preview {
+		Out.insert(String::from("preview"), json!(Value));
+	}
+
+	Out.insert(String::from("publisher"), json!(&Manifest.Publisher));
+
+	if let Some(Value) = &Manifest.Repository {
+		Out.insert(String::from("repository"), json!(Value));
+	}
+
+	Out.insert(String::from("schema"), json!(Schema));
+
+	if let Some(Value) = &Manifest.ModuleType {
+		Out.insert(String::from("type"), json!(Value));
+	}
+
+	Out.insert(String::from("version"), json!(&Manifest.Version));
+
+	Value::Object(Out)
+}
+
+/// Consume one `Land.ExtensionManifest/1` normalized row back into the typed
+/// manifest. Returns `None` for a foreign schema, a missing identity or a
+/// malformed typed contribution row; callers then fall back to a legacy raw
+/// manifest migration or skip the row.
+pub fn ParseNormalized(Row:&Value) -> Option<Manifest> {
+	if Row.get("schema").and_then(Value::as_str) != Some(Schema) {
+		return None;
+	}
+
+	let Publisher = Row.get("publisher").and_then(Value::as_str)?.to_string();
+
+	let Name = Row.get("name").and_then(Value::as_str)?.to_string();
+
+	let Version = Row.get("version").and_then(Value::as_str)?.to_string();
+
+	let ID = Row
+		.pointer("/identifier/value")
+		.and_then(Value::as_str)
+		.filter(|Each| !Each.is_empty())
+		.map(str::to_string)
+		.unwrap_or_else(|| format!("{Publisher}.{Name}"));
+
+	let Contributes =
+		Row.get("contributes").cloned().unwrap_or_else(|| json!({}));
+
+	let Rows =
+		Row.get("contributionRows").cloned().unwrap_or_else(|| json!({}));
+
+	let Typed = |Key:&str| -> Option<Value> {
+		Some(Rows.get(Key).cloned().unwrap_or_else(|| json!([])))
+	};
+
+	let Declared = match Row.get("declaredActivationEvents") {
+		Some(Each) => StringsOf(Some(Each)),
+
+		None => {
+			StringsOf(
+				Row.get("activationEvents")
+					.or_else(|| Rows.get("declaredActivationEvents")),
+			)
+		},
+	};
+
+	let Implicit = match Row.get("implicitActivationEvents") {
+		Some(Each) => StringsOf(Some(Each)),
+
+		None => StringsOf(Rows.get("implicitActivationEvents")),
+	};
+
+	let NormalizedEvents = match Row.get("activationEvents") {
+		Some(Each) => StringsOf(Some(Each)),
+
+		None => StringsOf(Rows.get("activationEvents")),
+	};
+
+	Some(Manifest {
+		ID,
+		Publisher,
+		Name,
+		Version,
+		DisplayName:Row
+			.get("displayName")
+			.and_then(Value::as_str)
+			.map(str::to_string),
+		Description:Row
+			.get("description")
+			.and_then(Value::as_str)
+			.map(str::to_string),
+		Main:Row.get("main").and_then(Value::as_str).map(str::to_string),
+		Browser:Row.get("browser").and_then(Value::as_str).map(str::to_string),
+		Engines:Row
+			.get("engines")
+			.cloned()
+			.unwrap_or_else(|| json!({ "vscode": "*" })),
+		Contributes,
+		ActivationEvents:Declared,
+		ImplicitActivationEvents:Implicit,
+		NormalizedActivationEvents:NormalizedEvents,
+		ExtensionDependencies:StringsOf(Row.get("extensionDependencies")),
+		ExtensionDependenciesDeclared:Row
+			.get("extensionDependencies")
+			.is_some(),
+		ExtensionPack:StringsOf(Row.get("extensionPack")),
+		ExtensionPackDeclared:Row.get("extensionPack").is_some(),
+		EnabledAPIProposals:StringsOf(Row.get("enabledApiProposals")),
+		ModuleType:Row.get("type").and_then(Value::as_str).map(str::to_string),
+		IsUnderDevelopment:Row
+			.get("isUnderDevelopment")
+			.and_then(Value::as_bool),
+		Categories:OptionalStrings(Row, "categories"),
+		Keywords:OptionalStrings(Row, "keywords"),
+		Repository:OptionalValue(Row, "repository"),
+		Bugs:OptionalValue(Row, "bugs"),
+		Homepage:Row
+			.get("homepage")
+			.and_then(Value::as_str)
+			.map(str::to_string),
+		License:Row.get("license").and_then(Value::as_str).map(str::to_string),
+		Icon:Row.get("icon").and_then(Value::as_str).map(str::to_string),
+		AIKey:Row.get("aiKey").and_then(Value::as_str).map(str::to_string),
+		ExtensionKind:OptionalValue(Row, "extensionKind"),
+		Capabilities:OptionalValue(Row, "capabilities"),
+		Preview:Row.get("preview").and_then(Value::as_bool),
+		API:Row.get("api").and_then(Value::as_str).map(str::to_string),
+		Commands:StringsOf(Rows.get("commands")),
+		Menus:serde_json::from_value(Typed("menus")?).ok()?,
+		Keybindings:serde_json::from_value(Typed("keybindings")?).ok()?,
+		Configurations:serde_json::from_value(Typed("configurations")?).ok()?,
+		ConfigurationDefaults:serde_json::from_value(Typed(
+			"configurationDefaults",
+		)?)
+		.ok()?,
+		Views:serde_json::from_value(Typed("views")?).ok()?,
+		ViewContainers:serde_json::from_value(Typed("viewContainers")?).ok()?,
+		Languages:serde_json::from_value(Typed("languages")?).ok()?,
+		Grammars:serde_json::from_value(Typed("grammars")?).ok()?,
+		Themes:serde_json::from_value(Typed("themes")?).ok()?,
+		Sections:serde_json::from_value(Typed("sections")?).ok()?,
 	})
 }
 
@@ -995,9 +1311,22 @@ mod Test {
 			"engines": {"vscode": "^1.80.0"},
 			"extensionDependencies": ["vscode.other"],
 			"extensionPack": [],
+			"aiKey": "sample-ai-key",
+			"api": "1",
+			"bugs": {"url": "https://example.invalid/issues"},
+			"capabilities": {"untrustedWorkspaces": {"supported": "limited"}},
+			"categories": ["SCM Providers"],
+			"extensionKind": ["workspace"],
+			"homepage": "https://example.invalid",
+			"icon": "resources/icon.png",
+			"keywords": ["sample"],
+			"license": "MIT",
 			"main": "./out/main.js",
 			"name": "ext",
+			"preview": true,
 			"publisher": "test",
+			"repository": {"url": "https://example.invalid/repository"},
+			"type": "commonjs",
 			"version": "1.2.3"
 		})
 	}
@@ -1154,6 +1483,62 @@ mod Test {
 		assert_eq!(Wire["contributionRows"]["commands"], json!(["test.cmd"]));
 
 		assert_eq!(Wire["activationEvents"], Row["NormalizedActivationEvents"]);
+
+		assert!(Wire.get("manifest").is_none());
+
+		assert_eq!(Wire["categories"], json!(["SCM Providers"]));
+
+		assert_eq!(Wire["aiKey"], "sample-ai-key");
+
+		assert_eq!(Wire["extensionKind"], json!(["workspace"]));
+
+		let Restored =
+			ParseNormalized(&Wire).expect("normalized row round-trips");
+
+		assert_eq!(Restored, Parsed);
+
+		assert_eq!(Normalized(&Restored), Wire);
+	}
+
+	#[test]
+	fn normalized_rows_omit_absent_optional_fields_and_reject_foreign_schemas()
+	{
+		let Parsed = Parse("acme.widget", &json!({}));
+
+		let Wire = Normalized(&Parsed);
+
+		assert_eq!(Wire["schema"], Schema);
+
+		assert!(Wire.get("displayName").is_none());
+
+		assert!(Wire.get("description").is_none());
+
+		assert!(Wire.get("main").is_none());
+
+		assert!(Wire.get("browser").is_none());
+
+		assert!(Wire.get("extensionDependencies").is_none());
+
+		assert!(Wire.get("extensionPack").is_none());
+
+		assert!(Wire.get("manifest").is_none());
+
+		let Restored =
+			ParseNormalized(&Wire).expect("minimal normalized row round-trips");
+
+		assert_eq!(Restored.DisplayName, None);
+
+		assert_eq!(Restored.Main, None);
+
+		assert_eq!(Restored.ExtensionDependenciesDeclared, false);
+
+		assert_eq!(Restored.ExtensionPackDeclared, false);
+
+		let mut Foreign = Wire.clone();
+
+		Foreign["schema"] = json!("Other.Manifest/1");
+
+		assert!(ParseNormalized(&Foreign).is_none());
 	}
 
 	#[test]
@@ -1218,6 +1603,26 @@ mod Test {
 		assert!(!IsShippedBuiltin("types", &Excluded, &Deny, &TestOnly));
 
 		assert!(IsShippedBuiltin("git", &Excluded, &Deny, &TestOnly));
+
+		assert!(!IsIncludedBuiltin(
+			"vscode-test-resolver",
+			&Excluded,
+			&Deny,
+			&TestOnly,
+			false
+		));
+
+		assert!(IsIncludedBuiltin(
+			"vscode-test-resolver",
+			&Excluded,
+			&Deny,
+			&TestOnly,
+			true
+		));
+
+		assert!(!IsIncludedBuiltin(
+			"copilot", &Excluded, &Deny, &TestOnly, true
+		));
 	}
 
 	fn Editor() -> std::path::PathBuf {
@@ -1295,5 +1700,5 @@ mod Test {
 	}
 }
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};

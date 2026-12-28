@@ -8,11 +8,15 @@
 //!   writer task and then closes the pipe so the child sees end-of-input. A
 //!   write failure is recorded as `Outcome::InputError` instead of failing the
 //!   whole run.
+//! - `Piped`: the runner pipes stdin and keeps the write end open (nothing is
+//!   written) until the run settles or its future is dropped, matching a
+//!   long-lived sidecar spawned with a piped but idle standard input.
 //!
 //! ## Limits
 //!
-//! - Input is written once, in order, and then closed; interactive duplex
-//!   protocols stay with the caller that owns both ends of the conversation.
+//! - Input is written once, in order, and then closed, or held open without
+//!   writing for `Piped`; interactive duplex protocols stay with the caller
+//!   that owns both ends of the conversation.
 //! - Writing is concurrent with stdout/stderr draining, so a child may write
 //!   output before it has consumed all input without deadlocking the runner.
 
@@ -27,4 +31,7 @@ pub enum Stdin {
 
 	/// Bytes written to a piped stdin, then end-of-input.
 	Bytes(Vec<u8>),
+
+	/// A piped stdin kept open without writing until the run ends.
+	Piped,
 }

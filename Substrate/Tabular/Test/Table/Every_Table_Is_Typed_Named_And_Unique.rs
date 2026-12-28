@@ -304,9 +304,81 @@ fn Fn() {
 			UpstreamContributionMeta,
 			Tabular::Storage::Table::Upstream::ContributionMeta::Const
 		),
+		(
+			UpstreamFactScan,
+			Tabular::Storage::Table::Upstream::FactScan::Const
+		),
+		(
+			UpstreamFactSnapshot,
+			Tabular::Storage::Table::Upstream::FactSnapshot::Const
+		),
+		(
+			UpstreamVSCodeAPI,
+			Tabular::Storage::Table::Upstream::VSCodeAPI::Const
+		),
+		(
+			UpstreamVSCodeDTS,
+			Tabular::Storage::Table::Upstream::VSCodeDTS::Const
+		),
+		(
+			UpstreamVSCodeDTSSurface,
+			Tabular::Storage::Table::Upstream::VSCodeDTSSurface::Const
+		),
+		(
+			UpstreamVSCodeProtocolAlias,
+			Tabular::Storage::Table::Upstream::VSCodeProtocolAlias::Const
+		),
+		(
+			UpstreamVSCodeProtocolChannel,
+			Tabular::Storage::Table::Upstream::VSCodeProtocolChannel::Const
+		),
+		(
+			UpstreamVSCodeProtocolInventory,
+			Tabular::Storage::Table::Upstream::VSCodeProtocolInventory::Const
+		),
+		(
+			UpstreamVSCodeProtocolMethod,
+			Tabular::Storage::Table::Upstream::VSCodeProtocolMethod::Const
+		),
+		(
+			UpstreamVSCodeProtocolProxy,
+			Tabular::Storage::Table::Upstream::VSCodeProtocolProxy::Const
+		),
+		(
+			UpstreamVSCodeProtocolProxyOrder,
+			Tabular::Storage::Table::Upstream::VSCodeProtocolProxyOrder::Const
+		),
+		(
+			UpstreamVSCodeProtocolShape,
+			Tabular::Storage::Table::Upstream::VSCodeProtocolShape::Const
+		),
+		(
+			UpstreamVSCodeSchemaAPI,
+			Tabular::Storage::Table::Upstream::VSCodeSchemaAPI::Const
+		),
+		(
+			UpstreamVSCodeSchemaInterface,
+			Tabular::Storage::Table::Upstream::VSCodeSchemaInterface::Const
+		),
+		(
+			UpstreamVSCodeSchemaMeta,
+			Tabular::Storage::Table::Upstream::VSCodeSchemaMeta::Const
+		),
+		(
+			UpstreamVSCodeSchemaMethod,
+			Tabular::Storage::Table::Upstream::VSCodeSchemaMethod::Const
+		),
+		(
+			UpstreamVSCodeSchemaType,
+			Tabular::Storage::Table::Upstream::VSCodeSchemaType::Const
+		),
+		(
+			UpstreamVSCodeType,
+			Tabular::Storage::Table::Upstream::VSCodeType::Const
+		),
 	];
 
-	assert_eq!(Tables.len(), 132);
+	assert_eq!(Tables.len(), 150);
 
 	let mut Seen = BTreeSet::new();
 

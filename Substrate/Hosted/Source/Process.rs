@@ -24,6 +24,11 @@
 //!   blocking form for synchronous callers; it runs the same runner on a
 //!   private thread with a current-thread Tokio runtime, so it is safe to call
 //!   from a blocking pool or from inside another runtime.
+//! - `Run::Await_Observed(&Specification, &Cancellation, &Observer)`: the same
+//!   run with a synchronous `Observer(PID)` invoked immediately after a
+//!   successful spawn and before any guard, lease or IO forwarding, used by
+//!   `Hosted::Platform::Process::Supervisor` to attach the named lease and
+//!   publish the PID.
 //! - `Outcome::Struct`: `Status`, `ExitCode` (`None` when the child died by
 //!   signal), `Success` (only `Status::Exited` with code `0`), bounded
 //!   `Stdout`/`Stderr` `Capture`s, `InputError` (a failed `Stdin::Bytes` write)
@@ -53,8 +58,9 @@
 //! - Non-zero exits are structured `Ok(Outcome)` values, not `Error`s; only
 //!   spawn failure, wait failure and blocking-runtime setup failure are
 //!   `Error`s.
-//! - Stdin is null, inherited or a one-shot `Stdin::Bytes` payload written from
-//!   an owned writer task and then closed; interactive duplex conversations
+//! - Stdin is null, inherited, a one-shot `Stdin::Bytes` payload written from
+//!   an owned writer task and then closed, or `Stdin::Piped` (piped and held
+//!   open without writing until the run ends); interactive duplex conversations
 //!   stay with the caller.
 //! - On Windows `Run::Await` attaches the child to a kill-on-close job lease
 //!   from `Hosted::Platform::Process`; closing the lease at the end of the run

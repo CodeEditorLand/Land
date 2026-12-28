@@ -12,6 +12,8 @@
 //!   `Hosted::Backoff::Exponential`, and stay deterministic (no jitter).
 //! - `Attempt::run_with` MUST honour its classifier closure instead of the
 //!   `Retryable` trait.
+//! - `Attempt::run_with_cancellation` MUST stop a retry backoff through
+//!   `Hosted::Time::Sleep` when the injected cancellation token is cancelled.
 //! - `Skip::guard` and `Skip::filter` MUST turn a false condition or predicate
 //!   into `Skipped` and pass a true one through as `Delivered`.
 //! - `Outcome` helpers MUST classify values, details and loss; `Metrics` MUST
@@ -138,6 +140,35 @@ async fn Retry_Exhaustion_Fails_With_Attempts() {
 	assert!(!attempted.is_ok());
 
 	assert_eq!(calls.load(Ordering::SeqCst), 3);
+}
+
+#[tokio::test]
+async fn Cancellation_Stops_Retry_Backoff_Through_Shared_Sleep() {
+	let Cancellation = Hosted::Time::Cancellation::New();
+
+	Cancellation.Cancel();
+
+	let calls = AtomicU32::new(0);
+
+	let attempted = Attempt::run_with_cancellation(
+		RetryPolicy::with_backoff(3, Duration::from_millis(30)),
+		&Cancellation,
+		|_error:&TestError| true,
+		|_attempt| {
+			calls.fetch_add(1, Ordering::SeqCst);
+
+			async move { Err::<u32, TestError>(TestError::Transient) }
+		},
+	)
+	.await;
+
+	assert_eq!(attempted.outcome, Outcome::failed("transient", 1));
+
+	assert_eq!(attempted.attempts(), 1);
+
+	assert_eq!(attempted.last_error, Some(TestError::Transient));
+
+	assert_eq!(calls.load(Ordering::SeqCst), 1);
 }
 
 #[tokio::test]

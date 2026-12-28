@@ -201,6 +201,40 @@ fn Zero_Capacity_Clamps_To_One() {
 }
 
 #[test]
+fn Get_Reads_The_Pending_Value_Without_Consuming_Or_Sliding_It() {
+	let mut Pending = Coalescer::<String, u32>::New(Options::New(
+		Duration::from_millis(100),
+		4,
+	));
+
+	let Base = Instant::now();
+
+	assert_eq!(Pending.Get(&Key("a")), None);
+
+	Pending.Submit(Key("a"), 1, Base);
+
+	Pending.Submit(Key("a"), 2, Base);
+
+	assert_eq!(Pending.Get(&Key("a")), Some(&2));
+
+	assert_eq!(Pending.Pending(), 1);
+
+	let Arm = Pending.Arm_After(Base).expect("pending key arms");
+
+	assert_eq!(Arm.Delay, Duration::from_millis(100));
+
+	match Pending.Tick(Arm.Generation, Base + Duration::from_millis(100)) {
+		Tick_Outcome::Ready { Entries } => {
+			assert_eq!(Entries, vec![(Key("a"), 2)]);
+		},
+
+		Other => panic!("expected Ready, got {Other:?}"),
+	}
+
+	assert_eq!(Pending.Get(&Key("a")), None);
+}
+
+#[test]
 fn Flush_Drains_In_Key_Order_And_Invalidates_Armed_Tick() {
 	let mut Pending = Coalescer::<String, u32>::New(Options::New(
 		Duration::from_millis(100),

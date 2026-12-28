@@ -29,4 +29,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<Row::Type>, String> {
 
 use std::path::Path;
 
+use redb::ReadableDatabase;
+
 use crate::Derived::{Kind, Row};

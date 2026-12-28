@@ -46,18 +46,27 @@ fn Emit(Context:&Context, Root:&Path, Name:&str, Input:&str) -> PathBuf {
 	At
 }
 
-/// Read the manifest row for `Path`.
+/// Read the record row for `Path`.
 fn Row(Context:&Context, Path:&str) -> Entry {
 	Read(&Context.Dir).get(Path).cloned().expect("row")
 }
 
 /// Set one row's last-used timestamp directly.
 fn Set_Used(Context:&Context, Path:&str, Used:u64) {
-	let mut Entries = Read(&Context.Dir);
+	let Row = Read(&Context.Dir).get(Path).cloned().expect("row");
 
-	Entries.get_mut(Path).expect("row").Used = Used;
+	let Manager = Manager_For(Context);
 
-	Write_Manifest(&Context.Dir, &Entries).expect("manifest");
+	let Key = Hosted::Cache::Key::Key::Of(NAMESPACE, Path, FORMAT, &Row.Input)
+		.expect("manager key");
+
+	Manager
+		.Write_At(
+			&Key,
+			&Payload { Input:Row.Input.clone(), Output:Row.Output.clone() },
+			Used,
+		)
+		.expect("rewrite row");
 }
 
 /// Set a file's modification time to `Age` seconds before now.
@@ -132,105 +141,136 @@ fn Key_Changes_With_Input_Path_And_Producer() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-/// The manifest is sorted by path, round-trips, and ignores corrupt rows.
+/// Records round-trip through the shared manager in path order and ignore
+/// corrupt or invalid payloads.
 #[test]
 fn Manifest_Sorted_Round_Trip_And_Corruption() {
+	let Root = Scratch("records");
+
+	let Context = Context_For(&Root);
+
+	let Dir = Context.Dir.clone();
+
+	assert!(Read(&Dir).is_empty());
+
 	let First = Entry { Input:Digest_Of('a'), Output:Digest_Of('b'), Used:11 };
 
 	let Last = Entry { Input:Digest_Of('c'), Output:Digest_Of('d'), Used:33 };
 
 	let Mid = Entry { Input:Digest_Of('e'), Output:Digest_Of('f'), Used:22 };
 
-	let mut Entries = BBTreeMap::new();
+	let Manager = Manager_For(&Context);
 
-	Entries.insert("z/Last.rs".to_string(), Last.clone());
+	for (Path, Row) in
+		[("z/Last.rs", &Last), ("a/First.rs", &First), ("m/Mid.rs", &Mid)]
+	{
+		let Key =
+			Hosted::Cache::Key::Key::Of(NAMESPACE, Path, FORMAT, &Row.Input)
+				.expect("key");
 
-	Entries.insert("a/First.rs".to_string(), First.clone());
+		Manager
+			.Write_At(
+				&Key,
+				&Payload { Input:Row.Input.clone(), Output:Row.Output.clone() },
+				Row.Used,
+			)
+			.expect("write record");
+	}
 
-	Entries.insert("m/Mid.rs".to_string(), Mid.clone());
-
-	let Text = Render(&Entries);
-
-	assert!(Text.starts_with(HEADER));
-
-	let Lines:Vec<&str> = Text.lines().collect();
-
-	assert_eq!(Lines.len(), 4);
-
-	assert!(Lines[1].ends_with("\ta/First.rs\t11"));
-
-	assert!(Lines[2].ends_with("\tm/Mid.rs\t22"));
-
-	assert!(Lines[3].ends_with("\tz/Last.rs\t33"));
-
-	assert_eq!(Parse(&Text), Entries);
-
-	assert_eq!(Render(&Parse(&Text)), Text);
-
-	let Corrupt = format!(
-		"{HEADER}not-a-row\n{}\t{}\n{}\t{}\tbad\tpath\n{}\t{}\t\n{}\t{}\t{}\n{}\t{}\tout/Bad-Used.rs\tsoon\n{}\t{}\tout/Four.rs\t44\n",
-		Digest_Of('1'),
-		Digest_Of('2'),
-		Digest_Of('3'),
-		Digest_Of('4'),
-		Digest_Of('5'),
-		Digest_Of('6'),
-		Digest_Of('7'),
-		Digest_Of('8'),
-		"out/Short.rs",
-		Digest_Of('9'),
-		Digest_Of('0'),
-		Digest_Of('a'),
-		Digest_Of('b'),
-	);
-
-	let Parsed = Parse(&Corrupt);
-
-	assert_eq!(Parsed.len(), 2, "only the well-formed rows survive");
-
-	assert!(Parsed.contains_key("out/Short.rs"));
+	let Entries = Read(&Dir);
 
 	assert_eq!(
-		Parsed["out/Short.rs"].Used, 0,
-		"a legacy three-column row has no timestamp"
+		Entries.keys().map(String::as_str).collect::<Vec<_>>(),
+		vec!["a/First.rs", "m/Mid.rs", "z/Last.rs"]
 	);
 
-	assert_eq!(Parsed["out/Four.rs"].Used, 44);
+	assert_eq!(Entries["a/First.rs"], First);
+
+	assert_eq!(Entries["m/Mid.rs"], Mid);
+
+	assert_eq!(Entries["z/Last.rs"], Last);
+
+	// Wrongly typed payload is ignored.
+	let First_Key = Hosted::Cache::Key::Key::Of(
+		NAMESPACE,
+		"a/First.rs",
+		FORMAT,
+		&First.Input,
+	)
+	.expect("key");
+
+	Manager
+		.Write(&First_Key, &serde_json::json!({"Input":7}))
+		.expect("wrong type");
+
+	let Entries = Read(&Dir);
+
+	assert_eq!(Entries.len(), 2);
+
+	assert!(!Entries.contains_key("a/First.rs"));
+
+	// Non-canonical digest in an otherwise typed payload is ignored.
+	Manager
+		.Write(
+			&First_Key,
+			&Payload { Input:"not-hex".to_string(), Output:Digest_Of('b') },
+		)
+		.expect("bad digest");
+
+	assert!(!Read(&Dir).contains_key("a/First.rs"));
+
+	// A corrupt entry file is ignored and never trusted.
+	let Mid_Key =
+		Hosted::Cache::Key::Key::Of(NAMESPACE, "m/Mid.rs", FORMAT, &Mid.Input)
+			.expect("key");
+
+	std::fs::write(Dir.join(Mid_Key.Relative_Path()), b"not an entry")
+		.expect("corrupt entry");
+
+	assert!(!Read(&Dir).contains_key("m/Mid.rs"));
+
+	let _ = std::fs::remove_dir_all(&Root);
 }
 
-/// The manifest is written atomically, sorted, and left untouched when
-/// identical; a corrupt manifest reads as empty so every output misses.
+/// Record writes are atomic through the shared manager, leave no temp files
+/// behind, and a corrupt entry is a miss that is rewritten.
 #[test]
 fn Manifest_Write_Atomic_And_Tamper_Recovery() {
 	let Root = Scratch("manifest");
 
-	let Dir = Root.join("cache");
+	let Context = Context_For(&Root);
 
-	let At = Manifest_Path(&Dir);
+	let Dir = Context.Dir.clone();
 
 	assert!(Read(&Dir).is_empty());
 
-	let mut Entries = BBTreeMap::new();
+	let Manager = Manager_For(&Context);
 
-	Entries.insert(
-		"out/A.rs".to_string(),
-		Entry { Input:Digest_Of('1'), Output:Digest_Of('2'), Used:7 },
-	);
+	let A = Entry { Input:Digest_Of('1'), Output:Digest_Of('2'), Used:7 };
 
-	Entries.insert(
-		"out/B.rs".to_string(),
-		Entry { Input:Digest_Of('3'), Output:Digest_Of('4'), Used:8 },
-	);
+	let B = Entry { Input:Digest_Of('3'), Output:Digest_Of('4'), Used:8 };
 
-	Write_Manifest(&Dir, &Entries).expect("write");
+	for (Path, Row) in [("out/A.rs", &A), ("out/B.rs", &B)] {
+		let Key =
+			Hosted::Cache::Key::Key::Of(NAMESPACE, Path, FORMAT, &Row.Input)
+				.expect("key");
 
-	assert_eq!(std::fs::read_to_string(&At).expect("read"), Render(&Entries));
+		Manager
+			.Write_At(
+				&Key,
+				&Payload { Input:Row.Input.clone(), Output:Row.Output.clone() },
+				Row.Used,
+			)
+			.expect("write");
+	}
 
-	assert_eq!(Read(&Dir), Entries);
+	let Entries = Read(&Dir);
 
-	Write_Manifest(&Dir, &Entries).expect("again");
+	assert_eq!(Entries.len(), 2);
 
-	assert_eq!(Read(&Dir), Entries);
+	assert_eq!(Entries["out/A.rs"], A);
+
+	assert_eq!(Entries["out/B.rs"], B);
 
 	let Leftovers:Vec<String> = std::fs::read_dir(&Dir)
 		.expect("dir")
@@ -241,9 +281,18 @@ fn Manifest_Write_Atomic_And_Tamper_Recovery() {
 
 	assert!(Leftovers.is_empty(), "no temp files left: {Leftovers:?}");
 
-	std::fs::write(&At, "garbage\n").expect("corrupt");
+	let A_Key =
+		Hosted::Cache::Key::Key::Of(NAMESPACE, "out/A.rs", FORMAT, &A.Input)
+			.expect("key");
 
-	assert!(Read(&Dir).is_empty());
+	std::fs::write(Dir.join(A_Key.Relative_Path()), b"garbage\n")
+		.expect("corrupt");
+
+	let Entries = Read(&Dir);
+
+	assert_eq!(Entries.len(), 1);
+
+	assert!(!Entries.contains_key("out/A.rs"));
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
@@ -297,7 +346,7 @@ fn Hit_Skips_Work_And_Changes_Recompute() {
 
 	Commit(&Plan, &Final);
 
-	assert!(Manifest_Path(&Context.Dir).exists());
+	assert!(!Read(&Context.Dir).is_empty());
 
 	assert!(Begin_At(&Context, &At, Input, "Test").expect("plan").Hit);
 
@@ -368,7 +417,7 @@ fn Hit_Skips_Work_And_Changes_Recompute() {
 }
 
 /// A hit never runs the inliner: even input that `Form` would refuse is
-/// answered from the manifest and output digest.
+/// answered from the recorded entry and output digest.
 #[test]
 fn Hit_Skips_Inliner_Even_For_Unparseable_Input() {
 	let Root = Scratch("skip-inliner");
@@ -385,18 +434,20 @@ fn Hit_Skips_Inliner_Even_For_Unparseable_Input() {
 
 	let Key = Key_Of(&At, Input, "Test", &Context).expect("key");
 
-	let mut Entries = BBTreeMap::new();
+	let Manager = Manager_For(&Context);
 
-	Entries.insert(
-		Key.Path.clone(),
-		Entry {
-			Input:Key.Input.clone(),
-			Output:Hosted::Digest::Bytes::Fn(Output.as_bytes()),
-			Used:1,
-		},
-	);
+	let Manager_Key = Manager_Key(&Key).expect("manager key");
 
-	Write_Manifest(&Context.Dir, &Entries).expect("manifest");
+	Manager
+		.Write_At(
+			&Manager_Key,
+			&Payload {
+				Input:Key.Input.clone(),
+				Output:Hosted::Digest::Bytes::Fn(Output.as_bytes()),
+			},
+			1,
+		)
+		.expect("seed record");
 
 	assert!(
 		!Write_At(&Context, &At, Input, "Test").expect("hit must not parse"),
@@ -408,7 +459,7 @@ fn Hit_Skips_Inliner_Even_For_Unparseable_Input() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-/// A corrupt manifest or an unwritable cache directory falls back to the
+/// A corrupt entry or an unwritable cache directory falls back to the
 /// existing path and never fails the emit.
 #[test]
 fn Corrupt_Manifest_And_Unwritable_Cache_Fall_Back() {
@@ -422,7 +473,8 @@ fn Corrupt_Manifest_And_Unwritable_Cache_Fall_Back() {
 
 	std::fs::create_dir_all(&Context.Dir).expect("cache dir");
 
-	std::fs::write(Manifest_Path(&Context.Dir), "not a manifest\n")
+	// The retired manifest file is inert; a corrupt manager entry is a miss.
+	std::fs::write(Context.Dir.join("manifest.tsv"), "not a manifest\n")
 		.expect("corrupt");
 
 	assert!(!Begin_At(&Context, &At, Input, "Test").expect("plan").Hit);
@@ -430,6 +482,22 @@ fn Corrupt_Manifest_And_Unwritable_Cache_Fall_Back() {
 	assert!(Write_At(&Context, &At, Input, "Test").expect("emit"));
 
 	assert!(std::fs::read_to_string(&At).expect("read").contains("g(5)"));
+
+	assert!(Begin_At(&Context, &At, Input, "Test").expect("plan").Hit);
+
+	let Key = Key_Of(&At, Input, "Test", &Context).expect("key");
+
+	let Manager_Key = Manager_Key(&Key).expect("manager key");
+
+	std::fs::write(Context.Dir.join(Manager_Key.Relative_Path()), b"corrupt")
+		.expect("corrupt entry");
+
+	assert!(
+		!Begin_At(&Context, &At, Input, "Test").expect("plan").Hit,
+		"a corrupt entry is a plain miss"
+	);
+
+	assert!(Write_At(&Context, &At, Input, "Test").expect("rewrite"));
 
 	assert!(Begin_At(&Context, &At, Input, "Test").expect("plan").Hit);
 
@@ -491,17 +559,10 @@ fn Path_Change_Gets_Own_Row_And_Removed_Output_Is_A_Miss() {
 
 	assert!(Entries.contains_key("out/B.rs"));
 
-	let Text =
-		std::fs::read_to_string(Manifest_Path(&Context.Dir)).expect("manifest");
-
-	let Rows:Vec<&str> =
-		Text.lines().filter(|Line| !Line.starts_with('#')).collect();
-
-	assert_eq!(Rows.len(), 2);
-
-	assert!(Rows[0].contains("\tout/A.rs\t"));
-
-	assert!(Rows[1].contains("\tout/B.rs\t"));
+	assert_eq!(
+		Entries.keys().map(String::as_str).collect::<Vec<_>>(),
+		vec!["out/A.rs", "out/B.rs"]
+	);
 
 	std::fs::remove_file(&First).expect("remove A");
 
@@ -820,7 +881,7 @@ fn Evicts_By_Bytes_But_Keeps_Newest_And_Outputs() {
 }
 
 /// Rows older than the age cap are evicted while recently used rows stay, and
-/// a legacy three-column row (last-used `0`) is pruned as the oldest.
+/// a retired TSV manifest is inert and never read.
 #[test]
 fn Evicts_By_Age_And_Prunes_Legacy_Rows() {
 	let Root = Scratch("evict-age");
@@ -836,15 +897,15 @@ fn Evicts_By_Age_And_Prunes_Legacy_Rows() {
 		},
 	);
 
-	let Now = Now_Secs();
+	let Now = Hosted::Time::Now_Millis::Fn();
 
 	let A = Emit(&Context, &Root, "A.json", "{\"A\":1}\n");
 
 	let _B = Emit(&Context, &Root, "B.json", "{\"B\":2}\n");
 
-	Set_Used(&Context, "out/A.json", Now.saturating_sub(3600));
+	Set_Used(&Context, "out/A.json", Now.saturating_sub(3_600_000));
 
-	Set_Used(&Context, "out/B.json", Now.saturating_sub(10));
+	Set_Used(&Context, "out/B.json", Now.saturating_sub(10_000));
 
 	// Writing C triggers collection: A is older than 60 s and goes; B stays.
 	let _C = Emit(&Context, &Root, "C.json", "{\"C\":3}\n");
@@ -861,16 +922,17 @@ fn Evicts_By_Age_And_Prunes_Legacy_Rows() {
 
 	assert_eq!(Context.Counters.Snapshot().Evicted, 1);
 
-	// A legacy three-column row parses with Used = 0 and is pruned as oldest.
+	// The retired TSV manifest is inert: its rows are never read as entries.
 	let Legacy = format!(
-		"{HEADER}{}\t{}\tout/Legacy.json\n",
+		"# land-emit-cache manifest v2\n{}\t{}\tout/Legacy.json\t0\n",
 		Digest_Of('a'),
 		Digest_Of('b')
 	);
 
-	std::fs::write(Manifest_Path(&Context.Dir), Legacy).expect("legacy");
+	std::fs::write(Context.Dir.join("manifest.tsv"), Legacy)
+		.expect("retired manifest");
 
-	assert_eq!(Read(&Context.Dir)["out/Legacy.json"].Used, 0);
+	assert!(!Read(&Context.Dir).contains_key("out/Legacy.json"));
 
 	let _D = Emit(&Context, &Root, "D.json", "{\"D\":4}\n");
 
@@ -880,7 +942,11 @@ fn Evicts_By_Age_And_Prunes_Legacy_Rows() {
 
 	assert!(Entries.contains_key("out/D.json"));
 
-	assert_eq!(Entries.len(), 1);
+	assert!(Entries.contains_key("out/B.json"));
+
+	assert!(Entries.contains_key("out/C.json"));
+
+	assert_eq!(Entries.len(), 3);
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
@@ -950,8 +1016,8 @@ fn Prunes_Stale_Temps_And_Leaves_Foreign_Files() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-/// A fresh lock held by another build makes the emit skip recording without
-/// failing or delaying the output write; a stale lock is stolen and removed.
+/// A fresh lock held by another build never blocks the atomic record or the
+/// output write; a stale lock is stolen by collection and removed.
 #[test]
 fn Lock_Contention_Skips_Recording_And_Stale_Lock_Is_Stolen() {
 	let Root = Scratch("lock");
@@ -968,7 +1034,7 @@ fn Lock_Contention_Skips_Recording_And_Stale_Lock_Is_Stolen() {
 
 	std::fs::create_dir_all(&Context.Dir).expect("cache dir");
 
-	let Lock_Path = Context.Dir.join(LOCK_FILE);
+	let Lock_Path = Context.Dir.join(Hosted::Cache::Manager::Lock_File);
 
 	std::fs::write(&Lock_Path, "other\t1\n").expect("lock");
 
@@ -981,7 +1047,10 @@ fn Lock_Contention_Skips_Recording_And_Stale_Lock_Is_Stolen() {
 
 	assert_eq!(std::fs::read_to_string(&At).expect("read"), "{\"A\":1}\n");
 
-	assert!(Read(&Context.Dir).is_empty(), "not recorded while lock busy");
+	assert!(
+		Read(&Context.Dir).contains_key("out/Out.json"),
+		"atomic record never waits on the collection lock"
+	);
 
 	assert_eq!(
 		std::fs::read_to_string(&Lock_Path).expect("lock"),
@@ -993,19 +1062,21 @@ fn Lock_Contention_Skips_Recording_And_Stale_Lock_Is_Stolen() {
 
 	assert_eq!((Stats.Misses, Stats.Pruned), (1, 0));
 
-	// A lock older than the stale threshold is stolen and the emit records.
+	// A lock older than the stale threshold is stolen by collection.
 	Age_File(&Lock_Path, 600);
 
+	let Other = Root.join("out/Other.json");
+
 	assert!(
-		!Write_At(&Context, &At, "{\"A\":1}\n", "Test")
+		Write_At(&Context, &Other, "{\"A\":2}\n", "Test")
 			.expect("emit after stale lock")
 	);
 
-	assert!(Read(&Context.Dir).contains_key("out/Out.json"));
+	assert!(Read(&Context.Dir).contains_key("out/Other.json"));
 
 	assert!(!Lock_Path.exists(), "stolen lock removed on drop");
 
-	assert!(!Write_At(&Context, &At, "{\"A\":1}\n", "Test").expect("hit"));
+	assert!(!Write_At(&Context, &Other, "{\"A\":2}\n", "Test").expect("hit"));
 
 	let Stats = Context.Counters.Snapshot();
 
@@ -1087,15 +1158,6 @@ fn Concurrent_Emits_Stay_Consistent_Under_Eviction() {
 		assert!(Root.join(Path).exists(), "row points at existing output");
 	}
 
-	assert_eq!(
-		Parse(
-			&std::fs::read_to_string(Manifest_Path(&Context.Dir))
-				.expect("manifest")
-		),
-		Entries,
-		"manifest is well formed and sorted"
-	);
-
 	let Names:Vec<String> = std::fs::read_dir(&Context.Dir)
 		.expect("dir")
 		.flatten()
@@ -1118,8 +1180,8 @@ fn Concurrent_Emits_Stay_Consistent_Under_Eviction() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-/// A malformed manifest (including a row with a non-numeric timestamp) is a
-/// plain miss, never a repair, and the commit rewrites a valid manifest.
+/// A corrupt manager entry is a plain miss, never a repair, and the commit
+/// rewrites a valid entry.
 #[test]
 fn Corrupt_Manifest_Is_A_Miss_Not_A_Repair_And_Is_Rewritten() {
 	let Root = Scratch("corrupt-counters");
@@ -1130,15 +1192,23 @@ fn Corrupt_Manifest_Is_A_Miss_Not_A_Repair_And_Is_Rewritten() {
 
 	std::fs::create_dir_all(&Context.Dir).expect("cache dir");
 
-	let Corrupt = format!(
-		"{HEADER}not-a-row\n{}\t{}\tout/Out.json\tnot-a-number\n",
-		Digest_Of('1'),
-		Digest_Of('2')
-	);
+	let Input = "{\"A\":1}\n";
 
-	std::fs::write(Manifest_Path(&Context.Dir), Corrupt).expect("corrupt");
+	let Key = Key_Of(&At, Input, "Test", &Context).expect("key");
 
-	assert!(Write_At(&Context, &At, "{\"A\":1}\n", "Test").expect("emit"));
+	let Manager_Key = Manager_Key(&Key).expect("manager key");
+
+	let Entry_Path = Context.Dir.join(Manager_Key.Relative_Path());
+
+	std::fs::create_dir_all(Entry_Path.parent().expect("entry parent"))
+		.expect("entry parent");
+
+	std::fs::write(&Entry_Path, b"not an entry\n").expect("corrupt entry");
+
+	std::fs::write(Context.Dir.join("manifest.tsv"), "not a manifest\n")
+		.expect("retired manifest");
+
+	assert!(Write_At(&Context, &At, Input, "Test").expect("emit"));
 
 	assert_eq!(std::fs::read_to_string(&At).expect("read"), "{\"A\":1}\n");
 
@@ -1149,15 +1219,9 @@ fn Corrupt_Manifest_Is_A_Miss_Not_A_Repair_And_Is_Rewritten() {
 		(0, 1, 0, 0)
 	);
 
-	assert!(
-		Parse(
-			&std::fs::read_to_string(Manifest_Path(&Context.Dir))
-				.expect("manifest")
-		)
-		.contains_key("out/Out.json")
-	);
+	assert!(Read(&Context.Dir).contains_key("out/Out.json"));
 
-	assert!(!Write_At(&Context, &At, "{\"A\":1}\n", "Test").expect("hit"));
+	assert!(!Write_At(&Context, &At, Input, "Test").expect("hit"));
 
 	assert_eq!(Context.Counters.Snapshot().Hits, 1);
 

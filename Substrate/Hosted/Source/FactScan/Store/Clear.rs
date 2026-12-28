@@ -2,12 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Configuration>) -> Result<usize, String>`: walks
+//! - `Fn(<Configuration>, <Clock>) -> Result<usize, String>`: walks
 //!   `<Directory>/records`; removes every `*.json` record and `*.tmp` file;
 //!   returns the number of files removed.
 //! - `MUST` hold the exclusive cache lock `<Directory>/cache.lock` while
 //!   clearing; a missing records directory is `Ok(0)` and creates nothing.
 //! - `MUST` treat a failed removal as a skipped file, not an error.
+//! - Lock wait and stale-lock age are measured against the injected `Clock`.
 //!
 //! ## Limits
 //!
@@ -16,11 +17,6 @@
 //! - Empty shard directories are left in place.
 //! - Record reads and writes are lock-free: a concurrent reader may miss a
 //!   record this clear removes.
-
-use std::{
-	path::{Path, PathBuf},
-	time::Duration,
-};
 
 /// Bounded wait for the exclusive cache lock before refusing the clear.
 const Lock_Wait:Duration = Duration::from_secs(5);
@@ -31,6 +27,8 @@ const Lock_Stale:Duration = Duration::from_secs(3600);
 /// Remove every record and temporary file below `<Directory>/records`.
 pub fn Fn(
 	Configuration:&super::super::Configuration::Struct,
+
+	Clock:&dyn Clock,
 ) -> Result<usize, String> {
 	let Records = Configuration.Directory.join(super::super::Record_Directory);
 
@@ -43,6 +41,7 @@ pub fn Fn(
 		Lock_Wait,
 		Lock_Stale,
 		None,
+		Clock,
 	)?;
 
 	let mut Files:Vec<PathBuf> = Vec::new();
@@ -92,3 +91,10 @@ fn Collect(Dir:&Path, Out:&mut Vec<PathBuf>) {
 		}
 	}
 }
+
+use std::{
+	path::{Path, PathBuf},
+	time::Duration,
+};
+
+use super::super::super::Time::Clock;

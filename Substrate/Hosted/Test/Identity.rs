@@ -10,10 +10,14 @@
 //!   keep increasing across threads.
 //! - `Identity::UUID::Mint` MUST produce lowercase hyphenated version-4 UUIDs
 //!   that `UUID::Is_Valid` accepts.
+//! - `Identity::UUID::Mint_Simple` MUST produce the same version-4 UUID without
+//!   hyphens (32 lowercase hex characters) that `UUID::Is_Valid` accepts.
 //! - `Identity::Random` MUST return the requested number of bytes and lowercase
 //!   hex text of twice that length.
 //! - `Digest::Fnv32` and `Digest::Fnv64` MUST match the standard FNV-1a test
 //!   vectors and stay deterministic.
+//! - `Digest::Fnv64::Value` MUST equal the numeric value of
+//!   `Digest::Fnv64::Fn`.
 //!
 //! ## Limits
 //!
@@ -77,6 +81,19 @@ fn Identity_UUID_Mints_And_Validates() {
 	assert!(Identity::UUID::Is_Valid(&Value.to_uppercase()));
 
 	assert!(!Identity::UUID::Is_Valid("not-a-uuid"));
+}
+
+#[test]
+fn Identity_UUID_Mint_Simple_Is_Compact_UUID_V4() {
+	let Simple = Identity::UUID::Mint_Simple();
+
+	assert_eq!(Simple.len(), 32);
+	assert!(Identity::UUID::Is_Valid(&Simple));
+	assert!(Simple.chars().all(|Character| {
+		Character.is_ascii_hexdigit() && !Character.is_ascii_uppercase()
+	}));
+	assert_eq!(Simple.as_bytes()[12], b'4');
+	assert_ne!(Simple, Identity::UUID::Mint_Simple());
 }
 
 #[test]
@@ -166,6 +183,17 @@ fn Digest_Fnv64_Matches_Standard_Vectors() {
 	assert_eq!(Digest::Fnv64::Fn(b"foobar"), "85944171f73967e8");
 	assert_eq!(Digest::Fnv64::Fn(b"foobar"), Digest::Fnv64::Fn(b"foobar"));
 	assert_ne!(Digest::Fnv64::Fn(b"foobar"), Digest::Fnv64::Fn(b"foobaz"));
+}
+
+#[test]
+fn Digest_Fnv64_Value_Matches_Hex_Spelling() {
+	for Input in [b"".as_slice(), b"a", b"foobar", b"water-ev"] {
+		let Hex = Digest::Fnv64::Fn(Input);
+
+		assert_eq!(format!("{:016x}", Digest::Fnv64::Value::Fn(Input)), Hex);
+	}
+
+	assert_eq!(Digest::Fnv64::Value::Fn(b""), 0xCBF29CE484222325);
 }
 
 use std::{str::FromStr, sync::Arc, thread};

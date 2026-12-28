@@ -6,8 +6,9 @@
 //!   single authored table in `Diagnostic/CodeRegistry.rs`; the same table
 //!   renders `Element/Common/TypeScript/Function/DiagnosticRegistry.ts`, which
 //!   `RecordDiagnostic.ts` consumes and re-exports. `As_Str` returns the
-//!   canonical dotted code and `From_Str` is its exact inverse over `Code::All`.
-//!   `Default_Severity` carries the per-code severity from the same authored row.
+//!   canonical dotted code and `From_Str` is its exact inverse over
+//!   `Code::All`. `Default_Severity` carries the per-code severity from the
+//!   same authored row.
 //! - `Registry::Record(<Code>, <Message>, <Fields>) -> Record` normalizes one
 //!   event: severity from the code, bounded message and field text, at most
 //!   `Limits::Field` sorted fields, correlation merged from the registry's
@@ -19,8 +20,8 @@
 //!   may override individual IDs.
 //! - `Render_JSON(<Record>) -> String` emits one canonical JSON object with
 //!   `timestampMillis`, `severity`, `code`, `message`, optional `sessionID`,
-//!   `runID`, `requestID`, and sorted `fields`. `Render_Text(<Record>) -> String`
-//!   emits the human-readable `[SEVERITY] code "message" ...` form.
+//!   `runID`, `requestID`, and sorted `fields`. `Render_Text(<Record>) ->
+//!   String` emits the human-readable `[SEVERITY] code "message" ...` form.
 //! - `Record`, `Read`, `Reset` and `With_Correlation` at module level delegate
 //!   to one process-global registry guarded by a mutex whose poison is
 //!   recovered; a diagnostic call MUST NOT panic or throw.
@@ -36,22 +37,22 @@
 //!   which would re-enter the global mutex.
 
 /// Maximum distinct event codes tracked in `Registry` counters by default.
-pub const MAXIMUM_DIAGNOSTIC_CODE: usize = 64;
+pub const MAXIMUM_DIAGNOSTIC_CODE:usize = 64;
 
 /// Maximum recent events retained by default.
-pub const MAXIMUM_DIAGNOSTIC_RECENT: usize = 64;
+pub const MAXIMUM_DIAGNOSTIC_RECENT:usize = 64;
 
 /// Maximum characters retained from one message by default.
-pub const MAXIMUM_DIAGNOSTIC_MESSAGE: usize = 512;
+pub const MAXIMUM_DIAGNOSTIC_MESSAGE:usize = 512;
 
 /// Maximum structured fields retained on one record by default.
-pub const MAXIMUM_DIAGNOSTIC_FIELD: usize = 16;
+pub const MAXIMUM_DIAGNOSTIC_FIELD:usize = 16;
 
 /// Maximum characters retained from one field key or value by default.
-pub const MAXIMUM_DIAGNOSTIC_FIELD_TEXT: usize = 256;
+pub const MAXIMUM_DIAGNOSTIC_FIELD_TEXT:usize = 256;
 
 /// Maximum characters retained from one correlation identifier by default.
-pub const MAXIMUM_DIAGNOSTIC_IDENTIFIER: usize = 128;
+pub const MAXIMUM_DIAGNOSTIC_IDENTIFIER:usize = 128;
 
 #[macro_use]
 pub mod CodeRegistry;
@@ -138,46 +139,47 @@ Define_Diagnostic_Codes! {
 	MountainNotebookCloseEffectFailed => "mountain.ipc.notebook-close-failed", Warn, "Mountain failed to run the notebook close effect for sky:notebook:closed";
 }
 
-/// Correlation identifiers for the session, run and request that produced an event.
+/// Correlation identifiers for the session, run and request that produced an
+/// event.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Correlation {
-	pub SessionID: Option<String>,
+	pub SessionID:Option<String>,
 
-	pub RunID: Option<String>,
+	pub RunID:Option<String>,
 
-	pub RequestID: Option<String>,
+	pub RequestID:Option<String>,
 }
 
 /// Bounds applied by one registry.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Limits {
-	pub Code: usize,
+	pub Code:usize,
 
-	pub Recent: usize,
+	pub Recent:usize,
 
-	pub Message: usize,
+	pub Message:usize,
 
-	pub Field: usize,
+	pub Field:usize,
 
-	pub FieldText: usize,
+	pub FieldText:usize,
 
-	pub Identifier: usize,
+	pub Identifier:usize,
 }
 
 impl Default for Limits {
 	fn default() -> Self {
 		Limits {
-			Code: MAXIMUM_DIAGNOSTIC_CODE,
+			Code:MAXIMUM_DIAGNOSTIC_CODE,
 
-			Recent: MAXIMUM_DIAGNOSTIC_RECENT,
+			Recent:MAXIMUM_DIAGNOSTIC_RECENT,
 
-			Message: MAXIMUM_DIAGNOSTIC_MESSAGE,
+			Message:MAXIMUM_DIAGNOSTIC_MESSAGE,
 
-			Field: MAXIMUM_DIAGNOSTIC_FIELD,
+			Field:MAXIMUM_DIAGNOSTIC_FIELD,
 
-			FieldText: MAXIMUM_DIAGNOSTIC_FIELD_TEXT,
+			FieldText:MAXIMUM_DIAGNOSTIC_FIELD_TEXT,
 
-			Identifier: MAXIMUM_DIAGNOSTIC_IDENTIFIER,
+			Identifier:MAXIMUM_DIAGNOSTIC_IDENTIFIER,
 		}
 	}
 }
@@ -185,86 +187,86 @@ impl Default for Limits {
 /// One normalized diagnostic event.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Record {
-	pub TimestampMillis: u64,
+	pub TimestampMillis:u64,
 
-	pub Severity: Severity,
+	pub Severity:Severity,
 
-	pub Code: Code,
+	pub Code:Code,
 
-	pub Message: String,
+	pub Message:String,
 
-	pub Correlation: Correlation,
+	pub Correlation:Correlation,
 
-	pub Fields: Vec<(String, String)>,
+	pub Fields:Vec<(String, String)>,
 }
 
 /// Defensive snapshot of one registry.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Snapshot {
-	pub Total: u64,
+	pub Total:u64,
 
-	pub Dropped: u64,
+	pub Dropped:u64,
 
-	pub Distinct: usize,
+	pub Distinct:usize,
 
-	pub Counters: Vec<(Code, u64)>,
+	pub Counters:Vec<(Code, u64)>,
 
-	pub Recent: Vec<Record>,
+	pub Recent:Vec<Record>,
 }
 
 /// Bounded diagnostic recorder with ambient correlation.
 pub struct Registry {
-	Total: u64,
+	Total:u64,
 
-	Dropped: u64,
+	Dropped:u64,
 
-	Counters: Vec<(Code, u64)>,
+	Counters:Vec<(Code, u64)>,
 
-	Recent: VecDeque<Record>,
+	Recent:VecDeque<Record>,
 
-	Correlation: Correlation,
+	Correlation:Correlation,
 
-	Limits: Limits,
+	Limits:Limits,
 }
 
 impl Registry {
 	/// Create an empty registry with the default bounds.
 	pub const fn New() -> Self {
 		Registry {
-			Total: 0,
+			Total:0,
 
-			Dropped: 0,
+			Dropped:0,
 
-			Counters: Vec::new(),
+			Counters:Vec::new(),
 
-			Recent: VecDeque::new(),
+			Recent:VecDeque::new(),
 
-			Correlation: Correlation {
-				SessionID: None,
+			Correlation:Correlation {
+				SessionID:None,
 
-				RunID: None,
+				RunID:None,
 
-				RequestID: None,
+				RequestID:None,
 			},
 
-			Limits: Limits {
-				Code: MAXIMUM_DIAGNOSTIC_CODE,
+			Limits:Limits {
+				Code:MAXIMUM_DIAGNOSTIC_CODE,
 
-				Recent: MAXIMUM_DIAGNOSTIC_RECENT,
+				Recent:MAXIMUM_DIAGNOSTIC_RECENT,
 
-				Message: MAXIMUM_DIAGNOSTIC_MESSAGE,
+				Message:MAXIMUM_DIAGNOSTIC_MESSAGE,
 
-				Field: MAXIMUM_DIAGNOSTIC_FIELD,
+				Field:MAXIMUM_DIAGNOSTIC_FIELD,
 
-				FieldText: MAXIMUM_DIAGNOSTIC_FIELD_TEXT,
+				FieldText:MAXIMUM_DIAGNOSTIC_FIELD_TEXT,
 
-				Identifier: MAXIMUM_DIAGNOSTIC_IDENTIFIER,
+				Identifier:MAXIMUM_DIAGNOSTIC_IDENTIFIER,
 			},
 		}
 	}
 
 	/// Create an empty registry with explicit bounds.
-	pub fn With_Limits(Limits: Limits) -> Self {
+	pub fn With_Limits(Limits:Limits) -> Self {
 		let mut Registry = Registry::New();
 
 		Registry.Limits = Limits;
@@ -276,13 +278,14 @@ impl Registry {
 	pub fn With_Correlation<Result>(
 		&mut self,
 
-		Correlation: Correlation,
+		Correlation:Correlation,
 
-		Action: impl FnOnce(&mut Registry) -> Result,
+		Action:impl FnOnce(&mut Registry) -> Result,
 	) -> Result {
 		let Previous = self.Correlation.clone();
 
-		self.Correlation = Merge_Correlation(&Previous, &Correlation, self.Limits.Identifier);
+		self.Correlation =
+			Merge_Correlation(&Previous, &Correlation, self.Limits.Identifier);
 
 		let Outcome = Action(self);
 
@@ -292,31 +295,40 @@ impl Registry {
 	}
 
 	/// Record one structured diagnostic event in this registry.
-	pub fn Record(&mut self, Code: Code, Message: &str, Fields: &[(&str, &str)]) -> Record {
+	pub fn Record(
+		&mut self,
+		Code:Code,
+		Message:&str,
+		Fields:&[(&str, &str)],
+	) -> Record {
 		let Record = Record {
-			TimestampMillis: System_Clock::Wall_Millis_Now(),
+			TimestampMillis:System_Clock::Wall_Millis_Now(),
 
-			Severity: Code.Default_Severity(),
+			Severity:Code.Default_Severity(),
 
 			Code,
 
-			Message: Bound_Text(Message, self.Limits.Message),
+			Message:Bound_Text(Message, self.Limits.Message),
 
-			Correlation: self.Correlation.clone(),
+			Correlation:self.Correlation.clone(),
 
-			Fields: Normalize_Fields(Fields, self.Limits),
+			Fields:Normalize_Fields(Fields, self.Limits),
 		};
 
 		self.Total = self.Total.saturating_add(1);
 
-		let Position = self.Counters.iter().position(|(Entry, _)| *Entry == Code);
+		let Position =
+			self.Counters.iter().position(|(Entry, _)| *Entry == Code);
 
 		match Position {
 			Some(Index) => {
-				self.Counters[Index].1 = self.Counters[Index].1.saturating_add(1);
+				self.Counters[Index].1 =
+					self.Counters[Index].1.saturating_add(1);
 			},
 
-			None if self.Counters.len() < self.Limits.Code => self.Counters.push((Code, 1)),
+			None if self.Counters.len() < self.Limits.Code => {
+				self.Counters.push((Code, 1))
+			},
 
 			None => self.Dropped = self.Dropped.saturating_add(1),
 		}
@@ -333,15 +345,15 @@ impl Registry {
 	/// Read a defensive snapshot of counters and recent records.
 	pub fn Read(&self) -> Snapshot {
 		Snapshot {
-			Total: self.Total,
+			Total:self.Total,
 
-			Dropped: self.Dropped,
+			Dropped:self.Dropped,
 
-			Distinct: self.Counters.len(),
+			Distinct:self.Counters.len(),
 
-			Counters: self.Counters.clone(),
+			Counters:self.Counters.clone(),
 
-			Recent: self.Recent.iter().cloned().collect(),
+			Recent:self.Recent.iter().cloned().collect(),
 		}
 	}
 
@@ -360,7 +372,7 @@ impl Registry {
 }
 
 /// Render one record as a single-line canonical JSON object.
-pub fn Render_JSON(Record: &Record) -> String {
+pub fn Render_JSON(Record:&Record) -> String {
 	let mut Out = String::from("{\"timestampMillis\":");
 
 	Out.push_str(&Record.TimestampMillis.to_string());
@@ -385,7 +397,7 @@ pub fn Render_JSON(Record: &Record) -> String {
 
 	Out.push_str(",\"fields\":{");
 
-	let mut Fields: Vec<&(String, String)> = Record.Fields.iter().collect();
+	let mut Fields:Vec<&(String, String)> = Record.Fields.iter().collect();
 
 	Fields.sort_by(|Left, Right| Left.0.cmp(&Right.0));
 
@@ -407,12 +419,10 @@ pub fn Render_JSON(Record: &Record) -> String {
 }
 
 /// Render one record as a human-readable `[SEVERITY] code "message" ...` line.
-pub fn Render_Text(Record: &Record) -> String {
-	let mut Parts: Vec<String> = vec![
+pub fn Render_Text(Record:&Record) -> String {
+	let mut Parts:Vec<String> = vec![
 		format!("[{}]", Record.Severity.As_Str().to_uppercase()),
-
 		Record.Code.As_Str().to_string(),
-
 		Quote(&Record.Message),
 	];
 
@@ -428,7 +438,7 @@ pub fn Render_Text(Record: &Record) -> String {
 		Parts.push(format!("requestID={}", Quote(Value)));
 	}
 
-	let mut Fields: Vec<&(String, String)> = Record.Fields.iter().collect();
+	let mut Fields:Vec<&(String, String)> = Record.Fields.iter().collect();
 
 	Fields.sort_by(|Left, Right| Left.0.cmp(&Right.0));
 
@@ -439,7 +449,7 @@ pub fn Render_Text(Record: &Record) -> String {
 	Parts.join(" ")
 }
 
-static GLOBAL: Mutex<Registry> = Mutex::new(Registry::New());
+static GLOBAL:Mutex<Registry> = Mutex::new(Registry::New());
 
 fn Lock() -> MutexGuard<'static, Registry> {
 	match GLOBAL.lock() {
@@ -450,34 +460,34 @@ fn Lock() -> MutexGuard<'static, Registry> {
 }
 
 /// Record one event in the process-global registry.
-pub fn Record(Code: Code, Message: &str, Fields: &[(&str, &str)]) -> Record {
+pub fn Record(Code:Code, Message:&str, Fields:&[(&str, &str)]) -> Record {
 	Lock().Record(Code, Message, Fields)
 }
 
-/// Run `Action` with the process-global registry's ambient correlation extended.
+/// Run `Action` with the process-global registry's ambient correlation
+/// extended.
 pub fn With_Correlation<Result>(
-	Correlation: Correlation,
+	Correlation:Correlation,
 
-	Action: impl FnOnce(&mut Registry) -> Result,
+	Action:impl FnOnce(&mut Registry) -> Result,
 ) -> Result {
 	Lock().With_Correlation(Correlation, Action)
 }
 
 /// Read a snapshot of the process-global registry.
-pub fn Read() -> Snapshot {
-	Lock().Read()
-}
+pub fn Read() -> Snapshot { Lock().Read() }
 
 /// Clear the process-global registry.
-pub fn Reset() {
-	Lock().Reset();
-}
+pub fn Reset() { Lock().Reset(); }
 
-fn Bound_Text(Value: &str, Maximum: usize) -> String {
+fn Bound_Text(Value:&str, Maximum:usize) -> String {
 	Value.chars().take(Maximum).collect()
 }
 
-fn Normalize_Identifier(Value: &Option<String>, Maximum: usize) -> Option<String> {
+fn Normalize_Identifier(
+	Value:&Option<String>,
+	Maximum:usize,
+) -> Option<String> {
 	let Text = Value.as_deref()?;
 
 	let Bounded = Bound_Text(Text, Maximum);
@@ -485,21 +495,28 @@ fn Normalize_Identifier(Value: &Option<String>, Maximum: usize) -> Option<String
 	if Bounded.is_empty() { None } else { Some(Bounded) }
 }
 
-fn Merge_Correlation(Ambient: &Correlation, Explicit: &Correlation, Maximum: usize) -> Correlation {
+fn Merge_Correlation(
+	Ambient:&Correlation,
+	Explicit:&Correlation,
+	Maximum:usize,
+) -> Correlation {
 	Correlation {
-		SessionID: Normalize_Identifier(&Explicit.SessionID, Maximum)
+		SessionID:Normalize_Identifier(&Explicit.SessionID, Maximum)
 			.or_else(|| Normalize_Identifier(&Ambient.SessionID, Maximum)),
 
-		RunID: Normalize_Identifier(&Explicit.RunID, Maximum)
+		RunID:Normalize_Identifier(&Explicit.RunID, Maximum)
 			.or_else(|| Normalize_Identifier(&Ambient.RunID, Maximum)),
 
-		RequestID: Normalize_Identifier(&Explicit.RequestID, Maximum)
+		RequestID:Normalize_Identifier(&Explicit.RequestID, Maximum)
 			.or_else(|| Normalize_Identifier(&Ambient.RequestID, Maximum)),
 	}
 }
 
-fn Normalize_Fields(Fields: &[(&str, &str)], Limits: Limits) -> Vec<(String, String)> {
-	let mut Normalized: Vec<(String, String)> = Vec::new();
+fn Normalize_Fields(
+	Fields:&[(&str, &str)],
+	Limits:Limits,
+) -> Vec<(String, String)> {
+	let mut Normalized:Vec<(String, String)> = Vec::new();
 
 	for (Raw_Key, Raw_Value) in Fields {
 		if Normalized.len() >= Limits.Field {
@@ -526,7 +543,7 @@ fn Normalize_Fields(Fields: &[(&str, &str)], Limits: Limits) -> Vec<(String, Str
 	Normalized
 }
 
-fn Push_Correlation_JSON(Out: &mut String, Key: &str, Value: &Option<String>) {
+fn Push_Correlation_JSON(Out:&mut String, Key:&str, Value:&Option<String>) {
 	if let Some(Text) = Value {
 		Out.push(',');
 
@@ -538,7 +555,7 @@ fn Push_Correlation_JSON(Out: &mut String, Key: &str, Value: &Option<String>) {
 	}
 }
 
-fn Quote(Value: &str) -> String {
+fn Quote(Value:&str) -> String {
 	let mut Out = String::with_capacity(Value.len() + 2);
 
 	Out.push('"');
@@ -574,7 +591,7 @@ mod Test {
 
 	#[test]
 	fn Stable_Registry_Round_Trips_Every_Code() {
-		let mut Seen: Vec<&str> = Vec::new();
+		let mut Seen:Vec<&str> = Vec::new();
 
 		for &Entry in Code::All {
 			let Text = Entry.As_Str();
@@ -595,14 +612,20 @@ mod Test {
 			Severity::Warn
 		);
 
-		assert_eq!(Code::BridgeHandlerFailed.Default_Severity(), Severity::Error);
+		assert_eq!(
+			Code::BridgeHandlerFailed.Default_Severity(),
+			Severity::Error
+		);
 
 		assert_eq!(
 			Code::MistMalformedReplySuppressed.Default_Severity(),
 			Severity::Info
 		);
 
-		assert_eq!(Code::BridgeServiceCallFailed.Default_Severity(), Severity::Warn);
+		assert_eq!(
+			Code::BridgeServiceCallFailed.Default_Severity(),
+			Severity::Warn
+		);
 
 		assert_eq!(
 			Code::ProgressResolveServiceFailed.Default_Severity(),
@@ -635,13 +658,25 @@ mod Test {
 
 		assert_eq!(Code::WindCancelFailed.Default_Severity(), Severity::Warn);
 
-		assert_eq!(Code::MountainSkyEmitDelivered.Default_Severity(), Severity::Debug);
+		assert_eq!(
+			Code::MountainSkyEmitDelivered.Default_Severity(),
+			Severity::Debug
+		);
 
-		assert_eq!(Code::MountainSCMRegisterSkipped.Default_Severity(), Severity::Info);
+		assert_eq!(
+			Code::MountainSCMRegisterSkipped.Default_Severity(),
+			Severity::Info
+		);
 
-		assert_eq!(Code::MountainSkyEmitDeliveryFailed.Default_Severity(), Severity::Warn);
+		assert_eq!(
+			Code::MountainSkyEmitDeliveryFailed.Default_Severity(),
+			Severity::Warn
+		);
 
-		assert_eq!(Code::MountainCommandTreeViewRevealFailed.Default_Severity(), Severity::Error);
+		assert_eq!(
+			Code::MountainCommandTreeViewRevealFailed.Default_Severity(),
+			Severity::Error
+		);
 
 		assert_eq!(Code::All.len(), 53);
 	}
@@ -672,12 +707,15 @@ mod Test {
 
 			let Quoted = format!("{:?}", Entry.Text);
 
-			let Alias_Line =
-				if 7 + Entry.TypeScript_Alias.chars().count() + Quoted.chars().count() > 80 {
-					format!("\t{}:\n\t\t{},", Entry.TypeScript_Alias, Quoted)
-				} else {
-					format!("\t{}: {},", Entry.TypeScript_Alias, Quoted)
-				};
+			let Alias_Line = if 7
+				+ Entry.TypeScript_Alias.chars().count()
+				+ Quoted.chars().count()
+				> 80
+			{
+				format!("\t{}:\n\t\t{},", Entry.TypeScript_Alias, Quoted)
+			} else {
+				format!("\t{}: {},", Entry.TypeScript_Alias, Quoted)
+			};
 
 			assert!(Checked_In.contains(&Alias_Line));
 
@@ -691,9 +729,9 @@ mod Test {
 	#[test]
 	fn Counters_Aggregate_And_Bounds_Hold() {
 		let mut Registry = Registry::With_Limits(Limits {
-			Code: 2,
+			Code:2,
 
-			Recent: 3,
+			Recent:3,
 
 			..Limits::default()
 		});
@@ -749,11 +787,11 @@ mod Test {
 		let mut Registry = Registry::New();
 
 		let Outer = Correlation {
-			SessionID: Some("session-1".into()),
+			SessionID:Some("session-1".into()),
 
-			RunID: Some("run-1".into()),
+			RunID:Some("run-1".into()),
 
-			RequestID: None,
+			RequestID:None,
 		};
 
 		Registry.With_Correlation(Outer, |Registry| {
@@ -761,11 +799,11 @@ mod Test {
 
 			Registry.With_Correlation(
 				Correlation {
-					SessionID: None,
+					SessionID:None,
 
-					RunID: None,
+					RunID:None,
 
-					RequestID: Some("request-9".into()),
+					RequestID:Some("request-9".into()),
 				},
 				|Registry| {
 					Registry.Record(Code::MistRequestTimeout, "inner", &[]);
@@ -809,23 +847,26 @@ mod Test {
 	#[test]
 	fn Renderers_Escape_Sort_And_Omit_Absent_Identifiers() {
 		let Record = Record {
-			TimestampMillis: 1234,
+			TimestampMillis:1234,
 
-			Severity: Severity::Warn,
+			Severity:Severity::Warn,
 
-			Code: Code::MistRequestTimeout,
+			Code:Code::MistRequestTimeout,
 
-			Message: "RPC timed out \"quoted\"\nline".into(),
+			Message:"RPC timed out \"quoted\"\nline".into(),
 
-			Correlation: Correlation {
-				SessionID: Some("session-1".into()),
+			Correlation:Correlation {
+				SessionID:Some("session-1".into()),
 
-				RunID: Some("run-2".into()),
+				RunID:Some("run-2".into()),
 
-				RequestID: None,
+				RequestID:None,
 			},
 
-			Fields: vec![("method".into(), "getThing".into()), ("id".into(), "7".into())],
+			Fields:vec![
+				("method".into(), "getThing".into()),
+				("id".into(), "7".into()),
+			],
 		};
 
 		let Json = Render_JSON(&Record);
@@ -843,9 +884,9 @@ mod Test {
 		);
 
 		let Bare = Record {
-			Correlation: Correlation::default(),
+			Correlation:Correlation::default(),
 
-			Fields: Vec::new(),
+			Fields:Vec::new(),
 
 			..Record
 		};
@@ -863,13 +904,7 @@ mod Test {
 
 	#[test]
 	fn Fields_Are_Bounded_Sorted_And_Deduplicated() {
-		let Limits = Limits {
-			Field: 2,
-
-			FieldText: 4,
-
-			..Limits::default()
-		};
+		let Limits = Limits { Field:2, FieldText:4, ..Limits::default() };
 
 		let Fields = Normalize_Fields(
 			&[
@@ -892,7 +927,11 @@ mod Test {
 	fn Global_Record_Read_And_Reset() {
 		Reset();
 
-		let Record = super::Record(Code::BridgeHandlerFailed, "handler threw", &[("channel", "sky://a")]);
+		let Record = super::Record(
+			Code::BridgeHandlerFailed,
+			"handler threw",
+			&[("channel", "sky://a")],
+		);
 
 		assert_eq!(Record.Severity, Severity::Error);
 
@@ -910,7 +949,9 @@ mod Test {
 	}
 }
 
-use std::collections::VecDeque;
-use std::sync::{Mutex, MutexGuard};
+use std::{
+	collections::VecDeque,
+	sync::{Mutex, MutexGuard},
+};
 
 use super::Time::System_Clock;

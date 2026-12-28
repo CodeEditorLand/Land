@@ -5,8 +5,8 @@
 //! - Each child `Const` MUST be a `TableDefinition<'static, &'static str,
 //!   &'static [u8]>`; the key is the row's semantic identity and the value is
 //!   the canonical JSON encoding of the typed `LibraryStore::Upstream` row.
-//! - These tables replace the staged `Element/Rest/Generated/Fact/*.json`
-//!   side-pass files; Rest publishes them and every reader reads typed rows.
+//! - These tables replace every staged `Element/Rest/Generated/Fact/*.json`
+//!   fact file; Rest publishes them and every reader reads typed rows.
 //!
 //! ## Limits
 //!
@@ -33,6 +33,10 @@ pub mod ContributionWorkbenchModule;
 
 pub mod EffectClaim;
 
+pub mod FactScan;
+
+pub mod FactSnapshot;
+
 pub mod LifecyclePhase;
 
 pub mod PackageReach;
@@ -42,3 +46,35 @@ pub mod PromptLocation;
 pub mod RouteShell;
 
 pub mod TauriConfig;
+
+pub mod VSCodeAPI;
+
+pub mod VSCodeDTS;
+
+pub mod VSCodeDTSSurface;
+
+pub mod VSCodeProtocolAlias;
+
+pub mod VSCodeProtocolChannel;
+
+pub mod VSCodeProtocolInventory;
+
+pub mod VSCodeProtocolMethod;
+
+pub mod VSCodeProtocolProxy;
+
+pub mod VSCodeProtocolProxyOrder;
+
+pub mod VSCodeProtocolShape;
+
+pub mod VSCodeSchemaAPI;
+
+pub mod VSCodeSchemaInterface;
+
+pub mod VSCodeSchemaMeta;
+
+pub mod VSCodeSchemaMethod;
+
+pub mod VSCodeSchemaType;
+
+pub mod VSCodeType;

@@ -13,7 +13,9 @@ pub(super) fn Fn() -> bool {
 	static Opt_In:OnceLock<bool> = OnceLock::new();
 
 	*Opt_In.get_or_init(|| {
-		std::env::var("LAND_STORE_DURABILITY")
+		Hosted::Environment::Read::String(
+			Hosted::Environment::Typed::LAND_STORE_DURABILITY,
+		)
 			.map(|Value| Value.eq_ignore_ascii_case("none"))
 			.unwrap_or(false)
 	})

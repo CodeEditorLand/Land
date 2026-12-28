@@ -26,9 +26,10 @@
 //!   `Read::Fn` treats a missing, unreadable, malformed or foreign record as a
 //!   miss; `Write::Fn` writes through a unique temporary sibling and rename,
 //!   returns `Ok(false)` for identical existing bytes and heals a differing
-//!   record; `Prune::Fn` removes abandoned `*.tmp` files older than one hour
-//!   and oldest records over the byte budget; `Clear::Fn` removes every record
-//!   and temporary file below `records/`.
+//!   record; `Prune::Fn` and `Clear::Fn` take an injected `Hosted::Time::Clock`
+//!   for lock wait, stale-lock age and file ages; `Prune::Fn` removes abandoned
+//!   `*.tmp` files older than one hour and oldest records over the byte budget;
+//!   `Clear::Fn` removes every record and temporary file below `records/`.
 //! - `Lock::Exclusive::Fn` is the cross-process ownership primitive: an
 //!   exclusive `create_new` lock file with pid/timestamp, bounded wait, stale
 //!   takeover and an RAII guard that removes the file on drop. `Prune` and

@@ -1,4 +1,4 @@
-//! # Reactor::BestEffort::Attempt: bounded asynchronous retry helper
+//! # Hosted::Execution::BestEffort::Attempt: bounded asynchronous retry helper
 //!
 //! ## Contract
 //!
@@ -8,6 +8,12 @@
 //!   is retryable.
 //! - `Attempt::run_with(policy, is_retryable, operation)` MUST do the same with
 //!   an explicit classifier closure instead of the `Retryable` trait.
+//! - `Attempt::run_with_cancellation(policy, cancellation, is_retryable,
+//!   operation)` is the injectable-cancellation form: the backoff wait is
+//!   `crate::Time::Sleep(backoff, cancellation)`, so cancelling the token
+//!   during a retry delay stops further attempts and returns `Failed` with the
+//!   last error and the attempts already spent. `run`/`run_with` keep their
+//!   signatures and use a fresh never-cancelled token, preserving behaviour.
 //! - On `Ok(value)` it MUST return `Attempted { outcome: Delivered(value),
 //!   attempts, last_error: None }`.
 //! - On an error it MUST stop immediately when the error is not retryable or
@@ -16,7 +22,8 @@
 //!   }`.
 //! - Between two attempts it MUST sleep the policy's `backoff_for_attempt`
 //!   delay for the failed 1-based attempt once (fixed by default, exponential
-//!   when configured); a zero delay MUST NOT sleep.
+//!   when configured) through the shared `crate::Time::Sleep` timer; a zero
+//!   delay MUST NOT sleep.
 //! - The helper itself MUST NOT panic, unwrap or loop without a bound.
 //!
 //! ## Limits
@@ -41,13 +48,48 @@ impl Attempt {
 		E: super::Retryable + std::fmt::Display,
 		F: FnMut(u32) -> Fut,
 		Fut: std::future::Future<Output = Result<T, E>>, {
-		Self::run_with(policy, |error:&E| error.is_retryable(), operation).await
+		let Cancellation = Cancellation::New();
+
+		Self::run_with_cancellation(
+			policy,
+			&Cancellation,
+			|error:&E| error.is_retryable(),
+			operation,
+		)
+		.await
 	}
 
 	/// Run `operation` under `policy`, retrying only errors for which
 	/// `is_retryable` returns true.
 	pub async fn run_with<T, E, C, F, Fut>(
 		policy:super::RetryPolicy,
+
+		mut is_retryable:C,
+
+		mut operation:F,
+	) -> super::Attempted<T, E>
+	where
+		E: std::fmt::Display,
+		C: FnMut(&E) -> bool,
+		F: FnMut(u32) -> Fut,
+		Fut: std::future::Future<Output = Result<T, E>>, {
+		let Cancellation = Cancellation::New();
+
+		Self::run_with_cancellation(
+			policy,
+			&Cancellation,
+			is_retryable,
+			operation,
+		)
+		.await
+	}
+
+	/// Run `operation` under `policy`, stopping a backoff wait when
+	/// `cancellation` is cancelled.
+	pub async fn run_with_cancellation<T, E, C, F, Fut>(
+		policy:super::RetryPolicy,
+
+		cancellation:&Cancellation,
 
 		mut is_retryable:C,
 
@@ -84,7 +126,22 @@ impl Attempt {
 						let backoff = policy.backoff_for_attempt(attempt);
 
 						if !backoff.is_zero() {
-							tokio::time::sleep(backoff).await;
+							if matches!(
+								Sleep(backoff, cancellation).await,
+								Sleep_Outcome::Cancelled
+							) {
+								let detail = error.to_string();
+
+								return super::Attempted {
+									outcome:super::Outcome::failed(
+										detail, attempt,
+									),
+
+									attempts:attempt,
+
+									last_error:Some(error),
+								};
+							}
 						}
 
 						continue;
@@ -104,3 +161,5 @@ impl Attempt {
 		}
 	}
 }
+
+use crate::Time::{Cancellation, Sleep, Sleep_Outcome};

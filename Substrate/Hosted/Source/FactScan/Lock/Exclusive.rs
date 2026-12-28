@@ -2,22 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Path, Wait, Stale, Cancel) -> Result<Guard, String>`: takes the lock
-//!   or returns a refusal naming `Path`.
+//! - `Fn(Path, Wait, Stale, Cancel, Clock) -> Result<Guard, String>`: takes the
+//!   lock or returns a refusal naming `Path`. `Wait` and `Stale` are measured
+//!   against the injected `Clock`: the wait uses monotonic `Uptime`, the lock
+//!   age uses `Wall_Nanos` against the lock file's modification time.
 //! - `Guard`: the RAII ownership token; `Drop` removes `Path`.
 //!
 //! ## Limits
 //!
-//! - Polls every 25 ms while another live holder owns the lock.
+//! - Polls every 25 ms while another live holder owns the lock; callers pass
+//!   `System_Clock::New()` in production and `Manual_Clock` in deterministic
+//!   tests (a zero wait refuses immediately without sleeping).
 //! - Uses the lock file's modification time as the age signal.
-
-use std::{
-	fs::OpenOptions,
-	io::Write as _,
-	path::{Path, PathBuf},
-	sync::atomic::{AtomicBool, Ordering},
-	time::{Duration, Instant, SystemTime, UNIX_EPOCH},
-};
 
 /// One held exclusive lock; removes its file on drop.
 pub struct Guard {
@@ -38,6 +34,8 @@ pub fn Fn(
 	Stale:Duration,
 
 	Cancel:Option<&AtomicBool>,
+
+	Clock:&dyn Clock,
 ) -> Result<Guard, String> {
 	if let Some(Parent) = Path.parent() {
 		if !Parent.as_os_str().is_empty() {
@@ -47,7 +45,7 @@ pub fn Fn(
 		}
 	}
 
-	let Deadline = Instant::now() + Wait;
+	let Deadline = Clock.Uptime() + Wait;
 
 	loop {
 		if Cancel.is_some_and(|Flag| Flag.load(Ordering::Relaxed)) {
@@ -63,21 +61,25 @@ pub fn Fn(
 					File,
 					"pid={} at={}",
 					std::process::id(),
-					SystemTime::now()
-						.duration_since(UNIX_EPOCH)
-						.map(|Each| Each.as_secs())
-						.unwrap_or(0)
+					Clock.Wall_Seconds()
 				);
 
 				return Ok(Guard { Path:Path.to_path_buf() });
 			},
 
 			Err(Why) if Why.kind() == std::io::ErrorKind::AlreadyExists => {
-				let Is_Stale = std::fs::metadata(Path)
+				let Modified_Nanos = std::fs::metadata(Path)
 					.ok()
 					.and_then(|Meta| Meta.modified().ok())
-					.and_then(|Modified| Modified.elapsed().ok())
-					.is_some_and(|Elapsed| Elapsed > Stale);
+					.and_then(|Modified| {
+						Modified.duration_since(UNIX_EPOCH).ok()
+					})
+					.map(|Each| Each.as_nanos());
+
+				let Is_Stale = Modified_Nanos.is_some_and(|Modified| {
+					Clock.Wall_Nanos().saturating_sub(Modified)
+						> Stale.as_nanos()
+				});
 
 				if Is_Stale {
 					let _ = std::fs::remove_file(Path);
@@ -85,7 +87,7 @@ pub fn Fn(
 					continue;
 				}
 
-				if Instant::now() >= Deadline {
+				if Clock.Expired(Deadline) {
 					return Err(format!(
 						"cache lock {} is held by another run",
 						Path.display()
@@ -101,3 +103,13 @@ pub fn Fn(
 		}
 	}
 }
+
+use std::{
+	fs::OpenOptions,
+	io::Write as _,
+	path::{Path, PathBuf},
+	sync::atomic::{AtomicBool, Ordering},
+	time::{Duration, UNIX_EPOCH},
+};
+
+use super::super::super::Time::Clock;
