@@ -65,5 +65,4 @@ pub fn Fn(
 }
 
 use super::All;
-
 use crate::Derived::Kind;

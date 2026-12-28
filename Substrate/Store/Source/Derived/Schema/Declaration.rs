@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Type` MUST carry the kind, its schema version and the closed set of
-//!   declared columns; `Tag` MUST render `Land.Derived.<Kind>/<Version>`.
+//! - `Type` MUST carry the kind, the producer id that declares the schema, its
+//!   schema version and the closed set of declared columns; `Tag` MUST render
+//!   `Land.Derived.<Kind>/<Version>`.
 //! - `Validate` MUST refuse a row of another kind, a column whose name is not
 //!   declared for the kind, and a declared column whose value shape is not one
 //!   of the declared shapes.
@@ -19,6 +20,9 @@
 pub struct Type {
 	/// The derived kind that owns the schema.
 	pub Kind:Kind::Enum,
+
+	/// The producer that owns the kind's rows and declares its columns.
+	pub Producer:&'static str,
 
 	/// The schema version; the metadata tag is `<base>/<Version>`.
 	pub Version:u32,
@@ -59,9 +63,9 @@ impl Type {
 				));
 			};
 
-			let Shape = Shape::Of(&Each.Value);
+			let Value_Shape = Shape::Of(&Each.Value);
 
-			if !Declared.Shapes.contains(&Shape) {
+			if !Declared.Shapes.contains(&Value_Shape) {
 				let Allowed = Declared
 					.Shapes
 					.iter()
@@ -74,7 +78,7 @@ impl Type {
 					self.Kind.Name(),
 					Row.Key,
 					Each.Name,
-					Shape::Name(Shape)
+					Shape::Name(Value_Shape)
 				));
 			}
 		}
@@ -84,5 +88,4 @@ impl Type {
 }
 
 use super::{Column, Shape};
-
 use crate::Derived::{Kind, Row};

@@ -65,9 +65,7 @@ pub fn Fn(Store:&Path) -> Result<bool, String> {
 				let Cause = format!("{}: {Cause}", Store.display());
 
 				if Locked(&Cause) && Attempt < Lock_Attempts {
-					std::thread::sleep(std::time::Duration::from_millis(
-						Delay,
-					));
+					std::thread::sleep(std::time::Duration::from_millis(Delay));
 
 					Delay = (Delay * 2).min(4000);
 

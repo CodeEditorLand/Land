@@ -9,10 +9,10 @@
 //!   rows sorted by key.
 //! - An absent table with absent metadata yields an empty vector; rows without
 //!   metadata or metadata with a different schema are refused.
-//! - A stored schema version behind the declared version MUST migrate in
-//!   memory through `Derived::Migration::Steps` and validate against the
-//!   declared schema; a version ahead of the declared one, or a gap with no
-//!   migration step, MUST be refused. A metadata row without `Digest` or
+//! - A stored schema version behind the declared version MUST migrate in memory
+//!   through `Derived::Migration::Steps` and validate against the declared
+//!   schema; a version ahead of the declared one, or a gap with no migration
+//!   step, MUST be refused. A metadata row without `Digest` or
 //!   `DigestAlgorithm` is legacy and stays readable; an unknown
 //!   `DigestAlgorithm` or a digest/row-count mismatch MUST be refused.
 //! - `All::Fn(<Store>) -> Result<Vec<Row::Type>, String>` MUST load every kind

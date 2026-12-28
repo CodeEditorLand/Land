@@ -4,15 +4,15 @@
 //!
 //! - `Fn(<Store>) -> Result<Outcome, String>` MUST refuse an absent store, run
 //!   redb's integrity check and repair through
-//!   `Tabular::Storage::Open::Access::Repair`, then re-seal the metadata of every
-//!   registered kind whose table exists: decode and validate every row, verify
-//!   the row kind and key, and write `Metadata/derived/<Kind>` plus
-//!   `Metadata/derived/<Kind>/digest` with the declared schema, canonical digest,
-//!   algorithm tag, row count and sorted provenance.
-//! - A missing, unparseable or stale metadata row MUST be rebuilt from the rows;
-//!   a metadata row whose schema version is ahead of the declared version MUST
-//!   be refused, and a behind version MUST be refused with a message to run the
-//!   derived migration first (repair never skips a migration step).
+//!   `Tabular::Storage::Open::Access::Repair`, then re-seal the metadata of
+//!   every registered kind whose table exists: decode and validate every row,
+//!   verify the row kind and key, and write `Metadata/derived/<Kind>` plus
+//!   `Metadata/derived/<Kind>/digest` with the declared schema, canonical
+//!   digest, algorithm tag, row count and sorted provenance.
+//! - A missing, unparseable or stale metadata row MUST be rebuilt from the
+//!   rows; a metadata row whose schema version is ahead of the declared version
+//!   MUST be refused, and a behind version MUST be refused with a message to
+//!   run the derived migration first (repair never skips a migration step).
 //! - Metadata rows of unregistered kinds and metadata rows whose kind table is
 //!   absent MUST be removed; a row that fails to decode or validate MUST be
 //!   refused, never silently dropped.
@@ -203,10 +203,10 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 			}
 		}
 
-		let Digest = Digest::Rows(&Encoded);
+		let Row_Digest = Digest::Rows(&Encoded);
 
 		let Metadata = serde_json::json!({
-			"Digest": Digest,
+			"Digest": Row_Digest,
 			"DigestAlgorithm": Digest::Algorithm,
 			"Provenance": Provenance.into_iter().collect::<Vec<_>>().join(","),
 			"Rows": Encoded.len(),
@@ -214,13 +214,15 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 			"Scope": "global",
 		});
 
-		let Metadata_Bytes = serde_json::to_vec(&Metadata).map_err(|Problem| {
-			format!("encode derived metadata `{}`: {Problem}", Kind.Name())
-		})?;
+		let Metadata_Bytes =
+			serde_json::to_vec(&Metadata).map_err(|Problem| {
+				format!("encode derived metadata `{}`: {Problem}", Kind.Name())
+			})?;
 
-		let Digest_Bytes = serde_json::to_vec(&Digest).map_err(|Problem| {
-			format!("encode derived digest `{}`: {Problem}", Kind.Name())
-		})?;
+		let Digest_Bytes =
+			serde_json::to_vec(&Row_Digest).map_err(|Problem| {
+				format!("encode derived digest `{}`: {Problem}", Kind.Name())
+			})?;
 
 		Writes.insert(Metadata_Key, Metadata_Bytes);
 
@@ -256,9 +258,9 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 	}
 
 	for (Key, Bytes) in &Writes {
-		Metadata.insert(Key.as_str(), Bytes.as_slice()).map_err(|Problem| {
-			format!("write metadata `{Key}`: {Problem}")
-		})?;
+		Metadata
+			.insert(Key.as_str(), Bytes.as_slice())
+			.map_err(|Problem| format!("write metadata `{Key}`: {Problem}"))?;
 	}
 
 	drop(Metadata);

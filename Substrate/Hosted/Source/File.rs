@@ -9,6 +9,11 @@
 //!   `WriteAtomicBytes`;
 //!   `WriteChanged`/`WriteChangedBytes`/`WriteChangedAtomic` write atomically
 //!   only when the bytes differ.
+//! - `Port` owns the one typed file-operation contract (`Request`, `Response`,
+//!   `Error`, `Kind`, `Metadata`, `Entry`) with the `Local`, `Virtual` and
+//!   `Remote` adapters, the asynchronous execution facet (`Async`) and the
+//!   filtered watch scope (`Watch`); `Local::Atomic_Replace` reuses
+//!   `WriteAtomicBytes` and `Local::Canonical` reuses `Canonical`.
 //! - `MUST` create parent directories before writing and skip the write when
 //!   the bytes already match (mechanism: `WriteChangedBytes::Fn`).
 //! - Refuses an unreadable or unwritable path as `Err(String)` (mechanism:
@@ -36,6 +41,8 @@
 pub mod Reads;
 
 pub mod Writes;
+
+pub mod Port;
 
 pub use Reads::*;
 pub use Writes::*;

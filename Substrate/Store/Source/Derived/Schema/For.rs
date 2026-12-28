@@ -4,7 +4,8 @@
 //!
 //! - `Fn(<Kind>) -> &'static Declaration::Type` MUST return the registry
 //!   declaration for the kind; the registry is closed and covers every
-//!   `Kind::Enum`, guarded by `Derived::Test::schema_registry_covers_every_kind`.
+//!   `Kind::Enum`, guarded by
+//!   `Derived::Test::schema_registry_covers_every_kind`.
 //!
 //! ## Limits
 //!
@@ -19,5 +20,4 @@ pub fn Fn(Kind:Kind::Enum) -> &'static Declaration::Type {
 }
 
 use super::All;
-
 use crate::Derived::{Declaration, Kind};

@@ -11,15 +11,17 @@ fn Fn() {
 
 		assert_eq!(Declared.Kind, Each_Kind);
 
+		assert!(
+			!Declared.Producer.is_empty(),
+			"{} declares its producer",
+			Each_Kind.Name()
+		);
+
 		assert!(Declared.Version >= 1);
 
 		assert_eq!(
 			Declared.Tag(),
-			format!(
-				"Land.Derived.{}/{}",
-				Each_Kind.Name(),
-				Declared.Version
-			)
+			format!("Land.Derived.{}/{}", Each_Kind.Name(), Declared.Version)
 		);
 
 		assert_eq!(Each_Kind.Schema(), Declared.Tag());
@@ -62,9 +64,7 @@ fn Fn() {
 			Column::Type {
 				Name:String::from("Fields"),
 
-				Value:Value::Enum::TextList(vec![String::from(
-					"id:string",
-				)]),
+				Value:Value::Enum::TextList(vec![String::from("id:string")]),
 			},
 		],
 
@@ -87,10 +87,7 @@ fn Fn() {
 	let Problem =
 		Schema::Validate::Fn(&Undeclared).expect_err("undeclared refused");
 
-	assert!(
-		Problem.contains("undeclared column"),
-		"problem was: {Problem}"
-	);
+	assert!(Problem.contains("undeclared column"), "problem was: {Problem}");
 
 	// A wrong value shape is refused by name.
 	let mut Wrong_Shape = Valid.clone();
@@ -104,10 +101,9 @@ fn Fn() {
 
 	// FeatureGraph::Reactor is declared text on feature rows and flag on
 	// profile rows; both shapes validate.
-	for Shape in [
-		Value::Enum::Text(String::from("Reactor")),
-		Value::Enum::Flag(true),
-	] {
+	for Shape in
+		[Value::Enum::Text(String::from("Reactor")), Value::Enum::Flag(true)]
+	{
 		let Row = Row::Type {
 			Kind:Kind::Enum::FeatureGraph,
 

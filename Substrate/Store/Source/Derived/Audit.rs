@@ -116,12 +116,21 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 								Row.Key
 							));
 						}
+
+						if let Err(Problem) = Schema::Validate::Fn(&Row) {
+							Out.push(format!(
+								"derived kind `{}` row `{Row_Key}`: {Problem}",
+								Kind.Name()
+							));
+						}
 					},
 
-					Err(Problem) => Out.push(format!(
-						"derived table `{}` row `{Row_Key}` does not decode: {Problem}",
-						Kind.Name()
-					)),
+					Err(Problem) => {
+						Out.push(format!(
+							"derived table `{}` row `{Row_Key}` does not decode: {Problem}",
+							Kind.Name()
+						))
+					},
 				}
 
 				Encoded.push((Row_Key, Raw));
@@ -141,10 +150,12 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 
 			Some(Bytes) => {
 				match serde_json::from_slice::<serde_json::Value>(&Bytes) {
-					Err(Problem) => Out.push(format!(
-						"derived kind `{}` metadata does not decode: {Problem}",
-						Kind.Name()
-					)),
+					Err(Problem) => {
+						Out.push(format!(
+							"derived kind `{}` metadata does not decode: {Problem}",
+							Kind.Name()
+						))
+					},
 
 					Ok(Metadata) => {
 						let Stored = Metadata
@@ -152,11 +163,13 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 							.and_then(|Each| Each.as_str())
 							.unwrap_or("");
 
-						if Stored != Kind.Schema() {
+						let Current_Schema = Kind.Schema();
+
+						if Stored != Current_Schema.as_str() {
 							Out.push(format!(
 								"derived kind `{}` schema drift: stored `{Stored}` current `{}`",
 								Kind.Name(),
-								Kind.Schema()
+								Current_Schema
 							));
 						}
 
@@ -185,12 +198,13 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 							}
 						}
 
-						if let Some(Stored_Digest) =
-							Metadata.get("Digest").and_then(|Each| Each.as_str())
+						if let Some(Stored_Digest) = Metadata
+							.get("Digest")
+							.and_then(|Each| Each.as_str())
 						{
 							let Computed = Digest::Rows(&Encoded);
 
-							if Stored_Digest != Computed {
+							if Stored_Digest != Computed.as_str() {
 								Out.push(format!(
 									"derived kind `{}` metadata digest `{Stored_Digest}` does not match stored rows `{Computed}`",
 									Kind.Name()
@@ -209,9 +223,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 		let Label = Suffix.strip_suffix("/digest").unwrap_or(Suffix);
 
 		if !Kind::All().into_iter().any(|Each| Each.Name() == Label) {
-			Out.push(format!(
-				"orphan metadata `{Key}` has no derived kind"
-			));
+			Out.push(format!("orphan metadata `{Key}` has no derived kind"));
 		}
 	}
 
@@ -227,7 +239,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 		}
 	}
 
-	for (Family, Stored, Current) in crate::Build::Migration::Drift::Fn(Store)? {
+	for (Family, Stored, Current) in crate::Build::Migration::Drift::Fn(Store)?
+	{
 		Out.push(format!(
 			"family `{Family}` schema drift: stored `{Stored}` current `{Current}`"
 		));
@@ -240,4 +253,4 @@ use std::path::Path;
 
 use redb::{ReadableTable, TableHandle};
 
-use super::{Codec, Digest, Kind};
+use super::{Codec, Digest, Kind, Schema};

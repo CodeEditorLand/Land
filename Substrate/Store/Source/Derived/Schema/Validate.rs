@@ -15,5 +15,4 @@ pub fn Fn(Row:&Row::Type) -> Result<(), String> {
 }
 
 use super::For;
-
 use crate::Derived::Row;

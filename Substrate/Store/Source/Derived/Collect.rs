@@ -5,8 +5,8 @@
 //! - `Fn(<Store>) -> Result<Outcome, String>` MUST remove `Metadata/derived/*`
 //!   and `Metadata/derived/*/digest` rows whose kind label is not in
 //!   `Kind::All`, remove a `/digest` row whose base metadata row is absent, and
-//!   drop redb tables whose name starts with `Derived` and is not the table of a
-//!   registered kind.
+//!   drop redb tables whose name starts with `Derived` and is not the table of
+//!   a registered kind.
 //! - All removals MUST commit in one write transaction; the outcome reports the
 //!   counts of metadata rows removed and tables dropped.
 //!
@@ -46,10 +46,8 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 		.map_err(|Problem| format!("list collect tables: {Problem}"))?
 		.collect();
 
-	let Known:std::collections::BTreeSet<String> = Kind::All()
-		.into_iter()
-		.map(|Each| Each.Name().to_string())
-		.collect();
+	let Known:std::collections::BTreeSet<String> =
+		Kind::All().into_iter().map(|Each| Each.Name().to_string()).collect();
 
 	let Known_Tables:std::collections::BTreeSet<String> = Kind::All()
 		.into_iter()

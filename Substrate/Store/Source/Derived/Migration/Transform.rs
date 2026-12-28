@@ -30,5 +30,4 @@ pub fn Fn(Row:&mut Row::Type, Steps:&[Step::Type]) -> Result<(), String> {
 }
 
 use super::Step;
-
 use crate::Derived::Row;

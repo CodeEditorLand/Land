@@ -28,7 +28,8 @@
 //!   `Normalise`, `Plan`, `Plan_Show`, `Plans`, `Poll`, `Project`, `Publish`,
 //!   `Rails`, `Reach`, `Reducers`, `Refresh`, `Route`, `Routes`, `Schema_Show`,
 //!   `Select`, `Services`, `Steps`, `Store_Path`, `Subscriptions`, `Surface`,
-//!   `Touches`, `Unwrap`, `Usage`, `Verify` (`Fn`).
+//!   `Touches`, `Unwrap`, `Usage`, `Verify`, `Compact`, `Collect`, `Repair`,
+//!   `Audit` (`Fn`).
 
 pub mod Query;
 
@@ -324,6 +325,22 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 
 		Some(Enum::Normalise { Store }) => {
 			Lifecycle::Normalise::Fn(&Args!("normalise", Store))
+		},
+
+		Some(Enum::Compact { Store }) => {
+			Lifecycle::Compact::Fn(&Args!("compact", Store))
+		},
+
+		Some(Enum::Collect { Store }) => {
+			Lifecycle::Collect::Fn(&Args!("collect", Store))
+		},
+
+		Some(Enum::Repair { Store }) => {
+			Lifecycle::Repair::Fn(&Args!("repair", Store))
+		},
+
+		Some(Enum::Audit { Store }) => {
+			Lifecycle::Audit::Fn(&Args!("audit", Store))
 		},
 
 		None => {

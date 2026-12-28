@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(<Store>) -> Result<bool, String>` MUST refuse an absent store, open it
-//!   through the single-writer `Tabular::Storage::Open::Access::Write` owner and
-//!   call redb `Database::compact(CompactionMode::Balanced)`; the boolean is
-//!   whether redb performed a compaction.
+//!   through the single-writer `Tabular::Storage::Open::Access::Write` owner
+//!   and call redb `Database::compact(CompactionMode::Balanced)`; the boolean
+//!   is whether redb performed a compaction.
 //! - Compaction MUST NOT change any row, metadata row or table content; it only
 //!   moves and packs pages and truncates free space.
 //!

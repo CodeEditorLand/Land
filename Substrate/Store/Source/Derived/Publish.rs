@@ -92,7 +92,7 @@ pub(super) fn Write(
 			}
 		}
 
-		let Digest = Digest::Rows(Encoded);
+		let Row_Digest = Digest::Rows(Encoded);
 
 		let mut Provenance:BBTreeSet<&str> = BBTreeSet::new();
 
@@ -102,7 +102,7 @@ pub(super) fn Write(
 		}
 
 		let Metadata = serde_json::json!({
-			"Digest": Digest,
+			"Digest": Row_Digest,
 			"DigestAlgorithm": Digest::Algorithm,
 			"Provenance": Provenance.into_iter().collect::<Vec<_>>().join(","),
 			"Rows": Encoded.len(),
@@ -115,9 +115,10 @@ pub(super) fn Write(
 				format!("encode derived metadata `{}`: {Problem}", Kind.Name())
 			})?;
 
-		let Digest_Bytes = serde_json::to_vec(&Digest).map_err(|Problem| {
-			format!("encode derived digest `{}`: {Problem}", Kind.Name())
-		})?;
+		let Digest_Bytes =
+			serde_json::to_vec(&Row_Digest).map_err(|Problem| {
+				format!("encode derived digest `{}`: {Problem}", Kind.Name())
+			})?;
 
 		let mut Metadata_Table = Write
 			.open_table(

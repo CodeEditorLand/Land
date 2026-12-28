@@ -12,6 +12,12 @@
 //!   code to `common.internal.unknown` while `Failure::Raw_Code` keeps the
 //!   original text. `Render_Message` fills `{Placeholder}` names and leaves
 //!   unknown placeholders untouched.
+//! - `Entry` exposes the generated message-catalog columns:
+//!   `NLS_Key` (`error.<code>`), `Default_Template`, `Field_Names` (template
+//!   placeholders), `Telemetry_Event` (`land:{tier}:error` for Warn/Error,
+//!   empty otherwise) and `Log_Tag` (`mountain.<tag>.<event>` -> `<tag>`, else
+//!   the first dotted segment). `Hosted::Diagnostic::MessageCatalog` joins
+//!   these rows with the diagnostic message rows into one generated catalog.
 //! - `From_GRPC`, `From_HTTP`, `From_Tauri` and `From_RPC` are the reverse
 //!   mappings from wire codes to the canonical row for that status; unknown
 //!   statuses resolve to `common.internal.unknown`.
@@ -1321,10 +1327,9 @@ pub fn Classify(Code:&str) -> &'static Entry {
 	Find(Code).unwrap_or_else(Unknown)
 }
 
-/// Fill `{Placeholder}` names from `Values`; missing names stay verbatim.
-pub fn Render_Message(Entry:&Entry, Values:&[(&str, &str)]) -> String {
-	let Template = Entry.Message;
-
+/// Fill `{Placeholder}` names in one message template from `Values`; missing
+/// names stay verbatim.
+pub fn Render_Template(Template:&str, Values:&[(&str, &str)]) -> String {
 	let mut Output = String::with_capacity(Template.len());
 
 	let mut Rest = Template;
@@ -1368,6 +1373,258 @@ pub fn Render_Message(Entry:&Entry, Values:&[(&str, &str)]) -> String {
 	Output.push_str(Rest);
 
 	Output
+}
+
+/// Generated Rust formatter accessors appended to the checked-in `Code`
+/// projection.
+const RUST_MESSAGE_FORMATTERS:&str = r#"
+impl Code {
+	/// Stable NLS key for the default message template.
+	pub fn NLS_Key(self) -> String {
+		Hosted::ErrorTaxonomy::NLS_Key(self.As_Str())
+	}
+
+	/// Default message template for this code.
+	pub fn Default_Template(self) -> &'static str {
+		self.Entry().Message
+	}
+
+	/// Declared field names of the default template, in first-seen order.
+	pub fn Fields(self) -> Vec<&'static str> {
+		Hosted::ErrorTaxonomy::Field_Names(self.Entry())
+	}
+
+	/// Render the default message template with `{Placeholder}` values; unknown placeholders stay verbatim.
+	pub fn Render_Default(self, Values: &[(&str, &str)]) -> String {
+		Hosted::ErrorTaxonomy::Render_Message(self.Entry(), Values)
+	}
+
+	/// Telemetry event template for this code; empty when it is not telemetry-emitted.
+	pub fn Telemetry_Event(self) -> &'static str {
+		Hosted::ErrorTaxonomy::Telemetry_Event(self.Severity())
+	}
+
+	/// Structured log projection tag for this code.
+	pub fn Log_Tag(self) -> &'static str {
+		Hosted::ErrorTaxonomy::Log_Tag(self.As_Str())
+	}
+}
+
+#[cfg(test)]
+mod Message_Catalog_Test {
+	use super::*;
+
+	#[test]
+	fn Formatter_Accessors_Read_The_One_Taxonomy() {
+		assert_eq!(
+			Code::FileSystemNotFound.NLS_Key(),
+			"error.common.filesystem.not-found"
+		);
+
+		assert_eq!(
+			Code::FileSystemNotFound.Default_Template(),
+			"Resource not found: {Path}"
+		);
+
+		assert_eq!(
+			Code::FileSystemNotFound.Render_Default(&[("Path", "/tmp/a")]),
+			"Resource not found: /tmp/a"
+		);
+
+		assert_eq!(
+			Code::FileSystemNotFound.Telemetry_Event(),
+			"land:{tier}:error"
+		);
+
+		assert_eq!(Code::FileSystemNotFound.Log_Tag(), "common");
+
+		assert_eq!(Code::FileSystemIO.Fields(), vec!["Path", "Description"]);
+	}
+}
+"#;
+
+/// Generated TypeScript message-catalog helpers appended to the checked-in
+/// `ErrorTaxonomy.ts` projection.
+const TYPESCRIPT_MESSAGE_CATALOG:&str = r#"
+export type ErrorFieldKind = "string" | "integer" | "boolean";
+
+export interface ErrorCatalogFieldDescriptor {
+	readonly Name: string;
+	readonly Kind: ErrorFieldKind;
+	readonly Required: boolean;
+}
+
+export interface ErrorCatalogRow {
+	readonly Code: string;
+	readonly Variant: string;
+	readonly Family: "error";
+	readonly Severity: ErrorSeverity;
+	readonly DefaultTemplate: string;
+	readonly Fields: readonly ErrorCatalogFieldDescriptor[];
+	readonly NLSKey: string;
+	readonly Telemetry: {
+		readonly Event: string;
+		readonly Tag: string;
+		readonly TagProperty: "error_tag";
+		readonly MessageProperty: "error_message";
+	};
+	readonly Log: {
+		readonly Event: string;
+		readonly Level: ErrorSeverity;
+		readonly Tag: string;
+	};
+}
+
+export function MessageLogTag(Code: string): string {
+	const Parts = Code.split(".");
+	if (Code.startsWith("mountain.")) return Parts[1] ?? "mountain";
+	return Parts[0] ?? "error";
+}
+
+export function TemplateFieldDescriptors(Template: string): readonly ErrorCatalogFieldDescriptor[] {
+	const Names: string[] = [];
+	for (const Match of Template.matchAll(/\{([A-Za-z0-9_]+)\}/g)) {
+		const Name = Match[1];
+		if (Name !== undefined && !Names.includes(Name)) Names.push(Name);
+	}
+	return Names.map((Name): ErrorCatalogFieldDescriptor => ({ Name, Kind: "string", Required: true }));
+}
+
+export function BuildErrorMessageCatalog(): readonly ErrorCatalogRow[] {
+	return ErrorCodes.map((Code: ErrorCode): ErrorCatalogRow => {
+		const Descriptor = ErrorTaxonomy[Code];
+		const Event = Descriptor.severity === "warn" || Descriptor.severity === "error" ? "land:{tier}:error" : "";
+		return {
+			Code: Descriptor.code,
+			Variant: Descriptor.variant,
+			Family: "error",
+			Severity: Descriptor.severity,
+			DefaultTemplate: Descriptor.messageTemplate,
+			Fields: TemplateFieldDescriptors(Descriptor.messageTemplate),
+			NLSKey: `error.${Descriptor.code}`,
+			Telemetry: { Event, Tag: Descriptor.code, TagProperty: "error_tag", MessageProperty: "error_message" },
+			Log: { Event: Descriptor.code, Level: Descriptor.severity, Tag: MessageLogTag(Descriptor.code) },
+		};
+	});
+}
+
+export function RenderDefaultErrorMessage(CodeOrDescriptor: ErrorCode | ErrorDescriptor, Values: Readonly<Record<string, string | number | boolean>> = {}): string {
+	return RenderErrorMessage(CodeOrDescriptor, Values);
+}
+
+export function ErrorNLSKey(Code: ErrorCode): string {
+	return `error.${Code}`;
+}
+
+export function ProjectErrorTelemetry(Code: ErrorCode, Message: string): { readonly event: string; readonly error_tag: string; readonly error_message: string } | undefined {
+	const Descriptor = ErrorTaxonomy[Code];
+	if (Descriptor.severity !== "warn" && Descriptor.severity !== "error") return undefined;
+	return { event: "land:{tier}:error", error_tag: Descriptor.code, error_message: Message };
+}
+
+export function ProjectErrorLog(Code: ErrorCode): { readonly Event: string; readonly Level: ErrorSeverity; readonly Tag: string } {
+	const Descriptor = ErrorTaxonomy[Code];
+	return { Event: Descriptor.code, Level: Descriptor.severity, Tag: MessageLogTag(Descriptor.code) };
+}
+"#;
+
+/// Fill one entry's default message template; missing names stay verbatim.
+pub fn Render_Message(Entry:&Entry, Values:&[(&str, &str)]) -> String {
+	Render_Template(Entry.Message, Values)
+}
+
+/// Telemetry event template shared by every Warn/Error catalog row.
+pub const TELEMETRY_ERROR_EVENT:&str = "land:{tier}:error";
+
+/// Stable NLS key for one error code.
+pub fn NLS_Key(Code:&str) -> String { format!("error.{Code}") }
+
+/// Structured log tag for one code: `mountain.<tag>.<event>` yields `<tag>`;
+/// every other code yields its first dotted segment.
+pub fn Log_Tag(Code:&'static str) -> &'static str {
+	if let Some(Rest) = Code.strip_prefix("mountain.") {
+		Rest.split('.').next().unwrap_or("mountain")
+	} else {
+		Code.split('.').next().unwrap_or("error")
+	}
+}
+
+/// Telemetry event template for one severity: Warn/Error map to the one
+/// authored error event; Debug/Info are not telemetry-emitted.
+pub fn Telemetry_Event(Severity:Severity) -> &'static str {
+	match Severity {
+		Severity::Warn | Severity::Error => TELEMETRY_ERROR_EVENT,
+
+		_ => "",
+	}
+}
+
+/// Distinct `{Placeholder}` names in one template, in first-seen order.
+pub fn Template_Placeholders(Template:&'static str) -> Vec<&'static str> {
+	let mut Names:Vec<&'static str> = Vec::new();
+
+	let mut Rest = Template;
+
+	while let Some(Open) = Rest.find('{') {
+		let After = &Rest[Open + 1..];
+
+		if let Some(Close) = After.find('}') {
+			let Name = &After[..Close];
+
+			if !Name.is_empty()
+				&& Name
+					.chars()
+					.all(|Each| Each.is_ascii_alphanumeric() || Each == '_')
+			{
+				if !Names.contains(&Name) {
+					Names.push(Name);
+				}
+
+				Rest = &After[Close + 1..];
+
+				continue;
+			}
+		}
+
+		Rest = After;
+	}
+
+	Names
+}
+
+/// Field schema names for one entry: the default template's placeholders in
+/// first-seen order.
+pub fn Field_Names(Entry:&Entry) -> Vec<&'static str> {
+	Template_Placeholders(Entry.Message)
+}
+
+/// Whether a template requires one field name.
+pub fn Field_Required(Template:&str, Name:&str) -> bool {
+	Template.contains(&format!("{{{Name}}}"))
+}
+
+impl Entry {
+	/// Stable NLS key for this row's default template.
+	pub fn NLS_Key(&self) -> String { NLS_Key(self.Code) }
+
+	/// Default message template.
+	pub fn Default_Template(&self) -> &'static str { self.Message }
+
+	/// Field schema names for the default template.
+	pub fn Field_Names(&self) -> Vec<&'static str> { Field_Names(self) }
+
+	/// Render the default message template with `{Placeholder}` values.
+	pub fn Render_Default(&self, Values:&[(&str, &str)]) -> String {
+		Render_Message(self, Values)
+	}
+
+	/// Telemetry event template for this row.
+	pub fn Telemetry_Event(&self) -> &'static str {
+		Telemetry_Event(self.Severity)
+	}
+
+	/// Structured log tag for this row.
+	pub fn Log_Tag(&self) -> &'static str { Log_Tag(self.Code) }
 }
 
 /// Classify free text into a taxonomy row: an explicit `code: ` prefix wins,
@@ -1532,7 +1789,7 @@ impl Failure {
 
 					Severity:Entry.Severity,
 
-					Message:Render_Message(Entry, Values),
+					Message:Entry.Render_Default(Values),
 
 					Raw:None,
 
@@ -1550,7 +1807,7 @@ impl Failure {
 
 					Severity:Entry.Severity,
 
-					Message:Render_Message(Entry, &[("Description", Code)]),
+					Message:Entry.Render_Default(&[("Description", Code)]),
 
 					Raw:None,
 
@@ -1604,7 +1861,7 @@ pub fn Map_Error<T, E:std::fmt::Display>(
 }
 
 /// Escape a string as a double-quoted TypeScript string literal.
-fn TS_String(Value:&str) -> String {
+pub fn TS_String(Value:&str) -> String {
 	let mut Output = String::with_capacity(Value.len() + 2);
 
 	Output.push('"');
@@ -1750,9 +2007,13 @@ export function ResolveErrorCode(Code: string): ErrorDescriptor {
 	return FindError(Code) ?? UnknownDescriptor;
 }
 
-export function RenderErrorMessage(CodeOrDescriptor: ErrorCode | ErrorDescriptor, Values: Readonly<Record<string, string | number>> = {}): string {
-	const Template = typeof CodeOrDescriptor === "string" ? ResolveErrorCode(CodeOrDescriptor).messageTemplate : CodeOrDescriptor.messageTemplate;
+export function RenderMessageTemplate(Template: string, Values: Readonly<Record<string, string | number | boolean>> = {}): string {
 	return Template.replace(/\{([A-Za-z0-9_]+)\}/g, (Whole: string, Name: string): string => (Object.hasOwn(Values, Name) ? String(Values[Name]) : Whole));
+}
+
+export function RenderErrorMessage(CodeOrDescriptor: ErrorCode | ErrorDescriptor, Values: Readonly<Record<string, string | number | boolean>> = {}): string {
+	const Template = typeof CodeOrDescriptor === "string" ? ResolveErrorCode(CodeOrDescriptor).messageTemplate : CodeOrDescriptor.messageTemplate;
+	return RenderMessageTemplate(Template, Values);
 }
 
 "#);
@@ -1992,6 +2253,8 @@ export function ParseWireError(Value: unknown): ErrorWire {
 	return SerializeError(Value, UnknownErrorCode);
 }
 "#);
+	Output.push_str(TYPESCRIPT_MESSAGE_CATALOG);
+
 	Output
 }
 
@@ -2132,6 +2395,8 @@ pub fn Render_Rust() -> String {
 	}
 
 	Output.push_str("\t\t];\n\t\tlet mut Catch_All = 0;\n\t\tfor Each in Every {\n\t\t\tlet Classified = Code::from(Each);\n\t\t\tif Classified == Code::Unknown {\n\t\t\t\tCatch_All += 1;\n\t\t\t}\n\t\t\tassert_eq!(Code::From_Str(Classified.As_Str()), Some(Classified));\n\t\t}\n\t\tassert_eq!(Catch_All, 1, \"only the legacy Unknown variant maps to the catch-all\");\n\t}\n}\n\nuse std::path::PathBuf;\n\nuse Hosted::ErrorTaxonomy::{Category, Entry, Severity};\n\nuse crate::Error::Common::Enum;\n");
+
+	Output.push_str(RUST_MESSAGE_FORMATTERS);
 
 	Output
 }

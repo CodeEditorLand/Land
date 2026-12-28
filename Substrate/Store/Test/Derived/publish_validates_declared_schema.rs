@@ -18,9 +18,7 @@ fn Fn() {
 			Column::Type {
 				Name:String::from("Fields"),
 
-				Value:Value::Enum::TextList(vec![String::from(
-					"id:string",
-				)]),
+				Value:Value::Enum::TextList(vec![String::from("id:string")]),
 			},
 		],
 
@@ -29,10 +27,7 @@ fn Fn() {
 		Source_Digest:String::new(),
 	};
 
-	assert_eq!(
-		Publish::Fn(&Store, &[Valid.clone()]).expect("publishes"),
-		1
-	);
+	assert_eq!(Publish::Fn(&Store, &[Valid.clone()]).expect("publishes"), 1);
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::Enum::CrossLanguage).expect("reads"),
@@ -65,9 +60,11 @@ fn Fn() {
 	let Metadata:serde_json::Value =
 		serde_json::from_slice(&Bytes).expect("decodes metadata");
 
+	let Expected_Schema = Kind::Enum::CrossLanguage.Schema();
+
 	assert_eq!(
 		Metadata.get("Schema").and_then(|Each| Each.as_str()),
-		Some(Kind::Enum::CrossLanguage.Schema().as_str())
+		Some(Expected_Schema.as_str())
 	);
 
 	assert_eq!(
@@ -99,10 +96,7 @@ fn Fn() {
 	let Problem = Publish::Fn(&Store, &[Undeclared])
 		.expect_err("undeclared column refused");
 
-	assert!(
-		Problem.contains("undeclared column"),
-		"problem was: {Problem}"
-	);
+	assert!(Problem.contains("undeclared column"), "problem was: {Problem}");
 
 	// A wrong shape is refused and leaves the store unchanged.
 	let mut Wrong = Valid.clone();

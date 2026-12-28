@@ -19,14 +19,12 @@ fn Fn() {
 	let Problem = Migration::Steps::Fn(Kind::Enum::DecisionPolicy, 0, 1)
 		.expect_err("gap refused");
 
-	assert!(
-		Problem.contains("no migration step"),
-		"problem was: {Problem}"
-	);
+	assert!(Problem.contains("no migration step"), "problem was: {Problem}");
 
 	// A malformed stored schema tag is refused by name.
-	let Problem = Migration::Version::Fn(Kind::Enum::DecisionPolicy, "Land.Other/1")
-		.expect_err("bad tag refused");
+	let Problem =
+		Migration::Version::Fn(Kind::Enum::DecisionPolicy, "Land.Other/1")
+			.expect_err("bad tag refused");
 
 	assert!(Problem.contains("schema"), "problem was: {Problem}");
 
@@ -41,7 +39,7 @@ fn Fn() {
 		Ok(())
 	}
 
-	let Step = Step::Type {
+	let Step = Migration::Step::Type {
 		Kind:Kind::Enum::DecisionPolicy,
 
 		From:1,
@@ -53,7 +51,7 @@ fn Fn() {
 		Apply:Add_Reason,
 	};
 
-	let mut Row = Row::Type {
+	let mut Sample = Row::Type {
 		Kind:Kind::Enum::DecisionPolicy,
 
 		Key:String::from("Sample"),
@@ -65,14 +63,14 @@ fn Fn() {
 		Source_Digest:String::new(),
 	};
 
-	Migration::Transform::Fn(&mut Row, &[Step]).expect("transforms");
+	Migration::Transform::Fn(&mut Sample, &[Step]).expect("transforms");
 
-	assert_eq!(Row.Values.len(), 1);
+	assert_eq!(Sample.Values.len(), 1);
 
-	assert_eq!(Row.Values[0].Name, "Reason");
+	assert_eq!(Sample.Values[0].Name, "Reason");
 
 	// A step for another kind cannot transform the row.
-	let Wrong = Step::Type {
+	let Wrong = Migration::Step::Type {
 		Kind:Kind::Enum::StateAuthority,
 
 		From:1,
@@ -84,17 +82,15 @@ fn Fn() {
 		Apply:Add_Reason,
 	};
 
-	let Problem = Migration::Transform::Fn(&mut Row, &[Wrong])
+	let Problem = Migration::Transform::Fn(&mut Sample, &[Wrong])
 		.expect_err("wrong kind refused");
 
-	assert!(
-		Problem.contains("cannot transform"),
-		"problem was: {Problem}"
-	);
+	assert!(Problem.contains("cannot transform"), "problem was: {Problem}");
 
 	// A published store records the current schema version and has no pending
 	// migration.
-	let Store = crate::Support::Shared::Scratch::Fn("derived-migration-current");
+	let Store =
+		crate::Support::Shared::Scratch::Fn("derived-migration-current");
 
 	let Valid = Row::Type {
 		Kind:Kind::Enum::IdentifierVocabulary,
@@ -147,7 +143,8 @@ fn Fn() {
 	assert!(Migration::Run::Fn(&Store).expect("run").is_empty());
 
 	// An absent store has no stored version and nothing pending.
-	let Absent = crate::Support::Shared::Scratch::Fn("derived-migration-absent");
+	let Absent =
+		crate::Support::Shared::Scratch::Fn("derived-migration-absent");
 
 	assert_eq!(
 		Migration::Stored::Fn(&Absent, Kind::Enum::IdentifierVocabulary)
@@ -155,11 +152,11 @@ fn Fn() {
 		None
 	);
 
-	assert!(Migration::Pending::Fn(&Absent).expect("pending absent").is_empty());
+	assert!(
+		Migration::Pending::Fn(&Absent).expect("pending absent").is_empty()
+	);
 
 	let _ = std::fs::remove_file(&Store);
 }
 
-use LibraryStore::Derived::{
-	Column, Kind, Migration, Publish, Row, Step, Value,
-};
+use LibraryStore::Derived::{Column, Kind, Migration, Publish, Row, Value};

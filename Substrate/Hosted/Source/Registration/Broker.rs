@@ -1,12 +1,14 @@
 //! # Hosted::Registration::Broker: the one typed registration table
 
 /// Thread-safe registration table keyed by `(Family, Key)`.
+#[derive(Debug)]
 pub struct Broker {
 	/// Entries and generation under one lock.
 	State:Mutex<State>,
 }
 
 /// Entries and generation protected by the broker lock.
+#[derive(Debug)]
 struct State {
 	/// Registrations in ascending `(Family, Key)` order.
 	Entries:BTreeMap<(String, Key), Entry>,
@@ -237,7 +239,7 @@ impl Broker {
 		self.Lock()
 			.Entries
 			.iter()
-			.filter(|((Entry_Family, _), _)| Entry_Family == Family)
+			.filter(|((Entry_Family, _), _)| Entry_Family.as_str() == Family)
 			.map(|(_, Entry)| Entry.clone())
 			.collect()
 	}

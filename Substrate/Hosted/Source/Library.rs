@@ -242,6 +242,8 @@ pub mod ExtHostRPC;
 
 pub mod ExtensionManifest;
 
+pub mod ExtensionCompatibility;
+
 pub mod Environment;
 
 pub mod FactSnapshot;

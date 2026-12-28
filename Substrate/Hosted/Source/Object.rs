@@ -62,8 +62,3 @@ pub mod Registry;
 mod Test;
 
 pub use Dom::Audit as Dom_Audit;
-pub use Entry::{Counters, Entry, Receipt};
-pub use Key::Key;
-pub use Owner::Owner;
-pub use Registry::Registry;
-pub use Rejection::Rejection;

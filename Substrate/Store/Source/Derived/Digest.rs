@@ -6,8 +6,8 @@
 //!   hashing key, NUL, bytes and newline per row (`Operational::Seal::
 //!   Digest_Rows`).
 //! - `Algorithm` MUST be the tag written as `DigestAlgorithm` in derived
-//!   metadata; a reader MUST accept a metadata row without the tag (legacy)
-//!   and MUST refuse an unknown tag.
+//!   metadata; a reader MUST accept a metadata row without the tag (legacy) and
+//!   MUST refuse an unknown tag.
 //!
 //! ## Limits
 //!

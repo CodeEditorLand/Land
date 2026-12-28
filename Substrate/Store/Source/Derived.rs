@@ -14,8 +14,8 @@
 //!   registry.
 //! - `Read::Fn`, `Read::All::Fn` and `View::Fn` MUST verify the stored schema
 //!   and digest, decode every row back into typed records, and migrate a
-//!   behind-version kind in memory through `Migration`; `View::From_Rows` builds
-//!   the same BTreeMap index purely in memory.
+//!   behind-version kind in memory through `Migration`; `View::From_Rows`
+//!   builds the same BTreeMap index purely in memory.
 //! - Consumers read `View::Rows(<Kind>)` (sorted rows), `View::Get(<Kind>,
 //!   <Key>)` or `View::Index(<Kind>, <Column>)`; producers publish from their
 //!   Rest/Maintain derivation step, never through a manual script.

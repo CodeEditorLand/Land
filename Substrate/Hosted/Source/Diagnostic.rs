@@ -22,6 +22,10 @@
 //!   `timestampMillis`, `severity`, `code`, `message`, optional `sessionID`,
 //!   `runID`, `requestID`, and sorted `fields`. `Render_Text(<Record>) ->
 //!   String` emits the human-readable `[SEVERITY] code "message" ...` form.
+//! - `MessageCatalog::Rows()` is the one generated message catalog: every
+//!   diagnostic and error code with severity, default template, field schema,
+//!   NLS key, telemetry projection and structured log projection; `Code` and
+//!   `ErrorTaxonomy::Entry` expose the matching generated formatter accessors.
 //! - `Record`, `Read`, `Reset` and `With_Correlation` at module level delegate
 //!   to one process-global registry guarded by a mutex whose poison is
 //!   recovered; a diagnostic call MUST NOT panic or throw.
@@ -56,6 +60,8 @@ pub const MAXIMUM_DIAGNOSTIC_IDENTIFIER:usize = 128;
 
 #[macro_use]
 pub mod CodeRegistry;
+
+pub mod MessageCatalog;
 
 pub mod Log;
 
@@ -748,7 +754,7 @@ mod Test {
 			Severity::Error
 		);
 
-		assert_eq!(Code::All.len(), 53);
+		assert_eq!(Code::All.len(), 57);
 	}
 
 	#[test]
@@ -764,7 +770,7 @@ mod Test {
 
 		assert_eq!(REGISTRY.len(), Code::All.len());
 
-		assert_eq!(REGISTRY.len(), 53);
+		assert_eq!(REGISTRY.len(), 57);
 
 		for Entry in REGISTRY {
 			assert_eq!(Entry.Code.As_Str(), Entry.Text);

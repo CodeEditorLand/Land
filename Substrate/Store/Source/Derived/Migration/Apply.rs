@@ -53,5 +53,4 @@ pub fn Fn(Store:&Path, Kind:Kind::Enum) -> Result<bool, String> {
 use std::path::Path;
 
 use super::{Steps, Stored};
-
 use crate::Derived::{Kind, Schema};

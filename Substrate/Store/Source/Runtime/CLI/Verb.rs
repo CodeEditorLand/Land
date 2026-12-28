@@ -10,7 +10,7 @@
 //!   `Composition`, `Verify`, `Keys`, `Checks`, `Reducers`, `Freeze`,
 //!   `Concepts`, `Fanout`, `Columns`, `Listeners`, `Refresh`, `Migrate`,
 //!   `Check`, `Eval`, `Route`, `Plan`, `Machine`, `Advance`, `Change`, `Land`,
-//!   `Normalise`).
+//!   `Normalise`, `Compact`, `Collect`, `Repair`, `Audit`).
 //! - `MUST` write out every command spelling with `#[command(name = "...")]`
 //!   and every long flag with `#[arg(long = "...")]` (mechanism: explicit
 //!   attributes; no `rename_all`).
@@ -610,6 +610,38 @@ pub enum Enum {
 	/// Rewrite every change record in one normalised shape
 	#[command(name = "Normalise")]
 	Normalise {
+		/// The store path
+		#[arg(long = "Store", alias = "store")]
+		Store:String,
+	},
+
+	/// Compact the store file and reclaim free pages
+	#[command(name = "Compact")]
+	Compact {
+		/// The store path
+		#[arg(long = "Store", alias = "store")]
+		Store:String,
+	},
+
+	/// Remove orphan derived metadata and retired derived tables
+	#[command(name = "Collect")]
+	Collect {
+		/// The store path
+		#[arg(long = "Store", alias = "store")]
+		Store:String,
+	},
+
+	/// Verify the store file and re-seal derived metadata from rows
+	#[command(name = "Repair")]
+	Repair {
+		/// The store path
+		#[arg(long = "Store", alias = "store")]
+		Store:String,
+	},
+
+	/// Report derived schema, digest and orphan issues without writing
+	#[command(name = "Audit")]
+	Audit {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
 		Store:String,

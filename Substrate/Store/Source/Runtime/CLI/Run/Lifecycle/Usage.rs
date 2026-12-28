@@ -30,6 +30,14 @@ pub fn Fn() -> ! {
 
 	eprintln!("Store migrate <store> <projection> <declared> <change>");
 
+	eprintln!("Store compact <store>");
+
+	eprintln!("Store collect <store>");
+
+	eprintln!("Store repair <store>");
+
+	eprintln!("Store audit <store>");
+
 	eprintln!("Store machine <store>");
 
 	eprintln!("Store plan <store> <id> <file> <revision> [derivation]");

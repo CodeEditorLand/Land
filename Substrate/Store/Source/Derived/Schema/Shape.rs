@@ -29,8 +29,8 @@ pub enum Enum {
 }
 
 /// The shape of one column value.
-pub fn Of(Value:&Value::Enum) -> Enum {
-	match Value {
+pub fn Of(Each:&Value::Enum) -> Enum {
+	match Each {
 		Value::Enum::Text(_) => Enum::Text,
 
 		Value::Enum::Flag(_) => Enum::Flag,

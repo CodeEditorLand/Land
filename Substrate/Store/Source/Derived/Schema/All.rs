@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` MUST return one declaration for every `Kind::Enum`, in stable
-//!   kind order; the declarations are the closed column sets the producers
-//!   write, extracted from the producers' row builders.
+//! - `Fn` MUST return one declaration for every `Kind::Enum`, in stable kind
+//!   order; the declarations are the closed column sets the producers write,
+//!   extracted from the producers' row builders.
 //! - Each declaration MUST keep version 1 until a migration step in
 //!   `Derived::Migration::All` bridges the old and new column sets; version 1
 //!   keeps the existing `Land.Derived.<Kind>/1` metadata tags readable.
@@ -346,81 +346,80 @@ static ContributionRegistry_Columns:&[Column::Type] = &[
 static Declarations:[Declaration::Type; 12] = [
 	Declaration::Type {
 		Kind:Kind::Enum::DecisionPolicy,
+		Producer:"Maintain.DecisionPolicy",
 		Version:1,
 		Columns:DecisionPolicy_Columns,
 	},
-
 	Declaration::Type {
 		Kind:Kind::Enum::StateAuthority,
+		Producer:"Maintain.StateAuthority",
 		Version:1,
 		Columns:StateAuthority_Columns,
 	},
-
 	Declaration::Type {
 		Kind:Kind::Enum::CrossLanguage,
+		Producer:"Maintain.Codegen.DTO",
 		Version:1,
 		Columns:CrossLanguage_Columns,
 	},
-
 	Declaration::Type {
 		Kind:Kind::Enum::MainThreadProtocol,
+		Producer:"Maintain.Codegen.MainThreadProtocol",
 		Version:1,
 		Columns:MainThreadProtocol_Columns,
 	},
-
 	Declaration::Type {
 		Kind:Kind::Enum::ConfigurationModel,
+		Producer:"Rest.Fact.Upstream.Contribution.ConfigurationModel",
 		Version:1,
 		Columns:ConfigurationModel_Columns,
 	},
-
 	Declaration::Type {
 		Kind:Kind::Enum::FeatureGraph,
+		Producer:"Maintain.FeatureCore",
 		Version:1,
 		Columns:FeatureGraph_Columns,
 	},
-
 	Declaration::Type {
 		Kind:Kind::Enum::KnowledgeDCEPlan,
+		Producer:"Maintain.KnowledgeDCE",
 		Version:1,
 		Columns:KnowledgeDCEPlan_Columns,
 	},
-
 	Declaration::Type {
 		Kind:Kind::Enum::KnowledgeDCEState,
+		Producer:"Maintain.KnowledgeDCE",
 		Version:1,
 		Columns:KnowledgeDCEState_Columns,
 	},
-
 	Declaration::Type {
 		Kind:Kind::Enum::ContributionGraphReport,
+		Producer:"Maintain.ContributionGraph",
 		Version:1,
 		Columns:ContributionGraphReport_Columns,
 	},
-
 	Declaration::Type {
 		Kind:Kind::Enum::ProvenanceLedger,
+		Producer:"Maintain.Provenance",
 		Version:1,
 		Columns:ProvenanceLedger_Columns,
 	},
-
 	Declaration::Type {
 		Kind:Kind::Enum::IdentifierVocabulary,
+		Producer:"Maintain.Codegen.Identity",
 		Version:1,
 		Columns:IdentifierVocabulary_Columns,
 	},
-
 	Declaration::Type {
 		Kind:Kind::Enum::ContributionRegistry,
+		Producer:"Rest.Fact.Upstream.Contribution.Projection",
 		Version:1,
 		Columns:ContributionRegistry_Columns,
 	},
-
 ];
 
 /// Every declared derived schema, in `Kind::All` order.
 pub fn Fn() -> &'static [Declaration::Type] { &Declarations }
 
 use super::{Column, Declaration};
-
 use crate::Derived::Kind;

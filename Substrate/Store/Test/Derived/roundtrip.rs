@@ -149,10 +149,7 @@ fn Fn() {
 
 	let Indexed = View.Index(Kind::Enum::DecisionPolicy, "Kind");
 
-	assert_eq!(
-		Indexed.get("OperationClass").map(|Each| Each.len()),
-		Some(2)
-	);
+	assert_eq!(Indexed.get("OperationClass").map(|Each| Each.len()), Some(2));
 
 	let Listed = View.Index(Kind::Enum::StateAuthority, "Authority");
 

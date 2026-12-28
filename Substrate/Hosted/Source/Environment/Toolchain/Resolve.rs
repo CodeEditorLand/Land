@@ -327,7 +327,9 @@ pub fn Program(Tool:Tool) -> String {
 pub fn Has(Tool:Tool) -> bool { Program_Path(Tool).is_some() }
 
 /// Locate one row's executable, collecting override diagnostics.
-fn Locate(Row:&Descriptor) -> (Option<(PathBuf, Source)>, Vec<Diagnostic>) {
+fn Locate(
+	Row:&Descriptor,
+) -> (Option<(PathBuf, Source)>, Vec<super::Diagnostic::Diagnostic>) {
 	let mut Diagnostics = Vec::new();
 
 	for Name in Row.Overrides {

@@ -17,8 +17,11 @@
 //!   default sink writes `Render_Legacy` (or `Render_Text` for non-Mountain
 //!   codes) to standard error in debug builds and stays silent in release
 //!   builds. A sink panic is contained; a diagnostic call never panics.
-//! - `Legacy_Tag(Code) -> Option<&'static str>` derives the legacy `dev_log!`
-//!   tag from the one authored code registry: for a canonical
+//! - `Event_Default(Code, Fields) -> Record` and `Trace_Default(Code, Fields)`
+//!   render the code's generated `MessageCatalog` default template and record
+//!   it through `Event` / `Trace`.
+//! - `Legacy_Tag(Code) -> Option<&'static str>` reads the generated
+//!   `MessageCatalog` log projection: for a canonical
 //!   `mountain.<tag>.<event>` code the tag is the second dotted segment. There
 //!   is no second tag table.
 //! - `Render_Legacy_Body(Record) -> String` renders `<severity>: <message>
@@ -100,6 +103,14 @@ pub fn Event(Code:Code, Message:&str, Fields:&[(&str, &str)]) -> Record {
 	Record
 }
 
+/// Record one structured event whose message is the code's generated default
+/// template filled from `Fields`.
+pub fn Event_Default(Code:Code, Fields:&[(&str, &str)]) -> Record {
+	let Message = Code.Render_Default(Fields);
+
+	Event(Code, &Message, Fields)
+}
+
 /// Record one correlated structured event in the process-global registry and
 /// emit it.
 pub fn Event_With_Correlation(
@@ -142,6 +153,14 @@ pub fn Trace(Code:Code, Message:&str, Fields:&[(&str, &str)]) -> Record {
 	Record
 }
 
+/// Compose and emit one developer-trace record whose message is the code's
+/// generated default template filled from `Fields`.
+pub fn Trace_Default(Code:Code, Fields:&[(&str, &str)]) -> Record {
+	let Message = Code.Render_Default(Fields);
+
+	Trace(Code, &Message, Fields)
+}
+
 /// Read a defensive snapshot of the process-global registry.
 pub fn Read() -> super::Snapshot { super::Read() }
 
@@ -155,9 +174,11 @@ pub fn Reset() { super::Reset() }
 pub fn Legacy_Tag(Code:Code) -> Option<&'static str> {
 	let Text = Code.As_Str();
 
-	let Rest = Text.strip_prefix("mountain.")?;
+	if !Text.starts_with("mountain.") {
+		return None;
+	}
 
-	let Tag = Rest.split('.').next()?;
+	let Tag = Code.Log().Tag;
 
 	if Tag.is_empty() { None } else { Some(Tag) }
 }
@@ -878,6 +899,34 @@ mod Test {
 		assert_eq!(Read().Total, 1);
 
 		assert_eq!(Take_Captured().len(), 1);
+
+		End();
+	}
+
+	#[test]
+	fn Default_Event_And_Trace_Use_Generated_Catalog_Templates() {
+		let _Guard = Begin();
+
+		let Event = Event_Default(
+			Code::MistMalformedReplySuppressed,
+			&[("Suppressed", "3")],
+		);
+
+		assert_eq!(
+			Event.Message,
+			"[MistWS] suppressed 3 malformed reply warning(s)"
+		);
+
+		assert_eq!(Event.Code, Code::MistMalformedReplySuppressed);
+
+		let Trace = Trace_Default(
+			Code::MountainLifecycleStartupTrace,
+			&[("step", "one")],
+		);
+
+		assert_eq!(Trace.Message, "Mountain startup progress trace: one");
+
+		assert_eq!(Read().Total, 1);
 
 		End();
 	}

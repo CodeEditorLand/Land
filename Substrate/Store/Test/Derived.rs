@@ -12,6 +12,17 @@
 //!   bytes and invalid UTF-8; a metadata schema mismatch or missing metadata
 //!   with rows MUST be refused.
 //! - `View::From_Rows` MUST build the same BTreeMap view without redb.
+//! - `Schema::All::Fn` MUST declare every kind with version 1 and a closed
+//!   column set; `Publish`/`Replace` MUST refuse undeclared columns and wrong
+//!   shapes without changing the store.
+//! - `Read` MUST verify the metadata digest, digest algorithm and row count;
+//!   legacy metadata without those fields stays readable.
+//! - `Migration` MUST chain steps, refuse downgrades and gaps, transform rows
+//!   in memory and leave a current store untouched.
+//! - `Repair` MUST rebuild missing metadata from rows and remove orphan
+//!   metadata; `Collect` MUST remove orphan metadata and retired tables;
+//!   `Compact` MUST preserve rows; `Audit` MUST report drift and corruption
+//!   without writing.
 //!
 //! ## Limits
 //!
@@ -50,3 +61,30 @@ pub mod refuses_invalid_rows;
 
 #[path = "Derived/view_builds_in_memory.rs"]
 pub mod view_builds_in_memory;
+
+#[path = "Derived/schema_registry_covers_every_kind.rs"]
+pub mod schema_registry_covers_every_kind;
+
+#[path = "Derived/publish_validates_declared_schema.rs"]
+pub mod publish_validates_declared_schema;
+
+#[path = "Derived/migration_steps_chain.rs"]
+pub mod migration_steps_chain;
+
+#[path = "Derived/digest_compatibility.rs"]
+pub mod digest_compatibility;
+
+#[path = "Derived/repair_reseals_metadata.rs"]
+pub mod repair_reseals_metadata;
+
+#[path = "Derived/collect_removes_orphans.rs"]
+pub mod collect_removes_orphans;
+
+#[path = "Derived/compact_preserves_rows.rs"]
+pub mod compact_preserves_rows;
+
+#[path = "Derived/audit_reports_schema_drift.rs"]
+pub mod audit_reports_schema_drift;
+
+#[path = "Derived/atomic_replace_keeps_prior_state.rs"]
+pub mod atomic_replace_keeps_prior_state;

@@ -32,5 +32,4 @@ pub fn Fn(Store:&Path) -> Result<Vec<(String, bool)>, String> {
 use std::path::Path;
 
 use super::Apply;
-
 use crate::Derived::Kind;
