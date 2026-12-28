@@ -222,7 +222,7 @@ service RendererService {
 > [!NOTE]
 >
 > The bridge entry point delegates to per-domain installers such as
-> `Element/Sky/Source/Function/Sky/Bridge/InstallSCM.ts` and
+> `Element/Sky/Source/Function/Sky/Bridge/InstallSearch.ts` and
 > `Element/Sky/Source/Function/Sky/Bridge/InstallWebView.ts` rather than holding
 > all wiring in one file.
 

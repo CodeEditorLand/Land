@@ -87,6 +87,7 @@ pub fn Rust() -> String {
 const Helpers:&str = concat!(
 	"const ReadRaw = (Name: string): string | undefined => process.env[Name];\n\n",
 	"export const ReadEnvironmentText = (Name: string): string | undefined => ReadRaw(Name);\n\n",
+	"export const ReadEnvironment = (): Record<string, string | undefined> => process.env;\n\n",
 	"const ReadBoolean = (Name: string, Default: boolean): boolean => {\n",
 	"\tconst Value = ReadRaw(Name);\n\n",
 	"\tif (Value === undefined) return Default;\n\n",

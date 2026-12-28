@@ -29,7 +29,7 @@ pub fn Fn(Directives:&mut Build, Package:&Path) -> Result<(), String> {
 	})?;
 
 	let (Identity, _Evidence) =
-		super::Capture::Fn(&Inventory, |Name| std::env::var(Name).ok())
+		super::Capture::Fn(&Inventory, |Name| Hosted::Environment::Read::String(Name))
 			.map_err(|Each| {
 				format!("the build identity cannot be captured: {Each:?}")
 			})?;

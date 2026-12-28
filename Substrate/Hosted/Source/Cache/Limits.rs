@@ -112,8 +112,7 @@ impl Limits {
 			Out.Max_Bytes = (Value > 0).then_some(Value);
 		}
 
-		Out.Trace = std::env::var(format!("{Prefix}_TRACE"))
-			.ok()
+		Out.Trace = crate::Environment::Read::String(&format!("{Prefix}_TRACE"))
 			.map(|Value| Value.trim() == "1")
 			.unwrap_or(false);
 
@@ -123,5 +122,8 @@ impl Limits {
 
 /// Parse one unsigned environment knob; unset or malformed is `None`.
 fn Env_U64(Name:&str) -> Option<u64> {
-	std::env::var(Name).ok()?.trim().parse::<u64>().ok()
+	crate::Environment::Read::String(Name)?
+		.trim()
+		.parse::<u64>()
+		.ok()
 }

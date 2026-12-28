@@ -20,22 +20,19 @@ use std::path::{Path, PathBuf};
 
 /// Resolve the cache configuration from the environment.
 pub fn Fn(Fallback_Directory:&Path, Version:&str) -> super::Struct {
-	let Enabled = std::env::var(super::Gate_Env)
-		.ok()
+	let Enabled = crate::Environment::Read::String(super::Gate_Env)
 		.is_some_and(|Value| crate::Text::Truthy::Fn(&Value));
 
-	let Directory = std::env::var_os(super::Directory_Env)
+	let Directory = crate::Environment::Read::Os(super::Directory_Env)
 		.filter(|Each| !Each.is_empty())
 		.map(PathBuf::from)
 		.unwrap_or_else(|| Default_Directory(Fallback_Directory));
 
-	let Max_Bytes = std::env::var(super::Max_Bytes_Env)
-		.ok()
+	let Max_Bytes = crate::Environment::Read::String(super::Max_Bytes_Env)
 		.and_then(|Value| Value.trim().parse::<u64>().ok())
 		.unwrap_or(super::Default_Max_Bytes);
 
-	let Threads = std::env::var(super::Threads_Env)
-		.ok()
+	let Threads = crate::Environment::Read::String(super::Threads_Env)
 		.and_then(|Value| Value.trim().parse::<usize>().ok())
 		.filter(|Each| *Each > 0)
 		.map(|Each| Each.min(super::Max_Threads))
@@ -57,7 +54,7 @@ pub fn Fn(Fallback_Directory:&Path, Version:&str) -> super::Struct {
 /// The default cache directory under the configured target.
 fn Default_Directory(Fallback:&Path) -> PathBuf {
 	if let Some(Target) =
-		std::env::var_os("CARGO_TARGET_DIR").filter(|Each| !Each.is_empty())
+		crate::Environment::Read::Os("CARGO_TARGET_DIR").filter(|Each| !Each.is_empty())
 	{
 		return PathBuf::from(Target).join("fact-cache");
 	}

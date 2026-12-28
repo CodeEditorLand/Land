@@ -146,8 +146,6 @@ internal message channel system. It is composed of focused sub-modules in the
   execution bridge
 - `InstallProgressTerminalWorkSpace.ts` - progress notifications and terminal
   events
-- `InstallSCM.ts` - `SCM` provider registration with 10 x 200 ms retry for
-  `__CEL_SERVICES__.SCM` population race
 - `InstallSearch.ts` - workspace search result forwarding
 - `InstallSimpleRelays.ts` - single-line `DOM` `CustomEvent` relays (language
   config, theme, etc.)

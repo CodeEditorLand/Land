@@ -3,7 +3,7 @@
 /// Discover the Land root: the first ancestor of `CARGO_MANIFEST_DIR` that
 /// holds `.env.Land` or `.env.Land.Sample`.
 pub fn Fn() -> Option<PathBuf> {
-	let Manifest = std::env::var("CARGO_MANIFEST_DIR").ok()?;
+	let Manifest = Hosted::Environment::Typed::ReadCargoManifestDirectory()?;
 
 	for Base in PathBuf::from(Manifest).ancestors().take(5) {
 		if Base.join(".env.Land").is_file()

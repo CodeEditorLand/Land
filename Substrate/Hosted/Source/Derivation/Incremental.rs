@@ -159,8 +159,8 @@ pub enum Mode {
 impl Mode {
 	/// Parse `LAND_DERIVER_CACHE`; anything unrecognised is `Off`.
 	pub fn From_Env() -> Mode {
-		match std::env::var(CACHE_ENV) {
-			Ok(Value) => {
+		match crate::Environment::Read::String(CACHE_ENV) {
+			Some(Value) => {
 				match Value.trim().to_ascii_lowercase().as_str() {
 					"auto" | "on" | "1" | "true" | "yes" => Mode::Auto,
 
@@ -170,7 +170,7 @@ impl Mode {
 				}
 			},
 
-			Err(_) => Mode::Off,
+			None => Mode::Off,
 		}
 	}
 }
@@ -180,8 +180,7 @@ pub fn Enabled() -> bool { Mode::From_Env() != Mode::Off }
 
 /// Bounded worker count for parallel reads, walks and hashing.
 pub fn Workers() -> usize {
-	match std::env::var(WORKERS_ENV)
-		.ok()
+	match crate::Environment::Read::String(WORKERS_ENV)
 		.and_then(|Text| Text.trim().parse::<usize>().ok())
 	{
 		Some(Value) => Value.clamp(1, MAX_WORKERS),
@@ -214,7 +213,7 @@ impl Policy {
 
 	/// Read the mode, cache root and worker count from the environment.
 	pub fn From_Env() -> Self {
-		let Root = match std::env::var_os(CACHE_DIR_ENV) {
+		let Root = match crate::Environment::Read::Os(CACHE_DIR_ENV) {
 			Some(Value) if !Value.is_empty() => Some(PathBuf::from(Value)),
 
 			_ => Some(std::env::temp_dir().join("land-deriver-cache-v1")),

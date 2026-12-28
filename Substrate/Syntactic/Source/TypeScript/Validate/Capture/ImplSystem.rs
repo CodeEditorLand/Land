@@ -28,7 +28,7 @@ impl System for super::Struct {
 	fn write_output_is_tty(&self) -> bool { false }
 
 	fn get_environment_variable(&self, Name:&str) -> Option<String> {
-		std::env::var(Name).ok()
+		Hosted::Environment::Read::String(Name)
 	}
 
 	fn spawn(

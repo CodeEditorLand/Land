@@ -119,13 +119,15 @@ sequenceDiagram
 
 4. **[Mountain][Mountain] ⛰️ [Vine][Vine] 🌿 service and Track**
    ([`Element/Mountain/Configuration/Source/Vine/Server/MountainVinegRPCService.rs`](../../../Element/Mountain/Configuration/Source/Vine/Server/MountainVinegRPCService.rs),
-   [`Track/Effect/CreateEffectForRequest/LanguageFeatures/MainRegistration.rs`](../../../Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/LanguageFeatures/MainRegistration.rs)).
+   [`Environment/Language/ReactorProviders/Providers/Catalog.rs`](../../../Element/Mountain/Configuration/Source/Environment/Language/ReactorProviders/Providers/Catalog.rs)).
     - **Action:** `process_cocoon_request` dispatches the request through
       `Track::SideCarRequest`.
-    - The Track language-feature effect constructor handles
-      `registerHoverProvider` and maps it to `ProviderType::Hover` through
-      `MainRegistration`.
-    - The effect is `LanguageFeature::RegisterProvider`.
+    - The camelCase MainThread `$register*` wires are StockRenderer-owned
+      generated facts (`MainThreadOwnership::Rows`); the Track
+      language-feature effect constructor no longer builds registration
+      effects for them.
+    - The provider catalog derives the wire's provider kind from the generated
+      Rest ownership rows, `Registration::Const` and the generated Water facts.
 
 5. **`LanguageFeatureProvider` registration**
    ([`Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/Registration/RegisterProvider.rs`](../../../Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/Registration/RegisterProvider.rs)).
@@ -300,10 +302,9 @@ These providers are used by code completion tools such as Copilot.
   `vscode.languages.registerInlineCompletionItemProvider()`:
     - The vanilla ext host registers the provider and sends the inline
       completion registration through `MainContext`.
-    - [`Mountain`][Mountain] ⛰️'s `MainRegistration` maps
-      `registerInlineCompletionsSupport` to `ProviderType::InlineCompletion` and
-      stores the handle in `LanguageProviders` under the `InlineCompletion`
-      type.
+    - The generated Rest ownership rows classify
+      `registerInlineCompletionsSupport` as StockRenderer-owned, and the
+      provider catalog maps it to `ProviderType::InlineCompletion`.
 - [`Sky`][Sky] 🌌's
   [`InstallInlineCompletions.ts`](../../../Element/Sky/Source/Function/Sky/Bridge/InstallInlineCompletions.ts)
   registers a wildcard provider on

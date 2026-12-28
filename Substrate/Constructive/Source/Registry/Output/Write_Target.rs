@@ -5,8 +5,8 @@
 pub(in crate::Registry) fn Fn(File:&str, Text:&str) -> Result<(), String> {
 	Eliminate::Stage::Emit::Write(
 		&Path::new(
-			&std::env::var("OUT_DIR")
-				.map_err(|_| "OUT_DIR is not set".to_string())?,
+			&Hosted::Environment::Typed::ReadOutDirectory()
+				.ok_or_else(|| "OUT_DIR is not set".to_string())?,
 		)
 		.join("Expanded")
 		.join(File),

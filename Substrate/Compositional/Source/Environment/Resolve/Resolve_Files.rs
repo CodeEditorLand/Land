@@ -47,7 +47,7 @@ pub(in crate::Environment) fn Fn<F:Fn(&str) -> bool, G:FnMut(&Path)>(
 		}
 	}
 
-	for (Key, Value) in std::env::vars() {
+	for (Key, Value) in Hosted::Environment::Read::Vars() {
 		if Caller(&Key) {
 			Resolved.insert(Key, Value);
 		}

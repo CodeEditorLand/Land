@@ -34,8 +34,7 @@ pub fn Fn(
 				return None;
 			}
 
-			let Value = std::env::var(Key)
-				.ok()
+			let Value = Hosted::Environment::Read::String(Key)
 				.or_else(|| Get(Key).map(|Each| Each.to_string()))?;
 
 			Some(Expand(&Value, Depth))

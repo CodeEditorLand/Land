@@ -739,7 +739,7 @@ mod Test {
 
 		assert_eq!(REGISTRY.len(), Code::All.len());
 
-		assert_eq!(REGISTRY.len(), 57);
+		assert_eq!(REGISTRY.len(), 46);
 
 		for Entry in REGISTRY {
 			assert_eq!(Entry.Code.As_Str(), Entry.Text);

@@ -9,8 +9,8 @@ pub fn Fn(File:&str, Text:&str, Dir:Option<&Path>) -> Result<(), String> {
 
 			None => {
 				Path::new(
-					&std::env::var("OUT_DIR")
-						.map_err(|_| "OUT_DIR is not set".to_string())?,
+					&Hosted::Environment::Typed::ReadOutDirectory()
+						.ok_or_else(|| "OUT_DIR is not set".to_string())?,
 				)
 				.join(File)
 			},

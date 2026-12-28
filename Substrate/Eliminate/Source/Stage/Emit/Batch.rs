@@ -77,7 +77,7 @@ pub(crate) fn Parse_Workers(Value:Option<&str>) -> usize {
 
 /// The configured worker count for this process.
 fn Workers() -> usize {
-	Parse_Workers(std::env::var(PARALLEL_ENV).ok().as_deref())
+	Parse_Workers(Hosted::Environment::Read::String(PARALLEL_ENV).as_deref())
 }
 
 /// `Fn` with an explicit worker count; the testable core without env reads.
