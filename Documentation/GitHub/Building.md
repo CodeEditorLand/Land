@@ -230,47 +230,47 @@ mapped onto **23 route presets** in
 names a preset; the preset fixes the `Shell`, `Workbench`, `ExtensionHost`,
 `Transport` and `Compile` dimensions.
 
-| Profile                   | Preset                |
-| ------------------------- | --------------------- |
-| `bundler-preparation`     | `Bundled`             |
-| `debug`                   | `Sidecar`             |
-| `debug-bundled`           | `Bundled`             |
-| `debug-bundled-all`       | `Bundled`             |
-| `debug-browser-bundled`   | `WorkerBrowser`       |
-| `debug-electron`          | `Electron`            |
-| `debug-electron-bundled`  | `Electron`            |
-| `debug-embedded`          | `Embedded`            |
-| `debug-headless`          | `Headless`            |
-| `debug-ipc`               | `IPC`                 |
-| `debug-minimal`           | `Minimal`             |
-| `debug-mountain`          | `Sidecar`             |
-| `debug-remote`            | `Remote`              |
-| `debug-server`            | `Server`              |
-| `debug-sessions-bundled`  | `Bundled`             |
-| `debug-sidecar`           | `Sidecar`             |
+| Profile                   | Preset               |
+| ------------------------- | -------------------- |
+| `bundler-preparation`     | `Bundled`            |
+| `debug`                   | `Sidecar`            |
+| `debug-bundled`           | `Bundled`            |
+| `debug-bundled-all`       | `Bundled`            |
+| `debug-browser-bundled`   | `WorkerBrowser`      |
+| `debug-electron`          | `Electron`           |
+| `debug-electron-bundled`  | `Electron`           |
+| `debug-embedded`          | `Embedded`           |
+| `debug-headless`          | `Headless`           |
+| `debug-ipc`               | `IPC`                |
+| `debug-minimal`           | `Minimal`            |
+| `debug-mountain`          | `Sidecar`            |
+| `debug-remote`            | `Remote`             |
+| `debug-server`            | `Server`             |
+| `debug-sessions-bundled`  | `Bundled`            |
+| `debug-sidecar`           | `Sidecar`            |
 | `debug-sky`               | [`Sky`][Sky] 🌌       |
-| `debug-static`            | `Static`              |
-| `debug-vine-grpc`         | `VinegRPC`            |
-| `debug-vine-grpc-web`     | `VinegRPCWeb`         |
-| `debug-workbench-bundled` | `Bundled`             |
+| `debug-static`            | `Static`             |
+| `debug-vine-grpc`         | `VinegRPC`           |
+| `debug-vine-grpc-web`     | `VinegRPCWeb`        |
+| `debug-workbench-bundled` | `Bundled`            |
 | `debug-worker`            | [`Worker`][Worker] 🍩 |
-| `oxc-bundle`              | `Bundled`             |
-| `production`              | `Sidecar`             |
-| `production-bundled`      | `Bundled`             |
-| `production-embedded`     | `Embedded`            |
-| `production-headless`     | `Headless`            |
-| `production-ipc`          | `IPC`                 |
-| `production-minimal`      | `Minimal`             |
-| `production-remote`       | `Remote`              |
-| `production-server`       | `Server`              |
-| `production-sidecar`      | `Sidecar`             |
+| `oxc-bundle`              | `Bundled`            |
+| `production`              | `Sidecar`            |
+| `production-bundled`      | `Bundled`            |
+| `production-embedded`     | `Embedded`           |
+| `production-headless`     | `Headless`           |
+| `production-ipc`          | `IPC`                |
+| `production-minimal`      | `Minimal`            |
+| `production-remote`       | `Remote`             |
+| `production-server`       | `Server`             |
+| `production-sidecar`      | `Sidecar`            |
 | `production-sky`          | [`Sky`][Sky] 🌌       |
 | `production-worker`       | [`Worker`][Worker] 🍩 |
-| `release`                 | `Sidecar`             |
-| `release-embedded`        | `Embedded`            |
-| `release-ipc`             | `IPC`                 |
-| `swc-bundle`              | `Bundled`             |
-| `web-browser`             | `ServerBrowser`       |
+| `release`                 | `Sidecar`            |
+| `release-embedded`        | `Embedded`           |
+| `release-ipc`             | `IPC`                |
+| `swc-bundle`              | `Bundled`            |
+| `web-browser`             | `ServerBrowser`      |
 
 > The table above lists the 39 profiles authored in `Profiles.rs`. The generated
 > [`Build Manual`](../Manual/README.md) lists all 48 base route profiles,
@@ -364,7 +364,7 @@ Common variables:
 | `ProductVersion`          | `1.118.0`                 | [`Land`][Land] 🏞️ version and feature tier gate                           |
 | `Bundle`                  | `true`                    | Build-driver flag that triggers bundling                                  |
 | `NetworkMountainPort`     | `50051`                   | `gRPC` port for [`Mountain`][Mountain] ⛰️ backend                         |
-| `NetworkCocoonPort`       | `50052`                   | `gRPC` port for [`Cocoon`][Cocoon] 🦋 extension host                      |
+| `NetworkCocoonPort`       | `50052`                   | `gRPC` port for [`Cocoon`][Cocoon] 🦋 extension host                       |
 | `TierFileSystem`          | `Layer2`                  | Filesystem implementation tier                                            |
 | `TierFileWatcher`         | `Layer4`                  | File watching implementation tier                                         |
 | `TierRemoteProcedureCall` | `gRPC`                    | `IPC` transport mechanism                                                 |
@@ -436,15 +436,15 @@ Each `Element` may have additional build details. Refer to the specific
 
 | Element                   | Build Instructions                                                                                                                      |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| [`Air`][Air] 🪁           | [`Element/Air/README.md`](https://github.com/CodeEditorLand/Air/tree/Current/README.md) - Background daemon build & daemon lifecycle    |
-| [`Cocoon`][Cocoon] 🦋     | [`Element/Cocoon/README.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/README.md) - Extension host details                  |
-| [`Grove`][Grove] 🌳       | [`Element/Grove/README.md`](https://github.com/CodeEditorLand/Grove/tree/Current/README.md) - Native `Rust`/`WASM` extension host build |
+| [`Air`][Air] 🪁            | [`Element/Air/README.md`](https://github.com/CodeEditorLand/Air/tree/Current/README.md) - Background daemon build & daemon lifecycle    |
+| [`Cocoon`][Cocoon] 🦋      | [`Element/Cocoon/README.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/README.md) - Extension host details                  |
+| [`Grove`][Grove] 🌳        | [`Element/Grove/README.md`](https://github.com/CodeEditorLand/Grove/tree/Current/README.md) - Native `Rust`/`WASM` extension host build |
 | [`Maintain`][Maintain] 💪🏻 | [`Element/Maintain/README.md`](https://github.com/CodeEditorLand/Maintain/tree/Current/README.md) - CLI verbs and build orchestration   |
 | [`Mist`][Mist] 🌫️         | [`Element/Mist/README.md`](https://github.com/CodeEditorLand/Mist/tree/Current/README.md) - `DNS` server build & testing                |
 | [`Rest`][Rest] ⛱️         | [`Element/Rest/README.md`](https://github.com/CodeEditorLand/Rest/tree/Current/README.md) - `CLI` compiler usage                        |
-| [`SideCar`][SideCar] 🚃   | [`Element/SideCar/README.md`](https://github.com/CodeEditorLand/SideCar/tree/Current/README.md) - Download tool for runtime binaries    |
-| [`Sky`][Sky] 🌌           | [`Element/Sky/README.md`](https://github.com/CodeEditorLand/Sky/tree/Current/README.md) - `Astro` UI development                        |
-| [`Wind`][Wind] 🍃         | [`Element/Wind/README.md`](https://github.com/CodeEditorLand/Wind/tree/Current/README.md) - `Electron`→`Tauri` compatibility layer      |
+| [`SideCar`][SideCar] 🚃    | [`Element/SideCar/README.md`](https://github.com/CodeEditorLand/SideCar/tree/Current/README.md) - Download tool for runtime binaries    |
+| [`Sky`][Sky] 🌌            | [`Element/Sky/README.md`](https://github.com/CodeEditorLand/Sky/tree/Current/README.md) - `Astro` UI development                        |
+| [`Wind`][Wind] 🍃          | [`Element/Wind/README.md`](https://github.com/CodeEditorLand/Wind/tree/Current/README.md) - `Electron`→`Tauri` compatibility layer      |
 
 ---
 

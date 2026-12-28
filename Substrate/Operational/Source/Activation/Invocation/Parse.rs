@@ -10,6 +10,7 @@
 //! - Refuses a non-numeric attempt or an invalid invocation.
 
 impl super::Struct {
+
 	/// Parse an invocation from its single-line text form.
 	pub fn Parse(Text:&str) -> Option<Self> {
 		let (Activation_Text, Attempt_Text) = Text.rsplit_once(':')?;

@@ -44,6 +44,7 @@ pub const Max_Threads:usize = 64;
 /// Configuration of one scan's per-file cache.
 #[derive(Clone, Debug)]
 pub struct Struct {
+
 	/// Whether records are read and written.
 	pub Enabled:bool,
 
@@ -61,6 +62,7 @@ pub struct Struct {
 }
 
 impl Default for Struct {
+
 	fn default() -> Self {
 		Struct {
 			Enabled:false,

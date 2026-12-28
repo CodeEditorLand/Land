@@ -20,11 +20,13 @@
 /// construction.
 #[derive(Clone, Copy, Debug)]
 pub struct System_Clock {
+
 	/// Monotonic origin for `Uptime`.
 	Anchor:Instant,
 }
 
 impl System_Clock {
+
 	/// Creates a system clock whose uptime starts now.
 	pub fn New() -> Self { Self { Anchor:Instant::now() } }
 
@@ -61,10 +63,12 @@ impl System_Clock {
 }
 
 impl Default for System_Clock {
+
 	fn default() -> Self { Self::New() }
 }
 
 impl Clock for System_Clock {
+
 	fn Wall_Millis(&self) -> u64 { System_Clock::Wall_Millis(self) }
 
 	fn Wall_Nanos(&self) -> u128 { System_Clock::Wall_Nanos(self) }

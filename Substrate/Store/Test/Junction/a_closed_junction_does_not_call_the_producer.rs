@@ -7,13 +7,18 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("already");
 
 	LibraryStore::Runtime::Publish::Fn(
 		&Fixture.Store(),
+
 		"Rest",
+
 		"Tree",
+
 		&Fixture.Tree(),
+
 		"Server",
 	)
 	.expect("publishes");
@@ -23,11 +28,14 @@ fn Fn() {
 	assert_eq!(
 		Junction::Close::Fn(
 			&Fixture.Store(),
+
 			&Need("Rest", "Tree", ""),
+
 			&Producer
 		)
 		.expect("closes")
 		.State,
+
 		State::Enum::Closed
 	);
 

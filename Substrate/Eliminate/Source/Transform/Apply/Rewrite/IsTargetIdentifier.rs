@@ -2,6 +2,7 @@
 
 /// Whether the expression is a bare path naming the target.
 pub(super) fn Fn(E:&Expr, Target:&str) -> bool {
+
 	match E {
 		Expr::Path(Path) => {
 			match Path.qself.is_none() {

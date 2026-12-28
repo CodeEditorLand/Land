@@ -2,6 +2,7 @@
 
 /// The authored default constraints for the active desktop build.
 pub(super) fn Fn() -> Vec<Type> {
+
 	vec![Type {
 		ID:String::from("Active"),
 
@@ -9,7 +10,9 @@ pub(super) fn Fn() -> Vec<Type> {
 
 		Required:vec![
 			String::from("CommandRelay"),
+
 			String::from("Window"),
+
 			String::from("DocumentService"),
 		],
 

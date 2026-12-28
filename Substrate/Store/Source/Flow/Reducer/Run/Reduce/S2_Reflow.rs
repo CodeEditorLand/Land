@@ -12,6 +12,7 @@
 
 /// Reflow S2 sequences, flows and shapes.
 pub fn Fn(Store:&Path) -> Result<String, String> {
+
 	let Sequences = crate::Inventory::S2::Family::Sequence::Read(Store)?;
 
 	let Flows = crate::Inventory::S2::Family::Flow::Read(Store)?;

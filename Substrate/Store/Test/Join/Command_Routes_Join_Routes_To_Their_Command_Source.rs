@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Routes = Route::Defaults();
 
 	let Command = Command::Type {
@@ -38,6 +39,7 @@ fn Fn() {
 
 	assert_eq!(
 		Rows[0].Source,
+
 		"src/vs/workbench/browser/actions/workspaceActions.ts:40"
 	);
 }

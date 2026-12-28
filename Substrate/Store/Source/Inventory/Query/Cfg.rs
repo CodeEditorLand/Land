@@ -19,8 +19,10 @@ pub fn Fn(
 
 	Input:super::Table::Struct,
 ) -> String {
+
 	crate::Build::Emit::Cfg_Flags_From::Fn(
 		&Input.Rails(Database),
+
 		&Input.Subscriptions(Database),
 	)
 }

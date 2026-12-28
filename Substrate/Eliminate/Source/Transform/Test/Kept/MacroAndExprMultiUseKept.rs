@@ -2,6 +2,7 @@
 
 #[test]
 fn MacroAndExprMultiUseKept() {
+
 	AssertUnchanged(
 		r#"fn f() {
 			let URI = compute_uri();

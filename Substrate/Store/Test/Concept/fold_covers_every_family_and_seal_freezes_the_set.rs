@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("fold");
 
 	Concept::Write(&At, &Concept::Defaults()).expect("write concepts");
@@ -21,6 +22,7 @@ fn Fn() {
 
 	assert!(
 		Concept::Families_Without_Concept::Fn(&At).expect("gaps").is_empty(),
+
 		"every family has a concept after fold"
 	);
 
@@ -32,6 +34,7 @@ fn Fn() {
 
 	assert_eq!(
 		Seal.Value,
+
 		serde_json::to_string(&Concept::Set_Digest::Fn(
 			&Concept::Read(&At).expect("read"),
 		))

@@ -44,12 +44,14 @@ use Hosted::{
 };
 
 fn Scratch(Name:&str) -> PathBuf {
+
 	TestSupport::Scratch::Dir::Fn("hosted-certificate", Name)
 }
 
 fn Clean(Root:&Path) { TestSupport::Scratch::Clean::Fn(Root); }
 
 fn Sample(Inputs:Vec<DigestRow>, Outputs:Vec<DigestRow>) -> Certificate {
+
 	let Input = Key::Of(&[b"hosted-certificate-test"]);
 
 	let Final_Key = Fold_Key(&Input, &[]);
@@ -97,17 +99,20 @@ fn Sample(Inputs:Vec<DigestRow>, Outputs:Vec<DigestRow>) -> Certificate {
 
 #[test]
 fn Canonical_JSON_Is_Deterministic_And_Accepts_Legacy_Sha256() {
+
 	let Row_A = DigestRow::From_Text("b.txt", "beta");
 
 	let Row_B = DigestRow::From_Text("a.txt", "alpha");
 
 	let First = Sample(
 		vec![Row_A.clone(), Row_B.clone()],
+
 		vec![DigestRow::From_Text("z.txt", "z").With_Policy("CheckedIn")],
 	);
 
 	let Second = Sample(
 		vec![Row_B.clone(), Row_A.clone()],
+
 		vec![DigestRow::From_Text("z.txt", "z").With_Policy("CheckedIn")],
 	);
 
@@ -148,15 +153,19 @@ fn Canonical_JSON_Is_Deterministic_And_Accepts_Legacy_Sha256() {
 
 	assert!(
 		Verify(&From_Legacy).is_empty(),
+
 		"legacy field spelling must stay verifiable: {:?}",
+
 		Verify(&From_Legacy)
 	);
 }
 
 #[test]
 fn Verify_Reports_Tampered_Key_Unknown_Kind_And_Shape() {
+
 	let Valid = Sample(
 		vec![DigestRow::From_Text("a.txt", "alpha")],
+
 		vec![DigestRow::From_Text("out.txt", "out").With_Policy("CheckedIn")],
 	);
 
@@ -199,6 +208,7 @@ fn Verify_Reports_Tampered_Key_Unknown_Kind_And_Shape() {
 
 #[test]
 fn Fresh_Verifies_File_Directory_Glob_And_Section_Rows() {
+
 	let Root = Scratch("fresh");
 
 	std::fs::create_dir_all(Root.join("sub")).expect("sub");
@@ -237,6 +247,7 @@ fn Fresh_Verifies_File_Directory_Glob_And_Section_Rows() {
 
 	assert_eq!(
 		Directory_Row.SHA256,
+
 		Hosted::Digest::Bytes::Fn(Expected_Rows.as_bytes())
 	);
 
@@ -246,12 +257,15 @@ fn Fresh_Verifies_File_Directory_Glob_And_Section_Rows() {
 
 	let Expected_Glob_Rows = format!(
 		"glob/one.rs\0{}\nglob/two.rs\0{}\n",
+
 		Hosted::Digest::Bytes::Fn(b"one"),
+
 		Hosted::Digest::Bytes::Fn(b"two")
 	);
 
 	assert_eq!(
 		Glob_Row.SHA256,
+
 		Hosted::Digest::Bytes::Fn(Expected_Glob_Rows.as_bytes())
 	);
 
@@ -267,6 +281,7 @@ fn Fresh_Verifies_File_Directory_Glob_And_Section_Rows() {
 
 	let mut Certificate = Sample(
 		vec![File_Row, Directory_Row, Glob_Row],
+
 		vec![Output_Row, Section_Row],
 	);
 
@@ -274,7 +289,9 @@ fn Fresh_Verifies_File_Directory_Glob_And_Section_Rows() {
 
 	assert!(
 		Fresh(&Certificate, &Root).is_empty(),
+
 		"{:?}",
+
 		Fresh(&Certificate, &Root)
 	);
 
@@ -286,7 +303,9 @@ fn Fresh_Verifies_File_Directory_Glob_And_Section_Rows() {
 
 	assert!(
 		Fresh(&Legacy_Glob, &Root).is_empty(),
+
 		"{:?}",
+
 		Fresh(&Legacy_Glob, &Root)
 	);
 
@@ -371,6 +390,7 @@ fn Fresh_Verifies_File_Directory_Glob_And_Section_Rows() {
 
 			Policy:String::from("BuildOnly"),
 		},
+
 		DigestRow {
 			Path:String::from("gone.bin"),
 
@@ -413,12 +433,14 @@ fn Fresh_Verifies_File_Directory_Glob_And_Section_Rows() {
 
 #[test]
 fn Batch_Verify_And_Fresh_Preserve_Order() {
+
 	let Root = Scratch("batch");
 
 	std::fs::write(Root.join("in.txt"), b"input").expect("in");
 
 	let Good = Sample(
 		vec![DigestRow::From_File(&Root, "in.txt").expect("row")],
+
 		Vec::new(),
 	);
 
@@ -430,6 +452,7 @@ fn Batch_Verify_And_Fresh_Preserve_Order() {
 			Bytes:5,
 			Policy:String::new(),
 		}],
+
 		Vec::new(),
 	);
 
@@ -466,6 +489,7 @@ fn Batch_Verify_And_Fresh_Preserve_Order() {
 
 #[test]
 fn Fresh_With_Resolves_Generator_Owned_Glob_Digest() {
+
 	let Root = Scratch("resolver");
 
 	std::fs::create_dir_all(Root.join("glob")).expect("glob");
@@ -482,6 +506,7 @@ fn Fresh_With_Resolves_Generator_Owned_Glob_Digest() {
 			Bytes:0,
 			Policy:String::new(),
 		}],
+
 		Vec::new(),
 	);
 
@@ -500,6 +525,7 @@ fn Fresh_With_Resolves_Generator_Owned_Glob_Digest() {
 
 #[test]
 fn Generator_Authority_Checks_Domain_And_Generator() {
+
 	let Certificate = Sample(Vec::new(), Vec::new());
 
 	assert!(Check_Generator(&Certificate, "Hosted Test Generator").is_none());
@@ -508,11 +534,13 @@ fn Generator_Authority_Checks_Domain_And_Generator() {
 		Check_Generator(&Certificate, "Other Generator")
 			.expect("mismatch")
 			.Code,
+
 		"GeneratorMismatch"
 	);
 
 	assert_eq!(
 		Check_Generator(&Certificate, "").expect("empty").Code,
+
 		"GeneratorAuthority"
 	);
 

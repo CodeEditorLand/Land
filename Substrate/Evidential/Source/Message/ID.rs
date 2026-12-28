@@ -2,6 +2,7 @@
 
 /// Check a kebab-case message id.
 pub fn Fn(ID:&str) -> Result<(), String> {
+
 	if ID.is_empty() {
 		return Err(String::from("message id is empty"));
 	}

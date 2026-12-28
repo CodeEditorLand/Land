@@ -2,9 +2,12 @@
 
 #[test]
 fn Fn() {
+
 	let Valid = Connection::New(
 		Node::Material(String::from("a")),
+
 		Edge::Uses,
+
 		Node::Provider(String::from("b")),
 	);
 

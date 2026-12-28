@@ -3,6 +3,7 @@
 /// One declaration.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
+
 	/// `mod`, `struct`, `enum`, `trait`, `fn`, `impl`, `macro`, `class`,
 	/// `const`.
 	pub Kind:String,

@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert!(
 		Run(r#"function f() {
 	const X = obj.a;
@@ -9,6 +10,7 @@ fn Fn() {
 	use(X);
 }"#)
 		.is_none(),
+
 		"member read must stay adjacent"
 	);
 }

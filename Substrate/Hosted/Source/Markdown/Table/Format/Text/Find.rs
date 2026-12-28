@@ -17,5 +17,6 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 
 	Pattern:&str,
 ) -> Option<usize> {
+
 	Text[From..].find(Pattern).map(|At| From + At)
 }

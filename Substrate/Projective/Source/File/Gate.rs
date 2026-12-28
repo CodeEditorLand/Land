@@ -11,6 +11,7 @@
 
 /// Verify that the committed projection equals what the derivation renders now.
 pub fn Fn(Dir:&Path, File:&str, Expected:&str) -> Result<(), String> {
+
 	let At = Dir.join("Model").join(File);
 
 	let Actual = std::fs::read_to_string(&At).map_err(|Each| {
@@ -22,7 +23,9 @@ pub fn Fn(Dir:&Path, File:&str, Expected:&str) -> Result<(), String> {
 			"model projection {} is stale: re-run the Element's derivation \
 			 (digest {} != {})",
 			At.display(),
+
 			super::Digest_Of::Fn(&Actual),
+
 			super::Digest_Of::Fn(Expected)
 		));
 	}

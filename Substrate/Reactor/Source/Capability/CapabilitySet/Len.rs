@@ -9,6 +9,7 @@
 //! - Counts ids, not implementations.
 
 impl super::CapabilitySet {
+
 	/// Return the number of available capability ids.
 	pub fn len(&self) -> usize { self.ids.len() }
 }

@@ -8,6 +8,7 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("silent");
 
 	Fixture.Init();
@@ -16,7 +17,9 @@ fn Fn() {
 
 	let Fault = Junction::Close::Fn(
 		&Fixture.Store(),
+
 		&Need("Rest", "Tree", ""),
+
 		&Producer,
 	)
 	.unwrap_err();
@@ -25,6 +28,7 @@ fn Fn() {
 
 	assert!(
 		Fault.contains("Rest/Tree") && Fault.contains("still waiting"),
+
 		"the refusal must name the junction and its state, got: {Fault}"
 	);
 }

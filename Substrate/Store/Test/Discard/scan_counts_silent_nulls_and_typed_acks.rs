@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Scan = Discard::Scan_Source::Fn(
 		r#"
 		fn F() {
@@ -28,6 +29,7 @@ fn Fn() {
 		)
 		.expect("macro scan")
 		.Silent,
+
 		1
 	);
 

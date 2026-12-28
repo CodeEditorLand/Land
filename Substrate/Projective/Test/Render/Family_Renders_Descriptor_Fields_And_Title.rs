@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Family_Descriptor = Descriptor {
 		Name:"Probe",
 
@@ -70,6 +71,7 @@ use Projective::{
 		Table::Fn as Table,
 	},
 };
+
 use Tabular::Record::Descriptor::{
 	Key_Mode::Enum as Key_Mode,
 	Struct as Descriptor,

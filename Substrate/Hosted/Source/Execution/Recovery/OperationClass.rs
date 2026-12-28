@@ -15,6 +15,7 @@
 /// A named operation family with one recovery policy.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum OperationClass {
+
 	/// A request/response relay to a sidecar.
 	IPC_Request,
 
@@ -65,23 +66,39 @@ pub enum OperationClass {
 }
 
 impl OperationClass {
+
 	/// Every class in declaration order.
 	pub const ALL:[Self; 16] = [
 		Self::IPC_Request,
+
 		Self::IPC_Notification,
+
 		Self::File_Read,
+
 		Self::File_Write,
+
 		Self::Configuration_Update,
+
 		Self::Storage_Update,
+
 		Self::Process_Spawn,
+
 		Self::Search_Run,
+
 		Self::Terminal_Write,
+
 		Self::Provider_Request,
+
 		Self::Extension_Activate,
+
 		Self::Telemetry_Capture,
+
 		Self::State_Recovery,
+
 		Self::Stream_Open,
+
 		Self::Build_Operation,
+
 		Self::Readiness_Probe,
 	];
 

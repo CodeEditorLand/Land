@@ -3,6 +3,7 @@
 /// Derive one tree row per module area from the source facts already in the
 /// store.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
+
 	let mut By_ID:BBTreeMap<String, Acc> = BBTreeMap::new();
 
 	let mut Note = |Module:&str, What:&str| {

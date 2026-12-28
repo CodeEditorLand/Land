@@ -10,21 +10,25 @@ pub const Const:&[(&str, &str)] = &[
 		 DispatchMatch.rs",
 		"tree:selectionChanged",
 	),
+
 	(
 		"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/\
 		 DispatchMatch.rs",
 		"tree:collapseElement",
 	),
+
 	(
 		"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/\
 		 DispatchMatch.rs",
 		"tree:expandElement",
 	),
+
 	(
 		"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/\
 		 DispatchMatch.rs",
 		"tree:visibilityChanged",
 	),
+
 	// `State` declares `Failed => "failed"`; the hand-written `Outcome::Parse`
 	// arm maps the same lowercase literal for a different enum.
 	("Substrate/Operational/Source/Activation.rs", "failed"),

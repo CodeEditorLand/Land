@@ -11,6 +11,7 @@
 
 /// Refuse a digest stated by a coverage that has none.
 pub(super) fn Fn(Text:&str) -> Result<(), String> {
+
 	match Text.is_empty() {
 		true => Ok(()),
 

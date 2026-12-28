@@ -34,27 +34,33 @@ use Hosted::Cache::{
 	Policy::{Retention, Struct as Policy},
 	Stats::Snapshot,
 };
+
 use serde::{Deserialize, Serialize};
+
 use TestSupport::Scratch;
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 struct Sample {
+
 	Title:String,
 
 	Count:u32,
 }
 
 fn Sample_Of(Title:&str, Count:u32) -> Sample {
+
 	Sample { Title:Title.to_string(), Count }
 }
 
 fn Root_Of(Name:&str) -> PathBuf { Scratch::Dir::Fn("hosted-cache", Name) }
 
 fn Key_Of(Name:&str, Producer:&str, Source:&str) -> Key {
+
 	Key::Of("rest-test", Name, Producer, Source).expect("valid key")
 }
 
 fn Unbounded_Limits() -> Hosted::Cache::Limits {
+
 	let mut Limits = Hosted::Cache::Limits::default();
 
 	Limits.Max_Entries = 0;
@@ -67,14 +73,17 @@ fn Unbounded_Limits() -> Hosted::Cache::Limits {
 }
 
 fn Unbounded() -> Policy {
+
 	Policy::Persistent().With_Limits(Unbounded_Limits())
 }
 
 fn Entry_Path(Root_Dir:&PathBuf, Entry_Key:&Key) -> PathBuf {
+
 	Root_Dir.join(Entry_Key.Relative_Path())
 }
 
 fn Collect_Entry_Files(Root:&PathBuf) -> Vec<PathBuf> {
+
 	let mut Out = Vec::new();
 
 	let mut Pending = vec![Root.join("entries")];
@@ -90,7 +99,9 @@ fn Collect_Entry_Files(Root:&PathBuf) -> Vec<PathBuf> {
 			if Path.is_dir() {
 				Pending.push(Path);
 			} else if Path.extension().and_then(|Value| Value.to_str())
+
 				== Some("entry")
+
 			{
 				Out.push(Path);
 			}
@@ -102,6 +113,7 @@ fn Collect_Entry_Files(Root:&PathBuf) -> Vec<PathBuf> {
 
 #[test]
 fn Key_Namespace_And_Digest_Identity() {
+
 	assert!(Valid_Identifier("rest-test"));
 
 	assert!(!Valid_Identifier(".."));
@@ -142,6 +154,7 @@ fn Key_Namespace_And_Digest_Identity() {
 
 #[test]
 fn Write_Read_Hit_Miss_Stale_And_Corruption() {
+
 	let Root = Root_Of("hit-miss-stale");
 
 	let Manager = Manager::New(&Root, Unbounded());
@@ -203,6 +216,7 @@ fn Write_Read_Hit_Miss_Stale_And_Corruption() {
 	// A foreign schema is also corrupt, never trusted.
 	fs::write(
 		&Path,
+
 		serde_json::to_vec(&serde_json::json!({
 			"Name":"module.js",
 			"Namespace":"rest-test",
@@ -236,6 +250,7 @@ fn Write_Read_Hit_Miss_Stale_And_Corruption() {
 
 #[test]
 fn Eviction_Respects_Count_Bytes_And_Age() {
+
 	let Root = Root_Of("eviction");
 
 	let mut Limits = Hosted::Cache::Limits::default();
@@ -357,6 +372,7 @@ fn Eviction_Respects_Count_Bytes_And_Age() {
 
 #[test]
 fn Active_Lease_Refuses_Evict_Collect_And_Clear() {
+
 	let Root = Root_Of("lease-refusal");
 
 	let mut Limits = Hosted::Cache::Limits::default();
@@ -426,6 +442,7 @@ fn Active_Lease_Refuses_Evict_Collect_And_Clear() {
 
 #[test]
 fn Session_Retention_Expires_On_Close_And_Unleased_Only() {
+
 	let Root = Root_Of("session");
 
 	let mut Limits = Hosted::Cache::Limits::default();
@@ -482,6 +499,7 @@ fn Session_Retention_Expires_On_Close_And_Unleased_Only() {
 	{
 		let Scoped = Manager::New(
 			&Root,
+
 			Policy::Session("build-2")
 				.expect("session")
 				.With_Limits(Unbounded_Limits()),
@@ -505,6 +523,7 @@ fn Session_Retention_Expires_On_Close_And_Unleased_Only() {
 
 #[test]
 fn Clear_Removes_Unleased_Entries_And_Stale_Temps() {
+
 	let Root = Root_Of("clear-temps");
 
 	let mut Limits = Hosted::Cache::Limits::default();
@@ -547,6 +566,7 @@ fn Clear_Removes_Unleased_Entries_And_Stale_Temps() {
 
 #[test]
 fn Lock_Contention_Refuses_Mutation_Without_Changes() {
+
 	let Root = Root_Of("lock-refusal");
 
 	let mut Limits = Hosted::Cache::Limits::default();
@@ -567,8 +587,11 @@ fn Lock_Contention_Refuses_Mutation_Without_Changes() {
 
 	let Held = Lock::Acquire(
 		&Root,
+
 		Lock_File,
+
 		Duration::ZERO,
+
 		Duration::from_secs(60),
 	)
 	.expect("hold lock");
@@ -598,12 +621,16 @@ fn Lock_Contention_Refuses_Mutation_Without_Changes() {
 
 #[test]
 fn Entry_Envelope_Validation_And_Lease_Helpers() {
+
 	let Key = Key_Of("envelope", "producer", "source");
 
 	let Entry = Envelope::New(
 		&Key,
+
 		Some("build-1".to_string()),
+
 		serde_json::json!({"Count":1,"Title":"x"}),
+
 		42,
 	);
 
@@ -645,6 +672,7 @@ fn Entry_Envelope_Validation_And_Lease_Helpers() {
 
 #[test]
 fn Protected_Key_Refresh_And_Entry_Listing() {
+
 	let Root = Root_Of("protected-refresh");
 
 	let mut Limits = Unbounded_Limits();

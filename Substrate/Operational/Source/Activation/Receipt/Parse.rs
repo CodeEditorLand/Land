@@ -10,6 +10,7 @@
 //! - Requires exactly nine colon-separated parts.
 
 impl super::Struct {
+
 	/// Parse a receipt from its canonical text.
 	pub fn Parse(Text:&str) -> Option<Self> {
 		let Parts:Vec<&str> = Text.splitn(9, ':').collect();
@@ -22,7 +23,9 @@ impl super::Struct {
 
 		let Out = Self::New(
 			super::super::Invocation::Struct::Parse(&Invocation_Text)?,
+
 			super::super::Outcome::Enum::Parse(Parts[7])?,
+
 			Parts[8],
 		);
 

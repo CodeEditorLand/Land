@@ -2,9 +2,11 @@
 
 #[test]
 fn Fn() {
+
 	let Qualification =
 		Composite::Material::Provider::Qualification::Struct::New(
 			"Notation/Seal",
+
 			"receipt:42",
 		);
 
@@ -14,13 +16,17 @@ fn Fn() {
 		Composite::Material::Provider::Qualification::Struct::Parse(
 			&Qualification.Text()
 		),
+
 		Some(Qualification.clone())
 	);
 
 	let Provider = Composite::Material::Provider::Provider::Struct::New(
 		"SealProvider",
+
 		"Notation/Seal",
+
 		"Land::Composite::Seal",
+
 		Qualification,
 	);
 
@@ -33,6 +39,7 @@ fn Fn() {
 			&Provider.Text()
 		)
 		.expect("parse"),
+
 		Provider
 	);
 
@@ -42,6 +49,7 @@ fn Fn() {
 	assert!(
 		Composite::Material::Provider::Providers_Qualified::Fn(&[
 			Provider.clone(),
+
 			Provider
 		])
 		.is_err()

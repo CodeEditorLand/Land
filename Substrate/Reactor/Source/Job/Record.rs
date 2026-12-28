@@ -21,11 +21,13 @@
 //!   with `ledger_rejected` disabled is not appended for refused submissions.
 
 use super::{RecordCause_Impl::RecordCause, RecordKind_Impl::RecordKind};
+
 use crate::RequestKey;
 
 /// One bounded outcome-ledger row.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Record<K, E = ()> {
+
 	/// Logical single-flight key, when one is known.
 	pub key:Option<K>,
 

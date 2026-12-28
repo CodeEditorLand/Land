@@ -11,6 +11,7 @@ pub fn Fn(
 
 	Capabilities:&[crate::Contract::Capability::Type],
 ) -> Result<String, String> {
+
 	let mut Base:Vec<TokenStream> = Vec::new();
 
 	let mut Per_Cap:Vec<(String, String, String, Vec<TokenStream>)> =
@@ -44,6 +45,7 @@ pub fn Fn(
 
 		S!(Guard(
 			Found.Compiled && !Found.Feature.is_empty(),
+
 			format!(
 				"route `{Command}` depends on capability `{Capability}`, \
 				 which is not compiled"
@@ -56,14 +58,18 @@ pub fn Fn(
 			.collect();
 
 		match Per_Cap.iter_mut().find(|(Feature, ..)| *Feature == Found.Feature)
+
 		{
 			Some((_, _, _, Triples)) => Triples.push(Triple),
 
 			None => {
 				Per_Cap.push((
 					Found.Feature.clone(),
+
 					Found.ID.clone(),
+
 					Name,
+
 					vec![Triple],
 				))
 			},
@@ -79,9 +85,13 @@ pub fn Fn(
 
 			format!(
 				"{}|{}|{}|{}",
+
 				Each.Command,
+
 				Each.Handler,
+
 				Each.Capability,
+
 				Rails.iter().any(|One| One.ID == ID && One.State == "On")
 			)
 		})
@@ -130,6 +140,7 @@ pub fn Fn(
 
 			#(#Items)*
 		},
+
 		&Header_Asset::Fn(Route_Header_Text::Const),
 	)
 }

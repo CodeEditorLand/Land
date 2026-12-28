@@ -3,6 +3,7 @@
 /// The execution layer that serves a surface.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Route {
+
 	/// An in-process native reactor or proactor implementation.
 	Native,
 
@@ -27,6 +28,7 @@ pub enum Route {
 }
 
 impl Route {
+
 	/// Stable label for reports and diagnostics.
 	pub const fn as_str(self) -> &'static str {
 		match self {
@@ -56,6 +58,7 @@ impl Route {
 }
 
 impl From<crate::Coverage::Decision> for Route {
+
 	fn from(decision:crate::Coverage::Decision) -> Self {
 		match decision {
 			crate::Coverage::Decision::Native => Self::Native,

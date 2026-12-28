@@ -1,6 +1,7 @@
 //! # Constructive::Test::Registry::Support::AlternatingRender
 
 pub fn Fn(_Knowledge:&std::path::Path) -> Result<String, String> {
+
 	if (Toggle.fetch_add(1, std::sync::atomic::Ordering::SeqCst) % 2) == 0 {
 		Ok(Generated(1, &Projective::File::Digest_Of::Fn("a|b"), &[("a", "b")]))
 	} else {

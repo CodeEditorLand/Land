@@ -2,11 +2,14 @@
 
 #[test]
 fn Fn() {
+
 	let Two = vec![Row("c", "keep"), Row("b", "keep"), Row("a", "keep")];
 
 	let First = Select::Select::Fn(
 		vec![Row("b", "keep"), Row("a", "keep"), Row("c", "keep")],
+
 		|_| true,
+
 		|Each| Each.0.clone(),
 	);
 
@@ -14,6 +17,7 @@ fn Fn() {
 
 	assert_eq!(
 		First,
+
 		vec![Row("a", "keep"), Row("b", "keep"), Row("c", "keep")]
 	);
 }

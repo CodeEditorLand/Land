@@ -16,6 +16,7 @@
 /// when its strings carry spaces; everything else falls back to the
 /// text-shape rule (`Is_Code`).
 pub enum Enum {
+
 	/// Decide from the text: a whitespace-free scalar is code, prose is plain.
 	Auto(String),
 

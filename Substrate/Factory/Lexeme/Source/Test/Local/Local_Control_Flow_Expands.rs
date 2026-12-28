@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Local = Factory::Local::Compile::Fn(
 		r#"
 use Lexeme::L;
@@ -32,6 +33,7 @@ fn g(x:Option<u32>) {
 }
 "#,
 		&Local,
+
 		"test.rs",
 	)
 	.expect("expansion");

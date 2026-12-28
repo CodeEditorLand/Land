@@ -15,6 +15,7 @@
 
 /// Escapes literal text so it matches itself as an escaped glob pattern.
 pub fn Fn(Text:&str) -> String {
+
 	let mut Out = String::with_capacity(Text.len());
 
 	for Character in Text.chars() {

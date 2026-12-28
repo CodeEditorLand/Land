@@ -2,6 +2,7 @@
 
 /// The store row for one pure declaration, with its digest computed.
 pub fn Fn(Each:&Composite::Vocabulary::Export::Export::Struct) -> Type {
+
 	let mut Row = Type {
 		ID:Each.ID.clone(),
 

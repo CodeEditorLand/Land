@@ -24,6 +24,7 @@ use ::Reactor::{
 	Operation::{Completion, Operations, Outcome, spawn_operations},
 	RequestKey,
 };
+
 use tokio::sync::mpsc;
 
 /// One completion observed at the proactor sink.
@@ -32,12 +33,15 @@ pub type Delivered<T, E> = (RequestKey, Outcome<T, E>);
 /// The operation runtime, its completion-event receiver and its proactor task.
 pub type Harness<T, E> = (
 	Operations<T, E>,
+
 	mpsc::UnboundedReceiver<Delivered<T, E>>,
+
 	tokio::task::JoinHandle<()>,
 );
 
 /// One shared multi-thread Tokio runtime for the operation suites.
 pub fn runtime() -> &'static tokio::runtime::Runtime {
+
 	static RUNTIME:OnceLock<tokio::runtime::Runtime> = OnceLock::new();
 
 	RUNTIME.get_or_init(|| {
@@ -55,8 +59,11 @@ pub struct Forward<T, E>(pub PhantomData<fn() -> (T, E)>);
 impl<T, E> Proactor for Forward<T, E>
 where
 	T: Send + 'static,
+
 	E: Send + 'static,
+
 {
+
 	type Completion = Completion<T, E>;
 
 	type Event = Delivered<T, E>;
@@ -76,13 +83,18 @@ where
 pub fn forward<T, E>(capacity:usize, max_in_flight:usize) -> Harness<T, E>
 where
 	T: Clone + Send + 'static,
+
 	E: Clone + Send + 'static, {
+
 	let (sender, receiver) = mpsc::unbounded_channel();
 
 	let (operations, task) = spawn_operations(
 		Forward::<T, E>(PhantomData),
+
 		capacity,
+
 		max_in_flight,
+
 		move |event| {
 			let _ = sender.send(event);
 		},
@@ -95,6 +107,7 @@ where
 pub async fn next<T, E>(
 	receiver:&mut mpsc::UnboundedReceiver<Delivered<T, E>>,
 ) -> Delivered<T, E> {
+
 	tokio::time::timeout(Duration::from_secs(5), receiver.recv())
 		.await
 		.expect("completion event within the deadline")
@@ -103,6 +116,7 @@ pub async fn next<T, E>(
 
 /// Poll `condition` with short sleeps for a bounded number of iterations.
 pub async fn eventually(mut condition:impl FnMut() -> bool) {
+
 	for _ in 0..2000 {
 		if condition() {
 			return;

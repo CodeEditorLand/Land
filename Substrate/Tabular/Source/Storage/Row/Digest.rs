@@ -6,6 +6,7 @@ pub fn Fn<T:serde::Serialize>(
 
 	Key:impl Fn(&T) -> String,
 ) -> Result<String, String> {
+
 	Ok(Kernel::Identity::DigestRows::Fn({
 		let Eliminated:Vec<(String, Vec<u8>)> = Rows
 			.iter()
@@ -22,6 +23,7 @@ pub fn Fn<T:serde::Serialize>(
 }
 
 use rayon::prelude::*;
+
 use redb::{ReadTransaction, ReadableTable, TableDefinition};
 
 use crate::Storage::Row::Bytes::Fn as Bytes;

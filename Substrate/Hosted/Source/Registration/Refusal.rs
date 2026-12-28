@@ -3,6 +3,7 @@
 /// Typed diagnostic returned when a registration operation is refused.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Refusal {
+
 	/// Why the operation was refused.
 	pub Kind:Refusal_Kind,
 
@@ -26,6 +27,7 @@ pub struct Refusal {
 }
 
 impl Refusal {
+
 	/// Refuses a key that is already registered.
 	pub fn Duplicate(
 		Family:&str,
@@ -160,6 +162,7 @@ impl Refusal {
 				"provider registration key '{Key_Text}' for family '{Family}' \
 				 must be kind '{}', not '{}'",
 				Expected.As_Str(),
+
 				Actual.As_Str()
 			),
 		}
@@ -167,6 +170,7 @@ impl Refusal {
 }
 
 impl std::fmt::Display for Refusal {
+
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter.write_str(&self.Message)
 	}

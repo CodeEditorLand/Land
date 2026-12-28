@@ -12,6 +12,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(Random_At(42, 0), Random_At(42, 0));
 
 	assert_ne!(Random_At(42, 0), Random_At(42, 1));

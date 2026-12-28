@@ -32,6 +32,7 @@ const SKIP_DIRECTORIES:&[&str] =
 
 /// SHA-256 and byte length of one file.
 pub fn File(Path:&Path) -> Result<(String, u64), String> {
+
 	crate::Derivation::Incremental::File_Digest_IO(Path)
 		.map_err(|Why| format!("{}: {Why}", Path.display()))
 }
@@ -43,6 +44,7 @@ fn Visit(
 
 	Out:&mut Vec<(String, PathBuf)>,
 ) -> Result<(), String> {
+
 	let Entries = std::fs::read_dir(At)
 		.map_err(|Why| format!("{}: {Why}", At.display()))?;
 
@@ -93,6 +95,7 @@ fn Visit(
 }
 
 fn Files_Of(Base:&Path) -> Result<Vec<(String, PathBuf)>, String> {
+
 	let mut Out:Vec<(String, PathBuf)> = Vec::new();
 
 	Visit(Base, Base, &mut Out)?;
@@ -103,6 +106,7 @@ fn Files_Of(Base:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 }
 
 fn Rows(Files:&[(String, PathBuf)]) -> Result<(String, u64), String> {
+
 	// Hash files with the bounded worker pool, then aggregate the canonical
 	// rows strictly in sorted `Files` order: the digest bytes are identical to
 	// the sequential loop regardless of scheduling or worker count.
@@ -110,8 +114,11 @@ fn Rows(Files:&[(String, PathBuf)]) -> Result<(String, u64), String> {
 
 	let Digests = match crate::Derivation::Incremental::Parallel_Try_Map(
 		Files,
+
 		Workers,
+
 		|_, Each| File(&Each.1),
+
 		None,
 	) {
 		crate::Derivation::Incremental::Map_Outcome::Completed(Values) => {
@@ -148,6 +155,7 @@ fn Rows(Files:&[(String, PathBuf)]) -> Result<(String, u64), String> {
 
 /// Digest one directory tree.
 pub fn Directory(Dir:&Path) -> Result<(String, u64), String> {
+
 	let Files = Files_Of(Dir)?;
 
 	Rows(&Files)
@@ -155,6 +163,7 @@ pub fn Directory(Dir:&Path) -> Result<(String, u64), String> {
 
 /// Digest the files matched by one root-relative glob pattern.
 pub fn Glob(Root:&Path, Pattern:&str) -> Result<(String, u64), String> {
+
 	let Glob = globset::Glob::new(Pattern)
 		.map_err(|Why| format!("glob `{Pattern}`: {Why}"))?;
 

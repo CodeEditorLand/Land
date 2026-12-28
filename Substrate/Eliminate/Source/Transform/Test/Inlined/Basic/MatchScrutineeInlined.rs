@@ -2,6 +2,7 @@
 
 #[test]
 fn MatchScrutineeInlined() {
+
 	AssertEliminates(
 		r#"fn f() {
 			let X = 5;

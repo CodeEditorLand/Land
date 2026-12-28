@@ -17,6 +17,7 @@ use std::time::Duration;
 /// Delay and pending-key capacity of one coalescer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Options {
+
 	/// Sliding delay applied after the latest submission for a key.
 	pub Delay:Duration,
 
@@ -25,6 +26,7 @@ pub struct Options {
 }
 
 impl Options {
+
 	/// Builds options, clamping `Capacity` to at least one.
 	pub fn New(Delay:Duration, Capacity:usize) -> Self {
 		Self { Delay, Capacity:Capacity.max(1) }
@@ -32,5 +34,6 @@ impl Options {
 }
 
 impl Default for Options {
+
 	fn default() -> Self { Self::New(Duration::from_millis(100), 1024) }
 }

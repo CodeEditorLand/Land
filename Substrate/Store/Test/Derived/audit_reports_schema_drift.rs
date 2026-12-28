@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Store = crate::Support::Shared::Scratch::Fn("derived-audit-drift");
 
 	let Valid = Row::Type {
@@ -31,8 +32,11 @@ fn Fn() {
 		{
 			let Metadata:redb::TableDefinition<
 				'static,
+
 				&'static str,
+
 				&'static [u8],
+
 			> = redb::TableDefinition::new("Metadata");
 
 			let mut Table = Write.open_table(Metadata).expect("opens");
@@ -40,6 +44,7 @@ fn Fn() {
 			Table
 				.insert(
 					"Metadata/views",
+
 					b"{\"Schema\":\"Land.Knowledge.View/v0\",\"Scope\":\"global\"}"
 						.as_slice(),
 				)
@@ -53,6 +58,7 @@ fn Fn() {
 
 	assert!(
 		Issues.iter().any(|Each| Each.contains("family `View` schema drift")),
+
 		"audit reports family drift: {Issues:?}"
 	);
 
@@ -93,8 +99,11 @@ fn Fn() {
 		{
 			let Metadata:redb::TableDefinition<
 				'static,
+
 				&'static str,
+
 				&'static [u8],
+
 			> = redb::TableDefinition::new("Metadata");
 
 			let mut Table = Write.open_table(Metadata).expect("opens");
@@ -102,6 +111,7 @@ fn Fn() {
 			Table
 				.insert(
 					"Metadata/derived/CrossLanguage",
+
 					serde_json::to_vec(&Ahead).expect("encodes").as_slice(),
 				)
 				.expect("writes");
@@ -120,6 +130,7 @@ fn Fn() {
 			.expect("audits")
 			.iter()
 			.any(|Each| Each.contains("schema drift")),
+
 		"audit reports derived schema drift"
 	);
 

@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Contract = Host::Declaration::Contract::Defaults()
 		.into_iter()
 		.next()

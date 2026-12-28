@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert!(Fn::Fn(&ParseExpr("service.call().await"), 100));
 }
 

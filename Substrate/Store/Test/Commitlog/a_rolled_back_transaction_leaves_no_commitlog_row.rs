@@ -7,10 +7,12 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("rollback");
 
 	LibraryStore::Flow::Hook::Write(
 		&At,
+
 		&[LibraryStore::Flow::Hook::Type {
 			Event:"Write".to_string(),
 
@@ -32,6 +34,7 @@ fn Fn() {
 	assert!(
 		LibraryStore::Interface::Host::Declaration::Entry::Write(
 			&At,
+
 			&[Entry()]
 		)
 		.is_err()
@@ -39,7 +42,9 @@ fn Fn() {
 
 	assert_eq!(
 		Commitlog::Read(&At).expect("read commitlog").len(),
+
 		Commitlog::Read(&At).expect("read commitlog").len(),
+
 		"the rolled-back write appended no row"
 	);
 

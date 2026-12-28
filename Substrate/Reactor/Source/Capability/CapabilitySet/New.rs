@@ -10,6 +10,7 @@
 //!   resolves through its declared fallback.
 
 impl super::CapabilitySet {
+
 	/// Build an empty capability set.
 	pub const fn new() -> Self { Self { ids:Vec::new() } }
 }

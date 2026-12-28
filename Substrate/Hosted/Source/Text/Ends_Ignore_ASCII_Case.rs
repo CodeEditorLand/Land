@@ -12,7 +12,9 @@
 
 /// Whether `Text` ends with `Suffix`, ignoring ASCII case.
 pub fn Fn(Text:&str, Suffix:&str) -> bool {
+
 	Text.len() >= Suffix.len()
+
 		&& Text.as_bytes()[Text.len() - Suffix.len()..]
 			.eq_ignore_ascii_case(Suffix.as_bytes())
 }

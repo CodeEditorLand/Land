@@ -4,8 +4,10 @@
 
 #[test]
 fn Fn() {
+
 	assert!(
 		Run("const X /* note */ = 5;\nexport const Y = X;\n").is_none(),
+
 		"declaration comment must not inline"
 	);
 }

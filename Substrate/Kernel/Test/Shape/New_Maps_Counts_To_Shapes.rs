@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(Shape::New(0), Shape::Empty);
 
 	assert_eq!(Shape::New(1), Shape::One);

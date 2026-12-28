@@ -5,6 +5,7 @@
 //! - `Fn` provides the `Row` fixture.
 
 pub fn Fn() -> Type {
+
 	Type {
 		Cause:String::from("Obligation/Extension::Shared"),
 

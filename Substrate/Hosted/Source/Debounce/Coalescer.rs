@@ -46,6 +46,7 @@ use super::{
 
 /// One pending key: latest value, its sliding deadline and coalesce count.
 struct Entry<Value> {
+
 	/// Latest submitted value.
 	Value:Value,
 
@@ -58,6 +59,7 @@ struct Entry<Value> {
 
 /// Single owner of bounded latest-value pending work.
 pub struct Coalescer<Key, Value> {
+
 	/// Delay and capacity.
 	Options:Options,
 
@@ -77,7 +79,9 @@ pub struct Coalescer<Key, Value> {
 impl<Key, Value> Coalescer<Key, Value>
 where
 	Key: Ord + Clone,
+
 {
+
 	/// Creates an open, empty coalescer.
 	pub fn New(Options:Options) -> Self {
 		Self {
@@ -302,7 +306,9 @@ where
 impl<Key, Value> Coalescer<Key, Value>
 where
 	Key: Ord + Clone,
+
 {
+
 	/// The configured delay (used by tests and owners that report their
 	/// bounds).
 	pub fn Delay(&self) -> Duration { self.Options.Delay }

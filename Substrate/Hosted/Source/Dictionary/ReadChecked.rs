@@ -16,6 +16,7 @@
 
 /// Reads `Dictionary.json` and validates its `surfaces` array.
 pub fn Fn(Path:&Path) -> Result<BBTreeSet<String>, super::Error::Enum> {
+
 	super::Checked::Fn(&super::Value::Fn(Path)?)
 		.map_err(super::Error::Enum::Shape)
 }

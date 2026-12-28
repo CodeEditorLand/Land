@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_unchanged(
 		r#"fn f() {
             let Ok(X) = foo() else { return; };

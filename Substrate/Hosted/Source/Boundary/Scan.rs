@@ -23,6 +23,7 @@
 /// One raw JSON token hit on a source line.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Hit {
+
 	pub Line:usize,
 
 	pub Token:String,
@@ -33,10 +34,15 @@ pub struct Hit {
 /// Tokens banned from protocol handlers outside the boundary runtime.
 pub const DefaultTokens:&[&str] = &[
 	"JSON.parse(",
+
 	"JSON.stringify(",
+
 	"serde_json::json!",
+
 	"serde_json::from_str",
+
 	"serde_json::from_slice",
+
 	"serde_json::from_value",
 ];
 
@@ -45,6 +51,7 @@ pub const AllowMarker:&str = "boundary-runtime";
 
 /// Scans `Text` for each token and returns line-numbered hits.
 pub fn Fn(Text:&str, Tokens:&[&str]) -> Vec<Hit> {
+
 	let mut Hits = Vec::new();
 
 	for (Index, RawLine) in Text.lines().enumerate() {

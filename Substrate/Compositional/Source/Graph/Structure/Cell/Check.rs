@@ -1,6 +1,7 @@
 //! # Graph::Structure::Cell::Check: Cell::Check
 
 impl Cell {
+
 	/// Check that the cell is named and its ports and attributes are unique.
 	pub fn Check(&self) -> Result<(), String> {
 		if self.ID.is_empty() {
@@ -8,6 +9,7 @@ impl Cell {
 		}
 
 		if (|Value:&str| !Evidential::Field::Single_Line::Fn(&Value))(&self.ID)
+
 		{
 			return Err(String::from(
 				"cell identity contains a tab, newline or carriage return",
@@ -15,7 +17,9 @@ impl Cell {
 		}
 
 		if !Evidential::Field::Single_Line::Fn(&self.Body)
+
 			|| !Evidential::Field::Single_Line::Fn(&self.Bitstream)
+
 		{
 			return Err(format!(
 				"cell `{}` body or bitstream contains a tab, newline or \
@@ -32,6 +36,7 @@ impl Cell {
 			if !Ports.insert(Port.Name.as_str()) {
 				return Err(format!(
 					"cell `{}` repeats port `{}`",
+
 					self.ID, Port.Name
 				));
 			}
@@ -45,6 +50,7 @@ impl Cell {
 			if !Attributes.insert(Attribute.Name.as_str()) {
 				return Err(format!(
 					"cell `{}` repeats attribute `{}`",
+
 					self.ID, Attribute.Name
 				));
 			}

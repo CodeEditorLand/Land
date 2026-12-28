@@ -11,6 +11,7 @@
 
 /// Renders one element's attributes, every value quoted, in source order.
 pub fn Fn(Attrs:&[(String, String)]) -> String {
+
 	{
 		let Eliminated:Vec<String> = Attrs
 			.iter()

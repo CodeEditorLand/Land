@@ -22,6 +22,7 @@ use serde::{Deserialize, Serialize};
 /// The build target a `platform.ts` flag is frozen for.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Target {
+
 	/// `windows` | `macos` | `linux` | the host's own OS string.
 	pub OS:String,
 
@@ -58,6 +59,7 @@ pub struct Target {
 }
 
 impl Target {
+
 	/// Resolve the target from the merged build environment.
 	pub fn Fn(Env:&BTreeMap<String, String>) -> Self {
 		let OS = OS_Of(Env);
@@ -119,6 +121,7 @@ impl Target {
 }
 
 fn Normalize(Value:&str) -> Option<&'static str> {
+
 	match Value.to_ascii_lowercase().as_str() {
 		"windows" | "win32" | "win" => Some("windows"),
 
@@ -131,6 +134,7 @@ fn Normalize(Value:&str) -> Option<&'static str> {
 }
 
 fn OS_Of(Env:&BTreeMap<String, String>) -> String {
+
 	for Key in ["PlatformOS", "TargetOS", "CARGO_CFG_TARGET_OS"] {
 		if let Some(Value) = Env.get(Key) {
 			if let Some(Known) = Normalize(Value) {
@@ -145,6 +149,7 @@ fn OS_Of(Env:&BTreeMap<String, String>) -> String {
 }
 
 fn Host_Of(Env:&BTreeMap<String, String>) -> String {
+
 	if let Some(Value) = Env.get("PlatformHost") {
 		match Value.to_ascii_lowercase().as_str() {
 			"native" | "tauri" | "desktop" | "node" => {
@@ -174,8 +179,11 @@ fn Host_Of(Env:&BTreeMap<String, String>) -> String {
 	};
 
 	if Is("Electron", "true")
+
 		|| Is("Variant", "Electron")
+
 		|| Is("LandPreset", "Electron")
+
 	{
 		return "electron".to_string();
 	}
@@ -204,8 +212,11 @@ fn Host_Of(Env:&BTreeMap<String, String>) -> String {
 	}
 
 	if Is("Browser", "true")
+
 		|| Is("Variant", "Browser")
+
 		|| Is("Variant", "Bundled/Browser")
+
 	{
 		return "web".to_string();
 	}
@@ -215,9 +226,11 @@ fn Host_Of(Env:&BTreeMap<String, String>) -> String {
 	}
 
 	if Is("Variant", "Node")
+
 		|| ["Server", "ExtensionHost", "ExtensionHostWorker"]
 			.iter()
 			.any(|Value| Is("Product", Value))
+
 	{
 		return "node".to_string();
 	}

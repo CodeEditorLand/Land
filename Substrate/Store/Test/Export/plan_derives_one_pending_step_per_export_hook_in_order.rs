@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Port = LibraryStore::Workflow::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Export")
@@ -14,23 +15,34 @@ fn Fn() {
 
 	let Steps = LibraryStore::Workflow::Procedure::Plan::Fn(
 		&Port,
+
 		"debug-mountain",
+
 		"input-abc",
 	)
 	.expect("plans the export steps");
 
 	assert_eq!(
 		Steps.iter().map(|Each| Each.ID.as_str()).collect::<Vec<_>>(),
+
 		vec![
 			"Procedure/Export/resolve",
+
 			"Procedure/Export/derive",
+
 			"Procedure/Export/compile",
+
 			"Procedure/Export/stage",
+
 			"Procedure/Export/build",
+
 			"Procedure/Export/package",
+
 			"Procedure/Export/verify",
+
 			"Procedure/Export/settle",
 		],
+
 		"the plan has one step per hook, excluding retire, in port order"
 	);
 
@@ -51,7 +63,9 @@ fn Fn() {
 
 		assert!(
 			Each.Digest.chars().all(|Char| Char.is_ascii_hexdigit()),
+
 			"digest `{}` is hex",
+
 			Each.Digest
 		);
 	}

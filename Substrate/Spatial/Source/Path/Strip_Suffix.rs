@@ -11,5 +11,6 @@
 
 /// Removes one trailing `Suffix` when present.
 pub fn Fn<'a>(Text:&'a str, Suffix:&str) -> &'a str {
+
 	Text.strip_suffix(Suffix).unwrap_or(Text)
 }

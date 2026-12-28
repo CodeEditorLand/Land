@@ -11,10 +11,12 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	E:&Expression,
 ) -> bool {
+
 	let Parent = Nodes.parent_kind(RefNodeID);
 
 	let Tight = matches!(
 		Parent,
+
 		AstKind::BinaryExpression(_)
 			| AstKind::LogicalExpression(_)
 			| AstKind::ConditionalExpression(_)
@@ -42,7 +44,9 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	match E {
 		Expression::ArrowFunctionExpression(_)
+
 		| Expression::FunctionExpression(_)
+
 		| Expression::ClassExpression(_) => {
 			Tight || Callee || matches!(Parent, AstKind::ExpressionStatement(_))
 		},
@@ -51,6 +55,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 			Tight
 				|| matches!(
 					Parent,
+
 					AstKind::ExpressionStatement(_)
 						| AstKind::ArrowFunctionExpression(_)
 				)
@@ -59,10 +64,15 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		Expression::SequenceExpression(_) => true,
 
 		Expression::BinaryExpression(_)
+
 		| Expression::LogicalExpression(_)
+
 		| Expression::ConditionalExpression(_)
+
 		| Expression::AssignmentExpression(_)
+
 		| Expression::AwaitExpression(_)
+
 		| Expression::YieldExpression(_) => Tight || Callee,
 
 		_ => false,

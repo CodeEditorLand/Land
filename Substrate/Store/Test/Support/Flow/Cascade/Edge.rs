@@ -5,6 +5,7 @@
 //! - `Fn` provides the `Edge` fixture.
 
 pub fn Fn(ID:&str, From:&str, To:&str, Kind:&str) -> Connection::Type {
+
 	Connection::Type {
 		From:From.to_string(),
 

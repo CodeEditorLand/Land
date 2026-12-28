@@ -4,6 +4,7 @@
 /// these tables together, so one read transaction replaces the six separate
 /// opens the emitters used to make.
 pub fn Fn(Store:&Path) -> Result<Emit::Struct, String> {
+
 	Emit_Load_Optional::Fn(Store)?.ok_or_else(|| {
 		String::from(
 			"no `Active` selection row: run `Store select <store> \

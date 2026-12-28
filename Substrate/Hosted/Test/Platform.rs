@@ -45,11 +45,13 @@ static NEXT:AtomicU64 = AtomicU64::new(0);
 struct Scratch(PathBuf);
 
 impl Scratch {
+
 	fn New(Name:&str) -> Self {
 		let Unique = NEXT.fetch_add(1, Ordering::Relaxed);
 
 		let At = std::env::temp_dir().join(format!(
 			"hosted-platform-{Name}-{}-{Unique}",
+
 			std::process::id()
 		));
 
@@ -62,12 +64,14 @@ impl Scratch {
 }
 
 impl Drop for Scratch {
+
 	fn drop(&mut self) { let _ = fs::remove_dir_all(&self.0); }
 }
 
 /// Creates a directory alias (junction on Windows, symlink elsewhere).
 #[cfg(windows)]
 fn Link_Directory(Target:&Path, Alias:&Path) {
+
 	let Status = std::process::Command::new("cmd")
 		.args(["/C", "mklink", "/J"])
 		.arg(Alias)
@@ -77,20 +81,25 @@ fn Link_Directory(Target:&Path, Alias:&Path) {
 
 	assert!(
 		Status.success(),
+
 		"junction {} -> {} is created",
+
 		Alias.display(),
+
 		Target.display()
 	);
 }
 
 #[cfg(unix)]
 fn Link_Directory(Target:&Path, Alias:&Path) {
+
 	std::os::unix::fs::symlink(Target, Alias)
 		.expect("create directory symlink");
 }
 
 #[test]
 fn Path_Key_And_Resolve_Alias_Collapse_Directory_Aliases() {
+
 	let Root = Scratch::New("alias");
 
 	let Real = Root.0.join("real");
@@ -123,16 +132,19 @@ fn Path_Key_And_Resolve_Alias_Collapse_Directory_Aliases() {
 	// longest existing ancestor, so future output paths share one key.
 	assert!(Path_Key::Same(
 		&Alias.join("future.txt"),
+
 		&Real.join("future.txt")
 	));
 
 	assert_eq!(
 		Path_Key::Fn(&Real.join("nested").join("..").join("file.txt")),
+
 		Path_Key::Fn(&Real_File)
 	);
 
 	assert!(
 		Resolve_Alias::Fn(&Real.join("absent.txt")).is_err(),
+
 		"missing paths must not silently resolve"
 	);
 
@@ -150,7 +162,9 @@ fn Path_Key_And_Resolve_Alias_Collapse_Directory_Aliases() {
 
 		assert!(
 			!Resolved_Real.to_string_lossy().starts_with(r"\\?\"),
+
 			"resolved path kept a verbatim prefix: {}",
+
 			Resolved_Real.display()
 		);
 
@@ -162,6 +176,7 @@ fn Path_Key_And_Resolve_Alias_Collapse_Directory_Aliases() {
 
 #[test]
 fn Retry_Lock_Retries_Only_Transient_Errors_And_Stops_At_The_Bound() {
+
 	let Fast = Retry_Lock::Policy {
 		Attempts:4,
 
@@ -190,7 +205,9 @@ fn Retry_Lock_Retries_Only_Transient_Errors_And_Stops_At_The_Bound() {
 
 			Ok("done")
 		},
+
 		Retry_Lock::Is_Transient,
+
 		Fast,
 	);
 
@@ -206,7 +223,9 @@ fn Retry_Lock_Retries_Only_Transient_Errors_And_Stops_At_The_Bound() {
 
 			Err(io::Error::from(io::ErrorKind::NotFound))
 		},
+
 		Retry_Lock::Is_Transient,
+
 		Fast,
 	);
 
@@ -222,12 +241,15 @@ fn Retry_Lock_Retries_Only_Transient_Errors_And_Stops_At_The_Bound() {
 
 			Err(io::Error::from(io::ErrorKind::WouldBlock))
 		},
+
 		Retry_Lock::Is_Transient,
+
 		Fast,
 	);
 
 	assert_eq!(
 		Exhausted.expect_err("stays locked").kind(),
+
 		io::ErrorKind::WouldBlock
 	);
 
@@ -241,7 +263,9 @@ fn Retry_Lock_Retries_Only_Transient_Errors_And_Stops_At_The_Bound() {
 
 			Err(io::Error::from(io::ErrorKind::WouldBlock))
 		},
+
 		Retry_Lock::Is_Transient,
+
 		Retry_Lock::Policy {
 			Attempts:0,
 
@@ -280,6 +304,7 @@ fn Retry_Lock_Retries_Only_Transient_Errors_And_Stops_At_The_Bound() {
 		for Code in [5, 32, 33, 1224] {
 			assert!(
 				Retry_Lock::Is_Transient(&io::Error::from_raw_os_error(Code)),
+
 				"Windows lock error {Code} must be transient"
 			);
 		}
@@ -288,6 +313,7 @@ fn Retry_Lock_Retries_Only_Transient_Errors_And_Stops_At_The_Bound() {
 
 #[test]
 fn Replace_Writes_New_And_Existing_Files_Without_Temporary_Leftovers() {
+
 	let Root = Scratch::New("replace");
 
 	let Nested = Root.0.join("a").join("b").join("file.txt");
@@ -319,12 +345,14 @@ fn Replace_Writes_New_And_Existing_Files_Without_Temporary_Leftovers() {
 
 	assert!(
 		Message.contains("child.txt") || Message.contains("blocker"),
+
 		"error must name the path: {Message}"
 	);
 }
 
 #[test]
 fn Release_Directory_Reads_Closes_And_Removes_A_Tree() {
+
 	let Root = Scratch::New("release");
 
 	let Nested = Root.0.join("nested");
@@ -352,6 +380,7 @@ fn Release_Directory_Reads_Closes_And_Removes_A_Tree() {
 
 #[test]
 fn Release_Directory_Moves_Current_Directory_Out_Of_Removed_Tree() {
+
 	let Previous = std::env::current_dir().expect("read current directory");
 
 	let Root = Scratch::New("cwd");
@@ -378,7 +407,9 @@ fn Release_Directory_Moves_Current_Directory_Out_Of_Removed_Tree() {
 
 	assert!(
 		!After.starts_with(&Root.0),
+
 		"current directory moved out of removed tree: {}",
+
 		After.display()
 	);
 }

@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(Tokens("openTextDocument"), vec!["open", "text", "document"]);
 
 	assert_eq!(Tokens("VSCodeAPI"), vec!["v", "s", "code", "a", "p", "i"]);

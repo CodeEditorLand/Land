@@ -18,8 +18,8 @@
 //!
 //! - A generic hook, not an object-safe trait: callers implement it for a
 //!   policy type specific to their error type `E`.
-//! - `Reactor::BestEffort` plugs in by implementing this trait on an adapter
-//!   that delegates `max_attempts` / `backoff_for_attempt` to
+//! - `Hosted::Execution::BestEffort` plugs in by implementing this trait on an
+//!   adapter that delegates `max_attempts` / `backoff_for_attempt` to
 //!   `BestEffort::RetryPolicy` and `should_retry` to
 //!   `BestEffort::Retryable::is_retryable`. An adapter that only delegates
 //!   `backoff` keeps the fixed delay; it must forward `backoff_for_attempt` to
@@ -29,6 +29,7 @@ use std::time::Duration;
 
 /// Policy hook for bounded retries of one operation attempt sequence.
 pub trait AttemptPolicy<E>: Send + Sync + 'static {
+
 	/// Maximum number of attempts; zero is treated as one.
 	fn max_attempts(&self) -> u32;
 

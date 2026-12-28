@@ -4,8 +4,10 @@
 /// relative path (`../../Target/Knowledge.redb`) and an absolute one name the
 /// same store.
 pub(in crate::Storage::Open) fn Fn(Store:&Path) -> PathBuf {
+
 	match (
 		Store.parent().and_then(|Each| std::fs::canonicalize(Each).ok()),
+
 		Store.file_name(),
 	) {
 		(Some(Dir), Some(Name)) => Dir.join(Name),

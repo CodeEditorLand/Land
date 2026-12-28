@@ -40,12 +40,14 @@
 /// Family of one message catalog row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Family {
+
 	Diagnostic,
 
 	Error,
 }
 
 impl Family {
+
 	/// Canonical lowercase family word shared with the TypeScript projection.
 	pub fn As_Str(self) -> &'static str {
 		match self {
@@ -59,6 +61,7 @@ impl Family {
 /// Declared value kind of one catalog field.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Field_Kind {
+
 	String,
 
 	Integer,
@@ -67,6 +70,7 @@ pub enum Field_Kind {
 }
 
 impl Field_Kind {
+
 	/// Canonical lowercase kind word shared with the TypeScript projection.
 	pub fn As_Str(self) -> &'static str {
 		match self {
@@ -82,6 +86,7 @@ impl Field_Kind {
 /// One declared field of a default message template.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Field_Definition {
+
 	pub Name:&'static str,
 
 	pub Kind:Field_Kind,
@@ -92,6 +97,7 @@ pub struct Field_Definition {
 /// Telemetry projection of one catalog row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Telemetry_Projection {
+
 	pub Event:&'static str,
 
 	pub Tag:&'static str,
@@ -104,6 +110,7 @@ pub struct Telemetry_Projection {
 /// Structured log projection of one catalog row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Log_Projection {
+
 	pub Event:&'static str,
 
 	pub Level:super::Severity,
@@ -114,6 +121,7 @@ pub struct Log_Projection {
 /// One generated message catalog row.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Row {
+
 	pub Code:&'static str,
 
 	pub Variant:&'static str,
@@ -135,6 +143,7 @@ pub struct Row {
 
 /// One authored diagnostic message row before projection.
 pub struct Diagnostic_Row {
+
 	pub Code:super::Code,
 
 	pub Variant:&'static str,
@@ -145,11 +154,13 @@ pub struct Diagnostic_Row {
 }
 
 const fn Field(Name:&'static str, Kind:Field_Kind) -> Field_Definition {
+
 	Field_Definition { Name, Kind, Required:false }
 }
 
 /// Expand the authored diagnostic message rows into `DIAGNOSTIC_MESSAGE_ROWS`.
 macro_rules! Define_Message_Catalog {
+
 	($( $Variant:ident => $Template:literal, [ $( ($Name:literal, $Kind:ident) ),* $(,)? ] ; )+) => {
 		/// Authored diagnostic message rows: default template and declared
 		/// fields per `Code`, in registry order.
@@ -267,12 +278,14 @@ Define_Message_Catalog! {
 pub fn Diagnostic_NLS_Key(Code:&str) -> String { format!("diagnostic.{Code}") }
 
 fn Template_Contains(Template:&str, Name:&str) -> bool {
+
 	Template.contains(&format!("{{{Name}}}"))
 }
 
 fn Convert_Severity(
 	Severity:crate::ErrorTaxonomy::Severity,
 ) -> super::Severity {
+
 	match Severity {
 		crate::ErrorTaxonomy::Severity::Debug => super::Severity::Debug,
 
@@ -286,8 +299,10 @@ fn Convert_Severity(
 
 fn Telemetry_For(
 	Code:&'static str,
+
 	Severity:super::Severity,
 ) -> Telemetry_Projection {
+
 	Telemetry_Projection {
 		Event:match Severity {
 			super::Severity::Warn | super::Severity::Error => {
@@ -306,6 +321,7 @@ fn Telemetry_For(
 }
 
 fn Log_For(Code:&'static str, Severity:super::Severity) -> Log_Projection {
+
 	Log_Projection {
 		Event:Code,
 
@@ -317,6 +333,7 @@ fn Log_For(Code:&'static str, Severity:super::Severity) -> Log_Projection {
 
 /// Generated message catalog rows for every diagnostic code.
 pub fn Diagnostic_Rows() -> Vec<Row> {
+
 	DIAGNOSTIC_MESSAGE_ROWS
 		.iter()
 		.map(|Each| {
@@ -361,6 +378,7 @@ pub fn Diagnostic_Rows() -> Vec<Row> {
 
 /// Generated message catalog rows for every error code.
 pub fn Error_Rows() -> Vec<Row> {
+
 	crate::ErrorTaxonomy::ENTRIES
 		.iter()
 		.map(|Entry| {
@@ -376,6 +394,7 @@ pub fn Error_Rows() -> Vec<Row> {
 
 						Required:crate::ErrorTaxonomy::Field_Required(
 							Entry.Message,
+
 							Name,
 						),
 					}
@@ -407,6 +426,7 @@ pub fn Error_Rows() -> Vec<Row> {
 
 /// Every generated message catalog row: diagnostic rows then error rows.
 pub fn Rows() -> Vec<Row> {
+
 	let mut All = Diagnostic_Rows();
 
 	All.extend(Error_Rows());
@@ -416,12 +436,14 @@ pub fn Rows() -> Vec<Row> {
 
 /// Find one catalog row by stable code.
 pub fn Find(Code:&str) -> Option<Row> {
+
 	Rows().into_iter().find(|Row| Row.Code == Code)
 }
 
 /// Render one code's default template with `{Placeholder}` values; an unknown
 /// code renders as the code itself.
 pub fn Render(Code:&str, Values:&[(&str, &str)]) -> String {
+
 	match Find(Code) {
 		Some(Row) => {
 			crate::ErrorTaxonomy::Render_Template(Row.Default_Template, Values)
@@ -433,10 +455,12 @@ pub fn Render(Code:&str, Values:&[(&str, &str)]) -> String {
 
 /// Render one diagnostic code's default template.
 pub fn Render_Diagnostic(Code:super::Code, Values:&[(&str, &str)]) -> String {
+
 	Code.Render_Default(Values)
 }
 
 impl super::Code {
+
 	/// Generated catalog row for this diagnostic code.
 	pub fn Message_Row(self) -> Row {
 		let Text = self.As_Str();
@@ -483,6 +507,7 @@ impl super::Code {
 /// Render the message-catalog and formatter section appended to
 /// `DiagnosticRegistry.ts`.
 pub fn Render_TypeScript_Additions() -> String {
+
 	let mut Out = String::new();
 
 	Out.push_str(TYPESCRIPT_CATALOG_TYPES);
@@ -492,7 +517,9 @@ pub fn Render_TypeScript_Additions() -> String {
 	for Row in Diagnostic_Rows() {
 		Out.push_str(&format!(
 			"\t{}: {{ DefaultTemplate: {}, Fields: [",
+
 			crate::ErrorTaxonomy::TS_String(Row.Code),
+
 			crate::ErrorTaxonomy::TS_String(Row.Default_Template)
 		));
 
@@ -503,8 +530,11 @@ pub fn Render_TypeScript_Additions() -> String {
 
 			Out.push_str(&format!(
 				"{{ Name: {}, Kind: {}, Required: {} }}",
+
 				crate::ErrorTaxonomy::TS_String(Field.Name),
+
 				crate::ErrorTaxonomy::TS_String(Field.Kind.As_Str()),
+
 				Field.Required
 			));
 		}
@@ -641,6 +671,7 @@ mod Test {
 
 		assert_eq!(
 			All.len(),
+
 			Code::All.len() + crate::ErrorTaxonomy::ENTRIES.len()
 		);
 
@@ -713,8 +744,11 @@ mod Test {
 			) {
 				assert!(
 					Names.contains(&Placeholder),
+
 					"{} uses undeclared {{{}}}",
+
 					Row.Code,
+
 					Placeholder
 				);
 			}
@@ -725,8 +759,11 @@ mod Test {
 						== Row
 							.Default_Template
 							.contains(&format!("{{{}}}", Field.Name)),
+
 					"{} required mismatch for {}",
+
 					Row.Code,
+
 					Field.Name
 				);
 			}
@@ -738,18 +775,22 @@ mod Test {
 		assert_eq!(
 			Render(
 				"sky.bridge.handler-failed",
+
 				&[("FailureName", "TypeError"), ("Source", "Notification.ts")]
 			),
+
 			"A SkyBridge channel handler threw: TypeError (Notification.ts)"
 		);
 
 		assert_eq!(
 			Render("common.filesystem.not-found", &[("Path", "/tmp/a")]),
+
 			"Resource not found: /tmp/a"
 		);
 
 		assert_eq!(
 			Render("common.filesystem.not-found", &[]),
+
 			"Resource not found: {Path}"
 		);
 
@@ -757,12 +798,14 @@ mod Test {
 
 		assert_eq!(
 			Code::MistRequestTimeout.Render_Default(&[]),
+
 			"[MistWS] RPC timed out"
 		);
 
 		assert_eq!(
 			Code::MistMalformedReplySuppressed
 				.Render_Default(&[("Suppressed", "3")]),
+
 			"[MistWS] suppressed 3 malformed reply warning(s)"
 		);
 	}
@@ -814,9 +857,12 @@ mod Test {
 			assert!(
 				Additions.contains(&format!(
 					"{}: {{ DefaultTemplate:",
+
 					crate::ErrorTaxonomy::TS_String(Row.Code)
 				)),
+
 				"{}",
+
 				Row.Code
 			);
 		}

@@ -30,6 +30,7 @@ pub fn Of(
 
 	Extras:&[&str],
 ) -> String {
+
 	let mut Material =
 		format!("{Schema}\0{Kind}\0{Version}\0{Relative}\0{Content_SHA256}");
 

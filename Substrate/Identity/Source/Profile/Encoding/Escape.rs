@@ -12,6 +12,7 @@
 
 /// One string, escaped the way the sorted contract escapes one.
 pub(super) fn Fn(Out:&mut String, Value:&str) {
+
 	Out.push('"');
 
 	for Each in Value.chars() {

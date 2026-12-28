@@ -12,6 +12,7 @@
 //! - Does not accept uppercase, a `sha256:` prefix or any other length.
 
 impl Type {
+
 	/// The digest this text states, or none when it is not one.
 	pub fn Parse(Text:&str) -> Option<Type> {
 		let Bytes = Text.as_bytes();
@@ -20,6 +21,7 @@ impl Type {
 			&& Bytes
 				.iter()
 				.all(|Each| matches!(Each, b'0'..=b'9' | b'a'..=b'f'))
+
 		{
 			true => Some(Type(Text.to_string())),
 

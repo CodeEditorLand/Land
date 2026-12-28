@@ -9,6 +9,7 @@
 //! - The id is not validated; any `'static` string is accepted.
 
 impl super::Capability {
+
 	/// Wrap a stable capability id.
 	pub const fn new(id:&'static str) -> Self { Self(id) }
 }

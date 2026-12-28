@@ -9,8 +9,10 @@
 /// own chain but move or mutate the base when they sit in an intervening
 /// statement.
 pub(in crate::Transform::Analyze) fn Fn(Name:&str) -> bool {
+
 	matches!(
 		Name,
+
 		"to_string"
 			| "to_owned"
 			| "clone"

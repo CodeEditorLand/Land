@@ -13,6 +13,7 @@
 pub mod Drop;
 
 pub(in crate::Context) struct Struct {
+
 	pub(in crate::Context) Previous:Option<super::super::Type::Struct>,
 
 	pub(in crate::Context) Draws:u64,

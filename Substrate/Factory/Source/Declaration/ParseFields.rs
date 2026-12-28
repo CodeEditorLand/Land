@@ -14,6 +14,7 @@
 pub(super) fn Fn(
 	Pieces:&[Piece],
 ) -> Result<Vec<super::Binding::Struct>, String> {
+
 	let mut Field = Vec::new();
 
 	let mut Index = 0usize;

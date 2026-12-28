@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Capabilities = Capabilities();
 
 	let Compositions = Compositions();
@@ -25,6 +26,7 @@ fn Fn() {
 	assert!(
 		Emit::Route_Registration_For::Fn(&Rails, &Routes, &Capabilities)
 			.is_err(),
+
 		"a route naming an unknown capability is refused"
 	);
 }

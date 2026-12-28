@@ -7,15 +7,19 @@ pub(in crate::Pipeline::Compile) fn Fn(
 
 	Output:&mut Vec<Pm_Group>,
 ) {
+
 	let Tokens:Vec<TokenTree> = Stream.clone().into_iter().collect();
 
 	let mut Index = 0usize;
 
 	while Index < Tokens.len() {
 		if matches!(&Tokens[Index], TokenTree::Ident(Each) if Each == "L")
+
 			&& Index + 2 < Tokens.len()
+
 		{
 			if matches!(&Tokens[Index + 1], TokenTree::Punct(Each) if Each.as_char() == '!')
+
 			{
 				if let TokenTree::Group(Group) = &Tokens[Index + 2] {
 					Output.push(Group.clone());

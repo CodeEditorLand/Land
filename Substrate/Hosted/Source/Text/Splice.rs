@@ -19,6 +19,7 @@ pub fn Fn(
 
 	Edits:&[(usize, usize, String)],
 ) -> Result<String, String> {
+
 	let mut Last = 0usize;
 
 	let mut Last_Empty = false;
@@ -27,9 +28,13 @@ pub fn Fn(
 		match *Start < Last
 			|| *End < *Start
 			|| *End > Source.len()
+
 			|| (*Start == *End && *Start == Last && Last_Empty)
+
 			|| !Source.is_char_boundary(*Start)
+
 			|| !Source.is_char_boundary(*End)
+
 		{
 			true => return Err("overlapping or out-of-range edit".to_string()),
 

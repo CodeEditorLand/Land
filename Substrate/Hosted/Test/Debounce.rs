@@ -33,14 +33,17 @@ use Hosted::Debounce::{
 	Tick_Outcome,
 	Timer,
 };
+
 use tokio::sync::mpsc;
 
 fn Key(Text:&str) -> String { Text.to_string() }
 
 #[test]
 fn Latest_Value_Wins_And_Sliding_Deadline_Extends() {
+
 	let mut Pending = Coalescer::<String, u32>::New(Options::New(
 		Duration::from_millis(100),
+
 		4,
 	));
 
@@ -69,6 +72,7 @@ fn Latest_Value_Wins_And_Sliding_Deadline_Extends() {
 	// The original deadline passed, but the latest value slid it to Later+100.
 	assert!(matches!(
 		Pending.Tick(0, Base + Duration::from_millis(100)),
+
 		Tick_Outcome::Pending
 	));
 
@@ -100,14 +104,17 @@ fn Latest_Value_Wins_And_Sliding_Deadline_Extends() {
 
 	assert_eq!(
 		(Stats.Ticks, Stats.Flushes, Stats.Flushed_Entries, Stats.Pending),
+
 		(2, 1, 1, 0)
 	);
 }
 
 #[test]
 fn Stale_Generation_Ticks_Are_Rejected_And_Counted() {
+
 	let mut Pending = Coalescer::<String, u32>::New(Options::New(
 		Duration::from_millis(50),
+
 		4,
 	));
 
@@ -117,6 +124,7 @@ fn Stale_Generation_Ticks_Are_Rejected_And_Counted() {
 
 	assert!(matches!(
 		Pending.Tick(5, Base + Duration::from_millis(50)),
+
 		Tick_Outcome::Stale
 	));
 
@@ -141,6 +149,7 @@ fn Stale_Generation_Ticks_Are_Rejected_And_Counted() {
 	// The accepted tick consumed generation 0; a repeated tick is stale.
 	assert!(matches!(
 		Pending.Tick(0, Base + Duration::from_millis(60)),
+
 		Tick_Outcome::Stale
 	));
 
@@ -151,8 +160,10 @@ fn Stale_Generation_Ticks_Are_Rejected_And_Counted() {
 
 #[test]
 fn Capacity_Is_Bounded_And_Drops_Newest_Without_Evicting() {
+
 	let mut Pending = Coalescer::<String, u32>::New(Options::New(
 		Duration::from_millis(100),
+
 		2,
 	));
 
@@ -173,6 +184,7 @@ fn Capacity_Is_Bounded_And_Drops_Newest_Without_Evicting() {
 
 	assert_eq!(
 		(Stats.Accepted, Stats.Coalesced, Stats.Rejected_Full, Stats.Pending),
+
 		(2, 1, 1, 2)
 	);
 
@@ -187,6 +199,7 @@ fn Capacity_Is_Bounded_And_Drops_Newest_Without_Evicting() {
 
 #[test]
 fn Zero_Capacity_Clamps_To_One() {
+
 	let Options = Options::New(Duration::from_millis(10), 0);
 
 	assert_eq!(Options.Capacity, 1);
@@ -202,8 +215,10 @@ fn Zero_Capacity_Clamps_To_One() {
 
 #[test]
 fn Get_Reads_The_Pending_Value_Without_Consuming_Or_Sliding_It() {
+
 	let mut Pending = Coalescer::<String, u32>::New(Options::New(
 		Duration::from_millis(100),
+
 		4,
 	));
 
@@ -236,8 +251,10 @@ fn Get_Reads_The_Pending_Value_Without_Consuming_Or_Sliding_It() {
 
 #[test]
 fn Flush_Drains_In_Key_Order_And_Invalidates_Armed_Tick() {
+
 	let mut Pending = Coalescer::<String, u32>::New(Options::New(
 		Duration::from_millis(100),
+
 		4,
 	));
 
@@ -264,14 +281,17 @@ fn Flush_Drains_In_Key_Order_And_Invalidates_Armed_Tick() {
 
 	assert_eq!(
 		(Stats.Manual_Flushes, Stats.Flushed_Entries, Stats.Stale_Ticks),
+
 		(1, 2, 1)
 	);
 }
 
 #[test]
 fn Dispose_Discards_Pending_And_Rejects_Later_Work() {
+
 	let mut Pending = Coalescer::<String, u32>::New(Options::New(
 		Duration::from_millis(100),
+
 		4,
 	));
 
@@ -297,6 +317,7 @@ fn Dispose_Discards_Pending_And_Rejects_Later_Work() {
 
 	assert!(matches!(
 		Pending.Tick(Pending.Generation(), Base + Duration::from_millis(200)),
+
 		Tick_Outcome::Closed
 	));
 
@@ -309,18 +330,24 @@ fn Dispose_Discards_Pending_And_Rejects_Later_Work() {
 	assert_eq!(
 		(
 			Stats.Discarded_Entries,
+
 			Stats.Rejected_Closed,
+
 			Stats.Pending,
+
 			Stats.Closed
 		),
+
 		(2, 1, 0, true)
 	);
 }
 
 #[test]
 fn Early_Tick_Only_Flushes_Aged_Entries() {
+
 	let mut Pending = Coalescer::<String, u32>::New(Options::New(
 		Duration::from_millis(100),
+
 		4,
 	));
 
@@ -358,12 +385,14 @@ fn Early_Tick_Only_Flushes_Aged_Entries() {
 
 	assert_eq!(
 		(Stats.Flushes, Stats.Flushed_Entries, Stats.Pending),
+
 		(2, 2, 0)
 	);
 }
 
 #[tokio::test]
 async fn Timer_Fires_With_Generation_And_Rearm_Aborts_Previous() {
+
 	let (Sender, mut Receiver) = mpsc::channel::<u64>(4);
 
 	let mut Timer = Timer::New();
@@ -402,6 +431,7 @@ async fn Timer_Fires_With_Generation_And_Rearm_Aborts_Previous() {
 
 #[tokio::test]
 async fn Timer_Disarm_And_Dispose_Prevent_Wakes() {
+
 	let (Sender, mut Receiver) = mpsc::channel::<u64>(4);
 
 	let mut Timer = Timer::New();
@@ -445,6 +475,7 @@ async fn Timer_Disarm_And_Dispose_Prevent_Wakes() {
 
 #[tokio::test]
 async fn Dropped_Timer_Leaves_No_Wake() {
+
 	let (Sender, mut Receiver) = mpsc::channel::<u64>(4);
 
 	{
@@ -462,10 +493,12 @@ async fn Dropped_Timer_Leaves_No_Wake() {
 
 #[tokio::test]
 async fn Timer_Driven_Coalescer_Flushes_One_Batch_With_Latest_Values() {
+
 	let (Tick_Sender, mut Tick_Receiver) = mpsc::channel::<u64>(8);
 
 	let mut Pending = Coalescer::<String, u32>::New(Options::New(
 		Duration::from_millis(30),
+
 		8,
 	));
 
@@ -507,6 +540,7 @@ async fn Timer_Driven_Coalescer_Flushes_One_Batch_With_Latest_Values() {
 
 	assert!(matches!(
 		Pending.Tick(Generation, Instant::now()),
+
 		Tick_Outcome::Stale
 	));
 
@@ -514,16 +548,19 @@ async fn Timer_Driven_Coalescer_Flushes_One_Batch_With_Latest_Values() {
 
 	assert_eq!(
 		(Stats.Accepted, Stats.Coalesced, Stats.Flushes, Stats.Stale_Ticks),
+
 		(2, 1, 1, 1)
 	);
 }
 
 #[tokio::test]
 async fn Flush_Before_Timer_Fire_Makes_The_Late_Tick_Stale() {
+
 	let (Tick_Sender, mut Tick_Receiver) = mpsc::channel::<u64>(8);
 
 	let mut Pending = Coalescer::<String, u32>::New(Options::New(
 		Duration::from_millis(30),
+
 		8,
 	));
 
@@ -551,6 +588,7 @@ async fn Flush_Before_Timer_Fire_Makes_The_Late_Tick_Stale() {
 
 	assert!(matches!(
 		Pending.Tick(Generation, Instant::now()),
+
 		Tick_Outcome::Stale
 	));
 
@@ -558,6 +596,7 @@ async fn Flush_Before_Timer_Fire_Makes_The_Late_Tick_Stale() {
 
 	assert_eq!(
 		(Stats.Manual_Flushes, Stats.Stale_Ticks, Stats.Flushes, Stats.Pending),
+
 		(1, 1, 0, 0)
 	);
 }

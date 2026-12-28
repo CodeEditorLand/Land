@@ -33,11 +33,15 @@ pub fn Fn<Payload:serde::Serialize>(
 
 	Record:&super::super::Record::Struct<Payload>,
 ) -> Result<bool, String> {
+
 	if Record.Schema != super::super::Schema {
 		return Err(format!(
 			"cache record {} has schema {} not {}",
+
 			Record.Key,
+
 			Record.Schema,
+
 			super::super::Schema
 		));
 	}
@@ -64,7 +68,9 @@ pub fn Fn<Payload:serde::Serialize>(
 
 	let Temp = Parent.join(format!(
 		"{}.{}.{Unique}.tmp",
+
 		Record.Key,
+
 		std::process::id()
 	));
 

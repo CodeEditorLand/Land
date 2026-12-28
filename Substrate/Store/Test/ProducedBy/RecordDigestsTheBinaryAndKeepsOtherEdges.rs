@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let F = Fixture::New("producedby-record");
 
 	let Root = F.Root.clone();
@@ -18,16 +19,22 @@ fn Fn() {
 
 	let First = ProducedBy::Record::Fn(
 		&At,
+
 		"Element/Rest/Target/Microsoft/VSCode/out/vs",
+
 		"Rest server",
+
 		"debug",
+
 		&Binary,
+
 		"lock-a",
 	)
 	.expect("record");
 
 	assert_eq!(
 		First.ID,
+
 		"Element/Rest/Target/Microsoft/VSCode/out/vs/Rest server"
 	);
 
@@ -36,14 +43,20 @@ fn Fn() {
 	assert_eq!(
 		ProducedBy::Record::Fn(
 			&At,
+
 			"Element/Sky/Target",
+
 			"Sky build",
+
 			"release",
+
 			&Binary,
+
 			"lock-a",
 		)
 		.expect("second record")
 		.Profile,
+
 		"release"
 	);
 
@@ -57,11 +70,14 @@ fn Fn() {
 	assert_eq!(
 		ProducedBy::For_Artifact::Fn(
 			&At,
+
 			"Element/Rest/Target/Microsoft/VSCode/out/vs",
 		)
 		.expect("rows")
 		.len(),
+
 		1,
+
 		"the first edge survived the second write"
 	);
 }

@@ -2,8 +2,10 @@
 
 #[test]
 fn CloneCrossesEffectfulStatement() {
+
 	AssertEliminates(
 		"fn f() { let X = A.clone(); log(); g(X); }",
+
 		"fn f() { log(); g(A.clone()); }",
 	);
 }

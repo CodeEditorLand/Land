@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Parsed = Parse(
 		r#"
 		shape Template(X) = quote { #X };
@@ -17,6 +18,7 @@ fn Fn() {
 }
 
 use proc_macro2::{Span, TokenStream};
+
 use Lexical::{
 	Declare::{
 		Block as Block_Module,

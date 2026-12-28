@@ -9,6 +9,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 	Value:&Model::Value::Enum,
 ) -> Result<String, String> {
+
 	let Allocator = Allocator::default();
 
 	let Init = Build(Value, &Allocator)?;
@@ -21,12 +22,19 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 	let Program = Program::new(
 		SPAN,
+
 		SourceType::ts(),
+
 		"",
+
 		[],
+
 		None,
+
 		[],
+
 		[Export],
+
 		&Builder,
 	);
 
@@ -38,10 +46,12 @@ pub(in crate::TypeScript::Machine) fn Fn(
 }
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::{
 	ast::{Program, Statement},
 	builder::AstBuilder,
 };
+
 use oxc_span::{SPAN, SourceType};
 
 use crate::TypeScript::{

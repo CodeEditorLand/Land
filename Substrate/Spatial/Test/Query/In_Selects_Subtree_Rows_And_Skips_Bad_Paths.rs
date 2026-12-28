@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Module = Cell_Of_Path(&["src/statusbar.ts"]).expect("module cell");
 
 	let Declaration = Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
@@ -15,11 +16,17 @@ fn Fn() {
 
 	let Rows = vec![
 		Row("module", &Module_Key),
+
 		Row("declaration", &Declaration_Key),
+
 		Row("deep", &format!("{Module_Key}>{Declaration_Key}")),
+
 		Row("other", &Key(Other)),
+
 		Row("bad", "zz"),
+
 		Row("mixed", &format!("{Module_Key}>bad")),
+
 		Row("empty", ""),
 	];
 

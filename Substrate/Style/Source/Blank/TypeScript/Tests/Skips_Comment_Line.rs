@@ -10,6 +10,7 @@
 
 #[test]
 fn Fn() {
+
 	let Source = "// note\nconst A = 1;\n";
 
 	assert_eq!(Transform(Source), Source);

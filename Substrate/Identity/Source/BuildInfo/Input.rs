@@ -3,6 +3,7 @@
 /// The raw values one build info record is collected from.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Struct {
+
 	/// The short product name.
 	pub Product:String,
 

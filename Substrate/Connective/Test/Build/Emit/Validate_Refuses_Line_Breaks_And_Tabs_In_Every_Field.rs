@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Cases:Vec<(&str, Build)> = vec![
 		("build watch path", {
 			let mut Record = Build::New();
@@ -10,6 +11,7 @@ fn Fn() {
 
 			Record
 		}),
+
 		("build env watch", {
 			let mut Record = Build::New();
 
@@ -17,6 +19,7 @@ fn Fn() {
 
 			Record
 		}),
+
 		("build environment", {
 			let mut Record = Build::New();
 
@@ -24,6 +27,7 @@ fn Fn() {
 
 			Record
 		}),
+
 		("build cfg", {
 			let mut Record = Build::New();
 
@@ -31,6 +35,7 @@ fn Fn() {
 
 			Record
 		}),
+
 		("build check cfg", {
 			let mut Record = Build::New();
 
@@ -38,6 +43,7 @@ fn Fn() {
 
 			Record
 		}),
+
 		("build warning", {
 			let mut Record = Build::New();
 
@@ -52,6 +58,7 @@ fn Fn() {
 
 		assert!(
 			Error.contains(Expected),
+
 			"error `{Error}` did not mention `{Expected}`"
 		);
 

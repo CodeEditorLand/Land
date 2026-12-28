@@ -2,11 +2,14 @@
 
 #[test]
 fn Fn() {
+
 	assert!(
 		Connective_Type {
 			Connections:vec![Connection::New(
 				Node::Assembly("Cache".to_string()),
+
 				Edge::Uses,
+
 				Node::Material("Missing".to_string()),
 			)],
 
@@ -34,6 +37,7 @@ use Compositional::Graph::{
 		Port_Kind::Enum as Port_Kind,
 	},
 };
+
 use Operational::Activation::{
 	Activation,
 	Cue,

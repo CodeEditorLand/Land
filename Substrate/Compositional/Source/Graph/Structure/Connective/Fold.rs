@@ -1,6 +1,7 @@
 //! # Graph::Structure::Connective::Fold: Connective::Fold
 
 impl Connective {
+
 	/// Build and fold a graph. Order of inputs does not change the output.
 	pub fn Fold(
 		Nodes:Vec<Node>,
@@ -46,6 +47,7 @@ impl Connective {
 }
 
 use super::Struct as Connective;
+
 use crate::Graph::{
 	Fold::{
 		Canonical::Fn as Canonical,

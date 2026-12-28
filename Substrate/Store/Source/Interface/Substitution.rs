@@ -69,6 +69,7 @@ Family! {
 
 /// The substitutions the store records today.
 fn Defaults_Decl() -> Vec<Type> {
+
 	vec![Type {
 		ID:String::from("Rest-Command-Scan"),
 

@@ -25,6 +25,7 @@
 
 /// Reads entry paths and closes the directory handle before returning.
 pub fn Read(At:&Path) -> std::io::Result<Vec<PathBuf>> {
+
 	let mut Entries = Vec::new();
 
 	let mut Listing = std::fs::read_dir(At)?;
@@ -40,6 +41,7 @@ pub fn Read(At:&Path) -> std::io::Result<Vec<PathBuf>> {
 
 /// Moves the process current directory out of `At` when it is inside.
 pub fn Release(At:&Path) -> std::io::Result<()> {
+
 	let Current = std::env::current_dir()?;
 
 	if !Inside(&Current, At) {
@@ -58,6 +60,7 @@ pub fn Release(At:&Path) -> std::io::Result<()> {
 /// Removes `At` and its contents, releasing the current directory and
 /// retrying transient locks.
 pub fn Remove(At:&Path) -> std::io::Result<()> {
+
 	if !At.exists() {
 		return Ok(());
 	}
@@ -66,7 +69,9 @@ pub fn Remove(At:&Path) -> std::io::Result<()> {
 
 	match super::Retry_Lock::Fn(
 		|| std::fs::remove_dir_all(At),
+
 		super::Retry_Lock::Is_Transient,
+
 		super::Retry_Lock::Policy::default(),
 	) {
 		Err(Error) if Error.kind() == std::io::ErrorKind::NotFound => Ok(()),
@@ -77,6 +82,7 @@ pub fn Remove(At:&Path) -> std::io::Result<()> {
 
 /// Whether `Current` is `At` or below it, by raw or canonical spelling.
 fn Inside(Current:&Path, At:&Path) -> bool {
+
 	if Current.starts_with(At) {
 		return true;
 	}

@@ -19,6 +19,7 @@
 /// One rendering of one identity.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Enum {
+
 	/// `<product>/<short key>`.
 	Minimal,
 

@@ -23,6 +23,7 @@
 
 /// Returns the canonical comparison key for `At`.
 pub fn Fn(At:&Path) -> String {
+
 	let Resolved = Resolve_Nearest(At);
 
 	let Text = Resolved.to_string_lossy();
@@ -38,6 +39,7 @@ pub fn Same(Left:&Path, Right:&Path) -> bool { Fn(Left) == Fn(Right) }
 
 /// Resolves `At`, or its longest existing ancestor with the tail appended.
 fn Resolve_Nearest(At:&Path) -> PathBuf {
+
 	let Absolute = Absolute_Path(At);
 
 	let mut Existing = Absolute.as_path();
@@ -71,6 +73,7 @@ fn Resolve_Nearest(At:&Path) -> PathBuf {
 
 /// Makes `At` absolute and collapses `.` and `..` without touching the disk.
 fn Absolute_Path(At:&Path) -> PathBuf {
+
 	let Base = if At.is_absolute() {
 		At.to_path_buf()
 	} else {
@@ -104,6 +107,7 @@ fn Absolute_Path(At:&Path) -> PathBuf {
 
 /// `/`-separated text without a Windows verbatim prefix.
 fn Plain_Text(Text:&str) -> String {
+
 	#[cfg(windows)]
 	{
 		let Slashed = Text.replace('\\', "/");

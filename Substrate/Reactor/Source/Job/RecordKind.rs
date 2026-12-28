@@ -20,6 +20,7 @@
 /// Closed outcome vocabulary of one ledger record.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum RecordKind {
+
 	/// The job returned `Ok(value)`.
 	Completed,
 

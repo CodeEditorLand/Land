@@ -20,6 +20,7 @@ pub mod Shape;
 
 /// A borrowed lookup over one block's atoms and shapes.
 pub struct Struct<'a> {
+
 	/// Atoms grouped by name; a name may carry several arities.
 	pub Atom:BBTreeMap<&'a str, Vec<&'a Declaration>>,
 

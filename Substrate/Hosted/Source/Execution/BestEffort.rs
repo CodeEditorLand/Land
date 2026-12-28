@@ -15,8 +15,8 @@
 //!   into `Skipped` with the reason and pass a true one through as `Delivered`.
 //! - `Metrics` MUST count attempts and each outcome category with saturating
 //!   integer increments.
-//! - `Reactor::BestEffort` re-exports these items; this module is the one owner
-//!   and has no second implementation.
+//! - This module is the one owner and has no second implementation; callers
+//!   import `Hosted::Execution::BestEffort` directly.
 //!
 //! ## Limits
 //!

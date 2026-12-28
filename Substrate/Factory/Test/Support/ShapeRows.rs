@@ -7,6 +7,7 @@
 
 /// The shape `(ID, Name)` rows of one compiled table.
 pub fn Fn(Table:&Table) -> Vec<(u16, String)> {
+
 	Table.Shape.iter().map(|Each| (Each.ID, Each.Name.clone())).collect()
 }
 

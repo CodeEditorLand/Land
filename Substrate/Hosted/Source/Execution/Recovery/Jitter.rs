@@ -16,6 +16,7 @@
 /// How much jitter to apply to a bounded backoff delay.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Jitter {
+
 	/// Keep the backoff delay exactly as computed.
 	None,
 
@@ -27,6 +28,7 @@ pub enum Jitter {
 }
 
 impl Jitter {
+
 	/// Every jitter mode in declaration order.
 	pub const ALL:[Self; 3] = [Self::None, Self::Equal, Self::Full];
 
@@ -45,8 +47,11 @@ impl Jitter {
 	/// caller `Seed`.
 	pub fn Apply(
 		self,
+
 		Base:std::time::Duration,
+
 		Attempt:u32,
+
 		Seed:u64,
 	) -> std::time::Duration {
 		match self {
@@ -65,6 +70,7 @@ impl Jitter {
 
 /// A deterministic fraction in `0..=10_000` from `(Seed, Attempt)`.
 fn Fraction(Seed:u64, Attempt:u32) -> u64 {
+
 	let mut Mixed =
 		Seed ^ u64::from(Attempt).wrapping_mul(0x9E37_79B9_7F4A_7C15);
 
@@ -81,6 +87,7 @@ fn Fraction(Seed:u64, Attempt:u32) -> u64 {
 
 /// Scale `Base` by a fraction in `0..=10_000` without overflow or panic.
 fn Scale(Base:std::time::Duration, Fraction:u64) -> std::time::Duration {
+
 	let Nanos = Base.as_nanos().saturating_mul(u128::from(Fraction)) / 10_000;
 
 	std::time::Duration::from_nanos(Nanos.min(u128::from(u64::MAX)) as u64)

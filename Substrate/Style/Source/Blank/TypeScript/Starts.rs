@@ -10,6 +10,7 @@
 //! - Counts one newline byte per line.
 
 pub(super) fn Fn(Lines:&[&str]) -> Vec<usize> {
+
 	let mut Starts = Vec::with_capacity(Lines.len());
 
 	let mut Offset = 0usize;

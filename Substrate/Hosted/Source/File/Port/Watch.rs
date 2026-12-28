@@ -24,6 +24,7 @@
 
 /// One watch scope attached to a file-operation root.
 pub struct Struct {
+
 	Root:PathBuf,
 
 	Recursive:bool,
@@ -34,11 +35,15 @@ pub struct Struct {
 }
 
 impl Struct {
+
 	/// Opens one filtered watch scope.
 	pub fn New(
 		Root:impl Into<PathBuf>,
+
 		Recursive:bool,
+
 		Pattern:Option<String>,
+
 		Options:Options,
 	) -> Self {
 		let Pattern = Pattern.and_then(|Text| {
@@ -95,8 +100,11 @@ impl Struct {
 	/// Submits one raw change through the scope filter.
 	pub fn Notify(
 		&mut self,
+
 		Path:&Path,
+
 		Kind:Kind,
+
 		Now:Instant,
 	) -> Submit_Outcome {
 		if !self.Accepts(Path) {

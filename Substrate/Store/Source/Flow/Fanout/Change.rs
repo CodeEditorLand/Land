@@ -4,6 +4,7 @@
 /// the keys removed.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Struct {
+
 	pub Table:String,
 
 	pub Added:Vec<String>,

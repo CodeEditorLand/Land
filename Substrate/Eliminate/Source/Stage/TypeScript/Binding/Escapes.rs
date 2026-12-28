@@ -9,6 +9,7 @@ pub(in crate::Stage::TypeScript) fn Fn<'a>(
 
 	Stop:NodeId,
 ) -> bool {
+
 	for Node in Nodes.ancestors(Start) {
 		match Node.id() == Stop {
 			true => return false,
@@ -18,11 +19,17 @@ pub(in crate::Stage::TypeScript) fn Fn<'a>(
 
 		match Node.kind() {
 			AstKind::ArrowFunctionExpression(_)
+
 			| AstKind::Function(_)
+
 			| AstKind::ForStatement(_)
+
 			| AstKind::ForInStatement(_)
+
 			| AstKind::ForOfStatement(_)
+
 			| AstKind::WhileStatement(_)
+
 			| AstKind::DoWhileStatement(_) => return true,
 
 			_ => {},

@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let One = LibraryStore::Contract::Service::Type {
 		Dependents:2,
 
@@ -64,11 +65,13 @@ fn Fn() {
 
 	assert_eq!(
 		Rows[0].Service,
+
 		"terminalService@vs/platform/terminal/common/terminal.ts"
 	);
 
 	assert_eq!(
 		Rows[1].Module,
+
 		"vs/workbench/contrib/terminal/browser/terminalView.ts"
 	);
 

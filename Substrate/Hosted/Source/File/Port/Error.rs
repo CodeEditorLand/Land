@@ -28,6 +28,7 @@
 /// One typed file-operation failure.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Enum {
+
 	/// The path does not exist.
 	Not_Found(PathBuf),
 
@@ -96,6 +97,7 @@ pub enum Enum {
 }
 
 impl Enum {
+
 	/// The stable `Hosted::ErrorTaxonomy` code for this error.
 	pub fn Code(&self) -> &'static str {
 		match self {
@@ -127,15 +129,23 @@ impl Enum {
 	pub fn Path(&self) -> Option<&Path> {
 		match self {
 			Self::Not_Found(Path)
+
 			| Self::Already_Exists(Path)
+
 			| Self::Not_A_Directory(Path)
+
 			| Self::Is_A_Directory(Path)
+
 			| Self::Permission_Denied { Path, .. }
+
 			| Self::IO { Path, .. }
+
 			| Self::Invalid_Path { Path, .. } => Some(Path.as_path()),
 
 			Self::Not_Supported { .. }
+
 			| Self::Remote { .. }
+
 			| Self::Unexpected_Response { .. } => None,
 		}
 	}
@@ -143,7 +153,9 @@ impl Enum {
 	/// Maps one OS error to the typed taxonomy.
 	pub fn From_IO(
 		Error:&std::io::Error,
+
 		Path:&Path,
+
 		Operation:Operation,
 	) -> Self {
 		match Error.kind() {
@@ -175,7 +187,9 @@ impl Enum {
 
 					Description:format!(
 						"Operation '{}' failed: {}",
+
 						Operation.As_Str(),
+
 						Error
 					),
 				}
@@ -185,6 +199,7 @@ impl Enum {
 }
 
 impl std::fmt::Display for Enum {
+
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		match self {
 			Self::Not_Found(Path) => {
@@ -194,8 +209,11 @@ impl std::fmt::Display for Enum {
 			Self::Permission_Denied { Path, Reason } => {
 				write!(
 					Formatter,
+
 					"Permission denied for operation on '{}': {}",
+
 					Path.display(),
+
 					Reason
 				)
 			},
@@ -211,7 +229,9 @@ impl std::fmt::Display for Enum {
 			Self::Is_A_Directory(Path) => {
 				write!(
 					Formatter,
+
 					"Path is a directory (expected a file): {}",
+
 					Path.display()
 				)
 			},
@@ -219,8 +239,11 @@ impl std::fmt::Display for Enum {
 			Self::IO { Path, Description } => {
 				write!(
 					Formatter,
+
 					"FileSystem I/O error for '{}': {}",
+
 					Path.display(),
+
 					Description
 				)
 			},
@@ -228,8 +251,11 @@ impl std::fmt::Display for Enum {
 			Self::Invalid_Path { Path, Reason } => {
 				write!(
 					Formatter,
+
 					"Invalid path '{}': {}",
+
 					Path.display(),
+
 					Reason
 				)
 			},
@@ -237,8 +263,11 @@ impl std::fmt::Display for Enum {
 			Self::Not_Supported { Operation, Reason } => {
 				write!(
 					Formatter,
+
 					"Operation '{}' is not supported: {}",
+
 					Operation.As_Str(),
+
 					Reason
 				)
 			},
@@ -246,8 +275,11 @@ impl std::fmt::Display for Enum {
 			Self::Remote { Operation, Description } => {
 				write!(
 					Formatter,
+
 					"Remote operation '{}' failed: {}",
+
 					Operation.As_Str(),
+
 					Description
 				)
 			},
@@ -255,8 +287,11 @@ impl std::fmt::Display for Enum {
 			Self::Unexpected_Response { Operation, Expected } => {
 				write!(
 					Formatter,
+
 					"Operation '{}' returned an unexpected response; expected {}",
+
 					Operation.As_Str(),
+
 					Expected
 				)
 			},

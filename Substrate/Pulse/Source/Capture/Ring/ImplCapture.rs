@@ -9,6 +9,7 @@
 //! - Delegates to `Ring::Struct::Push`.
 
 impl super::super::Trait::Trait for super::Struct {
+
 	fn Record(&mut self, Word:Word, Field:&[&str]) { self.Push(Word, Field); }
 }
 

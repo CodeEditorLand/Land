@@ -19,13 +19,17 @@
 
 /// Classifies one event row into its process kind.
 pub fn Fn(Port:&str, Flow:&str) -> &'static str {
+
 	if Port.starts_with("ExtHostRPC/") {
 		return "RPC";
 	}
 
 	if Port.starts_with("Node/child_process/")
+
 		|| Flow.contains("child_process")
+
 		|| Flow.contains("child/")
+
 	{
 		return "Child";
 	}
@@ -39,15 +43,21 @@ pub fn Fn(Port:&str, Flow:&str) -> &'static str {
 	}
 
 	if Port.starts_with("CDP/")
+
 		|| Port.starts_with("Shock/")
+
 		|| Flow.contains("cdp/")
+
 	{
 		return "CDP";
 	}
 
 	if Flow.starts_with("ui/")
+
 		|| Port.starts_with("VSCodeAPI/window/")
+
 		|| Port.contains("webview")
+
 	{
 		return "Renderer";
 	}

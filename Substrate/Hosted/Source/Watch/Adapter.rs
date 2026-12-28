@@ -23,12 +23,14 @@
 use std::time::Instant;
 
 use super::{Event, Session, Submit_Outcome, Tick_Outcome};
+
 use crate::Debounce::{Arm, Dispose_Outcome, Options};
 
 /// Event-driven callback adapter over one `Session`.
 pub struct Adapter<Deliver>
 where
 	Deliver: FnMut(Event), {
+
 	/// The debounced, skip-filtered session.
 	Session:Session,
 
@@ -42,7 +44,9 @@ where
 impl<Deliver> Adapter<Deliver>
 where
 	Deliver: FnMut(Event),
+
 {
+
 	/// Builds an adapter with an open session.
 	pub fn New(Options:Options, Deliver:Deliver) -> Self {
 		Self { Session:Session::New(Options), Deliver, Delivered:0 }

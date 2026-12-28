@@ -27,6 +27,7 @@ pub mod Strict;
 /// Returns an error message when the number of digits is odd or a digit is
 /// not hexadecimal.
 pub fn Fn(Content:&str) -> Result<Vec<u8>, String> {
+
 	let Digits:Vec<char> = Content
 		.chars()
 		.filter(|Character| !Character.is_whitespace())

@@ -2,6 +2,7 @@
 
 /// A pure value provider: supplies named values to a material or assembly.
 pub trait Trait {
+
 	/// Provide one named value, when present.
 	fn Provide(&self, Key:&str) -> Option<String>;
 }

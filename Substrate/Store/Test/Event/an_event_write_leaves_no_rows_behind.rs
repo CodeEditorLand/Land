@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("event");
 
 	Write(&At, true).expect("write event");
@@ -16,6 +17,7 @@ fn Fn() {
 		})
 		.expect("read probe")
 		.is_empty(),
+
 		"event rows are cleared at commit"
 	);
 
@@ -25,6 +27,7 @@ fn Fn() {
 use std::path::PathBuf;
 
 use redb::TableDefinition;
+
 use LibraryStore::Foundation::Family;
 
 use crate::Support::{

@@ -8,12 +8,16 @@
 
 #[test]
 fn Fn() {
+
 	let Imported = "const result = await import(workbenchURL);\n";
 
 	let First = Rewrite::Import_Call::Fn(
 		Imported,
+
 		"entry.js",
+
 		"workbenchURL",
+
 		"../main.js",
 	)
 	.expect("import rewritten");
@@ -24,17 +28,22 @@ fn Fn() {
 
 	assert!(
 		Parse::Diagnostics::Fn(&Parsed).is_empty(),
+
 		"rewritten import must parse: {First}"
 	);
 
 	assert!(
 		Rewrite::Import_Call::Fn(
 			&First,
+
 			"entry.js",
+
 			"workbenchURL",
+
 			"../main.js"
 		)
 		.is_err(),
+
 		"the placeholder is gone after the first rewrite"
 	);
 
@@ -51,12 +60,14 @@ fn Fn() {
 
 	assert!(
 		Parse::Diagnostics::Fn(&Parsed).is_empty(),
+
 		"rewritten module must parse: {Rewritten}"
 	);
 
 	assert!(
 		Rewrite::Module::Source::Fn(&Rewritten, "entry.js", "./a.js", "./b.js")
 			.is_err(),
+
 		"the old module source is gone after the first rewrite"
 	);
 
@@ -72,9 +83,11 @@ fn Fn() {
 
 	assert!(
 		Parse::Diagnostics::Fn(&Parsed).is_empty(),
+
 		"rewritten call argument must parse: {Argument}"
 	);
 }
 
 use oxc_allocator::Allocator;
+
 use Syntactic::TypeScript::{Parse, Rewrite};

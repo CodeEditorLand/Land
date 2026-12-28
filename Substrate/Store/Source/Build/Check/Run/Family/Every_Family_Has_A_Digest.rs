@@ -12,6 +12,7 @@
 
 /// Every non-empty family records its table digest.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every non-empty family records its canonical digest in Metadata.
@@ -26,14 +27,18 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		match crate::Foundation::Family::Stored_Digest::Fn(Store, Key)
 			.unwrap_or(None)
+
 		{
 			Some(Stored) if Stored == Actual => {},
 
 			Some(Stored) => {
 				Out.push(One(
 					"Every_Family_Has_A_Digest",
+
 					Family.Name,
+
 					"Error",
+
 					&format!(
 						"stored digest {Stored} differs from table digest \
 						 {Actual}"
@@ -44,8 +49,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			None => {
 				Out.push(One(
 					"Every_Family_Has_A_Digest",
+
 					Family.Name,
+
 					"Error",
+
 					"family has rows but records no Metadata/<Family>/digest",
 				))
 			},

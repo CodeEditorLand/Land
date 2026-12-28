@@ -10,6 +10,7 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
+
 	if Arguments.len() < 2 {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
@@ -20,6 +21,7 @@ pub fn Fn(Arguments:&[String]) {
 		Ok(Count) => {
 			let Terminals = match crate::Lifecycle::Terminal::Write(
 				Store,
+
 				&crate::Lifecycle::Terminal::Defaults(),
 			) {
 				Ok(Written) => Written,
@@ -33,6 +35,7 @@ pub fn Fn(Arguments:&[String]) {
 
 			let Connections = match crate::Flow::Connection::Write(
 				Store,
+
 				&crate::Flow::Connection::Defaults(),
 			) {
 				Ok(Written) => Written,
@@ -48,9 +51,13 @@ pub fn Fn(Arguments:&[String]) {
 			// instead of silently leaving the derived tables incomplete.
 			for Derive in [
 				"Connection::Derive",
+
 				"View::Derive",
+
 				"Column::Derive",
+
 				"Index::Derive",
+
 				"Listener::Derive",
 			] {
 				if let Err(Why) = crate::Flow::Reducer::Run(Store, Derive) {

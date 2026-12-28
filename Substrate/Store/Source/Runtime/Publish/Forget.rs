@@ -6,6 +6,7 @@
 /// no longer exists, and leaving it would make `Poll` verify a path that is
 /// gone.
 pub fn Fn(Store:&Path, Element:&str, Kind:&str) -> Result<bool, String> {
+
 	if !Store.is_file() {
 		return Ok(false);
 	}

@@ -7,6 +7,7 @@
 /// `A` reads a moved value. A literal, a bare path or a reference to one may
 /// move because the binding itself already owns or borrows what it reads.
 pub fn Fn(E:&Expr) -> bool {
+
 	match E {
 		Expr::Lit(_) | Expr::Path(_) => true,
 

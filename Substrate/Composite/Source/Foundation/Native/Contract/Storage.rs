@@ -2,6 +2,7 @@
 
 /// Storage supplied by the host.
 pub trait Trait {
+
 	/// Read one path.
 	fn Read(&self, Path:&str) -> Result<Vec<u8>, String>;
 

@@ -9,6 +9,7 @@
 //! - `dropped_bytes` is cumulative and is not reset by `clear`.
 
 impl super::ByteRing {
+
 	/// Remove every retained byte.
 	pub fn clear(&mut self) { self.bytes.clear(); }
 }

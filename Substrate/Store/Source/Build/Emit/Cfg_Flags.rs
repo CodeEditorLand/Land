@@ -5,6 +5,7 @@ pub fn Fn(
 
 	Capabilities:&[crate::Contract::Capability::Type],
 ) -> String {
+
 	let mut Declared = Compositional::Cfg::Cfg::Struct::New();
 
 	let mut Provided = Compositional::Cfg::Cfg::Struct::New();
@@ -22,6 +23,7 @@ pub fn Fn(
 
 		if crate::Contract::Composition::Provides_Capability::Fn(
 			Composition,
+
 			Capability,
 		) {
 			Provided.Flag(&Name);

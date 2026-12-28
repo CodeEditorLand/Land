@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Full_Mode = Key_Mode::Full;
 
 	let Summary_Mode = Key_Mode::Summary;
@@ -28,6 +29,7 @@ fn Fn() {
 use std::path::Path;
 
 use redb::TableHandle;
+
 use Tabular::Record::Descriptor::{
 	Key_Mode::Enum as Key_Mode,
 	Struct as Descriptor,

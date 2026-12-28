@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut A = Assembly::New("Core");
 
 	assert!(A.Is_Empty());

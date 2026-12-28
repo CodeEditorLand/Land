@@ -17,6 +17,7 @@
 /// How the container resolves a service: the derivation behind the key.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Resolution {
+
 	/// The mechanism that registers and resolves services (named by the
 	/// producer).
 	pub Mechanism:String,

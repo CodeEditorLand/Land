@@ -9,6 +9,7 @@
 //! - The capacity never changes after construction.
 
 impl<T> super::Ring<T> {
+
 	/// Return the fixed maximum number of retained values.
 	pub fn capacity(&self) -> usize { self.capacity }
 }

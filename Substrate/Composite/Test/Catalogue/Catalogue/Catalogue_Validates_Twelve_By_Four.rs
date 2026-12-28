@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	Catalogue::Validate::Fn().expect("catalogue validates");
 
 	assert_eq!(Catalogue::Lookup::Count::Fn(), 48);
@@ -13,6 +14,7 @@ fn Fn() {
 			.iter()
 			.collect::<bbtree::unsync::BBTreeSet<_>>()
 			.len(),
+
 		48
 	);
 
@@ -28,11 +30,13 @@ fn Fn() {
 		for (Index, Address) in Addresses.iter().enumerate() {
 			assert!(
 				Catalogue::Lookup::Has::Fn(Address),
+
 				"address `{Address}` resolves"
 			);
 
 			assert_eq!(
 				Catalogue::Lookup::Address::Fn(Division, Operations[Index]),
+
 				Some(Address.clone())
 			);
 		}

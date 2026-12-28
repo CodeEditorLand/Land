@@ -39,10 +39,12 @@ pub fn Fn(
 
 	Options:&Options::Struct,
 ) -> Result::Type<Option<String>> {
+
 	match crate::Contract::Language::Of::Fn(std::path::Path::new(FilePath)) {
 		Some(crate::Contract::Language::Enum::Rust) => {
 			Stamp::Fn(
 				FilePath,
+
 				crate::Transform::Apply::Preserve::Fn(Source, Options),
 			)
 		},

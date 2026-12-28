@@ -21,13 +21,16 @@ pub fn Fn(
 
 	Replacement:&str,
 ) -> Result<String, Fault> {
+
 	let Replacement = Emit::Expression::Fn(Replacement).map_err(Fault::Emit)?;
 
 	let Callee = Callee.to_string();
 
 	crate::TypeScript::Rewrite::Fn::Fn(
 		Source,
+
 		FilePath,
+
 		move |Program, Edits| {
 			let mut Collector =
 				Collector { Callee:Callee.clone(), Index, Spans:Vec::new() };
@@ -37,6 +40,7 @@ pub fn Fn(
 			if Collector.Spans.is_empty() {
 				return Err(Fault::Missing(format!(
 					"call `{}` argument {}",
+
 					Collector.Callee, Collector.Index
 				)));
 			}
@@ -52,6 +56,7 @@ pub fn Fn(
 
 /// The argument spans one walk found.
 struct Collector {
+
 	Callee:String,
 
 	Index:usize,
@@ -60,6 +65,7 @@ struct Collector {
 }
 
 impl<'a> Visit<'a> for Collector {
+
 	fn visit_call_expression(&mut self, It:&CallExpression<'a>) {
 		let Name = match &It.callee {
 			Expression::Identifier(Each) => Some(Each.name.as_str()),
@@ -82,6 +88,7 @@ impl<'a> Visit<'a> for Collector {
 }
 
 use oxc_ast::ast::{CallExpression, Expression};
+
 use oxc_span::{GetSpan, Span};
 
 use crate::TypeScript::{

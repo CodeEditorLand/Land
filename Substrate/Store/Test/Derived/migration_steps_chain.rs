@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	// A downgrade is refused.
 	let Problem = Migration::Steps::Fn(Kind::Enum::DecisionPolicy, 2, 1)
 		.expect_err("downgrade refused");
@@ -103,16 +104,19 @@ fn Fn() {
 
 				Value:Value::Enum::Text(String::from("commands")),
 			},
+
 			Column::Type {
 				Name:String::from("Identifier"),
 
 				Value:Value::Enum::Text(String::from("Sample")),
 			},
+
 			Column::Type {
 				Name:String::from("Member"),
 
 				Value:Value::Enum::Text(String::from("Sample")),
 			},
+
 			Column::Type {
 				Name:String::from("Ordinal"),
 
@@ -130,6 +134,7 @@ fn Fn() {
 	assert_eq!(
 		Migration::Stored::Fn(&Store, Kind::Enum::IdentifierVocabulary)
 			.expect("stored"),
+
 		Some(Kind::Enum::IdentifierVocabulary.Version())
 	);
 
@@ -149,6 +154,7 @@ fn Fn() {
 	assert_eq!(
 		Migration::Stored::Fn(&Absent, Kind::Enum::IdentifierVocabulary)
 			.expect("absent"),
+
 		None
 	);
 

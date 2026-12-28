@@ -18,6 +18,7 @@
 /// Escaping context for substituted placeholder values.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
+
 	/// Insert the value unchanged.
 	Raw,
 

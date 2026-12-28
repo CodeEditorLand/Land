@@ -10,6 +10,7 @@
 //! - Consumes the container.
 
 impl<T> Enum<T> {
+
 	/// Consume the container and return its value.
 	pub fn Take(self) -> Option<T> {
 		match self {

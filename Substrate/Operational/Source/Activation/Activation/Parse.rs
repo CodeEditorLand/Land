@@ -11,6 +11,7 @@
 //!   activation.
 
 impl super::Struct {
+
 	/// Parse an activation from its single-line text form.
 	pub fn Parse(Text:&str) -> Option<Self> {
 		let mut Parts = Text.split(':');

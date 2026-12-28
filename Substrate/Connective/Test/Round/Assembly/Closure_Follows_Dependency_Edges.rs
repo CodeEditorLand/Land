@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Assembly = Node::Assembly("Maintain".to_string());
 
 	let First = Node::Material("Build".to_string());
@@ -12,9 +13,12 @@ fn Fn() {
 
 	let Graph = Connective_Type::Fold(
 		vec![Assembly.clone(), First.clone(), Second.clone(), Detached.clone()],
+
 		vec![
 			Connection::New(Assembly.clone(), Edge::Uses, First.clone()),
+
 			Connection::New(First.clone(), Edge::Requires, Second.clone()),
+
 			Connection::New(Second.clone(), Edge::Evidences, Detached.clone()),
 		],
 	)
@@ -47,9 +51,12 @@ fn Fn() {
 
 	let Other = Connective_Type::Fold(
 		vec![Detached.clone(), Node::Material("Extra".to_string())],
+
 		vec![Connection::New(
 			Detached.clone(),
+
 			Edge::Evidences,
+
 			Node::Material("Extra".to_string()),
 		)],
 	)
@@ -79,6 +86,7 @@ use Compositional::Graph::{
 		Port_Kind::Enum as Port_Kind,
 	},
 };
+
 use Operational::Activation::{
 	Activation,
 	Cue,

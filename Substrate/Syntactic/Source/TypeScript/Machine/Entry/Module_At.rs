@@ -7,12 +7,14 @@
 ///
 /// Returns the first declaration, parse or tsrs type-check reason.
 pub fn Fn(Module:&Model::Module::Struct, At:&Path) -> Result<String, String> {
+
 	Machine::Module_At(Module, At)
 }
 
 use std::{collections::BTreeSet, path::Path};
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -38,7 +40,9 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
+
 use oxc_codegen::Codegen;
+
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

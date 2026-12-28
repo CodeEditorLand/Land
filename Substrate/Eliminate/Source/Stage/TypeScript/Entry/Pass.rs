@@ -8,6 +8,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	Options:&Options::Struct,
 ) -> crate::Contract::Result::Type<Option<String>> {
+
 	let Language = super::LanguageOf::Fn(FilePath)?;
 
 	let Allocator = Allocator::default();
@@ -84,8 +85,11 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		let Reference = Scoping.get_reference(References[0]);
 
 		match Reference.is_read()
+
 			&& !Reference.is_write()
+
 			&& !Reference.is_type()
+
 		{
 			true => {},
 
@@ -114,6 +118,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 		match GrandNode.kind() {
 			AstKind::ExportNamedDeclaration(_)
+
 			| AstKind::ExportDefaultDeclaration(_) => {
 				continue;
 			},
@@ -137,6 +142,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		match Hazards.Writes.iter().chain(Hazards.Bindings.iter()).any(
 			|(Name, Span)| {
 				Free.iter().any(|Each| Each == Name)
+
 					&& Span.start >= DeclSpan.end
 					&& Span.end <= RefSpan.start
 			},
@@ -189,9 +195,13 @@ pub(in crate::Stage::TypeScript) fn Fn(
 					.unwrap_or("");
 
 				match Head.contains("//")
+
 					|| Head.contains("/*")
+
 					|| Tail.contains("//")
+
 					|| Tail.contains("/*")
+
 				{
 					true => continue,
 
@@ -224,6 +234,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 				let ContainerID = Nodes.parent_id(DeclParent.id());
 
 				let Some(Spans) = Statements::Fn(&Nodes.kind(ContainerID))
+
 				else {
 					continue;
 				};
@@ -232,18 +243,21 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 				let Some(DeclIndex) =
 					Spans.iter().position(|Each| *Each == DeclSpan)
+
 				else {
 					continue;
 				};
 
 				let Some(UseSpan) =
 					EnclosingStatement::Fn(Nodes, RefNodeID, ContainerID)
+
 				else {
 					continue;
 				};
 
 				let Some(UseIndex) =
 					Spans.iter().position(|Each| *Each == UseSpan)
+
 				else {
 					continue;
 				};
@@ -289,6 +303,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 				let TypeText = match Source
 					.get(TypeSpan.start as usize..TypeSpan.end as usize)
+
 				{
 					Some(Text) => Text,
 

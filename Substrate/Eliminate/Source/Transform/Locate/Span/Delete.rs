@@ -4,6 +4,7 @@
 /// line when only whitespace surrounds it, otherwise the statement and any
 /// spaces that follow it.
 pub fn Fn(Start:usize, End:usize, Source:&str) -> (usize, usize) {
+
 	let Bytes = Source.as_bytes();
 
 	let mut LineStart = Start;
@@ -26,6 +27,7 @@ pub fn Fn(Start:usize, End:usize, Source:&str) -> (usize, usize) {
 		true => {
 			(
 				LineStart,
+
 				match LineEnd < Bytes.len() && Bytes[LineEnd] == b'\n' {
 					true => LineEnd + 1,
 

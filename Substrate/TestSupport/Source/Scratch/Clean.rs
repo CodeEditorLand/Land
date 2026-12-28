@@ -11,6 +11,7 @@
 
 /// Remove a scratch directory or file, ignoring an absent path.
 pub fn Fn(At:&Path) {
+
 	match At.is_dir() {
 		true => {
 			let _ = std::fs::remove_dir_all(At);

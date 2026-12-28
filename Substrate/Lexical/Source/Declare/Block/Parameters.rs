@@ -4,6 +4,7 @@
 pub(in crate::Declare::Block) fn Fn(
 	Pieces:&[Piece],
 ) -> Result<Vec<String>, String> {
+
 	let mut Cursor = Cursor::Struct::New(Pieces);
 
 	let mut Output = Vec::new();
@@ -17,6 +18,7 @@ pub(in crate::Declare::Block) fn Fn(
 			Some(Piece::Leaf(Leaf)) => {
 				return Err(format!(
 					"expected a parameter name, got `{}`",
+
 					Leaf.Text
 				));
 			},

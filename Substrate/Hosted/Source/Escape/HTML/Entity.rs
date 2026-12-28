@@ -29,6 +29,7 @@ pub const Apostrophe:&str = "&#39;";
 
 /// The HTML entity for one character, or `None` when it needs no escaping.
 pub fn Fn(Character:char) -> Option<&'static str> {
+
 	match Character {
 		'&' => Some(Ampersand),
 

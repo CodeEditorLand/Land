@@ -4,6 +4,7 @@
 
 #[test]
 fn MtimeChainIntoStructField() {
+
 	crate::Support::TransformSupport::AssertUnchanged::Fn(
 		r#"fn stat(data: &[u64]) -> Report {
             let MTime = data

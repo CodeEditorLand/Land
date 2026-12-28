@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(Flag(" TRUE "), Some(true));
 
 	assert_eq!(Flag("0"), Some(false));

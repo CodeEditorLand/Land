@@ -6,6 +6,7 @@
 
 /// Whether the value is 64 lowercase ASCII hex digits.
 pub fn Fn(Value:&str) -> bool {
+
 	Value.len() == 64
 		&& Value
 			.chars()

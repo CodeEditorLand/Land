@@ -19,6 +19,7 @@
 /// One derived-knowledge table.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Enum {
+
 	/// RPC ownership and decision policy rows.
 	DecisionPolicy,
 
@@ -69,6 +70,7 @@ pub enum Enum {
 }
 
 impl Enum {
+
 	/// The kind's stable table label.
 	pub fn Name(&self) -> &'static str {
 		match self {
@@ -168,19 +170,32 @@ impl Enum {
 
 /// Every derived kind, in stable table order.
 pub fn All() -> [Enum; 13] {
+
 	[
 		Enum::DecisionPolicy,
+
 		Enum::StateAuthority,
+
 		Enum::CrossLanguage,
+
 		Enum::MainThreadProtocol,
+
 		Enum::ConfigurationModel,
+
 		Enum::FeatureGraph,
+
 		Enum::KnowledgeDCEPlan,
+
 		Enum::KnowledgeDCEState,
+
 		Enum::ContributionGraphReport,
+
 		Enum::ProvenanceLedger,
+
 		Enum::IdentifierVocabulary,
+
 		Enum::ContributionRegistry,
+
 		Enum::ImplementationState,
 	]
 }

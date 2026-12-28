@@ -33,12 +33,14 @@ use ::Reactor::Job::{
 	RecordKind,
 	RejectReason,
 };
+
 use tokio::sync::oneshot;
 
 use super::Job_Support::{next, runtime, start};
 
 #[test]
 fn Refuses_Distinct_Key_At_Permit_Bound_But_Coalesces_Same_Key() {
+
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
@@ -97,6 +99,7 @@ fn Refuses_Distinct_Key_At_Permit_Bound_But_Coalesces_Same_Key() {
 
 		assert_eq!(
 			next(&mut events).await,
+
 			Event::Coalesced { key:"alpha", op:first_op }
 		);
 
@@ -119,6 +122,7 @@ fn Refuses_Distinct_Key_At_Permit_Bound_But_Coalesces_Same_Key() {
 
 		assert_eq!(
 			next(&mut events).await,
+
 			Event::Rejected { key:"beta", reason:RejectReason::Overloaded }
 		);
 
@@ -137,7 +141,9 @@ fn Refuses_Distinct_Key_At_Permit_Bound_But_Coalesces_Same_Key() {
 		assert!(view.ledger.iter().any(|row| {
 			row.kind == RecordKind::Rejected
 				&& row.key == Some("beta")
+
 				&& row.op.is_none()
+
 				&& row.generation == 0
 		}));
 
@@ -149,6 +155,7 @@ fn Refuses_Distinct_Key_At_Permit_Bound_But_Coalesces_Same_Key() {
 
 		assert_eq!(
 			next(&mut events).await,
+
 			Event::Settled {
 				key:"alpha",
 				op:first_op,
@@ -165,6 +172,7 @@ fn Refuses_Distinct_Key_At_Permit_Bound_But_Coalesces_Same_Key() {
 					async { Ok::<u32, String>(5) }
 				})
 				.await,
+
 			Ok(5)
 		);
 
@@ -189,6 +197,7 @@ fn Refuses_Distinct_Key_At_Permit_Bound_But_Coalesces_Same_Key() {
 
 #[test]
 fn Options_Normalize_Every_Bound() {
+
 	let low = Options {
 		capacity:0,
 
@@ -260,6 +269,7 @@ fn Options_Normalize_Every_Bound() {
 
 #[test]
 fn Disabling_Rejected_Rows_Keeps_The_Ledger_For_Admitted_Flights_Only() {
+
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
@@ -302,11 +312,13 @@ fn Disabling_Rejected_Rows_Keeps_The_Ledger_For_Admitted_Flights_Only() {
 					async { Ok::<u32, String>(5) }
 				})
 				.await,
+
 			Err(JobError::Overloaded)
 		);
 
 		assert_eq!(
 			next(&mut events).await,
+
 			Event::Rejected { key:"beta", reason:RejectReason::Overloaded }
 		);
 
@@ -324,6 +336,7 @@ fn Disabling_Rejected_Rows_Keeps_The_Ledger_For_Admitted_Flights_Only() {
 
 		assert_eq!(
 			view.ledger.iter().map(|row| row.kind).collect::<Vec<_>>(),
+
 			vec![RecordKind::Completed]
 		);
 
@@ -342,6 +355,7 @@ fn Disabling_Rejected_Rows_Keeps_The_Ledger_For_Admitted_Flights_Only() {
 
 #[test]
 fn Zero_Bounds_Are_Clamped_When_The_Broker_Starts() {
+
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
@@ -360,6 +374,7 @@ fn Zero_Bounds_Are_Clamped_When_The_Broker_Starts() {
 					async { Ok::<u32, String>(4) }
 				})
 				.await,
+
 			Ok(4)
 		);
 

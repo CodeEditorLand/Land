@@ -2,8 +2,10 @@
 
 /// Whether the initialiser is one of the shapes the port inlines.
 pub(in crate::Stage::TypeScript) fn Fn(E:&Expression) -> bool {
+
 	matches!(
 		E,
+
 		Expression::StringLiteral(_)
 			| Expression::NumericLiteral(_)
 			| Expression::BooleanLiteral(_)

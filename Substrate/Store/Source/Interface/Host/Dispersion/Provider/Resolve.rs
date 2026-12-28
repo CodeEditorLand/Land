@@ -9,6 +9,7 @@ pub fn Fn(
 
 	Providers:&[Type],
 ) -> Result<String, String> {
+
 	Binding::Fn(Active::Fn(Contract, Providers)?, Port)
 }
 

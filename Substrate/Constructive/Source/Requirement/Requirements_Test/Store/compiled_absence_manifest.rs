@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
 	let Knowledge = Root.join("Target/Knowledge.redb");
@@ -28,17 +29,24 @@ fn Fn() {
 
 	let (Headless_Rails, _) = Store::Flow::Rail::Reduce::Fn(
 		&Capabilities,
+
 		&Compositions,
+
 		&Routes,
+
 		&Headless.ID,
+
 		&[],
 	)
 	.expect("reduces Headless rails");
 
 	let Headless_Manifest = Store::Build::Manifest::Derive_From_Rails::Fn(
 		Headless,
+
 		&Headless_Rails,
+
 		&Capabilities,
+
 		&Routes,
 	);
 
@@ -46,13 +54,18 @@ fn Fn() {
 
 	for Token in [
 		"sky://command/execute",
+
 		"CommandRelay",
+
 		"SkyCommandRelay",
+
 		"CloseDocument",
+
 		"workbench.action.closeActiveEditor",
 	] {
 		assert!(
 			Manifest.Forbidden.iter().any(|Each| Each == Token),
+
 			"Headless manifest must forbid `{Token}`"
 		);
 	}
@@ -64,9 +77,13 @@ fn Fn() {
 
 	let (Desktop_Rails, _) = Store::Flow::Rail::Reduce::Fn(
 		&Capabilities,
+
 		&Compositions,
+
 		&Routes,
+
 		&Desktop.ID,
+
 		&[],
 	)
 	.expect("reduces Desktop rails");
@@ -74,8 +91,11 @@ fn Fn() {
 	assert!(
 		Store::Build::Manifest::Derive_From_Rails::Fn(
 			Desktop,
+
 			&Desktop_Rails,
+
 			&Capabilities,
+
 			&Routes,
 		)
 		.Included
@@ -83,6 +103,7 @@ fn Fn() {
 		.any(|Each| {
 			Each == "route:workbench.action.closeActiveEditor|CloseDocument"
 		}),
+
 		"Desktop+Sky manifest must include the closeActiveEditor route"
 	);
 
@@ -96,6 +117,7 @@ fn Fn() {
 	assert!(
 		Store::Build::Manifest::Scan_Binary::Fn(
 			&Scratch,
+
 			&Headless_Manifest.Forbidden,
 		)
 		.expect("scans")
@@ -108,6 +130,7 @@ fn Fn() {
 
 	let Hits = Store::Build::Manifest::Scan_Binary::Fn(
 		&Scratch,
+
 		&Headless_Manifest.Forbidden,
 	)
 	.expect("scans");

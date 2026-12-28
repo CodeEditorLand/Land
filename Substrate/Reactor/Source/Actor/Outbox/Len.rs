@@ -9,6 +9,7 @@
 //! - Reflects only events not yet drained.
 
 impl<E> super::Outbox<E> {
+
 	/// Return the number of collected events.
 	pub fn len(&self) -> usize { self.events.len() }
 }

@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Left = Cfg::New();
 
 	Left.Flag("alpha").Value("mode", "slow");

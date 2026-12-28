@@ -2,11 +2,16 @@
 
 #[test]
 fn Fn() {
+
 	for Each in [
 		Node::Material("Seal".to_string()),
+
 		Node::Provider("clock".to_string()),
+
 		Node::Assembly("Cache".to_string()),
+
 		Node::Cell("Build".to_string()),
+
 		Node::Route("Open".to_string()),
 	] {
 		assert_eq!(Node::Parse(&Each.Key()), Some(Each.clone()));
@@ -16,7 +21,9 @@ fn Fn() {
 
 	let Connection = Connection::New(
 		Node::Assembly("Cache".to_string()),
+
 		Edge::Uses,
+
 		Node::Material("Seal".to_string()),
 	);
 
@@ -44,6 +51,7 @@ use Compositional::Graph::{
 		Port_Kind::Enum as Port_Kind,
 	},
 };
+
 use Operational::Activation::{
 	Activation,
 	Cue,

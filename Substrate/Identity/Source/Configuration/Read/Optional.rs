@@ -16,5 +16,6 @@ pub(super) fn Fn(
 
 	Name:&str,
 ) -> Option<String> {
+
 	Stated.iter().find(|Each| Each.0 == Name).and_then(|Each| Each.1.clone())
 }

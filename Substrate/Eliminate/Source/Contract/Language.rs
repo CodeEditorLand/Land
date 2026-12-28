@@ -23,6 +23,7 @@
 /// The source kinds the inliner understands.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
+
 	/// Rust source.
 	Rust,
 

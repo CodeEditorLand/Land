@@ -58,6 +58,7 @@ pub fn Fn(
 
 	Stage:&dyn Stage::Trait,
 ) -> Result<Outcome::Struct, String> {
+
 	Effect.Validate()?;
 
 	let Name = Effect.Text().to_string();
@@ -94,6 +95,7 @@ pub fn Fn(
 						Ok(Meta) => Meta.is_file(),
 
 						Err(Cause)
+
 							if Cause.kind() == std::io::ErrorKind::NotFound =>
 						{
 							false
@@ -132,6 +134,7 @@ pub fn Fn(
 
 				crate::Workflow::Receipt::Write_With(
 					Store,
+
 					&[crate::Workflow::Receipt::Type {
 						Element:Produced_By.clone(),
 
@@ -147,7 +150,9 @@ pub fn Fn(
 
 						Verdict:String::from("recorded"),
 					}],
+
 					"generation:record",
+
 					"receipts",
 				)?;
 			}

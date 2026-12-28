@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Store = crate::Support::Shared::Scratch::Fn("derived-repair");
 
 	let Valid = Row::Type {
@@ -15,6 +16,7 @@ fn Fn() {
 
 				Value:Value::Enum::Text(String::from("Sample")),
 			},
+
 			Column::Type {
 				Name:String::from("Fields"),
 
@@ -38,8 +40,11 @@ fn Fn() {
 		{
 			let Metadata:redb::TableDefinition<
 				'static,
+
 				&'static str,
+
 				&'static [u8],
+
 			> = redb::TableDefinition::new("Metadata");
 
 			let mut Table = Write.open_table(Metadata).expect("opens");
@@ -64,6 +69,7 @@ fn Fn() {
 			.expect("audits")
 			.iter()
 			.any(|Each| Each.contains("without")),
+
 		"audit reports rows without metadata"
 	);
 
@@ -75,6 +81,7 @@ fn Fn() {
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::Enum::CrossLanguage).expect("reads"),
+
 		vec![Valid]
 	);
 
@@ -89,8 +96,11 @@ fn Fn() {
 		{
 			let Metadata:redb::TableDefinition<
 				'static,
+
 				&'static str,
+
 				&'static [u8],
+
 			> = redb::TableDefinition::new("Metadata");
 
 			let mut Table = Write.open_table(Metadata).expect("opens");
@@ -98,6 +108,7 @@ fn Fn() {
 			Table
 				.insert(
 					"Metadata/derived/RetiredKind",
+
 					b"{\"Schema\":\"Land.Derived.RetiredKind/1\"}".as_slice(),
 				)
 				.expect("writes");
@@ -105,6 +116,7 @@ fn Fn() {
 			Table
 				.insert(
 					"Metadata/derived/RetiredKind/digest",
+
 					b"\"00\"".as_slice(),
 				)
 				.expect("writes");

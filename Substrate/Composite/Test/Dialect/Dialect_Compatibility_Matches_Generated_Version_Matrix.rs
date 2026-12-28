@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Versions = ["0.1", "0.2", "0.1.0", "0.1.1", "1.0"];
 
 	for Consumer in Versions {
@@ -10,10 +11,14 @@ fn Fn() {
 				Dialect::New("rest.assembly", Consumer, &["capability"])
 					.Compatible_With(&Dialect::New(
 						"rest.assembly",
+
 						Provider,
+
 						&["capability"]
 					)),
+
 				Expected(Consumer, Provider),
+
 				"`{Consumer}` vs `{Provider}`"
 			);
 		}

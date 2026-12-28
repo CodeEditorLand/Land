@@ -9,6 +9,7 @@
 //! - A zero-capacity ring is always empty.
 
 impl<T> super::Ring<T> {
+
 	/// Report whether the ring retains no values.
 	pub fn is_empty(&self) -> bool { self.entries.is_empty() }
 }

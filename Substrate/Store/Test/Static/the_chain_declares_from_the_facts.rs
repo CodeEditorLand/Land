@@ -6,12 +6,14 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("chain");
 
 	let Store = Fixture.Store();
 
 	LibraryStore::Workflow::Port::Write(
 		&Store,
+
 		&LibraryStore::Workflow::Port::Defaults(),
 	)
 	.expect("writes ports");
@@ -27,24 +29,28 @@ fn Fn() {
 
 	LibraryStore::Contract::Capability::Write(
 		&Store,
+
 		&LibraryStore::Contract::Capability::Defaults(),
 	)
 	.expect("writes capabilities");
 
 	LibraryStore::Contract::Composition::Write(
 		&Store,
+
 		&LibraryStore::Contract::Composition::Defaults(),
 	)
 	.expect("writes compositions");
 
 	LibraryStore::Contract::Selection::Write(
 		&Store,
+
 		&LibraryStore::Contract::Selection::Defaults(),
 	)
 	.expect("writes selections");
 
 	LibraryStore::Contract::Route::Write(
 		&Store,
+
 		&LibraryStore::Contract::Route::Defaults(),
 	)
 	.expect("writes routes");
@@ -77,9 +83,13 @@ fn Fn() {
 
 	let (Rails, _) = LibraryStore::Flow::Rail::Reduce::Fn(
 		&Capabilities,
+
 		&Compositions,
+
 		&Routes,
+
 		&Active.Composition,
+
 		&[],
 	)
 	.expect("reduces rails");
@@ -88,14 +98,19 @@ fn Fn() {
 		Rails.iter().any(|Each| {
 			Each.ID == "Capability/DocumentService" && Each.State == "On"
 		}),
+
 		"the active composition provides DocumentService"
 	);
 
 	let (Headless_Rails, _) = LibraryStore::Flow::Rail::Reduce::Fn(
 		&Capabilities,
+
 		&Compositions,
+
 		&Routes,
+
 		"Headless",
+
 		&[],
 	)
 	.expect("reduces Headless rails");
@@ -105,18 +120,23 @@ fn Fn() {
 			.iter()
 			.find(|Each| Each.ID == "Headless")
 			.expect("Headless is declared"),
+
 		&Headless_Rails,
+
 		&Capabilities,
+
 		&Routes,
 	);
 
 	assert!(
 		Manifest.Included.iter().any(|Each| Each == "cap:DocumentService"),
+
 		"Headless includes DocumentService through the files tree root"
 	);
 
 	assert!(
 		Manifest.Forbidden.iter().any(|Each| Each == "cap:CommandRelay"),
+
 		"Headless forbids CommandRelay"
 	);
 
@@ -128,6 +148,7 @@ fn Fn() {
 			Subscriptions
 				.iter()
 				.any(|Each| Each.Consumer == "Cfg" && Each.Detail == Flag),
+
 			"missing Cfg subscription for `{Flag}`"
 		);
 	}

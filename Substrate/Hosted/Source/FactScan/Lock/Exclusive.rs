@@ -17,10 +17,12 @@
 
 /// One held exclusive lock; removes its file on drop.
 pub struct Guard {
+
 	Path:PathBuf,
 }
 
 impl Drop for Guard {
+
 	fn drop(&mut self) { let _ = std::fs::remove_file(&self.Path); }
 }
 
@@ -37,6 +39,7 @@ pub fn Fn(
 
 	Clock:&dyn Clock,
 ) -> Result<Guard, String> {
+
 	if let Some(Parent) = Path.parent() {
 		if !Parent.as_os_str().is_empty() {
 			std::fs::create_dir_all(Parent).map_err(|Why| {
@@ -51,6 +54,7 @@ pub fn Fn(
 		if Cancel.is_some_and(|Flag| Flag.load(Ordering::Relaxed)) {
 			return Err(format!(
 				"cache lock wait cancelled for {}",
+
 				Path.display()
 			));
 		}
@@ -59,8 +63,11 @@ pub fn Fn(
 			Ok(mut File) => {
 				let _ = writeln!(
 					File,
+
 					"pid={} at={}",
+
 					std::process::id(),
+
 					Clock.Wall_Seconds()
 				);
 
@@ -78,6 +85,7 @@ pub fn Fn(
 
 				let Is_Stale = Modified_Nanos.is_some_and(|Modified| {
 					Clock.Wall_Nanos().saturating_sub(Modified)
+
 						> Stale.as_nanos()
 				});
 
@@ -90,6 +98,7 @@ pub fn Fn(
 				if Clock.Expired(Deadline) {
 					return Err(format!(
 						"cache lock {} is held by another run",
+
 						Path.display()
 					));
 				}

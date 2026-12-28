@@ -8,6 +8,7 @@
 
 #[test]
 fn Fn() {
+
 	assert!(Hosted::Stdio::Stdout::Fn(format_args!("hosted stdio stdout\n")));
 
 	assert!(Hosted::Stdio::Stderr::Fn(format_args!("hosted stdio stderr\n")));

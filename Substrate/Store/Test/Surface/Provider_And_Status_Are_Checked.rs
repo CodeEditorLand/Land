@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Each = Row();
 
 	Each.Provider = String::from("Magic");
@@ -20,6 +21,7 @@ fn Fn() {
 
 	assert!(
 		Surface::Validate(Path::new(""), &Each).is_ok(),
+
 		"a Derived surface may not know its provider yet"
 	);
 
@@ -27,6 +29,7 @@ fn Fn() {
 
 	assert!(
 		Surface::Validate(Path::new(""), &Each).is_err(),
+
 		"a Declared surface must name a provider"
 	);
 
@@ -38,6 +41,7 @@ fn Fn() {
 
 	assert!(
 		Surface::Validate(Path::new(""), &Each).is_ok(),
+
 		"a Hole may have no provider yet"
 	);
 

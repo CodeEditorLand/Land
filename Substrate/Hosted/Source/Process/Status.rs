@@ -15,6 +15,7 @@
 /// Settlement class of one process run.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Status {
+
 	/// The child ended on its own.
 	Exited,
 

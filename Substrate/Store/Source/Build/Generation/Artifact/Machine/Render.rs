@@ -1,6 +1,7 @@
 //! # LibraryStore::Build::Generation::Artifact::Machine::Render
 
 impl<K:Kind_Trait> Struct<K> {
+
 	/// Render the text and enter `Rendered`.
 	///
 	/// # Errors
@@ -30,4 +31,5 @@ impl<K:Kind_Trait> Struct<K> {
 }
 
 use super::{super::Kind::Trait as Kind_Trait, *};
+
 use crate::Build::Generation::Effect;

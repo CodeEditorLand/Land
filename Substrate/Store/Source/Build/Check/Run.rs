@@ -34,6 +34,7 @@ pub mod Sources;
 /// Evaluate the built-in checks against the store and replace the diagnostics
 /// table when the findings changed.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	Out.extend(Family::Schema_Migration_Safe::Fn(Store)?);

@@ -3,6 +3,7 @@
 /// The names a function body reads but does not declare: the names whose
 /// resolution must stay the same when the body moves to the call site.
 pub(in crate::Stage::TypeScript) fn Fn(Body:&FunctionBody) -> Vec<String> {
+
 	struct Collector {
 		/// Names referenced in the body, in visit order.
 		Names:Vec<String>,

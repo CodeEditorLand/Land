@@ -6,6 +6,7 @@
 /// ASCII tags (every in-tree tag) are uppercased into a stack buffer, so an
 /// enabled log line does not allocate a temporary uppercase tag.
 pub fn Fn(Tag:&str, Message:&str) {
+
 	if !IsEnabled(Tag) {
 		return;
 	}

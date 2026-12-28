@@ -11,6 +11,7 @@
 
 /// Every `Declare!` block in one source string, in source order.
 pub fn Fn(Source:&str) -> Result<Vec<super::Struct>, String> {
+
 	let Stream =
 		Source.parse::<Stream>().map_err(|Why| format!("lex error: {Why}"))?;
 

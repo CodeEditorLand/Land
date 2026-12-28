@@ -16,6 +16,7 @@
 /// One committed transaction's fan-out: its sequence, tables, views, hooks.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Step {
+
 	pub Seq:u64,
 
 	pub Reducer:String,

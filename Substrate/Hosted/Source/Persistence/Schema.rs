@@ -3,6 +3,7 @@
 /// Shape accepted for a version 0 legacy payload.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Legacy {
+
 	/// Bare JSON object map: each key is one entry.
 	Map,
 
@@ -16,6 +17,7 @@ pub enum Legacy {
 /// Kind of one declared entry value.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Field_Kind {
+
 	/// Any JSON value.
 	Any,
 
@@ -38,6 +40,7 @@ pub enum Field_Kind {
 /// One fixed entry field declared by a schema.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Field {
+
 	/// Entry key.
 	pub Name:&'static str,
 
@@ -50,6 +53,7 @@ pub struct Field {
 
 /// One typed persisted-domain schema.
 pub struct Schema {
+
 	/// Domain schema identifier written to the record envelope.
 	pub Identifier:&'static str,
 

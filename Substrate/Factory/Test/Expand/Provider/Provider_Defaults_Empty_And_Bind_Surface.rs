@@ -8,6 +8,7 @@
 
 #[test]
 fn Fn() {
+
 	let Default = Defaults;
 
 	assert!(matches!(Default.Resolve("anything"), Ok(None)));
@@ -26,8 +27,11 @@ fn Fn() {
 
 	let Out = Factory::Expand::WithProvider::Fn(
 		r#"fn f() -> bool { T!(Bind("enabled")) }"#,
+
 		&[],
+
 		"probe.rs",
+
 		&Flags,
 	)
 	.expect("provider bind expands");
@@ -38,8 +42,11 @@ fn Fn() {
 
 	let Why = Factory::Expand::WithProvider::Fn(
 		r#"fn f() -> bool { T!(Bind("absent")) }"#,
+
 		&[],
+
 		"probe.rs",
+
 		&Flags,
 	)
 	.expect_err("unknown key must refuse");
@@ -52,8 +59,11 @@ fn Fn() {
 
 	let Why = Factory::Expand::WithProvider::Fn(
 		r#"fn f() -> bool { T!(Bind("boom")) }"#,
+
 		&[],
+
 		"probe.rs",
+
 		&Flags,
 	)
 	.expect_err("provider error must surface");
@@ -64,8 +74,11 @@ fn Fn() {
 
 	let Why = Factory::Expand::WithProvider::Fn(
 		r#"fn f() -> bool { T!(Bind(enabled)) }"#,
+
 		&[],
+
 		"probe.rs",
+
 		&Flags,
 	)
 	.expect_err("malformed bind must refuse");

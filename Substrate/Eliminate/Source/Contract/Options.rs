@@ -22,6 +22,7 @@
 /// The rules of one inlining pass.
 #[derive(Debug, Clone)]
 pub struct Struct {
+
 	/// The largest AST node count an initialiser may have and still inline.
 	pub MaxSize:usize,
 

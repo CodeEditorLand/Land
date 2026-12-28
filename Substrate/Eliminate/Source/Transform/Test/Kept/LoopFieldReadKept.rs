@@ -4,6 +4,7 @@
 
 #[test]
 fn LoopFieldReadKept() {
+
 	AssertUnchanged(
 		r#"fn f() {
 			let X = A.b;

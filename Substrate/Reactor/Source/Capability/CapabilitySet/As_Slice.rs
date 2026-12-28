@@ -10,6 +10,7 @@
 //! - The slice borrows the set; it is valid until the set is mutated.
 
 impl super::CapabilitySet {
+
 	/// Borrow the available capability ids in ascending order.
 	pub fn as_slice(&self) -> &[super::super::Capability] { &self.ids }
 }

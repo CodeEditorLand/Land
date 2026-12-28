@@ -30,6 +30,7 @@ static Registry_Stores:OnceLock<Mutex<HashMap<PathBuf, Weak<Inner>>>> =
 /// Result of one record load.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Loaded {
+
 	/// Migrated current-version record.
 	pub Record:Record,
 
@@ -43,6 +44,7 @@ pub struct Loaded {
 /// Result of one transactional read-modify-write.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Modified<R> {
+
 	/// Value returned by the mutation.
 	pub Value:R,
 
@@ -53,10 +55,12 @@ pub struct Modified<R> {
 /// Shared typed persistence store for one file path.
 #[derive(Clone)]
 pub struct Store {
+
 	Inner:Arc<Inner>,
 }
 
 struct Inner {
+
 	Path:PathBuf,
 
 	Options:Options,
@@ -77,18 +81,21 @@ struct Inner {
 }
 
 struct Pending {
+
 	Generation:u64,
 
 	Source:Source,
 }
 
 enum Source {
+
 	Ready(BTreeMap<String, Value>),
 
 	Deferred(Box<dyn FnOnce() -> BTreeMap<String, Value> + Send>),
 }
 
 impl Pending {
+
 	fn Resolve(self) -> (u64, BTreeMap<String, Value>) {
 		let Entries = match self.Source {
 			Source::Ready(Entries) => Entries,
@@ -101,6 +108,7 @@ impl Pending {
 }
 
 impl Store {
+
 	/// Opens (or reuses) the store for `Path` under `Options`.
 	///
 	/// # Errors
@@ -250,7 +258,9 @@ impl Store {
 			None => {
 				Record::New(
 					&self.Inner.Options.Schema,
+
 					Entries.clone(),
+
 					crate::Time::Now_Millis::Fn(),
 				)
 			},
@@ -314,6 +324,7 @@ impl Store {
 	/// drains the pending snapshot, so a caller that holds a live map handle
 	/// persists the state at flush time rather than at queue time.
 	pub fn Queue_Lazy<F>(&self, Snapshot:F)
+
 	where
 		F: FnOnce() -> BTreeMap<String, Value> + Send + 'static, {
 		self.Enqueue(Source::Deferred(Box::new(Snapshot)));
@@ -433,6 +444,7 @@ impl Store {
 }
 
 impl Inner {
+
 	fn Load_Locked(&self) -> Result<Loaded, Error> {
 		if !self.Path.exists() {
 			return Ok(Loaded {
@@ -448,6 +460,7 @@ impl Inner {
 			Error::FileSystemIO {
 				Description:format!(
 					"read persisted record '{}': {Cause}",
+
 					self.Path.display()
 				),
 
@@ -476,6 +489,7 @@ impl Inner {
 			Err(Cause) => {
 				if matches!(
 					Cause,
+
 					Error::Serialization { .. }
 						| Error::UnsupportedFormat { .. }
 						| Error::Validation { .. }
@@ -515,7 +529,9 @@ impl Inner {
 
 		let Next = Record::New(
 			&self.Options.Schema,
+
 			Entries.clone(),
+
 			crate::Time::Now_Millis::Fn(),
 		);
 
@@ -523,6 +539,7 @@ impl Inner {
 			Error::Serialization {
 				Description:format!(
 					"encode persisted record '{}': {Cause}",
+
 					self.Path.display()
 				),
 
@@ -534,6 +551,7 @@ impl Inner {
 			Error::FileSystemIO {
 				Description:format!(
 					"write persisted record '{}': {Cause}",
+
 					self.Path.display()
 				),
 
@@ -553,9 +571,13 @@ impl Inner {
 
 			let Events = Diff(
 				&Previous,
+
 				Entries,
+
 				&self.Path,
+
 				&self.Options.Schema,
+
 				Domain.Version,
 			);
 
@@ -597,6 +619,7 @@ impl Inner {
 }
 
 fn Normalize_Path(Path:PathBuf) -> PathBuf {
+
 	if Path.as_os_str().is_empty() || Path.is_absolute() {
 		return Path;
 	}
@@ -609,6 +632,7 @@ fn Normalize_Path(Path:PathBuf) -> PathBuf {
 }
 
 fn Backup(Path:&Path, Content:&str) {
+
 	let Millis = crate::Time::Now_Millis::Fn();
 
 	let BackupPath = Path.with_extension(format!("json.corrupted.{Millis}"));
@@ -627,6 +651,7 @@ fn Diff(
 
 	Version:u32,
 ) -> Vec<Change_Event> {
+
 	let mut Events = Vec::new();
 
 	for (Key, New) in Next {
@@ -701,6 +726,7 @@ use std::{
 };
 
 use serde_json::Value;
+
 use tokio::sync::broadcast;
 
 use super::{

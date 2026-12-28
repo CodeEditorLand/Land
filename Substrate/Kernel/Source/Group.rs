@@ -41,5 +41,6 @@ pub mod Push;
 
 /// A counted group of values in insertion order.
 pub struct Struct<T> {
+
 	Item:Vec<T>,
 }

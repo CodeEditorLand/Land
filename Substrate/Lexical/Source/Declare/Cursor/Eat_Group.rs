@@ -1,6 +1,7 @@
 //! # Lexical::Declare::Cursor::Eat_Group: Eat_Group
 
 impl<'a> super::Struct<'a> {
+
 	/// Consume the next piece when it is a group, with its delimiter.
 	pub fn Eat_Group(&mut self) -> Option<&'a Group> {
 		match self.Peek()? {

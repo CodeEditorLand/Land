@@ -22,11 +22,13 @@ use crate::{
 	Capability::{Capability, Fallback},
 	Routing::Contract,
 };
+
 use super::{Mechanism, Plane, Signature};
 
 /// One typed surface row in the canonical schema plane.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Descriptor {
+
 	/// Canonical lookup id, for example `authentication.getAccounts`.
 	pub id:String,
 

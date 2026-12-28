@@ -2,6 +2,7 @@
 
 #[test]
 fn CloneKeptWhenShadowed() {
+
 	AssertUnchanged(
 		"fn f() { let X = A.clone(); let A = other; take(A); take2(A); g(X); }",
 	);

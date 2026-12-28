@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(Failing::Probe(Path::new("")).unwrap_err(), "symptom observed");
 }
 

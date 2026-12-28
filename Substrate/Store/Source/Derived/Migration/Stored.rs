@@ -13,6 +13,7 @@
 
 /// The stored schema version of one derived kind.
 pub fn Fn(Store:&Path, Kind:Kind::Enum) -> Result<Option<u32>, String> {
+
 	if !Store.is_file() {
 		return Ok(None);
 	}

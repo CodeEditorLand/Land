@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	Coordinate::Parse("Land/Shared").Validate().expect("valid coordinate");
 
 	assert!(Coordinate::New(Vec::new()).Validate().is_ok());

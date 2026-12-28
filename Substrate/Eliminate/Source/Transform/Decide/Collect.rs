@@ -27,12 +27,14 @@
 
 /// Every structurally eligible `let` binding in the block.
 pub fn Fn(Block:&Block, InlineComments:bool) -> Vec<Candidate::Struct> {
+
 	let Length = Block.stmts.len();
 
 	Block
 		.stmts
 		.iter()
 		.enumerate()
+
 		// A candidate needs at least one statement after it.
 		.filter(|(Index, _)| *Index + 1 < Length)
 		.filter_map(|(Index, Statement)| {
@@ -79,8 +81,11 @@ pub fn Fn(Block:&Block, InlineComments:bool) -> Vec<Candidate::Struct> {
 					};
 
 					match Pattern.by_ref.is_some()
+
 						|| Pattern.mutability.is_some()
+
 						|| Pattern.subpat.is_some()
+
 					{
 						true => return None,
 
@@ -108,6 +113,7 @@ pub fn Fn(Block:&Block, InlineComments:bool) -> Vec<Candidate::Struct> {
 					}
 
 					match !Item.generics.params.is_empty()
+
 						|| Item.ident == "Eliminated"
 					{
 						true => return None,
@@ -117,7 +123,9 @@ pub fn Fn(Block:&Block, InlineComments:bool) -> Vec<Candidate::Struct> {
 
 					(
 						Item.ident.to_string(),
+
 						(*Item.expr).clone(),
+
 						Some((*Item.ty).clone()),
 					)
 				},
@@ -281,9 +289,11 @@ mod Tests {
 
 					_ => panic!(),
 				},
+
 				true
 			)
 			.len(),
+
 			1
 		);
 	}

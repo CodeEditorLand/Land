@@ -3,6 +3,7 @@
 //! inside a row table's pattern.
 
 pub fn Fn(Tokens:&[Token], Marked:&[bool]) -> Vec<(String, usize)> {
+
 	let mut Arms = Vec::new();
 
 	for i in 0..Tokens.len() {
@@ -26,6 +27,7 @@ pub fn Fn(Tokens:&[Token], Marked:&[bool]) -> Vec<(String, usize)> {
 		let mut j = i + 1;
 
 		while j + 1 < Tokens.len()
+
 			&& Tokens[j].Kind == Kind::Punct
 			&& Tokens[j].Text == "|"
 			&& Tokens[j + 1].Kind == Kind::Str

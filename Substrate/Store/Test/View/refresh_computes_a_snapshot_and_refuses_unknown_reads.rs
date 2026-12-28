@@ -7,17 +7,23 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("refresh");
 
 	View::Write(
 		&At,
+
 		&[
 			Row(
 				"Store/HostEntries",
+
 				"Store",
+
 				&["Host_Entry"],
+
 				"HostEntries.md",
 			),
+
 			Row("Store/Bogus", "Store", &["NotATable"], "Bogus.md"),
 		],
 	)

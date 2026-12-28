@@ -3,6 +3,7 @@
 /// The feature spelling of a capability name (`CommandRelay` ->
 /// `command_relay`).
 pub fn Fn(Name:&str) -> String {
+
 	let mut Out = String::with_capacity(Name.len() + 4);
 
 	for (Index, Character) in Name.chars().enumerate() {

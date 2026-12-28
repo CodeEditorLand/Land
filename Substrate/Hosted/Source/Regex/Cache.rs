@@ -31,6 +31,7 @@ pub const Capacity:usize = 256;
 
 /// Bounded least-recently-used cache state.
 struct State {
+
 	Entries:HashMap<String, Arc<regex::Regex>>,
 
 	Order:VecDeque<String>,
@@ -43,6 +44,7 @@ static Shared:LazyLock<Mutex<State>> = LazyLock::new(|| {
 
 /// Returns the cached compiled expression, compiling it on a miss.
 pub fn Fn(Pattern:&str) -> Result<Arc<regex::Regex>, String> {
+
 	{
 		let mut State =
 			Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn);
@@ -50,6 +52,7 @@ pub fn Fn(Pattern:&str) -> Result<Arc<regex::Regex>, String> {
 		if let Some(Existing) = State.Entries.get(Pattern).cloned() {
 			if let Some(Position) =
 				State.Order.iter().position(|Each| Each == Pattern)
+
 			{
 				if let Some(Touched) = State.Order.remove(Position) {
 					State.Order.push_back(Touched);
@@ -89,11 +92,13 @@ pub fn Fn(Pattern:&str) -> Result<Arc<regex::Regex>, String> {
 
 /// Number of compiled patterns currently cached.
 pub fn Len() -> usize {
+
 	Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn).Entries.len()
 }
 
 /// Empties the shared cache.
 pub fn Clear() {
+
 	let mut State = Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn);
 
 	State.Entries.clear();

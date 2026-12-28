@@ -6,23 +6,30 @@
 
 #[test]
 fn Fn() {
+
 	let Rows = vec![
 		Row("Document", "Clean", "Edit", "Dirty", "Change"),
+
 		Row("Document", "Dirty", "Save", "Clean", "Storage"),
+
 		Row("Window", "Clean", "Edit", "Visible", "Window"),
 	];
 
 	assert_eq!(
 		Machine::Advance::Fn(&Rows, "Document", "Clean", "Edit")
 			.expect("the Document transition fires"),
+
 		"Dirty",
+
 		"the Window row with the same from/event is ignored"
 	);
 
 	assert_eq!(
 		Machine::Advance::Fn(&Rows, "Window", "Clean", "Edit")
 			.expect("the Window transition fires"),
+
 		"Visible",
+
 		"the Document row does not leak into Window"
 	);
 
@@ -33,6 +40,7 @@ fn Fn() {
 		Fault.contains("Window")
 			&& Fault.contains("Dirty")
 			&& Fault.contains("Save"),
+
 		"a Document row does not fire for Window: {Fault}"
 	);
 }

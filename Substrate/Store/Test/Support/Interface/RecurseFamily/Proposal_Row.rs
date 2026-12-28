@@ -6,14 +6,22 @@
 
 /// One valid proposal row.
 pub fn Fn() -> Proposal::Type {
+
 	let Record = Composite::Structure::Proposal::Proposal::Struct::New(
 		"proposal.test",
+
 		"Test proposal",
+
 		"Test intent",
+
 		"Test",
+
 		vec![],
+
 		vec![],
+
 		vec![],
+
 		vec![],
 	)
 	.expect("proposal");

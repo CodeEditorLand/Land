@@ -1205,6 +1205,7 @@ mod Test {
 				.iter()
 				.filter(|Each| Each.Kind == Kind::StaleOutput)
 				.count(),
+
 			1
 		);
 
@@ -1354,6 +1355,7 @@ mod Test {
 			Drifted_Fresh
 				.iter()
 				.any(|Each| Each.Kind == Kind::CertificateDrift),
+
 			"{Drifted_Fresh:?}"
 		);
 
@@ -1364,6 +1366,7 @@ mod Test {
 
 		assert!(
 			Drifted.iter().any(|Each| Each.Kind == Kind::CertificateProblem),
+
 			"{Drifted:?}"
 		);
 

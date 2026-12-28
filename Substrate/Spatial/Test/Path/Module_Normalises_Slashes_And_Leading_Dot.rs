@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(Module("a\\b\\c.rs"), "a/b/c.rs");
 
 	assert_eq!(Module("./a/b.rs"), "a/b.rs");

@@ -10,6 +10,7 @@
 //! - Cumulative across the ring's lifetime; `clear` does not reset it.
 
 impl super::ByteRing {
+
 	/// Return the cumulative number of dropped bytes.
 	pub fn dropped_bytes(&self) -> u64 { self.dropped }
 }

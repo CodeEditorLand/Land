@@ -2,6 +2,7 @@
 
 #[test]
 fn CloneKeptWhenBaseConsumed() {
+
 	AssertUnchanged("fn f() { let X = A.clone(); let _ = A.unwrap(); g(X); }");
 }
 

@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Capabilities = Capabilities();
 
 	let Compositions = Compositions();
@@ -32,16 +33,19 @@ fn Fn() {
 
 	assert!(
 		Flags.contains("cargo:rustc-check-cfg=cfg(land_cap_command_relay)"),
+
 		"{Flags}"
 	);
 
 	assert!(
 		Flags.contains("cargo:rustc-cfg=land_cap_command_relay"),
+
 		"{Flags}"
 	);
 
 	assert!(
 		!Flags.contains("cargo:rustc-cfg=land_cap_window"),
+
 		"the Off capability emits no cfg: {Flags}"
 	);
 
@@ -50,8 +54,10 @@ fn Fn() {
 
 	assert_eq!(
 		Text,
+
 		Emit::Route_Registration_For::Fn(&Rails, &Routes, &Capabilities)
 			.expect("renders routes again"),
+
 		"the emitter is deterministic"
 	);
 

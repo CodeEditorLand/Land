@@ -1,6 +1,7 @@
 //! # Composite::Material::Material::New: Material::New
 
 impl Material {
+
 	/// Build one material.
 	pub fn New(
 		Name:&str,
@@ -28,4 +29,5 @@ impl Material {
 }
 
 use super::Struct as Material;
+
 use crate::Vocabulary::Catalogue::Division::Enum as Division;

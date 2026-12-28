@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Store = crate::Support::Shared::Scratch::Fn("derived-schema-validate");
 
 	let Valid = Row::Type {
@@ -15,6 +16,7 @@ fn Fn() {
 
 				Value:Value::Enum::Text(String::from("Sample")),
 			},
+
 			Column::Type {
 				Name:String::from("Fields"),
 
@@ -31,6 +33,7 @@ fn Fn() {
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::Enum::CrossLanguage).expect("reads"),
+
 		vec![Valid.clone()]
 	);
 
@@ -64,11 +67,13 @@ fn Fn() {
 
 	assert_eq!(
 		Metadata.get("Schema").and_then(|Each| Each.as_str()),
+
 		Some(Expected_Schema.as_str())
 	);
 
 	assert_eq!(
 		Metadata.get("DigestAlgorithm").and_then(|Each| Each.as_str()),
+
 		Some("Land.Derived.Digest/1")
 	);
 
@@ -79,6 +84,7 @@ fn Fn() {
 			.get("Digest")
 			.and_then(|Each| Each.as_str())
 			.map(|Each| Each.len()),
+
 		Some(64)
 	);
 
@@ -112,6 +118,7 @@ fn Fn() {
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::Enum::CrossLanguage).expect("reads"),
+
 		vec![Valid]
 	);
 

@@ -13,6 +13,7 @@ use std::path::{Component, Path, PathBuf};
 
 /// Lexically remove `.` and `..` components without touching the filesystem.
 pub fn Fn(At:&Path) -> PathBuf {
+
 	let mut Out = PathBuf::new();
 
 	for Component in At.components() {

@@ -7,6 +7,7 @@
 /// `vs/base/<x>`, `vs/editor/<x>`, `vs/code`, `vs/sessions`. A `<x>Contrib`
 /// segment folds into `<x>` so one feature's contributions share a tree.
 pub fn Fn(Module:&str) -> Option<(String, String, String)> {
+
 	let Parts:Vec<&str> = Module.split('/').collect();
 
 	if Parts.len() < 3 || Parts[0] != "vs" {
@@ -20,19 +21,25 @@ pub fn Fn(Module:&str) -> Option<(String, String, String)> {
 
 				Some((
 					Raw.trim_end_matches("Contrib").to_string(),
+
 					format!("vs/workbench/contrib/{Raw}"),
+
 					String::from("Sky"),
 				))
 			} else if Parts.len() >= 4 && Parts[2] == "services" {
 				Some((
 					Parts[3].to_string(),
+
 					format!("vs/workbench/services/{}", Parts[3]),
+
 					String::from("Sky"),
 				))
 			} else if Parts[2] == "api" {
 				Some((
 					String::from("api"),
+
 					String::from("vs/workbench/api"),
+
 					String::from("Rest"),
 				))
 			} else {
@@ -44,7 +51,9 @@ pub fn Fn(Module:&str) -> Option<(String, String, String)> {
 			if Parts.len() >= 3 {
 				Some((
 					Parts[2].to_string(),
+
 					format!("vs/platform/{}", Parts[2]),
+
 					String::from("Wind"),
 				))
 			} else {
@@ -56,7 +65,9 @@ pub fn Fn(Module:&str) -> Option<(String, String, String)> {
 			if Parts.len() >= 3 {
 				Some((
 					format!("base-{}", Parts[2]),
+
 					format!("vs/base/{}", Parts[2]),
+
 					String::from("Unknown"),
 				))
 			} else {
@@ -68,7 +79,9 @@ pub fn Fn(Module:&str) -> Option<(String, String, String)> {
 			if Parts.len() >= 3 {
 				Some((
 					format!("editor-{}", Parts[2]),
+
 					format!("vs/editor/{}", Parts[2]),
+
 					String::from("Unknown"),
 				))
 			} else {
@@ -79,7 +92,9 @@ pub fn Fn(Module:&str) -> Option<(String, String, String)> {
 		"code" => {
 			Some((
 				String::from("code"),
+
 				String::from("vs/code"),
+
 				String::from("Mountain"),
 			))
 		},
@@ -87,7 +102,9 @@ pub fn Fn(Module:&str) -> Option<(String, String, String)> {
 		"sessions" => {
 			Some((
 				String::from("sessions"),
+
 				String::from("vs/sessions"),
+
 				String::from("Sky"),
 			))
 		},

@@ -3,6 +3,7 @@
 /// The canonical digest of one family's stored table (empty when the family
 /// has no rows or no such family exists).
 pub fn Fn(Store:&Path, Name:&str) -> Result<String, String> {
+
 	let Families = All::Fn();
 
 	let One =

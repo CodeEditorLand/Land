@@ -17,6 +17,7 @@
 pub struct ChildID(u64);
 
 impl ChildID {
+
 	/// Build a child id from its raw counter value.
 	pub(super) const fn new(value:u64) -> Self { Self(value) }
 
@@ -25,6 +26,7 @@ impl ChildID {
 }
 
 impl std::fmt::Display for ChildID {
+
 	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		write!(formatter, "{}", self.0)
 	}

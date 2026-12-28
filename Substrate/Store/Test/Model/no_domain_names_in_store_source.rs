@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("Source");
 
 	let mut Bad:Vec<String> = Vec::new();
@@ -23,7 +24,9 @@ fn Fn() {
 			}
 
 			if Line.contains("createDecorator")
+
 				|| Line.contains("registerChannel")
+
 			{
 				Bad.push(format!("{}:{}", Path.display(), Index + 1));
 			}

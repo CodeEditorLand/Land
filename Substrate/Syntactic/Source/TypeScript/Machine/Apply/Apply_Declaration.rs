@@ -8,6 +8,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 	Allocator:&'a Allocator,
 ) -> Result<(), String> {
+
 	for Each in &mut Program.body {
 		match Each {
 			Statement::VariableDeclaration(Decl) => {
@@ -29,7 +30,9 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 						if Decl.id.name.as_str() == Declaration.Name.as_str() {
 							Apply_Type_Alias(
 								&mut **Decl,
+
 								Declaration,
+
 								Allocator,
 							)?;
 
@@ -67,6 +70,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 	Err(format!(
 		"TypeScript machine: rendered module has no declaration `{}`",
+
 		Declaration.Name
 	))
 }
@@ -74,6 +78,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 use std::{collections::BTreeSet, path::Path};
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -99,7 +104,9 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
+
 use oxc_codegen::Codegen;
+
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

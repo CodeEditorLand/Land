@@ -2,23 +2,28 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		Build_Reference("file", "", "/a b", "q=1", "frag"),
+
 		"file:///a b?q=1#frag"
 	);
 
 	assert_eq!(
 		Build_Reference("untitled", "", "Untitled-1", "", ""),
+
 		"untitled:Untitled-1"
 	);
 
 	assert_eq!(
 		Build_Reference("https", "example.test", "/x", "", ""),
+
 		"https://example.test/x"
 	);
 
 	assert_eq!(
 		Build_Reference("vscode-remote", "ssh-remote+host", "/srv", "", ""),
+
 		"vscode-remote://ssh-remote+host/srv"
 	);
 }

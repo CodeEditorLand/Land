@@ -9,6 +9,7 @@
 
 #[test]
 fn Fn() {
+
 	let Source = "const message = payload;\n\
 		const literal = \"payload\";\n\
 		function f() {\n\
@@ -25,12 +26,15 @@ fn Fn() {
 
 	assert!(
 		!Bound.contains("=payload") && !Bound.contains("= payload"),
+
 		"placeholder was bound: {Bound}"
 	);
 
 	assert_eq!(
 		Bound.matches("payload").count(),
+
 		1,
+
 		"only the string literal keeps the placeholder text: {Bound}"
 	);
 
@@ -42,19 +46,23 @@ fn Fn() {
 
 	assert!(
 		Parse::Diagnostics::Fn(&Parsed).is_empty(),
+
 		"bound output must parse: {Bound}"
 	);
 
 	assert!(
 		Bind::Fn(Source, &serde_json::json!(["payload"])).is_err(),
+
 		"a non-object binding map is refused"
 	);
 
 	assert!(
 		Bind::Fn("const = ;\n", &serde_json::json!({})).is_err(),
+
 		"an unparsable script is refused"
 	);
 }
 
 use oxc_allocator::Allocator;
+
 use Syntactic::TypeScript::{Bind, Parse};

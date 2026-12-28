@@ -10,6 +10,7 @@
 //! - Runs `Change` only for a full value.
 
 impl<T> Enum<T> {
+
 	/// Map a full value; keep an empty container empty.
 	pub fn Map<U>(self, Change:impl FnOnce(T) -> U) -> Enum<U> {
 		match self {

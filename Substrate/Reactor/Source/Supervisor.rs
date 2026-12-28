@@ -104,6 +104,7 @@ pub mod Wait_All;
 use std::{future::Future, pin::Pin};
 
 use bbtree::unsync::BBTreeMap;
+
 use tokio::task::{AbortHandle, Id, JoinSet};
 
 /// A boxed child factory that can be invoked again after a panic.
@@ -111,10 +112,12 @@ pub(super) type Factory<T> = Box<
 	dyn FnMut() -> Pin<Box<dyn Future<Output = T> + Send + 'static>>
 		+ Send
 		+ 'static,
+
 >;
 
 /// Bookkeeping for one tracked child, keyed by its current Tokio task id.
 pub(super) struct ChildRecord<T> {
+
 	/// Supervisor-local child id.
 	pub(super) id:ChildID,
 
@@ -130,6 +133,7 @@ pub(super) struct ChildRecord<T> {
 
 /// A structured owner of child tasks on the current Tokio runtime.
 pub struct Supervisor<T> {
+
 	/// Live and finished-but-unjoined child tasks.
 	pub(super) tasks:JoinSet<T>,
 
@@ -147,6 +151,7 @@ pub struct Supervisor<T> {
 }
 
 impl<T> Supervisor<T> {
+
 	/// Track one child under its current task id and supervisor-local id.
 	pub(super) fn track(
 		&mut self,
@@ -182,6 +187,7 @@ impl<T> Supervisor<T> {
 }
 
 impl<T> std::fmt::Debug for Supervisor<T> {
+
 	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter
 			.debug_struct("Supervisor")

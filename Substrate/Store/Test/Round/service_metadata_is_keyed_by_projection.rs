@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("metadata");
 
 	let Row = LibraryStore::Contract::Service::Type {
@@ -42,10 +43,15 @@ fn Fn() {
 
 	LibraryStore::Contract::Service::Write_With::Fn(
 		&Fixture.Store(),
+
 		&[Row.clone()],
+
 		1,
+
 		0,
+
 		"test",
+
 		"services",
 	)
 	.expect("writes services");
@@ -76,10 +82,15 @@ fn Fn() {
 	// projection.
 	LibraryStore::Contract::Service::Write_With::Fn(
 		&Fixture.Store(),
+
 		&[Row],
+
 		1,
+
 		0,
+
 		"test",
+
 		"services",
 	)
 	.expect("rewrites services");
@@ -101,6 +112,7 @@ fn Fn() {
 		.expect("reads")
 		.expect("other projection's metadata survives")
 		.value(),
+
 		br#"{"Schema":"Other/0"}"#
 	);
 
@@ -108,6 +120,7 @@ fn Fn() {
 		At.get(Tabular::Storage::Table::Metadata_For::Fn("services").as_str())
 			.expect("reads")
 			.is_some(),
+
 		"the service projection's metadata is keyed by its projection"
 	);
 }

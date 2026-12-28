@@ -7,10 +7,12 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("transition-derive");
 
 	StateFamily::Write(
 		&At,
+
 		&[Family("DocumentState", "vs/doc.ts", &["Clean", "Dirty"])],
 	)
 	.expect("write state family");
@@ -28,6 +30,7 @@ fn Fn() {
 
 	assert_eq!(
 		Rows.iter().map(|Each| Each.From.as_str()).collect::<Vec<_>>(),
+
 		vec!["Clean", "Dirty"]
 	);
 

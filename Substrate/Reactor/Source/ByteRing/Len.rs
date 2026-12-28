@@ -9,6 +9,7 @@
 //! - Never exceeds `capacity()`.
 
 impl super::ByteRing {
+
 	/// Return the number of retained bytes.
 	pub fn len(&self) -> usize { self.bytes.len() }
 }

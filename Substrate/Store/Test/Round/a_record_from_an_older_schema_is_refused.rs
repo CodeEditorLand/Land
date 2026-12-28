@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("schema");
 
 	// Write an older-major `/1` record by hand (`/0` was the byte-fold
@@ -40,6 +41,7 @@ fn Fn() {
 
 	assert!(
 		Fault.contains("Land.Knowledge.Artefact/1"),
+
 		"the refusal must name the schema it found, got: {Fault}"
 	);
 }

@@ -3,6 +3,7 @@
 /// The FPGA-like unit: identity, ports, attributes, body and emitted bitstream.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
+
 	/// Stable identity (usually an ARRT path or a manifest name).
 	pub ID:String,
 

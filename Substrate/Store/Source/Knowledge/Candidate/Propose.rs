@@ -17,6 +17,7 @@ pub fn Fn(
 
 	Gate:&str,
 ) -> Result<Type, String> {
+
 	let One = Type {
 		Evidence:Evidence.to_vec(),
 

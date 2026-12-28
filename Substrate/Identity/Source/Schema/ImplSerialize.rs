@@ -9,6 +9,7 @@
 //! - A number, never a string or object.
 
 impl Serialize for super::Type {
+
 	fn serialize<Each:Serializer>(
 		&self,
 

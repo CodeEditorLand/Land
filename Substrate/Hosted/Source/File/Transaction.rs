@@ -69,6 +69,7 @@ pub const Marker:&str = ".land-transaction-";
 /// Options controlling durability, journal placement and fault injection.
 #[derive(Clone, Debug, Default)]
 pub struct Options {
+
 	/// Fsync staged temporaries, journal, marker and (Unix) parent
 	/// directories.
 	pub Durable:bool,
@@ -81,6 +82,7 @@ pub struct Options {
 }
 
 impl Options {
+
 	/// Default options: not durable, default journal, no injected failure.
 	pub fn New() -> Self { Self::default() }
 
@@ -102,6 +104,7 @@ impl Options {
 /// Final state of one committed/rolled-back transaction.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum State {
+
 	/// Every changed target now holds the staged bytes.
 	Committed,
 
@@ -115,6 +118,7 @@ pub enum State {
 /// State of one staged target in the report.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Entry_State {
+
 	/// Target was replaced (or created) with the staged bytes.
 	Committed,
 
@@ -131,6 +135,7 @@ pub enum Entry_State {
 /// One target's result row.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Entry_Report {
+
 	/// Absolute target path.
 	pub Path:PathBuf,
 
@@ -144,6 +149,7 @@ pub struct Entry_Report {
 /// Structured result of `Commit` or `Rollback`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Report {
+
 	/// Transaction id used in sibling file names.
 	pub ID:String,
 
@@ -162,6 +168,7 @@ pub struct Report {
 }
 
 impl Report {
+
 	/// Number of targets replaced or created.
 	pub fn Committed(&self) -> usize {
 		self.Entries
@@ -190,6 +197,7 @@ impl Report {
 /// A failed commit/rollback with its structured report.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Failure {
+
 	/// Human-readable cause naming the failing path or operation.
 	pub Message:String,
 
@@ -198,6 +206,7 @@ pub struct Failure {
 }
 
 impl std::fmt::Display for Failure {
+
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter.write_str(&self.Message)
 	}
@@ -208,6 +217,7 @@ impl std::error::Error for Failure {}
 /// Structured result of `Recover`.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Recovery_Report {
+
 	/// Number of journals found and processed.
 	pub Journals:usize,
 
@@ -226,6 +236,7 @@ pub struct Recovery_Report {
 
 #[derive(Clone, Debug)]
 struct Pending {
+
 	Target:PathBuf,
 
 	Bytes:Vec<u8>,
@@ -233,6 +244,7 @@ struct Pending {
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 struct Journal_Entry {
+
 	Target:String,
 
 	Temp:String,
@@ -244,6 +256,7 @@ struct Journal_Entry {
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 struct Journal {
+
 	Schema:String,
 
 	ID:String,
@@ -256,6 +269,7 @@ static NEXT:AtomicU64 = AtomicU64::new(0);
 /// One queued multi-file write batch.
 #[derive(Clone, Debug)]
 pub struct Transaction {
+
 	ID:String,
 
 	Options:Options,
@@ -264,6 +278,7 @@ pub struct Transaction {
 }
 
 impl Transaction {
+
 	/// New batch with default options.
 	pub fn New() -> Self { Self::With_Options(Options::New()) }
 
@@ -271,7 +286,9 @@ impl Transaction {
 	pub fn With_Options(Options:Options) -> Self {
 		let ID = format!(
 			"{}-{}",
+
 			std::process::id(),
+
 			NEXT.fetch_add(1, Ordering::Relaxed)
 		);
 
@@ -294,6 +311,7 @@ impl Transaction {
 		if Target.file_name().is_none() {
 			return Err(format!(
 				"transaction target {} has no file name",
+
 				Target.display()
 			));
 		}
@@ -301,6 +319,7 @@ impl Transaction {
 		if self.Entries.iter().any(|Each| Each.Target == Target) {
 			return Err(format!(
 				"transaction target {} is staged more than once",
+
 				Target.display()
 			));
 		}
@@ -351,14 +370,20 @@ impl Transaction {
 						return Err(Failure {
 							Message:format!(
 								"{}: refusing to replace a symbolic link",
+
 								Each.Target.display()
 							),
 							Report:Fail_Report(
 								ID,
+
 								&mut Reports,
+
 								&Changed,
+
 								Entry_State::Failed,
+
 								None,
+
 								Vec::new(),
 							),
 						});
@@ -370,14 +395,20 @@ impl Transaction {
 						return Err(Failure {
 							Message:format!(
 								"{}: target is not a regular file",
+
 								Each.Target.display()
 							),
 							Report:Fail_Report(
 								ID,
+
 								&mut Reports,
+
 								&Changed,
+
 								Entry_State::Failed,
+
 								None,
+
 								Vec::new(),
 							),
 						});
@@ -392,14 +423,20 @@ impl Transaction {
 							return Err(Failure {
 								Message:format!(
 									"{}: {Why}",
+
 									Each.Target.display()
 								),
 								Report:Fail_Report(
 									ID.clone(),
+
 									&mut Reports,
+
 									&Changed,
+
 									Entry_State::Failed,
+
 									None,
+
 									Vec::new(),
 								),
 							});
@@ -422,10 +459,15 @@ impl Transaction {
 						Message:format!("{}: {Why}", Each.Target.display()),
 						Report:Fail_Report(
 							ID,
+
 							&mut Reports,
+
 							&Changed,
+
 							Entry_State::Failed,
+
 							None,
+
 							Vec::new(),
 						),
 					});
@@ -458,6 +500,7 @@ impl Transaction {
 
 			if let Err(Why) =
 				Stage_Temp(&Pending.Target, &Temp, &Pending.Bytes, Durable)
+
 			{
 				Staging_Failure = Some(Why);
 
@@ -483,10 +526,15 @@ impl Transaction {
 				Message,
 				Report:Fail_Report(
 					ID,
+
 					&mut Reports,
+
 					&Changed,
+
 					Entry_State::Rolled_Back,
+
 					None,
+
 					Vec::new(),
 				),
 			});
@@ -510,10 +558,15 @@ impl Transaction {
 							Message:Why,
 							Report:Fail_Report(
 								ID,
+
 								&mut Reports,
+
 								&Changed,
+
 								Entry_State::Rolled_Back,
+
 								None,
+
 								Vec::new(),
 							),
 						});
@@ -542,6 +595,7 @@ impl Transaction {
 		};
 
 		if let Err(Why) = Write_Journal(&Journal_Path, &Journal_Record, Durable)
+
 		{
 			Cleanup_Staged(&Staged);
 
@@ -549,10 +603,15 @@ impl Transaction {
 				Message:Why,
 				Report:Fail_Report(
 					ID,
+
 					&mut Reports,
+
 					&Changed,
+
 					Entry_State::Rolled_Back,
+
 					None,
+
 					Vec::new(),
 				),
 			});
@@ -585,6 +644,7 @@ impl Transaction {
 				if let Err(Why) = std::fs::rename(Target, Backup) {
 					Failure_Message = Some(format!(
 						"{}: move existing target to backup: {Why}",
+
 						Target.display()
 					));
 
@@ -599,6 +659,7 @@ impl Transaction {
 
 				Failure_Message = Some(format!(
 					"{}: replace target: {Why}",
+
 					Target.display()
 				));
 
@@ -625,10 +686,15 @@ impl Transaction {
 				Message,
 				Report:Fail_Report(
 					ID,
+
 					&mut Reports,
+
 					&Changed,
+
 					Entry_State::Rolled_Back,
+
 					Some(Journal_Path),
+
 					Problems,
 				),
 			});
@@ -646,14 +712,20 @@ impl Transaction {
 			return Err(Failure {
 				Message:format!(
 					"commit marker {}: {Why}",
+
 					Marker_Path.display()
 				),
 				Report:Fail_Report(
 					ID,
+
 					&mut Reports,
+
 					&Changed,
+
 					Entry_State::Rolled_Back,
+
 					Some(Journal_Path),
+
 					Problems,
 				),
 			});
@@ -669,6 +741,7 @@ impl Transaction {
 					if let Err(Why) = std::fs::remove_file(Backup) {
 						Problems.push(format!(
 							"remove backup {}: {Why}",
+
 							Backup.display()
 						));
 					}
@@ -680,6 +753,7 @@ impl Transaction {
 			if Why.kind() != std::io::ErrorKind::NotFound {
 				Problems.push(format!(
 					"remove journal {}: {Why}",
+
 					Journal_Path.display()
 				));
 			}
@@ -689,6 +763,7 @@ impl Transaction {
 			if Why.kind() != std::io::ErrorKind::NotFound {
 				Problems.push(format!(
 					"remove commit marker {}: {Why}",
+
 					Marker_Path.display()
 				));
 			}
@@ -711,10 +786,12 @@ impl Transaction {
 }
 
 impl Default for Transaction {
+
 	fn default() -> Self { Self::New() }
 }
 
 fn Cleanup_Staged(Staged:&[PathBuf]) {
+
 	for Temp in Staged {
 		let _ = std::fs::remove_file(Temp);
 	}
@@ -725,6 +802,7 @@ fn Rolled_Report(
 
 	Changed:&[usize],
 ) -> Vec<Entry_Report> {
+
 	for Index in Changed {
 		if let Some(Entry) = Reports[*Index].as_mut() {
 			Entry.State = Entry_State::Rolled_Back;
@@ -747,6 +825,7 @@ fn Fail_Report(
 
 	Problems:Vec<String>,
 ) -> Report {
+
 	for Index in Changed {
 		if let Some(Entry) = Reports[*Index].as_mut() {
 			Entry.State = State_Of_Changed;
@@ -767,6 +846,7 @@ fn Fail_Report(
 }
 
 fn Absolute(Path:&Path) -> Result<PathBuf, String> {
+
 	if Path.is_absolute() {
 		return Ok(Path.to_path_buf());
 	}
@@ -777,12 +857,14 @@ fn Absolute(Path:&Path) -> Result<PathBuf, String> {
 }
 
 fn Name_Of(Path:&Path) -> String {
+
 	Path.file_name()
 		.map(|Each| Each.to_string_lossy().into_owned())
 		.unwrap_or_else(|| String::from("file"))
 }
 
 fn Sibling_Path(Target:&Path, ID:&str, Suffix:&str) -> PathBuf {
+
 	let Name = Name_Of(Target);
 
 	let Parent = Target
@@ -794,14 +876,17 @@ fn Sibling_Path(Target:&Path, ID:&str, Suffix:&str) -> PathBuf {
 }
 
 fn Temp_Path(Target:&Path, ID:&str) -> PathBuf {
+
 	Sibling_Path(Target, ID, "tmp")
 }
 
 fn Backup_Path(Target:&Path, ID:&str) -> PathBuf {
+
 	Sibling_Path(Target, ID, "bak")
 }
 
 fn Marker_Path_Of(Journal:&Path) -> PathBuf {
+
 	let Name = Journal
 		.file_name()
 		.map(|Each| Each.to_string_lossy().into_owned())
@@ -819,7 +904,9 @@ fn Marker_Path_Of(Journal:&Path) -> PathBuf {
 
 /// Whether a file name belongs to the transaction protocol.
 pub fn Is_Leftover_Name(Name:&str) -> bool {
+
 	Name.contains(Marker)
+
 		&& (Name.ends_with(".tmp")
 			|| Name.ends_with(".bak")
 			|| Name.ends_with(".journal")
@@ -835,6 +922,7 @@ fn Stage_Temp(
 
 	Durable:bool,
 ) -> Result<(), String> {
+
 	if let Some(Parent) = Target.parent() {
 		if !Parent.as_os_str().is_empty() {
 			std::fs::create_dir_all(Parent).map_err(|Why| {
@@ -874,6 +962,7 @@ fn Write_Journal(
 
 	Durable:bool,
 ) -> Result<(), String> {
+
 	if let Some(Parent) = At.parent() {
 		if !Parent.as_os_str().is_empty() {
 			std::fs::create_dir_all(Parent).map_err(|Why| {
@@ -887,7 +976,9 @@ fn Write_Journal(
 
 	let Temp = At.with_file_name(format!(
 		".{}.{}.tmp",
+
 		Name_Of(At),
+
 		std::process::id()
 	));
 
@@ -923,6 +1014,7 @@ fn Write_Journal(
 
 				return Err(format!(
 					"journal {}: rename failed: {First}; remove failed: {Remove}",
+
 					At.display()
 				));
 			}
@@ -933,6 +1025,7 @@ fn Write_Journal(
 
 			return Err(format!(
 				"journal {}: rename failed: {First}; retry: {Second}",
+
 				At.display()
 			));
 		}
@@ -946,6 +1039,7 @@ fn Write_Journal(
 }
 
 fn Create_Marker(At:&Path, Durable:bool) -> std::io::Result<()> {
+
 	let mut File = OpenOptions::new().write(true).create_new(true).open(At)?;
 
 	File.write_all(b"committed\n")?;
@@ -965,6 +1059,7 @@ fn Create_Marker(At:&Path, Durable:bool) -> std::io::Result<()> {
 
 #[cfg(unix)]
 fn Sync_Parent(At:&Path) {
+
 	if let Some(Parent) = At.parent() {
 		if let Ok(Directory) = std::fs::File::open(Parent) {
 			let _ = Directory.sync_all();
@@ -976,6 +1071,7 @@ fn Sync_Parent(At:&Path) {
 fn Sync_Parent(_At:&Path) {}
 
 fn Rollback_Entries(Entries:&[Journal_Entry], Problems:&mut Vec<String>) {
+
 	for Entry in Entries.iter().rev() {
 		let Target = Path::new(&Entry.Target);
 
@@ -988,6 +1084,7 @@ fn Rollback_Entries(Entries:&[Journal_Entry], Problems:&mut Vec<String>) {
 				if let Err(Why) = std::fs::remove_file(Target) {
 					Problems.push(format!(
 						"rollback remove {}: {Why}",
+
 						Target.display()
 					));
 
@@ -998,7 +1095,9 @@ fn Rollback_Entries(Entries:&[Journal_Entry], Problems:&mut Vec<String>) {
 			if let Err(Why) = std::fs::rename(Backup, Target) {
 				Problems.push(format!(
 					"rollback restore {} from {}: {Why}",
+
 					Target.display(),
+
 					Backup.display()
 				));
 
@@ -1008,6 +1107,7 @@ fn Rollback_Entries(Entries:&[Journal_Entry], Problems:&mut Vec<String>) {
 			if let Err(Why) = std::fs::remove_file(Target) {
 				Problems.push(format!(
 					"rollback remove new target {}: {Why}",
+
 					Target.display()
 				));
 
@@ -1024,6 +1124,7 @@ fn Rollback_Entries(Entries:&[Journal_Entry], Problems:&mut Vec<String>) {
 /// Recover crash leftovers below `Directory`: finalize committed transactions,
 /// roll back uncommitted journals and remove orphan transaction files.
 pub fn Recover(Directory:&Path) -> Recovery_Report {
+
 	let mut Report = Recovery_Report::default();
 
 	let Root = match Absolute(Directory) {
@@ -1039,6 +1140,7 @@ pub fn Recover(Directory:&Path) -> Recovery_Report {
 	if !Root.is_dir() {
 		Report.Problems.push(format!(
 			"recover root {} is not a directory",
+
 			Root.display()
 		));
 
@@ -1112,6 +1214,7 @@ pub fn Recover(Directory:&Path) -> Recovery_Report {
 						if let Err(Why) = std::fs::remove_file(Each) {
 							Report.Problems.push(format!(
 								"finalize remove {}: {Why}",
+
 								Each.display()
 							));
 						}
@@ -1124,6 +1227,7 @@ pub fn Recover(Directory:&Path) -> Recovery_Report {
 					if let Err(Why) = std::fs::remove_file(Each) {
 						Report.Problems.push(format!(
 							"finalize remove {}: {Why}",
+
 							Each.display()
 						));
 					}
@@ -1141,6 +1245,7 @@ pub fn Recover(Directory:&Path) -> Recovery_Report {
 					if Why.kind() != std::io::ErrorKind::NotFound {
 						Report.Problems.push(format!(
 							"remove journal {}: {Why}",
+
 							Journal_Path.display()
 						));
 					}

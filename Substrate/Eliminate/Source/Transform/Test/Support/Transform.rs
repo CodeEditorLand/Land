@@ -3,6 +3,7 @@
 //! input when nothing moved.
 
 pub fn Fn(Source:&str) -> String {
+
 	crate::Transform::Apply::Run::Fn(Source, &Options::Struct::Default())
 		.expect("transform failed")
 		.unwrap_or_else(|| {

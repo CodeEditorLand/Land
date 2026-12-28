@@ -1,6 +1,7 @@
 //! # Composite::Structure::Proposal::Proposal::Parse: Proposal::Parse
 
 impl Proposal {
+
 	/// Parse one proposal from its canonical text.
 	pub fn Parse(Text:&str) -> Result<Self, String> {
 		let mut Lines = Text.lines();
@@ -77,18 +78,26 @@ impl Proposal {
 
 		Self::New(
 			ID,
+
 			Title,
+
 			&Intent,
+
 			Owner,
+
 			Dialects,
+
 			Exports,
+
 			Nodes,
+
 			Constraints,
 		)
 	}
 }
 
 use super::Struct as Proposal;
+
 use crate::{
 	Structure::Atlas::{Atlas::Struct as Atlas, Node::Struct as Node},
 	Vocabulary::{

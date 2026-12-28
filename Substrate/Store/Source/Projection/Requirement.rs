@@ -110,6 +110,7 @@ pub fn Write_With(
 
 	Projection:&str,
 ) -> Result<usize, String> {
+
 	let Count = Write(Store, Requirement)?;
 
 	let Metadata = serde_json::json!({
@@ -122,7 +123,9 @@ pub fn Write_With(
 
 	crate::Foundation::Family::Write_Metadata::Fn(
 		Store,
+
 		&Table::Metadata_For::Fn(Projection),
+
 		&Metadata,
 	)?;
 
@@ -139,6 +142,7 @@ mod Tests {
 
 	#[test]
 	fn A_Requirement_Without_Subject_Predicate_Expected_Gate_Or_Status_Is_Refused()
+
 	 {
 		let Store = Path::new("");
 
@@ -164,11 +168,17 @@ mod Tests {
 
 		for Missing in [
 			"Element",
+
 			"ID",
+
 			"Subject",
+
 			"Predicate",
+
 			"Expected",
+
 			"Gate",
+
 			"Status",
 		] {
 			let mut Each = Complete.clone();
@@ -193,6 +203,7 @@ mod Tests {
 
 			assert!(
 				Validate(Store, &Each).is_err(),
+
 				"a requirement without {Missing} must be refused"
 			);
 		}
@@ -203,6 +214,7 @@ mod Tests {
 
 		assert!(
 			Validate(Store, &Unknown).is_err(),
+
 			"a requirement with an unknown status must be refused"
 		);
 
@@ -213,6 +225,7 @@ mod Tests {
 
 			assert!(
 				Validate(Store, &Each).is_ok(),
+
 				"status {Known} is accepted"
 			);
 		}

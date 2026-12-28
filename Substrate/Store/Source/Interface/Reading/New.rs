@@ -2,6 +2,7 @@
 
 /// Build one reading row and compute its digest.
 pub fn Fn(Proposal:&str, Placement:&str, Text:&str) -> Type {
+
 	let mut Row = Type {
 		Proposal:Proposal.to_string(),
 

@@ -2,6 +2,7 @@
 
 #[test]
 fn DisplayCloneInlinedWhenOriginalNotMoved() {
+
 	AssertUnchanged(
 		r#"
 			pub async fn log_path(path: String) -> Result<(), E> {

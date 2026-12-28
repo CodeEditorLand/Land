@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Named =
 		Block_Module::Fn::Fn(&Pieces("local V atom A() = quote { x };"))
 			.expect("named local parses");
@@ -35,6 +36,7 @@ fn Fn() {
 }
 
 use proc_macro2::{Span, TokenStream};
+
 use Lexical::{
 	Declare::{
 		Block as Block_Module,

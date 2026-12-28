@@ -16,6 +16,7 @@
 /// Recursively lists files under `Dir`, keeping any of `Extensions`; an empty
 /// list keeps every file. Errors are returned rather than skipped.
 pub fn Fn(Dir:&Path, Extensions:&[&str]) -> Result<Vec<PathBuf>, String> {
+
 	let mut Out:Vec<PathBuf> = Vec::new();
 
 	for Item in walkdir::WalkDir::new(Dir) {
@@ -26,11 +27,13 @@ pub fn Fn(Dir:&Path, Extensions:&[&str]) -> Result<Vec<PathBuf>, String> {
 		}
 
 		if !Extensions.is_empty()
+
 			&& !Item
 				.path()
 				.extension()
 				.and_then(|Each| Each.to_str())
 				.is_some_and(|Each| Extensions.contains(&Each))
+
 		{
 			continue;
 		}

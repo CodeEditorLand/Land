@@ -7,6 +7,7 @@ pub(super) fn Fn<T:serde::Serialize>(
 
 	Key:impl Fn(&T) -> String,
 ) -> String {
+
 	Tabular::Storage::Row::Digest::Fn(Rows, Key).unwrap_or_default()
 }
 

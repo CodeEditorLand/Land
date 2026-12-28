@@ -10,6 +10,7 @@ pub fn Fn(
 
 	Services:&[crate::Contract::Service::Type],
 ) -> Vec<(String, String)> {
+
 	let mut Out:Vec<(String, String)> = Vec::new();
 
 	for One in Channels {
@@ -36,6 +37,7 @@ pub fn Fn(
 
 			let Pair = (
 				format!("{}@{}", One.ID, One.Module),
+
 				format!("{}@{}", Service.ID, Service.Module),
 			);
 

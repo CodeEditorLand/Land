@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Value = "land_cap_window";
 
 	assert!(Equals(Value.to_string()).Matches(Value));

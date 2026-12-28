@@ -44,11 +44,13 @@ use super::Operation_Support::{eventually, forward, next, runtime};
 
 /// An operation future that panics with the right `Result` output type.
 fn panicking_result() -> Result<u32, String> {
+
 	panic!("operation future panicked")
 }
 
 #[test]
 fn Panicking_Future_Is_Settled_And_Releases_Slot_And_Permit() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(16, 1);
 
@@ -80,6 +82,7 @@ fn Panicking_Future_Is_Settled_And_Releases_Slot_And_Permit() {
 		// The only permit is reclaimed: another operation is admitted.
 		let after = tokio::time::timeout(
 			Duration::from_secs(5),
+
 			operations.submit(async { Ok::<u32, String>(9) }),
 		)
 		.await
@@ -104,6 +107,7 @@ fn Panicking_Future_Is_Settled_And_Releases_Slot_And_Permit() {
 
 #[test]
 fn Panicking_Factory_Is_Settled_Without_Leaking_A_Slot() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(16, 1);
 
@@ -112,7 +116,9 @@ fn Panicking_Factory_Is_Settled_Without_Leaking_A_Slot() {
 				|_attempt:u32| -> std::future::Ready<Result<u32, String>> {
 					panic!("operation factory panicked")
 				},
+
 				RetryPolicy::none(),
+
 				None,
 			)
 			.await
@@ -138,6 +144,7 @@ fn Panicking_Factory_Is_Settled_Without_Leaking_A_Slot() {
 
 		let after = tokio::time::timeout(
 			Duration::from_secs(5),
+
 			operations.submit(async { Ok::<u32, String>(4) }),
 		)
 		.await
@@ -160,6 +167,7 @@ fn Panicking_Factory_Is_Settled_Without_Leaking_A_Slot() {
 
 #[test]
 fn Zero_Timeout_Never_Polls_Future() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(16, 2);
 
@@ -174,6 +182,7 @@ fn Zero_Timeout_Never_Polls_Future() {
 
 					Ok::<u32, String>(1)
 				},
+
 				Duration::ZERO,
 			)
 			.unwrap();
@@ -200,6 +209,7 @@ fn Zero_Timeout_Never_Polls_Future() {
 
 #[test]
 fn Cancellation_Signalled_Before_Zero_Timeout_Settles_Cancelled() {
+
 	let runtime = tokio::runtime::Builder::new_current_thread()
 		.enable_all()
 		.build()
@@ -219,6 +229,7 @@ fn Cancellation_Signalled_Before_Zero_Timeout_Settles_Cancelled() {
 
 					Ok::<u32, String>(1)
 				},
+
 				Duration::ZERO,
 			)
 			.unwrap();
@@ -253,8 +264,10 @@ fn Cancellation_Signalled_Before_Zero_Timeout_Settles_Cancelled() {
 
 #[test]
 fn Huge_Backoff_Is_Interruptible_By_Cancellation() {
+
 	for Policy in [
 		RetryPolicy::with_backoff(16, Duration::MAX),
+
 		RetryPolicy::with_exponential_backoff(16, Duration::MAX, Duration::MAX),
 	] {
 		runtime().block_on(async {
@@ -275,7 +288,9 @@ fn Huge_Backoff_Is_Interruptible_By_Cancellation() {
 							Err::<u32, String>("retry me".to_owned())
 						}
 					},
+
 					Policy,
+
 					None,
 				)
 				.await
@@ -309,6 +324,7 @@ fn Huge_Backoff_Is_Interruptible_By_Cancellation() {
 
 			let after = tokio::time::timeout(
 				Duration::from_secs(5),
+
 				operations.submit(async { Ok::<u32, String>(3) }),
 			)
 			.await
@@ -321,6 +337,7 @@ fn Huge_Backoff_Is_Interruptible_By_Cancellation() {
 
 			assert_eq!(
 				next(&mut events).await,
+
 				(after_key, Outcome::Completed(3))
 			);
 
@@ -333,6 +350,7 @@ fn Huge_Backoff_Is_Interruptible_By_Cancellation() {
 
 #[test]
 fn Concurrent_Submits_Respect_Permit_Bound_And_Settle_Once() {
+
 	runtime().block_on(async {
 		const TOTAL:u32 = 160;
 
@@ -430,6 +448,7 @@ fn Concurrent_Submits_Respect_Permit_Bound_And_Settle_Once() {
 
 #[test]
 fn Racing_Cancel_And_Complete_Settle_Each_Operation_Exactly_Once() {
+
 	runtime().block_on(async {
 		const TOTAL:u32 = 48;
 
@@ -485,11 +504,13 @@ fn Racing_Cancel_And_Complete_Settle_Each_Operation_Exactly_Once() {
 					.await
 					.expect("complete racer completes")
 					.unwrap(),
+
 				CompletionStatus::Delivered
 			);
 
 			assert!(
 				cancelled ^ delivered,
+
 				"exactly one of cancel/complete wins for {key:?}"
 			);
 
@@ -511,6 +532,7 @@ fn Racing_Cancel_And_Complete_Settle_Each_Operation_Exactly_Once() {
 				Some(Outcome::Cancelled) => {
 					assert_eq!(
 						handle.wait().await,
+
 						Err(OperationError::Cancelled)
 					);
 				},
@@ -563,6 +585,7 @@ fn Racing_Cancel_And_Complete_Settle_Each_Operation_Exactly_Once() {
 
 #[test]
 fn Overload_Refusals_Do_Not_Start_Futures_Or_Leak_Permits() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(64, 1);
 
@@ -612,6 +635,7 @@ fn Overload_Refusals_Do_Not_Start_Futures_Or_Leak_Permits() {
 
 		let after = tokio::time::timeout(
 			Duration::from_secs(5),
+
 			operations.submit(async { Ok::<u32, String>(2) }),
 		)
 		.await
@@ -640,12 +664,14 @@ fn Overload_Refusals_Do_Not_Start_Futures_Or_Leak_Permits() {
 
 #[test]
 fn Absurd_In_Flight_Bound_Is_Clamped_Not_A_Panic() {
+
 	runtime().block_on(async {
 		let (operations, _events, task) =
 			forward::<u32, String>(16, usize::MAX);
 
 		assert_eq!(
 			operations.max_in_flight(),
+
 			tokio::sync::Semaphore::MAX_PERMITS
 		);
 
@@ -655,6 +681,7 @@ fn Absurd_In_Flight_Bound_Is_Clamped_Not_A_Panic() {
 				.unwrap()
 				.wait()
 				.await,
+
 			Ok(1)
 		);
 

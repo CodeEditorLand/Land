@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Retired = Provider();
 
 	Retired.ID = String::from("Tauri-Old");
@@ -23,8 +24,11 @@ fn Fn() {
 
 	let Error = Host::Dispersion::Override::Resolve::Fn(
 		"Host/Contract",
+
 		"Clipboard",
+
 		&[Each],
+
 		&[Retired],
 	)
 	.expect_err("a retired provider refuses");

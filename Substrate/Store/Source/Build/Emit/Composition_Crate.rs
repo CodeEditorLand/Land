@@ -8,6 +8,7 @@ pub fn Fn(
 
 	Capabilities:&[crate::Contract::Capability::Type],
 ) -> Result<String, String> {
+
 	let List = format!("{}|{}", Active.ID, Active.Capabilities.join(","));
 
 	let Digest = Projective::File::Digest_Of::Fn(&List);
@@ -22,6 +23,7 @@ pub fn Fn(
 		.filter(|Each| {
 			Each.Compiled
 				&& !Each.Feature.is_empty()
+
 				&& crate::Contract::Composition::Provides_Capability::Fn(
 					Active, Each,
 				)

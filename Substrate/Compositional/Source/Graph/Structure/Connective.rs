@@ -4,6 +4,7 @@
 /// stable digest.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
+
 	/// Every node, sorted by canonical key.
 	pub Nodes:Vec<Node>,
 

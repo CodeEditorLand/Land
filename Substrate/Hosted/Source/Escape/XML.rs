@@ -15,6 +15,7 @@
 
 /// Escapes the five XML predefined entities in text or attribute values.
 pub fn Fn(Text:&str) -> String {
+
 	use crate::Escape::HTML::Entity;
 
 	let mut Out = String::with_capacity(Text.len());

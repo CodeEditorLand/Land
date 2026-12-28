@@ -5,23 +5,40 @@
 /// every macro invocation and assignment is treated as effectful because its
 /// expansion or place evaluation can read, borrow or move a value.
 pub(in super::super::super) fn Fn(E:&Expr) -> bool {
+
 	match E {
 		Expr::Call(_)
+
 		| Expr::Await(_)
+
 		| Expr::Index(_)
+
 		| Expr::Try(_)
+
 		| Expr::If(_)
+
 		| Expr::Match(_)
+
 		| Expr::Block(_)
+
 		| Expr::Loop(_)
+
 		| Expr::While(_)
+
 		| Expr::ForLoop(_)
+
 		| Expr::Unsafe(_)
+
 		| Expr::Assign(_)
+
 		| Expr::Return(_)
+
 		| Expr::Break(_)
+
 		| Expr::Continue(_)
+
 		| Expr::Async(_)
+
 		| Expr::Let(_) => true,
 
 		Expr::MethodCall(Call) => !PureMethod::Fn(&Call.method.to_string()),
@@ -31,6 +48,7 @@ pub(in super::super::super) fn Fn(E:&Expr) -> bool {
 		Expr::Binary(Binary) => {
 			matches!(
 				Binary.op,
+
 				syn::BinOp::AddAssign(_)
 					| syn::BinOp::SubAssign(_)
 					| syn::BinOp::MulAssign(_)

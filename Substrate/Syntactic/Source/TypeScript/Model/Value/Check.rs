@@ -1,6 +1,7 @@
 //! # Syntactic::TypeScript::Model::Value::Check: Check
 
 impl super::Enum {
+
 	/// Refuse a malformed value: a duplicate object key.
 	///
 	/// # Errors
@@ -9,9 +10,13 @@ impl super::Enum {
 	pub fn Check(&self, Path:&str) -> Result<(), String> {
 		match self {
 			Value::Object(Members)
+
 			| Value::Object_Compact(Members)
+
 			| Value::Object_Spaced(Members)
+
 			| Value::InlineObject(Members)
+
 			| Value::InlineObject_Optional(Members) => {
 				let mut Keys:BBTreeSet<&str> = BBTreeSet::new();
 
@@ -27,7 +32,9 @@ impl super::Enum {
 			},
 
 			Value::Array(Items)
+
 			| Value::Array_Inline(Items)
+
 			| Value::InlineArray(Items) => {
 				for (Index, Item) in Items.iter().enumerate() {
 					Item.Check(&format!("{Path}[{Index}]"))?;

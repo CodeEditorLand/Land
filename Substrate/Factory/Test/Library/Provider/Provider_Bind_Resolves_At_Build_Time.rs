@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Out = Factory::Expand::WithProvider::Fn(
 		r#"//! doc
 use Factory::T;
@@ -16,7 +17,9 @@ fn f() -> bool {
 }
 "#,
 		&[],
+
 		"test.rs",
+
 		&Flags,
 	)
 	.expect("expansion");

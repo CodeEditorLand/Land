@@ -18,6 +18,7 @@
 /// Stable per-object key.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Key {
+
 	/// Contract family slug, for example `status-item`.
 	pub Family:String,
 
@@ -26,6 +27,7 @@ pub struct Key {
 }
 
 impl Key {
+
 	/// Creates a key from its family slug and stable id.
 	pub fn New(Family:&str, Id:&str) -> Self {
 		Self { Family:Family.to_string(), Id:Id.to_string() }
@@ -42,9 +44,13 @@ impl Key {
 
 /// Whether a contract family slug is a non-empty lowercase kebab token.
 pub fn Family_Is_Valid(Family:&str) -> bool {
+
 	!Family.is_empty()
+
 		&& !Family.starts_with('-')
+
 		&& !Family.ends_with('-')
+
 		&& Family.bytes().all(|Byte| {
 			Byte.is_ascii_lowercase() || Byte.is_ascii_digit() || Byte == b'-'
 		})
@@ -52,10 +58,14 @@ pub fn Family_Is_Valid(Family:&str) -> bool {
 
 /// Whether an object id is non-empty printable text without path separators.
 pub fn Id_Is_Valid(Id:&str) -> bool {
+
 	!Id.is_empty()
+
 		&& Id.chars().all(|Character| {
 			!Character.is_whitespace()
+
 				&& !Character.is_control()
+
 				&& Character != '/'
 				&& Character != '\\'
 		})

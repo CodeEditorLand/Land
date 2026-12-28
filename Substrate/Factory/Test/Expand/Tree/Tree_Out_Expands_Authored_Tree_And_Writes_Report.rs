@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Root = Temp_Root("Tree");
 
 	let Authored = Root.join("Authored");
@@ -32,6 +33,7 @@ pub fn Fallback() -> i32 { T!(Or(None, 7)) }
 
 	fs::write(
 		Authored.join("Cargo.toml"),
+
 		"[package]\nname = \"Probe\"\nversion = \"0.0.0\"\n",
 	)
 	.expect("cargo");
@@ -42,6 +44,7 @@ pub fn Fallback() -> i32 { T!(Or(None, 7)) }
 
 	fs::write(
 		Authored.join("Source/Template.rs"),
+
 		r#"use Lexeme::L;
 L! {
 	local V
@@ -102,6 +105,7 @@ pub(crate) use V;
 
 	assert_eq!(
 		fs::read(Out.join("Assets/Data.txt")).expect("asset out"),
+
 		Asset_Bytes
 	);
 
@@ -122,6 +126,7 @@ pub(crate) use V;
 
 	assert_eq!(
 		Report::Manifest::Struct::Read(&Report_Path).expect("report reads"),
+
 		Summary.Manifest
 	);
 
@@ -130,9 +135,12 @@ pub(crate) use V;
 
 	assert_eq!(
 		Theres,
+
 		vec![
 			String::from("Consumer.rs"),
+
 			String::from("Library.rs"),
+
 			String::from("Source/Template.rs")
 		]
 	);
@@ -187,6 +195,7 @@ pub(crate) use V;
 
 	assert_eq!(
 		fs::read_to_string(&Report_Path).expect("report text again"),
+
 		Report_Text
 	);
 
@@ -204,6 +213,7 @@ pub(crate) use V;
 use std::fs;
 
 use Evidential::Record::Word::Enum::Enum as Word;
+
 use Factory::{Report, Tree};
 
 use crate::Support::{

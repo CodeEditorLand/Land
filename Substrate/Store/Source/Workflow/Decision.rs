@@ -61,6 +61,7 @@ Family! {
 
 /// The decisions the store records today.
 fn Defaults_Decl() -> Vec<Type> {
+
 	vec![
 		Type {
 			ID:String::from("Rest-Services-Wave"),
@@ -76,6 +77,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Gate:String::from("cargo test -p Rest --test Model"),
 		},
+
 		Type {
 			ID:String::from("Enclosing-Enums"),
 
@@ -90,6 +92,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Gate:String::from("cargo test -p Store --test State"),
 		},
+
 		Type {
 			ID:String::from("Route-OpenWalkthrough-Stub"),
 

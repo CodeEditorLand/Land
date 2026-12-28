@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Punct = Leaf::Punct("=>");
 
 	assert_eq!(Punct.Kind, Kind::Punct);
@@ -54,6 +55,7 @@ fn Fn() {
 }
 
 use proc_macro2::{Span, TokenStream, TokenTree};
+
 use Lexical::Lexeme::{
 	Piece::{
 		Convert::{

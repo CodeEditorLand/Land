@@ -1,6 +1,7 @@
 //! # Cfg::Cfg::Check: Cfg::Check
 
 impl Cfg {
+
 	/// Render the `cargo:rustc-check-cfg=cfg(...)` declarations for the set.
 	pub fn Check(&self) -> Vec<String> {
 		let Names:Vec<String> =

@@ -1,6 +1,7 @@
 //! # Eliminate::Transform::Apply::Rewrite::Substitutor::VisitMut: the replacement walk
 
 impl<'a> VisitMut for Struct<'a> {
+
 	fn visit_expr_mut(&mut self, Node:&mut Expr) {
 		match self.Substituted {
 			true => return,
@@ -19,6 +20,7 @@ impl<'a> VisitMut for Struct<'a> {
 				*Node = match self.Type.is_none()
 					&& self.InOperandPosition
 					&& Paren::Need(self.Replacement)
+
 				{
 					true => {
 						Expr::Paren(syn::ExprParen {
@@ -463,6 +465,7 @@ impl<'a> VisitMut for Struct<'a> {
 }
 
 impl<'a> Struct<'a> {
+
 	// Visit a condition in evaluation order. A `let` pattern's own binding
 	// shadows the rest of the chain, but its initialiser is still an outer
 	// read. Returns true when the target became bound in the condition.
@@ -475,6 +478,7 @@ impl<'a> Struct<'a> {
 			},
 
 			syn::Expr::Binary(Binary)
+
 				if matches!(Binary.op, syn::BinOp::And(_)) =>
 			{
 				let Bound = self.visit_condition_mut(&mut Binary.left);
@@ -504,7 +508,9 @@ impl<'a> Struct<'a> {
 }
 
 use proc_macro2::{Group, TokenStream, TokenTree};
+
 use quote::{ToTokens, quote};
+
 use syn::{
 	Expr,
 	Stmt,
@@ -515,6 +521,7 @@ use crate::Transform::{
 	Analyze::{Count, Live},
 	Decide::Paren,
 };
+
 use super::{
 	super::{IsTargetIdentifier, Typed},
 	Struct,

@@ -14,6 +14,7 @@
 /// One tool the shared toolchain resolver knows.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Tool {
+
 	/// The Cargo build driver.
 	Cargo,
 
@@ -49,18 +50,29 @@ pub enum Tool {
 }
 
 impl Tool {
+
 	/// Every tool in authored order.
 	pub const ALL:&[Tool] = &[
 		Tool::Cargo,
+
 		Tool::Rustc,
+
 		Tool::Rustdoc,
+
 		Tool::Node,
+
 		Tool::Npm,
+
 		Tool::Pnpm,
+
 		Tool::Linker,
+
 		Tool::Protoc,
+
 		Tool::TauriCLI,
+
 		Tool::MSVC,
+
 		Tool::LLVM,
 	];
 

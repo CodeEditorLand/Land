@@ -13,12 +13,14 @@
 
 /// Parse the schema version out of one stored metadata tag.
 pub fn Fn(Kind:Kind::Enum, Stored:&str) -> Result<u32, String> {
+
 	let Prefix = format!("Land.Derived.{}/", Kind.Name());
 
 	match Stored.strip_prefix(Prefix.as_str()) {
 		Some(Suffix) => Suffix.parse::<u32>().map_err(|_| {
 			format!(
 				"derived kind `{}` metadata schema `{Stored}` is not a versioned schema tag",
+
 				Kind.Name()
 			)
 		}),
@@ -26,6 +28,7 @@ pub fn Fn(Kind:Kind::Enum, Stored:&str) -> Result<u32, String> {
 		None => {
 			Err(format!(
 				"derived kind `{}` metadata schema `{Stored}` is not `{Prefix}<version>`",
+
 				Kind.Name()
 			))
 		},

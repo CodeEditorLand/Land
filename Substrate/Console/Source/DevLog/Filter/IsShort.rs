@@ -2,6 +2,7 @@
 
 /// Whether `Trace=short` is active.
 pub fn Fn() -> bool {
+
 	*ShortMode.get_or_init(|| EnabledTags().iter().any(|Each| Each == "short"))
 }
 

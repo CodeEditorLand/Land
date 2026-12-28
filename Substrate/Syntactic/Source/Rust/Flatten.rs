@@ -8,6 +8,7 @@ pub(in crate::Rust) fn Fn(
 
 	Into:&mut Vec<String>,
 ) {
+
 	match Tree {
 		UseTree::Path(One) => {
 			Prefix.push(One.ident.to_string());

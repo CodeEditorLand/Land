@@ -10,6 +10,7 @@
 //! - The refusal names the cue and both states.
 
 impl super::Struct {
+
 	/// Transition to a new state, refusing an illegal edge.
 	pub fn Transition(
 		&mut self,
@@ -19,6 +20,7 @@ impl super::Struct {
 		if !self.State.Can_Transition(To) {
 			return Err(format!(
 				"activation `{}` cannot move from `{:?}` to `{:?}`",
+
 				self.Cue.Name, self.State, To
 			));
 		}

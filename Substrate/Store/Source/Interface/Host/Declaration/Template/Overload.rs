@@ -12,6 +12,7 @@ pub fn Fn(
 
 	Implementation:&str,
 ) -> Type {
+
 	let mut Out = Type {
 		Bindings:Bindings.to_vec(),
 

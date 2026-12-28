@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(Node::Parse("material:"), None);
 
 	assert_eq!(Node::Parse("material"), None);

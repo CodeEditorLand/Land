@@ -28,15 +28,18 @@ pub type Box_Future<'a, Value> =
 
 /// The asynchronous form of the one typed file-operation contract.
 pub trait Trait: Send + Sync {
+
 	/// Executes one typed request.
 	fn Execute<'a>(
 		&'a self,
+
 		Request:Request::Enum,
 	) -> Box_Future<'a, Result<Response::Enum, Error::Enum>>;
 
 	/// Reads the whole file as bytes.
 	fn Read<'a>(
 		&'a self,
+
 		Path:&'a Path,
 	) -> Box_Future<'a, Result<Vec<u8>, Error::Enum>> {
 		let Operation = Request::Enum::Read(Path.to_path_buf());
@@ -53,7 +56,9 @@ pub trait Trait: Send + Sync {
 	/// Writes bytes directly, creating missing parents.
 	fn Write<'a>(
 		&'a self,
+
 		Path:&'a Path,
+
 		Bytes:&'a [u8],
 	) -> Box_Future<'a, Result<(), Error::Enum>> {
 		let Operation = Request::Enum::Write {
@@ -74,6 +79,7 @@ pub trait Trait: Send + Sync {
 	/// Reads metadata for one path.
 	fn Stat<'a>(
 		&'a self,
+
 		Path:&'a Path,
 	) -> Box_Future<'a, Result<Metadata::Struct, Error::Enum>> {
 		let Operation = Request::Enum::Stat(Path.to_path_buf());
@@ -90,6 +96,7 @@ pub trait Trait: Send + Sync {
 	/// Reads metadata for one path without following a symbolic link.
 	fn Link_Stat<'a>(
 		&'a self,
+
 		Path:&'a Path,
 	) -> Box_Future<'a, Result<Metadata::Struct, Error::Enum>> {
 		let Operation = Request::Enum::Link_Stat(Path.to_path_buf());
@@ -106,6 +113,7 @@ pub trait Trait: Send + Sync {
 	/// Lists the direct entries of a directory.
 	fn Read_Directory<'a>(
 		&'a self,
+
 		Path:&'a Path,
 	) -> Box_Future<'a, Result<Vec<Entry::Struct>, Error::Enum>> {
 		let Operation = Request::Enum::Read_Directory(Path.to_path_buf());
@@ -122,7 +130,9 @@ pub trait Trait: Send + Sync {
 	/// Replaces a file atomically.
 	fn Atomic_Replace<'a>(
 		&'a self,
+
 		Path:&'a Path,
+
 		Bytes:&'a [u8],
 	) -> Box_Future<'a, Result<(), Error::Enum>> {
 		let Operation = Request::Enum::Atomic_Replace {
@@ -143,7 +153,9 @@ pub trait Trait: Send + Sync {
 	/// Matches paths below `Root` against a `/`-separated glob pattern.
 	fn Glob<'a>(
 		&'a self,
+
 		Root:&'a Path,
+
 		Pattern:&'a str,
 	) -> Box_Future<'a, Result<Vec<PathBuf>, Error::Enum>> {
 		let Operation = Request::Enum::Glob {
@@ -164,6 +176,7 @@ pub trait Trait: Send + Sync {
 	/// Resolves a path to its canonical form.
 	fn Canonical<'a>(
 		&'a self,
+
 		Path:&'a Path,
 	) -> Box_Future<'a, Result<PathBuf, Error::Enum>> {
 		let Operation = Request::Enum::Canonical(Path.to_path_buf());
@@ -180,6 +193,7 @@ pub trait Trait: Send + Sync {
 	/// Probes whether a path exists.
 	fn Exists<'a>(
 		&'a self,
+
 		Path:&'a Path,
 	) -> Box_Future<'a, Result<bool, Error::Enum>> {
 		let Operation = Request::Enum::Exists(Path.to_path_buf());
@@ -196,7 +210,9 @@ pub trait Trait: Send + Sync {
 	/// Creates a directory.
 	fn Create_Directory<'a>(
 		&'a self,
+
 		Path:&'a Path,
+
 		Recursive:bool,
 	) -> Box_Future<'a, Result<(), Error::Enum>> {
 		let Operation = Request::Enum::Create_Directory {
@@ -217,7 +233,9 @@ pub trait Trait: Send + Sync {
 	/// Deletes a file or directory.
 	fn Delete<'a>(
 		&'a self,
+
 		Path:&'a Path,
+
 		Recursive:bool,
 	) -> Box_Future<'a, Result<(), Error::Enum>> {
 		let Operation =
@@ -235,8 +253,11 @@ pub trait Trait: Send + Sync {
 	/// Renames a file or directory.
 	fn Rename<'a>(
 		&'a self,
+
 		Source:&'a Path,
+
 		Destination:&'a Path,
+
 		Overwrite:bool,
 	) -> Box_Future<'a, Result<(), Error::Enum>> {
 		let Operation = Request::Enum::Rename {
@@ -259,8 +280,11 @@ pub trait Trait: Send + Sync {
 	/// Copies a file or directory.
 	fn Copy<'a>(
 		&'a self,
+
 		Source:&'a Path,
+
 		Destination:&'a Path,
+
 		Overwrite:bool,
 	) -> Box_Future<'a, Result<(), Error::Enum>> {
 		let Operation = Request::Enum::Copy {
@@ -283,13 +307,16 @@ pub trait Trait: Send + Sync {
 
 /// The asynchronous adapter over any synchronous provider.
 pub struct Adapter<Provider_Type> {
+
 	Inner:Arc<Provider_Type>,
 }
 
 impl<Provider_Type> Adapter<Provider_Type>
 where
 	Provider_Type: Provider::Trait + Send + Sync + 'static,
+
 {
+
 	/// Wraps one synchronous provider.
 	pub fn New(Inner:Provider_Type) -> Self { Self { Inner:Arc::new(Inner) } }
 
@@ -300,9 +327,12 @@ where
 impl<Provider_Type> Trait for Adapter<Provider_Type>
 where
 	Provider_Type: Provider::Trait + Send + Sync + 'static,
+
 {
+
 	fn Execute<'a>(
 		&'a self,
+
 		Request:Request::Enum,
 	) -> Box_Future<'a, Result<Response::Enum, Error::Enum>> {
 		let Inner = Arc::clone(&self.Inner);
@@ -329,19 +359,23 @@ where
 
 /// One asynchronous remote transport.
 pub trait Transport_Trait: Send + Sync {
+
 	/// Executes one typed request against the remote provider.
 	fn Execute<'a>(
 		&'a self,
+
 		Request:Request::Enum,
 	) -> Box_Future<'a, Result<Response::Enum, Error::Enum>>;
 }
 
 /// The asynchronous remote adapter.
 pub struct Remote {
+
 	Transport:Arc<dyn Transport_Trait>,
 }
 
 impl Remote {
+
 	/// Builds an asynchronous remote adapter over one transport.
 	pub fn New(Transport:Arc<dyn Transport_Trait>) -> Self {
 		Self { Transport }
@@ -349,8 +383,10 @@ impl Remote {
 }
 
 impl Trait for Remote {
+
 	fn Execute<'a>(
 		&'a self,
+
 		Request:Request::Enum,
 	) -> Box_Future<'a, Result<Response::Enum, Error::Enum>> {
 		self.Transport.Execute(Request)
@@ -358,6 +394,7 @@ impl Trait for Remote {
 }
 
 fn Unexpected(Operation:Kind::Enum, Expected:&'static str) -> Error::Enum {
+
 	Error::Enum::Unexpected_Response { Operation, Expected }
 }
 

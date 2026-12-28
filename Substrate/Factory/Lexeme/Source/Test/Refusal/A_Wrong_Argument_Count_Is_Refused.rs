@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Why = Expand_Result(r#"Texted(Param, "key")"#).expect_err("refused");
 
 	assert!(Why.contains("expects 3 arguments, got 2"), "{Why}");

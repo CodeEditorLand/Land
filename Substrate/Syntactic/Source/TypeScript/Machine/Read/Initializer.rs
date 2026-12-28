@@ -6,6 +6,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a, 'b>(
 
 	Name:&str,
 ) -> Option<&'b Expression<'a>> {
+
 	if Name == "default" {
 		return match Stmt {
 			Statement::ExportDefaultDeclaration(Export) => {
@@ -44,6 +45,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a, 'b>(
 use std::{collections::BTreeSet, path::Path};
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -69,5 +71,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
+
 use oxc_codegen::Codegen;
+
 use oxc_span::{GetSpan, SPAN, SourceType};

@@ -12,6 +12,7 @@
 /// What one expansion pass did.
 #[derive(Debug, Default)]
 pub struct Struct {
+
 	/// Authored files read (Rust and assets).
 	pub Authored:usize,
 

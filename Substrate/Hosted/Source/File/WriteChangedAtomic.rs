@@ -27,5 +27,6 @@ use std::path::Path;
 /// Writes `Text` atomically only when the existing bytes differ; answers
 /// whether the file changed.
 pub fn Fn(At:&Path, Text:&str) -> Result<bool, String> {
+
 	super::WriteChangedBytes::Fn(At, Text.as_bytes())
 }

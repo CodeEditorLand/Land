@@ -8,6 +8,7 @@ pub(super) fn Fn(
 
 	Need:&Need<'_>,
 ) -> Junction::Struct {
+
 	let One = |State_Value:State::Enum,
 
 	           At:Option<String>,
@@ -54,8 +55,11 @@ pub(super) fn Fn(
 		Ok(()) => {
 			One(
 				State::Enum::Closed,
+
 				Some(Found.At.clone()),
+
 				Some(Found.Digest.clone()),
+
 				None,
 			)
 		},
@@ -63,8 +67,11 @@ pub(super) fn Fn(
 		Err(Why) => {
 			One(
 				State::Enum::Stale,
+
 				Some(Found.At.clone()),
+
 				Some(Found.Digest.clone()),
+
 				Some(Why),
 			)
 		},

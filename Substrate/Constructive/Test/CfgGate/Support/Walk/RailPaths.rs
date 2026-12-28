@@ -3,6 +3,7 @@
 //! attribute in the product source.
 
 pub fn Fn(Root:&Path, Files:&[PathBuf]) -> Vec<(String, String, usize)> {
+
 	let mut Out = Vec::new();
 
 	for Path in Files {
@@ -29,7 +30,9 @@ pub fn Fn(Root:&Path, Files:&[PathBuf]) -> Vec<(String, String, usize)> {
 
 					Out.push((
 						Rel.clone(),
+
 						After[..End].to_string(),
+
 						Index + 1,
 					));
 

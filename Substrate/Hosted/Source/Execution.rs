@@ -27,8 +27,8 @@
 //!   (`Backpressure::Wait` or `Backpressure::Refuse`); every lane records
 //!   capacity, active, waiting, submitted, completed, panicked, dropped,
 //!   rejected, blocking and direct-spawn counters.
-//! - `Reactor::BestEffort` re-exports `Hosted::Execution::BestEffort`; there is
-//!   no second copy of the vocabulary, retry policy or counters.
+//! - `Hosted::Execution::BestEffort` is the one copy of the vocabulary, retry
+//!   policy and counters; Reactor does not keep a re-export facade.
 //! - `Tauri_Handle` / `Tauri_Handle_Of` name the only Tokio handle Mountain
 //!   passes to `tauri::async_runtime::set` before Tauri's first async use.
 //!

@@ -17,6 +17,7 @@ pub mod Key_Mode;
 
 /// One family's declaration: what it is, where it lives, and how to check it.
 pub struct Struct {
+
 	/// The family name (`Error`, `Terminal`, ...).
 	pub Name:&'static str,
 

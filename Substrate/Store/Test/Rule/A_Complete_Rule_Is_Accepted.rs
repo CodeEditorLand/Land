@@ -6,13 +6,18 @@
 
 #[test]
 fn Fn() {
+
 	assert!(
 		Rule::Validate::Fn(
 			Path::new(""),
+
 			&Rule_Row(
 				"Telemetry.Marks",
+
 				"Rail/Feature/Telemetry.Marks",
+
 				"Any",
+
 				&["Rail/Dev.Telemetry", "Rail/Profile/Debug"],
 			)
 		)

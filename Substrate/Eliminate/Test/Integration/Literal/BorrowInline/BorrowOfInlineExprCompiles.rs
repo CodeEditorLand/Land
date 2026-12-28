@@ -2,6 +2,7 @@
 
 #[test]
 fn BorrowOfInlineExprCompiles() {
+
 	crate::Support::TransformSupport::AssertEliminates::Fn(
 		r#"
             use std::path::PathBuf;

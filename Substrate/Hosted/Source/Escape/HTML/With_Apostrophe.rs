@@ -13,6 +13,7 @@
 
 /// Escapes the five HTML metacharacters, including `'` as `&#39;`.
 pub fn Fn(Text:&str) -> String {
+
 	let mut Out = String::with_capacity(Text.len());
 
 	for Each in Text.chars() {

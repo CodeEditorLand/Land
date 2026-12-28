@@ -1,6 +1,7 @@
 //! # Composite::Structure::Atlas::Atlas::Parse_Nodes: Atlas::Parse_Nodes
 
 impl Atlas {
+
 	/// Parse canonical node lines, with an optional parent for empty parents.
 	pub fn Parse_Nodes(
 		Text:&str,
@@ -58,6 +59,7 @@ impl Atlas {
 }
 
 use super::Struct as Atlas;
+
 use crate::Structure::Atlas::{
 	Attributes::Fn as Attributes,
 	Node::Struct as Node,

@@ -1,6 +1,7 @@
 //! # LibraryStore::Build::Generation::Effect::Text
 
 impl Enum {
+
 	pub fn Text(&self) -> &'static str {
 		match self {
 			Enum::Write { .. } => "Write",

@@ -11,6 +11,7 @@
 
 /// Rewrite nested `when`/`unless` attributes inside an item into `#[cfg(...)]`.
 pub(crate) fn Fn(Item:TokenStream) -> TokenStream {
+
 	let Item:TokenStream2 = Item.into();
 
 	match Rewrite(Item) {
@@ -21,6 +22,7 @@ pub(crate) fn Fn(Item:TokenStream) -> TokenStream {
 }
 
 use proc_macro::TokenStream;
+
 use proc_macro2::TokenStream as TokenStream2;
 
 use crate::{At_Call_Site::Fn as At_Call_Site, Rewrite::Fn as Rewrite};

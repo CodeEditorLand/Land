@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("s2-policy");
 
 	S2::Family::Policy::Write(&At, &S2::Family::Policy::Defaults())

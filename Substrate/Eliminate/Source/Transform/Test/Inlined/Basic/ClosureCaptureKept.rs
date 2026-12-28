@@ -4,8 +4,10 @@
 
 #[test]
 fn ClosureCaptureKept() {
+
 	AssertEliminates(
 		"fn f() { let X = heavy(); let F = move || X; call(F); }",
+
 		"fn f() { let X = heavy(); call(move || X); }",
 	);
 }

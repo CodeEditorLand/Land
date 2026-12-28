@@ -15,6 +15,7 @@
 /// One retained gap method with its route, reason and repeat count.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct GapEntry {
+
 	/// The unhandled or unavailable method name.
 	pub method:String,
 
@@ -29,6 +30,7 @@ pub struct GapEntry {
 }
 
 impl GapEntry {
+
 	/// Build a gap entry snapshot.
 	pub fn new(
 		method:&str,

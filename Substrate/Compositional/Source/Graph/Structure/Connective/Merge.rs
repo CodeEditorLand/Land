@@ -1,6 +1,7 @@
 //! # Graph::Structure::Connective::Merge: Connective::Merge
 
 impl Connective {
+
 	/// The union of two graphs: nodes and connections folded together.
 	pub fn Merge(&self, Other:&Self) -> Result<Self, Fold_Error> {
 		let mut Nodes = self.Nodes.clone();
@@ -16,4 +17,5 @@ impl Connective {
 }
 
 use super::Struct as Connective;
+
 use crate::Graph::Structure::Fold_Error::Enum as Fold_Error;

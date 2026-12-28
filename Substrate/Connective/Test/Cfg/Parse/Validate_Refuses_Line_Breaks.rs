@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Bad = Cfg::New();
 
 	Bad.Flag("bad\nname");

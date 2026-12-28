@@ -10,6 +10,7 @@
 
 /// One element or text node of a markup table.
 pub(in crate::Markdown::Table::Format) struct Struct {
+
 	/// The lowercased element name, or empty for a text node.
 	pub(in crate::Markdown::Table::Format) Name:String,
 

@@ -2,6 +2,7 @@
 
 /// Record the run as a Receipt: the digest of every file the run wrote.
 pub(super) fn Fn(Store:&Path, Element:&str, Files:&[PathBuf]) {
+
 	if Files.is_empty() {
 		return;
 	}
@@ -13,6 +14,7 @@ pub(super) fn Fn(Store:&Path, Element:&str, Files:&[PathBuf]) {
 
 		Parts.push(format!(
 			"{Name}={}",
+
 			Projective::File::Digest_Of::Fn(
 				&S!(std::fs::read_to_string(At) |> Default)
 			)
@@ -28,6 +30,7 @@ pub(super) fn Fn(Store:&Path, Element:&str, Files:&[PathBuf]) {
 
 	Parts.push(format!(
 		"Selection={}",
+
 		Projective::File::Digest_Of::Fn(&Selection)
 	));
 
@@ -39,6 +42,7 @@ pub(super) fn Fn(Store:&Path, Element:&str, Files:&[PathBuf]) {
 
 	if let Err(Why) = crate::Workflow::Receipt::Write_With(
 		Store,
+
 		&[crate::Workflow::Receipt::Type {
 			Element:Element.to_string(),
 
@@ -54,7 +58,9 @@ pub(super) fn Fn(Store:&Path, Element:&str, Files:&[PathBuf]) {
 
 			Verdict:String::from("projected"),
 		}],
+
 		"store:project",
+
 		&Projection,
 	) {
 		Hosted::BestEffort_Stderr!("store: receipt refused: {Why}");

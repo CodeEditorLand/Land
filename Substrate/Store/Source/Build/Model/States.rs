@@ -8,6 +8,7 @@ pub fn Fn(
 
 	Rows:&[crate::Lifecycle::Machine::Type],
 ) -> String {
+
 	let mut Names:Vec<String> =
 		Rows.iter().map(|Each| Each.Machine.clone()).collect();
 
@@ -26,6 +27,7 @@ pub fn Fn(
 			let Kind = if Rows
 				.iter()
 				.any(|Each| Each.Machine == Machine && Each.From == State)
+
 			{
 				"state"
 			} else {
@@ -34,8 +36,11 @@ pub fn Fn(
 
 			Table.push(vec![
 				Machine.clone(),
+
 				State,
+
 				Kind.to_string(),
+
 				Count.to_string(),
 			]);
 		}
@@ -43,9 +48,13 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
+
 		"States",
+
 		Revision,
+
 		&["Machine", "State", "Kind", "Transition"],
+
 		&Table,
 	)
 }

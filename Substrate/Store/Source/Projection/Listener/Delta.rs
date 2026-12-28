@@ -4,6 +4,7 @@
 /// removed in the watched table.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Struct {
+
 	pub Seq:u64,
 
 	pub Listener:String,

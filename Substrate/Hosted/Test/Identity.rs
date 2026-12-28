@@ -28,13 +28,16 @@
 
 #[test]
 fn Identity_Types_Preserve_Text_And_Refuse_Blank() {
+
 	assert_eq!(
 		Identity::RequestID::Parse("req-1").map(|Value| Value.Into_String()),
+
 		Some("req-1".to_string())
 	);
 
 	assert_eq!(
 		Identity::SessionID::Parse("  ").map(|Value| Value.Into_String()),
+
 		None
 	);
 
@@ -44,6 +47,7 @@ fn Identity_Types_Preserve_Text_And_Refuse_Blank() {
 		Identity::CorrelationID::from_str("corr-1")
 			.expect("non-blank id")
 			.As_Str(),
+
 		"corr-1"
 	);
 
@@ -52,6 +56,7 @@ fn Identity_Types_Preserve_Text_And_Refuse_Blank() {
 
 #[test]
 fn Identity_Types_Mint_Distinct_UUID_V4_Values() {
+
 	let Request = Identity::RequestID::Mint();
 
 	let Session = Identity::SessionID::Mint();
@@ -79,6 +84,7 @@ fn Identity_Types_Mint_Distinct_UUID_V4_Values() {
 
 #[test]
 fn Identity_UUID_Mints_And_Validates() {
+
 	let Value = Identity::UUID::Mint();
 
 	assert!(Identity::UUID::Is_Valid(&Value));
@@ -90,6 +96,7 @@ fn Identity_UUID_Mints_And_Validates() {
 
 #[test]
 fn Identity_UUID_Mint_Simple_Is_Compact_UUID_V4() {
+
 	let Simple = Identity::UUID::Mint_Simple();
 
 	assert_eq!(Simple.len(), 32);
@@ -107,6 +114,7 @@ fn Identity_UUID_Mint_Simple_Is_Compact_UUID_V4() {
 
 #[test]
 fn Identity_Correlation_Next_Is_Salted_And_Monotonic() {
+
 	let First = Identity::CorrelationID::Next("wind");
 
 	let Second = Identity::CorrelationID::Next("wind");
@@ -142,6 +150,7 @@ fn Identity_Correlation_Next_Is_Salted_And_Monotonic() {
 
 #[test]
 fn Identity_Counter_Is_Monotonic_Across_Threads() {
+
 	let Counter = Arc::new(Identity::Counter::New());
 
 	assert_eq!(Counter.Current(), 0);
@@ -182,6 +191,7 @@ fn Identity_Counter_Is_Monotonic_Across_Threads() {
 
 #[test]
 fn Identity_Random_Returns_Requested_Bytes_And_Hex() {
+
 	let Bytes = Identity::Random::Bytes::<7>();
 
 	let Hex = Identity::Random::Hex::<7>();
@@ -197,6 +207,7 @@ fn Identity_Random_Returns_Requested_Bytes_And_Hex() {
 
 #[test]
 fn Digest_Fnv32_Matches_Standard_Vectors() {
+
 	assert_eq!(Digest::Fnv32::Fn(b""), "811c9dc5");
 
 	assert_eq!(Digest::Fnv32::Fn(b"a"), "e40c292c");
@@ -210,6 +221,7 @@ fn Digest_Fnv32_Matches_Standard_Vectors() {
 
 #[test]
 fn Digest_Fnv64_Matches_Standard_Vectors() {
+
 	assert_eq!(Digest::Fnv64::Fn(b""), "cbf29ce484222325");
 
 	assert_eq!(Digest::Fnv64::Fn(b"a"), "af63dc4c8601ec8c");
@@ -223,6 +235,7 @@ fn Digest_Fnv64_Matches_Standard_Vectors() {
 
 #[test]
 fn Digest_Fnv64_Value_Matches_Hex_Spelling() {
+
 	for Input in [b"".as_slice(), b"a", b"foobar", b"water-ev"] {
 		let Hex = Digest::Fnv64::Fn(Input);
 

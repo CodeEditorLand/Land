@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Composition = Composition {
 		Capabilities:Vec::new(),
 
@@ -18,8 +19,10 @@ fn Fn() {
 	assert_eq!(
 		Emit::Cfg_Flags::Fn(
 			&Composition,
+
 			&vec![Capability_Row("Gamma", false, "gamma", "")]
 		),
+
 		""
 	);
 

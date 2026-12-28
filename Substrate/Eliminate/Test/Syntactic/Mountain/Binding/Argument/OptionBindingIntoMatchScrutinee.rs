@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eliminates(
 		r#"fn f(Response: &Value) -> Result<u64, String> {
             let TermID = Response.get("id").and_then(Value::as_u64);

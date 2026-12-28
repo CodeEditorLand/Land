@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Why = Expand_Result("Missing(Value)").expect_err("refused");
 
 	assert!(Why.contains("unknown shape `Missing`"), "{Why}");

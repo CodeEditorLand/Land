@@ -1,6 +1,7 @@
 //! # LibraryStore::Runtime::Junction::Junction::Label: one junction method
 
 impl Struct {
+
 	/// The need as one label: `producer/kind`, with the variant constraint
 	/// when one was stated.
 	pub fn Label(&self) -> String {

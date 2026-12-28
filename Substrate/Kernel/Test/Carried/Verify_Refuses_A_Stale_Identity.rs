@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let One = Carried::New(2u32, 2u32);
 
 	assert!(One.Verify(|Each| *Each));

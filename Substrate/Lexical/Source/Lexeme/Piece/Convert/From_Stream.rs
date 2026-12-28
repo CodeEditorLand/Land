@@ -2,6 +2,7 @@
 
 /// Convert a proc-macro token stream into Lexical pieces.
 pub fn Fn(Stream:Stream) -> Vec<Piece> {
+
 	let mut Output = Vec::new();
 
 	for Token in Stream {
@@ -13,6 +14,7 @@ pub fn Fn(Stream:Stream) -> Vec<Piece> {
 			Pm_Tree::Ident(Ident) => {
 				Output.push(Piece::Leaf(Leaf::Token_Ident(
 					Ident.to_string(),
+
 					Ident.span(),
 				)));
 			},
@@ -20,7 +22,9 @@ pub fn Fn(Stream:Stream) -> Vec<Piece> {
 			Pm_Tree::Punct(Punct) => {
 				Output.push(Piece::Leaf(Leaf::Token_Punct(
 					Punct.as_char().to_string(),
+
 					Punct.span(),
+
 					Punct.spacing() == Pm_Spacing::Joint,
 				)));
 			},
@@ -28,6 +32,7 @@ pub fn Fn(Stream:Stream) -> Vec<Piece> {
 			Pm_Tree::Literal(Literal) => {
 				Output.push(Piece::Leaf(Leaf::Token_Literal(
 					Literal.to_string(),
+
 					Literal.span(),
 				)));
 			},

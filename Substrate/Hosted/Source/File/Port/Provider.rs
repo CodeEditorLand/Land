@@ -20,9 +20,11 @@
 
 /// The one typed file-operation contract.
 pub trait Trait {
+
 	/// Executes one typed request.
 	fn Execute(
 		&self,
+
 		Request:Request::Enum,
 	) -> Result<Response::Enum, Error::Enum>;
 
@@ -69,6 +71,7 @@ pub trait Trait {
 	/// Lists the direct entries of a directory.
 	fn Read_Directory(
 		&self,
+
 		Path:&Path,
 	) -> Result<Vec<Entry::Struct>, Error::Enum> {
 		match self.Execute(Request::Enum::Read_Directory(Path.to_path_buf()))? {
@@ -81,7 +84,9 @@ pub trait Trait {
 	/// Replaces a file atomically.
 	fn Atomic_Replace(
 		&self,
+
 		Path:&Path,
+
 		Bytes:&[u8],
 	) -> Result<(), Error::Enum> {
 		match self.Execute(Request::Enum::Atomic_Replace {
@@ -98,7 +103,9 @@ pub trait Trait {
 	/// Matches paths below `Root` against a `/`-separated glob pattern.
 	fn Glob(
 		&self,
+
 		Root:&Path,
+
 		Pattern:&str,
 	) -> Result<Vec<PathBuf>, Error::Enum> {
 		match self.Execute(Request::Enum::Glob {
@@ -133,7 +140,9 @@ pub trait Trait {
 	/// Creates a directory.
 	fn Create_Directory(
 		&self,
+
 		Path:&Path,
+
 		Recursive:bool,
 	) -> Result<(), Error::Enum> {
 		match self.Execute(Request::Enum::Create_Directory {
@@ -163,8 +172,11 @@ pub trait Trait {
 	/// Renames a file or directory.
 	fn Rename(
 		&self,
+
 		Source:&Path,
+
 		Destination:&Path,
+
 		Overwrite:bool,
 	) -> Result<(), Error::Enum> {
 		match self.Execute(Request::Enum::Rename {
@@ -183,8 +195,11 @@ pub trait Trait {
 	/// Copies a file or directory.
 	fn Copy(
 		&self,
+
 		Source:&Path,
+
 		Destination:&Path,
+
 		Overwrite:bool,
 	) -> Result<(), Error::Enum> {
 		match self.Execute(Request::Enum::Copy {
@@ -202,6 +217,7 @@ pub trait Trait {
 }
 
 fn Unexpected(Operation:Kind::Enum, Expected:&'static str) -> Error::Enum {
+
 	Error::Enum::Unexpected_Response { Operation, Expected }
 }
 

@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Existing = vec![Rail_Row("Rail/A", "On")];
 
 	let Rules = vec![Rule_Row("Flip", "Rail/A", "Not", &["Rail/A"])];
@@ -15,6 +16,7 @@ fn Fn() {
 
 	assert!(
 		Error.contains("fixed point"),
+
 		"the refusal names the fixed point: {Error}"
 	);
 }

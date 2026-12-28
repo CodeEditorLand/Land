@@ -4,6 +4,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eliminates(
 		r#"pub fn Resolve() -> LevelFilter {
             let EnvironmentLogLevel = std::env::var("RUST_LOG")

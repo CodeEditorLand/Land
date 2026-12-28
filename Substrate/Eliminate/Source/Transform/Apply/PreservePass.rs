@@ -41,6 +41,7 @@ pub fn Fn(
 
 	Options:&Options::Struct,
 ) -> Result::Type<Option<String>> {
+
 	let AST:syn::File = syn::parse_str(Working).map_err(|Cause| {
 		Error::Enum::Parse { Path:String::new(), Source:Cause }
 	})?;

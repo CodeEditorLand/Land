@@ -28,9 +28,10 @@
 //!   cancellation or handle drop, and count every lifecycle event.
 //! - Retry delays MUST come from `AttemptPolicy::backoff_for_attempt`; the
 //!   default keeps a fixed delay, and `Operation::RetryPolicy` /
-//!   `BestEffort::RetryPolicy` may opt into deterministic exponential backoff
-//!   computed by `Hosted::Backoff::Exponential::Fn`. Poisoned locks in this
-//!   crate MUST be recovered through `Hosted::Poison::Recover::Fn`.
+//!   `Hosted::Execution::BestEffort::RetryPolicy` may opt into deterministic
+//!   exponential backoff computed by `Hosted::Backoff::Exponential::Fn`.
+//!   Poisoned locks in this crate MUST be recovered through
+//!   `Hosted::Poison::Recover::Fn`.
 //! - `Job::start` MUST own one keyed single-flight job broker: coalesce
 //!   duplicate requests onto a live flight and reply to every waiter, bound
 //!   admissions by a permit pool (refusing overload without running the job),
@@ -86,8 +87,6 @@
 pub mod Actor;
 
 pub use Actor::{Proactor, ProactorHandle, spawn_proactor};
-
-pub mod BestEffort;
 
 pub mod Capability;
 

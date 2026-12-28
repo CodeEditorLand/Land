@@ -70,17 +70,17 @@
 //! - Dropping a caller handle is counted and routed as `Cancelled`; there is no
 //!   separate "abandoned" outcome.
 //! - `RetryPolicy` retries every error. Error classification (for example
-//!   `BestEffort::Retryable`) plugs in by implementing `AttemptPolicy<E>` on a
-//!   caller-owned policy type; `Reactor::BestEffort` is not imported here.
-//!   `RetryPolicy` offers a fixed delay or deterministic exponential backoff
-//!   (`with_exponential_backoff`, bounded by `MAX_ATTEMPTS` and a maximum
-//!   delay).
+//!   `Hosted::Execution::BestEffort::Retryable`) plugs in by implementing
+//!   `AttemptPolicy<E>` on a caller-owned policy type; the Hosted best-effort
+//!   owner is not imported here. `RetryPolicy` offers a fixed delay or
+//!   deterministic exponential backoff (`with_exponential_backoff`, bounded by
+//!   `MAX_ATTEMPTS` and a maximum delay).
 //!
 //! ## BestEffort seam
 //!
-//! `Reactor::BestEffort` can plug into this runtime without editing either
-//! module: implement `AttemptPolicy<E>` for an adapter (or directly for a
-//! local policy) where `max_attempts` / `backoff` / `backoff_for_attempt`
+//! `Hosted::Execution::BestEffort` can plug into this runtime without editing
+//! either module: implement `AttemptPolicy<E>` for an adapter (or directly for
+//! a local policy) where `max_attempts` / `backoff` / `backoff_for_attempt`
 //! delegate to `BestEffort::RetryPolicy`, `should_retry` delegates to
 //! `BestEffort::Retryable::is_retryable`, and `is_best_effort` selects
 //! `Degraded` on exhaustion. An adapter that only delegates `backoff` keeps

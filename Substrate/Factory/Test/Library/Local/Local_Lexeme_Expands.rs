@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Local = Factory::Local::Compile::Fn(
 		r#"
 use Lexeme::L;
@@ -35,6 +36,7 @@ fn f(Parameter:&serde_json::Value) -> &str {
 }
 "#,
 		&Local,
+
 		"test.rs",
 	)
 	.expect("expansion");
@@ -44,10 +46,12 @@ fn f(Parameter:&serde_json::Value) -> &str {
 	assert!(
 		Has(
 			&Out,
+
 			"(Parameter).get(\"channel\").or_else(|| \
 			 (Parameter).get(\"name\")).and_then(::serde_json::Value::as_str).\
 			 unwrap_or(\"?\")"
 		),
+
 		"{Out}"
 	);
 }

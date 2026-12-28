@@ -25,6 +25,7 @@ pub fn Fn(
 
 	Needs:&[Need::Struct<'_>],
 ) -> Result<Readiness::Struct, String> {
+
 	// One reader for the whole crate: the junction decides nothing about the
 	// table's shape.
 	let Board = crate::Runtime::Junction::All::Fn(Store, Needs)?;

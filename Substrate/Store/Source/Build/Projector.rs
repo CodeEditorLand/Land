@@ -110,6 +110,7 @@ pub fn Fn(
 
 	Dir:&Path,
 ) -> Result<Vec<PathBuf>, String> {
+
 	if Element == "All" || Element == "all" {
 		let mut All:Vec<PathBuf> = Vec::new();
 
@@ -124,8 +125,10 @@ pub fn Fn(
 
 	S!(Guard(
 		ModelDir.is_dir(),
+
 		format!(
 			"element `{Element}` has no Model directory at {}",
+
 			ModelDir.display()
 		)
 	));

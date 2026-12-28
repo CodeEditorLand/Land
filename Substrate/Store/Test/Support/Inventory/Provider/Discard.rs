@@ -6,6 +6,7 @@
 
 /// One active discard provider row, sealed with its digest.
 pub fn Fn() -> Provider::Type {
+
 	let mut Each = Native();
 
 	Each.Channel = String::from("telemetry:*");
@@ -24,4 +25,5 @@ use std::path::Path;
 use LibraryStore::{Inventory::Provider, Lifecycle::Transition};
 
 use crate::Support::Shared::Scratch::Fn as Scratch;
+
 use super::Native::Fn as Native;

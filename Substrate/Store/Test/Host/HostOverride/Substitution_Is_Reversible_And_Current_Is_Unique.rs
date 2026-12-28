@@ -7,16 +7,19 @@
 
 #[test]
 fn Fn() {
+
 	let Each = Sub_Row("Tauri-to-GPUI", "Tauri", "GPUI", "Active");
 
 	assert_eq!(
 		Host::Dispersion::Substitution::Current::Fn(
 			"Host/Contract",
+
 			&[Each.clone()]
 		)
 		.expect("current")
 		.map(|One| One.ID.clone())
 		.as_deref(),
+
 		Some("Tauri-to-GPUI")
 	);
 
@@ -30,22 +33,26 @@ fn Fn() {
 
 	assert_eq!(
 		Reverse.Digest,
+
 		Host::Dispersion::Substitution::Digest_For::Fn(&Reverse)
 	);
 
 	assert!(
 		Host::Dispersion::Substitution::Validate(Path::new(""), &Reverse)
 			.is_ok(),
+
 		"the rollback row validates"
 	);
 
 	assert!(
 		Host::Dispersion::Substitution::Current::Fn(
 			"Host/Contract",
+
 			&[Reverse]
 		)
 		.expect("current")
 		.is_none(),
+
 		"a rollback row is not the active swap"
 	);
 
@@ -53,12 +60,14 @@ fn Fn() {
 
 	let Error = Host::Dispersion::Substitution::Current::Fn(
 		"Host/Contract",
+
 		&[Each.clone(), Second],
 	)
 	.expect_err("two active swaps refuse");
 
 	assert!(
 		Error.contains("active substitutions"),
+
 		"the refusal names the ambiguity: {Error}"
 	);
 

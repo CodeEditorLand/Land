@@ -9,6 +9,7 @@
 //! - Reads `Count` only.
 
 impl Enum {
+
 	/// Whether the shape is empty.
 	pub fn Is_Empty(self) -> bool { self.Count() == 0 }
 }

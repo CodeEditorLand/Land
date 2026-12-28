@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("mismatch");
 
 	const Odd:redb::TableDefinition<'static, &'static str, u64> =
@@ -29,6 +30,7 @@ fn Fn() {
 				.expect("open read-only")
 				.begin_read()
 				.expect("begin read"),
+
 			Table::Foundation::Identity::Metadata::Const
 		)
 		.expect_err("type mismatch")
@@ -39,7 +41,9 @@ fn Fn() {
 }
 
 use redb::{ReadableDatabase, ReadableTable};
+
 use serde::Serialize;
+
 use Tabular::Storage::{Open, Row, Table};
 
 use crate::Support::{Item::Struct as Item, Scratch::Fn as Scratch};

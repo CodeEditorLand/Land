@@ -24,6 +24,7 @@ pub fn Fn(
 
 	OpenBraceMaxDepth:usize,
 ) -> bool {
+
 	let Last = match Last {
 		Some(Last) => Last,
 

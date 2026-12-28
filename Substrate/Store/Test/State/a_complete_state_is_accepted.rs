@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	assert!(State::Validate(Path::new(""), &Start()).is_ok());
 }
 
