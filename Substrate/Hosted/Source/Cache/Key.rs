@@ -120,7 +120,7 @@ impl Key {
 
 		Hasher.update(Name.as_bytes());
 
-		hex::encode(Hasher.finalize())
+		crate::Hex::Fn(&Hasher.finalize())
 	}
 
 	/// The full identity digest recorded in the entry envelope.
@@ -143,7 +143,7 @@ impl Key {
 			Hasher.update(b"\0");
 		}
 
-		hex::encode(Hasher.finalize())
+		crate::Hex::Fn(&Hasher.finalize())
 	}
 
 	/// The entry path relative to the cache root.

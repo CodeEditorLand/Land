@@ -35,13 +35,6 @@ pub fn Fn(Info:&Struct) -> String {
 	)
 }
 
-fn Escape(Value:&str) -> String {
-
-	Value
-		.replace('&', "&amp;")
-		.replace('"', "&quot;")
-		.replace('<', "&lt;")
-		.replace('>', "&gt;")
-}
-
 use super::super::Model::Struct;
+
+use Hosted::Escape::HTML::Fn as Escape;

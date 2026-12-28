@@ -380,7 +380,7 @@ pub fn Rows() -> &'static [Row] {
 				| Runtime
 				| []
 				| "Bounded execution lanes interactive capacity; invalid or zero values are ignored."
-				| ["Substrate/Hosted/Source/Execution/Lane/Capacity.rs"]
+				| ["Substrate/Hosted/Source/Execution/Capacity.rs"]
 		),
 
 		row!(
@@ -392,7 +392,7 @@ pub fn Rows() -> &'static [Row] {
 				| Runtime
 				| []
 				| "Bounded execution lanes normal capacity; invalid or zero values are ignored."
-				| ["Substrate/Hosted/Source/Execution/Lane/Capacity.rs"]
+				| ["Substrate/Hosted/Source/Execution/Capacity.rs"]
 		),
 
 		row!(
@@ -404,7 +404,7 @@ pub fn Rows() -> &'static [Row] {
 				| Runtime
 				| []
 				| "Bounded execution lanes background capacity; invalid or zero values are ignored."
-				| ["Substrate/Hosted/Source/Execution/Lane/Capacity.rs"]
+				| ["Substrate/Hosted/Source/Execution/Capacity.rs"]
 		),
 
 		row!(
