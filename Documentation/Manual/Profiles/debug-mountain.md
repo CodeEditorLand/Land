@@ -41,7 +41,7 @@ The shell's default flavor list is `RustOnly`. It applies when you build through
 | Shell default flavor (via --Variant) | [RustOnly](../Flavors/RustOnly.md) |
 | Icon variant | RustOnly (`rustonly`) |
 | Cargo profile | `dev` |
-| Cargo features | `RouteWindow, RouteIPC, RouteCocoon, DevLog` |
+| Cargo features | `FeatureCore, DevLog` |
 | Pack | — |
 | Boot | `false` |
 | Rest product | `Static` |

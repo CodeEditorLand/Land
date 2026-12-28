@@ -10,13 +10,13 @@
 
 ## When to use this shell
 
-Use Bundled/Electron when an Electron shell should boot the bundled workbench directly.
+Use `Bundled/Electron` for the legacy Electron-compat shell variant on Tauri that boots the bundled desktop workbench directly. No Electron runtime is used.
 
 This shell uses the workbench entry `Element/Sky/Source/Workbench/Bundled/Electron/Entry.ts` and the shell page `Element/Sky/Source/Shell/Bundled/Electron.astro`. With no `--Flavor`, it selects the default flavor list `Full` + `Bundled`, resolves the **Bundled** icon, and lands on `R7`. Its default pack and boot values are `electron` and `true`.
 
 ## How this shell operates
 
-Bundled Electron workbench booted directly from the bundle.
+Legacy Electron-compat shell variant on Tauri that boots the bundled desktop workbench directly; no Electron runtime is used.
 
 The app runs inside the native Tauri shell. Mountain supplies the native backend and the WebView loads the workbench.
 

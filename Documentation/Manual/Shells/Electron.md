@@ -10,15 +10,15 @@
 
 ## When to use this shell
 
-Use the Electron shell when the desktop workbench should run inside Electron rather than Tauri.
+Use the `Electron` shell label for the legacy Electron-compat shim on Tauri: the Tauri-built Mountain package loads the desktop workbench with Electron-shaped globals and polyfills. No Electron runtime is used.
 
 This shell uses the workbench entry `Element/Sky/Source/Workbench/Electron/Layout.astro` and the shell page `Element/Sky/Source/Shell/Electron.astro`. With no `--Flavor`, it selects the default flavor list `Full`, resolves the **Full** icon, and lands on `R7`. Its default pack and boot values are — and `false`.
 
 ## How this shell operates
 
-Electron shell that loads the desktop workbench rather than Tauri.
+Legacy Electron-compat shim label on Tauri: the Tauri-built Mountain package loads the desktop workbench with Electron-shaped globals and polyfills; no Electron runtime is used.
 
-The app runs inside an Electron shell. The desktop workbench is loaded by Electron rather than Tauri.
+The app runs inside a Tauri-built Mountain package. The `Electron` shell label is a legacy Electron-compat shim: Wind installs Electron globals over Tauri, Rest polyfills `ipcRenderer`/`process`, and Sky's Electron layout uses Tauri events. No Electron runtime is used.
 
 The shell page is `Element/Sky/Source/Shell/Electron.astro` and the workbench entry is `Element/Sky/Source/Workbench/Electron/Layout.astro`.
 
@@ -89,6 +89,8 @@ Maintain Build --Profile debug-mountain
 
 - [debug-electron](../Profiles/debug-electron.md)
 - [debug-electron-bundled](../Profiles/debug-electron-bundled.md)
+- [debug-electron-bundled-reactor](../Profiles/debug-electron-bundled-reactor.md)
+- [debug-electron-reactor](../Profiles/debug-electron-reactor.md)
 
 - [Build manual index](../README.md)
 - [All shell variants](README.md)

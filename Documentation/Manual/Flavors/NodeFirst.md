@@ -14,9 +14,9 @@ Use NodeFirst when every routable subsystem should use [Cocoon][Cocoon] 🦋's
 
 Node-first tier routing: every subsystem routes to Cocoon's Node.js waterfall.
 
-This flavor uses the **NodeFirst** icon (`nodefirst`). It is the default for 1 shell entries and is included in the shell default of 4 profile entries. The overlay and resolved tier tables below show exactly what changes.
+This flavor uses the **NodeFirst** icon (`nodefirst`). It is the default for 1 shell entries and is included in the shell default of 8 profile entries. The overlay and resolved tier tables below show exactly what changes.
 
-`Reactor` is orthogonal to `NodeFirst` and can be layered with it as `NodeFirst+Reactor` (for example `--Flavor NodeFirst+Reactor`). The tier or packaging behavior of `NodeFirst` stays in effect, while the resolved icon becomes **Reactor** (`reactor`). See [Reactor and Proactor cores](../Reactor.md).
+`Reactor` is orthogonal to `NodeFirst`. Every generated route profile that uses `NodeFirst` has a base build and a separate `-reactor` variation; the variation adds `ReactorBackend` and resolves **Reactor** (`reactor`) while keeping the `NodeFirst` tier or packaging behavior. For explicit flavor composition, layer it as `NodeFirst+Reactor` (for example `--Flavor NodeFirst+Reactor`). See [Reactor and Proactor cores](../Reactor.md).
 
 | Overlay key | Value |
 | --- | --- |
@@ -101,9 +101,13 @@ Every subsystem tier routes to Node/Cocoon. IPC, terminal, SCM, language feature
 ## Profiles whose shell default includes this flavor
 
 - [debug-headless](../Profiles/debug-headless.md)
+- [debug-headless-reactor](../Profiles/debug-headless-reactor.md)
 - [debug-server-node](../Profiles/debug-server-node.md)
+- [debug-server-node-reactor](../Profiles/debug-server-node-reactor.md)
 - [production-headless](../Profiles/production-headless.md)
+- [production-headless-reactor](../Profiles/production-headless-reactor.md)
 - [production-server-node](../Profiles/production-server-node.md)
+- [production-server-node-reactor](../Profiles/production-server-node-reactor.md)
 
 - [Build manual index](../README.md)
 - [All flavors](README.md)

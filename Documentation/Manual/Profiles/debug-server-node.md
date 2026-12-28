@@ -41,7 +41,7 @@ The shell's default flavor list is `NodeFirst`. It applies when you build throug
 | Shell default flavor (via --Variant) | [NodeFirst](../Flavors/NodeFirst.md) |
 | Icon variant | NodeFirst (`nodefirst`) |
 | Cargo profile | `dev` |
-| Cargo features | `RouteServer, DevLog` |
+| Cargo features | `FeatureCore, DevLog` |
 | Pack | — |
 | Boot | `false` |
 | Rest product | `Server` |
@@ -101,7 +101,6 @@ The shell's default flavor list is `NodeFirst`. It applies when you build throug
 | `Pack` | — |
 | `Boot` | `false` |
 | `NODE_ENV` | `development` |
-| `NODE_VERSION` | `22` |
 | `Bundle` | `true` |
 | `Clean` | `true` |
 | `Compile` | `false` |

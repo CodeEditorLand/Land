@@ -6,7 +6,7 @@
 
 [Manual index](README.md) · [Profiles](Profiles/README.md) · [Flavors](Flavors/README.md) · [Shells](Shells/README.md) · [Presets](Presets.md) · [Reactor/Proactor](Reactor.md)
 
-The **Reactor** and **Proactor** cores are Land's opt-in Rust execution layer. They live in `Substrate/Reactor` and the `Reactor*`-gated Mountain integration, are off by default, and share one build identity and one icon.
+The **Reactor** and **Proactor** cores are Land's Rust execution layer. They live in `Substrate/Reactor` and the `Reactor*`-gated Mountain integration. Every authored route profile generates two separate builds: the base profile and a `-reactor` variation. Both compose the same unified `FeatureCore`; the `-reactor` variation adds `ReactorBackend` on top of the core. The base builds keep their original icons; the Reactor variations compile the Reactor and Proactor cores and share one Reactor build identity and icon.
 
 ## Two roles, one opt-in core
 
@@ -14,11 +14,11 @@ The **Reactor** and **Proactor** cores are Land's opt-in Rust execution layer. T
 
 **Proactor — completion-driven operations.** A proactor owns in-flight work rather than domain state. It receives typed completions and settles each operation once; the operation runtime around it owns retries, cancellation, deadlines, correlation, outcomes and metrics. `Reactor::Actor` exports `Proactor`, `ProactorHandle` and `spawn_proactor`. `Reactor::Operation` exports `Operations`, `spawn_operations`, `Completion`, `Outcome`, `RetryPolicy`, `OperationHandle` and `OperationError`; the crate root re-exports those alongside `RequestSlab`, `RequestKey` and the metrics types. `ReactorCommands`' `FileProactor`, the best-effort sidecar lanes, `ReactorRPC` and `ReactorProviders` are Mountain's completion-driven slices.
 
-Both roles sit behind opt-in Cargo gates; a default build does not compile them. `ReactorBackend` is the umbrella that enables every declared `Reactor*` leaf, including the build-script lane `ReactorBuild`.
+Both roles sit behind Cargo gates in Mountain's manifest. `ReactorBackend` is the umbrella that enables every declared `Reactor*` leaf, including the build-script lane `ReactorBuild`. Each of the 48 authored route profiles generates two separate builds: the unchanged base profile and a `-reactor` variation that adds this umbrella. Base profiles keep Reactor off and retain their original icons.
 
 ## Icon and manual identity
 
-The resolved icon is **Reactor** (`reactor`) with accent `#06B6D4`, generated from `Element/Mountain/app-icon-reactor.svg`. The `.env.Land.Reactor` overlay enables `CargoFeatures=ReactorBackend` and is the build-system modifier that selects this identity.
+The Reactor variation resolves **Reactor** (`reactor`) with accent `#06B6D4`, generated from `Element/Mountain/app-icon-reactor.svg`. Each `-reactor` generated profile publishes `CargoFeatures=FeatureCore,ReactorBackend` and `IconVariant=reactor`; its own aliases pass `FeatureCore,ReactorBackend` in `--features` and `pairings.toml` records the pairing. Base profiles remain non-Reactor while composing the same `FeatureCore`. The `.env.Land.Reactor` overlay remains available for explicit flavor composition.
 
 |  | Key | Label | Accent | Source | Asset |
 | --- | --- | --- | --- | --- | --- |
@@ -28,50 +28,55 @@ The source is `Element/Mountain/app-icon-reactor.svg`. It keeps the two rounded 
 
 ## Select a reactor build
 
-The `Reactor` flavor is a feature overlay, not a tier-routing flavor. It writes `CargoFeatures=ReactorBackend` through `.env.Land.Reactor` and can be combined with `RustOnly`, `NodeFirst`, `Full` and `Bundled`; `Embedded` and `Minimal` compose through the same Cargo features, and `Default` works with the overlay alone. The resolved icon is **Reactor** (`reactor`) with accent `#06B6D4`. See [Reactor](Flavors/Reactor.md) for the generated overlay details.
+Each `<profile>-reactor` config in `.config/land/generated/profiles/` publishes `CargoFeatures=ReactorBackend,...` and `IconVariant=reactor` in its `[env]`. Its own `land-<profile>-reactor` and `land-check-<profile>-reactor` aliases pass `ReactorBackend` first in `--features`, and `pairings.toml` records the paired build. `Maintain Build --Profile <profile>-reactor` selects the same variation. Reactor variations compile the Reactor and Proactor cores and resolve the **Reactor** (`reactor`) icon with accent `#06B6D4`; the corresponding base profile remains available without those changes.
+
+The `Reactor` flavor remains a feature overlay, not a tier-routing flavor. It writes `CargoFeatures=ReactorBackend` through `.env.Land.Reactor` for explicit flavor composition with `RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Default`, `Embedded` and `Minimal`. See [Reactor](Flavors/Reactor.md) for the generated overlay details.
 
 ```sh
-# Tier flavor + Reactor feature overlay
+# Base build and its separate Reactor variation
+cargo land-check-debug-bundled
+cargo land-check-debug-bundled-reactor
+Maintain Build --Profile debug-bundled-reactor
+
+# Explicit tier flavor + Reactor feature overlay
 Maintain Build --Variant Mountain --Flavor RustOnly+Reactor --Profile debug-mountain
 
 # Bundled hybrid workbench with the Reactor core enabled
 Maintain Build --Variant Bundled/Workbench --Flavor Full+Reactor+Bundled --Profile debug-bundled
 
-# Direct Cargo feature opt-in; the icon resolves to Reactor automatically
-Maintain Build --Profile debug-bundled --Env CargoFeatures=ReactorBackend
-
-# Render and verify the icon and manual
+# Render and verify the icon, profiles and manual
 Maintain Icon --Flavor Reactor
+Maintain Codegen Profiles --Check
 Maintain Manual
 ```
 
-The same identity is selected automatically when a build's `CargoFeatures` names `ReactorBackend`, any `Reactor*` or `Proactor*` gate, or `RestReactorBuild`; an explicit `IconVariant=reactor` also selects it. Reactor features take precedence over the tier or packaging icon because they change what is compiled into the binary. `LAND_REACTOR_BUILD` is a separate cache/timing switch for the build system (on by default; set `0` to disable), not a Cargo feature, and does not by itself change the icon.
+The same identity is selected automatically when a build's `CargoFeatures` names `ReactorBackend`, any `Reactor*` or `Proactor*` gate, or `RestReactorBuild`; an explicit `IconVariant=reactor` also selects it. Reactor features take precedence over the tier or packaging icon because they change what is compiled into the binary. `LAND_REACTOR_BUILD=1` remains a separate cache/timing switch for the build system, not a Cargo feature, and is not required by the generated Reactor variations or the icon.
 
 ## Every base variant
 
-Reactor is orthogonal to the base identity. Every base icon remains unchanged when Reactor is off; when Reactor is enabled, every row resolves to **Reactor** (`reactor`) while the base tier, packaging or preset behavior stays in effect. Each cell is the argument tail after `Maintain Build`.
+Reactor is orthogonal to the base identity. Every generated base profile keeps its original icon; every generated `<profile>-reactor` variation resolves **Reactor** (`reactor`) while the base tier, packaging or preset behavior stays in effect. The table gives one generated pair per base identity, covering all seven identities across the 48 route profiles; every base profile has the same `-reactor` sibling.
 
-| Base identity | Base build selection | Reactor-enabled selection | Resolved icon |
-| --- | --- | --- | --- |
-| Default | `--Variant Browser` | `--Variant Browser --Flavor Reactor` | `reactor` |
-| RustOnly | `--Flavor RustOnly` | `--Flavor RustOnly+Reactor` | `reactor` |
-| NodeFirst | `--Flavor NodeFirst` | `--Flavor NodeFirst+Reactor` | `reactor` |
-| Full | `--Flavor Full` | `--Flavor Full+Reactor` | `reactor` |
-| Bundled | `--Flavor Full+Bundled` | `--Flavor Full+Reactor+Bundled` | `reactor` |
-| Embedded (`Embedded` preset) | `--Profile debug-embedded` | `--Profile debug-embedded --Env CargoFeatures=ReactorBackend` | `reactor` |
-| Embedded (`Minimal` preset) | `--Profile debug-minimal` | `--Profile debug-minimal --Env CargoFeatures=ReactorBackend` | `reactor` |
+| Base identity | Base flavor or preset | Base generated profile | Reactor variation | Reactor icon |
+| --- | --- | --- | --- | --- |
+| Default | Default (no overlay) | `web-browser` | `web-browser-reactor` | `reactor` |
+| RustOnly | `--Flavor RustOnly` | `debug-mountain` | `debug-mountain-reactor` | `reactor` |
+| NodeFirst | `--Flavor NodeFirst` | `debug-server-node` | `debug-server-node-reactor` | `reactor` |
+| Full | `--Flavor Full` | `debug-electron` | `debug-electron-reactor` | `reactor` |
+| Bundled | `--Flavor Full+Bundled` | `debug-bundled` | `debug-bundled-reactor` | `reactor` |
+| Embedded (`Embedded` preset) | `LandPreset=Embedded` | `debug-embedded` | `debug-embedded-reactor` | `reactor` |
+| Embedded (`Minimal` preset) | `LandPreset=Minimal` | `debug-minimal` | `debug-minimal-reactor` | `reactor` |
 
 ## Gates and boundaries
 
 | Switch | Kind | Effect |
 | --- | --- | --- |
-| `ReactorBackend` | Mountain Cargo umbrella | Enables every declared `Reactor*` leaf, including `ReactorBuild`. Use it for integration builds and experiments. |
+| `ReactorBackend` | Mountain Cargo umbrella | Enables every declared `Reactor*` leaf, including `ReactorBuild`. Enabled by each generated `-reactor` variation; base profiles and raw direct Cargo builds keep it off. |
 | `ReactorCommands`, `ReactorBestEffort`, `ReactorRPC`, `ReactorProviders`, other `Reactor*` leaves | Mountain Cargo feature | Compiles one independently testable state-reactor or proactor slice while leaving the legacy path in place when off. |
 | `ReactorBuild` | Mountain Cargo build-script gate | Selects the typed incremental build-script lane; it has no runtime dependency and is already a member of `ReactorBackend`. |
 | `RestReactorBuild` | Rest Cargo feature | Selects Rest's single-parse AST rebase path. It is not a Mountain runtime gate; Rest-kind (`Browser`/`Node`) `-reactor` profiles select it. |
-| `LAND_REACTOR_BUILD` | Environment variable | Build-system caches and stage timings; enabled by default, set `0`/`false`/`off`/`no`/`disabled` to opt out. It does not turn on any `Reactor*` Cargo gate. |
+| `LAND_REACTOR_BUILD=1` | Environment variable | Enables the separate build-system caches and stage timings. It does not turn on any `Reactor*` Cargo gate. |
 
-Reactor gates are off by default and legacy paths remain intact. Do not treat a passing default package matrix as proof that a reactor slice compiled; run the feature-on checks separately. For a focused slice, enable its leaf rather than the umbrella.
+Mountain's manifest keeps the Reactor gates out of Cargo's `default` list, so base profiles and raw `cargo build`, `cargo check` or `cargo test` without a generated Reactor variation or `--features` still exercise the legacy path. Generated `-reactor` profiles, their aliases and `Maintain Build --Profile <profile>-reactor` enable `ReactorBackend`; verify that generated output stays current with `Maintain Codegen Profiles --Check`. For a focused leaf test, enable that leaf directly rather than the umbrella.
 
 ## Verification
 
@@ -82,6 +87,11 @@ cargo test -p Reactor --offline
 # Feature-on Mountain compile and feature-gate honesty check
 cargo check -p Mountain --offline --lib --features ReactorBackend
 cargo test -p Mountain --offline --test FeatureGates
+
+# Base and Reactor variations are separate generated builds
+cargo land-check-debug-bundled
+cargo land-check-debug-bundled-reactor
+Maintain Codegen Profiles --Check
 
 # Generated icon and manual stay in sync with their sources
 Maintain Icon --Flavor Reactor --Check

@@ -14,12 +14,12 @@ Flavor overlays change tier routing, packaging defaults or opt-in core features.
 
 |  | Flavor | Overlay | Role | Default shells | Default profiles |
 | --- | --- | --- | --- | --- | --- |
-| <img src="../Assets/Icons/default/icon.png" width="28" height="28" alt="Default icon" /> | [Default](../Flavors/Default.md) | — | No flavor overlay; the base `.env.Land` tiers and the selected shell's default flavors decide routing. | 2 | 1 |
-| <img src="../Assets/Icons/rustonly/icon.png" width="28" height="28" alt="RustOnly icon" /> | [RustOnly](../Flavors/RustOnly.md) | `.env.Land.RustOnly` | Rust-native tier routing: every subsystem routes to Mountain, with no Node fallback. | 2 | 21 |
-| <img src="../Assets/Icons/nodefirst/icon.png" width="28" height="28" alt="NodeFirst icon" /> | [NodeFirst](../Flavors/NodeFirst.md) | `.env.Land.NodeFirst` | Node-first tier routing: every subsystem routes to Cocoon's Node.js waterfall. | 1 | 4 |
-| <img src="../Assets/Icons/full/icon.png" width="28" height="28" alt="Full icon" /> | [Full](../Flavors/Full.md) | `.env.Land.Full` | Hybrid routing: Rust where it exists, NodeDeferred IPC, Tasks/Auth on Node, and WebSocket via Mist. | 5 | 22 |
-| <img src="../Assets/Icons/bundled/icon.png" width="28" height="28" alt="Bundled icon" /> | [Bundled](../Flavors/Bundled.md) | `.env.Land.Bundled` | Packaging overlay: selects bundled workbench assets and boot; usually combined with a tier flavor. | 4 | 20 |
-| <img src="../Assets/Icons/reactor/icon.png" width="28" height="28" alt="Reactor icon" /> | [Reactor](../Flavors/Reactor.md) | `.env.Land.Reactor` | Reactor/Proactor core overlay: enables Mountain's opt-in ReactorBackend umbrella; orthogonal to tier routing and packaging. | 0 | 0 |
+| <img src="../Assets/Icons/default/icon.png" width="28" height="28" alt="Default icon" /> | [Default](../Flavors/Default.md) | — | No flavor overlay; the base `.env.Land` tiers and the selected shell's default flavors decide routing. | 2 | 2 |
+| <img src="../Assets/Icons/rustonly/icon.png" width="28" height="28" alt="RustOnly icon" /> | [RustOnly](../Flavors/RustOnly.md) | `.env.Land.RustOnly` | Rust-native tier routing: every subsystem routes to Mountain, with no Node fallback. | 2 | 42 |
+| <img src="../Assets/Icons/nodefirst/icon.png" width="28" height="28" alt="NodeFirst icon" /> | [NodeFirst](../Flavors/NodeFirst.md) | `.env.Land.NodeFirst` | Node-first tier routing: every subsystem routes to Cocoon's Node.js waterfall. | 1 | 8 |
+| <img src="../Assets/Icons/full/icon.png" width="28" height="28" alt="Full icon" /> | [Full](../Flavors/Full.md) | `.env.Land.Full` | Hybrid routing: Rust where it exists, NodeDeferred IPC, Tasks/Auth on Node, and WebSocket via Mist. | 5 | 44 |
+| <img src="../Assets/Icons/bundled/icon.png" width="28" height="28" alt="Bundled icon" /> | [Bundled](../Flavors/Bundled.md) | `.env.Land.Bundled` | Packaging overlay: selects bundled workbench assets and boot; usually combined with a tier flavor. | 4 | 40 |
+| <img src="../Assets/Icons/reactor/icon.png" width="28" height="28" alt="Reactor icon" /> | [Reactor](../Flavors/Reactor.md) | `.env.Land.Reactor` | Reactor/Proactor core overlay: enables Mountain's ReactorBackend umbrella for explicit flavor composition; every generated route profile also has a paired -reactor variation; orthogonal to tier routing and packaging. | 0 | 0 |
 
 - [Building](../../GitHub/Building.md)
 - [Build matrix](../../GitHub/BuildMatrix.md)

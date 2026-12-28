@@ -43,7 +43,7 @@ The shell's default flavor list is `Full` + `Bundled`. It applies when you build
 | Shell default flavor (via --Variant) | [Full](../Flavors/Full.md) + [Bundled](../Flavors/Bundled.md) |
 | Icon variant | Bundled (`bundled`) |
 | Cargo profile | `dev` |
-| Cargo features | `RouteWindow, RouteIPC, RouteCocoon, DevLog` |
+| Cargo features | `FeatureCore, DevLog` |
 | Pack | `workbench` |
 | Boot | `true` |
 | Rest product | `Static` |
@@ -103,7 +103,6 @@ The shell's default flavor list is `Full` + `Bundled`. It applies when you build
 | `Pack` | `workbench` |
 | `Boot` | `true` |
 | `NODE_ENV` | `development` |
-| `NODE_VERSION` | `22` |
 | `Bundle` | `true` |
 | `Clean` | `true` |
 | `Compile` | `false` |

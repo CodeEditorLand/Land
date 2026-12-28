@@ -10,7 +10,7 @@
 
 ## When to use this build
 
-Use this when extensions should run in the [Grove][Grove] 🌳 WASM host while the Tauri shell loads the static workbench.
+Use this to inspect the experimental/unavailable GroveWASM profile: no runnable Grove host is launched and extensions are disabled.
 
 This profile selects the **Grove** preset and resolves to the `Mountain` shell with the **RustOnly** icon (`rustonly`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [Rest][Rest] ⛱️ product.
 
@@ -22,7 +22,7 @@ The app runs inside the native Tauri shell. Mountain supplies the native backend
 
 The workbench is static assets. The shell loads them directly or through the local server, depending on the route.
 
-Extensions run in the Grove WASM host.
+No runnable Grove host is launched: GroveWASM profiles are experimental/unavailable and extensions are disabled.
 
 Renderer-to-backend traffic uses Tauri IPC.
 
@@ -41,7 +41,7 @@ The shell's default flavor list is `RustOnly`. It applies when you build through
 | Shell default flavor (via --Variant) | [RustOnly](../Flavors/RustOnly.md) |
 | Icon variant | RustOnly (`rustonly`) |
 | Cargo profile | `dev` |
-| Cargo features | `RouteWindow, RouteIPC, DevLog` |
+| Cargo features | `FeatureCore, DevLog` |
 | Pack | — |
 | Boot | `false` |
 | Rest product | `Static` |
@@ -101,7 +101,6 @@ The shell's default flavor list is `RustOnly`. It applies when you build through
 | `Pack` | — |
 | `Boot` | `false` |
 | `NODE_ENV` | `development` |
-| `NODE_VERSION` | `22` |
 | `Bundle` | `true` |
 | `Clean` | `true` |
 | `Compile` | `false` |

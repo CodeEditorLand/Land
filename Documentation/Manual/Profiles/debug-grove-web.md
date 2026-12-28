@@ -10,7 +10,7 @@
 
 ## When to use this build
 
-Use this to test the bundled browser workbench against the [Grove][Grove] 🌳 WASM extension host over a direct WebSocket.
+Use this to inspect the experimental/unavailable GroveWASM browser profile: no runnable Grove host is launched and extensions are disabled.
 
 This profile selects the **GroveWeb** preset and resolves to the `Bundled/Browser` shell with the **Bundled** icon (`bundled`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [Rest][Rest] ⛱️ product.
 
@@ -22,7 +22,7 @@ The app runs in a browser. There is no Tauri native window; the workbench is ser
 
 The workbench is a pre-bundled Vite/Astro asset tree; when `Boot=true` the shell loads that bundle directly.
 
-Extensions run in the Grove WASM host.
+No runnable Grove host is launched: GroveWASM profiles are experimental/unavailable and extensions are disabled.
 
 Renderer-to-backend traffic uses a direct WebSocket.
 
@@ -43,7 +43,7 @@ The shell's default flavor list is `Full` + `Bundled`. It applies when you build
 | Shell default flavor (via --Variant) | [Full](../Flavors/Full.md) + [Bundled](../Flavors/Bundled.md) |
 | Icon variant | Bundled (`bundled`) |
 | Cargo profile | `dev` |
-| Cargo features | `DevLog` |
+| Cargo features | `FeatureCore, DevLog` |
 | Pack | `browser` |
 | Boot | `true` |
 | Rest product | `Static` |
@@ -103,7 +103,6 @@ The shell's default flavor list is `Full` + `Bundled`. It applies when you build
 | `Pack` | `browser` |
 | `Boot` | `true` |
 | `NODE_ENV` | `development` |
-| `NODE_VERSION` | `22` |
 | `Bundle` | `true` |
 | `Clean` | `true` |
 | `Compile` | `false` |

@@ -14,9 +14,9 @@ Use Bundled as a packaging overlay with a tier flavor. It is added automatically
 
 Packaging overlay: selects bundled workbench assets and boot; usually combined with a tier flavor.
 
-This flavor uses the **Bundled** icon (`bundled`). It is the default for 4 shell entries and is included in the shell default of 20 profile entries. The overlay and resolved tier tables below show exactly what changes.
+This flavor uses the **Bundled** icon (`bundled`). It is the default for 4 shell entries and is included in the shell default of 40 profile entries. The overlay and resolved tier tables below show exactly what changes.
 
-`Reactor` is orthogonal to `Bundled` and can be layered with it as `Bundled+Reactor` (for example `--Flavor Bundled+Reactor`). The tier or packaging behavior of `Bundled` stays in effect, while the resolved icon becomes **Reactor** (`reactor`). See [Reactor and Proactor cores](../Reactor.md).
+`Reactor` is orthogonal to `Bundled`. Every generated route profile that uses `Bundled` has a base build and a separate `-reactor` variation; the variation adds `ReactorBackend` and resolves **Reactor** (`reactor`) while keeping the `Bundled` tier or packaging behavior. For explicit flavor composition, layer it as `Bundled+Reactor` (for example `--Flavor Bundled+Reactor`). See [Reactor and Proactor cores](../Reactor.md).
 
 | Overlay key | Value |
 | --- | --- |
@@ -88,25 +88,45 @@ Maintain Build --Variant Bundled/Workbench --Flavor Full+Bundled
 ## Profiles whose shell default includes this flavor
 
 - [bundler-preparation](../Profiles/bundler-preparation.md)
+- [bundler-preparation-reactor](../Profiles/bundler-preparation-reactor.md)
 - [debug-browser-bundled](../Profiles/debug-browser-bundled.md)
+- [debug-browser-bundled-reactor](../Profiles/debug-browser-bundled-reactor.md)
 - [debug-bundled](../Profiles/debug-bundled.md)
 - [debug-bundled-all](../Profiles/debug-bundled-all.md)
+- [debug-bundled-all-reactor](../Profiles/debug-bundled-all-reactor.md)
+- [debug-bundled-reactor](../Profiles/debug-bundled-reactor.md)
 - [debug-embedded](../Profiles/debug-embedded.md)
+- [debug-embedded-reactor](../Profiles/debug-embedded-reactor.md)
 - [debug-grove-web](../Profiles/debug-grove-web.md)
+- [debug-grove-web-reactor](../Profiles/debug-grove-web-reactor.md)
 - [debug-ipc](../Profiles/debug-ipc.md)
+- [debug-ipc-reactor](../Profiles/debug-ipc-reactor.md)
 - [debug-minimal](../Profiles/debug-minimal.md)
+- [debug-minimal-reactor](../Profiles/debug-minimal-reactor.md)
 - [debug-sessions-bundled](../Profiles/debug-sessions-bundled.md)
+- [debug-sessions-bundled-reactor](../Profiles/debug-sessions-bundled-reactor.md)
 - [debug-workbench-bundled](../Profiles/debug-workbench-bundled.md)
+- [debug-workbench-bundled-reactor](../Profiles/debug-workbench-bundled-reactor.md)
 - [oxc-bundle](../Profiles/oxc-bundle.md)
+- [oxc-bundle-reactor](../Profiles/oxc-bundle-reactor.md)
 - [production-bundled](../Profiles/production-bundled.md)
+- [production-bundled-reactor](../Profiles/production-bundled-reactor.md)
 - [production-embedded](../Profiles/production-embedded.md)
+- [production-embedded-reactor](../Profiles/production-embedded-reactor.md)
 - [production-grove-web](../Profiles/production-grove-web.md)
+- [production-grove-web-reactor](../Profiles/production-grove-web-reactor.md)
 - [production-ipc](../Profiles/production-ipc.md)
+- [production-ipc-reactor](../Profiles/production-ipc-reactor.md)
 - [production-minimal](../Profiles/production-minimal.md)
+- [production-minimal-reactor](../Profiles/production-minimal-reactor.md)
 - [release-embedded](../Profiles/release-embedded.md)
+- [release-embedded-reactor](../Profiles/release-embedded-reactor.md)
 - [release-ipc](../Profiles/release-ipc.md)
+- [release-ipc-reactor](../Profiles/release-ipc-reactor.md)
 - [release-minimal](../Profiles/release-minimal.md)
+- [release-minimal-reactor](../Profiles/release-minimal-reactor.md)
 - [swc-bundle](../Profiles/swc-bundle.md)
+- [swc-bundle-reactor](../Profiles/swc-bundle-reactor.md)
 
 - [Build manual index](../README.md)
 - [All flavors](README.md)

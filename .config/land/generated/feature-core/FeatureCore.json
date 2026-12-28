@@ -509,8 +509,8 @@
       "Domain": "Workbench",
       "Strategy": "UpstreamTypeScriptShim",
       "Requires": [],
-      "NonReactor": "Upstream workbench TypeScript running in the Grove WASM worker",
-      "Reactor": "Same upstream shim under ReactorBackend",
+      "NonReactor": "Unavailable: no runnable Grove host is launched; the Grove crate exposes no gRPC server or extension-host protocol client and Mountain has no Grove spawn path",
+      "Reactor": "Unavailable: the same Grove WASM host gap under ReactorBackend",
       "Hosts": [],
       "Workbenches": [],
       "ExtensionHosts": [],
@@ -524,7 +524,7 @@
         "grove-worker"
       ],
       "Provenance": "FeatureCore.Registry",
-      "Summary": "Grove WASM tier-gating feature"
+      "Summary": "Grove WASM extension-host tier gate (experimental/unavailable: declared only; no runnable Grove host is launched)"
     },
     {
       "ID": "Telemetry",
@@ -117363,5 +117363,5 @@
     "NativeStrategies": 75,
     "UpstreamShimStrategies": 39
   },
-  "Digest": "f875e7a4a1572cc5dd4b577453661659d961d6211dc46c3f37aef8df5dacdc4c"
+  "Digest": "725a7335058c36077e875360e303d88fef8db279e10ec859e953fbd7d8cadfee"
 }

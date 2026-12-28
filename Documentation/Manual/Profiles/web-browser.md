@@ -41,7 +41,7 @@ The shell's default flavor list is Default (no overlay). It applies when you bui
 | Shell default flavor (via --Variant) | [Default](../Flavors/Default.md) |
 | Icon variant | Default (`default`) |
 | Cargo profile | `release` |
-| Cargo features | `RouteServer` |
+| Cargo features | `FeatureCore` |
 | Pack | — |
 | Boot | `false` |
 | Rest product | `Server` |

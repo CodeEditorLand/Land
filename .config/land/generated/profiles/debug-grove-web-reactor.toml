@@ -3,6 +3,7 @@
 # Compiler profile: dev
 # Cargo features are supplied by the generated alias.
 # Shell environment wins over [env] unless a key uses force = true.
+# Extension host: GroveWASM (experimental/unavailable: no runnable Grove host is launched; extensions disabled)
 
 [build]
 profile = "dev"
@@ -33,6 +34,7 @@ LandBundleRelease = "false"
 LandBundleRoute = "GroveWeb"
 LandBundleShims = "rest-payload"
 LandBundleVariant = "browser"
+LandExtensionHost = "GroveWASM"
 LandPreset = "GroveWeb"
 LandRoute = "R18"
 LiveReloadPort = "8129"

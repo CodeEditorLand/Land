@@ -10,7 +10,7 @@
 
 ## When to use this build
 
-Use this when the Electron shell must load the bundled workbench for desktop-focused testing.
+Use this when you need the legacy Electron-compat profile on Tauri to load the bundled desktop workbench through the Electron-shaped shims. It does not run Electron.
 
 This profile selects the **Electron** preset and resolves to the `Electron` shell with the **Full** icon (`full`). Its shell default flavor list is `Full`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Desktop` [Rest][Rest] ⛱️ product.
 
@@ -18,13 +18,13 @@ This profile selects the **Electron** preset and resolves to the `Electron` shel
 
 This profile selects the **Electron** preset: shell `Electron`, workbench `Desktop`, extension host `ServerNode`, transport `ElectronIPC`, compile `Desktop`.
 
-The app runs inside an Electron shell. The desktop workbench is loaded by Electron rather than Tauri.
+The app runs inside a Tauri-built Mountain package. The `Electron` shell label is a legacy Electron-compat shim: Wind installs Electron globals over Tauri, Rest polyfills `ipcRenderer`/`process`, and Sky's Electron layout uses Tauri events. No Electron runtime is used.
 
 The desktop workbench is used.
 
 Extensions run in the server-side Node host.
 
-Renderer-to-backend traffic uses Electron IPC.
+The `ElectronIPC` label is a legacy Electron-compat mapping: renderer-to-backend traffic uses Tauri events through the Electron-shaped shim, not Electron IPC.
 
 The build compiles the desktop workbench.
 
@@ -43,7 +43,7 @@ The shell's default flavor list is `Full`. It applies when you build through `--
 | Shell default flavor (via --Variant) | [Full](../Flavors/Full.md) |
 | Icon variant | Full (`full`) |
 | Cargo profile | `dev` |
-| Cargo features | `DevLog` |
+| Cargo features | `FeatureCore, DevLog` |
 | Pack | `electron` |
 | Boot | `true` |
 | Rest product | `Desktop` |
@@ -103,7 +103,6 @@ The shell's default flavor list is `Full`. It applies when you build through `--
 | `Pack` | `electron` |
 | `Boot` | `true` |
 | `NODE_ENV` | `development` |
-| `NODE_VERSION` | `22` |
 | `Bundle` | `true` |
 | `Clean` | `true` |
 | `Compile` | `false` |
@@ -129,6 +128,8 @@ cargo land-check-debug-electron-bundled
 ```
 
 The build runs the Tauri pipeline and emits the native binary `Element/Mountain/Target/debug/Mountain` (`.exe` on Windows) with the Tauri resource set; package it as Tauri. The shell variant is `Electron` and the workbench entry is `Desktop`.
+
+The `Electron` shell label is a legacy Electron-compat shim on Tauri; no Electron runtime is used.
 
 - [Build manual index](../README.md)
 - [All build profiles](README.md)

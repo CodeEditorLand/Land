@@ -12,11 +12,11 @@
 
 Use Reactor when you want the opt-in Rust execution core compiled into the build: single-owner state reactors plus completion-driven proactor operations. It is a feature overlay, not a tier-routing or packaging choice, so pair it with `RustOnly`, `NodeFirst` or `Full`, and with `Bundled` when you want the bundled workbench.
 
-Reactor/Proactor core overlay: enables Mountain's opt-in ReactorBackend umbrella; orthogonal to tier routing and packaging.
+Reactor/Proactor core overlay: enables Mountain's ReactorBackend umbrella for explicit flavor composition; every generated route profile also has a paired -reactor variation; orthogonal to tier routing and packaging.
 
 This flavor uses the **Reactor** icon (`reactor`). It is the default for 0 shell entries and is included in the shell default of 0 profile entries. The overlay and resolved environment tables below show exactly what changes. The dedicated [Reactor and Proactor cores](../Reactor.md) page explains both execution roles, the Cargo gates, and the icon source.
 
-This is the Reactor feature overlay itself. It composes with every base identity: Default, RustOnly, NodeFirst, Full, Bundled, Embedded and Minimal. When enabled, the resolved icon is **Reactor** (`reactor`) while the base tier and packaging behavior stay unchanged. See [Reactor and Proactor cores](../Reactor.md) for the full compatibility matrix.
+This is the Reactor feature overlay itself. Every authored route profile has a separate `-reactor` generated build that adds `ReactorBackend`; this overlay remains available for explicit flavor composition with Default, RustOnly, NodeFirst, Full, Bundled, Embedded and Minimal. The resolved icon is **Reactor** (`reactor`) while the base tier and packaging behavior stay unchanged. See [Reactor and Proactor cores](../Reactor.md) for the full compatibility matrix.
 
 | Overlay key | Value |
 | --- | --- |
@@ -76,11 +76,11 @@ Maintain Build --Profile debug-bundled --Env CargoFeatures=ReactorBackend
 Maintain Icon --Flavor Reactor
 ```
 
-`Reactor` is a feature overlay, not a tier flavor. It can be combined with `RustOnly`, `NodeFirst`, `Full` and `Bundled`. It enables `ReactorBackend` (all declared `Reactor*` gates, including the `ReactorBuild` build-script lane). `LAND_REACTOR_BUILD` is a separate cache/timing switch (on by default; set `0` to disable) and does not turn on the gated runtime by itself.
+`Reactor` is a feature overlay, not a tier flavor. It can be combined with `RustOnly`, `NodeFirst`, `Full` and `Bundled`. It enables `ReactorBackend` (all declared `Reactor*` gates, including the `ReactorBuild` build-script lane). `LAND_REACTOR_BUILD=1` is a separate cache/timing switch and does not turn on the gated runtime by itself.
 
 ## Operating behavior
 
-`Reactor` is a feature overlay, not a tier-routing or packaging overlay. It sets `CargoFeatures=ReactorBackend`, enabling every declared `Reactor*` Cargo gate: the single-owner state reactors and the completion-driven proactor slices. It includes the build-script lane `ReactorBuild`; the separate `LAND_REACTOR_BUILD` caches and timings are enabled by default independently of the overlay (set `0` to disable). The overlay contributes the `Reactor` icon and leaves `Tier*`, `ProductFlavor`, `Pack` and `Boot` unchanged, so it can be combined with `RustOnly`, `NodeFirst`, `Full` and `Bundled`. `RestReactorBuild` is a separate Rest Cargo gate.
+`Reactor` is a feature overlay, not a tier-routing or packaging overlay. It sets `CargoFeatures=ReactorBackend`, enabling every declared `Reactor*` Cargo gate: the single-owner state reactors and the completion-driven proactor slices. It includes the build-script lane `ReactorBuild`, but does not by itself turn on the separate `LAND_REACTOR_BUILD=1` caches or timings. The overlay contributes the `Reactor` icon and leaves `Tier*`, `ProductFlavor`, `Pack` and `Boot` unchanged, so it can be combined with `RustOnly`, `NodeFirst`, `Full` and `Bundled`. `RestReactorBuild` is a separate Rest Cargo gate.
 
 ## Shells that default to this flavor
 

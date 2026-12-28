@@ -3,6 +3,7 @@
 # Compiler profile: release
 # Cargo features are supplied by the generated alias.
 # Shell environment wins over [env] unless a key uses force = true.
+# Extension host: GroveWASM (experimental/unavailable: no runnable Grove host is launched; extensions disabled)
 
 [build]
 profile = "release"
@@ -33,6 +34,7 @@ LandBundleRelease = "true"
 LandBundleRoute = "Grove"
 LandBundleShims = "rest-payload electron-ipc"
 LandBundleVariant = "electron"
+LandExtensionHost = "GroveWASM"
 LandPreset = "Grove"
 LandRoute = "R6"
 LiveReloadPort = "8129"

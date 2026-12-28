@@ -88,9 +88,13 @@ Maintain Build --Profile debug-mountain
 ## Profiles using this shell variant
 
 - [debug-headless](../Profiles/debug-headless.md)
+- [debug-headless-reactor](../Profiles/debug-headless-reactor.md)
 - [debug-server-node](../Profiles/debug-server-node.md)
+- [debug-server-node-reactor](../Profiles/debug-server-node-reactor.md)
 - [production-headless](../Profiles/production-headless.md)
+- [production-headless-reactor](../Profiles/production-headless-reactor.md)
 - [production-server-node](../Profiles/production-server-node.md)
+- [production-server-node-reactor](../Profiles/production-server-node-reactor.md)
 
 - [Build manual index](../README.md)
 - [All shell variants](README.md)

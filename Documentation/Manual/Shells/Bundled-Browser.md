@@ -88,8 +88,11 @@ Maintain Build --Profile debug-mountain
 ## Profiles using this shell variant
 
 - [debug-browser-bundled](../Profiles/debug-browser-bundled.md)
+- [debug-browser-bundled-reactor](../Profiles/debug-browser-bundled-reactor.md)
 - [debug-grove-web](../Profiles/debug-grove-web.md)
+- [debug-grove-web-reactor](../Profiles/debug-grove-web-reactor.md)
 - [production-grove-web](../Profiles/production-grove-web.md)
+- [production-grove-web-reactor](../Profiles/production-grove-web-reactor.md)
 
 - [Build manual index](../README.md)
 - [All shell variants](README.md)

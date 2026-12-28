@@ -19,14 +19,13 @@ include = [
 [build]
 target-dir = "Target"
 rustdocflags = ["-Zunstable-options", "--enable-index-page"]
-# `jobs` is intentionally unset: Cargo defaults to the host's logical CPU
-# count (12 on the matrix host), while a hardcoded 8 left a third of the
-# machine idle on every cold compile.
+jobs = 8
 
 [env]
-# Content-addressed build caches and stage timings default on. Set
-# LAND_REACTOR_BUILD=0 in the calling shell to opt out.
-LAND_REACTOR_BUILD = "1"
+# Incremental compilation is off everywhere: it writes per-crate state that
+# sccache cannot cache and makes every dev compile non-cacheable. A full
+# rebuild of a changed crate is cheaper than keeping the state.
+CARGO_INCREMENTAL = "0"
 # Common / Mountain: pin the macOS deployment target for C dependencies.
 MACOSX_DEPLOYMENT_TARGET = { value = "10.13", force = true }
 # Mountain: Miri needs OS-call isolation disabled so Tauri's
@@ -52,27 +51,29 @@ vcs = "git"
 rustdoc-scrape-examples = true
 
 [profile.dev]
-incremental = true
+incremental = false
 split-debuginfo = "unpacked"
 debug = 0
 strip = "debuginfo"
 panic = "abort"
 
 # Dev dependencies: dev-default optimisation (0) and no incremental state.
-# Keeping incremental compilation limited to the workspace's own dev crates
-# bounds disk use; dependencies would otherwise write tens of gigabytes of
-# per-crate incremental state. Each Element names its hot crates at
+# Full `opt-level = 3` on all 600+ dependency crates made a cold dev build cost
+# as much as a release build, and `incremental` made every dependency
+# non-cacheable in sccache. Each Element names its hot crates at
 # `opt-level = 3` below; everything else stays at this fast default.
 [profile.dev.package."*"]
 opt-level = 0
 incremental = false
-
-# `[profile.release]` lives only in the workspace manifest (`Cargo.toml`).
-# Cargo lets config profile settings override the manifest, so repeating the
-# table here silently won: this file's `lto = true` overrode the manifest's
-# documented `lto = false` (disabled after the rustc 1.102 nightly ICE in
-# `rustc_codegen_llvm::back::lto::thin_lto`). One owner for the release
-# profile: the manifest. Do not re-add `[profile.release]` here.
+[profile.release]
+opt-level = 3
+codegen-units = 1
+debug = false
+# `lto = true` is fat LTO; it ICEd on rustc 1.102.0-nightly (e25a27c33) in
+# rustc_codegen_llvm::back::lto::thin_lto - set false if it returns.
+lto = true
+panic = "abort"
+strip = true
 
 [target.wasm32-wasi]
 rustflags = ["-C", "link-arg=-zstack-size=1048576"]

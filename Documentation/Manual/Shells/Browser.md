@@ -88,6 +88,7 @@ Maintain Build --Profile debug-mountain
 ## Profiles using this shell variant
 
 - [web-browser](../Profiles/web-browser.md)
+- [web-browser-reactor](../Profiles/web-browser-reactor.md)
 
 - [Build manual index](../README.md)
 - [All shell variants](README.md)

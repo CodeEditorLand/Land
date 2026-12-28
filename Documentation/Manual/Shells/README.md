@@ -14,16 +14,16 @@ A shell selects the shell page and workbench entry. Its default flavor list is a
 
 |  | Shell | Default flavor | Workbench entry | Pack / Boot | Profiles |
 | --- | --- | --- | --- | --- | --- |
-| <img src="../Assets/Icons/default/icon.png" width="28" height="28" alt="Browser icon" /> | [Browser](../Shells/Browser.md) | Default (no overlay) | `Element/Sky/Source/Workbench/Browser.astro` | `` / `false` | 1 |
+| <img src="../Assets/Icons/default/icon.png" width="28" height="28" alt="Browser icon" /> | [Browser](../Shells/Browser.md) | Default (no overlay) | `Element/Sky/Source/Workbench/Browser.astro` | `` / `false` | 2 |
 | <img src="../Assets/Icons/default/icon.png" width="28" height="28" alt="BrowserProxy icon" /> | [BrowserProxy](../Shells/BrowserProxy.md) | Default (no overlay) | `Element/Sky/Source/Workbench/BrowserProxy/Layout.astro` | `` / `false` | 0 |
-| <img src="../Assets/Icons/bundled/icon.png" width="28" height="28" alt="Bundled/Browser icon" /> | [Bundled/Browser](../Shells/Bundled-Browser.md) | `Full` + `Bundled` | `Element/Sky/Source/Workbench/Bundled/Browser/Entry.ts` | `browser` / `true` | 3 |
+| <img src="../Assets/Icons/bundled/icon.png" width="28" height="28" alt="Bundled/Browser icon" /> | [Bundled/Browser](../Shells/Bundled-Browser.md) | `Full` + `Bundled` | `Element/Sky/Source/Workbench/Bundled/Browser/Entry.ts` | `browser` / `true` | 6 |
 | <img src="../Assets/Icons/bundled/icon.png" width="28" height="28" alt="Bundled/Electron icon" /> | [Bundled/Electron](../Shells/Bundled-Electron.md) | `Full` + `Bundled` | `Element/Sky/Source/Workbench/Bundled/Electron/Entry.ts` | `electron` / `true` | 0 |
 | <img src="../Assets/Icons/bundled/icon.png" width="28" height="28" alt="Bundled/Sessions icon" /> | [Bundled/Sessions](../Shells/Bundled-Sessions.md) | `Full` + `Bundled` | `Element/Sky/Source/Workbench/Bundled/Sessions/Entry.ts` | `sessions` / `true` | 0 |
-| <img src="../Assets/Icons/bundled/icon.png" width="28" height="28" alt="Bundled/Workbench icon" /> | [Bundled/Workbench](../Shells/Bundled-Workbench.md) | `Full` + `Bundled` | `Element/Sky/Source/Workbench/Bundled/Workbench/Entry.ts` | `workbench` / `true` | 17 |
-| <img src="../Assets/Icons/full/icon.png" width="28" height="28" alt="Electron icon" /> | [Electron](../Shells/Electron.md) | `Full` | `Element/Sky/Source/Workbench/Electron/Layout.astro` | `` / `false` | 2 |
-| <img src="../Assets/Icons/rustonly/icon.png" width="28" height="28" alt="Mountain icon" /> | [Mountain](../Shells/Mountain.md) | `RustOnly` | `Element/Sky/Source/Workbench/Mountain.astro` | `` / `false` | 21 |
+| <img src="../Assets/Icons/bundled/icon.png" width="28" height="28" alt="Bundled/Workbench icon" /> | [Bundled/Workbench](../Shells/Bundled-Workbench.md) | `Full` + `Bundled` | `Element/Sky/Source/Workbench/Bundled/Workbench/Entry.ts` | `workbench` / `true` | 34 |
+| <img src="../Assets/Icons/full/icon.png" width="28" height="28" alt="Electron icon" /> | [Electron](../Shells/Electron.md) | `Full` | `Element/Sky/Source/Workbench/Electron/Layout.astro` | `` / `false` | 4 |
+| <img src="../Assets/Icons/rustonly/icon.png" width="28" height="28" alt="Mountain icon" /> | [Mountain](../Shells/Mountain.md) | `RustOnly` | `Element/Sky/Source/Workbench/Mountain.astro` | `` / `false` | 42 |
 | <img src="../Assets/Icons/rustonly/icon.png" width="28" height="28" alt="Mountain/WebviewHost icon" /> | [Mountain/WebviewHost](../Shells/Mountain-WebviewHost.md) | `RustOnly` | `Element/Sky/Source/Shell/Mountain/WebviewHost.astro` | `` / `false` | 0 |
-| <img src="../Assets/Icons/nodefirst/icon.png" width="28" height="28" alt="Node icon" /> | [Node](../Shells/Node.md) | `NodeFirst` | `Element/Sky/Source/Workbench/Default.astro` | `` / `false` | 4 |
+| <img src="../Assets/Icons/nodefirst/icon.png" width="28" height="28" alt="Node icon" /> | [Node](../Shells/Node.md) | `NodeFirst` | `Element/Sky/Source/Workbench/Default.astro` | `` / `false` | 8 |
 
 - [Building](../../GitHub/Building.md)
 - [Build matrix](../../GitHub/BuildMatrix.md)
