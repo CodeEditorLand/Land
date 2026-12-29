@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: whether the cache is enabled, its directory, its byte budget
-//!   (`0` disables pruning), the collector version every key carries, and the
-//!   scan thread count (`0` = the process-wide rayon pool).
+//! - `Struct`: whether the cache is enabled, its directory (the Store-owned
+//!   redb cache database lives below it), its byte budget (`0` disables
+//!   pruning), the collector version every key carries, and the scan thread
+//!   count (`0` = the process-wide rayon pool).
 //! - `Resolve::Fn(Fallback_Directory, Version)` reads `LAND_FACT_CACHE` through
 //!   the typed environment accessor (on by default; `0`, `false`, `off`, `no`
 //!   or `disabled` disables), `LAND_FACT_CACHE_DIR`,

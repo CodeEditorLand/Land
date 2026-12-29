@@ -1,0 +1,35 @@
+//! # LibraryStore::Cache::FactScan::Prune: keep the cache database bounded
+//!
+//! ## Contract
+//!
+//! - `Fn(<Configuration>, <Clock>) -> Result<usize, String>`: when the cache
+//!   database exists, removes the oldest records (stored write timestamp, key
+//!   as tie-break) until the total record bytes fit `Max_Bytes`; `Max_Bytes ==
+//!   0` disables the budget and removes nothing; returns the number of records
+//!   removed.
+//! - `MUST` return `Ok(0)` and create nothing when the cache database is
+//!   absent.
+//! - `MUST` run the removal in one redb write transaction on the shared
+//!   single-writer handle; a concurrent writer is waited for through the
+//!   shared `Tabular::Storage::Open` bounded lock retry.
+//!
+//! ## Limits
+//!
+//! - The stored write timestamp is the only age signal; a cache copied from
+//!   another tree keeps its timestamps and may evict an old but still-useful
+//!   record, which only costs one recomputation.
+
+/// Prune the cache database to its record-byte budget.
+pub fn Fn(
+	Configuration:&Hosted::FactScan::Configuration::Struct,
+
+	Clock:&dyn Hosted::Time::Clock,
+) -> Result<usize, String> {
+	if !super::Path::Fn(Configuration).is_file() {
+		return Ok(0);
+	}
+
+	let Session = super::Session::Open(Configuration)?;
+
+	Session.Prune(Configuration.Max_Bytes, Clock)
+}

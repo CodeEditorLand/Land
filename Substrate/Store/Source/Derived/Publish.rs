@@ -78,6 +78,12 @@ pub(super) fn Write(
 		.begin_write()
 		.map_err(|Problem| format!("begin derived write: {Problem}"))?;
 
+	let mut Metadata_Table = Write
+		.open_table(
+			Tabular::Storage::Table::Foundation::Identity::Metadata::Const,
+		)
+		.map_err(|Problem| format!("open Metadata table: {Problem}"))?;
+
 	let mut Total = 0usize;
 
 	for (Kind, Encoded) in &Encoded_By_Kind {
@@ -112,12 +118,6 @@ pub(super) fn Write(
 		let Metadata_Key = format!("Metadata/derived/{}", Kind.Name());
 
 		let Digest_Key = format!("Metadata/derived/{}/digest", Kind.Name());
-
-		let mut Metadata_Table = Write
-			.open_table(
-				Tabular::Storage::Table::Foundation::Identity::Metadata::Const,
-			)
-			.map_err(|Problem| format!("open Metadata table: {Problem}"))?;
 
 		let Stored_Metadata = match Metadata_Table
 			.get(Metadata_Key.as_str())
@@ -213,6 +213,8 @@ pub(super) fn Write(
 
 		Total += Encoded.len();
 	}
+
+	drop(Metadata_Table);
 
 	Write
 		.commit()

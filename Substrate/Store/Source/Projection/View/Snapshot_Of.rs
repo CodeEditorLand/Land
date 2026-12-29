@@ -5,6 +5,17 @@ pub(super) fn Fn(
 
 	Each:&Type,
 ) -> Result<Snapshot, String> {
+	let Family_Snapshot = crate::Foundation::Family::Snapshot::Fn(Store)?;
+
+	From_Snapshot(&Family_Snapshot, Each)
+}
+
+/// Recompute one view's snapshot from an already-open family read snapshot.
+pub(super) fn From_Snapshot(
+	Family_Snapshot:&crate::Foundation::Family::Snapshot::Type,
+
+	Each:&Type,
+) -> Result<Snapshot, String> {
 	let Known:Vec<&str> = crate::Foundation::Family::All::Fn()
 		.iter()
 		.map(|One| One.Name)
@@ -18,7 +29,7 @@ pub(super) fn Fn(
 			format!("view `{}` reads `{Table}`, which no family owns", Each.ID)
 		));
 
-		let Digest = crate::Foundation::Family::Table_Digest::Fn(Store, Table)?;
+		let Digest = Family_Snapshot.Digest(Table)?;
 
 		Reads.push((Table.clone(), Digest));
 	}

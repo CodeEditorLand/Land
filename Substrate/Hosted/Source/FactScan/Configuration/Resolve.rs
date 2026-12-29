@@ -12,7 +12,7 @@
 //!   `1..=64`, `0` or invalid = the global rayon pool).
 //! - `MUST` default the directory to `$CARGO_TARGET_DIR/fact-cache` when that
 //!   variable is set, else `Fallback_Directory` (the caller's build-output
-//!   `fact-cache` directory).
+//!   `fact-cache` directory holding the Store-owned redb cache database).
 //!
 //! ## Limits
 //!

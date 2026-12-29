@@ -6,10 +6,11 @@
 //!   digest of the input it consumed, the state hash it produced and whether
 //!   the state stopped moving (`Settled` = the fixed point was reached).
 //! - `Advance(<Store>) -> <Round>`: `Input` MUST cover every family's table
-//!   content digest (`Family::Table_Digest`), excluding `Round` and `Commitlog`
-//!   because they record the round itself; `State` MUST cover `Input` and every
-//!   remaining family's row count; `Settled` MUST be true iff `State` equals
-//!   the previous round's `State`.
+//!   content digest (`Family::Snapshot::Digest`), excluding `Round` and
+//!   `Commitlog` because they record the round itself; `State` MUST cover
+//!   `Input` and every remaining family's row count (`Family::Snapshot::
+//!   Count`); `Settled` MUST be true iff `State` equals the previous round's
+//!   `State`.
 //! - `Round` MUST count from 1; a round without an input digest or a state hash
 //!   is refused at write.
 //!

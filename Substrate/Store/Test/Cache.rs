@@ -1,0 +1,54 @@
+//! # LibraryStore::Test::Cache: typed redb fact-scan cache records
+//!
+//! ## Contract
+//!
+//! - `Record::Encode`/`Decode` round-trip the typed binary envelope, reject a
+//!   foreign schema, a key mismatch, trailing bytes and corrupt bytes as a
+//!   miss, and refuse an empty key on encode.
+//! - `Session::Write` returns `Ok(true)` for a new or healed record and
+//!   `Ok(false)` for identical stored record bytes; `Read` misses on corrupt
+//!   or foreign records; `Count`/`Keys` reflect stored rows.
+//! - `Prune` removes the oldest records (stored write timestamp, key as
+//!   tie-break) until the record bytes fit the budget; `Clear` removes every
+//!   record; both return `Ok(0)` and create nothing when the database is
+//!   absent.
+//! - Parallel workers share one `Session` writer handle; every write commits
+//!   and every record reads back.
+//! - The cache directory holds only the Store-owned `records.redb` database:
+//!   no JSON or temporary record files.
+//!
+//! ## Limits
+//!
+//! - Scratch directories live under the OS temp dir and are removed by each
+//!   leaf; no test touches the committed store.
+
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+#![allow(
+	non_snake_case,
+	non_camel_case_types,
+	non_upper_case_globals,
+	dead_code,
+	unused_imports,
+	unused_variables,
+	unused_assignments,
+	unused_mut,
+	clippy::single_match,
+	clippy::collapsible_match,
+	clippy::match_like_matches_macro,
+	clippy::needless_match,
+	clippy::question_mark,
+	clippy::tabs_in_doc_comments,
+	clippy::unnecessary_lazy_evaluations
+)]
+
+#[path = "Cache/Record_Codec.rs"]
+pub mod Record_Codec;
+
+#[path = "Cache/Session_Read_Write_Heal.rs"]
+pub mod Session_Read_Write_Heal;
+
+#[path = "Cache/Prune_Oldest_First.rs"]
+pub mod Prune_Oldest_First;
+
+#[path = "Cache/Parallel_Workers_Share_Session.rs"]
+pub mod Parallel_Workers_Share_Session;

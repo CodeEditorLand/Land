@@ -133,7 +133,7 @@ pub(super) fn Read_Kind(
 
 	let mut Out:Vec<Row::Type> = Vec::new();
 
-	let mut Encoded:Vec<(String, Vec<u8>)> = Vec::new();
+	let mut Hasher = Digest::Builder::New();
 
 	match Read.open_table(Kind.Table()) {
 		Ok(Table) => {
@@ -146,9 +146,9 @@ pub(super) fn Read_Kind(
 
 				let Key = Row_Key.value().to_string();
 
-				let Raw = Bytes.value().to_vec();
+				let Raw = Bytes.value();
 
-				let Row = Codec::Decode(&Raw).map_err(|Problem| {
+				let Row = Codec::Decode(Raw).map_err(|Problem| {
 					format!(
 						"derived table `{}` row `{}`: {Problem}",
 						Kind.Name(),
@@ -174,7 +174,9 @@ pub(super) fn Read_Kind(
 					));
 				}
 
-				Encoded.push((Key, Raw));
+				if Metadata_Digest.is_some() {
+					Hasher.Row(&Key, Raw);
+				}
 
 				Out.push(Row);
 			}
@@ -210,7 +212,7 @@ pub(super) fn Read_Kind(
 		}
 
 		if let Some(Stored_Digest) = &Metadata_Digest {
-			let Computed = Digest::Rows(&Encoded);
+			let Computed = Hasher.Finish();
 
 			if Stored_Digest != &Computed {
 				return Err(format!(

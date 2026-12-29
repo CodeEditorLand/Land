@@ -81,7 +81,9 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 			None
 		};
 
-		let mut Encoded:Vec<(String, Vec<u8>)> = Vec::new();
+		let mut Rows_Count = 0usize;
+
+		let mut Hasher = Digest::Builder::New();
 
 		if Table_Names.contains(&Kind.Table().name().to_string()) {
 			let Table = Read.open_table(Kind.Table()).map_err(|Problem| {
@@ -97,9 +99,9 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 
 				let Row_Key = Row_Key.value().to_string();
 
-				let Raw = Bytes.value().to_vec();
+				let Raw = Bytes.value();
 
-				match Codec::Decode(&Raw) {
+				match Codec::Decode(Raw) {
 					Ok(Row) => {
 						if Row.Kind != Kind {
 							Out.push(format!(
@@ -133,17 +135,19 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 					},
 				}
 
-				Encoded.push((Row_Key, Raw));
+				Rows_Count += 1;
+
+				Hasher.Row(&Row_Key, Raw);
 			}
 		}
 
 		match Metadata_Bytes {
 			None => {
-				if !Encoded.is_empty() {
+				if Rows_Count > 0 {
 					Out.push(format!(
 						"derived kind `{}` has {} row(s) without `{Key}` metadata",
 						Kind.Name(),
-						Encoded.len()
+						Rows_Count
 					));
 				}
 			},
@@ -189,13 +193,13 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 						if let Some(Expected) =
 							Metadata.get("Rows").and_then(|Each| Each.as_u64())
 						{
-							if Expected != Encoded.len() as u64 {
+							if Expected != Rows_Count as u64 {
 								Out.push(format!(
 									"derived kind `{}` metadata rows {Expected} does not match {} stored row(s)",
 
 									Kind.Name(),
 
-									Encoded.len()
+									Rows_Count
 								));
 							}
 						}
@@ -204,7 +208,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 							.get("Digest")
 							.and_then(|Each| Each.as_str())
 						{
-							let Computed = Digest::Rows(&Encoded);
+							let Computed = Hasher.Finish();
 
 							if Stored_Digest != Computed.as_str() {
 								Out.push(format!(

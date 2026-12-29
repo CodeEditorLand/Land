@@ -11,8 +11,8 @@
 //!
 //! ## Limits
 //!
-//! - Keys are strings; the caller turns one into a record path through
-//!   `Store::Path`.
+//! - Keys are strings; `Store::Cache::FactScan` uses one directly as the redb
+//!   key of the typed cache record.
 //! - The schema tag, kind tag and field separators are NUL bytes, which cannot
 //!   occur in a relative path, a hex digest or a version string.
 

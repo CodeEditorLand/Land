@@ -20,6 +20,9 @@ pub mod WriteAtomic;
 #[path = "WriteAtomicBytes.rs"]
 pub mod WriteAtomicBytes;
 
+#[path = "WriteAtomicStream.rs"]
+pub mod WriteAtomicStream;
+
 #[path = "WriteChanged.rs"]
 pub mod WriteChanged;
 

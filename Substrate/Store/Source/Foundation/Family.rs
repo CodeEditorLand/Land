@@ -12,6 +12,11 @@
 //!   differ, remove keys the write no longer owns and leave unchanged rows
 //!   untouched, while keeping the canonical digest, projection metadata and
 //!   commitlog write set identical to a full replace.
+//! - A descriptor's `Count` and `IDs` MUST read redb's stored row count and
+//!   stored keys without decoding any row; `Eval` MUST look one key up
+//!   directly instead of scanning the table.
+//! - `Family::Snapshot::Fn` MUST open the store once and serve many family
+//!   digest, count, key and stored-digest lookups from one read transaction.
 //! - `Family::Set_Digest::Fn` MUST seal a row set as SHA-256 over sorted
 //!   `ID|Digest` lines.
 //! - A row failing validation MUST be refused at write and reported by
@@ -114,6 +119,18 @@ pub mod Stored_Digest;
 
 #[path = "Family/Rehash.rs"]
 pub mod Rehash;
+
+#[path = "Family/Snapshot.rs"]
+pub mod Snapshot;
+
+#[path = "Family/Count_Rows.rs"]
+pub mod Count_Rows;
+
+#[path = "Family/Read_Keys.rs"]
+pub mod Read_Keys;
+
+#[path = "Family/Read_Row.rs"]
+pub mod Read_Row;
 
 /// Declare one record family: struct, key, defaults, validation, table
 /// read/write, consistency check and its descriptor row.
@@ -229,57 +246,51 @@ macro_rules! Family {
 
 			ID:&str,
 		) -> Result<Option<String>, String> {
-			for Each in Read(Store)? {
-				if Each.Key() == ID {
-					let Value = S!(Try(serde_json::to_value(&Each)))?;
+			let Some(Each) = crate::Foundation::Family::Read_Row::Fn::<Type>(
+				Store,
 
-					let mut Out = Hosted::Text::Builder::Struct::New();
+				$Table,
 
-					Out.Text(&format!(
-						"{} {}",
+				ID,
+			)? else {
+				return Ok(None);
+			};
 
-						stringify!($Name),
+			let Value = S!(Try(serde_json::to_value(&Each)))?;
 
-						Each.Key()
-					));
+			let mut Out = Hosted::Text::Builder::Struct::New();
 
-					for Field in &[$( stringify!($Field) ),*] {
-						let Text = match Value.get(*Field) {
-							Some(serde_json::Value::String(Text)) => {
-								Text.clone()
-							},
+			Out.Text(&format!(
+				"{} {}",
 
-							Some(serde_json::Value::Array(Item)) => Item
-								.iter()
-								.map(|One| match One {
-									serde_json::Value::String(Text) => {
-										Text.clone()
-									},
+				stringify!($Name),
 
-									Other => Other.to_string(),
-								})
-								.collect::<Vec<_>>()
-								.join(","),
+				Each.Key()
+			));
 
-							Some(Other) => Other.to_string(),
+			for Field in &[$( stringify!($Field) ),*] {
+				let Text = match Value.get(*Field) {
+					Some(serde_json::Value::String(Text)) => Text.clone(),
 
-							None => String::new(),
-						};
+					Some(serde_json::Value::Array(Item)) => Item
+						.iter()
+						.map(|One| match One {
+							serde_json::Value::String(Text) => Text.clone(),
 
-						Out.Text(&format!(
-							" {}={}",
+							Other => Other.to_string(),
+						})
+						.collect::<Vec<_>>()
+						.join(","),
 
-							Field.to_lowercase(),
+					Some(Other) => Other.to_string(),
 
-							Text
-						));
-					}
+					None => String::new(),
+				};
 
-					return Ok(Some(Out.Finish()));
-				}
+				Out.Text(&format!(" {}={}", Field.to_lowercase(), Text));
 			}
 
-			Ok(None)
+			Ok(Some(Out.Finish()))
 		}
 
 		pub fn Descriptor() -> Tabular::Record::Descriptor::Struct {
@@ -315,10 +326,12 @@ macro_rules! Family {
 
 				Check: concat!(stringify!($Name), "_Consistent"),
 
-				Count: |Store: &std::path::Path| Read(Store).map(|Rows| Rows.len()),
+				Count: |Store: &std::path::Path| {
+					crate::Foundation::Family::Count_Rows::Fn(Store, $Table)
+				},
 
 				IDs: |Store: &std::path::Path| {
-					Read(Store).map(|Rows| Rows.into_iter().map(|Each| Each.Key()).collect())
+					crate::Foundation::Family::Read_Keys::Fn(Store, $Table)
 				},
 
 				Key_Mode: {

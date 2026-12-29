@@ -46,15 +46,11 @@ sequenceDiagram
 
     activate Mountain
     par Post-setup stage 1
-        Mountain->>Mountain: Configuration pass 1
+        Mountain->>Mountain: Configuration merge
     and
         Mountain->>Mountain: Extension scan
     end
-    par Post-setup stage 2
-        Mountain->>Mountain: Configuration re-merge
-    and
-        Mountain->>Vine: Start gRPC server (127.0.0.1:50051)
-    end
+    Mountain->>Vine: Start gRPC server (127.0.0.1:50051)
     Mountain->>Cocoon: Spawn Node.js (Main.js) with LAND_INIT_DATA_FILE, LAND_EXTHOST_SOCKET, ports, token
     deactivate Mountain
 
@@ -130,13 +126,13 @@ sequenceDiagram
     - **Action:** The background task runs the long-running startup stages
       without blocking the setup hook.
     - It waits for the userdata directory task and trusts the local workspace.
-    - **Stage 1:** configuration pass 1 runs in parallel with the extension
-      scan. `ConfigurationInitialize` loads `settings.json` files; the scan
-      populates `ScannedExtensions`.
-    - **Stage 2:** the configuration re-merge runs in parallel with the
-      [Vine][Vine] 🌿 gRPC server start. The re-merge reads extension
-      `contributes.configuration.properties[*].default` values now that the scan
-      is complete.
+    - **Stage 1:** the single configuration merge runs in parallel with the
+      extension scan. `ConfigurationInitialize` loads `settings.json` files and
+      seeds defaults from the generated `Land.ConfigurationModel/1` model; the
+      scan populates `ScannedExtensions` and never feeds the merge, so no
+      post-scan re-merge is needed.
+    - **Stage 2:** the [Vine][Vine] 🌿 gRPC server starts. It needs neither
+      configuration nor the extension scan.
     - [`Vine/Server/Initialize.rs`](../../../Element/Mountain/Configuration/Source/Vine/Server/Initialize.rs)
       validates both addresses and serves `MountainVinegRPCService`,
       `CocoonServiceImpl`, and `RendererService` on `127.0.0.1:50051` with

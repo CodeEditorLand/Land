@@ -41,6 +41,8 @@ pub mod Foundation;
 
 pub mod Build;
 
+pub mod Cache;
+
 pub mod Contract;
 
 pub mod Derived;

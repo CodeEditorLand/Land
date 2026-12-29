@@ -4,7 +4,13 @@
 /// family, so a table written before its declaration carried a `Projection`
 /// still gets its canonical digest.
 pub fn Fn(Store:&Path) -> Result<usize, String> {
+	if !Store.is_file() {
+		return Ok(0);
+	}
+
 	let Families = All::Fn();
+
+	let Read_Snapshot = Snapshot::Fn(Store)?;
 
 	let mut Digests:Vec<(String, String)> = Vec::new();
 
@@ -13,13 +19,15 @@ pub fn Fn(Store:&Path) -> Result<usize, String> {
 			continue;
 		}));
 
-		if (One.Count)(Store).unwrap_or(0) == 0 {
+		if Read_Snapshot.Count(One.Name)? == 0 {
 			continue;
 		}
 
 		Digests
-			.push((Projection.to_string(), Table_Digest::Fn(Store, One.Name)?));
+			.push((Projection.to_string(), Read_Snapshot.Digest(One.Name)?));
 	}
+
+	drop(Read_Snapshot);
 
 	if Digests.is_empty() {
 		return Ok(0);

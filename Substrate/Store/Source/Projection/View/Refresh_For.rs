@@ -9,13 +9,15 @@ pub fn Fn(
 ) -> Result<Vec<Snapshot>, String> {
 	let mut Out:Vec<Snapshot> = Vec::new();
 
+	let Family_Snapshot = crate::Foundation::Family::Snapshot::Fn(Store)?;
+
 	for One in Table {
 		for Each in Reading::Fn(Store, One)? {
 			if Out.iter().any(|Seen| Seen.ID == Each.ID) {
 				continue;
 			}
 
-			Out.push(Snapshot_Of::Fn(Store, &Each)?);
+			Out.push(Snapshot_Of::From_Snapshot(&Family_Snapshot, &Each)?);
 		}
 	}
 

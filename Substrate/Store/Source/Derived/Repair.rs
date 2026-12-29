@@ -148,7 +148,9 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 			}
 		}
 
-		let mut Encoded:Vec<(String, Vec<u8>)> = Vec::new();
+		let mut Rows_Count = 0usize;
+
+		let mut Hasher = Digest::Builder::New();
 
 		let mut Provenance:std::collections::BTreeSet<String> =
 			std::collections::BTreeSet::new();
@@ -167,9 +169,9 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 
 				let Key = Row_Key.value().to_string();
 
-				let Raw = Bytes.value().to_vec();
+				let Raw = Bytes.value();
 
-				let Row = Codec::Decode(&Raw).map_err(|Problem| {
+				let Row = Codec::Decode(Raw).map_err(|Problem| {
 					format!(
 						"derived table `{}` row `{}`: {Problem}",
 						Kind.Name(),
@@ -199,17 +201,19 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 
 				Provenance.insert(Row.Provenance);
 
-				Encoded.push((Key, Raw));
+				Rows_Count += 1;
+
+				Hasher.Row(&Key, Raw);
 			}
 		}
 
-		let Row_Digest = Digest::Rows(&Encoded);
+		let Row_Digest = Hasher.Finish();
 
 		let Metadata = serde_json::json!({
 			"Digest": Row_Digest,
 			"DigestAlgorithm": Digest::Algorithm,
 			"Provenance": Provenance.into_iter().collect::<Vec<_>>().join(","),
-			"Rows": Encoded.len(),
+			"Rows": Rows_Count,
 			"Schema": Kind.Schema(),
 			"Scope": "global",
 		});

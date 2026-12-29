@@ -15,7 +15,8 @@ pub fn Fn(
 		Err(Problem) => return Err(format!("{Problem}")),
 	};
 
-	let mut Out:Vec<(String, Vec<u8>)> = Vec::new();
+	let mut Out:Vec<(String, Vec<u8>)> =
+		Vec::with_capacity(Opened.len().unwrap_or(0) as usize);
 
 	for Each in S!((Opened.iter()) |> Text)? {
 		let (Key, Bytes) = S!((Each) |> Text)?;
@@ -27,4 +28,4 @@ pub fn Fn(
 }
 
 use rayon::prelude::*;
-use redb::{ReadTransaction, ReadableTable, TableDefinition};
+use redb::{ReadTransaction, ReadableTable, ReadableTableMetadata, TableDefinition};

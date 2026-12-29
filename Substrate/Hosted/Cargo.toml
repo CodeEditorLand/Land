@@ -60,6 +60,10 @@ name = "Cache"
 path = "Test/Cache.rs"
 
 [[test]]
+name = "StageCache"
+path = "Test/StageCache.rs"
+
+[[test]]
 name = "Code"
 path = "Test/Code.rs"
 

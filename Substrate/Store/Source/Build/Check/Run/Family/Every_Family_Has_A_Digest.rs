@@ -3,8 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(<Store>) -> Result<Vec<Diagnostic>, String>`: for each non-empty
-//!   family compares `Family::Table_Digest` with `Family::Stored_Digest` and
-//!   reports a missing or stale digest as `Every_Family_Has_A_Digest`.
+//!   family compares the streamed `Family::Snapshot::Digest` with
+//!   `Family::Snapshot::Stored_Digest` from one read transaction and reports a
+//!   missing or stale digest as `Every_Family_Has_A_Digest`.
 //!
 //! ## Limits
 //!
@@ -14,19 +15,19 @@
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
+	let Snapshot = crate::Foundation::Family::Snapshot::Fn(Store)?;
+
 	// Every non-empty family records its canonical digest in Metadata.
 	for Family in crate::Foundation::Family::All::Fn() {
-		if (Family.Count)(Store).unwrap_or(0) == 0 {
+		if Snapshot.Count(Family.Name).unwrap_or(0) == 0 {
 			continue;
 		}
 
-		let Actual = S!(crate::Foundation::Family::Table_Digest::Fn(Store, Family.Name) |> Default);
+		let Actual = Snapshot.Digest(Family.Name).unwrap_or_default();
 
 		let Key = Family.Projection.unwrap_or(Family.Name);
 
-		match crate::Foundation::Family::Stored_Digest::Fn(Store, Key)
-			.unwrap_or(None)
-		{
+		match Snapshot.Stored_Digest(Key).unwrap_or(None) {
 			Some(Stored) if Stored == Actual => {},
 
 			Some(Stored) => {

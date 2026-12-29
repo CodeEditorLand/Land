@@ -32,16 +32,17 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 		Row.Type
 	);
 
-	let Inputs = vec![
-		(
-			String::from("Capability"),
-			crate::Foundation::Family::Table_Digest::Fn(Store, "Capability")?,
-		),
-		(
-			String::from("Route"),
-			crate::Foundation::Family::Table_Digest::Fn(Store, "Route")?,
-		),
-	];
+	let Inputs = {
+		let Snapshot = crate::Foundation::Family::Snapshot::Fn(Store)?;
+
+		vec![
+			(
+				String::from("Capability"),
+				Snapshot.Digest("Capability")?,
+			),
+			(String::from("Route"), Snapshot.Digest("Route")?),
+		]
+	};
 
 	Ok(Value {
 		By:String::from("Feature::Derive"),

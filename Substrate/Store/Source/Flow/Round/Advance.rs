@@ -3,10 +3,10 @@
 //! ## Contract
 //!
 //! - `Fn(<Store>) -> <Round>`: `Input` MUST cover every family's table content
-//!   digest (`Family::Table_Digest`), excluding `Round` and `Commitlog` because
-//!   they record the round itself; `State` MUST cover `Input` and every
-//!   remaining family's row count; `Settled` MUST be true iff `State` equals
-//!   the previous round's `State`.
+//!   digest (`Family::Snapshot::Digest`), excluding `Round` and `Commitlog`
+//!   because they record the round itself; `State` MUST cover `Input` and
+//!   every remaining family's row count (`Family::Snapshot::Count`);
+//!   `Settled` MUST be true iff `State` equals the previous round's `State`.
 //! - The row MUST count from 1 and MUST be appended and returned; a round
 //!   without an input digest or a state hash is refused at write.
 //!
@@ -33,17 +33,27 @@ pub fn Fn(Store:&std::path::Path) -> Result<crate::Flow::Round::Type, String> {
 	// Table that records the round itself is excluded from both digests: the
 	// Round row and the Commitlog entry written by this very transaction, or
 	// the fixed point could never be reached.
+	let Families = crate::Foundation::Family::All::Fn();
+
+	// One read-only open and one read transaction serve every family's digest
+	// and row count, instead of reopening the store and rescanning per family.
+	let Snapshot = match Store.is_file() {
+		true => Some(crate::Foundation::Family::Snapshot::Fn(Store)?),
+
+		false => None,
+	};
+
 	let mut Table:Vec<(String, String)> = Vec::new();
 
-	for Each in crate::Foundation::Family::All::Fn() {
+	for Each in &Families {
 		if Each.Name == "Round" || Each.Name == "Commitlog" {
 			continue;
 		}
 
-		let Digest = if Store.is_file() {
-			crate::Foundation::Family::Table_Digest::Fn(Store, Each.Name)?
-		} else {
-			String::new()
+		let Digest = match &Snapshot {
+			Some(Snapshot) => Snapshot.Digest(Each.Name)?,
+
+			None => String::new(),
 		};
 
 		Table.push((Each.Name.to_string(), Digest));
@@ -59,12 +69,25 @@ pub fn Fn(Store:&std::path::Path) -> Result<crate::Flow::Round::Type, String> {
 
 	let Input = Projective::File::Digest_Of::Fn(&Table_Text);
 
-	let Counts = crate::Foundation::Family::All::Fn()
-		.iter()
-		.filter(|Each| Each.Name != "Round" && Each.Name != "Commitlog")
-		.map(|Each| format!("{}={}", Each.Name, S!(Or((Each.Count)(Store), 0))))
-		.collect::<Vec<_>>()
-		.join(";");
+	let mut Count_Parts:Vec<String> = Vec::new();
+
+	for Each in &Families {
+		if Each.Name == "Round" || Each.Name == "Commitlog" {
+			continue;
+		}
+
+		let Count = match &Snapshot {
+			Some(Snapshot) => Snapshot.Count(Each.Name)?,
+
+			None => 0,
+		};
+
+		Count_Parts.push(format!("{}={}", Each.Name, Count));
+	}
+
+	let Counts = Count_Parts.join(";");
+
+	drop(Snapshot);
 
 	let State =
 		Operational::Seal::Digest::Fn(&[Input.as_str(), Counts.as_str()]);

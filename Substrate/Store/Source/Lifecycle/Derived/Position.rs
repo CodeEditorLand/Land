@@ -31,10 +31,14 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 		Row.Gap
 	);
 
-	let Inputs = vec![(
-		String::from("Family"),
-		crate::Foundation::Family::Table_Digest::Fn(Store, "Position")?,
-	)];
+	let Inputs = {
+		let Snapshot = crate::Foundation::Family::Snapshot::Fn(Store)?;
+
+		vec![(
+			String::from("Family"),
+			Snapshot.Digest("Position")?,
+		)]
+	};
 
 	Ok(Value {
 		By:String::from("Position::Derive"),

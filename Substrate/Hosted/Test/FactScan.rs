@@ -8,10 +8,6 @@
 //!   material.
 //! - A generic record envelope round-trips, accepts only its own identity and
 //!   rejects a mismatched schema, key, version, relative path or digest.
-//! - The record store writes atomically, reuses identical bytes, heals a
-//!   corrupt record, reads a miss for missing/corrupt/foreign data, prunes to
-//!   its byte budget and clears every record without touching files outside its
-//!   configured directory.
 //! - The exclusive lock is RAII, refuses a live holder, takes over a dead-PID
 //!   lock immediately, keeps modification-time age as the fallback for
 //!   unparseable/foreign locks and honours cancellation without touching an
@@ -24,6 +20,8 @@
 //! - Scratch directories live under the OS temp dir, never under the repo.
 //! - No environment mutation, clock waits beyond one bounded lock refusal or
 //!   repository artifact is used; dead-PID tests spawn one short-lived child.
+//! - Typed record storage is tested in `LibraryStore` (`Test/Cache`), because
+//!   Hosted cannot depend on Store.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
@@ -31,14 +29,12 @@ use std::{path::PathBuf, sync::atomic::AtomicBool, time::Duration};
 
 use Hosted::{
 	FactScan::{
-		Configuration,
 		Digest,
 		Key,
 		Lock,
 		Parallel,
 		Record,
 		Stats,
-		Store,
 		Version,
 	},
 	Time::{Manual_Clock, System_Clock},
@@ -52,20 +48,6 @@ enum Payload {
 	Contribution(Vec<String>),
 
 	Symbols { Enums:Vec<(String, String)>, Consts:Vec<(String, String)> },
-}
-
-fn configuration(Directory:PathBuf) -> Configuration::Struct {
-	Configuration::Struct {
-		Enabled:true,
-
-		Directory,
-
-		Max_Bytes:0,
-
-		Version:String::from("hosted-factscan-test/1"),
-
-		Threads:0,
-	}
 }
 
 /// Spawns a short-lived child, waits for it to exit and returns its now-dead
@@ -315,158 +297,6 @@ fn Record_Envelope_Roundtrips_And_Rejects_Foreign_Identity() {
 		"kinds-sha",
 		"enums-sha"
 	));
-}
-
-#[test]
-fn Store_Writes_Reads_Heals_Prunes_And_Clears() {
-	let Root = Scratch::Dir::Fn("hosted-factscan", "store");
-
-	let Cache = Root.join("cache");
-
-	let Configuration = configuration(Cache.clone());
-
-	let Key = String::from("abcdef0123456789");
-
-	let Path = Store::Path::Fn(&Configuration, &Key);
-
-	assert_eq!(
-		Path,
-		Cache.join("records").join("ab").join(format!("{Key}.json"))
-	);
-
-	let Record:Record::Struct<Payload> = Record::Struct::New(
-		&Key,
-		&Configuration.Version,
-		"vs/a.ts",
-		"content-sha",
-		"kinds-sha",
-		"enums-sha",
-		Payload::Symbols {
-			Enums:vec![(String::from("A"), String::from("a"))],
-			Consts:vec![(String::from("B"), String::from("b"))],
-		},
-	);
-
-	assert_eq!(Store::Write::Fn(&Configuration, &Record), Ok(true));
-
-	assert_eq!(Store::Write::Fn(&Configuration, &Record), Ok(false));
-
-	let Loaded:Record::Struct<Payload> =
-		Store::Read::Fn(&Configuration, &Key).expect("record reads back");
-
-	assert_eq!(Loaded.Data, Record.Data);
-
-	assert!(Loaded.Matches(
-		&Key,
-		&Configuration.Version,
-		"vs/a.ts",
-		"content-sha",
-		"kinds-sha",
-		"enums-sha"
-	));
-
-	// A corrupt record is a miss and is healed by the next write.
-	std::fs::write(&Path, b"{\"Schema\":").expect("corrupt record");
-
-	assert!(Store::Read::Fn::<Payload>(&Configuration, &Key).is_none());
-
-	assert_eq!(Store::Write::Fn(&Configuration, &Record), Ok(true));
-
-	assert!(Store::Read::Fn::<Payload>(&Configuration, &Key).is_some());
-
-	// A foreign schema is a miss even when the JSON decodes.
-	let mut Foreign = serde_json::to_value(&Record).expect("record to value");
-
-	Foreign["Schema"] = serde_json::json!("land.fact-cache/foreign");
-
-	std::fs::write(&Path, serde_json::to_vec(&Foreign).expect("foreign bytes"))
-		.expect("write foreign record");
-
-	assert!(Store::Read::Fn::<Payload>(&Configuration, &Key).is_none());
-
-	assert_eq!(Store::Write::Fn(&Configuration, &Record), Ok(true));
-
-	// No temporary sibling remains after writes.
-	let Records = Cache.join("records");
-
-	let Temps:Vec<PathBuf> = std::fs::read_dir(&Records)
-		.expect("records directory")
-		.flatten()
-		.flat_map(|Entry| -> Vec<PathBuf> {
-			std::fs::read_dir(Entry.path())
-				.map(|Each| Each.flatten().map(|One| One.path()).collect())
-				.unwrap_or_default()
-		})
-		.filter(|Each| {
-			Each.extension().and_then(|Each| Each.to_str()) == Some("tmp")
-		})
-		.collect();
-
-	assert!(Temps.is_empty(), "no temporary record is left behind");
-
-	// A fresh temporary file is kept by prune; records over budget are removed.
-	let Fresh_Temp = Records.join("zz").join("fresh.tmp");
-
-	std::fs::create_dir_all(Fresh_Temp.parent().expect("temp parent"))
-		.expect("temp shard");
-
-	std::fs::write(&Fresh_Temp, b"partial").expect("fresh temp");
-
-	let Second:Record::Struct<Payload> = Record::Struct::New(
-		"fedcba9876543210",
-		&Configuration.Version,
-		"vs/b.ts",
-		"content-sha-b",
-		"kinds-sha",
-		"enums-sha",
-		Payload::Contribution(vec![String::from("row")]),
-	);
-
-	assert_eq!(Store::Write::Fn(&Configuration, &Second), Ok(true));
-
-	let mut Budget = Configuration.clone();
-
-	Budget.Max_Bytes = 1;
-
-	let Clock = Manual_Clock::New(1_700_000_000_000);
-
-	assert_eq!(Store::Prune::Fn(&Budget, &Clock), Ok(2));
-
-	assert!(Store::Read::Fn::<Payload>(&Configuration, &Key).is_none());
-
-	assert!(Store::Read::Fn::<Payload>(&Configuration, &Second.Key).is_none());
-
-	assert!(Fresh_Temp.exists(), "a fresh temporary file is not pruned");
-
-	assert!(
-		!Cache.join(Hosted::FactScan::Lock_File).exists(),
-		"prune releases its lock"
-	);
-
-	// Clear removes records and temporaries alike under its lock.
-	assert_eq!(Store::Write::Fn(&Configuration, &Record), Ok(true));
-
-	assert_eq!(Store::Clear::Fn(&Configuration, &Clock), Ok(2));
-
-	assert!(Store::Read::Fn::<Payload>(&Configuration, &Key).is_none());
-
-	assert!(!Fresh_Temp.exists());
-
-	assert!(
-		!Cache.join(Hosted::FactScan::Lock_File).exists(),
-		"clear releases its lock"
-	);
-
-	// A missing records directory creates nothing and removes nothing.
-	let Missing = configuration(Root.join("missing"));
-
-	assert_eq!(Store::Prune::Fn(&Missing, &Clock), Ok(0));
-
-	assert_eq!(Store::Clear::Fn(&Missing, &Clock), Ok(0));
-
-	assert!(!Missing.Directory.exists());
-
-	Scratch::Clean::Fn(&Root);
 }
 
 #[test]

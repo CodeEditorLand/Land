@@ -19,6 +19,12 @@ fn Fn() {
 			Tabular::Storage::Table::Foundation::Identity::Metadata::Const
 		),
 
+		(
+			CacheFactScan,
+
+			Tabular::Storage::Table::Cache::FactScan::Const
+		),
+
 		(Source, Tabular::Storage::Table::Structure::Record::Source::Const),
 
 		(
@@ -628,7 +634,7 @@ fn Fn() {
 		),
 	];
 
-	assert_eq!(Tables.len(), 153);
+	assert_eq!(Tables.len(), 154);
 
 	let mut Seen = BTreeSet::new();
 

@@ -40,24 +40,25 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 		Row.ID, Row.State, Row.Seq, Row.Digest
 	);
 
-	let Inputs = vec![
-		(
-			String::from("Capability"),
-			crate::Foundation::Family::Table_Digest::Fn(Store, "Capability")?,
-		),
-		(
-			String::from("Composition"),
-			crate::Foundation::Family::Table_Digest::Fn(Store, "Composition")?,
-		),
-		(
-			String::from("Route"),
-			crate::Foundation::Family::Table_Digest::Fn(Store, "Route")?,
-		),
-		(
-			String::from("Selection"),
-			crate::Foundation::Family::Table_Digest::Fn(Store, "Selection")?,
-		),
-	];
+	let Inputs = {
+		let Snapshot = crate::Foundation::Family::Snapshot::Fn(Store)?;
+
+		vec![
+			(
+				String::from("Capability"),
+				Snapshot.Digest("Capability")?,
+			),
+			(
+				String::from("Composition"),
+				Snapshot.Digest("Composition")?,
+			),
+			(String::from("Route"), Snapshot.Digest("Route")?),
+			(
+				String::from("Selection"),
+				Snapshot.Digest("Selection")?,
+			),
+		]
+	};
 
 	Ok(Value {
 		By:String::from("Rail::Reduce"),

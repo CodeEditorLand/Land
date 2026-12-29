@@ -4,10 +4,12 @@
 //!
 //! - Declares the leaves: `Read`, `ReadOptional`, `Bytes`, `Write`,
 //!   `WriteChanged`, `WriteChangedBytes`, `WriteAtomic`,
-//!   `WriteAtomicBytes`, `Ensure`, `Clear`, `Copy`, `Canonical`,
-//!   `ResolveMarked` and `Workspace_Root` (`Fn`). `WriteAtomic` delegates to
-//!   `WriteAtomicBytes`; `WriteChanged`/`WriteChangedBytes` write atomically
-//!   only when the bytes differ.
+//!   `WriteAtomicBytes`, `WriteAtomicStream`, `Ensure`, `Clear`, `Copy`,
+//!   `Canonical`, `ResolveMarked` and `Workspace_Root` (`Fn`). `WriteAtomic`
+//!   delegates to `WriteAtomicBytes`, which delegates to `WriteAtomicStream`;
+//!   `WriteAtomicStream` owns the sibling temporary, streaming copy, permission
+//!   preservation and atomic replace. `WriteChanged`/`WriteChangedBytes` write
+//!   atomically only when the bytes differ.
 //! - `Port` owns the one typed file-operation contract (`Request`, `Response`,
 //!   `Error`, `Kind`, `Metadata`, `Entry`) with the `Local`, `Virtual` and
 //!   `Remote` adapters, the asynchronous execution facet (`Async`) and the
@@ -29,7 +31,8 @@
 //! - `Reads` groups `Bytes`, `Canonical`, `Read`, `ReadOptional`,
 //!   `ResolveMarked` and `Workspace_Root`.
 //! - `Writes` groups `Clear`, `Copy`, `Ensure`, `Write`, `WriteAtomic`,
-//!   `WriteAtomicBytes`, `WriteChanged` and `WriteChangedBytes`.
+//!   `WriteAtomicBytes`, `WriteAtomicStream`, `WriteChanged` and
+//!   `WriteChangedBytes`.
 //!
 //! Both categories are public and re-exported at this root, so every original
 //! path (`File::<Child>`) remains valid.
