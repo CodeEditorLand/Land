@@ -53,6 +53,13 @@ fn Fn() {
 
 	assert!(System.Uptime() >= Before);
 
+	// The monotonic instant owner never moves backwards.
+	let First = System_Clock::Instant_Now();
+
+	let Second = System_Clock::Instant_Now();
+
+	assert!(Second >= First);
+
 	// Canonical UTC and fixed-offset local formatting.
 	assert_eq!(Format::UTC_Millis(0), "1970-01-01T00:00:00.000Z");
 
