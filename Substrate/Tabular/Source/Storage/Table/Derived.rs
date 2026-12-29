@@ -37,4 +37,8 @@ pub mod MainThreadProtocol;
 
 pub mod ProvenanceLedger;
 
+pub mod ReactorConformanceCertificate;
+
 pub mod StateAuthority;
+
+pub mod WaterEmitState;

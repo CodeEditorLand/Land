@@ -112,7 +112,7 @@ typed value; the upstream key becomes a predecessor of the caller's key.
 | `Provenance::Domain::Domain`                                 | `Maintain.Provenance`        | generated-artifact provenance manifest                                              |
 | `Derivation::RestFacts::Domain`                              | `Maintain.RestFacts`         | Rest fact snapshot with freshness prelude                                           |
 | `ContributionGraph::Derive::Domain`                          | `Maintain.ContributionGraph` | VS Code contribution graph with profile liveness                                    |
-| `Derivation::Conformance::Domain`                            | `Maintain.Conformance`       | canonical provenance certificate for the deterministic Reactor conformance manifest |
+| `Derivation::Conformance::Domain`                            | `Maintain.Conformance`       | canonical provenance certificate for the recorded Reactor conformance rows |
 
 `Catalog::All()` lists the entries, `Catalog::Validate()` reports structural
 registry findings (including non-canonical id spelling), `Catalog::JSON()`
@@ -188,24 +188,25 @@ catalog row.
   stamp `DirectiveOnly` certificates in memory. The former
   `Land.PlatformFreeze/1`, `feature-matrix/1` certificate and
   `Land.TauriSurface.certificate/1` shapes are retired.
-- `Maintain.Conformance` attests the deterministic Reactor conformance manifest
-  `Element/Mountain/Configuration/Source/IPC/ReactorConformance/Generated/Certificates.json`
-  and emits `Certificates.certificate.json` beside it. `Fingerprint` covers the
-  manifest plus every `.rs` file under `ReactorConformance/` and
-  `Substrate/Reactor/Source/Conformance*`; `Derive` validates schema version,
-  generator, sorted unique `(surface, family)` rows, counts, report
-  totals/fidelity, exact-surface derivation and the conformance exactness rules
-  (`exact` only for a behavioural certificate with at least one check and zero
-  failed/unsupported/gaps; structural certificates never `Exact`). The
-  certificate records `Metadata.Evidence = "RecordedManifestOnly"` and
-  `Metadata.BehaviouralSuitesExecuted = false`: it attests the recorded manifest
-  bytes and verdicts, it never executes a suite and never upgrades a recorded
-  result. Refreshing the manifest still requires the gated Mountain export test
+- `Maintain.Conformance` attests the typed
+  `Store::Derived::Kind::ReactorConformanceCertificate` rows in
+  `Target/Knowledge.redb` published by the gated Mountain export test and emits
+  `Certificates.certificate.json` beside the conformance sources. `Fingerprint`
+  covers the canonical derived-row digest plus every `.rs` file under
+  `ReactorConformance/` and `Substrate/Reactor/Source/Conformance*`; `Derive`
+  validates schema version, generator, sorted unique `(surface, family)` rows,
+  counts, report totals/fidelity, exact-surface derivation and the conformance
+  exactness rules (`exact` only for a behavioural certificate with at least one
+  check and zero failed/unsupported/gaps; structural certificates never
+  `Exact`). The certificate records `Metadata.Evidence = "RecordedManifestOnly"`
+  and `Metadata.BehaviouralSuitesExecuted = false`: it attests the recorded rows
+  and verdicts, it never executes a suite and never upgrades a recorded result.
+  Refreshing the rows still requires the gated Mountain export test
   (`LAND_CONFORMANCE_WRITE=1 cargo test -p Mountain --offline --lib --features ReactorBackend ReactorConformance -- IPC::ReactorConformance`),
   followed by
   `cargo run -q -p Maintain -- Derivations Emit --Only Maintain.Conformance` and
-  `Maintain Provenance`; `ConformanceGate` reports a stale certificate or an
-  inconsistent manifest.
+  `Maintain Provenance`; `ConformanceGate` reports a stale certificate or
+  inconsistent rows.
 
 ## Adding a domain
 

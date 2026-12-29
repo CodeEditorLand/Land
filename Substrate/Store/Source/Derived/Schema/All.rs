@@ -392,7 +392,35 @@ static ImplementationState_Columns:&[Column::Type] = &[
 	Column::Unsigned("WaterRows"),
 ];
 
-static Declarations:[Declaration::Type; 13] = [
+static WaterEmitState_Columns:&[Column::Type] = &[
+	Column::Text("File"),
+	Column::Text("Tree"),
+];
+
+static ReactorConformanceCertificate_Columns:&[Column::Type] = &[
+	Column::Unsigned("CertificateCount"),
+	Column::Unsigned("Checks"),
+	Column::Flag("Exact"),
+	Column::Unsigned("ExactCertificateCount"),
+	Column::Unsigned("ExactSurfaceCount"),
+	Column::TextList("ExactSurfaces"),
+	Column::Unsigned("Failed"),
+	Column::TextList("Families"),
+	Column::Text("Family"),
+	Column::Unsigned("FamilyCount"),
+	Column::Text("Fidelity"),
+	Column::Unsigned("Gaps"),
+	Column::Text("Generator"),
+	Column::Text("Oracle"),
+	Column::Unsigned("Passed"),
+	Column::Unsigned("SchemaVersion"),
+	Column::Text("Suite"),
+	Column::Unsigned("Suites"),
+	Column::Text("Surface"),
+	Column::Unsigned("Unsupported"),
+];
+
+static Declarations:[Declaration::Type; 15] = [
 	Declaration::Type {
 		Kind:Kind::Enum::DecisionPolicy,
 
@@ -509,6 +537,24 @@ static Declarations:[Declaration::Type; 13] = [
 		Version:1,
 
 		Columns:ImplementationState_Columns,
+	},
+	Declaration::Type {
+		Kind:Kind::Enum::WaterEmitState,
+
+		Producer:"Water.Emit",
+
+		Version:1,
+
+		Columns:WaterEmitState_Columns,
+	},
+	Declaration::Type {
+		Kind:Kind::Enum::ReactorConformanceCertificate,
+
+		Producer:"Mountain.ReactorConformance",
+
+		Version:1,
+
+		Columns:ReactorConformanceCertificate_Columns,
 	},
 ];
 

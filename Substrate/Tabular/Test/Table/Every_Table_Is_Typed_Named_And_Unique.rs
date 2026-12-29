@@ -412,6 +412,18 @@ fn Fn() {
 		),
 
 		(
+			DerivedWaterEmitState,
+
+			Tabular::Storage::Table::Derived::WaterEmitState::Const
+		),
+
+		(
+			DerivedReactorConformanceCertificate,
+
+			Tabular::Storage::Table::Derived::ReactorConformanceCertificate::Const
+		),
+
+		(
 			UpstreamConstant,
 
 			Tabular::Storage::Table::Upstream::Constant::Const
@@ -610,7 +622,7 @@ fn Fn() {
 		),
 	];
 
-	assert_eq!(Tables.len(), 151);
+	assert_eq!(Tables.len(), 152);
 
 	let mut Seen = BTreeSet::new();
 

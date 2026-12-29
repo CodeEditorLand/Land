@@ -6,7 +6,8 @@
 //!   `StateAuthority`, `CrossLanguage`, `MainThreadProtocol`,
 //!   `ConfigurationModel`, `FeatureGraph`, `KnowledgeDCEPlan`,
 //!   `KnowledgeDCEState`, `ContributionGraphReport`, `ProvenanceLedger` and
-//!   `IdentifierVocabulary`, `ContributionRegistry`, `ImplementationState`.
+//!   `IdentifierVocabulary`, `ContributionRegistry`, `ImplementationState`,
+//!   `WaterEmitState`, `ReactorConformanceCertificate`.
 //! - `Name`, `Schema` and `Table` MUST map each variant to its stable label,
 //!   schema tag and redb table definition; `Schema` MUST render the tag from
 //!   the `Derived::Schema` registry, so the declared version and the metadata
@@ -66,6 +67,16 @@ pub enum Enum {
 	/// in-flight changes, candidates, verification and completed changes)
 	/// derived by Maintain from the committed tables and facts.
 	ImplementationState,
+
+	/// Water Emit emitted-file state rows per generated Element tree
+	/// (`<Tree>/<File>` -> tree and relative file path), the incremental
+	/// stale-file cleanup state written by the Water Emit generators.
+	WaterEmitState,
+
+	/// Reactor conformance certificate rows: one summary row keyed `Report`
+	/// and one row per recorded `(surface, family)` certificate keyed
+	/// `Certificate/<Surface>\u{1f}<Family>`.
+	ReactorConformanceCertificate,
 }
 
 impl Enum {
@@ -97,6 +108,12 @@ impl Enum {
 			Enum::ContributionRegistry => "ContributionRegistry",
 
 			Enum::ImplementationState => "ImplementationState",
+
+			Enum::WaterEmitState => "WaterEmitState",
+
+			Enum::ReactorConformanceCertificate => {
+				"ReactorConformanceCertificate"
+			},
 		}
 	}
 
@@ -162,12 +179,20 @@ impl Enum {
 			Enum::ImplementationState => {
 				Tabular::Storage::Table::Derived::ImplementationState::Const
 			},
+
+			Enum::WaterEmitState => {
+				Tabular::Storage::Table::Derived::WaterEmitState::Const
+			},
+
+			Enum::ReactorConformanceCertificate => {
+				Tabular::Storage::Table::Derived::ReactorConformanceCertificate::Const
+			},
 		}
 	}
 }
 
 /// Every derived kind, in stable table order.
-pub fn All() -> [Enum; 13] {
+pub fn All() -> [Enum; 15] {
 	[
 		Enum::DecisionPolicy,
 		Enum::StateAuthority,
@@ -182,6 +207,8 @@ pub fn All() -> [Enum; 13] {
 		Enum::IdentifierVocabulary,
 		Enum::ContributionRegistry,
 		Enum::ImplementationState,
+		Enum::WaterEmitState,
+		Enum::ReactorConformanceCertificate,
 	]
 }
 

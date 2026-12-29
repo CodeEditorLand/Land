@@ -177,6 +177,10 @@ fn Kind_Tag(Kind:Kind::Enum) -> u8 {
 		Kind::Enum::ContributionRegistry => 12,
 
 		Kind::Enum::ImplementationState => 13,
+
+		Kind::Enum::WaterEmitState => 14,
+
+		Kind::Enum::ReactorConformanceCertificate => 15,
 	}
 }
 
@@ -207,6 +211,10 @@ fn Kind_From_Tag(Tag:u8) -> Result<Kind::Enum, String> {
 		12 => Ok(Kind::Enum::ContributionRegistry),
 
 		13 => Ok(Kind::Enum::ImplementationState),
+
+		14 => Ok(Kind::Enum::WaterEmitState),
+
+		15 => Ok(Kind::Enum::ReactorConformanceCertificate),
 
 		Other => Err(format!("derived row: unknown kind tag {Other}")),
 	}
