@@ -198,7 +198,17 @@ end-to-end for `open`/`save`/`input`/`message` (filters/`filterList` and
 `ResolveLanguage`/`ResolveURIScheme`; the terminal default profile is sent at
 init (`SendDefaultProfileAtInit`, `land.default`, `DefaultProfilePhase`);
 `UriComponents` replies include on-demand tunnel resolution for `asExternalUri`;
-unknown SCM handles are refused in `UpdateSourceControl`/`RegisterInputBox`;
+SCM provider, group and resource state is owned by the stock renderer
+`MainThreadSCM` (`Element/Sky/Source/Generated/Bridge/SkyBridgeAdapters/SCM.ts`
+declares `SkySCMAdapter` Owner `StockRenderer` with empty `SkySCMChannels`;
+`Element/Mountain/Configuration/Source/Command/SourceControlManagement/Status/GetAllSourceControlManagementState.rs`
+returns empty maps, and
+`Element/Mountain/Configuration/Source/VSCodeAPI/scm/createSourceControl.rs`
+is the pure `createSourceControl` decision tile;
+`UpdateSourceControl`/`RegisterInputBox` are only declared on `Common`'s
+`SourceControlManagement::Provider` trait at
+`Element/Common/Configuration/Source/Services/Project/SourceControlManagement/Provider.rs`
+with no Mountain implementation);
 Linux `notify-send` runs for `nativeHost:showToast`; [Maintain][Maintain] 💪🏻
 updater `.sig` minisign key ids, certificate-store thumbprints and API-key
 notarization are verified; [Cocoon][Cocoon] 🦋 Relay state is reset on port
