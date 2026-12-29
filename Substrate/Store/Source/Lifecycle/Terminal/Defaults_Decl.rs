@@ -1,4 +1,11 @@
 //! # LibraryStore::Lifecycle::Terminal::Defaults_Decl
+//!
+//! Each row names a current exit boundary call site. Rows whose call site
+//! disappeared in the Mountain/SideCar decomposition (`WindowClose`,
+//! `ShutdownDoneExit`, `ServerChildKill`, `SidecarFatal`, `SideCarCLIErrorExit`,
+//! `SidecarServeRunExit`) are retired by removing them here; `Store Checks`
+//! replaces the table from `Defaults()` and `Write_Rows` drops keys this list
+//! no longer owns.
 
 /// The terminal states the system declares today.
 pub(super) fn Fn() -> Vec<Type> {
@@ -12,18 +19,10 @@ pub(super) fn Fn() -> Vec<Type> {
 
 	vec![
 		Row::Fn(
-			"WindowClose",
-			"Mountain",
-			"Close",
-			"Element/Mountain/Configuration/Source/Binary/Main/Entry.rs:1254",
-			"0",
-			Steps,
-		),
-		Row::Fn(
 			"ShutdownExit",
 			"Mountain",
 			"Shutdown",
-			"Element/Mountain/Configuration/Source/Binary/Main/Entry.rs:1292",
+			"Element/Mountain/Configuration/Source/Binary/Main/Entry/Run.rs:206",
 			"0",
 			&[],
 		),
@@ -31,7 +30,7 @@ pub(super) fn Fn() -> Vec<Type> {
 			"CLIErrorExit",
 			"Mountain",
 			"ExitCode",
-			"Element/Mountain/Configuration/Source/Binary/Main/Entry.rs:440",
+			"Element/Mountain/Configuration/Source/Binary/Main/Entry/Parse/Run.rs:428",
 			"1",
 			&[],
 		),
@@ -72,18 +71,10 @@ pub(super) fn Fn() -> Vec<Type> {
 			Steps,
 		),
 		Row::Fn(
-			"SidecarFatal",
-			"SideCar",
-			"ExitCode",
-			"Element/SideCar/Configuration/Source/Main.rs:56",
-			"1",
-			&[],
-		),
-		Row::Fn(
 			"SidecarDownloadFatal",
 			"SideCar",
 			"ExitCode",
-			"Element/SideCar/Configuration/Source/Bin/Download.rs:51",
+			"Element/SideCar/Configuration/Source/Bin/Download.rs:46",
 			"1",
 			&[],
 		),
@@ -91,23 +82,15 @@ pub(super) fn Fn() -> Vec<Type> {
 			"SidecarServeFatal",
 			"SideCar",
 			"ExitCode",
-			"Element/SideCar/Configuration/Source/Serve.rs:51",
+			"Element/SideCar/Configuration/Source/Serve.rs:46",
 			"1",
-			&[],
-		),
-		Row::Fn(
-			"SidecarServeRunExit",
-			"SideCar",
-			"ExitCode",
-			"Element/SideCar/Configuration/Source/CLI/Serve/Run.rs:189",
-			"n",
 			&[],
 		),
 		Row::Fn(
 			"CLIRunErrorExit",
 			"Mountain",
 			"ExitCode",
-			"Element/Mountain/Configuration/Source/Binary/Main/Entry.rs:463",
+			"Element/Mountain/Configuration/Source/Binary/Main/Entry/Parse/Run.rs:484",
 			"2",
 			&[],
 		),
@@ -115,41 +98,26 @@ pub(super) fn Fn() -> Vec<Type> {
 			"ExitRequestedClose",
 			"Mountain",
 			"Close",
-			"Element/Mountain/Configuration/Source/Binary/Main/Entry.rs:1376",
+			"Element/Mountain/Configuration/Source/Binary/Main/Entry/Run.rs:114",
 			"0",
 			Steps,
-		),
-		Row::Fn(
-			"ShutdownDoneExit",
-			"Mountain",
-			"Shutdown",
-			"Element/Mountain/Configuration/Source/Binary/Main/Entry.rs:1427",
-			"0",
-			Steps,
-		),
-		Row::Fn(
-			"ServerChildKill",
-			"Mountain",
-			"Signal",
-			"Element/Mountain/Configuration/Source/ProcessManagement/ServerManagement.rs:421",
-			"SIGKILL",
-			&[],
 		),
 		Row::Fn(
 			"ServeRunStatusExit",
 			"SideCar",
 			"ExitCode",
-			"Element/SideCar/Configuration/Source/CLI/Serve/Run.rs:345",
+			"Element/SideCar/Configuration/Source/CLI/Serve/Run.rs:83",
 			"n",
 			&[],
 		),
 		Row::Fn(
-			"SideCarCLIErrorExit",
-			"SideCar",
-			"ExitCode",
-			"Element/SideCar/Configuration/Source/Main.rs:57",
-			"1",
-			&[],
+			"UpdateQuitAndInstall",
+			"Mountain",
+			"Quit",
+			"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/\
+			 UserData/Update/QuitAndInstall.rs:35",
+			"0",
+			Steps,
 		),
 	]
 }
