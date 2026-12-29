@@ -171,6 +171,8 @@ fn Fn() {
 		vec![Protocol.clone()]
 	);
 
+	drop(Snapshot);
+
 	// Negative control: a digest mismatch is refused by both entry points with
 	// the identical error, and another kind stays readable through the same
 	// snapshot.
@@ -211,6 +213,8 @@ fn Fn() {
 		vec![Rows[1].clone(), Rows[0].clone()]
 	);
 
+	drop(Snapshot);
+
 	Put_Metadata(&Store, "Metadata/derived/MainThreadProtocol", &Original);
 
 	// Negative control: rows without metadata are refused identically.
@@ -233,6 +237,8 @@ fn Fn() {
 		Multi_Error.contains("metadata"),
 		"problem was: {Multi_Error}"
 	);
+
+	drop(Snapshot);
 
 	let _ = std::fs::remove_file(&Store);
 }
