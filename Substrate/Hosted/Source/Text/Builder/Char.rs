@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Struct::Char(<Value>) -> &mut Struct`: appends one character.
+//! - `Struct::Char(<Value>) -> &mut Struct`: appends one character to the
+//!   buffer in place.
 //!
 //! ## Limits
 //!
@@ -11,7 +12,7 @@
 impl Struct {
 	/// Appends one character.
 	pub fn Char(&mut self, Value:char) -> &mut Self {
-		self.Parts.push(Value.to_string());
+		self.Buffer.push(Value);
 
 		self
 	}

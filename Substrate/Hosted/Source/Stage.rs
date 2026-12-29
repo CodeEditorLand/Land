@@ -24,11 +24,17 @@
 //! - `Set_Sink`, `Current_Sink`, `Read`, `Reset`: install, read and clear the
 //!   process-local sink and ring. `Render_JSON` and `Render_Text` render one
 //!   record deterministically.
+//! - `Render_Trace`, `Parse_Trace`, `Write_Trace`, `Read_Trace`: the one
+//!   structured stage-trace format (canonical JSON lines of `Record`), read and
+//!   written through `Hosted::File::WriteAtomic`/`Hosted::File::Read`.
 //! - `Derivation(Cache, Changed)`: maps a `Hosted::Derivation::Cache` outcome
 //!   and emission change flag onto `(Cache_Status, Why_Rebuilt)` so derivation
 //!   callers use one mapping.
 //! - `Cache`: the shared content-addressed skip-if-unchanged stage cache over
 //!   `Hosted::Cache::Manager` + `Hosted::Digest`; see `Stage/Cache.rs`.
+//! - `Budget`: portable relative-only performance budget policy and verdicts
+//!   over paired baseline/measured values and sample medians; see
+//!   `Stage/Budget.rs`.
 //!
 //! ## Limits
 //!
@@ -87,6 +93,29 @@ impl serde::Serialize for Cache_Status {
 		S:serde::Serializer,
 	{
 		Serializer.serialize_str(self.As_Str())
+	}
+}
+
+impl<'de> serde::Deserialize<'de> for Cache_Status {
+	fn deserialize<D>(Deserializer:D) -> Result<Self, D::Error>
+	where
+		D:serde::Deserializer<'de>,
+	{
+		let Text = String::deserialize(Deserializer)?;
+
+		match Text.as_str() {
+			"hit" => Ok(Cache_Status::Hit),
+
+			"repair" => Ok(Cache_Status::Repair),
+
+			"miss" => Ok(Cache_Status::Miss),
+
+			"skip" => Ok(Cache_Status::Skip),
+
+			"uncached" => Ok(Cache_Status::Uncached),
+
+			Other => Err(serde::de::Error::unknown_variant(Other, &["hit", "repair", "miss", "skip", "uncached"])),
+		}
 	}
 }
 
@@ -169,6 +198,59 @@ impl serde::Serialize for Why_Rebuilt {
 		S:serde::Serializer,
 	{
 		Serializer.serialize_str(self.As_Str())
+	}
+}
+
+impl<'de> serde::Deserialize<'de> for Why_Rebuilt {
+	fn deserialize<D>(Deserializer:D) -> Result<Self, D::Error>
+	where
+		D:serde::Deserializer<'de>,
+	{
+		let Text = String::deserialize(Deserializer)?;
+
+		match Text.as_str() {
+			"cold" => Ok(Why_Rebuilt::Cold),
+
+			"input-changed" => Ok(Why_Rebuilt::Input_Changed),
+
+			"output-missing" => Ok(Why_Rebuilt::Output_Missing),
+
+			"output-changed" => Ok(Why_Rebuilt::Output_Changed),
+
+			"generator-changed" => Ok(Why_Rebuilt::Generator_Changed),
+
+			"configuration-changed" => Ok(Why_Rebuilt::Configuration_Changed),
+
+			"cache-disabled" => Ok(Why_Rebuilt::Cache_Disabled),
+
+			"uncacheable" => Ok(Why_Rebuilt::Uncacheable),
+
+			"lock-busy" => Ok(Why_Rebuilt::Lock_Busy),
+
+			"always-run" => Ok(Why_Rebuilt::Always_Run),
+
+			"current" => Ok(Why_Rebuilt::Current),
+
+			"unknown" => Ok(Why_Rebuilt::Unknown),
+
+			Other => Err(serde::de::Error::unknown_variant(
+				Other,
+				&[
+					"cold",
+					"input-changed",
+					"output-missing",
+					"output-changed",
+					"generator-changed",
+					"configuration-changed",
+					"cache-disabled",
+					"uncacheable",
+					"lock-busy",
+					"always-run",
+					"current",
+					"unknown",
+				],
+			)),
+		}
 	}
 }
 
@@ -269,7 +351,7 @@ pub struct Measured {
 }
 
 /// One typed stage telemetry record.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, serde::Deserialize)]
 pub struct Record {
 	/// Canonical stage identifier (for example `Maintain.Provenance`).
 	pub Stage:String,
@@ -598,6 +680,51 @@ pub fn Render_Text(Record:&Record) -> String {
 	)
 }
 
+/// Render records as canonical JSON lines (the structured stage-trace format).
+pub fn Render_Trace(Records:&[Record]) -> String {
+	let mut Out = String::new();
+
+	for Each in Records {
+		Out.push_str(&Render_JSON(Each));
+
+		Out.push('\n');
+	}
+
+	Out
+}
+
+/// Parse canonical JSON lines produced by `Render_Trace`.
+pub fn Parse_Trace(Text:&str) -> Result<Vec<Record>, String> {
+	let mut Out:Vec<Record> = Vec::new();
+
+	for (Index, Line) in Text.lines().enumerate() {
+		let Trimmed = Line.trim();
+
+		if Trimmed.is_empty() {
+			continue;
+		}
+
+		let Record:Record = serde_json::from_str(Trimmed)
+			.map_err(|Cause| format!("stage trace line {}: {Cause}", Index + 1))?;
+
+		Out.push(Record);
+	}
+
+	Ok(Out)
+}
+
+/// Write one structured stage trace atomically through the shared file owner.
+pub fn Write_Trace(At:&std::path::Path, Records:&[Record]) -> Result<(), String> {
+	crate::File::WriteAtomic::Fn(At, &Render_Trace(Records))
+}
+
+/// Read one structured stage trace through the shared file owner.
+pub fn Read_Trace(At:&std::path::Path) -> Result<Vec<Record>, String> {
+	let Text = crate::File::Read::Fn(At)?;
+
+	Parse_Trace(&Text)
+}
+
 #[cfg(test)]
 mod Test {
 	use std::sync::Mutex as Test_Mutex;
@@ -732,5 +859,10 @@ use std::{
 
 use serde::Serialize;
 
+use serde::Deserialize;
+
 #[path = "Stage/Cache.rs"]
 pub mod Cache;
+
+#[path = "Stage/Budget.rs"]
+pub mod Budget;

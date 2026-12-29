@@ -21,6 +21,13 @@
 //!   `false`; a miss runs the unchanged path and records the output digest.
 //!   Cache I/O failures fall back to the unchanged path. Default builds never
 //!   touch the cache.
+//! - `Cache::Decide(At, Text, Producer, Variant, DryRun)`: the narrow public
+//!   entry for a caller-owned form/save pipeline (the codegen
+//!   `Eliminated::Stage`) that reuses the same content-addressed records under
+//!   its own `Variant` tag. A hit verifies the recorded input digest and the
+//!   existing output digest, so the caller skips its form/validation/save work
+//!   and answers unchanged; a miss runs it and `Decision::Commit` records the
+//!   final digest. A dry run never records or refreshes a record.
 //! - `Batch::Fn(Jobs)`: emits independent `(At, Text, Producer)` jobs through
 //!   this same `Write` stage with bounded worker parallelism when
 //!   `LAND_REACTOR_BUILD_PARALLEL` is greater than one, returning each
@@ -77,7 +84,7 @@ pub fn Write(At:&Path, Text:&str, Producer:&str) -> Result::Type<bool> {
 
 pub mod Batch;
 
-mod Cache;
+pub mod Cache;
 
 pub mod Form;
 

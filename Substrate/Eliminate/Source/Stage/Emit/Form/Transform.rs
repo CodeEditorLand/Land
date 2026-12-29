@@ -38,7 +38,11 @@ pub(super) fn Fn(
 		},
 	};
 
-	let Formed = Done.unwrap_or_else(|| Text.to_string());
+	let Formed:Cow<'_, str> = match Done {
+		Some(Formed) => Cow::Owned(Formed),
+
+		None => Cow::Borrowed(Text),
+	};
 
 	if At.extension().and_then(|Each| Each.to_str()) == Some("ts") {
 		Syntactic::TypeScript::Validate::Gate::Fn(
@@ -55,8 +59,10 @@ pub(super) fn Fn(
 		})?;
 	}
 
-	Ok(super::Stamp::Fn(At, Formed, Producer, Language.is_some()))
+	Ok(super::Stamp::Fn(At, Formed.into_owned(), Producer, Language.is_some()))
 }
+
+use std::borrow::Cow;
 
 use std::path::Path;
 

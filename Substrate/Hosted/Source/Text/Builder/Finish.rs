@@ -3,15 +3,15 @@
 //! ## Contract
 //!
 //! - `Struct::Finish() -> String`: consumes the builder and returns the
-//!   accumulated text.
+//!   accumulated buffer without copying it again.
 //!
 //! ## Limits
 //!
-//! - Concatenates the appended parts in order.
+//! - Returns the single buffer; no second join copy is made.
 
 impl Struct {
 	/// Consumes the builder and returns the accumulated text.
-	pub fn Finish(self) -> String { self.Parts.join("") }
+	pub fn Finish(self) -> String { self.Buffer }
 }
 
 use super::Struct;

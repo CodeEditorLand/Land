@@ -7,9 +7,10 @@
 //!   disabled a build never reads or writes the cache.
 //! - `Context::Of() -> Option<Context>`: resolves the cache directory from
 //!   `LAND_REACTOR_BUILD_CACHE` (absolute, or relative to the workspace root)
-//!   or `<workspace>/Target/build-reactor/emit-cache`; the workspace root is
-//!   the nearest ancestor `Cargo.toml` with a `[workspace]` table. It also
-//!   reads the cache limits below.
+//!   or `<Hosted::Cache::Shared::Root(workspace)>/emit-cache`, so worktrees
+//!   and agents of one checkout share emit records; the workspace root is the
+//!   nearest ancestor `Cargo.toml` with a `[workspace]` table. It also reads
+//!   the cache limits below.
 //! - `Write_At(&Context, At, Text, Producer)`: key the output by normalized
 //!   output path, exact input text bytes, producer, inliner/format version tag
 //!   and the default `Options` values. On a hit, where the manifest row for
@@ -17,6 +18,15 @@
 //!   SHA-256 equals the recorded output digest, return `Ok(false)` without
 //!   running `Form`/`Save`; otherwise run the unchanged `Form::Fn` + `Save::Fn`
 //!   path and record the output digest atomically.
+//! - `Decide(At, Text, Producer, Variant, DryRun) -> Option<Decision>`: the
+//!   narrow public entry for a caller-owned form/save pipeline (the codegen
+//!   `Eliminated::Stage`). The key adds the caller's `Variant` tag (for
+//!   example the checked validator plus the script gate). `Decision::Hit()`
+//!   answers whether the recorded input digest and the existing output file's
+//!   SHA-256 both match, so the caller may skip its form/validate/save work and
+//!   report unchanged; `Decision::Commit(Final)` records the output digest on a
+//!   miss (never in a dry run, and `DryRun` also disables hit-timestamp
+//!   refresh). `None` when the cache is disabled or the emit cannot be keyed.
 //! - `MUST` never fail a build because cache I/O failed: an unreadable,
 //!   malformed or unwritable manifest degrades to a miss and the existing path
 //!   still writes the output.
@@ -68,26 +78,31 @@
 //! - `MAX_BYTES` bounds the total size of output files referenced by manifest
 //!   rows, not bytes stored inside the cache directory; evicting a row only
 //!   makes the next emit at that path a miss.
-//! - The source fingerprint is best effort: when the `Eliminate`, `Hosted` and
-//!   `Syntactic` source trees are absent only the static `INLINER` tag
-//!   invalidates cached outputs. The external tsrs binary version is not part
-//!   of the key.
+//! - The source fingerprint is best effort: when the `Eliminate`, `Hosted`,
+//!   `Syntactic` and `Element/Maintain/Generator` source trees are absent only
+//!   the static `INLINER` tag invalidates cached outputs. The external tsrs
+//!   binary version is not part of the key.
 //! - The lock is advisory (`create_new` plus mtime-based stale detection); a
 //!   process paused longer than the stale threshold can lose its lock, so
 //!   commits stay best effort and temp files younger than
 //!   `LAND_REACTOR_EMIT_CACHE_TEMP_GRACE_SECS` (default 300 s) are never
 //!   pruned.
-//! - Format version 2 is part of the key tag and is the manager producer; the
+//! - Format version 3 is part of the key tag and is the manager producer; the
 //!   retired TSV manifest is never read, so the first run after migration is a
-//!   one-time miss that records a manager entry.
+//!   one-time miss that records a manager entry. The caller `Variant` is part
+//!   of the key material, so the checked codegen variant and the unchecked
+//!   `Write_At` variant never share a record.
 
 /// Record/key format version and manager producer identity. Bump it when the
 /// key or record semantics change.
-const FORMAT:&str = "land-emit-cache/2";
+const FORMAT:&str = "land-emit-cache/3";
 
 /// Inliner/format version tag. Bump it whenever the output of `Form`/`Save`
 /// changes; the source fingerprint below catches most edits automatically.
 const INLINER:&str = "eliminate-inliner/1";
+
+/// Key variant of the unchecked `Write_At` pipeline.
+const VARIANT_FORM:&str = "form/1";
 
 /// Cache namespace of emit records in the shared manager.
 const NAMESPACE:&str = "eliminate-emit";
@@ -146,12 +161,7 @@ impl Context {
 				if Given.is_absolute() { Given } else { Workspace.join(Given) }
 			},
 
-			_ => {
-				Workspace
-					.join("Target")
-					.join("build-reactor")
-					.join("emit-cache")
-			},
+			_ => Hosted::Cache::Shared::Root(&Workspace).join("emit-cache"),
 		};
 
 		Some(Self {
@@ -303,8 +313,9 @@ fn Version_Tag(Workspace:&Path) -> String {
 	)
 }
 
-/// Fingerprint of the `Eliminate`, `Hosted` and `Syntactic` source trees,
-/// cached per process; empty when those trees are not beside the workspace.
+/// Fingerprint of the `Eliminate`, `Hosted`, `Syntactic` and Generator
+/// source trees, cached per process; empty when those trees are not beside
+/// the workspace.
 fn Source_Tag(Workspace:&Path) -> String {
 	static Cached:OnceLock<(PathBuf, String)> = OnceLock::new();
 
@@ -320,13 +331,24 @@ fn Source_Tag(Workspace:&Path) -> String {
 }
 
 /// SHA-256 over crate names, sorted relative paths and per-file digests of
-/// every non-test `.rs` file under the inliner, formatting and validation
-/// source trees.
+/// every non-test `.rs` file under the inliner, formatting, validation and
+/// codegen stage source trees.
 fn Source_Fingerprint(Workspace:&Path) -> String {
 	let mut Material = Vec::new();
 
-	for Crate in ["Eliminate", "Hosted", "Syntactic"] {
-		let Root = Workspace.join("Substrate").join(Crate).join("Source");
+	for (Crate, Root) in [
+		("Eliminate", Workspace.join("Substrate").join("Eliminate").join("Source")),
+		("Hosted", Workspace.join("Substrate").join("Hosted").join("Source")),
+		("Syntactic", Workspace.join("Substrate").join("Syntactic").join("Source")),
+		(
+			"Generator",
+			Workspace
+				.join("Element")
+				.join("Maintain")
+				.join("Generator")
+				.join("Source"),
+		),
+	] {
 
 		let mut Files = Vec::new();
 
@@ -363,14 +385,30 @@ fn Source_Fingerprint(Workspace:&Path) -> String {
 }
 
 /// The key of one emit: `At` normalized against the workspace, and the digest
-/// of path, producer, version tag and the exact input text bytes.
+/// of path, producer, variant tag, version tag and the exact input text bytes.
 fn Key_Of(At:&Path, Text:&str, Producer:&str, Context:&Context) -> Option<Key> {
+	Key_Of_Variant(At, Text, Producer, VARIANT_FORM, Context)
+}
+
+/// The key of one emit under a caller variant tag.
+fn Key_Of_Variant(
+	At:&Path,
+	Text:&str,
+	Producer:&str,
+	Variant:&str,
+	Context:&Context,
+) -> Option<Key> {
 	let Path = Key_Path(At, &Context.CWD, &Context.Workspace)?;
 
 	let Tag = Version_Tag(&Context.Workspace);
 
 	let mut Material = Vec::with_capacity(
-		Text.len() + Tag.len() + Path.len() + Producer.len() + 96,
+		Text.len()
+			+ Tag.len()
+			+ Path.len()
+			+ Producer.len()
+			+ Variant.len()
+			+ 112,
 	);
 
 	Material.extend_from_slice(b"land-emit-cache-key/1\0");
@@ -380,6 +418,12 @@ fn Key_Of(At:&Path, Text:&str, Producer:&str, Context:&Context) -> Option<Key> {
 	Material.push(0);
 
 	Material.extend_from_slice(Producer.as_bytes());
+
+	Material.push(0);
+
+	Material.extend_from_slice(&(Variant.len() as u64).to_be_bytes());
+
+	Material.extend_from_slice(Variant.as_bytes());
 
 	Material.push(0);
 
@@ -551,7 +595,8 @@ fn Refresh(
 	let _ = Manager_For(Context).Refresh(Manager_Key);
 }
 
-/// Decide hit or miss for one emit without running the inliner or writing.
+/// Decide hit or miss for one unchecked emit without running the inliner or
+/// writing.
 fn Begin_At(
 	Context:&Context,
 
@@ -561,7 +606,25 @@ fn Begin_At(
 
 	Producer:&str,
 ) -> Option<Plan> {
-	let Key = Key_Of(At, Text, Producer, Context)?;
+	Begin_At_Variant(Context, At, Text, Producer, VARIANT_FORM, true)
+}
+
+/// Decide hit or miss for one emit under a caller variant tag; `Refresh_Hit`
+/// is false on read-only check paths so a hit never writes a timestamp.
+fn Begin_At_Variant(
+	Context:&Context,
+
+	At:&Path,
+
+	Text:&str,
+
+	Producer:&str,
+
+	Variant:&str,
+
+	Refresh_Hit:bool,
+) -> Option<Plan> {
+	let Key = Key_Of_Variant(At, Text, Producer, Variant, Context)?;
 
 	let Manager_Key = Manager_Key(&Key)?;
 
@@ -588,8 +651,10 @@ fn Begin_At(
 	if Hit {
 		Context.Counters.Hit();
 
-		if let Some(Entry) = &Existing {
-			Refresh(Context, &Manager_Key, Entry);
+		if Refresh_Hit {
+			if let Some(Entry) = &Existing {
+				Refresh(Context, &Manager_Key, Entry);
+			}
 		}
 
 		Trace(Context, &format!("hit: {}", Key.Path));
@@ -827,6 +892,61 @@ pub(super) fn Write_At(
 	Commit(&Plan, &Final);
 
 	Ok(Changed)
+}
+
+/// One caller-owned emit decision: `Hit` skips the caller's form/validate/save
+/// work; a miss runs it and records the final output digest through `Commit`.
+pub struct Decision {
+	Plan:Option<Plan>,
+
+	DryRun:bool,
+}
+
+impl Decision {
+	/// Whether the recorded input digest and the existing output digest both
+	/// match, so the caller may report unchanged without forming or saving.
+	pub fn Hit(&self) -> bool {
+		matches!(&self.Plan, Some(Plan) if Plan.Hit)
+	}
+
+	/// Record `Final` as the output digest of a miss. A no-op on a dry run or
+	/// when the emit could not be keyed.
+	pub fn Commit(&self, Final:&str) {
+		if self.DryRun {
+			return;
+		}
+
+		if let Some(Plan) = &self.Plan {
+			Commit(Plan, Final);
+		}
+	}
+}
+
+/// Decide hit or miss for one caller-owned emit pipeline under `Variant`.
+///
+/// Returns `None` when the cache is disabled, the context cannot be resolved
+/// or the emit cannot be keyed; the caller then runs its uncached path.
+pub fn Decide(
+	At:&Path,
+
+	Text:&str,
+
+	Producer:&str,
+
+	Variant:&str,
+
+	DryRun:bool,
+) -> Option<Decision> {
+	if !Enabled() {
+		return None;
+	}
+
+	let Context = Context::Of()?;
+
+	let Plan =
+		Begin_At_Variant(&Context, At, Text, Producer, Variant, !DryRun)?;
+
+	Some(Decision { Plan:Some(Plan), DryRun })
 }
 
 /// The existing uncached path: form, then save when the bytes changed.

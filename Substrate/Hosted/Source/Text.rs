@@ -13,7 +13,7 @@
 //! - Owns the `Builder::Struct` accumulator: `Builder::Struct::New()`,
 //!   `Builder::Struct::Text(<Value>)`, `Builder::Struct::Line(<Value>)`,
 //!   `Builder::Struct::Char(<Value>)` and `Builder::Struct::Finish() ->
-//!   String`.
+//!   String`; every fragment appends to one owned `String` buffer in place.
 //! - `MUST` refuse overlapping or out-of-range splice spans (mechanism:
 //!   `Splice::Fn`).
 //!

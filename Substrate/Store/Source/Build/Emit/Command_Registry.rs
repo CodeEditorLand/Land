@@ -28,7 +28,7 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 
 	let mut Sides:Vec<String> = Vec::new();
 
-	let mut Id_Index:Vec<u16> = Vec::new();
+	let mut ID_Index:Vec<u16> = Vec::new();
 
 	let mut Side_Index:Vec<u8> = Vec::new();
 
@@ -43,7 +43,7 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 			},
 		};
 
-		Id_Index.push(Index as u16);
+		ID_Index.push(Index as u16);
 
 		let Side_At = match Sides.iter().position(|Each| Each == Side) {
 			Some(Index) => Index,
@@ -136,7 +136,7 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 
 	Out.push_str("/// Row index into the command id pool.\nconst ID_INDEX:&[u16] = &[\n");
 
-	for Chunk in Id_Index.chunks(16) {
+	for Chunk in ID_Index.chunks(16) {
 		let Line:Vec<String> = Chunk.iter().map(|Each| Each.to_string()).collect();
 
 		Out.push_str(&format!("\t{},\n", Line.join(", ")));

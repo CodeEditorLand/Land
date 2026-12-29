@@ -64,6 +64,10 @@ name = "StageCache"
 path = "Test/StageCache.rs"
 
 [[test]]
+name = "StageBudget"
+path = "Test/StageBudget.rs"
+
+[[test]]
 name = "ExecutionSizing"
 path = "Test/ExecutionSizing.rs"
 

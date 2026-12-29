@@ -1,40 +1,36 @@
 //! # Eliminate::Stage::Emit::Form::Stamp: prepend the provenance banner
 
-/// Prepend the provenance banner for the file kind.
-pub(super) fn Fn(At:&Path, Text:String, Producer:&str, Code:bool) -> String {
+/// Prepend the provenance banner for the file kind in place.
+pub(super) fn Fn(At:&Path, mut Text:String, Producer:&str, Code:bool) -> String {
 	match Code {
 		true => {
 			let Banner = Hosted::Provenance::Line::Fn(Producer);
 
-			let Lines:Vec<&str> = Text.split_inclusive('\n').collect();
+			let mut Offset = 0usize;
 
-			let mut After = 0usize;
+			for Line in Text.split_inclusive('\n') {
+				if !Line.starts_with("//!") {
+					break;
+				}
 
-			while After < Lines.len() && Lines[After].starts_with("//!") {
-				After += 1;
+				Offset += Line.len();
 			}
 
-			let mut Out = String::new();
-
-			for Each in &Lines[..After] {
-				Out.push_str(Each);
-			}
+			let mut Insert = String::with_capacity(Banner.len() + 2);
 
 			// A module doc block whose last line has no trailing newline would
 			// otherwise swallow the banner into the comment.
-			if After > 0 && !Out.ends_with('\n') {
-				Out.push('\n');
+			if Offset > 0 && !Text[..Offset].ends_with('\n') {
+				Insert.push('\n');
 			}
 
-			Out.push_str(&Banner);
+			Insert.push_str(&Banner);
 
-			Out.push('\n');
+			Insert.push('\n');
 
-			for Each in &Lines[After..] {
-				Out.push_str(Each);
-			}
+			Text.insert_str(Offset, &Insert);
 
-			Out
+			Text
 		},
 
 		false => {
@@ -42,7 +38,15 @@ pub(super) fn Fn(At:&Path, Text:String, Producer:&str, Code:bool) -> String {
 				Some("md") => {
 					let Banner = Hosted::Provenance::Markdown::Fn(Producer);
 
-					format!("{Banner}\n\n{Text}")
+					let mut Insert = String::with_capacity(Banner.len() + 2);
+
+					Insert.push_str(&Banner);
+
+					Insert.push_str("\n\n");
+
+					Text.insert_str(0, &Insert);
+
+					Text
 				},
 
 				_ => Text,

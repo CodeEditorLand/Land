@@ -64,7 +64,7 @@ static MainThreadProtocol_Columns:&[Column::Type] = &[
 	Column::TextList("ParameterShape"),
 	Column::Text("Payload"),
 	Column::Text("Policy"),
-	Column::Text("ProviderIdOwner"),
+	Column::Text("ProviderIDOwner"),
 	Column::Flag("RawRelay"),
 	Column::Text("Refresh"),
 	Column::Flag("Register"),

@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: accumulates text through one canonical interface.
+//! - `Struct`: accumulates text through one canonical interface, appending
+//!   every fragment into one owned `String` buffer so composing a large
+//!   document never retains a vector of fragments or joins a second copy.
 //! - `New::Fn`/`Text::Fn`/`Line::Fn`/`Char::Fn`/`Finish::Fn` live in the child
 //!   modules.
 //!
@@ -23,5 +25,5 @@ pub mod Text;
 /// Accumulates text through one canonical interface.
 #[derive(Default)]
 pub struct Struct {
-	Parts:Vec<String>,
+	Buffer:String,
 }

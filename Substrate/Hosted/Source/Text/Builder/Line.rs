@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Struct::Line(<Value>) -> &mut Struct`: appends one text fragment followed
-//!   by a newline.
+//!   by a newline to the buffer in place.
 //!
 //! ## Limits
 //!
@@ -12,7 +12,9 @@
 impl Struct {
 	/// Appends one text fragment followed by a newline.
 	pub fn Line(&mut self, Value:&str) -> &mut Self {
-		self.Parts.push(format!("{Value}\n"));
+		self.Buffer.push_str(Value);
+
+		self.Buffer.push('\n');
 
 		self
 	}
