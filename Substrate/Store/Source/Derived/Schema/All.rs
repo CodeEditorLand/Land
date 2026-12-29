@@ -389,7 +389,7 @@ static ImplementationState_Columns:&[Column::Type] = &[
 	Column::Text("Task"),
 	Column::Text("Text"),
 	Column::Text("To"),
-	Column::Unsigned("WaterRows"),
+	Column::Unsigned("SurfaceRows"),
 ];
 
 static ReactorConformanceCertificate_Columns:&[Column::Type] = &[
