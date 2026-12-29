@@ -27,6 +27,9 @@
 //! - `Render_Trace`, `Parse_Trace`, `Write_Trace`, `Read_Trace`: the one
 //!   structured stage-trace format (canonical JSON lines of `Record`), read and
 //!   written through `Hosted::File::WriteAtomic`/`Hosted::File::Read`.
+//!   `Parse_Trace` skips blank and non-object diagnostic lines (for example
+//!   cargo output captured beside stderr telemetry) and refuses malformed
+//!   object lines.
 //! - `Derivation(Cache, Changed)`: maps a `Hosted::Derivation::Cache` outcome
 //!   and emission change flag onto `(Cache_Status, Why_Rebuilt)` so derivation
 //!   callers use one mapping.
@@ -44,8 +47,9 @@
 //!   allocation peak.
 //! - `Input_Digest` and `Output_Digest` are `None` when the stage does not
 //!   expose a content key or digest rows; absence is not an empty input.
-//! - Process-local only: no persistence, transport, timers, thresholds or
-//!   cache decisions. Stage owners keep their own cache and correctness logic.
+//! - Records stay process-local except explicit `Write_Trace`/`Read_Trace` file
+//!   calls; no transport, timers, thresholds or cache decisions. Stage owners
+//!   keep their own cache and correctness logic.
 
 /// Maximum recent stage records retained in the process-local ring.
 pub const MAXIMUM_RECENT:usize = 64;
@@ -700,7 +704,7 @@ pub fn Parse_Trace(Text:&str) -> Result<Vec<Record>, String> {
 	for (Index, Line) in Text.lines().enumerate() {
 		let Trimmed = Line.trim();
 
-		if Trimmed.is_empty() {
+		if Trimmed.is_empty() || !Trimmed.starts_with('{') {
 			continue;
 		}
 

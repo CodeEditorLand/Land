@@ -66,9 +66,10 @@
 //!
 //! ## Limits
 //!
-//! - Only `Stage::Emit::Write` is cached; `Write_Checked::Fn` carries a
-//!   caller-supplied validator with no stable identity, so it always runs the
-//!   existing path.
+//! - `Stage::Emit::Write` and callers of `Decide` are cached;
+//!   `Write_Checked::Fn` carries a caller-supplied validator with no stable
+//!   identity, so it always runs the existing path unless the caller passes a
+//!   stable `Variant` tag through `Decide`.
 //! - Cache layout: manager entries under `entries/eliminate-emit/<slot>/...`
 //!   (`land.cache-entry/1` envelope with producer `FORMAT`, source the input
 //!   digest and typed payload `{ Input, Output }`); emitted files stay at their
