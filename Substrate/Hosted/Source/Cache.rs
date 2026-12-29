@@ -39,6 +39,10 @@
 //! - `Lease::{Acquire, Active, Sweep, Count}`: advisory per-slot lease files.
 //! - `Stats::{Counters, Snapshot}`: atomic decision counters and plain snapshot
 //!   with a tab-free `Line`.
+//! - `Shared::Root(Root)`: the one worktree-independent shared cache base
+//!   (`<main-workspace>/Target/build-reactor`, overridden by
+//!   `LAND_SHARED_CACHE`) that every Land cache resolves its default root
+//!   under, so worktrees and agents of one checkout reuse the same entries.
 //!
 //! ## Limits
 //!
@@ -78,3 +82,5 @@ pub mod Stats;
 pub mod Sweep_Temps;
 
 pub mod Valid_Path;
+
+pub mod Shared;

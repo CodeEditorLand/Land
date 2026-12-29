@@ -58,6 +58,7 @@ members = [
 	"Element/Grove",
 	"Element/Maintain",
 	"Element/Maintain/Derive",
+	"Element/Maintain/Generator",
 	"Element/Maintain/Grammar",
 	"Element/Maintain/Intake",
 	"Element/Mist",
@@ -117,6 +118,7 @@ Emit = { path = "Element/Water/Emit" }
 Environment = { path = "Element/Water/Environment" }
 Events = { path = "Element/Water/Events" }
 Flow = { path = "Element/Water/Flow" }
+Generator = { path = "Element/Maintain/Generator" }
 Grammar = { path = "Element/Maintain/Grammar" }
 Harness = { path = "Element/Water/Harness" }
 Intake = { path = "Element/Maintain/Intake" }

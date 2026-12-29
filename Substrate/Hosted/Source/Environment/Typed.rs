@@ -91,6 +91,13 @@ pub fn ReadLandReactorRestCache() -> Option<String> {
 	Read::String(LAND_REACTOR_REST_CACHE)
 }
 
+pub const LAND_SHARED_CACHE:&str = "LAND_SHARED_CACHE";
+
+/// LAND_SHARED_CACHE: Shared cache base directory for all Land worktrees and agents; absolute or relative to the shared workspace root.
+pub fn ReadLandSharedCache() -> Option<String> {
+	Read::String(LAND_SHARED_CACHE)
+}
+
 pub const LAND_DERIVER_CACHE:&str = "LAND_DERIVER_CACHE";
 
 /// LAND_DERIVER_CACHE: Derivation incremental cache mode.

@@ -293,6 +293,17 @@ pub fn Rows() -> &'static [Row] {
 				| ["Element/Rest/Configuration/Build/Cache.rs"]
 		),
 		row!(
+			"LAND_SHARED_CACHE"
+				| ReadLandSharedCache
+				| "Hosted"
+				| Path
+				| ""
+				| Build
+				| []
+				| "Shared cache base directory for all Land worktrees and agents; absolute or relative to the shared workspace root."
+				| ["Substrate/Hosted/Source/Cache/Shared.rs"]
+		),
+		row!(
 			"LAND_DERIVER_CACHE"
 				| ReadLandDeriverCache
 				| "Hosted"
