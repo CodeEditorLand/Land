@@ -6,11 +6,11 @@
 //! - `Session::Open(Configuration)` creates the cache directory and database
 //!   when absent and holds the one write handle of a scan; `Open` refuses an
 //!   empty cache directory.
-//! - `Session::Read::<Payload>(Key)` returns `Some(Record::Struct<Payload>)`
-//!   only when the stored value is a well-formed record whose `Schema` is
+//! - `Session::Read(Key)` returns `Some(Record::Envelope)` only when the
+//!   stored value is a well-formed record whose `Schema` is
 //!   `Hosted::FactScan::Schema` and whose `Key` equals the lookup key; any
 //!   missing, malformed, foreign or undecodable record is `None` (a miss).
-//! - `Session::Write(Record)` validates the record's schema and key, encodes
+//! - `Session::Write(Envelope)` validates the record's schema and key, encodes
 //!   it once into the typed binary envelope, returns `Ok(false)` when the
 //!   stored record bytes already equal the encoding (leaving the stored write
 //!   timestamp untouched), otherwise replaces the stored bytes atomically in
@@ -32,7 +32,9 @@
 //!
 //! ## Limits
 //!
-//! - The payload codec is postcard (compact binary serde), not JSON.
+//! - The envelope is Store-owned compact binary; the payload bytes are
+//!   producer-encoded (Rest's `Fact::Scan::Cache::Record::Codec` uses postcard,
+//!   never JSON).
 //! - `Session` holds the single writer handle; parallel callers share one
 //!   session instead of reopening the database per worker.
 //! - Pruning orders by the stored write timestamp; a fresh copy of a cache

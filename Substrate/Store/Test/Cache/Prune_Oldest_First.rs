@@ -5,8 +5,6 @@ use std::path::PathBuf;
 
 use Hosted::FactScan::Configuration;
 
-use crate::Payload;
-
 fn Configuration(Directory:PathBuf) -> Configuration::Struct {
 	Configuration::Struct {
 		Enabled:true,

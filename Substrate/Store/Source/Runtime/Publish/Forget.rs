@@ -19,7 +19,7 @@ pub fn Fn(Store:&Path, Element:&str, Kind:&str) -> Result<bool, String> {
 			Write.open_table(Table::Structure::Record::Artefact::Const)
 		))?;
 
-		let Key = format!("{Element}/{Kind}");
+		let Key = super::Key::Fn(Element, Kind);
 
 		// The guard borrows the table and is declared after it, so it is
 		// dropped before the table - a tail-expression temporary would outlive

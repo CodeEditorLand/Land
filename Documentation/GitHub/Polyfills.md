@@ -516,7 +516,8 @@ flowchart TD
 ### [Mountain][Mountain] ⛰️ Telemetry 📈
 
 [`Mountain`][Mountain] ⛰️'s telemetry layer sends spans from `Rust` directly to
-the `OTLP` collector (via the `opentelemetry` crate). Its build-time constants
+the `OTLP` collector through the host-neutral `Console::Telemetry` pipe
+(`Console::Telemetry::Emit::Traces::Span_Gated`). Its build-time constants
 live in
 `Element/Mountain/Configuration/Source/Binary/Build/Support/Telemetry/Constants.rs`.
 

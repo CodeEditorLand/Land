@@ -6,8 +6,9 @@
 //! - `ExitCode`: the child's exit code when the operating system reported one;
 //!   `None` when the child died by signal (Unix) or no code exists.
 //! - `Success`: `true` only for `Status::Exited` with `ExitCode == Some(0)`.
-//! - `Stdout` / `Stderr`: bounded `Capture` values (`Inherit` and `Stream`
-//!   streams leave the capture empty while `Total` still counts bytes read).
+//! - `Stdout` / `Stderr`: bounded `Capture` values (`Inherit`, `Null`,
+//!   `Discard` and `Stream` streams leave the capture empty while `Total`
+//!   still counts bytes read from piped streams).
 //! - `InputError`: why writing `Stdin::Bytes` failed, if it did; a broken pipe
 //!   after the child stopped reading is reported here, not as `Error`.
 //! - `Elapsed`: wall time from before spawn until settlement and reader drain.
@@ -16,10 +17,6 @@
 //!
 //! - The outcome never contains the raw `ExitStatus`; callers that need the
 //!   platform-specific status detail keep their own `std` handle.
-
-use std::time::Duration;
-
-use super::{Capture, Status};
 
 /// Structured result of one process run.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -50,3 +47,7 @@ impl Outcome {
 	/// Whether the child exited normally with code `0`.
 	pub fn Is_Success(&self) -> bool { self.Success }
 }
+
+use std::time::Duration;
+
+use super::{Capture, Status};

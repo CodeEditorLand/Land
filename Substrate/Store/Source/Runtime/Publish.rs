@@ -19,6 +19,8 @@
 
 pub mod Forget;
 
+pub mod Key;
+
 pub mod Digest;
 
 pub mod Hash_All;
@@ -80,7 +82,7 @@ pub fn Fn(
 			Write.open_table(Table::Structure::Record::Artefact::Const)
 		))?;
 
-		let Key = format!("{Element}/{Kind}");
+		let Key = crate::Runtime::Publish::Key::Fn(Element, Kind);
 
 		S!(Try(Artefacts.insert(Key.as_str(), Bytes.as_slice())))?;
 	}

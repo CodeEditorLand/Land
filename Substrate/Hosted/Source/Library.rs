@@ -57,10 +57,13 @@
 //!   default skip predicate, bounded backpressure and session-scoped disposal;
 //!   native targets only.
 //! - `Process` owns the child-command runner (`Specification`, `Cancellation`,
-//!   `Run::{Await, Block}`, `Outcome`, `Status`, `Capture`, `Output`, `Stdin`,
-//!   `Error`, `Terminate::Tree`): bounded capture or streamed chunks, one total
-//!   deadline, cancellation, process-tree kill and structured exit facts;
-//!   native targets only, usable from both legacy and Reactor paths.
+//!   `Run::{Await, Block}`, `Spawn::{Live, Detached}`, `Child`, `Outcome`,
+//!   `Status`, `Capture`, `Output`, `Stdin`, `Error`, `Terminate::Tree`):
+//!   bounded capture or streamed chunks, one total deadline, cancellation,
+//!   process-tree kill and structured exit facts for one-shot runs, plus a live
+//!   child handle with blocking/async pipes, PID, wait, tree kill and
+//!   owned/detached lease lifecycle for long-lived and duplex children; native
+//!   targets only, usable from both legacy and Reactor paths.
 //! - `MIME` owns the one static extension-to-media-type table for HTTP
 //!   `Content-Type` (`FromExtension` with `Bare`, `FromPath`, `FromURL`,
 //!   `Bare`). Elements MUST NOT keep a local extension table; indexing/

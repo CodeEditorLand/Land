@@ -116,17 +116,14 @@ Echo = { path = "Element/Echo" }
 Emit = { path = "Element/Water/Emit" }
 Environment = { path = "Element/Water/Environment" }
 Events = { path = "Element/Water/Events" }
-Exchange = { path = "Element/Exchange" }
 Flow = { path = "Element/Water/Flow" }
 Grammar = { path = "Element/Maintain/Grammar" }
-Grove = { package = "Grove", path = "Element/Grove" }
 Harness = { path = "Element/Water/Harness" }
 Intake = { path = "Element/Maintain/Intake" }
 Lower = { path = "Element/Mountain/Lower" }
 Maintain = { package = "Maintain", path = "Element/Maintain" }
 Map = { path = "Element/Water/Map" }
 Mist = { path = "Element/Mist" }
-Mountain = { package = "Mountain", path = "Element/Mountain" }
 Node = { path = "Element/Water/Node" }
 Parity = { path = "Element/Water/Parity" }
 Policy = { path = "Element/Water/Policy" }
@@ -135,7 +132,6 @@ Reverse = { path = "Element/Water/Reverse" }
 Schema = { path = "Element/Water/Schema" }
 Script = { path = "Element/Water/Script" }
 Shock = { path = "Element/Water/Shock" }
-SideCar = { package = "SideCar", path = "Element/SideCar" }
 Surface = { path = "Element/Water/Surface" }
 Typecheck = { path = "Element/Water/Typecheck" }
 Vine = { path = "Element/Vine" }
@@ -144,7 +140,6 @@ Water = { package = "Water", path = "Element/Water" }
 # --- Shared crates -----------------------------------------------------------
 Composite = { path = "Substrate/Composite" }
 Compositional = { path = "Substrate/Compositional" }
-Connective = { path = "Substrate/Connective" }
 Console = { path = "Substrate/Console" }
 Constructive = { path = "Substrate/Constructive" }
 Eliminate = { path = "Substrate/Eliminate" }
@@ -222,6 +217,10 @@ anyhow = { version = "1.0.105" }
 thiserror = { version = "2.0.21" }
 
 # --- Command line and terminal UX --------------------------------------------
+# `env` is required: Maintain's build and run argument structs use
+# `#[arg(..., env = ...)]` (Configuration/Source/Run/Setup/Argument.rs and
+# Configuration/Source/Build/Contract/Argument.rs), which is clap's
+# environment-backed flag contract.
 clap = { version = "4.6.10", features = ["derive", "env"] }
 colored = { version = "3.1.1" }
 portable-pty = { version = "0.9.0" }
@@ -230,23 +229,34 @@ portable-pty = { version = "0.9.0" }
 async-trait = { version = "0.1.92" }
 crossbeam-deque = { version = "0.8.8" }
 crossbeam-queue = { version = "0.3.14" }
-dashmap = { version = "6.2.1" }
-futures = { version = "0.3.34" }
-futures-util = { version = "0.3.34" }
+# `alloc` is the baseline: `stream::iter`, `StreamExt`, `Stream`, `BoxStream`,
+# `BoxFuture` and `join_all` are reachable without `std`; no first-party crate
+# uses `futures::io` or `futures::channel`. `executor` (`block_on`, which
+# implies `std`) is declared by Rest, Mountain and Vine; the async-await macros
+# (`join!`/`select!`) are unused across the workspace.
+futures = { version = "0.3.34", default-features = false, features = ["alloc"] }
+# `alloc` only; `sink` is declared by Maintain, Shock and Mist where `SinkExt`
+# is called directly (`futures` itself always enables futures-util/sink).
+futures-util = { version = "0.3.34", default-features = false, features = ["alloc"] }
 lazy_static = { version = "1.5.1" }
 num_cpus = { version = "1.17.0" }
 once_cell = { version = "1.21.4" }
 parking_lot = { version = "0.13.0" }
 rayon = { version = "1.12.0" }
-tokio = { version = "1.55.0", features = ["full"] }
-tokio-stream = { version = "0.1.19" }
+# `rt` is the only tokio feature every consumer needs; each crate declares the
+# additional features (fs/io-util/macros/net/process/rt-multi-thread/signal/
+# sync/time) for the APIs it actually calls. `full` also enabled `io-std`,
+# which no workspace crate uses. Test-only features live in dev-dependencies.
+tokio = { version = "1.55.0", features = ["rt"] }
+# `time` (the crate default) is unused: consumers use only StreamExt adapters,
+# `iter` and `wrappers::{ReceiverStream,TcpListenerStream}`; Vine adds `net`.
+tokio-stream = { version = "0.1.19", default-features = false }
 # Only `sync::CancellationToken` is used across the workspace, and tokio-util
 # gates `sync` behind `rt`. `full` would also pull codec, compat (futures-io),
 # io-util, time, net and join-map (hashbrown); keep the entry on `rt` alone.
 tokio-util = { version = "0.7.20", features = ["rt"] }
 
 # --- Serialization and configuration -----------------------------------------
-config = { version = "0.15.27" }
 json5 = { version = "1.3.8" }
 plist = { version = "1.11.0", features = ["serde"] }
 postcard = { version = "1.1.3", default-features = false, features = ["alloc"] }
@@ -270,26 +280,48 @@ env_logger = { version = "0.11.13" }
 # format arguments and branches in every crate before formatting. Mountain's
 # release default level is Info; debug/test profiles keep full levels.
 log = { version = "0.4.35", features = ["release_max_level_info"] }
-metrics-exporter-prometheus = { version = "0.19.0" }
-opentelemetry = { version = "0.33.1", default-features = false }
-opentelemetry-otlp = { version = "0.33.1" }
-opentelemetry-semantic-conventions = { version = "0.33.1" }
 tracing = { version = "0.1.45", features = ["release_max_level_info"] }
+# tracing-appender 0.2.6 declares no default feature set; Air uses
+# `non_blocking` and `rolling::{daily, Rotation}`.
 tracing-appender = { version = "0.2.6" }
-tracing-opentelemetry = { version = "0.34.0" }
-tracing-subscriber = { version = "0.3.24" }
+# `fmt`, `ansi` and `tracing-log` are the shared baseline: Air/Grove/Rest call
+# `.with_ansi(...)`, Air/Rest/Grove install `fmt` subscribers, and
+# `.init()`/`.try_init()` bridge `log::*` records through `tracing-log`. `json`
+# and `env-filter` are declared by Air/Grove. `time` (the optional `time` crate
+# timer) is unused; `smallvec` is only an internal optimization in the filter
+# directive and span-scope buffers, with a `Vec` fallback.
+tracing-subscriber = { version = "0.3.24", default-features = false, features = [
+	"ansi",
+	"fmt",
+	"std",
+	"tracing-log",
+] }
 
 # --- Networking and transport ------------------------------------------------
+# `std` (the default) stays. `serde` is enabled only by Grove, whose
+# `TransportMessage`/`HostMessage` derive Serialize/Deserialize over
+# `bytes::Bytes`; Air and Vine have no `bytes::Bytes` usage and do not depend
+# on the crate, and Mountain uses it without serde.
 bytes = { version = "1.12.2" }
 hickory-proto = { version = "0.26.4" }
 hickory-server = { version = "0.26.4" }
 hostname = { version = "0.4.2" }
 http = { version = "1.6.0" }
 portpicker = { version = "0.1.1" }
+# Defaults `derive` and `std` stay: generated messages derive `prost::Message`,
+# and `tonic-prost` 0.14.11 itself depends on prost with its default features
+# enabled, so narrowing this entry cannot remove them.
 prost = { version = "0.14.6" }
+# Defaults are intentional: `default-tls` maps to rustls in 0.13.5; `charset`
+# decodes `Response::text()` charsets (Shock/SideCar); `http2` and
+# `system-proxy` are runtime transport behavior and stay enabled. `json` and
+# `stream` (Air `bytes_stream()`) are used by first-party callers.
 reqwest = { version = "0.13.5", features = ["json", "stream"] }
 tokio-tungstenite = { version = "0.30.0" }
-tonic = { version = "0.14.11", features = ["transport", "codegen", "_tls-any"] }
+# `_tls-any` (TLS configuration types and tls-connect-info) is unused by Grove;
+# Air and Mountain add it explicitly and Vine enables `tls-native-roots`,
+# which already includes `_tls-any`.
+tonic = { version = "0.14.11", features = ["transport", "codegen"] }
 tonic-prost = { version = "0.14.11" }
 url = { version = "2.5.9" }
 
@@ -299,6 +331,8 @@ crc32fast = { version = "1.5.6" }
 hex = { version = "0.4.3" }
 md5 = { version = "0.8.1" }
 pem = { version = "4.0.1" }
+# Defaults are required: Air/Echo/Common/Mountain/Mist call `rand::rng()` and
+# `rand::random()`, which need `thread_rng`/`std_rng`/`sys_rng`/`std`.
 rand = { version = "0.10.5" }
 rcgen = { version = "0.14.12" }
 ring = { version = "0.17.14" }
@@ -316,8 +350,12 @@ zeroize = { version = "1.9.2" }
 bbtree = { path = "Dependency/Development/Dependency/bbtree/bbtree", features = [
 	"serde"
 ] }
+# `v1` (the default) is required: keyring 4.x rejects a build with neither
+# `v1` nor `cli`, and Mountain calls `keyring::Entry::store_status()`.
 keyring = { version = "4.2.0" }
 keyring-core = { version = "1.1.0" }
+# `sync` is required by Element/Cache (`moka::sync::Cache`); moka's default is
+# empty, and `future`/`logging`/`quanta` stay off.
 moka = { version = "0.12.16", features = ["sync"] }
 slotmap = { version = "1.1.1" }
 napi = { path = "Dependency/Development/Dependency/napi-rs/crates/napi", features = [
@@ -337,8 +375,7 @@ tsrs_scanner = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_scan
 tsrs_vfs = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_vfs" }
 
 # --- Rust source trees -------------------------------------------------------
-# Lossless syntax trees: rowan and the rust-analyzer grammar built on it.
-rowan = { path = "Dependency/Development/Dependency/rowan" }
+# Lossless syntax trees: the rust-analyzer syntax grammar.
 syntax = { path = "Dependency/Development/Dependency/rust-analyzer/crates/syntax" }
 
 # --- Filesystem, walking and OS integration ----------------------------------
@@ -348,6 +385,9 @@ dunce = { version = "1.0.5" }
 globset = { version = "0.4.22" }
 ignore = { version = "0.4.35" }
 memmap2 = { version = "0.9.12" }
+# Defaults stay: `macos_fsevent` is the native macOS backend selected by
+# `notify::RecommendedWatcher` in Air, Rest and Mountain; dropping it changes
+# the macOS watcher to the polling fallback.
 notify = { version = "9.0.1" }
 open = { version = "5.4.5" }
 prun = { version = "0.5.1", default-features = false }
@@ -379,18 +419,23 @@ regex = { version = "1.13.2" }
 # --- Parsing and code generation ---------------------------------------------
 prettyplease = { version = "0.3.0" }
 proc-macro2 = { version = "1.0.107", features = ["span-locations"] }
-proc_use = { version = "0.2.1" }
 quote = { version = "1.0.47" }
 semver = { version = "1.0.28" }
-syn = { version = "3.0.10", features = [
-	"full",
-	"visit",
-	"visit-mut",
-	"extra-traits",
-] }
+# `full` and `visit` are used across the workspace. `visit-mut` (rewrite
+# visitors) and `extra-traits` (Debug on types holding syn nodes) are used
+# only by Eliminate, which declares them itself.
+syn = { version = "3.0.10", features = ["full", "visit"] }
 
 # --- Incremental computation -------------------------------------------------
-salsa = { version = "0.29.0" }
+# Defaults include `rayon` (ParallelDatabase), `accumulator`, and
+# `salsa_unstable` (SIEVE eviction). Maintain/Store only use `#[salsa::input]`,
+# `#[salsa::tracked]`, `#[salsa::db]`, `salsa::Storage`, `salsa::Database` and
+# `salsa::Setter`; `inventory` is required because `Storage::default()` relies
+# on static jar registration.
+salsa = { version = "0.29.0", default-features = false, features = [
+	"macros",
+	"inventory",
+] }
 
 # --- SVG icons ----------------------------------------------------------------
 # One SVG source is rendered per build variant. `roxmltree` reads the source
@@ -422,7 +467,6 @@ oxc_transformer = { version = "0.163.0" }
 rolldown = { path = "Dependency/Rolldown/Dependency/Rolldown/crates/rolldown" }
 
 # --- WebAssembly runtime -----------------------------------------------------
-wasmparser = { version = "0.264.0" }
 # Grove is the only consumer of both wasmtime entries. The workspace entry
 # owns the default-feature decision: a member's `default-features = false` is
 # only unambiguous when this table disables them too (edition 2024 packages
@@ -470,8 +514,12 @@ zip = { version = "9.10.0", default-features = false, features = ["deflate"] }
 
 # --- Build scripts -----------------------------------------------------------
 tauri-build = { version = "=2.8.1" }
-tonic-build = { version = "0.14.11", features = ["transport"] }
-tonic-prost-build = { version = "0.14.11" }
+# `transport` keeps tonic-build's client/server transport codegen; the default
+# `cleanup-markdown` feature only reformats generated doc comments and no build
+# script consumes that behavior.
+tonic-prost-build = { version = "0.14.11", default-features = false, features = [
+	"transport",
+] }
 vergen = { version = "10.1.0" }
 
 # --- Testing -----------------------------------------------------------------

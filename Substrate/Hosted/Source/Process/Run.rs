@@ -47,36 +47,11 @@
 //! - Reader drain is bounded: a stream still open after `Drain_Grace` has its
 //!   reader aborted and its partial capture returned.
 
-use std::{
-	process::{ExitStatus, Stdio},
-	sync::{Arc, Mutex},
-	time::{Duration, Instant},
-};
-
-use tokio::{
-	io::{AsyncRead, AsyncReadExt},
-	process::{Child, Command},
-	task::JoinHandle,
-};
-
-use super::{
-	Cancellation,
-	Capture,
-	Error,
-	Outcome,
-	Output,
-	Specification,
-	Status,
-	Stdin,
-	Terminate,
-};
-use crate::Poison::Recover::Fn as Recover;
-
 /// Bytes requested from one pipe read; also the maximum forwarded chunk.
 const CHUNK:usize = 8192;
 
 /// How long readers may keep draining after the child or tree is gone.
-const DRAIN_GRACE:Duration = Duration::from_millis(200);
+pub(crate) const DRAIN_GRACE:Duration = Duration::from_millis(200);
 
 /// Runs `Specification` to a structured outcome asynchronously.
 pub async fn Await(
@@ -98,43 +73,9 @@ pub async fn Await_Observed(
 ) -> Result<Outcome, Error> {
 	let Started = Instant::now();
 
-	let mut Spawn = Command::new(&Specification.Program);
+	let mut Spawn = Command::from(super::Spawn::Build_Command(Specification));
 
-	Spawn
-		.args(&Specification.Arguments)
-		.stdin(match &Specification.Stdin {
-			Stdin::Null => Stdio::null(),
-
-			Stdin::Inherit => Stdio::inherit(),
-
-			Stdin::Bytes(_) | Stdin::Piped => Stdio::piped(),
-		})
-		.stdout(Stdio_Of(&Specification.Stdout))
-		.stderr(Stdio_Of(&Specification.Stderr))
-		.kill_on_drop(true);
-
-	if let Some(Directory) = &Specification.WorkingDirectory {
-		Spawn.current_dir(Directory);
-	}
-
-	if Specification.ClearEnvironment {
-		Spawn.env_clear();
-	}
-
-	Spawn.envs(
-		Specification
-			.Environment
-			.iter()
-			.map(|(Key, Value)| (Key.as_str(), Value.as_str())),
-	);
-
-	#[cfg(windows)]
-	if Specification.HideConsole {
-		Spawn.creation_flags(Terminate::CREATE_NO_WINDOW);
-	}
-
-	#[cfg(unix)]
-	Spawn.process_group(0);
+	Spawn.kill_on_drop(true);
 
 	let mut Child = Spawn.spawn().map_err(|Cause| {
 		Error::Spawn {
@@ -332,15 +273,6 @@ pub fn Block(
 	}
 }
 
-/// Pipes a stream unless the caller chose to inherit it.
-fn Stdio_Of(Mode:&Output) -> Stdio {
-	match Mode {
-		Output::Inherit => Stdio::inherit(),
-
-		_ => Stdio::piped(),
-	}
-}
-
 /// Owns one reader task and aborts it if the run future is dropped.
 struct Abort_On_Drop {
 	/// Reader task, if this stream is piped.
@@ -418,7 +350,7 @@ fn Spawn_Writer(
 }
 
 /// Reads one stream to EOF, applying the capture limit and stream forwarding.
-async fn Read_All<R>(
+pub(crate) async fn Read_All<R>(
 	mut Reader:R,
 
 	Mode:Output,
@@ -430,11 +362,15 @@ async fn Read_All<R>(
 	R: AsyncRead + Unpin, {
 	let mut Buffer = vec![0u8; CHUNK];
 
-	let mut Sender = match Mode {
-		Output::Stream(Sender) => Some(Sender),
+	let mut Sender = match &Mode {
+		Output::Stream(Sender) => Some(Sender.clone()),
 
 		_ => None,
 	};
+
+	let Keeps_Bytes = matches!(&Mode, Output::Capture);
+
+	let Counts_Only = matches!(&Mode, Output::Discard | Output::Stream(_));
 
 	loop {
 		let Read = match Reader.read(&mut Buffer).await {
@@ -446,14 +382,18 @@ async fn Read_All<R>(
 		{
 			let mut Guard = Capture.lock().unwrap_or_else(Recover);
 
-			Guard.Push(&Buffer[..Read], Limit);
+			if Keeps_Bytes {
+				Guard.Push(&Buffer[..Read], Limit);
+			} else if Counts_Only {
+				Guard.Count(&Buffer[..Read]);
+			}
 		}
 
-		if let Some(Channel) = Sender.take() {
+		if let Some(Channel) = Sender.clone() {
 			let Chunk = Buffer[..Read].to_vec();
 
-			if Channel.send(Chunk).await.is_ok() {
-				Sender = Some(Channel);
+			if Channel.send(Chunk).await.is_err() {
+				Sender = None;
 			}
 		}
 	}
@@ -502,3 +442,28 @@ async fn Drain(
 		Input.Take();
 	}
 }
+
+use std::{
+	process::ExitStatus,
+	sync::{Arc, Mutex},
+	time::{Duration, Instant},
+};
+
+use tokio::{
+	io::{AsyncRead, AsyncReadExt},
+	process::Command,
+	task::JoinHandle,
+};
+
+use super::{
+	Cancellation,
+	Capture,
+	Error,
+	Outcome,
+	Output,
+	Specification,
+	Status,
+	Stdin,
+	Terminate,
+};
+use crate::Poison::Recover::Fn as Recover;

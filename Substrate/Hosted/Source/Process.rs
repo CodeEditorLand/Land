@@ -19,8 +19,9 @@
 //!   `Status::Exited` with the real exit code, `Status::TimedOut` when the
 //!   total deadline passes, or `Status::Cancelled` when the token is cancelled.
 //!   Timeout and cancellation terminate the whole process tree (Unix: `SIGTERM`
-//!   to the group, `KillGrace`, then `SIGKILL`; Windows: `taskkill /PID <pid>
-//!   /T /F`), reap the direct child and stop reading.
+//!   to the group, `KillGrace`, then `SIGKILL`; Windows:
+//!   `Platform::Process::Terminate_Tree`), reap the direct child and stop
+//!   reading.
 //! - `Run::Block(&Specification, &Cancellation) -> Result<Outcome, Error>`: the
 //!   blocking form for synchronous callers; it runs the same runner on a
 //!   private thread with a current-thread Tokio runtime, so it is safe to call
@@ -42,6 +43,24 @@
 //!   (drained and counted, not kept) or `Stream(Sender)` (each read chunk is
 //!   forwarded to a caller-owned bounded Tokio channel; the outcome keeps no
 //!   bytes for that stream but still counts `Total`).
+//!   `Null` attaches the stream to the null device.
+//! - `Spawn::Live(&Specification, Policy, Option<&Cancellation>) -> Result<Child, Error>`:
+//!   synchronously spawns one live child through the same command builder as
+//!   `Run`, attaches an owned or detached `Platform::Process::Lease` in the
+//!   named `Registry` (owned leases are killed with the tree on drop,
+//!   cancellation, timeout or host exit; detached leases are never signalled),
+//!   arms an optional timeout/cancellation watcher on a `Hosted::Execution`
+//!   background lane, and returns the `Child` handle.
+//! - `Spawn::Detached(&Specification) -> Result<(), Error>`: spawn-and-forget
+//!   form with synchronous spawn-error reporting; the child outlives the
+//!   caller.
+//! - `Child`: live child handle exposing `PID`, `Ownership`,
+//!   `Take_Stdin`/`Take_Stdout`/`Take_Stderr` and their `_Async` Tokio pipe
+//!   forms, `Try_Wait`, `Wait` (async, draining untaken piped output with the
+//!   same bounded `Capture`/`Discard`/`Stream` rules as `Run`),
+//!   `Wait_Blocking` and `Terminate` (synchronous tree kill). Dropping an owned
+//!   child terminates its whole tree and reaps the direct child; dropping a
+//!   detached child leaves it running.
 //! - Dropping the `Await` future (for example on task abort) synchronously
 //!   terminates the process tree and aborts the reader tasks; dropping the
 //!   `Block` caller is not observed until the worker finishes.
@@ -61,8 +80,8 @@
 //!   `Error`s.
 //! - Stdin is null, inherited, a one-shot `Stdin::Bytes` payload written from
 //!   an owned writer task and then closed, or `Stdin::Piped` (piped and held
-//!   open without writing until the run ends); interactive duplex conversations
-//!   stay with the caller.
+//!   open without writing until the run ends) for `Run::Await`. Interactive
+//!   duplex conversations use `Spawn::Live` and the `Child` pipe handles.
 //! - On Windows `Run::Await` attaches the child to a kill-on-close job lease
 //!   from `Hosted::Platform::Process`; closing the lease at the end of the run
 //!   terminates descendants that outlived a natural exit, and cancellation,
@@ -72,8 +91,8 @@
 //!   exit.
 //! - Streaming uses backpressure: a full bounded channel pauses the reader
 //!   until the receiver drains it, while timeout, cancellation and drop still
-//!   terminate the child. `Inherit` and `Stream` do not populate the outcome
-//!   capture for that stream.
+//!   terminate the child. `Inherit`, `Null`, `Discard` and `Stream` do not
+//!   populate the outcome capture for that stream.
 //! - Native targets only (the module is absent on `wasm` targets); console
 //!   hiding is a Windows `CREATE_NO_WINDOW` flag and is a no-op elsewhere.
 //!
@@ -86,6 +105,11 @@ pub use crate::Time::Cancellation;
 mod Capture_Impl;
 
 pub use Capture_Impl::Capture;
+
+#[path = "Process/Child.rs"]
+mod Child_Impl;
+
+pub use Child_Impl::Child;
 
 #[path = "Process/Error.rs"]
 mod Error_Impl;
@@ -103,6 +127,8 @@ mod Output_Impl;
 pub use Output_Impl::Output;
 
 pub mod Run;
+
+pub mod Spawn;
 
 #[path = "Process/Specification.rs"]
 mod Specification_Impl;

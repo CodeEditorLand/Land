@@ -634,7 +634,7 @@ fn Fn() {
 		),
 	];
 
-	assert_eq!(Tables.len(), 154);
+	assert_eq!(Tables.len(), 156);
 
 	let mut Seen = BTreeSet::new();
 

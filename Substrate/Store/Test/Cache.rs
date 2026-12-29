@@ -52,3 +52,26 @@ pub mod Prune_Oldest_First;
 
 #[path = "Cache/Parallel_Workers_Share_Session.rs"]
 pub mod Parallel_Workers_Share_Session;
+
+/// Build one test cache record envelope for `Key`.
+pub fn Build_Envelope(
+	Key:&str,
+) -> LibraryStore::Cache::FactScan::Record::Envelope {
+	LibraryStore::Cache::FactScan::Record::Envelope {
+		Schema:Hosted::FactScan::Schema.to_string(),
+
+		Key:Key.to_string(),
+
+		Version:String::from("store-factscan-test/1"),
+
+		Relative:String::from("vs/a.ts"),
+
+		Content_SHA256:String::from("content-sha"),
+
+		Kinds_SHA256:String::from("kinds-sha"),
+
+		Enums_SHA256:String::from("enums-sha"),
+
+		Payload:b"payload".to_vec(),
+	}
+}

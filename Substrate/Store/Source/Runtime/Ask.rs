@@ -4,6 +4,8 @@
 //!
 //! - `Ask` MUST be the one reader of the artefact table; `Poll`, `Claim` and
 //!   tools MUST ask it, never parse the table themselves.
+//! - `Ask::One` MUST answer one `Element/Kind` with one keyed `Table.get`;
+//!   `Ask::Fn` remains the full-table reader.
 //! - An absent store MUST be refused by name; a row that does not decode MUST
 //!   be reported, never skipped.
 //!
@@ -29,6 +31,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Published>, String> {
 
 	Row::Fn(&Read)
 }
+
+pub mod One;
 
 pub mod Row;
 

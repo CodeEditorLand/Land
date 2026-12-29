@@ -10,6 +10,8 @@
 //! - A record whose bytes no longer match MUST be `Stale` naming the mismatch;
 //!   a producer returning success without closing MUST be refused, never
 //!   reported ready.
+//! - `Junction::Fn` MUST read only the asked `Element/Kind` row through
+//!   `Ask::One`; `Junction::All` reads the table once for a board.
 //!
 //! ## Limits
 //!
@@ -35,9 +37,14 @@ pub mod Verify;
 
 /// Resolve one need against the store.
 pub fn Fn(Store:&Path, Need:&Need<'_>) -> Result<Junction::Struct, String> {
-	// One reader for the whole crate: `Junction` decides nothing about the
-	// table's shape.
-	let Artefacts = crate::Runtime::Ask::Fn(Store)?;
+	// One need names one `Element/Kind` key: read that row directly instead of
+	// parsing the whole artefact table.
+	let Artefacts = match crate::Runtime::Ask::One::Fn(Store, Need.From, Need.Kind)?
+	{
+		Some(Each) => vec![Each],
+
+		None => Vec::new(),
+	};
 
 	Ok(Resolve::Fn(Store, &Artefacts, Need))
 }

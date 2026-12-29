@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn<Payload>(<Configuration>, <Key>) -> Option<Record::Struct<Payload>>`:
-//!   opens the cache database read-only, reads the content-addressed key and
-//!   decodes the typed record envelope; an absent database, missing table,
-//!   missing key, corrupt value or foreign identity is `None`.
+//! - `Fn(<Configuration>, <Key>) -> Option<Record::Envelope>`: opens the cache
+//!   database read-only, reads the content-addressed key and decodes the typed
+//!   record envelope; an absent database, missing table, missing key, corrupt
+//!   value or foreign identity is `None`.
 //! - `MUST` never create the database or directory.
 //!
 //! ## Limits
@@ -14,11 +14,11 @@
 //!   this stateless leaf per record.
 
 /// Read and decode one cache record, or miss on any failure.
-pub fn Fn<Payload:serde::de::DeserializeOwned>(
+pub fn Fn(
 	Configuration:&Hosted::FactScan::Configuration::Struct,
 
 	Key:&str,
-) -> Option<Hosted::FactScan::Record::Struct<Payload>> {
+) -> Option<super::Record::Envelope> {
 	let Path = super::Path::Fn(Configuration);
 
 	if !Path.is_file() {
@@ -37,7 +37,7 @@ pub fn Fn<Payload:serde::de::DeserializeOwned>(
 
 	let Bytes = super::Record::Record_Bytes(Value.value())?;
 
-	super::Record::Decode::<Payload>(Bytes, Key)
+	super::Record::Decode(Bytes, Key)
 }
 
 use redb::{ReadableDatabase, ReadableTable};

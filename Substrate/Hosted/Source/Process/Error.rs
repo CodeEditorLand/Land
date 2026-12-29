@@ -7,15 +7,15 @@
 //! - `Wait { Message }`: the operating system refused to report the child's
 //!   exit status.
 //! - `Runtime { Message }`: the blocking form could not create its private
-//!   runtime or worker thread, or the worker panicked.
+//!   runtime or worker thread, the worker panicked, or a live child watcher or
+//!   untaken-output reader could not be armed because no Tokio runtime is
+//!   current.
 //! - `Display` renders the program and message for caller error chains.
 //!
 //! ## Limits
 //!
 //! - A non-zero exit, a timeout and a cancellation are `Outcome` values, not
 //!   errors.
-
-use std::fmt;
 
 /// Runner failure that prevented a structured outcome.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -61,3 +61,5 @@ impl fmt::Display for Error {
 }
 
 impl std::error::Error for Error {}
+
+use std::fmt;

@@ -9,6 +9,9 @@
 //!   advances `Total` by the full slice length and sets `Truncated` when the
 //!   slice overflows the remaining room. A zero limit keeps nothing and marks
 //!   any non-empty slice truncated.
+//! - `Count(&mut self, Bytes)`: advances `Total` by the full slice length
+//!   without keeping or truncating bytes, for `Output::Discard` and
+//!   `Output::Stream` streams.
 //! - `Text(&self) -> String`: lossy UTF-8 decoding of `Bytes`.
 //! - `Len(&self) -> usize` and `Is_Empty(&self) -> bool`: the kept length.
 //!
@@ -55,6 +58,11 @@ impl Capture {
 		if Take < Bytes.len() {
 			self.Truncated = true;
 		}
+	}
+
+	/// Counts `Bytes` in `Total` without keeping or truncating any bytes.
+	pub fn Count(&mut self, Bytes:&[u8]) {
+		self.Total = self.Total.saturating_add(Bytes.len() as u64);
 	}
 
 	/// Lossy UTF-8 text of the kept bytes.

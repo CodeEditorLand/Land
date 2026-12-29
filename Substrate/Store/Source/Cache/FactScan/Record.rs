@@ -2,14 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Encode(<Record>) -> Result<Vec<u8>, String>` refuses a record whose
+//! - `Envelope`: the typed identity of one cached record plus the producer's
+//!   opaque payload bytes: `Schema`, `Key`, `Version`, `Relative`,
+//!   `Content_SHA256`, `Kinds_SHA256`, `Enums_SHA256` and `Payload`.
+//! - `Encode(<Envelope>) -> Result<Vec<u8>, String>` refuses an envelope whose
 //!   `Schema` is not `Hosted::FactScan::Schema` or whose `Key` is empty, then
 //!   writes the `LFC1` magic, the seven identity fields as length-prefixed
-//!   UTF-8 and the postcard-encoded payload bytes.
-//! - `Decode<Payload>(<Bytes>, <Key>) -> Option<Record::Struct<Payload>>`
-//!   accepts only the `LFC1` magic, `Hosted::FactScan::Schema`, a record key
-//!   equal to the lookup key, no trailing bytes and a payload that decodes;
-//!   anything else is `None`, a cache miss.
+//!   UTF-8 and the payload bytes.
+//! - `Decode(<Bytes>, <Key>) -> Option<Envelope>` accepts only the `LFC1`
+//!   magic, `Hosted::FactScan::Schema`, a record key equal to the lookup key,
+//!   no trailing bytes and a bounded payload length; anything else is `None`,
+//!   a cache miss.
 //! - `Wrap(<Record_Bytes>, <Written_Millis>)` and `Unwrap(<Value>)` own the
 //!   stored value layout: an eight-byte little-endian write timestamp followed
 //!   by the record bytes. `Record_Bytes(<Value>)` returns the record bytes
@@ -20,8 +23,9 @@
 //!
 //! ## Limits
 //!
-//! - The envelope validates structural identity only; payload invariants stay
-//!   with the producer (`Rest::Fact::Scan::Cache::Record`).
+//! - Store owns the envelope, table and identity checks; the payload codec is
+//!   producer-owned (`Rest::Fact::Scan::Cache::Record::Codec`) because only
+//!   the producer knows its payload type.
 //! - Lengths are `u32` little-endian; a payload larger than `u32::MAX` bytes is
 //!   refused.
 
@@ -30,10 +34,35 @@ const Magic:&[u8; 4] = b"LFC1";
 /// Bytes of the stored write timestamp header.
 pub const Header_Bytes:usize = 8;
 
+/// One typed cache record: identity fields plus the producer's payload bytes.
+pub struct Envelope {
+	/// Record schema tag (`Hosted::FactScan::Schema`).
+	pub Schema:String,
+
+	/// The content-addressed key that names this record.
+	pub Key:String,
+
+	/// The collector version the value was produced with.
+	pub Version:String,
+
+	/// The walk-relative path of the file.
+	pub Relative:String,
+
+	/// The SHA-256 of the file content the value was produced from.
+	pub Content_SHA256:String,
+
+	/// The digest of the declared fact kinds (contributions only).
+	pub Kinds_SHA256:String,
+
+	/// The digest of the merged enum/const table (contributions only).
+	pub Enums_SHA256:String,
+
+	/// The producer-encoded payload bytes.
+	pub Payload:Vec<u8>,
+}
+
 /// Encode one typed record envelope.
-pub fn Encode<Payload:serde::Serialize>(
-	Record:&Hosted::FactScan::Record::Struct<Payload>,
-) -> Result<Vec<u8>, String> {
+pub fn Encode(Record:&Envelope) -> Result<Vec<u8>, String> {
 	if Record.Schema != Hosted::FactScan::Schema {
 		return Err(format!(
 			"cache record {} has schema {} not {}",
@@ -47,10 +76,7 @@ pub fn Encode<Payload:serde::Serialize>(
 		return Err(String::from("cache record needs a key"));
 	}
 
-	let Payload_Bytes = postcard::to_allocvec(&Record.Data)
-		.map_err(|Why| format!("cache encode {}: {Why}", Record.Key))?;
-
-	let mut Out:Vec<u8> = Vec::with_capacity(64 + Payload_Bytes.len());
+	let mut Out:Vec<u8> = Vec::with_capacity(64 + Record.Payload.len());
 
 	Out.extend_from_slice(Magic);
 
@@ -68,19 +94,15 @@ pub fn Encode<Payload:serde::Serialize>(
 
 	Put_Text(&mut Out, &Record.Enums_SHA256)?;
 
-	Put_Count(&mut Out, Payload_Bytes.len())?;
+	Put_Count(&mut Out, Record.Payload.len())?;
 
-	Out.extend_from_slice(&Payload_Bytes);
+	Out.extend_from_slice(&Record.Payload);
 
 	Ok(Out)
 }
 
 /// Decode one typed record envelope, or miss on any structural failure.
-pub fn Decode<Payload:serde::de::DeserializeOwned>(
-	Bytes:&[u8],
-
-	Key:&str,
-) -> Option<Hosted::FactScan::Record::Struct<Payload>> {
+pub fn Decode(Bytes:&[u8], Key:&str) -> Option<Envelope> {
 	let mut Cursor = Cursor::New(Bytes);
 
 	if Cursor.Take(4).ok()? != Magic.as_slice() {
@@ -111,15 +133,13 @@ pub fn Decode<Payload:serde::de::DeserializeOwned>(
 
 	let Payload_Length = Cursor.Count().ok()?;
 
-	let Payload_Bytes = Cursor.Take(Payload_Length).ok()?;
+	let Payload = Cursor.Take(Payload_Length).ok()?.to_vec();
 
 	if Cursor.Remaining() != 0 {
 		return None;
 	}
 
-	let Data:Payload = postcard::from_bytes(Payload_Bytes).ok()?;
-
-	Some(Hosted::FactScan::Record::Struct {
+	Some(Envelope {
 		Schema,
 
 		Key:Stored_Key,
@@ -134,7 +154,7 @@ pub fn Decode<Payload:serde::de::DeserializeOwned>(
 
 		Enums_SHA256,
 
-		Data,
+		Payload,
 	})
 }
 

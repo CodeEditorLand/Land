@@ -123,6 +123,8 @@ fn Fn() {
 	let _ = std::fs::remove_file(&Store);
 }
 
+use redb::{ReadableDatabase, ReadableTable};
+
 use LibraryStore::Derived::{
 	Audit,
 	Column,

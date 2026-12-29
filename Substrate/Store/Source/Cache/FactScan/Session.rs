@@ -6,13 +6,13 @@
 //!   of the cache database for the lifetime of one scan; `Open` creates the
 //!   configured cache directory and database when absent and refuses an empty
 //!   directory.
-//! - `Read<Payload>(Key)` opens a redb read transaction on the held handle,
-//!   reads the content-addressed key and decodes the record envelope; any
-//!   missing table, missing key or corrupt/foreign record is `None`.
-//! - `Write<Payload>(Record)` validates the record's schema and key, encodes
-//!   it once, returns `Ok(false)` when the stored record bytes already equal
-//!   the encoding, otherwise stores the timestamp-prefixed bytes in one redb
-//!   write transaction and returns `Ok(true)`.
+//! - `Read(Key)` opens a redb read transaction on the held handle, reads the
+//!   content-addressed key and decodes the typed record envelope; any missing
+//!   table, missing key or corrupt/foreign record is `None`.
+//! - `Write(Record)` validates the envelope's schema and key, encodes it once,
+//!   returns `Ok(false)` when the stored record bytes already equal the
+//!   encoding, otherwise stores the timestamp-prefixed bytes in one redb write
+//!   transaction and returns `Ok(true)`.
 //! - `Read_Raw(Key)` returns the stored record bytes without decoding;
 //!   `Write_Raw(Key, Bytes)` stores raw record bytes through the same atomic
 //!   path (healing and repair controls). Both are the low-level primitives the
@@ -66,14 +66,14 @@ pub fn Open(
 
 impl Struct {
 	/// Read and decode one record, or miss on any failure.
-	pub fn Read<Payload:serde::de::DeserializeOwned>(
+	pub fn Read(
 		&self,
 
 		Key:&str,
-	) -> Option<Hosted::FactScan::Record::Struct<Payload>> {
+	) -> Option<super::Record::Envelope> {
 		let Bytes = self.Read_Raw(Key)?;
 
-		super::Record::Decode::<Payload>(&Bytes, Key)
+		super::Record::Decode(&Bytes, Key)
 	}
 
 	/// The stored record bytes for one key, without decoding.
@@ -96,10 +96,10 @@ impl Struct {
 	}
 
 	/// Write one typed record atomically; `Ok(false)` when already stored.
-	pub fn Write<Payload:serde::Serialize>(
+	pub fn Write(
 		&self,
 
-		Record:&Hosted::FactScan::Record::Struct<Payload>,
+		Record:&super::Record::Envelope,
 	) -> Result<bool, String> {
 		let Bytes = super::Record::Encode(Record)?;
 

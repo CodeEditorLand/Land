@@ -9,8 +9,13 @@
 //!   `Bytes` (written to a piped stdin and then closed) or `Piped` (piped and
 //!   kept open, nothing written).
 //! - `With_Arguments`, `With_WorkingDirectory`, `With_Environment`,
-//!   `With_Stdout`, `With_Stderr`, `With_Timeout` and `With_OutputLimit` return
-//!   the specification with that field replaced.
+//!   `With_Stdin`, `With_Stdout`, `With_Stderr`, `With_Timeout` and
+//!   `With_OutputLimit` return the specification with that field replaced.
+//! - `Stdout` and `Stderr` are `Capture`, `Inherit`, `Null`, `Discard` or
+//!   `Stream`. `Run::Await` executes those modes itself; `Spawn::Live` creates
+//!   the same pipes and either exposes them through `Child::Take_Stdout` /
+//!   `Take_Stderr` or drains untaken pipes in `Child::Wait` with the same
+//!   capture, discard and stream rules.
 //! - `Environment` entries are added to the inherited environment; setting
 //!   `ClearEnvironment` starts from an empty environment instead.
 //! - `Timeout` is one total deadline from before spawn to exit; `None` waits
@@ -23,12 +28,10 @@
 //!
 //! - The program is executed directly, never through a shell; arguments are
 //!   passed verbatim.
-//! - Stdin input is written once and closed, or held open without writing for
-//!   `Stdin::Piped`; it is not interactive.
-
-use std::{path::PathBuf, time::Duration};
-
-use super::{Output, Stdin};
+//! - `Run::Await` writes `Stdin::Bytes` once and closes it, or holds
+//!   `Stdin::Piped` open without writing. `Spawn::Live` exposes a piped stdin
+//!   to the caller for interactive duplex protocols; `Stdin::Bytes` is treated
+//!   as a piped stdin there because the live caller owns the write end.
 
 /// Default per-stream capture limit: 1 MiB.
 pub const DEFAULT_OUTPUT_LIMIT:usize = 1024 * 1024;
@@ -141,6 +144,13 @@ impl Specification {
 		self
 	}
 
+	/// Replaces the stdin mode.
+	pub fn With_Stdin(mut self, Stdin:Stdin) -> Self {
+		self.Stdin = Stdin;
+
+		self
+	}
+
 	/// Replaces the stdout mode.
 	pub fn With_Stdout(mut self, Stdout:Output) -> Self {
 		self.Stdout = Stdout;
@@ -169,3 +179,7 @@ impl Specification {
 		self
 	}
 }
+
+use std::{path::PathBuf, time::Duration};
+
+use super::{Output, Stdin};

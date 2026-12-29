@@ -21,6 +21,13 @@
 //!   the run into an `Error`.
 //! - `Capture::Push` MUST bound kept bytes, count every byte and report
 //!   truncation.
+//! - `Spawn::Live` and `Spawn::Detached` MUST report a missing program as
+//!   `Error::Spawn` synchronously; `Creation_Flags` MUST apply
+//!   `CREATE_NO_WINDOW` on Windows only.
+//! - `Spawn::Live` MUST expose a duplex stdin/stdout round-trip through the
+//!   async pipe handles, MUST bound captured output for untaken pipes in
+//!   `Child::Wait`, MUST kill the whole tree on cancellation, timeout and drop
+//!   of an owned child, and MUST leave a detached child running after drop.
 //!
 //! ## Limits
 //!
@@ -38,10 +45,12 @@ use Hosted::Process::{
 	Error,
 	Output,
 	Run,
+	Spawn,
 	Specification,
 	Status,
 	Stdin,
 };
+use Hosted::Platform::Process::Policy;
 use tokio::sync::mpsc;
 
 /// A shell command specification for `Script`.
@@ -113,6 +122,58 @@ async fn Read_PID(
 			}
 		}
 	}
+}
+
+/// Reads streamed bytes from an async pipe until the first line parses as a
+/// PID.
+async fn Read_PID_From_Stream<R>(Reader:&mut R, Buffer:&mut String) -> u32
+where
+	R:tokio::io::AsyncRead + Unpin, {
+	use tokio::io::AsyncReadExt;
+
+	let mut Chunk = [0u8; 1024];
+
+	loop {
+		let Read = tokio::time::timeout(
+			Duration::from_secs(15),
+			Reader.read(&mut Chunk),
+		)
+		.await
+		.expect("tree child printed a PID line in time")
+		.expect("stdout stayed readable until the PID line");
+
+		assert!(Read > 0, "stdout closed before the PID line");
+
+		Buffer.push_str(&String::from_utf8_lossy(&Chunk[..Read]));
+
+		if let Some(End) = Buffer.find('\n') {
+			if let Ok(PID) = Buffer[..End].trim().parse::<u32>() {
+				return PID;
+			}
+		}
+	}
+}
+
+/// A specification for a child that echoes one stdin line to stdout.
+fn Duplex_Specification() -> Specification {
+	#[cfg(windows)]
+	let mut Spec = Specification::New("powershell").With_Arguments([
+		"-NoProfile",
+		"-NonInteractive",
+		"-Command",
+		"$line=[Console]::In.ReadLine(); [Console]::Out.WriteLine($line); [Console]::Out.Flush()",
+	]);
+
+	#[cfg(unix)]
+	let mut Spec = Specification::New("cat");
+
+	Spec.Stdin = Stdin::Piped;
+
+	Spec.Stdout = Output::Capture;
+
+	Spec.Stderr = Output::Null;
+
+	Spec
 }
 
 /// Whether `PID` still names a live process.
@@ -640,6 +701,16 @@ fn Capture_Bounds_Bytes_And_Reports_Truncation() {
 	assert_eq!(Empty.Total, 1);
 
 	assert!(Empty.Truncated);
+
+	let mut Counted = Capture::New();
+
+	Counted.Count(b"abc");
+
+	assert!(Counted.Bytes.is_empty());
+
+	assert_eq!(Counted.Total, 3);
+
+	assert!(!Counted.Truncated);
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
@@ -713,4 +784,258 @@ async fn Piped_Stdin_Stays_Open_Without_Writing_Until_Cancelled() {
 	assert_eq!(Outcome.Status, Status::Cancelled);
 
 	assert_eq!(Outcome.InputError, None);
+}
+
+#[test]
+fn Hidden_Console_Flag_Is_Windows_Only() {
+	assert_eq!(Spawn::Creation_Flags(false), 0);
+
+	#[cfg(windows)]
+	assert_eq!(Spawn::Creation_Flags(true), 0x0800_0000);
+
+	#[cfg(not(windows))]
+	assert_eq!(Spawn::Creation_Flags(true), 0);
+}
+
+#[test]
+fn Live_Spawn_Failure_Surfaces_Synchronously() {
+	let Spec =
+		Specification::New("land-hosted-process-missing-executable-xyz");
+
+	let Failure = Spawn::Live(&Spec, Policy::Owned, None)
+		.expect_err("missing executable cannot spawn live");
+
+	match Failure {
+		Error::Spawn { Program, Message } => {
+			assert!(
+				Program.contains("land-hosted-process-missing-executable-xyz")
+			);
+
+			assert!(!Message.is_empty());
+		},
+
+		Other => panic!("expected Error::Spawn, got {Other:?}"),
+	}
+
+	let Detached = Spawn::Detached(&Spec)
+		.expect_err("missing executable cannot spawn detached");
+
+	assert!(matches!(Detached, Error::Spawn { .. }));
+}
+
+#[test]
+fn Detached_Spawn_Reports_Success_Synchronously() {
+	let mut Spec = Shell_Specification("exit 0");
+
+	Spec.Stdin = Stdin::Null;
+
+	Spec.Stdout = Output::Null;
+
+	Spec.Stderr = Output::Null;
+
+	Spawn::Detached(&Spec).expect("detached shell spawns synchronously");
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn Live_Child_Duplex_Stdin_Stdout_Round_Trip() {
+	use tokio::io::{AsyncReadExt, AsyncWriteExt};
+
+	let Spec = Duplex_Specification();
+
+	let mut Child = Spawn::Live(&Spec, Policy::Owned, None)
+		.expect("duplex child spawns synchronously");
+
+	assert_ne!(Child.PID(), 0);
+
+	let mut Stdin = Child
+		.Take_Stdin_Async()
+		.expect("stdin pipe converts")
+		.expect("stdin is piped");
+
+	let mut Stdout = Child
+		.Take_Stdout_Async()
+		.expect("stdout pipe converts")
+		.expect("stdout is piped");
+
+	Stdin
+		.write_all(b"hello duplex\n")
+		.await
+		.expect("stdin frame writes");
+
+	Stdin.shutdown().await.expect("stdin pipe closes");
+
+	let mut Reply = Vec::new();
+
+	tokio::time::timeout(
+		Duration::from_secs(30),
+		Stdout.read_to_end(&mut Reply),
+	)
+	.await
+	.expect("duplex child replies in time")
+	.expect("stdout reads to EOF");
+
+	assert!(
+		String::from_utf8_lossy(&Reply).contains("hello duplex"),
+		"round-trip reply was {:?}",
+		String::from_utf8_lossy(&Reply)
+	);
+
+	let Outcome =
+		tokio::time::timeout(Duration::from_secs(30), Child.Wait())
+			.await
+			.expect("duplex child exits in time")
+			.expect("duplex child wait succeeds");
+
+	assert_eq!(Outcome.Status, Status::Exited);
+
+	assert!(Outcome.Success);
+
+	assert_eq!(Outcome.ExitCode, Some(0));
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn Live_Cancellation_Kills_Tree_And_Reports_Cancelled() {
+	let Cancel = Cancellation::New();
+
+	let Spec = Tree_Specification(Output::Capture);
+
+	let mut Child = Spawn::Live(&Spec, Policy::Owned, Some(&Cancel))
+		.expect("tree child spawns live");
+
+	let mut Stdout = Child
+		.Take_Stdout_Async()
+		.expect("stdout pipe converts")
+		.expect("stdout is piped");
+
+	let mut Buffer = String::new();
+
+	let PID = Read_PID_From_Stream(&mut Stdout, &mut Buffer).await;
+
+	assert!(Cancel.Cancel(), "first cancel transitions the token");
+
+	let Outcome =
+		tokio::time::timeout(Duration::from_secs(15), Child.Wait())
+			.await
+			.expect("live cancellation settles in time")
+			.expect("live cancellation wait succeeds");
+
+	assert_eq!(Outcome.Status, Status::Cancelled);
+
+	assert!(!Outcome.Success);
+
+	assert!(Wait_Dead(PID), "grandchild {PID} survived live cancellation");
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn Live_Drop_Kills_Tree() {
+	let Spec = Tree_Specification(Output::Capture);
+
+	let mut Child = Spawn::Live(&Spec, Policy::Owned, None)
+		.expect("tree child spawns live");
+
+	let mut Stdout = Child
+		.Take_Stdout_Async()
+		.expect("stdout pipe converts")
+		.expect("stdout is piped");
+
+	let mut Buffer = String::new();
+
+	let PID = Read_PID_From_Stream(&mut Stdout, &mut Buffer).await;
+
+	drop(Child);
+
+	assert!(Wait_Dead(PID), "grandchild {PID} survived dropping the live child");
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn Live_Timeout_Terminates_Tree_And_Reports_TimedOut() {
+	let Spec = Tree_Specification(Output::Capture)
+		.With_Timeout(Duration::from_millis(3000));
+
+	let mut Child = Spawn::Live(&Spec, Policy::Owned, None)
+		.expect("tree child spawns live");
+
+	let mut Stdout = Child
+		.Take_Stdout_Async()
+		.expect("stdout pipe converts")
+		.expect("stdout is piped");
+
+	let mut Buffer = String::new();
+
+	let PID = Read_PID_From_Stream(&mut Stdout, &mut Buffer).await;
+
+	let Started = Instant::now();
+
+	let Outcome =
+		tokio::time::timeout(Duration::from_secs(15), Child.Wait())
+			.await
+			.expect("live timeout settles in time")
+			.expect("live timeout wait succeeds");
+
+	assert_eq!(Outcome.Status, Status::TimedOut);
+
+	assert!(!Outcome.Success);
+
+	assert!(Started.elapsed() < Duration::from_secs(15));
+
+	assert!(Wait_Dead(PID), "grandchild {PID} survived live timeout");
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn Live_Wait_Bounds_Captured_Output_For_Untaken_Pipes() {
+	#[cfg(windows)]
+	let Script = "for /L %i in (1,1,200) do @echo 0123456789";
+
+	#[cfg(unix)]
+	let Script =
+		"i=0; while [ $i -lt 200 ]; do echo 0123456789; i=$((i+1)); done";
+
+	let Spec = Shell_Specification(Script).With_OutputLimit(64);
+
+	let mut Child = Spawn::Live(&Spec, Policy::Owned, None)
+		.expect("chatty child spawns live");
+
+	let Outcome =
+		tokio::time::timeout(Duration::from_secs(20), Child.Wait())
+			.await
+			.expect("chatty child exits in time")
+			.expect("chatty child wait succeeds");
+
+	assert!(Outcome.Success);
+
+	assert_eq!(Outcome.Stdout.Bytes.len(), 64);
+
+	assert!(Outcome.Stdout.Truncated);
+
+	assert!(Outcome.Stdout.Total > 2000);
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn Detached_Live_Drop_Leaves_Child_Running() {
+	#[cfg(windows)]
+	let Spec = Specification::New("cmd")
+		.With_Arguments(["/C", "ping -n 30 127.0.0.1 > nul"])
+		.With_Stdout(Output::Null)
+		.With_Stderr(Output::Null);
+
+	#[cfg(unix)]
+	let Spec = Specification::New("sh")
+		.With_Arguments(["-c", "sleep 30"])
+		.With_Stdout(Output::Null)
+		.With_Stderr(Output::Null);
+
+	let mut Child = Spawn::Live(&Spec, Policy::Detached, None)
+		.expect("detached child spawns live");
+
+	let PID = Child.PID();
+
+	drop(Child);
+
+	tokio::time::sleep(Duration::from_millis(100)).await;
+
+	assert!(Process_Alive(PID), "detached child {PID} must outlive the handle");
+
+	let _ = Hosted::Process::Terminate::Tree(PID, Duration::from_millis(100));
+
+	let _ = Wait_Dead(PID);
 }

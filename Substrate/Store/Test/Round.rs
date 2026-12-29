@@ -11,6 +11,9 @@
 //! - `Publish::Digest(<Address>)` MUST be independent of the address location.
 //! - A record from an older schema MUST be refused naming the schema found; a
 //!   wrong variant or changed/removed bytes MUST NOT satisfy a need.
+//! - `Runtime::Ask::One::Fn` MUST equal the `Runtime::Ask::Fn` row for a
+//!   present `Element/Kind`, answer `None` for an absent pair, and refuse a
+//!   malformed record with the same fault as the full read.
 //! - Service metadata MUST be keyed by projection and preserve another
 //!   projection's metadata under the shared key.
 //! - `Snapshot::Load` MUST load artefacts in one open.
@@ -66,6 +69,9 @@ pub mod a_wrong_variant_does_not_satisfy_a_need;
 
 #[path = "Round/a_record_carries_a_repo_relative_address.rs"]
 pub mod a_record_carries_a_repo_relative_address;
+
+#[path = "Round/a_keyed_artefact_lookup_matches_the_full_read.rs"]
+pub mod a_keyed_artefact_lookup_matches_the_full_read;
 
 #[path = "Round/publishing_an_address_outside_the_land_root_is_refused.rs"]
 pub mod publishing_an_address_outside_the_land_root_is_refused;

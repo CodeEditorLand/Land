@@ -3,9 +3,7 @@
 
 use std::path::PathBuf;
 
-use Hosted::FactScan::{Configuration, Record as Envelope};
-
-use crate::Payload;
+use Hosted::FactScan::Configuration;
 
 fn Configuration(Directory:PathBuf) -> Configuration::Struct {
 	Configuration::Struct {
@@ -44,15 +42,9 @@ fn Fn() {
 				for Index in 0..Per_Worker {
 					let Key = format!("key-{Worker}-{Index}");
 
-					let Record = Envelope::Struct::New(
-						&Key,
-						"store-factscan-test/1",
-						"vs/a.ts",
-						"content-sha",
-						"kinds-sha",
-						"enums-sha",
-						Payload::Contribution(vec![Key.clone()]),
-					);
+					let mut Record = crate::Build_Envelope(&Key);
+
+					Record.Payload = Key.as_bytes().to_vec();
 
 					assert_eq!(Session.Write(&Record), Ok(true));
 				}
@@ -66,13 +58,9 @@ fn Fn() {
 		for Index in 0..Per_Worker {
 			let Key = format!("key-{Worker}-{Index}");
 
-			let Loaded =
-				Session.Read::<Payload>(&Key).expect("record reads back");
+			let Loaded = Session.Read(&Key).expect("record reads back");
 
-			assert_eq!(
-				Loaded.Data,
-				Payload::Contribution(vec![Key.clone()])
-			);
+			assert_eq!(Loaded.Payload, Key.as_bytes());
 		}
 	}
 

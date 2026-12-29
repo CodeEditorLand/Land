@@ -3,9 +3,7 @@
 
 use std::path::{Path, PathBuf};
 
-use Hosted::FactScan::{Configuration, Record as Envelope};
-
-use crate::Payload;
+use Hosted::FactScan::Configuration;
 
 fn Configuration(Directory:PathBuf) -> Configuration::Struct {
 	Configuration::Struct {
@@ -21,19 +19,7 @@ fn Configuration(Directory:PathBuf) -> Configuration::Struct {
 	}
 }
 
-fn Record(Key:&str) -> Envelope::Struct<Payload> {
-	Envelope::Struct::New(
-		Key,
-		"store-factscan-test/1",
-		"vs/a.ts",
-		"content-sha",
-		"kinds-sha",
-		"enums-sha",
-		Payload::Contribution(vec![String::from("row")]),
-	)
-}
-
-fn Json_Or_Temp_Files(Directory:&Path) -> usize {
+fn JSON_Or_Temp_Files(Directory:&Path) -> usize {
 	let Ok(Entries) = std::fs::read_dir(Directory) else {
 		return 0;
 	};
@@ -64,36 +50,39 @@ fn Fn() {
 	let Session =
 		LibraryStore::Cache::FactScan::Session::Open(&Config).expect("opens");
 
-	let First = Record("key-1");
+	let First = crate::Build_Envelope("key-1");
 
 	assert_eq!(Session.Write(&First), Ok(true));
 
 	assert_eq!(Session.Write(&First), Ok(false));
 
-	let Loaded = Session.Read::<Payload>("key-1").expect("record reads back");
+	let Loaded = Session.Read("key-1").expect("record reads back");
 
-	assert_eq!(Loaded.Data, First.Data);
+	assert_eq!(Loaded.Payload, First.Payload);
 
-	assert!(Loaded.Matches(
-		"key-1",
-		"store-factscan-test/1",
-		"vs/a.ts",
-		"content-sha",
-		"kinds-sha",
-		"enums-sha"
-	));
+	assert_eq!(Loaded.Key, "key-1");
+
+	assert_eq!(Loaded.Version, "store-factscan-test/1");
+
+	assert_eq!(Loaded.Relative, "vs/a.ts");
+
+	assert_eq!(Loaded.Content_SHA256, "content-sha");
+
+	assert_eq!(Loaded.Kinds_SHA256, "kinds-sha");
+
+	assert_eq!(Loaded.Enums_SHA256, "enums-sha");
 
 	// A corrupt record is a miss and is healed by the next write.
 	assert_eq!(Session.Write_Raw("key-1", b"corrupt"), Ok(true));
 
-	assert!(Session.Read::<Payload>("key-1").is_none());
+	assert!(Session.Read("key-1").is_none());
 
 	assert_eq!(Session.Write(&First), Ok(true));
 
-	assert!(Session.Read::<Payload>("key-1").is_some());
+	assert!(Session.Read("key-1").is_some());
 
 	// A record stored under another key's bytes is a miss.
-	let Second = Record("key-2");
+	let Second = crate::Build_Envelope("key-2");
 
 	assert_eq!(Session.Write(&Second), Ok(true));
 
@@ -102,7 +91,7 @@ fn Fn() {
 		Ok(true)
 	);
 
-	assert!(Session.Read::<Payload>("key-1").is_none());
+	assert!(Session.Read("key-1").is_none());
 
 	assert_eq!(Session.Write(&First), Ok(true));
 
@@ -119,8 +108,7 @@ fn Fn() {
 	);
 
 	assert!(
-		LibraryStore::Cache::FactScan::Read::Fn::<Payload>(&Config, "key-1")
-			.is_some()
+		LibraryStore::Cache::FactScan::Read::Fn(&Config, "key-1").is_some()
 	);
 
 	assert_eq!(
@@ -128,7 +116,7 @@ fn Fn() {
 		Keys
 	);
 
-	assert_eq!(Json_Or_Temp_Files(&Cache), 0);
+	assert_eq!(JSON_Or_Temp_Files(&Cache), 0);
 
 	// Pruning to a tiny budget removes every record.
 	let mut Budget = Config.clone();
@@ -141,7 +129,7 @@ fn Fn() {
 
 	assert_eq!(Session.Count(), Ok(0));
 
-	assert!(Session.Read::<Payload>("key-1").is_none());
+	assert!(Session.Read("key-1").is_none());
 
 	// Clear removes the remaining records and returns how many.
 	assert_eq!(Session.Write(&First), Ok(true));

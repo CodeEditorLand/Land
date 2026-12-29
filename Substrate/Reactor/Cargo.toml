@@ -27,7 +27,10 @@ bbtree = { workspace = true }
 bumpalo = { workspace = true }
 serde_json = { workspace = true }
 slotmap = { workspace = true }
-tokio = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt", "sync", "time"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread"] }
 
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
