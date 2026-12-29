@@ -126,7 +126,8 @@ sequenceDiagram
       generated facts (`MainThreadOwnership::Rows`); the Track language-feature
       effect constructor no longer builds registration effects for them.
     - The provider catalog derives the wire's provider kind from the generated
-      Rest ownership rows, `Registration::Const` and the generated Water facts.
+      Rest ownership rows, `Registration::Const`, the Maintain-generated surface
+      tables and the embedded Rest registration facts.
 
 5. **`LanguageFeatureProvider` registration**
    ([`Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/Registration/RegisterProvider.rs`](../../../Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/Registration/RegisterProvider.rs)).
@@ -144,13 +145,13 @@ sequenceDiagram
     - [`Mountain`][Mountain] ⛰️ now knows that for the language "mylang",
       `cocoon-main` has a hover provider with handle `123`.
 
-**Provider surface.** [`Water`][Water] 💧's surface dictionary has 403 rows; the
-generated `ILanguageFeaturesService.rs` `FeatureSurface` map covers 32 provider
-variants, including `DocumentRangeSemanticTokens`, `NewSymbolNames`, and
-`StructuralDiff`. The generated `Surfaces.rs` has 402 rows (28 `Native` / 374
-`Passthrough`). `LanguageFeatures::REGISTRATION` has 37 rows and
-`MAIN_REGISTRATION` has 35 rows. `Environment/LanguageFeatureProvider` exposes 7
-provider dispatch paths across 9 modules: `Contract`, `DataTransfer`,
+**Provider surface.** The generated `Surfaces.rs` has 403 rows (28 `Native` /
+375 `Passthrough`); the generated `ILanguageFeaturesService.rs` provider map
+covers 32 provider variants, including `DocumentRangeSemanticTokens`,
+`NewSymbolNames`, and `StructuralDiff`. `Registration::Const` has 37 snake-case
+registration rows, and the camelCase MainThread registration wires come from the
+generated `MainThreadOwnership::Rows` table. `Environment/LanguageFeatureProvider`
+exposes 7 provider dispatch paths across 9 modules: `Contract`, `DataTransfer`,
 `FeatureMethods`, `Lifecycle`, `Metadata`, `Methods`, `ProviderLookup`,
 `Registration`, and `State`.
 

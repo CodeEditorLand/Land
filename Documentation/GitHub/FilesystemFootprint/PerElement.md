@@ -68,7 +68,7 @@ Element write?".
 | [`Grove`][Grove] 🌳       | minimal                | yes, configs         | `ConfigurationService` writes a caller-supplied path; IPCTransport socket under `temp_dir`                                            |
 | [`Maintain`][Maintain] 💪🏻 | build-time only        | no (runtime)         | `Target/` output, guarded manifest edits, generated source trees                                                                      |
 | [`Exchange`][Exchange] 🔁 | no                     | yes (`Publish` only) | `<Root>/Target/Knowledge.redb` (or `--Store`); writes the `Store::Interface::Export` family                                           |
-| [`Water`][Water] 💧       | excluded research archive | no (generation retired) | `Element/Mountain/Configuration/Generated/Surface/`, `Element/Vine/Configuration/Generated/`, `Element/Cocoon/Configuration/Generated/` |
+| [`Water`][Water] 💧       | excluded research archive | no                   | None; research archive excluded from the workspace (Maintain owns the generated surface and protocol trees)                          |
 | [`Cache`][Cache] 📦       | no                     | no                   | In-memory asset map; no filesystem writes                                                                                             |
 | [`Common`][Common] 🧑🏻‍🏭     | no                     | no                   | Abstract crate; no filesystem writes                                                                                                  |
 | [`Echo`][Echo] 📣         | no                     | no                   | Scheduler; no filesystem writes                                                                                                       |
@@ -298,14 +298,12 @@ verb is the one write site:
 
 ## [Water][Water] 💧
 
-Build-time generator. It emits the generated trees consumed by
-[`Mountain`][Mountain] ⛰️, [`Vine`][Vine] 🌿, and [`Cocoon`][Cocoon] 🦋; it has
-no runtime filesystem writes.
-
-| Producer                                               | Writes                                                                             | Trigger                       |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------- | ----------------------------- |
-| `Element/Water/Configuration/Source/CLI/Run`           | `Element/Mountain/Configuration/Generated/Surface/`                                  | [Water][Water] 💧 run         |
-| `Element/Water/Configuration/Source/CLI/Run/VSCode.rs` | `Element/Vine/Configuration/Generated/`, `Element/Cocoon/Configuration/Generated/` | [Water][Water] 💧 VSCode pass |
+Retired `VS Code` parity research archive, excluded from the root `Cargo`
+workspace. It has no runtime filesystem writes and no generation ownership;
+[`Maintain`][Maintain] 💪🏻's `Codegen Protocol`/`Surface`/`LanguageFeatureSurface`
+generators emit [`Mountain`][Mountain] ⛰️'s
+`Configuration/Generated/Surface/` and `Configuration/Override/Surface/` tables
+and [`Vine`][Vine] 🌿's `Configuration/Generated/` tree.
 
 ---
 

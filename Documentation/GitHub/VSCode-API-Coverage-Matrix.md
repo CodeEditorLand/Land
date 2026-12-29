@@ -68,18 +68,19 @@
 >   `DocumentRangeSemanticTokens`, `NewSymbolNames` and `StructuralDiff`);
 >   `Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider.rs`
 >   has 7 provider dispatch paths and 9 modules.
-> - **Overrides**: `Element/Water/Override/Surface/Overrides.rs` has 195 rows (108
->   `Discard` / 46 `Native` / 41 `Relay`), mirrored in
+> - **Overrides**: the typed `Maintain.Codegen.Surface` policy
+>   (`Element/Maintain/Codegen/Source/Generator/Surface/Policy.rs`) authors 195
+>   override rows (108 `Discard` / 46 `Native` / 41 `Relay`), emitted into
 >   `Element/Mountain/Configuration/Override/Surface/Surfaces.rs`. Override rows
 >   win over generated rows. `Element/Mountain/Configuration/Source/Tile.rs` has
 >   51 manual tiles.
 >   `Element/Mountain/Configuration/Generated/Surface/Surfaces.rs` has 403 rows
->   (28 `Native` / 374 `Passthrough`); all 195 generated `VSCodeAPI`
+>   (28 `Native` / 375 `Passthrough`); 195 of its 196 generated `VSCodeAPI`
 >   `Passthrough` rows are covered by the override table (108 `Discard` / 46
->   `Native` / 41 `Relay`). The effective `VSCodeAPI` table is 223 rows: 74
->   `Native` (28 generated + 46 override) / 41 `Relay` / 108 `Discard` / 0
->   `Passthrough`; the override partition is 46 `Native` / 41 `Relay` over 51
->   manual tiles.
+>   `Native` / 41 `Relay`), leaving `VSCodeAPI/env/openExternal` as generated
+>   `Passthrough`. The effective `VSCodeAPI` table is 224 rows: 74 `Native` (28
+>   generated + 46 override) / 41 `Relay` / 108 `Discard` / 1 `Passthrough`; the
+>   override partition is 46 `Native` / 41 `Relay` over 51 manual tiles.
 > - [**Maintain**][Maintain] 💪🏻: owns the build/update/format CLI; each Element
 >   keeps its own build/smoke scripts (`prepublishOnly.sh`, and `Run.sh` where
 >   present). `Maintain Build` selects a `--Profile <name>` and a shell

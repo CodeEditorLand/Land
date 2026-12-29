@@ -755,6 +755,7 @@ exclude = [
 	"Dependency/Microsoft/Dependency/Editor/cli",
 	"Dependency/Rolldown/Dependency/Rolldown",
 	"Dependency/Tauri",
+	"Element/Water",
 ]
 members = [
 	"Substrate/Composite",
@@ -783,9 +784,6 @@ members = [
 	"Element/Rest",
 	"Element/SideCar",
 	"Element/Vine",
-	"Element/Water",
-	# ... Water subcrates
-	"Element/Water/Typecheck",
 ]
 resolver = "3"
 
@@ -798,10 +796,10 @@ panic = "abort"
 overflow-checks = false
 ```
 
-`Element/Maintain`, `Element/Cache`, the [Water][Water] 💧 subcrates and
-`Element/Mountain/Lower` are workspace members; the vendored `Dependency/Tauri`
-tree and the listed Dependency subprojects are excluded. `Substrate/`
-contributes the 23 shared crates plus `Substrate/Factory/Lexeme`.
+`Element/Maintain`, `Element/Cache` and `Element/Mountain/Lower` are workspace
+members; [Water][Water] 💧 is excluded as a research archive, and the vendored
+`Dependency/Tauri` tree and the listed Dependency subprojects are excluded.
+`Substrate/` contributes the 23 shared crates plus `Substrate/Factory/Lexeme`.
 
 ### Toolchain 🦀
 

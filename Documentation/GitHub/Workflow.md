@@ -83,7 +83,6 @@ The system is composed of these primary components:
       [`Vine`][Vine] 🌿's `Configuration/Generated/` tree; `Codegen Reverse` and
       `Codegen MainThreadProtocol` emit [`Cocoon`][Cocoon] 🦋's
       `Source/Protocol/Generated/` tree.
-    - Owns the build, update, and format CLI.
     - Builds with `Maintain Build --Profile <name>` (profiles such as `debug`,
       `debug-electron`, `production`, `release`, and the route profiles) and
       selects one shell variant with `--Variant <name>`.

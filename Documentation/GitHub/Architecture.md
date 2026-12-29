@@ -623,20 +623,21 @@ rpc OpenChannelFromCocoon(stream Envelope) returns (stream Envelope);
 > gained 7 provider dispatch paths and 9 modules.
 >
 > Surface dispatch precedence is manual tile -> `RPC::Family` -> Override ->
-> generated `Native` replay -> `Relay` `Passthrough` fallback. The authored
-> `Element/Water/Override/Surface/Overrides.rs` table has 195 rows (108 `Discard`
-> / 46 `Native` / 41 `Relay`), mirrored in
+> generated `Native` replay -> `Relay` `Passthrough` fallback. The typed
+> `Maintain.Codegen.Surface` policy
+> (`Element/Maintain/Codegen/Source/Generator/Surface/Policy.rs`) authors 195
+> override rows (108 `Discard` / 46 `Native` / 41 `Relay`), emitted into
 > `Element/Mountain/Configuration/Override/Surface/Surfaces.rs`.
 > `Element/Mountain/Configuration/Source/Tile.rs` has 51 manual tiles, including
 > `commands/getCommands`, `window/showWarningMessage`,
 > `window/showErrorMessage`, `workspace/applyEdit` and `workspace/saveAll`. The
 > generated `Element/Mountain/Configuration/Generated/Surface/Surfaces.rs` has 403
-> rows (28 `Native` / 374 `Passthrough`); all 195 generated `VSCodeAPI`
+> rows (28 `Native` / 375 `Passthrough`); 195 of its 196 generated `VSCodeAPI`
 > `Passthrough` rows are covered by the override table (108 `Discard` / 46
-> `Native` / 41 `Relay`). The effective `VSCodeAPI` table is 223 rows: 74
-> `Native` (28 generated + 46 override) / 41 `Relay` / 108 `Discard` / 0
-> `Passthrough`; the override partition is 46 `Native` / 41 `Relay` over 51
-> manual tiles.
+> `Native` / 41 `Relay`), leaving `VSCodeAPI/env/openExternal` as generated
+> `Passthrough`. The effective `VSCodeAPI` table is 224 rows: 74 `Native` (28
+> generated + 46 override) / 41 `Relay` / 108 `Discard` / 1 `Passthrough`; the
+> override partition is 46 `Native` / 41 `Relay` over 51 manual tiles.
 
 ---
 
