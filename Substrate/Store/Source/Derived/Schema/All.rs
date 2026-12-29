@@ -392,10 +392,8 @@ static ImplementationState_Columns:&[Column::Type] = &[
 	Column::Unsigned("WaterRows"),
 ];
 
-static WaterEmitState_Columns:&[Column::Type] = &[
-	Column::Text("File"),
-	Column::Text("Tree"),
-];
+static WaterEmitState_Columns:&[Column::Type] =
+	&[Column::Text("File"), Column::Text("Tree")];
 
 static ReactorConformanceCertificate_Columns:&[Column::Type] = &[
 	Column::Unsigned("CertificateCount"),

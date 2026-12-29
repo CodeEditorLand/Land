@@ -8,8 +8,8 @@
 //!
 //! ## Limits
 //!
-//! - Definition only; the row shape and the incremental stale-file cleanup
-//!   live in the Water `Emit` crate.
+//! - Definition only; the row shape and the incremental stale-file cleanup live
+//!   in the Water `Emit` crate.
 
 /// One typed Water Emit emitted-file state row.
 pub const Const:TableDefinition<'static, &'static str, &'static [u8]> =

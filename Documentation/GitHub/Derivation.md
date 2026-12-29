@@ -99,20 +99,20 @@ typed value; the upstream key becomes a predecessor of the caller's key.
 
 `Maintain::Derivation::Catalog` is the one registry of wired domains:
 
-| Domain type                                                  | ID                           | Typed output                                                                        |
-| ------------------------------------------------------------ | ---------------------------- | ----------------------------------------------------------------------------------- |
-| `Derivation::FactKeys::Domain`                               | `Maintain.FactKeys`          | `Keys`, `Certificate`, `SCM`, `Language`                                            |
-| `Derivation::KnowledgeDCE::Domain`                           | `Maintain.KnowledgeDCE`      | `Ok`, `Plan`, `Certificate`, `State`, `Texts`, `Invariants`, `Stages`, `Services`   |
-| `Derivation::ServiceGraph::Domain`                           | `Maintain.ServiceGraph`      | `ServiceGraph::Result::Struct`                                                      |
-| `FeatureMatrix::Derive::Domain`                              | `Maintain::FeatureMatrix`    | `FeatureMatrix::Matrix::Matrix`                                                     |
-| `Store::Build::Freeze::Platform::Derivation::PlatformFreeze` | `Store.Freeze.Platform`      | platform freeze output                                                              |
-| `Tools::Derive::TauriSurfaceDomain`                          | `tools.tauri-surface`        | certificate + rendered files                                                        |
-| `Tools::Derive::BuildConfigDomain`                           | `tools.build-config`         | validator rows                                                                      |
-| `Tools::Derive::NLSDomain`                                   | `tools.nls`                  | validator rows                                                                      |
-| `Provenance::Domain::Domain`                                 | `Maintain.Provenance`        | generated-artifact provenance manifest                                              |
-| `Derivation::RestFacts::Domain`                              | `Maintain.RestFacts`         | Rest fact snapshot with freshness prelude                                           |
-| `ContributionGraph::Derive::Domain`                          | `Maintain.ContributionGraph` | VS Code contribution graph with profile liveness                                    |
-| `Derivation::Conformance::Domain`                            | `Maintain.Conformance`       | canonical provenance certificate for the recorded Reactor conformance rows |
+| Domain type                                                  | ID                           | Typed output                                                                      |
+| ------------------------------------------------------------ | ---------------------------- | --------------------------------------------------------------------------------- |
+| `Derivation::FactKeys::Domain`                               | `Maintain.FactKeys`          | `Keys`, `Certificate`, `SCM`, `Language`                                          |
+| `Derivation::KnowledgeDCE::Domain`                           | `Maintain.KnowledgeDCE`      | `Ok`, `Plan`, `Certificate`, `State`, `Texts`, `Invariants`, `Stages`, `Services` |
+| `Derivation::ServiceGraph::Domain`                           | `Maintain.ServiceGraph`      | `ServiceGraph::Result::Struct`                                                    |
+| `FeatureMatrix::Derive::Domain`                              | `Maintain::FeatureMatrix`    | `FeatureMatrix::Matrix::Matrix`                                                   |
+| `Store::Build::Freeze::Platform::Derivation::PlatformFreeze` | `Store.Freeze.Platform`      | platform freeze output                                                            |
+| `Tools::Derive::TauriSurfaceDomain`                          | `tools.tauri-surface`        | certificate + rendered files                                                      |
+| `Tools::Derive::BuildConfigDomain`                           | `tools.build-config`         | validator rows                                                                    |
+| `Tools::Derive::NLSDomain`                                   | `tools.nls`                  | validator rows                                                                    |
+| `Provenance::Domain::Domain`                                 | `Maintain.Provenance`        | generated-artifact provenance manifest                                            |
+| `Derivation::RestFacts::Domain`                              | `Maintain.RestFacts`         | Rest fact snapshot with freshness prelude                                         |
+| `ContributionGraph::Derive::Domain`                          | `Maintain.ContributionGraph` | VS Code contribution graph with profile liveness                                  |
+| `Derivation::Conformance::Domain`                            | `Maintain.Conformance`       | canonical provenance certificate for the recorded Reactor conformance rows        |
 
 `Catalog::All()` lists the entries, `Catalog::Validate()` reports structural
 registry findings (including non-canonical id spelling), `Catalog::JSON()`
