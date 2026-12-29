@@ -52,21 +52,23 @@
 >   a tree drag/drop controller, `Element/Sky/Source/Workbench/Boot.ts`
 >   lifecycle and bundled `RouteShell` variants.
 > - [**Maintain**][Maintain] 💪🏻: `Maintain Codegen Protocol`/`Surface`/`LanguageFeatureSurface` emit [Mountain][Mountain] ⛰️'s
->   `Element/Mountain/Configuration/Generated/Surface/` tree and the
->   [Vine][Vine] 🌿 and [Cocoon][Cocoon] 🦋
->   `Element/Vine/Configuration/Generated/` and
->   `Element/Cocoon/Configuration/Generated/` trees; `SurfaceTree::Elements()`
->   returns an empty list (no Element consumes a generated shared surface tree).
+>   `Element/Mountain/Configuration/Generated/Surface/` and
+>   `Element/Mountain/Configuration/Override/Surface/` tables and
+>   [Vine][Vine] 🌿's `Element/Vine/Configuration/Generated/` tree;
+>   `SurfaceTree::Elements()` returns an empty list (no Element consumes a
+>   generated shared surface tree).
 > - **[Mountain][Mountain] ⛰️ `Track` and `EffectClaims`**: 29 effect domains
 >   (`MainThread` at index 28, `SCM` at 19, `Authentication` at 27). The
 >   generated `Element/Mountain/Configuration/Generated/Rest/EffectClaims.rs`
 >   table has 659 rows: 645 `Exact` plus 14 `Prefix`/`Suffix`/`Gate` rows.
 >   `MainThread` owns 388 claims; all 565 `MainThread` methods are covered (39
 >   explicit `GenericRequest` routes plus 526 `Track`-claimed).
->   `LanguageFeatures::REGISTRATION` has 37 rows and `MAIN_REGISTRATION` 35
->   rows. `FeatureSurface` maps 32 provider variants (including
->   `DocumentRangeSemanticTokens`, `NewSymbolNames` and `StructuralDiff`);
->   `Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider.rs`
+>   `Registration::Const` has 37 snake-case registration rows; the camelCase
+>   MainThread registration wires come from the generated
+>   `MainThreadOwnership::Rows` table. `ILanguageFeaturesService` maps 32
+>   provider variants (including `DocumentRangeSemanticTokens`,
+>   `NewSymbolNames` and `StructuralDiff`);
+>   `Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider`
 >   has 7 provider dispatch paths and 9 modules.
 > - **Overrides**: the typed `Maintain.Codegen.Surface` policy
 >   (`Element/Maintain/Codegen/Source/Generator/Surface/Policy.rs`) authors 195
