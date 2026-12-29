@@ -9,6 +9,12 @@
 //!   the maximum becomes `MAX_ATTEMPTS`.
 //! - `none()` MUST be a single attempt with no backoff; `Default` MUST equal
 //!   `none()`.
+//! - `best_effort()` MUST mark the policy so a consuming runtime whose failure
+//!   outcome distinguishes degradation can settle exhausted retries as
+//!   degraded; `is_best_effort()` MUST return that flag and it MUST default to
+//!   `false`. The flag is metadata: this module's `Attempt` helper still
+//!   reports `Failed` on exhaustion because `Outcome::Degraded` carries a
+//!   fallback value.
 //! - `max_attempts` MUST return the clamped bound; `backoff` MUST return the
 //!   fixed delay (or the exponential base delay); `max_backoff` MUST return the
 //!   largest delay the policy can sleep.
@@ -22,7 +28,10 @@
 //!
 //! - Backoff is deterministic: no jitter and no randomness. Per-error budgets
 //!   belong to the caller.
-//! - A policy is a value type and never schedules work itself.
+//! - A policy is a value type and never schedules work itself. The
+//!   `best_effort` flag is read by consumers (for example Reactor's
+//!   `AttemptPolicy` implementation); `Attempt::run` always reports `Failed`
+//!   on exhaustion.
 
 /// The largest attempt budget any policy can hold.
 pub const MAX_ATTEMPTS:u32 = 16;
@@ -43,6 +52,9 @@ pub struct RetryPolicy {
 
 	/// Whether the delay doubles from `backoff` up to `max_backoff`.
 	exponential:bool,
+
+	/// Whether a consuming runtime settles exhausted retries as degraded.
+	best_effort:bool,
 }
 
 impl RetryPolicy {
@@ -57,6 +69,8 @@ impl RetryPolicy {
 			max_backoff:std::time::Duration::ZERO,
 
 			exponential:false,
+
+			best_effort:false,
 		}
 	}
 
@@ -75,6 +89,8 @@ impl RetryPolicy {
 			max_backoff:backoff,
 
 			exponential:false,
+
+			best_effort:false,
 		}
 	}
 
@@ -98,11 +114,21 @@ impl RetryPolicy {
 			max_backoff:maximum,
 
 			exponential:true,
+
+			best_effort:false,
 		}
 	}
 
 	/// A single attempt with no backoff.
 	pub const fn none() -> Self { Self::new(1) }
+
+	/// Mark the policy best-effort: a consuming runtime that distinguishes
+	/// degradation settles exhausted retries as degraded instead of failed.
+	pub const fn best_effort(mut self) -> Self {
+		self.best_effort = true;
+
+		self
+	}
 
 	/// The clamped attempt bound.
 	pub const fn max_attempts(&self) -> u32 { self.max_attempts }
@@ -132,6 +158,9 @@ impl RetryPolicy {
 			self.backoff
 		}
 	}
+
+	/// Whether the policy is marked best-effort.
+	pub const fn is_best_effort(&self) -> bool { self.best_effort }
 }
 
 impl Default for RetryPolicy {
