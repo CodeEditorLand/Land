@@ -62,6 +62,7 @@ members = [
 	"Element/Maintain/FeatureCore",
 	"Element/Maintain/Generator",
 	"Element/Maintain/Grammar",
+	"Element/Maintain/Implementation",
 	"Element/Maintain/Intake",
 	"Element/Maintain/Knowledge",
 	"Element/Maintain/Runtime",
@@ -127,6 +128,7 @@ Flow = { path = "Element/Water/Flow" }
 Generator = { path = "Element/Maintain/Generator" }
 Grammar = { path = "Element/Maintain/Grammar" }
 Harness = { path = "Element/Water/Harness" }
+Implementation = { path = "Element/Maintain/Implementation" }
 Intake = { path = "Element/Maintain/Intake" }
 Knowledge = { path = "Element/Maintain/Knowledge" }
 Lower = { path = "Element/Mountain/Lower" }

@@ -259,8 +259,8 @@ sequenceDiagram
    ([`Protocol/MainContext.ts`](../../../Element/Cocoon/Source/Protocol/MainContext.ts),
    [`Protocol/Relay.ts`](../../../Element/Cocoon/Source/Protocol/Relay.ts),
    [`Protocol/Reverse.ts`](../../../Element/Cocoon/Source/Protocol/Reverse.ts)).
-    - **Action:** The generated `MainContext` table
-      ([`Configuration/Generated/MainContext.ts`](../../../Element/Cocoon/Configuration/Generated/MainContext.ts))
+    - **Action:** The generated `MainThreadProtocol` table
+      ([`Source/Protocol/Generated/MainThreadProtocol.ts`](../../../Element/Cocoon/Source/Protocol/Generated/MainThreadProtocol.ts))
       classifies every method. It has 565 methods, all `Relay` (`RELAY_COUNT`
       565, `UPSTREAM_COUNT` 0). Six authored `Native` bootstrap replies override
       the table in
