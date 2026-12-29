@@ -209,9 +209,11 @@ macro_rules! Registry {
 
 			let Digest = Projective::File::Digest_Of::Fn(&List);
 
-			let mut Text = Hosted::Text::Builder::Struct::New();
+			let Count = Ordered.len();
 
-			Text.Text(&Table_Header::Fn(
+			let mut Text = String::new();
+
+			Text.push_str(&Table_Header::Fn(
 				Unquoted::Fn(&stringify!($Table)),
 
 				stringify!($Tuple),
@@ -219,63 +221,197 @@ macro_rules! Registry {
 				stringify!($Lookup),
 			));
 
-			Text.Line("Table! {");
+			let Tuple = stringify!($Tuple);
 
-			Text.Text("	Table = ");
+			if Count == 0 {
+				Text.push_str(&format!("const fn Build_All() -> [{Tuple}; 0] {{\n\t[]\n}}\n\n"));
+			} else {
+				let mut Column_Names:Vec<String> = Vec::new();
 
-			Text.Text(Unquoted::Fn($Table));
+				let mut Column_Cells:Vec<Vec<String>> = Vec::new();
 
-			Text.Line(",");
+				let mut Column_Types:Vec<&'static str> = Vec::new();
 
-			Text.Text("	Tuple = ");
+				let mut Column_Defaults:Vec<String> = Vec::new();
 
-			Text.Text(stringify!($Tuple));
+				{
+					let Tokens:Vec<String> = Ordered
+						.iter()
+						.copied()
+						.map(|Each| {
+							let Value = ($First)(Each);
 
-			Text.Line(",");
+							Value.Cell_Token().to_string()
+						})
+						.collect();
 
-			Text.Text("	Digest = ");
+					let Value = ($First)(Ordered[0]);
 
-			Text.Text(&quote! { #Digest }.to_string());
+					Column_Names.push(String::from("COLUMN_0"));
 
-			Text.Line(",");
+					Column_Cells.push(Tokens);
 
-			Text.Text("	Lookup = ");
+					Column_Types.push(Value.Cell_Type());
 
-			Text.Text(stringify!($Lookup));
+					Column_Defaults.push(Value.Cell_Default().to_string());
+				}
 
-			Text.Line(",");
+				let mut Column_Position = 1usize;
 
-			Text.Line("	Rows = [");
-
-			for Each in Ordered.iter().copied() {
-				let Cells:Vec<String> = vec![
+				$(
 					{
-						let Value = ($First)(Each);
+						let Tokens:Vec<String> = Ordered
+							.iter()
+							.copied()
+							.map(|Each| {
+								let Value = ($Column)(Each);
 
-						Value.Cell_Token().to_string()
-					},
+								Value.Cell_Token().to_string()
+							})
+							.collect();
 
-					$(
-					{
-						let Value = ($Column)(Each);
+						let Value = ($Column)(Ordered[0]);
 
-						Value.Cell_Token().to_string()
+						Column_Names.push(format!("COLUMN_{Column_Position}"));
+
+						Column_Cells.push(Tokens);
+
+						Column_Types.push(Value.Cell_Type());
+
+						Column_Defaults.push(Value.Cell_Default().to_string());
+
+						Column_Position += 1;
 					}
-				),*
-				];
+				)*
 
-				Text.Text("		(");
+				let mut Pooled:Vec<bool> = Vec::new();
 
-				Text.Text(&Hosted::Text::Join::Fn(&Cells, ", "));
+				for (Position, Cells) in Column_Cells.iter().enumerate() {
+					let mut Pooled_Column = false;
 
-				Text.Line("),");
+					if Column_Types[Position] == "&'static str" {
+						let mut Unique:Vec<&String> = Vec::new();
+
+						for Cell in Cells {
+							if !Unique.iter().any(|Each| *Each == Cell) {
+								Unique.push(Cell);
+							}
+						}
+
+						let Direct:usize =
+							Cells.iter().map(|Each| Each.len() + 6).sum();
+
+						let Pooled_Cost:usize = Unique
+							.iter()
+							.map(|Each| Each.len() + 6)
+							.sum::<usize>()
+							+ Count
+								* (Unique.len().max(1).to_string().len() + 2);
+
+						Pooled_Column = Unique.len() > 1 && Pooled_Cost < Direct;
+					}
+
+					Pooled.push(Pooled_Column);
+				}
+
+				let mut Pool:Vec<String> = Vec::new();
+
+				let mut Encoded:Vec<(String, String, Vec<String>)> = Vec::new();
+
+				for (Position, Cells) in Column_Cells.iter().enumerate() {
+					if Pooled[Position] {
+						let mut Indices:Vec<String> = Vec::new();
+
+						for Cell in Cells {
+							let Index = match Pool.iter().position(|Each| Each == Cell) {
+								Some(Index) => Index,
+
+								None => {
+									Pool.push(Cell.clone());
+
+									Pool.len() - 1
+								},
+							};
+
+							Indices.push(Index.to_string());
+						}
+
+						Encoded.push((
+							Column_Names[Position].clone(),
+							String::from("&[u16]"),
+							Indices,
+						));
+					} else {
+						Encoded.push((
+							Column_Names[Position].clone(),
+							String::from(Column_Types[Position]),
+							Cells.clone(),
+						));
+					}
+				}
+
+				if !Pool.is_empty() {
+					Text.push_str("const STRINGS:&[&'static str] = &[\n");
+
+					for Value in &Pool {
+						Text.push_str(&format!("\t{Value},\n"));
+					}
+
+					Text.push_str("];\n\n");
+				}
+
+				for (Name, Type, Values) in &Encoded {
+					Text.push_str(&format!("const {Name}:{Type} = &[\n"));
+
+					for Chunk in Values.chunks(16) {
+						Text.push_str(&format!("\t{},\n", Chunk.join(", ")));
+					}
+
+					Text.push_str("];\n\n");
+				}
+
+				Text.push_str("const fn Text(Pool:&[&'static str], Column:&[u16], Index:usize) -> &'static str {\n\tPool[Column[Index] as usize]\n}\n\n");
+
+				let Defaults = Column_Defaults.join(", ");
+
+				Text.push_str(&format!("const fn Build_All() -> [{Tuple}; {Count}] {{\n\tlet mut Out:[{Tuple}; {Count}] = [({Defaults}); {Count}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {Count} {{\n\t\tOut[Index] = ("));
+
+				let Values:Vec<String> = Encoded
+					.iter()
+					.enumerate()
+					.map(|(Position, (Name, _, _))| {
+						if Pooled[Position] {
+							format!("Text(STRINGS, {Name}, Index)")
+						} else {
+							format!("{Name}[Index]")
+						}
+					})
+					.collect();
+
+				Text.push_str(&Values.join(", "));
+
+				Text.push_str(");\n\n\t\tIndex += 1;\n\t}\n\n\tOut\n}\n\n");
 			}
 
-			Text.Line("	],");
+			Text.push_str("Table! {\n\tTable = ");
 
-			Text.Line("}");
+			Text.push_str(Unquoted::Fn($Table));
 
-			Ok(Text.Finish())
+			Text.push_str(",\n\tTuple = ");
+
+			Text.push_str(stringify!($Tuple));
+
+			Text.push_str(",\n\tDigest = ");
+
+			Text.push_str(&quote! { #Digest }.to_string());
+
+			Text.push_str(",\n\tLookup = ");
+
+			Text.push_str(stringify!($Lookup));
+
+			Text.push_str(",\n\tRows = Build_All(),\n}\n");
+
+			Ok(Text)
 		}
 	};
 }

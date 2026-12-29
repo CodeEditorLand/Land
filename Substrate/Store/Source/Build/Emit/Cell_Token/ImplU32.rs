@@ -6,6 +6,14 @@ impl Trait for u32 {
 
 		quote! { #Literal }
 	}
+
+	fn Cell_Type(&self) -> &'static str {
+		"u32"
+	}
+
+	fn Cell_Default(&self) -> &'static str {
+		"0"
+	}
 }
 
 use proc_macro2::TokenStream;

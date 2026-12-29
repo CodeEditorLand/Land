@@ -4,6 +4,14 @@ impl Trait for String {
 	fn Cell_Token(&self) -> TokenStream {
 		quote! { #self }
 	}
+
+	fn Cell_Type(&self) -> &'static str {
+		"&'static str"
+	}
+
+	fn Cell_Default(&self) -> &'static str {
+		"\"\""
+	}
 }
 
 use proc_macro2::TokenStream;

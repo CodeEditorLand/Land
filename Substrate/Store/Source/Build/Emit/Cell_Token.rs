@@ -4,6 +4,12 @@
 /// numbers unsuffixed and booleans as `true`/`false`.
 pub trait Trait {
 	fn Cell_Token(&self) -> TokenStream;
+
+	/// The Rust type of one packed column cell.
+	fn Cell_Type(&self) -> &'static str;
+
+	/// The neutral default value token for one packed column.
+	fn Cell_Default(&self) -> &'static str;
 }
 
 pub mod ImplString;
