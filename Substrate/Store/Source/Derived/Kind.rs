@@ -7,8 +7,7 @@
 //!   `ConfigurationModel`, `FeatureGraph`, `KnowledgeDCEPlan`,
 //!   `KnowledgeDCEState`, `ContributionGraphReport`, `ProvenanceLedger` and
 //!   `IdentifierVocabulary`, `ContributionRegistry`, `ImplementationState`,
-//!   `WaterEmitState`, `ReactorConformanceCertificate` and
-//!   `GenerationRegistry`.
+//!   `ReactorConformanceCertificate`, `GenerationRegistry` and `Protocol`.
 //! - `Name`, `Schema` and `Table` MUST map each variant to its stable label,
 //!   schema tag and redb table definition; `Schema` MUST render the tag from
 //!   the `Derived::Schema` registry, so the declared version and the metadata
@@ -69,11 +68,6 @@ pub enum Enum {
 	/// derived by Maintain from the committed tables and facts.
 	ImplementationState,
 
-	/// Water Emit emitted-file state rows per generated Element tree
-	/// (`<Tree>/<File>` -> tree and relative file path), the incremental
-	/// stale-file cleanup state written by the Water Emit generators.
-	WaterEmitState,
-
 	/// Reactor conformance certificate rows: one summary row keyed `Report`
 	/// and one row per recorded `(surface, family)` certificate keyed
 	/// `Certificate/<Surface>\u{1f}<Family>`.
@@ -83,6 +77,11 @@ pub enum Enum {
 	/// findings, overlaps and splice allowlist) projected from the typed
 	/// Maintain `Registry` tables for cross-Element consumers.
 	GenerationRegistry,
+
+	/// ExtHostRPC protocol rows (handler, method, dispatch, gap and summary
+	/// rows) derived from the upstream `extHost.protocol.ts` fact and the
+	/// typed protocol policy by `Maintain.Codegen.Protocol`.
+	Protocol,
 }
 
 impl Enum {
@@ -115,13 +114,13 @@ impl Enum {
 
 			Enum::ImplementationState => "ImplementationState",
 
-			Enum::WaterEmitState => "WaterEmitState",
-
 			Enum::ReactorConformanceCertificate => {
 				"ReactorConformanceCertificate"
 			},
 
 			Enum::GenerationRegistry => "GenerationRegistry",
+
+			Enum::Protocol => "Protocol",
 		}
 	}
 
@@ -188,16 +187,16 @@ impl Enum {
 				Tabular::Storage::Table::Derived::ImplementationState::Const
 			},
 
-			Enum::WaterEmitState => {
-				Tabular::Storage::Table::Derived::WaterEmitState::Const
-			},
-
 			Enum::ReactorConformanceCertificate => {
 				Tabular::Storage::Table::Derived::ReactorConformanceCertificate::Const
 			},
 
 			Enum::GenerationRegistry => {
 				Tabular::Storage::Table::Derived::GenerationRegistry::Const
+			},
+
+			Enum::Protocol => {
+				Tabular::Storage::Table::Derived::Protocol::Const
 			},
 		}
 	}
@@ -219,9 +218,9 @@ pub fn All() -> [Enum; 16] {
 		Enum::IdentifierVocabulary,
 		Enum::ContributionRegistry,
 		Enum::ImplementationState,
-		Enum::WaterEmitState,
 		Enum::ReactorConformanceCertificate,
 		Enum::GenerationRegistry,
+		Enum::Protocol,
 	]
 }
 

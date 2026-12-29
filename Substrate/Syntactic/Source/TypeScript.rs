@@ -14,10 +14,12 @@
 //!   and the whole-module `Module::Struct`/`Section::Enum`/`Patch::Struct`
 //!   shape) and `Machine` (the Read -> Compose -> Validate -> Render -> Diff ->
 //!   Commit state machine over OXC plus the
-//!   `Entry::Module::Fn`/`Entry::Declare::Fn` renderers), and `Validate` (the
-//!   shared in-process tsrs type-check gate with the structured diagnostic
-//!   sink, in-memory overlay and count validator); `Read::Fn::Fn` remains the
-//!   summary reader.
+//!   `Entry::Module::Fn`/`Entry::Declare::Fn` renderers and the render-only
+//!   `Entry::Render::Fn`/`Entry::Render_Module::Fn` entries for callers whose
+//!   shared write stage type-checks the final emitted text), and `Validate`
+//!   (the shared in-process tsrs type-check gate with the structured
+//!   diagnostic sink, in-memory overlay and count validator); `Read::Fn::Fn`
+//!   remains the summary reader.
 //! - Declares `Traverse` (the shared OXC visitor re-export), `Rewrite` (parse
 //!   once, locate AST nodes through OXC, collect drift-proof span edits and
 //!   apply them through `Text::Patch`), `Bind` (the one OXC JSON-literal

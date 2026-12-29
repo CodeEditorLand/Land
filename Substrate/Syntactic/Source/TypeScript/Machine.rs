@@ -44,12 +44,19 @@
 //!   diagnostics and duplicate names, then type-check the rendered module
 //!   through `Validate::Gate::Fn`; `Module_At` takes the real target path so
 //!   relative imports resolve.
+//! - `Machine::Struct::Render_Module(&Model::Module::Struct)`: render the same
+//!   module without the tsrs gate for a caller whose shared write stage
+//!   type-checks the final emitted text at its real path; `Module_At` calls it
+//!   and then gates the rendered text once.
 //! - `Machine::Struct::Declare(Text)`: parse one authored `declare var Name:
 //!   Type;` declaration into a typed `Patch`; it is type-checked in the context
 //!   of the whole module `Module` renders.
 //! - `Entry::Run::Fn`/`Entry::Run_At::Fn`: read, compose, validate, render,
 //!   diff and type-check one module through `Validate::Gate::Fn`; `Run_At`
 //!   takes the real target path.
+//! - `Entry::Render::Fn`/`Entry::Render_Module::Fn`: the render-only entries for
+//!   a caller whose shared write stage type-checks the final emitted text at
+//!   its real path (no tsrs gate inside the machine).
 //! - Refuses a state transition out of order, a missing declaration, a
 //!   declaration without an initialiser and a round-trip mismatch (mechanism:
 //!   `Result`).

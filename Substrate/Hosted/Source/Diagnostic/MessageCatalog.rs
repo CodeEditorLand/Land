@@ -26,7 +26,11 @@
 //! - `Render_TypeScript_Additions()` renders the catalog and formatter section
 //!   appended to the checked-in
 //!   `Element/Common/TypeScript/Function/DiagnosticRegistry.ts` by
-//!   `Hosted::Diagnostic::CodeRegistry::Render_TypeScript()`.
+//!   `Hosted::Diagnostic::CodeRegistry::Render_TypeScript()`; the catalog rows
+//!   read their templates from the compact `DiagnosticDefaultTemplate` map
+//!   emitted in `DiagnosticRegistry/Constants.ts` by
+//!   `Hosted::Diagnostic::CodeRegistry::Render_TypeScript_Constants()`, so no
+//!   template is duplicated.
 //!
 //! ## Limits
 //!
@@ -493,9 +497,9 @@ pub fn Render_TypeScript_Additions() -> String {
 
 	for Row in Diagnostic_Rows() {
 		Out.push_str(&format!(
-			"\t{}: {{ DefaultTemplate: {}, Fields: [",
+			"\t{}: {{ DefaultTemplate: DiagnosticDefaultTemplate[{}], Fields: [",
 			crate::ErrorTaxonomy::TS_String(Row.Code),
-			crate::ErrorTaxonomy::TS_String(Row.Default_Template)
+			crate::ErrorTaxonomy::TS_String(Row.Code)
 		));
 
 		for (Index, Field) in Row.Fields.iter().enumerate() {
@@ -615,11 +619,6 @@ export function RenderMessageCatalog(Code: string, Values: Readonly<Record<strin
 
 export function DiagnosticNLSKey(Code: string): string {
 	return DiagnosticMessageCatalog[Code]?.NLSKey ?? `diagnostic.${Code}`;
-}
-
-export function RenderDiagnosticMessage(Code: string, Values: Readonly<Record<string, string | number | boolean>> = {}): string {
-	const Row = DiagnosticMessageCatalog[Code];
-	return Row === undefined ? Code : RenderMessageTemplate(Row.DefaultTemplate, Values);
 }
 
 export function ProjectDiagnosticTelemetry(Code: string, Message: string): { readonly event: string; readonly error_tag: string; readonly error_message: string } | undefined {
@@ -808,15 +807,32 @@ mod Test {
 	fn TypeScript_Additions_List_Every_Diagnostic_Row() {
 		let Additions = Render_TypeScript_Additions();
 
+		let Constants = super::super::CodeRegistry::Render_TypeScript_Constants();
+
 		assert!(Additions.contains("export const MessageCatalog"));
 
-		assert!(Additions.contains("export function RenderDiagnosticMessage"));
+		assert!(!Additions.contains("export function RenderDiagnosticMessage"));
+
+		assert!(Constants.contains("export function RenderDiagnosticMessage"));
+
+		assert!(Constants.contains("export const DiagnosticDefaultTemplate = {"));
 
 		for Row in Diagnostic_Rows() {
 			assert!(
 				Additions.contains(&format!(
-					"{}: {{ DefaultTemplate:",
+					"{}: {{ DefaultTemplate: DiagnosticDefaultTemplate[{}],",
+					crate::ErrorTaxonomy::TS_String(Row.Code),
 					crate::ErrorTaxonomy::TS_String(Row.Code)
+				)),
+				"{}",
+				Row.Code
+			);
+
+			assert!(
+				Constants.contains(&format!(
+					"\t{}: {},",
+					crate::ErrorTaxonomy::TS_String(Row.Code),
+					crate::ErrorTaxonomy::TS_String(Row.Default_Template)
 				)),
 				"{}",
 				Row.Code

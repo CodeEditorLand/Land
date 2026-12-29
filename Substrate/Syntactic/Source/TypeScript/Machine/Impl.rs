@@ -4,7 +4,7 @@
 //!
 //! - Each method file holds one `impl Machine::Struct` method: `Read`,
 //!   `Compose`, `Validate`, `Render`, `Diff`, `Commit`, `Module`, `Module_At`,
-//!   `Declare` and `Round_Trip`.
+//!   `Render_Module`, `Declare` and `Round_Trip`.
 //!
 //! ## Limits
 //!
@@ -13,7 +13,8 @@
 //! ## Categories
 //!
 //! - `Analysis` groups `Read`, `Compose`, `Validate`, `Diff` and `Round_Trip`.
-//! - `Emission` groups `Render`, `Commit`, `Module`, `Module_At` and `Declare`.
+//! - `Emission` groups `Render`, `Commit`, `Module`, `Module_At`,
+//!   `Render_Module` and `Declare`.
 //!
 //! Both categories are public and re-exported at this root, so every original
 //! path (`Impl::<Child>`) remains valid.

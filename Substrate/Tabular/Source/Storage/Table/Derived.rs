@@ -35,6 +35,8 @@ pub mod KnowledgeDCEState;
 
 pub mod MainThreadProtocol;
 
+pub mod Protocol;
+
 pub mod ProvenanceLedger;
 
 pub mod ReactorConformanceCertificate;
@@ -42,5 +44,3 @@ pub mod ReactorConformanceCertificate;
 pub mod GenerationRegistry;
 
 pub mod StateAuthority;
-
-pub mod WaterEmitState;

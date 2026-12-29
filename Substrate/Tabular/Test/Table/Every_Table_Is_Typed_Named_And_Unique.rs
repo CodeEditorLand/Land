@@ -418,12 +418,6 @@ fn Fn() {
 		),
 
 		(
-			DerivedWaterEmitState,
-
-			Tabular::Storage::Table::Derived::WaterEmitState::Const
-		),
-
-		(
 			DerivedReactorConformanceCertificate,
 
 			Tabular::Storage::Table::Derived::ReactorConformanceCertificate::Const
@@ -433,6 +427,12 @@ fn Fn() {
 			DerivedGenerationRegistry,
 
 			Tabular::Storage::Table::Derived::GenerationRegistry::Const
+		),
+
+		(
+			DerivedProtocol,
+
+			Tabular::Storage::Table::Derived::Protocol::Const
 		),
 
 		(

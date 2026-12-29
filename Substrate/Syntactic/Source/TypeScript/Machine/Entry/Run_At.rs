@@ -14,52 +14,13 @@ pub fn Fn(
 
 	At:&Path,
 ) -> Result<String, String> {
-	let mut Machine = Machine::Read(Source)?;
+	let Output = super::Render::Fn(Source, Patches)?;
 
-	for (Name, Value) in Patches {
-		Machine.Compose(Name, Value.clone())?;
-	}
+	Validate::Gate::Fn("generated TypeScript", &Output, At)?;
 
-	Machine.Validate()?;
-
-	Machine.Render()?;
-
-	Machine.Diff()?;
-
-	Validate::Gate::Fn("generated TypeScript", &Machine.Output, At)?;
-
-	Ok(Machine.Output)
+	Ok(Output)
 }
 
-use std::{collections::BTreeSet, path::Path};
+use std::path::Path;
 
-use oxc_allocator::Allocator;
-use oxc_ast::{
-	ast::{
-		Argument,
-		ArrayExpressionElement,
-		Declaration as OxcDeclaration,
-		Expression,
-		ObjectExpression,
-		ObjectPropertyKind,
-		Program,
-		PropertyKey,
-		Statement,
-		TSInterfaceBody,
-		TSLiteral,
-		TSSignature,
-		TSTupleElement,
-		TSType,
-		TSTypeAliasDeclaration,
-		TSTypeAnnotation,
-		TSTypeName,
-		TSTypeOperatorOperator,
-		TSTypeParameterInstantiation,
-		VariableDeclaration,
-	},
-	builder::AstBuilder,
-};
-use oxc_codegen::Codegen;
-use oxc_span::{GetSpan, SPAN, SourceType};
-
-use crate::TypeScript::{Machine::Struct as Machine, Model, Validate};
+use crate::TypeScript::{Model, Validate};

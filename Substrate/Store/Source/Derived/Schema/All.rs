@@ -392,9 +392,6 @@ static ImplementationState_Columns:&[Column::Type] = &[
 	Column::Unsigned("WaterRows"),
 ];
 
-static WaterEmitState_Columns:&[Column::Type] =
-	&[Column::Text("File"), Column::Text("Tree")];
-
 static ReactorConformanceCertificate_Columns:&[Column::Type] = &[
 	Column::Unsigned("CertificateCount"),
 	Column::Unsigned("Checks"),
@@ -446,6 +443,27 @@ static GenerationRegistry_Columns:&[Column::Type] = &[
 	Column::Text("Mode"),
 	Column::TextList("Writers"),
 	Column::Text("Path"),
+];
+
+static Protocol_Columns:&[Column::Type] = &[
+	Column::Unsigned("DispatchCount"),
+	Column::Text("DispatchDigest"),
+	Column::Unsigned("GapCount"),
+	Column::Text("GapDigest"),
+	Column::Unsigned("HandlerCount"),
+	Column::Text("HandlerDigest"),
+	Column::Text("Match"),
+	Column::Text("Method"),
+	Column::Unsigned("MethodCount"),
+	Column::Text("MethodDigest"),
+	Column::Text("Provider"),
+	Column::Text("Reason"),
+	Column::Text("RowKind"),
+	Column::Text("Shape"),
+	Column::Text("Side"),
+	Column::Text("State"),
+	Column::Text("Surface"),
+	Column::Text("Tile"),
 ];
 
 static Declarations:[Declaration::Type; 16] = [
@@ -567,15 +585,6 @@ static Declarations:[Declaration::Type; 16] = [
 		Columns:ImplementationState_Columns,
 	},
 	Declaration::Type {
-		Kind:Kind::Enum::WaterEmitState,
-
-		Producer:"Water.Emit",
-
-		Version:1,
-
-		Columns:WaterEmitState_Columns,
-	},
-	Declaration::Type {
 		Kind:Kind::Enum::ReactorConformanceCertificate,
 
 		Producer:"Mountain.ReactorConformance",
@@ -592,6 +601,15 @@ static Declarations:[Declaration::Type; 16] = [
 		Version:1,
 
 		Columns:GenerationRegistry_Columns,
+	},
+	Declaration::Type {
+		Kind:Kind::Enum::Protocol,
+
+		Producer:"Maintain.Codegen.Protocol",
+
+		Version:1,
+
+		Columns:Protocol_Columns,
 	},
 ];
 
