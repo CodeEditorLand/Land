@@ -5,13 +5,13 @@
 //! - `Readiness_Probe::Immediate`: the child is `Ready` as soon as it is
 //!   spawned (the historical sidecar behaviour: connect retries stay with the
 //!   caller's client).
-//! - `Readiness_Probe::Tcp { Host, Port, Interval, Timeout, Request_Timeout }`:
+//! - `Readiness_Probe::TCP { Host, Port, Interval, Timeout, Request_Timeout }`:
 //!   polls a TCP connect every `Interval` until the total `Timeout`; each
 //!   attempt is bounded by `Request_Timeout`.
-//! - `Readiness_Probe::Http { URL, Interval, Timeout, Request_Timeout }`: polls
+//! - `Readiness_Probe::HTTP { URL, Interval, Timeout, Request_Timeout }`: polls
 //!   an HTTP/1.1 `GET` of `URL` (plain `http://host[:port][/path]`) and accepts
 //!   a 2xx or 3xx status line, matching the vanilla server health contract.
-//!   `Probe_Http(URL, Request_Timeout)` is the single HTTP probe exchange
+//!   `Probe_HTTP(URL, Request_Timeout)` is the single HTTP probe exchange
 //!   shared with Mountain's `WaitHealthy` helper.
 //! - `Check(&self) -> Result<(), String>` performs one attempt; an error text
 //!   is the last observed failure (`status <code>`, a connect error, `request
@@ -35,7 +35,7 @@ pub enum Readiness_Probe {
 	Immediate,
 
 	/// Ready once a TCP connection to `Host:Port` succeeds.
-	Tcp {
+	TCP {
 		/// Host name or address.
 		Host:String,
 
@@ -53,7 +53,7 @@ pub enum Readiness_Probe {
 	},
 
 	/// Ready once `URL` answers with a 2xx or 3xx status line.
-	Http {
+	HTTP {
 		/// Plain `http://` URL to poll.
 		URL:String,
 
@@ -74,7 +74,7 @@ impl Readiness_Probe {
 		match self {
 			Self::Immediate => Duration::ZERO,
 
-			Self::Tcp { Timeout, .. } | Self::Http { Timeout, .. } => *Timeout,
+			Self::TCP { Timeout, .. } | Self::HTTP { Timeout, .. } => *Timeout,
 		}
 	}
 
@@ -83,7 +83,7 @@ impl Readiness_Probe {
 		match self {
 			Self::Immediate => Duration::ZERO,
 
-			Self::Tcp { Interval, .. } | Self::Http { Interval, .. } => {
+			Self::TCP { Interval, .. } | Self::HTTP { Interval, .. } => {
 				*Interval
 			},
 		}
@@ -94,7 +94,7 @@ impl Readiness_Probe {
 		match self {
 			Self::Immediate => Ok(()),
 
-			Self::Tcp { Host, Port, Request_Timeout, .. } => {
+			Self::TCP { Host, Port, Request_Timeout, .. } => {
 				let Connect =
 					tokio::net::TcpStream::connect((Host.as_str(), *Port));
 
@@ -107,8 +107,8 @@ impl Readiness_Probe {
 				}
 			},
 
-			Self::Http { URL, Request_Timeout, .. } => {
-				Probe_Http(URL, *Request_Timeout).await
+			Self::HTTP { URL, Request_Timeout, .. } => {
+				Probe_HTTP(URL, *Request_Timeout).await
 			},
 		}
 	}
@@ -126,7 +126,7 @@ pub struct Readiness_Failure {
 
 /// Performs one HTTP/1.1 GET exchange against `URL`, bounded by
 /// `Request_Timeout`, and accepts a 2xx or 3xx status line.
-pub async fn Probe_Http(
+pub async fn Probe_HTTP(
 	URL:&str,
 
 	Request_Timeout:Duration,

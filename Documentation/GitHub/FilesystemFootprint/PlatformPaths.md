@@ -162,7 +162,7 @@ Element:
 
 - [`Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/Identity/GetOrGenerateMachineID.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/ProcessManagement/InitializationData/Identity/GetOrGenerateMachineID.rs)
 - [`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Dirs/Resolve.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Binary/Main/AppLifecycle/Dirs/Resolve.rs)
-- [`Element/Mountain/Configuration/Source/Environment/Transport/StorageProvider/Events/SaveStorageToDisk.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Environment/Transport/StorageProvider/Events/SaveStorageToDisk.rs)
+- [`Element/Mountain/Configuration/Source/Environment/Transport/StorageProvider/Events/UpdateStorageValueInternal.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Environment/Transport/StorageProvider/Events/UpdateStorageValueInternal.rs)
 - [`Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs)
 
 `Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/Identity/GetOrGenerateMachineID.rs`:

@@ -35,6 +35,10 @@
 //!   names, host predicates, `PATH` separator and executable suffix.
 //! - `Time` readings MUST convert timestamps to epoch units and saturate at `0`
 //!   before the epoch.
+//! - `Workspace::Excludes` MUST match excluded paths at a path boundary only.
+//! - `Workspace::{Parse, Read, Exclude_List, Excludes_Path, Relative_Path,
+//!   Element_Directories}` MUST derive exclusions from the root `Cargo.toml`
+//!   `[workspace] exclude` list and skip excluded Element directories.
 //!
 //! ## Limits
 //!
@@ -42,8 +46,8 @@
 //!   per-module test files.
 //!
 //! Schema index: declares the category modules `Code`, `ExtHostRPC`, `File`,
-//! `Markdown`, `Stdio` and `Text`, and the shared `Support` fixture; each leaf
-//! owns one test.
+//! `Markdown`, `Stdio`, `Text`, `URL`, `Platform`, `Time` and `Workspace`,
+//! and the shared `Support` fixture; each leaf owns one test.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
@@ -73,5 +77,8 @@ pub mod Platform;
 
 #[path = "Behavior/Time.rs"]
 pub mod Time;
+
+#[path = "Behavior/Workspace.rs"]
+pub mod Workspace;
 
 mod Support;

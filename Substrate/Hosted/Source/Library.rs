@@ -12,6 +12,10 @@
 //!   `Response`, `Error`, `Kind`, `Metadata`, `Entry`) with the `Local`,
 //!   `Virtual` and `Remote` adapters, the asynchronous execution facet
 //!   (`Async`) and the filtered watch scope (`Watch`).
+//! - `Workspace` owns root Cargo workspace declarations (`Declaration`,
+//!   `Parse`, `Read`) and the shared excluded-directory filter (`Exclude_List`,
+//!   `Excludes`, `Excludes_Path`, `Relative_Path`, `Element_Directories`)
+//!   consumed by Element scanners, template writers and Exchange tests.
 //! - `Escape` owns canonical HTML, XML, Rust-string and one-line record
 //!   escaping (leaves `HTML` with `Entity`/`With_Apostrophe`, `Record`, `XML`,
 //!   `Rust`).
@@ -196,7 +200,8 @@
 //!
 //! ## Limits
 //!
-//! - No Element, product or author names.
+//! - No Element crate dependencies; Element-directory enumeration filters the
+//!   root layout without naming any Element.
 //! - `Home` is not part of this crate.
 
 #![allow(
@@ -322,6 +327,8 @@ pub mod Time;
 pub mod URL;
 
 pub mod Walk;
+
+pub mod Workspace;
 
 #[path = "SessionScope.rs"]
 mod SessionScope_Impl;

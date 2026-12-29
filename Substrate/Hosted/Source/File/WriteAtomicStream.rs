@@ -103,7 +103,7 @@ pub fn Is_Temp(Name:&str) -> bool {
 
 	let mut Parts = Body.rsplitn(3, '.');
 
-	let (Some(Unique), Some(Pid)) = (Parts.next(), Parts.next()) else {
+	let (Some(Unique), Some(PID)) = (Parts.next(), Parts.next()) else {
 		return false;
 	};
 
@@ -113,9 +113,9 @@ pub fn Is_Temp(Name:&str) -> bool {
 
 	!Target.is_empty()
 		&& !Unique.is_empty()
-		&& !Pid.is_empty()
+		&& !PID.is_empty()
 		&& Unique.chars().all(|Each| Each.is_ascii_digit())
-		&& Pid.chars().all(|Each| Each.is_ascii_digit())
+		&& PID.chars().all(|Each| Each.is_ascii_digit())
 }
 
 /// Rename `Temp` over `At`, replacing an existing target once when the first

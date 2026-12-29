@@ -8,8 +8,11 @@
 //! - `Discard::Unhandled` and `Discard::Routed(None, ...)` MUST return an
 //!   error, never `null`.
 //! - `Discard::Scan_Source` MUST count raw `Ok(Value::Null)` /
-//!   `Ok(json!(null))` expressions as `Silent` and `Discard::Ack` calls as
-//!   `Typed`, ignoring comments and refusing malformed Rust source.
+//!   `Ok(json!(null))` expressions as `Silent` and `Discard::Ack` /
+//!   `Discard::Ack_With::Fn` calls as `Typed`, ignoring comments, strings and
+//!   match patterns, refusing malformed Rust source, and token-scanning
+//!   item-position macro bodies while leaving expression-macro bodies outside
+//!   the AST scope.
 //!
 //! ## Limits
 //!

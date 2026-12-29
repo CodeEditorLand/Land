@@ -6,6 +6,7 @@ impl<'ast> Visit<'ast> for Counter {
 			if let syn::Expr::Path(Path) = Call.func.as_ref() {
 				if Path_Ends::Fn(&Path.path, &["Discard", "Ack"])
 					|| Path_Ends::Fn(&Path.path, &["Ack", "Fn"])
+					|| Path_Ends::Fn(&Path.path, &["Ack_With", "Fn"])
 				{
 					self.Typed += 1;
 				}

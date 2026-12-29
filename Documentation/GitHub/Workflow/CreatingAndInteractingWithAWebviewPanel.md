@@ -162,9 +162,11 @@ sequenceDiagram
       `$createWebviewPanel(extension, handle, viewType, initData, showOptions)`.
     - The call travels through `MainContext` to [`Cocoon`][Cocoon] 🦋's Relay.
 
-3. **Relay (`Element/Cocoon/Source/Protocol/Relay/Value/MethodTable.ts`).**
+3. **Relay (`Element/Cocoon/Source/Protocol/Relay/Function/Method/RelayMethod.ts`).**
     - **Action:** [`Cocoon`][Cocoon] 🦋's Relay maps
-      `MainThreadWebviewPanelsShape/$createWebviewPanel` to `$webview:create`.
+      `MainThreadWebviewPanelsShape/$createWebviewPanel` to `$webview:create`
+      through the generated `MainThreadMethodTable`
+      (`Element/Cocoon/Source/Protocol/Generated/MainThreadProtocol.ts`).
     - It sends the call to [`Mountain`][Mountain] ⛰️ over the extension-host
       channel.
     - The handle is minted by the ext host and reused by the host, so the reply

@@ -29,7 +29,7 @@
 //!   rebuilding Cocoon's environment) sleeps and calls `Start` again with a
 //!   rebuilt specification. The supervisor owns the budget, suppression,
 //!   one-shot force flag and in-progress guard so no second worker overlaps.
-//! - `Readiness_Probe::{Immediate, Tcp, Http}` and `Probe_Http(URL,
+//! - `Readiness_Probe::{Immediate, TCP, HTTP}` and `Probe_HTTP(URL,
 //!   Request_Timeout)`; `Parse_HTTP_URL` and `Parse_Status_Code` are pure.
 //! - `Supervisor_State`, `Phase`, `Readiness_State`, `Exit_Facts` and
 //!   `Supervisor_Snapshot`: the pure lifecycle/restart/readiness state machine
@@ -70,7 +70,7 @@ mod Readiness_Probe_Impl;
 pub use Readiness_Probe_Impl::{
 	Parse_HTTP_URL,
 	Parse_Status_Code,
-	Probe_Http,
+	Probe_HTTP,
 	Readiness_Failure,
 	Readiness_Probe,
 };

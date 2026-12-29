@@ -6,6 +6,6 @@ pub struct Struct {
 	/// Raw `Ok(Value::Null)` / `Ok(json!(null))` expressions found in code.
 	pub Silent:usize,
 
-	/// `Discard::Ack::Fn` calls found in code.
+	/// `Discard::Ack::Fn` / `Discard::Ack_With::Fn` calls found in code.
 	pub Typed:usize,
 }

@@ -1323,7 +1323,7 @@ mod Test {
 
 		let Specification =
 			ChildSpecification::New("supervisor-test-readiness", Command)
-				.With_Readiness(Readiness_Probe::Tcp {
+				.With_Readiness(Readiness_Probe::TCP {
 					Host:String::from("127.0.0.1"),
 
 					Port:1,

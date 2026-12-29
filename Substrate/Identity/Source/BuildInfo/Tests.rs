@@ -172,7 +172,7 @@ fn Target_Projections_Carry_The_Record() {
 
 /// HTML escaping keeps a hostile commit or product from breaking the tag.
 #[test]
-fn Html_Escapes_Attribute_Values() {
+fn HTML_Escapes_Attribute_Values() {
 	let mut Info = Fixture();
 
 	Info.Commit = String::from("a\"b<c>&d");

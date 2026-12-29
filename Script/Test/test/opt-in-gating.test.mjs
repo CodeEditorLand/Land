@@ -467,8 +467,6 @@ test("declared product build scripts never run tests or enable the test axis", (
 		"Element/Rest/Configuration/Build.rs",
 		"Element/SideCar/Configuration/Build.rs",
 		"Element/Vine/Configuration/Build.rs",
-		"Element/Water/Configuration/Build.rs",
-		"Element/Water/Addon/build.rs",
 	];
 
 	for (const Relative of Scripts) {

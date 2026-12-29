@@ -5,10 +5,10 @@
 //! - `Fn` pins the `the_store_requirements_projection_is_current` case as
 //!   authored.
 
-// Retired with Store: live-store checks are superseded by Water's Flow,
-// Policy and Selfcheck gates.
+// Historical check; Water is a retired research archive excluded from the
+// root Cargo workspace.
 #[test]
-#[ignore = "Store retired in favor of Water"]
+#[ignore = "historical requirement projection check; Water is a retired research archive"]
 fn Fn() {
 	let CrateDir = Path::new(env!("CARGO_MANIFEST_DIR"));
 

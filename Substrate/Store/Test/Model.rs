@@ -14,8 +14,8 @@
 //!   name and pass a clean binary.
 //! - When `Target/Knowledge.redb` exists, the store's projections, checks and
 //!   replay MUST be current and checks MUST pass; otherwise those assertions
-//!   are skipped. This gate is ignored because Store is retired in favor of
-//!   Water Flow/Policy/Selfcheck.
+//!   are skipped. This gate is ignored as a historical check; Water is a
+//!   retired research archive excluded from the root Cargo workspace.
 //!
 //! ## Limits
 //!

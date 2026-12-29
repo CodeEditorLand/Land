@@ -237,7 +237,7 @@ between four outcomes:
 | any unmatched method                                | PASSTHROUGH | `None`                    | Yes                      |
 
 [`Mountain`][Mountain] ⛰️'s `SwallowMap`
-(`Element/Mountain/Configuration/Source/Shim/SwallowMap/Rules.rs`) evaluates the
+(`Element/Mountain/Configuration/Source/Shim/SwallowMap/Decide.rs`) evaluates the
 same families at the IPC boundary; `search:*` is not swallowed there so the
 request reaches `SearchRouter` (`FindInFiles` / `FindFiles`) instead of the
 `NativeBus` ack.
