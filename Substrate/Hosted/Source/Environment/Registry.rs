@@ -1877,7 +1877,7 @@ pub fn Rows() -> &'static [Row] {
 		row!(
 			"PROTOC"
 				| ReadProtoc
-				| "Water"
+				| "Hosted"
 				| Path
 				| ""
 				| Build
