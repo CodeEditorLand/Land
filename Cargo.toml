@@ -58,6 +58,7 @@ members = [
 	"Element/Grove",
 	"Element/Maintain",
 	"Element/Maintain/Codegen",
+	"Element/Maintain/Compile",
 	"Element/Maintain/Derive",
 	"Element/Maintain/FeatureCore",
 	"Element/Maintain/Generator",
@@ -72,28 +73,6 @@ members = [
 	"Element/Rest",
 	"Element/SideCar",
 	"Element/Vine",
-	"Element/Water",
-	"Element/Water/Addon",
-	"Element/Water/Compile",
-	"Element/Water/Core",
-	"Element/Water/Coverage",
-	"Element/Water/Emit",
-	"Element/Water/Environment",
-	"Element/Water/Events",
-	"Element/Water/Example/Passthrough",
-	"Element/Water/Example/Record",
-	"Element/Water/Extension",
-	"Element/Water/Flow",
-	"Element/Water/Harness",
-	"Element/Water/Map",
-	"Element/Water/Node",
-	"Element/Water/Parity",
-	"Element/Water/Policy",
-	"Element/Water/Reverse",
-	"Element/Water/Schema",
-	"Element/Water/Script",
-	"Element/Water/Shock",
-	"Element/Water/Typecheck",
 ]
 resolver = "3"
 
@@ -111,41 +90,24 @@ resolver = "3"
 
 # --- Workspace elements ------------------------------------------------------
 Air = { package = "Air", path = "Element/Air" }
-Cache = { path = "Element/Cache" }
-Codegen = { path = "Element/Maintain/Codegen" }
-Common = { path = "Element/Common" }
-Compile = { path = "Element/Water/Compile" }
-Core = { path = "Element/Water/Core" }
-Coverage = { path = "Element/Water/Coverage" }
-Derive = { path = "Element/Maintain/Derive" }
-Echo = { path = "Element/Echo" }
-Emit = { path = "Element/Water/Emit" }
-Environment = { path = "Element/Water/Environment" }
-Events = { path = "Element/Water/Events" }
-FeatureCore = { path = "Element/Maintain/FeatureCore" }
-Flow = { path = "Element/Water/Flow" }
-Generator = { path = "Element/Maintain/Generator" }
-Grammar = { path = "Element/Maintain/Grammar" }
-Harness = { path = "Element/Water/Harness" }
-Implementation = { path = "Element/Maintain/Implementation" }
-Intake = { path = "Element/Maintain/Intake" }
-Knowledge = { path = "Element/Maintain/Knowledge" }
-Lower = { path = "Element/Mountain/Lower" }
-Maintain = { package = "Maintain", path = "Element/Maintain" }
-Map = { path = "Element/Water/Map" }
-Mist = { path = "Element/Mist" }
-Node = { path = "Element/Water/Node" }
-Parity = { path = "Element/Water/Parity" }
-Policy = { path = "Element/Water/Policy" }
-Rest = { package = "Rest", path = "Element/Rest" }
-Reverse = { path = "Element/Water/Reverse" }
-Runtime = { path = "Element/Maintain/Runtime" }
-Schema = { path = "Element/Water/Schema" }
-Script = { path = "Element/Water/Script" }
-Shock = { path = "Element/Water/Shock" }
-Typecheck = { path = "Element/Water/Typecheck" }
-Vine = { path = "Element/Vine" }
-Water = { package = "Water", path = "Element/Water" }
+	Cache = { path = "Element/Cache" }
+	Codegen = { path = "Element/Maintain/Codegen" }
+	Common = { path = "Element/Common" }
+	Compile = { path = "Element/Maintain/Compile" }
+	Derive = { path = "Element/Maintain/Derive" }
+	Echo = { path = "Element/Echo" }
+	FeatureCore = { path = "Element/Maintain/FeatureCore" }
+	Generator = { path = "Element/Maintain/Generator" }
+	Grammar = { path = "Element/Maintain/Grammar" }
+	Implementation = { path = "Element/Maintain/Implementation" }
+	Intake = { path = "Element/Maintain/Intake" }
+	Knowledge = { path = "Element/Maintain/Knowledge" }
+	Lower = { path = "Element/Mountain/Lower" }
+	Maintain = { package = "Maintain", path = "Element/Maintain" }
+	Mist = { path = "Element/Mist" }
+	Rest = { package = "Rest", path = "Element/Rest" }
+	Runtime = { path = "Element/Maintain/Runtime" }
+	Vine = { path = "Element/Vine" }
 
 # --- Shared crates -----------------------------------------------------------
 Composite = { path = "Substrate/Composite" }
