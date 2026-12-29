@@ -19,8 +19,8 @@
 //!   diagnostic with the label, code, path, line, column and message.
 //! - `Counts(<Source>, <Path>) -> Option<BBTreeMap<String, usize>>`: error
 //!   codes and their counts, or `None` when the checker cannot run; the
-//!   `Eliminate`/`Codegen` validator and `Maintain::TypeCheck::Counts`
-//!   re-export this one function.
+//!   `Eliminate`/`Codegen` validator and `Generator::TypeCheck::Counts`
+//!   delegate to this one function.
 //! - `MUST` collect diagnostics from the compiler's structured
 //!   `diagnostic_sink`, never by parsing printed output (mechanism:
 //!   `Capture::Struct` (`System::diagnostic_sink`)).
@@ -30,8 +30,9 @@
 //!   which buffers writes and reports a non-TTY output (mechanism: `System`
 //!   impl).
 //! - `MUST` be the one tsrs bootstrap and session for the repository:
-//!   `Maintain` re-exports these functions instead of opening a second compiler
-//!   system (mechanism: `pub use` in `Maintain::TypeCheck`).
+//!   `Generator::TypeCheck` forwards to these functions instead of opening a
+//!   second compiler system (mechanism: the forwarding functions in
+//!   `Element/Maintain/Generator/Source/TypeCheck.rs`).
 //!
 //! ## Limits
 //!

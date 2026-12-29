@@ -4,7 +4,7 @@
 //!
 //! - `New()` captures one monotonic `Instant` anchor; `Uptime()` reports the
 //!   monotonic duration elapsed since that anchor and never moves backwards.
-//! - `Wall_Millis`, `Wall_Nanos`, `Wall_Seconds` read `SystemTime::now()` and
+//! - `Wall_Millis`, `Wall_Nanos`, `Wall_Seconds` read `System_Time_Now()` and
 //!   fall back to `0` before the Unix epoch.
 //! - The associated `Wall_*_Now` functions are the single ambient wall-clock
 //!   read used by the legacy `Hosted::Time::Now_*` helpers.

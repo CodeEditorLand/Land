@@ -159,7 +159,7 @@ fn Probe_Reports_Cold_Then_Hit_Then_Output_Reasons() {
 
 	let Marker = Marker_Of(&Identity, vec![Output_At(&At, &Digest)]);
 
-	assert!(Record(&Manager, &Identity, &Marker));
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
 	let Second = Probe(&Manager, &Identity, Files_Current);
 
@@ -218,7 +218,7 @@ fn Probe_Explains_Stale_Identity_From_Previous_Marker() {
 
 	let Marker = Marker_Of(&Base, vec![Output_At(&At, &Digest)]);
 
-	assert!(Record(&Manager, &Base, &Marker));
+	assert!(Record(&Manager, &Root, &Base, &Marker));
 
 	let Input_Changed = Probe(
 		&Manager,
@@ -253,7 +253,7 @@ fn Probe_Explains_Stale_Identity_From_Previous_Marker() {
 
 	let Newer_Marker = Marker_Of(&Newer, vec![Output_At(&At, &Digest)]);
 
-	assert!(Record(&Manager, &Newer, &Newer_Marker));
+	assert!(Record(&Manager, &Root, &Newer, &Newer_Marker));
 
 	assert!(Probe(&Manager, &Newer, Files_Current).Is_Hit());
 
@@ -283,7 +283,7 @@ fn Record_Refuses_A_Marker_From_Another_Identity() {
 		vec![Output { At:String::from("output.txt"), Digest:String::from("digest") }],
 	);
 
-	assert!(!Record(&Manager, &Identity, &Marker));
+	assert!(!Record(&Manager, &Root, &Identity, &Marker));
 
 	assert!(!Probe(&Manager, &Identity, Files_Current).Is_Hit());
 
@@ -310,7 +310,7 @@ fn Probe_Rejects_CorruptAndPoisonedMarkers() {
 
 	let Marker = Marker_Of(&Identity, Outputs.clone());
 
-	assert!(Record(&Manager, &Identity, &Marker));
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
 	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
 
@@ -329,7 +329,7 @@ fn Probe_Rejects_CorruptAndPoisonedMarkers() {
 
 	assert_eq!(Corrupt.Why(), Why_Rebuilt::Cold);
 
-	assert!(Record(&Manager, &Identity, &Marker));
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
 	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
 
@@ -344,7 +344,7 @@ fn Probe_Rejects_CorruptAndPoisonedMarkers() {
 
 	assert_eq!(Wrong_Type.Why(), Why_Rebuilt::Cold);
 
-	assert!(Record(&Manager, &Identity, &Marker));
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
 	// 3. A marker carrying a foreign schema is refused.
 	let mut Foreign = Marker.clone();
@@ -361,7 +361,7 @@ fn Probe_Rejects_CorruptAndPoisonedMarkers() {
 
 	assert_eq!(Foreign_Decision.Why(), Why_Rebuilt::Unknown);
 
-	assert!(Record(&Manager, &Identity, &Marker));
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
 	// 4. A payload built for another identity written under this key is poison.
 	let Other = Identity_Of("generator/2", "input-a", "configuration-a");
@@ -378,7 +378,7 @@ fn Probe_Rejects_CorruptAndPoisonedMarkers() {
 
 	assert_eq!(Poisoned.Why(), Why_Rebuilt::Unknown);
 
-	assert!(Record(&Manager, &Identity, &Marker));
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
 	// 5. A tampered recorded output digest is refused.
 	let mut Tampered_Digest = Marker.clone();
@@ -395,7 +395,7 @@ fn Probe_Rejects_CorruptAndPoisonedMarkers() {
 
 	assert_eq!(Tampered.Why(), Why_Rebuilt::Unknown);
 
-	assert!(Record(&Manager, &Identity, &Marker));
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
 	// 6. Rewritten output rows with a self-consistent digest still miss when
 	// the recorded digest does not match the current output bytes.
@@ -415,7 +415,7 @@ fn Probe_Rejects_CorruptAndPoisonedMarkers() {
 
 	assert_eq!(Rewritten_Decision.Why(), Why_Rebuilt::Output_Changed);
 
-	assert!(Record(&Manager, &Identity, &Marker));
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
 	// 7. An empty output list written directly (legacy or poisoned) never hits.
 	let Empty = Marker::New("Test.Stage", &Identity, &Digest_Outputs(&[]), Vec::new());
@@ -431,7 +431,7 @@ fn Probe_Rejects_CorruptAndPoisonedMarkers() {
 	assert_eq!(Empty_Decision.Why(), Why_Rebuilt::Output_Missing);
 
 	// 8. Record refuses empty outputs and a mismatched output digest.
-	assert!(!Record(&Manager, &Identity, &Empty));
+	assert!(!Record(&Manager, &Root, &Identity, &Empty));
 
 	let Mismatched = Marker::New(
 		"Test.Stage",
@@ -440,10 +440,10 @@ fn Probe_Rejects_CorruptAndPoisonedMarkers() {
 		Outputs.clone(),
 	);
 
-	assert!(!Record(&Manager, &Identity, &Mismatched));
+	assert!(!Record(&Manager, &Root, &Identity, &Mismatched));
 
 	// 9. A valid record heals the slot.
-	assert!(Record(&Manager, &Identity, &Marker));
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
 	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
 
@@ -479,7 +479,7 @@ fn Probe_Reports_MissingCorruptOutputsAndPartialRegeneration() {
 
 	let Marker = Marker_Of(&Identity, Outputs);
 
-	assert!(Record(&Manager, &Identity, &Marker));
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
 	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
 
@@ -533,7 +533,7 @@ fn Probe_Reports_MissingCorruptOutputsAndPartialRegeneration() {
 
 	let Sentinel_Marker = Marker_Of(&Identity, Sentinel);
 
-	assert!(Record(&Manager, &Identity, &Sentinel_Marker));
+	assert!(Record(&Manager, &Root, &Identity, &Sentinel_Marker));
 
 	let Sentinel_Decision = Probe(&Manager, &Identity, Files_Current);
 
@@ -547,7 +547,7 @@ fn Probe_Reports_MissingCorruptOutputsAndPartialRegeneration() {
 
 	// Recording the original two-output marker while the second output is
 	// absent still misses, and recreating the output restores the hit.
-	assert!(Record(&Manager, &Identity, &Marker));
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
 	assert_eq!(
 		Probe(&Manager, &Identity, Files_Current).Why(),
@@ -582,7 +582,7 @@ fn Probe_Reports_InterruptedWriteAndIgnoresTempSiblings() {
 
 	let Marker = Marker_Of(&Identity, vec![Output_At(&At, &Digest)]);
 
-	assert!(Record(&Manager, &Identity, &Marker));
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
 	let Key = Identity.Key().expect("identity key");
 
@@ -628,7 +628,7 @@ fn Probe_Reports_InterruptedWriteAndIgnoresTempSiblings() {
 	assert!(!Temp_Entry.exists());
 
 	// A truncated target entry is corrupt and misses; recording heals it.
-	assert!(Record(&Manager, &Identity, &Marker));
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
 	std::fs::write(&Entry, b"{\"Schema\":\"land.stage-cache/1\"").expect("truncate entry");
 
@@ -638,7 +638,7 @@ fn Probe_Reports_InterruptedWriteAndIgnoresTempSiblings() {
 
 	assert_eq!(Truncated.Why(), Why_Rebuilt::Cold);
 
-	assert!(Record(&Manager, &Identity, &Marker));
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
 	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
 
@@ -684,7 +684,7 @@ fn Probe_Reports_EvictedEntriesAsMissAndRebuilds() {
 
 	let Marker = Marker_Of(&Identity, vec![Output_At(&At, &Digest)]);
 
-	assert!(Record(&Manager, &Identity, &Marker));
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
 	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
 
@@ -698,7 +698,7 @@ fn Probe_Reports_EvictedEntriesAsMissAndRebuilds() {
 
 	assert_eq!(Evicted.Why(), Why_Rebuilt::Cold);
 
-	assert!(Record(&Manager, &Identity, &Marker));
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
 	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
 
@@ -788,6 +788,7 @@ fn Probe_Reports_UncacheableIdentity() {
 
 	assert!(!Record(
 		&Manager,
+		&Root,
 		&Incomplete,
 		&Marker::New("Test.Stage", &Incomplete, "digest", Vec::new()),
 	));
@@ -853,7 +854,7 @@ fn Probe_Reports_DisabledCacheAndRecordRefuses() {
 
 	assert_eq!(Disabled.Why(), Why_Rebuilt::Cache_Disabled);
 
-	assert!(!Record(&Manager, &Identity, &Marker));
+	assert!(!Record(&Manager, &Root, &Identity, &Marker));
 
 	let Key = Identity.Key().expect("identity key");
 
@@ -861,7 +862,7 @@ fn Probe_Reports_DisabledCacheAndRecordRefuses() {
 
 	drop(_Restore);
 
-	assert!(Record(&Manager, &Identity, &Marker));
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
 	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
 

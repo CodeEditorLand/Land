@@ -44,8 +44,39 @@
 //!   recorded output rows (`At\tDigest` lines in recorded order through
 //!   `Hosted::Stage::Digest_Parts`), recorded in `Marker.Output_Digest`.
 //! - `Manager_Of(Root) -> Manager`: the one stage-cache root
-//!   `<Root>/Target/build-reactor/stage-cache` with persistent retention and
-//!   the shared default limits.
+//!   `<Hosted::Cache::Shared::Root(Root)>/stage-cache` (the shared
+//!   worktree-independent cache base, overridden by `LAND_SHARED_CACHE`) with
+//!   persistent retention and limits read from the `LAND_STAGE_CACHE`
+//!   environment prefix.
+//! - `Objects_Directory` / `Object_Path(Manager, Digest)` /
+//!   `Store_Object(Manager, Digest, Bytes)` / `Read_Object(Manager, Digest)`:
+//!   content-addressed plain-file output objects stored under
+//!   `<manager root>/objects/<sha256>`; a store or read refuses a non-canonical
+//!   digest and a read refuses bytes whose SHA-256 differs from the digest, so
+//!   a missing or corrupt object is always a miss.
+//! - `Output_Path(Root, At) -> Option<PathBuf>`: the safe plain-file path of
+//!   one recorded output (root-relative, no `#`, no `..`; a legacy absolute
+//!   path inside `Root` is normalized to its root-relative form).
+//! - `Restore(Manager, Root, &[Output]) -> usize`: restore missing or altered
+//!   plain-file outputs from verified content-addressed objects through
+//!   write-if-changed; section (`#`) and directory outputs are left untouched.
+//! - `Probe_Restore(Manager, Root, Identity, Outputs_Current) -> Probe`: `Probe`
+//!   under a slot lease that, on an `Output_Missing`/`Output_Changed` miss with
+//!   a valid matching marker, restores verified objects into `Root` and
+//!   re-checks `Outputs_Current`; a restored current output set is a `Hit`, a
+//!   missing or corrupt object stays a miss. Never records; write paths only.
+//! - `Files_Current_At(Root, &[Output]) -> Output_State`: plain-file checker
+//!   resolving recorded paths against `Root` (relative joined to `Root`, legacy
+//!   absolute paths used as-is).
+//! - `Record(Manager, Root, Identity, Marker) -> bool`: validates the marker as
+//!   before, stores verified objects for plain-file outputs with canonical
+//!   digests, writes the marker atomically and runs `Collect` best effort.
+//! - `Collect(Manager, Keep: Option<&Key>) -> Snapshot`: `Manager::Collect_Keeping`
+//!   or `Manager::Collect`, then evicts the oldest unleased entries while
+//!   referenced object bytes exceed `Limits.Max_Bytes` through guarded
+//!   `Manager::Evict`, then removes canonical object files no remaining marker
+//!   references once they are older than `Limits.Temp_Grace`; leased entries
+//!   and their objects are never removed and non-canonical names are untouched.
 //! - `Probe::Cache`, `Probe::Why`, `Probe::Is_Hit`, `Probe::Marker`: read the
 //!   decision for `Hosted::Stage::Detail`.
 //!
@@ -313,9 +344,148 @@ impl Probe {
 /// The stage-cache manager for one Land root.
 pub fn Manager_Of(Root:&std::path::Path) -> crate::Cache::Manager::Manager {
 	crate::Cache::Manager::Manager::New(
-		Root.join("Target").join("build-reactor").join("stage-cache"),
-		crate::Cache::Policy::Struct::Persistent(),
+		crate::Cache::Shared::Root(Root).join("stage-cache"),
+		crate::Cache::Policy::Struct::Persistent()
+			.With_Limits(crate::Cache::Limits::From_Env("LAND_STAGE_CACHE")),
 	)
+}
+
+/// Directory below the manager root holding content-addressed output objects.
+pub const Objects_Directory:&str = "objects";
+
+/// Path of the content-addressed object for a canonical digest.
+pub fn Object_Path(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Digest:&str,
+) -> Option<std::path::PathBuf> {
+	crate::Digest::Is_Canonical::Fn(Digest).then(|| {
+		Manager.Root().join(Objects_Directory).join(Digest)
+	})
+}
+
+/// Store `Bytes` as the content-addressed object `Digest` when absent.
+///
+/// Refuses a non-canonical digest, bytes that do not hash to `Digest`, or a
+/// failed atomic write; an already-present object is accepted without a
+/// rewrite because the name is its verified content address.
+pub fn Store_Object(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Digest:&str,
+
+	Bytes:&[u8],
+) -> bool {
+	let Some(At) = Object_Path(Manager, Digest) else {
+		return false;
+	};
+
+	if crate::Digest::Bytes::Fn(Bytes) != Digest {
+		return false;
+	}
+
+	if At.is_file() {
+		return true;
+	}
+
+	crate::File::WriteAtomicBytes::Fn(&At, Bytes).is_ok()
+}
+
+/// Read and verify the content-addressed object `Digest`; `None` when absent,
+/// non-canonical or corrupt.
+pub fn Read_Object(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Digest:&str,
+) -> Option<Vec<u8>> {
+	let At = Object_Path(Manager, Digest)?;
+
+	let Bytes = std::fs::read(&At).ok()?;
+
+	(crate::Digest::Bytes::Fn(&Bytes) == Digest).then_some(Bytes)
+}
+
+/// The safe plain-file path of one recorded output below `Root`.
+///
+/// Accepts a root-relative path with only normal components, or a legacy
+/// absolute path inside `Root` (normalized to its root-relative form). Refuses
+/// section (`#`), empty, parent-traversal and outside-root paths.
+pub fn Output_Path(Root:&std::path::Path, At:&str) -> Option<std::path::PathBuf> {
+	if At.is_empty() || At.contains('#') {
+		return None;
+	}
+
+	let Given = std::path::Path::new(At);
+
+	let Relative = match Given.is_absolute() {
+		true => Given.strip_prefix(Root).ok()?.to_path_buf(),
+
+		false => Given.to_path_buf(),
+	};
+
+	let mut Parts = Vec::new();
+
+	for Component in Relative.components() {
+		match Component {
+			std::path::Component::Normal(Part) => Parts.push(Part),
+
+			std::path::Component::CurDir => {},
+
+			_ => return None,
+		}
+	}
+
+	if Parts.is_empty() {
+		return None;
+	}
+
+	let mut Out = Root.to_path_buf();
+
+	for Part in Parts {
+		Out.push(Part);
+	}
+
+	Some(Out)
+}
+
+/// Restore missing or altered plain-file outputs from verified objects.
+///
+/// Returns how many files were rewritten; section, directory, non-canonical
+/// digest and non-file outputs are left untouched.
+pub fn Restore(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Root:&std::path::Path,
+
+	Outputs:&[Output],
+) -> usize {
+	let mut Restored = 0usize;
+
+	for Each in Outputs {
+		if !crate::Digest::Is_Canonical::Fn(&Each.Digest) {
+			continue;
+		}
+
+		let Some(Path) = Output_Path(Root, &Each.At) else {
+			continue;
+		};
+
+		if crate::Digest::File::Fn(&Path).ok().as_deref()
+			== Some(Each.Digest.as_str())
+		{
+			continue;
+		}
+
+		let Some(Bytes) = Read_Object(Manager, &Each.Digest) else {
+			continue;
+		};
+
+		if crate::File::WriteChangedBytes::Fn(&Path, &Bytes).is_ok() {
+			Restored += 1;
+		}
+	}
+
+	Restored
 }
 
 /// Whether every recorded plain file output exists and matches its digest.
@@ -345,6 +515,44 @@ pub fn Files_Current(Outputs:&[Output]) -> Output_State {
 	State
 }
 
+/// Whether every recorded plain file output exists and matches its digest
+/// when relative paths resolve against `Root` (legacy absolute paths as-is).
+pub fn Files_Current_At(
+	Root:&std::path::Path,
+
+	Outputs:&[Output],
+) -> Output_State {
+	if Outputs.is_empty() {
+		return Output_State::Missing;
+	}
+
+	let mut State = Output_State::Current;
+
+	for Each in Outputs {
+		let Given = std::path::Path::new(&Each.At);
+
+		let At = match Given.is_absolute() {
+			true => Given.to_path_buf(),
+
+			false => Root.join(Given),
+		};
+
+		if !At.is_file() {
+			return Output_State::Missing;
+		}
+
+		match crate::Digest::File::Fn(&At) {
+			Ok(Digest) if Digest == Each.Digest => {},
+
+			Ok(_) => State = Output_State::Changed,
+
+			Err(_) => return Output_State::Missing,
+		}
+	}
+
+	State
+}
+
 /// Probe the shared stage cache for `Identity`.
 ///
 /// Returns `Probe::Hit` only when the full key identity matches, the decoded
@@ -356,7 +564,7 @@ pub fn Probe(
 
 	Identity:&Identity,
 
-	Outputs_Current:impl FnOnce(&[Output]) -> Output_State,
+	Outputs_Current:impl Fn(&[Output]) -> Output_State,
 ) -> Probe {
 	if !crate::Cache::Enabled::Fn() {
 		return Probe::Miss {
@@ -483,13 +691,271 @@ fn Previous(
 		.filter(|Marker| Marker.Schema == Schema)
 }
 
+/// `Probe` with verified object restore on an output miss.
+///
+/// Takes one advisory slot lease before probing so a concurrent collection
+/// cannot evict the entry while the marker is read and its objects restored.
+/// On an `Output_Missing` or `Output_Changed` miss with a valid matching
+/// marker, restores missing or altered plain-file outputs from verified
+/// objects into `Root` and re-checks `Outputs_Current`; a restored current
+/// output set is `Probe::Hit`. Never records; use only on write paths (check
+/// paths keep `Probe` so they never mutate the tree).
+pub fn Probe_Restore(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Root:&std::path::Path,
+
+	Identity:&Identity,
+
+	Outputs_Current:impl Fn(&[Output]) -> Output_State,
+) -> Probe {
+	let Key = match (crate::Cache::Enabled::Fn(), Identity.Key()) {
+		(true, Ok(Key)) => Some(Key),
+
+		_ => None,
+	};
+
+	let _Lease = Key.as_ref().and_then(|Each| Manager.Lease(Each));
+
+	let First = Probe(Manager, Identity, &Outputs_Current);
+
+	if First.Is_Hit() {
+		return First;
+	}
+
+	let Why = First.Why();
+
+	if !matches!(
+		Why,
+		super::Why_Rebuilt::Output_Missing | super::Why_Rebuilt::Output_Changed
+	) {
+		return First;
+	}
+
+	let Some(Key) = Key else {
+		return First;
+	};
+
+	let Record = match Manager.Read::<Marker>(&Key) {
+		crate::Cache::Manager::Read::Hit(Record)
+			if Record.Matches(Identity)
+				&& !Record.Outputs.is_empty()
+				&& Record.Output_Digest == Digest_Outputs(&Record.Outputs) =>
+		{
+			Record
+		},
+
+		_ => return First,
+	};
+
+	if Restore(Manager, Root, &Record.Outputs) == 0 {
+		return First;
+	}
+
+	match Outputs_Current(&Record.Outputs) {
+		Output_State::Current => Probe::Hit(Record),
+
+		Output_State::Missing => {
+			Probe::Miss {
+				Cache:super::Cache_Status::Miss,
+
+				Why:super::Why_Rebuilt::Output_Missing,
+			}
+		},
+
+		Output_State::Changed => {
+			Probe::Miss {
+				Cache:super::Cache_Status::Miss,
+
+				Why:super::Why_Rebuilt::Output_Changed,
+			}
+		},
+	}
+}
+
+/// Bounded collection of stage-cache entries and unreferenced objects.
+///
+/// Runs the manager's guarded collection (keeping `Keep` when given), then
+/// evicts the oldest unleased entries while referenced object bytes exceed
+/// `Limits.Max_Bytes` through guarded `Manager::Evict`, then removes canonical
+/// object files no remaining marker references once they are older than
+/// `Limits.Temp_Grace`. Leased entries and their objects are never removed;
+/// non-canonical names are untouched. Best effort: lock contention or
+/// filesystem failures leave the cache intact.
+pub fn Collect(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Keep:Option<&crate::Cache::Key::Key>,
+) -> crate::Cache::Stats::Snapshot {
+	let _ = match Keep {
+		Some(Key) => Manager.Collect_Keeping(Key),
+
+		None => Manager.Collect(),
+	};
+
+	let Limits = Manager.Policy().Limits;
+
+	let Objects = Manager.Root().join(Objects_Directory);
+
+	let mut Records:Vec<(
+		crate::Cache::Key::Key,
+		crate::Cache::Entry::Entry,
+		Marker,
+	)> = Vec::new();
+
+	for Entry in Manager.Entries() {
+		let Ok(Record) = serde_json::from_value::<Marker>(Entry.Payload.clone())
+		else {
+			continue;
+		};
+
+		if Record.Schema != Schema {
+			continue;
+		}
+
+		let Ok(Key) = crate::Cache::Key::Key::Of(
+			&Entry.Namespace,
+			&Entry.Name,
+			&Entry.Producer,
+			&Entry.Source,
+		) else {
+			continue;
+		};
+
+		Records.push((Key, Entry, Record));
+	}
+
+	if let Some(Max_Bytes) = Limits.Max_Bytes {
+		let mut Total = Referenced_Bytes(&Objects, &Records);
+
+		if Total > Max_Bytes {
+			let mut Order:Vec<(u64, String, crate::Cache::Key::Key)> = Records
+				.iter()
+				.map(|(Key, Entry, _)| {
+					(Entry.Updated, Entry.Name.clone(), Key.clone())
+				})
+				.collect();
+
+			Order.sort_by(|Left, Right| {
+				Left.0.cmp(&Right.0).then_with(|| Left.1.cmp(&Right.1))
+			});
+
+			for (_, _, Key) in Order {
+				if Total <= Max_Bytes {
+					break;
+				}
+
+				if Keep.is_some_and(|Keep| Keep.Slot_Of() == Key.Slot_Of()) {
+					continue;
+				}
+
+				if Manager.Evict(&Key)
+					== crate::Cache::Manager::Evict::Removed
+				{
+					Records.retain(|(Each, _, _)| {
+						Each.Slot_Of() != Key.Slot_Of()
+					});
+
+					Total = Referenced_Bytes(&Objects, &Records);
+				}
+			}
+		}
+	}
+
+	let Referenced = Referenced_Digests(&Records);
+
+	let Now = crate::Time::Now_Millis::Fn();
+
+	let Grace =
+		u64::try_from(Limits.Temp_Grace.as_millis()).unwrap_or(u64::MAX);
+
+	if let Ok(Entries) = std::fs::read_dir(&Objects) {
+		for Each in Entries.flatten() {
+			let Name = Each.file_name();
+
+			let Some(Digest) = Name.to_str() else {
+				continue;
+			};
+
+			if !crate::Digest::Is_Canonical::Fn(Digest)
+				|| Referenced.contains(Digest)
+			{
+				continue;
+			}
+
+			let Ok(Meta) = Each.metadata() else {
+				continue;
+			};
+
+			let Age = Meta
+				.modified()
+				.ok()
+				.map(crate::Time::Unix_Millis::Fn)
+				.map(|Stamp| Now.saturating_sub(Stamp))
+				.unwrap_or(0);
+
+			if Age >= Grace {
+				let _ = std::fs::remove_file(Each.path());
+			}
+		}
+	}
+
+	Manager.Stats()
+}
+
+/// Every canonical output digest referenced by the decoded markers.
+fn Referenced_Digests(
+	Records:&[(
+		crate::Cache::Key::Key,
+		crate::Cache::Entry::Entry,
+		Marker,
+	)],
+) -> std::collections::BTreeSet<String> {
+	let mut Out = std::collections::BTreeSet::new();
+
+	for (_, _, Record) in Records {
+		for Each in &Record.Outputs {
+			if crate::Digest::Is_Canonical::Fn(&Each.Digest) {
+				Out.insert(Each.Digest.clone());
+			}
+		}
+	}
+
+	Out
+}
+
+/// Total on-disk bytes of the referenced objects.
+fn Referenced_Bytes(
+	Objects:&std::path::Path,
+
+	Records:&[(
+		crate::Cache::Key::Key,
+		crate::Cache::Entry::Entry,
+		Marker,
+	)],
+) -> u64 {
+	Referenced_Digests(Records)
+		.iter()
+		.map(|Digest| {
+			std::fs::metadata(Objects.join(Digest))
+				.map(|Meta| Meta.len())
+				.unwrap_or(0)
+		})
+		.sum()
+}
+
 /// Record one successful stage run in the shared cache.
 ///
-/// Returns whether the marker was written; a disabled cache, an invalid
-/// identity, a mismatched marker, an empty output list, an inconsistent output
-/// digest or a storage failure is `false` and never fails the stage.
+/// Stores verified content-addressed objects for plain-file outputs with
+/// canonical digests, writes the marker atomically and runs `Collect` best
+/// effort. Returns whether the marker was written; a disabled cache, an
+/// invalid identity, a mismatched marker, an empty output list, an
+/// inconsistent output digest or a storage failure is `false` and never fails
+/// the stage.
 pub fn Record(
 	Manager:&crate::Cache::Manager::Manager,
+
+	Root:&std::path::Path,
 
 	Identity:&Identity,
 
@@ -515,5 +981,33 @@ pub fn Record(
 		return false;
 	}
 
-	Manager.Write(&Key, Marker).is_ok()
+	// Hold an advisory slot lease while storing objects and publishing the
+	// marker so a concurrent collection never evicts the slot or its objects.
+	let _Lease = Manager.Lease(&Key);
+
+	for Each in &Marker.Outputs {
+		if !crate::Digest::Is_Canonical::Fn(&Each.Digest) {
+			continue;
+		}
+
+		let Some(Path) = Output_Path(Root, &Each.At) else {
+			continue;
+		};
+
+		let Ok(Bytes) = std::fs::read(&Path) else {
+			continue;
+		};
+
+		if crate::Digest::Bytes::Fn(&Bytes) == Each.Digest {
+			Store_Object(Manager, &Each.Digest, &Bytes);
+		}
+	}
+
+	let Written = Manager.Write(&Key, Marker).is_ok();
+
+	if Written {
+		let _ = Collect(Manager, Some(&Key));
+	}
+
+	Written
 }
