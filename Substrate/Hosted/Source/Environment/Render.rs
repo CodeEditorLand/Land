@@ -8,8 +8,13 @@
 //!   `Environment::Read`.
 //! - `TypeScript() -> String`: the complete
 //!   `Element/Common/TypeScript/Generated/EnvironmentRegistry.ts` text for
-//!   `Scope::Runtime` and `Scope::Process` rows; the raw `process.env` read is
-//!   confined to the generated `ReadRaw` helper in that file.
+//!   `Scope::Runtime` and `Scope::Process` rows; it imports the generic
+//!   readers from `EnvironmentRegistry/Reader.ts` and re-exports
+//!   `ReadEnvironmentText` and `ReadEnvironment`.
+//! - `TypeScript_Reader() -> String`: the complete
+//!   `Element/Common/TypeScript/Generated/EnvironmentRegistry/Reader.ts`
+//!   compact reader module; the raw `process.env` read is confined to its
+//!   generated `ReadRaw` helper in that file.
 //! - `MUST` derive every byte from `Registry::Rows()`; no variable name,
 //!   default or allowed value is repeated here (mechanism: one loop over the
 //!   rows).
@@ -83,12 +88,12 @@ pub fn Rust() -> String {
 	Out
 }
 
-/// TypeScript helper block: the only `process.env` read in first-party TS.
-const Helpers:&str = concat!(
-	"const ReadRaw = (Name: string): string | undefined => process.env[Name];\n\n",
+/// TypeScript reader module: the only `process.env` read in first-party TS.
+const Reader:&str = concat!(
+	"export const ReadRaw = (Name: string): string | undefined => process.env[Name];\n\n",
 	"export const ReadEnvironmentText = (Name: string): string | undefined => ReadRaw(Name);\n\n",
 	"export const ReadEnvironment = (): Record<string, string | undefined> => process.env;\n\n",
-	"const ReadBoolean = (Name: string, Default: boolean): boolean => {\n",
+	"export const ReadBoolean = (Name: string, Default: boolean): boolean => {\n",
 	"\tconst Value = ReadRaw(Name);\n\n",
 	"\tif (Value === undefined) return Default;\n\n",
 	"\tconst Normalized = Value.trim().toLowerCase();\n\n",
@@ -96,13 +101,13 @@ const Helpers:&str = concat!(
 	"\tif ([\"0\", \"false\", \"off\", \"no\", \"disabled\"].includes(Normalized)) return false;\n\n",
 	"\treturn Default;\n",
 	"};\n\n",
-	"const ReadInteger = (Name: string): number | undefined => {\n",
+	"export const ReadInteger = (Name: string): number | undefined => {\n",
 	"\tconst Value = ReadRaw(Name);\n\n",
 	"\tif (Value === undefined) return undefined;\n\n",
 	"\tconst Parsed = Number.parseInt(Value.trim(), 10);\n\n",
 	"\treturn Number.isFinite(Parsed) ? Parsed : undefined;\n",
 	"};\n\n",
-	"const ReadEnum = (\n",
+	"export const ReadEnum = (\n",
 	"\tName: string,\n\n",
 	"\tAllowed: readonly string[],\n\n",
 	"\tDefault: string,\n",
@@ -113,11 +118,26 @@ const Helpers:&str = concat!(
 	"};\n\n",
 );
 
+/// Render the compact TypeScript reader module re-exported by the main module.
+pub fn TypeScript_Reader() -> String {
+	let mut Out = String::from(Header);
+
+	Out.push_str("/**\n * # EnvironmentRegistry/Reader: generated generic environment accessors and raw-read helper\n *\n * Projected from `Substrate/Hosted/Source/Environment/Registry.rs` by `Maintain Codegen EnvironmentRegistry`.\n * Do not edit by hand. The main `EnvironmentRegistry.ts` projection re-exports\n * `ReadEnvironmentText` and `ReadEnvironment`; consumers that only read the raw\n * process environment import this compact module directly.\n */\n\n");
+
+	Out.push_str(Reader);
+
+	Out
+}
+
 /// Render the generated TypeScript typed accessor module.
 pub fn TypeScript() -> String {
 	let mut Out = String::from(Header);
 
-	Out.push_str(Helpers);
+	Out.push_str("/**\n * # EnvironmentRegistry: generated typed environment accessors\n *\n * Projected from `Substrate/Hosted/Source/Environment/Registry.rs` by `Maintain Codegen EnvironmentRegistry`.\n * Do not edit by hand. The generic `ReadEnvironmentText`/`ReadEnvironment`\n * accessors and the raw-read helper live in `EnvironmentRegistry/Reader.ts`\n * and are re-exported here for existing consumers.\n */\n\n");
+
+	Out.push_str("import {\n\tReadBoolean,\n\tReadEnum,\n\tReadInteger,\n\tReadRaw,\n} from \"./EnvironmentRegistry/Reader.js\";\n\n");
+
+	Out.push_str("export {\n\tReadEnvironment,\n\tReadEnvironmentText,\n} from \"./EnvironmentRegistry/Reader.js\";\n\n");
 
 	for Row in super::Registry::Rows() {
 		if !matches!(
