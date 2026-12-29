@@ -3,10 +3,9 @@
 #   Maintain Format                (shfmt / rustfmt find paths)
 #   .vscode/settings.json          (files.exclude / search.exclude /
 #                                   files.watcherExclude / formatFiles.*)
-#   ../.vscode/settings.json       (workspace-root settings)
 #   rustfmt.toml `ignore` array
 #
-# Add new generated / vendored / cache paths here AND in the sibling files so
+# Add new generated / vendored / cache paths here AND in the mirrors above so
 # every formatter, sidebar and search agrees. One rule per category: a path
 # listed twice is a rule that will drift.
 # ===========================================================================
