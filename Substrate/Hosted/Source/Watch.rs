@@ -14,9 +14,9 @@
 //!   `Options` (delay and capacity), generation-checked ticks, `Full`
 //!   backpressure (drop-newest, no eviction) and `Dispose` are the debounce
 //!   policy, not a second implementation.
-//!   - `Submit(Event, Now)` drops ignored paths as `Ignored` before they reach
+//!   - `Submit(Event)` drops ignored paths as `Ignored` before they reach
 //!     the coalescer; otherwise `Accepted`, `Coalesced`, `Full` or `Closed`.
-//!   - `Arm_After(Now)`, `Tick(Generation, Now)` and `Flush(Now)` return
+//!   - `Arm_After()`, `Tick(Generation)` and `Flush()` return
 //!     `Event`s in ascending path order; a stale generation is rejected.
 //!   - `Dispose()` permanently closes the session, discards pending events and
 //!     makes every later `Submit`/`Tick` closed.
@@ -27,8 +27,9 @@
 //!
 //! ## Limits
 //!
-//! - The primitive never sleeps, polls or spawns: the owner passes `Now` and
-//!   arms `Hosted::Debounce::Timer` with `Arm_After`. A backend adapter
+//! - The primitive never sleeps, polls or spawns: deadlines use the session's
+//!   injected `Hosted::Time::Clock` uptime and the owner arms
+//!   `Hosted::Debounce::Timer` with `Arm_After`. A backend adapter
 //!   (notify, CDP, build watcher) translates its raw event into `Event`.
 //! - Values are replaced per path; the latest `Kind` wins.
 //! - Disposal is scoped to the `Session` instance (one per watcher scope); a

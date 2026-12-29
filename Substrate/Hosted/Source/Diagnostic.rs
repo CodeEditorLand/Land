@@ -914,12 +914,12 @@ mod Test {
 			],
 		};
 
-		let Json = Render_JSON(&Record);
+		let JSON = Render_JSON(&Record);
 
-		assert!(!Json.contains('\n'));
+		assert!(!JSON.contains('\n'));
 
 		assert_eq!(
-			Json,
+			JSON,
 			"{\"timestampMillis\":1234,\"severity\":\"warn\",\"code\":\"wind.mist.request-timeout\",\"message\":\"RPC timed out \\\"quoted\\\"\\nline\",\"sessionID\":\"session-1\",\"runID\":\"run-2\",\"fields\":{\"id\":\"7\",\"method\":\"getThing\"}}"
 		);
 

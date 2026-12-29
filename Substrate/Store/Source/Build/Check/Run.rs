@@ -3,10 +3,13 @@
 //! ## Contract
 //!
 //! - `Fn(<Store>) -> Result<Vec<Diagnostic>, String>`: evaluates every built-in
-//!   check leaf in order and returns the diagnostics.
+//!   check leaf in order from one shared `Family::Snapshot::Read_Scope` (or the
+//!   active reducer transaction) and returns the diagnostics.
 //! - `MUST` replace the diagnostics table only when the findings differ from
 //!   the stored rows (mechanism: sorted comparison, then `Write_Diagnostics`).
 //! - `MUST` leave the stored table untouched when the findings match.
+//! - `MUST` open the store read-only once per run (except the diagnostics write
+//!   commit) and preserve the leaf order and diagnostics byte-for-byte.
 //!
 //! ## Limits
 //!
@@ -34,6 +37,13 @@ pub mod Sources;
 /// Evaluate the built-in checks against the store and replace the diagnostics
 /// table when the findings changed.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+	// One read snapshot for every leaf: each family read primitive, the
+	// diagnostics read and the evidence readers join this scope, so the run
+	// opens the store read-only once. Inside a reducer transaction the reads
+	// already join that transaction and the scope installs nothing.
+	let Scope =
+		crate::Foundation::Family::Snapshot::Read_Scope::Enter(Store)?;
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	Out.extend(Family::Schema_Migration_Safe::Fn(Store)?);
@@ -147,6 +157,9 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	Wanted.sort_by(|A, B| A.Key().cmp(&B.Key()));
 
 	let Current = S!(Read_Diagnostics(Store) |> Default);
+
+	// Drop the read snapshot before the diagnostics write opens a transaction.
+	drop(Scope);
 
 	match Current == Wanted {
 		true => {},

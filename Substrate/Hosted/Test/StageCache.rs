@@ -1,24 +1,56 @@
 //! # StageCache: focused checks for `Hosted::Stage::Cache`
 //!
-//! Covers the content-addressed identity, cold/hit/output-reason probes, stale
-//! classification from the previous marker, and refusal of a mismatched marker.
+//! ## Contract
+//!
+//! - `Identity_Key_Changes_With_Generator_Input_And_Configuration`: the key
+//!   identity changes with generator/owner version, input digest and
+//!   configuration digest; an incomplete identity is refused.
+//! - `Probe_Reports_Cold_Then_Hit_Then_Output_Reasons`: cold miss, recorded
+//!   hit, changed output and missing output are distinguished.
+//! - `Probe_Explains_Stale_Identity_From_Previous_Marker`: stale input,
+//!   configuration and generator identities are explained from the previous
+//!   marker, and a rewritten slot never lets the old identity hit.
+//! - `Record_Refuses_A_Marker_From_Another_Identity`: a marker built for
+//!   another identity is refused and never becomes a hit.
+//! - `Probe_Rejects_CorruptAndPoisonedMarkers`: corrupt entry bytes, a
+//!   wrongly typed payload, a foreign schema, a payload with another identity,
+//!   a tampered output digest, rewritten output rows with a consistent digest,
+//!   an empty output list and a marker with a mismatched output digest are
+//!   misses; `Record` refuses empty or inconsistent markers and heals the slot.
+//! - `Probe_Reports_MissingCorruptOutputsAndPartialRegeneration`: removing,
+//!   corrupting or replacing a declared output with a directory misses; a
+//!   partial regeneration recorded with an empty digest for a missing output
+//!   misses; `Files_Current(&[])` and an empty recorded list are `Missing`.
+//! - `Probe_Reports_InterruptedWriteAndIgnoresTempSiblings`: a stale manager
+//!   temp sibling is ignored by a hit and swept by collection; an absent or
+//!   truncated entry is a miss that `Record` heals; a partial sibling output
+//!   never hides a missing recorded output.
+//! - `Probe_Reports_EvictedEntriesAsMissAndRebuilds`: explicit eviction,
+//!   clear and capacity collection make the stage miss; a re-record hits again.
+//! - `Probe_Reports_UncacheableIdentity`: an incomplete or unsafe identity is
+//!   uncacheable and never recorded.
+//! - `Probe_Reports_DisabledCacheAndRecordRefuses`: with
+//!   `LAND_REACTOR_BUILD=0` the probe is `Uncached`/`Cache_Disabled`,
+//!   `Record` writes nothing and the slot stays absent.
+//! - `Digest_Outputs_IsOrderSensitiveAndMatchesRecordedMarker`: the canonical
+//!   output digest is deterministic, order-sensitive and matches
+//!   `Hosted::Stage::Digest_Parts` over the recorded `At` and `Digest` rows.
+//! - `MUST` use temporary directories only; tests serialize environment
+//!   mutation through one guard and restore every value.
 
-use std::path::PathBuf;
+static SERIAL:Mutex<()> = Mutex::new(());
 
-use Hosted::Stage::Cache::{
-	Files_Current,
-	Identity,
-	Marker,
-	Output,
-	Probe,
-	Record,
-};
-use Hosted::Stage::{Cache_Status, Why_Rebuilt};
+fn Serial_Guard() -> std::sync::MutexGuard<'static, ()> {
+	SERIAL.lock().unwrap_or_else(|Each| Each.into_inner())
+}
 
 fn Temporary(Name:&str) -> PathBuf {
+	static NEXT:AtomicUsize = AtomicUsize::new(0);
+
 	let Base = std::env::temp_dir().join(format!(
-		"land-stage-cache-{Name}-{}",
-		std::process::id()
+		"land-stage-cache-{Name}-{}-{}",
+		std::process::id(),
+		NEXT.fetch_add(1, Ordering::Relaxed)
 	));
 
 	let _ = std::fs::remove_dir_all(&Base);
@@ -34,8 +66,38 @@ fn Identity_Of(Generator:&str, Input:&str, Configuration:&str) -> Identity {
 		.With_Configuration(Configuration)
 }
 
+fn Marker_Of(Identity:&Identity, Outputs:Vec<Output>) -> Marker {
+	let Digest = Digest_Outputs(&Outputs);
+
+	Marker::New("Test.Stage", Identity, &Digest, Outputs)
+}
+
+fn Output_At(At:&Path, Digest:&str) -> Output {
+	Output { At:At.to_string_lossy().into_owned(), Digest:Digest.to_string() }
+}
+
+fn Manager_Of(Root:&Path) -> Manager {
+	Manager::New(Root.join("cache"), Policy::Persistent())
+}
+
+fn Zero_Grace_Limits() -> Hosted::Cache::Limits {
+	let mut Limits = Hosted::Cache::Limits::default();
+
+	Limits.Max_Entries = 0;
+
+	Limits.Max_Age = None;
+
+	Limits.Max_Bytes = None;
+
+	Limits.Temp_Grace = Duration::ZERO;
+
+	Limits
+}
+
 #[test]
 fn Identity_Key_Changes_With_Generator_Input_And_Configuration() {
+	let _Serial = Serial_Guard();
+
 	let Base = Identity_Of("generator/1", "input-a", "configuration-a");
 
 	assert!(Base.Valid());
@@ -73,6 +135,8 @@ fn Identity_Key_Changes_With_Generator_Input_And_Configuration() {
 
 #[test]
 fn Probe_Reports_Cold_Then_Hit_Then_Output_Reasons() {
+	let _Serial = Serial_Guard();
+
 	let Root = Temporary("probe");
 
 	let At = Root.join("output.txt");
@@ -81,10 +145,7 @@ fn Probe_Reports_Cold_Then_Hit_Then_Output_Reasons() {
 
 	let Digest = Hosted::Digest::File::Fn(&At).expect("digest output");
 
-	let Manager = Hosted::Cache::Manager::Manager::New(
-		Root.join("cache"),
-		Hosted::Cache::Policy::Struct::Persistent(),
-	);
+	let Manager = Manager_Of(&Root);
 
 	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
 
@@ -96,16 +157,7 @@ fn Probe_Reports_Cold_Then_Hit_Then_Output_Reasons() {
 
 	assert_eq!(First.Why(), Why_Rebuilt::Cold);
 
-	let Marker = Marker::New(
-		"Test.Stage",
-		&Identity,
-		"output-digest",
-		vec![Output {
-			At:At.to_string_lossy().into_owned(),
-
-			Digest:Digest.clone(),
-		}],
-	);
+	let Marker = Marker_Of(&Identity, vec![Output_At(&At, &Digest)]);
 
 	assert!(Record(&Manager, &Identity, &Marker));
 
@@ -131,11 +183,27 @@ fn Probe_Reports_Cold_Then_Hit_Then_Output_Reasons() {
 
 	assert_eq!(Fourth.Why(), Why_Rebuilt::Output_Missing);
 
+	// A directory at a recorded output path is never a current file output.
+	std::fs::create_dir(&At).expect("directory output");
+
+	assert_eq!(
+		Probe(&Manager, &Identity, Files_Current).Why(),
+		Why_Rebuilt::Output_Missing
+	);
+
+	std::fs::remove_dir(&At).expect("remove directory output");
+
+	std::fs::write(&At, b"first").expect("restore output");
+
+	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
+
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
 #[test]
 fn Probe_Explains_Stale_Identity_From_Previous_Marker() {
+	let _Serial = Serial_Guard();
+
 	let Root = Temporary("stale");
 
 	let At = Root.join("output.txt");
@@ -144,23 +212,11 @@ fn Probe_Explains_Stale_Identity_From_Previous_Marker() {
 
 	let Digest = Hosted::Digest::File::Fn(&At).expect("digest output");
 
-	let Manager = Hosted::Cache::Manager::Manager::New(
-		Root.join("cache"),
-		Hosted::Cache::Policy::Struct::Persistent(),
-	);
+	let Manager = Manager_Of(&Root);
 
 	let Base = Identity_Of("generator/1", "input-a", "configuration-a");
 
-	let Marker = Marker::New(
-		"Test.Stage",
-		&Base,
-		"output-digest",
-		vec![Output {
-			At:At.to_string_lossy().into_owned(),
-
-			Digest,
-		}],
-	);
+	let Marker = Marker_Of(&Base, vec![Output_At(&At, &Digest)]);
 
 	assert!(Record(&Manager, &Base, &Marker));
 
@@ -191,23 +247,41 @@ fn Probe_Explains_Stale_Identity_From_Previous_Marker() {
 
 	assert_eq!(Generator_Changed.Why(), Why_Rebuilt::Generator_Changed);
 
+	// Rewriting the slot with the newer generator never lets the old identity
+	// hit: it stays stale and is explained from the new marker.
+	let Newer = Identity_Of("generator/2", "input-a", "configuration-a");
+
+	let Newer_Marker = Marker_Of(&Newer, vec![Output_At(&At, &Digest)]);
+
+	assert!(Record(&Manager, &Newer, &Newer_Marker));
+
+	assert!(Probe(&Manager, &Newer, Files_Current).Is_Hit());
+
+	let Stale_Base = Probe(&Manager, &Base, Files_Current);
+
+	assert!(!Stale_Base.Is_Hit());
+
+	assert_eq!(Stale_Base.Why(), Why_Rebuilt::Generator_Changed);
+
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
 #[test]
 fn Record_Refuses_A_Marker_From_Another_Identity() {
+	let _Serial = Serial_Guard();
+
 	let Root = Temporary("mismatch");
 
-	let Manager = Hosted::Cache::Manager::Manager::New(
-		Root.join("cache"),
-		Hosted::Cache::Policy::Struct::Persistent(),
-	);
+	let Manager = Manager_Of(&Root);
 
 	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
 
 	let Other = Identity_Of("generator/1", "input-b", "configuration-a");
 
-	let Marker = Marker::New("Test.Stage", &Other, "digest", Vec::new());
+	let Marker = Marker_Of(
+		&Other,
+		vec![Output { At:String::from("output.txt"), Digest:String::from("digest") }],
+	);
 
 	assert!(!Record(&Manager, &Identity, &Marker));
 
@@ -215,3 +289,649 @@ fn Record_Refuses_A_Marker_From_Another_Identity() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+#[test]
+fn Probe_Rejects_CorruptAndPoisonedMarkers() {
+	let _Serial = Serial_Guard();
+
+	let Root = Temporary("poison");
+
+	let At = Root.join("output.txt");
+
+	std::fs::write(&At, b"current").expect("write output");
+
+	let Digest = Hosted::Digest::File::Fn(&At).expect("digest output");
+
+	let Manager = Manager_Of(&Root);
+
+	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
+
+	let Outputs = vec![Output_At(&At, &Digest)];
+
+	let Marker = Marker_Of(&Identity, Outputs.clone());
+
+	assert!(Record(&Manager, &Identity, &Marker));
+
+	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
+
+	let Key = Identity.Key().expect("identity key");
+
+	let Entry = Root.join("cache").join(Key.Relative_Path());
+
+	// 1. Truncated/corrupt entry bytes are a miss, never a hit.
+	std::fs::write(&Entry, b"{\"Schema\":\"land.stage-cache/1\"").expect("corrupt entry");
+
+	let Corrupt = Probe(&Manager, &Identity, Files_Current);
+
+	assert!(!Corrupt.Is_Hit());
+
+	assert_eq!(Corrupt.Cache(), Cache_Status::Miss);
+
+	assert_eq!(Corrupt.Why(), Why_Rebuilt::Cold);
+
+	assert!(Record(&Manager, &Identity, &Marker));
+
+	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
+
+	// 2. A valid envelope with a wrongly typed payload is corrupt.
+	Manager
+		.Write(&Key, &serde_json::json!({"not":"a marker"}))
+		.expect("write wrong type");
+
+	let Wrong_Type = Probe(&Manager, &Identity, Files_Current);
+
+	assert!(!Wrong_Type.Is_Hit());
+
+	assert_eq!(Wrong_Type.Why(), Why_Rebuilt::Cold);
+
+	assert!(Record(&Manager, &Identity, &Marker));
+
+	// 3. A marker carrying a foreign schema is refused.
+	let mut Foreign = Marker.clone();
+
+	Foreign.Schema = String::from("land.stage-cache/foreign");
+
+	Manager.Write(&Key, &Foreign).expect("write foreign schema");
+
+	let Foreign_Decision = Probe(&Manager, &Identity, Files_Current);
+
+	assert!(!Foreign_Decision.Is_Hit());
+
+	assert_eq!(Foreign_Decision.Cache(), Cache_Status::Miss);
+
+	assert_eq!(Foreign_Decision.Why(), Why_Rebuilt::Unknown);
+
+	assert!(Record(&Manager, &Identity, &Marker));
+
+	// 4. A payload built for another identity written under this key is poison.
+	let Other = Identity_Of("generator/2", "input-a", "configuration-a");
+
+	let Poison = Marker_Of(&Other, Outputs.clone());
+
+	Manager.Write(&Key, &Poison).expect("write poisoned identity");
+
+	let Poisoned = Probe(&Manager, &Identity, Files_Current);
+
+	assert!(!Poisoned.Is_Hit());
+
+	assert_eq!(Poisoned.Cache(), Cache_Status::Miss);
+
+	assert_eq!(Poisoned.Why(), Why_Rebuilt::Unknown);
+
+	assert!(Record(&Manager, &Identity, &Marker));
+
+	// 5. A tampered recorded output digest is refused.
+	let mut Tampered_Digest = Marker.clone();
+
+	Tampered_Digest.Output_Digest = String::from("tampered");
+
+	Manager
+		.Write(&Key, &Tampered_Digest)
+		.expect("write tampered digest");
+
+	let Tampered = Probe(&Manager, &Identity, Files_Current);
+
+	assert!(!Tampered.Is_Hit());
+
+	assert_eq!(Tampered.Why(), Why_Rebuilt::Unknown);
+
+	assert!(Record(&Manager, &Identity, &Marker));
+
+	// 6. Rewritten output rows with a self-consistent digest still miss when
+	// the recorded digest does not match the current output bytes.
+	let mut Rewritten = Marker.clone();
+
+	Rewritten.Outputs[0].Digest = String::from("another-digest");
+
+	Rewritten.Output_Digest = Digest_Outputs(&Rewritten.Outputs);
+
+	Manager.Write(&Key, &Rewritten).expect("write rewritten rows");
+
+	let Rewritten_Decision = Probe(&Manager, &Identity, Files_Current);
+
+	assert!(!Rewritten_Decision.Is_Hit());
+
+	assert_eq!(Rewritten_Decision.Cache(), Cache_Status::Miss);
+
+	assert_eq!(Rewritten_Decision.Why(), Why_Rebuilt::Output_Changed);
+
+	assert!(Record(&Manager, &Identity, &Marker));
+
+	// 7. An empty output list written directly (legacy or poisoned) never hits.
+	let Empty = Marker::New("Test.Stage", &Identity, &Digest_Outputs(&[]), Vec::new());
+
+	Manager.Write(&Key, &Empty).expect("write empty marker");
+
+	let Empty_Decision = Probe(&Manager, &Identity, Files_Current);
+
+	assert!(!Empty_Decision.Is_Hit());
+
+	assert_eq!(Empty_Decision.Cache(), Cache_Status::Miss);
+
+	assert_eq!(Empty_Decision.Why(), Why_Rebuilt::Output_Missing);
+
+	// 8. Record refuses empty outputs and a mismatched output digest.
+	assert!(!Record(&Manager, &Identity, &Empty));
+
+	let Mismatched = Marker::New(
+		"Test.Stage",
+		&Identity,
+		"not-the-output-digest",
+		Outputs.clone(),
+	);
+
+	assert!(!Record(&Manager, &Identity, &Mismatched));
+
+	// 9. A valid record heals the slot.
+	assert!(Record(&Manager, &Identity, &Marker));
+
+	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn Probe_Reports_MissingCorruptOutputsAndPartialRegeneration() {
+	let _Serial = Serial_Guard();
+
+	let Root = Temporary("partial");
+
+	let First = Root.join("first.txt");
+
+	let Second = Root.join("second.txt");
+
+	std::fs::write(&First, b"alpha").expect("write first output");
+
+	std::fs::write(&Second, b"beta").expect("write second output");
+
+	let First_Digest = Hosted::Digest::File::Fn(&First).expect("digest first");
+
+	let Second_Digest = Hosted::Digest::File::Fn(&Second).expect("digest second");
+
+	let Manager = Manager_Of(&Root);
+
+	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
+
+	let Outputs = vec![
+		Output_At(&First, &First_Digest),
+		Output_At(&Second, &Second_Digest),
+	];
+
+	let Marker = Marker_Of(&Identity, Outputs);
+
+	assert!(Record(&Manager, &Identity, &Marker));
+
+	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
+
+	// Missing one declared output is a miss, never a hit on the surviving one.
+	std::fs::remove_file(&Second).expect("remove second output");
+
+	let Missing = Probe(&Manager, &Identity, Files_Current);
+
+	assert!(!Missing.Is_Hit());
+
+	assert_eq!(Missing.Cache(), Cache_Status::Miss);
+
+	assert_eq!(Missing.Why(), Why_Rebuilt::Output_Missing);
+
+	std::fs::write(&Second, b"beta").expect("restore second output");
+
+	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
+
+	// Corrupt bytes in a declared output are a changed output.
+	std::fs::write(&Second, b"BETA").expect("corrupt second output");
+
+	let Changed = Probe(&Manager, &Identity, Files_Current);
+
+	assert!(!Changed.Is_Hit());
+
+	assert_eq!(Changed.Why(), Why_Rebuilt::Output_Changed);
+
+	// A directory at a declared output path is missing, not current.
+	std::fs::remove_file(&First).expect("remove first output");
+
+	std::fs::create_dir(&First).expect("directory at first output");
+
+	let Directory = Probe(&Manager, &Identity, Files_Current);
+
+	assert!(!Directory.Is_Hit());
+
+	assert_eq!(Directory.Why(), Why_Rebuilt::Output_Missing);
+
+	std::fs::remove_dir(&First).expect("remove output directory");
+
+	std::fs::write(&First, b"alpha").expect("restore first output");
+
+	// A partial regeneration recorded with an empty digest for the missing
+	// output must miss instead of omitting the declaration.
+	std::fs::remove_file(&Second).expect("remove second output again");
+
+	let Sentinel = vec![
+		Output_At(&First, &First_Digest),
+		Output { At:Second.to_string_lossy().into_owned(), Digest:String::new() },
+	];
+
+	let Sentinel_Marker = Marker_Of(&Identity, Sentinel);
+
+	assert!(Record(&Manager, &Identity, &Sentinel_Marker));
+
+	let Sentinel_Decision = Probe(&Manager, &Identity, Files_Current);
+
+	assert!(!Sentinel_Decision.Is_Hit());
+
+	assert_eq!(Sentinel_Decision.Why(), Why_Rebuilt::Output_Missing);
+
+	// An empty recorded output list proves nothing and is missing for both
+	// the plain-file checker and the probe.
+	assert_eq!(Files_Current(&[]), Output_State::Missing);
+
+	// Recording the original two-output marker while the second output is
+	// absent still misses, and recreating the output restores the hit.
+	assert!(Record(&Manager, &Identity, &Marker));
+
+	assert_eq!(
+		Probe(&Manager, &Identity, Files_Current).Why(),
+		Why_Rebuilt::Output_Missing
+	);
+
+	std::fs::write(&Second, b"beta").expect("recreate second output");
+
+	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn Probe_Reports_InterruptedWriteAndIgnoresTempSiblings() {
+	let _Serial = Serial_Guard();
+
+	let Root = Temporary("interrupted");
+
+	let At = Root.join("output.txt");
+
+	std::fs::write(&At, b"first").expect("write output");
+
+	let Digest = Hosted::Digest::File::Fn(&At).expect("digest output");
+
+	let Manager = Manager::New(
+		Root.join("cache"),
+		Policy::Persistent().With_Limits(Zero_Grace_Limits()),
+	);
+
+	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
+
+	let Marker = Marker_Of(&Identity, vec![Output_At(&At, &Digest)]);
+
+	assert!(Record(&Manager, &Identity, &Marker));
+
+	let Key = Identity.Key().expect("identity key");
+
+	let Entry = Root.join("cache").join(Key.Relative_Path());
+
+	let Parent = Entry.parent().expect("entry parent").to_path_buf();
+
+	let Temp_Entry = Parent.join(format!(
+		"{}interrupted.tmp",
+		Hosted::Cache::Manager::Temp_Prefix
+	));
+
+	// A stale temp sibling from an interrupted write is ignored by the hit and
+	// removed by guarded collection while the published entry survives.
+	std::fs::write(&Temp_Entry, b"{\"partial\":").expect("write temp sibling");
+
+	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
+
+	let Collected = Manager.Collect();
+
+	assert_eq!(Collected.Temps_Removed, 1);
+
+	assert!(!Temp_Entry.exists());
+
+	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
+
+	// An interrupted publish that never renamed the temp leaves no entry: the
+	// stage is cold and the stale temp is collected.
+	std::fs::remove_file(&Entry).expect("remove published entry");
+
+	std::fs::write(&Temp_Entry, b"partial").expect("write temp sibling");
+
+	let Absent = Probe(&Manager, &Identity, Files_Current);
+
+	assert!(!Absent.Is_Hit());
+
+	assert_eq!(Absent.Cache(), Cache_Status::Miss);
+
+	assert_eq!(Absent.Why(), Why_Rebuilt::Cold);
+
+	let _ = Manager.Collect();
+
+	assert!(!Temp_Entry.exists());
+
+	// A truncated target entry is corrupt and misses; recording heals it.
+	assert!(Record(&Manager, &Identity, &Marker));
+
+	std::fs::write(&Entry, b"{\"Schema\":\"land.stage-cache/1\"").expect("truncate entry");
+
+	let Truncated = Probe(&Manager, &Identity, Files_Current);
+
+	assert!(!Truncated.Is_Hit());
+
+	assert_eq!(Truncated.Why(), Why_Rebuilt::Cold);
+
+	assert!(Record(&Manager, &Identity, &Marker));
+
+	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
+
+	// A partial sibling output write never hides a missing recorded output.
+	let Output_Temp = Root.join("output.txt.tmp");
+
+	std::fs::write(&Output_Temp, b"partial").expect("write partial output");
+
+	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
+
+	std::fs::remove_file(&At).expect("remove recorded output");
+
+	let Missing = Probe(&Manager, &Identity, Files_Current);
+
+	assert!(!Missing.Is_Hit());
+
+	assert_eq!(Missing.Why(), Why_Rebuilt::Output_Missing);
+
+	std::fs::remove_file(&Output_Temp).expect("remove partial output");
+
+	std::fs::write(&At, b"first").expect("restore output");
+
+	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn Probe_Reports_EvictedEntriesAsMissAndRebuilds() {
+	let _Serial = Serial_Guard();
+
+	let Root = Temporary("evict");
+
+	let At = Root.join("output.txt");
+
+	std::fs::write(&At, b"first").expect("write output");
+
+	let Digest = Hosted::Digest::File::Fn(&At).expect("digest output");
+
+	let Manager = Manager_Of(&Root);
+
+	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
+
+	let Marker = Marker_Of(&Identity, vec![Output_At(&At, &Digest)]);
+
+	assert!(Record(&Manager, &Identity, &Marker));
+
+	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
+
+	let Key = Identity.Key().expect("identity key");
+
+	assert_eq!(Manager.Evict(&Key), Evict::Removed);
+
+	let Evicted = Probe(&Manager, &Identity, Files_Current);
+
+	assert!(!Evicted.Is_Hit());
+
+	assert_eq!(Evicted.Why(), Why_Rebuilt::Cold);
+
+	assert!(Record(&Manager, &Identity, &Marker));
+
+	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
+
+	let Cleared = Manager.Clear();
+
+	assert_eq!(Cleared.Cleared, 1);
+
+	assert_eq!(Cleared.Entries, 0);
+
+	let Cleared_Decision = Probe(&Manager, &Identity, Files_Current);
+
+	assert!(!Cleared_Decision.Is_Hit());
+
+	assert_eq!(Cleared_Decision.Why(), Why_Rebuilt::Cold);
+
+	// Capacity collection evicts the oldest stage slot; the newest stays hit.
+	let mut Limits = Hosted::Cache::Limits::default();
+
+	Limits.Max_Entries = 1;
+
+	Limits.Max_Age = None;
+
+	Limits.Max_Bytes = None;
+
+	let Capacity = Manager::New(
+		Root.join("capacity"),
+		Policy::Persistent().With_Limits(Limits),
+	);
+
+	let First = Identity::New("test-stage", "first", "generator/1")
+		.With_Input("input-a")
+		.With_Configuration("configuration-a");
+
+	let Second = Identity::New("test-stage", "second", "generator/1")
+		.With_Input("input-a")
+		.With_Configuration("configuration-a");
+
+	let First_Marker = Marker_Of(&First, vec![Output_At(&At, &Digest)]);
+
+	let Second_Marker = Marker_Of(&Second, vec![Output_At(&At, &Digest)]);
+
+	Capacity
+		.Write_At(&First.Key().expect("first key"), &First_Marker, 1_000)
+		.expect("write first stage");
+
+	Capacity
+		.Write_At(&Second.Key().expect("second key"), &Second_Marker, 2_000)
+		.expect("write second stage");
+
+	let After = Capacity.Collect_At(3_000);
+
+	assert_eq!(After.Entries, 1);
+
+	assert_eq!(After.Evicted, 1);
+
+	let Evicted_First = Probe(&Capacity, &First, Files_Current);
+
+	assert!(!Evicted_First.Is_Hit());
+
+	assert_eq!(Evicted_First.Why(), Why_Rebuilt::Cold);
+
+	assert!(Probe(&Capacity, &Second, Files_Current).Is_Hit());
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn Probe_Reports_UncacheableIdentity() {
+	let _Serial = Serial_Guard();
+
+	let Root = Temporary("uncacheable");
+
+	let Manager = Manager_Of(&Root);
+
+	let Incomplete = Identity::New("test-stage", "slot", "generator/1")
+		.With_Input("input-a");
+
+	assert!(!Incomplete.Valid());
+
+	let Decision = Probe(&Manager, &Incomplete, Files_Current);
+
+	assert!(!Decision.Is_Hit());
+
+	assert_eq!(Decision.Cache(), Cache_Status::Miss);
+
+	assert_eq!(Decision.Why(), Why_Rebuilt::Uncacheable);
+
+	assert!(!Record(
+		&Manager,
+		&Incomplete,
+		&Marker::New("Test.Stage", &Incomplete, "digest", Vec::new()),
+	));
+
+	let Bad_Namespace = Identity::New("Bad/Namespace", "slot", "generator/1")
+		.With_Input("input-a")
+		.With_Configuration("configuration-a");
+
+	assert_eq!(
+		Probe(&Manager, &Bad_Namespace, Files_Current).Why(),
+		Why_Rebuilt::Uncacheable
+	);
+
+	let Bad_Name = Identity::New("test-stage", "slot\0bad", "generator/1")
+		.With_Input("input-a")
+		.With_Configuration("configuration-a");
+
+	assert_eq!(
+		Probe(&Manager, &Bad_Name, Files_Current).Why(),
+		Why_Rebuilt::Uncacheable
+	);
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn Probe_Reports_DisabledCacheAndRecordRefuses() {
+	let _Serial = Serial_Guard();
+
+	let Root = Temporary("disabled");
+
+	let At = Root.join("output.txt");
+
+	std::fs::write(&At, b"first").expect("write output");
+
+	let Digest = Hosted::Digest::File::Fn(&At).expect("digest output");
+
+	let Manager = Manager_Of(&Root);
+
+	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
+
+	let Marker = Marker_Of(&Identity, vec![Output_At(&At, &Digest)]);
+
+	let Saved = std::env::var_os("LAND_REACTOR_BUILD");
+
+	let _Restore = Environment_Restore {
+		Name:"LAND_REACTOR_BUILD",
+
+		Saved:Saved.clone(),
+	};
+
+	// SAFETY: every test in this binary holds Serial_Guard and the RAII guard
+	// restores the exact previous value before the next test can run.
+	unsafe {
+		std::env::set_var("LAND_REACTOR_BUILD", "0");
+	}
+
+	let Disabled = Probe(&Manager, &Identity, Files_Current);
+
+	assert!(!Disabled.Is_Hit());
+
+	assert_eq!(Disabled.Cache(), Cache_Status::Uncached);
+
+	assert_eq!(Disabled.Why(), Why_Rebuilt::Cache_Disabled);
+
+	assert!(!Record(&Manager, &Identity, &Marker));
+
+	let Key = Identity.Key().expect("identity key");
+
+	assert_eq!(Manager.Read::<Marker>(&Key), Read::Miss);
+
+	drop(_Restore);
+
+	assert!(Record(&Manager, &Identity, &Marker));
+
+	assert!(Probe(&Manager, &Identity, Files_Current).Is_Hit());
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn Digest_Outputs_IsOrderSensitiveAndMatchesRecordedMarker() {
+	let _Serial = Serial_Guard();
+
+	let First = Output { At:String::from("a"), Digest:String::from("1") };
+
+	let Second = Output { At:String::from("b"), Digest:String::from("2") };
+
+	let Forward = vec![First.clone(), Second.clone()];
+
+	let Reverse = vec![Second, First];
+
+	assert_eq!(Digest_Outputs(&Forward), Digest_Outputs(&Forward));
+
+	assert_ne!(Digest_Outputs(&Forward), Digest_Outputs(&Reverse));
+
+	assert_eq!(Digest_Outputs(&[]), Digest_Outputs(&[]));
+
+	assert_eq!(
+		Digest_Outputs(&Forward),
+		Hosted::Stage::Digest_Parts(&["a\t1", "b\t2"])
+	);
+}
+
+struct Environment_Restore {
+	Name:&'static str,
+
+	Saved:Option<std::ffi::OsString>,
+}
+
+impl Drop for Environment_Restore {
+	fn drop(&mut self) {
+		// SAFETY: callers hold Serial_Guard and restore the observed value.
+		unsafe {
+			match &self.Saved {
+				Some(Value) => std::env::set_var(self.Name, Value.as_os_str()),
+
+				None => std::env::remove_var(self.Name),
+			}
+		}
+	}
+}
+
+use std::{
+	path::{Path, PathBuf},
+	sync::{
+		Mutex,
+		atomic::{AtomicUsize, Ordering},
+	},
+	time::Duration,
+};
+
+use Hosted::Cache::{
+	Manager::{Evict, Manager, Read},
+	Policy::Struct as Policy,
+};
+use Hosted::Stage::Cache::{
+	Digest_Outputs,
+	Files_Current,
+	Identity,
+	Marker,
+	Output,
+	Output_State,
+	Probe,
+	Record,
+};
+use Hosted::Stage::{Cache_Status, Why_Rebuilt};

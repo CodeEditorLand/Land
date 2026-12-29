@@ -9,8 +9,9 @@
 //!   on every call and compares it with the cached value (no speedup, an audit
 //!   mode that reports and repairs drift). `LAND_DERIVER_CACHE_DIR` overrides
 //!   the cache root (default: `<OS temp>/land-deriver-cache-v1`).
-//!   `LAND_DERIVER_WORKERS` overrides the bounded worker count (`1..=32`;
-//!   default `available_parallelism` clamped to `1..=8`).
+//!   `LAND_DERIVER_WORKERS` overrides the bounded worker count (clamped to
+//!   CPU parallelism; default memory-aware adaptive sizing for the
+//!   Derivation workload through `Hosted::Execution::Worker`).
 //! - **Raw-byte key parity.** `Fingerprint_Of`/`Fingerprint_With` build the
 //!   exact length-prefixed byte sequence of `Fingerprint::Bytes`/`Text`/`Path`
 //!   for the given ordered `Part` list. On a metadata hit they return a
@@ -118,9 +119,6 @@ pub const KEY_RECORD_SCHEMA:&str = "land.derivation-key-cache/1";
 /// Schema tag of one persistent digest shard.
 pub const DIGEST_RECORD_SCHEMA:&str = "land.derivation-digest-cache/1";
 
-/// Maximum number of scoped workers any helper will start.
-const MAX_WORKERS:usize = 32;
-
 /// Maximum entries kept in the process-local base-key memo.
 const KEY_MEMO_BOUND:usize = 1024;
 
@@ -180,18 +178,11 @@ pub fn Enabled() -> bool { Mode::From_Env() != Mode::Off }
 
 /// Bounded worker count for parallel reads, walks and hashing.
 pub fn Workers() -> usize {
-	match crate::Environment::Read::String(WORKERS_ENV)
-		.and_then(|Text| Text.trim().parse::<usize>().ok())
-	{
-		Some(Value) => Value.clamp(1, MAX_WORKERS),
+	crate::Execution::Worker::Resolve_Environment(
+		crate::Execution::Worker::Workload::Derivation,
 
-		None => {
-			std::thread::available_parallelism()
-				.map(|Each| Each.get())
-				.unwrap_or(1)
-				.clamp(1, 8)
-		},
-	}
+		crate::Environment::Typed::ReadLandDeriverWorkers(),
+	)
 }
 
 /// One resolved cache configuration.
@@ -203,7 +194,7 @@ pub struct Policy {
 	/// Persistent cache root; `None` keeps caches process-local.
 	pub Root:Option<PathBuf>,
 
-	/// Maximum scoped workers (`1..=32`).
+	/// Maximum scoped workers (bounded by `MAX_WORKER_THREADS`).
 	pub Workers:usize,
 }
 
@@ -213,7 +204,7 @@ impl Policy {
 
 	/// Read the mode, cache root and worker count from the environment.
 	pub fn From_Env() -> Self {
-		let Root = match crate::Environment::Read::Os(CACHE_DIR_ENV) {
+		let Root = match crate::Environment::Read::OS(CACHE_DIR_ENV) {
 			Some(Value) if !Value.is_empty() => Some(PathBuf::from(Value)),
 
 			_ => Some(std::env::temp_dir().join("land-deriver-cache-v1")),
@@ -1301,7 +1292,8 @@ fn Build_Raw(
 	let Total_Files =
 		Parts.iter().filter(|Each| matches!(Each, Part::File { .. })).count();
 
-	let Workers = Workers.clamp(1, MAX_WORKERS);
+	let Workers =
+		Workers.clamp(1, crate::Execution::Topology::MAX_WORKER_THREADS);
 
 	let mut Fp = Fingerprint::New();
 
@@ -1606,7 +1598,9 @@ where
 	R: Send, {
 	let Count = Items.len();
 
-	let Workers = Workers.clamp(1, MAX_WORKERS).min(Count.max(1));
+	let Workers = Workers
+		.clamp(1, crate::Execution::Topology::MAX_WORKER_THREADS)
+		.min(Count.max(1));
 
 	if Workers <= 1 || Count <= 1 {
 		return (0..Count).map(|Index| Work(Index, &Items[Index])).collect();
@@ -1683,7 +1677,9 @@ where
 		return Map_Outcome::Cancelled;
 	}
 
-	let Workers = Workers.clamp(1, MAX_WORKERS).min(Count.max(1));
+	let Workers = Workers
+		.clamp(1, crate::Execution::Topology::MAX_WORKER_THREADS)
+		.min(Count.max(1));
 
 	if Workers <= 1 || Count <= 1 {
 		let mut Out = Vec::with_capacity(Count);
@@ -1876,7 +1872,8 @@ pub fn Walk_Files(
 		}
 	}
 
-	let Workers = Workers.clamp(1, MAX_WORKERS);
+	let Workers =
+		Workers.clamp(1, crate::Execution::Topology::MAX_WORKER_THREADS);
 
 	if Workers <= 1 {
 		Visit_Directories(&Queue, &Out, Follow_Links);

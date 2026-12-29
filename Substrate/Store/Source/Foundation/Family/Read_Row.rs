@@ -2,7 +2,8 @@
 
 /// Read one row by key: a direct lookup, not a full table read.
 /// Transaction-aware like `Read_Rows`: inside an active transaction the row
-/// includes uncommitted writes.
+/// includes uncommitted writes; outside it, the active read scope's snapshot or
+/// a read-only snapshot answers.
 pub fn Fn<T:DeserializeOwned>(
 	Store:&Path,
 
@@ -31,22 +32,20 @@ pub fn Fn<T:DeserializeOwned>(
 		});
 	}
 
-	let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
+	Snapshot::With_Read(Store, |Read| {
+		let Ok(Table) = Read.open_table(At) else {
+			return Ok(None);
+		};
 
-	let Read = S!(Try(Inner.begin_read()))?;
+		let Some(Bytes) = S!(Try(Table.get(Key)))? else {
+			return Ok(None);
+		};
 
-	let Ok(Table) = Read.open_table(At) else {
-		return Ok(None);
-	};
+		let Row:T = serde_json::from_slice(Bytes.value())
+			.map_err(|Problem| format!("row `{Key}`: {Problem}"))?;
 
-	let Some(Bytes) = S!(Try(Table.get(Key)))? else {
-		return Ok(None);
-	};
-
-	let Row:T = serde_json::from_slice(Bytes.value())
-		.map_err(|Problem| format!("row `{Key}`: {Problem}"))?;
-
-	Ok(Some(Row))
+		Ok(Some(Row))
+	})
 }
 
 use super::*;

@@ -915,14 +915,14 @@ fn URL_PercentEncode_Matches_VSCode_Table() {
 }
 
 #[test]
-fn URL_Fs_Path_And_File_Path_Conversion() {
-	use Hosted::URL::{Fs_Path, Split_File_Path, To_Path};
+fn URL_FS_Path_And_File_Path_Conversion() {
+	use Hosted::URL::{FS_Path, Split_File_Path, To_Path};
 
-	let Lower = Fs_Path::Fn("file", "", "/C:/win/path");
+	let Lower = FS_Path::Fn("file", "", "/C:/win/path");
 
-	let Keep = Fs_Path::Fn_With("file", "", "/C:/win/path", true);
+	let Keep = FS_Path::Fn_With("file", "", "/C:/win/path", true);
 
-	let Unc = Fs_Path::Fn("file", "server", "/share/file.txt");
+	let Unc = FS_Path::Fn("file", "server", "/share/file.txt");
 
 	#[cfg(windows)]
 	{
@@ -983,7 +983,7 @@ fn URL_Fs_Path_And_File_Path_Conversion() {
 
 	assert_eq!(To_Path::Fn("relative/path"), None);
 
-	assert_eq!(Fs_Path::Fn("file", "", "relative/path"), "relative/path");
+	assert_eq!(FS_Path::Fn("file", "", "relative/path"), "relative/path");
 }
 
 #[test]

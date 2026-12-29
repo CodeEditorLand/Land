@@ -8,7 +8,7 @@
 //!   and other hosts try the literal name.
 //! - `Path(Program)`: the first existing file on the live `PATH` for a bare
 //!   name; a path with a separator or an empty name is `None`.
-//! - `Program(Name)`/`Program_Os(Name)`: the resolved path when found, else the
+//! - `Program(Name)`/`Program_OS(Name)`: the resolved path when found, else the
 //!   name unchanged.
 //! - `Override(Row, Value)`: an existing executable file, or an installation
 //!   directory containing the tool (`MSVC` probes its Visual C++ layouts).
@@ -83,7 +83,7 @@ pub fn Path(Program:&str) -> Option<PathBuf> {
 		return None;
 	}
 
-	let Base = Read::Os(Typed::PATH)?;
+	let Base = Read::OS(Typed::PATH)?;
 
 	let Extensions = Suffixes(Program);
 
@@ -115,7 +115,7 @@ pub fn Program(Name:&str) -> String {
 }
 
 /// The resolved OS string for `Name`, else `Name` unchanged.
-pub fn Program_Os(Name:&str) -> OsString {
+pub fn Program_OS(Name:&str) -> OsString {
 	match Path(Name) {
 		Some(Found) => Found.into_os_string(),
 

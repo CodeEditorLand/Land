@@ -10,6 +10,9 @@
 //!   capacity, drop new keys as `Full`, clamp zero capacity to one, drain on
 //!   `Flush` while invalidating older ticks, and permanently reject work after
 //!   `Dispose` while counting discarded entries.
+//! - `Coalescer` MUST read deadlines from its injected `Hosted::Time::Clock`
+//!   uptime so a `Manual_Clock` drives every deadline without sleeping and a
+//!   wall-clock jump never moves a deadline.
 //! - `Timer` MUST fire once with its generation, abort a previous timer on
 //!   re-arm, stop firing after `Disarm`/`Dispose`, refuse to arm after
 //!   `Dispose` and leave no task after drop.
@@ -18,39 +21,27 @@
 //!
 //! ## Limits
 //!
-//! - Coalescer cases use explicit `Instant` values and never sleep; timer cases
-//!   use short real delays and bounded receive timeouts.
+//! - Coalescer cases use a `Manual_Clock` and never sleep; timer cases use
+//!   short real delays and bounded receive timeouts.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
-
-use std::time::{Duration, Instant};
-
-use Hosted::Debounce::{
-	Coalescer,
-	Dispose_Outcome,
-	Options,
-	Submit_Outcome,
-	Tick_Outcome,
-	Timer,
-};
-use tokio::sync::mpsc;
 
 fn Key(Text:&str) -> String { Text.to_string() }
 
 #[test]
 fn Latest_Value_Wins_And_Sliding_Deadline_Extends() {
-	let mut Pending = Coalescer::<String, u32>::New(Options::New(
-		Duration::from_millis(100),
-		4,
-	));
+	let Clock = Clock_Of();
 
-	let Base = Instant::now();
+	let mut Pending = Coalescer::<String, u32>::With_Clock(
+		Options::New(Duration::from_millis(100), 4),
+		Clock.clone(),
+	);
 
-	assert_eq!(Pending.Submit(Key("a"), 1, Base), Submit_Outcome::Accepted);
+	assert_eq!(Pending.Submit(Key("a"), 1), Submit_Outcome::Accepted);
 
-	let Later = Base + Duration::from_millis(60);
+	Clock.Advance_Millis(60);
 
-	assert_eq!(Pending.Submit(Key("a"), 2, Later), Submit_Outcome::Coalesced);
+	assert_eq!(Pending.Submit(Key("a"), 2), Submit_Outcome::Coalesced);
 
 	assert_eq!(Pending.Pending(), 1);
 
@@ -60,31 +51,30 @@ fn Latest_Value_Wins_And_Sliding_Deadline_Extends() {
 
 	assert_eq!((Stats.Accepted, Stats.Coalesced, Stats.Pending), (1, 1, 1));
 
-	let Arm = Pending.Arm_After(Later).expect("pending key arms");
+	let Arm = Pending.Arm_After().expect("pending key arms");
 
 	assert_eq!(Arm.Generation, 0);
 
 	assert_eq!(Arm.Delay, Duration::from_millis(100));
 
-	// The original deadline passed, but the latest value slid it to Later+100.
-	assert!(matches!(
-		Pending.Tick(0, Base + Duration::from_millis(100)),
-		Tick_Outcome::Pending
-	));
+	// The original deadline passed, but the latest value slid it to 160 ms.
+	Clock.Advance_Millis(40);
+
+	assert!(matches!(Pending.Tick(0), Tick_Outcome::Pending));
 
 	let Stats = Pending.Stats();
 
 	assert_eq!((Stats.Ticks, Stats.Idle_Ticks, Stats.Stale_Ticks), (1, 1, 0));
 
-	let Arm = Pending
-		.Arm_After(Base + Duration::from_millis(100))
-		.expect("still pending");
+	let Arm = Pending.Arm_After().expect("still pending");
 
 	assert_eq!(Arm.Generation, 1);
 
 	assert_eq!(Arm.Delay, Duration::from_millis(60));
 
-	match Pending.Tick(Arm.Generation, Base + Duration::from_millis(160)) {
+	Clock.Advance_Millis(60);
+
+	match Pending.Tick(Arm.Generation) {
 		Tick_Outcome::Ready { Entries } => {
 			assert_eq!(Entries, vec![(Key("a"), 2)]);
 		},
@@ -94,7 +84,7 @@ fn Latest_Value_Wins_And_Sliding_Deadline_Extends() {
 
 	assert_eq!(Pending.Pending(), 0);
 
-	assert!(Pending.Arm_After(Base).is_none());
+	assert!(Pending.Arm_After().is_none());
 
 	let Stats = Pending.Stats();
 
@@ -106,19 +96,16 @@ fn Latest_Value_Wins_And_Sliding_Deadline_Extends() {
 
 #[test]
 fn Stale_Generation_Ticks_Are_Rejected_And_Counted() {
-	let mut Pending = Coalescer::<String, u32>::New(Options::New(
-		Duration::from_millis(50),
-		4,
-	));
+	let Clock = Clock_Of();
 
-	let Base = Instant::now();
+	let mut Pending = Coalescer::<String, u32>::With_Clock(
+		Options::New(Duration::from_millis(50), 4),
+		Clock.clone(),
+	);
 
-	Pending.Submit(Key("a"), 1, Base);
+	Pending.Submit(Key("a"), 1);
 
-	assert!(matches!(
-		Pending.Tick(5, Base + Duration::from_millis(50)),
-		Tick_Outcome::Stale
-	));
+	assert!(matches!(Pending.Tick(5), Tick_Outcome::Stale));
 
 	assert_eq!(Pending.Pending(), 1);
 
@@ -128,7 +115,9 @@ fn Stale_Generation_Ticks_Are_Rejected_And_Counted() {
 
 	assert_eq!((Stats.Ticks, Stats.Stale_Ticks, Stats.Flushes), (0, 1, 0));
 
-	match Pending.Tick(0, Base + Duration::from_millis(50)) {
+	Clock.Advance_Millis(50);
+
+	match Pending.Tick(0) {
 		Tick_Outcome::Ready { Entries } => {
 			assert_eq!(Entries, vec![(Key("a"), 1)])
 		},
@@ -139,10 +128,7 @@ fn Stale_Generation_Ticks_Are_Rejected_And_Counted() {
 	}
 
 	// The accepted tick consumed generation 0; a repeated tick is stale.
-	assert!(matches!(
-		Pending.Tick(0, Base + Duration::from_millis(60)),
-		Tick_Outcome::Stale
-	));
+	assert!(matches!(Pending.Tick(0), Tick_Outcome::Stale));
 
 	let Stats = Pending.Stats();
 
@@ -151,21 +137,21 @@ fn Stale_Generation_Ticks_Are_Rejected_And_Counted() {
 
 #[test]
 fn Capacity_Is_Bounded_And_Drops_Newest_Without_Evicting() {
-	let mut Pending = Coalescer::<String, u32>::New(Options::New(
-		Duration::from_millis(100),
-		2,
-	));
+	let Clock = Clock_Of();
 
-	let Base = Instant::now();
+	let mut Pending = Coalescer::<String, u32>::With_Clock(
+		Options::New(Duration::from_millis(100), 2),
+		Clock.clone(),
+	);
 
-	assert_eq!(Pending.Submit(Key("b"), 1, Base), Submit_Outcome::Accepted);
+	assert_eq!(Pending.Submit(Key("b"), 1), Submit_Outcome::Accepted);
 
-	assert_eq!(Pending.Submit(Key("a"), 2, Base), Submit_Outcome::Accepted);
+	assert_eq!(Pending.Submit(Key("a"), 2), Submit_Outcome::Accepted);
 
-	assert_eq!(Pending.Submit(Key("c"), 3, Base), Submit_Outcome::Full);
+	assert_eq!(Pending.Submit(Key("c"), 3), Submit_Outcome::Full);
 
 	// An existing key still coalesces at capacity.
-	assert_eq!(Pending.Submit(Key("b"), 4, Base), Submit_Outcome::Coalesced);
+	assert_eq!(Pending.Submit(Key("b"), 4), Submit_Outcome::Coalesced);
 
 	assert_eq!(Pending.Pending(), 2);
 
@@ -176,7 +162,9 @@ fn Capacity_Is_Bounded_And_Drops_Newest_Without_Evicting() {
 		(2, 1, 1, 2)
 	);
 
-	match Pending.Tick(0, Base + Duration::from_millis(100)) {
+	Clock.Advance_Millis(100);
+
+	match Pending.Tick(0) {
 		Tick_Outcome::Ready { Entries } => {
 			assert_eq!(Entries, vec![(Key("a"), 2), (Key("b"), 4)]);
 		},
@@ -191,39 +179,40 @@ fn Zero_Capacity_Clamps_To_One() {
 
 	assert_eq!(Options.Capacity, 1);
 
-	let mut Pending = Coalescer::<String, u32>::New(Options);
+	let mut Pending =
+		Coalescer::<String, u32>::With_Clock(Options, Clock_Of());
 
-	let Base = Instant::now();
+	assert_eq!(Pending.Submit(Key("a"), 1), Submit_Outcome::Accepted);
 
-	assert_eq!(Pending.Submit(Key("a"), 1, Base), Submit_Outcome::Accepted);
-
-	assert_eq!(Pending.Submit(Key("b"), 2, Base), Submit_Outcome::Full);
+	assert_eq!(Pending.Submit(Key("b"), 2), Submit_Outcome::Full);
 }
 
 #[test]
 fn Get_Reads_The_Pending_Value_Without_Consuming_Or_Sliding_It() {
-	let mut Pending = Coalescer::<String, u32>::New(Options::New(
-		Duration::from_millis(100),
-		4,
-	));
+	let Clock = Clock_Of();
 
-	let Base = Instant::now();
+	let mut Pending = Coalescer::<String, u32>::With_Clock(
+		Options::New(Duration::from_millis(100), 4),
+		Clock.clone(),
+	);
 
 	assert_eq!(Pending.Get(&Key("a")), None);
 
-	Pending.Submit(Key("a"), 1, Base);
+	Pending.Submit(Key("a"), 1);
 
-	Pending.Submit(Key("a"), 2, Base);
+	Pending.Submit(Key("a"), 2);
 
 	assert_eq!(Pending.Get(&Key("a")), Some(&2));
 
 	assert_eq!(Pending.Pending(), 1);
 
-	let Arm = Pending.Arm_After(Base).expect("pending key arms");
+	let Arm = Pending.Arm_After().expect("pending key arms");
 
 	assert_eq!(Arm.Delay, Duration::from_millis(100));
 
-	match Pending.Tick(Arm.Generation, Base + Duration::from_millis(100)) {
+	Clock.Advance_Millis(100);
+
+	match Pending.Tick(Arm.Generation) {
 		Tick_Outcome::Ready { Entries } => {
 			assert_eq!(Entries, vec![(Key("a"), 2)]);
 		},
@@ -236,29 +225,27 @@ fn Get_Reads_The_Pending_Value_Without_Consuming_Or_Sliding_It() {
 
 #[test]
 fn Flush_Drains_In_Key_Order_And_Invalidates_Armed_Tick() {
-	let mut Pending = Coalescer::<String, u32>::New(Options::New(
-		Duration::from_millis(100),
-		4,
-	));
+	let mut Pending = Coalescer::<String, u32>::With_Clock(
+		Options::New(Duration::from_millis(100), 4),
+		Clock_Of(),
+	);
 
-	let Base = Instant::now();
+	Pending.Submit(Key("b"), 1);
 
-	Pending.Submit(Key("b"), 1, Base);
-
-	Pending.Submit(Key("a"), 2, Base);
+	Pending.Submit(Key("a"), 2);
 
 	assert_eq!(Pending.Generation(), 0);
 
-	assert_eq!(Pending.Flush(Base), vec![(Key("a"), 2), (Key("b"), 1)]);
+	assert_eq!(Pending.Flush(), vec![(Key("a"), 2), (Key("b"), 1)]);
 
 	assert_eq!(Pending.Generation(), 1);
 
 	assert_eq!(Pending.Pending(), 0);
 
-	assert!(matches!(Pending.Tick(0, Base), Tick_Outcome::Stale));
+	assert!(matches!(Pending.Tick(0), Tick_Outcome::Stale));
 
 	// An empty manual flush does not count as a flush.
-	assert!(Pending.Flush(Base).is_empty());
+	assert!(Pending.Flush().is_empty());
 
 	let Stats = Pending.Stats();
 
@@ -270,16 +257,14 @@ fn Flush_Drains_In_Key_Order_And_Invalidates_Armed_Tick() {
 
 #[test]
 fn Dispose_Discards_Pending_And_Rejects_Later_Work() {
-	let mut Pending = Coalescer::<String, u32>::New(Options::New(
-		Duration::from_millis(100),
-		4,
-	));
+	let mut Pending = Coalescer::<String, u32>::With_Clock(
+		Options::New(Duration::from_millis(100), 4),
+		Clock_Of(),
+	);
 
-	let Base = Instant::now();
+	Pending.Submit(Key("a"), 1);
 
-	Pending.Submit(Key("a"), 1, Base);
-
-	Pending.Submit(Key("b"), 2, Base);
+	Pending.Submit(Key("b"), 2);
 
 	let Generation = Pending.Generation();
 
@@ -293,16 +278,16 @@ fn Dispose_Discards_Pending_And_Rejects_Later_Work() {
 
 	assert!(Pending.Generation() > Generation);
 
-	assert_eq!(Pending.Submit(Key("c"), 3, Base), Submit_Outcome::Closed);
+	assert_eq!(Pending.Submit(Key("c"), 3), Submit_Outcome::Closed);
 
 	assert!(matches!(
-		Pending.Tick(Pending.Generation(), Base + Duration::from_millis(200)),
+		Pending.Tick(Pending.Generation()),
 		Tick_Outcome::Closed
 	));
 
-	assert!(Pending.Arm_After(Base).is_none());
+	assert!(Pending.Arm_After().is_none());
 
-	assert!(Pending.Flush(Base).is_empty());
+	assert!(Pending.Flush().is_empty());
 
 	let Stats = Pending.Stats();
 
@@ -319,18 +304,22 @@ fn Dispose_Discards_Pending_And_Rejects_Later_Work() {
 
 #[test]
 fn Early_Tick_Only_Flushes_Aged_Entries() {
-	let mut Pending = Coalescer::<String, u32>::New(Options::New(
-		Duration::from_millis(100),
-		4,
-	));
+	let Clock = Clock_Of();
 
-	let Base = Instant::now();
+	let mut Pending = Coalescer::<String, u32>::With_Clock(
+		Options::New(Duration::from_millis(100), 4),
+		Clock.clone(),
+	);
 
-	Pending.Submit(Key("early"), 1, Base);
+	Pending.Submit(Key("early"), 1);
 
-	Pending.Submit(Key("late"), 2, Base + Duration::from_millis(60));
+	Clock.Advance_Millis(60);
 
-	match Pending.Tick(0, Base + Duration::from_millis(100)) {
+	Pending.Submit(Key("late"), 2);
+
+	Clock.Advance_Millis(40);
+
+	match Pending.Tick(0) {
 		Tick_Outcome::Ready { Entries } => {
 			assert_eq!(Entries, vec![(Key("early"), 1)]);
 		},
@@ -338,15 +327,15 @@ fn Early_Tick_Only_Flushes_Aged_Entries() {
 		Other => panic!("expected only the aged entry, got {Other:?}"),
 	}
 
-	let Arm = Pending
-		.Arm_After(Base + Duration::from_millis(100))
-		.expect("late entry remains");
+	let Arm = Pending.Arm_After().expect("late entry remains");
 
 	assert_eq!(Arm.Generation, 1);
 
 	assert_eq!(Arm.Delay, Duration::from_millis(60));
 
-	match Pending.Tick(Arm.Generation, Base + Duration::from_millis(160)) {
+	Clock.Advance_Millis(60);
+
+	match Pending.Tick(Arm.Generation) {
 		Tick_Outcome::Ready { Entries } => {
 			assert_eq!(Entries, vec![(Key("late"), 2)]);
 		},
@@ -360,6 +349,55 @@ fn Early_Tick_Only_Flushes_Aged_Entries() {
 		(Stats.Flushes, Stats.Flushed_Entries, Stats.Pending),
 		(2, 2, 0)
 	);
+}
+
+#[test]
+fn Wall_Jump_Does_Not_Move_Deadline_And_Submit_At_Requeues_Aged() {
+	let Clock = Arc::new(Manual_Clock::New(1_700_000_000_000));
+
+	let mut Pending = Coalescer::<String, u32>::With_Clock(
+		Options::New(Duration::from_millis(100), 4),
+		Clock.clone(),
+	);
+
+	Pending.Submit(Key("a"), 1);
+
+	// A backward wall-clock jump must not move the monotonic deadline.
+	Clock.Set_Wall_Millis(0);
+
+	let Arm = Pending.Arm_After().expect("pending key arms");
+
+	assert_eq!(Arm.Delay, Duration::from_millis(100));
+
+	Clock.Advance_Millis(100);
+
+	match Pending.Tick(0) {
+		Tick_Outcome::Ready { Entries } => {
+			assert_eq!(Entries, vec![(Key("a"), 1)]);
+		},
+
+		Other => panic!("expected Ready, got {Other:?}"),
+	}
+
+	// Restoring an aged entry measured one delay before now is due at once.
+	assert_eq!(
+		Pending.Submit_At(Key("a"), 7, Duration::from_millis(0)),
+		Submit_Outcome::Accepted
+	);
+
+	let Arm = Pending.Arm_After().expect("aged entry arms immediately");
+
+	assert_eq!(Arm.Delay, Duration::ZERO);
+
+	// Restoring at the current uptime waits one full delay again.
+	assert_eq!(
+		Pending.Submit_At(Key("b"), 8, Pending.Uptime()),
+		Submit_Outcome::Accepted
+	);
+
+	let Arm = Pending.Arm_After().expect("restored entry arms");
+
+	assert_eq!(Arm.Delay, Duration::from_millis(100));
 }
 
 #[tokio::test]
@@ -464,22 +502,22 @@ async fn Dropped_Timer_Leaves_No_Wake() {
 async fn Timer_Driven_Coalescer_Flushes_One_Batch_With_Latest_Values() {
 	let (Tick_Sender, mut Tick_Receiver) = mpsc::channel::<u64>(8);
 
-	let mut Pending = Coalescer::<String, u32>::New(Options::New(
-		Duration::from_millis(30),
-		8,
-	));
+	let Clock = Clock_Of();
+
+	let mut Pending = Coalescer::<String, u32>::With_Clock(
+		Options::New(Duration::from_millis(30), 8),
+		Clock.clone(),
+	);
 
 	let mut Timer = Timer::New();
 
-	let Base = Instant::now();
+	assert_eq!(Pending.Submit(Key("x"), 1), Submit_Outcome::Accepted);
 
-	assert_eq!(Pending.Submit(Key("x"), 1, Base), Submit_Outcome::Accepted);
+	assert_eq!(Pending.Submit(Key("y"), 1), Submit_Outcome::Accepted);
 
-	assert_eq!(Pending.Submit(Key("y"), 1, Base), Submit_Outcome::Accepted);
+	assert_eq!(Pending.Submit(Key("x"), 2), Submit_Outcome::Coalesced);
 
-	assert_eq!(Pending.Submit(Key("x"), 2, Base), Submit_Outcome::Coalesced);
-
-	let Arm = Pending.Arm_After(Base).expect("work is pending");
+	let Arm = Pending.Arm_After().expect("work is pending");
 
 	let Wake = Tick_Sender.clone();
 
@@ -495,7 +533,9 @@ async fn Timer_Driven_Coalescer_Flushes_One_Batch_With_Latest_Values() {
 
 	assert_eq!(Generation, 0);
 
-	match Pending.Tick(Generation, Instant::now()) {
+	Clock.Advance_Millis(30);
+
+	match Pending.Tick(Generation) {
 		Tick_Outcome::Ready { Entries } => {
 			assert_eq!(Entries, vec![(Key("x"), 2), (Key("y"), 1)]);
 		},
@@ -503,12 +543,9 @@ async fn Timer_Driven_Coalescer_Flushes_One_Batch_With_Latest_Values() {
 		Other => panic!("expected one ready batch, got {Other:?}"),
 	}
 
-	assert!(Pending.Arm_After(Instant::now()).is_none());
+	assert!(Pending.Arm_After().is_none());
 
-	assert!(matches!(
-		Pending.Tick(Generation, Instant::now()),
-		Tick_Outcome::Stale
-	));
+	assert!(matches!(Pending.Tick(Generation), Tick_Outcome::Stale));
 
 	let Stats = Pending.Stats();
 
@@ -522,18 +559,16 @@ async fn Timer_Driven_Coalescer_Flushes_One_Batch_With_Latest_Values() {
 async fn Flush_Before_Timer_Fire_Makes_The_Late_Tick_Stale() {
 	let (Tick_Sender, mut Tick_Receiver) = mpsc::channel::<u64>(8);
 
-	let mut Pending = Coalescer::<String, u32>::New(Options::New(
-		Duration::from_millis(30),
-		8,
-	));
+	let mut Pending = Coalescer::<String, u32>::With_Clock(
+		Options::New(Duration::from_millis(30), 8),
+		Clock_Of(),
+	);
 
 	let mut Timer = Timer::New();
 
-	let Base = Instant::now();
+	Pending.Submit(Key("a"), 1);
 
-	Pending.Submit(Key("a"), 1, Base);
-
-	let Arm = Pending.Arm_After(Base).expect("work is pending");
+	let Arm = Pending.Arm_After().expect("work is pending");
 
 	let Wake = Tick_Sender.clone();
 
@@ -541,7 +576,7 @@ async fn Flush_Before_Timer_Fire_Makes_The_Late_Tick_Stale() {
 		let _ = Wake.try_send(Generation);
 	}));
 
-	assert_eq!(Pending.Flush(Base), vec![(Key("a"), 1)]);
+	assert_eq!(Pending.Flush(), vec![(Key("a"), 1)]);
 
 	let Generation =
 		tokio::time::timeout(Duration::from_secs(2), Tick_Receiver.recv())
@@ -549,10 +584,7 @@ async fn Flush_Before_Timer_Fire_Makes_The_Late_Tick_Stale() {
 			.expect("timer tick arrived")
 			.expect("tick channel stayed open");
 
-	assert!(matches!(
-		Pending.Tick(Generation, Instant::now()),
-		Tick_Outcome::Stale
-	));
+	assert!(matches!(Pending.Tick(Generation), Tick_Outcome::Stale));
 
 	let Stats = Pending.Stats();
 
@@ -561,3 +593,18 @@ async fn Flush_Before_Timer_Fire_Makes_The_Late_Tick_Stale() {
 		(1, 1, 0, 0)
 	);
 }
+
+use std::{sync::Arc, time::Duration};
+
+use Hosted::Debounce::{
+	Coalescer,
+	Dispose_Outcome,
+	Options,
+	Submit_Outcome,
+	Tick_Outcome,
+	Timer,
+};
+use Hosted::Time::Manual_Clock;
+use tokio::sync::mpsc;
+
+fn Clock_Of() -> Arc<Manual_Clock> { Arc::new(Manual_Clock::New(0)) }

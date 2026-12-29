@@ -12,35 +12,17 @@
 //!
 //! ## Limits
 //!
-//! - Cases use explicit `Instant` values and never sleep.
+//! - Cases use a `Manual_Clock` and never sleep.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
-
-use std::time::{Duration, Instant};
-
-use Hosted::{
-	Debounce::{
-		Dispose_Outcome,
-		Options,
-		Submit_Outcome as Coalescer_Outcome,
-		Tick_Outcome as Coalescer_Tick,
-	},
-	Watch::{
-		Adapter,
-		Event,
-		Ignore,
-		Kind,
-		Session,
-		Submit_Outcome,
-		Tick_Outcome,
-	},
-};
 
 fn Event_Of(Path:&str, Kind:Kind) -> Event {
 	Event { Path:std::path::PathBuf::from(Path), Kind }
 }
 
 fn Options_Of() -> Options { Options::New(Duration::from_millis(100), 4) }
+
+fn Clock_Of() -> Arc<Manual_Clock> { Arc::new(Manual_Clock::New(0)) }
 
 #[test]
 fn Ignore_Skips_Default_Build_Segments_And_Keeps_Sources() {
@@ -111,12 +93,13 @@ fn Ignore_Matches_Leading_Segments_And_Owned_Segment_Lists() {
 
 #[test]
 fn Ignored_Events_Do_Not_Consume_Capacity() {
-	let mut Watched = Session::New(Options::New(Duration::from_millis(100), 1));
-
-	let Base = Instant::now();
+	let mut Watched = Session::With_Clock(
+		Options::New(Duration::from_millis(100), 1),
+		Clock_Of(),
+	);
 
 	assert_eq!(
-		Watched.Submit(Event_Of("/repo/node_modules/a.js", Kind::Modify), Base),
+		Watched.Submit(Event_Of("/repo/node_modules/a.js", Kind::Modify)),
 		Submit_Outcome::Ignored
 	);
 
@@ -125,7 +108,7 @@ fn Ignored_Events_Do_Not_Consume_Capacity() {
 	assert_eq!(Watched.Pending(), 0);
 
 	assert_eq!(
-		Watched.Submit(Event_Of("/repo/Source/a.ts", Kind::Create), Base),
+		Watched.Submit(Event_Of("/repo/Source/a.ts", Kind::Create)),
 		Submit_Outcome::Accepted
 	);
 
@@ -134,41 +117,40 @@ fn Ignored_Events_Do_Not_Consume_Capacity() {
 
 #[test]
 fn Latest_Kind_Wins_And_Sliding_Deadline_Extends() {
-	let mut Watched = Session::New(Options_Of());
+	let Clock = Clock_Of();
 
-	let Base = Instant::now();
+	let mut Watched = Session::With_Clock(Options_Of(), Clock.clone());
 
 	assert_eq!(
-		Watched.Submit(Event_Of("/repo/a.ts", Kind::Modify), Base),
+		Watched.Submit(Event_Of("/repo/a.ts", Kind::Modify)),
 		Submit_Outcome::Accepted
 	);
 
-	let Later = Base + Duration::from_millis(60);
+	Clock.Advance_Millis(60);
 
 	assert_eq!(
-		Watched.Submit(Event_Of("/repo/a.ts", Kind::Remove), Later),
+		Watched.Submit(Event_Of("/repo/a.ts", Kind::Remove)),
 		Submit_Outcome::Coalesced
 	);
 
 	assert_eq!(Watched.Pending(), 1);
 
-	let Arm = Watched.Arm_After(Later).expect("pending path arms");
+	let Arm = Watched.Arm_After().expect("pending path arms");
 
 	assert_eq!(Arm.Delay, Duration::from_millis(100));
 
-	assert_eq!(
-		Watched.Tick(Arm.Generation, Base + Duration::from_millis(100)),
-		Tick_Outcome::Pending
-	);
+	Clock.Advance_Millis(40);
 
-	let Arm = Watched
-		.Arm_After(Base + Duration::from_millis(100))
-		.expect("still pending");
+	assert_eq!(Watched.Tick(Arm.Generation), Tick_Outcome::Pending);
+
+	let Arm = Watched.Arm_After().expect("still pending");
 
 	assert_eq!(Arm.Delay, Duration::from_millis(60));
 
+	Clock.Advance_Millis(60);
+
 	assert_eq!(
-		Watched.Tick(Arm.Generation, Base + Duration::from_millis(160)),
+		Watched.Tick(Arm.Generation),
 		Tick_Outcome::Ready {
 			Events:vec![Event_Of("/repo/a.ts", Kind::Remove)],
 		}
@@ -183,34 +165,39 @@ fn Latest_Kind_Wins_And_Sliding_Deadline_Extends() {
 
 #[test]
 fn Capacity_Drops_Newest_And_Keeps_Coalescing_Existing_Paths() {
-	let mut Watched = Session::New(Options::New(Duration::from_millis(100), 2));
+	let Clock = Clock_Of();
 
-	let Base = Instant::now();
+	let mut Watched = Session::With_Clock(
+		Options::New(Duration::from_millis(100), 2),
+		Clock.clone(),
+	);
 
 	assert_eq!(
-		Watched.Submit(Event_Of("/repo/b.ts", Kind::Create), Base),
+		Watched.Submit(Event_Of("/repo/b.ts", Kind::Create)),
 		Submit_Outcome::Accepted
 	);
 
 	assert_eq!(
-		Watched.Submit(Event_Of("/repo/a.ts", Kind::Create), Base),
+		Watched.Submit(Event_Of("/repo/a.ts", Kind::Create)),
 		Submit_Outcome::Accepted
 	);
 
 	assert_eq!(
-		Watched.Submit(Event_Of("/repo/c.ts", Kind::Create), Base),
+		Watched.Submit(Event_Of("/repo/c.ts", Kind::Create)),
 		Submit_Outcome::Full
 	);
 
 	assert_eq!(
-		Watched.Submit(Event_Of("/repo/b.ts", Kind::Modify), Base),
+		Watched.Submit(Event_Of("/repo/b.ts", Kind::Modify)),
 		Submit_Outcome::Coalesced
 	);
 
-	let Arm = Watched.Arm_After(Base).expect("pending paths arm");
+	let Arm = Watched.Arm_After().expect("pending paths arm");
+
+	Clock.Advance_Millis(100);
 
 	assert_eq!(
-		Watched.Tick(Arm.Generation, Base + Duration::from_millis(100)),
+		Watched.Tick(Arm.Generation),
 		Tick_Outcome::Ready {
 			Events:vec![
 				Event_Of("/repo/a.ts", Kind::Create),
@@ -224,32 +211,28 @@ fn Capacity_Drops_Newest_And_Keeps_Coalescing_Existing_Paths() {
 
 #[test]
 fn Stale_Generation_Is_Rejected_Without_Touching_Pending_Work() {
-	let mut Watched = Session::New(Options_Of());
+	let Clock = Clock_Of();
 
-	let Base = Instant::now();
+	let mut Watched = Session::With_Clock(Options_Of(), Clock.clone());
 
-	Watched.Submit(Event_Of("/repo/a.ts", Kind::Modify), Base);
+	Watched.Submit(Event_Of("/repo/a.ts", Kind::Modify));
 
-	assert_eq!(
-		Watched.Tick(5, Base + Duration::from_millis(100)),
-		Tick_Outcome::Stale
-	);
+	assert_eq!(Watched.Tick(5), Tick_Outcome::Stale);
 
 	assert_eq!(Watched.Pending(), 1);
 
 	assert_eq!(Watched.Generation(), 0);
 
-	let Arm = Watched.Arm_After(Base).expect("still pending");
+	let Arm = Watched.Arm_After().expect("still pending");
+
+	Clock.Advance_Millis(100);
 
 	assert!(matches!(
-		Watched.Tick(Arm.Generation, Base + Duration::from_millis(100)),
+		Watched.Tick(Arm.Generation),
 		Tick_Outcome::Ready { .. }
 	));
 
-	assert_eq!(
-		Watched.Tick(Arm.Generation, Base + Duration::from_millis(200)),
-		Tick_Outcome::Stale
-	);
+	assert_eq!(Watched.Tick(Arm.Generation), Tick_Outcome::Stale);
 }
 
 #[test]
@@ -259,31 +242,33 @@ fn Adapter_Delivers_Ready_Events_Once_And_Flushes_In_Order() {
 
 	let Sink = Delivered.clone();
 
-	let mut Watched = Adapter::New(Options_Of(), move |Each:Event| {
+	let Clock = Clock_Of();
+
+	let mut Watched = Adapter::With_Clock(Options_Of(), Clock.clone(), move |Each:Event| {
 		Sink.borrow_mut().push(Each);
 	});
 
-	let Base = Instant::now();
-
 	assert_eq!(
-		Watched.Notify(Event_Of("/repo/b.ts", Kind::Create), Base),
+		Watched.Notify(Event_Of("/repo/b.ts", Kind::Create)),
 		Submit_Outcome::Accepted
 	);
 
 	assert_eq!(
-		Watched.Notify(Event_Of("/repo/a.ts", Kind::Create), Base),
+		Watched.Notify(Event_Of("/repo/a.ts", Kind::Create)),
 		Submit_Outcome::Accepted
 	);
 
 	assert_eq!(
-		Watched.Notify(Event_Of("/repo/a.ts", Kind::Modify), Base),
+		Watched.Notify(Event_Of("/repo/a.ts", Kind::Modify)),
 		Submit_Outcome::Coalesced
 	);
 
-	let Arm = Watched.Arm_After(Base).expect("pending paths arm");
+	let Arm = Watched.Arm_After().expect("pending paths arm");
+
+	Clock.Advance_Millis(100);
 
 	assert!(matches!(
-		Watched.Drain(Arm.Generation, Base + Duration::from_millis(100)),
+		Watched.Drain(Arm.Generation),
 		Tick_Outcome::Ready { .. }
 	));
 
@@ -299,16 +284,13 @@ fn Adapter_Delivers_Ready_Events_Once_And_Flushes_In_Order() {
 
 	// A repeated tick with the consumed generation is stale and delivers
 	// nothing.
-	assert_eq!(
-		Watched.Drain(Arm.Generation, Base + Duration::from_millis(200)),
-		Tick_Outcome::Stale
-	);
+	assert_eq!(Watched.Drain(Arm.Generation), Tick_Outcome::Stale);
 
 	assert_eq!(Watched.Delivered(), 2);
 
-	Watched.Notify(Event_Of("/repo/c.ts", Kind::Remove), Base);
+	Watched.Notify(Event_Of("/repo/c.ts", Kind::Remove));
 
-	assert_eq!(Watched.Flush(Base), 1);
+	assert_eq!(Watched.Flush(), 1);
 
 	assert_eq!(Watched.Delivered(), 3);
 
@@ -325,29 +307,24 @@ fn Adapter_Stops_Delivering_After_Session_Disposal() {
 
 	let Sink = Delivered.clone();
 
-	let mut Watched = Adapter::New(Options_Of(), move |Each:Event| {
+	let mut Watched = Adapter::With_Clock(Options_Of(), Clock_Of(), move |Each:Event| {
 		Sink.borrow_mut().push(Each);
 	});
 
-	let Base = Instant::now();
-
-	Watched.Notify(Event_Of("/repo/a.ts", Kind::Modify), Base);
+	Watched.Notify(Event_Of("/repo/a.ts", Kind::Modify));
 
 	assert_eq!(Watched.Dispose(), Dispose_Outcome::Disposed { Discarded:1 });
 
 	assert_eq!(Watched.Dispose(), Dispose_Outcome::Already_Closed);
 
 	assert_eq!(
-		Watched.Notify(Event_Of("/repo/b.ts", Kind::Create), Base),
+		Watched.Notify(Event_Of("/repo/b.ts", Kind::Create)),
 		Submit_Outcome::Closed
 	);
 
-	assert_eq!(
-		Watched.Drain(0, Base + Duration::from_millis(200)),
-		Tick_Outcome::Closed
-	);
+	assert_eq!(Watched.Drain(0), Tick_Outcome::Closed);
 
-	assert_eq!(Watched.Flush(Base), 0);
+	assert_eq!(Watched.Flush(), 0);
 
 	assert!(Delivered.borrow().is_empty());
 
@@ -376,3 +353,27 @@ fn Kind_Round_Trips_Backend_Spellings() {
 		Coalescer_Tick::Pending
 	));
 }
+
+use std::{
+	sync::Arc,
+	time::Duration,
+};
+
+use Hosted::{
+	Debounce::{
+		Dispose_Outcome,
+		Options,
+		Submit_Outcome as Coalescer_Outcome,
+		Tick_Outcome as Coalescer_Tick,
+	},
+	Time::Manual_Clock,
+	Watch::{
+		Adapter,
+		Event,
+		Ignore,
+		Kind,
+		Session,
+		Submit_Outcome,
+		Tick_Outcome,
+	},
+};

@@ -260,7 +260,10 @@ tokio-util = { version = "0.7.20", features = ["rt"] }
 json5 = { version = "1.3.8" }
 plist = { version = "1.11.0", features = ["serde"] }
 postcard = { version = "1.1.3", default-features = false, features = ["alloc"] }
-schemars = { version = "1.2.3", features = ["derive"] }
+# 0.8.22 is the vendored Tauri plugin schema stack's version; Maintain only
+# derives `JsonSchema` (rename/with), which 0.8.22 supports, so one schemars
+# version serves both sides.
+schemars = { version = "0.8.22", features = ["derive"] }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = { version = "1.0.157" }
 toml = { version = "1.2.3" }
@@ -408,7 +411,10 @@ walkdir = { version = "3.1.1" }
 bumpalo = { version = "3.20.4" }
 libc = { version = "0.2.192" }
 mimalloc = { version = "0.1.52" }
-windows = { version = "0.101.0" }
+# Aligned with the Tauri stack's `windows` 0.62.2: Air's only call
+# (`GetDiskFreeSpaceExW`) has the same signature and feature name in both
+# versions, so the 0.101.0 family is not pulled in for a single binding.
+windows = { version = "0.62.2" }
 
 # --- Text search and matching ------------------------------------------------
 grep-matcher = { version = "0.1.10" }
@@ -596,16 +602,28 @@ opt-level = 0
 codegen-units = 256
 debug = false
 
+# Dev profile owner: the workspace manifest (config profile keys would
+# silently override it). Tuned for iteration: no debug info, stripped
+# debug sections, aborting panics, and incremental state for first-party
+# crates only. Third-party dependencies stay non-incremental at opt-level 0
+# through `.cargo/config.toml` `[profile.dev.package."*"]`; each Element's
+# hot crates opt in to -O3 there.
 [profile.dev]
 opt-level = 0
-debug = true
+debug = 0
+strip = "debuginfo"
+panic = "abort"
+incremental = true
+codegen-units = 256
 
-# Same logic for the dev profile - build scripts at opt-level 0
-# are negligibly slower at runtime but compile much faster.
+# Same logic for the dev profile - build scripts at opt-level 0 are
+# negligibly slower at runtime but compile much faster; they stay
+# non-incremental like dependencies.
 [profile.dev.build-override]
 opt-level = 0
 codegen-units = 256
 debug = false
+incremental = false
 
 [profile.test]
 inherits = "dev"

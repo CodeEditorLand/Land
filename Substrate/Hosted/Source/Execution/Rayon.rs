@@ -11,13 +11,19 @@
 //! - `Install(Pool, Work)` runs `Work` inside `Pool` when a pool exists and
 //!   sequentially in the caller otherwise, preserving the fallback contract of
 //!   owners whose pool could not be built.
+//! - `Ensure_Global(Shape) -> bool` initializes the process-wide Rayon pool
+//!   once from a resolved `Topology::Rayon` so every direct `par_iter` caller
+//!   shares the same memory-aware worker count and stack size; later calls
+//!   and an already-initialized global pool return `false` without changing
+//!   anything.
 //! - `MUST` return the builder's error unchanged so callers keep their
 //!   sequential fallback when a pool cannot be built.
 //!
 //! ## Limits
 //!
 //! - Each caller caches its own `OnceLock`/local pool; this owner builds pools
-//!   and does not keep a second global registry beside them.
+//!   and keeps only the one process-wide Rayon initialization latch beside
+//!   them (Rayon itself owns the global pool).
 //! - `Install` requires `Work: Send` and `R: Send` because
 //!   `ThreadPool::install` does; the sequential fallback runs in the caller's
 //!   thread.
@@ -70,4 +76,20 @@ where
 
 		None => Work(),
 	}
+}
+
+/// Initializes the process-wide Rayon pool once from `Shape`.
+pub fn Ensure_Global(Shape:super::Topology::Rayon) -> bool {
+	static INITIALIZED:std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+
+	*INITIALIZED.get_or_init(|| {
+		let Shape = Shape.Clamped();
+
+		rayon::ThreadPoolBuilder::new()
+			.num_threads(Shape.Workers.max(1))
+			.stack_size(Shape.StackBytes.max(1))
+			.thread_name(|Index| format!("land-global-{Index}"))
+			.build_global()
+			.is_ok()
+	})
 }

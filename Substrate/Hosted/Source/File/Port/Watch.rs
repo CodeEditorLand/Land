@@ -6,19 +6,20 @@
 //!   `Hosted::Watch::Session` scoped to `Root`, with optional recursive
 //!   containment and an optional `/`-separated glob pattern matched through
 //!   `Hosted::Glob::Match_Segments`.
-//! - `Notify(Path, Kind, Now)` drops paths outside the root, paths deeper than
+//! - `Notify(Path, Kind)` drops paths outside the root, paths deeper than
 //!   one segment for a non-recursive scope, and paths outside the pattern, then
 //!   submits the remaining `Hosted::Watch::Event` to the shared session.
-//! - `Drain(Generation, Now)`, `Flush(Now)` and `Dispose()` expose the shared
+//! - `Drain(Generation)`, `Flush()` and `Dispose()` expose the shared
 //!   session's generation-checked delivery, ordered drain and permanent close.
-//! - `Arm_After(Now)` exposes the session's earliest remaining delay and
+//! - `Arm_After()` exposes the session's earliest remaining delay and
 //!   generation for the caller's timer.
 //! - `MUST` reuse `Hosted::Watch::Session` rather than a second debounce or
 //!   coalescer implementation.
 //!
 //! ## Limits
 //!
-//! - No OS watcher backend: the caller feeds raw events and passes `Now`.
+//! - No OS watcher backend: the caller feeds raw events; deadlines use the
+//!   session's injected clock uptime.
 //! - A filtered-out event does not increment `Session::Filtered`; `Filtered`
 //!   counts only events the shared default skip predicate dropped.
 
@@ -96,36 +97,24 @@ impl Struct {
 	}
 
 	/// Submits one raw change through the scope filter.
-	pub fn Notify(
-		&mut self,
-
-		Path:&Path,
-
-		Kind:Kind,
-
-		Now:Instant,
-	) -> Submit_Outcome {
+	pub fn Notify(&mut self, Path:&Path, Kind:Kind) -> Submit_Outcome {
 		if !self.Accepts(Path) {
 			return Submit_Outcome::Ignored;
 		}
 
-		self.Session.Submit(Event { Path:Path.to_path_buf(), Kind }, Now)
+		self.Session.Submit(Event { Path:Path.to_path_buf(), Kind })
 	}
 
 	/// Advances the generation and returns aged events.
-	pub fn Drain(&mut self, Generation:u64, Now:Instant) -> Tick_Outcome {
-		self.Session.Tick(Generation, Now)
+	pub fn Drain(&mut self, Generation:u64) -> Tick_Outcome {
+		self.Session.Tick(Generation)
 	}
 
 	/// The earliest remaining delay and its generation, or `None`.
-	pub fn Arm_After(&self, Now:Instant) -> Option<Arm> {
-		self.Session.Arm_After(Now)
-	}
+	pub fn Arm_After(&self) -> Option<Arm> { self.Session.Arm_After() }
 
 	/// Drains every pending event in ascending path order.
-	pub fn Flush(&mut self, Now:Instant) -> Vec<Event> {
-		self.Session.Flush(Now)
-	}
+	pub fn Flush(&mut self) -> Vec<Event> { self.Session.Flush() }
 
 	/// Permanently closes the session.
 	pub fn Dispose(&mut self) -> Dispose_Outcome { self.Session.Dispose() }
@@ -142,7 +131,6 @@ impl Struct {
 
 use std::{
 	path::{Path, PathBuf},
-	time::Instant,
 };
 
 use crate::{

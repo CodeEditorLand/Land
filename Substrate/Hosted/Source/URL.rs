@@ -5,7 +5,7 @@
 //! - Declares the leaves: `Build` (URL assembly from components),
 //!   `Build_Reference` (raw `scheme:[//authority]path[?query][#fragment]`),
 //!   `File` (a `file://` URL from a string), `From_Path` / `Try_From_Path`
-//!   (canonical `file://` URL from a filesystem path), `Fs_Path` (VS
+//!   (canonical `file://` URL from a filesystem path), `FS_Path` (VS
 //!   Code-compatible decoded URI payload to filesystem path with Windows
 //!   drive/case/separator handling), `Is_File` (whether text is a usable
 //!   `file:` URL), `PercentDecode` (VS Code `percentDecode` with malformed
@@ -34,7 +34,7 @@ pub mod File;
 
 pub mod From_Path;
 
-pub mod Fs_Path;
+pub mod FS_Path;
 
 pub mod Is_File;
 

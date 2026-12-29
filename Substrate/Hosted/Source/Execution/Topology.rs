@@ -217,7 +217,8 @@ impl Topology {
 		Self { Tokio:Tokio::Mountain(), Rayon:Rayon::Default() }
 	}
 
-	/// Maintain sizing: `MAINTAIN_WORKERS` for both pools, 64 MiB Rayon stack.
+	/// Maintain sizing: memory-aware `Worker` resolution with the
+	/// `MAINTAIN_WORKERS` explicit override for both pools, 64 MiB Rayon stack.
 	pub fn Maintain() -> Self {
 		let Workers = super::Environment::Maintain_Workers();
 

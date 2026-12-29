@@ -2,8 +2,8 @@
 
 /// Parse one artefact record from its key and bytes.
 ///
-/// The one parser of an artefact row: `Row::Fn` and `Row::One` both call it, so
-/// a record cannot mean two things to two readers.
+/// The one parser of an artefact row: `Row::Parse_Rows`, `Row::Fn` and
+/// `Row::One` all call it, so a record cannot mean two things to two readers.
 pub fn Parse(Key:&str, Bytes:&[u8]) -> Result<Published, String> {
 	let Text = S!(Try(std::str::from_utf8(Bytes)))?.to_string();
 
@@ -48,24 +48,29 @@ pub fn Parse(Key:&str, Bytes:&[u8]) -> Result<Published, String> {
 	})
 }
 
-/// Read every published artefact from an already-open read transaction.
+/// Parse every published artefact from its raw `(key, bytes)` rows.
 ///
 /// The full-table read of the artefact table: `Ask::Fn` and `Snapshot::Load`
 /// both call it, and every row is parsed by `Parse`.
-pub fn Fn(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
-	// An absent table and an empty table are the same answer: nothing
-	// published, which `Row::Bytes` already answers with an empty list.
-	let Row = Tabular::Storage::Row::Bytes::Fn(
-		Read,
-		Table::Structure::Record::Artefact::Const,
-	)?;
-
+pub fn Parse_Rows(
+	Row:Vec<(String, Vec<u8>)>,
+) -> Result<Vec<Published>, String> {
 	let mut Out:Vec<Published> =
 		Tabular::Storage::Row::Parse::Fn(Row, Parse)?;
 
 	Out.sort_by(|A, B| (&A.Element, &A.Kind).cmp(&(&B.Element, &B.Kind)));
 
 	Ok(Out)
+}
+
+/// Read every published artefact from an already-open read transaction.
+pub fn Fn(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
+	// An absent table and an empty table are the same answer: nothing
+	// published, which `Row::Bytes` already answers with an empty list.
+	Parse_Rows(Tabular::Storage::Row::Bytes::Fn(
+		Read,
+		Table::Structure::Record::Artefact::Const,
+	)?)
 }
 
 /// Read one published artefact by element and kind from an already-open read

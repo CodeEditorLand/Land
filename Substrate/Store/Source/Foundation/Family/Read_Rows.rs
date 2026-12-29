@@ -2,7 +2,8 @@
 
 /// Read every row of a table, decoded and sorted by key. Inside an active
 /// transaction the rows are read from that transaction (uncommitted writes are
-/// visible to hooks); outside it, from a read-only snapshot.
+/// visible to hooks); outside it, from the active read scope's snapshot or a
+/// read-only snapshot.
 pub fn Fn<T:DeserializeOwned>(
 	Store:&Path,
 
@@ -40,24 +41,26 @@ pub fn Fn<T:DeserializeOwned>(
 			Ok::<(), String>(())
 		})?;
 	} else {
-		let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
+		Snapshot::With_Read(Store, |Read| {
+			if let Ok(Table) = Read.open_table(At) {
+				for Each in S!((Table.iter()) |> Text)? {
+					let (RowKey, Bytes) = S!((Each) |> Text)?;
 
-		let Read = S!(Try(Inner.begin_read()))?;
-
-		if let Ok(Table) = Read.open_table(At) {
-			for Each in S!((Table.iter()) |> Text)? {
-				let (RowKey, Bytes) = S!((Each) |> Text)?;
-
-				Out.push({
-					let Eliminated:T = serde_json::from_slice(Bytes.value())
+					Out.push({
+						let Eliminated:T = serde_json::from_slice(
+							Bytes.value(),
+						)
 						.map_err(|Problem| {
 							format!("row `{}`: {Problem}", RowKey.value())
 						})?;
 
-					Eliminated
-				});
+						Eliminated
+					});
+				}
 			}
-		}
+
+			Ok(())
+		})?;
 	}
 
 	// Rows were written with `Key(row)` as the redb key, and redb iterates

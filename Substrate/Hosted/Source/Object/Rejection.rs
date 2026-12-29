@@ -28,7 +28,7 @@ pub enum Rejection {
 		Family:String,
 
 		/// Stable object id.
-		Id:String,
+		ID:String,
 
 		/// Owner already recorded for the object.
 		Existing_Owner:String,
@@ -43,7 +43,7 @@ pub enum Rejection {
 		Family:String,
 
 		/// Stable object id.
-		Id:String,
+		ID:String,
 
 		/// Owner already recorded for the object.
 		Existing_Owner:String,
@@ -58,7 +58,7 @@ pub enum Rejection {
 		Family:String,
 
 		/// Stable object id.
-		Id:String,
+		ID:String,
 	},
 
 	/// A malformed family/id key.
@@ -67,7 +67,7 @@ pub enum Rejection {
 		Family:String,
 
 		/// Stable object id.
-		Id:String,
+		ID:String,
 
 		/// Why the key was refused.
 		Reason:&'static str,
@@ -87,14 +87,14 @@ pub enum Rejection {
 		/// Family of the object that already owns the handle.
 		Existing_Family:String,
 
-		/// Id of the object that already owns the handle.
-		Existing_Id:String,
+		/// ID of the object that already owns the handle.
+		Existing_ID:String,
 
 		/// Family that attempted the association.
 		Attempting_Family:String,
 
-		/// Id that attempted the association.
-		Attempting_Id:String,
+		/// ID that attempted the association.
+		Attempting_ID:String,
 	},
 
 	/// Empty or malformed DOM handle text.
@@ -129,7 +129,7 @@ impl Display for Rejection {
 			Self::Duplicate {
 				Family,
 
-				Id,
+				ID,
 
 				Existing_Owner,
 
@@ -137,14 +137,14 @@ impl Display for Rejection {
 			} => {
 				write!(
 					Output,
-					"duplicate ownership registration for {Family}:{Id}: owned by {Existing_Owner}, attempted by {Attempting_Owner}"
+					"duplicate ownership registration for {Family}:{ID}: owned by {Existing_Owner}, attempted by {Attempting_Owner}"
 				)
 			},
 
 			Self::Not_Owner {
 				Family,
 
-				Id,
+				ID,
 
 				Existing_Owner,
 
@@ -152,16 +152,16 @@ impl Display for Rejection {
 			} => {
 				write!(
 					Output,
-					"ownership violation for {Family}:{Id}: owned by {Existing_Owner}, attempted by {Attempting_Owner}"
+					"ownership violation for {Family}:{ID}: owned by {Existing_Owner}, attempted by {Attempting_Owner}"
 				)
 			},
 
-			Self::Unknown { Family, Id } => {
-				write!(Output, "unregistered object {Family}:{Id}")
+			Self::Unknown { Family, ID } => {
+				write!(Output, "unregistered object {Family}:{ID}")
 			},
 
-			Self::Invalid_Key { Family, Id, Reason } => {
-				write!(Output, "invalid object key {Family}:{Id}: {Reason}")
+			Self::Invalid_Key { Family, ID, Reason } => {
+				write!(Output, "invalid object key {Family}:{ID}: {Reason}")
 			},
 
 			Self::Invalid_Owner { Owner } => {
@@ -173,15 +173,15 @@ impl Display for Rejection {
 
 				Existing_Family,
 
-				Existing_Id,
+				Existing_ID,
 
 				Attempting_Family,
 
-				Attempting_Id,
+				Attempting_ID,
 			} => {
 				write!(
 					Output,
-					"DOM handle {Handle} is already owned by {Existing_Family}:{Existing_Id}, attempted by {Attempting_Family}:{Attempting_Id}"
+					"DOM handle {Handle} is already owned by {Existing_Family}:{Existing_ID}, attempted by {Attempting_Family}:{Attempting_ID}"
 				)
 			},
 

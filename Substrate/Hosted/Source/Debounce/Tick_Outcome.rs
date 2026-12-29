@@ -6,7 +6,7 @@
 //!   generation, and every entry whose deadline was at or before `Now` was
 //!   removed and returned in ascending key order (never empty).
 //! - `Pending`: the generation matched and the tick advanced the generation,
-//!   but nothing was ready yet; the owner re-arms from `Arm_After(Now)`.
+//!   but nothing was ready yet; the owner re-arms from `Arm_After()`.
 //! - `Stale`: the generation did not match; nothing changed and the tick was
 //!   counted as stale.
 //! - `Closed`: the coalescer was disposed; nothing changed.

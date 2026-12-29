@@ -4,8 +4,9 @@
 //!
 //! - `Fn(<Store>) -> Result<Vec<Diagnostic>, String>`: for each non-empty
 //!   family compares the streamed `Family::Snapshot::Digest` with
-//!   `Family::Snapshot::Stored_Digest` from one read transaction and reports a
-//!   missing or stale digest as `Every_Family_Has_A_Digest`.
+//!   `Family::Snapshot::Stored_Digest` from the run's shared read snapshot (or
+//!   the active reducer transaction) and reports a missing or stale digest as
+//!   `Every_Family_Has_A_Digest`.
 //!
 //! ## Limits
 //!

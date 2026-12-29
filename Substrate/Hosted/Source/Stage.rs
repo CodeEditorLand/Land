@@ -692,13 +692,13 @@ mod Test {
 
 		assert_eq!(Read(), vec![Emitted.clone()]);
 
-		let Json = Render_JSON(&Emitted);
+		let JSON = Render_JSON(&Emitted);
 
-		assert!(Json.contains("\"Stage\":\"Test.Stage\""));
+		assert!(JSON.contains("\"Stage\":\"Test.Stage\""));
 
-		assert!(Json.contains("\"Cache\":\"miss\""));
+		assert!(JSON.contains("\"Cache\":\"miss\""));
 
-		assert!(Json.contains("\"Why_Rebuilt\":\"input-changed\""));
+		assert!(JSON.contains("\"Why_Rebuilt\":\"input-changed\""));
 
 		Set_Sink(None);
 

@@ -1,13 +1,9 @@
 //! # LibraryStore::Build::Check::Read_Diagnostics
 
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic::Struct>, String> {
-	let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
-
-	let Read = S!(Try(Inner.begin_read()))?;
-
 	let mut Out:Vec<Diagnostic::Struct> = Tabular::Storage::Row::Parse::Fn(
-		Tabular::Storage::Row::Bytes::Fn(
-			&Read,
+		crate::Foundation::Family::Snapshot::Rows(
+			Store,
 			Table::Structure::Fault::Diagnostic::Const,
 		)?,
 		|Key, Bytes| {

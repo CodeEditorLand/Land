@@ -3,6 +3,9 @@
 /// Write encoded rows into one table inside the active transaction, or in a
 /// transaction of its own when none is active.
 ///
+/// This is an upsert that keeps other keys; `Replace_Encoded` is the
+/// replacing counterpart that removes keys the rows no longer own.
+///
 /// A caller already inside `Family::Txn` must use this instead of
 /// `Tabular::Storage::Open::Access::Write::Fn`: redb refuses a second open of
 /// the same store even inside the process that holds it.

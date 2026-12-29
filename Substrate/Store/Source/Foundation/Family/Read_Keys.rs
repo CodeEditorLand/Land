@@ -2,7 +2,8 @@
 
 /// Every stored key of one family table in key order, without decoding any
 /// row. Transaction-aware like `Read_Rows`: inside an active transaction the
-/// keys include uncommitted writes.
+/// keys include uncommitted writes; outside it, the active read scope's
+/// snapshot or a read-only snapshot answers.
 pub fn Fn(
 	Store:&Path,
 
@@ -34,23 +35,23 @@ pub fn Fn(
 		return Ok(Out);
 	}
 
-	let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
+	Snapshot::With_Read(Store, |Read| {
+		let mut Out:Vec<String> = Vec::new();
 
-	let Read = S!(Try(Inner.begin_read()))?;
+		let Ok(Table) = Read.open_table(At) else {
+			return Ok(Out);
+		};
 
-	let Ok(Table) = Read.open_table(At) else {
-		return Ok(Out);
-	};
+		Out.reserve(S!(Try(Table.len()))? as usize);
 
-	Out.reserve(S!(Try(Table.len()))? as usize);
+		for Each in S!(Try(Table.iter()))? {
+			let (Key, _) = S!(Try(Each))?;
 
-	for Each in S!(Try(Table.iter()))? {
-		let (Key, _) = S!(Try(Each))?;
+			Out.push(Key.value().to_string());
+		}
 
-		Out.push(Key.value().to_string());
-	}
-
-	Ok(Out)
+		Ok(Out)
+	})
 }
 
 use redb::ReadableTableMetadata;

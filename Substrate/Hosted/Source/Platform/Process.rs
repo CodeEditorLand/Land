@@ -1229,16 +1229,16 @@ fn Windows_Terminate_PID(PID:u32) -> bool {
 fn Windows_Listener_PIDs(Port:u16) -> Vec<u32> {
 	let mut Rows = Vec::new();
 
-	Rows.extend(Windows_Tcp_Rows(AF_INET));
+	Rows.extend(Windows_TCP_Rows(AF_INET));
 
-	Rows.extend(Windows_Tcp_Rows(AF_INET6));
+	Rows.extend(Windows_TCP_Rows(AF_INET6));
 
 	Select_Listener_PIDs(&Rows, Port)
 }
 
 /// Reads one IPv4 or IPv6 `TCP_TABLE_OWNER_PID_LISTENER` table.
 #[cfg(windows)]
-fn Windows_Tcp_Rows(Family:u32) -> Vec<(u16, u32, u32)> {
+fn Windows_TCP_Rows(Family:u32) -> Vec<(u16, u32, u32)> {
 	let mut Size = 0u32;
 
 	// SAFETY: a null table with zero size asks for the required buffer size.

@@ -10,10 +10,16 @@
 //!   bounded admission lanes (`Lane`, `Capacity`, `Handle`, `Global`, `InLane`,
 //!   `Metrics`), the typed spawn policy (`Spawn`), the predictable best-effort
 //!   vocabulary and bounded retry helper (`BestEffort`), and the typed recovery
-//!   policy per operation class (`Recovery`).
+//!   policy per operation class (`Recovery`), and the memory-aware adaptive
+//!   worker budget (`Worker`: `Workload`, `Resources`, `Resolve`,
+//!   `Resolve_Measured`, `Resolve_Raw`, `Resolve_Environment`, `Cargo_Jobs`).
 //! - `Topology` resolves pool sizes and thread names; `Environment` is the only
 //!   execution-tuning reader and delegates to `Hosted::Environment::Read`, so
 //!   this module contains no raw `std::env` access.
+//! - `Worker` is the one sizing rule for bounded pools: adaptive defaults from
+//!   available parallelism and available memory with per-workload working-set
+//!   estimates, plus explicit overrides clamped to CPU parallelism; no pool
+//!   oversubscribes CPU or memory by default.
 //! - `Spawn::Async`, `Spawn::Try_Async`, `Spawn::Blocking`,
 //!   `Spawn::Try_Blocking`, `Spawn::Scoped`, `Spawn::Detached`, `Spawn::Owned`,
 //!   `Spawn::Cancellable`, `Spawn::Timed` and `Spawn::Submit` are the only
@@ -70,3 +76,5 @@ pub mod Runtime;
 pub mod Spawn;
 
 pub mod Topology;
+
+pub mod Worker;

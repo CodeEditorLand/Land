@@ -8,25 +8,29 @@
 //!   (100 ms, 1024 keys) build it.
 //! - `Coalescer::Struct<Key, Value>`: the single owner of pending keyed work.
 //!   One entry per key; a newer `Submit` for a pending key replaces the value
-//!   in place (latest value wins), resets its deadline to `Now + Delay` and
-//!   counts a coalesce. A new key is admitted only while fewer than `Capacity`
-//!   keys are pending; otherwise the submission is refused as `Full` and
-//!   counted (drop-newest policy, no eviction).
-//! - `Coalescer::Submit(Key, Value, Now) -> Submit_Outcome`: `Accepted`,
-//!   `Coalesced`, `Full` or `Closed`.
+//!   in place (latest value wins), resets its deadline to `Uptime() + Delay`
+//!   and counts a coalesce. A new key is admitted only while fewer than
+//!   `Capacity` keys are pending; otherwise the submission is refused as
+//!   `Full` and counted (drop-newest policy, no eviction). `New(Options)`
+//!   reads the shared `Hosted::Time::System_Clock`; `With_Clock(Options,
+//!   Clock)` injects any `Hosted::Time::Clock` (tests pass a `Manual_Clock`).
+//! - `Coalescer::Submit(Key, Value) -> Submit_Outcome`: `Accepted`,
+//!   `Coalesced`, `Full` or `Closed`; `Submit_At(Key, Value, At)` measures
+//!   from an explicit monotonic uptime reading for owners restoring
+//!   already-aged entries after an admission refusal.
 //! - `Coalescer::Get(&Key) -> Option<&Value>`: read-only view of a pending
 //!   value for an owner that merges the previous value before `Submit`.
-//! - `Coalescer::Arm_After(Now) -> Option<Arm>`: the earliest remaining delay
+//! - `Coalescer::Arm_After() -> Option<Arm>`: the earliest remaining delay
 //!   and the generation a timer must carry, or `None` when closed or empty.
-//! - `Coalescer::Tick(Generation, Now) -> Tick_Outcome`: a tick whose
+//! - `Coalescer::Tick(Generation) -> Tick_Outcome`: a tick whose
 //!   generation does not equal the current generation is rejected as `Stale`
 //!   and counted; a tick on a closed coalescer is `Closed`; a matching tick
 //!   always advances the generation (consuming the timer that fired). It then
-//!   removes every entry whose deadline is at or before `Now` and returns
-//!   `Ready { Entries }` in ascending key order, or `Pending` when nothing is
-//!   ready yet (an early or extended timer). The caller re-arms with
-//!   `Arm_After(Now)` after either accepted tick.
-//! - `Coalescer::Flush(Now) -> Vec<(Key, Value)>`: manual drain (for a forced
+//!   removes every entry whose deadline is at or before the clock's uptime and
+//!   returns `Ready { Entries }` in ascending key order, or `Pending` when
+//!   nothing is ready yet (an early or extended timer). The caller re-arms with
+//!   `Arm_After()` after either accepted tick.
+//! - `Coalescer::Flush() -> Vec<(Key, Value)>`: manual drain (for a forced
 //!   drain or shutdown) of every pending entry in ascending key order; it
 //!   advances the generation so an already-armed timer's tick is `Stale`.
 //! - `Coalescer::Dispose() -> Dispose_Outcome`: permanently closes the
@@ -45,10 +49,10 @@
 //!
 //! ## Limits
 //!
-//! - The coalescer never sleeps, spawns or awaits: the owner drives time by
-//!   passing `Now` and by handing `Arm` to `Timer`. This keeps ticks
-//!   deterministic in tests and lets an actor own the timer inside its own
-//!   lifecycle.
+//! - The coalescer never sleeps, spawns or awaits: it reads monotonic uptime
+//!   from its injected `Hosted::Time::Clock` and the owner hands `Arm` to
+//!   `Timer`. This keeps ticks deterministic with a `Manual_Clock` and lets
+//!   an actor own the timer inside its own lifecycle.
 //! - Values are replaced, never merged; an owner that needs a merge (for
 //!   example maximum change kind) folds the old value into the new one before
 //!   calling `Submit`.

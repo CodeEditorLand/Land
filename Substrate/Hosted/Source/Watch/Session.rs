@@ -2,11 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `New(Debounce::Options)`: open, empty session over the shared coalescer.
-//! - `Submit(Event, Now)`: ignored paths return `Ignored` without consuming
+//! - `New(Debounce::Options)` / `With_Clock(Debounce::Options, Clock)`: open,
+//!   empty session over the shared coalescer, over the system clock or an
+//!   injected `Hosted::Time::Clock`.
+//! - `Submit(Event)`: ignored paths return `Ignored` without consuming
 //!   capacity; otherwise delegates to the coalescer (latest kind per path,
 //!   sliding deadline, bounded capacity with drop-newest `Full`).
-//! - `Arm_After(Now)`, `Tick(Generation, Now)`, `Flush(Now)`: expose the
+//! - `Arm_After()`, `Tick(Generation)`, `Flush()`: expose the
 //!   coalescer's generation-checked timer contract as `Event` batches.
 //! - `Dispose()`: permanently closes the session and discards pending events.
 //! - `Pending`, `Generation`, `Is_Closed`, `Stats`, `Filtered`: read-only
@@ -14,10 +16,10 @@
 //!
 //! ## Limits
 //!
-//! - No clock or timer task: the caller passes `Now` and arms
-//!   `Hosted::Debounce::Timer`.
+//! - No timer task: deadlines use the injected clock's monotonic uptime and
+//!   the caller arms `Hosted::Debounce::Timer`.
 
-use std::{path::PathBuf, time::Instant};
+use std::{path::PathBuf, sync::Arc};
 
 use super::{Event, Ignore, Kind, Submit_Outcome, Tick_Outcome};
 use crate::Debounce::{
@@ -29,6 +31,7 @@ use crate::Debounce::{
 	Submit_Outcome as Coalescer_Outcome,
 	Tick_Outcome as Coalescer_Tick,
 };
+use crate::Time::{Clock, System_Clock};
 
 /// One debounced watch scope with the shared skip predicate applied.
 pub struct Session {
@@ -42,18 +45,23 @@ pub struct Session {
 impl Session {
 	/// Builds an open, empty session.
 	pub fn New(Options:Options) -> Self {
-		Self { Pending:Coalescer::New(Options), Filtered:0 }
+		Self::With_Clock(Options, Arc::new(System_Clock::New()))
 	}
 
-	/// Submits one event at `Now`.
-	pub fn Submit(&mut self, Event:Event, Now:Instant) -> Submit_Outcome {
+	/// Builds an open, empty session over an injected clock.
+	pub fn With_Clock(Options:Options, Clock:Arc<dyn Clock>) -> Self {
+		Self { Pending:Coalescer::With_Clock(Options, Clock), Filtered:0 }
+	}
+
+	/// Submits one event at the clock's uptime.
+	pub fn Submit(&mut self, Event:Event) -> Submit_Outcome {
 		if Ignore::Default(&Event.Path) {
 			self.Filtered = self.Filtered.saturating_add(1);
 
 			return Submit_Outcome::Ignored;
 		}
 
-		match self.Pending.Submit(Event.Path, Event.Kind, Now) {
+		match self.Pending.Submit(Event.Path, Event.Kind) {
 			Coalescer_Outcome::Accepted => Submit_Outcome::Accepted,
 
 			Coalescer_Outcome::Coalesced => Submit_Outcome::Coalesced,
@@ -65,14 +73,12 @@ impl Session {
 	}
 
 	/// The earliest remaining delay and its generation, or `None`.
-	pub fn Arm_After(&self, Now:Instant) -> Option<Arm> {
-		self.Pending.Arm_After(Now)
-	}
+	pub fn Arm_After(&self) -> Option<Arm> { self.Pending.Arm_After() }
 
 	/// Advances the generation and returns aged events, or `Pending`/`Stale`/
 	/// `Closed`.
-	pub fn Tick(&mut self, Generation:u64, Now:Instant) -> Tick_Outcome {
-		match self.Pending.Tick(Generation, Now) {
+	pub fn Tick(&mut self, Generation:u64) -> Tick_Outcome {
+		match self.Pending.Tick(Generation) {
 			Coalescer_Tick::Ready { Entries } => {
 				Tick_Outcome::Ready {
 					Events:Entries
@@ -91,9 +97,9 @@ impl Session {
 	}
 
 	/// Drains every pending event in ascending path order.
-	pub fn Flush(&mut self, Now:Instant) -> Vec<Event> {
+	pub fn Flush(&mut self) -> Vec<Event> {
 		self.Pending
-			.Flush(Now)
+			.Flush()
 			.into_iter()
 			.map(|(Path, Kind)| Event { Path, Kind })
 			.collect()

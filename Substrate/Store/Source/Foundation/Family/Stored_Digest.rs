@@ -1,6 +1,7 @@
 //! # LibraryStore::Foundation::Family::Stored_Digest
 
-/// The digest recorded for a family in `Metadata/<Family>/digest`, if any.
+/// The digest recorded for a family in `Metadata/<Family>/digest`, if any,
+/// from the active transaction, the active read scope or a read-only snapshot.
 pub fn Fn(Store:&Path, Name:&str) -> Result<Option<String>, String> {
 	if Active.with(|Cell| Cell.borrow().is_some()) {
 		return Active.with(|Cell| {
@@ -20,17 +21,15 @@ pub fn Fn(Store:&Path, Name:&str) -> Result<Option<String>, String> {
 		});
 	}
 
-	let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
+	Snapshot::With_Read(Store, |Read| {
+		let Meta = Compositional::Recover! {
+			Result: Read.open_table(Tabular::Storage::Table::Foundation::Identity::Metadata::Const),
 
-	let Read = S!(Try(Inner.begin_read()))?;
+			Miss: return Ok(None),
+		};
 
-	let Meta = Compositional::Recover! {
-		Result: Read.open_table(Tabular::Storage::Table::Foundation::Identity::Metadata::Const),
-
-		Miss: return Ok(None),
-	};
-
-	Of(&Meta, Name)
+		Of(&Meta, Name)
+	})
 }
 
 /// Read `Metadata/<Name>/digest` from an already-open Metadata table.

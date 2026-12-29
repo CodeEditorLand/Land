@@ -15,7 +15,9 @@
 //!   recorded when the stage produced it.
 //! - `Marker`: the typed `land.stage-cache/1` payload stored through
 //!   `Hosted::Cache::Manager`: stage id, full identity fields, output digest
-//!   and the recorded `Output` rows.
+//!   and the recorded `Output` rows. A marker must record at least one output
+//!   and its `Output_Digest` must equal `Digest_Outputs(&Outputs)`; a stage
+//!   that produced no verifiable output is never cached as a hit.
 //! - `Output_State::{Current, Missing, Changed}`: result of checking recorded
 //!   outputs. `Files_Current(&[Output])` verifies plain file outputs by
 //!   existence and SHA-256 through `Hosted::Digest::File`; stages with
@@ -23,16 +25,24 @@
 //!   (for example Maintain's declared-output digest).
 //! - `Probe(Manager, Identity, Outputs_Current) -> Probe`: `Probe::Hit(Marker)`
 //!   only when `Manager::Read` validates the full key identity, the decoded
-//!   marker repeats the identity fields and every recorded output is current.
-//!   Otherwise `Probe::Miss { Cache, Why }` with the exact reason: `Cold` (no
-//!   entry), `Input_Changed` / `Generator_Changed` / `Configuration_Changed`
-//!   (stale slot explained from the previous marker read through
-//!   `Manager::Entries`), `Output_Missing` / `Output_Changed` (key matched but
-//!   an output is absent or differs), `Uncacheable` (incomplete or invalid
-//!   identity) or `Cache_Disabled` (`Hosted::Cache::Enabled::Fn` is off).
+//!   marker repeats the identity fields, records a non-empty output list whose
+//!   `Output_Digest` equals `Digest_Outputs(&Outputs)`, and every recorded
+//!   output is current. Otherwise `Probe::Miss { Cache, Why }` with the exact
+//!   reason: `Cold` (no entry or a corrupt/undecodable payload),
+//!   `Input_Changed` / `Generator_Changed` / `Configuration_Changed` (stale
+//!   slot explained from the previous marker read through `Manager::Entries`),
+//!   `Output_Missing` / `Output_Changed` (key matched but an output is absent,
+//!   the output list is empty, or an output differs), `Unknown` (a poisoned
+//!   marker whose identity or output digest does not match the key/rows),
+//!   `Uncacheable` (incomplete or invalid identity) or `Cache_Disabled`
+//!   (`Hosted::Cache::Enabled::Fn` is off).
 //! - `Record(Manager, Identity, Marker) -> bool`: writes the marker when the
-//!   cache is enabled and the marker matches the identity; atomic through
-//!   `Manager::Write`; a cache failure never fails the stage.
+//!   cache is enabled, the marker matches the identity, records a non-empty
+//!   output list and its `Output_Digest` equals `Digest_Outputs(&Outputs)`;
+//!   atomic through `Manager::Write`; a cache failure never fails the stage.
+//! - `Digest_Outputs(&[Output]) -> String`: the one canonical digest over the
+//!   recorded output rows (`At\tDigest` lines in recorded order through
+//!   `Hosted::Stage::Digest_Parts`), recorded in `Marker.Output_Digest`.
 //! - `Manager_Of(Root) -> Manager`: the one stage-cache root
 //!   `<Root>/Target/build-reactor/stage-cache` with persistent retention and
 //!   the shared default limits.
@@ -47,6 +57,11 @@
 //!   stage body always writes its outputs write-if-changed through its own
 //!   owner; this module never writes outputs and never decides correctness
 //!   beyond the recorded key and output digests.
+//! - The marker is local advisory state: an actor that rewrites both the
+//!   recorded output rows and their digest can still claim a different output
+//!   set. Callers record the full declared output list (Maintain's
+//!   `Declared_Outputs` keeps missing outputs with an empty digest) so partial
+//!   regeneration never becomes a hit.
 //! - No timers, thresholds, process state or second cache: `Hosted::Cache`
 //!   owns storage, locks and retention; `Hosted::Stage` owns telemetry;
 //!   `Hosted::Digest` owns hashing.
@@ -63,6 +78,19 @@ pub struct Output {
 
 	/// Digest recorded for this output when the stage ran.
 	pub Digest:String,
+}
+
+/// Canonical digest of the recorded output rows: one `At\tDigest` part per
+/// output in recorded order through `Hosted::Stage::Digest_Parts`.
+pub fn Digest_Outputs(Outputs:&[Output]) -> String {
+	let Parts:Vec<String> = Outputs
+		.iter()
+		.map(|Each| format!("{}\t{}", Each.At, Each.Digest))
+		.collect();
+
+	let Refs:Vec<&str> = Parts.iter().map(String::as_str).collect();
+
+	super::Digest_Parts(&Refs)
 }
 
 /// Typed stage-cache record stored under the stage's manager slot.
@@ -92,6 +120,9 @@ pub struct Marker {
 
 impl Marker {
 	/// Build one marker for `Identity` from a successful stage run.
+	///
+	/// `Output_Digest` must equal `Digest_Outputs(&Outputs)`; `Probe` and
+	/// `Record` reject a marker whose recorded digest does not match its rows.
 	pub fn New(
 		Stage:&str,
 
@@ -289,6 +320,10 @@ pub fn Manager_Of(Root:&std::path::Path) -> crate::Cache::Manager::Manager {
 
 /// Whether every recorded plain file output exists and matches its digest.
 pub fn Files_Current(Outputs:&[Output]) -> Output_State {
+	if Outputs.is_empty() {
+		return Output_State::Missing;
+	}
+
 	let mut State = Output_State::Current;
 
 	for Each in Outputs {
@@ -313,8 +348,9 @@ pub fn Files_Current(Outputs:&[Output]) -> Output_State {
 /// Probe the shared stage cache for `Identity`.
 ///
 /// Returns `Probe::Hit` only when the full key identity matches, the decoded
-/// marker repeats the identity fields and `Outputs_Current` accepts every
-/// recorded output. Never writes and never panics.
+/// marker repeats the identity fields, records a non-empty output list whose
+/// `Output_Digest` equals `Digest_Outputs(&Outputs)`, and `Outputs_Current`
+/// accepts every recorded output. Never writes and never panics.
 pub fn Probe(
 	Manager:&crate::Cache::Manager::Manager,
 
@@ -345,6 +381,22 @@ pub fn Probe(
 	match Manager.Read::<Marker>(&Key) {
 		crate::Cache::Manager::Read::Hit(Record) => {
 			if !Record.Matches(Identity) {
+				return Probe::Miss {
+					Cache:super::Cache_Status::Miss,
+
+					Why:super::Why_Rebuilt::Unknown,
+				};
+			}
+
+			if Record.Outputs.is_empty() {
+				return Probe::Miss {
+					Cache:super::Cache_Status::Miss,
+
+					Why:super::Why_Rebuilt::Output_Missing,
+				};
+			}
+
+			if Record.Output_Digest != Digest_Outputs(&Record.Outputs) {
 				return Probe::Miss {
 					Cache:super::Cache_Status::Miss,
 
@@ -434,8 +486,8 @@ fn Previous(
 /// Record one successful stage run in the shared cache.
 ///
 /// Returns whether the marker was written; a disabled cache, an invalid
-/// identity, a mismatched marker or a storage failure is `false` and never
-/// fails the stage.
+/// identity, a mismatched marker, an empty output list, an inconsistent output
+/// digest or a storage failure is `false` and never fails the stage.
 pub fn Record(
 	Manager:&crate::Cache::Manager::Manager,
 
@@ -454,6 +506,12 @@ pub fn Record(
 	};
 
 	if !Marker.Matches(Identity) {
+		return false;
+	}
+
+	if Marker.Outputs.is_empty()
+		|| Marker.Output_Digest != Digest_Outputs(&Marker.Outputs)
+	{
 		return false;
 	}
 

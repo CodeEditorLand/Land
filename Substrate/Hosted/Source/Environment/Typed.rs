@@ -114,9 +114,37 @@ pub fn ReadLandRuntimeMaximumBlocking() -> Option<u64> {
 
 pub const MAINTAIN_WORKERS:&str = "MAINTAIN_WORKERS";
 
-/// MAINTAIN_WORKERS: Worker limit for Maintain and Rest rayon and tokio pools; zero, unset or invalid uses the machine default.
+/// MAINTAIN_WORKERS: Worker cap for Maintain and Rest rayon and tokio pools; zero, unset or invalid uses memory-aware adaptive sizing.
 pub fn ReadMaintainWorkers() -> Option<u64> {
 	Read::Integer(MAINTAIN_WORKERS)
+}
+
+pub const CARGO_BUILD_JOBS:&str = "CARGO_BUILD_JOBS";
+
+/// CARGO_BUILD_JOBS: Explicit Cargo job cap passed to build children; zero, unset or invalid uses memory-aware adaptive sizing.
+pub fn ReadCargoBuildJobs() -> Option<u64> {
+	Read::Integer(CARGO_BUILD_JOBS)
+}
+
+pub const REST_WORKERS:&str = "REST_WORKERS";
+
+/// REST_WORKERS: Worker cap for the Rest parallel compile and walk fan-out; zero, unset or invalid uses memory-aware adaptive sizing.
+pub fn ReadRestWorkers() -> Option<u64> {
+	Read::Integer(REST_WORKERS)
+}
+
+pub const LandTestJobs:&str = "LandTestJobs";
+
+/// LandTestJobs: Worker cap for the Rest test compile and extension pools; zero, unset or invalid uses memory-aware adaptive sizing.
+pub fn ReadLandTestJobs() -> Option<u64> {
+	Read::Integer(LandTestJobs)
+}
+
+pub const LAND_ASSET_WORKERS:&str = "LAND_ASSET_WORKERS";
+
+/// LAND_ASSET_WORKERS: Worker cap for the Maintain asset materialization copy lane; zero, unset or invalid uses memory-aware adaptive sizing.
+pub fn ReadLandAssetWorkers() -> Option<u64> {
+	Read::Integer(LAND_ASSET_WORKERS)
 }
 
 pub const LAND_REACTOR_LANES_INTERACTIVE_CAPACITY:&str = "LAND_REACTOR_LANES_INTERACTIVE_CAPACITY";
@@ -142,7 +170,7 @@ pub fn ReadLandReactorLanesBackgroundCapacity() -> Option<u64> {
 
 pub const LAND_DERIVER_WORKERS:&str = "LAND_DERIVER_WORKERS";
 
-/// LAND_DERIVER_WORKERS: Worker count for the derivation incremental cache.
+/// LAND_DERIVER_WORKERS: Worker cap for the derivation incremental cache; zero, unset or invalid uses memory-aware adaptive sizing.
 pub fn ReadLandDeriverWorkers() -> Option<u64> {
 	Read::Integer(LAND_DERIVER_WORKERS)
 }
@@ -696,7 +724,7 @@ pub fn ReadVSCodeNLSConfiguration() -> Option<String> {
 pub const VSCODE_EXTHOST_IPC_HOOK:&str = "VSCODE_EXTHOST_IPC_HOOK";
 
 /// VSCODE_EXTHOST_IPC_HOOK: VS Code extension host IPC hook path.
-pub fn ReadVSCodeExtHostIPCHook() -> Option<String> {
+pub fn ReadVSCodeExtensionHostIPCHook() -> Option<String> {
 	Read::String(VSCODE_EXTHOST_IPC_HOOK)
 }
 

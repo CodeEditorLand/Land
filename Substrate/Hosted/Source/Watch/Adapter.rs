@@ -2,13 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `New(Debounce::Options, Deliver)`: one session plus the callback invoked
-//!   for every ready event.
-//! - `Notify(Event, Now)`: forwards to `Session::Submit`; returns its outcome
+//! - `New(Debounce::Options, Deliver)` / `With_Clock(Debounce::Options, Clock,
+//!   Deliver)`: one session plus the callback invoked for every ready event.
+//! - `Notify(Event)`: forwards to `Session::Submit`; returns its outcome
 //!   (`Accepted`, `Coalesced`, `Ignored`, `Full`, `Closed`).
-//! - `Drain(Generation, Now)`: ticks the session and invokes `Deliver(Event)`
+//! - `Drain(Generation)`: ticks the session and invokes `Deliver(Event)`
 //!   once per ready event in ascending path order; returns the tick outcome.
-//! - `Flush(Now)`: drains every pending event through `Deliver` and returns the
+//! - `Flush()`: drains every pending event through `Deliver` and returns the
 //!   delivered count.
 //! - `Dispose()`: closes the session; later `Notify`/`Drain` are closed and the
 //!   callback is never invoked again.
@@ -20,10 +20,11 @@
 //!   not call back into the adapter. Slow callbacks exert backpressure through
 //!   the bounded session capacity (drop-newest `Full`).
 
-use std::time::Instant;
+use std::sync::Arc;
 
 use super::{Event, Session, Submit_Outcome, Tick_Outcome};
 use crate::Debounce::{Arm, Dispose_Outcome, Options};
+use crate::Time::Clock;
 
 /// Event-driven callback adapter over one `Session`.
 pub struct Adapter<Deliver>
@@ -48,20 +49,27 @@ where
 		Self { Session:Session::New(Options), Deliver, Delivered:0 }
 	}
 
+	/// Builds an adapter whose session reads an injected clock.
+	pub fn With_Clock(Options:Options, Clock:Arc<dyn Clock>, Deliver:Deliver) -> Self {
+		Self {
+			Session:Session::With_Clock(Options, Clock),
+			Deliver,
+			Delivered:0,
+		}
+	}
+
 	/// Submits one event; ignored, coalesced, full and closed outcomes pass
 	/// through unchanged.
-	pub fn Notify(&mut self, Event:Event, Now:Instant) -> Submit_Outcome {
-		self.Session.Submit(Event, Now)
+	pub fn Notify(&mut self, Event:Event) -> Submit_Outcome {
+		self.Session.Submit(Event)
 	}
 
 	/// The earliest remaining delay and its generation, or `None`.
-	pub fn Arm_After(&self, Now:Instant) -> Option<Arm> {
-		self.Session.Arm_After(Now)
-	}
+	pub fn Arm_After(&self) -> Option<Arm> { self.Session.Arm_After() }
 
 	/// Ticks the session and delivers every ready event to the callback.
-	pub fn Drain(&mut self, Generation:u64, Now:Instant) -> Tick_Outcome {
-		let Outcome = self.Session.Tick(Generation, Now);
+	pub fn Drain(&mut self, Generation:u64) -> Tick_Outcome {
+		let Outcome = self.Session.Tick(Generation);
 
 		if let Tick_Outcome::Ready { Events } = &Outcome {
 			for Each in Events {
@@ -76,8 +84,8 @@ where
 
 	/// Drains every pending event through the callback and returns how many
 	/// were delivered.
-	pub fn Flush(&mut self, Now:Instant) -> usize {
-		let Events = self.Session.Flush(Now);
+	pub fn Flush(&mut self) -> usize {
+		let Events = self.Session.Flush();
 
 		let Count = Events.len();
 

@@ -5,7 +5,7 @@
 //! - `Key`: one stable object identity across every family: a contract family
 //!   slug (`status-item`, `scm-provider`, `command`, `webview`, `terminal`,
 //!   `test`, `debug`, `language-provider`) plus the object's stable id or
-//!   handle text. `Key::Text` renders the canonical `<Family>:<Id>` key.
+//!   handle text. `Key::Text` renders the canonical `<Family>:<ID>` key.
 //! - `Owner`: the single owner string of an object (`extension:<id>`,
 //!   `stock:renderer`, `mountain:<subsystem>`, `core:<subsystem>`,
 //!   `test:<name>`). One object has exactly one owner.

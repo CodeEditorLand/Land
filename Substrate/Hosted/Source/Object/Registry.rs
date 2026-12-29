@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Registry<Value = ()>`: a thread-safe ordered ledger keyed by `Key {
-//!   Family, Id }`. Every operation recovers a poisoned lock through
+//!   Family, ID }`. Every operation recovers a poisoned lock through
 //!   `Hosted::Poison::Recover`.
 //! - `Register`: exclusive registration; an already-owned key is refused with
 //!   `Rejection::Duplicate` and increments `Duplicates_Refused`.
@@ -36,7 +36,7 @@ use std::{
 use super::{
 	Dom::{Audit as Dom_Audit, Handle_Is_Valid},
 	Entry::{Counters, Entry, Receipt},
-	Key::{Family_Is_Valid, Id_Is_Valid, Key},
+	Key::{Family_Is_Valid, ID_Is_Valid, Key},
 	Owner::Owner,
 	Rejection::Rejection,
 };
@@ -94,8 +94,8 @@ impl<Value> Registry<Value> {
 	}
 
 	/// Validates the key, returning the typed refusal on failure.
-	fn Valid_Key(Family:&str, Id:&str) -> Result<Key, Rejection> {
-		let Key = Key::New(Family, Id);
+	fn Valid_Key(Family:&str, ID:&str) -> Result<Key, Rejection> {
+		let Key = Key::New(Family, ID);
 
 		if Key.Is_Valid() {
 			return Ok(Key);
@@ -104,11 +104,11 @@ impl<Value> Registry<Value> {
 		Err(Rejection::Invalid_Key {
 			Family:Family.to_string(),
 
-			Id:Id.to_string(),
+			ID:ID.to_string(),
 
 			Reason:if !Family_Is_Valid(Family) {
 				"family must be a non-empty lowercase kebab slug"
-			} else if !Id_Is_Valid(Id) {
+			} else if !ID_Is_Valid(ID) {
 				"id must be non-empty printable text without path separators"
 			} else {
 				"invalid key"
@@ -136,13 +136,13 @@ impl<Value> Registry<Value> {
 
 		Family:&str,
 
-		Id:&str,
+		ID:&str,
 
 		Owner:Owner,
 
 		Value:Value,
 	) -> Result<Receipt, Rejection> {
-		let Key = Self::Valid_Key(Family, Id)?;
+		let Key = Self::Valid_Key(Family, ID)?;
 
 		Self::Valid_Owner(&Owner)?;
 
@@ -156,7 +156,7 @@ impl<Value> Registry<Value> {
 			return Err(Rejection::Duplicate {
 				Family:Family.to_string(),
 
-				Id:Id.to_string(),
+				ID:ID.to_string(),
 
 				Existing_Owner:Existing.Owner.As_Str().to_string(),
 
@@ -200,13 +200,13 @@ impl<Value> Registry<Value> {
 
 		Family:&str,
 
-		Id:&str,
+		ID:&str,
 
 		Owner:Owner,
 
 		Value:Value,
 	) -> Result<Receipt, Rejection> {
-		let Key = Self::Valid_Key(Family, Id)?;
+		let Key = Self::Valid_Key(Family, ID)?;
 
 		Self::Valid_Owner(&Owner)?;
 
@@ -223,7 +223,7 @@ impl<Value> Registry<Value> {
 				return Err(Rejection::Duplicate {
 					Family:Family.to_string(),
 
-					Id:Id.to_string(),
+					ID:ID.to_string(),
 
 					Existing_Owner,
 
@@ -275,13 +275,13 @@ impl<Value> Registry<Value> {
 
 		Family:&str,
 
-		Id:&str,
+		ID:&str,
 
 		Owner:&Owner,
 
 		Value:Value,
 	) -> Result<Receipt, Rejection> {
-		let Key = Self::Valid_Key(Family, Id)?;
+		let Key = Self::Valid_Key(Family, ID)?;
 
 		Self::Valid_Owner(Owner)?;
 
@@ -296,7 +296,7 @@ impl<Value> Registry<Value> {
 				return Err(Rejection::Unknown {
 					Family:Family.to_string(),
 
-					Id:Id.to_string(),
+					ID:ID.to_string(),
 				});
 			},
 		};
@@ -307,7 +307,7 @@ impl<Value> Registry<Value> {
 			return Err(Rejection::Not_Owner {
 				Family:Family.to_string(),
 
-				Id:Id.to_string(),
+				ID:ID.to_string(),
 
 				Existing_Owner,
 
@@ -335,11 +335,11 @@ impl<Value> Registry<Value> {
 
 		Family:&str,
 
-		Id:&str,
+		ID:&str,
 
 		Owner:&Owner,
 	) -> Result<Entry<Value>, Rejection> {
-		let Key = Self::Valid_Key(Family, Id)?;
+		let Key = Self::Valid_Key(Family, ID)?;
 
 		Self::Valid_Owner(Owner)?;
 
@@ -354,7 +354,7 @@ impl<Value> Registry<Value> {
 				return Err(Rejection::Not_Owner {
 					Family:Family.to_string(),
 
-					Id:Id.to_string(),
+					ID:ID.to_string(),
 
 					Existing_Owner:Existing.Owner.As_Str().to_string(),
 
@@ -366,7 +366,7 @@ impl<Value> Registry<Value> {
 				return Err(Rejection::Unknown {
 					Family:Family.to_string(),
 
-					Id:Id.to_string(),
+					ID:ID.to_string(),
 				});
 			},
 		}
@@ -378,7 +378,7 @@ impl<Value> Registry<Value> {
 				return Err(Rejection::Unknown {
 					Family:Family.to_string(),
 
-					Id:Id.to_string(),
+					ID:ID.to_string(),
 				});
 			},
 		};
@@ -450,13 +450,13 @@ impl<Value> Registry<Value> {
 
 		Family:&str,
 
-		Id:&str,
+		ID:&str,
 
 		Owner:&Owner,
 
 		Handle:&str,
 	) -> Result<(), Rejection> {
-		let Key = Self::Valid_Key(Family, Id)?;
+		let Key = Self::Valid_Key(Family, ID)?;
 
 		Self::Valid_Owner(Owner)?;
 
@@ -479,7 +479,7 @@ impl<Value> Registry<Value> {
 				return Err(Rejection::Not_Owner {
 					Family:Family.to_string(),
 
-					Id:Id.to_string(),
+					ID:ID.to_string(),
 
 					Existing_Owner:Existing.Owner.As_Str().to_string(),
 
@@ -491,7 +491,7 @@ impl<Value> Registry<Value> {
 				return Err(Rejection::Unknown {
 					Family:Family.to_string(),
 
-					Id:Id.to_string(),
+					ID:ID.to_string(),
 				});
 			},
 		}
@@ -503,11 +503,11 @@ impl<Value> Registry<Value> {
 
 					Existing_Family:Existing_Key.Family.clone(),
 
-					Existing_Id:Existing_Key.Id.clone(),
+					Existing_ID:Existing_Key.ID.clone(),
 
 					Attempting_Family:Family.to_string(),
 
-					Attempting_Id:Id.to_string(),
+					Attempting_ID:ID.to_string(),
 				});
 			}
 		}
@@ -542,11 +542,11 @@ impl<Value> Registry<Value> {
 
 		Family:&str,
 
-		Id:&str,
+		ID:&str,
 
 		Owner:&Owner,
 	) -> Result<Option<String>, Rejection> {
-		let Key = Self::Valid_Key(Family, Id)?;
+		let Key = Self::Valid_Key(Family, ID)?;
 
 		Self::Valid_Owner(Owner)?;
 
@@ -561,7 +561,7 @@ impl<Value> Registry<Value> {
 				return Err(Rejection::Not_Owner {
 					Family:Family.to_string(),
 
-					Id:Id.to_string(),
+					ID:ID.to_string(),
 
 					Existing_Owner:Existing.Owner.As_Str().to_string(),
 
@@ -573,7 +573,7 @@ impl<Value> Registry<Value> {
 				return Err(Rejection::Unknown {
 					Family:Family.to_string(),
 
-					Id:Id.to_string(),
+					ID:ID.to_string(),
 				});
 			},
 		}
@@ -591,32 +591,32 @@ impl<Value> Registry<Value> {
 	}
 
 	/// Returns the registered object under the key, if any.
-	pub fn Get(&self, Family:&str, Id:&str) -> Option<Entry<Value>>
+	pub fn Get(&self, Family:&str, ID:&str) -> Option<Entry<Value>>
 	where
 		Value: Clone, {
-		let Key = Key::New(Family, Id);
+		let Key = Key::New(Family, ID);
 
 		self.Lock().Entries.get(&Key).cloned()
 	}
 
 	/// Reports whether an object is registered under the key.
-	pub fn Contains(&self, Family:&str, Id:&str) -> bool {
-		self.Lock().Entries.contains_key(&Key::New(Family, Id))
+	pub fn Contains(&self, Family:&str, ID:&str) -> bool {
+		self.Lock().Entries.contains_key(&Key::New(Family, ID))
 	}
 
 	/// Returns the owner of the object under the key, if any.
-	pub fn Owner_Of(&self, Family:&str, Id:&str) -> Option<Owner> {
+	pub fn Owner_Of(&self, Family:&str, ID:&str) -> Option<Owner> {
 		self.Lock()
 			.Entries
-			.get(&Key::New(Family, Id))
+			.get(&Key::New(Family, ID))
 			.map(|Entry| Entry.Owner.clone())
 	}
 
 	/// Returns the DOM handle associated with the object, if any.
-	pub fn Dom_Handle_Of(&self, Family:&str, Id:&str) -> Option<String> {
+	pub fn Dom_Handle_Of(&self, Family:&str, ID:&str) -> Option<String> {
 		self.Lock()
 			.Entries
-			.get(&Key::New(Family, Id))
+			.get(&Key::New(Family, ID))
 			.and_then(|Entry| Entry.Dom_Handle.clone())
 	}
 

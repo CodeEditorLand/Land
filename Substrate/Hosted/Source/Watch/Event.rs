@@ -7,7 +7,8 @@
 //!
 //! ## Limits
 //!
-//! - Carries no timestamp or backend token; the owner passes `Now` separately.
+//! - Carries no timestamp or backend token; the coalescer reads the injected
+//!   clock uptime separately.
 
 use std::path::PathBuf;
 

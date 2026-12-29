@@ -8,6 +8,9 @@
 //!   fall back to `0` before the Unix epoch.
 //! - The associated `Wall_*_Now` functions are the single ambient wall-clock
 //!   read used by the legacy `Hosted::Time::Now_*` helpers.
+//! - `System_Time_Now()` is the single ambient `SystemTime` read for owners
+//!   that must hand a std timestamp to an external API (for example setting a
+//!   file modification time); every `Wall_*` helper delegates to it.
 //!
 //! ## Limits
 //!
@@ -28,27 +31,30 @@ impl System_Clock {
 	/// Creates a system clock whose uptime starts now.
 	pub fn New() -> Self { Self { Anchor:Instant::now() } }
 
+	/// Current host wall-clock timestamp.
+	pub fn System_Time_Now() -> SystemTime { SystemTime::now() }
+
 	/// Current wall-clock whole seconds since the Unix epoch.
 	pub fn Wall_Seconds_Now() -> u64 {
-		SystemTime::now()
+		Self::System_Time_Now()
 			.duration_since(UNIX_EPOCH)
 			.unwrap_or_default()
 			.as_secs()
 	}
 
 	/// Current wall-clock whole milliseconds since the Unix epoch.
-	pub fn Wall_Millis_Now() -> u64 { Unix_Millis::Fn(SystemTime::now()) }
+	pub fn Wall_Millis_Now() -> u64 { Unix_Millis::Fn(Self::System_Time_Now()) }
 
 	/// Current wall-clock whole microseconds since the Unix epoch.
 	pub fn Wall_Micros_Now() -> u128 {
-		SystemTime::now()
+		Self::System_Time_Now()
 			.duration_since(UNIX_EPOCH)
 			.unwrap_or_default()
 			.as_micros()
 	}
 
 	/// Current wall-clock whole nanoseconds since the Unix epoch.
-	pub fn Wall_Nanos_Now() -> u128 { Unix_Nanos::Fn(SystemTime::now()) }
+	pub fn Wall_Nanos_Now() -> u128 { Unix_Nanos::Fn(Self::System_Time_Now()) }
 
 	/// Whole wall-clock milliseconds since the Unix epoch.
 	pub fn Wall_Millis(&self) -> u64 { Self::Wall_Millis_Now() }

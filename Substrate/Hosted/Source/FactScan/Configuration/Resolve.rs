@@ -25,7 +25,7 @@ use std::path::{Path, PathBuf};
 pub fn Fn(Fallback_Directory:&Path, Version:&str) -> super::Struct {
 	let Enabled = crate::Environment::Typed::ReadLandFactCache();
 
-	let Directory = crate::Environment::Read::Os(super::Directory_Env)
+	let Directory = crate::Environment::Read::OS(super::Directory_Env)
 		.filter(|Each| !Each.is_empty())
 		.map(PathBuf::from)
 		.unwrap_or_else(|| Default_Directory(Fallback_Directory));
@@ -55,7 +55,7 @@ pub fn Fn(Fallback_Directory:&Path, Version:&str) -> super::Struct {
 
 /// The default cache directory under the configured target.
 fn Default_Directory(Fallback:&Path) -> PathBuf {
-	if let Some(Target) = crate::Environment::Read::Os("CARGO_TARGET_DIR")
+	if let Some(Target) = crate::Environment::Read::OS("CARGO_TARGET_DIR")
 		.filter(|Each| !Each.is_empty())
 	{
 		return PathBuf::from(Target).join("fact-cache");

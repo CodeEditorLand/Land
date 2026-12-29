@@ -8,8 +8,10 @@
 //!   `LAND_RUNTIME_MAX_BLOCKING` through `Hosted::Environment::Read::String`
 //!   and resolves them with `Topology::Tokio::Resolve`.
 //! - `Maintain_Workers()` reads `MAINTAIN_WORKERS` through
-//!   `Hosted::Environment::Read::String` and resolves it with
-//!   `Topology::Rayon::Resolve`.
+//!   `Hosted::Environment::Typed::ReadMaintainWorkers` and resolves it with
+//!   `Worker::Resolve_Environment(Workload::Maintain, ..)`: the override is
+//!   clamped to CPU parallelism and an unset/zero/invalid value uses the
+//!   memory-aware adaptive default.
 //! - `Lane_Capacity(Lane)` reads the lane's `LAND_REACTOR_LANES_*_CAPACITY`
 //!   override through `Hosted::Environment::Read::String`; unset, zero or
 //!   unparsable values fall back to the compiled lane default.
@@ -43,10 +45,11 @@ pub fn Runtime_Topology() -> super::Topology::Tokio {
 
 /// Resolves the Maintain worker limit from `MAINTAIN_WORKERS`.
 pub fn Maintain_Workers() -> usize {
-	let Raw = Read::String("MAINTAIN_WORKERS");
+	super::Worker::Resolve_Environment(
+		super::Worker::Workload::Maintain,
 
-	super::Topology::Rayon::Resolve(Raw.as_deref(), Available_Parallelism())
-		.Workers
+		crate::Environment::Typed::ReadMaintainWorkers(),
+	)
 }
 
 /// Resolves the configured capacity for `Lane`.

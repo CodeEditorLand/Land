@@ -1,4 +1,4 @@
-//! # Hosted::URL::Fs_Path: VS Code-compatible decoded URI to filesystem path
+//! # Hosted::URL::FS_Path: VS Code-compatible decoded URI to filesystem path
 //!
 //! ## Contract
 //!

@@ -1,7 +1,8 @@
 //! # LibraryStore::Foundation::Family::Has_Row
 
 /// Whether one row exists in a table by key: a direct lookup, not a full read.
-/// Transaction-aware like `Read_Rows`.
+/// Transaction-aware like `Read_Rows`; outside a transaction the active read
+/// scope's snapshot or a read-only snapshot answers.
 pub fn Fn(
 	Store:&Path,
 
@@ -29,15 +30,13 @@ pub fn Fn(
 		return Ok(false);
 	}
 
-	let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
+	Snapshot::With_Read(Store, |Read| {
+		let Ok(Table) = Read.open_table(At) else {
+			return Ok(false);
+		};
 
-	let Read = S!(Try(Inner.begin_read()))?;
-
-	let Ok(Table) = Read.open_table(At) else {
-		return Ok(false);
-	};
-
-	Ok(S!((Table.get(Key)) |> Text)?.is_some())
+		Ok(S!((Table.get(Key)) |> Text)?.is_some())
+	})
 }
 
 use super::*;

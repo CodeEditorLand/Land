@@ -31,10 +31,15 @@
 //!   Object with retained handle, Unix process-group termination), verified
 //!   stale-owner sweep (image, command-line and creation-time match; never a
 //!   blind port kill), named lease registry and panic/exit release hooks.
+//! - `Memory::Available_Bytes()`: one host available-physical-memory snapshot
+//!   (Windows `GlobalMemoryStatusEx`, Unix `sysconf(_SC_AVPHYS_PAGES)`), or
+//!   `None` when the platform cannot answer. Sizing policy belongs to
+//!   `Hosted::Execution::Worker`, not here.
 //!
 //! ## Limits
 //!
-//! - No runtime OS probing: every value is fixed by the build target.
+//! - Target identity is fixed by the build target; `Process` and `Memory` are
+//!   the only runtime OS probes and return safe fallbacks when the OS refuses.
 //! - Product naming schemes (update asset names, Node triples, VS Code target
 //!   platforms) stay with their owners and derive from these constants.
 //! - The runtime compatibility helpers are synchronous and filesystem-local;
@@ -66,3 +71,5 @@ pub mod Release_Directory;
 pub mod Resolve_Alias;
 
 pub mod Process;
+
+pub mod Memory;

@@ -35,8 +35,9 @@ pub fn Fn(Store:&std::path::Path) -> Result<crate::Flow::Round::Type, String> {
 	// the fixed point could never be reached.
 	let Families = crate::Foundation::Family::All::Fn();
 
-	// One read-only open and one read transaction serve every family's digest
-	// and row count, instead of reopening the store and rescanning per family.
+	// One snapshot serves every family's digest and row count, instead of
+	// reopening the store and rescanning per family; inside an active
+	// transaction the snapshot joins that transaction.
 	let Snapshot = match Store.is_file() {
 		true => Some(crate::Foundation::Family::Snapshot::Fn(Store)?),
 

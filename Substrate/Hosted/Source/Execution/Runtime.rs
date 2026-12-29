@@ -9,6 +9,9 @@
 //! - `Shared()` lazily builds one process-wide multi-thread runtime from
 //!   `Topology::Shared()` and returns the same reference afterwards; `Handle()`
 //!   clones its handle and `Block_On(Future)` drives a future on it.
+//! - `Block_On_Owned(Runtime, Future)` drives a future on a caller-owned
+//!   runtime; it is the one entry point owners use instead of calling
+//!   `Runtime::block_on` directly.
 //! - `Current_Thread()` builds a current-thread runtime with every driver
 //!   enabled for an owner that needs a private synchronous executor.
 //! - `Current()` returns the current Tokio handle when one exists;
@@ -93,6 +96,15 @@ pub fn Available() -> bool { Current().is_some() }
 /// Drives `Future` to completion on the shared runtime.
 pub fn Block_On<F:std::future::Future>(Future:F) -> F::Output {
 	Shared().block_on(Future)
+}
+
+/// Drives `Future` to completion on a caller-owned runtime.
+pub fn Block_On_Owned<F:std::future::Future>(
+	Runtime:&tokio::runtime::Runtime,
+
+	Future:F,
+) -> F::Output {
+	Runtime.block_on(Future)
 }
 
 use std::sync::OnceLock;

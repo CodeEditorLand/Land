@@ -11,6 +11,10 @@
 #
 # Do not set `rustc-wrapper` here: sccache's server can wedge and leave cargo
 # at 0% CPU with sleeping wrappers.
+#
+# Profile settings live in the workspace manifest (`Cargo.toml`) only; this
+# file keeps the per-package dev wildcard that Element hot-crate tables merge
+# against.
 
 include = [
 	{ path = "../.config/land/generated/aliases.toml", optional = true },
@@ -19,15 +23,15 @@ include = [
 [build]
 target-dir = "Target"
 rustdocflags = ["-Zunstable-options", "--enable-index-page"]
+# One bounded Cargo job for the single build child; a lane with headroom
+# overrides it per shell with CARGO_BUILD_JOBS / --jobs.
 jobs = 1
 
 [env]
-# Incremental compilation is off everywhere: it writes per-crate state that
-# sccache cannot cache and makes every dev compile non-cacheable. A full
-# rebuild of a changed crate is cheaper than keeping the state.
-CARGO_INCREMENTAL = "0"
 # Common / Mountain: pin the macOS deployment target for C dependencies.
 MACOSX_DEPLOYMENT_TARGET = { value = "10.13", force = true }
+# Bounded worker default for the Maintain and Rest rayon/tokio pools; the
+# shell overrides it when a lane has more headroom.
 MAINTAIN_WORKERS = "2"
 # Mountain: Miri needs OS-call isolation disabled so Tauri's
 # `_NSGetExecutablePath` / `std::env::current_exe()` calls succeed.
@@ -51,27 +55,19 @@ vcs = "git"
 [unstable]
 rustdoc-scrape-examples = true
 
-[profile.dev]
-incremental = false
-split-debuginfo = "unpacked"
-debug = 0
-strip = "debuginfo"
-panic = "abort"
-
 # Dev dependencies: dev-default optimisation (0) and no incremental state.
 # Full `opt-level = 3` on all 600+ dependency crates made a cold dev build cost
-# as much as a release build, and `incremental` made every dependency
-# non-cacheable in sccache. Each Element names its hot crates at
+# as much as a release build, and per-crate incremental state for third-party
+# dependencies is the disk blow-up. Each Element names its hot crates at
 # `opt-level = 3` below; everything else stays at this fast default.
 [profile.dev.package."*"]
 opt-level = 0
 incremental = false
-
 # `[profile.release]` lives only in the workspace manifest (`Cargo.toml`).
 # Cargo lets config profile settings override the manifest, so repeating the
-# table here silently won: this file's `lto = true` overrode the manifest's
-# documented `lto = false` (disabled after the rustc 1.102 nightly ICE in
-# `rustc_codegen_llvm::back::lto::thin_lto`). One owner for the release
+# table here silently won: an earlier `lto = true` in this file overrode the
+# manifest's documented `lto = false` (disabled after the rustc 1.102 nightly
+# ICE in `rustc_codegen_llvm::back::lto::thin_lto`). One owner for the release
 # profile: the manifest. Do not re-add `[profile.release]` here.
 
 [target.wasm32-wasi]
@@ -102,4 +98,7 @@ rustflags = [
 # MSVC's `link.exe`. Name `rust-lld` instead: rustc finds it in the toolchain
 # sysroot, so it never depends on PATH order or which VS toolchain is active.
 [target.x86_64-pc-windows-msvc]
+linker = "rust-lld"
+
+[target.aarch64-pc-windows-msvc]
 linker = "rust-lld"

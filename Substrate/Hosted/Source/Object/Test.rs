@@ -22,13 +22,13 @@ fn Register_Refuses_Duplicate_And_Counts() {
 	match Second {
 		Err(Rejection::Duplicate {
 			Family,
-			Id,
+			ID,
 			Existing_Owner,
 			Attempting_Owner,
 		}) => {
 			assert_eq!(Family, "status-item");
 
-			assert_eq!(Id, "entry-1");
+			assert_eq!(ID, "entry-1");
 
 			assert_eq!(Existing_Owner, "extension:one");
 
@@ -189,19 +189,19 @@ fn Dom_Association_Is_Unique_And_Audit_Reports_Orphans_Missing_Duplicates() {
 		Err(Rejection::Dom_Conflict {
 			Handle,
 			Existing_Family,
-			Existing_Id,
+			Existing_ID,
 			Attempting_Family,
-			Attempting_Id,
+			Attempting_ID,
 		}) => {
 			assert_eq!(Handle, "scm0");
 
 			assert_eq!(Existing_Family, "scm-provider");
 
-			assert_eq!(Existing_Id, "0");
+			assert_eq!(Existing_ID, "0");
 
 			assert_eq!(Attempting_Family, "scm-provider");
 
-			assert_eq!(Attempting_Id, "1");
+			assert_eq!(Attempting_ID, "1");
 		},
 
 		Other => panic!("expected DOM conflict, got {Other:?}"),

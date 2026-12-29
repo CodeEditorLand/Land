@@ -9,13 +9,11 @@ pub(super) fn Fn(Store:&Path) -> Result<Type, String> {
 		)
 	));
 
-	let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
-
-	let Read = S!(Try(Inner.begin_read()))?;
+	let Scope = crate::Foundation::Family::Snapshot::Read_Scope::Enter(Store)?;
 
 	let Services:Vec<Service::Type> = Tabular::Storage::Row::Parse::Fn(
-		Tabular::Storage::Row::Bytes::Fn(
-			&Read,
+		crate::Foundation::Family::Snapshot::Rows(
+			Store,
 			Table::Contract::Service::Service::Const,
 		)?,
 		|Key, Bytes| {
@@ -24,8 +22,8 @@ pub(super) fn Fn(Store:&Path) -> Result<Type, String> {
 	)?;
 
 	let Claims:Vec<Claim::Type> = Tabular::Storage::Row::Parse::Fn(
-		Tabular::Storage::Row::Bytes::Fn(
-			&Read,
+		crate::Foundation::Family::Snapshot::Rows(
+			Store,
 			Table::Structure::Record::Claim::Const,
 		)?,
 		|Key, Bytes| {
@@ -34,7 +32,20 @@ pub(super) fn Fn(Store:&Path) -> Result<Type, String> {
 		},
 	)?;
 
-	Ok(Type { Artefacts:Ask::Row::Fn(&Read)?, Claims, Services })
+	let Loaded = Type {
+		Artefacts:Ask::Row::Parse_Rows(
+			crate::Foundation::Family::Snapshot::Rows(
+				Store,
+				Table::Structure::Record::Artefact::Const,
+			)?,
+		)?,
+		Claims,
+		Services,
+	};
+
+	drop(Scope);
+
+	Ok(Loaded)
 }
 
 use super::*;

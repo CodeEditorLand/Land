@@ -11,6 +11,8 @@
 //! - An identical row rewrite MUST write no row and keep the canonical table
 //!   digest, while a changed row is inserted, a stale row is removed and the
 //!   commitlog write set still records the full logical replacement.
+//! - `Write_Diagnostics` MUST replace only changed or removed diagnostic rows;
+//!   an unchanged rewrite MUST write zero rows.
 //! - `Family::Snapshot` MUST answer the same digest, count, keys and stored
 //!   digest as the table reads, while `Count_Rows`, `Read_Keys` and `Read_Row`
 //!   read without decoding the whole table.
@@ -56,3 +58,6 @@ pub mod rewriting_rows_writes_only_changed_rows;
 
 #[path = "Commitlog/snapshot_matches_table_reads.rs"]
 pub mod snapshot_matches_table_reads;
+
+#[path = "Commitlog/diagnostics_rewrite_writes_only_changed_rows.rs"]
+pub mod diagnostics_rewrite_writes_only_changed_rows;

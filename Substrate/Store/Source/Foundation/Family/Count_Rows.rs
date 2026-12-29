@@ -2,7 +2,8 @@
 
 /// Number of rows in one family table from redb's stored row count, without
 /// decoding a row. Transaction-aware like `Read_Rows`: inside an active
-/// transaction the count includes uncommitted writes.
+/// transaction the count includes uncommitted writes; outside it, the active
+/// read scope's snapshot or a read-only snapshot answers.
 pub fn Fn(
 	Store:&Path,
 
@@ -22,15 +23,13 @@ pub fn Fn(
 		});
 	}
 
-	let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
+	Snapshot::With_Read(Store, |Read| {
+		let Ok(Table) = Read.open_table(At) else {
+			return Ok(0);
+		};
 
-	let Read = S!(Try(Inner.begin_read()))?;
-
-	let Ok(Table) = Read.open_table(At) else {
-		return Ok(0);
-	};
-
-	Ok(S!(Try(Table.len()))? as usize)
+		Ok(S!(Try(Table.len()))? as usize)
+	})
 }
 
 use redb::ReadableTableMetadata;

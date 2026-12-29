@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `String(<Name>) -> Option<String>`, `Os(<Name>) -> Option<OsString>` and
+//! - `String(<Name>) -> Option<String>`, `OS(<Name>) -> Option<OsString>` and
 //!   `Vars() -> Vec<(String, String)>` are the only raw `std::env::var`/
 //!   `std::env::var_os`/`std::env::vars` calls in first-party Rust; every typed
 //!   accessor in `Environment::Typed` delegates here.
@@ -18,7 +18,7 @@
 //! ## Limits
 //!
 //! - `String` uses `std::env::var`, so a non-Unicode value reads as `None`; use
-//!   `Os` for path values that may be non-Unicode.
+//!   `OS` for path values that may be non-Unicode.
 //! - `Enum` matches case-sensitively; callers that accept variants fold case
 //!   before calling or keep their own parsing.
 
@@ -27,7 +27,7 @@
 pub fn String(Name:&str) -> Option<String> { std::env::var(Name).ok() }
 
 /// The raw OS value of one environment variable, or `None` when unset.
-pub fn Os(Name:&str) -> Option<std::ffi::OsString> { std::env::var_os(Name) }
+pub fn OS(Name:&str) -> Option<std::ffi::OsString> { std::env::var_os(Name) }
 
 /// Every process environment entry as name/value pairs.
 pub fn Vars() -> Vec<(String, String)> { std::env::vars().collect() }

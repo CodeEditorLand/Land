@@ -235,6 +235,59 @@ fn Write_Read_Hit_Miss_Stale_And_Corruption() {
 }
 
 #[test]
+fn Interrupted_Write_Keeps_Old_Entry_And_Corrupt_Target_Never_Hits() {
+	let Root = Root_Of("interrupted-write");
+
+	let mut Limits = Unbounded_Limits();
+
+	Limits.Temp_Grace = Duration::ZERO;
+
+	let Manager = Manager::New(&Root, Policy::Persistent().With_Limits(Limits));
+
+	let Key = Key_Of("entry", "producer", "source");
+
+	let Value = Sample_Of("old", 1);
+
+	Manager.Write(&Key, &Value).expect("write old");
+
+	let Path = Entry_Path(&Root, &Key);
+
+	let Parent = Path.parent().expect("parent").to_path_buf();
+
+	let Temp = Parent.join(format!("{Temp_Prefix}interrupted.tmp"));
+
+	fs::write(&Temp, b"{\"partial\":").expect("write temp sibling");
+
+	// A temp sibling from an interrupted write never replaces or hides the old
+	// published entry.
+	assert_eq!(Manager.Read::<Sample>(&Key), Read::Hit(Value));
+
+	// An interrupted overwrite that left truncated bytes at the target is
+	// corrupt, never a hit.
+	fs::write(&Path, b"{\"Schema\":\"land.cache-entry/1\"").expect("truncate entry");
+
+	assert_eq!(Manager.Read::<Sample>(&Key), Read::Corrupt);
+
+	// A fresh write replaces the corrupt target atomically; collection sweeps
+	// the stale temp sibling and keeps the healed entry.
+	Manager.Write(&Key, &Sample_Of("new", 2)).expect("write new");
+
+	assert_eq!(Manager.Read::<Sample>(&Key), Read::Hit(Sample_Of("new", 2)));
+
+	let After = Manager.Collect();
+
+	assert_eq!(After.Temps_Removed, 1);
+
+	assert_eq!(After.Corrupt_Removed, 0);
+
+	assert!(!Temp.exists());
+
+	assert_eq!(Manager.Read::<Sample>(&Key), Read::Hit(Sample_Of("new", 2)));
+
+	Scratch::Clean::Fn(&Root);
+}
+
+#[test]
 fn Eviction_Respects_Count_Bytes_And_Age() {
 	let Root = Root_Of("eviction");
 

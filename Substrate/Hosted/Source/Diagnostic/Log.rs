@@ -552,15 +552,15 @@ mod Test {
 
 		assert_eq!(Captured[0], Record);
 
-		let Json = super::super::Render_JSON(&Record);
+		let JSON = super::super::Render_JSON(&Record);
 
-		assert!(Json.contains("\"severity\":\"warn\""));
+		assert!(JSON.contains("\"severity\":\"warn\""));
 
 		assert!(
-			Json.contains("\"code\":\"mountain.sky-emit.delivery-failed\"")
+			JSON.contains("\"code\":\"mountain.sky-emit.delivery-failed\"")
 		);
 
-		assert!(Json.contains("\"fields\":{\"bytes\":\"42\",\"channel\":\"sky://statusbar/update\",\"error\":\"closed\"}"));
+		assert!(JSON.contains("\"fields\":{\"bytes\":\"42\",\"channel\":\"sky://statusbar/update\",\"error\":\"closed\"}"));
 
 		let Text = super::super::Render_Text(&Record);
 

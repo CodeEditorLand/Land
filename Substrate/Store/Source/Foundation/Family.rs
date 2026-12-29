@@ -12,11 +12,19 @@
 //!   differ, remove keys the write no longer owns and leave unchanged rows
 //!   untouched, while keeping the canonical digest, projection metadata and
 //!   commitlog write set identical to a full replace.
+//! - `Family::Replace_Encoded::Fn` MUST replace one table's encoded rows inside
+//!   the active transaction, touching only changed rows and removing keys the
+//!   rows no longer own.
 //! - A descriptor's `Count` and `IDs` MUST read redb's stored row count and
 //!   stored keys without decoding any row; `Eval` MUST look one key up
 //!   directly instead of scanning the table.
 //! - `Family::Snapshot::Fn` MUST open the store once and serve many family
-//!   digest, count, key and stored-digest lookups from one read transaction.
+//!   digest, count, key and stored-digest lookups from one read transaction;
+//!   inside an active write transaction or read scope it MUST join that
+//!   transaction/scope instead of opening the store again.
+//! - `Family::Snapshot::Read_Scope::Enter` MUST own one shared read snapshot
+//!   for every family read primitive while it is alive, so one check run opens
+//!   the store read-only once.
 //! - `Family::Set_Digest::Fn` MUST seal a row set as SHA-256 over sorted
 //!   `ID|Digest` lines.
 //! - A row failing validation MUST be refused at write and reported by
@@ -43,6 +51,9 @@ thread_local! {
 	> = const { RefCell::new(Vec::new()) };
 
 	static Pending_Writes:RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+
+	static Read_Active:RefCell<Option<Snapshot::Type>> =
+		const { RefCell::new(None) };
 }
 
 #[path = "Family/Record_Commitlog.rs"]
@@ -101,6 +112,9 @@ pub mod Txn_Write;
 
 #[path = "Family/Write_Encoded.rs"]
 pub mod Write_Encoded;
+
+#[path = "Family/Replace_Encoded.rs"]
+pub mod Replace_Encoded;
 
 #[path = "Family/Select.rs"]
 pub mod Select;

@@ -3,7 +3,8 @@
 /// The canonical digest of one family's stored table (empty when the family
 /// has no rows or no such family exists), streamed in key order without
 /// materializing the rows. Inside an active transaction the digest reads that
-/// transaction's rows (including uncommitted writes), matching `Read_Rows`.
+/// transaction's rows (including uncommitted writes); outside it, the active
+/// read scope's snapshot or a read-only snapshot answers, matching `Read_Rows`.
 pub fn Fn(Store:&Path, Name:&str) -> Result<String, String> {
 	let Families = All::Fn();
 
@@ -26,17 +27,15 @@ pub fn Fn(Store:&Path, Name:&str) -> Result<String, String> {
 		});
 	}
 
-	let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
+	Snapshot::With_Read(Store, |Read| {
+		let Table = Compositional::Recover! {
+			Result: Read.open_table(One.Table),
 
-	let Read = S!(Try(Inner.begin_read()))?;
+			Miss: return Ok(String::new()),
+		};
 
-	let Table = Compositional::Recover! {
-		Result: Read.open_table(One.Table),
-
-		Miss: return Ok(String::new()),
-	};
-
-	From_Table(&Table)
+		From_Table(&Table)
+	})
 }
 
 /// The canonical digest of an already-open family table, streamed in the

@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Snapshot::Load` MUST open redb once and load `Service`, `Claim`, and
-//!   `Artefact` into one value.
+//! - `Snapshot::Load` MUST open redb once (or join the active read scope /
+//!   write transaction) and load `Service`, `Claim`, and `Artefact` into one
+//!   value.
 //! - `Emit_Load` MUST open redb once and load the emitter tables (`Rail`,
 //!   `Subscription`, `Selection`, `Capability`, `Composition`, `Route`) into
 //!   one value.

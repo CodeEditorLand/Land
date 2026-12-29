@@ -15,7 +15,7 @@
 //!     `./c/win/path` -> `/./c/win/path`;
 //!   - the Windows drive-letter case is preserved in the URI path
 //!     (`C:/win/path` -> `/C:/win/path`); lowercasing happens only in
-//!     `Fs_Path`.
+//!     `FS_Path`.
 //! - `MUST` never panic and always return a path starting with `/`.
 //!
 //! ## Limits

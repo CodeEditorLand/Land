@@ -1,6 +1,7 @@
 //! # LibraryStore::Foundation::Family::Write_Active
 
-/// The table-writing half of `Write_Rows`, inside the active transaction.
+/// The table-writing half of `Write_Rows` and `Replace_Encoded`, inside the
+/// active transaction.
 ///
 /// `Encoded` and `Owners` are computed before the transaction opens so the
 /// single-writer lock is held only for the row writes themselves. A replacing
@@ -29,15 +30,16 @@ pub(super) fn Fn(
 
 		// A replacing write knows its canonical digest from the encoded rows
 		// before it touches the table.
-		let Incoming_Digest = if !Append && Owners.is_none() {
-			let mut Sorted = Encoded.to_vec();
+		let Incoming_Digest =
+			if Projection.is_some() && !Append && Owners.is_none() {
+				let mut Sorted = Encoded.to_vec();
 
-			Sorted.sort_by(|A, B| A.0.cmp(&B.0));
+				Sorted.sort_by(|A, B| A.0.cmp(&B.0));
 
-			Some(Digest_Rows::Fn(Sorted))
-		} else {
-			None
-		};
+				Some(Digest_Rows::Fn(Sorted))
+			} else {
+				None
+			};
 
 		// An unchanged row set needs no table scan, lookup or write: the stored
 		// digest and projection metadata are the proof that the table already

@@ -2,18 +2,24 @@
 //!
 //! ## Contract
 //!
-//! - `New(Options)`: an open, empty coalescer at generation `0`.
-//! - `Submit(Key, Value, Now) -> Submit_Outcome`: inserts a new key (deadline
-//!   `Now + Delay`) while under capacity, or replaces an existing key's value
-//!   and deadline (latest value wins, counted coalesced). Refuses a new key at
-//!   capacity as `Full` and anything after dispose as `Closed`.
-//! - `Arm_After(Now) -> Option<Arm>`: earliest remaining delay and the
+//! - `New(Options)`: an open, empty coalescer at generation `0` over a fresh
+//!   `Hosted::Time::System_Clock`; `With_Clock(Options, Clock)` is the same
+//!   over an injected `Hosted::Time::Clock` (tests pass `Arc<Manual_Clock>`).
+//! - `Submit(Key, Value) -> Submit_Outcome`: inserts a new key (deadline
+//!   `Uptime() + Delay`) while under capacity, or replaces an existing key's
+//!   value and deadline (latest value wins, counted coalesced). Refuses a new
+//!   key at capacity as `Full` and anything after dispose as `Closed`.
+//! - `Submit_At(Key, Value, At) -> Submit_Outcome`: the same insertion
+//!   measured from an explicit monotonic uptime reading; owners that restore
+//!   already-aged entries after an admission refusal pass `Uptime()` (or
+//!   `Uptime() - Delay` for an entry that is due now).
+//! - `Arm_After() -> Option<Arm>`: earliest remaining delay and the
 //!   generation to carry, or `None` when empty or closed.
-//! - `Tick(Generation, Now) -> Tick_Outcome`: rejects a generation mismatch as
+//! - `Tick(Generation) -> Tick_Outcome`: rejects a generation mismatch as
 //!   `Stale`; on a match advances the generation and returns every entry with
-//!   `Deadline <= Now` as `Ready` in ascending key order, or `Pending` when
-//!   none is ready. `Closed` after dispose.
-//! - `Flush(Now) -> Vec<(Key, Value)>`: drains every pending entry in ascending
+//!   `Deadline <= Uptime()` as `Ready` in ascending key order, or `Pending`
+//!   when none is ready. `Closed` after dispose.
+//! - `Flush() -> Vec<(Key, Value)>`: drains every pending entry in ascending
 //!   key order and advances the generation so older ticks are stale; empty when
 //!   closed or already empty.
 //! - `Dispose() -> Dispose_Outcome`: closes permanently, advances the
@@ -21,18 +27,22 @@
 //! - `Get(&Key) -> Option<&Value>`: read-only view of a pending value so an
 //!   owner that merges values (for example maximum change kind) can fold the
 //!   previous value into the next `Submit` without a second pending map.
-//! - `Stats()`, `Pending()`, `Generation()`, `Is_Closed()`: read-only views.
+//! - `Stats()`, `Pending()`, `Generation()`, `Is_Closed()`, `Uptime()`,
+//!   `Clock()`: read-only views.
 //!
 //! ## Limits
 //!
-//! - No clock and no timer task: the caller passes `Now` and owns the timer.
+//! - No timer task: the caller owns `Hosted::Debounce::Timer`. Deadlines are
+//!   monotonic `Clock::Uptime()` readings from the injected clock, so a
+//!   wall-clock jump never moves them.
 //! - Values are replaced, not merged; keys are ordered (`Ord`), not hashed.
-//! - All counters saturate; deadlines that overflow `Instant` fall back to
+//! - All counters saturate; deadlines that overflow `Duration` fall back to
 //!   `Now` (ready immediately).
 
 use std::{
 	collections::BTreeMap,
-	time::{Duration, Instant},
+	sync::Arc,
+	time::Duration,
 };
 
 use super::{
@@ -43,14 +53,15 @@ use super::{
 	Submit_Outcome,
 	Tick_Outcome,
 };
+use crate::Time::{Clock, System_Clock};
 
 /// One pending key: latest value, its sliding deadline and coalesce count.
 struct Entry<Value> {
 	/// Latest submitted value.
 	Value:Value,
 
-	/// When this entry becomes ready.
-	Deadline:Instant,
+	/// When this entry becomes ready, as a monotonic clock uptime reading.
+	Deadline:Duration,
 
 	/// How many later submissions replaced this entry's value.
 	Superseded:u64,
@@ -60,6 +71,9 @@ struct Entry<Value> {
 pub struct Coalescer<Key, Value> {
 	/// Delay and capacity.
 	Options:Options,
+
+	/// Injected monotonic and wall clock.
+	Clock:Arc<dyn Clock>,
 
 	/// Pending entries in ascending key order.
 	Entries:BTreeMap<Key, Entry<Value>>,
@@ -80,8 +94,15 @@ where
 {
 	/// Creates an open, empty coalescer.
 	pub fn New(Options:Options) -> Self {
+		Self::With_Clock(Options, Arc::new(System_Clock::New()))
+	}
+
+	/// Creates an open, empty coalescer over an injected clock.
+	pub fn With_Clock(Options:Options, Clock:Arc<dyn Clock>) -> Self {
 		Self {
 			Options,
+
+			Clock,
 
 			Entries:BTreeMap::new(),
 
@@ -93,15 +114,20 @@ where
 		}
 	}
 
-	/// Submits the latest value for `Key` observed at `Now`.
-	pub fn Submit(
+	/// Submits the latest value for `Key` observed at the clock's uptime.
+	pub fn Submit(&mut self, Key:Key, Value:Value) -> Submit_Outcome {
+		self.Submit_At(Key, Value, self.Clock.Uptime())
+	}
+
+	/// Submits the latest value for `Key` measured from an explicit uptime.
+	pub fn Submit_At(
 		&mut self,
 
 		Key:Key,
 
 		Value:Value,
 
-		Now:Instant,
+		Now:Duration,
 	) -> Submit_Outcome {
 		if self.Closed {
 			self.Counters.Rejected_Closed =
@@ -147,28 +173,24 @@ where
 	}
 
 	/// The earliest remaining delay and generation to arm, if any.
-	pub fn Arm_After(&self, Now:Instant) -> Option<Arm> {
+	pub fn Arm_After(&self) -> Option<Arm> {
 		if self.Closed {
 			return None;
 		}
+
+		let Now = self.Clock.Uptime();
 
 		let Earliest =
 			self.Entries.values().map(|Entry| Entry.Deadline).min()?;
 
 		Some(Arm {
-			Delay:Earliest.saturating_duration_since(Now),
+			Delay:Earliest.saturating_sub(Now),
 			Generation:self.Generation,
 		})
 	}
 
-	/// Handles one timer tick carrying `Generation` observed at `Now`.
-	pub fn Tick(
-		&mut self,
-
-		Generation:u64,
-
-		Now:Instant,
-	) -> Tick_Outcome<Key, Value> {
+	/// Handles one timer tick carrying `Generation` at the clock's uptime.
+	pub fn Tick(&mut self, Generation:u64) -> Tick_Outcome<Key, Value> {
 		if self.Closed {
 			return Tick_Outcome::Closed;
 		}
@@ -181,6 +203,8 @@ where
 
 			return Tick_Outcome::Stale;
 		}
+
+		let Now = self.Clock.Uptime();
 
 		self.Counters.Ticks = self.Counters.Ticks.saturating_add(1);
 
@@ -224,7 +248,7 @@ where
 
 	/// Drains every pending entry in ascending key order and invalidates
 	/// timers.
-	pub fn Flush(&mut self, _Now:Instant) -> Vec<(Key, Value)> {
+	pub fn Flush(&mut self) -> Vec<(Key, Value)> {
 		if self.Closed {
 			return Vec::new();
 		}
@@ -288,6 +312,12 @@ where
 
 	/// Whether `Dispose` has closed this coalescer.
 	pub fn Is_Closed(&self) -> bool { self.Closed }
+
+	/// Current monotonic uptime reading of the injected clock.
+	pub fn Uptime(&self) -> Duration { self.Clock.Uptime() }
+
+	/// The injected clock shared with this coalescer's owners.
+	pub fn Clock(&self) -> Arc<dyn Clock> { Arc::clone(&self.Clock) }
 
 	/// Mirrors the owned state into the snapshot gauges.
 	fn Sync_Gauges(&mut self) {

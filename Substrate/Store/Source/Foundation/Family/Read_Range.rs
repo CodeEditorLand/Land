@@ -2,7 +2,8 @@
 
 /// Read the rows of one table whose key lies in the inclusive range
 /// `Start..=End`, from the active transaction when there is one else from a
-/// read-only snapshot. The caller sorts or filters as needed.
+/// read scope's snapshot or a read-only snapshot. The caller sorts or filters
+/// as needed.
 pub fn Fn<T:DeserializeOwned>(
 	Store:&Path,
 
@@ -44,26 +45,28 @@ pub fn Fn<T:DeserializeOwned>(
 			Ok::<(), String>(())
 		})?;
 	} else {
-		let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
+		Snapshot::With_Read(Store, |Read| {
+			if let Ok(Table) = Read.open_table(At) {
+				for Each in S!((Table
+					.range(Start..=End)) |> Text)?
+				{
+					let (RowKey, Bytes) = S!((Each) |> Text)?;
 
-		let Read = S!(Try(Inner.begin_read()))?;
-
-		if let Ok(Table) = Read.open_table(At) {
-			for Each in S!((Table
-				.range(Start..=End)) |> Text)?
-			{
-				let (RowKey, Bytes) = S!((Each) |> Text)?;
-
-				Out.push({
-					let Eliminated:T = serde_json::from_slice(Bytes.value())
+					Out.push({
+						let Eliminated:T = serde_json::from_slice(
+							Bytes.value(),
+						)
 						.map_err(|Problem| {
 							format!("row `{}`: {Problem}", RowKey.value())
 						})?;
 
-					Eliminated
-				});
+						Eliminated
+					});
+				}
 			}
-		}
+
+			Ok(())
+		})?;
 	}
 
 	Ok(Out)

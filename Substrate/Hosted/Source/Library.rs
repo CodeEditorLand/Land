@@ -131,7 +131,7 @@
 //!   `Starts_Ignore_ASCII_Case`, `Ends_Ignore_ASCII_Case`, `Flag`, `Truthy`).
 //! - `URL` owns canonical URL and query-string assembly, VS Code-compatible
 //!   percent encode/decode and file-path conversion (leaves `Build`,
-//!   `Build_Reference`, `File`, `From_Path`, `Fs_Path`, `Is_File`,
+//!   `Build_Reference`, `File`, `From_Path`, `FS_Path`, `Is_File`,
 //!   `PercentDecode`, `PercentEncode`, `QueryEncode`, `Scheme`,
 //!   `Split_File_Path`, `To_Path`, `Try_From_Path`).
 //! - `Line` owns line-oriented output (`Join`, `End`, `Block`).
@@ -183,7 +183,8 @@
 //!   policy is read from one place. `Platform::Process` owns child process
 //!   leases (Windows kill-on-close Job Objects, Unix process groups),
 //!   cross-platform tree termination, verified stale-owner sweeps and the
-//!   panic/exit release hook.
+//!   panic/exit release hook; `Platform::Memory` owns the one available-physical
+//!   memory snapshot (`Available_Bytes`) that `Execution::Worker` sizes pools from.
 //! - `Time` owns wall-clock epoch readings (`Now_Seconds`, `Now_Millis`,
 //!   `Now_Micros`, `Now_Nanos`, `Unix_Millis`, `Unix_Nanos`) with one pre-epoch
 //!   fallback, injectable clocks (`Clock`, `System_Clock`, `Manual_Clock`), the

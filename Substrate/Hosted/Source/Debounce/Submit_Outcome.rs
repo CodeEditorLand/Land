@@ -12,7 +12,7 @@
 //! ## Limits
 //!
 //! - The outcome carries no key, deadline or generation: owners re-arm from
-//!   `Arm_After(Now)` after any accepted or coalesced submission.
+//!   `Arm_After()` after any accepted or coalesced submission.
 
 /// Result of one `Coalescer::Submit`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

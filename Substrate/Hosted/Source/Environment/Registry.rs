@@ -340,11 +340,55 @@ pub fn Rows() -> &'static [Row] {
 				| ""
 				| Runtime
 				| []
-				| "Worker limit for Maintain and Rest rayon and tokio pools; zero, unset or invalid uses the machine default."
+				| "Worker cap for Maintain and Rest rayon and tokio pools; zero, unset or invalid uses memory-aware adaptive sizing."
 				| [
 					"Substrate/Hosted/Source/Execution/Environment.rs",
-					"Element/Maintain/Configuration/Source/Runtime/Pool/Capacity/Limit.rs"
+					"Element/Maintain/Configuration/Source/Runtime/Pool/Capacity/Workers.rs"
 				]
+		),
+		row!(
+			"CARGO_BUILD_JOBS"
+				| ReadCargoBuildJobs
+				| "Cargo"
+				| Integer
+				| ""
+				| Build
+				| []
+				| "Explicit Cargo job cap passed to build children; zero, unset or invalid uses memory-aware adaptive sizing."
+				| ["Substrate/Hosted/Source/Execution/Worker.rs"]
+		),
+		row!(
+			"REST_WORKERS"
+				| ReadRestWorkers
+				| "Rest"
+				| Integer
+				| ""
+				| Build
+				| []
+				| "Worker cap for the Rest parallel compile and walk fan-out; zero, unset or invalid uses memory-aware adaptive sizing."
+				| ["Element/Rest/Configuration/Source/CLI/Path/Parallel/Workers.rs"]
+		),
+		row!(
+			"LandTestJobs"
+				| ReadLandTestJobs
+				| "Rest"
+				| Integer
+				| ""
+				| Test
+				| []
+				| "Worker cap for the Rest test compile and extension pools; zero, unset or invalid uses memory-aware adaptive sizing."
+				| ["Element/Rest/Configuration/Source/Test/Build/Jobs.rs"]
+		),
+		row!(
+			"LAND_ASSET_WORKERS"
+				| ReadLandAssetWorkers
+				| "Maintain"
+				| Integer
+				| ""
+				| Build
+				| []
+				| "Worker cap for the Maintain asset materialization copy lane; zero, unset or invalid uses memory-aware adaptive sizing."
+				| ["Element/Maintain/Configuration/Source/Build/Transaction/Mountain/Tauri/Asset_Proactor.rs"]
 		),
 		row!(
 			"LAND_REACTOR_LANES_INTERACTIVE_CAPACITY"
@@ -387,7 +431,7 @@ pub fn Rows() -> &'static [Row] {
 				| ""
 				| Build
 				| []
-				| "Worker count for the derivation incremental cache."
+				| "Worker cap for the derivation incremental cache; zero, unset or invalid uses memory-aware adaptive sizing."
 				| ["Substrate/Hosted/Source/Derivation/Incremental.rs"]
 		),
 		row!(
@@ -1361,7 +1405,7 @@ pub fn Rows() -> &'static [Row] {
 		),
 		row!(
 			"VSCODE_EXTHOST_IPC_HOOK"
-				| ReadVSCodeExtHostIPCHook
+				| ReadVSCodeExtensionHostIPCHook
 				| "Cocoon"
 				| String
 				| ""
