@@ -19,7 +19,7 @@ include = [
 [build]
 target-dir = "Target"
 rustdocflags = ["-Zunstable-options", "--enable-index-page"]
-jobs = 1
+jobs = 8
 
 [env]
 # Incremental compilation is off everywhere: it writes per-crate state that

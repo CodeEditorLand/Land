@@ -12,9 +12,33 @@ pub(in crate::TypeScript::Validate) fn Fn(
 
 	let Sys:&'static Capture = Box::leak(Box::new(Capture::New(CWD, FS)));
 
-	let Context = tsrs_core::context::Context::default();
+	// tsrs's worker-pool installs use Rayon's cross-pool wait: on a Maintain
+	// Rayon worker that wait lets the worker steal another Maintain job while
+	// this guard is held, and that job can re-enter this function and
+	// deadlock on COMPILER_LOCK. Run the compiler on a plain scoped thread so
+	// the caller blocks in join and tsrs's installs stay on its own pools.
+	let Status = std::thread::scope(|Scope| {
+		let Thread_Arguments = Arguments.clone();
 
-	let Outcome = execute::command_line(&Context, Sys, Arguments);
+		let Spawned = std::thread::Builder::new()
+			.stack_size(64 * 1024 * 1024)
+			.spawn_scoped(Scope, move || {
+				let Context = tsrs_core::context::Context::default();
+
+				execute::command_line(&Context, Sys, Thread_Arguments).status
+					as i32
+			});
+
+		match Spawned {
+			Ok(Handle) => Handle.join().unwrap_or(-1),
+
+			Err(_) => {
+				let Context = tsrs_core::context::Context::default();
+
+				execute::command_line(&Context, Sys, Arguments).status as i32
+			},
+		}
+	});
 
 	let mut Report = Report {
 		Diagnostics:match Sys.Diagnostics.lock() {
@@ -29,7 +53,7 @@ pub(in crate::TypeScript::Validate) fn Fn(
 			Err(_) => String::new(),
 		},
 
-		Status:Outcome.status as i32,
+		Status,
 
 		..Report::default()
 	};
