@@ -31,7 +31,7 @@ impl super::Struct {
 				}
 			}),
 
-			Start:Instant::now(),
+			Start:Hosted::Time::System_Clock::Instant_Now(),
 		}
 	}
 }

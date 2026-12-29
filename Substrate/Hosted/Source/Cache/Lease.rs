@@ -7,7 +7,9 @@
 //!   that removes the file on drop. `None` when the lease directory cannot be
 //!   created or written.
 //! - `Active(Root, Slot, Ttl) -> bool`: true while any `<Slot>.*.lease` file is
-//!   younger than `Ttl`. A zero `Ttl` expires every lease immediately.
+//!   younger than `Ttl` (wall-clock age from
+//!   `Hosted::Time::System_Clock::System_Time_Now()`). A zero `Ttl` expires
+//!   every lease immediately.
 //! - `Sweep(Root, Ttl) -> u64`: removes lease files at least `Ttl` old and
 //!   returns the number removed.
 //! - `Count(Root) -> u64`: number of lease files currently present.
@@ -25,7 +27,7 @@
 use std::{
 	path::{Path, PathBuf},
 	sync::atomic::{AtomicU64, Ordering},
-	time::{Duration, SystemTime},
+	time::Duration,
 };
 
 static NEXT:AtomicU64 = AtomicU64::new(0);
@@ -130,7 +132,7 @@ fn Expired(At:&Path, Ttl:Duration) -> bool {
 		return true;
 	};
 
-	match SystemTime::now().duration_since(Modified) {
+	match crate::Time::System_Clock::System_Time_Now().duration_since(Modified) {
 		Ok(Age) => Age >= Ttl,
 
 		Err(_) => false,

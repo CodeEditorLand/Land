@@ -10,7 +10,7 @@ use std::{
 	io::Write,
 	path::{Path, PathBuf},
 	sync::{Arc, Mutex},
-	time::{Duration, Instant},
+	time::Duration,
 };
 
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;

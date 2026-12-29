@@ -100,8 +100,10 @@ pub(super) async fn run<T, E, F, Fut, P>(
 
 	// A huge timeout must never panic on clock overflow; an unrepresentable
 	// deadline is effectively no deadline.
-	let deadline =
-		timeout.and_then(|duration| Instant::now().checked_add(duration));
+	let deadline = timeout.and_then(|duration| {
+		Instant::from_std(Hosted::Time::System_Clock::Instant_Now())
+			.checked_add(duration)
+	});
 
 	let max_attempts = policy.max_attempts().max(1);
 

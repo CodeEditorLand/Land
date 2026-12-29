@@ -23,14 +23,14 @@
 //! - The override is a location, not an identity: stage identities exclude
 //!   cache location variables from `Configuration_Digest`.
 
-use std::path::{Path, PathBuf};
-
 /// The shared cache base directory for the checkout that owns `Root`.
 pub fn Root(Root:&Path) -> PathBuf {
 	let Workspace = crate::File::Workspace_Root::Fn(Root)
 		.unwrap_or_else(|| Root.to_path_buf());
 
 	let Shared = Main_Workspace(&Workspace).unwrap_or_else(|| Workspace.clone());
+
+	let Shared = crate::File::Canonical::Fn(&Shared);
 
 	match crate::Environment::Typed::ReadLandSharedCache() {
 		Some(Explicit) if !Explicit.trim().is_empty() => {
@@ -53,7 +53,7 @@ fn Join(Base:&Path, Value:&str) -> PathBuf {
 fn Main_Workspace(Workspace:&Path) -> Option<PathBuf> {
 	let Dot_Git = Workspace.join(".git");
 
-	let Meta = std::fs::symlink_metadata(&Dot_Git).ok()?;
+	let Meta = std::fs::metadata(&Dot_Git).ok()?;
 
 	if Meta.is_dir() {
 		return Some(Workspace.to_path_buf());
@@ -97,3 +97,5 @@ fn Main_Workspace(Workspace:&Path) -> Option<PathBuf> {
 		None
 	}
 }
+
+use std::path::{Path, PathBuf};

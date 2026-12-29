@@ -4,7 +4,9 @@
 //!
 //! - `Fn(Dir, Prefix, Grace) -> u64`: removes files directly inside `Dir` whose
 //!   names start with `Prefix` and whose modification age is at least `Grace`;
-//!   returns the number removed. An unreadable directory removes nothing.
+//!   returns the number removed. The modification age is measured against
+//!   `Hosted::Time::System_Clock::System_Time_Now()`. An unreadable directory
+//!   removes nothing.
 //!
 //! ## Limits
 //!
@@ -41,7 +43,11 @@ fn Older_Than(At:&Path, Grace:Duration) -> bool {
 	std::fs::metadata(At)
 		.ok()
 		.and_then(|Meta| Meta.modified().ok())
-		.and_then(|Time| Time.elapsed().ok())
+		.and_then(|Time| {
+			crate::Time::System_Clock::System_Time_Now()
+				.duration_since(Time)
+				.ok()
+		})
 		.map(|Age| Age >= Grace)
 		.unwrap_or(false)
 }

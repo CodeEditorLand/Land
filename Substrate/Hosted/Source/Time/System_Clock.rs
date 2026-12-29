@@ -11,6 +11,9 @@
 //! - `System_Time_Now()` is the single ambient `SystemTime` read for owners
 //!   that must hand a std timestamp to an external API (for example setting a
 //!   file modification time); every `Wall_*` helper delegates to it.
+//! - `Instant_Now()` is the single ambient monotonic `Instant` read for owners
+//!   that must hand a std `Instant` to an external trait or cache API; prefer
+//!   `New()`/`Uptime()` or an injected `Clock` for elapsed measurements.
 //!
 //! ## Limits
 //!
@@ -29,10 +32,15 @@ pub struct System_Clock {
 
 impl System_Clock {
 	/// Creates a system clock whose uptime starts now.
-	pub fn New() -> Self { Self { Anchor:Instant::now() } }
+	pub fn New() -> Self { Self { Anchor:Self::Instant_Now() } }
 
 	/// Current host wall-clock timestamp.
 	pub fn System_Time_Now() -> SystemTime { SystemTime::now() }
+
+	/// Current monotonic host instant for owners that must hand a std
+	/// `Instant` to an external trait or cache API; prefer `New()`/`Uptime()`
+	/// or an injected `Clock` for elapsed measurements.
+	pub fn Instant_Now() -> Instant { Instant::now() }
 
 	/// Current wall-clock whole seconds since the Unix epoch.
 	pub fn Wall_Seconds_Now() -> u64 {

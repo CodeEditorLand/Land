@@ -36,10 +36,12 @@
 //!   marker whose identity or output digest does not match the key/rows),
 //!   `Uncacheable` (incomplete or invalid identity) or `Cache_Disabled`
 //!   (`Hosted::Cache::Enabled::Fn` is off).
-//! - `Record(Manager, Identity, Marker) -> bool`: writes the marker when the
+//! - `Record(Manager, Root, Identity, Marker) -> bool`: validates that the
 //!   cache is enabled, the marker matches the identity, records a non-empty
-//!   output list and its `Output_Digest` equals `Digest_Outputs(&Outputs)`;
-//!   atomic through `Manager::Write`; a cache failure never fails the stage.
+//!   output list and its `Output_Digest` equals `Digest_Outputs(&Outputs)`,
+//!   stores verified content-addressed objects for plain-file outputs with
+//!   canonical digests, writes the marker atomically through `Manager::Write`
+//!   and runs `Collect` best effort; a cache failure never fails the stage.
 //! - `Digest_Outputs(&[Output]) -> String`: the one canonical digest over the
 //!   recorded output rows (`At\tDigest` lines in recorded order through
 //!   `Hosted::Stage::Digest_Parts`), recorded in `Marker.Output_Digest`.
@@ -66,17 +68,16 @@
 //!   re-checks `Outputs_Current`; a restored current output set is a `Hit`, a
 //!   missing or corrupt object stays a miss. Never records; write paths only.
 //! - `Files_Current_At(Root, &[Output]) -> Output_State`: plain-file checker
-//!   resolving recorded paths against `Root` (relative joined to `Root`, legacy
-//!   absolute paths used as-is).
-//! - `Record(Manager, Root, Identity, Marker) -> bool`: validates the marker as
-//!   before, stores verified objects for plain-file outputs with canonical
-//!   digests, writes the marker atomically and runs `Collect` best effort.
+//!   resolving recorded paths against `Root` (relative joined to `Root`; a
+//!   legacy absolute path inside `Root` resolves, one outside `Root` is
+//!   `Missing`).
 //! - `Collect(Manager, Keep: Option<&Key>) -> Snapshot`: `Manager::Collect_Keeping`
 //!   or `Manager::Collect`, then evicts the oldest unleased entries while
 //!   referenced object bytes exceed `Limits.Max_Bytes` through guarded
 //!   `Manager::Evict`, then removes canonical object files no remaining marker
-//!   references once they are older than `Limits.Temp_Grace`; leased entries
-//!   and their objects are never removed and non-canonical names are untouched.
+//!   references and stale atomic-write temp files once they are older than
+//!   `Limits.Temp_Grace`; leased entries and their objects are never removed
+//!   and other non-canonical names are untouched.
 //! - `Probe::Cache`, `Probe::Why`, `Probe::Is_Hit`, `Probe::Marker`: read the
 //!   decision for `Hosted::Stage::Detail`.
 //!
@@ -86,13 +87,33 @@
 //!   the previous marker, so the cache does not grow per input key.
 //! - Advisory only: a corrupt, undecodable or foreign payload is a miss. A
 //!   stage body always writes its outputs write-if-changed through its own
-//!   owner; this module never writes outputs and never decides correctness
+//!   owner; `Restore`/`Probe_Restore` only rewrite recorded plain-file outputs
+//!   from verified content-addressed objects through
+//!   `Hosted::File::WriteChangedBytes`, and read-only check paths keep `Probe`
+//!   so they never mutate the tree. This module never decides correctness
 //!   beyond the recorded key and output digests.
 //! - The marker is local advisory state: an actor that rewrites both the
 //!   recorded output rows and their digest can still claim a different output
 //!   set. Callers record the full declared output list (Maintain's
 //!   `Declared_Outputs` keeps missing outputs with an empty digest) so partial
 //!   regeneration never becomes a hit.
+//! - The cache root is shared across worktrees and agents of one checkout
+//!   through `Hosted::Cache::Shared::Root` (main checkout for linked
+//!   worktrees, `LAND_SHARED_CACHE` override); `Maintain Clean Cache` on the
+//!   main checkout removes `Target/build-reactor`, including this root and its
+//!   objects.
+//! - Only plain-file outputs recorded as root-relative paths (or legacy
+//!   absolute paths inside `Root`) are stored as objects and restored; section
+//!   (`#`) and directory outputs stay local-verified and rebuild when another
+//!   worktree lacks them. A legacy absolute output path outside `Root` is
+//!   `Missing` in `Files_Current_At`, so a shared marker never hits on files
+//!   that exist only in another worktree.
+//! - Object storage, restore and collection are best effort: a missing or
+//!   corrupt object is a miss, `Record` atomically heals a corrupt object from
+//!   the current output, and `Collect` only removes canonical objects no
+//!   remaining marker references once older than `Limits.Temp_Grace`; leased
+//!   entries and their objects are never evicted. Slot leases are advisory
+//!   with the manager policy `Lease_Ttl`; an abandoned lease expires.
 //! - No timers, thresholds, process state or second cache: `Hosted::Cache`
 //!   owns storage, locks and retention; `Hosted::Stage` owns telemetry;
 //!   `Hosted::Digest` owns hashing.
@@ -367,8 +388,9 @@ pub fn Object_Path(
 /// Store `Bytes` as the content-addressed object `Digest` when absent.
 ///
 /// Refuses a non-canonical digest, bytes that do not hash to `Digest`, or a
-/// failed atomic write; an already-present object is accepted without a
-/// rewrite because the name is its verified content address.
+/// failed atomic write; an already-present object whose bytes still hash to
+/// `Digest` is accepted without a rewrite, while a corrupt object is replaced
+/// atomically with the verified bytes.
 pub fn Store_Object(
 	Manager:&crate::Cache::Manager::Manager,
 
@@ -384,8 +406,10 @@ pub fn Store_Object(
 		return false;
 	}
 
-	if At.is_file() {
-		return true;
+	if let Ok(Existing) = std::fs::read(&At) {
+		if crate::Digest::Bytes::Fn(&Existing) == Digest {
+			return true;
+		}
 	}
 
 	crate::File::WriteAtomicBytes::Fn(&At, Bytes).is_ok()
@@ -516,7 +540,12 @@ pub fn Files_Current(Outputs:&[Output]) -> Output_State {
 }
 
 /// Whether every recorded plain file output exists and matches its digest
-/// when relative paths resolve against `Root` (legacy absolute paths as-is).
+/// when relative paths resolve against `Root`.
+///
+/// A legacy absolute path inside `Root` resolves to that file; an absolute
+/// path outside `Root` (for example a marker recorded by another worktree
+/// before outputs became root-relative) is `Missing`, so a shared marker can
+/// never hit on files that exist only in a different worktree.
 pub fn Files_Current_At(
 	Root:&std::path::Path,
 
@@ -532,7 +561,11 @@ pub fn Files_Current_At(
 		let Given = std::path::Path::new(&Each.At);
 
 		let At = match Given.is_absolute() {
-			true => Given.to_path_buf(),
+			true => match Given.strip_prefix(Root) {
+				Ok(Relative) => Root.join(Relative),
+
+				Err(_) => return Output_State::Missing,
+			},
 
 			false => Root.join(Given),
 		};
@@ -778,10 +811,10 @@ pub fn Probe_Restore(
 /// Runs the manager's guarded collection (keeping `Keep` when given), then
 /// evicts the oldest unleased entries while referenced object bytes exceed
 /// `Limits.Max_Bytes` through guarded `Manager::Evict`, then removes canonical
-/// object files no remaining marker references once they are older than
-/// `Limits.Temp_Grace`. Leased entries and their objects are never removed;
-/// non-canonical names are untouched. Best effort: lock contention or
-/// filesystem failures leave the cache intact.
+/// object files no remaining marker references and stale atomic-write temp
+/// files once they are older than `Limits.Temp_Grace`. Leased entries and
+/// their objects are never removed; other non-canonical names are untouched.
+/// Best effort: lock contention or filesystem failures leave the cache intact.
 pub fn Collect(
 	Manager:&crate::Cache::Manager::Manager,
 
@@ -877,9 +910,13 @@ pub fn Collect(
 				continue;
 			};
 
-			if !crate::Digest::Is_Canonical::Fn(Digest)
-				|| Referenced.contains(Digest)
-			{
+			let Stale_Temp = crate::File::WriteAtomicBytes::Is_Temp(Digest);
+
+			if !Stale_Temp && !crate::Digest::Is_Canonical::Fn(Digest) {
+				continue;
+			}
+
+			if !Stale_Temp && Referenced.contains(Digest) {
 				continue;
 			}
 

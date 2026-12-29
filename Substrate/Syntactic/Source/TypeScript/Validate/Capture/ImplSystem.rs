@@ -43,9 +43,12 @@ impl System for super::Struct {
 		tsrs_contentmapper::spawn_process(Command, Dir, Stderr)
 	}
 
-	fn now(&self) -> Instant { Instant::now() }
+	fn now(&self) -> Instant { Hosted::Time::System_Clock::Instant_Now() }
 
-	fn since_start(&self) -> Duration { self.Start.elapsed() }
+	fn since_start(&self) -> Duration {
+		Hosted::Time::System_Clock::Instant_Now()
+			.saturating_duration_since(self.Start)
+	}
 
 	fn diagnostic_sink(
 		&self,

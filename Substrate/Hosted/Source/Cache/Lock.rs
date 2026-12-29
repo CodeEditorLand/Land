@@ -5,8 +5,9 @@
 //! - `Lock::Acquire(Dir, Lock_File, Wait, Stale) -> Option<Lock>`: creates
 //!   `Dir` if needed, creates `Dir/Lock_File` with `create_new`, writes a
 //!   process/sequence token and returns the guard. On contention it steals a
-//!   lock older than `Stale`, waits up to `Wait` in 20 ms steps, and returns
-//!   `None` on contention, timeout or unwritable cache directory.
+//!   lock older than `Stale`, waits up to `Wait` in 20 ms steps measured on a
+//!   local `Hosted::Time::System_Clock` uptime, and returns `None` on
+//!   contention, timeout or unwritable cache directory.
 //! - `Drop`: removes the lock file only while it still carries this
 //!   acquisition's token, so a lock stolen after the stale threshold is never
 //!   removed by its original owner.
@@ -18,7 +19,7 @@
 use std::{
 	path::{Path, PathBuf},
 	sync::atomic::{AtomicU64, Ordering},
-	time::{Duration, Instant},
+	time::Duration,
 };
 
 static NEXT:AtomicU64 = AtomicU64::new(0);
@@ -46,7 +47,9 @@ impl Lock {
 
 		let At = Dir.join(Lock_File);
 
-		let Deadline = Instant::now() + Wait;
+		let Clock = crate::Time::System_Clock::New();
+
+		let Deadline = Clock.Uptime() + Wait;
 
 		loop {
 			match std::fs::OpenOptions::new()
@@ -76,7 +79,11 @@ impl Lock {
 					if std::fs::metadata(&At)
 						.ok()
 						.and_then(|Meta| Meta.modified().ok())
-						.and_then(|Time| Time.elapsed().ok())
+						.and_then(|Time| {
+							crate::Time::System_Clock::System_Time_Now()
+								.duration_since(Time)
+								.ok()
+						})
 						.map(|Age| Age >= Stale)
 						.unwrap_or(false)
 					{
@@ -85,7 +92,7 @@ impl Lock {
 						continue;
 					}
 
-					if Instant::now() >= Deadline {
+					if Clock.Uptime() >= Deadline {
 						return None;
 					}
 

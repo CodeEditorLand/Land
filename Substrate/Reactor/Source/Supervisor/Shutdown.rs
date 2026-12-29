@@ -36,7 +36,10 @@ where
 			return false;
 		}
 
-		let deadline = tokio::time::Instant::now().checked_add(timeout);
+		let deadline = tokio::time::Instant::from_std(
+			Hosted::Time::System_Clock::Instant_Now(),
+		)
+		.checked_add(timeout);
 
 		loop {
 			if self.tasks.is_empty() {

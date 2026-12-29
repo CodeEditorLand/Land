@@ -35,6 +35,19 @@
 //! - `Digest_Outputs_IsOrderSensitiveAndMatchesRecordedMarker`: the canonical
 //!   output digest is deterministic, order-sensitive and matches
 //!   `Hosted::Stage::Digest_Parts` over the recorded `At` and `Digest` rows.
+//! - `SharedRootResolvesWorktreesAndOverride`: a linked git worktree
+//!   (`.git` pointer + `commondir`) resolves the same shared cache base as the
+//!   main workspace, a plain checkout resolves its own workspace, and
+//!   `LAND_SHARED_CACHE` overrides the base absolutely or relative to the
+//!   shared workspace.
+//! - `RecordStoresObjectsAndProbeRestoreRepairsAnotherWorktreeRoot`: `Record`
+//!   stores verified content-addressed objects; a second worktree root with a
+//!   missing output misses on `Probe` and is repaired to a `Hit` by
+//!   `Probe_Restore`; a corrupt object never restores, and re-recording heals
+//!   it; `Store_Object` refuses non-canonical digests and mismatched bytes.
+//! - `CollectRemovesOrphanObjectsAndRespectsLeases`: a leased entry refuses
+//!   eviction and keeps its object referenced through `Collect`; after the
+//!   lease drops, over-cap collection evicts the entry and its orphan object.
 //! - `MUST` use temporary directories only; tests serialize environment
 //!   mutation through one guard and restore every value.
 
@@ -893,6 +906,249 @@ fn Digest_Outputs_IsOrderSensitiveAndMatchesRecordedMarker() {
 	);
 }
 
+#[test]
+fn SharedRootResolvesWorktreesAndOverride() {
+	let _Serial = Serial_Guard();
+
+	let Base = Temporary("shared-root");
+
+	let Main = Base.join("Main");
+
+	let Linked = Base.join("Linked");
+
+	std::fs::create_dir_all(Main.join(".git").join("worktrees").join("wt"))
+		.expect("main git directory");
+
+	std::fs::create_dir_all(&Linked).expect("linked worktree directory");
+
+	std::fs::write(
+		Main.join("Cargo.toml"),
+		"[workspace]\nmembers = []\n",
+	)
+	.expect("main manifest");
+
+	std::fs::write(
+		Linked.join("Cargo.toml"),
+		"[workspace]\nmembers = []\n",
+	)
+	.expect("linked manifest");
+
+	std::fs::write(Main.join(".git/worktrees/wt/commondir"), "../..\n")
+		.expect("commondir");
+
+	std::fs::write(
+		Linked.join(".git"),
+		format!("gitdir: {}\n", Main.join(".git/worktrees/wt").display()),
+	)
+	.expect("gitdir pointer");
+
+	let Main = Hosted::File::Canonical::Fn(&Main);
+
+	let Expected = Main.join("Target").join("build-reactor");
+
+	assert_eq!(Hosted::Cache::Shared::Root(&Linked), Expected);
+
+	assert_eq!(Hosted::Cache::Shared::Root(&Main), Expected);
+
+	assert_eq!(
+		Hosted::Stage::Cache::Manager_Of(&Main).Root(),
+		Hosted::Stage::Cache::Manager_Of(&Linked).Root()
+	);
+
+	let Saved = std::env::var_os("LAND_SHARED_CACHE");
+
+	let _Restore = Environment_Restore { Name:"LAND_SHARED_CACHE", Saved };
+
+	let Override = Base.join("shared-override");
+
+	// SAFETY: every test in this binary holds Serial_Guard and the RAII guard
+	// restores the exact previous value before the next test can run.
+	unsafe {
+		std::env::set_var("LAND_SHARED_CACHE", &Override);
+	}
+
+	assert_eq!(Hosted::Cache::Shared::Root(&Linked), Override);
+
+	unsafe {
+		std::env::set_var("LAND_SHARED_CACHE", "relative-cache");
+	}
+
+	assert_eq!(Hosted::Cache::Shared::Root(&Linked), Main.join("relative-cache"));
+
+	drop(_Restore);
+
+	let _ = std::fs::remove_dir_all(&Base);
+}
+
+#[test]
+fn RecordStoresObjectsAndProbeRestoreRepairsAnotherWorktreeRoot() {
+	let _Serial = Serial_Guard();
+
+	let Base = Temporary("restore");
+
+	let Workspace = Base.join("Workspace");
+
+	let First_Root = Workspace.join("First");
+
+	let Second_Root = Workspace.join("Second");
+
+	std::fs::create_dir_all(&First_Root).expect("first root");
+
+	std::fs::create_dir_all(&Second_Root).expect("second root");
+
+	std::fs::write(
+		Workspace.join("Cargo.toml"),
+		"[workspace]\nmembers = []\n",
+	)
+	.expect("workspace manifest");
+
+	let At = "Element/Common/Generated.ts";
+
+	let Content = b"export const Generated: number = 1;\n";
+
+	let First_Output = First_Root.join(At);
+
+	std::fs::create_dir_all(First_Output.parent().expect("output parent"))
+		.expect("output directory");
+
+	std::fs::write(&First_Output, Content).expect("write output");
+
+	let Digest = Hosted::Digest::Bytes::Fn(Content);
+
+	let Manager = Hosted::Stage::Cache::Manager_Of(&First_Root);
+
+	let Other = Hosted::Stage::Cache::Manager_Of(&Second_Root);
+
+	assert_eq!(Manager.Root(), Other.Root());
+
+	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
+
+	let Outputs = vec![Output { At:At.to_string(), Digest:Digest.clone() }];
+
+	let Marker = Marker_Of(&Identity, Outputs);
+
+	assert!(Record(&Manager, &First_Root, &Identity, &Marker));
+
+	assert_eq!(Read_Object(&Manager, &Digest).as_deref(), Some(Content.as_slice()));
+
+	assert!(Manager.Root().join(Objects_Directory).join(&Digest).is_file());
+
+	let Second_Output = Second_Root.join(At);
+
+	assert_eq!(Files_Current_At(&Second_Root, &Marker.Outputs), Output_State::Missing);
+
+	let Missing = Probe(&Other, &Identity, |Outputs| {
+		Files_Current_At(&Second_Root, Outputs)
+	});
+
+	assert_eq!(Missing.Why(), Why_Rebuilt::Output_Missing);
+
+	let Restored = Probe_Restore(&Other, &Second_Root, &Identity, |Outputs| {
+		Files_Current_At(&Second_Root, Outputs)
+	});
+
+	assert!(Restored.Is_Hit());
+
+	assert_eq!(std::fs::read(&Second_Output).expect("restored output"), Content);
+
+	// A corrupt object never restores and never hits.
+	std::fs::write(Manager.Root().join(Objects_Directory).join(&Digest), b"poisoned")
+		.expect("corrupt object");
+
+	std::fs::remove_file(&Second_Output).expect("remove restored output");
+
+	assert_eq!(Read_Object(&Other, &Digest), None);
+
+	let Corrupt = Probe_Restore(&Other, &Second_Root, &Identity, |Outputs| {
+		Files_Current_At(&Second_Root, Outputs)
+	});
+
+	assert!(!Corrupt.Is_Hit());
+
+	assert_eq!(Corrupt.Why(), Why_Rebuilt::Output_Missing);
+
+	assert!(!Second_Output.exists());
+
+	// Re-recording heals the corrupt object; restore hits again.
+	assert!(Record(&Manager, &First_Root, &Identity, &Marker));
+
+	assert!(Probe_Restore(&Other, &Second_Root, &Identity, |Outputs| {
+		Files_Current_At(&Second_Root, Outputs)
+	})
+	.Is_Hit());
+
+	assert_eq!(std::fs::read(&Second_Output).expect("healed output"), Content);
+
+	// The object store refuses a non-canonical digest or mismatched bytes.
+	assert!(!Store_Object(&Manager, "not-a-digest", Content));
+
+	assert!(!Store_Object(&Manager, &Digest, b"other"));
+
+	let _ = std::fs::remove_dir_all(&Base);
+}
+
+#[test]
+fn CollectRemovesOrphanObjectsAndRespectsLeases() {
+	let _Serial = Serial_Guard();
+
+	let Root = Temporary("collect");
+
+	let At = Root.join("output.txt");
+
+	std::fs::write(&At, b"content").expect("write output");
+
+	let Digest = Hosted::Digest::File::Fn(&At).expect("digest output");
+
+	let Limits = Hosted::Cache::Limits {
+		Max_Entries:0,
+		Max_Age:None,
+		Max_Bytes:Some(1),
+		Temp_Grace:Duration::ZERO,
+		..Hosted::Cache::Limits::default()
+	};
+
+	let Manager = Manager::New(
+		Root.join("cache"),
+		Policy::Persistent().With_Limits(Limits),
+	);
+
+	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
+
+	let Marker = Marker_Of(&Identity, vec![Output_At(&At, &Digest)]);
+
+	// Record writes the marker and object, then collects; the just-recorded
+	// slot is protected from the 1-byte object cap.
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
+
+	assert!(Manager.Root().join(Objects_Directory).join(&Digest).is_file());
+
+	let Key = Identity.Key().expect("identity key");
+
+	// A leased entry refuses eviction and keeps its object referenced.
+	let Lease = Manager.Lease(&Key).expect("slot lease");
+
+	assert_eq!(Manager.Evict(&Key), Evict::Refused_Leased);
+
+	let Collected = Collect(&Manager, None);
+
+	assert_eq!(Collected.Entries, 1);
+
+	assert!(Manager.Root().join(Objects_Directory).join(&Digest).is_file());
+
+	drop(Lease);
+
+	// Unleased over-cap collection evicts the entry and its orphan object.
+	let Collected = Collect(&Manager, None);
+
+	assert_eq!(Collected.Entries, 0);
+
+	assert!(!Manager.Root().join(Objects_Directory).join(&Digest).exists());
+
+	assert!(!Probe(&Manager, &Identity, Files_Current).Is_Hit());
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
 struct Environment_Restore {
 	Name:&'static str,
 
@@ -926,13 +1182,19 @@ use Hosted::Cache::{
 	Policy::Struct as Policy,
 };
 use Hosted::Stage::Cache::{
+	Collect,
 	Digest_Outputs,
 	Files_Current,
+	Files_Current_At,
 	Identity,
 	Marker,
+	Objects_Directory,
 	Output,
 	Output_State,
 	Probe,
+	Probe_Restore,
+	Read_Object,
 	Record,
+	Store_Object,
 };
 use Hosted::Stage::{Cache_Status, Why_Rebuilt};
