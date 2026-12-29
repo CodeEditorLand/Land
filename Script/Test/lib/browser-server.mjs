@@ -38,6 +38,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+
 import { resolveVSCodeGlobals } from "./node-lane.mjs";
 
 /** The Sky harness source directory. */

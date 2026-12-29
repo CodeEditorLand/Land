@@ -167,13 +167,13 @@ sequenceDiagram
           `MountainIPCInvoke` forwards `scm:*` commands to [`Cocoon`][Cocoon] 🦋.
 
 2. **Naming convention.** - Variables use `PascalCase` with the `Tier` prefix. -
-Infrastructure values use `Layer2..Layer5`: - L2 is a round-trip RPC. - L3 is a
-native in-language fallback. - L4 is a pure-Rust implementation. - L5 is an
-OS-level integration. - For non-layered infrastructure, values use descriptive
-labels such as `gRPC`, `SharedMemory`, `HandRolled` and `Hyper`. - Per-subsystem
-routing values are one of [`Mountain`][Mountain] ⛰️, `Node`, `Process`,
-`Disabled`, `WebSocket` or [`Mist`][Mist] 🌫️, according to the capability. - The
-tables above show which set applies to each variable.
+   Infrastructure values use `Layer2..Layer5`: - L2 is a round-trip RPC. - L3 is
+   a native in-language fallback. - L4 is a pure-Rust implementation. - L5 is an
+   OS-level integration. - For non-layered infrastructure, values use
+   descriptive labels such as `gRPC`, `SharedMemory`, `HandRolled` and
+   `Hyper`. - Per-subsystem routing values are one of [`Mountain`][Mountain] ⛰️,
+   `Node`, `Process`, `Disabled`, `WebSocket` or [`Mist`][Mist] 🌫️, according to
+   the capability. - The tables above show which set applies to each variable.
 
 3. **Flavor overlays and build entry points.**
     - `Maintain Build` is the single build entry point. It accepts:

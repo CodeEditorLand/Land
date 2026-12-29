@@ -82,6 +82,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+
 import { computeTotals } from "./report.mjs";
 
 /** Schema id of the owner-local applicability profile (`Element/Rest/Test/Upstream/Applicability/*.json`). */

@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";
+
 import { resolveNodeRuntime } from "../lib/node-lane.mjs";
-import { makeFixture, runCLI, SOURCES } from "./helpers/fixture.mjs";
-import { REPO_ROOT } from "./helpers/fixture.mjs";
+import { makeFixture, REPO_ROOT, runCLI, SOURCES } from "./helpers/fixture.mjs";
 
 /**
  * @param {ReturnType<typeof makeFixture>} fixture

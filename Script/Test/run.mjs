@@ -26,12 +26,14 @@
  * Exit codes: 0 ok; 1 test/run failure; 2 usage/manifest error; 3 lane host
  * adapter not wired (browser/electron stubs).
  */
-
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { runBrowserLane } from "./lanes/browser.mjs";
+import { runElectronLane } from "./lanes/electron.mjs";
 import { loadManifest, resolveOut } from "./lib/manifest.mjs";
 import { resolveNodeRuntime, runNodeLane } from "./lib/node-lane.mjs";
 import {
@@ -40,8 +42,6 @@ import {
 	mergeShardReports,
 	writeReport,
 } from "./lib/report.mjs";
-import { runBrowserLane } from "./lanes/browser.mjs";
-import { runElectronLane } from "./lanes/electron.mjs";
 
 const REPO_ROOT = path.resolve(
 	fileURLToPath(new URL("../..", import.meta.url)),

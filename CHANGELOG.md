@@ -180,7 +180,6 @@ We worked through them all.
 
 - We widened the benign-404 classifier on both sides of the `gRPC` bridge.
   [`Mountain`][Mountain] ⛰️'s `LooksLike404` predicate now matches:
-
     - `no such file or directory`
     - `entity not found`
     - `os error 2`
@@ -194,7 +193,6 @@ We worked through them all.
     back to the regex.
 
 - We made `GetURLFromURIComponentsDTO` accept three `URI` shapes:
-
     - Plain string
     - `{external}` object
     - `{scheme, path}` components
@@ -208,7 +206,6 @@ We worked through them all.
   the `vfs` tag for future diagnostics.
 
 - We short-circuited the `Promise`-protocol probes in our channel proxy:
-
     - `then`
     - `catch`
     - `finally`
@@ -251,7 +248,6 @@ let ErrorCode = if LooksLike404 { -32004 } else { -32000 };
 - We replaced our `BuildOpenTextDocument` shim with one that decodes
   [`Mountain`][Mountain] ⛰️'s `Vec<u8>` `JSON`-array body to a UTF-8 string and
   exposes the full `TextDocument` API:
-
     - `positionAt`
     - `offsetAt`
     - `lineAt`
@@ -289,13 +285,11 @@ the document shim it feeds is in [`Cocoon`][Cocoon] 🦋's Workspace namespace
 ### Workbench accessor and sidebar contributions 🧩
 
 - We fixed our `ExposeWorkbenchAccessor` `Output` transform on two axes.
-
     - Its import markers used single quotes (`'../../nls.js'`) but `esbuild`
       emits double quotes post-bundle, so `Source.includes(...)` always returned
       false and the entire `__CEL_SERVICES__` patch was silently skipped.
 
         That is why:
-
         - Search retries exhausted
         - The SCM bridge was null
         - The sidebar came up empty
@@ -311,7 +305,6 @@ the document shim it feeds is in [`Cocoon`][Cocoon] 🦋's Workspace namespace
     The attach-pending tree views from `gitlens`, `clangd`, and the dependency
     inspector were stuck because the workbench's view registry never saw user
     extensions' `contributes.views`:
-
     - The scanner returned 0 user extensions on the first call
       ([`Mountain`][Mountain] ⛰️'s scan hadn't finished yet)
     - The workbench cached that
@@ -331,7 +324,6 @@ const DesktopMainImportMarker = "import { localize } from '../../nls.js';";
 ### [Mountain][Mountain] ⛰️ → [Sky][Sky] 🌌 event race ⚡
 
 - We added a replay handler that drains:
-
     - Tree-view registrations
     - SCM providers
     - Extension-registered commands
@@ -362,7 +354,6 @@ pub Identifier:String,
 ### Terminal - channel-listen bridge 💻
 
 - We landed our first channel-event bridge in the workbench's `IPC` proxy.
-
     - `localPty.onProcessData`
     - `onProcessReady`
     - `onProcessExit`
@@ -430,7 +421,6 @@ end-to-end:
 
 - **`Cocoon.`** We split `gRPCServerService` into 7 dedicated handlers and the
   `vscode` API shim into 10 namespaces:
-
     - `Window`
     - `Workspace`
     - `Languages`
@@ -480,7 +470,6 @@ We took these from "renders empty" to "fully working" inside this sprint window:
 
 - **Search panel** populates from a real walk: 8775 files / 139895 line-matches
   in 3.2 s on the [`Land`][Land] 🏞️ workspace.
-
     - We exposed the bundled `URI` constructor on the workbench accessor so
       result rows carry real `URI` instances (the panel's dedup map calls
       `uri.with(...)`, which a POJO can't satisfy)
@@ -490,7 +479,6 @@ We took these from "renders empty" to "fully working" inside this sprint window:
       `(folders, include, exclude, cap, flags)`
 
 - **SCM** ships a single stable provider handle per repo.
-
     - We aligned [`Cocoon`][Cocoon] 🦋's sequential handle allocator with
       [`Mountain`][Mountain] ⛰️'s marker maps so `register_scm_resource_group`
       and `update_scm_group` notifications resolve into the same provider entry
@@ -516,7 +504,6 @@ We took these from "renders empty" to "fully working" inside this sprint window:
   a `TypeError` that crashes the host.
 
     The classifier infers the right shape from the property name:
-
     - `requestResourceTrust` returns `true`
     - `onDid...` returns a noop disposable
     - `register...` returns a disposable
@@ -541,7 +528,6 @@ export const IsRustDeferralEnabled = (Method: string): boolean => {
 
 - **Extension type filtering and post-install activation.** Three bugs converged
   on the Extensions sidebar's "install succeeded but nothing happened" symptom.
-
     - Our `getInstalled` handler was dropping the `ExtensionType` filter
       (0=System, 1=User), so every call returned the full list marked
       `type: 0, isBuiltin: true` and VSIX-installed extensions never appeared
@@ -559,7 +545,6 @@ export const IsRustDeferralEnabled = (Method: string): boolean => {
 - **Manifest fields always emitted, VSIX preview without extraction.** The
   workbench's trusted-publishers migration calls
   `manifest.publisher.toLowerCase()` unconditionally at boot.
-
     - We were suppressing empty fields via `skip_serializing_if`, so a
       publisher-less manifest crashed the renderer with
       `TypeError: undefined is not an object`
@@ -578,7 +563,6 @@ export const IsRustDeferralEnabled = (Method: string): boolean => {
 
 - **Atomic shutdown guard.** [`Mountain`][Mountain] ⛰️'s graceful shutdown was
   running twice:
-
     - `app_handle.exit(0)` at the end of the first pass made `Tauri` re-deliver
       `ExitRequested { code: Some(0) }`
     - The shutdown task re-entered, tried to SIGKILL an already-dead
@@ -588,7 +572,6 @@ export const IsRustDeferralEnabled = (Method: string): boolean => {
 
 - **Static asset path resolution.** We extended path resolution to accept both
   `/Static/Application/` (absolute) and `Static/Application/` (relative) forms.
-
     - The `WKWebView` `WASM` loader (used by `vscode-oniguruma` to `onig.wasm`)
       strips the leading slash before reaching our `file:read` handler, which
       used to fail with `ENOENT`
@@ -598,7 +581,6 @@ export const IsRustDeferralEnabled = (Method: string): boolean => {
   profile-tagged binary name, then back to the clean [`Mountain`][Mountain] ⛰️
   identifier - to align our `Cargo` and `Tauri` config with the new build
   pipeline.
-
     - Same window: we updated the `posthog-rs` 0.5 API call (`api_endpoint()` to
       `host()`)
     - We migrated `sha2` 0.11's removed `LowerHex` impl to `hex::encode()` in
@@ -632,7 +614,6 @@ end-to-end run of the workbench in our `Tauri` webview against a live
   `OpenTelemetry` + `PostHog` telemetry plumbing.
 
 - **`Cocoon.`** We composed 7 `Effect-TS` layers (~2,325 lines):
-
     - Tracer
     - Telemetry
     - [`Mountain`][Mountain] ⛰️ client
@@ -709,7 +690,6 @@ We shipped the heaviest single quarter of the project so far.
 
 - [**`Mountain`**][Mountain] ⛰️ gained 556 commits (464 in a single month) and
   put every core module in place:
-
     - `gRPC` handlers
     - `WebSocket`
     - Terminal
@@ -763,13 +743,11 @@ quarter.
   across every package.
 
 - [`Mountain`][Mountain] ⛰️'s `ApplicationState` reorganisation landed:
-
     - Renaming `app_state` to `ApplicationState`
     - Normalising 12 DTOs
     - Exporting a `Knowledge.dot` dependency graph we still generate from CI
 
 - The `Turborepo` + `pnpm` workspace stabilised:
-
     - Clean incremental builds
     - Predictable cache keys
     - No more "rebuilds the world" surprises
@@ -818,13 +796,11 @@ same window: 8,467 to ~1,000 lines (a 78 % cut).
 ## [v0.0] - Project Inception 🚀
 
 - We set up the monorepo.
-
     - `Element/` and `Dependency/` as git submodules with
       `.gitmodules: ignore = all` so a stray `git add .` doesn't convert
       submodule gitlinks to trees
 
 - The `Cargo.toml` workspace covered:
-
     - [`Common`][Common] 🧑🏻‍🏭
     - [`Echo`][Echo] 📣
     - [`Maintain`][Maintain] 💪🏻
@@ -837,7 +813,6 @@ same window: 8,467 to ~1,000 lines (a 78 % cut).
     - `tauri-plugin-localhost`
 
 - The `pnpm-workspace.yaml` covered:
-
     - `Dependency/{Biome,Microsoft,OXC, Rolldown,SWC,Tauri,Vercel}/NPM/**`
     - `Element/**`
     - `!**/Target/**`

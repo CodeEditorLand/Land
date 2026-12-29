@@ -3,6 +3,12 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
+
+import {
+	matchesGlob,
+	NODE_EXCLUDE_GLOBS,
+	nodeEligibility,
+} from "../lib/eligibility.mjs";
 import {
 	deriveLayer,
 	ManifestError,
@@ -13,11 +19,6 @@ import {
 	resolveOut,
 	toUpstreamTestPath,
 } from "../lib/manifest.mjs";
-import {
-	matchesGlob,
-	NODE_EXCLUDE_GLOBS,
-	nodeEligibility,
-} from "../lib/eligibility.mjs";
 
 test("parses the current Rest schema-1 manifest exactly", () => {
 	const manifest = parseManifest(

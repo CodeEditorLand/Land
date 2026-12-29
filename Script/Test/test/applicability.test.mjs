@@ -15,12 +15,13 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
+
 import {
 	APPLICABILITY_SCHEMA,
 	applicabilityProfilePath,
 	applyApplicability,
-	DEV_CONTAINER_CLI_VERSION,
 	defaultFixtureDigest,
+	DEV_CONTAINER_CLI_VERSION,
 	loadApplicabilityProfile,
 	mergeTotalsPatch,
 	normalizeApplicabilityRules,

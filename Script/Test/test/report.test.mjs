@@ -3,9 +3,12 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
+
+import { runBrowserLane } from "../lanes/browser.mjs";
+import { runElectronLane } from "../lanes/electron.mjs";
 import {
-	buildExternalLaneReport,
 	adaptWorkbenchModuleReport,
+	buildExternalLaneReport,
 } from "../lib/external.mjs";
 import { checkNodeVersion, requiredNodeMajor } from "../lib/node-lane.mjs";
 import {
@@ -16,8 +19,6 @@ import {
 	REPORT_SCHEMA,
 	writeReport,
 } from "../lib/report.mjs";
-import { runBrowserLane } from "../lanes/browser.mjs";
-import { runElectronLane } from "../lanes/electron.mjs";
 import { REPO_ROOT } from "./helpers/fixture.mjs";
 
 test("finalizeReport computes totals and ok for mixed module states", () => {

@@ -58,22 +58,22 @@
  * Exit codes: 0 ok; 1 test/run failure; 2 usage/manifest error; 3 legacy
  * no-`out` call (host adapter not reachable from that invocation).
  */
-
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import {
-	browserEligibility,
-	browserRequirementAssets,
-} from "../lib/browser-eligibility.mjs";
+
 import {
 	findBrowser,
 	launchHeadlessBrowser,
 	runModuleInBrowser,
 } from "../lib/browser-cdp.mjs";
 import {
-	ReplClient,
+	browserEligibility,
+	browserRequirementAssets,
+} from "../lib/browser-eligibility.mjs";
+import {
 	loadBridge,
+	ReplClient,
 	runModuleViaRepl,
 } from "../lib/browser-repl.mjs";
 import {

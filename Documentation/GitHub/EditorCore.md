@@ -269,7 +269,7 @@ route, one performs the invoke, and one answers the channels [**Land**][Land] 
 does not implement.
 
 | File                                                                                    | Role                                                                                                                              |
-| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------- |
 | `Element/Wind/Source/Service/TauriMainProcessService.ts`                                | Barrel for the `IMainProcessService`/`IChannel` bridge; implementation in `Element/Wind/Source/Service/TauriMainProcessService/`. |
 | `Element/Wind/Source/Service/TauriMainProcessService/Service/TauriChannel.ts`           | Per-channel dispatch: stubs, tier selection, `MountainIPCInvoke`/`cocoon:request`/Mist WebSocket.                                 |
 | `Element/Wind/Source/Service/TauriMainProcessService/Dispatch/TauriMountainDispatch.ts` | Tauri `MountainIPCInvoke` dispatch through the correlation seam.                                                                  |

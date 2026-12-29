@@ -5,11 +5,17 @@ import net from "node:net";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+
+import {
+	adaptBrowserModuleReport,
+	runBrowserLane,
+	validateGrep,
+} from "../lanes/browser.mjs";
+import { findBrowser, launchHeadlessBrowser } from "../lib/browser-cdp.mjs";
 import {
 	browserEligibility,
 	browserRequirementAssets,
 } from "../lib/browser-eligibility.mjs";
-import { findBrowser, launchHeadlessBrowser } from "../lib/browser-cdp.mjs";
 import {
 	evalInWebView,
 	loadBridge,
@@ -25,11 +31,6 @@ import {
 	stageHarness,
 	startStaticServer,
 } from "../lib/browser-server.mjs";
-import {
-	adaptBrowserModuleReport,
-	runBrowserLane,
-	validateGrep,
-} from "../lanes/browser.mjs";
 import { makeFixture, REPO_ROOT } from "./helpers/fixture.mjs";
 
 const LANE_CLI = path.join(REPO_ROOT, "Script", "Test", "lanes", "browser.mjs");

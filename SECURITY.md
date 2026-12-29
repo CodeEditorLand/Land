@@ -295,7 +295,6 @@ Please make sure your email includes:
 6. **Steps to Reproduce (Proof of Concept):** This is crucial. Provide detailed,
    step-by-step instructions that allow us to reproduce the vulnerability
    reliably.
-
     - Include any necessary setup, configuration, specific inputs, or code
       snippets.
     - A minimal, self-contained `PoC` is highly preferred.
@@ -350,7 +349,6 @@ process:
 
 2. **Initial Triage & Validation (within 7-10 business days of
    acknowledgement):**
-
     - Our security team and relevant `Element` maintainers will review your
       report to understand and attempt to reproduce the vulnerability.
     - We will make an initial assessment of the vulnerability's validity and
@@ -361,7 +359,6 @@ process:
 ### Investigation and Fix 🔧
 
 3. **In-Depth Investigation & Remediation Planning:**
-
     - If the vulnerability is confirmed, we will conduct a more thorough
       investigation to understand its full scope and impact.
     - We will prioritize the vulnerability based on its severity and begin
@@ -380,7 +377,6 @@ process:
 6. **Coordinated Disclosure:** Once a fix is ready and deployed (e.g., merged to
    `Current` or included in an upcoming release), we will coordinate with you on
    the public disclosure of the vulnerability.
-
     - This may involve a `GitHub` Security Advisory, release notes, and
       appropriate credit to you as the reporter (if desired).
     - We generally request a period of 90 days for remediation before public

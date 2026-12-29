@@ -138,3 +138,7 @@ path = "Test/Boundary.rs"
 [[test]]
 name = "Toolchain"
 path = "Test/Toolchain.rs"
+
+[[test]]
+name = "Remap"
+path = "Test/Remap.rs"

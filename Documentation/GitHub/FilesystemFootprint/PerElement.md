@@ -228,9 +228,10 @@ and `dirs::data_local_dir()`. See
 [`PlatformPaths.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md)
 for the resolution table.
 
-[`Air`][Air] 🪁 is the only Element that uses SCREAMING_SNAKE_CASE env vars,
-such as `AIR_LOG_*`. The project convention permits this for the daemon because
-[`Air`][Air] 🪁 ships as an external tool with its own naming convention.
+[`Air`][Air] 🪁 is the only Element that uses SCREAMING*SNAKE_CASE env vars,
+such as
+`AIR_LOG*\*`. The project convention permits this for the daemon because [`Air`][Air] 🪁
+ships as an external tool with its own naming convention.
 
 ---
 

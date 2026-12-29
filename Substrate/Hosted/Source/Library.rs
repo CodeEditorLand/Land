@@ -110,6 +110,9 @@
 //!   grouping by shape (leaves `Split`, `Group`).
 //! - `Map` owns map-row reading, field access and exact-row filtering (leaves
 //!   `Error`, `Read`, `Rows`, `Match`, `Field`, `Exact`, `Fields`).
+//! - `Remap` owns the reusable keyed remap and reindex algebra: key and entry
+//!   descriptors, checked layouts and dense views, structural witnesses and
+//!   tokens, and deterministic collision policy, grouping and folds.
 //! - `Code` owns Rust source rendering and const reading (`quote` + `syn`;
 //!   leaves `Render`, `Pretty`, `Ident`, `EnvKey`, `EnvKeys`, `Const`,
 //!   `Parse`).
@@ -259,6 +262,8 @@ pub mod File;
 pub mod Glob;
 
 pub mod Regex;
+
+pub mod Remap;
 
 pub mod HTML;
 

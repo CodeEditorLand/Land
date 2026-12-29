@@ -6,13 +6,11 @@ visibility, event swallowing, and service redirection to [`Land`][Land] 🏞�
 native ecosystem.
 
 The tracked shim lives in `Element/Wind/Source/Shim/` and is gated by `TierShim`
-(default `None`). `SwallowMap.loadDefaults()` reads the generated
-`Swallow/*` policy rows of
-`Element/Wind/Source/Transport/Generated/DispatchGraph.ts` (owned by
-`Maintain Codegen Transport`). [`Mountain`][Mountain] ⛰️'s
-Rust-side shim lives in `Element/Mountain/Configuration/Source/Shim/` (`Gate`,
-`NativeBus`, `SwallowMap`) and evaluates the swallow decision at the IPC
-boundary.
+(default `None`). `SwallowMap.loadDefaults()` reads the generated `Swallow/*`
+policy rows of `Element/Wind/Source/Transport/Generated/DispatchGraph.ts` (owned
+by `Maintain Codegen Transport`). [`Mountain`][Mountain] ⛰️'s Rust-side shim
+lives in `Element/Mountain/Configuration/Source/Shim/` (`Gate`, `NativeBus`,
+`SwallowMap`) and evaluates the swallow decision at the IPC boundary.
 
 ---
 
