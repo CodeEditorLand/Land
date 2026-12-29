@@ -8,11 +8,16 @@
 //!   the epoch.
 //! - `Unix_Millis::Fn(<SystemTime>) -> u64` and `Unix_Nanos::Fn(<SystemTime>)
 //!   -> u128` MUST convert an existing timestamp with the same fallback.
+//!   `Unix_Millis::Checked` / `Unix_Nanos::Checked` return `None` before the
+//!   epoch so a caller with its own fallback can distinguish the two cases
+//!   while the conversion still lives here.
 //! - `Clock`: injectable time source separating wall-clock readings
 //!   (`Wall_Millis`, `Wall_Nanos`, `Wall_Seconds`) from monotonic `Uptime`;
 //!   `Remaining`/`Expired` measure a monotonic deadline without reading the
 //!   host clock. `System_Clock` is the real clock; `Manual_Clock` is the
 //!   deterministic test clock advanced only by `Advance`/`Set_Wall_Millis`.
+//!   `System_Clock::System_Time_Now()` is the single ambient `SystemTime`
+//!   read for owners that must hand a std timestamp to an external API.
 //! - `Scope`: one typed cancellation/disposal scope tree with parent/child
 //!   nesting, monotonic deadlines measured on the injected `Clock`, typed
 //!   `Cancel_Reason` values, exactly-once `Cleanup_Guard` cleanups and
@@ -33,8 +38,8 @@
 //! - Wall-clock, not monotonic; a clock adjustment moves readings backwards or
 //!   forwards. `Now_Millis` truncates `u128` milliseconds to `u64` (safe until
 //!   year 584,942,417); `Now_Micros`/`Now_Nanos` keep `u128`.
-//! - For elapsed durations use `Clock::Uptime` (or `Instant::elapsed()` at the
-//!   caller) rather than wall readings.
+//! - For elapsed durations use `Clock::Uptime` (or a `System_Clock` instance's
+//!   `Uptime`) rather than wall readings.
 //! - `Scope`/`Cancellation`/`Sleep` are native-only (Tokio runtime dependency);
 //!   `Clock`, `Manual_Clock`, `System_Clock` and `Format` are portable.
 //! - `Format::Local_Millis` takes an explicit fixed offset; it does not read

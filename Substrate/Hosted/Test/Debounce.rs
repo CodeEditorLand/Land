@@ -389,6 +389,14 @@ fn Wall_Jump_Does_Not_Move_Deadline_And_Submit_At_Requeues_Aged() {
 
 	assert_eq!(Arm.Delay, Duration::ZERO);
 
+	match Pending.Tick(Arm.Generation) {
+		Tick_Outcome::Ready { Entries } => {
+			assert_eq!(Entries, vec![(Key("a"), 7)]);
+		},
+
+		Other => panic!("expected Ready, got {Other:?}"),
+	}
+
 	// Restoring at the current uptime waits one full delay again.
 	assert_eq!(
 		Pending.Submit_At(Key("b"), 8, Pending.Uptime()),
