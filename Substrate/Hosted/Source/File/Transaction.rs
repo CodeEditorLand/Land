@@ -970,7 +970,13 @@ fn Create_Marker(At:&Path, Durable:bool) -> std::io::Result<()> {
 fn Sync_Parent(At:&Path) {
 	if let Some(Parent) = At.parent() {
 		if let Ok(Directory) = std::fs::File::open(Parent) {
-			let _ = Directory.sync_all();
+			if let Err(Error) = Directory.sync_all() {
+				crate::BestEffort_Stderr!(
+					"[File] Failed to sync parent directory {}: {}\n",
+					Parent.display(),
+					Error
+				);
+			}
 		}
 	}
 }

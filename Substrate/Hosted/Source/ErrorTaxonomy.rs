@@ -6,7 +6,7 @@
 //!   dotted `Code`, a Rust `Variant`, the legacy `Error_Common::Enum` variant
 //!   it comes from (`From_Enum`) and converts back to (`To_Enum`), an optional
 //!   TS legacy `type` tag (`Legacy`), `Category`, `Severity`, a `{Placeholder}`
-//!   `Message` template and its gRPC (`GRPC`/`GRPC_Name`), HTTP (`HTTP`), Tauri
+//!   `Message` template and its gRPC (`gRPC`/`gRPC_Name`), HTTP (`HTTP`), Tauri
 //!   (`Tauri`) and RPC (`RPC`) codes.
 //! - `Find` is the exact lookup; `Classify` never fails and resolves an unknown
 //!   code to `common.internal.unknown` while `Failure::Raw_Code` keeps the
@@ -18,7 +18,7 @@
 //!   empty otherwise) and `Log_Tag` (`mountain.<tag>.<event>` -> `<tag>`, else
 //!   the first dotted segment). `Hosted::Diagnostic::MessageCatalog` joins
 //!   these rows with the diagnostic message rows into one generated catalog.
-//! - `From_GRPC`, `From_HTTP`, `From_Tauri` and `From_RPC` are the reverse
+//! - `From_gRPC`, `From_HTTP`, `From_Tauri` and `From_RPC` are the reverse
 //!   mappings from wire codes to the canonical row for that status; unknown
 //!   statuses resolve to `common.internal.unknown`.
 //! - `Map_Result` and `Map_Error` are the Hosted result/error boundary helpers:
@@ -237,10 +237,10 @@ pub struct Entry {
 	pub Message:&'static str,
 
 	/// Numeric gRPC status code.
-	pub GRPC:u32,
+	pub gRPC:u32,
 
 	/// Canonical gRPC status name.
-	pub GRPC_Name:&'static str,
+	pub gRPC_Name:&'static str,
 
 	/// HTTP status code.
 	pub HTTP:u16,
@@ -276,9 +276,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"FileSystem I/O error for '{Path}': {Description}",
 
-		GRPC:13,
+		gRPC:13,
 
-		GRPC_Name:"INTERNAL",
+		gRPC_Name:"INTERNAL",
 
 		HTTP:500,
 
@@ -307,9 +307,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Resource not found: {Path}",
 
-		GRPC:5,
+		gRPC:5,
 
-		GRPC_Name:"NOT_FOUND",
+		gRPC_Name:"NOT_FOUND",
 
 		HTTP:404,
 
@@ -338,9 +338,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Permission denied for operation on '{Path}': {Reason}",
 
-		GRPC:7,
+		gRPC:7,
 
-		GRPC_Name:"PERMISSION_DENIED",
+		gRPC_Name:"PERMISSION_DENIED",
 
 		HTTP:403,
 
@@ -369,9 +369,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Resource already exists: {Path}",
 
-		GRPC:6,
+		gRPC:6,
 
-		GRPC_Name:"ALREADY_EXISTS",
+		gRPC_Name:"ALREADY_EXISTS",
 
 		HTTP:409,
 
@@ -400,9 +400,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Path is not a directory: {Path}",
 
-		GRPC:3,
+		gRPC:3,
 
-		GRPC_Name:"INVALID_ARGUMENT",
+		gRPC_Name:"INVALID_ARGUMENT",
 
 		HTTP:400,
 
@@ -431,9 +431,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Path is a directory (expected a file): {Path}",
 
-		GRPC:3,
+		gRPC:3,
 
-		GRPC_Name:"INVALID_ARGUMENT",
+		gRPC_Name:"INVALID_ARGUMENT",
 
 		HTTP:400,
 
@@ -462,9 +462,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Configuration update error for key '{Key}': {Description}",
 
-		GRPC:13,
+		gRPC:13,
 
-		GRPC_Name:"INTERNAL",
+		gRPC_Name:"INTERNAL",
 
 		HTTP:500,
 
@@ -493,9 +493,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Configuration load error: {Description}",
 
-		GRPC:13,
+		gRPC:13,
 
-		GRPC_Name:"INTERNAL",
+		gRPC_Name:"INTERNAL",
 
 		HTTP:500,
 
@@ -524,9 +524,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Invalid argument '{ArgumentName}': {Reason}",
 
-		GRPC:3,
+		gRPC:3,
 
-		GRPC_Name:"INVALID_ARGUMENT",
+		gRPC_Name:"INVALID_ARGUMENT",
 
 		HTTP:400,
 
@@ -555,9 +555,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Feature '{FeatureName}' is not implemented by this build; the lane-owned Element that owns it must provide the behaviour (Common only reports the refusal)",
 
-		GRPC:12,
+		gRPC:12,
 
-		GRPC_Name:"UNIMPLEMENTED",
+		gRPC_Name:"UNIMPLEMENTED",
 
 		HTTP:501,
 
@@ -586,9 +586,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Internal state access error (e.g., lock poisoned): {Context}",
 
-		GRPC:13,
+		gRPC:13,
 
-		GRPC_Name:"INTERNAL",
+		gRPC_Name:"INTERNAL",
 
 		HTTP:500,
 
@@ -617,9 +617,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Inter-process communication error: {Description}",
 
-		GRPC:13,
+		gRPC:13,
 
-		GRPC_Name:"INTERNAL",
+		gRPC_Name:"INTERNAL",
 
 		HTTP:500,
 
@@ -648,9 +648,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Access denied: {Reason}",
 
-		GRPC:7,
+		gRPC:7,
 
-		GRPC_Name:"PERMISSION_DENIED",
+		gRPC_Name:"PERMISSION_DENIED",
 
 		HTTP:403,
 
@@ -679,9 +679,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Command '{CommandIdentifier}' execution failed: {Reason}",
 
-		GRPC:13,
+		gRPC:13,
 
-		GRPC_Name:"INTERNAL",
+		gRPC_Name:"INTERNAL",
 
 		HTTP:500,
 
@@ -710,9 +710,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Command '{Identifier}' not found",
 
-		GRPC:5,
+		gRPC:5,
 
-		GRPC_Name:"NOT_FOUND",
+		gRPC_Name:"NOT_FOUND",
 
 		HTTP:404,
 
@@ -741,9 +741,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Feature '{FeatureName}' is not available",
 
-		GRPC:9,
+		gRPC:9,
 
-		GRPC_Name:"FAILED_PRECONDITION",
+		gRPC_Name:"FAILED_PRECONDITION",
 
 		HTTP:503,
 
@@ -772,9 +772,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Language provider registration failed for '{ProviderType}': {Reason}",
 
-		GRPC:13,
+		gRPC:13,
 
-		GRPC_Name:"INTERNAL",
+		gRPC_Name:"INTERNAL",
 
 		HTTP:500,
 
@@ -803,9 +803,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Language provider '{ProviderIdentifier}' invocation failed: {Reason}",
 
-		GRPC:13,
+		gRPC:13,
 
-		GRPC_Name:"INTERNAL",
+		gRPC_Name:"INTERNAL",
 
 		HTTP:500,
 
@@ -834,9 +834,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Test run '{RunIdentifier}' not found",
 
-		GRPC:5,
+		gRPC:5,
 
-		GRPC_Name:"NOT_FOUND",
+		gRPC_Name:"NOT_FOUND",
 
 		HTTP:404,
 
@@ -865,9 +865,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Test controller '{ControllerIdentifier}' not found",
 
-		GRPC:5,
+		gRPC:5,
 
-		GRPC_Name:"NOT_FOUND",
+		gRPC_Name:"NOT_FOUND",
 
 		HTTP:404,
 
@@ -896,9 +896,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"TreeView provider not found for view ID '{ViewIdentifier}'",
 
-		GRPC:5,
+		gRPC:5,
 
-		GRPC_Name:"NOT_FOUND",
+		gRPC_Name:"NOT_FOUND",
 
 		HTTP:404,
 
@@ -927,9 +927,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Webview '{Handle}' not found",
 
-		GRPC:5,
+		gRPC:5,
 
-		GRPC_Name:"NOT_FOUND",
+		gRPC_Name:"NOT_FOUND",
 
 		HTTP:404,
 
@@ -958,9 +958,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"External service '{ServiceName}' failed: {Description}",
 
-		GRPC:14,
+		gRPC:14,
 
-		GRPC_Name:"UNAVAILABLE",
+		gRPC_Name:"UNAVAILABLE",
 
 		HTTP:502,
 
@@ -989,9 +989,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Secret access for key '{Key}' failed: {Reason}",
 
-		GRPC:13,
+		gRPC:13,
 
-		GRPC_Name:"INTERNAL",
+		gRPC_Name:"INTERNAL",
 
 		HTTP:500,
 
@@ -1020,9 +1020,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"UserInterface interaction failed: {Reason}",
 
-		GRPC:13,
+		gRPC:13,
 
-		GRPC_Name:"INTERNAL",
+		gRPC_Name:"INTERNAL",
 
 		HTTP:500,
 
@@ -1051,9 +1051,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Serialization or Deserialization error: {Description}",
 
-		GRPC:13,
+		gRPC:13,
 
-		GRPC_Name:"INTERNAL",
+		gRPC_Name:"INTERNAL",
 
 		HTTP:500,
 
@@ -1082,9 +1082,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"An unknown internal error occurred: {Description}",
 
-		GRPC:2,
+		gRPC:2,
 
-		GRPC_Name:"UNKNOWN",
+		gRPC_Name:"UNKNOWN",
 
 		HTTP:500,
 
@@ -1113,9 +1113,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Operation timed out: {Description}",
 
-		GRPC:4,
+		gRPC:4,
 
-		GRPC_Name:"DEADLINE_EXCEEDED",
+		gRPC_Name:"DEADLINE_EXCEEDED",
 
 		HTTP:504,
 
@@ -1144,9 +1144,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Operation cancelled: {Description}",
 
-		GRPC:1,
+		gRPC:1,
 
-		GRPC_Name:"CANCELLED",
+		gRPC_Name:"CANCELLED",
 
 		HTTP:499,
 
@@ -1175,9 +1175,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Transport is unavailable: {Description}",
 
-		GRPC:14,
+		gRPC:14,
 
-		GRPC_Name:"UNAVAILABLE",
+		gRPC_Name:"UNAVAILABLE",
 
 		HTTP:503,
 
@@ -1206,9 +1206,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Invalid RPC frame: {Description}",
 
-		GRPC:3,
+		gRPC:3,
 
-		GRPC_Name:"INVALID_ARGUMENT",
+		gRPC_Name:"INVALID_ARGUMENT",
 
 		HTTP:400,
 
@@ -1237,9 +1237,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"RPC method '{Method}' not found",
 
-		GRPC:12,
+		gRPC:12,
 
-		GRPC_Name:"UNIMPLEMENTED",
+		gRPC_Name:"UNIMPLEMENTED",
 
 		HTTP:404,
 
@@ -1268,9 +1268,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"RPC handler for '{Method}' failed: {Description}",
 
-		GRPC:13,
+		gRPC:13,
 
-		GRPC_Name:"INTERNAL",
+		gRPC_Name:"INTERNAL",
 
 		HTTP:500,
 
@@ -1299,9 +1299,9 @@ pub const ENTRIES:&[Entry] = &[
 
 		Message:"Tauri invoke '{Command}' failed: {Description}",
 
-		GRPC:13,
+		gRPC:13,
 
-		GRPC_Name:"INTERNAL",
+		gRPC_Name:"INTERNAL",
 
 		HTTP:500,
 
@@ -1675,7 +1675,7 @@ pub fn Classify_Text(Text:&str, Fallback:&str) -> &'static Entry {
 }
 
 /// Canonical code for a numeric gRPC status code (unknown -> catch-all).
-pub fn GRPC_Fallback(Status:u32) -> &'static str {
+pub fn gRPC_Fallback(Status:u32) -> &'static str {
 	match Status {
 		1 | 10 => "common.transport.cancelled",
 
@@ -1733,8 +1733,8 @@ pub fn HTTP_Fallback(Status:u16) -> &'static str {
 }
 
 /// Resolve a gRPC status code to its canonical row.
-pub fn From_GRPC(Status:u32) -> &'static Entry {
-	Classify(GRPC_Fallback(Status))
+pub fn From_gRPC(Status:u32) -> &'static Entry {
+	Classify(gRPC_Fallback(Status))
 }
 
 /// Resolve an HTTP status code to its canonical row.
@@ -1989,9 +1989,9 @@ pub fn Render_TypeScript() -> String {
 		Output.push_str(&format!(
 			", grpcCode: {}, grpcName: {}, httpStatus: {}, tauriCode: {}, rpcCode: {}, legacyType: ",
 
-			Entry.GRPC,
+			Entry.gRPC,
 
-			TS_String(Entry.GRPC_Name),
+			TS_String(Entry.gRPC_Name),
 
 			Entry.HTTP,
 
@@ -2034,11 +2034,11 @@ export function RenderErrorMessage(CodeOrDescriptor: ErrorCode | ErrorDescriptor
 
 "#);
 	Output.push_str(
-		"const GRPCFallbacks: Readonly<Record<number, ErrorCode>> = {\n",
+		"const gRPCFallbacks: Readonly<Record<number, ErrorCode>> = {\n",
 	);
 
 	for Status in 0..=16u32 {
-		let Code = GRPC_Fallback(Status);
+		let Code = gRPC_Fallback(Status);
 
 		if Find(Code).is_some() && Status != 0 {
 			Output.push_str(&format!("\t{}: {},\n", Status, TS_String(Code)));
@@ -2064,8 +2064,8 @@ export function RenderErrorMessage(CodeOrDescriptor: ErrorCode | ErrorDescriptor
 
 	Output.push_str("};\n\n");
 
-	Output.push_str(r#"export function FromGRPCStatus(Status: number): ErrorDescriptor {
-	return ResolveErrorCode(GRPCFallbacks[Status] ?? UnknownErrorCode);
+	Output.push_str(r#"export function FromgRPCStatus(Status: number): ErrorDescriptor {
+	return ResolveErrorCode(gRPCFallbacks[Status] ?? UnknownErrorCode);
 }
 
 export function FromHTTPStatus(Status: number): ErrorDescriptor {
@@ -2328,7 +2328,7 @@ pub fn Render_Rust() -> String {
 		));
 	}
 
-	Output.push_str("\t\t\t_ => None,\n\t\t}\n\t}\n\n\t/// The authored taxonomy row for this code.\n\tpub fn Entry(self) -> &'static Entry {\n\t\tHosted::ErrorTaxonomy::Classify(self.As_Str())\n\t}\n\n\t/// Coarse error family.\n\tpub fn Category(self) -> Category {\n\t\tself.Entry().Category\n\t}\n\n\t/// Severity of this code.\n\tpub fn Severity(self) -> Severity {\n\t\tself.Entry().Severity\n\t}\n\n\t/// Numeric gRPC status code.\n\tpub fn GRPC(self) -> u32 {\n\t\tself.Entry().GRPC\n\t}\n\n\t/// HTTP status code.\n\tpub fn HTTP(self) -> u16 {\n\t\tself.Entry().HTTP\n\t}\n\n\t/// Tauri invoke error code.\n\tpub fn Tauri(self) -> &'static str {\n\t\tself.Entry().Tauri\n\t}\n\n\t/// RPC error-frame code.\n\tpub fn RPC(self) -> &'static str {\n\t\tself.Entry().RPC\n\t}\n\n\t/// Convert to the legacy `Error_Common::Enum`; boundary-only codes degrade to `IPCError` or `SerializationError` carrying this code.\n\tpub fn To_Error(self) -> Enum {\n\t\tmatch self {\n");
+	Output.push_str("\t\t\t_ => None,\n\t\t}\n\t}\n\n\t/// The authored taxonomy row for this code.\n\tpub fn Entry(self) -> &'static Entry {\n\t\tHosted::ErrorTaxonomy::Classify(self.As_Str())\n\t}\n\n\t/// Coarse error family.\n\tpub fn Category(self) -> Category {\n\t\tself.Entry().Category\n\t}\n\n\t/// Severity of this code.\n\tpub fn Severity(self) -> Severity {\n\t\tself.Entry().Severity\n\t}\n\n\t/// Numeric gRPC status code.\n\tpub fn gRPC(self) -> u32 {\n\t\tself.Entry().gRPC\n\t}\n\n\t/// HTTP status code.\n\tpub fn HTTP(self) -> u16 {\n\t\tself.Entry().HTTP\n\t}\n\n\t/// Tauri invoke error code.\n\tpub fn Tauri(self) -> &'static str {\n\t\tself.Entry().Tauri\n\t}\n\n\t/// RPC error-frame code.\n\tpub fn RPC(self) -> &'static str {\n\t\tself.Entry().RPC\n\t}\n\n\t/// Convert to the legacy `Error_Common::Enum`; boundary-only codes degrade to `IPCError` or `SerializationError` carrying this code.\n\tpub fn To_Error(self) -> Enum {\n\t\tmatch self {\n");
 
 	for Entry in ENTRIES {
 		if Entry.From_Enum.is_empty() {
@@ -2520,11 +2520,11 @@ mod Test {
 		let mut Tauri_Codes = std::collections::BTreeSet::new();
 
 		for Each in ENTRIES {
-			assert!(Find(GRPC_Fallback(Each.GRPC)).is_some(), "{}", Each.Code);
+			assert!(Find(gRPC_Fallback(Each.gRPC)).is_some(), "{}", Each.Code);
 
 			assert_eq!(
-				From_GRPC(Each.GRPC).Code,
-				Classify(GRPC_Fallback(Each.GRPC)).Code,
+				From_gRPC(Each.gRPC).Code,
+				Classify(gRPC_Fallback(Each.gRPC)).Code,
 				"{}",
 				Each.Code
 			);
@@ -2546,10 +2546,10 @@ mod Test {
 
 			assert!((100..=599).contains(&Each.HTTP), "{}", Each.Code);
 
-			assert!(Each.GRPC <= 16, "{}", Each.Code);
+			assert!(Each.gRPC <= 16, "{}", Each.Code);
 		}
 
-		assert_eq!(From_GRPC(99).Code, UNKNOWN_CODE);
+		assert_eq!(From_gRPC(99).Code, UNKNOWN_CODE);
 
 		assert_eq!(From_HTTP(599).Code, UNKNOWN_CODE);
 
@@ -2557,7 +2557,7 @@ mod Test {
 
 		assert_eq!(From_RPC("NO_SUCH_RPC_CODE").Code, UNKNOWN_CODE);
 
-		assert_eq!(From_GRPC(5).Code, "common.filesystem.not-found");
+		assert_eq!(From_gRPC(5).Code, "common.filesystem.not-found");
 
 		assert_eq!(From_HTTP(404).Code, "common.filesystem.not-found");
 

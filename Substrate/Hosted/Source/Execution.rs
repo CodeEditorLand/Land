@@ -15,7 +15,7 @@
 //!   execution-tuning reader and delegates to `Hosted::Environment::Read`, so
 //!   this module contains no raw `std::env` access.
 //! - `Spawn::Async`, `Spawn::Try_Async`, `Spawn::Blocking`,
-//!   `Spawn::Try_Blocking`, `Spawn::Detached`, `Spawn::Owned`,
+//!   `Spawn::Try_Blocking`, `Spawn::Scoped`, `Spawn::Detached`, `Spawn::Owned`,
 //!   `Spawn::Cancellable`, `Spawn::Timed` and `Spawn::Submit` are the only
 //!   first-party spawn entry points; raw `tokio::spawn`,
 //!   `tokio::task::spawn_blocking`, Tokio runtime builders and Rayon pool

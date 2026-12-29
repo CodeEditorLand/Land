@@ -5,9 +5,9 @@
 //! - `Walk` owns sorted directory traversal (leaves `Files`, `FilesAny`,
 //!   `FilesAnySkipping`, `FilesAnyResult`, `Entries`, `Directories`).
 //! - `File` owns file reads, writes, copies and directory setup (leaves `Read`,
-//!   `ReadOptional`, `Bytes`, `Write`, `WriteChanged`, `WriteChangedAtomic`,
-//!   `WriteChangedBytes`, `WriteAtomic`, `WriteAtomicBytes`, `Ensure`, `Clear`,
-//!   `Copy`, `Canonical`, `ResolveMarked`).
+//!   `ReadOptional`, `Bytes`, `Write`, `WriteChanged`, `WriteChangedBytes`,
+//!   `WriteAtomic`, `WriteAtomicBytes`, `Ensure`, `Clear`, `Copy`, `Canonical`,
+//!   `ResolveMarked`).
 //! - `File::Port` owns the one typed file-operation contract (`Request`,
 //!   `Response`, `Error`, `Kind`, `Metadata`, `Entry`) with the `Local`,
 //!   `Virtual` and `Remote` adapters, the asynchronous execution facet
@@ -304,6 +304,8 @@ pub mod Platform;
 pub mod SourceFamily;
 
 pub mod Stdio;
+
+pub mod Stage;
 
 pub mod Provenance;
 

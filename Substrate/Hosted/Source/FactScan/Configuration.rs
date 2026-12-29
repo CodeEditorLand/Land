@@ -1,15 +1,16 @@
-//! # Hosted::FactScan::Configuration: opt-in gate, location and bounds
+//! # Hosted::FactScan::Configuration: environment gate, location and bounds
 //!
 //! ## Contract
 //!
 //! - `Struct`: whether the cache is enabled, its directory, its byte budget
 //!   (`0` disables pruning), the collector version every key carries, and the
 //!   scan thread count (`0` = the process-wide rayon pool).
-//! - `Resolve::Fn(Fallback_Directory, Version)` reads `LAND_FACT_CACHE` (truthy
-//!   `1`, `true`, `on`, `yes`, `enabled`; off by default),
-//!   `LAND_FACT_CACHE_DIR`, `LAND_FACT_CACHE_MAX_BYTES` and
-//!   `LAND_FACT_SCAN_THREADS` with safe defaults: off, the configured target's
-//!   `fact-cache` directory, 512 MiB and the global rayon pool.
+//! - `Resolve::Fn(Fallback_Directory, Version)` reads `LAND_FACT_CACHE` through
+//!   the typed environment accessor (on by default; `0`, `false`, `off`, `no`
+//!   or `disabled` disables), `LAND_FACT_CACHE_DIR`,
+//!   `LAND_FACT_CACHE_MAX_BYTES` and `LAND_FACT_SCAN_THREADS` with safe
+//!   defaults: on, the configured target's `fact-cache` directory, 512 MiB and
+//!   the global rayon pool.
 //! - `MUST` keep the cache outside the committed tree: the caller supplies the
 //!   fallback build-output directory and `CARGO_TARGET_DIR/fact-cache` wins
 //!   when that environment variable is set.

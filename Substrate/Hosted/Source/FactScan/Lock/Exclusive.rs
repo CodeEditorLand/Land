@@ -6,6 +6,11 @@
 //!   lock or returns a refusal naming `Path`. `Wait` and `Stale` are measured
 //!   against the injected `Clock`: the wait uses monotonic `Uptime`, the lock
 //!   age uses `Wall_Nanos` against the lock file's modification time.
+//! - An existing lock whose recorded `pid=<pid>` is a valid non-zero PID that
+//!   `Hosted::Platform::Process::Is_Alive` reports dead is removed and retried
+//!   immediately, regardless of its modification time. Unparseable or foreign
+//!   lock content (including a missing or zero PID) keeps the modification-time
+//!   age fallback against `Stale`.
 //! - `Guard`: the RAII ownership token; `Drop` removes `Path`.
 //!
 //! ## Limits
@@ -14,6 +19,9 @@
 //!   `System_Clock::New()` in production and `Manual_Clock` in deterministic
 //!   tests (a zero wait refuses immediately without sleeping).
 //! - Uses the lock file's modification time as the age signal.
+//! - Liveness is delegated to `Hosted::Platform::Process::Is_Alive`: a PID
+//!   that has been reused by a newer process is conservatively treated as a
+//!   live holder, so only the modification-time fallback can take it over.
 
 /// One held exclusive lock; removes its file on drop.
 pub struct Guard {
@@ -68,6 +76,12 @@ pub fn Fn(
 			},
 
 			Err(Why) if Why.kind() == std::io::ErrorKind::AlreadyExists => {
+				if Has_Dead_Holder(Path) {
+					let _ = std::fs::remove_file(Path);
+
+					continue;
+				}
+
 				let Modified_Nanos = std::fs::metadata(Path)
 					.ok()
 					.and_then(|Meta| Meta.modified().ok())
@@ -102,6 +116,30 @@ pub fn Fn(
 			},
 		}
 	}
+}
+
+/// Whether the lock file records a non-zero PID that is no longer alive.
+///
+/// Unreadable, non-UTF-8 and unparseable lock content is not a dead holder:
+/// the caller keeps the modification-time age fallback for those locks.
+fn Has_Dead_Holder(Path:&Path) -> bool {
+	let Ok(Text) = std::fs::read_to_string(Path) else {
+		return false;
+	};
+
+	let Some(PID) = Parse_PID(&Text) else {
+		return false;
+	};
+
+	!crate::Platform::Process::Is_Alive(PID)
+}
+
+/// Parses the non-zero `pid=<pid>` field written into a lock file.
+fn Parse_PID(Text:&str) -> Option<u32> {
+	Text.split_whitespace()
+		.find_map(|Token| Token.strip_prefix("pid="))
+		.and_then(|Value| Value.parse::<u32>().ok())
+		.filter(|PID| *PID != 0)
 }
 
 use std::{

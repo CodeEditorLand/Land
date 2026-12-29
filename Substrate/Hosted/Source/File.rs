@@ -3,11 +3,10 @@
 //! ## Contract
 //!
 //! - Declares the leaves: `Read`, `ReadOptional`, `Bytes`, `Write`,
-//!   `WriteChanged`, `WriteChangedAtomic`, `WriteChangedBytes`, `WriteAtomic`,
+//!   `WriteChanged`, `WriteChangedBytes`, `WriteAtomic`,
 //!   `WriteAtomicBytes`, `Ensure`, `Clear`, `Copy`, `Canonical`,
 //!   `ResolveMarked` and `Workspace_Root` (`Fn`). `WriteAtomic` delegates to
-//!   `WriteAtomicBytes`;
-//!   `WriteChanged`/`WriteChangedBytes`/`WriteChangedAtomic` write atomically
+//!   `WriteAtomicBytes`; `WriteChanged`/`WriteChangedBytes` write atomically
 //!   only when the bytes differ.
 //! - `Port` owns the one typed file-operation contract (`Request`, `Response`,
 //!   `Error`, `Kind`, `Metadata`, `Entry`) with the `Local`, `Virtual` and
@@ -30,8 +29,7 @@
 //! - `Reads` groups `Bytes`, `Canonical`, `Read`, `ReadOptional`,
 //!   `ResolveMarked` and `Workspace_Root`.
 //! - `Writes` groups `Clear`, `Copy`, `Ensure`, `Write`, `WriteAtomic`,
-//!   `WriteAtomicBytes`, `WriteChanged`, `WriteChangedAtomic` and
-//!   `WriteChangedBytes`.
+//!   `WriteAtomicBytes`, `WriteChanged` and `WriteChangedBytes`.
 //!
 //! Both categories are public and re-exported at this root, so every original
 //! path (`File::<Child>`) remains valid.

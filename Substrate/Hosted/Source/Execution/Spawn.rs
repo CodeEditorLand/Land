@@ -23,6 +23,13 @@
 //!   operation wins and `None` when `Token` wins; `Timed(Lane, Limit,
 //!   Operation)` returns `Ok(output)` or `Err(Elapsed)`.
 //! - `Available()` reports whether a Tokio runtime is current.
+//! - `Scoped(Stack_Bytes, Work)` runs `Work` on a scoped thread with an
+//!   explicit stack size and joins it before returning: `Ok(Ok(value))` when
+//!   the thread ran, `Ok(Err(_))` when `Work` panicked, and `Err(_)` when the
+//!   OS refused the thread. It is the owner entry point for a blocking
+//!   library that must stay off the caller's pool threads (for example a
+//!   compiler that installs its own worker pool) and still needs a custom
+//!   stack size.
 //!
 //! ## Limits
 //!
@@ -284,6 +291,29 @@ where
 	F: FnOnce() -> T + Send + 'static,
 	T: Send + 'static, {
 	super::Global::Submit_Blocking(Lane, Work).await
+}
+
+/// Runs `Work` on a scoped thread with an explicit stack size and joins it.
+///
+/// The caller blocks in the join, so a blocking library that installs its own
+/// worker pool never lets the caller's pool threads steal another job while it
+/// runs. Returns `Ok(Ok(value))` when `Work` ran, `Ok(Err(_))` when `Work`
+/// panicked, and `Err(_)` when the OS refused the thread.
+pub fn Scoped<F, T>(
+	Stack_Bytes:usize,
+
+	Work:F,
+) -> std::io::Result<std::thread::Result<T>>
+where
+	F:FnOnce() -> T + Send,
+	T:Send, {
+	std::thread::scope(|Scope| {
+		let Handle = std::thread::Builder::new()
+			.stack_size(Stack_Bytes)
+			.spawn_scoped(Scope, Work)?;
+
+		Ok(Handle.join())
+	})
 }
 
 /// Refuses-or-runs `Work` on the blocking pool.

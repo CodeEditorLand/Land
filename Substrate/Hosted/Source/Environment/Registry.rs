@@ -1270,7 +1270,7 @@ pub fn Rows() -> &'static [Row] {
 		),
 		row!(
 			"LAND_MOUNTAIN_GRPC"
-				| ReadLandMountainGRPC
+				| ReadLandMountaingRPC
 				| "Cocoon"
 				| String
 				| ""
@@ -1283,7 +1283,7 @@ pub fn Rows() -> &'static [Row] {
 		),
 		row!(
 			"MOUNTAIN_GRPC_HOST"
-				| ReadMountainGRPCHost
+				| ReadMountaingRPCHost
 				| "Cocoon"
 				| String
 				| "127.0.0.1"
@@ -1296,7 +1296,7 @@ pub fn Rows() -> &'static [Row] {
 		),
 		row!(
 			"MOUNTAIN_GRPC_PORT"
-				| ReadMountainGRPCPort
+				| ReadMountaingRPCPort
 				| "Cocoon"
 				| Integer
 				| ""
@@ -1335,7 +1335,7 @@ pub fn Rows() -> &'static [Row] {
 		),
 		row!(
 			"COCOON_GRPC_PORT"
-				| ReadCocoonGRPCPort
+				| ReadCocoongRPCPort
 				| "Cocoon"
 				| Integer
 				| ""

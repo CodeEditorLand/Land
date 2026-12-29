@@ -488,7 +488,7 @@ static Declarations:[Declaration::Type; 16] = [
 	Declaration::Type {
 		Kind:Kind::Enum::ConfigurationModel,
 
-		Producer:"Rest.Fact.Upstream.Contribution.ConfigurationModel",
+		Producer:"Rest.Fact.Upstream.Contribution",
 
 		Version:1,
 
@@ -551,7 +551,7 @@ static Declarations:[Declaration::Type; 16] = [
 	Declaration::Type {
 		Kind:Kind::Enum::ContributionRegistry,
 
-		Producer:"Rest.Fact.Upstream.Contribution.Projection",
+		Producer:"Rest.Fact.Upstream.Contribution",
 
 		Version:1,
 
@@ -560,7 +560,7 @@ static Declarations:[Declaration::Type; 16] = [
 	Declaration::Type {
 		Kind:Kind::Enum::ImplementationState,
 
-		Producer:"Maintain.Implementation",
+		Producer:"Maintain.Derive.Implementation",
 
 		Version:1,
 

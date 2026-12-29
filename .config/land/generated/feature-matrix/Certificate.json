@@ -4,16 +4,16 @@
   "Domain": "Maintain::FeatureMatrix",
   "Generator": "Maintain FeatureMatrix",
   "Version": "feature-matrix/2",
-  "Input": "b3fbe25f98f51640b0f15158b676867fa337143a02bc4c74d80565cb48c5e43b",
-  "Key": "b3fbe25f98f51640b0f15158b676867fa337143a02bc4c74d80565cb48c5e43b",
+  "Input": "7dd4ec3635d5ce3e9e86191d23578a64d0739785997432a372f898cb3e8d830d",
+  "Key": "7dd4ec3635d5ce3e9e86191d23578a64d0739785997432a372f898cb3e8d830d",
   "Dependencies": [],
   "Stages": [],
   "Inputs": [
     {
       "Path": ".config/land/generated/Profile_Descriptors.rs",
       "Kind": "File",
-      "SHA256": "1a60d16b3300037d40e9c96954199cddeda6edab84299f41ab0d318c803c9041",
-      "Bytes": 188755
+      "SHA256": "0bf6a078a2c3485464d5f918d8b3ba78771fd9f88d2d891bf23b6d7c77f3d0dd",
+      "Bytes": 188756
     },
     {
       "Path": ".config/land/generated/pairings.toml",
@@ -11394,8 +11394,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/Environment/Interface/OutputProvider/ChannelLifecycle/RegisterChannel.rs",
       "Kind": "File",
-      "SHA256": "911ef926fbbe8fd17dbf64c6b5aa743e5bf6cb4ca7f9afe352f20f6e38068d28",
-      "Bytes": 2939
+      "SHA256": "075e0f599e4f01ae419b5058ddb8cc78532548cfae5d12e82a9cde2726ae131b",
+      "Bytes": 3260
     },
     {
       "Path": "Element/Mountain/Configuration/Source/Environment/Interface/OutputProvider/ChannelVisibility.rs",
@@ -11856,8 +11856,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/Environment/Interface/WebviewProvider/Configuration/SetWebviewHTMLInner.rs",
       "Kind": "File",
-      "SHA256": "89efa28106fdbd9b6f9d844d6d883f7dc9ce64f4c817e7820f93c8119943d0f8",
-      "Bytes": 3513
+      "SHA256": "ebc31580ea89979ac32bb64c446513959bb2ca194e3d6ec57afe5b883b83ea14",
+      "Bytes": 3743
     },
     {
       "Path": "Element/Mountain/Configuration/Source/Environment/Interface/WebviewProvider/Configuration/SetWebviewOptionsImpl.rs",
@@ -11880,8 +11880,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/Environment/Interface/WebviewProvider/Contract/ImplWebviewProvider.rs",
       "Kind": "File",
-      "SHA256": "2a45ffdb3f724686f8df9225ecdcdc15d92465a9999f6b5f3661493e8c8083a7",
-      "Bytes": 17468
+      "SHA256": "eb4e4c42d64926c7e2bc7880091d6791c6241d2af906f34aae2f191de4b3fabc",
+      "Bytes": 19656
     },
     {
       "Path": "Element/Mountain/Configuration/Source/Environment/Interface/WebviewProvider/InitialState.ts",
@@ -12084,8 +12084,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/Environment/Interface/WebviewProvider/Runtime/StartVisibilityMonitor.rs",
       "Kind": "File",
-      "SHA256": "f59ee10ca437c8d11b0d0069f0028769af699b07b5afb871757cab09cf33525b",
-      "Bytes": 4316
+      "SHA256": "35ebf67a1208809d9fb46d2462ee1564f6406905e7a27ccd5ac59e062905e1dd",
+      "Bytes": 4838
     },
     {
       "Path": "Element/Mountain/Configuration/Source/Environment/Interface/WebviewProvider/Support.rs",
@@ -15672,8 +15672,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/Environment/Transport/IPCProvider/ReactorBestEffort/Proactor.rs",
       "Kind": "File",
-      "SHA256": "25fd705df2dd2813d974d9b05692462fd55b7bce3adcbbc525e8d4ea103937ce",
-      "Bytes": 8419
+      "SHA256": "fbd1624d8c7330269600ff69bf760e1991a3c46d486560563f9f0e8144499ee5",
+      "Bytes": 8856
     },
     {
       "Path": "Element/Mountain/Configuration/Source/Environment/Transport/IPCProvider/ReactorBestEffort/State.rs",
@@ -16098,8 +16098,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/Environment/Transport/StorageProvider/Contract/ImplStorageProvider.rs",
       "Kind": "File",
-      "SHA256": "34c8778c73399bda0a088918fa9c7ac70644e6229811d61e4b6a1b88c77d2939",
-      "Bytes": 26987
+      "SHA256": "221b7526301538315e0e9479ace6176aef01ef3d72dacbe4e880d7fb2bc2bb0b",
+      "Bytes": 28472
     },
     {
       "Path": "Element/Mountain/Configuration/Source/Environment/Transport/StorageProvider/Debouncer.rs",
@@ -16356,8 +16356,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/Environment/Transport/StorageProvider/WatchExtensionStorage.rs",
       "Kind": "File",
-      "SHA256": "506488f5db71f20ef6bb88bdf3865c672e6b93dd19ce471365290fb0bb2eb16b",
-      "Bytes": 7008
+      "SHA256": "d5de51dccf77ccc3ce64f42a751bed08518e68c15adf9ad5ffc63c1bd5633512",
+      "Bytes": 7369
     },
     {
       "Path": "Element/Mountain/Configuration/Source/Environment/Workspace.rs",
@@ -20604,8 +20604,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/Cancellation/Admit.rs",
       "Kind": "File",
-      "SHA256": "ad84c982a5343806d44f9a428782bf22cd97983bd5693f03aeaeb02759f1caee",
-      "Bytes": 6646
+      "SHA256": "935f1c1e6def098044a969fa1c0c4e530fb2d614463e9996e777dc288411d723",
+      "Bytes": 7134
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/Cancellation/BindCurrent.rs",
@@ -22254,8 +22254,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/InitFileSink.rs",
       "Kind": "File",
-      "SHA256": "f16c4ca47c7256a68bfa97309a4c560190e9d928769b3bfbd1563e2c12daeb91",
-      "Bytes": 1669
+      "SHA256": "f95e0052bac3ec09839c7f8fcc026fd661eb337c55e0a8a8282ee1079844e6fe",
+      "Bytes": 1981
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/LogFile.rs",
@@ -22314,8 +22314,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/NotificationProgress/Actor.rs",
       "Kind": "File",
-      "SHA256": "2ef0d1b0549957d3700483987327b9862474b8819a1ca9b4601dd75c0e9ee71b",
-      "Bytes": 16013
+      "SHA256": "cc8ad1e5e4c9eac0927bc9aded25b5fae6f0e01a612d725bf43c44e505afae80",
+      "Bytes": 16810
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/NotificationProgress/Command.rs",
@@ -22338,8 +22338,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/NotificationProgress/Handle.rs",
       "Kind": "File",
-      "SHA256": "e5736217917924fdb845c5574eb35574f5e2a1424485e9d7f21ec0d98eb002b8",
-      "Bytes": 7267
+      "SHA256": "f028edfb103a2ce9fb79fb1595eba8ebbc5d22e84d567798fec19d884a3c8891",
+      "Bytes": 7634
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/NotificationProgress/Outcome.rs",
@@ -22962,8 +22962,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/ReactorConformance/RPC.rs",
       "Kind": "File",
-      "SHA256": "aaae6e622b0e9ec8c4f3ef8ffbe0946feb332a63a63572410dc786dfd09172fb",
-      "Bytes": 42717
+      "SHA256": "c0f646f221d9ae4ba236f1a485d148ec29fc632f8e06677453fbcfc924c38d69",
+      "Bytes": 45042
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/ReactorConformance/Report.rs",
@@ -25146,8 +25146,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/TauriIPCServer/ProcessMessageQueue.rs",
       "Kind": "File",
-      "SHA256": "33e94d4f7fe0fcf8af039b5e16c19d585eb4553ceb412f9e1ee6b4ec28680ffd",
-      "Bytes": 2857
+      "SHA256": "27fc78975184e2cf24e57371d0c267e8d34c7017bdee39dc37bfc356e78980d8",
+      "Bytes": 3033
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/TauriIPCServer/ReceiveMessage.rs",
@@ -25386,8 +25386,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/TauriIPCServer/Server/TauriIPCServer/Dispatch/Fanout.rs",
       "Kind": "File",
-      "SHA256": "d5b45d51cfb17e13e6e4b9487be3042124fd68ad19b8368352899fe90d5a3912",
-      "Bytes": 9056
+      "SHA256": "dce73d9c2cce3869704b8de93bc95d97caf0a8bcd514ad86e48edf4b84f00259",
+      "Bytes": 9556
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/TauriIPCServer/Server/TauriIPCServer/Dispatch/GetConnectionStats.rs",
@@ -26490,8 +26490,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs",
       "Kind": "File",
-      "SHA256": "20d7d78b5baae8b7fdf0e011c87493afc1a8f510e0219d79bd46a66b52ac73cb",
-      "Bytes": 188042
+      "SHA256": "0db0e20e63615623706d7847008e4d4bfd39b9343f2cb86f837b6ddb8b020659",
+      "Bytes": 195610
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/RegisterWindIPCHandlers.rs",
@@ -27000,8 +27000,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Editor/Search/FindInFiles/Fn.rs",
       "Kind": "File",
-      "SHA256": "109597e2062f32d5a4a24090ffc0f0345a6adf31cb834e64a90a1e2a7285b5ee",
-      "Bytes": 6318
+      "SHA256": "4df784ea026c53a86e8f02f8721fc25526958d7b6f72a139e1e3e5eba4cc7e7d",
+      "Bytes": 6773
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Editor/Search/FindInFiles/NormalizeGlobArgument.rs",
@@ -27594,8 +27594,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Editor/Workspaces/EnterWorkSpace.rs",
       "Kind": "File",
-      "SHA256": "3bb855aae01b5e7cb1958ef7c32f1c060c82c5e8752fa37852a373eb9be3a5c2",
-      "Bytes": 11194
+      "SHA256": "bcc5a9ad8258ceccf1df59b05296fd860ceaa4ca8bf1678e58d707a7589c528b",
+      "Bytes": 11671
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Editor/Workspaces/WorkSpacesRouter.rs",
@@ -27684,8 +27684,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/Extension/ExtensionInstall/Fn.rs",
       "Kind": "File",
-      "SHA256": "177d3000901aafadd175f88f215661252d5d9a3140844363add046eaf53320b4",
-      "Bytes": 23164
+      "SHA256": "1ef839dc9cb423d7b003d0d9003979b761623af9ac94121e8a13bdc5a481f8c3",
+      "Bytes": 24089
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/Extension/ExtensionInstall/Gallery_Target.rs",
@@ -27876,8 +27876,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/ExtensionHost/DebugServiceClose/Dispatch/Fn.rs",
       "Kind": "File",
-      "SHA256": "e57c60d3b7bc9bb22f4b05165adb17ba03879e030fd5f9b678c62279d29a7871",
-      "Bytes": 4318
+      "SHA256": "940ea64cde22359c840917b7f5ef4eef3df95956484254379d360a25d9737874",
+      "Bytes": 4607
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/ExtensionHost/DebugServiceReload.rs",
@@ -27918,8 +27918,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/ExtensionHost/DebugServiceReload/Dispatch/Fn.rs",
       "Kind": "File",
-      "SHA256": "809ae83d6e12599f56073cc08a8941e5280a5ca741fc02c5ebe833392a12631c",
-      "Bytes": 6756
+      "SHA256": "2a3865fbcbdf620383476b1ce09281252ca1a9e09f36f74c7bc38820effbe533",
+      "Bytes": 7279
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/ExtensionHost/DebugServiceReload/Lifecycle.rs",
@@ -27960,8 +27960,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/ExtensionHost/ExtensionHostRouter/route.rs",
       "Kind": "File",
-      "SHA256": "ec544f7190ecd9e222f0ba425796b44629a6dccf074ac625a8479fd02b7a3bdb",
-      "Bytes": 7002
+      "SHA256": "ff7c4b501dffe8d3b6e98a17981cbb2468c12032c89756f425521f18345e18ed",
+      "Bytes": 7488
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/ExtensionHost/Routing.rs",
@@ -28506,8 +28506,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/Extensions/ExtensionsRouter/Routing/route.rs",
       "Kind": "File",
-      "SHA256": "2d376d7c2a0eaf2e39c2b4332d6b43d23e656e32547750e6e84d00150dd35bae",
-      "Bytes": 39510
+      "SHA256": "dfc1f0ff496e34a10649c829ea47836d4228e1fba5482e8aee0804494459f0ac",
+      "Bytes": 41988
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/Extensions/GalleryManifest.rs",
@@ -30276,8 +30276,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Native/NativeHost/Shell/Dialog/PickFolder.rs",
       "Kind": "File",
-      "SHA256": "f105351a01838762590ebb04ed445a9e4aab1ff9fd2a25e84eae7fde4db4b488",
-      "Bytes": 7423
+      "SHA256": "5ec5eae09eb6bec3a66c24a489f2b63b0eef5edc51a1dd407dbb69d02c9cc0b2",
+      "Bytes": 8028
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Native/NativeHost/Shell/Dialog/ShowMessageBox.rs",
@@ -30954,8 +30954,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Native/Terminal/Session/ReviveTerminalProcesses.rs",
       "Kind": "File",
-      "SHA256": "043aac97fa5dd1801226a7e3cbc77e1765c1e65f4a4c49e2213cde2dc7f02d85",
-      "Bytes": 6397
+      "SHA256": "245a40a89d667d95aee0c17fb99c3105cc6f8281443b75ba31a4c13594bd1335",
+      "Bytes": 6749
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Native/Terminal/Session/SerializeTerminalState.rs",
@@ -31944,8 +31944,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/SourceControl/Debug/route.rs",
       "Kind": "File",
-      "SHA256": "41e5116757c47e25e281d9d2b862bcbf863ca3179d52d15f0819da1a71186494",
-      "Bytes": 14232
+      "SHA256": "4c4c2e32086b9d8ec60daf2b6c184499b38f27513c66e565a3362b4af2443bb2",
+      "Bytes": 14912
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/SourceControl/Diagnostic.rs",
@@ -32478,8 +32478,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/UserData/UserDataProfiles.rs",
       "Kind": "File",
-      "SHA256": "3c137f2d59fca365b1e3fcef154a922a60088c92df0960bc13e15c073bd3c2b3",
-      "Bytes": 7775
+      "SHA256": "8068ccd802e6489c2980127874868165d64ca5cb295a56b1d15c0c83520c07bd",
+      "Bytes": 8272
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/UserData/UserDataProfiles/Clear.rs",
@@ -32592,8 +32592,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Workspace/Lifecycle/LifecycleAdvancePhase.rs",
       "Kind": "File",
-      "SHA256": "eb36374774fd3c6c760714265230f7a79f0a0784b83afa04a19fa6cef487a88f",
-      "Bytes": 3162
+      "SHA256": "9817813c86b5b9ba3c5e93023340960dfc1ea372e5e71ff6b1255f099c5a79f4",
+      "Bytes": 3389
     },
     {
       "Path": "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Workspace/Lifecycle/Router.rs",
@@ -34116,8 +34116,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/Handler/Legacy/Debug/RegisterDebugAdapter.rs",
       "Kind": "File",
-      "SHA256": "c3b0f0b5c53cac08a6a893e949a6797e7e39b9c2b32eab3878a5559c82dfa53f",
-      "Bytes": 4182
+      "SHA256": "e5180739a063b1a152a0a9de398575f2b29735e4090421c0df05257226d18663",
+      "Bytes": 4419
     },
     {
       "Path": "Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/Handler/Legacy/Debug/StartDebugging.rs",
@@ -34446,8 +34446,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/Method/ImplCocoonService.rs",
       "Kind": "File",
-      "SHA256": "1f420c92f544ae922aab2393639ded3ccb50138619405e0553d89cf9617a5278",
-      "Bytes": 4227
+      "SHA256": "39ba9259732d0cc91c72d4e108b5947a0e34d3d2b247adbfa472f1985e2c3ea2",
+      "Bytes": 4471
     },
     {
       "Path": "Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/Method/New.rs",
@@ -34494,8 +34494,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/Protocol/ChannelSession.rs",
       "Kind": "File",
-      "SHA256": "893eb71e55eebd913f2dd1cc817e5b92781afc808f989d01f7ba438c75267e2b",
-      "Bytes": 13526
+      "SHA256": "bd8c5cb70a7100c118d657726fb6f0b1f93b632bf06b85b1a709893e15055bcf",
+      "Bytes": 14219
     },
     {
       "Path": "Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/Protocol/GenericNotification.rs",
@@ -36744,8 +36744,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/RunTime/Lifecycle/Extension_Host_Restart.rs",
       "Kind": "File",
-      "SHA256": "b147415a50c736eaad0b34d1635c2496eb356156f1c65aad201f64bf866eb2cf",
-      "Bytes": 5108
+      "SHA256": "cd923a025cca693504a5da913f6577939ff361f0bf610fd3e1e4c8d32b62caf2",
+      "Bytes": 5516
     },
     {
       "Path": "Element/Mountain/Configuration/Source/RunTime/Lifecycle/Flow.rs",
@@ -36858,8 +36858,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/RunTime/Shutdown/ShutdownCocoonWithRetry.rs",
       "Kind": "File",
-      "SHA256": "10fcba3df640fa214c493f77a0e347e29fa43e123bab0b1b0faa8890bde9bfd3",
-      "Bytes": 8162
+      "SHA256": "6f15197f519173800f2bf531c4e7ea7ffe6bb552c7086d7b23b2915b4710d010",
+      "Bytes": 8526
     },
     {
       "Path": "Element/Mountain/Configuration/Source/RunTime/Shutdown/ShutdownCocoonWithRetry/EmitExtHostPhase.rs",
@@ -37602,8 +37602,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Debug/CreateEffect.rs",
       "Kind": "File",
-      "SHA256": "1f6639444265665581951806ef50ca8d4a5427ee939b8430e0c76f337310608d",
-      "Bytes": 32199
+      "SHA256": "aa8ea224494ab8d3923f3824af57ae04de0b01db32973fe97fdc0d37b3fbde2c",
+      "Bytes": 34395
     },
     {
       "Path": "Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Debug/Matches.rs",
@@ -37812,8 +37812,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/FileSystem/CreateEffect.rs",
       "Kind": "File",
-      "SHA256": "d13cfcb77ce9b4350fa329ebe3e75deb9086f8093724b27c76a9d261715a4da6",
-      "Bytes": 9983
+      "SHA256": "9e2310c36f54cb02e53ae1be8e350eb70f2451f85442b9e4a246895307b3edeb",
+      "Bytes": 10583
     },
     {
       "Path": "Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/FileSystem/Matches.rs",
@@ -37848,8 +37848,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/FileWatcher/CreateEffect.rs",
       "Kind": "File",
-      "SHA256": "4ccdc565793fe2ed366af23447200e9cd56af250c3260223034ec9ade01e7447",
-      "Bytes": 10648
+      "SHA256": "8d8193cc3f282363c2c5ef3c70ae019d00612fa9262410da1c343115a663a7d8",
+      "Bytes": 11181
     },
     {
       "Path": "Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/FileWatcher/EmitProviderFileEvents.rs",
@@ -38916,8 +38916,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/MainThread/MainThreadServices/CreateEffect.rs",
       "Kind": "File",
-      "SHA256": "2c1f152f531ba028ef8926b7d543793621b88bb90dee9a5d39fb612f4bdd5c87",
-      "Bytes": 96357
+      "SHA256": "2b7e9404d94064123122da103f87861eb6326dd4274e0270123ccf69c764e98d",
+      "Bytes": 101263
     },
     {
       "Path": "Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/MainThread/MainThreadServices/Matches.rs",
@@ -39600,8 +39600,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Task/Execution/SpawnLocalTask.rs",
       "Kind": "File",
-      "SHA256": "953e5af689b6ec3113854e8d435de379c109bb3b0f46ce3d91a314b17fb29c69",
-      "Bytes": 22104
+      "SHA256": "d71341ff191c29908f2358b8bee69c000b68eecc95ffac45e3772163677cdf7e",
+      "Bytes": 23713
     },
     {
       "Path": "Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Task/Execution/TaskProblemDiagnostics.rs",
@@ -40218,8 +40218,8 @@
     {
       "Path": "Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/WindowUI/CreateEffect.rs",
       "Kind": "File",
-      "SHA256": "148d0b5c1f239f346462805152a98f4b7945375235f423be87b1a14e9912876d",
-      "Bytes": 27633
+      "SHA256": "ca08b7f7920ca2b054b7abd006d36cc268177b4750a326107be058346f62cd28",
+      "Bytes": 28948
     },
     {
       "Path": "Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/WindowUI/Matches.rs",

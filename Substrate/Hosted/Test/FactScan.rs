@@ -12,8 +12,10 @@
 //!   corrupt record, reads a miss for missing/corrupt/foreign data, prunes to
 //!   its byte budget and clears every record without touching files outside its
 //!   configured directory.
-//! - The exclusive lock is RAII, refuses a live holder, takes over a stale lock
-//!   and honours cancellation.
+//! - The exclusive lock is RAII, refuses a live holder, takes over a dead-PID
+//!   lock immediately, keeps modification-time age as the fallback for
+//!   unparseable/foreign locks and honours cancellation without touching an
+//!   existing lock.
 //! - Bounded parallel helpers preserve order and clamp worker counts.
 //! - Scan stats render the exact diagnostic line.
 //!
@@ -21,7 +23,7 @@
 //!
 //! - Scratch directories live under the OS temp dir, never under the repo.
 //! - No environment mutation, clock waits beyond one bounded lock refusal or
-//!   repository artifact is used.
+//!   repository artifact is used; dead-PID tests spawn one short-lived child.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
@@ -64,6 +66,33 @@ fn configuration(Directory:PathBuf) -> Configuration::Struct {
 
 		Threads:0,
 	}
+}
+
+/// Spawns a short-lived child, waits for it to exit and returns its now-dead
+/// PID so dead-holder takeover is proven through the real OS liveness probe.
+fn Dead_PID() -> u32 {
+	#[cfg(windows)]
+	let mut Child = std::process::Command::new("cmd")
+		.args(["/C", "exit", "0"])
+		.spawn()
+		.expect("spawn short-lived child");
+
+	#[cfg(not(windows))]
+	let mut Child = std::process::Command::new("sh")
+		.args(["-c", "exit 0"])
+		.spawn()
+		.expect("spawn short-lived child");
+
+	let PID = Child.id();
+
+	let _ = Child.wait();
+
+	assert!(
+		!Hosted::Platform::Process::Is_Alive(PID),
+		"spawned child PID {PID} must be dead"
+	);
+
+	PID
 }
 
 #[test]
@@ -512,6 +541,158 @@ fn Exclusive_Lock_Is_RAII_Refuses_Live_Stale_And_Cancelled() {
 }
 
 #[test]
+fn Exclusive_Lock_Refuses_Live_Holder_And_Foreign_Lock_Until_Age_Fallback() {
+	let Root = Scratch::Dir::Fn("hosted-factscan", "lock-live");
+
+	let Path = Root.join("cache.lock");
+
+	// A lock recording a live PID is a live holder even with a fresh mtime, a
+	// zero wait and a zero manual wall reading: it must not be taken over.
+	let Live = format!("pid={} at=0\n", std::process::id());
+
+	std::fs::write(&Path, &Live).expect("seed live lock");
+
+	let Held = Lock::Exclusive::Fn(
+		&Path,
+		Duration::ZERO,
+		Duration::from_secs(3600),
+		None,
+		&Manual_Clock::New(0),
+	);
+
+	assert!(Held.is_err(), "a live holder is never taken over");
+
+	assert!(Held.err().expect("held error").contains("held by another run"));
+
+	assert_eq!(
+		std::fs::read_to_string(&Path).expect("lock text"),
+		Live,
+		"refusal leaves the live holder's lock untouched"
+	);
+
+	// Foreign/unparseable content and a zero PID are not dead holders: the
+	// modification-time age stays the fallback.
+	for Foreign in ["foreign-holder\n", "pid=0 at=0\n", "pid=abc at=0\n"] {
+		std::fs::write(&Path, Foreign).expect("seed foreign lock");
+
+		let Refused = Lock::Exclusive::Fn(
+			&Path,
+			Duration::ZERO,
+			Duration::from_secs(3600),
+			None,
+			&Manual_Clock::New(0),
+		);
+
+		assert!(Refused.is_err(), "a fresh foreign lock is not taken over");
+
+		assert_eq!(
+			std::fs::read_to_string(&Path).expect("lock text"),
+			Foreign
+		);
+	}
+
+	std::fs::write(&Path, "foreign-holder\n").expect("seed foreign lock");
+
+	let Taken = Lock::Exclusive::Fn(
+		&Path,
+		Duration::ZERO,
+		Duration::from_secs(3600),
+		None,
+		&Manual_Clock::New(10_000_000_000_000_000),
+	)
+	.expect("mtime age fallback takes over an unparseable lock");
+
+	assert!(
+		std::fs::read_to_string(&Path)
+			.expect("lock text")
+			.contains(&format!("pid={}", std::process::id())),
+		"the new holder records its PID"
+	);
+
+	drop(Taken);
+
+	assert!(!Path.exists());
+
+	Scratch::Clean::Fn(&Root);
+}
+
+#[test]
+fn Exclusive_Lock_Takes_Over_A_Dead_PID_Despite_Fresh_Mtime() {
+	let Root = Scratch::Dir::Fn("hosted-factscan", "lock-dead");
+
+	let Path = Root.join("cache.lock");
+
+	let Dead = Dead_PID();
+
+	std::fs::write(&Path, format!("pid={Dead} at=0\n")).expect("seed dead lock");
+
+	// The manual wall reading is before the fresh file mtime, so the age
+	// fallback sees zero age and a zero wait refuses immediately. Only the
+	// provably dead recorded PID makes this lock stale.
+	let Taken = Lock::Exclusive::Fn(
+		&Path,
+		Duration::ZERO,
+		Duration::from_secs(3600),
+		None,
+		&Manual_Clock::New(0),
+	)
+	.expect("dead holder lock is taken over immediately");
+
+	let Text = std::fs::read_to_string(&Path).expect("lock text");
+
+	assert!(
+		Text.contains(&format!("pid={}", std::process::id())),
+		"new holder records its PID: {Text}"
+	);
+
+	assert!(
+		!Text.contains(&format!("pid={Dead} ")),
+		"dead holder PID is replaced: {Text}"
+	);
+
+	drop(Taken);
+
+	assert!(!Path.exists());
+
+	Scratch::Clean::Fn(&Root);
+}
+
+#[test]
+fn Exclusive_Lock_Cancellation_Leaves_A_Dead_Holder_Lock_Untouched() {
+	let Root = Scratch::Dir::Fn("hosted-factscan", "lock-cancel");
+
+	let Path = Root.join("cache.lock");
+
+	let Dead = Dead_PID();
+
+	let Seeded = format!("pid={Dead} at=0\n");
+
+	std::fs::write(&Path, &Seeded).expect("seed dead lock");
+
+	let Cancel = AtomicBool::new(true);
+
+	let Cancelled = Lock::Exclusive::Fn(
+		&Path,
+		Duration::ZERO,
+		Duration::from_secs(3600),
+		Some(&Cancel),
+		&Manual_Clock::New(0),
+	);
+
+	assert!(Cancelled.is_err());
+
+	assert!(Cancelled.err().expect("cancel error").contains("cancelled"));
+
+	assert_eq!(
+		std::fs::read_to_string(&Path).expect("lock text"),
+		Seeded,
+		"cancellation must not remove an existing lock, even a dead-holder one"
+	);
+
+	Scratch::Clean::Fn(&Root);
+}
+
+#[test]
 fn Manual_Clock_Drives_Lock_Wait_And_Stale_Takeover_Without_Sleeping() {
 	let Root = Scratch::Dir::Fn("hosted-factscan", "manual-lock");
 
@@ -689,7 +870,7 @@ fn Configuration_Resolve_Reads_Gate_And_Overrides() {
 
 	let Defaults = Resolve::Fn(&Fallback, "v1");
 
-	assert!(!Defaults.Enabled);
+	assert!(Defaults.Enabled, "the per-file cache is on by default");
 
 	assert_eq!(Defaults.Directory, Fallback);
 
@@ -698,6 +879,16 @@ fn Configuration_Resolve_Reads_Gate_And_Overrides() {
 	assert_eq!(Defaults.Version, "v1");
 
 	assert_eq!(Defaults.Threads, 0);
+
+	// SAFETY: see above.
+	unsafe {
+		std::env::set_var(Gate_Env, "off");
+	}
+
+	assert!(
+		!Resolve::Fn(&Fallback, "v1-off").Enabled,
+		"an explicit false value disables the cache"
+	);
 
 	// SAFETY: see above.
 	unsafe {

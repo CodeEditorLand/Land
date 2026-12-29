@@ -8,7 +8,10 @@
 //!   instead of naming families by hand.
 //! - `Family::Write_With::Fn` MUST replace one family table through its
 //!   generated `Write` and record the scan counters in the projection's
-//!   metadata row.
+//!   metadata row. `Write_Rows` MUST insert only rows whose stored bytes
+//!   differ, remove keys the write no longer owns and leave unchanged rows
+//!   untouched, while keeping the canonical digest, projection metadata and
+//!   commitlog write set identical to a full replace.
 //! - `Family::Set_Digest::Fn` MUST seal a row set as SHA-256 over sorted
 //!   `ID|Digest` lines.
 //! - A row failing validation MUST be refused at write and reported by

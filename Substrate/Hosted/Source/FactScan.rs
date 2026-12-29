@@ -32,9 +32,12 @@
 //!   `Clear::Fn` removes every record and temporary file below `records/`.
 //! - `Lock::Exclusive::Fn` is the cross-process ownership primitive: an
 //!   exclusive `create_new` lock file with pid/timestamp, bounded wait, stale
-//!   takeover and an RAII guard that removes the file on drop. `Prune` and
-//!   `Clear` take the cache lock (`<Directory>/cache.lock`); record reads and
-//!   writes stay lock-free because records are immutable and content-addressed.
+//!   takeover (dead recorded PID immediately through
+//!   `Hosted::Platform::Process::Is_Alive`, modification-time age as the
+//!   fallback for unparseable/foreign locks) and an RAII guard that removes
+//!   the file on drop. `Prune` and `Clear` take the cache lock
+//!   (`<Directory>/cache.lock`); record reads and writes stay lock-free
+//!   because records are immutable and content-addressed.
 //! - `Parallel::{Run, Threads}` bound a scan's rayon pool to
 //!   `1..=Configuration::Max_Threads` and fall back to the process-wide pool
 //!   when a local pool cannot be built.

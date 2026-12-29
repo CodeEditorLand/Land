@@ -22,7 +22,7 @@
 //! - `File::WriteAtomic::Fn` MUST create missing parents, replace an existing
 //!   target, leave no temporary sibling behind and report a blocked parent as
 //!   an error naming the path.
-//! - `File::WriteChangedAtomic::Fn` MUST replace a differing target atomically,
+//! - `File::WriteChanged::Fn` MUST replace a differing target atomically,
 //!   report `false` and leave an identical target untouched (mtime preserved),
 //!   and leave no temporary sibling behind.
 //! - `File::Clear::Fn` MUST remove a stale tree, recreate the directory empty

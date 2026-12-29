@@ -3,10 +3,13 @@
 //! ## Contract
 //!
 //! - `Fn(Fallback_Directory, Version) -> Configuration::Struct`: the cache is
-//!   off unless `LAND_FACT_CACHE` is truthy; `LAND_FACT_CACHE_DIR` overrides
-//!   the directory; `LAND_FACT_CACHE_MAX_BYTES` overrides the byte budget;
-//!   `LAND_FACT_SCAN_THREADS` sets the scan thread count (clamped `1..=64`, `0`
-//!   or invalid = the global rayon pool).
+//!   on unless `LAND_FACT_CACHE` names a false value (`0`, `false`, `off`,
+//!   `no`, `disabled`); the gate default comes from the typed
+//!   `Hosted::Environment::Typed::ReadLandFactCache` owner so the environment
+//!   registry and the resolver share one default. `LAND_FACT_CACHE_DIR`
+//!   overrides the directory; `LAND_FACT_CACHE_MAX_BYTES` overrides the byte
+//!   budget; `LAND_FACT_SCAN_THREADS` sets the scan thread count (clamped
+//!   `1..=64`, `0` or invalid = the global rayon pool).
 //! - `MUST` default the directory to `$CARGO_TARGET_DIR/fact-cache` when that
 //!   variable is set, else `Fallback_Directory` (the caller's build-output
 //!   `fact-cache` directory).
@@ -20,8 +23,7 @@ use std::path::{Path, PathBuf};
 
 /// Resolve the cache configuration from the environment.
 pub fn Fn(Fallback_Directory:&Path, Version:&str) -> super::Struct {
-	let Enabled = crate::Environment::Read::String(super::Gate_Env)
-		.is_some_and(|Value| crate::Text::Truthy::Fn(&Value));
+	let Enabled = crate::Environment::Typed::ReadLandFactCache();
 
 	let Directory = crate::Environment::Read::Os(super::Directory_Env)
 		.filter(|Each| !Each.is_empty())

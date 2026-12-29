@@ -12,12 +12,15 @@
 //! - Refuses every failure as `Err` naming the path and operation (mechanism:
 //!   `Result`/`map_err`).
 //! - `MUST` remove its temporary file on every failure (best effort).
+//! - `Is_Temp(<Name>) -> bool`: answers whether a file name has this writer's
+//!   sibling-temporary shape (`.<target>.<pid>.<unique>.tmp`), so cache owners
+//!   sweep exactly the temporary files this writer can leave behind.
 //!
 //! ## Limits
 //!
 //! - Does not fsync the temporary file or its parent directory.
 //! - Does not skip identical bytes; use `WriteChangedBytes::Fn` or
-//!   `WriteChangedAtomic::Fn` for change-gated writes.
+//!   `WriteChanged::Fn` for change-gated writes.
 //! - A failed replace after removing the target can leave `<Path>` absent;
 //!   callers that need rollback keep their own backup.
 
@@ -76,6 +79,31 @@ pub fn Fn(At:&Path, Bytes:&[u8]) -> Result<(), String> {
 			}
 		},
 	}
+}
+
+/// Whether `Name` is one of this writer's sibling temporary file names:
+/// `.<target>.<pid>.<unique>.tmp`.
+pub fn Is_Temp(Name:&str) -> bool {
+	let Some(Body) = Name.strip_prefix('.').and_then(|Each| Each.strip_suffix(".tmp"))
+	else {
+		return false;
+	};
+
+	let mut Parts = Body.rsplitn(3, '.');
+
+	let (Some(Unique), Some(Pid)) = (Parts.next(), Parts.next()) else {
+		return false;
+	};
+
+	let Some(Target) = Parts.next() else {
+		return false;
+	};
+
+	!Target.is_empty()
+		&& !Unique.is_empty()
+		&& !Pid.is_empty()
+		&& Unique.chars().all(|Each| Each.is_ascii_digit())
+		&& Pid.chars().all(|Each| Each.is_ascii_digit())
 }
 
 /// A collision-free temporary sibling beside `At`.

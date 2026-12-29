@@ -6,6 +6,12 @@
 //!   refuse a duplicate key within a kind, replace each kind present in one
 //!   redb write transaction, and write `Metadata/derived/<Kind>` plus
 //!   `Metadata/derived/<Kind>/digest` in the same transaction.
+//! - The replacement MUST insert only rows whose stored bytes differ and
+//!   remove keys absent from the incoming rows; unchanged rows and unchanged
+//!   metadata stay untouched while the canonical row digest, metadata bytes
+//!   and returned row count remain identical to a full replace.
+//! - A kind whose stored row digest already equals the incoming canonical row
+//!   digest MUST skip the row table entirely.
 //! - `Write` MUST encode rows before opening the transaction and MUST NOT hold
 //!   the write lock while encoding.
 //! - Rows are stored as `Codec::Encode` bytes; no JSON value is written for row
@@ -75,23 +81,6 @@ pub(super) fn Write(
 	let mut Total = 0usize;
 
 	for (Kind, Encoded) in &Encoded_By_Kind {
-		{
-			let mut Table =
-				Write.open_table(Kind.Table()).map_err(|Problem| {
-					format!("open derived table `{}`: {Problem}", Kind.Name())
-				})?;
-
-			Table.retain(|_, _| false).map_err(|Problem| {
-				format!("clear derived table `{}`: {Problem}", Kind.Name())
-			})?;
-
-			for (Key, Bytes) in Encoded {
-				Table.insert(Key.as_str(), Bytes.as_slice()).map_err(
-					|Problem| format!("write derived row `{Key}`: {Problem}"),
-				)?;
-			}
-		}
-
 		let Row_Digest = Digest::Rows(Encoded);
 
 		let mut Provenance:BBTreeSet<&str> = BBTreeSet::new();
@@ -120,23 +109,107 @@ pub(super) fn Write(
 				format!("encode derived digest `{}`: {Problem}", Kind.Name())
 			})?;
 
+		let Metadata_Key = format!("Metadata/derived/{}", Kind.Name());
+
+		let Digest_Key = format!("Metadata/derived/{}/digest", Kind.Name());
+
 		let mut Metadata_Table = Write
 			.open_table(
 				Tabular::Storage::Table::Foundation::Identity::Metadata::Const,
 			)
 			.map_err(|Problem| format!("open Metadata table: {Problem}"))?;
 
-		let Metadata_Key = format!("Metadata/derived/{}", Kind.Name());
+		let Stored_Metadata = match Metadata_Table
+			.get(Metadata_Key.as_str())
+			.map_err(|Problem| format!("read `{Metadata_Key}`: {Problem}"))?
+		{
+			Some(Existing) => Some(Existing.value().to_vec()),
 
-		Metadata_Table
-			.insert(Metadata_Key.as_str(), Metadata_Bytes.as_slice())
-			.map_err(|Problem| format!("write `{Metadata_Key}`: {Problem}"))?;
+			None => None,
+		};
 
-		let Digest_Key = format!("Metadata/derived/{}/digest", Kind.Name());
+		let Stored_Digest = match Metadata_Table
+			.get(Digest_Key.as_str())
+			.map_err(|Problem| format!("read `{Digest_Key}`: {Problem}"))?
+		{
+			Some(Existing) => Some(Existing.value().to_vec()),
 
-		Metadata_Table
-			.insert(Digest_Key.as_str(), Digest_Bytes.as_slice())
-			.map_err(|Problem| format!("write `{Digest_Key}`: {Problem}"))?;
+			None => None,
+		};
+
+		let Rows_Current =
+			Stored_Digest.as_deref() == Some(Digest_Bytes.as_slice());
+
+		if !Rows_Current {
+			let mut Table =
+				Write.open_table(Kind.Table()).map_err(|Problem| {
+					format!("open derived table `{}`: {Problem}", Kind.Name())
+				})?;
+
+			let Incoming:BBTreeSet<&str> =
+				Encoded.iter().map(|(Key, _)| Key.as_str()).collect();
+
+			let Existing_Count = Table.len().map_err(|Problem| {
+				format!("count derived rows `{}`: {Problem}", Kind.Name())
+			})?;
+
+			let mut Missing = 0usize;
+
+			for (Key, Bytes) in Encoded {
+				let (Unchanged, Found) = match Table
+					.get(Key.as_str())
+					.map_err(|Problem| {
+						format!("read derived row `{Key}`: {Problem}")
+					})? {
+					Some(Existing) => {
+						(Existing.value() == Bytes.as_slice(), true)
+					},
+
+					None => (false, false),
+				};
+
+				if !Unchanged {
+					Table.insert(Key.as_str(), Bytes.as_slice()).map_err(
+						|Problem| {
+							format!("write derived row `{Key}`: {Problem}")
+						},
+					)?;
+				}
+
+				if !Found {
+					Missing += 1;
+				}
+			}
+
+			// Every incoming key already existed and the counts agree, so the
+			// key sets are equal and no stale key can exist.
+			if Missing > 0 || Existing_Count as usize != Encoded.len() {
+				Table
+					.retain(|Key, _| Incoming.contains(Key))
+					.map_err(|Problem| {
+						format!(
+							"remove stale derived rows `{}`: {Problem}",
+							Kind.Name()
+						)
+					})?;
+			}
+		}
+
+		if Stored_Metadata.as_deref() != Some(Metadata_Bytes.as_slice()) {
+			Metadata_Table
+				.insert(Metadata_Key.as_str(), Metadata_Bytes.as_slice())
+				.map_err(|Problem| {
+					format!("write `{Metadata_Key}`: {Problem}")
+				})?;
+		}
+
+		if !Rows_Current {
+			Metadata_Table
+				.insert(Digest_Key.as_str(), Digest_Bytes.as_slice())
+				.map_err(|Problem| {
+					format!("write `{Digest_Key}`: {Problem}")
+				})?;
+		}
 
 		Total += Encoded.len();
 	}
@@ -151,6 +224,6 @@ pub(super) fn Write(
 use std::path::Path;
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-use redb::ReadableTable;
+use redb::{ReadableTable, ReadableTableMetadata};
 
 use super::{Codec, Digest, Kind, Row, Schema};

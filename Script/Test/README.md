@@ -126,9 +126,14 @@ node Script/Test/run.mjs --lane node --out Element/Rest/Target/Microsoft/VSCode/
 pnpm Test:Upstream:Browser -- --out Element/Rest/Target/Microsoft/VSCode/out/vs --variant Full
 $env:LAND_TEST_BROWSER_MODE = 'tauri'; $env:LAND_REPL_PORT = '5051'
 
-# Test packages are a separate artifact root; product packaging refuses test trees.
-pwsh -File ..\.notes\scripts\Package-Variant.ps1 -Variant Bundled -Flavor Bundled `
-  -Profile debug-bundled -TestBuild -Force
+# Package a profile through the typed Build owner after the build stages.
+# `--Test` turns on the opt-in upstream test staging axis for the build; the
+# package itself is produced by `Build::Package::Stage::Stage_Package`.
+cargo run -q -p Maintain -- Build --Profile debug-bundled --Test --Package
+
+# Or materialize/verify an already-built profile directly.
+cargo run -q -p Maintain -- Build Package Stage --Profile debug-bundled
+cargo run -q -p Maintain -- Build Package Verify --PackageRoot <package dir>
 
 # Electron oracle is separately gated and never runs automatically.
 $env:LAND_ELECTRON_ORACLE = '1'
@@ -137,9 +142,12 @@ pnpm Test:Oracle:Electron -- check
 
 Test-build identity (`mode + roots + harness`) is part of Rest's reuse marker,
 the frontend fingerprint and the bundle-cache fingerprint. Production/release
-profiles refuse test staging. `-TestBuild` packages under `built-test` by
-default and records the manifest summary in `BUILD.json`; normal packaging
-refuses a target containing the test harness.
+profiles refuse test staging. Packaging is owned by `Build::Package`
+(`Maintain Build Package Stage|Verify|Probe|Ledger`; `Maintain Build --Package`
+stages after the build). The typed package owner does not yet derive test-build
+evidence, so packages record `buildKind=product` and `test: null`; there is no
+`built-test` root and packaging does not refuse a tree containing
+`vs/land-test`.
 
 ## Manifest contract
 

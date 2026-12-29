@@ -15,8 +15,8 @@
 //! ## Limits
 //!
 //! - Does not fsync the temporary file or its parent directory.
-//! - Does not skip identical bytes; use `WriteChanged::Fn` or
-//!   `WriteChangedAtomic::Fn` for change-gated writes.
+//! - Does not skip identical bytes; use `WriteChanged::Fn` for change-gated
+//!   writes.
 //! - A failed replace after removing the target can leave `<Path>` absent;
 //!   callers that need rollback keep their own backup.
 

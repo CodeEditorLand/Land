@@ -23,9 +23,6 @@ pub mod WriteAtomicBytes;
 #[path = "WriteChanged.rs"]
 pub mod WriteChanged;
 
-#[path = "WriteChangedAtomic.rs"]
-pub mod WriteChangedAtomic;
-
 #[path = "WriteChangedBytes.rs"]
 pub mod WriteChangedBytes;
 

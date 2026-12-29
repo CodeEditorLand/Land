@@ -1,7 +1,8 @@
 //! # LibraryStore::Foundation::Family::Write_With
 
-/// Replace one family table with the rows a derivation produced and record the
-/// scan counters in the projection's metadata row.
+/// Replace one family table with the rows a derivation produced (writing only
+/// changed rows) and record the scan counters in the projection's metadata row
+/// when that metadata changed. Returns the number of rows inserted or replaced.
 pub fn Fn<T>(
 	Store:&Path,
 

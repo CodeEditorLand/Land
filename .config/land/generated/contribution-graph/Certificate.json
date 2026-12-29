@@ -11,32 +11,32 @@
   "Inputs": [
     {
       "Path": "Target/Knowledge.redb#commands",
-      "Kind": "Missing",
-      "SHA256": "",
+      "Kind": "File",
+      "SHA256": "ad42ebcb3753366acbffb8bef6f87e23284a103bebc4e6883373983d0ab0bb7a",
       "Bytes": 0
     },
     {
       "Path": "Target/Knowledge.redb#contributions",
-      "Kind": "Missing",
-      "SHA256": "",
+      "Kind": "File",
+      "SHA256": "82f7962db80054b3d5b27ad0b052f50b57c551d4d553f8efd8d71fcd44aabec0",
       "Bytes": 0
     },
     {
       "Path": "Target/Knowledge.redb#extensionpoints",
-      "Kind": "Missing",
-      "SHA256": "",
+      "Kind": "File",
+      "SHA256": "e129140ebafa6d32f062af01a0c4c6a921417f42156a947ac99cfad78a769a99",
       "Bytes": 0
     },
     {
       "Path": "Target/Knowledge.redb#keybindings",
-      "Kind": "Missing",
-      "SHA256": "",
+      "Kind": "File",
+      "SHA256": "19c3e4c85713a8a7c77a6b88db5e3073308a1b36d8bd18fe16777d74c9f8c91c",
       "Bytes": 0
     },
     {
       "Path": "Target/Knowledge.redb#menus",
-      "Kind": "Missing",
-      "SHA256": "",
+      "Kind": "File",
+      "SHA256": "71bdc8f2b3390db1a5a2257129429b4e347931d26ed472925667ab37c2ddb40b",
       "Bytes": 0
     }
   ],

@@ -1,8 +1,15 @@
 //! # LibraryStore::Foundation::Family::Write_Rows
 
-/// Replace a table's rows with the validated, JSON-encoded rows. When
-/// `Projection` names `(projection, schema)`, the same transaction writes the
-/// `Metadata/<projection>` row `{ Schema, Scope: "global" }`.
+/// Replace a table's rows with the validated, JSON-encoded rows. A replacing
+/// write whose incoming canonical digest already equals the stored projection
+/// digest and whose projection metadata exists skips the row table entirely.
+/// Otherwise rows whose stored bytes already equal the encoded bytes are left
+/// untouched, keys the write no longer owns are removed, and only changed rows
+/// are inserted. When `Projection` names `(projection, schema)`, the same
+/// transaction writes the `Metadata/<projection>` row
+/// `{ Schema, Scope: "global" }` and its canonical digest when the table
+/// content changed. Returns the number of rows inserted or replaced (the
+/// changed rows), not the size of the incoming row set.
 pub fn Fn<T:Serialize>(
 	Store:&Path,
 
@@ -65,8 +72,8 @@ pub fn Fn<T:Serialize>(
 	let Owners:Option<bbtree::unsync::BBTreeSet<String>> =
 		Scope.map(|Scope| Rows.iter().map(|Each| Scope(Each)).collect());
 
-	crate::Foundation::Family::Txn::Fn(Store, || {
-		let Removed_Raw =
+	let Written = crate::Foundation::Family::Txn::Fn(Store, || {
+		let (Removed_Raw, Written) =
 			Write_Active::Fn(At, &Encoded, &Owners, Projection, Append)?;
 
 		// A key removed and re-inserted in the same write is an update, not a
@@ -76,7 +83,9 @@ pub fn Fn<T:Serialize>(
 
 		// The write set entry is `Name:Count` plus the added and removed keys
 		// separated by unit/record separators, so a reader can diff rows per
-		// commit (`Fanout::Changes_Of`).
+		// commit (`Fanout::Changes_Of`). `Count` and `Added` keep the logical
+		// replacement set a full replace always recorded; only the physical
+		// row writes are skipped for unchanged rows.
 		Pending_Writes.with(|Cell| {
 			Cell.borrow_mut().push(format!(
 				"{Name}:{Count}\u{1}{}\u{1}{}",
@@ -93,10 +102,10 @@ pub fn Fn<T:Serialize>(
 		// same transaction; a hook failure aborts the write with it.
 		crate::Flow::Hook::Dispatch::Fn(Store, Name, "After")?;
 
-		Ok(())
+		Ok(Written)
 	})?;
 
-	Ok(Count)
+	Ok(Written)
 }
 
 use super::*;

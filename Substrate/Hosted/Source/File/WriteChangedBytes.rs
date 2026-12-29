@@ -7,8 +7,7 @@
 //!   (unique sibling temporary + rename) when they differ; answers whether the
 //!   file changed.
 //! - `MUST` skip the write when existing bytes equal `Bytes` (mechanism: the
-//!   `Existing == Bytes` early return); `WriteChanged::Fn` and
-//!   `WriteChangedAtomic::Fn` delegate here.
+//!   `Existing == Bytes` early return); `WriteChanged::Fn` delegates here.
 //!
 //! ## Limits
 //!

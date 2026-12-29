@@ -16,7 +16,7 @@ Gate = "ownership"
 Regen = "cargo build -p Common"
 Policy = "CheckedIn"
 Inputs = ["Substrate/Hosted/Source/ErrorTaxonomy.rs", "Element/Common/Configuration/Source/Communication/Telemetry/Schema.rs"]
-Outputs = ["Element/Common/Configuration/Source/Generated/ErrorTaxonomy.rs", "Element/Common/Configuration/Source/Generated/TelemetrySchema.rs", "Element/Common/TypeScript/Generated/TelemetrySchema.ts", "Element/Common/TypeScript/Function/ErrorTaxonomy.ts"]
+Outputs = ["Element/Common/Configuration/Source/Generated/ErrorTaxonomy.rs", "Element/Common/Configuration/Source/Generated/TelemetrySchema.rs", "Element/Common/Configuration/Source/Generated/ProviderRegistration.rs", "Element/Common/Configuration/Source/Generated/TransportPolicy.rs", "Element/Common/TypeScript/Generated/TelemetrySchema.ts", "Element/Common/TypeScript/Generated/ProviderRegistration/ProviderRegistration.ts", "Element/Common/TypeScript/Generated/TransportPolicy.ts", "Element/Common/TypeScript/Function/ErrorTaxonomy.ts"]
 
 [[Producers]]
 ID = "Maintain.AssetTables"
@@ -31,7 +31,7 @@ Certificate = "Element/Mountain/Configuration/Generated/Asset/Tables.certificate
 Gate = "AssetTablesGate"
 Regen = "cargo run -q -p Maintain -- AssetTables"
 Policy = "CheckedIn"
-Inputs = ["Substrate/Hosted/Source/MIME/FromExtension.rs", "Target/Knowledge.redb", "Dependency/Microsoft/Dependency/Editor/extensions/theme-abyss/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-defaults/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-kimbie-dark/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-modern-icons/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-monokai-dimmed/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-monokai/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-quietlight/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-red/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-seti/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-solarized-dark/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-solarized-light/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-tomorrow-night-blue/package.nls.json"]
+Inputs = ["Substrate/Hosted/Source/MIME/FromExtension.rs", "Target/Knowledge.redb#Upstream.Contribution", "Dependency/Microsoft/Dependency/Editor/extensions/theme-abyss/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-defaults/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-kimbie-dark/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-modern-icons/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-monokai-dimmed/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-monokai/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-quietlight/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-red/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-seti/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-solarized-dark/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-solarized-light/package.nls.json", "Dependency/Microsoft/Dependency/Editor/extensions/theme-tomorrow-night-blue/package.nls.json"]
 Outputs = ["Element/Mountain/Configuration/Generated/Asset/Tables.rs", "Element/Sky/Source/Generated/Asset/Themes.ts", "Element/Mountain/Configuration/Generated/Asset/Tables.certificate.json"]
 
 [[Producers]]
@@ -47,7 +47,7 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Regen = "cargo run -p Maintain -- Build --Profile debug-mountain"
 Policy = "CheckedIn"
-Inputs = ["Target/Knowledge.redb"]
+Inputs = ["Target/Knowledge.redb#Upstream.PromptLocation"]
 Outputs = ["Element/Mountain/Configuration/Generated/Rest/AgentDirectories.rs"]
 
 [[Producers]]
@@ -63,8 +63,24 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Regen = "cargo run -p Maintain -- Build --Profile debug-mountain"
 Policy = "DirectiveOnly"
-Inputs = ["Target/Knowledge.redb (rails and capabilities)"]
+Inputs = ["Target/Knowledge.redb#Contract.Selection"]
 Outputs = []
+
+[[Producers]]
+ID = "Maintain.Build.Mountain.Commands"
+Kind = "Generator"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Producer = "Model from Knowledge.redb"
+Source = "Element/Maintain/Configuration/Source/Build/Transaction/Mountain/Fact/Commands/Fn.rs"
+Version = "1.0.0"
+Schema = "Land.Mountain.Commands/1"
+Certificate = ""
+Gate = "MountainSourceGeneratedCheck"
+Regen = "cargo run -p Maintain -- Build --Profile debug-mountain"
+Policy = "CheckedIn"
+Inputs = ["Target/Knowledge.redb#Contract.Command"]
+Outputs = ["Element/Mountain/Configuration/Generated/Rest/Commands.rs"]
 
 [[Producers]]
 ID = "Maintain.Build.Mountain.Constants"
@@ -79,7 +95,7 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Regen = "cargo run -p Maintain -- Build --Profile debug-mountain"
 Policy = "CheckedIn"
-Inputs = ["Target/Knowledge.redb"]
+Inputs = ["Target/Knowledge.redb#Upstream.Constant"]
 Outputs = ["Element/Mountain/Configuration/Generated/Rest/Constants.rs"]
 
 [[Producers]]
@@ -95,7 +111,7 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Regen = "cargo run -p Maintain -- Build --Profile debug-mountain"
 Policy = "CheckedIn"
-Inputs = ["Target/Knowledge.redb (Editor plan)", "Element/Maintain/Configuration/Source/Build/Transaction/Mountain/Model/Header/EditorModel.md"]
+Inputs = ["Target/Knowledge.redb#Build.Plan.Editor", "Element/Maintain/Configuration/Source/Build/Transaction/Mountain/Model/Header/EditorModel.md"]
 Outputs = ["Element/Mountain/Configuration/Generated/Rest/EditorModel.rs"]
 
 [[Producers]]
@@ -111,7 +127,7 @@ Certificate = ""
 Gate = "MountainEffectClaimsCheck"
 Regen = "cargo run -p Maintain -- Build --Profile debug-mountain"
 Policy = "CheckedIn"
-Inputs = ["Target/Knowledge.redb"]
+Inputs = ["Target/Knowledge.redb#Upstream.EffectClaim"]
 Outputs = ["Element/Mountain/Configuration/Generated/Rest/EffectClaims.rs"]
 
 [[Producers]]
@@ -143,8 +159,8 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Regen = "cargo run -p Maintain -- Build --Profile debug-mountain"
 Policy = "CheckedIn"
-Inputs = ["Target/Knowledge.redb (commands and terminals)"]
-Outputs = ["Element/Mountain/Configuration/Generated/Rest/Commands.rs", "Element/Mountain/Configuration/Generated/Rest/Terminals.rs"]
+Inputs = ["Target/Knowledge.redb#Contract.Command"]
+Outputs = ["Element/Mountain/Configuration/Generated/Rest/Terminals.rs"]
 
 [[Producers]]
 ID = "Maintain.Build.Mountain.Lifecycle"
@@ -159,7 +175,7 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Regen = "cargo run -p Maintain -- Build --Profile debug-mountain"
 Policy = "CheckedIn"
-Inputs = ["Target/Knowledge.redb"]
+Inputs = ["Target/Knowledge.redb#Upstream.LifecyclePhase"]
 Outputs = ["Element/Mountain/Configuration/Generated/Rest/Lifecycle.rs"]
 
 [[Producers]]
@@ -191,7 +207,7 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Regen = "cargo run -p Maintain -- Build --Profile debug-mountain"
 Policy = "CheckedIn"
-Inputs = ["Target/Knowledge.redb (all registry families)"]
+Inputs = ["Target/Knowledge.redb#Contract.Command"]
 Outputs = ["Element/Mountain/Configuration/Generated/Rest/Conditions.rs", "Element/Mountain/Configuration/Generated/Rest/Mined.rs", "Element/Mountain/Configuration/Generated/Rest/Consumers.rs", "Element/Mountain/Configuration/Generated/Rest/Schemas.rs", "Element/Mountain/Configuration/Generated/Rest/Services.rs", "Element/Mountain/Configuration/Generated/Rest/Boundaries.rs", "Element/Mountain/Configuration/Generated/Rest/Channels.rs", "Element/Mountain/Configuration/Generated/Rest/Proxies.rs", "Element/Mountain/Configuration/Generated/Rest/ExtensionPoints.rs", "Element/Mountain/Configuration/Generated/Rest/StateFamilies.rs", "Element/Mountain/Configuration/Generated/Rest/Menus.rs", "Element/Mountain/Configuration/Generated/Rest/Hosts.rs", "Element/Mountain/Configuration/Generated/Rest/HostEntries.rs", "Element/Mountain/Configuration/Generated/Rest/Capabilities.rs", "Element/Mountain/Configuration/Generated/Rest/Extensions.rs", "Element/Mountain/Configuration/Generated/Rest/Keybindings.rs", "Element/Mountain/Configuration/Generated/Rest/Requirement.rs", "Element/Mountain/Configuration/Generated/Rest/Hooks.rs", "Element/Mountain/Configuration/Generated/Rest/Compositions.rs", "Element/Mountain/Configuration/Generated/Rest/Selections.rs", "Element/Mountain/Configuration/Generated/Rest/Rails.rs", "Element/Mountain/Configuration/Generated/Rest/Subscriptions.rs", "Element/Mountain/Configuration/Generated/Rest/Connections.rs", "Element/Mountain/Configuration/Generated/Rest/Freezes.rs", "Element/Mountain/Configuration/Generated/Rest/Locks.rs", "Element/Mountain/Configuration/Generated/Rest/Views.rs", "Element/Mountain/Configuration/Generated/Rest/Concepts.rs", "Element/Mountain/Configuration/Generated/Rest/Columns.rs", "Element/Mountain/Configuration/Generated/Rest/Filters.rs", "Element/Mountain/Configuration/Generated/Rest/Listeners.rs", "Element/Mountain/Configuration/Generated/Rest/Indexes.rs", "Element/Mountain/Configuration/Generated/Rest/Settlement.rs"]
 
 [[Producers]]
@@ -223,7 +239,7 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Regen = "cargo run -p Maintain -- Build --Profile debug-mountain"
 Policy = "CheckedIn"
-Inputs = ["Target/Knowledge.redb"]
+Inputs = ["Target/Knowledge.redb#Upstream.TauriConfig"]
 Outputs = ["Element/Mountain/Configuration/Generated/Rest/TauriConfig.rs"]
 
 [[Producers]]
@@ -270,9 +286,9 @@ Schema = "Land.Codegen.DTO/1"
 Certificate = "Element/Sky/Source/Generated/DTO/Certificate.json"
 Gate = "DTOParity"
 Regen = "cargo run -q -p Maintain -- Codegen DTO"
-Policy = "CheckedIn"
+Policy = "Mixed"
 Inputs = ["Element/Maintain/Configuration/Source/Derive/DTO/Manifest.rs", "Element/Maintain/Configuration/Source/Derive/DTO/Manifest", "Element/Common/Configuration/Source", "Element/Mountain/Configuration/Source", "Element/Maintain/Configuration/Source/Contract.rs", "Element/Maintain/Configuration/Source/Contract", "Dependency/Microsoft/Dependency/Editor/src/vs/workbench/api/common/extHost.protocol.ts", "Dependency/Microsoft/Dependency/Editor/src/vs/platform/accessibility/common/accessibility.ts", "Element/Common/Configuration/Source/Services/Project/Storage/DTO/StorageEntry.rs", "Element/Common/Configuration/Source/Services/Project/Storage/DTO/StorageChangeEvent.rs", "Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Dispatch/Sky/Fn.rs"]
-Outputs = ["Element/Sky/Source/Generated/DTO", "Element/Mountain/Configuration/Generated/DTO", "Element/Sky/Source/Generated/DTO/Certificate.json", "Element/Common/TypeScript/Generated/Contract/CrossLanguage.ts", "Element/Common/Configuration/Source/Generated/Contract/CrossLanguage.rs", "Element/Common/Configuration/Source/Generated/Contract.rs"]
+Outputs = ["Element/Sky/Source/Generated/DTO", "Element/Mountain/Configuration/Generated/DTO", "Element/Sky/Source/Generated/DTO/Certificate.json", "Element/Common/TypeScript/Generated/Contract/CrossLanguage.ts", "Element/Common/Configuration/Source/Generated/Contract/CrossLanguage.rs", "Element/Common/Configuration/Source/Generated/Contract.rs", "Target/Knowledge.redb#DerivedCrossLanguage"]
 
 [[Producers]]
 ID = "Maintain.Codegen.DiagnosticRegistry"
@@ -382,9 +398,9 @@ Schema = "Land.MainThreadProtocolTable/1"
 Certificate = ""
 Gate = "CodegenCheck"
 Regen = "cargo run -q -p Maintain -- Codegen MainThreadProtocol"
-Policy = "CheckedIn"
+Policy = "Mixed"
 Inputs = ["Target/Knowledge.redb#Upstream.VSCodeProtocol", "Element/Maintain/Configuration/Source/Codegen/Generator/MainThreadProtocol/Policy.rs"]
-Outputs = ["Element/Cocoon/Source/Protocol/Generated/MainThreadProtocol.ts"]
+Outputs = ["Element/Cocoon/Source/Protocol/Generated/MainThreadProtocol.ts", "Target/Knowledge.redb#DerivedMainThreadProtocol"]
 
 [[Producers]]
 ID = "Maintain.Codegen.ObjectOwnership"
@@ -463,7 +479,7 @@ Certificate = ""
 Gate = "CodegenCheck"
 Regen = "cargo run -q -p Maintain -- Codegen Services"
 Policy = "CheckedIn"
-Inputs = ["Element/Maintain/Configuration/Source/Codegen/Generator/Services/Record/Manifest.rs", "Target/Knowledge.redb"]
+Inputs = ["Element/Maintain/Configuration/Source/Codegen/Generator/Services/Record/Manifest.rs", "Target/Knowledge.redb#Contract.Service", "Target/Knowledge.redb#Contract.Schema"]
 Outputs = ["Element/Sky/Source/Function/Sky/Bridge/Services.d.ts", "Element/Sky/Source/Function/Sky/Bridge/Services.Registry.ts", "Element/Common/Configuration/Source/Generated/ServiceRegistry.rs"]
 
 [[Producers]]
@@ -479,7 +495,7 @@ Certificate = ""
 Gate = "CodegenCheck"
 Regen = "cargo run -q -p Maintain -- Codegen SkyBridgeAdapters"
 Policy = "CheckedIn"
-Inputs = ["Target/Knowledge.redb#Upstream.VSCodeProtocol", "Target/Knowledge.redb#DerivedMainThreadProtocol", "Element/Maintain/Configuration/Codegen/SkyBridgeAdaptersPolicy.json"]
+Inputs = ["Target/Knowledge.redb#Upstream.VSCodeProtocol", "Target/Knowledge.redb#DerivedMainThreadProtocol", "Element/Maintain/Configuration/Codegen/SkyBridgeAdaptersPolicy.json", "Element/Cocoon/Source/Protocol/Generated/MainThreadProtocol.ts"]
 Outputs = ["Element/Sky/Source/Generated/Bridge/SkyBridgeAdapters.ts"]
 
 [[Producers]]
@@ -543,7 +559,7 @@ Certificate = ""
 Gate = "CodegenCheck"
 Regen = "cargo run -q -p Maintain -- Codegen Transport"
 Policy = "CheckedIn"
-Inputs = ["Target/Knowledge.redb", "Element/Common/Configuration/Source/Workbench/IPC/Channel.rs", "Element/Common/Configuration/Source/Workbench/IPC/SkyEvent.rs", "Element/Common/Configuration/Source/Workbench/IPC/ChannelStub.rs", "Element/Mountain/Configuration/Generated/Water/RPC.rs", "Element/Mountain/Configuration/Generated/Water/Route.rs", "Element/Cocoon/Configuration/Generated/MainContext.ts", "Element/Vine/Configuration/Generated/RPC.rs", "Element/Vine/Configuration/Generated/Water.proto", "Element/Cocoon/Source/Protocol/Generated/ReverseRoutes.ts", "Element/Mountain/Configuration/Source/IPC/Generated/HandlerRegistry.rs", "Element/Mountain/Configuration/Generated/Rest/EffectClaims.rs", "Element/Mountain/Configuration/Source/IPC/ChannelServer/Registry.rs"]
+Inputs = ["Target/Knowledge.redb#Contract.Channel", "Target/Knowledge.redb#Contract.Command", "Target/Knowledge.redb#Contract.Proxy", "Target/Knowledge.redb#Contract.Schema", "Target/Knowledge.redb#Contract.Service", "Target/Knowledge.redb#Inventory.Surface", "Target/Knowledge.redb#Lifecycle.Event", "Element/Common/Configuration/Source/Workbench/IPC/Channel.rs", "Element/Common/Configuration/Source/Workbench/IPC/SkyEvent.rs", "Element/Common/Configuration/Source/Workbench/IPC/ChannelStub.rs", "Element/Mountain/Configuration/Generated/Water/RPC.rs", "Element/Mountain/Configuration/Generated/Water/Route.rs", "Element/Cocoon/Configuration/Generated/MainContext.ts", "Element/Vine/Configuration/Generated/RPC.rs", "Element/Vine/Configuration/Generated/Water.proto", "Element/Cocoon/Source/Protocol/Generated/ReverseRoutes.ts", "Element/Mountain/Configuration/Source/IPC/Generated/HandlerRegistry.rs", "Element/Mountain/Configuration/Generated/Rest/EffectClaims.rs", "Element/Mountain/Configuration/Source/IPC/ChannelServer/Registry.rs"]
 Outputs = ["Element/Mountain/Configuration/Generated/Transport/Manifest.rs", "Element/Mountain/Configuration/Generated/Transport/DispatchGraph.rs", "Element/Wind/Source/Transport/Generated/DispatchGraph.ts"]
 
 [[Producers]]
@@ -607,7 +623,7 @@ Certificate = "Element/Mountain/Configuration/Source/IPC/ReactorConformance/Gene
 Gate = "ConformanceGate"
 Regen = "cargo run -q -p Maintain -- Derivations Emit --Only Maintain.Conformance"
 Policy = "CheckedIn"
-Inputs = ["Element/Mountain/Configuration/Source/IPC/ReactorConformance/*.rs", "Element/Mountain/Configuration/Source/IPC/ReactorConformance/*/*.rs", "Substrate/Reactor/Source/Conformance.rs", "Substrate/Reactor/Source/Conformance/*.rs"]
+Inputs = ["Element/Mountain/Configuration/Source/IPC/ReactorConformance/*.rs", "Element/Mountain/Configuration/Source/IPC/ReactorConformance/*/*.rs", "Substrate/Reactor/Source/Conformance.rs", "Substrate/Reactor/Source/Conformance/*.rs", "Target/Knowledge.redb#DerivedReactorConformanceCertificate"]
 Outputs = ["Element/Mountain/Configuration/Source/IPC/ReactorConformance/Generated/Certificates.certificate.json"]
 
 [[Producers]]
@@ -622,9 +638,9 @@ Schema = "Land.Certificate/1"
 Certificate = ".config/land/generated/contribution-graph/Certificate.json"
 Gate = "ContributionGraphCheck"
 Regen = "cargo run -q -p Maintain -- ContributionGraph Emit"
-Policy = "CheckedIn"
-Inputs = ["Target/Knowledge.redb"]
-Outputs = ["Element/Maintain/Configuration/Generated/ContributionGraph.rs", "Element/Maintain/Configuration/Generated/ContributionGraph.ts", "Element/Maintain/Configuration/Generated/ContributionGraphLiveness.ts", "Element/Rest/Configuration/Generated/ContributionLiveness.rs", ".config/land/generated/contribution-graph/Certificate.json"]
+Policy = "Mixed"
+Inputs = ["Target/Knowledge.redb#Contract.Command", "Target/Knowledge.redb#Inventory.Menu", "Target/Knowledge.redb#Inventory.Keybinding", "Target/Knowledge.redb#Interface.ExtensionPoint", "Target/Knowledge.redb#Upstream.Contribution"]
+Outputs = ["Element/Maintain/Configuration/Generated/ContributionGraph.rs", "Element/Maintain/Configuration/Generated/ContributionGraph.ts", "Element/Maintain/Configuration/Generated/ContributionGraphLiveness.ts", "Element/Rest/Configuration/Generated/ContributionLiveness.rs", ".config/land/generated/contribution-graph/Certificate.json", "Target/Knowledge.redb#DerivedContributionGraphReport"]
 
 [[Producers]]
 ID = "Maintain.DecisionPolicy"
@@ -638,9 +654,9 @@ Schema = "Land.DecisionPolicy/1"
 Certificate = ""
 Gate = "DecisionPolicyCheck"
 Regen = "cargo run -q -p Maintain -- DecisionPolicy"
-Policy = "CheckedIn"
+Policy = "Mixed"
 Inputs = ["Element/Maintain/Configuration/Source/DecisionPolicy", "Substrate/Hosted/Source/Backoff/Policy.rs"]
-Outputs = ["Element/Common/TypeScript/Generated/DecisionPolicy/DecisionPolicy.ts", "Element/Mountain/Configuration/Generated/DecisionPolicy/DecisionPolicy.rs"]
+Outputs = ["Element/Common/TypeScript/Generated/DecisionPolicy/DecisionPolicy.ts", "Element/Mountain/Configuration/Generated/DecisionPolicy/DecisionPolicy.rs", "Target/Knowledge.redb#DerivedDecisionPolicy"]
 
 [[Producers]]
 ID = "Maintain.Derive.FactKeys"
@@ -670,8 +686,8 @@ Schema = "Land.ImplementationState/1"
 Certificate = ""
 Gate = "ImplementationStateCheck"
 Regen = "cargo run -q -p Maintain -- Implementation"
-Policy = "CheckedIn"
-Inputs = ["Target/Knowledge.redb", "Element/Mountain/Configuration/Generated/Water/Surfaces.rs", "Element/Mountain/Configuration/Override/Water/Surfaces.rs", "Element/Mountain/Configuration/Generated/Water/RPC.rs", "Element/Mountain/Configuration/Generated/Water/Route.rs", "Element/Cocoon/Configuration/Generated/MainContext.ts", "Element/Mountain/Configuration/Source/IPC/Generated/HandlerRegistry.rs", "Element/Mountain/Configuration/Generated/Rest/EffectClaims.rs", "Element/Cocoon/Source/Protocol/Generated/ReverseRoutes.ts", "Element/Mountain/Configuration/Generated/Rest/TrackModel.rs", "Element/Common/Configuration/Source/Workbench/IPC/Channel.rs", "Element/Common/Configuration/Source/Workbench/IPC/SkyEvent.rs", "Element/Sky/Source/Function/Generated/SkyChannels.ts"]
+Policy = "BuildOnly"
+Inputs = ["Target/Knowledge.redb#Contract.Channel", "Target/Knowledge.redb#Contract.Proxy", "Target/Knowledge.redb#Contract.Schema", "Target/Knowledge.redb#Contract.Service", "Element/Mountain/Configuration/Generated/Water/Surfaces.rs", "Element/Mountain/Configuration/Override/Water/Surfaces.rs", "Element/Mountain/Configuration/Generated/Water/RPC.rs", "Element/Mountain/Configuration/Generated/Water/Route.rs", "Element/Cocoon/Configuration/Generated/MainContext.ts", "Element/Mountain/Configuration/Source/IPC/Generated/HandlerRegistry.rs", "Element/Mountain/Configuration/Generated/Rest/EffectClaims.rs", "Element/Cocoon/Source/Protocol/Generated/ReverseRoutes.ts", "Element/Mountain/Configuration/Generated/Rest/TrackModel.rs", "Element/Common/Configuration/Source/Workbench/IPC/Channel.rs", "Element/Common/Configuration/Source/Workbench/IPC/SkyEvent.rs", "Element/Sky/Source/Function/Generated/SkyChannels.ts"]
 Outputs = ["Target/Knowledge.redb#DerivedImplementationState"]
 
 [[Producers]]
@@ -702,9 +718,9 @@ Schema = "Land.Certificate/1"
 Certificate = ".config/land/generated/feature-core/Certificate.json"
 Gate = "FeatureCoreCheck"
 Regen = "cargo run -q -p Maintain -- FeatureCore"
-Policy = "CheckedIn"
+Policy = "Mixed"
 Inputs = [".config/land/profiles.toml", ".config/land/generated/pairings.toml", ".config/land/generated/Profile_Descriptors.rs", "Element/Mountain/Cargo.toml", "Element/Rest/Cargo.toml", "Element/Maintain/Cargo.toml", "Element/Air/Cargo.toml", ".config/land/generated/profiles", "Element/Maintain/Configuration/Source/FeatureCore"]
-Outputs = [".config/land/generated/feature-core/Certificate.json", "Element/Mountain/Configuration/Generated/FeatureCore/Manifest.rs", "Element/Sky/Source/Generated/FeatureCore/Defines.ts", "Element/Common/TypeScript/Generated/FeatureCore/Runtime.ts"]
+Outputs = [".config/land/generated/feature-core/Certificate.json", "Element/Mountain/Configuration/Generated/FeatureCore/Manifest.rs", "Element/Sky/Source/Generated/FeatureCore/Defines.ts", "Element/Common/TypeScript/Generated/FeatureCore/Runtime.ts", "Target/Knowledge.redb#DerivedFeatureGraph"]
 
 [[Producers]]
 ID = "Maintain.FeatureMatrix"
@@ -723,22 +739,6 @@ Inputs = [".config/land/profiles.toml", ".config/land/generated/pairings.toml", 
 Outputs = [".config/land/generated/feature-matrix/Certificate.json"]
 
 [[Producers]]
-ID = "Maintain.Format.Context.Generated"
-Kind = "Artifact"
-Owner = "Maintain"
-Crate = "LibraryMaintain"
-Producer = "Maintain Format Context Generated"
-Source = "Element/Maintain/Configuration/Source/Format/Context/Generated.rs"
-Version = "1"
-Schema = "Land.Maintain.Format.Context/1"
-Certificate = ""
-Gate = "ownership"
-Regen = "cargo run -q -p Maintain -- Ownership"
-Policy = "CheckedIn"
-Inputs = ["Element/Maintain/Configuration/Source/Format/Context/Generated.rs"]
-Outputs = ["Element/Maintain/Configuration/Source/Format/Context/Generated/Generated.rs", "Element/Maintain/Configuration/Source/Format/Context/Generated/Head.rs", "Element/Maintain/Configuration/Source/Format/Context/Generated/Refusals.rs", "Element/Maintain/Configuration/Source/Format/Context/Generated/Says.rs"]
-
-[[Producers]]
 ID = "Maintain.KnowledgeDCE"
 Kind = "Artifact"
 Owner = "Maintain"
@@ -750,9 +750,9 @@ Schema = "Land.Certificate/1"
 Certificate = ".config/land/generated/knowledge-dce/Certificate.json"
 Gate = "knowledge-dce"
 Regen = "cargo run -q -p Maintain -- KnowledgeDCE"
-Policy = "CheckedIn"
+Policy = "Mixed"
 Inputs = [".config/land/generated/Profile_Descriptors.rs", ".config/land/generated/profiles", "Element/Common/Configuration/Source/Runtime/Build/Define/Table.rs", "Target/Knowledge.redb#Upstream.FactScan", "Element/Wind/Source/Configuration/Route/Value/Overlays.ts", "Element/Wind/Source/IPC/Channel.ts", "Element/Wind/Source/IPC/ChannelRouteMap.ts", "Element/Wind/Source/Service/TauriMainProcessService/Tier/_IsMountainOwnedRoute.ts", "Element/Wind/Source/Shim/Type/ShimLevel.ts", "Element/Wind/Source/Utility/Tier.ts"]
-Outputs = [".config/land/generated/knowledge-dce/Certificate.json", "Element/Wind/Source/Service/TauriMainProcessService/Tier/Generated/RouteDispatch.ts"]
+Outputs = [".config/land/generated/knowledge-dce/Certificate.json", "Element/Wind/Source/Service/TauriMainProcessService/Tier/Generated/RouteDispatch.ts", "Target/Knowledge.redb#DerivedKnowledgeDCEPlan", "Target/Knowledge.redb#DerivedKnowledgeDCEState"]
 
 [[Producers]]
 ID = "Maintain.LanguageAssociations"
@@ -767,7 +767,7 @@ Certificate = "Element/Mountain/Configuration/Generated/Fact/LanguageAssociation
 Gate = "LanguageAssociationsGate"
 Regen = "cargo run -q -p Maintain -- LanguageAssociations"
 Policy = "CheckedIn"
-Inputs = ["Target/Knowledge.redb", "Element/Mountain/Configuration/LanguageAssociations.json"]
+Inputs = ["Target/Knowledge.redb#Upstream.Contribution", "Element/Mountain/Configuration/LanguageAssociations.json"]
 Outputs = ["Element/Mountain/Configuration/Generated/Fact/LanguageAssociations.rs", "Element/Mountain/Configuration/Generated/Fact/LanguageAssociations.certificate.json"]
 
 [[Producers]]
@@ -798,9 +798,9 @@ Schema = "Land.Provenance/1"
 Certificate = ""
 Gate = "provenance"
 Regen = "cargo run -q -p Maintain -- Provenance"
-Policy = "DirectiveOnly"
+Policy = "BuildOnly"
 Inputs = ["Element/Maintain/Configuration/Source/Registry.rs", "Element/Maintain/Configuration/Source/Registry", "Element/Maintain/Configuration/Source/Provenance"]
-Outputs = []
+Outputs = ["Target/Knowledge.redb#DerivedProvenanceLedger"]
 
 [[Producers]]
 ID = "Maintain.ReactorDescriptors"
@@ -817,6 +817,22 @@ Regen = "cargo run -q -p Maintain -- Gate"
 Policy = "DirectiveOnly"
 Inputs = ["Element/Common/Configuration/Source/Workbench/IPC/Channel.rs", "Element/Common/Configuration/Source/Workbench/IPC/Channel/Priority/Priority.rs", "Substrate/Store/Source/Foundation/Vocabulary.rs", "Element/Mountain/Configuration/Source/IPC/ReactorCommands/Descriptor/Rows.rs", "Element/Mountain/Configuration/Source/IPC/ReactorDomainCommands/Descriptor/Rows.rs"]
 Outputs = []
+
+[[Producers]]
+ID = "Maintain.Registry"
+Kind = "Artifact"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Producer = "Maintain Registry"
+Source = "Element/Maintain/Configuration/Source/Registry/Projection.rs"
+Version = "1"
+Schema = "Land.Derived.GenerationRegistry/1"
+Certificate = ""
+Gate = "DerivationLedgerCheck"
+Regen = "cargo run -q -p Maintain -- Build --Profile debug-mountain"
+Policy = "BuildOnly"
+Inputs = ["Element/Maintain/Configuration/Source/Registry.rs", "Element/Maintain/Configuration/Source/Registry", "Element/Maintain/Configuration/Source/Registry/Projection.rs"]
+Outputs = ["Target/Knowledge.redb#DerivedGenerationRegistry"]
 
 [[Producers]]
 ID = "Maintain.RestFacts"
@@ -847,7 +863,7 @@ Certificate = ""
 Gate = "ServiceGraphGate"
 Regen = "cargo run -q -p Maintain -- ServiceGraph"
 Policy = "DirectiveOnly"
-Inputs = ["Dependency/Microsoft/Dependency/Editor/src", "Element/Sky/Source", "Element/Wind/Source", "Element/Mountain/Configuration/Source", "Target/Knowledge.redb"]
+Inputs = ["Dependency/Microsoft/Dependency/Editor/src", "Element/Sky/Source", "Element/Wind/Source", "Element/Mountain/Configuration/Source", "Target/Knowledge.redb#Contract.Service", "Target/Knowledge.redb#Foundation.Consumer", "Element/Rest/Generated/Fact"]
 Outputs = []
 
 [[Producers]]
@@ -862,9 +878,9 @@ Schema = "Land.StateAuthority/1"
 Certificate = ""
 Gate = "StateAuthorityCheck"
 Regen = "cargo run -q -p Maintain -- StateAuthority"
-Policy = "CheckedIn"
+Policy = "Mixed"
 Inputs = ["Element/Maintain/Configuration/Source/Codegen/Generator/Services/Record/Manifest.rs", "Target/Knowledge.redb#DerivedMainThreadProtocol", "Element/Sky/Source/Function/Sky/Bridge", "Element/Sky/Source/Function/Sky/Bridge/Function/InstallSkyBridge.ts", "Element/Wind/Source/IPC/SkyEvent.ts"]
-Outputs = ["Element/Common/TypeScript/Generated/StateAuthority/StateAuthority.ts"]
+Outputs = ["Element/Common/TypeScript/Generated/StateAuthority/StateAuthority.ts", "Target/Knowledge.redb#DerivedStateAuthority"]
 
 [[Producers]]
 ID = "Maintain.Template"
@@ -943,7 +959,7 @@ Certificate = ""
 Gate = "ownership"
 Regen = "cargo build -p Mountain"
 Policy = "DirectiveOnly"
-Inputs = ["Element/Rest/Configuration/Generated/ConfigurationModel.rs", "Element/Mountain/Configuration/Generated/Water/Surfaces.rs", "Element/Mountain/Configuration/Generated/Transport/Manifest.rs", "Element/Mountain/Configuration/Generated/FeatureCore/Manifest.rs", "Element/Mountain/Configuration/Generated/Fact/Keys.rs", "Element/Mountain/Configuration/Generated/Fact/VSCodeAPI.rs", "Element/Mountain/Configuration/Generated/Fact/VSCodeDts.rs", "Element/Mountain/Configuration/Generated/Fact/LanguageAssociations.rs", "Element/Mountain/Configuration/Generated/Asset/Tables.rs", "Element/Mountain/Configuration/Generated/IPC/CommandWire.rs"]
+Inputs = ["Element/Rest/Configuration/Generated/ConfigurationModel.rs", "Element/Mountain/Configuration/Generated/Water/Surfaces.rs", "Element/Mountain/Configuration/Generated/Transport/Manifest.rs", "Element/Mountain/Configuration/Generated/Transport/DispatchGraph.rs", "Element/Mountain/Configuration/Generated/FeatureCore/Manifest.rs", "Element/Mountain/Configuration/Generated/Fact/Keys.rs", "Element/Mountain/Configuration/Generated/Fact/VSCodeAPI.rs", "Element/Mountain/Configuration/Generated/Fact/VSCodeDts.rs", "Element/Mountain/Configuration/Generated/Fact/LanguageAssociations.rs", "Element/Mountain/Configuration/Generated/Asset/Tables.rs", "Element/Mountain/Configuration/Generated/IPC/CommandWire.rs"]
 Outputs = []
 
 [[Producers]]
@@ -968,7 +984,7 @@ Kind = "Artifact"
 Owner = "Mountain"
 Crate = "LibraryMountain"
 Producer = "Mountain Consumer RestVSCodeFacts"
-Source = "Element/Mountain/Configuration/Source/IPC/ReactorSchema/Facts.rs"
+Source = "Element/Mountain/Configuration/Source/Environment/Language/ReactorProviders/Providers/Catalog.rs"
 Version = "1"
 Schema = "Land.Mountain.Consumer/1"
 Certificate = ""
@@ -977,38 +993,6 @@ Regen = "cargo build -p Mountain"
 Policy = "DirectiveOnly"
 Inputs = ["Element/Mountain/Configuration/Generated/Fact/VSCodeAPI.rs", "Element/Mountain/Configuration/Generated/Fact/VSCodeDts.rs"]
 Outputs = []
-
-[[Producers]]
-ID = "Mountain.FactTable.Tables.Generated"
-Kind = "Artifact"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Producer = "Mountain FactTable Tables Generated"
-Source = "Element/Mountain/Configuration/Source/FactTable/Tables/Generated.rs"
-Version = "1"
-Schema = "Land.Mountain.FactTable.Generated/1"
-Certificate = ""
-Gate = "ownership"
-Regen = "cargo run -q -p Maintain -- Ownership"
-Policy = "CheckedIn"
-Inputs = ["Element/Mountain/Configuration/Source/FactTable/Tables/Generated.rs"]
-Outputs = ["Element/Mountain/Configuration/Source/FactTable/Tables/Generated/Commands.rs", "Element/Mountain/Configuration/Source/FactTable/Tables/Generated/Commands/ImplFactTable.rs", "Element/Mountain/Configuration/Source/FactTable/Tables/Generated/Environment.rs", "Element/Mountain/Configuration/Source/FactTable/Tables/Generated/Environment/ImplFactTable.rs", "Element/Mountain/Configuration/Source/FactTable/Tables/Generated/Freezes.rs", "Element/Mountain/Configuration/Source/FactTable/Tables/Generated/Freezes/ImplFactTable.rs", "Element/Mountain/Configuration/Source/FactTable/Tables/Generated/Terminals.rs", "Element/Mountain/Configuration/Source/FactTable/Tables/Generated/Terminals/ImplFactTable.rs"]
-
-[[Producers]]
-ID = "Mountain.RPC.Generated"
-Kind = "Artifact"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Producer = "Mountain RPC Generated"
-Source = "Element/Mountain/Configuration/Source/RPC/Generated.rs"
-Version = "1"
-Schema = "Land.Mountain.RPC.Generated/1"
-Certificate = ""
-Gate = "ownership"
-Regen = "cargo run -q -p Maintain -- Ownership"
-Policy = "CheckedIn"
-Inputs = ["Element/Mountain/Configuration/Source/RPC/Generated.rs"]
-Outputs = ["Element/Mountain/Configuration/Source/RPC/Generated/Dispatch.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Dispatch/Outcome.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Dispatch/Resolve.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Dispatch/Resolve_Handler.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Dispatch/Resolve_Method.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Family.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Family/EVIDENCE.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Family/Handle.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Family/PREFIX.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Family/Resolve.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Family/Resolve_Surface.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Family/Split.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Contract.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Contract/ExpectedDispatch.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Contract/ExpectedGaps.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Contract/Input.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Contract/Lookup.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Contract/Summary.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Contract/Summary/Detail.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Contract/Summary/Passed.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Reporting.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Reporting/Check.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Reporting/Report.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Scanning.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Scanning/Route_Classified.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Scanning/Rust_Files.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Scanning/Scan_Tree.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Verification.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Verification/Evaluate.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Verification/Generated_Lookup.rs", "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Verification/Generated_Lookup/ImplLookup.rs"]
 
 [[Producers]]
 ID = "Mountain.ReactorConformance"
@@ -1027,22 +1011,6 @@ Inputs = ["Element/Mountain/Configuration/Source/IPC/ReactorConformance.rs", "El
 Outputs = ["Target/Knowledge.redb#DerivedReactorConformanceCertificate"]
 
 [[Producers]]
-ID = "Mountain.TileSet.Generated"
-Kind = "Artifact"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Producer = "Mountain TileSet Generated"
-Source = "Element/Mountain/Configuration/Source/TileSet/Generated.rs"
-Version = "1"
-Schema = "Land.Mountain.TileSet.Generated/1"
-Certificate = ""
-Gate = "ownership"
-Regen = "cargo run -q -p Maintain -- Ownership"
-Policy = "CheckedIn"
-Inputs = ["Element/Mountain/Configuration/Source/TileSet/Generated.rs"]
-Outputs = ["Element/Mountain/Configuration/Source/TileSet/Generated/ImplTileSet.rs"]
-
-[[Producers]]
 ID = "Rest.Fact.TauriConfig"
 Kind = "Artifact"
 Owner = "Rest"
@@ -1056,30 +1024,30 @@ Gate = "derivations"
 Regen = "cargo run -q -p Maintain -- Facts"
 Policy = "BuildOnly"
 Inputs = ["Element/Mountain/tauri.conf.json"]
-Outputs = ["Target/Knowledge.redb"]
+Outputs = ["Target/Knowledge.redb#Upstream.TauriConfig"]
 
 [[Producers]]
 ID = "Rest.Fact.Upstream.Contribution"
 Kind = "Artifact"
 Owner = "Rest"
 Crate = "LibraryRest"
-Producer = "Rest Fact Upstream Contribution"
+Producer = "Rest Fact"
 Source = "Element/Rest/Configuration/Source/Fact/Upstream/Contribution/Projection.rs"
 Version = "1"
 Schema = "Land.Rest.Fact.Contribution/1"
 Certificate = ""
 Gate = "facts"
 Regen = "cargo run -q -p Maintain -- Facts"
-Policy = "CheckedIn"
+Policy = "Mixed"
 Inputs = ["Target/Knowledge.redb#Upstream.Contribution", "Element/Rest/Configuration/Source/Fact/Upstream/Contribution.rs"]
-Outputs = ["Element/Rest/Configuration/Generated/ConfigurationModel.rs", "Element/Rest/Configuration/Generated/ContributionRegistry.rs", "Element/Sky/Source/Generated/ContributionRegistry.ts"]
+Outputs = ["Element/Rest/Configuration/Generated/ConfigurationModel.rs", "Element/Rest/Configuration/Generated/ContributionRegistry.rs", "Element/Sky/Source/Generated/ContributionRegistry.ts", "Target/Knowledge.redb#DerivedContributionRegistry", "Target/Knowledge.redb#DerivedConfigurationModel"]
 
 [[Producers]]
 ID = "Rest.Fact.Upstream.VSCodeSchema"
 Kind = "Artifact"
 Owner = "Rest"
 Crate = "LibraryRest"
-Producer = "Rest Fact Upstream VSCodeSchema"
+Producer = "Rest Inspect Fact"
 Source = "Element/Rest/Configuration/Source/Fact/Upstream/VSCodeSchema/Write.rs"
 Version = "1"
 Schema = "Land.Rest.Fact.VSCodeSchema/1"
@@ -1089,22 +1057,6 @@ Regen = "cargo run -q -p Maintain -- Facts"
 Policy = "CheckedIn"
 Inputs = ["Element/Rest/Configuration/Source/Fact/Upstream/VSCodeSchema/Write.rs", "Target/Knowledge.redb#Upstream.VSCodeAPI", "Target/Knowledge.redb#Upstream.VSCodeDTS", "Target/Knowledge.redb#Upstream.VSCodeDTSSurface"]
 Outputs = ["Element/Mountain/Configuration/Generated/Fact/VSCodeAPI.rs", "Element/Mountain/Configuration/Generated/Fact/VSCodeDts.rs"]
-
-[[Producers]]
-ID = "Rest.Server.Generated"
-Kind = "Artifact"
-Owner = "Rest"
-Crate = "LibraryRest"
-Producer = "Rest Server Generated"
-Source = "Element/Rest/Configuration/Source/Server.rs"
-Version = "1"
-Schema = "Land.Rest.Server.Generated/1"
-Certificate = ""
-Gate = "ownership"
-Regen = "cargo build -p Rest"
-Policy = "CheckedIn"
-Inputs = ["Element/Rest/Configuration/Source/Server.rs"]
-Outputs = ["Element/Rest/Configuration/Source/Server/Generated/Agent_Host_Crypto.rs", "Element/Rest/Configuration/Source/Server/Generated/Serialize_Data.rs", "Element/Rest/Configuration/Source/Server/Generated/Tabbed.rs"]
 
 [[Producers]]
 ID = "Store.Freeze.Platform"
@@ -1121,6 +1073,22 @@ Regen = "cargo run -q -p Maintain -- Derivations Emit --Only Store.Freeze.Platfo
 Policy = "BuildOnly"
 Inputs = ["Dependency/Microsoft/Dependency/Editor/src/vs/base/common/platform.ts"]
 Outputs = [".config/land/generated/platform-freeze/Certificate.json"]
+
+[[Producers]]
+ID = "Water.Emit"
+Kind = "Artifact"
+Owner = "Water"
+Crate = "LibraryWater"
+Producer = "Water"
+Source = "Element/Water/Emit/Source/Stage/Emit/Write_Manifest.rs"
+Version = "1"
+Schema = "Land.Derived.WaterEmitState/1"
+Certificate = ""
+Gate = "WaterEmitCheck"
+Regen = "cargo run -p Maintain -- Build --Profile debug-mountain"
+Policy = "BuildOnly"
+Inputs = ["Element/Water/Emit/Source/Stage/Emit/Write_Manifest.rs", "Element/Water/Emit/Source/Protocol/Cocoon/Write_Cocoon.rs", "Element/Water/Emit/Source/Protocol/Vine/Write_Vine.rs", "Element/Water/Emit/Source/Surface/SurfaceTree/Write_Element.rs"]
+Outputs = ["Target/Knowledge.redb#DerivedWaterEmitState"]
 
 [[Producers]]
 ID = "Water.Emit.Cocoon"
@@ -1191,7 +1159,7 @@ ID = "Water.Surface"
 Kind = "Artifact"
 Owner = "Water"
 Crate = "LibraryWater"
-Producer = "Water Surface"
+Producer = "Water"
 Source = "Element/Water/Surface/Source/Surface.rs"
 Version = "1"
 Schema = "Land.Water.Surface/1"
@@ -1201,22 +1169,6 @@ Regen = "cargo run -q -p Water -- Surface"
 Policy = "CheckedIn"
 Inputs = ["Element/Water/Surface/Source/Surface.rs", "Element/Water/SurfaceTable.rs"]
 Outputs = ["Element/Water/Generated/Water/ILanguageFeaturesService.rs"]
-
-[[Producers]]
-ID = "Wind.Types.Rest.Generated"
-Kind = "Artifact"
-Owner = "Wind"
-Crate = "LibraryWind"
-Producer = "Wind Types Rest Generated"
-Source = "Element/Wind/Source/Types/Rest/Generated/base/common/uri.d.ts"
-Version = "1"
-Schema = "Land.Wind.Types.Rest.Generated/1"
-Certificate = ""
-Gate = "ownership"
-Regen = "cargo run -q -p Maintain -- Ownership"
-Policy = "CheckedIn"
-Inputs = ["Element/Wind/Source/Types/Rest/Generated/base/common/uri.d.ts"]
-Outputs = ["Element/Wind/Source/Types/Rest/Generated/base/common/charCode.d.ts", "Element/Wind/Source/Types/Rest/Generated/base/common/marshallingIds.d.ts", "Element/Wind/Source/Types/Rest/Generated/base/common/path.d.ts", "Element/Wind/Source/Types/Rest/Generated/base/common/platform.d.ts", "Element/Wind/Source/Types/Rest/Generated/base/common/process.d.ts", "Element/Wind/Source/Types/Rest/Generated/base/common/uri.d.ts", "Element/Wind/Source/Types/Rest/Generated/nls.d.ts"]
 
 [[Producers]]
 ID = "tools.build-config"
@@ -3038,13 +2990,13 @@ Format = "TypedTypeScript"
 Freshness = "gate:CodegenCheck"
 Certificate = ""
 Gate = "CodegenCheck"
-Consumers = ["Cocoon", "Maintain", "Maintain.Codegen.MainThreadProtocol", "Maintain.Tools.TauriSurface"]
+Consumers = ["Cocoon", "Maintain", "Maintain.Codegen.MainThreadProtocol", "Maintain.Codegen.SkyBridgeAdapters", "Maintain.Tools.TauriSurface"]
 Declared = true
 Exists = true
 
 [[Artifacts]]
 Path = "Element/Cocoon/Source/Protocol/Generated/ReverseAdapters.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Cocoon"
@@ -3056,11 +3008,11 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Cocoon", "Maintain", "Maintain.Codegen.Reverse", "Maintain.Tools.TauriSurface"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Cocoon/Source/Protocol/Generated/ReversePolicy.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Cocoon"
@@ -3072,11 +3024,11 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Cocoon", "Maintain", "Maintain.Codegen.Reverse", "Maintain.Tools.TauriSurface"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Cocoon/Source/Protocol/Generated/ReverseProtocol.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Cocoon"
@@ -3088,11 +3040,11 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Cocoon", "Maintain", "Maintain.Codegen.Reverse", "Maintain.Tools.TauriSurface"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Cocoon/Source/Protocol/Generated/ReverseRoutes.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Cocoon"
@@ -3104,7 +3056,7 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Cocoon", "Maintain", "Maintain.Codegen.Reverse", "Maintain.Codegen.Transport", "Maintain.Derive.Implementation", "Maintain.Tools.TauriSurface"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/Configuration/Source/Generated/BuildInfo.rs"
@@ -3219,22 +3171,6 @@ Declared = true
 Exists = true
 
 [[Artifacts]]
-Path = "Element/Common/Configuration/Source/Generated/NLS.rs"
-Kind = "Unowned"
-Owner = ""
-Crate = ""
-Host = "Common"
-Producer = ""
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "none"
-Certificate = ""
-Gate = ""
-Consumers = ["Common", "Maintain", "Maintain.Codegen.DTO", "Maintain.Tools.TauriSurface"]
-Declared = false
-Exists = true
-
-[[Artifacts]]
 Path = "Element/Common/Configuration/Source/Generated/NLS/Locales.rs"
 Kind = "File"
 Owner = "Maintain"
@@ -3300,18 +3236,18 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/Configuration/Source/Generated/ProviderRegistration.rs"
-Kind = "Unowned"
-Owner = ""
-Crate = ""
+Kind = "File"
+Owner = "Common"
+Crate = "LibraryCommon"
 Host = "Common"
-Producer = ""
+Producer = "Common.Build.Projections"
 Storage = "CheckedIn"
 Format = "TypedRust"
-Freshness = "none"
+Freshness = "gate:ownership"
 Certificate = ""
-Gate = ""
-Consumers = ["Common", "Maintain", "Maintain.Codegen.DTO", "Maintain.Tools.TauriSurface"]
-Declared = false
+Gate = "ownership"
+Consumers = ["Common", "Common.Build.Projections", "Maintain", "Maintain.Codegen.DTO", "Maintain.Tools.TauriSurface"]
+Declared = true
 Exists = true
 
 [[Artifacts]]
@@ -3364,18 +3300,18 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/Configuration/Source/Generated/TransportPolicy.rs"
-Kind = "Unowned"
-Owner = ""
-Crate = ""
+Kind = "File"
+Owner = "Common"
+Crate = "LibraryCommon"
 Host = "Common"
-Producer = ""
+Producer = "Common.Build.Projections"
 Storage = "CheckedIn"
 Format = "TypedRust"
-Freshness = "none"
+Freshness = "gate:ownership"
 Certificate = ""
-Gate = ""
-Consumers = ["Common", "Maintain", "Maintain.Codegen.DTO", "Maintain.Tools.TauriSurface"]
-Declared = false
+Gate = "ownership"
+Consumers = ["Common", "Common.Build.Projections", "Maintain", "Maintain.Codegen.DTO", "Maintain.Tools.TauriSurface"]
+Declared = true
 Exists = true
 
 [[Artifacts]]
@@ -3572,7 +3508,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/ObjectOwnership.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Common"
@@ -3584,7 +3520,7 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Common", "Maintain", "Maintain.Codegen.ObjectOwnership"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/PathLayout.ts"
@@ -3620,18 +3556,18 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/ProviderRegistration/ProviderRegistration.ts"
-Kind = "Unowned"
-Owner = ""
-Crate = ""
+Kind = "File"
+Owner = "Common"
+Crate = "LibraryCommon"
 Host = "Common"
-Producer = ""
+Producer = "Common.Build.Projections"
 Storage = "CheckedIn"
 Format = "TypedTypeScript"
-Freshness = "none"
+Freshness = "gate:ownership"
 Certificate = ""
-Gate = ""
-Consumers = ["Common"]
-Declared = false
+Gate = "ownership"
+Consumers = ["Common", "Common.Build.Projections"]
+Declared = true
 Exists = true
 
 [[Artifacts]]
@@ -3684,18 +3620,18 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/TransportPolicy.ts"
-Kind = "Unowned"
-Owner = ""
-Crate = ""
+Kind = "File"
+Owner = "Common"
+Crate = "LibraryCommon"
 Host = "Common"
-Producer = ""
+Producer = "Common.Build.Projections"
 Storage = "CheckedIn"
 Format = "TypedTypeScript"
-Freshness = "none"
+Freshness = "gate:ownership"
 Certificate = ""
-Gate = ""
-Consumers = ["Common"]
-Declared = false
+Gate = "ownership"
+Consumers = ["Common", "Common.Build.Projections"]
+Declared = true
 Exists = true
 
 [[Artifacts]]
@@ -3823,70 +3759,6 @@ Freshness = "gate:WorkspaceTopologyCheck"
 Certificate = ""
 Gate = "WorkspaceTopologyCheck"
 Consumers = ["Maintain", "Maintain.WorkspaceTopology"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Maintain/Configuration/Source/Format/Context/Generated/Generated.rs"
-Kind = "File"
-Owner = "Maintain"
-Crate = "LibraryMaintain"
-Host = "Maintain"
-Producer = "Maintain.Format.Context.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Format.Context.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Maintain/Configuration/Source/Format/Context/Generated/Head.rs"
-Kind = "File"
-Owner = "Maintain"
-Crate = "LibraryMaintain"
-Host = "Maintain"
-Producer = "Maintain.Format.Context.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Format.Context.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Maintain/Configuration/Source/Format/Context/Generated/Refusals.rs"
-Kind = "File"
-Owner = "Maintain"
-Crate = "LibraryMaintain"
-Host = "Maintain"
-Producer = "Maintain.Format.Context.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Format.Context.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Maintain/Configuration/Source/Format/Context/Generated/Says.rs"
-Kind = "File"
-Owner = "Maintain"
-Crate = "LibraryMaintain"
-Host = "Maintain"
-Producer = "Maintain.Format.Context.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Format.Context.Generated"]
 Declared = true
 Exists = true
 
@@ -4532,7 +4404,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/AgentDirectories.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4544,11 +4416,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Agent", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Boundaries.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4560,11 +4432,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Capabilities.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4576,11 +4448,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Channels.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4592,11 +4464,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Columns.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4608,27 +4480,27 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Commands.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
-Producer = "Maintain.Build.Mountain.ExpandedRegistries"
+Producer = "Maintain.Build.Mountain.Commands"
 Storage = "CheckedIn"
 Format = "TypedRust"
 Freshness = "gate:MountainSourceGeneratedCheck"
 Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
-Consumers = ["Maintain", "Maintain.Build.Mountain.ExpandedRegistries", "Mountain", "Mountain.Consumer.RestContributionRegistry"]
+Consumers = ["Maintain", "Maintain.Build.Mountain.Commands", "Mountain", "Mountain.Consumer.RestContributionRegistry"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Compositions.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4640,11 +4512,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Concepts.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4656,11 +4528,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Conditions.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4672,11 +4544,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Connections.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4688,11 +4560,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Constants.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4704,11 +4576,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Constants", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Consumers.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4720,11 +4592,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/EditorModel.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4736,11 +4608,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.EditorModel", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/EffectClaims.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4752,11 +4624,11 @@ Certificate = ""
 Gate = "MountainEffectClaimsCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.EffectClaims", "Maintain.Codegen.Transport", "Maintain.Derive.Implementation", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Environment.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4768,11 +4640,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Environment", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/ExtensionPoints.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4784,11 +4656,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Extensions.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4800,11 +4672,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Filters.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4816,11 +4688,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Freezes.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4832,11 +4704,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Hooks.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4848,11 +4720,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/HostEntries.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4864,11 +4736,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Hosts.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4880,11 +4752,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Indexes.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4896,11 +4768,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Keybindings.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4912,11 +4784,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Lifecycle.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4928,11 +4800,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Lifecycle", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Listeners.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4944,11 +4816,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Locks.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4960,11 +4832,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/MainThreadOwnership.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4976,11 +4848,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.MainThreadOwnership", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Menus.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -4992,11 +4864,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Mined.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -5008,11 +4880,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Proxies.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -5024,11 +4896,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Rails.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -5040,11 +4912,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Requirement.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -5056,11 +4928,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Schemas.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -5072,11 +4944,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Selections.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -5088,11 +4960,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Services.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -5104,11 +4976,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Settlement.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -5120,11 +4992,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/StateFamilies.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -5136,11 +5008,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Subscriptions.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -5152,11 +5024,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/TauriConfig.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -5168,11 +5040,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.TauriConfig", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Terminals.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -5184,11 +5056,11 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.ExpandedRegistries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/TrackModel.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -5200,11 +5072,11 @@ Certificate = ""
 Gate = "TrackModelCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.TrackModel", "Maintain.Derive.Implementation", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/Views.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -5216,7 +5088,7 @@ Certificate = ""
 Gate = "MountainSourceGeneratedCheck"
 Consumers = ["Maintain", "Maintain.Build.Mountain.Registries", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Tauri/Certificate.json"
@@ -5268,7 +5140,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Transport/DispatchGraph.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -5278,13 +5150,13 @@ Format = "TypedRust"
 Freshness = "gate:CodegenCheck"
 Certificate = ""
 Gate = "CodegenCheck"
-Consumers = ["Maintain", "Maintain.Codegen.Transport", "Mountain"]
+Consumers = ["Maintain", "Maintain.Codegen.Transport", "Mountain", "Mountain.Consumer.RestConfigurationModel"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Transport/Manifest.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -5296,7 +5168,7 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Maintain", "Maintain.Codegen.Transport", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.Consumer.RestConfigurationModel"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Water/Contract.rs"
@@ -11907,134 +11779,6 @@ Declared = true
 Exists = true
 
 [[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/FactTable/Tables/Generated/Commands.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.FactTable.Tables.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.FactTable.Tables.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/FactTable/Tables/Generated/Commands/ImplFactTable.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.FactTable.Tables.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.FactTable.Tables.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/FactTable/Tables/Generated/Environment.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.FactTable.Tables.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.FactTable.Tables.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/FactTable/Tables/Generated/Environment/ImplFactTable.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.FactTable.Tables.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.FactTable.Tables.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/FactTable/Tables/Generated/Freezes.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.FactTable.Tables.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.FactTable.Tables.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/FactTable/Tables/Generated/Freezes/ImplFactTable.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.FactTable.Tables.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.FactTable.Tables.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/FactTable/Tables/Generated/Terminals.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.FactTable.Tables.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.FactTable.Tables.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/FactTable/Tables/Generated/Terminals/ImplFactTable.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.FactTable.Tables.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.FactTable.Tables.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
 Path = "Element/Mountain/Configuration/Source/IPC/Generated/DiscardVocabulary.rs"
 Kind = "File"
 Owner = "Maintain"
@@ -12081,534 +11825,6 @@ Gate = "ConformanceGate"
 Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.Conformance", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain"]
 Declared = true
 Exists = false
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Dispatch.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Dispatch/Outcome.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Dispatch/Resolve.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Dispatch/Resolve_Handler.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Dispatch/Resolve_Method.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Family.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Family/EVIDENCE.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Family/Handle.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Family/PREFIX.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Family/Resolve.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Family/Resolve_Surface.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Family/Split.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Contract.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Contract/ExpectedDispatch.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Contract/ExpectedGaps.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Contract/Input.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Contract/Lookup.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Contract/Summary.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Contract/Summary/Detail.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Contract/Summary/Passed.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Reporting.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Reporting/Check.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Reporting/Report.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Scanning.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Scanning/Route_Classified.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Scanning/Rust_Files.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Scanning/Scan_Tree.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Verification.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Verification/Evaluate.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Verification/Generated_Lookup.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/RPC/Generated/Gate/Verification/Generated_Lookup/ImplLookup.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.RPC.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.RPC.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/Configuration/Source/TileSet/Generated/ImplTileSet.rs"
-Kind = "File"
-Owner = "Mountain"
-Crate = "LibraryMountain"
-Host = "Mountain"
-Producer = "Mountain.TileSet.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.FeatureMatrix", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Mountain", "Mountain.TileSet.Generated"]
-Declared = true
-Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Target/debug/product.json"
@@ -14291,54 +13507,6 @@ Declared = true
 Exists = true
 
 [[Artifacts]]
-Path = "Element/Rest/Configuration/Source/Server/Generated/Agent_Host_Crypto.rs"
-Kind = "File"
-Owner = "Rest"
-Crate = "LibraryRest"
-Host = "Rest"
-Producer = "Rest.Server.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Tools.TauriSurface", "Rest", "Rest.Server.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Rest/Configuration/Source/Server/Generated/Serialize_Data.rs"
-Kind = "File"
-Owner = "Rest"
-Crate = "LibraryRest"
-Host = "Rest"
-Producer = "Rest.Server.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Tools.TauriSurface", "Rest", "Rest.Server.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Rest/Configuration/Source/Server/Generated/Tabbed.rs"
-Kind = "File"
-Owner = "Rest"
-Crate = "LibraryRest"
-Host = "Rest"
-Producer = "Rest.Server.Generated"
-Storage = "CheckedIn"
-Format = "TypedRust"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.Tools.TauriSurface", "Rest", "Rest.Server.Generated"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
 Path = "Element/Sky/Public/product.json"
 Kind = "File"
 Owner = "Maintain"
@@ -14420,7 +13588,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Sky/Source/Generated/Bridge/SkyBridgeAdapters.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Sky"
@@ -14432,7 +13600,7 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Maintain", "Maintain.Codegen.SkyBridgeAdapters", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Sky/Source/Generated/ContributionRegistry.ts"
@@ -15172,7 +14340,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Wind/Source/Transport/Generated/DispatchGraph.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Wind"
@@ -15184,119 +14352,7 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Maintain", "Maintain.Codegen.Transport", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Wind"]
 Declared = true
-Exists = false
-
-[[Artifacts]]
-Path = "Element/Wind/Source/Types/Rest/Generated/base/common/charCode.d.ts"
-Kind = "Missing"
-Owner = "Wind"
-Crate = "LibraryWind"
-Host = "Wind"
-Producer = "Wind.Types.Rest.Generated"
-Storage = "CheckedIn"
-Format = "TypedTypeScript"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Wind", "Wind.Types.Rest.Generated"]
-Declared = true
-Exists = false
-
-[[Artifacts]]
-Path = "Element/Wind/Source/Types/Rest/Generated/base/common/marshallingIds.d.ts"
-Kind = "Missing"
-Owner = "Wind"
-Crate = "LibraryWind"
-Host = "Wind"
-Producer = "Wind.Types.Rest.Generated"
-Storage = "CheckedIn"
-Format = "TypedTypeScript"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Wind", "Wind.Types.Rest.Generated"]
-Declared = true
-Exists = false
-
-[[Artifacts]]
-Path = "Element/Wind/Source/Types/Rest/Generated/base/common/path.d.ts"
-Kind = "Missing"
-Owner = "Wind"
-Crate = "LibraryWind"
-Host = "Wind"
-Producer = "Wind.Types.Rest.Generated"
-Storage = "CheckedIn"
-Format = "TypedTypeScript"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Wind", "Wind.Types.Rest.Generated"]
-Declared = true
-Exists = false
-
-[[Artifacts]]
-Path = "Element/Wind/Source/Types/Rest/Generated/base/common/platform.d.ts"
-Kind = "Missing"
-Owner = "Wind"
-Crate = "LibraryWind"
-Host = "Wind"
-Producer = "Wind.Types.Rest.Generated"
-Storage = "CheckedIn"
-Format = "TypedTypeScript"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Wind", "Wind.Types.Rest.Generated"]
-Declared = true
-Exists = false
-
-[[Artifacts]]
-Path = "Element/Wind/Source/Types/Rest/Generated/base/common/process.d.ts"
-Kind = "Missing"
-Owner = "Wind"
-Crate = "LibraryWind"
-Host = "Wind"
-Producer = "Wind.Types.Rest.Generated"
-Storage = "CheckedIn"
-Format = "TypedTypeScript"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Wind", "Wind.Types.Rest.Generated"]
-Declared = true
-Exists = false
-
-[[Artifacts]]
-Path = "Element/Wind/Source/Types/Rest/Generated/base/common/uri.d.ts"
-Kind = "Missing"
-Owner = "Wind"
-Crate = "LibraryWind"
-Host = "Wind"
-Producer = "Wind.Types.Rest.Generated"
-Storage = "CheckedIn"
-Format = "TypedTypeScript"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Wind", "Wind.Types.Rest.Generated"]
-Declared = true
-Exists = false
-
-[[Artifacts]]
-Path = "Element/Wind/Source/Types/Rest/Generated/nls.d.ts"
-Kind = "Missing"
-Owner = "Wind"
-Crate = "LibraryWind"
-Host = "Wind"
-Producer = "Wind.Types.Rest.Generated"
-Storage = "CheckedIn"
-Format = "TypedTypeScript"
-Freshness = "gate:ownership"
-Certificate = ""
-Gate = "ownership"
-Consumers = ["Maintain", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Wind", "Wind.Types.Rest.Generated"]
-Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Wind/Source/Utility/Tier.ts"
@@ -15331,34 +14387,18 @@ Declared = true
 Exists = true
 
 [[Artifacts]]
-Path = "Target/Knowledge.redb"
-Kind = "File"
-Owner = "Rest"
-Crate = "LibraryRest"
-Host = "Runtime"
-Producer = "Rest.Fact.TauriConfig"
-Storage = "BuildOnly"
-Format = "Binary"
-Freshness = "gate:derivations"
-Certificate = ""
-Gate = "derivations"
-Consumers = ["Maintain", "Maintain.AssetTables", "Maintain.Build.Mountain.Agent", "Maintain.Build.Mountain.Constants", "Maintain.Build.Mountain.EffectClaims", "Maintain.Build.Mountain.Lifecycle", "Maintain.Build.Mountain.TauriConfig", "Maintain.Codegen.Services", "Maintain.Codegen.Transport", "Maintain.ContributionGraph", "Maintain.Derive.Implementation", "Maintain.LanguageAssociations", "Maintain.ServiceGraph", "Rest", "Rest.Fact.TauriConfig", "Runtime"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
 Path = "Target/Knowledge.redb#DerivedConfigurationModel"
 Kind = "RuntimeStore"
 Owner = "Rest"
 Crate = "LibraryRest"
 Host = "Runtime"
-Producer = "Rest.Fact.Upstream.Contribution.ConfigurationModel"
+Producer = "Rest.Fact.Upstream.Contribution"
 Storage = "RuntimeRedb"
 Format = "Binary"
 Freshness = "redb"
 Certificate = ""
 Gate = "derived-store"
-Consumers = ["Runtime", "Store"]
+Consumers = ["Rest", "Rest.Fact.Upstream.Contribution", "Runtime", "Store"]
 Declared = true
 Exists = true
 
@@ -15381,16 +14421,16 @@ Exists = true
 [[Artifacts]]
 Path = "Target/Knowledge.redb#DerivedContributionRegistry"
 Kind = "RuntimeStore"
-Owner = "Store"
-Crate = "LibraryStore"
+Owner = "Rest"
+Crate = "LibraryRest"
 Host = "Runtime"
-Producer = "Store.Derived"
+Producer = "Rest.Fact.Upstream.Contribution"
 Storage = "RuntimeRedb"
 Format = "Binary"
 Freshness = "redb"
 Certificate = ""
 Gate = "derived-store"
-Consumers = ["Runtime", "Store"]
+Consumers = ["Rest", "Rest.Fact.Upstream.Contribution", "Runtime", "Store"]
 Declared = true
 Exists = true
 
@@ -15454,7 +14494,7 @@ Format = "Binary"
 Freshness = "redb"
 Certificate = ""
 Gate = "derived-store"
-Consumers = ["Runtime", "Store"]
+Consumers = ["Maintain", "Maintain.Registry", "Runtime", "Store"]
 Declared = true
 Exists = true
 
@@ -15566,7 +14606,7 @@ Format = "Binary"
 Freshness = "redb"
 Certificate = ""
 Gate = "derived-store"
-Consumers = ["Mountain", "Mountain.ReactorConformance", "Runtime", "Store"]
+Consumers = ["Maintain", "Maintain.Conformance", "Mountain", "Mountain.ReactorConformance", "Runtime", "Store"]
 Declared = true
 Exists = true
 
@@ -15598,7 +14638,23 @@ Format = "Binary"
 Freshness = "redb"
 Certificate = ""
 Gate = "derived-store"
-Consumers = ["Runtime", "Store"]
+Consumers = ["Runtime", "Store", "Water", "Water.Emit"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Target/Knowledge.redb#Upstream.TauriConfig"
+Kind = "RuntimeStore"
+Owner = "Rest"
+Crate = "LibraryRest"
+Host = "Runtime"
+Producer = "Rest.Fact.TauriConfig"
+Storage = "RuntimeRedb"
+Format = "Binary"
+Freshness = "redb"
+Certificate = ""
+Gate = "derived-store"
+Consumers = ["Maintain", "Maintain.Build.Mountain.TauriConfig", "Rest", "Rest.Fact.TauriConfig", "Runtime", "Store"]
 Declared = true
 Exists = true
 
@@ -15683,513 +14739,9 @@ Declared = true
 Exists = true
 
 [[Findings]]
-Kind = "ArtifactWithoutProducer"
-Path = "Element/Common/Configuration/Source/Generated/NLS.rs"
-Producer = ""
-Consumer = ""
-Detail = "generated artifact has no producer row in the generation ledger; declare its producer and outputs or delete the mirror"
-
-[[Findings]]
-Kind = "ArtifactWithoutProducer"
-Path = "Element/Common/Configuration/Source/Generated/ProviderRegistration.rs"
-Producer = ""
-Consumer = ""
-Detail = "generated artifact has no producer row in the generation ledger; declare its producer and outputs or delete the mirror"
-
-[[Findings]]
-Kind = "ArtifactWithoutProducer"
-Path = "Element/Common/Configuration/Source/Generated/TransportPolicy.rs"
-Producer = ""
-Consumer = ""
-Detail = "generated artifact has no producer row in the generation ledger; declare its producer and outputs or delete the mirror"
-
-[[Findings]]
-Kind = "ArtifactWithoutProducer"
-Path = "Element/Common/TypeScript/Generated/ProviderRegistration/ProviderRegistration.ts"
-Producer = ""
-Consumer = ""
-Detail = "generated artifact has no producer row in the generation ledger; declare its producer and outputs or delete the mirror"
-
-[[Findings]]
-Kind = "ArtifactWithoutProducer"
-Path = "Element/Common/TypeScript/Generated/TransportPolicy.ts"
-Producer = ""
-Consumer = ""
-Detail = "generated artifact has no producer row in the generation ledger; declare its producer and outputs or delete the mirror"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Cocoon/Source/Protocol/Generated/ReverseAdapters.ts"
-Producer = "Maintain.Codegen.Reverse"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen Reverse`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Cocoon/Source/Protocol/Generated/ReversePolicy.ts"
-Producer = "Maintain.Codegen.Reverse"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen Reverse`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Cocoon/Source/Protocol/Generated/ReverseProtocol.ts"
-Producer = "Maintain.Codegen.Reverse"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen Reverse`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Cocoon/Source/Protocol/Generated/ReverseRoutes.ts"
-Producer = "Maintain.Codegen.Reverse"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen Reverse`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Common/TypeScript/Generated/ObjectOwnership.ts"
-Producer = "Maintain.Codegen.ObjectOwnership"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen ObjectOwnership`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/AgentDirectories.rs"
-Producer = "Maintain.Build.Mountain.Agent"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Boundaries.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Capabilities.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Channels.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Columns.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Commands.rs"
-Producer = "Maintain.Build.Mountain.ExpandedRegistries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Compositions.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Concepts.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Conditions.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Connections.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Constants.rs"
-Producer = "Maintain.Build.Mountain.Constants"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Consumers.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/EditorModel.rs"
-Producer = "Maintain.Build.Mountain.EditorModel"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/EffectClaims.rs"
-Producer = "Maintain.Build.Mountain.EffectClaims"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Environment.rs"
-Producer = "Maintain.Build.Mountain.Environment"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/ExtensionPoints.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Extensions.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Filters.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Freezes.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Hooks.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/HostEntries.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Hosts.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Indexes.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Keybindings.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Lifecycle.rs"
-Producer = "Maintain.Build.Mountain.Lifecycle"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Listeners.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Locks.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/MainThreadOwnership.rs"
-Producer = "Maintain.Build.Mountain.MainThreadOwnership"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Menus.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Mined.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Proxies.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Rails.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Requirement.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Schemas.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Selections.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Services.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Settlement.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/StateFamilies.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Subscriptions.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/TauriConfig.rs"
-Producer = "Maintain.Build.Mountain.TauriConfig"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Terminals.rs"
-Producer = "Maintain.Build.Mountain.ExpandedRegistries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/TrackModel.rs"
-Producer = "Maintain.Build.Mountain.TrackModel"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Rest/Views.rs"
-Producer = "Maintain.Build.Mountain.Registries"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -p Maintain -- Build --Profile debug-mountain`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Transport/DispatchGraph.rs"
-Producer = "Maintain.Codegen.Transport"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen Transport`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Transport/Manifest.rs"
-Producer = "Maintain.Codegen.Transport"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen Transport`"
-
-[[Findings]]
 Kind = "MissingArtifact"
 Path = "Element/Mountain/Configuration/Source/IPC/ReactorConformance/Generated/Certificates.certificate.json"
 Producer = "Maintain.Conformance"
 Consumer = ""
 Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Derivations Emit --Only Maintain.Conformance`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Sky/Source/Generated/Bridge/SkyBridgeAdapters.ts"
-Producer = "Maintain.Codegen.SkyBridgeAdapters"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen SkyBridgeAdapters`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Wind/Source/Transport/Generated/DispatchGraph.ts"
-Producer = "Maintain.Codegen.Transport"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen Transport`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Wind/Source/Types/Rest/Generated/base/common/charCode.d.ts"
-Producer = "Wind.Types.Rest.Generated"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Ownership`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Wind/Source/Types/Rest/Generated/base/common/marshallingIds.d.ts"
-Producer = "Wind.Types.Rest.Generated"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Ownership`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Wind/Source/Types/Rest/Generated/base/common/path.d.ts"
-Producer = "Wind.Types.Rest.Generated"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Ownership`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Wind/Source/Types/Rest/Generated/base/common/platform.d.ts"
-Producer = "Wind.Types.Rest.Generated"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Ownership`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Wind/Source/Types/Rest/Generated/base/common/process.d.ts"
-Producer = "Wind.Types.Rest.Generated"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Ownership`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Wind/Source/Types/Rest/Generated/base/common/uri.d.ts"
-Producer = "Wind.Types.Rest.Generated"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Ownership`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Wind/Source/Types/Rest/Generated/nls.d.ts"
-Producer = "Wind.Types.Rest.Generated"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Ownership`"
-
-[[Findings]]
-Kind = "WriteOutsideOwnedPath"
-Path = "../Generated/Transport/DispatchGraph.rs"
-Producer = "Mountain.Consumer.RestConfigurationModel"
-Consumer = ""
-Detail = "Element/Mountain/Configuration/Source/Library.rs references generated path `../Generated/Transport/DispatchGraph.rs` that is neither a declared output nor a declared input; add the owned output or declared input to the ledger or stop writing outside the owned paths"
-
-[[Findings]]
-Kind = "WriteOutsideOwnedPath"
-Path = "/**n * # ValueConverters: generated upstream VS Code value convertersn *n * Projected from `Common::Value::Converter::Table` by `Maintain Codegen ValueConverters`.n * Consume through `@codeeditorland/common/Generated/ValueConverters.js`. Do not edit by hand.n *n * ## Contractn *n * - `{Family}FromUpstream(Value)` reads a VS Code value (a class instance orn *   plain object) into the Land DTO wire shape.n * - `{Family}ToUpstream(Value)` writes the Land DTO wire shape back into then *   upstream VS Code value shape.n *n * ## Limitsn *n * - Converts field shapes and numeric bases only; semantic validation staysn *   with the DTO and consumer owners.n */nn"
-Producer = "Maintain.Codegen.ValueConverters"
-Consumer = ""
-Detail = "Element/Maintain/Configuration/Source/Codegen/Generator/ValueConverters.rs references generated path `/**n * # ValueConverters: generated upstream VS Code value convertersn *n * Projected from `Common::Value::Converter::Table` by `Maintain Codegen ValueConverters`.n * Consume through `@codeeditorland/common/Generated/ValueConverters.js`. Do not edit by hand.n *n * ## Contractn *n * - `{Family}FromUpstream(Value)` reads a VS Code value (a class instance orn *   plain object) into the Land DTO wire shape.n * - `{Family}ToUpstream(Value)` writes the Land DTO wire shape back into then *   upstream VS Code value shape.n *n * ## Limitsn *n * - Converts field shapes and numeric bases only; semantic validation staysn *   with the DTO and consumer owners.n */nn` that is neither a declared output nor a declared input; add the owned output or declared input to the ledger or stop writing outside the owned paths"
-
-[[Findings]]
-Kind = "WriteOutsideOwnedPath"
-Path = "Configuration/Source/Generated/ProviderRegistration.rs"
-Producer = "Common.Build.Projections"
-Consumer = ""
-Detail = "Element/Common/Configuration/Build.rs references generated path `Configuration/Source/Generated/ProviderRegistration.rs` that is neither a declared output nor a declared input; add the owned output or declared input to the ledger or stop writing outside the owned paths"
-
-[[Findings]]
-Kind = "WriteOutsideOwnedPath"
-Path = "Configuration/Source/Generated/TransportPolicy.rs"
-Producer = "Common.Build.Projections"
-Consumer = ""
-Detail = "Element/Common/Configuration/Build.rs references generated path `Configuration/Source/Generated/TransportPolicy.rs` that is neither a declared output nor a declared input; add the owned output or declared input to the ledger or stop writing outside the owned paths"
-
-[[Findings]]
-Kind = "WriteOutsideOwnedPath"
-Path = "Element/Cocoon/Source/Protocol/Generated/MainThreadProtocol.ts"
-Producer = "Maintain.Codegen.SkyBridgeAdapters"
-Consumer = ""
-Detail = "Element/Maintain/Configuration/Source/Codegen/Generator/SkyBridgeAdapters.rs references generated path `Element/Cocoon/Source/Protocol/Generated/MainThreadProtocol.ts` that is neither a declared output nor a declared input; add the owned output or declared input to the ledger or stop writing outside the owned paths"
-
-[[Findings]]
-Kind = "WriteOutsideOwnedPath"
-Path = "Element/Rest/Generated/Fact"
-Producer = "Maintain.ServiceGraph"
-Consumer = ""
-Detail = "Element/Maintain/Configuration/Source/Derivation/ServiceGraph.rs references generated path `Element/Rest/Generated/Fact` that is neither a declared output nor a declared input; add the owned output or declared input to the ledger or stop writing outside the owned paths"
-
-[[Findings]]
-Kind = "WriteOutsideOwnedPath"
-Path = "TypeScript/Generated/ProviderRegistration/ProviderRegistration.ts"
-Producer = "Common.Build.Projections"
-Consumer = ""
-Detail = "Element/Common/Configuration/Build.rs references generated path `TypeScript/Generated/ProviderRegistration/ProviderRegistration.ts` that is neither a declared output nor a declared input; add the owned output or declared input to the ledger or stop writing outside the owned paths"
-
-[[Findings]]
-Kind = "WriteOutsideOwnedPath"
-Path = "TypeScript/Generated/TransportPolicy.ts"
-Producer = "Common.Build.Projections"
-Consumer = ""
-Detail = "Element/Common/Configuration/Build.rs references generated path `TypeScript/Generated/TransportPolicy.ts` that is neither a declared output nor a declared input; add the owned output or declared input to the ledger or stop writing outside the owned paths"
 

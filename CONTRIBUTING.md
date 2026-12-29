@@ -287,30 +287,31 @@ Element/Maintain/Target/release/Maintain Format --Only Prettier
 
 ### Validation Gates ✅
 
-Before opening a pull request, run the same validation gates as CI. The script
-builds `Maintain`, runs its derivation and validation test targets, then runs
-every freshness, provenance, service-graph and Tauri tooling gate against the
-committed tree:
+Before opening a pull request, build `Maintain`, run its validation test
+targets, then run every freshness, provenance, service-graph and Tauri tooling
+gate against the committed tree. There is no validation workflow or CI script
+in the repository; the commands are run directly from the Land root:
 
 **`Terminal`**
 
 ```powershell
-pwsh -NoProfile -File Script/CI/Run-Gates.ps1
+cargo build --locked -p Maintain
+cargo test --locked -p Maintain --no-fail-fast --test Validate --test FactKeys --test ServiceGraph --test KnowledgeDCE --test Deriver --test DerivationStatic --test FeatureMatrix
+cargo run -q -p Maintain -- Validate
+cargo run -q -p Maintain -- Gate
 ```
 
-The script runs every gate even after a failure and prints a summary. Use
-`-Strict` to make warnings fail, or `-SkipBuild -SkipTests` to reuse an existing
-build. Individual commands (`cargo run -q -p Maintain -- Validate`, `Gate`,
-`KnowledgeDCE --Check`, `FactKeys --Check`, `Provenance --Check`,
-`Tools TauriSurface Verify`, ...), the generator commands, and the current list
-of known blockers are documented in
+The remaining freshness and tooling commands (`Facts --Check`,
+`KnowledgeDCE --Check`, `FactKeys --Check`, `ServiceGraph`, `Provenance --Check`,
+`FeatureMatrix --Check`, `ContributionGraph Check`, `Tools TauriSurface Verify`,
+...) and the generator commands are documented in
 [`Documentation/GitHub/ContinuousIntegration.md`](Documentation/GitHub/ContinuousIntegration.md).
 
 > [!NOTE]
 >
-> CI never regenerates artifacts. When a source change legitimately changes a
-> generated artifact, regenerate it locally, review the diff and commit it; the
-> workflow's final step fails if a check rewrites the working tree.
+> Validation gates never regenerate artifacts. When a source change legitimately
+> changes a generated artifact, regenerate it locally, review the diff and
+> commit it; the cleanliness guard fails if a check rewrites the working tree.
 
 ### Link Convention 🔗
 

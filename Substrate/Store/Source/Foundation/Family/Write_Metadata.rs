@@ -1,7 +1,8 @@
 //! # LibraryStore::Foundation::Family::Write_Metadata
 
 /// Write one metadata row (`Metadata/<...>`), inside the active transaction
-/// when one exists, otherwise in its own committed transaction.
+/// when one exists, otherwise in its own committed transaction. The row is
+/// skipped when the stored bytes already equal the encoded bytes.
 pub fn Fn(
 	Store:&Path,
 
@@ -23,10 +24,34 @@ pub fn Fn(
 				Tabular::Storage::Table::Foundation::Identity::Metadata::Const
 			)))?;
 
-			S!(Try(Table.insert(Key, Bytes.as_slice())))?;
+			let Unchanged = match S!(Try(Table.get(Key)))? {
+				Some(Existing) => Existing.value() == Bytes.as_slice(),
+
+				None => false,
+			};
+
+			if !Unchanged {
+				S!(Try(Table.insert(Key, Bytes.as_slice())))?;
+			}
 
 			Ok(())
 		});
+	}
+
+	if Store.is_file() {
+		let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
+
+		let Read = S!(Try(Inner.begin_read()))?;
+
+		if let Ok(Table) = Read.open_table(
+			Tabular::Storage::Table::Foundation::Identity::Metadata::Const,
+		) {
+			if let Some(Existing) = S!(Try(Table.get(Key)))? {
+				if Existing.value() == Bytes.as_slice() {
+					return Ok(());
+				}
+			}
+		}
 	}
 
 	let DB = Tabular::Storage::Open::Access::Write::Fn(Store)?;

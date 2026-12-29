@@ -112,6 +112,8 @@
 
 pub mod Supervisor;
 
+pub mod Usage;
+
 /// How an owned process relates to its host lifetime.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Policy {

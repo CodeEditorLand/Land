@@ -17,28 +17,26 @@ pub(in crate::TypeScript::Validate) fn Fn(
 	// this guard is held, and that job can re-enter this function and
 	// deadlock on COMPILER_LOCK. Run the compiler on a plain scoped thread so
 	// the caller blocks in join and tsrs's installs stay on its own pools.
-	let Status = std::thread::scope(|Scope| {
-		let Thread_Arguments = Arguments.clone();
+	let Thread_Arguments = Arguments.clone();
 
-		let Spawned = std::thread::Builder::new()
-			.stack_size(64 * 1024 * 1024)
-			.spawn_scoped(Scope, move || {
-				let Context = tsrs_core::context::Context::default();
+	let Status = match Hosted::Execution::Spawn::Scoped(
+		64 * 1024 * 1024,
+		move || {
+			let Context = tsrs_core::context::Context::default();
 
-				execute::command_line(&Context, Sys, Thread_Arguments).status
-					as i32
-			});
+			execute::command_line(&Context, Sys, Thread_Arguments).status as i32
+		},
+	) {
+		Ok(Ok(Code)) => Code,
 
-		match Spawned {
-			Ok(Handle) => Handle.join().unwrap_or(-1),
+		Ok(Err(_)) => -1,
 
-			Err(_) => {
-				let Context = tsrs_core::context::Context::default();
+		Err(_) => {
+			let Context = tsrs_core::context::Context::default();
 
-				execute::command_line(&Context, Sys, Arguments).status as i32
-			},
-		}
-	});
+			execute::command_line(&Context, Sys, Arguments).status as i32
+		},
+	};
 
 	let mut Report = Report {
 		Diagnostics:match Sys.Diagnostics.lock() {

@@ -8,6 +8,9 @@
 //!   `Host_Entry` with the added key `Tauri/a`.
 //! - A rolled-back transaction (a failing hook) MUST leave the commitlog length
 //!   unchanged (mechanism: `Result` error from the write).
+//! - An identical row rewrite MUST write no row and keep the canonical table
+//!   digest, while a changed row is inserted, a stale row is removed and the
+//!   commitlog write set still records the full logical replacement.
 //!
 //! ## Limits
 //!
@@ -44,3 +47,6 @@ pub mod a_committed_write_appends_a_commitlog_row;
 
 #[path = "Commitlog/a_rolled_back_transaction_leaves_no_commitlog_row.rs"]
 pub mod a_rolled_back_transaction_leaves_no_commitlog_row;
+
+#[path = "Commitlog/rewriting_rows_writes_only_changed_rows.rs"]
+pub mod rewriting_rows_writes_only_changed_rows;

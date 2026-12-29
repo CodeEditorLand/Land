@@ -313,6 +313,9 @@
 			"dependsOn": ["^prepublishOnly"],
 			"inputs": [
 				"Source/**",
+				"TypeScript/**",
+				"Public/**",
+				"Model/**",
 				"Configuration/**",
 				"package.json",
 				"tsconfig*.json",
@@ -346,8 +349,10 @@
 		},
 		"type-check": {
 			"cache": true,
+			"dependsOn": ["^type-check"],
 			"inputs": [
 				"Source/**",
+				"TypeScript/**",
 				"Configuration/**",
 				"Test/**",
 				"tests/**",
@@ -359,7 +364,16 @@
 				"!**/*.md",
 				"!**/Documentation/**"
 			],
-			"outputs": []
+			"outputs": [
+				".turbo/TypeScript/*.tsbuildinfo",
+				"Target/*.tsbuildinfo"
+			]
+		},
+		"type-check:watch": {
+			"cache": false,
+			"dependsOn": ["^type-check"],
+			"outputLogs": "new-only",
+			"persistent": true
 		}
 	},
 	"ui": "stream"

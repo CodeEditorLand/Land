@@ -1,22 +1,22 @@
-//! # Hosted::Test::Behavior::File::WriteChangedAtomic_Preserves_Identical_And_Replaces_Changed: change-gated atomic text persistence
+//! # Hosted::Test::Behavior::File::WriteChanged_Preserves_Identical_And_Replaces_Changed: change-gated atomic text persistence
 //!
 //! ## Contract
 //!
-//! - `File::WriteChangedAtomic::Fn` MUST create missing parents, report `true`
+//! - `File::WriteChanged::Fn` MUST create missing parents, report `true`
 //!   and persist the bytes for a new or differing target, report `false` and
 //!   leave an identical target untouched (mtime preserved), and leave no
 //!   temporary sibling behind.
 
-/// `File::WriteChangedAtomic::Fn` skips an identical rewrite without touching
+/// `File::WriteChanged::Fn` skips an identical rewrite without touching
 /// the target, then replaces differing bytes atomically.
 #[test]
 fn Fn() {
-	let Root = crate::Support::Root::Fn("HostedWriteChangedAtomic");
+	let Root = crate::Support::Root::Fn("HostedWriteChanged");
 
 	let At = Root.join("nested").join("table.json");
 
 	assert!(
-		Hosted::File::WriteChangedAtomic::Fn(&At, "{\"first\":1}")
+		Hosted::File::WriteChanged::Fn(&At, "{\"first\":1}")
 			.expect("first write must succeed"),
 		"a missing target must be written"
 	);
@@ -43,7 +43,7 @@ fn Fn() {
 		.expect("mtime before");
 
 	assert!(
-		!Hosted::File::WriteChangedAtomic::Fn(&At, "{\"first\":1}")
+		!Hosted::File::WriteChanged::Fn(&At, "{\"first\":1}")
 			.expect("identical write must succeed"),
 		"identical bytes must report unchanged"
 	);
@@ -61,7 +61,7 @@ fn Fn() {
 	);
 
 	assert!(
-		Hosted::File::WriteChangedAtomic::Fn(&At, "{\"second\":2}")
+		Hosted::File::WriteChanged::Fn(&At, "{\"second\":2}")
 			.expect("changed write must succeed"),
 		"differing bytes must report changed"
 	);
