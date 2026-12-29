@@ -3,15 +3,18 @@
 //! ## Contract
 //!
 //! - `Fn(Arguments:&[String]) -> ()`: the `Composition` verb handler; reads the
-//!   argv-shaped `Arguments` built by `CLI::Run::Fn`.
+//!   argv-shaped `Arguments` (`<store> <id> <output path>`) built by
+//!   `CLI::Run::Fn` and writes the emitted crate to the explicit output path.
+//! - `MUST` require the explicit output path: the composition crate has no
+//!   declared generated target, so there is no default destination.
 //!
 //! ## Limits
 //!
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
-	// Store composition <store> <id> [output path]
-	if Arguments.len() < 3 {
+	// Store composition <store> <id> <output path>
+	if Arguments.len() < 4 {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
 
@@ -44,11 +47,7 @@ pub fn Fn(Arguments:&[String]) {
 		}
 	));
 
-	let Out = Arguments.get(3).map(|Each| Each.clone()).unwrap_or_else(|| {
-		String::from("Substrate/Composition/Source/Library.rs")
-	});
-
-	let Path = std::path::Path::new(&Out);
+	let Path = std::path::Path::new(&Arguments[3]);
 
 	let Changed =
 		S!(Or_Map(std::fs::read_to_string(Path), |Each| Each != Text, true));

@@ -195,13 +195,7 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 		},
 
 		Some(Enum::Composition { Store, ID, Out }) => {
-			let mut Arguments = Args!("composition", Store, ID);
-
-			if let Some(Out) = Out {
-				Arguments.push(Out);
-			}
-
-			Query::Composition::Fn(&Arguments);
+			Query::Composition::Fn(&Args!("composition", Store, ID, Out))
 		},
 
 		Some(Enum::Verify { Store, Composition, Binary }) => {

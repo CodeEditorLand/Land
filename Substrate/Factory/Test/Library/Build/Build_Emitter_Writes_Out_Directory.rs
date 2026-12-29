@@ -1,4 +1,4 @@
-//! # Factory::Test::Library::Build::Build_Emitter_Writes_Out_Dir: build emitter
+//! # Factory::Test::Library::Build::Build_Emitter_Writes_Out_Directory: build emitter
 //!
 //! ## Contract
 //!

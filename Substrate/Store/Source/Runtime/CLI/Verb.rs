@@ -322,9 +322,9 @@ pub enum Enum {
 		#[arg(long = "ID", alias = "id")]
 		ID:String,
 
-		/// Where the crate is written
+		/// Where the crate is written (required)
 		#[arg(long = "Out", alias = "out")]
-		Out:Option<String>,
+		Out:String,
 	},
 
 	/// Verify a composition against a binary

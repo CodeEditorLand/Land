@@ -18,9 +18,13 @@
 //!   below both crates, so `Provider::Defaults()` is empty and exists only for
 //!   the store contract. A state outside `Active`/`Retired` or a mismatched
 //!   digest is refused.
-//! - `Swallow_Rules` is the one rule source for the `SwallowMap` projection;
-//!   the TypeScript table is rendered by `Maintain::Codegen::SwallowRules`
-//!   through the TypeScript machine, so this crate prints no TypeScript.
+//! - `Swallow_Rules` maps active provider rows to the `SwallowMap` rule
+//!   tuples. The emitted `Swallow/<pattern>` policy rows live in the generated
+//!   DispatchGraph
+//!   (`Element/Mountain/Configuration/Generated/Transport/DispatchGraph.rs`),
+//!   emitted by `Maintain.Codegen.Transport` from `Common::Route::Swallow` and
+//!   consumed by `Element/Mountain/Configuration/Source/Shim/SwallowMap.rs`;
+//!   this crate prints no TypeScript.
 
 Family! {
 

@@ -18,8 +18,8 @@ pub(super) fn Fn() -> Vec<Type> {
 		Shape:String::from("S2Shape/Texted"),
 
 		Site:String::from(
-			"Element/Rest/Configuration/Source/Rewrite/Programs/Boot/Main.ts:\
-			 36",
+			"Element/Rest/Configuration/Source/Rewrite/Program/Boot/Main.ts:\
+			 51",
 		),
 	};
 

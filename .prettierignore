@@ -87,7 +87,7 @@ dist
 # ---------------------------------------------------------------------------
 # Project-internal codegen output
 # ---------------------------------------------------------------------------
-# Vine.proto -> tonic, Sky channel codegen, Wind effect bridges, etc.
+# Vine.proto -> tonic, Sky channel codegen, Maintain protocol projections, etc.
 **/Generated
 **/Generated/**
 **/.generated
@@ -95,29 +95,15 @@ dist
 **/gen
 **/gen/**
 
-# Wind codegen: BridgeShape types generated from upstream VS Code schemas.
-# They live in Source/Effect/*/Implementation/ rather than a Generated/ dir
-# but carry "Generated" in the filename and must not be reformatted.
-Element/Wind/Source/Effect/*/Implementation/*Generated.ts
-
 # ---------------------------------------------------------------------------
-# @playform/build output
+# Rest Compile output
 # ---------------------------------------------------------------------------
 # Each Element package writes compiled .js under Element/<Name>/Configuration/
-# (Route.js, ESBuild/*.js, ...) and generated tsconfig under
-# tsconfig/Target/. The Configuration/*.js emitter formats and provenance-stamps
-# its output, so the generated-file fence skips it; the maps and the remaining
-# build output stay excluded here. The authored Configuration/Source/ tree is
-# real source and stays formatted.
+# (Route.js, ...) with source maps beside them. Rest Compile formats and
+# provenance-stamps its generated output, so the generated-file fence skips it;
+# the maps stay excluded here. The authored Source/Configuration/ tree is real
+# source and stays formatted.
 Element/*/Configuration/*.js.map
-Element/*/Configuration/ESBuild/**
-Element/*/Configuration/tsconfig/**
-
-# Plain-JS esbuild config files that have a canonical .ts sibling: the .ts is
-# authored, the .js is a compiled parallel copy.
-Element/Cocoon/Source/ESBuild.js
-Element/Wind/Source/ESBuild.js
-Element/*/Source/Configuration/ESBuild/*.js
 
 # ---------------------------------------------------------------------------
 # Shell scripts

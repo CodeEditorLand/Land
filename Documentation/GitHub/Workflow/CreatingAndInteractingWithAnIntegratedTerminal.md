@@ -89,9 +89,12 @@ phase.
           `vscode.window.createTerminal(...)`.
         - The vanilla ext host sends `$createTerminal` through `MainContext`.
         - [`Cocoon`][Cocoon] 🦋's Relay
-          (`Element/Cocoon/Source/Protocol/Relay/Value/MethodTable.ts`) maps
-          `MainThreadTerminalServiceShape/$createTerminal` to `$terminal:create`
-          and forwards it to [`Mountain`][Mountain] ⛰️.
+          (`Element/Cocoon/Source/Protocol/Relay/Function/Method/RelayMethod.ts`)
+          resolves the wire method through `MainThreadMethodTable` in the
+          generated
+          `Element/Cocoon/Source/Protocol/Generated/MainThreadProtocol.ts`,
+          which maps `MainThreadTerminalServiceShape/$createTerminal` to
+          `$terminal:create`, and forwards it to [`Mountain`][Mountain] ⛰️.
         - [`Mountain`][Mountain] ⛰️'s Track terminal effect
           (`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Terminal/CreateEffect.rs`)
           builds the `CreateTerminal` call.

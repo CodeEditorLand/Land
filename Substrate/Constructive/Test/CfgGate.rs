@@ -9,8 +9,8 @@
 //!   `Substrate/Compositional` and `Substrate/Rail`;
 //!   `no_land_cap_string_literals_outside_owner_crates` MUST fail otherwise
 //!   (mechanism: `assert!`).
-//! - `Substrate/Store/Source/Capability.rs` MUST declare `Window`,
-//!   `CommandRelay` and `DocumentService`.
+//! - `Substrate/Store/Source/Contract/Capability/Defaults_Decl.rs` MUST
+//!   declare `Window`, `CommandRelay` and `DocumentService`.
 //! - Every `#[Rail::when("Capability/<Name>")]` and
 //!   `#[Rail::unless("Capability/<Name>")]` MUST name a declared capability,
 //!   and `Capability_Flag(<Name>)` MUST equal `Capability_Name(<Feature>)` for

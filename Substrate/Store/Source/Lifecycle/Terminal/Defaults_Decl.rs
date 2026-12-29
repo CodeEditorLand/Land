@@ -40,7 +40,7 @@ pub(super) fn Fn() -> Vec<Type> {
 			"Mountain",
 			"Signal",
 			"Element/Mountain/Configuration/Source/ProcessManagement/\
-			 CocoonManagement/HardKillCocoon.rs:45",
+			 CocoonManagement/Lifecycle/HardKillCocoon.rs:17",
 			"SIGKILL",
 			&[],
 		),
@@ -49,7 +49,7 @@ pub(super) fn Fn() -> Vec<Type> {
 			"Mountain",
 			"ExitCode",
 			"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/\
-			 NativeHost/Exit.rs:39",
+			 Native/NativeHost/Host/Process/Exit.rs:34",
 			"n",
 			Steps,
 		),
@@ -58,7 +58,7 @@ pub(super) fn Fn() -> Vec<Type> {
 			"Mountain",
 			"Quit",
 			"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/\
-			 NativeHost/Quit.rs:31",
+			 Native/NativeHost/Host/Process/Quit.rs:26",
 			"0",
 			Steps,
 		),
@@ -66,8 +66,8 @@ pub(super) fn Fn() -> Vec<Type> {
 			"LifecycleShutdown",
 			"Mountain",
 			"Shutdown",
-			"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/UI/\
-			 LifecycleRequestShutdown.rs:28",
+			"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/\
+			 Editor/UI/Lifecycle/LifecycleRequestShutdown.rs:25",
 			"0",
 			Steps,
 		),

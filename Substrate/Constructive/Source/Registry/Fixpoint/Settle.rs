@@ -231,27 +231,27 @@ fn Target_Paths_Of(
 fn Target_Paths_From(
 	Expanded:&[(String, String)],
 
-	Out_Dir:Option<&str>,
+	Out_Directory:Option<&str>,
 ) -> Result<Vec<PathBuf>, String> {
 	if Expanded.is_empty() {
 		return Ok(Vec::new());
 	}
 
-	let Out_Dir = Out_Dir.ok_or_else(|| "OUT_DIR is not set".to_string())?;
+	let Out_Directory = Out_Directory.ok_or_else(|| "OUT_DIR is not set".to_string())?;
 
-	Ok(Target_Paths_In(Expanded, Path::new(Out_Dir)))
+	Ok(Target_Paths_In(Expanded, Path::new(Out_Directory)))
 }
 
-/// Resolve every expanded target under one `Out_Dir`: `Expanded/<File>` in
+/// Resolve every expanded target under one `Out_Directory`: `Expanded/<File>` in
 /// expanded input order, matching `Output::Write_Target::Fn`.
 fn Target_Paths_In(
 	Expanded:&[(String, String)],
 
-	Out_Dir:&Path,
+	Out_Directory:&Path,
 ) -> Vec<PathBuf> {
 	Expanded
 		.iter()
-		.map(|(File, _)| Out_Dir.join("Expanded").join(File))
+		.map(|(File, _)| Out_Directory.join("Expanded").join(File))
 		.collect()
 }
 
@@ -264,16 +264,16 @@ fn Write_Targets(Expanded:&[(String, String)]) -> Result<Vec<bool>, String> {
 		.map_err(|Each| Each.to_string())
 }
 
-/// `Write_Targets` under an explicit `Out_Dir` and worker count: the testable
+/// `Write_Targets` under an explicit `Out_Directory` and worker count: the testable
 /// core without reading `OUT_DIR` or `LAND_REACTOR_BUILD_PARALLEL`.
 fn Write_Targets_Under(
 	Expanded:&[(String, String)],
 
-	Out_Dir:&Path,
+	Out_Directory:&Path,
 
 	Workers:usize,
 ) -> Result<Vec<bool>, String> {
-	let Paths = Target_Paths_In(Expanded, Out_Dir);
+	let Paths = Target_Paths_In(Expanded, Out_Directory);
 
 	Eliminate::Stage::Emit::Batch::Fn_With(&Jobs_Of(&Paths, Expanded), Workers)
 		.map_err(|Each| Each.to_string())

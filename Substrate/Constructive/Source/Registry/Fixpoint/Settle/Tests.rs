@@ -13,10 +13,10 @@
 //! - Duplicate template file names MUST fall back to sequential input order so
 //!   the last template's bytes win.
 //! - `Jobs_Of` MUST keep template order and stamp the shared producer.
-//! - `Write_Targets_Under(<Expanded>, <Out_Dir>, 1)` MUST write the same bytes
-//!   as the serial `Output::Write_Target` loop into `<Out_Dir>/Expanded/`, in
+//! - `Write_Targets_Under(<Expanded>, <Out_Directory>, 1)` MUST write the same bytes
+//!   as the serial `Output::Write_Target` loop into `<Out_Directory>/Expanded/`, in
 //!   expanded order, and report each file's `changed` flag in that order.
-//! - `Write_Targets_Under(<Expanded>, <Out_Dir>, <N>)` MUST return the same
+//! - `Write_Targets_Under(<Expanded>, <Out_Directory>, <N>)` MUST return the same
 //!   flags and bytes as one worker for every target count, and a rerun through
 //!   either worker count MUST report every target unchanged.
 //! - A failing target MUST return the first error in expanded order, equal to
@@ -33,7 +33,7 @@
 //! - Emits `.rs` templates and expanded targets into scratch directories under
 //!   the system temp directory; does not run the full `Settle::Fn` fixed point
 //!   (the build script gate owns that).
-//! - Target tests pass an explicit `Out_Dir` to `Write_Targets_Under` and
+//! - Target tests pass an explicit `Out_Directory` to `Write_Targets_Under` and
 //!   compare against a serial `Emit::Write` reference mirroring
 //!   `Output::Write_Target`; they never mutate the process `OUT_DIR`
 //!   environment variable, so they cannot race other tests.
@@ -65,18 +65,18 @@ impl Drop for Temp {
 }
 
 /// The pre-batch serial target loop with `OUT_DIR` replaced by an explicit
-/// root: writes every expanded `(File, Text)` to `<Out_Dir>/Expanded/<File>`
+/// root: writes every expanded `(File, Text)` to `<Out_Directory>/Expanded/<File>`
 /// through `Emit::Write` with the shared provenance producer, exactly as
 /// `Output::Write_Target::Fn` does, and returns the first error as its
 /// `String`.
 fn Serial_Targets(
 	Expanded:&[(String, String)],
 
-	Out_Dir:&Path,
+	Out_Directory:&Path,
 ) -> Result<(), String> {
 	for (File, Text) in Expanded {
 		Eliminate::Stage::Emit::Write(
-			&Out_Dir.join("Expanded").join(File),
+			&Out_Directory.join("Expanded").join(File),
 			Text,
 			super::Producer,
 		)
@@ -349,14 +349,14 @@ fn Sequential_Write_Targets_Matches_The_Serial_Target_Loop() {
 
 	let Reference = Temp.Dir("reference");
 
-	let Out_Dir = Temp.Dir("target");
+	let Out_Directory = Temp.Dir("target");
 
 	let Expanded = Templates(6);
 
 	Serial_Targets(&Expanded, &Reference)
 		.expect("serial reference target emit");
 
-	let Flags = Write_Targets_Under(&Expanded, &Out_Dir, 1)
+	let Flags = Write_Targets_Under(&Expanded, &Out_Directory, 1)
 		.expect("sequential target batch emit");
 
 	assert_eq!(vec![true; Expanded.len()], Flags, "every target is new");
@@ -365,7 +365,7 @@ fn Sequential_Write_Targets_Matches_The_Serial_Target_Loop() {
 		assert_eq!(
 			std::fs::read(Reference.join("Expanded").join(File))
 				.expect("reference target read"),
-			std::fs::read(Out_Dir.join("Expanded").join(File))
+			std::fs::read(Out_Directory.join("Expanded").join(File))
 				.expect("batch target read"),
 			"{File} target bytes match the serial Output::Write_Target loop"
 		);
@@ -373,7 +373,7 @@ fn Sequential_Write_Targets_Matches_The_Serial_Target_Loop() {
 
 	assert_eq!(
 		vec![false; Expanded.len()],
-		Write_Targets_Under(&Expanded, &Out_Dir, 1)
+		Write_Targets_Under(&Expanded, &Out_Directory, 1)
 			.expect("sequential target rerun"),
 		"a rerun reports every target unchanged in expanded order"
 	);
@@ -435,7 +435,7 @@ fn Parallel_Write_Targets_Matches_Sequential_Bytes_And_Flags() {
 fn Target_Flags_Follow_Expanded_Order() {
 	let Temp = Temp::New("target-flags-order");
 
-	let Out_Dir = Temp.Dir("target");
+	let Out_Directory = Temp.Dir("target");
 
 	let Expanded = Templates(8);
 
@@ -448,7 +448,7 @@ fn Target_Flags_Follow_Expanded_Order() {
 
 	assert_eq!(
 		vec![true; Pre_Emit.len()],
-		Write_Targets_Under(&Pre_Emit, &Out_Dir, 1)
+		Write_Targets_Under(&Pre_Emit, &Out_Directory, 1)
 			.expect("pre-emit odd targets")
 	);
 
@@ -457,7 +457,7 @@ fn Target_Flags_Follow_Expanded_Order() {
 
 	assert_eq!(
 		Expected,
-		Write_Targets_Under(&Expanded, &Out_Dir, 8)
+		Write_Targets_Under(&Expanded, &Out_Directory, 8)
 			.expect("parallel target emit"),
 		"changed flags follow expanded target order, not worker completion \
 		 order"
@@ -470,7 +470,7 @@ fn Target_Flags_Follow_Expanded_Order() {
 fn Target_First_Error_In_Input_Order_Matches_Sequential() {
 	let Temp = Temp::New("target-error-order");
 
-	let Out_Dir = Temp.Dir("target");
+	let Out_Directory = Temp.Dir("target");
 
 	let Expanded = vec![
 		("A.rs".to_string(), "pub const A:usize = 1;\n".to_string()),
@@ -479,7 +479,7 @@ fn Target_First_Error_In_Input_Order_Matches_Sequential() {
 		("D.rs".to_string(), "pub const D:usize = 4;\n".to_string()),
 	];
 
-	let Sequential_Error = Serial_Targets(&Expanded, &Out_Dir)
+	let Sequential_Error = Serial_Targets(&Expanded, &Out_Directory)
 		.expect_err("serial loop refuses B.rs");
 
 	assert!(
@@ -495,13 +495,13 @@ fn Target_First_Error_In_Input_Order_Matches_Sequential() {
 
 	assert_eq!(
 		Sequential_Error,
-		Write_Targets_Under(&Expanded, &Out_Dir, 8)
+		Write_Targets_Under(&Expanded, &Out_Directory, 8)
 			.expect_err("parallel target batch refuses B.rs"),
 		"the first error in expanded target order matches the sequential error"
 	);
 
 	assert!(
-		Out_Dir.join("Expanded").join("A.rs").is_file(),
+		Out_Directory.join("Expanded").join("A.rs").is_file(),
 		"A.rs is written before the error in both runs"
 	);
 }
@@ -512,7 +512,7 @@ fn Target_First_Error_In_Input_Order_Matches_Sequential() {
 fn Duplicate_Target_Path_Falls_Back_Sequential() {
 	let Temp = Temp::New("target-duplicate");
 
-	let Out_Dir = Temp.Dir("target");
+	let Out_Directory = Temp.Dir("target");
 
 	let Reference = Temp.Dir("reference");
 
@@ -529,7 +529,7 @@ fn Duplicate_Target_Path_Falls_Back_Sequential() {
 
 	assert_eq!(
 		vec![true, true],
-		Write_Targets_Under(&Expanded, &Out_Dir, 8)
+		Write_Targets_Under(&Expanded, &Out_Directory, 8)
 			.expect("duplicate target emit")
 	);
 
@@ -539,7 +539,7 @@ fn Duplicate_Target_Path_Falls_Back_Sequential() {
 	assert_eq!(
 		std::fs::read(Reference.join("Expanded").join("Same.rs"))
 			.expect("reference target read"),
-		std::fs::read(Out_Dir.join("Expanded").join("Same.rs"))
+		std::fs::read(Out_Directory.join("Expanded").join("Same.rs"))
 			.expect("duplicate target read"),
 		"the last target in input order wins as it does sequentially"
 	);
@@ -553,7 +553,7 @@ fn Duplicate_Target_Path_Falls_Back_Sequential() {
 fn Target_Paths_Mirror_Write_Target_And_Empty_Set_Is_Ok() {
 	let Temp = Temp::New("target-paths");
 
-	let Out_Dir = Temp.Dir("out");
+	let Out_Directory = Temp.Dir("out");
 
 	let Expanded = vec![
 		("First.rs".to_string(), "pub const FIRST:usize = 1;\n".to_string()),
@@ -564,19 +564,19 @@ fn Target_Paths_Mirror_Write_Target_And_Empty_Set_Is_Ok() {
 	];
 
 	let Expected = vec![
-		Out_Dir.join("Expanded").join("First.rs"),
-		Out_Dir.join("Expanded").join("Settlement.rs"),
+		Out_Directory.join("Expanded").join("First.rs"),
+		Out_Directory.join("Expanded").join("Settlement.rs"),
 	];
 
 	assert_eq!(
 		Expected,
-		Target_Paths_In(&Expanded, &Out_Dir),
+		Target_Paths_In(&Expanded, &Out_Directory),
 		"targets resolve under Expanded in input order"
 	);
 
 	assert_eq!(
 		Expected,
-		Target_Paths_From(&Expanded, Out_Dir.to_str())
+		Target_Paths_From(&Expanded, Out_Directory.to_str())
 			.expect("explicit OUT_DIR resolves targets"),
 		"the explicit OUT_DIR path matches the environment wrapper's join"
 	);
@@ -597,12 +597,12 @@ fn Target_Paths_Mirror_Write_Target_And_Empty_Set_Is_Ok() {
 
 	assert_eq!(
 		Ok(Vec::new()),
-		Write_Targets_Under(&Empty, &Out_Dir, 8),
+		Write_Targets_Under(&Empty, &Out_Directory, 8),
 		"an empty target set writes nothing"
 	);
 
 	assert!(
-		!Out_Dir.join("Expanded").exists(),
+		!Out_Directory.join("Expanded").exists(),
 		"an empty target set creates no Expanded directory"
 	);
 }
@@ -613,7 +613,7 @@ fn Target_Paths_Mirror_Write_Target_And_Empty_Set_Is_Ok() {
 fn Target_Jobs_Reflect_Expanded_Order_And_Producer() {
 	let Temp = Temp::New("target-jobs");
 
-	let Out_Dir = Temp.Dir("out");
+	let Out_Directory = Temp.Dir("out");
 
 	let Expanded = vec![
 		("First.rs".to_string(), "pub const FIRST:usize = 1;\n".to_string()),
@@ -623,7 +623,7 @@ fn Target_Jobs_Reflect_Expanded_Order_And_Producer() {
 		),
 	];
 
-	let Paths = Target_Paths_In(&Expanded, &Out_Dir);
+	let Paths = Target_Paths_In(&Expanded, &Out_Directory);
 
 	let Jobs = Jobs_Of(&Paths, &Expanded);
 

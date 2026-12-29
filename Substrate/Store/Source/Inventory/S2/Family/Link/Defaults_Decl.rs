@@ -6,7 +6,7 @@ pub(super) fn Fn() -> Vec<Type> {
 		Digest:String::new(),
 
 		From:String::from(
-			"Element/Rest/Configuration/Source/Rewrite/Programs/Boot/Main.ts",
+			"Element/Rest/Configuration/Source/Rewrite/Program/Boot/Main.ts",
 		),
 
 		Kind:String::from("File"),

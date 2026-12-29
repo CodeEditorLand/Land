@@ -354,7 +354,7 @@ pub fn Rows() -> &'static [Row] {
 				| "Worker cap for Maintain and Rest rayon and tokio pools; zero, unset or invalid uses memory-aware adaptive sizing."
 				| [
 					"Substrate/Hosted/Source/Execution/Environment.rs",
-					"Element/Maintain/Configuration/Source/Runtime/Pool/Capacity/Workers.rs"
+					"Element/Maintain/Runtime/Source/Runtime/Pool/Capacity/Workers.rs"
 				]
 		),
 		row!(

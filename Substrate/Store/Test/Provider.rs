@@ -11,10 +11,12 @@
 //! - `Transition::Next(<Rows>, <Surface>, <From>, <Condition>)` MUST return the
 //!   matching edge and `None` when no edge applies.
 //! - `Provider::Swallow_Rules(<Providers>)` MUST map active provider kinds to
-//!   their rules and MUST ignore retired providers. The TypeScript
-//!   `SwallowRules.ts` projection is rendered by
-//!   `Maintain::Codegen::SwallowRules` through the TypeScript machine from
-//!   those rules, not by this crate.
+//!   their rules and MUST ignore retired providers. The emitted
+//!   `Swallow/<pattern>` policy rows live in the generated DispatchGraph
+//!   (`Element/Mountain/Configuration/Generated/Transport/DispatchGraph.rs`),
+//!   emitted by `Maintain.Codegen.Transport` and consumed by
+//!   `Element/Mountain/Configuration/Source/Shim/SwallowMap.rs`, not by this
+//!   crate.
 //! - `Provider::Write`/`Read` and `Transition::Write`/`Read` MUST round-trip
 //!   the defaults.
 //!

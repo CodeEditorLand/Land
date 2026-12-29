@@ -80,7 +80,7 @@ pub fn Fn() -> ! {
 
 	eprintln!("Store manifests <store>");
 
-	eprintln!("Store composition <store> <id> [output path]");
+	eprintln!("Store composition <store> <id> <output path>");
 
 	eprintln!("Store eval <store> <key>");
 

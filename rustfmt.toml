@@ -80,8 +80,9 @@ style_edition = "2024"
 # - Documentation/Rust/{doc,debug,release} - rustdoc + cargo-doc trees.
 #   The `debug/build/<crate>-<hash>/out/` paths can contain synthesised
 #   `.rs` from build scripts; rustfmt mangles them.
-# - Generated/ dirs - prost-build / tonic-build output. rustfmt corrupts
-#   `: ::` qualifiers in prost macros, producing invalid `:::` tokens.
+# - Generated/ dirs - in-tree generated projections (proto bindings are
+#   emitted into OUT_DIR under Target/). rustfmt corrupts `: ::` qualifiers
+#   in generated code, producing invalid `:::` tokens.
 # - Target/ - cargo build output.
 # - Dependency/ - vendored upstream code, never reformat.
 ignore = [
@@ -105,14 +106,9 @@ ignore = [
 	"**/Documentation/Rust/debug/",
 	"**/Documentation/Rust/release/",
 
-	# Project-internal codegen output. tonic-build / prost-build
-	# emits these under each crate that wires the build.rs.
-	"Element/Mountain/Configuration/Source/Vine/Generated",
+	# Project-internal generated output. Maintain writes these projections
+	# in-tree; proto build scripts emit their bindings into OUT_DIR instead.
 	"Element/Mountain/Configuration/Source/IPC/Generated",
-	"Element/Air/Configuration/Source/Vine/Generated",
-	"Element/Grove/Configuration/Source/Protocol/Generated",
-	"Element/Cocoon/Source/Generated",
-	"Element/Vine/Configuration/Source/Generated",
 	"**/Generated/",
 	"**/.generated/",
 	"**/gen/",

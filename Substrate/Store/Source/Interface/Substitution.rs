@@ -77,7 +77,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		Contract:String::from("Substrate/Store::Command"),
 
 		Impl:String::from(
-			"Element/Rest/Configuration/Source/Facts/Commands.rs",
+			"Element/Rest/Configuration/Source/Fact/Declaration/Commands.rs",
 		),
 
 		Verification:String::from("cargo test -p Rest --test Facts"),

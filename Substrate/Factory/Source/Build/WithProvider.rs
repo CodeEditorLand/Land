@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Authored_Dir>, <Out_Dir>, <Roots>, <Provider>) ->
+//! - `Fn(<Authored_Dir>, <Out_Directory>, <Roots>, <Provider>) ->
 //!   Result<Tree::Summary::Struct, String>`: expands one crate's authored
 //!   source directory with a build-time provider, reports watch paths to Cargo,
 //!   and returns a summary of changes.
@@ -17,7 +17,7 @@
 pub fn Fn(
 	Authored_Dir:&str,
 
-	Out_Dir:&str,
+	Out_Directory:&str,
 
 	Roots:&[&str],
 
@@ -41,7 +41,7 @@ pub fn Fn(
 
 	Tree::OutWith::Fn(
 		Authored,
-		&Path::new(Out_Dir).join("Factory"),
+		&Path::new(Out_Directory).join("Factory"),
 		Roots,
 		Provider,
 	)
