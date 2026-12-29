@@ -21,6 +21,7 @@ exclude = [
 	"Dependency/Microsoft/Dependency/Editor/cli",
 	"Dependency/Rolldown/Dependency/Rolldown",
 	"Dependency/Tauri",
+	"Element/Water",
 ]
 members = [
 	"Substrate/Composite",
@@ -90,24 +91,24 @@ resolver = "3"
 
 # --- Workspace elements ------------------------------------------------------
 Air = { package = "Air", path = "Element/Air" }
-	Cache = { path = "Element/Cache" }
-	Codegen = { path = "Element/Maintain/Codegen" }
-	Common = { path = "Element/Common" }
-	Compile = { path = "Element/Maintain/Compile" }
-	Derive = { path = "Element/Maintain/Derive" }
-	Echo = { path = "Element/Echo" }
-	FeatureCore = { path = "Element/Maintain/FeatureCore" }
-	Generator = { path = "Element/Maintain/Generator" }
-	Grammar = { path = "Element/Maintain/Grammar" }
-	Implementation = { path = "Element/Maintain/Implementation" }
-	Intake = { path = "Element/Maintain/Intake" }
-	Knowledge = { path = "Element/Maintain/Knowledge" }
-	Lower = { path = "Element/Mountain/Lower" }
-	Maintain = { package = "Maintain", path = "Element/Maintain" }
-	Mist = { path = "Element/Mist" }
-	Rest = { package = "Rest", path = "Element/Rest" }
-	Runtime = { path = "Element/Maintain/Runtime" }
-	Vine = { path = "Element/Vine" }
+Cache = { path = "Element/Cache" }
+Codegen = { path = "Element/Maintain/Codegen" }
+Common = { path = "Element/Common" }
+Compile = { path = "Element/Maintain/Compile" }
+Derive = { path = "Element/Maintain/Derive" }
+Echo = { path = "Element/Echo" }
+FeatureCore = { path = "Element/Maintain/FeatureCore" }
+Generator = { path = "Element/Maintain/Generator" }
+Grammar = { path = "Element/Maintain/Grammar" }
+Implementation = { path = "Element/Maintain/Implementation" }
+Intake = { path = "Element/Maintain/Intake" }
+Knowledge = { path = "Element/Maintain/Knowledge" }
+Lower = { path = "Element/Mountain/Lower" }
+Maintain = { package = "Maintain", path = "Element/Maintain" }
+Mist = { path = "Element/Mist" }
+Rest = { package = "Rest", path = "Element/Rest" }
+Runtime = { path = "Element/Maintain/Runtime" }
+Vine = { path = "Element/Vine" }
 
 # --- Shared crates -----------------------------------------------------------
 Composite = { path = "Substrate/Composite" }

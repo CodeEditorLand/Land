@@ -76,8 +76,8 @@ Legend: ✓ available in every profile of the plan x flavor; ~ partial; · unava
 | ExtensionHostCocoon | Mountain | cocoon | Default | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
 | AirIntegration | Mountain | upstream-typescript-shim | Default | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
 | terminals | Mountain | upstream-typescript-shim | Default | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Water_Generated | Mountain | upstream-typescript-shim | Default | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Water_Override | Mountain | upstream-typescript-shim | Default | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Surface_Generated | Mountain | upstream-typescript-shim | Default | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Surface_Override | Mountain | upstream-typescript-shim | Default | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
 | Debug | Mountain | upstream-typescript-shim | OptIn | · · · · · · · · | · · · · · · · · |
 | DebugREPL | Mountain | rust-native-host-boundary | OptIn | ~ ✓ · · · ~ ~ ~ | ~ ✓ · · · ~ ~ ~ |
 | ResearchPreview | Mountain | upstream-typescript-shim | OptIn | ~ ✓ · · · ~ ~ ~ | ~ ✓ · · · ~ ~ ~ |
