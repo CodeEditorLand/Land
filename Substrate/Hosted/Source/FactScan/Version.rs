@@ -27,12 +27,8 @@ pub fn Fn(Collector_Version:&str, Package_Version:&str) -> String {
 		.ok()
 		.and_then(|Path| std::fs::metadata(Path).ok())
 		.and_then(|Meta| {
-			let Modified = Meta
-				.modified()
-				.ok()?
-				.duration_since(std::time::UNIX_EPOCH)
-				.ok()?
-				.as_nanos();
+			let Modified =
+				crate::Time::Unix_Nanos::Checked(Meta.modified().ok()?)?;
 
 			Some(format!("{}:{Modified}", Meta.len()))
 		})

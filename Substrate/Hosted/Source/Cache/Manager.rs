@@ -62,7 +62,6 @@ use std::{
 		Arc,
 		atomic::{AtomicU64, Ordering},
 	},
-	time::{SystemTime, UNIX_EPOCH},
 };
 
 use serde::{Serialize, de::DeserializeOwned};
@@ -851,12 +850,7 @@ impl Manager {
 }
 
 /// Current time in milliseconds since the UNIX epoch.
-fn Now_Millis() -> u64 {
-	SystemTime::now()
-		.duration_since(UNIX_EPOCH)
-		.map(|Elapsed| Elapsed.as_millis() as u64)
-		.unwrap_or(0)
-}
+fn Now_Millis() -> u64 { crate::Time::Now_Millis::Fn() }
 
 /// Collect every regular file below `Directory` into `Out`.
 fn Walk_Files(Directory:&Path, Out:&mut Vec<PathBuf>) {

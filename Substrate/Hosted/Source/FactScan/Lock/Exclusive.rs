@@ -85,10 +85,7 @@ pub fn Fn(
 				let Modified_Nanos = std::fs::metadata(Path)
 					.ok()
 					.and_then(|Meta| Meta.modified().ok())
-					.and_then(|Modified| {
-						Modified.duration_since(UNIX_EPOCH).ok()
-					})
-					.map(|Each| Each.as_nanos());
+					.and_then(crate::Time::Unix_Nanos::Checked);
 
 				let Is_Stale = Modified_Nanos.is_some_and(|Modified| {
 					Clock.Wall_Nanos().saturating_sub(Modified)
@@ -147,7 +144,7 @@ use std::{
 	io::Write as _,
 	path::{Path, PathBuf},
 	sync::atomic::{AtomicBool, Ordering},
-	time::{Duration, UNIX_EPOCH},
+	time::Duration,
 };
 
 use super::super::super::Time::Clock;

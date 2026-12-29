@@ -348,8 +348,8 @@ fn Stamp_Of(Path:&Path) -> io::Result<Stamp> {
 	let Created = Meta
 		.created()
 		.ok()
-		.and_then(|Each| Each.duration_since(std::time::UNIX_EPOCH).ok())
-		.map(|Each| Each.as_secs() as i64)
+		.map(crate::Time::Unix_Millis::Fn)
+		.map(|Millis| (Millis / 1000) as i64)
 		.unwrap_or(0);
 
 	Ok(Stamp {
@@ -577,8 +577,11 @@ fn Stamp_Of(Path:&Path) -> io::Result<Stamp> {
 	let (Modified, Modified_Nanos) = Meta
 		.modified()
 		.ok()
-		.and_then(|Each| Each.duration_since(std::time::UNIX_EPOCH).ok())
-		.map(|Each| (Each.as_secs() as i64, Each.subsec_nanos()))
+		.map(|Each| {
+			let Nanos = crate::Time::Unix_Nanos::Fn(Each);
+
+			((Nanos / 1_000_000_000) as i64, (Nanos % 1_000_000_000) as u32)
+		})
 		.unwrap_or((0, 0));
 
 	Ok(Stamp {
