@@ -424,6 +424,12 @@ fn Fn() {
 		),
 
 		(
+			DerivedGenerationRegistry,
+
+			Tabular::Storage::Table::Derived::GenerationRegistry::Const
+		),
+
+		(
 			UpstreamConstant,
 
 			Tabular::Storage::Table::Upstream::Constant::Const
@@ -622,7 +628,7 @@ fn Fn() {
 		),
 	];
 
-	assert_eq!(Tables.len(), 152);
+	assert_eq!(Tables.len(), 153);
 
 	let mut Seen = BTreeSet::new();
 

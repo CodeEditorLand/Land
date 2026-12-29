@@ -39,6 +39,8 @@ pub mod ProvenanceLedger;
 
 pub mod ReactorConformanceCertificate;
 
+pub mod GenerationRegistry;
+
 pub mod StateAuthority;
 
 pub mod WaterEmitState;

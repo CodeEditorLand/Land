@@ -7,7 +7,8 @@
 //!   `ConfigurationModel`, `FeatureGraph`, `KnowledgeDCEPlan`,
 //!   `KnowledgeDCEState`, `ContributionGraphReport`, `ProvenanceLedger` and
 //!   `IdentifierVocabulary`, `ContributionRegistry`, `ImplementationState`,
-//!   `WaterEmitState`, `ReactorConformanceCertificate`.
+//!   `WaterEmitState`, `ReactorConformanceCertificate` and
+//!   `GenerationRegistry`.
 //! - `Name`, `Schema` and `Table` MUST map each variant to its stable label,
 //!   schema tag and redb table definition; `Schema` MUST render the tag from
 //!   the `Derived::Schema` registry, so the declared version and the metadata
@@ -77,6 +78,11 @@ pub enum Enum {
 	/// and one row per recorded `(surface, family)` certificate keyed
 	/// `Certificate/<Surface>\u{1f}<Family>`.
 	ReactorConformanceCertificate,
+
+	/// Generation registry rows (header, owners, generators, artifacts,
+	/// findings, overlaps and splice allowlist) projected from the typed
+	/// Maintain `Registry` tables for cross-Element consumers.
+	GenerationRegistry,
 }
 
 impl Enum {
@@ -114,6 +120,8 @@ impl Enum {
 			Enum::ReactorConformanceCertificate => {
 				"ReactorConformanceCertificate"
 			},
+
+			Enum::GenerationRegistry => "GenerationRegistry",
 		}
 	}
 
@@ -187,12 +195,16 @@ impl Enum {
 			Enum::ReactorConformanceCertificate => {
 				Tabular::Storage::Table::Derived::ReactorConformanceCertificate::Const
 			},
+
+			Enum::GenerationRegistry => {
+				Tabular::Storage::Table::Derived::GenerationRegistry::Const
+			},
 		}
 	}
 }
 
 /// Every derived kind, in stable table order.
-pub fn All() -> [Enum; 15] {
+pub fn All() -> [Enum; 16] {
 	[
 		Enum::DecisionPolicy,
 		Enum::StateAuthority,
@@ -209,6 +221,7 @@ pub fn All() -> [Enum; 15] {
 		Enum::ImplementationState,
 		Enum::WaterEmitState,
 		Enum::ReactorConformanceCertificate,
+		Enum::GenerationRegistry,
 	]
 }
 

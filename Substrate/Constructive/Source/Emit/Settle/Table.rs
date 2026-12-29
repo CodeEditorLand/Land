@@ -3,23 +3,10 @@
 // The settled table list: macros and types live in `Registry`; this block
 // declares every family once (`Emit_<Family>_Registry`, `Render_*`,
 // `Template_*`, and `Registries()`).
+//
+// Event rows stay canonical in `Target/Knowledge.redb`; no uncompiled
+// `Events.rs` mirror is emitted.
 Table! {
-	(
-		Emit_Event_Registry,
-
-		Render_Event,
-
-		Template_Event,
-
-		Lifecycle::Event,
-
-		Event_Registry,
-
-		Event_Template,
-
-		"Events.rs"
-	),
-
 	(
 		Emit_Condition_Registry,
 

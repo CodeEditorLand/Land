@@ -418,7 +418,37 @@ static ReactorConformanceCertificate_Columns:&[Column::Type] = &[
 	Column::Unsigned("Unsupported"),
 ];
 
-static Declarations:[Declaration::Type; 15] = [
+static GenerationRegistry_Columns:&[Column::Type] = &[
+	Column::Text("Kind"),
+	Column::Unsigned("Order"),
+	Column::Text("ID"),
+	Column::Text("Name"),
+	Column::Text("Root"),
+	Column::TextList("Provides"),
+	Column::Text("Domain"),
+	Column::Text("Owner"),
+	Column::Text("Producer"),
+	Column::Text("Source"),
+	Column::Text("Version"),
+	Column::Text("Schema"),
+	Column::Text("Certificate"),
+	Column::Text("CertificatePolicy"),
+	Column::Text("Regen"),
+	Column::Text("Policy"),
+	Column::Text("Status"),
+	Column::Text("Model"),
+	Column::TextList("Inputs"),
+	Column::TextList("Outputs"),
+	Column::Text("Renderer"),
+	Column::Text("Effect"),
+	Column::Text("Gate"),
+	Column::Text("Detail"),
+	Column::Text("Mode"),
+	Column::TextList("Writers"),
+	Column::Text("Path"),
+];
+
+static Declarations:[Declaration::Type; 16] = [
 	Declaration::Type {
 		Kind:Kind::Enum::DecisionPolicy,
 
@@ -553,6 +583,15 @@ static Declarations:[Declaration::Type; 15] = [
 		Version:1,
 
 		Columns:ReactorConformanceCertificate_Columns,
+	},
+	Declaration::Type {
+		Kind:Kind::Enum::GenerationRegistry,
+
+		Producer:"Maintain.Registry",
+
+		Version:1,
+
+		Columns:GenerationRegistry_Columns,
 	},
 ];
 
