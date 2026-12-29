@@ -7,10 +7,14 @@
 //!   typed function per `Registry::Rows()` row, delegating to
 //!   `Environment::Read`.
 //! - `TypeScript() -> String`: the complete
-//!   `Element/Common/TypeScript/Generated/EnvironmentRegistry.ts` text for
-//!   `Scope::Runtime` and `Scope::Process` rows; it imports the generic
-//!   readers from `EnvironmentRegistry/Reader.ts` and re-exports
-//!   `ReadEnvironmentText` and `ReadEnvironment`.
+//!   `Element/Common/TypeScript/Generated/EnvironmentRegistry.ts` compatibility
+//!   barrel for `Scope::Runtime` and `Scope::Process` rows; it re-exports the
+//!   generic reader module and every per-owner accessor module.
+//! - `Owners() -> Vec<&'static str>`: the distinct `Row.Owner` values of the
+//!   TypeScript rows in first-appearance order; the per-owner module names.
+//! - `TypeScript_Owner(Owner:&str) -> String`: one owner's compact accessor
+//!   module `Element/Common/TypeScript/Generated/EnvironmentRegistry/
+//!   <Owner>.ts`, importing only the generic helpers its rows use.
 //! - `TypeScript_Reader() -> String`: the complete
 //!   `Element/Common/TypeScript/Generated/EnvironmentRegistry/Reader.ts`
 //!   compact reader module; the raw `process.env` read is confined to its
@@ -129,15 +133,58 @@ pub fn TypeScript_Reader() -> String {
 	Out
 }
 
-/// Render the generated TypeScript typed accessor module.
-pub fn TypeScript() -> String {
-	let mut Out = String::from(Header);
+/// Emit one row's constant and typed accessor.
+fn Row_Text(Row:&super::Registry::Row, Out:&mut String) {
+	Out.push_str(&format!(
+		"export const {} = \"{}\";\n\n",
+		Row.Name, Row.Name
+	));
 
-	Out.push_str("/**\n * # EnvironmentRegistry: generated typed environment accessors\n *\n * Projected from `Substrate/Hosted/Source/Environment/Registry.rs` by `Maintain Codegen EnvironmentRegistry`.\n * Do not edit by hand. The generic `ReadEnvironmentText`/`ReadEnvironment`\n * accessors and the raw-read helper live in `EnvironmentRegistry/Reader.ts`\n * and are re-exported here for existing consumers.\n */\n\n");
+	Out.push_str(&format!("/** {}: {} */\n", Row.Name, Row.Docs));
 
-	Out.push_str("import {\n\tReadBoolean,\n\tReadEnum,\n\tReadInteger,\n\tReadRaw,\n} from \"./EnvironmentRegistry/Reader.js\";\n\n");
+	match Row.Kind {
+		super::Registry::Kind::Boolean => {
+			let Default = Row.Default == "true";
 
-	Out.push_str("export {\n\tReadEnvironment,\n\tReadEnvironmentText,\n} from \"./EnvironmentRegistry/Reader.js\";\n\n");
+			Out.push_str(&format!(
+				"export const {} = (): boolean => ReadBoolean({}, {});\n\n",
+				Row.Symbol, Row.Name, Default
+			));
+		},
+
+		super::Registry::Kind::Integer => {
+			Out.push_str(&format!(
+				"export const {} = (): number | undefined => ReadInteger({});\n\n",
+				Row.Symbol, Row.Name
+			));
+		},
+
+		super::Registry::Kind::String | super::Registry::Kind::Path => {
+			Out.push_str(&format!(
+				"export const {} = (): string | undefined => ReadRaw({});\n\n",
+				Row.Symbol, Row.Name
+			));
+		},
+
+		super::Registry::Kind::Enum => {
+			let Allowed = Row
+				.Allowed
+				.iter()
+				.map(|Each| format!("\"{Each}\""))
+				.collect::<Vec<_>>()
+				.join(", ");
+
+			Out.push_str(&format!(
+				"export const {} = (): string => ReadEnum({}, [{}], \"{}\");\n\n",
+				Row.Symbol, Row.Name, Allowed, Row.Default
+			));
+		},
+	}
+}
+
+/// Distinct TypeScript environment owners in first-appearance order.
+pub fn Owners() -> Vec<&'static str> {
+	let mut Out:Vec<&'static str> = Vec::new();
 
 	for Row in super::Registry::Rows() {
 		if !matches!(
@@ -147,51 +194,112 @@ pub fn TypeScript() -> String {
 			continue;
 		}
 
-		Out.push_str(&format!(
-			"export const {} = \"{}\";\n\n",
-			Row.Name, Row.Name
-		));
+		if !Out.contains(&Row.Owner) {
+			Out.push(Row.Owner);
+		}
+	}
 
-		Out.push_str(&format!("/** {}: {} */\n", Row.Name, Row.Docs));
+	Out
+}
+
+/// Render one owner's compact TypeScript accessor module.
+pub fn TypeScript_Owner(Owner:&str) -> String {
+	let mut Out = String::from(Header);
+
+	Out.push_str(&format!(
+		"/**\n * # EnvironmentRegistry/{}: generated typed environment accessors owned by {}\n *\n * Projected from `Substrate/Hosted/Source/Environment/Registry.rs` by `Maintain Codegen EnvironmentRegistry`.\n * Do not edit by hand. The main `EnvironmentRegistry.ts` projection re-exports this\n * module; consumers that read only this owner's variables import this compact module directly.\n */\n\n",
+		Owner, Owner
+	));
+
+	let mut Has_Boolean = false;
+
+	let mut Has_Enum = false;
+
+	let mut Has_Integer = false;
+
+	let mut Has_Raw = false;
+
+	for Row in super::Registry::Rows() {
+		if !matches!(
+			Row.Scope,
+			super::Registry::Scope::Runtime | super::Registry::Scope::Process
+		) || Row.Owner != Owner
+		{
+			continue;
+		}
 
 		match Row.Kind {
-			super::Registry::Kind::Boolean => {
-				let Default = Row.Default == "true";
+			super::Registry::Kind::Boolean => Has_Boolean = true,
 
-				Out.push_str(&format!(
-					"export const {} = (): boolean => ReadBoolean({}, {});\n\n",
-					Row.Symbol, Row.Name, Default
-				));
-			},
-
-			super::Registry::Kind::Integer => {
-				Out.push_str(&format!(
-					"export const {} = (): number | undefined => ReadInteger({});\n\n",
-					Row.Symbol, Row.Name
-				));
-			},
+			super::Registry::Kind::Integer => Has_Integer = true,
 
 			super::Registry::Kind::String | super::Registry::Kind::Path => {
-				Out.push_str(&format!(
-					"export const {} = (): string | undefined => ReadRaw({});\n\n",
-					Row.Symbol, Row.Name
-				));
+				Has_Raw = true;
 			},
 
-			super::Registry::Kind::Enum => {
-				let Allowed = Row
-					.Allowed
-					.iter()
-					.map(|Each| format!("\"{Each}\""))
-					.collect::<Vec<_>>()
-					.join(", ");
-
-				Out.push_str(&format!(
-					"export const {} = (): string => ReadEnum({}, [{}], \"{}\");\n\n",
-					Row.Symbol, Row.Name, Allowed, Row.Default
-				));
-			},
+			super::Registry::Kind::Enum => Has_Enum = true,
 		}
+	}
+
+	let mut Used:Vec<&str> = Vec::new();
+
+	if Has_Boolean {
+		Used.push("ReadBoolean");
+	}
+
+	if Has_Enum {
+		Used.push("ReadEnum");
+	}
+
+	if Has_Integer {
+		Used.push("ReadInteger");
+	}
+
+	if Has_Raw {
+		Used.push("ReadRaw");
+	}
+
+	if !Used.is_empty() {
+		Out.push_str("import {\n");
+
+		for Name in Used {
+			Out.push_str(&format!("\t{Name},\n"));
+		}
+
+		Out.push_str("} from \"./Reader.js\";\n\n");
+	}
+
+	for Row in super::Registry::Rows() {
+		if !matches!(
+			Row.Scope,
+			super::Registry::Scope::Runtime | super::Registry::Scope::Process
+		) || Row.Owner != Owner
+		{
+			continue;
+		}
+
+		Row_Text(Row, &mut Out);
+	}
+
+	while Out.ends_with("\n\n") {
+		Out.pop();
+	}
+
+	Out
+}
+
+/// Render the generated TypeScript typed accessor compatibility barrel.
+pub fn TypeScript() -> String {
+	let mut Out = String::from(Header);
+
+	Out.push_str("/**\n * # EnvironmentRegistry: generated typed environment accessors\n *\n * Projected from `Substrate/Hosted/Source/Environment/Registry.rs` by `Maintain Codegen EnvironmentRegistry`.\n * Do not edit by hand. The generic `ReadEnvironmentText`/`ReadEnvironment`\n * accessors and the raw-read helper live in `EnvironmentRegistry/Reader.ts`;\n * each owner's typed accessors live in `EnvironmentRegistry/<Owner>.ts`.\n * Both are re-exported here for existing consumers.\n */\n\n");
+
+	Out.push_str("export {\n\tReadEnvironment,\n\tReadEnvironmentText,\n} from \"./EnvironmentRegistry/Reader.js\";\n\n");
+
+	for Owner in Owners() {
+		Out.push_str(&format!(
+			"export * from \"./EnvironmentRegistry/{Owner}.js\";\n\n"
+		));
 	}
 
 	while Out.ends_with("\n\n") {
