@@ -55,6 +55,22 @@ regeneration prelude. `oxc-facade` is the shared OXC Syntactic facade guard.
 when no compiled Rest bundle exists, so the standalone `Tools NLS` command is
 not run as a validation step (it exits 1 when no output directory exists).
 
+Generated artifact and build-output size budgets are owned by `Ownership::Size`
+and run inside the `ownership` validator and the `OwnershipMapCheck` gate:
+`Ownership --Check`, `Maintain Validate` and `Maintain Gate` fail on a missing
+ratchet baseline, an unexplained relative regression beyond the category
+tolerance (5% generated Rust/TS tables, 10% manifests/bundles/packages, 15%
+databases and shared cache outputs), or an invalid/expired
+`Ownership::Size::Allowance::Allowances` row. The measured inventory is derived
+from the ownership map, workspace topology, bundle directories, build size
+parts, the knowledge store and the shared cache root; there is no
+hand-maintained artifact or cache list. The ratchet baseline is a typed Rust
+projection at `Element/Maintain/Configuration/Ownership/SizeBaseline.rs`;
+accept it explicitly after regeneration/compaction (and on a built tree for
+bundle/package/database/cache entries) with
+`cargo run -q --locked -p Maintain -- Ownership --AcceptSizeBaseline`. Normal
+`Ownership` emit and `Machine::Emit` never accept a baseline.
+
 `shared-framework` combines hard rules (the legacy data-folder literal is not
 reintroduced, `PartZIndex` stays disabled, generated artifacts carry no
 placeholders, authored JSON manifests parse strictly, no Substrate→Element

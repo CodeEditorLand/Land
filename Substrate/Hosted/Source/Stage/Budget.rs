@@ -32,8 +32,10 @@
 //!   Evaluation }`: one benchmark's baseline/measured values and relative
 //!   verdict.
 //! - `Report { Schema, Baseline, Measured, Evaluations }`: the structured
-//!   `land.performance.report/1` document; `Render_JSON`/`Parse_JSON` and
-//!   `Write`/`Read` persist it atomically through `Hosted::File`.
+//!   `land.performance.report/1` document; `Render_JSON`/`Parse_JSON` encode
+//!   and decode it, while `Write`/`Read` are explicit human-readable report
+//!   exports through `Hosted::File`. Internal host-local storage belongs to the
+//!   existing cache owner (`Hosted::Stage::Cache`).
 //! - `Report::Regressions` and `Report::Overall_Verdict`: meaningful
 //!   regressions only; `Incomparable` and missing data never count as
 //!   regressions.
@@ -152,13 +154,13 @@ impl Policy {
 
 		let Measured_Value = Median(Measured).unwrap_or(0);
 
-		let mut Result = self.Evaluate(Baseline_Value, Measured_Value);
+		let mut Outcome = self.Evaluate(Baseline_Value, Measured_Value);
 
-		Result.Baseline_Samples = Baseline.len();
+		Outcome.Baseline_Samples = Baseline.len();
 
-		Result.Measured_Samples = Measured.len();
+		Outcome.Measured_Samples = Measured.len();
 
-		Result
+		Outcome
 	}
 }
 
@@ -323,12 +325,12 @@ fn Evaluate_With_Tolerance(
 	Improvement_Basis_Points:u32,
 ) -> Evaluation {
 	if Baseline == 0 {
-		let Verdict = if Measured == 0 { Verdict::Within } else { Verdict::Incomparable };
+		let Outcome = if Measured == 0 { Verdict::Within } else { Verdict::Incomparable };
 
 		let Ratio = if Measured == 0 { Some(BASIS_POINTS as u32) } else { None };
 
 		return Evaluation {
-			Verdict,
+			Verdict:Outcome,
 
 			Baseline,
 
@@ -350,7 +352,7 @@ fn Evaluate_With_Tolerance(
 
 	let Delta = Ratio.map(|Each| i64::from(Each) - BASIS_POINTS as i64);
 
-	let Verdict = match Delta {
+	let Outcome = match Delta {
 		Some(Value) if Value > i64::from(Regression_Basis_Points) => Verdict::Regressed,
 
 		Some(Value) if -Value > i64::from(Improvement_Basis_Points) => {
@@ -363,7 +365,7 @@ fn Evaluate_With_Tolerance(
 	};
 
 	Evaluation {
-		Verdict,
+		Verdict:Outcome,
 
 		Baseline,
 
