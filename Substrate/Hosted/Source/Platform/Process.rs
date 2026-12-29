@@ -62,16 +62,20 @@
 //!   epoch milliseconds (Windows `GetProcessTimes`; Linux `/proc/self/stat`
 //!   with `/proc/stat` `btime`; other platforms `None`, which makes callers
 //!   refuse an unverified sweep).
-//! - `Is_Alive(PID) -> bool`: best-effort liveness probe (Windows `OpenProcess`
-//!   + zero-timeout wait; Unix `kill(PID, 0)`).
+//! - `Is_Alive(PID) -> bool`: best-effort liveness probe. Windows uses
+//!   `OpenProcess` plus a zero-timeout wait and treats `ERROR_ACCESS_DENIED` as
+//!   alive. Unix uses `kill(PID, 0)`: success and `EPERM` (the process exists
+//!   but belongs to another user) are alive, `ESRCH` is dead, and any other
+//!   probe error is conservatively alive/unknown. PID `0` is never alive.
 //! - `Install_Exit_Hook()`: idempotently chains the process panic hook so a
 //!   panic calls `Registry::Release_All()` before the previous hook runs, and
 //!   on Unix registers an `atexit` handler for `std::process::exit`; Windows
 //!   normal and forced exits are covered by the job handles themselves.
 //! - Pure helpers `Image_Matches`, `Command_Line_Matches`,
-//!   `Port_From_Network_Order`, `Select_Listener_PIDs`, `Collect_Descendants`
-//!   and `File_Time_To_Unix_Millis` carry the classification/ownership logic
-//!   with no OS calls so they can be compiled and tested in isolation.
+//!   `Port_From_Network_Order`, `Select_Listener_PIDs`, `Collect_Descendants`,
+//!   `File_Time_To_Unix_Millis` and Unix-only `Unix_Is_Alive_From_Error` carry
+//!   the classification/ownership logic with no OS calls so they can be
+//!   compiled and tested in isolation.
 //! - `Supervisor` is the one typed supervisor/state machine for named
 //!   long-lived children (Cocoon, Air, the vanilla server, sidecars):
 //!   `ChildSpecification` (shared `Hosted::Process::Specification` command,
@@ -98,8 +102,9 @@
 //!   `Unverified` and never terminated. IPv6 listeners are discovered on
 //!   Windows only; Linux `/proc` parsing is Linux-only and other Unix platforms
 //!   report no listeners and no creation time (safe no-op sweep).
-//! - `Is_Alive` can report an unreaped zombie as alive on Unix;
-//!   `Terminate_Tree` is bounded by `Grace` regardless.
+//! - `Is_Alive` can report an unreaped zombie as alive on Unix, and any Unix
+//!   probe failure other than `ESRCH` (including `EPERM`) is conservatively
+//!   alive/unknown; `Terminate_Tree` is bounded by `Grace` regardless.
 //! - `Registry` is in-process only; it does not coordinate across Mountain
 //!   instances. Cross-instance safety comes from `Sweep_Listener` requiring the
 //!   image, command line and creation-time bound to match a pre-existing stale
@@ -682,6 +687,12 @@ pub fn Observe(PID:u32) -> Observed {
 }
 
 /// Whether `PID` still names a live process.
+///
+/// PID `0` is never alive. On Unix `kill(PID, 0)` success and `EPERM` mean
+/// alive (the process exists, possibly owned by another user), `ESRCH` means
+/// dead, and any other probe error is conservatively alive/unknown. Windows
+/// treats `OpenProcess` `ERROR_ACCESS_DENIED` as alive and an exited handle as
+/// dead.
 pub fn Is_Alive(PID:u32) -> bool {
 	if PID == 0 {
 		return false;
@@ -1630,6 +1641,37 @@ unsafe extern "system" {
 	) -> u32;
 }
 
+/// Maps a failed Unix `kill(..., 0)` probe error to liveness.
+///
+/// `EPERM` means the target exists but belongs to another user and is alive;
+/// `ESRCH` means no such process or process group and is dead; any other error
+/// leaves liveness unknown and is conservatively reported alive.
+#[cfg(unix)]
+pub fn Unix_Is_Alive_From_Error(Error:i32) -> bool {
+	if Error == libc::EPERM {
+		return true;
+	}
+
+	if Error == libc::ESRCH {
+		return false;
+	}
+
+	true
+}
+
+/// Probes a Unix PID or negative process-group ID with signal `0`.
+#[cfg(unix)]
+fn Unix_Probe_Alive(Target:i32) -> bool {
+	// SAFETY: signal 0 only probes existence of a plain integer target.
+	if unsafe { libc::kill(Target, 0) } == 0 {
+		return true;
+	}
+
+	let Error = std::io::Error::last_os_error().raw_os_error().unwrap_or(-1);
+
+	Unix_Is_Alive_From_Error(Error)
+}
+
 /// Whether `PID` still names a live Unix process.
 #[cfg(unix)]
 fn Unix_Is_Alive(PID:u32) -> bool {
@@ -1637,8 +1679,7 @@ fn Unix_Is_Alive(PID:u32) -> bool {
 		return false;
 	}
 
-	// SAFETY: signal 0 only probes existence of a plain integer PID.
-	unsafe { libc::kill(PID as i32, 0) == 0 }
+	Unix_Probe_Alive(PID as i32)
 }
 
 /// Terminates the Unix process group/PID and its descendants with `SIGTERM`,
@@ -1658,8 +1699,7 @@ fn Unix_Terminate_Tree(PID:u32, Grace:Duration) -> usize {
 	// below are signalled.
 	let Group = -(PID as i32);
 
-	// SAFETY: signal 0 probes whether a group with this id exists.
-	let Group_Valid = unsafe { libc::kill(Group, 0) } == 0;
+	let Group_Valid = Unix_Probe_Alive(Group);
 
 	if Group_Valid {
 		// SAFETY: plain integer signal to the target's own process group.
@@ -1679,10 +1719,7 @@ fn Unix_Terminate_Tree(PID:u32, Grace:Duration) -> usize {
 
 	loop {
 		let Alive = Targets.iter().any(|&Target| Unix_Is_Alive(Target))
-			|| (Group_Valid && {
-				// SAFETY: signal 0 probe of the target group.
-				unsafe { libc::kill(Group, 0) == 0 }
-			});
+			|| (Group_Valid && Unix_Probe_Alive(Group));
 
 		if !Alive || std::time::Instant::now() >= Deadline {
 			break;

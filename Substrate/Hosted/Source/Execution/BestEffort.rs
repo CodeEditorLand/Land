@@ -7,6 +7,11 @@
 //! - `RetryPolicy` MUST bound attempts to `1..=MAX_ATTEMPTS`; a zero request is
 //!   clamped to one and a larger-than-maximum request to `MAX_ATTEMPTS`, never
 //!   unbounded.
+//! - `RetryPolicy::best_effort` MUST mark a policy whose exhausted retries a
+//!   consuming runtime settles as degraded; `is_best_effort` MUST return that
+//!   flag and default to false. The flag is metadata for consumers such as
+//!   Reactor's `AttemptPolicy` hook; `Attempt::run` still reports `Failed` on
+//!   exhaustion because `Outcome::Degraded` carries a fallback value.
 //! - `Attempt::run` / `Attempt::run_with` MUST stop after the policy's attempt
 //!   bound, retry only errors classified as retryable, sleep the fixed backoff
 //!   (or deterministic exponential delay when configured) between attempts, and

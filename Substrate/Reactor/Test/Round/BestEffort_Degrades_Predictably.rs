@@ -10,6 +10,8 @@
 //! - `RetryPolicy::with_exponential_backoff` MUST clamp attempts to `1..=16`,
 //!   double from the base delay up to the maximum delay through
 //!   `Hosted::Backoff::Exponential`, and stay deterministic (no jitter).
+//! - `RetryPolicy::best_effort` MUST mark the policy and `is_best_effort` MUST
+//!   report it without changing attempts or backoff.
 //! - `Attempt::run_with` MUST honour its classifier closure instead of the
 //!   `Retryable` trait.
 //! - `Attempt::run_with_cancellation` MUST stop a retry backoff through
@@ -478,6 +480,12 @@ fn Exponential_Backoff_Is_Clamped_Capped_And_Deterministic() {
 	assert_eq!(Policy.backoff(), Base);
 
 	assert_eq!(Policy.max_backoff(), Maximum);
+
+	assert!(!Policy.is_best_effort());
+
+	assert!(Policy.best_effort().is_best_effort());
+
+	assert_eq!(Policy.best_effort().backoff(), Base);
 
 	assert_eq!(
 		RetryPolicy::with_exponential_backoff(0, Base, Maximum).max_attempts(),

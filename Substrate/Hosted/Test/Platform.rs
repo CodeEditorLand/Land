@@ -15,11 +15,19 @@
 //! - `Resolve_Alias::{Fn, Same}` MUST resolve existing junction/symlink aliases
 //!   to one physical path, return a regular Windows path without a verbatim
 //!   prefix when safe, and fail for a missing path.
+//! - `Process::Is_Alive` MUST report the current process alive and PID `0`
+//!   dead; on Unix it MUST map `EPERM` (a live process owned by another user)
+//!   and any unknown probe error to alive while `ESRCH` is the dead negative
+//!   control and a reaped child reports dead.
 //!
 //! ## Limits
 //!
 //! - Uses OS temporary directories only; the current-directory test restores
 //!   the original directory before returning.
+//! - The Unix permission-denied gate calls the owner's pure
+//!   `Process::Unix_Is_Alive_From_Error` mapping with `EPERM` directly because
+//!   a test cannot rely on a foreign-user process existing; live/dead checks
+//!   use the real `Process::Is_Alive` probe on this process and a reaped child.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
@@ -380,5 +388,53 @@ fn Release_Directory_Moves_Current_Directory_Out_Of_Removed_Tree() {
 		!After.starts_with(&Root.0),
 		"current directory moved out of removed tree: {}",
 		After.display()
+	);
+}
+
+#[test]
+fn Is_Alive_Reports_Self_Alive_And_Zero_Dead() {
+	assert!(
+		Hosted::Platform::Process::Is_Alive(std::process::id()),
+		"the current process is alive"
+	);
+
+	assert!(
+		!Hosted::Platform::Process::Is_Alive(0),
+		"PID 0 is never a live process"
+	);
+}
+
+#[cfg(unix)]
+#[test]
+fn Unix_Is_Alive_Maps_EPERM_To_Alive_And_ESRCH_To_Dead() {
+	use Hosted::Platform::Process::{Is_Alive, Unix_Is_Alive_From_Error};
+
+	assert!(
+		Unix_Is_Alive_From_Error(libc::EPERM),
+		"EPERM means the process exists but belongs to another user"
+	);
+
+	assert!(
+		!Unix_Is_Alive_From_Error(libc::ESRCH),
+		"ESRCH is the negative control: no such process"
+	);
+
+	assert!(
+		Unix_Is_Alive_From_Error(libc::EINVAL),
+		"an unknown probe error is conservatively treated as alive"
+	);
+
+	let mut Child = std::process::Command::new("sh")
+		.args(["-c", "exit 0"])
+		.spawn()
+		.expect("spawn short-lived child");
+
+	let PID = Child.id();
+
+	let _ = Child.wait();
+
+	assert!(
+		!Is_Alive(PID),
+		"reaped child PID {PID} must report dead"
 	);
 }

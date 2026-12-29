@@ -18,7 +18,7 @@
 use std::{future::Future, time::Duration};
 
 use super::{
-	super::{OperationHandle, RetryPolicy, SubmitError},
+	super::{OperationHandle, SubmitError},
 	Admit_Impl,
 	Operations,
 };
@@ -65,3 +65,5 @@ where
 		))
 	}
 }
+
+use Hosted::Execution::BestEffort::RetryPolicy;

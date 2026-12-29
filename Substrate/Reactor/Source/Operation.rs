@@ -69,23 +69,25 @@
 //!   counter independently and is not a transactional snapshot across counters.
 //! - Dropping a caller handle is counted and routed as `Cancelled`; there is no
 //!   separate "abandoned" outcome.
-//! - `RetryPolicy` retries every error. Error classification (for example
-//!   `Hosted::Execution::BestEffort::Retryable`) plugs in by implementing
-//!   `AttemptPolicy<E>` on a caller-owned policy type; the Hosted best-effort
-//!   owner is not imported here. `RetryPolicy` offers a fixed delay or
-//!   deterministic exponential backoff (`with_exponential_backoff`, bounded by
-//!   `MAX_ATTEMPTS` and a maximum delay).
+//! - `Hosted::Execution::BestEffort::RetryPolicy` is the one retry-policy
+//!   owner; this module implements `AttemptPolicy<E>` for it so it retries
+//!   every error, forwards its fixed or deterministic exponential backoff
+//!   (`with_exponential_backoff`, bounded by `MAX_ATTEMPTS` and a maximum
+//!   delay), and maps `is_best_effort` to `Degraded` on exhaustion. Error
+//!   classification (for example `Hosted::Execution::BestEffort::Retryable`)
+//!   plugs in by implementing `AttemptPolicy<E>` on a caller-owned policy
+//!   type.
 //!
 //! ## BestEffort seam
 //!
-//! `Hosted::Execution::BestEffort` can plug into this runtime without editing
-//! either module: implement `AttemptPolicy<E>` for an adapter (or directly for
-//! a local policy) where `max_attempts` / `backoff` / `backoff_for_attempt`
-//! delegate to `BestEffort::RetryPolicy`, `should_retry` delegates to
-//! `BestEffort::Retryable::is_retryable`, and `is_best_effort` selects
-//! `Degraded` on exhaustion. An adapter that only delegates `backoff` keeps
-//! the fixed delay; forward `backoff_for_attempt` to preserve an exponential
-//! schedule. Alternatively a factory passed to `submit_with`
+//! The shared `BestEffort::RetryPolicy` plugs directly into this runtime
+//! through its `AttemptPolicy` implementation: `max_attempts` / `backoff` /
+//! `backoff_for_attempt` / `is_best_effort` are its own methods, and
+//! `should_retry` accepts every error. A caller that classifies errors (for
+//! example with `BestEffort::Retryable::is_retryable`) implements
+//! `AttemptPolicy<E>` for its own policy or adapter and forwards
+//! `backoff_for_attempt` to preserve an exponential schedule. Alternatively a
+//! factory passed to `submit_with`
 //! may await `BestEffort::Attempt::run` itself and map its `Attempted` result
 //! into `Result<T, E>`; the runtime then owns admission, cancellation,
 //! timeout, metrics and completion routing.
@@ -159,11 +161,6 @@ use Pending_Impl::Pending;
 mod Registry_Impl;
 
 use Registry_Impl::Registry;
-
-#[path = "Operation/RetryPolicy.rs"]
-mod RetryPolicy_Impl;
-
-pub use RetryPolicy_Impl::RetryPolicy;
 
 #[path = "Operation/Run.rs"]
 mod Run_Impl;

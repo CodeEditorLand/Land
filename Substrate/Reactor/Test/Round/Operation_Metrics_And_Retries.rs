@@ -17,8 +17,9 @@
 //!   `Hosted::Backoff::Exponential`, and remain deterministic (no jitter).
 //! - `AttemptPolicy::backoff_for_attempt` MUST default to the fixed `backoff`
 //!   delay, and `RetryPolicy` MUST forward its per-attempt schedule through it.
-//! - `Hosted::Execution::BestEffort` MUST plug in through `AttemptPolicy`
-//!   without the operation runtime importing it.
+//! - The shared `Hosted::Execution::BestEffort::RetryPolicy` MUST plug into the
+//!   operation runtime through its `AttemptPolicy` implementation, and a
+//!   caller adapter MUST be able to classify errors and set `best_effort`.
 //!
 //! ## Limits
 //!
@@ -35,14 +36,13 @@ use std::{
 };
 
 use ::Hosted::Execution::BestEffort::{
-	RetryPolicy as BestEffortRetryPolicy,
+	RetryPolicy,
 	Retryable,
 };
 use ::Reactor::Operation::{
 	AttemptPolicy,
 	OperationError,
 	Outcome,
-	RetryPolicy,
 };
 
 use super::Operation_Support::{forward, next, runtime};
@@ -359,9 +359,10 @@ fn Retry_Policy_Clamps_And_Caller_Policy_Classifies_Errors() {
 	});
 }
 
-/// Adapter that plugs `Hosted::Execution::BestEffort` into the operation
-/// runtime.
-struct IOBestEffort(BestEffortRetryPolicy);
+/// Adapter that plugs `Hosted::Execution::BestEffort::Retryable` error
+/// classification into the operation runtime while delegating the shared
+/// policy's bound, backoff and best-effort flag.
+struct IOBestEffort(RetryPolicy);
 
 impl AttemptPolicy<Arc<std::io::Error>> for IOBestEffort {
 	fn max_attempts(&self) -> u32 { self.0.max_attempts() }
@@ -376,14 +377,14 @@ impl AttemptPolicy<Arc<std::io::Error>> for IOBestEffort {
 		error.is_retryable()
 	}
 
-	fn is_best_effort(&self) -> bool { true }
+	fn is_best_effort(&self) -> bool { self.0.is_best_effort() }
 }
 
 #[test]
 fn BestEffort_Adapter_Plugs_Into_AttemptPolicy() {
 	runtime().block_on(async {
 		let Exponential =
-			IOBestEffort(BestEffortRetryPolicy::with_exponential_backoff(
+			IOBestEffort(RetryPolicy::with_exponential_backoff(
 				4,
 				Duration::from_millis(5),
 				Duration::from_millis(15),
@@ -416,10 +417,10 @@ fn BestEffort_Adapter_Plugs_Into_AttemptPolicy() {
 
 		let counter = attempts.clone();
 
-		let policy = IOBestEffort(BestEffortRetryPolicy::with_backoff(
-			3,
-			Duration::from_millis(1),
-		));
+		let policy = IOBestEffort(
+			RetryPolicy::with_backoff(3, Duration::from_millis(1))
+				.best_effort(),
+		);
 
 		let handle = operations
 			.submit_with(

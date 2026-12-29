@@ -29,12 +29,12 @@ use std::{
 	time::Duration,
 };
 
+use ::Hosted::Execution::BestEffort::RetryPolicy;
 use ::Reactor::{
 	Operation::{
 		CompletionStatus,
 		OperationError,
 		Outcome,
-		RetryPolicy,
 		SubmitError,
 	},
 	RequestKey,

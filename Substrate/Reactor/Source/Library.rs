@@ -27,9 +27,10 @@
 //!   reject stale keys after slot reuse, reclaim slots and permits on
 //!   cancellation or handle drop, and count every lifecycle event.
 //! - Retry delays MUST come from `AttemptPolicy::backoff_for_attempt`; the
-//!   default keeps a fixed delay, and `Operation::RetryPolicy` /
-//!   `Hosted::Execution::BestEffort::RetryPolicy` may opt into deterministic
-//!   exponential backoff computed by `Hosted::Backoff::Exponential::Fn`.
+//!   default keeps a fixed delay, and the shared
+//!   `Hosted::Execution::BestEffort::RetryPolicy` (which implements
+//!   `AttemptPolicy` in `Operation`) may opt into deterministic exponential
+//!   backoff computed by `Hosted::Backoff::Exponential::Fn`.
 //!   Poisoned locks in this crate MUST be recovered through
 //!   `Hosted::Poison::Recover::Fn`.
 //! - `Job::start` MUST own one keyed single-flight job broker: coalesce
@@ -105,7 +106,6 @@ pub use Operation::{
 	OperationHandle,
 	Operations,
 	Outcome,
-	RetryPolicy,
 	SubmitError,
 	spawn_operations,
 };

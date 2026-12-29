@@ -18,14 +18,14 @@
 //!
 //! - A generic hook, not an object-safe trait: callers implement it for a
 //!   policy type specific to their error type `E`.
-//! - `Hosted::Execution::BestEffort` plugs in by implementing this trait on an
-//!   adapter that delegates `max_attempts` / `backoff_for_attempt` to
-//!   `BestEffort::RetryPolicy` and `should_retry` to
-//!   `BestEffort::Retryable::is_retryable`. An adapter that only delegates
-//!   `backoff` keeps the fixed delay; it must forward `backoff_for_attempt` to
-//!   preserve an exponential schedule.
-
-use std::time::Duration;
+//! - `Hosted::Execution::BestEffort::RetryPolicy` is the shared retry-policy
+//!   owner and implements this trait in this module: it retries every error,
+//!   forwards its fixed or exponential backoff, and reports its `best_effort`
+//!   flag. A policy that classifies errors implements this trait for its own
+//!   type (for example delegating `should_retry` to
+//!   `BestEffort::Retryable::is_retryable`); an implementation that only
+//!   overrides `backoff` keeps the fixed delay, so it must forward
+//!   `backoff_for_attempt` to preserve an exponential schedule.
 
 /// Policy hook for bounded retries of one operation attempt sequence.
 pub trait AttemptPolicy<E>: Send + Sync + 'static {
@@ -49,3 +49,21 @@ pub trait AttemptPolicy<E>: Send + Sync + 'static {
 	/// Whether the final failure settles as `Degraded` instead of `Failed`.
 	fn is_best_effort(&self) -> bool { false }
 }
+
+impl<E> AttemptPolicy<E> for RetryPolicy {
+	fn max_attempts(&self) -> u32 { RetryPolicy::max_attempts(self) }
+
+	fn backoff(&self) -> Duration { RetryPolicy::backoff(self) }
+
+	fn backoff_for_attempt(&self, attempt:u32) -> Duration {
+		RetryPolicy::backoff_for_attempt(self, attempt)
+	}
+
+	fn should_retry(&self, _error:&E) -> bool { true }
+
+	fn is_best_effort(&self) -> bool { RetryPolicy::is_best_effort(self) }
+}
+
+use std::time::Duration;
+
+use Hosted::Execution::BestEffort::RetryPolicy;
