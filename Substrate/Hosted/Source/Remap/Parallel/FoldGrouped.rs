@@ -2,9 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - Each group is folded by the core `FoldGrouped` for one group; groups are
-//!   processed in parallel and their maps are merged in group order.
-//! - A duplicate destination group is `InvalidPlan`, never a silent overwrite.
+//! - Each non-empty group is folded by the core `FoldGrouped` for one group;
+//!   an empty group contributes `(destination, None)`. Groups are processed
+//!   in parallel and merged in group order through one destination tracker.
+//! - Every destination group, including an empty group, is tracked exactly
+//!   once; a duplicate destination group is `InvalidPlan`, never a silent
+//!   overwrite.
 //! - `None` or wasm calls the core `FoldGrouped`; `Some(Pool)` uses
 //!   `Hosted::Execution::Rayon::Install`.
 //!
@@ -54,27 +57,65 @@ where
 	S: Ord + Send,
 	V: Send,
 	C: Combine<Value = V> + Sync, {
-	let Partials:Vec<Result<BTreeMap<D, V>, RemapError<S, D>>> = Groups
+	let Partials:Vec<Result<Option<(D, Option<V>)>, RemapError<S, D>>> = Groups
 		.into_par_iter()
-		.map(|Group| super::super::FoldGrouped::Fn(vec![Group], Combine, Order))
+		.map(|Group| Fold_Group(Group, Combine, Order))
 		.collect();
+
+	let mut Tracked:BTreeMap<D, Option<V>> = BTreeMap::new();
+
+	for Partial in Partials {
+		if let Some((Destination, Value)) = Partial? {
+			match Tracked.entry(Destination) {
+				Entry::Vacant(Slot) => {
+					Slot.insert(Value);
+				},
+
+				Entry::Occupied(_) => {
+					return Err(RemapError::InvalidPlan(
+						"duplicate destination group",
+					));
+				},
+			}
+		}
+	}
 
 	let mut Out:BTreeMap<D, V> = BTreeMap::new();
 
-	for Partial in Partials {
-		for (Destination, Value) in Partial? {
-			if Out.insert(Destination, Value).is_some() {
-				return Err(RemapError::InvalidPlan(
-					"duplicate destination group",
-				));
-			}
+	for (Destination, Value) in Tracked {
+		if let Some(Value) = Value {
+			Out.insert(Destination, Value);
 		}
 	}
 
 	Ok(Out)
 }
 
+#[cfg(not(target_family = "wasm"))]
+fn Fold_Group<S, D, V, C>(
+	Group:Grouped<S, D, V>,
+	Combine:&C,
+	Order:FoldOrder,
+) -> Result<Option<(D, Option<V>)>, RemapError<S, D>>
+where
+	D: Ord,
+	S: Ord,
+	C: Combine<Value = V>, {
+	if Group.Items.is_empty() {
+		return Ok(Some((Group.Destination, None)));
+	}
+
+	let Partial = super::super::FoldGrouped::Fn(vec![Group], Combine, Order)?;
+
+	Ok(Partial
+		.into_iter()
+		.next()
+		.map(|(Destination, Value)| (Destination, Some(Value))))
+}
+
 use std::collections::BTreeMap;
+
+use std::collections::btree_map::Entry;
 
 #[cfg(not(target_family = "wasm"))]
 use rayon::prelude::*;

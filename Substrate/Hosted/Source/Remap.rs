@@ -16,10 +16,15 @@
 //!   and `LastWinsSequential` is explicit sequential compatibility.
 //! - `Layout` and `DenseView` own checked dimensions, strides, offset, length
 //!   and borrowed zero-copy access.
+//! - `Parallel` owns the safe parallel entry points and reuses
+//!   `Hosted::Execution::Rayon`; it adds no executor, pool builder or
+//!   dependency.
 //!
 //! ## Limits
 //!
-//! - Core only: no rayon, no thread pool, no executor and no unsafe code.
+//! - Core files contain no rayon, thread pool, executor or unsafe code.
+//!   `Parallel` is the native-gated rayon layer with a `None`/wasm sequential
+//!   fallback; the crate root's `#![forbid(unsafe_code)]` covers both.
 //! - No boundary error codes; callers convert `RemapError` through
 //!   `Hosted::ErrorTaxonomy` or `Hosted::Diagnostic` at a wire boundary.
 //! - No high-level dispatcher or owned view adapter in this slice; those remain

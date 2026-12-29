@@ -3,14 +3,16 @@
 //! ## Contract
 //!
 //! - Empty input returns `None`.
-//! - `SourceOrder` and `SortedKey` fold left in the supplied order; the caller
-//!   supplies source-key order where `SortedKey` is required.
-//! - `BalancedTree` uses `ReduceTree::Fn` with the fixed canonical split.
+//! - `SourceOrder` and `SortedKey` both fold left in the supplied order:
+//!   values carry no keys here, so `SortedKey` cannot sort.
+//! - `BalancedTree` uses `ReduceTree::Fn` over the supplied order with the
+//!   fixed canonical split; it does not sort either.
+//! - Callers that need source-key order use `FoldGrouped`, which sorts grouped
+//!   items for `SortedKey` and `BalancedTree`, or pass values already sorted.
 //!
 //! ## Limits
 //!
-//! - No key sorting happens here; `FoldGrouped` sorts items when its order
-//!   requires it.
+//! - No key sorting happens here; `FoldGrouped` owns source-key sorting.
 
 /// Folds values in the selected order.
 pub fn Fn<V, C>(Values:Vec<V>, Combine:&C, Order:FoldOrder) -> Option<V>

@@ -3,11 +3,18 @@
 //! ## Contract
 //!
 //! - `New` accepts `1 <= width <= 64` and basis masks whose set bits lie inside
-//!   `width`; unused masks must be zero.
+//!   `width`; unused masks must be zero. Width `0` or greater than `64` is
+//!   refused during construction as `ProjectError::InvalidKey`; a caller that
+//!   classifies that construction refusal may name
+//!   `RefusalReason::WidthOutOfRange`, which cannot be reached from a
+//!   constructed value.
 //! - `Project` refuses a source with bits above `width` as `OutOfBounds` and
 //!   returns the XOR of `Masks[i]` for every set source bit `i`.
 //! - `Is_Affine` is `false`; `Structural_Proof` is `BitSwizzle` only when the
-//!   width masks have full GF(2) rank, otherwise `RankDeficient`.
+//!   width masks have full GF(2) rank. A rank-deficient basis is
+//!   `RankDeficient` with `RepairHint::Widen` (retain the source key as a
+//!   residue); `RepairHint::Reduce` is the alternative when colliding values
+//!   should be combined.
 //!
 //! ## Limits
 //!
@@ -22,7 +29,8 @@ pub struct BitSwizzle {
 }
 
 impl BitSwizzle {
-	/// Builds a bit swizzle from basis masks.
+	/// Builds a bit swizzle from basis masks; width `0` or greater than `64`
+	/// is `ProjectError::InvalidKey`.
 	pub fn New(Width:u8, Masks:[u64; 64]) -> Result<Self, ProjectError> {
 		if Width == 0 || Width > 64 {
 			return Err(ProjectError::InvalidKey);
@@ -79,7 +87,7 @@ impl StructuralInjectivity for BitSwizzle {
 		} else {
 			Err(Refusal::New(
 				RefusalReason::RankDeficient,
-				RepairHint::SupplyWitness,
+				RepairHint::Widen,
 			))
 		}
 	}

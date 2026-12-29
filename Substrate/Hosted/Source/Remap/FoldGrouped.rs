@@ -5,7 +5,11 @@
 //! - Each group is folded with `FoldCanonical` using the supplied order;
 //!   `SourceOrder` preserves supplied item order, while `SortedKey` and
 //!   `BalancedTree` sort items by source key first.
-//! - A duplicate destination group is `InvalidPlan`, never a silent overwrite.
+//! - Every destination is tracked before folding, so a duplicate destination
+//!   group is `InvalidPlan` even when an earlier group has empty items; no
+//!   `D: Clone` bound is required.
+//! - Empty groups contribute no output value but still reserve their
+//!   destination for duplicate detection.
 //! - The result is a `BTreeMap` keyed by destination.
 //!
 //! ## Limits
@@ -24,7 +28,7 @@ where
 	D: Ord,
 	S: Ord,
 	C: Combine<Value = V>, {
-	let mut Out:BTreeMap<D, V> = BTreeMap::new();
+	let mut Tracked:BTreeMap<D, Option<V>> = BTreeMap::new();
 
 	for Group in Groups {
 		let Grouped { Destination, Items } = Group;
@@ -37,20 +41,35 @@ where
 
 		let Values:Vec<V> = Items.into_iter().map(|(_, Value)| Value).collect();
 
-		let Some(Value) = super::FoldCanonical::Fn(Values, Combine, Order)
-		else {
-			continue;
-		};
+		let Value = super::FoldCanonical::Fn(Values, Combine, Order);
 
-		if Out.insert(Destination, Value).is_some() {
-			return Err(RemapError::InvalidPlan("duplicate destination group"));
+		match Tracked.entry(Destination) {
+			Entry::Vacant(Slot) => {
+				Slot.insert(Value);
+			},
+
+			Entry::Occupied(_) => {
+				return Err(RemapError::InvalidPlan(
+					"duplicate destination group",
+				));
+			},
 		}
 	}
 
-	Ok(Out)
+	let mut Folded:BTreeMap<D, V> = BTreeMap::new();
+
+	for (Destination, Value) in Tracked {
+		if let Some(Value) = Value {
+			Folded.insert(Destination, Value);
+		}
+	}
+
+	Ok(Folded)
 }
 
 use std::collections::BTreeMap;
+
+use std::collections::btree_map::Entry;
 
 use super::{
 	Combine::Combine,

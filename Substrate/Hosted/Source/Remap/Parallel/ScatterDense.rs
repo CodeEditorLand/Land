@@ -26,7 +26,7 @@ pub fn Verified<R, V>(
 	Pool:super::Pool<'_>,
 ) -> Result<Vec<Option<V>>, RemapError<R::SourceKey, R::DestinationKey>>
 where
-	R: RemapDescriptor + Sync,
+	R: RemapDescriptor + StructuralInjectivity + Sync,
 	R::DestinationKey: DenseKey,
 	V: Clone + Send + Sync, {
 	Scatter(Entries, Plan.Plan(), Layout, Pool)
@@ -224,6 +224,7 @@ use super::{
 		RemapDescriptor::RemapDescriptor,
 		RemapError::RemapError,
 		Scanned::Scanned as ScannedToken,
+		StructuralInjectivity::StructuralInjectivity,
 		Verified::Verified as VerifiedToken,
 	},
 	DenseKey::DenseKey,

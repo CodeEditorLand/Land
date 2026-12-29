@@ -24,7 +24,7 @@ pub fn Verified<R, V>(
 	RemapError<R::SourceKey, R::DestinationKey>,
 >
 where
-	R: RemapDescriptor + Sync,
+	R: RemapDescriptor + StructuralInjectivity + Sync,
 	R::DestinationKey: Ord + Send,
 	R::SourceKey: Ord + Send,
 	V: Clone + Send + Sync, {
@@ -56,5 +56,6 @@ use super::super::{
 	Entry::Entry,
 	RemapDescriptor::RemapDescriptor,
 	RemapError::RemapError,
+	StructuralInjectivity::StructuralInjectivity,
 	Verified::Verified as VerifiedToken,
 };

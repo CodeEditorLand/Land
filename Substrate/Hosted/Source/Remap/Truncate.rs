@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `New` requires the inner descriptor, a `Combine`, and a `FoldOrder`;
-//!   dropping a level without a reducer is unrepresentable.
+//! - `New` requires the inner descriptor, a `Combine` implementation, and a
+//!   `FoldOrder`; dropping a level without a reducer is unrepresentable.
 //! - `Project` and `Is_Affine` delegate to the inner descriptor.
 //! - `Policy` consumes the truncation into `CollisionPolicy::Reduce`.
 //!
@@ -17,10 +17,11 @@
 //! Truncate without a combine is a compile error:
 //!
 //! ```compile_fail
+//! use Hosted::Remap::FoldOrder::FoldOrder;
 //! use Hosted::Remap::KeepKey::KeepKey;
 //! use Hosted::Remap::Truncate::Truncate;
 //!
-//! let _ = Truncate::New(KeepKey::<u32>::New(), ());
+//! let _ = Truncate::New(KeepKey::<u32>::New(), (), FoldOrder::SourceOrder);
 //! ```
 
 /// A truncating descriptor with its required reducer and order.
@@ -32,7 +33,9 @@ pub struct Truncate<D, C> {
 	Order:FoldOrder,
 }
 
-impl<D, C> Truncate<D, C> {
+impl<D, C> Truncate<D, C>
+where
+	C: Combine, {
 	/// Builds a truncation that must reduce collisions.
 	pub fn New(Inner:D, Combine:C, Order:FoldOrder) -> Self {
 		Self { Inner, Combine, Order }
@@ -53,6 +56,7 @@ impl<D, C> Truncate<D, C> {
 impl<D, C> RemapDescriptor for Truncate<D, C>
 where
 	D: RemapDescriptor,
+	C: Combine,
 {
 	type SourceKey = D::SourceKey;
 
@@ -70,6 +74,7 @@ where
 
 use super::{
 	CollisionPolicy::CollisionPolicy,
+	Combine::Combine,
 	FoldOrder::FoldOrder,
 	ProjectError::ProjectError,
 	RemapDescriptor::RemapDescriptor,
