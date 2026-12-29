@@ -402,40 +402,33 @@ fn Key_Of_Variant(
 
 	let Tag = Version_Tag(&Context.Workspace);
 
-	let mut Material = Vec::with_capacity(
-		Text.len()
-			+ Tag.len()
-			+ Path.len()
-			+ Producer.len()
-			+ Variant.len()
-			+ 112,
-	);
+	let mut Stream = Hosted::Digest::Stream::Struct::New();
 
-	Material.extend_from_slice(b"land-emit-cache-key/1\0");
+	Stream.Update(b"land-emit-cache-key/1\0");
 
-	Material.extend_from_slice(Tag.as_bytes());
+	Stream.Update(Tag.as_bytes());
 
-	Material.push(0);
+	Stream.Update(&[0u8]);
 
-	Material.extend_from_slice(Producer.as_bytes());
+	Stream.Update(Producer.as_bytes());
 
-	Material.push(0);
+	Stream.Update(&[0u8]);
 
-	Material.extend_from_slice(&(Variant.len() as u64).to_be_bytes());
+	Stream.Update(&(Variant.len() as u64).to_be_bytes());
 
-	Material.extend_from_slice(Variant.as_bytes());
+	Stream.Update(Variant.as_bytes());
 
-	Material.push(0);
+	Stream.Update(&[0u8]);
 
-	Material.extend_from_slice(Path.as_bytes());
+	Stream.Update(Path.as_bytes());
 
-	Material.push(0);
+	Stream.Update(&[0u8]);
 
-	Material.extend_from_slice(&(Text.len() as u64).to_be_bytes());
+	Stream.Update(&(Text.len() as u64).to_be_bytes());
 
-	Material.extend_from_slice(Text.as_bytes());
+	Stream.Update(Text.as_bytes());
 
-	Some(Key { Path, Input:Hosted::Digest::Bytes::Fn(&Material) })
+	Some(Key { Path, Input:Stream.Finish() })
 }
 
 /// Normalize `At` to a stable workspace-relative, forward-slash key path.

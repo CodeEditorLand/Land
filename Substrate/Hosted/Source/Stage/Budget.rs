@@ -499,7 +499,7 @@ impl Report {
 		let Report:Report = serde_json::from_str(Text)
 			.map_err(|Cause| format!("performance report: {Cause}"))?;
 
-		if Report.Schema != REPORT_SCHEMA {
+		if Report.Schema.as_str() != REPORT_SCHEMA {
 			return Err(format!(
 				"performance report schema `{}` is not `{REPORT_SCHEMA}`",
 				Report.Schema
@@ -591,3 +591,5 @@ mod Test {
 		assert_eq!(Verdict::Incomparable.As_Str(), "incomparable");
 	}
 }
+
+use serde::Deserialize;

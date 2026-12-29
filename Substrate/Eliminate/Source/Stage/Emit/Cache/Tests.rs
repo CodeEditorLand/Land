@@ -1234,3 +1234,140 @@ fn Corrupt_Manifest_Is_A_Miss_Not_A_Repair_And_Is_Rewritten() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+/// The caller variant is part of the key, so checked and unchecked emits never
+/// share a record.
+#[test]
+fn Variant_Separates_Checked_And_Unchecked_Keys() {
+	let Root = Scratch("variant-key");
+
+	let Context = Context_For(&Root);
+
+	let At = Root.join("out/Out.json");
+
+	let Input = "{\"A\":1}\n";
+
+	let Unchecked = Key_Of(&At, Input, "Test", &Context).expect("unchecked key");
+
+	let Checked = Key_Of_Variant(&At, Input, "Test", "checked/1", &Context)
+		.expect("checked key");
+
+	let Other =
+		Key_Of_Variant(&At, Input, "Test", "checked/2", &Context)
+			.expect("other key");
+
+	assert_ne!(Checked.Input, Unchecked.Input);
+
+	assert_ne!(Checked.Input, Other.Input);
+
+	assert_eq!(
+		Checked.Input,
+		Key_Of_Variant(&At, Input, "Test", "checked/1", &Context)
+			.expect("same key")
+			.Input
+	);
+}
+
+/// A checked caller records its final digest through `Commit` and then hits;
+/// another variant and another input both miss.
+#[test]
+fn Variant_Begin_Commit_Records_And_Hits() {
+	let Root = Scratch("variant-decide");
+
+	let Context = Context_For(&Root);
+
+	let At = Root.join("out/Out.json");
+
+	let Input = "{\"A\":1}\n";
+
+	let Plan =
+		Begin_At_Variant(&Context, &At, Input, "Test", "checked/1", true)
+			.expect("plan");
+
+	assert!(!Plan.Hit, "a cold emit is a miss");
+
+	let Final = super::super::Form::Fn(&At, Input, "Test").expect("form");
+
+	std::fs::write(&At, &Final).expect("write output");
+
+	Commit(&Plan, &Final);
+
+	assert!(
+		Begin_At_Variant(&Context, &At, Input, "Test", "checked/1", true)
+			.expect("plan")
+			.Hit,
+		"the same input and existing output digest hit"
+	);
+
+	assert!(
+		!Begin_At_Variant(&Context, &At, Input, "Test", "checked/2", true)
+			.expect("plan")
+			.Hit,
+		"another variant misses"
+	);
+
+	assert!(
+		!Begin_At_Variant(
+			&Context,
+			&At,
+			"{\"A\":2}\n",
+			"Test",
+			"checked/1",
+			true
+		)
+		.expect("plan")
+		.Hit,
+		"another input misses"
+	);
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+/// A read-only hit never refreshes the entry timestamp; a write-path hit does.
+#[test]
+fn Read_Only_Hit_Does_Not_Refresh_Timestamp() {
+	let Root = Scratch("variant-refresh");
+
+	let Context = Context_With(&Root, Uncapped());
+
+	let At = Root.join("out/Out.json");
+
+	let Input = "{\"A\":1}\n";
+
+	let Plan =
+		Begin_At_Variant(&Context, &At, Input, "Test", "checked/1", true)
+			.expect("plan");
+
+	let Final = super::super::Form::Fn(&At, Input, "Test").expect("form");
+
+	std::fs::write(&At, &Final).expect("write output");
+
+	Commit(&Plan, &Final);
+
+	Set_Used(&Context, "out/Out.json", 0);
+
+	assert!(
+		Begin_At_Variant(&Context, &At, Input, "Test", "checked/1", false)
+			.expect("plan")
+			.Hit
+	);
+
+	assert_eq!(
+		Row(&Context, "out/Out.json").Used,
+		0,
+		"a read-only hit leaves the entry timestamp untouched"
+	);
+
+	assert!(
+		Begin_At_Variant(&Context, &At, Input, "Test", "checked/1", true)
+			.expect("plan")
+			.Hit
+	);
+
+	assert!(
+		Row(&Context, "out/Out.json").Used > 0,
+		"a write-path hit refreshes the entry timestamp"
+	);
+
+	let _ = std::fs::remove_dir_all(&Root);
+}

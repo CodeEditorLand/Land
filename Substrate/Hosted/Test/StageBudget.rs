@@ -9,8 +9,8 @@
 //!   require the policy sample floor and compare medians.
 //! - `Ratio_Basis_Points_Is_Overflow_Safe`: basis-point ratios use a wide
 //!   intermediate and refuse zero baselines.
-//! - `Verdicts_Serialize_Canonical_Kebab_Spellings`: JSON spellings match
-//!   `Verdict::As_Str`.
+//! - `Verdicts_Use_Canonical_Kebab_Spellings`: every verdict spelling matches
+//!   its canonical kebab label.
 
 #[test]
 fn Evaluate_Reports_Relative_Verdicts() {
@@ -89,16 +89,13 @@ fn Ratio_Basis_Points_Is_Overflow_Safe() {
 }
 
 #[test]
-fn Verdicts_Serialize_Canonical_Kebab_Spellings() {
+fn Verdicts_Use_Canonical_Kebab_Spellings() {
 	for (Verdict, Expected) in [
-		(Hosted::Stage::Budget::Verdict::Improved, "\"improved\""),
-		(Hosted::Stage::Budget::Verdict::Within, "\"within\""),
-		(Hosted::Stage::Budget::Verdict::Regressed, "\"regressed\""),
-		(Hosted::Stage::Budget::Verdict::Incomparable, "\"incomparable\""),
+		(Hosted::Stage::Budget::Verdict::Improved, "improved"),
+		(Hosted::Stage::Budget::Verdict::Within, "within"),
+		(Hosted::Stage::Budget::Verdict::Regressed, "regressed"),
+		(Hosted::Stage::Budget::Verdict::Incomparable, "incomparable"),
 	] {
-		assert_eq!(
-			serde_json::to_string(&Verdict).expect("serialize verdict"),
-			Expected
-		);
+		assert_eq!(Verdict.As_Str(), Expected);
 	}
 }
