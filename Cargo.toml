@@ -57,10 +57,13 @@ members = [
 	"Element/Exchange",
 	"Element/Grove",
 	"Element/Maintain",
+	"Element/Maintain/Codegen",
 	"Element/Maintain/Derive",
+	"Element/Maintain/FeatureCore",
 	"Element/Maintain/Generator",
 	"Element/Maintain/Grammar",
 	"Element/Maintain/Intake",
+	"Element/Maintain/Knowledge",
 	"Element/Maintain/Runtime",
 	"Element/Mist",
 	"Element/Mountain",
@@ -109,6 +112,7 @@ resolver = "3"
 # --- Workspace elements ------------------------------------------------------
 Air = { package = "Air", path = "Element/Air" }
 Cache = { path = "Element/Cache" }
+Codegen = { path = "Element/Maintain/Codegen" }
 Common = { path = "Element/Common" }
 Compile = { path = "Element/Water/Compile" }
 Core = { path = "Element/Water/Core" }
@@ -118,11 +122,13 @@ Echo = { path = "Element/Echo" }
 Emit = { path = "Element/Water/Emit" }
 Environment = { path = "Element/Water/Environment" }
 Events = { path = "Element/Water/Events" }
+FeatureCore = { path = "Element/Maintain/FeatureCore" }
 Flow = { path = "Element/Water/Flow" }
 Generator = { path = "Element/Maintain/Generator" }
 Grammar = { path = "Element/Maintain/Grammar" }
 Harness = { path = "Element/Water/Harness" }
 Intake = { path = "Element/Maintain/Intake" }
+Knowledge = { path = "Element/Maintain/Knowledge" }
 Lower = { path = "Element/Mountain/Lower" }
 Maintain = { package = "Maintain", path = "Element/Maintain" }
 Map = { path = "Element/Water/Map" }

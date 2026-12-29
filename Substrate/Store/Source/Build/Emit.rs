@@ -342,9 +342,15 @@ macro_rules! Registry {
 							Indices,
 						));
 					} else {
+						let Column_Type = match Column_Types[Position] {
+							"&'static str" => String::from("&[&'static str]"),
+
+							Other => format!("&[{Other}]"),
+						};
+
 						Encoded.push((
 							Column_Names[Position].clone(),
-							String::from(Column_Types[Position]),
+							Column_Type,
 							Cells.clone(),
 						));
 					}

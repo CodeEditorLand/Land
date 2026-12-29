@@ -23,79 +23,154 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 
 	let Count = IDs.len();
 
-	let Pairs:Vec<TokenStream> =
-		S!(Mapped(IDs, |(ID, Side)| quote! { (#ID, #Side) }));
+	let mut Pool:Vec<String> = Vec::new();
+
+	let mut Sides:Vec<String> = Vec::new();
+
+	let mut Id_Index:Vec<u16> = Vec::new();
+
+	let mut Side_Index:Vec<u8> = Vec::new();
+
+	for (ID, Side) in &IDs {
+		let Index = match Pool.iter().position(|Each| Each == ID) {
+			Some(Index) => Index,
+
+			None => {
+				Pool.push(ID.clone());
+
+				Pool.len() - 1
+			},
+		};
+
+		Id_Index.push(Index as u16);
+
+		let Side_At = match Sides.iter().position(|Each| Each == Side) {
+			Some(Index) => Index,
+
+			None => {
+				Sides.push(Side.clone());
+
+				Sides.len() - 1
+			},
+		};
+
+		Side_Index.push(Side_At as u8);
+	}
 
 	let mut Seen = bbtree::unsync::BBTreeSet::new();
 
 	let mut Emitted = bbtree::unsync::BBTreeSet::new();
 
-	let Consts:Vec<TokenStream> = IDs
-		.iter()
-		.filter_map(|(ID, _)| {
-			let Name:String = ID
-				.chars()
-				.map(|Each| if Each.is_alphanumeric() { Each } else { '_' })
-				.collect();
+	let mut Consts:Vec<(String, u16)> = Vec::new();
 
-			let Name = if Name
-				.chars()
-				.next()
-				.map(|Each| Each.is_ascii_digit())
-				.unwrap_or(true)
-			{
-				format!("_{Name}")
-			} else {
-				Name
-			};
+	for (ID, _) in &IDs {
+		let Name:String = ID
+			.chars()
+			.map(|Each| if Each.is_alphanumeric() { Each } else { '_' })
+			.collect();
 
-			let Name = Acronym::Fn(&Name);
+		let Name = if Name
+			.chars()
+			.next()
+			.map(|Each| Each.is_ascii_digit())
+			.unwrap_or(true)
+		{
+			format!("_{Name}")
+		} else {
+			Name
+		};
 
-			if !Emitted.insert(ID.clone()) {
-				return None;
-			}
+		let Name = Acronym::Fn(&Name);
 
-			let mut Unique = Name.clone();
+		if !Emitted.insert(ID.clone()) {
+			continue;
+		}
 
-			let mut Suffix = 2usize;
+		let mut Unique = Name.clone();
 
-			while !Seen.insert(Unique.to_lowercase()) {
-				Unique = format!("{Name}_{Suffix}");
+		let mut Suffix = 2usize;
 
-				Suffix += 1;
-			}
+		while !Seen.insert(Unique.to_lowercase()) {
+			Unique = format!("{Name}_{Suffix}");
 
-			let Ident = Ident::new(&Unique, Span::call_site());
+			Suffix += 1;
+		}
 
-			Some(quote! { pub const #Ident:&str = #ID; })
-		})
-		.collect();
+		let Index = Pool
+			.iter()
+			.position(|Each| Each == ID)
+			.map(|Each| Each as u16)
+			.unwrap_or(0);
 
-	Render_Header::Fn(
-		quote! {
-			pub const DIGEST:&str = #Digest;
+		Consts.push((Unique, Index));
+	}
 
-			pub const COUNT:usize = #Count;
+	let Header = Header_Asset::Fn(Command_Header_Text::Const);
 
-			pub const ALL:&[(&str, &str)] = &[ #(#Pairs),* ];
+	let mut Out = String::new();
 
-			/// Returns `true` when any row's first field equals `ID`.
-			pub fn Known(ID:&str) -> bool {
-				ALL.iter().any(|(Each, _)| *Each == ID)
-			}
+	Out.push_str(&Header);
 
-			/// Command ids as constants, named from the id with non-alphanumeric
-			/// characters replaced by `_`; colliding names receive a numeric suffix
-			/// so identifiers stay unique on case-insensitive filesystems.
-			#[allow(non_upper_case_globals)]
-			pub mod ID {
-				#(#Consts)*
-			}
-		},
-		&Header_Asset::Fn(Command_Header_Text::Const),
-	)
+	Out.push('\n');
+
+	Out.push_str(&format!("pub const DIGEST:&str = {:?};\n\n", Digest));
+
+	Out.push_str(&format!("pub const COUNT:usize = {Count}usize;\n\n"));
+
+	Out.push_str("const STRINGS:&[&'static str] = &[\n");
+
+	for Value in &Pool {
+		Out.push_str(&format!("\t{:?},\n", Value));
+	}
+
+	Out.push_str("];\n\n");
+
+	Out.push_str("const SIDES:&[&'static str] = &[\n");
+
+	for Value in &Sides {
+		Out.push_str(&format!("\t{:?},\n", Value));
+	}
+
+	Out.push_str("];\n\n");
+
+	Out.push_str("const ID_INDEX:&[u16] = &[\n");
+
+	for Chunk in Id_Index.chunks(16) {
+		let Line:Vec<String> = Chunk.iter().map(|Each| Each.to_string()).collect();
+
+		Out.push_str(&format!("\t{},\n", Line.join(", ")));
+	}
+
+	Out.push_str("];\n\n");
+
+	Out.push_str("const SIDE_INDEX:&[u8] = &[\n");
+
+	for Chunk in Side_Index.chunks(16) {
+		let Line:Vec<String> = Chunk.iter().map(|Each| Each.to_string()).collect();
+
+		Out.push_str(&format!("\t{},\n", Line.join(", ")));
+	}
+
+	Out.push_str("];\n\n");
+
+	Out.push_str("const fn Text(Pool:&[&'static str], Column:&[u16], Index:usize) -> &'static str {\n\tPool[Column[Index] as usize]\n}\n\n");
+
+	Out.push_str(&format!("const fn Build_All() -> [(&str, &str); {Count}] {{\n\tlet mut Rows:[(&str, &str); {Count}] = [(\"\", \"\"); {Count}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {Count} {{\n\t\tRows[Index] = (Text(STRINGS, ID_INDEX, Index), SIDES[SIDE_INDEX[Index] as usize]);\n\n\t\tIndex += 1;\n\t}}\n\n\tRows\n}}\n\n"));
+
+	Out.push_str("pub const ALL:&[(&str, &str)] = &Build_All();\n\n");
+
+	Out.push_str("/// Returns `true` when any row's first field equals `ID`.\npub fn Known(ID:&str) -> bool {\n\tALL.iter().any(|(Each, _)| *Each == ID)\n}\n\n");
+
+	Out.push_str("/// Command ids as constants, named from the id with non-alphanumeric\n/// characters replaced by `_`; colliding names receive a numeric suffix\n/// so identifiers stay unique on case-insensitive filesystems.\n#[allow(non_upper_case_globals)]\npub mod ID {\n\tmacro_rules! ID_Constant {\n\t\t($($Name:ident => $Index:literal),* $(,)?) => {\n\t\t\t$(\n\t\t\t\tpub const $Name:&str = STRINGS[$Index];\n\t\t\t)*\n\t\t};\n\t}\n\n\tID_Constant! {\n");
+
+	for (Name, Index) in &Consts {
+		Out.push_str(&format!("\t\t{Name} => {Index},\n"));
+	}
+
+	Out.push_str("\t}\n\n\tuse super::STRINGS;\n}\n");
+
+	Ok(Out)
 }
-
 /// The canonical acronym casing owner: mapping tables, boundary rule and
 /// normalization shared by the command registry generator and Maintain's
 /// naming validator.
