@@ -3,7 +3,7 @@
 Every build configuration variant, environment variable, and how they propagate
 across all Elements in the [`Land`][Land] 🏞️ monorepo.
 
-[`Land`][Land] 🏞️ is a 17-Element workspace: [`Air`][Air] 🪁,
+[`Land`][Land] 🏞️ is a 17-Element repository: [`Air`][Air] 🪁,
 [`Cache`][Cache] 📦, [`Cocoon`][Cocoon] 🦋, [`Common`][Common] 🧑🏻‍🏭,
 [`Echo`][Echo] 📣, [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳,
 [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️,
@@ -13,13 +13,15 @@ across all Elements in the [`Land`][Land] 🏞️ monorepo.
 [`Cocoon`][Cocoon] 🦋 is the default single-process `Node.js` host of the
 vanilla VS Code `extensionHostProcess.js`; [`Grove`][Grove] 🌳 is the
 `Rust`/`WASM` extension host (`Wasmtime` sandbox); [`Wind`][Wind] 🍃 is the
-`Electron`→`Tauri` compatibility layer; [`Water`][Water] 💧 emits
-`Element/Mountain/Configuration/Generated/Water/` and the
-`Element/Vine/Configuration/Generated/` and
-`Element/Cocoon/Configuration/Generated/` trees. Telemetry is `OTLP`-only and
-development opt-in. [`Vine`][Vine] 🌿 gRPC is loopback + token + optional TLS.
-Builds are single-Variant: `Maintain Build --Variant <name>` or
-`Maintain Build --Profile <name>`.
+`Electron`→`Tauri` compatibility layer; [`Water`][Water] 💧 is a retired
+research archive excluded from the root Cargo workspace; [`Maintain`][Maintain] 💪🏻
+`Codegen Protocol`, `Codegen Surface` and `Codegen LanguageFeatureSurface`
+emit `Element/Mountain/Configuration/Generated/Surface/` and
+`Element/Vine/Configuration/Generated/`, while `Codegen Reverse` and
+`Codegen MainThreadProtocol` emit `Element/Cocoon/Source/Protocol/Generated/`.
+Telemetry is `OTLP`-only and development opt-in. [`Vine`][Vine] 🌿 gRPC is loopback
++ token + optional TLS. Builds are single-Variant:
+`Maintain Build --Variant <name>` or `Maintain Build --Profile <name>`.
 
 ---
 
@@ -90,7 +92,7 @@ flip is picked up by every Element through its own build system.
 | [`SideCar`][SideCar] 🚃   | `Rust`           | `build.rs` + `Cargo`                                | Vendors `Node.js` distributions per target triple; `Maintain Build` stages `NODE_VERSION`                                           |
 | [`Sky`][Sky] 🌌           | `TypeScript`     | `Astro` + `Vite`                                    | `ResolveDefines` / `__LAND_DEFINES__`; `Pack`, `Boot`, `LandRoute`, `Variant`                                                       |
 | [`Vine`][Vine] 🌿         | `Proto` + `Rust` | `prost-build` + `Cargo`                             | Identity build; no port numbers are baked into the stubs                                                                            |
-| [`Water`][Water] 💧       | `Rust`           | `build.rs` + `Cargo`                                | Runtime env; emits generated trees for [Mountain][Mountain] ⛰️, [Vine][Vine] 🌿 and [Cocoon][Cocoon] 🦋                             |
+| [`Water`][Water] 💧       | `Rust`           | Excluded from the `Cargo` workspace                 | Retired `VS Code` parity research archive; no build or generated-tree ownership                                                     |
 | [`Wind`][Wind] 🍃         | `TypeScript`     | `Rest Compile` + `tsc`                              | `__LAND_DEFINES__` and `import.meta.env` in `Element/Wind/Source/Utility/Tier.ts`                                                   |
 | [`Worker`][Worker] 🍩     | `TypeScript`     | `Rest Compile`                                      | `__LAND_DEFINES__` (`__INCREMENT__`, `__DEV__`)                                                                                     |
 
@@ -399,7 +401,7 @@ Which `.env.Land*` file each variable originates from:
 | [`SideCar`][SideCar] 🚃   | `Require`, `NODE_VERSION`                                       | Vendors `Node.js` distributions per target triple and major                                                             |
 | [`Sky`][Sky] 🌌           | `Pack`, `Boot`, `ProductQuality`                                | Selects workbench variant and bundled layout at build time                                                              |
 | [`Vine`][Vine] 🌿         | `NetworkMountainPort`, `NetworkCocoonPort`                      | `gRPC` protocol and loopback + token + optional TLS; no baked ports                                                     |
-| [`Water`][Water] 💧       | None directly                                                   | Emits `Element/Mountain/Configuration/Generated/Water/` and the [Vine][Vine] 🌿 and [Cocoon][Cocoon] 🦋 generated trees |
+| [`Water`][Water] 💧       | None directly                                                   | Retired `VS Code` parity research archive excluded from the workspace; no build impact                                    |
 | [`Wind`][Wind] 🍃         | `TierConfiguration`, `TierLogger`, `TierIPC`                    | Uses tiers for service layer behavior; `TierIPC` selects IPC routing in `TauriMainProcessService`                       |
 | [`Worker`][Worker] 🍩     | None directly                                                   | Service worker compiled by `Rest Compile`                                                                               |
 

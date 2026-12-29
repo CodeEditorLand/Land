@@ -121,7 +121,7 @@ submodule, and each Element also has its own repository under the
 | [**Grove**][Grove] 🌳       | Library + Binary     | Native `Rust`/`WASM` extension host. Provides a sandboxed environment via `Wasmtime` for running `WASM`-compiled VS Code extensions. Shares the same VS Code API surface as [`Cocoon`][Cocoon] 🦋. Supports `gRPC`, IPC, and `WASM` host function transport strategies.                                                                                                                                                         |
 | [**SideCar**][SideCar] 🚃   | Library + 3 Binaries | Vendored runtime binary management with three binaries (`Download`, [`SideCar`][SideCar], `SideCarServe`). Packages exact `Node.js` binaries per target triple (`aarch64`/`x86_64` for `macOS`/`Linux`/`Windows`), providing download, caching, version resolution, and `Git LFS` management. Consumed at [`Mountain`][Mountain] ⛰️ build time; does not depend on [`Mist`][Mist] 🌫️.                                           |
 | [**Maintain**][Maintain] 💪🏻 | Binary + Library     | `Rust` CLI for build, update, format, codegen and repository maintenance. Builds select one shell variant through `Maintain Build --Variant <name>` or one profile through `Maintain Build --Profile <name>`; each Element keeps its own build/smoke scripts (`prepublishOnly.sh`, and `Run.sh` where present).                                                                                                                 |
-| [**Water**][Water] 💧       | Library + Binary     | Surface-table generation pipeline. Emits `Element/Mountain/Configuration/Generated/Water/` and the [Vine][Vine] 🌿 and [Cocoon][Cocoon] 🦋 `Configuration/Generated` trees; `SurfaceTree::Elements()` returns an empty list because [`Wind`][Wind] 🍃 resolves its workbench surface locally.                                                                                                                                   |
+| [**Water**][Water] 💧       | Research archive     | Retired surface-table generation pipeline (excluded from the root Cargo workspace; `Emit`, `Target`, `Research/Keys` and `Compile` deleted). Maintain Codegen Protocol/Surface/LanguageFeatureSurface own the `Element/Mountain/Configuration/Generated/Surface/`, `Element/Mountain/Configuration/Override/Surface/`, [Vine][Vine] 🌿 and [Cocoon][Cocoon] 🦋 generated trees; `SurfaceTree::Elements()` returns an empty list because [`Wind`][Wind] 🍃 resolves its workbench surface locally.                                                                                                                                   |
 | [**Cache**][Cache] 📦       | Library              | Process-wide caching primitives (`AssetMemoryMap`, `PathCanon`).                                                                                                                                                                                                                                                                                                                                                                |
 | [**Vine**][Vine] 🌿         | Protocol Library     | gRPC protocol definitions for all inter-process communication. Defines `Element/Vine/Proto/Vine.proto` - the service contracts used between [`Mountain`][Mountain] ⛰️ (port 50051) and [`Cocoon`][Cocoon] 🦋 (port 50052), and between [`Mountain`][Mountain] and [`Air`][Air] 🪁 (port 50053). Loopback by default with a per-session token and optional TLS. Compiled stubs are consumed by every Element that speaks `gRPC`. |
 
@@ -473,7 +473,7 @@ if (Pipe) process.env["VSCODE_EXTHOST_IPC_HOOK"] = Pipe;
 ### Extension-Host Boundary: Relay and Reverse 🔀
 
 The vanilla extension host from [`Rest`][Rest] ⛱️ runs in-process; every
-`MainContext` method is classified by the Water-generated table as `Relay` (565
+`MainContext` method is classified by the Maintain-generated table as `Relay` (565
 methods, 0 `Upstream`; six authored `Native` bootstrap replies). A `Relay` call
 is forwarded by `Element/Cocoon/Source/Protocol/Relay.ts` to
 [`Mountain`][Mountain] ⛰️'s `Vine.CocoonService/ProcessMountainRequest` using
@@ -624,13 +624,13 @@ rpc OpenChannelFromCocoon(stream Envelope) returns (stream Envelope);
 >
 > Surface dispatch precedence is manual tile -> `RPC::Family` -> Override ->
 > generated `Native` replay -> `Relay` `Passthrough` fallback. The authored
-> `Element/Water/Override/Water/Overrides.rs` table has 195 rows (108 `Discard`
+> `Element/Water/Override/Surface/Overrides.rs` table has 195 rows (108 `Discard`
 > / 46 `Native` / 41 `Relay`), mirrored in
-> `Element/Mountain/Configuration/Override/Water/Surfaces.rs`.
+> `Element/Mountain/Configuration/Override/Surface/Surfaces.rs`.
 > `Element/Mountain/Configuration/Source/Tile.rs` has 51 manual tiles, including
 > `commands/getCommands`, `window/showWarningMessage`,
 > `window/showErrorMessage`, `workspace/applyEdit` and `workspace/saveAll`. The
-> generated `Element/Mountain/Configuration/Generated/Water/Surfaces.rs` has 402
+> generated `Element/Mountain/Configuration/Generated/Surface/Surfaces.rs` has 403
 > rows (28 `Native` / 374 `Passthrough`); all 195 generated `VSCodeAPI`
 > `Passthrough` rows are covered by the override table (108 `Discard` / 46
 > `Native` / 41 `Relay`). The effective `VSCodeAPI` table is 223 rows: 74

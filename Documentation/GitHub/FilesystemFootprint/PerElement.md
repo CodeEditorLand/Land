@@ -68,7 +68,7 @@ Element write?".
 | [`Grove`][Grove] 🌳       | minimal                | yes, configs         | `ConfigurationService` writes a caller-supplied path; IPCTransport socket under `temp_dir`                                            |
 | [`Maintain`][Maintain] 💪🏻 | build-time only        | no (runtime)         | `Target/` output, guarded manifest edits, generated source trees                                                                      |
 | [`Exchange`][Exchange] 🔁 | no                     | yes (`Publish` only) | `<Root>/Target/Knowledge.redb` (or `--Store`); writes the `Store::Interface::Export` family                                           |
-| [`Water`][Water] 💧       | build-time only        | yes, generation      | `Element/Mountain/Configuration/Generated/Water/`, `Element/Vine/Configuration/Generated/`, `Element/Cocoon/Configuration/Generated/` |
+| [`Water`][Water] 💧       | excluded research archive | no (generation retired) | `Element/Mountain/Configuration/Generated/Surface/`, `Element/Vine/Configuration/Generated/`, `Element/Cocoon/Configuration/Generated/` |
 | [`Cache`][Cache] 📦       | no                     | no                   | In-memory asset map; no filesystem writes                                                                                             |
 | [`Common`][Common] 🧑🏻‍🏭     | no                     | no                   | Abstract crate; no filesystem writes                                                                                                  |
 | [`Echo`][Echo] 📣         | no                     | no                   | Scheduler; no filesystem writes                                                                                                       |
@@ -88,7 +88,7 @@ graph TB
     B[Build-time Element] --> W[Wind writes Target]
     B --> MT[Maintain edits manifests and generates]
     B --> SC[SideCar vendors Node binaries]
-    B --> WA[Water emits generated trees]
+    B --> WA[Maintain Codegen emits generated trees]
     B --> RS[Rest compiles the VS Code tree]
     N[No writes] --> V[Cache Common Echo Mist Vine Worker]
 ```
@@ -304,7 +304,7 @@ no runtime filesystem writes.
 
 | Producer                                               | Writes                                                                             | Trigger                       |
 | ------------------------------------------------------ | ---------------------------------------------------------------------------------- | ----------------------------- |
-| `Element/Water/Configuration/Source/CLI/Run`           | `Element/Mountain/Configuration/Generated/Water/`                                  | [Water][Water] 💧 run         |
+| `Element/Water/Configuration/Source/CLI/Run`           | `Element/Mountain/Configuration/Generated/Surface/`                                  | [Water][Water] 💧 run         |
 | `Element/Water/Configuration/Source/CLI/Run/VSCode.rs` | `Element/Vine/Configuration/Generated/`, `Element/Cocoon/Configuration/Generated/` | [Water][Water] 💧 VSCode pass |
 
 ---

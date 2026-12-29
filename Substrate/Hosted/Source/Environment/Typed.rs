@@ -511,48 +511,6 @@ pub fn ReadMountainApplicationBinary() -> Option<String> {
 	Read::String(MOUNTAIN_APP_BINARY)
 }
 
-pub const WATER_FLOW_PORT:&str = "WATER_FLOW_PORT";
-
-/// WATER_FLOW_PORT: Water flow probe port.
-pub fn ReadWaterFlowPort() -> Option<u64> {
-	Read::Integer(WATER_FLOW_PORT)
-}
-
-pub const WATER_FLOW_LIVE:&str = "WATER_FLOW_LIVE";
-
-/// WATER_FLOW_LIVE: Water live flow switch.
-pub fn ReadWaterFlowLive() -> bool {
-	Read::Boolean(WATER_FLOW_LIVE, false)
-}
-
-pub const WATER_PROBE_PATH:&str = "WATER_PROBE_PATH";
-
-/// WATER_PROBE_PATH: Water probe output path.
-pub fn ReadWaterProbePath() -> Option<String> {
-	Read::String(WATER_PROBE_PATH)
-}
-
-pub const WATER_NODE:&str = "WATER_NODE";
-
-/// WATER_NODE: Node executable override for the Water harness.
-pub fn ReadWaterNode() -> Option<String> {
-	Read::String(WATER_NODE)
-}
-
-pub const WATER_REBUILD:&str = "WATER_REBUILD";
-
-/// WATER_REBUILD: Water harness rebuild switch.
-pub fn ReadWaterRebuild() -> bool {
-	Read::Boolean(WATER_REBUILD, false)
-}
-
-pub const WATER_SELFCHECK_TESTS:&str = "WATER_SELFCHECK_TESTS";
-
-/// WATER_SELFCHECK_TESTS: Water selfcheck test switch.
-pub fn ReadWaterSelfcheckTests() -> bool {
-	Read::Boolean(WATER_SELFCHECK_TESTS, false)
-}
-
 pub const LAND_MODEL_WRITE:&str = "LAND_MODEL_WRITE";
 
 /// LAND_MODEL_WRITE: Rest model write switch used by tests.

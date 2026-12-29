@@ -51,8 +51,8 @@
 >   full `Services.d.ts` bag with `GetServices` aliases, output-registry wiring,
 >   a tree drag/drop controller, `Element/Sky/Source/Workbench/Boot.ts`
 >   lifecycle and bundled `RouteShell` variants.
-> - [**Water**][Water] 💧: emits [Mountain][Mountain] ⛰️'s
->   `Element/Mountain/Configuration/Generated/Water/` tree and the
+> - [**Maintain**][Maintain] 💪🏻: `Maintain Codegen Protocol`/`Surface`/`LanguageFeatureSurface` emit [Mountain][Mountain] ⛰️'s
+>   `Element/Mountain/Configuration/Generated/Surface/` tree and the
 >   [Vine][Vine] 🌿 and [Cocoon][Cocoon] 🦋
 >   `Element/Vine/Configuration/Generated/` and
 >   `Element/Cocoon/Configuration/Generated/` trees; `SurfaceTree::Elements()`
@@ -68,12 +68,12 @@
 >   `DocumentRangeSemanticTokens`, `NewSymbolNames` and `StructuralDiff`);
 >   `Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider.rs`
 >   has 7 provider dispatch paths and 9 modules.
-> - **Overrides**: `Element/Water/Override/Water/Overrides.rs` has 195 rows (108
+> - **Overrides**: `Element/Water/Override/Surface/Overrides.rs` has 195 rows (108
 >   `Discard` / 46 `Native` / 41 `Relay`), mirrored in
->   `Element/Mountain/Configuration/Override/Water/Surfaces.rs`. Override rows
+>   `Element/Mountain/Configuration/Override/Surface/Surfaces.rs`. Override rows
 >   win over generated rows. `Element/Mountain/Configuration/Source/Tile.rs` has
 >   51 manual tiles.
->   `Element/Mountain/Configuration/Generated/Water/Surfaces.rs` has 402 rows
+>   `Element/Mountain/Configuration/Generated/Surface/Surfaces.rs` has 403 rows
 >   (28 `Native` / 374 `Passthrough`); all 195 generated `VSCodeAPI`
 >   `Passthrough` rows are covered by the override table (108 `Discard` / 46
 >   `Native` / 41 `Relay`). The effective `VSCodeAPI` table is 223 rows: 74
@@ -93,7 +93,7 @@
 >   telemetry out.
 > - [**Vine**][Vine] 🌿 gRPC: loopback + token + optional TLS.
 >
-> **Fidelity:** [Water][Water] 💧 is the generation pipeline (probes -> Tiles ->
+> **Fidelity:** Maintain Codegen Protocol/Surface/LanguageFeatureSurface own the generation pipeline; [Water][Water] 💧 is a retired research archive excluded from the workspace (probes -> Tiles ->
 > exported representations); reading VS Code source and porting it by hand is
 > equally faithful.
 

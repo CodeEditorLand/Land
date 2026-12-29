@@ -29,8 +29,8 @@ Land comprises 17 Elements: [`Air`][Air] 🪁, [`Cache`][Cache] 📦,
   shim in `Element/Wind/Source/Shim/`.
 - [**Sky**][Sky] 🌌 has 10 shells, one shared `CSP.ts` and a `SkyBridge` with
   182 `sky://` channels in the generated `SkyChannels.ts`.
-- [**Water**][Water] 💧 emits [Mountain][Mountain] ⛰️'s
-  `Configuration/Generated/Water/` tree and the [Vine][Vine] 🌿 and
+- `Maintain Codegen Protocol`/`Surface`/`LanguageFeatureSurface` emit [Mountain][Mountain] ⛰️'s
+  `Configuration/Generated/Surface/` tree and the [Vine][Vine] 🌿 and
   [Cocoon][Cocoon] 🦋 `Configuration/Generated` trees; `SurfaceTree::Elements()`
   is empty at HEAD.
 - [**Maintain**][Maintain] 💪🏻 owns the build, update and format CLI. Each
@@ -171,7 +171,7 @@ internal module structure, data flow and implementation details.
 | [**Rest**][Rest] ⛱️         | OXC-based TypeScript compiler and bundler                                                                             | [`Common`][Common] 🧑🏻‍🏭                                        | [`Architecture.md`](https://github.com/CodeEditorLand/Rest/tree/Current/Documentation/GitHub/Architecture.md)     |
 | [**SideCar**][SideCar] 🚃   | Vendored Node.js runtime manager (`Download`, [`SideCar`][SideCar], `SideCarServe`)                                   | [`Common`][Common] 🧑🏻‍🏭                                        | [`Architecture.md`](https://github.com/CodeEditorLand/SideCar/tree/Current/Documentation/GitHub/Architecture.md)  |
 | [**Exchange**][Exchange] 🔁 | Element-agnostic export plane: scans assemblies, resolves `Requires`/`Provides`, publishes `Store::Interface::Export` | `Composite`, `Compositional`, `Hosted`, `Store`, `Syntactic` | [`README.md`](https://github.com/CodeEditorLand/Exchange/tree/Current/Documentation/GitHub/README.md)             |
-| [**Water**][Water] 💧       | VS Code parity ledger and generator (probes -> Tiles -> exports)                                                      | `Core`, `Emit`, `Surface`                                    | [`README.md`](https://github.com/CodeEditorLand/Water/tree/Current/Documentation/GitHub/README.md)                |
+| [**Water**][Water] 💧       | Retired VS Code parity research archive (probes -> Tiles -> exports; excluded from workspace)                                                      | `Core`, `Emit`, `Surface`                                    | [`README.md`](https://github.com/CodeEditorLand/Water/tree/Current/Documentation/GitHub/README.md)                |
 
 ### TypeScript Elements 📜
 

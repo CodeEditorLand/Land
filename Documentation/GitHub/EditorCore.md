@@ -20,12 +20,13 @@ vanilla VS Code `extensionHostProcess.js` from [`Rest`][Rest] ⛱️; the `Chi
 has ten shells, one shared `Element/Sky/Source/Function/CSP.ts`, and a
 `SkyBridge` with 182 `sky://` channels in the generated
 `Element/Sky/Source/Function/Generated/SkyChannels.ts` (excluded from CI for
-now). [`Water`][Water] 💧 emits [`Mountain`][Mountain] ⛰️'s
-`Element/Mountain/Configuration/Generated/Water/` tree and the
-`Element/Vine/Configuration/Generated` and
-`Element/Cocoon/Configuration/Generated` trees; `SurfaceTree::Elements()` is
-empty because [`Wind`][Wind] 🍃 resolves its workbench surface locally.
-[`Maintain`][Maintain] 💪🏻 owns the build/update/format CLI, while each Element
+now). [`Water`][Water] 💧 is a retired research archive excluded from the root
+Cargo workspace; [`Maintain`][Maintain] 💪🏻 owns generation: `Codegen Protocol`,
+`Codegen Surface` and `Codegen LanguageFeatureSurface` emit
+[`Mountain`][Mountain] ⛰️'s `Element/Mountain/Configuration/Generated/Surface/`
+tree and `Element/Vine/Configuration/Generated/`; `Codegen Reverse` and
+`Codegen MainThreadProtocol` emit `Element/Cocoon/Source/Protocol/Generated/`.
+[`Maintain`][Maintain] 💪🏻 also owns the build/update/format CLI, while each Element
 keeps its own build/smoke scripts (`prepublishOnly.sh`, and `Run.sh` where
 present). Telemetry is OTLP-only and dev opt-in; release builds compile
 telemetry out.

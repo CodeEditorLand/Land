@@ -17,8 +17,11 @@ equivalents without modifying upstream `VS Code` source code.
 workbench shells, the shared `CSP.ts`, and `SkyBridge`; [`Cocoon`][Cocoon] 🦋
 hosts the vanilla extension host in-process; [`Grove`][Grove] 🌳 is the
 `Rust`/`WASM` extension host; [`Mountain`][Mountain] ⛰️ is the `Tauri` backend;
-[`Water`][Water] 💧 generates the shared trees; and [`Maintain`][Maintain] 💪🏻
-provides the `Rust` CLI verbs. Telemetry is `OTLP`-only and a development
+[`Water`][Water] 💧 is a retired research archive excluded from the root Cargo
+workspace; [`Maintain`][Maintain] 💪🏻 owns generation (`Codegen Protocol`,
+`Codegen Surface`, `Codegen LanguageFeatureSurface`, `Codegen Reverse` and
+`Codegen MainThreadProtocol`) and provides the `Rust` CLI verbs. Telemetry is
+`OTLP`-only and a development
 opt-in; [`Vine`][Vine] 🌿 gRPC is loopback with a token and optional `TLS`;
 `Maintain Build` selects a `--Profile <name>` (for example `debug`,
 `debug-electron`, `production`, `release`, `web-browser`, `bundler-preparation`,

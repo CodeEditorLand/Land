@@ -12,8 +12,8 @@ application.
 [`Rest`][Rest] ⛱️ owns the compiled VS Code tree (the workbench bundle and
 `extensionHostProcess.js`); [`Exchange`][Exchange] 🔁 is the Element-agnostic
 export plane; [`Grove`][Grove] 🌳 is the Rust/WASM extension host;
-[`Water`][Water] 💧 and [`Maintain`][Maintain] 💪🏻 own generated trees and
-builds.
+[`Water`][Water] 💧 is a retired research archive excluded from the root Cargo
+workspace; [`Maintain`][Maintain] 💪🏻 owns generated trees and builds.
 
 The system is composed of these primary components:
 
@@ -73,11 +73,16 @@ The system is composed of these primary components:
       `Composite::Vocabulary::Export::Export::Struct` records, resolves
       `Requires`/`Provides`, and publishes the `Store::Interface::Export`
       family.
-- [**`Water`**][Water] 💧 (Rust):
-    - Emits [`Mountain`][Mountain] ⛰️'s `Configuration/Generated/Water/` tree
-      and the [`Vine`][Vine] 🌿 and [`Cocoon`][Cocoon] 🦋
-      `Configuration/Generated` trees.
+- [**`Water`**][Water] 💧 (Rust, research archive):
+    - Retired `VS Code` parity research archive excluded from the root `Cargo`
+      workspace; no generation or build role.
 - [**`Maintain`**][Maintain] 💪🏻 (Rust CLI):
+    - Owns the build, update, and format CLI and generated trees:
+      `Codegen Protocol`, `Codegen Surface` and `Codegen LanguageFeatureSurface`
+      emit [`Mountain`][Mountain] ⛰️'s `Configuration/Generated/Surface/` tree and
+      [`Vine`][Vine] 🌿's `Configuration/Generated/` tree; `Codegen Reverse` and
+      `Codegen MainThreadProtocol` emit [`Cocoon`][Cocoon] 🦋's
+      `Source/Protocol/Generated/` tree.
     - Owns the build, update, and format CLI.
     - Builds with `Maintain Build --Profile <name>` (profiles such as `debug`,
       `debug-electron`, `production`, `release`, and the route profiles) and
@@ -143,7 +148,7 @@ graph TB
     Mtn["Mountain<br/>Rust native backend"]
     Coc["Cocoon<br/>Node.js extension host"]
     Cmn["Common<br/>Rust abstract core"]
-    Water["Water / Maintain<br/>generation and build"]
+    Maintain["Maintain<br/>generation and build"]
 
     User --> UI
     UI -->|renders| Rest
@@ -151,8 +156,8 @@ graph TB
     Mtn -->|Vine gRPC, loopback + token| Coc
     Coc -->|Vine gRPC, loopback + token| Mtn
     Mtn -->|implements traits| Cmn
-    Water -.->|generates configuration| Mtn
-    Water -.->|generates configuration| Coc
+    Maintain -.->|generates configuration| Mtn
+    Maintain -.->|generates configuration| Coc
 ```
 
 ---
@@ -223,9 +228,7 @@ Each Element with a `Documentation/GitHub/` directory has an `Architecture.md`
 there. The companion document covers internal module structure, data flow, and
 component-specific implementation details.
 
-- Fifteen Elements have an `Architecture.md` on disk.
-- [`Exchange`][Exchange] 🔁 and [`Water`][Water] 💧 have no `Architecture.md` on
-  disk and are omitted from this table.
+- All 17 Elements have an `Architecture.md` on disk.
 
 | Element                   | Language   | Role                                        | Doc                                                                                                          |
 | ------------------------- | ---------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
@@ -234,6 +237,7 @@ component-specific implementation details.
 | [`Cocoon`][Cocoon] 🦋     | TypeScript | Node.js extension host                      | [Architecture](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/Architecture.md)   |
 | [`Common`][Common] 🧑🏻‍🏭     | Rust       | Abstract core library                       | [Architecture](https://github.com/CodeEditorLand/Common/tree/Current/Documentation/GitHub/Architecture.md)   |
 | [`Echo`][Echo] 📣         | Rust       | Work-stealing scheduler                     | [Architecture](https://github.com/CodeEditorLand/Echo/tree/Current/Documentation/GitHub/Architecture.md)     |
+| [`Exchange`][Exchange] 🔁 | Rust       | Element-agnostic export plane               | [Architecture](https://github.com/CodeEditorLand/Exchange/tree/Current/Documentation/GitHub/Architecture.md) |
 | [`Grove`][Grove] 🌳       | Rust       | WASM extension host                         | [Architecture](https://github.com/CodeEditorLand/Grove/tree/Current/Documentation/GitHub/Architecture.md)    |
 | [`Maintain`][Maintain] 💪🏻 | Rust       | Build system and CI/CD toolkit              | [Architecture](https://github.com/CodeEditorLand/Maintain/tree/Current/Documentation/GitHub/Architecture.md) |
 | [`Mist`][Mist] 🌫️         | Rust       | DNS isolation server                        | [Architecture](https://github.com/CodeEditorLand/Mist/tree/Current/Documentation/GitHub/Architecture.md)     |
@@ -242,6 +246,7 @@ component-specific implementation details.
 | [`SideCar`][SideCar] 🚃   | Rust       | Vendored runtime manager                    | [Architecture](https://github.com/CodeEditorLand/SideCar/tree/Current/Documentation/GitHub/Architecture.md)  |
 | [`Sky`][Sky] 🌌           | TypeScript | UI component layer                          | [Architecture](https://github.com/CodeEditorLand/Sky/tree/Current/Documentation/GitHub/Architecture.md)      |
 | [`Vine`][Vine] 🌿         | Protocol   | gRPC protocol definitions                   | [Architecture](https://github.com/CodeEditorLand/Vine/tree/Current/Documentation/GitHub/Architecture.md)     |
+| [`Water`][Water] 💧       | Rust       | Retired VS Code parity research archive     | [Architecture](https://github.com/CodeEditorLand/Water/tree/Current/Documentation/GitHub/Architecture.md)    |
 | [`Wind`][Wind] 🍃         | TypeScript | Frontend service layer                      | [Architecture](https://github.com/CodeEditorLand/Wind/tree/Current/Documentation/GitHub/Architecture.md)     |
 | [`Worker`][Worker] 🍩     | TypeScript | Service worker                              | [Architecture](https://github.com/CodeEditorLand/Worker/tree/Current/Documentation/GitHub/Architecture.md)   |
 

@@ -3,9 +3,9 @@
 The complete build pipeline for the [**Land**][Land] 🏞️ code editor, from
 environment variable resolution through binary artifact production. The pipeline
 is a multi-stage, multi-language process that coordinates `Rust`, `TypeScript`,
-and static asset compilation across 17 Element workspaces.
+and static asset compilation across the 17 Elements.
 
-[`Land`][Land] 🏞️ is a 17-Element workspace: [`Air`][Air] 🪁,
+[`Land`][Land] 🏞️ is a 17-Element repository: [`Air`][Air] 🪁,
 [`Cache`][Cache] 📦, [`Cocoon`][Cocoon] 🦋, [`Common`][Common] 🧑🏻‍🏭,
 [`Echo`][Echo] 📣, [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳,
 [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️,
@@ -15,12 +15,15 @@ and static asset compilation across 17 Element workspaces.
 [`Cocoon`][Cocoon] 🦋 is the default single-process `Node.js` host of the
 vanilla VS Code `extensionHostProcess.js`; [`Grove`][Grove] 🌳 is the
 `Rust`/`WASM` extension host; [`Wind`][Wind] 🍃 is the `Electron`→`Tauri`
-compatibility layer; [`Water`][Water] 💧 emits
-`Element/Mountain/Configuration/Generated/Water/` and the [Vine][Vine] 🌿 and
-[Cocoon][Cocoon] 🦋 generated trees. Telemetry is `OTLP`-only and development
-opt-in. [`Vine`][Vine] 🌿 gRPC is loopback + token + optional TLS. Builds are
-single-Variant: `Maintain Build --Variant <name>` or
-`Maintain Build --Profile <name>`.
+compatibility layer; [`Water`][Water] 💧 is a retired
+research archive excluded from the root Cargo workspace; [`Maintain`][Maintain] 💪🏻
+owns generation: `Codegen Protocol`, `Codegen Surface` and
+`Codegen LanguageFeatureSurface` emit `Element/Mountain/Configuration/Generated/Surface/`
+and `Element/Vine/Configuration/Generated/`; `Codegen Reverse` and
+`Codegen MainThreadProtocol` emit `Element/Cocoon/Source/Protocol/Generated/`.
+Telemetry is `OTLP`-only and development opt-in. [`Vine`][Vine] 🌿 gRPC is
+loopback + token + optional TLS. Builds are single-Variant:
+`Maintain Build --Variant <name>` or `Maintain Build --Profile <name>`.
 
 > [!NOTE]
 >
@@ -493,12 +496,12 @@ members = [
 	"Element/Rest",
 	"Element/SideCar",
 	"Element/Vine",
-	"Element/Water",
 ]
 ```
 
-The full member list, including the [Water][Water] 💧 subcrates and every
-`Substrate/*` crate, is in `Cargo.toml`.
+The full member list, including every `Substrate/*` crate and [`Maintain`][Maintain] 💪🏻's
+subcrates, is in `Cargo.toml`; `Element/Water` is excluded from the workspace as a
+retired research archive.
 
 ### Build Script Responsibilities 📊
 
@@ -518,12 +521,12 @@ then `tauri_build::build()` unless this is a doc build or a Tauri dev run. It:
 5. Watches `Element/Mountain/Configuration/Source/VSCodeAPI`,
    `Element/Mountain/Configuration/Source/ExtHostRPC`,
    `Element/Mountain/Configuration/Source/VSCode` and
-   `Element/Mountain/Configuration/Generated/Water/Surfaces.rs`.
+   `Element/Mountain/Configuration/Generated/Surface/Surfaces.rs`.
 
 [`Vine`][Vine] 🌿's build script (`Element/Vine/Configuration/Build.rs`)
 compiles `Element/Vine/Proto/Vine.proto` with `tonic_prost_build` into `OUT_DIR`
-and, under `CARGO_FEATURE_WATER_GENERATED`, compiles
-`Element/Vine/Configuration/Generated/Water.proto` and derives the `ExtHostRPC`
+and, under `CARGO_FEATURE_PROTOCOL_GENERATED`, compiles
+`Element/Vine/Configuration/Generated/Protocol.proto` and derives the `ExtHostRPC`
 dispatch. It does not bake port numbers into the stubs.
 
 ### Feature Gates ⚙️
