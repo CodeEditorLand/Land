@@ -1,0 +1,226 @@
+{
+  "Schema": "Land.Certificate/1",
+  "Machine": "land-derivation/1",
+  "Domain": "Maintain.KnowledgeDCE",
+  "Generator": "Maintain KnowledgeDCE",
+  "Version": "knowledge-dce/5",
+  "Input": "92df918ece7043fa19c768b48ffe40199663fe8dd0c73e55fed24507800c1974",
+  "Key": "92df918ece7043fa19c768b48ffe40199663fe8dd0c73e55fed24507800c1974",
+  "Dependencies": [],
+  "Stages": [
+    {
+      "Name": "decide",
+      "Key": "6e53b9397630845089a5db4e4487736908915d54eb27d39beba9ce4b36e66bb0",
+      "Digest": "b61cf3457a6743e667584674fdc1fe7f0f444dbde1fe6e1e9ffeff4ad1a5af8c"
+    },
+    {
+      "Name": "ingest",
+      "Key": "5ea85b34735faf41e14944a30582128ef8e022b8c9b99f310fb274227e109bc0",
+      "Digest": "3bebb7dd37a1a1a5a564319b48a4a6738d1ad5047ba426ea231eb0ebc45c5b5a"
+    },
+    {
+      "Name": "knowledge",
+      "Key": "40be03df9a881303f11d5adece096b1510e8f9317ba010bb73732c9f76b26af1",
+      "Digest": "2d8fa04b88aa63b2e764fa080ef1ef53dbaa4b34d5228cc23d1991e5069cd1dd"
+    },
+    {
+      "Name": "plan",
+      "Key": "88d930262b9fe3237646962fa872d9af7965016c74ab01ac2d91a62faee35caf",
+      "Digest": "ea176cfa0f9811e0d4ad948f5a4a534aaf2aa1a512874e10f03664cbd373a0c0"
+    },
+    {
+      "Name": "services",
+      "Key": "77e58c7d2131d58968d384ce8b85acf41894b80d125a32f8300a3ef4165b8be4",
+      "Digest": "4b4e0d5faabeef020d4dd3e09b0bcf791fca19f877e5edff20c56fefbe808068"
+    }
+  ],
+  "Inputs": [
+    {
+      "Path": ".config/land/generated/Profile_Descriptors.rs",
+      "Kind": "File",
+      "SHA256": "1a60d16b3300037d40e9c96954199cddeda6edab84299f41ab0d318c803c9041",
+      "Bytes": 188755
+    },
+    {
+      "Path": ".config/land/generated/profiles/*",
+      "Kind": "Glob",
+      "SHA256": "8c200e75bd2e2c6e3c7f5252f74a892e07f85fffd10ac7b65cf390a1e134fe95",
+      "Bytes": 0
+    },
+    {
+      "Path": "Element/Common/Configuration/Source/Runtime/Build/Define/Table.rs",
+      "Kind": "File",
+      "SHA256": "3613694f5f54d2077b929ee3abffdc20447e632ef97cbd431e1ffe730e15395c",
+      "Bytes": 1199
+    },
+    {
+      "Path": "Element/Rest/Generated/Fact/*",
+      "Kind": "Glob",
+      "SHA256": "86373039083ae6c485d75852bc268be058aa886a706121ceae92533a69e13cc4",
+      "Bytes": 0
+    },
+    {
+      "Path": "Element/Wind/Source/Configuration/Route/Value/Overlays.ts",
+      "Kind": "File",
+      "SHA256": "64744ae1e72d150328ab5d9676891d44ca2aa322985efd916e32ffab59ed6fd8",
+      "Bytes": 2737
+    },
+    {
+      "Path": "Element/Wind/Source/IPC/Channel.ts",
+      "Kind": "File",
+      "SHA256": "e92158f2a3f29dac3b4efc6cc076adffd3b34457689ebeee8e75ce95b05ef48a",
+      "Bytes": 31676
+    },
+    {
+      "Path": "Element/Wind/Source/IPC/ChannelRouteMap.ts",
+      "Kind": "File",
+      "SHA256": "d9a6d5a0d84fb0ba6c0150aead55e1a225451c38b125584e47f5dc10e73f70d7",
+      "Bytes": 3141
+    },
+    {
+      "Path": "Element/Wind/Source/Service/TauriMainProcessService/Tier/_IsMountainOwnedRoute.ts",
+      "Kind": "File",
+      "SHA256": "c68ac9e850ef9fa945c02c151a7145490854c92c3b058f269f6960886917b0b7",
+      "Bytes": 1341
+    },
+    {
+      "Path": "Element/Wind/Source/Shim/Type/ShimLevel.ts",
+      "Kind": "File",
+      "SHA256": "cef70fa946418a16a114b2be74d926047f1f6cb224e200be3cb3a5ecfaef6a9c",
+      "Bytes": 169
+    },
+    {
+      "Path": "Element/Wind/Source/Utility/Tier.ts",
+      "Kind": "File",
+      "SHA256": "a72a565380eeee62f5c11d353d891ea168e51bdaf1d2457aaff67558e8151eb8",
+      "Bytes": 9081
+    }
+  ],
+  "Outputs": [
+    {
+      "Path": "Element/Wind/Source/Service/TauriMainProcessService/Tier/Generated/RouteDispatch.ts",
+      "Kind": "File",
+      "SHA256": "1bc10a9ab489144269d0f1abaa3af9779b8e92ebfe3bba8aa5e783d7142d6fcb",
+      "Bytes": 1618,
+      "Policy": "CheckedIn"
+    }
+  ],
+  "Findings": [],
+  "Invariants": [
+    {
+      "ID": "capability-defines",
+      "Ok": true,
+      "Detail": "every profile emits __LandTier_<Capability>__ and import.meta.env.Tier<Capability> for all 35 capabilities"
+    },
+    {
+      "ID": "define-literals-json",
+      "Ok": true,
+      "Detail": "every non-dynamic define is a JSON/JS literal"
+    },
+    {
+      "ID": "dispatch-coverage",
+      "Ok": true,
+      "Detail": "768 decisions cover all 23 mapped + pinned prefixes"
+    },
+    {
+      "ID": "dispatch-pinned-mountain",
+      "Ok": true,
+      "Detail": "dialog, nativeDialog, nativeHost, window pinned to Mountain in every decision"
+    },
+    {
+      "ID": "host-embedded-derivation",
+      "Ok": true,
+      "Detail": "80 profiles embed the frontend (host Tauri or Tauri-Embed), 16 do not (Tauri-Server URL)"
+    },
+    {
+      "ID": "profile-coverage",
+      "Ok": true,
+      "Detail": "96/96 profile descriptors have a plan"
+    },
+    {
+      "ID": "profile-env-coverage",
+      "Ok": true,
+      "Detail": "96 generated profile envs match 96 descriptors"
+    },
+    {
+      "ID": "prune-candidates-are-facts",
+      "Ok": true,
+      "Detail": "16 prune candidates are service facts"
+    },
+    {
+      "ID": "route-projection",
+      "Ok": true,
+      "Detail": "__LAND_ROUTE_TIER__ and __LAND_ROUTE_DISPATCH__ equal the capability projection (pins override dispatch only)"
+    },
+    {
+      "ID": "service-graph-health",
+      "Ok": true,
+      "Detail": "PASS (0 errors, 27 warnings, 16 zero-dependent services)"
+    },
+    {
+      "ID": "shared-define-vocabulary",
+      "Ok": true,
+      "Detail": "every decision carries all 11 Build::Define::Table rows"
+    },
+    {
+      "ID": "summary-profile-tables",
+      "Ok": true,
+      "Detail": "Summary.ProfileAssets and Summary.ProfileIPCTiers cover all 96 profiles and equal the profile decisions"
+    },
+    {
+      "ID": "tier-table-identity",
+      "Ok": true,
+      "Detail": "33 Tier.ts rows have Key=Capability=Type and a default inside the allowed union"
+    },
+    {
+      "ID": "tier-values-allowed",
+      "Ok": true,
+      "Detail": "768 decisions use only allowed tier values"
+    },
+    {
+      "ID": "variant-defines",
+      "Ok": true,
+      "Detail": "672 variants equal profile tiers + overlay delta and carry the changed tier defines"
+    },
+    {
+      "ID": "variant-overlay-coverage",
+      "Ok": true,
+      "Detail": "672 profile x overlay variants (Bundled, Full, NodeFirst, Production, Production.Shim, RustOnly, Shim)"
+    },
+    {
+      "ID": "witness-modules-audited",
+      "Ok": true,
+      "Detail": "3 Disable::Witness modules exist in the vendored editor source"
+    }
+  ],
+  "Regen": "cargo run -q -p Maintain -- KnowledgeDCE",
+  "Policy": "CheckedIn",
+  "Metadata": {
+    "Counts": {
+      "Capabilities": 33,
+      "DeadBranchProfiles": {
+        "shim:disabled": 96,
+        "websocket:mist-unreachable": 96
+      },
+      "DeadBranchVariants": {
+        "ipc:mountain-first-unreachable": 96,
+        "ipc:node-fallback-unreachable": 96,
+        "shim:disabled": 480,
+        "websocket:mist-unreachable": 576
+      },
+      "DefinesPerProfile": 84,
+      "DisabledModules": 3,
+      "PinnedPrefixes": 4,
+      "Profiles": 96,
+      "PruneCandidates": 16,
+      "RoutePrefixes": 98,
+      "SharedDefines": 11,
+      "TierExtras": [
+        "CommandEventBroadcast"
+      ],
+      "Variants": 672
+    },
+    "OutputSchema": "knowledge-dce/5",
+    "PlanDigest": "ea176cfa0f9811e0d4ad948f5a4a534aaf2aa1a512874e10f03664cbd373a0c0"
+  }
+}

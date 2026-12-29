@@ -1,0 +1,149 @@
+{
+  "Schema": "Land.Certificate/1",
+  "Machine": "land-derivation/1",
+  "Domain": "Maintain.ContributionGraph",
+  "Generator": "Maintain ContributionGraph",
+  "Version": "contribution-graph/1",
+  "Input": "feb12f3fb34ace87d1df65cd20c91485893b135fc5a259264e6d29e869fedf71",
+  "Key": "feb12f3fb34ace87d1df65cd20c91485893b135fc5a259264e6d29e869fedf71",
+  "Dependencies": [],
+  "Stages": [],
+  "Inputs": [
+    {
+      "Path": "Target/Knowledge.redb#commands",
+      "Kind": "Missing",
+      "SHA256": "",
+      "Bytes": 0
+    },
+    {
+      "Path": "Target/Knowledge.redb#contributions",
+      "Kind": "Missing",
+      "SHA256": "",
+      "Bytes": 0
+    },
+    {
+      "Path": "Target/Knowledge.redb#extensionpoints",
+      "Kind": "Missing",
+      "SHA256": "",
+      "Bytes": 0
+    },
+    {
+      "Path": "Target/Knowledge.redb#keybindings",
+      "Kind": "Missing",
+      "SHA256": "",
+      "Bytes": 0
+    },
+    {
+      "Path": "Target/Knowledge.redb#menus",
+      "Kind": "Missing",
+      "SHA256": "",
+      "Bytes": 0
+    }
+  ],
+  "Outputs": [
+    {
+      "Path": "Element/Maintain/Configuration/Generated/ContributionGraph.rs",
+      "Kind": "File",
+      "SHA256": "9d61b8b4d06b4046bca054b133f38ae8e80f973d1883669a5b062323ca92a10c",
+      "Bytes": 1503,
+      "Policy": "CheckedIn"
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Generated/ContributionGraph.ts",
+      "Kind": "File",
+      "SHA256": "12f7b30488b5ade2b49047593587a1a5b0fc1037972f5eddbe8f84722daee85d",
+      "Bytes": 5567,
+      "Policy": "CheckedIn"
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Generated/ContributionGraphLiveness.ts",
+      "Kind": "File",
+      "SHA256": "f243f9cc67b20afe98d2ff50f3d075104e656d094e3e5789828b9d6c32b50664",
+      "Bytes": 61750,
+      "Policy": "CheckedIn"
+    },
+    {
+      "Path": "Element/Rest/Configuration/Generated/ContributionLiveness.rs",
+      "Kind": "File",
+      "SHA256": "440d01f0520a0ddd7c558fc1dd956d06e16ee108be6529ed4a6fc668545d5435",
+      "Bytes": 42553,
+      "Policy": "CheckedIn"
+    }
+  ],
+  "Findings": [
+    {
+      "Domain": "Maintain.ContributionGraph",
+      "Severity": "Warning",
+      "Code": "command-reference-unresolved",
+      "Message": "608 menu row(s) and 0 keybinding row(s) reference a command with no registration in the graph",
+      "Subject": null
+    },
+    {
+      "Domain": "Maintain.ContributionGraph",
+      "Severity": "Warning",
+      "Code": "manifest-skipped",
+      "Message": "1 built-in extension directory/directories carry no readable package.json manifest: types",
+      "Subject": null
+    },
+    {
+      "Domain": "Maintain.ContributionGraph",
+      "Severity": "Warning",
+      "Code": "module-unreachable",
+      "Message": "120 module(s) carrying contribution facts are not reachable from any workbench entry",
+      "Subject": null
+    },
+    {
+      "Domain": "Maintain.ContributionGraph",
+      "Severity": "Warning",
+      "Code": "view-container-unresolved",
+      "Message": "4 manifest view(s) name a container with no registration in the graph",
+      "Subject": null
+    }
+  ],
+  "Invariants": [
+    {
+      "ID": "Counts",
+      "Ok": true,
+      "Detail": "commands=3253 profiles=96 orphans=3855 prune=3195"
+    },
+    {
+      "ID": "Digest",
+      "Ok": true,
+      "Detail": "a96760a4851b18b9ce3617184c74e8d1417e0ebe931ba1379308fffae065f19a"
+    },
+    {
+      "ID": "Schema",
+      "Ok": true,
+      "Detail": "Land.ContributionGraph/1"
+    }
+  ],
+  "Regen": "cargo run -q -p Maintain -- ContributionGraph Emit",
+  "Policy": "CheckedIn",
+  "Metadata": {
+    "Counts": {
+      "Commands": 3253,
+      "Menus": 1423,
+      "Keybindings": 335,
+      "ExtensionPoints": 57,
+      "Configurations": 1179,
+      "Views": 10,
+      "ViewContainers": 8,
+      "ContextKeys": 1281,
+      "APIProposals": 193,
+      "ActivationEvents": 673,
+      "ExtensionDependencies": 2,
+      "Languages": 74,
+      "Grammars": 89,
+      "Themes": 24,
+      "Extensions": 96,
+      "WorkbenchModules": 6138,
+      "Edges": 19548,
+      "Orphans": 3855,
+      "PruneCandidates": 3195,
+      "Profiles": 96
+    },
+    "Digest": "a96760a4851b18b9ce3617184c74e8d1417e0ebe931ba1379308fffae065f19a",
+    "Findings": 4,
+    "Schema": "Land.ContributionGraph/1"
+  }
+}

@@ -1284,7 +1284,7 @@ Exists = true
 
 [[Artifacts]]
 Path = ".config/land/generated/aliases.toml"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Maintain"
@@ -1296,11 +1296,11 @@ Certificate = ""
 Gate = "TemplateCheck"
 Consumers = ["Maintain", "Maintain.Ownership", "Maintain.Template"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = ".config/land/generated/contribution-graph/Certificate.json"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Maintain"
@@ -1312,11 +1312,11 @@ Certificate = ".config/land/generated/contribution-graph/Certificate.json"
 Gate = "ContributionGraphCheck"
 Consumers = ["Maintain", "Maintain.ContributionGraph", "Maintain.Ownership"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = ".config/land/generated/feature-conformance/Certificate.json"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Maintain"
@@ -1328,11 +1328,11 @@ Certificate = ".config/land/generated/feature-conformance/Certificate.json"
 Gate = "FeatureConformanceGate"
 Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.Ownership"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = ".config/land/generated/feature-conformance/Report.md"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Maintain"
@@ -1344,11 +1344,11 @@ Certificate = ""
 Gate = "FeatureConformanceGate"
 Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.Ownership"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = ".config/land/generated/feature-core/Certificate.json"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Maintain"
@@ -1360,11 +1360,11 @@ Certificate = ".config/land/generated/feature-core/Certificate.json"
 Gate = "FeatureCoreCheck"
 Consumers = ["Maintain", "Maintain.FeatureCore", "Maintain.Ownership"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = ".config/land/generated/feature-matrix/Certificate.json"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Maintain"
@@ -1376,11 +1376,11 @@ Certificate = ".config/land/generated/feature-matrix/Certificate.json"
 Gate = "FeatureMatrixCheck"
 Consumers = ["Maintain", "Maintain.FeatureMatrix", "Maintain.Ownership"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = ".config/land/generated/knowledge-dce/Certificate.json"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Maintain"
@@ -1392,11 +1392,11 @@ Certificate = ".config/land/generated/knowledge-dce/Certificate.json"
 Gate = "knowledge-dce"
 Consumers = ["Maintain", "Maintain.KnowledgeDCE", "Maintain.Ownership"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = ".config/land/generated/ownership/Ownership.toml"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Maintain"
@@ -1408,11 +1408,11 @@ Certificate = ""
 Gate = "ownership"
 Consumers = ["Maintain", "Maintain.Ownership"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = ".config/land/generated/pairings.toml"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Maintain"
@@ -1424,11 +1424,11 @@ Certificate = ""
 Gate = "TemplateCheck"
 Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = ".config/land/generated/platform-freeze/Certificate.json"
-Kind = "BuildOutput"
+Kind = "File"
 Owner = "Store"
 Crate = "LibraryStore"
 Host = "Maintain"
@@ -1440,23 +1440,1543 @@ Certificate = ".config/land/generated/platform-freeze/Certificate.json"
 Gate = "DerivationCatalogCheck"
 Consumers = ["Maintain", "Maintain.Ownership", "Store", "Store.Freeze.Platform"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
-Path = ".config/land/generated/profiles"
-Kind = "Missing"
+Path = ".config/land/generated/profiles/bundler-preparation-reactor.toml"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Maintain"
 Producer = "Maintain.Template"
 Storage = "CheckedIn"
-Format = "Other"
+Format = "TOML"
 Freshness = "gate:TemplateCheck"
 Certificate = ""
 Gate = "TemplateCheck"
 Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
 Declared = true
-Exists = false
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/bundler-preparation.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-browser-bundled-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-browser-bundled.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-bundled-all-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-bundled-all.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-bundled-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-bundled.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-electron-bundled-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-electron-bundled.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-electron-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-electron.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-embedded-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-embedded.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-grove-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-grove-web-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-grove-web.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-grove.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-headless-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-headless.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-ipc-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-ipc.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-minimal-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-minimal.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-mountain-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-mountain.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-remote-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-remote.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-server-node-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-server-node.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-server-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-server.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-sessions-bundled-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-sessions-bundled.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-sidecar-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-sidecar.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-sky-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-sky.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-static-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-static.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-vine-grpc-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-vine-grpc-web-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-vine-grpc-web.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-vine-grpc.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-workbench-bundled-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-workbench-bundled.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-worker-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug-worker.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/debug.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/oxc-bundle-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/oxc-bundle.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-bundled-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-bundled.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-embedded-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-embedded.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-grove-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-grove-web-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-grove-web.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-grove.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-headless-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-headless.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-ipc-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-ipc.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-minimal-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-minimal.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-remote-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-remote.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-server-node-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-server-node.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-server-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-server.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-sidecar-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-sidecar.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-sky-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-sky.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-worker-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production-worker.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/production.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/release-embedded-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/release-embedded.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/release-ipc-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/release-ipc.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/release-minimal-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/release-minimal.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/release-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/release-server-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/release-server.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/release-sidecar-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/release-sidecar.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/release.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/swc-bundle-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/swc-bundle.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/web-browser-reactor.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = ".config/land/generated/profiles/web-browser.toml"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Maintain"
+Producer = "Maintain.Template"
+Storage = "CheckedIn"
+Format = "TOML"
+Freshness = "gate:TemplateCheck"
+Certificate = ""
+Gate = "TemplateCheck"
+Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
+Declared = true
+Exists = true
 
 [[Artifacts]]
 Path = ".npmrc"
@@ -1476,7 +2996,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Documentation/Generated/BuildInfo.md"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Maintain"
@@ -1488,7 +3008,7 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Maintain", "Maintain.Codegen.Identity"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Cocoon/Configuration/Generated/MainContext.ts"
@@ -1924,7 +3444,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/BuildInfo.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Common"
@@ -1936,11 +3456,11 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Common", "Maintain", "Maintain.Codegen.Identity"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/ContextKey.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Common"
@@ -1952,11 +3472,11 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Common", "Maintain", "Maintain.Codegen.Identity"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/Contract/CrossLanguage.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Common"
@@ -1968,7 +3488,7 @@ Certificate = ""
 Gate = "DTOParity"
 Consumers = ["Common", "Maintain", "Maintain.Codegen.DTO"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/DecisionPolicy/DecisionPolicy.ts"
@@ -1988,7 +3508,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/Endpoint.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Common"
@@ -2000,7 +3520,7 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Common", "Maintain", "Maintain.Codegen.Endpoint"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/EnvironmentDescriptor.ts"
@@ -2020,7 +3540,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/EnvironmentRegistry.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Common"
@@ -2032,11 +3552,11 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Common", "Maintain", "Maintain.Codegen.EnvironmentRegistry"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/FeatureCore/Runtime.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Common"
@@ -2048,7 +3568,7 @@ Certificate = ""
 Gate = "FeatureCoreCheck"
 Consumers = ["Common", "Maintain", "Maintain.FeatureCore"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/ObjectOwnership.ts"
@@ -2084,7 +3604,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/ProductIdentity.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Common"
@@ -2096,7 +3616,7 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Common", "Maintain", "Maintain.Codegen.Identity"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/ProviderRegistration/ProviderRegistration.ts"
@@ -2116,7 +3636,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/StateAuthority/StateAuthority.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Common"
@@ -2128,7 +3648,7 @@ Certificate = ""
 Gate = "StateAuthorityCheck"
 Consumers = ["Common", "Maintain", "Maintain.StateAuthority"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/TelemetrySchema.ts"
@@ -2148,7 +3668,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/TerminalRegistry.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Common"
@@ -2160,7 +3680,7 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Common", "Maintain", "Maintain.Codegen.TerminalRegistry"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/TransportPolicy.ts"
@@ -2180,7 +3700,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/URISchemeRegistry.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Common"
@@ -2192,11 +3712,11 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Common", "Maintain", "Maintain.Codegen.URISchemeRegistry"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/ValueConverters.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Common"
@@ -2208,11 +3728,11 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Common", "Maintain", "Maintain.Codegen.ValueConverters"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Common/TypeScript/Generated/WorkspaceTopology/WorkspaceTopology.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Common"
@@ -2224,7 +3744,7 @@ Certificate = ""
 Gate = "WorkspaceTopologyCheck"
 Consumers = ["Common", "Maintain", "Maintain.WorkspaceTopology"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Exchange/Configuration/Source/Atlas/Skip.rs"
@@ -2260,7 +3780,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Maintain/Configuration/Generated/ContributionGraph.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Maintain"
@@ -2272,11 +3792,11 @@ Certificate = ""
 Gate = "ContributionGraphCheck"
 Consumers = ["Maintain", "Maintain.ContributionGraph"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Maintain/Configuration/Generated/ContributionGraphLiveness.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Maintain"
@@ -2288,11 +3808,11 @@ Certificate = ""
 Gate = "ContributionGraphCheck"
 Consumers = ["Maintain", "Maintain.ContributionGraph"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Maintain/Configuration/Generated/WorkspaceTopology/WorkspaceTopology.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Maintain"
@@ -2304,7 +3824,7 @@ Certificate = ""
 Gate = "WorkspaceTopologyCheck"
 Consumers = ["Maintain", "Maintain.WorkspaceTopology"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Maintain/Configuration/Source/Format/Context/Generated/Generated.rs"
@@ -2404,7 +3924,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Asset/Tables.certificate.json"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -2416,11 +3936,11 @@ Certificate = "Element/Mountain/Configuration/Generated/Asset/Tables.certificate
 Gate = "AssetTablesGate"
 Consumers = ["Maintain", "Maintain.AssetTables", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Asset/Tables.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -2432,23 +3952,423 @@ Certificate = ""
 Gate = "AssetTablesGate"
 Consumers = ["Maintain", "Maintain.AssetTables", "Mountain", "Mountain.Consumer.RestConfigurationModel"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
-Path = "Element/Mountain/Configuration/Generated/DTO"
-Kind = "Missing"
+Path = "Element/Mountain/Configuration/Generated/DTO/Authentication.rs"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
 Producer = "Maintain.Codegen.DTO"
 Storage = "CheckedIn"
-Format = "Other"
+Format = "TypedRust"
 Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
 Certificate = ""
 Gate = "DTOParity"
 Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/Chat.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/Comments.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/Configuration.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/DTO.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/Debug.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/Decoration.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/Diagnostic.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/Document.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/FileSystem.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/IPC.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/LanguageFeature.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/LanguageModel.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/Localization.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/Notebook.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/Progress.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/SourceControlManagement.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/StatusBar.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/Storage.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/Tasks.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/Testing.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/TreeView.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/UserInterface.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/Webview.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/Window.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Mountain/Configuration/Generated/DTO/Workspace.rs"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Mountain"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedRust"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Mountain"]
+Declared = true
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/DecisionPolicy/DecisionPolicy.rs"
@@ -2468,7 +4388,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Fact/Keys.certificate.json"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -2480,11 +4400,11 @@ Certificate = "Element/Mountain/Configuration/Generated/Fact/Keys.certificate.js
 Gate = "fact-keys"
 Consumers = ["Maintain", "Maintain.Derive.FactKeys", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Fact/Keys.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -2496,11 +4416,11 @@ Certificate = ""
 Gate = "fact-keys"
 Consumers = ["Maintain", "Maintain.Derive.FactKeys", "Mountain", "Mountain.Consumer.RestConfigurationModel"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Fact/LanguageAssociations.certificate.json"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -2512,11 +4432,11 @@ Certificate = "Element/Mountain/Configuration/Generated/Fact/LanguageAssociation
 Gate = "LanguageAssociationsGate"
 Consumers = ["Maintain", "Maintain.LanguageAssociations", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Fact/LanguageAssociations.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -2528,7 +4448,7 @@ Certificate = ""
 Gate = "LanguageAssociationsGate"
 Consumers = ["Maintain", "Maintain.LanguageAssociations", "Mountain", "Mountain.Consumer.RestConfigurationModel"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Fact/VSCodeAPI.rs"
@@ -2564,7 +4484,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/FeatureCore/Manifest.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -2576,11 +4496,11 @@ Certificate = ""
 Gate = "FeatureCoreCheck"
 Consumers = ["Maintain", "Maintain.FeatureCore", "Mountain", "Mountain.Consumer.RestConfigurationModel"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/IPC/CommandWire.certificate.json"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -2592,11 +4512,11 @@ Certificate = "Element/Mountain/Configuration/Generated/IPC/CommandWire.certific
 Gate = "CommandWireCheck"
 Consumers = ["Maintain", "Maintain.CommandWire", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/IPC/CommandWire.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -2608,7 +4528,7 @@ Certificate = ""
 Gate = "CommandWireCheck"
 Consumers = ["Maintain", "Maintain.CommandWire", "Mountain", "Mountain.Consumer.RestConfigurationModel"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Rest/AgentDirectories.rs"
@@ -3300,7 +5220,7 @@ Exists = false
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Tauri/Certificate.json"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -3312,11 +5232,11 @@ Certificate = "Element/Mountain/Configuration/Generated/Tauri/Certificate.json"
 Gate = "tauri-surface"
 Consumers = ["Maintain", "Maintain.Tools.TauriSurface", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Tauri/Security.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -3328,11 +5248,11 @@ Certificate = ""
 Gate = "tauri-surface"
 Consumers = ["Maintain", "Maintain.Tools.TauriSurface", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Tauri/SecurityProfiles.rs"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -3344,7 +5264,7 @@ Certificate = ""
 Gate = "tauri-surface"
 Consumers = ["Maintain", "Maintain.Tools.TauriSurface", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Configuration/Generated/Transport/DispatchGraph.rs"
@@ -10692,7 +12612,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Target/debug/product.json"
-Kind = "BuildOutput"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -10704,11 +12624,11 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Maintain", "Maintain.Codegen.Identity", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/Target/release/product.json"
-Kind = "BuildOutput"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Mountain"
@@ -10720,7 +12640,7 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Maintain", "Maintain.Codegen.Identity", "Mountain"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/capabilities/default.json"
@@ -12484,7 +14404,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Sky/Source/Generated/Asset/Themes.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Sky"
@@ -12496,7 +14416,7 @@ Certificate = ""
 Gate = "AssetTablesGate"
 Consumers = ["Maintain", "Maintain.AssetTables", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Sky/Source/Generated/Bridge/SkyBridgeAdapters.ts"
@@ -12531,24 +14451,24 @@ Declared = true
 Exists = true
 
 [[Artifacts]]
-Path = "Element/Sky/Source/Generated/DTO"
-Kind = "Missing"
+Path = "Element/Sky/Source/Generated/DTO/Authentication.d.ts"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Sky"
 Producer = "Maintain.Codegen.DTO"
 Storage = "CheckedIn"
-Format = "Other"
+Format = "TypedTypeScript"
 Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
 Certificate = ""
 Gate = "DTOParity"
 Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Sky/Source/Generated/DTO/Certificate.json"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Sky"
@@ -12560,11 +14480,411 @@ Certificate = "Element/Sky/Source/Generated/DTO/Certificate.json"
 Gate = "DTOParity"
 Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
 Declared = true
-Exists = false
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/Chat.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/Comments.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/Configuration.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/DTO.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/Debug.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/Decoration.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/Diagnostic.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/Document.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/FileSystem.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/IPC.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/LanguageFeature.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/LanguageModel.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/Localization.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/Notebook.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/Progress.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/SourceControlManagement.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/StatusBar.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/Storage.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/Tasks.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/Testing.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/TreeView.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/UserInterface.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/Webview.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/Window.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
+
+[[Artifacts]]
+Path = "Element/Sky/Source/Generated/DTO/Workspace.d.ts"
+Kind = "File"
+Owner = "Maintain"
+Crate = "LibraryMaintain"
+Host = "Sky"
+Producer = "Maintain.Codegen.DTO"
+Storage = "CheckedIn"
+Format = "TypedTypeScript"
+Freshness = "certificate:Element/Sky/Source/Generated/DTO/Certificate.json"
+Certificate = ""
+Gate = "DTOParity"
+Consumers = ["Maintain", "Maintain.Codegen.DTO", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
+Declared = true
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Sky/Source/Generated/FeatureCore/Defines.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Sky"
@@ -12576,11 +14896,11 @@ Certificate = ""
 Gate = "FeatureCoreCheck"
 Consumers = ["Maintain", "Maintain.FeatureCore", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Sky/Source/Generated/NLS/Locales.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Sky"
@@ -12592,11 +14912,11 @@ Certificate = ""
 Gate = "nls"
 Consumers = ["Maintain", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky", "tools.nls"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Sky/Source/Generated/NLS/PackageBundles.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Sky"
@@ -12608,7 +14928,7 @@ Certificate = ""
 Gate = "nls"
 Consumers = ["Maintain", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Sky", "tools.nls"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Sky/Target/Static/Application"
@@ -12628,7 +14948,7 @@ Exists = false
 
 [[Artifacts]]
 Path = "Element/Sky/Target/product.json"
-Kind = "BuildOutput"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Sky"
@@ -12640,7 +14960,7 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Maintain", "Maintain.Codegen.Identity", "Sky"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Vine/Configuration/Generated/Module.rs"
@@ -12820,7 +15140,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Wind/Source/Service/Generated/IPCStat.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Wind"
@@ -12832,11 +15152,11 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Maintain", "Maintain.Codegen.Contract", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Wind"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Wind/Source/Service/TauriMainProcessService/Tier/Generated/RouteDispatch.ts"
-Kind = "Missing"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Wind"
@@ -12848,7 +15168,7 @@ Certificate = ""
 Gate = "knowledge-dce"
 Consumers = ["Maintain", "Maintain.KnowledgeDCE", "Maintain.ServiceGraph", "Maintain.Tools.TauriSurface", "Wind"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Element/Wind/Source/Transport/Generated/DispatchGraph.ts"
@@ -13284,7 +15604,7 @@ Exists = true
 
 [[Artifacts]]
 Path = "Target/Knowledge/Plan/IPC.redb"
-Kind = "BuildOutput"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Runtime"
@@ -13296,11 +15616,11 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Maintain", "Maintain.Codegen.Contract", "Runtime"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Target/Knowledge/Plan/IPCStat.ts"
-Kind = "BuildOutput"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Runtime"
@@ -13312,11 +15632,11 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Maintain", "Maintain.Codegen.Contract", "Runtime"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Target/debug/product.json"
-Kind = "BuildOutput"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Runtime"
@@ -13328,11 +15648,11 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Maintain", "Maintain.Codegen.Identity", "Runtime"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Target/land-test/TestBuildContract.certificate.json"
-Kind = "BuildOutput"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Runtime"
@@ -13344,11 +15664,11 @@ Certificate = ""
 Gate = "TestBuildContractCheck"
 Consumers = ["Maintain", "Maintain.TestBuildContract", "Runtime"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Artifacts]]
 Path = "Target/release/product.json"
-Kind = "BuildOutput"
+Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"
 Host = "Runtime"
@@ -13360,7 +15680,7 @@ Certificate = ""
 Gate = "CodegenCheck"
 Consumers = ["Maintain", "Maintain.Codegen.Identity", "Runtime"]
 Declared = true
-Exists = false
+Exists = true
 
 [[Findings]]
 Kind = "ArtifactWithoutProducer"
@@ -13399,83 +15719,6 @@ Detail = "generated artifact has no producer row in the generation ledger; decla
 
 [[Findings]]
 Kind = "MissingArtifact"
-Path = ".config/land/generated/aliases.toml"
-Producer = "Maintain.Template"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Template`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = ".config/land/generated/contribution-graph/Certificate.json"
-Producer = "Maintain.ContributionGraph"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- ContributionGraph Emit`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = ".config/land/generated/feature-conformance/Certificate.json"
-Producer = "Maintain.FeatureConformance"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- FeatureConformance`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = ".config/land/generated/feature-conformance/Report.md"
-Producer = "Maintain.FeatureConformance"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- FeatureConformance`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = ".config/land/generated/feature-core/Certificate.json"
-Producer = "Maintain.FeatureCore"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- FeatureCore`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = ".config/land/generated/feature-matrix/Certificate.json"
-Producer = "Maintain.FeatureMatrix"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- FeatureMatrix`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = ".config/land/generated/knowledge-dce/Certificate.json"
-Producer = "Maintain.KnowledgeDCE"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- KnowledgeDCE`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = ".config/land/generated/ownership/Ownership.toml"
-Producer = "Maintain.Ownership"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Ownership`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = ".config/land/generated/pairings.toml"
-Producer = "Maintain.Template"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Template`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = ".config/land/generated/profiles"
-Producer = "Maintain.Template"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Template`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Documentation/Generated/BuildInfo.md"
-Producer = "Maintain.Codegen.Identity"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen Identity`"
-
-[[Findings]]
-Kind = "MissingArtifact"
 Path = "Element/Cocoon/Source/Protocol/Generated/ReverseAdapters.ts"
 Producer = "Maintain.Codegen.Reverse"
 Consumer = ""
@@ -13504,185 +15747,10 @@ Detail = "declared checked-in output is missing; regenerate with `cargo run -q -
 
 [[Findings]]
 Kind = "MissingArtifact"
-Path = "Element/Common/TypeScript/Generated/BuildInfo.ts"
-Producer = "Maintain.Codegen.Identity"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen Identity`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Common/TypeScript/Generated/ContextKey.ts"
-Producer = "Maintain.Codegen.Identity"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen Identity`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Common/TypeScript/Generated/Contract/CrossLanguage.ts"
-Producer = "Maintain.Codegen.DTO"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen DTO`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Common/TypeScript/Generated/Endpoint.ts"
-Producer = "Maintain.Codegen.Endpoint"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen Endpoint`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Common/TypeScript/Generated/EnvironmentRegistry.ts"
-Producer = "Maintain.Codegen.EnvironmentRegistry"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen EnvironmentRegistry`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Common/TypeScript/Generated/FeatureCore/Runtime.ts"
-Producer = "Maintain.FeatureCore"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- FeatureCore`"
-
-[[Findings]]
-Kind = "MissingArtifact"
 Path = "Element/Common/TypeScript/Generated/ObjectOwnership.ts"
 Producer = "Maintain.Codegen.ObjectOwnership"
 Consumer = ""
 Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen ObjectOwnership`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Common/TypeScript/Generated/ProductIdentity.ts"
-Producer = "Maintain.Codegen.Identity"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen Identity`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Common/TypeScript/Generated/StateAuthority/StateAuthority.ts"
-Producer = "Maintain.StateAuthority"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- StateAuthority`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Common/TypeScript/Generated/TerminalRegistry.ts"
-Producer = "Maintain.Codegen.TerminalRegistry"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen TerminalRegistry`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Common/TypeScript/Generated/URISchemeRegistry.ts"
-Producer = "Maintain.Codegen.URISchemeRegistry"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen URISchemeRegistry`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Common/TypeScript/Generated/ValueConverters.ts"
-Producer = "Maintain.Codegen.ValueConverters"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen ValueConverters`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Common/TypeScript/Generated/WorkspaceTopology/WorkspaceTopology.ts"
-Producer = "Maintain.WorkspaceTopology"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- WorkspaceTopology`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Maintain/Configuration/Generated/ContributionGraph.ts"
-Producer = "Maintain.ContributionGraph"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- ContributionGraph Emit`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Maintain/Configuration/Generated/ContributionGraphLiveness.ts"
-Producer = "Maintain.ContributionGraph"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- ContributionGraph Emit`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Maintain/Configuration/Generated/WorkspaceTopology/WorkspaceTopology.rs"
-Producer = "Maintain.WorkspaceTopology"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- WorkspaceTopology`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Asset/Tables.certificate.json"
-Producer = "Maintain.AssetTables"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- AssetTables`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Asset/Tables.rs"
-Producer = "Maintain.AssetTables"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- AssetTables`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/DTO"
-Producer = "Maintain.Codegen.DTO"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen DTO`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Fact/Keys.certificate.json"
-Producer = "Maintain.Derive.FactKeys"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- FactKeys`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Fact/Keys.rs"
-Producer = "Maintain.Derive.FactKeys"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- FactKeys`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Fact/LanguageAssociations.certificate.json"
-Producer = "Maintain.LanguageAssociations"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- LanguageAssociations`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Fact/LanguageAssociations.rs"
-Producer = "Maintain.LanguageAssociations"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- LanguageAssociations`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/FeatureCore/Manifest.rs"
-Producer = "Maintain.FeatureCore"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- FeatureCore`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/IPC/CommandWire.certificate.json"
-Producer = "Maintain.CommandWire"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- CommandWire`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/IPC/CommandWire.rs"
-Producer = "Maintain.CommandWire"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- CommandWire`"
 
 [[Findings]]
 Kind = "MissingArtifact"
@@ -13987,27 +16055,6 @@ Detail = "declared checked-in output is missing; regenerate with `cargo run -p M
 
 [[Findings]]
 Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Tauri/Certificate.json"
-Producer = "Maintain.Tools.TauriSurface"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Tools TauriSurface Generate`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Tauri/Security.rs"
-Producer = "Maintain.Tools.TauriSurface"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Tools TauriSurface Generate`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Mountain/Configuration/Generated/Tauri/SecurityProfiles.rs"
-Producer = "Maintain.Tools.TauriSurface"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Tools TauriSurface Generate`"
-
-[[Findings]]
-Kind = "MissingArtifact"
 Path = "Element/Mountain/Configuration/Generated/Transport/DispatchGraph.rs"
 Producer = "Maintain.Codegen.Transport"
 Consumer = ""
@@ -14029,66 +16076,10 @@ Detail = "declared checked-in output is missing; regenerate with `cargo run -q -
 
 [[Findings]]
 Kind = "MissingArtifact"
-Path = "Element/Sky/Source/Generated/Asset/Themes.ts"
-Producer = "Maintain.AssetTables"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- AssetTables`"
-
-[[Findings]]
-Kind = "MissingArtifact"
 Path = "Element/Sky/Source/Generated/Bridge/SkyBridgeAdapters.ts"
 Producer = "Maintain.Codegen.SkyBridgeAdapters"
 Consumer = ""
 Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen SkyBridgeAdapters`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Sky/Source/Generated/DTO"
-Producer = "Maintain.Codegen.DTO"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen DTO`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Sky/Source/Generated/DTO/Certificate.json"
-Producer = "Maintain.Codegen.DTO"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen DTO`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Sky/Source/Generated/FeatureCore/Defines.ts"
-Producer = "Maintain.FeatureCore"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- FeatureCore`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Sky/Source/Generated/NLS/Locales.ts"
-Producer = "tools.nls"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Derivations Emit --Only tools.nls`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Sky/Source/Generated/NLS/PackageBundles.ts"
-Producer = "tools.nls"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Derivations Emit --Only tools.nls`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Wind/Source/Service/Generated/IPCStat.ts"
-Producer = "Maintain.Codegen.Contract"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- Codegen Contract`"
-
-[[Findings]]
-Kind = "MissingArtifact"
-Path = "Element/Wind/Source/Service/TauriMainProcessService/Tier/Generated/RouteDispatch.ts"
-Producer = "Maintain.KnowledgeDCE"
-Consumer = ""
-Detail = "declared checked-in output is missing; regenerate with `cargo run -q -p Maintain -- KnowledgeDCE`"
 
 [[Findings]]
 Kind = "MissingArtifact"

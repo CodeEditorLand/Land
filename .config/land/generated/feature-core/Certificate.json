@@ -1,0 +1,841 @@
+{
+  "Schema": "Land.Certificate/1",
+  "Machine": "land-derivation/1",
+  "Domain": "Maintain.FeatureCore",
+  "Generator": "Maintain FeatureCore",
+  "Version": "feature-core/3",
+  "Input": "d5f708fd1ae5109e5cc106263b530dab29ccc311bdb49e68284c9a9c1e83f4d9",
+  "Key": "d5f708fd1ae5109e5cc106263b530dab29ccc311bdb49e68284c9a9c1e83f4d9",
+  "Dependencies": [],
+  "Stages": [],
+  "Inputs": [
+    {
+      "Path": ".config/land/generated/Profile_Descriptors.rs",
+      "Kind": "File",
+      "SHA256": "1a60d16b3300037d40e9c96954199cddeda6edab84299f41ab0d318c803c9041",
+      "Bytes": 188755
+    },
+    {
+      "Path": ".config/land/generated/pairings.toml",
+      "Kind": "File",
+      "SHA256": "20a9ebb656276723a97bdc56e02e3d7f078cd317a2fb1dda327ebd87849d0d4e",
+      "Bytes": 33710
+    },
+    {
+      "Path": ".config/land/generated/profiles/bundler-preparation-reactor.toml",
+      "Kind": "File",
+      "SHA256": "608213c1af222c4bfe74f6ea2700cdf9d04285341e68dd87ec25b1de355a1172",
+      "Bytes": 3309
+    },
+    {
+      "Path": ".config/land/generated/profiles/bundler-preparation.toml",
+      "Kind": "File",
+      "SHA256": "06417afc77d62f34ded791c0adfdef7382126c66be16a1c444e1c677fd75d93c",
+      "Bytes": 3172
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-browser-bundled-reactor.toml",
+      "Kind": "File",
+      "SHA256": "df25f787415e4a5afe9e9bc389e9aa1f1ae301b33f9e25008411d959810304e3",
+      "Bytes": 3095
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-browser-bundled.toml",
+      "Kind": "File",
+      "SHA256": "83c01d8b31bd02fb4111b50e89fd4b443e46df2d953ae9e02e1153f3015c2f90",
+      "Bytes": 2994
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-bundled-all-reactor.toml",
+      "Kind": "File",
+      "SHA256": "87a3ed3d8d83342ef41150e2941e876e663e44280258578e1c5c3159bbb23402",
+      "Bytes": 3207
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-bundled-all.toml",
+      "Kind": "File",
+      "SHA256": "88c2447a5de78e6c5dacf1539ffeeef33ce4b735cb2000f2c1b51fdd8505ea65",
+      "Bytes": 3053
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-bundled-reactor.toml",
+      "Kind": "File",
+      "SHA256": "649e6f39a05702785ee561c57687b18780d2b02d07a286094590ef76b35b6ee1",
+      "Bytes": 3165
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-bundled.toml",
+      "Kind": "File",
+      "SHA256": "ab34b97c05e065e196b06f2f3531b7c8ebc6dfe00cd7922ae6a788fbd1922745",
+      "Bytes": 3011
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-electron-bundled-reactor.toml",
+      "Kind": "File",
+      "SHA256": "fb2034b4eeba8fb0c9d646f0d954cba7b3458e34a85346c124150e5d063d7fbb",
+      "Bytes": 3186
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-electron-bundled.toml",
+      "Kind": "File",
+      "SHA256": "ce379caa31f16b72f0c413c9d79aff8aa7e717ba9b328b23de00de45c73c5765",
+      "Bytes": 3032
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-electron-reactor.toml",
+      "Kind": "File",
+      "SHA256": "be47b421e82335e4c326e4a72e14cfc576a2f2d1290dbd5bed8283c786c82a3d",
+      "Bytes": 3312
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-electron.toml",
+      "Kind": "File",
+      "SHA256": "ed96b4388da762e3ef53b58285455e04295aa9a4c1995700608b6cfcb0bf533a",
+      "Bytes": 3158
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-embedded-reactor.toml",
+      "Kind": "File",
+      "SHA256": "8ae549c5754590dcde12a1516e0c48177f2651764066bfe4be39ba5b51a77ca2",
+      "Bytes": 3172
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-embedded.toml",
+      "Kind": "File",
+      "SHA256": "b94bee4ebbc9669d3b12747b8d53f59cc8cc13dd8282c388e619f70dc69d00db",
+      "Bytes": 3018
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-grove-reactor.toml",
+      "Kind": "File",
+      "SHA256": "807a66cc96412a88188cfb52814208f1f66622505ffd7fcdb2125b94729ec709",
+      "Bytes": 3245
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-grove-web-reactor.toml",
+      "Kind": "File",
+      "SHA256": "7ed0ee6a21a75d4e4204cad95399abc5b4ba3fce1a020c674b9e666d1b24fc8e",
+      "Bytes": 3167
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-grove-web.toml",
+      "Kind": "File",
+      "SHA256": "dc53a0a5ead1a11c495937a05d472de0e85c7967b9dd7a352e5320665d55e8da",
+      "Bytes": 3066
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-grove.toml",
+      "Kind": "File",
+      "SHA256": "65861baab2d5f29c52f66efaf3dd5bbdf3be4b722f83eb1a4fde2a7603ee00e7",
+      "Bytes": 3091
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-headless-reactor.toml",
+      "Kind": "File",
+      "SHA256": "be75448fe777d93897b15a40dea341af03d08b934ebc963d025f99fde806055c",
+      "Bytes": 3033
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-headless.toml",
+      "Kind": "File",
+      "SHA256": "05ebcd856c9b113fd13e203e6d9fa25e5ec1732aa9d817313794751935025fa1",
+      "Bytes": 2932
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-ipc-reactor.toml",
+      "Kind": "File",
+      "SHA256": "4a75b85faadbc232a676f1733a53c83ab8892beed800f018767b43813a0ff89b",
+      "Bytes": 3124
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-ipc.toml",
+      "Kind": "File",
+      "SHA256": "f99df2e059f5006cc2cadff00b1708e1f0c5c6a36bea84ba32c394b54c5148a9",
+      "Bytes": 2970
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-minimal-reactor.toml",
+      "Kind": "File",
+      "SHA256": "c4e19307904c517f84432889b297367251d4318170e2acb2a511900d17ff06b3",
+      "Bytes": 3146
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-minimal.toml",
+      "Kind": "File",
+      "SHA256": "47c0be523c68885c6d446bb88b3b77707c549753c85aa3f8a63dbee398fe5326",
+      "Bytes": 2992
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-mountain-reactor.toml",
+      "Kind": "File",
+      "SHA256": "c73f3555b067a3b52e6673536209dbb14b29819c29a0f27f7ed80cfd0a7e7f91",
+      "Bytes": 3315
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-mountain.toml",
+      "Kind": "File",
+      "SHA256": "eaddf0ec5455b76e5d7f8e9657731d3ee71b8db0a032c1d8184e8ad3a2909699",
+      "Bytes": 3161
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-reactor.toml",
+      "Kind": "File",
+      "SHA256": "ff62eaac5b113551a2f71b85f0693d03d94e3946e9fcf29ec7cfea88528c586b",
+      "Bytes": 3319
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-remote-reactor.toml",
+      "Kind": "File",
+      "SHA256": "f9488cee288bc5b7c879af29c5b8a15cfb5fa9aeec316db514aaaa0ccf37c7cb",
+      "Bytes": 3130
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-remote.toml",
+      "Kind": "File",
+      "SHA256": "33ae7eca36ecfee846e1fc399d7fc0d0ec3518e4c5fbe1a97542d8a78ecc1602",
+      "Bytes": 2976
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-server-node-reactor.toml",
+      "Kind": "File",
+      "SHA256": "743f9683087c5564f01b7d25467fffb947ce7a98d3cacf86fbf20552bf2e4fbd",
+      "Bytes": 3030
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-server-node.toml",
+      "Kind": "File",
+      "SHA256": "920f527c997738a61a7634a1bff9bee665b0b2733141ff40768e88e0cc8336c9",
+      "Bytes": 2929
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-server-reactor.toml",
+      "Kind": "File",
+      "SHA256": "f0bcbfebdd617bbf16bec3e8d9e18f4f5f46be4dff85e3b7f2b0bd6dc7ce9584",
+      "Bytes": 3126
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-server.toml",
+      "Kind": "File",
+      "SHA256": "9dad21f044c40048244bc9d3f36174690a99c24e188fe1cc19032760e891a769",
+      "Bytes": 2972
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-sessions-bundled-reactor.toml",
+      "Kind": "File",
+      "SHA256": "42d46b5a2d6a62181b8dd7f4aa2611b21a40729fcc51976b15f14b1aec6a196d",
+      "Bytes": 3132
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-sessions-bundled.toml",
+      "Kind": "File",
+      "SHA256": "06a38b2fa3026505987ebc4248b6e83014771589f1e3ffa0eda956b671f9fffc",
+      "Bytes": 2978
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-sidecar-reactor.toml",
+      "Kind": "File",
+      "SHA256": "ee543bfeba0a163fa8ba8f0b5e5284fccd5350d69bf6f50944031f4e6afc989a",
+      "Bytes": 3146
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-sidecar.toml",
+      "Kind": "File",
+      "SHA256": "858a7a5e39c19a549e298f93a34056e334bc7e832aa7c16edbcf44a3b3692ccd",
+      "Bytes": 2992
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-sky-reactor.toml",
+      "Kind": "File",
+      "SHA256": "2a3b64facf991fa0c950ce5959daa103d5b512d2869a8e2078c9adc9ad9934a1",
+      "Bytes": 3120
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-sky.toml",
+      "Kind": "File",
+      "SHA256": "ca25778b08f58708c6c8e57b915d8ffc9c86a1cb1ffc9a578eda6342228b1467",
+      "Bytes": 2966
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-static-reactor.toml",
+      "Kind": "File",
+      "SHA256": "a7563107a53c96801411adbbe10281211197845da99f13d72d53a11548c0d791",
+      "Bytes": 3120
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-static.toml",
+      "Kind": "File",
+      "SHA256": "db554e11be22b266be58c29fdf2c5faa3a1eeb4721b0b83ce90ab005151139b3",
+      "Bytes": 2966
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-vine-grpc-reactor.toml",
+      "Kind": "File",
+      "SHA256": "8007dbaf8788177e92ccc4e9d6a43523db87280a55cb55aba4a4b450247a1462",
+      "Bytes": 3156
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-vine-grpc-web-reactor.toml",
+      "Kind": "File",
+      "SHA256": "a170dd6b8aa148a5e6849bd53474bcfbf7aa51e87b07a9fc918907792d6313de",
+      "Bytes": 3110
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-vine-grpc-web.toml",
+      "Kind": "File",
+      "SHA256": "a3699e47bd2c97306509f933671fbae97975c5e6d599c3291d56b29497f67405",
+      "Bytes": 2956
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-vine-grpc.toml",
+      "Kind": "File",
+      "SHA256": "0ba95c53a57057d6ae9f2a68f27127737133d7dff36a037d78fd60fe6f637877",
+      "Bytes": 3002
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-workbench-bundled-reactor.toml",
+      "Kind": "File",
+      "SHA256": "d6da8ce5f7bd0c321740e07e9d27fc680862dd65d50f8270067c601b4d611bfa",
+      "Bytes": 3138
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-workbench-bundled.toml",
+      "Kind": "File",
+      "SHA256": "4a5801c9b4ba71860a8b41967f2b18c301ed4c1a8c1cf172a2dac62d7031d5dc",
+      "Bytes": 2984
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-worker-reactor.toml",
+      "Kind": "File",
+      "SHA256": "4726c803de70e460405ad59c347171559647ed7b7b294d22cecf52d91fbdd2e4",
+      "Bytes": 3146
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug-worker.toml",
+      "Kind": "File",
+      "SHA256": "992d011c1ae12a47955d5300f4d5f4cf08203586669ed5e3aa7fef08be001755",
+      "Bytes": 2992
+    },
+    {
+      "Path": ".config/land/generated/profiles/debug.toml",
+      "Kind": "File",
+      "SHA256": "d023ca31527a0a5b2ab10472aa538189179e7f73adef7908054eaea195613ccd",
+      "Bytes": 3165
+    },
+    {
+      "Path": ".config/land/generated/profiles/oxc-bundle-reactor.toml",
+      "Kind": "File",
+      "SHA256": "8b93ccc1e59bf397c932978cedd941f0ff870fb370a9e4d0d7bd2b95cfc0d272",
+      "Bytes": 3351
+    },
+    {
+      "Path": ".config/land/generated/profiles/oxc-bundle.toml",
+      "Kind": "File",
+      "SHA256": "0cf00b07e7435f1ead73d2dc1dd99e43d1c266d47244c0324218deff3c4acdca",
+      "Bytes": 3214
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-bundled-reactor.toml",
+      "Kind": "File",
+      "SHA256": "8b31dc07c610be1485291500d1f794ce5478696f77aa07a3307ac2d93ba11863",
+      "Bytes": 3227
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-bundled.toml",
+      "Kind": "File",
+      "SHA256": "1d7a46cc49b0d6595557ad5434e2dd7a51d3d738c307459c0473a6d3fee9173e",
+      "Bytes": 3090
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-embedded-reactor.toml",
+      "Kind": "File",
+      "SHA256": "f628ba2497cfad4c9b24278169ee94fd1aeae248a90407357b984707a0dba1f4",
+      "Bytes": 3234
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-embedded.toml",
+      "Kind": "File",
+      "SHA256": "8e3f5f45a9fe066b1ddbc74e6719e3a5ad9878511d4b393d598efcfac94c4ce6",
+      "Bytes": 3097
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-grove-reactor.toml",
+      "Kind": "File",
+      "SHA256": "a654a70f81a19ddb1c58abfd16a18928f2df28f2ec7d23045b08e2efd1e8e972",
+      "Bytes": 3307
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-grove-web-reactor.toml",
+      "Kind": "File",
+      "SHA256": "cd0db9952bffa7c32269307ca7c706975bf47ddfa51c1157ff6eafc67fed13f6",
+      "Bytes": 3239
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-grove-web.toml",
+      "Kind": "File",
+      "SHA256": "6cbdd49e253ce4878d009c36fcb4e28095ceaa0bcac8f9213ad6aff4c1b52a3c",
+      "Bytes": 3145
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-grove.toml",
+      "Kind": "File",
+      "SHA256": "f307d55cba4db3a060cb72dd2c7ca5b53c22c4ddd9ae03d2fa8243490f3df86b",
+      "Bytes": 3170
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-headless-reactor.toml",
+      "Kind": "File",
+      "SHA256": "dddfaa358e75fd188c456066eeb529c7ad746bb49fcb7e1580a119448f569a8d",
+      "Bytes": 3105
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-headless.toml",
+      "Kind": "File",
+      "SHA256": "e6f9d28c61b92f92df929fc12b6a5d3f4c01dc510b3a93b5c26f3207253d38ed",
+      "Bytes": 3011
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-ipc-reactor.toml",
+      "Kind": "File",
+      "SHA256": "9e415c10baac6fcf12f111986aab1b04256735ae0891f070b9974c9112109897",
+      "Bytes": 3186
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-ipc.toml",
+      "Kind": "File",
+      "SHA256": "97ff17a829f371f12365420bd07791c08fa46e1e27c81cec9852ffd11a0f77a1",
+      "Bytes": 3049
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-minimal-reactor.toml",
+      "Kind": "File",
+      "SHA256": "897a9af13ac31ed2a0d0825fb9f781d45cd5a8beb11340ac07c7dfdaf62faa19",
+      "Bytes": 3208
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-minimal.toml",
+      "Kind": "File",
+      "SHA256": "fd540a2572106c8994818a50ea8c3fdd1c0debe619585170f10c893eadd9bb70",
+      "Bytes": 3071
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-reactor.toml",
+      "Kind": "File",
+      "SHA256": "2119ce1197e64ebc53c91ad34ba53fd54748ca245f6dc2f49c0b6a9e127108c2",
+      "Bytes": 3346
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-remote-reactor.toml",
+      "Kind": "File",
+      "SHA256": "5224053fe90b7c4331a0103f746307a9ba87bfdfc731e3819ea2f234096044f2",
+      "Bytes": 3192
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-remote.toml",
+      "Kind": "File",
+      "SHA256": "d1643ee4d1b055820a0ddef43e40f52f595c81a2e24b19e6617b849cea5ee7db",
+      "Bytes": 3055
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-server-node-reactor.toml",
+      "Kind": "File",
+      "SHA256": "1d83754811ea278f5cee6dca7ea6a4c2d437b6b9a802db7547338d57904b0bb8",
+      "Bytes": 3102
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-server-node.toml",
+      "Kind": "File",
+      "SHA256": "1f81e55a9bcfd2f3b54c60516b2e744e9213f59c3d2fa0d72e000cb791d87dcb",
+      "Bytes": 3008
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-server-reactor.toml",
+      "Kind": "File",
+      "SHA256": "d725eb22229dab9c9b0f5ca5d63ce2a9bb3f35fc9d5e086858ba82ec9fce8430",
+      "Bytes": 3188
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-server.toml",
+      "Kind": "File",
+      "SHA256": "c8aaa4ac844e73cc1cafab565d40cef96b5a975c19d077a8d8d4741107767e23",
+      "Bytes": 3051
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-sidecar-reactor.toml",
+      "Kind": "File",
+      "SHA256": "5acf9ff0677e1abd69c669fac97d496a3a8cac0dfec4a80517e88373a0c83a12",
+      "Bytes": 3208
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-sidecar.toml",
+      "Kind": "File",
+      "SHA256": "1b0f5adae2356657b7273c2229be92dcab04fd38a158b62a09074917cde8b365",
+      "Bytes": 3071
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-sky-reactor.toml",
+      "Kind": "File",
+      "SHA256": "c63a8e9f473270065d000f299aa2bf5c761004c6f6cf849deb6e1b6cf0eb2128",
+      "Bytes": 3182
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-sky.toml",
+      "Kind": "File",
+      "SHA256": "19b3f828e05d15963e06adbb655a6af5dbc5296be1f2901ce1de2561d397a8ca",
+      "Bytes": 3045
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-worker-reactor.toml",
+      "Kind": "File",
+      "SHA256": "156a2489001c7a832a73b984e24397cca0363221c12b496660722b628d32d27c",
+      "Bytes": 3208
+    },
+    {
+      "Path": ".config/land/generated/profiles/production-worker.toml",
+      "Kind": "File",
+      "SHA256": "e00f34fad780d9c217d77482a7f0d7795fb30e5980267456bb2895d2c3bf3e78",
+      "Bytes": 3071
+    },
+    {
+      "Path": ".config/land/generated/profiles/production.toml",
+      "Kind": "File",
+      "SHA256": "33315ed7513996b22ba9573d46cd76d457f1bef48b21776bafed2cc0d87becf7",
+      "Bytes": 3209
+    },
+    {
+      "Path": ".config/land/generated/profiles/release-embedded-reactor.toml",
+      "Kind": "File",
+      "SHA256": "e46f013ba7547dde570af81239e1297c0360d9d79aa37761b656b6a6fb6d1637",
+      "Bytes": 3222
+    },
+    {
+      "Path": ".config/land/generated/profiles/release-embedded.toml",
+      "Kind": "File",
+      "SHA256": "ab8fa0f14e39ece74e06a0e251637d3c8c59a1b7dccccac4880059fc12045f07",
+      "Bytes": 3085
+    },
+    {
+      "Path": ".config/land/generated/profiles/release-ipc-reactor.toml",
+      "Kind": "File",
+      "SHA256": "075d9403f62becd398da869c199fb8bad283d77b49081c05636410f8a97c3446",
+      "Bytes": 3174
+    },
+    {
+      "Path": ".config/land/generated/profiles/release-ipc.toml",
+      "Kind": "File",
+      "SHA256": "f718d9b268d8695f146d8dca7abd1f49e32af70fc1f71cf80aa5ddfa01bd020f",
+      "Bytes": 3037
+    },
+    {
+      "Path": ".config/land/generated/profiles/release-minimal-reactor.toml",
+      "Kind": "File",
+      "SHA256": "9b57421cdb1e0b55f3031979c5a1495f6cba97d65db8291e115994e1bee87901",
+      "Bytes": 3196
+    },
+    {
+      "Path": ".config/land/generated/profiles/release-minimal.toml",
+      "Kind": "File",
+      "SHA256": "7f5f542e357d2ce9dd34c71120319be91f01c3626919eab732fbea0826e09262",
+      "Bytes": 3059
+    },
+    {
+      "Path": ".config/land/generated/profiles/release-reactor.toml",
+      "Kind": "File",
+      "SHA256": "e7a27b79cdbfd09d8c85f510614e683bac87b9091db8d509db680cd7e7e1a076",
+      "Bytes": 3334
+    },
+    {
+      "Path": ".config/land/generated/profiles/release-server-reactor.toml",
+      "Kind": "File",
+      "SHA256": "767a5b4ead1fbd204b7f0b63dd3add296219cbac16a13be32da97be45eda54fe",
+      "Bytes": 3176
+    },
+    {
+      "Path": ".config/land/generated/profiles/release-server.toml",
+      "Kind": "File",
+      "SHA256": "c6524e31aa1ddddf1fda9a44a7d278ba762cb6d39befde0594ac69c09befd097",
+      "Bytes": 3039
+    },
+    {
+      "Path": ".config/land/generated/profiles/release-sidecar-reactor.toml",
+      "Kind": "File",
+      "SHA256": "2722762cc1deffe476366794a49ffd34baca9480dc053bd98a42d75f3d00aa71",
+      "Bytes": 3196
+    },
+    {
+      "Path": ".config/land/generated/profiles/release-sidecar.toml",
+      "Kind": "File",
+      "SHA256": "ced68bd6cdee4b3adef59fe7681e30f2e1d168f0294d691cd2d1efe4d0689dc5",
+      "Bytes": 3059
+    },
+    {
+      "Path": ".config/land/generated/profiles/release.toml",
+      "Kind": "File",
+      "SHA256": "095dedb968525458fc109abe7469b9bab3335f8220ee667e457e59fccd13e43d",
+      "Bytes": 3197
+    },
+    {
+      "Path": ".config/land/generated/profiles/swc-bundle-reactor.toml",
+      "Kind": "File",
+      "SHA256": "8fd39c038a822bcfe6d0737282f38ef9de4f0432135bd664ac7c749c6dbdfea0",
+      "Bytes": 3349
+    },
+    {
+      "Path": ".config/land/generated/profiles/swc-bundle.toml",
+      "Kind": "File",
+      "SHA256": "b2f7b7813f0f798048c75cfc8d9624e0fce48016af1d2e0c693096a9de766f0d",
+      "Bytes": 3212
+    },
+    {
+      "Path": ".config/land/generated/profiles/web-browser-reactor.toml",
+      "Kind": "File",
+      "SHA256": "655a340b3841f66ca6c60d69d2517f60f59fdd3d73ff1f6a04ded221483d8fdf",
+      "Bytes": 3168
+    },
+    {
+      "Path": ".config/land/generated/profiles/web-browser.toml",
+      "Kind": "File",
+      "SHA256": "3808ae56da46e34de89435d0729308c70a41e4e32bf26478a4a6c34942f5f965",
+      "Bytes": 3074
+    },
+    {
+      "Path": ".config/land/profiles.toml",
+      "Kind": "File",
+      "SHA256": "2c2c31f781caa4adec3d11abcc68a65d6aa96b03c10d3a7cd83938938584b837",
+      "Bytes": 3457
+    },
+    {
+      "Path": "Element/Air/Cargo.toml",
+      "Kind": "File",
+      "SHA256": "adc6789b283ceaab03ed490fb79ba17ffed61affaa366dbbb661cf0936c56b38",
+      "Bytes": 3906
+    },
+    {
+      "Path": "Element/Maintain/Cargo.toml",
+      "Kind": "File",
+      "SHA256": "2b92bfe71d1f726aea4bec6e354f0462da59eecf6413e25cf263278242419d1e",
+      "Bytes": 10088
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Contract.rs",
+      "Kind": "File",
+      "SHA256": "6fa1f7f1c51598662a276120367dde6f62ede7883d80b855d4431cfc1fd443bb",
+      "Bytes": 4731
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Derive.rs",
+      "Kind": "File",
+      "SHA256": "078c671b182831f81ccf871231c5c94cd487c45ae19adeac61249de4b1775f80",
+      "Bytes": 6698
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Graph.rs",
+      "Kind": "File",
+      "SHA256": "0ca61d14e8a515cf4ee3686fe9c15e8db521da9799eb6590ee5c154aac9f968d",
+      "Bytes": 18674
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Model.rs",
+      "Kind": "File",
+      "SHA256": "96779d7886c1ad4e2167cc4d7ae44040393d0026aeea2d998bb6a4ee8432d684",
+      "Bytes": 20651
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Registry.rs",
+      "Kind": "File",
+      "SHA256": "d5d5440fca9466d8c5dbe045f589738da89bcf5f0c2906f985e22c5f4088d4b1",
+      "Bytes": 44942
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Render.rs",
+      "Kind": "File",
+      "SHA256": "ef251f7005d3a6349edca673136588726d1db3e1e55ba93638a68d948fc4819f",
+      "Bytes": 35716
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Render/Rust.template",
+      "Kind": "File",
+      "SHA256": "8f2d6c50e8dac1cdd81b8b57a2d6739d0dbd1fb476ff4ee4fe35dbd188774099",
+      "Bytes": 4975
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Render/TypeScript.template",
+      "Kind": "File",
+      "SHA256": "e9bb4c43da88b0ee3a3ef4d0f356a5445156b1c000c44123af87575a70a0e18c",
+      "Bytes": 475
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Render/TypeScriptRuntime.template",
+      "Kind": "File",
+      "SHA256": "88c9797af2875cb2adcc7a97f901edc96e546b8cc56dfcb11735441eb9115f80",
+      "Bytes": 5493
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Resolve.rs",
+      "Kind": "File",
+      "SHA256": "e8c8f22b84dd84cf2656f351426c91d650ccb99239495401120d34833c1033b0",
+      "Bytes": 12854
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Tests.rs",
+      "Kind": "File",
+      "SHA256": "f9495954e36062bb756f6626ecc29b9e7b0039d4dc90ee0686e8fc414b9ace31",
+      "Bytes": 18718
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Validate.rs",
+      "Kind": "File",
+      "SHA256": "388f9ea36df0bb75283b4efce933c668ddc2dae9b6da772768a6206f41ce97bb",
+      "Bytes": 22334
+    },
+    {
+      "Path": "Element/Mountain/Cargo.toml",
+      "Kind": "File",
+      "SHA256": "d08b21ca853bd647d25992580c4d92c54249eb5d03b7319cf896bef5c3304f26",
+      "Bytes": 17809
+    },
+    {
+      "Path": "Element/Rest/Cargo.toml",
+      "Kind": "File",
+      "SHA256": "54e40d40dcabc5c53823b794f0272eaa8d997963fc2902ed9f41fd5aa727571f",
+      "Bytes": 7728
+    }
+  ],
+  "Outputs": [
+    {
+      "Path": "Element/Common/TypeScript/Generated/FeatureCore/Runtime.ts",
+      "Kind": "File",
+      "SHA256": "1e2c7687243e4c5310f100f4656e200f3147f28e5dff2ca7e8d0fb0bcaadfe23",
+      "Bytes": 385553,
+      "Policy": "CheckedIn"
+    },
+    {
+      "Path": "Element/Mountain/Configuration/Generated/FeatureCore/Manifest.rs",
+      "Kind": "File",
+      "SHA256": "645a8d0e9b6e0a458ee5addcf37bbb521bab81903cc85f477ca2f1bbaa62a698",
+      "Bytes": 260567,
+      "Policy": "CheckedIn"
+    },
+    {
+      "Path": "Element/Sky/Source/Generated/FeatureCore/Defines.ts",
+      "Kind": "File",
+      "SHA256": "05532d64f66e630d8a756297f1d6d623f3ed3d193a2dbd950d08a9f0a9ded902",
+      "Bytes": 694,
+      "Policy": "CheckedIn"
+    }
+  ],
+  "Findings": [
+    {
+      "Domain": "Maintain.FeatureCore",
+      "Severity": "Note",
+      "Code": "feature-core-gap",
+      "Message": "20 opt-in feature(s) are compiled only when an explicit `--features`/CargoFeatures opt-in names them; no generated profile selects them: Mountain::Debug, Mountain::PluginFS, Mountain::MistDNS, Mountain::MistWebSocket, Mountain::TauriProfileACL, Mountain::trace, Mountain::cocoon, Mountain::grove, Mountain::Telemetry, Mountain::Test, Rest::TestStage, Rest::Console, Rest::FactScanCacheTest, Maintain::Reactor, Maintain::TestStage, Maintain::Query, Air::MistDNS, Air::appimage, Air::deb, Air::rpm",
+      "Subject": "opt-in-features-unselected"
+    },
+    {
+      "Domain": "Maintain.FeatureCore",
+      "Severity": "Note",
+      "Code": "feature-core-gap",
+      "Message": "74 row(s) use a Rust-native strategy at the host boundary, build/control plane or performance path; 39 rows default to the upstream TypeScript shim",
+      "Subject": "native-strategies"
+    }
+  ],
+  "Invariants": [
+    {
+      "ID": "capabilities-known",
+      "Ok": true,
+      "Detail": "every capability reference resolves to one of 33 declared capabilities and an allowed value"
+    },
+    {
+      "ID": "capabilities-resolved",
+      "Ok": true,
+      "Detail": "every profile resolves all 33 capabilities to an allowed value"
+    },
+    {
+      "ID": "conformance-hooks",
+      "Ok": true,
+      "Detail": "every registry row declares a conformance/test hook and every snapshot carries one hook per enabled feature"
+    },
+    {
+      "ID": "declared-features",
+      "Ok": true,
+      "Detail": "4 owning manifests match the registry feature-for-feature"
+    },
+    {
+      "ID": "graph-complete",
+      "Ok": true,
+      "Detail": "6892 graph rows (223 nodes, 6669 edges) close every feature, capability, profile, gate and projection"
+    },
+    {
+      "ID": "implementations-present",
+      "Ok": true,
+      "Detail": "every feature and capability has non-reactor and reactor implementations and a valid default"
+    },
+    {
+      "ID": "profiles-complete",
+      "Ok": true,
+      "Detail": "96 profiles resolve every registry row; every base has its -reactor variation"
+    },
+    {
+      "ID": "reactor-parity",
+      "Ok": true,
+      "Detail": "reactor profiles select ReactorBackend and reactor slices; base profiles never select a Reactor* feature"
+    },
+    {
+      "ID": "reactor-umbrella",
+      "Ok": true,
+      "Detail": "ReactorBackend composes 45 members; 0 documented slices stay outside until their tests pass"
+    },
+    {
+      "ID": "report-order-complete",
+      "Ok": true,
+      "Detail": "the diagnostics report order names all 70 Mountain features exactly once"
+    },
+    {
+      "ID": "requires-resolve",
+      "Ok": true,
+      "Detail": "every feature requirement names a registered feature"
+    },
+    {
+      "ID": "tier-features-declared",
+      "Ok": true,
+      "Detail": "every tier/flag-derived Cargo feature is registered and keyed by a declared capability"
+    },
+    {
+      "ID": "unique-ids",
+      "Ok": true,
+      "Detail": "82 feature rows have unique (Owner, ID) keys (Cargo names are crate-scoped; duplicates across owners are keyed Owner::ID) and 33 capability rows have unique names"
+    },
+    {
+      "ID": "upstream-shim-default",
+      "Ok": true,
+      "Detail": "upstream TypeScript shim is the default strategy (39 rows); 74 Rust-native rows are host-boundary/build/performance only"
+    }
+  ],
+  "Regen": "cargo run -q -p Maintain -- FeatureCore",
+  "Policy": "CheckedIn",
+  "Metadata": {
+    "Classification": "All 96 profiles are Tauri, Rest or headless builds; Shell=Electron, Workbench=Desktop, Transport=ElectronIPC and Variant=Electron are legacy Electron-compat shim labels on Tauri (Tauri-built Mountain package with Electron-shaped shims); no profile runs Electron",
+    "Counts": {
+      "Profiles": 96,
+      "Features": 82,
+      "Capabilities": 33,
+      "ReactorProfiles": 48,
+      "EnabledFeatures": 3440,
+      "NativeStrategies": 74,
+      "UpstreamShimStrategies": 39
+    },
+    "Digest": "0373cf3dda00f1caa71ebab19ecef3a4940ae89c18abb122c9e711d4f54f3327",
+    "Gaps": [
+      {
+        "ID": "opt-in-features-unselected",
+        "Detail": "20 opt-in feature(s) are compiled only when an explicit `--features`/CargoFeatures opt-in names them; no generated profile selects them: Mountain::Debug, Mountain::PluginFS, Mountain::MistDNS, Mountain::MistWebSocket, Mountain::TauriProfileACL, Mountain::trace, Mountain::cocoon, Mountain::grove, Mountain::Telemetry, Mountain::Test, Rest::TestStage, Rest::Console, Rest::FactScanCacheTest, Maintain::Reactor, Maintain::TestStage, Maintain::Query, Air::MistDNS, Air::appimage, Air::deb, Air::rpm"
+      },
+      {
+        "ID": "native-strategies",
+        "Detail": "74 row(s) use a Rust-native strategy at the host boundary, build/control plane or performance path; 39 rows default to the upstream TypeScript shim"
+      }
+    ],
+    "Ok": true,
+    "OutputSchema": "feature-core/3"
+  }
+}
