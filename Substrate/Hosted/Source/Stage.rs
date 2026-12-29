@@ -121,7 +121,8 @@ pub enum Why_Rebuilt {
 	/// The cache lock was contended or unavailable.
 	Lock_Busy,
 
-	/// The stage has no cache and always runs (gate, check, codegen, manual).
+	/// The stage has no cache and always runs (gate, check, codegen, manual)
+	/// or is a zero-artifact derivation with no verifiable output identity.
 	Always_Run,
 
 	/// The stage ran and its outputs were already current.

@@ -105,7 +105,10 @@
 //!   recorded output rows and their digest can still claim a different output
 //!   set. Callers record the full declared output list (Maintain's
 //!   `Declared_Outputs` keeps missing outputs with an empty digest) so partial
-//!   regeneration never becomes a hit.
+//!   regeneration never becomes a hit. A virtual derivation output identity row
+//!   is not trusted from the marker: `Hosted::Derivation::Verify_Stage_Outputs`
+//!   compares it with the freshly derived output digest, so a rewritten
+//!   identity digest is an `Output_Changed` miss rather than a hit.
 //! - The cache root is shared across worktrees and agents of one checkout
 //!   through `Hosted::Cache::Shared::Root` (main checkout for linked
 //!   worktrees, `LAND_SHARED_CACHE` override); `Maintain Clean Cache` on the

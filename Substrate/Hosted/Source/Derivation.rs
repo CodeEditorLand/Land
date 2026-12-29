@@ -36,7 +36,7 @@
 //!   `Digest_Output::<D>` is their SHA-256 and `Output_Identity_Row::<D>` is
 //!   the virtual `derivation:<Domain>#Output` stage-cache output row. A
 //!   zero-artifact stage records that row so its marker can only hit when the
-//!   freshly derived value matches; `Verify_Outputs::<D>` checks plain-file
+//!   freshly derived value matches; `Verify_Stage_Outputs::<D>` checks plain-file
 //!   rows on disk plus the identity row against the fresh output and only
 //!   accepts the identity row while the domain declares no artifacts.
 //! - `Context::Derive` is the only nested-derivation entry: it carries the
@@ -518,7 +518,7 @@ pub fn Output_Identity_Row<D:Domain>(
 /// `Digest_Output::<D>` and only hits while `D::Artifacts` is empty: an
 /// identity-only marker can never hide a newly declared artifact, and a
 /// foreign or unverifiable identity row never hits.
-pub fn Verify_Outputs<D:Domain>(
+pub fn Verify_Stage_Outputs<D:Domain>(
 	Root:&std::path::Path,
 
 	Input:&D::Input,
