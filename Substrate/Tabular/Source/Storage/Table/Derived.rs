@@ -37,6 +37,8 @@ pub mod MainThreadProtocol;
 
 pub mod Protocol;
 
+pub mod Surface;
+
 pub mod ProvenanceLedger;
 
 pub mod ReactorConformanceCertificate;

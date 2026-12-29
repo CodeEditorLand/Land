@@ -466,7 +466,25 @@ static Protocol_Columns:&[Column::Type] = &[
 	Column::Text("Tile"),
 ];
 
-static Declarations:[Declaration::Type; 16] = [
+static Surface_Columns:&[Column::Type] = &[
+	Column::Text("Args"),
+	Column::Unsigned("GeneratedCount"),
+	Column::Text("GeneratedDigest"),
+	Column::Text("Kind"),
+	Column::Text("Match"),
+	Column::Unsigned("NativeCount"),
+	Column::Text("NativeDigest"),
+	Column::Unsigned("OverrideCount"),
+	Column::Text("OverrideDigest"),
+	Column::Text("Provider"),
+	Column::Text("Result"),
+	Column::Text("RowKind"),
+	Column::Text("State"),
+	Column::Text("Surface"),
+	Column::Text("Tile"),
+];
+
+static Declarations:[Declaration::Type; 17] = [
 	Declaration::Type {
 		Kind:Kind::Enum::DecisionPolicy,
 
@@ -610,6 +628,15 @@ static Declarations:[Declaration::Type; 16] = [
 		Version:1,
 
 		Columns:Protocol_Columns,
+	},
+	Declaration::Type {
+		Kind:Kind::Enum::Surface,
+
+		Producer:"Maintain.Codegen.Surface",
+
+		Version:1,
+
+		Columns:Surface_Columns,
 	},
 ];
 

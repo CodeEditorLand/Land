@@ -183,6 +183,8 @@ fn Kind_Tag(Kind:Kind::Enum) -> u8 {
 		Kind::Enum::GenerationRegistry => 16,
 
 		Kind::Enum::Protocol => 17,
+
+		Kind::Enum::Surface => 18,
 	}
 }
 
@@ -219,6 +221,8 @@ fn Kind_From_Tag(Tag:u8) -> Result<Kind::Enum, String> {
 		16 => Ok(Kind::Enum::GenerationRegistry),
 
 		17 => Ok(Kind::Enum::Protocol),
+
+		18 => Ok(Kind::Enum::Surface),
 
 		Other => Err(format!("derived row: unknown kind tag {Other}")),
 	}

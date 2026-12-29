@@ -313,6 +313,35 @@ The remaining freshness and tooling commands (`Facts --Check`,
 > changes a generated artifact, regenerate it locally, review the diff and
 > commit it; the cleanliness guard fails if a check rewrites the working tree.
 
+### Optional Carnage Acceleration ⚡
+
+Carnage is optional. The root `package.json` Rust scripts keep using `cargo`,
+so contributors and CI need no extra tool. When a `carnage` executable is on
+`PATH`, `Maintain Test` runs `carnage test` and `Maintain Test --Check` runs
+`carnage check`; when it is absent they run `cargo test` and `cargo check`.
+
+With Carnage installed, any Maintain verb can also be launched directly:
+
+**`Terminal`**
+
+```sh
+carnage run -p Maintain -- Format
+carnage run -p Maintain -- Gate
+```
+
+`carnage run` resolves Cargo's target directory (including Land's `Target`
+directory) and the host executable suffix for its warm no-change shortcut, and
+otherwise runs the matching `cargo run` command. Target-selected test scripts
+(`Derive:Self`, `Validate:Self`) stay on `cargo test`: Carnage runs selected
+test targets through full `cargo test` rather than hot patching.
+
+> [!NOTE]
+>
+> Do not run `carnage init` or `carnage ratchet --init` in Land: they write
+> `clippy.toml`, `.cargo/config.toml` and `CARNAGE.md`, which Land owns
+> elsewhere. `carnage ratchet` writes `.carnage/ratchet.txt` unless run with
+> `--check`.
+
 ### Link Convention 🔗
 
 Documentation in this repository links to source files by their full address on
