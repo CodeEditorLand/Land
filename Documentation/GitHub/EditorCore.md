@@ -270,8 +270,10 @@ does not implement.
 
 | File | Role | |
 ---------------------------------------------------------------------------------------
+
 |
 ---------------------------------------------------------------------------------------------------------------------------------
+
 | ------------- | | `Element/Wind/Source/Service/TauriMainProcessService.ts` |
 Barrel for the `IMainProcessService`/`IChannel` bridge; implementation in
 `Element/Wind/Source/Service/TauriMainProcessService/`. | |
