@@ -5,20 +5,23 @@
 //! - Each entry is widened by `Widen<D>` to `(inner, source)` and placed in a
 //!   nested `BTreeMap<inner, BTreeMap<source, value>>`; the source key is the
 //!   inner residue, so distinct sources cannot collide.
-//! - `Some(Pool)` computes and sorts widened pairs in parallel; `None` or wasm
-//!   runs the same sequential algorithm. A duplicate `(inner, source)` pair is
-//!   `InvalidPlan`, never a silent overwrite.
+//! - `Some(Pool)` projects in parallel and processes results in input order;
+//!   `None` or wasm runs the same sequential algorithm. A duplicate `(inner,
+//!   source)` pair is `InvalidPlan`, never a silent overwrite, and an earlier
+//!   duplicate wins over a later projection failure.
 //! - No new executor; `Some(Pool)` uses `Hosted::Execution::Rayon::Install`.
 //!
 //! ## Limits
 //!
-//! - The nested map is built sequentially from the sorted pairs; projection and
-//!   sorting are the parallel phases.
+//! - Projection is parallel; nested-map insertion is sequential in input order
+//!   so duplicate and error selection match the sequential path.
 
 /// Widens entries into a nested map, in parallel when a pool is supplied.
 pub fn Fn<D, V>(
 	Entries:Vec<Entry<D::SourceKey, V>>,
+
 	Plan:&WidenToken<D>,
+
 	Pool:super::Pool<'_>,
 ) -> Result<
 	BTreeMap<D::DestinationKey, BTreeMap<D::SourceKey, V>>,
@@ -50,6 +53,7 @@ where
 
 fn Widen_Sequential<D, V>(
 	Entries:Vec<Entry<D::SourceKey, V>>,
+
 	Plan:&WidenToken<D>,
 ) -> Result<
 	BTreeMap<D::DestinationKey, BTreeMap<D::SourceKey, V>>,
@@ -79,6 +83,7 @@ where
 #[cfg(not(target_family = "wasm"))]
 fn Widen_Parallel<D, V>(
 	Entries:Vec<Entry<D::SourceKey, V>>,
+
 	Plan:&WidenToken<D>,
 ) -> Result<
 	BTreeMap<D::DestinationKey, BTreeMap<D::SourceKey, V>>,
@@ -104,20 +109,12 @@ where
 		})
 		.collect();
 
-	let mut Pairs = Vec::with_capacity(Results.len());
-
-	for Item in Results {
-		Pairs.push(Item?);
-	}
-
-	Pairs.par_sort_by(|Left, Right| {
-		Left.0.cmp(&Right.0).then_with(|| Left.1.cmp(&Right.1))
-	});
-
 	let mut Out:BTreeMap<D::DestinationKey, BTreeMap<D::SourceKey, V>> =
 		BTreeMap::new();
 
-	for (Inner, Source, Value) in Pairs {
+	for Item in Results {
+		let (Inner, Source, Value) = Item?;
+
 		let Nested = Out.entry(Inner).or_default();
 
 		if Nested.insert(Source, Value).is_some() {

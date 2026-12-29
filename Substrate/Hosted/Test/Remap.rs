@@ -11,8 +11,8 @@
 //!   never relies on hash or iteration order.
 //! - Reject, Reduce and LastWinsSequential are explicit; no path silently
 //!   overwrites; canonical balanced-tree float bits are fixed.
-//! - Native-only parallel tests compare `None` (sequential) with pooled runs
-//!   at 1, 2 and 4 workers for identical outputs and error selection.
+//! - Native-only parallel tests compare `None` (sequential) with pooled runs at
+//!   1, 2 and 4 workers for identical outputs and error selection.
 //!
 //! ## Limits
 //!
@@ -55,6 +55,20 @@ impl Combine for JoinText {
 
 	fn Combine(&self, Left:String, Right:String) -> String {
 		Left + Right.as_str()
+	}
+}
+
+struct CountedCombine {
+	Calls:std::cell::Cell<usize>,
+}
+
+impl Combine for CountedCombine {
+	type Value = usize;
+
+	fn Combine(&self, Left:usize, Right:usize) -> usize {
+		self.Calls.set(self.Calls.get() + 1);
+
+		Left + Right
 	}
 }
 
@@ -196,10 +210,7 @@ fn Affine_Modulo_FullRank_And_BitSwizzle() {
 
 	assert_eq!(
 		Rank_Deficient.Structural_Proof(),
-		Err(Refusal::New(
-			RefusalReason::RankDeficient,
-			RepairHint::Widen
-		))
+		Err(Refusal::New(RefusalReason::RankDeficient, RepairHint::Widen))
 	);
 }
 
@@ -551,9 +562,10 @@ fn FoldOrder_SortedKey_And_BalancedTree_Use_Source_Key_Order() {
 
 #[test]
 fn GroupByKey_Reduce_Respects_SortedKey_And_BalancedTree() {
-	let Plan = MapKey::<u32, u32, _>::New(
-		|Key:&u32| -> Result<u32, ProjectError> { Ok(*Key % 2) },
-	);
+	let Plan =
+		MapKey::<u32, u32, _>::New(|Key:&u32| -> Result<u32, ProjectError> {
+			Ok(*Key % 2)
+		});
 
 	let Entries = vec![
 		Entry::New(3u32, "d".to_string()),
@@ -597,9 +609,10 @@ fn GroupByKey_Reduce_Respects_SortedKey_And_BalancedTree() {
 
 #[test]
 fn Scanned_Reports_Deterministic_Minimum_Collision() {
-	let Plan = MapKey::<u32, u32, _>::New(
-		|Key:&u32| -> Result<u32, ProjectError> { Ok(*Key % 2) },
-	);
+	let Plan =
+		MapKey::<u32, u32, _>::New(|Key:&u32| -> Result<u32, ProjectError> {
+			Ok(*Key % 2)
+		});
 
 	let Entries = vec![
 		Entry::New(4u32, ()),
@@ -614,10 +627,7 @@ fn Scanned_Reports_Deterministic_Minimum_Collision() {
 		Err(Error) => Error,
 	};
 
-	assert_eq!(
-		Error,
-		RemapError::Collision(Collision::New(0u32, 2u32, 4u32))
-	);
+	assert_eq!(Error, RemapError::Collision(Collision::New(0u32, 2u32, 4u32)));
 }
 
 #[test]
@@ -714,10 +724,7 @@ fn Layout_And_DenseView_Edge_Cases() {
 	let Overflow = Layout::New(vec![2, 2], vec![usize::MAX, 1], 0)
 		.expect("overflow layout");
 
-	assert_eq!(
-		Overflow.Index(&[1, 1]),
-		Err(ProjectError::ArithmeticOverflow)
-	);
+	assert_eq!(Overflow.Index(&[1, 1]), Err(ProjectError::ArithmeticOverflow));
 
 	assert_eq!(
 		Layout::RowMajor(vec![2, 2]).Permute_Axes(&[0]).err(),
@@ -727,21 +734,14 @@ fn Layout_And_DenseView_Edge_Cases() {
 
 #[test]
 fn Projection_Errors_Propagate_Through_Grouping_And_Entry_Adapters() {
-	let Plan = MapKey::<u32, u32, _>::New(
-		|Key:&u32| -> Result<u32, ProjectError> {
-			if *Key == 9 {
-				Err(ProjectError::InvalidKey)
-			} else {
-				Ok(*Key)
-			}
-		},
-	);
+	let Plan =
+		MapKey::<u32, u32, _>::New(|Key:&u32| -> Result<u32, ProjectError> {
+			if *Key == 9 { Err(ProjectError::InvalidKey) } else { Ok(*Key) }
+		});
 
-	let Error = Hosted::Remap::SortGroup::Fn(
-		vec![Entry::New(9u32, 1usize)],
-		&Plan,
-	)
-	.expect_err("sort error");
+	let Error =
+		Hosted::Remap::SortGroup::Fn(vec![Entry::New(9u32, 1usize)], &Plan)
+			.expect_err("sort error");
 
 	assert_eq!(Error, RemapError::Project(ProjectError::InvalidKey));
 
@@ -979,7 +979,8 @@ fn Parallel_FoldGrouped_Matches_Sequential_Across_Workers() {
 
 #[cfg(not(target_family = "wasm"))]
 #[test]
-fn Parallel_FoldGrouped_Rejects_Duplicate_Destinations_Even_With_Empty_Groups() {
+fn Parallel_FoldGrouped_Rejects_Duplicate_Destinations_Even_With_Empty_Groups()
+{
 	let Empty_Then_Value = vec![
 		Grouped::New(0u32, Vec::<(u32, usize)>::new()),
 		Grouped::New(0u32, vec![(0u32, 1usize)]),
@@ -993,7 +994,10 @@ fn Parallel_FoldGrouped_Rejects_Duplicate_Destinations_Even_With_Empty_Groups() 
 	)
 	.expect_err("duplicate");
 
-	assert_eq!(Sequential, RemapError::InvalidPlan("duplicate destination group"));
+	assert_eq!(
+		Sequential,
+		RemapError::InvalidPlan("duplicate destination group")
+	);
 
 	for Workers in [1usize, 2, 4] {
 		let Pool = Hosted::Execution::Rayon::Build(
@@ -1026,7 +1030,10 @@ fn Parallel_FoldGrouped_Rejects_Duplicate_Destinations_Even_With_Empty_Groups() 
 	)
 	.expect_err("duplicate empty");
 
-	assert_eq!(Sequential, RemapError::InvalidPlan("duplicate destination group"));
+	assert_eq!(
+		Sequential,
+		RemapError::InvalidPlan("duplicate destination group")
+	);
 
 	for Workers in [1usize, 2, 4] {
 		let Pool = Hosted::Execution::Rayon::Build(
@@ -1063,7 +1070,10 @@ fn Parallel_FoldGrouped_Rejects_Duplicate_NonEmpty_Destinations() {
 	)
 	.expect_err("duplicate");
 
-	assert_eq!(Sequential, RemapError::InvalidPlan("duplicate destination group"));
+	assert_eq!(
+		Sequential,
+		RemapError::InvalidPlan("duplicate destination group")
+	);
 
 	for Workers in [1usize, 2, 4] {
 		let Pool = Hosted::Execution::Rayon::Build(
@@ -1293,6 +1303,360 @@ fn Parallel_WidenNested_Matches_Sequential_Across_Workers() {
 		.expect("parallel");
 
 		assert_eq!(Parallel, Sequential);
+	}
+}
+
+#[test]
+fn FoldGrouped_Claims_Duplicate_Destination_Before_Folding() {
+	let Combine = CountedCombine { Calls:std::cell::Cell::new(0) };
+
+	let Groups = vec![
+		Grouped::New(0u32, vec![(0u32, 1usize), (1u32, 2usize)]),
+		Grouped::New(0u32, vec![(2u32, 3usize), (3u32, 4usize)]),
+	];
+
+	let Error = Hosted::Remap::FoldGrouped::Fn(
+		Groups,
+		&Combine,
+		FoldOrder::SourceOrder,
+	)
+	.expect_err("duplicate");
+
+	assert_eq!(Error, RemapError::InvalidPlan("duplicate destination group"));
+
+	assert_eq!(Combine.Calls.get(), 1);
+}
+
+#[cfg(not(target_family = "wasm"))]
+#[test]
+fn Parallel_WidenNested_Duplicate_And_Projection_Error_Parity() {
+	let Plan = Widen::New(MapKey::<u32, u32, _>::New(
+		|Key:&u32| -> Result<u32, ProjectError> {
+			if *Key == 9 { Err(ProjectError::InvalidKey) } else { Ok(*Key) }
+		},
+	));
+
+	let Duplicate_Then_Failure = vec![
+		Entry::New(1u32, 10usize),
+		Entry::New(1u32, 20usize),
+		Entry::New(9u32, 30usize),
+	];
+
+	let Sequential = Hosted::Remap::Parallel::WidenNested::Fn(
+		Duplicate_Then_Failure.clone(),
+		&Plan,
+		None,
+	)
+	.expect_err("duplicate");
+
+	assert_eq!(Sequential, RemapError::InvalidPlan("duplicate widened entry"));
+
+	for Workers in [1usize, 2, 4] {
+		let Pool = Hosted::Execution::Rayon::Build(
+			Workers,
+			Hosted::Execution::Topology::RAYON_STACK_BYTES,
+		)
+		.expect("pool");
+
+		let Parallel = Hosted::Remap::Parallel::WidenNested::Fn(
+			Duplicate_Then_Failure.clone(),
+			&Plan,
+			Some(&Pool),
+		)
+		.expect_err("duplicate");
+
+		assert_eq!(Parallel, Sequential);
+	}
+
+	let Failure_Then_Duplicate = vec![
+		Entry::New(9u32, 10usize),
+		Entry::New(1u32, 20usize),
+		Entry::New(1u32, 30usize),
+	];
+
+	let Sequential = Hosted::Remap::Parallel::WidenNested::Fn(
+		Failure_Then_Duplicate.clone(),
+		&Plan,
+		None,
+	)
+	.expect_err("projection");
+
+	assert_eq!(Sequential, RemapError::Project(ProjectError::InvalidKey));
+
+	for Workers in [1usize, 2, 4] {
+		let Pool = Hosted::Execution::Rayon::Build(
+			Workers,
+			Hosted::Execution::Topology::RAYON_STACK_BYTES,
+		)
+		.expect("pool");
+
+		let Parallel = Hosted::Remap::Parallel::WidenNested::Fn(
+			Failure_Then_Duplicate.clone(),
+			&Plan,
+			Some(&Pool),
+		)
+		.expect_err("projection");
+
+		assert_eq!(Parallel, Sequential);
+	}
+}
+
+#[cfg(not(target_family = "wasm"))]
+#[test]
+fn Parallel_GroupByKey_Projection_Error_Parity() {
+	let Plan =
+		MapKey::<u32, u32, _>::New(|Key:&u32| -> Result<u32, ProjectError> {
+			if *Key == 9 { Err(ProjectError::InvalidKey) } else { Ok(*Key) }
+		});
+
+	let Entries = vec![
+		Entry::New(0u32, 1usize),
+		Entry::New(0u32, 2usize),
+		Entry::New(9u32, 3usize),
+	];
+
+	let Sequential = Hosted::Remap::Parallel::GroupByKey::Fn(
+		Entries.clone(),
+		&Plan,
+		CollisionPolicy::<AddCount>::Reject,
+		None,
+	)
+	.expect_err("projection");
+
+	assert_eq!(Sequential, RemapError::Project(ProjectError::InvalidKey));
+
+	for Workers in [1usize, 2, 4] {
+		let Pool = Hosted::Execution::Rayon::Build(
+			Workers,
+			Hosted::Execution::Topology::RAYON_STACK_BYTES,
+		)
+		.expect("pool");
+
+		let Parallel = Hosted::Remap::Parallel::GroupByKey::Fn(
+			Entries.clone(),
+			&Plan,
+			CollisionPolicy::<AddCount>::Reject,
+			Some(&Pool),
+		)
+		.expect_err("projection");
+
+		assert_eq!(Parallel, Sequential);
+	}
+}
+
+#[cfg(not(target_family = "wasm"))]
+#[test]
+fn Parallel_ScatterDense_Reports_Destination_Out_Of_Bounds() {
+	let Layout = Layout::RowMajor(vec![4]).expect("layout");
+
+	let Entries = vec![Entry::New(9usize, 1usize)];
+
+	let Plan = Verified::<KeepKey<usize>>::Certify(KeepKey::<usize>::New())
+		.expect("verified");
+
+	let Sequential = Hosted::Remap::Parallel::ScatterDense::Verified(
+		&Entries, &Plan, &Layout, None,
+	)
+	.expect_err("bounds");
+
+	assert_eq!(
+		Sequential,
+		RemapError::DestinationOutOfBounds { Destination:9usize, Length:4 }
+	);
+
+	for Workers in [1usize, 2, 4] {
+		let Pool = Hosted::Execution::Rayon::Build(
+			Workers,
+			Hosted::Execution::Topology::RAYON_STACK_BYTES,
+		)
+		.expect("pool");
+
+		let Parallel = Hosted::Remap::Parallel::ScatterDense::Verified(
+			&Entries,
+			&Plan,
+			&Layout,
+			Some(&Pool),
+		)
+		.expect_err("bounds");
+
+		assert_eq!(Parallel, Sequential);
+	}
+}
+
+#[cfg(not(target_family = "wasm"))]
+#[test]
+fn Parallel_ScatterDense_Reports_Allocation_Failure() {
+	let Layout =
+		Layout::New(vec![usize::MAX], vec![1], 0).expect("oversized layout");
+
+	let Entries:Vec<Entry<usize, usize>> = Vec::new();
+
+	let Plan = Verified::<KeepKey<usize>>::Certify(KeepKey::<usize>::New())
+		.expect("verified");
+
+	let Sequential = Hosted::Remap::Parallel::ScatterDense::Verified(
+		&Entries, &Plan, &Layout, None,
+	)
+	.expect_err("allocation");
+
+	assert_eq!(
+		Sequential,
+		RemapError::InvalidPlan("dense destination allocation failed")
+	);
+
+	for Workers in [1usize, 2, 4] {
+		let Pool = Hosted::Execution::Rayon::Build(
+			Workers,
+			Hosted::Execution::Topology::RAYON_STACK_BYTES,
+		)
+		.expect("pool");
+
+		let Parallel = Hosted::Remap::Parallel::ScatterDense::Verified(
+			&Entries,
+			&Plan,
+			&Layout,
+			Some(&Pool),
+		)
+		.expect_err("allocation");
+
+		assert_eq!(Parallel, Sequential);
+	}
+}
+
+#[cfg(not(target_family = "wasm"))]
+#[test]
+fn Parallel_FoldGrouped_Respects_SortedKey_And_BalancedTree() {
+	let Groups = vec![Grouped::New(
+		0u32,
+		vec![
+			(3u32, "d".to_string()),
+			(0u32, "a".to_string()),
+			(1u32, "b".to_string()),
+		],
+	)];
+
+	for Order in [FoldOrder::SortedKey, FoldOrder::BalancedTree] {
+		let Sequential = Hosted::Remap::Parallel::FoldGrouped::Fn(
+			Groups.clone(),
+			&JoinText,
+			Order,
+			None,
+		)
+		.expect("sequential");
+
+		assert_eq!(Sequential.get(&0).map(String::as_str), Some("abd"));
+
+		for Workers in [1usize, 2, 4] {
+			let Pool = Hosted::Execution::Rayon::Build(
+				Workers,
+				Hosted::Execution::Topology::RAYON_STACK_BYTES,
+			)
+			.expect("pool");
+
+			let Parallel = Hosted::Remap::Parallel::FoldGrouped::Fn(
+				Groups.clone(),
+				&JoinText,
+				Order,
+				Some(&Pool),
+			)
+			.expect("parallel");
+
+			assert_eq!(Parallel, Sequential);
+		}
+	}
+}
+
+#[cfg(not(target_family = "wasm"))]
+#[test]
+fn Parallel_GroupByKey_Respects_SortedKey_And_BalancedTree() {
+	let Plan =
+		MapKey::<u32, u32, _>::New(|Key:&u32| -> Result<u32, ProjectError> {
+			Ok(*Key % 2)
+		});
+
+	let Entries = vec![
+		Entry::New(3u32, "d".to_string()),
+		Entry::New(0u32, "a".to_string()),
+		Entry::New(1u32, "b".to_string()),
+		Entry::New(2u32, "c".to_string()),
+		Entry::New(5u32, "f".to_string()),
+		Entry::New(4u32, "e".to_string()),
+	];
+
+	for Order in [FoldOrder::SortedKey, FoldOrder::BalancedTree] {
+		let Sequential = Hosted::Remap::Parallel::GroupByKey::Fn(
+			Entries.clone(),
+			&Plan,
+			CollisionPolicy::<JoinText>::Reduce { Combine:JoinText, Order },
+			None,
+		)
+		.expect("sequential");
+
+		assert_eq!(Sequential.get(&0).map(String::as_str), Some("ace"));
+
+		assert_eq!(Sequential.get(&1).map(String::as_str), Some("bdf"));
+
+		for Workers in [1usize, 2, 4] {
+			let Pool = Hosted::Execution::Rayon::Build(
+				Workers,
+				Hosted::Execution::Topology::RAYON_STACK_BYTES,
+			)
+			.expect("pool");
+
+			let Parallel = Hosted::Remap::Parallel::GroupByKey::Fn(
+				Entries.clone(),
+				&Plan,
+				CollisionPolicy::<JoinText>::Reduce { Combine:JoinText, Order },
+				Some(&Pool),
+			)
+			.expect("parallel");
+
+			assert_eq!(Parallel, Sequential);
+		}
+	}
+}
+
+#[cfg(not(target_family = "wasm"))]
+#[test]
+fn Parallel_FoldCanonical_Left_Folds_With_Pool_Stay_Sequential() {
+	let Values = vec!["d".to_string(), "a".to_string(), "b".to_string()];
+
+	let Sequential = Hosted::Remap::Parallel::FoldCanonical::Fn(
+		Values.clone(),
+		&JoinText,
+		FoldOrder::SourceOrder,
+		None,
+	)
+	.expect("sequential");
+
+	assert_eq!(Sequential, "dab");
+
+	for Workers in [1usize, 2, 4] {
+		let Pool = Hosted::Execution::Rayon::Build(
+			Workers,
+			Hosted::Execution::Topology::RAYON_STACK_BYTES,
+		)
+		.expect("pool");
+
+		let Source = Hosted::Remap::Parallel::FoldCanonical::Fn(
+			Values.clone(),
+			&JoinText,
+			FoldOrder::SourceOrder,
+			Some(&Pool),
+		)
+		.expect("source");
+
+		assert_eq!(Source, Sequential);
+
+		let Sorted = Hosted::Remap::Parallel::FoldCanonical::Fn(
+			Values.clone(),
+			&JoinText,
+			FoldOrder::SortedKey,
+			Some(&Pool),
+		)
+		.expect("sorted");
+
+		assert_eq!(Sorted, "dab");
 	}
 }
 

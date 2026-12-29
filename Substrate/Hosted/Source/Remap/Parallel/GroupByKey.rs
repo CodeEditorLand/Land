@@ -20,8 +20,11 @@
 /// Applies a collision policy with parallel projection and sorting.
 pub fn Fn<R, V, C>(
 	Entries:Vec<Entry<R::SourceKey, V>>,
+
 	Plan:&R,
+
 	Policy:CollisionPolicy<C>,
+
 	Pool:super::Pool<'_>,
 ) -> Result<
 	BTreeMap<R::DestinationKey, V>,
@@ -61,7 +64,9 @@ where
 #[cfg(not(target_family = "wasm"))]
 fn GroupByKey_Parallel<R, V, C>(
 	Entries:Vec<Entry<R::SourceKey, V>>,
+
 	Plan:&R,
+
 	Policy:CollisionPolicy<C>,
 ) -> Result<
 	BTreeMap<R::DestinationKey, V>,

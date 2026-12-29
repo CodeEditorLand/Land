@@ -17,8 +17,11 @@
 /// Folds values, parallelizing only the canonical balanced tree.
 pub fn Fn<V, C>(
 	Values:Vec<V>,
+
 	Combine:&C,
+
 	Order:FoldOrder,
+
 	Pool:super::Pool<'_>,
 ) -> Option<V>
 where

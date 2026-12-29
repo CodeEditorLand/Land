@@ -112,7 +112,9 @@
 //!   `Error`, `Read`, `Rows`, `Match`, `Field`, `Exact`, `Fields`).
 //! - `Remap` owns the reusable keyed remap and reindex algebra: key and entry
 //!   descriptors, checked layouts and dense views, structural witnesses and
-//!   tokens, and deterministic collision policy, grouping and folds.
+//!   tokens, deterministic collision policy, grouping and folds, and the
+//!   `Remap::Parallel` entry points over `Hosted::Execution::Rayon` with a
+//!   `None`/wasm sequential fallback.
 //! - `Code` owns Rust source rendering and const reading (`quote` + `syn`;
 //!   leaves `Render`, `Pretty`, `Ident`, `EnvKey`, `EnvKeys`, `Const`,
 //!   `Parse`).

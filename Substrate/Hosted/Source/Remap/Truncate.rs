@@ -35,7 +35,8 @@ pub struct Truncate<D, C> {
 
 impl<D, C> Truncate<D, C>
 where
-	C: Combine, {
+	C: Combine,
+{
 	/// Builds a truncation that must reduce collisions.
 	pub fn New(Inner:D, Combine:C, Order:FoldOrder) -> Self {
 		Self { Inner, Combine, Order }
@@ -64,6 +65,7 @@ where
 
 	fn Project(
 		&self,
+
 		Source:&Self::SourceKey,
 	) -> Result<Self::DestinationKey, ProjectError> {
 		self.Inner.Project(Source)

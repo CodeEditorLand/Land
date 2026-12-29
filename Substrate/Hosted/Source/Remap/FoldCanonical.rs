@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - Empty input returns `None`.
-//! - `SourceOrder` and `SortedKey` both fold left in the supplied order:
-//!   values carry no keys here, so `SortedKey` cannot sort.
+//! - `SourceOrder` and `SortedKey` both fold left in the supplied order: values
+//!   carry no keys here, so `SortedKey` cannot sort.
 //! - `BalancedTree` uses `ReduceTree::Fn` over the supplied order with the
 //!   fixed canonical split; it does not sort either.
 //! - Callers that need source-key order use `FoldGrouped`, which sorts grouped

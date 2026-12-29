@@ -17,7 +17,9 @@
 /// Scatters verified injective entries into a sparse destination map.
 pub fn Verified<R, V>(
 	Entries:&[Entry<R::SourceKey, V>],
+
 	Plan:&VerifiedToken<R>,
+
 	Pool:super::Pool<'_>,
 ) -> Result<
 	BTreeMap<R::DestinationKey, V>,

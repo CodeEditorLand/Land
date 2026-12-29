@@ -26,7 +26,9 @@ impl ContiguousModulo {
 	/// Builds a bounded modulo descriptor.
 	pub fn New(
 		Modulus:u64,
+
 		Lower:u64,
+
 		Upper:u64,
 	) -> Result<Self, ProjectError> {
 		if Modulus == 0 || Lower > Upper || Upper - Lower >= Modulus {

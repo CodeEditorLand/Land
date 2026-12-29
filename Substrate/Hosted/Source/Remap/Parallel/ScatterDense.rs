@@ -10,6 +10,8 @@
 //!   unique source index, never a payload; the join establishes happens-before
 //!   for the gather. A collision flag is defense in depth.
 //! - Holes in the dense destination are `None`.
+//! - Dense winner/output reservations are fallible: an oversized layout returns
+//!   `InvalidPlan("dense destination allocation failed")` instead of panicking.
 //! - `None` or wasm runs the same algorithm sequentially; `Some(Pool)` uses
 //!   `Hosted::Execution::Rayon::Install`.
 //!
@@ -21,8 +23,11 @@
 /// Scatters entries through a structurally verified dense descriptor.
 pub fn Verified<R, V>(
 	Entries:&[Entry<R::SourceKey, V>],
+
 	Plan:&VerifiedToken<R>,
+
 	Layout:&Layout,
+
 	Pool:super::Pool<'_>,
 ) -> Result<Vec<Option<V>>, RemapError<R::SourceKey, R::DestinationKey>>
 where
@@ -35,7 +40,9 @@ where
 /// Scatters entries through a runtime-scanned dense descriptor.
 pub fn Scanned<'a, R, V>(
 	Scan:&ScannedToken<'a, R, V>,
+
 	Layout:&Layout,
+
 	Pool:super::Pool<'_>,
 ) -> Result<Vec<Option<V>>, RemapError<R::SourceKey, R::DestinationKey>>
 where
@@ -47,8 +54,11 @@ where
 
 fn Scatter<'a, R, V>(
 	Entries:&'a [Entry<R::SourceKey, V>],
+
 	Plan:&R,
+
 	Layout:&Layout,
+
 	Pool:super::Pool<'_>,
 ) -> Result<Vec<Option<V>>, RemapError<R::SourceKey, R::DestinationKey>>
 where
@@ -76,7 +86,9 @@ where
 
 fn Scatter_Sequential<R, V>(
 	Entries:&[Entry<R::SourceKey, V>],
+
 	Plan:&R,
+
 	Layout:&Layout,
 ) -> Result<Vec<Option<V>>, RemapError<R::SourceKey, R::DestinationKey>>
 where
@@ -107,7 +119,13 @@ where
 		Slots.push(Slot);
 	}
 
-	let mut Winners:Vec<usize> = vec![usize::MAX; Length];
+	let mut Winners:Vec<usize> = Vec::new();
+
+	Winners.try_reserve_exact(Length).map_err(|_| {
+		RemapError::InvalidPlan("dense destination allocation failed")
+	})?;
+
+	Winners.resize(Length, usize::MAX);
 
 	for (Index, Slot) in Slots.iter().enumerate() {
 		if Winners[*Slot] != usize::MAX {
@@ -117,7 +135,11 @@ where
 		Winners[*Slot] = Index;
 	}
 
-	let mut Out:Vec<Option<V>> = Vec::with_capacity(Length);
+	let mut Out:Vec<Option<V>> = Vec::new();
+
+	Out.try_reserve_exact(Length).map_err(|_| {
+		RemapError::InvalidPlan("dense destination allocation failed")
+	})?;
 
 	for Winner in Winners {
 		if Winner == usize::MAX {
@@ -133,7 +155,9 @@ where
 #[cfg(not(target_family = "wasm"))]
 fn Scatter_Parallel<R, V>(
 	Entries:&[Entry<R::SourceKey, V>],
+
 	Plan:&R,
+
 	Layout:&Layout,
 ) -> Result<Vec<Option<V>>, RemapError<R::SourceKey, R::DestinationKey>>
 where
@@ -171,8 +195,15 @@ where
 		Slots.push(Item?);
 	}
 
-	let Winners:Vec<AtomicUsize> =
-		(0..Length).map(|_| AtomicUsize::new(usize::MAX)).collect();
+	let mut Winners:Vec<AtomicUsize> = Vec::new();
+
+	Winners.try_reserve_exact(Length).map_err(|_| {
+		RemapError::InvalidPlan("dense destination allocation failed")
+	})?;
+
+	for _ in 0..Length {
+		Winners.push(AtomicUsize::new(usize::MAX));
+	}
 
 	let Collision = AtomicBool::new(false);
 
@@ -194,18 +225,21 @@ where
 		return Err(RemapError::InvalidPlan("dense scatter collision"));
 	}
 
-	let Out:Vec<Option<V>> = Winners
-		.par_iter()
-		.map(|Winner| {
-			let Index = Winner.load(Ordering::Relaxed);
+	let mut Out:Vec<Option<V>> = Vec::new();
 
-			if Index == usize::MAX {
-				None
-			} else {
-				Some(Entries[Index].Value.clone())
-			}
-		})
-		.collect();
+	Out.try_reserve_exact(Length).map_err(|_| {
+		RemapError::InvalidPlan("dense destination allocation failed")
+	})?;
+
+	Out.resize(Length, None);
+
+	Out.par_iter_mut().zip(Winners.par_iter()).for_each(|(Slot, Winner)| {
+		let Index = Winner.load(Ordering::Relaxed);
+
+		if Index != usize::MAX {
+			*Slot = Some(Entries[Index].Value.clone());
+		}
+	});
 
 	Ok(Out)
 }

@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - Each non-empty group is folded by the core `FoldGrouped` for one group;
-//!   an empty group contributes `(destination, None)`. Groups are processed
-//!   in parallel and merged in group order through one destination tracker.
+//! - Each non-empty group is folded by the core `FoldGrouped` for one group; an
+//!   empty group contributes `(destination, None)`. Groups are processed in
+//!   parallel and merged in group order through one destination tracker.
 //! - Every destination group, including an empty group, is tracked exactly
 //!   once; a duplicate destination group is `InvalidPlan`, never a silent
 //!   overwrite.
@@ -18,8 +18,11 @@
 /// Folds groups in parallel and merges the deterministic results.
 pub fn Fn<S, D, V, C>(
 	Groups:Vec<Grouped<S, D, V>>,
+
 	Combine:&C,
+
 	Order:FoldOrder,
+
 	Pool:super::Pool<'_>,
 ) -> Result<BTreeMap<D, V>, RemapError<S, D>>
 where
@@ -49,7 +52,9 @@ where
 #[cfg(not(target_family = "wasm"))]
 fn FoldGrouped_Parallel<S, D, V, C>(
 	Groups:Vec<Grouped<S, D, V>>,
+
 	Combine:&C,
+
 	Order:FoldOrder,
 ) -> Result<BTreeMap<D, V>, RemapError<S, D>>
 where
@@ -94,7 +99,9 @@ where
 #[cfg(not(target_family = "wasm"))]
 fn Fold_Group<S, D, V, C>(
 	Group:Grouped<S, D, V>,
+
 	Combine:&C,
+
 	Order:FoldOrder,
 ) -> Result<Option<(D, Option<V>)>, RemapError<S, D>>
 where
@@ -113,9 +120,7 @@ where
 		.map(|(Destination, Value)| (Destination, Some(Value))))
 }
 
-use std::collections::BTreeMap;
-
-use std::collections::btree_map::Entry;
+use std::collections::{BTreeMap, btree_map::Entry};
 
 #[cfg(not(target_family = "wasm"))]
 use rayon::prelude::*;

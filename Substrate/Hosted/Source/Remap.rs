@@ -24,7 +24,8 @@
 //!
 //! - Core files contain no rayon, thread pool, executor or unsafe code.
 //!   `Parallel` is the native-gated rayon layer with a `None`/wasm sequential
-//!   fallback; the crate root's `#![forbid(unsafe_code)]` covers both.
+//!   fallback; Remap's own `#![forbid(unsafe_code)]` covers Remap and its
+//!   Parallel child.
 //! - No boundary error codes; callers convert `RemapError` through
 //!   `Hosted::ErrorTaxonomy` or `Hosted::Diagnostic` at a wire boundary.
 //! - No high-level dispatcher or owned view adapter in this slice; those remain

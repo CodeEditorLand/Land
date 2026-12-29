@@ -25,6 +25,7 @@ impl<const N: usize> FullRankAffine<N> {
 	/// Builds `A * k + b` when `A` has full column rank.
 	pub fn New(
 		Matrix:[[i64; N]; N],
+
 		Offset:[i64; N],
 	) -> Result<Self, ProjectError> {
 		if N == 0 {

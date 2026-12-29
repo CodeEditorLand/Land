@@ -85,10 +85,7 @@ impl StructuralInjectivity for BitSwizzle {
 		if Rank(&self.Masks, self.Width as usize) == self.Width as usize {
 			Ok(StructuralProof::BitSwizzle)
 		} else {
-			Err(Refusal::New(
-				RefusalReason::RankDeficient,
-				RepairHint::Widen,
-			))
+			Err(Refusal::New(RefusalReason::RankDeficient, RepairHint::Widen))
 		}
 	}
 }
