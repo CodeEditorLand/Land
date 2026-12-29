@@ -48,6 +48,10 @@
 //! - `CollectRemovesOrphanObjectsAndRespectsLeases`: a leased entry refuses
 //!   eviction and keeps its object referenced through `Collect`; after the
 //!   lease drops, over-cap collection evicts the entry and its orphan object.
+//! - `SweepObjectsRemovesOnlyOldUnreferencedCanonicalAndTempFiles`:
+//!   `Sweep_Objects` keeps referenced and young objects, removes old
+//!   unreferenced objects and stale atomic-write temp files, and leaves
+//!   non-canonical names untouched.
 //! - `MUST` use temporary directories only; tests serialize environment
 //!   mutation through one guard and restore every value.
 
@@ -1149,6 +1153,85 @@ fn CollectRemovesOrphanObjectsAndRespectsLeases() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
+#[test]
+fn SweepObjectsRemovesOnlyOldUnreferencedCanonicalAndTempFiles() {
+	let _Serial = Serial_Guard();
+
+	let Root = Temporary("sweep-objects");
+
+	let Manager = Manager_Of(&Root);
+
+	let Objects = Manager.Root().join(Objects_Directory);
+
+	std::fs::create_dir_all(&Objects).expect("objects directory");
+
+	let Referenced_Bytes = b"referenced";
+
+	let Referenced = Hosted::Digest::Bytes::Fn(Referenced_Bytes);
+
+	let Orphan_Bytes = b"orphan";
+
+	let Orphan = Hosted::Digest::Bytes::Fn(Orphan_Bytes);
+
+	let Young_Bytes = b"young";
+
+	let Young = Hosted::Digest::Bytes::Fn(Young_Bytes);
+
+	assert!(Store_Object(&Manager, &Referenced, Referenced_Bytes));
+
+	assert!(Store_Object(&Manager, &Orphan, Orphan_Bytes));
+
+	assert!(Store_Object(&Manager, &Young, Young_Bytes));
+
+	let Old = std::time::SystemTime::now() - Duration::from_secs(600);
+
+	std::fs::OpenOptions::new()
+		.write(true)
+		.open(Objects.join(&Orphan))
+		.expect("open orphan")
+		.set_modified(Old)
+		.expect("age orphan");
+
+	let Stale_Temp = Objects.join(".stale.123.456.tmp");
+
+	std::fs::write(&Stale_Temp, b"stale").expect("write stale temp");
+
+	std::fs::OpenOptions::new()
+		.write(true)
+		.open(&Stale_Temp)
+		.expect("open stale temp")
+		.set_modified(Old)
+		.expect("age stale temp");
+
+	let Non_Canonical = Objects.join("not-a-digest");
+
+	std::fs::write(&Non_Canonical, b"other").expect("write non-canonical");
+
+	let mut Referenced_Set = std::collections::BTreeSet::new();
+
+	Referenced_Set.insert(Referenced.clone());
+
+	let Removed = Sweep_Objects(
+		&Manager,
+		&Referenced_Set,
+		Duration::from_secs(300),
+	);
+
+	assert_eq!(2, Removed);
+
+	assert!(Objects.join(&Referenced).is_file());
+
+	assert!(Objects.join(&Young).is_file());
+
+	assert!(!Objects.join(&Orphan).exists());
+
+	assert!(!Stale_Temp.exists());
+
+	assert!(Non_Canonical.is_file());
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
 struct Environment_Restore {
 	Name:&'static str,
 
@@ -1195,6 +1278,7 @@ use Hosted::Stage::Cache::{
 	Probe_Restore,
 	Read_Object,
 	Record,
+	Sweep_Objects,
 	Store_Object,
 };
 use Hosted::Stage::{Cache_Status, Why_Rebuilt};

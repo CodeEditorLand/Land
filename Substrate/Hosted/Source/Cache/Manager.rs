@@ -138,15 +138,15 @@ struct Inner {
 
 impl Drop for Inner {
 	fn drop(&mut self) {
-		if let Retention::Session(Id) = &self.Policy.Retention {
-			let _ = std::fs::remove_file(Self::Session_Marker(&self.Root, Id));
+		if let Retention::Session(ID) = &self.Policy.Retention {
+			let _ = std::fs::remove_file(Self::Session_Marker(&self.Root, ID));
 		}
 	}
 }
 
 impl Inner {
-	fn Session_Marker(Root:&Path, Id:&str) -> PathBuf {
-		Root.join(Session_Directory).join(format!("{Id}.session"))
+	fn Session_Marker(Root:&Path, ID:&str) -> PathBuf {
+		Root.join(Session_Directory).join(format!("{ID}.session"))
 	}
 }
 
@@ -170,8 +170,8 @@ impl Manager {
 	pub fn New(Root:impl Into<PathBuf>, Policy:Policy) -> Manager {
 		let Root = Root.into();
 
-		if let Retention::Session(Id) = &Policy.Retention {
-			let Marker = Inner::Session_Marker(&Root, Id);
+		if let Retention::Session(ID) = &Policy.Retention {
+			let Marker = Inner::Session_Marker(&Root, ID);
 
 			if let Some(Parent) = Marker.parent() {
 				if let Err(Why) = std::fs::create_dir_all(Parent) {
@@ -229,7 +229,7 @@ impl Manager {
 		let Session = match &self.Inner.Policy.Retention {
 			Retention::Persistent => None,
 
-			Retention::Session(Id) => Some(Id.clone()),
+			Retention::Session(ID) => Some(ID.clone()),
 		};
 
 		let Entry = Envelope::New(Key, Session, Payload, Updated_Millis);
@@ -519,10 +519,10 @@ impl Manager {
 
 	/// Close the owning session (when any), then collect.
 	pub fn Close_Session(&self) -> Snapshot {
-		if let Retention::Session(Id) = &self.Inner.Policy.Retention {
+		if let Retention::Session(ID) = &self.Inner.Policy.Retention {
 			let _ = std::fs::remove_file(Inner::Session_Marker(
 				&self.Inner.Root,
-				Id,
+				ID,
 			));
 		}
 
@@ -571,9 +571,9 @@ impl Manager {
 		match Session {
 			None => false,
 
-			Some(Id) => {
-				!Valid_Identifier(Id)
-					|| !Inner::Session_Marker(&self.Inner.Root, Id).is_file()
+			Some(ID) => {
+				!Valid_Identifier(ID)
+					|| !Inner::Session_Marker(&self.Inner.Root, ID).is_file()
 			},
 		}
 	}

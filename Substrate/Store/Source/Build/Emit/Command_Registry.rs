@@ -1,7 +1,8 @@
 //! # LibraryStore::Build::Emit::Command_Registry
 
 /// The command registry as generated Rust: `DIGEST`, `COUNT`, `ALL`, `Known`,
-/// `ID::*`.
+/// `ID::*`, with `ALL` and the `ID::*` constants decoded from one shared id
+/// pool and side/row index columns.
 pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 	let mut IDs:Vec<(String, String)> = Rows
 		.iter()
@@ -117,7 +118,7 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 
 	Out.push_str(&format!("pub const COUNT:usize = {Count}usize;\n\n"));
 
-	Out.push_str("const STRINGS:&[&'static str] = &[\n");
+	Out.push_str("/// Shared command id string pool.\nconst STRINGS:&[&'static str] = &[\n");
 
 	for Value in &Pool {
 		Out.push_str(&format!("\t{:?},\n", Value));
@@ -125,7 +126,7 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 
 	Out.push_str("];\n\n");
 
-	Out.push_str("const SIDES:&[&'static str] = &[\n");
+	Out.push_str("/// Shared command side string pool.\nconst SIDES:&[&'static str] = &[\n");
 
 	for Value in &Sides {
 		Out.push_str(&format!("\t{:?},\n", Value));
@@ -133,7 +134,7 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 
 	Out.push_str("];\n\n");
 
-	Out.push_str("const ID_INDEX:&[u16] = &[\n");
+	Out.push_str("/// Row index into the command id pool.\nconst ID_INDEX:&[u16] = &[\n");
 
 	for Chunk in Id_Index.chunks(16) {
 		let Line:Vec<String> = Chunk.iter().map(|Each| Each.to_string()).collect();
@@ -143,7 +144,7 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 
 	Out.push_str("];\n\n");
 
-	Out.push_str("const SIDE_INDEX:&[u8] = &[\n");
+	Out.push_str("/// Row index into the command side pool.\nconst SIDE_INDEX:&[u8] = &[\n");
 
 	for Chunk in Side_Index.chunks(16) {
 		let Line:Vec<String> = Chunk.iter().map(|Each| Each.to_string()).collect();

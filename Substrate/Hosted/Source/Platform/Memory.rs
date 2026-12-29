@@ -71,9 +71,9 @@ fn Windows_Available_Bytes() -> Option<u64> {
 
 	// SAFETY: Status is a live writable MEMORYSTATUSEX-sized buffer whose
 	// Length field names its size.
-	let Ok = unsafe { GlobalMemoryStatusEx(&mut Status) };
+	let Succeeded = unsafe { GlobalMemoryStatusEx(&mut Status) };
 
-	(Ok != 0 && Status.Available_Physical > 0)
+	(Succeeded != 0 && Status.Available_Physical > 0)
 		.then_some(Status.Available_Physical)
 }
 

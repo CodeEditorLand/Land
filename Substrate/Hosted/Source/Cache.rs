@@ -33,7 +33,7 @@
 //! - `Key::Key::Of(Namespace, Name, Producer_Digest, Source_Digest)` builds a
 //!   validated namespaced key whose slot hashes namespace and name while the
 //!   envelope records both digests. `Policy::Struct` carries `Limits`,
-//!   `Retention` (`Persistent` or `Session(Id)`) and `Lease_Ttl`.
+//!   `Retention` (`Persistent` or `Session(ID)`) and `Lease_Ttl`.
 //! - `Entry::Entry`: `land.cache-entry/1` envelope (`Schema`, identity,
 //!   `Session`, `Updated` milliseconds, typed `Payload`).
 //! - `Lease::{Acquire, Active, Sweep, Count}`: advisory per-slot lease files.

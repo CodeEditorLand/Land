@@ -2219,8 +2219,8 @@ export function SerializeError(Value: unknown, FallbackCode: ErrorCode = Unknown
 			if (Rendered === undefined) {
 				const Values = TemplateValues(Record);
 				if (Legacy === "NotFound") {
-					const Id = StringField(Record, "id");
-					Rendered = Id !== undefined ? `Resource not found: ${Id}` : RenderErrorMessage(Descriptor, Values);
+					const ID = StringField(Record, "id");
+					Rendered = ID !== undefined ? `Resource not found: ${ID}` : RenderErrorMessage(Descriptor, Values);
 				} else if (Legacy === "Timeout") {
 					const Milliseconds = ReadField(Record, "ms");
 					Rendered = typeof Milliseconds === "number" ? `Operation timed out after ${Milliseconds} ms` : RenderErrorMessage(Descriptor, Values);

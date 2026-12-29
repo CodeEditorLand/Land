@@ -72,9 +72,10 @@ pub mod Terminal_Header_Text;
 /// - `$Name(Rows)` renders the fully expanded Rust (`TABLE`, `DIGEST`, `COUNT`,
 ///   `ALL`, `Walk` and the lookup) - what the build writes into `Target` and
 ///   folds back to verify.
-/// - `$Template(Rows)` renders the unexpanded store+walker: a `Table!`
-///   invocation holding the rows, the digest and the lookup kind - what the
-///   build writes into `Generated/` beside the `include!` sites.
+/// - `$Template(Rows)` renders the unexpanded store+walker: packed string and
+///   column declarations plus a const `Build_All` builder and a `Table!`
+///   invocation holding `Rows = Build_All()`, the digest and the lookup kind -
+///   what the build writes into `Generated/` beside the `include!` sites.
 macro_rules! Registry {
 
 	(
@@ -357,7 +358,7 @@ macro_rules! Registry {
 				}
 
 				if !Pool.is_empty() {
-					Text.push_str("const STRINGS:&[&'static str] = &[\n");
+					Text.push_str("/// Shared string pool for the packed string columns.\nconst STRINGS:&[&'static str] = &[\n");
 
 					for Value in &Pool {
 						Text.push_str(&format!("\t{Value},\n"));
@@ -367,7 +368,7 @@ macro_rules! Registry {
 				}
 
 				for (Name, Type, Values) in &Encoded {
-					Text.push_str(&format!("const {Name}:{Type} = &[\n"));
+					Text.push_str(&format!("/// Packed column {Name} in row order.\nconst {Name}:{Type} = &[\n"));
 
 					for Chunk in Values.chunks(16) {
 						Text.push_str(&format!("\t{},\n", Chunk.join(", ")));

@@ -30,6 +30,15 @@
 //!   declared-input/output/row/certificate drift findings live in `Drift`
 //!   (`Hosted::Derivation::Drift`), the one freshness verifier shared by the
 //!   machine, generators and gates.
+//! - `Output_Identity` / `Digest_Output` / `Output_Identity_Row`: the
+//!   verifiable identity of one typed derivation output for stage caching. A
+//!   domain's optional `Output_Identity` bytes default to its `Encode` codec;
+//!   `Digest_Output::<D>` is their SHA-256 and `Output_Identity_Row::<D>` is
+//!   the virtual `derivation:<Domain>#Output` stage-cache output row. A
+//!   zero-artifact stage records that row so its marker can only hit when the
+//!   freshly derived value matches; `Verify_Outputs::<D>` checks plain-file
+//!   rows on disk plus the identity row against the fresh output and only
+//!   accepts the identity row while the domain declares no artifacts.
 //! - `Context::Derive` is the only nested-derivation entry: it carries the
 //!   ancestor key path for cycle detection. Domains MUST NOT call
 //!   `Machine::Derive` directly from inside `Domain::Derive`.
@@ -454,10 +463,122 @@ pub trait Domain: Send + Sync + 'static {
 	/// Optional persistent-cache decoding; `None` is a cache miss.
 	fn Decode(_Bytes:&[u8]) -> Option<Self::Output> { None }
 
+	/// Optional verifiable output identity bytes of one typed derivation
+	/// output: a deterministic encoding owned by the domain. `Digest_Output`
+	/// hashes these bytes so a zero-artifact stage cache can record and verify
+	/// the derived value itself; the default reuses the persistent-cache
+	/// `Encode` codec. `None` means the domain exposes no verifiable output
+	/// identity and its zero-artifact stage stays uncached.
+	fn Output_Identity(Output:&Self::Output) -> Option<Vec<u8>> {
+		Self::Encode(Output)
+	}
+
 	/// Optional write-if-changed artifacts projected from the typed output.
 	fn Artifacts(_Input:&Self::Input, _Output:&Self::Output) -> Vec<Artifact> {
 		Vec::new()
 	}
+}
+
+/// SHA-256 content address of one derived typed output through the domain's
+/// `Output_Identity` bytes; `None` when the domain exposes no verifiable
+/// output identity.
+pub fn Digest_Output<D:Domain>(Output:&D::Output) -> Option<String> {
+	D::Output_Identity(Output).map(|Bytes| crate::Digest::Bytes::Fn(&Bytes))
+}
+
+/// Canonical stage-cache output row location of a zero-artifact derivation's
+/// verified output digest: `derivation:<Domain>#Output`.
+pub fn Output_Identity_At(Domain:&str) -> String {
+	format!("derivation:{Domain}#Output")
+}
+
+/// The domain id named by one stage-cache output identity row, if any.
+pub fn Output_Identity_Domain(At:&str) -> Option<&str> {
+	At.strip_prefix("derivation:")?.strip_suffix("#Output")
+}
+
+/// The stage-cache output row recording the verified digest of one
+/// zero-artifact derivation output; `None` when the domain exposes no
+/// verifiable output identity.
+pub fn Output_Identity_Row<D:Domain>(
+	Output:&D::Output,
+) -> Option<crate::Stage::Cache::Output> {
+	Digest_Output::<D>(Output).map(|Digest| crate::Stage::Cache::Output {
+		At:Output_Identity_At(D::ID),
+
+		Digest,
+	})
+}
+
+/// Whether the recorded stage-cache outputs of one derivation are current.
+///
+/// Plain-file rows are verified on disk through
+/// `Hosted::Stage::Cache::Files_Current_At`. A derivation output identity row
+/// (`derivation:<Domain>#Output`) is verified against the freshly derived
+/// `Digest_Output::<D>` and only hits while `D::Artifacts` is empty: an
+/// identity-only marker can never hide a newly declared artifact, and a
+/// foreign or unverifiable identity row never hits.
+pub fn Verify_Outputs<D:Domain>(
+	Root:&std::path::Path,
+
+	Input:&D::Input,
+
+	Output:&D::Output,
+
+	Outputs:&[crate::Stage::Cache::Output],
+) -> crate::Stage::Cache::Output_State {
+	if Outputs.is_empty() {
+		return crate::Stage::Cache::Output_State::Missing;
+	}
+
+	let Identity = Digest_Output::<D>(Output);
+
+	let Has_Identity = Outputs
+		.iter()
+		.any(|Each| Output_Identity_Domain(&Each.At).is_some());
+
+	if Has_Identity && !D::Artifacts(Input, Output).is_empty() {
+		return crate::Stage::Cache::Output_State::Changed;
+	}
+
+	let mut State = crate::Stage::Cache::Output_State::Current;
+
+	let mut Files:Vec<crate::Stage::Cache::Output> = Vec::new();
+
+	for Each in Outputs {
+		match Output_Identity_Domain(&Each.At) {
+			Some(Domain) => {
+				if Domain != D::ID {
+					return crate::Stage::Cache::Output_State::Changed;
+				}
+
+				match &Identity {
+					Some(Digest) if *Digest == Each.Digest => {},
+
+					Some(_) => {
+						State =
+							crate::Stage::Cache::Output_State::Changed;
+					},
+
+					None => {
+						return crate::Stage::Cache::Output_State::Missing;
+					},
+				}
+			},
+
+			None => Files.push(Each.clone()),
+		}
+	}
+
+	if !Files.is_empty() {
+		match crate::Stage::Cache::Files_Current_At(Root, &Files) {
+			crate::Stage::Cache::Output_State::Current => {},
+
+			Other => return Other,
+		}
+	}
+
+	State
 }
 
 /// Raw persistent-cache storage for one record per domain and base key.

@@ -1071,3 +1071,466 @@ fn Incremental_Walk_Files_Is_Deterministic() {
 
 	Scratch::Clean::Fn(&Dir);
 }
+
+struct ZeroIdentityDomain;
+
+impl Domain for ZeroIdentityDomain {
+	type Input = String;
+
+	type Output = String;
+
+	const ID:&'static str = "Test.ZeroIdentity";
+
+	const VERSION:&'static str = "1";
+
+	fn Fingerprint(Input:&Self::Input) -> Result<Fingerprint, Error> {
+		let mut Fp = Fingerprint::New();
+
+		Fp.Text(Self::ID);
+
+		Fp.Text(Self::VERSION);
+
+		Fp.Text(Input);
+
+		Ok(Fp)
+	}
+
+	fn Derive(
+		Input:&Self::Input,
+
+		_Context:&Context<'_>,
+	) -> Result<Self::Output, Error> {
+		Ok(format!("value:{Input}"))
+	}
+
+	fn Encode(Output:&Self::Output) -> Option<Vec<u8>> {
+		Some(Output.as_bytes().to_vec())
+	}
+
+	fn Decode(Bytes:&[u8]) -> Option<Self::Output> {
+		String::from_utf8(Bytes.to_vec()).ok()
+	}
+}
+
+struct OverrideIdentityDomain;
+
+impl Domain for OverrideIdentityDomain {
+	type Input = String;
+
+	type Output = String;
+
+	const ID:&'static str = "Test.OverrideIdentity";
+
+	const VERSION:&'static str = "1";
+
+	fn Fingerprint(Input:&Self::Input) -> Result<Fingerprint, Error> {
+		let mut Fp = Fingerprint::New();
+
+		Fp.Text(Self::ID);
+
+		Fp.Text(Input);
+
+		Ok(Fp)
+	}
+
+	fn Derive(
+		Input:&Self::Input,
+
+		_Context:&Context<'_>,
+	) -> Result<Self::Output, Error> {
+		Ok(Input.clone())
+	}
+
+	fn Output_Identity(Output:&Self::Output) -> Option<Vec<u8>> {
+		Some(format!("override:{Output}").into_bytes())
+	}
+}
+
+struct OpaqueDomain;
+
+impl Domain for OpaqueDomain {
+	type Input = usize;
+
+	type Output = usize;
+
+	const ID:&'static str = "Test.OpaqueZero";
+
+	const VERSION:&'static str = "1";
+
+	fn Fingerprint(Input:&Self::Input) -> Result<Fingerprint, Error> {
+		let mut Fp = Fingerprint::New();
+
+		Fp.Usize(*Input);
+
+		Ok(Fp)
+	}
+
+	fn Derive(
+		Input:&Self::Input,
+
+		_Context:&Context<'_>,
+	) -> Result<Self::Output, Error> {
+		Ok(*Input)
+	}
+}
+
+#[derive(Clone)]
+struct ConditionalInput {
+	Root:PathBuf,
+
+	Emit:bool,
+}
+
+struct ConditionalDomain;
+
+impl Domain for ConditionalDomain {
+	type Input = ConditionalInput;
+
+	type Output = String;
+
+	const ID:&'static str = "Test.ConditionalZero";
+
+	const VERSION:&'static str = "1";
+
+	fn Fingerprint(Input:&Self::Input) -> Result<Fingerprint, Error> {
+		let mut Fp = Fingerprint::New();
+
+		Fp.Text(Self::ID);
+
+		Fp.Bool(Input.Emit);
+
+		Ok(Fp)
+	}
+
+	fn Derive(
+		_Input:&Self::Input,
+
+		_Context:&Context<'_>,
+	) -> Result<Self::Output, Error> {
+		Ok(String::from("conditional"))
+	}
+
+	fn Encode(Output:&Self::Output) -> Option<Vec<u8>> {
+		Some(Output.as_bytes().to_vec())
+	}
+
+	fn Artifacts(Input:&Self::Input, Output:&Self::Output) -> Vec<Artifact> {
+		match Input.Emit {
+			true => vec![Artifact::New(
+				Input.Root.join("conditional.txt"),
+				Output.clone(),
+			)],
+
+			false => Vec::new(),
+		}
+	}
+}
+
+#[test]
+fn Output_Identity_Digests_Encode_Override_And_None() {
+	let Encoded = Hosted::Digest::Bytes::Fn(b"alpha");
+
+	assert_eq!(
+		Hosted::Derivation::Digest_Output::<ZeroIdentityDomain>(
+			&"alpha".to_string()
+		),
+		Some(Encoded.clone())
+	);
+
+	assert_eq!(
+		Hosted::Derivation::Digest_Output::<OverrideIdentityDomain>(
+			&"alpha".to_string()
+		),
+		Some(Hosted::Digest::Bytes::Fn(b"override:alpha"))
+	);
+
+	assert_eq!(Hosted::Derivation::Digest_Output::<OpaqueDomain>(&7), None);
+
+	let At = Hosted::Derivation::Output_Identity_At("Maintain.RestFacts");
+
+	assert_eq!(At, "derivation:Maintain.RestFacts#Output");
+
+	assert_eq!(
+		Hosted::Derivation::Output_Identity_Domain(&At),
+		Some("Maintain.RestFacts")
+	);
+
+	assert_eq!(
+		Hosted::Derivation::Output_Identity_Domain(
+			"Target/Knowledge.redb#DerivedStateAuthority"
+		),
+		None
+	);
+
+	assert_eq!(
+		Hosted::Derivation::Output_Identity_Domain("out/file.txt"),
+		None
+	);
+
+	assert_eq!(
+		Hosted::Derivation::Output_Identity_Row::<OpaqueDomain>(&7),
+		None
+	);
+
+	let Row = Hosted::Derivation::Output_Identity_Row::<ZeroIdentityDomain>(
+		&"alpha".to_string(),
+	)
+	.expect("verifiable row");
+
+	assert_eq!(
+		Row,
+		Hosted::Stage::Cache::Output {
+			At:Hosted::Derivation::Output_Identity_At(ZeroIdentityDomain::ID),
+
+			Digest:Encoded,
+		}
+	);
+}
+
+#[test]
+fn Verify_Outputs_Checks_Identity_Row_And_File_Rows_Against_Fresh_Output() {
+	let Root = Scratch::Dir::Fn("hosted-derivation", "verify-outputs");
+
+	let Alpha = String::from("alpha");
+
+	let Beta = String::from("beta");
+
+	let Row = Hosted::Derivation::Output_Identity_Row::<ZeroIdentityDomain>(&Alpha)
+		.expect("identity row");
+
+	let State = |Output:&String,
+	             Outputs:&[Hosted::Stage::Cache::Output]| {
+		Hosted::Derivation::Verify_Outputs::<ZeroIdentityDomain>(
+			&Root,
+			&Alpha,
+			Output,
+			Outputs,
+		)
+	};
+
+	assert_eq!(
+		State(&Alpha, &[Row.clone()]),
+		Hosted::Stage::Cache::Output_State::Current
+	);
+
+	assert_eq!(
+		State(&Beta, &[Row.clone()]),
+		Hosted::Stage::Cache::Output_State::Changed
+	);
+
+	assert_eq!(State(&Alpha, &[]), Hosted::Stage::Cache::Output_State::Missing);
+
+	let Tampered = Hosted::Stage::Cache::Output {
+		At:Row.At.clone(),
+
+		Digest:Hosted::Digest::Bytes::Fn(b"poisoned"),
+	};
+
+	assert_eq!(
+		State(&Alpha, &[Tampered]),
+		Hosted::Stage::Cache::Output_State::Changed
+	);
+
+	let Foreign = Hosted::Stage::Cache::Output {
+		At:Hosted::Derivation::Output_Identity_At("Test.Other"),
+
+		Digest:Row.Digest.clone(),
+	};
+
+	assert_eq!(
+		State(&Alpha, &[Foreign]),
+		Hosted::Stage::Cache::Output_State::Changed
+	);
+
+	let Opaque = Hosted::Stage::Cache::Output {
+		At:Hosted::Derivation::Output_Identity_At(OpaqueDomain::ID),
+
+		Digest:Hosted::Digest::Bytes::Fn(b"opaque"),
+	};
+
+	assert_eq!(
+		Hosted::Derivation::Verify_Outputs::<OpaqueDomain>(&Root, &7, &7, &[Opaque]),
+		Hosted::Stage::Cache::Output_State::Missing
+	);
+
+	let File = Root.join("conditional.txt");
+
+	std::fs::write(&File, b"conditional").expect("write artifact");
+
+	let File_Row = Hosted::Stage::Cache::Output {
+		At:String::from("conditional.txt"),
+
+		Digest:Hosted::Digest::File::Fn(&File).expect("file digest"),
+	};
+
+	let Input = ConditionalInput { Root:Root.clone(), Emit:true };
+
+	assert_eq!(
+		Hosted::Derivation::Verify_Outputs::<ConditionalDomain>(
+			&Root,
+			&Input,
+			&String::from("conditional"),
+			&[File_Row.clone()],
+		),
+		Hosted::Stage::Cache::Output_State::Current
+	);
+
+	let Identity = Hosted::Derivation::Output_Identity_Row::<ConditionalDomain>(
+		&String::from("conditional"),
+	)
+	.expect("conditional identity");
+
+	assert_eq!(
+		Hosted::Derivation::Verify_Outputs::<ConditionalDomain>(
+			&Root,
+			&Input,
+			&String::from("conditional"),
+			&[Identity],
+		),
+		Hosted::Stage::Cache::Output_State::Changed
+	);
+
+	std::fs::write(&File, b"drifted").expect("drift artifact");
+
+	assert_eq!(
+		Hosted::Derivation::Verify_Outputs::<ConditionalDomain>(
+			&Root,
+			&Input,
+			&String::from("conditional"),
+			&[File_Row],
+		),
+		Hosted::Stage::Cache::Output_State::Changed
+	);
+
+	Scratch::Clean::Fn(&Root);
+}
+
+#[test]
+fn Stage_Cache_Zero_Artifact_Marker_Verifies_Output_Identity_And_Detects_Drift() {
+	let Root = Scratch::Dir::Fn("hosted-derivation", "zero-identity-cache");
+
+	let Input = String::from("alpha");
+
+	let Alpha = String::from("value:alpha");
+
+	let Beta = String::from("value:beta");
+
+	let Row = Hosted::Derivation::Output_Identity_Row::<ZeroIdentityDomain>(&Alpha)
+		.expect("identity row");
+
+	let Identity = Hosted::Stage::Cache::Identity::New(
+		"test-derivation",
+		ZeroIdentityDomain::ID,
+		"Test.ZeroIdentity@1",
+	)
+	.With_Input("input-digest")
+	.With_Configuration("configuration-digest");
+
+	let Manager = Hosted::Stage::Cache::Manager_Of(&Root);
+
+	let Digest = Hosted::Stage::Cache::Digest_Outputs(&[Row.clone()]);
+
+	let Marker = Hosted::Stage::Cache::Marker::New(
+		ZeroIdentityDomain::ID,
+		&Identity,
+		&Digest,
+		vec![Row.clone()],
+	);
+
+	assert!(Hosted::Stage::Cache::Record(&Manager, &Root, &Identity, &Marker));
+
+	let Probe = Hosted::Stage::Cache::Probe(&Manager, &Identity, |Outputs| {
+		Hosted::Derivation::Verify_Outputs::<ZeroIdentityDomain>(
+			&Root, &Input, &Alpha, Outputs,
+		)
+	});
+
+	assert!(Probe.Is_Hit());
+
+	assert_eq!(Probe.Why(), Hosted::Stage::Why_Rebuilt::Current);
+
+	// Drift with the same content address and marker: the freshly derived
+	// output digest differs from the recorded identity row, so the marker
+	// cannot hit.
+	let Drifted = Hosted::Stage::Cache::Probe(&Manager, &Identity, |Outputs| {
+		Hosted::Derivation::Verify_Outputs::<ZeroIdentityDomain>(
+			&Root, &Input, &Beta, Outputs,
+		)
+	});
+
+	assert!(!Drifted.Is_Hit());
+
+	assert_eq!(Drifted.Why(), Hosted::Stage::Why_Rebuilt::Output_Changed);
+
+	// Re-recording the fresh identity heals the marker.
+	let Healed = Hosted::Derivation::Output_Identity_Row::<ZeroIdentityDomain>(&Beta)
+		.expect("healed identity row");
+
+	let Healed_Digest = Hosted::Stage::Cache::Digest_Outputs(&[Healed.clone()]);
+
+	let Healed_Marker = Hosted::Stage::Cache::Marker::New(
+		ZeroIdentityDomain::ID,
+		&Identity,
+		&Healed_Digest,
+		vec![Healed],
+	);
+
+	assert!(Hosted::Stage::Cache::Record(
+		&Manager, &Root, &Identity, &Healed_Marker
+	));
+
+	let Healed_Probe = Hosted::Stage::Cache::Probe(&Manager, &Identity, |Outputs| {
+		Hosted::Derivation::Verify_Outputs::<ZeroIdentityDomain>(
+			&Root, &Input, &Beta, Outputs,
+		)
+	});
+
+	assert!(Healed_Probe.Is_Hit());
+
+	// A poisoned identity row with a self-consistent output digest is still a
+	// miss: the marker consistency check passes, the fresh output digest does
+	// not.
+	let Poisoned = Hosted::Stage::Cache::Output {
+		At:Row.At.clone(),
+
+		Digest:Hosted::Digest::Bytes::Fn(b"poisoned"),
+	};
+
+	let Poisoned_Digest = Hosted::Stage::Cache::Digest_Outputs(&[Poisoned.clone()]);
+
+	let Poisoned_Marker = Hosted::Stage::Cache::Marker::New(
+		ZeroIdentityDomain::ID,
+		&Identity,
+		&Poisoned_Digest,
+		vec![Poisoned],
+	);
+
+	assert!(Hosted::Stage::Cache::Record(
+		&Manager,
+		&Root,
+		&Identity,
+		&Poisoned_Marker
+	));
+
+	let Poisoned_Probe = Hosted::Stage::Cache::Probe(&Manager, &Identity, |Outputs| {
+		Hosted::Derivation::Verify_Outputs::<ZeroIdentityDomain>(
+			&Root, &Input, &Beta, Outputs,
+		)
+	});
+
+	assert!(!Poisoned_Probe.Is_Hit());
+
+	assert_eq!(Poisoned_Probe.Why(), Hosted::Stage::Why_Rebuilt::Output_Changed);
+
+	// An empty output list is still refused.
+	let Empty = Hosted::Stage::Cache::Marker::New(
+		ZeroIdentityDomain::ID,
+		&Identity,
+		&Hosted::Stage::Cache::Digest_Outputs(&[]),
+		Vec::new(),
+	);
+
+	assert!(!Hosted::Stage::Cache::Record(&Manager, &Root, &Identity, &Empty));
+
+	Scratch::Clean::Fn(&Root);
+}

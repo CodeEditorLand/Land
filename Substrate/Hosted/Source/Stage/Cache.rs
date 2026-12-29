@@ -11,8 +11,11 @@
 //!   Configuration_Digest)`. Changing the generator/owner version, any input
 //!   digest or any relevant configuration therefore changes the key identity.
 //! - `Output { At, Digest }`: one declared stage output (repository-relative
-//!   path, absolute path or `Target/Knowledge.redb#<Section>`) and the digest
-//!   recorded when the stage produced it.
+//!   path, absolute path, `Target/Knowledge.redb#<Section>` for derived rows
+//!   or a virtual non-file row such as `Hosted::Derivation`'s
+//!   `derivation:<Domain>#Output` verified digest) and the digest recorded
+//!   when the stage produced it. Rows containing `#` are never object-stored
+//!   or restored; the caller's checker verifies them.
 //! - `Marker`: the typed `land.stage-cache/1` payload stored through
 //!   `Hosted::Cache::Manager`: stage id, full identity fields, output digest
 //!   and the recorded `Output` rows. A marker must record at least one output
@@ -62,6 +65,12 @@
 //! - `Restore(Manager, Root, &[Output]) -> usize`: restore missing or altered
 //!   plain-file outputs from verified content-addressed objects through
 //!   write-if-changed; section (`#`) and directory outputs are left untouched.
+//! - `Sweep_Objects(Manager, Referenced, Grace) -> u64`: remove canonical
+//!   object files under `<manager root>/objects` that no digest in `Referenced`
+//!   names once older than `Grace`, plus stale atomic-write temp files older
+//!   than `Grace`; non-canonical names and referenced objects are untouched.
+//!   Used by `Collect` and by consumers whose manager root stores objects for
+//!   their own typed records (for example Maintain's frontend Sky pages).
 //! - `Probe_Restore(Manager, Root, Identity, Outputs_Current) -> Probe`: `Probe`
 //!   under a slot lease that, on an `Output_Missing`/`Output_Changed` miss with
 //!   a valid matching marker, restores verified objects into `Root` and
@@ -124,8 +133,10 @@ pub const Schema:&str = "land.stage-cache/1";
 /// One recorded stage output and its digest.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Output {
-	/// Output location: a repository-relative or absolute path, or
-	/// `Target/Knowledge.redb#<Section>` for derived rows.
+	/// Output location: a repository-relative or absolute path,
+	/// `Target/Knowledge.redb#<Section>` for derived rows, or a virtual
+	/// non-file row such as `derivation:<Domain>#Output` for a verified
+	/// derivation output digest.
 	pub At:String,
 
 	/// Digest recorded for this output when the stage ran.
@@ -427,6 +438,70 @@ pub fn Read_Object(
 	let Bytes = std::fs::read(&At).ok()?;
 
 	(crate::Digest::Bytes::Fn(&Bytes) == Digest).then_some(Bytes)
+}
+
+/// Remove unreferenced canonical objects and stale atomic-write temp files
+/// below `<manager root>/objects` once they are at least `Grace` old.
+///
+/// `Referenced` names every digest still claimed by a decoded consumer record;
+/// a referenced object is never removed regardless of age. Non-canonical names
+/// are never touched. Returns how many files were removed.
+pub fn Sweep_Objects(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Referenced:&std::collections::BTreeSet<String>,
+
+	Grace:std::time::Duration,
+) -> u64 {
+	let Objects = Manager.Root().join(Objects_Directory);
+
+	let Now = crate::Time::Now_Millis::Fn();
+
+	let Grace_Millis =
+		u64::try_from(Grace.as_millis()).unwrap_or(u64::MAX);
+
+	let mut Removed = 0u64;
+
+	let Ok(Entries) = std::fs::read_dir(&Objects) else {
+		return 0;
+	};
+
+	for Each in Entries.flatten() {
+		let Name = Each.file_name();
+
+		let Some(Digest) = Name.to_str() else {
+			continue;
+		};
+
+		let Stale_Temp = crate::File::WriteAtomicBytes::Is_Temp(Digest);
+
+		if !Stale_Temp && !crate::Digest::Is_Canonical::Fn(Digest) {
+			continue;
+		}
+
+		if !Stale_Temp && Referenced.contains(Digest) {
+			continue;
+		}
+
+		let Ok(Meta) = Each.metadata() else {
+			continue;
+		};
+
+		let Age = Meta
+			.modified()
+			.ok()
+			.map(crate::Time::Unix_Millis::Fn)
+			.map(|Stamp| Now.saturating_sub(Stamp))
+			.unwrap_or(0);
+
+		if Age >= Grace_Millis
+			&& std::fs::remove_file(Each.path()).is_ok()
+		{
+			Removed += 1;
+		}
+	}
+
+	Removed
 }
 
 /// The safe plain-file path of one recorded output below `Root`.
@@ -897,45 +972,7 @@ pub fn Collect(
 
 	let Referenced = Referenced_Digests(&Records);
 
-	let Now = crate::Time::Now_Millis::Fn();
-
-	let Grace =
-		u64::try_from(Limits.Temp_Grace.as_millis()).unwrap_or(u64::MAX);
-
-	if let Ok(Entries) = std::fs::read_dir(&Objects) {
-		for Each in Entries.flatten() {
-			let Name = Each.file_name();
-
-			let Some(Digest) = Name.to_str() else {
-				continue;
-			};
-
-			let Stale_Temp = crate::File::WriteAtomicBytes::Is_Temp(Digest);
-
-			if !Stale_Temp && !crate::Digest::Is_Canonical::Fn(Digest) {
-				continue;
-			}
-
-			if !Stale_Temp && Referenced.contains(Digest) {
-				continue;
-			}
-
-			let Ok(Meta) = Each.metadata() else {
-				continue;
-			};
-
-			let Age = Meta
-				.modified()
-				.ok()
-				.map(crate::Time::Unix_Millis::Fn)
-				.map(|Stamp| Now.saturating_sub(Stamp))
-				.unwrap_or(0);
-
-			if Age >= Grace {
-				let _ = std::fs::remove_file(Each.path());
-			}
-		}
-	}
+	let _ = Sweep_Objects(Manager, &Referenced, Limits.Temp_Grace);
 
 	Manager.Stats()
 }

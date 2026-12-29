@@ -532,7 +532,7 @@ Non-default tier values do not activate `Cargo` features. `Tier*` values are
 runtime `Tier*` environment constants, with compile-time defaults baked by
 `Compositional::Environment::Emit_Tier_Defaults`. The one generated tier mirror
 is `Element/Wind/Source/Utility/Tier.ts`, rendered from the capability table in
-`Element/Maintain/Configuration/Source/Codegen/Output/Tier/Table/Capabilities.rs`.
+`Element/Maintain/Codegen/Source/Output/Tier/Table/Capabilities.rs`.
 
 ---
 
