@@ -46,6 +46,16 @@ packageExtensions:
         dependencies:
             "@microsoft/applicationinsights-common": "3.4.8"
 
+# Astro 7.5.3's non-cacheable JavaScript hooks otherwise run for nearly every
+# module in Sky's Rolldown build. The patch narrows `astro:markdown` and
+# `astro:session-provider` resolveId filters and keeps `astro:vite-plugin-env`
+# out of the client environment, where its transform is a no-op. Upstream
+# source equivalent: packages/astro/src/vite-plugin-markdown/index.ts,
+# packages/astro/src/core/session/vite-plugin.ts and
+# packages/astro/src/env/vite-plugin-import-meta-env.ts.
+patchedDependencies:
+    astro@7.5.3: patches/astro@7.5.3.patch
+
 linkWorkspacePackages: deep
 preferWorkspacePackages: true
 

@@ -12,10 +12,12 @@
 //!   version; `Publish`/`Replace` MUST validate every row against its kind's
 //!   declaration, and `Kind::Schema` MUST render the metadata tag from that
 //!   registry.
-//! - `Read::Fn`, `Read::All::Fn` and `View::Fn` MUST verify the stored schema
-//!   and digest, decode every row back into typed records, and migrate a
-//!   behind-version kind in memory through `Migration`; `View::From_Rows`
-//!   builds the same BTreeMap index purely in memory.
+//! - `Read::Snapshot::Fn` MUST open the store read-only once and hold one
+//!   read transaction for every kind read through it; `Read::Fn` is its
+//!   one-kind wrapper. `Read::Fn`, `Read::All::Fn` and `View::Fn` MUST verify
+//!   the stored schema and digest, decode every row back into typed records,
+//!   and migrate a behind-version kind in memory through `Migration`;
+//!   `View::From_Rows` builds the same BTreeMap index purely in memory.
 //! - Consumers read `View::Rows(<Kind>)` (sorted rows), `View::Get(<Kind>,
 //!   <Key>)` or `View::Index(<Kind>, <Column>)`; producers publish from their
 //!   Rest/Maintain derivation step, never through a manual script.

@@ -7,6 +7,9 @@
 //!   with `Codec::Decode`, verify the stored key equals `Row.Key`, verify the
 //!   stored row count and digest when the metadata carries them, and return
 //!   rows sorted by key.
+//! - `Snapshot::Fn(<Store>)` MUST open the store read-only once and hold one
+//!   `ReadOnlyDatabase`/`ReadTransaction` for every kind read through the
+//!   snapshot; `Read::Fn` is its one-kind wrapper.
 //! - An absent table with absent metadata yields an empty vector; rows without
 //!   metadata or metadata with a different schema are refused.
 //! - A stored schema version behind the declared version MUST migrate in memory
@@ -25,15 +28,11 @@
 
 pub mod All;
 
+pub mod Snapshot;
+
 /// Read one derived kind, sorted by key.
 pub fn Fn(Store:&Path, Kind:Kind::Enum) -> Result<Vec<Row::Type>, String> {
-	let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
-
-	let Read = Inner
-		.begin_read()
-		.map_err(|Problem| format!("begin derived read: {Problem}"))?;
-
-	Read_Kind(&Read, Kind)
+	Snapshot::Fn(Store)?.Read(Kind)
 }
 
 /// Read one kind from an already-open read transaction.
@@ -244,6 +243,6 @@ pub(super) fn Read_Kind(
 
 use std::path::Path;
 
-use redb::{ReadableDatabase, ReadableTable};
+use redb::ReadableTable;
 
 use super::{Codec, Digest, Kind, Migration, Row, Schema};

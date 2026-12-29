@@ -17,6 +17,8 @@
 //!   shapes without changing the store.
 //! - `Read` MUST verify the metadata digest, digest algorithm and row count;
 //!   legacy metadata without those fields stays readable.
+//! - `Read::Snapshot::Fn` MUST read several kinds in one verified read
+//!   transaction with the same rows and errors as repeated `Read::Fn`.
 //! - `Migration` MUST chain steps, refuse downgrades and gaps, transform rows
 //!   in memory and leave a current store untouched.
 //! - `Repair` MUST rebuild missing metadata from rows and remove orphan
@@ -88,3 +90,6 @@ pub mod audit_reports_schema_drift;
 
 #[path = "Derived/atomic_replace_keeps_prior_state.rs"]
 pub mod atomic_replace_keeps_prior_state;
+
+#[path = "Derived/snapshot_matches_repeated_reads.rs"]
+pub mod snapshot_matches_repeated_reads;

@@ -1,0 +1,94 @@
+diff --git a/dist/vite-plugin-markdown/index.js b/dist/vite-plugin-markdown/index.js
+--- a/dist/vite-plugin-markdown/index.js
++++ b/dist/vite-plugin-markdown/index.js
+@@ -1,5 +1,6 @@
+ import fs from "node:fs";
+ import { fileURLToPath, pathToFileURL } from "node:url";
++import { and, id, importerId, include } from "rolldown/filter";
+ import { isFrontmatterValid } from "@astrojs/internal-helpers/frontmatter";
+ import { COLLECTION_FILES_PLUGIN_NAME } from "@astrojs/internal-helpers/collections";
+ import { MARKDOWN_CONTENT_ENTRY_FLAG } from "../content/consts.js";
+@@ -27,9 +28,13 @@
+ 			renderer = undefined;
+ 		},
+ 		resolveId: {
+-			filter: { 
+-			// Do not match sources that start with /
+-id: /^[^/]/ },
++			// Only run for specifiers a Markdown importer can resolve. The handler
++			// returns undefined for every other importer; filtering on the importer
++			// keeps those modules cacheable in Rolldown's persistent cache instead
++			// of calling this non-cacheable hook.
++			filter: [
++				include(and(id(/^[^/]/), importerId(/\.md(?:\?|$)/))),
++			],
+ 			async handler(source, importer, options) {
+ 				if (importer?.split("?")[0].endsWith(".md")) {
+ 					let resolved = await this.resolve(source, importer, options);
+diff --git a/dist/core/session/vite-plugin.js b/dist/core/session/vite-plugin.js
+--- a/dist/core/session/vite-plugin.js
++++ b/dist/core/session/vite-plugin.js
+@@ -73,23 +73,29 @@
+ 	return {
+ 		name: "astro:session-provider",
+ 		enforce: "pre",
+-		async resolveId(id, importer) {
+-			// Keep the real provider only when a driver will be present.
+-			const session = settings.config.session;
+-			const hasSessionDriver = session !== false && !!session?.driver;
+-			if (hasSessionDriver) return null;
+-			// Cheap prefilter to avoid resolving every import in the graph.
+-			// Only specifiers that *could* point at Astro's provider file
+-			// proceed to the (expensive) full resolution + identity check.
+-			if (!normalizePath(id).endsWith(`/session/${PROVIDER_FILENAME}`)) return null;
+-			// Fast path: caller already passed Astro's absolute provider path.
+-			if (canonicalizePath(id) === providerPath) return disabledProviderPath;
+-			if (!importer) return null;
+-			const resolved = await this.resolve(id, importer, { skipSelf: true });
+-			if (resolved && canonicalizePath(resolved.id) === providerPath) {
+-				return disabledProviderPath;
++		resolveId: {
++			// The handler only acts on Astro's provider specifier. Filtering on
++			// the id keeps this non-cacheable hook from running (and marking
++			// importers non-cacheable) for every other import.
++			filter: { id: /\/session\/provider\.js$/ },
++			async handler(id, importer) {
++				// Keep the real provider only when a driver will be present.
++				const session = settings.config.session;
++				const hasSessionDriver = session !== false && !!session?.driver;
++				if (hasSessionDriver) return null;
++				// Cheap prefilter to avoid resolving every import in the graph.
++				// Only specifiers that *could* point at Astro's provider file
++				// proceed to the (expensive) full resolution + identity check.
++				if (!normalizePath(id).endsWith(`/session/${PROVIDER_FILENAME}`)) return null;
++				// Fast path: caller already passed Astro's absolute provider path.
++				if (canonicalizePath(id) === providerPath) return disabledProviderPath;
++				if (!importer) return null;
++				const resolved = await this.resolve(id, importer, { skipSelf: true });
++				if (resolved && canonicalizePath(resolved.id) === providerPath) {
++					return disabledProviderPath;
++				}
++				return null;
+ 			}
+-			return null;
+ 		}
+ 	};
+ }
+diff --git a/dist/env/vite-plugin-import-meta-env.js b/dist/env/vite-plugin-import-meta-env.js
+--- a/dist/env/vite-plugin-import-meta-env.js
++++ b/dist/env/vite-plugin-import-meta-env.js
+@@ -57,6 +57,14 @@
+ 	let viteConfig;
+ 	return {
+ 		name: "astro:vite-plugin-env",
++		// The client environment handler returns undefined for every module:
++		// private env is never exposed to the browser and Vite's define handles
++		// public env. Excluding the plugin from the client environment keeps
++		// this no-op transform from running (and blocking the persistent
++		// cache) for client modules that mention `import.meta.env`.
++		applyToEnvironment(environment) {
++			return !isAstroClientEnvironment(environment);
++		},
+ 		config(_, { command }) {
+ 			isDev = command !== "build";
+ 		},

@@ -12,23 +12,17 @@
 
 /// Read every derived kind, sorted by kind then key.
 pub fn Fn(Store:&Path) -> Result<Vec<Row::Type>, String> {
-	let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
-
-	let Read = Inner
-		.begin_read()
-		.map_err(|Problem| format!("begin derived read: {Problem}"))?;
+	let Snapshot = super::Snapshot::Fn(Store)?;
 
 	let mut Out:Vec<Row::Type> = Vec::new();
 
 	for Kind in Kind::All() {
-		Out.extend(super::Read_Kind(&Read, Kind)?);
+		Out.extend(Snapshot.Read(Kind)?);
 	}
 
 	Ok(Out)
 }
 
 use std::path::Path;
-
-use redb::ReadableDatabase;
 
 use crate::Derived::{Kind, Row};
