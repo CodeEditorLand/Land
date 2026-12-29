@@ -268,18 +268,32 @@ describes - one file resolves a channel name to a [`Mountain`][Mountain] ⛰�
 route, one performs the invoke, and one answers the channels [**Land**][Land] 🏞️
 does not implement.
 
-| File                                                                                    | Role                                                                                                                              |
-| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| `Element/Wind/Source/Service/TauriMainProcessService.ts`                                | Barrel for the `IMainProcessService`/`IChannel` bridge; implementation in `Element/Wind/Source/Service/TauriMainProcessService/`. |
-| `Element/Wind/Source/Service/TauriMainProcessService/Service/TauriChannel.ts`           | Per-channel dispatch: stubs, tier selection, `MountainIPCInvoke`/`cocoon:request`/Mist WebSocket.                                 |
-| `Element/Wind/Source/Service/TauriMainProcessService/Dispatch/TauriMountainDispatch.ts` | Tauri `MountainIPCInvoke` dispatch through the correlation seam.                                                                  |
-| `Element/Wind/Source/Service/gRPCChannelClient.ts`                                      | `Vine.RendererService` client for `Transport=VinegRPC                                                                             | VinegRPCWeb`. |
-| `Element/Wind/Source/Service/MistWebSocketTransport.ts`                                 | [`Mist`][Mist] 🌫️ WebSocket transport, gated off by default.                                                                      |
-| `Element/Wind/Source/Service/Correlation.ts`                                            | Correlation id, cancellation and timeout race.                                                                                    |
-| `Element/Wind/Source/IPC/ChannelRoute.ts`                                               | Maps a VS Code channel name to a [`Mountain`][Mountain] ⛰️ route prefix.                                                          |
-| `Element/Wind/Source/IPC/ChannelRouteMap.ts`                                            | Generated alias, tier and swallow mirrors of the [Common][Common] 🧑🏻‍🏭 channel registry.                                            |
-| `Element/Wind/Source/IPC/ChannelStub.ts`, `Element/Wind/Source/IPC/ChannelStubMap.ts`   | Static answers for shared-process channels with no native path.                                                                   |
-| `Element/Wind/Source/Transport/Codec.ts`                                                | Hand-written proto3 codec and gRPC framing.                                                                                       |
+| File | Role | |
+---------------------------------------------------------------------------------------
+|
+---------------------------------------------------------------------------------------------------------------------------------
+| ------------- | | `Element/Wind/Source/Service/TauriMainProcessService.ts` |
+Barrel for the `IMainProcessService`/`IChannel` bridge; implementation in
+`Element/Wind/Source/Service/TauriMainProcessService/`. | |
+`Element/Wind/Source/Service/TauriMainProcessService/Service/TauriChannel.ts` |
+Per-channel dispatch: stubs, tier selection,
+`MountainIPCInvoke`/`cocoon:request`/Mist WebSocket. | |
+`Element/Wind/Source/Service/TauriMainProcessService/Dispatch/TauriMountainDispatch.ts`
+| Tauri `MountainIPCInvoke` dispatch through the correlation seam. | |
+`Element/Wind/Source/Service/gRPCChannelClient.ts` | `Vine.RendererService`
+client for
+`Transport=VinegRPC                                                                             | VinegRPCWeb`.
+| | `Element/Wind/Source/Service/MistWebSocketTransport.ts` | [`Mist`][Mist] 🌫️
+WebSocket transport, gated off by default. | |
+`Element/Wind/Source/Service/Correlation.ts` | Correlation id, cancellation and
+timeout race. | | `Element/Wind/Source/IPC/ChannelRoute.ts` | Maps a VS Code
+channel name to a [`Mountain`][Mountain] ⛰️ route prefix. | |
+`Element/Wind/Source/IPC/ChannelRouteMap.ts` | Generated alias, tier and swallow
+mirrors of the [Common][Common] 🧑🏻‍🏭 channel registry. | |
+`Element/Wind/Source/IPC/ChannelStub.ts`,
+`Element/Wind/Source/IPC/ChannelStubMap.ts` | Static answers for shared-process
+channels with no native path. | | `Element/Wind/Source/Transport/Codec.ts` |
+Hand-written proto3 codec and gRPC framing. |
 
 **`Element/Wind/Source/Service/TauriMainProcessService/Dispatch/TauriMountainDispatch.ts`**
 

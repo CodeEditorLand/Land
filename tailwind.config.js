@@ -1,6 +1,9 @@
 import aspectRatio from "@tailwindcss/aspect-ratio";
+
 import forms from "@tailwindcss/forms";
+
 import typography from "@tailwindcss/typography";
+
 import defaultTheme from "tailwindcss/defaultTheme";
 
 const { fontFamily } = defaultTheme;
