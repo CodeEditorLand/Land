@@ -1204,12 +1204,12 @@ Compositional::Element_Assembly! {
 | 🪁  | [`Element/Air`][Air]           | **The Background Daemon (`Rust`).** Handles updates, downloads, crypto signing and file indexing off the editor's critical path.                                                                                                                                                                                                                               |
 | 📦  | [`Element/Cache`][Cache]       | **Process-Wide Caching Primitives (`Rust`).** An mmap cache for bundled static assets and a canonical-path cache for security gates.                                                                                                                                                                                                                           |
 | 🚃  | [`Element/SideCar`][SideCar]   | **The Prebuilt `Node.js` Sidecar (`Rust`).** Ships the exact `Node.js` binary per target triple so [`Cocoon`][Cocoon] 🦋 never depends on a system install.                                                                                                                                                                                                    |
-| 💧  | [`Element/Water`][Water]       | **Retired `VS Code` Parity Research Archive (`Rust`, excluded from the workspace).** Records the API surfaces `VS Code` declares, what generation emitted and what a live run observed; generation is now owned by [`Maintain`][Maintain] 💪🏻's `Codegen Protocol`/`Surface`/`LanguageFeatureSurface` generators, which emit [`Mountain`][Mountain] ⛰️'s `Configuration/Generated/Surface/` tree and the [`Vine`][Vine] 🌿 and [`Cocoon`][Cocoon] 🦋 generated trees. |
+| 💧  | [`Element/Water`][Water]       | **Retired `VS Code` Parity Research Archive (`Rust`, excluded from the workspace).** Preserves historical probe and tile research assets; it no longer records, emits or owns generated trees. Generation is owned by [`Maintain`][Maintain] 💪🏻's `Codegen Protocol`/`Surface`/`LanguageFeatureSurface` generators, which emit [`Mountain`][Mountain] ⛰️'s `Configuration/Generated/Surface/` and `Configuration/Override/Surface/` tables and [`Vine`][Vine] 🌿's `Configuration/Generated/` tree. |
 
 ```mermaid
 graph TB
     Land["Land"]
-    Native["Rust Elements: Air, Cache, Common, Echo, Exchange, Grove, Maintain, Mist, Mountain, SideCar, Vine, Water"]
+    Native["Rust Elements: Air, Cache, Common, Echo, Exchange, Grove, Maintain, Mist, Mountain, SideCar, Vine, Water (research archive)"]
     TypeScript["TypeScript Elements: Cocoon, Wind, Sky, Worker"]
     Build["Build Elements: Rest"]
     Vendor["Dependency: Microsoft (Editor), Tauri, OXC, Rolldown, Development"]
