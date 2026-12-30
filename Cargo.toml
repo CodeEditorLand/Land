@@ -89,6 +89,7 @@ members = [
 	"Element/Maintain/Compile",
 	"Element/Maintain/Container",
 	"Element/Maintain/DecisionPolicy",
+	"Element/Maintain/Dependency",
 	"Element/Maintain/Derive",
 	"Element/Maintain/DeriveChannel",
 	"Element/Maintain/DeriveDiscard",
@@ -126,6 +127,7 @@ members = [
 	"Element/Maintain/Runtime",
 	"Element/Maintain/Scenario",
 	"Element/Maintain/Serve",
+	"Element/Maintain/ServiceGraph",
 	"Element/Maintain/StateAuthority",
 	"Element/Maintain/Transfer",
 	"Element/Maintain/ValidateModel",
@@ -189,6 +191,7 @@ Common = { path = "Element/Common" }
 Compile = { path = "Element/Maintain/Compile" }
 Container = { path = "Element/Maintain/Container" }
 DecisionPolicy = { path = "Element/Maintain/DecisionPolicy" }
+Dependency = { path = "Element/Maintain/Dependency" }
 Derive = { path = "Element/Maintain/Derive" }
 DeriveChannel = { path = "Element/Maintain/DeriveChannel" }
 DeriveDiscard = { path = "Element/Maintain/DeriveDiscard" }
@@ -231,6 +234,7 @@ Rest = { package = "Rest", path = "Element/Rest" }
 Runtime = { path = "Element/Maintain/Runtime" }
 Scenario = { path = "Element/Maintain/Scenario" }
 Serve = { path = "Element/Maintain/Serve" }
+ServiceGraph = { path = "Element/Maintain/ServiceGraph" }
 StateAuthority = { path = "Element/Maintain/StateAuthority" }
 Transfer = { path = "Element/Maintain/Transfer" }
 ValidateModel = { path = "Element/Maintain/ValidateModel" }
