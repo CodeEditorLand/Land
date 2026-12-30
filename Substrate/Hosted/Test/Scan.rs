@@ -963,6 +963,8 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 
 	assert_eq!(&*Reparsed_Global, "global-reparsed");
 
+	let Before_Cold = Scan::Metrics::Snapshot();
+
 	// Fresh persistent rows for the changed/reparsed files survive a cold
 	// process cache and are reused without rerunning the parser.
 	Scan::Cache::Clear();
@@ -984,6 +986,102 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 	.expect("persistent tauri");
 
 	assert_eq!(&*Persistent_Tauri, "tauri-reparsed");
+
+	let After_Cold = Scan::Metrics::Snapshot();
+
+	assert!(
+		After_Cold.Parsed_Persisted_Hits > Before_Cold.Parsed_Persisted_Hits
+	);
+
+	assert!(After_Cold.Parsed_Writes >= 5);
+
+	let Line = After_Cold.Line();
+
+	for Field in [
+		"parsed_hits=",
+		"parsed_misses=",
+		"parsed_persisted_hits=",
+		"parsed_persisted_misses=",
+		"parsed_writes=",
+		"gc_runs=",
+		"gc_removed=",
+		"gc_kept=",
+		"gc_errors=",
+	] {
+		assert!(Line.contains(Field), "metrics line is missing {Field}: {Line}");
+	}
+
+	// Corrupt every persisted slot; a new parsed kind recomputes and heals its
+	// row, and collection removes the remaining corrupt rows with GC metrics.
+	let Cache_Root = Scan::Cache::Bound_Root().expect("root");
+
+	let Entries:Vec<std::path::PathBuf> = Hosted::Walk::FilesAny::Fn(&Cache_Root, &[])
+		.into_iter()
+		.filter(|Path| {
+			Path.extension().and_then(|Each| Each.to_str()) == Some("entry")
+		})
+		.collect();
+
+	assert!(Entries.len() >= 5);
+
+	for Path in &Entries {
+		std::fs::write(Path, b"{\"Schema\":").unwrap();
+	}
+
+	Scan::Cache::Clear();
+
+	let Before_Heal = Scan::Metrics::Snapshot();
+
+	let Healed = Scan::File::Parsed::<String>(
+		"common-asset-graph",
+		&Graph,
+		|_| String::from("graph-healed"),
+	)
+	.expect("healed graph");
+
+	assert_eq!(&*Healed, "graph-healed");
+
+	let After_Heal = Scan::Metrics::Snapshot();
+
+	assert!(
+		After_Heal.Parsed_Persisted_Misses
+			> Before_Heal.Parsed_Persisted_Misses
+	);
+
+	assert!(After_Heal.Parsed_Writes > Before_Heal.Parsed_Writes);
+
+	let Corrupt_Report = Scan::Cache::Collect_After_Write(&Root);
+
+	assert!(Corrupt_Report.Bound);
+
+	assert!(Corrupt_Report.Bounds.Corrupt_Removed >= 1);
+
+	assert!(Corrupt_Report.Kept >= 1);
+
+	assert!(Corrupt_Report.Errors == 0);
+
+	let Gc = Scan::Metrics::Snapshot();
+
+	assert!(Gc.Gc_Errors == 0);
+
+	assert!(Gc.Gc_Runs >= 2);
+
+	assert!(Gc.Gc_Removed >= 1);
+
+	assert!(Gc.Gc_Kept >= 1);
+
+	assert!(Gc.Line().contains("gc_runs="));
+
+	Scan::Cache::Clear();
+
+	let Healed_Hit = Scan::File::Parsed::<String>(
+		"common-asset-graph",
+		&Graph,
+		|_| panic!("healed parsed row must be reused"),
+	)
+	.expect("healed hit");
+
+	assert_eq!(&*Healed_Hit, "graph-healed");
 
 	Scan::Cache::Unbind();
 

@@ -1532,11 +1532,11 @@ fn Collect_Gc_Reports_Usage_Metadata_Across_Every_Family() {
 		let Directory = Hosted::Cache::Layout::Directory(&Root, *Kind);
 
 		let Limits = Hosted::Cache::Limits {
-			Max_Entries:0,
+			Max_Entries:1,
 
 			Max_Age:None,
 
-			Max_Bytes:Some(1),
+			Max_Bytes:None,
 
 			Temp_Grace:Duration::ZERO,
 			..Hosted::Cache::Limits::default()

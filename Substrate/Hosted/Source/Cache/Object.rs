@@ -303,3 +303,113 @@ fn Older_Than(At:&Path, Grace:Duration) -> bool {
 		.map(|Age| Age >= Grace)
 		.unwrap_or(false)
 }
+
+#[cfg(test)]
+mod Tests {
+	use super::{Matches, Read, Store_Path};
+
+	fn Write_File(At:&std::path::Path, Bytes:&[u8]) {
+		std::fs::write(At, Bytes).expect("write fixture file");
+	}
+
+	#[test]
+	fn Store_Path_Streams_File_Into_Verified_Object() {
+		let Root = TestSupport::Scratch::Dir::Fn("hosted-cache-object", "store-path");
+
+		let Cache = Root.join("cache");
+
+		let Source = Root.join("source.bin");
+
+		let Bytes:Vec<u8> =
+			(0..200_000u32).map(|Each| (Each % 251) as u8).collect();
+
+		Write_File(&Source, &Bytes);
+
+		let Digest = crate::Digest::Bytes::Fn(&Bytes);
+
+		assert!(Store_Path(&Cache, &Digest, &Source));
+
+		assert_eq!(Read(&Cache, &Digest), Some(Bytes));
+
+		assert!(Matches(&Cache, &Digest));
+
+		TestSupport::Scratch::Clean::Fn(&Root);
+	}
+
+	#[test]
+	fn Store_Path_Heals_Corrupt_Object_And_Rejects_Mismatched_Source() {
+		let Root = TestSupport::Scratch::Dir::Fn(
+			"hosted-cache-object",
+			"store-path-heal",
+		);
+
+		let Cache = Root.join("cache");
+
+		let Source = Root.join("source.bin");
+
+		let Bytes = b"verified object bytes".repeat(64);
+
+		Write_File(&Source, &Bytes);
+
+		let Digest = crate::Digest::Bytes::Fn(&Bytes);
+
+		let Object = super::Path(&Cache, &Digest).expect("canonical object path");
+
+		if let Some(Parent) = Object.parent() {
+			std::fs::create_dir_all(Parent).expect("create objects directory");
+		}
+
+		Write_File(&Object, b"corrupt object");
+
+		assert!(Store_Path(&Cache, &Digest, &Source));
+
+		assert_eq!(Read(&Cache, &Digest), Some(Bytes.clone()));
+
+		let Other = Root.join("other.bin");
+
+		Write_File(&Other, b"different source bytes");
+
+		assert!(!Store_Path(&Cache, &Digest, &Other));
+
+		assert_eq!(Read(&Cache, &Digest), Some(Bytes.clone()));
+
+		let Missing = Root.join("missing.bin");
+
+		let Missing_Digest = crate::Digest::Bytes::Fn(b"missing source bytes");
+
+		assert!(!Store_Path(&Cache, &Missing_Digest, &Missing));
+
+		assert_eq!(Read(&Cache, &Missing_Digest), None);
+
+		assert!(!Store_Path(&Cache, &Missing_Digest, &Other));
+
+		assert_eq!(Read(&Cache, &Missing_Digest), None);
+
+		TestSupport::Scratch::Clean::Fn(&Root);
+	}
+
+	#[test]
+	fn Read_In_Returns_Verified_Bytes_And_Rejects_Corrupt_Object() {
+		let Root = TestSupport::Scratch::Dir::Fn("hosted-cache-object", "read-in");
+
+		let Cache = Root.join("cache");
+
+		let Bytes = b"content addressed object".repeat(32);
+
+		let Digest = crate::Digest::Bytes::Fn(&Bytes);
+
+		assert!(super::Store(&Cache, &Digest, &Bytes));
+
+		assert_eq!(Read(&Cache, &Digest), Some(Bytes.clone()));
+
+		let Object = super::Path(&Cache, &Digest).expect("canonical object path");
+
+		Write_File(&Object, b"corrupt object");
+
+		assert_eq!(Read(&Cache, &Digest), None);
+
+		assert!(!Matches(&Cache, &Digest));
+
+		TestSupport::Scratch::Clean::Fn(&Root);
+	}
+}
