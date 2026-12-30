@@ -273,7 +273,7 @@ codegen, and transaction steps. No runtime writes.
   guarded by `Element/Maintain/Configuration/Source/Build/Transaction/Guard/`.
 - The guard backup suffix is `.Backup`, so a crash can leave `Cargo.toml.Backup`
   or a Tauri-config backup beside the original.
-- `Element/Maintain/Configuration/Source/Build/Transaction/Mountain/Tauri/Ensure_Extensions_Manifest.rs`
+- `Element/Mountain/Composition/Configuration/Source/Tauri/Ensure_Extensions_Manifest.rs`
   refuses a missing `extensions.manifest.json`; `Rest server` is its producer.
 - Codegen steps emit generated source trees under the target Elements' generated
   directories, for example `Configuration/Generated/` and
