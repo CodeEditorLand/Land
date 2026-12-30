@@ -4,7 +4,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		Run("const A = 1;\nuse(A);\nfunction F(): number {\n	return A;\n}\nexport function G(): number {\n	const A = 2;\n	return F();\n}\n").is_none(),
 
