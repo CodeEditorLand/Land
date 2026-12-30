@@ -1393,3 +1393,131 @@ fn Collect_Evicts_Stale_Manifest_Rows_And_Writes_Shared_Metadata() {
 
 	Scratch::Clean::Fn(&Root);
 }
+
+#[test]
+fn Metrics_Shared_Arc_And_Corrupt_Observation() {
+	let Shared = Hosted::Cache::Metrics::Shared_Arc();
+
+	assert!(std::ptr::eq(
+		Shared.as_ref(),
+		Hosted::Cache::Metrics::Shared()
+	));
+
+	let Before = Shared.Snapshot();
+
+	Shared.Hit();
+
+	Shared.Repair();
+
+	Shared.Miss();
+
+	Shared.Write();
+
+	Shared.Observe_Corrupt();
+
+	let After = Hosted::Cache::Metrics::Shared().Snapshot();
+
+	assert!(After.Hits >= Before.Hits + 1);
+
+	assert!(After.Repairs >= Before.Repairs + 1);
+
+	assert!(After.Misses >= Before.Misses + 1);
+
+	assert!(After.Writes >= Before.Writes + 1);
+
+	assert!(After.Corrupt >= Before.Corrupt + 1);
+}
+
+#[test]
+fn Corruption_Healing_Works_Across_Every_Shared_Cache_Family() {
+	let Root = Root_Of("corruption-families");
+
+	std::fs::create_dir_all(&Root).expect("scratch root");
+
+	for Kind in Hosted::Cache::Layout::All() {
+		let Directory = Hosted::Cache::Layout::Directory(&Root, *Kind);
+
+		let Limits = Hosted::Cache::Limits {
+			Max_Entries:0,
+
+			Max_Age:None,
+
+			Max_Bytes:None,
+
+			Temp_Grace:Duration::ZERO,
+			..Hosted::Cache::Limits::default()
+		};
+
+		let Manager = Manager::New(
+			&Directory,
+			Policy::Persistent().With_Limits(Limits),
+		);
+
+		let Key = Key::Of(
+			"corruption-test",
+			Kind.Directory(),
+			"producer",
+			"source",
+		)
+		.expect("key");
+
+		Manager
+			.Write(&Key, &Sample_Of(Kind.Directory(), 1))
+			.expect("write entry");
+
+		let Entry_At = Directory.join(Key.Relative_Path());
+
+		std::fs::write(&Entry_At, b"corrupt entry").expect("corrupt entry");
+
+		assert!(matches!(Manager.Read::<Sample>(&Key), Read::Corrupt));
+
+		Manager
+			.Write(&Key, &Sample_Of(Kind.Directory(), 2))
+			.expect("heal entry");
+
+		assert!(matches!(Manager.Read::<Sample>(&Key), Read::Hit(_)));
+
+		let Bytes = b"healed object bytes";
+
+		let Digest = Hosted::Digest::Bytes::Fn(Bytes);
+
+		assert!(Hosted::Cache::Object::Store(&Directory, &Digest, Bytes));
+
+		let Object_At =
+			Hosted::Cache::Object::Path(&Directory, &Digest).expect("object path");
+
+		std::fs::write(&Object_At, b"corrupt object").expect("corrupt object");
+
+		assert_eq!(Hosted::Cache::Object::Read(&Directory, &Digest), None);
+
+		assert!(Hosted::Cache::Object::Store(&Directory, &Digest, Bytes));
+
+		assert_eq!(
+			Hosted::Cache::Object::Read(&Directory, &Digest).as_deref(),
+			Some(Bytes.as_slice())
+		);
+
+		std::fs::write(
+			Hosted::Cache::Metadata::Path(&Directory),
+			b"not metadata",
+		)
+		.expect("corrupt metadata");
+
+		assert!(Hosted::Cache::Metadata::Read(&Directory).is_none());
+
+		assert!(Hosted::Cache::Metadata::Record(
+			&Directory,
+			Kind.Directory(),
+			&Hosted::Cache::Metadata::Last::default(),
+		));
+
+		assert_eq!(
+			Hosted::Cache::Metadata::Read(&Directory)
+				.expect("repaired metadata")
+				.Label,
+			Kind.Directory()
+		);
+	}
+
+	Scratch::Clean::Fn(&Root);
+}

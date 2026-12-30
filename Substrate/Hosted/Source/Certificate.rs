@@ -1231,7 +1231,9 @@ pub fn Fresh_Batch(
 	);
 
 	for (Index, Found) in Results {
-		Problems[Index].extend(Found);
+		if let Some(Found) = Found {
+			Problems[Index].push(Found);
+		}
 	}
 
 	for Each in &mut Problems {
@@ -1327,7 +1329,7 @@ pub fn Verify_Artifact_Batch(
 		})
 		.collect();
 
-	let Fresh:Vec<(usize, Vec<Problem>)> = {
+	let Fresh:Vec<(usize, Option<Problem>)> = {
 		let mut Per_Cert_Tasks:Vec<Vec<Task<'_>>> = Vec::new();
 
 		let mut Cert_Index:Vec<usize> = Vec::new();
@@ -1376,7 +1378,9 @@ pub fn Verify_Artifact_Batch(
 	};
 
 	for (Index, Found) in Fresh {
-		Problems[Index].extend(Found);
+		if let Some(Found) = Found {
+			Problems[Index].push(Found);
+		}
 	}
 
 	let mut Out:Vec<Result<Vec<Problem>, String>> =

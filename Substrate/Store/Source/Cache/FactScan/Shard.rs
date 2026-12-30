@@ -31,7 +31,9 @@
 //!   `Cache::Migration::Migrate`/`Verify` additionally repair per-shard index
 //!   records and the manifest from valid legacy/shard expectations.
 //! - `Prune::Fn`, `Clear::Fn`, `Garbage_Collect::Fn` are the stateless sharded
-//!   leaves; each compacts only the shards with removals or bloat through
+//!   leaves; each opens existing shards independently, isolates corrupt/locked/
+//!   unopenable shards (recording `Shard::Metrics::Isolated`) while the other
+//!   shards still run, compacts only the shards with removals or bloat through
 //!   `Derived::Compact::Schedule::Fn(path, label, policy)` and never creates a
 //!   database when neither legacy nor shard databases exist.
 //! - `Compact::Fn`/`Compact::Shard::Fn` and `Report::Fn` expose per-shard

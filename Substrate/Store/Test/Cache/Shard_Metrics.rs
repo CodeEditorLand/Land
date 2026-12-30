@@ -468,6 +468,113 @@ fn Corruption_Isolation_Metrics_Are_Per_Shard() {
 	TestSupport::Scratch::Clean::Fn(&Root);
 }
 
+#[test]
+fn Prune_And_Clear_Isolate_Corrupt_Shards() {
+	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "shard-prune-isolation");
+
+	let mut Config = Configuration(Root.join("cache"));
+
+	Config.Max_Bytes = 10 * 1024 * 1024;
+
+	let Clock = Hosted::Time::Manual_Clock::New(1_700_000_000_000);
+
+	{
+		let Session = Shard::Session::Open(&Config).expect("opens");
+
+		assert_eq!(
+			Session.Write(&Envelope(
+				"src/vs/base/common/a.ts",
+				"base-stale",
+				"old-version",
+				&vec![b'x'; 64 * 1024],
+			)),
+			Ok(true)
+		);
+
+		assert_eq!(
+			Session.Write(&Envelope(
+				"src/vs/editor/common/b.ts",
+				"editor-live",
+				"store-factscan-test/1",
+				b"editor"
+			)),
+			Ok(true)
+		);
+
+		assert_eq!(Session.Flush(), Ok(2));
+	}
+
+	let Platform_Path = Shard::Path::Fn(&Config, Shard::Enum::Platform);
+
+	std::fs::write(&Platform_Path, b"not a redb database").expect("corrupt platform");
+
+	let Platform_Before = Shard_Snapshot(Shard::Enum::Platform);
+
+	let Global_Before = Global();
+
+	assert!(Shard::Prune::Fn(&Config, &Clock).is_err());
+
+	let Platform_After = Shard_Snapshot(Shard::Enum::Platform);
+
+	let Global_After = Global();
+
+	assert!(
+		Platform_After.Corruption_Isolated >= Platform_Before.Corruption_Isolated + 1
+	);
+
+	assert!(
+		Global_After.Corruption_Isolated >= Global_Before.Corruption_Isolated + 1
+	);
+
+	assert_eq!(
+		LibraryStore::Cache::FactScan::Count::Fn(&Shard::Configuration::Fn(
+			&Config,
+			Shard::Enum::Base
+		)),
+		Ok(0),
+		"Base stale record pruned despite corrupt Platform shard"
+	);
+
+	assert_eq!(
+		LibraryStore::Cache::FactScan::Count::Fn(&Shard::Configuration::Fn(
+			&Config,
+			Shard::Enum::Editor
+		)),
+		Ok(1),
+		"Editor live record kept"
+	);
+
+	let Clear_Platform_Before = Shard_Snapshot(Shard::Enum::Platform);
+
+	let Clear_Global_Before = Global();
+
+	assert!(Shard::Clear::Fn(&Config, &Clock).is_err());
+
+	let Clear_Platform_After = Shard_Snapshot(Shard::Enum::Platform);
+
+	let Clear_Global_After = Global();
+
+	assert!(
+		Clear_Platform_After.Corruption_Isolated
+			>= Clear_Platform_Before.Corruption_Isolated + 1
+	);
+
+	assert!(
+		Clear_Global_After.Corruption_Isolated
+			>= Clear_Global_Before.Corruption_Isolated + 1
+	);
+
+	assert_eq!(
+		LibraryStore::Cache::FactScan::Count::Fn(&Shard::Configuration::Fn(
+			&Config,
+			Shard::Enum::Editor
+		)),
+		Ok(0),
+		"Editor cleared despite corrupt Platform shard"
+	);
+
+	TestSupport::Scratch::Clean::Fn(&Root);
+}
 use std::path::PathBuf;
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};

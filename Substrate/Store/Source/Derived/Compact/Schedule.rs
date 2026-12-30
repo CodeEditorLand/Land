@@ -4,7 +4,8 @@
 //!
 //! - `Fn(<Store>, <Label>, <Policy>) -> Result<Outcome::Struct, String>`: an
 //!   absent database is `Ok(Reason::Absent)` and creates nothing; otherwise it
-//!   measures read-only through `Evaluate::Fn`, records the skip outcome when
+//!   measures through `Evaluate::Fn` (one empty aborted write transaction for
+//!   redb's `DatabaseStats`, never a commit), records the skip outcome when
 //!   the policy thresholds or no-op suppression refuse compaction, and only for
 //!   an eligible database opens the single-writer handle through
 //!   `Tabular::Storage::Open::Access::Write` and calls redb

@@ -119,10 +119,10 @@ pub fn Store_In(Root:&Path, Directory_Name:&str, Digest:&str, Bytes:&[u8]) -> bo
 	crate::File::WriteAtomicBytes::Fn(&At, Bytes).is_ok()
 }
 
-/// Store the file at `Path` as the verified content-addressed object `Digest`
-/// without loading the file whole; an existing verified object is left
-/// untouched after the source digest is re-streamed.
-pub fn Store_Path(Root:&Path, Digest:&str, Path:&Path) -> bool {
+/// Store the file at `Source` as the verified content-addressed object
+/// `Digest` without loading the file whole; an existing verified object is
+/// left untouched after the source digest is re-streamed.
+pub fn Store_Path(Root:&Path, Digest:&str, Source:&Path) -> bool {
 	let Some(At) = Path(Root, Digest) else {
 		return false;
 	};
@@ -131,12 +131,12 @@ pub fn Store_Path(Root:&Path, Digest:&str, Path:&Path) -> bool {
 		.map(|(SHA, _)| SHA == Digest)
 		.unwrap_or(false)
 	{
-		return crate::Digest::Stream::Read(Path)
+		return crate::Digest::Stream::Read(Source)
 			.map(|(SHA, _)| SHA == Digest)
 			.unwrap_or(false);
 	}
 
-	let Ok(File) = std::fs::File::open(Path) else {
+	let Ok(File) = std::fs::File::open(Source) else {
 		return false;
 	};
 
