@@ -293,6 +293,10 @@ name = "Surface"
 path = "Test/Surface.rs"
 
 [[test]]
+name = "Terminal"
+path = "Test/Terminal.rs"
+
+[[test]]
 name = "Transition"
 path = "Test/Transition.rs"
 

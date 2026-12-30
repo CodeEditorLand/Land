@@ -2,16 +2,36 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>) -> Result<Vec<Diagnostic>, String>`: scans the Mountain and
-//!   SideCar source (`rs`, `ts`) for exit-shaped calls and reports each
-//!   `path:line` not named by a `Terminal` row's `Trigger` as
+//! - `Fn(<Store>) -> Result<Vec<Diagnostic>, String>`: scans the Mountain,
+//!   Cocoon and SideCar source (`rs`, `ts`) for exit-shaped calls and reports
+//!   each `path:line` not named by a `Terminal` row's `Trigger` as
 //!   `Every_Exit_Is_Modelled`.
+//! - `Is_Exit_Shaped(<Line>) -> bool`: reports whether one source line carries
+//!   one of the fixed exit-shaped call patterns.
 //! - `MUST` skip `Binary/Shutdown/Exit.rs`, `/Generated/` paths and comment
 //!   lines.
 //!
 //! ## Limits
 //!
 //! - Line scan, not a parse; the patterns are the fixed list in this file.
+
+/// The fixed exit-shaped call patterns this line scan recognises.
+const Patterns: [&str; 9] = [
+	"process::exit(",
+	"process.exit(",
+	"ApplicationHandle.exit(",
+	"app_handle.exit(",
+	"app_handle_clone.exit(",
+	"ExitRequested",
+	"start_kill(",
+	"expect(\"FATAL",
+	"Shutdown::Exit::Fn(",
+];
+
+/// Whether one source line carries an exit-shaped call pattern.
+pub fn Is_Exit_Shaped(Line:&str) -> bool {
+	Patterns.iter().any(|Each| Line.contains(Each))
+}
 
 /// Every exit-shaped call resolves to a Terminal row.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
@@ -20,20 +40,9 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let Terminals = S!(crate::Lifecycle::Terminal::Read(Store) |> Default);
 
 	if let Some(Root) = S!(Parented(Store)) {
-		let Patterns = [
-			"process::exit(",
-			"process.exit(",
-			"ApplicationHandle.exit(",
-			"app_handle.exit(",
-			"app_handle_clone.exit(",
-			"ExitRequested",
-			"start_kill(",
-			"expect(\"FATAL",
-			"Shutdown::Exit::Fn(",
-		];
-
 		for Element in [
 			"Element/Mountain/Configuration/Source",
+			"Element/Cocoon/Source",
 			"Element/SideCar/Configuration/Source",
 		] {
 			let Files =
@@ -68,7 +77,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 							continue;
 						}
 
-						if Patterns.iter().any(|Each| Line.contains(Each)) {
+						if Is_Exit_Shaped(Line) {
 							let At = format!("{}:{}", Relative, Index + 1);
 
 							if !Terminals.iter().any(|Each| Each.Trigger == At)

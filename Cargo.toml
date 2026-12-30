@@ -201,7 +201,6 @@ portable-pty = { version = "0.9.0" }
 # --- Async runtime and concurrency -------------------------------------------
 async-trait = { version = "0.1.92" }
 crossbeam-deque = { version = "0.8.8" }
-crossbeam-queue = { version = "0.3.14" }
 # `alloc` is the baseline: `stream::iter`, `StreamExt`, `Stream`, `BoxStream`,
 # `BoxFuture` and `join_all` are reachable without `std`; no first-party crate
 # uses `futures::io` or `futures::channel`. `executor` (`block_on`, which
@@ -285,6 +284,8 @@ hickory-proto = { version = "0.26.4" }
 hickory-server = { version = "0.26.4" }
 hostname = { version = "0.4.2" }
 http = { version = "1.6.0" }
+# `Body` and `Frame` back Mountain's gRPC-Web response body and service adapter.
+http-body = { version = "1.1.0" }
 portpicker = { version = "0.1.1" }
 # Defaults `derive` and `std` stay: generated messages derive `prost::Message`,
 # and `tonic-prost` 0.14.11 itself depends on prost with its default features
@@ -301,6 +302,8 @@ tokio-tungstenite = { version = "0.30.0" }
 # which already includes `_tls-any`.
 tonic = { version = "0.14.11", features = ["transport", "codegen"] }
 tonic-prost = { version = "0.14.11" }
+# Mountain's gRPC-Web layer and server initialization use the `Layer` and `Service` traits.
+tower = { version = "0.5.3" }
 url = { version = "2.5.9" }
 
 # --- TLS and cryptography ----------------------------------------------------
@@ -336,13 +339,6 @@ keyring-core = { version = "1.1.0" }
 # empty, and `future`/`logging`/`quanta` stay off.
 moka = { version = "0.12.16", features = ["sync"] }
 slotmap = { version = "1.1.1" }
-napi = { path = "Dependency/Development/Dependency/napi-rs/crates/napi", features = [
-	"compat-mode"
-] }
-napi-build = { path = "Dependency/Development/Dependency/napi-rs/crates/build" }
-napi-derive = { path = "Dependency/Development/Dependency/napi-rs/crates/macro", default-features = false, features = [
-	"compat-mode"
-] }
 redb = { version = "=5.0.1" }
 tsrs_ast = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_ast" }
 tsrs_contentmapper = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_contentmapper" }
@@ -390,6 +386,9 @@ mimalloc = { version = "0.1.52" }
 # (`GetDiskFreeSpaceExW`) has the same signature and feature name in both
 # versions, so the 0.101.0 family is not pulled in for a single binding.
 windows = { version = "0.62.2" }
+# Mountain's Windows screen-reader probe calls `SystemParametersInfoW`; the
+# `Win32_UI_WindowsAndMessaging` feature is declared in its cfg(windows) table.
+windows-sys = { version = "0.101.0" }
 
 # --- Text search and matching ------------------------------------------------
 grep-matcher = { version = "0.1.10" }

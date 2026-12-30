@@ -22,7 +22,7 @@ pub(super) fn Fn() -> Vec<Type> {
 			"ShutdownExit",
 			"Mountain",
 			"Shutdown",
-			"Element/Mountain/Configuration/Source/Binary/Main/Entry/Run.rs:206",
+			"Element/Mountain/Configuration/Source/Binary/Main/Entry/Run.rs:209",
 			"0",
 			&[],
 		),
@@ -30,7 +30,7 @@ pub(super) fn Fn() -> Vec<Type> {
 			"CLIErrorExit",
 			"Mountain",
 			"ExitCode",
-			"Element/Mountain/Configuration/Source/Binary/Main/Entry/Parse/Run.rs:428",
+			"Element/Mountain/Configuration/Source/Binary/Main/Entry/Parse/Run.rs:431",
 			"1",
 			&[],
 		),
@@ -90,7 +90,7 @@ pub(super) fn Fn() -> Vec<Type> {
 			"CLIRunErrorExit",
 			"Mountain",
 			"ExitCode",
-			"Element/Mountain/Configuration/Source/Binary/Main/Entry/Parse/Run.rs:484",
+			"Element/Mountain/Configuration/Source/Binary/Main/Entry/Parse/Run.rs:487",
 			"2",
 			&[],
 		),
@@ -98,7 +98,7 @@ pub(super) fn Fn() -> Vec<Type> {
 			"ExitRequestedClose",
 			"Mountain",
 			"Close",
-			"Element/Mountain/Configuration/Source/Binary/Main/Entry/Run.rs:114",
+			"Element/Mountain/Configuration/Source/Binary/Main/Entry/Run.rs:117",
 			"0",
 			Steps,
 		),
@@ -118,6 +118,114 @@ pub(super) fn Fn() -> Vec<Type> {
 			 UserData/Update/QuitAndInstall.rs:35",
 			"0",
 			Steps,
+		),
+		Row::Fn(
+			"CocoonWatchParentExit",
+			"Cocoon",
+			"Shutdown",
+			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Lifecycle/\
+			 Function/WatchParent.ts:29",
+			"0",
+			&[],
+		),
+		Row::Fn(
+			"CocoonWireExitTerminate",
+			"Cocoon",
+			"Signal",
+			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/\
+			 Main.ts:814",
+			"0",
+			&["CocoonCleanup"],
+		),
+		Row::Fn(
+			"CocoonWireExitInterrupt",
+			"Cocoon",
+			"Signal",
+			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/\
+			 Main.ts:820",
+			"0",
+			&["CocoonCleanup"],
+		),
+		Row::Fn(
+			"CocoonWireExitTimeout",
+			"Cocoon",
+			"Timeout",
+			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/\
+			 Main.ts:831",
+			"0",
+			&["CocoonCleanup"],
+		),
+		Row::Fn(
+			"CocoonListenExitTerminate",
+			"Cocoon",
+			"Signal",
+			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/\
+			 Main.ts:1081",
+			"0",
+			&["CocoonCleanup"],
+		),
+		Row::Fn(
+			"CocoonListenExitInterrupt",
+			"Cocoon",
+			"Signal",
+			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/\
+			 Main.ts:1087",
+			"0",
+			&["CocoonCleanup"],
+		),
+		Row::Fn(
+			"CocoonSocketExitTerminate",
+			"Cocoon",
+			"Signal",
+			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/\
+			 Main.ts:1103",
+			"0",
+			&["CocoonCleanup"],
+		),
+		Row::Fn(
+			"CocoonSocketExitInterrupt",
+			"Cocoon",
+			"Signal",
+			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/\
+			 Main.ts:1109",
+			"0",
+			&["CocoonCleanup"],
+		),
+		Row::Fn(
+			"CocoonSocketExitTimeout",
+			"Cocoon",
+			"Timeout",
+			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/\
+			 Main.ts:1127",
+			"0",
+			&["CocoonCleanup"],
+		),
+		Row::Fn(
+			"CocoonStdioStdinEnd",
+			"Cocoon",
+			"Close",
+			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Stdio/\
+			 Entry/StdioChildEntry.ts:81",
+			"0",
+			&[],
+		),
+		Row::Fn(
+			"CocoonStdioParentGone",
+			"Cocoon",
+			"Shutdown",
+			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Stdio/\
+			 Entry/StdioChildEntry.ts:95",
+			"0",
+			&[],
+		),
+		Row::Fn(
+			"CocoonWorkerClose",
+			"Cocoon",
+			"Close",
+			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Worker/\
+			 Entry/BrowserWorkerEntry.ts:64",
+			"0",
+			&[],
 		),
 	]
 }
