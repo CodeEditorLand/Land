@@ -259,6 +259,15 @@ static NEXT:AtomicU64 = AtomicU64::new(0);
 
 /// One queued multi-file write batch.
 #[derive(Clone, Debug)]
+/// One queued target's independent classification outcome.
+enum Classified_Target {
+	Unchanged,
+
+	Changed,
+
+	Fail(String),
+}
+
 pub struct Transaction {
 	ID:String,
 
@@ -346,61 +355,69 @@ impl Transaction {
 
 		let mut Changed:Vec<usize> = Vec::new();
 
-		for (Index, Each) in self.Entries.iter().enumerate() {
+		// Classify every target independently (symlink/regular-file check plus
+		// bounded-chunk File::Same byte compare); run concurrently on the shared
+		// Hosted Rayon pool (wasm sequential) and fold in staging order below so
+		// the first failing target and the Changed list match the sequential pass.
+		let Classify = |Each:&Pending| -> Classified_Target {
 			match std::fs::symlink_metadata(&Each.Target) {
 				Ok(Meta) => {
 					if Meta.file_type().is_symlink() {
-						Changed.push(Index);
-
-						return Err(Failure {
-							Message:format!(
-								"{}: refusing to replace a symbolic link",
-								Each.Target.display()
-							),
-							Report:Fail_Report(
-								ID,
-								&mut Reports,
-								&Changed,
-								Entry_State::Failed,
-								None,
-								Vec::new(),
-							),
-						});
+						return Classified_Target::Fail(format!(
+							"{}: refusing to replace a symbolic link",
+							Each.Target.display()
+						));
 					}
 
 					if !Meta.is_file() {
-						Changed.push(Index);
-
-						return Err(Failure {
-							Message:format!(
-								"{}: target is not a regular file",
-								Each.Target.display()
-							),
-							Report:Fail_Report(
-								ID,
-								&mut Reports,
-								&Changed,
-								Entry_State::Failed,
-								None,
-								Vec::new(),
-							),
-						});
+						return Classified_Target::Fail(format!(
+							"{}: target is not a regular file",
+							Each.Target.display()
+						));
 					}
 
-					if !crate::File::Same::Fn(&Each.Target, &Each.Bytes) {
-						Changed.push(Index);
+					if crate::File::Same::Fn(&Each.Target, &Each.Bytes) {
+						Classified_Target::Unchanged
+					} else {
+						Classified_Target::Changed
 					}
 				},
 
 				Err(Why) if Why.kind() == std::io::ErrorKind::NotFound => {
-					Changed.push(Index);
+					Classified_Target::Changed
 				},
 
-				Err(Why) => {
+				Err(Why) => Classified_Target::Fail(format!(
+					"{}: {Why}",
+					Each.Target.display()
+				)),
+			}
+		};
+
+		#[cfg(not(target_family = "wasm"))]
+		let Classified:Vec<Classified_Target> = crate::Execution::Rayon::Map(
+			&self.Entries,
+			|Each| Classify(Each),
+		);
+
+		#[cfg(target_family = "wasm")]
+		let Classified:Vec<Classified_Target> = self
+			.Entries
+			.iter()
+			.map(|Each| Classify(Each))
+			.collect();
+
+		for (Index, Outcome) in Classified.into_iter().enumerate() {
+			match Outcome {
+				Classified_Target::Unchanged => {},
+
+				Classified_Target::Changed => Changed.push(Index),
+
+				Classified_Target::Fail(Message) => {
 					Changed.push(Index);
 
 					return Err(Failure {
-						Message:format!("{}: {Why}", Each.Target.display()),
+						Message,
 						Report:Fail_Report(
 							ID,
 							&mut Reports,
@@ -413,7 +430,6 @@ impl Transaction {
 				},
 			}
 		}
-
 		if Changed.is_empty() {
 			return Ok(Report {
 				ID,

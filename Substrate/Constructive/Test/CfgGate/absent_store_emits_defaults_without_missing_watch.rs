@@ -4,14 +4,7 @@
 /// watch; an existing store path is watched so a change reruns the script.
 #[test]
 fn Fn() {
-	let Root = std::env::temp_dir().join(format!(
-		"land-cfg-gate-absent-{}",
-		std::process::id()
-	));
-
-	let _ = std::fs::remove_dir_all(&Root);
-
-	std::fs::create_dir_all(&Root).expect("dir");
+	let Root = TestSupport::Scratch::Dir::Fn("land-cfg-gate-absent", "tree");
 
 	let Missing = Root.join("Knowledge.redb");
 
@@ -39,7 +32,7 @@ fn Fn() {
 		Present.Rerun
 	);
 
-	let _ = std::fs::remove_dir_all(&Root);
+	TestSupport::Scratch::Clean::Fn(&Root);
 }
 
 use Compositional::Build::Build::Struct as Build;

@@ -58,9 +58,14 @@ pub mod Configuration;
 
 pub mod Directory;
 
-pub mod Enum;
+#[path = "Enum.rs"]
+mod Kind;
+
+pub use Kind::Enum;
 
 pub mod Garbage_Collect;
+
+pub mod Metrics;
 
 pub mod Migrate;
 

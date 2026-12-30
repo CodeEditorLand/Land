@@ -2062,3 +2062,65 @@ fn Drift_Parallel_Compare_And_Input_Verification_Are_Deterministic() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+#[test]
+fn Drift_Parallel_Row_Verification_Matches_Sequential_And_Repeats() {
+	use bbtree::unsync::BBTreeMap;
+	use Hosted::Derivation::Drift::{Kind, RowSet, Verify_Rows};
+
+	let mut Expected = BBTreeMap::new();
+	Expected.insert(String::from("a"), String::from("alpha"));
+	Expected.insert(String::from("b"), String::from("beta"));
+	Expected.insert(String::from("c"), String::from("gamma"));
+
+	let mut Actual = BBTreeMap::new();
+	Actual.insert(String::from("a"), String::from("alpha"));
+	Actual.insert(String::from("b"), String::from("stale"));
+	Actual.insert(String::from("d"), String::from("extra"));
+
+	let mut Same = BBTreeMap::new();
+	Same.insert(String::from("x"), String::from("one"));
+
+	let Rows = vec![
+		RowSet {
+			Table:String::from("Table.One"),
+			Expected,
+			Actual,
+		},
+		RowSet {
+			Table:String::from("Table.Two"),
+			Expected:Same.clone(),
+			Actual:Same,
+		},
+	];
+
+	let Sequential = Verify_Rows(&Rows, "regenerate");
+
+	assert_eq!(Sequential.len(), 3, "stale, missing and extra rows: {Sequential:?}");
+
+	assert!(Sequential.iter().any(|Each| Each.Kind == Kind::StaleRows));
+
+	assert!(Sequential.iter().any(|Each| Each.Kind == Kind::MissingRows));
+
+	assert!(Sequential.iter().any(|Each| Each.Kind == Kind::ExtraRows));
+
+	assert_eq!(Sequential, Verify_Rows(&Rows, "regenerate"));
+
+	let Concurrent:Vec<_> = std::thread::scope(|Scope| {
+		let Handles:Vec<_> = (0..4)
+			.map(|_| Scope.spawn(|| Verify_Rows(&Rows, "regenerate")))
+			.collect();
+
+		Handles
+			.into_iter()
+			.map(|Handle| Handle.join().expect("row verify worker"))
+			.collect()
+	});
+
+	for Each in Concurrent {
+		assert_eq!(
+			Each, Sequential,
+			"concurrent row-set verification equals the sequential pass"
+		);
+	}
+}

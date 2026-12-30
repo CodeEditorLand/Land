@@ -4,12 +4,7 @@
 /// skips a missing path so Cargo never reruns the build script every build.
 #[test]
 fn Fn() {
-	let Root = std::env::temp_dir().join(format!(
-		"land-watch-existing-{}",
-		std::process::id()
-	));
-
-	let _ = std::fs::remove_dir_all(&Root);
+	let Root = TestSupport::Scratch::Dir::Fn("land-watch-existing", "tree");
 
 	let Existing_File = Root.join("Existing.rs");
 
@@ -45,7 +40,7 @@ fn Fn() {
 
 	assert!(!Lines.iter().any(|Each| Each.contains("Missing.rs")));
 
-	let _ = std::fs::remove_dir_all(&Root);
+	TestSupport::Scratch::Clean::Fn(&Root);
 }
 
 use Compositional::Build::Build::Struct as Build;

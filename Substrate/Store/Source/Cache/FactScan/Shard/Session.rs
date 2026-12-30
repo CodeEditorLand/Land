@@ -380,9 +380,15 @@ impl Struct {
 							Count = Each;
 
 							Total = Total.saturating_add(Each);
+
+							super::Metrics::Garbage(Shard, Each as u64, 0);
 						},
 
 						Err(Why) => {
+							super::Metrics::Garbage(Shard, 0, 1);
+
+							super::Metrics::Isolated(Shard, 1);
+
 							Errors.push(format!("{}: {Why}", Shard.Name()));
 						},
 					}
@@ -442,9 +448,15 @@ impl Struct {
 								Count = Each;
 
 								Total = Total.saturating_add(Each);
+
+								super::Metrics::Garbage(Shard, Each as u64, 0);
 							},
 
 							Err(Why) => {
+								super::Metrics::Garbage(Shard, 0, 1);
+
+								super::Metrics::Isolated(Shard, 1);
+
 								Errors.push(format!("{}: {Why}", Shard.Name()));
 							},
 						}
@@ -485,7 +497,19 @@ impl Struct {
 
 		Limit:usize,
 	) -> Result<usize, String> {
-		self.Session(Shard)?.Collect_Garbage(Keep, Limit)
+		match self.Session(Shard)?.Collect_Garbage(Keep, Limit) {
+			Ok(Count) => {
+				super::Metrics::Garbage(Shard, Count as u64, 0);
+
+				Ok(Count)
+			},
+
+			Err(Why) => {
+				super::Metrics::Garbage(Shard, 0, 1);
+
+				Err(Why)
+			},
+		}
 	}
 }
 

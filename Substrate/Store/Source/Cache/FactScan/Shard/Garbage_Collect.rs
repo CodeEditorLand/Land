@@ -13,7 +13,9 @@
 //! - `Global(<Configuration>, <Keep>, <Limit>) -> Result<usize, String>`: the same
 //!   GC with one global live-key superset used for every shard database.
 //! - A shard open/GC/compaction error is collected while the other shards still
-//!   run and then reported, so a corrupt or locked shard skips only itself.
+//!   run and then reported, so a corrupt or locked shard skips only itself;
+//!   `Shard::Metrics::Garbage` records each shard's removals/errors and
+//!   `Shard::Metrics::Isolated` records the isolated shard errors.
 //!
 //! ## Limits
 //!
@@ -88,9 +90,19 @@ pub fn Fn(
 		let Remaining = if Limit > 0 { Limit - Removed } else { 0 };
 
 		match Clean(Configuration, Shard, Shard_Keep, Remaining) {
-			Ok(Count) => Removed = Removed.saturating_add(Count),
+			Ok(Count) => {
+				super::Metrics::Garbage(Shard, Count as u64, 0);
 
-			Err(Why) => Errors.push(format!("{}: {Why}", Shard.Name())),
+				Removed = Removed.saturating_add(Count);
+			},
+
+			Err(Why) => {
+				super::Metrics::Garbage(Shard, 0, 1);
+
+				super::Metrics::Isolated(Shard, 1);
+
+				Errors.push(format!("{}: {Why}", Shard.Name()));
+			},
 		}
 	}
 
@@ -131,9 +143,19 @@ pub fn Global(
 		let Remaining = if Limit > 0 { Limit - Removed } else { 0 };
 
 		match Clean(Configuration, Shard, Keep, Remaining) {
-			Ok(Count) => Removed = Removed.saturating_add(Count),
+			Ok(Count) => {
+				super::Metrics::Garbage(Shard, Count as u64, 0);
 
-			Err(Why) => Errors.push(format!("{}: {Why}", Shard.Name())),
+				Removed = Removed.saturating_add(Count);
+			},
+
+			Err(Why) => {
+				super::Metrics::Garbage(Shard, 0, 1);
+
+				super::Metrics::Isolated(Shard, 1);
+
+				Errors.push(format!("{}: {Why}", Shard.Name()));
+			},
 		}
 	}
 

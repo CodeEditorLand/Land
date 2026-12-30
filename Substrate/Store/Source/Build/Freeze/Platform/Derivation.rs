@@ -291,7 +291,10 @@ impl PlatformFreeze {
 			Output
 				.Source
 				.as_ref()
-				.and_then(|At| Hosted::Digest::Stream::Read(At).ok()),
+				.and_then(|At| {
+					Hosted::Digest::Stream::Read(std::path::Path::new(At.as_str()))
+						.ok()
+				}),
 		)];
 
 		Certificate.Invariants = vec![

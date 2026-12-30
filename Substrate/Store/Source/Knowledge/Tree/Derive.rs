@@ -41,50 +41,103 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		}
 	};
 
-	for Each in S!(crate::Contract::Service::Read(Store) |> Default) {
-		Note(&Each.Module, "Service");
-	}
+	// The source tables are independent read-only snapshots; read them
+	// concurrently on the shared Hosted Rayon pool (wasm sequential) and feed
+	// the deterministic accumulator in the fixed table order below.
+	let Readers:[(&'static str, fn(&std::path::Path) -> Vec<String>); 11] = [
+		("Service", |Store| {
+			S!(crate::Contract::Service::Read(Store) |> Default)
+				.into_iter()
+				.map(|Each| Each.Module)
+				.collect()
+		}),
 
-	for Each in S!(crate::Contract::Channel::Read(Store) |> Default) {
-		Note(&Each.Module, "Channel");
-	}
+		("Channel", |Store| {
+			S!(crate::Contract::Channel::Read(Store) |> Default)
+				.into_iter()
+				.map(|Each| Each.Module)
+				.collect()
+		}),
 
-	for Each in S!(crate::Contract::Proxy::Read(Store) |> Default) {
-		Note(&Each.Module, "Proxy");
-	}
+		("Proxy", |Store| {
+			S!(crate::Contract::Proxy::Read(Store) |> Default)
+				.into_iter()
+				.map(|Each| Each.Module)
+				.collect()
+		}),
 
-	for Each in S!(crate::Contract::Schema::Read(Store) |> Default) {
-		Note(&Each.Module, "Schema");
-	}
+		("Schema", |Store| {
+			S!(crate::Contract::Schema::Read(Store) |> Default)
+				.into_iter()
+				.map(|Each| Each.Module)
+				.collect()
+		}),
 
-	for Each in S!(crate::Contract::Command::Read(Store) |> Default) {
-		Note(&Each.Module, "Command");
-	}
+		("Command", |Store| {
+			S!(crate::Contract::Command::Read(Store) |> Default)
+				.into_iter()
+				.map(|Each| Each.Module)
+				.collect()
+		}),
 
-	for Each in S!(crate::Contract::Condition::Read(Store) |> Default) {
-		Note(&Each.Module, "Condition");
-	}
+		("Condition", |Store| {
+			S!(crate::Contract::Condition::Read(Store) |> Default)
+				.into_iter()
+				.map(|Each| Each.Module)
+				.collect()
+		}),
 
-	for Each in S!(crate::Lifecycle::Event::Read(Store) |> Default) {
-		Note(&Each.Module, "Event");
-	}
+		("Event", |Store| {
+			S!(crate::Lifecycle::Event::Read(Store) |> Default)
+				.into_iter()
+				.map(|Each| Each.Module)
+				.collect()
+		}),
 
-	for Each in S!(crate::Lifecycle::StateFamily::Read(Store) |> Default) {
-		Note(&Each.Module, "StateFamily");
-	}
+		("StateFamily", |Store| {
+			S!(crate::Lifecycle::StateFamily::Read(Store) |> Default)
+				.into_iter()
+				.map(|Each| Each.Module)
+				.collect()
+		}),
 
-	for Each in S!(crate::Inventory::Keybinding::Read(Store) |> Default) {
-		Note(&Each.Module, "Keybinding");
-	}
+		("Keybinding", |Store| {
+			S!(crate::Inventory::Keybinding::Read(Store) |> Default)
+				.into_iter()
+				.map(|Each| Each.Module)
+				.collect()
+		}),
 
-	for Each in S!(crate::Interface::ExtensionPoint::Read(Store) |> Default) {
-		Note(&Each.Module, "ExtensionPoint");
-	}
+		("ExtensionPoint", |Store| {
+			S!(crate::Interface::ExtensionPoint::Read(Store) |> Default)
+				.into_iter()
+				.map(|Each| Each.Module)
+				.collect()
+		}),
 
-	for Each in S!(crate::Inventory::Menu::Read(Store) |> Default) {
-		Note(&Each.Module, "Menu");
-	}
+		("Menu", |Store| {
+			S!(crate::Inventory::Menu::Read(Store) |> Default)
+				.into_iter()
+				.map(|Each| Each.Module)
+				.collect()
+		}),
+	];
 
+	#[cfg(not(target_family = "wasm"))]
+	let Tables:Vec<(&'static str, Vec<String>)> =
+		Hosted::Execution::Rayon::Map(&Readers, |(What, Read)| (*What, Read(Store)));
+
+	#[cfg(target_family = "wasm")]
+	let Tables:Vec<(&'static str, Vec<String>)> = Readers
+		.iter()
+		.map(|(What, Read)| (*What, Read(Store)))
+		.collect();
+
+	for (What, Modules) in Tables {
+		for Module in Modules {
+			Note(&Module, What);
+		}
+	}
 	let mut Out:Vec<Type> = Vec::new();
 
 	for (ID, Acc) in By_ID {

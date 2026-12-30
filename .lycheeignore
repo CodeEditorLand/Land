@@ -47,3 +47,24 @@ https://www.npmjs.com/package/astro
 https://www.npmjs.com/package/@tauri-apps/api
 
 # Variation selectors and Unicode in URLs
+
+# Lychee matches patterns against the normalized URL (host is lowercased),
+# so the mixed-case PlayForm entry above does not match the README link
+https://playform.cloud
+
+# Loopback and placeholder hosts used in Rust tests/comments (lychee checks .rs)
+127.0.0.1
+\[::1\]
+http://host/
+https://x/
+
+# Reserved example/test domains used in test fixtures
+example.invalid
+example.test
+no-such-host.invalid
+
+# Templated updater endpoint in .vscode/land-config.json (editor.land grace hold)
+https://releases.editor.land
+
+# Code-signing timestamp endpoint in .vscode/land-config.json (not a documentation link)
+http://timestamp.digicert.com

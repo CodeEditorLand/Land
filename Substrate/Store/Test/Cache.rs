@@ -100,6 +100,9 @@ pub mod Shard_Session;
 #[path = "Cache/Shard_Migration.rs"]
 pub mod Shard_Migration;
 
+#[path = "Cache/Shard_Metrics.rs"]
+pub mod Shard_Metrics;
+
 #[path = "Cache/Session_Remove.rs"]
 pub mod Session_Remove;
 

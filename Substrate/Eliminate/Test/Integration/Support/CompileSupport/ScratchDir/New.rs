@@ -4,18 +4,10 @@ impl super::Struct {
 	pub fn New(Label:&str) -> Self {
 		static Next:AtomicU64 = AtomicU64::new(0);
 
-		let At = std::env::temp_dir().join(format!(
-			"Maintain-eliminate-{}-{}-{}",
-			std::process::id(),
-			Next.fetch_add(1, Ordering::Relaxed),
-			Label
-		));
-
-		let _ = std::fs::remove_dir_all(&At);
-
-		std::fs::create_dir_all(&At).unwrap_or_else(|E| {
-			panic!("create temp dir {}: {}", At.display(), E)
-		});
+		let At = TestSupport::Scratch::Dir::Fn(
+			"Maintain-eliminate",
+			&format!("{}-{Label}", Next.fetch_add(1, Ordering::Relaxed)),
+		);
 
 		use std::sync::atomic::{AtomicU64, Ordering};
 

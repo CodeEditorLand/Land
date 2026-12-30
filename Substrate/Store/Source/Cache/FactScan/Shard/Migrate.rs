@@ -20,6 +20,11 @@
 //!   keep their idempotent writes; the legacy file stays until a copy succeeds
 //!   and its removal succeeds (a removal failure leaves complete shards plus
 //!   the legacy file, and a retry copies identical bytes and retries removal).
+//! - Every pass records per-shard `Shard::Metrics::Migration` counts in
+//!   `Hosted::Cache::Metrics`: `Migrated` rows created/changed, `Kept` rows
+//!   already identical (idempotent retry), `Undecodable` foreign/raw rows kept
+//!   in `Other`, and `Rolled_Back` newly created shard databases removed by a
+//!   failed pass.
 //! - No JSON artifact is written; the only files are the existing shard
 //!   `records.redb` databases.
 //!
@@ -49,15 +54,29 @@ pub fn Fn(
 		.filter(|Shard| super::Path::Fn(Configuration, *Shard).is_file())
 		.collect();
 
-	let Migrated = match Copy(Configuration, &Legacy_Path) {
-		Ok(Count) => Count,
+	let (Migrated, Tallies) = match Copy(Configuration, &Legacy_Path) {
+		Ok(Outcome) => Outcome,
 
 		Err(Why) => {
-			Rollback(Configuration, &Pre_Existing);
+			let Rolled_Back = Rollback(Configuration, &Pre_Existing);
+
+			for Shard in Rolled_Back {
+				super::Metrics::Migration(Shard, 0, 0, 0, 1);
+			}
 
 			return Err(Why);
 		},
 	};
+
+	for (Shard, Each) in Tallies {
+		super::Metrics::Migration(
+			Shard,
+			Each.Migrated,
+			Each.Kept,
+			Each.Undecodable,
+			0,
+		);
+	}
 
 	std::fs::remove_file(&Legacy_Path).map_err(|Why| {
 		format!(
@@ -69,12 +88,21 @@ pub fn Fn(
 	Ok(Migrated)
 }
 
+#[derive(Default)]
+struct Tally {
+	Migrated:u64,
+
+	Kept:u64,
+
+	Undecodable:u64,
+}
+
 /// Copy every legacy row into its shard and flush every touched shard.
 fn Copy(
 	Configuration:&Hosted::FactScan::Configuration::Struct,
 
 	Legacy_Path:&std::path::Path,
-) -> Result<usize, String> {
+) -> Result<(usize, BBTreeMap<Enum, Tally>), String> {
 	let Database = Tabular::Storage::Open::Access::Read::Fn(Legacy_Path)?;
 
 	let Read = Database
@@ -85,6 +113,8 @@ fn Copy(
 		BBTreeMap::new();
 
 	let mut Migrated = 0usize;
+
+	let mut Tallies:BBTreeMap<Enum, Tally> = BBTreeMap::new();
 
 	match Read.open_table(Tabular::Storage::Table::Cache::FactScan::Const) {
 		Ok(Table) => {
@@ -102,7 +132,11 @@ fn Copy(
 				let Record_Bytes = super::super::Record::Record_Bytes(Stored)
 					.unwrap_or(Stored);
 
-				let Shard = super::super::Record::Decode(Record_Bytes, &Key)
+				let Decoded = super::super::Record::Decode(Record_Bytes, &Key);
+
+				let Undecodable = Decoded.is_none();
+
+				let Shard = Decoded
 					.map(|Envelope| super::Of::Relative(&Envelope.Relative))
 					.unwrap_or(Enum::Other);
 
@@ -116,8 +150,23 @@ fn Copy(
 					Shards.insert(Shard, Session);
 				}
 
-				if let Some(Session) = Shards.get_mut(&Shard) {
-					Session.Write_Raw(&Key, Record_Bytes)?;
+				let Changed = match Shards.get_mut(&Shard) {
+					Some(Session) => Session.Write_Raw(&Key, Record_Bytes)?,
+
+					None => false,
+				};
+
+				let Each_Tally = Tallies.entry(Shard).or_default();
+
+				if Undecodable {
+					Each_Tally.Undecodable =
+						Each_Tally.Undecodable.saturating_add(1);
+				}
+
+				if Changed {
+					Each_Tally.Migrated = Each_Tally.Migrated.saturating_add(1);
+				} else {
+					Each_Tally.Kept = Each_Tally.Kept.saturating_add(1);
 				}
 
 				Migrated += 1;
@@ -141,7 +190,7 @@ fn Copy(
 
 	drop(Shards);
 
-	Ok(Migrated)
+	Ok((Migrated, Tallies))
 }
 
 /// Remove shard databases created by a failed copy; pre-existing shards stay.
@@ -149,7 +198,9 @@ fn Rollback(
 	Configuration:&Hosted::FactScan::Configuration::Struct,
 
 	Pre_Existing:&BBTreeSet<Enum>,
-) {
+) -> BBTreeSet<Enum> {
+	let mut Rolled_Back:BBTreeSet<Enum> = BBTreeSet::new();
+
 	for Shard in super::All::Fn() {
 		if Pre_Existing.contains(&Shard) {
 			continue;
@@ -161,8 +212,12 @@ fn Rollback(
 			if let Some(Directory) = Path.parent() {
 				let _ = std::fs::remove_dir(Directory);
 			}
+
+			Rolled_Back.insert(Shard);
 		}
 	}
+
+	Rolled_Back
 }
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};

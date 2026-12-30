@@ -683,14 +683,26 @@ pub fn Invalidate_Prefix(Prefix:&Path) -> usize {
 	Removed
 }
 
+/// Bind the scan cache to the workspace root owning `Path` when no root is
+/// bound yet; returns whether a root is bound afterwards.
+pub fn Ensure_Bound(Path:&Path) -> bool {
+	if Bound_Root().is_some() {
+		return true;
+	}
+
+	if let Some(Root) = crate::File::Workspace_Root::Fn(Path) {
+		Bind(&Root);
+
+		return true;
+	}
+
+	false
+}
+
 /// Invalidate one written path; when no scan cache root is bound, bind the
 /// workspace root owning `Path` first so persistent records are evicted too.
 pub fn Invalidate_Any(Path:&Path) -> usize {
-	if Bound_Root().is_none() {
-		if let Some(Root) = crate::File::Workspace_Root::Fn(Path) {
-			Bind(&Root);
-		}
-	}
+	let _ = Ensure_Bound(Path);
 
 	Invalidate_Path(Path)
 }

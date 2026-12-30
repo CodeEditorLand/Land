@@ -455,6 +455,322 @@ pub fn Shared() -> &'static Counters {
 	Instance.get_or_init(Counters::default)
 }
 
+/// Per-shard fact-cache compaction, garbage-collection and migration counters.
+#[derive(Default)]
+pub struct Shard_Counters {
+	Compaction_Evaluations:AtomicU64,
+
+	Compactions:AtomicU64,
+
+	Compaction_No_Progress:AtomicU64,
+
+	Compaction_Skipped:AtomicU64,
+
+	Compaction_Failed:AtomicU64,
+
+	Compaction_Reclaimed_Bytes:AtomicU64,
+
+	Compaction_Last_Reclaimable_Bytes:AtomicU64,
+
+	Compaction_Last_Reclaimed_Bytes:AtomicU64,
+
+	Garbage_Removed:AtomicU64,
+
+	Garbage_Errors:AtomicU64,
+
+	Migration_Migrated:AtomicU64,
+
+	Migration_Kept:AtomicU64,
+
+	Migration_Undecodable:AtomicU64,
+
+	Migration_Rolled_Back:AtomicU64,
+
+	Migration_Index_Repaired:AtomicU64,
+
+	Migration_Index_Removed:AtomicU64,
+
+	Migration_Manifest_Repaired:AtomicU64,
+
+	Corruption_Isolated:AtomicU64,
+}
+
+/// Plain-data view of one shard's counters.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Shard_Snapshot {
+	/// Shard label (`fact-cache/<shard>`).
+	pub Label:String,
+
+	pub Compaction_Evaluations:u64,
+
+	pub Compactions:u64,
+
+	pub Compaction_No_Progress:u64,
+
+	pub Compaction_Skipped:u64,
+
+	pub Compaction_Failed:u64,
+
+	pub Compaction_Reclaimed_Bytes:u64,
+
+	pub Compaction_Last_Reclaimable_Bytes:u64,
+
+	pub Compaction_Last_Reclaimed_Bytes:u64,
+
+	pub Garbage_Removed:u64,
+
+	pub Garbage_Errors:u64,
+
+	pub Migration_Migrated:u64,
+
+	pub Migration_Kept:u64,
+
+	pub Migration_Undecodable:u64,
+
+	pub Migration_Rolled_Back:u64,
+
+	pub Migration_Index_Repaired:u64,
+
+	pub Migration_Index_Removed:u64,
+
+	pub Migration_Manifest_Repaired:u64,
+
+	pub Corruption_Isolated:u64,
+}
+
+impl Shard_Counters {
+	/// Record one compaction scheduler verdict for this shard.
+	pub fn Compaction(
+		&self,
+
+		Verdict:Compaction_Verdict,
+
+		Reclaimable_Bytes:u64,
+
+		Reclaimed_Bytes:u64,
+	) {
+		self.Compaction_Evaluations.fetch_add(1, Ordering::Relaxed);
+
+		match Verdict {
+			Compaction_Verdict::Skipped => {
+				self.Compaction_Skipped.fetch_add(1, Ordering::Relaxed)
+			},
+
+			Compaction_Verdict::Compacted => {
+				self.Compactions.fetch_add(1, Ordering::Relaxed)
+			},
+
+			Compaction_Verdict::No_Progress => {
+				self.Compaction_No_Progress.fetch_add(1, Ordering::Relaxed)
+			},
+
+			Compaction_Verdict::Failed => {
+				self.Compaction_Failed.fetch_add(1, Ordering::Relaxed)
+			},
+		};
+
+		self.Compaction_Reclaimed_Bytes
+			.fetch_add(Reclaimed_Bytes, Ordering::Relaxed);
+
+		self.Compaction_Last_Reclaimable_Bytes
+			.store(Reclaimable_Bytes, Ordering::Relaxed);
+
+		self.Compaction_Last_Reclaimed_Bytes
+			.store(Reclaimed_Bytes, Ordering::Relaxed);
+	}
+
+	/// Record one garbage-collection pass for this shard.
+	pub fn Garbage(&self, Removed:u64, Errors:u64) {
+		self.Garbage_Removed.fetch_add(Removed, Ordering::Relaxed);
+
+		self.Garbage_Errors.fetch_add(Errors, Ordering::Relaxed);
+	}
+
+	/// Record one legacy-cache migration pass for this shard.
+	pub fn Migration(
+		&self,
+
+		Migrated:u64,
+
+		Kept:u64,
+
+		Undecodable:u64,
+
+		Rolled_Back:u64,
+	) {
+		self.Migration_Migrated.fetch_add(Migrated, Ordering::Relaxed);
+
+		self.Migration_Kept.fetch_add(Kept, Ordering::Relaxed);
+
+		self.Migration_Undecodable
+			.fetch_add(Undecodable, Ordering::Relaxed);
+
+		self.Migration_Rolled_Back
+			.fetch_add(Rolled_Back, Ordering::Relaxed);
+	}
+
+	/// Record one verification/repair pass for this shard.
+	pub fn Migration_Repair(
+		&self,
+
+		Index_Repaired:u64,
+
+		Index_Removed:u64,
+
+		Manifest_Repaired:u64,
+	) {
+		self.Migration_Index_Repaired
+			.fetch_add(Index_Repaired, Ordering::Relaxed);
+
+		self.Migration_Index_Removed
+			.fetch_add(Index_Removed, Ordering::Relaxed);
+
+		self.Migration_Manifest_Repaired
+			.fetch_add(Manifest_Repaired, Ordering::Relaxed);
+	}
+
+	/// Record one or more shard errors isolated while other shards continued.
+	pub fn Isolated(&self, Count:u64) {
+		self.Corruption_Isolated.fetch_add(Count, Ordering::Relaxed);
+	}
+
+	/// Snapshot this shard's counters under `Label`.
+	pub fn Snapshot(&self, Label:&str) -> Shard_Snapshot {
+		Shard_Snapshot {
+			Label:Label.to_string(),
+
+			Compaction_Evaluations:self
+				.Compaction_Evaluations
+				.load(Ordering::Relaxed),
+
+			Compactions:self.Compactions.load(Ordering::Relaxed),
+
+			Compaction_No_Progress:self
+				.Compaction_No_Progress
+				.load(Ordering::Relaxed),
+
+			Compaction_Skipped:self.Compaction_Skipped.load(Ordering::Relaxed),
+
+			Compaction_Failed:self.Compaction_Failed.load(Ordering::Relaxed),
+
+			Compaction_Reclaimed_Bytes:self
+				.Compaction_Reclaimed_Bytes
+				.load(Ordering::Relaxed),
+
+			Compaction_Last_Reclaimable_Bytes:self
+				.Compaction_Last_Reclaimable_Bytes
+				.load(Ordering::Relaxed),
+
+			Compaction_Last_Reclaimed_Bytes:self
+				.Compaction_Last_Reclaimed_Bytes
+				.load(Ordering::Relaxed),
+
+			Garbage_Removed:self.Garbage_Removed.load(Ordering::Relaxed),
+
+			Garbage_Errors:self.Garbage_Errors.load(Ordering::Relaxed),
+
+			Migration_Migrated:self.Migration_Migrated.load(Ordering::Relaxed),
+
+			Migration_Kept:self.Migration_Kept.load(Ordering::Relaxed),
+
+			Migration_Undecodable:self.Migration_Undecodable.load(Ordering::Relaxed),
+
+			Migration_Rolled_Back:self.Migration_Rolled_Back.load(Ordering::Relaxed),
+
+			Migration_Index_Repaired:self
+				.Migration_Index_Repaired
+				.load(Ordering::Relaxed),
+
+			Migration_Index_Removed:self
+				.Migration_Index_Removed
+				.load(Ordering::Relaxed),
+
+			Migration_Manifest_Repaired:self
+				.Migration_Manifest_Repaired
+				.load(Ordering::Relaxed),
+
+			Corruption_Isolated:self.Corruption_Isolated.load(Ordering::Relaxed),
+		}
+	}
+}
+
+impl Shard_Snapshot {
+	/// Render one tab-free `key=value` diagnostic line.
+	pub fn Line(&self) -> String {
+		format!(
+			"shard={} compaction_evaluations={} compaction_compacted={} compaction_no_progress={} compaction_skipped={} compaction_failed={} compaction_reclaimed_bytes={} garbage_removed={} garbage_errors={} migration_migrated={} migration_kept={} migration_undecodable={} migration_rolled_back={} migration_index_repaired={} migration_index_removed={} migration_manifest_repaired={} corruption_isolated={}",
+			self.Label.replace('\t', " "),
+
+			self.Compaction_Evaluations,
+
+			self.Compactions,
+
+			self.Compaction_No_Progress,
+
+			self.Compaction_Skipped,
+
+			self.Compaction_Failed,
+
+			self.Compaction_Reclaimed_Bytes,
+
+			self.Garbage_Removed,
+
+			self.Garbage_Errors,
+
+			self.Migration_Migrated,
+
+			self.Migration_Kept,
+
+			self.Migration_Undecodable,
+
+			self.Migration_Rolled_Back,
+
+			self.Migration_Index_Repaired,
+
+			self.Migration_Index_Removed,
+
+			self.Migration_Manifest_Repaired,
+
+			self.Corruption_Isolated,
+		)
+	}
+}
+
+fn Shard_Registry() -> &'static Mutex<BBTreeMap<String, Arc<Shard_Counters>>> {
+	static Registry:OnceLock<Mutex<BBTreeMap<String, Arc<Shard_Counters>>>> =
+		OnceLock::new();
+
+	Registry.get_or_init(|| Mutex::new(BBTreeMap::new()))
+}
+
+/// The per-shard counter set for `Label`, created on first use.
+pub fn Shard(Label:&str) -> Arc<Shard_Counters> {
+	let mut Guard = Shard_Registry()
+		.lock()
+		.unwrap_or_else(|Poisoned| Poisoned.into_inner());
+
+	if let Some(Each) = Guard.get(Label) {
+		return Each.clone();
+	}
+
+	let Counters = Arc::new(Shard_Counters::default());
+
+	Guard.insert(Label.to_string(), Counters.clone());
+
+	Counters
+}
+
+/// Every shard counter snapshot in label order.
+pub fn Shards() -> Vec<Shard_Snapshot> {
+	let Guard = Shard_Registry()
+		.lock()
+		.unwrap_or_else(|Poisoned| Poisoned.into_inner());
+
+	Guard
+		.iter()
+		.map(|(Label, Counters)| Counters.Snapshot(Label))
+		.collect()
+}
 impl Snapshot {
 	/// Render one tab-free `key=value` diagnostic line.
 	pub fn Line(&self) -> String {

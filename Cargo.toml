@@ -60,11 +60,28 @@ members = [
 	"Element/Maintain",
 	"Element/Maintain/Boundary",
 	"Element/Maintain/CodegenContract",
+	"Element/Maintain/CodegenDiagnosticRegistry",
+	"Element/Maintain/CodegenDirectoryFence",
+	"Element/Maintain/CodegenEndpoint",
 	"Element/Maintain/CodegenEngine",
-	"Element/Maintain/CodegenGenerator",
+	"Element/Maintain/CodegenEnvironmentDescriptor",
+	"Element/Maintain/CodegenEnvironmentRegistry",
+	"Element/Maintain/CodegenIdentity",
+	"Element/Maintain/CodegenLanguageFeatureSurface",
+	"Element/Maintain/CodegenMainThreadProtocol",
+	"Element/Maintain/CodegenObjectOwnership",
 	"Element/Maintain/CodegenOutput",
+	"Element/Maintain/CodegenPathLayout",
 	"Element/Maintain/CodegenProduct",
+	"Element/Maintain/CodegenProtocol",
+	"Element/Maintain/CodegenReverse",
+	"Element/Maintain/CodegenServices",
+	"Element/Maintain/CodegenSkyBridgeAdapters",
+	"Element/Maintain/CodegenSurface",
 	"Element/Maintain/CodegenSync",
+	"Element/Maintain/CodegenTerminalRegistry",
+	"Element/Maintain/CodegenURISchemeRegistry",
+	"Element/Maintain/CodegenValueConverters",
 	"Element/Maintain/Compile",
 	"Element/Maintain/Container",
 	"Element/Maintain/DecisionPolicy",
@@ -74,10 +91,12 @@ members = [
 	"Element/Maintain/DeriveDTO",
 	"Element/Maintain/DeriveEditor",
 	"Element/Maintain/DeriveFactKeys",
+	"Element/Maintain/DeriveHandler",
 	"Element/Maintain/DeriveImplementation",
 	"Element/Maintain/DeriveReverse",
 	"Element/Maintain/DeriveRun",
 	"Element/Maintain/DeriveRuntime",
+	"Element/Maintain/DeriveSkyChannel",
 	"Element/Maintain/DeriveTrack",
 	"Element/Maintain/DeriveTransport",
 	"Element/Maintain/FeatureCore",
@@ -135,11 +154,28 @@ Air = { package = "Air", path = "Element/Air" }
 Boundary = { path = "Element/Maintain/Boundary" }
 Cache = { path = "Element/Cache" }
 CodegenContract = { path = "Element/Maintain/CodegenContract" }
+CodegenDiagnosticRegistry = { path = "Element/Maintain/CodegenDiagnosticRegistry" }
+CodegenDirectoryFence = { path = "Element/Maintain/CodegenDirectoryFence" }
+CodegenEndpoint = { path = "Element/Maintain/CodegenEndpoint" }
 CodegenEngine = { path = "Element/Maintain/CodegenEngine" }
-CodegenGenerator = { path = "Element/Maintain/CodegenGenerator" }
+CodegenEnvironmentDescriptor = { path = "Element/Maintain/CodegenEnvironmentDescriptor" }
+CodegenEnvironmentRegistry = { path = "Element/Maintain/CodegenEnvironmentRegistry" }
+CodegenIdentity = { path = "Element/Maintain/CodegenIdentity" }
+CodegenLanguageFeatureSurface = { path = "Element/Maintain/CodegenLanguageFeatureSurface" }
+CodegenMainThreadProtocol = { path = "Element/Maintain/CodegenMainThreadProtocol" }
+CodegenObjectOwnership = { path = "Element/Maintain/CodegenObjectOwnership" }
 CodegenOutput = { path = "Element/Maintain/CodegenOutput" }
+CodegenPathLayout = { path = "Element/Maintain/CodegenPathLayout" }
 CodegenProduct = { path = "Element/Maintain/CodegenProduct" }
+CodegenProtocol = { path = "Element/Maintain/CodegenProtocol" }
+CodegenReverse = { path = "Element/Maintain/CodegenReverse" }
+CodegenServices = { path = "Element/Maintain/CodegenServices" }
+CodegenSkyBridgeAdapters = { path = "Element/Maintain/CodegenSkyBridgeAdapters" }
+CodegenSurface = { path = "Element/Maintain/CodegenSurface" }
 CodegenSync = { path = "Element/Maintain/CodegenSync" }
+CodegenTerminalRegistry = { path = "Element/Maintain/CodegenTerminalRegistry" }
+CodegenURISchemeRegistry = { path = "Element/Maintain/CodegenURISchemeRegistry" }
+CodegenValueConverters = { path = "Element/Maintain/CodegenValueConverters" }
 Common = { path = "Element/Common" }
 Compile = { path = "Element/Maintain/Compile" }
 Container = { path = "Element/Maintain/Container" }
@@ -150,10 +186,12 @@ DeriveDiscard = { path = "Element/Maintain/DeriveDiscard" }
 DeriveDTO = { path = "Element/Maintain/DeriveDTO" }
 DeriveEditor = { path = "Element/Maintain/DeriveEditor" }
 DeriveFactKeys = { path = "Element/Maintain/DeriveFactKeys" }
+DeriveHandler = { path = "Element/Maintain/DeriveHandler" }
 DeriveImplementation = { path = "Element/Maintain/DeriveImplementation" }
 DeriveReverse = { path = "Element/Maintain/DeriveReverse" }
 DeriveRun = { path = "Element/Maintain/DeriveRun" }
 DeriveRuntime = { path = "Element/Maintain/DeriveRuntime" }
+DeriveSkyChannel = { path = "Element/Maintain/DeriveSkyChannel" }
 DeriveTrack = { path = "Element/Maintain/DeriveTrack" }
 DeriveTransport = { path = "Element/Maintain/DeriveTransport" }
 Echo = { path = "Element/Echo" }

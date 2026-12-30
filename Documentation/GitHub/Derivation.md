@@ -115,10 +115,16 @@ typed value; the upstream key becomes a predecessor of the caller's key.
 | `Derivation::Conformance::Domain`                            | `Maintain.Conformance`       | canonical provenance certificate for the recorded Reactor conformance rows        |
 
 `Catalog::All()` lists the entries, `Catalog::Validate()` reports structural
-registry findings (including non-canonical id spelling), `Catalog::JSON()`
-projects `Land.DerivationCatalog/1`, `Catalog::Run_All(&Machine, &Root)` derives
-every domain, and `Catalog::Shared_Machine()` returns a process-wide machine
-carrying the `Facts::Prelude` so memoization survives across calls. Every row
+registry findings (including non-canonical id spelling) through the typed
+`Registry` tables and `::GeneratorRegistry` ledger rows,
+`Catalog::Ledger_Findings(&Root)` compares the published
+`DerivedGenerationRegistry` rows with those tables through
+`Registry::Ledger_Findings`, and `Registry::Projection::Rows()` publishes that
+derived ledger projection. There is no catalog JSON document: the typed
+`Registry::Ledger::Fn()` view and the provenance manifest (`Provenance`) are the
+canonical metadata owners. `Catalog::Run_All(&Machine, &Root)` derives every
+domain, and `Catalog::Shared_Machine()` returns a process-wide machine carrying
+the `Facts::Prelude` so memoization survives across calls. Every row
 also carries `Emit` and `Check` function pointers:
 `Catalog::{Find, Emit_One, Check_One, Emit_All, Check_All}` select rows by id
 and drive `Machine::Emit` / `Machine::Check`, so one catalog-driven CLI verb

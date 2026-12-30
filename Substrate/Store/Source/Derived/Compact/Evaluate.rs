@@ -4,9 +4,11 @@
 //!
 //! - `Fn(<Store>, <Policy>) -> Result<Decision::Struct, String>`: an absent
 //!   store is `Ok(Reason::Absent)` and creates nothing; an existing store is
-//!   measured read-only and decided with `Decision::Decide` and the
-//!   process-local no-op suppression state from `Metrics::Suppressed`.
-//! - `MUST NOT` write or compact; the decision is pure after the read-only
+//!   measured through `Measure::Fn` (one empty aborted write transaction for
+//!   redb's `DatabaseStats`, never a commit) and decided with
+//!   `Decision::Decide` and the process-local no-op suppression state from
+//!   `Metrics::Suppressed`.
+//! - `MUST NOT` compact or change any row; the decision is pure after the
 //!   measurement.
 //!
 //! ## Limits
@@ -35,5 +37,7 @@ pub fn Fn(
 
 	Ok(Decision::Decide(&Usage, Policy, Suppressed))
 }
+
+use std::path::Path;
 
 use super::{Decision, Decision::Reason, Measure, Metrics, Policy, Usage};

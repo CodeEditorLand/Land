@@ -92,39 +92,62 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 		}
 	}
 
-	for Family in crate::Foundation::Family::All::Fn() {
-		// Internal families are the store's own journals (Reduction, Commitlog,
-		// Receipt, Step, Plan, ProducedBy): every reducer run appends a row to
-		// one, so deriving their keys would make `Key::Collect` and
-		// `Check::Run` chase each other's writes and the cascade would never
-		// settle.
-		if Family.Visibility == "Internal" {
-			continue;
-		}
+	// Each non-internal family's key rows are derived from independent
+	// read-only store tables; read them concurrently on the shared Hosted Rayon
+	// pool (wasm sequential) and fold in family order below; Out is sorted by
+	// key afterwards.
+	let Families:Vec<Tabular::Record::Descriptor::Struct> =
+		crate::Foundation::Family::All::Fn()
+			.into_iter()
+			.filter(|Family| Family.Visibility != "Internal")
+			.collect();
 
+	let Read_Family = |Family:&Tabular::Record::Descriptor::Struct| -> Vec<Type> {
 		match Family.Key_Mode {
-			Tabular::Record::Descriptor::Key_Mode::Enum::None => {},
+			Tabular::Record::Descriptor::Key_Mode::Enum::None => Vec::new(),
 
 			Tabular::Record::Descriptor::Key_Mode::Enum::Summary => {
 				let IDs = S!((Family.IDs)(Store) |> Default);
 
 				let Digest = Projective::File::Digest_Of::Fn(&IDs.join("\n"));
 
-				Push(
-					Family.Name,
-					&format!("{}@{}", IDs.len(), &Digest[..12]),
-					Family.Name,
-				);
+				vec![Type {
+					Family:Family.Name.to_string(),
+
+					ID:format!("{}@{}", IDs.len(), &Digest[..12]),
+
+					Source:Family.Name.to_string(),
+				}]
 			},
 
 			Tabular::Record::Descriptor::Key_Mode::Enum::Full => {
-				for ID in S!((Family.IDs)(Store) |> Default) {
-					Push(Family.Name, &ID, Family.Name);
-				}
+				S!((Family.IDs)(Store) |> Default)
+					.into_iter()
+					.map(|ID| Type {
+						Family:Family.Name.to_string(),
+
+						ID,
+
+						Source:Family.Name.to_string(),
+					})
+					.collect()
 			},
 		}
-	}
+	};
 
+	#[cfg(not(target_family = "wasm"))]
+	let Family_Rows:Vec<Vec<Type>> =
+		Hosted::Execution::Rayon::Map(&Families, |Family| Read_Family(Family));
+
+	#[cfg(target_family = "wasm")]
+	let Family_Rows:Vec<Vec<Type>> = Families
+		.iter()
+		.map(|Family| Read_Family(Family))
+		.collect();
+
+	for Rows in Family_Rows {
+		Out.extend(Rows);
+	}
 	for Each in crate::Projection::Subscription::Read(Store)? {
 		if Each.Consumer == "Cfg" {
 			Push("Flag", &Each.Detail, "Subscription");

@@ -592,6 +592,208 @@ fn CollectEvictsStaleEntriesHealsCorruptionAndInvalidatesCrossOwnerInputs() {
 }
 
 #[test]
+fn InvalidateAnyBindsWorkspaceAndEvictsPersistentRecords() {
+	let _Guard = Lock();
+
+	let Root = crate::Support::Root::Fn("HostedScanInvalidateAny");
+
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+
+	Scan::Cache::Bind(&Root);
+
+	let File = Root.join("source.rs");
+
+	std::fs::write(&File, "alpha").unwrap();
+
+	let First = Scan::File::Parsed::<String>(
+		"scan-test-invalidate-any",
+		&File,
+		|Text| Text.to_string(),
+	)
+	.expect("first");
+
+	assert_eq!(&*First, "alpha");
+
+	Scan::Cache::Unbind();
+
+	assert!(Scan::Cache::Invalidate_Any(&File) >= 1);
+
+	let Second = Scan::File::Parsed::<String>(
+		"scan-test-invalidate-any",
+		&File,
+		|_| String::from("after-invalidate"),
+	)
+	.expect("second");
+
+	assert_eq!(&*Second, "after-invalidate");
+
+	Scan::Cache::Unbind();
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn CacheIntegrityHealsTruncatedAndForeignEntriesAndCollectsMetrics() {
+	let _Guard = Lock();
+
+	let Root = crate::Support::Root::Fn("HostedScanIntegrity");
+
+	Scan::Cache::Bind(&Root);
+
+	let Dir = Root.join("Generated");
+
+	std::fs::create_dir_all(&Dir).unwrap();
+
+	let A = Dir.join("A.rs");
+
+	let B = Dir.join("B.rs");
+
+	std::fs::write(&A, "alpha").unwrap();
+
+	std::fs::write(&B, "beta").unwrap();
+
+	let _ = Scan::File::Parsed::<String>("scan-test-integrity", &A, |Text| {
+		Text.to_string()
+	})
+	.expect("a");
+
+	let _ = Scan::File::Parsed::<String>("scan-test-integrity", &B, |Text| {
+		Text.to_string()
+	})
+	.expect("b");
+
+	let (Digest_A, _) = Scan::Tree::Directory(&Dir).expect("directory");
+
+	let Cache_Root = Scan::Cache::Bound_Root().expect("root");
+
+	let Entries:Vec<std::path::PathBuf> = Hosted::Walk::FilesAny::Fn(&Cache_Root, &[])
+		.into_iter()
+		.filter(|Path| {
+			Path.extension().and_then(|Each| Each.to_str()) == Some("entry")
+		})
+		.collect();
+
+	assert!(Entries.len() >= 3);
+
+	// Truncated and foreign-schema entries are both corrupt misses; corrupt
+	// every slot so parsed rows and the directory manifest must all heal.
+	for (Index, Path) in Entries.iter().enumerate() {
+		if Index % 2 == 0 {
+			std::fs::write(Path, b"{\"Schema\":").unwrap();
+		} else {
+			std::fs::write(Path, b"{\"Schema\":\"foreign/1\",\"Namespace\":\"collector-scan\",\"Name\":\"foreign\",\"Producer\":\"x\",\"Source\":\"x\",\"Payload\":null}").unwrap();
+		}
+	}
+
+	Scan::Cache::Clear();
+
+	let Healed_A = Scan::File::Parsed::<String>(
+		"scan-test-integrity",
+		&A,
+		|Text| Text.to_string(),
+	)
+	.expect("healed a");
+
+	assert_eq!(&*Healed_A, "alpha");
+
+	let Healed_B = Scan::File::Parsed::<String>(
+		"scan-test-integrity",
+		&B,
+		|Text| Text.to_string(),
+	)
+	.expect("healed b");
+
+	assert_eq!(&*Healed_B, "beta");
+
+	let (After_Digest, _) = Scan::Tree::Directory(&Dir).expect("after heal");
+
+	assert_eq!(After_Digest, Digest_A);
+
+	// Corrupt one persisted slot again so collection removes a corrupt record.
+	std::fs::write(&Entries[0], b"{\"Schema\":\"foreign/2\"}").unwrap();
+
+	let Report = Scan::Cache::Collect_After_Write(&Root);
+
+	assert!(Report.Bound);
+
+	assert!(Report.Bounds.Corrupt_Removed >= 1);
+
+	assert!(Report.Kept >= 1);
+
+	let Metrics = Scan::Metrics::Snapshot();
+
+	assert!(Metrics.Gc_Runs >= 1);
+
+	assert!(Metrics.Gc_Kept >= 1);
+
+	assert!(Metrics.Line().contains("gc_runs="));
+
+	assert!(Metrics.Line().contains("gc_removed="));
+
+	// Modified file: Collect_After_Write evicts stale parsed and directory rows.
+	std::fs::write(&A, "alpha-plus").unwrap();
+
+	let After = Scan::Cache::Collect_After_Write(&Root);
+
+	assert!(After.File_Evicted >= 1);
+
+	assert!(After.Directory_Evicted >= 1);
+
+	assert!(Scan::Metrics::Snapshot().Gc_Removed >= 2);
+
+	Scan::Cache::Unbind();
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn CollectUnboundPrunesStaleProcessRecordsAndCountsMetrics() {
+	let _Guard = Lock();
+
+	let Root = crate::Support::Root::Fn("HostedScanUnboundCollect");
+
+	let File = Root.join("source.txt");
+
+	std::fs::write(&File, "alpha").unwrap();
+
+	let _ = Scan::File::Parsed::<String>("scan-test-unbound", &File, |Text| {
+		Text.to_string()
+	})
+	.expect("parse");
+
+	let Dir = Root.join("Tree");
+
+	std::fs::create_dir_all(&Dir).unwrap();
+
+	std::fs::write(Dir.join("A.txt"), "one").unwrap();
+
+	let _ = Scan::Tree::Directory(&Dir).expect("dir");
+
+	std::fs::remove_file(&File).unwrap();
+
+	std::fs::remove_dir_all(&Dir).unwrap();
+
+	let Report = Scan::Cache::Collect();
+
+	assert!(!Report.Bound);
+
+	assert!(Report.Process_Pruned >= 1);
+
+	assert!(Scan::Metrics::Snapshot().Gc_Runs >= 1);
+
+	assert!(Scan::Metrics::Snapshot().Gc_Removed >= 1);
+
+	assert!(
+		Scan::File::Parsed::<String>("scan-test-unbound", &File, |Text| {
+			Text.to_string()
+		})
+		.is_err()
+	);
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
 fn LargeFileDigestStreamsThroughBoundedChunks() {
 	let Root = crate::Support::Root::Fn("HostedScanLarge");
 

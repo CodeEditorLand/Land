@@ -3,18 +3,23 @@
 //! ## Contract
 //!
 //! - `Fn(<Store>) -> Result<Usage::Struct, String>` MUST refuse an absent store
-//!   without creating it, open the database read-only through
-//!   `Tabular::Storage::Open::Access::Read`, read redb's `DatabaseStats` and
-//!   the on-disk file length, and return the measured usage.
-//! - `MUST NOT` write, compact or hold the single-writer lock.
+//!   without creating it, open the shared single-writer handle through
+//!   `Tabular::Storage::Open::Access::Write`, begin one empty write transaction,
+//!   read redb's `DatabaseStats`, abort the transaction without committing and
+//!   drop the handle; it never changes a row, commits or compacts.
+//! - The on-disk file length plus the measured page usage derive
+//!   `Usage::Struct`.
 //!
 //! ## Limits
 //!
-//! - redb 5.0.1 exposes database-wide stats only; there is no per-table page
-//!   count inside one shared database file. `DatabaseStats` is computed by
-//!   walking each table's btree, so one read-only stats pass is paid per
-//!   evaluation while below-threshold and no-op databases avoid the writer open
-//!   and compaction.
+//! - redb 5.0.1 exposes `DatabaseStats` only on `WriteTransaction` (not on
+//!   `ReadTransaction`), so one empty aborted write transaction is the
+//!   read-only-equivalent measurement; a live writer in another handle refuses
+//!   the open and the evaluation reports the error.
+//! - redb exposes database-wide stats only; there is no per-table page count
+//!   inside one shared database file. `DatabaseStats` walks each table's btree,
+//!   so one stats pass is paid per evaluation while below-threshold and no-op
+//!   databases avoid the compaction itself.
 
 /// Measure one redb database's on-disk usage and free-page estimate.
 pub fn Fn(Store:&Path) -> Result<Usage::Struct, String> {
@@ -28,15 +33,21 @@ pub fn Fn(Store:&Path) -> Result<Usage::Struct, String> {
 		})?
 		.len();
 
-	let Inner = Tabular::Storage::Open::Access::Read::Fn(Store)?;
+	let DB = Tabular::Storage::Open::Access::Write::Fn(Store)?;
 
-	let Read = Inner
-		.begin_read()
-		.map_err(|Problem| format!("begin measure read: {Problem}"))?;
+	let Write = DB
+		.begin_write()
+		.map_err(|Problem| format!("begin measure write: {Problem}"))?;
 
-	let Stats = Read
+	let Stats = Write
 		.stats()
 		.map_err(|Problem| format!("measure store stats: {Problem}"))?;
+
+	Write
+		.abort()
+		.map_err(|Problem| format!("abort measure write: {Problem}"))?;
+
+	drop(DB);
 
 	let Page_Bytes = Stats.page_size() as u64;
 
@@ -76,7 +87,5 @@ pub fn Fn(Store:&Path) -> Result<Usage::Struct, String> {
 }
 
 use std::path::Path;
-
-use redb::ReadableDatabase;
 
 use super::Usage;

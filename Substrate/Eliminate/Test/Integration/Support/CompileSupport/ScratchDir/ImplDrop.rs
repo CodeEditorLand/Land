@@ -1,7 +1,7 @@
 //! # Eliminate::Test::Integration::Support::CompileSupport::ScratchDir::ImplDrop
 
 impl Drop for super::Struct {
-	fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.0); }
+	fn drop(&mut self) { TestSupport::Scratch::Clean::Fn(&self.0); }
 }
 
 use Eliminate::{Contract::Options, Transform};

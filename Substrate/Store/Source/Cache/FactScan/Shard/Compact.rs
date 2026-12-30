@@ -9,14 +9,17 @@
 //!   absent shard database is `Ok(false)` and creates nothing. The scheduler
 //!   applies the reclaimable-bytes, free-page ratio and write-amplification
 //!   thresholds, skips no-op compactions and records why-compacted metrics per
-//!   shard path.
+//!   shard path; `Shard::Metrics::Compaction` records the per-shard verdict
+//!   (compacted/skipped/no-progress/failed and reclaimed bytes).
 //! - `Fn(<Configuration>, <Removed>) -> Result<usize, String>`: schedules only
 //!   the shards whose name is in `Removed` (a shard that removed records in
 //!   this pass) or, when the total size of all existing shard databases exceeds
 //!   `Legacy_Bloat_Multiple` times `Max_Bytes`, every existing shard (the
 //!   scheduler still skips shards without enough reclaimable free bytes). Every
-//!   other shard is untouched. Returns the number of shards whose compaction
-//!   made progress.
+//!   other existing shard is untouched and recorded as per-shard skipped; a
+//!   failing shard is recorded failed + isolated while the other candidate
+//!   shards still run, then reported. Returns the number of shards whose
+//!   compaction made progress.
 //! - The single-database `Cache::FactScan::Compact::Fn` is the same scheduler
 //!   behind one shard configuration; the sharded owner calls `Schedule::Fn`
 //!   directly so each shard carries its own path and label.
@@ -46,15 +49,43 @@ pub fn One(
 		return Ok(false);
 	}
 
-	let Label = format!("fact-cache/{}", Shard.Name());
+	let Label = super::Metrics::Label(Shard);
 
-	let Outcome = crate::Derived::Compact::Schedule::Fn(
+	let Outcome = match crate::Derived::Compact::Schedule::Fn(
 		&Path,
 
 		&Label,
 
 		&crate::Derived::Compact::Policy::Default(),
-	)?;
+	) {
+		Ok(Outcome) => Outcome,
+
+		Err(Why) => {
+			super::Metrics::Compaction(Shard, Compaction_Verdict::Failed, 0, 0);
+
+			return Err(Why);
+		},
+	};
+
+	let Verdict = if Outcome.Compacted {
+		Compaction_Verdict::Compacted
+	} else if Outcome.Reason == Reason::No_Progress {
+		Compaction_Verdict::No_Progress
+	} else if Outcome.Reason == Reason::Failed {
+		Compaction_Verdict::Failed
+	} else {
+		Compaction_Verdict::Skipped
+	};
+
+	super::Metrics::Compaction(
+		Shard,
+
+		Verdict,
+
+		Outcome.Before.Reclaimable_Bytes,
+
+		Outcome.Reclaimed_Bytes,
+	);
 
 	Ok(Outcome.Compacted)
 }
@@ -88,6 +119,8 @@ pub fn Fn(
 
 	let mut Compacted = 0usize;
 
+	let mut Errors:Vec<String> = Vec::new();
+
 	for Shard in super::All::Fn() {
 		let Shard_Configuration = super::Configuration::Fn(Configuration, Shard);
 
@@ -98,15 +131,32 @@ pub fn Fn(
 		}
 
 		if !Removed.contains(&Shard) && !Bloated {
+			super::Metrics::Compaction(Shard, Compaction_Verdict::Skipped, 0, 0);
+
 			continue;
 		}
 
-		if One(Configuration, Shard)? {
-			Compacted += 1;
+		match One(Configuration, Shard) {
+			Ok(true) => Compacted += 1,
+
+			Ok(false) => {},
+
+			Err(Why) => {
+				super::Metrics::Isolated(Shard, 1);
+
+				Errors.push(format!("{}: {Why}", Shard.Name()));
+			},
 		}
 	}
 
-	Ok(Compacted)
+	if Errors.is_empty() {
+		Ok(Compacted)
+	} else {
+		Err(Errors.join("; "))
+	}
 }
 
 use bbtree::unsync::BBTreeSet;
+use Hosted::Cache::Metrics::Compaction_Verdict;
+
+use crate::Derived::Compact::Decision::Reason;

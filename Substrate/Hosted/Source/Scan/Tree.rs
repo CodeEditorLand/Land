@@ -244,6 +244,8 @@ fn Record(Dir:&Path) -> Result<super::Cache::Directory_Record, String> {
 
 	Count(&super::Metrics::Shared().Directory_Misses);
 
+	super::Cache::Ensure_Bound(Dir);
+
 	let Persistent = super::Cache::Persistent();
 
 	let Persistent_Key = match &Persistent {

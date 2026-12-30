@@ -622,6 +622,8 @@ fn Collect(
 ) -> Hosted::Cache::Collect::Report {
 	let Workspace = Context.Workspace.clone();
 
+	let Dead_Workspace = Workspace.clone();
+
 	let Keep_Path = Keep.Path.clone();
 
 	let Dead = move |Envelope:&Hosted::Cache::Entry::Entry| -> bool {
@@ -629,7 +631,7 @@ fn Collect(
 			return false;
 		}
 
-		std::fs::metadata(Output_Path(&Workspace, &Envelope.Name))
+		std::fs::metadata(Output_Path(&Dead_Workspace, &Envelope.Name))
 			.ok()
 			.filter(|Meta| Meta.is_file())
 			.is_none()

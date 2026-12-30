@@ -955,64 +955,84 @@ where
 	Findings
 }
 
-/// Compare declared redb row sets against the store rows: missing keys,
-/// stale values and extra store keys.
-pub fn Verify_Rows(Rows:&[RowSet], Regen:&str) -> Vec<Finding> {
+/// Compare one declared redb row set against the store rows.
+fn Verify_Row_Set(Set:&RowSet, Regen:&str) -> Vec<Finding> {
 	let mut Findings:Vec<Finding> = Vec::new();
 
-	for Set in Rows {
-		for (Key, Expected) in &Set.Expected {
-			let Expected_Digest = Digest_Text(Expected);
+	for (Key, Expected) in &Set.Expected {
+		let Expected_Digest = Digest_Text(Expected);
 
-			let Subject = format!("{}#{}", Set.Table, Key);
+		let Subject = format!("{}#{}", Set.Table, Key);
 
-			match Set.Actual.get(Key) {
-				None => {
-					Findings.push(Finding::New(
-						Kind::MissingRows,
-						Subject,
-						format!(
-							"row `{Key}` in `{}` is missing from \
-						 Target/Knowledge.redb; regenerate with: {Regen}",
-							Set.Table
-						),
-						Regen,
-					))
-				},
-
-				Some(Actual) => {
-					let Actual_Digest = Digest_Text(Actual);
-
-					if Actual_Digest != Expected_Digest {
-						Findings.push(Finding::New(
-							Kind::StaleRows,
-							Subject,
-							format!(
-								"row `{Key}` in `{}` is stale: recorded {} \
-								 now {}; regenerate with: {Regen}",
-								Set.Table, Expected_Digest, Actual_Digest
-							),
-							Regen,
-						));
-					}
-				},
-			}
-		}
-
-		for Key in Set.Actual.keys() {
-			if !Set.Expected.contains_key(Key) {
+		match Set.Actual.get(Key) {
+			None => {
 				Findings.push(Finding::New(
-					Kind::ExtraRows,
-					format!("{}#{}", Set.Table, Key),
+					Kind::MissingRows,
+					Subject,
 					format!(
-						"row `{Key}` in `{}` is not produced by the fresh \
-						 derivation; regenerate with: {Regen}",
+						"row `{Key}` in `{}` is missing from \
+						 Target/Knowledge.redb; regenerate with: {Regen}",
 						Set.Table
 					),
 					Regen,
-				));
-			}
+				))
+			},
+
+			Some(Actual) => {
+				let Actual_Digest = Digest_Text(Actual);
+
+				if Actual_Digest != Expected_Digest {
+					Findings.push(Finding::New(
+						Kind::StaleRows,
+						Subject,
+						format!(
+							"row `{Key}` in `{}` is stale: recorded {} \
+							 now {}; regenerate with: {Regen}",
+							Set.Table, Expected_Digest, Actual_Digest
+						),
+						Regen,
+					));
+				}
+			},
 		}
+	}
+
+	for Key in Set.Actual.keys() {
+		if !Set.Expected.contains_key(Key) {
+			Findings.push(Finding::New(
+				Kind::ExtraRows,
+				format!("{}#{}", Set.Table, Key),
+				format!(
+					"row `{Key}` in `{}` is not produced by the fresh \
+					 derivation; regenerate with: {Regen}",
+					Set.Table
+				),
+				Regen,
+			));
+		}
+	}
+
+	Findings
+}
+
+/// Compare declared redb row sets against the store rows: missing keys,
+/// stale values and extra store keys.
+pub fn Verify_Rows(Rows:&[RowSet], Regen:&str) -> Vec<Finding> {
+	// Each row set's expected/actual digest comparison is independent; compare
+	// sets concurrently on the shared Hosted Rayon pool (wasm sequential) and
+	// fold below before the existing deterministic sort/dedup.
+	#[cfg(not(target_family = "wasm"))]
+	let Per_Set:Vec<Vec<Finding>> =
+		crate::Execution::Rayon::Map(Rows, |Set| Verify_Row_Set(Set, Regen));
+
+	#[cfg(target_family = "wasm")]
+	let Per_Set:Vec<Vec<Finding>> =
+		Rows.iter().map(|Set| Verify_Row_Set(Set, Regen)).collect();
+
+	let mut Findings:Vec<Finding> = Vec::new();
+
+	for Local in Per_Set {
+		Findings.extend(Local);
 	}
 
 	Findings.sort();

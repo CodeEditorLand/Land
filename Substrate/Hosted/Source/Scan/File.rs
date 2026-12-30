@@ -234,6 +234,10 @@ where
 
 	Count(&super::Metrics::Shared().Parsed_Misses);
 
+	if Trusted {
+		super::Cache::Ensure_Bound(Path);
+	}
+
 	let Persistent = if Trusted { super::Cache::Persistent() } else { None };
 
 	let Persistent_Key = match &Persistent {

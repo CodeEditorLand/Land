@@ -49,8 +49,7 @@ pub fn Fn(Arguments:&[String]) {
 
 	let Path = std::path::Path::new(&Arguments[3]);
 
-	let Changed =
-		S!(Or_Map(std::fs::read_to_string(Path), |Each| Each != Text, true));
+	let Changed = !Hosted::File::Same::Fn(Path, Text.as_bytes());
 
 	if Changed {
 		if let Err(Why) = std::fs::write(Path, &Text) {
