@@ -52,6 +52,33 @@
 //!   `Sweep_Objects` keeps referenced and young objects, removes old
 //!   unreferenced objects and stale atomic-write temp files, and leaves
 //!   non-canonical names untouched.
+//! - `RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot`: a
+//!   directory output is stored as its verified `Hosted::Digest::Tree::Manifest`
+//!   at `trees/<tree-digest>` plus child file objects; another worktree root
+//!   misses on `Probe` and is repaired to a `Hit` by `Probe_Restore`; a tampered
+//!   page is repaired; a stale extra file, corrupt child object or corrupt
+//!   manifest never hits; re-recording heals both objects.
+//! - `RecordStoresSectionBytesAndProbeRestoreUsesSectionHook`: a
+//!   `Target/Knowledge.redb#...` section output is stored as verified canonical
+//!   bytes; `Probe_Restore` never restores sections without a hook;
+//!   `Probe_Restore_With` passes the verified bytes to the section hook and
+//!   hits only when the hook restores the section; corrupt objects skip the
+//!   hook, mismatched reader bytes store nothing, and virtual derivation
+//!   identity rows are never read, stored or restored.
+//! - `RecordStoresFileSectionSelectorAndRestoresWholeFile`: a
+//!   `file#Selector` output is stored and restored as the whole file at the
+//!   path before `#`, and a corrupt object never restores.
+//! - `CollectKeepsDirectoryChildrenAndSectionObjects`: collection keeps the
+//!   referenced directory manifest, its child file objects and section objects
+//!   while the marker is leased, sweeps an unreferenced orphan, and removes the
+//!   manifest, children and section object once the entry is evicted.
+//! - `SweepTreesRemovesOnlyOldUnreferencedManifests`: `Sweep_Trees` keeps
+//!   referenced and young manifests, removes old unreferenced manifests and
+//!   stale temp files, and leaves non-canonical names untouched.
+//! - `OutputsCurrentAtChecksFilesFileSectionsAndDirectories`: the generic
+//!   checker accepts current file, file-section and directory rows, reports
+//!   changed/missing states, and returns `Missing` for section/virtual rows it
+//!   cannot verify.
 //! - `MUST` use temporary directories only; tests serialize environment
 //!   mutation through one guard and restore every value.
 
@@ -1232,6 +1259,802 @@ fn SweepObjectsRemovesOnlyOldUnreferencedCanonicalAndTempFiles() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
+#[test]
+fn RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot() {
+	let _Serial = Serial_Guard();
+
+	let Base = Temporary("directory");
+
+	let Workspace = Base.join("Workspace");
+
+	let First_Root = Workspace.join("First");
+
+	let Second_Root = Workspace.join("Second");
+
+	std::fs::create_dir_all(&First_Root).expect("first root");
+
+	std::fs::create_dir_all(&Second_Root).expect("second root");
+
+	std::fs::write(
+		Workspace.join("Cargo.toml"),
+		"[workspace]\nmembers = []\n",
+	)
+	.expect("workspace manifest");
+
+	let At = "Documentation/Manual";
+
+	let First_Dir = First_Root.join(At);
+
+	std::fs::create_dir_all(First_Dir.join("Pages")).expect("manual tree");
+
+	std::fs::write(First_Dir.join("README.md"), b"# Manual\n")
+		.expect("readme");
+
+	std::fs::write(First_Dir.join("Pages").join("Guide.md"), b"# Guide\n")
+		.expect("guide");
+
+	let Digest = Hosted::Digest::Tree::Directory(&First_Dir)
+		.expect("directory digest")
+		.0;
+
+	let Manager = Hosted::Stage::Cache::Manager_Of(&First_Root);
+
+	let Other = Hosted::Stage::Cache::Manager_Of(&Second_Root);
+
+	assert_eq!(Manager.Root(), Other.Root());
+
+	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
+
+	let Outputs = vec![Output {
+		At:At.to_string(),
+
+		Digest:Digest.clone(),
+	}];
+
+	let Marker = Marker_Of(&Identity, Outputs);
+
+	assert!(Record(&Manager, &First_Root, &Identity, &Marker));
+
+	let Manifest =
+		Read_Tree_Object(&Manager, &Digest).expect("stored manifest");
+
+	assert_eq!(Hosted::Digest::Bytes::Fn(&Manifest), Digest);
+
+	assert_eq!(
+		Hosted::Digest::Tree::Parse_Manifest(&Manifest)
+			.expect("manifest rows")
+			.len(),
+		2
+	);
+
+	assert!(Tree_Object_Path(&Manager, &Digest)
+		.expect("tree path")
+		.is_file());
+
+	assert_eq!(Read_Object(&Manager, &Digest), None);
+
+	let Second_Dir = Second_Root.join(At);
+
+	assert_eq!(
+		Outputs_Current_At(&Second_Root, &Marker.Outputs),
+		Output_State::Missing
+	);
+
+	assert_eq!(
+		Probe(&Other, &Identity, |Outputs| {
+			Outputs_Current_At(&Second_Root, Outputs)
+		})
+		.Why(),
+		Why_Rebuilt::Output_Missing
+	);
+
+	assert!(
+		Probe_Restore(&Other, &Second_Root, &Identity, |Outputs| {
+			Outputs_Current_At(&Second_Root, Outputs)
+		})
+		.Is_Hit()
+	);
+
+	assert_eq!(
+		std::fs::read(Second_Dir.join("Pages").join("Guide.md"))
+			.expect("restored guide"),
+		b"# Guide\n"
+	);
+
+	assert_eq!(
+		Hosted::Digest::Tree::Directory(&Second_Dir)
+			.expect("restored tree")
+			.0,
+		Digest
+	);
+
+	// A tampered page is repaired from its verified object.
+	std::fs::write(Second_Dir.join("README.md"), b"tampered\n")
+		.expect("tamper page");
+
+	assert_eq!(
+		Outputs_Current_At(&Second_Root, &Marker.Outputs),
+		Output_State::Changed
+	);
+
+	assert!(
+		Probe_Restore(&Other, &Second_Root, &Identity, |Outputs| {
+			Outputs_Current_At(&Second_Root, Outputs)
+		})
+		.Is_Hit()
+	);
+
+	assert_eq!(
+		std::fs::read(Second_Dir.join("README.md")).expect("healed readme"),
+		b"# Manual\n"
+	);
+
+	// A stale extra file makes the tree digest differ: no false hit.
+	std::fs::write(Second_Dir.join("Stale.md"), b"stale\n")
+		.expect("stale extra");
+
+	let Stale = Probe_Restore(&Other, &Second_Root, &Identity, |Outputs| {
+		Outputs_Current_At(&Second_Root, Outputs)
+	});
+
+	assert!(!Stale.Is_Hit());
+
+	assert_eq!(Stale.Why(), Why_Rebuilt::Output_Changed);
+
+	std::fs::remove_file(Second_Dir.join("Stale.md")).expect("remove stale");
+
+	// A corrupt child object refuses the restore and leaves the miss.
+	let Child = Hosted::Digest::Bytes::Fn(b"# Guide\n");
+
+	std::fs::write(
+		Object_Path(&Manager, &Child).expect("child path"),
+		b"poisoned",
+	)
+	.expect("corrupt child");
+
+	std::fs::remove_file(Second_Dir.join("Pages").join("Guide.md"))
+		.expect("remove guide");
+
+	assert_eq!(Read_Object(&Other, &Child), None);
+
+	let Corrupt_Child =
+		Probe_Restore(&Other, &Second_Root, &Identity, |Outputs| {
+			Outputs_Current_At(&Second_Root, Outputs)
+		});
+
+	assert!(!Corrupt_Child.Is_Hit());
+
+	assert_eq!(Corrupt_Child.Why(), Why_Rebuilt::Output_Missing);
+
+	// Re-recording heals the corrupt child object; restore hits again.
+	assert!(Record(&Manager, &First_Root, &Identity, &Marker));
+
+	assert!(
+		Probe_Restore(&Other, &Second_Root, &Identity, |Outputs| {
+			Outputs_Current_At(&Second_Root, Outputs)
+		})
+		.Is_Hit()
+	);
+
+	// A corrupt manifest object never restores; re-recording heals it.
+	std::fs::write(
+		Tree_Object_Path(&Manager, &Digest).expect("tree path"),
+		b"poisoned manifest",
+	)
+	.expect("corrupt manifest");
+
+	std::fs::remove_dir_all(&Second_Dir).expect("remove restored tree");
+
+	assert_eq!(Read_Tree_Object(&Other, &Digest), None);
+
+	assert!(
+		!Probe_Restore(&Other, &Second_Root, &Identity, |Outputs| {
+			Outputs_Current_At(&Second_Root, Outputs)
+		})
+		.Is_Hit()
+	);
+
+	assert!(Record(&Manager, &First_Root, &Identity, &Marker));
+
+	assert!(
+		Probe_Restore(&Other, &Second_Root, &Identity, |Outputs| {
+			Outputs_Current_At(&Second_Root, Outputs)
+		})
+		.Is_Hit()
+	);
+
+	let _ = std::fs::remove_dir_all(&Base);
+}
+
+#[test]
+fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
+	let _Serial = Serial_Guard();
+
+	let Root = Temporary("section");
+
+	let Manager = Manager_Of(&Root);
+
+	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
+
+	let At = "Target/Knowledge.redb#DerivedStateAuthority";
+
+	let Bytes = b"StateAuthority\tAuthority\tprovenance\t\tAuthority=Fixture\n";
+
+	let Digest = Hosted::Digest::Bytes::Fn(Bytes);
+
+	let Marker = Marker_Of(
+		&Identity,
+		vec![Output { At:At.to_string(), Digest:Digest.clone() }],
+	);
+
+	assert!(Record_With(&Manager, &Root, &Identity, &Marker, |Output| {
+		(Output.At == At).then(|| Bytes.to_vec())
+	}));
+
+	assert_eq!(
+		Read_Object(&Manager, &Digest).as_deref(),
+		Some(Bytes.as_slice())
+	);
+
+	let Present = std::cell::Cell::new(true);
+
+	let Restored = std::cell::Cell::new(false);
+
+	let Current = |Outputs:&[Output]| match Present.get() {
+		true => Output_State::Current,
+
+		false => Output_State::Missing,
+	};
+
+	let Hook = |Output:&Output, Verified:&[u8]| {
+		assert_eq!(Output.At, At);
+
+		assert_eq!(Verified, Bytes.as_slice());
+
+		Restored.set(true);
+
+		Present.set(true);
+
+		true
+	};
+
+	assert!(
+		Probe_Restore_With(&Manager, &Root, &Identity, &Current, &Hook).Is_Hit()
+	);
+
+	assert!(!Restored.get());
+
+	Present.set(false);
+
+	assert_eq!(
+		Probe(&Manager, &Identity, &Current).Why(),
+		Why_Rebuilt::Output_Missing
+	);
+
+	// Without a section hook `Probe_Restore` never restores a section row.
+	assert!(!Probe_Restore(&Manager, &Root, &Identity, &Current).Is_Hit());
+
+	assert!(!Present.get());
+
+	assert!(!Restored.get());
+
+	let Restored_Decision =
+		Probe_Restore_With(&Manager, &Root, &Identity, &Current, &Hook);
+
+	assert!(Restored_Decision.Is_Hit());
+
+	assert!(Restored.get());
+
+	// A corrupt object skips the hook and keeps the miss.
+	Present.set(false);
+
+	Restored.set(false);
+
+	std::fs::write(
+		Object_Path(&Manager, &Digest).expect("object path"),
+		b"poisoned",
+	)
+	.expect("corrupt section");
+
+	assert!(
+		!Probe_Restore_With(&Manager, &Root, &Identity, &Current, &Hook).Is_Hit()
+	);
+
+	assert!(!Restored.get());
+
+	assert!(!Present.get());
+
+	assert!(Record_With(&Manager, &Root, &Identity, &Marker, |Output| {
+		(Output.At == At).then(|| Bytes.to_vec())
+	}));
+
+	assert!(
+		Probe_Restore_With(&Manager, &Root, &Identity, &Current, &Hook).Is_Hit()
+	);
+
+	// A reader whose bytes do not hash to the recorded digest stores nothing.
+	let Other_Identity = Identity_Of("generator/1", "input-b", "configuration-a");
+
+	std::fs::remove_file(Object_Path(&Manager, &Digest).expect("object path"))
+		.expect("remove section object");
+
+	let Bad_Marker = Marker_Of(
+		&Other_Identity,
+		vec![Output { At:At.to_string(), Digest:Digest.clone() }],
+	);
+
+	assert!(Record_With(&Manager, &Root, &Other_Identity, &Bad_Marker, |_| {
+		Some(b"other".to_vec())
+	}));
+
+	assert_eq!(Read_Object(&Manager, &Digest), None);
+
+	// Virtual derivation identity rows are never read, stored or restored.
+	let Virtual_At = "derivation:Test.Domain#Output";
+
+	let Virtual_Digest = Hosted::Digest::Bytes::Fn(b"virtual output");
+
+	let Virtual_Marker = Marker_Of(
+		&Other_Identity,
+		vec![Output {
+			At:Virtual_At.to_string(),
+
+			Digest:Virtual_Digest.clone(),
+		}],
+	);
+
+	let Read_Called = std::cell::Cell::new(false);
+
+	assert!(Record_With(
+		&Manager,
+		&Root,
+		&Other_Identity,
+		&Virtual_Marker,
+		|_| {
+			Read_Called.set(true);
+
+			Some(b"virtual output".to_vec())
+		}
+	));
+
+	assert!(!Read_Called.get());
+
+	assert_eq!(Read_Object(&Manager, &Virtual_Digest), None);
+
+	assert_eq!(
+		Outputs_Current_At(&Root, &Virtual_Marker.Outputs),
+		Output_State::Missing
+	);
+
+	let Virtual_Hook_Called = std::cell::Cell::new(false);
+
+	let _ = Probe_Restore_With(
+		&Manager,
+		&Root,
+		&Other_Identity,
+		|_| Output_State::Missing,
+		|_, _| {
+			Virtual_Hook_Called.set(true);
+
+			true
+		},
+	);
+
+	assert!(!Virtual_Hook_Called.get());
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn RecordStoresFileSectionSelectorAndRestoresWholeFile() {
+	let _Serial = Serial_Guard();
+
+	let Root = Temporary("file-section");
+
+	let Manager = Manager_Of(&Root);
+
+	let At = "Element/Cocoon/Source/Protocol/Generated/ReversePolicy.ts#RouteFacts";
+
+	let Path = "Element/Cocoon/Source/Protocol/Generated/ReversePolicy.ts";
+
+	let Content = b"export const RouteFacts = [];\n";
+
+	let File = Root.join(Path);
+
+	std::fs::create_dir_all(File.parent().expect("parent"))
+		.expect("create output directory");
+
+	std::fs::write(&File, Content).expect("write policy");
+
+	let Digest = Hosted::Digest::Bytes::Fn(Content);
+
+	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
+
+	let Marker = Marker_Of(
+		&Identity,
+		vec![Output { At:At.to_string(), Digest:Digest.clone() }],
+	);
+
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
+
+	assert_eq!(
+		Read_Object(&Manager, &Digest).as_deref(),
+		Some(Content.as_slice())
+	);
+
+	assert_eq!(
+		Outputs_Current_At(&Root, &Marker.Outputs),
+		Output_State::Current
+	);
+
+	std::fs::remove_file(&File).expect("remove policy");
+
+	assert_eq!(
+		Outputs_Current_At(&Root, &Marker.Outputs),
+		Output_State::Missing
+	);
+
+	assert_eq!(
+		Probe(&Manager, &Identity, |Outputs| {
+			Outputs_Current_At(&Root, Outputs)
+		})
+		.Why(),
+		Why_Rebuilt::Output_Missing
+	);
+
+	assert!(
+		Probe_Restore(&Manager, &Root, &Identity, |Outputs| {
+			Outputs_Current_At(&Root, Outputs)
+		})
+		.Is_Hit()
+	);
+
+	assert_eq!(std::fs::read(&File).expect("restored policy"), Content);
+
+	std::fs::write(&File, b"tampered\n").expect("tamper policy");
+
+	assert_eq!(
+		Outputs_Current_At(&Root, &Marker.Outputs),
+		Output_State::Changed
+	);
+
+	assert!(
+		Probe_Restore(&Manager, &Root, &Identity, |Outputs| {
+			Outputs_Current_At(&Root, Outputs)
+		})
+		.Is_Hit()
+	);
+
+	assert_eq!(std::fs::read(&File).expect("healed policy"), Content);
+
+	std::fs::remove_file(&File).expect("remove policy again");
+
+	std::fs::write(
+		Object_Path(&Manager, &Digest).expect("object path"),
+		b"poisoned",
+	)
+	.expect("corrupt object");
+
+	assert!(
+		!Probe_Restore(&Manager, &Root, &Identity, |Outputs| {
+			Outputs_Current_At(&Root, Outputs)
+		})
+		.Is_Hit()
+	);
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn CollectKeepsDirectoryChildrenAndSectionObjects() {
+	let _Serial = Serial_Guard();
+
+	let Root = Temporary("collect-directory-section");
+
+	let Dir = Root.join("Generated/Tree");
+
+	std::fs::create_dir_all(&Dir).expect("tree directory");
+
+	std::fs::write(Dir.join("A.txt"), b"alpha").expect("write a");
+
+	std::fs::write(Dir.join("B.txt"), b"beta").expect("write b");
+
+	let Dir_Digest = Hosted::Digest::Tree::Directory(&Dir)
+		.expect("tree digest")
+		.0;
+
+	let Section_At = "Target/Knowledge.redb#DerivedStateAuthority";
+
+	let Section_Bytes =
+		b"StateAuthority\tAuthority\tprovenance\t\tAuthority=Fixture\n";
+
+	let Section_Digest = Hosted::Digest::Bytes::Fn(Section_Bytes);
+
+	let Limits = Hosted::Cache::Limits {
+		Max_Entries:0,
+
+		Max_Age:None,
+
+		Max_Bytes:Some(1),
+
+		Temp_Grace:Duration::ZERO,
+
+		..Hosted::Cache::Limits::default()
+	};
+
+	let Manager = Manager::New(
+		Root.join("cache"),
+		Policy::Persistent().With_Limits(Limits),
+	);
+
+	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
+
+	let Outputs = vec![
+		Output { At:String::from("Generated/Tree"), Digest:Dir_Digest.clone() },
+
+		Output { At:Section_At.to_string(), Digest:Section_Digest.clone() },
+	];
+
+	let Marker = Marker_Of(&Identity, Outputs);
+
+	assert!(Record_With(&Manager, &Root, &Identity, &Marker, |Output| {
+		(Output.At == Section_At).then(|| Section_Bytes.to_vec())
+	}));
+
+	let Alpha = Hosted::Digest::Bytes::Fn(b"alpha");
+
+	let Beta = Hosted::Digest::Bytes::Fn(b"beta");
+
+	assert!(Tree_Object_Path(&Manager, &Dir_Digest)
+		.expect("tree path")
+		.is_file());
+
+	for Digest in [&Alpha, &Beta, &Section_Digest] {
+		assert!(Object_Path(&Manager, Digest)
+			.expect("object path")
+			.is_file());
+	}
+
+	let Key = Identity.Key().expect("identity key");
+
+	let Lease = Manager.Lease(&Key).expect("slot lease");
+
+	// The leased marker keeps its manifest, children and section object while
+	// an unreferenced orphan object is swept.
+	let Orphan_Bytes = b"orphan";
+
+	let Orphan = Hosted::Digest::Bytes::Fn(Orphan_Bytes);
+
+	assert!(Store_Object(&Manager, &Orphan, Orphan_Bytes));
+
+	let Collected = Collect(&Manager, None);
+
+	assert_eq!(Collected.Entries, 1);
+
+	assert!(!Object_Path(&Manager, &Orphan).expect("orphan path").exists());
+
+	assert!(Tree_Object_Path(&Manager, &Dir_Digest)
+		.expect("tree path")
+		.is_file());
+
+	for Digest in [&Alpha, &Beta, &Section_Digest] {
+		assert!(Object_Path(&Manager, Digest)
+			.expect("object path")
+			.is_file());
+	}
+
+	drop(Lease);
+
+	// Unleased over-cap collection evicts the entry and sweeps its manifest,
+	// child objects and section object.
+	let Evicted = Collect(&Manager, None);
+
+	assert_eq!(Evicted.Entries, 0);
+
+	assert!(!Tree_Object_Path(&Manager, &Dir_Digest)
+		.expect("tree path")
+		.exists());
+
+	for Digest in [&Alpha, &Beta, &Section_Digest] {
+		assert!(!Object_Path(&Manager, Digest)
+			.expect("object path")
+			.exists());
+	}
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn SweepTreesRemovesOnlyOldUnreferencedManifests() {
+	let _Serial = Serial_Guard();
+
+	let Root = Temporary("sweep-trees");
+
+	let Manager = Manager_Of(&Root);
+
+	let Trees = Manager.Root().join(Trees_Directory);
+
+	std::fs::create_dir_all(&Trees).expect("trees directory");
+
+	let Referenced_Bytes = b"referenced manifest";
+
+	let Referenced = Hosted::Digest::Bytes::Fn(Referenced_Bytes);
+
+	let Orphan_Bytes = b"orphan manifest";
+
+	let Orphan = Hosted::Digest::Bytes::Fn(Orphan_Bytes);
+
+	let Young_Bytes = b"young manifest";
+
+	let Young = Hosted::Digest::Bytes::Fn(Young_Bytes);
+
+	assert!(Store_Tree_Object(&Manager, &Referenced, Referenced_Bytes));
+
+	assert!(Store_Tree_Object(&Manager, &Orphan, Orphan_Bytes));
+
+	assert!(Store_Tree_Object(&Manager, &Young, Young_Bytes));
+
+	let Old = std::time::SystemTime::now() - Duration::from_secs(600);
+
+	std::fs::OpenOptions::new()
+		.write(true)
+		.open(Trees.join(&Orphan))
+		.expect("open orphan")
+		.set_modified(Old)
+		.expect("age orphan");
+
+	let Stale_Temp = Trees.join(".stale.123.456.tmp");
+
+	std::fs::write(&Stale_Temp, b"stale").expect("write stale temp");
+
+	std::fs::OpenOptions::new()
+		.write(true)
+		.open(&Stale_Temp)
+		.expect("open stale temp")
+		.set_modified(Old)
+		.expect("age stale temp");
+
+	let Non_Canonical = Trees.join("not-a-digest");
+
+	std::fs::write(&Non_Canonical, b"other").expect("write non-canonical");
+
+	let mut Referenced_Set = std::collections::BTreeSet::new();
+
+	Referenced_Set.insert(Referenced.clone());
+
+	let Removed =
+		Sweep_Trees(&Manager, &Referenced_Set, Duration::from_secs(300));
+
+	assert_eq!(2, Removed);
+
+	assert!(Trees.join(&Referenced).is_file());
+
+	assert!(Trees.join(&Young).is_file());
+
+	assert!(!Trees.join(&Orphan).exists());
+
+	assert!(!Stale_Temp.exists());
+
+	assert!(Non_Canonical.is_file());
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn OutputsCurrentAtChecksFilesFileSectionsAndDirectories() {
+	let _Serial = Serial_Guard();
+
+	let Root = Temporary("outputs-current");
+
+	let File_At = "Generated/File.txt";
+
+	let Section_At = "Generated/Policy.ts#RouteFacts";
+
+	let Dir_At = "Generated/Tree";
+
+	std::fs::create_dir_all(Root.join("Generated").join("Tree"))
+		.expect("create directories");
+
+	std::fs::write(Root.join(File_At), b"file").expect("write file");
+
+	std::fs::write(Root.join("Generated").join("Policy.ts"), b"policy")
+		.expect("write policy");
+
+	std::fs::write(Root.join(Dir_At).join("Item.txt"), b"item")
+		.expect("write item");
+
+	let Outputs = vec![
+		Output {
+			At:File_At.to_string(),
+
+			Digest:Hosted::Digest::Bytes::Fn(b"file"),
+		},
+
+		Output {
+			At:Section_At.to_string(),
+
+			Digest:Hosted::Digest::Bytes::Fn(b"policy"),
+		},
+
+		Output {
+			At:Dir_At.to_string(),
+
+			Digest:Hosted::Digest::Tree::Directory(&Root.join(Dir_At))
+				.expect("tree digest")
+				.0,
+		},
+	];
+
+	assert_eq!(
+		Outputs_Current_At(&Root, &Outputs),
+		Output_State::Current
+	);
+
+	assert_eq!(
+		Outputs_Current_At(
+			&Root,
+			&[Output {
+				At:String::from(
+					"Target/Knowledge.redb#DerivedStateAuthority"
+				),
+
+				Digest:Hosted::Digest::Bytes::Fn(b"x"),
+			}]
+		),
+		Output_State::Missing
+	);
+
+	assert_eq!(
+		Outputs_Current_At(
+			&Root,
+			&[Output {
+				At:String::from("derivation:Test#Output"),
+
+				Digest:Hosted::Digest::Bytes::Fn(b"x"),
+			}]
+		),
+		Output_State::Missing
+	);
+
+	std::fs::write(Root.join(File_At), b"other").expect("change file");
+
+	assert_eq!(
+		Outputs_Current_At(&Root, &Outputs),
+		Output_State::Changed
+	);
+
+	std::fs::write(Root.join(File_At), b"file").expect("restore file");
+
+	std::fs::write(Root.join("Generated").join("Policy.ts"), b"other")
+		.expect("change policy");
+
+	assert_eq!(
+		Outputs_Current_At(&Root, &Outputs),
+		Output_State::Changed
+	);
+
+	std::fs::write(Root.join("Generated").join("Policy.ts"), b"policy")
+		.expect("restore policy");
+
+	std::fs::write(Root.join(Dir_At).join("Item.txt"), b"other")
+		.expect("change item");
+
+	assert_eq!(
+		Outputs_Current_At(&Root, &Outputs),
+		Output_State::Changed
+	);
+
+	std::fs::remove_file(Root.join(Dir_At).join("Item.txt"))
+		.expect("remove item");
+
+	assert_eq!(
+		Outputs_Current_At(&Root, &Outputs),
+		Output_State::Missing
+	);
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
 struct Environment_Restore {
 	Name:&'static str,
 
@@ -1274,11 +2097,19 @@ use Hosted::Stage::Cache::{
 	Objects_Directory,
 	Output,
 	Output_State,
+	Outputs_Current_At,
 	Probe,
 	Probe_Restore,
+	Probe_Restore_With,
 	Read_Object,
+	Read_Tree_Object,
 	Record,
+	Record_With,
 	Sweep_Objects,
+	Sweep_Trees,
 	Store_Object,
+	Store_Tree_Object,
+	Tree_Object_Path,
+	Trees_Directory,
 };
 use Hosted::Stage::{Cache_Status, Why_Rebuilt};

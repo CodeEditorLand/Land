@@ -14,7 +14,8 @@
 //! - `Enabled::Fn`: true unless `LAND_REACTOR_BUILD` names a disabled value.
 //! - `Clean::Fn`: lexically removes `.` and `..` components.
 //! - `Collect_Sources::Fn`: collects `.rs` paths relative to a root, skipping
-//!   `Test`/`Tests` directories.
+//!   `Test`/`Tests` directories, and refuses unreadable directories or entries
+//!   as `Err` instead of returning a partial list.
 //! - `Valid_Path::Fn`: whether a path fits on one TSV manifest line.
 //! - `Sweep_Temps::Fn`: removes temp files with a prefix older than a grace.
 //! - `Manager::Manager`: the one typed cache owner over these mechanics.

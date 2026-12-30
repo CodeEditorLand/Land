@@ -5,11 +5,27 @@ codebase, organized by domain, with descriptions of defaults, production
 overrides, sourcing behavior, and consumer mapping.
 
 [`Land`][Land] 🏞️ uses a multi-file `.env.Land*` system. The checked-in files
-are the `.Sample` defaults plus the three flavor overlays (`.env.Land.RustOnly`,
-`.env.Land.NodeFirst`, `.env.Land.Full`); local overrides are gitignored copies
-(`.env.Land`, `.env.Land.Node`, `.env.Land.Telemetry`, ...). Telemetry is
-`OTLP`-only and development opt-in. Builds are single-Variant through
+are the `.Sample` defaults plus the flavor overlays (`.env.Land.RustOnly`,
+`.env.Land.NodeFirst`, `.env.Land.Full` and `.env.Land.Reactor`; the resolver's
+`Flavors::Const` in
+`Element/Maintain/Configuration/Source/Build/Resolution/Variant/Flavor/Flavors.rs`
+also lists `Bundled`, whose dev file is gitignored and whose `.Sample` is
+checked in); local overrides are gitignored copies (`.env.Land`,
+`.env.Land.Node`, `.env.Land.Telemetry`, ...). Telemetry is `OTLP`-only and
+development opt-in. Builds are single-Variant through
 `Maintain Build --Variant <name>` or `--Profile <name>`.
+
+The single typed row owner for environment variables is
+`Hosted::Environment::Registry::Rows()` in
+`Substrate/Hosted/Source/Environment/Registry.rs`. The
+`Maintain Codegen EnvironmentRegistry` owner projects those rows to the Rust
+accessors in `Substrate/Hosted/Source/Environment/Typed.rs` and the TypeScript
+accessors in `Element/Common/TypeScript/Generated/EnvironmentRegistry.ts` plus
+the per-owner modules under
+`Element/Common/TypeScript/Generated/EnvironmentRegistry/`; the
+`environment-registry` validator checks row uniqueness and projection freshness
+and reports the current row count. This document is the domain reference for
+the `.env.Land*` layers and runtime knobs; it does not pin a row count.
 
 ---
 
@@ -74,9 +90,10 @@ This design allows:
 
 ## 2. File Hierarchy 🗺️
 
-A working tree carries 31 `.env.Land*` files: 17 tracked files (14 `.Sample`
-defaults plus the three flavor overlays `.env.Land.RustOnly`,
-`.env.Land.NodeFirst`, `.env.Land.Full`) and 14 gitignored local overrides.
+A working tree carries 32 `.env.Land*` files: 18 tracked files (14 `.Sample`
+defaults plus the four flavor overlays `.env.Land.RustOnly`,
+`.env.Land.NodeFirst`, `.env.Land.Full` and `.env.Land.Reactor`) and 14
+gitignored local overrides.
 
 ### Core (`.env.Land`) ⚙️
 
@@ -134,17 +151,22 @@ defaults plus the three flavor overlays `.env.Land.RustOnly`,
 | Sample     | `.env.Land.Shim.Sample`     | Template for the shim overlay                  |
 | Production | `.env.Land.Production.Shim` | Production overlay (`TierShim=None`)           |
 
-### Flavors (`.env.Land.RustOnly`, `.env.Land.NodeFirst`, `.env.Land.Full`) 🧭
+### Flavors (`.env.Land.RustOnly`, `.env.Land.NodeFirst`, `.env.Land.Full`, `.env.Land.Reactor`) 🧭
 
-| File                  | Purpose                                                                                         |
-| --------------------- | ----------------------------------------------------------------------------------------------- |
-| `.env.Land.RustOnly`  | Route every subsystem tier to [`Mountain`][Mountain] ⛰️ (`ProductFlavor=IWTAMMMMMM`)            |
-| `.env.Land.NodeFirst` | Route every subsystem tier to `Node` (`ProductFlavor=INTNNNNNNN`)                               |
-| `.env.Land.Full`      | `NodeDeferred` IPC, [`Mist`][Mist] 🌫️ WebSocket, `Node` Tasks/Auth (`ProductFlavor=IFTNMMMMMM`) |
+| File                  | Purpose                                                                                                            |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `.env.Land.RustOnly`  | Route every subsystem tier to [`Mountain`][Mountain] ⛰️ (`ProductFlavor=IWTAMMMMMM`)                               |
+| `.env.Land.NodeFirst` | Route every subsystem tier to `Node` (`ProductFlavor=INTNNNNNNN`)                                                  |
+| `.env.Land.Full`      | `NodeDeferred` IPC, [`Mist`][Mist] 🌫️ WebSocket, `Node` Tasks/Auth (`ProductFlavor=IFTNMMMMMM`)                   |
+| `.env.Land.Reactor`   | Opt in to the Reactor/Proactor core (`CargoFeatures=ReactorBackend`); orthogonal to the tier and packaging flavors |
 
-Flavor overlays are selected by `Maintain Build --Flavor <name>` or as a
-`--Variant <name>` expression. They set `TierShim=None` as well as the tier
-rows.
+`Element/Maintain/Configuration/Source/Build/Resolution/Variant/Flavor/Flavors.rs`
+(`Flavors::Const`) is the typed owner of the flavor overlay names (`RustOnly`,
+`NodeFirst`, `Full`, `Bundled`, `Reactor`); `Bundled` is also the Bundled
+domain overlay in section 4.6. The tier flavor overlays are selected by
+`Maintain Build --Flavor <name>` or as a `--Variant <name>` expression; they
+set `TierShim=None` as well as the tier rows. The `Reactor` overlay sets
+`CargoFeatures=ReactorBackend`.
 
 ---
 
@@ -525,42 +547,43 @@ environment wins over the baked value), [`Wind`][Wind] 🍃 reads
 `Element/Wind/Source/Utility/Tier.ts`, and [`Cocoon`][Cocoon] 🦋 receives
 `CocoonTierDefine`/`__LAND_DEFINES__` in its build.
 
-| Variable                  | Default                   | Values                                                   |
-| ------------------------- | ------------------------- | -------------------------------------------------------- |
-| `TierRemoteProcedureCall` | `gRPC`                    | `gRPC`, `SharedMemory`                                   |
-| `TierHTTPProxy`           | `HandRolled`              | `HandRolled`, `Hyper`                                    |
-| `TierLogger`              | `Standard`                | `Standard`, `Ring`                                       |
-| `TierFileSystem`          | `Layer2`                  | `Layer2`, `Layer3`, `Layer4`                             |
-| `TierFindFiles`           | `Layer3`                  | `Layer3`, `Layer4`                                       |
-| `TierGlob`                | `JavaScript`              | `JavaScript`, `Native`                                   |
-| `TierFileWatcher`         | `Layer4`                  | `Stub`, `Layer4`                                         |
-| `TierSchemeAssets`        | `Embedded`                | `Embedded`, `FileSystem`, `Hybrid`                       |
-| `TierConfiguration`       | [`Cache`][Cache] 📦       | [`Cache`][Cache], `Eager`                                |
-| `TierDiagnostics`         | `Full`                    | `Full`, `Delta`                                          |
-| `TierClipboard`           | `Layer3`                  | `Layer3`, `Layer4`, `Layer5`                             |
-| `TierOpenExternal`        | `Layer3`                  | `Layer3`, `Layer4`                                       |
-| `TierDocumentMirror`      | `Full`                    | `Full`, `Lazy`                                           |
-| `TierExtensionActivation` | `Parallel8`               | `Sequential`, `Parallel4`, `Parallel8`, `Parallel16`     |
-| `TierExtensionScan`       | `Sequential`              | `Sequential`, `Parallel`                                 |
-| `TierModuleCache`         | `Simple`                  | `Off`, `Simple`, `Shared`                                |
-| `TierTelemetry`           | `Synchronous`             | `Synchronous`, `Batched`, `Off`                          |
-| `TierIPC`                 | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `NodeDeferred`, `Node`           |
-| `TierTerminal`            | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
-| `TierSCM`                 | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
-| `TierDebug`               | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
-| `TierLanguageFeatures`    | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
-| `TierSearch`              | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
-| `TierOutputChannel`       | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
-| `TierNativeHost`          | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
-| `TierTreeView`            | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
-| `TierStorage`             | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
-| `TierModel`               | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
-| `TierTasks`               | `Node`                    | [`Mountain`][Mountain] ⛰️, `Node`, `WebSocket`           |
-| `TierAuth`                | `Node`                    | [`Mountain`][Mountain] ⛰️, `Node`, `WebSocket`           |
-| `TierEncryption`          | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
-| `TierExtensionHost`       | `Process`                 | `Process`, `Disabled`                                    |
-| `TierWebSocket`           | `Disabled`                | `Disabled`, [`Mountain`][Mountain] ⛰️, [`Mist`][Mist] 🌫️ |
-| `MistDNS`                 | `Disabled`                | `Disabled`, `Enabled`                                    |
+| Variable                    | Default                   | Values                                                    |
+| --------------------------- | ------------------------- | --------------------------------------------------------- |
+| `TierRemoteProcedureCall`   | `gRPC`                    | `gRPC`, `SharedMemory`                                    |
+| `TierHTTPProxy`             | `HandRolled`              | `HandRolled`, `Hyper`                                     |
+| `TierLogger`                | `Standard`                | `Standard`, `Ring`                                        |
+| `TierFileSystem`            | `Layer2`                  | `Layer2`, `Layer3`, `Layer4`                              |
+| `TierFindFiles`             | `Layer3`                  | `Layer3`, `Layer4`                                        |
+| `TierGlob`                  | `JavaScript`              | `JavaScript`, `Native`                                    |
+| `TierFileWatcher`           | `Layer4`                  | `Stub`, `Layer4`                                          |
+| `TierSchemeAssets`          | `Embedded`                | `Embedded`, `FileSystem`, `Hybrid`                        |
+| `TierConfiguration`         | [`Cache`][Cache] 📦       | [`Cache`][Cache], `Eager`                                 |
+| `TierDiagnostics`           | `Full`                    | `Full`, `Delta`                                           |
+| `TierClipboard`             | `Layer3`                  | `Layer3`, `Layer4`, `Layer5`                              |
+| `TierOpenExternal`          | `Layer3`                  | `Layer3`, `Layer4`                                        |
+| `TierDocumentMirror`        | `Full`                    | `Full`, `Lazy`                                            |
+| `TierExtensionActivation`   | `Parallel8`               | `Sequential`, `Parallel4`, `Parallel8`, `Parallel16`      |
+| `TierExtensionScan`         | `Sequential`              | `Sequential`, `Parallel`                                  |
+| `TierModuleCache`           | `Simple`                  | `Off`, `Simple`, `Shared`                                 |
+| `TierTelemetry`             | `Synchronous`             | `Synchronous`, `Batched`, `Off`                           |
+| `TierIPC`                   | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `NodeDeferred`, `Node`            |
+| `TierTerminal`              | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                            |
+| `TierSCM`                   | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                            |
+| `TierDebug`                 | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                            |
+| `TierLanguageFeatures`      | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                            |
+| `TierSearch`                | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                            |
+| `TierOutputChannel`         | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                            |
+| `TierNativeHost`            | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                            |
+| `TierTreeView`              | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                            |
+| `TierStorage`               | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                            |
+| `TierModel`                 | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                            |
+| `TierTasks`                 | `Node`                    | [`Mountain`][Mountain] ⛰️, `Node`, `WebSocket`            |
+| `TierAuth`                  | `Node`                    | [`Mountain`][Mountain] ⛰️, `Node`, `WebSocket`            |
+| `TierEncryption`            | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                            |
+| `TierExtensionHost`         | `Process`                 | `Process`, `Disabled`                                     |
+| `TierWebSocket`             | `Disabled`                | `Disabled`, [`Mountain`][Mountain] ⛰️, [`Mist`][Mist] 🌫️ |
+| `TierCommandEventBroadcast` | `Off`                     | `Off`, `On`                                               |
+| `MistDNS`                   | `Disabled`                | `Disabled`, `Enabled`                                     |
 
 ### Notes 📋
 
@@ -575,8 +598,11 @@ environment wins over the baked value), [`Wind`][Wind] 🍃 reads
 - `TierIPC` is the routing tier for [`Wind`][Wind] 🍃's
   `TauriMainProcessService` and [`Mountain`][Mountain] ⛰️'s IPC dispatch; it is
   a runtime switch.
-- `MistDNS` is a plain switch (not a `Tier*` capability): `Enabled` starts the
-  local `editor.land` authoritative DNS server when the feature is compiled in.
+- `MistDNS` and `TierCommandEventBroadcast` are plain runtime switches (not
+  `Tier*` capabilities): `MistDNS=Enabled` starts the local `editor.land`
+  authoritative DNS server when the feature is compiled in, and
+  `TierCommandEventBroadcast=On` opts in to the dual-emit on the `gRPC`
+  `Command.Execute` arm.
 
 ---
 
@@ -927,6 +953,7 @@ Combine tags: `Trace=lifecycle,ipc,extensions,grpc`
 | Flavor RustOnly        | `.env.Land.RustOnly`                                                  |
 | Flavor NodeFirst       | `.env.Land.NodeFirst`                                                 |
 | Flavor Full            | `.env.Land.Full`                                                      |
+| Flavor Reactor         | `.env.Land.Reactor`                                                   |
 | Sourcing script        | `Maintain Script Environment`                                         |
 | Resolver               | `Substrate/Compositional/Source/Environment/Resolve/Resolve_Files.rs` |
 

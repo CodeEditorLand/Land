@@ -5,25 +5,35 @@
 //! - `Path::Fn(Configuration)` is `<Configuration.Directory>/records.redb`.
 //! - `Session::Open(Configuration)` creates the cache directory and database
 //!   when absent and holds the one write handle of a scan; `Open` refuses an
-//!   empty cache directory.
+//!   empty cache directory and is strict about single-writer ownership.
+//! - `Session::Open_Advisory(Configuration)` is the scan-facing open: it tries
+//!   the strict writer first and, when the writer cannot be opened while the
+//!   database file exists, opens a read-only advisory session over the same
+//!   database (shared with the writer and following its commits). Writes and
+//!   prune become no-ops on that session so a concurrent scan keeps reusing
+//!   warm records without failing the scan; `Clear` is an error.
 //! - `Session::Read(Key)` returns `Some(Record::Envelope)` only when the
 //!   stored value is a well-formed record whose `Schema` is
 //!   `Hosted::FactScan::Schema` and whose `Key` equals the lookup key; any
 //!   missing, malformed, foreign or undecodable record is `None` (a miss).
 //! - `Session::Write(Envelope)` validates the record's schema and key, encodes
 //!   it once into the typed binary envelope, returns `Ok(false)` when the
-//!   stored record bytes already equal the encoding (leaving the stored write
-//!   timestamp untouched), otherwise replaces the stored bytes atomically in
-//!   one redb write transaction and returns `Ok(true)`. A differing or corrupt
-//!   record under the same key is healed.
-//! - `Session::Prune(Max_Bytes, Clock)` removes the oldest records (stored
-//!   write timestamp, key as tie-break) until the total record bytes fit the
-//!   budget; `Max_Bytes == 0` disables the budget; it returns the number of
-//!   removed records. `Session::Clear` removes every record and returns the
-//!   number removed.
+//!   buffered or stored record bytes already equal the encoding (leaving the
+//!   stored write timestamp untouched), otherwise buffers the record and
+//!   returns `Ok(true)`. A differing or corrupt record under the same key is
+//!   healed. Buffered records commit together in one redb write transaction
+//!   when the configured batch bound is reached, on `Session::Flush`, on
+//!   `Prune`/`Clear`/`Count`/`Keys`, and best-effort when the session drops.
+//! - `Session::Prune(Max_Bytes, Clock)` commits the buffered records, then
+//!   removes the oldest records (stored write timestamp, key as tie-break)
+//!   until the total record bytes fit the budget; `Max_Bytes == 0` disables
+//!   the budget; it returns the number of removed records. `Session::Clear`
+//!   commits the buffered records, removes every record and returns the number
+//!   removed.
 //! - The stateless `Read`, `Write`, `Prune` and `Clear` leaves open a short
-//!   session for one operation; `Prune` and `Clear` return `Ok(0)` and create
-//!   nothing when the cache database does not exist.
+//!   session for one operation; `Write` commits before it returns; `Prune` and
+//!   `Clear` return `Ok(0)` and create nothing when the cache database does not
+//!   exist.
 //! - `MUST` keep the content-addressed key as the redb key, so record identity
 //!   is addressable in O(log n) without loading the whole cache.
 //! - `MUST` treat every external-data failure as a miss on read; a failed
@@ -36,7 +46,9 @@
 //!   producer-encoded (Rest's `Fact::Scan::Cache::Record::Codec` uses postcard,
 //!   never JSON).
 //! - `Session` holds the single writer handle; parallel callers share one
-//!   session instead of reopening the database per worker.
+//!   session instead of reopening the database per worker. The pending batch
+//!   is bounded by `Configuration::Batch_Records` and
+//!   `Configuration::Batch_Bytes` (portable Hosted defaults).
 //! - Pruning orders by the stored write timestamp; a fresh copy of a cache
 //!   keeps its original write timestamps.
 

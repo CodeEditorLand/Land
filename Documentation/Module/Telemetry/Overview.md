@@ -73,6 +73,14 @@ Cross-tier event names follow `land:<element>:<action>`. Some
 [`Mountain`][Mountain] ⛰️ spans use their subsystem prefix (`lifecycle:*`,
 `webview.*`, `ipc.sidecar.*`, `extensions:*`).
 
+Wire event names are a frozen observability contract: they are emitted
+verbatim over `OTLP`/1DS and matched by name in the Maintain performance
+catalog and external dashboards. Historical lowercase slugs such as
+`lifecycle:config:initialize` and `mountain:exthost:request` are preserved
+verbatim; the generated Rust/TS variant identifiers use canonical full-word
+names (`LifecycleConfigurationInitialize`, `MountainExtensionHostRequest`).
+Renaming a wire name requires an explicit compatibility/migration decision.
+
 ### Rust and Worker events 🔖
 
 | Emitter                                       | Verified names                                                                                                                                                                                                                                                                                                                          |

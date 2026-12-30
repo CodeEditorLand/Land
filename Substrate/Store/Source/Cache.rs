@@ -15,10 +15,18 @@
 //!   `Kinds_SHA256`, `Enums_SHA256`, compact binary payload) with a stored
 //!   write timestamp for bounded oldest-first pruning.
 //! - One held `FactScan::Session` is the single writer handle of one scan:
-//!   parallel workers share it, every write commits in its own redb write
-//!   transaction, and reads use redb read transactions. A second process
-//!   opening the same cache waits through the shared single-writer lock and
-//!   fails after a bounded wait.
+//!   parallel workers share it, writes buffer in a bounded batch and commit
+//!   together in one redb write transaction, and reads use redb read
+//!   transactions. A second process opening the same cache waits through the
+//!   shared single-writer lock; when the wait is refused the scan-facing
+//!   `Session::Open_Advisory` falls back to a read-only advisory session that
+//!   still reuses warm records while skipping writes and prune.
+//! - Evaluated migration into `Knowledge.redb` was rejected: the durable store
+//!   has its own single writer, commit durability and committed-fact tables,
+//!   while cache rows are advisory, prunable and must never share that writer
+//!   lock, crash domain or prune/clear path. The cache keeps its own
+//!   Store-owned bounded `records.redb` opened through the shared typed
+//!   `Tabular::Storage::Open` owner.
 //!
 //! ## Limits
 //!

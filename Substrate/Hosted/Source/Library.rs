@@ -24,10 +24,11 @@
 //! - `Hex` owns lowercase hex encoding (`Fn`) and whitespace-tolerant hex
 //!   decoding (`Decode`).
 //! - `Digest` owns SHA-256 file, byte and incremental stream digests (`File`,
-//!   `Bytes`, `Stream`), one-shot SHA-512 (`SHA512`), FNV-1a 32/64-bit digests
-//!   (`Fnv32`, `Fnv64`) and the SHA-256 shape validators (`Is_Valid` for either
-//!   case, `Is_Canonical` for the lowercase spelling `Bytes` emits); it is the
-//!   one digest owner for every Element and Substrate.
+//!   `Bytes`, `Stream`), one-shot SHA-512 (`SHA512`), HMAC-SHA256 signing and
+//!   verification (`HMAC`), FNV-1a 32/64-bit digests (`Fnv32`, `Fnv64`) and
+//!   the SHA-256 shape validators (`Is_Valid` for either case, `Is_Canonical`
+//!   for the lowercase spelling `Bytes` emits); it is the one digest and MAC
+//!   owner for every Element and Substrate.
 //! - `Identity` owns typed identifier newtypes (`RequestID`, `SessionID`,
 //!   `RunID`, `CorrelationID`), UUID v4 minting (hyphenated and simple) and
 //!   validation (`UUID`), OS-backed random bytes/hex (`Random`), a thread-safe

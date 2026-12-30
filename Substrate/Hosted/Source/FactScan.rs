@@ -6,11 +6,12 @@
 //!   with any other tag is a miss.
 //! - `Configuration::Struct` holds whether the cache is enabled, its directory,
 //!   its byte budget (`0` disables pruning), the collector version every key
-//!   carries and the scan thread count (`0` = the process-wide rayon pool).
-//!   `Configuration::Resolve::Fn(Fallback_Directory, Version)` reads the
-//!   environment gate and overrides with safe defaults (off, the configured
-//!   target's `fact-cache` directory, 512 MiB, the supplied version and the
-//!   global pool).
+//!   carries, the scan thread count (`0` = the process-wide rayon pool) and the
+//!   bounded commit batch (`Batch_Records`, `Batch_Bytes`; `0` disables that
+//!   bound). `Configuration::Resolve::Fn(Fallback_Directory, Version)` reads
+//!   the environment gate and overrides with safe defaults (on, the configured
+//!   target's `fact-cache` directory, 512 MiB, the supplied version, the global
+//!   pool and the portable batch bounds).
 //! - `Version::Fn(Collector_Version, Package_Version)` stamps the collector
 //!   constant, package version and running executable size/mtime so a rebuilt
 //!   binary stops matching older records without deleting them.

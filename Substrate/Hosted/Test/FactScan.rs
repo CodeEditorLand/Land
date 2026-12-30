@@ -13,7 +13,10 @@
 //!   unparseable/foreign locks and honours cancellation without touching an
 //!   existing lock.
 //! - Bounded parallel helpers preserve order and clamp worker counts.
-//! - Scan stats render the exact diagnostic line.
+//! - Scan stats render the exact diagnostic line, including the read-only
+//!   advisory cache fallback flag.
+//! - Cache configuration resolves the portable commit batch bounds
+//!   (`Batch_Records`, `Batch_Bytes`) and the default `Struct` carries them.
 //!
 //! ## Limits
 //!
@@ -634,6 +637,8 @@ fn Stats_Render_The_Diagnostic_Line_And_Version_Is_Stamped() {
 
 		Cache_Enabled:true,
 
+		Cache_Read_Only:false,
+
 		Threads:2,
 
 		Read_Ms:1,
@@ -649,9 +654,18 @@ fn Stats_Render_The_Diagnostic_Line_And_Version_Is_Stamped() {
 		Stats.Line(),
 		"files=2 scanned=1 skipped=1 cached=1 parsed=1 symbols_cached=0 \
 		 symbols_parsed=0 bytes_read=10 bytes_cached=5 cache_writes=1 \
-		 cache_errors=0 pruned=0 cache=on threads=2 read_ms=1 symbols_ms=0 \
+		 cache_errors=0 pruned=0 cache=on cache_read_only=off threads=2 \
+		 read_ms=1 symbols_ms=0 \
 		 collect_ms=2 merge_ms=0"
 	);
+
+	let Read_Only = Stats::Struct {
+		Cache_Read_Only:true,
+
+		..Stats.clone()
+	};
+
+	assert!(Read_Only.Line().contains("cache_read_only=on"));
 
 	let Stamped = Version::Fn("collector/2", "pkg/1.2.3");
 
@@ -665,6 +679,8 @@ fn Stats_Render_The_Diagnostic_Line_And_Version_Is_Stamped() {
 #[test]
 fn Configuration_Resolve_Reads_Gate_And_Overrides() {
 	use Hosted::FactScan::Configuration::{
+		Default_Batch_Bytes,
+		Default_Batch_Records,
 		Default_Max_Bytes,
 		Directory_Env,
 		Gate_Env,
@@ -706,9 +722,19 @@ fn Configuration_Resolve_Reads_Gate_And_Overrides() {
 
 	assert_eq!(Defaults.Max_Bytes, Default_Max_Bytes);
 
+	assert_eq!(Defaults.Batch_Records, Default_Batch_Records);
+
+	assert_eq!(Defaults.Batch_Bytes, Default_Batch_Bytes);
+
 	assert_eq!(Defaults.Version, "v1");
 
 	assert_eq!(Defaults.Threads, 0);
+
+	let Fallback_Struct = Hosted::FactScan::Configuration::Struct::default();
+
+	assert_eq!(Fallback_Struct.Batch_Records, Default_Batch_Records);
+
+	assert_eq!(Fallback_Struct.Batch_Bytes, Default_Batch_Bytes);
 
 	// SAFETY: see above.
 	unsafe {
@@ -738,6 +764,10 @@ fn Configuration_Resolve_Reads_Gate_And_Overrides() {
 	assert_eq!(Override.Directory, PathBuf::from("custom"));
 
 	assert_eq!(Override.Max_Bytes, 1234);
+
+	assert_eq!(Override.Batch_Records, Default_Batch_Records);
+
+	assert_eq!(Override.Batch_Bytes, Default_Batch_Bytes);
 
 	assert_eq!(Override.Version, "v2");
 

@@ -504,7 +504,10 @@ fn Corrupt_Manifest_And_Unwritable_Cache_Fall_Back() {
 		"a corrupt entry is a plain miss"
 	);
 
-	assert!(Write_At(&Context, &At, Input, "Test").expect("rewrite"));
+	assert!(
+		!Write_At(&Context, &At, Input, "Test").expect("rewrite"),
+		"the corrupt entry is rewritten and the identical output reports unchanged"
+	);
 
 	assert!(Begin_At(&Context, &At, Input, "Test").expect("plan").Hit);
 

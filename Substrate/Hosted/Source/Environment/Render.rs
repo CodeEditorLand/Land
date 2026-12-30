@@ -17,8 +17,13 @@
 //!   <Owner>.ts`, importing only the generic helpers its rows use.
 //! - `TypeScript_Reader() -> String`: the complete
 //!   `Element/Common/TypeScript/Generated/EnvironmentRegistry/Reader.ts`
-//!   compact reader module; the raw `process.env` read is confined to its
-//!   generated `ReadRaw` helper in that file.
+//!   compact reader/writer module; every raw `process.env` access is confined
+//!   to its generated `ReadRaw`, `ReadEnvironment`, `WriteEnvironmentText` and
+//!   `ReplaceEnvironment` helpers in that file. `WriteEnvironmentText(Name,
+//!   Value, Environment?)` sets one variable on the target environment (the
+//!   process environment by default) and `ReplaceEnvironment(Environment,
+//!   Source)` replaces every entry of the target environment in place, so a
+//!   non-Node shim can own its environment record without a second helper.
 //! - `MUST` derive every byte from `Registry::Rows()`; no variable name,
 //!   default or allowed value is repeated here (mechanism: one loop over the
 //!   rows).
@@ -97,6 +102,22 @@ const Reader:&str = concat!(
 	"export const ReadRaw = (Name: string): string | undefined => process.env[Name];\n\n",
 	"export const ReadEnvironmentText = (Name: string): string | undefined => ReadRaw(Name);\n\n",
 	"export const ReadEnvironment = (): Record<string, string | undefined> => process.env;\n\n",
+	"export const WriteEnvironmentText = (\n",
+	"\tName: string,\n\n",
+	"\tValue: string,\n\n",
+	"\tEnvironment: Record<string, string | undefined> = ReadEnvironment(),\n",
+	"): void => {\n",
+	"\tEnvironment[Name] = Value;\n",
+	"};\n\n",
+	"export const ReplaceEnvironment = (\n",
+	"\tEnvironment: Record<string, string | undefined>,\n\n",
+	"\tSource: Record<string, string | undefined>,\n",
+	"): void => {\n",
+	"\tfor (const Key of Object.keys(Environment)) {\n",
+	"\t\tdelete Environment[Key];\n",
+	"\t}\n\n",
+	"\tObject.assign(Environment, Source);\n",
+	"};\n\n",
 	"export const ReadBoolean = (Name: string, Default: boolean): boolean => {\n",
 	"\tconst Value = ReadRaw(Name);\n\n",
 	"\tif (Value === undefined) return Default;\n\n",
@@ -126,7 +147,7 @@ const Reader:&str = concat!(
 pub fn TypeScript_Reader() -> String {
 	let mut Out = String::from(Header);
 
-	Out.push_str("/**\n * # EnvironmentRegistry/Reader: generated generic environment accessors and raw-read helper\n *\n * Projected from `Substrate/Hosted/Source/Environment/Registry.rs` by `Maintain Codegen EnvironmentRegistry`.\n * Do not edit by hand. The main `EnvironmentRegistry.ts` projection re-exports\n * `ReadEnvironmentText` and `ReadEnvironment`; consumers that only read the raw\n * process environment import this compact module directly.\n */\n\n");
+	Out.push_str("/**\n * # EnvironmentRegistry/Reader: generated generic environment accessors and raw read/write helpers\n *\n * Projected from `Substrate/Hosted/Source/Environment/Registry.rs` by `Maintain Codegen EnvironmentRegistry`.\n * Do not edit by hand. The main `EnvironmentRegistry.ts` projection re-exports\n * `ReadEnvironmentText`, `ReadEnvironment`, `WriteEnvironmentText` and\n * `ReplaceEnvironment`; consumers that only access the raw process environment\n * import this compact module directly.\n */\n\n");
 
 	Out.push_str(Reader);
 
@@ -292,9 +313,9 @@ pub fn TypeScript_Owner(Owner:&str) -> String {
 pub fn TypeScript() -> String {
 	let mut Out = String::from(Header);
 
-	Out.push_str("/**\n * # EnvironmentRegistry: generated typed environment accessors\n *\n * Projected from `Substrate/Hosted/Source/Environment/Registry.rs` by `Maintain Codegen EnvironmentRegistry`.\n * Do not edit by hand. The generic `ReadEnvironmentText`/`ReadEnvironment`\n * accessors and the raw-read helper live in `EnvironmentRegistry/Reader.ts`;\n * each owner's typed accessors live in `EnvironmentRegistry/<Owner>.ts`.\n * Both are re-exported here for existing consumers.\n */\n\n");
+	Out.push_str("/**\n * # EnvironmentRegistry: generated typed environment accessors\n *\n * Projected from `Substrate/Hosted/Source/Environment/Registry.rs` by `Maintain Codegen EnvironmentRegistry`.\n * Do not edit by hand. The generic `ReadEnvironmentText`/`ReadEnvironment`\n * accessors and the raw read/write helpers live in `EnvironmentRegistry/Reader.ts`;\n * each owner's typed accessors live in `EnvironmentRegistry/<Owner>.ts`.\n * Both are re-exported here for existing consumers.\n */\n\n");
 
-	Out.push_str("export {\n\tReadEnvironment,\n\tReadEnvironmentText,\n} from \"./EnvironmentRegistry/Reader.js\";\n\n");
+	Out.push_str("export {\n\tReadEnvironment,\n\tReadEnvironmentText,\n\tReplaceEnvironment,\n\tWriteEnvironmentText,\n} from \"./EnvironmentRegistry/Reader.js\";\n\n");
 
 	for Owner in Owners() {
 		Out.push_str(&format!(

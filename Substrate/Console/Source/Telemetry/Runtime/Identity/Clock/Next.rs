@@ -1,16 +1,19 @@
 //! # Telemetry::Runtime::Identity::Clock::Next: Next
 
-/// A per-span id.
+/// A per-span id: FNV-1a 64-bit (`Hosted::Digest::Fnv64::Value`) over the
+/// big-endian process id, wall-clock nanoseconds and process counter.
 pub(in crate::Telemetry) fn Fn() -> u64 {
-	let mut Hasher = DefaultHasher::new();
+	let mut Material:Vec<u8> = Vec::with_capacity(24);
 
-	std::process::id().hash(&mut Hasher);
+	Material.extend_from_slice(&u64::from(std::process::id()).to_be_bytes());
 
-	Now().hash(&mut Hasher);
+	Material.extend_from_slice(&Now().to_be_bytes());
 
-	COUNTER.fetch_add(1, Ordering::Relaxed).hash(&mut Hasher);
+	Material.extend_from_slice(
+		&COUNTER.fetch_add(1, Ordering::Relaxed).to_be_bytes(),
+	);
 
-	Hasher.finish()
+	Hosted::Digest::Fnv64::Value::Fn(&Material)
 }
 
 use std::{

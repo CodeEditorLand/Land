@@ -6,8 +6,10 @@
 //!   (`Scanned`, `Skipped`), cache hits and misses (`Cached`, `Parsed`),
 //!   optional pre-pass hits and parses (`Symbols_Cached`, `Symbols_Parsed`),
 //!   bytes read and bytes served from the cache, cache writes/errors/pruned
-//!   records, whether the cache was enabled, the thread count and the
-//!   milliseconds of the read, pre-pass, collect and merge phases.
+//!   records, whether the cache was enabled, whether the scan fell back to a
+//!   read-only advisory cache session because another writer held the cache
+//!   database, the thread count and the milliseconds of the read, pre-pass,
+//!   collect and merge phases.
 //! - `Line()`: one tab-free `key=value` line for a CLI (`scan\t...`).
 //! - `MUST` be plain data (no clocks, no state): the scan fills it, callers
 //!   read it, and it is never part of a committed manifest.
@@ -54,7 +56,8 @@ pub struct Struct {
 	/// New cache records written in this run.
 	pub Cache_Writes:usize,
 
-	/// Cache read/write/prune failures observed (never fatal).
+	/// Cache open, writer-fallback, read, write or prune failures observed
+	/// (never fatal).
 	pub Cache_Errors:usize,
 
 	/// Records removed by the bounded prune after the scan.
@@ -62,6 +65,11 @@ pub struct Struct {
 
 	/// Whether the contribution cache was enabled for this scan.
 	pub Cache_Enabled:bool,
+
+	/// Whether the scan fell back to a read-only advisory cache session
+	/// because another writer held the cache database.
+	#[serde(default)]
+	pub Cache_Read_Only:bool,
 
 	/// Threads the scan's rayon work used.
 	pub Threads:usize,
@@ -85,7 +93,8 @@ impl Struct {
 		format!(
 			"files={} scanned={} skipped={} cached={} parsed={} \
 			 symbols_cached={} symbols_parsed={} bytes_read={} bytes_cached={} \
-			 cache_writes={} cache_errors={} pruned={} cache={} threads={} \
+			 cache_writes={} cache_errors={} pruned={} cache={} \
+			 cache_read_only={} threads={} \
 			 read_ms={} symbols_ms={} collect_ms={} merge_ms={}",
 			self.Files,
 			self.Scanned,
@@ -100,6 +109,7 @@ impl Struct {
 			self.Cache_Errors,
 			self.Pruned,
 			if self.Cache_Enabled { "on" } else { "off" },
+			if self.Cache_Read_Only { "on" } else { "off" },
 			self.Threads,
 			self.Read_Ms,
 			self.Symbols_Ms,

@@ -1762,7 +1762,7 @@ pub fn Rows() -> &'static [Row] {
 		tier!(
 			"TierCommandEventBroadcast"
 				| ReadTierCommandEventBroadcast
-				| "Mountain"
+				| "Off"
 				| "Command event broadcast tier."
 		),
 		// --- Toolchain executable and version overrides ---

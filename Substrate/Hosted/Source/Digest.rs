@@ -25,6 +25,9 @@
 //!   keys).
 //! - `Fnv64::Value::Fn(<Bytes>) -> u64`: the raw 64-bit FNV-1a value behind
 //!   that hex spelling, for numeric consumers.
+//! - `HMAC::{Sign, Verify}(<Key>, <Bytes>[, <Tag>])`: RFC 2104 HMAC-SHA256 tag
+//!   and its constant-time verification; the one keyed-MAC owner for IPC
+//!   channels and signature helpers.
 //! - `Is_Valid::Fn(<Value>) -> bool`: true exactly when `<Value>` is 64 ASCII
 //!   hex characters, in either case.
 //! - `Is_Canonical::Fn(<Value>) -> bool`: true exactly when `<Value>` is a
@@ -36,7 +39,8 @@
 //!
 //! - Digest only: callers compare the hex text; this module does not read JSON,
 //!   normalize line endings or verify a file format.
-//! - Hashing uses `sha2`; the digest is not keyed or salted.
+//! - Hashing uses `sha2`; the unkeyed digests are not keyed or salted, and
+//!   `HMAC` is the one keyed owner.
 //! - The validators check shape only; they never hash or read files.
 //!
 //! Schema index: this file declares its children and holds no definition of its
@@ -49,6 +53,8 @@ pub mod File;
 pub mod Fnv32;
 
 pub mod Fnv64;
+
+pub mod HMAC;
 
 pub mod Is_Canonical;
 

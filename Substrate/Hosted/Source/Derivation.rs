@@ -499,7 +499,9 @@ pub fn Output_Identity_Domain(At:&str) -> Option<&str> {
 
 /// The stage-cache output row recording the verified digest of one
 /// zero-artifact derivation output; `None` when the domain exposes no
-/// verifiable output identity.
+/// verifiable output identity. The row's `derivation:<Domain>#Output`
+/// selector is virtual: `Hosted::Stage::Cache` never object-stores or restores
+/// it, and a fresh worktree re-derives and re-verifies it locally.
 pub fn Output_Identity_Row<D:Domain>(
 	Output:&D::Output,
 ) -> Option<crate::Stage::Cache::Output> {
@@ -517,7 +519,9 @@ pub fn Output_Identity_Row<D:Domain>(
 /// (`derivation:<Domain>#Output`) is verified against the freshly derived
 /// `Digest_Output::<D>` and only hits while `D::Artifacts` is empty: an
 /// identity-only marker can never hide a newly declared artifact, and a
-/// foreign or unverifiable identity row never hits.
+/// foreign or unverifiable identity row never hits. Identity rows stay
+/// local-verified: they are never object-stored or restored from the shared
+/// cache.
 pub fn Verify_Stage_Outputs<D:Domain>(
 	Root:&std::path::Path,
 

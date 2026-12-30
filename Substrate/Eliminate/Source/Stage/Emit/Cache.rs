@@ -81,8 +81,10 @@
 //!   makes the next emit at that path a miss.
 //! - The source fingerprint is best effort: when the `Eliminate`, `Hosted`,
 //!   `Syntactic` and `Element/Maintain/Generator` source trees are absent only
-//!   the static `INLINER` tag invalidates cached outputs. The external tsrs
-//!   binary version is not part of the key.
+//!   the static `INLINER` tag invalidates cached outputs; an unreadable source
+//!   tree makes the emit unkeyable (`Key_Of_Variant` returns `None`) so the
+//!   caller runs the existing path instead of keying on a partial tree. The
+//!   external tsrs binary version is not part of the key.
 //! - The lock is advisory (`create_new` plus mtime-based stale detection); a
 //!   process paused longer than the stale threshold can lose its lock, so
 //!   commits stay best effort and temp files younger than
@@ -302,23 +304,24 @@ struct Plan {
 /// The inliner/format version tag: format, inliner, crate version, the default
 /// `Options` that affect output, and a best-effort fingerprint of the inliner,
 /// formatting and validation source trees.
-fn Version_Tag(Workspace:&Path) -> String {
+fn Version_Tag(Workspace:&Path) -> Result<String, String> {
 	let Options = crate::Contract::Options::Struct::Default();
 
-	format!(
+	Ok(format!(
 		"{FORMAT}\0{INLINER}\0{}\0MaxSize={}\0InlineComments={}\0{}",
 		env!("CARGO_PKG_VERSION"),
 		Options.MaxSize,
 		Options.InlineComments,
-		Source_Tag(Workspace),
-	)
+		Source_Tag(Workspace)?,
+	))
 }
 
 /// Fingerprint of the `Eliminate`, `Hosted`, `Syntactic` and Generator
 /// source trees, cached per process; empty when those trees are not beside
-/// the workspace.
-fn Source_Tag(Workspace:&Path) -> String {
-	static Cached:OnceLock<(PathBuf, String)> = OnceLock::new();
+/// the workspace, `Err` when a source tree cannot be read.
+fn Source_Tag(Workspace:&Path) -> Result<String, String> {
+	static Cached:OnceLock<(PathBuf, Result<String, String>)> =
+		OnceLock::new();
 
 	let Known = Cached.get_or_init(|| {
 		(Workspace.to_path_buf(), Source_Fingerprint(Workspace))
@@ -334,7 +337,7 @@ fn Source_Tag(Workspace:&Path) -> String {
 /// SHA-256 over crate names, sorted relative paths and per-file digests of
 /// every non-test `.rs` file under the inliner, formatting, validation and
 /// codegen stage source trees.
-fn Source_Fingerprint(Workspace:&Path) -> String {
+fn Source_Fingerprint(Workspace:&Path) -> Result<String, String> {
 	let mut Material = Vec::new();
 
 	for (Crate, Root) in [
@@ -353,14 +356,15 @@ fn Source_Fingerprint(Workspace:&Path) -> String {
 
 		let mut Files = Vec::new();
 
-		Hosted::Cache::Collect_Sources::Fn(&Root, &Root, &mut Files);
+		Hosted::Cache::Collect_Sources::Fn(&Root, &Root, &mut Files)?;
 
 		Files.sort();
 
 		for Rel in &Files {
-			let Ok(Bytes) = std::fs::read(Root.join(Rel)) else {
-				continue;
-			};
+			let At = Root.join(Rel);
+
+			let Bytes = std::fs::read(&At)
+				.map_err(|Why| format!("{}: {Why}", At.display()))?;
 
 			Material.extend_from_slice(Crate.as_bytes());
 
@@ -379,10 +383,10 @@ fn Source_Fingerprint(Workspace:&Path) -> String {
 	}
 
 	if Material.is_empty() {
-		return String::new();
+		return Ok(String::new());
 	}
 
-	Hosted::Digest::Bytes::Fn(&Material)
+	Ok(Hosted::Digest::Bytes::Fn(&Material))
 }
 
 /// The key of one emit: `At` normalized against the workspace, and the digest
@@ -401,7 +405,7 @@ fn Key_Of_Variant(
 ) -> Option<Key> {
 	let Path = Key_Path(At, &Context.CWD, &Context.Workspace)?;
 
-	let Tag = Version_Tag(&Context.Workspace);
+	let Tag = Version_Tag(&Context.Workspace).ok()?;
 
 	let mut Stream = Hosted::Digest::Stream::Struct::New();
 

@@ -185,9 +185,10 @@ The build driver invokes, in sequence:
 ## Environment Variable System ⚙️
 
 [**Land**][Land] 🏞️ uses a multi-file `.env` system. The checked-in files are
-the `.Sample` defaults plus the three flavor overlays (`.env.Land.RustOnly`,
-`.env.Land.NodeFirst`, `.env.Land.Full`); local overrides are gitignored copies
-(`.env.Land`, `.env.Land.Node`, `.env.Land.Telemetry`, ...).
+the `.Sample` defaults plus the four flavor overlays (`.env.Land.RustOnly`,
+`.env.Land.NodeFirst`, `.env.Land.Full`, `.env.Land.Reactor`); local overrides
+are gitignored copies (`.env.Land`, `.env.Land.Node`, `.env.Land.Telemetry`,
+...).
 
 ### File Discovery ⚙️
 
@@ -211,16 +212,16 @@ shell-sourced, so there is no expansion.
 
 ### File Hierarchy by Domain ⚙️
 
-| Domain      | Suffix         | Dev File                                                      | Sample File                    | Production File                    |
-| ----------- | -------------- | ------------------------------------------------------------- | ------------------------------ | ---------------------------------- |
-| Core        | (none)         | `.env.Land`                                                   | `.env.Land.Sample`             | `.env.Land.Production`             |
-| Node        | `.Node`        | `.env.Land.Node`                                              | `.env.Land.Node.Sample`        | `.env.Land.Production.Node`        |
-| Extensions  | `.Extensions`  | `.env.Land.Extensions`                                        | `.env.Land.Extensions.Sample`  | `.env.Land.Production.Extensions`  |
-| Telemetry   | `.Telemetry`   | `.env.Land.Telemetry`                                         | `.env.Land.Telemetry.Sample`   | `.env.Land.Production.Telemetry`   |
-| Diagnostics | `.Diagnostics` | `.env.Land.Diagnostics`                                       | `.env.Land.Diagnostics.Sample` | `.env.Land.Production.Diagnostics` |
-| Bundled     | `.Bundled`     | `.env.Land.Bundled`                                           | `.env.Land.Bundled.Sample`     | `.env.Land.Production.Bundled`     |
-| Shim        | `.Shim`        | `.env.Land.Shim`                                              | `.env.Land.Shim.Sample`        | `.env.Land.Production.Shim`        |
-| Flavors     | (flavor name)  | `.env.Land.RustOnly`, `.env.Land.NodeFirst`, `.env.Land.Full` | -                              | -                                  |
+| Domain      | Suffix         | Dev File                                                                           | Sample File                    | Production File                    |
+| ----------- | -------------- | ---------------------------------------------------------------------------------- | ------------------------------ | ---------------------------------- |
+| Core        | (none)         | `.env.Land`                                                                        | `.env.Land.Sample`             | `.env.Land.Production`             |
+| Node        | `.Node`        | `.env.Land.Node`                                                                   | `.env.Land.Node.Sample`        | `.env.Land.Production.Node`        |
+| Extensions  | `.Extensions`  | `.env.Land.Extensions`                                                             | `.env.Land.Extensions.Sample`  | `.env.Land.Production.Extensions`  |
+| Telemetry   | `.Telemetry`   | `.env.Land.Telemetry`                                                              | `.env.Land.Telemetry.Sample`   | `.env.Land.Production.Telemetry`   |
+| Diagnostics | `.Diagnostics` | `.env.Land.Diagnostics`                                                            | `.env.Land.Diagnostics.Sample` | `.env.Land.Production.Diagnostics` |
+| Bundled     | `.Bundled`     | `.env.Land.Bundled`                                                                | `.env.Land.Bundled.Sample`     | `.env.Land.Production.Bundled`     |
+| Shim        | `.Shim`        | `.env.Land.Shim`                                                                   | `.env.Land.Shim.Sample`        | `.env.Land.Production.Shim`        |
+| Flavors     | (flavor name)  | `.env.Land.RustOnly`, `.env.Land.NodeFirst`, `.env.Land.Full`, `.env.Land.Reactor` | -                              | -                                  |
 
 Production files have no `.Sample` fallback: copy the matching
 `.env.Land.Production*.Sample` template to the production name to activate the

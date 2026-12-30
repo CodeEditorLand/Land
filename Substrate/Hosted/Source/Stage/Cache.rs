@@ -10,22 +10,30 @@
 //!   `Digest_Parts("land.stage-cache-source/1", Input_Digest,
 //!   Configuration_Digest)`. Changing the generator/owner version, any input
 //!   digest or any relevant configuration therefore changes the key identity.
-//! - `Output { At, Digest }`: one declared stage output (repository-relative
-//!   path, absolute path, `Target/Knowledge.redb#<Section>` for derived rows
-//!   or a virtual non-file row such as `Hosted::Derivation`'s
-//!   `derivation:<Domain>#Output` verified digest) and the digest recorded
-//!   when the stage produced it. Rows containing `#` are never object-stored
-//!   or restored; the caller's checker verifies them.
+//! - `Output { At, Digest }`: one declared stage output and the digest recorded
+//!   when the stage produced it. The `At` selector determines the class: a
+//!   repository-relative or legacy absolute-inside-root plain file path; a
+//!   `file#Selector` file-section selector whose digest is the whole file
+//!   SHA-256; `Target/Knowledge.redb#<Section>` for derived rows; a directory
+//!   path whose digest is `Hosted::Digest::Tree::Directory`; or a virtual
+//!   non-file row such as `Hosted::Derivation`'s `derivation:<Domain>#Output`
+//!   verified digest. Section rows are stored as canonical section bytes and
+//!   restored only through a caller-supplied section hook; virtual rows are
+//!   never object-stored or restored.
 //! - `Marker`: the typed `land.stage-cache/1` payload stored through
 //!   `Hosted::Cache::Manager`: stage id, full identity fields, output digest
 //!   and the recorded `Output` rows. A marker must record at least one output
 //!   and its `Output_Digest` must equal `Digest_Outputs(&Outputs)`; a stage
 //!   that produced no verifiable output is never cached as a hit.
 //! - `Output_State::{Current, Missing, Changed}`: result of checking recorded
-//!   outputs. `Files_Current(&[Output])` verifies plain file outputs by
-//!   existence and SHA-256 through `Hosted::Digest::File`; stages with
-//!   directory, section or derived-row outputs pass their own checker closure
-//!   (for example Maintain's declared-output digest).
+//!   outputs. `Files_Current(&[Output])` and `Files_Current_At(Root, &[Output])`
+//!   verify plain file outputs by existence and SHA-256 through
+//!   `Hosted::Digest::File` (a directory at a recorded file path is `Missing`).
+//!   `Outputs_Current_At(Root, &[Output])` verifies plain files, file-section
+//!   selectors and directory outputs (through `Hosted::Digest::Tree::Directory`)
+//!   and reports `Missing` for section/virtual rows, which only their owning
+//!   caller can verify (for example Maintain's declared-output digest or
+//!   `Hosted::Derivation::Verify_Stage_Outputs`).
 //! - `Probe(Manager, Identity, Outputs_Current) -> Probe`: `Probe::Hit(Marker)`
 //!   only when `Manager::Read` validates the full key identity, the decoded
 //!   marker repeats the identity fields, records a non-empty output list whose
@@ -39,12 +47,20 @@
 //!   marker whose identity or output digest does not match the key/rows),
 //!   `Uncacheable` (incomplete or invalid identity) or `Cache_Disabled`
 //!   (`Hosted::Cache::Enabled::Fn` is off).
-//! - `Record(Manager, Root, Identity, Marker) -> bool`: validates that the
-//!   cache is enabled, the marker matches the identity, records a non-empty
-//!   output list and its `Output_Digest` equals `Digest_Outputs(&Outputs)`,
-//!   stores verified content-addressed objects for plain-file outputs with
-//!   canonical digests, writes the marker atomically through `Manager::Write`
-//!   and runs `Collect` best effort; a cache failure never fails the stage.
+//! - `Record(Manager, Root, Identity, Marker) -> bool` and
+//!   `Record_With(Manager, Root, Identity, Marker, Read_Section) -> bool`:
+//!   validate that the cache is enabled, the marker matches the identity,
+//!   records a non-empty output list and its `Output_Digest` equals
+//!   `Digest_Outputs(&Outputs)`, store verified content-addressed objects and
+//!   write the marker atomically through `Manager::Write`, then run `Collect`
+//!   best effort; a cache failure never fails the stage. Plain files and
+//!   file-section selectors are stored as verified file bytes at
+//!   `<manager root>/objects/<sha256>`; directory outputs are stored as their
+//!   `Hosted::Digest::Tree::Manifest` bytes at `<manager root>/trees/<tree>`
+//!   plus one verified child object per manifest row; section outputs are
+//!   stored as the canonical section bytes `Read_Section(&Output)` returns at
+//!   `objects/<section-sha256>` when those bytes hash to the recorded digest.
+//!   `Record` is `Record_With` with a section reader that returns `None`.
 //! - `Digest_Outputs(&[Output]) -> String`: the one canonical digest over the
 //!   recorded output rows (`At\tDigest` lines in recorded order through
 //!   `Hosted::Stage::Digest_Parts`), recorded in `Marker.Output_Digest`.
@@ -55,35 +71,56 @@
 //!   environment prefix.
 //! - `Objects_Directory` / `Object_Path(Manager, Digest)` /
 //!   `Store_Object(Manager, Digest, Bytes)` / `Read_Object(Manager, Digest)`:
-//!   content-addressed plain-file output objects stored under
+//!   content-addressed plain-file and section output objects stored under
 //!   `<manager root>/objects/<sha256>`; a store or read refuses a non-canonical
 //!   digest and a read refuses bytes whose SHA-256 differs from the digest, so
 //!   a missing or corrupt object is always a miss.
+//! - `Trees_Directory` / `Tree_Object_Path(Manager, Digest)` /
+//!   `Store_Tree_Object(Manager, Digest, Bytes)` /
+//!   `Read_Tree_Object(Manager, Digest)`: content-addressed directory manifests
+//!   stored under `<manager root>/trees/<tree-sha256>`; the manifest bytes are
+//!   exactly the bytes `Hosted::Digest::Tree::Directory` hashes, so the tree
+//!   digest is also the manifest's content address, and a missing or corrupt
+//!   manifest is always a miss.
 //! - `Output_Path(Root, At) -> Option<PathBuf>`: the safe plain-file path of
 //!   one recorded output (root-relative, no `#`, no `..`; a legacy absolute
 //!   path inside `Root` is normalized to its root-relative form).
 //! - `Restore(Manager, Root, &[Output]) -> usize`: restore missing or altered
-//!   plain-file outputs from verified content-addressed objects through
-//!   write-if-changed; section (`#`) and directory outputs are left untouched.
-//! - `Sweep_Objects(Manager, Referenced, Grace) -> u64`: remove canonical
-//!   object files under `<manager root>/objects` that no digest in `Referenced`
-//!   names once older than `Grace`, plus stale atomic-write temp files older
-//!   than `Grace`; non-canonical names and referenced objects are untouched.
-//!   Used by `Collect` and by consumers whose manager root stores objects for
-//!   their own typed records (for example Maintain's frontend Sky pages).
-//! - `Probe_Restore(Manager, Root, Identity, Outputs_Current) -> Probe`: `Probe`
-//!   under a slot lease that, on an `Output_Missing`/`Output_Changed` miss with
-//!   a valid matching marker, restores verified objects into `Root` and
-//!   re-checks `Outputs_Current`; a restored current output set is a `Hit`, a
-//!   missing or corrupt object stays a miss. Never records; write paths only.
+//!   plain-file, file-section and directory outputs from verified
+//!   content-addressed objects through write-if-changed. Directory restore
+//!   writes every manifest row and then requires the complete
+//!   `Hosted::Digest::Tree::Directory` digest to equal the recorded digest (a
+//!   stale extra file, missing child object or mismatched manifest fails the
+//!   restore and leaves the stage to re-derive); section and virtual rows are
+//!   left untouched.
+//! - `Sweep_Objects(Manager, Referenced, Grace) -> u64` and
+//!   `Sweep_Trees(Manager, Referenced, Grace) -> u64`: remove canonical object
+//!   files under `<manager root>/objects` or directory manifests under
+//!   `<manager root>/trees` that no digest in `Referenced` names once older
+//!   than `Grace`, plus stale atomic-write temp files older than `Grace`;
+//!   non-canonical names and referenced entries are untouched. `Sweep_Objects`
+//!   is also used by consumers whose manager root stores objects for their own
+//!   typed records (for example Maintain's frontend Sky pages).
+//! - `Probe_Restore(Manager, Root, Identity, Outputs_Current) -> Probe` and
+//!   `Probe_Restore_With(Manager, Root, Identity, Outputs_Current,
+//!   Restore_Section) -> Probe`: `Probe` under a slot lease that, on an
+//!   `Output_Missing`/`Output_Changed` miss with a valid matching marker,
+//!   restores verified plain-file, file-section and directory objects into
+//!   `Root` and calls `Restore_Section(&Output, &Verified_Bytes)` for each
+//!   section row whose content-addressed object verified, then re-checks
+//!   `Outputs_Current`; a restored current output set is a `Hit`, a missing or
+//!   corrupt object or a refused section restore stays a miss. `Probe_Restore`
+//!   supplies a hook that refuses every section row. Never records; write paths
+//!   only.
 //! - `Files_Current_At(Root, &[Output]) -> Output_State`: plain-file checker
 //!   resolving recorded paths against `Root` (relative joined to `Root`; a
 //!   legacy absolute path inside `Root` resolves, one outside `Root` is
 //!   `Missing`).
 //! - `Collect(Manager, Keep: Option<&Key>) -> Snapshot`: `Manager::Collect_Keeping`
 //!   or `Manager::Collect`, then evicts the oldest unleased entries while
-//!   referenced object bytes exceed `Limits.Max_Bytes` through guarded
-//!   `Manager::Evict`, then removes canonical object files no remaining marker
+//!   referenced object and directory-manifest bytes (including manifest child
+//!   files) exceed `Limits.Max_Bytes` through guarded `Manager::Evict`, then
+//!   removes canonical objects and directory manifests no remaining marker
 //!   references and stale atomic-write temp files once they are older than
 //!   `Limits.Temp_Grace`; leased entries and their objects are never removed
 //!   and other non-canonical names are untouched.
@@ -114,12 +151,33 @@
 //!   worktrees, `LAND_SHARED_CACHE` override); `Maintain Clean Cache` on the
 //!   main checkout removes `Target/build-reactor`, including this root and its
 //!   objects.
-//! - Only plain-file outputs recorded as root-relative paths (or legacy
-//!   absolute paths inside `Root`) are stored as objects and restored; section
-//!   (`#`) and directory outputs stay local-verified and rebuild when another
-//!   worktree lacks them. A legacy absolute output path outside `Root` is
-//!   `Missing` in `Files_Current_At`, so a shared marker never hits on files
-//!   that exist only in another worktree.
+//! - Shared output classes: plain-file outputs (including `file#Selector`
+//!   rows whose digest is the whole file SHA-256), directory outputs whose
+//!   digest is `Hosted::Digest::Tree::Directory`, and redb section outputs
+//!   whose canonical section bytes hash to the recorded digest and whose
+//!   owning caller supplies a verified restore hook (Maintain decodes the
+//!   canonical `Derived<Kind>` rows, replaces the typed kind through
+//!   `Store::Derived::Replace` and re-verifies the section digest before the
+//!   restore counts). A stale key, corrupt or missing object, interrupted
+//!   write, partial publish or disabled cache always misses and re-derives;
+//!   directory restore never deletes stale extra files (they make the tree
+//!   digest differ, so the stage re-derives), and section rows are never
+//!   trusted from a marker without the hook's verified object round-trip.
+//! - Local-verified classes (never silently shared): virtual
+//!   `derivation:<Domain>#Output` rows are verified against the freshly derived
+//!   output digest by `Hosted::Derivation::Verify_Stage_Outputs` and have no
+//!   persistent content to restore; directory outputs whose digest is not
+//!   `Hosted::Digest::Tree::Directory` (for example the package `app/` tree
+//!   digest owned by `Build::Package::Digest::Output`, which keeps package
+//!   directories the generic tree walk prunes) are not object-stored because
+//!   the generic manifest cannot reproduce their digest; redb section
+//!   selectors other than `Derived<Kind>` (family tables, upstream facts and
+//!   build-plan selectors) have no typed restore hook in Maintain and stay
+//!   local-verified on a miss; and a legacy absolute output path outside
+//!   `Root` is `Missing` in `Files_Current_At`/`Outputs_Current_At`, so a
+//!   shared marker never hits on files that exist only in another worktree.
+//!   Each class is verified by its existing owner on every probe and rebuilds
+//!   locally when missing.
 //! - Object storage, restore and collection are best effort: a missing or
 //!   corrupt object is a miss, `Record` atomically heals a corrupt object from
 //!   the current output, and `Collect` only removes canonical objects no
@@ -388,31 +446,32 @@ pub fn Manager_Of(Root:&std::path::Path) -> crate::Cache::Manager::Manager {
 /// Directory below the manager root holding content-addressed output objects.
 pub const Objects_Directory:&str = "objects";
 
-/// Path of the content-addressed object for a canonical digest.
-pub fn Object_Path(
+/// Directory below the manager root holding content-addressed directory
+/// manifests (`Hosted::Digest::Tree::Manifest` bytes keyed by tree digest).
+pub const Trees_Directory:&str = "trees";
+
+fn Content_Path(
 	Manager:&crate::Cache::Manager::Manager,
+
+	Directory:&str,
 
 	Digest:&str,
 ) -> Option<std::path::PathBuf> {
 	crate::Digest::Is_Canonical::Fn(Digest).then(|| {
-		Manager.Root().join(Objects_Directory).join(Digest)
+		Manager.Root().join(Directory).join(Digest)
 	})
 }
 
-/// Store `Bytes` as the content-addressed object `Digest` when absent.
-///
-/// Refuses a non-canonical digest, bytes that do not hash to `Digest`, or a
-/// failed atomic write; an already-present object whose bytes still hash to
-/// `Digest` is accepted without a rewrite, while a corrupt object is replaced
-/// atomically with the verified bytes.
-pub fn Store_Object(
+fn Store_Content(
 	Manager:&crate::Cache::Manager::Manager,
+
+	Directory:&str,
 
 	Digest:&str,
 
 	Bytes:&[u8],
 ) -> bool {
-	let Some(At) = Object_Path(Manager, Digest) else {
+	let Some(At) = Content_Path(Manager, Directory, Digest) else {
 		return false;
 	};
 
@@ -429,6 +488,45 @@ pub fn Store_Object(
 	crate::File::WriteAtomicBytes::Fn(&At, Bytes).is_ok()
 }
 
+fn Read_Content(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Directory:&str,
+
+	Digest:&str,
+) -> Option<Vec<u8>> {
+	let At = Content_Path(Manager, Directory, Digest)?;
+
+	let Bytes = std::fs::read(&At).ok()?;
+
+	(crate::Digest::Bytes::Fn(&Bytes) == Digest).then_some(Bytes)
+}
+
+/// Path of the content-addressed object for a canonical digest.
+pub fn Object_Path(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Digest:&str,
+) -> Option<std::path::PathBuf> {
+	Content_Path(Manager, Objects_Directory, Digest)
+}
+
+/// Store `Bytes` as the content-addressed object `Digest` when absent.
+///
+/// Refuses a non-canonical digest, bytes that do not hash to `Digest`, or a
+/// failed atomic write; an already-present object whose bytes still hash to
+/// `Digest` is accepted without a rewrite, while a corrupt object is replaced
+/// atomically with the verified bytes.
+pub fn Store_Object(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Digest:&str,
+
+	Bytes:&[u8],
+) -> bool {
+	Store_Content(Manager, Objects_Directory, Digest, Bytes)
+}
+
 /// Read and verify the content-addressed object `Digest`; `None` when absent,
 /// non-canonical or corrupt.
 pub fn Read_Object(
@@ -436,27 +534,53 @@ pub fn Read_Object(
 
 	Digest:&str,
 ) -> Option<Vec<u8>> {
-	let At = Object_Path(Manager, Digest)?;
-
-	let Bytes = std::fs::read(&At).ok()?;
-
-	(crate::Digest::Bytes::Fn(&Bytes) == Digest).then_some(Bytes)
+	Read_Content(Manager, Objects_Directory, Digest)
 }
 
-/// Remove unreferenced canonical objects and stale atomic-write temp files
-/// below `<manager root>/objects` once they are at least `Grace` old.
-///
-/// `Referenced` names every digest still claimed by a decoded consumer record;
-/// a referenced object is never removed regardless of age. Non-canonical names
-/// are never touched. Returns how many files were removed.
-pub fn Sweep_Objects(
+/// Path of the content-addressed directory manifest for a canonical digest.
+pub fn Tree_Object_Path(
 	Manager:&crate::Cache::Manager::Manager,
+
+	Digest:&str,
+) -> Option<std::path::PathBuf> {
+	Content_Path(Manager, Trees_Directory, Digest)
+}
+
+/// Store `Bytes` as the directory manifest `Digest` when absent.
+///
+/// Refuses a non-canonical digest, manifest bytes that do not hash to `Digest`,
+/// or a failed atomic write; a corrupt existing manifest is replaced atomically
+/// with the verified bytes.
+pub fn Store_Tree_Object(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Digest:&str,
+
+	Bytes:&[u8],
+) -> bool {
+	Store_Content(Manager, Trees_Directory, Digest, Bytes)
+}
+
+/// Read and verify the directory manifest `Digest`; `None` when absent,
+/// non-canonical or corrupt.
+pub fn Read_Tree_Object(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Digest:&str,
+) -> Option<Vec<u8>> {
+	Read_Content(Manager, Trees_Directory, Digest)
+}
+
+fn Sweep_Content_Directory(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Directory:&str,
 
 	Referenced:&std::collections::BTreeSet<String>,
 
 	Grace:std::time::Duration,
 ) -> u64 {
-	let Objects = Manager.Root().join(Objects_Directory);
+	let Objects = Manager.Root().join(Directory);
 
 	let Now = crate::Time::Now_Millis::Fn();
 
@@ -507,6 +631,35 @@ pub fn Sweep_Objects(
 	Removed
 }
 
+/// Remove unreferenced canonical objects and stale atomic-write temp files
+/// below `<manager root>/objects` once they are at least `Grace` old.
+///
+/// `Referenced` names every digest still claimed by a decoded consumer record;
+/// a referenced object is never removed regardless of age. Non-canonical names
+/// are never touched. Returns how many files were removed.
+pub fn Sweep_Objects(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Referenced:&std::collections::BTreeSet<String>,
+
+	Grace:std::time::Duration,
+) -> u64 {
+	Sweep_Content_Directory(Manager, Objects_Directory, Referenced, Grace)
+}
+
+/// Remove unreferenced canonical directory manifests and stale atomic-write
+/// temp files below `<manager root>/trees` once they are at least `Grace` old;
+/// referenced manifests and non-canonical names are never touched.
+pub fn Sweep_Trees(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Referenced:&std::collections::BTreeSet<String>,
+
+	Grace:std::time::Duration,
+) -> u64 {
+	Sweep_Content_Directory(Manager, Trees_Directory, Referenced, Grace)
+}
+
 /// The safe plain-file path of one recorded output below `Root`.
 ///
 /// Accepts a root-relative path with only normal components, or a legacy
@@ -550,17 +703,217 @@ pub fn Output_Path(Root:&std::path::Path, At:&str) -> Option<std::path::PathBuf>
 	Some(Out)
 }
 
-/// Restore missing or altered plain-file outputs from verified objects.
-///
-/// Returns how many files were rewritten; section, directory, non-canonical
-/// digest and non-file outputs are left untouched.
-pub fn Restore(
+/// Output location class derived from the recorded `At` selector.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Output_Class {
+	File,
+
+	File_Section,
+
+	Section,
+
+	Virtual,
+}
+
+fn Classify(At:&str) -> Output_Class {
+	if crate::Derivation::Output_Identity_Domain(At).is_some() {
+		return Output_Class::Virtual;
+	}
+
+	if At.starts_with("Target/Knowledge.redb#") {
+		return Output_Class::Section;
+	}
+
+	if At.contains('#') {
+		return Output_Class::File_Section;
+	}
+
+	Output_Class::File
+}
+
+/// The plain file path of a file or file-section output below `Root`.
+fn File_Path(Root:&std::path::Path, At:&str) -> Option<std::path::PathBuf> {
+	match Classify(At) {
+		Output_Class::File => Output_Path(Root, At),
+
+		Output_Class::File_Section => {
+			let (Path, Selector) = At.split_once('#')?;
+
+			if Selector.is_empty() {
+				return None;
+			}
+
+			Output_Path(Root, Path)
+		},
+
+		_ => None,
+	}
+}
+
+/// Join one manifest relative path below `Base`, refusing traversal,
+/// absolute, drive, backslash and empty components.
+fn Safe_Join(Base:&std::path::Path, Relative:&str) -> Option<std::path::PathBuf> {
+	if Relative.is_empty()
+		|| Relative.starts_with('/')
+		|| Relative.contains('\\')
+		|| Relative.contains(':')
+	{
+		return None;
+	}
+
+	let mut Out = Base.to_path_buf();
+
+	for Part in Relative.split('/') {
+		if Part.is_empty() || Part == "." || Part == ".." {
+			return None;
+		}
+
+		Out.push(Part);
+	}
+
+	Some(Out)
+}
+
+/// Restore one missing or altered file or file-section output from its
+/// verified content-addressed object.
+fn Restore_File(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Root:&std::path::Path,
+
+	Each:&Output,
+) -> bool {
+	let Some(Path) = File_Path(Root, &Each.At) else {
+		return false;
+	};
+
+	if crate::Digest::File::Fn(&Path).ok().as_deref()
+		== Some(Each.Digest.as_str())
+	{
+		return false;
+	}
+
+	let Some(Bytes) = Read_Object(Manager, &Each.Digest) else {
+		return false;
+	};
+
+	if crate::File::WriteChangedBytes::Fn(&Path, &Bytes).is_err() {
+		return false;
+	}
+
+	crate::Digest::File::Fn(&Path).ok().as_deref()
+		== Some(Each.Digest.as_str())
+}
+
+/// Restore one directory output from its verified manifest and child objects;
+/// the complete tree digest must equal the recorded digest after writing.
+fn Restore_Directory(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Each:&Output,
+
+	Dir:&std::path::Path,
+) -> bool {
+	let Some(Manifest) = Read_Tree_Object(Manager, &Each.Digest) else {
+		return false;
+	};
+
+	let Ok(Rows) = crate::Digest::Tree::Parse_Manifest(&Manifest) else {
+		return false;
+	};
+
+	let Existed = Dir.is_dir();
+
+	if std::fs::create_dir_all(Dir).is_err() {
+		return false;
+	}
+
+	let mut Changed = !Existed;
+
+	for (Relative, Digest) in &Rows {
+		let Some(At) = Safe_Join(Dir, Relative) else {
+			return false;
+		};
+
+		if crate::Digest::File::Fn(&At).ok().as_deref()
+			== Some(Digest.as_str())
+		{
+			continue;
+		}
+
+		let Some(Bytes) = Read_Object(Manager, Digest) else {
+			return false;
+		};
+
+		if crate::File::WriteChangedBytes::Fn(&At, &Bytes).is_err() {
+			return false;
+		}
+
+		if crate::Digest::File::Fn(&At).ok().as_deref()
+			!= Some(Digest.as_str())
+		{
+			return false;
+		}
+
+		Changed = true;
+	}
+
+	match crate::Digest::Tree::Directory(Dir) {
+		Ok((Actual, _)) if Actual == Each.Digest => Changed,
+
+		_ => false,
+	}
+}
+
+/// Restore one plain file or directory output from verified objects.
+fn Restore_Plain_Output(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Root:&std::path::Path,
+
+	Each:&Output,
+) -> bool {
+	let Some(At) = Output_Path(Root, &Each.At) else {
+		return false;
+	};
+
+	if At.is_dir() {
+		return Restore_Directory(Manager, Each, &At);
+	}
+
+	if At.is_file() {
+		return Restore_File(Manager, Root, Each);
+	}
+
+	// Missing: the object namespace disambiguates file and directory; when
+	// both or neither exist the restore refuses and the stage re-derives.
+	let Has_Tree = Tree_Object_Path(Manager, &Each.Digest)
+		.is_some_and(|Path| Path.is_file());
+
+	let Has_File =
+		Object_Path(Manager, &Each.Digest).is_some_and(|Path| Path.is_file());
+
+	match (Has_Tree, Has_File) {
+		(true, false) => Restore_Directory(Manager, Each, &At),
+
+		(false, true) => Restore_File(Manager, Root, Each),
+
+		_ => false,
+	}
+}
+
+fn Restore_Outputs<F>(
 	Manager:&crate::Cache::Manager::Manager,
 
 	Root:&std::path::Path,
 
 	Outputs:&[Output],
-) -> usize {
+
+	Restore_Section:&F,
+) -> usize
+where
+	F: Fn(&Output, &[u8]) -> bool,
+{
 	let mut Restored = 0usize;
 
 	for Each in Outputs {
@@ -568,26 +921,53 @@ pub fn Restore(
 			continue;
 		}
 
-		let Some(Path) = Output_Path(Root, &Each.At) else {
-			continue;
-		};
+		match Classify(&Each.At) {
+			Output_Class::Virtual => {},
 
-		if crate::Digest::File::Fn(&Path).ok().as_deref()
-			== Some(Each.Digest.as_str())
-		{
-			continue;
-		}
+			Output_Class::Section => {
+				let Some(Bytes) = Read_Object(Manager, &Each.Digest) else {
+					continue;
+				};
 
-		let Some(Bytes) = Read_Object(Manager, &Each.Digest) else {
-			continue;
-		};
+				if Restore_Section(Each, &Bytes) {
+					Restored += 1;
+				}
+			},
 
-		if crate::File::WriteChangedBytes::Fn(&Path, &Bytes).is_ok() {
-			Restored += 1;
+			Output_Class::File_Section => {
+				if Restore_File(Manager, Root, Each) {
+					Restored += 1;
+				}
+			},
+
+			Output_Class::File => {
+				if Restore_Plain_Output(Manager, Root, Each) {
+					Restored += 1;
+				}
+			},
 		}
 	}
 
 	Restored
+}
+
+/// Restore missing or altered plain-file, file-section and directory outputs
+/// from verified objects.
+///
+/// Returns how many outputs were restored; section (`Target/Knowledge.redb#`)
+/// and virtual derivation identity rows are left untouched (use
+/// `Probe_Restore_With` with a section hook), and non-canonical digests are
+/// skipped. Directory restore requires the complete
+/// `Hosted::Digest::Tree::Directory` digest to equal the recorded digest after
+/// writing every manifest row.
+pub fn Restore(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Root:&std::path::Path,
+
+	Outputs:&[Output],
+) -> usize {
+	Restore_Outputs(Manager, Root, Outputs, &|_, _| false)
 }
 
 /// Whether every recorded plain file output exists and matches its digest.
@@ -658,6 +1038,82 @@ pub fn Files_Current_At(
 			Ok(_) => State = Output_State::Changed,
 
 			Err(_) => return Output_State::Missing,
+		}
+	}
+
+	State
+}
+
+/// Whether every recorded output is current below `Root` for the generic
+/// file, file-section and directory classes.
+///
+/// Plain files and `file#Selector` file-section rows are checked by file
+/// existence and SHA-256; a directory at a recorded file path or a file at a
+/// recorded directory path is compared through
+/// `Hosted::Digest::Tree::Directory`. Section (`Target/Knowledge.redb#...`) and
+/// virtual derivation identity rows cannot be verified here and are always
+/// `Missing`; their owning callers use Maintain's declared-output checker or
+/// `Hosted::Derivation::Verify_Stage_Outputs`.
+pub fn Outputs_Current_At(
+	Root:&std::path::Path,
+
+	Outputs:&[Output],
+) -> Output_State {
+	if Outputs.is_empty() {
+		return Output_State::Missing;
+	}
+
+	let mut State = Output_State::Current;
+
+	for Each in Outputs {
+		match Classify(&Each.At) {
+			Output_Class::Virtual | Output_Class::Section => {
+				return Output_State::Missing;
+			},
+
+			Output_Class::File_Section => {
+				let Some(At) = File_Path(Root, &Each.At) else {
+					return Output_State::Missing;
+				};
+
+				if !At.is_file() {
+					return Output_State::Missing;
+				}
+
+				match crate::Digest::File::Fn(&At) {
+					Ok(Digest) if Digest == Each.Digest => {},
+
+					Ok(_) => State = Output_State::Changed,
+
+					Err(_) => return Output_State::Missing,
+				}
+			},
+
+			Output_Class::File => {
+				let Some(At) = Output_Path(Root, &Each.At) else {
+					return Output_State::Missing;
+				};
+
+				if At.is_dir() {
+					match crate::Digest::Tree::Directory(&At) {
+						Ok((Digest, _)) if Digest == Each.Digest => {},
+
+						Ok(_) => State = Output_State::Changed,
+
+						Err(_) => return Output_State::Missing,
+					}
+				} else if At.is_file() {
+					match crate::Digest::File::Fn(&At) {
+						Ok(Digest) if Digest == Each.Digest => {},
+
+						Ok(_) => State = Output_State::Changed,
+
+						Err(_) => return Output_State::Missing,
+					}
+				} else {
+					return Output_State::Missing;
+				}
+			},
 		}
 	}
 
@@ -807,10 +1263,12 @@ fn Previous(
 /// Takes one advisory slot lease before probing so a concurrent collection
 /// cannot evict the entry while the marker is read and its objects restored.
 /// On an `Output_Missing` or `Output_Changed` miss with a valid matching
-/// marker, restores missing or altered plain-file outputs from verified
-/// objects into `Root` and re-checks `Outputs_Current`; a restored current
-/// output set is `Probe::Hit`. Never records; use only on write paths (check
-/// paths keep `Probe` so they never mutate the tree).
+/// marker, restores missing or altered plain-file, file-section and directory
+/// outputs from verified objects into `Root` and re-checks `Outputs_Current`;
+/// a restored current output set is `Probe::Hit`. Section outputs are left to
+/// the owning caller's hook (`Probe_Restore_With`); `Probe_Restore` refuses
+/// every section row. Never records; use only on write paths (check paths keep
+/// `Probe` so they never mutate the tree).
 pub fn Probe_Restore(
 	Manager:&crate::Cache::Manager::Manager,
 
@@ -820,6 +1278,32 @@ pub fn Probe_Restore(
 
 	Outputs_Current:impl Fn(&[Output]) -> Output_State,
 ) -> Probe {
+	Probe_Restore_With(Manager, Root, Identity, Outputs_Current, |_, _| false)
+}
+
+/// `Probe_Restore` with a section restore hook.
+///
+/// For every recorded section row (`Target/Knowledge.redb#...`) whose
+/// content-addressed object bytes verify against the recorded digest,
+/// `Restore_Section(&Output, &Verified_Bytes)` owns decoding and publishing
+/// the section through its typed owner and returns whether it restored it; a
+/// refused section leaves the miss in place. The hook is called only on a
+/// write path after a valid matching marker and an `Output_Missing` or
+/// `Output_Changed` miss.
+pub fn Probe_Restore_With<F>(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Root:&std::path::Path,
+
+	Identity:&Identity,
+
+	Outputs_Current:impl Fn(&[Output]) -> Output_State,
+
+	Restore_Section:F,
+) -> Probe
+where
+	F: Fn(&Output, &[u8]) -> bool,
+{
 	let Key = match (crate::Cache::Enabled::Fn(), Identity.Key()) {
 		(true, Ok(Key)) => Some(Key),
 
@@ -859,7 +1343,8 @@ pub fn Probe_Restore(
 		_ => return First,
 	};
 
-	if Restore(Manager, Root, &Record.Outputs) == 0 {
+	if Restore_Outputs(Manager, Root, &Record.Outputs, &Restore_Section) == 0
+	{
 		return First;
 	}
 
@@ -884,13 +1369,14 @@ pub fn Probe_Restore(
 	}
 }
 
-/// Bounded collection of stage-cache entries and unreferenced objects.
+/// Bounded collection of stage-cache entries, objects and directory manifests.
 ///
 /// Runs the manager's guarded collection (keeping `Keep` when given), then
-/// evicts the oldest unleased entries while referenced object bytes exceed
-/// `Limits.Max_Bytes` through guarded `Manager::Evict`, then removes canonical
-/// object files no remaining marker references and stale atomic-write temp
-/// files once they are older than `Limits.Temp_Grace`. Leased entries and
+/// evicts the oldest unleased entries while referenced object and directory
+/// manifest bytes (including manifest child files) exceed `Limits.Max_Bytes`
+/// through guarded `Manager::Evict`, then removes canonical objects and
+/// directory manifests no remaining marker references and stale atomic-write
+/// temp files once they are older than `Limits.Temp_Grace`. Leased entries and
 /// their objects are never removed; other non-canonical names are untouched.
 /// Best effort: lock contention or filesystem failures leave the cache intact.
 pub fn Collect(
@@ -905,8 +1391,6 @@ pub fn Collect(
 	};
 
 	let Limits = Manager.Policy().Limits;
-
-	let Objects = Manager.Root().join(Objects_Directory);
 
 	let mut Records:Vec<(
 		crate::Cache::Key::Key,
@@ -937,7 +1421,7 @@ pub fn Collect(
 	}
 
 	if let Some(Max_Bytes) = Limits.Max_Bytes {
-		let mut Total = Referenced_Bytes(&Objects, &Records);
+		let mut Total = Referenced_Content(Manager, &Records).2;
 
 		if Total > Max_Bytes {
 			let mut Order:Vec<(u64, String, crate::Cache::Key::Key)> = Records
@@ -967,68 +1451,218 @@ pub fn Collect(
 						Each.Slot_Of() != Key.Slot_Of()
 					});
 
-					Total = Referenced_Bytes(&Objects, &Records);
+					Total = Referenced_Content(Manager, &Records).2;
 				}
 			}
 		}
 	}
 
-	let Referenced = Referenced_Digests(&Records);
+	let (Objects_Referenced, Trees_Referenced, _) =
+		Referenced_Content(Manager, &Records);
 
-	let _ = Sweep_Objects(Manager, &Referenced, Limits.Temp_Grace);
+	let _ = Sweep_Objects(Manager, &Objects_Referenced, Limits.Temp_Grace);
+
+	let _ = Sweep_Trees(Manager, &Trees_Referenced, Limits.Temp_Grace);
 
 	Manager.Stats()
 }
 
-/// Every canonical output digest referenced by the decoded markers.
-fn Referenced_Digests(
+/// Referenced content digests and total on-disk bytes across file/section
+/// objects and directory manifests, including manifest child files.
+fn Referenced_Content(
+	Manager:&crate::Cache::Manager::Manager,
+
 	Records:&[(
 		crate::Cache::Key::Key,
 		crate::Cache::Entry::Entry,
 		Marker,
 	)],
-) -> std::collections::BTreeSet<String> {
-	let mut Out = std::collections::BTreeSet::new();
+) -> (
+	std::collections::BTreeSet<String>,
+	std::collections::BTreeSet<String>,
+	u64,
+) {
+	let Objects = Manager.Root().join(Objects_Directory);
+
+	let Trees = Manager.Root().join(Trees_Directory);
+
+	let mut Object_Refs = std::collections::BTreeSet::new();
+
+	let mut Tree_Refs = std::collections::BTreeSet::new();
 
 	for (_, _, Record) in Records {
 		for Each in &Record.Outputs {
-			if crate::Digest::Is_Canonical::Fn(&Each.Digest) {
-				Out.insert(Each.Digest.clone());
+			if !crate::Digest::Is_Canonical::Fn(&Each.Digest) {
+				continue;
+			}
+
+			match Classify(&Each.At) {
+				Output_Class::Virtual => {},
+
+				Output_Class::Section | Output_Class::File_Section => {
+					Object_Refs.insert(Each.Digest.clone());
+				},
+
+				Output_Class::File => {
+					let Has_Tree = Tree_Object_Path(Manager, &Each.Digest)
+						.is_some_and(|Path| Path.is_file());
+
+					if Has_Tree {
+						Tree_Refs.insert(Each.Digest.clone());
+
+						if let Some(Manifest) =
+							Read_Tree_Object(Manager, &Each.Digest)
+						{
+							if let Ok(Rows) =
+								crate::Digest::Tree::Parse_Manifest(
+									&Manifest,
+								)
+							{
+								for (_, Child) in Rows {
+									Object_Refs.insert(Child);
+								}
+							}
+						}
+					} else {
+						Object_Refs.insert(Each.Digest.clone());
+					}
+				},
 			}
 		}
 	}
 
-	Out
+	let mut Total = 0u64;
+
+	for Digest in &Object_Refs {
+		Total += std::fs::metadata(Objects.join(Digest))
+			.map(|Meta| Meta.len())
+			.unwrap_or(0);
+	}
+
+	for Digest in &Tree_Refs {
+		Total += std::fs::metadata(Trees.join(Digest))
+			.map(|Meta| Meta.len())
+			.unwrap_or(0);
+	}
+
+	(Object_Refs, Tree_Refs, Total)
 }
 
-/// Total on-disk bytes of the referenced objects.
-fn Referenced_Bytes(
-	Objects:&std::path::Path,
+/// Store one file or file-section output as a verified object.
+fn Store_File_Object(
+	Manager:&crate::Cache::Manager::Manager,
 
-	Records:&[(
-		crate::Cache::Key::Key,
-		crate::Cache::Entry::Entry,
-		Marker,
-	)],
-) -> u64 {
-	Referenced_Digests(Records)
-		.iter()
-		.map(|Digest| {
-			std::fs::metadata(Objects.join(Digest))
-				.map(|Meta| Meta.len())
-				.unwrap_or(0)
-		})
-		.sum()
+	Root:&std::path::Path,
+
+	Each:&Output,
+) -> bool {
+	let Some(Path) = File_Path(Root, &Each.At) else {
+		return false;
+	};
+
+	let Ok(Bytes) = std::fs::read(&Path) else {
+		return false;
+	};
+
+	if crate::Digest::Bytes::Fn(&Bytes) != Each.Digest {
+		return false;
+	}
+
+	Store_Object(Manager, &Each.Digest, &Bytes)
+}
+
+/// Store one directory output as its verified manifest and child objects.
+fn Store_Directory_Objects(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Dir:&std::path::Path,
+
+	Digest:&str,
+) -> bool {
+	let Ok(Manifest) = crate::Digest::Tree::Manifest(Dir) else {
+		return false;
+	};
+
+	if crate::Digest::Bytes::Fn(&Manifest) != Digest {
+		return false;
+	}
+
+	let Ok(Rows) = crate::Digest::Tree::Parse_Manifest(&Manifest) else {
+		return false;
+	};
+
+	for (Relative, Child) in &Rows {
+		let Some(At) = Safe_Join(Dir, Relative) else {
+			return false;
+		};
+
+		let Ok(Bytes) = std::fs::read(&At) else {
+			return false;
+		};
+
+		if crate::Digest::Bytes::Fn(&Bytes) != *Child
+			|| !Store_Object(Manager, Child, &Bytes)
+		{
+			return false;
+		}
+	}
+
+	Store_Tree_Object(Manager, Digest, &Manifest)
+}
+
+fn Store_Output_Object<F>(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Root:&std::path::Path,
+
+	Each:&Output,
+
+	Read_Section:&F,
+) -> bool
+where
+	F: Fn(&Output) -> Option<Vec<u8>>,
+{
+	match Classify(&Each.At) {
+		Output_Class::Virtual => false,
+
+		Output_Class::Section => {
+			let Some(Bytes) = Read_Section(Each) else {
+				return false;
+			};
+
+			if crate::Digest::Bytes::Fn(&Bytes) != Each.Digest {
+				return false;
+			}
+
+			Store_Object(Manager, &Each.Digest, &Bytes)
+		},
+
+		Output_Class::File_Section => Store_File_Object(Manager, Root, Each),
+
+		Output_Class::File => {
+			let Some(At) = Output_Path(Root, &Each.At) else {
+				return false;
+			};
+
+			if At.is_dir() {
+				Store_Directory_Objects(Manager, &At, &Each.Digest)
+			} else if At.is_file() {
+				Store_File_Object(Manager, Root, Each)
+			} else {
+				false
+			}
+		},
+	}
 }
 
 /// Record one successful stage run in the shared cache.
 ///
-/// Stores verified content-addressed objects for plain-file outputs with
-/// canonical digests, writes the marker atomically and runs `Collect` best
-/// effort. Returns whether the marker was written; a disabled cache, an
-/// invalid identity, a mismatched marker, an empty output list, an
-/// inconsistent output digest or a storage failure is `false` and never fails
-/// the stage.
+/// Stores verified content-addressed objects for plain-file, file-section and
+/// directory outputs with canonical digests (see `Record_With` for section
+/// outputs), writes the marker atomically and runs `Collect` best effort.
+/// Returns whether the marker was written; a disabled cache, an invalid
+/// identity, a mismatched marker, an empty output list, an inconsistent output
+/// digest or a storage failure is `false` and never fails the stage.
 pub fn Record(
 	Manager:&crate::Cache::Manager::Manager,
 
@@ -1038,6 +1672,32 @@ pub fn Record(
 
 	Marker:&Marker,
 ) -> bool {
+	Record_With(Manager, Root, Identity, Marker, |_| None)
+}
+
+/// `Record` with a section reader for `Target/Knowledge.redb#...` outputs.
+///
+/// `Read_Section(&Output)` returns the canonical section bytes for one recorded
+/// section row; the bytes are stored at `objects/<section-sha256>` only when
+/// their SHA-256 equals the recorded digest. A row whose section reader
+/// returns `None`, mismatched bytes, or a virtual derivation identity row is
+/// never object-stored; the marker is still written best effort so same-tree
+/// probes stay governed by the caller's output checker and a fresh tree
+/// re-derives locally.
+pub fn Record_With<F>(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Root:&std::path::Path,
+
+	Identity:&Identity,
+
+	Marker:&Marker,
+
+	Read_Section:F,
+) -> bool
+where
+	F: Fn(&Output) -> Option<Vec<u8>>,
+{
 	if !crate::Cache::Enabled::Fn() {
 		return false;
 	}
@@ -1067,17 +1727,7 @@ pub fn Record(
 			continue;
 		}
 
-		let Some(Path) = Output_Path(Root, &Each.At) else {
-			continue;
-		};
-
-		let Ok(Bytes) = std::fs::read(&Path) else {
-			continue;
-		};
-
-		if crate::Digest::Bytes::Fn(&Bytes) == Each.Digest {
-			Store_Object(Manager, &Each.Digest, &Bytes);
-		}
+		let _ = Store_Output_Object(Manager, Root, Each, &Read_Section);
 	}
 
 	let Written = Manager.Write(&Key, Marker).is_ok();

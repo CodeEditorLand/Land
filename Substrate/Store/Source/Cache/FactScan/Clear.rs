@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(<Configuration>, <Clock>) -> Result<usize, String>`: when the cache
-//!   database exists, removes every record in one redb write transaction and
-//!   returns the number removed; an absent database is `Ok(0)` and creates
-//!   nothing.
+//!   database exists, commits any buffered session records, removes every
+//!   record in one redb write transaction and returns the number removed; an
+//!   absent database is `Ok(0)` and creates nothing.
 //! - `MUST` treat a failed removal as an error reported to the caller, which
 //!   counts it as a cache error; records are advisory, so clearing only costs
 //!   recomputation.

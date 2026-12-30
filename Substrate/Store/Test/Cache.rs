@@ -8,12 +8,21 @@
 //! - `Session::Write` returns `Ok(true)` for a new or healed record and
 //!   `Ok(false)` for identical stored record bytes; `Read` misses on corrupt
 //!   or foreign records; `Count`/`Keys` reflect stored rows.
+//! - Buffered writes are visible to the session before commit, are committed
+//!   together when the configured record or byte batch bound is reached, on
+//!   `Flush`, on `Prune`/`Clear`/`Count`/`Keys` and when the session drops;
+//!   an identical buffered write is a no-op, healing replaces the buffered
+//!   record and a failed commit discards the uncommitted batch.
+//! - A strict `Session::Open` preserves single-writer ownership; the scan-facing
+//!   `Session::Open_Advisory` falls back to a read-only session over the
+//!   existing database when the writer is refused, reusing stored records,
+//!   skipping writes and prune, and following later writer commits.
 //! - `Prune` removes the oldest records (stored write timestamp, key as
 //!   tie-break) until the record bytes fit the budget; `Clear` removes every
 //!   record; both return `Ok(0)` and create nothing when the database is
 //!   absent.
-//! - Parallel workers share one `Session` writer handle; every write commits
-//!   and every record reads back.
+//! - Parallel workers share one `Session` writer handle; their writes buffer
+//!   in the shared bounded batch, commit together and every record reads back.
 //! - The cache directory holds only the Store-owned `records.redb` database:
 //!   no JSON or temporary record files.
 //!
@@ -52,6 +61,12 @@ pub mod Prune_Oldest_First;
 
 #[path = "Cache/Parallel_Workers_Share_Session.rs"]
 pub mod Parallel_Workers_Share_Session;
+
+#[path = "Cache/Batch_Commit_And_Flush.rs"]
+pub mod Batch_Commit_And_Flush;
+
+#[path = "Cache/Advisory_Read_Only_Fallback.rs"]
+pub mod Advisory_Read_Only_Fallback;
 
 /// Build one test cache record envelope for `Key`.
 pub fn Build_Envelope(
