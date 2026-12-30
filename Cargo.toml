@@ -374,6 +374,10 @@ tauri-plugin-dialog = { version = "=2.9.0" }
 tauri-plugin-fs = { version = "=2.8.0" }
 tauri-plugin-localhost = { version = "=2.4.0" }
 tauri-plugin-log = { version = "=2.10.2" }
+# Tauri's in-app updater plugin; registered by Mountain only after the offline
+# registry carries `minisign-verify` (see task-56). Pre-staged here so the
+# registration edit is one dependency line once vendoring lands.
+tauri-plugin-updater = { version = "=2.14.1" }
 
 # Vendored plugin sources, kept for the next patch round:
 # tauri = { path = "Dependency/Tauri/Dependency/Tauri/crates/tauri" }
@@ -870,6 +874,7 @@ tauri-plugin-dialog = { version = "=2.9.0", path = "Dependency/Tauri/Dependency/
 tauri-plugin-fs = { version = "=2.8.0", path = "Dependency/Tauri/Dependency/PluginsWorkspace/plugins/fs" }
 tauri-plugin-localhost = { version = "=2.4.0", path = "Dependency/Tauri/Dependency/PluginsWorkspace/plugins/localhost" }
 tauri-plugin-log = { version = "=2.10.2", path = "Dependency/Tauri/Dependency/PluginsWorkspace/plugins/log" }
+tauri-plugin-updater = { version = "=2.14.1", path = "Dependency/Tauri/Dependency/PluginsWorkspace/plugins/updater" }
 
 # --- Standalone repos ----------------------------------------------------
 muda = { version = "=0.22.3", path = "Dependency/Tauri/Dependency/Muda" }
