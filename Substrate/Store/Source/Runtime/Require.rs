@@ -71,8 +71,8 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 	] {
 		let At = Root.join(File);
 
-		let Text = match std::fs::read_to_string(&At) {
-			Ok(Text) => Text,
+		let Handle = match std::fs::File::open(&At) {
+			Ok(Handle) => Handle,
 
 			// A missing inventory file derives empty; any other read failure
 			// is reported by name rather than treated as an absent file.
@@ -85,8 +85,10 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 			},
 		};
 
-		let Value:serde_json::Value =
-			S!(Context(serde_json::from_str(&Text), At.display()))?;
+		let Value:serde_json::Value = S!(Context(
+			serde_json::from_reader(std::io::BufReader::new(Handle)),
+			At.display()
+		))?;
 
 		let Items = S!(Let_Some(S!(Value.get(List) |> Listed), Items, {
 			return Err(format!("{}: no `{List}` array", At.display()));
@@ -148,4 +150,55 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 	});
 
 	Ok(Out)
+}
+
+#[cfg(test)]
+mod Tests {
+	use super::Derive;
+
+	#[test]
+	fn derives_from_large_inventory_json_and_reports_malformed() {
+		let Root = std::env::temp_dir().join(format!(
+			"land-store-require-{}",
+			std::process::id()
+		));
+
+		let _ = std::fs::remove_dir_all(&Root);
+
+		std::fs::create_dir_all(Root.join("Require")).expect("require dir");
+
+		let Padding = "x".repeat(200_000);
+
+		let Binaries = format!(
+			"{{\"binaries\":[{{\"name\":\"git\",\"version\":\"1\",\"why\":\"{Padding}\",\"probe\":[\"git\"]}}]}}"
+		);
+
+		std::fs::write(Root.join("Require/Binaries.json"), Binaries)
+			.expect("binaries write");
+
+		let Rows = Derive(&Root).expect("derive requirements");
+
+		assert_eq!(Rows.len(), 1);
+
+		assert_eq!(Rows[0].Name, "git");
+
+		assert_eq!(Rows[0].Probe, vec![String::from("git")]);
+
+		std::fs::write(Root.join("Require/Binaries.json"), b"{not json")
+			.expect("malformed write");
+
+		let Error = Derive(&Root).expect_err("malformed inventory refused");
+
+		assert!(
+			Error.contains("Binaries.json"),
+			"error names the inventory: {Error}"
+		);
+
+		std::fs::remove_file(Root.join("Require/Binaries.json"))
+			.expect("remove binaries");
+
+		assert!(Derive(&Root).expect("missing derives empty").is_empty());
+
+		let _ = std::fs::remove_dir_all(&Root);
+	}
 }
