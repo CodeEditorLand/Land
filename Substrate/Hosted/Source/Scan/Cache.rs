@@ -22,7 +22,11 @@
 //!   manifests whose fingerprint changed or vanished, then runs the shared
 //!   manager's corrupt/age/count/byte collection; `Invalidate_Path` and
 //!   `Invalidate_Prefix` explicitly drop records for changed cross-owner inputs
-//!   (Registry, Ownership, WorkspaceTopology, templates, configuration).
+//!   (Registry, Ownership, WorkspaceTopology, templates, configuration);
+//!   `Invalidate_Any(Path)` binds the workspace root owning an unbound written
+//!   path, `Note_Write(Root, Paths)` evicts written paths plus their immediate
+//!   parent directories for writer owners, and `Collect_After_Write(Root)` binds
+//!   and runs the bounded collection after a writer pass.
 //! - `MUST` never fail a scan: every record is advisory and a missing, corrupt
 //!   or stale record is recomputed by the caller.
 //!
@@ -485,6 +489,13 @@ fn Evict_Persistent(Path:&Path, Prefix:bool) -> usize {
 /// fingerprint changed/vanished are evicted through the shared manager; the
 /// manager's own bounded collection removes corrupt, aged, over-count and
 /// over-byte entries. The pass is bounded by `Max_Collect_Entries`.
+///
+/// Ownership boundary: `Hosted::Cache::Manager::Collect` is the one generic
+/// family GC and `Hosted::Cache::Collect::Run` is the content-addressed sweep
+/// policy; this function is the single `Kind::Scan` entry and adds only the
+/// scan-specific stale-record eviction on top of the manager's bounded GC (the
+/// scan family stores no referenced blobs, so the shared referenced-byte sweep
+/// does not apply).
 pub fn Collect() -> Collect_Report {
 	let mut Report = Collect_Report {
 		Process_Pruned:Prune_Process(),
@@ -671,5 +682,43 @@ pub fn Invalidate_Prefix(Prefix:&Path) -> usize {
 
 	Removed
 }
+
+/// Invalidate one written path; when no scan cache root is bound, bind the
+/// workspace root owning `Path` first so persistent records are evicted too.
+pub fn Invalidate_Any(Path:&Path) -> usize {
+	if Bound_Root().is_none() {
+		if let Some(Root) = crate::File::Workspace_Root::Fn(Path) {
+			Bind(&Root);
+		}
+	}
+
+	Invalidate_Path(Path)
+}
+
+/// Bind `Root`, invalidate each written path and its immediate parent directory,
+/// and return the evicted record count.
+pub fn Note_Write(Root:&Path, Paths:&[PathBuf]) -> usize {
+	Bind(Root);
+
+	let mut Removed = 0usize;
+
+	for Path in Paths {
+		Removed += Invalidate_Path(Path);
+
+		if let Some(Parent) = Path.parent() {
+			Removed += Invalidate_Path(Parent);
+		}
+	}
+
+	Removed
+}
+
+/// Bind `Root` and run the bounded scan-cache collection after a writer pass.
+pub fn Collect_After_Write(Root:&Path) -> Collect_Report {
+	Bind(Root);
+
+	Collect()
+}
+
 
 

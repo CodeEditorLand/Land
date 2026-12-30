@@ -139,6 +139,10 @@
 //! - `Probe::Cache`, `Probe::Why`, `Probe::Is_Hit`, `Probe::Marker`: read the
 //!   decision for `Hosted::Stage::Detail`.
 //!
+//! - `Verification::{Schema, Outcome_At, Outcome_Digest, Pass_Output}`: the
+//!   one shared verification pass-outcome layout owner used by
+//!   `Validate::Incremental`, `Scenario::Cache` and every verification outcome
+//!   cache.
 //! ## Limits
 //!
 //! - One manager slot per stage `(Namespace, Name)`; a recorded run overwrites
@@ -200,6 +204,8 @@
 //! - No timers, thresholds, process state or second cache: `Hosted::Cache` owns
 //!   storage, locks and retention; `Hosted::Stage` owns telemetry;
 //!   `Hosted::Digest` owns hashing.
+
+pub mod Verification;
 
 /// Schema tag of one stage-cache marker.
 pub const Schema:&str = "land.stage-cache/1";

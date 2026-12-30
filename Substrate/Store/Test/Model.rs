@@ -11,7 +11,10 @@
 //!   `Model::Render` MUST escape HTML in plain cells, preserve comments, and
 //!   break key chords into indented code spans.
 //! - `Manifest::Verify` MUST report forbidden and missing included entries by
-//!   name and pass a clean binary.
+//!   name and pass a clean binary, including tokens that span a streaming
+//!   chunk boundary in a large binary.
+//! - `Env::Derive` and `Env::Read_Keys` MUST stream large sources and `.env`
+//!   files, and skip a file whose UTF-8 read fails whole.
 //! - When `Target/Knowledge.redb` exists, the store's projections, checks and
 //!   replay MUST be current and checks MUST pass; otherwise those assertions
 //!   are skipped. This gate is ignored as a historical check; Water is a
@@ -63,3 +66,9 @@ pub mod a_key_chord_is_broken_and_indented;
 
 #[path = "Model/manifest_verify_names_leaks.rs"]
 pub mod manifest_verify_names_leaks;
+
+#[path = "Model/manifest_verify_streams_large_binary.rs"]
+pub mod manifest_verify_streams_large_binary;
+
+#[path = "Model/env_derive_streams_large_sources_and_skips_invalid.rs"]
+pub mod env_derive_streams_large_sources_and_skips_invalid;

@@ -529,6 +529,19 @@ fn CollectEvictsStaleEntriesHealsCorruptionAndInvalidatesCrossOwnerInputs() {
 
 	assert_eq!(&*Invalidated, "invalidated");
 
+	// Writer hook: Note_Write drops the written path and its parent directory
+	// records so the next read re-parses instead of serving a stale row.
+	assert!(Scan::Cache::Note_Write(&Root, &[Topology.clone()]) >= 1);
+
+	let Rewritten = Scan::File::Parsed::<String>(
+		"scan-test-config",
+		&Topology,
+		|_| String::from("rewritten"),
+	)
+	.expect("note write");
+
+	assert_eq!(&*Rewritten, "rewritten");
+
 	// Corruption healing: corrupt every persisted scan entry; a read misses
 	// and recomputes/writes the healed record, and collection removes the rest.
 	let Cache_Root = Scan::Cache::Bound_Root().expect("bound cache root");

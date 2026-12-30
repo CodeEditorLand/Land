@@ -12,7 +12,8 @@
 //!   freeze set changes.
 //! - A lock written in the same transaction MUST see uncommitted freezes.
 //! - `Freeze::Derive(<At>)` MUST read `product.json`, overlay matching `Env`
-//!   rows, and emit one platform freeze per flag.
+//!   rows, and emit one platform freeze per flag, streaming a large
+//!   descriptor and preserving malformed-descriptor error text.
 //!
 //! ## Limits
 //!
@@ -56,6 +57,9 @@ pub mod lock_verify_detects_a_changed_freeze;
 
 #[path = "Freeze/derive_reads_the_product_descriptor_and_overlays_env.rs"]
 pub mod derive_reads_the_product_descriptor_and_overlays_env;
+
+#[path = "Freeze/derive_streams_large_product_descriptor.rs"]
+pub mod derive_streams_large_product_descriptor;
 
 #[path = "Freeze/platform_flags_follow_the_build_target.rs"]
 pub mod platform_flags_follow_the_build_target;
