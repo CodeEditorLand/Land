@@ -530,6 +530,27 @@ fn Prune_And_Clear_Isolate_Corrupt_Shards() {
 			>= Advisory_Before.Corruption_Isolated + 1
 	);
 
+	// Compaction isolates a corrupt shard candidate and records its failed
+	// verdict plus isolation metric.
+	let Compact_Platform_Before = Shard_Snapshot(Shard::Enum::Platform);
+
+	let Corrupt_Mutated:BBTreeSet<Shard::Enum> =
+		[Shard::Enum::Platform].into_iter().collect();
+
+	assert!(Shard::Compact::Fn(&Config, &Corrupt_Mutated).is_err());
+
+	let Compact_Platform_After = Shard_Snapshot(Shard::Enum::Platform);
+
+	assert!(
+		Compact_Platform_After.Compaction_Failed
+			>= Compact_Platform_Before.Compaction_Failed + 1
+	);
+
+	assert!(
+		Compact_Platform_After.Corruption_Isolated
+			>= Compact_Platform_Before.Corruption_Isolated + 1
+	);
+
 	let Platform_Before = Shard_Snapshot(Shard::Enum::Platform);
 
 	let Global_Before = Global();

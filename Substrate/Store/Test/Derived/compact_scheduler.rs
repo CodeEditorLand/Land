@@ -301,6 +301,39 @@ fn Fn() {
 		Few
 	);
 
+	// 6. A corrupt database fails evaluation and records Failed metrics.
+	let Corrupt =
+		crate::Support::Shared::Scratch::Fn("derived-compact-scheduler-corrupt");
+
+	std::fs::write(&Corrupt, b"not a redb database").expect("corrupt store");
+
+	let Store_Failed_Before = Compact::Metrics::Snapshot().Failed;
+
+	let Hosted_Failed_Before =
+		Hosted::Cache::Metrics::Shared().Snapshot().Compaction_Failed;
+
+	assert!(Compact::Schedule::Fn(
+		&Corrupt,
+		"corrupt",
+		&Compact::Policy::Default()
+	)
+	.is_err());
+
+	let Last = Compact::Metrics::Last(&Corrupt).expect("failed outcome recorded");
+
+	assert_eq!(Last.Reason, Reason::Failed);
+
+	assert!(!Last.Compacted);
+
+	assert!(Compact::Metrics::Snapshot().Failed > Store_Failed_Before);
+
+	assert!(
+		Hosted::Cache::Metrics::Shared().Snapshot().Compaction_Failed
+			> Hosted_Failed_Before
+	);
+
+	let _ = std::fs::remove_file(&Corrupt);
+
 	let _ = std::fs::remove_file(&Store);
 }
 

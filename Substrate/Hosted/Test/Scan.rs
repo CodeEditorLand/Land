@@ -851,6 +851,135 @@ fn ParsedAutoBindsWorkspaceRootAndReusesPersistentRecord() {
 }
 
 #[test]
+fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
+	let _Guard = Lock();
+
+	let Root = crate::Support::Root::Fn("HostedScanCrossOwner");
+
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+
+	Scan::Cache::Bind(&Root);
+
+	let Graph = Root.join("asset-graph.json");
+
+	let Table = Root.join("resource-table.json");
+
+	let Tauri = Root.join("tauri.conf.json");
+
+	let Global = Root.join("global-api.json");
+
+	std::fs::write(&Graph, "graph-v1").unwrap();
+
+	std::fs::write(&Table, "table-v1").unwrap();
+
+	std::fs::write(&Tauri, "tauri-v1").unwrap();
+
+	std::fs::write(&Global, "global-v1").unwrap();
+
+	let Kinds = [
+		("common-asset-graph", &Graph, "graph-v1"),
+		("common-resource-table", &Table, "table-v1"),
+		("rest-tauri-config", &Tauri, "tauri-v1"),
+		("maintain-tauri-config-json", &Tauri, "tauri-v1"),
+		("tauri-global-api-json", &Global, "global-v1"),
+	];
+
+	for (Kind, Path, Expected) in Kinds {
+		let First = Scan::File::Parsed::<String>(Kind, Path, |Text| {
+			Text.to_string()
+		})
+		.expect("first parse");
+
+		assert_eq!(&*First, Expected);
+	}
+
+	let Before = Scan::Metrics::Snapshot();
+
+	let Cached = Scan::File::Parsed::<String>(
+		"common-asset-graph",
+		&Graph,
+		|_| panic!("unchanged parsed metadata must come from the cache"),
+	)
+	.expect("cached parse");
+
+	assert_eq!(&*Cached, "graph-v1");
+
+	assert!(Scan::Metrics::Snapshot().Parsed_Hits > Before.Parsed_Hits);
+
+	// One file changes and another vanishes: both stale parsed rows are evicted,
+	// while the untouched Tauri and global-API rows stay kept.
+	std::fs::write(&Graph, "graph-v2").unwrap();
+
+	std::fs::remove_file(&Table).unwrap();
+
+	let Report = Scan::Cache::Collect_After_Write(&Root);
+
+	assert!(Report.Bound);
+
+	assert!(Report.File_Evicted >= 2);
+
+	assert!(Report.Kept >= 3);
+
+	let Metrics = Scan::Metrics::Snapshot();
+
+	assert!(Metrics.Gc_Runs >= 1);
+
+	assert!(Metrics.Gc_Removed >= 2);
+
+	assert!(Metrics.Gc_Kept >= 3);
+
+	// A cross-owner write hook evicts both process and persistent rows.
+	let _ = Scan::Cache::Note_Write(&Root, &[Tauri.clone()]);
+
+	let Reparsed_Tauri = Scan::File::Parsed::<String>(
+		"maintain-tauri-config-json",
+		&Tauri,
+		|_| String::from("tauri-reparsed"),
+	)
+	.expect("reparsed tauri");
+
+	assert_eq!(&*Reparsed_Tauri, "tauri-reparsed");
+
+	// Invalidate_Any evicts a single written path for every owner kind.
+	let _ = Scan::Cache::Invalidate_Any(&Global);
+
+	let Reparsed_Global = Scan::File::Parsed::<String>(
+		"tauri-global-api-json",
+		&Global,
+		|_| String::from("global-reparsed"),
+	)
+	.expect("reparsed global");
+
+	assert_eq!(&*Reparsed_Global, "global-reparsed");
+
+	// Fresh persistent rows for the changed/reparsed files survive a cold
+	// process cache and are reused without rerunning the parser.
+	Scan::Cache::Clear();
+
+	let Persistent_Graph = Scan::File::Parsed::<String>(
+		"common-asset-graph",
+		&Graph,
+		|_| panic!("changed file persistent row must be reused"),
+	)
+	.expect("persistent graph");
+
+	assert_eq!(&*Persistent_Graph, "graph-v2");
+
+	let Persistent_Tauri = Scan::File::Parsed::<String>(
+		"maintain-tauri-config-json",
+		&Tauri,
+		|_| panic!("reparsed persistent row must be reused"),
+	)
+	.expect("persistent tauri");
+
+	assert_eq!(&*Persistent_Tauri, "tauri-reparsed");
+
+	Scan::Cache::Unbind();
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
 fn LargeFileDigestStreamsThroughBoundedChunks() {
 	let Root = crate::Support::Root::Fn("HostedScanLarge");
 
