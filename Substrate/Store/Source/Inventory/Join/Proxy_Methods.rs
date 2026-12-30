@@ -6,7 +6,6 @@ pub fn Fn(
 
 	Schemas:&[Schema::Type],
 ) -> Vec<Surface::Type> {
-
 	let mut Out:Vec<Surface::Type> = Vec::new();
 
 	let Plane = String::from("Proxy");
@@ -24,9 +23,7 @@ pub fn Fn(
 					|| One.Name == Each.Interface
 					|| One.ID.ends_with(&format!("#{}", Each.Interface))
 			}),
-
 			Decl,
-
 			{
 				continue;
 			}

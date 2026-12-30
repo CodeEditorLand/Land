@@ -22,7 +22,6 @@
 /// The complete typed protocol fact read from the store.
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct Fact {
-
 	pub Channels:Vec<super::VSCodeProtocolChannel::Type>,
 
 	pub Shapes:Vec<super::VSCodeProtocolShape::Type>,
@@ -39,7 +38,6 @@ pub struct Fact {
 }
 
 impl Fact {
-
 	/// The shape's method rows in the shape's declared method order.
 	pub fn Shape_Methods(
 		&self,
@@ -47,7 +45,6 @@ impl Fact {
 		Shape:&str,
 	) -> Vec<&super::VSCodeProtocolMethod::Type> {
 		let Some(Row) = self.Shapes.iter().find(|Each| Each.Name == Shape)
-
 		else {
 			return Vec::new();
 		};
@@ -97,7 +94,6 @@ impl Fact {
 /// Returns a message when the inventory row is absent or any family cannot be
 /// read or decoded.
 pub fn Read(Store:&std::path::Path) -> Result<Fact, String> {
-
 	let Inventory = super::VSCodeProtocolInventory::Read(Store)?;
 
 	let Some(Inventory) = Inventory.into_iter().next() else {
@@ -129,7 +125,6 @@ pub fn Read(Store:&std::path::Path) -> Result<Fact, String> {
 ///
 /// Returns a message when the fact is absent or cannot be serialized.
 pub fn Canonical_Text(Store:&std::path::Path) -> Result<String, String> {
-
 	let Fact = Read(Store)?;
 
 	serde_json::to_string(&Fact)

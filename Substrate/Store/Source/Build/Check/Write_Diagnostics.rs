@@ -15,7 +15,6 @@
 //!   a reducer already owns the transaction.
 
 pub fn Fn(Store:&Path, Rows:&[Diagnostic::Struct]) -> Result<usize, String> {
-
 	// Encode before the transaction opens, then replace through the shared
 	// encoded-row owner: `Check::Run` is a reducer arm of `Cascade::Run`, so
 	// this runs inside the cascade's transaction and must reuse the held handle
@@ -32,9 +31,7 @@ pub fn Fn(Store:&Path, Rows:&[Diagnostic::Struct]) -> Result<usize, String> {
 
 	crate::Foundation::Family::Replace_Encoded::Fn(
 		Store,
-
 		Table::Structure::Fault::Diagnostic::Const,
-
 		&Encoded,
 	)
 }

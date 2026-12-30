@@ -27,22 +27,15 @@ pub fn Fn<R, V, C>(
 
 	Pool:super::Pool<'_>,
 ) -> Result<
-	BTreeMap<R::DestinationKey, V>,
-
+	BBTreeMap<R::DestinationKey, V>,
 	RemapError<R::SourceKey, R::DestinationKey>,
-
 >
 where
 	R: RemapDescriptor + Sync,
-
 	R::DestinationKey: Ord + Send,
-
 	R::SourceKey: Ord + Send,
-
 	V: Send,
-
 	C: Combine<Value = V> + Send + Sync, {
-
 	#[cfg(not(target_family = "wasm"))]
 	{
 		if matches!(&Policy, CollisionPolicy::LastWinsSequential) {
@@ -76,30 +69,20 @@ fn GroupByKey_Parallel<R, V, C>(
 
 	Policy:CollisionPolicy<C>,
 ) -> Result<
-	BTreeMap<R::DestinationKey, V>,
-
+	BBTreeMap<R::DestinationKey, V>,
 	RemapError<R::SourceKey, R::DestinationKey>,
-
 >
 where
 	R: RemapDescriptor + Sync,
-
 	R::DestinationKey: Ord + Send,
-
 	R::SourceKey: Ord + Send,
-
 	V: Send,
-
 	C: Combine<Value = V> + Send + Sync, {
-
 	let Results:Vec<
 		Result<
 			(R::DestinationKey, R::SourceKey, V),
-
 			RemapError<R::SourceKey, R::DestinationKey>,
-
 		>,
-
 	> = Entries
 		.into_par_iter()
 		.map(|Entry| {
@@ -137,7 +120,7 @@ where
 
 	match Policy {
 		CollisionPolicy::Reject => {
-			let mut Out:BTreeMap<R::DestinationKey, V> = BTreeMap::new();
+			let mut Out:BBTreeMap<R::DestinationKey, V> = BBTreeMap::new();
 
 			for Group in Groups {
 				let Grouped { Destination, Items } = Group;
@@ -149,9 +132,7 @@ where
 
 					return Err(RemapError::Collision(Collision::New(
 						Destination,
-
 						First,
-
 						Second,
 					)));
 				}
@@ -171,12 +152,9 @@ where
 		CollisionPolicy::Reduce { Combine, Order } => {
 			let Partials:Vec<
 				Result<
-					BTreeMap<R::DestinationKey, V>,
-
+					BBTreeMap<R::DestinationKey, V>,
 					RemapError<R::SourceKey, R::DestinationKey>,
-
 				>,
-
 			> = Groups
 				.into_par_iter()
 				.map(|Group| {
@@ -184,7 +162,7 @@ where
 				})
 				.collect();
 
-			let mut Out:BTreeMap<R::DestinationKey, V> = BTreeMap::new();
+			let mut Out:BBTreeMap<R::DestinationKey, V> = BBTreeMap::new();
 
 			for Partial in Partials {
 				for (Destination, Value) in Partial? {
@@ -207,9 +185,8 @@ where
 	}
 }
 
-use std::collections::BTreeMap;
-
 #[cfg(not(target_family = "wasm"))]
+use bbtree::unsync::BBTreeMap;
 use rayon::prelude::*;
 
 use super::super::{

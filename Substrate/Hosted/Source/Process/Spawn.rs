@@ -37,7 +37,6 @@
 
 /// Returns the Windows creation flags applied for `HideConsole`.
 pub fn Creation_Flags(HideConsole:bool) -> u32 {
-
 	#[cfg(windows)]
 	{
 		if HideConsole { super::Terminate::CREATE_NO_WINDOW } else { 0 }
@@ -55,7 +54,6 @@ pub fn Creation_Flags(HideConsole:bool) -> u32 {
 pub(crate) fn Build_Command(
 	Specification:&Specification,
 ) -> std::process::Command {
-
 	let mut Command = std::process::Command::new(&Specification.Program);
 
 	Command
@@ -102,7 +100,6 @@ pub(crate) fn Build_Command(
 
 /// Maps a stdin mode to `Stdio`.
 pub(crate) fn Stdio_From_Stdin(Mode:&Stdin) -> Stdio {
-
 	match Mode {
 		Stdin::Null => Stdio::null(),
 
@@ -114,7 +111,6 @@ pub(crate) fn Stdio_From_Stdin(Mode:&Stdin) -> Stdio {
 
 /// Maps an output mode to `Stdio`.
 pub(crate) fn Stdio_Of(Mode:&Output) -> Stdio {
-
 	match Mode {
 		Output::Inherit => Stdio::inherit(),
 
@@ -132,7 +128,6 @@ pub fn Live(
 
 	Cancel:Option<&Cancellation>,
 ) -> Result<Child, Error> {
-
 	let Started = Instant::now();
 
 	let mut Command = Build_Command(Specification);
@@ -150,7 +145,6 @@ pub fn Live(
 
 /// Spawns a detached child and immediately drops its handle.
 pub fn Detached(Specification:&Specification) -> Result<(), Error> {
-
 	let Child = Live(Specification, Policy::Detached, None)?;
 
 	drop(Child);
@@ -161,5 +155,4 @@ pub fn Detached(Specification:&Specification) -> Result<(), Error> {
 use std::{process::Stdio, time::Instant};
 
 use super::{Cancellation, Child, Error, Output, Specification, Stdin};
-
 use crate::Platform::Process::Policy;

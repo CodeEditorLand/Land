@@ -11,7 +11,6 @@
 
 /// Renders the `Receipts` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
-
 	let Rows = S!(crate::Workflow::Receipt::Read(Store) |> Default);
 
 	Ok(Model::Receipts::Fn(Element, "working-tree", &Rows))

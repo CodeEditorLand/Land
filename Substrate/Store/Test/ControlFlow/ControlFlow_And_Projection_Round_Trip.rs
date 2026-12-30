@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("control-flow");
 
 	ControlFlow::Write(&At, &ControlFlow::Defaults())
@@ -17,13 +16,11 @@ fn Fn() {
 
 	assert_eq!(
 		ControlFlow::Read(&At).expect("reads templates").len(),
-
 		ControlFlow::Defaults().len()
 	);
 
 	assert_eq!(
 		FlowProjection::Read(&At).expect("reads projections").len(),
-
 		FlowProjection::Defaults().len()
 	);
 

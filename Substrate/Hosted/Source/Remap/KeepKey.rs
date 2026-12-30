@@ -11,25 +11,21 @@
 
 /// Keeps the source key unchanged.
 pub struct KeepKey<K> {
-
 	Marker:PhantomData<fn() -> K>,
 }
 
 impl<K> KeepKey<K> {
-
 	/// Builds the identity descriptor.
 	pub const fn New() -> Self { Self { Marker:PhantomData } }
 }
 
 impl<K> Clone for KeepKey<K> {
-
 	fn clone(&self) -> Self { *self }
 }
 
 impl<K> Copy for KeepKey<K> {}
 
 impl<K:Key> RemapDescriptor for KeepKey<K> {
-
 	type SourceKey = K;
 
 	type DestinationKey = K;
@@ -42,7 +38,6 @@ impl<K:Key> RemapDescriptor for KeepKey<K> {
 }
 
 impl<K:Key> StructuralInjectivity for KeepKey<K> {
-
 	fn Structural_Proof(&self) -> Result<StructuralProof, Refusal> {
 		Ok(StructuralProof::Identity)
 	}

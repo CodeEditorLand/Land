@@ -5,7 +5,6 @@
 //! - `Fn` provides the `Family` fixture.
 
 pub fn Fn(Name:&str, Module:&str, Members:&[&str]) -> StateFamily::Type {
-
 	StateFamily::Type {
 		Line:1,
 

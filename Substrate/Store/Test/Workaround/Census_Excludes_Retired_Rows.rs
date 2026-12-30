@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("workaround-census");
 
 	let mut Open = Row();
@@ -32,9 +31,7 @@ fn Fn() {
 
 	assert_eq!(
 		Workaround::Census::Fn(&At).expect("census"),
-
 		vec![(String::from("Rest"), 2)],
-
 		"retired rows leave the census"
 	);
 

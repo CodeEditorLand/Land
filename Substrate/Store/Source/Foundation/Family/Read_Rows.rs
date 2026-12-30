@@ -3,7 +3,8 @@
 /// Read every row of a table, decoded and sorted by key. Inside an active
 /// transaction the rows are read from that transaction (uncommitted writes are
 /// visible to hooks); outside it, from the active read scope's snapshot or a
-/// read-only snapshot.
+/// read-only snapshot. The output vector reserves redb's stored row count
+/// first, so a large table materializes without repeated growth copies.
 pub fn Fn<T:DeserializeOwned>(
 	Store:&Path,
 
@@ -11,7 +12,6 @@ pub fn Fn<T:DeserializeOwned>(
 
 	_Key:impl Fn(&T) -> String,
 ) -> Result<Vec<T>, String> {
-
 	let mut Out:Vec<T> = Vec::new();
 
 	if Active.with(|Cell| Cell.borrow().is_some()) {
@@ -23,6 +23,8 @@ pub fn Fn<T:DeserializeOwned>(
 			};
 
 			if let Ok(Table) = Write.open_table(At) {
+				Out.reserve(Table.len().unwrap_or(0) as usize);
+
 				for Each in S!((Table.iter()) |> Text)? {
 					let (RowKey, Bytes) = S!((Each) |> Text)?;
 
@@ -44,6 +46,8 @@ pub fn Fn<T:DeserializeOwned>(
 	} else {
 		Snapshot::With_Read(Store, |Read| {
 			if let Ok(Table) = Read.open_table(At) {
+				Out.reserve(Table.len().unwrap_or(0) as usize);
+
 				for Each in S!((Table.iter()) |> Text)? {
 					let (RowKey, Bytes) = S!((Each) |> Text)?;
 
@@ -71,5 +75,7 @@ pub fn Fn<T:DeserializeOwned>(
 
 	Ok(Out)
 }
+
+use redb::ReadableTableMetadata;
 
 use super::*;

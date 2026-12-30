@@ -6,7 +6,6 @@ use std::path::PathBuf;
 use Hosted::FactScan::Configuration;
 
 fn Configuration(Directory:PathBuf) -> Configuration::Struct {
-
 	Configuration::Struct {
 		Enabled:true,
 
@@ -26,7 +25,6 @@ fn Configuration(Directory:PathBuf) -> Configuration::Struct {
 
 #[test]
 fn Fn() {
-
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "prune");
 
 	let Cache = Root.join("cache");

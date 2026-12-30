@@ -9,14 +9,11 @@
 
 #[test]
 fn Fn() {
-
 	// A file with only a lexeme import and an L! block is pruned even though
 	// it carries no lexeme call.
 	let Pruned = Factory::Expand::Entry::Fn(
 		"use Lexeme::L;\nL! { local V }\n",
-
 		&[],
-
 		"Template.rs",
 	)
 	.expect("lexeme items prune");
@@ -64,7 +61,6 @@ L! {
 fn f() -> i32 { V!(Twice(3)) }
 "#,
 		&Local,
-
 		"nested.rs",
 	)
 	.expect("a declaration inside L! is not a remaining call");

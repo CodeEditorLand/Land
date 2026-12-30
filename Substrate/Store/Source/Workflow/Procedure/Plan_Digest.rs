@@ -3,7 +3,6 @@
 /// The digest of a whole plan: `Model::Digest_Of` over each step's
 /// `ID|Profile|Digest` joined by `;`.
 pub fn Fn(Steps:&[crate::Workflow::Step::Type]) -> String {
-
 	let mut Lines:Vec<String> = Steps
 		.iter()
 		.map(|Each| format!("{}|{}|{}", Each.ID, Each.Profile, Each.Digest))

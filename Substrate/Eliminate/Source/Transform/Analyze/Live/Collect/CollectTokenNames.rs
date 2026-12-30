@@ -6,7 +6,6 @@ pub(in crate::Transform::Analyze::Live) fn Fn(
 
 	Out:&mut Vec<String>,
 ) {
-
 	for Tree in Tokens.clone() {
 		match Tree {
 			TokenTree::Ident(Identifier) => {

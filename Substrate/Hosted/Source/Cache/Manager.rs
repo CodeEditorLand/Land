@@ -90,7 +90,6 @@ static NEXT:AtomicU64 = AtomicU64::new(0);
 /// Result of one typed cache lookup.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Read<Value> {
-
 	/// The entry matched the full key identity and decoded.
 	Hit(Value),
 
@@ -107,7 +106,6 @@ pub enum Read<Value> {
 /// Result of one guarded single-entry eviction.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Evict {
-
 	/// The entry existed and was removed.
 	Removed,
 
@@ -127,12 +125,10 @@ pub enum Evict {
 /// Shared typed cache manager for one root and policy.
 #[derive(Clone)]
 pub struct Manager {
-
 	Inner:Arc<Inner>,
 }
 
 struct Inner {
-
 	Root:PathBuf,
 
 	Policy:Policy,
@@ -141,7 +137,6 @@ struct Inner {
 }
 
 impl Drop for Inner {
-
 	fn drop(&mut self) {
 		if let Retention::Session(ID) = &self.Policy.Retention {
 			let _ = std::fs::remove_file(Self::Session_Marker(&self.Root, ID));
@@ -150,14 +145,12 @@ impl Drop for Inner {
 }
 
 impl Inner {
-
 	fn Session_Marker(Root:&Path, ID:&str) -> PathBuf {
 		Root.join(Session_Directory).join(format!("{ID}.session"))
 	}
 }
 
 struct Candidate {
-
 	Updated:u64,
 
 	Bytes:u64,
@@ -172,7 +165,6 @@ struct Candidate {
 }
 
 impl Manager {
-
 	/// Open a manager for `Root` under `Policy`, creating a session marker when
 	/// session retention is selected.
 	pub fn New(Root:impl Into<PathBuf>, Policy:Policy) -> Manager {
@@ -185,7 +177,6 @@ impl Manager {
 				if let Err(Why) = std::fs::create_dir_all(Parent) {
 					crate::BestEffort_Stderr!(
 						"cache session marker directory {}: {Why}\n",
-
 						Parent.display()
 					);
 				}
@@ -194,7 +185,6 @@ impl Manager {
 			if let Err(Why) = std::fs::write(&Marker, b"session\n") {
 				crate::BestEffort_Stderr!(
 					"cache session marker {}: {Why}\n",
-
 					Marker.display()
 				);
 			}
@@ -251,10 +241,11 @@ impl Manager {
 		Ok(())
 	}
 
-	/// Atomically publish one already-built envelope for `Key`.
+	/// Atomically publish one already-built envelope for `Key`: the envelope is
+	/// streamed as UTF-8 JSON into the manager's sibling temporary, compared in
+	/// bounded chunks with the existing entry, and renamed only when the bytes
+	/// differ; an identical entry is left untouched.
 	fn Write_Envelope(&self, Key:&Key, Entry:&Envelope) -> Result<(), String> {
-		let Bytes = Entry.Encode()?;
-
 		let At = self.Inner.Root.join(Key.Relative_Path());
 
 		let Some(Parent) = At.parent() else {
@@ -266,18 +257,41 @@ impl Manager {
 
 		let Temp = Parent.join(format!(
 			"{Temp_Prefix}{}.{}.{}.tmp",
-
 			Key.Slot_Of(),
-
 			std::process::id(),
-
 			NEXT.fetch_add(1, Ordering::Relaxed)
 		));
 
-		if let Err(Cause) = std::fs::write(&Temp, &Bytes) {
+		let Encoded = (|| -> Result<(), String> {
+			let File = std::fs::File::create(&Temp)
+				.map_err(|Cause| format!("write {}: {Cause}", Temp.display()))?;
+
+			let mut Writer = std::io::BufWriter::new(File);
+
+			serde_json::to_writer(&mut Writer, Entry).map_err(|Cause| {
+				if Cause.is_io() {
+					format!("write {}: {Cause}", Temp.display())
+				} else {
+					format!("encode cache entry: {Cause}")
+				}
+			})?;
+
+			std::io::Write::flush(&mut Writer)
+				.map_err(|Cause| format!("write {}: {Cause}", Temp.display()))?;
+
+			Ok(())
+		})();
+
+		if let Err(Why) = Encoded {
 			let _ = std::fs::remove_file(&Temp);
 
-			return Err(format!("write {}: {Cause}", Temp.display()));
+			return Err(Why);
+		}
+
+		if crate::File::Same::Files(&Temp, &At) {
+			let _ = std::fs::remove_file(&Temp);
+
+			return Ok(());
 		}
 
 		if let Err(Cause) = std::fs::rename(&Temp, &At) {
@@ -288,7 +302,6 @@ impl Manager {
 
 				return Err(format!(
 					"publish {}: {Cause}; retry: {Again}",
-
 					At.display()
 				));
 			}
@@ -348,8 +361,8 @@ impl Manager {
 	fn Load(&self, Key:&Key) -> Read<Envelope> {
 		let At = self.Inner.Root.join(Key.Relative_Path());
 
-		let Bytes = match std::fs::read(&At) {
-			Ok(Bytes) => Bytes,
+		let File = match std::fs::File::open(&At) {
+			Ok(File) => File,
 
 			Err(Why) if Why.kind() == std::io::ErrorKind::NotFound => {
 				self.Inner.Counters.Misses.fetch_add(1, Ordering::Relaxed);
@@ -364,7 +377,7 @@ impl Manager {
 			},
 		};
 
-		let Entry = match Envelope::Decode(&Bytes) {
+		let Entry = match Envelope::Decode_From(std::io::BufReader::new(File)) {
 			Ok(Entry) => Entry,
 
 			Err(_) => {
@@ -393,7 +406,6 @@ impl Manager {
 
 		for Path in Files {
 			let Some(Name) = Path.file_name().and_then(|Value| Value.to_str())
-
 			else {
 				continue;
 			};
@@ -402,11 +414,12 @@ impl Manager {
 				continue;
 			};
 
-			let Ok(Bytes) = std::fs::read(&Path) else {
+			let Ok(File) = std::fs::File::open(&Path) else {
 				continue;
 			};
 
-			let Ok(Entry) = Envelope::Decode(&Bytes) else {
+			let Ok(Entry) = Envelope::Decode_From(std::io::BufReader::new(File))
+			else {
 				continue;
 			};
 
@@ -427,11 +440,8 @@ impl Manager {
 	pub fn Refresh(&self, Key:&Key) -> bool {
 		let Some(_Guard) = Lock::Acquire(
 			&self.Inner.Root,
-
 			Lock_File,
-
 			std::time::Duration::ZERO,
-
 			self.Inner.Policy.Limits.Lock_Stale,
 		) else {
 			return false;
@@ -439,11 +449,12 @@ impl Manager {
 
 		let At = self.Inner.Root.join(Key.Relative_Path());
 
-		let Ok(Bytes) = std::fs::read(&At) else {
+		let Ok(File) = std::fs::File::open(&At) else {
 			return false;
 		};
 
-		let Ok(Entry) = Envelope::Decode(&Bytes) else {
+		let Ok(Entry) = Envelope::Decode_From(std::io::BufReader::new(File))
+		else {
 			return false;
 		};
 
@@ -467,9 +478,7 @@ impl Manager {
 	pub fn Lease(&self, Key:&Key) -> Option<Lease::Guard> {
 		Lease::Acquire(
 			&self.Inner.Root,
-
 			&Key.Slot_Of(),
-
 			self.Inner.Policy.Lease_Ttl,
 		)
 	}
@@ -542,7 +551,6 @@ impl Manager {
 		if let Retention::Session(ID) = &self.Inner.Policy.Retention {
 			let _ = std::fs::remove_file(Inner::Session_Marker(
 				&self.Inner.Root,
-
 				ID,
 			));
 		}
@@ -560,9 +568,7 @@ impl Manager {
 
 		for Path in Files {
 			if Path.extension().and_then(|Value| Value.to_str())
-
 				!= Some("entry")
-
 			{
 				continue;
 			}
@@ -583,11 +589,8 @@ impl Manager {
 	fn Lock(&self) -> Option<Lock> {
 		Lock::Acquire(
 			&self.Inner.Root,
-
 			Lock_File,
-
 			self.Inner.Policy.Limits.Lock_Wait,
-
 			self.Inner.Policy.Limits.Lock_Stale,
 		)
 	}
@@ -599,7 +602,6 @@ impl Manager {
 
 			Some(ID) => {
 				!Valid_Identifier(ID)
-
 					|| !Inner::Session_Marker(&self.Inner.Root, ID).is_file()
 			},
 		}
@@ -621,7 +623,6 @@ impl Manager {
 
 		for Path in Files {
 			let Some(Name) = Path.file_name().and_then(|Value| Value.to_str())
-
 			else {
 				continue;
 			};
@@ -632,11 +633,14 @@ impl Manager {
 
 			let Slot = Name.trim_end_matches(".entry").to_string();
 
-			let Ok(Bytes) = std::fs::read(&Path) else {
+			let Ok(File) = std::fs::File::open(&Path) else {
 				continue;
 			};
 
-			let Ok(Entry) = Envelope::Decode(&Bytes) else {
+			let Bytes = File.metadata().map(|Meta| Meta.len()).unwrap_or(0);
+
+			let Ok(Entry) = Envelope::Decode_From(std::io::BufReader::new(File))
+			else {
 				if std::fs::remove_file(&Path).is_ok() {
 					self.Inner
 						.Counters
@@ -660,9 +664,7 @@ impl Manager {
 
 			let Leased = Lease::Active(
 				&self.Inner.Root,
-
 				&Slot,
-
 				self.Inner.Policy.Lease_Ttl,
 			);
 
@@ -703,7 +705,7 @@ impl Manager {
 			Kept.push(Candidate {
 				Updated:Entry.Updated,
 
-				Bytes:Bytes.len() as u64,
+				Bytes,
 
 				Path,
 
@@ -745,9 +747,7 @@ impl Manager {
 			if Each.Leased
 				|| Lease::Active(
 					&self.Inner.Root,
-
 					&Each.Slot,
-
 					self.Inner.Policy.Lease_Ttl,
 				) {
 				if !Each.Leased {
@@ -795,7 +795,6 @@ impl Manager {
 
 		for Path in Files {
 			let Some(Name) = Path.file_name().and_then(|Value| Value.to_str())
-
 			else {
 				continue;
 			};
@@ -806,11 +805,12 @@ impl Manager {
 
 			let Slot = Name.trim_end_matches(".entry").to_string();
 
-			let Ok(Bytes) = std::fs::read(&Path) else {
+			let Ok(File) = std::fs::File::open(&Path) else {
 				continue;
 			};
 
-			let Ok(Entry) = Envelope::Decode(&Bytes) else {
+			let Ok(Entry) = Envelope::Decode_From(std::io::BufReader::new(File))
+			else {
 				if std::fs::remove_file(&Path).is_ok() {
 					self.Inner
 						.Counters
@@ -834,9 +834,7 @@ impl Manager {
 
 			if Lease::Active(
 				&self.Inner.Root,
-
 				&Slot,
-
 				self.Inner.Policy.Lease_Ttl,
 			) {
 				self.Inner
@@ -875,9 +873,7 @@ impl Manager {
 		for Directory in Directories {
 			Removed += Sweep_Temps::Fn(
 				&Directory,
-
 				Temp_Prefix,
-
 				self.Inner.Policy.Limits.Temp_Grace,
 			);
 		}
@@ -891,7 +887,6 @@ fn Now_Millis() -> u64 { crate::Time::Now_Millis::Fn() }
 
 /// Collect every regular file below `Directory` into `Out`.
 fn Walk_Files(Directory:&Path, Out:&mut Vec<PathBuf>) {
-
 	let Ok(Entries) = std::fs::read_dir(Directory) else {
 		return;
 	};
@@ -911,7 +906,6 @@ fn Walk_Files(Directory:&Path, Out:&mut Vec<PathBuf>) {
 
 /// Collect `Directory` and every subdirectory below it into `Out`.
 fn Walk_Directories(Directory:&Path, Out:&mut Vec<PathBuf>) {
-
 	if !Directory.is_dir() {
 		return;
 	}

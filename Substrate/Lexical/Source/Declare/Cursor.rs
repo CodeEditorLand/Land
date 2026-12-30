@@ -35,7 +35,6 @@ pub mod Skip;
 
 /// A forward cursor over a piece slice.
 pub struct Struct<'a> {
-
 	/// The pieces being walked.
 	pub Pieces:&'a [Piece],
 

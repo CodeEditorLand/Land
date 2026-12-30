@@ -20,17 +20,12 @@ pub fn Fn<R, V>(
 	Plan:&R,
 ) -> Result<
 	Vec<Grouped<R::SourceKey, R::DestinationKey, V>>,
-
 	RemapError<R::SourceKey, R::DestinationKey>,
-
 >
 where
 	R: RemapDescriptor,
-
 	R::DestinationKey: Ord,
-
 	R::SourceKey: Ord, {
-
 	let mut Pairs:Vec<(R::DestinationKey, R::SourceKey, V)> =
 		Vec::with_capacity(Entries.len());
 

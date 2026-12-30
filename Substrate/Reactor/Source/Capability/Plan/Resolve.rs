@@ -12,7 +12,6 @@
 //!   "native".
 
 impl super::Plan {
-
 	/// Resolve `capability` to its route, or `None` when it is not planned.
 	pub fn resolve(
 		&self,

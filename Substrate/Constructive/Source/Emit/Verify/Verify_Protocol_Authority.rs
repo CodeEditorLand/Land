@@ -8,7 +8,6 @@ pub fn Fn(
 
 	Owner:&Path,
 ) -> Result<(), String> {
-
 	if !Owner.exists() {
 		Directives.Warn(
 			"Vine is not checked out beside Mountain; `Proto/Vine.proto` was \
@@ -22,7 +21,7 @@ pub fn Fn(
 		== std::fs::read(Owner).map_err(|Why| Why.to_string())?
 	{
 		true => {
-			Directives.Watch(&Owner.display().to_string());
+			Directives.Watch_Existing(&Owner.display().to_string());
 
 			Ok(())
 		},

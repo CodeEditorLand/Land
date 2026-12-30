@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Row = json!({ "count": 2, "draft": false, "nothing": null });
 
 	assert!(Allows("count=2", &Row));
@@ -17,5 +16,4 @@ fn Fn() {
 }
 
 use serde_json::json;
-
 use Tabular::Query::Filter::Allows::Fn as Allows;

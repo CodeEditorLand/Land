@@ -7,7 +7,6 @@ pub(in crate::Environment) fn Fn(
 
 	Body:&str,
 ) -> Result<String, String> {
-
 	let mut Out = String::new();
 
 	let mut Chars = Body.chars();
@@ -61,7 +60,6 @@ pub(in crate::Environment) fn Fn(
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::Build::Build::Struct as Build;

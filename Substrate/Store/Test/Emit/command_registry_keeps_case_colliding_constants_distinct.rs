@@ -7,12 +7,9 @@
 
 #[test]
 fn Fn() {
-
 	let Rows = vec![
 		Command_Row("GitHub.copilot-chat"),
-
 		Command_Row("github.copilot-chat"),
-
 		Command_Row("github.copilot.chat"),
 	];
 
@@ -23,7 +20,6 @@ fn Fn() {
 		Text.contains(
 			"pub const GitHub_copilot_chat: &str = \"GitHub.copilot-chat\";"
 		),
-
 		"{Text}"
 	);
 
@@ -31,7 +27,6 @@ fn Fn() {
 		Text.contains(
 			"pub const github_copilot_chat_2: &str = \"github.copilot-chat\";"
 		),
-
 		"{Text}"
 	);
 
@@ -39,7 +34,6 @@ fn Fn() {
 		Text.contains(
 			"pub const github_copilot_chat_3: &str = \"github.copilot.chat\";"
 		),
-
 		"{Text}"
 	);
 
@@ -47,15 +41,11 @@ fn Fn() {
 		Text.contains(
 			"const fn Build_All() -> [(&'static str, &'static str); 3] {"
 		),
-
 		"{Text}"
 	);
 
 	assert!(
-		Text.contains(
-			"let mut Rows:[(&'static str, &'static str); 3]"
-		),
-
+		Text.contains("let mut Rows:[(&'static str, &'static str); 3]"),
 		"{Text}"
 	);
 
@@ -63,13 +53,11 @@ fn Fn() {
 		Text.contains(
 			"pub const ALL:&[(&'static str, &'static str)] = &Build_All();"
 		),
-
 		"{Text}"
 	);
 
 	assert!(
 		!Text.contains("(&str"),
-
 		"elided lifetime leaked into the command registry: {Text}"
 	);
 
@@ -84,17 +72,16 @@ fn Fn() {
 		})
 		.collect();
 
-	let Unique:std::collections::HashSet<&String> = Names.iter().collect();
+	let Unique:BBTreeSet<&String> = Names.iter().collect();
 
 	assert_eq!(
 		Names.len(),
-
 		Unique.len(),
-
 		"constants collide case-insensitively: {Names:?}"
 	);
 }
 
+use bbtree::unsync::BBTreeSet;
 use LibraryStore::{
 	Build::Emit,
 	Contract::{

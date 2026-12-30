@@ -11,26 +11,18 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Referrers(
 			vec![
 				"Source/Own.rs",
-
 				"Source/A.rs",
-
 				"Source/A.rs",
-
 				"Source/B.rs",
-
 				"Source/Own.rs",
-
 				"Source/C.rs",
 			],
-
 			"Source/Own.rs"
 		),
-
 		3
 	);
 }

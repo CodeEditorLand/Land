@@ -7,7 +7,6 @@
 /// `Text::Splice` refuses edits whose boundaries split a UTF-8 character.
 #[test]
 fn Fn() {
-
 	assert!(
 		Text::Splice::Fn("é", &vec![(1usize, 1usize, "x".to_string())])
 			.is_err()
@@ -17,7 +16,6 @@ fn Fn() {
 
 	assert_eq!(
 		Text::Splice::Fn("aé b", &[(0, 1, "A".to_string())]).unwrap(),
-
 		"Aé b"
 	);
 }

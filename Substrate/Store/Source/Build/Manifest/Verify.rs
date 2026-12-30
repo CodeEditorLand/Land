@@ -2,8 +2,8 @@
 
 /// Measure a built binary against a manifest and the capabilities it declares:
 /// forbidden tokens must be absent; included route commands and the tokens of
-/// included capabilities must be present. Plain Rust byte scan, no external
-/// tool.
+/// included capabilities must be present. Plain Rust byte scan streamed in
+/// bounded chunks, no external tool.
 pub fn Fn(
 	Manifest:&Type,
 
@@ -11,47 +11,69 @@ pub fn Fn(
 
 	Binary:&Path,
 ) -> Result<Report, String> {
+	let mut Needles:Vec<&str> = Vec::new();
 
-	let Bytes = S!(Context(std::fs::read(Binary), Binary.display()))?;
+	for Token in &Manifest.Forbidden {
+		Needles.push(Token.as_str());
+	}
 
-	let Forbidden_Hits:Vec<String> = Manifest
-		.Forbidden
-		.iter()
-		.filter(|Token| Contains::Fn(&Bytes, Token))
-		.cloned()
-		.collect();
-
-	let mut Missing_Included:Vec<String> = Vec::new();
+	let mut Routes:Vec<(String, usize)> = Vec::new();
 
 	for Item in &Manifest.Included {
 		if let Some(Rest) = Item.strip_prefix("route:") {
-			if !Contains::Fn(&Bytes, S!(Or(Rest.split('|').next(), ""))) {
-				Missing_Included.push(Item.clone());
-			}
+			let Index = Needles.len();
+
+			Needles.push(S!(Or(Rest.split('|').next(), "")));
+
+			Routes.push((Item.clone(), Index));
 		}
 	}
 
-	let mut Missing_Tokens:Vec<String> = Vec::new();
+	let mut Capability_Tokens:Vec<(String, usize)> = Vec::new();
 
 	for Capability in Capabilities {
 		if !Manifest
 			.Included
 			.iter()
 			.any(|Each| *Each == format!("cap:{}", Capability.ID))
-
 		{
 			continue;
 		}
 
 		for Token in &Capability.Tokens {
-			if !Contains::Fn(&Bytes, Token) {
-				Missing_Tokens.push(Token.clone());
-			}
+			let Index = Needles.len();
+
+			Needles.push(Token.as_str());
+
+			Capability_Tokens.push((Token.clone(), Index));
 		}
 	}
 
+	let (Binary_Bytes, Found) =
+		S!(Context(Scan_Token::Fn(Binary, &Needles), Binary.display()))?;
+
+	let Forbidden_Hits:Vec<String> = Manifest
+		.Forbidden
+		.iter()
+		.enumerate()
+		.filter(|(Index, _)| Found[*Index])
+		.map(|(_, Token)| Token.clone())
+		.collect();
+
+	let Missing_Included:Vec<String> = Routes
+		.iter()
+		.filter(|(_, Index)| !Found[*Index])
+		.map(|(Item, _)| Item.clone())
+		.collect();
+
+	let Missing_Tokens:Vec<String> = Capability_Tokens
+		.iter()
+		.filter(|(_, Index)| !Found[*Index])
+		.map(|(Token, _)| Token.clone())
+		.collect();
+
 	Ok(Report {
-		Binary_Bytes:Bytes.len() as u64,
+		Binary_Bytes,
 
 		Composition:Manifest.Composition.clone(),
 

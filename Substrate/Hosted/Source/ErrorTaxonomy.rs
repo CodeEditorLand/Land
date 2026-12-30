@@ -55,7 +55,6 @@ pub const UNKNOWN_CODE:&str = "common.internal.unknown";
 /// Coarse error family used for routing, presentation and metrics.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Category {
-
 	Filesystem,
 
 	Configuration,
@@ -96,45 +95,26 @@ pub enum Category {
 }
 
 impl Category {
-
 	/// Every category, in declaration order.
 	pub const ALL:[Category; 19] = [
 		Category::Filesystem,
-
 		Category::Configuration,
-
 		Category::Argument,
-
 		Category::Feature,
-
 		Category::State,
-
 		Category::IPC,
-
 		Category::Access,
-
 		Category::Command,
-
 		Category::Provider,
-
 		Category::Test,
-
 		Category::View,
-
 		Category::External,
-
 		Category::Secret,
-
 		Category::UserInterface,
-
 		Category::Serialization,
-
 		Category::Transport,
-
 		Category::RPC,
-
 		Category::Tauri,
-
 		Category::Internal,
 	];
 
@@ -186,7 +166,6 @@ impl Category {
 /// Severity word shared with the diagnostic primitive (`Diagnostic::Severity`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Severity {
-
 	Debug,
 
 	Info,
@@ -197,7 +176,6 @@ pub enum Severity {
 }
 
 impl Severity {
-
 	/// Every severity, in increasing order of importance.
 	pub const ALL:[Severity; 4] =
 		[Severity::Debug, Severity::Info, Severity::Warn, Severity::Error];
@@ -219,7 +197,6 @@ impl Severity {
 /// Payload shape of the matching `Error_Common::Enum` variant.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Shape {
-
 	/// Single unnamed payload, e.g. `FileSystemNotFound(PathBuf)`.
 	Tuple,
 
@@ -230,7 +207,6 @@ pub enum Shape {
 /// One authored row of the taxonomy.
 #[derive(Clone, Copy, Debug)]
 pub struct Entry {
-
 	/// Stable dotted code, e.g. `common.filesystem.not-found`.
 	pub Code:&'static str,
 
@@ -283,7 +259,6 @@ pub struct Entry {
 /// templates and gRPC/HTTP/Tauri/RPC mappings for every shared error.
 pub const ENTRIES:&[Entry] = &[
 	Entry {
-
 		Code:"common.filesystem.io",
 
 		Variant:"FileSystemIO",
@@ -314,9 +289,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"INTERNAL",
 	},
-
 	Entry {
-
 		Code:"common.filesystem.not-found",
 
 		Variant:"FileSystemNotFound",
@@ -347,9 +320,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"NOT_FOUND",
 	},
-
 	Entry {
-
 		Code:"common.filesystem.permission-denied",
 
 		Variant:"FileSystemPermissionDenied",
@@ -380,9 +351,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"PERMISSION_DENIED",
 	},
-
 	Entry {
-
 		Code:"common.filesystem.already-exists",
 
 		Variant:"FileSystemFileExists",
@@ -413,9 +382,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"ALREADY_EXISTS",
 	},
-
 	Entry {
-
 		Code:"common.filesystem.not-directory",
 
 		Variant:"FileSystemNotADirectory",
@@ -446,9 +413,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"INVALID_ARGUMENT",
 	},
-
 	Entry {
-
 		Code:"common.filesystem.is-directory",
 
 		Variant:"FileSystemIsADirectory",
@@ -479,9 +444,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"INVALID_ARGUMENT",
 	},
-
 	Entry {
-
 		Code:"common.configuration.update",
 
 		Variant:"ConfigurationUpdate",
@@ -512,9 +475,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"INTERNAL",
 	},
-
 	Entry {
-
 		Code:"common.configuration.load",
 
 		Variant:"ConfigurationLoad",
@@ -545,9 +506,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"INTERNAL",
 	},
-
 	Entry {
-
 		Code:"common.argument.invalid",
 
 		Variant:"InvalidArgument",
@@ -578,9 +537,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"INVALID_ARGUMENT",
 	},
-
 	Entry {
-
 		Code:"common.feature.not-implemented",
 
 		Variant:"NotImplemented",
@@ -611,9 +568,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"UNIMPLEMENTED",
 	},
-
 	Entry {
-
 		Code:"common.state.lock-poisoned",
 
 		Variant:"StateLockPoisoned",
@@ -644,9 +599,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"INTERNAL",
 	},
-
 	Entry {
-
 		Code:"common.ipc.failed",
 
 		Variant:"IPCError",
@@ -677,9 +630,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"IPC_ERROR",
 	},
-
 	Entry {
-
 		Code:"common.access.denied",
 
 		Variant:"AccessDenied",
@@ -710,9 +661,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"PERMISSION_DENIED",
 	},
-
 	Entry {
-
 		Code:"common.command.execution",
 
 		Variant:"CommandExecution",
@@ -743,9 +692,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"INTERNAL",
 	},
-
 	Entry {
-
 		Code:"common.command.not-found",
 
 		Variant:"CommandNotFound",
@@ -776,9 +723,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"NOT_FOUND",
 	},
-
 	Entry {
-
 		Code:"common.feature.unavailable",
 
 		Variant:"FeatureNotAvailable",
@@ -809,9 +754,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"FAILED_PRECONDITION",
 	},
-
 	Entry {
-
 		Code:"common.provider.registration",
 
 		Variant:"ProviderRegistration",
@@ -842,9 +785,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"INTERNAL",
 	},
-
 	Entry {
-
 		Code:"common.provider.invocation",
 
 		Variant:"ProviderInvocation",
@@ -875,9 +816,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"INTERNAL",
 	},
-
 	Entry {
-
 		Code:"common.test.run-not-found",
 
 		Variant:"TestRunNotFound",
@@ -908,9 +847,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"NOT_FOUND",
 	},
-
 	Entry {
-
 		Code:"common.test.controller-not-found",
 
 		Variant:"TestControllerNotFound",
@@ -941,9 +878,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"NOT_FOUND",
 	},
-
 	Entry {
-
 		Code:"common.view.provider-not-found",
 
 		Variant:"TreeViewProviderNotFound",
@@ -974,9 +909,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"NOT_FOUND",
 	},
-
 	Entry {
-
 		Code:"common.webview.not-found",
 
 		Variant:"WebviewNotFound",
@@ -1007,9 +940,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"NOT_FOUND",
 	},
-
 	Entry {
-
 		Code:"common.external-service.failed",
 
 		Variant:"ExternalServiceError",
@@ -1040,9 +971,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"UPSTREAM_FAILED",
 	},
-
 	Entry {
-
 		Code:"common.secret.access",
 
 		Variant:"SecretsAccess",
@@ -1073,9 +1002,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"INTERNAL",
 	},
-
 	Entry {
-
 		Code:"common.user-interface.failed",
 
 		Variant:"UserInterfaceInteraction",
@@ -1106,9 +1033,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"INTERNAL",
 	},
-
 	Entry {
-
 		Code:"common.serialization.failed",
 
 		Variant:"SerializationError",
@@ -1139,9 +1064,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"SERIALIZATION_ERROR",
 	},
-
 	Entry {
-
 		Code:"common.internal.unknown",
 
 		Variant:"Unknown",
@@ -1172,9 +1095,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"UNKNOWN",
 	},
-
 	Entry {
-
 		Code:"common.transport.timeout",
 
 		Variant:"Timeout",
@@ -1205,9 +1126,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"TIMEOUT",
 	},
-
 	Entry {
-
 		Code:"common.transport.cancelled",
 
 		Variant:"Cancelled",
@@ -1238,9 +1157,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"CANCELLED",
 	},
-
 	Entry {
-
 		Code:"common.transport.unavailable",
 
 		Variant:"Unavailable",
@@ -1271,9 +1188,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"UNAVAILABLE",
 	},
-
 	Entry {
-
 		Code:"common.transport.invalid-frame",
 
 		Variant:"InvalidFrame",
@@ -1304,9 +1219,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"INVALID_FRAME",
 	},
-
 	Entry {
-
 		Code:"common.rpc.method-not-found",
 
 		Variant:"MethodNotFound",
@@ -1337,9 +1250,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"METHOD_NOT_FOUND",
 	},
-
 	Entry {
-
 		Code:"common.rpc.handler-failed",
 
 		Variant:"HandlerFailed",
@@ -1370,9 +1281,7 @@ pub const ENTRIES:&[Entry] = &[
 
 		RPC:"HANDLER_FAILED",
 	},
-
 	Entry {
-
 		Code:"common.tauri.invoke-failed",
 
 		Variant:"InvokeFailed",
@@ -1407,27 +1316,23 @@ pub const ENTRIES:&[Entry] = &[
 
 /// Exact lookup by stable code.
 pub fn Find(Code:&str) -> Option<&'static Entry> {
-
 	ENTRIES.iter().find(|Each| Each.Code == Code)
 }
 
 /// The catch-all row (`common.internal.unknown`).
 pub fn Unknown() -> &'static Entry {
-
 	Find(UNKNOWN_CODE)
 		.expect("the taxonomy must define common.internal.unknown")
 }
 
 /// Resolve a code without failing: an unknown code yields the catch-all row.
 pub fn Classify(Code:&str) -> &'static Entry {
-
 	Find(Code).unwrap_or_else(Unknown)
 }
 
 /// Fill `{Placeholder}` names in one message template from `Values`; missing
 /// names stay verbatim.
 pub fn Render_Template(Template:&str, Values:&[(&str, &str)]) -> String {
-
 	let mut Output = String::with_capacity(Template.len());
 
 	let mut Rest = Template;
@@ -1441,15 +1346,12 @@ pub fn Render_Template(Template:&str, Values:&[(&str, &str)]) -> String {
 			let Name = &After[..Close];
 
 			if !Name.is_empty()
-
 				&& Name
 					.chars()
 					.all(|Each| Each.is_ascii_alphanumeric() || Each == '_')
-
 			{
 				if let Some((_, Value)) =
 					Values.iter().find(|(Key, _)| *Key == Name)
-
 				{
 					Output.push_str(Value);
 				} else {
@@ -1513,6 +1415,7 @@ impl Code {
 
 #[cfg(test)]
 mod Message_Catalog_Test {
+
 	use super::*;
 
 	#[test]
@@ -1631,7 +1534,6 @@ export function ProjectErrorLog(Code: ErrorCode): { readonly Event: string; read
 
 /// Fill one entry's default message template; missing names stay verbatim.
 pub fn Render_Message(Entry:&Entry, Values:&[(&str, &str)]) -> String {
-
 	Render_Template(Entry.Message, Values)
 }
 
@@ -1644,7 +1546,6 @@ pub fn NLS_Key(Code:&str) -> String { format!("error.{Code}") }
 /// Structured log tag for one code: `mountain.<tag>.<event>` yields `<tag>`;
 /// every other code yields its first dotted segment.
 pub fn Log_Tag(Code:&'static str) -> &'static str {
-
 	if let Some(Rest) = Code.strip_prefix("mountain.") {
 		Rest.split('.').next().unwrap_or("mountain")
 	} else {
@@ -1655,7 +1556,6 @@ pub fn Log_Tag(Code:&'static str) -> &'static str {
 /// Telemetry event template for one severity: Warn/Error map to the one
 /// authored error event; Debug/Info are not telemetry-emitted.
 pub fn Telemetry_Event(Severity:Severity) -> &'static str {
-
 	match Severity {
 		Severity::Warn | Severity::Error => TELEMETRY_ERROR_EVENT,
 
@@ -1665,7 +1565,6 @@ pub fn Telemetry_Event(Severity:Severity) -> &'static str {
 
 /// Distinct `{Placeholder}` names in one template, in first-seen order.
 pub fn Template_Placeholders(Template:&'static str) -> Vec<&'static str> {
-
 	let mut Names:Vec<&'static str> = Vec::new();
 
 	let mut Rest = Template;
@@ -1677,11 +1576,9 @@ pub fn Template_Placeholders(Template:&'static str) -> Vec<&'static str> {
 			let Name = &After[..Close];
 
 			if !Name.is_empty()
-
 				&& Name
 					.chars()
 					.all(|Each| Each.is_ascii_alphanumeric() || Each == '_')
-
 			{
 				if !Names.contains(&Name) {
 					Names.push(Name);
@@ -1702,18 +1599,15 @@ pub fn Template_Placeholders(Template:&'static str) -> Vec<&'static str> {
 /// Field schema names for one entry: the default template's placeholders in
 /// first-seen order.
 pub fn Field_Names(Entry:&Entry) -> Vec<&'static str> {
-
 	Template_Placeholders(Entry.Message)
 }
 
 /// Whether a template requires one field name.
 pub fn Field_Required(Template:&str, Name:&str) -> bool {
-
 	Template.contains(&format!("{{{Name}}}"))
 }
 
 impl Entry {
-
 	/// Stable NLS key for this row's default template.
 	pub fn NLS_Key(&self) -> String { NLS_Key(self.Code) }
 
@@ -1740,7 +1634,6 @@ impl Entry {
 /// Classify free text into a taxonomy row: an explicit `code: ` prefix wins,
 /// then common filesystem/transport/serialization phrases, then `Fallback`.
 pub fn Classify_Text(Text:&str, Fallback:&str) -> &'static Entry {
-
 	if let Some((Prefix, _)) = Text.split_once(": ") {
 		if let Some(Entry) = Find(Prefix.trim()) {
 			return Entry;
@@ -1754,27 +1647,20 @@ pub fn Classify_Text(Text:&str, Fallback:&str) -> &'static Entry {
 	} else if Lower.contains("not found") || Lower.contains("no such file") {
 		Some("common.filesystem.not-found")
 	} else if Lower.contains("permission denied")
-
 		|| Lower.contains("access is denied")
-
 	{
 		Some("common.filesystem.permission-denied")
 	} else if Lower.contains("already exists") {
 		Some("common.filesystem.already-exists")
 	} else if Lower.contains("timed out")
-
 		|| Lower.contains("timeout")
-
 		|| Lower.contains("deadline")
-
 	{
 		Some("common.transport.timeout")
 	} else if Lower.contains("cancelled") || Lower.contains("canceled") {
 		Some("common.transport.cancelled")
 	} else if Lower.contains("not implemented")
-
 		|| Lower.contains("unimplemented")
-
 	{
 		Some("common.feature.not-implemented")
 	} else if Lower.contains("unavailable") {
@@ -1794,7 +1680,6 @@ pub fn Classify_Text(Text:&str, Fallback:&str) -> &'static Entry {
 
 /// Canonical code for a numeric gRPC status code (unknown -> catch-all).
 pub fn gRPC_Fallback(Status:u32) -> &'static str {
-
 	match Status {
 		1 | 10 => "common.transport.cancelled",
 
@@ -1828,7 +1713,6 @@ pub fn gRPC_Fallback(Status:u32) -> &'static str {
 
 /// Canonical code for an HTTP status code (unknown -> catch-all).
 pub fn HTTP_Fallback(Status:u16) -> &'static str {
-
 	match Status {
 		400 | 405 | 413 | 415 | 422 => "common.argument.invalid",
 
@@ -1854,25 +1738,21 @@ pub fn HTTP_Fallback(Status:u16) -> &'static str {
 
 /// Resolve a gRPC status code to its canonical row.
 pub fn From_gRPC(Status:u32) -> &'static Entry {
-
 	Classify(gRPC_Fallback(Status))
 }
 
 /// Resolve an HTTP status code to its canonical row.
 pub fn From_HTTP(Status:u16) -> &'static Entry {
-
 	Classify(HTTP_Fallback(Status))
 }
 
 /// Resolve a Tauri invoke error code to its row; unknown codes yield catch-all.
 pub fn From_Tauri(Code:&str) -> &'static Entry {
-
 	ENTRIES.iter().find(|Each| Each.Tauri == Code).unwrap_or_else(Unknown)
 }
 
 /// Resolve an RPC error-frame code to its row; unknown codes yield catch-all.
 pub fn From_RPC(Code:&str) -> &'static Entry {
-
 	ENTRIES.iter().find(|Each| Each.RPC == Code).unwrap_or_else(Unknown)
 }
 
@@ -1880,7 +1760,6 @@ pub fn From_RPC(Code:&str) -> &'static Entry {
 /// a rendered message; `Raw` preserves the original free text when one existed.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Failure {
-
 	/// Stable code from `ENTRIES` (or `common.internal.unknown`).
 	pub Code:&'static str,
 
@@ -1902,7 +1781,6 @@ pub struct Failure {
 }
 
 impl Failure {
-
 	/// Build a failure from a stable code (unknown codes resolve to the
 	/// catch-all and keep the original code in `Raw_Code`).
 	pub fn From_Code(Code:&str, Values:&[(&str, &str)]) -> Self {
@@ -1973,7 +1851,6 @@ pub fn Map_Result<T>(
 
 	Fallback:&str,
 ) -> Result<T, Failure> {
-
 	Result.map_err(|Text| Failure::From_Text(Text, Fallback))
 }
 
@@ -1984,13 +1861,11 @@ pub fn Map_Error<T, E:std::fmt::Display>(
 
 	Fallback:&str,
 ) -> Result<T, Failure> {
-
 	Result.map_err(|Error| Failure::From_Text(Error.to_string(), Fallback))
 }
 
 /// Escape a string as a double-quoted TypeScript string literal.
 pub fn TS_String(Value:&str) -> String {
-
 	let mut Output = String::with_capacity(Value.len() + 2);
 
 	Output.push('"');
@@ -2016,13 +1891,23 @@ pub fn TS_String(Value:&str) -> String {
 	Output
 }
 
+/// Intern one string into the shared pool and return its `u16` index.
+fn Intern<'a>(Pool:&mut Vec<&'a str>, Value:&'a str) -> u16 {
+	if let Some(Index) = Pool.iter().position(|Each| *Each == Value) {
+		return Index as u16;
+	}
+
+	Pool.push(Value);
+
+	(Pool.len() - 1) as u16
+}
+
 /// Render the compact generated TypeScript constants projection: the closed
 /// `ErrorCode` value map and union, `UnknownErrorCode` and
 /// `RenderMessageTemplate`, without the descriptor table, wire serializer or
 /// message catalog. `Render_TypeScript()` imports and re-exports this module
 /// so constant-only consumers never evaluate the full taxonomy.
 pub fn Render_TypeScript_Constants() -> String {
-
 	let mut Output = String::new();
 
 	Output.push_str("// @generated by Hosted::ErrorTaxonomy from Substrate/Hosted/Source/ErrorTaxonomy.rs; do not edit.\n");
@@ -2075,7 +1960,6 @@ pub fn Render_TypeScript_Constants() -> String {
 /// descriptor table, wire types, code lookups and the `SerializeError` /
 /// `ParseWireError` round-trip boundary serializer.
 pub fn Render_TypeScript() -> String {
-
 	let mut Output = String::new();
 
 	Output.push_str("// @generated by Hosted::ErrorTaxonomy from Substrate/Hosted/Source/ErrorTaxonomy.rs; do not edit.\n");
@@ -2114,57 +1998,78 @@ pub fn Render_TypeScript() -> String {
 
 	Output.push_str("export interface ErrorWire {\n\treadonly code: ErrorCode;\n\treadonly category: ErrorCategory;\n\treadonly severity: ErrorSeverity;\n\treadonly message: string;\n\treadonly details?: Readonly<Record<string, string>>;\n\treadonly rawCode?: string;\n}\n\n");
 
-	Output.push_str("export const ErrorTaxonomy: Readonly<Record<ErrorCode, ErrorDescriptor>> = {\n");
+	let mut Pool:Vec<&str> = Vec::new();
+
+	let mut Codes:Vec<u16> = Vec::new();
+
+	let mut Variants:Vec<u16> = Vec::new();
+
+	let mut Categories:Vec<u16> = Vec::new();
+
+	let mut Severities:Vec<u16> = Vec::new();
+
+	let mut Messages:Vec<u16> = Vec::new();
+
+	let mut gRPC_Names:Vec<u16> = Vec::new();
+
+	let mut Tauris:Vec<u16> = Vec::new();
+
+	let mut RPCs:Vec<u16> = Vec::new();
+
+	let mut Legacies:Vec<u16> = Vec::new();
 
 	for Entry in ENTRIES {
-		Output.push_str("\t");
+		Codes.push(Intern(&mut Pool, Entry.Code));
 
-		Output.push_str(&TS_String(Entry.Code));
+		Variants.push(Intern(&mut Pool, Entry.Variant));
 
-		Output.push_str(": { code: ");
+		Categories.push(Intern(&mut Pool, Entry.Category.As_Str()));
 
-		Output.push_str(&TS_String(Entry.Code));
+		Severities.push(Intern(&mut Pool, Entry.Severity.As_Str()));
 
-		Output.push_str(", variant: ");
+		Messages.push(Intern(&mut Pool, Entry.Message));
 
-		Output.push_str(&TS_String(Entry.Variant));
+		gRPC_Names.push(Intern(&mut Pool, Entry.gRPC_Name));
 
-		Output.push_str(", category: ");
+		Tauris.push(Intern(&mut Pool, Entry.Tauri));
 
-		Output.push_str(&TS_String(Entry.Category.As_Str()));
+		RPCs.push(Intern(&mut Pool, Entry.RPC));
 
-		Output.push_str(", severity: ");
-
-		Output.push_str(&TS_String(Entry.Severity.As_Str()));
-
-		Output.push_str(", messageTemplate: ");
-
-		Output.push_str(&TS_String(Entry.Message));
-
-		Output.push_str(&format!(
-			", grpcCode: {}, grpcName: {}, httpStatus: {}, tauriCode: {}, rpcCode: {}, legacyType: ",
-
-			Entry.gRPC,
-
-			TS_String(Entry.gRPC_Name),
-
-			Entry.HTTP,
-
-			TS_String(Entry.Tauri),
-
-			TS_String(Entry.RPC)
-		));
-
-		if Entry.Legacy.is_empty() {
-			Output.push_str("null");
-		} else {
-			Output.push_str(&TS_String(Entry.Legacy));
-		}
-
-		Output.push_str(" },\n");
+		Legacies.push(Intern(&mut Pool, Entry.Legacy));
 	}
 
-	Output.push_str("};\n\n");
+	Output.push_str("const ErrorTaxonomyStrings = [\n");
+
+	for Value in &Pool {
+		Output.push_str("\t");
+
+		Output.push_str(&TS_String(Value));
+
+		Output.push_str(",\n");
+	}
+
+	Output.push_str("] as const;\n\n");
+
+	Output.push_str("const ErrorTaxonomyColumns: readonly (readonly [number, number, number, number, number, number, number, number, number, number, number])[] = [\n");
+
+	for (Index, Entry) in ENTRIES.iter().enumerate() {
+		Output.push_str(&format!(
+			"\t[{}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}],\n",
+			Codes[Index],
+			Variants[Index],
+			Categories[Index],
+			Severities[Index],
+			Messages[Index],
+			Entry.gRPC,
+			gRPC_Names[Index],
+			Entry.HTTP,
+			Tauris[Index],
+			RPCs[Index],
+			Legacies[Index]
+		));
+	}
+
+	Output.push_str("];\n\nexport const ErrorTaxonomy: Readonly<Record<ErrorCode, ErrorDescriptor>> = Object.fromEntries(\n\tErrorTaxonomyColumns.map((Row): [ErrorCode, ErrorDescriptor] => {\n\t\tconst Code = ErrorTaxonomyStrings[Row[0]!]! as ErrorCode;\n\t\treturn [\n\t\t\tCode,\n\t\t\t{\n\t\t\t\tcode: Code,\n\t\t\t\tvariant: ErrorTaxonomyStrings[Row[1]!]!,\n\t\t\t\tcategory: ErrorTaxonomyStrings[Row[2]!]! as ErrorCategory,\n\t\t\t\tseverity: ErrorTaxonomyStrings[Row[3]!]! as ErrorSeverity,\n\t\t\t\tmessageTemplate: ErrorTaxonomyStrings[Row[4]!]!,\n\t\t\t\tgrpcCode: Row[5]!,\n\t\t\t\tgrpcName: ErrorTaxonomyStrings[Row[6]!]!,\n\t\t\t\thttpStatus: Row[7]!,\n\t\t\t\ttauriCode: ErrorTaxonomyStrings[Row[8]!]!,\n\t\t\t\trpcCode: ErrorTaxonomyStrings[Row[9]!]!,\n\t\t\t\tlegacyType: ErrorTaxonomyStrings[Row[10]!]! || null,\n\t\t\t},\n\t\t];\n\t}),\n) as Readonly<Record<ErrorCode, ErrorDescriptor>>;\n\n");
 
 	Output.push_str("export const ErrorCodes: readonly ErrorCode[] = Object.freeze(Object.keys(ErrorTaxonomy) as ErrorCode[]);\n\n");
 
@@ -2204,14 +2109,11 @@ export function RenderErrorMessage(CodeOrDescriptor: ErrorCode | ErrorDescriptor
 
 	for Status in [
 		400u16, 401, 403, 404, 405, 408, 409, 413, 415, 422, 429, 499, 500,
-
 		501, 502, 503, 504,
 	] {
 		Output.push_str(&format!(
 			"\t{}: {},\n",
-
 			Status,
-
 			TS_String(HTTP_Fallback(Status))
 		));
 	}
@@ -2432,7 +2334,6 @@ export function ParseWireError(Value: unknown): ErrorWire {
 /// enum, string/entry/status accessors, `Error_Common::Enum` conversions and
 /// `Display`/`FromStr`.
 pub fn Render_Rust() -> String {
-
 	let mut Output = String::new();
 
 	Output.push_str("// @generated by Hosted::ErrorTaxonomy from Substrate/Hosted/Source/ErrorTaxonomy.rs; do not edit.\n");
@@ -2468,9 +2369,7 @@ pub fn Render_Rust() -> String {
 	for Entry in ENTRIES {
 		Output.push_str(&format!(
 			"\t\t\tCode::{} => {},\n",
-
 			Entry.Variant,
-
 			TS_String(Entry.Code)
 		));
 	}
@@ -2480,9 +2379,7 @@ pub fn Render_Rust() -> String {
 	for Entry in ENTRIES {
 		Output.push_str(&format!(
 			"\t\t\t{} => Some(Code::{}),\n",
-
 			TS_String(Entry.Code),
-
 			Entry.Variant
 		));
 	}
@@ -2499,7 +2396,6 @@ pub fn Render_Rust() -> String {
 		} else if Entry.Shape == Shape::Tuple {
 			Output.push_str(&format!(
 				"\t\t\tCode::{} => Enum::{}(Default::default()),\n",
-
 				Entry.Variant, Entry.To_Enum
 			));
 		} else {
@@ -2512,7 +2408,6 @@ pub fn Render_Rust() -> String {
 
 			Output.push_str(&format!(
 				"\t\t\tCode::{} => Enum::{} {{ {} }},\n",
-
 				Entry.Variant, Entry.To_Enum, Fields
 			));
 		}
@@ -2529,7 +2424,6 @@ pub fn Render_Rust() -> String {
 			Shape::Tuple => {
 				Output.push_str(&format!(
 					"\t\t\tEnum::{}(..) => Code::{},\n",
-
 					Entry.From_Enum, Entry.Variant
 				))
 			},
@@ -2537,7 +2431,6 @@ pub fn Render_Rust() -> String {
 			Shape::Struct => {
 				Output.push_str(&format!(
 					"\t\t\tEnum::{} {{ .. }} => Code::{},\n",
-
 					Entry.From_Enum, Entry.Variant
 				))
 			},
@@ -2582,6 +2475,8 @@ pub fn Render_Rust() -> String {
 
 #[cfg(test)]
 mod Test {
+	use bbtree::unsync::BBTreeSet;
+
 	use super::*;
 
 	#[test]
@@ -2592,15 +2487,11 @@ mod Test {
 			assert!(
 				Each.Code.chars().all(|Character| {
 					Character.is_ascii_lowercase()
-
 						|| Character.is_ascii_digit()
-
 						|| Character == '.'
 						|| Character == '-'
 				}),
-
 				"{}",
-
 				Each.Code
 			);
 
@@ -2608,9 +2499,7 @@ mod Test {
 
 			assert!(
 				Each.Message.contains('{') || !Each.Message.is_empty(),
-
 				"{}",
-
 				Each.Code
 			);
 
@@ -2623,7 +2512,6 @@ mod Test {
 
 		assert_eq!(
 			Find(UNKNOWN_CODE).map(|Each| Each.Variant),
-
 			Some("Unknown")
 		);
 	}
@@ -2669,7 +2557,6 @@ mod Test {
 
 		assert_eq!(
 			Render_Message(Entry, &[("Path", "/tmp/a")]),
-
 			"Resource not found: /tmp/a"
 		);
 
@@ -2680,46 +2567,36 @@ mod Test {
 		assert_eq!(
 			Render_Message(
 				Entry,
-
 				&[("ArgumentName", "Count"), ("Reason", "must be positive")]
 			),
-
 			"Invalid argument 'Count': must be positive"
 		);
 	}
 
 	#[test]
 	fn Wire_Mappings_Resolve_Each_Entry_And_Unknown_Statuses_To_Catch_All() {
-		let mut Tauri_Codes = std::collections::BTreeSet::new();
+		let mut Tauri_Codes = BBTreeSet::new();
 
 		for Each in ENTRIES {
 			assert!(Find(gRPC_Fallback(Each.gRPC)).is_some(), "{}", Each.Code);
 
 			assert_eq!(
 				From_gRPC(Each.gRPC).Code,
-
 				Classify(gRPC_Fallback(Each.gRPC)).Code,
-
 				"{}",
-
 				Each.Code
 			);
 
 			assert!(
 				Tauri_Codes.insert(Each.Tauri),
-
 				"duplicate Tauri code {}",
-
 				Each.Tauri
 			);
 
 			assert_eq!(
 				From_Tauri(Each.Tauri).Tauri,
-
 				Each.Tauri,
-
 				"{}",
-
 				Each.Code
 			);
 
@@ -2749,7 +2626,6 @@ mod Test {
 	fn Boundary_Helpers_Never_Return_Free_Text_Only() {
 		let Mapped = Map_Result::<()>(
 			Err("No such file or directory (os error 2)".to_string()),
-
 			UNKNOWN_CODE,
 		)
 		.unwrap_err();
@@ -2758,7 +2634,6 @@ mod Test {
 
 		assert_eq!(
 			Mapped.Raw.as_deref(),
-
 			Some("No such file or directory (os error 2)")
 		);
 
@@ -2766,7 +2641,6 @@ mod Test {
 
 		let Prefixed = Failure::From_Text(
 			"common.transport.timeout: deadline reached",
-
 			"common.internal.unknown",
 		);
 
@@ -2774,13 +2648,11 @@ mod Test {
 
 		assert_eq!(
 			Prefixed.Message,
-
 			"common.transport.timeout: deadline reached"
 		);
 
 		let Fallback = Map_Error::<(), std::fmt::Error>(
 			Err(std::fmt::Error),
-
 			"common.rpc.handler-failed",
 		)
 		.unwrap_err();
@@ -2789,13 +2661,11 @@ mod Test {
 
 		assert_eq!(
 			Fallback.Raw.as_deref(),
-
 			Some("an error occurred when formatting an argument")
 		);
 
 		let Unknown = Failure::From_Text(
 			"something entirely unexpected",
-
 			"common.internal.unknown",
 		);
 
@@ -2803,7 +2673,6 @@ mod Test {
 
 		assert_eq!(
 			Unknown.Raw.as_deref(),
-
 			Some("something entirely unexpected")
 		);
 	}
@@ -2854,38 +2723,29 @@ mod Test {
 
 		for Each in ENTRIES {
 			assert!(
-				TypeScript.contains(&format!("code: \"{}\"", Each.Code)),
-
+				TypeScript.contains(&format!("\t{},", TS_String(Each.Code))),
 				"{}",
-
 				Each.Code
 			);
 
 			assert!(
 				TypeScript.contains(&format!(
 					"\"{}\" => Some(Code::{})",
-
 					Each.Code, Each.Variant
 				)) || Rust.contains(&format!(
 					"\"{}\" => Some(Code::{})",
-
 					Each.Code, Each.Variant
 				)),
-
 				"{}",
-
 				Each.Code
 			);
 
 			assert!(
 				Rust.contains(&format!(
 					"Code::{} => \"{}\"",
-
 					Each.Variant, Each.Code
 				)),
-
 				"{}",
-
 				Each.Code
 			);
 		}

@@ -8,7 +8,6 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 	Allocator:&'a Allocator,
 ) -> Result<bool, String> {
-
 	for First in &mut Decl.declarations {
 		let Some(ID) = First.id.get_identifier_name() else {
 			continue;
@@ -31,7 +30,6 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 			_ => {
 				return Err(format!(
 					"TypeScript machine: declaration `{}` is not a variable",
-
 					Declaration.Name
 				));
 			},
@@ -43,10 +41,9 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 	Ok(false)
 }
 
-use std::{collections::BTreeSet, path::Path};
+use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -72,9 +69,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

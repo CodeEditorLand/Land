@@ -13,7 +13,6 @@ pub(super) fn Fn(
 
 	Cleanup:&[&str],
 ) -> Type {
-
 	Type {
 		Cleanup:Cleanup.iter().map(|Each| Each.to_string()).collect(),
 

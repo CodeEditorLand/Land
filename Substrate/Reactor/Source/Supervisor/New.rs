@@ -12,7 +12,6 @@
 //!   a child does.
 
 impl<T> super::Supervisor<T> {
-
 	/// Build an empty supervisor.
 	pub fn new() -> Self {
 		Self {
@@ -30,6 +29,5 @@ impl<T> super::Supervisor<T> {
 }
 
 impl<T> Default for super::Supervisor<T> {
-
 	fn default() -> Self { Self::new() }
 }

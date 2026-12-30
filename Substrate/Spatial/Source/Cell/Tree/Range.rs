@@ -12,20 +12,17 @@
 /// The inclusive key bounds of a cell's subtree for a range scan:
 /// `(key(min), key(max))`.
 pub fn Fn(Cell:u64) -> (String, String) {
-
 	let Lsb = Cell & Cell.wrapping_neg();
 
 	if Lsb == 0 {
 		return (
 			super::super::Address::Key::Fn(Cell),
-
 			super::super::Address::Key::Fn(Cell),
 		);
 	}
 
 	(
 		super::super::Address::Key::Fn(Cell - (Lsb - 1)),
-
 		super::super::Address::Key::Fn(Cell + (Lsb - 1)),
 	)
 }

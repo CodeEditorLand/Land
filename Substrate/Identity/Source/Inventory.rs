@@ -4,10 +4,12 @@
 //!
 //! - `Struct`: the package and repository, package-relative files and
 //!   directories, declared environment names with their class, repository
-//!   references, the absolute lockfile and recorded absent paths.
+//!   revision references (`HEAD`, `refs`, `packed-refs`; never the volatile
+//!   `.git/index`), the absolute lockfile and recorded absent paths.
 //! - `Read::Fn(&Path) -> Error::Result::Type<Struct>`: read the package root,
 //!   skip git-ignored entries, probe the nearest lockfile above the package,
-//!   record repository references and declare the fixed environment names.
+//!   record the repository revision references `HEAD`, `refs` and `packed-refs`
+//!   and declare the fixed environment names.
 //! - `MUST` declare the lockfile once: in `Files` when found or in `Absent`
 //!   when absent (mechanism: `Lockfile` probe; `Cargo.lock` skipped in the root
 //!   loop).
@@ -55,10 +57,12 @@ mod Slashed;
 
 mod Variable;
 
+#[cfg(test)]
+pub mod Tests;
+
 /// Everything one capture reads.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Struct {
-
 	/// The absolute package directory the capture reads from.
 	pub Package:String,
 

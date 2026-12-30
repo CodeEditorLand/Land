@@ -8,35 +8,30 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("symbol");
 
 	let Store = Fixture.Store();
 
 	LibraryStore::Contract::Capability::Write(
 		&Store,
-
 		&LibraryStore::Contract::Capability::Defaults(),
 	)
 	.expect("writes capabilities");
 
 	LibraryStore::Contract::Composition::Write(
 		&Store,
-
 		&LibraryStore::Contract::Composition::Defaults(),
 	)
 	.expect("writes compositions");
 
 	LibraryStore::Contract::Route::Write(
 		&Store,
-
 		&LibraryStore::Contract::Route::Defaults(),
 	)
 	.expect("writes routes");
 
 	LibraryStore::Contract::Selection::Write(
 		&Store,
-
 		&LibraryStore::Contract::Selection::Defaults(),
 	)
 	.expect("writes selections");
@@ -45,14 +40,12 @@ fn Fn() {
 
 	LibraryStore::Contract::Service::Write(
 		&Store,
-
 		&[Row("agentHostStateManager", "IAgentHostStateManager", Module)],
 	)
 	.expect("writes services");
 
 	LibraryStore::Contract::Schema::Write(
 		&Store,
-
 		&[LibraryStore::Contract::Schema::Type {
 			Derivation:String::from("test"),
 
@@ -88,9 +81,7 @@ fn Fn() {
 			})
 			.expect("the service has a boundary")
 			.Schemas,
-
 		vec![format!("{Module}#AgentHostStateManager")],
-
 		"a service whose symbol is `I<Class>` attaches the `<Class>` schema"
 	);
 
@@ -101,9 +92,7 @@ fn Fn() {
 
 	let mut Decorator = Row(
 		"platformCustomizationMarketplaceService",
-
 		"IPlatformCustomizationMarketplaceService",
-
 		Other,
 	);
 
@@ -114,7 +103,6 @@ fn Fn() {
 
 	LibraryStore::Contract::Schema::Write(
 		&Store,
-
 		&[LibraryStore::Contract::Schema::Type {
 			Derivation:String::from("test"),
 
@@ -156,9 +144,7 @@ fn Fn() {
 			})
 			.expect("the decorator-typed service has a boundary")
 			.Schemas,
-
 		vec![format!("{Other}#ICustomizationMarketplaceService")],
-
 		"a service whose decorator type argument names an interface attaches \
 		 its schema"
 	);

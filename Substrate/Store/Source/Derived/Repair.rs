@@ -25,7 +25,6 @@
 /// What one repair changed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Outcome {
-
 	/// Whether redb's integrity check found the file clean.
 	pub Integrity_Clean:bool,
 
@@ -38,11 +37,9 @@ pub struct Outcome {
 
 /// Verify and repair the store file, then re-seal derived metadata from rows.
 pub fn Fn(Store:&Path) -> Result<Outcome, String> {
-
 	if !Store.is_file() {
 		return Err(format!(
 			"store absent: `{}` - nothing to repair",
-
 			Store.display()
 		));
 	}
@@ -64,13 +61,12 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 		.map_err(|Problem| format!("list repair tables: {Problem}"))?
 		.collect();
 
-	let Names:std::collections::BTreeSet<String> =
+	let Names:BBTreeSet<String> =
 		Tables.iter().map(|Each| Each.name().to_string()).collect();
 
 	let Prefix = "Metadata/derived/";
 
-	let mut Existing:std::collections::BTreeMap<String, Vec<u8>> =
-		std::collections::BTreeMap::new();
+	let mut Existing:BBTreeMap<String, Vec<u8>> = BBTreeMap::new();
 
 	if Names.contains("Metadata") {
 		let Metadata = Write
@@ -94,11 +90,9 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 		}
 	}
 
-	let mut Remove:std::collections::BTreeSet<String> =
-		std::collections::BTreeSet::new();
+	let mut Remove:BBTreeSet<String> = BBTreeSet::new();
 
-	let mut Writes:std::collections::BTreeMap<String, Vec<u8>> =
-		std::collections::BTreeMap::new();
+	let mut Writes:BBTreeMap<String, Vec<u8>> = BBTreeMap::new();
 
 	for Kind in Kind::All() {
 		let Metadata_Key = format!("Metadata/derived/{}", Kind.Name());
@@ -122,7 +116,6 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 		if let Some(Bytes) = Existing.get(&Metadata_Key) {
 			if let Ok(Metadata) =
 				serde_json::from_slice::<serde_json::Value>(Bytes)
-
 			{
 				let Stored = Metadata
 					.get("Schema")
@@ -130,16 +123,13 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 					.unwrap_or("");
 
 				if let Ok(Version) = super::Migration::Version::Fn(Kind, Stored)
-
 				{
 					let Current = Schema::For::Fn(Kind).Version;
 
 					if Version > Current {
 						return Err(format!(
 							"derived kind `{}` metadata schema `{Stored}` is newer than `{}`",
-
 							Kind.Name(),
-
 							Kind.Schema()
 						));
 					}
@@ -147,9 +137,7 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 					if Version < Current {
 						return Err(format!(
 							"derived kind `{}` metadata schema `{Stored}` is behind `{}`; run the derived migration before repair",
-
 							Kind.Name(),
-
 							Kind.Schema()
 						));
 					}
@@ -159,10 +147,9 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 
 		let mut Rows_Count = 0usize;
 
-		let mut Hasher = Digest::Builder::New();
+		let mut Hasher = Hosted::Digest::Rows::Builder::New();
 
-		let mut Provenance:std::collections::BTreeSet<String> =
-			std::collections::BTreeSet::new();
+		let mut Provenance:BBTreeSet<String> = BBTreeSet::new();
 
 		{
 			let Table = Write.open_table(Kind.Table()).map_err(|Problem| {
@@ -172,20 +159,18 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 			for Each in Table.iter().map_err(|Problem| {
 				format!("iterate derived table `{}`: {Problem}", Kind.Name())
 			})? {
-				let (Row_Key, Bytes) = Each.map_err(|Problem| {
+				let (Key_Guard, Bytes_Guard) = Each.map_err(|Problem| {
 					format!("read derived table `{}`: {Problem}", Kind.Name())
 				})?;
 
-				let Key = Row_Key.value().to_string();
+				let Key = Key_Guard.value();
 
-				let Raw = Bytes.value();
+				let Raw = Bytes_Guard.value();
 
-				let Row = Codec::Decode(Raw).map_err(|Problem| {
+				let Row = Codec::Decode_View(Raw).map_err(|Problem| {
 					format!(
 						"derived table `{}` row `{}`: {Problem}",
-
 						Kind.Name(),
-
 						Key
 					)
 				})?;
@@ -193,11 +178,8 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 				if Row.Kind != Kind {
 					return Err(format!(
 						"derived table `{}` holds a `{}` row at `{}`",
-
 						Kind.Name(),
-
 						Row.Kind.Name(),
-
 						Key
 					));
 				}
@@ -205,22 +187,21 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 				if Row.Key != Key {
 					return Err(format!(
 						"derived table `{}` key `{}` does not match row key `{}`",
-
 						Kind.Name(),
-
 						Key,
-
 						Row.Key
 					));
 				}
 
-				Schema::Validate::Fn(&Row)?;
+				Schema::Validate::Inspect(&Row)?;
 
-				Provenance.insert(Row.Provenance);
+				if !Provenance.contains(Row.Provenance) {
+					Provenance.insert(Row.Provenance.to_string());
+				}
 
 				Rows_Count += 1;
 
-				Hasher.Row(&Key, Raw);
+				Hasher.Row(Key, Raw);
 			}
 		}
 
@@ -295,6 +276,7 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 
 use std::path::Path;
 
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use redb::{ReadableTable, TableHandle};
 
 use super::{Codec, Digest, Kind, Schema};

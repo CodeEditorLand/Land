@@ -3,7 +3,6 @@
 /// One registry cell as a Rust literal token: strings as string literals,
 /// numbers unsuffixed and booleans as `true`/`false`.
 pub trait Trait {
-
 	fn Cell_Token(&self) -> TokenStream;
 
 	/// The Rust type of one packed column cell.

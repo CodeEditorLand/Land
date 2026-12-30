@@ -14,7 +14,6 @@ pub mod Anonymous;
 /// Who invoked a reducer, when, over which connection, under which auth.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The caller identity (`Identity`); empty for host-invoked calls.
 	pub Sender:String,
 

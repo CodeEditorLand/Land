@@ -3,7 +3,6 @@
 /// Seal one `Lock` row per variant that has freezes: `{Variant}/Current`
 /// with the freeze count and `Freeze::Set_Digest`.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
 	let Freezes = crate::Build::Freeze::Read(Store)?;
 
 	let mut Variants:Vec<String> =

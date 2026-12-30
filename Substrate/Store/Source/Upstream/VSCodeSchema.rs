@@ -19,7 +19,6 @@
 /// The complete typed language-feature schema fact read from the store.
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct Fact {
-
 	pub Interfaces:Vec<super::VSCodeSchemaInterface::Type>,
 
 	pub Methods:Vec<super::VSCodeSchemaMethod::Type>,
@@ -38,7 +37,6 @@ pub struct Fact {
 /// Returns a message when the metadata row is absent or any family cannot be
 /// read or decoded.
 pub fn Read(Store:&std::path::Path) -> Result<Fact, String> {
-
 	let Meta = super::VSCodeSchemaMeta::Read(Store)?;
 
 	let Some(Meta) = Meta.into_iter().next() else {

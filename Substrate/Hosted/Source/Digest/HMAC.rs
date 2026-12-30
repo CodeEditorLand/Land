@@ -20,7 +20,6 @@
 
 /// HMAC-SHA256 tag of `Bytes` under `Key`.
 pub fn Sign(Key:&[u8], Bytes:&[u8]) -> [u8; 32] {
-
 	let mut Block = [0u8; 64];
 
 	if Key.len() > 64 {
@@ -64,7 +63,6 @@ pub fn Sign(Key:&[u8], Bytes:&[u8]) -> [u8; 32] {
 
 /// Whether `Tag` is the HMAC-SHA256 tag of `Bytes` under `Key`.
 pub fn Verify(Key:&[u8], Bytes:&[u8], Tag:&[u8]) -> bool {
-
 	let Expected = Sign(Key, Bytes);
 
 	if Tag.len() != Expected.len() {
@@ -75,7 +73,6 @@ pub fn Verify(Key:&[u8], Bytes:&[u8], Tag:&[u8]) -> bool {
 		.iter()
 		.zip(Tag)
 		.fold(0u8, |Difference, (Left, Right)| Difference | (Left ^ Right))
-
 		== 0
 }
 

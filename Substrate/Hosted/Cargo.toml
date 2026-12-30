@@ -46,7 +46,6 @@ tokio = { workspace = true, features = [
 	"macros",
 	"net",
 	"process",
-	"rt",
 	"rt-multi-thread",
 	"sync",
 	"time"
@@ -164,3 +163,7 @@ path = "Test/Toolchain.rs"
 [[test]]
 name = "Remap"
 path = "Test/Remap.rs"
+
+[[test]]
+name = "Scan"
+path = "Test/Scan.rs"

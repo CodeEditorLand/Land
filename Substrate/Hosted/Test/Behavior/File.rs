@@ -14,6 +14,14 @@
 //!   `File::WriteChanged::Fn` MUST create missing parents, replace a differing
 //!   target atomically, report `false` and leave an identical target untouched
 //!   (mtime preserved), and leave no temporary sibling behind.
+//! - `Same_Compares_In_Bounded_Chunks_And_WriteChanged_Large_Bytes`:
+//!   `File::Same::Fn` MUST compare a large multi-chunk target in bounded chunks
+//!   and `File::WriteChangedBytes::Fn` MUST skip identical large bytes and
+//!   replace differing large bytes exactly.
+//! - `CopyChanged_Streams_Compare_Copy_And_Text_Validation`: `File::CopyChanged`
+//!   MUST stream copy-if-changed bytes and UTF-8 text in bounded chunks, keep
+//!   identical targets untouched, preserve a character split at a chunk
+//!   boundary, and refuse invalid UTF-8 without touching the target.
 //! - `Clear_Removes_And_Recreates`: `File::Clear::Fn` MUST remove a stale tree,
 //!   recreate the directory empty and treat a missing directory as clear.
 //! - `Workspace_Root_Finds_Workspace_Ancestor`: `File::Workspace_Root::Fn` MUST
@@ -40,3 +48,9 @@ pub mod Clear_Removes_And_Recreates;
 
 #[path = "File/Workspace_Root_Finds_Workspace_Ancestor.rs"]
 pub mod Workspace_Root_Finds_Workspace_Ancestor;
+
+#[path = "File/Same_Compares_In_Bounded_Chunks_And_WriteChanged_Large_Bytes.rs"]
+pub mod Same_Compares_In_Bounded_Chunks_And_WriteChanged_Large_Bytes;
+
+#[path = "File/CopyChanged_Streams_Compare_Copy_And_Text_Validation.rs"]
+pub mod CopyChanged_Streams_Compare_Copy_And_Text_Validation;

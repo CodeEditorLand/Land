@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(NodeCount::Fn(&ParseExpr("A + B")), 3);
 }
 

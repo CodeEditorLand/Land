@@ -2,12 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `comments_generated_paths_and_shutdown_exit_are_skipped` case
-//!   as authored.
+//! - `Fn` pins the `comments_generated_paths_and_shutdown_exit_are_skipped`
+//!   case as authored.
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("terminal-skips");
 
 	let Store = Fixture.Dir("Target").join("Knowledge.redb");
@@ -15,21 +14,18 @@ fn Fn() {
 	// Leading // comment lines are not call sites.
 	Fixture.File(
 		"Element/Mountain/Configuration/Source/Binary/Main/Entry/Run.rs",
-
 		"// std::process::exit(1);\n\t//! ExitRequested\nfn Fn() {}\n",
 	);
 
 	// Generated tables carry trigger strings as data.
 	Fixture.File(
 		"Element/Mountain/Configuration/Source/Generated/Rest/Terminals.rs",
-
 		"pub const TERMINALS: &[&str] = &[\"std::process::exit(\"];\n",
 	);
 
 	// The modelled exit funnel itself exits the process and is skipped.
 	Fixture.File(
 		"Element/Mountain/Configuration/Source/Binary/Shutdown/Exit.rs",
-
 		"pub fn Fn() {\n\tstd::process::exit(0);\n}\n",
 	);
 
@@ -38,7 +34,6 @@ fn Fn() {
 
 	Fixture.File(
 		"Element/Mountain/Configuration/Source/Binary/Main/Entry/Parse/Run.rs",
-
 		"fn Fn() {\n\tstd::process::exit(1);\n}\n",
 	);
 
@@ -46,9 +41,7 @@ fn Fn() {
 
 	assert_eq!(
 		Diagnostics.len(),
-
 		1,
-
 		"only the ordinary exit site is reported: {Diagnostics:?}"
 	);
 

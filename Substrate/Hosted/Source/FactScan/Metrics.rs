@@ -1,0 +1,97 @@
+//! # Hosted::FactScan::Metrics: process-local shared snapshot of the latest fact scan
+//!
+//! ## Contract
+//!
+//! - `Counters`: process-local holder of the latest completed scan's typed
+//!   `Stats::Struct`; clones share nothing.
+//! - `Record(&Stats::Struct)`: replace the shared snapshot with one completed
+//!   scan's statistics (last writer wins).
+//! - `Snapshot() -> Option<Stats::Struct>`: clone the latest recorded scan, or
+//!   `None` when no scan has recorded statistics in this process.
+//! - `Clear()`: forget the recorded snapshot.
+//! - `Shared() -> &'static Counters`: the one process-global instance the Rest
+//!   fact scan records into and `Maintain::Performance::Metrics::Process_Sample`
+//!   reads when no explicit scan statistics are supplied.
+//! - `MUST` recover a poisoned lock through `Hosted::Poison::Recover` and never
+//!   panic.
+//!
+//! ## Limits
+//!
+//! - Process-local and last-write-wins: not persisted and not shared across
+//!   processes; observability only and never changes scan or cache content.
+
+use std::sync::{Mutex, OnceLock};
+
+/// Process-local holder of the latest fact scan statistics.
+#[derive(Default)]
+pub struct Counters {
+	Latest:Mutex<Option<super::Stats::Struct>>,
+}
+
+impl Counters {
+	/// Replace the shared snapshot with one completed scan's statistics.
+	pub fn Record(&self, Stats:&super::Stats::Struct) {
+		*self.Latest.lock().unwrap_or_else(crate::Poison::Recover::Fn) =
+			Some(Stats.clone());
+	}
+
+	/// Clone the latest recorded scan statistics, when any scan recorded them.
+	pub fn Snapshot(&self) -> Option<super::Stats::Struct> {
+		self.Latest
+			.lock()
+			.unwrap_or_else(crate::Poison::Recover::Fn)
+			.clone()
+	}
+
+	/// Forget the recorded snapshot.
+	pub fn Clear(&self) {
+		*self.Latest.lock().unwrap_or_else(crate::Poison::Recover::Fn) = None;
+	}
+}
+
+/// The one process-global fact-scan metrics holder.
+pub fn Shared() -> &'static Counters {
+	static Instance:OnceLock<Counters> = OnceLock::new();
+
+	Instance.get_or_init(Counters::default)
+}
+
+#[cfg(test)]
+mod Test {
+	use super::{Counters, Shared};
+
+	#[test]
+	fn Record_Snapshot_And_Clear_Are_Last_Write_Wins() {
+		let Metrics = Counters::default();
+
+		assert!(Metrics.Snapshot().is_none());
+
+		Metrics.Record(&super::super::Stats::Struct {
+			Files:1,
+			Index_Misses:3,
+			..Default::default()
+		});
+
+		let First = Metrics.Snapshot().expect("snapshot");
+
+		assert_eq!(First.Files, 1);
+
+		assert_eq!(First.Index_Misses, 3);
+
+		Metrics.Record(&super::super::Stats::Struct {
+			Files:2,
+			..Default::default()
+		});
+
+		assert_eq!(Metrics.Snapshot().expect("snapshot").Files, 2);
+
+		Metrics.Clear();
+
+		assert!(Metrics.Snapshot().is_none());
+	}
+
+	#[test]
+	fn Shared_Is_One_Process_Global_Instance() {
+		assert!(std::ptr::eq(Shared(), Shared()));
+	}
+}

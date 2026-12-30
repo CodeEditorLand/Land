@@ -6,7 +6,6 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 	Allocator:&'a Allocator,
 ) -> Result<TSType<'a>, String> {
-
 	let Builder = AstBuilder::new(Allocator);
 
 	match Type {
@@ -19,11 +18,8 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 			Ok(TSType::new_ts_type_operator_type(
 				SPAN,
-
 				TSTypeOperatorOperator::Readonly,
-
 				Array,
-
 				&Builder,
 			))
 		},
@@ -41,17 +37,12 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 			Ok(TSType::new_ts_type_reference(
 				SPAN,
-
 				TSTypeName::new_identifier_reference(
 					SPAN,
-
 					Allocator.alloc_str(Name),
-
 					&Builder,
 				),
-
 				Some(Instantiation),
-
 				&Builder,
 			))
 		},
@@ -87,11 +78,8 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 		Model::Type::Enum::Literal(Text) => {
 			let Literal = TSLiteral::new_string_literal(
 				SPAN,
-
 				Allocator.alloc_str(Text),
-
 				None,
-
 				&Builder,
 			);
 
@@ -100,10 +88,9 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 	}
 }
 
-use std::{collections::BTreeSet, path::Path};
+use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -129,9 +116,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{Machine::Build::Parse_Type::Fn as Parse_Type, Model};

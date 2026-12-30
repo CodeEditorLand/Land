@@ -68,8 +68,8 @@ pub mod SourceMap {
 	pub use oxc_sourcemap::*;
 }
 
-/// Raw `lightningcss` items: `stylesheet`, `bundler`, `rules`, `targets`,
-/// `visitor`, the `visit_types!` macro and the rest of its crate root.
+/// Raw `lightningcss` items: `stylesheet`, `rules`, `targets`, `visitor`,
+/// the `visit_types!` macro and the rest of its crate root.
 pub mod CSS {
 	pub use lightningcss::*;
 }
@@ -113,5 +113,4 @@ pub mod Tsrs {
 }
 
 pub use oxc_allocator::*;
-
 pub use oxc_span::*;

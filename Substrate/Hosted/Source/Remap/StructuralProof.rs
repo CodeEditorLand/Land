@@ -17,7 +17,6 @@
 /// A structural injectivity proof.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum StructuralProof {
-
 	/// The source key is kept unchanged.
 	Identity,
 
@@ -53,12 +52,10 @@ pub enum StructuralProof {
 }
 
 impl StructuralProof {
-
 	/// Whether the proof itself guarantees an affine map.
 	pub fn Is_Affine(&self) -> bool {
 		matches!(
 			self,
-
 			Self::Identity
 				| Self::Permutation
 				| Self::MonotoneAffine

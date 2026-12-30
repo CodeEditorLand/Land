@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Descriptor` MUST describe one family: name, schema, table, subject,
-//!   reads, message, title, projection, visibility, event, fields, check,
-//!   count, ids, key mode, rows, eval and consistent.
+//!   shard, reads, message, title, projection, visibility, event, fields,
+//!   check, count, ids, key mode, rows, eval and consistent.
 //! - `Key_Mode` MUST be `Full`, `Summary` or `None` and drive `Key::Collect`.
 //!
 //! ## Limits
@@ -17,7 +17,6 @@ pub mod Key_Mode;
 
 /// One family's declaration: what it is, where it lives, and how to check it.
 pub struct Struct {
-
 	/// The family name (`Error`, `Terminal`, ...).
 	pub Name:&'static str,
 
@@ -30,6 +29,10 @@ pub struct Struct {
 	/// The crate path the family belongs to
 	/// (`Substrate/Store::Foundation::Error`).
 	pub Subject:&'static str,
+
+	/// The knowledge shard the family belongs to (its Store declaration
+	/// domain, e.g. `Upstream`), carried into `Store::Shard` membership.
+	pub Shard:&'static str,
 
 	/// The tables this family's check reads.
 	pub Reads:&'static [&'static str],

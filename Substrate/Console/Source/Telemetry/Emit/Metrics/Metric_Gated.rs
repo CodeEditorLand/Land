@@ -17,14 +17,12 @@ pub fn Fn(
 
 	Gate:bool,
 ) {
-
 	if Name.is_empty() {
 		return;
 	}
 
 	Pulse::Capture::Fn::Fn(
 		Evidential::Record::Word::Enum::Enum::Pass,
-
 		&[Name, Tier],
 	);
 

@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("seal");
 
 	let mut Row = Concept::Defaults();

@@ -44,7 +44,7 @@ oxc_syntax = { workspace = true }
 oxc_transformer = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
-syn = { workspace = true, features = ["full", "parsing"] }
+syn = { workspace = true, features = ["parsing"] }
 tsrs_ast = { workspace = true }
 tsrs_contentmapper = { workspace = true }
 tsrs_core = { workspace = true }

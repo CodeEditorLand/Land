@@ -6,7 +6,6 @@
 //!   creating parents as needed, and returns the path.
 
 impl Struct {
-
 	/// Write `<Text>` to `<Root>/<Relative>`, creating parents as needed, and
 	/// return the path.
 	///

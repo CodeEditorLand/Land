@@ -1,7 +1,6 @@
 //! # Build::Build::From_Cfg: Build::From_Cfg
 
 impl Build {
-
 	/// Add every flag in a `Compositional::Cfg` set and declare its check-cfg.
 	pub fn From_Cfg(&mut self, Set:&crate::Cfg::Cfg::Struct) -> &mut Self {
 		for (Name, Value) in &Set.Flags {

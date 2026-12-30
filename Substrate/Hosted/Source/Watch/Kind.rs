@@ -17,7 +17,6 @@
 /// One filesystem change kind.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Kind {
-
 	/// A path appeared.
 	Create,
 
@@ -32,7 +31,6 @@ pub enum Kind {
 }
 
 impl Kind {
-
 	/// The canonical lowercase spelling.
 	pub fn As_Str(&self) -> &'static str {
 		match self {

@@ -4,10 +4,8 @@
 pub(in crate::Pipeline::Expand) fn Fn(
 	Input:&[Piece],
 ) -> Option<(&[Piece], &[Piece])> {
-
 	for Index in 0..Input.len() {
 		let Is_Bar = matches!(&Input[Index], Piece::Leaf(Leaf) if Leaf.Text == "|")
-
 			&& matches!(
 				Input.get(Index + 1),
 

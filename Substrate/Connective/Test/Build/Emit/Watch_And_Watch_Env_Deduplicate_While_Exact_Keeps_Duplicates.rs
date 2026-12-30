@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Record = Build::New();
 
 	Record.Watch("Source/Build.rs");

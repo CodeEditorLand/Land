@@ -10,7 +10,6 @@
 //! - Requires exactly eight fields and a valid word and ID.
 
 impl Struct {
-
 	/// Parse one record from its tab-separated line.
 	pub fn Parse(Text:&str) -> Option<Self> {
 		let Parts:Vec<&str> = Text.split('\t').collect();
@@ -25,7 +24,6 @@ impl Struct {
 
 		let Out = Self::New(
 			Word, Parts[1], ID, Parts[3], Parts[4], Parts[5], Parts[6],
-
 			Parts[7],
 		);
 

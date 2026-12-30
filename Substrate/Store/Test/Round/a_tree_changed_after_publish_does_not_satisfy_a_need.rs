@@ -7,18 +7,13 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("stale");
 
 	LibraryStore::Runtime::Publish::Fn(
 		&Fixture.Store(),
-
 		"Rest",
-
 		"Tree",
-
 		&Fixture.Tree(),
-
 		"Server",
 	)
 	.expect("publishes");
@@ -31,14 +26,12 @@ fn Fn() {
 
 	let Readiness = LibraryStore::Runtime::Poll::Fn(
 		&Fixture.Store(),
-
 		&[Need("Rest", "Tree", "Server")],
 	)
 	.expect("polls");
 
 	assert!(
 		!Readiness.Ready,
-
 		"changed bytes must not satisfy the need: {Readiness:?}"
 	);
 
@@ -46,9 +39,7 @@ fn Fn() {
 
 	assert!(
 		Readiness.Waiting[0].contains("digest mismatch"),
-
 		"the refusal must name the mismatch, got: {:?}",
-
 		Readiness.Waiting
 	);
 
@@ -56,20 +47,15 @@ fn Fn() {
 	// so the fix is to re-derive, not to patch the record.
 	LibraryStore::Runtime::Publish::Fn(
 		&Fixture.Store(),
-
 		"Rest",
-
 		"Tree",
-
 		&Fixture.Tree(),
-
 		"Server",
 	)
 	.expect("republishes");
 
 	let Again = LibraryStore::Runtime::Poll::Fn(
 		&Fixture.Store(),
-
 		&[Need("Rest", "Tree", "Server")],
 	)
 	.expect("polls");

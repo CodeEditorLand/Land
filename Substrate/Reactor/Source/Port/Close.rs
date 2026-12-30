@@ -11,7 +11,6 @@
 //!   receiver ends once every `Port` clone is dropped.
 
 impl<T> super::Port<T> {
-
 	/// Mark this port and its clones closed to further sends.
 	pub fn close(&self) {
 		self.closed.store(true, std::sync::atomic::Ordering::Release);

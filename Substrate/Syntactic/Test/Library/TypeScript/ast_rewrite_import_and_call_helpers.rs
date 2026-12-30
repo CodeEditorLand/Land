@@ -2,25 +2,20 @@
 
 #[test]
 fn Fn() {
-
 	let Source = "const result = await import(workbenchURL);\n\
 		const Other = import( workbenchURL );\n\
 		const Local = workbenchURL;\n";
 
 	let Next = Rewrite::Import_Call::Fn(
 		Source,
-
 		"entry.js",
-
 		"workbenchURL",
-
 		"../main.js",
 	)
 	.expect("rewritten");
 
 	assert_eq!(
 		Next,
-
 		"const result = await import(\"../main.js\");\n\
 		 const Other = import( \"../main.js\" );\n\
 		 const Local = workbenchURL;\n"
@@ -29,11 +24,8 @@ fn Fn() {
 	assert!(
 		Rewrite::Import_Call::Fn(
 			"const result = await import(otherURL);",
-
 			"entry.js",
-
 			"workbenchURL",
-
 			"../main.js",
 		)
 		.is_err()
@@ -49,7 +41,6 @@ fn Fn() {
 
 	assert_eq!(
 		Next,
-
 		"import { A } from './b.js';\n\
 		 export * from './b.js';\n\
 		 const Local = './a.js';\n"
@@ -64,7 +55,6 @@ fn Fn() {
 
 	assert_eq!(
 		Next,
-
 		"const x = require(\"./new\");\nconst y = other('./old');\n"
 	);
 

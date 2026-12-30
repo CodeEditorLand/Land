@@ -3,7 +3,6 @@
 /// One typed import declaration.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The imported binding names.
 	pub Names:Vec<String>,
 
@@ -13,5 +12,3 @@ pub struct Struct {
 	/// Whether the import is `import type`.
 	pub Type_Only:bool,
 }
-
-use std::collections::BTreeSet;

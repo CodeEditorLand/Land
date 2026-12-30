@@ -12,7 +12,6 @@
 
 /// Evaluate one Manifest key with provenance.
 pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
-
 	let Compositions = crate::Contract::Composition::Read(Store)?;
 
 	let Composition = Compositions
@@ -28,21 +27,15 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 
 	let Row = crate::Build::Manifest::Derive_From_Rails::Fn(
 		&Composition,
-
 		&Rails,
-
 		&Capabilities,
-
 		&Routes,
 	);
 
 	let Text = format!(
 		"Manifest {} included={} forbidden={}",
-
 		Row.Composition,
-
 		Row.Included.join(","),
-
 		Row.Forbidden.join(",")
 	);
 
@@ -51,15 +44,11 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 
 		vec![
 			(String::from("Composition"), Snapshot.Digest("Composition")?),
-
 			(
 				String::from("Rail"),
-
 				super::Rows_Digest::Fn(&Rails, |Each| Each.ID.clone()),
 			),
-
 			(String::from("Capability"), Snapshot.Digest("Capability")?),
-
 			(String::from("Route"), Snapshot.Digest("Route")?),
 		]
 	};

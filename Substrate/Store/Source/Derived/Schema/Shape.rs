@@ -4,8 +4,8 @@
 //!
 //! - `Enum` MUST stay the closed set of declared column shapes: `Text`, `Flag`,
 //!   `Unsigned` and `TextList`, mirroring `Derived::Value::Enum`.
-//! - `Of` MUST map a column value to its shape; `Name` MUST name the shape in
-//!   validation messages.
+//! - `Of` and `Of_View` MUST map an owned or borrowed column value to its
+//!   shape; `Name` MUST name the shape in validation messages.
 //!
 //! ## Limits
 //!
@@ -15,7 +15,6 @@
 /// One declared column shape.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
-
 	/// One text value.
 	Text,
 
@@ -31,7 +30,6 @@ pub enum Enum {
 
 /// The shape of one column value.
 pub fn Of(Each:&Value::Enum) -> Enum {
-
 	match Each {
 		Value::Enum::Text(_) => Enum::Text,
 
@@ -43,9 +41,21 @@ pub fn Of(Each:&Value::Enum) -> Enum {
 	}
 }
 
+/// The shape of one borrowed column value.
+pub fn Of_View(Each:&Codec::Value_View<'_>) -> Enum {
+	match Each {
+		Codec::Value_View::Text(_) => Enum::Text,
+
+		Codec::Value_View::Flag(_) => Enum::Flag,
+
+		Codec::Value_View::Unsigned(_) => Enum::Unsigned,
+
+		Codec::Value_View::TextList(_) => Enum::TextList,
+	}
+}
+
 /// The stable name of one shape.
 pub fn Name(Shape:Enum) -> &'static str {
-
 	match Shape {
 		Enum::Text => "Text",
 
@@ -57,4 +67,4 @@ pub fn Name(Shape:Enum) -> &'static str {
 	}
 }
 
-use super::super::Value;
+use super::super::{Codec, Value};

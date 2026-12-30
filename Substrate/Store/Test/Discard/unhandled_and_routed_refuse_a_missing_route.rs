@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Err(Error) = Discard::Unhandled::Fn("x:y") else {
 		panic!("an unhandled command must be an error");
 	};
@@ -19,7 +18,6 @@ fn Fn() {
 	assert_eq!(
 		Discard::Routed::Fn(Some(Ok(serde_json::json!(1))), "x:y")
 			.expect("routed"),
-
 		serde_json::json!(1)
 	);
 }

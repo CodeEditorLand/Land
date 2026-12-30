@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Source = Hosted::Text::Builder::Struct::New();
 
 	Source.Line("atom Key(Key) = quote { #Input.get(#Key) };");

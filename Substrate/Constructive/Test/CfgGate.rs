@@ -64,3 +64,6 @@ pub mod land_rail_capabilities_match_declarations;
 
 #[path = "CfgGate/Support.rs"]
 pub mod Support;
+
+#[path = "CfgGate/absent_store_emits_defaults_without_missing_watch.rs"]
+pub mod absent_store_emits_defaults_without_missing_watch;

@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Each = Start();
 
 	Each.Family.clear();

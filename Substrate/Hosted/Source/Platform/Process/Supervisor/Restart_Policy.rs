@@ -26,7 +26,6 @@
 /// How a supervised child is restarted after a natural exit.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Restart_Policy {
-
 	/// Never restart.
 	Never,
 
@@ -50,14 +49,12 @@ pub enum Restart_Policy {
 }
 
 impl Default for Restart_Policy {
-
 	fn default() -> Self { Self::Never }
 }
 
 /// Why a restart was refused.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Restart_Refusal {
-
 	/// The policy is `Never`.
 	Policy_Never,
 
@@ -71,7 +68,6 @@ pub enum Restart_Refusal {
 /// The pure result of one exit or reload-restart decision.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Restart_Decision {
-
 	/// Restart after `Delay`; `Attempt` is the 1-based restart budget count.
 	Restart_After {
 		/// Backoff delay to wait before the fresh spawn.
@@ -91,7 +87,6 @@ pub enum Restart_Decision {
 /// Answer to a restart worker's atomic request to respawn a named child.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Restart_Begin {
-
 	/// The caller now owns the respawn attempt; clear it with `End_Restart`.
 	Started,
 

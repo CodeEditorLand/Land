@@ -18,18 +18,14 @@ pub fn Fn(
 
 	Rows:&[Row::Type],
 ) -> Result<usize, String> {
-
 	for Row in Rows {
 		Row.Validate()?;
 
 		if Row.Kind != Kind {
 			return Err(format!(
 				"row `{}` belongs to derived kind `{}`, not `{}`",
-
 				Row.Key,
-
 				Row.Kind.Name(),
-
 				Kind.Name()
 			));
 		}

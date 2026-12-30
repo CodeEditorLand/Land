@@ -46,7 +46,6 @@ pub type Event_Sink = Arc<dyn Fn(Supervisor_Event) + Send + Sync>;
 /// One typed event emitted by a supervised child.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Supervisor_Event {
-
 	/// The child spawned and its lease was attached (or failed).
 	Spawned {
 		/// Stable child identity.

@@ -24,5 +24,4 @@ pub mod Analysis;
 pub mod Emission;
 
 pub use Analysis::*;
-
 pub use Emission::*;

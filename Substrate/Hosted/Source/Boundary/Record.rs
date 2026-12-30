@@ -28,17 +28,12 @@ pub fn Fn<'a>(
 	Limit:&super::Limit::BoundaryLimit,
 ) -> Result<
 	&'a serde_json::Map<String, serde_json::Value>,
-
 	super::Error::BoundaryError,
-
 > {
-
 	let Fields = Value.as_object().ok_or_else(|| {
 		super::Error::BoundaryError::New(
 			super::Error::ErrorCode::InvalidType,
-
 			Path,
-
 			"expected an object",
 		)
 	})?;
@@ -46,17 +41,15 @@ pub fn Fn<'a>(
 	if Fields.len() > Limit.MaxObjectKeys {
 		return Err(super::Error::BoundaryError::New(
 			super::Error::ErrorCode::SizeExceeded,
-
 			Path,
-
 			format!("object key count exceeds limit {}", Limit.MaxObjectKeys),
 		));
 	}
 
-	let Forbidden:std::collections::BTreeSet<&str> =
+	let Forbidden:BBTreeSet<&str> =
 		Limit.ForbiddenKeys.iter().map(String::as_str).collect();
 
-	let AllowedSet:Option<std::collections::BTreeSet<&str>> =
+	let AllowedSet:Option<BBTreeSet<&str>> =
 		Allowed.map(|Items| Items.iter().copied().collect());
 
 	for Key in Fields.keys() {
@@ -65,24 +58,19 @@ pub fn Fn<'a>(
 		if Forbidden.contains(Key.as_str()) {
 			return Err(super::Error::BoundaryError::New(
 				super::Error::ErrorCode::ForbiddenKey,
-
 				KeyPath,
-
 				format!("forbidden key \"{Key}\""),
 			));
 		}
 
 		if let Some(AllowedSet) = &AllowedSet {
 			if !AllowedSet.contains(Key.as_str())
-
 				&& Limit.UnknownFields
 					== super::Limit::UnknownFieldPolicy::Reject
 			{
 				return Err(super::Error::BoundaryError::New(
 					super::Error::ErrorCode::UnknownField,
-
 					KeyPath,
-
 					"unknown field",
 				));
 			}
@@ -91,3 +79,5 @@ pub fn Fn<'a>(
 
 	Ok(Fields)
 }
+
+use bbtree::unsync::BBTreeSet;

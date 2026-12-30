@@ -12,7 +12,6 @@
 //! - Does not interpret a schema version or choose its canonical profile.
 
 impl Type {
-
 	/// The schema this number names, or none when it names one this context
 	/// has not defined.
 	pub fn Fn(Value:u32) -> Option<Type> {

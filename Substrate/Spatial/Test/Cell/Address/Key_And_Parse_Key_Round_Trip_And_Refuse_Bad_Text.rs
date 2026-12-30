@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Child = Child(Root, 1).expect("root has children");
 
 	assert_eq!(Key(Child), "0c00000000000000");

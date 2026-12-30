@@ -6,13 +6,10 @@
 
 #[test]
 fn Fn() {
-
 	for Each in &S2::Family::Shape::Defaults() {
 		assert!(
 			S2::Family::Shape::Validate(Path::new(""), Each).is_ok(),
-
 			"shape `{}` validates",
-
 			Each.ID
 		);
 	}

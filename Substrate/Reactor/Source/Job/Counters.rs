@@ -19,7 +19,6 @@
 /// Lifecycle counters of one broker, copied into an immutable `Snapshot`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Counters {
-
 	/// Flights admitted to `Operations` (one per distinct live key).
 	pub submitted:u64,
 

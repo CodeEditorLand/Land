@@ -22,7 +22,6 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::{Event, Ignore, Kind, Submit_Outcome, Tick_Outcome};
-
 use crate::{
 	Debounce::{
 		Arm,
@@ -38,7 +37,6 @@ use crate::{
 
 /// One debounced watch scope with the shared skip predicate applied.
 pub struct Session {
-
 	/// Bounded pending map keyed by path.
 	Pending:Coalescer<PathBuf, Kind>,
 
@@ -47,7 +45,6 @@ pub struct Session {
 }
 
 impl Session {
-
 	/// Builds an open, empty session.
 	pub fn New(Options:Options) -> Self {
 		Self::With_Clock(Options, Arc::new(System_Clock::New()))

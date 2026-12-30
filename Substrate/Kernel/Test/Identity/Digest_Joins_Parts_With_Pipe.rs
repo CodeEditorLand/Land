@@ -6,10 +6,8 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Identity::DigestParts::Fn(&["a", "b"]),
-
 		Identity::DigestOf::Fn("a|b")
 	);
 }

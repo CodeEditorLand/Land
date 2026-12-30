@@ -27,7 +27,6 @@ pub mod Unavailable;
 /// One capability requirement and the fallback policy declared for it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Requirement {
-
 	/// Capability the implementation needs.
 	pub capability:super::Capability,
 
@@ -37,7 +36,6 @@ pub struct Requirement {
 }
 
 impl From<(super::Capability, super::Fallback)> for Requirement {
-
 	fn from(
 		(capability, fallback):(super::Capability, super::Fallback),
 	) -> Self {

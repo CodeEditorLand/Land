@@ -8,12 +8,9 @@ pub fn Fn<'a>(
 
 	Kind:OxcSourceType,
 ) -> ParserReturn<'a> {
-
 	Parser::new(Allocator, Text, Kind).parse()
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_parser::{Parser, ParserReturn};
-
 use oxc_span::SourceType as OxcSourceType;

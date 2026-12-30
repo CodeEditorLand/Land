@@ -3,7 +3,6 @@
 /// The digest recorded for a family in `Metadata/<Family>/digest`, if any,
 /// from the active transaction, the active read scope or a read-only snapshot.
 pub fn Fn(Store:&Path, Name:&str) -> Result<Option<String>, String> {
-
 	if Active.with(|Cell| Cell.borrow().is_some()) {
 		return Active.with(|Cell| {
 			let Borrow = Cell.borrow();
@@ -39,7 +38,6 @@ pub(super) fn Of<T:ReadableTable<&'static str, &'static [u8]>>(
 
 	Name:&str,
 ) -> Result<Option<String>, String> {
-
 	let Key = format!("Metadata/{Name}/digest");
 
 	let Found:Option<Vec<u8>> = match S!(Try(Meta.get(Key.as_str())))? {

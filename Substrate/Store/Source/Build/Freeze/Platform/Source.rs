@@ -17,7 +17,6 @@
 /// One boolean-looking `platform.ts` export.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Export {
-
 	/// The exported identifier (`isWindows`, `isWebWorker`, ...).
 	pub Name:String,
 
@@ -27,7 +26,6 @@ pub struct Export {
 
 /// Scan `platform.ts` text for boolean-looking exports.
 pub fn Exports(Text:&str) -> Vec<Export> {
-
 	let mut Out:Vec<Export> = Vec::new();
 
 	for Line in Text.lines() {

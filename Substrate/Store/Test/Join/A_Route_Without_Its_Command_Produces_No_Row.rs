@@ -7,11 +7,9 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		LibraryStore::Inventory::Join::Command_Routes::Fn(
 			&Route::Defaults(),
-
 			&[]
 		)
 		.is_empty()

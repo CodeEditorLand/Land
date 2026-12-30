@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Item:Group<u32> = Group::Empty();
 
 	Item.Push(2);

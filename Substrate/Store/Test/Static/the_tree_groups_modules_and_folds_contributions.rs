@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("tree");
 
 	let Store = Fixture.Store();
@@ -48,37 +47,25 @@ fn Fn() {
 
 	LibraryStore::Contract::Service::Write(
 		&Store,
-
 		&[
 			Row(
 				"terminalService",
-
 				"ITerminalService",
-
 				"vs/platform/terminal/common/terminal.ts",
 			),
-
 			Row(
 				"terminalChatService",
-
 				"ITerminalChatService",
-
 				"vs/workbench/contrib/terminal/browser/terminal.ts",
 			),
-
 			Row(
 				"terminalContribService",
-
 				"ITerminalContribService",
-
 				"vs/workbench/contrib/terminalContrib/browser/x.ts",
 			),
-
 			Row(
 				"commandsService",
-
 				"ICommandsService",
-
 				"vs/platform/commands/common/commands.ts",
 			),
 		],
@@ -93,18 +80,14 @@ fn Fn() {
 
 	assert_eq!(
 		Terminal.Services, 3,
-
 		"contrib, contribContrib and platform fold"
 	);
 
 	assert_eq!(
 		Terminal.Prefixes,
-
 		vec![
 			String::from("vs/platform/terminal"),
-
 			String::from("vs/workbench/contrib/terminal"),
-
 			String::from("vs/workbench/contrib/terminalContrib"),
 		]
 	);

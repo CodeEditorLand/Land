@@ -12,7 +12,6 @@
 
 /// Derive Subscription rows from the capabilities.
 pub fn Fn(Store:&Path) -> Result<String, String> {
-
 	let Capabilities = crate::Contract::Capability::Read(Store)?;
 
 	let Rows = crate::Projection::Subscription::Derive::Fn(&Capabilities);
@@ -25,7 +24,6 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 			.map(|Each| {
 				format!(
 					"{}|{}|{}|{}",
-
 					Each.ID, Each.Rail, Each.Consumer, Each.Detail
 				)
 			})
@@ -37,14 +35,10 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		"derive Subscription::Derive -> {} subscription(s), \
 		 reduction {:?}",
 		Rows.len(),
-
 		crate::Flow::Reduction::Append::Fn(
 			Store,
-
 			"Subscription::Derive",
-
 			&Digest,
-
 			&[]
 		)?
 	))

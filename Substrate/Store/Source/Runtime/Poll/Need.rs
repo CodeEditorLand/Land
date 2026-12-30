@@ -7,7 +7,6 @@
 /// variant-specific consumer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Struct<'a> {
-
 	pub From:&'a str,
 
 	pub Kind:&'a str,

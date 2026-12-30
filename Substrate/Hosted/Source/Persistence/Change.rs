@@ -3,7 +3,6 @@
 /// One key-level change committed to a persisted record.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Kind {
-
 	/// `Key` was inserted or its value changed from `Old` to `New`.
 	Set {
 		/// Entry key.
@@ -29,7 +28,6 @@ pub enum Kind {
 /// One typed change notification emitted after a successful atomic write.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Event {
-
 	/// Persisted file whose record changed.
 	pub Path:PathBuf,
 

@@ -8,7 +8,6 @@
 /// `File::Workspace_Root::Fn` walks up to the `[workspace]` manifest.
 #[test]
 fn Fn() {
-
 	let Root = crate::Support::Root::Fn("HostedWorkspaceRoot");
 
 	let Nested = Root.join("Element").join("Nested");

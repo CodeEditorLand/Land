@@ -11,7 +11,6 @@
 
 /// Expand one authored source string into ordinary Rust source.
 pub fn Fn(Source:&str, Local:&[Table], Path:&str) -> Result<String, String> {
-
 	super::WithProvider::Fn(Source, Local, Path, &Empty::Struct)
 }
 

@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("run");
 
 	Schedule::Write(&At, &[Row("Once", "2026-12-18T02:00:00Z", "Once")])
@@ -22,13 +21,11 @@ fn Fn() {
 
 	assert!(
 		Schedule::Read(&At).expect("remaining").is_empty(),
-
 		"the Once row was removed"
 	);
 
 	assert!(
 		!LibraryStore::Inventory::Key::Read(&At).expect("keys").is_empty(),
-
 		"the reducer ran"
 	);
 

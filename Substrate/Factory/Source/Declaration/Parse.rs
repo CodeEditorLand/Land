@@ -12,7 +12,6 @@
 
 /// Parse one `Kind Name { Field: value, ... }` body.
 pub fn Fn(Pieces:&[Piece]) -> Result<super::Struct, String> {
-
 	let Significant:Vec<&Piece> = Pieces
 		.iter()
 		.filter(|Each| {

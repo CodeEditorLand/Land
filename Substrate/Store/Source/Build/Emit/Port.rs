@@ -6,7 +6,6 @@
 /// logic is emitted from the port and its machine rows - declarative, stored,
 /// and hooked into by further transitions.
 pub fn Fn(One:&crate::Workflow::Port::Type) -> Result<String, String> {
-
 	let ID = &One.ID;
 
 	let Lifecycle = &One.Lifecycle;

@@ -18,6 +18,5 @@ pub const Database_File:&str = "records.redb";
 pub fn Fn(
 	Configuration:&Hosted::FactScan::Configuration::Struct,
 ) -> std::path::PathBuf {
-
 	Configuration.Directory.join(Database_File)
 }

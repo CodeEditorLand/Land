@@ -23,7 +23,6 @@
 use tokio::sync::mpsc::error::TryRecvError;
 
 impl<T> super::BytePortReceiver<T> {
-
 	/// Await the next queued value, releasing its bytes first.
 	pub async fn recv(&mut self) -> Option<T> {
 		let value = self.receiver.recv().await?;

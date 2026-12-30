@@ -2,7 +2,6 @@
 
 /// The transformer that removes single-use bindings.
 pub(super) struct Struct<'a> {
-
 	/// True when at least one binding was removed.
 	pub(super) Changed:bool,
 

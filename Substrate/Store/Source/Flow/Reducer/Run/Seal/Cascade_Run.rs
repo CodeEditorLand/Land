@@ -11,7 +11,6 @@
 
 /// Run the reducer cascade to its fixed point.
 pub fn Fn(Store:&Path) -> Result<String, String> {
-
 	let Steps = crate::Flow::Cascade::Run::Fn(Store)?;
 
 	if Steps.is_empty() {
@@ -22,9 +21,7 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 	} else {
 		Ok(format!(
 			"reduce Cascade::Run -> {} step(s): {}",
-
 			Steps.len(),
-
 			Steps.join(", ")
 		))
 	}

@@ -10,7 +10,6 @@ pub(super) fn Fn(
 
 	Code:bool,
 ) -> String {
-
 	match Code {
 		true => {
 			let Banner = Hosted::Provenance::Line::Fn(Producer);

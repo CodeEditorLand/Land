@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Addresses =
 		Composite::Vocabulary::Catalogue::Lookup::All_Addresses::Fn();
 
@@ -34,7 +33,6 @@ fn Fn() {
 	assert!(
 		Composite::Vocabulary::Catalogue::Lookup::Address::Fn(
 			Division,
-
 			Division.Operations()[0]
 		)
 		.is_some()
@@ -42,13 +40,11 @@ fn Fn() {
 
 	assert_eq!(
 		Composite::Vocabulary::Catalogue::Division::Enum::From_Number("03"),
-
 		Some(Division)
 	);
 
 	assert_eq!(
 		Composite::Vocabulary::Catalogue::Division::Enum::From_Number("99"),
-
 		None
 	);
 }

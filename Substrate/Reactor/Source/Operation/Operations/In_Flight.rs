@@ -13,7 +13,6 @@
 use super::{super::Lock_Impl, Operations};
 
 impl<T, E> Operations<T, E> {
-
 	/// Number of operations currently live in the registry.
 	pub fn in_flight(&self) -> usize {
 		Lock_Impl::lock(&self.inner.registry).len()

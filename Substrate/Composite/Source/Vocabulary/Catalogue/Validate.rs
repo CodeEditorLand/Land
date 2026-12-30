@@ -3,13 +3,11 @@
 /// Check the catalogue shape: twelve Divisions, four Operations each and
 /// forty-eight unique addresses.
 pub fn Fn() -> Result<(), String> {
-
 	let Divisions = Division::All();
 
 	if Divisions.len() != 12 {
 		return Err(format!(
 			"Composite catalogue has {} Divisions, expected 12",
-
 			Divisions.len()
 		));
 	}
@@ -22,9 +20,7 @@ pub fn Fn() -> Result<(), String> {
 		if Addresses.len() != 4 {
 			return Err(format!(
 				"Division `{}` has {} Operations, expected 4",
-
 				Division.Name(),
-
 				Addresses.len()
 			));
 		}

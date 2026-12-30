@@ -5,9 +5,9 @@
 //! - `Type` MUST carry the kind, the producer id that declares the schema, its
 //!   schema version and the closed set of declared columns; `Tag` MUST render
 //!   `Land.Derived.<Kind>/<Version>`.
-//! - `Validate` MUST refuse a row of another kind, a column whose name is not
-//!   declared for the kind, and a declared column whose value shape is not one
-//!   of the declared shapes.
+//! - `Validate` and `Validate_View` MUST refuse a row of another kind, a column
+//!   whose name is not declared for the kind, and a declared column whose value
+//!   shape is not one of the declared shapes.
 //!
 //! ## Limits
 //!
@@ -18,7 +18,6 @@
 /// One derived kind's declared schema.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Type {
-
 	/// The derived kind that owns the schema.
 	pub Kind:Kind::Enum,
 
@@ -33,7 +32,6 @@ pub struct Type {
 }
 
 impl Type {
-
 	/// The metadata schema tag: `Land.Derived.<Kind>/<Version>`.
 	pub fn Tag(&self) -> String {
 		format!("Land.Derived.{}/{}", self.Kind.Name(), self.Version)
@@ -49,11 +47,8 @@ impl Type {
 		if Row.Kind != self.Kind {
 			return Err(format!(
 				"derived row `{}` belongs to kind `{}`, not `{}`",
-
 				Row.Key,
-
 				Row.Kind.Name(),
-
 				self.Kind.Name()
 			));
 		}
@@ -62,11 +57,8 @@ impl Type {
 			let Some(Declared) = self.Find(Each.Name.as_str()) else {
 				return Err(format!(
 					"derived kind `{}` row `{}` has undeclared column `{}`",
-
 					self.Kind.Name(),
-
 					Row.Key,
-
 					Each.Name
 				));
 			};
@@ -83,13 +75,53 @@ impl Type {
 
 				return Err(format!(
 					"derived kind `{}` row `{}` column `{}` has shape `{}`, declared `{Allowed}`",
-
 					self.Kind.Name(),
-
 					Row.Key,
-
 					Each.Name,
+					Shape::Name(Value_Shape)
+				));
+			}
+		}
 
+		Ok(())
+	}
+
+	/// Validate one borrowed row view against this declaration.
+	pub fn Validate_View(&self, Row:&Codec::View<'_>) -> Result<(), String> {
+		if Row.Kind != self.Kind {
+			return Err(format!(
+				"derived row `{}` belongs to kind `{}`, not `{}`",
+				Row.Key,
+				Row.Kind.Name(),
+				self.Kind.Name()
+			));
+		}
+
+		for Each in &Row.Values {
+			let Some(Declared) = self.Find(Each.Name) else {
+				return Err(format!(
+					"derived kind `{}` row `{}` has undeclared column `{}`",
+					self.Kind.Name(),
+					Row.Key,
+					Each.Name
+				));
+			};
+
+			let Value_Shape = Shape::Of_View(&Each.Value);
+
+			if !Declared.Shapes.contains(&Value_Shape) {
+				let Allowed = Declared
+					.Shapes
+					.iter()
+					.map(|One| Shape::Name(*One))
+					.collect::<Vec<_>>()
+					.join("|");
+
+				return Err(format!(
+					"derived kind `{}` row `{}` column `{}` has shape `{}`, declared `{Allowed}`",
+					self.Kind.Name(),
+					Row.Key,
+					Each.Name,
 					Shape::Name(Value_Shape)
 				));
 			}
@@ -100,5 +132,4 @@ impl Type {
 }
 
 use super::{Column, Shape};
-
-use crate::Derived::{Kind, Row};
+use crate::Derived::{Codec, Kind, Row};

@@ -1,7 +1,6 @@
 //! # Lexical::Lexeme::Piece::Token::Leaf::Trivia: Trivia
 
 impl super::Struct {
-
 	/// Whether the leaf is whitespace or a comment.
 	pub fn Trivia(&self) -> bool { self.Kind == Kind::Trivia }
 }

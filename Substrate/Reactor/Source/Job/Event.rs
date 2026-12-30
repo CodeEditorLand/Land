@@ -18,13 +18,11 @@
 //!   closed record kind/cause and the optional job error.
 
 use super::{RecordCause_Impl::RecordCause, RecordKind_Impl::RecordKind};
-
 use crate::RequestKey;
 
 /// Why a submission was refused before admission.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum RejectReason {
-
 	/// Every in-flight permit was held.
 	Overloaded,
 
@@ -35,7 +33,6 @@ pub enum RejectReason {
 /// Typed transition event emitted through the actor outbox.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Event<K, E = ()> {
-
 	/// A new flight was admitted under a fresh generational operation key.
 	Started { key:K, op:RequestKey, generation:u64 },
 

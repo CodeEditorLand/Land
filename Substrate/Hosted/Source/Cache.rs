@@ -18,6 +18,10 @@
 //!   as `Err` instead of returning a partial list.
 //! - `Valid_Path::Fn`: whether a path fits on one TSV manifest line.
 //! - `Sweep_Temps::Fn`: removes temp files with a prefix older than a grace.
+//! - `Bounded::Struct<Key, Value>`: the one process-local bounded
+//!   least-recently-used memo (`New(Capacity)`, `Get`, `Put`, `Len`, `Clear`,
+//!   `Capacity`) over `bbtree`; shared by the compiled Glob/Regex pattern
+//!   caches and the derivation key memo.
 //! - `Manager::Manager`: the one typed cache owner over these mechanics.
 //!   `New(Root, Policy)` opens a root; `Write<T>(Key, Value)` atomically
 //!   replaces an entry through a `.land-cache-*` sibling temp; `Read<T>(Key)`
@@ -44,13 +48,36 @@
 //!   (`<main-workspace>/Target/build-reactor`, overridden by
 //!   `LAND_SHARED_CACHE`) that every Land cache resolves its default root
 //!   under, so worktrees and agents of one checkout reuse the same entries.
+//! - `Layout`: the one shared cache root and child scheme: typed `Kind`
+//!   families with their child `Directory`, fixed `Namespace`, `Limits_Prefix`
+//!   and `Override_Env`; `Directory(Root, Kind)` and `Resolve(Root, Kind)`
+//!   return the shared default and the override-resolved family directory.
+//! - `Object`: the one content-addressed object store (`objects/` output bytes,
+//!   `trees/` directory manifests): verified `Store`/`Read`, healing corrupt
+//!   objects, and `Sweep`/`Sweep_Trees` removing unreferenced canonical files
+//!   and stale atomic-write temp files older than a grace.
+//! - `Collect::Run(Manager, Options) -> Report`: the one bounded eviction, GC
+//!   and orphan sweep pass shared by every cache family: dead-row eviction,
+//!   manager age/count/corrupt/temp collection, referenced-content byte cap
+//!   eviction (oldest first, leases and `Keep` respected), object/tree sweep
+//!   and shared metadata update; `Report` exposes evicted, expired, corrupt,
+//!   temp, object and referenced-byte accounting.
+//! - `Usage::Scan(Root)`: shared on-disk size accounting (entries, objects,
+//!   trees, leases, other files and total bytes); `Metadata::{Read, Write,
+//!   Record}` persists the shared `land.cache-metadata/1` summary (label, last
+//!   collection time/count, sizes and last removals) as tab-separated text
+//!   directly below the root.
+//! - `Metrics::{Counters, Snapshot}`: the one process-local decision counter
+//!   set shared by cache consumers (`Hit`, `Miss`, `Repair`, `Skip`, `Write`,
+//!   `Pruned`, `Snapshot`/`Load`, tab-free `Line`).
 //!
 //! ## Limits
 //!
-//! - Content-addressed blob files (`objects/`, `blobs/`) stay consumer-owned
-//!   beside the manager entries; the manager owns record identity, atomic
-//!   writes, leases, retention, guarded eviction/GC and stats, and consumers
-//!   use `Entries()` to decide which blobs are still referenced.
+//! - Content-addressed files live under one `objects/` (and `trees/`) directory
+//!   per cache root owned through `Object`; the manager owns record identity,
+//!   atomic writes, leases, retention, guarded eviction/GC and stats, `Collect`
+//!   owns referenced-content eviction and orphan sweeping, and `Usage`/
+//!   `Metadata` own size accounting and the persisted summary.
 
 #[path = "Cache/Limits.rs"]
 mod Limits_Impl;
@@ -62,7 +89,11 @@ mod Lock_Impl;
 
 pub use Lock_Impl::Lock;
 
+pub mod Bounded;
+
 pub mod Clean;
+
+pub mod Collect;
 
 pub mod Collect_Sources;
 
@@ -72,15 +103,25 @@ pub mod Entry;
 
 pub mod Key;
 
+pub mod Layout;
+
 pub mod Lease;
 
 pub mod Manager;
+
+pub mod Metadata;
+
+pub mod Metrics;
+
+pub mod Object;
 
 pub mod Policy;
 
 pub mod Stats;
 
 pub mod Sweep_Temps;
+
+pub mod Usage;
 
 pub mod Valid_Path;
 

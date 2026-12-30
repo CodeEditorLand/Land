@@ -86,12 +86,124 @@ fn Worker_Override_Rows_Are_Registered_And_Memory_Probe_Answers() {
 	] {
 		assert!(
 			Hosted::Environment::Registry::Find(Name).is_some(),
-
 			"{Name} must be a typed environment registry row"
 		);
 	}
 
 	if cfg!(any(windows, unix)) {
 		assert!(Hosted::Platform::Memory::Available_Bytes().is_some());
+	}
+}
+
+#[cfg(not(target_family = "wasm"))]
+#[test]
+fn Rayon_Map_Preserves_Order_And_Matches_Sequential_Across_Worker_Counts() {
+	let Items:Vec<usize> = (0..257).collect();
+
+	let Sequential:Vec<usize> = Items.iter().map(|Each| Each * 3 + 1).collect();
+
+	assert_eq!(
+		Hosted::Execution::Rayon::Map(&Items, |Each| Each * 3 + 1),
+		Sequential,
+		"process-wide pool map equals the sequential pass"
+	);
+
+	let Empty:Vec<usize> = Vec::new();
+
+	assert!(
+		Hosted::Execution::Rayon::Map(&Empty, |Each| Each * 3).is_empty(),
+		"an empty map is empty"
+	);
+
+	for Workers in [1usize, 2, 4, 8] {
+		let Pool = Hosted::Execution::Rayon::Build(
+			Workers,
+
+			Hosted::Execution::Topology::RAYON_STACK_BYTES,
+		)
+		.expect("build bounded pool");
+
+		let Mapped = Hosted::Execution::Rayon::Install(Some(&Pool), || {
+			Hosted::Execution::Rayon::Map(&Items, |Each| Each * 3 + 1)
+		});
+
+		assert_eq!(
+			Mapped, Sequential,
+			"map on a {Workers}-worker pool equals the sequential pass"
+		);
+	}
+}
+
+#[test]
+fn Workload_Calibration_Estimate_Matches_Measured_Hook_And_Stays_Bounded() {
+	let All = [
+		Workload::Cargo,
+		Workload::Compiler,
+		Workload::Maintain,
+		Workload::Derivation,
+		Workload::Asset,
+	];
+
+	let Reference = Resources {
+		Parallelism:16,
+
+		Available_Memory_Bytes:Some(2 * 1024 * MIB),
+	};
+
+	for Workload in All {
+		let Estimate = Workload.Per_Worker_Bytes();
+
+		assert!(Estimate > 0, "{} estimate is positive", Workload.As_Str());
+
+		// The declared workload estimate and the calibration hook must agree
+		// for every workload and resource snapshot.
+		assert_eq!(
+			Resolve(Workload, Reference, None),
+			Resolve_Measured(Estimate, Reference, None),
+			"declared estimate equals the measured hook for {}",
+			Workload.As_Str()
+		);
+
+		for Parallelism in [0usize, 1, 3, 16, usize::MAX] {
+			for Memory in [
+				None,
+				Some(0u64),
+				Some(64 * MIB),
+				Some(2 * 1024 * MIB),
+				Some(1024 * 1024 * MIB),
+			] {
+				let Resources =
+					Resources { Parallelism, Available_Memory_Bytes:Memory };
+
+				for Override in
+					[None, Some(0u64), Some(1), Some(4), Some(999_999)]
+				{
+					let Resolved = Resolve(Workload, Resources, Override);
+
+					assert!(Resolved >= 1, "at least one worker");
+
+					let Ceiling = Parallelism.clamp(
+						1,
+						Hosted::Execution::Topology::MAX_WORKER_THREADS,
+					);
+
+					assert!(
+						Resolved <= Ceiling,
+						"resolve never exceeds clamped CPU parallelism"
+					);
+
+					if let Some(Value) = Override.filter(|Value| *Value > 0) {
+						let Clamped = usize::try_from(Value)
+							.unwrap_or(usize::MAX)
+							.clamp(1, Ceiling);
+
+						assert_eq!(
+							Resolved, Clamped,
+							"positive override is clamped to CPU parallelism"
+						);
+					}
+				}
+			}
+		}
 	}
 }

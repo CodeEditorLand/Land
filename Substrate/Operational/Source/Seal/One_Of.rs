@@ -21,6 +21,5 @@ pub fn Fn(
 
 	Allowed:&[&str],
 ) -> Result<(), String> {
-
 	Kernel::Identity::OneOf::Fn(Subject, ID, Field, Value, Allowed)
 }

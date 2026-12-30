@@ -6,31 +6,30 @@
 //!   `Table!` tuple type with explicit `'static` lifetimes so the generated
 //!   `const fn` return type is valid.
 //! - `Emit::Index_Template` MUST do the same for an empty table.
-//! - `Table_Header::Fn` MUST collapse embedded newlines so a long tuple
-//!   cannot escape the `//` header comment, and long-tuple empty tables
-//!   (`Hook`, `Freeze`) MUST render one-line header and tuple text.
+//! - `Table_Header::Fn` MUST collapse embedded newlines so a long tuple cannot
+//!   escape the `//` header comment, and long-tuple empty tables (`Hook`,
+//!   `Freeze`) MUST render one-line header and tuple text.
 
 #[test]
 fn Fn() {
-
 	let Rows = vec![LibraryStore::Contract::Proxy::Type {
-		ID: String::from("MainThreadCommands"),
+		ID:String::from("MainThreadCommands"),
 
-		Interface: String::from("MainThreadCommandsShape"),
+		Interface:String::from("MainThreadCommandsShape"),
 
-		Module: String::from("vs/workbench/api/common/extHostCommands"),
+		Module:String::from("vs/workbench/api/common/extHostCommands"),
 
-		Line: Some(1),
+		Line:Some(1),
 
-		SourceSHA256: None,
+		SourceSHA256:None,
 
-		Side: String::from("both"),
+		Side:String::from("both"),
 
-		Derivation: String::from("test"),
+		Derivation:String::from("test"),
 	}];
 
-	let Text = Emit::Proxy_Template(&Rows)
-		.expect("proxy table template must render");
+	let Text =
+		Emit::Proxy_Template(&Rows).expect("proxy table template must render");
 
 	assert!(
 		Text.contains(
@@ -52,13 +51,11 @@ fn Fn() {
 		Text.contains(
 			"Tuple = (&'static str, &'static str, &'static str, &'static str),"
 		),
-
 		"{Text}"
 	);
 
 	assert!(
 		!Text.contains("(&str"),
-
 		"elided lifetime leaked into the table template: {Text}"
 	);
 
@@ -75,7 +72,6 @@ fn Fn() {
 
 	assert!(
 		!Empty.contains("(&str"),
-
 		"elided lifetime leaked into the empty table template: {Empty}"
 	);
 
@@ -93,18 +89,14 @@ fn Fn() {
 
 #[test]
 fn Long_Tuple() {
-
 	let Header = Emit::Table_Header::Fn(
 		"Hooks",
-
 		"(&'static str, &'static str, &'static str, &'static str, &'static str,\n&'static str, u32)",
-
 		"Known",
 	);
 
 	assert!(
 		Header.lines().all(|Line| Line.starts_with("//")),
-
 		"newline escaped the header comment: {Header}"
 	);
 
@@ -121,9 +113,7 @@ fn Long_Tuple() {
 
 	assert_eq!(
 		Hooks.lines().take_while(|Line| Line.starts_with("//")).count(),
-
 		19,
-
 		"header lines must stay comments: {Hooks}"
 	);
 
@@ -145,7 +135,6 @@ fn Long_Tuple() {
 
 	assert!(
 		!Hooks.contains("str,\n&'static"),
-
 		"tuple wrapped in hook template: {Hooks}"
 	);
 
@@ -154,9 +143,7 @@ fn Long_Tuple() {
 
 	assert_eq!(
 		Freezes.lines().take_while(|Line| Line.starts_with("//")).count(),
-
 		19,
-
 		"header lines must stay comments: {Freezes}"
 	);
 

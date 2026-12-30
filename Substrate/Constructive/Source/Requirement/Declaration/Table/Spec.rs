@@ -8,7 +8,6 @@
 /// The build system's requirements, each gated by a real test or check.
 pub const Const:&[Spec] = &[
 	Spec {
-
 		Expected:"RUSTC_WRAPPER= bypasses a wedged sccache; a 0% CPU cargo \
 		          with sleeping wrappers is wedged",
 
@@ -20,9 +19,7 @@ pub const Const:&[Spec] = &[
 
 		Subject:"Build/cargo",
 	},
-
 	Spec {
-
 		Expected:"cargo:rerun-if-changed=../../Target/Knowledge.redb wherever \
 		          a macro reads the store",
 
@@ -34,9 +31,7 @@ pub const Const:&[Spec] = &[
 
 		Subject:"Build/build.rs",
 	},
-
 	Spec {
-
 		Expected:"writes go to Staging; Swap only on success; Recover \
 		          restores an interrupted swap",
 
@@ -48,9 +43,7 @@ pub const Const:&[Spec] = &[
 
 		Subject:"Element/Rest::Server",
 	},
-
 	Spec {
-
 		Expected:"every field of Configuration::Compiler::Struct is read by \
 		          Parse/Transform/Generate; no dead field (Strict, \
 		          TreeShaking removed); Effective declares the pinned \
@@ -65,9 +58,7 @@ pub const Const:&[Spec] = &[
 
 		Subject:"Element/Rest/Configuration",
 	},
-
 	Spec {
-
 		Expected:"--source-maps (compile, watch) and the SourceMaps env gate \
 		          set Compiler::Struct::SourceMap; Generate copies it; on \
 		          writes <file>.js.map + sourceMappingURL, off writes neither",
@@ -80,9 +71,7 @@ pub const Const:&[Spec] = &[
 
 		Subject:"Element/Rest/Configuration",
 	},
-
 	Spec {
-
 		Expected:"Hoist, Inject, Expose, Prerequisite, Style and NLS each \
 		          wired into Realize/Apply with a gate or retired; no \
 		          transform family left test-only by accident",
@@ -95,9 +84,7 @@ pub const Const:&[Spec] = &[
 
 		Subject:"Element/Rest/Realize",
 	},
-
 	Spec {
-
 		Expected:"Exclude::Families::Fn drives the compile exclusions and the \
 		          placed extension set; Server::Exclude is not a hand-spelled \
 		          const; Path/Content/Matches have a production caller",
@@ -110,9 +97,7 @@ pub const Const:&[Spec] = &[
 
 		Subject:"Element/Rest/Exclude",
 	},
-
 	Spec {
-
 		Expected:"Apply::Policy carries the selected Configure properties (or \
 		          an explicit Decision that none is selected); \
 		          Terminal::Default and EditContext::Flip reach the shipped \
@@ -126,9 +111,7 @@ pub const Const:&[Spec] = &[
 
 		Subject:"Element/Rest/Configure",
 	},
-
 	Spec {
-
 		Expected:"every Substitute::Contract::Registry provider module exists \
 		          in the compiled tree before contracts are enabled; \
 		          Contract::Witness reports presence per contract",
@@ -141,9 +124,7 @@ pub const Const:&[Spec] = &[
 
 		Subject:"Element/Rest/Substitute",
 	},
-
 	Spec {
-
 		Expected:"Rest facts scans Land's own Element source with \
 		          Land-specific kinds, or a Decision records that the VS Code \
 		          matcher covers the pinned source only",
@@ -156,9 +137,7 @@ pub const Const:&[Spec] = &[
 
 		Subject:"Element/Rest/Facts",
 	},
-
 	Spec {
-
 		Expected:"Bundle::Fn has a caller (a CLI verb or an Element) or is \
 		          retired; Single writes real maps through Compiler::Write, \
 		          Whole claims none",
@@ -171,9 +150,7 @@ pub const Const:&[Spec] = &[
 
 		Subject:"Element/Rest/Bundle",
 	},
-
 	Spec {
-
 		Expected:"the Rest option and transform changes are recorded as Store \
 		          Requirement/Check rows and projections before landing; no \
 		          direct product edit without a representation",
@@ -186,9 +163,7 @@ pub const Const:&[Spec] = &[
 
 		Subject:"Element/Rest/Configuration",
 	},
-
 	Spec {
-
 		Expected:"no JSON fact files; JSON only where the product itself \
 		          speaks it",
 
@@ -200,9 +175,7 @@ pub const Const:&[Spec] = &[
 
 		Subject:"Build/facts",
 	},
-
 	Spec {
-
 		Expected:"Metadata/<projection>; another projection survives a write",
 
 		Gate:"service_metadata_is_keyed_by_projection",
@@ -213,9 +186,7 @@ pub const Const:&[Spec] = &[
 
 		Subject:"Build/metadata",
 	},
-
 	Spec {
-
 		Expected:"build.rs reads Rail/Subscription read-only from \
 		          Knowledge.redb and emits Cfg_Flags_From; no Composition \
 		          crate, no env",
@@ -228,9 +199,7 @@ pub const Const:&[Spec] = &[
 
 		Subject:"Element/Mountain/Configuration/Build.rs",
 	},
-
 	Spec {
-
 		Expected:"commands registered from generated ROUTES (Store::Route); \
 		          capability-dependent routes absent when absent",
 
@@ -242,9 +211,7 @@ pub const Const:&[Spec] = &[
 
 		Subject:"Element/Mountain/Command",
 	},
-
 	Spec {
-
 		Expected:"VS Code command ids come from the generated Registry \
 		          (Knowledge.redb)",
 
@@ -256,9 +223,7 @@ pub const Const:&[Spec] = &[
 
 		Subject:"Element/Mountain/Command",
 	},
-
 	Spec {
-
 		Expected:"Substrate/* depends on no Element; an Element depends on \
 		          Substrate/* only",
 
@@ -270,9 +235,7 @@ pub const Const:&[Spec] = &[
 
 		Subject:"Build/workspace",
 	},
-
 	Spec {
-
 		Expected:"no Python, no .mjs helpers; a helper is a Rust verb or macro",
 
 		Gate:"cargo test -p Build",

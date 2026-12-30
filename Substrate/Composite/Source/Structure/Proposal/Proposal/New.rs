@@ -1,7 +1,6 @@
 //! # Composite::Structure::Proposal::Proposal::New: Proposal::New
 
 impl Proposal {
-
 	/// Build and check one proposal, sorting every collection by its key.
 	pub fn New(
 		ID:&str,
@@ -57,7 +56,6 @@ impl Proposal {
 }
 
 use super::Struct as Proposal;
-
 use crate::{
 	Foundation::Seal::{Digest::Type as Digest, Digest_Of::Fn as Digest_Of},
 	Structure::Atlas::Node::Struct as Node,

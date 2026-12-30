@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("read");
 
 	let DB = Open::Access::Write::Fn(&At).expect("create store");
@@ -34,7 +33,6 @@ fn Fn() {
 			.expect("get row")
 			.expect("row exists")
 			.value(),
-
 		b"{}"
 	);
 
@@ -42,7 +40,6 @@ fn Fn() {
 }
 
 use redb::{ReadableDatabase, ReadableTable};
-
 use Tabular::Storage::{Open, Table};
 
 use crate::Support::Scratch::Fn as Scratch;

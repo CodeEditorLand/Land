@@ -4,10 +4,8 @@
 
 #[test]
 fn LoopFieldUnusedBaseInlined() {
-
 	AssertEliminates(
 		"fn f() { let X = A.b; for item in &collection { process(item, X); } }",
-
 		"fn f() { for item in &collection { process(item, A.b); } }",
 	);
 }

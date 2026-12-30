@@ -2,10 +2,8 @@
 
 #[test]
 fn Fn() {
-
 	assert_eliminates(
 		"fn f() { let Opts = MyOpts { a: 1, b: 2 }; call(Opts); }",
-
 		"fn f() { call(MyOpts { a: 1, b: 2 }); }",
 	);
 }

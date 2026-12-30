@@ -2,7 +2,6 @@
 
 /// Close the session with one root span covering the whole Console run.
 pub fn Fn() {
-
 	if !Enabled() {
 		return;
 	}

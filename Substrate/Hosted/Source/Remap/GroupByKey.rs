@@ -23,22 +23,16 @@ pub fn Fn<R, V, C>(
 
 	Policy:CollisionPolicy<C>,
 ) -> Result<
-	BTreeMap<R::DestinationKey, V>,
-
+	BBTreeMap<R::DestinationKey, V>,
 	RemapError<R::SourceKey, R::DestinationKey>,
-
 >
 where
 	R: RemapDescriptor,
-
 	R::DestinationKey: Ord,
-
 	R::SourceKey: Ord,
-
 	C: Combine<Value = V>, {
-
 	if matches!(&Policy, CollisionPolicy::LastWinsSequential) {
-		let mut Out:BTreeMap<R::DestinationKey, V> = BTreeMap::new();
+		let mut Out:BBTreeMap<R::DestinationKey, V> = BBTreeMap::new();
 
 		for Entry in Entries {
 			let Destination =
@@ -54,7 +48,7 @@ where
 
 	match Policy {
 		CollisionPolicy::Reject => {
-			let mut Out:BTreeMap<R::DestinationKey, V> = BTreeMap::new();
+			let mut Out:BBTreeMap<R::DestinationKey, V> = BBTreeMap::new();
 
 			for Group in Groups {
 				let Grouped { Destination, Items } = Group;
@@ -66,9 +60,7 @@ where
 
 					return Err(RemapError::Collision(Collision::New(
 						Destination,
-
 						First,
-
 						Second,
 					)));
 				}
@@ -95,7 +87,7 @@ where
 	}
 }
 
-use std::collections::BTreeMap;
+use bbtree::unsync::BBTreeMap;
 
 use super::{
 	Collision::Collision,

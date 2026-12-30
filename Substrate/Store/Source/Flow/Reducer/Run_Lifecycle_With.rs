@@ -12,7 +12,6 @@ pub fn Fn(
 
 	Connection:&str,
 ) -> Result<Vec<(String, String)>, String> {
-
 	let Rows = With_Lifecycle::Fn(Store, Which)?;
 
 	if Rows.is_empty() {
@@ -27,7 +26,6 @@ pub fn Fn(
 				Operational::Context::For_Lifecycle::Fn(
 					Which, Owner, Connection,
 				),
-
 				|| Run(Store, &Each.ID),
 			)?;
 

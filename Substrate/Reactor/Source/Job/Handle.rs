@@ -35,18 +35,14 @@ use super::{
 	JobError_Impl::JobError,
 	Snapshot_Impl::Snapshot,
 };
-
 use crate::{Actor::ReactorHandle, Latest, RequestKey};
 
 /// Cheap cloneable handle to one running job broker.
 pub struct Handle<K, T, E>
 where
 	K: Send + Sync + 'static,
-
 	T: Send + 'static,
-
 	E: Send + Sync + 'static, {
-
 	/// Shared actor handle and view.
 	inner:Arc<HandleInner<K, T, E>>,
 }
@@ -55,11 +51,8 @@ where
 struct HandleInner<K, T, E>
 where
 	K: Send + Sync + 'static,
-
 	T: Send + 'static,
-
 	E: Send + Sync + 'static, {
-
 	/// Bounded command mailbox of the session actor.
 	actor:ReactorHandle<Command<K, T, E>>,
 
@@ -70,26 +63,18 @@ where
 impl<K, T, E> Clone for Handle<K, T, E>
 where
 	K: Send + Sync + 'static,
-
 	T: Send + 'static,
-
 	E: Send + Sync + 'static,
-
 {
-
 	fn clone(&self) -> Self { Self { inner:self.inner.clone() } }
 }
 
 impl<K, T, E> std::fmt::Debug for Handle<K, T, E>
 where
 	K: Send + Sync + 'static,
-
 	T: Send + 'static,
-
 	E: Send + Sync + 'static,
-
 {
-
 	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter
 			.debug_struct("Job::Handle")
@@ -101,13 +86,9 @@ where
 impl<K, T, E> Drop for HandleInner<K, T, E>
 where
 	K: Send + Sync + 'static,
-
 	T: Send + 'static,
-
 	E: Send + Sync + 'static,
-
 {
-
 	fn drop(&mut self) {
 		if self.actor.is_closed() || self.view.borrow().closed {
 			return;
@@ -134,13 +115,9 @@ where
 impl<K, T, E> Handle<K, T, E>
 where
 	K: Send + Sync + 'static,
-
 	T: Send + 'static,
-
 	E: Send + Sync + 'static,
-
 {
-
 	/// Subscribe to every published snapshot (latest value wins).
 	pub fn subscribe(&self) -> watch::Receiver<Arc<Snapshot<K, E>>> {
 		self.inner.view.subscribe()
@@ -154,14 +131,10 @@ where
 
 impl<K, T, E> Handle<K, T, E>
 where
-	K: Clone + Eq + std::hash::Hash + Send + Sync + 'static,
-
+	K: Clone + Ord + Send + Sync + 'static,
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + Sync + 'static,
-
 {
-
 	/// Build a handle over an actor and its published view.
 	pub(super) fn new(
 		actor:ReactorHandle<Command<K, T, E>>,
@@ -180,7 +153,6 @@ where
 	pub async fn submit<F, Fut>(&self, key:K, job:F) -> Result<T, JobError<E>>
 	where
 		F: FnOnce(CancelToken) -> Fut + Send + 'static,
-
 		Fut: Future<Output = Result<T, E>> + Send + 'static, {
 		let factory:JobFactory<T, E> =
 			Box::new(move |token:CancelToken| -> JobFuture<T, E> {

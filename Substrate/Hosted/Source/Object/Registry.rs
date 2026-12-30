@@ -28,10 +28,9 @@
 //! - In-memory only; payload values are cloned on reads (`Get`/`Entries`).
 //! - The registry does not expire entries; owners dispose or clear them.
 
-use std::{
-	collections::{BTreeMap, BTreeSet},
-	sync::{Mutex, MutexGuard},
-};
+use std::sync::{Mutex, MutexGuard};
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
 
 use super::{
 	Dom::{Audit as Dom_Audit, Handle_Is_Valid},
@@ -43,12 +42,11 @@ use super::{
 
 /// Entries, DOM associations, sequence and counters protected by one mutex.
 struct State<Value> {
-
 	/// Owned objects in ascending key order.
-	Entries:BTreeMap<Key, Entry<Value>>,
+	Entries:BBTreeMap<Key, Entry<Value>>,
 
 	/// DOM handle to owning key.
-	Dom:BTreeMap<String, Key>,
+	Dom:BBTreeMap<String, Key>,
 
 	/// Last issued registration instance sequence.
 	Next_Sequence:u64,
@@ -59,20 +57,18 @@ struct State<Value> {
 
 /// One ordered, thread-safe per-object ownership ledger.
 pub struct Registry<Value = ()> {
-
 	/// Ledger state under one lock.
 	State:Mutex<State<Value>>,
 }
 
 impl<Value> Registry<Value> {
-
 	/// Creates an empty ledger.
 	pub const fn New() -> Self {
 		Self {
 			State:Mutex::new(State {
-				Entries:BTreeMap::new(),
+				Entries:BBTreeMap::new(),
 
-				Dom:BTreeMap::new(),
+				Dom:BBTreeMap::new(),
 
 				Next_Sequence:0,
 
@@ -173,7 +169,6 @@ impl<Value> Registry<Value> {
 
 		State.Entries.insert(
 			Key.clone(),
-
 			Entry {
 				Key:Key.clone(),
 
@@ -250,7 +245,6 @@ impl<Value> Registry<Value> {
 
 		State.Entries.insert(
 			Key.clone(),
-
 			Entry {
 				Key:Key.clone(),
 
@@ -665,9 +659,9 @@ impl<Value> Registry<Value> {
 
 		let State = &mut *Guard;
 
-		let Registered:BTreeSet<String> = State.Dom.keys().cloned().collect();
+		let Registered:BBTreeSet<String> = State.Dom.keys().cloned().collect();
 
-		let mut Seen:BTreeMap<String, usize> = BTreeMap::new();
+		let mut Seen:BBTreeMap<String, usize> = BBTreeMap::new();
 
 		for Handle in Observed {
 			*Seen.entry(Handle.clone()).or_insert(0) += 1;
@@ -698,6 +692,5 @@ impl<Value> Registry<Value> {
 }
 
 impl<Value> Default for Registry<Value> {
-
 	fn default() -> Self { Self::New() }
 }

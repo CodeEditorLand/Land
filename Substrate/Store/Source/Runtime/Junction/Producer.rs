@@ -6,7 +6,6 @@
 /// the junction. A producer realizes the bytes at the address it will publish
 /// and calls `Publish`; it cannot fabricate the record.
 pub trait Trait {
-
 	fn Produce(&self, Need:Need<'_>, Store:&Path) -> Result<(), String>;
 }
 

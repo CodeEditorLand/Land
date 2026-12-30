@@ -7,7 +7,6 @@ pub mod ImplPartialEq;
 /// One TypeScript value a generator composes.
 #[derive(Debug, Clone)]
 pub enum Enum {
-
 	/// A string literal.
 	String(String),
 
@@ -73,7 +72,5 @@ pub enum Enum {
 	/// A multi-line array whose entries are inline values, comma-terminated.
 	Array_Inline(Vec<Enum>),
 }
-
-use std::collections::BTreeSet;
 
 use crate::TypeScript::Model::Type::Enum as Type;

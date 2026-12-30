@@ -10,7 +10,6 @@
 
 #[test]
 fn Fn() {
-
 	let Outer = Named("outer", 3);
 
 	let Inner = Named("inner", 4);

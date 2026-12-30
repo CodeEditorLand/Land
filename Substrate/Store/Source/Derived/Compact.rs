@@ -1,35 +1,71 @@
-//! # LibraryStore::Derived::Compact: compact the store file and reclaim free pages
+//! # LibraryStore::Derived::Compact: schedule redb compaction by reclaimable free pages
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>) -> Result<bool, String>` MUST refuse an absent store, open it
-//!   through the single-writer `Tabular::Storage::Open::Access::Write` owner
-//!   and call redb `Database::compact(CompactionMode::Balanced)`; the boolean
-//!   is whether redb performed a compaction.
-//! - Compaction MUST NOT change any row, metadata row or table content; it only
-//!   moves and packs pages and truncates free space.
+//! - `Measure::Fn` measures one database's file length and redb page usage
+//!   read-only; `Usage::Struct` derives estimated reclaimable free bytes,
+//!   free-page ratio and write amplification in basis points.
+//! - `Evaluate::Fn(<Store>, <Policy>)` is the read-only scheduler decision:
+//!   `Compact` only when reclaimable bytes, free-page ratio and write
+//!   amplification all pass the policy; every other `Reason` names why freed
+//!   pages stay in-file for redb reuse or why a no-op result is not repeated.
+//! - `Schedule::Fn(<Store>, <Label>, <Policy>)` evaluates and, only for an
+//!   eligible database, opens the single-writer handle through
+//!   `Tabular::Storage::Open::Access::Write` and calls redb
+//!   `Database::compact(CompactionMode::Balanced)`; an absent database is
+//!   `Ok(Reason::Absent)` and creates nothing; a failed compaction is `Err`.
+//! - `Fn(<Store>) -> Result<bool, String>` is the default-policy entry: it
+//!   refuses an absent store, schedules with label `store` and returns whether
+//!   compaction made progress (`false` when skipped or no progress was made).
+//! - `Metrics::Snapshot()` and `Metrics::Last(<Store>)` expose process-local
+//!   scheduler counters and the last verdict per database, mirrored into
+//!   `Hosted::Cache::Metrics::Shared()`; `Outcome::Line()` is the tab-free
+//!   why-compacted observability line.
 //!
 //! ## Limits
 //!
-//! - Balanced mode only; a caller needing maximum packing can add a mode
-//!   parameter when a measured need exists.
-//! - Requires no live transaction; redb refuses compaction while one is open.
+//! - redb 5.0.1 exposes database-wide stats and database-wide compaction only;
+//!   the scheduler granularity is one redb database (a store or a shard
+//!   database), never one table inside a shared file.
+//! - Balanced compaction only (relocates pages and truncates trailing free
+//!   space); table packing (`CompactionMode::Maximum`) stays out of scope to
+//!   preserve task-394/396/401 semantics.
+//! - Reclaimable bytes are an estimate from allocated pages and file length;
+//!   reclaimed bytes are measured from the file length before and after.
+//! - redb's `DatabaseStats` walks every table's btree, so each evaluation pays
+//!   one read-only stats pass; below-threshold and no-op databases never open
+//!   the writer or call compaction.
+//! - The metrics registry is process-local and keyed by the path as given; it
+//!   is observability state, never durable store content.
 
-/// Compact the store file, reclaiming free pages.
+pub mod Decision;
+
+pub mod Evaluate;
+
+pub mod Measure;
+
+pub mod Metrics;
+
+pub mod Outcome;
+
+pub mod Policy;
+
+pub mod Schedule;
+
+pub mod Usage;
+
+/// Compact the store file under the default scheduler policy.
 pub fn Fn(Store:&Path) -> Result<bool, String> {
-
 	if !Store.is_file() {
 		return Err(format!(
 			"store absent: `{}` - nothing to compact",
-
 			Store.display()
 		));
 	}
 
-	let mut DB = Tabular::Storage::Open::Access::Write::Fn(Store)?;
+	let Outcome = Schedule::Fn(Store, "store", &Policy::Default())?;
 
-	DB.compact(redb::CompactionMode::Balanced)
-		.map_err(|Problem| format!("compact store: {Problem}"))
+	Ok(Outcome.Compacted)
 }
 
 use std::path::Path;

@@ -13,7 +13,6 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	Validate:Option<crate::Stage::TypeScript::Validator::Type>,
 ) -> crate::Contract::Result::Type<(Option<String>, usize)> {
-
 	let mut Working = Source.to_string();
 
 	let mut Inlined = 0usize;

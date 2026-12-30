@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Table = Compile_Source(
 		r#"
 		atom Get(Key) = quote { #Input.get(#Key) };
@@ -22,7 +21,6 @@ fn Fn() {
 				.Expand(&Pieces("Read(Value, \"k\",)"))
 				.expect("trailing comma expands")
 		),
-
 		"(Value).get(\"k\")"
 	);
 
@@ -32,7 +30,6 @@ fn Fn() {
 				.Expand(&Pieces("Value |> Get(\"k\")"))
 				.expect("bar pipe expands")
 		),
-
 		Render::Text::Fn(&Call)
 	);
 
@@ -42,7 +39,6 @@ fn Fn() {
 				.Expand(&Pieces("Value |> Read(\"k\")"))
 				.expect("shape step expands")
 		),
-
 		Render::Text::Fn(&Call)
 	);
 
@@ -52,7 +48,6 @@ fn Fn() {
 				.Expand(&Pieces("Value Then Read(\"k\")"))
 				.expect("then pipe expands")
 		),
-
 		Render::Text::Fn(&Call)
 	);
 
@@ -61,13 +56,11 @@ fn Fn() {
 			&Expand::Fn::Fn(&Table, &Pieces("Read(Value, \"k\")"))
 				.expect("direct expand")
 		),
-
 		Render::Text::Fn(&Call)
 	);
 }
 
 use proc_macro2::TokenStream;
-
 use Lexical::{
 	Lexeme::Render,
 	Pipeline::{Compile, Expand, Table},

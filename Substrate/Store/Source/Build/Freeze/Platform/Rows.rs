@@ -16,7 +16,9 @@
 //! - The process environment overrides the store's `Env` rows for the target
 //!   keys, because a profile build sets them only in its process.
 
-use std::{collections::BTreeMap, path::Path};
+use std::path::Path;
+
+use bbtree::unsync::BBTreeMap;
 
 /// The pinned VS Code platform module, relative to the Land root.
 pub const SourcePath:&str =
@@ -25,31 +27,18 @@ pub const SourcePath:&str =
 /// The target keys the process environment may override.
 const Target_Keys:&[&str] = &[
 	"PlatformOS",
-
 	"TargetOS",
-
 	"CARGO_CFG_TARGET_OS",
-
 	"PlatformHost",
-
 	"Variant",
-
 	"LandPreset",
-
 	"Product",
-
 	"Electron",
-
 	"Browser",
-
 	"PlatformMobile",
-
 	"PlatformIOS",
-
 	"PlatformChromeOS",
-
 	"PlatformLinuxSnap",
-
 	"PlatformCI",
 ];
 
@@ -66,8 +55,7 @@ pub fn Fn(
 
 	Envs:&[crate::Runtime::Env::Type],
 ) -> Result<Vec<Type>, String> {
-
-	let mut Env:BTreeMap<String, String> = Envs
+	let mut Env:BBTreeMap<String, String> = Envs
 		.iter()
 		.map(|Each| (Each.Key.clone(), Each.Value.clone()))
 		.collect();
@@ -99,7 +87,6 @@ pub fn Fn(
 
 				ID:format!(
 					"{Variant}/Platform/vs/base/common/platform/{}",
-
 					Flag.Key
 				),
 

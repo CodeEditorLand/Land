@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root = Scratch("refuse");
 
 	let Store = Root.join("Substrate").join("Store").join("Knowledge.redb");
@@ -14,13 +13,11 @@ fn Fn() {
 	assert!(
 		Address::Resolve::Fn(
 			&Store,
-
 			&Root
 				.parent()
 				.unwrap()
 				.join(format!(
 					"TabularAddress-Outside-{}.rs",
-
 					std::process::id()
 				))
 				.display()

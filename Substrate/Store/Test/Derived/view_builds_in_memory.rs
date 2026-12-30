@@ -1,8 +1,7 @@
-//! # LibraryStore::Test::Derived::view_builds_in_memory: pure BTreeMap extraction from typed rows
+//! # LibraryStore::Test::Derived::view_builds_in_memory: pure BBTreeMap extraction from typed rows
 
 #[test]
 fn Fn() {
-
 	let Rows = vec![
 		Row::Type {
 			Kind:Kind::Enum::ConfigurationModel,
@@ -15,13 +14,11 @@ fn Fn() {
 
 					Value:Value::Enum::Text(String::from("number")),
 				},
-
 				Column::Type {
 					Name:String::from("Scope"),
 
 					Value:Value::Enum::TextList(vec![
 						String::from("user"),
-
 						String::from("workspace"),
 					]),
 				},
@@ -31,7 +28,6 @@ fn Fn() {
 
 			Source_Digest:String::new(),
 		},
-
 		Row::Type {
 			Kind:Kind::Enum::ConfigurationModel,
 
@@ -64,14 +60,12 @@ fn Fn() {
 			.iter()
 			.map(|Row| Row.Key.as_str())
 			.collect::<Vec<_>>(),
-
 		vec!["editor.fontSize", "editor.tabSize"]
 	);
 
 	assert_eq!(
 		View.Get(Kind::Enum::ConfigurationModel, "editor.tabSize")
 			.map(|Row| Row.Key.as_str()),
-
 		Some("editor.tabSize")
 	);
 

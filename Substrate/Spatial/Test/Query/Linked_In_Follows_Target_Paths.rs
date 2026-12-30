@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Module = Cell_Of_Path(&["src/statusbar.ts"]).expect("module cell");
 
 	let Declaration = Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
@@ -16,31 +15,20 @@ fn Fn() {
 
 	let Targets = vec![
 		Row("module", &Module_Key),
-
 		Row("declaration", &Declaration_Key),
-
 		Row("deep", &format!("{Module_Key}>{Declaration_Key}")),
-
 		Row("other", &Key(Other)),
-
 		Row("bad", "zz"),
-
 		Row("empty", ""),
 	];
 
 	let Links = vec![
 		Link("module"),
-
 		Link("declaration"),
-
 		Link("deep"),
-
 		Link("other"),
-
 		Link("bad"),
-
 		Link("empty"),
-
 		Link("missing"),
 	];
 
@@ -50,7 +38,6 @@ fn Fn() {
 
 	assert_eq!(
 		All.iter().map(|Each| Each.Target.as_str()).collect::<Vec<_>>(),
-
 		vec!["module", "declaration", "deep"]
 	);
 
@@ -59,7 +46,6 @@ fn Fn() {
 			.iter()
 			.map(|Each| Each.Target.as_str())
 			.collect::<Vec<_>>(),
-
 		vec!["declaration", "deep"]
 	);
 

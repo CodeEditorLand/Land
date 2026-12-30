@@ -21,7 +21,6 @@ pub fn Fn(
 
 	Record:&super::Record::Envelope,
 ) -> Result<bool, String> {
-
 	let Session = super::Session::Open(Configuration)?;
 
 	let Changed = Session.Write(Record)?;

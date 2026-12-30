@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let A = Count;
 
 	let C = Arity;

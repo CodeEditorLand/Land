@@ -3,7 +3,6 @@
 /// Counts of surfaces by best resolved fidelity.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct PlanReport {
-
 	/// Surfaces evaluated.
 	pub total:usize,
 
@@ -27,7 +26,6 @@ pub struct PlanReport {
 }
 
 impl PlanReport {
-
 	/// Surfaces covered by an exact or equivalent route.
 	pub const fn parity(&self) -> usize { self.exact + self.equivalent }
 

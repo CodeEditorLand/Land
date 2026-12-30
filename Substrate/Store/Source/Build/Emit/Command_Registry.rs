@@ -4,7 +4,6 @@
 /// `ID::*`, with `ALL` and the `ID::*` constants decoded from one shared id
 /// pool and side/row index columns.
 pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
-
 	let mut IDs:Vec<(String, String)> = Rows
 		.iter()
 		.filter(|Each| !Each.ID.is_empty())
@@ -76,7 +75,6 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 			.next()
 			.map(|Each| Each.is_ascii_digit())
 			.unwrap_or(true)
-
 		{
 			format!("_{Name}")
 		} else {
@@ -170,7 +168,9 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 
 	Out.push_str(&format!("const fn Build_All() -> [(&'static str, &'static str); {Count}] {{\n\tlet mut Rows:[(&'static str, &'static str); {Count}] = [(\"\", \"\"); {Count}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {Count} {{\n\t\tRows[Index] = (Text(STRINGS, ID_INDEX, Index), SIDES[SIDE_INDEX[Index] as usize]);\n\n\t\tIndex += 1;\n\t}}\n\n\tRows\n}}\n\n"));
 
-	Out.push_str("pub const ALL:&[(&'static str, &'static str)] = &Build_All();\n\n");
+	Out.push_str(
+		"pub const ALL:&[(&'static str, &'static str)] = &Build_All();\n\n",
+	);
 
 	Out.push_str("/// Returns `true` when any row's first field equals `ID`.\npub fn Known(ID:&str) -> bool {\n\tALL.iter().any(|(Each, _)| *Each == ID)\n}\n\n");
 

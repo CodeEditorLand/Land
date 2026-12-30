@@ -1,7 +1,6 @@
 //! # Graph::Structure::Fold_Error::Text: Fold_Error::Text
 
 impl Fold_Error {
-
 	/// One-line description of the fold failure.
 	pub fn Text(&self) -> String {
 		match self {

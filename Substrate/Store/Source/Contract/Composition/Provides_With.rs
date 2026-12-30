@@ -9,7 +9,6 @@ pub fn Fn(
 
 	ID:&str,
 ) -> bool {
-
 	if Provides::Fn(Composition, ID) {
 		return true;
 	}

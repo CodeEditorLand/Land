@@ -2,7 +2,6 @@
 
 /// Every `L!` block in one source file, compiled in source order.
 pub fn Fn(Source:&str) -> Result<Vec<Table>, String> {
-
 	let Stream =
 		Source.parse::<Stream>().map_err(|Why| format!("lex error: {Why}"))?;
 

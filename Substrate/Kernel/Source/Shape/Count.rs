@@ -9,7 +9,6 @@
 //! - Arity only.
 
 impl Enum {
-
 	/// How many items the shape describes.
 	pub fn Count(self) -> usize {
 		match self {

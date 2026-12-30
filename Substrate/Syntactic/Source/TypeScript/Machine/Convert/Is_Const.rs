@@ -2,11 +2,9 @@
 
 /// Whether one parsed type is the `const` assertion type.
 pub(in crate::TypeScript::Machine) fn Fn(Type:&TSType<'_>) -> bool {
-
 	match Type {
 		TSType::TSTypeReference(Ref) => {
 			Ref.type_arguments.is_none()
-
 				&& matches!(
 					&Ref.type_name,
 
@@ -19,10 +17,9 @@ pub(in crate::TypeScript::Machine) fn Fn(Type:&TSType<'_>) -> bool {
 	}
 }
 
-use std::{collections::BTreeSet, path::Path};
+use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -48,7 +45,5 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};

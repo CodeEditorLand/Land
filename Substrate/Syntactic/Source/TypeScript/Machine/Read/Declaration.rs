@@ -8,7 +8,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 	Source:&str,
 ) {
-
 	match One {
 		OxcDeclaration::VariableDeclaration(Decl) => {
 			Variables(Decl, Model, Source);
@@ -17,11 +16,8 @@ pub(in crate::TypeScript::Machine) fn Fn(
 		OxcDeclaration::TSInterfaceDeclaration(Decl) => {
 			Push(
 				Model,
-
 				&Decl.id.name.to_string(),
-
 				Model::Declare::Kind::Enum::Interface,
-
 				None,
 			);
 		},
@@ -29,11 +25,8 @@ pub(in crate::TypeScript::Machine) fn Fn(
 		OxcDeclaration::TSTypeAliasDeclaration(Decl) => {
 			Push(
 				Model,
-
 				&Decl.id.name.to_string(),
-
 				Model::Declare::Kind::Enum::TypeAlias,
-
 				None,
 			);
 		},
@@ -41,11 +34,8 @@ pub(in crate::TypeScript::Machine) fn Fn(
 		OxcDeclaration::TSEnumDeclaration(Decl) => {
 			Push(
 				Model,
-
 				&Decl.id.name.to_string(),
-
 				Model::Declare::Kind::Enum::Enum,
-
 				None,
 			);
 		},
@@ -54,11 +44,8 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			if let Some(ID) = &Decl.id {
 				Push(
 					Model,
-
 					&ID.name.to_string(),
-
 					Model::Declare::Kind::Enum::Other,
-
 					None,
 				);
 			}
@@ -68,11 +55,8 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			if let Some(ID) = &Decl.id {
 				Push(
 					Model,
-
 					&ID.name.to_string(),
-
 					Model::Declare::Kind::Enum::Other,
-
 					None,
 				);
 			}
@@ -82,10 +66,9 @@ pub(in crate::TypeScript::Machine) fn Fn(
 	}
 }
 
-use std::{collections::BTreeSet, path::Path};
+use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -111,9 +94,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

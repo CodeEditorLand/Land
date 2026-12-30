@@ -246,7 +246,7 @@ pub fn Draft(
 
 		Policy:Generator.Policy.clone(),
 
-		Metadata:BTreeMap::new(),
+		Metadata:BBTreeMap::new(),
 	}
 }
 
@@ -432,7 +432,9 @@ mod Test {
 	}
 }
 
-use std::{collections::BTreeMap, path::Path};
+use std::path::Path;
+
+use bbtree::unsync::BBTreeMap;
 
 use crate::{
 	Certificate::{Canonical_JSON, DigestRow, Invariant, Stage},

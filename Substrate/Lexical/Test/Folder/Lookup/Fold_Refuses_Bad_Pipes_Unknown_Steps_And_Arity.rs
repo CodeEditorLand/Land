@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Parsed = Parse(
 		r#"
 		atom Key(Key) = quote { #Input.get(#Key) };
@@ -46,7 +45,6 @@ fn Fn() {
 
 	assert!(
 		Wrong_Atom.contains("atom `Key` expects 1 arguments, got 2"),
-
 		"{Wrong_Atom}"
 	);
 
@@ -56,7 +54,6 @@ fn Fn() {
 		Wrong_Shape.contains(
 			"shape `Inner` expects 1 arguments after the input, got 2"
 		),
-
 		"{Wrong_Shape}"
 	);
 
@@ -66,7 +63,6 @@ fn Fn() {
 }
 
 use proc_macro2::{Span, TokenStream};
-
 use Lexical::{
 	Declare::{
 		Block as Block_Module,

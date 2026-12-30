@@ -27,7 +27,7 @@
 //! ## Limits
 //!
 //! - In-memory only; never persisted across process restarts.
-//! - Keys are ordered (`Ord`) in a `BTreeMap`, not hashed; iteration order is
+//! - Keys are ordered (`Ord`) in a `BBTreeMap`, not hashed; iteration order is
 //!   deterministic (ascending key order).
 //! - The generation wraps at `u64::MAX`; a process performing 2^64 clears is
 //!   not modelled.
@@ -41,7 +41,6 @@
 /// Result of an operation whose generation no longer matches the scope.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Stale_Generation {
-
 	/// Generation the caller carried.
 	pub Supplied:u64,
 
@@ -51,9 +50,8 @@ pub struct Stale_Generation {
 
 /// Entries and generation protected by one mutex.
 struct State<Key, Value> {
-
 	/// Current session entries in ascending key order.
-	Entries:BTreeMap<Key, Value>,
+	Entries:BBTreeMap<Key, Value>,
 
 	/// Current session fence; advanced by every `Clear`.
 	Generation:u64,
@@ -61,13 +59,11 @@ struct State<Key, Value> {
 
 /// Thread-safe generation-fenced map, or set when `Value = ()`.
 pub struct SessionScope<Key, Value = ()> {
-
 	/// Entries and generation under one lock.
 	State:Mutex<State<Key, Value>>,
 }
 
 impl<Key, Value> SessionScope<Key, Value> {
-
 	/// Locks the scope, recovering a poisoned guard.
 	fn Lock(&self) -> MutexGuard<'_, State<Key, Value>> {
 		self.State.lock().unwrap_or_else(crate::Poison::Recover::Fn)
@@ -77,13 +73,11 @@ impl<Key, Value> SessionScope<Key, Value> {
 impl<Key, Value> SessionScope<Key, Value>
 where
 	Key: Ord,
-
 {
-
 	/// Creates an empty scope at generation `0`.
 	pub const fn New() -> Self {
 		Self {
-			State:Mutex::new(State { Entries:BTreeMap::new(), Generation:0 }),
+			State:Mutex::new(State { Entries:BBTreeMap::new(), Generation:0 }),
 		}
 	}
 
@@ -251,7 +245,6 @@ where
 	pub fn Entries(&self) -> Vec<(Key, Value)>
 	where
 		Key: Clone,
-
 		Value: Clone, {
 		self.Lock()
 			.Entries
@@ -264,9 +257,7 @@ where
 impl<Key> SessionScope<Key, ()>
 where
 	Key: Ord,
-
 {
-
 	/// Inserts `Key` as a set member. Returns `true` when it was newly added.
 	pub fn Add(&self, Key:Key) -> bool {
 		self.Lock().Entries.insert(Key, ()).is_none()
@@ -297,9 +288,7 @@ where
 impl<Key, Value> Default for SessionScope<Key, Value>
 where
 	Key: Ord,
-
 {
-
 	fn default() -> Self { Self::New() }
 }
 
@@ -307,7 +296,6 @@ where
 #[path = "SessionScope/Test.rs"]
 mod Test;
 
-use std::{
-	collections::BTreeMap,
-	sync::{Mutex, MutexGuard},
-};
+use std::sync::{Mutex, MutexGuard};
+
+use bbtree::unsync::BBTreeMap;

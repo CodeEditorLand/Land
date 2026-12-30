@@ -21,24 +21,15 @@
 
 #[test]
 fn Version_Parse_Reads_Every_Tool_Stamp() {
-
 	for (Text, Expected) in [
 		("v24.22.3", "24.22.3"),
-
 		("cargo 1.90.0 (hash)", "1.90.0"),
-
 		("rustc 1.90.0-nightly (hash)", "1.90.0-nightly"),
-
 		("rustdoc 1.90.0-nightly (hash)", "1.90.0-nightly"),
-
 		("pnpm 12.30.1", "12.30.1"),
-
 		("protoc 3.21.12", "3.21.12"),
-
 		("tauri-cli 2.13.1", "2.13.1"),
-
 		("LLVM version 18.1.8", "18.1.8"),
-
 		("clang version 18.1.8", "18.1.8"),
 	] {
 		let Parsed = Version::Parse(Text).expect(Text);
@@ -51,7 +42,6 @@ fn Version_Parse_Reads_Every_Tool_Stamp() {
 
 #[test]
 fn Requirement_Matches_Exact_Minimum_Channel_And_Any() {
-
 	assert!(Requirement::Exact("24.22.3").Satisfies("24.22.3"));
 
 	assert!(Requirement::Exact("24.22.3").Satisfies("v24.22.3"));
@@ -71,7 +61,6 @@ fn Requirement_Matches_Exact_Minimum_Channel_And_Any() {
 
 #[test]
 fn Table_Has_One_Row_Per_Tool_And_Registered_Overrides() {
-
 	assert_eq!(Table::Rows().len(), Tool::ALL.len());
 
 	for Each in Tool::ALL {
@@ -84,7 +73,6 @@ fn Table_Has_One_Row_Per_Tool_And_Registered_Overrides() {
 		for Name in Row.Overrides.iter().chain(Row.Version_Overrides.iter()) {
 			assert!(
 				Hosted::Environment::Registry::Find(*Name).is_some(),
-
 				"missing environment registry row {Name}"
 			);
 		}
@@ -92,25 +80,15 @@ fn Table_Has_One_Row_Per_Tool_And_Registered_Overrides() {
 
 	for Text in [
 		"cargo",
-
 		"rustc",
-
 		"rustdoc",
-
 		"node",
-
 		"npm",
-
 		"pnpm",
-
 		"linker",
-
 		"protoc",
-
 		"tauri-cli",
-
 		"msvc",
-
 		"llvm",
 	] {
 		let Found = Tool::From_Str(Text).expect(Text);
@@ -121,49 +99,39 @@ fn Table_Has_One_Row_Per_Tool_And_Registered_Overrides() {
 
 #[test]
 fn Search_Suffixes_Honour_Windows_Path_Ext() {
-
 	assert_eq!(
 		Search::Suffixes_From("pnpm", Some(".CMD;.EXE"), true),
-
 		vec![".CMD".to_string(), ".EXE".to_string()]
 	);
 
 	assert_eq!(
 		Search::Suffixes_From("pnpm", Some(""), true),
-
 		vec![
 			".COM".to_string(),
-
 			".EXE".to_string(),
-
 			".BAT".to_string(),
-
 			".CMD".to_string()
 		]
 	);
 
 	assert_eq!(
 		Search::Suffixes_From("pnpm", Some(".EXE"), false),
-
 		vec![String::new()]
 	);
 
 	assert_eq!(
 		Search::Suffixes_From("pnpm.cmd", Some(".EXE"), true),
-
 		vec![String::new()]
 	);
 
 	assert_eq!(
 		Search::Suffixes_From("pnpm", Some("CMD;EXE"), true),
-
 		vec![".CMD".to_string(), ".EXE".to_string()]
 	);
 }
 
 #[test]
 fn Diagnostics_Render_Stable_Code_Severity_And_Tool() {
-
 	let Missing =
 		Diagnostic::Missing(Tool::Node, "node", &["LAND_NODE_VERSION"]);
 
@@ -175,9 +143,7 @@ fn Diagnostics_Render_Stable_Code_Severity_And_Tool() {
 
 	let Mismatch = Diagnostic::Version_Mismatch(
 		Tool::Pnpm,
-
 		"12.29.0",
-
 		Requirement::Exact("12.30.1"),
 	);
 

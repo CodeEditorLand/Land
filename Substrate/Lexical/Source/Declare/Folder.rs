@@ -38,7 +38,6 @@ pub mod Substitute;
 
 /// Resolve a block's shapes against its atoms.
 pub struct Struct<'a> {
-
 	/// The atom declarations.
 	pub Atom:&'a [Declaration],
 

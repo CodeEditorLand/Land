@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Out = Expand_Only(
 		r#"fn f(Item:&[i32]) -> usize { T!(Item |> Counted(|Each| *Each > 0)) }"#,
 	);

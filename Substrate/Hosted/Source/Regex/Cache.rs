@@ -6,8 +6,8 @@
 //!   (`256`).
 //! - `Fn(<Pattern>) -> Result<Arc<regex::Regex>, String>` returns the cached
 //!   compiled expression, compiling on a miss and evicting the least recently
-//!   used entry when the cache is full. Compile errors are returned and not
-//!   cached.
+//!   used entry when the cache is full through `Hosted::Cache::Bounded`.
+//!   Compile errors are returned and not cached.
 //! - `Len::Fn() -> usize` reports the current entry count (`<= Capacity`);
 //!   `Clear::Fn()` empties the cache.
 //! - `MUST` recover a poisoned cache lock instead of panicking, and never hold
@@ -19,46 +19,27 @@
 //!   total pattern bytes. Callers matching very large generated patterns should
 //!   compile once and reuse the `Arc`.
 
-use std::{
-	collections::{HashMap, VecDeque},
-	sync::{Arc, LazyLock, Mutex},
-};
+use std::sync::{Arc, LazyLock, Mutex};
 
 use super::Compile;
+use crate::Cache::Bounded;
 
 /// Maximum number of compiled patterns kept in the shared cache.
 pub const Capacity:usize = 256;
 
-/// Bounded least-recently-used cache state.
-struct State {
-
-	Entries:HashMap<String, Arc<regex::Regex>>,
-
-	Order:VecDeque<String>,
-}
-
 /// Process-wide cache state.
-static Shared:LazyLock<Mutex<State>> = LazyLock::new(|| {
-	Mutex::new(State { Entries:HashMap::new(), Order:VecDeque::new() })
-});
+static Shared:LazyLock<Mutex<Bounded::Struct<String, Arc<regex::Regex>>>> =
+	LazyLock::new(|| Mutex::new(Bounded::Struct::New(Capacity)));
 
 /// Returns the cached compiled expression, compiling it on a miss.
 pub fn Fn(Pattern:&str) -> Result<Arc<regex::Regex>, String> {
+	let Key = Pattern.to_string();
 
 	{
 		let mut State =
 			Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn);
 
-		if let Some(Existing) = State.Entries.get(Pattern).cloned() {
-			if let Some(Position) =
-				State.Order.iter().position(|Each| Each == Pattern)
-
-			{
-				if let Some(Touched) = State.Order.remove(Position) {
-					State.Order.push_back(Touched);
-				}
-			}
-
+		if let Some(Existing) = State.Get(&Key) {
 			return Ok(Existing);
 		}
 	}
@@ -69,39 +50,21 @@ pub fn Fn(Pattern:&str) -> Result<Arc<regex::Regex>, String> {
 
 	let mut State = Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn);
 
-	if let Some(Existing) = State.Entries.get(Pattern).cloned() {
+	if let Some(Existing) = State.Get(&Key) {
 		return Ok(Existing);
 	}
 
-	while State.Entries.len() >= Capacity {
-		match State.Order.pop_front() {
-			Some(Oldest) => {
-				State.Entries.remove(&Oldest);
-			},
-
-			None => break,
-		}
-	}
-
-	State.Entries.insert(Pattern.to_string(), Arc::clone(&Compiled));
-
-	State.Order.push_back(Pattern.to_string());
+	State.Put(Key, Arc::clone(&Compiled));
 
 	Ok(Compiled)
 }
 
 /// Number of compiled patterns currently cached.
 pub fn Len() -> usize {
-
-	Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn).Entries.len()
+	Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn).Len()
 }
 
 /// Empties the shared cache.
 pub fn Clear() {
-
-	let mut State = Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn);
-
-	State.Entries.clear();
-
-	State.Order.clear();
+	Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn).Clear();
 }

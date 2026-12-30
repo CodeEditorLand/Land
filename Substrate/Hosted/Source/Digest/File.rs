@@ -6,9 +6,10 @@
 //!   digest of the file's raw bytes; an unreadable path is refused as `<path>:
 //!   read <path>: <error>`.
 //! - `MUST` return the same digest as `Bytes::Fn` over the raw file bytes for
-//!   every call, cached or not. The opt-in metadata-validated digest memo
-//!   (`LAND_DERIVER_CACHE=auto|verify`, default off) only skips re-reading a
-//!   file whose size, mtime, ctime/change time and file id are unchanged; it
+//!   every call. It delegates to `Hosted::Scan::File::Digest`, the shared
+//!   metadata-validated process-local memo (`Stamp`: size, modified/change
+//!   time, file identity and attributes); the opt-in persistent memo in
+//!   `Derivation::Incremental` remains the derivation fingerprint cache and
 //!   never changes the digest text.
 //!
 //! ## Limits
@@ -25,12 +26,9 @@
 ///
 /// Returns `<path>: read <path>: <error>` when the file cannot be read.
 pub fn Fn(Path:&Path) -> Result<String, String> {
-
-	crate::Derivation::Incremental::File_Digest_IO(Path)
-		.map(|(SHA, _)| SHA)
-		.map_err(|Error| {
-			format!("{}: read {}: {Error}", Path.display(), Path.display())
-		})
+	crate::Scan::File::Digest(Path).map(|(SHA, _)| SHA).map_err(|Error| {
+		format!("{}: read {}: {Error}", Path.display(), Path.display())
+	})
 }
 
 use std::path::Path;

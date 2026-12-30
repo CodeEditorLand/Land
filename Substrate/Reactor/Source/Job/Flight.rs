@@ -16,12 +16,10 @@
 use tokio::sync::oneshot;
 
 use super::{CancelToken_Impl::CancelToken, JobError_Impl::JobError};
-
 use crate::RequestKey;
 
 /// One live flight plus every caller coalesced onto it.
 pub(super) struct Flight<T, E> {
-
 	/// Generational key of the admitted operation.
 	pub(super) op:RequestKey,
 

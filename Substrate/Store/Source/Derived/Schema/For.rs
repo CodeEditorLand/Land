@@ -3,8 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(<Kind>) -> &'static Declaration::Type` MUST return the registry
-//!   declaration for the kind; the registry is closed and covers every
-//!   `Kind::Enum`, guarded by
+//!   declaration for the kind in constant time through the kind's enum index,
+//!   falling back to the declaration scan when an order ever disagrees; the
+//!   registry is closed and covers every `Kind::Enum`, guarded by
 //!   `Derived::Test::schema_registry_covers_every_kind`.
 //!
 //! ## Limits
@@ -13,13 +14,19 @@
 
 /// The declared schema of one derived kind.
 pub fn Fn(Kind:Kind::Enum) -> &'static Declaration::Type {
+	let Declarations = All::Fn();
 
-	All::Fn()
+	if let Some(Found) = Declarations.get(Kind as usize) {
+		if Found.Kind == Kind {
+			return Found;
+		}
+	}
+
+	Declarations
 		.iter()
 		.find(|Each| Each.Kind == Kind)
 		.expect("every derived kind declares a schema")
 }
 
 use super::All;
-
 use crate::Derived::{Kind, Schema::Declaration};

@@ -1,7 +1,6 @@
 //! # Constructive::Test::Binary::Support::Fixture: A scratch workspace root, removed when the test ends.
 
 pub struct Struct {
-
 	pub Root:PathBuf,
 }
 

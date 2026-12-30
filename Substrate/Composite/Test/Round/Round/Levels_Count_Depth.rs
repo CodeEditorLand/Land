@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Level::Composite.Depth(), 0);
 
 	assert!(Level::Assemblies.Depth() > Level::Composite.Depth());

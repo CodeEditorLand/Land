@@ -50,7 +50,6 @@ pub mod Word;
 /// How much of one domain the capture established, with its digest.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Enum {
-
 	/// Every input this domain claims was observed.
 	Complete(super::Digest::Type),
 

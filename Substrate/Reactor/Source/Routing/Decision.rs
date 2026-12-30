@@ -5,7 +5,6 @@ use super::{Fidelity, Route};
 /// Result of resolving one surface against availability and policy.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Decision {
-
 	/// Selected route, or `None` when this is a gap.
 	pub route:Option<Route>,
 
@@ -21,7 +20,6 @@ pub struct Decision {
 }
 
 impl Decision {
-
 	/// Build a selected decision.
 	pub const fn Chosen(
 		route:Route,

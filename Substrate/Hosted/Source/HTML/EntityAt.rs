@@ -11,7 +11,6 @@
 
 /// Whether `Chars[Start..]` is `#<digits>;` or `<alphanumeric>;`.
 pub(in super::super) fn Fn(Chars:&[char], Start:usize) -> bool {
-
 	let mut At = Start;
 
 	if Chars.get(At) == Some(&'#') {

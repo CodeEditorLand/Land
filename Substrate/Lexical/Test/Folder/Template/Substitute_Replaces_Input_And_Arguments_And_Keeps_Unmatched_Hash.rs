@@ -2,38 +2,28 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Render::Text::Fn(&Substitute::Fn(
 			&Pieces("#Input.get(#Key)"),
-
 			&[Word("value")],
-
 			&[(String::from("Key"), vec![Word("k")])],
-
 			None,
 		)),
-
 		"value.get(k)"
 	);
 
 	assert_eq!(
 		Render::Text::Fn(&Substitute::Fn(
 			&Pieces("f(#Input, #Key)"),
-
 			&[Word("a")],
-
 			&[(String::from("Key"), vec![Word("b")])],
-
 			Some(Span::call_site()),
 		)),
-
 		"f(a,b)"
 	);
 
 	assert_eq!(
 		Render::Text::Fn(&Substitute::Fn(&Pieces("#Missing"), &[], &[], None)),
-
 		"#Missing"
 	);
 
@@ -41,7 +31,6 @@ fn Fn() {
 		Render::Text::Fn(&Substitute::Fn(
 			&[
 				Punct("#"),
-
 				Piece::Leaf(Leaf {
 					Joint:false,
 
@@ -51,29 +40,22 @@ fn Fn() {
 
 					Text:String::from(" "),
 				}),
-
 				Word("Input"),
 			],
-
 			&[Word("x")],
-
 			&[],
-
 			None,
 		)),
-
 		"x"
 	);
 
 	assert_eq!(
 		Render::Text::Fn(&Substitute::Fn(&[Punct("#")], &[], &[], None)),
-
 		"#"
 	);
 }
 
 use proc_macro2::{Span, TokenStream};
-
 use Lexical::{
 	Declare::{
 		Block as Block_Module,

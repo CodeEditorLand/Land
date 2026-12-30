@@ -3,7 +3,6 @@
 /// Retry a store operation that fails only because another process holds the
 /// store lock, with bounded exponential backoff (12 attempts, ≈30 s total).
 pub fn Fn<T>(Op:impl Fn() -> Result<T, String>) -> Result<T, String> {
-
 	let mut Delay = 100u64;
 
 	let mut Attempt = 0usize;
@@ -26,7 +25,6 @@ pub fn Fn<T>(Op:impl Fn() -> Result<T, String>) -> Result<T, String> {
 }
 
 use std::{
-	collections::HashSet,
 	ops::Deref,
 	path::{Path, PathBuf},
 	sync::{Mutex, OnceLock},

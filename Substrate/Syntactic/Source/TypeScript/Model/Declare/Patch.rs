@@ -3,7 +3,6 @@
 /// One generated declaration to compose into a source or module.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Struct {
-
 	/// The declaration the value replaces or introduces.
 	pub Name:String,
 
@@ -25,8 +24,6 @@ pub struct Struct {
 	/// The raw interface member text, joined with blank lines.
 	pub Members:Vec<String>,
 }
-
-use std::collections::BTreeSet;
 
 use crate::TypeScript::Model::{
 	Declare::Kind::Enum as Kind,

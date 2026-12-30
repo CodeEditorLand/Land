@@ -1,7 +1,6 @@
 /** @type {import('prettier').Config} */
 
 export default {
-
 	// =========================================================================
 	// Core Formatting Options
 	// =========================================================================
@@ -108,15 +107,6 @@ export default {
 
 			options: {
 				parser: "svelte",
-			},
-		},
-
-		// Lua (requires plugin, though not strictly standard prettier)
-		{
-			files: "*.lua",
-
-			options: {
-				parser: "lua",
 			},
 		},
 

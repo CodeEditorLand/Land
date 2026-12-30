@@ -1,7 +1,6 @@
 //! # Composite::Structure::Atlas::Atlas::Text: Atlas::Text
 
 impl Atlas {
-
 	/// The atlas's canonical text.
 	pub fn Text(&self) -> String {
 		self.Nodes.iter().map(Node::Text).collect::<Vec<String>>().join("\n")
@@ -9,5 +8,4 @@ impl Atlas {
 }
 
 use super::Struct as Atlas;
-
 use crate::Structure::Atlas::Node::Struct as Node;

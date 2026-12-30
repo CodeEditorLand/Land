@@ -7,11 +7,9 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		Host::Dispersion::Override::Validate(
 			Path::new(""),
-
 			&Override_Row("Tauri/Clipboard/macOS", "Clipboard", 10, "")
 		)
 		.is_ok()
@@ -20,7 +18,6 @@ fn Fn() {
 	assert!(
 		Host::Dispersion::Substitution::Validate(
 			Path::new(""),
-
 			&Sub_Row("Tauri-to-GPUI", "Tauri", "GPUI", "Active")
 		)
 		.is_ok()

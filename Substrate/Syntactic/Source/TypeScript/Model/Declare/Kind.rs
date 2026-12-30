@@ -7,7 +7,6 @@ pub mod Value;
 /// The declaration classes the source model recognises.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
-
 	/// `interface Name { ... }`.
 	Interface,
 
@@ -38,7 +37,5 @@ pub enum Enum {
 	/// Any other declaration (function, class, namespace, ...).
 	Other,
 }
-
-use std::collections::BTreeSet;
 
 use crate::TypeScript::Model::Type::Enum as Type;

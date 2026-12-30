@@ -6,7 +6,6 @@ pub fn Fn(
 
 	Discovered:&BBTreeSet<String>,
 ) -> Vec<(String, String)> {
-
 	let mut Rows:Vec<(String, String)> = Vec::new();
 
 	for Key in Discovered {
@@ -19,9 +18,7 @@ pub fn Fn(
 		if (Key.starts_with("Tier")
 			|| Key.starts_with("Product")
 			|| Key.starts_with("Network"))
-
 			&& !Discovered.contains(Key)
-
 		{
 			Rows.push((Key.clone(), Value.clone()));
 		}
@@ -35,7 +32,6 @@ pub fn Fn(
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::Build::Build::Struct as Build;

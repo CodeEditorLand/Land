@@ -31,13 +31,11 @@
 /// sorted order**, so the digest stays a function of the bytes rather than of
 /// the schedule.
 pub fn Fn(At:&Path) -> Result<String, String> {
-
 	if At.is_file() {
-		return Ok(Kernel::Identity::DigestBytes::Fn(&S!(Context(
-			std::fs::read(At),
-
-			At.display()
-		))?));
+		let (SHA256, _) =
+			S!(Context(Hosted::Digest::Stream::Read(At), At.display()))?;
+	
+		return Ok(SHA256);
 	}
 
 	S!(Guard(At.is_dir(), format!("artefact absent: `{}`", At.display())));

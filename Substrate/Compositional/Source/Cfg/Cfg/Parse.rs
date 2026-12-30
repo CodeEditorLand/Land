@@ -1,7 +1,6 @@
 //! # Cfg::Cfg::Parse: Cfg::Parse
 
 impl Cfg {
-
 	/// Parse rendered `cargo:rustc-cfg` lines back into a cfg set.
 	pub fn Parse(Text:&str) -> Result<Self, String> {
 		let mut Out = Self::New();

@@ -6,18 +6,13 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("stale");
 
 	LibraryStore::Runtime::Publish::Fn(
 		&Fixture.Store(),
-
 		"Rest",
-
 		"Tree",
-
 		&Fixture.Tree(),
-
 		"Server",
 	)
 	.expect("publishes");
@@ -32,9 +27,7 @@ fn Fn() {
 
 	assert!(
 		One.Sentence().contains("digest mismatch"),
-
 		"the refusal must name the mismatch, got: {}",
-
 		One.Sentence()
 	);
 }

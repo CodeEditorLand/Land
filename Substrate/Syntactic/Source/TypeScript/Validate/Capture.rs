@@ -7,7 +7,6 @@ pub mod New;
 /// A `System` that keeps everything the compiler writes in a buffer and
 /// receives every diagnostic through the compiler's structured sink.
 pub(in crate::TypeScript::Validate) struct Struct {
-
 	/// The accumulated writes from `write` and `write_error`.
 	pub(in crate::TypeScript::Validate) Buffer:Arc<Mutex<String>>,
 
@@ -38,16 +37,12 @@ use std::{
 };
 
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;
-
 use tsrs_core::P;
-
 use tsrs_diagnostics::Category;
-
 use tsrs_execute::{
 	execute,
 	tsc::{ReadWriteCloser, System},
 };
-
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
 use crate::TypeScript::Validate::{Diagnostic::Struct as Diagnostic, Fn::Fn};

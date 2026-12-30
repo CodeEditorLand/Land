@@ -20,6 +20,5 @@
 
 /// Whether `Text` matches `Pattern`, with `*`, `?` and `\` escapes.
 pub fn Fn(Pattern:&str, Text:&str) -> bool {
-
 	super::Cache::Fn(Pattern, true).Matches(Text)
 }

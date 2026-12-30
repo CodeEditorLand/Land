@@ -15,7 +15,6 @@ pub fn Fn(
 
 	DirtyTo:bool,
 ) -> Delta::Type {
-
 	Delta::Type {
 		AfterDigest:String::from(After),
 

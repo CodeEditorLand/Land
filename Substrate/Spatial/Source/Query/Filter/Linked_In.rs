@@ -12,11 +12,8 @@
 /// Rows linked to a target whose path cell lies inside `Cell`.
 pub fn Fn<
 	'a,
-
 	T:super::super::Row::Link_Row::Trait,
-
 	S:super::super::Row::Path_Row::Trait,
-
 >(
 	Rows:&'a [T],
 
@@ -24,7 +21,6 @@ pub fn Fn<
 
 	Cell:u64,
 ) -> Vec<&'a T> {
-
 	Rows.iter()
 		.filter(|Each| {
 			Targets

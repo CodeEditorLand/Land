@@ -10,7 +10,6 @@ pub fn Fn(
 
 	Options:&Options::Struct,
 ) -> Result::Type<(Option<String>, usize)> {
-
 	let mut Working = Source.to_owned();
 
 	let mut Inlined = 0usize;

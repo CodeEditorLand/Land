@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	for (Axis, Values) in Regime::Axes() {
 		for Value in Values {
 			assert!(Regime::Known(Axis, Value), "`{Axis}={Value}` is declared");

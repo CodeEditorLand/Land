@@ -13,7 +13,6 @@
 
 /// Derive the cfg flag from a `Capability/<Name>` path.
 pub(crate) fn Fn(Path:&str) -> Result<String, String> {
-
 	if Path.starts_with("land_cap_") {
 		return Err(String::from(
 			"raw `land_cap_*` flag refused; name a `Capability/<Name>` path \
@@ -35,7 +34,6 @@ pub(crate) fn Fn(Path:&str) -> Result<String, String> {
 
 	if !(matches!(Chars.next(), Some(First) if First.is_ascii_alphabetic() || First == '_')
 		&& Chars.all(|Each| Each.is_ascii_alphanumeric() || Each == '_'))
-
 	{
 		return Err(format!(
 			"capability name `{Name}` is not an identifier (letters, digits \

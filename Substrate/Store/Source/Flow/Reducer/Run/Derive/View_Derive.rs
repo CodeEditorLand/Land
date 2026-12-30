@@ -11,7 +11,6 @@
 
 /// Derive View rows.
 pub fn Fn(Store:&Path) -> Result<String, String> {
-
 	let Rows = crate::Projection::View::Derive::Fn(Store)?;
 
 	let Count = crate::Projection::View::Write(Store, &Rows)?;

@@ -9,10 +9,8 @@ macro_rules! Table_Pairs {
 
 #[test]
 fn Fn() {
-
 	let Tables:Vec<(
 		&str,
-
 		redb::TableDefinition<'static, &'static str, &'static [u8]>,
 	)> = Table_Pairs![
 		(
@@ -638,7 +636,7 @@ fn Fn() {
 
 	assert_eq!(Tables.len(), 156);
 
-	let mut Seen = BTreeSet::new();
+	let mut Seen = BBTreeSet::new();
 
 	for (Expected, Table) in Tables {
 		let Name = Table.name();
@@ -651,8 +649,6 @@ fn Fn() {
 	}
 }
 
-use std::collections::BTreeSet;
-
+use bbtree::unsync::BBTreeSet;
 use redb::TableHandle;
-
 use Tabular::Storage::Table;

@@ -29,7 +29,6 @@
 
 /// Policy hook for bounded retries of one operation attempt sequence.
 pub trait AttemptPolicy<E>: Send + Sync + 'static {
-
 	/// Maximum number of attempts; zero is treated as one.
 	fn max_attempts(&self) -> u32;
 
@@ -52,7 +51,6 @@ pub trait AttemptPolicy<E>: Send + Sync + 'static {
 }
 
 impl<E> AttemptPolicy<E> for RetryPolicy {
-
 	fn max_attempts(&self) -> u32 { RetryPolicy::max_attempts(self) }
 
 	fn backoff(&self) -> Duration { RetryPolicy::backoff(self) }

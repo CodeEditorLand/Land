@@ -10,7 +10,6 @@
 //! - A reused slot receives a newer generation, so older keys stay stale.
 
 impl<T> super::RequestSlab<T> {
-
 	/// Store `value` and return its generational key.
 	pub fn insert(&mut self, value:T) -> super::RequestKey {
 		self.entries.insert(value)

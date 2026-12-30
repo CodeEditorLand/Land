@@ -12,7 +12,6 @@ fn Configuration(
 
 	Batch_Bytes:usize,
 ) -> Configuration::Struct {
-
 	Configuration::Struct {
 		Enabled:true,
 
@@ -32,7 +31,6 @@ fn Configuration(
 
 #[test]
 fn Fn() {
-
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "batch");
 
 	let Cache = Root.join("cache");
@@ -48,15 +46,12 @@ fn Fn() {
 
 	assert!(
 		Session.Read("key-1").is_some(),
-
 		"a buffered record is visible to the session"
 	);
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Count::Fn(&Config),
-
 		Ok(0),
-
 		"a buffered record is not committed yet"
 	);
 
@@ -64,17 +59,13 @@ fn Fn() {
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Count::Fn(&Config),
-
 		Ok(2),
-
 		"the record bound commits the batch"
 	);
 
 	assert_eq!(
 		Session.Write(&crate::Build_Envelope("key-2")),
-
 		Ok(false),
-
 		"a stored identical record is a no-op"
 	);
 
@@ -85,7 +76,6 @@ fn Fn() {
 
 	assert!(
 		LibraryStore::Cache::FactScan::Read::Fn(&Config, "key-1").is_some(),
-
 		"the stored record is still valid until the flush"
 	);
 
@@ -116,9 +106,7 @@ fn Fn() {
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Count::Fn(&Byte_Config),
-
 		Ok(1),
-
 		"the byte bound commits the batch"
 	);
 
@@ -134,22 +122,18 @@ fn Fn() {
 
 		assert_eq!(
 			Drop_Session.Write(&crate::Build_Envelope("dropped")),
-
 			Ok(true)
 		);
 
 		assert_eq!(
 			LibraryStore::Cache::FactScan::Count::Fn(&Drop_Config),
-
 			Ok(0)
 		);
 	}
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Count::Fn(&Drop_Config),
-
 		Ok(1),
-
 		"dropping the session commits the batch"
 	);
 
@@ -157,20 +141,16 @@ fn Fn() {
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Write::Fn(
 			&Drop_Config,
-
 			&crate::Build_Envelope("dropped"),
 		),
-
 		Ok(false)
 	);
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Write::Fn(
 			&Drop_Config,
-
 			&crate::Build_Envelope("stateless"),
 		),
-
 		Ok(true)
 	);
 

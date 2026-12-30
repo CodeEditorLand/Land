@@ -3,7 +3,6 @@
 /// Read every `.env.Land*` file at `Root` into one row per key, then walk the
 /// source once to find the first reader of each key.
 pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
-
 	let Ok(Entries) = std::fs::read_dir(Root) else {
 		return Ok(Vec::new());
 	};
@@ -24,13 +23,35 @@ pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 		bbtree::unsync::BBTreeMap::new();
 
 	for (Name, At) in Files {
-		let Ok(Text) = std::fs::read_to_string(&At) else {
+		let Ok(File) = std::fs::File::open(&At) else {
 			continue;
 		};
 
-		for Line in Text.lines() {
-			let Line = Line.trim();
+		let mut Reader = std::io::BufReader::new(File);
 
+		let mut Pairs:Vec<(String, String)> = Vec::new();
+	
+		let mut Line = String::new();
+	
+		let mut Failed = false;
+	
+		loop {
+			Line.clear();
+	
+			match std::io::BufRead::read_line(&mut Reader, &mut Line) {
+				Ok(0) => break,
+	
+				Ok(_) => {},
+	
+				Err(_) => {
+					Failed = true;
+	
+					break;
+				},
+			}
+	
+			let Line = Line.trim();
+	
 			if Line.is_empty() || Line.starts_with('#') {
 				continue;
 			}
@@ -44,19 +65,25 @@ pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 			let Key = Key.trim();
 
 			if Key.is_empty()
-
 				|| !Key
 					.chars()
 					.all(|Each| Each.is_alphanumeric() || Each == '_')
-
 			{
 				continue;
 			}
 
 			let Value = Value.trim().trim_matches('"').to_string();
 
+			Pairs.push((Key.to_string(), Value));
+		}
+	
+		if Failed {
+			continue;
+		}
+	
+		for (Key, Value) in Pairs {
 			let Entry = Row
-				.entry(Key.to_string())
+				.entry(Key)
 				.or_insert_with(|| (Vec::new(), String::new()));
 
 			if !Entry.0.contains(&Name) {
@@ -77,20 +104,58 @@ pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 	let Source:Vec<std::path::PathBuf> = super::Sources::Fn(Root);
 
 	for At in Source {
-		let Ok(Text) = std::fs::read_to_string(&At) else {
+		let Ok(File) = std::fs::File::open(&At) else {
 			continue;
 		};
 
 		let Relative = Spatial::Path::Relative_Or::Fn(Root, &At);
 
-		for Key in Row.keys() {
-			if Readers.contains_key(Key) {
+		let mut Reader = std::io::BufReader::new(File);
+	
+		let mut Found:Vec<String> = Vec::new();
+	
+		let mut Line = String::new();
+	
+		let mut Failed = false;
+	
+		loop {
+			Line.clear();
+	
+			match std::io::BufRead::read_line(&mut Reader, &mut Line) {
+				Ok(0) => break,
+	
+				Ok(_) => {},
+	
+				Err(_) => {
+					Failed = true;
+	
+					break;
+				},
+			}
+	
+			for Key in Row.keys() {
+				if Readers.contains_key(Key)
+					|| Found.iter().any(|Each| Each == Key)
+				{
+					continue;
+				}
+	
+				if Line.contains(Key.as_str()) {
+					Found.push(Key.clone());
+				}
+			}
+		}
+	
+		if Failed {
+			continue;
+		}
+	
+		for Key in Found {
+			if Readers.contains_key(&Key) {
 				continue;
 			}
 
-			if Text.contains(Key.as_str()) {
-				Readers.insert(Key.clone(), Relative.clone());
-			}
+			Readers.insert(Key, Relative.clone());
 		}
 	}
 

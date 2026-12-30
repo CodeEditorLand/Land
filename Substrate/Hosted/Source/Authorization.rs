@@ -48,7 +48,6 @@
 /// One declared profile capability name/value pair.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ProfileCapability<'a> {
-
 	/// Stable capability name (for example `WebSocket`).
 	pub Name:&'a str,
 
@@ -60,7 +59,6 @@ pub struct ProfileCapability<'a> {
 /// Borrowed snapshot of every authorization source for one decision.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Policy<'a> {
-
 	/// Permission names the extension manifest declares.
 	pub ManifestPermissions:&'a [String],
 
@@ -92,7 +90,6 @@ pub struct Policy<'a> {
 /// What one action requires from the policy sources.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Requirement<'a> {
-
 	/// The manifest must declare the named permission.
 	ManifestPermission(&'a str),
 
@@ -131,7 +128,6 @@ pub enum Requirement<'a> {
 /// User consent state.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum UserConsent {
-
 	/// The user granted the action.
 	Granted,
 
@@ -146,7 +142,6 @@ pub enum UserConsent {
 /// VSIX signature trust state.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum SignatureTrust {
-
 	/// Integrity passed and the signer certificate matched a configured pin.
 	Trusted,
 
@@ -167,7 +162,6 @@ pub enum SignatureTrust {
 /// Webview HTML Content-Security-Policy state.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum ContentSecurityPolicy {
-
 	/// The HTML declares a `content-security-policy` token.
 	Present,
 
@@ -179,7 +173,6 @@ pub enum ContentSecurityPolicy {
 /// Extension manifest workspace-support state.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum WorkspaceSupport {
-
 	/// The extension runs fully in the restricted workspace.
 	Supported,
 
@@ -194,7 +187,6 @@ pub enum WorkspaceSupport {
 /// Why an action needs user interaction before it can be allowed.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum PromptReason {
-
 	/// The workspace is untrusted or unknown.
 	WorkspaceTrustRequired,
 
@@ -206,7 +198,6 @@ pub enum PromptReason {
 }
 
 impl PromptReason {
-
 	/// Stable reason variant name used in audit fields.
 	pub fn As_Str(&self) -> &'static str {
 		match self {
@@ -247,7 +238,6 @@ impl PromptReason {
 /// Why an action is refused.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum DenyReason {
-
 	/// The manifest does not declare the permission.
 	ManifestPermissionUndeclared { Permission:String },
 
@@ -271,7 +261,6 @@ pub enum DenyReason {
 }
 
 impl DenyReason {
-
 	/// Stable reason variant name used in audit fields.
 	pub fn As_Str(&self) -> &'static str {
 		match self {
@@ -346,7 +335,6 @@ impl DenyReason {
 /// The authorization answer for one action.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Decision {
-
 	/// Every requirement is satisfied.
 	Allow,
 
@@ -358,7 +346,6 @@ pub enum Decision {
 }
 
 impl Decision {
-
 	/// Whether the action may proceed without user interaction.
 	pub fn Is_Allowed(&self) -> bool { matches!(self, Decision::Allow) }
 
@@ -377,7 +364,6 @@ impl Decision {
 /// The audit trail of one authorization evaluation.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Audit {
-
 	/// Stable diagnostic code: allowed or refused.
 	pub Code:Diagnostic::Code,
 
@@ -398,23 +384,17 @@ pub struct Audit {
 }
 
 impl Audit {
-
 	/// Record and emit this audit event through
 	/// `Hosted::Diagnostic::Log::Event` (process-global registry plus the
 	/// installed sink).
 	pub fn Record(&self) -> Diagnostic::Record {
 		Diagnostic::Log::Event(
 			self.Code,
-
 			&self.Message,
-
 			&[
 				("decision", self.Decision),
-
 				("reason", self.Reason),
-
 				("detail", self.Detail.as_str()),
-
 				("requirements", self.Requirements.as_str()),
 			],
 		)
@@ -424,7 +404,6 @@ impl Audit {
 /// One decision together with its audit trail.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Outcome {
-
 	/// The allow/prompt/deny decision.
 	pub Decision:Decision,
 
@@ -435,7 +414,6 @@ pub struct Outcome {
 /// Declared manifest permissions and workspace-support states.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct ManifestFacts {
-
 	/// Sorted unique declared permission names (`apiProposal:<name>` plus
 	/// `capabilities.permissions` entries).
 	pub Permissions:Vec<String>,
@@ -449,7 +427,6 @@ pub struct ManifestFacts {
 
 /// Projects a parsed extension manifest into authorization facts.
 pub fn Read_Manifest(Manifest:&Manifest) -> ManifestFacts {
-
 	let Capabilities = Manifest.Capabilities.as_ref();
 
 	let mut Permissions:Vec<String> = Manifest
@@ -461,7 +438,6 @@ pub fn Read_Manifest(Manifest:&Manifest) -> ManifestFacts {
 	if let Some(Items) = Capabilities
 		.and_then(|Each| Each.get("permissions"))
 		.and_then(Value::as_array)
-
 	{
 		for Each in Items {
 			if let Some(Name) = Each.as_str() {
@@ -493,7 +469,6 @@ pub fn Read_Manifest(Manifest:&Manifest) -> ManifestFacts {
 /// `{ "supported": "limited" }` are `Limited`, and every other shape
 /// (including absent) is `Unsupported`.
 pub fn Workspace_Support(Source:Option<&Value>) -> WorkspaceSupport {
-
 	match Source {
 		Some(Value::Bool(true)) => WorkspaceSupport::Supported,
 
@@ -520,7 +495,6 @@ pub fn Workspace_Support(Source:Option<&Value>) -> WorkspaceSupport {
 }
 
 impl ContentSecurityPolicy {
-
 	/// Scans webview HTML for the case-insensitive `content-security-policy`
 	/// token.
 	pub fn Detect(HTML:&str) -> Self {
@@ -533,7 +507,6 @@ impl ContentSecurityPolicy {
 }
 
 impl Requirement<'_> {
-
 	/// Stable description of one requirement for audit fields.
 	pub fn Describe(&self) -> String {
 		match self {
@@ -576,7 +549,6 @@ impl Requirement<'_> {
 
 /// One requirement verdict before aggregation.
 enum Verdict {
-
 	Satisfied,
 
 	Prompted(PromptReason),
@@ -590,14 +562,12 @@ fn Evaluate_Requirement<'a>(
 
 	Policy:&Policy<'a>,
 ) -> Verdict {
-
 	match Requirement {
 		Requirement::ManifestPermission(Permission) => {
 			if Policy
 				.ManifestPermissions
 				.iter()
 				.any(|Each| Each.as_str() == *Permission)
-
 			{
 				Verdict::Satisfied
 			} else {
@@ -749,7 +719,6 @@ fn Evaluate_Requirement<'a>(
 
 		Requirement::TauriPermission(Permission) => {
 			if Policy.TauriGrantedPermissions.binary_search(Permission).is_ok()
-
 			{
 				Verdict::Satisfied
 			} else {
@@ -769,7 +738,6 @@ pub fn Decide<'a>(
 
 	Policy:&Policy<'a>,
 ) -> Decision {
-
 	let mut Prompt:Option<PromptReason> = None;
 
 	for Each in Requirements {
@@ -799,7 +767,6 @@ pub fn Permits<'a>(
 
 	Policy:&Policy<'a>,
 ) -> bool {
-
 	matches!(Decide(Requirements, Policy), Decision::Allow)
 }
 
@@ -809,7 +776,6 @@ pub fn Evaluate<'a>(
 
 	Policy:&Policy<'a>,
 ) -> Outcome {
-
 	let Decision = Decide(Requirements, Policy);
 
 	let Decision_Text = Decision.As_Str();

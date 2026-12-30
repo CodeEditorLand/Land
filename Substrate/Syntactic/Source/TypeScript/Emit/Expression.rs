@@ -7,7 +7,6 @@
 /// Returns `Fault::Parse` with structured diagnostics when `Text` is not one
 /// complete expression.
 pub fn Fn(Text:&str) -> Result<String, Fault> {
-
 	let Allocator = Allocator::default();
 
 	let Expression = Parse::Expression::Fn(&Allocator, Text, SourceType::ts())
@@ -21,9 +20,7 @@ pub fn Fn(Text:&str) -> Result<String, Fault> {
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_codegen::Codegen;
-
 use oxc_span::SourceType;
 
 use crate::TypeScript::{Emit::Fault::Enum as Fault, Parse};

@@ -6,7 +6,6 @@ pub fn Fn(
 
 	Services:&[Service::Type],
 ) -> Vec<Surface::Type> {
-
 	let mut Out:Vec<Surface::Type> = Vec::new();
 
 	let Plane = String::from("Boundary");
@@ -16,9 +15,7 @@ pub fn Fn(
 	for Each in Boundaries {
 		let Service = S!(Let_Some(
 			Services.iter().find(|One| One.ID == Each.Service),
-
 			Service,
-
 			{
 				continue;
 			}

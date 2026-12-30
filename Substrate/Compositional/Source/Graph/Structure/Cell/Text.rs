@@ -1,7 +1,6 @@
 //! # Graph::Structure::Cell::Text: Cell::Text
 
 impl Cell {
-
 	/// The cell's canonical description that the digest covers.
 	pub fn Text(&self) -> String {
 		let mut Text = Hosted::Text::Builder::Struct::New();
@@ -11,11 +10,8 @@ impl Cell {
 		for Port in &self.Ports {
 			Text.Line(&format!(
 				"port	{}	{}	{}",
-
 				Port.Name,
-
 				Port.Direction.Name(),
-
 				Port.Kind.Name()
 			));
 		}
@@ -33,7 +29,6 @@ impl Cell {
 }
 
 use super::Struct as Cell;
-
 use crate::Graph::Structure::{
 	Attribute::Struct as Attribute,
 	Port::Struct as Port,

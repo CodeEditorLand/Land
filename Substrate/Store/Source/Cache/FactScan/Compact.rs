@@ -2,31 +2,38 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Configuration>) -> Result<bool, String>`: when the cache database
-//!   exists, compacts it through the shared `Derived::Compact` owner (redb
-//!   `CompactionMode::Balanced`) and returns whether redb performed a
-//!   compaction; an absent database is `Ok(false)` and creates nothing.
-//! - `MUST` run only after every session on the database has been dropped:
-//!   redb refuses compaction while a read or write transaction is open, and the
+//! - `Fn(<Configuration>) -> Result<bool, String>`: schedules the cache
+//!   database through the shared `Derived::Compact::Schedule` owner with label
+//!   `fact-cache` and the default scheduler policy (reclaimable-bytes floor,
+//!   free-page ratio and write amplification cap) and returns whether
+//!   compaction made progress (redb moved pages or the file shrank); an absent
+//!   database is `Ok(false)` and creates nothing, and thresholds or no-op
+//!   suppression skip a no-op compaction without opening the writer.
+//! - `MUST` run only after every session on the database has been dropped: redb
+//!   refuses compaction while a read or write transaction is open, and the
 //!   shared single-writer open refuses a second writer in the same process.
+//! - `MUST` record the why-compacted verdict in `Derived::Compact::Metrics` and
+//!   `Hosted::Cache::Metrics`.
 //!
 //! ## Limits
 //!
-//! - Compaction only moves and packs pages and truncates free space; it never
-//!   changes a record or its stored write timestamp.
+//! - Compaction only relocates pages and truncates trailing free space in
+//!   Balanced mode; it never changes a record or its stored write timestamp.
 //! - A failed compaction is a cache error reported to the caller; the cache
 //!   stays advisory and the scan never fails because of it.
 
-/// Compact the cache database, reclaiming freed pages.
+/// Compact the cache database, reclaiming freed pages when the scheduler allows
+/// it.
 pub fn Fn(
 	Configuration:&Hosted::FactScan::Configuration::Struct,
 ) -> Result<bool, String> {
-
 	let Path = super::Path::Fn(Configuration);
 
-	if !Path.is_file() {
-		return Ok(false);
-	}
+	let Outcome = crate::Derived::Compact::Schedule::Fn(
+		&Path,
+		"fact-cache",
+		&crate::Derived::Compact::Policy::Default(),
+	)?;
 
-	crate::Derived::Compact::Fn(&Path)
+	Ok(Outcome.Compacted)
 }

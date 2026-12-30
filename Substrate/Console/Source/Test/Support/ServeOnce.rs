@@ -1,14 +1,12 @@
 //! # Console::Test::Support::ServeOnce: Accept one HTTP POST on a loopback port, drain its request and answer 204.
 
 pub fn Fn() -> (u16, std::thread::JoinHandle<()>) {
-
 	let Listener = TcpListener::bind("127.0.0.1:0").expect("bind loopback");
 
 	let Port = Listener.local_addr().expect("local address").port();
 
 	(
 		Port,
-
 		std::thread::spawn(move || {
 			loop {
 				let (mut Stream, _) =
@@ -31,10 +29,8 @@ pub fn Fn() -> (u16, std::thread::JoinHandle<()>) {
 
 					if let Some(Head) =
 						Buffer.windows(4).position(|Each| Each == b"\r\n\r\n")
-
 					{
 						if Buffer.len()
-
 							>= Head
 								+ 4
 								+ String::from_utf8_lossy(&Buffer[..Head])
@@ -46,7 +42,6 @@ pub fn Fn() -> (u16, std::thread::JoinHandle<()>) {
 										Value.trim().parse::<usize>().ok()
 									})
 									.unwrap_or(0)
-
 						{
 							break;
 						}

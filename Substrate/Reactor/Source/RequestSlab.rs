@@ -50,12 +50,10 @@ slotmap::new_key_type! {
 /// A generational slab of typed request values.
 #[derive(Debug, Clone)]
 pub struct RequestSlab<T> {
-
 	/// The underlying generational slot map.
 	entries:slotmap::SlotMap<RequestKey, T>,
 }
 
 impl<T> Default for RequestSlab<T> {
-
 	fn default() -> Self { Self::new() }
 }

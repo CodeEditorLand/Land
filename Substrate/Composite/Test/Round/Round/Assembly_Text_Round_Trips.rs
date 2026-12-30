@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut A = Assembly::New("Cache");
 
 	A.Material("Seal").Nested("Core").Require("clock").Provide("table");

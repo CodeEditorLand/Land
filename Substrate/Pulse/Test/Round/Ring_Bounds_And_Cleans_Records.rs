@@ -13,7 +13,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Each = Ring::New(2);
 
 	Each.Push(Word::Note, &["one\ttwo"]);
@@ -36,5 +35,4 @@ fn Fn() {
 }
 
 use Evidential::Record::Word::Enum::Enum as Word;
-
 use Pulse::Capture::Ring::Struct as Ring;

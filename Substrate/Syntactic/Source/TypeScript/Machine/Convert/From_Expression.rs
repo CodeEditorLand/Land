@@ -6,7 +6,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 	Allocator:&Allocator,
 ) -> Option<Model::Value::Enum> {
-
 	match Each {
 		Expression::StringLiteral(One) => {
 			Some(Model::Value::Enum::String(One.value.as_str()?.to_string()))
@@ -66,13 +65,11 @@ fn From_Call(
 
 	Allocator:&Allocator,
 ) -> Option<Model::Value::Enum> {
-
 	if One.optional {
 		return None;
 	}
 
 	let Expression::Identifier(Callee) = One.callee.without_parentheses()
-
 	else {
 		return None;
 	};
@@ -101,7 +98,6 @@ fn From_Call(
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -127,9 +123,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

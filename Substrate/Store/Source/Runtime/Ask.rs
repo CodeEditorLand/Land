@@ -18,20 +18,16 @@
 /// Read every published artefact from the active transaction, the active read
 /// scope's snapshot or one read-only snapshot.
 pub fn Fn(Store:&Path) -> Result<Vec<Published>, String> {
-
 	S!(Guard(
 		Store.is_file(),
-
 		format!(
 			"store absent: `{}` - nothing has published yet",
-
 			Store.display()
 		)
 	));
 
 	Row::Parse_Rows(crate::Foundation::Family::Snapshot::Rows(
 		Store,
-
 		Table::Structure::Record::Artefact::Const,
 	)?)
 }

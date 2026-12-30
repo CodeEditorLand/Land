@@ -9,7 +9,6 @@
 //! - Holds no items.
 
 impl<T> Struct<T> {
-
 	/// An empty group.
 	pub fn Empty() -> Self { Self { Item:Vec::new() } }
 }

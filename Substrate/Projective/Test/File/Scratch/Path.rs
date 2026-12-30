@@ -9,6 +9,5 @@
 //! - Borrows the root path.
 
 impl super::Struct {
-
 	pub(crate) fn Path(&self) -> &std::path::Path { &self.Root }
 }

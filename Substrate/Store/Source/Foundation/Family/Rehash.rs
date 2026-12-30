@@ -4,7 +4,6 @@
 /// family, so a table written before its declaration carried a `Projection`
 /// still gets its canonical digest.
 pub fn Fn(Store:&Path) -> Result<usize, String> {
-
 	if !Store.is_file() {
 		return Ok(0);
 	}
@@ -49,7 +48,6 @@ pub fn Fn(Store:&Path) -> Result<usize, String> {
 
 			S!(Try(Meta.insert(
 				format!("Metadata/{Projection}/digest").as_str(),
-
 				Bytes.as_slice(),
 			)))?;
 		}

@@ -6,14 +6,8 @@
 pub fn Fn(
 	Services:&[crate::Contract::Service::Type],
 
-	References:&std::collections::HashMap<
-		String,
-
-		std::collections::HashSet<String>,
-
-	>,
+	References:&BBTreeMap<String, BBTreeSet<String>>,
 ) -> Vec<Type> {
-
 	let mut Out:Vec<Type> = Vec::new();
 
 	for One in Services {
@@ -46,5 +40,7 @@ pub fn Fn(
 
 	Out
 }
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
 
 use super::*;

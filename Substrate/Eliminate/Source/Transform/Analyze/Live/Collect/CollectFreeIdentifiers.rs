@@ -2,7 +2,6 @@
 
 /// Every bare identifier the expression reads, in visit order.
 pub(in crate::Transform::Analyze::Live) fn Fn(E:&Expr) -> Vec<String> {
-
 	let mut Collector = FreeIdentifierCollector::Struct { Identifiers:vec![] };
 
 	Collector.visit_expr(E);

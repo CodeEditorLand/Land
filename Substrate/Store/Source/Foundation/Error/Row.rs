@@ -13,7 +13,6 @@ pub(super) fn Fn(
 
 	Recovery:&str,
 ) -> Type {
-
 	Type {
 		Boundary:String::from(Boundary),
 

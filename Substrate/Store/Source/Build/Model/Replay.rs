@@ -8,7 +8,6 @@ pub fn Fn(
 
 	State:&crate::Foundation::Replay::State::Struct,
 ) -> String {
-
 	let Rows:Vec<Vec<String>> = State
 		.Inputs
 		.iter()
@@ -17,13 +16,9 @@ pub fn Fn(
 
 	let Table = Projective::Render::Render::Fn(
 		Element,
-
 		"Replay",
-
 		Revision,
-
 		&["Input", "Digest"],
-
 		&Rows,
 	);
 

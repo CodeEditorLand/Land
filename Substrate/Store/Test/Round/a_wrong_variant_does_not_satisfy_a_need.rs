@@ -6,19 +6,14 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("variant");
 
 	// The producer shipped a Static tree.
 	LibraryStore::Runtime::Publish::Fn(
 		&Fixture.Store(),
-
 		"Rest",
-
 		"Tree",
-
 		&Fixture.Tree(),
-
 		"Static",
 	)
 	.expect("publishes");
@@ -27,21 +22,18 @@ fn Fn() {
 	// tree: a variant build must not consume another variant's tree.
 	let Readiness = LibraryStore::Runtime::Poll::Fn(
 		&Fixture.Store(),
-
 		&[Need("Rest", "Tree", "Server")],
 	)
 	.expect("polls");
 
 	assert!(
 		!Readiness.Ready,
-
 		"a Static tree must not satisfy a Server need: {Readiness:?}"
 	);
 
 	// And the refusal names the constraint, not just the kind.
 	assert_eq!(
 		Readiness.Waiting,
-
 		vec![String::from("Rest/Tree (variant Server)")]
 	);
 
@@ -49,7 +41,6 @@ fn Fn() {
 	// means "any", which is how one tree can serve every flavour.
 	let Loose = LibraryStore::Runtime::Poll::Fn(
 		&Fixture.Store(),
-
 		&[Need("Rest", "Tree", "")],
 	)
 	.expect("polls");

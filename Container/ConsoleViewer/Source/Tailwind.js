@@ -1,7 +1,6 @@
 globalThis.tailwind = globalThis.tailwind || {};
 
 globalThis.tailwind.config = {
-
 	darkMode: "class",
 
 	theme: {

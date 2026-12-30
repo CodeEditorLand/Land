@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Consumer = Version::Parse("0.1").expect("parse");
 
 	assert!(Consumer.Compatible_With(&Version::Parse("0.1").expect("parse")));

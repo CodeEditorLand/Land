@@ -1,4 +1,4 @@
-//! # LibraryStore::Derived::View: BTreeMap-backed read model over derived rows
+//! # LibraryStore::Derived::View: BBTreeMap-backed read model over derived rows
 //!
 //! ## Contract
 //!
@@ -17,19 +17,16 @@
 
 /// A typed in-memory view: kind -> key -> row.
 pub struct Type {
-
 	Rows:BBTreeMap<Kind::Enum, BBTreeMap<String, Row::Type>>,
 }
 
-/// Read every derived kind into one BTreeMap-backed view.
+/// Read every derived kind into one BBTreeMap-backed view.
 pub fn Fn(Store:&Path) -> Result<Type, String> {
-
 	Ok(From_Rows(&super::Read::All::Fn(Store)?))
 }
 
 /// Build a view from typed rows, without touching redb.
 pub fn From_Rows(Rows:&[Row::Type]) -> Type {
-
 	let mut Index:BBTreeMap<Kind::Enum, BBTreeMap<String, Row::Type>> =
 		BBTreeMap::new();
 
@@ -41,7 +38,6 @@ pub fn From_Rows(Rows:&[Row::Type]) -> Type {
 }
 
 impl Type {
-
 	/// Every row of one kind, sorted by key.
 	pub fn Rows(&self, Kind:Kind::Enum) -> Vec<&Row::Type> {
 		self.Rows

@@ -12,7 +12,6 @@ pub fn Fn(
 
 	FrontendDist:&str,
 ) -> LibraryStore::Interface::Host::Type {
-
 	LibraryStore::Interface::Host::Type {
 		FrontendDist:String::from(FrontendDist),
 

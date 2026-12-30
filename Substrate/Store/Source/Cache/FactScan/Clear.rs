@@ -9,9 +9,9 @@
 //! - `MUST` treat a failed removal as an error reported to the caller, which
 //!   counts it as a cache error; records are advisory, so clearing only costs
 //!   recomputation.
-//! - `MUST` drop the session and compact the database through `Compact::Fn`
-//!   when at least one record was removed, so the emptied database leaves no
-//!   freed pages in the file.
+//! - `MUST` drop the session and schedule compaction through `Compact::Fn` when
+//!   at least one record was removed, so the emptied database reclaims its
+//!   freed pages when the scheduler thresholds pass.
 //!
 //! ## Limits
 //!
@@ -24,7 +24,6 @@ pub fn Fn(
 
 	Clock:&dyn Hosted::Time::Clock,
 ) -> Result<usize, String> {
-
 	let _Now = Clock.Wall_Millis();
 
 	if !super::Path::Fn(Configuration).is_file() {

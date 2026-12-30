@@ -23,12 +23,12 @@
 //!   `Text`, `Raw`, `Fragment`, `Escape`).
 //! - `Hex` owns lowercase hex encoding (`Fn`) and whitespace-tolerant hex
 //!   decoding (`Decode`).
-//! - `Digest` owns SHA-256 file, byte and incremental stream digests (`File`,
-//!   `Bytes`, `Stream`), one-shot SHA-512 (`SHA512`), HMAC-SHA256 signing and
-//!   verification (`HMAC`), FNV-1a 32/64-bit digests (`Fnv32`, `Fnv64`) and the
-//!   SHA-256 shape validators (`Is_Valid` for either case, `Is_Canonical` for
-//!   the lowercase spelling `Bytes` emits); it is the one digest and MAC owner
-//!   for every Element and Substrate.
+//! - `Digest` owns SHA-256 file, byte, incremental stream and canonical row
+//!   digests (`File`, `Bytes`, `Stream`, `Rows`), one-shot SHA-512 (`SHA512`),
+//!   HMAC-SHA256 signing and verification (`HMAC`), FNV-1a 32/64-bit digests
+//!   (`Fnv32`, `Fnv64`) and the SHA-256 shape validators (`Is_Valid` for either
+//!   case, `Is_Canonical` for the lowercase spelling `Bytes` emits); it is the
+//!   one digest and MAC owner for every Element and Substrate.
 //! - `Identity` owns typed identifier newtypes (`RequestID`, `SessionID`,
 //!   `RunID`, `CorrelationID`), UUID v4 minting (hyphenated and simple) and
 //!   validation (`UUID`), OS-backed random bytes/hex (`Random`), a thread-safe
@@ -52,6 +52,13 @@
 //!   envelopes, atomic sharded records, locked GC/clear, bounded rayon pools
 //!   and typed scan counters. Fact producers (Rest, Maintain and future
 //!   scanners) delegate to it instead of keeping local cache copies.
+//! - `Scan` owns the one shared incremental file and directory scanner
+//!   (`Options`, `Files`, `Cache`, `File`, `Tree`, `Size`, `Metrics`): filtered
+//!   sorted walks, stamp-validated per-file digest/text/parsed-metadata reuse,
+//!   directory fingerprint/manifest reuse behind `Hosted::Digest` and every
+//!   Maintain collector, persistent parsed/directory records in the shared
+//!   `Cache::Manager` family `collector-scan` when a collector binds its root,
+//!   and typed cache decision counters; bounded and advisory.
 //! - `Debounce` owns bounded latest-value keyed coalescing (`Coalescer`,
 //!   `Options`, `Arm`, `Stats`, `Submit_Outcome`, `Tick_Outcome`,
 //!   `Dispose_Outcome`) with generation-checked ticks and one owned Tokio timer
@@ -88,9 +95,11 @@
 //!   policy shared by generated DTO checks and protocol handlers.
 //! - `Cache` owns the shared content-addressed skip-cache mechanics (`Limits`,
 //!   `Lock`, `Enabled`, `Clean`, `Collect_Sources`, `Valid_Path`,
-//!   `Sweep_Temps`): env-bounded limits, token-checked advisory lock, lexical
-//!   path cleanup, Rust source collection and stale temp sweeping used by the
-//!   Rest build cache and Eliminate emit cache.
+//!   `Sweep_Temps`, `Bounded`): env-bounded limits, token-checked advisory
+//!   lock, lexical path cleanup, Rust source collection, stale temp sweeping
+//!   and the one bounded least-recently-used memo used by the Rest build cache,
+//!   Eliminate emit cache, compiled Glob/Regex pattern caches and the
+//!   derivation key memo.
 //! - `Persistence` owns the one typed versioned record persistence layer
 //!   (`Record`, `Migration`, `Options`, `Change`, `Error`, `Store`): schema and
 //!   version envelope with legacy bare-map migration, atomic writes through
@@ -319,6 +328,8 @@ pub mod Stdio;
 pub mod Stage;
 
 pub mod Provenance;
+
+pub mod Scan;
 
 pub mod Text;
 

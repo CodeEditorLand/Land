@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Kind::Missing.Name(), "missing");
 
 	assert_eq!(Kind::Invalid.Name(), "invalid");

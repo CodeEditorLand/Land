@@ -19,7 +19,6 @@ pub const CurrentVersion:u32 = 1;
 /// `Migration::Apply`.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct Record {
-
 	/// Envelope format marker (`Format`).
 	#[serde(rename = "format")]
 	pub Format:String,
@@ -39,13 +38,12 @@ pub struct Record {
 
 	/// Deterministically ordered entry map.
 	#[serde(rename = "entries")]
-	pub Entries:BTreeMap<String, Value>,
+	pub Entries:BBTreeMap<String, Value>,
 }
 
 /// Result of decoding one persisted payload.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Decoded {
-
 	/// Migrated current-version record.
 	pub Record:Record,
 
@@ -54,7 +52,6 @@ pub struct Decoded {
 }
 
 impl Record {
-
 	/// Creates an empty current-version record for `Schema`.
 	pub fn Empty(Schema:&str) -> Record {
 		Record {
@@ -66,7 +63,7 @@ impl Record {
 
 			Updated:0,
 
-			Entries:BTreeMap::new(),
+			Entries:BBTreeMap::new(),
 		}
 	}
 
@@ -74,7 +71,7 @@ impl Record {
 	pub fn New(
 		Schema:&str,
 
-		Entries:BTreeMap<String, Value>,
+		Entries:BBTreeMap<String, Value>,
 
 		Updated:u64,
 	) -> Record {
@@ -115,7 +112,6 @@ impl Record {
 			Error::Serialization {
 				Description:format!(
 					"parse persisted record '{}': {Cause}",
-
 					Path.display()
 				),
 
@@ -143,7 +139,6 @@ impl Record {
 				Error::Serialization {
 					Description:format!(
 						"decode persisted record '{}': {Cause}",
-
 						Path.display()
 					),
 
@@ -199,7 +194,6 @@ impl Record {
 						return Err(Error::Serialization {
 							Description:format!(
 								"persisted record '{}' must be a JSON object",
-
 								Path.display()
 							),
 
@@ -233,7 +227,7 @@ impl Record {
 						});
 					};
 
-					let mut Entries = BTreeMap::new();
+					let mut Entries = BBTreeMap::new();
 
 					Entries.insert(Entry_Key.to_string(), Value::Array(Items));
 
@@ -270,8 +264,9 @@ impl Record {
 	}
 }
 
-use std::{collections::BTreeMap, path::Path};
+use std::path::Path;
 
+use bbtree::unsync::BBTreeMap;
 use serde_json::Value;
 
 use super::{Codec, Error::Error, Migration, Schema::Legacy, Schema_Registry};

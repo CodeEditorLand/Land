@@ -12,7 +12,6 @@
 
 /// Evaluate one Rail key with provenance.
 pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
-
 	let Capabilities = S!(crate::Contract::Capability::Read(Store) |> Default);
 
 	let Compositions = S!(crate::Contract::Composition::Read(Store) |> Default);
@@ -25,13 +24,9 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 
 	let (Rows, _) = crate::Flow::Rail::Reduce::Fn(
 		&Capabilities,
-
 		&Compositions,
-
 		&Routes,
-
 		&Active,
-
 		&Existing,
 	)?;
 
@@ -42,7 +37,6 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 
 	let Text = format!(
 		"Rail {} state={} seq={} digest={}",
-
 		Row.ID, Row.State, Row.Seq, Row.Digest
 	);
 
@@ -51,11 +45,8 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 
 		vec![
 			(String::from("Capability"), Snapshot.Digest("Capability")?),
-
 			(String::from("Composition"), Snapshot.Digest("Composition")?),
-
 			(String::from("Route"), Snapshot.Digest("Route")?),
-
 			(String::from("Selection"), Snapshot.Digest("Selection")?),
 		]
 	};

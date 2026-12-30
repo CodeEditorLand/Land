@@ -2,16 +2,20 @@
 
 /// Every key the source reads literally in the Land-owned namespaces.
 pub fn Fn(Root:&std::path::Path) -> Vec<String> {
-
 	let mut Out:bbtree::unsync::BBTreeSet<String> =
 		bbtree::unsync::BBTreeSet::new();
 
 	for At in Sources::Fn(Root) {
-		let Ok(Text) = std::fs::read_to_string(&At) else {
-			continue;
-		};
+		let mut Local:bbtree::unsync::BBTreeSet<String> =
+			bbtree::unsync::BBTreeSet::new();
 
-		Scan::Fn(&Text, &mut Out);
+		if Scan::Read(&At, &mut Local).is_err() {
+			continue;
+		}
+
+		for Each in Local {
+			Out.insert(Each);
+		}
 	}
 
 	Out.into_iter().collect()

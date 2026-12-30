@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Start = Start();
 
 	let Steps = vec![
@@ -32,7 +31,6 @@ fn Fn() {
 
 			Dirty:true,
 		},
-
 		State::Step::Struct {
 			VersionTo:3,
 

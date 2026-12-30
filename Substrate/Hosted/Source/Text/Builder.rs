@@ -25,6 +25,5 @@ pub mod Text;
 /// Accumulates text through one canonical interface.
 #[derive(Default)]
 pub struct Struct {
-
 	Buffer:String,
 }

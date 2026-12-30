@@ -14,7 +14,9 @@
 //!   per-row `SourceSHA256` drift against the current upstream source for the
 //!   tables named in `Sources.Tables`.
 //! - `MUST` compare digests over raw bytes; no line-ending or whitespace
-//!   normalisation.
+//!   normalisation. `Add_Table_File` and `Add_Input_File` stream one file's
+//!   digest through `Hosted::Digest::Stream::Read` without loading it whole;
+//!   `Verify_Sources` parses a table straight from a buffered file reader.
 //! - `MUST NOT` write, rename or delete anything; verification is a pure read
 //!   of the tree, the manifest, the inputs and the upstream source files.
 //!
@@ -34,11 +36,11 @@
 //!   their own decode errors.
 
 use std::{
-	collections::{BTreeMap, HashMap},
 	path::{Path, PathBuf},
 	process::Command,
 };
 
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use serde::{Deserialize, Serialize};
 
 /// Schema tag of a fact snapshot manifest.
@@ -47,7 +49,6 @@ pub const Schema:&str = "land.fact-snapshot/1";
 /// One table file recorded in a manifest.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Table {
-
 	/// Number of rows the writer emitted (informational; the digest is the
 	/// authority).
 	#[serde(default)]
@@ -60,7 +61,6 @@ pub struct Table {
 /// The upstream source a fact tree was derived from.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Upstream {
-
 	/// Upstream root relative to the Land root (for example
 	/// `Dependency/Microsoft/Dependency/Editor`).
 	#[serde(default)]
@@ -82,7 +82,6 @@ pub struct Upstream {
 /// The content-addressed snapshot of one generated fact tree.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Manifest {
-
 	/// `Schema` tag.
 	pub Schema:String,
 
@@ -98,18 +97,17 @@ pub struct Manifest {
 
 	/// File name → row count and digest for every table the generator wrote.
 	#[serde(default)]
-	pub Tables:BTreeMap<String, Table>,
+	pub Tables:BBTreeMap<String, Table>,
 
 	/// Root-relative input path → SHA-256 for side-pass inputs outside the
 	/// scanned source tree.
 	#[serde(default)]
-	pub Inputs:BTreeMap<String, String>,
+	pub Inputs:BBTreeMap<String, String>,
 }
 
 /// One freshness finding.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Problem {
-
 	/// Stable machine-readable code.
 	pub Code:String,
 
@@ -118,7 +116,6 @@ pub struct Problem {
 }
 
 impl Problem {
-
 	/// Build one problem.
 	pub fn New(Code:&str, Detail:impl Into<String>) -> Self {
 		Problem { Code:Code.to_string(), Detail:Detail.into() }
@@ -128,7 +125,6 @@ impl Problem {
 /// The result of a read-only freshness check.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Freshness {
-
 	/// True exactly when no problem was found.
 	pub Fresh:bool,
 
@@ -150,7 +146,6 @@ pub struct Freshness {
 
 /// How `Check` resolves and digests row-bearing upstream source files.
 pub struct Sources<'a> {
-
 	/// Fact table names whose rows carry `Module` + `SourceSHA256`.
 	pub Tables:&'a [&'a str],
 
@@ -163,7 +158,6 @@ pub struct Sources<'a> {
 }
 
 impl Manifest {
-
 	/// Start an empty manifest for one generator.
 	pub fn New(Generator:&str, Version:&str) -> Self {
 		Manifest {
@@ -175,9 +169,9 @@ impl Manifest {
 
 			Upstream:Upstream::default(),
 
-			Tables:BTreeMap::new(),
+			Tables:BBTreeMap::new(),
 
-			Inputs:BTreeMap::new(),
+			Inputs:BBTreeMap::new(),
 		}
 	}
 
@@ -185,15 +179,56 @@ impl Manifest {
 	pub fn Add_Table(&mut self, Name:&str, Rows:usize, Bytes:&[u8]) {
 		self.Tables.insert(
 			Name.to_string(),
-
 			Table { Rows, SHA256:crate::Digest::Bytes::Fn(Bytes) },
 		);
+	}
+
+	/// Record one table file's streaming digest and row count without loading
+	/// the file into memory.
+	///
+	/// # Errors
+	///
+	/// Returns the underlying I/O error when the file cannot be opened or read.
+	pub fn Add_Table_File(
+		&mut self,
+
+		Name:&str,
+
+		Rows:usize,
+
+		Path:&Path,
+	) -> std::io::Result<()> {
+		let (SHA256, _) = crate::Digest::Stream::Read(Path)?;
+
+		self.Tables.insert(Name.to_string(), Table { Rows, SHA256 });
+
+		Ok(())
 	}
 
 	/// Record one input's bytes under its root-relative path.
 	pub fn Add_Input(&mut self, Relative:&str, Bytes:&[u8]) {
 		self.Inputs
 			.insert(Relative.to_string(), crate::Digest::Bytes::Fn(Bytes));
+	}
+
+	/// Record one input file's streaming digest under its root-relative path
+	/// without loading the file into memory.
+	///
+	/// # Errors
+	///
+	/// Returns the underlying I/O error when the file cannot be opened or read.
+	pub fn Add_Input_File(
+		&mut self,
+
+		Relative:&str,
+
+		Path:&Path,
+	) -> std::io::Result<()> {
+		let (SHA256, _) = crate::Digest::Stream::Read(Path)?;
+
+		self.Inputs.insert(Relative.to_string(), SHA256);
+
+		Ok(())
 	}
 
 	/// Check every recorded table against its recorded digest.
@@ -212,10 +247,8 @@ impl Manifest {
 					if !Actual.eq_ignore_ascii_case(&Table.SHA256) {
 						Problems.push(Problem::New(
 							"table-digest",
-
 							format!(
 								"{Name}: manifest={} actual={Actual}",
-
 								Table.SHA256
 							),
 						));
@@ -225,7 +258,6 @@ impl Manifest {
 				Err(Why) => {
 					Problems.push(Problem::New(
 						"table-missing",
-
 						format!("{Name}: {Why}"),
 					))
 				},
@@ -247,7 +279,6 @@ impl Manifest {
 					if !Actual.eq_ignore_ascii_case(Recorded) {
 						Problems.push(Problem::New(
 							"input-digest",
-
 							format!(
 								"{Relative}: manifest={Recorded} actual={Actual}"
 							),
@@ -258,7 +289,6 @@ impl Manifest {
 				Err(Why) => {
 					Problems.push(Problem::New(
 						"input-missing",
-
 						format!("{Relative}: {Why}"),
 					))
 				},
@@ -284,23 +314,18 @@ impl Manifest {
 			.arg(&Upstream)
 			.args(["rev-parse", "HEAD"])
 			.output()
-
 		{
 			Ok(Output) if Output.status.success() => {
 				let Current =
 					String::from_utf8_lossy(&Output.stdout).trim().to_string();
 
 				if !Current.is_empty()
-
 					&& !Current.eq_ignore_ascii_case(&self.Upstream.Commit)
-
 				{
 					Problems.push(Problem::New(
 						"upstream-commit",
-
 						format!(
 							"{}: manifest={} current={Current}",
-
 							self.Upstream.Root, self.Upstream.Commit
 						),
 					));
@@ -328,18 +353,17 @@ impl Manifest {
 
 		let mut Rows_Checked = 0usize;
 
-		let mut Cache:HashMap<String, Option<String>> = HashMap::new();
+		let mut Cache:BBTreeMap<String, Option<String>> = BBTreeMap::new();
 
 		for Name in Sources.Tables {
 			let Path = Dir.join(format!("{Name}.json"));
 
-			let Text = match std::fs::read_to_string(&Path) {
-				Ok(Text) => Text,
+			let File = match std::fs::File::open(&Path) {
+				Ok(File) => File,
 
 				Err(Why) => {
 					Problems.push(Problem::New(
 						"source-table-missing",
-
 						format!("{Name}.json: {Why}"),
 					));
 
@@ -347,19 +371,19 @@ impl Manifest {
 				},
 			};
 
-			let Value:serde_json::Value = match serde_json::from_str(&Text) {
-				Ok(Value) => Value,
+			let Value:serde_json::Value =
+				match serde_json::from_reader(std::io::BufReader::new(File)) {
+					Ok(Value) => Value,
 
-				Err(Why) => {
-					Problems.push(Problem::New(
-						"source-table-invalid",
+					Err(Why) => {
+						Problems.push(Problem::New(
+							"source-table-invalid",
+							format!("{Name}.json: {Why}"),
+						));
 
-						format!("{Name}.json: {Why}"),
-					));
-
-					continue;
-				},
-			};
+						continue;
+					},
+				};
 
 			let Rows = match Value.as_array() {
 				Some(Rows) => Rows,
@@ -367,7 +391,6 @@ impl Manifest {
 				None => {
 					Problems.push(Problem::New(
 						"source-table-invalid",
-
 						format!("{Name}.json: top level is not an array"),
 					));
 
@@ -379,25 +402,20 @@ impl Manifest {
 				if Table.Rows != Rows.len() {
 					Problems.push(Problem::New(
 						"table-rows",
-
 						format!(
 							"{Name}.json: manifest={} actual={}",
-
 							Table.Rows,
-
 							Rows.len()
 						),
 					));
 				}
 			}
 
-			let mut Reported:std::collections::BTreeSet<String> =
-				std::collections::BTreeSet::new();
+			let mut Reported:BBTreeSet<String> = BBTreeSet::new();
 
 			for Row in Rows {
 				let Some(Recorded) =
 					Row.get("SourceSHA256").and_then(|Each| Each.as_str())
-
 				else {
 					continue;
 				};
@@ -412,7 +430,6 @@ impl Manifest {
 				if Module.is_empty() {
 					Problems.push(Problem::New(
 						"source-module-missing",
-
 						format!(
 							"{Name}.json: a row with SourceSHA256 has no Module"
 						),
@@ -450,7 +467,6 @@ impl Manifest {
 						if Reported.insert(Key) {
 							Problems.push(Problem::New(
 								"source-missing",
-
 								format!("{Name}.json: {Module} is missing"),
 							));
 						}
@@ -463,7 +479,6 @@ impl Manifest {
 							if Reported.insert(Key) {
 								Problems.push(Problem::New(
 									"source-digest",
-
 									format!(
 										"{Name}.json: {Module} recorded={Recorded} actual={Actual}"
 									),
@@ -491,16 +506,13 @@ pub fn Check_Manifest(
 
 	Sources:&Sources<'_>,
 ) -> Freshness {
-
 	let mut Problems:Vec<Problem> = Vec::new();
 
 	if Manifest.Schema != Schema {
 		Problems.push(Problem::New(
 			"manifest",
-
 			format!(
 				"fact snapshot schema `{}` is not `{Schema}`",
-
 				Manifest.Schema
 			),
 		));

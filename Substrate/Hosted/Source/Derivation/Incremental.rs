@@ -20,22 +20,33 @@
 //!   bytes))` and no bytes are read; on a miss the raw bytes are built (in
 //!   parallel, deterministically ordered) and the key is computed once. The
 //!   key, certificate rows and domain outputs are therefore unchanged.
-//! - **Base-key cache.** A process-local bounded memo and one persistent record
-//!   per `(MachineVersion, Domain, Version, Descriptor)` under
-//!   `<root>/keys/<sha256(slot)>.json` store `(signature, key)`. The signature
-//!   is a SHA-256 over the literal fingerprint parts and, for every file part,
-//!   its label, path and metadata stamp (`Stamp`: size, mtime, change/ctime,
-//!   creation time, file id/inode, volume/device, attributes). Any content,
-//!   metadata, option, part-order, version or machine-version change alters the
-//!   signature and forces a raw rebuild; the record is then replaced.
+//! - **Base-key cache.** A process-local `Hosted::Cache::Bounded` memo and one
+//!   persistent `Hosted::Cache::Manager` entry per `(MachineVersion, Domain,
+//!   Version, Descriptor)` (namespace `derivation-key`, name = slot, producer =
+//!   `KEY_RECORD_SCHEMA`, source = signature) store `(signature, key)`. The
+//!   signature is a SHA-256 over the literal fingerprint parts and, for every
+//!   file part, its label, path and metadata stamp (`Stamp`: size, mtime,
+//!   change/ctime, creation time, file id/inode, volume/device, attributes).
+//!   Any content, metadata, option, part-order, version or machine-version
+//!   change alters the signature and forces a raw rebuild; the entry is then
+//!   replaced. No bespoke `keys/*.json` file is written.
 //! - **File-digest cache.** `File_Digest_IO(Path)` returns `(lowercase SHA-256
-//!   hex, byte length)` of one file's raw bytes. In `Auto` a process-local memo
-//!   and a persistent sharded digest map under `<root>/digests/<shard>.json`
-//!   (64 fixed shards, bounded in file count) are consulted after stamping the
-//!   file; a matching stamp returns the cached digest without reading the file.
-//!   On a miss the file is read and hashed and both caches are updated (shards
-//!   flush every 32 inserts and on `Flush()`/root switch;
-//!   `Machine::Derive`/`Key_Of` flush at the end).
+//!   hex, byte length)` of one file's raw bytes. In `Auto` a process-local
+//!   `Hosted::Cache::Bounded` memo and one persistent `Hosted::Cache::Manager`
+//!   entry per normalized path (namespace `derivation-digest`, name = path,
+//!   producer = `DIGEST_RECORD_SCHEMA`, source = path digest) are consulted
+//!   after stamping the file; a matching stamp returns the cached digest
+//!   without reading the file. On a miss the file is streamed in bounded
+//!   chunks through `Hosted::Digest::Stream::Read` and both caches are updated
+//!   through the shared owner. No bespoke `digests/*.json` shard file is
+//!   written; `Flush()` is retained as a no-op because every persistent write
+//!   commits through the manager on insert.
+//! - **Streaming raw digest.** `Raw_Digest` (the raw path behind every digest
+//!   cache miss, `Off` mode, untrusted stamp and `Verify` audit) hashes the
+//!   file in bounded 64 KiB chunks through `Hosted::Digest::Stream::Read`; no
+//!   whole-file buffer is allocated, and the digest and byte length are
+//!   identical to `Digest::Bytes` over the same raw bytes with the same
+//!   `io::Result<(String, u64)>` error contract.
 //! - **Trust model.** The fast path trusts the filesystem's metadata change
 //!   signals. On Unix the stamp includes `ctime`, which the kernel updates on
 //!   every write, truncate, rename, chmod or timestamp change, so rewriting
@@ -57,16 +68,19 @@
 //!   returns the lowest-index error; `Cancel` stops admission and yields
 //!   `Map_Outcome::Cancelled` when no error was recorded. `Walk_Files` walks
 //!   roots with a bounded pool and returns sorted absolute file paths.
-//! - **Bounds and failure policy.** The key memo holds at most 1024 entries;
-//!   the digest memo at most 262144 entries; the key directory is pruned to 256
-//!   records (oldest by mtime) after a write; digest storage is 64 fixed
-//!   shards. Every cache read is advisory: a corrupt, undecodable, truncated or
-//!   missing record is a miss. Every cache write is best effort: an unwritable
-//!   cache root never fails a derivation or a digest and degrades to the
-//!   process-local memo only. The cache lives under the OS temp directory (or
-//!   `LAND_DERIVER_CACHE_DIR`), never inside the repository, so a
+//! - **Bounds and failure policy.** Both process-local memos are
+//!   `Hosted::Cache::Bounded` memos: the key memo holds at most 1024 entries
+//!   and the digest memo at most 262144 entries. Persistent key records are
+//!   pruned to 256 entries (oldest by manager `Updated` time) after a write;
+//!   persistent digest records are one manager entry per path. Every cache read
+//!   is advisory: a corrupt, undecodable, truncated or missing manager entry is
+//!   a miss. Every cache write is best effort: an unwritable cache root never
+//!   fails a derivation or a digest and degrades to the process-local memo
+//!   only. The shared `Hosted::Cache::Manager` owns the persistent records
+//!   under the cache root (`LAND_DERIVER_CACHE_DIR`, default `<OS
+//!   temp>/land-deriver-cache-v1`), never inside the repository, so a
 //!   `Machine::Check` with the cache enabled still writes no repository
-//!   artifact.
+//!   artifact and no bespoke key/digest JSON file exists.
 //! - **No stale reuse on failure.** Missing/unreadable/non-regular files are
 //!   never served from the key cache; `Fingerprint_Of` falls back to the raw
 //!   path so the caller receives the same `Input` error as `Fingerprint::Path`.
@@ -79,9 +93,10 @@
 //! - A `Fingerprint` returned from a cache hit carries no raw bytes
 //!   (`As_Bytes()` is empty); callers must not append to it after the helper
 //!   returns (any `Bytes`/`Text` call clears the precomputed key).
-//! - The persistent caches have no cross-process lock; concurrent writers
-//!   atomically replace records and may drop each other's advisory entries
-//!   (recomputed on the next miss), never a derivation result.
+//! - Persistent records are `Hosted::Cache::Manager` entries (its atomic
+//!   temporary-sibling replace); concurrent writers may replace each other's
+//!   advisory entries (recomputed on the next miss), never a derivation result.
+//!   Key pruning uses the manager's guarded eviction.
 //! - The digest cache keys on the lexically absolute path as supplied; a
 //!   different spelling of the same file is a separate entry, not a wrong hit.
 //! - No benchmark or test code runs during a normal build; tests live in the
@@ -89,7 +104,6 @@
 
 use std::{
 	cell::RefCell,
-	collections::{HashMap, VecDeque},
 	io,
 	path::{Path, PathBuf},
 	sync::{
@@ -116,36 +130,34 @@ pub const WORKERS_ENV:&str = "LAND_DERIVER_WORKERS";
 /// Schema tag of one persistent base-key record.
 pub const KEY_RECORD_SCHEMA:&str = "land.derivation-key-cache/1";
 
-/// Schema tag of one persistent digest shard.
+/// Schema tag of one persistent digest record.
 pub const DIGEST_RECORD_SCHEMA:&str = "land.derivation-digest-cache/1";
+
+/// Shared-cache namespace of persistent base-key entries.
+pub const KEY_CACHE_NAMESPACE:&str = "derivation-key";
+
+/// Shared-cache namespace of persistent file-digest entries.
+pub const DIGEST_CACHE_NAMESPACE:&str = "derivation-digest";
 
 /// Maximum entries kept in the process-local base-key memo.
 const KEY_MEMO_BOUND:usize = 1024;
 
-/// Maximum records kept under `<root>/keys` before oldest-first pruning.
+/// Maximum persistent base-key entries kept before oldest-first pruning.
 const KEY_FILES_BOUND:usize = 256;
 
 /// Maximum entries kept in the process-local digest memo.
 const DIGEST_MEMO_BOUND:usize = 262_144;
 
-/// Fixed number of persistent digest shards.
-const DIGEST_SHARDS:u8 = 64;
-
-/// Inserts into one digest shard before it is flushed to disk.
-const SHARD_FLUSH_EVERY:usize = 32;
-
 /// Files read per bounded parallel batch while building a raw fingerprint.
 const READ_CHUNK:usize = 64;
 
 fn Lock<T>(Value:&Mutex<T>) -> MutexGuard<'_, T> {
-
 	Value.lock().unwrap_or_else(crate::Poison::Recover::Fn)
 }
 
 /// Incremental-cache mode.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Mode {
-
 	/// No cache is read or written; the raw path runs unchanged.
 	Off,
 
@@ -157,7 +169,6 @@ pub enum Mode {
 }
 
 impl Mode {
-
 	/// Parse `LAND_DERIVER_CACHE`; anything unrecognised is `Off`.
 	pub fn From_Env() -> Mode {
 		match crate::Environment::Read::String(CACHE_ENV) {
@@ -181,10 +192,8 @@ pub fn Enabled() -> bool { Mode::From_Env() != Mode::Off }
 
 /// Bounded worker count for parallel reads, walks and hashing.
 pub fn Workers() -> usize {
-
 	crate::Execution::Worker::Resolve_Environment(
 		crate::Execution::Worker::Workload::Derivation,
-
 		crate::Environment::Typed::ReadLandDeriverWorkers(),
 	)
 }
@@ -192,7 +201,6 @@ pub fn Workers() -> usize {
 /// One resolved cache configuration.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Policy {
-
 	/// Cache mode.
 	pub Mode:Mode,
 
@@ -204,7 +212,6 @@ pub struct Policy {
 }
 
 impl Policy {
-
 	/// The uncached raw path.
 	pub fn Off() -> Self { Policy { Mode:Mode::Off, Root:None, Workers:1 } }
 
@@ -236,12 +243,10 @@ thread_local! {
 
 /// RAII guard restoring the enclosing machine version when a fingerprint ends.
 pub(super) struct Machine_Scope {
-
 	Previous:Option<String>,
 }
 
 impl Drop for Machine_Scope {
-
 	fn drop(&mut self) {
 		let Previous = self.Previous.take();
 
@@ -254,7 +259,6 @@ impl Drop for Machine_Scope {
 /// Enter a machine fingerprint scope for `Version`; the base-key cache is
 /// only consulted while a scope is active.
 pub(super) fn Enter_Machine(Version:&str) -> Machine_Scope {
-
 	let Previous = MACHINE_VERSION
 		.with(|Slot| Slot.borrow_mut().replace(Version.to_string()));
 
@@ -262,14 +266,12 @@ pub(super) fn Enter_Machine(Version:&str) -> Machine_Scope {
 }
 
 fn Current_Machine() -> Option<String> {
-
 	MACHINE_VERSION.with(|Slot| Slot.borrow().clone())
 }
 
 /// One ordered part of a raw-byte fingerprint.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Part {
-
 	/// Literal bytes appended as one length-prefixed part
 	/// (`Fingerprint::Bytes`).
 	Bytes(Vec<u8>),
@@ -281,7 +283,6 @@ pub enum Part {
 }
 
 impl Part {
-
 	/// One length-prefixed UTF-8 text part (`Fingerprint::Text`).
 	pub fn Text(Text:&str) -> Self { Part::Bytes(Text.as_bytes().to_vec()) }
 
@@ -311,7 +312,6 @@ impl Part {
 /// One file's metadata stamp; every field participates in the cache signature.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Stamp {
-
 	/// File size in bytes.
 	pub Size:u64,
 
@@ -349,10 +349,14 @@ pub struct Stamp {
 	pub Trusted:bool,
 }
 
+impl Stamp {
+	/// Read the metadata stamp of one path.
+	pub fn Read(Path:&Path) -> io::Result<Stamp> { Stamp_Of(Path) }
+}
+
 /// Read the metadata stamp of one path.
 #[cfg(unix)]
 fn Stamp_Of(Path:&Path) -> io::Result<Stamp> {
-
 	use std::os::unix::fs::MetadataExt;
 
 	let Meta = std::fs::metadata(Path)?;
@@ -396,7 +400,6 @@ fn Stamp_Of(Path:&Path) -> io::Result<Stamp> {
 /// Read the Windows change time (FILETIME ticks) of an open file handle.
 #[cfg(windows)]
 fn Change_Time(File:&std::fs::File) -> Option<i64> {
-
 	use std::os::windows::io::AsRawHandle;
 
 	#[repr(C)]
@@ -441,11 +444,8 @@ fn Change_Time(File:&std::fs::File) -> Option<i64> {
 	let Succeeded = unsafe {
 		GetFileInformationByHandleEx(
 			File.as_raw_handle() as *mut std::ffi::c_void,
-
 			0,
-
 			&mut Info as *mut File_Basic_Info as *mut std::ffi::c_void,
-
 			std::mem::size_of::<File_Basic_Info>() as u32,
 		)
 	};
@@ -456,7 +456,6 @@ fn Change_Time(File:&std::fs::File) -> Option<i64> {
 /// Read the Windows NTFS file index and volume serial of an open file handle.
 #[cfg(windows)]
 fn File_Identity(File:&std::fs::File) -> Option<(u64, u64)> {
-
 	use std::os::windows::io::AsRawHandle;
 
 	#[repr(C)]
@@ -523,14 +522,12 @@ fn File_Identity(File:&std::fs::File) -> Option<(u64, u64)> {
 	let Succeeded = unsafe {
 		GetFileInformationByHandle(
 			File.as_raw_handle() as *mut std::ffi::c_void,
-
 			&mut Info,
 		)
 	};
 
 	(Succeeded != 0).then(|| {
 		let File_ID = (u64::from(Info.File_Index_High) << 32)
-
 			| u64::from(Info.File_Index_Low);
 
 		(File_ID, u64::from(Info.Volume_Serial_Number))
@@ -541,7 +538,6 @@ fn File_Identity(File:&std::fs::File) -> Option<(u64, u64)> {
 /// time and file identity through an open handle).
 #[cfg(windows)]
 fn Stamp_Of(Path:&Path) -> io::Result<Stamp> {
-
 	use std::os::windows::fs::MetadataExt;
 
 	let Meta = std::fs::metadata(Path)?;
@@ -594,7 +590,6 @@ fn Stamp_Of(Path:&Path) -> io::Result<Stamp> {
 /// Read the metadata stamp of one path (other platforms: untrusted).
 #[cfg(not(any(unix, windows)))]
 fn Stamp_Of(Path:&Path) -> io::Result<Stamp> {
-
 	let Meta = std::fs::metadata(Path)?;
 
 	let (Modified, Modified_Nanos) = Meta
@@ -635,17 +630,11 @@ fn Stamp_Of(Path:&Path) -> io::Result<Stamp> {
 }
 
 fn Normalized_Path(Path:&Path) -> PathBuf {
-
 	std::path::absolute(Path).unwrap_or_else(|_| Path.to_path_buf())
 }
 
 fn Raw_Digest(Path:&Path) -> io::Result<(String, u64)> {
-
-	let Bytes = std::fs::read(Path)?;
-
-	let SHA = crate::Digest::Bytes::Fn(&Bytes);
-
-	Ok((SHA, Bytes.len() as u64))
+	crate::Digest::Stream::Read(Path)
 }
 
 /// Lowercase SHA-256 hex and byte length of one file's raw bytes.
@@ -654,7 +643,6 @@ fn Raw_Digest(Path:&Path) -> io::Result<(String, u64)> {
 ///
 /// Returns the underlying I/O error when the file cannot be read.
 pub fn File_Digest_IO(Path:&Path) -> io::Result<(String, u64)> {
-
 	File_Digest_Policy(&Policy::From_Env(), Path)
 }
 
@@ -668,7 +656,6 @@ pub fn File_Digest_With(
 
 	Path:&Path,
 ) -> io::Result<(String, u64)> {
-
 	File_Digest_Policy(Policy, Path)
 }
 
@@ -678,14 +665,12 @@ pub fn File_Digest_With(
 ///
 /// Returns `read <path>: <error>` when the file cannot be read.
 pub fn File_Digest(Path:&Path) -> Result<(String, u64), String> {
-
 	File_Digest_IO(Path)
 		.map_err(|Why| format!("read {}: {Why}", Path.display()))
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 struct Digest_Record {
-
 	#[serde(flatten)]
 	Stamp:Stamp,
 
@@ -695,37 +680,13 @@ struct Digest_Record {
 }
 
 impl Digest_Record {
-
 	fn Of(Stamp:&Stamp, SHA256:&str, Bytes:u64) -> Self {
 		Digest_Record { Stamp:*Stamp, SHA256:SHA256.to_string(), Bytes }
 	}
 }
 
-#[derive(Serialize, Deserialize)]
-struct Shard_File {
-
-	Schema:String,
-
-	Entries:HashMap<String, Digest_Record>,
-}
-
-#[derive(Serialize)]
-struct Shard_Out<'a> {
-
-	Schema:&'a str,
-
-	Entries:&'a HashMap<String, Digest_Record>,
-}
-
-struct Shard_State {
-
-	Entries:HashMap<String, Digest_Record>,
-
-	Dirty:usize,
-}
-
+#[derive(Clone)]
 struct Digest_Memo {
-
 	Stamp:Stamp,
 
 	SHA256:String,
@@ -734,63 +695,29 @@ struct Digest_Memo {
 }
 
 struct Digest_State {
-
 	Root:Option<PathBuf>,
 
-	Entries:HashMap<PathBuf, Digest_Memo>,
-
-	Shards:HashMap<u8, Shard_State>,
+	Entries:crate::Cache::Bounded::Struct<PathBuf, Digest_Memo>,
 }
 
 impl Digest_State {
-
 	fn Empty() -> Self {
 		Digest_State {
 			Root:None,
 
-			Entries:HashMap::new(),
-
-			Shards:HashMap::new(),
+			Entries:crate::Cache::Bounded::Struct::New(DIGEST_MEMO_BOUND),
 		}
 	}
 
-	/// Switch to `Root`, flushing dirty shards of the previous root first.
+	/// Switch to `Root`, clearing the process-local memo of the previous root.
 	fn Sync_Root(&mut self, Root:Option<&Path>) {
 		if self.Root.as_deref() == Root {
 			return;
 		}
 
-		if let Some(Old) = self.Root.clone() {
-			self.Flush_To(&Old);
-		}
-
 		self.Root = Root.map(Path::to_path_buf);
 
-		self.Entries.clear();
-
-		self.Shards.clear();
-	}
-
-	fn Ensure_Shard(&mut self, Root:&Path, Shard:u8) {
-		if self.Shards.contains_key(&Shard) {
-			return;
-		}
-
-		let Entries = match std::fs::read_to_string(Shard_Path(Root, Shard)) {
-			Ok(Text) => {
-				match serde_json::from_str::<Shard_File>(&Text) {
-					Ok(File) if File.Schema == DIGEST_RECORD_SCHEMA => {
-						File.Entries
-					},
-
-					_ => HashMap::new(),
-				}
-			},
-
-			Err(_) => HashMap::new(),
-		};
-
-		self.Shards.insert(Shard, Shard_State { Entries, Dirty:0 });
+		self.Entries.Clear();
 	}
 
 	fn Insert(
@@ -806,13 +733,8 @@ impl Digest_State {
 
 		Root:Option<&Path>,
 	) {
-		if self.Entries.len() >= DIGEST_MEMO_BOUND {
-			self.Entries.clear();
-		}
-
-		self.Entries.insert(
+		self.Entries.Put(
 			File_Path.clone(),
-
 			Digest_Memo { Stamp:*Stamp, SHA256:SHA256.to_string(), Bytes },
 		);
 
@@ -820,120 +742,87 @@ impl Digest_State {
 			return;
 		};
 
-		let Shard = Shard_Of(&File_Path);
+		let Some(Manager_Key) = Digest_Manager_Key(&File_Path) else {
+			return;
+		};
 
-		self.Ensure_Shard(Root, Shard);
+		let Record = Digest_Record::Of(Stamp, SHA256, Bytes);
 
-		let Path_Key = File_Path.to_string_lossy().into_owned();
-
-		if let Some(State) = self.Shards.get_mut(&Shard) {
-			State
-				.Entries
-				.insert(Path_Key, Digest_Record::Of(Stamp, SHA256, Bytes));
-
-			State.Dirty += 1;
-
-			if State.Dirty >= SHARD_FLUSH_EVERY {
-				Flush_Shard(Root, Shard, State);
-			}
-		}
-	}
-
-	fn Flush_To(&mut self, Root:&Path) {
-		for (Shard, State) in self.Shards.iter_mut() {
-			if State.Dirty > 0 {
-				Flush_Shard(Root, *Shard, State);
-			}
-		}
+		let _ = Persistent_Manager(Root).Write(&Manager_Key, &Record);
 	}
 }
 
 fn Digest_State() -> &'static Mutex<Digest_State> {
-
 	static STATE:OnceLock<Mutex<Digest_State>> = OnceLock::new();
 
 	STATE.get_or_init(|| Mutex::new(Digest_State::Empty()))
 }
 
-fn Shard_Of(Path:&Path) -> u8 {
-
-	let Text = Path.to_string_lossy();
-
-	let Hash = crate::Digest::Bytes::Fn(Text.as_bytes());
-
-	u8::from_str_radix(&Hash[..2], 16).unwrap_or(0) % DIGEST_SHARDS
+/// The shared cache manager for one persistent cache root.
+fn Persistent_Manager(Root:&Path) -> crate::Cache::Manager::Manager {
+	crate::Cache::Manager::Manager::New(
+		Root,
+		crate::Cache::Policy::Struct::Persistent(),
+	)
 }
 
-fn Shard_Path(Root:&Path, Shard:u8) -> PathBuf {
-
-	Root.join("digests").join(format!("{Shard:02x}.json"))
+/// The shared-cache key of one persistent base-key record.
+fn Key_Manager_Key(
+	Slot:&str,
+	Signature:&str,
+) -> Option<crate::Cache::Key::Key> {
+	crate::Cache::Key::Key::Of(
+		KEY_CACHE_NAMESPACE,
+		Slot,
+		KEY_RECORD_SCHEMA,
+		Signature,
+	)
+	.ok()
 }
 
-fn Flush_Shard(Root:&Path, Shard:u8, State:&mut Shard_State) {
+/// The shared-cache key of one persistent file-digest record.
+fn Digest_Manager_Key(Path_Key:&Path) -> Option<crate::Cache::Key::Key> {
+	let Name = Path_Key.to_string_lossy().into_owned();
 
-	let Ok(Text) = serde_json::to_string(&Shard_Out {
-		Schema:DIGEST_RECORD_SCHEMA,
+	let Source = crate::Digest::Bytes::Fn(Name.as_bytes());
 
-		Entries:&State.Entries,
-	}) else {
-		// A non-serialisable shard can never be written; stop retrying it on
-		// every insert (the in-memory memo still serves this process).
-		State.Dirty = 0;
-
-		return;
-	};
-
-	// Best effort: a failed write (unwritable/read-only cache root) is
-	// advisory. Reset the counter so a failed flush is retried only after the
-	// next batch of inserts, never on every insert.
-	let _ = crate::File::WriteAtomic::Fn(&Shard_Path(Root, Shard), &Text);
-
-	State.Dirty = 0;
+	crate::Cache::Key::Key::Of(
+		DIGEST_CACHE_NAMESPACE,
+		&Name,
+		DIGEST_RECORD_SCHEMA,
+		&Source,
+	)
+	.ok()
 }
 
-/// Flush every dirty digest shard of the current cache root (best effort).
-pub fn Flush() {
-
-	let mut State = Lock(Digest_State());
-
-	if let Some(Root) = State.Root.clone() {
-		State.Flush_To(&Root);
-	}
-}
+/// Retained for callers: persistent records commit through the shared manager
+/// on insert, so there are no dirty shards to flush.
+pub fn Flush() {}
 
 /// Drop every in-memory entry and remove the persistent cache below `Root`.
 ///
-/// Dirty digest shards of the current root are flushed first so a concurrent
-/// reader/test that shares the process memo does not lose its pending record.
+/// Persistent records live in the shared `Hosted::Cache::Manager` under
+/// `Root`; clearing the manager and then the root directory matches the old
+/// whole-cache removal while keeping process memos empty.
 pub fn Clear(Root:&Path) {
-
 	{
 		let mut State = Lock(Digest_State());
 
-		if let Some(Current) = State.Root.clone() {
-			State.Flush_To(&Current);
-		}
-
-		State.Entries.clear();
-
-		State.Shards.clear();
+		State.Entries.Clear();
 
 		State.Root = None;
 	}
 
-	{
-		let mut Memo = Lock(Key_Memo());
+	Lock(Key_Memo()).Clear();
 
-		Memo.Entries.clear();
-
-		Memo.Order.clear();
+	if Root.is_dir() {
+		let _ = Persistent_Manager(Root).Clear();
 	}
 
 	let _ = std::fs::remove_dir_all(Root);
 }
 
 fn File_Digest_Policy(Policy:&Policy, Path:&Path) -> io::Result<(String, u64)> {
-
 	if Policy.Mode == Mode::Off {
 		return Raw_Digest(Path);
 	}
@@ -946,54 +835,48 @@ fn File_Digest_Policy(Policy:&Policy, Path:&Path) -> io::Result<(String, u64)> {
 
 	let Path_Key = Normalized_Path(Path);
 
-	// Process-local memo first.
+	// Process-local bounded memo first.
 	{
 		let mut State = Lock(Digest_State());
 
 		State.Sync_Root(Policy.Root.as_deref());
 
-		if let Some(Entry) = State.Entries.get(&Path_Key) {
+		if let Some(Entry) = State.Entries.Get(&Path_Key) {
 			if Entry.Stamp == Stamp && Policy.Mode == Mode::Auto {
-				return Ok((Entry.SHA256.clone(), Entry.Bytes));
+				return Ok((Entry.SHA256, Entry.Bytes));
 			}
 		}
 	}
 
-	// Persistent shard record next.
+	// Shared-cache manager entry next.
 	if let Some(Root) = &Policy.Root {
-		let Shard = Shard_Of(&Path_Key);
+		if let Some(Manager_Key) = Digest_Manager_Key(&Path_Key) {
+			let Hit = match Persistent_Manager(Root)
+				.Read::<Digest_Record>(&Manager_Key)
+			{
+				crate::Cache::Manager::Read::Hit(Record)
+					if Record.Stamp == Stamp
+						&& crate::Digest::Is_Canonical::Fn(&Record.SHA256) =>
+				{
+					Some((Record.SHA256.clone(), Record.Bytes))
+				},
 
-		let mut State = Lock(Digest_State());
+				_ => None,
+			};
 
-		State.Sync_Root(Some(Root.as_path()));
+			if let Some((SHA256, Bytes)) = Hit {
+				let mut State = Lock(Digest_State());
 
-		State.Ensure_Shard(Root, Shard);
+				State.Sync_Root(Some(Root.as_path()));
 
-		let Hit = State
-			.Shards
-			.get(&Shard)
-			.and_then(|Each| {
-				Each.Entries.get(&Path_Key.to_string_lossy().into_owned())
-			})
-			.filter(|Record| {
-				Record.Stamp == Stamp
-					&& crate::Digest::Is_Canonical::Fn(&Record.SHA256)
-			})
-			.map(|Record| (Record.SHA256.clone(), Record.Bytes));
+				State.Entries.Put(
+					Path_Key.clone(),
+					Digest_Memo { Stamp, SHA256:SHA256.clone(), Bytes },
+				);
 
-		if let Some((SHA256, Bytes)) = Hit {
-			if State.Entries.len() >= DIGEST_MEMO_BOUND {
-				State.Entries.clear();
-			}
-
-			State.Entries.insert(
-				Path_Key.clone(),
-
-				Digest_Memo { Stamp, SHA256:SHA256.clone(), Bytes },
-			);
-
-			if Policy.Mode == Mode::Auto {
-				return Ok((SHA256, Bytes));
+				if Policy.Mode == Mode::Auto {
+					return Ok((SHA256, Bytes));
+				}
 			}
 		}
 	}
@@ -1016,7 +899,6 @@ fn File_Digest_Policy(Policy:&Policy, Path:&Path) -> io::Result<(String, u64)> {
 
 /// Seed the digest cache from bytes already read for a raw fingerprint.
 fn Seed_Digest(Policy:&Policy, Path:&Path, Stamp:&Stamp, Bytes:&[u8]) {
-
 	if Policy.Mode == Mode::Off || !Stamp.Is_File || !Stamp.Trusted {
 		return;
 	}
@@ -1024,9 +906,9 @@ fn Seed_Digest(Policy:&Policy, Path:&Path, Stamp:&Stamp, Bytes:&[u8]) {
 	let Path_Key = Normalized_Path(Path);
 
 	{
-		let State = Lock(Digest_State());
+		let mut State = Lock(Digest_State());
 
-		if let Some(Entry) = State.Entries.get(&Path_Key) {
+		if let Some(Entry) = State.Entries.Get(&Path_Key) {
 			if Entry.Stamp == *Stamp {
 				return;
 			}
@@ -1043,20 +925,15 @@ fn Seed_Digest(Policy:&Policy, Path:&Path, Stamp:&Stamp, Bytes:&[u8]) {
 
 	State.Insert(
 		Path_Key,
-
 		Stamp,
-
 		&SHA256,
-
 		Bytes.len() as u64,
-
 		Policy.Root.as_deref(),
 	);
 }
 
 #[derive(Serialize, Deserialize)]
 struct Key_Record {
-
 	Schema:String,
 
 	Machine:String,
@@ -1070,59 +947,21 @@ struct Key_Record {
 	Key:String,
 }
 
-struct Key_Memo {
-
-	Entries:HashMap<String, Key>,
-
-	Order:VecDeque<String>,
-}
-
-fn Key_Memo() -> &'static Mutex<Key_Memo> {
-
-	static MEMO:OnceLock<Mutex<Key_Memo>> = OnceLock::new();
+fn Key_Memo() -> &'static Mutex<crate::Cache::Bounded::Struct<String, Key>> {
+	static MEMO:OnceLock<Mutex<crate::Cache::Bounded::Struct<String, Key>>> =
+		OnceLock::new();
 
 	MEMO.get_or_init(|| {
-		Mutex::new(Key_Memo { Entries:HashMap::new(), Order:VecDeque::new() })
+		Mutex::new(crate::Cache::Bounded::Struct::New(KEY_MEMO_BOUND))
 	})
 }
 
-fn Key_Memo_Get(Slot:&str) -> Option<Key> {
+fn Key_Memo_Get(Slot:&String) -> Option<Key> { Lock(Key_Memo()).Get(Slot) }
 
-	Lock(Key_Memo()).Entries.get(Slot).cloned()
-}
-
-fn Key_Memo_Put(Slot:String, Value:Key) {
-
-	let mut Memo = Lock(Key_Memo());
-
-	if Memo.Entries.contains_key(&Slot) {
-		return;
-	}
-
-	while Memo.Order.len() >= KEY_MEMO_BOUND {
-		match Memo.Order.pop_front() {
-			Some(Old) => {
-				Memo.Entries.remove(&Old);
-			},
-
-			None => break,
-		}
-	}
-
-	Memo.Order.push_back(Slot.clone());
-
-	Memo.Entries.insert(Slot, Value);
-}
+fn Key_Memo_Put(Slot:String, Value:Key) { Lock(Key_Memo()).Put(Slot, Value); }
 
 fn Slot_Of(Machine:&str, Domain:&str, Version:&str, Descriptor:&str) -> String {
-
 	format!("{Machine}\u{1f}{Domain}\u{1f}{Version}\u{1f}{Descriptor}")
-}
-
-fn Key_Record_Path(Root:&Path, Slot:&str) -> PathBuf {
-
-	Root.join("keys")
-		.join(format!("{}.json", crate::Digest::Bytes::Fn(Slot.as_bytes())))
 }
 
 fn Read_Key_Record(
@@ -1138,10 +977,14 @@ fn Read_Key_Record(
 
 	Signature:&str,
 ) -> Option<Key> {
+	let Manager_Key = Key_Manager_Key(Slot, Signature)?;
 
-	let Text = std::fs::read_to_string(Key_Record_Path(Root, Slot)).ok()?;
+	let Record = match Persistent_Manager(Root).Read::<Key_Record>(&Manager_Key)
+	{
+		crate::Cache::Manager::Read::Hit(Record) => Record,
 
-	let Record:Key_Record = serde_json::from_str(&Text).ok()?;
+		_ => return None,
+	};
 
 	if Record.Schema != KEY_RECORD_SCHEMA
 		|| Record.Machine != Machine
@@ -1176,6 +1019,9 @@ fn Write_Key_Record(
 
 	Value:&Key,
 ) {
+	let Some(Manager_Key) = Key_Manager_Key(Slot, Signature) else {
+		return;
+	};
 
 	let Record = Key_Record {
 		Schema:KEY_RECORD_SCHEMA.to_string(),
@@ -1191,74 +1037,62 @@ fn Write_Key_Record(
 		Key:Value.As_Str().to_string(),
 	};
 
-	let Ok(Text) = serde_json::to_string(&Record) else {
-		return;
-	};
+	let Manager = Persistent_Manager(Root);
 
-	if crate::File::WriteAtomic::Fn(&Key_Record_Path(Root, Slot), &Text).is_ok()
-
-	{
-		Prune_Key_Dir(&Root.join("keys"));
+	if Manager.Write(&Manager_Key, &Record).is_ok() {
+		Prune_Key_Entries(&Manager);
 	}
 }
 
-/// Keep the key directory bounded: when it exceeds `KEY_FILES_BOUND` records,
-/// delete the oldest files (by mtime) until only the bound remains.
-fn Prune_Key_Dir(Directory:&Path) {
+/// Keep the persistent base-key entries bounded: when more than
+/// `KEY_FILES_BOUND` records exist, evict the oldest manager entries (by
+/// `Updated`, name as tie-break) through the shared manager's guarded eviction.
+fn Prune_Key_Entries(Manager:&crate::Cache::Manager::Manager) {
+	let mut Records:Vec<crate::Cache::Entry::Entry> = Manager
+		.Entries()
+		.into_iter()
+		.filter(|Each| Each.Namespace == KEY_CACHE_NAMESPACE)
+		.collect();
 
-	let Ok(Entries) = std::fs::read_dir(Directory) else {
+	if Records.len() <= KEY_FILES_BOUND {
 		return;
-	};
+	}
 
-	let mut Files:Vec<(std::time::SystemTime, PathBuf)> = Vec::new();
+	Records.sort_by(|Left, Right| {
+		Left.Updated
+			.cmp(&Right.Updated)
+			.then_with(|| Left.Name.cmp(&Right.Name))
+	});
 
-	for Entry in Entries.flatten() {
-		let Path = Entry.path();
+	let Excess = Records.len() - KEY_FILES_BOUND;
 
-		if Path.extension().and_then(|Each| Each.to_str()) != Some("json") {
-			continue;
+	for Each in Records.into_iter().take(Excess) {
+		if let Ok(Manager_Key) = crate::Cache::Key::Key::Of(
+			&Each.Namespace,
+			&Each.Name,
+			&Each.Producer,
+			&Each.Source,
+		) {
+			let _ = Manager.Evict(&Manager_Key);
 		}
-
-		let Modified = Entry
-			.metadata()
-			.and_then(|Each| Each.modified())
-			.unwrap_or(std::time::UNIX_EPOCH);
-
-		Files.push((Modified, Path));
-	}
-
-	if Files.len() <= KEY_FILES_BOUND {
-		return;
-	}
-
-	Files.sort_by(|Left, Right| Left.0.cmp(&Right.0));
-
-	let Excess = Files.len() - KEY_FILES_BOUND;
-
-	for (_, Path) in Files.into_iter().take(Excess) {
-		let _ = std::fs::remove_file(Path);
 	}
 }
 
 fn Feed(Stream:&mut crate::Digest::Stream::Struct, Bytes:&[u8]) {
-
 	Stream.Update(&(Bytes.len() as u64).to_le_bytes());
 
 	Stream.Update(Bytes);
 }
 
 fn Feed_I64(Stream:&mut crate::Digest::Stream::Struct, Value:i64) {
-
 	Stream.Update(&(Value as u64).to_le_bytes());
 }
 
 fn Feed_U32(Stream:&mut crate::Digest::Stream::Struct, Value:u32) {
-
 	Stream.Update(&Value.to_le_bytes());
 }
 
 fn Feed_Stamp(Stream:&mut crate::Digest::Stream::Struct, Stamp:&Stamp) {
-
 	Stream.Update(&[u8::from(Stamp.Is_File), u8::from(Stamp.Trusted)]);
 
 	Stream.Update(&Stamp.Size.to_le_bytes());
@@ -1295,7 +1129,6 @@ fn Signature_Of(
 
 	Stamps:&[Stamp],
 ) -> String {
-
 	let mut Stream = crate::Digest::Stream::Struct::New();
 
 	Feed(&mut Stream, b"land.derivation-fingerprint-signature/1");
@@ -1358,7 +1191,6 @@ fn Build_Raw(
 
 	Seed:Option<(&Policy, &[Stamp])>,
 ) -> Result<Fingerprint, Error> {
-
 	let Total_Files =
 		Parts.iter().filter(|Each| matches!(Each, Part::File { .. })).count();
 
@@ -1384,7 +1216,6 @@ fn Build_Raw(
 					let Bytes = std::fs::read(Path).map_err(|Why| {
 						Error::Input(
 							"Fingerprint",
-
 							format!("{}: {Why}", Path.display()),
 						)
 					})?;
@@ -1446,7 +1277,6 @@ fn Build_Raw(
 				let Read = match Chunk_Reads
 					.get_mut(Ordinal - Chunk_Start)
 					.and_then(Option::take)
-
 				{
 					Some(Read) => Read,
 
@@ -1456,7 +1286,6 @@ fn Build_Raw(
 				let Bytes = Read.map_err(|Why| {
 					Error::Input(
 						"Fingerprint",
-
 						format!("{}: {Why}", Path.display()),
 					)
 				})?;
@@ -1497,7 +1326,6 @@ pub fn Fingerprint_Of(
 
 	Parts:&[Part],
 ) -> Result<Fingerprint, Error> {
-
 	Fingerprint_With(&Policy::From_Env(), Domain, Version, Descriptor, Parts)
 }
 
@@ -1524,7 +1352,6 @@ pub fn Fingerprint_With(
 
 	Parts:&[Part],
 ) -> Result<Fingerprint, Error> {
-
 	let Machine = Current_Machine();
 
 	let Machine = match Machine.as_deref() {
@@ -1628,11 +1455,8 @@ pub fn Fingerprint_With(
 
 	let Raw_Key = Key::Of(&[
 		Machine.as_bytes(),
-
 		Domain.as_bytes(),
-
 		Version.as_bytes(),
-
 		Fp.As_Bytes(),
 	]);
 
@@ -1652,7 +1476,6 @@ pub fn Fingerprint_With(
 /// Outcome of one cancellable ordered parallel map.
 #[derive(Debug)]
 pub enum Map_Outcome<R, E> {
-
 	/// Every item produced a value, in item order.
 	Completed(Vec<R>),
 
@@ -1674,9 +1497,7 @@ pub fn Parallel_Map<T, R>(
 ) -> Vec<R>
 where
 	T: Sync,
-
 	R: Send, {
-
 	let Count = Items.len();
 
 	let Workers = Workers
@@ -1714,7 +1535,6 @@ where
 
 	for (Index, Value) in
 		Collected.into_inner().unwrap_or_else(|Each| Each.into_inner())
-
 	{
 		if let Some(Slot) = Ordered.get_mut(Index) {
 			*Slot = Some(Value);
@@ -1749,11 +1569,8 @@ pub fn Parallel_Try_Map<T, R, E>(
 ) -> Map_Outcome<R, E>
 where
 	T: Sync,
-
 	R: Send,
-
 	E: Send, {
-
 	let Count = Items.len();
 
 	let Cancelled = || Cancel.is_some_and(|Flag| Flag.load(Ordering::Relaxed));
@@ -1822,7 +1639,6 @@ where
 
 	for (Index, Value) in
 		Collected.into_inner().unwrap_or_else(|Each| Each.into_inner())
-
 	{
 		if let Some(Slot) = Ordered.get_mut(Index) {
 			*Slot = Some(Value);
@@ -1873,7 +1689,6 @@ fn Visit_Directories(
 
 	Follow_Links:bool,
 ) {
-
 	loop {
 		let Directory = { Lock(Queue).pop() };
 
@@ -1931,7 +1746,6 @@ pub fn Walk_Files(
 
 	Workers:usize,
 ) -> Vec<PathBuf> {
-
 	let Queue:Mutex<Vec<PathBuf>> = Mutex::new(Vec::new());
 
 	let Out:Mutex<Vec<PathBuf>> = Mutex::new(Vec::new());

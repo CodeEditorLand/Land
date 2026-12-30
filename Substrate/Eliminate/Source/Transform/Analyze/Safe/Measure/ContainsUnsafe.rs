@@ -2,7 +2,6 @@
 
 /// Whether the tree contains an `unsafe` block.
 pub(in crate::Transform::Analyze::Safe) fn Fn(E:&Expr) -> bool {
-
 	let mut Detector = UnsafeDetector::Struct { Found:false };
 
 	Detector.visit_expr(E);

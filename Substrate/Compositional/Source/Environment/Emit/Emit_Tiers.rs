@@ -9,7 +9,6 @@ pub fn Fn(
 
 	Declared:&BBTreeSet<String>,
 ) {
-
 	Emit_Tier_Defaults(Directives);
 
 	Emit_Tier_Features(Directives, Environment, Declared);
@@ -28,7 +27,6 @@ pub fn Fn(
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::{

@@ -23,7 +23,9 @@
 //!   vectors.
 //! - `Digest::SHA512` MUST keep the standard unkeyed SHA-512 vectors.
 //! - `Digest::Stream` MUST equal `Digest::Bytes` over the concatenated chunks
-//!   regardless of how the bytes are split across `Update` calls.
+//!   regardless of how the bytes are split across `Update` calls; its `Writer`
+//!   adapter MUST hash every written chunk and its `Reader` adapter MUST hash
+//!   every read chunk into the same digest with the byte count.
 //! - `Digest::Is_Canonical` MUST accept only lowercase 64-digit hex while
 //!   `Digest::Is_Valid` MUST accept either case and reject wrong shapes.
 //! - `Poison::Recover::Fn` MUST return the guard carried by a `PoisonError`
@@ -52,28 +54,23 @@ use Hosted::{Backoff, Digest, Escape, Glob, Hex, MIME};
 
 #[test]
 fn MIME_Table_Is_Canonical_And_Case_Insensitive() {
-
 	assert_eq!(
 		MIME::FromExtension::Fn("js"),
-
 		Some("application/javascript; charset=utf-8")
 	);
 
 	assert_eq!(
 		MIME::FromExtension::Fn(".MJS"),
-
 		Some("application/javascript; charset=utf-8")
 	);
 
 	assert_eq!(
 		MIME::FromExtension::Fn("cjs"),
-
 		Some("application/javascript; charset=utf-8")
 	);
 
 	assert_eq!(
 		MIME::FromExtension::Fn("map"),
-
 		Some("application/json; charset=utf-8")
 	);
 
@@ -81,13 +78,11 @@ fn MIME_Table_Is_Canonical_And_Case_Insensitive() {
 
 	assert_eq!(
 		MIME::FromExtension::Fn("eot"),
-
 		Some("application/vnd.ms-fontobject")
 	);
 
 	assert_eq!(
 		MIME::FromExtension::Fn("md"),
-
 		Some("text/markdown; charset=utf-8")
 	);
 
@@ -110,10 +105,8 @@ fn MIME_Table_Is_Canonical_And_Case_Insensitive() {
 
 #[test]
 fn MIME_Path_URL_And_Bare_Helpers() {
-
 	assert_eq!(
 		MIME::FromPath::Fn(Path::new("Page.HTML")),
-
 		Some("text/html; charset=utf-8")
 	);
 
@@ -123,7 +116,6 @@ fn MIME_Path_URL_And_Bare_Helpers() {
 
 	assert_eq!(
 		MIME::FromURL::Fn("http://localhost:3000/assets/app.js?v=1#x"),
-
 		Some("application/javascript; charset=utf-8")
 	);
 
@@ -139,7 +131,6 @@ fn MIME_Path_URL_And_Bare_Helpers() {
 
 	assert_eq!(
 		MIME::Bare::Fn("application/javascript; charset=utf-8"),
-
 		"application/javascript"
 	);
 
@@ -148,7 +139,6 @@ fn MIME_Path_URL_And_Bare_Helpers() {
 
 #[test]
 fn Glob_Matches_Stars_Questions_And_Unicode() {
-
 	assert!(Glob::Match::Fn("*.ts", "language.ts"));
 
 	assert!(Glob::Match::Fn("**/*.rs", "Source/Library.rs"));
@@ -184,7 +174,6 @@ fn Glob_Matches_Stars_Questions_And_Unicode() {
 
 #[test]
 fn Backoff_Doubles_Clamps_And_Saturates() {
-
 	assert_eq!(Backoff::Millis::Fn(0, 100, 10_000), 100);
 
 	assert_eq!(Backoff::Millis::Fn(1, 100, 10_000), 200);
@@ -204,74 +193,57 @@ fn Backoff_Doubles_Clamps_And_Saturates() {
 	assert_eq!(
 		Backoff::Exponential::Fn(
 			0,
-
 			Duration::from_millis(100),
-
 			Duration::from_secs(10)
 		),
-
 		Duration::from_millis(100)
 	);
 
 	assert_eq!(
 		Backoff::Exponential::Fn(
 			2,
-
 			Duration::from_millis(100),
-
 			Duration::from_secs(10)
 		),
-
 		Duration::from_millis(400)
 	);
 
 	assert_eq!(
 		Backoff::Exponential::Fn(
 			10,
-
 			Duration::from_millis(100),
-
 			Duration::from_secs(10)
 		),
-
 		Duration::from_secs(10)
 	);
 
 	assert_eq!(
 		Backoff::Exponential::Fn(
 			u32::MAX,
-
 			Duration::from_nanos(1),
-
 			Duration::from_secs(1)
 		),
-
 		Duration::from_secs(1)
 	);
 
 	assert_eq!(
 		Backoff::Exponential::Fn(
 			3,
-
 			Duration::from_secs(30),
-
 			Duration::from_secs(2)
 		),
-
 		Duration::from_secs(2)
 	);
 }
 
 #[test]
 fn Hex_Decodes_And_Refuses_Malformed_Text() {
-
 	assert_eq!(Hex::Fn(&[0xDE, 0xAD, 0xBE, 0xEF]), "deadbeef");
 
 	assert_eq!(Hex::Decode::Fn("48656c6C6f").unwrap(), b"Hello".as_slice());
 
 	assert_eq!(
 		Hex::Decode::Fn("48 65\n6c\t6c 6f").unwrap(),
-
 		b"Hello".as_slice()
 	);
 
@@ -291,7 +263,6 @@ fn Hex_Decodes_And_Refuses_Malformed_Text() {
 
 	assert_eq!(
 		Hex::Decode::Strict::Fn("48656c6C6f").unwrap(),
-
 		b"Hello".as_slice()
 	);
 
@@ -308,16 +279,13 @@ fn Hex_Decodes_And_Refuses_Malformed_Text() {
 
 #[test]
 fn Digest_Bytes_Keeps_The_Standard_Vectors() {
-
 	assert_eq!(
 		Digest::Bytes::Fn(b""),
-
 		"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 	);
 
 	assert_eq!(
 		Digest::Bytes::Fn(b"abc"),
-
 		"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
 	);
 
@@ -325,42 +293,35 @@ fn Digest_Bytes_Keeps_The_Standard_Vectors() {
 		Digest::Bytes::Fn(
 			b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"
 		),
-
 		"248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
 	);
 
 	assert_eq!(
 		Digest::Bytes::Fn(b"The quick brown fox jumps over the lazy dog"),
-
 		"d7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592"
 	);
 }
 
 #[test]
 fn Digest_SHA512_Keeps_The_Standard_Vectors() {
-
 	assert_eq!(
 		Digest::SHA512::Fn(b""),
-
 		"cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"
 	);
 
 	assert_eq!(
 		Digest::SHA512::Fn(b"abc"),
-
 		"ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f"
 	);
 
 	assert_eq!(
 		Digest::SHA512::Fn(b"The quick brown fox jumps over the lazy dog"),
-
 		"07e547d9586f6a73f73fbac0435ed76951218fb7d0c8d788a309d785436bbb642e93a252a954f23912547d1e8a3b5ed6e1bfd7097821233fa0538f3db854fee6"
 	);
 }
 
 #[test]
 fn Poison_Recover_Returns_The_Guard() {
-
 	let Lock = std::sync::Mutex::new(5u32);
 
 	let Guard = Lock.lock().expect("lock");
@@ -382,7 +343,6 @@ fn Poison_Recover_Returns_The_Guard() {
 
 #[test]
 fn Next_Char_Is_Checked_And_Unicode_Aware() {
-
 	assert_eq!(Hosted::Text::Next_Char::Fn("a文z", 0), Some(('a', 1)));
 
 	assert_eq!(Hosted::Text::Next_Char::Fn("a文z", 1), Some(('文', 3)));
@@ -400,16 +360,13 @@ fn Next_Char_Is_Checked_And_Unicode_Aware() {
 
 #[test]
 fn Escape_Owns_HTML_And_XML_Entities() {
-
 	assert_eq!(
 		Escape::HTML::Fn("<a href=\"x\">a & 'b'</a>"),
-
 		"&lt;a href=&quot;x&quot;&gt;a &amp; 'b'&lt;/a&gt;"
 	);
 
 	assert_eq!(
 		Escape::XML::Fn("<a href=\"x\">a & 'b'</a>"),
-
 		"&lt;a href=&quot;x&quot;&gt;a &amp; &apos;b&apos;&lt;/a&gt;"
 	);
 
@@ -420,7 +377,6 @@ fn Escape_Owns_HTML_And_XML_Entities() {
 
 #[test]
 fn Digest_Validators_Check_Shape_Only() {
-
 	let Canonical =
 		"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
 
@@ -447,7 +403,6 @@ fn Digest_Validators_Check_Shape_Only() {
 
 #[test]
 fn Glob_Match_Escaped_Treats_Backslash_As_Escape() {
-
 	assert!(Glob::Match_Escaped::Fn("a\\*b", "a*b"));
 
 	assert!(!Glob::Match_Escaped::Fn("a\\*b", "axb"));
@@ -499,7 +454,6 @@ fn Glob_Match_Escaped_Treats_Backslash_As_Escape() {
 
 #[test]
 fn Glob_Match_Segments_Spans_Double_Star_Segments() {
-
 	fn Segments(Text:&str) -> Vec<&str> { Text.split('/').collect() }
 
 	let Pattern = Segments;
@@ -508,19 +462,16 @@ fn Glob_Match_Segments_Spans_Double_Star_Segments() {
 
 	assert!(Glob::Match_Segments::Fn(
 		&Pattern("**/*.rs"),
-
 		&Entry("Source/Library.rs")
 	));
 
 	assert!(Glob::Match_Segments::Fn(
 		&Pattern("**/main.rs"),
-
 		&Entry("src/main.rs")
 	));
 
 	assert!(Glob::Match_Segments::Fn(
 		&Pattern("**/main.rs"),
-
 		&Entry("main.rs")
 	));
 
@@ -530,19 +481,16 @@ fn Glob_Match_Segments_Spans_Double_Star_Segments() {
 
 	assert!(Glob::Match_Segments::Fn(
 		&Pattern("src/????.rs"),
-
 		&Entry("src/main.rs")
 	));
 
 	assert!(!Glob::Match_Segments::Fn(
 		&Pattern("src/???.rs"),
-
 		&Entry("src/main.rs")
 	));
 
 	assert!(Glob::Match_Segments::Fn(
 		&Pattern("*.json"),
-
 		&Entry("package.json")
 	));
 
@@ -571,7 +519,6 @@ fn Glob_Match_Segments_Spans_Double_Star_Segments() {
 
 #[test]
 fn Escape_HTML_Entity_Table_And_Apostrophe_Variant() {
-
 	assert_eq!(Escape::HTML::Entity::Ampersand, "&amp;");
 
 	assert_eq!(Escape::HTML::Entity::Less_Than, "&lt;");
@@ -588,13 +535,11 @@ fn Escape_HTML_Entity_Table_And_Apostrophe_Variant() {
 
 	assert_eq!(
 		Escape::HTML::With_Apostrophe::Fn("<a href=\"x\">a & 'b'</a>"),
-
 		"&lt;a href=&quot;x&quot;&gt;a &amp; &#39;b&#39;&lt;/a&gt;"
 	);
 
 	assert_eq!(
 		Escape::HTML::Fn("<a href=\"x\">a & 'b'</a>"),
-
 		"&lt;a href=&quot;x&quot;&gt;a &amp; 'b'&lt;/a&gt;"
 	);
 
@@ -603,33 +548,24 @@ fn Escape_HTML_Entity_Table_And_Apostrophe_Variant() {
 
 #[test]
 fn Escape_Record_Round_Trips_And_Refuses_Unknown_Escapes() {
-
 	assert_eq!(Escape::Record::Fn("a\\b\tc\nd\re"), "a\\\\b\\tc\\nd\\re");
 
 	assert_eq!(
 		Escape::Record::Unescape("a\\\\b\\tc\\nd\\re"),
-
 		Some("a\\b\tc\nd\re".to_string())
 	);
 
 	for Value in [
 		"",
-
 		"plain",
-
 		"a\\b\tc\nd\re",
-
 		"日本語\t\\n",
-
 		"no trailing slash \\",
-
 		"two\\\\slashes",
 	] {
 		assert_eq!(
 			Escape::Record::Unescape(&Escape::Record::Fn(Value)),
-
 			Some(Value.to_string()),
-
 			"{Value:?}"
 		);
 	}
@@ -647,16 +583,13 @@ fn Escape_Record_Round_Trips_And_Refuses_Unknown_Escapes() {
 
 #[test]
 fn MIME_FromExtension_Bare_Strips_Only_Parameters() {
-
 	assert_eq!(
 		MIME::FromExtension::Bare::Fn("js"),
-
 		Some("application/javascript")
 	);
 
 	assert_eq!(
 		MIME::FromExtension::Bare::Fn(".MJS"),
-
 		Some("application/javascript")
 	);
 
@@ -673,7 +606,6 @@ fn MIME_FromExtension_Bare_Strips_Only_Parameters() {
 	for (Extension, MediaType) in MIME::FromExtension::ROWS {
 		assert_eq!(
 			MIME::FromExtension::Bare::Fn(Extension),
-
 			Some(MIME::Bare::Fn(*MediaType))
 		);
 	}
@@ -681,7 +613,6 @@ fn MIME_FromExtension_Bare_Strips_Only_Parameters() {
 
 #[test]
 fn Digest_Stream_Equals_Bytes_For_Every_Chunking() {
-
 	assert_eq!(Digest::Stream::Struct::New().Finish(), Digest::Bytes::Fn(b""));
 
 	let Input = b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq";
@@ -713,11 +644,36 @@ fn Digest_Stream_Equals_Bytes_For_Every_Chunking() {
 	Chained.Update(b"ab").Update(b"c");
 
 	assert_eq!(Chained.Finish(), Digest::Bytes::Fn(b"abc"));
+
+	let mut Writer = Digest::Stream::Writer::New();
+
+	std::io::Write::write_all(&mut Writer, b"ab").unwrap();
+
+	std::io::Write::write_all(&mut Writer, b"c").unwrap();
+
+	assert_eq!(Writer.Finish(), Digest::Bytes::Fn(b"abc"));
+
+	assert_eq!(Digest::Stream::Writer::New().Finish(), Digest::Bytes::Fn(b""));
+
+	let mut Reader = Digest::Stream::Reader::New(&b"abc"[..]);
+
+	let mut Buffer = [0u8; 2];
+
+	let First = std::io::Read::read(&mut Reader, &mut Buffer).unwrap();
+
+	assert_eq!(&Buffer[..First], b"ab");
+
+	let mut Rest = Vec::new();
+
+	std::io::Read::read_to_end(&mut Reader, &mut Rest).unwrap();
+
+	assert_eq!(Rest, b"c");
+
+	assert_eq!(Reader.Finish(), (Digest::Bytes::Fn(b"abc"), 3));
 }
 
 #[test]
 fn Glob_Compiled_Matches_Linearly_Without_Backtracking() {
-
 	let Long = "a".repeat(2000);
 
 	let Pattern = Glob::Compile::Fn("*a*a*a*a*a*a*a*a*b", true);
@@ -759,7 +715,6 @@ fn Glob_Compiled_Matches_Linearly_Without_Backtracking() {
 
 #[test]
 fn Glob_Cache_Is_Bounded_And_Reuses_Compiled_Patterns() {
-
 	Glob::Cache::Clear();
 
 	let First = Glob::Cache::Fn("cache-probe-*.rs", true);
@@ -789,7 +744,6 @@ fn Glob_Cache_Is_Bounded_And_Reuses_Compiled_Patterns() {
 
 #[test]
 fn Glob_Escape_Round_Trips_Literal_Text() {
-
 	for Text in ["a*b", "a?b", "a\\b", "plain.txt", "**/*"] {
 		let Escaped = Glob::Escape::Fn(Text);
 
@@ -807,22 +761,18 @@ fn Glob_Escape_Round_Trips_Literal_Text() {
 
 #[test]
 fn Glob_Segments_Match_With_Dynamic_Programming() {
-
 	assert!(Glob::Match_Segments::Fn(
 		&["a", "**", "**", "b"],
-
 		&["a", "x", "y", "b"]
 	));
 
 	assert!(Glob::Match_Segments::Fn(
 		&["**", "a", "**", "b", "**"],
-
 		&["a", "b"]
 	));
 
 	assert!(!Glob::Match_Segments::Fn(
 		&["**", "a", "**", "b", "**"],
-
 		&["a", "x", "y", "c"]
 	));
 
@@ -832,7 +782,6 @@ fn Glob_Segments_Match_With_Dynamic_Programming() {
 
 	assert!(Glob::Match_Segments::Fn(
 		&["*", "**", "?.txt"],
-
 		&["docs", "nested", "é.txt"]
 	));
 
@@ -845,7 +794,6 @@ fn Glob_Segments_Match_With_Dynamic_Programming() {
 
 #[test]
 fn Regex_Compiles_Matches_Finds_Replaces_And_Escapes() {
-
 	assert!(Hosted::Regex::Compile::Fn("^a+$").is_ok());
 
 	assert!(Hosted::Regex::Compile::Fn("(").is_err());
@@ -862,7 +810,6 @@ fn Regex_Compiles_Matches_Finds_Replaces_And_Escapes() {
 
 	assert_eq!(
 		Hosted::Regex::Find::Fn("[0-9]+", "abc123def"),
-
 		Some(String::from("123"))
 	);
 
@@ -879,7 +826,6 @@ fn Regex_Compiles_Matches_Finds_Replaces_And_Escapes() {
 
 		assert!(!Hosted::Regex::Is_Match::Fn(
 			&format!("^{Escaped}$"),
-
 			&format!("{Literal}x")
 		));
 	}
@@ -892,7 +838,6 @@ fn Regex_Compiles_Matches_Finds_Replaces_And_Escapes() {
 
 #[test]
 fn Regex_Cache_Is_Bounded_And_Reuses_Compiled_Patterns() {
-
 	Hosted::Regex::Cache::Clear();
 
 	let First =
@@ -927,7 +872,6 @@ fn Regex_Cache_Is_Bounded_And_Reuses_Compiled_Patterns() {
 
 #[test]
 fn URL_PercentDecode_Matches_VSCode_Graceful_Rules() {
-
 	use Hosted::URL::PercentDecode;
 
 	assert_eq!(PercentDecode::Fn("/some/a%20b.txt"), "/some/a b.txt");
@@ -964,14 +908,12 @@ fn URL_PercentDecode_Matches_VSCode_Graceful_Rules() {
 
 #[test]
 fn URL_PercentEncode_Matches_VSCode_Table() {
-
 	use Hosted::URL::PercentEncode;
 
 	assert_eq!(PercentEncode::Fn("a-b_c.d~e"), "a-b_c.d~e");
 
 	assert_eq!(
 		PercentEncode::Fn("a b/c?d#e[f]@g!$&'()*+,;=:"),
-
 		"a%20b%2Fc%3Fd%23e%5Bf%5D%40g%21%24%26%27%28%29%2A%2B%2C%3B%3D%3A"
 	);
 
@@ -979,13 +921,11 @@ fn URL_PercentEncode_Matches_VSCode_Table() {
 
 	assert_eq!(
 		PercentEncode::Fn_With("a b/c?d", true, false, false),
-
 		"a%20b/c%3Fd"
 	);
 
 	assert_eq!(
 		PercentEncode::Fn_With("[::1]:8080", false, true, false),
-
 		"[::1]:8080"
 	);
 
@@ -993,20 +933,17 @@ fn URL_PercentEncode_Matches_VSCode_Table() {
 
 	assert_eq!(
 		PercentEncode::Fn_With("a?b#c", false, false, true),
-
 		"a%3Fb%23c"
 	);
 
 	assert_eq!(
 		Hosted::URL::PercentDecode::Fn(&PercentEncode::Fn("a b/ü?c")),
-
 		"a b/ü?c"
 	);
 }
 
 #[test]
 fn URL_FS_Path_And_File_Path_Conversion() {
-
 	use Hosted::URL::{FS_Path, Split_File_Path, To_Path};
 
 	let Lower = FS_Path::Fn("file", "", "/C:/win/path");
@@ -1025,13 +962,11 @@ fn URL_FS_Path_And_File_Path_Conversion() {
 
 		assert_eq!(
 			Split_File_Path::Fn("C:\\win\\path"),
-
 			(String::from(""), String::from("/C:/win/path"))
 		);
 
 		assert_eq!(
 			To_Path::Fn("file:///C:/win/a%20b.txt"),
-
 			Some(std::path::PathBuf::from("C:\\win\\a b.txt"))
 		);
 	}
@@ -1046,32 +981,27 @@ fn URL_FS_Path_And_File_Path_Conversion() {
 
 		assert_eq!(
 			Split_File_Path::Fn("C:\\win\\path"),
-
 			(String::from(""), String::from("/C:\\win\\path"))
 		);
 
 		assert_eq!(
 			To_Path::Fn("file:///C:/win/a%20b.txt"),
-
 			Some(std::path::PathBuf::from("/C:/win/a b.txt"))
 		);
 	}
 
 	assert_eq!(
 		Split_File_Path::Fn("//server/share/file"),
-
 		(String::from("server"), String::from("/share/file"))
 	);
 
 	assert_eq!(
 		Split_File_Path::Fn("//shares"),
-
 		(String::from("shares"), String::from("/"))
 	);
 
 	assert_eq!(
 		Split_File_Path::Fn("a.file"),
-
 		(String::from(""), String::from("/a.file"))
 	);
 
@@ -1086,12 +1016,10 @@ fn URL_FS_Path_And_File_Path_Conversion() {
 
 #[test]
 fn Template_Placeholder_Renders_Deterministically() {
-
 	use Hosted::Template::Placeholder;
 
 	let Rendered = Placeholder::Fn(
 		"pub const {{ Name }}: &str = \"{{Value}}\";\n",
-
 		&[("Name", "Label"), ("Value", "hello")],
 	)
 	.expect("placeholder");
@@ -1100,21 +1028,18 @@ fn Template_Placeholder_Renders_Deterministically() {
 
 	assert_eq!(
 		Placeholder::Fn("plain text", &[]).expect("plain"),
-
 		"plain text"
 	);
 
 	assert_eq!(
 		Placeholder::Fn("{{A}}", &[("A", "{{B}}"), ("B", "bad")])
 			.expect("nested value is not rescanned"),
-
 		"{{B}}"
 	);
 
 	assert_eq!(
 		Placeholder::Fn("{{A}}", &[("A", "first"), ("A", "second")])
 			.expect("first wins"),
-
 		"first"
 	);
 
@@ -1133,7 +1058,6 @@ fn Template_Placeholder_Renders_Deterministically() {
 
 #[test]
 fn Template_Escape_And_Certificate_Render_For_Targets() {
-
 	use Hosted::Template::{Certificate, Escape, Mode, Render};
 
 	assert_eq!(Escape::Fn(&Mode::Enum::Raw, "a\"b"), "a\"b");
@@ -1144,9 +1068,7 @@ fn Template_Escape_And_Certificate_Render_For_Targets() {
 
 	let Rust = Render::Fn(
 		"pub const LABEL: &str = \"{{Value}}\";\n",
-
 		&[("Value", "a\"b\n")],
-
 		&Mode::Enum::Rust,
 	)
 	.expect("rust");
@@ -1162,7 +1084,6 @@ fn Template_Escape_And_Certificate_Render_For_Targets() {
 	assert_eq!(
 		Certificate::Fn("{\"Name\":\"{{Name}}\"}\n", &[("Name", "x")])
 			.expect("trailing newline kept"),
-
 		"{\"Name\":\"x\"}\n"
 	);
 
@@ -1171,7 +1092,6 @@ fn Template_Escape_And_Certificate_Render_For_Targets() {
 
 #[test]
 fn Template_Indent_Prefixes_NonEmpty_Lines() {
-
 	use Hosted::Template::Indent;
 
 	assert_eq!(Indent::Fn("a\n\nb\n", "  "), "  a\n\n  b\n");
@@ -1187,12 +1107,10 @@ fn Template_Indent_Prefixes_NonEmpty_Lines() {
 
 #[test]
 fn Regex_Escape_JavaScript_Quotes_Literal_Metacharacters() {
-
 	use Hosted::Regex::Escape_JavaScript;
 
 	assert_eq!(
 		Escape_JavaScript::Fn("a.b/c+d?e[f](g){h}|i^j$k*l"),
-
 		"a\\.b\\/c\\+d\\?e\\[f\\]\\(g\\)\\{h\\}\\|i\\^j\\$k\\*l"
 	);
 
@@ -1201,22 +1119,15 @@ fn Regex_Escape_JavaScript_Quotes_Literal_Metacharacters() {
 
 #[test]
 fn Template_JSON_Escape_Body_Parity_With_JSON_String_Literal() {
-
 	use Hosted::Template::{Escape, Mode};
 
 	for Sample in [
 		"",
-
 		"plain",
-
 		"a\"b",
-
 		"a\\b",
-
 		"line\nbreak\ttab",
-
 		"Zürich/ü",
-
 		"control\u{0001}",
 	] {
 		let Body = Escape::Fn(&Mode::Enum::JSON, Sample);
@@ -1229,22 +1140,15 @@ fn Template_JSON_Escape_Body_Parity_With_JSON_String_Literal() {
 
 #[test]
 fn URL_QueryEncode_Reuses_PercentEncode_With_Plus_For_Space() {
-
 	use Hosted::URL::{PercentEncode, QueryEncode};
 
 	for Sample in [
 		"",
-
 		"plain",
-
 		"a b",
-
 		"a b&c=d/e?f#g",
-
 		"a+b%20c",
-
 		"Zürich / ü",
-
 		"tab\tnewline\n",
 	] {
 		let Expected = PercentEncode::Fn(Sample).replace("%20", "+");

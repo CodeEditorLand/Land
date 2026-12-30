@@ -10,7 +10,6 @@
 //! - Uses `PartialEq` on the identity only.
 
 impl<Identity:PartialEq, Item> Struct<Identity, Item> {
-
 	/// Whether the identity matches `Identity_Of(<Item>)`; a stale identity is
 	/// refused as `false`.
 	pub fn Verify(&self, Identity_Of:impl Fn(&Item) -> Identity) -> bool {

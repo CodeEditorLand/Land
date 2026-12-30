@@ -11,7 +11,6 @@
 
 /// Replaces every character in `Replace` with `_`.
 pub fn Fn(Text:&str, Replace:&[char]) -> String {
-
 	if Replace.is_empty() {
 		return Text.to_string();
 	}

@@ -21,11 +21,14 @@
 //!   shared single-writer lock; when the wait is refused the scan-facing
 //!   `Session::Open_Advisory` falls back to a read-only advisory session that
 //!   still reuses warm records while skipping writes and prune.
-//! - Pruning or clearing rows reclaims freed database pages: `FactScan::Compact`
-//!   compacts the cache database through the shared `Derived::Compact` owner
-//!   once the session is dropped, and the stateless `Prune`/`Clear` leaves
-//!   compact after a non-empty removal, so the on-disk cache stays bounded with
-//!   its retained rows.
+//! - Pruning or clearing rows reclaims freed database pages:
+//!   `FactScan::Compact` schedules the cache database through the shared
+//!   `Derived::Compact` owner once the session is dropped (reclaimable-bytes,
+//!   free-page ratio and write-amplification thresholds, no-op suppression and
+//!   why-compacted metrics), and the stateless `Prune`/`Clear` leaves schedule
+//!   after a non-empty removal, so the on-disk cache stays bounded with its
+//!   retained rows while freed pages below the thresholds are reused by later
+//!   writes.
 //! - Evaluated migration into `Knowledge.redb` was rejected: the durable store
 //!   has its own single writer, commit durability and committed-fact tables,
 //!   while cache rows are advisory, prunable and must never share that writer

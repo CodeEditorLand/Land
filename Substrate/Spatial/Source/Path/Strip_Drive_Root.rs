@@ -12,7 +12,6 @@
 
 /// Drops the leading `/` of a URI drive root (`/C:/...` -> `C:/...`).
 pub fn Fn(Text:&str) -> &str {
-
 	match super::Drive_End::Fn(Text) {
 		Some(_) => &Text[1..],
 

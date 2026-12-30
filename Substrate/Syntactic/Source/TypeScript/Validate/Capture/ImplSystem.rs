@@ -1,7 +1,6 @@
 //! # Syntactic::TypeScript::Validate::Capture::ImplSystem: ImplSystem
 
 impl System for super::Struct {
-
 	fn fs(&self) -> Arc<dyn FS> { Arc::clone(&self.FS) }
 
 	fn default_library_path(&self) -> &str { &self.Library }
@@ -66,16 +65,12 @@ use std::{
 };
 
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;
-
 use tsrs_core::P;
-
 use tsrs_diagnostics::Category;
-
 use tsrs_execute::{
 	execute,
 	tsc::{ReadWriteCloser, System},
 };
-
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
 use crate::TypeScript::Validate::{

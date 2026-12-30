@@ -33,10 +33,10 @@
 //! - The certificate is a projection of the engine's `Certificate`; the
 //!   content-addressed keys and identity come from the shared Deriver.
 
-use std::{collections::BTreeMap, path::PathBuf};
+use std::path::PathBuf;
 
+use bbtree::unsync::BBTreeMap;
 use serde::{Deserialize, Serialize};
-
 use Hosted::Derivation::{
 	Artifact,
 	Context,
@@ -67,7 +67,6 @@ pub const Artifact_Path:&str =
 
 /// The shared provenance identity of this generator.
 fn Provenance_Generator() -> Hosted::Provenance::Emit::Generator {
-
 	Hosted::Provenance::Emit::Generator::New(GENERATOR, VERSION, ID, REGEN)
 		.With_Policy("BuildOnly")
 }
@@ -75,7 +74,6 @@ fn Provenance_Generator() -> Hosted::Provenance::Emit::Generator {
 /// The typed input of one platform-freeze derivation.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Input {
-
 	/// The Land root the pinned `platform.ts` is read from.
 	pub Root:PathBuf,
 
@@ -83,13 +81,12 @@ pub struct Input {
 	pub Variant:String,
 
 	/// The resolved build environment.
-	pub Env:BTreeMap<String, String>,
+	pub Env:BBTreeMap<String, String>,
 }
 
 /// One frozen platform flag in the typed output.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Flag {
-
 	/// The `platform.ts` export name.
 	pub Key:String,
 
@@ -103,7 +100,6 @@ pub struct Flag {
 /// The typed result of one platform-freeze derivation.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Output {
-
 	/// The freeze variant key.
 	pub Variant:String,
 
@@ -126,7 +122,6 @@ pub struct Output {
 /// Source provenance recorded in the certificate.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Source_Info {
-
 	/// The pinned source path relative to the Land root.
 	pub Path:String,
 
@@ -140,7 +135,6 @@ pub struct Source_Info {
 /// Flag counts recorded in the certificate `Metadata`.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Counts {
-
 	/// Total frozen flags.
 	pub Flags:usize,
 
@@ -155,7 +149,6 @@ pub struct Counts {
 pub struct PlatformFreeze;
 
 impl PlatformFreeze {
-
 	/// The direct callable entry point: compute the flags and provenance.
 	///
 	/// # Errors
@@ -235,9 +228,7 @@ impl PlatformFreeze {
 
 		let Digest = Operational::Seal::Digest::Fn(&[
 			Output.Variant.as_str(),
-
 			Output.Label.as_str(),
-
 			Flags_Text.as_str(),
 		]);
 
@@ -264,16 +255,20 @@ impl PlatformFreeze {
 		// Store.Freeze.Platform`), never a committed file.
 		Hosted::Provenance::Emit::Attach(&Provenance_Generator(), Certificate);
 
-		let Source_Row = |Bytes:Option<Vec<u8>>| {
-			match Bytes {
-				Some(Bytes) => {
-					DigestRow::From_Bytes(
-						super::Rows::SourcePath,
-
-						"File",
-
-						&Bytes,
-					)
+		let Source_Row = |Digest:Option<(String, u64)>| {
+			match Digest {
+				Some((SHA256, Bytes)) => {
+					DigestRow {
+						Path:super::Rows::SourcePath.to_string(),
+	
+						Kind:String::from("File"),
+	
+						SHA256,
+	
+						Bytes,
+	
+						Policy:String::new(),
+					}
 				},
 
 				None => {
@@ -293,7 +288,10 @@ impl PlatformFreeze {
 		};
 
 		Certificate.Inputs = vec![Source_Row(
-			Output.Source.as_ref().and_then(|At| std::fs::read(At).ok()),
+			Output
+				.Source
+				.as_ref()
+				.and_then(|At| Hosted::Digest::Stream::Read(At).ok()),
 		)];
 
 		Certificate.Invariants = vec![
@@ -301,16 +299,13 @@ impl PlatformFreeze {
 				ID:String::from("Flags"),
 
 				Ok:Counts.Flags == Output.Flags.len()
-
 					&& Counts.True + Counts.False == Counts.Flags,
 
 				Detail:format!(
 					"flags={} true={} false={}",
-
 					Counts.Flags, Counts.True, Counts.False
 				),
 			},
-
 			Invariant {
 				ID:String::from("Source"),
 
@@ -318,13 +313,10 @@ impl PlatformFreeze {
 
 				Detail:format!(
 					"present={} source={}",
-
 					Output.Source.is_some(),
-
 					super::Rows::SourcePath
 				),
 			},
-
 			Invariant {
 				ID:String::from("Digest"),
 
@@ -334,37 +326,32 @@ impl PlatformFreeze {
 			},
 		];
 
-		let mut Metadata = std::collections::BTreeMap::new();
+		let mut Metadata = BBTreeMap::new();
 
 		Metadata.insert(
 			String::from("Variant"),
-
 			serde_json::Value::String(Output.Variant.clone()),
 		);
 
 		Metadata.insert(
 			String::from("Target"),
-
 			serde_json::to_value(&Output.Target)
 				.unwrap_or(serde_json::Value::Null),
 		);
 
 		Metadata.insert(
 			String::from("Source"),
-
 			serde_json::to_value(&Source).unwrap_or(serde_json::Value::Null),
 		);
 
 		Metadata.insert(
 			String::from("Flags"),
-
 			serde_json::to_value(&Output.Flags)
 				.unwrap_or(serde_json::Value::Null),
 		);
 
 		Metadata.insert(
 			String::from("Counts"),
-
 			serde_json::to_value(&Counts).unwrap_or(serde_json::Value::Null),
 		);
 
@@ -413,7 +400,6 @@ impl PlatformFreeze {
 }
 
 impl DomainTrait for PlatformFreeze {
-
 	type Input = Input;
 
 	type Output = Output;
@@ -491,7 +477,6 @@ impl DomainTrait for PlatformFreeze {
 	fn Artifacts(Input:&Self::Input, Output:&Self::Output) -> Vec<Artifact> {
 		vec![Artifact::New(
 			Input.Root.join(Artifact_Path),
-
 			Self::Render_Certificate(Input, Output),
 		)]
 	}

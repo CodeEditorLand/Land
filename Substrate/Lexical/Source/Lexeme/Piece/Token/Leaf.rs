@@ -19,7 +19,6 @@ pub mod Trivia;
 /// One leaf token with its kind, exact text, span and jointness.
 #[derive(Debug, Clone)]
 pub struct Struct {
-
 	/// The neutral token kind.
 	pub Kind:Kind,
 

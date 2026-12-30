@@ -21,7 +21,6 @@
 /// Why a ledger row or settlement has its `RecordKind`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum RecordCause {
-
 	/// The job returned `Ok(value)`.
 	Completed,
 

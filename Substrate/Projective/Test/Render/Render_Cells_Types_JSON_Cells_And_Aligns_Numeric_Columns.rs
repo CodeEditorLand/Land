@@ -2,34 +2,22 @@
 
 #[test]
 fn Fn() {
-
 	let Text = Render_Cells(
 		"Probe",
-
 		"Cells",
-
 		"r1",
-
 		&["JSON", "Text", "Empty", "Score"],
-
 		&[
 			vec![
 				Cell::Code(String::from("[\"a b\"]")),
-
 				Cell::Auto(String::from("two words")),
-
 				Cell::Auto(String::new()),
-
 				Cell::Auto(String::from("7")),
 			],
-
 			vec![
 				Cell::Code(String::from("{\"k\": 1}")),
-
 				Cell::Auto(String::from("identifier")),
-
 				Cell::Auto(String::from("   ")),
-
 				Cell::Auto(String::from("-")),
 			],
 		],
@@ -41,7 +29,6 @@ fn Fn() {
 
 	assert!(
 		Body.contains("`{\"k\": 1}`"),
-
 		"JSON object is inline code: {Body}"
 	);
 
@@ -61,15 +48,12 @@ fn Fn() {
 
 	assert!(
 		!JSON_Rule.contains(':'),
-
 		"JSON column stays plain-aligned: {JSON_Rule}"
 	);
 
 	assert!(
 		Lines[1].trim_end().ends_with("----: |"),
-
 		"Score column is right-aligned: {}",
-
 		Lines[1]
 	);
 }
@@ -89,7 +73,6 @@ use Projective::{
 		Table::Fn as Table,
 	},
 };
-
 use Tabular::Record::Descriptor::{
 	Key_Mode::Enum as Key_Mode,
 	Struct as Descriptor,

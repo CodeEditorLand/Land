@@ -6,7 +6,7 @@
 //!   `CollisionPolicy::Reject`; the `Verified` token proves distinct sources
 //!   cannot collide, and any collision is still an explicit error rather than
 //!   an overwrite.
-//! - The result is a `BTreeMap` keyed by destination.
+//! - The result is a `BBTreeMap` keyed by destination.
 //! - `None` or wasm uses the sequential core `GroupByKey`; `Some(Pool)` uses
 //!   `Hosted::Execution::Rayon::Install`.
 //!
@@ -22,38 +22,27 @@ pub fn Verified<R, V>(
 
 	Pool:super::Pool<'_>,
 ) -> Result<
-	BTreeMap<R::DestinationKey, V>,
-
+	BBTreeMap<R::DestinationKey, V>,
 	RemapError<R::SourceKey, R::DestinationKey>,
-
 >
 where
 	R: RemapDescriptor + StructuralInjectivity + Sync,
-
 	R::DestinationKey: Ord + Send,
-
 	R::SourceKey: Ord + Send,
-
 	V: Clone + Send + Sync, {
-
 	super::GroupByKey::Fn(
 		Entries.to_vec(),
-
 		Plan.Plan(),
-
 		CollisionPolicy::<NeverCombine<V>>::Reject,
-
 		Pool,
 	)
 }
 
 struct NeverCombine<V> {
-
 	Marker:PhantomData<fn() -> V>,
 }
 
 impl<V> Combine for NeverCombine<V> {
-
 	type Value = V;
 
 	fn Combine(&self, _Left:V, _Right:V) -> V {
@@ -61,7 +50,9 @@ impl<V> Combine for NeverCombine<V> {
 	}
 }
 
-use std::{collections::BTreeMap, marker::PhantomData};
+use std::marker::PhantomData;
+
+use bbtree::unsync::BBTreeMap;
 
 use super::super::{
 	CollisionPolicy::CollisionPolicy,

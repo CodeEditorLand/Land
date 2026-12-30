@@ -22,7 +22,6 @@ use std::fmt::{Display, Formatter};
 /// One structured validation failure with its path and expected shape.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct CodecError {
-
 	/// Location of the failing value from the root.
 	pub path:Vec<String>,
 
@@ -37,7 +36,6 @@ pub struct CodecError {
 }
 
 impl CodecError {
-
 	/// Build a structured error at `Path`.
 	pub fn new(
 		Path:&[String],
@@ -64,19 +62,13 @@ impl CodecError {
 }
 
 impl Display for CodecError {
-
 	fn fmt(&self, Formatter:&mut Formatter<'_>) -> std::fmt::Result {
 		write!(
 			Formatter,
-
 			"at {}: expected {}, got {}: {}",
-
 			Render_Path(&self.path),
-
 			self.expected,
-
 			self.actual,
-
 			self.message
 		)
 	}
@@ -84,7 +76,6 @@ impl Display for CodecError {
 
 /// Render a path as `field`, `args[0].name` or `$` at the root.
 fn Render_Path(Path:&[String]) -> String {
-
 	let mut Out = String::new();
 
 	for Segment in Path {

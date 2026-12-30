@@ -8,7 +8,6 @@ pub fn Fn(
 
 	Row:&serde_json::Value,
 ) -> Result<bool, String> {
-
 	Ok(For_Table::Fn(Store, Table)?
 		.iter()
 		.all(|Each| Allows::Fn(&Each.Expr, Row)))

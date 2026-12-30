@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Stream:TokenStream = "foo(bar, [baz])".parse().expect("lexes");
 
 	let Pieces = From_Stream(Stream.clone());
@@ -15,7 +14,6 @@ fn Fn() {
 }
 
 use proc_macro2::{Span, TokenStream, TokenTree};
-
 use Lexical::Lexeme::{
 	Piece::{
 		Convert::{

@@ -47,7 +47,6 @@ use super::Exponential;
 /// Named operation classes with distinct bounded budgets.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum OperationClass {
-
 	/// User-blocking call; tight total budget and at most one retry.
 	Interactive,
 
@@ -64,7 +63,6 @@ pub enum OperationClass {
 /// One authored operation-class timeout/retry policy exception.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Operation_Class {
-
 	/// Operation class key, e.g. `Rpc.Request`.
 	pub Class:&'static str,
 
@@ -85,7 +83,6 @@ pub struct Operation_Class {
 /// local literal or a second numeric table.
 pub const Operation_Classes:&[Operation_Class] = &[
 	Operation_Class {
-
 		Class:"Rpc.Request",
 
 		Timeout_Milliseconds:15_000,
@@ -94,9 +91,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"UI request relay timeout; replaces InstallUIRequests.ts and InstallTests.ts literals",
 	},
-
 	Operation_Class {
-
 		Class:"Rpc.Notification",
 
 		Timeout_Milliseconds:5_000,
@@ -105,9 +100,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"Notification relay timeout; replaces RelayNotificationToMountain.ts literal",
 	},
-
 	Operation_Class {
-
 		Class:"Rpc.EditorFlow.ResolveEditorIDForURI",
 
 		Timeout_Milliseconds:4_000,
@@ -116,9 +109,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"Editor identifier resolution timeout; replaces ResolveEditorIDForURI.ts default",
 	},
-
 	Operation_Class {
-
 		Class:"Rpc.ReactorBestEffort.Backoff",
 
 		Timeout_Milliseconds:0,
@@ -127,9 +118,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"Best-effort reactor backoff; replaces ReactorBestEffort/Config.rs constant",
 	},
-
 	Operation_Class {
-
 		Class:"Boot.ServiceReadiness",
 
 		Timeout_Milliseconds:5_000,
@@ -138,9 +127,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"Service readiness wait budget; replaces Sky WaitForServices/WaitForHostInvoke/WaitForTauriInvoke defaults",
 	},
-
 	Operation_Class {
-
 		Class:"Bridge.ServiceReadiness.Retry",
 
 		Timeout_Milliseconds:0,
@@ -149,9 +136,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"Service readiness poll interval; replaces InstallTaskService.ts retry literal",
 	},
-
 	Operation_Class {
-
 		Class:"Bridge.WiringRetry",
 
 		Timeout_Milliseconds:0,
@@ -160,9 +145,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"Sky bridge wiring retry delay; replaces InstallSkyBridge.ts literal",
 	},
-
 	Operation_Class {
-
 		Class:"ProblemMatcher.Ready",
 
 		Timeout_Milliseconds:1_500,
@@ -171,9 +154,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"Problem matcher readiness timeout; replaces InstallTaskService.ts literal",
 	},
-
 	Operation_Class {
-
 		Class:"Storage.Flush",
 
 		Timeout_Milliseconds:1_500,
@@ -182,9 +163,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"Storage flush timeout; replaces Cocoon Main.ts literal",
 	},
-
 	Operation_Class {
-
 		Class:"Search.CancelPoll",
 
 		Timeout_Milliseconds:25,
@@ -193,9 +172,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"Search cancellation poll interval; replaces SearchLane.rs constant",
 	},
-
 	Operation_Class {
-
 		Class:"Telemetry.RetryBase",
 
 		Timeout_Milliseconds:0,
@@ -204,9 +181,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"OTLP retry base delay; replaces CaptureSpan.ts literal",
 	},
-
 	Operation_Class {
-
 		Class:"Telemetry.RetryCap",
 
 		Timeout_Milliseconds:0,
@@ -215,9 +190,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"OTLP retry cap delay; replaces CaptureSpan.ts literal",
 	},
-
 	Operation_Class {
-
 		Class:"DebugREPL.Eval",
 
 		Timeout_Milliseconds:5_000,
@@ -226,9 +199,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"DebugREPL eval form timeout; replaces Forms/Eval.rs literal",
 	},
-
 	Operation_Class {
-
 		Class:"DebugREPL.Call",
 
 		Timeout_Milliseconds:30_000,
@@ -237,9 +208,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"DebugREPL call form timeout; replaces Forms/Call.rs literal",
 	},
-
 	Operation_Class {
-
 		Class:"DebugREPL.UI",
 
 		Timeout_Milliseconds:15_000,
@@ -248,9 +217,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"DebugREPL UI form timeout; replaces Forms/UI.rs literal",
 	},
-
 	Operation_Class {
-
 		Class:"DebugREPL.Snapshot",
 
 		Timeout_Milliseconds:5_000,
@@ -259,9 +226,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"DebugREPL snapshot form timeout; replaces Snapshot/Commands.rs and Snapshot/Icons.rs literals",
 	},
-
 	Operation_Class {
-
 		Class:"DebugREPL.Snapshot.Documents",
 
 		Timeout_Milliseconds:2_000,
@@ -270,9 +235,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"DebugREPL document snapshot timeout; replaces Snapshot/Documents.rs literal",
 	},
-
 	Operation_Class {
-
 		Class:"Document.MissingRetry",
 
 		Timeout_Milliseconds:400,
@@ -281,9 +244,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"Transient missing-document provider retry budget and initial backoff; replaces RetryMissingDocument.ts defaults",
 	},
-
 	Operation_Class {
-
 		Class:"Relay.Request",
 
 		Timeout_Milliseconds:5_000,
@@ -292,9 +253,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"Default Cocoon Relay RPC timeout; replaces CreateRelay.ts default literal",
 	},
-
 	Operation_Class {
-
 		Class:"Relay.ShowMessage",
 
 		Timeout_Milliseconds:300_000,
@@ -303,9 +262,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"Relay showMessage user-reply wait budget; replaces CreateRelay.ts showMessage default literal",
 	},
-
 	Operation_Class {
-
 		Class:"Relay.Activation",
 
 		Timeout_Milliseconds:30_000,
@@ -314,9 +271,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"Relay extension activation-critical call budget; replaces CreateRelay.ts activation default literal",
 	},
-
 	Operation_Class {
-
 		Class:"Relay.RetryBase",
 
 		Timeout_Milliseconds:0,
@@ -325,9 +280,7 @@ pub const Operation_Classes:&[Operation_Class] = &[
 
 		Reason:"Relay flow-controller exponential retry base delay; replaces Flow/Limits.ts RetryBaseDelayMs literal",
 	},
-
 	Operation_Class {
-
 		Class:"Relay.RetryCap",
 
 		Timeout_Milliseconds:0,
@@ -341,7 +294,6 @@ pub const Operation_Classes:&[Operation_Class] = &[
 /// One authored ceiling row for a generic `OperationClass`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Class_Ceiling {
-
 	/// Generic class that owns these ceilings.
 	pub Class:OperationClass,
 
@@ -363,7 +315,6 @@ pub struct Class_Ceiling {
 
 /// Byte equality usable from the const ceiling table.
 const fn Bytes_Equal(Left:&[u8], Right:&[u8]) -> bool {
-
 	if Left.len() != Right.len() {
 		return false;
 	}
@@ -383,7 +334,6 @@ const fn Bytes_Equal(Left:&[u8], Right:&[u8]) -> bool {
 
 /// Authored timeout of `Class` in `Operation_Classes`.
 const fn Timeout_Of(Class:&str) -> u64 {
-
 	let Target = Class.as_bytes();
 
 	let mut Index = 0;
@@ -403,7 +353,6 @@ const fn Timeout_Of(Class:&str) -> u64 {
 
 /// Authored retry of `Class` in `Operation_Classes`.
 const fn Retry_Of(Class:&str) -> u64 {
-
 	let Target = Class.as_bytes();
 
 	let mut Index = 0;
@@ -423,7 +372,6 @@ const fn Retry_Of(Class:&str) -> u64 {
 
 /// Authored timeout of `Class` in milliseconds from `Operation_Classes`.
 pub const fn Operation_Timeout_Milliseconds(Class:&str) -> u64 {
-
 	Timeout_Of(Class)
 }
 
@@ -436,7 +384,6 @@ pub const fn Operation_Retry_Milliseconds(Class:&str) -> u64 { Retry_Of(Class) }
 /// here.
 pub const Class_Ceilings:&[Class_Ceiling] = &[
 	Class_Ceiling {
-
 		Class:OperationClass::Interactive,
 
 		Total_Budget_Milliseconds:Timeout_Of("Rpc.Request"),
@@ -449,9 +396,7 @@ pub const Class_Ceilings:&[Class_Ceiling] = &[
 
 		Backoff_Maximum_Milliseconds:Retry_Of("Telemetry.RetryBase"),
 	},
-
 	Class_Ceiling {
-
 		Class:OperationClass::Activation,
 
 		Total_Budget_Milliseconds:20_000,
@@ -464,9 +409,7 @@ pub const Class_Ceilings:&[Class_Ceiling] = &[
 
 		Backoff_Maximum_Milliseconds:1_000,
 	},
-
 	Class_Ceiling {
-
 		Class:OperationClass::Background,
 
 		Total_Budget_Milliseconds:120_000,
@@ -479,9 +422,7 @@ pub const Class_Ceilings:&[Class_Ceiling] = &[
 
 		Backoff_Maximum_Milliseconds:Retry_Of("Telemetry.RetryCap"),
 	},
-
 	Class_Ceiling {
-
 		Class:OperationClass::Stream,
 
 		Total_Budget_Milliseconds:300_000,
@@ -499,7 +440,6 @@ pub const Class_Ceilings:&[Class_Ceiling] = &[
 /// Resolved policy for one operation class.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Policy {
-
 	/// Named class that owns these ceilings.
 	pub Class:OperationClass,
 
@@ -520,7 +460,6 @@ pub struct Policy {
 }
 
 impl Policy {
-
 	/// Resolve the single bounded policy for `Class`.
 	pub fn Resolve(Class:OperationClass) -> Self {
 		let Ceiling = Class_Ceilings
@@ -593,9 +532,7 @@ impl Policy {
 
 		Exponential::Fn(
 			FailedAttempt.saturating_sub(1),
-
 			self.BackoffBase,
-
 			self.BackoffMaximum,
 		)
 	}
@@ -604,7 +541,6 @@ impl Policy {
 /// One call's bounded counters.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Counters {
-
 	/// Calls admitted, including nested calls.
 	pub Submitted:u64,
 
@@ -639,7 +575,6 @@ pub struct Counters {
 /// Outcome reported by the caller after one attempt settles.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum AttemptOutcome {
-
 	/// Attempt completed successfully.
 	Completed,
 
@@ -659,7 +594,6 @@ pub enum AttemptOutcome {
 /// Terminal settlement of one governed call.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Settlement {
-
 	/// Call completed successfully.
 	Succeeded,
 
@@ -679,7 +613,6 @@ pub enum Settlement {
 /// Next step for the caller's retry loop.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Decision {
-
 	/// Run the numbered attempt under the bounded timeout.
 	Run {
 		/// 1-based attempt number.
@@ -708,7 +641,6 @@ pub enum Decision {
 /// Pure retry, budget and nesting ledger for one governed call.
 #[derive(Clone, Debug)]
 pub struct Governor {
-
 	Policy:Policy,
 
 	DeadlineMillis:u64,
@@ -725,7 +657,6 @@ pub struct Governor {
 }
 
 impl Governor {
-
 	/// Start one ledger at `NowMillis`; `ParentDeadlineMillis` marks a nested
 	/// call.
 	pub fn New(
@@ -910,12 +841,10 @@ impl Governor {
 
 /// Whole milliseconds, saturating at `u64::MAX`.
 fn Millis(Value:Duration) -> u64 {
-
 	Value.as_millis().min(u64::MAX as u128) as u64
 }
 
 /// Clamp a narrowing duration override to `1ms..=Maximum`.
 fn Clamp_Duration(Value:Duration, Maximum:Duration) -> Duration {
-
 	Value.max(Duration::from_millis(1)).min(Maximum)
 }

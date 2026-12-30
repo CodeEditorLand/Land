@@ -1,7 +1,6 @@
 //! # Eliminate::Test::Syntactic::Support::AssertEliminates: Assert the transform output equals the normalised expected source.
 
 pub fn Fn(Input:&str, Expected:&str) {
-
 	assert_eq!(transform(Input), norm(Expected));
 }
 

@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		Run(r#"function f() {
 	const X = `a${g()}`;
@@ -10,7 +9,6 @@ fn Fn() {
 	use(X);
 }"#)
 		.is_none(),
-
 		"template with expression is impure"
 	);
 }

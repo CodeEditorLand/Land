@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("dispatch");
 
 	Hook::Write(&At, &[Row("Store/HostEntry/Keys", 1)]).expect("write hook");

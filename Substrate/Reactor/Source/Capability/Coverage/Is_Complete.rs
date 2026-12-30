@@ -10,7 +10,6 @@
 //!   nothing about capabilities that were never required.
 
 impl super::Coverage {
-
 	/// Return whether every planned requirement resolved to `Route::Native`.
 	pub fn is_complete(&self) -> bool { self.missing == 0 }
 }

@@ -10,7 +10,6 @@
 //! - An empty watch matches every entry.
 
 impl super::Struct {
-
 	/// Whether an entry matches the watch.
 	pub fn Matches(&self, Entry:&super::super::Entry::Struct) -> bool {
 		if let Some(Word) = self.Word {

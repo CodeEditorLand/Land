@@ -6,11 +6,9 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		Delta::Validate(
 			std::path::Path::new(""),
-
 			&Delta::Type {
 				AfterDigest:String::from("d1"),
 

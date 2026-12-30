@@ -15,7 +15,6 @@ use std::sync::{Mutex, MutexGuard};
 /// Lock `mutex`, recovering the guard through `Hosted::Poison::Recover::Fn`
 /// if a holder panicked.
 pub(super) fn lock<T>(mutex:&Mutex<T>) -> MutexGuard<'_, T> {
-
 	mutex.lock().unwrap_or_else(Hosted::Poison::Recover::Fn)
 }
 

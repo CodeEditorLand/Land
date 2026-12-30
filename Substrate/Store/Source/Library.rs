@@ -61,6 +61,8 @@ pub mod Projection;
 
 pub mod Runtime;
 
+pub mod Shard;
+
 pub mod Upstream;
 
 pub mod Workflow;

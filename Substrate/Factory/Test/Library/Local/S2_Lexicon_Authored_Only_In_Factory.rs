@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Local = Factory::Local::Compile::Fn(r#"
 use Lexeme::L;
 
@@ -93,7 +92,6 @@ fn f(Lat:f64, Lng:f64, Token:&str, Region:&dyn ::s2rst::s2::Region, Point:Point)
 
 	assert!(
 		Has(&Out, "::s2rst::s2::LatLng::from_degrees(Lat, Lng).to_point()"),
-
 		"{Out}"
 	);
 
@@ -106,17 +104,14 @@ fn f(Lat:f64, Lng:f64, Token:&str, Region:&dyn ::s2rst::s2::Region, Point:Point)
 	assert!(
 		Has(
 			&Out,
-
 			"::s2rst::s2::Cap::from_center_angle((Point), \
 			 ::s2rst::s2::Angle::from_degrees(5.0))"
 		),
-
 		"{Out}"
 	);
 
 	assert!(
 		Has(&Out, ".map(|Each| Each.to_string()).unwrap_or_default()"),
-
 		"{Out}"
 	);
 

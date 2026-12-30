@@ -22,7 +22,6 @@ use std::fmt::{Display, Formatter, Result as Format_Result};
 /// Typed refusal of one ownership operation.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Rejection {
-
 	/// A second registration or different-owner upsert for an owned object.
 	Duplicate {
 		/// Contract family slug.
@@ -109,29 +108,22 @@ pub enum Rejection {
 }
 
 impl Rejection {
-
 	/// Maps the refusal to an existing `Hosted::ErrorTaxonomy` code.
 	pub fn Code(&self) -> &'static str {
 		match self {
 			Self::Duplicate { .. }
-
 			| Self::Not_Owner { .. }
-
 			| Self::Unknown { .. }
-
 			| Self::Dom_Conflict { .. } => "common.provider.registration",
 
 			Self::Invalid_Key { .. }
-
 			| Self::Invalid_Owner { .. }
-
 			| Self::Invalid_Dom { .. } => "common.argument.invalid",
 		}
 	}
 }
 
 impl Display for Rejection {
-
 	fn fmt(&self, Output:&mut Formatter<'_>) -> Format_Result {
 		match self {
 			Self::Duplicate {
@@ -145,7 +137,6 @@ impl Display for Rejection {
 			} => {
 				write!(
 					Output,
-
 					"duplicate ownership registration for {Family}:{ID}: owned by {Existing_Owner}, attempted by {Attempting_Owner}"
 				)
 			},
@@ -161,7 +152,6 @@ impl Display for Rejection {
 			} => {
 				write!(
 					Output,
-
 					"ownership violation for {Family}:{ID}: owned by {Existing_Owner}, attempted by {Attempting_Owner}"
 				)
 			},
@@ -191,7 +181,6 @@ impl Display for Rejection {
 			} => {
 				write!(
 					Output,
-
 					"DOM handle {Handle} is already owned by {Existing_Family}:{Existing_ID}, attempted by {Attempting_Family}:{Attempting_ID}"
 				)
 			},

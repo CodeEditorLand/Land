@@ -30,7 +30,6 @@ pub mod Text;
 /// Authoritative evidence for one invocation.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The invocation that produced this receipt.
 	pub Invocation:super::Invocation::Struct,
 

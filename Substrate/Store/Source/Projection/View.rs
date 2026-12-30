@@ -82,7 +82,6 @@ Family! {
 /// combined digest over them.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Snapshot {
-
 	pub ID:String,
 
 	pub Reads:Vec<(String, String)>,

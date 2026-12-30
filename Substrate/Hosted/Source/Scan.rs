@@ -1,0 +1,68 @@
+//! # Hosted::Scan: shared incremental file and directory scanner
+//!
+//! ## Contract
+//!
+//! - One recursive scanner owner for every Maintain collector, gate and digest
+//!   walk: `Files` lists sorted files under filters (`Options`), `File` caches
+//!   per-file digest, UTF-8 text and parsed metadata keyed by the shared
+//!   metadata `Stamp`, `Tree` reuses per-file digests and directory manifests
+//!   with exact `Hosted::Digest::Tree` semantics, and `Size` measures a file or
+//!   tree.
+//! - `Cache` is one bounded process-local cache (files, directories, parsed
+//!   metadata) plus the bound persistent shared cache (`Hosted::Cache::Manager`
+//!   namespace `collector-scan`, `LAND_SCAN_CACHE_*` limits): parsed metadata
+//!   and directory manifests persist across runs when a collector calls
+//!   `Cache::Bind(Root)`; a changed file stamp invalidates only that file's
+//!   parsed row and a changed directory fingerprint only that directory's
+//!   manifest. `Cache::Collect` is the bounded stale-entry GC (removed/changed
+//!   files, stale directory manifests, shared manager size/age/count bounds and
+//!   corruption removal) and `Cache::{Invalidate_Path,Invalidate_Prefix}` drop
+//!   records for changed cross-owner inputs (Registry, Ownership,
+//!   WorkspaceTopology, templates, configuration). `Metrics` counts every
+//!   file/text/parsed/directory process and persistent hit, miss, write, error
+//!   and GC pass/eviction/kept/error decision.
+//! - A cached record is reused only when the path's `Stamp` (`Size`, modified
+//!   time, change time, identity and attributes from
+//!   `Hosted::Derivation::Incremental::Stamp`) is identical and trusted; a
+//!   changed, removed or untrusted path is recomputed from disk. A directory
+//!   digest is reused when every file row's relative path and `Stamp` are
+//!   unchanged, and otherwise only changed files are re-hashed.
+//! - `Hosted::Digest::{File, Tree}` and `Hosted::Certificate` delegate here, so
+//!   every digest text and manifest byte stays identical to the raw
+//!   `Hosted::Digest::Bytes` path; the directory manifest rows remain sorted
+//!   `<relative-path> NUL <file-sha256> LF`.
+//! - `MUST` keep scan order deterministic: depth-first, entries sorted by file
+//!   name, directories pruned by the caller's filter; directory manifests are
+//!   aggregated strictly in sorted relative-path order regardless of workers.
+//! - `MUST` treat every cache read as advisory: a corrupt or stale record is a
+//!   miss and a failed read is returned or skipped by the caller's error
+//!   policy.
+//!
+//! ## Limits
+//!
+//! - Process-local only: a new process starts with an empty cache; persistent
+//!   derivation digests stay with the opt-in `Hosted::Derivation::Incremental`
+//!   memo and Rest fact records stay with `Hosted::FactScan`/`Store::Cache`.
+//! - Reuse trusts the filesystem metadata change signals of `Stamp`; use
+//!   `Derivation::Incremental` `verify` mode for untrusted trees.
+//! - A directory fingerprint still stats every regular file to detect content
+//!   changes; it skips reading and hashing unchanged files and reuses the
+//!   cached directory digest/manifest without re-encoding it.
+//!
+//! Because: collectors duplicated recursive walkers and re-read/re-hashed the
+//! same files per collector and per run; one scanner owns the walk, the stamp
+//! cache, the parsed metadata and the directory-digest reuse.
+
+pub mod Cache;
+
+pub mod File;
+
+pub mod Files;
+
+pub mod Metrics;
+
+pub mod Options;
+
+pub mod Size;
+
+pub mod Tree;

@@ -4,7 +4,6 @@
 pub(in crate::TypeScript::Machine) fn Fn(
 	Type:&TSType<'_>,
 ) -> Option<Model::Type::Enum> {
-
 	match Type {
 		TSType::TSTypeReference(Ref) => {
 			let Name = match &Ref.type_name {
@@ -29,10 +28,8 @@ pub(in crate::TypeScript::Machine) fn Fn(
 		},
 
 		TSType::TSTypeOperatorType(Operator)
-
 			if matches!(
 				Operator.operator,
-
 				TSTypeOperatorOperator::Readonly
 			) =>
 		{
@@ -135,10 +132,9 @@ pub(in crate::TypeScript::Machine) fn Fn(
 	}
 }
 
-use std::{collections::BTreeSet, path::Path};
+use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -164,9 +160,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::Model;

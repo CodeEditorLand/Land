@@ -5,7 +5,6 @@
 //! - `New` creates a producer with zero calls.
 
 impl Struct {
-
 	/// Create a producer that publishes the given tree text.
 	pub fn New(Tree:String) -> Self { Self { Calls:Cell::new(0), Tree } }
 }

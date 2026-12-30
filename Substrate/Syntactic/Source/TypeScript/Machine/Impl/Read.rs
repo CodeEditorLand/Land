@@ -1,7 +1,6 @@
 //! # Syntactic::TypeScript::Machine::Impl::Read: Read
 
 impl super::super::super::Struct {
-
 	/// Read and parse one module, collect its inventory and enter `Compose`.
 	///
 	/// # Errors
@@ -13,9 +12,7 @@ impl super::super::super::Struct {
 
 		let Parsed = crate::TypeScript::Parse::Fn::Fn(
 			&Allocator,
-
 			Text,
-
 			SourceType::ts(),
 		);
 
@@ -54,10 +51,9 @@ impl super::super::super::Struct {
 	}
 }
 
-use std::{collections::BTreeSet, path::Path};
+use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -83,9 +79,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

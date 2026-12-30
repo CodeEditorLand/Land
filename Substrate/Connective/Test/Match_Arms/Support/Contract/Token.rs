@@ -2,7 +2,6 @@
 
 #[derive(Clone, Debug)]
 pub struct Struct {
-
 	pub Kind:Kind,
 
 	pub Text:String,

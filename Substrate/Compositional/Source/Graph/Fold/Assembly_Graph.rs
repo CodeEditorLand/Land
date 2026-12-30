@@ -13,7 +13,6 @@ pub fn Fn(
 
 	Providers:&[(String, String)],
 ) -> Result<Connective, Fold_Error> {
-
 	let mut Nodes = vec![Node::Assembly(Assembly.to_string())];
 
 	let mut Connections = Vec::new();
@@ -23,9 +22,7 @@ pub fn Fn(
 
 		Connections.push(Connection::New(
 			Node::Assembly(Assembly.to_string()),
-
 			Edge::Uses,
-
 			Node::Material(Each.clone()),
 		));
 	}
@@ -35,17 +32,13 @@ pub fn Fn(
 
 		Connections.push(Connection::New(
 			Node::Assembly(Assembly.to_string()),
-
 			Edge::Uses,
-
 			Node::Provider(Provider.clone()),
 		));
 
 		Connections.push(Connection::New(
 			Node::Provider(Provider.clone()),
-
 			Edge::Provides,
-
 			Node::Material(Material.clone()),
 		));
 	}
@@ -55,9 +48,7 @@ pub fn Fn(
 
 		Connections.push(Connection::New(
 			Node::Assembly(Assembly.to_string()),
-
 			Edge::Requires,
-
 			Node::Provider(Key.clone()),
 		));
 	}
@@ -67,9 +58,7 @@ pub fn Fn(
 
 		Connections.push(Connection::New(
 			Node::Assembly(Assembly.to_string()),
-
 			Edge::Provides,
-
 			Node::Provider(Key.clone()),
 		));
 	}

@@ -28,7 +28,6 @@ pub fn Fn(
 
 	Out:&mut Vec<String>,
 ) -> Result<(), String> {
-
 	let Entries = std::fs::read_dir(Directory)
 		.map_err(|Why| format!("{}: {Why}", Directory.display()))?;
 

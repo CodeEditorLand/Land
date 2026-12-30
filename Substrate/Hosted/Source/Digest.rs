@@ -33,6 +33,10 @@
 //! - `Is_Canonical::Fn(<Value>) -> bool`: true exactly when `<Value>` is a
 //!   canonical 64-character lowercase hex digest (the spelling `Bytes::Fn`
 //!   emits).
+//! - `Rows::Fn(<Rows>) -> String` / `Rows::Builder`: the canonical row digest
+//!   over `(key, bytes)` pairs sorted by key (key, NUL, bytes, newline per
+//!   row), streamed without cloning the table; the one owner for family tables,
+//!   derived kinds and Kernel row digests.
 //! - `MUST` produce the same text for the same bytes on every call.
 //!
 //! ## Limits
@@ -59,6 +63,8 @@ pub mod HMAC;
 pub mod Is_Canonical;
 
 pub mod Is_Valid;
+
+pub mod Rows;
 
 pub mod SHA512;
 

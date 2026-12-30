@@ -14,7 +14,6 @@
 pub fn Fn(
 	Configuration:&Hosted::FactScan::Configuration::Struct,
 ) -> Result<Vec<String>, String> {
-
 	let Path = super::Path::Fn(Configuration);
 
 	if !Path.is_file() {
@@ -29,7 +28,6 @@ pub fn Fn(
 
 	let Table = match Read
 		.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
-
 	{
 		Ok(Table) => Table,
 

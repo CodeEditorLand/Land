@@ -2,7 +2,6 @@
 
 /// The visitor that refuses a statement that writes or shadows a free name.
 pub(in crate::Transform::Analyze::Safe) struct Struct<'a> {
-
 	/// The free names to protect.
 	pub(in crate::Transform::Analyze::Safe) Names:&'a [String],
 

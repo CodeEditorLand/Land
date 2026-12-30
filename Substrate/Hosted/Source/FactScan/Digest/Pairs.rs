@@ -3,7 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(Table) -> String`: SHA-256 of every `(key, value)` pair in the map's
-//!   key order, each written as `<key length>:<key><value length>:<value>`.
+//!   key order, each written as `<key length>:<key><value length>:<value>`;
+//!   each pair is fed straight into `Hosted::Digest::Stream::Struct` without
+//!   building the concatenated material string.
 //!
 //! ## Limits
 //!
@@ -12,22 +14,21 @@
 
 /// The digest of a key-sorted `(String, String)` table.
 pub fn Fn(Table:&bbtree::unsync::BBTreeMap<String, String>) -> String {
-
-	let mut Material = String::new();
+	let mut Stream = crate::Digest::Stream::Struct::New();
 
 	for (Key, Value) in Table {
-		Material.push_str(&Key.len().to_string());
+		Stream.Update(Key.len().to_string().as_bytes());
 
-		Material.push(':');
+		Stream.Update(b":");
 
-		Material.push_str(Key);
+		Stream.Update(Key.as_bytes());
 
-		Material.push_str(&Value.len().to_string());
+		Stream.Update(Value.len().to_string().as_bytes());
 
-		Material.push(':');
+		Stream.Update(b":");
 
-		Material.push_str(Value);
+		Stream.Update(Value.as_bytes());
 	}
 
-	crate::Digest::Bytes::Fn(Material.as_bytes())
+	Stream.Finish()
 }

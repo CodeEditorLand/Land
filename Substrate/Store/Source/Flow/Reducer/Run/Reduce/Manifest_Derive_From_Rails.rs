@@ -12,7 +12,6 @@
 
 /// Derive manifests from the rails of every composition.
 pub fn Fn(Store:&Path) -> Result<String, String> {
-
 	let Capabilities = crate::Contract::Capability::Read(Store)?;
 
 	let Compositions = crate::Contract::Composition::Read(Store)?;
@@ -24,23 +23,16 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		.map(|One| -> Result<crate::Build::Manifest::Type, String> {
 			let (Rails, _) = crate::Flow::Rail::Reduce::Fn(
 				&Capabilities,
-
 				&Compositions,
-
 				&Routes,
-
 				&One.ID,
-
 				&[],
 			)?;
 
 			Ok(crate::Build::Manifest::Derive_From_Rails::Fn(
 				One,
-
 				&Rails,
-
 				&Capabilities,
-
 				&Routes,
 			))
 		})
@@ -54,11 +46,8 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 			.map(|Each| {
 				format!(
 					"{}|{}|{}",
-
 					Each.Composition,
-
 					Each.Included.join(","),
-
 					Each.Forbidden.join(",")
 				)
 			})
@@ -70,14 +59,10 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		"reduce Manifest::Derive_From_Rails -> {} manifest(s), \
 		 reduction {:?}",
 		Manifests.len(),
-
 		crate::Flow::Reduction::Append::Fn(
 			Store,
-
 			"Manifest::Derive_From_Rails",
-
 			&Digest,
-
 			&[],
 		)?
 	))

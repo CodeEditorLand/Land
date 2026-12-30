@@ -2,10 +2,8 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Cfg::From_Names(&["beta", "alpha", "gamma"]).Names(),
-
 		vec!["alpha", "beta", "gamma"]
 	);
 }

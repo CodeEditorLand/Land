@@ -5,7 +5,6 @@ use super::{Check, OracleKind};
 /// A named group of conformance checks for one family.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Suite {
-
 	/// Suite name, unique within a report.
 	pub name:String,
 
@@ -20,7 +19,6 @@ pub struct Suite {
 }
 
 impl Suite {
-
 	/// Build a behavioural suite; mark routing or schema invariants with
 	/// `.structural()`.
 	pub fn new(

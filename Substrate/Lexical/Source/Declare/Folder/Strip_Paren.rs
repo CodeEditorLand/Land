@@ -12,7 +12,6 @@
 
 /// Drop one redundant outer parenthesis pair around an accumulated input.
 pub fn Fn(Input:&[Piece]) -> Vec<Piece> {
-
 	let Trimmed = Trim(Input);
 
 	if Trimmed.len() == 1 {

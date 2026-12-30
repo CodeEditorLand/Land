@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("create-reopen");
 
 	assert!(!At.is_file());
@@ -40,7 +39,6 @@ fn Fn() {
 			.expect("get row")
 			.expect("row exists")
 			.value(),
-
 		b"{\"Path\":\"a.rs\"}"
 	);
 
@@ -48,7 +46,6 @@ fn Fn() {
 }
 
 use redb::{ReadableDatabase, ReadableTable};
-
 use Tabular::Storage::{Open, Table};
 
 use crate::Support::Scratch::Fn as Scratch;

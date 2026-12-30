@@ -2,7 +2,6 @@
 
 #[test]
 fn Declared_Rows_Without_Hand_Written_Arms_Pass() {
-
 	assert!(
 		Check_Source(
 			r#"

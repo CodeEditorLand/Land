@@ -17,13 +17,11 @@
 //! - A const row; it holds no resolved budget until `Policy::Resolve`.
 
 use super::{Action, Idempotency, Jitter, OperationClass, Retryability};
-
 use crate::Backoff::Policy::OperationClass as Backoff_Class;
 
 /// One authored recovery policy for an operation class.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Policy_Row {
-
 	/// Operation family that owns this policy.
 	pub Class:OperationClass,
 

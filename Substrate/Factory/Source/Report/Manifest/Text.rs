@@ -9,7 +9,6 @@
 //! - Each line is `Record::Text::Fn` plus a newline.
 
 impl Struct {
-
 	/// Render every record, one per line.
 	pub fn Text(&self) -> String {
 		let mut Out = String::new();

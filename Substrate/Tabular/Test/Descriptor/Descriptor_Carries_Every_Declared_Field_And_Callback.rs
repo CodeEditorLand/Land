@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let D = Fixture();
 
 	let At = Path::new("unused.redb");
@@ -14,6 +13,8 @@ fn Fn() {
 	assert_eq!(D.Table.name(), "Error");
 
 	assert_eq!(D.Subject, "Substrate/Store::Foundation::Error");
+
+	assert_eq!(D.Shard, "Foundation");
 
 	assert_eq!(D.Reads, &["Error"]);
 
@@ -39,13 +40,11 @@ fn Fn() {
 
 	assert_eq!(
 		(D.Eval)(At, "Error/E1").unwrap(),
-
 		Some(String::from("Error Error/E1 code=E1"))
 	);
 
 	assert_eq!(
 		(D.Consistent)(At).unwrap(),
-
 		vec![(String::from("Error/E1"), String::from("bad code"))]
 	);
 
@@ -55,7 +54,6 @@ fn Fn() {
 use std::path::Path;
 
 use redb::TableHandle;
-
 use Tabular::Record::Descriptor::{
 	Key_Mode::Enum as Key_Mode,
 	Struct as Descriptor,

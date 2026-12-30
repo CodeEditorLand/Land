@@ -1,7 +1,6 @@
 //! # Syntactic::Test::Library::Support::Walk: Every `.rs` file under one directory.
 
 pub fn Fn(One:&Path, Into:&mut Vec<std::path::PathBuf>) {
-
 	for Each in std::fs::read_dir(One).expect("reads") {
 		let Path = Each.expect("entry").path();
 

@@ -2,7 +2,6 @@
 
 /// Build a group from a delimiter and pieces.
 pub fn Fn(Delimiter:Delimiter, Pieces:Vec<Piece>) -> Group {
-
 	Group { Delimiter, Pieces }
 }
 

@@ -4,7 +4,6 @@
 
 #[test]
 fn MultiUseDataKept() {
-
 	crate::Support::CompileSupport::AssertUnchangedAndCompiles::Fn(
 		r#"fn stat2(data: &[u64]) -> Report2 {
             Report2 {
@@ -14,7 +13,6 @@ fn MultiUseDataKept() {
             }
         }"#,
 		"struct Report2 { count: u64, max: u64, sum: u64 }",
-
 		"MtimeChain__MultiUseDataKept",
 	);
 }

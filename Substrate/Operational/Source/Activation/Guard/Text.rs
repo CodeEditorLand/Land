@@ -9,7 +9,6 @@
 //! - `Name:Allow`.
 
 impl super::Struct {
-
 	/// The guard's single-line text form.
 	pub fn Text(&self) -> String { format!("{}:{}", self.Name, self.Allow) }
 }

@@ -14,7 +14,6 @@
 /// `Every:<seconds>` with no `@` is due; an `Every:<seconds>@<instant>` is due
 /// when `<instant> <= Now`.
 pub fn Fn(At:&str, Now:&str) -> bool {
-
 	let Instant = match At.strip_prefix("Every:") {
 		Some(Rest) => {
 			match Rest.split_once('@') {
@@ -29,7 +28,6 @@ pub fn Fn(At:&str, Now:&str) -> bool {
 
 	match (
 		super::super::Calendar::Convert::Epoch::Fn(Instant),
-
 		super::super::Calendar::Convert::Epoch::Fn(Now),
 	) {
 		(Some(Due), Some(Current)) => Due <= Current,

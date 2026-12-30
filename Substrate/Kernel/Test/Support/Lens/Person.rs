@@ -6,7 +6,6 @@
 
 /// A person with a name and an age.
 pub struct Struct {
-
 	pub Name:String,
 
 	pub Age:u8,

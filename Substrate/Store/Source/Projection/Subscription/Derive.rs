@@ -4,7 +4,6 @@
 /// (`land_cap_<Feature>` on rail `Capability/<ID>`), plus the authored
 /// non-`Cfg` rows (projection subscribers and the like).
 pub fn Fn(Capabilities:&[crate::Contract::Capability::Type]) -> Vec<Type> {
-
 	let mut Out:Vec<Type> =
 		Defaults().into_iter().filter(|Each| Each.Consumer != "Cfg").collect();
 

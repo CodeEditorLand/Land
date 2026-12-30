@@ -9,7 +9,9 @@
 //! - `New(Key, Session, Payload, Updated)`: builds an envelope for one key.
 //! - `Encode`: serializes to UTF-8 JSON bytes.
 //! - `Decode`: parses bytes and rejects a foreign schema or missing field as a
-//!   corrupt record.
+//!   corrupt record. `Decode_From`: the same validation while reading UTF-8 JSON
+//!   from a reader in bounded buffers (no raw-byte copy beside the decoded
+//!   value).
 //! - `Matches(Key)`: true only when every identity field equals the key.
 //!
 //! ## Limits
@@ -27,7 +29,6 @@ pub const Schema:&str = "land.cache-entry/1";
 /// One managed cache entry: identity, retention stamp and typed payload.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Entry {
-
 	/// Envelope schema tag (`Schema`).
 	pub Schema:String,
 
@@ -54,7 +55,6 @@ pub struct Entry {
 }
 
 impl Entry {
-
 	/// Build an envelope for `Key` at `Updated` milliseconds.
 	pub fn New(
 		Key:&Key,
@@ -95,10 +95,26 @@ impl Entry {
 		let Entry:Entry = serde_json::from_slice(Bytes)
 			.map_err(|Cause| format!("decode cache entry: {Cause}"))?;
 
+		Self::Validate(Entry)
+	}
+
+	/// Decode a UTF-8 JSON envelope from a reader, rejecting a foreign schema or
+	/// malformed envelope; the reader is consumed in bounded buffers, so a large
+	/// payload is never buffered as raw bytes beside the decoded value.
+	pub fn Decode_From<Source:std::io::Read>(
+		Source:Source,
+	) -> Result<Entry, String> {
+		let Entry:Entry = serde_json::from_reader(Source)
+			.map_err(|Cause| format!("decode cache entry: {Cause}"))?;
+
+		Self::Validate(Entry)
+	}
+
+	/// Reject a foreign schema.
+	fn Validate(Entry:Entry) -> Result<Entry, String> {
 		if Entry.Schema != Schema {
 			return Err(format!(
 				"foreign cache entry schema: {}",
-
 				Entry.Schema
 			));
 		}
@@ -109,5 +125,10 @@ impl Entry {
 	/// Whether every identity field equals `Key`.
 	pub fn Matches(&self, Key:&Key) -> bool {
 		Key.Matches(&self.Namespace, &self.Name, &self.Producer, &self.Source)
+	}
+
+	/// The validated key naming this envelope's identity.
+	pub fn Key(&self) -> Result<Key, String> {
+		Key::Of(&self.Namespace, &self.Name, &self.Producer, &self.Source)
 	}
 }

@@ -14,7 +14,6 @@
 
 /// Reads and parses a JSON file, returning `None` when unreadable or malformed.
 pub fn Fn(Path:&Path) -> Option<Value> {
-
 	let Text = crate::File::ReadOptional::Fn(Path)?;
 
 	serde_json::from_str(&Text).ok()

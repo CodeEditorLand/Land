@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		Run(r#"function f() {
 	const _t0 = performance.now();
@@ -10,7 +9,6 @@ fn Fn() {
 	console.log("done in " + (performance.now() - _t0));
 }"#)
 		.is_none(),
-
 		"impure read after another statement"
 	);
 }

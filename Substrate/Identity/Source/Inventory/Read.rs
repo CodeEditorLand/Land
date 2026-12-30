@@ -4,7 +4,20 @@
 //!
 //! - `Fn(<Package>) -> Error::Result::Type<Struct>`: read the package root,
 //!   skip git-ignored entries, probe the nearest lockfile above the package,
-//!   record repository references and declare the fixed environment names.
+//!   record the repository revision references `HEAD`, `refs` and `packed-refs`
+//!   and declare the fixed environment names.
+//! - `MUST NOT` record `.git/index`: staging changes only the index and the
+//!   snapshot value hashes the resolved commit and working-tree bytes, so
+//!   watching the index reruns every build script on `git add` without changing
+//!   the identity.
+//! - `MUST` record only repository reference paths that exist: Cargo treats a
+//!   watched missing path as stale on every build, so an absent `packed-refs`
+//!   would rerun every build script on every build.
+//! - `MUST` record only semantic package-root entries: authored source and
+//!   configuration, not VCS/editor metadata, documentation, tests,
+//!   generated/cache trees or platform payload directories. The snapshot hashes
+//!   the same semantic entries, so the watched list and the hashed list stay
+//!   one list.
 //! - `MUST` declare the lockfile once: in `Files` when found or in `Absent`
 //!   when absent.
 //! - `MUST` keep package files relative to the package and only the lockfile
@@ -28,7 +41,6 @@
 /// Returns `Err` when the package directory or one of its entries cannot be
 /// read.
 pub fn Fn(Package:&Path) -> super::super::Error::Result::Type<Struct> {
-
 	let mut Files:Vec<String> = Vec::new();
 
 	let mut Directories:Vec<String> = Vec::new();
@@ -44,7 +56,6 @@ pub fn Fn(Package:&Path) -> super::super::Error::Result::Type<Struct> {
 
 	let Prefix = match (
 		&Workdir,
-
 		Package.strip_prefix(Workdir.as_deref().unwrap_or(Package)),
 	) {
 		(Some(_), Ok(Each)) => Some(Each.to_path_buf()),
@@ -67,7 +78,6 @@ pub fn Fn(Package:&Path) -> super::super::Error::Result::Type<Struct> {
 		let Each = Each.map_err(|Cause| {
 			super::super::Error::Enum::IO(format!(
 				"{}: {Cause}",
-
 				Package.display()
 			))
 		})?;
@@ -80,6 +90,10 @@ pub fn Fn(Package:&Path) -> super::super::Error::Result::Type<Struct> {
 			"Cargo.lock" => continue,
 
 			_ => {},
+		}
+
+		if !Semantic_Entry(&Name, Each.path().is_dir()) {
+			continue;
 		}
 
 		let At = match &Prefix {
@@ -121,8 +135,19 @@ pub fn Fn(Package:&Path) -> super::super::Error::Result::Type<Struct> {
 		Some(Each) => {
 			let At = Each.path();
 
-			for Each in ["HEAD", "refs", "packed-refs", "index"] {
-				References.push(Slashed::Fn(&At.join(Each)));
+			for Each in ["HEAD", "refs", "packed-refs"] {
+				let Reference = At.join(Each);
+
+				// Cargo treats a watched missing path as stale on every build:
+				// a fresh repository without `packed-refs` would rerun every
+				// build script on every build. Only existing references are
+				// watched; creating `packed-refs` later only repacks refs whose
+				// movement is already watched through `HEAD` and `refs`.
+				if !Reference.exists() {
+					continue;
+				}
+
+				References.push(Slashed::Fn(&Reference));
 			}
 		},
 
@@ -142,7 +167,6 @@ pub fn Fn(Package:&Path) -> super::super::Error::Result::Type<Struct> {
 			super::Variable::Fn("CARGO_CFG_TARGET_FEATURE", Class::Enum::Cargo),
 			super::Variable::Fn(
 				"CARGO_ENCODED_RUSTFLAGS",
-
 				Class::Enum::External,
 			),
 			super::Variable::Fn("RUSTFLAGS", Class::Enum::External),
@@ -159,3 +183,82 @@ pub fn Fn(Package:&Path) -> super::super::Error::Result::Type<Struct> {
 use std::path::{Path, PathBuf};
 
 use super::{Class, Environment, Slashed, Struct};
+
+/// Package-root directories that are not semantic build inputs: VCS/editor
+/// metadata, documentation, tests, generated/cache trees and platform payload
+/// directories. They are neither watched nor hashed into the revision.
+const EXCLUDED_DIRECTORIES:&[&str] = &[
+	".cargo",
+	".github",
+	".idea",
+	".inspections",
+	".notes",
+	".turbo",
+	".vscode",
+	"Binary",
+	"Candidate",
+	"Documentation",
+	"Generated",
+	"Model",
+	"Proposal",
+	"Target",
+	"Temporary",
+	"Test",
+	"TypeScript",
+	"gen",
+	"node_modules",
+	"target",
+	"tests",
+];
+
+/// Package-root files that are not semantic build inputs: repository/package
+/// metadata and human documentation.
+const EXCLUDED_FILES:&[&str] = &[
+	".gitattributes",
+	".gitignore",
+	".gitmodules",
+	".npmignore",
+	".npmrc",
+	"CHANGELOG.md",
+	"CODE_OF_CONDUCT.md",
+	"CONTRIBUTING.md",
+	"Cache.json",
+	"Entitlements.plist",
+	"Info.plist",
+	"LICENSE",
+	"Mountain.key.pub",
+	"README.md",
+	"SECURITY.md",
+	"gcm-output.txt",
+	"package.json",
+	"prepublishOnly.sh",
+	"vitest.config.ts",
+	"wrangler.toml",
+];
+
+/// Whether one package-root entry is a semantic build input.
+fn Semantic_Entry(Name:&str, IsDir:bool) -> bool {
+	if Name == ".git" {
+		return false;
+	}
+
+	if IsDir {
+		return !EXCLUDED_DIRECTORIES.contains(&Name) && !Target_Triple(Name);
+	}
+
+	!EXCLUDED_FILES.contains(&Name)
+		&& !Name.starts_with("tsconfig")
+		&& !Name.starts_with("app-icon")
+		&& !Name.starts_with("tauri.")
+}
+
+/// Whether a directory name is a platform target triple payload directory
+/// (for example `x86_64-pc-windows-msvc`).
+fn Target_Triple(Name:&str) -> bool {
+	let mut Parts = Name.split('-');
+
+	let First = Parts.next().unwrap_or("");
+
+	matches!(First, "aarch64" | "armv7" | "i686" | "x86_64" | "wasm32")
+		&& Parts.count() >= 2
+}

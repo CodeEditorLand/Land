@@ -17,7 +17,6 @@ use super::Kind;
 /// One filesystem change delivered to a watch session.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Event {
-
 	/// The changed path.
 	pub Path:PathBuf,
 

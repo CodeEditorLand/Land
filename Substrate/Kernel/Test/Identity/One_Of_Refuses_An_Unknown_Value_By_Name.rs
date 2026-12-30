@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(Identity::OneOf::Fn("row", "id", "Kind", "x", &["x", "y"]).is_ok());
 
 	let Fault =

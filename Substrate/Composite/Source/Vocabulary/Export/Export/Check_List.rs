@@ -1,7 +1,6 @@
 //! # Composite::Vocabulary::Export::Export::Check_List: Export::Check_List
 
 impl Export {
-
 	/// Check one list for empty and duplicate entries.
 	pub(super) fn Check_List(
 		ID:&str,
@@ -18,13 +17,9 @@ impl Export {
 			}
 
 			if Each.contains(',')
-
 				|| Each.contains('|')
-
 				|| Each.contains('\n')
-
 				|| Each.contains('\r')
-
 			{
 				return Err(format!(
 					"export `{ID}` {Label} `{Each}` contains a delimiter"

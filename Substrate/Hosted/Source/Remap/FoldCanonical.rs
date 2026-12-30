@@ -18,7 +18,6 @@
 pub fn Fn<V, C>(Values:Vec<V>, Combine:&C, Order:FoldOrder) -> Option<V>
 where
 	C: Combine<Value = V>, {
-
 	if Values.is_empty() {
 		return None;
 	}

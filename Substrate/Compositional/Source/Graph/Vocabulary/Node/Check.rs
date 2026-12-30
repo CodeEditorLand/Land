@@ -1,13 +1,11 @@
 //! # Graph::Vocabulary::Node::Check: Node::Check
 
 impl Node {
-
 	/// Check that the node has a non-empty name without key delimiters.
 	pub fn Check(&self) -> Result<(), String> {
 		if self.Name().is_empty() {
 			return Err(format!(
 				"backplane node of kind `{}` has no name",
-
 				self.Kind()
 			));
 		}
@@ -17,7 +15,6 @@ impl Node {
 		if Name.contains(':') || Name.contains('|') {
 			return Err(format!(
 				"backplane node of kind `{}` contains a key delimiter",
-
 				self.Kind()
 			));
 		}

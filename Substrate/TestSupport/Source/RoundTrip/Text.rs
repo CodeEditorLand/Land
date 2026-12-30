@@ -16,7 +16,6 @@
 pub fn Fn<T>(Value:&T) -> String
 where
 	T: Serialize + DeserializeOwned, {
-
 	let First = serde_json::to_string(Value).expect("serialize");
 
 	let Parsed:T = serde_json::from_str(&First).expect("deserialize");

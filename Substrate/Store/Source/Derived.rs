@@ -1,11 +1,13 @@
-//! # LibraryStore::Derived: typed derived-knowledge rows in redb and BTreeMap views
+//! # LibraryStore::Derived: typed derived-knowledge rows in redb and BBTreeMap views
 //!
 //! ## Contract
 //!
 //! - `Publish::Fn` MUST replace each derived kind's table in one redb write
 //!   transaction and seal `Metadata/derived/<Kind>` with the kind's schema
 //!   (`Land.Derived.<Kind>/1`), scope `global`, provenance, row count and the
-//!   canonical row digest.
+//!   canonical row digest (`Hosted::Digest::Rows`, shared with family tables);
+//!   `Publish` applies the shared `Foundation::Family::Row_Diff` changed-key
+//!   pass so unchanged rows and unchanged kinds stay untouched.
 //! - Rows MUST be the typed `Row::Type` encoded by `Codec::Encode` as versioned
 //!   compact binary (`LDK1`), never JSON blobs.
 //! - `Schema::All::Fn` MUST declare every kind's closed column set and schema
@@ -17,14 +19,17 @@
 //!   wrapper. `Read::Fn`, `Read::All::Fn` and `View::Fn` MUST verify the stored
 //!   schema and digest, decode every row back into typed records, and migrate a
 //!   behind-version kind in memory through `Migration`; `View::From_Rows`
-//!   builds the same BTreeMap index purely in memory.
+//!   builds the same BBTreeMap index purely in memory.
 //! - Consumers read `View::Rows(<Kind>)` (sorted rows), `View::Get(<Kind>,
 //!   <Key>)` or `View::Index(<Kind>, <Column>)`; producers publish from their
 //!   Rest/Maintain derivation step, never through a manual script.
 //! - `Migration::Run` persists pending schema migrations atomically;
-//!   `Compact::Fn` reclaims free pages; `Collect::Fn` removes orphan metadata
-//!   and retired derived tables; `Repair::Fn` verifies the file and re-seals
-//!   derived metadata from rows; `Audit::Fn` reports problems without writing.
+//!   `Compact::Fn` schedules redb compaction through the threshold scheduler
+//!   (reclaimable bytes, free-page ratio and write amplification, with no-op
+//!   suppression and process-local metrics); `Collect::Fn` removes orphan
+//!   metadata and retired derived tables; `Repair::Fn` verifies the file and
+//!   re-seals derived metadata from rows; `Audit::Fn` reports problems without
+//!   writing.
 //!
 //! ## Limits
 //!

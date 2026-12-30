@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Cue = Cue::Struct::New("build.cell", Machine::Enum::Build);
 
 	assert_eq!(Cue::Struct::Parse(&Cue.Text()), Some(Cue));

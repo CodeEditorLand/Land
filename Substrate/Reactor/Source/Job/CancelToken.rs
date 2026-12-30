@@ -31,13 +31,11 @@ use Hosted::Time::{Cancel_Reason, Scope};
 /// A cloneable cooperative cancellation view passed to every admitted job.
 #[derive(Clone, Debug)]
 pub struct CancelToken {
-
 	/// Single cancellation/disposal scope owner.
 	Scope:Scope,
 }
 
 impl CancelToken {
-
 	/// Create a fresh uncancelled token.
 	pub fn new() -> Self { Self { Scope:Scope::New() } }
 
@@ -63,25 +61,21 @@ impl CancelToken {
 }
 
 impl Default for CancelToken {
-
 	fn default() -> Self { Self::new() }
 }
 
 /// Cancels a token when the admitted job future is dropped.
 pub(super) struct CancelGuard {
-
 	/// Token cancelled on drop.
 	token:CancelToken,
 }
 
 impl CancelGuard {
-
 	/// Arm a guard for `token`.
 	pub(super) fn new(token:CancelToken) -> Self { Self { token } }
 }
 
 impl Drop for CancelGuard {
-
 	fn drop(&mut self) { self.token.cancel(); }
 }
 

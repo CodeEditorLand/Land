@@ -23,7 +23,6 @@ pub fn Fn(
 
 	Provider:&dyn Provider::Trait,
 ) -> Result<Tree::Summary::Struct, String> {
-
 	let Authored = Path::new(Authored_Dir);
 
 	if !Authored.is_dir() {
@@ -32,21 +31,18 @@ pub fn Fn(
 
 	let mut Directives = Compositional::Build::Build::Struct::New();
 
-	Directives.Watch(&Authored.display().to_string());
+	Directives.Watch_Existing(&Authored.display().to_string());
 
 	for Each in Provider.Watch() {
-		Directives.Watch(&Each);
+		Directives.Watch_Existing(&Each);
 	}
 
 	Directives.Emit()?;
 
 	Tree::OutWith::Fn(
 		Authored,
-
 		&Path::new(Out_Directory).join("Factory"),
-
 		Roots,
-
 		Provider,
 	)
 }

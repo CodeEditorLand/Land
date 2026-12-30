@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Table = Compile::Fn::Fn().expect("the shared lexicon compiles");
 
 	let mut ID_List:Vec<u16> = Table.Shape.iter().map(|Each| Each.ID).collect();

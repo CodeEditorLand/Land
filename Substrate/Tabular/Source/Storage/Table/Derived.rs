@@ -10,7 +10,7 @@
 //!
 //! ## Limits
 //!
-//! - Definitions only; the row codec, validation, metadata and BTreeMap views
+//! - Definitions only; the row codec, validation, metadata and BBTreeMap views
 //!   live in `LibraryStore::Derived`.
 
 pub mod ConfigurationModel;

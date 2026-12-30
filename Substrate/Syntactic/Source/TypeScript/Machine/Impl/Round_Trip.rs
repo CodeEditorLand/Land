@@ -1,7 +1,6 @@
 //! # Syntactic::TypeScript::Machine::Impl::Round_Trip: Round_Trip
 
 impl super::super::super::Struct {
-
 	/// Round-trip every rendered patch back to its `Model::Value::Enum`.
 	///
 	/// # Errors
@@ -14,9 +13,7 @@ impl super::super::super::Struct {
 
 		let Parsed = crate::TypeScript::Parse::Fn::Fn(
 			&Allocator,
-
 			&self.Output,
-
 			SourceType::ts(),
 		);
 
@@ -36,7 +33,6 @@ impl super::super::super::Struct {
 		for Each in &self.Patches {
 			if !Matches(
 				&Each.Value,
-
 				Find_Initializer(&Parsed.program, &Each.Name).ok_or_else(
 					|| {
 						format!(
@@ -46,9 +42,7 @@ impl super::super::super::Struct {
 						)
 					},
 				)?,
-
 				&self.Output,
-
 				&Allocator,
 			) {
 				return Err(format!(
@@ -63,10 +57,9 @@ impl super::super::super::Struct {
 	}
 }
 
-use std::{collections::BTreeSet, path::Path};
+use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -92,9 +85,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::Machine::{

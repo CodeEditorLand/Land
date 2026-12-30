@@ -5,7 +5,10 @@
 //! - Keys are namespaced and carry producer/source digests; a changed digest
 //!   maps to the same slot and is reported as stale, never as a hit.
 //! - `Manager::Write` / `Read` round-trip typed payloads: hit, miss, stale,
-//!   corrupt envelope and wrongly typed payload are distinguished.
+//!   corrupt envelope and wrongly typed payload are distinguished; `Write`
+//!   streams the envelope into the manager temporary and skips an identical
+//!   rewrite, and `Entry::Decode_From` validates a reader without a raw-byte
+//!   copy.
 //! - `Evict`, `Collect` and `Clear` are the one guarded mutation API: caps
 //!   evict oldest entries first, age/session expiry removes entries, corrupt
 //!   entries and stale temp files are collected, and an active lease refuses
@@ -17,6 +20,11 @@
 //! - `Collect_Sources` collects `.rs` relative paths, skips `Test`/`Tests`
 //!   trees and refuses an unreadable directory instead of returning a partial
 //!   list.
+//! - `Layout` names every shared cache family under the shared root; `Object`
+//!   verifies, heals and sweeps content-addressed objects; `Collect::Run`
+//!   enforces referenced-byte eviction, keeps leases/`Keep`, sweeps orphans and
+//!   writes the shared `Metadata` summary; `Usage` measures on-disk sizes and
+//!   `Metrics::Counters` aggregates the shared process counters.
 //!
 //! ## Limits
 //!
@@ -37,33 +45,27 @@ use Hosted::Cache::{
 	Policy::{Retention, Struct as Policy},
 	Stats::Snapshot,
 };
-
 use serde::{Deserialize, Serialize};
-
 use TestSupport::Scratch;
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 struct Sample {
-
 	Title:String,
 
 	Count:u32,
 }
 
 fn Sample_Of(Title:&str, Count:u32) -> Sample {
-
 	Sample { Title:Title.to_string(), Count }
 }
 
 fn Root_Of(Name:&str) -> PathBuf { Scratch::Dir::Fn("hosted-cache", Name) }
 
 fn Key_Of(Name:&str, Producer:&str, Source:&str) -> Key {
-
 	Key::Of("rest-test", Name, Producer, Source).expect("valid key")
 }
 
 fn Unbounded_Limits() -> Hosted::Cache::Limits {
-
 	let mut Limits = Hosted::Cache::Limits::default();
 
 	Limits.Max_Entries = 0;
@@ -76,17 +78,14 @@ fn Unbounded_Limits() -> Hosted::Cache::Limits {
 }
 
 fn Unbounded() -> Policy {
-
 	Policy::Persistent().With_Limits(Unbounded_Limits())
 }
 
 fn Entry_Path(Root_Dir:&PathBuf, Entry_Key:&Key) -> PathBuf {
-
 	Root_Dir.join(Entry_Key.Relative_Path())
 }
 
 fn Collect_Entry_Files(Root:&PathBuf) -> Vec<PathBuf> {
-
 	let mut Out = Vec::new();
 
 	let mut Pending = vec![Root.join("entries")];
@@ -102,9 +101,7 @@ fn Collect_Entry_Files(Root:&PathBuf) -> Vec<PathBuf> {
 			if Path.is_dir() {
 				Pending.push(Path);
 			} else if Path.extension().and_then(|Value| Value.to_str())
-
 				== Some("entry")
-
 			{
 				Out.push(Path);
 			}
@@ -116,7 +113,6 @@ fn Collect_Entry_Files(Root:&PathBuf) -> Vec<PathBuf> {
 
 #[test]
 fn Key_Namespace_And_Digest_Identity() {
-
 	assert!(Valid_Identifier("rest-test"));
 
 	assert!(!Valid_Identifier(".."));
@@ -157,7 +153,6 @@ fn Key_Namespace_And_Digest_Identity() {
 
 #[test]
 fn Write_Read_Hit_Miss_Stale_And_Corruption() {
-
 	let Root = Root_Of("hit-miss-stale");
 
 	let Manager = Manager::New(&Root, Unbounded());
@@ -219,7 +214,6 @@ fn Write_Read_Hit_Miss_Stale_And_Corruption() {
 	// A foreign schema is also corrupt, never trusted.
 	fs::write(
 		&Path,
-
 		serde_json::to_vec(&serde_json::json!({
 			"Name":"module.js",
 			"Namespace":"rest-test",
@@ -253,7 +247,6 @@ fn Write_Read_Hit_Miss_Stale_And_Corruption() {
 
 #[test]
 fn Collect_Sources_Skips_Tests_And_Refuses_An_Absent_Directory() {
-
 	let Root = Root_Of("collect-sources");
 
 	fs::create_dir_all(Root.join("Source/Test")).expect("create test dir");
@@ -278,7 +271,6 @@ fn Collect_Sources_Skips_Tests_And_Refuses_An_Absent_Directory() {
 
 	assert_eq!(
 		Files,
-
 		vec!["Source/Nested/Two.rs".to_string(), "Source/One.rs".to_string(),]
 	);
 
@@ -287,9 +279,7 @@ fn Collect_Sources_Skips_Tests_And_Refuses_An_Absent_Directory() {
 	assert!(
 		Hosted::Cache::Collect_Sources::Fn(
 			&Root,
-
 			&Root.join("Absent"),
-
 			&mut Missing
 		)
 		.is_err()
@@ -302,7 +292,6 @@ fn Collect_Sources_Skips_Tests_And_Refuses_An_Absent_Directory() {
 
 #[test]
 fn Interrupted_Write_Keeps_Old_Entry_And_Corrupt_Target_Never_Hits() {
-
 	let Root = Root_Of("interrupted-write");
 
 	let mut Limits = Unbounded_Limits();
@@ -357,7 +346,6 @@ fn Interrupted_Write_Keeps_Old_Entry_And_Corrupt_Target_Never_Hits() {
 
 #[test]
 fn Eviction_Respects_Count_Bytes_And_Age() {
-
 	let Root = Root_Of("eviction");
 
 	let mut Limits = Hosted::Cache::Limits::default();
@@ -479,7 +467,6 @@ fn Eviction_Respects_Count_Bytes_And_Age() {
 
 #[test]
 fn Active_Lease_Refuses_Evict_Collect_And_Clear() {
-
 	let Root = Root_Of("lease-refusal");
 
 	let mut Limits = Hosted::Cache::Limits::default();
@@ -549,7 +536,6 @@ fn Active_Lease_Refuses_Evict_Collect_And_Clear() {
 
 #[test]
 fn Session_Retention_Expires_On_Close_And_Unleased_Only() {
-
 	let Root = Root_Of("session");
 
 	let mut Limits = Hosted::Cache::Limits::default();
@@ -606,7 +592,6 @@ fn Session_Retention_Expires_On_Close_And_Unleased_Only() {
 	{
 		let Scoped = Manager::New(
 			&Root,
-
 			Policy::Session("build-2")
 				.expect("session")
 				.With_Limits(Unbounded_Limits()),
@@ -630,7 +615,6 @@ fn Session_Retention_Expires_On_Close_And_Unleased_Only() {
 
 #[test]
 fn Clear_Removes_Unleased_Entries_And_Stale_Temps() {
-
 	let Root = Root_Of("clear-temps");
 
 	let mut Limits = Hosted::Cache::Limits::default();
@@ -673,7 +657,6 @@ fn Clear_Removes_Unleased_Entries_And_Stale_Temps() {
 
 #[test]
 fn Lock_Contention_Refuses_Mutation_Without_Changes() {
-
 	let Root = Root_Of("lock-refusal");
 
 	let mut Limits = Hosted::Cache::Limits::default();
@@ -694,11 +677,8 @@ fn Lock_Contention_Refuses_Mutation_Without_Changes() {
 
 	let Held = Lock::Acquire(
 		&Root,
-
 		Lock_File,
-
 		Duration::ZERO,
-
 		Duration::from_secs(60),
 	)
 	.expect("hold lock");
@@ -728,16 +708,12 @@ fn Lock_Contention_Refuses_Mutation_Without_Changes() {
 
 #[test]
 fn Entry_Envelope_Validation_And_Lease_Helpers() {
-
 	let Key = Key_Of("envelope", "producer", "source");
 
 	let Entry = Envelope::New(
 		&Key,
-
 		Some("build-1".to_string()),
-
 		serde_json::json!({"Count":1,"Title":"x"}),
-
 		42,
 	);
 
@@ -756,6 +732,33 @@ fn Entry_Envelope_Validation_And_Lease_Helpers() {
 	assert!(!Decoded.Matches(&Other));
 
 	assert!(Envelope::Decode(b"{}").is_err());
+
+	let Streamed = Envelope::Decode_From(std::io::Cursor::new(Bytes.as_slice()))
+		.expect("streamed decode");
+
+	assert_eq!(Streamed, Decoded);
+
+	assert!(Envelope::Decode_From(std::io::Cursor::new(b"{}".as_slice())).is_err());
+
+	let Large = Envelope::New(
+		&Key,
+		None,
+		serde_json::json!({"Blob":"x".repeat(200_000)}),
+		7,
+	);
+
+	let Large_Bytes = Large.Encode().expect("encode large");
+
+	let Large_Streamed =
+		Envelope::Decode_From(std::io::Cursor::new(Large_Bytes.as_slice()))
+			.expect("streamed decode large");
+
+	assert_eq!(Large_Streamed, Large);
+
+	assert_eq!(
+		Large_Streamed.Payload["Blob"].as_str().map(str::len),
+		Some(200_000)
+	);
 
 	let Root = Root_Of("lease-helpers");
 
@@ -779,7 +782,6 @@ fn Entry_Envelope_Validation_And_Lease_Helpers() {
 
 #[test]
 fn Protected_Key_Refresh_And_Entry_Listing() {
-
 	let Root = Root_Of("protected-refresh");
 
 	let mut Limits = Unbounded_Limits();
@@ -844,4 +846,417 @@ fn Protected_Key_Refresh_And_Entry_Listing() {
 	assert!(!Manager.Refresh(&Key_Of("missing", "producer", "source")));
 
 	Scratch::Clean::Fn(&Root);
+}
+#[test]
+fn Layout_Names_Every_Shared_Family_Under_The_Shared_Root() {
+	let Root = Root_Of("layout");
+
+	std::fs::create_dir_all(&Root).expect("scratch root");
+
+	let Shared = Hosted::Cache::Shared::Root(&Root);
+
+	assert_eq!(Hosted::Cache::Layout::Root(&Root), Shared);
+
+	for Kind in Hosted::Cache::Layout::All() {
+		assert_eq!(
+			Hosted::Cache::Layout::Directory(&Root, *Kind),
+			Shared.join(Kind.Directory())
+		);
+	}
+
+	assert_eq!(
+		Hosted::Cache::Layout::Resolve(&Root, Hosted::Cache::Layout::Kind::Stage),
+		Hosted::Cache::Layout::Directory(&Root, Hosted::Cache::Layout::Kind::Stage)
+	);
+
+	assert_eq!(Hosted::Cache::Layout::Kind::Stage.Directory(), "stage-cache");
+
+	assert_eq!(Hosted::Cache::Layout::Kind::Fact.Directory(), "fact-cache");
+
+	assert_eq!(
+		Hosted::Cache::Layout::Kind::Rest_Build.Directory(),
+		"rest-build-cache"
+	);
+
+	assert_eq!(
+		Hosted::Cache::Layout::Kind::Registry.Directory(),
+		"registry-cache"
+	);
+
+	assert_eq!(
+		Hosted::Cache::Layout::Kind::Emit.Namespace(),
+		Some("eliminate-emit")
+	);
+
+	assert_eq!(Hosted::Cache::Layout::Kind::Registry.Limits_Prefix(), None);
+
+	assert!(Hosted::Cache::Layout::All().len() >= 8);
+
+	Scratch::Clean::Fn(&Root);
+}
+
+#[test]
+fn Object_Stores_Reads_Heals_Corrupt_And_Sweeps_Unreferenced() {
+	use bbtree::unsync::BBTreeSet;
+
+	let Root = Root_Of("object");
+
+	let Alpha = Hosted::Digest::Bytes::Fn(b"alpha");
+
+	assert!(Hosted::Cache::Object::Path(&Root, "not-a-digest").is_none());
+
+	assert!(Hosted::Cache::Object::Store(&Root, &Alpha, b"alpha"));
+
+	assert_eq!(
+		Hosted::Cache::Object::Read(&Root, &Alpha).as_deref(),
+		Some(b"alpha".as_slice())
+	);
+
+	assert!(Hosted::Cache::Object::Matches(&Root, &Alpha));
+
+	assert!(!Hosted::Cache::Object::Store(&Root, &Alpha, b"other"));
+
+	let At = Hosted::Cache::Object::Path(&Root, &Alpha).expect("object path");
+
+	std::fs::write(&At, b"corrupt").expect("corrupt object");
+
+	assert_eq!(Hosted::Cache::Object::Read(&Root, &Alpha), None);
+
+	assert!(!Hosted::Cache::Object::Matches(&Root, &Alpha));
+
+	assert!(Hosted::Cache::Object::Store(&Root, &Alpha, b"alpha"));
+
+	assert_eq!(
+		Hosted::Cache::Object::Read(&Root, &Alpha).as_deref(),
+		Some(b"alpha".as_slice())
+	);
+
+	let Tree = Hosted::Digest::Bytes::Fn(b"tree manifest");
+
+	assert!(Hosted::Cache::Object::Store_Tree(&Root, &Tree, b"tree manifest"));
+
+	assert_eq!(
+		Hosted::Cache::Object::Read_Tree(&Root, &Tree).as_deref(),
+		Some(b"tree manifest".as_slice())
+	);
+
+	let Orphan = Hosted::Digest::Bytes::Fn(b"orphan");
+
+	let Young = Hosted::Digest::Bytes::Fn(b"young");
+
+	assert!(Hosted::Cache::Object::Store(&Root, &Orphan, b"orphan"));
+
+	assert!(Hosted::Cache::Object::Store(&Root, &Young, b"young"));
+
+	let Objects = Root.join(Hosted::Cache::Object::Directory);
+
+	let Old = std::time::SystemTime::now() - Duration::from_secs(600);
+
+	let Orphan_At = Objects.join(&Orphan);
+
+	std::fs::OpenOptions::new()
+		.write(true)
+		.open(&Orphan_At)
+		.expect("open orphan")
+		.set_modified(Old)
+		.expect("age orphan");
+
+	let Stale_Temp = Objects.join(".stale.123.456.tmp");
+
+	std::fs::write(&Stale_Temp, b"stale").expect("stale temp");
+
+	std::fs::OpenOptions::new()
+		.write(true)
+		.open(&Stale_Temp)
+		.expect("open stale temp")
+		.set_modified(Old)
+		.expect("age stale temp");
+
+	let Non_Canonical = Objects.join("not-a-digest");
+
+	std::fs::write(&Non_Canonical, b"other").expect("non-canonical");
+
+	let mut Referenced = BBTreeSet::new();
+
+	Referenced.insert(Alpha.clone());
+
+	let Swept =
+		Hosted::Cache::Object::Sweep(&Root, &Referenced, Duration::from_secs(300));
+
+	assert_eq!(Swept.Objects, 1);
+
+	assert_eq!(Swept.Temps, 1);
+
+	assert_eq!(Swept.Total(), 2);
+
+	assert!(Objects.join(&Alpha).is_file());
+
+	assert!(Objects.join(&Young).is_file());
+
+	assert!(!Orphan_At.exists());
+
+	assert!(!Stale_Temp.exists());
+
+	assert!(Non_Canonical.is_file());
+
+	Scratch::Clean::Fn(&Root);
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+struct Held {
+	Digest:String,
+}
+
+#[test]
+fn Collect_Evicts_Over_Referenced_Bytes_Keeps_Leases_And_Records_Metadata() {
+	let Root = Root_Of("collect-policy");
+
+	let Limits = Hosted::Cache::Limits {
+		Max_Entries:0,
+
+		Max_Age:None,
+
+		Max_Bytes:Some(1),
+
+		Temp_Grace:Duration::ZERO,
+		..Hosted::Cache::Limits::default()
+	};
+
+	let Manager = Manager::New(&Root, Policy::Persistent().With_Limits(Limits));
+
+	let One = Hosted::Digest::Bytes::Fn(b"one");
+
+	let Two = Hosted::Digest::Bytes::Fn(b"two");
+
+	assert!(Hosted::Cache::Object::Store(&Root, &One, b"one"));
+
+	assert!(Hosted::Cache::Object::Store(&Root, &Two, b"two"));
+
+	let First = Key::Of("collect-test", "first", "producer", "source").expect("first");
+
+	let Second = Key::Of("collect-test", "second", "producer", "source").expect("second");
+
+	Manager.Write(&First, &Held { Digest:One.clone() }).expect("first");
+
+	thread::sleep(Duration::from_millis(10));
+
+	Manager.Write(&Second, &Held { Digest:Two.clone() }).expect("second");
+
+	let Content = |Entries:&[Envelope]| {
+		let mut Objects = bbtree::unsync::BBTreeSet::new();
+
+		let mut Bytes = 0u64;
+
+		for Entry in Entries {
+			let Ok(Held { Digest }) =
+				serde_json::from_value::<Held>(Entry.Payload.clone())
+			else {
+				continue;
+			};
+
+			if Objects.insert(Digest.clone()) {
+				Bytes = Bytes.saturating_add(
+					Hosted::Cache::Object::Path(&Root, &Digest)
+						.and_then(|At| std::fs::metadata(At).ok())
+						.map(|Meta| Meta.len())
+						.unwrap_or(0),
+				);
+			}
+		}
+
+		Hosted::Cache::Collect::Content { Objects, Bytes, ..Default::default() }
+	};
+
+	let Content_Ref:&dyn Fn(&[Envelope]) -> Hosted::Cache::Collect::Content = &Content;
+
+	let Lease = Manager.Lease(&Second).expect("slot lease");
+
+	let Report = Hosted::Cache::Collect::Run(
+		&Manager,
+
+		Hosted::Cache::Collect::Options {
+			Label:"collect-test",
+
+			Keep:Some(&Second),
+
+			Dead:None,
+
+			Content:Content_Ref,
+
+			Sweep_Objects:true,
+
+			Sweep_Trees:false,
+		},
+	);
+
+	assert_eq!(Report.Evicted, 1);
+
+	assert_eq!(Report.Objects_Removed, 1);
+
+	assert_eq!(Report.Bytes, 3);
+
+	assert_eq!(Report.Pruned, 2);
+
+	assert_eq!(Report.Snapshot.Entries, 1);
+
+	assert!(matches!(Manager.Read::<Held>(&First), Read::Miss));
+
+	assert!(matches!(Manager.Read::<Held>(&Second), Read::Hit(_)));
+
+	assert!(!Hosted::Cache::Object::Path(&Root, &One).expect("one").exists());
+
+	assert!(Hosted::Cache::Object::Path(&Root, &Two).expect("two").is_file());
+
+	drop(Lease);
+
+	let Metadata = Hosted::Cache::Metadata::Read(&Root).expect("metadata");
+
+	assert_eq!(Metadata.Label, "collect-test");
+
+	assert_eq!(Metadata.Collects, 1);
+
+	assert_eq!(Metadata.Entries, 1);
+
+	assert_eq!(Metadata.Objects, 1);
+
+	assert_eq!(Metadata.Last_Evicted, 1);
+
+	assert_eq!(Metadata.Last_Objects_Removed, 1);
+
+	assert!(Metadata.Total_Bytes > 0);
+
+	let Usage = Hosted::Cache::Usage::Scan(&Root);
+
+	assert_eq!(Usage.Entries, 1);
+
+	assert_eq!(Usage.Objects, 1);
+
+	assert!(Usage.Total_Bytes >= Usage.Entry_Bytes + Usage.Object_Bytes);
+
+	assert!(Usage.Line().contains("total_bytes="));
+
+	// A corrupt summary is ignored and repaired by the next record.
+	std::fs::write(Hosted::Cache::Metadata::Path(&Root), b"not metadata")
+		.expect("corrupt metadata");
+
+	assert!(Hosted::Cache::Metadata::Read(&Root).is_none());
+
+	assert!(Hosted::Cache::Metadata::Record(
+		&Root,
+		"collect-test",
+		&Hosted::Cache::Metadata::Last::default(),
+	));
+
+	assert_eq!(
+		Hosted::Cache::Metadata::Read(&Root).expect("repaired").Collects,
+		1
+	);
+
+	Scratch::Clean::Fn(&Root);
+}
+
+#[test]
+fn Metrics_Counters_Aggregate_And_Render_Line() {
+	let Counters = Hosted::Cache::Metrics::Counters::default();
+
+	Counters.Hit();
+
+	Counters.Miss();
+
+	Counters.Repair();
+
+	Counters.Skip();
+
+	Counters.Write();
+
+	Counters.Pruned(2, 3, 4);
+
+	let Snapshot = Counters.Snapshot();
+
+	assert_eq!(Snapshot.Hits, 1);
+
+	assert_eq!(Snapshot.Misses, 1);
+
+	assert_eq!(Snapshot.Repairs, 1);
+
+	assert_eq!(Snapshot.Skips, 1);
+
+	assert_eq!(Snapshot.Writes, 1);
+
+	assert_eq!(Snapshot.Evicted, 2);
+
+	assert_eq!(Snapshot.Temps, 3);
+
+	assert_eq!(Snapshot.Objects, 4);
+
+	assert_eq!(Snapshot.Pruned, 9);
+
+	assert_eq!(Counters.Load(), Snapshot);
+
+	assert!(Snapshot.Line().contains("pruned=9"));
+}
+
+
+#[test]
+fn Write_Streams_Large_Envelope_And_Skips_Identical_Rewrite() {
+	let Root = Root_Of("stream-write");
+
+	let Manager = Manager::New(Root.clone(), Policy::Persistent());
+
+	let Key = Key_Of("large", "producer", "source");
+
+	let Value = serde_json::json!({"Blob":"x".repeat(200_000)});
+
+	Manager.Write_At(&Key, &Value, 42).expect("streamed write");
+
+	match Manager.Read::<serde_json::Value>(&Key) {
+		Read::Hit(Back) => assert_eq!(Back, Value),
+
+		_ => panic!("expected a hit after the streamed write"),
+	}
+
+	let At = Root.join(Key.Relative_Path());
+
+	let Aged = std::time::SystemTime::UNIX_EPOCH
+		+ std::time::Duration::from_secs(1_600_000_000);
+
+	std::fs::File::options()
+		.write(true)
+		.open(&At)
+		.expect("open entry")
+		.set_modified(Aged)
+		.expect("age entry");
+
+	let Before = std::fs::metadata(&At).unwrap().modified().unwrap();
+
+	Manager
+		.Write_At(&Key, &Value, 42)
+		.expect("identical streamed write");
+
+	let After = std::fs::metadata(&At).unwrap().modified().unwrap();
+
+	assert_eq!(After, Before, "an identical entry is not rewritten");
+
+	let Leftovers:Vec<_> = std::fs::read_dir(At.parent().expect("parent"))
+		.expect("list")
+		.filter_map(|Each| Each.ok())
+		.filter(|Each| Each.file_name().to_string_lossy().ends_with(".tmp"))
+		.collect();
+
+	assert!(
+		Leftovers.is_empty(),
+		"temporary files left behind: {Leftovers:?}"
+	);
+
+	Manager
+		.Write_At(&Key, &serde_json::json!({"Blob":"changed"}), 43)
+		.expect("changed streamed write");
+
+	match Manager.Read::<serde_json::Value>(&Key) {
+		Read::Hit(Back) => assert_eq!(Back["Blob"], "changed"),
+
+		_ => panic!("expected a hit after the changed write"),
+	}
+
+	let _ = std::fs::remove_dir_all(&Root);
 }

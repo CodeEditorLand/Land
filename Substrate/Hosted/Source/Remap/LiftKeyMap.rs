@@ -12,14 +12,12 @@
 
 /// Lifts a key-only descriptor over an arbitrary value type.
 pub struct LiftKeyMap<R, V> {
-
 	Descriptor:R,
 
 	Marker:PhantomData<fn() -> V>,
 }
 
 impl<R, V> LiftKeyMap<R, V> {
-
 	/// Lifts one key descriptor.
 	pub fn New(Descriptor:R) -> Self { Self { Descriptor, Marker:PhantomData } }
 }
@@ -27,9 +25,7 @@ impl<R, V> LiftKeyMap<R, V> {
 impl<R, V> EntryDescriptor for LiftKeyMap<R, V>
 where
 	R: RemapDescriptor,
-
 {
-
 	type SourceKey = R::SourceKey;
 
 	type SourceValue = V;

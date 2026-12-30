@@ -1,7 +1,6 @@
 //! # Graph::Structure::Port::Parse: Port::Parse
 
 impl Port {
-
 	/// Parse a port from its canonical line.
 	pub fn Parse(Text:&str) -> Option<Self> {
 		let Parts:Vec<&str> = Text.split('\t').collect();
@@ -10,9 +9,7 @@ impl Port {
 			["port", Name, Direction, Kind] => {
 				let Out = Self::New(
 					Name,
-
 					Port_Direction::Parse(Direction)?,
-
 					Port_Kind::Parse(Kind)?,
 				);
 
@@ -27,7 +24,6 @@ impl Port {
 }
 
 use super::Struct as Port;
-
 use crate::Graph::Vocabulary::{
 	Port_Direction::Enum as Port_Direction,
 	Port_Kind::Enum as Port_Kind,

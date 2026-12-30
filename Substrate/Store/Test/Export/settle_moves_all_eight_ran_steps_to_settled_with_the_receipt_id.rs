@@ -8,20 +8,17 @@
 
 #[test]
 fn Fn() {
-
 	let Steps = Ran();
 
 	assert_eq!(Steps.len(), 8, "the plan has eight non-retire steps");
 
 	assert!(
 		Steps.iter().all(|Each| Each.Outcome == "Ran"),
-
 		"every step is Ran before settling"
 	);
 
 	let Settled = LibraryStore::Workflow::Procedure::Settle::Fn(
 		&Steps,
-
 		"debug-mountain-abc",
 	)
 	.expect("settles the ran plan");
@@ -64,9 +61,7 @@ fn Fn() {
 		LibraryStore::Workflow::Procedure::Receipt::Fn(&Settled)
 			.expect("derives the receipt")
 			.Output,
-
 		LibraryStore::Workflow::Procedure::Plan_Digest::Fn(&Settled),
-
 		"the receipt output is the settled plan digest"
 	);
 }

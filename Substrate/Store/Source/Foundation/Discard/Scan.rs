@@ -3,7 +3,6 @@
 /// Counts silent null returns versus typed null acknowledgements.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub struct Struct {
-
 	/// Raw `Ok(Value::Null)` / `Ok(json!(null))` expressions found in code.
 	pub Silent:usize,
 

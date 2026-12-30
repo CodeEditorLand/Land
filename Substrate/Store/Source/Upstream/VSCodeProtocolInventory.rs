@@ -41,7 +41,7 @@ Family! {
 
 		/// Shape interface name -> `$` method names, in source order.
 		#[serde(default)]
-		ShapeMethods: std::collections::BTreeMap<String, Vec<String>>,
+		ShapeMethods: BBTreeMap<String, Vec<String>>,
 
 		/// `$` method signatures inside those interfaces.
 		#[serde(default)]
@@ -73,4 +73,5 @@ Family! {
 
 use std::path::Path;
 
+use bbtree::unsync::BBTreeMap;
 use Tabular::Storage::Table;

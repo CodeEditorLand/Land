@@ -1,7 +1,6 @@
 //! # Composite::Structure::Level::Level::Depth: Level::Depth
 
 impl Level {
-
 	/// Distance from the pure layer (Composite = 0).
 	pub fn Depth(self) -> u8 {
 		match self {

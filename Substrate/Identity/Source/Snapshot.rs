@@ -2,15 +2,23 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` records the `HEAD` reference, the commit it resolves to (empty
-//!   when unborn), and every changed `Entry` sorted by `Path`.
+//! - `Struct` records the `HEAD` reference and the commit it resolves to
+//!   (empty when unborn) as provenance, every changed `Entry` sorted by `Path`,
+//!   and the package-scoped semantic `Tree` the revision digest seals.
 //! - `Read::Fn(&super::Inventory::Struct) ->
-//!   super::Error::Result::Type<Struct>`: opens the inventory's repository and
-//!   reads status entries that strip to the package, hashing each working-tree
-//!   file.
-//! - `MUST` record only package-relative paths and working-tree byte digests;
-//!   `MUST NOT` record a modification time or which side of the index a change
-//!   was on.
+//!   super::Error::Result::Type<Struct>`: opens the inventory's repository,
+//!   reads every semantic package file from the `HEAD` tree, overlays the
+//!   working-tree status entries that strip to the package, and hashes file
+//!   content.
+//! - `MUST` record only package-relative paths and content byte digests;
+//!   `MUST NOT` record a modification time, size or which side of the index a
+//!   change was on.
+//! - `MUST` keep the revision digest package-scoped: `Digest::Fn` seals `Tree`
+//!   only, so an unrelated-package commit or reference move changes the
+//!   provenance fields but not the revision identity.
+//! - `MUST` record only semantic entries inside the inventory's semantic
+//!   entries (the same list the build script watches), so documentation, tests
+//!   and generated/cache trees never move the revision identity.
 //! - `MUST` skip ignored files, paths outside the package, and entries whose
 //!   relative path is empty.
 //! - Refuses an inventory with no repository, a bare repository, a package
@@ -21,8 +29,9 @@
 //! ## Limits
 //!
 //! - Does not include ignored files or files outside the package.
-//! - Does not update the index or read commit contents; status is read with
-//!   `update_index(false)`.
+//! - Does not update the index; status is read with `update_index(false)`.
+//! - Reads the package's semantic blobs from the `HEAD` tree to hash their
+//!   content; it does not read commit history or other packages' files.
 //! - A repository with no commit yields `Reference = "HEAD"` and `Commit = ""`.
 //!
 //! Because: a commit alone does not identify a dirty working tree.
@@ -47,10 +56,11 @@ pub mod Read;
 
 mod Status;
 
+pub mod Tree;
+
 /// The source of one build, as a value.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Struct {
-
 	/// The reference `HEAD` names, or `HEAD` itself when it is detached.
 	pub Reference:String,
 
@@ -59,4 +69,10 @@ pub struct Struct {
 
 	/// Every status entry that strips to the package, sorted by path.
 	pub Changed:Vec<Entry::Struct>,
+
+	/// The package-scoped semantic source tree at `HEAD` overlaid with the
+	/// working-tree changes; the revision digest is taken over this value and
+	/// never over `Reference`, `Commit` or another package's files.
+	#[serde(default)]
+	pub Tree:Tree::Struct,
 }

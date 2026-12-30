@@ -23,9 +23,9 @@
 //!   Value, Environment?)` sets one variable on the target environment (the
 //!   process environment by default) and `ReplaceEnvironment(Environment,
 //!   Source)` replaces every entry of the target environment in place, so a
-//!   non-Node shim can own its environment record without a second helper.
-//!   The module declares its own minimal `process` ambient so it type-checks
-//!   under the config-independent tsrs gate without `@types/node`.
+//!   non-Node shim can own its environment record without a second helper. The
+//!   module declares its own minimal `process` ambient so it type-checks under
+//!   the config-independent tsrs gate without `@types/node`.
 //! - `MUST` derive every byte from `Registry::Rows()`; no variable name,
 //!   default or allowed value is repeated here (mechanism: one loop over the
 //!   rows).

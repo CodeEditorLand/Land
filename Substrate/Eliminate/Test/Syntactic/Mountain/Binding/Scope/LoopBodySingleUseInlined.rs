@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eliminates(
 		r#"fn f(v: &[i32]) {
             let Label = "item";

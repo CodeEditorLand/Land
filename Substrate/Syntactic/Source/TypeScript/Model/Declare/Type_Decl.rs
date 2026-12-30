@@ -3,7 +3,6 @@
 /// One typed `type` alias or `interface` declaration.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The declared name.
 	pub Name:String,
 
@@ -17,8 +16,6 @@ pub struct Struct {
 	/// interface.
 	pub Alias:Option<Type>,
 }
-
-use std::collections::BTreeSet;
 
 use crate::TypeScript::Model::{
 	Declare::Type_Member::Struct as Type_Member,

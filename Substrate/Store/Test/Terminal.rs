@@ -12,14 +12,14 @@
 //! - `Terminal::Validate` and `Terminal::Write` MUST refuse a row without an
 //!   id, owner, kind, trigger or gate or with an empty cleanup step, and
 //!   `Terminal_Consistent` MUST report a malformed stored row.
-//! - `Terminal::Defaults()` triggers MUST be unique and resolve to a
-//!   non-empty line in the live Land tree; every row except the hard-kill
-//!   boundary MUST point at an exit-shaped call line.
+//! - `Terminal::Defaults()` triggers MUST be unique and resolve to a non-empty
+//!   line in the live Land tree; every row except the hard-kill boundary MUST
+//!   point at an exit-shaped call line.
 //!
 //! ## Limits
 //!
-//! - Exit-site tests use scratch fixture trees under a temporary directory;
-//!   the defaults test reads the live repository source but never writes it.
+//! - Exit-site tests use scratch fixture trees under a temporary directory; the
+//!   defaults test reads the live repository source but never writes it.
 //! - The scanner is a line scan, not a parser.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]

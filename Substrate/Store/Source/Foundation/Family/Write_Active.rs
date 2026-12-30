@@ -3,14 +3,14 @@
 /// The table-writing half of `Write_Rows` and `Replace_Encoded`, inside the
 /// active transaction.
 ///
-/// `Encoded` and `Owners` are computed before the transaction opens so the
-/// single-writer lock is held only for the row writes themselves. A replacing
-/// write whose incoming canonical digest already equals the stored projection
-/// digest and whose projection metadata exists skips the table entirely; a
-/// changed table inserts only rows whose stored bytes differ and removes keys
-/// the write no longer owns. The incoming canonical digest streams the encoded
-/// rows in sorted-index order without cloning the table. Returns the removed
-/// keys and the number of rows inserted or replaced.
+/// `Encoded`, `Owners` and the replacing write's `Plan` are computed before
+/// the transaction opens so the single-writer lock is held only for the row
+/// writes themselves. A replacing write whose incoming canonical digest
+/// already equals the stored projection digest and whose projection metadata
+/// exists skips the table entirely; a changed table applies the shared
+/// `Row_Diff` pass (insert only rows whose stored bytes differ, remove keys the
+/// write no longer owns) in the same key-sorted order the digest was computed
+/// in. Returns the removed keys and the number of rows inserted or replaced.
 pub(super) fn Fn(
 	At:TableDefinition<'static, &'static str, &'static [u8]>,
 
@@ -21,8 +21,9 @@ pub(super) fn Fn(
 	Projection:Option<(&'static str, &'static str)>,
 
 	Append:bool,
-) -> Result<(Vec<String>, usize), String> {
 
+	Plan:Option<&Row_Diff::Plan>,
+) -> Result<(Vec<String>, usize), String> {
 	Active.with(|Cell| {
 		let Borrow = Cell.borrow();
 
@@ -30,21 +31,13 @@ pub(super) fn Fn(
 			.as_ref()
 			.ok_or_else(|| String::from("write outside a transaction"))?;
 
-		// A replacing write knows its canonical digest from the encoded rows
-		// before it touches the table.
-		let Incoming_Digest =
-			if Projection.is_some() && !Append && Owners.is_none() {
-				Some(Digest_Rows::Fn(Encoded))
-			} else {
-				None
-			};
+		let Incoming_Digest = Plan.map(|Each| Each.Digest());
 
 		// An unchanged row set needs no table scan, lookup or write: the stored
 		// digest and projection metadata are the proof that the table already
 		// holds exactly these rows.
 		if let (Some((Projection_Name, _)), Some(Incoming_Digest)) =
-			(Projection, Incoming_Digest.as_deref())
-
+			(Projection, Incoming_Digest)
 		{
 			let Metadata_Key =
 				Tabular::Storage::Table::Metadata_For::Fn(Projection_Name);
@@ -85,75 +78,17 @@ pub(super) fn Fn(
 
 		let mut Table = S!(Try(Write.open_table(At)))?;
 
-		let Incoming:bbtree::unsync::BBTreeSet<&str> =
-			Encoded.iter().map(|(Key, _)| Key.as_str()).collect();
+		let Outcome = Row_Diff::Apply(
+			&mut Table,
+			Encoded,
+			Plan.map(|Each| Each.Order()),
+			Append,
+			Owners.as_ref(),
+		)?;
 
-		let Existing_Count = S!(Try(Table.len()))?;
+		let Removed = Outcome.Removed;
 
-		let mut Removed:Vec<String> = Vec::new();
-
-		let mut Written = 0usize;
-
-		let mut Missing = 0usize;
-
-		for (Row_Key, Bytes) in Encoded {
-			let (Unchanged, Found) = match S!(Try(Table.get(Row_Key.as_str())))?
-			{
-				Some(Existing) => (Existing.value() == Bytes.as_slice(), true),
-
-				None => (false, false),
-			};
-
-			if Unchanged {
-				continue;
-			}
-
-			S!(Try(Table.insert(Row_Key.as_str(), Bytes.as_slice())))?;
-
-			Written += 1;
-
-			if !Found {
-				Missing += 1;
-			}
-		}
-
-		if !Append {
-			// Keep every incoming key and drop only the rows the write no
-			// longer owns; an unchanged row is never deleted and re-inserted.
-			match Owners {
-				Some(Owners) => {
-					S!(Try(Table.retain(|One, _| {
-						let First = One.split('/').next().unwrap_or("");
-
-						if Owners.contains(First) && !Incoming.contains(One) {
-							Removed.push(One.to_string());
-
-							false
-						} else {
-							true
-						}
-					})))?;
-				},
-
-				// Every incoming key already existed and the counts agree, so
-				// the key sets are equal and no stale key can exist; skip the
-				// full table scan.
-				None if Missing == 0
-					&& Existing_Count as usize == Encoded.len() => {},
-
-				None => {
-					S!(Try(Table.retain(|One, _| {
-						if !Incoming.contains(One) {
-							Removed.push(One.to_string());
-
-							false
-						} else {
-							true
-						}
-					})))?;
-				},
-			}
-		}
+		let Written = Outcome.Written;
 
 		if let Some((Projection_Name, Schema)) = Projection {
 			let Metadata =
@@ -163,29 +98,12 @@ pub(super) fn Fn(
 
 			// The family's canonical digest: SHA-256 over the table's rows
 			// sorted by key, each as `key \0 json \n`. A replacing write uses
-			// the digest it already computed from the encoded rows; an
-			// appending or scoped write hashes the open table in one streaming
-			// pass.
-			let Digest = match Incoming_Digest {
-				Some(Digest) => Digest,
+			// the plan's digest; an appending or scoped write hashes the open
+			// table in one streaming pass.
+			let Digest = match Plan {
+				Some(Plan) => Plan.Digest().to_string(),
 
-				None => {
-					let mut Hasher = Hosted::Digest::Stream::Struct::New();
-
-					for Each in S!(Try(Table.iter()))? {
-						let (RowKey, Value) = S!(Try(Each))?;
-
-						Hasher.Update(RowKey.value().as_bytes());
-
-						Hasher.Update(&[0u8]);
-
-						Hasher.Update(Value.value());
-
-						Hasher.Update(&[b'\n']);
-					}
-
-					Hasher.Finish()
-				},
+				None => Table_Digest::From_Table(&Table)?,
 			};
 
 			let Metadata_Key =
@@ -231,7 +149,6 @@ pub(super) fn Fn(
 				if let Some(Prior) = Stored_Digest {
 					S!(Try(Meta.insert(
 						format!("Metadata/{Projection_Name}/previous").as_str(),
-
 						Prior.as_slice(),
 					)))?;
 
@@ -283,7 +200,5 @@ pub(super) fn Fn(
 		Ok((Removed, Written))
 	})
 }
-
-use redb::ReadableTableMetadata;
 
 use super::*;

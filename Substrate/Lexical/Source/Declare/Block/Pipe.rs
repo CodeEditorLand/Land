@@ -4,7 +4,6 @@
 pub(in crate::Declare::Block) fn Fn(
 	Cursor:&mut Cursor::Struct,
 ) -> Result<Vec<Step>, String> {
-
 	let mut Output = Vec::new();
 
 	loop {
@@ -36,7 +35,6 @@ pub(in crate::Declare::Block) fn Fn(
 		Output.push(Step { Argument, Name });
 
 		let Is_Bar = Cursor.Peek_Text("|")
-
 			&& matches!(Cursor.Peek_N(1), Some(Piece::Leaf(Leaf)) if Leaf.Text == ">");
 
 		if Is_Bar {

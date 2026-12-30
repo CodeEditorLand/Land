@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Table = Compile::Fn::Fn().expect("the shared lexicon compiles");
 
 	let Name:Vec<&str> =
@@ -25,7 +24,6 @@ fn Fn() {
 
 	assert_eq!(
 		Name.len(),
-
 		Name.iter().collect::<bbtree::unsync::BBTreeSet<_>>().len()
 	);
 }

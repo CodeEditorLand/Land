@@ -12,7 +12,6 @@ pub fn Apply(
 
 	Schema:&str,
 ) -> Result<bool, super::Error::Error> {
-
 	let Domain = super::Schema_Registry::Resolve(Schema);
 
 	let Original = Record.Version;

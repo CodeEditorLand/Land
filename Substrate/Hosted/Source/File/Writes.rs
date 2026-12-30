@@ -8,6 +8,9 @@ pub mod Clear;
 #[path = "Copy.rs"]
 pub mod Copy;
 
+#[path = "CopyChanged.rs"]
+pub mod CopyChanged;
+
 #[path = "Ensure.rs"]
 pub mod Ensure;
 
@@ -28,6 +31,9 @@ pub mod WriteChanged;
 
 #[path = "WriteChangedBytes.rs"]
 pub mod WriteChangedBytes;
+
+#[path = "Same.rs"]
+pub mod Same;
 
 #[path = "Transaction.rs"]
 pub mod Transaction;

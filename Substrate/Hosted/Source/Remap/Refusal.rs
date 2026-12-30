@@ -13,7 +13,6 @@
 /// A refused structural proof.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct Refusal {
-
 	/// Why the proof was refused.
 	pub Reason:RefusalReason,
 
@@ -22,7 +21,6 @@ pub struct Refusal {
 }
 
 impl Refusal {
-
 	/// Builds one refusal.
 	pub const fn New(Reason:RefusalReason, Repair:RepairHint) -> Self {
 		Self { Reason, Repair }

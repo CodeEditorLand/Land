@@ -3,8 +3,7 @@
 /// Watch `Cargo.toml`, emit `CARGO_PKG_VERSION` from its version and return
 /// that version.
 pub fn Fn(Directives:&mut Build) -> Result<String, String> {
-
-	Directives.Watch("Cargo.toml");
+	Directives.Watch_Existing("Cargo.toml");
 
 	let Text = std::fs::read_to_string("Cargo.toml")
 		.map_err(|Why| format!("Cargo.toml cannot be read: {Why}"))?;
@@ -19,7 +18,6 @@ pub fn Fn(Directives:&mut Build) -> Result<String, String> {
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::{

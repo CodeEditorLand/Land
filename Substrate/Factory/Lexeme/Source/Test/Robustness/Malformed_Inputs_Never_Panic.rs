@@ -7,104 +7,55 @@
 
 #[test]
 fn Fn() {
-
 	let Piece:&[&str] = &[
 		"Texted",
-
 		"Owned",
-
 		"Numbered",
-
 		"Digest",
-
 		"Locked",
-
 		"Since",
-
 		"Head",
-
 		"Valued",
-
 		"Parented",
-
 		"Try",
-
 		"Or_Map",
-
 		"Keyed",
-
 		"Identified",
-
 		"Spanned",
-
 		"Texted_List",
-
 		"Keyed_List",
-
 		"Name",
-
 		"Extension",
-
 		"Or",
-
 		"Default",
-
 		"Ok",
-
 		"Require",
-
 		"Context",
-
 		"Key",
-
 		"Texted",
-
 		"Genic",
-
 		"Text",
-
 		"Missing",
-
 		"(",
-
 		")",
-
 		",",
-
 		"x",
-
 		"\"k\"",
-
 		"0",
-
 		"?",
-
 		"::",
-
 		".",
-
 		"|",
-
 		"|>",
-
 		"{",
-
 		"}",
-
 		"[",
-
 		"]",
-
 		"&",
-
 		"=",
-
 		"await",
-
 		"->",
-
 		"!",
-
 		"#",
 	];
 
@@ -132,7 +83,6 @@ fn Fn() {
 }
 
 use proc_macro2::TokenStream as Stream;
-
 use Lexical::Lexeme::Piece::Convert::From_Stream::Fn as From_Stream;
 
 use crate::{Compile, Test::Support::Rng};

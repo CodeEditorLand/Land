@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(Spatial::Cell::Address::Parse_Key::Fn("xyz").is_err());
 
 	assert!(Spatial::Cell::Address::Parse_Key::Fn("000000000000000").is_err());

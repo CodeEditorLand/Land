@@ -2,7 +2,6 @@
 
 #[derive(Debug)]
 pub struct Struct {
-
 	pub Target:String,
 }
 

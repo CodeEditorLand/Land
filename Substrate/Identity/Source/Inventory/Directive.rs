@@ -25,7 +25,6 @@
 
 /// The Cargo directives one inventory produces.
 pub fn Fn(Inventory:&super::Struct) -> Vec<String> {
-
 	let mut Out = Compositional::Build::Build::Struct::New();
 
 	for Each in Inventory
@@ -33,7 +32,6 @@ pub fn Fn(Inventory:&super::Struct) -> Vec<String> {
 		.iter()
 		.chain(Inventory.Directories.iter())
 		.chain(Inventory.References.iter())
-
 	{
 		Out.Watch_Exact(Each);
 	}

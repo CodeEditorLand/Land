@@ -25,7 +25,6 @@
 
 /// One watch scope attached to a file-operation root.
 pub struct Struct {
-
 	Root:PathBuf,
 
 	Recursive:bool,
@@ -36,7 +35,6 @@ pub struct Struct {
 }
 
 impl Struct {
-
 	/// Opens one filtered watch scope.
 	pub fn New(
 		Root:impl Into<PathBuf>,

@@ -5,7 +5,6 @@
 //! - `Fn` provides the `Row` fixture.
 
 pub fn Fn(ID:&str, At:&str, Repeat:&str) -> Schedule::Type {
-
 	Schedule::Type {
 		At:At.to_string(),
 

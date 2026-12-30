@@ -3,7 +3,6 @@
 /// A pure material: one named operation with its typed input and output.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The material's name.
 	pub Name:String,
 

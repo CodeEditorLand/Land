@@ -4,7 +4,6 @@
 pub fn Fn(
 	Each:&Type,
 ) -> Result<Composite::Structure::Proposal::Proposal::Struct, String> {
-
 	let Parsed =
 		Composite::Structure::Proposal::Proposal::Struct::Parse(&Each.Text)?;
 
@@ -15,7 +14,6 @@ pub fn Fn(
 	{
 		return Err(format!(
 			"proposal row `{}` fields do not match its text",
-
 			Each.ID
 		));
 	}

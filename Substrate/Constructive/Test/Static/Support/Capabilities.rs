@@ -1,7 +1,6 @@
 //! # Constructive::Test::Static::Support::Capabilities
 
 pub fn Fn() -> Vec<Capability::Type> {
-
 	vec![
 		Capability::Type {
 			ID:String::from("CommandRelay"),
@@ -16,7 +15,6 @@ pub fn Fn() -> Vec<Capability::Type> {
 
 			Tokens:Vec::new(),
 		},
-
 		Capability::Type {
 			ID:String::from("Window"),
 

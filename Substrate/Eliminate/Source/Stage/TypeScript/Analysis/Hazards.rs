@@ -3,7 +3,6 @@
 /// The names a pass may not move a read past: every rebinding of a symbol and
 /// every binding declaration that could shadow a free name of an initialiser.
 pub(in crate::Stage::TypeScript) struct Struct {
-
 	/// Assignment and update targets of every symbol, by name and span.
 	pub(in crate::Stage::TypeScript) Writes:Vec<(String, Span)>,
 

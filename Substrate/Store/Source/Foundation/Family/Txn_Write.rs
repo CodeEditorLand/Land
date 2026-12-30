@@ -12,7 +12,6 @@ pub fn Fn<T>(
 
 	Work:impl FnOnce(&redb::WriteTransaction) -> Result<T, String>,
 ) -> Result<T, String> {
-
 	Txn::Fn(Store, || {
 		Active.with(|Cell| {
 			let Borrow = Cell.borrow();

@@ -3,9 +3,9 @@
 //!
 //! ## Contract
 //!
-//! - A record whose envelope `Version` differs from the configuration
-//!   `Version` is removed by a prune even when the total record bytes fit the
-//!   budget, regardless of its stored write timestamp.
+//! - A record whose envelope `Version` differs from the configuration `Version`
+//!   is removed by a prune even when the total record bytes fit the budget,
+//!   regardless of its stored write timestamp.
 //! - `Prune(0, Clock)` disables the prune entirely and removes nothing,
 //!   including stale-generation records.
 //! - Records whose header is not a well-formed envelope (raw or corrupt bytes)
@@ -13,7 +13,6 @@
 //!   only.
 
 fn Configuration(Directory:PathBuf) -> Configuration::Struct {
-
 	Configuration::Struct {
 		Enabled:true,
 
@@ -36,7 +35,6 @@ fn Envelope(
 
 	Version:&str,
 ) -> LibraryStore::Cache::FactScan::Record::Envelope {
-
 	LibraryStore::Cache::FactScan::Record::Envelope {
 		Schema:Hosted::FactScan::Schema.to_string(),
 
@@ -58,7 +56,6 @@ fn Envelope(
 
 #[test]
 fn Fn() {
-
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "prune-stale");
 
 	let Cache = Root.join("cache");
@@ -95,15 +92,11 @@ fn Fn() {
 
 			for (Key, Record, Written) in [
 				("current", Current, 100u64),
-
 				("raw", Raw, 200u64),
-
 				("stale", Stale, 300u64),
 			] {
 				let Value = LibraryStore::Cache::FactScan::Record::Wrap(
-					&Record,
-
-					Written,
+					&Record, Written,
 				);
 
 				Table.insert(Key, Value.as_slice()).expect("insert");
@@ -127,12 +120,12 @@ fn Fn() {
 	assert_eq!(Session.Count(), Ok(3));
 
 	// A budget that fits every record still evicts the stale generation: it is
-	// newer than the current record, so eviction is version-based, not age-based.
+	// newer than the current record, so eviction is version-based, not
+	// age-based.
 	assert_eq!(Session.Prune(1_000_000, &Clock), Ok(1));
 
 	assert_eq!(
 		Session.Keys().expect("keys"),
-
 		vec![String::from("current"), String::from("raw")]
 	);
 

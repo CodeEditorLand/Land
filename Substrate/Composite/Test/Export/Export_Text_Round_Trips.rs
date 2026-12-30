@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Each = Sample();
 
 	Each.Check().expect("sample checks");

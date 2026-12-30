@@ -2,12 +2,21 @@
 //!
 //! ## Contract
 //!
-//! - `Scratch::{Dir, File, Clean}` own temporary paths: a fresh directory, a
-//!   fresh file path and best-effort removal.
+//! - `Scratch::{Dir, File, Clean, Temp, Write}` own temporary paths: a fresh
+//!   directory, a fresh file path, best-effort removal, a drop guard and one
+//!   fixture file write.
+//! - `Environment::{Set, Cache}` own process-environment guards: one variable
+//!   and the isolated shared-cache/reactor-build pair, both restored on drop.
+//! - `Serial::Fn` owns the one per-binary serialization mutex for
+//!   environment-mutating tests.
 //! - `RoundTrip::{JSON, Text, Legacy}` own serde round-trip guards: canonical
 //!   wire JSON, stable wire text and legacy-spelling acceptance.
 //! - `Wire::{Key, Absent}` own wire-key assertions: a required canonical key
 //!   and an absent legacy key.
+//! - With the optional `Hosted` feature, `Stage::{Marker_For, Marker_Count,
+//!   Bumped_Generator, Bumped_Configuration, Bumped_Input, Probe_Why}` own the
+//!   shared Hosted-shape stage-cache marker fixtures, and `Stage::Capture`
+//!   owns the Hosted stage-record sink guard, clear and last-record readers.
 //! - Every fixture MUST be usable from any crate's `Test/` target through a
 //!   `[dev-dependencies]` entry only.
 //!
@@ -15,10 +24,14 @@
 //!
 //! - Tests only; no production crate may depend on this crate outside
 //!   `[dev-dependencies]`.
-//! - No I/O beyond the OS temp directory; no network, clock, process or
-//!   environment mutation.
-//! - Does not own Factory, Hosted or Element shapes: those stay in each owner's
-//!   `Test/Support`.
+//! - No I/O beyond the OS temp directory and the caller's scratch roots; no
+//!   network, clock or process mutation; environment changes go only through
+//!   `Environment` guards.
+//! - Default build depends only on serde/serde_json: no Hosted, Factory or
+//!   Element crate. The optional `Hosted` feature exposes `Stage` marker
+//!   helpers over `Hosted::Stage::Cache` shapes; it reads and probes only the
+//!   stage-cache manager rooted at the caller's scratch root and never records,
+//!   evicts or mutates the cache.
 //!
 //! Because: ten Substrate crates each carried a private scratch-root helper
 //! and every DTO acronym fix hand-rolled the same serialize/alias assertions.
@@ -45,5 +58,12 @@
 pub mod RoundTrip;
 
 pub mod Scratch;
+
+pub mod Environment;
+
+pub mod Serial;
+
+#[cfg(feature = "Hosted")]
+pub mod Stage;
 
 pub mod Wire;

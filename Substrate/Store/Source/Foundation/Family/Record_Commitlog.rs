@@ -3,7 +3,6 @@
 /// Append one `Commitlog` row for the transaction's write set before commit.
 /// A transaction with no writes (read-only) appends nothing.
 pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
-
 	let Writes:Vec<String> =
 		Pending_Writes.with(|Cell| Cell.borrow_mut().drain(..).collect());
 
@@ -41,21 +40,7 @@ pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
 
 	S!(Try(Table.insert(Row.Key().as_str(), Bytes.as_slice())))?;
 
-	let mut Hasher = Hosted::Digest::Stream::Struct::New();
-
-	for Each in S!(Try(Table.iter()))? {
-		let (Key, Value) = S!(Try(Each))?;
-
-		Hasher.Update(Key.value().as_bytes());
-
-		Hasher.Update(&[0u8]);
-
-		Hasher.Update(Value.value());
-
-		Hasher.Update(&[b'\n']);
-	}
-
-	let Table_Digest = Hasher.Finish();
+	let Table_Digest = Table_Digest::From_Table(&Table)?;
 
 	let mut Meta = S!(Try(Write.open_table(
 		Tabular::Storage::Table::Foundation::Identity::Metadata::Const
@@ -70,7 +55,6 @@ pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
 
 	S!(Try(Meta.insert(
 		Tabular::Storage::Table::Metadata_For::Fn("commitlog").as_str(),
-
 		Schema_Bytes.as_slice(),
 	)))?;
 
@@ -84,9 +68,9 @@ pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
 
 	// The commitlog is written straight into its table (it cannot call
 	// `Write_Rows` from inside the commit path), so record its metadata and
-	// canonical digest here, in the same transaction. The table iterates in
-	// key order already, so the digest is computed in one streaming pass
-	// instead of copying every row into memory.
+	// canonical digest here, in the same transaction. The shared
+	// `Table_Digest::From_Table` streams the table in key order without
+	// copying every row into memory.
 
 	Ok(())
 }

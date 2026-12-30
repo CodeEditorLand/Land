@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	#[cfg(windows)]
 	{
 		assert_eq!(Native("a/b/c.rs"), "a\\b\\c.rs");

@@ -14,7 +14,6 @@
 /// A fresh `<temp>/<Prefix>-<Name>-<pid>` directory, removed first and
 /// recreated empty.
 pub fn Fn(Prefix:&str, Name:&str) -> PathBuf {
-
 	let Leaf = match Name.is_empty() {
 		true => format!("{Prefix}-{}", std::process::id()),
 

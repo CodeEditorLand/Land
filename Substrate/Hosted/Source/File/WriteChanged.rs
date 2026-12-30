@@ -26,7 +26,6 @@
 /// Creates parent directories and writes `Text` to `Path` when the bytes
 /// differ; answers whether the file changed.
 pub fn Fn(Path:&Path, Text:&str) -> Result<bool, String> {
-
 	super::WriteChangedBytes::Fn(Path, Text.as_bytes())
 }
 

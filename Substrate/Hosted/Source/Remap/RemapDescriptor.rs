@@ -16,7 +16,6 @@
 
 /// A pure key projection.
 pub trait RemapDescriptor {
-
 	/// The source key type.
 	type SourceKey: Key;
 

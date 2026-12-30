@@ -38,7 +38,6 @@ use super::{
 	Session_Impl::Session,
 	Snapshot_Impl::Snapshot,
 };
-
 use crate::{Actor::spawn, Latest, spawn_operations};
 
 /// Spawn one job broker on the current Tokio runtime.
@@ -47,14 +46,10 @@ pub fn start<K, T, E>(
 
 	sink:impl FnMut(Event<K, E>) + Send + 'static,
 ) -> (Handle<K, T, E>, JoinHandle<()>)
-
 where
-	K: Clone + Eq + std::hash::Hash + Send + Sync + 'static,
-
+	K: Clone + Ord + Send + Sync + 'static,
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + Sync + 'static, {
-
 	let options = options.normalized();
 
 	let capacity = options.capacity;
@@ -65,11 +60,8 @@ where
 
 	let (operations, forward_task) = spawn_operations::<T, E, Forward<T, E>, _>(
 		Forward(PhantomData),
-
 		options.completion_capacity,
-
 		options.max_in_flight,
-
 		move |completion| {
 			let target = lock_slot(&slot_for_sink).clone();
 
@@ -111,18 +103,12 @@ where
 	let (actor, task) = spawn(
 		Session::new(
 			options,
-
 			operations,
-
 			forward_task,
-
 			Arc::clone(&slot),
-
 			view.clone(),
 		),
-
 		capacity,
-
 		sink,
 	);
 

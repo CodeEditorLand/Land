@@ -19,7 +19,6 @@
 
 /// Every derived (and family projection) problem found without writing.
 pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
-
 	if !Store.is_file() {
 		return Err(format!("store absent: `{}`", Store.display()));
 	}
@@ -32,7 +31,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 
 	let mut Out:Vec<String> = Vec::new();
 
-	let Table_Names:std::collections::BTreeSet<String> = Read
+	let Table_Names:BBTreeSet<String> = Read
 		.list_tables()
 		.map_err(|Problem| format!("list audit tables: {Problem}"))?
 		.map(|Each| Each.name().to_string())
@@ -84,7 +83,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 
 		let mut Rows_Count = 0usize;
 
-		let mut Hasher = Digest::Builder::New();
+		let mut Hasher = Hosted::Digest::Rows::Builder::New();
 
 		if Table_Names.contains(&Kind.Table().name().to_string()) {
 			let Table = Read.open_table(Kind.Table()).map_err(|Problem| {
@@ -94,22 +93,20 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 			for Each in Table.iter().map_err(|Problem| {
 				format!("iterate derived table `{}`: {Problem}", Kind.Name())
 			})? {
-				let (Row_Key, Bytes) = Each.map_err(|Problem| {
+				let (Key_Guard, Bytes_Guard) = Each.map_err(|Problem| {
 					format!("read derived table `{}`: {Problem}", Kind.Name())
 				})?;
 
-				let Row_Key = Row_Key.value().to_string();
+				let Row_Key = Key_Guard.value();
 
-				let Raw = Bytes.value();
+				let Raw = Bytes_Guard.value();
 
-				match Codec::Decode(Raw) {
+				match Codec::Decode_View(Raw) {
 					Ok(Row) => {
 						if Row.Kind != Kind {
 							Out.push(format!(
 								"derived table `{}` holds a `{}` row at `{Row_Key}`",
-
 								Kind.Name(),
-
 								Row.Kind.Name()
 							));
 						}
@@ -117,17 +114,14 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 						if Row.Key != Row_Key {
 							Out.push(format!(
 								"derived table `{}` key `{Row_Key}` does not match row key `{}`",
-
 								Kind.Name(),
-
 								Row.Key
 							));
 						}
 
-						if let Err(Problem) = Schema::Validate::Fn(&Row) {
+						if let Err(Problem) = Schema::Validate::Inspect(&Row) {
 							Out.push(format!(
 								"derived kind `{}` row `{Row_Key}`: {Problem}",
-
 								Kind.Name()
 							));
 						}
@@ -136,7 +130,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 					Err(Problem) => {
 						Out.push(format!(
 							"derived table `{}` row `{Row_Key}` does not decode: {Problem}",
-
 							Kind.Name()
 						))
 					},
@@ -144,7 +137,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 
 				Rows_Count += 1;
 
-				Hasher.Row(&Row_Key, Raw);
+				Hasher.Row(Row_Key, Raw);
 			}
 		}
 
@@ -153,9 +146,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 				if Rows_Count > 0 {
 					Out.push(format!(
 						"derived kind `{}` has {} row(s) without `{Key}` metadata",
-
 						Kind.Name(),
-
 						Rows_Count
 					));
 				}
@@ -166,7 +157,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 					Err(Problem) => {
 						Out.push(format!(
 							"derived kind `{}` metadata does not decode: {Problem}",
-
 							Kind.Name()
 						))
 					},
@@ -182,9 +172,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 						if Stored != Current_Schema.as_str() {
 							Out.push(format!(
 								"derived kind `{}` schema drift: stored `{Stored}` current `{}`",
-
 								Kind.Name(),
-
 								Current_Schema
 							));
 						}
@@ -192,14 +180,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 						if let Some(Algorithm) = Metadata
 							.get("DigestAlgorithm")
 							.and_then(|Each| Each.as_str())
-
 						{
 							if Algorithm != Digest::Algorithm {
 								Out.push(format!(
 									"derived kind `{}` digest algorithm `{Algorithm}` is not `{}`",
-
 									Kind.Name(),
-
 									Digest::Algorithm
 								));
 							}
@@ -207,7 +192,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 
 						if let Some(Expected) =
 							Metadata.get("Rows").and_then(|Each| Each.as_u64())
-
 						{
 							if Expected != Rows_Count as u64 {
 								Out.push(format!(
@@ -223,7 +207,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 						if let Some(Stored_Digest) = Metadata
 							.get("Digest")
 							.and_then(|Each| Each.as_str())
-
 						{
 							let Computed = Hasher.Finish();
 
@@ -253,11 +236,9 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 
 	for Name in &Table_Names {
 		if Name.starts_with("Derived")
-
 			&& !Kind::All()
 				.into_iter()
 				.any(|Each| Each.Table().name() == Name.as_str())
-
 		{
 			Out.push(format!(
 				"orphan derived table `{Name}` has no derived kind"
@@ -277,6 +258,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 
 use std::path::Path;
 
+use bbtree::unsync::BBTreeSet;
 use redb::{ReadableDatabase, ReadableTable, TableHandle};
 
 use super::{Codec, Digest, Kind, Schema};

@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Flow = S2::Family::Flow::Defaults().remove(0);
 
 	Flow.Path = format!("{Root}>{Child}");

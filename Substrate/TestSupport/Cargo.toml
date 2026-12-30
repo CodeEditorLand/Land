@@ -21,7 +21,25 @@ workspace = true
 name = "TestSupport"
 path = "Source/Library.rs"
 
+[features]
+default = []
+# Optional Hosted-shape stage-cache marker helpers; default stays dependency-light.
+Hosted = ["dep:Hosted"]
+
 [dependencies]
+# --- Workspace crates (optional) ---
+Hosted = { workspace = true, optional = true }
+
 # --- External crates ---
 serde = { workspace = true }
 serde_json = { workspace = true }
+
+# Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
+[[test]]
+name = "Stage"
+path = "Test/Stage.rs"
+required-features = ["Hosted"]
+
+[[test]]
+name = "Environment"
+path = "Test/Environment.rs"

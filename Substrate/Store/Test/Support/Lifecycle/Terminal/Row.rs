@@ -18,7 +18,6 @@ pub fn Fn(
 
 	Cleanup:&[&str],
 ) -> Terminal::Type {
-
 	Terminal::Type {
 		Cleanup:Cleanup.iter().map(|Each| Each.to_string()).collect(),
 

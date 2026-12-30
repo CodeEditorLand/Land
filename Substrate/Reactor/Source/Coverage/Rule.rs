@@ -20,7 +20,6 @@
 /// One classification rule and the fallback decisions it declares.
 #[derive(Clone, Debug)]
 pub struct Rule {
-
 	/// How the rule matches a method name.
 	pub kind:RuleKind,
 
@@ -44,7 +43,6 @@ pub struct Rule {
 }
 
 impl Rule {
-
 	/// Build a rule with `Certain` confidence, no requirement and no fallback.
 	pub fn new(kind:RuleKind, decision:Decision, reason:&'static str) -> Self {
 		Self {
@@ -150,9 +148,7 @@ impl Rule {
 	/// The match specificity when the rule applies to `method` and `flags`.
 	pub fn matches(&self, method:&str, flags:Flags) -> Option<u16> {
 		if !self.required_flags.is_empty()
-
 			&& !flags.contains(self.required_flags)
-
 		{
 			return None;
 		}

@@ -7,24 +7,16 @@
 
 #[test]
 fn Fn() {
-
 	let mut Manifest = Factory::Report::Manifest::Struct::New();
 
 	Manifest.Push(Factory::Report::Record::Struct::New(
 		Word::Expanded,
-
 		"Texted",
-
 		3,
-
 		"Source/Library.rs:1:1",
-
 		"Target/Out.rs:1:1",
-
 		"Provider",
-
 		"in",
-
 		"out",
 	));
 

@@ -12,6 +12,8 @@
 //! - `Junction::Close::Fn(<Store>, <Need>, <Producer>)` MUST call the producer
 //!   only for a waiting junction and MUST refuse a producer that leaves it
 //!   waiting (mechanism: `Result`).
+//! - `Publish::Digest` streams a large multi-chunk file and folds its tree
+//!   digest identically to `Hosted::Digest::Bytes` over the same bytes.
 //!
 //! ## Limits
 //!
@@ -63,3 +65,6 @@ pub mod a_producer_that_does_not_close_the_junction_is_refused_by_name;
 
 #[path = "Junction/poll_reads_the_same_board.rs"]
 pub mod poll_reads_the_same_board;
+
+#[path = "Junction/streamed_publish_digest_matches_bytes_for_large_files.rs"]
+pub mod streamed_publish_digest_matches_bytes_for_large_files;

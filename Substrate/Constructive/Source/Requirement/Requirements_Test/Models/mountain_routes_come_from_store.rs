@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
 	let Registration = B!(std::fs::read_to_string(Root.join(
@@ -11,14 +10,12 @@ fn Fn() {
 
 	assert!(
 		Registration.contains("Contribution_Gateway_Routed()"),
-
 		"Mountain/RegisterNativeCommands.rs must register commands from the \
 		 generated command gateway descriptors"
 	);
 
 	assert!(
 		!Registration.contains("claude-vscode.openWalkthrough"),
-
 		"an extension's command must not be pre-registered by Mountain"
 	);
 
@@ -27,7 +24,6 @@ fn Fn() {
 			"Element/Mountain/Configuration/Source/Command/Registry.rs"
 		)) |> Default)
 		.contains("ContributionRegistry.rs"),
-
 		"Mountain Command/Registry.rs must include the generated \
 		 ContributionRegistry.rs gateway"
 	);
@@ -47,7 +43,6 @@ fn Fn() {
 			"| `workbench.action.closeActiveEditor` | `CloseDocument` | \
 			 `Sky` | `CommandRelay` | `Routed` |"
 		),
-
 		"Element/Mountain/Model/Commands.md must carry the closeActiveEditor \
 		 route owned by Sky under CommandRelay"
 	);

@@ -7,7 +7,6 @@ pub fn Fn(
 
 	Subscriptions:&[crate::Projection::Subscription::Type],
 ) -> String {
-
 	let mut Declared = Compositional::Cfg::Cfg::Struct::New();
 
 	let mut Provided = Compositional::Cfg::Cfg::Struct::New();
@@ -22,7 +21,6 @@ pub fn Fn(
 		if Rails
 			.iter()
 			.any(|Each| Each.ID == Subscription.Rail && Each.State == "On")
-
 		{
 			Provided.Flag(&Subscription.Detail);
 		}

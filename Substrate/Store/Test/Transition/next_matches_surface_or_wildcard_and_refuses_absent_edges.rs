@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Row = Transition::Type {
 		Derivation:String::from("test"),
 
@@ -34,7 +33,6 @@ fn Fn() {
 		Transition::Next::Fn(&Rows, "api", "Native", "Fail")
 			.expect("wildcard surface matches")
 			.To,
-
 		"Emulated"
 	);
 

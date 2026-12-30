@@ -14,12 +14,10 @@
 /// A validated permutation of coordinate positions.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct Permute<const N: usize> {
-
 	Order:[usize; N],
 }
 
 impl<const N: usize> Permute<N> {
-
 	/// Validates and builds one coordinate permutation.
 	pub fn New(Order:[usize; N]) -> Result<Self, ProjectError> {
 		let mut Seen = [false; N];
@@ -40,7 +38,6 @@ impl<const N: usize> Permute<N> {
 }
 
 impl<const N: usize> RemapDescriptor for Permute<N> {
-
 	type SourceKey = [usize; N];
 
 	type DestinationKey = [usize; N];
@@ -59,7 +56,6 @@ impl<const N: usize> RemapDescriptor for Permute<N> {
 }
 
 impl<const N: usize> StructuralInjectivity for Permute<N> {
-
 	fn Structural_Proof(&self) -> Result<StructuralProof, Refusal> {
 		Ok(StructuralProof::Permutation)
 	}

@@ -7,7 +7,6 @@ pub(in crate::Environment) fn Fn(
 
 	At:&Path,
 ) -> Result<(), String> {
-
 	let Text = std::fs::read_to_string(At)
 		.map_err(|Cause| format!("{}: {Cause}", At.display()))?;
 
@@ -21,7 +20,6 @@ pub(in crate::Environment) fn Fn(
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::{

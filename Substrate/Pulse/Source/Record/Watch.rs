@@ -13,7 +13,6 @@ pub mod Matches;
 /// A watch pattern over a record word or a field.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The watched word, when narrowed to one record word.
 	pub Word:Option<Evidential::Record::Word::Enum::Enum>,
 

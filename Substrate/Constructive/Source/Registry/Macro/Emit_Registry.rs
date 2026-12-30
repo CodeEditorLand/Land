@@ -14,7 +14,7 @@ macro_rules! Emit_Registry {
 
 			Dir:Option<&std::path::Path>,
 		) -> Result<(), String> {
-			Directives.Watch(&Knowledge.to_string_lossy());
+			Directives.Watch_Existing(&Knowledge.to_string_lossy());
 
 			let Rows = if Knowledge.is_file() {
 				Store::$Family $(:: $Family_Sub)*::Read(Knowledge)?

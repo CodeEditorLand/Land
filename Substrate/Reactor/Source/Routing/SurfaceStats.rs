@@ -5,7 +5,6 @@ use super::Fidelity;
 /// Counters retained for one observed surface.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SurfaceStats {
-
 	/// Total observations for this surface while retained.
 	pub observations:u64,
 
@@ -26,7 +25,6 @@ pub struct SurfaceStats {
 }
 
 impl Default for SurfaceStats {
-
 	fn default() -> Self {
 		Self {
 			observations:0,

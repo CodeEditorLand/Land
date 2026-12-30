@@ -14,7 +14,6 @@
 
 /// Lowercase 8-character FNV-1a 32-bit hex digest of `Bytes`.
 pub fn Fn(Bytes:&[u8]) -> String {
-
 	let mut Hash:u32 = 0x811C9DC5;
 
 	for Byte in Bytes {

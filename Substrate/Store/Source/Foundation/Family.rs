@@ -13,6 +13,12 @@
 //!   untouched, while keeping the canonical digest, projection metadata and
 //!   commitlog write set identical to a full replace. The canonical digest
 //!   streams the encoded rows in sorted-index order without cloning the table.
+//! - `Family::Row_Diff::Plan::New` MUST sort the encoded rows' indices once and
+//!   compute the canonical digest in that order through
+//!   `Hosted::Digest::Rows::Builder`; `Row_Diff::Apply` MUST be the one shared
+//!   changed-key pass (insert differing rows, remove keys the write no longer
+//!   owns) used by `Write_Active` and `Derived::Publish`, with no second key
+//!   set or encoded-row copy.
 //! - `Family::Replace_Encoded::Fn` MUST replace one table's encoded rows inside
 //!   the active transaction, touching only changed rows and removing keys the
 //!   rows no longer own.
@@ -123,8 +129,8 @@ pub mod Select;
 #[path = "Family/Sort_By.rs"]
 pub mod Sort_By;
 
-#[path = "Family/Digest_Rows.rs"]
-pub mod Digest_Rows;
+#[path = "Family/Row_Diff.rs"]
+pub mod Row_Diff;
 
 #[path = "Family/Table_Digest.rs"]
 pub mod Table_Digest;
@@ -318,6 +324,8 @@ macro_rules! Family {
 
 				Subject: concat!("Substrate/Store::", stringify!($Name)),
 
+				Shard: $crate::Shard::Of::Module(module_path!()),
+
 				Reads: &[stringify!($Name)],
 
 				Message: $Message,
@@ -373,5 +381,4 @@ macro_rules! Family {
 use std::{cell::RefCell, path::Path, sync::OnceLock};
 
 use redb::{ReadableDatabase, ReadableTable, TableDefinition};
-
 use serde::{Serialize, de::DeserializeOwned};

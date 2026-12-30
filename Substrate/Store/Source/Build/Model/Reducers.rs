@@ -8,7 +8,6 @@ pub fn Fn(
 
 	Rows:&[crate::Flow::Reducer::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -24,13 +23,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Reducers",
-
 		Revision,
-
 		&["ID", "Element", "Kind", "Reads", "Writes"],
-
 		&Table,
 	)
 }

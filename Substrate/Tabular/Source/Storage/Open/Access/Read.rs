@@ -2,13 +2,12 @@
 
 /// Open the store read-only in `SingleWriter` mode (never creates the file).
 pub fn Fn(Store:&Path) -> Result<ReadOnlyDatabase, String> {
-
-	#[cfg(feature = "Console")]
+	#[cfg(debug_assertions)]
 	let Started = Console::Telemetry::Emit::Timestamp::Fn();
 
 	let Outcome = Read_Inner(Store);
 
-	#[cfg(feature = "Console")]
+	#[cfg(debug_assertions)]
 	{
 		let Path_Attr = Store.display().to_string();
 
@@ -16,15 +15,10 @@ pub fn Fn(Store:&Path) -> Result<ReadOnlyDatabase, String> {
 
 		Console::Telemetry::Emit::Traces::Span::Fn(
 			"store.open.read",
-
 			"store",
-
 			Started,
-
 			Console::Telemetry::Emit::Timestamp::Fn(),
-
 			&[("store.path", Path_Attr.as_str())],
-
 			Error,
 		);
 	}
@@ -33,7 +27,6 @@ pub fn Fn(Store:&Path) -> Result<ReadOnlyDatabase, String> {
 }
 
 use std::{
-	collections::HashSet,
 	ops::Deref,
 	path::{Path, PathBuf},
 	sync::{Mutex, OnceLock},

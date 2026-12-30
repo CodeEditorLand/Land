@@ -3,7 +3,6 @@
 /// One section of a generated module.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Enum {
-
 	/// Verbatim authored text (a header, a between-declaration tail or a final
 	/// newline).
 	Text(String),
@@ -17,8 +16,6 @@ pub enum Enum {
 	/// One typed import declaration.
 	Import(Import_Decl),
 }
-
-use std::collections::BTreeSet;
 
 use crate::TypeScript::Model::{
 	Declare::{

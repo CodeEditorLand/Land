@@ -10,7 +10,6 @@
 //! - The reservation is a starting chunk size, not a hard cap.
 
 impl super::Scratch {
-
 	/// Build an empty scratch arena with reserved space.
 	pub fn with_capacity(bytes:usize) -> Self {
 		Self { arena:bumpalo::Bump::with_capacity(bytes), used:0 }

@@ -32,13 +32,11 @@
 pub struct Struct;
 
 impl Struct {
-
 	/// Builds the local-disk adapter.
 	pub const fn New() -> Self { Self }
 }
 
 impl Provider::Trait for Struct {
-
 	fn Execute(
 		&self,
 
@@ -92,9 +90,7 @@ impl Provider::Trait for Struct {
 					std::fs::symlink_metadata(&Path).map_err(|Error| {
 						Error::Enum::From_IO(
 							&Error,
-
 							&Path,
-
 							Kind::Enum::Link_Stat,
 						)
 					})?;
@@ -110,9 +106,7 @@ impl Provider::Trait for Struct {
 				let Metadata = std::fs::metadata(&Path).map_err(|Error| {
 					Error::Enum::From_IO(
 						&Error,
-
 						&Path,
-
 						Kind::Enum::Read_Directory,
 					)
 				})?;
@@ -124,9 +118,7 @@ impl Provider::Trait for Struct {
 				let Iterator = std::fs::read_dir(&Path).map_err(|Error| {
 					Error::Enum::From_IO(
 						&Error,
-
 						&Path,
-
 						Kind::Enum::Read_Directory,
 					)
 				})?;
@@ -137,9 +129,7 @@ impl Provider::Trait for Struct {
 					let Each = Each.map_err(|Error| {
 						Error::Enum::From_IO(
 							&Error,
-
 							&Path,
-
 							Kind::Enum::Read_Directory,
 						)
 					})?;
@@ -203,7 +193,6 @@ impl Provider::Trait for Struct {
 
 					if crate::Glob::Match_Segments::Fn(
 						&Pattern_Segments,
-
 						&Segments,
 					) {
 						Matches.push(File);
@@ -220,9 +209,7 @@ impl Provider::Trait for Struct {
 					.map_err(|Error| {
 						Error::Enum::From_IO(
 							&Error,
-
 							&Path,
-
 							Kind::Enum::Canonical,
 						)
 					})?;
@@ -243,9 +230,7 @@ impl Provider::Trait for Struct {
 					std::fs::create_dir_all(&Path).map_err(|Error| {
 						Error::Enum::From_IO(
 							&Error,
-
 							&Path,
-
 							Kind::Enum::Create_Directory,
 						)
 					})?;
@@ -253,9 +238,7 @@ impl Provider::Trait for Struct {
 					std::fs::create_dir(&Path).map_err(|Error| {
 						Error::Enum::From_IO(
 							&Error,
-
 							&Path,
-
 							Kind::Enum::Create_Directory,
 						)
 					})?;
@@ -275,9 +258,7 @@ impl Provider::Trait for Struct {
 						std::fs::remove_dir_all(&Path).map_err(|Error| {
 							Error::Enum::From_IO(
 								&Error,
-
 								&Path,
-
 								Kind::Enum::Delete,
 							)
 						})?;
@@ -285,9 +266,7 @@ impl Provider::Trait for Struct {
 						std::fs::remove_dir(&Path).map_err(|Error| {
 							Error::Enum::From_IO(
 								&Error,
-
 								&Path,
-
 								Kind::Enum::Delete,
 							)
 						})?;
@@ -303,7 +282,6 @@ impl Provider::Trait for Struct {
 
 			Request::Enum::Rename { Source, Destination, Overwrite } => {
 				if !Overwrite && std::fs::symlink_metadata(&Destination).is_ok()
-
 				{
 					return Err(Error::Enum::Already_Exists(Destination));
 				}
@@ -317,7 +295,6 @@ impl Provider::Trait for Struct {
 
 			Request::Enum::Copy { Source, Destination, Overwrite } => {
 				if !Overwrite && std::fs::symlink_metadata(&Destination).is_ok()
-
 				{
 					return Err(Error::Enum::Already_Exists(Destination));
 				}
@@ -343,7 +320,6 @@ impl Provider::Trait for Struct {
 }
 
 fn Create_Parent(Path:&Path, Operation:Kind::Enum) -> Result<(), Error::Enum> {
-
 	if let Some(Parent) = Path.parent() {
 		if !Parent.as_os_str().is_empty() {
 			std::fs::create_dir_all(Parent).map_err(|Error| {
@@ -362,7 +338,6 @@ fn Copy_Directory(
 
 	Overwrite:bool,
 ) -> Result<(), Error::Enum> {
-
 	if !Destination.exists() {
 		std::fs::create_dir(Destination).map_err(|Error| {
 			Error::Enum::From_IO(&Error, Destination, Kind::Enum::Copy)
@@ -377,9 +352,7 @@ fn Copy_Directory(
 			std::fs::read_dir(&Source_Directory).map_err(|Error| {
 				Error::Enum::From_IO(
 					&Error,
-
 					&Source_Directory,
-
 					Kind::Enum::Copy,
 				)
 			})?;
@@ -388,9 +361,7 @@ fn Copy_Directory(
 			let Each = Each.map_err(|Error| {
 				Error::Enum::From_IO(
 					&Error,
-
 					&Source_Directory,
-
 					Kind::Enum::Copy,
 				)
 			})?;
@@ -411,9 +382,7 @@ fn Copy_Directory(
 						|Error| {
 							Error::Enum::From_IO(
 								&Error,
-
 								&Destination_Path,
-
 								Kind::Enum::Copy,
 							)
 						},
@@ -430,9 +399,7 @@ fn Copy_Directory(
 					|Error| {
 						Error::Enum::From_IO(
 							&Error,
-
 							&Source_Path,
-
 							Kind::Enum::Copy,
 						)
 					},

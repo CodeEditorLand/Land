@@ -7,16 +7,15 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("terminal-cocoon");
 
 	let Store = Fixture.Dir("Target").join("Knowledge.redb");
 
-	let Trigger = "Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts:2";
+	let Trigger =
+		"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts:2";
 
 	Fixture.File(
 		"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts",
-
 		"const Fn = () => {\n\tprocess.exit(0);\n};\n",
 	);
 
@@ -24,9 +23,7 @@ fn Fn() {
 
 	assert_eq!(
 		Diagnostics.len(),
-
 		1,
-
 		"Cocoon exit sites are scanned: {Diagnostics:?}"
 	);
 
@@ -34,20 +31,7 @@ fn Fn() {
 
 	Terminal::Write(
 		&Store,
-
-		&[Row(
-			"CocoonMainExit",
-
-			"Cocoon",
-
-			"Shutdown",
-
-			Trigger,
-
-			"0",
-
-			&[],
-		)],
+		&[Row("CocoonMainExit", "Cocoon", "Shutdown", Trigger, "0", &[])],
 	)
 	.expect("writes the Cocoon terminal");
 
@@ -55,14 +39,14 @@ fn Fn() {
 
 	assert!(
 		Cleared.is_empty(),
-
 		"the Cocoon trigger clears the diagnostic: {Cleared:?}"
 	);
 }
 
-use LibraryStore::Build::Check::Run::Boundary::Every_Exit_Is_Modelled::Fn as Check;
-
-use LibraryStore::Lifecycle::Terminal;
+use LibraryStore::{
+	Build::Check::Run::Boundary::Every_Exit_Is_Modelled::Fn as Check,
+	Lifecycle::Terminal,
+};
 
 use crate::Support::{
 	Lifecycle::Terminal::Row::Fn as Row,

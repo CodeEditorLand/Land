@@ -2,7 +2,6 @@
 
 /// The visitor that notices any `await` in a statement.
 pub(in super::super::super) struct Struct {
-
 	/// True once an `await` is seen.
 	pub(in super::super::super) Found:bool,
 }

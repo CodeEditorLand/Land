@@ -10,6 +10,5 @@
 //! - Pure allow-list membership only.
 
 pub fn Fn(Change:&str) -> bool {
-
 	super::Safe_Changes::Const.iter().any(|Each| *Each == Change)
 }

@@ -11,7 +11,6 @@ pub fn Fn(
 
 	Kind:String,
 ) -> Option<Published> {
-
 	All::Fn(Database, Input)
 		.iter()
 		.find(|Each| Each.Element == Element && Each.Kind == Kind)

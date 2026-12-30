@@ -3,7 +3,6 @@
 /// One namespaced, versioned vocabulary.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// Dialect name, e.g. `rest.assembly`.
 	pub Name:String,
 

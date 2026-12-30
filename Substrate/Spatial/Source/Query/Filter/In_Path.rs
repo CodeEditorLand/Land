@@ -15,6 +15,5 @@ pub fn Fn<'a, T:super::super::Row::Path_Row::Trait>(
 
 	Parts:&[&str],
 ) -> Result<Vec<&'a T>, String> {
-
 	Ok(super::In::Fn(Rows, crate::Cell::Embed::Cell_Of_Path::Fn(Parts)?))
 }

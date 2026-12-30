@@ -19,7 +19,6 @@ use std::sync::atomic::{AtomicU64, Ordering};
 /// Atomic decision counters owned by one cache manager instance.
 #[derive(Default)]
 pub struct Counters {
-
 	pub Hits:AtomicU64,
 
 	pub Misses:AtomicU64,
@@ -48,7 +47,6 @@ pub struct Counters {
 /// Plain-data cache statistics snapshot.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Snapshot {
-
 	pub Hits:u64,
 
 	pub Misses:u64,
@@ -81,7 +79,6 @@ pub struct Snapshot {
 }
 
 impl Counters {
-
 	/// Snapshot the decision counters without touching the filesystem.
 	pub fn Load(&self) -> Snapshot {
 		Snapshot {
@@ -127,40 +124,24 @@ impl Counters {
 }
 
 impl Snapshot {
-
 	/// Render one tab-free `key=value` diagnostic line.
 	pub fn Line(&self) -> String {
 		format!(
 			"hits={} misses={} stale={} corrupt={} writes={} evicted={} expired={} cleared={} corrupt_removed={} temps_removed={} leased_refused={} locked_refused={} entries={} bytes={} leases={}",
-
 			self.Hits,
-
 			self.Misses,
-
 			self.Stale,
-
 			self.Corrupt,
-
 			self.Writes,
-
 			self.Evicted,
-
 			self.Expired,
-
 			self.Cleared,
-
 			self.Corrupt_Removed,
-
 			self.Temps_Removed,
-
 			self.Leased_Refused,
-
 			self.Locked_Refused,
-
 			self.Entries,
-
 			self.Bytes,
-
 			self.Leases,
 		)
 	}

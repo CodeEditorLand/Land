@@ -10,7 +10,6 @@ pub fn Fn<F:Fn(&str) -> bool>(
 
 	Caller:F,
 ) -> Result<BBTreeMap<String, String>, String> {
-
 	let mut Ignore = |_:&Path| {};
 
 	Resolve_Files(LandRoot, Release, Caller, &mut Ignore).map(|(Map, _)| Map)
@@ -19,7 +18,6 @@ pub fn Fn<F:Fn(&str) -> bool>(
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::{

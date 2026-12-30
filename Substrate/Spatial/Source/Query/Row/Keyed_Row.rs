@@ -10,7 +10,6 @@
 
 /// One row with a key and a string value.
 pub trait Trait {
-
 	fn Key(&self) -> &str;
 
 	fn Value(&self) -> &str;

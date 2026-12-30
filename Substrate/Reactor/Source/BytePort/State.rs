@@ -21,7 +21,6 @@
 use std::sync::atomic::Ordering;
 
 impl<T> super::BytePort<T> {
-
 	/// Return the item room currently available without waiting.
 	pub fn capacity(&self) -> usize { self.sender.capacity() }
 

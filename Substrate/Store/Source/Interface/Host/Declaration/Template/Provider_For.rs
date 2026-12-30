@@ -13,7 +13,6 @@ pub fn Fn(
 
 	Owner:&str,
 ) -> crate::Interface::Host::Dispersion::Provider::Type {
-
 	let mut Out = crate::Interface::Host::Dispersion::Provider::Type {
 		Bindings:Template.Bindings.clone(),
 

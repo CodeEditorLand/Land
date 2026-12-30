@@ -11,7 +11,6 @@
 
 /// Renders the `Diagnostics` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
-
 	let Rows = S!(crate::Build::Check::Read_Diagnostics::Fn(Store) |> Default);
 
 	Ok(Model::Diagnostics::Fn(Element, "working-tree", &Rows))

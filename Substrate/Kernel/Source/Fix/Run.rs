@@ -30,7 +30,6 @@ pub fn Fn<State:Clone + PartialEq, Fault>(
 
 	mut Step:impl FnMut(&State, usize) -> Result<State, Fault>,
 ) -> Result<(State, usize), super::Error::Enum<State, Fault>> {
-
 	let mut Current = Initial;
 
 	let mut Seen:Group<State> = Group::New(vec![Current.clone()]);

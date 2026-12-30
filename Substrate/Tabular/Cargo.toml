@@ -20,11 +20,13 @@ path = "Source/Library.rs"
 
 [features]
 default = []
-Console = ["dep:Console"]
+# No optional Console feature: the open-path telemetry is gated on
+# `debug_assertions` at its call sites, so every consumer shares one Tabular
+# artifact and release product builds compile the instrumentation out.
 
 [dependencies]
 # --- Workspace crates ---
-Console = { workspace = true, optional = true }
+Console = { workspace = true }
 Hosted = { workspace = true }
 Kernel = { workspace = true }
 Lexeme = { workspace = true }

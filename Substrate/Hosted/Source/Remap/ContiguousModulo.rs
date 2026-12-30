@@ -15,7 +15,6 @@
 /// Contiguous modulo on a domain interval shorter than the modulus.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct ContiguousModulo {
-
 	Modulus:u64,
 
 	Lower:u64,
@@ -24,7 +23,6 @@ pub struct ContiguousModulo {
 }
 
 impl ContiguousModulo {
-
 	/// Builds a bounded modulo descriptor.
 	pub fn New(
 		Modulus:u64,
@@ -42,7 +40,6 @@ impl ContiguousModulo {
 }
 
 impl RemapDescriptor for ContiguousModulo {
-
 	type SourceKey = u64;
 
 	type DestinationKey = u64;
@@ -59,7 +56,6 @@ impl RemapDescriptor for ContiguousModulo {
 }
 
 impl StructuralInjectivity for ContiguousModulo {
-
 	fn Structural_Proof(&self) -> Result<StructuralProof, Refusal> {
 		Ok(StructuralProof::ContiguousModulo)
 	}

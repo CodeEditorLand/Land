@@ -9,7 +9,6 @@ pub fn Fn(
 
 	Discovered:&BBTreeSet<String>,
 ) -> String {
-
 	for (Key, Value) in Prewarm_Rows(Environment, Discovered) {
 		Directives.Set(&Key, &Value);
 
@@ -22,7 +21,6 @@ pub fn Fn(
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::{

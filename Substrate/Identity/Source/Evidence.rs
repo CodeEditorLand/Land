@@ -23,7 +23,6 @@
 /// The readable values one capture was derived from.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
-
 	/// The working tree the revision digest was taken over, when it was read.
 	pub Snapshot:Option<super::Snapshot::Struct>,
 

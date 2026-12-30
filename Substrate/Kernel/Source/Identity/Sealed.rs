@@ -20,7 +20,6 @@ pub fn Fn(
 
 	Computed:&str,
 ) -> Result<(), String> {
-
 	if Stored == Computed {
 		return Ok(());
 	}

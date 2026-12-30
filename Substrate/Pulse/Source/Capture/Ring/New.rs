@@ -10,7 +10,6 @@
 //! - A zero capacity is raised to one.
 
 impl super::Struct {
-
 	/// Build a ring with a fixed capacity (at least one).
 	pub fn New(Capacity:usize) -> Self {
 		let Capacity = Capacity.max(1);

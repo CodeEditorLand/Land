@@ -16,7 +16,6 @@ pub fn Fn(
 
 	Lock_Digest:&str,
 ) -> Result<Type, String> {
-
 	let Row = Type {
 		Artifact:Artifact.to_string(),
 

@@ -9,7 +9,6 @@
 //! - Fixed words: `Complete`, `Partial`, `Unresolved`, `NotApplicable`.
 
 impl Enum {
-
 	/// The word this coverage is spelled by.
 	pub fn Word(&self) -> &'static str {
 		match self {

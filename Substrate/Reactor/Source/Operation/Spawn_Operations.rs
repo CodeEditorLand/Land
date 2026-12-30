@@ -17,7 +17,6 @@
 //!   it to let the proactor finish.
 
 use super::{Completion, Operations};
-
 use crate::Actor::{Proactor, spawn_proactor};
 
 /// Spawn a proactor and return the operation runtime wired to its mailbox.
@@ -30,16 +29,11 @@ pub fn spawn_operations<T, E, P, S>(
 
 	sink:S,
 ) -> (Operations<T, E>, tokio::task::JoinHandle<()>)
-
 where
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + 'static,
-
 	P: Proactor<Completion = Completion<T, E>>,
-
 	S: FnMut(P::Event) + Send + 'static, {
-
 	let (handle, task) = spawn_proactor(proactor, capacity, sink);
 
 	(Operations::new(handle, max_in_flight), task)

@@ -11,7 +11,6 @@
 /// One reflowable row: its path drives its region, and resealing recomputes its
 /// digest.
 pub trait Trait {
-
 	fn ID(&self) -> &str;
 
 	fn Path(&self) -> &str;

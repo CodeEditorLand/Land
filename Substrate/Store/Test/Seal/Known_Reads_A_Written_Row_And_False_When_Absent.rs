@@ -7,12 +7,9 @@
 
 #[test]
 fn Fn() {
-
 	assert!(!Seal::Known(
 		Path::new(""),
-
 		Tabular::Storage::Table::Host::Surface::Mechanism::Const,
-
 		"channel-registration"
 	));
 
@@ -22,17 +19,13 @@ fn Fn() {
 
 	assert!(Seal::Known(
 		&At,
-
 		Tabular::Storage::Table::Host::Surface::Mechanism::Const,
-
 		"channel-registration"
 	));
 
 	assert!(!Seal::Known(
 		&At,
-
 		Tabular::Storage::Table::Host::Surface::Mechanism::Const,
-
 		"nowhere"
 	));
 

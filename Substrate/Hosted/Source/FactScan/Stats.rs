@@ -6,10 +6,12 @@
 //!   (`Scanned`, `Skipped`), cache hits and misses (`Cached`, `Parsed`),
 //!   optional pre-pass hits and parses (`Symbols_Cached`, `Symbols_Parsed`),
 //!   bytes read and bytes served from the cache, cache writes/errors/pruned
-//!   records, whether the cache was enabled, whether the scan fell back to a
-//!   read-only advisory cache session because another writer held the cache
-//!   database, the thread count and the milliseconds of the read, pre-pass,
-//!   collect and merge phases.
+//!   records, per-file index hits/misses/updates and manifest writes, removed
+//!   and renamed index entries, unreferenced records collected by GC, whether
+//!   the cache was enabled, whether the scan
+//!   fell back to a read-only advisory cache session because another writer
+//!   held the cache database, the thread count and the milliseconds of the
+//!   read, pre-pass, collect and merge phases.
 //! - `Line()`: one tab-free `key=value` line for a CLI (`scan\t...`).
 //! - `MUST` be plain data (no clocks, no state): the scan fills it, callers
 //!   read it, and it is never part of a committed manifest.
@@ -26,7 +28,6 @@
 /// Typed counters and timings of one scan pass.
 #[derive(Clone, Debug, Default, serde::Serialize, serde::Deserialize)]
 pub struct Struct {
-
 	/// Candidate files returned by the walk.
 	pub Files:usize,
 
@@ -54,7 +55,9 @@ pub struct Struct {
 	/// Bytes of candidate file text served from the contribution cache.
 	pub Bytes_Cached:u64,
 
-	/// New cache records written in this run.
+	/// New contribution and symbol cache records written in this run; per-file
+	/// index records are counted by `Index_Updates` and the manifest by
+	/// `Manifest_Writes`.
 	pub Cache_Writes:usize,
 
 	/// Cache open, writer-fallback, read, write or prune failures observed
@@ -63,6 +66,39 @@ pub struct Struct {
 
 	/// Records removed by the bounded prune after the scan.
 	pub Pruned:usize,
+
+	/// Unreferenced current-generation cache records removed by the scan's
+	/// garbage collection (after index/manifest updates and before the bounded
+	/// prune); stale-generation and budget eviction stay counted by `Pruned`.
+	#[serde(default)]
+	pub Garbage_Collected:usize,
+
+	/// Files whose matching per-file index entry let the scan reuse cached
+	/// records without reading, hashing or parsing the file text.
+	#[serde(default)]
+	pub Index_Hits:usize,
+
+	/// Files whose text was read and hashed because the per-file index entry
+	/// was missing, corrupt or its size/modification time no longer matched.
+	#[serde(default)]
+	pub Index_Misses:usize,
+
+	/// Per-file index records created or updated in this run.
+	#[serde(default)]
+	pub Index_Updates:usize,
+
+	/// Indexed-path manifest records written in this run (`0` or `1`).
+	#[serde(default)]
+	pub Manifest_Writes:usize,
+
+	/// Index entries removed because their path left the walk.
+	#[serde(default)]
+	pub Removed:usize,
+
+	/// Removed index entries whose content hash reappeared at a new path
+	/// (renames detected by content hash).
+	#[serde(default)]
+	pub Renamed:usize,
 
 	/// Whether the contribution cache was enabled for this scan.
 	pub Cache_Enabled:bool,
@@ -89,7 +125,6 @@ pub struct Struct {
 }
 
 impl Struct {
-
 	/// One tab-free `key=value` line describing the scan.
 	pub fn Line(&self) -> String {
 		format!(
@@ -97,44 +132,35 @@ impl Struct {
 			 symbols_cached={} symbols_parsed={} bytes_read={} bytes_cached={} \
 			 cache_writes={} cache_errors={} pruned={} cache={} \
 			 cache_read_only={} threads={} \
-			 read_ms={} symbols_ms={} collect_ms={} merge_ms={}",
+			 read_ms={} symbols_ms={} collect_ms={} merge_ms={} \
+			 index_hits={} index_misses={} index_updates={} \
+			 manifest_writes={} removed={} renamed={} garbage_collected={}",
 			self.Files,
-
 			self.Scanned,
-
 			self.Skipped,
-
 			self.Cached,
-
 			self.Parsed,
-
 			self.Symbols_Cached,
-
 			self.Symbols_Parsed,
-
 			self.Bytes_Read,
-
 			self.Bytes_Cached,
-
 			self.Cache_Writes,
-
 			self.Cache_Errors,
-
 			self.Pruned,
-
 			if self.Cache_Enabled { "on" } else { "off" },
-
 			if self.Cache_Read_Only { "on" } else { "off" },
-
 			self.Threads,
-
 			self.Read_Ms,
-
 			self.Symbols_Ms,
-
 			self.Collect_Ms,
-
 			self.Merge_Ms,
+			self.Index_Hits,
+			self.Index_Misses,
+			self.Index_Updates,
+			self.Manifest_Writes,
+			self.Removed,
+			self.Renamed,
+			self.Garbage_Collected,
 		)
 	}
 }

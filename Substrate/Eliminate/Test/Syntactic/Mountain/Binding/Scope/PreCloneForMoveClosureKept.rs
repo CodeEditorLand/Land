@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_unchanged(
 		r#"async fn f(AppHandle: AppHandle) {
             let Handle = AppHandle.clone();

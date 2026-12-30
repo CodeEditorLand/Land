@@ -2,10 +2,8 @@
 
 #[test]
 fn Fn() {
-
 	let mut Active = Activation::Struct::New(
 		Cue::Struct::New("build.cell", Machine::Enum::Build),
-
 		Guard::Struct::New("allowed", true),
 	);
 
@@ -19,7 +17,6 @@ fn Fn() {
 
 	assert_eq!(
 		Activation::Struct::Parse(&Active.Text()).unwrap().Text(),
-
 		Active.Text()
 	);
 
@@ -29,7 +26,6 @@ fn Fn() {
 
 	assert_eq!(
 		Invocation::Struct::Parse(&Attempt.Text()).unwrap().Text(),
-
 		Attempt.Text()
 	);
 
@@ -42,7 +38,6 @@ fn Fn() {
 
 	assert_eq!(
 		Receipt::Struct::Parse(&Receipt.Text()).unwrap().Text(),
-
 		Receipt.Text()
 	);
 }

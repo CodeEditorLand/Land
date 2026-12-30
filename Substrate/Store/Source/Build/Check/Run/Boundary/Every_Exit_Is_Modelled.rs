@@ -16,35 +16,25 @@
 //! - Line scan, not a parse; the patterns are the fixed list in this file.
 
 /// The fixed exit-shaped call patterns this line scan recognises.
-const Patterns: [&str; 9] = [
+const Patterns:[&str; 9] = [
 	"process::exit(",
-
 	"process.exit(",
-
 	"ApplicationHandle.exit(",
-
 	"app_handle.exit(",
-
 	"app_handle_clone.exit(",
-
 	"ExitRequested",
-
 	"start_kill(",
-
 	"expect(\"FATAL",
-
 	"Shutdown::Exit::Fn(",
 ];
 
 /// Whether one source line carries an exit-shaped call pattern.
 pub fn Is_Exit_Shaped(Line:&str) -> bool {
-
 	Patterns.iter().any(|Each| Line.contains(Each))
 }
 
 /// Every exit-shaped call resolves to a Terminal row.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	let Terminals = S!(crate::Lifecycle::Terminal::Read(Store) |> Default);
@@ -52,9 +42,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	if let Some(Root) = S!(Parented(Store)) {
 		for Element in [
 			"Element/Mountain/Configuration/Source",
-
 			"Element/Cocoon/Source",
-
 			"Element/SideCar/Configuration/Source",
 		] {
 			let Files =
@@ -93,15 +81,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 							let At = format!("{}:{}", Relative, Index + 1);
 
 							if !Terminals.iter().any(|Each| Each.Trigger == At)
-
 							{
 								Found.push(One(
 									"Every_Exit_Is_Modelled",
-
 									&At,
-
 									"Error",
-
 									"exit boundary is not modelled: add a \
 									 Terminal row with this trigger",
 								));

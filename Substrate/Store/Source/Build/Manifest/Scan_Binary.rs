@@ -1,20 +1,17 @@
 //! # LibraryStore::Build::Manifest::Scan_Binary
 
-/// Measure a binary against forbidden tokens (plain Rust byte scan, no tool).
+/// Measure a binary against forbidden tokens (plain Rust byte scan streamed in
+/// bounded chunks, no tool).
 pub fn Fn(File:&Path, Forbidden:&[String]) -> Result<Vec<String>, String> {
+	let Needles:Vec<&str> = Forbidden.iter().map(String::as_str).collect();
 
-	let Bytes = S!(Context(std::fs::read(File), File.display()))?;
+	let (_, Found) =
+		S!(Context(Scan_Token::Fn(File, &Needles), File.display()))?;
 
 	let mut Hits:Vec<String> = Vec::new();
 
-	for Token in Forbidden {
-		if Token.is_empty() {
-			continue;
-		}
-
-		let Needle = Token.as_bytes();
-
-		if Bytes.windows(Needle.len()).any(|Each| Each == Needle) {
+	for (Token, Present) in Forbidden.iter().zip(Found) {
+		if !Token.is_empty() && Present {
 			Hits.push(Token.clone());
 		}
 	}

@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Valid = Row::Type {
 		Kind:Kind::Enum::MainThreadProtocol,
 
@@ -14,17 +13,14 @@ fn Fn() {
 
 				Value:Value::Enum::Text(String::from("CocoonToMain")),
 			},
-
 			Column::Type {
 				Name:String::from("ParameterShape"),
 
 				Value:Value::Enum::TextList(vec![
 					String::from("id"),
-
 					String::from("payload"),
 				]),
 			},
-
 			Column::Type {
 				Name:String::from("Event"),
 
@@ -43,12 +39,26 @@ fn Fn() {
 
 	assert_eq!(Codec::Decode(&Encoded).expect("decodes"), Valid);
 
+	let View = Codec::Decode_View(&Encoded).expect("decodes borrowed view");
+
+	assert_eq!(View.Kind, Valid.Kind);
+
+	assert_eq!(View.Key, Valid.Key.as_str());
+
+	assert_eq!(View.Values.len(), Valid.Values.len());
+
+	assert_eq!(View.Provenance, Valid.Provenance.as_str());
+
+	assert_eq!(View.Source_Digest, Valid.Source_Digest.as_str());
+
 	// Bad magic.
 	let mut Wrong_Magic = Encoded.clone();
 
 	Wrong_Magic[3] = b'X';
 
 	assert!(Codec::Decode(&Wrong_Magic).is_err());
+
+	assert!(Codec::Decode_View(&Wrong_Magic).is_err());
 
 	// Truncation.
 	assert!(Codec::Decode(&Encoded[..Encoded.len() - 1]).is_err());
@@ -170,11 +180,8 @@ fn Fn() {
 		{
 			let Metadata:redb::TableDefinition<
 				'static,
-
 				&'static str,
-
 				&'static [u8],
-
 			> = redb::TableDefinition::new("Metadata");
 
 			let mut Table = Write.open_table(Metadata).expect("opens");

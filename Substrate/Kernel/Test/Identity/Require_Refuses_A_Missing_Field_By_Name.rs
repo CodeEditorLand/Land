@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Fault =
 		Identity::Require::Fn("row", &[("A", "1"), ("B", "")]).unwrap_err();
 

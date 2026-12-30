@@ -11,7 +11,6 @@
 
 /// The nearest ancestor directory with a `Cargo.toml`.
 pub(super) fn Fn(File:&Path) -> PathBuf {
-
 	let mut Current = File.parent();
 
 	while let Some(Directory) = Current {

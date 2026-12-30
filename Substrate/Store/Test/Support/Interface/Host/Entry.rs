@@ -14,7 +14,6 @@ pub fn Fn(
 
 	Mode:&str,
 ) -> LibraryStore::Interface::Host::Declaration::Entry::Type {
-
 	LibraryStore::Interface::Host::Declaration::Entry::Type {
 		From:String::from(From),
 

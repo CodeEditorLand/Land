@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Levels = Level::All();
 
 	assert_eq!(Levels.len(), 5);

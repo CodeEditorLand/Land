@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("freeze-run");
 
 	let mut Row = LibraryStore::Build::Freeze::Type {
@@ -42,7 +41,6 @@ fn Fn() {
 
 	assert!(
 		Locks.iter().any(|Each| Each.Variant == "macos-arm64-desktop"),
-
 		"the variant lock was sealed: {Locks:?}"
 	);
 

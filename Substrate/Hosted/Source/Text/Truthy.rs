@@ -12,10 +12,8 @@
 
 /// Whether a switch token names an enabled state.
 pub fn Fn(Value:&str) -> bool {
-
 	matches!(
 		Value.trim().to_ascii_lowercase().as_str(),
-
 		"1" | "true" | "yes" | "on" | "enabled"
 	)
 }

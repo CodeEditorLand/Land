@@ -13,7 +13,6 @@ pub mod New;
 
 /// A producer that publishes the fixture tree as `Rest/Tree`, counting calls.
 pub struct Struct {
-
 	pub Tree:String,
 
 	pub Calls:Cell<usize>,

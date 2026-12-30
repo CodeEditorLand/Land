@@ -2,7 +2,6 @@
 
 /// The six face root cells (level 0): the roots of the address hierarchy.
 pub(super) fn Fn() -> Vec<Type> {
-
 	let mut Out:Vec<Type> = Vec::new();
 
 	for Face in 0..6u64 {

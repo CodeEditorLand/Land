@@ -71,16 +71,13 @@ pub fn Fn(
 
 	Spec:&[Registry_Spec],
 ) -> Result<usize, String> {
-
-	Directives.Watch(&Knowledge.to_string_lossy());
+	Directives.Watch_Existing(&Knowledge.to_string_lossy());
 
 	let mut Last_Templates:Vec<(String, String)> = Vec::new();
 
 	match Kernel::Fix::Run::Fn(
 		None::<Vec<(String, String)>>,
-
 		8,
-
 		|_Previous, _Pass| {
 			let mut Expanded:Vec<(String, String)> = Vec::new();
 
@@ -135,7 +132,6 @@ pub fn Fn(
 		Err(Kernel::Fix::Error::Enum::Step(Why)) => Err(Why),
 
 		Err(Kernel::Fix::Error::Enum::Oscillates { .. })
-
 		| Err(Kernel::Fix::Error::Enum::Unsettled { .. }) => {
 			Err("generated registries did not settle in 8 passes".to_string())
 		},
@@ -149,7 +145,6 @@ fn Paths_Of(
 
 	Dir:Option<&Path>,
 ) -> Result<Vec<PathBuf>, String> {
-
 	Templates.iter().map(|(File, _)| Path_Of(File, Dir)).collect()
 }
 
@@ -157,7 +152,6 @@ fn Paths_Of(
 /// `Dir` when given, else under `OUT_DIR`; a missing `OUT_DIR` keeps the
 /// `"OUT_DIR is not set"` refusal.
 fn Path_Of(File:&str, Dir:Option<&Path>) -> Result<PathBuf, String> {
-
 	match Dir {
 		Some(Dir) => Ok(Dir.join(File)),
 
@@ -178,7 +172,6 @@ fn Jobs_Of<'a>(
 
 	Templates:&'a [(String, String)],
 ) -> Vec<(&'a Path, &'a str, &'a str)> {
-
 	Paths
 		.iter()
 		.zip(Templates.iter())
@@ -193,7 +186,6 @@ fn Write_All(
 
 	Dir:Option<&Path>,
 ) -> Result<Vec<bool>, String> {
-
 	let Paths = Paths_Of(Templates, Dir)?;
 
 	Eliminate::Stage::Emit::Batch::Fn(&Jobs_Of(&Paths, Templates))
@@ -209,7 +201,6 @@ fn Write_All_With(
 
 	Workers:usize,
 ) -> Result<Vec<bool>, String> {
-
 	let Paths = Paths_Of(Templates, Dir)?;
 
 	Eliminate::Stage::Emit::Batch::Fn_With(&Jobs_Of(&Paths, Templates), Workers)
@@ -224,14 +215,12 @@ fn Write_All_With(
 fn Target_Paths_Of(
 	Expanded:&[(String, String)],
 ) -> Result<Vec<PathBuf>, String> {
-
 	if Expanded.is_empty() {
 		return Ok(Vec::new());
 	}
 
 	Target_Paths_From(
 		Expanded,
-
 		Hosted::Environment::Typed::ReadOutDirectory().as_deref(),
 	)
 }
@@ -244,7 +233,6 @@ fn Target_Paths_From(
 
 	Out_Directory:Option<&str>,
 ) -> Result<Vec<PathBuf>, String> {
-
 	if Expanded.is_empty() {
 		return Ok(Vec::new());
 	}
@@ -262,7 +250,6 @@ fn Target_Paths_In(
 
 	Out_Directory:&Path,
 ) -> Vec<PathBuf> {
-
 	Expanded
 		.iter()
 		.map(|(File, _)| Out_Directory.join("Expanded").join(File))
@@ -272,7 +259,6 @@ fn Target_Paths_In(
 /// Write every expanded target into `OUT_DIR/Expanded` through the ordered
 /// emit batch; returns each file's `changed` flag in expanded input order.
 fn Write_Targets(Expanded:&[(String, String)]) -> Result<Vec<bool>, String> {
-
 	let Paths = Target_Paths_Of(Expanded)?;
 
 	Eliminate::Stage::Emit::Batch::Fn(&Jobs_Of(&Paths, Expanded))
@@ -288,7 +274,6 @@ fn Write_Targets_Under(
 
 	Workers:usize,
 ) -> Result<Vec<bool>, String> {
-
 	let Paths = Target_Paths_In(Expanded, Out_Directory);
 
 	Eliminate::Stage::Emit::Batch::Fn_With(&Jobs_Of(&Paths, Expanded), Workers)

@@ -9,11 +9,18 @@
 //! - The replacement MUST insert only rows whose stored bytes differ and remove
 //!   keys absent from the incoming rows; unchanged rows and unchanged metadata
 //!   stay untouched while the canonical row digest, metadata bytes and returned
-//!   row count remain identical to a full replace.
+//!   row count remain identical to a full replace. The changed-key pass is the
+//!   shared `Foundation::Family::Row_Diff::Apply` owner; the canonical digest
+//!   and key order come from `Row_Diff::Plan::New` over
+//!   `Hosted::Digest::Rows::Builder`.
 //! - A kind whose stored row digest already equals the incoming canonical row
 //!   digest MUST skip the row table entirely.
-//! - `Write` MUST encode rows before opening the transaction and MUST NOT hold
-//!   the write lock while encoding.
+//! - `Write` MUST encode rows, compute each kind's digest plan and seal its
+//!   metadata bytes before opening the transaction and MUST NOT hold the write
+//!   lock while encoding or hashing. The per-kind encode/validate/digest step
+//!   is pure and independent, so it runs concurrently on the shared rayon pool
+//!   in kind order; the first failure in kind order is reported and the single
+//!   redb write transaction remains the only writer.
 //! - Rows are stored as `Codec::Encode` bytes; no JSON value is written for row
 //!   data. The metadata rows follow the store's existing JSON metadata
 //!   convention (`Schema`, `Scope: "global"`, `Digest`, `DigestAlgorithm`,
@@ -30,7 +37,6 @@
 
 /// Publish rows for every kind present, replacing each kind's table.
 pub fn Fn(Store:&Path, Rows:&[Row::Type]) -> Result<usize, String> {
-
 	let mut By_Kind:BBTreeMap<Kind::Enum, Vec<&Row::Type>> = BBTreeMap::new();
 
 	for Row in Rows {
@@ -42,38 +48,101 @@ pub fn Fn(Store:&Path, Rows:&[Row::Type]) -> Result<usize, String> {
 	Write(Store, &By_Kind)
 }
 
+/// One kind's encoded rows, digest plan and sealed metadata bytes, computed
+/// before the write transaction opens.
+struct Kind_Write {
+	Encoded:Vec<(String, Vec<u8>)>,
+
+	Plan:Row_Diff::Plan,
+
+	Metadata_Bytes:Vec<u8>,
+
+	Digest_Bytes:Vec<u8>,
+}
+
 /// Replace the named kinds with the given rows in one transaction.
 pub(super) fn Write(
 	Store:&Path,
 
 	By_Kind:&BBTreeMap<Kind::Enum, Vec<&Row::Type>>,
 ) -> Result<usize, String> {
+	// Every kind's schema validation, duplicate-key refusal, codec encode,
+	// canonical digest plan and metadata bytes are pure and independent of the
+	// other kinds and of the store, so they run concurrently on rayon's
+	// work-stealing pool in kind order; the fold below keeps the lowest kind
+	// order error and the single write transaction stays serial.
+	let Entries:Vec<(&Kind::Enum, &Vec<&Row::Type>)> =
+		By_Kind.into_iter().collect();
 
-	let mut Encoded_By_Kind:BBTreeMap<Kind::Enum, Vec<(String, Vec<u8>)>> =
-		BBTreeMap::new();
+	let Done:Vec<Result<(Kind::Enum, Kind_Write), String>> = Entries
+		.par_iter()
+		.map(|Entry:&(&Kind::Enum, &Vec<&Row::Type>)| {
+			let (Kind, Rows) = *Entry;
 
-	for (Kind, Rows) in By_Kind {
-		let mut Seen:BBTreeSet<&str> = BBTreeSet::new();
+			let mut Seen:BBTreeSet<&str> = BBTreeSet::new();
 
-		let mut Encoded:Vec<(String, Vec<u8>)> = Vec::with_capacity(Rows.len());
+			let mut Encoded:Vec<(String, Vec<u8>)> = Vec::with_capacity(Rows.len());
 
-		for Row in Rows {
-			Schema::Validate::Fn(Row)?;
+			for Row in Rows {
+				Schema::Validate::Fn(Row)?;
 
-			if !Seen.insert(Row.Key.as_str()) {
-				return Err(format!(
-					"duplicate key `{}` in derived kind `{}`: a kind table holds one row per key",
+				if !Seen.insert(Row.Key.as_str()) {
+					return Err(format!(
+						"duplicate key `{}` in derived kind `{}`: a kind table holds one row per key",
 
-					Row.Key,
+						Row.Key,
 
-					Kind.Name()
-				));
+						Kind.Name()
+					));
+				}
+
+				Encoded.push((Row.Key.clone(), Codec::Encode(Row)?));
 			}
 
-			Encoded.push((Row.Key.clone(), Codec::Encode(Row)?));
-		}
+			// One key sort + canonical digest per kind, before the transaction
+			// opens.
+			let Plan = Row_Diff::Plan::New(&Encoded);
 
-		Encoded_By_Kind.insert(*Kind, Encoded);
+			let Row_Digest = Plan.Digest().to_string();
+
+			let mut Provenance:BBTreeSet<&str> = BBTreeSet::new();
+
+			for Row in Rows {
+				Provenance.insert(Row.Provenance.as_str());
+			}
+
+			let Metadata = serde_json::json!({
+				"Digest": Row_Digest,
+				"DigestAlgorithm": Digest::Algorithm,
+				"Provenance": Provenance.into_iter().collect::<Vec<_>>().join(","),
+				"Rows": Encoded.len(),
+				"Schema": Kind.Schema(),
+				"Scope": "global",
+			});
+
+			let Metadata_Bytes =
+				serde_json::to_vec(&Metadata).map_err(|Problem| {
+					format!("encode derived metadata `{}`: {Problem}", Kind.Name())
+				})?;
+
+			let Digest_Bytes =
+				serde_json::to_vec(&Row_Digest).map_err(|Problem| {
+					format!("encode derived digest `{}`: {Problem}", Kind.Name())
+				})?;
+
+			Ok((
+				*Kind,
+				Kind_Write { Encoded, Plan, Metadata_Bytes, Digest_Bytes },
+			))
+		})
+		.collect();
+
+	let mut Write_By_Kind:BBTreeMap<Kind::Enum, Kind_Write> = BBTreeMap::new();
+
+	for Each in Done {
+		let (Kind, Each) = Each?;
+
+		Write_By_Kind.insert(Kind, Each);
 	}
 
 	let DB = Tabular::Storage::Open::Access::Write::Fn(Store)?;
@@ -90,36 +159,7 @@ pub(super) fn Write(
 
 	let mut Total = 0usize;
 
-	for (Kind, Encoded) in &Encoded_By_Kind {
-		let Row_Digest = Digest::Rows(Encoded);
-
-		let mut Provenance:BBTreeSet<&str> = BBTreeSet::new();
-
-		for Row in By_Kind.get(Kind).map(|Each| Each.as_slice()).unwrap_or(&[])
-
-		{
-			Provenance.insert(Row.Provenance.as_str());
-		}
-
-		let Metadata = serde_json::json!({
-			"Digest": Row_Digest,
-			"DigestAlgorithm": Digest::Algorithm,
-			"Provenance": Provenance.into_iter().collect::<Vec<_>>().join(","),
-			"Rows": Encoded.len(),
-			"Schema": Kind.Schema(),
-			"Scope": "global",
-		});
-
-		let Metadata_Bytes =
-			serde_json::to_vec(&Metadata).map_err(|Problem| {
-				format!("encode derived metadata `{}`: {Problem}", Kind.Name())
-			})?;
-
-		let Digest_Bytes =
-			serde_json::to_vec(&Row_Digest).map_err(|Problem| {
-				format!("encode derived digest `{}`: {Problem}", Kind.Name())
-			})?;
-
+	for (Kind, Each) in &Write_By_Kind {
 		let Metadata_Key = format!("Metadata/derived/{}", Kind.Name());
 
 		let Digest_Key = format!("Metadata/derived/{}/digest", Kind.Name());
@@ -143,7 +183,7 @@ pub(super) fn Write(
 		};
 
 		let Rows_Current =
-			Stored_Digest.as_deref() == Some(Digest_Bytes.as_slice());
+			Stored_Digest.as_deref() == Some(Each.Digest_Bytes.as_slice());
 
 		if !Rows_Current {
 			let mut Table =
@@ -151,58 +191,16 @@ pub(super) fn Write(
 					format!("open derived table `{}`: {Problem}", Kind.Name())
 				})?;
 
-			let Incoming:BBTreeSet<&str> =
-				Encoded.iter().map(|(Key, _)| Key.as_str()).collect();
-
-			let Existing_Count = Table.len().map_err(|Problem| {
-				format!("count derived rows `{}`: {Problem}", Kind.Name())
-			})?;
-
-			let mut Missing = 0usize;
-
-			for (Key, Bytes) in Encoded {
-				let (Unchanged, Found) =
-					match Table.get(Key.as_str()).map_err(|Problem| {
-						format!("read derived row `{Key}`: {Problem}")
-					})? {
-						Some(Existing) => {
-							(Existing.value() == Bytes.as_slice(), true)
-						},
-
-						None => (false, false),
-					};
-
-				if !Unchanged {
-					Table.insert(Key.as_str(), Bytes.as_slice()).map_err(
-						|Problem| {
-							format!("write derived row `{Key}`: {Problem}")
-						},
-					)?;
-				}
-
-				if !Found {
-					Missing += 1;
-				}
-			}
-
-			// Every incoming key already existed and the counts agree, so the
-			// key sets are equal and no stale key can exist.
-			if Missing > 0 || Existing_Count as usize != Encoded.len() {
-				Table.retain(|Key, _| Incoming.contains(Key)).map_err(
-					|Problem| {
-						format!(
-							"remove stale derived rows `{}`: {Problem}",
-
-							Kind.Name()
-						)
-					},
-				)?;
-			}
+			Each.Plan.Apply(&mut Table, &Each.Encoded, false, None).map_err(
+				|Problem| {
+					format!("replace derived rows `{}`: {Problem}", Kind.Name())
+				},
+			)?;
 		}
 
-		if Stored_Metadata.as_deref() != Some(Metadata_Bytes.as_slice()) {
+		if Stored_Metadata.as_deref() != Some(Each.Metadata_Bytes.as_slice()) {
 			Metadata_Table
-				.insert(Metadata_Key.as_str(), Metadata_Bytes.as_slice())
+				.insert(Metadata_Key.as_str(), Each.Metadata_Bytes.as_slice())
 				.map_err(|Problem| {
 					format!("write `{Metadata_Key}`: {Problem}")
 				})?;
@@ -210,13 +208,13 @@ pub(super) fn Write(
 
 		if !Rows_Current {
 			Metadata_Table
-				.insert(Digest_Key.as_str(), Digest_Bytes.as_slice())
+				.insert(Digest_Key.as_str(), Each.Digest_Bytes.as_slice())
 				.map_err(|Problem| {
 					format!("write `{Digest_Key}`: {Problem}")
 				})?;
 		}
 
-		Total += Encoded.len();
+		Total += Each.Encoded.len();
 	}
 
 	drop(Metadata_Table);
@@ -231,7 +229,8 @@ pub(super) fn Write(
 use std::path::Path;
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
+use rayon::prelude::*;
 use redb::{ReadableTable, ReadableTableMetadata};
 
 use super::{Codec, Digest, Kind, Row, Schema};
+use crate::Foundation::Family::Row_Diff;

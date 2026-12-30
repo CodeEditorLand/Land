@@ -1,7 +1,6 @@
 //! # Build::Build::Merge: Build::Merge
 
 impl Build {
-
 	/// Merge another record into this one, preserving this record's order.
 	pub fn Merge(&mut self, Other:&Build) -> &mut Self {
 		for Path in &Other.Rerun {

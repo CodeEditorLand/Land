@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - Declares `Dir` (a fresh directory), `File` (a fresh file path) and `Clean`
-//!   (best-effort removal).
+//! - Declares `Dir` (a fresh directory), `File` (a fresh file path), `Clean`
+//!   (best-effort removal), `Write` (create parents, write one file, return its
+//!   path) and `Temp` (a scratch directory guard removed on drop).
 //!
 //! ## Limits
 //!
@@ -15,3 +16,7 @@ pub mod Clean;
 pub mod Dir;
 
 pub mod File;
+
+pub mod Temp;
+
+pub mod Write;

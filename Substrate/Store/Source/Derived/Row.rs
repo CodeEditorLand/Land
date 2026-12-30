@@ -16,7 +16,6 @@
 /// One derived-knowledge row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Type {
-
 	/// The derivation kind that owns the row.
 	pub Kind:Kind::Enum,
 
@@ -35,13 +34,11 @@ pub struct Type {
 }
 
 impl Type {
-
 	/// Validate identity, provenance, digest shape and unique column names.
 	pub fn Validate(&self) -> Result<(), String> {
 		if self.Key.is_empty() {
 			return Err(format!(
 				"a derived `{}` row needs a key",
-
 				self.Kind.Name()
 			));
 		}
@@ -49,42 +46,37 @@ impl Type {
 		if self.Provenance.is_empty() {
 			return Err(format!(
 				"derived row `{}` needs a provenance",
-
 				self.Key
 			));
 		}
 
 		if !self.Source_Digest.is_empty()
-
 			&& (self.Source_Digest.len() != 64
 				|| !self
 					.Source_Digest
 					.bytes()
 					.all(|Each| Each.is_ascii_hexdigit()))
-
 		{
 			return Err(format!(
 				"derived row `{}` source digest must be 64 hex characters or empty",
-
 				self.Key
 			));
 		}
 
-		let mut Seen:BBTreeSet<&str> = BBTreeSet::new();
-
-		for Each in &self.Values {
+		for (Index, Each) in self.Values.iter().enumerate() {
 			if Each.Name.is_empty() {
 				return Err(format!(
 					"derived row `{}` has an unnamed column",
-
 					self.Key
 				));
 			}
 
-			if !Seen.insert(Each.Name.as_str()) {
+			if self.Values[..Index]
+				.iter()
+				.any(|Previous| Previous.Name == Each.Name)
+			{
 				return Err(format!(
 					"derived row `{}` repeats column `{}`",
-
 					self.Key, Each.Name
 				));
 			}
@@ -93,7 +85,5 @@ impl Type {
 		Ok(())
 	}
 }
-
-use bbtree::unsync::BBTreeSet;
 
 use super::{Column, Kind};

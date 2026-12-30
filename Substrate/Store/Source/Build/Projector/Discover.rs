@@ -3,7 +3,6 @@
 /// Discover the Elements from Cargo's own workspace manifest: the members of
 /// `<Root>/Cargo.toml` whose crate directory holds a projector-owned `Model/`.
 pub(super) fn Fn(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
-
 	let Manifest = Root.join("Cargo.toml");
 
 	let Text =
@@ -17,7 +16,6 @@ pub(super) fn Fn(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 			.get("workspace")
 			.and_then(|Each| Each.get("members"))
 			.and_then(|Each| Each.as_array()),
-
 		format!("{}: no [workspace] members", Manifest.display())
 	))?;
 
@@ -51,7 +49,6 @@ pub(super) fn Fn(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 					let Path = Each.path();
 
 					S!(Extension(Path)) != Some("md")
-
 						|| Recipe_Of(&S!(Path.file_stem()
 								|> Map(|Each| S!(Each.to_str() |> Default))
 								|> Default))
@@ -67,7 +64,6 @@ pub(super) fn Fn(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 				} else {
 					S!(Or(Trimmed.rsplit('/').next(), Trimmed)).to_string()
 				},
-
 				At,
 			));
 		}

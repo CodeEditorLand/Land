@@ -5,17 +5,15 @@
 pub fn Fn(
 	Directives:&mut Build,
 ) -> Result<(BBTreeMap<String, String>, BBTreeSet<String>), String> {
-
 	let Some(Root) = Land_Root() else {
 		return Ok((
 			Hosted::Environment::Read::Vars().into_iter().collect(),
-
 			BBTreeSet::new(),
 		));
 	};
 
 	let mut Watched = |At:&Path| {
-		Directives.Watch(&At.display().to_string());
+		Directives.Watch_Existing(&At.display().to_string());
 	};
 
 	let (Resolved, Discovered) =
@@ -38,7 +36,7 @@ pub fn Fn(
 	Overlays.sort_by(|A, B| A.0.cmp(&B.0));
 
 	for (_, At) in Overlays {
-		Directives.Watch(&At.display().to_string());
+		Directives.Watch_Existing(&At.display().to_string());
 	}
 
 	Ok((Resolved, Discovered))
@@ -47,7 +45,6 @@ pub fn Fn(
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::{

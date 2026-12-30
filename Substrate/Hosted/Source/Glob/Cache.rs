@@ -6,7 +6,7 @@
 //!   (`256`).
 //! - `Fn(<Pattern>, <Escaped>) -> Arc<Compile::Pattern>` returns the cached
 //!   compiled pattern, compiling on a miss and evicting the least recently used
-//!   entry when the cache is full.
+//!   entry when the cache is full through `Hosted::Cache::Bounded`.
 //! - `Len::Fn() -> usize` reports the current entry count (`<= Capacity`);
 //!   `Clear::Fn()` empties the cache.
 //! - `MUST` recover a poisoned cache lock instead of panicking, and never hold
@@ -18,12 +18,10 @@
 //!   the entry count is bounded, not the total pattern byte length. Callers
 //!   matching very large generated patterns should compile once themselves.
 
-use std::{
-	collections::{HashMap, VecDeque},
-	sync::{Arc, LazyLock, Mutex},
-};
+use std::sync::{Arc, LazyLock, Mutex};
 
 use super::Compile;
+use crate::Cache::Bounded;
 
 /// Maximum number of compiled patterns kept in the shared cache.
 pub const Capacity:usize = 256;
@@ -31,38 +29,19 @@ pub const Capacity:usize = 256;
 /// Cache key: escape mode plus the raw pattern text.
 type Key = (bool, String);
 
-/// Bounded least-recently-used cache state.
-struct State {
-
-	Entries:HashMap<Key, Arc<Compile::Pattern>>,
-
-	Order:VecDeque<Key>,
-}
-
 /// Process-wide cache state.
-static Shared:LazyLock<Mutex<State>> = LazyLock::new(|| {
-	Mutex::new(State { Entries:HashMap::new(), Order:VecDeque::new() })
-});
+static Shared:LazyLock<Mutex<Bounded::Struct<Key, Arc<Compile::Pattern>>>> =
+	LazyLock::new(|| Mutex::new(Bounded::Struct::New(Capacity)));
 
 /// Returns the cached compiled pattern, compiling it on a miss.
 pub fn Fn(Pattern:&str, Escaped:bool) -> Arc<Compile::Pattern> {
-
 	let Key = (Escaped, Pattern.to_string());
 
 	{
 		let mut State =
 			Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn);
 
-		if let Some(Existing) = State.Entries.get(&Key).cloned() {
-			if let Some(Position) =
-				State.Order.iter().position(|Each| Each == &Key)
-
-			{
-				if let Some(Touched) = State.Order.remove(Position) {
-					State.Order.push_back(Touched);
-				}
-			}
-
+		if let Some(Existing) = State.Get(&Key) {
 			return Existing;
 		}
 	}
@@ -73,39 +52,21 @@ pub fn Fn(Pattern:&str, Escaped:bool) -> Arc<Compile::Pattern> {
 
 	let mut State = Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn);
 
-	if let Some(Existing) = State.Entries.get(&Key).cloned() {
+	if let Some(Existing) = State.Get(&Key) {
 		return Existing;
 	}
 
-	while State.Entries.len() >= Capacity {
-		match State.Order.pop_front() {
-			Some(Oldest) => {
-				State.Entries.remove(&Oldest);
-			},
-
-			None => break,
-		}
-	}
-
-	State.Entries.insert(Key.clone(), Arc::clone(&Compiled));
-
-	State.Order.push_back(Key);
+	State.Put(Key, Arc::clone(&Compiled));
 
 	Compiled
 }
 
 /// Number of compiled patterns currently cached.
 pub fn Len() -> usize {
-
-	Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn).Entries.len()
+	Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn).Len()
 }
 
 /// Empties the shared cache.
 pub fn Clear() {
-
-	let mut State = Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn);
-
-	State.Entries.clear();
-
-	State.Order.clear();
+	Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn).Clear();
 }

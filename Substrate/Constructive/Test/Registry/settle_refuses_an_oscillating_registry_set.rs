@@ -2,23 +2,18 @@
 
 #[test]
 fn Fn() {
-
 	let mut Directives = Compositional::Build::Build::Struct::New();
 
 	let Fault = Constructive::Registry::Fixpoint::Settle::Fn(
 		&mut Directives,
-
 		std::path::Path::new("missing.redb"),
-
 		None,
-
 		&[("Flip.rs", Alternating_Render, Good_Template)],
 	)
 	.expect_err("an oscillating set refuses");
 
 	assert!(
 		Fault.contains("did not settle in 8 passes"),
-
 		"the refusal names the settlement bound: {Fault}"
 	);
 }

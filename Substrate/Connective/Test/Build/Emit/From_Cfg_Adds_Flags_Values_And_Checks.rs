@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Set = Cfg::New();
 
 	Set.Flag("feature_b");
@@ -17,12 +16,9 @@ fn Fn() {
 
 	assert_eq!(
 		Record.Cfg,
-
 		vec![
 			(String::from("feature_a"), None),
-
 			(String::from("feature_b"), None),
-
 			(String::from("mode"), Some(String::from("fast"))),
 		]
 	);
@@ -31,18 +27,12 @@ fn Fn() {
 
 	assert_eq!(
 		Record.Lines(),
-
 		vec![
 			String::from("cargo:rustc-cfg=feature_a"),
-
 			String::from("cargo:rustc-cfg=feature_b"),
-
 			String::from("cargo:rustc-cfg=mode=\"fast\""),
-
 			String::from("cargo:rustc-check-cfg=cfg(feature_a)"),
-
 			String::from("cargo:rustc-check-cfg=cfg(feature_b)"),
-
 			String::from("cargo:rustc-check-cfg=cfg(mode)"),
 		]
 	);

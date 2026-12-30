@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("families");
 
 	let Store = Fixture.Store();
@@ -29,11 +28,8 @@ fn Fn() {
 
 		assert!(
 			One.Check.ends_with("_Consistent"),
-
 			"{} check `{}`",
-
 			One.Name,
-
 			One.Check
 		);
 

@@ -2,23 +2,23 @@
 
 #[test]
 fn Fn() {
-
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
 	let Build = B!(std::fs::read_to_string(Root.join(
 		"Element/Rest/Configuration/Build.rs"
 	)) |> Default);
 
-	// The build script is a `Compositional::Build` shim: the directive is
-	// declared with `Directives.Watch(..)` (rendered as
-	// `cargo:rerun-if-changed=` by `Compositional::Build::Lines`), not
-	// spelled as a raw `cargo:` line in the file.
+	// The build script is a `Compositional::Build` shim: the store watch is
+	// declared with `Directives.Watch_Existing(..)` (rendered as
+	// `cargo:rerun-if-changed=` by `Compositional::Build::Lines`), so an
+	// absent store is never watched as a missing path, and the directive is
+	// not spelled as a raw `cargo:` line in the file.
 	assert!(
 		Build.contains("Knowledge.redb")
-			&& (Build.contains("Watch(") || Build.contains("rerun-if-changed")),
-
-		"Rest/Build.rs must declare a rerun-if-changed watch on \
-		 Knowledge.redb (Directives.Watch or cargo:rerun-if-changed)"
+			&& Build.contains("Watch_Existing("),
+		"Rest/Build.rs must watch Knowledge.redb through \
+		 Directives.Watch_Existing (existing paths only; a missing path reruns \
+		 every build)"
 	);
 }
 

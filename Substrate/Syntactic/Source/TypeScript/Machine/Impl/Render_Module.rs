@@ -1,7 +1,6 @@
 //! # Syntactic::TypeScript::Machine::Impl::Render_Module: render a module without the tsrs gate
 
 impl super::super::super::Struct {
-
 	/// Render one whole module from typed declarations and authored text
 	/// sections without the tsrs gate; the caller's write stage validates the
 	/// emitted text at its real path.
@@ -18,9 +17,7 @@ impl super::super::super::Struct {
 
 		let Parsed = crate::TypeScript::Parse::Fn::Fn(
 			&Allocator,
-
 			&Source,
-
 			SourceType::ts(),
 		);
 
@@ -50,7 +47,6 @@ impl super::super::super::Struct {
 				},
 
 				Model::Module::Section::Enum::Text(_)
-
 				| Model::Module::Section::Enum::Import(_) => {},
 			}
 		}
@@ -64,7 +60,6 @@ impl super::super::super::Struct {
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_span::SourceType;
 
 use crate::TypeScript::{

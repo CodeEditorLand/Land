@@ -8,7 +8,6 @@ pub fn Fn(
 
 	Rows:&[crate::Flow::Rail::Touch],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -24,13 +23,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Touches",
-
 		Revision,
-
 		&["Rail", "By", "Event", "State", "Seq"],
-
 		&Table,
 	)
 }

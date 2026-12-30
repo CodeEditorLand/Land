@@ -19,7 +19,6 @@ use std::time::Duration;
 /// Bounds and deadline of one job broker.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Options {
-
 	/// Bounded command mailbox of the session actor (clamped `1..=4096`).
 	pub capacity:usize,
 
@@ -43,7 +42,6 @@ pub struct Options {
 }
 
 impl Default for Options {
-
 	fn default() -> Self {
 		Self {
 			capacity:64,
@@ -62,7 +60,6 @@ impl Default for Options {
 }
 
 impl Options {
-
 	/// Clamp every bound into its documented range.
 	pub fn normalized(mut self) -> Self {
 		self.capacity = self.capacity.clamp(1, 4096);

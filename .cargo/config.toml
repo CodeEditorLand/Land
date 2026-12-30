@@ -1,21 +1,25 @@
 # Land build configuration - the workspace root.
 #
-# Only `<LandRoot>/.cargo/config.toml` carries this shared block. An Element's
-# `.cargo/config.toml` carries only its own `[profile.dev.package.<hot>]`
-# tables: Cargo merges configs from the working directory upward and
-# concatenates arrays, so repeating `[target.*] rustflags` or `rustdocflags`
-# in an Element would double every flag and change that build's cache key.
-# Keeping the shared block here also gives the whole workspace one
-# `target-dir` (Land/Target); a lane that needs isolation sets
-# `CARGO_TARGET_DIR` in its own shell instead.
+# Only `<LandRoot>/.cargo/config.toml` carries the workspace Cargo config; no
+# Element owns a `.cargo/config.toml`. Cargo merges configs from the working
+# directory upward and concatenates arrays, so repeating `[target.*]
+# rustflags` or `rustdocflags` in an Element would double every flag and
+# change that build's cache key.
+#
+# One target directory and one dev profile for the whole workspace: the
+# `[profile.dev.package.*]` tables below live here alone. A per-Element
+# `[profile.dev.package.<hot>]` table changed the opt-level of the same shared
+# crate depending on which directory cargo ran from, so the shared `Target`
+# held a second copy of every affected crate and switching between the root
+# and an Element recompiled it again. The hot set is the union of the former
+# per-Element tables, so every cargo invocation from any directory resolves
+# the same unit fingerprints.
 #
 # Do not set `rustc-wrapper` here: sccache's server can wedge and leave cargo
 # at 0% CPU with sleeping wrappers.
 #
 # Profile settings live in the workspace manifest (`Cargo.toml`) only; this
-# file keeps the per-package dev wildcard that Element hot-crate tables merge
-# against.
-
+# file keeps the per-package dev wildcard and the workspace hot-crate tables.
 include = [
 	{ path = "../.config/land/generated/aliases.toml", optional = true },
 ]
@@ -25,14 +29,14 @@ target-dir = "Target"
 rustdocflags = ["-Zunstable-options", "--enable-index-page"]
 # One bounded Cargo job for the single build child; a lane with headroom
 # overrides it per shell with CARGO_BUILD_JOBS / --jobs.
-jobs = 1
+jobs = 8
 
 [env]
 # Common / Mountain: pin the macOS deployment target for C dependencies.
 MACOSX_DEPLOYMENT_TARGET = { value = "10.13", force = true }
 # Bounded worker default for the Maintain and Rest rayon/tokio pools; the
 # shell overrides it when a lane has more headroom.
-MAINTAIN_WORKERS = "2"
+MAINTAIN_WORKERS = "6"
 # Mountain: Miri needs OS-call isolation disabled so Tauri's
 # `_NSGetExecutablePath` / `std::env::current_exe()` calls succeed.
 MIRIFLAGS = { value = "-Zmiri-disable-isolation", force = false }
@@ -63,6 +67,253 @@ rustdoc-scrape-examples = true
 [profile.dev.package."*"]
 opt-level = 0
 incremental = false
+
+# Workspace hot dev crates: built at -O3 in dev; every other dependency stays
+# at the `[profile.dev.package."*"]` opt-level = 0 above. One sorted table set
+# for the whole workspace: the union of every Element's former hot set.
+
+[profile.dev.package.arboard]
+opt-level = 3
+
+[profile.dev.package.base64]
+opt-level = 3
+
+[profile.dev.package.bytes]
+opt-level = 3
+
+[profile.dev.package.chrono]
+opt-level = 3
+
+[profile.dev.package.crc32fast]
+opt-level = 3
+
+[profile.dev.package.crossbeam-deque]
+opt-level = 3
+
+[profile.dev.package.crossbeam-queue]
+opt-level = 3
+
+[profile.dev.package.dunce]
+opt-level = 3
+
+[profile.dev.package.flate2]
+opt-level = 3
+
+[profile.dev.package.futures]
+opt-level = 3
+
+[profile.dev.package.futures-util]
+opt-level = 3
+
+[profile.dev.package.git2]
+opt-level = 3
+
+[profile.dev.package.globset]
+opt-level = 3
+
+[profile.dev.package.grep-matcher]
+opt-level = 3
+
+[profile.dev.package.grep-regex]
+opt-level = 3
+
+[profile.dev.package.grep-searcher]
+opt-level = 3
+
+[profile.dev.package.h2]
+opt-level = 3
+
+[profile.dev.package.hex]
+opt-level = 3
+
+[profile.dev.package.hickory-proto]
+opt-level = 3
+
+[profile.dev.package.hickory-resolver]
+opt-level = 3
+
+[profile.dev.package.hickory-server]
+opt-level = 3
+
+[profile.dev.package.hostname]
+opt-level = 3
+
+[profile.dev.package.http]
+opt-level = 3
+
+[profile.dev.package.hyper]
+opt-level = 3
+
+[profile.dev.package.ignore]
+opt-level = 3
+
+[profile.dev.package.lazy_static]
+opt-level = 3
+
+[profile.dev.package.lightningcss]
+opt-level = 3
+
+[profile.dev.package.memmap2]
+opt-level = 3
+
+[profile.dev.package.mimalloc]
+opt-level = 3
+
+[profile.dev.package.moka]
+opt-level = 3
+
+[profile.dev.package.notify]
+opt-level = 3
+
+[profile.dev.package.once_cell]
+opt-level = 3
+
+[profile.dev.package.open]
+opt-level = 3
+
+[profile.dev.package.oxc_allocator]
+opt-level = 3
+
+[profile.dev.package.oxc_ast]
+opt-level = 3
+
+[profile.dev.package.oxc_ast_visit]
+opt-level = 3
+
+[profile.dev.package.oxc_codegen]
+opt-level = 3
+
+[profile.dev.package.oxc_parser]
+opt-level = 3
+
+[profile.dev.package.oxc_semantic]
+opt-level = 3
+
+[profile.dev.package.oxc_span]
+opt-level = 3
+
+[profile.dev.package.oxc_syntax]
+opt-level = 3
+
+[profile.dev.package.oxc_transformer]
+opt-level = 3
+
+[profile.dev.package.parking_lot]
+opt-level = 3
+
+[profile.dev.package.portable-pty]
+opt-level = 3
+
+[profile.dev.package.prettyplease]
+opt-level = 3
+
+[profile.dev.package.proc-macro2]
+opt-level = 3
+
+[profile.dev.package.prost]
+opt-level = 3
+
+[profile.dev.package.quote]
+opt-level = 3
+
+[profile.dev.package.rand]
+opt-level = 3
+
+[profile.dev.package.rayon]
+opt-level = 3
+
+[profile.dev.package.redb]
+opt-level = 3
+
+[profile.dev.package.regex]
+opt-level = 3
+
+[profile.dev.package.reqwest]
+opt-level = 3
+
+[profile.dev.package.ring]
+opt-level = 3
+
+[profile.dev.package.rustls]
+opt-level = 3
+
+[profile.dev.package.salsa]
+opt-level = 3
+
+[profile.dev.package.serde]
+opt-level = 3
+
+[profile.dev.package.serde_json]
+opt-level = 3
+
+[profile.dev.package.sha2]
+opt-level = 3
+
+[profile.dev.package.syn]
+opt-level = 3
+
+[profile.dev.package.sysinfo]
+opt-level = 3
+
+[profile.dev.package.tar]
+opt-level = 3
+
+[profile.dev.package.tauri]
+opt-level = 3
+
+[profile.dev.package.tokio]
+opt-level = 3
+
+[profile.dev.package.tokio-rustls]
+opt-level = 3
+
+[profile.dev.package.tokio-stream]
+opt-level = 3
+
+[profile.dev.package.tokio-tungstenite]
+opt-level = 3
+
+[profile.dev.package.tokio-util]
+opt-level = 3
+
+[profile.dev.package.tonic]
+opt-level = 3
+
+[profile.dev.package.tonic-prost]
+opt-level = 3
+
+[profile.dev.package.topcoat]
+opt-level = 3
+
+[profile.dev.package.tracing]
+opt-level = 3
+
+[profile.dev.package.tracing-subscriber]
+opt-level = 3
+
+[profile.dev.package.url]
+opt-level = 3
+
+[profile.dev.package.uuid]
+opt-level = 3
+
+[profile.dev.package.walkdir]
+opt-level = 3
+
+[profile.dev.package.wasmparser]
+opt-level = 3
+
+[profile.dev.package.wasmtime]
+opt-level = 3
+
+[profile.dev.package.wasmtime-wasi]
+opt-level = 3
+
+[profile.dev.package.wry]
+opt-level = 3
+
+[profile.dev.package.zip]
+opt-level = 3
 # `[profile.release]` lives only in the workspace manifest (`Cargo.toml`).
 # Cargo lets config profile settings override the manifest, so repeating the
 # table here silently won: an earlier `lto = true` in this file overrode the

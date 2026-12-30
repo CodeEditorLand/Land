@@ -24,14 +24,12 @@ use std::{
 };
 
 use ::Reactor::Job::{CancelToken, Event, Options, RecordCause, RecordKind};
-
 use tokio::sync::oneshot;
 
 use super::Job_Support::{next, runtime, start};
 
 #[test]
 fn Coalesces_Duplicate_Key_Into_One_Flight_And_Replies_To_Every_Waiter() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options::default());
@@ -105,7 +103,6 @@ fn Coalesces_Duplicate_Key_Into_One_Flight_And_Replies_To_Every_Waiter() {
 
 		assert_eq!(
 			next(&mut events).await,
-
 			Event::Coalesced { key:"alpha", op }
 		);
 
@@ -131,7 +128,6 @@ fn Coalesces_Duplicate_Key_Into_One_Flight_And_Replies_To_Every_Waiter() {
 
 		assert_eq!(
 			next(&mut events).await,
-
 			Event::Settled {
 				key:"alpha",
 				op,
@@ -172,7 +168,6 @@ fn Coalesces_Duplicate_Key_Into_One_Flight_And_Replies_To_Every_Waiter() {
 
 #[test]
 fn Different_Keys_Run_Independently_And_Settled_Results_Are_Not_Cached() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
@@ -298,7 +293,6 @@ fn Different_Keys_Run_Independently_And_Settled_Results_Are_Not_Cached() {
 					}
 				})
 				.await,
-
 			Ok(1)
 		);
 
@@ -316,7 +310,6 @@ fn Different_Keys_Run_Independently_And_Settled_Results_Are_Not_Cached() {
 					}
 				})
 				.await,
-
 			Ok(2)
 		);
 

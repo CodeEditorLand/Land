@@ -11,7 +11,6 @@
 
 /// An attribute whose value is escaped through `Escape::HTML`.
 pub fn Fn(Name:&str, Value:&str) -> super::Attribute::Struct {
-
 	super::Attribute::Struct {
 		Name:Name.to_string(),
 

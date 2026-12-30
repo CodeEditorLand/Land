@@ -1,7 +1,6 @@
 //! # Eliminate::Transform::Apply::PreservePass::Struct::Try: edit one eligible binding
 
 impl<'a> Struct<'a> {
-
 	/// Build and apply the two edits for one eligible binding, or refuse it.
 	pub(super) fn Try(
 		&self,
@@ -12,15 +11,12 @@ impl<'a> Struct<'a> {
 	) -> Option<String> {
 		let Found = Find::Fn::Fn(
 			Block.stmts.get(Each.Candidate.StmtIndex + 1 + Each.Site)?,
-
 			&Each.Candidate.Identifier,
-
 			&Each.Candidate.Initializer,
 		)?;
 
 		let (LetStart, LetEnd) = Span::Tokens::Fn(
 			Block.stmts.get(Each.Candidate.StmtIndex)?,
-
 			self.Working,
 		)?;
 
@@ -58,7 +54,6 @@ impl<'a> Struct<'a> {
 				|| Head.contains("/*")
 				|| Tail.contains("//")
 				|| Tail.contains("/*"))
-
 		{
 			true => return None,
 
@@ -74,12 +69,10 @@ impl<'a> Struct<'a> {
 				Literal
 					.replace(
 						&format!("{{{}}}", Each.Candidate.Identifier),
-
 						&format!("{{{InitText}}}"),
 					)
 					.replace(
 						&format!("{{{}:", Each.Candidate.Identifier),
-
 						&format!("{{{InitText}:"),
 					)
 			},
@@ -140,7 +133,6 @@ impl<'a> Struct<'a> {
 
 		let mut Edits = vec![
 			UseEdit,
-
 			Edit::Struct {
 				End:DeleteEnd,
 
@@ -198,5 +190,4 @@ use crate::Transform::{
 	Decide::Eligible,
 	Locate::{Edit, Find, Span},
 };
-
 use super::Struct;

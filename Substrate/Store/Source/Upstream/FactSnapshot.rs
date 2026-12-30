@@ -67,11 +67,11 @@ Family! {
 
 		/// Staged table file name -> row count and digest.
 		#[serde(default)]
-		Tables: std::collections::BTreeMap<String, FactSnapshotTable>,
+		Tables: BBTreeMap<String, FactSnapshotTable>,
 
 		/// Root-relative side-pass input path -> SHA-256.
 		#[serde(default)]
-		Inputs: std::collections::BTreeMap<String, String>,
+		Inputs: BBTreeMap<String, String>,
 	},
 
 	Key: |Each: &Type| Each.Key.clone(),
@@ -187,9 +187,12 @@ pub fn Write_Manifest(
 		Inputs:Manifest.Inputs.clone(),
 	};
 
-	Write(Store, &[Row])
+	crate::Shard::Publish::Fn(Store, crate::Shard::Enum::Enum::Upstream, || {
+		Write(Store, &[Row])
+	})
 }
 
 use std::path::Path;
 
+use bbtree::unsync::BBTreeMap;
 use Tabular::Storage::Table;

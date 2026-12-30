@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Declarations = Schema::All::Fn();
 
 	assert_eq!(Declarations.len(), Kind::All().len());
@@ -14,9 +13,7 @@ fn Fn() {
 
 		assert!(
 			!Declared.Producer.is_empty(),
-
 			"{} declares its producer",
-
 			Each_Kind.Name()
 		);
 
@@ -24,7 +21,6 @@ fn Fn() {
 
 		assert_eq!(
 			Declared.Tag(),
-
 			format!("Land.Derived.{}/{}", Each_Kind.Name(), Declared.Version)
 		);
 
@@ -34,23 +30,17 @@ fn Fn() {
 
 		assert!(
 			!Declared.Columns.is_empty(),
-
 			"{} declares columns",
-
 			Each_Kind.Name()
 		);
 
-		let mut Seen:std::collections::BTreeSet<&str> =
-			std::collections::BTreeSet::new();
+		let mut Seen:BBTreeSet<&str> = BBTreeSet::new();
 
 		for Each_Column in Declared.Columns {
 			assert!(
 				Seen.insert(Each_Column.Name),
-
 				"{} repeats column {}",
-
 				Each_Kind.Name(),
-
 				Each_Column.Name
 			);
 
@@ -70,7 +60,6 @@ fn Fn() {
 
 				Value:Value::Enum::Text(String::from("Sample")),
 			},
-
 			Column::Type {
 				Name:String::from("Fields"),
 
@@ -134,4 +123,5 @@ fn Fn() {
 	}
 }
 
+use bbtree::unsync::BBTreeSet;
 use LibraryStore::Derived::{Column, Kind, Row, Schema, Value};

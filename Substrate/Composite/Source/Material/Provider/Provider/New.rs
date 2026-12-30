@@ -1,7 +1,6 @@
 //! # Composite::Material::Provider::Provider::New: Provider::New
 
 impl Provider {
-
 	/// Build a provider from its parts.
 	pub fn New(
 		Name:&str,
@@ -25,5 +24,4 @@ impl Provider {
 }
 
 use super::Struct as Provider;
-
 use crate::Material::Provider::Qualification::Struct as Qualification;

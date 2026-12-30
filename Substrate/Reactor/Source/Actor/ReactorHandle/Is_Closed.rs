@@ -10,7 +10,6 @@
 //! - A closed handle may still have queued commands being drained.
 
 impl<C> super::ReactorHandle<C> {
-
 	/// Report whether the reactor's command port is closed.
 	pub fn is_closed(&self) -> bool { self.port.is_closed() }
 }

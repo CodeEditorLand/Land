@@ -1,7 +1,6 @@
 //! # Constructive::Test::Registry::Support::BadRender
 
 pub fn Fn(_Knowledge:&std::path::Path) -> Result<String, String> {
-
 	Err(String::from("boom"))
 }
 

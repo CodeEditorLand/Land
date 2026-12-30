@@ -1,7 +1,6 @@
 //! # Eliminate::Transform::Analyze::Safe::Check::QuietCheck::Visit: the quietness walk
 
 impl<'ast> Visit<'ast> for Struct<'_> {
-
 	fn visit_expr_assign(&mut self, Node:&'ast syn::ExprAssign) {
 		match Mentions::Fn(&Node.left, self.Names) {
 			true => {
@@ -19,23 +18,14 @@ impl<'ast> Visit<'ast> for Struct<'_> {
 	fn visit_expr_binary(&mut self, Node:&'ast syn::ExprBinary) {
 		match Node.op {
 			syn::BinOp::AddAssign(_)
-
 			| syn::BinOp::SubAssign(_)
-
 			| syn::BinOp::MulAssign(_)
-
 			| syn::BinOp::DivAssign(_)
-
 			| syn::BinOp::RemAssign(_)
-
 			| syn::BinOp::BitXorAssign(_)
-
 			| syn::BinOp::BitAndAssign(_)
-
 			| syn::BinOp::BitOrAssign(_)
-
 			| syn::BinOp::ShlAssign(_)
-
 			| syn::BinOp::ShrAssign(_) => {
 				match Mentions::Fn(&Node.left, self.Names) {
 					true => {
@@ -56,9 +46,7 @@ impl<'ast> Visit<'ast> for Struct<'_> {
 
 	fn visit_expr_method_call(&mut self, Node:&'ast syn::ExprMethodCall) {
 		match Mentions::Fn(&Node.receiver, self.Names)
-
 			&& !BorrowMethod::Fn(&Node.method.to_string())
-
 		{
 			true => {
 				self.Quiet = false;
@@ -74,7 +62,6 @@ impl<'ast> Visit<'ast> for Struct<'_> {
 
 	fn visit_expr_reference(&mut self, Node:&'ast syn::ExprReference) {
 		match Node.mutability.is_some() && Mentions::Fn(&Node.expr, self.Names)
-
 		{
 			true => {
 				self.Quiet = false;
@@ -122,5 +109,4 @@ impl<'ast> Visit<'ast> for Struct<'_> {
 use syn::visit::{self, Visit};
 
 use crate::Transform::Analyze::Splice::BorrowMethod;
-
 use super::{super::Mentions, Struct};

@@ -1,7 +1,6 @@
 //! # Syntactic::TypeScript::Machine::Impl::Render: Render
 
 impl super::super::super::Struct {
-
 	/// Render every patch through OXC codegen, round-trip it and enter
 	/// `Render`.
 	///
@@ -12,7 +11,6 @@ impl super::super::super::Struct {
 		if self.State != State::Validate {
 			return Err(format!(
 				"TypeScript machine: Render is not legal from {:?}",
-
 				self.State
 			));
 		}
@@ -37,10 +35,9 @@ impl super::super::super::Struct {
 	}
 }
 
-use std::{collections::BTreeSet, path::Path};
+use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -66,9 +63,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::Machine::{

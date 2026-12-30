@@ -18,7 +18,6 @@ use std::path::{Path, PathBuf};
 
 /// The nearest ancestor of `Start` whose `Cargo.toml` declares a workspace.
 pub fn Fn(Start:&Path) -> Option<PathBuf> {
-
 	let mut Current = Some(Start);
 
 	while let Some(Dir) = Current {

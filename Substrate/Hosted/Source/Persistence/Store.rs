@@ -24,13 +24,12 @@
 //!   write has committed.
 //! - `Subscribe` returns a bounded broadcast receiver of committed changes.
 
-static Registry_Stores:OnceLock<Mutex<HashMap<PathBuf, Weak<Inner>>>> =
+static Registry_Stores:OnceLock<Mutex<BBTreeMap<PathBuf, Weak<Inner>>>> =
 	OnceLock::new();
 
 /// Result of one record load.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Loaded {
-
 	/// Migrated current-version record.
 	pub Record:Record,
 
@@ -44,7 +43,6 @@ pub struct Loaded {
 /// Result of one transactional read-modify-write.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Modified<R> {
-
 	/// Value returned by the mutation.
 	pub Value:R,
 
@@ -55,12 +53,10 @@ pub struct Modified<R> {
 /// Shared typed persistence store for one file path.
 #[derive(Clone)]
 pub struct Store {
-
 	Inner:Arc<Inner>,
 }
 
 struct Inner {
-
 	Path:PathBuf,
 
 	Options:Options,
@@ -69,7 +65,7 @@ struct Inner {
 
 	Pending:Mutex<Option<Pending>>,
 
-	Last:Mutex<Option<BTreeMap<String, Value>>>,
+	Last:Mutex<Option<BBTreeMap<String, Value>>>,
 
 	Generation:AtomicU64,
 
@@ -81,22 +77,19 @@ struct Inner {
 }
 
 struct Pending {
-
 	Generation:u64,
 
 	Source:Source,
 }
 
 enum Source {
+	Ready(BBTreeMap<String, Value>),
 
-	Ready(BTreeMap<String, Value>),
-
-	Deferred(Box<dyn FnOnce() -> BTreeMap<String, Value> + Send>),
+	Deferred(Box<dyn FnOnce() -> BBTreeMap<String, Value> + Send>),
 }
 
 impl Pending {
-
-	fn Resolve(self) -> (u64, BTreeMap<String, Value>) {
+	fn Resolve(self) -> (u64, BBTreeMap<String, Value>) {
 		let Entries = match self.Source {
 			Source::Ready(Entries) => Entries,
 
@@ -108,7 +101,6 @@ impl Pending {
 }
 
 impl Store {
-
 	/// Opens (or reuses) the store for `Path` under `Options`.
 	///
 	/// # Errors
@@ -123,7 +115,7 @@ impl Store {
 		}
 
 		let Registry =
-			Registry_Stores.get_or_init(|| Mutex::new(HashMap::new()));
+			Registry_Stores.get_or_init(|| Mutex::new(BBTreeMap::new()));
 
 		let mut Guard =
 			Registry.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
@@ -224,7 +216,6 @@ impl Store {
 						if let Err(Why) = std::fs::create_dir_all(Parent) {
 							crate::BestEffort_Stderr!(
 								"persistence store directory {}: {Why}\n",
-
 								Parent.display()
 							);
 						}
@@ -245,7 +236,7 @@ impl Store {
 	pub fn Save(
 		&self,
 
-		Entries:&BTreeMap<String, Value>,
+		Entries:&BBTreeMap<String, Value>,
 	) -> Result<Record, Error> {
 		let _Gate = self
 			.Inner
@@ -264,9 +255,7 @@ impl Store {
 			None => {
 				Record::New(
 					&self.Inner.Options.Schema,
-
 					Entries.clone(),
-
 					crate::Time::Now_Millis::Fn(),
 				)
 			},
@@ -275,7 +264,7 @@ impl Store {
 
 	/// Coalesces `Entries` as the latest pending snapshot and schedules one
 	/// debounced flush when none is scheduled.
-	pub fn Queue(&self, Entries:BTreeMap<String, Value>) {
+	pub fn Queue(&self, Entries:BBTreeMap<String, Value>) {
 		self.Enqueue(Source::Ready(Entries));
 	}
 
@@ -296,7 +285,7 @@ impl Store {
 	/// `FileSystemIO` when the atomic write fails.
 	pub fn Modify<F, R>(&self, Apply:F) -> Result<Modified<R>, Error>
 	where
-		F: FnOnce(&mut BTreeMap<String, Value>) -> (R, bool), {
+		F: FnOnce(&mut BBTreeMap<String, Value>) -> (R, bool), {
 		let _Gate = self
 			.Inner
 			.Gate
@@ -306,7 +295,7 @@ impl Store {
 		let mut Entries = match self.Inner.Load_Locked() {
 			Ok(Loaded) => Loaded.Record.Entries,
 
-			Err(_) => BTreeMap::new(),
+			Err(_) => BBTreeMap::new(),
 		};
 
 		let (Value, Changed) = Apply(&mut Entries);
@@ -330,9 +319,8 @@ impl Store {
 	/// drains the pending snapshot, so a caller that holds a live map handle
 	/// persists the state at flush time rather than at queue time.
 	pub fn Queue_Lazy<F>(&self, Snapshot:F)
-
 	where
-		F: FnOnce() -> BTreeMap<String, Value> + Send + 'static, {
+		F: FnOnce() -> BBTreeMap<String, Value> + Send + 'static, {
 		self.Enqueue(Source::Deferred(Box::new(Snapshot)));
 	}
 
@@ -424,7 +412,7 @@ impl Store {
 	pub fn Flush_All() -> Result<(), Error> {
 		let Live = {
 			let Registry =
-				Registry_Stores.get_or_init(|| Mutex::new(HashMap::new()));
+				Registry_Stores.get_or_init(|| Mutex::new(BBTreeMap::new()));
 
 			let mut Guard = Registry
 				.lock()
@@ -450,7 +438,6 @@ impl Store {
 }
 
 impl Inner {
-
 	fn Load_Locked(&self) -> Result<Loaded, Error> {
 		if !self.Path.exists() {
 			return Ok(Loaded {
@@ -466,7 +453,6 @@ impl Inner {
 			Error::FileSystemIO {
 				Description:format!(
 					"read persisted record '{}': {Cause}",
-
 					self.Path.display()
 				),
 
@@ -495,7 +481,6 @@ impl Inner {
 			Err(Cause) => {
 				if matches!(
 					Cause,
-
 					Error::Serialization { .. }
 						| Error::UnsupportedFormat { .. }
 						| Error::Validation { .. }
@@ -511,7 +496,7 @@ impl Inner {
 	fn Write_Locked(
 		&self,
 
-		Entries:&BTreeMap<String, Value>,
+		Entries:&BBTreeMap<String, Value>,
 
 		Generation:u64,
 	) -> Result<Option<Record>, Error> {
@@ -535,9 +520,7 @@ impl Inner {
 
 		let Next = Record::New(
 			&self.Options.Schema,
-
 			Entries.clone(),
-
 			crate::Time::Now_Millis::Fn(),
 		);
 
@@ -545,7 +528,6 @@ impl Inner {
 			Error::Serialization {
 				Description:format!(
 					"encode persisted record '{}': {Cause}",
-
 					self.Path.display()
 				),
 
@@ -557,7 +539,6 @@ impl Inner {
 			Error::FileSystemIO {
 				Description:format!(
 					"write persisted record '{}': {Cause}",
-
 					self.Path.display()
 				),
 
@@ -577,13 +558,9 @@ impl Inner {
 
 			let Events = Diff(
 				&Previous,
-
 				Entries,
-
 				&self.Path,
-
 				&self.Options.Schema,
-
 				Domain.Version,
 			);
 
@@ -625,7 +602,6 @@ impl Inner {
 }
 
 fn Normalize_Path(Path:PathBuf) -> PathBuf {
-
 	if Path.as_os_str().is_empty() || Path.is_absolute() {
 		return Path;
 	}
@@ -638,7 +614,6 @@ fn Normalize_Path(Path:PathBuf) -> PathBuf {
 }
 
 fn Backup(Path:&Path, Content:&str) {
-
 	let Millis = crate::Time::Now_Millis::Fn();
 
 	let BackupPath = Path.with_extension(format!("json.corrupted.{Millis}"));
@@ -646,16 +621,15 @@ fn Backup(Path:&Path, Content:&str) {
 	if let Err(Why) = crate::File::WriteAtomic::Fn(&BackupPath, Content) {
 		crate::BestEffort_Stderr!(
 			"persistence corruption backup {}: {Why}\n",
-
 			BackupPath.display()
 		);
 	}
 }
 
 fn Diff(
-	Previous:&BTreeMap<String, Value>,
+	Previous:&BBTreeMap<String, Value>,
 
-	Next:&BTreeMap<String, Value>,
+	Next:&BBTreeMap<String, Value>,
 
 	Path:&Path,
 
@@ -663,7 +637,6 @@ fn Diff(
 
 	Version:u32,
 ) -> Vec<Change_Event> {
-
 	let mut Events = Vec::new();
 
 	for (Key, New) in Next {
@@ -726,7 +699,6 @@ fn Diff(
 }
 
 use std::{
-	collections::{BTreeMap, HashMap},
 	path::{Path, PathBuf},
 	sync::{
 		Arc,
@@ -737,8 +709,8 @@ use std::{
 	},
 };
 
+use bbtree::unsync::BBTreeMap;
 use serde_json::Value;
-
 use tokio::sync::broadcast;
 
 use super::{

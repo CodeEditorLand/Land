@@ -16,7 +16,6 @@
 /// One declared parameter of a signature.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Param {
-
 	/// Parameter name verbatim.
 	pub name:String,
 

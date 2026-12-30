@@ -5,10 +5,8 @@
 /// rewrites it into invalid syntax (`export { 1 }`). A read inside an
 /// exported declaration's initialiser (`export const Y = X`) is ordinary.
 pub(in crate::Stage::TypeScript) fn Fn(Nodes:&AstNodes, ID:NodeId) -> bool {
-
 	matches!(
 		Nodes.parent_kind(ID),
-
 		AstKind::ExportSpecifier(_) | AstKind::ExportDefaultDeclaration(_)
 	)
 }

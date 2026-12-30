@@ -7,14 +7,12 @@
 ///
 /// Returns a refusal when the text is not a parseable `declare var`.
 pub fn Fn(Text:&str) -> Result<Model::Declare::Patch::Struct, String> {
-
 	Machine::Declare(Text)
 }
 
-use std::{collections::BTreeSet, path::Path};
+use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -40,9 +38,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{Machine::Struct as Machine, Model};

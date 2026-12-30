@@ -15,7 +15,6 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 
 	Stack:&mut Vec<super::Node::Struct>,
 ) {
-
 	let Some(Done) = Stack.pop() else {
 		return;
 	};

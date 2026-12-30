@@ -4,7 +4,6 @@
 /// changing its value: a pure read, a chain of allowlisted pure method calls
 /// on one (`A.clone()`, `A.as_str().len()`), or a literal container of them.
 pub fn Fn(E:&Expr) -> bool {
-
 	match E {
 		Expr::MethodCall(Call) => {
 			PureMethod::Fn(&Call.method.to_string()) && Fn(&Call.receiver)
@@ -27,5 +26,4 @@ pub fn Fn(E:&Expr) -> bool {
 use syn::Expr;
 
 use crate::Transform::Analyze::Splice::PureMethod;
-
 use super::Pure;

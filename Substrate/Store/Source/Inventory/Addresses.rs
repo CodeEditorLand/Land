@@ -5,7 +5,6 @@
 #[path = "Join.rs"]
 pub mod Join;
 
-#[cfg(feature = "Query")]
 #[path = "Query.rs"]
 pub mod Query;
 

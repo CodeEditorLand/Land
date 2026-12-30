@@ -6,21 +6,15 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("verify");
 
 	Freeze::Write(
 		&At,
-
 		&[Row(
 			"macos-arm64-desktop",
-
 			"Platform",
-
 			"vs/base/common/platform",
-
 			"isMacintosh",
-
 			"true",
 		)],
 	)
@@ -31,7 +25,6 @@ fn Fn() {
 
 	Lock::Write(
 		&At,
-
 		&[Lock::Type {
 			Count:Rows.len() as u32,
 			Derivation:"test".to_string(),
@@ -46,16 +39,11 @@ fn Fn() {
 
 	Freeze::Write(
 		&At,
-
 		&[Row(
 			"macos-arm64-desktop",
-
 			"Platform",
-
 			"vs/base/common/platform",
-
 			"isMacintosh",
-
 			"false",
 		)],
 	)

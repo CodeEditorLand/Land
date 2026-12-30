@@ -1,12 +1,9 @@
 //! # LibraryStore::Runtime::Env::Walk
 
 pub(super) fn Fn(Dir:&std::path::Path, Out:&mut Vec<std::path::PathBuf>) {
-
 	Out.extend(Hosted::Walk::FilesAnySkipping::Fn(
 		Dir,
-
 		&["rs", "ts", "json", "sh", "toml"],
-
 		&["Target", "node_modules", "Dependency", ".git", "test"],
 	));
 }

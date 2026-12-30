@@ -1,7 +1,6 @@
 //! # Eliminate::Test::Integration::Support::CompileSupport::ScratchDir::ImplDrop
 
 impl Drop for super::Struct {
-
 	fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.0); }
 }
 

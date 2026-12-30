@@ -13,7 +13,6 @@
 //!   ring and returns the evicted value.
 
 impl<T> super::Ring<T> {
-
 	/// Report whether the ring holds its full non-zero capacity.
 	pub fn is_full(&self) -> bool {
 		self.capacity > 0 && self.entries.len() >= self.capacity

@@ -19,7 +19,6 @@
 
 /// The outcome of reflowing a batch: the resealed rows and how many changed.
 pub struct Outcome {
-
 	pub Sequences:Vec<S2::Family::Sequence::Type>,
 
 	pub Flows:Vec<S2::Family::Flow::Type>,

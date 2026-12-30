@@ -22,6 +22,5 @@ pub fn Known(
 
 	ID:&str,
 ) -> bool {
-
 	crate::Foundation::Family::Has_Row::Fn(Store, Table, ID).unwrap_or(false)
 }

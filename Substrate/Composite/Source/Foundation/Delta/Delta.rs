@@ -3,7 +3,6 @@
 /// A pure change record.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Enum<T> {
-
 	/// The value did not change.
 	Unchanged,
 

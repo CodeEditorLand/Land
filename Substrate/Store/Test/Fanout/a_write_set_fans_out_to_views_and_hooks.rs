@@ -6,12 +6,10 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("plan");
 
 	View::Write(
 		&At,
-
 		&[View::Type {
 			Anonymous:false,
 			Derivation:"test".to_string(),
@@ -26,7 +24,6 @@ fn Fn() {
 
 	Hook::Write(
 		&At,
-
 		&[Hook::Type {
 			Event:"Write".to_string(),
 			ID:"Store/Host_Entry/Keys".to_string(),

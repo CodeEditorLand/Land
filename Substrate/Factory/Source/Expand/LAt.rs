@@ -11,7 +11,6 @@
 
 /// Match `L! { ... }` at `Start`: returns `(start, end)`.
 pub(super) fn Fn(Tokens:&[Pm_Tree], Start:usize) -> Option<(usize, usize)> {
-
 	if !matches!(&Tokens[Start], Pm_Tree::Ident(Each) if Each == "L") {
 		return None;
 	}

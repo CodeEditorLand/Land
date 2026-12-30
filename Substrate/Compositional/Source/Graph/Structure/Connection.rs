@@ -3,7 +3,6 @@
 /// One directed, typed connection.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Struct {
-
 	/// The source node.
 	pub From:Node,
 

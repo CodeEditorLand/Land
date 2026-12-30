@@ -6,15 +6,12 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		LibraryStore::Workflow::Procedure::Settle::Fn(
 			&[],
-
 			"debug-mountain-abc"
 		)
 		.unwrap_err(),
-
 		"a procedure plan needs steps"
 	);
 }

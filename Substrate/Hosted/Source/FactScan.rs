@@ -26,7 +26,9 @@
 //!   `Key`, `Version`, `Relative`, `Content_SHA256`, `Kinds_SHA256`,
 //!   `Enums_SHA256`, `Data`); a decoded record is accepted only when every
 //!   identity field equals the lookup that produced it. Payload validation
-//!   stays with the producer.
+//!   stays with the producer. `Matches_Path` checks the path identity alone
+//!   (`Schema`, `Key`, `Version`, `Relative`) for path-keyed index records
+//!   whose content hash is carried inside the record before the file is read.
 //! - `Lock::Exclusive::Fn` is the cross-process ownership primitive: an
 //!   exclusive `create_new` lock file with pid/timestamp, bounded wait, stale
 //!   takeover (dead recorded PID immediately through
@@ -38,8 +40,13 @@
 //!   `1..=Configuration::Max_Threads` and fall back to the process-wide pool
 //!   when a local pool cannot be built.
 //! - `Stats::Struct` is the typed, plain-data counter and timing snapshot of
-//!   one scan pass; `Stats::Line` renders one tab-free `key=value` diagnostic
-//!   line.
+//!   one scan pass (including per-file index hits/misses/updates, manifest
+//!   writes, and removed/renamed index entries); `Stats::Line` renders one
+//!   tab-free `key=value` diagnostic line.
+//! - `Metrics::Shared` is the one process-local snapshot holder for the latest
+//!   completed scan's `Stats::Struct`; Rest's fact scan records into it and
+//!   Maintain's `Performance::Metrics::Process_Sample` reads it when no explicit
+//!   scan statistics are supplied.
 //! - This owner is storage-agnostic: it owns the content-addressed key, the
 //!   record identity envelope, the collector version, the cross-process lock,
 //!   the bounded parallel runner, the scan counters and the cache
@@ -66,6 +73,8 @@ pub mod Digest;
 pub mod Key;
 
 pub mod Lock;
+
+pub mod Metrics;
 
 pub mod Parallel;
 

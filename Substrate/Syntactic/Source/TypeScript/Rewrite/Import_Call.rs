@@ -16,16 +16,13 @@ pub fn Fn(
 
 	Target:&str,
 ) -> Result<String, Fault> {
-
 	let Literal = Emit::String::Fn(Target);
 
 	let Argument = Argument.to_string();
 
 	crate::TypeScript::Rewrite::Fn::Fn(
 		Source,
-
 		FilePath,
-
 		move |Program, Edits| {
 			let mut Collector =
 				Collector { Argument:Argument.clone(), Spans:Vec::new() };
@@ -35,7 +32,6 @@ pub fn Fn(
 			if Collector.Spans.is_empty() {
 				return Err(Fault::Missing(format!(
 					"computed import `{}`",
-
 					Collector.Argument
 				)));
 			}
@@ -51,14 +47,12 @@ pub fn Fn(
 
 /// The computed-import argument spans one walk found.
 struct Collector {
-
 	Argument:String,
 
 	Spans:Vec<Span>,
 }
 
 impl<'a> Visit<'a> for Collector {
-
 	fn visit_import_expression(&mut self, It:&ImportExpression<'a>) {
 		if let Expression::Identifier(ID) = &It.source {
 			if ID.name.as_str() == self.Argument.as_str() {
@@ -71,7 +65,6 @@ impl<'a> Visit<'a> for Collector {
 }
 
 use oxc_ast::ast::{Expression, ImportExpression};
-
 use oxc_span::Span;
 
 use crate::TypeScript::{

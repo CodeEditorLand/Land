@@ -22,7 +22,6 @@ pub fn Fn(
 
 	At:&str,
 ) -> Result<usize, String> {
-
 	let At_Path = Root.join(Path);
 
 	let Text =
@@ -30,7 +29,6 @@ pub fn Fn(
 
 	Write(
 		Store,
-
 		&[Type {
 			After:Projective::File::Digest_Of::Fn(&Text),
 

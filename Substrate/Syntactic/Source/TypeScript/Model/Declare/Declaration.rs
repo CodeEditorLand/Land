@@ -3,7 +3,6 @@
 /// One declaration in the parsed module.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The declared name.
 	pub Name:String,
 
@@ -13,8 +12,6 @@ pub struct Struct {
 	/// The type annotation text, when one was written.
 	pub Type:Option<String>,
 }
-
-use std::collections::BTreeSet;
 
 use crate::TypeScript::Model::{
 	Declare::Kind::Enum as Kind,

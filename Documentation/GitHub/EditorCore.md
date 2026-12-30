@@ -66,16 +66,16 @@ upstream code; the transport underneath it is not.
 with the [**Land**][Land] 🏞️ component that replaces it, so a contributor
 tracing a subsystem knows which repository to open.
 
-| Aspect            | VS Code (Electron)           | Land (Tauri)                                              |
-| ----------------- | ---------------------------- | --------------------------------------------------------- |
-| Main process      | Electron Main                | [`Mountain`][Mountain] ⛰️ (`Rust`)                        |
-| Renderer process  | Electron Renderer            | `Tauri` WebView                                           |
-| IPC mechanism     | Electron ipcRenderer/ipcMain | `Tauri` invoke/event                                      |
+| Aspect            | VS Code (Electron)           | Land (Tauri)                                               |
+| ----------------- | ---------------------------- | ---------------------------------------------------------- |
+| Main process      | Electron Main                | [`Mountain`][Mountain] ⛰️ (`Rust`)                         |
+| Renderer process  | Electron Renderer            | `Tauri` WebView                                            |
+| IPC mechanism     | Electron ipcRenderer/ipcMain | `Tauri` invoke/event                                       |
 | Preload           | electron preload.js          | [`Wind`][Wind] 🍃 `Element/Wind/Source/Preload.ts`         |
 | Extension host    | Child Node process           | [`Cocoon`][Cocoon] 🦋 (Node.js extension host via `Relay`) |
-| File system       | Node.js fs module            | [`Mountain`][Mountain] ⛰️ native `Rust` fs                |
-| Native dialogs    | Electron dialog API          | `Tauri` dialog plugin                                     |
-| Window management | Electron BrowserWindow       | `Tauri` Window                                            |
+| File system       | Node.js fs module            | [`Mountain`][Mountain] ⛰️ native `Rust` fs                 |
+| Native dialogs    | Electron dialog API          | `Tauri` dialog plugin                                      |
+| Window management | Electron BrowserWindow       | `Tauri` Window                                             |
 
 The [`Wind`][Wind] 🍃 column resolves to
 [`Wind/Source/`](https://github.com/CodeEditorLand/Wind/tree/Current/Source),
@@ -156,10 +156,10 @@ bridge. Its tracked modules group by responsibility:
 | Module group         | Location                                                                                          | Role                                                                                                                                        |
 | -------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | Preload              | `Element/Wind/Source/Preload.ts`                                                                  | Installs `window.vscode`, `ipcRenderer`, `context`, `process` and `webFrame`; dispatches `land-preload-ready`.                              |
-| Install              | `Element/Wind/Source/Function/Install/Function/Install.ts`                                        | Installs the preload globals and host seam for [`Sky`][Sky] 🌌.                                                                              |
+| Install              | `Element/Wind/Source/Function/Install/Function/Install.ts`                                        | Installs the preload globals and host seam for [`Sky`][Sky] 🌌.                                                                             |
 | Main-process service | `Element/Wind/Source/Service/TauriMainProcessService.ts`                                          | Barrel for `IMainProcessService`/`IChannel`; implementation under `Element/Wind/Source/Service/TauriMainProcessService/`.                   |
 | Channel routing      | `Element/Wind/Source/IPC/ChannelRoute.ts`, `Element/Wind/Source/IPC/ChannelRouteMap.ts`           | Resolves a channel name to its [`Mountain`][Mountain] ⛰️ route prefix.                                                                      |
-| Route manifest       | `Element/Wind/Source/Configuration/Route.ts`, `Element/Wind/Source/Configuration/RouteCatalog.ts` | Resolves the single Route record and the R1-R43 catalog; [`Sky`][Sky] 🌌 consumes it through `@codeeditorland/wind`.                         |
+| Route manifest       | `Element/Wind/Source/Configuration/Route.ts`, `Element/Wind/Source/Configuration/RouteCatalog.ts` | Resolves the single Route record and the R1-R43 catalog; [`Sky`][Sky] 🌌 consumes it through `@codeeditorland/wind`.                        |
 | Shim                 | `Element/Wind/Source/Shim/`                                                                       | `TierShim`-gated `SwallowMap`, `RedirectBus`, `IPCInterceptor`, `EventInterceptor`, `AsyncProxy`, `QuickInputRedirect`, `ServiceRedirects`. |
 
 > [!NOTE]
@@ -190,15 +190,15 @@ owner of a capability without reading the whole list.
 
 #### Editor Services
 
-| Service            | Name                | Purpose                                                |
-| ------------------ | ------------------- | ------------------------------------------------------ |
+| Service             | Name                | Purpose                                                |
+| ------------------- | ------------------- | ------------------------------------------------------ |
 | [Editor][Editor] 💻 | [`Editor`][Editor]  | Text editor creation, focus, layout management         |
-| TextModel          | `TextModel`         | Document model creation and management                 |
-| TextModelResolver  | `TextModelResolver` | Resolve text models from URI references                |
-| CodeEditor         | `CodeEditor`        | Monaco editor widget wrapping                          |
-| CodeEditorService  | `CodeEditorService` | Editor decoration, suggestion, and widget coordination |
-| BulkEdit           | `BulkEdit`          | Multi-document text editing                            |
-| UndoRedo           | `UndoRedo`          | Undo/redo stack management                             |
+| TextModel           | `TextModel`         | Document model creation and management                 |
+| TextModelResolver   | `TextModelResolver` | Resolve text models from URI references                |
+| CodeEditor          | `CodeEditor`        | Monaco editor widget wrapping                          |
+| CodeEditorService   | `CodeEditorService` | Editor decoration, suggestion, and widget coordination |
+| BulkEdit            | `BulkEdit`          | Multi-document text editing                            |
+| UndoRedo            | `UndoRedo`          | Undo/redo stack management                             |
 
 #### File System Services
 
@@ -424,7 +424,7 @@ individual channels route independently.
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | [`Mountain`][Mountain] ⛰️ | Default. All `channel.call()` invocations route to [Mountain][Mountain] via Tauri `MountainIPCInvoke`.                           |
 | `NodeDeferred`            | [Mountain][Mountain] ⛰️ first; if [Mountain][Mountain] returns `undefined` or has no handler, falls through to `cocoon:request`. |
-| `Node`                    | All calls bypass [Mountain][Mountain] ⛰️ and go directly to [Cocoon][Cocoon] 🦋 via the `cocoon:request` gRPC bridge.             |
+| `Node`                    | All calls bypass [Mountain][Mountain] ⛰️ and go directly to [Cocoon][Cocoon] 🦋 via the `cocoon:request` gRPC bridge.            |
 
 Per-subsystem tier variables (all default to [`Mountain`][Mountain] ⛰️ unless
 noted):
@@ -636,7 +636,7 @@ flow above.
 | Native editor   | Workbench                 | `cursorMove`, `type`, `replacePreviousChar`                                  |
 | Window/UI       | [`Mountain`][Mountain] ⛰️ | `workbench.action.toggleSidebar`, `workbench.action.terminal.toggleTerminal` |
 | File operations | [`Mountain`][Mountain] ⛰️ | `workbench.action.files.save`, `workbench.action.files.openFile`             |
-| Extension       | [`Cocoon`][Cocoon] 🦋      | `editor.action.formatDocument`, `git.commit`                                 |
+| Extension       | [`Cocoon`][Cocoon] 🦋     | `editor.action.formatDocument`, `git.commit`                                 |
 
 ---
 

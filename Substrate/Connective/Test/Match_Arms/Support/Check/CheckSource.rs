@@ -1,7 +1,6 @@
 //! # Connective::Test::Match_Arms::Support::CheckSource: One file's checker: rows declared in tables versus hand-written arms.
 
 pub fn Fn(Source:&str) -> Vec<Duplicate> {
-
 	let Tokens = Tokenize(Source);
 
 	let (Rows, Marked) = Collect_Tables(&Tokens);

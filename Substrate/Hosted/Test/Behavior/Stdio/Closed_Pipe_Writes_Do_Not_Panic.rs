@@ -28,7 +28,6 @@ const POLL:std::time::Duration = std::time::Duration::from_millis(5);
 
 #[test]
 fn Fn() {
-
 	if std::env::var_os(MARKER).is_some() {
 		let Marker = std::path::PathBuf::from(
 			std::env::var_os("LAND_TESTSUPPORT_STDIO_MARKER")
@@ -46,11 +45,9 @@ fn Fn() {
 		while !std::fs::read(&Release)
 			.map(|Bytes| Bytes.as_slice() == RELEASE)
 			.unwrap_or(false)
-
 		{
 			assert!(
 				std::time::Instant::now() < Deadline,
-
 				"the parent did not close the pipes and release the child"
 			);
 
@@ -83,9 +80,7 @@ fn Fn() {
 
 	let Release = TestSupport::Scratch::File::Fn(
 		"hosted-stdio-closed-pipe",
-
 		"",
-
 		"release",
 	);
 
@@ -107,10 +102,8 @@ fn Fn() {
 	while !std::fs::read(&Ready)
 		.map(|Bytes| Bytes.as_slice() == READY)
 		.unwrap_or(false)
-
 	{
 		if let Some(Status) = Child.try_wait().expect("poll child test binary")
-
 		{
 			panic!("closed-pipe child exited before it was ready: {Status:?}");
 		}
@@ -144,13 +137,11 @@ fn Fn() {
 
 	assert!(
 		Status.success(),
-
 		"closed-pipe child exited with {Status:?}; marker written: {Wrote}"
 	);
 
 	assert!(
 		Wrote,
-
 		"the child did not reach the end of its Stdio calls (a call panicked or aborted)"
 	);
 }

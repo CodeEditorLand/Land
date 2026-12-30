@@ -85,12 +85,12 @@
 
 use std::{
 	any::{Any, TypeId},
-	collections::HashMap,
 	fmt,
 	path::{Path, PathBuf},
 	sync::{Arc, Mutex, MutexGuard},
 };
 
+use bbtree::unsync::BBTreeMap;
 use serde::{Deserialize, Serialize};
 
 pub mod Drift;
@@ -101,7 +101,6 @@ pub mod Incremental;
 pub const MachineVersion:&str = "land-derivation/1";
 
 fn Lock<T>(Value:&Mutex<T>) -> MutexGuard<'_, T> {
-
 	Value.lock().unwrap_or_else(crate::Poison::Recover::Fn)
 }
 
@@ -358,7 +357,7 @@ pub struct Certificate {
 	#[serde(default)]
 	pub Policy:String,
 	#[serde(default)]
-	pub Metadata:std::collections::BTreeMap<String, serde_json::Value>,
+	pub Metadata:BBTreeMap<String, serde_json::Value>,
 }
 
 /// One text artifact projected from a typed output.
@@ -717,7 +716,7 @@ pub trait Prelude: Send + Sync + 'static {
 /// The shared in-process derivation machine.
 pub struct Machine {
 	Version:String,
-	Memo:Mutex<HashMap<TypeId, HashMap<Key, Arc<dyn Any + Send + Sync>>>>,
+	Memo:Mutex<BBTreeMap<TypeId, BBTreeMap<Key, Arc<dyn Any + Send + Sync>>>>,
 	Store:Option<Arc<dyn Store>>,
 	Prelude:Option<Arc<dyn Prelude>>,
 	Stats:Mutex<Stats>,
@@ -729,7 +728,7 @@ impl Machine {
 	pub fn With_Version(Version:&str) -> Self {
 		Machine {
 			Version:Version.to_string(),
-			Memo:Mutex::new(HashMap::new()),
+			Memo:Mutex::new(BBTreeMap::new()),
 			Store:None,
 			Prelude:None,
 			Stats:Mutex::new(Stats::default()),
@@ -875,7 +874,6 @@ impl Machine {
 		}
 
 		if Self::Fold_Key(&Certificate.Input, &Certificate.Dependencies)
-
 			!= Certificate.Key
 		{
 			return None;
@@ -981,9 +979,7 @@ impl Machine {
 		if Path.iter().any(|Each| Each == &Base) {
 			return Err(Error::New(
 				D::ID,
-
 				ErrorKind::Cycle,
-
 				format!("derivation cycle at {}", Base.As_Str()),
 			));
 		}
@@ -1055,7 +1051,7 @@ impl Machine {
 
 			Policy:String::new(),
 
-			Metadata:std::collections::BTreeMap::new(),
+			Metadata:BBTreeMap::new(),
 		};
 
 		D::Provenance(Input, &Value, &mut Certificate);
@@ -1199,7 +1195,6 @@ impl Machine {
 }
 
 impl Default for Machine {
-
 	fn default() -> Self { Self::New() }
 }
 
@@ -1208,13 +1203,11 @@ impl Default for Machine {
 /// Free-function form for certificate verifiers and stage composers; equivalent
 /// to `Machine::Fold_Key`.
 pub fn Fold_Key(Base:&Key, Dependencies:&[Dependency]) -> Key {
-
 	Machine::Fold_Key(Base, Dependencies)
 }
 
 /// Per-derivation context: nested typed derivations, findings and dependencies.
 pub struct Context<'a> {
-
 	Machine:&'a Machine,
 
 	Path:Vec<Key>,
@@ -1227,7 +1220,6 @@ pub struct Context<'a> {
 }
 
 impl<'a> Context<'a> {
-
 	fn New(Machine:&'a Machine, Path:Vec<Key>, Domain:&'static str) -> Self {
 		Context {
 			Machine,

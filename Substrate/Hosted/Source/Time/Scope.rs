@@ -58,7 +58,6 @@
 /// Why a scope was cancelled.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Reason {
-
 	/// A caller explicitly requested cancellation.
 	Requested,
 
@@ -82,7 +81,6 @@ pub enum Reason {
 }
 
 impl Reason {
-
 	/// Stable lowercase text for logs, ledgers and wire reasons.
 	pub fn as_str(&self) -> &'static str {
 		match self {
@@ -104,7 +102,6 @@ impl Reason {
 }
 
 impl std::fmt::Display for Reason {
-
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter.write_str(self.as_str())
 	}
@@ -115,7 +112,6 @@ type Cleanup_Slot = Arc<Mutex<Option<Box<dyn FnOnce() + Send>>>>;
 
 /// Mutable state protected by one mutex.
 struct State {
-
 	/// First cancellation reason, once cancelled.
 	Cancelled:Option<Reason>,
 
@@ -131,7 +127,6 @@ struct State {
 
 /// State shared by every clone of one scope node.
 struct Inner {
-
 	/// Cancellation, deadline and cleanup state.
 	State:Mutex<State>,
 
@@ -151,13 +146,11 @@ struct Inner {
 /// Cheap cloneable handle to one node in the cancellation/disposal tree.
 #[derive(Clone)]
 pub struct Scope {
-
 	/// Shared node state.
 	Inner:Arc<Inner>,
 }
 
 impl Scope {
-
 	/// Creates an uncancelled root scope over the system clock.
 	pub fn New() -> Self {
 		Self::With_Clock(Arc::new(super::System_Clock::New()))
@@ -453,7 +446,6 @@ impl Scope {
 
 		let Some(Position) =
 			State.Cleanups.iter().position(|(Each, _)| *Each == ID)
-
 		else {
 			return false;
 		};
@@ -490,12 +482,10 @@ impl Scope {
 }
 
 impl Default for Scope {
-
 	fn default() -> Self { Self::New() }
 }
 
 impl std::fmt::Debug for Scope {
-
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter
 			.debug_struct("Scope")
@@ -509,7 +499,6 @@ impl std::fmt::Debug for Scope {
 /// Immutable observation snapshot of one scope node.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Snapshot {
-
 	/// Whether the node is cancelled (including deadline expiry).
 	pub Cancelled:bool,
 
@@ -531,7 +520,6 @@ pub struct Snapshot {
 
 /// Armed cleanup guard returned by `Scope::Defer`.
 pub struct Cleanup_Guard {
-
 	/// Scope that owns the cleanup slot.
 	Scope:Scope,
 
@@ -546,7 +534,6 @@ pub struct Cleanup_Guard {
 }
 
 impl Cleanup_Guard {
-
 	/// Removes the cleanup without running it; returns whether it was armed.
 	pub fn Disarm(mut self) -> bool {
 		if !self.Armed {
@@ -601,7 +588,6 @@ impl Cleanup_Guard {
 }
 
 impl Drop for Cleanup_Guard {
-
 	fn drop(&mut self) {
 		if !self.Armed {
 			return;
@@ -621,7 +607,6 @@ impl Drop for Cleanup_Guard {
 }
 
 impl Inner {
-
 	/// Locks the node state, recovering a poisoned guard.
 	fn Lock(&self) -> MutexGuard<'_, State> {
 		self.State.lock().unwrap_or_else(crate::Poison::Recover::Fn)
@@ -680,7 +665,6 @@ impl Inner {
 }
 
 impl Drop for Inner {
-
 	// swallow-policy: justified: idempotent Finish in Drop; false means already
 	// cancelled
 	fn drop(&mut self) { let _ = self.Finish(Reason::Disposed); }

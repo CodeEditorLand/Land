@@ -2,13 +2,10 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		Select::Select::Fn(
 			vec![Row("a", "drop")],
-
 			|_| false,
-
 			|Each| Each.0.clone(),
 		)
 		.is_empty()

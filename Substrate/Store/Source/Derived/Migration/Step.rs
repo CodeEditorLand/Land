@@ -13,7 +13,6 @@
 /// One schema migration step for a derived kind.
 #[derive(Clone, Copy)]
 pub struct Type {
-
 	/// The derived kind whose rows the step transforms.
 	pub Kind:Kind::Enum,
 

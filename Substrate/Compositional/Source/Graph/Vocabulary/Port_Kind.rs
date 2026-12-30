@@ -3,7 +3,6 @@
 /// What a cell port carries.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Enum {
-
 	Fact,
 
 	Token,

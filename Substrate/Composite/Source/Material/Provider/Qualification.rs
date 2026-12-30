@@ -4,7 +4,6 @@
 /// evidence that admitted it.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Struct {
-
 	/// The `Division/Operation` address the qualification covers.
 	pub Operation:String,
 

@@ -6,6 +6,9 @@
 #[path = "Emit/Watch_And_Watch_Env_Deduplicate_While_Exact_Keeps_Duplicates.rs"]
 pub mod Watch_And_Watch_Env_Deduplicate_While_Exact_Keeps_Duplicates;
 
+#[path = "Emit/Watch_Existing_Records_Only_Existing_Paths.rs"]
+pub mod Watch_Existing_Records_Only_Existing_Paths;
+
 #[path = "Emit/Set_Flag_Value_Check_And_Warn_Replace_Or_Deduplicate.rs"]
 pub mod Set_Flag_Value_Check_And_Warn_Replace_Or_Deduplicate;
 

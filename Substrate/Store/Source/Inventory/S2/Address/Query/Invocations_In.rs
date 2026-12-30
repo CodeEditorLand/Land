@@ -8,7 +8,6 @@ pub fn Fn<'a>(
 
 	Cell:u64,
 ) -> Vec<&'a S2::Family::Invocation::Type> {
-
 	Spatial::Query::Filter::Linked_In::Fn(Invocations, Sequences, Cell)
 }
 

@@ -10,7 +10,6 @@
 //! - Returns owned entries; the ring keeps its capacity and drop count.
 
 impl super::Struct {
-
 	/// Drain every retained entry, oldest first.
 	pub fn Drain(&mut self) -> Vec<crate::Record::Entry::Struct> {
 		{

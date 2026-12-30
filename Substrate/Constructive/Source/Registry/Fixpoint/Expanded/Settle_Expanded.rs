@@ -11,8 +11,7 @@ pub fn Fn(
 
 	Spec:&[(&'static str, Registry_Render)],
 ) -> Result<usize, String> {
-
-	Directives.Watch(&Knowledge.to_string_lossy());
+	Directives.Watch_Existing(&Knowledge.to_string_lossy());
 
 	let mut Written = 0usize;
 

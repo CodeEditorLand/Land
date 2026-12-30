@@ -9,7 +9,6 @@
 //! - Any outstanding borrows must end before `reset` can be called.
 
 impl super::Scratch {
-
 	/// Reclaim every allocation.
 	pub fn reset(&mut self) {
 		self.arena.reset();

@@ -13,7 +13,6 @@ pub fn Fn(
 
 	Marked:&mut [bool],
 ) {
-
 	let Segments = Split_Top_Level(Tokens, Start, End, ",");
 
 	for (Seg_Start, Seg_End) in Segments {
@@ -57,7 +56,6 @@ pub fn Fn(
 		}
 
 		for Slot in Marked.iter_mut().take((Arrow + 2).min(End)).skip(Seg_Start)
-
 		{
 			*Slot = true;
 		}

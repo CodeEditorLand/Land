@@ -5,11 +5,13 @@
 /// digest and whose projection metadata exists skips the row table entirely.
 /// Otherwise rows whose stored bytes already equal the encoded bytes are left
 /// untouched, keys the write no longer owns are removed, and only changed rows
-/// are inserted. When `Projection` names `(projection, schema)`, the same
-/// transaction writes the `Metadata/<projection>` row
-/// `{ Schema, Scope: "global" }` and its canonical digest when the table
-/// content changed. Returns the number of rows inserted or replaced (the
-/// changed rows), not the size of the incoming row set.
+/// are inserted. The key order and canonical digest plan are computed before
+/// the transaction opens, so sorting and hashing never hold the write lock.
+/// When `Projection` names `(projection, schema)`, the same transaction writes
+/// the `Metadata/<projection>` row `{ Schema, Scope: "global" }` and its
+/// canonical digest when the table content changed. Returns the number of rows
+/// inserted or replaced (the changed rows), not the size of the incoming row
+/// set.
 pub fn Fn<T:Serialize>(
 	Store:&Path,
 
@@ -31,7 +33,6 @@ pub fn Fn<T:Serialize>(
 
 	Event:bool,
 ) -> Result<usize, String> {
-
 	// Validate before opening the write transaction: a cross-table validation
 	// reads other tables, and redb refuses a second handle on the same file
 	// while one is open.
@@ -52,7 +53,6 @@ pub fn Fn<T:Serialize>(
 
 		S!(Guard(
 			Seen.insert(At.clone()),
-
 			format!(
 				"duplicate key `{At}`: a family table holds one row per key"
 			)
@@ -80,9 +80,24 @@ pub fn Fn<T:Serialize>(
 	let Owners:Option<bbtree::unsync::BBTreeSet<String>> =
 		Scope.map(|Scope| Rows.iter().map(|Each| Scope(Each)).collect());
 
+	// A replacing write plans its key order and canonical digest before the
+	// transaction opens, so sorting and hashing never hold the single-writer
+	// lock; the same plan drives the changed-key pass inside the transaction.
+	let Plan = if Projection.is_some() && !Append && Owners.is_none() {
+		Some(Row_Diff::Plan::New(&Encoded))
+	} else {
+		None
+	};
+
 	let Written = crate::Foundation::Family::Txn::Fn(Store, || {
-		let (Removed_Raw, Written) =
-			Write_Active::Fn(At, &Encoded, &Owners, Projection, Append)?;
+		let (Removed_Raw, Written) = Write_Active::Fn(
+			At,
+			&Encoded,
+			&Owners,
+			Projection,
+			Append,
+			Plan.as_ref(),
+		)?;
 
 		// A key removed and re-inserted in the same write is an update, not a
 		// delete: the net removed set excludes the keys the write adds.
@@ -97,7 +112,6 @@ pub fn Fn<T:Serialize>(
 		Pending_Writes.with(|Cell| {
 			Cell.borrow_mut().push(format!(
 				"{Name}:{Count}\u{1}{Added}\u{1}{}",
-
 				Removed.join("\u{2}")
 			));
 		});

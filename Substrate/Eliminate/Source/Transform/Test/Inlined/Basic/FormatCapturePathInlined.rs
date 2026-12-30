@@ -2,7 +2,6 @@
 
 #[test]
 fn FormatCapturePathInlined() {
-
 	AssertEliminates(
 		r#"fn f() {
 			let X = Other;

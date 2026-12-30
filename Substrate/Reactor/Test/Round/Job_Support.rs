@@ -19,12 +19,10 @@
 use std::{sync::OnceLock, time::Duration};
 
 use ::Reactor::Job::{Event, Handle, Options, Snapshot};
-
 use tokio::sync::{mpsc, watch};
 
 /// One shared multi-thread Tokio runtime for the job suites.
 pub fn runtime() -> &'static tokio::runtime::Runtime {
-
 	static RUNTIME:OnceLock<tokio::runtime::Runtime> = OnceLock::new();
 
 	RUNTIME.get_or_init(|| {
@@ -41,19 +39,13 @@ pub fn start<K, T, E>(
 	options:Options,
 ) -> (
 	Handle<K, T, E>,
-
 	mpsc::UnboundedReceiver<Event<K, E>>,
-
 	tokio::task::JoinHandle<()>,
 )
-
 where
-	K: Clone + Eq + std::hash::Hash + Send + Sync + 'static,
-
+	K: Clone + Ord + Send + Sync + 'static,
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + Sync + 'static, {
-
 	let (sender, receiver) = mpsc::unbounded_channel();
 
 	let (handle, task) = ::Reactor::Job::start(options, move |event| {
@@ -67,7 +59,6 @@ where
 pub async fn next<K, E>(
 	receiver:&mut mpsc::UnboundedReceiver<Event<K, E>>,
 ) -> Event<K, E> {
-
 	tokio::time::timeout(Duration::from_secs(5), receiver.recv())
 		.await
 		.expect("job event within the deadline")
@@ -76,7 +67,6 @@ pub async fn next<K, E>(
 
 /// Poll `condition` with short sleeps for a bounded number of iterations.
 pub async fn eventually(mut condition:impl FnMut() -> bool) {
-
 	for _ in 0..2000 {
 		if condition() {
 			return;
@@ -95,12 +85,9 @@ pub async fn wait_for<K, E>(
 	condition:impl Fn(&Snapshot<K, E>) -> bool,
 ) where
 	K: Clone + Send + Sync + 'static,
-
 	E: Send + Sync + 'static, {
-
 	let _ = tokio::time::timeout(
 		Duration::from_secs(5),
-
 		view.wait_for(|snapshot| condition(snapshot)),
 	)
 	.await

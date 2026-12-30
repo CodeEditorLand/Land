@@ -45,13 +45,11 @@
 /// read sits inside a loop body, and whether a read sits inside a `move`
 /// closure or `async` block.
 pub fn Fn(Target:&str, Stmts:&[Stmt]) -> (usize, bool, bool, bool) {
-
 	// A block-level item named `Target` is in scope for the whole block, so
 	// no statement in `Stmts` reads the outer binding.
 	match Stmts
 		.iter()
 		.any(|Each| IsTopLevelShadow::Is_Item_Shadow(Each, Target))
-
 	{
 		true => return (0, false, false, false),
 

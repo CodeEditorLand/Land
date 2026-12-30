@@ -30,8 +30,9 @@
 //!   superseded flight because `Operations::cancel` awaits completion-mailbox
 //!   capacity; it never awaits inside `handle`.
 
-use std::{collections::HashMap, sync::Arc};
+use std::sync::Arc;
 
+use bbtree::unsync::BBTreeMap;
 use tokio::{sync::oneshot, task::JoinHandle};
 
 use super::{
@@ -47,7 +48,6 @@ use super::{
 	RecordKind_Impl::RecordKind,
 	Snapshot_Impl::Snapshot,
 };
-
 use crate::{
 	Actor::{Outbox, Reactor as ReactorTrait},
 	Completion,
@@ -61,7 +61,6 @@ use crate::{
 
 /// The single owner of job broker state.
 pub(super) struct Session<K, T, E> {
-
 	/// Normalized bounds and deadline.
 	options:Options,
 
@@ -78,7 +77,7 @@ pub(super) struct Session<K, T, E> {
 	view:Latest<Arc<Snapshot<K, E>>>,
 
 	/// Live flights by logical key.
-	in_flight:HashMap<K, Flight<T, E>>,
+	in_flight:BBTreeMap<K, Flight<T, E>>,
 
 	/// Current session generation.
 	generation:u64,
@@ -95,14 +94,10 @@ pub(super) struct Session<K, T, E> {
 
 impl<K, T, E> Session<K, T, E>
 where
-	K: Clone + Eq + std::hash::Hash + Send + Sync + 'static,
-
+	K: Clone + Ord + Send + Sync + 'static,
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + Sync + 'static,
-
 {
-
 	/// Build a session over an already-spawned operation runtime.
 	pub(super) fn new(
 		options:Options,
@@ -128,7 +123,7 @@ where
 
 			view,
 
-			in_flight:HashMap::new(),
+			in_flight:BBTreeMap::new(),
 
 			generation:0,
 
@@ -261,11 +256,8 @@ where
 			OperationOutcome::Failed(failure) => {
 				(
 					RecordKind::Failed,
-
 					RecordCause::Failed,
-
 					Some(failure.clone()),
-
 					Err(JobError::Failed(failure)),
 				)
 			},
@@ -273,11 +265,8 @@ where
 			OperationOutcome::Degraded(failure) => {
 				(
 					RecordKind::Failed,
-
 					RecordCause::Failed,
-
 					Some(failure.clone()),
-
 					Err(JobError::Degraded(failure)),
 				)
 			},
@@ -285,11 +274,8 @@ where
 			OperationOutcome::Cancelled => {
 				(
 					RecordKind::Cancelled,
-
 					RecordCause::Cancelled,
-
 					None,
-
 					Err(JobError::Cancelled),
 				)
 			},
@@ -297,11 +283,8 @@ where
 			OperationOutcome::TimedOut => {
 				(
 					RecordKind::TimedOut,
-
 					RecordCause::TimedOut,
-
 					None,
-
 					Err(JobError::TimedOut),
 				)
 			},
@@ -409,7 +392,6 @@ where
 
 				self.in_flight.insert(
 					key.clone(),
-
 					Flight {
 						op,
 						generation:self.generation,
@@ -442,7 +424,8 @@ where
 	/// Supersede every live flight with `error`, recording `Invalidated` rows,
 	/// signalling tokens, replying to waiters and spawning operation cancels.
 	fn supersede(&mut self, error:JobError<E>, cause:RecordCause) -> usize {
-		let flights:Vec<(K, Flight<T, E>)> = self.in_flight.drain().collect();
+		let flights:Vec<(K, Flight<T, E>)> =
+			std::mem::take(&mut self.in_flight).into_iter().collect();
 
 		let count = flights.len();
 
@@ -535,14 +518,10 @@ where
 
 impl<K, T, E> ReactorTrait for Session<K, T, E>
 where
-	K: Clone + Eq + std::hash::Hash + Send + Sync + 'static,
-
+	K: Clone + Ord + Send + Sync + 'static,
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + Sync + 'static,
-
 {
-
 	type Command = Command<K, T, E>;
 
 	type Event = Event<K, E>;
@@ -564,7 +543,6 @@ where
 					self.in_flight.iter().find_map(|(key, flight)| {
 						(flight.op == op).then(|| key.clone())
 					})
-
 				else {
 					self.stale_completion(op, out);
 

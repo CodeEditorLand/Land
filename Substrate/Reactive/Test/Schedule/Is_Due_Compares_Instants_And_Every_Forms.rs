@@ -12,7 +12,6 @@
 
 #[test]
 fn Fn() {
-
 	let Now = "2026-12-21T00:00:00Z";
 
 	assert!(Is_Due("2026-12-20T23:59:59Z", Now));

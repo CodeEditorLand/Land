@@ -34,13 +34,11 @@ pub mod Push;
 /// Events produced while handling one batch of commands or completions.
 #[derive(Debug, Clone, Default)]
 pub struct Outbox<E> {
-
 	/// Collected events in push order.
 	events:Vec<E>,
 }
 
 impl<E> IntoIterator for Outbox<E> {
-
 	type Item = E;
 
 	type IntoIter = std::vec::IntoIter<E>;
@@ -49,7 +47,6 @@ impl<E> IntoIterator for Outbox<E> {
 }
 
 impl<E> std::iter::Extend<E> for Outbox<E> {
-
 	fn extend<I:IntoIterator<Item = E>>(&mut self, events:I) {
 		self.events.extend(events);
 	}

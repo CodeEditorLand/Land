@@ -4,7 +4,6 @@
 /// `Shape`, enums become `Atom`; arity is the member count, the cover/path is
 /// the name's level-4 cell, the emit digest is the declaration's identity.
 pub fn Fn(Schemas:&[Schema::Type]) -> Vec<S2::Family::Shape::Type> {
-
 	let mut Out:Vec<S2::Family::Shape::Type> = Vec::new();
 
 	for Each in Schemas {
@@ -16,9 +15,7 @@ pub fn Fn(Schemas:&[Schema::Type]) -> Vec<S2::Family::Shape::Type> {
 
 		let Emit = Operational::Seal::Digest::Fn(&[
 			&Each.ID,
-
 			&Each.Name,
-
 			Each.SourceSHA256.as_deref().unwrap_or(""),
 		]);
 

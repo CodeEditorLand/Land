@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Out = Run("const A = 1;\nuse(A);\nconst X = A;\nfor (let I = 0; I < 2; I++) {\n	use(X);\n}\n").expect("inlined");
 
 	assert!(!Out.contains("const X"), "got: {Out}");

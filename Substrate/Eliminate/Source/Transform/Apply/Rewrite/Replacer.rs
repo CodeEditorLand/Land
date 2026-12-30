@@ -2,7 +2,6 @@
 
 /// The visitor that replaces the const's single read with its typed block.
 pub(super) struct Struct {
-
 	/// The const's name.
 	pub(super) Name:String,
 

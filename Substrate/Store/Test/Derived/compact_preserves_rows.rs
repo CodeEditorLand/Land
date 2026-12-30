@@ -1,7 +1,6 @@
 //! # LibraryStore::Test::Derived::compact_preserves_rows: compaction reclaims pages without changing rows
 
 fn Make(Index:usize) -> Row::Type {
-
 	Row::Type {
 		Kind:Kind::Enum::DecisionPolicy,
 
@@ -13,19 +12,19 @@ fn Make(Index:usize) -> Row::Type {
 
 				Value:Value::Enum::Text(String::from("OperationClass")),
 			},
-
 			Column::Type {
 				Name:String::from("Key"),
 
 				Value:Value::Enum::Text(format!("Row/{Index:03}")),
 			},
-
 			Column::Type {
 				Name:String::from("Value"),
 
-				Value:Value::Enum::Text(format!("TimeoutMs={Index}")),
+				Value:Value::Enum::Text(format!(
+					"TimeoutMs={Index:04}{}",
+					"x".repeat(1024)
+				)),
 			},
-
 			Column::Type {
 				Name:String::from("Reason"),
 
@@ -41,7 +40,6 @@ fn Make(Index:usize) -> Row::Type {
 
 #[test]
 fn Fn() {
-
 	let Store = crate::Support::Shared::Scratch::Fn("derived-compact");
 
 	let Many:Vec<Row::Type> = (0..64).map(Make).collect();
@@ -52,13 +50,23 @@ fn Fn() {
 
 	Replace::Fn(&Store, Kind::Enum::DecisionPolicy, &Few).expect("replaces");
 
-	let Compacted = Compact::Fn(&Store).expect("compacts");
+	let Policy = Compact::Policy::Struct {
+		Minimum_Reclaimable_Bytes:1,
 
-	let _ = Compacted;
+		Minimum_Free_Basis_Points:1,
+
+		Maximum_Write_Amplification_Basis_Points:u32::MAX,
+	};
+
+	let Outcome = Compact::Schedule::Fn(&Store, "derived-test", &Policy)
+		.expect("compacts");
+
+	assert!(Outcome.Compacted);
+
+	assert!(Outcome.Reclaimed_Bytes > 0);
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::Enum::DecisionPolicy).expect("reads"),
-
 		Few
 	);
 

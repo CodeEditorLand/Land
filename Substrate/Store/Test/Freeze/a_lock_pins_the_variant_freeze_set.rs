@@ -6,46 +6,30 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("lock");
 
 	Freeze::Write(
 		&At,
-
 		&[
 			Row(
 				"macos-arm64-desktop",
-
 				"Platform",
-
 				"vs/base/common/platform",
-
 				"isMacintosh",
-
 				"true",
 			),
-
 			Row(
 				"macos-arm64-desktop",
-
 				"Product",
-
 				"product",
-
 				"dataFolderName",
-
 				"\".fiddee\"",
 			),
-
 			Row(
 				"Server",
-
 				"Platform",
-
 				"vs/base/common/platform",
-
 				"isMacintosh",
-
 				"false",
 			),
 		],

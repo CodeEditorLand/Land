@@ -11,7 +11,7 @@
 //!   required.
 //! - Empty groups contribute no output value but still reserve their
 //!   destination for duplicate detection.
-//! - The result is a `BTreeMap` keyed by destination.
+//! - The result is a `BBTreeMap` keyed by destination.
 //!
 //! ## Limits
 //!
@@ -24,15 +24,12 @@ pub fn Fn<S, D, V, C>(
 	Combine:&C,
 
 	Order:FoldOrder,
-) -> Result<BTreeMap<D, V>, RemapError<S, D>>
+) -> Result<BBTreeMap<D, V>, RemapError<S, D>>
 where
 	D: Ord,
-
 	S: Ord,
-
 	C: Combine<Value = V>, {
-
-	let mut Tracked:BTreeMap<D, Option<V>> = BTreeMap::new();
+	let mut Tracked:BBTreeMap<D, Option<V>> = BBTreeMap::new();
 
 	for Group in Groups {
 		let Grouped { Destination, Items } = Group;
@@ -58,7 +55,7 @@ where
 		*Value_Slot = super::FoldCanonical::Fn(Values, Combine, Order);
 	}
 
-	let mut Folded:BTreeMap<D, V> = BTreeMap::new();
+	let mut Folded:BBTreeMap<D, V> = BBTreeMap::new();
 
 	for (Destination, Value) in Tracked {
 		if let Some(Value) = Value {
@@ -69,7 +66,7 @@ where
 	Ok(Folded)
 }
 
-use std::collections::{BTreeMap, btree_map::Entry};
+use bbtree::unsync::{BBTreeMap, bbtree_map::Entry};
 
 use super::{
 	Combine::Combine,

@@ -352,14 +352,14 @@ sequenceDiagram
 
 ## Handshake Guarantees 🛡️
 
-| Concern                  | Current behavior                                                                                                                                                    |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Extension-host handshake | `Ready` → InitData JSON → `Initialized`, then `RPCProtocol` starts; 30 s stalled-handshake timeout.                                                                 |
-| MainContext calls        | 565 generated methods, all `Relay`; six `Native` bootstrap replies; [Mountain][Mountain] ⛰️ `-32601`/`Unimplemented` degrades through `Passthrough`.                |
+| Concern                  | Current behavior                                                                                                                                                     |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Extension-host handshake | `Ready` → InitData JSON → `Initialized`, then `RPCProtocol` starts; 30 s stalled-handshake timeout.                                                                  |
+| MainContext calls        | 565 generated methods, all `Relay`; six `Native` bootstrap replies; [Mountain][Mountain] ⛰️ `-32601`/`Unimplemented` degrades through `Passthrough`.                 |
 | Reverse calls            | [Vine][Vine] 🌿 gRPC requests and notifications dispatch through `Protocol/Reverse.ts`; unmapped methods answer `Unmapped*`.                                         |
-| [Vine][Vine] 🌿 gRPC      | Loopback only, per-session `x-vine-auth-token`, optional TLS; [`Mountain`][Mountain] ⛰️ binds `127.0.0.1:50051`, [`Cocoon`][Cocoon] 🦋 binds `127.0.0.1:50052`.      |
+| [Vine][Vine] 🌿 gRPC     | Loopback only, per-session `x-vine-auth-token`, optional TLS; [`Mountain`][Mountain] ⛰️ binds `127.0.0.1:50051`, [`Cocoon`][Cocoon] 🦋 binds `127.0.0.1:50052`.      |
 | InitData                 | [`Mountain`][Mountain] ⛰️ writes `CocoonInitData.json` and sets `LAND_INIT_DATA_FILE`; [`Cocoon`][Cocoon] 🦋 reads and normalizes it, or synthesizes it when absent. |
-| Startup degradation      | A failed [Cocoon][Cocoon] 🦋 launch is logged and the workbench continues without extensions; [`Air`][Air] 🪁 failures are non-fatal.                                 |
+| Startup degradation      | A failed [Cocoon][Cocoon] 🦋 launch is logged and the workbench continues without extensions; [`Air`][Air] 🪁 failures are non-fatal.                                |
 
 ---
 

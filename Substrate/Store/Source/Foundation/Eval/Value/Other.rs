@@ -13,12 +13,10 @@
 
 /// Evaluate an unknown or Element-scoped family key.
 pub fn Fn(Store:&Path, Other:&str, ID:&str) -> Result<String, String> {
-
 	let mut Out = Hosted::Text::Builder::Struct::New();
 
 	if ["features", "reducers", "routes", "capabilities", "requirements", "all"]
 		.contains(&ID)
-
 	{
 		return super::super::Kind::Element::Fn(Store, Other, ID);
 	}

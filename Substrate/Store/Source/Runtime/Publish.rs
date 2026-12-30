@@ -45,7 +45,6 @@ pub fn Fn(
 
 	Variant:&str,
 ) -> Result<Published::Struct, String> {
-
 	if Element.is_empty() || Kind.is_empty() {
 		return Err(String::from(
 			"publish needs an element and a kind: an artefact nobody names \
@@ -106,5 +105,4 @@ pub fn Fn(
 use std::path::Path;
 
 use rayon::prelude::*;
-
 use Tabular::Storage::Table;

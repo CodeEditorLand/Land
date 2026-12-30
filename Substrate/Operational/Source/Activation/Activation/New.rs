@@ -11,7 +11,6 @@
 //!   `Ready`/`Allowed`.
 
 impl super::Struct {
-
 	/// Build a new activation after evaluating its guard.
 	pub fn New(
 		Cue:super::super::Cue::Struct,

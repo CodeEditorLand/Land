@@ -17,7 +17,6 @@
 /// A checked dense layout.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Layout {
-
 	Dims:Vec<usize>,
 
 	Strides:Vec<usize>,
@@ -28,7 +27,6 @@ pub struct Layout {
 }
 
 impl Layout {
-
 	/// Builds a layout from explicit dimensions, strides and offset.
 	pub fn New(
 		Dims:Vec<usize>,
@@ -144,7 +142,6 @@ impl Layout {
 }
 
 fn Product(Dims:&[usize]) -> Result<usize, ProjectError> {
-
 	let mut Value = 1usize;
 
 	for Dim in Dims {

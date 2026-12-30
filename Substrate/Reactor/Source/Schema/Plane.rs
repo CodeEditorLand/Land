@@ -16,7 +16,6 @@
 /// The surface family a descriptor was compiled from.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Plane {
-
 	/// The embedded `vscode.d.ts` API surface.
 	VSCodeAPI,
 
@@ -43,23 +42,15 @@ pub enum Plane {
 }
 
 impl Plane {
-
 	/// Every plane in declaration order.
 	pub const ALL:[Plane; 8] = [
 		Self::VSCodeAPI,
-
 		Self::RendererMain,
-
 		Self::RendererExtHost,
-
 		Self::ExtHostRPC,
-
 		Self::Wind,
-
 		Self::Contribution,
-
 		Self::State,
-
 		Self::Unknown,
 	];
 

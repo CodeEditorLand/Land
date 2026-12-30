@@ -12,7 +12,6 @@
 
 /// The Key table equals Key::Collect.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// The keys table is read once, here: the check below compares it with the
@@ -30,11 +29,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for Missing in Derived_Keys.difference(&Stored_Keys) {
 		Out.push(One(
 			"Key_Consistent",
-
 			Missing,
-
 			"Error",
-
 			"key is derived but not in the Keys table",
 		));
 	}
@@ -42,11 +38,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for Stale in Stored_Keys.difference(&Derived_Keys) {
 		Out.push(One(
 			"Key_Consistent",
-
 			Stale,
-
 			"Error",
-
 			"key is in the Keys table but no longer derived",
 		));
 	}

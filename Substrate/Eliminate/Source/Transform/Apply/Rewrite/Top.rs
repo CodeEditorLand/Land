@@ -2,7 +2,6 @@
 
 /// Inline a private top-level `const` used once in the file, or report none.
 pub(super) fn Fn(AST:&mut syn::File, Options:&Options::Struct) -> bool {
-
 	for Index in 0..AST.items.len() {
 		let syn::Item::Const(Const) = &AST.items[Index] else {
 			continue;
@@ -85,5 +84,4 @@ pub(super) fn Fn(AST:&mut syn::File, Options:&Options::Struct) -> bool {
 }
 
 use crate::{Contract::Options, Transform::Analyze::Safe};
-
 use super::Replacer;

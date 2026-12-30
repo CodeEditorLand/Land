@@ -7,13 +7,11 @@
 /// `State` is carried, not dropped: `Refused` is a decision the consumer must
 /// obey, and a record whose decision the reader ignores is decoration.
 pub fn Fn(Rows:&[crate::Contract::Route::Type]) -> Result<String, String> {
-
 	let List = Rows
 		.iter()
 		.map(|Each| {
 			format!(
 				"{}|{}|{}|{}",
-
 				Each.Command, Each.Handler, Each.Capability, Each.State
 			)
 		})
@@ -43,7 +41,6 @@ pub fn Fn(Rows:&[crate::Contract::Route::Type]) -> Result<String, String> {
 
 			pub const ROUTES:&[(&str, &str, &str, &str)] = &[ #(#Quadruples),* ];
 		},
-
 		&Header_Asset::Fn(Route_Header_Text::Const),
 	)
 }

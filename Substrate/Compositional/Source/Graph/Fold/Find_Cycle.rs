@@ -6,7 +6,6 @@ pub(in crate::Graph) fn Fn(
 
 	Connections:&[Connection],
 ) -> Option<Vec<String>> {
-
 	let mut Adjacency:BBTreeMap<String, Vec<String>> = BBTreeMap::new();
 
 	for Node in Nodes {
@@ -27,7 +26,6 @@ pub(in crate::Graph) fn Fn(
 	for Node in Adjacency.keys() {
 		if Colour.get(Node).copied().unwrap_or(0) == 0 {
 			if let Some(Cycle) = Visit(Node, &Adjacency, &mut Colour, &mut Path)
-
 			{
 				return Some(Cycle);
 			}

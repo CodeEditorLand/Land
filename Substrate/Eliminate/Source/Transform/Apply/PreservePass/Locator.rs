@@ -2,7 +2,6 @@
 
 /// The visitor that finds the one statement read of the const.
 pub(super) struct Struct<'a> {
-
 	/// The const's name.
 	pub(super) Name:&'a str,
 

@@ -11,7 +11,6 @@
 
 /// Whether `Line` begins with a delimiter that continues the previous line.
 pub fn Fn(Line:&str) -> bool {
-
 	match Line.trim_start().chars().next() {
 		Some('}') | Some(')') | Some(']') | Some(',') | Some(';') => true,
 

@@ -6,14 +6,11 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 	Allocator:&Allocator,
 ) -> Result<String, String> {
-
 	let Built = Build_Type(Type, Allocator)?;
 
 	let mut Parsed = crate::TypeScript::Parse::Fn::Fn(
 		Allocator,
-
 		"type __Tail = 0;",
-
 		SourceType::ts(),
 	);
 
@@ -36,10 +33,9 @@ pub(in crate::TypeScript::Machine) fn Fn(
 	Ok(Body.to_string())
 }
 
-use std::{collections::BTreeSet, path::Path};
+use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -65,9 +61,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

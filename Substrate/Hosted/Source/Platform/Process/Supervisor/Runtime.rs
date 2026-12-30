@@ -54,7 +54,6 @@ const STOP_SETTLE:Duration = Duration::from_secs(5);
 /// Why `Start` did not return a running child handle.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Start_Error {
-
 	/// The program could not be spawned; `Message` is the OS error text.
 	Spawn {
 		/// Program text as requested.
@@ -78,7 +77,6 @@ pub enum Start_Error {
 }
 
 impl std::fmt::Display for Start_Error {
-
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		match self {
 			Self::Spawn { Message, .. } => write!(Formatter, "{Message}"),
@@ -97,12 +95,10 @@ impl std::error::Error for Start_Error {}
 /// Cloneable handle to one named supervisor.
 #[derive(Clone)]
 pub struct Handle {
-
 	Inner:Arc<Supervisor_Inner>,
 }
 
 impl Handle {
-
 	/// Stable child identity.
 	pub fn Name(&self) -> String { self.Inner.Name.clone() }
 
@@ -136,7 +132,6 @@ impl Handle {
 
 /// One active attempt's cancellation control.
 struct Attempt_Control {
-
 	/// Generation this control belongs to.
 	Generation:u32,
 
@@ -146,7 +141,6 @@ struct Attempt_Control {
 
 /// Shared state of one named supervisor.
 pub(crate) struct Supervisor_Inner {
-
 	/// Stable child identity.
 	Name:String,
 
@@ -164,7 +158,6 @@ pub(crate) struct Supervisor_Inner {
 }
 
 impl Supervisor_Inner {
-
 	/// Idle supervisor state for `Name`.
 	fn New(Name:&str) -> Self {
 		Self {
@@ -185,34 +178,27 @@ impl Supervisor_Inner {
 type Spawn_Slot = Arc<Mutex<Option<oneshot::Sender<Result<u32, Start_Error>>>>>;
 
 /// Process-wide named supervisor table.
-static TABLE:LazyLock<Mutex<BTreeMap<String, Arc<Supervisor_Inner>>>> =
-	LazyLock::new(|| Mutex::new(BTreeMap::new()));
+static TABLE:LazyLock<Mutex<BBTreeMap<String, Arc<Supervisor_Inner>>>> =
+	LazyLock::new(|| Mutex::new(BBTreeMap::new()));
 
 /// Locks a standard mutex, recovering a poisoned guard.
 fn Lock<Value>(Mutex:&Mutex<Value>) -> MutexGuard<'_, Value> {
-
 	Mutex.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner())
 }
 
 /// Returns the named supervisor, creating an idle entry when absent.
 fn Entry(Name:&str) -> Arc<Supervisor_Inner> {
-
 	let mut Table = Lock(&TABLE);
 
-	if let Some(Existing) = Table.get(Name) {
-		return Arc::clone(Existing);
-	}
+	let Inner:&Arc<Supervisor_Inner> = Table
+		.entry(Name.to_string())
+		.or_insert_with(|| Arc::new(Supervisor_Inner::New(Name)));
 
-	let Inner = Arc::new(Supervisor_Inner::New(Name));
-
-	Table.insert(Name.to_string(), Arc::clone(&Inner));
-
-	Inner
+	Arc::clone(Inner)
 }
 
 /// Returns the named supervisor when it has ever been started or controlled.
 fn Lookup(Name:&str) -> Option<Arc<Supervisor_Inner>> {
-
 	Lock(&TABLE).get(Name).map(Arc::clone)
 }
 
@@ -220,7 +206,6 @@ fn Lookup(Name:&str) -> Option<Arc<Supervisor_Inner>> {
 pub async fn Start(
 	Specification:ChildSpecification,
 ) -> Result<Handle, Start_Error> {
-
 	let Inner = Entry(&Specification.Name);
 
 	let Now = tokio::time::Instant::now();
@@ -244,9 +229,7 @@ pub async fn Start(
 				// Never start a second actor for the same name while the
 				// previous one still owns its cancellation slot.
 				if Lock(&Inner.Active).is_some()
-
 					|| (State.Restart_Suppressed && State.Restart_In_Progress)
-
 				{
 					return Err(Start_Error::Stopping {
 						Name:Specification.Name.clone(),
@@ -284,13 +267,9 @@ pub async fn Start(
 	tokio::spawn(async move {
 		Run_Attempt(
 			Actor_Inner,
-
 			Actor_Specification,
-
 			Actor_Cancel,
-
 			Generation,
-
 			Spawn_Slot,
 		)
 		.await;
@@ -313,25 +292,21 @@ pub async fn Start(
 
 /// Returns the handle of a named supervisor that exists in the table.
 pub fn Handle(Name:&str) -> Option<Handle> {
-
 	Lookup(Name).map(|Inner| Handle { Inner })
 }
 
 /// Typed snapshot of a named supervisor, when it exists.
 pub fn Snapshot(Name:&str) -> Option<Supervisor_Snapshot> {
-
 	Lookup(Name).map(|Inner| Lock(&Inner.State).Snapshot())
 }
 
 /// Whether a named supervisor currently has an observable child.
 pub fn Is_Running(Name:&str) -> bool {
-
 	Lookup(Name).map(|Inner| Lock(&Inner.State).Is_Running()).unwrap_or(false)
 }
 
 /// Synchronously requests stop of a named supervisor's active child.
 pub fn Stop(Name:&str) -> bool {
-
 	match Lookup(Name) {
 		Some(Inner) => {
 			Request_Stop_Inner(&Inner);
@@ -345,7 +320,6 @@ pub fn Stop(Name:&str) -> bool {
 
 /// Requests stop and waits up to the settle bound for one named child.
 pub async fn Stop_And_Wait(Name:&str) -> bool {
-
 	match Lookup(Name) {
 		Some(Inner) => {
 			Request_Stop_Inner(&Inner);
@@ -363,7 +337,6 @@ pub async fn Stop_And_Wait(Name:&str) -> bool {
 
 /// Stops every named supervisor in ascending `(Shutdown_Order, Name)` order.
 pub async fn Stop_All() -> usize {
-
 	let Entries = Lookup_All();
 
 	let mut Ordered:Vec<(u32, String, Arc<Supervisor_Inner>)> = Entries
@@ -387,7 +360,6 @@ pub async fn Stop_All() -> usize {
 
 			matches!(
 				State.Phase,
-
 				Phase::Starting
 					| Phase::Ready
 					| Phase::Stopping
@@ -410,13 +382,11 @@ pub async fn Stop_All() -> usize {
 
 /// Snapshot of every named supervisor entry.
 fn Lookup_All() -> Vec<Arc<Supervisor_Inner>> {
-
 	Lock(&TABLE).values().map(Arc::clone).collect()
 }
 
 /// Waits until the named supervisor has settled.
 pub async fn Wait_Stopped(Name:&str) {
-
 	if let Some(Inner) = Lookup(Name) {
 		Wait_Stopped_Inner(&Inner).await;
 	}
@@ -427,38 +397,32 @@ pub fn Allow_Restart(Name:&str) { Lock(&Entry(Name).State).Allow_Restart(); }
 
 /// Marks the next exit of `Name` as deliberate.
 pub fn Suppress_Restart(Name:&str) {
-
 	Lock(&Entry(Name).State).Suppress_Restart();
 }
 
 /// Clears suppression and arms one forced reload restart for `Name`.
 pub fn Prepare_Reload_Restart(Name:&str) {
-
 	Lock(&Entry(Name).State).Prepare_Reload_Restart();
 }
 
 /// Drops a failed reload's one-shot force request for `Name`.
 pub fn Cancel_Reload_Restart(Name:&str) {
-
 	Lock(&Entry(Name).State).Cancel_Reload_Restart();
 }
 
 /// Atomically asks to begin a respawn of `Name`.
 pub fn Begin_Restart(Name:&str) -> Restart_Begin {
-
 	Lock(&Entry(Name).State).Begin_Restart()
 }
 
 /// Finishes a respawn attempt of `Name`.
 pub fn End_Restart(Name:&str, Success:bool) {
-
 	Lock(&Entry(Name).State).End_Restart(Success);
 }
 
 /// Queues a reload respawn of `Name` after `Delay` and emits
 /// `Restart_Scheduled` through the last installed sink.
 pub fn Schedule_Reload_Restart(Name:&str, Delay:Duration) {
-
 	let Inner = Entry(Name);
 
 	let Now = tokio::time::Instant::now();
@@ -475,7 +439,6 @@ pub fn Schedule_Reload_Restart(Name:&str, Delay:Duration) {
 
 	if let (Some(Sink), Restart_Decision::Restart_After { Attempt, Delay }) =
 		(Sink, Decision)
-
 	{
 		Sink(Supervisor_Event::Restart_Scheduled {
 			Name:Name.to_string(),
@@ -493,7 +456,6 @@ pub fn Schedule_Reload_Restart(Name:&str, Delay:Duration) {
 async fn Wait_Ready_Inner(
 	Inner:&Arc<Supervisor_Inner>,
 ) -> Result<(), Readiness_Failure> {
-
 	loop {
 		let Notified = Inner.Changed.notified();
 
@@ -514,7 +476,6 @@ async fn Wait_Ready_Inner(
 						State.Last_Error.clone().unwrap_or_else(|| {
 							if matches!(
 								State.Readiness,
-
 								Readiness_State::Failed
 							) {
 								String::from("readiness failed")
@@ -538,7 +499,6 @@ async fn Wait_Ready_Inner(
 
 /// Waits until the named supervisor leaves every active or backoff phase.
 async fn Wait_Stopped_Inner(Inner:&Arc<Supervisor_Inner>) {
-
 	loop {
 		let Notified = Inner.Changed.notified();
 
@@ -551,7 +511,6 @@ async fn Wait_Stopped_Inner(Inner:&Arc<Supervisor_Inner>) {
 
 			if !matches!(
 				State.Phase,
-
 				Phase::Starting
 					| Phase::Ready
 					| Phase::Stopping
@@ -568,7 +527,6 @@ async fn Wait_Stopped_Inner(Inner:&Arc<Supervisor_Inner>) {
 /// Synchronously requests stop: cancels the active attempt, releases the
 /// PID-scoped named lease and calls the tree fallback.
 fn Request_Stop_Inner(Inner:&Arc<Supervisor_Inner>) {
-
 	let (Effect, Cancel, Grace) = {
 		let mut State = Lock(&Inner.State);
 
@@ -610,7 +568,6 @@ async fn Run_Attempt(
 
 	Spawn_Slot:Spawn_Slot,
 ) {
-
 	let Name = Specification.Name.clone();
 
 	let Sink = Specification.Event_Sink.clone();
@@ -646,19 +603,12 @@ async fn Run_Attempt(
 	} else {
 		Some(tokio::spawn(Pump_Logs(
 			Stdout_Rx,
-
 			Log_Stream::Stdout,
-
 			Sink.clone(),
-
 			Name.clone(),
-
 			Correlation.clone(),
-
 			Generation,
-
 			Arc::clone(&Sequence),
-
 			Arc::clone(&PID_Slot),
 		)))
 	};
@@ -668,19 +618,12 @@ async fn Run_Attempt(
 	} else {
 		Some(tokio::spawn(Pump_Logs(
 			Stderr_Rx,
-
 			Log_Stream::Stderr,
-
 			Sink.clone(),
-
 			Name.clone(),
-
 			Correlation.clone(),
-
 			Generation,
-
 			Arc::clone(&Sequence),
-
 			Arc::clone(&PID_Slot),
 		)))
 	};
@@ -712,9 +655,7 @@ async fn Run_Attempt(
 
 		let Lease_Attached = match Lease::Attach(
 			PID,
-
 			Observer_Specification.Ownership,
-
 			Observer_Specification.Lease_Grace,
 		) {
 			Ok(Held_Lease) => {
@@ -740,7 +681,6 @@ async fn Run_Attempt(
 
 		let Immediate = matches!(
 			&Observer_Specification.Readiness,
-
 			Readiness_Probe::Immediate
 		);
 
@@ -788,15 +728,10 @@ async fn Run_Attempt(
 			tokio::spawn(async move {
 				Probe_Readiness(
 					Probe_Inner,
-
 					Probe_Specification,
-
 					Probe_Cancel,
-
 					Probe_Sink,
-
 					PID,
-
 					Generation,
 				)
 				.await;
@@ -890,9 +825,7 @@ async fn Run_Attempt(
 					let mut State = Lock(&Inner.State);
 
 					if matches!(State.Phase, Phase::Stopping)
-
 						|| matches!(State.Readiness, Readiness_State::Failed)
-
 					{
 						State.Note_Stopped(Some(Facts));
 
@@ -958,7 +891,6 @@ async fn Run_Attempt(
 									.Program
 									.display()
 									.to_string(),
-
 								Message.clone(),
 							)
 						},
@@ -970,7 +902,6 @@ async fn Run_Attempt(
 									.Program
 									.display()
 									.to_string(),
-
 								Message.clone(),
 							)
 						},
@@ -1018,7 +949,6 @@ async fn Run_Attempt(
 		let mut Active = Lock(&Inner.Active);
 
 		if Active.as_ref().map(|Attempt| Attempt.Generation) == Some(Generation)
-
 		{
 			*Active = None;
 		}
@@ -1054,26 +984,18 @@ async fn Pump_Logs(
 
 	PID_Slot:Arc<AtomicU32>,
 ) {
-
 	let mut Pending = Vec::new();
 
 	while let Some(Chunk) = Receiver.recv().await {
 		for Line in Push_Log_Chunk(&mut Pending, &Chunk, MAX_LOG_LINE) {
 			Emit_Log(
 				&Sink,
-
 				&Name,
-
 				&Correlation,
-
 				&PID_Slot,
-
 				Generation,
-
 				Stream,
-
 				&Sequence,
-
 				Line,
 			);
 		}
@@ -1082,19 +1004,12 @@ async fn Pump_Logs(
 	if let Some(Line) = Flush_Log_Pending(&mut Pending) {
 		Emit_Log(
 			&Sink,
-
 			&Name,
-
 			&Correlation,
-
 			&PID_Slot,
-
 			Generation,
-
 			Stream,
-
 			&Sequence,
-
 			Line,
 		);
 	}
@@ -1118,7 +1033,6 @@ fn Emit_Log(
 
 	Line:String,
 ) {
-
 	let Next = Sequence.fetch_add(1, Ordering::Relaxed).saturating_add(1);
 
 	Sink(Supervisor_Event::Log(Log_Record {
@@ -1152,7 +1066,6 @@ async fn Probe_Readiness(
 
 	Generation:u32,
 ) {
-
 	let Probe = Specification.Readiness.clone();
 
 	let Timeout = Probe.Timeout();
@@ -1290,7 +1203,6 @@ mod Test {
 
 		let Specification = ChildSpecification::New(
 			"supervisor-test-echo",
-
 			Echo_Command("hello-supervisor"),
 		)
 		.With_Event_Sink(Collecting_Sink(&Events));
@@ -1317,7 +1229,6 @@ mod Test {
 					} => {
 						Some((
 							Name.clone(),
-
 							*PID,
 							*Generation,
 							Correlation.clone(),
@@ -1348,7 +1259,6 @@ mod Test {
 
 		assert!(Logs.iter().any(|Record| {
 			Record.Line.contains("hello-supervisor")
-
 				&& Record.Correlation == "supervisor-test-echo#g1"
 		}));
 
@@ -1460,7 +1370,6 @@ mod Test {
 
 		let Adopted = Start(ChildSpecification::New(
 			"supervisor-test-adopt",
-
 			Echo_Command("ignored"),
 		))
 		.await
@@ -1476,7 +1385,6 @@ mod Test {
 
 		let Result = Start(ChildSpecification::New(
 			"supervisor-test-stopping",
-
 			Echo_Command("late"),
 		))
 		.await;
@@ -1488,7 +1396,6 @@ mod Test {
 	async fn Supervisor_Spawn_Failure_Settles_Before_Start_Returns_Error() {
 		let Specification = ChildSpecification::New(
 			"supervisor-test-spawn-failure",
-
 			crate::Process::Specification::New(
 				"definitely-not-a-real-supervisor-test-program",
 			),
@@ -1543,7 +1450,6 @@ mod Test {
 }
 
 use std::{
-	collections::BTreeMap,
 	sync::{
 		Arc,
 		LazyLock,
@@ -1554,6 +1460,7 @@ use std::{
 	time::Duration,
 };
 
+use bbtree::unsync::BBTreeMap;
 use tokio::sync::{Notify, mpsc, oneshot};
 
 use super::{
@@ -1575,7 +1482,6 @@ use super::{
 	Supervisor_Snapshot,
 	Supervisor_State,
 };
-
 use crate::{
 	Platform::Process::{Lease, Registry, Terminate_Tree},
 	Process::{Cancellation, Error as Process_Error, Output, Run},

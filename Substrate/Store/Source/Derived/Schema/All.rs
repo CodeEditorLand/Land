@@ -16,879 +16,476 @@
 
 static DecisionPolicy_Columns:&[Column::Type] = &[
 	Column::Text("Key"),
-
 	Column::Text("Kind"),
-
 	Column::Text("Provenance"),
-
 	Column::Text("Reason"),
-
 	Column::Text("Value"),
 ];
 
 static StateAuthority_Columns:&[Column::Type] = &[
 	Column::Text("Authority"),
-
 	Column::TextList("Channels"),
-
 	Column::Unsigned("Deleted"),
-
 	Column::TextList("DomMirrors"),
-
 	Column::Unsigned("Gated"),
-
 	Column::TextList("InstallSites"),
-
 	Column::TextList("Mirrors"),
-
 	Column::Unsigned("Pending"),
-
 	Column::TextList("Projections"),
-
 	Column::TextList("RemovedSymbols"),
-
 	Column::Unsigned("ReportOnly"),
-
 	Column::TextList("SourceDigests"),
-
 	Column::TextList("UpstreamServices"),
 ];
 
 static CrossLanguage_Columns:&[Column::Type] = &[
 	Column::Text("Contract"),
-
 	Column::Text("Doc"),
-
 	Column::TextList("Fields"),
-
 	Column::Text("Kind"),
-
 	Column::TextList("Pins"),
-
 	Column::Text("Schema"),
-
 	Column::Text("SourceDigest"),
 ];
 
 static MainThreadProtocol_Columns:&[Column::Type] = &[
 	Column::Flag("Async"),
-
 	Column::TextList("Channels"),
-
 	Column::Text("Direction"),
-
 	Column::Flag("Event"),
-
 	Column::Text("EventForwarding"),
-
 	Column::Text("Guard"),
-
 	Column::Text("Method"),
-
 	Column::Flag("MountainForward"),
-
 	Column::Text("MountainReply"),
-
 	Column::Text("ObjectKey"),
-
 	Column::Text("Origin"),
-
 	Column::Text("Owner"),
-
 	Column::TextList("ParameterShape"),
-
 	Column::Text("Payload"),
-
 	Column::Text("Policy"),
-
 	Column::Text("ProviderIDOwner"),
-
 	Column::Flag("RawRelay"),
-
 	Column::Text("Refresh"),
-
 	Column::Flag("Register"),
-
 	Column::Text("Request"),
-
 	Column::Flag("RequiresReplyRouting"),
-
 	Column::Text("Response"),
-
 	Column::Flag("ReturnVoid"),
-
 	Column::Text("Shape"),
-
 	Column::Text("SideEffect"),
-
 	Column::Text("StockReply"),
-
 	Column::TextList("TypeNames"),
-
 	Column::Text("Wire"),
 ];
 
 static ConfigurationModel_Columns:&[Column::Type] = &[
 	Column::Text("Default"),
-
 	Column::Text("Description"),
-
 	Column::TextList("Enum"),
-
 	Column::Flag("HasDefault"),
-
 	Column::Unsigned("Line"),
-
 	Column::Text("Module"),
-
 	Column::Text("Owner"),
-
 	Column::TextList("Scope"),
-
 	Column::Text("Source"),
-
 	Column::Text("Type"),
 ];
 
 static FeatureGraph_Columns:&[Column::Type] = &[
 	Column::Text("Base"),
-
 	Column::TextList("Capabilities"),
-
 	Column::Text("Capability"),
-
 	Column::TextList("CargoFeatures"),
-
 	Column::Text("CargoProfile"),
-
 	Column::Text("Classification"),
-
 	Column::TextList("Conformance"),
-
 	Column::Text("Consumer"),
-
 	Column::Text("Default"),
-
 	Column::TextList("Defines"),
-
 	Column::TextList("DerivedFeatures"),
-
 	Column::Text("Domain"),
-
 	Column::TextList("EnabledFeatures"),
-
 	Column::Text("ExtensionHost"),
-
 	Column::TextList("ExtensionHosts"),
-
 	Column::Text("Feature"),
-
 	Column::Text("Flavor"),
-
 	Column::TextList("Flavors"),
-
 	Column::Text("Format"),
-
 	Column::Text("From"),
-
 	Column::Text("GateKind"),
-
 	Column::TextList("Hosts"),
-
 	Column::Text("ID"),
-
 	Column::Text("Kind"),
-
 	Column::Text("Name"),
-
 	Column::Text("NonReactor"),
-
 	Column::Text("Owner"),
-
 	Column::Text("Path"),
-
 	Column::Text("Policy"),
-
 	Column::Text("Producer"),
-
 	Column::TextList("ProfileFeatures"),
-
 	Column::TextList("Profiles"),
-
 	Column::Text("Provenance"),
-
 	Column::Text_Or_Flag("Reactor"),
-
 	Column::TextList("Requires"),
-
 	Column::Text("Shell"),
-
 	Column::Text("Strategy"),
-
 	Column::Text("Summary"),
-
 	Column::TextList("TestHooks"),
-
 	Column::TextList("Tiers"),
-
 	Column::Text("To"),
-
 	Column::Text("Transport"),
-
 	Column::TextList("Transports"),
-
 	Column::Text("Type"),
-
 	Column::Text("Value"),
-
 	Column::TextList("Values"),
-
 	Column::Text("Workbench"),
-
 	Column::TextList("Workbenches"),
 ];
 
 static KnowledgeDCEPlan_Columns:&[Column::Type] = &[
 	Column::Flag("Flag"),
-
 	Column::Text("Kind"),
-
 	Column::Unsigned("Number"),
-
 	Column::Text("Path"),
-
 	Column::Text("Section"),
-
 	Column::Text("Text"),
 ];
 
 static KnowledgeDCEState_Columns:&[Column::Type] = &[
 	Column::Flag("Flag"),
-
 	Column::Text("Kind"),
-
 	Column::Unsigned("Number"),
-
 	Column::Text("Path"),
-
 	Column::Text("Section"),
-
 	Column::Text("Text"),
 ];
 
 static ContributionGraphReport_Columns:&[Column::Type] = &[
 	Column::Unsigned("ActivationEvents"),
-
 	Column::Unsigned("ActivationRefs"),
-
 	Column::Unsigned("APIProposals"),
-
 	Column::Text("Browser"),
-
 	Column::Text("Code"),
-
 	Column::Text("Command"),
-
 	Column::Flag("CommandKnown"),
-
 	Column::Unsigned("Commands"),
-
 	Column::Text("Confidence"),
-
 	Column::Unsigned("Configurations"),
-
 	Column::Text("Container"),
-
 	Column::Flag("ContainerKnown"),
-
 	Column::Unsigned("ContextKeys"),
-
 	Column::Flag("Declared"),
-
 	Column::Text("Digest"),
-
 	Column::Text("Directory"),
-
 	Column::Unsigned("Edges"),
-
 	Column::TextList("EnabledBy"),
-
 	Column::Text("Event"),
-
 	Column::Text("Expression"),
-
 	Column::Text("Extension"),
-
 	Column::Unsigned("ExtensionDependencies"),
-
 	Column::Text("ExtensionHost"),
-
 	Column::Unsigned("ExtensionPoints"),
-
 	Column::Unsigned("ExtensionRefs"),
-
 	Column::Unsigned("Extensions"),
-
 	Column::Unsigned("FactRefs"),
-
 	Column::TextList("Features"),
-
 	Column::TextList("FileExtensions"),
-
 	Column::Unsigned("Findings"),
-
 	Column::Text("From"),
-
 	Column::Unsigned("Gates"),
-
 	Column::Unsigned("Grammars"),
-
 	Column::Text("Group"),
-
 	Column::Text("ID"),
-
 	Column::TextList("ImportedBy"),
-
 	Column::Unsigned("Inputs"),
-
 	Column::Text("Key"),
-
 	Column::Unsigned("KeybindingRefs"),
-
 	Column::Unsigned("Keybindings"),
-
 	Column::Text("Kind"),
-
 	Column::Text("Label"),
-
 	Column::Text("Language"),
-
 	Column::Unsigned("Languages"),
-
 	Column::Unsigned("Line"),
-
 	Column::Unsigned("LiveActivationEvents"),
-
 	Column::Unsigned("LiveAPIProposals"),
-
 	Column::Unsigned("LiveCommands"),
-
 	Column::Unsigned("LiveConfigurations"),
-
 	Column::Unsigned("LiveContextKeys"),
-
 	Column::TextList("LiveEntries"),
-
 	Column::Unsigned("LiveExtensionDependencies"),
-
 	Column::Unsigned("LiveExtensionPoints"),
-
 	Column::Unsigned("LiveExtensions"),
-
 	Column::Unsigned("LiveGrammars"),
-
 	Column::Unsigned("LiveKeybindings"),
-
 	Column::Unsigned("LiveLanguages"),
-
 	Column::Unsigned("LiveMenus"),
-
 	Column::Unsigned("LiveModules"),
-
 	Column::Unsigned("Liveness"),
-
 	Column::Unsigned("LiveProfiles"),
-
 	Column::Unsigned("LiveThemes"),
-
 	Column::Unsigned("LiveViewContainers"),
-
 	Column::Unsigned("LiveViews"),
-
 	Column::Text("Location"),
-
 	Column::Text("Main"),
-
 	Column::Text("Menu"),
-
 	Column::Unsigned("MenuRefs"),
-
 	Column::Unsigned("Menus"),
-
 	Column::Text("Message"),
-
 	Column::Text("Module"),
-
 	Column::TextList("Modules"),
-
 	Column::Text("Name"),
-
 	Column::Flag("Orphan"),
-
 	Column::Unsigned("Orphans"),
-
 	Column::Text("Owner"),
-
 	Column::TextList("Owners"),
-
 	Column::Text("Path"),
-
 	Column::Text("Platform"),
-
 	Column::Text("Product"),
-
 	Column::Text("Profile"),
-
 	Column::Unsigned("Profiles"),
-
 	Column::Text("Proposal"),
-
 	Column::Unsigned("PruneCandidates"),
-
 	Column::TextList("ReachableIn"),
-
 	Column::TextList("ReachableSides"),
-
 	Column::Text("Reason"),
-
 	Column::Flag("Referenced"),
-
 	Column::Unsigned("References"),
-
 	Column::Flag("Resolved"),
-
 	Column::Text("Schema"),
-
 	Column::Text("ScopeName"),
-
 	Column::Text("Severity"),
-
 	Column::Text("SHA256"),
-
 	Column::Text("Shell"),
-
 	Column::Text("Side"),
-
 	Column::Text("Source"),
-
 	Column::Text("Subject"),
-
 	Column::Unsigned("Themes"),
-
 	Column::Text("Title"),
-
 	Column::Text("To"),
-
 	Column::Text("Type"),
-
 	Column::Text("UITheme"),
-
 	Column::Text("Variant"),
-
 	Column::Text("Version"),
-
 	Column::Unsigned("ViewContainers"),
-
 	Column::Unsigned("Views"),
-
 	Column::Text("When"),
-
 	Column::Text("Workbench"),
-
 	Column::Unsigned("WorkbenchModules"),
 ];
 
 static ProvenanceLedger_Columns:&[Column::Type] = &[
 	Column::Text("Certificate"),
-
 	Column::Text("Digest"),
-
 	Column::Text("Domain"),
-
 	Column::Text("Generator"),
-
 	Column::Text("ID"),
-
 	Column::Text("Input"),
-
 	Column::TextList("Inputs"),
-
 	Column::Text("Key"),
-
 	Column::Text("Kind"),
-
 	Column::Text("Ledger"),
-
 	Column::Text("Machine"),
-
 	Column::Unsigned("Order"),
-
 	Column::TextList("Outputs"),
-
 	Column::Text("Policy"),
-
 	Column::Text("Producer"),
-
 	Column::Text("Regen"),
-
 	Column::Text("Schema"),
-
 	Column::Text("Version"),
 ];
 
 static IdentifierVocabulary_Columns:&[Column::Type] = &[
 	Column::Text("Identifier"),
-
 	Column::Text("Member"),
-
 	Column::Unsigned("Ordinal"),
-
 	Column::Text("Vocabulary"),
 ];
 
 static ContributionRegistry_Columns:&[Column::Type] = &[
 	Column::Unsigned("Activation_Count"),
-
 	Column::Text("Arguments"),
-
 	Column::Text("Capability"),
-
 	Column::Text("Command"),
-
 	Column::Text("Container"),
-
 	Column::Text("Derivation"),
-
 	Column::TextList("Enablement"),
-
 	Column::Text("Event"),
-
 	Column::Text("Expression"),
-
 	Column::Text("Extension"),
-
 	Column::Text("Group"),
-
 	Column::Text("Handler_Key"),
-
 	Column::Flag("Has_Default"),
-
 	Column::Text("ID"),
-
 	Column::Text("Key"),
-
 	Column::Unsigned("Keybinding_Count"),
-
 	Column::TextList("Keybindings"),
-
 	Column::Text("Kind"),
-
 	Column::Unsigned("Line"),
-
 	Column::TextList("Manifest_Owners"),
-
 	Column::Text("Menu"),
-
 	Column::Unsigned("Menu_Count"),
-
 	Column::TextList("Menus"),
-
 	Column::Text("Module"),
-
 	Column::TextList("Modules"),
-
 	Column::Text("Name"),
-
 	Column::Text("Owner"),
-
 	Column::Text("Platform"),
-
 	Column::Flag("Routed"),
-
 	Column::Text("Scope"),
-
 	Column::Text("Side"),
-
 	Column::Text("Source"),
-
 	Column::Text("Source_Owner"),
-
 	Column::Text("State"),
-
 	Column::Text("Subject"),
-
 	Column::Text("Type"),
-
 	Column::TextList("Views"),
-
 	Column::Text("When"),
 ];
 
 static ImplementationState_Columns:&[Column::Type] = &[
 	Column::Text("Agent"),
-
 	Column::TextList("Affects"),
-
 	Column::Text("Basis"),
-
 	Column::Text("Candidate"),
-
 	Column::TextList("Checked"),
-
 	Column::Text("CountName"),
-
 	Column::Unsigned("CountValue"),
-
 	Column::Text("Declaration"),
-
 	Column::TextList("DerivedFrom"),
-
 	Column::Text("Directory"),
-
 	Column::Text("Event"),
-
 	Column::TextList("Evidence"),
-
 	Column::Text("Family"),
-
 	Column::TextList("Findings"),
-
 	Column::Text("From"),
-
 	Column::Text("Guard"),
-
 	Column::Text("ID"),
-
 	Column::Unsigned("Implemented"),
-
 	Column::Flag("InFlight"),
-
 	Column::Text("Kind"),
-
 	Column::Text("Meaning"),
-
 	Column::Unsigned("Missing"),
-
 	Column::Text("Mode"),
-
 	Column::Text("Module"),
-
 	Column::Text("Name"),
-
 	Column::Text("Note"),
-
 	Column::Text("Owner"),
-
 	Column::Text("Path"),
-
 	Column::Text("Provider"),
-
 	Column::Text("Revision"),
-
 	Column::Unsigned("RowCount"),
-
 	Column::Text("Schema"),
-
 	Column::TextList("Scope"),
-
 	Column::Text("Section"),
-
 	Column::Text("SourceID"),
-
 	Column::Text("SourceKind"),
-
 	Column::Text("SourcePath"),
-
 	Column::Text("SourceRole"),
-
 	Column::Unsigned("SourceRows"),
-
 	Column::Text("Stage"),
-
 	Column::Text("State"),
-
 	Column::Text("Status"),
-
 	Column::Text("Task"),
-
 	Column::Text("Text"),
-
 	Column::Text("To"),
-
 	Column::Unsigned("SurfaceRows"),
 ];
 
 static ReactorConformanceCertificate_Columns:&[Column::Type] = &[
 	Column::Unsigned("CertificateCount"),
-
 	Column::Unsigned("Checks"),
-
 	Column::Flag("Exact"),
-
 	Column::Unsigned("ExactCertificateCount"),
-
 	Column::Unsigned("ExactSurfaceCount"),
-
 	Column::TextList("ExactSurfaces"),
-
 	Column::Unsigned("Failed"),
-
 	Column::TextList("Families"),
-
 	Column::Text("Family"),
-
 	Column::Unsigned("FamilyCount"),
-
 	Column::Text("Fidelity"),
-
 	Column::Unsigned("Gaps"),
-
 	Column::Text("Generator"),
-
 	Column::Text("Oracle"),
-
 	Column::Unsigned("Passed"),
-
 	Column::Unsigned("SchemaVersion"),
-
 	Column::Text("Suite"),
-
 	Column::Unsigned("Suites"),
-
 	Column::Text("Surface"),
-
 	Column::Unsigned("Unsupported"),
 ];
 
 static GenerationRegistry_Columns:&[Column::Type] = &[
 	Column::Text("Kind"),
-
 	Column::Unsigned("Order"),
-
 	Column::Text("ID"),
-
 	Column::Text("Name"),
-
 	Column::Text("Root"),
-
 	Column::TextList("Provides"),
-
 	Column::Text("Domain"),
-
 	Column::Text("Owner"),
-
 	Column::Text("Producer"),
-
 	Column::Text("Source"),
-
 	Column::Text("Version"),
-
 	Column::Text("Schema"),
-
 	Column::Text("Certificate"),
-
 	Column::Text("CertificatePolicy"),
-
 	Column::Text("Regen"),
-
 	Column::Text("Policy"),
-
 	Column::Text("Status"),
-
 	Column::Text("Model"),
-
 	Column::TextList("Inputs"),
-
 	Column::TextList("Outputs"),
-
 	Column::Text("Renderer"),
-
 	Column::Text("Effect"),
-
 	Column::Text("Gate"),
-
 	Column::Text("Detail"),
-
 	Column::Text("Mode"),
-
 	Column::TextList("Writers"),
-
 	Column::Text("Path"),
 ];
 
 static Protocol_Columns:&[Column::Type] = &[
 	Column::Unsigned("DispatchCount"),
-
 	Column::Text("DispatchDigest"),
-
 	Column::Unsigned("GapCount"),
-
 	Column::Text("GapDigest"),
-
 	Column::Unsigned("HandlerCount"),
-
 	Column::Text("HandlerDigest"),
-
 	Column::Text("Match"),
-
 	Column::Text("Method"),
-
 	Column::Unsigned("MethodCount"),
-
 	Column::Text("MethodDigest"),
-
 	Column::Text("Provider"),
-
 	Column::Text("Reason"),
-
 	Column::Text("RowKind"),
-
 	Column::Text("Shape"),
-
 	Column::Text("Side"),
-
 	Column::Text("State"),
-
 	Column::Text("Surface"),
-
 	Column::Text("Tile"),
 ];
 
 static Surface_Columns:&[Column::Type] = &[
 	Column::Text("Args"),
-
 	Column::Unsigned("GeneratedCount"),
-
 	Column::Text("GeneratedDigest"),
-
 	Column::Text("Kind"),
-
 	Column::Text("Match"),
-
 	Column::Unsigned("NativeCount"),
-
 	Column::Text("NativeDigest"),
-
 	Column::Unsigned("OverrideCount"),
-
 	Column::Text("OverrideDigest"),
-
 	Column::Text("Provider"),
-
 	Column::Text("Result"),
-
 	Column::Text("RowKind"),
-
 	Column::Text("State"),
-
 	Column::Text("Surface"),
-
 	Column::Text("Tile"),
 ];
 
 static Declarations:[Declaration::Type; 17] = [
 	Declaration::Type {
-
 		Kind:Kind::Enum::DecisionPolicy,
 
 		Producer:"Maintain.DecisionPolicy",
@@ -897,9 +494,7 @@ static Declarations:[Declaration::Type; 17] = [
 
 		Columns:DecisionPolicy_Columns,
 	},
-
 	Declaration::Type {
-
 		Kind:Kind::Enum::StateAuthority,
 
 		Producer:"Maintain.StateAuthority",
@@ -908,9 +503,7 @@ static Declarations:[Declaration::Type; 17] = [
 
 		Columns:StateAuthority_Columns,
 	},
-
 	Declaration::Type {
-
 		Kind:Kind::Enum::CrossLanguage,
 
 		Producer:"Maintain.Codegen.DTO",
@@ -919,9 +512,7 @@ static Declarations:[Declaration::Type; 17] = [
 
 		Columns:CrossLanguage_Columns,
 	},
-
 	Declaration::Type {
-
 		Kind:Kind::Enum::MainThreadProtocol,
 
 		Producer:"Maintain.Codegen.MainThreadProtocol",
@@ -930,9 +521,7 @@ static Declarations:[Declaration::Type; 17] = [
 
 		Columns:MainThreadProtocol_Columns,
 	},
-
 	Declaration::Type {
-
 		Kind:Kind::Enum::ConfigurationModel,
 
 		Producer:"Rest.Fact.Upstream.Contribution",
@@ -941,9 +530,7 @@ static Declarations:[Declaration::Type; 17] = [
 
 		Columns:ConfigurationModel_Columns,
 	},
-
 	Declaration::Type {
-
 		Kind:Kind::Enum::FeatureGraph,
 
 		Producer:"Maintain.FeatureCore",
@@ -952,9 +539,7 @@ static Declarations:[Declaration::Type; 17] = [
 
 		Columns:FeatureGraph_Columns,
 	},
-
 	Declaration::Type {
-
 		Kind:Kind::Enum::KnowledgeDCEPlan,
 
 		Producer:"Maintain.KnowledgeDCE",
@@ -963,9 +548,7 @@ static Declarations:[Declaration::Type; 17] = [
 
 		Columns:KnowledgeDCEPlan_Columns,
 	},
-
 	Declaration::Type {
-
 		Kind:Kind::Enum::KnowledgeDCEState,
 
 		Producer:"Maintain.KnowledgeDCE",
@@ -974,9 +557,7 @@ static Declarations:[Declaration::Type; 17] = [
 
 		Columns:KnowledgeDCEState_Columns,
 	},
-
 	Declaration::Type {
-
 		Kind:Kind::Enum::ContributionGraphReport,
 
 		Producer:"Maintain.ContributionGraph",
@@ -985,9 +566,7 @@ static Declarations:[Declaration::Type; 17] = [
 
 		Columns:ContributionGraphReport_Columns,
 	},
-
 	Declaration::Type {
-
 		Kind:Kind::Enum::ProvenanceLedger,
 
 		Producer:"Maintain.Provenance",
@@ -996,9 +575,7 @@ static Declarations:[Declaration::Type; 17] = [
 
 		Columns:ProvenanceLedger_Columns,
 	},
-
 	Declaration::Type {
-
 		Kind:Kind::Enum::IdentifierVocabulary,
 
 		Producer:"Maintain.Codegen.Identity",
@@ -1007,9 +584,7 @@ static Declarations:[Declaration::Type; 17] = [
 
 		Columns:IdentifierVocabulary_Columns,
 	},
-
 	Declaration::Type {
-
 		Kind:Kind::Enum::ContributionRegistry,
 
 		Producer:"Rest.Fact.Upstream.Contribution",
@@ -1018,9 +593,7 @@ static Declarations:[Declaration::Type; 17] = [
 
 		Columns:ContributionRegistry_Columns,
 	},
-
 	Declaration::Type {
-
 		Kind:Kind::Enum::ImplementationState,
 
 		Producer:"Maintain.Derive.Implementation",
@@ -1029,9 +602,7 @@ static Declarations:[Declaration::Type; 17] = [
 
 		Columns:ImplementationState_Columns,
 	},
-
 	Declaration::Type {
-
 		Kind:Kind::Enum::ReactorConformanceCertificate,
 
 		Producer:"Mountain.ReactorConformance",
@@ -1040,9 +611,7 @@ static Declarations:[Declaration::Type; 17] = [
 
 		Columns:ReactorConformanceCertificate_Columns,
 	},
-
 	Declaration::Type {
-
 		Kind:Kind::Enum::GenerationRegistry,
 
 		Producer:"Maintain.Registry",
@@ -1051,9 +620,7 @@ static Declarations:[Declaration::Type; 17] = [
 
 		Columns:GenerationRegistry_Columns,
 	},
-
 	Declaration::Type {
-
 		Kind:Kind::Enum::Protocol,
 
 		Producer:"Maintain.Codegen.Protocol",
@@ -1062,9 +629,7 @@ static Declarations:[Declaration::Type; 17] = [
 
 		Columns:Protocol_Columns,
 	},
-
 	Declaration::Type {
-
 		Kind:Kind::Enum::Surface,
 
 		Producer:"Maintain.Codegen.Surface",
@@ -1079,5 +644,4 @@ static Declarations:[Declaration::Type; 17] = [
 pub fn Fn() -> &'static [Declaration::Type] { &Declarations }
 
 use super::{Column, Declaration};
-
 use crate::Derived::Kind;

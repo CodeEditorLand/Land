@@ -1,7 +1,6 @@
 //! # Constructive::Test::CfgGate::Support::Declarations: The `(ID, Feature)` pairs declared in `Defaults_Decl.rs`.
 
 pub fn Fn(Text:&str) -> Vec<(String, String)> {
-
 	let mut Out = Vec::new();
 
 	let mut Pending:Option<String> = None;
@@ -39,13 +38,11 @@ pub fn Fn(Text:&str) -> Vec<(String, String)> {
 			Pending = None;
 		} else if let Some(Value) =
 			Quoted_After(Rest, "Capability_Feature::Fn(\"")
-
 		{
 			Out.push((ID, Capability_Feature(&Value)));
 
 			Pending = None;
 		} else if let Some(Value) = Quoted_After(Rest, "Capability_Feature(\"")
-
 		{
 			Out.push((ID, Capability_Feature(&Value)));
 

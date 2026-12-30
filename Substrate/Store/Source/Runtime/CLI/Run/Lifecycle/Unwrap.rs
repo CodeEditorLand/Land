@@ -11,7 +11,6 @@
 
 /// Unwrap a store result, exiting with the store error on failure.
 pub fn Fn<T>(Result:Result<T, String>) -> T {
-
 	S!(Take_Ok(Result, Value, Why, {
 		eprintln!("store: {Why}");
 

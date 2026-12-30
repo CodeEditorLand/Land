@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Set = Cfg::New();
 
 	assert!(Set.Is_Empty());

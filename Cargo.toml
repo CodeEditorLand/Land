@@ -62,14 +62,23 @@ members = [
 	"Element/Maintain/Compile",
 	"Element/Maintain/Derive",
 	"Element/Maintain/FeatureCore",
+	"Element/Maintain/Format",
 	"Element/Maintain/Generator",
+	"Element/Maintain/GeneratorRegistry",
 	"Element/Maintain/Grammar",
+	"Element/Maintain/Icon",
 	"Element/Maintain/Implementation",
 	"Element/Maintain/Intake",
 	"Element/Maintain/Knowledge",
+	"Element/Maintain/Oracle",
+	"Element/Maintain/Query",
+	"Element/Maintain/Release",
+	"Element/Maintain/Repository",
 	"Element/Maintain/Runtime",
+	"Element/Maintain/Scenario",
 	"Element/Mist",
 	"Element/Mountain",
+	"Element/Mountain/Composition",
 	"Element/Mountain/Lower",
 	"Element/Rest",
 	"Element/SideCar",
@@ -98,16 +107,25 @@ Compile = { path = "Element/Maintain/Compile" }
 Derive = { path = "Element/Maintain/Derive" }
 Echo = { path = "Element/Echo" }
 FeatureCore = { path = "Element/Maintain/FeatureCore" }
+Format = { path = "Element/Maintain/Format" }
 Generator = { path = "Element/Maintain/Generator" }
+GeneratorRegistry = { path = "Element/Maintain/GeneratorRegistry" }
 Grammar = { path = "Element/Maintain/Grammar" }
+Icon = { path = "Element/Maintain/Icon" }
 Implementation = { path = "Element/Maintain/Implementation" }
 Intake = { path = "Element/Maintain/Intake" }
 Knowledge = { path = "Element/Maintain/Knowledge" }
 Lower = { path = "Element/Mountain/Lower" }
 Maintain = { package = "Maintain", path = "Element/Maintain" }
 Mist = { path = "Element/Mist" }
+MountainComposition = { package = "MountainComposition", path = "Element/Mountain/Composition" }
+Oracle = { path = "Element/Maintain/Oracle" }
+Query = { path = "Element/Maintain/Query" }
+Release = { path = "Element/Maintain/Release" }
+Repository = { path = "Element/Maintain/Repository" }
 Rest = { package = "Rest", path = "Element/Rest" }
 Runtime = { path = "Element/Maintain/Runtime" }
+Scenario = { path = "Element/Maintain/Scenario" }
 Vine = { path = "Element/Vine" }
 
 # --- Shared crates -----------------------------------------------------------
@@ -190,11 +208,12 @@ anyhow = { version = "1.0.105" }
 thiserror = { version = "2.0.21" }
 
 # --- Command line and terminal UX --------------------------------------------
-# `env` is required: Maintain's build and run argument structs use
-# `#[arg(..., env = ...)]` (Configuration/Source/Run/Setup/Argument.rs and
-# Configuration/Source/Build/Contract/Argument.rs), which is clap's
-# environment-backed flag contract.
-clap = { version = "4.6.10", features = ["derive", "env"] }
+# `derive` is the shared baseline. `env` is declared only by Maintain, whose
+# build and run argument structs use `#[arg(..., env = ...)]`
+# (Configuration/Source/Run/Setup/Argument.rs and
+# Configuration/Source/Build/Contract/Argument.rs), clap's environment-backed
+# flag contract; no other consumer names an environment-backed argument.
+clap = { version = "4.6.10", features = ["derive"] }
 colored = { version = "3.1.1" }
 portable-pty = { version = "0.9.0" }
 
@@ -204,8 +223,9 @@ crossbeam-deque = { version = "0.8.8" }
 # `alloc` is the baseline: `stream::iter`, `StreamExt`, `Stream`, `BoxStream`,
 # `BoxFuture` and `join_all` are reachable without `std`; no first-party crate
 # uses `futures::io` or `futures::channel`. `executor` (`block_on`, which
-# implies `std`) is declared by Rest, Mountain and Vine; the async-await macros
-# (`join!`/`select!`) are unused across the workspace.
+# implies `std`) is declared by Rest and Mountain in `[dependencies]` and by
+# Vine only in `[dev-dependencies]` (its ProtocolService tests); the
+# async-await macros (`join!`/`select!`) are unused across the workspace.
 futures = { version = "0.3.34", default-features = false, features = ["alloc"] }
 # `alloc` only; `sink` is declared by Maintain, Shock and Mist where `SinkExt`
 # is called directly (`futures` itself always enables futures-util/sink).
@@ -244,11 +264,12 @@ toml = { version = "1.2.3" }
 toml_edit = { version = "0.25.22" }
 
 # --- Time and identifiers ----------------------------------------------------
-chrono = { version = "0.4.46", default-features = false, features = [
-	"clock",
-	"std",
-	"serde",
-] }
+# `std` is the shared baseline. `clock` (`Utc::now`/`Local::now`) is declared
+# only by Air, Grove, Maintain, Maintain/Scenario and Mountain; `serde` only
+# by Air, whose response and state records serialize `DateTime` fields.
+chrono = { version = "0.4.46", default-features = false, features = ["std"] }
+# `v4` is declared only by Hosted, which mints UUIDs; Air and Common name only
+# `uuid::Error` and need no feature.
 uuid = { version = "1.29.3" }
 
 # --- Logging, tracing and telemetry ------------------------------------------
@@ -294,8 +315,10 @@ prost = { version = "0.14.6" }
 # Defaults are intentional: `default-tls` maps to rustls in 0.13.5; `charset`
 # decodes `Response::text()` charsets (Shock/SideCar); `http2` and
 # `system-proxy` are runtime transport behavior and stay enabled. `json` and
-# `stream` (Air `bytes_stream()`) are used by first-party callers.
-reqwest = { version = "0.13.5", features = ["json", "stream"] }
+# `stream` are opt-in per caller: Air declares `json` + `stream` (its
+# `bytes_stream()`), Grove/Mountain/SideCar declare `json`; Mist, Rest and
+# Scenario use the default body/text surface only.
+reqwest = { version = "0.13.5" }
 tokio-tungstenite = { version = "0.30.0" }
 # `_tls-any` (TLS configuration types and tls-connect-info) is unused by Grove;
 # Air and Mountain add it explicitly and Vine enables `tls-native-roots`,
@@ -398,7 +421,10 @@ regex = { version = "1.13.2" }
 
 # --- Parsing and code generation ---------------------------------------------
 prettyplease = { version = "0.3.0" }
-proc-macro2 = { version = "1.0.107", features = ["span-locations"] }
+# `span-locations` (`Span::start`/`end`/`line`/`column`) is declared only by
+# Eliminate, Maintain and Mountain/Lower; every other consumer needs only the
+# default span identity.
+proc-macro2 = { version = "1.0.107" }
 quote = { version = "1.0.47" }
 semver = { version = "1.0.28" }
 # `full` and `visit` are used across the workspace. `visit-mut` (rewrite
@@ -420,9 +446,9 @@ salsa = { version = "0.29.0", default-features = false, features = [
 # --- SVG icons ----------------------------------------------------------------
 # One SVG source is rendered per build variant. `roxmltree` reads the source
 # structure, `resvg` (with `usvg` and `tiny-skia`) rasterises it, and the
-# encoders write the platform formats Tauri consumes.
+# encoders write the platform formats Tauri consumes: `image`'s png/ico
+# codecs and `icns` (`tauri-icns`).
 icns = { package = "tauri-icns", version = "0.2" }
-ico = { version = "0.6" }
 image = { version = "0.25", default-features = false, features = [
 	"png",
 	"ico",
@@ -431,7 +457,13 @@ resvg = { version = "0.51" }
 roxmltree = { version = "0.21" }
 
 # --- JavaScript and TypeScript toolchain -------------------------------------
-lightningcss = { version = "1.0.0-alpha.72", features = ["serde", "visitor"] }
+# First-party CSS uses only `stylesheet` parse/minify/print, `targets` and the
+# `visitor` trait/macro. The default `bundler`, `nodejs` and `sourcemap`
+# features are unused (no bundler module, no source maps, no serialization),
+# so disabling them drops dashmap, parcel_sourcemap and serde-content.
+lightningcss = { version = "1.0.0-alpha.72", default-features = false, features = [
+	"visitor"
+] }
 oxc_allocator = { version = "0.163.0" }
 oxc_ast = { version = "0.163.0" }
 oxc_ast_visit = { version = "0.163.0" }

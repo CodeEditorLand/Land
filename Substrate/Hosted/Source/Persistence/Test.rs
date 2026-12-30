@@ -15,7 +15,6 @@ static Test_Lock:Mutex<()> = Mutex::new(());
 
 #[test]
 fn legacy_map_migrates_and_saves_versioned_envelope() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -66,7 +65,6 @@ fn legacy_map_migrates_and_saves_versioned_envelope() {
 
 	assert_eq!(
 		Raw.get("version").and_then(Value::as_u64),
-
 		Some(u64::from(CurrentVersion))
 	);
 
@@ -74,7 +72,6 @@ fn legacy_map_migrates_and_saves_versioned_envelope() {
 		Raw.get("entries")
 			.and_then(Value::as_object)
 			.map(|Entries| Entries.len()),
-
 		Some(3)
 	);
 
@@ -99,7 +96,6 @@ fn legacy_map_migrates_and_saves_versioned_envelope() {
 
 #[test]
 fn corrupt_payload_is_backed_up_and_future_version_is_refused() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -131,7 +127,6 @@ fn corrupt_payload_is_backed_up_and_future_version_is_refused() {
 
 	assert_eq!(
 		fs::read_to_string(Parent.join(&Backups[0])).expect("read backup"),
-
 		"{ not json"
 	);
 
@@ -141,7 +136,6 @@ fn corrupt_payload_is_backed_up_and_future_version_is_refused() {
 
 	fs::write(
 		&Future_Path,
-
 		serde_json::to_string(&json!({
 			"entries": {},
 			"format": Format,
@@ -158,13 +152,11 @@ fn corrupt_payload_is_backed_up_and_future_version_is_refused() {
 
 	assert!(matches!(
 		Future_Store.Load(),
-
 		Err(Error::UnsupportedVersion { .. })
 	));
 
 	assert!(matches!(
 		Store::Open(&Path, Options::New("other-schema")),
-
 		Err(Error::SchemaMismatch { .. })
 	));
 
@@ -173,7 +165,6 @@ fn corrupt_payload_is_backed_up_and_future_version_is_refused() {
 
 #[test]
 fn change_notifications_report_set_and_clear() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -265,7 +256,6 @@ fn change_notifications_report_set_and_clear() {
 
 	assert!(
 		Receiver.try_recv().is_err(),
-
 		"unchanged snapshot must not emit a change event"
 	);
 
@@ -274,7 +264,6 @@ fn change_notifications_report_set_and_clear() {
 
 #[test]
 fn queued_snapshot_coalesces_latest_and_stale_queue_cannot_overwrite_save() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -290,7 +279,6 @@ fn queued_snapshot_coalesces_latest_and_stale_queue_cannot_overwrite_save() {
 	Runtime.block_on(async {
 		let Store = Store::Open(
 			&Path,
-
 			Options::New("memento").With_Debounce_Millis(60_000),
 		)
 		.expect("open store");
@@ -324,7 +312,6 @@ fn queued_snapshot_coalesces_latest_and_stale_queue_cannot_overwrite_save() {
 
 		assert!(
 			Store.Flush().expect("flush stale snapshot").is_none(),
-
 			"stale queued snapshot must be skipped"
 		);
 
@@ -340,7 +327,6 @@ fn queued_snapshot_coalesces_latest_and_stale_queue_cannot_overwrite_save() {
 
 #[test]
 fn shared_store_per_path_shares_ordering_and_notifications() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -366,7 +352,6 @@ fn shared_store_per_path_shares_ordering_and_notifications() {
 
 	assert!(matches!(
 		Store::Open(&Path, Options::New("other-schema")),
-
 		Err(Error::SchemaMismatch { .. })
 	));
 
@@ -375,7 +360,6 @@ fn shared_store_per_path_shares_ordering_and_notifications() {
 
 #[test]
 fn lazy_queue_reads_snapshot_at_flush_time() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -391,7 +375,6 @@ fn lazy_queue_reads_snapshot_at_flush_time() {
 	Runtime.block_on(async {
 		let Store = Store::Open(
 			&Path,
-
 			Options::New("memento").With_Debounce_Millis(60_000),
 		)
 		.expect("open store");
@@ -423,7 +406,6 @@ fn lazy_queue_reads_snapshot_at_flush_time() {
 
 #[test]
 fn flush_all_flushes_pending_live_stores() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -439,7 +421,6 @@ fn flush_all_flushes_pending_live_stores() {
 	Runtime.block_on(async {
 		let Store = Store::Open(
 			&Path,
-
 			Options::New("memento").With_Debounce_Millis(60_000),
 		)
 		.expect("open store");
@@ -460,20 +441,13 @@ fn flush_all_flushes_pending_live_stores() {
 
 #[test]
 fn schema_registry_declares_every_persisted_domain() {
-
 	for (Identifier, Version) in [
 		("memento", 1u32),
-
 		("extension-metadata", 1),
-
 		("secret-index", 1),
-
 		("recently-opened", 1),
-
 		("sync-userdata", 1),
-
 		("dynamic-keybindings", 1),
-
 		("ui-state", 2),
 	] {
 		let Schema =
@@ -484,7 +458,7 @@ fn schema_registry_declares_every_persisted_domain() {
 		assert_eq!(Schema.Version, Version);
 	}
 
-	let Unique:std::collections::BTreeSet<&str> =
+	let Unique:BBTreeSet<&str> =
 		Schema_Registry::All.iter().map(|Schema| Schema.Identifier).collect();
 
 	assert_eq!(Unique.len(), Schema_Registry::All.len());
@@ -496,7 +470,6 @@ fn schema_registry_declares_every_persisted_domain() {
 
 #[test]
 fn schema_codec_round_trips_and_validates_entries() {
-
 	let Schema = Schema_Registry::Resolve("sync-userdata");
 
 	let Valid =
@@ -523,7 +496,6 @@ fn schema_codec_round_trips_and_validates_entries() {
 
 #[test]
 fn dynamic_keybindings_legacy_array_migrates_and_non_array_is_refused() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -547,7 +519,6 @@ fn dynamic_keybindings_legacy_array_migrates_and_non_array_is_refused() {
 
 	assert_eq!(
 		Loaded.Record.Entries.get("bindings"),
-
 		Some(&json!([{"command":"alpha","key":"ctrl+a"}]))
 	);
 
@@ -561,7 +532,6 @@ fn dynamic_keybindings_legacy_array_migrates_and_non_array_is_refused() {
 
 	assert_eq!(
 		Raw.get("schema").and_then(Value::as_str),
-
 		Some("dynamic-keybindings")
 	);
 
@@ -570,7 +540,6 @@ fn dynamic_keybindings_legacy_array_migrates_and_non_array_is_refused() {
 			.and_then(|Entries| Entries.get("bindings"))
 			.and_then(Value::as_array)
 			.map(Vec::len),
-
 		Some(1)
 	);
 
@@ -584,13 +553,12 @@ fn dynamic_keybindings_legacy_array_migrates_and_non_array_is_refused() {
 
 	assert!(matches!(Malformed_Store.Load(), Err(Error::Serialization { .. })));
 
-	let mut Missing_Bindings = BTreeMap::new();
+	let mut Missing_Bindings = BBTreeMap::new();
 
 	Missing_Bindings.insert("other".to_string(), json!(true));
 
 	assert!(matches!(
 		Store.Save(&Missing_Bindings),
-
 		Err(Error::Validation { .. })
 	));
 
@@ -599,7 +567,6 @@ fn dynamic_keybindings_legacy_array_migrates_and_non_array_is_refused() {
 
 #[test]
 fn sync_userdata_legacy_envelope_validates_and_saves_typed_record() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -611,7 +578,6 @@ fn sync_userdata_legacy_envelope_validates_and_saves_typed_record() {
 
 	fs::write(
 		&Path,
-
 		r#"{ "data": {"theme":"dark"}, "updatedAt": 1700000000 }"#,
 	)
 	.expect("write legacy sync envelope");
@@ -627,19 +593,16 @@ fn sync_userdata_legacy_envelope_validates_and_saves_typed_record() {
 
 	assert_eq!(
 		Loaded.Record.Entries.get("data"),
-
 		Some(&json!({"theme":"dark"}))
 	);
 
 	assert_eq!(
 		Loaded.Record.Entries.get("updatedAt"),
-
 		Some(&json!(1700000000))
 	);
 
 	let Next = Entries(&[
 		("data", json!({"theme":"light"})),
-
 		("updatedAt", json!(1700000001u64)),
 	]);
 
@@ -653,13 +616,11 @@ fn sync_userdata_legacy_envelope_validates_and_saves_typed_record() {
 
 	assert_eq!(
 		Raw.get("schema").and_then(Value::as_str),
-
 		Some("sync-userdata")
 	);
 
 	assert_eq!(
 		Raw.get("entries").and_then(|Entries| Entries.get("data")),
-
 		Some(&json!({"theme":"light"}))
 	);
 
@@ -674,7 +635,6 @@ fn sync_userdata_legacy_envelope_validates_and_saves_typed_record() {
 
 	assert!(matches!(
 		Invalid_Stamp_Store.Load(),
-
 		Err(Error::Validation { .. })
 	));
 
@@ -688,7 +648,6 @@ fn sync_userdata_legacy_envelope_validates_and_saves_typed_record() {
 
 #[test]
 fn modify_runs_atomic_read_modify_write_and_reports_changes() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -745,7 +704,6 @@ fn modify_runs_atomic_read_modify_write_and_reports_changes() {
 
 	assert!(
 		Receiver.try_recv().is_err(),
-
 		"an unchanged mutation must not emit a change event"
 	);
 
@@ -753,7 +711,6 @@ fn modify_runs_atomic_read_modify_write_and_reports_changes() {
 
 	assert_eq!(
 		Reloaded.Record.Entries.get("workspaces"),
-
 		Some(&json!(["/workspace"]))
 	);
 
@@ -762,7 +719,6 @@ fn modify_runs_atomic_read_modify_write_and_reports_changes() {
 
 #[test]
 fn concurrent_modify_keeps_every_update() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -791,7 +747,6 @@ fn concurrent_modify_keeps_every_update() {
 						if let Some(Array) = Entries
 							.get_mut("workspaces")
 							.and_then(Value::as_array_mut)
-
 						{
 							Array.push(json!(format!("{Index}-{Step}")));
 						}
@@ -816,7 +771,6 @@ fn concurrent_modify_keeps_every_update() {
 			.get("workspaces")
 			.and_then(Value::as_array)
 			.map(Vec::len),
-
 		Some(80)
 	);
 
@@ -825,7 +779,6 @@ fn concurrent_modify_keeps_every_update() {
 
 #[test]
 fn modify_starts_empty_when_missing_and_leaves_record_on_validation_error() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -871,7 +824,6 @@ fn modify_starts_empty_when_missing_and_leaves_record_on_validation_error() {
 
 #[test]
 fn ui_state_schema_migrates_version_one_to_two() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -883,7 +835,6 @@ fn ui_state_schema_migrates_version_one_to_two() {
 
 	fs::write(
 		&Path,
-
 		serde_json::to_string(&json!({
 			"entries": { "workbench.panel.height": 300 },
 			"format": Format,
@@ -906,13 +857,11 @@ fn ui_state_schema_migrates_version_one_to_two() {
 
 	assert_eq!(
 		Loaded.Record.Entries.get("$land.schemaVersion"),
-
 		Some(&json!(2))
 	);
 
 	assert_eq!(
 		Loaded.Record.Entries.get("workbench.panel.height"),
-
 		Some(&json!(300))
 	);
 
@@ -920,7 +869,6 @@ fn ui_state_schema_migrates_version_one_to_two() {
 
 	fs::write(
 		&Invalid_Marker,
-
 		serde_json::to_string(&json!({
 			"entries": { "$land.schemaVersion": 1 },
 			"format": Format,
@@ -938,7 +886,6 @@ fn ui_state_schema_migrates_version_one_to_two() {
 
 	assert!(matches!(
 		Invalid_Marker_Store.Load(),
-
 		Err(Error::Validation { .. })
 	));
 
@@ -946,22 +893,19 @@ fn ui_state_schema_migrates_version_one_to_two() {
 }
 
 fn Temp_Path(Name:&str) -> PathBuf {
-
 	static Next:AtomicU64 = AtomicU64::new(0);
 
 	let ID = Next.fetch_add(1, Ordering::Relaxed);
 
 	let Directory = std::env::temp_dir().join(format!(
 		"land-hosted-persistence-{Name}-{}-{ID}",
-
 		std::process::id()
 	));
 
 	Directory.join("record.json")
 }
 
-fn Entries(Pairs:&[(&str, Value)]) -> BTreeMap<String, Value> {
-
+fn Entries(Pairs:&[(&str, Value)]) -> BBTreeMap<String, Value> {
 	Pairs
 		.iter()
 		.map(|(Key, Value)| ((*Key).to_string(), Value.clone()))
@@ -969,7 +913,6 @@ fn Entries(Pairs:&[(&str, Value)]) -> BTreeMap<String, Value> {
 }
 
 use std::{
-	collections::BTreeMap,
 	fs,
 	path::PathBuf,
 	sync::{
@@ -979,6 +922,7 @@ use std::{
 	},
 };
 
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use serde_json::{Value, json};
 
 use super::{

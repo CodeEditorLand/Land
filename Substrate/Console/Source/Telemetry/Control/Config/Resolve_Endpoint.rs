@@ -1,7 +1,6 @@
 //! # Telemetry::Control::Config::Resolve_Endpoint: Resolve_Endpoint
 
 pub(in crate::Telemetry) fn Fn() -> String {
-
 	match Hosted::Environment::Typed::ReadPipe()
 		.filter(|Each| !Each.is_empty())
 		.or_else(|| {

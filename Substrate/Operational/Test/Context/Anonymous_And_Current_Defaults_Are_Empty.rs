@@ -12,7 +12,6 @@
 
 #[test]
 fn Fn() {
-
 	let Out = Type::Anonymous();
 
 	assert!(Out.Sender.is_empty());

@@ -43,7 +43,6 @@ mod Wide;
 
 /// Canonicalises `Path`, falling back to the path itself when it cannot.
 pub fn Fn(Path:&Path) -> PathBuf {
-
 	match Resolve(Path) {
 		Ok(At) => At,
 
@@ -54,7 +53,6 @@ pub fn Fn(Path:&Path) -> PathBuf {
 /// Canonicalises `Path` and simplifies a safe Windows verbatim disk prefix,
 /// returning the OS error when the path cannot be resolved.
 pub fn Resolve(Path:&Path) -> std::io::Result<PathBuf> {
-
 	std::fs::canonicalize(Path).map(Simplified::Fn)
 }
 

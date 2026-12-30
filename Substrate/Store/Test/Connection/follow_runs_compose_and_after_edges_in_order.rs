@@ -7,15 +7,12 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("follow");
 
 	Connection::Write(
 		&At,
-
 		&[
 			Row("A", "Freeze::Run", "Key::Collect", "Compose", 1),
-
 			Row("B", "Freeze::Run", "Check::Run", "Before", 2),
 		],
 	)
@@ -29,7 +26,6 @@ fn Fn() {
 
 	assert!(
 		!LibraryStore::Inventory::Key::Read(&At).expect("keys").is_empty(),
-
 		"the Compose target ran"
 	);
 
@@ -37,7 +33,6 @@ fn Fn() {
 		Connection::Of_Kind::Fn(&At, "Freeze::Run", "Before")
 			.expect("before")
 			.len(),
-
 		1
 	);
 

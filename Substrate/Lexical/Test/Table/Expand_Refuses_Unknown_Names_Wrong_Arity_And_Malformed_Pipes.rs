@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Table = Compile_Source(
 		r#"
 		atom Get(Key) = quote { #Input.get(#Key) };
@@ -23,7 +22,6 @@ fn Fn() {
 
 	assert!(
 		Arity.contains("shape `Read` expects 2 arguments, got 1"),
-
 		"{Arity}"
 	);
 
@@ -32,7 +30,6 @@ fn Fn() {
 
 	assert!(
 		Pipe_Unknown.contains("unknown atom or shape `Nope`"),
-
 		"{Pipe_Unknown}"
 	);
 
@@ -42,7 +39,6 @@ fn Fn() {
 
 	assert!(
 		Atom_Arity.contains("atom `Get` expects 1 arguments, got 2"),
-
 		"{Atom_Arity}"
 	);
 
@@ -54,7 +50,6 @@ fn Fn() {
 		Shape_Arity.contains(
 			"shape `Read` expects 1 arguments after the input, got 2"
 		),
-
 		"{Shape_Arity}"
 	);
 
@@ -81,7 +76,6 @@ fn Fn() {
 
 	assert!(
 		Bad_Group.contains("arguments must be in `( ... )`"),
-
 		"{Bad_Group}"
 	);
 
@@ -92,7 +86,6 @@ fn Fn() {
 }
 
 use proc_macro2::TokenStream;
-
 use Lexical::{
 	Lexeme::Render,
 	Pipeline::{Compile, Expand, Table},

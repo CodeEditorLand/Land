@@ -3,7 +3,6 @@
 /// Rewrite every stored row in the current shape (drops legacy fields from the
 /// stored JSON; the key stays `Path@After`).
 pub fn Fn(Store:&Path) -> Result<usize, String> {
-
 	let Row = Read(Store)?;
 
 	let Inner = Tabular::Storage::Open::Access::Write::Fn(Store)?;

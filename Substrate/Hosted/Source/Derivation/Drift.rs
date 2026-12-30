@@ -44,8 +44,21 @@
 //! - `Verify_With` threads the same row resolver through declared input rows
 //!   and the committed certificate; `Verify` is `Verify_With` with the
 //!   canonical tree resolver. Generators whose rows use a non-canonical digest
-//!   convention (for example `Target/Knowledge.redb#<Section>` rows) pass
-//!   their resolver through `Verify_With`.
+//!   convention (for example `Target/Knowledge.redb#<Section>` rows) pass their
+//!   resolver through `Verify_With`.
+//! - Cached certificate verification: `Certificate_Verification_Identity`
+//!   folds the committed certificate content digest, the fresh emitted
+//!   certificate digest, the current input/output Merkle section roots through
+//!   `Hosted::Certificate::Current_Section_Root` and the authority/policy
+//!   vocabulary; `Verify_Certificate_Cached` / `Verify_With_Cached` / `Verify_Cached`
+//!   consult a caller-supplied `Certificate_Outcome_Cache` (the Maintain
+//!   `Validate::Certificate` wrapper implements it over the one shared
+//!   `Validate::Incremental` ledger), return no finding on a prior pass of the
+//!   exact identity, and record only a zero-finding verification. The
+//!   committed certificate is parsed through the shared persistent
+//!   `Hosted::Scan::File::Parsed` cache and its content digest through the
+//!   persistent stamp-validated file-digest owner, so an unchanged certificate
+//!   needs no JSON parse or byte read across runs.
 //! - `Machine::Check` and `Drift::Check_Artifacts` share `Compare_Outputs`, so
 //!   engine checks and generator gates use the same byte comparison.
 //! - `MUST NOT` write files, rows or certificates; gates stay read-only.
@@ -207,10 +220,10 @@ pub struct RowSet {
 	pub Table:String,
 
 	/// Fresh rows produced by the derivation.
-	pub Expected:BTreeMap<String, String>,
+	pub Expected:BBTreeMap<String, String>,
 
 	/// Rows currently stored in `Target/Knowledge.redb`.
-	pub Actual:BTreeMap<String, String>,
+	pub Actual:BBTreeMap<String, String>,
 }
 
 impl RowSet {
@@ -218,20 +231,20 @@ impl RowSet {
 	pub fn New(Table:&str) -> Self {
 		RowSet {
 			Table:Table.to_string(),
-			Expected:BTreeMap::new(),
-			Actual:BTreeMap::new(),
+			Expected:BBTreeMap::new(),
+			Actual:BBTreeMap::new(),
 		}
 	}
 
 	/// Declare the fresh expected rows.
-	pub fn With_Expected(mut self, Rows:BTreeMap<String, String>) -> Self {
+	pub fn With_Expected(mut self, Rows:BBTreeMap<String, String>) -> Self {
 		self.Expected = Rows;
 
 		self
 	}
 
 	/// Declare the rows currently read from the store.
-	pub fn With_Actual(mut self, Rows:BTreeMap<String, String>) -> Self {
+	pub fn With_Actual(mut self, Rows:BBTreeMap<String, String>) -> Self {
 		self.Actual = Rows;
 
 		self
@@ -241,7 +254,7 @@ impl RowSet {
 	pub fn Digest_Of(Value:&str) -> String { Digest_Text(Value) }
 
 	/// Digest one row map as sorted `Key NUL value-digest LF` rows.
-	pub fn Digest(Rows:&BTreeMap<String, String>) -> String {
+	pub fn Digest(Rows:&BBTreeMap<String, String>) -> String {
 		let mut Stream = String::new();
 
 		for (Key, Value) in Rows {
@@ -600,51 +613,60 @@ fn Scope_Files(Root:&Path, Scope:&str) -> Vec<String> {
 	Out
 }
 
+/// Compare one fresh rendered artifact with the bytes on disk.
+fn Compare_One(Each:&Artifact) -> ArtifactState {
+	let Fresh_Digest = Digest_Text(&Each.Text);
+
+	match crate::Digest::Stream::Read(&Each.Path) {
+		Ok((Committed_Digest, Committed_Bytes)) => {
+			let State = match crate::File::Same::Fn(
+				&Each.Path,
+				Each.Text.as_bytes(),
+			) {
+				true => State::Fresh,
+
+				false => {
+					State::Stale {
+						Committed:Committed_Bytes,
+
+						Fresh:Each.Text.len() as u64,
+					}
+				},
+			};
+
+			ArtifactState {
+				Path:Each.Path.clone(),
+				State,
+				Committed_Digest,
+				Fresh_Digest,
+			}
+		},
+
+		Err(Why) => {
+			ArtifactState {
+				Path:Each.Path.clone(),
+
+				State:State::Missing { Reason:Why.to_string() },
+
+				Committed_Digest:String::new(),
+
+				Fresh_Digest,
+			}
+		},
+	}
+}
+
 /// Compare fresh rendered artifacts with the bytes on disk.
 pub fn Compare_Outputs(Artifacts:&[Artifact]) -> Vec<ArtifactState> {
-	Artifacts
-		.iter()
-		.map(|Each| {
-			let Fresh_Digest = Digest_Text(&Each.Text);
+	#[cfg(not(target_family = "wasm"))]
+	{
+		return crate::Execution::Rayon::Map(Artifacts, Compare_One);
+	}
 
-			match std::fs::read(&Each.Path) {
-				Ok(Bytes) => {
-					let Committed_Digest = Digest_Bytes(&Bytes);
-
-					let State = match Bytes.as_slice() == Each.Text.as_bytes() {
-						true => State::Fresh,
-
-						false => {
-							State::Stale {
-								Committed:Bytes.len() as u64,
-
-								Fresh:Each.Text.len() as u64,
-							}
-						},
-					};
-
-					ArtifactState {
-						Path:Each.Path.clone(),
-						State,
-						Committed_Digest,
-						Fresh_Digest,
-					}
-				},
-
-				Err(Why) => {
-					ArtifactState {
-						Path:Each.Path.clone(),
-
-						State:State::Missing { Reason:Why.to_string() },
-
-						Committed_Digest:String::new(),
-
-						Fresh_Digest,
-					}
-				},
-			}
-		})
-		.collect()
+	#[cfg(target_family = "wasm")]
+	{
+		Artifacts.iter().map(Compare_One).collect()
+	}
 }
 
 /// `Machine::Check` projection: one `Emitted` row per artifact with
@@ -711,7 +733,7 @@ pub fn Verify_Outputs(
 ) -> Vec<Finding> {
 	let mut Findings:Vec<Finding> = Vec::new();
 
-	let mut Declared:BTreeSet<String> = BTreeSet::new();
+	let mut Declared:BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in Outputs {
 		Declared.insert(Normalize(&Display_Path(Root, &Each.Path)));
@@ -758,8 +780,18 @@ pub fn Verify_Outputs(
 		}
 	}
 
-	for Scope in Scopes {
-		for Relative in Scope_Files(Root, Scope) {
+	// Each owned scope's file walk is independent; walk the scopes
+	// concurrently and fold in scope order below.
+	#[cfg(not(target_family = "wasm"))]
+	let Scope_Files_By_Scope:Vec<Vec<String>> =
+		crate::Execution::Rayon::Map(Scopes, |Scope| Scope_Files(Root, Scope));
+
+	#[cfg(target_family = "wasm")]
+	let Scope_Files_By_Scope:Vec<Vec<String>> =
+		Scopes.iter().map(|Scope| Scope_Files(Root, Scope)).collect();
+
+	for Files in Scope_Files_By_Scope {
+		for Relative in Files {
 			if !Declared.contains(&Normalize(&Relative)) {
 				Findings.push(Finding::New(
 					Kind::ExtraOutput,
@@ -810,7 +842,12 @@ where
 	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
 	let mut Findings:Vec<Finding> = Vec::new();
 
-	for Row in Inputs {
+	// Each row's digest verification reads only its own declared input, so the
+	// rows verify concurrently and fold below; findings are sorted and
+	// deduplicated after the fold.
+	let Check_Row = |Row:&DigestRow| -> Vec<Finding> {
+		let mut Local:Vec<Finding> = Vec::new();
+
 		match Row.Kind.as_str() {
 			"Symbolic" => {},
 
@@ -818,7 +855,7 @@ where
 				let At = Root.join(Row_Path(Row));
 
 				if At.exists() {
-					Findings.push(Finding::New(
+					Local.push(Finding::New(
 						Kind::ExtraInput,
 						Row.Path.clone(),
 						format!(
@@ -835,18 +872,20 @@ where
 				let Current = match Resolve(Row, Root) {
 					Some(Value) => Some(Value),
 
-					None => match Digest_Row(Root, Row) {
-						Ok(Some((SHA, Bytes))) => Some(Ok((SHA, Bytes))),
+					None => {
+						match Digest_Row(Root, Row) {
+							Ok(Some((SHA, Bytes))) => Some(Ok((SHA, Bytes))),
 
-						Ok(None) => None,
+							Ok(None) => None,
 
-						Err(Why) => Some(Err(Why)),
+							Err(Why) => Some(Err(Why)),
+						}
 					},
 				};
 
 				match Current {
 					None => {
-						Findings.push(Finding::New(
+						Local.push(Finding::New(
 							Kind::MissingInput,
 							Row.Path.clone(),
 							format!(
@@ -862,7 +901,7 @@ where
 							&& (Row.Bytes == 0 || Row.Bytes == Bytes);
 
 						if !Same {
-							Findings.push(Finding::New(
+							Local.push(Finding::New(
 								Kind::StaleInput,
 								Row.Path.clone(),
 								format!(
@@ -876,7 +915,7 @@ where
 					},
 
 					Some(Err(Why)) => {
-						Findings.push(Finding::New(
+						Local.push(Finding::New(
 							Kind::StaleInput,
 							Row.Path.clone(),
 							format!(
@@ -892,6 +931,21 @@ where
 
 			_ => {},
 		}
+
+
+		Local
+	};
+
+	#[cfg(not(target_family = "wasm"))]
+	let Per_Row:Vec<Vec<Finding>> =
+		crate::Execution::Rayon::Map(Inputs, |Row| Check_Row(Row));
+
+	#[cfg(target_family = "wasm")]
+	let Per_Row:Vec<Vec<Finding>> =
+		Inputs.iter().map(|Row| Check_Row(Row)).collect();
+
+	for Local in Per_Row {
+		Findings.extend(Local);
 	}
 
 	Findings.sort();
@@ -1096,10 +1150,212 @@ where
 	Findings
 }
 
+/// Caller-supplied pass-outcome cache for one certificate verification.
+///
+/// The shared verification ledger (`Validate::Incremental` in Maintain)
+/// implements this trait; Hosted never owns a second cache.
+pub trait Certificate_Outcome_Cache {
+	/// Whether a prior passing verification exists for `Identity`.
+	fn Probe(&self, Identity:&str) -> bool;
+
+	/// Record one passing verification for `Identity`.
+	fn Record(&self, Identity:&str);
+}
+
+fn Persistent_File_Digest(Root:&Path, At:&Path) -> Option<(String, u64)> {
+	if crate::Cache::Enabled::Fn() {
+		let Policy = crate::Derivation::Incremental::Policy::With_Root(
+			crate::Cache::Layout::Resolve(Root, crate::Cache::Layout::Kind::Scan),
+		);
+
+		crate::Derivation::Incremental::File_Digest_With(&Policy, At).ok()
+	} else {
+		crate::Scan::File::Digest(At).ok()
+	}
+}
+
+/// Semantic identity of one certificate verification: committed certificate
+/// content, the fresh certificate's canonical emitted bytes, the current
+/// input/output section roots through
+/// `Hosted::Certificate::Current_Section_Root` and the authority/policy
+/// vocabulary. `None` when the committed certificate cannot be read/parsed or
+/// the fresh certificate cannot be emitted, so those failures always run
+/// uncached.
+pub fn Certificate_Verification_Identity<F>(
+	Root:&Path,
+
+	Relative:&str,
+
+	Fresh:&Certificate,
+
+	Generator:&Generator,
+
+	Resolve:&F,
+) -> Option<String>
+where
+	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync,
+{
+	let At = Root.join(Relative);
+
+	// Cross-run content digest through the persistent stamp-validated
+	// file-digest owner rooted at the shared scan-cache family directory.
+	let (Content, _) = Persistent_File_Digest(Root, &At)?;
+
+	// Cross-run parsed certificate through the shared persistent scan cache:
+	// an unchanged certificate stamp returns the parsed rows without reading
+	// or parsing the JSON again.
+	let Parsed = crate::Scan::File::Parsed::<Option<crate::Derivation::Certificate>>(
+		"provenance.certificate",
+		&At,
+		|Text| crate::Certificate::Parse(Text).ok(),
+	)
+	.ok()?;
+
+	let Committed = Parsed.as_ref().clone()?;
+
+	let Fresh_Text = crate::Provenance::Emit::JSON(Fresh).ok()?;
+
+	let Fresh_Digest = Digest_Text(&Fresh_Text);
+
+	let Inputs =
+		crate::Certificate::Current_Section_Root(Root, &Committed.Inputs, Resolve);
+
+	let Outputs = crate::Certificate::Current_Section_Root(
+		Root,
+
+		&Committed.Outputs,
+
+		Resolve,
+	);
+
+	let Parts:Vec<&str> = vec![
+		"land.certificate-verification/1",
+		crate::Certificate::Schema,
+		crate::Derivation::MachineVersion,
+		crate::Certificate::Digest_Algorithm,
+		Relative,
+		Content.as_str(),
+		Fresh_Digest.as_str(),
+		Inputs.as_str(),
+		Outputs.as_str(),
+		Generator.Domain.as_str(),
+		Generator.ID.as_str(),
+		Generator.Version.as_str(),
+		Generator.Schema.as_str(),
+		Generator.Regen.as_str(),
+		Generator.Policy.as_str(),
+	];
+
+	Some(crate::Stage::Digest_Parts(&Parts))
+}
+
+/// `Verify_Certificate_With` with one caller-supplied pass-outcome cache: a
+/// hit returns no finding (the prior pass on the exact same identity proved
+/// readability, structure, freshness, authority and canonical equality); a
+/// miss runs the existing verifier and records only a zero-finding result.
+pub fn Verify_Certificate_Cached<F, C>(
+	Root:&Path,
+
+	Relative:&str,
+
+	Fresh:&Certificate,
+
+	Generator:&Generator,
+
+	Resolve:F,
+
+	Cache:&C,
+) -> Vec<Finding>
+where
+	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync,
+	C: Certificate_Outcome_Cache + ?Sized,
+{
+	match Certificate_Verification_Identity(
+		Root, Relative, Fresh, Generator, &Resolve,
+	) {
+		Some(Identity) if Cache.Probe(&Identity) => Vec::new(),
+
+		Some(Identity) => {
+			let Findings = Verify_Certificate_With(
+				Root, Relative, Fresh, Generator, Resolve,
+			);
+
+			if Findings.is_empty() {
+				Cache.Record(&Identity);
+			}
+
+			Findings
+		},
+
+		None => {
+			Verify_Certificate_With(Root, Relative, Fresh, Generator, Resolve)
+		},
+	}
+}
+
 /// Verify one full declaration: outputs and scopes, declared inputs, redb row
 /// sets, derivation error findings and the committed certificate.
 pub fn Verify(Declaration:&Declaration) -> Report {
 	Verify_With(Declaration, |_, _| None)
+}
+
+/// Verify every non-certificate part of one declaration into `Findings`.
+fn Verify_Pre_Certificate<F>(
+	Declaration:&Declaration,
+
+	Resolve:&F,
+) -> Vec<Finding>
+where
+	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync,
+{
+	let Regen = Declaration.Generator.Regen.as_str();
+
+	let Label = Artifact_Label(Declaration);
+
+	let mut Findings:Vec<Finding> = Vec::new();
+
+	Findings.extend(Verify_Outputs(
+		&Declaration.Root,
+
+		&Declaration.Outputs,
+
+		&Declaration.Scopes,
+
+		Label,
+
+		Regen,
+	));
+
+	Findings.extend(Verify_Inputs_With(
+		&Declaration.Root,
+
+		&Declaration.Inputs,
+
+		Regen,
+
+		Resolve,
+	));
+
+	Findings.extend(Verify_Rows(&Declaration.Rows, Regen));
+
+	for Each in &Declaration.Findings {
+		if Each.Severity == Severity::Error {
+			Findings.push(Finding::New(
+				Kind::FindingError,
+
+				Each.Subject.clone().unwrap_or_default(),
+
+				format!(
+					"{Label} finding {}: {}; regenerate with: {Regen}",
+					Each.Code, Each.Message
+				),
+
+				Regen,
+			));
+		}
+	}
+
+	Findings
 }
 
 /// `Verify` with a caller-supplied digest resolver for rows whose digest
@@ -1109,42 +1365,7 @@ pub fn Verify(Declaration:&Declaration) -> Report {
 pub fn Verify_With<F>(Declaration:&Declaration, Resolve:F) -> Report
 where
 	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
-	let Regen = Declaration.Generator.Regen.as_str();
-
-	let Label = Artifact_Label(Declaration);
-
-	let mut Findings:Vec<Finding> = Vec::new();
-
-	Findings.extend(Verify_Outputs(
-		&Declaration.Root,
-		&Declaration.Outputs,
-		&Declaration.Scopes,
-		Label,
-		Regen,
-	));
-
-	Findings.extend(Verify_Inputs_With(
-		&Declaration.Root,
-		&Declaration.Inputs,
-		Regen,
-		&Resolve,
-	));
-
-	Findings.extend(Verify_Rows(&Declaration.Rows, Regen));
-
-	for Each in &Declaration.Findings {
-		if Each.Severity == Severity::Error {
-			Findings.push(Finding::New(
-				Kind::FindingError,
-				Each.Subject.clone().unwrap_or_default(),
-				format!(
-					"{Label} finding {}: {}; regenerate with: {Regen}",
-					Each.Code, Each.Message
-				),
-				Regen,
-			));
-		}
-	}
+	let mut Findings = Verify_Pre_Certificate(Declaration, &Resolve);
 
 	if let (Some(Relative), Some(Fresh)) =
 		(&Declaration.Certificate, &Declaration.Fresh_Certificate)
@@ -1167,6 +1388,55 @@ where
 		Artifacts:Compare_Outputs(&Declaration.Outputs),
 		Rows:Declaration.Rows.clone(),
 	}
+}
+
+/// `Verify_With` with one caller-supplied pass-outcome cache for the
+/// certificate check; outputs, inputs, rows and derivation findings keep the
+/// existing uncached verification.
+pub fn Verify_With_Cached<F, C>(
+	Declaration:&Declaration,
+
+	Resolve:F,
+
+	Cache:&C,
+) -> Report
+where
+	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync,
+	C: Certificate_Outcome_Cache + ?Sized,
+{
+	let mut Findings = Verify_Pre_Certificate(Declaration, &Resolve);
+
+	if let (Some(Relative), Some(Fresh)) =
+		(&Declaration.Certificate, &Declaration.Fresh_Certificate)
+	{
+		Findings.extend(Verify_Certificate_Cached(
+			&Declaration.Root,
+			Relative,
+			Fresh,
+			&Declaration.Generator,
+			&Resolve,
+			Cache,
+		));
+	}
+
+	Findings.sort();
+
+	Findings.dedup();
+
+	Report {
+		Findings,
+		Artifacts:Compare_Outputs(&Declaration.Outputs),
+		Rows:Declaration.Rows.clone(),
+	}
+}
+
+/// `Verify` with one caller-supplied pass-outcome cache for the certificate
+/// check and the canonical tree resolver.
+pub fn Verify_Cached<C>(Declaration:&Declaration, Cache:&C) -> Report
+where
+	C: Certificate_Outcome_Cache + ?Sized,
+{
+	Verify_With_Cached(Declaration, |_, _| None, Cache)
 }
 
 #[cfg(test)]
@@ -1253,7 +1523,6 @@ mod Test {
 				.iter()
 				.filter(|Each| Each.Kind == Kind::StaleOutput)
 				.count(),
-
 			1
 		);
 
@@ -1274,7 +1543,7 @@ mod Test {
 
 	#[test]
 	fn Verify_Reports_Stale_Missing_And_Extra_Rows() {
-		let mut Expected = BTreeMap::new();
+		let mut Expected = BBTreeMap::new();
 
 		Expected.insert(String::from("Fresh"), String::from("a"));
 
@@ -1282,7 +1551,7 @@ mod Test {
 
 		Expected.insert(String::from("Missing"), String::from("c"));
 
-		let mut Actual = BTreeMap::new();
+		let mut Actual = BBTreeMap::new();
 
 		Actual.insert(String::from("Fresh"), String::from("a"));
 
@@ -1403,7 +1672,6 @@ mod Test {
 			Drifted_Fresh
 				.iter()
 				.any(|Each| Each.Kind == Kind::CertificateDrift),
-
 			"{Drifted_Fresh:?}"
 		);
 
@@ -1414,7 +1682,6 @@ mod Test {
 
 		assert!(
 			Drifted.iter().any(|Each| Each.Kind == Kind::CertificateProblem),
-
 			"{Drifted:?}"
 		);
 
@@ -1478,19 +1745,20 @@ mod Test {
 				Each.Kind == Kind::CertificateProblem
 					&& Each.Detail.contains("MissingInput")
 			}),
-
 			"without a resolver a section row is a missing file: {:?}",
-
 			Canonical.Findings
 		);
 
-		let Resolved = Verify_With(&Declaration, |Candidate:&DigestRow, _:&Path| {
-			match Candidate.Path == Section {
-				true => Some(Ok((SHA.clone(), Resolved_Bytes.len() as u64))),
+		let Resolved =
+			Verify_With(&Declaration, |Candidate:&DigestRow, _:&Path| {
+				match Candidate.Path == Section {
+					true => {
+						Some(Ok((SHA.clone(), Resolved_Bytes.len() as u64)))
+					},
 
-				false => None,
-			}
-		});
+					false => None,
+				}
+			});
 
 		assert!(Resolved.Is_Fresh(), "{:?}", Resolved.Findings);
 
@@ -1503,9 +1771,7 @@ mod Test {
 				Each.Kind == Kind::CertificateProblem
 					&& Each.Detail.contains("StaleInput")
 			}),
-
 			"{:?}",
-
 			Wrong.Findings
 		);
 
@@ -1517,17 +1783,14 @@ mod Test {
 			Unreadable.Findings.iter().any(|Each| {
 				Each.Kind == Kind::CertificateProblem
 					&& Each.Detail.contains("UnreadableInput")
-
 					&& Each.Detail.contains("contribution fact is absent")
 			}),
-
 			"{:?}",
-
 			Unreadable.Findings
 		);
 
-		let Input_Only = Declaration::New(&Root, &Generator)
-			.With_Inputs(vec![Row]);
+		let Input_Only =
+			Declaration::New(&Root, &Generator).With_Inputs(vec![Row]);
 
 		let Canonical_Input = Verify(&Input_Only);
 
@@ -1536,9 +1799,7 @@ mod Test {
 				.Findings
 				.iter()
 				.any(|Each| Each.Kind == Kind::MissingInput),
-
 			"{:?}",
-
 			Canonical_Input.Findings
 		);
 
@@ -1553,24 +1814,137 @@ mod Test {
 				}
 			});
 
-		assert!(
-			Resolved_Input.Is_Fresh(),
+		assert!(Resolved_Input.Is_Fresh(), "{:?}", Resolved_Input.Findings);
 
-			"{:?}",
+		let _ = std::fs::remove_dir_all(&Root);
+	}
 
-			Resolved_Input.Findings
-		);
+	struct Memory_Cache {
+		Passes:std::sync::Mutex<Vec<String>>,
+	}
+
+	impl Memory_Cache {
+		fn New() -> Self {
+			Memory_Cache { Passes:std::sync::Mutex::new(Vec::new()) }
+		}
+
+		fn Count(&self) -> usize {
+			self.Passes.lock().expect("cache lock").len()
+		}
+	}
+
+	impl Certificate_Outcome_Cache for Memory_Cache {
+		fn Probe(&self, Identity:&str) -> bool {
+			self.Passes
+				.lock()
+				.expect("cache lock")
+				.iter()
+				.any(|Each| Each == Identity)
+		}
+
+		fn Record(&self, Identity:&str) {
+			self.Passes
+				.lock()
+				.expect("cache lock")
+				.push(Identity.to_string());
+		}
+	}
+
+	#[test]
+	fn CachedCertificateVerificationReusesPassAndNeverRecordsFailure() {
+		let Root = Scratch("cached-certificate");
+
+		std::fs::write(Root.join("Input.txt"), "one\n").expect("write input");
+
+		let Row = DigestRow::From_File(&Root, "Input.txt").expect("input row");
+
+		let Input_Key = crate::Derivation::Key::Of(&[b"drift-cache-test".as_slice()]);
+
+		let Key = crate::Derivation::Machine::Fold_Key(&Input_Key, &[]);
+
+		let Fresh = Certificate {
+			Schema:crate::Certificate::Schema.to_string(),
+
+			Machine:crate::Derivation::MachineVersion.to_string(),
+
+			Domain:String::from("Maintain.Test"),
+
+			Generator:String::from("Maintain Test"),
+
+			Version:String::from("test/1"),
+
+			Input:Input_Key,
+
+			Key,
+
+			Dependencies:Vec::new(),
+
+			Stages:Vec::new(),
+
+			Inputs:vec![Row],
+
+			Outputs:Vec::new(),
+
+			Findings:Vec::new(),
+
+			Invariants:Vec::new(),
+
+			Regen:String::from("Maintain Test"),
+
+			Policy:String::from("CheckedIn"),
+
+			Metadata:Default::default(),
+		};
+
+		let Text = crate::Certificate::JSON(&Fresh).expect("render certificate");
+
+		std::fs::write(Root.join("Cert.json"), &Text).expect("write certificate");
+
+		let Generator =
+			Generator::New("Maintain Test", "test/1", "Maintain.Test", "Maintain Test");
+
+		let Resolve = |_:&DigestRow, _:&Path| -> Option<
+			Result<(String, u64), String>,
+		> { None };
+
+		let Cache = Memory_Cache::New();
+
+		let Check = || {
+			Verify_Certificate_Cached(
+				&Root,
+				"Cert.json",
+				&Fresh,
+				&Generator,
+				Resolve,
+				&Cache,
+			)
+		};
+
+		assert!(Check().is_empty());
+
+		assert_eq!(Cache.Count(), 1);
+
+		assert!(Check().is_empty());
+
+		assert_eq!(Cache.Count(), 1);
+
+		// A changed input row misses and never records a failing outcome.
+		std::fs::write(Root.join("Input.txt"), "changed\n").expect("change input");
+
+		assert!(!Check().is_empty());
+
+		assert_eq!(Cache.Count(), 1);
 
 		let _ = std::fs::remove_dir_all(&Root);
 	}
 }
 
 use std::{
-	collections::{BTreeMap, BTreeSet},
 	fmt,
 	path::{Path, PathBuf},
 };
 
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use serde::{Deserialize, Serialize};
 
 use crate::{

@@ -7,7 +7,6 @@
 /// semantics); `mjs`/`cjs` keep their explicit module kind, `jsx`/`tsx`
 /// enable JSX, and `js` is unambiguous.
 pub fn Fn(Extension:&str) -> Option<OxcSourceType> {
-
 	match Extension {
 		"ts" => Some(OxcSourceType::ts()),
 

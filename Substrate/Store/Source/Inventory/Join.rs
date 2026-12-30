@@ -18,7 +18,6 @@
 
 /// The S2 rows derived from one surface inventory.
 pub struct Surface_S2 {
-
 	/// One invocation per derived surface, ordered per plane.
 	pub Invocations:Vec<S2::Family::Invocation::Type>,
 

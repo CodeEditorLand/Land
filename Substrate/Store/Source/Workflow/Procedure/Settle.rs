@@ -23,7 +23,6 @@ pub fn Fn(
 
 	Receipt:&str,
 ) -> Result<Vec<crate::Workflow::Step::Type>, String> {
-
 	if Steps.is_empty() {
 		return Err(String::from("a procedure plan needs steps"));
 	}
@@ -38,7 +37,6 @@ pub fn Fn(
 		if Step.Outcome != "Ran" {
 			return Err(format!(
 				"step `{}` is {}: only a ran step settles",
-
 				Step.ID, Step.Outcome
 			));
 		}
@@ -48,24 +46,17 @@ pub fn Fn(
 		let Hook = S!(Let_Some(Step.ID.strip_prefix(&Prefix), Hook, {
 			return Err(format!(
 				"step `{}` has no hook id under `{Prefix}`",
-
 				Step.ID
 			));
 		}));
 
 		Out = Advance::Fn(
 			&Out,
-
 			Hook,
-
 			"Settled",
-
 			&Step.Digest,
-
 			&Step.Command,
-
 			&Step.Gate,
-
 			Receipt,
 		)?;
 	}

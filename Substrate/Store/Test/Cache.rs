@@ -13,19 +13,31 @@
 //!   `Flush`, on `Prune`/`Clear`/`Count`/`Keys` and when the session drops; an
 //!   identical buffered write is a no-op, healing replaces the buffered record
 //!   and a failed commit discards the uncommitted batch.
+//! - `Session::Remove` buffers a removal in the same bounded batch: it returns
+//!   `Ok(true)` for a buffered or stored record and `Ok(false)` for an absent
+//!   key or read-only advisory session, a pending removal reads as a miss,
+//!   commits on `Flush` (counted with writes) and obeys the batch bound; a
+//!   later write cancels a pending removal.
+//! - `Session::Collect_Garbage` removes valid current-generation records whose
+//!   key is not in the live-key set in bounded chunks, honours `Limit` for
+//!   partial/resumable GC, leaves live, stale-generation, raw and swapped
+//!   records untouched, and is a no-op on an empty keep set or read-only
+//!   advisory session; the stateless leaf removes unreferenced records and
+//!   creates nothing for an absent database or empty keep set.
 //! - A strict `Session::Open` preserves single-writer ownership; the
 //!   scan-facing `Session::Open_Advisory` falls back to a read-only session
 //!   over the existing database when the writer is refused, reusing stored
 //!   records, skipping writes and prune, and following later writer commits.
 //! - `Prune` removes stale-generation records (envelope `Version` different
-//!   from the configuration `Version`) before applying the budget, then
-//!   removes the oldest remaining records (stored write timestamp, key as
-//!   tie-break) until the record bytes fit the budget; `Clear` removes every
-//!   record; both return `Ok(0)` and create nothing when the database is
-//!   absent.
+//!   from the configuration `Version`) before applying the budget, then removes
+//!   the oldest remaining records (stored write timestamp, key as tie-break)
+//!   until the record bytes fit the budget; `Clear` removes every record; both
+//!   return `Ok(0)` and create nothing when the database is absent.
 //! - `Compact` and the stateless `Prune`/`Clear` leaves reclaim freed database
 //!   pages after the session is dropped, so the on-disk cache file shrinks with
-//!   the retained records.
+//!   the retained records; the compaction scheduler skips below-threshold and
+//!   no-op compactions (file unchanged, per-path verdict recorded) while large
+//!   removals still reclaim pages.
 //! - Parallel workers share one `Session` writer handle; their writes buffer in
 //!   the shared bounded batch, commit together and every record reads back.
 //! - The cache directory holds only the Store-owned `records.redb` database: no
@@ -78,6 +90,18 @@ pub mod Advisory_Read_Only_Fallback;
 
 #[path = "Cache/Prune_Reclaims_Space.rs"]
 pub mod Prune_Reclaims_Space;
+
+#[path = "Cache/Compact_Skips_No_Op.rs"]
+pub mod Compact_Skips_No_Op;
+
+#[path = "Cache/Shard_Session.rs"]
+pub mod Shard_Session;
+
+#[path = "Cache/Session_Remove.rs"]
+pub mod Session_Remove;
+
+#[path = "Cache/Garbage_Collect.rs"]
+pub mod Garbage_Collect;
 
 /// Build one test cache record envelope for `Key`.
 pub fn Build_Envelope(

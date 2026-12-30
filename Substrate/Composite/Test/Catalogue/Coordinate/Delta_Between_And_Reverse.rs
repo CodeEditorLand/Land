@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Delta::Between("a", "a"), Delta::<&str>::Unchanged);
 
 	assert!(Delta::Between("a", "a").Is_Unchanged());
@@ -11,13 +10,11 @@ fn Fn() {
 
 	assert_eq!(
 		Delta::Between("a", "b"),
-
 		Delta::Replaced { Before:"a", After:"b" }
 	);
 
 	assert_eq!(
 		Delta::Between("a", "b").Reverse(),
-
 		Delta::Replaced { Before:"b", After:"a" }
 	);
 

@@ -10,7 +10,6 @@
 
 #[test]
 fn Fn() {
-
 	let Source = "import { A } from './a.js';\n\
 		import './side-effect.css';\n\
 		export * from './star.js';\n\
@@ -24,29 +23,20 @@ fn Fn() {
 
 	let Specifiers = Rewrite::Import_Specifier::Fn(
 		Source,
-
 		std::path::Path::new("Fixture.mjs"),
 	);
 
 	assert_eq!(
 		Specifiers,
-
 		vec![
 			"./a.js",
-
 			"./side-effect.css",
-
 			"./star.js",
-
 			"./b.js",
-
 			"./dynamic.js",
-
 			"./required.cjs",
-
 			"@scope/amd",
 		],
-
 		"only AST-located literal specifiers are collected"
 	);
 }

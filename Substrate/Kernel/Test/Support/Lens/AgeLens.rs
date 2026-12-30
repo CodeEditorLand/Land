@@ -6,7 +6,6 @@
 
 /// The lens over `Person.Age`.
 pub fn Fn() -> Lens<Person, u8> {
-
 	Lens::New(|Each| Each.Age, |Each, Value| Each.Age = Value)
 }
 

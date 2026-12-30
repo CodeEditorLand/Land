@@ -16,7 +16,6 @@ use super::Outbox;
 
 /// A typed command/event state machine driven by `spawn`.
 pub trait Reactor: Sized + Send + 'static {
-
 	/// A command sent into the reactor.
 	type Command: Send + 'static;
 

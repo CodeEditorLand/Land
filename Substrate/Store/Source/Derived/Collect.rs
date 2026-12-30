@@ -13,13 +13,13 @@
 //! ## Limits
 //!
 //! - Never removes rows of a registered kind or a non-`Derived` table.
-//! - Dropping a table frees its pages for reuse; run `Derived::Compact` to
-//!   shrink the file.
+//! - Dropping a table frees its pages for reuse in redb's free-page tree;
+//!   `Derived::Compact` schedules compaction when reclaimable bytes, free-page
+//!   ratio and write amplification pass its thresholds.
 
 /// What one garbage collection removed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Outcome {
-
 	/// Number of orphan or stale metadata rows removed.
 	pub Metadata_Removed:usize,
 
@@ -29,11 +29,9 @@ pub struct Outcome {
 
 /// Remove orphan derived metadata and retired derived tables.
 pub fn Fn(Store:&Path) -> Result<Outcome, String> {
-
 	if !Store.is_file() {
 		return Err(format!(
 			"store absent: `{}` - nothing to collect",
-
 			Store.display()
 		));
 	}
@@ -49,10 +47,10 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 		.map_err(|Problem| format!("list collect tables: {Problem}"))?
 		.collect();
 
-	let Known:std::collections::BTreeSet<String> =
+	let Known:BBTreeSet<String> =
 		Kind::All().into_iter().map(|Each| Each.Name().to_string()).collect();
 
-	let Known_Tables:std::collections::BTreeSet<String> = Kind::All()
+	let Known_Tables:BBTreeSet<String> = Kind::All()
 		.into_iter()
 		.map(|Each| Each.Table().name().to_string())
 		.collect();
@@ -83,8 +81,7 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 		}
 	}
 
-	let mut Remove:std::collections::BTreeSet<String> =
-		std::collections::BTreeSet::new();
+	let mut Remove:BBTreeSet<String> = BBTreeSet::new();
 
 	for Key in &Metadata_Keys {
 		let Suffix = &Key[Prefix.len()..];
@@ -148,6 +145,7 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 
 use std::path::Path;
 
+use bbtree::unsync::BBTreeSet;
 use redb::{ReadableTable, TableHandle};
 
 use super::Kind;

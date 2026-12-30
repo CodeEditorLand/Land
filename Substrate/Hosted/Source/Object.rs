@@ -30,7 +30,7 @@
 //! ## Limits
 //!
 //! - In-memory only; never persisted across process restarts.
-//! - Keys are ordered (`Ord`) in a `BTreeMap`, not hashed; iteration order is
+//! - Keys are ordered (`Ord`) in a `BBTreeMap`, not hashed; iteration order is
 //!   deterministic (ascending family then id).
 //! - A sequence is a monotonic registration instance number; clearing the
 //!   ledger never reuses an earlier sequence. A disposed object may be

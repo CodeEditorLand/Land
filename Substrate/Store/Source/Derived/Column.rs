@@ -12,7 +12,6 @@
 /// One named, typed value of a derived row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Type {
-
 	/// The column name, unique within its row.
 	pub Name:String,
 

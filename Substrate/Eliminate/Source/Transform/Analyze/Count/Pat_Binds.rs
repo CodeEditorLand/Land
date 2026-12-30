@@ -17,7 +17,6 @@
 
 /// Whether a pattern binds `Target` anywhere in its tree.
 pub fn Fn(Pattern:&Pat, Target:&str) -> bool {
-
 	let mut Finder = Finder { Target, Found:false };
 
 	Finder.visit_pat(Pattern);
@@ -28,7 +27,6 @@ pub fn Fn(Pattern:&Pat, Target:&str) -> bool {
 /// Whether an expression contains a `let` condition whose pattern binds
 /// `Target`.
 pub fn In_Expr(E:&Expr, Target:&str) -> bool {
-
 	let mut Finder = Finder { Target, Found:false };
 
 	Finder.visit_expr(E);
@@ -38,14 +36,12 @@ pub fn In_Expr(E:&Expr, Target:&str) -> bool {
 
 /// The pattern walk: records the first binding identifier equal to `Target`.
 struct Finder<'a> {
-
 	Target:&'a str,
 
 	Found:bool,
 }
 
 impl<'a, 'ast> Visit<'ast> for Finder<'a> {
-
 	fn visit_pat_ident(&mut self, Node:&'ast syn::PatIdent) {
 		match self.Found {
 			true => return,

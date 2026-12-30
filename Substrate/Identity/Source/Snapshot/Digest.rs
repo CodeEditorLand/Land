@@ -3,10 +3,13 @@
 //! ## Contract
 //!
 //! - `Fn(Schema::Type, Profile::Enum, &super::Struct) -> Digest::Type`: seals
-//!   one snapshot under the `Revision` question, the given schema and profile.
+//!   one snapshot's package-scoped `Tree` under the `Revision` question, the
+//!   given schema and profile.
 //! - `MUST NOT` take the digest under the build key's domain.
 //! - `MUST` derive the domain name from `Domain::Name` so a schema-2 digest
 //!   names its profile.
+//! - `MUST` exclude the `Reference` and `Commit` provenance fields: an
+//!   unrelated-package commit moves them without moving the revision identity.
 //!
 //! ## Limits
 //!
@@ -21,11 +24,10 @@ pub fn Fn(
 
 	Snapshot:&super::Struct,
 ) -> Digest::Type {
-
 	let Name =
 		Domain::Name::Fn(Domain::Question::Enum::Revision, &Schema, Profile);
 
-	Seal::Fn(Profile, &Name, Snapshot)
+	Seal::Fn(Profile, &Name, &Snapshot.Tree)
 }
 
 use super::super::{Digest, Domain, Profile, Schema, Seal};

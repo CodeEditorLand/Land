@@ -21,7 +21,6 @@
 
 #[test]
 fn Allow_Requires_Every_Source() {
-
 	let Permissions =
 		vec![String::from("apiProposal:workspaceFolderLocations")];
 
@@ -53,23 +52,14 @@ fn Allow_Requires_Every_Source() {
 
 	let Requirements = [
 		Requirement::ManifestPermission("apiProposal:workspaceFolderLocations"),
-
 		Requirement::ProfileCapability { Name:"WebSocket", Value:"Mist" },
-
 		Requirement::ProfileCapabilityEnabled("WebSocket"),
-
 		Requirement::WorkspaceTrust,
-
 		Requirement::ExtensionWorkspaceTrust,
-
 		Requirement::UserConsent,
-
 		Requirement::TrustedSignature,
-
 		Requirement::WebviewContentSecurityPolicy,
-
 		Requirement::TauriCommand("DebugREPLResult"),
-
 		Requirement::TauriPermission("core:event:allow-emit"),
 	];
 
@@ -92,14 +82,11 @@ fn Allow_Requires_Every_Source() {
 
 #[test]
 fn Deny_Outranks_Prompt_And_Reports_First_Refusal() {
-
 	let Policy = Policy::default();
 
 	let Requirements = [
 		Requirement::WorkspaceTrust,
-
 		Requirement::ManifestPermission("missing.permission"),
-
 		Requirement::TauriCommand("NotACommand"),
 	];
 
@@ -107,7 +94,6 @@ fn Deny_Outranks_Prompt_And_Reports_First_Refusal() {
 
 	assert_eq!(
 		Outcome.Decision,
-
 		Decision::Deny(DenyReason::ManifestPermissionUndeclared {
 			Permission:String::from("missing.permission"),
 		})
@@ -124,14 +110,11 @@ fn Deny_Outranks_Prompt_And_Reports_First_Refusal() {
 
 #[test]
 fn Prompt_Reports_First_Prompt_When_Nothing_Refuses() {
-
 	let Policy = Policy::default();
 
 	let Requirements = [
 		Requirement::WorkspaceTrust,
-
 		Requirement::UserConsent,
-
 		Requirement::WebviewContentSecurityPolicy,
 	];
 
@@ -139,7 +122,6 @@ fn Prompt_Reports_First_Prompt_When_Nothing_Refuses() {
 
 	assert_eq!(
 		Outcome.Decision,
-
 		Decision::Prompt(PromptReason::WorkspaceTrustRequired)
 	);
 
@@ -150,12 +132,10 @@ fn Prompt_Reports_First_Prompt_When_Nothing_Refuses() {
 
 #[test]
 fn Workspace_Trust_Prompts_Until_Trusted() {
-
 	let Unknown = Policy { WorkspaceTrusted:None, ..Default::default() };
 
 	assert_eq!(
 		Decide(&[Requirement::WorkspaceTrust], &Unknown),
-
 		Decision::Prompt(PromptReason::WorkspaceTrustRequired)
 	);
 
@@ -164,7 +144,6 @@ fn Workspace_Trust_Prompts_Until_Trusted() {
 
 	assert_eq!(
 		Decide(&[Requirement::WorkspaceTrust], &Untrusted),
-
 		Decision::Prompt(PromptReason::WorkspaceTrustRequired)
 	);
 
@@ -175,7 +154,6 @@ fn Workspace_Trust_Prompts_Until_Trusted() {
 
 #[test]
 fn Extension_Workspace_Trust_Uses_Manifest_Support() {
-
 	let Trusted = Policy {
 		WorkspaceTrusted:Some(true),
 
@@ -206,7 +184,6 @@ fn Extension_Workspace_Trust_Uses_Manifest_Support() {
 
 	assert_eq!(
 		Decide(&[Requirement::ExtensionWorkspaceTrust], &Limited),
-
 		Decision::Prompt(PromptReason::WorkspaceTrustRequired)
 	);
 
@@ -220,19 +197,16 @@ fn Extension_Workspace_Trust_Uses_Manifest_Support() {
 
 	assert_eq!(
 		Decide(&[Requirement::ExtensionWorkspaceTrust], &Unsupported),
-
 		Decision::Deny(DenyReason::ManifestWorkspaceTrustUnsupported)
 	);
 }
 
 #[test]
 fn User_Consent_Unset_Prompts_And_Denied_Refuses() {
-
 	let Unset = Policy::default();
 
 	assert_eq!(
 		Decide(&[Requirement::UserConsent], &Unset),
-
 		Decision::Prompt(PromptReason::UserConsentRequired)
 	);
 
@@ -241,7 +215,6 @@ fn User_Consent_Unset_Prompts_And_Denied_Refuses() {
 
 	assert_eq!(
 		Decide(&[Requirement::UserConsent], &Denied),
-
 		Decision::Deny(DenyReason::UserConsentDenied)
 	);
 
@@ -253,14 +226,10 @@ fn User_Consent_Unset_Prompts_And_Denied_Refuses() {
 
 #[test]
 fn Signature_Trust_Requires_Trusted_Anchor() {
-
 	for State in [
 		SignatureTrust::IntegrityVerified,
-
 		SignatureTrust::Untrusted,
-
 		SignatureTrust::Unsigned,
-
 		SignatureTrust::NotEvaluated,
 	] {
 		let Policy = Policy { SignatureTrust:State, ..Default::default() };
@@ -286,7 +255,6 @@ fn Signature_Trust_Requires_Trusted_Anchor() {
 
 #[test]
 fn Manifest_Permissions_Project_Proposals_And_Capabilities() {
-
 	let Manifest = Manifest {
 		EnabledAPIProposals:vec![String::from("workspaceFolderLocations")],
 
@@ -303,10 +271,8 @@ fn Manifest_Permissions_Project_Proposals_And_Capabilities() {
 
 	assert_eq!(
 		Facts.Permissions,
-
 		vec![
 			String::from("apiProposal:workspaceFolderLocations"),
-
 			String::from("file.read"),
 		]
 	);
@@ -326,7 +292,6 @@ fn Manifest_Permissions_Project_Proposals_And_Capabilities() {
 
 #[test]
 fn Read_Manifest_Projects_Parsed_Manifest_And_Denies_Undeclared_Permission() {
-
 	let Source = json!({
 		"capabilities": {
 			"untrustedWorkspaces": {"supported": "limited"},
@@ -344,7 +309,6 @@ fn Read_Manifest_Projects_Parsed_Manifest_And_Denies_Undeclared_Permission() {
 
 	assert_eq!(
 		Facts.Permissions,
-
 		vec![String::from("apiProposal:workspaceFolderLocations")]
 	);
 
@@ -359,7 +323,6 @@ fn Read_Manifest_Projects_Parsed_Manifest_And_Denies_Undeclared_Permission() {
 		&[Requirement::ManifestPermission(
 			"apiProposal:workspaceFolderLocations"
 		)],
-
 		&Policy
 	));
 
@@ -368,10 +331,8 @@ fn Read_Manifest_Projects_Parsed_Manifest_And_Denies_Undeclared_Permission() {
 			&[Requirement::ManifestPermission(
 				"apiProposal:chatParticipantPrivate"
 			)],
-
 			&Policy
 		),
-
 		Decision::Deny(DenyReason::ManifestPermissionUndeclared {
 			Permission:String::from("apiProposal:chatParticipantPrivate"),
 		})
@@ -380,36 +341,30 @@ fn Read_Manifest_Projects_Parsed_Manifest_And_Denies_Undeclared_Permission() {
 
 #[test]
 fn Workspace_Support_Reads_Boolean_And_Object_Shapes() {
-
 	assert_eq!(Workspace_Support(None), WorkspaceSupport::Unsupported);
 
 	assert_eq!(
 		Workspace_Support(Some(&json!(true))),
-
 		WorkspaceSupport::Supported
 	);
 
 	assert_eq!(
 		Workspace_Support(Some(&json!(false))),
-
 		WorkspaceSupport::Unsupported
 	);
 
 	assert_eq!(
 		Workspace_Support(Some(&json!("limited"))),
-
 		WorkspaceSupport::Limited
 	);
 
 	assert_eq!(
 		Workspace_Support(Some(&json!({"supported": true}))),
-
 		WorkspaceSupport::Supported
 	);
 
 	assert_eq!(
 		Workspace_Support(Some(&json!({"supported": "limited"}))),
-
 		WorkspaceSupport::Limited
 	);
 
@@ -417,23 +372,19 @@ fn Workspace_Support_Reads_Boolean_And_Object_Shapes() {
 		Workspace_Support(Some(
 			&json!({"supported": false, "description": "no"})
 		)),
-
 		WorkspaceSupport::Unsupported
 	);
 
 	assert_eq!(
 		Workspace_Support(Some(&json!({"description": "missing"}))),
-
 		WorkspaceSupport::Unsupported
 	);
 }
 
 #[test]
 fn Profile_Capability_Exact_And_Enabled() {
-
 	let Capabilities = [
 		ProfileCapability { Name:"WebSocket", Value:"Mist" },
-
 		ProfileCapability { Name:"TierIPC", Value:"Disabled" },
 	];
 
@@ -442,7 +393,6 @@ fn Profile_Capability_Exact_And_Enabled() {
 
 	assert!(Permits(
 		&[Requirement::ProfileCapability { Name:"WebSocket", Value:"Mist" }],
-
 		&Policy
 	));
 
@@ -452,10 +402,8 @@ fn Profile_Capability_Exact_And_Enabled() {
 				Name:"WebSocket",
 				Value:"Disabled"
 			}],
-
 			&Policy
 		),
-
 		Decision::Deny(DenyReason::ProfileCapabilityUnavailable {
 			Capability:String::from("WebSocket"),
 
@@ -465,13 +413,11 @@ fn Profile_Capability_Exact_And_Enabled() {
 
 	assert!(Permits(
 		&[Requirement::ProfileCapabilityEnabled("WebSocket")],
-
 		&Policy
 	));
 
 	assert_eq!(
 		Decide(&[Requirement::ProfileCapabilityEnabled("TierIPC")], &Policy),
-
 		Decision::Deny(DenyReason::ProfileCapabilityUnavailable {
 			Capability:String::from("TierIPC"),
 
@@ -481,7 +427,6 @@ fn Profile_Capability_Exact_And_Enabled() {
 
 	assert_eq!(
 		Decide(&[Requirement::ProfileCapabilityEnabled("Unknown")], &Policy),
-
 		Decision::Deny(DenyReason::ProfileCapabilityUnavailable {
 			Capability:String::from("Unknown"),
 
@@ -492,7 +437,6 @@ fn Profile_Capability_Exact_And_Enabled() {
 
 #[test]
 fn Tauri_Command_And_Permission_Use_Sorted_Tables() {
-
 	let Commands = ["DebugREPLResult", "dns_resolve"];
 
 	let Permissions = ["core:event:allow-emit", "core:window:allow-close"];
@@ -509,13 +453,11 @@ fn Tauri_Command_And_Permission_Use_Sorted_Tables() {
 
 	assert!(Permits(
 		&[Requirement::TauriPermission("core:event:allow-emit")],
-
 		&Policy
 	));
 
 	assert_eq!(
 		Decide(&[Requirement::TauriCommand("Debugreplresult")], &Policy),
-
 		Decision::Deny(DenyReason::TauriCommandNotAllowed {
 			Command:String::from("Debugreplresult"),
 		})
@@ -523,7 +465,6 @@ fn Tauri_Command_And_Permission_Use_Sorted_Tables() {
 
 	assert_eq!(
 		Decide(&[Requirement::TauriCommand("DebugREPLResult ")], &Policy),
-
 		Decision::Deny(DenyReason::TauriCommandNotAllowed {
 			Command:String::from("DebugREPLResult "),
 		})
@@ -531,7 +472,6 @@ fn Tauri_Command_And_Permission_Use_Sorted_Tables() {
 
 	assert_eq!(
 		Decide(&[Requirement::TauriCommand("")], &Policy),
-
 		Decision::Deny(DenyReason::TauriCommandNotAllowed {
 			Command:String::new(),
 		})
@@ -540,10 +480,8 @@ fn Tauri_Command_And_Permission_Use_Sorted_Tables() {
 	assert_eq!(
 		Decide(
 			&[Requirement::TauriPermission("core:process:allow-exit")],
-
 			&Policy
 		),
-
 		Decision::Deny(DenyReason::TauriPermissionNotGranted {
 			Permission:String::from("core:process:allow-exit"),
 		})
@@ -552,18 +490,15 @@ fn Tauri_Command_And_Permission_Use_Sorted_Tables() {
 
 #[test]
 fn Webview_Content_Security_Policy_Detects_Token() {
-
 	assert_eq!(
 		ContentSecurityPolicy::Detect(
 			"<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'\">"
 		),
-
 		ContentSecurityPolicy::Present
 	);
 
 	assert_eq!(
 		ContentSecurityPolicy::Detect("<html><body>no policy</body></html>"),
-
 		ContentSecurityPolicy::Missing
 	);
 
@@ -579,14 +514,12 @@ fn Webview_Content_Security_Policy_Detects_Token() {
 
 	assert_eq!(
 		Decide(&[Requirement::WebviewContentSecurityPolicy], &Missing),
-
 		Decision::Prompt(PromptReason::WebviewContentSecurityPolicyMissing)
 	);
 }
 
 #[test]
 fn Audit_Carries_Decision_Reason_And_Requirements() {
-
 	let Policy =
 		Policy { UserConsent:UserConsent::Denied, ..Default::default() };
 
@@ -596,7 +529,6 @@ fn Audit_Carries_Decision_Reason_And_Requirements() {
 
 	assert_eq!(
 		Outcome.Audit.Message,
-
 		"Authorization deny: user consent was denied"
 	);
 
@@ -610,7 +542,6 @@ fn Audit_Carries_Decision_Reason_And_Requirements() {
 
 	assert_eq!(
 		Outcome.Audit.Code.Default_Severity(),
-
 		Diagnostic::Severity::Warn
 	);
 
@@ -629,7 +560,6 @@ fn Audit_Carries_Decision_Reason_And_Requirements() {
 
 	assert_eq!(
 		Allowed.Audit.Code.Default_Severity(),
-
 		Diagnostic::Severity::Info
 	);
 
@@ -653,26 +583,19 @@ fn Audit_Carries_Decision_Reason_And_Requirements() {
 
 #[test]
 fn Deny_Reason_Detail_And_Code_Are_Stable() {
-
 	let Reasons = [
 		DenyReason::ManifestPermissionUndeclared {
 			Permission:String::from("x"),
 		},
-
 		DenyReason::ProfileCapabilityUnavailable {
 			Capability:String::from("x"),
 
 			Required:String::from("y"),
 		},
-
 		DenyReason::UserConsentDenied,
-
 		DenyReason::ManifestWorkspaceTrustUnsupported,
-
 		DenyReason::SignatureUntrusted { Detail:String::from("x") },
-
 		DenyReason::TauriCommandNotAllowed { Command:String::from("x") },
-
 		DenyReason::TauriPermissionNotGranted { Permission:String::from("x") },
 	];
 
@@ -684,7 +607,6 @@ fn Deny_Reason_Detail_And_Code_Are_Stable() {
 
 	assert_eq!(
 		PromptReason::UserConsentRequired.As_Str(),
-
 		"UserConsentRequired"
 	);
 
@@ -694,7 +616,6 @@ fn Deny_Reason_Detail_And_Code_Are_Stable() {
 
 	assert_eq!(
 		Decision::Prompt(PromptReason::UserConsentRequired).As_Str(),
-
 		"prompt"
 	);
 
@@ -708,5 +629,4 @@ fn Deny_Reason_Detail_And_Code_Are_Stable() {
 use serde_json::json;
 
 use crate::Diagnostic;
-
 use super::*;

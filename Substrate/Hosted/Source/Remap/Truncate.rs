@@ -26,7 +26,6 @@
 
 /// A truncating descriptor with its required reducer and order.
 pub struct Truncate<D, C> {
-
 	Inner:D,
 
 	Combine:C,
@@ -37,9 +36,7 @@ pub struct Truncate<D, C> {
 impl<D, C> Truncate<D, C>
 where
 	C: Combine,
-
 {
-
 	/// Builds a truncation that must reduce collisions.
 	pub fn New(Inner:D, Combine:C, Order:FoldOrder) -> Self {
 		Self { Inner, Combine, Order }
@@ -60,11 +57,8 @@ where
 impl<D, C> RemapDescriptor for Truncate<D, C>
 where
 	D: RemapDescriptor,
-
 	C: Combine,
-
 {
-
 	type SourceKey = D::SourceKey;
 
 	type DestinationKey = D::DestinationKey;

@@ -7,7 +7,6 @@
 
 /// A fresh, non-existent store path for a test.
 pub fn Fn(Name:&str) -> PathBuf {
-
 	TestSupport::Scratch::File::Fn("land-store", Name, "redb")
 }
 

@@ -3,7 +3,6 @@
 /// The stored template for the boot `Advance` step: the probe, the call and
 /// the fallback probe, with their rail ports.
 pub(super) fn Fn() -> Vec<Type> {
-
 	let mut Row = Type {
 		Args:vec![String::from("Phase")],
 
@@ -15,9 +14,7 @@ pub(super) fn Fn() -> Vec<Type> {
 
 		Ports:vec![
 			String::from("Rail/Capability.TauriIPC"),
-
 			String::from("Rail/Feature.Telemetry.Marks"),
-
 			String::from("Rail/Policy.Catch"),
 		],
 
@@ -28,11 +25,9 @@ pub(super) fn Fn() -> Vec<Type> {
 
 		Steps:vec![
 			String::from("Probe(land:wb:phase:{Phase}:sent)"),
-
 			String::from(
 				"Call(MountainIPCInvoke, lifecycle:advancePhase, [Phase])",
 			),
-
 			String::from("Probe(land:wb:phase:{Phase}:threw)"),
 		],
 	};

@@ -6,7 +6,6 @@ pub fn Fn(
 
 	Provider:&Type,
 ) -> Result<Vec<String>, String> {
-
 	let Bound = Bindings_Of::Fn(Provider)?;
 
 	let mut Out:Vec<String> = Vec::new();

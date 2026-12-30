@@ -39,7 +39,9 @@
 //! - All counters saturate; deadlines that overflow `Duration` fall back to
 //!   `Now` (ready immediately).
 
-use std::{collections::BTreeMap, sync::Arc, time::Duration};
+use std::{sync::Arc, time::Duration};
+
+use bbtree::unsync::BBTreeMap;
 
 use super::{
 	Arm,
@@ -49,12 +51,10 @@ use super::{
 	Submit_Outcome,
 	Tick_Outcome,
 };
-
 use crate::Time::{Clock, System_Clock};
 
 /// One pending key: latest value, its sliding deadline and coalesce count.
 struct Entry<Value> {
-
 	/// Latest submitted value.
 	Value:Value,
 
@@ -67,7 +67,6 @@ struct Entry<Value> {
 
 /// Single owner of bounded latest-value pending work.
 pub struct Coalescer<Key, Value> {
-
 	/// Delay and capacity.
 	Options:Options,
 
@@ -75,7 +74,7 @@ pub struct Coalescer<Key, Value> {
 	Clock:Arc<dyn Clock>,
 
 	/// Pending entries in ascending key order.
-	Entries:BTreeMap<Key, Entry<Value>>,
+	Entries:BBTreeMap<Key, Entry<Value>>,
 
 	/// Generation the next accepted tick must carry.
 	Generation:u64,
@@ -90,9 +89,7 @@ pub struct Coalescer<Key, Value> {
 impl<Key, Value> Coalescer<Key, Value>
 where
 	Key: Ord + Clone,
-
 {
-
 	/// Creates an open, empty coalescer.
 	pub fn New(Options:Options) -> Self {
 		Self::With_Clock(Options, Arc::new(System_Clock::New()))
@@ -105,7 +102,7 @@ where
 
 			Clock,
 
-			Entries:BTreeMap::new(),
+			Entries:BBTreeMap::new(),
 
 			Generation:0,
 
@@ -333,9 +330,7 @@ where
 impl<Key, Value> Coalescer<Key, Value>
 where
 	Key: Ord + Clone,
-
 {
-
 	/// The configured delay (used by tests and owners that report their
 	/// bounds).
 	pub fn Delay(&self) -> Duration { self.Options.Delay }

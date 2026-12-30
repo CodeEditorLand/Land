@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Out =
 		Run("function f() { const X: number = 5; g(X); }\n").expect("inlined");
 

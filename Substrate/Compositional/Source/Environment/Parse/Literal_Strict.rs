@@ -9,7 +9,6 @@ pub(in crate::Environment) fn Fn(
 
 	Raw:&str,
 ) -> Result<String, String> {
-
 	let Where = format!("{}:{Line}", At.display());
 
 	let Quote = '"';
@@ -82,7 +81,6 @@ pub(in crate::Environment) fn Fn(
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::{

@@ -15,7 +15,6 @@
 /// Returns the character starting at `At` and its UTF-8 width, or `None` when
 /// `At` is out of bounds or not a character boundary.
 pub fn Fn(Text:&str, At:usize) -> Option<(char, usize)> {
-
 	let Character = Text.get(At..)?.chars().next()?;
 
 	Some((Character, Character.len_utf8()))

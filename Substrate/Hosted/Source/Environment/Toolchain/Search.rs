@@ -24,7 +24,6 @@
 
 /// The executable suffixes tried for `Program`.
 pub fn Suffixes(Program:&str) -> Vec<String> {
-
 	let Path_Ext = Read::String(Typed::PATHEXT);
 
 	Suffixes_From(Program, Path_Ext.as_deref(), cfg!(windows))
@@ -38,7 +37,6 @@ pub fn Suffixes_From(
 
 	Windows:bool,
 ) -> Vec<String> {
-
 	if Standard_Path::new(Program).extension().is_some() {
 		return vec![String::new()];
 	}
@@ -74,18 +72,13 @@ pub fn Suffixes_From(
 
 /// The full path of a bare `Program` on the live `PATH`.
 pub fn Path(Program:&str) -> Option<PathBuf> {
-
 	let Name = Standard_Path::new(Program);
 
 	if Program.is_empty()
-
 		|| Name.is_absolute()
-
 		|| Name.components().count() > 1
 		|| Program.contains('/')
-
 		|| Program.contains('\\')
-
 	{
 		return None;
 	}
@@ -114,7 +107,6 @@ pub fn Path(Program:&str) -> Option<PathBuf> {
 
 /// The resolved path string for `Name`, else `Name` unchanged.
 pub fn Program(Name:&str) -> String {
-
 	match Path(Name) {
 		Some(Found) => Found.to_string_lossy().into_owned(),
 
@@ -124,7 +116,6 @@ pub fn Program(Name:&str) -> String {
 
 /// The resolved OS string for `Name`, else `Name` unchanged.
 pub fn Program_OS(Name:&str) -> OsString {
-
 	match Path(Name) {
 		Some(Found) => Found.into_os_string(),
 
@@ -134,7 +125,6 @@ pub fn Program_OS(Name:&str) -> OsString {
 
 /// Resolve one executable override value for a descriptor row.
 pub fn Override(Row:&Descriptor, Value:&str) -> Option<PathBuf> {
-
 	let Path = Standard_Path::new(Value);
 
 	if Path.is_file() {
@@ -150,9 +140,7 @@ pub fn Override(Row:&Descriptor, Value:&str) -> Option<PathBuf> {
 	if Row.Tool == Tool::MSVC {
 		for Sub in [
 			format!("bin/Hostx64/x64/cl{Suffix}"),
-
 			format!("bin/Hostx64/x64/link{Suffix}"),
-
 			format!("bin/x64/cl{Suffix}"),
 		] {
 			let Candidate = Path.join(Sub);
@@ -165,11 +153,8 @@ pub fn Override(Row:&Descriptor, Value:&str) -> Option<PathBuf> {
 
 	for Candidate in [
 		Path.join(Row.Program),
-
 		Path.join("bin").join(Row.Program),
-
 		Path.join(format!("{}{}", Row.Program, Suffix)),
-
 		Path.join("bin").join(format!("{}{}", Row.Program, Suffix)),
 	] {
 		if Candidate.is_file() {
@@ -190,5 +175,4 @@ use super::{
 	Descriptor::Descriptor,
 	Tool::Tool,
 };
-
 use crate::Platform::Exe_Suffix;

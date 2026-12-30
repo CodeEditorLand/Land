@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Who = Person { Age:36, Name:String::from("Ada") };
 
 	let Age = Age_Lens();

@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let One = LibraryStore::Contract::Service::Type {
 		Dependents:2,
 
@@ -40,7 +39,7 @@ fn Fn() {
 		Type:String::new(),
 	};
 
-	let mut Files = std::collections::HashSet::new();
+	let mut Files = BBTreeSet::new();
 
 	Files.insert(String::from("vs/platform/terminal/common/terminal.ts"));
 
@@ -50,7 +49,7 @@ fn Fn() {
 		"vs/workbench/contrib/terminal/browser/terminalView.ts",
 	));
 
-	let mut References = std::collections::HashMap::new();
+	let mut References = BBTreeMap::new();
 
 	References.insert(String::from("ITerminalService"), Files);
 
@@ -65,17 +64,17 @@ fn Fn() {
 
 	assert_eq!(
 		Rows[0].Service,
-
 		"terminalService@vs/platform/terminal/common/terminal.ts"
 	);
 
 	assert_eq!(
 		Rows[1].Module,
-
 		"vs/workbench/contrib/terminal/browser/terminalView.ts"
 	);
 
 	assert_eq!(Rows[1].Context, "browser/common");
 }
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
 
 use crate::Support::Shared::Fixture::Struct as Fixture;

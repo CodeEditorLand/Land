@@ -1,7 +1,6 @@
 //! # Cfg::Cfg::Lines: Cfg::Lines
 
 impl Cfg {
-
 	/// Render the `cargo:rustc-cfg` lines in stable name order.
 	pub fn Lines(&self) -> Vec<String> {
 		let mut Out = Vec::with_capacity(self.Flags.len());

@@ -43,7 +43,6 @@ fn fail_child() -> u32 { panic!("supervised child failure") }
 struct Echo;
 
 impl Reactor for Echo {
-
 	type Command = u32;
 
 	type Event = u32;
@@ -57,7 +56,6 @@ impl Reactor for Echo {
 struct Forward;
 
 impl Proactor for Forward {
-
 	type Completion = u32;
 
 	type Event = u32;
@@ -71,13 +69,11 @@ impl Proactor for Forward {
 struct DropMarker(Arc<AtomicBool>);
 
 impl Drop for DropMarker {
-
 	fn drop(&mut self) { self.0.store(true, Ordering::SeqCst); }
 }
 
 #[tokio::test]
 async fn Plain_Children_Complete_And_Abort_Reports_Cancelled() {
-
 	let mut supervisor:Supervisor<u32> = Supervisor::new();
 
 	assert!(supervisor.is_empty());
@@ -137,7 +133,6 @@ async fn Plain_Children_Complete_And_Abort_Reports_Cancelled() {
 
 #[tokio::test]
 async fn Panicking_Plain_Child_Reports_Panicked_Without_Restart() {
-
 	let mut supervisor:Supervisor<u32> = Supervisor::new();
 
 	let child = supervisor.spawn(async { fail_child() });
@@ -159,7 +154,6 @@ async fn Panicking_Plain_Child_Reports_Panicked_Without_Restart() {
 
 #[tokio::test]
 async fn Try_Join_Next_And_Wait_All_Drain_Children() {
-
 	let mut supervisor:Supervisor<u32> = Supervisor::new();
 
 	assert!(supervisor.try_join_next().is_none());
@@ -221,7 +215,6 @@ async fn Try_Join_Next_And_Wait_All_Drain_Children() {
 
 #[tokio::test]
 async fn Restartable_Child_Restarts_After_Panics_Until_It_Completes() {
-
 	let mut supervisor:Supervisor<u32> = Supervisor::new();
 
 	let attempts = Arc::new(AtomicU32::new(0));
@@ -234,7 +227,6 @@ async fn Restartable_Child_Restarts_After_Panics_Until_It_Completes() {
 
 			async move { if attempt < 2 { fail_child() } else { 42u32 } }
 		},
-
 		RestartPolicy::up_to(3),
 	);
 
@@ -255,7 +247,6 @@ async fn Restartable_Child_Restarts_After_Panics_Until_It_Completes() {
 
 #[tokio::test]
 async fn Restart_Budget_Exhaustion_Reports_Panicked() {
-
 	let mut supervisor:Supervisor<u32> = Supervisor::new();
 
 	let attempts = Arc::new(AtomicU32::new(0));
@@ -268,7 +259,6 @@ async fn Restart_Budget_Exhaustion_Reports_Panicked() {
 
 			async { fail_child() }
 		},
-
 		RestartPolicy::up_to(2),
 	);
 
@@ -289,7 +279,6 @@ async fn Restart_Budget_Exhaustion_Reports_Panicked() {
 
 #[tokio::test]
 async fn Panicking_Restart_Factory_Is_Reported_As_Panicked() {
-
 	let mut supervisor:Supervisor<u32> = Supervisor::new();
 
 	let calls = Arc::new(AtomicU32::new(0));
@@ -332,7 +321,6 @@ async fn Panicking_Restart_Factory_Is_Reported_As_Panicked() {
 
 #[tokio::test]
 async fn Restart_Policy_None_Makes_First_Panic_Terminal() {
-
 	let mut supervisor:Supervisor<u32> = Supervisor::new();
 
 	let attempts = Arc::new(AtomicU32::new(0));
@@ -345,7 +333,6 @@ async fn Restart_Policy_None_Makes_First_Panic_Terminal() {
 
 			async { fail_child() }
 		},
-
 		RestartPolicy::none(),
 	);
 
@@ -366,7 +353,6 @@ async fn Restart_Policy_None_Makes_First_Panic_Terminal() {
 
 #[tokio::test]
 async fn Aborted_Restartable_Child_Is_Not_Restarted() {
-
 	let mut supervisor:Supervisor<u32> = Supervisor::new();
 
 	let attempts = Arc::new(AtomicU32::new(0));
@@ -379,7 +365,6 @@ async fn Aborted_Restartable_Child_Is_Not_Restarted() {
 
 			std::future::pending::<u32>()
 		},
-
 		RestartPolicy::up_to(5),
 	);
 
@@ -402,7 +387,6 @@ async fn Aborted_Restartable_Child_Is_Not_Restarted() {
 
 #[tokio::test]
 async fn Shutdown_Aborts_And_Awaits_All_Children() {
-
 	let mut supervisor:Supervisor<u32> = Supervisor::new();
 
 	let first = supervisor.spawn(std::future::pending::<u32>());
@@ -429,7 +413,6 @@ async fn Shutdown_Aborts_And_Awaits_All_Children() {
 
 #[tokio::test]
 async fn Shutdown_Does_Not_Restart_Panicking_Children() {
-
 	let mut supervisor:Supervisor<u32> = Supervisor::new();
 
 	let attempts = Arc::new(AtomicU32::new(0));
@@ -442,7 +425,6 @@ async fn Shutdown_Does_Not_Restart_Panicking_Children() {
 
 			async { fail_child() }
 		},
-
 		RestartPolicy::up_to(10),
 	);
 
@@ -457,7 +439,6 @@ async fn Shutdown_Does_Not_Restart_Panicking_Children() {
 
 #[tokio::test]
 async fn Zero_Shutdown_Timeout_Reports_Unjoined_Children() {
-
 	let mut supervisor:Supervisor<u32> = Supervisor::new();
 
 	supervisor.spawn(std::future::pending::<u32>());
@@ -471,7 +452,6 @@ async fn Zero_Shutdown_Timeout_Reports_Unjoined_Children() {
 
 #[tokio::test]
 async fn Huge_Shutdown_Timeout_Is_Treated_As_No_Deadline() {
-
 	let mut supervisor:Supervisor<u32> = Supervisor::new();
 
 	supervisor.spawn(std::future::pending::<u32>());
@@ -483,7 +463,6 @@ async fn Huge_Shutdown_Timeout_Is_Treated_As_No_Deadline() {
 
 #[tokio::test]
 async fn Dropping_Supervisor_Aborts_Its_Children() {
-
 	let dropped = Arc::new(AtomicBool::new(false));
 
 	let mut supervisor:Supervisor<()> = Supervisor::new();
@@ -513,7 +492,6 @@ async fn Dropping_Supervisor_Aborts_Its_Children() {
 
 #[tokio::test]
 async fn Supervises_Reactor_And_Proactor_Tasks() {
-
 	let mut supervisor:Supervisor<()> = Supervisor::new();
 
 	let (events_tx, mut events_rx) = tokio::sync::mpsc::unbounded_channel();
@@ -585,7 +563,6 @@ async fn Supervises_Reactor_And_Proactor_Tasks() {
 
 #[tokio::test]
 async fn Debug_Reports_Supervisor_State() {
-
 	let mut supervisor:Supervisor<u32> = Supervisor::new();
 
 	let empty = format!("{supervisor:?}");
