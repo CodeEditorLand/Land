@@ -30,12 +30,15 @@
 //! - `Clear_Each`/`Clear` remove every record of every shard when all shard
 //!   sessions are writable (a read-only shard refuses the whole clear); `Count`
 //!   sums shard counts; `Keys` merges every shard's keys in sorted order.
+//! - `Record_Bytes_Each`/`Record_Bytes` measure each shard's stored record bytes
+//!   (and the total) through `Session::Record_Bytes`.
 //! - `Collect_Garbage(Keep, Limit)` runs the existing single-database GC on
 //!   every present shard with the same global live-key superset;
 //!   `Collect_Garbage_By_Shard(Keep, Limit)` uses each shard's own live-key set;
-//!   `Collect_Garbage_Shard(Shard, Keep, Limit)` targets one shard. A shard
-//!   error is collected while the other shards still run, then reported; a
-//!   skipped/absent shard never blocks the others.
+//!   `Collect_Garbage_Each`/`Collect_Garbage_By_Shard_Each` return the removed
+//!   count per shard; `Collect_Garbage_Shard(Shard, Keep, Limit)` targets one
+//!   shard. A shard error is collected while the other shards still run, then
+//!   reported; a skipped/absent shard never blocks the others.
 //!
 //! ## Limits
 //!
