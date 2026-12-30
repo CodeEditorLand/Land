@@ -1073,8 +1073,8 @@ pub fn Recover(Directory:&Path) -> Recovery_Report {
 	let mut Protected:BBTreeSet<PathBuf> = BBTreeSet::new();
 
 	for Journal_Path in Journals {
-		let Text = match std::fs::read_to_string(&Journal_Path) {
-			Ok(Text) => Text,
+		let Handle = match std::fs::File::open(&Journal_Path) {
+			Ok(Handle) => Handle,
 
 			Err(Why) => {
 				Report
@@ -1085,7 +1085,9 @@ pub fn Recover(Directory:&Path) -> Recovery_Report {
 			},
 		};
 
-		let Record:Journal = match serde_json::from_str(&Text) {
+		let Record:Journal = match serde_json::from_reader(
+			std::io::BufReader::new(Handle),
+		) {
 			Ok(Record) => Record,
 
 			Err(Why) => {

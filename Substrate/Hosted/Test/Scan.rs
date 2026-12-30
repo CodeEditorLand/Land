@@ -868,6 +868,12 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 
 	let Global = Root.join("global-api.json");
 
+	let Effective = Root.join("effective.json");
+
+	let Manifest = Root.join("manifest.json");
+
+	let Package = Root.join("package.json");
+
 	std::fs::write(&Graph, "graph-v1").unwrap();
 
 	std::fs::write(&Table, "table-v1").unwrap();
@@ -876,12 +882,22 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 
 	std::fs::write(&Global, "global-v1").unwrap();
 
+	std::fs::write(&Effective, "effective-v1").unwrap();
+
+	std::fs::write(&Manifest, "manifest-v1").unwrap();
+
+	std::fs::write(&Package, "package-v1").unwrap();
+
 	let Kinds = [
 		("common-asset-graph", &Graph, "graph-v1"),
 		("common-resource-table", &Table, "table-v1"),
 		("rest-tauri-config", &Tauri, "tauri-v1"),
 		("maintain-tauri-config-json", &Tauri, "tauri-v1"),
 		("tauri-global-api-json", &Global, "global-v1"),
+		("effective-request-json", &Effective, "effective-v1"),
+		("contribution-manifest-json", &Manifest, "manifest-v1"),
+		("watch-root-package-json", &Package, "package-v1"),
+		("extension-browser-manifest-json", &Package, "package-v1"),
 	];
 
 	for (Kind, Path, Expected) in Kinds {
@@ -918,7 +934,7 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 
 	assert!(Report.File_Evicted >= 2);
 
-	assert!(Report.Kept >= 3);
+	assert!(Report.Kept >= 7);
 
 	let Metrics = Scan::Metrics::Snapshot();
 
@@ -993,7 +1009,7 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 		After_Cold.Parsed_Persisted_Hits > Before_Cold.Parsed_Persisted_Hits
 	);
 
-	assert!(After_Cold.Parsed_Writes >= 5);
+	assert!(After_Cold.Parsed_Writes >= 9);
 
 	let Line = After_Cold.Line();
 
@@ -1022,7 +1038,7 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 		})
 		.collect();
 
-	assert!(Entries.len() >= 5);
+	assert!(Entries.len() >= 9);
 
 	for Path in &Entries {
 		std::fs::write(Path, b"{\"Schema\":").unwrap();
