@@ -7,6 +7,16 @@
 //!   end milliseconds, the own-process CPU delta and peak working set through
 //!   `Hosted::Platform::Process::Usage::Read()`. The closure result is returned
 //!   unchanged.
+//! - `Measure_Async(Run) -> (T, Measured)`: the same measurement for an async
+//!   stage body; wall time spans the await and CPU/peak are the process-wide
+//!   own-process values observed across it.
+//! - `Measure_Child(Run) -> (T, Measured)`: runs `Run` returning the stage
+//!   value plus caller-measured child `Usage` (from
+//!   `Hosted::Platform::Process::Usage::{Wait_Child, Read_Children, Read_Job}`),
+//!   adds the child CPU to the own-process CPU delta and reports the child peak
+//!   working set when present (falling back to the own-process peak). This is
+//!   how bounded Cargo child stages attribute child resources without a second
+//!   telemetry schema.
 //! - `Record` is the typed stage telemetry row: stage and owner identity, wall
 //!   and CPU milliseconds, peak memory bytes, optional input and output
 //!   SHA-256 digests, cache outcome, why-rebuilt reason, changed and success
@@ -41,10 +51,13 @@
 //!
 //! ## Limits
 //!
-//! - Own-process CPU and peak working set only: child process usage is not
-//!   attributed, so `CPU_Millis` and `Peak_Memory_Bytes` may be `None`.
+//! - `Measure` and `Measure_Async` report own-process CPU and peak working set
+//!   only; child usage is attributed by `Measure_Child` through the shared
+//!   `Hosted::Platform::Process::Usage` owner where the platform exposes it.
+//!   Unsupported fields stay `None`.
 //! - Peak memory is the process high-water mark, not an isolated per-stage
-//!   allocation peak.
+//!   allocation peak; a child peak is the platform's aggregate high-water mark
+//!   (Windows job accounting, Unix reaped-child maximum).
 //! - `Input_Digest` and `Output_Digest` are `None` when the stage does not
 //!   expose a content key or digest rows; absence is not an empty input.
 //! - Records stay process-local except explicit `Write_Trace`/`Read_Trace` file
@@ -345,12 +358,12 @@ pub struct Measured {
 	/// Monotonic wall time spent in the stage body in whole milliseconds.
 	pub Wall_Millis:u64,
 
-	/// Own-process CPU time spent in the stage body in whole milliseconds,
-	/// when available.
+	/// Stage CPU time spent in the stage body in whole milliseconds (own
+	/// process, plus attributed child CPU for `Measure_Child`), when available.
 	pub CPU_Millis:Option<u64>,
 
-	/// Own-process peak working set observed at the end of the stage, in
-	/// bytes, when available.
+	/// Peak working set observed for the stage, in bytes, when available
+	/// (own process, or the attributed child peak for `Measure_Child`).
 	pub Peak_Memory_Bytes:Option<u64>,
 }
 
@@ -369,12 +382,12 @@ pub struct Record {
 	/// Monotonic wall time spent in the stage body in whole milliseconds.
 	pub Wall_Millis:u64,
 
-	/// Own-process CPU time spent in the stage body in whole milliseconds,
-	/// when available.
+	/// Stage CPU time spent in the stage body in whole milliseconds (own
+	/// process, plus attributed child CPU for `Measure_Child`), when available.
 	pub CPU_Millis:Option<u64>,
 
-	/// Own-process peak working set observed at the end of the stage, in
-	/// bytes, when available.
+	/// Peak working set observed for the stage, in bytes, when available
+	/// (own process, or the attributed child peak for `Measure_Child`).
 	pub Peak_Memory_Bytes:Option<u64>,
 
 	/// SHA-256 of the stage's canonical input material, when exposed.
@@ -471,6 +484,107 @@ pub fn Measure<T>(Run:impl FnOnce() -> T) -> (T, Measured) {
 			CPU_Millis,
 
 			Peak_Memory_Bytes:After.1,
+		},
+	)
+}
+
+/// Run one async stage body and capture its wall time and own-process resource
+/// use across the await.
+pub async fn Measure_Async<T>(
+	Run:impl std::future::Future<Output = T>,
+) -> (T, Measured) {
+	let Clock = crate::Time::System_Clock::New();
+
+	let Start_Uptime = Clock.Uptime();
+
+	let Start_Millis = Clock.Wall_Millis();
+
+	let Before = Process_Usage();
+
+	let Value = Run.await;
+
+	let After = Process_Usage();
+
+	let End_Millis = Clock.Wall_Millis();
+
+	let Wall_Millis = Clock.Uptime().saturating_sub(Start_Uptime).as_millis() as u64;
+
+	let CPU_Millis = match (Before.0, After.0) {
+		(Some(First), Some(Last)) => Some(Last.saturating_sub(First)),
+
+		_ => None,
+	};
+
+	(
+		Value,
+		Measured {
+			Start_Millis,
+
+			End_Millis,
+
+			Wall_Millis,
+
+			CPU_Millis,
+
+			Peak_Memory_Bytes:After.1,
+		},
+	)
+}
+
+/// Run one stage body that spawns children and capture its wall time plus own
+/// and child resource use.
+///
+/// `Run` returns the stage value and the child `Usage` measured by the caller
+/// through the shared `Hosted::Platform::Process::Usage` owner. The returned
+/// measurement adds child CPU to the own-process CPU delta and uses the child
+/// peak working set when present, falling back to the own-process peak.
+pub fn Measure_Child<T>(
+	Run:impl FnOnce() -> (T, crate::Platform::Process::Usage::Usage),
+) -> (T, Measured) {
+	let Clock = crate::Time::System_Clock::New();
+
+	let Start_Uptime = Clock.Uptime();
+
+	let Start_Millis = Clock.Wall_Millis();
+
+	let Before = Process_Usage();
+
+	let (Value, Child) = Run();
+
+	let After = Process_Usage();
+
+	let End_Millis = Clock.Wall_Millis();
+
+	let Wall_Millis = Clock.Uptime().saturating_sub(Start_Uptime).as_millis() as u64;
+
+	let Own_CPU = match (Before.0, After.0) {
+		(Some(First), Some(Last)) => Some(Last.saturating_sub(First)),
+
+		_ => None,
+	};
+
+	let CPU_Millis = match (Own_CPU, Child.CPU_Millis) {
+		(Some(Own), Some(Child_CPU)) => Some(Own.saturating_add(Child_CPU)),
+
+		(Some(Own), None) => Some(Own),
+
+		(None, Some(Child_CPU)) => Some(Child_CPU),
+
+		(None, None) => None,
+	};
+
+	(
+		Value,
+		Measured {
+			Start_Millis,
+
+			End_Millis,
+
+			Wall_Millis,
+
+			CPU_Millis,
+
+			Peak_Memory_Bytes:Child.Peak_Memory_Bytes.or(After.1),
 		},
 	)
 }
@@ -762,6 +876,30 @@ mod Test {
 		assert_eq!(Value, 42);
 
 		assert!(Measured.End_Millis >= Measured.Start_Millis);
+	}
+
+	#[test]
+	fn Measure_Child_Adds_Child_Cpu_And_Prefers_Child_Peak() {
+		let Child = crate::Platform::Process::Usage::Usage {
+			CPU_Millis:Some(7),
+			Peak_Memory_Bytes:Some(4096),
+		};
+
+		let (Value, Measured) = Measure_Child(|| (42usize, Child));
+
+		assert_eq!(Value, 42);
+
+		assert!(Measured.CPU_Millis.is_some_and(|Value| Value >= 7));
+
+		assert_eq!(Measured.Peak_Memory_Bytes, Some(4096));
+
+		let Unknown = crate::Platform::Process::Usage::Usage::default();
+
+		let (Value, Measured) = Measure_Child(|| (7usize, Unknown));
+
+		assert_eq!(Value, 7);
+
+		assert_eq!(Measured.Peak_Memory_Bytes, Process_Usage().1);
 	}
 
 	#[test]

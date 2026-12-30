@@ -114,7 +114,7 @@ const Reader:&str = concat!(
 	"\tSource: Record<string, string | undefined>,\n",
 	"): void => {\n",
 	"\tfor (const Key of Object.keys(Environment)) {\n",
-	"\t\tdelete Environment[Key];\n",
+	"\t\tReflect.deleteProperty(Environment, Key);\n",
 	"\t}\n\n",
 	"\tObject.assign(Environment, Source);\n",
 	"};\n\n",

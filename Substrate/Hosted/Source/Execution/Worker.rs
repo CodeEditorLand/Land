@@ -32,6 +32,13 @@
 //!   with the external `CARGO_BUILD_JOBS` override (or a caller's resolved
 //!   profile value) so build owners pass one bounded job count to their single
 //!   Cargo child.
+//! - Stage telemetry feeding calibration: `Maintain.Cargo` and `Rest.Cargo`
+//!   (bounded Cargo children), `Rest.Compiler`, `Rest.Test.Compile` and
+//!   `Rest.Test.Extension` (compiler worker batches), and `Rest.Asset.Carry`,
+//!   `Rest.Asset.Harness`, `Rest.Asset.Runtime`, `Rest.Asset.Bundle`,
+//!   `Maintain.Asset` and `Maintain.Asset.Proactor` (asset staging/copy
+//!   batches) are emitted through `Hosted::Stage` with wall, CPU and peak
+//!   working set for each workload class.
 //!
 //! ## Limits
 //!

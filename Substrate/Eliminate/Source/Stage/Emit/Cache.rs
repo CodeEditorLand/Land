@@ -304,7 +304,7 @@ struct Plan {
 /// The inliner/format version tag: format, inliner, crate version, the default
 /// `Options` that affect output, and a best-effort fingerprint of the inliner,
 /// formatting and validation source trees.
-fn Version_Tag(Workspace:&Path) -> Result<String, String> {
+fn Version_Tag(Workspace:&Path) -> std::result::Result<String, String> {
 	let Options = crate::Contract::Options::Struct::Default();
 
 	Ok(format!(
@@ -319,8 +319,8 @@ fn Version_Tag(Workspace:&Path) -> Result<String, String> {
 /// Fingerprint of the `Eliminate`, `Hosted`, `Syntactic` and Generator
 /// source trees, cached per process; empty when those trees are not beside
 /// the workspace, `Err` when a source tree cannot be read.
-fn Source_Tag(Workspace:&Path) -> Result<String, String> {
-	static Cached:OnceLock<(PathBuf, Result<String, String>)> =
+fn Source_Tag(Workspace:&Path) -> std::result::Result<String, String> {
+	static Cached:OnceLock<(PathBuf, std::result::Result<String, String>)> =
 		OnceLock::new();
 
 	let Known = Cached.get_or_init(|| {
@@ -337,7 +337,7 @@ fn Source_Tag(Workspace:&Path) -> Result<String, String> {
 /// SHA-256 over crate names, sorted relative paths and per-file digests of
 /// every non-test `.rs` file under the inliner, formatting, validation and
 /// codegen stage source trees.
-fn Source_Fingerprint(Workspace:&Path) -> Result<String, String> {
+fn Source_Fingerprint(Workspace:&Path) -> std::result::Result<String, String> {
 	let mut Material = Vec::new();
 
 	for (Crate, Root) in [

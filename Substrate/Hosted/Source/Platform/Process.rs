@@ -17,6 +17,10 @@
 //!   lease (`TerminateJobObject` on Windows; group/PID `SIGKILL` after grace on
 //!   Unix). Dropping an owned lease releases it: on Windows closing the job
 //!   handle is the kill-on-close signal; on Unix it runs the same termination.
+//! - `Lease::Usage(&self) -> Usage`: aggregate CPU time and peak working set
+//!   accounted to the lease's Windows job object (including terminated
+//!   descendants) when the platform exposes job accounting; `None` fields
+//!   elsewhere.
 //! - `Registry::{Hold, Release, Release_PID, Release_All, Has, PID}`: the
 //!   process-wide named lease table. `Hold` replaces a same-named lease
 //!   (returning the previous one so dropping it terminates the old owned
@@ -471,6 +475,19 @@ impl Lease {
 
 	/// Grace used by Unix termination.
 	pub fn Grace(&self) -> Duration { self.Grace }
+
+	/// Aggregate child usage accounted to this lease's job, when the platform
+	/// exposes job accounting.
+	pub fn Usage(&self) -> crate::Platform::Process::Usage::Usage {
+		#[cfg(windows)]
+		{
+			if self.Job != 0 {
+				return crate::Platform::Process::Usage::Read_Job(self.Job);
+			}
+		}
+
+		crate::Platform::Process::Usage::Usage::default()
+	}
 
 	/// Whether this lease explicitly allows the process to outlive the host.
 	pub fn Is_Detached(&self) -> bool {
