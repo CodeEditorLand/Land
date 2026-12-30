@@ -442,7 +442,7 @@ noted):
 | `TierStorage`          | [`Mountain`][Mountain] ⛰️ | `storage`                                                  |
 | `TierModel`            | [`Mountain`][Mountain] ⛰️ | `model`, `textFile`, `file`                                |
 | `TierTasks`            | `Node`                    | `tasks`                                                    |
-| `TierAuth`             | `Node`                    | `auth`                                                     |
+| `TierAuth`             | [`Mountain`][Mountain] ⛰️ | `auth`                                                     |
 | `TierEncryption`       | [`Mountain`][Mountain] ⛰️ | `encryption`                                               |
 | `TierWebSocket`        | `Disabled`                | [Mist][Mist] 🌫️ WebSocket transport (gated off by default) |
 

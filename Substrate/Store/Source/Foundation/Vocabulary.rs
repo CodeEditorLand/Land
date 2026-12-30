@@ -390,6 +390,19 @@ pub mod Marker {
 	/// Used by: Rest (`Rewrite::Resource::Loader`).
 	pub const Loader:&str = "/* __LAND_WORKBENCH_BASE_URL_REWRITTEN__ */";
 
+	/// The browser workbench secret-storage provider rewrite marker.
+	///
+	/// Used by: Rest (`Rewrite::Resource::SecretStorage`).
+	pub const Secret_Storage_Provider:&str =
+		"/* __LAND_SECRET_STORAGE_PROVIDER_REWRITTEN__ */";
+
+	/// The global the route boot installs the native workbench secret provider on.
+	///
+	/// Used by: Rest (`Rewrite::Resource::SecretStorage`), Sky
+	/// (`Bridge/Function/InstallSecretStorageProvider`).
+	pub const Secret_Storage_Provider_Global:&str =
+		"__LAND_SECRET_STORAGE_PROVIDER__";
+
 	/// The worker-URL marker in rewritten worker callers.
 	///
 	/// Used by: Rest (`Rewrite::Resource::Worker`).
@@ -2877,6 +2890,13 @@ pub mod IPC {
 	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
 	/// (`storage`).
 	pub const Storage_Delete:&str = "storage:delete";
+
+	/// Wire method `secrets:workbench`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs`,
+	/// `WindServiceHandlers/Editor/Secrets`), Sky (`Bridge/Function/InstallSecretStorageProvider`),
+	/// Wind (`IPC/Channel.Table.ts` mirror).
+	pub const Secrets_Workbench:&str = "secrets:workbench";
 
 	/// Wire method `storage:get`.
 	///

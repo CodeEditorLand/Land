@@ -21,6 +21,8 @@ packages:
     - "!**/tests/**"
 
 onlyBuiltDependencies:
+    - "@azure/msal-node-extensions"
+    - "@azure/msal-node-runtime"
     - "@parcel/watcher"
     - "@swc/core"
     - "@vscode/native-watchdog"
@@ -40,6 +42,13 @@ overrides:
     # (only 0.1.0 is published) while `@emmetio/css-parser@0.4.1` still asks
     # for it; pin the one published version so a fresh install resolves.
     "@emmetio/stream-reader-utils": "0.1.0"
+    # `@azure/msal-node-extensions@5.3.2` depends on the native `keytar`
+    # module. Mirror the pinned upstream editor's `overrides` entry so the
+    # extension resolves the upstream no-op keytar mock
+    # (`extensions/microsoft-authentication/packageMocks/keytar`) instead of
+    # building keytar; the mock's `setPassword`/`getPassword`/
+    # `deletePassword` are the upstream behavior VS Code ships with.
+    "@azure/msal-node-extensions@5.3.2>keytar": "file:Dependency/Microsoft/Dependency/Editor/extensions/microsoft-authentication/packageMocks/keytar"
 
 # `@vscode/extension-telemetry@0.9.9` requires
 # `@microsoft/applicationinsights-common` at run time without declaring it in
@@ -65,6 +74,8 @@ linkWorkspacePackages: deep
 preferWorkspacePackages: true
 
 allowBuilds:
+    "@azure/msal-node-extensions": true
+    "@azure/msal-node-runtime": true
     "@parcel/watcher": true
     "@swc/core": true
     "@vscode/deviceid": true

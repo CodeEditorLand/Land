@@ -298,7 +298,7 @@ dispatch arms for that IPC subsystem run. The full variable catalog is in
 | `TierStorage`               | [`Mountain`][Mountain] ⛰️ | `.env.Land.Sample` |
 | `TierModel`                 | [`Mountain`][Mountain] ⛰️ | `.env.Land.Sample` |
 | `TierTasks`                 | `Node`                    | `.env.Land.Sample` |
-| `TierAuth`                  | `Node`                    | `.env.Land.Sample` |
+| `TierAuth`                  | [`Mountain`][Mountain] ⛰️ | `.env.Land.Sample` |
 | `TierEncryption`            | [`Mountain`][Mountain] ⛰️ | `.env.Land.Sample` |
 | `TierExtensionHost`         | `Process`                 | `.env.Land.Sample` |
 | `TierWebSocket`             | `Disabled`                | `.env.Land.Sample` |

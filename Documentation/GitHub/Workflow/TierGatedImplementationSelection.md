@@ -132,7 +132,7 @@ sequenceDiagram
 | `TierStorage`          | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
 | `TierModel`            | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
 | `TierTasks`            | `Node`                    | [`Mountain`][Mountain] ⛰️, `Node`, `WebSocket`           |
-| `TierAuth`             | `Node`                    | [`Mountain`][Mountain] ⛰️, `Node`, `WebSocket`           |
+| `TierAuth`             | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain] ⛰️, `Node`, `WebSocket`           |
 | `TierEncryption`       | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
 | `TierExtensionHost`    | `Process`                 | `Process`, `Disabled`                                    |
 | `TierWebSocket`        | `Disabled`                | `Disabled`, [`Mountain`][Mountain] ⛰️, [`Mist`][Mist] 🌫️ |
@@ -159,9 +159,10 @@ sequenceDiagram
     - `TierTasks` defaults to `Node`.
         - Task execution relies on [`Cocoon`][Cocoon] 🦋's extension-host task provider
           enumeration and execution.
-    - `TierAuth` defaults to `Node`.
-        - Authentication flows go through [`Cocoon`][Cocoon] 🦋's extension-host
-          authentication service.
+    - `TierAuth` defaults to [`Mountain`][Mountain] ⛰️.
+        - `auth:*` is served natively by Mountain's `Authentication::Trait`
+          (`Authentication::Wire`); Cocoon has no auth route, so an explicit
+          `Node` override reaches Cocoon unmapped.
     - `TierSCM` defaults to [`Mountain`][Mountain] ⛰️.
         - [`Mountain`][Mountain] ⛰️ answers native SCM and git commands; with `TierSCM=Node`,
           `MountainIPCInvoke` forwards `scm:*` commands to [`Cocoon`][Cocoon] 🦋.

@@ -341,9 +341,11 @@ Per-subsystem tier variables (`TierTerminal`, `TierSCM`, `TierDebug`,
 `TierLanguageFeatures`, `TierAuth`, `TierTasks`, etc.) override `TierIPC` for
 individual channel prefixes.
 
-For example, `TierTasks=Node` and `TierAuth=Node` are the defaults even when the
+For example, `TierTasks=Node` is the default even when the
 global `TierIPC=Mountain`, because those handlers live in [Cocoon][Cocoon] 🦋's
-extension host.
+extension host. `TierAuth` defaults to `Mountain`: authentication is served
+natively by Mountain's `Authentication::Trait` (`auth:*`), and Cocoon has no
+auth route.
 
 This is a runtime switch - no rebuild required. Set in `.env.Land` as
 `TierIPC=NodeDeferred` to keep [`Mountain`][Mountain] ⛰️ first while routing
@@ -354,13 +356,13 @@ missed channels to [`Cocoon`][Cocoon] 🦋.
 ```sh
 TierTerminal=Mountain
 TierTasks=Node
-TierAuth=Node
+TierAuth=Mountain
 ```
 
 > [!NOTE]
 >
-> Two subsystems opt out of the [`Mountain`][Mountain] ⛰️ default in the shipped
-> configuration.
+> `TierTasks` opts out of the [`Mountain`][Mountain] ⛰️ default in the shipped
+> configuration; `TierAuth` defaults to [`Mountain`][Mountain] ⛰️ (native-only).
 
 ---
 

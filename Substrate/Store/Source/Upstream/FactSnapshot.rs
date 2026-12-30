@@ -95,23 +95,22 @@ Family! {
 	Message: "every fact snapshot row names its key, generator, upstream identity and input digests",
 }
 
-/// Read the typed fact snapshot row as the shared `Hosted::FactSnapshot`
-/// manifest value.
-///
-/// # Errors
-///
-/// Returns a message when the snapshot row is absent or a table cannot be
-/// read.
-pub fn Read_Manifest(
-	Store:&std::path::Path,
-) -> Result<Hosted::FactSnapshot::Manifest, String> {
-	let Row = Read(Store)?.into_iter().next().ok_or_else(|| {
-		String::from(
-			"fact snapshot row is absent from the store; run `Rest Inspect Fact`",
-		)
-	})?;
+	/// Active snapshot row key.
+pub const Active_Key:&str = "Rest.Fact";
 
-	Ok(Hosted::FactSnapshot::Manifest {
+/// Versioned snapshot row key for one upstream version.
+pub fn Version_Key(Version:&str) -> String {
+	let Trimmed = Version.trim();
+
+	if Trimmed.is_empty() {
+		String::from("Rest.Fact@unknown")
+	} else {
+		format!("Rest.Fact@{Trimmed}")
+	}
+}
+
+fn From_Row(Row:Type) -> Hosted::FactSnapshot::Manifest {
+	Hosted::FactSnapshot::Manifest {
 		Schema:Row.Schema,
 
 		Generator:Row.Generator,
@@ -148,22 +147,69 @@ pub fn Read_Manifest(
 			.collect(),
 
 		Inputs:Row.Inputs,
-	})
+	}
 }
 
-/// Publish the shared `Hosted::FactSnapshot` manifest value as the typed fact
-/// snapshot row.
+/// Read the active typed fact snapshot row as the shared `Hosted::FactSnapshot`
+/// manifest value.
 ///
 /// # Errors
 ///
-/// Returns a message when the row cannot be written.
-pub fn Write_Manifest(
+/// Returns a message when the snapshot row is absent or a table cannot be
+/// read.
+pub fn Read_Manifest(
+	Store:&std::path::Path,
+) -> Result<Hosted::FactSnapshot::Manifest, String> {
+	let Rows = Read(Store)?;
+
+	let Row = Rows
+		.iter()
+		.find(|Each| Each.Key == Active_Key)
+		.or_else(|| Rows.first())
+		.cloned()
+		.ok_or_else(|| {
+			String::from(
+				"fact snapshot row is absent from the store; run `Rest Inspect Fact`",
+			)
+		})?;
+
+	Ok(From_Row(Row))
+}
+
+/// Read the archived snapshot row recorded for one upstream version.
+///
+/// # Errors
+///
+/// Returns a message when no row exists for `Version_Key(Version)`.
+pub fn Read_Version_Manifest(
 	Store:&std::path::Path,
 
-	Manifest:&Hosted::FactSnapshot::Manifest,
-) -> Result<usize, String> {
-	let Row = Type {
-		Key:String::from("Rest.Fact"),
+	Version:&str,
+) -> Result<Hosted::FactSnapshot::Manifest, String> {
+	let Key = Version_Key(Version);
+
+	let Row = Read(Store)?
+		.into_iter()
+		.find(|Each| Each.Key == Key)
+		.ok_or_else(|| format!("fact snapshot row `{Key}` is absent from the store"))?;
+
+	Ok(From_Row(Row))
+}
+
+/// Every stored snapshot row (active and versioned) as shared manifest values.
+///
+/// # Errors
+///
+/// Returns a message when the table cannot be read.
+pub fn List_Manifests(
+	Store:&std::path::Path,
+) -> Result<Vec<Hosted::FactSnapshot::Manifest>, String> {
+	Ok(Read(Store)?.into_iter().map(From_Row).collect())
+}
+
+fn To_Row(Key:&str, Manifest:&Hosted::FactSnapshot::Manifest) -> Type {
+	Type {
+		Key:Key.to_string(),
 
 		Schema:Manifest.Schema.clone(),
 
@@ -199,10 +245,48 @@ pub fn Write_Manifest(
 			.collect(),
 
 		Inputs:Manifest.Inputs.clone(),
+	}
+}
+
+/// Publish the shared `Hosted::FactSnapshot` manifest value as the active row,
+/// plus an archived `Rest.Fact@<version>` row when the upstream version is known;
+/// archived rows for other versions are preserved so old-version overlays can
+/// compare them.
+///
+/// # Errors
+///
+/// Returns a message when the row cannot be written.
+pub fn Write_Manifest(
+	Store:&std::path::Path,
+
+	Manifest:&Hosted::FactSnapshot::Manifest,
+) -> Result<usize, String> {
+	let Active = To_Row(Active_Key, Manifest);
+
+	let Versioned_Key = if Manifest.Upstream.Version.trim().is_empty() {
+		None
+	} else {
+		Some(Version_Key(&Manifest.Upstream.Version))
 	};
 
+	let mut Rows:Vec<Type> = Read(Store)
+		.unwrap_or_default()
+		.into_iter()
+		.filter(|Row| match &Versioned_Key {
+			Some(Key) => Row.Key != Active_Key && Row.Key != *Key,
+
+			None => Row.Key != Active_Key,
+		})
+		.collect();
+
+	Rows.push(Active);
+
+	if let Some(Key) = &Versioned_Key {
+		Rows.push(To_Row(Key, Manifest));
+	}
+
 	crate::Shard::Publish::Fn(Store, crate::Shard::Enum::Enum::Upstream, || {
-		Write(Store, &[Row])
+		Write(Store, &Rows)
 	})
 }
 

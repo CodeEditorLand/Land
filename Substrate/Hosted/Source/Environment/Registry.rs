@@ -1744,7 +1744,7 @@ pub fn Rows() -> &'static [Row] {
 		tier!("TierStorage" | ReadTierStorage | "Mountain" | "Storage tier."),
 		tier!("TierModel" | ReadTierModel | "Mountain" | "Model tier."),
 		tier!("TierTasks" | ReadTierTasks | "Node" | "Tasks tier."),
-		tier!("TierAuth" | ReadTierAuth | "Node" | "Authentication tier."),
+		tier!("TierAuth" | ReadTierAuth | "Mountain" | "Authentication tier."),
 		tier!(
 			"TierEncryption"
 				| ReadTierEncryption

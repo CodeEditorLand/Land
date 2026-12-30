@@ -475,7 +475,7 @@ Per-subsystem tier values from `.env.Land.Sample`:
 | `TierStorage`               | `.env.Land.Sample` | [`Mountain`][Mountain] ⛰️ | Storage tier                        |
 | `TierModel`                 | `.env.Land.Sample` | [`Mountain`][Mountain] ⛰️ | Data structure subsystem tier       |
 | `TierTasks`                 | `.env.Land.Sample` | `Node`                    | Tasks tier                          |
-| `TierAuth`                  | `.env.Land.Sample` | `Node`                    | `Auth` tier                         |
+| `TierAuth`                  | `.env.Land.Sample` | [`Mountain`][Mountain] ⛰️ | `Auth` tier                         |
 | `TierEncryption`            | `.env.Land.Sample` | [`Mountain`][Mountain] ⛰️ | Encryption tier                     |
 | `TierExtensionHost`         | `.env.Land.Sample` | `Process`                 | Extension host tier                 |
 | `TierWebSocket`             | `.env.Land.Sample` | `Disabled`                | `WebSocket` tier                    |
@@ -581,7 +581,7 @@ environment wins over the baked value), [`Wind`][Wind] 🍃 reads
 | `TierStorage`               | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
 | `TierModel`                 | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
 | `TierTasks`                 | `Node`                    | [`Mountain`][Mountain] ⛰️, `Node`, `WebSocket`           |
-| `TierAuth`                  | `Node`                    | [`Mountain`][Mountain] ⛰️, `Node`, `WebSocket`           |
+| `TierAuth`                  | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain] ⛰️, `Node`, `WebSocket`           |
 | `TierEncryption`            | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain], `Node`                           |
 | `TierExtensionHost`         | `Process`                 | `Process`, `Disabled`                                    |
 | `TierWebSocket`             | `Disabled`                | `Disabled`, [`Mountain`][Mountain] ⛰️, [`Mist`][Mist] 🌫️ |
