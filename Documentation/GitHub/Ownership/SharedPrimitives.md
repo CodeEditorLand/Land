@@ -31,12 +31,16 @@ Related: [Architecture](../Architecture.md),
 | Capability | Canonical owner | Migrated former owners | Notes | |
 ---------------------------------------------- |
 -----------------------------------------------------------------------------------------------------------
+
 |
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 |
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 |
 ---------------------------------------------------------------------------------------------------------
+
 | | SHA-256 over bytes and files | `Hosted::Digest::Bytes::Fn`,
 `Hosted::Digest::File::Fn` | Rest `Build::Cache::Hash` (hand-rolled SHA-256),
 Mountain `Build::Reactor::Digest` (hand-rolled SHA-256) | `sha2` lives only in
@@ -52,17 +56,17 @@ shape checks only; they never hash. User-supplied digests use `Is_Valid`, stored
 canonical digests use `Is_Canonical`. No wrapper named `Is_Digest` remains in
 Element crates. | | Lowercase hex encoding | `Hosted::Hex::Fn` | Grove
 `Workspace::Support::Encoding::HexEncode` | Existing Maintain callers already
-delegated here; Water is a retired research archive. | | Hexadecimal decoding | `Hosted::Hex::Decode::Fn` |
-Grove `Workspace::Support::Encoding::HexDecode` | Whitespace is ignored; odd
-digit counts and non-hex characters are refused with descriptive errors. Grove
-maps the error to its `workspace.encode:` prefix. | | HTTP media types
-(`Content-Type`) | `Hosted::MIME::FromExtension::Fn`, `FromPath::Fn`,
-`FromURL::Fn`, `Bare::Fn` | Cache `AssetMemoryMap::MIMEFromExtension`, Rest
-`HTTP::MIME`, Mountain `Scheme::MIMEFromExtension`, Mountain
-`LocalhostPlugin::MIMEFromURL` | One `const ROWS` table in
-`Hosted::MIME::FromExtension`. Elements keep only their fallback
-(`application/octet-stream` or `None`) and, for Mountain's scheme handler, the
-bare-type view. Source-language classification for indexing (Air
+delegated here; Water is a retired research archive. | | Hexadecimal decoding |
+`Hosted::Hex::Decode::Fn` | Grove `Workspace::Support::Encoding::HexDecode` |
+Whitespace is ignored; odd digit counts and non-hex characters are refused with
+descriptive errors. Grove maps the error to its `workspace.encode:` prefix. | |
+HTTP media types (`Content-Type`) | `Hosted::MIME::FromExtension::Fn`,
+`FromPath::Fn`, `FromURL::Fn`, `Bare::Fn` | Cache
+`AssetMemoryMap::MIMEFromExtension`, Rest `HTTP::MIME`, Mountain
+`Scheme::MIMEFromExtension`, Mountain `LocalhostPlugin::MIMEFromURL` | One
+`const ROWS` table in `Hosted::MIME::FromExtension`. Elements keep only their
+fallback (`application/octet-stream` or `None`) and, for Mountain's scheme
+handler, the bare-type view. Source-language classification for indexing (Air
 `Indexing::...::DetectMIMEType`, `text/x-rust` and similar) is a different
 policy and stays with Air. | | Exponential backoff arithmetic |
 `Hosted::Backoff::Exponential::Fn` (Duration), `Hosted::Backoff::Millis::Fn`
@@ -89,8 +93,15 @@ used by Common, Air, Grove, Mountain, Mist, Rest, Vine) | Do not add local
 use`Flag`when a typo must be refused and`Truthy` for permissive
 environment/config switches. | | Path normalisation | `Hosted::Path` (re-export
 of `Spatial::Path`) | (already canonical) | Do not add local separator, slug,
-relative or strip-suffix helpers. |
-| Bounded retry policy (attempt clamp, fixed/exponential backoff, best-effort marker) | `Hosted::Execution::BestEffort::RetryPolicy` (`MAX_ATTEMPTS` = 16; Reactor implements `AttemptPolicy` for it) | Reactor `Operation::RetryPolicy` (deleted duplicate clamp/backoff and `best_effort`) | One clamp/backoff owner; exponential arithmetic delegates to `Hosted::Backoff::Exponential::Fn`. Reactor's `AttemptPolicy` implementation retries every error and maps `is_best_effort` to `Degraded`; Hosted `Attempt::run` still reports `Failed` on exhaustion. |
+relative or strip-suffix helpers. | | Bounded retry policy (attempt clamp,
+fixed/exponential backoff, best-effort marker) |
+`Hosted::Execution::BestEffort::RetryPolicy` (`MAX_ATTEMPTS` = 16; Reactor
+implements `AttemptPolicy` for it) | Reactor `Operation::RetryPolicy` (deleted
+duplicate clamp/backoff and `best_effort`) | One clamp/backoff owner;
+exponential arithmetic delegates to `Hosted::Backoff::Exponential::Fn`.
+Reactor's `AttemptPolicy` implementation retries every error and maps
+`is_best_effort` to `Degraded`; Hosted `Attempt::run` still reports `Failed` on
+exhaustion. |
 
 ## Compile-time and zero-cost notes
 
@@ -117,7 +128,7 @@ larger behavioural gate or has only one real consumer today.
 | Remaining Air `Utility` helpers (`FormatBytes`, `ParseDurationToMillis`, `SanitizeForLogging`, `ValidateFilePath`, `ValidateURL`, `ValidatePort`, `ValidateStringLength`, `CurrentTimestamp*`, `TimestampToISO8601`, `GenerateRequestID*`) | `Element/Air/Configuration/Source/Library.rs` inline `Utility` module                                                                                                                                                                                                                        | No second consumer found in the current tree for these exact shapes; `SanitizeForLogging` panics on a non-UTF-8-boundary `MaxLength` and `ParseDurationToMillis` returns `AirError::Internal`. Extracting now would be speculative and needs a defensive API decision first. | `Hosted::Text`/`Hosted::Time` once a second Element needs the same shape; fix the boundary/panic and error mapping at extraction time.           |
 | Single-line / path-field validators                                                                                                                                                                                                        | Rest `Build::Cache::Valid_Path`, Maintain `Bundle::Cache::Marker::Valid_Path`, Maintain `SettleRegistries::Reactor::Valid_Name`                                                                                                                                                              | Small and similar but each encodes a different record grammar (TSV field vs bundle marker vs registry name); only two or three sites each.                                                                                                                                   | Revisit if a third identical grammar appears; otherwise keep with the record owner.                                                              |
 | Generic registries / handler maps                                                                                                                                                                                                          | Maintain `Template::Registry`, `Policy::Registry`, `Codegen::Sync::Registry`, `Console::Dispatch::Reduce::Registry`, `Derive::*::Registry`; Vine `Multiplexer::Registry`; Mist `WebSocket::Registry`; Grove `WASM::EventDispatcher::Registry`; Mountain `RPC::ReactorRPC::Observe::Registry` | Each is a typed name→handler table with product-specific lookup, replacement or lifecycle rules; a generic map wrapper would hide policy without removing duplication.                                                                                                       | `Composite`/`Factory` only if a typed registry contract with identical refusal and replacement semantics is proven across at least two Elements. |
-| Queues / caches / state machines                                                                                                                                                                                                           | Air `DownloadManager::Queue`; Vine `Notification::Support::Queue`; Echo `Queue` (work-stealing scheduler); Mist `Resolver::Tokio::Cache`; Cache `PathCanon::Cache`; Mountain `ReplayRouter`                                                                            | Product-specific ownership and lifetimes; Echo already is the generic scheduler and `Reactor` owns `Ring`/`ByteRing`/`RequestSlab`. No identical second implementation was proven.                                                                                           | Existing `Echo`/`Reactor` owners for scheduler and ring mechanics; keep the rest local.                                                          |
+| Queues / caches / state machines                                                                                                                                                                                                           | Air `DownloadManager::Queue`; Vine `Notification::Support::Queue`; Echo `Queue` (work-stealing scheduler); Mist `Resolver::Tokio::Cache`; Cache `PathCanon::Cache`; Mountain `ReplayRouter`                                                                                                  | Product-specific ownership and lifetimes; Echo already is the generic scheduler and `Reactor` owns `Ring`/`ByteRing`/`RequestSlab`. No identical second implementation was proven.                                                                                           | Existing `Echo`/`Reactor` owners for scheduler and ring mechanics; keep the rest local.                                                          |
 | Air indexing MIME classifier                                                                                                                                                                                                               | Air `Indexing::Process::ProcessContent::Detect::{DetectMIMEType,DetectMIMETypeFromContent}`                                                                                                                                                                                                  | Classifies source languages (`text/x-rust`, `application/json+comments`, compound names) rather than HTTP `Content-Type`; merging it into `Hosted::MIME` would mix two policies and change index metadata.                                                                   | Keep in Air; if a second language classifier appears, give it its own substrate table separate from `Hosted::MIME`.                              |
 | Air `RetryManager::CalculateRetryDelay` multiplier path                                                                                                                                                                                    | Air `Resilience::Retry::RetryManager::CalculateRetryDelay` (f64 multiplier + jitter), `CalculateAdaptiveRetryDelay` rate-limited branch                                                                                                                                                      | Configurable multiplier/jitter policy and telemetry; only the fixed doubling (`ServerError`) was shifted to `Hosted::Backoff::Millis`.                                                                                                                                       | Keep with Air unless a second Element needs configurable exponential policy; then generalise `Hosted::Backoff` with an explicit multiplier.      |
 

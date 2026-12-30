@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Identity { Namespace, Name, Generator, Input_Digest,
-//!   Configuration_Digest }`: one stage's content address. `Key()` derives the
+//! - `Identity { Namespace, Name, Generator, Input_Digest, Configuration_Digest
+//!   }`: one stage's content address. `Key()` derives the
 //!   `Hosted::Cache::Key::Key` whose slot is `(Namespace, Name)`, whose
-//!   producer digest is `Digest_Parts("land.stage-cache-producer/1",
-//!   Namespace, Name, Generator)` and whose source digest is
+//!   producer digest is `Digest_Parts("land.stage-cache-producer/1", Namespace,
+//!   Name, Generator)` and whose source digest is
 //!   `Digest_Parts("land.stage-cache-source/1", Input_Digest,
 //!   Configuration_Digest)`. Changing the generator/owner version, any input
 //!   digest or any relevant configuration therefore changes the key identity.
@@ -26,13 +26,14 @@
 //!   and its `Output_Digest` must equal `Digest_Outputs(&Outputs)`; a stage
 //!   that produced no verifiable output is never cached as a hit.
 //! - `Output_State::{Current, Missing, Changed}`: result of checking recorded
-//!   outputs. `Files_Current(&[Output])` and `Files_Current_At(Root, &[Output])`
-//!   verify plain file outputs by existence and SHA-256 through
+//!   outputs. `Files_Current(&[Output])` and `Files_Current_At(Root,
+//!   &[Output])` verify plain file outputs by existence and SHA-256 through
 //!   `Hosted::Digest::File` (a directory at a recorded file path is `Missing`).
 //!   `Outputs_Current_At(Root, &[Output])` verifies plain files, file-section
-//!   selectors and directory outputs (through `Hosted::Digest::Tree::Directory`)
-//!   and reports `Missing` for section/virtual rows, which only their owning
-//!   caller can verify (for example Maintain's declared-output digest or
+//!   selectors and directory outputs (through
+//!   `Hosted::Digest::Tree::Directory`) and reports `Missing` for
+//!   section/virtual rows, which only their owning caller can verify (for
+//!   example Maintain's declared-output digest or
 //!   `Hosted::Derivation::Verify_Stage_Outputs`).
 //! - `Probe(Manager, Identity, Outputs_Current) -> Probe`: `Probe::Hit(Marker)`
 //!   only when `Manager::Read` validates the full key identity, the decoded
@@ -54,8 +55,8 @@
 //!   `Digest_Outputs(&Outputs)`, store verified content-addressed objects and
 //!   write the marker atomically through `Manager::Write`, then run `Collect`
 //!   best effort; a cache failure never fails the stage. Plain files and
-//!   file-section selectors are stored as verified file bytes at
-//!   `<manager root>/objects/<sha256>`; directory outputs are stored as their
+//!   file-section selectors are stored as verified file bytes at `<manager
+//!   root>/objects/<sha256>`; directory outputs are stored as their
 //!   `Hosted::Digest::Tree::Manifest` bytes at `<manager root>/trees/<tree>`
 //!   plus one verified child object per manifest row; section outputs are
 //!   stored as the canonical section bytes `Read_Section(&Output)` returns at
@@ -76,12 +77,12 @@
 //!   digest and a read refuses bytes whose SHA-256 differs from the digest, so
 //!   a missing or corrupt object is always a miss.
 //! - `Trees_Directory` / `Tree_Object_Path(Manager, Digest)` /
-//!   `Store_Tree_Object(Manager, Digest, Bytes)` /
-//!   `Read_Tree_Object(Manager, Digest)`: content-addressed directory manifests
-//!   stored under `<manager root>/trees/<tree-sha256>`; the manifest bytes are
-//!   exactly the bytes `Hosted::Digest::Tree::Directory` hashes, so the tree
-//!   digest is also the manifest's content address, and a missing or corrupt
-//!   manifest is always a miss.
+//!   `Store_Tree_Object(Manager, Digest, Bytes)` / `Read_Tree_Object(Manager,
+//!   Digest)`: content-addressed directory manifests stored under `<manager
+//!   root>/trees/<tree-sha256>`; the manifest bytes are exactly the bytes
+//!   `Hosted::Digest::Tree::Directory` hashes, so the tree digest is also the
+//!   manifest's content address, and a missing or corrupt manifest is always a
+//!   miss.
 //! - `Output_Path(Root, At) -> Option<PathBuf>`: the safe plain-file path of
 //!   one recorded output (root-relative, no `#`, no `..`; a legacy absolute
 //!   path inside `Root` is normalized to its root-relative form).
@@ -116,14 +117,14 @@
 //!   resolving recorded paths against `Root` (relative joined to `Root`; a
 //!   legacy absolute path inside `Root` resolves, one outside `Root` is
 //!   `Missing`).
-//! - `Collect(Manager, Keep: Option<&Key>) -> Snapshot`: `Manager::Collect_Keeping`
-//!   or `Manager::Collect`, then evicts the oldest unleased entries while
-//!   referenced object and directory-manifest bytes (including manifest child
-//!   files) exceed `Limits.Max_Bytes` through guarded `Manager::Evict`, then
-//!   removes canonical objects and directory manifests no remaining marker
-//!   references and stale atomic-write temp files once they are older than
-//!   `Limits.Temp_Grace`; leased entries and their objects are never removed
-//!   and other non-canonical names are untouched.
+//! - `Collect(Manager, Keep: Option<&Key>) -> Snapshot`:
+//!   `Manager::Collect_Keeping` or `Manager::Collect`, then evicts the oldest
+//!   unleased entries while referenced object and directory-manifest bytes
+//!   (including manifest child files) exceed `Limits.Max_Bytes` through guarded
+//!   `Manager::Evict`, then removes canonical objects and directory manifests
+//!   no remaining marker references and stale atomic-write temp files once they
+//!   are older than `Limits.Temp_Grace`; leased entries and their objects are
+//!   never removed and other non-canonical names are untouched.
 //! - `Probe::Cache`, `Probe::Why`, `Probe::Is_Hit`, `Probe::Marker`: read the
 //!   decision for `Hosted::Stage::Detail`.
 //!
@@ -147,16 +148,15 @@
 //!   compares it with the freshly derived output digest, so a rewritten
 //!   identity digest is an `Output_Changed` miss rather than a hit.
 //! - The cache root is shared across worktrees and agents of one checkout
-//!   through `Hosted::Cache::Shared::Root` (main checkout for linked
-//!   worktrees, `LAND_SHARED_CACHE` override); `Maintain Clean Cache` on the
-//!   main checkout removes `Target/build-reactor`, including this root and its
-//!   objects.
-//! - Shared output classes: plain-file outputs (including `file#Selector`
-//!   rows whose digest is the whole file SHA-256), directory outputs whose
-//!   digest is `Hosted::Digest::Tree::Directory`, and redb section outputs
-//!   whose canonical section bytes hash to the recorded digest and whose
-//!   owning caller supplies a verified restore hook (Maintain decodes the
-//!   canonical `Derived<Kind>` rows, replaces the typed kind through
+//!   through `Hosted::Cache::Shared::Root` (main checkout for linked worktrees,
+//!   `LAND_SHARED_CACHE` override); `Maintain Clean Cache` on the main checkout
+//!   removes `Target/build-reactor`, including this root and its objects.
+//! - Shared output classes: plain-file outputs (including `file#Selector` rows
+//!   whose digest is the whole file SHA-256), directory outputs whose digest is
+//!   `Hosted::Digest::Tree::Directory`, and redb section outputs whose
+//!   canonical section bytes hash to the recorded digest and whose owning
+//!   caller supplies a verified restore hook (Maintain decodes the canonical
+//!   `Derived<Kind>` rows, replaces the typed kind through
 //!   `Store::Derived::Replace` and re-verifies the section digest before the
 //!   restore counts). A stale key, corrupt or missing object, interrupted
 //!   write, partial publish or disabled cache always misses and re-derives;
@@ -174,21 +174,20 @@
 //!   recorded with an absolute `At` stay local-verified because the absolute
 //!   path is worktree-specific and can never resolve in another worktree's
 //!   root; redb section selectors other than `Derived<Kind>` (family tables,
-//!   upstream facts and
-//!   build-plan selectors) have no typed restore hook in Maintain and stay
-//!   local-verified on a miss; and a legacy absolute output path outside
-//!   `Root` is `Missing` in `Files_Current_At`/`Outputs_Current_At`, so a
-//!   shared marker never hits on files that exist only in another worktree.
-//!   Each class is verified by its existing owner on every probe and rebuilds
-//!   locally when missing.
+//!   upstream facts and build-plan selectors) have no typed restore hook in
+//!   Maintain and stay local-verified on a miss; and a legacy absolute output
+//!   path outside `Root` is `Missing` in
+//!   `Files_Current_At`/`Outputs_Current_At`, so a shared marker never hits on
+//!   files that exist only in another worktree. Each class is verified by its
+//!   existing owner on every probe and rebuilds locally when missing.
 //! - Object storage, restore and collection are best effort: a missing or
 //!   corrupt object is a miss, `Record` atomically heals a corrupt object from
 //!   the current output, and `Collect` only removes canonical objects no
 //!   remaining marker references once older than `Limits.Temp_Grace`; leased
-//!   entries and their objects are never evicted. Slot leases are advisory
-//!   with the manager policy `Lease_Ttl`; an abandoned lease expires.
-//! - No timers, thresholds, process state or second cache: `Hosted::Cache`
-//!   owns storage, locks and retention; `Hosted::Stage` owns telemetry;
+//!   entries and their objects are never evicted. Slot leases are advisory with
+//!   the manager policy `Lease_Ttl`; an abandoned lease expires.
+//! - No timers, thresholds, process state or second cache: `Hosted::Cache` owns
+//!   storage, locks and retention; `Hosted::Stage` owns telemetry;
 //!   `Hosted::Digest` owns hashing.
 
 /// Schema tag of one stage-cache marker.
@@ -398,11 +397,7 @@ pub enum Probe {
 	Hit(Marker),
 
 	/// The stage body must run; `Cache` and `Why` describe the decision.
-	Miss {
-		Cache:super::Cache_Status,
-
-		Why:super::Why_Rebuilt,
-	},
+	Miss { Cache:super::Cache_Status, Why:super::Why_Rebuilt },
 }
 
 impl Probe {
@@ -460,9 +455,8 @@ fn Content_Path(
 
 	Digest:&str,
 ) -> Option<std::path::PathBuf> {
-	crate::Digest::Is_Canonical::Fn(Digest).then(|| {
-		Manager.Root().join(Directory).join(Digest)
-	})
+	crate::Digest::Is_Canonical::Fn(Digest)
+		.then(|| Manager.Root().join(Directory).join(Digest))
 }
 
 fn Store_Content(
@@ -587,8 +581,7 @@ fn Sweep_Content_Directory(
 
 	let Now = crate::Time::Now_Millis::Fn();
 
-	let Grace_Millis =
-		u64::try_from(Grace.as_millis()).unwrap_or(u64::MAX);
+	let Grace_Millis = u64::try_from(Grace.as_millis()).unwrap_or(u64::MAX);
 
 	let mut Removed = 0u64;
 
@@ -624,9 +617,7 @@ fn Sweep_Content_Directory(
 			.map(|Stamp| Now.saturating_sub(Stamp))
 			.unwrap_or(0);
 
-		if Age >= Grace_Millis
-			&& std::fs::remove_file(Each.path()).is_ok()
-		{
+		if Age >= Grace_Millis && std::fs::remove_file(Each.path()).is_ok() {
 			Removed += 1;
 		}
 	}
@@ -668,7 +659,10 @@ pub fn Sweep_Trees(
 /// Accepts a root-relative path with only normal components, or a legacy
 /// absolute path inside `Root` (normalized to its root-relative form). Refuses
 /// section (`#`), empty, parent-traversal and outside-root paths.
-pub fn Output_Path(Root:&std::path::Path, At:&str) -> Option<std::path::PathBuf> {
+pub fn Output_Path(
+	Root:&std::path::Path,
+	At:&str,
+) -> Option<std::path::PathBuf> {
 	if At.is_empty() || At.contains('#') {
 		return None;
 	}
@@ -755,7 +749,10 @@ fn File_Path(Root:&std::path::Path, At:&str) -> Option<std::path::PathBuf> {
 
 /// Join one manifest relative path below `Base`, refusing traversal,
 /// absolute, drive, backslash and empty components.
-fn Safe_Join(Base:&std::path::Path, Relative:&str) -> Option<std::path::PathBuf> {
+fn Safe_Join(
+	Base:&std::path::Path,
+	Relative:&str,
+) -> Option<std::path::PathBuf> {
 	if Relative.is_empty()
 		|| Relative.starts_with('/')
 		|| Relative.contains('\\')
@@ -804,8 +801,7 @@ fn Restore_File(
 		return false;
 	}
 
-	crate::Digest::File::Fn(&Path).ok().as_deref()
-		== Some(Each.Digest.as_str())
+	crate::Digest::File::Fn(&Path).ok().as_deref() == Some(Each.Digest.as_str())
 }
 
 /// Restore one directory output from its verified manifest and child objects;
@@ -838,8 +834,7 @@ fn Restore_Directory(
 			return false;
 		};
 
-		if crate::Digest::File::Fn(&At).ok().as_deref()
-			== Some(Digest.as_str())
+		if crate::Digest::File::Fn(&At).ok().as_deref() == Some(Digest.as_str())
 		{
 			continue;
 		}
@@ -852,8 +847,7 @@ fn Restore_Directory(
 			return false;
 		}
 
-		if crate::Digest::File::Fn(&At).ok().as_deref()
-			!= Some(Digest.as_str())
+		if crate::Digest::File::Fn(&At).ok().as_deref() != Some(Digest.as_str())
 		{
 			return false;
 		}
@@ -919,8 +913,7 @@ fn Restore_Outputs<F>(
 	Restore_Section:&F,
 ) -> usize
 where
-	F: Fn(&Output, &[u8]) -> bool,
-{
+	F: Fn(&Output, &[u8]) -> bool, {
 	let mut Restored = 0usize;
 
 	for Each in Outputs {
@@ -1026,10 +1019,12 @@ pub fn Files_Current_At(
 		let Given = std::path::Path::new(&Each.At);
 
 		let At = match Given.is_absolute() {
-			true => match Given.strip_prefix(Root) {
-				Ok(Relative) => Root.join(Relative),
+			true => {
+				match Given.strip_prefix(Root) {
+					Ok(Relative) => Root.join(Relative),
 
-				Err(_) => return Output_State::Missing,
+					Err(_) => return Output_State::Missing,
+				}
 			},
 
 			false => Root.join(Given),
@@ -1156,7 +1151,7 @@ pub fn Probe(
 				Cache:super::Cache_Status::Miss,
 
 				Why:super::Why_Rebuilt::Uncacheable,
-			}
+			};
 		},
 	};
 
@@ -1224,8 +1219,7 @@ pub fn Probe(
 						!= Identity.Configuration_Digest
 					{
 						super::Why_Rebuilt::Configuration_Changed
-					} else if Previous.Input_Digest != Identity.Input_Digest
-					{
+					} else if Previous.Input_Digest != Identity.Input_Digest {
 						super::Why_Rebuilt::Input_Changed
 					} else {
 						super::Why_Rebuilt::Unknown
@@ -1309,8 +1303,7 @@ pub fn Probe_Restore_With<F>(
 	Restore_Section:F,
 ) -> Probe
 where
-	F: Fn(&Output, &[u8]) -> bool,
-{
+	F: Fn(&Output, &[u8]) -> bool, {
 	let Key = match (crate::Cache::Enabled::Fn(), Identity.Key()) {
 		(true, Ok(Key)) => Some(Key),
 
@@ -1350,8 +1343,7 @@ where
 		_ => return First,
 	};
 
-	if Restore_Outputs(Manager, Root, &Record.Outputs, &Restore_Section) == 0
-	{
+	if Restore_Outputs(Manager, Root, &Record.Outputs, &Restore_Section) == 0 {
 		return First;
 	}
 
@@ -1406,7 +1398,8 @@ pub fn Collect(
 	)> = Vec::new();
 
 	for Entry in Manager.Entries() {
-		let Ok(Record) = serde_json::from_value::<Marker>(Entry.Payload.clone())
+		let Ok(Record) =
+			serde_json::from_value::<Marker>(Entry.Payload.clone())
 		else {
 			continue;
 		};
@@ -1451,12 +1444,10 @@ pub fn Collect(
 					continue;
 				}
 
-				if Manager.Evict(&Key)
-					== crate::Cache::Manager::Evict::Removed
+				if Manager.Evict(&Key) == crate::Cache::Manager::Evict::Removed
 				{
-					Records.retain(|(Each, _, _)| {
-						Each.Slot_Of() != Key.Slot_Of()
-					});
+					Records
+						.retain(|(Each, ..)| Each.Slot_Of() != Key.Slot_Of());
 
 					Total = Referenced_Content(Manager, &Records).2;
 				}
@@ -1479,16 +1470,9 @@ pub fn Collect(
 fn Referenced_Content(
 	Manager:&crate::Cache::Manager::Manager,
 
-	Records:&[(
-		crate::Cache::Key::Key,
-		crate::Cache::Entry::Entry,
-		Marker,
-	)],
-) -> (
-	std::collections::BTreeSet<String>,
-	std::collections::BTreeSet<String>,
-	u64,
-) {
+	Records:&[(crate::Cache::Key::Key, crate::Cache::Entry::Entry, Marker)],
+) -> (std::collections::BTreeSet<String>, std::collections::BTreeSet<String>, u64)
+{
 	let Objects = Manager.Root().join(Objects_Directory);
 
 	let Trees = Manager.Root().join(Trees_Directory);
@@ -1521,9 +1505,7 @@ fn Referenced_Content(
 							Read_Tree_Object(Manager, &Each.Digest)
 						{
 							if let Ok(Rows) =
-								crate::Digest::Tree::Parse_Manifest(
-									&Manifest,
-								)
+								crate::Digest::Tree::Parse_Manifest(&Manifest)
 							{
 								for (_, Child) in Rows {
 									Object_Refs.insert(Child);
@@ -1627,8 +1609,7 @@ fn Store_Output_Object<F>(
 	Read_Section:&F,
 ) -> bool
 where
-	F: Fn(&Output) -> Option<Vec<u8>>,
-{
+	F: Fn(&Output) -> Option<Vec<u8>>, {
 	match Classify(&Each.At) {
 		Output_Class::Virtual => false,
 
@@ -1707,8 +1688,7 @@ pub fn Record_With<F>(
 	Read_Section:F,
 ) -> bool
 where
-	F: Fn(&Output) -> Option<Vec<u8>>,
-{
+	F: Fn(&Output) -> Option<Vec<u8>>, {
 	if !crate::Cache::Enabled::Fn() {
 		return false;
 	}

@@ -46,36 +46,32 @@ pub fn Fn(Store:&Path) -> Result<State::Struct, String> {
 		),
 		(
 			String::from("Families"),
-			Projective::File::Digest_Of::Fn(
-				&{
-					let Families = crate::Foundation::Family::All::Fn();
+			Projective::File::Digest_Of::Fn(&{
+				let Families = crate::Foundation::Family::All::Fn();
 
-					let Snapshot = match Store.is_file() {
-						true => {
-							Some(crate::Foundation::Family::Snapshot::Fn(Store)?)
-						},
+				let Snapshot = match Store.is_file() {
+					true => {
+						Some(crate::Foundation::Family::Snapshot::Fn(Store)?)
+					},
 
-						false => None,
+					false => None,
+				};
+
+				let mut Parts:Vec<String> = Vec::new();
+
+				for Each in Families.iter().filter(|Each| Each.Name != "Round")
+				{
+					let Count = match &Snapshot {
+						Some(Snapshot) => Snapshot.Count(Each.Name)?,
+
+						None => 0,
 					};
 
-					let mut Parts:Vec<String> = Vec::new();
+					Parts.push(format!("{}={}", Each.Name, Count));
+				}
 
-					for Each in Families
-						.iter()
-						.filter(|Each| Each.Name != "Round")
-					{
-						let Count = match &Snapshot {
-							Some(Snapshot) => Snapshot.Count(Each.Name)?,
-
-							None => 0,
-						};
-
-						Parts.push(format!("{}={}", Each.Name, Count));
-					}
-
-					Parts.join(";")
-				},
-			),
+				Parts.join(";")
+			}),
 		),
 	];
 

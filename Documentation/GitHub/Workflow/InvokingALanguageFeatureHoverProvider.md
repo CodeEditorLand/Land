@@ -150,10 +150,10 @@ sequenceDiagram
 covers 32 provider variants, including `DocumentRangeSemanticTokens`,
 `NewSymbolNames`, and `StructuralDiff`. `Registration::Const` has 37 snake-case
 registration rows, and the camelCase MainThread registration wires come from the
-generated `MainThreadOwnership::Rows` table. `Environment/LanguageFeatureProvider`
-exposes 7 provider dispatch paths across 9 modules: `Contract`, `DataTransfer`,
-`FeatureMethods`, `Lifecycle`, `Metadata`, `Methods`, `ProviderLookup`,
-`Registration`, and `State`.
+generated `MainThreadOwnership::Rows` table.
+`Environment/LanguageFeatureProvider` exposes 7 provider dispatch paths across 9
+modules: `Contract`, `DataTransfer`, `FeatureMethods`, `Lifecycle`, `Metadata`,
+`Methods`, `ProviderLookup`, `Registration`, and `State`.
 
 ---
 

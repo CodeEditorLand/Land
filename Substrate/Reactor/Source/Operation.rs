@@ -75,8 +75,7 @@
 //!   (`with_exponential_backoff`, bounded by `MAX_ATTEMPTS` and a maximum
 //!   delay), and maps `is_best_effort` to `Degraded` on exhaustion. Error
 //!   classification (for example `Hosted::Execution::BestEffort::Retryable`)
-//!   plugs in by implementing `AttemptPolicy<E>` on a caller-owned policy
-//!   type.
+//!   plugs in by implementing `AttemptPolicy<E>` on a caller-owned policy type.
 //!
 //! ## BestEffort seam
 //!

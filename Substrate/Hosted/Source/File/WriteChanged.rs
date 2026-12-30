@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(<Path>, <Text>) -> Result<bool, String>`: creates parent directories
-//!   and writes `Text` to `Path` through
-//!   `Hosted::File::WriteAtomicBytes::Fn` (unique sibling temporary + rename)
-//!   when the bytes differ; answers whether the file changed.
+//!   and writes `Text` to `Path` through `Hosted::File::WriteAtomicBytes::Fn`
+//!   (unique sibling temporary + rename) when the bytes differ; answers whether
+//!   the file changed.
 //! - `MUST` answer `true` when the bytes changed, `false` when they matched
 //!   (mechanism: `WriteChangedBytes::Fn`); an identical target is left
 //!   untouched (its mtime is preserved).

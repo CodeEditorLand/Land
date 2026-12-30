@@ -61,7 +61,8 @@ const STOP_TIMED_OUT:u8 = 2;
 const WAIT_POLL:Duration = Duration::from_millis(10);
 
 /// Monotonic source for unique named leases of live children.
-static CHILD_SEQUENCE:crate::Identity::Counter = crate::Identity::Counter::New();
+static CHILD_SEQUENCE:crate::Identity::Counter =
+	crate::Identity::Counter::New();
 
 /// Live handle for one spawned child process.
 pub struct Child {
@@ -136,8 +137,7 @@ impl Child {
 			None
 		};
 
-		let Lease_Name =
-			Attach_Lease(PID, Ownership, Specification.KillGrace);
+		let Lease_Name = Attach_Lease(PID, Ownership, Specification.KillGrace);
 
 		let mut Child = Self {
 			Process:Some(Process),
@@ -203,10 +203,12 @@ impl Child {
 					.await;
 				},
 			)
-			.map_err(|_| Error::Runtime {
-				Message:String::from(
-					"no Tokio runtime is current to arm the live child watcher",
-				),
+			.map_err(|_| {
+				Error::Runtime {
+					Message:String::from(
+						"no Tokio runtime is current to arm the live child watcher",
+					),
+				}
 			})?;
 
 			Child.Watcher = Some(Task);
@@ -239,9 +241,7 @@ impl Child {
 
 	/// Moves out the blocking stdout read end.
 	pub fn Take_Stdout(&mut self) -> Option<std::process::ChildStdout> {
-		self.Process
-			.as_mut()
-			.and_then(|Process| Process.stdout.take())
+		self.Process.as_mut().and_then(|Process| Process.stdout.take())
 	}
 
 	/// Moves out the Tokio asynchronous stdout read end.
@@ -257,9 +257,7 @@ impl Child {
 
 	/// Moves out the blocking stderr read end.
 	pub fn Take_Stderr(&mut self) -> Option<std::process::ChildStderr> {
-		self.Process
-			.as_mut()
-			.and_then(|Process| Process.stderr.take())
+		self.Process.as_mut().and_then(|Process| Process.stderr.take())
 	}
 
 	/// Moves out the Tokio asynchronous stderr read end.
@@ -310,8 +308,8 @@ impl Child {
 			},
 		};
 
-		let Exit = Wait
-			.map_err(|Cause| Error::Wait { Message:Cause.to_string() })?;
+		let Exit =
+			Wait.map_err(|Cause| Error::Wait { Message:Cause.to_string() })?;
 
 		Ok(self.Settle(Exit))
 	}
@@ -382,11 +380,9 @@ impl Child {
 			Stderr_Task.take();
 		}
 
-		Outcome.Stdout =
-			Stdout_Capture.lock().unwrap_or_else(Recover).clone();
+		Outcome.Stdout = Stdout_Capture.lock().unwrap_or_else(Recover).clone();
 
-		Outcome.Stderr =
-			Stderr_Capture.lock().unwrap_or_else(Recover).clone();
+		Outcome.Stderr = Stderr_Capture.lock().unwrap_or_else(Recover).clone();
 
 		self.Outcome = Some(Outcome.clone());
 
@@ -477,18 +473,15 @@ impl Child {
 		let Limit = self.OutputLimit;
 
 		if Stdout {
-			let Some(Pipe) = self
-				.Process
-				.as_mut()
-				.and_then(|Process| Process.stdout.take())
+			let Some(Pipe) =
+				self.Process.as_mut().and_then(|Process| Process.stdout.take())
 			else {
 				return Ok(None);
 			};
 
-			let Reader = tokio::process::ChildStdout::from_std(Pipe)
-				.map_err(|Cause| Error::Runtime {
-					Message:Cause.to_string(),
-				})?;
+			let Reader = tokio::process::ChildStdout::from_std(Pipe).map_err(
+				|Cause| Error::Runtime { Message:Cause.to_string() },
+			)?;
 
 			let Task = crate::Execution::Spawn::Owned(
 				crate::Execution::Lane::Enum::Background,
@@ -496,26 +489,25 @@ impl Child {
 					Run::Read_All(Reader, Mode, Limit, Capture).await;
 				},
 			)
-			.map_err(|_| Error::Runtime {
-				Message:String::from(
-					"no Tokio runtime is current to read live child stdout",
-				),
+			.map_err(|_| {
+				Error::Runtime {
+					Message:String::from(
+						"no Tokio runtime is current to read live child stdout",
+					),
+				}
 			})?;
 
 			Ok(Some(Task))
 		} else {
-			let Some(Pipe) = self
-				.Process
-				.as_mut()
-				.and_then(|Process| Process.stderr.take())
+			let Some(Pipe) =
+				self.Process.as_mut().and_then(|Process| Process.stderr.take())
 			else {
 				return Ok(None);
 			};
 
-			let Reader = tokio::process::ChildStderr::from_std(Pipe)
-				.map_err(|Cause| Error::Runtime {
-					Message:Cause.to_string(),
-				})?;
+			let Reader = tokio::process::ChildStderr::from_std(Pipe).map_err(
+				|Cause| Error::Runtime { Message:Cause.to_string() },
+			)?;
 
 			let Task = crate::Execution::Spawn::Owned(
 				crate::Execution::Lane::Enum::Background,
@@ -523,10 +515,12 @@ impl Child {
 					Run::Read_All(Reader, Mode, Limit, Capture).await;
 				},
 			)
-			.map_err(|_| Error::Runtime {
-				Message:String::from(
-					"no Tokio runtime is current to read live child stderr",
-				),
+			.map_err(|_| {
+				Error::Runtime {
+					Message:String::from(
+						"no Tokio runtime is current to read live child stderr",
+					),
+				}
 			})?;
 
 			Ok(Some(Task))
@@ -565,8 +559,7 @@ impl Child {
 
 		let ExitCode = Exit.code();
 
-		let Success =
-			matches!(Status, Status::Exited) && ExitCode == Some(0);
+		let Success = matches!(Status, Status::Exited) && ExitCode == Some(0);
 
 		let Outcome = Outcome {
 			Status,
@@ -582,6 +575,8 @@ impl Child {
 			InputError:None,
 
 			Elapsed:self.Started.elapsed(),
+
+			Usage:crate::Platform::Process::Usage::Usage::default(),
 		};
 
 		self.Outcome = Some(Outcome.clone());
@@ -658,8 +653,7 @@ impl Drop for Child {
 
 /// Attaches and registers one lease under a unique live-child name.
 fn Attach_Lease(PID:u32, Ownership:Policy, Grace:Duration) -> Option<String> {
-	let Name =
-		format!("HostedProcessChild:{}:{PID}", CHILD_SEQUENCE.Next());
+	let Name = format!("HostedProcessChild:{}:{PID}", CHILD_SEQUENCE.Next());
 
 	match Lease::Attach(PID, Ownership, Grace) {
 		Ok(Held_Lease) => {
@@ -688,9 +682,8 @@ async fn Watch(
 
 	Finished:Arc<AtomicBool>,
 ) {
-	let Deadline = Timeout.and_then(|Limit| {
-		tokio::time::Instant::now().checked_add(Limit)
-	});
+	let Deadline = Timeout
+		.and_then(|Limit| tokio::time::Instant::now().checked_add(Limit));
 
 	let Cancel_Future = async {
 		match Cancellation {

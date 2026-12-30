@@ -11,9 +11,9 @@
 //!   aggregate exists). CPU is cumulative, so callers subtract two snapshots;
 //!   peak is the high-water mark across reaped children, not an isolated
 //!   per-child peak.
-//! - `Read_Job(Job) -> Usage`: Windows only; returns the aggregate CPU time
-//!   and peak working set of every process assigned to the job object,
-//!   including terminated descendants. Other targets return `None` fields.
+//! - `Read_Job(Job) -> Usage`: Windows only; returns the aggregate CPU time and
+//!   peak working set of every process assigned to the job object, including
+//!   terminated descendants. Other targets return `None` fields.
 //! - `Subtract(Before, After) -> Usage`: saturating CPU delta between two
 //!   snapshots and the later high-water peak; `None` stays `None`.
 //! - `Wait_Child(&mut Child) -> io::Result<(ExitStatus, Usage)>`: waits for one
@@ -117,9 +117,8 @@ pub(crate) fn Read_Job(Job:usize) -> Usage {
 	};
 
 	let CPU_Millis = (Accounting_Read != 0).then(|| {
-		let Total = Accounting
-			.TotalUserTime
-			.saturating_add(Accounting.TotalKernelTime);
+		let Total =
+			Accounting.TotalUserTime.saturating_add(Accounting.TotalKernelTime);
 
 		// LARGE_INTEGER counters are 100 ns ticks: 10_000 ticks per ms.
 		(Total.max(0) as u64) / 10_000
@@ -135,8 +134,7 @@ pub(crate) fn Read_Job(Job:usize) -> Usage {
 			super::JOB_OBJECT_EXTENDED_LIMIT_INFORMATION_CLASS,
 			(&mut Extended as *mut super::Job_Extended_Limit_Information)
 				.cast(),
-			std::mem::size_of::<super::Job_Extended_Limit_Information>()
-				as u32,
+			std::mem::size_of::<super::Job_Extended_Limit_Information>() as u32,
 			&mut Returned,
 		)
 	};
@@ -149,7 +147,7 @@ pub(crate) fn Read_Job(Job:usize) -> Usage {
 
 /// Subtract two usage snapshots: saturating CPU delta and the later high-water
 /// peak.
-pub fn Subtract(Before: Usage, After: Usage) -> Usage {
+pub fn Subtract(Before:Usage, After:Usage) -> Usage {
 	Usage {
 		CPU_Millis:match (Before.CPU_Millis, After.CPU_Millis) {
 			(Some(First), Some(Last)) => Some(Last.saturating_sub(First)),
@@ -176,9 +174,7 @@ pub fn Wait_Child(
 	{
 		let Lease = super::Lease::Attach(
 			Process.id(),
-
 			super::Policy::Owned,
-
 			std::time::Duration::from_millis(500),
 		)
 		.ok();
@@ -197,7 +193,7 @@ pub fn Wait_Child(
 			use std::os::windows::io::AsRawHandle;
 
 			Child_Usage = Windows_Read_Handle(
-				Process.as_raw_handle() as *mut std::ffi::c_void,
+				Process.as_raw_handle() as *mut std::ffi::c_void
 			);
 		}
 
@@ -252,6 +248,7 @@ const JOB_OBJECT_BASIC_ACCOUNTING_INFORMATION_CLASS:u32 = 1;
 #[cfg(windows)]
 #[link(name = "kernel32")]
 unsafe extern "system" {
+
 	fn QueryInformationJobObject(
 		hJob:*mut std::ffi::c_void,
 
@@ -293,6 +290,7 @@ struct Process_Memory_Counter {
 #[cfg(windows)]
 #[link(name = "kernel32")]
 unsafe extern "system" {
+
 	fn K32GetProcessMemoryInfo(
 		Process:*mut std::ffi::c_void,
 
@@ -336,8 +334,8 @@ fn Windows_Read_Handle(Handle:*mut std::ffi::c_void) -> Usage {
 		let Kernel_Ticks = ((Kernel.dwHighDateTime as u64) << 32)
 			| Kernel.dwLowDateTime as u64;
 
-		let User_Ticks = ((User.dwHighDateTime as u64) << 32)
-			| User.dwLowDateTime as u64;
+		let User_Ticks =
+			((User.dwHighDateTime as u64) << 32) | User.dwLowDateTime as u64;
 
 		// FILETIME is 100 ns ticks: 10_000 ticks per millisecond.
 		(Kernel_Ticks + User_Ticks) / 10_000
@@ -403,8 +401,7 @@ mod Test {
 
 	#[test]
 	fn Subtract_Computes_Cpu_Delta_And_Keeps_High_Water_Peak() {
-		let Before =
-			Usage { CPU_Millis:Some(10), Peak_Memory_Bytes:Some(100) };
+		let Before = Usage { CPU_Millis:Some(10), Peak_Memory_Bytes:Some(100) };
 
 		let After = Usage { CPU_Millis:Some(17), Peak_Memory_Bytes:Some(140) };
 

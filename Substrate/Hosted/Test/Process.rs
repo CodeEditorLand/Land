@@ -39,18 +39,20 @@
 
 use std::time::{Duration, Instant};
 
-use Hosted::Process::{
-	Cancellation,
-	Capture,
-	Error,
-	Output,
-	Run,
-	Spawn,
-	Specification,
-	Status,
-	Stdin,
+use Hosted::{
+	Platform::Process::Policy,
+	Process::{
+		Cancellation,
+		Capture,
+		Error,
+		Output,
+		Run,
+		Spawn,
+		Specification,
+		Status,
+		Stdin,
+	},
 };
-use Hosted::Platform::Process::Policy;
 use tokio::sync::mpsc;
 
 /// A shell command specification for `Script`.
@@ -128,7 +130,7 @@ async fn Read_PID(
 /// PID.
 async fn Read_PID_From_Stream<R>(Reader:&mut R, Buffer:&mut String) -> u32
 where
-	R:tokio::io::AsyncRead + Unpin, {
+	R: tokio::io::AsyncRead + Unpin, {
 	use tokio::io::AsyncReadExt;
 
 	let mut Chunk = [0u8; 1024];
@@ -159,8 +161,11 @@ fn Duplex_Specification() -> Specification {
 	#[cfg(windows)]
 	let mut Spec = Specification::New("powershell").With_Arguments([
 		"-NoProfile",
+
 		"-NonInteractive",
+
 		"-Command",
+
 		"$line=[Console]::In.ReadLine(); [Console]::Out.WriteLine($line); [Console]::Out.Flush()",
 	]);
 
@@ -799,8 +804,7 @@ fn Hidden_Console_Flag_Is_Windows_Only() {
 
 #[test]
 fn Live_Spawn_Failure_Surfaces_Synchronously() {
-	let Spec =
-		Specification::New("land-hosted-process-missing-executable-xyz");
+	let Spec = Specification::New("land-hosted-process-missing-executable-xyz");
 
 	let Failure = Spawn::Live(&Spec, Policy::Owned, None)
 		.expect_err("missing executable cannot spawn live");
@@ -857,10 +861,7 @@ async fn Live_Child_Duplex_Stdin_Stdout_Round_Trip() {
 		.expect("stdout pipe converts")
 		.expect("stdout is piped");
 
-	Stdin
-		.write_all(b"hello duplex\n")
-		.await
-		.expect("stdin frame writes");
+	Stdin.write_all(b"hello duplex\n").await.expect("stdin frame writes");
 
 	Stdin.shutdown().await.expect("stdin pipe closes");
 
@@ -880,11 +881,10 @@ async fn Live_Child_Duplex_Stdin_Stdout_Round_Trip() {
 		String::from_utf8_lossy(&Reply)
 	);
 
-	let Outcome =
-		tokio::time::timeout(Duration::from_secs(30), Child.Wait())
-			.await
-			.expect("duplex child exits in time")
-			.expect("duplex child wait succeeds");
+	let Outcome = tokio::time::timeout(Duration::from_secs(30), Child.Wait())
+		.await
+		.expect("duplex child exits in time")
+		.expect("duplex child wait succeeds");
 
 	assert_eq!(Outcome.Status, Status::Exited);
 
@@ -913,11 +913,10 @@ async fn Live_Cancellation_Kills_Tree_And_Reports_Cancelled() {
 
 	assert!(Cancel.Cancel(), "first cancel transitions the token");
 
-	let Outcome =
-		tokio::time::timeout(Duration::from_secs(15), Child.Wait())
-			.await
-			.expect("live cancellation settles in time")
-			.expect("live cancellation wait succeeds");
+	let Outcome = tokio::time::timeout(Duration::from_secs(15), Child.Wait())
+		.await
+		.expect("live cancellation settles in time")
+		.expect("live cancellation wait succeeds");
 
 	assert_eq!(Outcome.Status, Status::Cancelled);
 
@@ -944,7 +943,10 @@ async fn Live_Drop_Kills_Tree() {
 
 	drop(Child);
 
-	assert!(Wait_Dead(PID), "grandchild {PID} survived dropping the live child");
+	assert!(
+		Wait_Dead(PID),
+		"grandchild {PID} survived dropping the live child"
+	);
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
@@ -966,11 +968,10 @@ async fn Live_Timeout_Terminates_Tree_And_Reports_TimedOut() {
 
 	let Started = Instant::now();
 
-	let Outcome =
-		tokio::time::timeout(Duration::from_secs(15), Child.Wait())
-			.await
-			.expect("live timeout settles in time")
-			.expect("live timeout wait succeeds");
+	let Outcome = tokio::time::timeout(Duration::from_secs(15), Child.Wait())
+		.await
+		.expect("live timeout settles in time")
+		.expect("live timeout wait succeeds");
 
 	assert_eq!(Outcome.Status, Status::TimedOut);
 
@@ -995,11 +996,10 @@ async fn Live_Wait_Bounds_Captured_Output_For_Untaken_Pipes() {
 	let mut Child = Spawn::Live(&Spec, Policy::Owned, None)
 		.expect("chatty child spawns live");
 
-	let Outcome =
-		tokio::time::timeout(Duration::from_secs(20), Child.Wait())
-			.await
-			.expect("chatty child exits in time")
-			.expect("chatty child wait succeeds");
+	let Outcome = tokio::time::timeout(Duration::from_secs(20), Child.Wait())
+		.await
+		.expect("chatty child exits in time")
+		.expect("chatty child wait succeeds");
 
 	assert!(Outcome.Success);
 

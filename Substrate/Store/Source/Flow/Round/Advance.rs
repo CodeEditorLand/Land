@@ -4,9 +4,9 @@
 //!
 //! - `Fn(<Store>) -> <Round>`: `Input` MUST cover every family's table content
 //!   digest (`Family::Snapshot::Digest`), excluding `Round` and `Commitlog`
-//!   because they record the round itself; `State` MUST cover `Input` and
-//!   every remaining family's row count (`Family::Snapshot::Count`);
-//!   `Settled` MUST be true iff `State` equals the previous round's `State`.
+//!   because they record the round itself; `State` MUST cover `Input` and every
+//!   remaining family's row count (`Family::Snapshot::Count`); `Settled` MUST
+//!   be true iff `State` equals the previous round's `State`.
 //! - The row MUST count from 1 and MUST be appended and returned; a round
 //!   without an input digest or a state hash is refused at write.
 //!

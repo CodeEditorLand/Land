@@ -403,9 +403,8 @@ tables above show which set applies to each variable.
     - On first import, the module logs `[LandFix:Tier] Wind tier set resolved:`
       with the resolved object.
     - The source of truth is
-      `Element/Maintain/Codegen/Source/Output/Tier/Table/Capabilities.rs`;
-      the generator is
-      `Element/Maintain/Codegen/Source/Output/Tier.rs`.
+      `Element/Maintain/Codegen/Source/Output/Tier/Table/Capabilities.rs`; the
+      generator is `Element/Maintain/Codegen/Source/Output/Tier.rs`.
 
 2. **[`Sky`][Sky] 🌌 define forwarding (`Element/Sky/astro.config.ts`).**
     - `ResolveDefines(process.env)` supplies the shared build defines.
@@ -431,8 +430,8 @@ tables above show which set applies to each variable.
 1. **Declare the capability.**
     - Add a row to `.env.Land.Sample` and `.env.Land` with the default value.
     - Add the capability to the `Capabilities` table in
-      `Element/Maintain/Codegen/Source/Output/Tier/Table/Capabilities.rs`
-      with its allowed values and default.
+      `Element/Maintain/Codegen/Source/Output/Tier/Table/Capabilities.rs` with
+      its allowed values and default.
     - The generated `Wind/Source/Utility/Tier.ts` is produced by
       `Maintain Codegen Tier` from that table; do not edit the generated file by
       hand.
@@ -526,8 +525,8 @@ tables above show which set applies to each variable.
 | [Maintain][Maintain] 💪🏻 | `Element/Maintain/Configuration/Source/CLI/Build/Argument.rs`                                                  | `--Variant`, `--Profile`, `--Flavor`                   |
 | [Maintain][Maintain] 💪🏻 | `Element/Maintain/Configuration/Source/Build/Resolution/Variant/Flavor/Flavors.rs`                             | Flavor overlay vocabulary                              |
 | [Maintain][Maintain] 💪🏻 | `Element/Maintain/Configuration/Source/Build/Resolution/Variant/Flavor/Default_Flavor.rs`                      | Per-shell default overlays                             |
-| [Maintain][Maintain] 💪🏻 | `Element/Maintain/Codegen/Source/Output/Tier/Table/Capabilities.rs`                              | One tier capability table                              |
-| [Maintain][Maintain] 💪🏻 | `Element/Maintain/Codegen/Source/Output/Tier.rs`                                                 | [Wind][Wind] 🍃 tier mirror generator                  |
+| [Maintain][Maintain] 💪🏻 | `Element/Maintain/Codegen/Source/Output/Tier/Table/Capabilities.rs`                                            | One tier capability table                              |
+| [Maintain][Maintain] 💪🏻 | `Element/Maintain/Codegen/Source/Output/Tier.rs`                                                               | [Wind][Wind] 🍃 tier mirror generator                  |
 | [Maintain][Maintain] 💪🏻 | `Element/Maintain/Configuration/Source/Script/Build/Environment/Render/Define.rs`                              | `CocoonTierDefine` renderer                            |
 | [Mountain][Mountain] ⛰️ | `Element/Mountain/Configuration/Build.rs`                                                                      | Build script entry                                     |
 | [Mountain][Mountain] ⛰️ | `Element/Mountain/Configuration/Generated/Rest/Environment.rs`                                                 | Generated tier environment table                       |

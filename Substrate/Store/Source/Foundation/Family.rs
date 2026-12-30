@@ -16,8 +16,8 @@
 //!   the active transaction, touching only changed rows and removing keys the
 //!   rows no longer own.
 //! - A descriptor's `Count` and `IDs` MUST read redb's stored row count and
-//!   stored keys without decoding any row; `Eval` MUST look one key up
-//!   directly instead of scanning the table.
+//!   stored keys without decoding any row; `Eval` MUST look one key up directly
+//!   instead of scanning the table.
 //! - `Family::Snapshot::Fn` MUST open the store once and serve many family
 //!   digest, count, key and stored-digest lookups from one read transaction;
 //!   inside an active write transaction or read scope it MUST join that

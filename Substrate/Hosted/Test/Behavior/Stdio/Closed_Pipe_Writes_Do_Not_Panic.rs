@@ -13,8 +13,8 @@
 //!   line before the body; the child signals readiness from its body, the
 //!   parent drops both read ends and releases it, and only then does the child
 //!   call `Hosted::Stdio`. The child writes a marker file after every call
-//!   returns, so a panic or an early abort is observed as a missing marker or
-//!   a non-zero exit status.
+//!   returns, so a panic or an early abort is observed as a missing marker or a
+//!   non-zero exit status.
 
 const MARKER:&str = "LAND_TESTSUPPORT_STDIO_CLOSED_PIPE";
 
@@ -78,8 +78,11 @@ fn Fn() {
 	let Ready =
 		TestSupport::Scratch::File::Fn("hosted-stdio-closed-pipe", "", "ready");
 
-	let Release =
-		TestSupport::Scratch::File::Fn("hosted-stdio-closed-pipe", "", "release");
+	let Release = TestSupport::Scratch::File::Fn(
+		"hosted-stdio-closed-pipe",
+		"",
+		"release",
+	);
 
 	let Exe = std::env::current_exe().expect("current test binary");
 
@@ -100,7 +103,8 @@ fn Fn() {
 		.map(|Bytes| Bytes.as_slice() == READY)
 		.unwrap_or(false)
 	{
-		if let Some(Status) = Child.try_wait().expect("poll child test binary") {
+		if let Some(Status) = Child.try_wait().expect("poll child test binary")
+		{
 			panic!("closed-pipe child exited before it was ready: {Status:?}");
 		}
 

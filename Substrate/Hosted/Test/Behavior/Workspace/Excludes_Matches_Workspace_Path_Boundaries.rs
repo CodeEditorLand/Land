@@ -17,10 +17,7 @@ fn Fn() {
 
 	assert!(Hosted::Workspace::Excludes(&Excluded, "Element/Water/Core"));
 
-	assert!(Hosted::Workspace::Excludes(
-		&Excluded,
-		"Element\\Water\\Core"
-	));
+	assert!(Hosted::Workspace::Excludes(&Excluded, "Element\\Water\\Core"));
 
 	assert!(!Hosted::Workspace::Excludes(&Excluded, "Element/Waterfall"));
 

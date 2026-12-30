@@ -13,12 +13,13 @@
 //! - Duplicate template file names MUST fall back to sequential input order so
 //!   the last template's bytes win.
 //! - `Jobs_Of` MUST keep template order and stamp the shared producer.
-//! - `Write_Targets_Under(<Expanded>, <Out_Directory>, 1)` MUST write the same bytes
-//!   as the serial `Output::Write_Target` loop into `<Out_Directory>/Expanded/`, in
-//!   expanded order, and report each file's `changed` flag in that order.
-//! - `Write_Targets_Under(<Expanded>, <Out_Directory>, <N>)` MUST return the same
-//!   flags and bytes as one worker for every target count, and a rerun through
-//!   either worker count MUST report every target unchanged.
+//! - `Write_Targets_Under(<Expanded>, <Out_Directory>, 1)` MUST write the same
+//!   bytes as the serial `Output::Write_Target` loop into
+//!   `<Out_Directory>/Expanded/`, in expanded order, and report each file's
+//!   `changed` flag in that order.
+//! - `Write_Targets_Under(<Expanded>, <Out_Directory>, <N>)` MUST return the
+//!   same flags and bytes as one worker for every target count, and a rerun
+//!   through either worker count MUST report every target unchanged.
 //! - A failing target MUST return the first error in expanded order, equal to
 //!   the error the serial target loop returns, for one or many workers.
 //! - Duplicate target file names MUST fall back to sequential input order so
@@ -65,10 +66,10 @@ impl Drop for Temp {
 }
 
 /// The pre-batch serial target loop with `OUT_DIR` replaced by an explicit
-/// root: writes every expanded `(File, Text)` to `<Out_Directory>/Expanded/<File>`
-/// through `Emit::Write` with the shared provenance producer, exactly as
-/// `Output::Write_Target::Fn` does, and returns the first error as its
-/// `String`.
+/// root: writes every expanded `(File, Text)` to
+/// `<Out_Directory>/Expanded/<File>` through `Emit::Write` with the shared
+/// provenance producer, exactly as `Output::Write_Target::Fn` does, and returns
+/// the first error as its `String`.
 fn Serial_Targets(
 	Expanded:&[(String, String)],
 

@@ -16,8 +16,8 @@
 //!   `Remaining`/`Expired` measure a monotonic deadline without reading the
 //!   host clock. `System_Clock` is the real clock; `Manual_Clock` is the
 //!   deterministic test clock advanced only by `Advance`/`Set_Wall_Millis`.
-//!   `System_Clock::System_Time_Now()` is the single ambient `SystemTime`
-//!   read for owners that must hand a std timestamp to an external API, and
+//!   `System_Clock::System_Time_Now()` is the single ambient `SystemTime` read
+//!   for owners that must hand a std timestamp to an external API, and
 //!   `System_Clock::Instant_Now()` is the single ambient `Instant` read for
 //!   owners that must hand a std monotonic instant to an external API.
 //! - `Scope`: one typed cancellation/disposal scope tree with parent/child

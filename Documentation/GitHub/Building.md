@@ -9,15 +9,16 @@ source. [`Land`][Land] 🏞️ is a 17-Element repository: [`Air`][Air] 🪁
 [`Water`][Water] 💧, [`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩.
 [`Water`][Water] 💧 is a retired `VS Code` parity research archive excluded from
 the root Cargo workspace; the other 16 Elements build. [`Rest`][Rest] ⛱️ owns
-the compiled VS Code tree; [`Cocoon`][Cocoon] 🦋 is the
-default single-process `Node.js` host of the vanilla VS Code
-`extensionHostProcess.js`; [`Grove`][Grove] 🌳 is the `Rust`/`WASM` extension
-host; [`Maintain`][Maintain] 💪🏻 owns the `Rust` CLI that builds, updates,
-formats and maintains the tree and the `Codegen Protocol`, `Codegen Surface`,
-`Codegen LanguageFeatureSurface`, `Codegen Reverse` and `Codegen MainThreadProtocol`
-generators. Telemetry is `OTLP`-only and development opt-in;
-[`Vine`][Vine] 🌿 gRPC is loopback + token + optional TLS. Builds are
-single-Variant through `Maintain Build --Variant <name>` or `--Profile <name>`.
+the compiled VS Code tree; [`Cocoon`][Cocoon] 🦋 is the default single-process
+`Node.js` host of the vanilla VS Code `extensionHostProcess.js`;
+[`Grove`][Grove] 🌳 is the `Rust`/`WASM` extension host;
+[`Maintain`][Maintain] 💪🏻 owns the `Rust` CLI that builds, updates, formats and
+maintains the tree and the `Codegen Protocol`, `Codegen Surface`,
+`Codegen LanguageFeatureSurface`, `Codegen Reverse` and
+`Codegen MainThreadProtocol` generators. Telemetry is `OTLP`-only and
+development opt-in; [`Vine`][Vine] 🌿 gRPC is loopback + token + optional TLS.
+Builds are single-Variant through `Maintain Build --Variant <name>` or
+`--Profile <name>`.
 
 > The generated [`Build Manual`](../Manual/README.md) is the authoritative
 > per-build reference. It is rendered from the live route, flavor and icon

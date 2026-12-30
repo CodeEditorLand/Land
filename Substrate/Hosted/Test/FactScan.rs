@@ -31,15 +31,7 @@
 use std::{path::PathBuf, sync::atomic::AtomicBool, time::Duration};
 
 use Hosted::{
-	FactScan::{
-		Digest,
-		Key,
-		Lock,
-		Parallel,
-		Record,
-		Stats,
-		Version,
-	},
+	FactScan::{Digest, Key, Lock, Parallel, Record, Stats, Version},
 	Time::{Manual_Clock, System_Clock},
 };
 use serde::{Deserialize, Serialize};
@@ -418,10 +410,7 @@ fn Exclusive_Lock_Refuses_Live_Holder_And_Foreign_Lock_Until_Age_Fallback() {
 
 		assert!(Refused.is_err(), "a fresh foreign lock is not taken over");
 
-		assert_eq!(
-			std::fs::read_to_string(&Path).expect("lock text"),
-			Foreign
-		);
+		assert_eq!(std::fs::read_to_string(&Path).expect("lock text"), Foreign);
 	}
 
 	std::fs::write(&Path, "foreign-holder\n").expect("seed foreign lock");
@@ -457,7 +446,8 @@ fn Exclusive_Lock_Takes_Over_A_Dead_PID_Despite_Fresh_Mtime() {
 
 	let Dead = Dead_PID();
 
-	std::fs::write(&Path, format!("pid={Dead} at=0\n")).expect("seed dead lock");
+	std::fs::write(&Path, format!("pid={Dead} at=0\n"))
+		.expect("seed dead lock");
 
 	// The manual wall reading is before the fresh file mtime, so the age
 	// fallback sees zero age and a zero wait refuses immediately. Only the
@@ -659,11 +649,7 @@ fn Stats_Render_The_Diagnostic_Line_And_Version_Is_Stamped() {
 		 collect_ms=2 merge_ms=0"
 	);
 
-	let Read_Only = Stats::Struct {
-		Cache_Read_Only:true,
-
-		..Stats.clone()
-	};
+	let Read_Only = Stats::Struct { Cache_Read_Only:true, ..Stats.clone() };
 
 	assert!(Read_Only.Line().contains("cache_read_only=on"));
 

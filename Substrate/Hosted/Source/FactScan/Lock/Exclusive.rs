@@ -19,9 +19,9 @@
 //!   `System_Clock::New()` in production and `Manual_Clock` in deterministic
 //!   tests (a zero wait refuses immediately without sleeping).
 //! - Uses the lock file's modification time as the age signal.
-//! - Liveness is delegated to `Hosted::Platform::Process::Is_Alive`: a PID
-//!   that has been reused by a newer process is conservatively treated as a
-//!   live holder, so only the modification-time fallback can take it over.
+//! - Liveness is delegated to `Hosted::Platform::Process::Is_Alive`: a PID that
+//!   has been reused by a newer process is conservatively treated as a live
+//!   holder, so only the modification-time fallback can take it over.
 
 /// One held exclusive lock; removes its file on drop.
 pub struct Guard {

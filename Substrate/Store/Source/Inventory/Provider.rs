@@ -18,8 +18,8 @@
 //!   below both crates, so `Provider::Defaults()` is empty and exists only for
 //!   the store contract. A state outside `Active`/`Retired` or a mismatched
 //!   digest is refused.
-//! - `Swallow_Rules` maps active provider rows to the `SwallowMap` rule
-//!   tuples. The emitted `Swallow/<pattern>` policy rows live in the generated
+//! - `Swallow_Rules` maps active provider rows to the `SwallowMap` rule tuples.
+//!   The emitted `Swallow/<pattern>` policy rows live in the generated
 //!   DispatchGraph
 //!   (`Element/Mountain/Configuration/Generated/Transport/DispatchGraph.rs`),
 //!   emitted by `Maintain.Codegen.Transport` from `Common::Route::Swallow` and

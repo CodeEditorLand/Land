@@ -10,10 +10,10 @@
 //!   `[workspace]` table.
 //! - `Read(Root) -> Result<Declaration, String>`: reads `Root/Cargo.toml`
 //!   through `Hosted::File::Read`, decodes the TOML and delegates to `Parse`.
-//! - `Exclude_List(Root) -> Vec<String>`: the root `[workspace] exclude`
-//!   paths; a missing or unparseable manifest yields an empty list.
-//! - `Excludes(Excluded, Relative) -> bool`: whether a Land-relative POSIX
-//!   path equals or lies below an excluded path at a path boundary.
+//! - `Exclude_List(Root) -> Vec<String>`: the root `[workspace] exclude` paths;
+//!   a missing or unparseable manifest yields an empty list.
+//! - `Excludes(Excluded, Relative) -> bool`: whether a Land-relative POSIX path
+//!   equals or lies below an excluded path at a path boundary.
 //! - `Excludes_Path(Root, Excluded, At) -> bool`: the same check for a path
 //!   below `Root`.
 //! - `Relative_Path(Root, At) -> String`: Land-relative POSIX path for `At`
@@ -69,7 +69,8 @@ pub fn Parse(Value:&toml::Value) -> Result<Declaration, String> {
 	})
 }
 
-/// Parse the root `Cargo.toml` `[workspace]` members, exclude and dependency keys.
+/// Parse the root `Cargo.toml` `[workspace]` members, exclude and dependency
+/// keys.
 pub fn Read(Root:&Path) -> Result<Declaration, String> {
 	let Manifest_Path = Root.join("Cargo.toml");
 
@@ -111,10 +112,7 @@ pub fn Excludes_Path(Root:&Path, Excluded:&[String], At:&Path) -> bool {
 
 /// Land-relative POSIX path for `At` below `Root`.
 pub fn Relative_Path(Root:&Path, At:&Path) -> String {
-	At.strip_prefix(Root)
-		.unwrap_or(At)
-		.to_string_lossy()
-		.replace('\\', "/")
+	At.strip_prefix(Root).unwrap_or(At).to_string_lossy().replace('\\', "/")
 }
 
 /// Sorted non-hidden direct child directories of `Root/Element` that are not
@@ -131,9 +129,7 @@ pub fn Element_Directories(Root:&Path) -> Vec<PathBuf> {
 			continue;
 		}
 
-		let Some(Name) =
-			Each.file_name().and_then(|Name| Name.to_str())
-		else {
+		let Some(Name) = Each.file_name().and_then(|Name| Name.to_str()) else {
 			continue;
 		};
 

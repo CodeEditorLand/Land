@@ -26,10 +26,11 @@ fn Fn() {
 		To:"d".to_string(),
 	};
 
-	let Write = |Rows:&[LibraryStore::Interface::Host::Declaration::Entry::Type]| {
-		LibraryStore::Interface::Host::Declaration::Entry::Write(&At, Rows)
-			.expect("write host entry")
-	};
+	let Write =
+		|Rows:&[LibraryStore::Interface::Host::Declaration::Entry::Type]| {
+			LibraryStore::Interface::Host::Declaration::Entry::Write(&At, Rows)
+				.expect("write host entry")
+		};
 
 	let Digest = || {
 		LibraryStore::Foundation::Family::Table_Digest::Fn(&At, "Host_Entry")
@@ -64,11 +65,7 @@ fn Fn() {
 		"only the changed row is inserted"
 	);
 
-	assert_ne!(
-		Digest(),
-		Initial,
-		"a changed row changes the canonical digest"
-	);
+	assert_ne!(Digest(), Initial, "a changed row changes the canonical digest");
 
 	let Rows = LibraryStore::Interface::Host::Declaration::Entry::Read(&At)
 		.expect("read host entries");
@@ -104,9 +101,9 @@ fn Fn() {
 	let _ = std::fs::remove_file(&At);
 }
 
+use LibraryStore::Flow::Commitlog;
+
 use crate::Support::{
 	Flow::Commitlog::Entry::Fn as Entry,
 	Shared::Scratch::Fn as Scratch,
 };
-
-use LibraryStore::Flow::Commitlog;

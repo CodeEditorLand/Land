@@ -338,7 +338,8 @@ impl Scope {
 	}
 
 	/// Waits until the scope is cancelled, discarding the typed reason.
-	// swallow-policy: justified: Wait returns the typed cancellation reason; Cancelled only waits
+	// swallow-policy: justified: Wait returns the typed cancellation reason;
+	// Cancelled only waits
 	pub async fn Cancelled(&self) { let _ = self.Wait().await; }
 
 	/// Registers a cleanup that runs once when the scope is cancelled or
@@ -543,7 +544,8 @@ impl Cleanup_Guard {
 
 		let Removed = self.Scope.Remove_Cleanup(self.ID);
 
-		// swallow-policy: justified: taking the already-consumed cleanup slot returns None; idempotent
+		// swallow-policy: justified: taking the already-consumed cleanup slot
+		// returns None; idempotent
 		let _ =
 			self.Slot.lock().unwrap_or_else(crate::Poison::Recover::Fn).take();
 
@@ -663,7 +665,8 @@ impl Inner {
 }
 
 impl Drop for Inner {
-	// swallow-policy: justified: idempotent Finish in Drop; false means already cancelled
+	// swallow-policy: justified: idempotent Finish in Drop; false means already
+	// cancelled
 	fn drop(&mut self) { let _ = self.Finish(Reason::Disposed); }
 }
 

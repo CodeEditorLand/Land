@@ -39,7 +39,9 @@ pub(super) fn Fn(Store:&Path) -> Result<Type, String> {
 				Table::Structure::Record::Artefact::Const,
 			)?,
 		)?,
+
 		Claims,
+
 		Services,
 	};
 

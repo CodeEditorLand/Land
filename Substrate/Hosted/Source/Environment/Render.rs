@@ -156,10 +156,7 @@ pub fn TypeScript_Reader() -> String {
 
 /// Emit one row's constant and typed accessor.
 fn Row_Text(Row:&super::Registry::Row, Out:&mut String) {
-	Out.push_str(&format!(
-		"export const {} = \"{}\";\n\n",
-		Row.Name, Row.Name
-	));
+	Out.push_str(&format!("export const {} = \"{}\";\n\n", Row.Name, Row.Name));
 
 	Out.push_str(&format!("/** {}: {} */\n", Row.Name, Row.Docs));
 

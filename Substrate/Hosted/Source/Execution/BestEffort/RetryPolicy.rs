@@ -30,8 +30,8 @@
 //!   belong to the caller.
 //! - A policy is a value type and never schedules work itself. The
 //!   `best_effort` flag is read by consumers (for example Reactor's
-//!   `AttemptPolicy` implementation); `Attempt::run` always reports `Failed`
-//!   on exhaustion.
+//!   `AttemptPolicy` implementation); `Attempt::run` always reports `Failed` on
+//!   exhaustion.
 
 /// The largest attempt budget any policy can hold.
 pub const MAX_ATTEMPTS:u32 = 16;

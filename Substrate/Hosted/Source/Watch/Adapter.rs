@@ -6,8 +6,8 @@
 //!   Deliver)`: one session plus the callback invoked for every ready event.
 //! - `Notify(Event)`: forwards to `Session::Submit`; returns its outcome
 //!   (`Accepted`, `Coalesced`, `Ignored`, `Full`, `Closed`).
-//! - `Drain(Generation)`: ticks the session and invokes `Deliver(Event)`
-//!   once per ready event in ascending path order; returns the tick outcome.
+//! - `Drain(Generation)`: ticks the session and invokes `Deliver(Event)` once
+//!   per ready event in ascending path order; returns the tick outcome.
 //! - `Flush()`: drains every pending event through `Deliver` and returns the
 //!   delivered count.
 //! - `Dispose()`: closes the session; later `Notify`/`Drain` are closed and the
@@ -23,8 +23,10 @@
 use std::sync::Arc;
 
 use super::{Event, Session, Submit_Outcome, Tick_Outcome};
-use crate::Debounce::{Arm, Dispose_Outcome, Options};
-use crate::Time::Clock;
+use crate::{
+	Debounce::{Arm, Dispose_Outcome, Options},
+	Time::Clock,
+};
 
 /// Event-driven callback adapter over one `Session`.
 pub struct Adapter<Deliver>
@@ -50,10 +52,16 @@ where
 	}
 
 	/// Builds an adapter whose session reads an injected clock.
-	pub fn With_Clock(Options:Options, Clock:Arc<dyn Clock>, Deliver:Deliver) -> Self {
+	pub fn With_Clock(
+		Options:Options,
+		Clock:Arc<dyn Clock>,
+		Deliver:Deliver,
+	) -> Self {
 		Self {
 			Session:Session::With_Clock(Options, Clock),
+
 			Deliver,
+
 			Delivered:0,
 		}
 	}

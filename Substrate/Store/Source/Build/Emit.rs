@@ -306,6 +306,7 @@ macro_rules! Registry {
 							.iter()
 							.map(|Each| Each.len() + 6)
 							.sum::<usize>()
+
 							+ Count
 								* (Unique.len().max(1).to_string().len() + 2);
 
@@ -339,7 +340,9 @@ macro_rules! Registry {
 
 						Encoded.push((
 							Column_Names[Position].clone(),
+
 							String::from("&[u16]"),
+
 							Indices,
 						));
 					} else {
@@ -351,7 +354,9 @@ macro_rules! Registry {
 
 						Encoded.push((
 							Column_Names[Position].clone(),
+
 							Column_Type,
+
 							Cells.clone(),
 						));
 					}

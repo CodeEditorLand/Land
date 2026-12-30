@@ -6,10 +6,10 @@
 //!   refuse a duplicate key within a kind, replace each kind present in one
 //!   redb write transaction, and write `Metadata/derived/<Kind>` plus
 //!   `Metadata/derived/<Kind>/digest` in the same transaction.
-//! - The replacement MUST insert only rows whose stored bytes differ and
-//!   remove keys absent from the incoming rows; unchanged rows and unchanged
-//!   metadata stay untouched while the canonical row digest, metadata bytes
-//!   and returned row count remain identical to a full replace.
+//! - The replacement MUST insert only rows whose stored bytes differ and remove
+//!   keys absent from the incoming rows; unchanged rows and unchanged metadata
+//!   stay untouched while the canonical row digest, metadata bytes and returned
+//!   row count remain identical to a full replace.
 //! - A kind whose stored row digest already equals the incoming canonical row
 //!   digest MUST skip the row table entirely.
 //! - `Write` MUST encode rows before opening the transaction and MUST NOT hold
@@ -156,17 +156,16 @@ pub(super) fn Write(
 			let mut Missing = 0usize;
 
 			for (Key, Bytes) in Encoded {
-				let (Unchanged, Found) = match Table
-					.get(Key.as_str())
-					.map_err(|Problem| {
+				let (Unchanged, Found) =
+					match Table.get(Key.as_str()).map_err(|Problem| {
 						format!("read derived row `{Key}`: {Problem}")
 					})? {
-					Some(Existing) => {
-						(Existing.value() == Bytes.as_slice(), true)
-					},
+						Some(Existing) => {
+							(Existing.value() == Bytes.as_slice(), true)
+						},
 
-					None => (false, false),
-				};
+						None => (false, false),
+					};
 
 				if !Unchanged {
 					Table.insert(Key.as_str(), Bytes.as_slice()).map_err(
@@ -184,14 +183,14 @@ pub(super) fn Write(
 			// Every incoming key already existed and the counts agree, so the
 			// key sets are equal and no stale key can exist.
 			if Missing > 0 || Existing_Count as usize != Encoded.len() {
-				Table
-					.retain(|Key, _| Incoming.contains(Key))
-					.map_err(|Problem| {
+				Table.retain(|Key, _| Incoming.contains(Key)).map_err(
+					|Problem| {
 						format!(
 							"remove stale derived rows `{}`: {Problem}",
 							Kind.Name()
 						)
-					})?;
+					},
+				)?;
 			}
 		}
 

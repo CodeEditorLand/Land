@@ -8,7 +8,9 @@ impl super::super::super::Struct {
 	/// # Errors
 	///
 	/// Returns the first declaration, parse or malformed-member reason.
-	pub fn Render_Module(Module:&Model::Module::Struct) -> Result<String, String> {
+	pub fn Render_Module(
+		Module:&Model::Module::Struct,
+	) -> Result<String, String> {
 		let Source = Module_Source(Module)?;
 
 		let Allocator = Allocator::default();

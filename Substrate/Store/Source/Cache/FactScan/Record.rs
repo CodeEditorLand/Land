@@ -11,8 +11,8 @@
 //!   UTF-8 and the payload bytes.
 //! - `Decode(<Bytes>, <Key>) -> Option<Envelope>` accepts only the `LFC1`
 //!   magic, `Hosted::FactScan::Schema`, a record key equal to the lookup key,
-//!   no trailing bytes and a bounded payload length; anything else is `None`,
-//!   a cache miss.
+//!   no trailing bytes and a bounded payload length; anything else is `None`, a
+//!   cache miss.
 //! - `Wrap(<Record_Bytes>, <Written_Millis>)` and `Unwrap(<Value>)` own the
 //!   stored value layout: an eight-byte little-endian write timestamp followed
 //!   by the record bytes. `Record_Bytes(<Value>)` returns the record bytes
@@ -24,8 +24,8 @@
 //! ## Limits
 //!
 //! - Store owns the envelope, table and identity checks; the payload codec is
-//!   producer-owned (`Rest::Fact::Scan::Cache::Record::Codec`) because only
-//!   the producer knows its payload type.
+//!   producer-owned (`Rest::Fact::Scan::Cache::Record::Codec`) because only the
+//!   producer knows its payload type.
 //! - Lengths are `u32` little-endian; a payload larger than `u32::MAX` bytes is
 //!   refused.
 
@@ -183,7 +183,9 @@ pub fn Unwrap(Value:&[u8]) -> Option<(u64, &[u8])> {
 }
 
 /// The record bytes of one stored value, without the timestamp header.
-pub fn Record_Bytes(Value:&[u8]) -> Option<&[u8]> { Unwrap(Value).map(|(_, Bytes)| Bytes) }
+pub fn Record_Bytes(Value:&[u8]) -> Option<&[u8]> {
+	Unwrap(Value).map(|(_, Bytes)| Bytes)
+}
 
 fn Put_Count(Out:&mut Vec<u8>, Count:usize) -> Result<(), String> {
 	let Count = u32::try_from(Count)

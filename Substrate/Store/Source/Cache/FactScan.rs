@@ -12,10 +12,10 @@
 //!   database (shared with the writer and following its commits). Writes and
 //!   prune become no-ops on that session so a concurrent scan keeps reusing
 //!   warm records without failing the scan; `Clear` is an error.
-//! - `Session::Read(Key)` returns `Some(Record::Envelope)` only when the
-//!   stored value is a well-formed record whose `Schema` is
-//!   `Hosted::FactScan::Schema` and whose `Key` equals the lookup key; any
-//!   missing, malformed, foreign or undecodable record is `None` (a miss).
+//! - `Session::Read(Key)` returns `Some(Record::Envelope)` only when the stored
+//!   value is a well-formed record whose `Schema` is `Hosted::FactScan::Schema`
+//!   and whose `Key` equals the lookup key; any missing, malformed, foreign or
+//!   undecodable record is `None` (a miss).
 //! - `Session::Write(Envelope)` validates the record's schema and key, encodes
 //!   it once into the typed binary envelope, returns `Ok(false)` when the
 //!   buffered or stored record bytes already equal the encoding (leaving the
@@ -26,19 +26,18 @@
 //!   `Prune`/`Clear`/`Count`/`Keys`, and best-effort when the session drops.
 //! - `Session::Prune(Max_Bytes, Clock)` commits the buffered records, then
 //!   removes the oldest records (stored write timestamp, key as tie-break)
-//!   until the total record bytes fit the budget; `Max_Bytes == 0` disables
-//!   the budget; it returns the number of removed records. `Session::Clear`
-//!   commits the buffered records, removes every record and returns the number
-//!   removed.
+//!   until the total record bytes fit the budget; `Max_Bytes == 0` disables the
+//!   budget; it returns the number of removed records. `Session::Clear` commits
+//!   the buffered records, removes every record and returns the number removed.
 //! - The stateless `Read`, `Write`, `Prune` and `Clear` leaves open a short
 //!   session for one operation; `Write` commits before it returns; `Prune` and
 //!   `Clear` return `Ok(0)` and create nothing when the cache database does not
 //!   exist.
 //! - `MUST` keep the content-addressed key as the redb key, so record identity
 //!   is addressable in O(log n) without loading the whole cache.
-//! - `MUST` treat every external-data failure as a miss on read; a failed
-//!   write or GC is reported to the caller, which counts it and keeps the
-//!   computed value.
+//! - `MUST` treat every external-data failure as a miss on read; a failed write
+//!   or GC is reported to the caller, which counts it and keeps the computed
+//!   value.
 //!
 //! ## Limits
 //!
@@ -46,9 +45,9 @@
 //!   producer-encoded (Rest's `Fact::Scan::Cache::Record::Codec` uses postcard,
 //!   never JSON).
 //! - `Session` holds the single writer handle; parallel callers share one
-//!   session instead of reopening the database per worker. The pending batch
-//!   is bounded by `Configuration::Batch_Records` and
-//!   `Configuration::Batch_Bytes` (portable Hosted defaults).
+//!   session instead of reopening the database per worker. The pending batch is
+//!   bounded by `Configuration::Batch_Records` and `Configuration::Batch_Bytes`
+//!   (portable Hosted defaults).
 //! - Pruning orders by the stored write timestamp; a fresh copy of a cache
 //!   keeps its original write timestamps.
 

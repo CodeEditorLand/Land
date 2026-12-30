@@ -27,9 +27,9 @@
 //!   exclusive `create_new` lock file with pid/timestamp, bounded wait, stale
 //!   takeover (dead recorded PID immediately through
 //!   `Hosted::Platform::Process::Is_Alive`, modification-time age as the
-//!   fallback for unparseable/foreign locks) and an RAII guard that removes
-//!   the file on drop. `Fact::Stage` and `Facts::Ensure` use this owner for
-//!   their cross-process generation locks.
+//!   fallback for unparseable/foreign locks) and an RAII guard that removes the
+//!   file on drop. `Fact::Stage` and `Facts::Ensure` use this owner for their
+//!   cross-process generation locks.
 //! - `Parallel::{Run, Threads}` bound a scan's rayon pool to
 //!   `1..=Configuration::Max_Threads` and fall back to the process-wide pool
 //!   when a local pool cannot be built.
@@ -39,10 +39,10 @@
 //! - This owner is storage-agnostic: it owns the content-addressed key, the
 //!   record identity envelope, the collector version, the cross-process lock,
 //!   the bounded parallel runner, the scan counters and the cache
-//!   configuration. Hosted cannot depend on Store, so the typed redb storage
-//!   of records belongs to `Store::Cache::FactScan`; Rest's
-//!   `Fact::Scan::Cache` is the thin facade that binds its payload to that
-//!   storage. There is no second cache: the JSON file store is retired.
+//!   configuration. Hosted cannot depend on Store, so the typed redb storage of
+//!   records belongs to `Store::Cache::FactScan`; Rest's `Fact::Scan::Cache` is
+//!   the thin facade that binds its payload to that storage. There is no second
+//!   cache: the JSON file store is retired.
 //! - `MUST NOT` write anything itself; the cache is advisory and a missing,
 //!   corrupt or stale record is always a miss.
 //!

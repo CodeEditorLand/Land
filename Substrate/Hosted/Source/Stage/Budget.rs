@@ -124,6 +124,7 @@ impl Policy {
 	/// Compare the medians of two sample sets, requiring `Minimum_Samples`.
 	pub fn Evaluate_Samples(
 		&self,
+
 		Baseline:&[u64],
 
 		Measured:&[u64],
@@ -199,8 +200,7 @@ impl Verdict {
 impl serde::Serialize for Verdict {
 	fn serialize<S>(&self, Serializer:S) -> Result<S::Ok, S::Error>
 	where
-		S:serde::Serializer,
-	{
+		S: serde::Serializer, {
 		Serializer.serialize_str(self.As_Str())
 	}
 }
@@ -208,8 +208,7 @@ impl serde::Serialize for Verdict {
 impl<'de> serde::Deserialize<'de> for Verdict {
 	fn deserialize<D>(Deserializer:D) -> Result<Self, D::Error>
 	where
-		D:serde::Deserializer<'de>,
-	{
+		D: serde::Deserializer<'de>, {
 		let Text = String::deserialize(Deserializer)?;
 
 		match Text.as_str() {
@@ -221,10 +220,12 @@ impl<'de> serde::Deserialize<'de> for Verdict {
 
 			"incomparable" => Ok(Verdict::Incomparable),
 
-			Other => Err(serde::de::Error::unknown_variant(
-				Other,
-				&["improved", "within", "regressed", "incomparable"],
-			)),
+			Other => {
+				Err(serde::de::Error::unknown_variant(
+					Other,
+					&["improved", "within", "regressed", "incomparable"],
+				))
+			},
 		}
 	}
 }
@@ -284,8 +285,7 @@ pub fn Ratio_Basis_Points(Baseline:u64, Measured:u64) -> Option<u32> {
 		return None;
 	}
 
-	let Scaled = u128::from(Measured)
-		.saturating_mul(u128::from(BASIS_POINTS))
+	let Scaled = u128::from(Measured).saturating_mul(u128::from(BASIS_POINTS))
 		/ u128::from(Baseline);
 
 	u32::try_from(Scaled).ok()
@@ -325,9 +325,11 @@ fn Evaluate_With_Tolerance(
 	Improvement_Basis_Points:u32,
 ) -> Evaluation {
 	if Baseline == 0 {
-		let Outcome = if Measured == 0 { Verdict::Within } else { Verdict::Incomparable };
+		let Outcome =
+			if Measured == 0 { Verdict::Within } else { Verdict::Incomparable };
 
-		let Ratio = if Measured == 0 { Some(BASIS_POINTS as u32) } else { None };
+		let Ratio =
+			if Measured == 0 { Some(BASIS_POINTS as u32) } else { None };
 
 		return Evaluation {
 			Verdict:Outcome,
@@ -338,7 +340,8 @@ fn Evaluate_With_Tolerance(
 
 			Ratio_Basis_Points:Ratio,
 
-			Delta_Basis_Points:Ratio.map(|Each| i64::from(Each) - BASIS_POINTS as i64),
+			Delta_Basis_Points:Ratio
+				.map(|Each| i64::from(Each) - BASIS_POINTS as i64),
 
 			Tolerance_Basis_Points:Regression_Basis_Points,
 
@@ -353,7 +356,9 @@ fn Evaluate_With_Tolerance(
 	let Delta = Ratio.map(|Each| i64::from(Each) - BASIS_POINTS as i64);
 
 	let Outcome = match Delta {
-		Some(Value) if Value > i64::from(Regression_Basis_Points) => Verdict::Regressed,
+		Some(Value) if Value > i64::from(Regression_Basis_Points) => {
+			Verdict::Regressed
+		},
 
 		Some(Value) if -Value > i64::from(Improvement_Basis_Points) => {
 			Verdict::Improved
@@ -488,8 +493,10 @@ impl Report {
 
 	/// Render the report as deterministic pretty JSON with a trailing newline.
 	pub fn Render_JSON(&self) -> String {
-		let mut Text = serde_json::to_string_pretty(self)
-			.unwrap_or_else(|_| String::from("{\"Schema\":\"land.performance.report/1\"}"));
+		let mut Text =
+			serde_json::to_string_pretty(self).unwrap_or_else(|_| {
+				String::from("{\"Schema\":\"land.performance.report/1\"}")
+			});
 
 		Text.push('\n');
 

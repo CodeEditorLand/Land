@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Available_Bytes() -> Option<u64>`: physical memory currently available
-//!   to new allocations, in bytes, when the platform exposes it; `None` when
-//!   the platform cannot answer or the reading is not positive.
+//! - `Available_Bytes() -> Option<u64>`: physical memory currently available to
+//!   new allocations, in bytes, when the platform exposes it; `None` when the
+//!   platform cannot answer or the reading is not positive.
 //! - Windows reads `GlobalMemoryStatusEx().ullAvailPhys`; Unix reads
 //!   `sysconf(_SC_AVPHYS_PAGES)` times `sysconf(_SC_PAGESIZE)`; other targets
 //!   return `None`.
@@ -60,6 +60,7 @@ struct Memory_Status {
 #[cfg(windows)]
 #[link(name = "kernel32")]
 unsafe extern "system" {
+
 	fn GlobalMemoryStatusEx(Buffer:*mut Memory_Status) -> i32;
 }
 
@@ -85,9 +86,8 @@ fn Unix_Available_Bytes() -> Option<u64> {
 	// SAFETY: sysconf is a pure query for a valid name constant.
 	let Page_Size = unsafe { libc::sysconf(libc::_SC_PAGESIZE) };
 
-	(Pages > 0 && Page_Size > 0).then(|| {
-		(Pages as u64).saturating_mul(Page_Size as u64)
-	})
+	(Pages > 0 && Page_Size > 0)
+		.then(|| (Pages as u64).saturating_mul(Page_Size as u64))
 }
 
 #[cfg(test)]

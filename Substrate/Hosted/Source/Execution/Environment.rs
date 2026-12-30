@@ -47,7 +47,6 @@ pub fn Runtime_Topology() -> super::Topology::Tokio {
 pub fn Maintain_Workers() -> usize {
 	super::Worker::Resolve_Environment(
 		super::Worker::Workload::Maintain,
-
 		crate::Environment::Typed::ReadMaintainWorkers(),
 	)
 }

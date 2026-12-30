@@ -33,8 +33,9 @@
 //!   publish the PID.
 //! - `Outcome::Struct`: `Status`, `ExitCode` (`None` when the child died by
 //!   signal), `Success` (only `Status::Exited` with code `0`), bounded
-//!   `Stdout`/`Stderr` `Capture`s, `InputError` (a failed `Stdin::Bytes` write)
-//!   and `Elapsed`.
+//!   `Stdout`/`Stderr` `Capture`s, `InputError` (a failed `Stdin::Bytes`
+//!   write), `Elapsed` and `Usage` (aggregate child CPU and peak working set
+//!   when the shared `Platform::Process::Usage` owner exposes them).
 //! - `Capture::Struct`: `Bytes` (at most `OutputLimit`), `Total` bytes read
 //!   from the stream and `Truncated` when more bytes arrived than were kept.
 //!   `Text()` decodes lossily.
@@ -42,25 +43,25 @@
 //!   writes to the parent's stream; outcome capture stays empty), `Discard`
 //!   (drained and counted, not kept) or `Stream(Sender)` (each read chunk is
 //!   forwarded to a caller-owned bounded Tokio channel; the outcome keeps no
-//!   bytes for that stream but still counts `Total`).
-//!   `Null` attaches the stream to the null device.
-//! - `Spawn::Live(&Specification, Policy, Option<&Cancellation>) -> Result<Child, Error>`:
-//!   synchronously spawns one live child through the same command builder as
-//!   `Run`, attaches an owned or detached `Platform::Process::Lease` in the
-//!   named `Registry` (owned leases are killed with the tree on drop,
-//!   cancellation, timeout or host exit; detached leases are never signalled),
-//!   arms an optional timeout/cancellation watcher on a `Hosted::Execution`
-//!   background lane, and returns the `Child` handle.
+//!   bytes for that stream but still counts `Total`). `Null` attaches the
+//!   stream to the null device.
+//! - `Spawn::Live(&Specification, Policy, Option<&Cancellation>) ->
+//!   Result<Child, Error>`: synchronously spawns one live child through the
+//!   same command builder as `Run`, attaches an owned or detached
+//!   `Platform::Process::Lease` in the named `Registry` (owned leases are
+//!   killed with the tree on drop, cancellation, timeout or host exit; detached
+//!   leases are never signalled), arms an optional timeout/cancellation watcher
+//!   on a `Hosted::Execution` background lane, and returns the `Child` handle.
 //! - `Spawn::Detached(&Specification) -> Result<(), Error>`: spawn-and-forget
 //!   form with synchronous spawn-error reporting; the child outlives the
 //!   caller.
 //! - `Child`: live child handle exposing `PID`, `Ownership`,
 //!   `Take_Stdin`/`Take_Stdout`/`Take_Stderr` and their `_Async` Tokio pipe
 //!   forms, `Try_Wait`, `Wait` (async, draining untaken piped output with the
-//!   same bounded `Capture`/`Discard`/`Stream` rules as `Run`),
-//!   `Wait_Blocking` and `Terminate` (synchronous tree kill). Dropping an owned
-//!   child terminates its whole tree and reaps the direct child; dropping a
-//!   detached child leaves it running.
+//!   same bounded `Capture`/`Discard`/`Stream` rules as `Run`), `Wait_Blocking`
+//!   and `Terminate` (synchronous tree kill). Dropping an owned child
+//!   terminates its whole tree and reaps the direct child; dropping a detached
+//!   child leaves it running.
 //! - Dropping the `Await` future (for example on task abort) synchronously
 //!   terminates the process tree and aborts the reader tasks; dropping the
 //!   `Block` caller is not observed until the worker finishes.

@@ -5,9 +5,9 @@
 //! - `Rows` MUST compute SHA-256 over the sorted `(key, encoded row)` pairs,
 //!   hashing key, NUL, bytes and newline per row (`Operational::Seal::
 //!   Digest_Rows`).
-//! - `Builder` MUST compute the same digest incrementally over rows already
-//!   in key order (redb's table order), so a reader or verifier never has to
-//!   copy every row into a second buffer.
+//! - `Builder` MUST compute the same digest incrementally over rows already in
+//!   key order (redb's table order), so a reader or verifier never has to copy
+//!   every row into a second buffer.
 //! - `Algorithm` MUST be the tag written as `DigestAlgorithm` in derived
 //!   metadata; a reader MUST accept a metadata row without the tag (legacy) and
 //!   MUST refuse an unknown tag.

@@ -5,13 +5,13 @@
 //! - `Fn(Root, Directory, Out) -> Result<(), String>`: recursively collects
 //!   `.rs` files below `Directory` as slash-normalized paths relative to
 //!   `Root`, skipping `Test` and `Tests` directories. An unreadable directory
-//!   or entry is refused as `<path>: <error>` so a caller can never key a
-//!   stale cache on an input it failed to read.
+//!   or entry is refused as `<path>: <error>` so a caller can never key a stale
+//!   cache on an input it failed to read.
 //!
 //! ## Limits
 //!
-//! - Only `.rs` files; path metadata follows symlinks, and an unreadable
-//!   path's metadata is refused rather than treated as a non-source.
+//! - Only `.rs` files; path metadata follows symlinks, and an unreadable path's
+//!   metadata is refused rather than treated as a non-source.
 
 use std::path::Path;
 
@@ -32,8 +32,8 @@ pub fn Fn(
 		.map_err(|Why| format!("{}: {Why}", Directory.display()))?;
 
 	for Entry in Entries {
-		let Entry = Entry
-			.map_err(|Why| format!("{}: {Why}", Directory.display()))?;
+		let Entry =
+			Entry.map_err(|Why| format!("{}: {Why}", Directory.display()))?;
 
 		let Path = Entry.path();
 

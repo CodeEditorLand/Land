@@ -36,8 +36,7 @@
 //!   pure functions of `ENTRIES`; Common's build script regenerates them on
 //!   every build with `rerun-if-changed` on this file. The main TypeScript
 //!   module imports and re-exports the compact constants module so
-//!   constant-only consumers never evaluate the descriptor table or
-//!   serializer.
+//!   constant-only consumers never evaluate the descriptor table or serializer.
 //!
 //! ## Limits
 //!
@@ -2659,11 +2658,17 @@ mod Test {
 
 		assert!(TypeScript_Constants.contains("export type ErrorCode ="));
 
-		assert!(TypeScript_Constants.contains("export function RenderMessageTemplate"));
+		assert!(
+			TypeScript_Constants
+				.contains("export function RenderMessageTemplate")
+		);
 
 		assert!(!TypeScript_Constants.contains("export const ErrorTaxonomy"));
 
-		assert!(TypeScript.contains("export * from \"./ErrorTaxonomy/Constants.js\""));
+		assert!(
+			TypeScript
+				.contains("export * from \"./ErrorTaxonomy/Constants.js\"")
+		);
 
 		assert!(TypeScript.contains("import { RenderMessageTemplate, UnknownErrorCode, type ErrorCode } from \"./ErrorTaxonomy/Constants.js\""));
 

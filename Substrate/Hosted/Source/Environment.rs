@@ -18,9 +18,9 @@
 //!
 //! ## Limits
 //!
-//! - Process reads and the generated TypeScript `process.env` read/write helpers
-//!   only; compile-time `env!`/`option_env!` and Wind `import.meta.env` build
-//!   defines are owned by their build/defines owners.
+//! - Process reads and the generated TypeScript `process.env` read/write
+//!   helpers only; compile-time `env!`/`option_env!` and Wind `import.meta.env`
+//!   build defines are owned by their build/defines owners.
 //! - Reading the environment is not cached; each accessor reads on call.
 //!
 //! Schema index: `Environment` declares the environment-variable registry and

@@ -807,7 +807,8 @@ mod Test {
 	fn TypeScript_Additions_List_Every_Diagnostic_Row() {
 		let Additions = Render_TypeScript_Additions();
 
-		let Constants = super::super::CodeRegistry::Render_TypeScript_Constants();
+		let Constants =
+			super::super::CodeRegistry::Render_TypeScript_Constants();
 
 		assert!(Additions.contains("export const MessageCatalog"));
 
@@ -815,7 +816,9 @@ mod Test {
 
 		assert!(Constants.contains("export function RenderDiagnosticMessage"));
 
-		assert!(Constants.contains("export const DiagnosticDefaultTemplate = {"));
+		assert!(
+			Constants.contains("export const DiagnosticDefaultTemplate = {")
+		);
 
 		for Row in Diagnostic_Rows() {
 			assert!(

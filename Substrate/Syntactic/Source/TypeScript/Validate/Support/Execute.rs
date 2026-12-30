@@ -19,24 +19,22 @@ pub(in crate::TypeScript::Validate) fn Fn(
 	// the caller blocks in join and tsrs's installs stay on its own pools.
 	let Thread_Arguments = Arguments.clone();
 
-	let Status = match Hosted::Execution::Spawn::Scoped(
-		64 * 1024 * 1024,
-		move || {
+	let Status =
+		match Hosted::Execution::Spawn::Scoped(64 * 1024 * 1024, move || {
 			let Context = tsrs_core::context::Context::default();
 
 			execute::command_line(&Context, Sys, Thread_Arguments).status as i32
-		},
-	) {
-		Ok(Ok(Code)) => Code,
+		}) {
+			Ok(Ok(Code)) => Code,
 
-		Ok(Err(_)) => -1,
+			Ok(Err(_)) => -1,
 
-		Err(_) => {
-			let Context = tsrs_core::context::Context::default();
+			Err(_) => {
+				let Context = tsrs_core::context::Context::default();
 
-			execute::command_line(&Context, Sys, Arguments).status as i32
-		},
-	};
+				execute::command_line(&Context, Sys, Arguments).status as i32
+			},
+		};
 
 	let mut Report = Report {
 		Diagnostics:match Sys.Diagnostics.lock() {

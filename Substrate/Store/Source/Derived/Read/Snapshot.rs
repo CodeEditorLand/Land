@@ -5,9 +5,9 @@
 //! - `Fn(<Store>) -> Result<Type, String>` MUST open the store read-only once
 //!   and hold one `ReadOnlyDatabase` and one `ReadTransaction` for every kind
 //!   read through the snapshot.
-//! - `Read(<Kind>)` MUST apply the same metadata, schema, digest, row-count
-//!   and in-memory migration verification as `Read::Fn` and return the same
-//!   sorted rows and the same error strings.
+//! - `Read(<Kind>)` MUST apply the same metadata, schema, digest, row-count and
+//!   in-memory migration verification as `Read::Fn` and return the same sorted
+//!   rows and the same error strings.
 //! - An absent table with absent metadata MUST read as an empty vector; rows
 //!   without metadata or metadata with a different schema MUST be refused.
 //!

@@ -7,12 +7,12 @@
 //!   configured cache directory and database when absent and refuses an empty
 //!   directory. `Open` is strict: when another writer holds the database the
 //!   shared bounded single-writer wait applies and a refusal is an error.
-//! - `Open_Advisory` is the scan-facing open: it tries the strict writer
-//!   `Open` first, and when that fails while the cache database file exists it
-//!   opens the database read-only (`Tabular::Storage::Open::Access::Read`) as
-//!   an advisory read-only session. A read-only session shares the file with
-//!   the writer and follows its commits: `Read`, `Read_Raw`, `Count` and
-//!   `Keys` work, `Write`/`Write_Raw` are advisory no-ops returning `Ok(false)`,
+//! - `Open_Advisory` is the scan-facing open: it tries the strict writer `Open`
+//!   first, and when that fails while the cache database file exists it opens
+//!   the database read-only (`Tabular::Storage::Open::Access::Read`) as an
+//!   advisory read-only session. A read-only session shares the file with the
+//!   writer and follows its commits: `Read`, `Read_Raw`, `Count` and `Keys`
+//!   work, `Write`/`Write_Raw` are advisory no-ops returning `Ok(false)`,
 //!   `Flush`/`Prune` return `Ok(0)` and `Clear` is an error. A failed writer
 //!   open with no usable database is an error; the caller keeps the uncached
 //!   scan path.
@@ -20,12 +20,12 @@
 //!   and buffers it in the session's bounded pending batch. It returns
 //!   `Ok(false)` when the exact record bytes are already buffered or stored
 //!   (leaving the stored write timestamp untouched) and `Ok(true)` when the
-//!   record is new or heals a differing or corrupt record. Buffered records
-//!   are committed together in one redb write transaction when the configured
-//!   batch bound (`Configuration::Batch_Records` records or
+//!   record is new or heals a differing or corrupt record. Buffered records are
+//!   committed together in one redb write transaction when the configured batch
+//!   bound (`Configuration::Batch_Records` records or
 //!   `Configuration::Batch_Bytes` record bytes) is reached, on `Flush`, on
-//!   `Prune`/`Clear`/`Count`/`Keys`, and best-effort when the session drops.
-//!   A failed commit discards the buffered batch and returns the error to the
+//!   `Prune`/`Clear`/`Count`/`Keys`, and best-effort when the session drops. A
+//!   failed commit discards the buffered batch and returns the error to the
 //!   write that triggered it (the cache is advisory).
 //! - `Read_Raw(Key)` returns the stored record bytes without decoding, and
 //!   `Write_Raw(Key, Bytes)` stores raw record bytes through the same buffered
@@ -36,8 +36,8 @@
 //!   returns how many records were committed; an empty batch commits nothing.
 //! - `Prune(Max_Bytes, Clock)` commits the buffered records, then removes the
 //!   oldest records (stored write timestamp, key as tie-break) until the total
-//!   record bytes fit the budget and returns the number removed;
-//!   `Max_Bytes == 0` removes nothing.
+//!   record bytes fit the budget and returns the number removed; `Max_Bytes ==
+//!   0` removes nothing.
 //! - `Clear()` commits the buffered records, removes every record and returns
 //!   the number removed.
 //! - `Count()` commits the buffered records and returns the number of stored
@@ -48,14 +48,13 @@
 //!
 //! ## Limits
 //!
-//! - `Session` is the single writer handle; do not open a second writer for
-//!   the same database while it is alive (the shared `Open` owner refuses
-//!   it). `Open_Advisory` never opens a second writer: it falls back to
-//!   read-only.
+//! - `Session` is the single writer handle; do not open a second writer for the
+//!   same database while it is alive (the shared `Open` owner refuses it).
+//!   `Open_Advisory` never opens a second writer: it falls back to read-only.
 //! - Write timestamps come from `Hosted::Time::System_Clock` when a batch is
-//!   committed (one stamp per committed batch); the injected `Clock` of
-//!   `Prune` is accepted for the shared GC contract, while eviction order uses
-//!   the stored write timestamps.
+//!   committed (one stamp per committed batch); the injected `Clock` of `Prune`
+//!   is accepted for the shared GC contract, while eviction order uses the
+//!   stored write timestamps.
 //! - A failed commit loses the uncommitted batch; a lost record only costs one
 //!   recomputation.
 
@@ -129,8 +128,8 @@ pub fn Open_Advisory(
 				return Err(Why);
 			}
 
-			let Inner =
-				Tabular::Storage::Open::Access::Read::Fn(&Path).map_err(|Read_Why| {
+			let Inner = Tabular::Storage::Open::Access::Read::Fn(&Path)
+				.map_err(|Read_Why| {
 					format!("{Why}; read-only cache open: {Read_Why}")
 				})?;
 
@@ -170,21 +169,27 @@ impl Struct {
 
 	fn Begin_Read(&self) -> Result<redb::ReadTransaction, String> {
 		match &self.Inner {
-			Inner::Write(Database) => Database
-				.begin_read()
-				.map_err(|Why| format!("cache begin read: {Why}")),
+			Inner::Write(Database) => {
+				Database
+					.begin_read()
+					.map_err(|Why| format!("cache begin read: {Why}"))
+			},
 
-			Inner::Read(Database) => Database
-				.begin_read()
-				.map_err(|Why| format!("cache begin read: {Why}")),
+			Inner::Read(Database) => {
+				Database
+					.begin_read()
+					.map_err(|Why| format!("cache begin read: {Why}"))
+			},
 		}
 	}
 
 	fn Begin_Write(&self) -> Result<redb::WriteTransaction, String> {
 		match &self.Inner {
-			Inner::Write(Database) => Database
-				.begin_write()
-				.map_err(|Why| format!("cache begin write: {Why}")),
+			Inner::Write(Database) => {
+				Database
+					.begin_write()
+					.map_err(|Why| format!("cache begin write: {Why}"))
+			},
 
 			Inner::Read(_) => Err(String::from("cache session is read-only")),
 		}
@@ -377,19 +382,18 @@ impl Struct {
 
 			let mut Total:u64 = 0;
 
-			for Each in Table
-				.iter()
-				.map_err(|Why| format!("cache iterate: {Why}"))?
+			for Each in
+				Table.iter().map_err(|Why| format!("cache iterate: {Why}"))?
 			{
-				let (Key, Value) = Each
-					.map_err(|Why| format!("cache iterate row: {Why}"))?;
+				let (Key, Value) =
+					Each.map_err(|Why| format!("cache iterate row: {Why}"))?;
 
 				let Key = Key.value().to_string();
 
 				let Value = Value.value();
 
-				let (Written, Bytes) = super::Record::Unwrap(Value)
-					.unwrap_or((0, Value));
+				let (Written, Bytes) =
+					super::Record::Unwrap(Value).unwrap_or((0, Value));
 
 				let Length = Bytes.len() as u64;
 
@@ -451,9 +455,9 @@ impl Struct {
 				.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
 				.map_err(|Why| format!("cache open table: {Why}"))?;
 
-			let Count = Table
-				.len()
-				.map_err(|Why| format!("cache count: {Why}"))? as usize;
+			let Count =
+				Table.len().map_err(|Why| format!("cache count: {Why}"))?
+					as usize;
 
 			if Count > 0 {
 				Table
@@ -506,16 +510,17 @@ impl Struct {
 		{
 			Ok(Table) => Table,
 
-			Err(redb::TableError::TableDoesNotExist(_)) => return Ok(Vec::new()),
+			Err(redb::TableError::TableDoesNotExist(_)) => {
+				return Ok(Vec::new());
+			},
 
 			Err(Why) => return Err(format!("cache open table: {Why}")),
 		};
 
 		let mut Keys:Vec<String> = Vec::new();
 
-		for Each in Table
-			.iter()
-			.map_err(|Why| format!("cache iterate: {Why}"))?
+		for Each in
+			Table.iter().map_err(|Why| format!("cache iterate: {Why}"))?
 		{
 			let (Key, _) =
 				Each.map_err(|Why| format!("cache iterate row: {Why}"))?;
@@ -537,5 +542,4 @@ use std::{
 };
 
 use redb::{ReadableDatabase, ReadableTable, ReadableTableMetadata};
-
 use Hosted::Time::Clock;

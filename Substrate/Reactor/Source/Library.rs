@@ -30,9 +30,8 @@
 //!   default keeps a fixed delay, and the shared
 //!   `Hosted::Execution::BestEffort::RetryPolicy` (which implements
 //!   `AttemptPolicy` in `Operation`) may opt into deterministic exponential
-//!   backoff computed by `Hosted::Backoff::Exponential::Fn`.
-//!   Poisoned locks in this crate MUST be recovered through
-//!   `Hosted::Poison::Recover::Fn`.
+//!   backoff computed by `Hosted::Backoff::Exponential::Fn`. Poisoned locks in
+//!   this crate MUST be recovered through `Hosted::Poison::Recover::Fn`.
 //! - `Job::start` MUST own one keyed single-flight job broker: coalesce
 //!   duplicate requests onto a live flight and reply to every waiter, bound
 //!   admissions by a permit pool (refusing overload without running the job),

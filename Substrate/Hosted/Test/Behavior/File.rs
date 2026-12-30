@@ -11,9 +11,9 @@
 //!   create missing parents, replace an existing target, leave no temporary
 //!   sibling behind and report a blocked parent as an error naming the path.
 //! - `WriteChanged_Preserves_Identical_And_Replaces_Changed`:
-//!   `File::WriteChanged::Fn` MUST create missing parents, replace a
-//!   differing target atomically, report `false` and leave an identical target
-//!   untouched (mtime preserved), and leave no temporary sibling behind.
+//!   `File::WriteChanged::Fn` MUST create missing parents, replace a differing
+//!   target atomically, report `false` and leave an identical target untouched
+//!   (mtime preserved), and leave no temporary sibling behind.
 //! - `Clear_Removes_And_Recreates`: `File::Clear::Fn` MUST remove a stale tree,
 //!   recreate the directory empty and treat a missing directory as clear.
 //! - `Workspace_Root_Finds_Workspace_Ancestor`: `File::Workspace_Root::Fn` MUST

@@ -62,9 +62,7 @@ pub(super) fn Fn(
 	Ok(super::Stamp::Fn(At, Formed.into_owned(), Producer, Language.is_some()))
 }
 
-use std::borrow::Cow;
-
-use std::path::Path;
+use std::{borrow::Cow, path::Path};
 
 use crate::{
 	Contract::{Options, Result},

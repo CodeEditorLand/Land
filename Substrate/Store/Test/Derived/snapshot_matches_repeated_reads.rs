@@ -140,8 +140,7 @@ fn Fn() {
 		Kind::Enum::MainThreadProtocol,
 		Kind::Enum::CrossLanguage,
 	] {
-		let From_Snapshot =
-			Snapshot.Read(Kind).expect("snapshot reads kind");
+		let From_Snapshot = Snapshot.Read(Kind).expect("snapshot reads kind");
 
 		let Repeated =
 			LibraryStore::Derived::Read::Fn(&Store, Kind).expect("reads kind");
@@ -159,7 +158,9 @@ fn Fn() {
 		vec!["a.method", "z.method"]
 	);
 
-	assert!(Snapshot.Read(Kind::Enum::CrossLanguage).expect("empty").is_empty());
+	assert!(
+		Snapshot.Read(Kind::Enum::CrossLanguage).expect("empty").is_empty()
+	);
 
 	assert_eq!(
 		Snapshot.Read(Kind::Enum::StateAuthority).expect("reads state"),
@@ -176,11 +177,9 @@ fn Fn() {
 	// Negative control: a digest mismatch is refused by both entry points with
 	// the identical error, and another kind stays readable through the same
 	// snapshot.
-	let Original = Metadata_Value(
-		&Store,
-		"Metadata/derived/MainThreadProtocol",
-	)
-	.expect("metadata row");
+	let Original =
+		Metadata_Value(&Store, "Metadata/derived/MainThreadProtocol")
+			.expect("metadata row");
 
 	let mut Bad_Digest:serde_json::Value =
 		serde_json::from_slice(&Original).expect("decodes");
@@ -233,10 +232,7 @@ fn Fn() {
 
 	assert_eq!(Multi_Error, Single_Error);
 
-	assert!(
-		Multi_Error.contains("metadata"),
-		"problem was: {Multi_Error}"
-	);
+	assert!(Multi_Error.contains("metadata"), "problem was: {Multi_Error}");
 
 	drop(Snapshot);
 
@@ -244,5 +240,4 @@ fn Fn() {
 }
 
 use redb::{ReadableDatabase, ReadableTable};
-
 use LibraryStore::Derived::{Column, Kind, Publish, Row, Value};

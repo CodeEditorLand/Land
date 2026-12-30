@@ -57,25 +57,25 @@ Element write?".
 
 ## Per-Element Ownership Matrix 🗺️
 
-| Element                   | Owns paths?            | Writes to disk?      | Primary destinations                                                                                                                  |
-| ------------------------- | ---------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| [`Mountain`][Mountain] ⛰️ | yes (most)             | yes                  | `~/.fiddee/*`, `<app_data_dir>/<bundle>/*`, `<temp_dir>/land-*`, OS keyring                                                           |
-| [`Cocoon`][Cocoon] 🦋     | no persistent roots    | fallback temp only   | `<temp_dir>/land-exthost-storage`, `<temp_dir>/land-exthost-logs`, extension-host socket                                              |
-| [`Sky`][Sky] 🌌           | no, writes via webview | no (filesystem)      | `WKWebView` localStorage / IndexedDB, managed by OS at `<webview-storage>/<bundle>/`                                                  |
-| [`Wind`][Wind] 🍃         | build-time only        | no (runtime)         | `Target/` output; no runtime writes                                                                                                   |
-| [`Air`][Air] 🪁           | yes, separate root     | yes                  | `<config_dir>/Air/*`, `<config_dir>/FIDDEE/*`, `<data_local_dir>/FIDDEE/*`, cache / staging / backups                                 |
-| [`SideCar`][SideCar] 🚃   | build-time only        | yes, vendoring       | `Element/SideCar/Cache.json`, `Element/SideCar/Temporary/`, `Element/SideCar/<triple>/NODE/<version>/`, `.gitattributes`              |
-| [`Grove`][Grove] 🌳       | minimal                | yes, configs         | `ConfigurationService` writes a caller-supplied path; IPCTransport socket under `temp_dir`                                            |
-| [`Maintain`][Maintain] 💪🏻 | build-time only        | no (runtime)         | `Target/` output, guarded manifest edits, generated source trees                                                                      |
-| [`Exchange`][Exchange] 🔁 | no                     | yes (`Publish` only) | `<Root>/Target/Knowledge.redb` (or `--Store`); writes the `Store::Interface::Export` family                                           |
-| [`Water`][Water] 💧       | excluded research archive | no                   | None; research archive excluded from the workspace (Maintain owns the generated surface and protocol trees)                          |
-| [`Cache`][Cache] 📦       | no                     | no                   | In-memory asset map; no filesystem writes                                                                                             |
-| [`Common`][Common] 🧑🏻‍🏭     | no                     | no                   | Abstract crate; no filesystem writes                                                                                                  |
-| [`Echo`][Echo] 📣         | no                     | no                   | Scheduler; no filesystem writes                                                                                                       |
-| [`Mist`][Mist] 🌫️         | no                     | no                   | DNS / WebSocket; no filesystem writes                                                                                                 |
-| [`Rest`][Rest] ⛱️         | no (runtime)           | build-time only      | Compiled VS Code tree and `extensions.manifest.json` under `Target/`                                                                  |
-| [`Vine`][Vine] 🌿         | no                     | no                   | Proto and gRPC transport; no runtime filesystem writes                                                                                |
-| [`Worker`][Worker] 🍩     | no                     | no                   | Service Worker; no filesystem writes                                                                                                  |
+| Element                   | Owns paths?               | Writes to disk?      | Primary destinations                                                                                                     |
+| ------------------------- | ------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| [`Mountain`][Mountain] ⛰️ | yes (most)                | yes                  | `~/.fiddee/*`, `<app_data_dir>/<bundle>/*`, `<temp_dir>/land-*`, OS keyring                                              |
+| [`Cocoon`][Cocoon] 🦋     | no persistent roots       | fallback temp only   | `<temp_dir>/land-exthost-storage`, `<temp_dir>/land-exthost-logs`, extension-host socket                                 |
+| [`Sky`][Sky] 🌌           | no, writes via webview    | no (filesystem)      | `WKWebView` localStorage / IndexedDB, managed by OS at `<webview-storage>/<bundle>/`                                     |
+| [`Wind`][Wind] 🍃         | build-time only           | no (runtime)         | `Target/` output; no runtime writes                                                                                      |
+| [`Air`][Air] 🪁           | yes, separate root        | yes                  | `<config_dir>/Air/*`, `<config_dir>/FIDDEE/*`, `<data_local_dir>/FIDDEE/*`, cache / staging / backups                    |
+| [`SideCar`][SideCar] 🚃   | build-time only           | yes, vendoring       | `Element/SideCar/Cache.json`, `Element/SideCar/Temporary/`, `Element/SideCar/<triple>/NODE/<version>/`, `.gitattributes` |
+| [`Grove`][Grove] 🌳       | minimal                   | yes, configs         | `ConfigurationService` writes a caller-supplied path; IPCTransport socket under `temp_dir`                               |
+| [`Maintain`][Maintain] 💪🏻 | build-time only           | no (runtime)         | `Target/` output, guarded manifest edits, generated source trees                                                         |
+| [`Exchange`][Exchange] 🔁 | no                        | yes (`Publish` only) | `<Root>/Target/Knowledge.redb` (or `--Store`); writes the `Store::Interface::Export` family                              |
+| [`Water`][Water] 💧       | excluded research archive | no                   | None; research archive excluded from the workspace (Maintain owns the generated surface and protocol trees)              |
+| [`Cache`][Cache] 📦       | no                        | no                   | In-memory asset map; no filesystem writes                                                                                |
+| [`Common`][Common] 🧑🏻‍🏭     | no                        | no                   | Abstract crate; no filesystem writes                                                                                     |
+| [`Echo`][Echo] 📣         | no                        | no                   | Scheduler; no filesystem writes                                                                                          |
+| [`Mist`][Mist] 🌫️         | no                        | no                   | DNS / WebSocket; no filesystem writes                                                                                    |
+| [`Rest`][Rest] ⛱️         | no (runtime)              | build-time only      | Compiled VS Code tree and `extensions.manifest.json` under `Target/`                                                     |
+| [`Vine`][Vine] 🌿         | no                        | no                   | Proto and gRPC transport; no runtime filesystem writes                                                                   |
+| [`Worker`][Worker] 🍩     | no                        | no                   | Service Worker; no filesystem writes                                                                                     |
 
 ```mermaid
 graph TB
@@ -114,9 +114,9 @@ The largest write-site domain. This `Rust` backend owns:
 | `Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile.rs`                                                                                                                                 | `<app-support>/<bundle>/logs/<stamp>/Mountain.dev.log` on macOS, or `<temp_dir>/land-editor-logs/<stamp>/Mountain.dev.log`                                   | Every dev-log emission when `Record=1` or debug trace is active |
 | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/RecentlyOpened/Mutate.rs` and `.../ApplicationState/State/WorkspaceState/WorkSpaceDelta/PersistRecentlyOpened.rs` | `~/.fiddee/workspaces/RecentlyOpened.json`                                                                                                                   | Workspace folder add or workspace delta                         |
 | `Element/Mountain/Configuration/Source/ApplicationState/Internal/Persistence/MementoStore.rs`                                                                                                          | Global and workspace memento JSON                                                                                                                            | Memento update via `storage:set` IPC                            |
-| `Substrate/Hosted/Source/Persistence/Store.rs` | `<memento>.json.corrupted.<millis>` timestamped corruption snapshot | Parse or validation failure on load |
+| `Substrate/Hosted/Source/Persistence/Store.rs`                                                                                                                                                         | `<memento>.json.corrupted.<millis>` timestamped corruption snapshot                                                                                          | Parse or validation failure on load                             |
 | `Element/Mountain/Configuration/Source/RunTime/Shutdown/SaveApplicationState.rs`                                                                                                                       | Final global memento JSON flush                                                                                                                              | App shutdown                                                    |
-| `Element/Mountain/Configuration/Source/ApplicationState/Internal/PathResolution.rs` and `.../Environment/Transport/StorageProvider/Events/UpdateStorageValueInternal.rs`                                        | `<app_data_dir>/<bundle>/User/globalStorage.json` and `<app_data_dir>/<bundle>/User/workspaceStorage/<id>/storage.json`                                      | Storage-provider write                                          |
+| `Element/Mountain/Configuration/Source/ApplicationState/Internal/PathResolution.rs` and `.../Environment/Transport/StorageProvider/Events/UpdateStorageValueInternal.rs`                               | `<app_data_dir>/<bundle>/User/globalStorage.json` and `<app_data_dir>/<bundle>/User/workspaceStorage/<id>/storage.json`                                      | Storage-provider write                                          |
 | `Element/Mountain/Configuration/Source/Environment/Workspace/ConfigurationProvider/UpdateValue/UpdateConfigurationValue.rs`                                                                            | User `settings.json` and workspace or folder `.vscode/settings.json`                                                                                         | User settings write                                             |
 | `Element/Mountain/Configuration/Source/Environment/Language/KeybindingProvider/Storage/SaveDynamicKeybindings.rs`                                                                                      | `dynamic-keybindings.json` beside user `keybindings.json` in the app config dir                                                                              | Dynamic keybinding update                                       |
 | `Element/Mountain/Configuration/Source/Environment/Runtime/Terminal/Computation/Compute.rs`                                                                                                            | `<temp_dir>/land-zsh-integration-<pid>/.zshrc`                                                                                                               | Integrated-terminal zsh launch                                  |
@@ -299,10 +299,11 @@ verb is the one write site:
 
 Retired `VS Code` parity research archive, excluded from the root `Cargo`
 workspace. It has no runtime filesystem writes and no generation ownership;
-[`Maintain`][Maintain] 💪🏻's `Codegen Protocol`/`Surface`/`LanguageFeatureSurface`
-generators emit [`Mountain`][Mountain] ⛰️'s
-`Configuration/Generated/Surface/` and `Configuration/Override/Surface/` tables
-and [`Vine`][Vine] 🌿's `Configuration/Generated/` tree.
+[`Maintain`][Maintain] 💪🏻's
+`Codegen Protocol`/`Surface`/`LanguageFeatureSurface` generators emit
+[`Mountain`][Mountain] ⛰️'s `Configuration/Generated/Surface/` and
+`Configuration/Override/Surface/` tables and [`Vine`][Vine] 🌿's
+`Configuration/Generated/` tree.
 
 ---
 

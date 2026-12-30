@@ -80,12 +80,11 @@ fn Fn() {
 	for Each in &Rows {
 		let Key = Each.Key();
 
-		let Found =
-			LibraryStore::Foundation::Family::Read_Row::Fn::<
-				LibraryStore::Interface::Host::Declaration::Entry::Type,
-			>(&At, Table, &Key)
-			.expect("read one row")
-			.expect("row exists");
+		let Found = LibraryStore::Foundation::Family::Read_Row::Fn::<
+			LibraryStore::Interface::Host::Declaration::Entry::Type,
+		>(&At, Table, &Key)
+		.expect("read one row")
+		.expect("row exists");
 
 		assert_eq!(&Found, Each, "one key reads the same typed row");
 	}

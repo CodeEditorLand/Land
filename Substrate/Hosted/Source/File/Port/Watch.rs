@@ -6,11 +6,11 @@
 //!   `Hosted::Watch::Session` scoped to `Root`, with optional recursive
 //!   containment and an optional `/`-separated glob pattern matched through
 //!   `Hosted::Glob::Match_Segments`.
-//! - `Notify(Path, Kind)` drops paths outside the root, paths deeper than
-//!   one segment for a non-recursive scope, and paths outside the pattern, then
+//! - `Notify(Path, Kind)` drops paths outside the root, paths deeper than one
+//!   segment for a non-recursive scope, and paths outside the pattern, then
 //!   submits the remaining `Hosted::Watch::Event` to the shared session.
-//! - `Drain(Generation)`, `Flush()` and `Dispose()` expose the shared
-//!   session's generation-checked delivery, ordered drain and permanent close.
+//! - `Drain(Generation)`, `Flush()` and `Dispose()` expose the shared session's
+//!   generation-checked delivery, ordered drain and permanent close.
 //! - `Arm_After()` exposes the session's earliest remaining delay and
 //!   generation for the caller's timer.
 //! - `MUST` reuse `Hosted::Watch::Session` rather than a second debounce or
@@ -129,9 +129,7 @@ impl Struct {
 	pub fn Filtered(&self) -> u64 { self.Session.Filtered() }
 }
 
-use std::{
-	path::{Path, PathBuf},
-};
+use std::path::{Path, PathBuf};
 
 use crate::{
 	Debounce::{Arm, Dispose_Outcome, Options},

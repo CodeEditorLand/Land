@@ -29,10 +29,7 @@ pub fn Parse(Key:&str, Bytes:&[u8]) -> Result<Published, String> {
 	let Element = Field("Element");
 
 	if Element.is_empty() {
-		return Err(format!(
-			"artefact `{}` does not name its element",
-			Key
-		));
+		return Err(format!("artefact `{}` does not name its element", Key));
 	}
 
 	Ok(Published {
@@ -55,8 +52,7 @@ pub fn Parse(Key:&str, Bytes:&[u8]) -> Result<Published, String> {
 pub fn Parse_Rows(
 	Row:Vec<(String, Vec<u8>)>,
 ) -> Result<Vec<Published>, String> {
-	let mut Out:Vec<Published> =
-		Tabular::Storage::Row::Parse::Fn(Row, Parse)?;
+	let mut Out:Vec<Published> = Tabular::Storage::Row::Parse::Fn(Row, Parse)?;
 
 	Out.sort_by(|A, B| (&A.Element, &A.Kind).cmp(&(&B.Element, &B.Kind)));
 
@@ -85,15 +81,15 @@ pub fn One(
 
 	Kind:&str,
 ) -> Result<Option<Published>, String> {
-	let Opened = match Read.open_table(Table::Structure::Record::Artefact::Const)
-	{
-		Ok(Opened) => Opened,
+	let Opened =
+		match Read.open_table(Table::Structure::Record::Artefact::Const) {
+			Ok(Opened) => Opened,
 
-		// Nothing has written this table yet, so it holds nothing.
-		Err(redb::TableError::TableDoesNotExist(_)) => return Ok(None),
+			// Nothing has written this table yet, so it holds nothing.
+			Err(redb::TableError::TableDoesNotExist(_)) => return Ok(None),
 
-		Err(Problem) => return Err(format!("{Problem}")),
-	};
+			Err(Problem) => return Err(format!("{Problem}")),
+		};
 
 	let Key = crate::Runtime::Publish::Key::Fn(Element, Kind);
 

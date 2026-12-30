@@ -2,32 +2,31 @@
 //!
 //! ## Contract
 //!
-//! - `Workload`: closed set of bounded build/compile fan-out classes
-//!   (`Cargo`, `Compiler`, `Maintain`, `Derivation`, `Asset`).
-//!   `Workload::Per_Worker_Bytes` is the declared portable working-set
-//!   estimate for one concurrent worker of that class; the deferred
-//!   verification phase recalibrates it from `Hosted::Stage` peak-memory
-//!   measurements.
+//! - `Workload`: closed set of bounded build/compile fan-out classes (`Cargo`,
+//!   `Compiler`, `Maintain`, `Derivation`, `Asset`).
+//!   `Workload::Per_Worker_Bytes` is the declared portable working-set estimate
+//!   for one concurrent worker of that class; the deferred verification phase
+//!   recalibrates it from `Hosted::Stage` peak-memory measurements.
 //! - `Resources { Parallelism, Available_Memory_Bytes }` is the host resource
 //!   snapshot a pool may draw on. `Resources::Read()` reads available
 //!   parallelism through `Execution::Environment::Available_Parallelism` and
 //!   available physical memory through `Platform::Memory::Available_Bytes`.
 //! - `Resolve_Measured(Per_Worker_Bytes, Resources, Override) -> usize`: the
-//!   one sizing rule. The adaptive default is
-//!   `min(Parallelism, floor(Usable_Memory / Per_Worker_Bytes))`, where
-//!   `Usable_Memory = Available_Memory_Bytes * 3 / 4` leaves one quarter of
-//!   the snapshot as headroom; when memory is unknown the default is
-//!   `Parallelism`. The result is always at least one and never exceeds
-//!   `Parallelism` clamped to `1..=MAX_WORKER_THREADS`: an adaptive pool
-//!   never oversubscribes CPU or memory.
+//!   one sizing rule. The adaptive default is `min(Parallelism,
+//!   floor(Usable_Memory / Per_Worker_Bytes))`, where `Usable_Memory =
+//!   Available_Memory_Bytes * 3 / 4` leaves one quarter of the snapshot as
+//!   headroom; when memory is unknown the default is `Parallelism`. The result
+//!   is always at least one and never exceeds `Parallelism` clamped to
+//!   `1..=MAX_WORKER_THREADS`: an adaptive pool never oversubscribes CPU or
+//!   memory.
 //! - `Resolve(Workload, Resources, Override)` applies `Resolve_Measured` with
 //!   the workload's declared per-worker estimate.
-//! - `Resolve_Raw` and `Resolve_Environment` parse raw override text or take
-//!   a parsed override and read `Resources::Read()`.
+//! - `Resolve_Raw` and `Resolve_Environment` parse raw override text or take a
+//!   parsed override and read `Resources::Read()`.
 //! - Explicit override: a positive value is clamped to `1..=Parallelism`; it
 //!   may exceed the memory-derived default because it is the operator's
-//!   explicit choice, but it never exceeds CPU parallelism. Unset, blank,
-//!   zero, negative or unparsable text falls back to the adaptive default.
+//!   explicit choice, but it never exceeds CPU parallelism. Unset, blank, zero,
+//!   negative or unparsable text falls back to the adaptive default.
 //! - `Cargo_Jobs()` / `Cargo_Jobs_From(Override)` resolve the Cargo workload
 //!   with the external `CARGO_BUILD_JOBS` override (or a caller's resolved
 //!   profile value) so build owners pass one bounded job count to their single
@@ -42,10 +41,10 @@
 //!
 //! ## Limits
 //!
-//! - The memory snapshot is host-wide and advisory; it is not a reservation
-//!   and does not see other concurrent processes beyond the headroom quarter.
-//! - Per-worker estimates are portable policy constants, not live
-//!   measurements; calibration belongs to the deferred verification phase.
+//! - The memory snapshot is host-wide and advisory; it is not a reservation and
+//!   does not see other concurrent processes beyond the headroom quarter.
+//! - Per-worker estimates are portable policy constants, not live measurements;
+//!   calibration belongs to the deferred verification phase.
 //! - No caching: each call reads the current resources and override.
 
 /// Numerator of the usable-memory fraction.
@@ -218,8 +217,10 @@ pub fn Cargo_Jobs_From(Override:Option<&str>) -> usize {
 	let Raw = match Override {
 		Some(Value) => Some(Value.to_string()),
 
-		None => crate::Environment::Typed::ReadCargoBuildJobs()
-			.map(|Each| Each.to_string()),
+		None => {
+			crate::Environment::Typed::ReadCargoBuildJobs()
+				.map(|Each| Each.to_string())
+		},
 	};
 
 	Resolve_Raw(Workload::Cargo, Resources::Read(), Raw.as_deref())
@@ -234,17 +235,12 @@ pub fn Cargo_Jobs() -> usize { Cargo_Jobs_From(None) }
 
 #[cfg(test)]
 mod Test {
-	use super::{
-		Resolve,
-		Resolve_Measured,
-		Resolve_Raw,
-		Resources,
-		Workload,
-	};
+	use super::{Resolve, Resolve_Measured, Resolve_Raw, Resources, Workload};
 
 	#[test]
 	fn Adaptive_Default_Uses_CPU_Parallelism_When_Memory_Is_Unknown() {
-		let Resources = Resources { Parallelism:8, Available_Memory_Bytes:None };
+		let Resources =
+			Resources { Parallelism:8, Available_Memory_Bytes:None };
 
 		assert_eq!(Resolve(Workload::Compiler, Resources, None), 8);
 	}
@@ -263,23 +259,17 @@ mod Test {
 
 	#[test]
 	fn Adaptive_Default_Never_Falls_Below_One_Worker() {
-		let Resources = Resources {
-			Parallelism:16,
-
-			Available_Memory_Bytes:Some(1024),
-		};
+		let Resources =
+			Resources { Parallelism:16, Available_Memory_Bytes:Some(1024) };
 
 		assert_eq!(Resolve(Workload::Cargo, Resources, None), 1);
 
-		assert_eq!(
-			Resolve_Measured(usize::MAX as u64, Resources, None),
-			1
-		);
+		assert_eq!(Resolve_Measured(usize::MAX as u64, Resources, None), 1);
 	}
 
 	#[test]
 	fn Explicit_Override_Is_Clamped_To_Parallelism_And_Can_Exceed_Memory_Default()
-	{
+	 {
 		let Resources = Resources {
 			Parallelism:8,
 
@@ -297,13 +287,18 @@ mod Test {
 
 	#[test]
 	fn Raw_Override_Parses_Positive_Values_And_Ignores_Invalid_Text() {
-		let Resources = Resources { Parallelism:6, Available_Memory_Bytes:None };
+		let Resources =
+			Resources { Parallelism:6, Available_Memory_Bytes:None };
 
 		assert_eq!(Resolve_Raw(Workload::Compiler, Resources, Some(" 4 ")), 4);
 
-		assert_eq!(Resolve_Raw(Workload::Compiler, Resources, Some("999999")), 6);
+		assert_eq!(
+			Resolve_Raw(Workload::Compiler, Resources, Some("999999")),
+			6
+		);
 
-		for Raw in [None, Some(""), Some("   "), Some("0"), Some("-3"), Some("x")]
+		for Raw in
+			[None, Some(""), Some("   "), Some("0"), Some("-3"), Some("x")]
 		{
 			assert_eq!(Resolve_Raw(Workload::Compiler, Resources, Raw), 6);
 		}
@@ -311,15 +306,13 @@ mod Test {
 
 	#[test]
 	fn Parallelism_Zero_And_Huge_Values_Clamp_To_The_Shared_Ceiling() {
-		let None_Memory = Resources { Parallelism:0, Available_Memory_Bytes:None };
+		let None_Memory =
+			Resources { Parallelism:0, Available_Memory_Bytes:None };
 
 		assert_eq!(Resolve(Workload::Compiler, None_Memory, None), 1);
 
-		let Huge = Resources {
-			Parallelism:usize::MAX,
-
-			Available_Memory_Bytes:None,
-		};
+		let Huge =
+			Resources { Parallelism:usize::MAX, Available_Memory_Bytes:None };
 
 		assert_eq!(
 			Resolve(Workload::Compiler, Huge, None),

@@ -3,10 +3,10 @@
 //! ## Contract
 //!
 //! - Declares the leaves: `Read`, `ReadOptional`, `Bytes`, `Write`,
-//!   `WriteChanged`, `WriteChangedBytes`, `WriteAtomic`,
-//!   `WriteAtomicBytes`, `WriteAtomicStream`, `Ensure`, `Clear`, `Copy`,
-//!   `Canonical`, `ResolveMarked` and `Workspace_Root` (`Fn`). `WriteAtomic`
-//!   delegates to `WriteAtomicBytes`, which delegates to `WriteAtomicStream`;
+//!   `WriteChanged`, `WriteChangedBytes`, `WriteAtomic`, `WriteAtomicBytes`,
+//!   `WriteAtomicStream`, `Ensure`, `Clear`, `Copy`, `Canonical`,
+//!   `ResolveMarked` and `Workspace_Root` (`Fn`). `WriteAtomic` delegates to
+//!   `WriteAtomicBytes`, which delegates to `WriteAtomicStream`;
 //!   `WriteAtomicStream` owns the sibling temporary, streaming copy, permission
 //!   preservation and atomic replace. `WriteChanged`/`WriteChangedBytes` write
 //!   atomically only when the bytes differ.

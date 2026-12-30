@@ -1,6 +1,7 @@
 //! # Constructive::Test::CfgGate::Support::DeclarationsPath: The authored capability declarations the Rail paths must match.
 
-pub const Const:&str = "Substrate/Store/Source/Contract/Capability/Defaults_Decl.rs";
+pub const Const:&str =
+	"Substrate/Store/Source/Contract/Capability/Defaults_Decl.rs";
 
 use std::path::{Path, PathBuf};
 

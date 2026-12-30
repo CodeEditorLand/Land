@@ -289,8 +289,8 @@ Element/Maintain/Target/release/Maintain Format --Only Prettier
 
 Before opening a pull request, build `Maintain`, run its validation test
 targets, then run every freshness, provenance, service-graph and Tauri tooling
-gate against the committed tree. There is no validation workflow or CI script
-in the repository; the commands are run directly from the Land root:
+gate against the committed tree. There is no validation workflow or CI script in
+the repository; the commands are run directly from the Land root:
 
 **`Terminal`**
 
@@ -302,9 +302,9 @@ cargo run -q -p Maintain -- Gate
 ```
 
 The remaining freshness and tooling commands (`Facts --Check`,
-`KnowledgeDCE --Check`, `FactKeys --Check`, `ServiceGraph`, `Provenance --Check`,
-`FeatureMatrix --Check`, `ContributionGraph Check`, `Tools TauriSurface Verify`,
-...) and the generator commands are documented in
+`KnowledgeDCE --Check`, `FactKeys --Check`, `ServiceGraph`,
+`Provenance --Check`, `FeatureMatrix --Check`, `ContributionGraph Check`,
+`Tools TauriSurface Verify`, ...) and the generator commands are documented in
 [`Documentation/GitHub/ContinuousIntegration.md`](Documentation/GitHub/ContinuousIntegration.md).
 
 > [!NOTE]
@@ -315,8 +315,8 @@ The remaining freshness and tooling commands (`Facts --Check`,
 
 ### Optional Carnage Acceleration ⚡
 
-Carnage is optional. The root `package.json` Rust scripts keep using `cargo`,
-so contributors and CI need no extra tool. When a `carnage` executable is on
+Carnage is optional. The root `package.json` Rust scripts keep using `cargo`, so
+contributors and CI need no extra tool. When a `carnage` executable is on
 `PATH`, `Maintain Test` runs `carnage test` and `Maintain Test --Check` runs
 `carnage check`; when it is absent they run `cargo test` and `cargo check`.
 

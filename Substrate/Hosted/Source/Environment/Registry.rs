@@ -377,7 +377,9 @@ pub fn Rows() -> &'static [Row] {
 				| Build
 				| []
 				| "Worker cap for the Rest parallel compile and walk fan-out; zero, unset or invalid uses memory-aware adaptive sizing."
-				| ["Element/Rest/Configuration/Source/CLI/Path/Parallel/Workers.rs"]
+				| [
+					"Element/Rest/Configuration/Source/CLI/Path/Parallel/Workers.rs"
+				]
 		),
 		row!(
 			"LandTestJobs"
@@ -399,7 +401,9 @@ pub fn Rows() -> &'static [Row] {
 				| Build
 				| []
 				| "Worker cap for the Maintain asset materialization copy lane; zero, unset or invalid uses memory-aware adaptive sizing."
-				| ["Element/Maintain/Configuration/Source/Build/Transaction/Mountain/Tauri/Asset_Proactor.rs"]
+				| [
+					"Element/Maintain/Configuration/Source/Build/Transaction/Mountain/Tauri/Asset_Proactor.rs"
+				]
 		),
 		row!(
 			"LAND_REACTOR_LANES_INTERACTIVE_CAPACITY"

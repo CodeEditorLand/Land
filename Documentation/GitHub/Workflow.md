@@ -79,9 +79,9 @@ The system is composed of these primary components:
 - [**`Maintain`**][Maintain] 💪🏻 (Rust CLI):
     - Owns the build, update, and format CLI and generated trees:
       `Codegen Protocol`, `Codegen Surface` and `Codegen LanguageFeatureSurface`
-      emit [`Mountain`][Mountain] ⛰️'s `Configuration/Generated/Surface/` tree and
-      [`Vine`][Vine] 🌿's `Configuration/Generated/` tree; `Codegen Reverse` and
-      `Codegen MainThreadProtocol` emit [`Cocoon`][Cocoon] 🦋's
+      emit [`Mountain`][Mountain] ⛰️'s `Configuration/Generated/Surface/` tree
+      and [`Vine`][Vine] 🌿's `Configuration/Generated/` tree; `Codegen Reverse`
+      and `Codegen MainThreadProtocol` emit [`Cocoon`][Cocoon] 🦋's
       `Source/Protocol/Generated/` tree.
     - Builds with `Maintain Build --Profile <name>` (profiles such as `debug`,
       `debug-electron`, `production`, `release`, and the route profiles) and

@@ -23,8 +23,7 @@ pub fn Fn(Store:&Path) -> Result<usize, String> {
 			continue;
 		}
 
-		Digests
-			.push((Projection.to_string(), Read_Snapshot.Digest(One.Name)?));
+		Digests.push((Projection.to_string(), Read_Snapshot.Digest(One.Name)?));
 	}
 
 	drop(Read_Snapshot);

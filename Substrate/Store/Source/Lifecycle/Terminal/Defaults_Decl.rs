@@ -2,10 +2,10 @@
 //!
 //! Each row names a current exit boundary call site. Rows whose call site
 //! disappeared in the Mountain/SideCar decomposition (`WindowClose`,
-//! `ShutdownDoneExit`, `ServerChildKill`, `SidecarFatal`, `SideCarCLIErrorExit`,
-//! `SidecarServeRunExit`) are retired by removing them here; `Store Checks`
-//! replaces the table from `Defaults()` and `Write_Rows` drops keys this list
-//! no longer owns.
+//! `ShutdownDoneExit`, `ServerChildKill`, `SidecarFatal`,
+//! `SideCarCLIErrorExit`, `SidecarServeRunExit`) are retired by removing them
+//! here; `Store Checks` replaces the table from `Defaults()` and `Write_Rows`
+//! drops keys this list no longer owns.
 
 /// The terminal states the system declares today.
 pub(super) fn Fn() -> Vec<Type> {

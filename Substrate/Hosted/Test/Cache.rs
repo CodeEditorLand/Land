@@ -251,11 +251,8 @@ fn Collect_Sources_Skips_Tests_And_Refuses_An_Absent_Directory() {
 	fs::write(Root.join("Source/Nested/Two.rs"), "pub fn Two() {}\n")
 		.expect("write source");
 
-	fs::write(
-		Root.join("Source/Test/Ignored.rs"),
-		"pub fn Ignored() {}\n",
-	)
-	.expect("write test source");
+	fs::write(Root.join("Source/Test/Ignored.rs"), "pub fn Ignored() {}\n")
+		.expect("write test source");
 
 	let mut Files:Vec<String> = Vec::new();
 
@@ -266,10 +263,7 @@ fn Collect_Sources_Skips_Tests_And_Refuses_An_Absent_Directory() {
 
 	assert_eq!(
 		Files,
-		vec![
-			"Source/Nested/Two.rs".to_string(),
-			"Source/One.rs".to_string(),
-		]
+		vec!["Source/Nested/Two.rs".to_string(), "Source/One.rs".to_string(),]
 	);
 
 	let mut Missing:Vec<String> = Vec::new();
@@ -318,7 +312,8 @@ fn Interrupted_Write_Keeps_Old_Entry_And_Corrupt_Target_Never_Hits() {
 
 	// An interrupted overwrite that left truncated bytes at the target is
 	// corrupt, never a hit.
-	fs::write(&Path, b"{\"Schema\":\"land.cache-entry/1\"").expect("truncate entry");
+	fs::write(&Path, b"{\"Schema\":\"land.cache-entry/1\"")
+		.expect("truncate entry");
 
 	assert_eq!(Manager.Read::<Sample>(&Key), Read::Corrupt);
 

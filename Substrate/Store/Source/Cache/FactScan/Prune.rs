@@ -9,8 +9,8 @@
 //!   removed.
 //! - `MUST` return `Ok(0)` and create nothing when the cache database is
 //!   absent.
-//! - `MUST` commit any buffered session records first, then run the removal
-//!   in one redb write transaction on the shared single-writer handle; a
+//! - `MUST` commit any buffered session records first, then run the removal in
+//!   one redb write transaction on the shared single-writer handle; a
 //!   concurrent writer is waited for through the shared
 //!   `Tabular::Storage::Open` bounded lock retry.
 //!

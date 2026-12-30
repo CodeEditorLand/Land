@@ -12,16 +12,16 @@
 //!   own-process values observed across it.
 //! - `Measure_Child(Run) -> (T, Measured)`: runs `Run` returning the stage
 //!   value plus caller-measured child `Usage` (from
-//!   `Hosted::Platform::Process::Usage::{Wait_Child, Read_Children, Read_Job}`),
-//!   adds the child CPU to the own-process CPU delta and reports the child peak
-//!   working set when present (falling back to the own-process peak). This is
-//!   how bounded Cargo child stages attribute child resources without a second
-//!   telemetry schema.
+//!   `Hosted::Platform::Process::Usage::{Wait_Child, Read_Children,
+//!   Read_Job}`), adds the child CPU to the own-process CPU delta and reports
+//!   the child peak working set when present (falling back to the own-process
+//!   peak). This is how bounded Cargo child stages attribute child resources
+//!   without a second telemetry schema.
 //! - `Record` is the typed stage telemetry row: stage and owner identity, wall
-//!   and CPU milliseconds, peak memory bytes, optional input and output
-//!   SHA-256 digests, cache outcome, why-rebuilt reason, changed and success
-//!   flags. `Detail` carries the caller-supplied outcome fields and
-//!   `Record::From` joins it with `Measured`.
+//!   and CPU milliseconds, peak memory bytes, optional input and output SHA-256
+//!   digests, cache outcome, why-rebuilt reason, changed and success flags.
+//!   `Detail` carries the caller-supplied outcome fields and `Record::From`
+//!   joins it with `Measured`.
 //! - `Digest_Rows`, `Digest_Text`, `Digest_Parts`, `Digest_Bytes`: SHA-256 over
 //!   canonical stage input/output material through `Hosted::Digest::Bytes`.
 //!   `Digest_Rows` hashes `Hosted::Certificate::DigestRow` rows in sorted order
@@ -107,8 +107,7 @@ impl Cache_Status {
 impl serde::Serialize for Cache_Status {
 	fn serialize<S>(&self, Serializer:S) -> Result<S::Ok, S::Error>
 	where
-		S:serde::Serializer,
-	{
+		S: serde::Serializer, {
 		Serializer.serialize_str(self.As_Str())
 	}
 }
@@ -116,8 +115,7 @@ impl serde::Serialize for Cache_Status {
 impl<'de> serde::Deserialize<'de> for Cache_Status {
 	fn deserialize<D>(Deserializer:D) -> Result<Self, D::Error>
 	where
-		D:serde::Deserializer<'de>,
-	{
+		D: serde::Deserializer<'de>, {
 		let Text = String::deserialize(Deserializer)?;
 
 		match Text.as_str() {
@@ -131,7 +129,12 @@ impl<'de> serde::Deserialize<'de> for Cache_Status {
 
 			"uncached" => Ok(Cache_Status::Uncached),
 
-			Other => Err(serde::de::Error::unknown_variant(Other, &["hit", "repair", "miss", "skip", "uncached"])),
+			Other => {
+				Err(serde::de::Error::unknown_variant(
+					Other,
+					&["hit", "repair", "miss", "skip", "uncached"],
+				))
+			},
 		}
 	}
 }
@@ -212,8 +215,7 @@ impl Why_Rebuilt {
 impl serde::Serialize for Why_Rebuilt {
 	fn serialize<S>(&self, Serializer:S) -> Result<S::Ok, S::Error>
 	where
-		S:serde::Serializer,
-	{
+		S: serde::Serializer, {
 		Serializer.serialize_str(self.As_Str())
 	}
 }
@@ -221,8 +223,7 @@ impl serde::Serialize for Why_Rebuilt {
 impl<'de> serde::Deserialize<'de> for Why_Rebuilt {
 	fn deserialize<D>(Deserializer:D) -> Result<Self, D::Error>
 	where
-		D:serde::Deserializer<'de>,
-	{
+		D: serde::Deserializer<'de>, {
 		let Text = String::deserialize(Deserializer)?;
 
 		match Text.as_str() {
@@ -250,23 +251,25 @@ impl<'de> serde::Deserialize<'de> for Why_Rebuilt {
 
 			"unknown" => Ok(Why_Rebuilt::Unknown),
 
-			Other => Err(serde::de::Error::unknown_variant(
-				Other,
-				&[
-					"cold",
-					"input-changed",
-					"output-missing",
-					"output-changed",
-					"generator-changed",
-					"configuration-changed",
-					"cache-disabled",
-					"uncacheable",
-					"lock-busy",
-					"always-run",
-					"current",
-					"unknown",
-				],
-			)),
+			Other => {
+				Err(serde::de::Error::unknown_variant(
+					Other,
+					&[
+						"cold",
+						"input-changed",
+						"output-missing",
+						"output-changed",
+						"generator-changed",
+						"configuration-changed",
+						"cache-disabled",
+						"uncacheable",
+						"lock-busy",
+						"always-run",
+						"current",
+						"unknown",
+					],
+				))
+			},
 		}
 	}
 }
@@ -359,7 +362,8 @@ pub struct Measured {
 	pub Wall_Millis:u64,
 
 	/// Stage CPU time spent in the stage body in whole milliseconds (own
-	/// process, plus attributed child CPU for `Measure_Child`), when available.
+	/// process, plus attributed child CPU for `Measure_Child`), when
+	/// available.
 	pub CPU_Millis:Option<u64>,
 
 	/// Peak working set observed for the stage, in bytes, when available
@@ -383,7 +387,8 @@ pub struct Record {
 	pub Wall_Millis:u64,
 
 	/// Stage CPU time spent in the stage body in whole milliseconds (own
-	/// process, plus attributed child CPU for `Measure_Child`), when available.
+	/// process, plus attributed child CPU for `Measure_Child`), when
+	/// available.
 	pub CPU_Millis:Option<u64>,
 
 	/// Peak working set observed for the stage, in bytes, when available
@@ -464,7 +469,8 @@ pub fn Measure<T>(Run:impl FnOnce() -> T) -> (T, Measured) {
 
 	let End_Millis = Clock.Wall_Millis();
 
-	let Wall_Millis = Clock.Uptime().saturating_sub(Start_Uptime).as_millis() as u64;
+	let Wall_Millis =
+		Clock.Uptime().saturating_sub(Start_Uptime).as_millis() as u64;
 
 	let CPU_Millis = match (Before.0, After.0) {
 		(Some(First), Some(Last)) => Some(Last.saturating_sub(First)),
@@ -507,7 +513,8 @@ pub async fn Measure_Async<T>(
 
 	let End_Millis = Clock.Wall_Millis();
 
-	let Wall_Millis = Clock.Uptime().saturating_sub(Start_Uptime).as_millis() as u64;
+	let Wall_Millis =
+		Clock.Uptime().saturating_sub(Start_Uptime).as_millis() as u64;
 
 	let CPU_Millis = match (Before.0, After.0) {
 		(Some(First), Some(Last)) => Some(Last.saturating_sub(First)),
@@ -555,7 +562,8 @@ pub fn Measure_Child<T>(
 
 	let End_Millis = Clock.Wall_Millis();
 
-	let Wall_Millis = Clock.Uptime().saturating_sub(Start_Uptime).as_millis() as u64;
+	let Wall_Millis =
+		Clock.Uptime().saturating_sub(Start_Uptime).as_millis() as u64;
 
 	let Own_CPU = match (Before.0, After.0) {
 		(Some(First), Some(Last)) => Some(Last.saturating_sub(First)),
@@ -627,9 +635,13 @@ pub fn Digest_Rows(Rows:&[crate::Certificate::DigestRow]) -> String {
 	let mut Sorted:Vec<&crate::Certificate::DigestRow> = Rows.iter().collect();
 
 	Sorted.sort_by(|Left, Right| {
-		(&Left.Path, &Left.Kind, &Left.SHA256, Left.Bytes, &Left.Policy).cmp(
-			&(&Right.Path, &Right.Kind, &Right.SHA256, Right.Bytes, &Right.Policy),
-		)
+		(&Left.Path, &Left.Kind, &Left.SHA256, Left.Bytes, &Left.Policy).cmp(&(
+			&Right.Path,
+			&Right.Kind,
+			&Right.SHA256,
+			Right.Bytes,
+			&Right.Policy,
+		))
 	});
 
 	let mut Material = Vec::new();
@@ -729,13 +741,14 @@ pub fn Emit(Record:Record) -> Record {
 
 	let Sink = Current_Sink();
 
-	let Outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-		match Sink {
-			Some(Function) => Function(&Record),
+	let Outcome =
+		std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+			match Sink {
+				Some(Function) => Function(&Record),
 
-			None => Default_Sink(&Record),
-		}
-	}));
+				None => Default_Sink(&Record),
+			}
+		}));
 
 	let _ = Outcome;
 
@@ -822,8 +835,9 @@ pub fn Parse_Trace(Text:&str) -> Result<Vec<Record>, String> {
 			continue;
 		}
 
-		let Record:Record = serde_json::from_str(Trimmed)
-			.map_err(|Cause| format!("stage trace line {}: {Cause}", Index + 1))?;
+		let Record:Record = serde_json::from_str(Trimmed).map_err(|Cause| {
+			format!("stage trace line {}: {Cause}", Index + 1)
+		})?;
 
 		Out.push(Record);
 	}
@@ -832,7 +846,10 @@ pub fn Parse_Trace(Text:&str) -> Result<Vec<Record>, String> {
 }
 
 /// Write one structured stage trace atomically through the shared file owner.
-pub fn Write_Trace(At:&std::path::Path, Records:&[Record]) -> Result<(), String> {
+pub fn Write_Trace(
+	At:&std::path::Path,
+	Records:&[Record],
+) -> Result<(), String> {
 	crate::File::WriteAtomic::Fn(At, &Render_Trace(Records))
 }
 
@@ -882,6 +899,7 @@ mod Test {
 	fn Measure_Child_Adds_Child_Cpu_And_Prefers_Child_Peak() {
 		let Child = crate::Platform::Process::Usage::Usage {
 			CPU_Millis:Some(7),
+
 			Peak_Memory_Bytes:Some(4096),
 		};
 
@@ -908,9 +926,8 @@ mod Test {
 			"a.txt", "File", b"alpha",
 		);
 
-		let Right = crate::Certificate::DigestRow::From_Bytes(
-			"b.txt", "File", b"beta",
-		);
+		let Right =
+			crate::Certificate::DigestRow::From_Bytes("b.txt", "File", b"beta");
 
 		let First = Digest_Rows(&[Left.clone(), Right.clone()]);
 
@@ -937,18 +954,24 @@ mod Test {
 
 		let Measured = Measured {
 			Start_Millis:10,
+
 			End_Millis:20,
+
 			Wall_Millis:10,
+
 			CPU_Millis:Some(3),
+
 			Peak_Memory_Bytes:Some(1024),
 		};
 
-		let Detail = Detail::New(Cache_Status::Miss, Why_Rebuilt::Input_Changed)
-			.With_Input(Digest_Text("input"))
-			.With_Output(Digest_Text("output"))
-			.With_Changed(true);
+		let Detail =
+			Detail::New(Cache_Status::Miss, Why_Rebuilt::Input_Changed)
+				.With_Input(Digest_Text("input"))
+				.With_Output(Digest_Text("output"))
+				.With_Changed(true);
 
-		let Emitted = Emit(Record::From("Test.Stage", "Test.Owner", Measured, Detail));
+		let Emitted =
+			Emit(Record::From("Test.Stage", "Test.Owner", Measured, Detail));
 
 		assert_eq!(Emitted.Wall_Millis, 10);
 
@@ -999,9 +1022,7 @@ use std::{
 	sync::{Mutex, MutexGuard},
 };
 
-use serde::Serialize;
-
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 #[path = "Stage/Cache.rs"]
 pub mod Cache;

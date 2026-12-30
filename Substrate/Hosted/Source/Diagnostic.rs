@@ -750,17 +750,32 @@ mod Test {
 
 		assert_eq!(Rendered_Constants, Checked_In_Constants);
 
-		assert!(Rendered.contains("export * from \"./DiagnosticRegistry/Constants.js\""));
+		assert!(
+			Rendered.contains(
+				"export * from \"./DiagnosticRegistry/Constants.js\""
+			)
+		);
 
 		assert!(!Rendered.contains("export const DiagnosticEvent = {"));
 
-		assert!(Rendered_Constants.contains("export const DiagnosticEvent = {"));
+		assert!(
+			Rendered_Constants.contains("export const DiagnosticEvent = {")
+		);
 
-		assert!(Rendered_Constants.contains("export const DiagnosticEventSeverity = {"));
+		assert!(
+			Rendered_Constants
+				.contains("export const DiagnosticEventSeverity = {")
+		);
 
-		assert!(Rendered_Constants.contains("export const DiagnosticDefaultTemplate = {"));
+		assert!(
+			Rendered_Constants
+				.contains("export const DiagnosticDefaultTemplate = {")
+		);
 
-		assert!(Rendered_Constants.contains("export function RenderDiagnosticMessage"));
+		assert!(
+			Rendered_Constants
+				.contains("export function RenderDiagnosticMessage")
+		);
 
 		assert_eq!(REGISTRY.len(), Code::All.len());
 

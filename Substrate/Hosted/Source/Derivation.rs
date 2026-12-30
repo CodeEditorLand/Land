@@ -36,9 +36,9 @@
 //!   `Digest_Output::<D>` is their SHA-256 and `Output_Identity_Row::<D>` is
 //!   the virtual `derivation:<Domain>#Output` stage-cache output row. A
 //!   zero-artifact stage records that row so its marker can only hit when the
-//!   freshly derived value matches; `Verify_Stage_Outputs::<D>` checks plain-file
-//!   rows on disk plus the identity row against the fresh output and only
-//!   accepts the identity row while the domain declares no artifacts.
+//!   freshly derived value matches; `Verify_Stage_Outputs::<D>` checks
+//!   plain-file rows on disk plus the identity row against the fresh output and
+//!   only accepts the identity row while the domain declares no artifacts.
 //! - `Context::Derive` is the only nested-derivation entry: it carries the
 //!   ancestor key path for cycle detection. Domains MUST NOT call
 //!   `Machine::Derive` directly from inside `Domain::Derive`.
@@ -505,10 +505,8 @@ pub fn Output_Identity_Domain(At:&str) -> Option<&str> {
 pub fn Output_Identity_Row<D:Domain>(
 	Output:&D::Output,
 ) -> Option<crate::Stage::Cache::Output> {
-	Digest_Output::<D>(Output).map(|Digest| crate::Stage::Cache::Output {
-		At:Output_Identity_At(D::ID),
-
-		Digest,
+	Digest_Output::<D>(Output).map(|Digest| {
+		crate::Stage::Cache::Output { At:Output_Identity_At(D::ID), Digest }
 	})
 }
 
@@ -537,9 +535,8 @@ pub fn Verify_Stage_Outputs<D:Domain>(
 
 	let Identity = Digest_Output::<D>(Output);
 
-	let Has_Identity = Outputs
-		.iter()
-		.any(|Each| Output_Identity_Domain(&Each.At).is_some());
+	let Has_Identity =
+		Outputs.iter().any(|Each| Output_Identity_Domain(&Each.At).is_some());
 
 	if Has_Identity && !D::Artifacts(Input, Output).is_empty() {
 		return crate::Stage::Cache::Output_State::Changed;
@@ -560,8 +557,7 @@ pub fn Verify_Stage_Outputs<D:Domain>(
 					Some(Digest) if *Digest == Each.Digest => {},
 
 					Some(_) => {
-						State =
-							crate::Stage::Cache::Output_State::Changed;
+						State = crate::Stage::Cache::Output_State::Changed;
 					},
 
 					None => {

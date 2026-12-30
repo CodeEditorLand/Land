@@ -34,9 +34,9 @@
 //!   capacity, active, waiting, submitted, completed, panicked, dropped,
 //!   rejected, blocking and direct-spawn counters.
 //! - `Hosted::Execution::BestEffort` is the one copy of the vocabulary, retry
-//!   policy and counters; Reactor imports `RetryPolicy` directly and
-//!   implements its `AttemptPolicy` hook for it instead of keeping a second
-//!   policy or re-export facade.
+//!   policy and counters; Reactor imports `RetryPolicy` directly and implements
+//!   its `AttemptPolicy` hook for it instead of keeping a second policy or
+//!   re-export facade.
 //! - `Tauri_Handle` / `Tauri_Handle_Of` name the only Tokio handle Mountain
 //!   passes to `tauri::async_runtime::set` before Tauri's first async use.
 //!

@@ -6,8 +6,8 @@
 //!   strict `Session`, buffers the record, commits it explicitly and drops the
 //!   session; returns `Ok(true)` when the stored record bytes changed or were
 //!   created, `Ok(false)` when the exact record bytes were already stored.
-//! - `MUST` refuse a record whose `Schema` is not `Hosted::FactScan::Schema`
-//!   or whose `Key` is empty.
+//! - `MUST` refuse a record whose `Schema` is not `Hosted::FactScan::Schema` or
+//!   whose `Key` is empty.
 //!
 //! ## Limits
 //!

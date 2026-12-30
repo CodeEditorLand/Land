@@ -25,9 +25,9 @@
 //! - `Fingerprint_Path_Folds_Raw_Bytes_And_Refuses_Missing_Files`: `Path`
 //!   appends the file's raw bytes as one length-prefixed part and leaves the
 //!   fingerprint empty when the file is missing.
-//! - `Output_Identity_Digests_Encode_Override_And_None`: `Digest_Output`
-//!   hashes the default `Encode` bytes or a domain override, is `None` without
-//!   a verifiable identity, and the virtual row location round-trips.
+//! - `Output_Identity_Digests_Encode_Override_And_None`: `Digest_Output` hashes
+//!   the default `Encode` bytes or a domain override, is `None` without a
+//!   verifiable identity, and the virtual row location round-trips.
 //! - `Verify_Stage_Outputs_Checks_Identity_Row_And_File_Rows_Against_Fresh_Output`:
 //!   identity rows match only the freshly derived output digest, poisoned,
 //!   foreign, unverifiable and empty rows miss, plain-file rows are checked on
@@ -1227,10 +1227,12 @@ impl Domain for ConditionalDomain {
 
 	fn Artifacts(Input:&Self::Input, Output:&Self::Output) -> Vec<Artifact> {
 		match Input.Emit {
-			true => vec![Artifact::New(
-				Input.Root.join("conditional.txt"),
-				Output.clone(),
-			)],
+			true => {
+				vec![Artifact::New(
+					Input.Root.join("conditional.txt"),
+					Output.clone(),
+				)]
+			},
 
 			false => Vec::new(),
 		}
@@ -1299,23 +1301,21 @@ fn Output_Identity_Digests_Encode_Override_And_None() {
 }
 
 #[test]
-fn Verify_Stage_Outputs_Checks_Identity_Row_And_File_Rows_Against_Fresh_Output() {
+fn Verify_Stage_Outputs_Checks_Identity_Row_And_File_Rows_Against_Fresh_Output()
+{
 	let Root = Scratch::Dir::Fn("hosted-derivation", "verify-outputs");
 
 	let Alpha = String::from("alpha");
 
 	let Beta = String::from("beta");
 
-	let Row = Hosted::Derivation::Output_Identity_Row::<ZeroIdentityDomain>(&Alpha)
-		.expect("identity row");
+	let Row =
+		Hosted::Derivation::Output_Identity_Row::<ZeroIdentityDomain>(&Alpha)
+			.expect("identity row");
 
-	let State = |Output:&String,
-	             Outputs:&[Hosted::Stage::Cache::Output]| {
+	let State = |Output:&String, Outputs:&[Hosted::Stage::Cache::Output]| {
 		Hosted::Derivation::Verify_Stage_Outputs::<ZeroIdentityDomain>(
-			&Root,
-			&Alpha,
-			Output,
-			Outputs,
+			&Root, &Alpha, Output, Outputs,
 		)
 	};
 
@@ -1360,7 +1360,12 @@ fn Verify_Stage_Outputs_Checks_Identity_Row_And_File_Rows_Against_Fresh_Output()
 	};
 
 	assert_eq!(
-		Hosted::Derivation::Verify_Stage_Outputs::<OpaqueDomain>(&Root, &7, &7, &[Opaque]),
+		Hosted::Derivation::Verify_Stage_Outputs::<OpaqueDomain>(
+			&Root,
+			&7,
+			&7,
+			&[Opaque]
+		),
 		Hosted::Stage::Cache::Output_State::Missing
 	);
 
@@ -1386,10 +1391,11 @@ fn Verify_Stage_Outputs_Checks_Identity_Row_And_File_Rows_Against_Fresh_Output()
 		Hosted::Stage::Cache::Output_State::Current
 	);
 
-	let Identity = Hosted::Derivation::Output_Identity_Row::<ConditionalDomain>(
-		&String::from("conditional"),
-	)
-	.expect("conditional identity");
+	let Identity =
+		Hosted::Derivation::Output_Identity_Row::<ConditionalDomain>(
+			&String::from("conditional"),
+		)
+		.expect("conditional identity");
 
 	assert_eq!(
 		Hosted::Derivation::Verify_Stage_Outputs::<ConditionalDomain>(
@@ -1417,7 +1423,8 @@ fn Verify_Stage_Outputs_Checks_Identity_Row_And_File_Rows_Against_Fresh_Output()
 }
 
 #[test]
-fn Stage_Cache_Zero_Artifact_Marker_Verifies_Output_Identity_And_Detects_Drift() {
+fn Stage_Cache_Zero_Artifact_Marker_Verifies_Output_Identity_And_Detects_Drift()
+{
 	let Root = Scratch::Dir::Fn("hosted-derivation", "zero-identity-cache");
 
 	let Input = String::from("alpha");
@@ -1426,8 +1433,9 @@ fn Stage_Cache_Zero_Artifact_Marker_Verifies_Output_Identity_And_Detects_Drift()
 
 	let Beta = String::from("value:beta");
 
-	let Row = Hosted::Derivation::Output_Identity_Row::<ZeroIdentityDomain>(&Alpha)
-		.expect("identity row");
+	let Row =
+		Hosted::Derivation::Output_Identity_Row::<ZeroIdentityDomain>(&Alpha)
+			.expect("identity row");
 
 	let Identity = Hosted::Stage::Cache::Identity::New(
 		"test-derivation",
@@ -1474,8 +1482,9 @@ fn Stage_Cache_Zero_Artifact_Marker_Verifies_Output_Identity_And_Detects_Drift()
 	assert_eq!(Drifted.Why(), Hosted::Stage::Why_Rebuilt::Output_Changed);
 
 	// Re-recording the fresh identity heals the marker.
-	let Healed = Hosted::Derivation::Output_Identity_Row::<ZeroIdentityDomain>(&Beta)
-		.expect("healed identity row");
+	let Healed =
+		Hosted::Derivation::Output_Identity_Row::<ZeroIdentityDomain>(&Beta)
+			.expect("healed identity row");
 
 	let Healed_Digest = Hosted::Stage::Cache::Digest_Outputs(&[Healed.clone()]);
 
@@ -1487,14 +1496,18 @@ fn Stage_Cache_Zero_Artifact_Marker_Verifies_Output_Identity_And_Detects_Drift()
 	);
 
 	assert!(Hosted::Stage::Cache::Record(
-		&Manager, &Root, &Identity, &Healed_Marker
+		&Manager,
+		&Root,
+		&Identity,
+		&Healed_Marker
 	));
 
-	let Healed_Probe = Hosted::Stage::Cache::Probe(&Manager, &Identity, |Outputs| {
-		Hosted::Derivation::Verify_Stage_Outputs::<ZeroIdentityDomain>(
-			&Root, &Input, &Beta, Outputs,
-		)
-	});
+	let Healed_Probe =
+		Hosted::Stage::Cache::Probe(&Manager, &Identity, |Outputs| {
+			Hosted::Derivation::Verify_Stage_Outputs::<ZeroIdentityDomain>(
+				&Root, &Input, &Beta, Outputs,
+			)
+		});
 
 	assert!(Healed_Probe.Is_Hit());
 
@@ -1507,7 +1520,8 @@ fn Stage_Cache_Zero_Artifact_Marker_Verifies_Output_Identity_And_Detects_Drift()
 		Digest:Hosted::Digest::Bytes::Fn(b"poisoned"),
 	};
 
-	let Poisoned_Digest = Hosted::Stage::Cache::Digest_Outputs(&[Poisoned.clone()]);
+	let Poisoned_Digest =
+		Hosted::Stage::Cache::Digest_Outputs(&[Poisoned.clone()]);
 
 	let Poisoned_Marker = Hosted::Stage::Cache::Marker::New(
 		ZeroIdentityDomain::ID,
@@ -1523,15 +1537,19 @@ fn Stage_Cache_Zero_Artifact_Marker_Verifies_Output_Identity_And_Detects_Drift()
 		&Poisoned_Marker
 	));
 
-	let Poisoned_Probe = Hosted::Stage::Cache::Probe(&Manager, &Identity, |Outputs| {
-		Hosted::Derivation::Verify_Stage_Outputs::<ZeroIdentityDomain>(
-			&Root, &Input, &Beta, Outputs,
-		)
-	});
+	let Poisoned_Probe =
+		Hosted::Stage::Cache::Probe(&Manager, &Identity, |Outputs| {
+			Hosted::Derivation::Verify_Stage_Outputs::<ZeroIdentityDomain>(
+				&Root, &Input, &Beta, Outputs,
+			)
+		});
 
 	assert!(!Poisoned_Probe.Is_Hit());
 
-	assert_eq!(Poisoned_Probe.Why(), Hosted::Stage::Why_Rebuilt::Output_Changed);
+	assert_eq!(
+		Poisoned_Probe.Why(),
+		Hosted::Stage::Why_Rebuilt::Output_Changed
+	);
 
 	// An empty output list is still refused.
 	let Empty = Hosted::Stage::Cache::Marker::New(

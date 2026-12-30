@@ -4,18 +4,18 @@
 //!
 //! - `Struct`: whether the cache is enabled, its directory (the Store-owned
 //!   redb cache database lives below it), its byte budget (`0` disables
-//!   pruning), the collector version every key carries, the scan thread
-//!   count (`0` = the process-wide rayon pool), and the bounded cache commit
-//!   batch (`Batch_Records` records and `Batch_Bytes` record bytes; `0`
-//!   disables that bound). The batch bounds keep the portable defaults so one
-//!   held scan session commits its buffered records in bounded batches instead
-//!   of one transaction per record.
+//!   pruning), the collector version every key carries, the scan thread count
+//!   (`0` = the process-wide rayon pool), and the bounded cache commit batch
+//!   (`Batch_Records` records and `Batch_Bytes` record bytes; `0` disables that
+//!   bound). The batch bounds keep the portable defaults so one held scan
+//!   session commits its buffered records in bounded batches instead of one
+//!   transaction per record.
 //! - `Resolve::Fn(Fallback_Directory, Version)` reads `LAND_FACT_CACHE` through
 //!   the typed environment accessor (on by default; `0`, `false`, `off`, `no`
 //!   or `disabled` disables), `LAND_FACT_CACHE_DIR`,
 //!   `LAND_FACT_CACHE_MAX_BYTES` and `LAND_FACT_SCAN_THREADS` with safe
-//!   defaults: on, the configured target's `fact-cache` directory, 512 MiB,
-//!   the global rayon pool and the portable commit batch bounds.
+//!   defaults: on, the configured target's `fact-cache` directory, 512 MiB, the
+//!   global rayon pool and the portable commit batch bounds.
 //! - `MUST` keep the cache outside the committed tree: the caller supplies the
 //!   fallback build-output directory and `CARGO_TARGET_DIR/fact-cache` wins
 //!   when that environment variable is set.

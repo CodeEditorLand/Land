@@ -54,9 +54,9 @@
 //! - `Entry::Run::Fn`/`Entry::Run_At::Fn`: read, compose, validate, render,
 //!   diff and type-check one module through `Validate::Gate::Fn`; `Run_At`
 //!   takes the real target path.
-//! - `Entry::Render::Fn`/`Entry::Render_Module::Fn`: the render-only entries for
-//!   a caller whose shared write stage type-checks the final emitted text at
-//!   its real path (no tsrs gate inside the machine).
+//! - `Entry::Render::Fn`/`Entry::Render_Module::Fn`: the render-only entries
+//!   for a caller whose shared write stage type-checks the final emitted text
+//!   at its real path (no tsrs gate inside the machine).
 //! - Refuses a state transition out of order, a missing declaration, a
 //!   declaration without an initialiser and a round-trip mismatch (mechanism:
 //!   `Result`).

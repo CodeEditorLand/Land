@@ -15,11 +15,11 @@ and static asset compilation across the 17 Elements.
 [`Cocoon`][Cocoon] 🦋 is the default single-process `Node.js` host of the
 vanilla VS Code `extensionHostProcess.js`; [`Grove`][Grove] 🌳 is the
 `Rust`/`WASM` extension host; [`Wind`][Wind] 🍃 is the `Electron`→`Tauri`
-compatibility layer; [`Water`][Water] 💧 is a retired
-research archive excluded from the root Cargo workspace; [`Maintain`][Maintain] 💪🏻
-owns generation: `Codegen Protocol`, `Codegen Surface` and
-`Codegen LanguageFeatureSurface` emit `Element/Mountain/Configuration/Generated/Surface/`
-and `Element/Vine/Configuration/Generated/`; `Codegen Reverse` and
+compatibility layer; [`Water`][Water] 💧 is a retired research archive excluded
+from the root Cargo workspace; [`Maintain`][Maintain] 💪🏻 owns generation:
+`Codegen Protocol`, `Codegen Surface` and `Codegen LanguageFeatureSurface` emit
+`Element/Mountain/Configuration/Generated/Surface/` and
+`Element/Vine/Configuration/Generated/`; `Codegen Reverse` and
 `Codegen MainThreadProtocol` emit `Element/Cocoon/Source/Protocol/Generated/`.
 Telemetry is `OTLP`-only and development opt-in. [`Vine`][Vine] 🌿 gRPC is
 loopback + token + optional TLS. Builds are single-Variant:
@@ -500,9 +500,9 @@ members = [
 ]
 ```
 
-The full member list, including every `Substrate/*` crate and [`Maintain`][Maintain] 💪🏻's
-subcrates, is in `Cargo.toml`; `Element/Water` is excluded from the workspace as a
-retired research archive.
+The full member list, including every `Substrate/*` crate and
+[`Maintain`][Maintain] 💪🏻's subcrates, is in `Cargo.toml`; `Element/Water` is
+excluded from the workspace as a retired research archive.
 
 ### Build Script Responsibilities 📊
 
@@ -527,8 +527,8 @@ then `tauri_build::build()` unless this is a doc build or a Tauri dev run. It:
 [`Vine`][Vine] 🌿's build script (`Element/Vine/Configuration/Build.rs`)
 compiles `Element/Vine/Proto/Vine.proto` with `tonic_prost_build` into `OUT_DIR`
 and, under `CARGO_FEATURE_PROTOCOL_GENERATED`, compiles
-`Element/Vine/Configuration/Generated/Protocol.proto` and derives the `ExtHostRPC`
-dispatch. It does not bake port numbers into the stubs.
+`Element/Vine/Configuration/Generated/Protocol.proto` and derives the
+`ExtHostRPC` dispatch. It does not bake port numbers into the stubs.
 
 ### Feature Gates ⚙️
 

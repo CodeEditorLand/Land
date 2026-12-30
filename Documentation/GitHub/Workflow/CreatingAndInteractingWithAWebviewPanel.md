@@ -162,7 +162,8 @@ sequenceDiagram
       `$createWebviewPanel(extension, handle, viewType, initData, showOptions)`.
     - The call travels through `MainContext` to [`Cocoon`][Cocoon] 🦋's Relay.
 
-3. **Relay (`Element/Cocoon/Source/Protocol/Relay/Function/Method/RelayMethod.ts`).**
+3. **Relay
+   (`Element/Cocoon/Source/Protocol/Relay/Function/Method/RelayMethod.ts`).**
     - **Action:** [`Cocoon`][Cocoon] 🦋's Relay maps
       `MainThreadWebviewPanelsShape/$createWebviewPanel` to `$webview:create`
       through the generated `MainThreadMethodTable`

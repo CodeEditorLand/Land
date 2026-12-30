@@ -68,12 +68,13 @@ pub(super) fn Fn(
 
 			let Current = Stored_Digest
 				.as_deref()
-				.and_then(|Bytes| serde_json::from_slice::<serde_json::Value>(
-					Bytes,
-				)
-				.ok())
+				.and_then(|Bytes| {
+					serde_json::from_slice::<serde_json::Value>(Bytes).ok()
+				})
 				.and_then(|Value| {
-					Value.get("Digest").and_then(serde_json::Value::as_str)
+					Value
+						.get("Digest")
+						.and_then(serde_json::Value::as_str)
 						.map(str::to_string)
 				})
 				.is_some_and(|Value| Value == Incoming_Digest);
@@ -97,14 +98,12 @@ pub(super) fn Fn(
 		let mut Missing = 0usize;
 
 		for (Row_Key, Bytes) in Encoded {
-			let (Unchanged, Found) =
-				match S!(Try(Table.get(Row_Key.as_str())))? {
-					Some(Existing) => {
-						(Existing.value() == Bytes.as_slice(), true)
-					},
+			let (Unchanged, Found) = match S!(Try(Table.get(Row_Key.as_str())))?
+			{
+				Some(Existing) => (Existing.value() == Bytes.as_slice(), true),
 
-					None => (false, false),
-				};
+				None => (false, false),
+			};
 
 			if Unchanged {
 				continue;
@@ -140,7 +139,8 @@ pub(super) fn Fn(
 				// Every incoming key already existed and the counts agree, so
 				// the key sets are equal and no stale key can exist; skip the
 				// full table scan.
-				None if Missing == 0 && Existing_Count as usize == Encoded.len() => {},
+				None if Missing == 0
+					&& Existing_Count as usize == Encoded.len() => {},
 
 				None => {
 					S!(Try(Table.retain(|One, _| {
@@ -210,12 +210,13 @@ pub(super) fn Fn(
 
 			let Current = Stored_Digest
 				.as_deref()
-				.and_then(|Bytes| serde_json::from_slice::<serde_json::Value>(
-					Bytes,
-				)
-				.ok())
+				.and_then(|Bytes| {
+					serde_json::from_slice::<serde_json::Value>(Bytes).ok()
+				})
 				.and_then(|Value| {
-					Value.get("Digest").and_then(serde_json::Value::as_str)
+					Value
+						.get("Digest")
+						.and_then(serde_json::Value::as_str)
 						.map(str::to_string)
 				})
 				.is_some_and(|Value| Value == Digest);
@@ -230,8 +231,7 @@ pub(super) fn Fn(
 				// digest is recorded beside the new one before it is replaced.
 				if let Some(Prior) = Stored_Digest {
 					S!(Try(Meta.insert(
-						format!("Metadata/{Projection_Name}/previous")
-							.as_str(),
+						format!("Metadata/{Projection_Name}/previous").as_str(),
 						Prior.as_slice(),
 					)))?;
 
@@ -242,15 +242,14 @@ pub(super) fn Fn(
 					let History_Key =
 						format!("Metadata/{Projection_Name}/history");
 
-					let mut History:Vec<String> = match S!(Try(
-						Meta.get(History_Key.as_str())
-					))? {
-						Some(Value) => {
-							S!(serde_json::from_slice(Value.value()) |> Default)
-						},
+					let mut History:Vec<String> =
+						match S!(Try(Meta.get(History_Key.as_str())))? {
+							Some(Value) => {
+								S!(serde_json::from_slice(Value.value()) |> Default)
+							},
 
-						None => Vec::new(),
-					};
+							None => Vec::new(),
+						};
 
 					let Prior_Digest:String = S!(Digest(&Prior, "Digest"));
 
@@ -265,10 +264,9 @@ pub(super) fn Fn(
 
 						let Bytes = S!(Try(serde_json::to_vec(&History)))?;
 
-						S!(Try(Meta.insert(
-							History_Key.as_str(),
-							Bytes.as_slice()
-						)))?;
+						S!(Try(
+							Meta.insert(History_Key.as_str(), Bytes.as_slice())
+						))?;
 					}
 				}
 
@@ -276,10 +274,9 @@ pub(super) fn Fn(
 
 				let Digest_Bytes = S!(Try(serde_json::to_vec(&Digest_Row)))?;
 
-				S!(Try(Meta.insert(
-					Digest_Key.as_str(),
-					Digest_Bytes.as_slice()
-				)))?;
+				S!(Try(
+					Meta.insert(Digest_Key.as_str(), Digest_Bytes.as_slice())
+				))?;
 			}
 		}
 

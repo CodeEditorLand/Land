@@ -227,10 +227,7 @@ fn Stale_Generation_Is_Rejected_Without_Touching_Pending_Work() {
 
 	Clock.Advance_Millis(100);
 
-	assert!(matches!(
-		Watched.Tick(Arm.Generation),
-		Tick_Outcome::Ready { .. }
-	));
+	assert!(matches!(Watched.Tick(Arm.Generation), Tick_Outcome::Ready { .. }));
 
 	assert_eq!(Watched.Tick(Arm.Generation), Tick_Outcome::Stale);
 }
@@ -244,9 +241,10 @@ fn Adapter_Delivers_Ready_Events_Once_And_Flushes_In_Order() {
 
 	let Clock = Clock_Of();
 
-	let mut Watched = Adapter::With_Clock(Options_Of(), Clock.clone(), move |Each:Event| {
-		Sink.borrow_mut().push(Each);
-	});
+	let mut Watched =
+		Adapter::With_Clock(Options_Of(), Clock.clone(), move |Each:Event| {
+			Sink.borrow_mut().push(Each);
+		});
 
 	assert_eq!(
 		Watched.Notify(Event_Of("/repo/b.ts", Kind::Create)),
@@ -307,9 +305,10 @@ fn Adapter_Stops_Delivering_After_Session_Disposal() {
 
 	let Sink = Delivered.clone();
 
-	let mut Watched = Adapter::With_Clock(Options_Of(), Clock_Of(), move |Each:Event| {
-		Sink.borrow_mut().push(Each);
-	});
+	let mut Watched =
+		Adapter::With_Clock(Options_Of(), Clock_Of(), move |Each:Event| {
+			Sink.borrow_mut().push(Each);
+		});
 
 	Watched.Notify(Event_Of("/repo/a.ts", Kind::Modify));
 
@@ -354,10 +353,7 @@ fn Kind_Round_Trips_Backend_Spellings() {
 	));
 }
 
-use std::{
-	sync::Arc,
-	time::Duration,
-};
+use std::{sync::Arc, time::Duration};
 
 use Hosted::{
 	Debounce::{

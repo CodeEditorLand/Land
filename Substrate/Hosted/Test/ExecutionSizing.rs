@@ -46,11 +46,8 @@ fn Explicit_Override_Never_Exceeds_Parallelism() {
 
 #[test]
 fn Measured_Bytes_Override_The_Declared_Workload_Estimate() {
-	let Resources = Resources {
-		Parallelism:8,
-
-		Available_Memory_Bytes:Some(1024 * MIB),
-	};
+	let Resources =
+		Resources { Parallelism:8, Available_Memory_Bytes:Some(1024 * MIB) };
 
 	// 768 MiB usable; a 128 MiB measured working set allows six workers.
 	assert_eq!(Resolve_Measured(128 * MIB, Resources, None), 6);

@@ -7,13 +7,9 @@ impl Trait for usize {
 		quote! { #Literal }
 	}
 
-	fn Cell_Type(&self) -> &'static str {
-		"usize"
-	}
+	fn Cell_Type(&self) -> &'static str { "usize" }
 
-	fn Cell_Default(&self) -> &'static str {
-		"0"
-	}
+	fn Cell_Default(&self) -> &'static str { "0" }
 }
 
 use proc_macro2::TokenStream;

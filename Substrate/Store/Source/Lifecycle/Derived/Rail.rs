@@ -44,19 +44,10 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 		let Snapshot = crate::Foundation::Family::Snapshot::Fn(Store)?;
 
 		vec![
-			(
-				String::from("Capability"),
-				Snapshot.Digest("Capability")?,
-			),
-			(
-				String::from("Composition"),
-				Snapshot.Digest("Composition")?,
-			),
+			(String::from("Capability"), Snapshot.Digest("Capability")?),
+			(String::from("Composition"), Snapshot.Digest("Composition")?),
 			(String::from("Route"), Snapshot.Digest("Route")?),
-			(
-				String::from("Selection"),
-				Snapshot.Digest("Selection")?,
-			),
+			(String::from("Selection"), Snapshot.Digest("Selection")?),
 		]
 	};
 

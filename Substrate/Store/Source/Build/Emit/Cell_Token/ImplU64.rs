@@ -7,13 +7,9 @@ impl Trait for u64 {
 		quote! { #Literal }
 	}
 
-	fn Cell_Type(&self) -> &'static str {
-		"u64"
-	}
+	fn Cell_Type(&self) -> &'static str { "u64" }
 
-	fn Cell_Default(&self) -> &'static str {
-		"0"
-	}
+	fn Cell_Default(&self) -> &'static str { "0" }
 }
 
 use proc_macro2::TokenStream;

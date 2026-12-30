@@ -108,7 +108,9 @@ fn Files_Of(Base:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 	Ok(Out)
 }
 
-fn Manifest_Bytes(Files:&[(String, PathBuf)]) -> Result<(Vec<u8>, u64), String> {
+fn Manifest_Bytes(
+	Files:&[(String, PathBuf)],
+) -> Result<(Vec<u8>, u64), String> {
 	// Hash files with the bounded worker pool, then aggregate the canonical
 	// rows strictly in sorted `Files` order: the digest bytes are identical to
 	// the sequential loop regardless of scheduling or worker count.
@@ -206,9 +208,7 @@ pub fn Parse_Manifest(Bytes:&[u8]) -> Result<Vec<(String, String)>, String> {
 		}
 
 		if !crate::Digest::Is_Canonical::Fn(SHA) {
-			return Err(format!(
-				"manifest: invalid digest for `{Relative}`"
-			));
+			return Err(format!("manifest: invalid digest for `{Relative}`"));
 		}
 
 		if let Some(Last) = &Previous {

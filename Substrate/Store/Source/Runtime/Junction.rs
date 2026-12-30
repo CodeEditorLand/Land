@@ -39,12 +39,12 @@ pub mod Verify;
 pub fn Fn(Store:&Path, Need:&Need<'_>) -> Result<Junction::Struct, String> {
 	// One need names one `Element/Kind` key: read that row directly instead of
 	// parsing the whole artefact table.
-	let Artefacts = match crate::Runtime::Ask::One::Fn(Store, Need.From, Need.Kind)?
-	{
-		Some(Each) => vec![Each],
+	let Artefacts =
+		match crate::Runtime::Ask::One::Fn(Store, Need.From, Need.Kind)? {
+			Some(Each) => vec![Each],
 
-		None => Vec::new(),
-	};
+			None => Vec::new(),
+		};
 
 	Ok(Resolve::Fn(Store, &Artefacts, Need))
 }

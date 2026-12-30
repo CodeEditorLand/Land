@@ -9,15 +9,15 @@
 //! - `Creation_Flags(HideConsole) -> u32` returns `CREATE_NO_WINDOW` on Windows
 //!   when hiding is requested and zero on every other platform or when the
 //!   console is not hidden.
-//! - `Live(&Specification, Ownership, Option<&Cancellation>) -> Result<Child, Error>`:
-//!   synchronously spawns the direct child, reports a spawn failure immediately
-//!   as `Error::Spawn`, attaches a `Platform::Process::Lease` under the
-//!   requested ownership and registers it in the named `Registry` (owned leases
-//!   are killed with the tree on drop, cancellation, timeout or host exit;
-//!   detached leases are never signalled), arms an optional timeout/cancellation
-//!   watcher on a `Hosted::Execution` background lane, and returns the `Child`.
-//!   Arming the watcher requires a current Tokio runtime; without one the spawn
-//!   is cleaned up and `Error::Runtime` is returned.
+//! - `Live(&Specification, Ownership, Option<&Cancellation>) -> Result<Child,
+//!   Error>`: synchronously spawns the direct child, reports a spawn failure
+//!   immediately as `Error::Spawn`, attaches a `Platform::Process::Lease` under
+//!   the requested ownership and registers it in the named `Registry` (owned
+//!   leases are killed with the tree on drop, cancellation, timeout or host
+//!   exit; detached leases are never signalled), arms an optional
+//!   timeout/cancellation watcher on a `Hosted::Execution` background lane, and
+//!   returns the `Child`. Arming the watcher requires a current Tokio runtime;
+//!   without one the spawn is cleaned up and `Error::Runtime` is returned.
 //! - `Detached(&Specification) -> Result<(), Error>`: spawn-and-forget form for
 //!   a detached child; spawn failure is reported synchronously and the detached
 //!   handle is dropped immediately so the child outlives the caller.
@@ -39,11 +39,7 @@
 pub fn Creation_Flags(HideConsole:bool) -> u32 {
 	#[cfg(windows)]
 	{
-		if HideConsole {
-			super::Terminate::CREATE_NO_WINDOW
-		} else {
-			0
-		}
+		if HideConsole { super::Terminate::CREATE_NO_WINDOW } else { 0 }
 	}
 
 	#[cfg(not(windows))]
@@ -136,10 +132,12 @@ pub fn Live(
 
 	let mut Command = Build_Command(Specification);
 
-	let Process = Command.spawn().map_err(|Cause| Error::Spawn {
-		Program:Specification.Program.display().to_string(),
+	let Process = Command.spawn().map_err(|Cause| {
+		Error::Spawn {
+			Program:Specification.Program.display().to_string(),
 
-		Message:Cause.to_string(),
+			Message:Cause.to_string(),
+		}
 	})?;
 
 	Child::Adopt(Process, Specification, Ownership, Started, Cancel)
@@ -154,17 +152,7 @@ pub fn Detached(Specification:&Specification) -> Result<(), Error> {
 	Ok(())
 }
 
-use std::{
-	process::Stdio,
-	time::Instant,
-};
+use std::{process::Stdio, time::Instant};
 
-use super::{
-	Cancellation,
-	Child,
-	Error,
-	Output,
-	Specification,
-	Stdin,
-};
+use super::{Cancellation, Child, Error, Output, Specification, Stdin};
 use crate::Platform::Process::Policy;

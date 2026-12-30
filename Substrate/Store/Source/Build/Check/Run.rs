@@ -41,8 +41,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// diagnostics read and the evidence readers join this scope, so the run
 	// opens the store read-only once. Inside a reducer transaction the reads
 	// already join that transaction and the scope installs nothing.
-	let Scope =
-		crate::Foundation::Family::Snapshot::Read_Scope::Enter(Store)?;
+	let Scope = crate::Foundation::Family::Snapshot::Read_Scope::Enter(Store)?;
 
 	let mut Out:Vec<Diagnostic> = Vec::new();
 

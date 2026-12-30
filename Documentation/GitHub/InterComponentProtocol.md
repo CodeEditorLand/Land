@@ -203,18 +203,17 @@ SCM provider, group and resource state is owned by the stock renderer
 declares `SkySCMAdapter` Owner `StockRenderer` with empty `SkySCMChannels`;
 `Element/Mountain/Configuration/Source/Command/SourceControlManagement/Status/GetAllSourceControlManagementState.rs`
 returns empty maps, and
-`Element/Mountain/Configuration/Source/VSCodeAPI/scm/createSourceControl.rs`
-is the pure `createSourceControl` decision tile;
+`Element/Mountain/Configuration/Source/VSCodeAPI/scm/createSourceControl.rs` is
+the pure `createSourceControl` decision tile;
 `UpdateSourceControl`/`RegisterInputBox` are only declared on `Common`'s
 `SourceControlManagement::Provider` trait at
 `Element/Common/Configuration/Source/Services/Project/SourceControlManagement/Provider.rs`
-with no Mountain implementation);
-Linux `notify-send` runs for `nativeHost:showToast`; [Maintain][Maintain] 💪🏻
-updater `.sig` minisign key ids, certificate-store thumbprints and API-key
-notarization are verified; [Cocoon][Cocoon] 🦋 Relay state is reset on port
-close; and the stub `vsda` is omitted from the [Rest][Rest] ⛱️ runtime. Unmapped
-methods answer explicit `Cocoon:Reverse:UnmappedRequest/Notification:<method>`
-errors.
+with no Mountain implementation); Linux `notify-send` runs for
+`nativeHost:showToast`; [Maintain][Maintain] 💪🏻 updater `.sig` minisign key ids,
+certificate-store thumbprints and API-key notarization are verified;
+[Cocoon][Cocoon] 🦋 Relay state is reset on port close; and the stub `vsda` is
+omitted from the [Rest][Rest] ⛱️ runtime. Unmapped methods answer explicit
+`Cocoon:Reverse:UnmappedRequest/Notification:<method>` errors.
 
 Limits: kernel selection/execution stay workbench-owned in [Sky][Sky] 🌌; the
 [Cocoon][Cocoon] 🦋 override revives only kind-1 `ModelChange` and kinds 8/9

@@ -5,12 +5,10 @@
 pub fn Fn(Store:&std::path::Path, ID:&str) -> Result<Snapshot, String> {
 	let View = crate::Foundation::Family::Read_Row::Fn::<Type>(
 		Store,
-
 		Tabular::Storage::Table::Foundation::Store::View::Const,
-
 		ID,
 	)?
-		.ok_or_else(|| format!("unknown view `{ID}`"))?;
+	.ok_or_else(|| format!("unknown view `{ID}`"))?;
 
 	Snapshot_Of::Fn(Store, &View)
 }

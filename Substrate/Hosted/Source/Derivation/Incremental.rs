@@ -9,9 +9,9 @@
 //!   on every call and compares it with the cached value (no speedup, an audit
 //!   mode that reports and repairs drift). `LAND_DERIVER_CACHE_DIR` overrides
 //!   the cache root (default: `<OS temp>/land-deriver-cache-v1`).
-//!   `LAND_DERIVER_WORKERS` overrides the bounded worker count (clamped to
-//!   CPU parallelism; default memory-aware adaptive sizing for the
-//!   Derivation workload through `Hosted::Execution::Worker`).
+//!   `LAND_DERIVER_WORKERS` overrides the bounded worker count (clamped to CPU
+//!   parallelism; default memory-aware adaptive sizing for the Derivation
+//!   workload through `Hosted::Execution::Worker`).
 //! - **Raw-byte key parity.** `Fingerprint_Of`/`Fingerprint_With` build the
 //!   exact length-prefixed byte sequence of `Fingerprint::Bytes`/`Text`/`Path`
 //!   for the given ordered `Part` list. On a metadata hit they return a
@@ -180,7 +180,6 @@ pub fn Enabled() -> bool { Mode::From_Env() != Mode::Off }
 pub fn Workers() -> usize {
 	crate::Execution::Worker::Resolve_Environment(
 		crate::Execution::Worker::Workload::Derivation,
-
 		crate::Environment::Typed::ReadLandDeriverWorkers(),
 	)
 }

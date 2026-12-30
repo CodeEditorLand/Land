@@ -36,11 +36,14 @@ pub fn Fn(Text:&str) -> Vec<(String, String)> {
 			Out.push((ID, Value));
 
 			Pending = None;
-		} else if let Some(Value) = Quoted_After(Rest, "Capability_Feature::Fn(\"") {
+		} else if let Some(Value) =
+			Quoted_After(Rest, "Capability_Feature::Fn(\"")
+		{
 			Out.push((ID, Capability_Feature(&Value)));
 
 			Pending = None;
-		} else if let Some(Value) = Quoted_After(Rest, "Capability_Feature(\"") {
+		} else if let Some(Value) = Quoted_After(Rest, "Capability_Feature(\"")
+		{
 			Out.push((ID, Capability_Feature(&Value)));
 
 			Pending = None;

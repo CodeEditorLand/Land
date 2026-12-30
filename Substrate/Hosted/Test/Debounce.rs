@@ -179,8 +179,7 @@ fn Zero_Capacity_Clamps_To_One() {
 
 	assert_eq!(Options.Capacity, 1);
 
-	let mut Pending =
-		Coalescer::<String, u32>::With_Clock(Options, Clock_Of());
+	let mut Pending = Coalescer::<String, u32>::With_Clock(Options, Clock_Of());
 
 	assert_eq!(Pending.Submit(Key("a"), 1), Submit_Outcome::Accepted);
 
@@ -280,10 +279,7 @@ fn Dispose_Discards_Pending_And_Rejects_Later_Work() {
 
 	assert_eq!(Pending.Submit(Key("c"), 3), Submit_Outcome::Closed);
 
-	assert!(matches!(
-		Pending.Tick(Pending.Generation()),
-		Tick_Outcome::Closed
-	));
+	assert!(matches!(Pending.Tick(Pending.Generation()), Tick_Outcome::Closed));
 
 	assert!(Pending.Arm_After().is_none());
 
@@ -604,15 +600,17 @@ async fn Flush_Before_Timer_Fire_Makes_The_Late_Tick_Stale() {
 
 use std::{sync::Arc, time::Duration};
 
-use Hosted::Debounce::{
-	Coalescer,
-	Dispose_Outcome,
-	Options,
-	Submit_Outcome,
-	Tick_Outcome,
-	Timer,
+use Hosted::{
+	Debounce::{
+		Coalescer,
+		Dispose_Outcome,
+		Options,
+		Submit_Outcome,
+		Tick_Outcome,
+		Timer,
+	},
+	Time::Manual_Clock,
 };
-use Hosted::Time::Manual_Clock;
 use tokio::sync::mpsc;
 
 fn Clock_Of() -> Arc<Manual_Clock> { Arc::new(Manual_Clock::New(0)) }

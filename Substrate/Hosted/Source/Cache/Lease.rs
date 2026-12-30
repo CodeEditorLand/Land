@@ -132,7 +132,8 @@ fn Expired(At:&Path, Ttl:Duration) -> bool {
 		return true;
 	};
 
-	match crate::Time::System_Clock::System_Time_Now().duration_since(Modified) {
+	match crate::Time::System_Clock::System_Time_Now().duration_since(Modified)
+	{
 		Ok(Age) => Age >= Ttl,
 
 		Err(_) => false,

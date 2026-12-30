@@ -13,8 +13,8 @@
 //!   owners whose pool could not be built.
 //! - `Ensure_Global(Shape) -> bool` initializes the process-wide Rayon pool
 //!   once from a resolved `Topology::Rayon` so every direct `par_iter` caller
-//!   shares the same memory-aware worker count and stack size; later calls
-//!   and an already-initialized global pool return `false` without changing
+//!   shares the same memory-aware worker count and stack size; later calls and
+//!   an already-initialized global pool return `false` without changing
 //!   anything.
 //! - `MUST` return the builder's error unchanged so callers keep their
 //!   sequential fallback when a pool cannot be built.
@@ -22,8 +22,8 @@
 //! ## Limits
 //!
 //! - Each caller caches its own `OnceLock`/local pool; this owner builds pools
-//!   and keeps only the one process-wide Rayon initialization latch beside
-//!   them (Rayon itself owns the global pool).
+//!   and keeps only the one process-wide Rayon initialization latch beside them
+//!   (Rayon itself owns the global pool).
 //! - `Install` requires `Work: Send` and `R: Send` because
 //!   `ThreadPool::install` does; the sequential fallback runs in the caller's
 //!   thread.

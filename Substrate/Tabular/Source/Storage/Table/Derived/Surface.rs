@@ -3,10 +3,9 @@
 //! ## Contract
 //!
 //! - `Const` MUST hold one typed row per generated surface row, authored
-//!   override row, Native handler row and summary row derived from the
-//!   upstream VS Code facts and the typed surface policy, keyed by
-//!   `<RowKind>/<Surface>` (and `Summary`) and encoded by
-//!   `LibraryStore::Derived::Codec`.
+//!   override row, Native handler row and summary row derived from the upstream
+//!   VS Code facts and the typed surface policy, keyed by `<RowKind>/<Surface>`
+//!   (and `Summary`) and encoded by `LibraryStore::Derived::Codec`.
 //!
 //! ## Limits
 //!

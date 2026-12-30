@@ -46,13 +46,12 @@ fn Fn() {
 				.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
 				.expect("open table");
 
-			for (Key, Written) in [
-				("oldest", 100u64),
-				("middle", 200u64),
-				("newest", 300u64),
-			] {
-				let Value =
-					LibraryStore::Cache::FactScan::Record::Wrap(b"record", Written);
+			for (Key, Written) in
+				[("oldest", 100u64), ("middle", 200u64), ("newest", 300u64)]
+			{
+				let Value = LibraryStore::Cache::FactScan::Record::Wrap(
+					b"record", Written,
+				);
 
 				Table.insert(Key, Value.as_slice()).expect("insert");
 			}

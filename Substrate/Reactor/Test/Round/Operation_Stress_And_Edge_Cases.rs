@@ -31,12 +31,7 @@ use std::{
 
 use ::Hosted::Execution::BestEffort::RetryPolicy;
 use ::Reactor::{
-	Operation::{
-		CompletionStatus,
-		OperationError,
-		Outcome,
-		SubmitError,
-	},
+	Operation::{CompletionStatus, OperationError, Outcome, SubmitError},
 	RequestKey,
 };
 

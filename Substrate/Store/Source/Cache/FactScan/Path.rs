@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Configuration>) -> PathBuf`: `<Configuration.Directory>/records.redb`.
+//! - `Fn(<Configuration>) -> PathBuf`:
+//!   `<Configuration.Directory>/records.redb`.
 //!
 //! ## Limits
 //!

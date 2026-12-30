@@ -41,7 +41,16 @@ walkdir = { workspace = true }
 # --- Runtime primitives (native targets only; wasm targets omit these modules) ---
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
 rayon = { workspace = true }
-tokio = { workspace = true, features = ["io-util", "macros", "net", "process", "rt", "rt-multi-thread", "sync", "time"] }
+tokio = { workspace = true, features = [
+	"io-util",
+	"macros",
+	"net",
+	"process",
+	"rt",
+	"rt-multi-thread",
+	"sync",
+	"time"
+] }
 tokio-util = { workspace = true }
 
 [target.'cfg(all(unix, not(target_family = "wasm")))'.dependencies]

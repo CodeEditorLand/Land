@@ -2,14 +2,16 @@
 
 pub const LAND_REACTOR_BUILD:&str = "LAND_REACTOR_BUILD";
 
-/// LAND_REACTOR_BUILD: Reactor build cache gate; 0, false, off, no or disabled disable the cache.
+/// LAND_REACTOR_BUILD: Reactor build cache gate; 0, false, off, no or disabled
+/// disable the cache.
 pub fn ReadLandReactorBuild() -> bool {
 	Read::Boolean(LAND_REACTOR_BUILD, true)
 }
 
 pub const LAND_STORE_DURABILITY:&str = "LAND_STORE_DURABILITY";
 
-/// LAND_STORE_DURABILITY: Store durability opt-in; none skips the fsync per commit.
+/// LAND_STORE_DURABILITY: Store durability opt-in; none skips the fsync per
+/// commit.
 pub fn ReadLandStoreDurability() -> &'static str {
 	Read::Enum(LAND_STORE_DURABILITY, &["none"], "")
 }
@@ -17,20 +19,18 @@ pub fn ReadLandStoreDurability() -> &'static str {
 pub const ConsoleTelemetry:&str = "ConsoleTelemetry";
 
 /// ConsoleTelemetry: Console telemetry switch; on, true or 1 enable telemetry.
-pub fn ReadConsoleTelemetry() -> bool {
-	Read::Boolean(ConsoleTelemetry, false)
-}
+pub fn ReadConsoleTelemetry() -> bool { Read::Boolean(ConsoleTelemetry, false) }
 
 pub const Pipe:&str = "Pipe";
 
-/// Pipe: OTLP telemetry pipe endpoint; empty falls back to the OTel endpoint then the local default.
-pub fn ReadPipe() -> Option<String> {
-	Read::String(Pipe)
-}
+/// Pipe: OTLP telemetry pipe endpoint; empty falls back to the OTel endpoint
+/// then the local default.
+pub fn ReadPipe() -> Option<String> { Read::String(Pipe) }
 
 pub const OTEL_EXPORTER_OTLP_ENDPOINT:&str = "OTEL_EXPORTER_OTLP_ENDPOINT";
 
-/// OTEL_EXPORTER_OTLP_ENDPOINT: OpenTelemetry OTLP endpoint fallback for the telemetry pipe.
+/// OTEL_EXPORTER_OTLP_ENDPOINT: OpenTelemetry OTLP endpoint fallback for the
+/// telemetry pipe.
 pub fn ReadOTelExporterOTLPEndpoint() -> Option<String> {
 	Read::String(OTEL_EXPORTER_OTLP_ENDPOINT)
 }
@@ -38,34 +38,36 @@ pub fn ReadOTelExporterOTLPEndpoint() -> Option<String> {
 pub const Trace:&str = "Trace";
 
 /// Trace: Dev log and Cocoon debug trace tag list; comma separated.
-pub fn ReadTrace() -> Option<String> {
-	Read::String(Trace)
-}
+pub fn ReadTrace() -> Option<String> { Read::String(Trace) }
 
 pub const LAND_MIST_WS_TIMEOUT_MS:&str = "LAND_MIST_WS_TIMEOUT_MS";
 
-/// LAND_MIST_WS_TIMEOUT_MS: Mist WebSocket per-request deadline in milliseconds; zero degrades to one second.
+/// LAND_MIST_WS_TIMEOUT_MS: Mist WebSocket per-request deadline in
+/// milliseconds; zero degrades to one second.
 pub fn ReadLandMistWebSocketTimeoutMilliseconds() -> Option<u64> {
 	Read::Integer(LAND_MIST_WS_TIMEOUT_MS)
 }
 
 pub const LAND_ASSET_CACHE_MAX_BYTES:&str = "LAND_ASSET_CACHE_MAX_BYTES";
 
-/// LAND_ASSET_CACHE_MAX_BYTES: Mapped-byte budget for the asset memory map cache.
+/// LAND_ASSET_CACHE_MAX_BYTES: Mapped-byte budget for the asset memory map
+/// cache.
 pub fn ReadLandAssetCacheMaximumBytes() -> Option<u64> {
 	Read::Integer(LAND_ASSET_CACHE_MAX_BYTES)
 }
 
 pub const MistDNS:&str = "MistDNS";
 
-/// MistDNS: Mist DNS server enablement; runtime value wins over the compile-time value.
+/// MistDNS: Mist DNS server enablement; runtime value wins over the
+/// compile-time value.
 pub fn ReadMistDNS() -> &'static str {
 	Read::Enum(MistDNS, &["Enabled", "Disabled"], "Disabled")
 }
 
 pub const LAND_REACTOR_BUILD_CACHE:&str = "LAND_REACTOR_BUILD_CACHE";
 
-/// LAND_REACTOR_BUILD_CACHE: Emit cache directory override; relative paths resolve under the workspace root.
+/// LAND_REACTOR_BUILD_CACHE: Emit cache directory override; relative paths
+/// resolve under the workspace root.
 pub fn ReadLandReactorBuildCache() -> Option<String> {
 	Read::String(LAND_REACTOR_BUILD_CACHE)
 }
@@ -93,7 +95,8 @@ pub fn ReadLandReactorRestCache() -> Option<String> {
 
 pub const LAND_SHARED_CACHE:&str = "LAND_SHARED_CACHE";
 
-/// LAND_SHARED_CACHE: Shared cache base directory for all Land worktrees and agents; absolute or relative to the shared workspace root.
+/// LAND_SHARED_CACHE: Shared cache base directory for all Land worktrees and
+/// agents; absolute or relative to the shared workspace root.
 pub fn ReadLandSharedCache() -> Option<String> {
 	Read::String(LAND_SHARED_CACHE)
 }
@@ -107,77 +110,83 @@ pub fn ReadLandDeriverCache() -> &'static str {
 
 pub const LAND_RUNTIME_WORKERS:&str = "LAND_RUNTIME_WORKERS";
 
-/// LAND_RUNTIME_WORKERS: Multi-thread Tokio worker count for the Mountain boot runtime; default available parallelism clamped 1..=512.
+/// LAND_RUNTIME_WORKERS: Multi-thread Tokio worker count for the Mountain boot
+/// runtime; default available parallelism clamped 1..=512.
 pub fn ReadLandRuntimeWorkers() -> Option<u64> {
 	Read::Integer(LAND_RUNTIME_WORKERS)
 }
 
 pub const LAND_RUNTIME_MAX_BLOCKING:&str = "LAND_RUNTIME_MAX_BLOCKING";
 
-/// LAND_RUNTIME_MAX_BLOCKING: Blocking-pool thread cap for the Mountain boot runtime; clamped 1..=512.
+/// LAND_RUNTIME_MAX_BLOCKING: Blocking-pool thread cap for the Mountain boot
+/// runtime; clamped 1..=512.
 pub fn ReadLandRuntimeMaximumBlocking() -> Option<u64> {
 	Read::Integer(LAND_RUNTIME_MAX_BLOCKING)
 }
 
 pub const MAINTAIN_WORKERS:&str = "MAINTAIN_WORKERS";
 
-/// MAINTAIN_WORKERS: Worker cap for Maintain and Rest rayon and tokio pools; zero, unset or invalid uses memory-aware adaptive sizing.
-pub fn ReadMaintainWorkers() -> Option<u64> {
-	Read::Integer(MAINTAIN_WORKERS)
-}
+/// MAINTAIN_WORKERS: Worker cap for Maintain and Rest rayon and tokio pools;
+/// zero, unset or invalid uses memory-aware adaptive sizing.
+pub fn ReadMaintainWorkers() -> Option<u64> { Read::Integer(MAINTAIN_WORKERS) }
 
 pub const CARGO_BUILD_JOBS:&str = "CARGO_BUILD_JOBS";
 
-/// CARGO_BUILD_JOBS: Explicit Cargo job cap passed to build children; zero, unset or invalid uses memory-aware adaptive sizing.
-pub fn ReadCargoBuildJobs() -> Option<u64> {
-	Read::Integer(CARGO_BUILD_JOBS)
-}
+/// CARGO_BUILD_JOBS: Explicit Cargo job cap passed to build children; zero,
+/// unset or invalid uses memory-aware adaptive sizing.
+pub fn ReadCargoBuildJobs() -> Option<u64> { Read::Integer(CARGO_BUILD_JOBS) }
 
 pub const REST_WORKERS:&str = "REST_WORKERS";
 
-/// REST_WORKERS: Worker cap for the Rest parallel compile and walk fan-out; zero, unset or invalid uses memory-aware adaptive sizing.
-pub fn ReadRestWorkers() -> Option<u64> {
-	Read::Integer(REST_WORKERS)
-}
+/// REST_WORKERS: Worker cap for the Rest parallel compile and walk fan-out;
+/// zero, unset or invalid uses memory-aware adaptive sizing.
+pub fn ReadRestWorkers() -> Option<u64> { Read::Integer(REST_WORKERS) }
 
 pub const LandTestJobs:&str = "LandTestJobs";
 
-/// LandTestJobs: Worker cap for the Rest test compile and extension pools; zero, unset or invalid uses memory-aware adaptive sizing.
-pub fn ReadLandTestJobs() -> Option<u64> {
-	Read::Integer(LandTestJobs)
-}
+/// LandTestJobs: Worker cap for the Rest test compile and extension pools;
+/// zero, unset or invalid uses memory-aware adaptive sizing.
+pub fn ReadLandTestJobs() -> Option<u64> { Read::Integer(LandTestJobs) }
 
 pub const LAND_ASSET_WORKERS:&str = "LAND_ASSET_WORKERS";
 
-/// LAND_ASSET_WORKERS: Worker cap for the Maintain asset materialization copy lane; zero, unset or invalid uses memory-aware adaptive sizing.
+/// LAND_ASSET_WORKERS: Worker cap for the Maintain asset materialization copy
+/// lane; zero, unset or invalid uses memory-aware adaptive sizing.
 pub fn ReadLandAssetWorkers() -> Option<u64> {
 	Read::Integer(LAND_ASSET_WORKERS)
 }
 
-pub const LAND_REACTOR_LANES_INTERACTIVE_CAPACITY:&str = "LAND_REACTOR_LANES_INTERACTIVE_CAPACITY";
+pub const LAND_REACTOR_LANES_INTERACTIVE_CAPACITY:&str =
+	"LAND_REACTOR_LANES_INTERACTIVE_CAPACITY";
 
-/// LAND_REACTOR_LANES_INTERACTIVE_CAPACITY: Bounded execution lanes interactive capacity; invalid or zero values are ignored.
+/// LAND_REACTOR_LANES_INTERACTIVE_CAPACITY: Bounded execution lanes interactive
+/// capacity; invalid or zero values are ignored.
 pub fn ReadLandReactorLanesInteractiveCapacity() -> Option<u64> {
 	Read::Integer(LAND_REACTOR_LANES_INTERACTIVE_CAPACITY)
 }
 
-pub const LAND_REACTOR_LANES_NORMAL_CAPACITY:&str = "LAND_REACTOR_LANES_NORMAL_CAPACITY";
+pub const LAND_REACTOR_LANES_NORMAL_CAPACITY:&str =
+	"LAND_REACTOR_LANES_NORMAL_CAPACITY";
 
-/// LAND_REACTOR_LANES_NORMAL_CAPACITY: Bounded execution lanes normal capacity; invalid or zero values are ignored.
+/// LAND_REACTOR_LANES_NORMAL_CAPACITY: Bounded execution lanes normal capacity;
+/// invalid or zero values are ignored.
 pub fn ReadLandReactorLanesNormalCapacity() -> Option<u64> {
 	Read::Integer(LAND_REACTOR_LANES_NORMAL_CAPACITY)
 }
 
-pub const LAND_REACTOR_LANES_BACKGROUND_CAPACITY:&str = "LAND_REACTOR_LANES_BACKGROUND_CAPACITY";
+pub const LAND_REACTOR_LANES_BACKGROUND_CAPACITY:&str =
+	"LAND_REACTOR_LANES_BACKGROUND_CAPACITY";
 
-/// LAND_REACTOR_LANES_BACKGROUND_CAPACITY: Bounded execution lanes background capacity; invalid or zero values are ignored.
+/// LAND_REACTOR_LANES_BACKGROUND_CAPACITY: Bounded execution lanes background
+/// capacity; invalid or zero values are ignored.
 pub fn ReadLandReactorLanesBackgroundCapacity() -> Option<u64> {
 	Read::Integer(LAND_REACTOR_LANES_BACKGROUND_CAPACITY)
 }
 
 pub const LAND_DERIVER_WORKERS:&str = "LAND_DERIVER_WORKERS";
 
-/// LAND_DERIVER_WORKERS: Worker cap for the derivation incremental cache; zero, unset or invalid uses memory-aware adaptive sizing.
+/// LAND_DERIVER_WORKERS: Worker cap for the derivation incremental cache; zero,
+/// unset or invalid uses memory-aware adaptive sizing.
 pub fn ReadLandDeriverWorkers() -> Option<u64> {
 	Read::Integer(LAND_DERIVER_WORKERS)
 }
@@ -185,9 +194,7 @@ pub fn ReadLandDeriverWorkers() -> Option<u64> {
 pub const LAND_FACT_CACHE:&str = "LAND_FACT_CACHE";
 
 /// LAND_FACT_CACHE: Fact scan cache gate.
-pub fn ReadLandFactCache() -> bool {
-	Read::Boolean(LAND_FACT_CACHE, true)
-}
+pub fn ReadLandFactCache() -> bool { Read::Boolean(LAND_FACT_CACHE, true) }
 
 pub const LAND_FACT_CACHE_DIR:&str = "LAND_FACT_CACHE_DIR";
 
@@ -213,16 +220,12 @@ pub fn ReadLandFactScanThreads() -> Option<u64> {
 pub const LAND_STORE:&str = "LAND_STORE";
 
 /// LAND_STORE: Store location selected by store model and server product tests.
-pub fn ReadLandStore() -> Option<String> {
-	Read::String(LAND_STORE)
-}
+pub fn ReadLandStore() -> Option<String> { Read::String(LAND_STORE) }
 
 pub const ProductFlavor:&str = "ProductFlavor";
 
 /// ProductFlavor: Product flavor selected by the build tooling.
-pub fn ReadProductFlavor() -> Option<String> {
-	Read::String(ProductFlavor)
-}
+pub fn ReadProductFlavor() -> Option<String> { Read::String(ProductFlavor) }
 
 pub const LAND_BUILD_IDENTITY:&str = "LAND_BUILD_IDENTITY";
 
@@ -234,9 +237,7 @@ pub fn ReadLandBuildIdentity() -> Option<String> {
 pub const LAND_QUERY_MODE:&str = "LAND_QUERY_MODE";
 
 /// LAND_QUERY_MODE: Maintain Intake query mode.
-pub fn ReadLandQueryMode() -> Option<String> {
-	Read::String(LAND_QUERY_MODE)
-}
+pub fn ReadLandQueryMode() -> Option<String> { Read::String(LAND_QUERY_MODE) }
 
 pub const LAND_BUILD_GC:&str = "LAND_BUILD_GC";
 
@@ -247,7 +248,8 @@ pub fn ReadLandBuildGC() -> &'static str {
 
 pub const LAND_BUILD_GC_KEEP:&str = "LAND_BUILD_GC_KEEP";
 
-/// LAND_BUILD_GC_KEEP: Incremental sessions kept by the build garbage collection hook.
+/// LAND_BUILD_GC_KEEP: Incremental sessions kept by the build garbage
+/// collection hook.
 pub fn ReadLandBuildGCKeep() -> Option<u64> {
 	Read::Integer(LAND_BUILD_GC_KEEP)
 }
@@ -276,37 +278,28 @@ pub fn ReadMountainWebSocketSecret() -> Option<String> {
 pub const LandTree:&str = "LandTree";
 
 /// LandTree: SideCar serve tree root override.
-pub fn ReadLandTree() -> Option<String> {
-	Read::String(LandTree)
-}
+pub fn ReadLandTree() -> Option<String> { Read::String(LandTree) }
 
 pub const Node:&str = "Node";
 
-/// Node: Node executable override for toolchain probes and the SideCar serve binary.
-pub fn ReadNode() -> Option<String> {
-	Read::String(Node)
-}
+/// Node: Node executable override for toolchain probes and the SideCar serve
+/// binary.
+pub fn ReadNode() -> Option<String> { Read::String(Node) }
 
 pub const Port:&str = "Port";
 
 /// Port: SideCar serve port override.
-pub fn ReadPort() -> Option<u64> {
-	Read::Integer(Port)
-}
+pub fn ReadPort() -> Option<u64> { Read::Integer(Port) }
 
 pub const PATHEXT:&str = "PATHEXT";
 
 /// PATHEXT: Windows executable suffix list used to resolve Node.
-pub fn ReadPathExt() -> Option<String> {
-	Read::String(PATHEXT)
-}
+pub fn ReadPathExt() -> Option<String> { Read::String(PATHEXT) }
 
 pub const PATH:&str = "PATH";
 
 /// PATH: Process executable search path.
-pub fn ReadPath() -> Option<String> {
-	Read::String(PATH)
-}
+pub fn ReadPath() -> Option<String> { Read::String(PATH) }
 
 pub const LAND_WINDOWS_UPDATER:&str = "LAND_WINDOWS_UPDATER";
 
@@ -360,41 +353,35 @@ pub fn ReadNodeEnvironment() -> &'static str {
 pub const Profile:&str = "Profile";
 
 /// Profile: Land build profile name; release profiles mark production runs.
-pub fn ReadProfile() -> Option<String> {
-	Read::String(Profile)
-}
+pub fn ReadProfile() -> Option<String> { Read::String(Profile) }
 
 pub const HOME:&str = "HOME";
 
 /// HOME: POSIX home directory used for dev log discovery.
-pub fn ReadHomeDirectory() -> Option<String> {
-	Read::String(HOME)
-}
+pub fn ReadHomeDirectory() -> Option<String> { Read::String(HOME) }
 
 pub const APPDATA:&str = "APPDATA";
 
 /// APPDATA: Windows roaming application data directory.
-pub fn ReadAppDataDirectory() -> Option<String> {
-	Read::String(APPDATA)
-}
+pub fn ReadAppDataDirectory() -> Option<String> { Read::String(APPDATA) }
 
 pub const XDG_DATA_HOME:&str = "XDG_DATA_HOME";
 
 /// XDG_DATA_HOME: XDG data home directory.
-pub fn ReadXDGDataHome() -> Option<String> {
-	Read::String(XDG_DATA_HOME)
-}
+pub fn ReadXDGDataHome() -> Option<String> { Read::String(XDG_DATA_HOME) }
 
 pub const CARGO_MANIFEST_DIR:&str = "CARGO_MANIFEST_DIR";
 
-/// CARGO_MANIFEST_DIR: Cargo crate manifest directory available to build scripts and tests.
+/// CARGO_MANIFEST_DIR: Cargo crate manifest directory available to build
+/// scripts and tests.
 pub fn ReadCargoManifestDirectory() -> Option<String> {
 	Read::String(CARGO_MANIFEST_DIR)
 }
 
 pub const CARGO_TARGET_DIR:&str = "CARGO_TARGET_DIR";
 
-/// CARGO_TARGET_DIR: Cargo target directory override used by the fact scan cache.
+/// CARGO_TARGET_DIR: Cargo target directory override used by the fact scan
+/// cache.
 pub fn ReadCargoTargetDirectory() -> Option<String> {
 	Read::String(CARGO_TARGET_DIR)
 }
@@ -402,9 +389,7 @@ pub fn ReadCargoTargetDirectory() -> Option<String> {
 pub const OUT_DIR:&str = "OUT_DIR";
 
 /// OUT_DIR: Cargo build-script output directory.
-pub fn ReadOutDirectory() -> Option<String> {
-	Read::String(OUT_DIR)
-}
+pub fn ReadOutDirectory() -> Option<String> { Read::String(OUT_DIR) }
 
 pub const CARGO_PKG_VERSION:&str = "CARGO_PKG_VERSION";
 
@@ -416,69 +401,52 @@ pub fn ReadCargoPackageVersion() -> Option<String> {
 pub const CARGO_PKG_NAME:&str = "CARGO_PKG_NAME";
 
 /// CARGO_PKG_NAME: Cargo package name available at compile time.
-pub fn ReadCargoPackageName() -> Option<String> {
-	Read::String(CARGO_PKG_NAME)
-}
+pub fn ReadCargoPackageName() -> Option<String> { Read::String(CARGO_PKG_NAME) }
 
 pub const LANG:&str = "LANG";
 
 /// LANG: Locale language for NLS.
-pub fn ReadLanguage() -> Option<String> {
-	Read::String(LANG)
-}
+pub fn ReadLanguage() -> Option<String> { Read::String(LANG) }
 
 pub const LC_ALL:&str = "LC_ALL";
 
 /// LC_ALL: Locale override for NLS.
-pub fn ReadLCAll() -> Option<String> {
-	Read::String(LC_ALL)
-}
+pub fn ReadLCAll() -> Option<String> { Read::String(LC_ALL) }
 
 pub const VSLANG:&str = "VSLANG";
 
 /// VSLANG: VS Code display language override.
-pub fn ReadVSLanguage() -> Option<String> {
-	Read::String(VSLANG)
-}
+pub fn ReadVSLanguage() -> Option<String> { Read::String(VSLANG) }
 
 pub const HOST:&str = "HOST";
 
 /// HOST: Host name for debug host detection.
-pub fn ReadHost() -> Option<String> {
-	Read::String(HOST)
-}
+pub fn ReadHost() -> Option<String> { Read::String(HOST) }
 
 pub const PORT:&str = "PORT";
 
 /// PORT: Process port for the test harness vendor server.
-pub fn ReadPortNumber() -> Option<u64> {
-	Read::Integer(PORT)
-}
+pub fn ReadPortNumber() -> Option<u64> { Read::Integer(PORT) }
 
 pub const DEBUG:&str = "DEBUG";
 
 /// DEBUG: Node debug namespaces.
-pub fn ReadDebug() -> Option<String> {
-	Read::String(DEBUG)
-}
+pub fn ReadDebug() -> Option<String> { Read::String(DEBUG) }
 
 pub const MOCHA_COLORS:&str = "MOCHA_COLORS";
 
 /// MOCHA_COLORS: Mocha color switch.
-pub fn ReadMochaColors() -> bool {
-	Read::Boolean(MOCHA_COLORS, false)
-}
+pub fn ReadMochaColors() -> bool { Read::Boolean(MOCHA_COLORS, false) }
 
 pub const NODE_DEBUG:&str = "NODE_DEBUG";
 
 /// NODE_DEBUG: Node debug namespaces for the vendor test harness.
-pub fn ReadNodeDebug() -> Option<String> {
-	Read::String(NODE_DEBUG)
-}
+pub fn ReadNodeDebug() -> Option<String> { Read::String(NODE_DEBUG) }
 
 pub const LAND_TESTSUPPORT_STDIO_MARKER:&str = "LAND_TESTSUPPORT_STDIO_MARKER";
 
-/// LAND_TESTSUPPORT_STDIO_MARKER: Marker file written by the stdio closed-pipe test.
+/// LAND_TESTSUPPORT_STDIO_MARKER: Marker file written by the stdio closed-pipe
+/// test.
 pub fn ReadLandTestSupportStdioMarker() -> Option<String> {
 	Read::String(LAND_TESTSUPPORT_STDIO_MARKER)
 }
@@ -486,13 +454,12 @@ pub fn ReadLandTestSupportStdioMarker() -> Option<String> {
 pub const LAND_REPL_PORT:&str = "LAND_REPL_PORT";
 
 /// LAND_REPL_PORT: Mountain REPL port for the test harness.
-pub fn ReadLandReplPort() -> Option<u64> {
-	Read::Integer(LAND_REPL_PORT)
-}
+pub fn ReadLandReplPort() -> Option<u64> { Read::Integer(LAND_REPL_PORT) }
 
 pub const LAND_REPL_TIMEOUT_MS:&str = "LAND_REPL_TIMEOUT_MS";
 
-/// LAND_REPL_TIMEOUT_MS: Mountain REPL timeout in milliseconds for the test harness.
+/// LAND_REPL_TIMEOUT_MS: Mountain REPL timeout in milliseconds for the test
+/// harness.
 pub fn ReadLandReplTimeoutMilliseconds() -> Option<u64> {
 	Read::Integer(LAND_REPL_TIMEOUT_MS)
 }
@@ -506,7 +473,8 @@ pub fn ReadLandReplRequire() -> Option<String> {
 
 pub const MOUNTAIN_APP_BINARY:&str = "MOUNTAIN_APP_BINARY";
 
-/// MOUNTAIN_APP_BINARY: Packaged Mountain binary override for first-launch tests.
+/// MOUNTAIN_APP_BINARY: Packaged Mountain binary override for first-launch
+/// tests.
 pub fn ReadMountainApplicationBinary() -> Option<String> {
 	Read::String(MOUNTAIN_APP_BINARY)
 }
@@ -514,9 +482,7 @@ pub fn ReadMountainApplicationBinary() -> Option<String> {
 pub const LAND_MODEL_WRITE:&str = "LAND_MODEL_WRITE";
 
 /// LAND_MODEL_WRITE: Rest model write switch used by tests.
-pub fn ReadLandModelWrite() -> bool {
-	Read::Boolean(LAND_MODEL_WRITE, false)
-}
+pub fn ReadLandModelWrite() -> bool { Read::Boolean(LAND_MODEL_WRITE, false) }
 
 pub const LAND_SERVE_GENERATED:&str = "LAND_SERVE_GENERATED";
 
@@ -549,9 +515,7 @@ pub fn ReadLandParityMarker() -> Option<String> {
 pub const LAND_INIT_MARKER:&str = "LAND_INIT_MARKER";
 
 /// LAND_INIT_MARKER: Initialization marker file for extension-host tests.
-pub fn ReadLandInitMarker() -> Option<String> {
-	Read::String(LAND_INIT_MARKER)
-}
+pub fn ReadLandInitMarker() -> Option<String> { Read::String(LAND_INIT_MARKER) }
 
 pub const LAND_HANDSHAKE_MARKER:&str = "LAND_HANDSHAKE_MARKER";
 
@@ -563,9 +527,7 @@ pub fn ReadLandHandshakeMarker() -> Option<String> {
 pub const LAND_VSCODE_OUT:&str = "LAND_VSCODE_OUT";
 
 /// LAND_VSCODE_OUT: Cocoon output directory override.
-pub fn ReadLandVSCodeOut() -> Option<String> {
-	Read::String(LAND_VSCODE_OUT)
-}
+pub fn ReadLandVSCodeOut() -> Option<String> { Read::String(LAND_VSCODE_OUT) }
 
 pub const LAND_INIT_DATA_FILE:&str = "LAND_INIT_DATA_FILE";
 
@@ -576,7 +538,8 @@ pub fn ReadLandInitDataFile() -> Option<String> {
 
 pub const LAND_ENVIRONMENT_DESCRIPTOR:&str = "LAND_ENVIRONMENT_DESCRIPTOR";
 
-/// LAND_ENVIRONMENT_DESCRIPTOR: Serialized environment descriptor for init-data assembly.
+/// LAND_ENVIRONMENT_DESCRIPTOR: Serialized environment descriptor for init-data
+/// assembly.
 pub fn ReadLandEnvironmentDescriptor() -> Option<String> {
 	Read::String(LAND_ENVIRONMENT_DESCRIPTOR)
 }
@@ -591,13 +554,13 @@ pub fn ReadLandStorageHome() -> Option<String> {
 pub const LAND_LOGS_DIR:&str = "LAND_LOGS_DIR";
 
 /// LAND_LOGS_DIR: Cocoon logs directory override.
-pub fn ReadLandLogsDirectory() -> Option<String> {
-	Read::String(LAND_LOGS_DIR)
-}
+pub fn ReadLandLogsDirectory() -> Option<String> { Read::String(LAND_LOGS_DIR) }
 
-pub const LAND_NORMALIZED_EXTENSIONS_FILE:&str = "LAND_NORMALIZED_EXTENSIONS_FILE";
+pub const LAND_NORMALIZED_EXTENSIONS_FILE:&str =
+	"LAND_NORMALIZED_EXTENSIONS_FILE";
 
-/// LAND_NORMALIZED_EXTENSIONS_FILE: Normalized extension inventory file override.
+/// LAND_NORMALIZED_EXTENSIONS_FILE: Normalized extension inventory file
+/// override.
 pub fn ReadLandNormalizedExtensionsFile() -> Option<String> {
 	Read::String(LAND_NORMALIZED_EXTENSIONS_FILE)
 }
@@ -611,7 +574,8 @@ pub fn ReadLandExtensionDirectories() -> Option<String> {
 
 pub const LAND_EXTENSION_DELTA_FILE:&str = "LAND_EXTENSION_DELTA_FILE";
 
-/// LAND_EXTENSION_DELTA_FILE: Extension delta file override for the Cocoon drive.
+/// LAND_EXTENSION_DELTA_FILE: Extension delta file override for the Cocoon
+/// drive.
 pub fn ReadLandExtensionDeltaFile() -> Option<String> {
 	Read::String(LAND_EXTENSION_DELTA_FILE)
 }
@@ -668,16 +632,12 @@ pub fn ReadMountainTLSCertificateAuthority() -> Option<String> {
 pub const VINE_AUTH_TOKEN:&str = "VINE_AUTH_TOKEN";
 
 /// VINE_AUTH_TOKEN: Vine relay authorization token.
-pub fn ReadVineAuthToken() -> Option<String> {
-	Read::String(VINE_AUTH_TOKEN)
-}
+pub fn ReadVineAuthToken() -> Option<String> { Read::String(VINE_AUTH_TOKEN) }
 
 pub const COCOON_GRPC_PORT:&str = "COCOON_GRPC_PORT";
 
 /// COCOON_GRPC_PORT: Cocoon gRPC stream port.
-pub fn ReadCocoongRPCPort() -> Option<u64> {
-	Read::Integer(COCOON_GRPC_PORT)
-}
+pub fn ReadCocoongRPCPort() -> Option<u64> { Read::Integer(COCOON_GRPC_PORT) }
 
 pub const VSCODE_NLS_CONFIG:&str = "VSCODE_NLS_CONFIG";
 
@@ -702,7 +662,8 @@ pub fn ReadVSCodeParentProcessID() -> Option<u64> {
 
 pub const VSCODE_WILL_SEND_MESSAGE_PORT:&str = "VSCODE_WILL_SEND_MESSAGE_PORT";
 
-/// VSCODE_WILL_SEND_MESSAGE_PORT: Whether VS Code sends the message port handshake.
+/// VSCODE_WILL_SEND_MESSAGE_PORT: Whether VS Code sends the message port
+/// handshake.
 pub fn ReadVSCodeWillSendMessagePort() -> bool {
 	Read::Boolean(VSCODE_WILL_SEND_MESSAGE_PORT, false)
 }
@@ -716,31 +677,24 @@ pub fn ReadVSCodeSmokeTestDriver() -> bool {
 
 pub const Mend:&str = "Mend";
 
-/// Mend: Cocoon LandFix log mode or comma-separated tag allowlist; off, short or long select a mode.
-pub fn ReadMend() -> Option<String> {
-	Read::String(Mend)
-}
+/// Mend: Cocoon LandFix log mode or comma-separated tag allowlist; off, short
+/// or long select a mode.
+pub fn ReadMend() -> Option<String> { Read::String(Mend) }
 
 pub const ProductCommit:&str = "ProductCommit";
 
 /// ProductCommit: Product commit override for init-data.
-pub fn ReadProductCommit() -> Option<String> {
-	Read::String(ProductCommit)
-}
+pub fn ReadProductCommit() -> Option<String> { Read::String(ProductCommit) }
 
 pub const ProductQuality:&str = "ProductQuality";
 
 /// ProductQuality: Product quality override for init-data.
-pub fn ReadProductQuality() -> Option<String> {
-	Read::String(ProductQuality)
-}
+pub fn ReadProductQuality() -> Option<String> { Read::String(ProductQuality) }
 
 pub const ProductVersion:&str = "ProductVersion";
 
 /// ProductVersion: Product version override for init-data.
-pub fn ReadProductVersion() -> Option<String> {
-	Read::String(ProductVersion)
-}
+pub fn ReadProductVersion() -> Option<String> { Read::String(ProductVersion) }
 
 pub const ProductURLProtocol:&str = "ProductURLProtocol";
 
@@ -752,16 +706,12 @@ pub fn ReadProductURLProtocol() -> Option<String> {
 pub const DebugServer:&str = "DebugServer";
 
 /// DebugServer: Cocoon debug server mode.
-pub fn ReadDebugServer() -> Option<String> {
-	Read::String(DebugServer)
-}
+pub fn ReadDebugServer() -> Option<String> { Read::String(DebugServer) }
 
 pub const DebugServerPort:&str = "DebugServerPort";
 
 /// DebugServerPort: Cocoon debug server port.
-pub fn ReadDebugServerPort() -> Option<u64> {
-	Read::Integer(DebugServerPort)
-}
+pub fn ReadDebugServerPort() -> Option<u64> { Read::Integer(DebugServerPort) }
 
 pub const DebugServerPortCocoon:&str = "DebugServerPortCocoon";
 
@@ -780,72 +730,52 @@ pub fn ReadDebugServerPortMountain() -> Option<u64> {
 pub const REST_BINARY_PATH:&str = "REST_BINARY_PATH";
 
 /// REST_BINARY_PATH: Rest CLI binary path override.
-pub fn ReadRestBinaryPath() -> Option<String> {
-	Read::String(REST_BINARY_PATH)
-}
+pub fn ReadRestBinaryPath() -> Option<String> { Read::String(REST_BINARY_PATH) }
 
 pub const PROD:&str = "PROD";
 
 /// PROD: Build define marking a production bundle.
-pub fn ReadProd() -> bool {
-	Read::Boolean(PROD, false)
-}
+pub fn ReadProd() -> bool { Read::Boolean(PROD, false) }
 
 pub const DEV:&str = "DEV";
 
 /// DEV: Build define marking a development bundle.
-pub fn ReadDev() -> bool {
-	Read::Boolean(DEV, false)
-}
+pub fn ReadDev() -> bool { Read::Boolean(DEV, false) }
 
 pub const __DEV__:&str = "__DEV__";
 
 /// __DEV__: Development flag used for injected tier overrides.
-pub fn ReadDevelopmentFlag() -> bool {
-	Read::Boolean(__DEV__, false)
-}
+pub fn ReadDevelopmentFlag() -> bool { Read::Boolean(__DEV__, false) }
 
 pub const Disable:&str = "Disable";
 
 /// Disable: Build define disabling optional features.
-pub fn ReadDisable() -> bool {
-	Read::Boolean(Disable, false)
-}
+pub fn ReadDisable() -> bool { Read::Boolean(Disable, false) }
 
 pub const DisableUIFixes:&str = "DisableUIFixes";
 
 /// DisableUIFixes: Build define disabling UI fixes.
-pub fn ReadDisableUIFixes() -> bool {
-	Read::Boolean(DisableUIFixes, false)
-}
+pub fn ReadDisableUIFixes() -> bool { Read::Boolean(DisableUIFixes, false) }
 
 pub const Render:&str = "Render";
 
 /// Render: Build define enabling renderer features.
-pub fn ReadRender() -> bool {
-	Read::Boolean(Render, true)
-}
+pub fn ReadRender() -> bool { Read::Boolean(Render, true) }
 
 pub const Smoke:&str = "Smoke";
 
 /// Smoke: Build define enabling the smoke-test driver.
-pub fn ReadSmoke() -> bool {
-	Read::Boolean(Smoke, false)
-}
+pub fn ReadSmoke() -> bool { Read::Boolean(Smoke, false) }
 
 pub const Capture:&str = "Capture";
 
 /// Capture: Build define enabling telemetry span capture.
-pub fn ReadCapture() -> bool {
-	Read::Boolean(Capture, true)
-}
+pub fn ReadCapture() -> bool { Read::Boolean(Capture, true) }
 
 pub const Emit:&str = "Emit";
 
 /// Emit: Build define enabling telemetry emission.
-pub fn ReadEmit() -> bool {
-	Read::Boolean(Emit, true)
-}
+pub fn ReadEmit() -> bool { Read::Boolean(Emit, true) }
 
 pub const TierRemoteProcedureCall:&str = "TierRemoteProcedureCall";
 
@@ -857,44 +787,32 @@ pub fn ReadTierRemoteProcedureCall() -> Option<String> {
 pub const TierHTTPProxy:&str = "TierHTTPProxy";
 
 /// TierHTTPProxy: HTTP proxy tier.
-pub fn ReadTierHTTPProxy() -> Option<String> {
-	Read::String(TierHTTPProxy)
-}
+pub fn ReadTierHTTPProxy() -> Option<String> { Read::String(TierHTTPProxy) }
 
 pub const TierLogger:&str = "TierLogger";
 
 /// TierLogger: Logger tier.
-pub fn ReadTierLogger() -> Option<String> {
-	Read::String(TierLogger)
-}
+pub fn ReadTierLogger() -> Option<String> { Read::String(TierLogger) }
 
 pub const TierFileSystem:&str = "TierFileSystem";
 
 /// TierFileSystem: File system tier.
-pub fn ReadTierFileSystem() -> Option<String> {
-	Read::String(TierFileSystem)
-}
+pub fn ReadTierFileSystem() -> Option<String> { Read::String(TierFileSystem) }
 
 pub const TierFindFiles:&str = "TierFindFiles";
 
 /// TierFindFiles: Find files tier.
-pub fn ReadTierFindFiles() -> Option<String> {
-	Read::String(TierFindFiles)
-}
+pub fn ReadTierFindFiles() -> Option<String> { Read::String(TierFindFiles) }
 
 pub const TierGlob:&str = "TierGlob";
 
 /// TierGlob: Glob tier.
-pub fn ReadTierGlob() -> Option<String> {
-	Read::String(TierGlob)
-}
+pub fn ReadTierGlob() -> Option<String> { Read::String(TierGlob) }
 
 pub const TierFileWatcher:&str = "TierFileWatcher";
 
 /// TierFileWatcher: File watcher tier.
-pub fn ReadTierFileWatcher() -> Option<String> {
-	Read::String(TierFileWatcher)
-}
+pub fn ReadTierFileWatcher() -> Option<String> { Read::String(TierFileWatcher) }
 
 pub const TierSchemeAssets:&str = "TierSchemeAssets";
 
@@ -913,16 +831,12 @@ pub fn ReadTierConfiguration() -> Option<String> {
 pub const TierDiagnostics:&str = "TierDiagnostics";
 
 /// TierDiagnostics: Diagnostics tier.
-pub fn ReadTierDiagnostics() -> Option<String> {
-	Read::String(TierDiagnostics)
-}
+pub fn ReadTierDiagnostics() -> Option<String> { Read::String(TierDiagnostics) }
 
 pub const TierClipboard:&str = "TierClipboard";
 
 /// TierClipboard: Clipboard tier.
-pub fn ReadTierClipboard() -> Option<String> {
-	Read::String(TierClipboard)
-}
+pub fn ReadTierClipboard() -> Option<String> { Read::String(TierClipboard) }
 
 pub const TierOpenExternal:&str = "TierOpenExternal";
 
@@ -955,44 +869,32 @@ pub fn ReadTierExtensionScan() -> Option<String> {
 pub const TierModuleCache:&str = "TierModuleCache";
 
 /// TierModuleCache: Module cache tier.
-pub fn ReadTierModuleCache() -> Option<String> {
-	Read::String(TierModuleCache)
-}
+pub fn ReadTierModuleCache() -> Option<String> { Read::String(TierModuleCache) }
 
 pub const TierTelemetry:&str = "TierTelemetry";
 
 /// TierTelemetry: Telemetry tier.
-pub fn ReadTierTelemetry() -> Option<String> {
-	Read::String(TierTelemetry)
-}
+pub fn ReadTierTelemetry() -> Option<String> { Read::String(TierTelemetry) }
 
 pub const TierIPC:&str = "TierIPC";
 
 /// TierIPC: IPC tier.
-pub fn ReadTierIPC() -> Option<String> {
-	Read::String(TierIPC)
-}
+pub fn ReadTierIPC() -> Option<String> { Read::String(TierIPC) }
 
 pub const TierTerminal:&str = "TierTerminal";
 
 /// TierTerminal: Terminal tier.
-pub fn ReadTierTerminal() -> Option<String> {
-	Read::String(TierTerminal)
-}
+pub fn ReadTierTerminal() -> Option<String> { Read::String(TierTerminal) }
 
 pub const TierSCM:&str = "TierSCM";
 
 /// TierSCM: Source control tier.
-pub fn ReadTierSCM() -> Option<String> {
-	Read::String(TierSCM)
-}
+pub fn ReadTierSCM() -> Option<String> { Read::String(TierSCM) }
 
 pub const TierDebug:&str = "TierDebug";
 
 /// TierDebug: Debug tier.
-pub fn ReadTierDebug() -> Option<String> {
-	Read::String(TierDebug)
-}
+pub fn ReadTierDebug() -> Option<String> { Read::String(TierDebug) }
 
 pub const TierLanguageFeatures:&str = "TierLanguageFeatures";
 
@@ -1004,9 +906,7 @@ pub fn ReadTierLanguageFeatures() -> Option<String> {
 pub const TierSearch:&str = "TierSearch";
 
 /// TierSearch: Search tier.
-pub fn ReadTierSearch() -> Option<String> {
-	Read::String(TierSearch)
-}
+pub fn ReadTierSearch() -> Option<String> { Read::String(TierSearch) }
 
 pub const TierOutputChannel:&str = "TierOutputChannel";
 
@@ -1018,51 +918,37 @@ pub fn ReadTierOutputChannel() -> Option<String> {
 pub const TierNativeHost:&str = "TierNativeHost";
 
 /// TierNativeHost: Native host tier.
-pub fn ReadTierNativeHost() -> Option<String> {
-	Read::String(TierNativeHost)
-}
+pub fn ReadTierNativeHost() -> Option<String> { Read::String(TierNativeHost) }
 
 pub const TierTreeView:&str = "TierTreeView";
 
 /// TierTreeView: Tree view tier.
-pub fn ReadTierTreeView() -> Option<String> {
-	Read::String(TierTreeView)
-}
+pub fn ReadTierTreeView() -> Option<String> { Read::String(TierTreeView) }
 
 pub const TierStorage:&str = "TierStorage";
 
 /// TierStorage: Storage tier.
-pub fn ReadTierStorage() -> Option<String> {
-	Read::String(TierStorage)
-}
+pub fn ReadTierStorage() -> Option<String> { Read::String(TierStorage) }
 
 pub const TierModel:&str = "TierModel";
 
 /// TierModel: Model tier.
-pub fn ReadTierModel() -> Option<String> {
-	Read::String(TierModel)
-}
+pub fn ReadTierModel() -> Option<String> { Read::String(TierModel) }
 
 pub const TierTasks:&str = "TierTasks";
 
 /// TierTasks: Tasks tier.
-pub fn ReadTierTasks() -> Option<String> {
-	Read::String(TierTasks)
-}
+pub fn ReadTierTasks() -> Option<String> { Read::String(TierTasks) }
 
 pub const TierAuth:&str = "TierAuth";
 
 /// TierAuth: Authentication tier.
-pub fn ReadTierAuth() -> Option<String> {
-	Read::String(TierAuth)
-}
+pub fn ReadTierAuth() -> Option<String> { Read::String(TierAuth) }
 
 pub const TierEncryption:&str = "TierEncryption";
 
 /// TierEncryption: Encryption tier.
-pub fn ReadTierEncryption() -> Option<String> {
-	Read::String(TierEncryption)
-}
+pub fn ReadTierEncryption() -> Option<String> { Read::String(TierEncryption) }
 
 pub const TierExtensionHost:&str = "TierExtensionHost";
 
@@ -1074,9 +960,7 @@ pub fn ReadTierExtensionHost() -> Option<String> {
 pub const TierWebSocket:&str = "TierWebSocket";
 
 /// TierWebSocket: WebSocket tier.
-pub fn ReadTierWebSocket() -> Option<String> {
-	Read::String(TierWebSocket)
-}
+pub fn ReadTierWebSocket() -> Option<String> { Read::String(TierWebSocket) }
 
 pub const TierCommandEventBroadcast:&str = "TierCommandEventBroadcast";
 
@@ -1088,27 +972,22 @@ pub fn ReadTierCommandEventBroadcast() -> Option<String> {
 pub const CARGO:&str = "CARGO";
 
 /// CARGO: Cargo executable override for toolchain probes and build launchers.
-pub fn ReadCargo() -> Option<String> {
-	Read::String(CARGO)
-}
+pub fn ReadCargo() -> Option<String> { Read::String(CARGO) }
 
 pub const RUSTC:&str = "RUSTC";
 
 /// RUSTC: rustc executable override for toolchain probes.
-pub fn ReadRustc() -> Option<String> {
-	Read::String(RUSTC)
-}
+pub fn ReadRustc() -> Option<String> { Read::String(RUSTC) }
 
 pub const RUSTDOC:&str = "RUSTDOC";
 
 /// RUSTDOC: rustdoc executable override for documentation verification.
-pub fn ReadRustdoc() -> Option<String> {
-	Read::String(RUSTDOC)
-}
+pub fn ReadRustdoc() -> Option<String> { Read::String(RUSTDOC) }
 
 pub const RUSTUP_TOOLCHAIN:&str = "RUSTUP_TOOLCHAIN";
 
-/// RUSTUP_TOOLCHAIN: Rust toolchain channel override for cargo, rustc and rustdoc probes.
+/// RUSTUP_TOOLCHAIN: Rust toolchain channel override for cargo, rustc and
+/// rustdoc probes.
 pub fn ReadRustupToolchain() -> Option<String> {
 	Read::String(RUSTUP_TOOLCHAIN)
 }
@@ -1116,16 +995,12 @@ pub fn ReadRustupToolchain() -> Option<String> {
 pub const NPM:&str = "NPM";
 
 /// NPM: npm executable override for host engine checks.
-pub fn ReadNpm() -> Option<String> {
-	Read::String(NPM)
-}
+pub fn ReadNpm() -> Option<String> { Read::String(NPM) }
 
 pub const PNPM:&str = "PNPM";
 
 /// PNPM: pnpm executable override for toolchain probes and launchers.
-pub fn ReadPnpm() -> Option<String> {
-	Read::String(PNPM)
-}
+pub fn ReadPnpm() -> Option<String> { Read::String(PNPM) }
 
 pub const LAND_NODE_VERSION:&str = "LAND_NODE_VERSION";
 
@@ -1137,30 +1012,22 @@ pub fn ReadLandNodeVersion() -> Option<String> {
 pub const LAND_NPM_VERSION:&str = "LAND_NPM_VERSION";
 
 /// LAND_NPM_VERSION: npm host version override for package engine checks.
-pub fn ReadLandNpmVersion() -> Option<String> {
-	Read::String(LAND_NPM_VERSION)
-}
+pub fn ReadLandNpmVersion() -> Option<String> { Read::String(LAND_NPM_VERSION) }
 
 pub const LAND_LINKER:&str = "LAND_LINKER";
 
 /// LAND_LINKER: Linker executable override for toolchain probes.
-pub fn ReadLandLinker() -> Option<String> {
-	Read::String(LAND_LINKER)
-}
+pub fn ReadLandLinker() -> Option<String> { Read::String(LAND_LINKER) }
 
 pub const PROTOC:&str = "PROTOC";
 
 /// PROTOC: protoc executable override for proto capability probes.
-pub fn ReadProtoc() -> Option<String> {
-	Read::String(PROTOC)
-}
+pub fn ReadProtoc() -> Option<String> { Read::String(PROTOC) }
 
 pub const TAURI_CLI:&str = "TAURI_CLI";
 
 /// TAURI_CLI: Tauri CLI executable override for toolchain probes.
-pub fn ReadTauriCLI() -> Option<String> {
-	Read::String(TAURI_CLI)
-}
+pub fn ReadTauriCLI() -> Option<String> { Read::String(TAURI_CLI) }
 
 pub const VCINSTALLDIR:&str = "VCINSTALLDIR";
 
@@ -1171,14 +1038,16 @@ pub fn ReadVisualCInstallDirectory() -> Option<String> {
 
 pub const VSINSTALLDIR:&str = "VSINSTALLDIR";
 
-/// VSINSTALLDIR: Visual Studio installation root used for MSVC capability probes.
+/// VSINSTALLDIR: Visual Studio installation root used for MSVC capability
+/// probes.
 pub fn ReadVisualStudioInstallDirectory() -> Option<String> {
 	Read::String(VSINSTALLDIR)
 }
 
 pub const VCToolsInstallDir:&str = "VCToolsInstallDir";
 
-/// VCToolsInstallDir: Visual C++ tools installation root used for MSVC capability probes.
+/// VCToolsInstallDir: Visual C++ tools installation root used for MSVC
+/// capability probes.
 pub fn ReadVisualCToolsInstallDirectory() -> Option<String> {
 	Read::String(VCToolsInstallDir)
 }
@@ -1186,8 +1055,6 @@ pub fn ReadVisualCToolsInstallDirectory() -> Option<String> {
 pub const LLVM_CONFIG:&str = "LLVM_CONFIG";
 
 /// LLVM_CONFIG: llvm-config executable override for LLVM capability probes.
-pub fn ReadLLVMConfiguration() -> Option<String> {
-	Read::String(LLVM_CONFIG)
-}
+pub fn ReadLLVMConfiguration() -> Option<String> { Read::String(LLVM_CONFIG) }
 
 use super::Read;

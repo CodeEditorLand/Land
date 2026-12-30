@@ -8,30 +8,32 @@
 //! - `Submit(Event)`: ignored paths return `Ignored` without consuming
 //!   capacity; otherwise delegates to the coalescer (latest kind per path,
 //!   sliding deadline, bounded capacity with drop-newest `Full`).
-//! - `Arm_After()`, `Tick(Generation)`, `Flush()`: expose the
-//!   coalescer's generation-checked timer contract as `Event` batches.
+//! - `Arm_After()`, `Tick(Generation)`, `Flush()`: expose the coalescer's
+//!   generation-checked timer contract as `Event` batches.
 //! - `Dispose()`: permanently closes the session and discards pending events.
 //! - `Pending`, `Generation`, `Is_Closed`, `Stats`, `Filtered`: read-only
 //!   views.
 //!
 //! ## Limits
 //!
-//! - No timer task: deadlines use the injected clock's monotonic uptime and
-//!   the caller arms `Hosted::Debounce::Timer`.
+//! - No timer task: deadlines use the injected clock's monotonic uptime and the
+//!   caller arms `Hosted::Debounce::Timer`.
 
 use std::{path::PathBuf, sync::Arc};
 
 use super::{Event, Ignore, Kind, Submit_Outcome, Tick_Outcome};
-use crate::Debounce::{
-	Arm,
-	Coalescer,
-	Dispose_Outcome,
-	Options,
-	Stats,
-	Submit_Outcome as Coalescer_Outcome,
-	Tick_Outcome as Coalescer_Tick,
+use crate::{
+	Debounce::{
+		Arm,
+		Coalescer,
+		Dispose_Outcome,
+		Options,
+		Stats,
+		Submit_Outcome as Coalescer_Outcome,
+		Tick_Outcome as Coalescer_Tick,
+	},
+	Time::{Clock, System_Clock},
 };
-use crate::Time::{Clock, System_Clock};
 
 /// One debounced watch scope with the shared skip predicate applied.
 pub struct Session {

@@ -41,7 +41,7 @@ pub fn Fn(Store:&Path, Name:&str) -> Result<String, String> {
 /// The canonical digest of an already-open family table, streamed in the
 /// table's key order: key, NUL, value bytes and newline per row.
 pub(super) fn From_Table<T:ReadableTable<&'static str, &'static [u8]>>(
-	Table:&T
+	Table:&T,
 ) -> Result<String, String> {
 	let mut Hasher = Hosted::Digest::Stream::Struct::New();
 

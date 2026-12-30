@@ -15,8 +15,8 @@
 //!
 //! - HMAC-SHA256 only; unkeyed digests use `super::Bytes`, `super::Stream` or
 //!   `super::SHA512`.
-//! - Constant-time comparison covers equal-length tags only; a length
-//!   mismatch is rejected before comparing bytes.
+//! - Constant-time comparison covers equal-length tags only; a length mismatch
+//!   is rejected before comparing bytes.
 
 /// HMAC-SHA256 tag of `Bytes` under `Key`.
 pub fn Sign(Key:&[u8], Bytes:&[u8]) -> [u8; 32] {

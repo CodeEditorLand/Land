@@ -7,8 +7,8 @@
 //!   disabled a build never reads or writes the cache.
 //! - `Context::Of() -> Option<Context>`: resolves the cache directory from
 //!   `LAND_REACTOR_BUILD_CACHE` (absolute, or relative to the workspace root)
-//!   or `<Hosted::Cache::Shared::Root(workspace)>/emit-cache`, so worktrees
-//!   and agents of one checkout share emit records; the workspace root is the
+//!   or `<Hosted::Cache::Shared::Root(workspace)>/emit-cache`, so worktrees and
+//!   agents of one checkout share emit records; the workspace root is the
 //!   nearest ancestor `Cargo.toml` with a `[workspace]` table. It also reads
 //!   the cache limits below.
 //! - `Write_At(&Context, At, Text, Producer)`: key the output by normalized
@@ -20,13 +20,13 @@
 //!   path and record the output digest atomically.
 //! - `Decide(At, Text, Producer, Variant, DryRun) -> Option<Decision>`: the
 //!   narrow public entry for a caller-owned form/save pipeline (the codegen
-//!   `Eliminated::Stage`). The key adds the caller's `Variant` tag (for
-//!   example the checked validator plus the script gate). `Decision::Hit()`
-//!   answers whether the recorded input digest and the existing output file's
-//!   SHA-256 both match, so the caller may skip its form/validate/save work and
-//!   report unchanged; `Decision::Commit(Final)` records the output digest on a
-//!   miss (never in a dry run, and `DryRun` also disables hit-timestamp
-//!   refresh). `None` when the cache is disabled or the emit cannot be keyed.
+//!   `Eliminated::Stage`). The key adds the caller's `Variant` tag (for example
+//!   the checked validator plus the script gate). `Decision::Hit()` answers
+//!   whether the recorded input digest and the existing output file's SHA-256
+//!   both match, so the caller may skip its form/validate/save work and report
+//!   unchanged; `Decision::Commit(Final)` records the output digest on a miss
+//!   (never in a dry run, and `DryRun` also disables hit-timestamp refresh).
+//!   `None` when the cache is disabled or the emit cannot be keyed.
 //! - `MUST` never fail a build because cache I/O failed: an unreadable,
 //!   malformed or unwritable manifest degrades to a miss and the existing path
 //!   still writes the output.
@@ -341,9 +341,15 @@ fn Source_Fingerprint(Workspace:&Path) -> std::result::Result<String, String> {
 	let mut Material = Vec::new();
 
 	for (Crate, Root) in [
-		("Eliminate", Workspace.join("Substrate").join("Eliminate").join("Source")),
+		(
+			"Eliminate",
+			Workspace.join("Substrate").join("Eliminate").join("Source"),
+		),
 		("Hosted", Workspace.join("Substrate").join("Hosted").join("Source")),
-		("Syntactic", Workspace.join("Substrate").join("Syntactic").join("Source")),
+		(
+			"Syntactic",
+			Workspace.join("Substrate").join("Syntactic").join("Source"),
+		),
 		(
 			"Generator",
 			Workspace
@@ -353,7 +359,6 @@ fn Source_Fingerprint(Workspace:&Path) -> std::result::Result<String, String> {
 				.join("Source"),
 		),
 	] {
-
 		let mut Files = Vec::new();
 
 		Hosted::Cache::Collect_Sources::Fn(&Root, &Root, &mut Files)?;
@@ -398,9 +403,13 @@ fn Key_Of(At:&Path, Text:&str, Producer:&str, Context:&Context) -> Option<Key> {
 /// The key of one emit under a caller variant tag.
 fn Key_Of_Variant(
 	At:&Path,
+
 	Text:&str,
+
 	Producer:&str,
+
 	Variant:&str,
+
 	Context:&Context,
 ) -> Option<Key> {
 	let Path = Key_Path(At, &Context.CWD, &Context.Workspace)?;
@@ -903,9 +912,7 @@ pub struct Decision {
 impl Decision {
 	/// Whether the recorded input digest and the existing output digest both
 	/// match, so the caller may report unchanged without forming or saving.
-	pub fn Hit(&self) -> bool {
-		matches!(&self.Plan, Some(Plan) if Plan.Hit)
-	}
+	pub fn Hit(&self) -> bool { matches!(&self.Plan, Some(Plan) if Plan.Hit) }
 
 	/// Record `Final` as the output digest of a miss. A no-op on a dry run or
 	/// when the emit could not be keyed.

@@ -5,13 +5,9 @@ impl Trait for bool {
 		quote! { #self }
 	}
 
-	fn Cell_Type(&self) -> &'static str {
-		"bool"
-	}
+	fn Cell_Type(&self) -> &'static str { "bool" }
 
-	fn Cell_Default(&self) -> &'static str {
-		"false"
-	}
+	fn Cell_Default(&self) -> &'static str { "false" }
 }
 
 use proc_macro2::TokenStream;

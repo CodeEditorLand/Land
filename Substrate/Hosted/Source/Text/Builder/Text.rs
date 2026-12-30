@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Struct::Text(<Value>) -> &mut Struct`: appends one text fragment to
-//!   the buffer in place.
+//! - `Struct::Text(<Value>) -> &mut Struct`: appends one text fragment to the
+//!   buffer in place.
 //!
 //! ## Limits
 //!

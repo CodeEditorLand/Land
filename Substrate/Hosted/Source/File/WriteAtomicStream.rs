@@ -77,7 +77,8 @@ pub fn Fn<Source:Read>(At:&Path, mut Source:Source) -> Result<u64, String> {
 	drop(File);
 
 	if let Ok(Metadata) = std::fs::metadata(At) {
-		if let Err(Error) = std::fs::set_permissions(&Temp, Metadata.permissions())
+		if let Err(Error) =
+			std::fs::set_permissions(&Temp, Metadata.permissions())
 		{
 			let _ = std::fs::remove_file(&Temp);
 
@@ -96,7 +97,8 @@ pub fn Fn<Source:Read>(At:&Path, mut Source:Source) -> Result<u64, String> {
 /// Whether `Name` is one of this writer's sibling temporary file names:
 /// `.<target>.<pid>.<unique>.tmp`.
 pub fn Is_Temp(Name:&str) -> bool {
-	let Some(Body) = Name.strip_prefix('.').and_then(|Each| Each.strip_suffix(".tmp"))
+	let Some(Body) =
+		Name.strip_prefix('.').and_then(|Each| Each.strip_suffix(".tmp"))
 	else {
 		return false;
 	};

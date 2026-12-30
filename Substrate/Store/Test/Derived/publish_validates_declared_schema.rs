@@ -119,5 +119,4 @@ fn Fn() {
 }
 
 use redb::{ReadableDatabase, ReadableTable};
-
 use LibraryStore::Derived::{Column, Kind, Publish, Read, Row, Value};

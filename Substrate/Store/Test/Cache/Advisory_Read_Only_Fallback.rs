@@ -36,7 +36,9 @@ fn Fn() {
 
 	assert!(LibraryStore::Cache::FactScan::Session::Open(&Empty).is_err());
 
-	assert!(LibraryStore::Cache::FactScan::Session::Open_Advisory(&Empty).is_err());
+	assert!(
+		LibraryStore::Cache::FactScan::Session::Open_Advisory(&Empty).is_err()
+	);
 
 	// With no database yet the advisory open becomes the strict writer.
 	let Fresh = Configuration(Root.join("fresh"));
@@ -83,10 +85,7 @@ fn Fn() {
 
 	assert_eq!(Reader.Count(), Ok(1));
 
-	assert_eq!(
-		Reader.Keys().expect("keys"),
-		vec![String::from("stored")]
-	);
+	assert_eq!(Reader.Keys().expect("keys"), vec![String::from("stored")]);
 
 	assert_eq!(Reader.Write(&crate::Build_Envelope("skipped")), Ok(false));
 

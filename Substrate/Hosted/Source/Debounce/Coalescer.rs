@@ -9,12 +9,12 @@
 //!   `Uptime() + Delay`) while under capacity, or replaces an existing key's
 //!   value and deadline (latest value wins, counted coalesced). Refuses a new
 //!   key at capacity as `Full` and anything after dispose as `Closed`.
-//! - `Submit_At(Key, Value, At) -> Submit_Outcome`: the same insertion
-//!   measured from an explicit monotonic uptime reading; owners that restore
+//! - `Submit_At(Key, Value, At) -> Submit_Outcome`: the same insertion measured
+//!   from an explicit monotonic uptime reading; owners that restore
 //!   already-aged entries after an admission refusal pass `Uptime()` (or
 //!   `Uptime() - Delay` for an entry that is due now).
-//! - `Arm_After() -> Option<Arm>`: earliest remaining delay and the
-//!   generation to carry, or `None` when empty or closed.
+//! - `Arm_After() -> Option<Arm>`: earliest remaining delay and the generation
+//!   to carry, or `None` when empty or closed.
 //! - `Tick(Generation) -> Tick_Outcome`: rejects a generation mismatch as
 //!   `Stale`; on a match advances the generation and returns every entry with
 //!   `Deadline <= Uptime()` as `Ready` in ascending key order, or `Pending`
@@ -39,11 +39,7 @@
 //! - All counters saturate; deadlines that overflow `Duration` fall back to
 //!   `Now` (ready immediately).
 
-use std::{
-	collections::BTreeMap,
-	sync::Arc,
-	time::Duration,
-};
+use std::{collections::BTreeMap, sync::Arc, time::Duration};
 
 use super::{
 	Arm,

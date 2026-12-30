@@ -8,9 +8,9 @@
 //!   `LibraryStore::Cache`.
 //! - Values MUST NOT be JSON: the only encoder and decoder is
 //!   `LibraryStore::Cache::FactScan::Record`.
-//! - Cache tables live in their own bounded redb database, never in the
-//!   durable `Knowledge.redb` store: a cache record is advisory and may be
-//!   lost, pruned or cleared without affecting committed facts.
+//! - Cache tables live in their own bounded redb database, never in the durable
+//!   `Knowledge.redb` store: a cache record is advisory and may be lost, pruned
+//!   or cleared without affecting committed facts.
 //!
 //! ## Limits
 //!

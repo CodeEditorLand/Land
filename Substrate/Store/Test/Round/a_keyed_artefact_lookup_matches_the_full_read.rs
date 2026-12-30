@@ -5,9 +5,9 @@
 //! - `Fn` pins the `a_keyed_artefact_lookup_matches_the_full_read` case as
 //!   authored: the keyed lookup equals the `Ask::Fn` row for a present pair,
 //!   answers `None` for an absent pair, refuses an absent store by name, and
-//!   reports the same fault as the full read for a malformed record. A
-//!   one-need `Junction::Fn` resolves a valid key beside a malformed row under
-//!   another key.
+//!   reports the same fault as the full read for a malformed record. A one-need
+//!   `Junction::Fn` resolves a valid key beside a malformed row under another
+//!   key.
 
 #[test]
 fn Fn() {
@@ -79,6 +79,7 @@ fn Fn() {
 
 	Malformed(
 		"keyed-schema",
+
 		br#"{"Schema":"Land.Knowledge.Artefact/1","Element":"Rest","Kind":"Tree","At":"tree","Digest":"d","Variant":""}"#,
 	);
 
@@ -153,8 +154,9 @@ fn Malformed(Name:&str, Bytes:&[u8]) {
 	let Full = LibraryStore::Runtime::Ask::Fn(&Fixture.Store())
 		.expect_err("the full read refuses the malformed record");
 
-	let Keyed = LibraryStore::Runtime::Ask::One::Fn(&Fixture.Store(), "Rest", "Tree")
-		.expect_err("the keyed read refuses the malformed record");
+	let Keyed =
+		LibraryStore::Runtime::Ask::One::Fn(&Fixture.Store(), "Rest", "Tree")
+			.expect_err("the keyed read refuses the malformed record");
 
 	assert_eq!(
 		Keyed, Full,

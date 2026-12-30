@@ -18,8 +18,8 @@
 //! - `AttemptPolicy::backoff_for_attempt` MUST default to the fixed `backoff`
 //!   delay, and `RetryPolicy` MUST forward its per-attempt schedule through it.
 //! - The shared `Hosted::Execution::BestEffort::RetryPolicy` MUST plug into the
-//!   operation runtime through its `AttemptPolicy` implementation, and a
-//!   caller adapter MUST be able to classify errors and set `best_effort`.
+//!   operation runtime through its `AttemptPolicy` implementation, and a caller
+//!   adapter MUST be able to classify errors and set `best_effort`.
 //!
 //! ## Limits
 //!
@@ -35,15 +35,8 @@ use std::{
 	time::Duration,
 };
 
-use ::Hosted::Execution::BestEffort::{
-	RetryPolicy,
-	Retryable,
-};
-use ::Reactor::Operation::{
-	AttemptPolicy,
-	OperationError,
-	Outcome,
-};
+use ::Hosted::Execution::BestEffort::{RetryPolicy, Retryable};
+use ::Reactor::Operation::{AttemptPolicy, OperationError, Outcome};
 
 use super::Operation_Support::{forward, next, runtime};
 
@@ -383,12 +376,11 @@ impl AttemptPolicy<Arc<std::io::Error>> for IOBestEffort {
 #[test]
 fn BestEffort_Adapter_Plugs_Into_AttemptPolicy() {
 	runtime().block_on(async {
-		let Exponential =
-			IOBestEffort(RetryPolicy::with_exponential_backoff(
-				4,
-				Duration::from_millis(5),
-				Duration::from_millis(15),
-			));
+		let Exponential = IOBestEffort(RetryPolicy::with_exponential_backoff(
+			4,
+			Duration::from_millis(5),
+			Duration::from_millis(15),
+		));
 
 		assert_eq!(
 			<IOBestEffort as AttemptPolicy<Arc<std::io::Error>>>::backoff_for_attempt(

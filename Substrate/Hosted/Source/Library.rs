@@ -25,10 +25,10 @@
 //!   decoding (`Decode`).
 //! - `Digest` owns SHA-256 file, byte and incremental stream digests (`File`,
 //!   `Bytes`, `Stream`), one-shot SHA-512 (`SHA512`), HMAC-SHA256 signing and
-//!   verification (`HMAC`), FNV-1a 32/64-bit digests (`Fnv32`, `Fnv64`) and
-//!   the SHA-256 shape validators (`Is_Valid` for either case, `Is_Canonical`
-//!   for the lowercase spelling `Bytes` emits); it is the one digest and MAC
-//!   owner for every Element and Substrate.
+//!   verification (`HMAC`), FNV-1a 32/64-bit digests (`Fnv32`, `Fnv64`) and the
+//!   SHA-256 shape validators (`Is_Valid` for either case, `Is_Canonical` for
+//!   the lowercase spelling `Bytes` emits); it is the one digest and MAC owner
+//!   for every Element and Substrate.
 //! - `Identity` owns typed identifier newtypes (`RequestID`, `SessionID`,
 //!   `RunID`, `CorrelationID`), UUID v4 minting (hyphenated and simple) and
 //!   validation (`UUID`), OS-backed random bytes/hex (`Random`), a thread-safe
@@ -188,8 +188,9 @@
 //!   policy is read from one place. `Platform::Process` owns child process
 //!   leases (Windows kill-on-close Job Objects, Unix process groups),
 //!   cross-platform tree termination, verified stale-owner sweeps and the
-//!   panic/exit release hook; `Platform::Memory` owns the one available-physical
-//!   memory snapshot (`Available_Bytes`) that `Execution::Worker` sizes pools from.
+//!   panic/exit release hook; `Platform::Memory` owns the one
+//!   available-physical memory snapshot (`Available_Bytes`) that
+//!   `Execution::Worker` sizes pools from.
 //! - `Time` owns wall-clock epoch readings (`Now_Seconds`, `Now_Millis`,
 //!   `Now_Micros`, `Now_Nanos`, `Unix_Millis`, `Unix_Nanos`) with one pre-epoch
 //!   fallback, injectable clocks (`Clock`, `System_Clock`, `Manual_Clock`), the

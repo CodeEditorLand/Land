@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Root(Root) -> PathBuf`: the shared cache base directory for the
-//!   checkout that owns `Root`: `<Shared_Workspace>/Target/build-reactor`.
+//! - `Root(Root) -> PathBuf`: the shared cache base directory for the checkout
+//!   that owns `Root`: `<Shared_Workspace>/Target/build-reactor`.
 //!   `Shared_Workspace` is the workspace root `Hosted::File::Workspace_Root`
 //!   resolves from `Root` (falling back to `Root` itself when no ancestor
 //!   declares a `[workspace]`), replaced by the main checkout root when that
@@ -28,7 +28,8 @@ pub fn Root(Root:&Path) -> PathBuf {
 	let Workspace = crate::File::Workspace_Root::Fn(Root)
 		.unwrap_or_else(|| Root.to_path_buf());
 
-	let Shared = Main_Workspace(&Workspace).unwrap_or_else(|| Workspace.clone());
+	let Shared =
+		Main_Workspace(&Workspace).unwrap_or_else(|| Workspace.clone());
 
 	let Shared = crate::File::Canonical::Fn(&Shared);
 
@@ -66,9 +67,7 @@ fn Main_Workspace(Workspace:&Path) -> Option<PathBuf> {
 	let Text = std::fs::read_to_string(&Dot_Git).ok()?;
 
 	let Pointer = Text.lines().find_map(|Line| {
-		Line.trim()
-			.strip_prefix("gitdir:")
-			.map(|Rest| Rest.trim().to_string())
+		Line.trim().strip_prefix("gitdir:").map(|Rest| Rest.trim().to_string())
 	})?;
 
 	let Git_Dir = Join(Workspace, &Pointer);

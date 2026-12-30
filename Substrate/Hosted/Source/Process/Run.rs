@@ -36,6 +36,10 @@
 //! - `Stdin::Piped` pipes stdin and keeps the write end open for the whole run
 //!   without writing; the handle closes when the run settles or its future is
 //!   dropped.
+//! - `Outcome::Usage` records the child aggregate through
+//!   `Platform::Process::Usage`: Windows reads the owned job lease accounting
+//!   before it drops, Unix subtracts reaped-child snapshots around the wait,
+//!   and other targets leave `None` fields.
 //!
 //! ## Limits
 //!
@@ -73,6 +77,9 @@ pub async fn Await_Observed(
 ) -> Result<Outcome, Error> {
 	let Started = Instant::now();
 
+	#[cfg(all(unix, not(target_family = "wasm")))]
+	let Before_Children = crate::Platform::Process::Usage::Read_Children();
+
 	let mut Spawn = Command::from(super::Spawn::Build_Command(Specification));
 
 	Spawn.kill_on_drop(true);
@@ -95,7 +102,7 @@ pub async fn Await_Observed(
 	// descendants behind. Failure to attach keeps the existing tree guard and
 	// direct-child kill as the fallback.
 	#[cfg(windows)]
-	let _Process_Lease = PID.and_then(|PID| {
+	let Process_Lease = PID.and_then(|PID| {
 		crate::Platform::Process::Lease::Attach(
 			PID,
 			crate::Platform::Process::Policy::Owned,
@@ -227,6 +234,22 @@ pub async fn Await_Observed(
 
 	let InputError = Input_Error.lock().unwrap_or_else(Recover).clone();
 
+	#[cfg(windows)]
+	let Usage = match &Process_Lease {
+		Some(Lease) => Lease.Usage(),
+
+		None => crate::Platform::Process::Usage::Usage::default(),
+	};
+
+	#[cfg(all(unix, not(target_family = "wasm")))]
+	let Usage = crate::Platform::Process::Usage::Subtract(
+		Before_Children,
+		crate::Platform::Process::Usage::Read_Children(),
+	);
+
+	#[cfg(not(any(windows, all(unix, not(target_family = "wasm")))))]
+	let Usage = crate::Platform::Process::Usage::Usage::default();
+
 	Ok(Outcome {
 		Status:Settled,
 		ExitCode,
@@ -235,6 +258,7 @@ pub async fn Await_Observed(
 		Stderr,
 		InputError,
 		Elapsed:Started.elapsed(),
+		Usage,
 	})
 }
 

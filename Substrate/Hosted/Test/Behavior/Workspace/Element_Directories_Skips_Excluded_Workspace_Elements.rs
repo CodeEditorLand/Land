@@ -28,6 +28,7 @@ fn Fn() {
 
 	std::fs::write(
 		Root.join("Cargo.toml"),
+
 		"[workspace]\nmembers = [\"Element/Air\"]\nexclude = [\"Element/Water\"]\n\n[workspace.dependencies]\nAir = { path = \"Element/Air\" }\n",
 	)
 	.expect("write workspace manifest");
@@ -47,7 +48,10 @@ fn Fn() {
 	);
 
 	assert_eq!(
-		Hosted::Workspace::Relative_Path(&Root, &Element.join("Water").join("Core")),
+		Hosted::Workspace::Relative_Path(
+			&Root,
+			&Element.join("Water").join("Core")
+		),
 		"Element/Water/Core"
 	);
 

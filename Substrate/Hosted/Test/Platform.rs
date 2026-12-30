@@ -433,8 +433,5 @@ fn Unix_Is_Alive_Maps_EPERM_To_Alive_And_ESRCH_To_Dead() {
 
 	let _ = Child.wait();
 
-	assert!(
-		!Is_Alive(PID),
-		"reaped child PID {PID} must report dead"
-	);
+	assert!(!Is_Alive(PID), "reaped child PID {PID} must report dead");
 }

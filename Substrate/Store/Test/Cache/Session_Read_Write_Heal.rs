@@ -90,10 +90,7 @@ fn Fn() {
 
 	assert_eq!(Session.Write(&Second), Ok(true));
 
-	assert_eq!(
-		Session.Write_Raw("key-1", b"LFC1not-a-record"),
-		Ok(true)
-	);
+	assert_eq!(Session.Write_Raw("key-1", b"LFC1not-a-record"), Ok(true));
 
 	assert!(Session.Read("key-1").is_none());
 
@@ -106,10 +103,7 @@ fn Fn() {
 	assert_eq!(Keys, vec![String::from("key-1"), String::from("key-2")]);
 
 	// Stateless readers see the same rows while the session is open.
-	assert_eq!(
-		LibraryStore::Cache::FactScan::Count::Fn(&Config),
-		Ok(2)
-	);
+	assert_eq!(LibraryStore::Cache::FactScan::Count::Fn(&Config), Ok(2));
 
 	assert!(
 		LibraryStore::Cache::FactScan::Read::Fn(&Config, "key-1").is_some()
@@ -162,10 +156,7 @@ fn Fn() {
 
 	assert!(!Missing.Directory.exists());
 
-	assert_eq!(
-		LibraryStore::Cache::FactScan::Count::Fn(&Missing),
-		Ok(0)
-	);
+	assert_eq!(LibraryStore::Cache::FactScan::Count::Fn(&Missing), Ok(0));
 
 	TestSupport::Scratch::Clean::Fn(&Root);
 }

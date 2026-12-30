@@ -83,7 +83,9 @@ fn Fn() {
 
 	assert_eq!(Session.Flush(), Ok(1));
 
-	assert!(LibraryStore::Cache::FactScan::Read::Fn(&Config, "key-1").is_some());
+	assert!(
+		LibraryStore::Cache::FactScan::Read::Fn(&Config, "key-1").is_some()
+	);
 
 	assert_eq!(Session.Flush(), Ok(0), "an empty batch commits nothing");
 
@@ -152,10 +154,7 @@ fn Fn() {
 		Ok(true)
 	);
 
-	assert_eq!(
-		LibraryStore::Cache::FactScan::Count::Fn(&Drop_Config),
-		Ok(2)
-	);
+	assert_eq!(LibraryStore::Cache::FactScan::Count::Fn(&Drop_Config), Ok(2));
 
 	// Prune commits the buffered batch before enforcing the budget.
 	let Prune_Config = Configuration(Root.join("prune-cache"), 256, 0);
@@ -172,10 +171,7 @@ fn Fn() {
 
 	assert_eq!(Prune_Session.Prune(1, &Clock), Ok(2));
 
-	assert_eq!(
-		LibraryStore::Cache::FactScan::Count::Fn(&Prune_Config),
-		Ok(0)
-	);
+	assert_eq!(LibraryStore::Cache::FactScan::Count::Fn(&Prune_Config), Ok(0));
 
 	drop(Prune_Session);
 

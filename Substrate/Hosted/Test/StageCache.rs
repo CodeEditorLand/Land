@@ -12,11 +12,11 @@
 //!   marker, and a rewritten slot never lets the old identity hit.
 //! - `Record_Refuses_A_Marker_From_Another_Identity`: a marker built for
 //!   another identity is refused and never becomes a hit.
-//! - `Probe_Rejects_CorruptAndPoisonedMarkers`: corrupt entry bytes, a
-//!   wrongly typed payload, a foreign schema, a payload with another identity,
-//!   a tampered output digest, rewritten output rows with a consistent digest,
-//!   an empty output list and a marker with a mismatched output digest are
-//!   misses; `Record` refuses empty or inconsistent markers and heals the slot.
+//! - `Probe_Rejects_CorruptAndPoisonedMarkers`: corrupt entry bytes, a wrongly
+//!   typed payload, a foreign schema, a payload with another identity, a
+//!   tampered output digest, rewritten output rows with a consistent digest, an
+//!   empty output list and a marker with a mismatched output digest are misses;
+//!   `Record` refuses empty or inconsistent markers and heals the slot.
 //! - `Probe_Reports_MissingCorruptOutputsAndPartialRegeneration`: removing,
 //!   corrupting or replacing a declared output with a directory misses; a
 //!   partial regeneration recorded with an empty digest for a missing output
@@ -25,19 +25,19 @@
 //!   temp sibling is ignored by a hit and swept by collection; an absent or
 //!   truncated entry is a miss that `Record` heals; a partial sibling output
 //!   never hides a missing recorded output.
-//! - `Probe_Reports_EvictedEntriesAsMissAndRebuilds`: explicit eviction,
-//!   clear and capacity collection make the stage miss; a re-record hits again.
+//! - `Probe_Reports_EvictedEntriesAsMissAndRebuilds`: explicit eviction, clear
+//!   and capacity collection make the stage miss; a re-record hits again.
 //! - `Probe_Reports_UncacheableIdentity`: an incomplete or unsafe identity is
 //!   uncacheable and never recorded.
-//! - `Probe_Reports_DisabledCacheAndRecordRefuses`: with
-//!   `LAND_REACTOR_BUILD=0` the probe is `Uncached`/`Cache_Disabled`,
-//!   `Record` writes nothing and the slot stays absent.
+//! - `Probe_Reports_DisabledCacheAndRecordRefuses`: with `LAND_REACTOR_BUILD=0`
+//!   the probe is `Uncached`/`Cache_Disabled`, `Record` writes nothing and the
+//!   slot stays absent.
 //! - `Digest_Outputs_IsOrderSensitiveAndMatchesRecordedMarker`: the canonical
 //!   output digest is deterministic, order-sensitive and matches
 //!   `Hosted::Stage::Digest_Parts` over the recorded `At` and `Digest` rows.
-//! - `SharedRootResolvesWorktreesAndOverride`: a linked git worktree
-//!   (`.git` pointer + `commondir`) resolves the same shared cache base as the
-//!   main workspace, a plain checkout resolves its own workspace, and
+//! - `SharedRootResolvesWorktreesAndOverride`: a linked git worktree (`.git`
+//!   pointer + `commondir`) resolves the same shared cache base as the main
+//!   workspace, a plain checkout resolves its own workspace, and
 //!   `LAND_SHARED_CACHE` overrides the base absolutely or relative to the
 //!   shared workspace.
 //! - `RecordStoresObjectsAndProbeRestoreRepairsAnotherWorktreeRoot`: `Record`
@@ -52,12 +52,12 @@
 //!   `Sweep_Objects` keeps referenced and young objects, removes old
 //!   unreferenced objects and stale atomic-write temp files, and leaves
 //!   non-canonical names untouched.
-//! - `RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot`: a
-//!   directory output is stored as its verified `Hosted::Digest::Tree::Manifest`
-//!   at `trees/<tree-digest>` plus child file objects; another worktree root
-//!   misses on `Probe` and is repaired to a `Hit` by `Probe_Restore`; a tampered
-//!   page is repaired; a stale extra file, corrupt child object or corrupt
-//!   manifest never hits; re-recording heals both objects.
+//! - `RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot`: a directory
+//!   output is stored as its verified `Hosted::Digest::Tree::Manifest` at
+//!   `trees/<tree-digest>` plus child file objects; another worktree root
+//!   misses on `Probe` and is repaired to a `Hit` by `Probe_Restore`; a
+//!   tampered page is repaired; a stale extra file, corrupt child object or
+//!   corrupt manifest never hits; re-recording heals both objects.
 //! - `RecordStoresSectionBytesAndProbeRestoreUsesSectionHook`: a
 //!   `Target/Knowledge.redb#...` section output is stored as verified canonical
 //!   bytes; `Probe_Restore` never restores sections without a hook;
@@ -65,9 +65,9 @@
 //!   hits only when the hook restores the section; corrupt objects skip the
 //!   hook, mismatched reader bytes store nothing, and virtual derivation
 //!   identity rows are never read, stored or restored.
-//! - `RecordStoresFileSectionSelectorAndRestoresWholeFile`: a
-//!   `file#Selector` output is stored and restored as the whole file at the
-//!   path before `#`, and a corrupt object never restores.
+//! - `RecordStoresFileSectionSelectorAndRestoresWholeFile`: a `file#Selector`
+//!   output is stored and restored as the whole file at the path before `#`,
+//!   and a corrupt object never restores.
 //! - `CollectKeepsDirectoryChildrenAndSectionObjects`: collection keeps the
 //!   referenced directory manifest, its child file objects and section objects
 //!   while the marker is leased, sweeps an unreferenced orphan, and removes the
@@ -278,10 +278,7 @@ fn Probe_Explains_Stale_Identity_From_Previous_Marker() {
 		Files_Current,
 	);
 
-	assert_eq!(
-		Configuration_Changed.Why(),
-		Why_Rebuilt::Configuration_Changed
-	);
+	assert_eq!(Configuration_Changed.Why(), Why_Rebuilt::Configuration_Changed);
 
 	let Generator_Changed = Probe(
 		&Manager,
@@ -324,7 +321,10 @@ fn Record_Refuses_A_Marker_From_Another_Identity() {
 
 	let Marker = Marker_Of(
 		&Other,
-		vec![Output { At:String::from("output.txt"), Digest:String::from("digest") }],
+		vec![Output {
+			At:String::from("output.txt"),
+			Digest:String::from("digest"),
+		}],
 	);
 
 	assert!(!Record(&Manager, &Root, &Identity, &Marker));
@@ -363,7 +363,8 @@ fn Probe_Rejects_CorruptAndPoisonedMarkers() {
 	let Entry = Root.join("cache").join(Key.Relative_Path());
 
 	// 1. Truncated/corrupt entry bytes are a miss, never a hit.
-	std::fs::write(&Entry, b"{\"Schema\":\"land.stage-cache/1\"").expect("corrupt entry");
+	std::fs::write(&Entry, b"{\"Schema\":\"land.stage-cache/1\"")
+		.expect("corrupt entry");
 
 	let Corrupt = Probe(&Manager, &Identity, Files_Current);
 
@@ -429,9 +430,7 @@ fn Probe_Rejects_CorruptAndPoisonedMarkers() {
 
 	Tampered_Digest.Output_Digest = String::from("tampered");
 
-	Manager
-		.Write(&Key, &Tampered_Digest)
-		.expect("write tampered digest");
+	Manager.Write(&Key, &Tampered_Digest).expect("write tampered digest");
 
 	let Tampered = Probe(&Manager, &Identity, Files_Current);
 
@@ -462,7 +461,8 @@ fn Probe_Rejects_CorruptAndPoisonedMarkers() {
 	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
 	// 7. An empty output list written directly (legacy or poisoned) never hits.
-	let Empty = Marker::New("Test.Stage", &Identity, &Digest_Outputs(&[]), Vec::new());
+	let Empty =
+		Marker::New("Test.Stage", &Identity, &Digest_Outputs(&[]), Vec::new());
 
 	Manager.Write(&Key, &Empty).expect("write empty marker");
 
@@ -510,7 +510,8 @@ fn Probe_Reports_MissingCorruptOutputsAndPartialRegeneration() {
 
 	let First_Digest = Hosted::Digest::File::Fn(&First).expect("digest first");
 
-	let Second_Digest = Hosted::Digest::File::Fn(&Second).expect("digest second");
+	let Second_Digest =
+		Hosted::Digest::File::Fn(&Second).expect("digest second");
 
 	let Manager = Manager_Of(&Root);
 
@@ -572,7 +573,10 @@ fn Probe_Reports_MissingCorruptOutputsAndPartialRegeneration() {
 
 	let Sentinel = vec![
 		Output_At(&First, &First_Digest),
-		Output { At:Second.to_string_lossy().into_owned(), Digest:String::new() },
+		Output {
+			At:Second.to_string_lossy().into_owned(),
+			Digest:String::new(),
+		},
 	];
 
 	let Sentinel_Marker = Marker_Of(&Identity, Sentinel);
@@ -674,7 +678,8 @@ fn Probe_Reports_InterruptedWriteAndIgnoresTempSiblings() {
 	// A truncated target entry is corrupt and misses; recording heals it.
 	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
-	std::fs::write(&Entry, b"{\"Schema\":\"land.stage-cache/1\"").expect("truncate entry");
+	std::fs::write(&Entry, b"{\"Schema\":\"land.stage-cache/1\"")
+		.expect("truncate entry");
 
 	let Truncated = Probe(&Manager, &Identity, Files_Current);
 
@@ -878,11 +883,8 @@ fn Probe_Reports_DisabledCacheAndRecordRefuses() {
 
 	let Saved = std::env::var_os("LAND_REACTOR_BUILD");
 
-	let _Restore = Environment_Restore {
-		Name:"LAND_REACTOR_BUILD",
-
-		Saved:Saved.clone(),
-	};
+	let _Restore =
+		Environment_Restore { Name:"LAND_REACTOR_BUILD", Saved:Saved.clone() };
 
 	// SAFETY: every test in this binary holds Serial_Guard and the RAII guard
 	// restores the exact previous value before the next test can run.
@@ -952,17 +954,11 @@ fn SharedRootResolvesWorktreesAndOverride() {
 
 	std::fs::create_dir_all(&Linked).expect("linked worktree directory");
 
-	std::fs::write(
-		Main.join("Cargo.toml"),
-		"[workspace]\nmembers = []\n",
-	)
-	.expect("main manifest");
+	std::fs::write(Main.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.expect("main manifest");
 
-	std::fs::write(
-		Linked.join("Cargo.toml"),
-		"[workspace]\nmembers = []\n",
-	)
-	.expect("linked manifest");
+	std::fs::write(Linked.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.expect("linked manifest");
 
 	std::fs::write(Main.join(".git/worktrees/wt/commondir"), "../..\n")
 		.expect("commondir");
@@ -1004,7 +1000,10 @@ fn SharedRootResolvesWorktreesAndOverride() {
 		std::env::set_var("LAND_SHARED_CACHE", "relative-cache");
 	}
 
-	assert_eq!(Hosted::Cache::Shared::Root(&Linked), Main.join("relative-cache"));
+	assert_eq!(
+		Hosted::Cache::Shared::Root(&Linked),
+		Main.join("relative-cache")
+	);
 
 	drop(_Restore);
 
@@ -1027,11 +1026,8 @@ fn RecordStoresObjectsAndProbeRestoreRepairsAnotherWorktreeRoot() {
 
 	std::fs::create_dir_all(&Second_Root).expect("second root");
 
-	std::fs::write(
-		Workspace.join("Cargo.toml"),
-		"[workspace]\nmembers = []\n",
-	)
-	.expect("workspace manifest");
+	std::fs::write(Workspace.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.expect("workspace manifest");
 
 	let At = "Element/Common/Generated.ts";
 
@@ -1060,13 +1056,19 @@ fn RecordStoresObjectsAndProbeRestoreRepairsAnotherWorktreeRoot() {
 
 	assert!(Record(&Manager, &First_Root, &Identity, &Marker));
 
-	assert_eq!(Read_Object(&Manager, &Digest).as_deref(), Some(Content.as_slice()));
+	assert_eq!(
+		Read_Object(&Manager, &Digest).as_deref(),
+		Some(Content.as_slice())
+	);
 
 	assert!(Manager.Root().join(Objects_Directory).join(&Digest).is_file());
 
 	let Second_Output = Second_Root.join(At);
 
-	assert_eq!(Files_Current_At(&Second_Root, &Marker.Outputs), Output_State::Missing);
+	assert_eq!(
+		Files_Current_At(&Second_Root, &Marker.Outputs),
+		Output_State::Missing
+	);
 
 	let Missing = Probe(&Other, &Identity, |Outputs| {
 		Files_Current_At(&Second_Root, Outputs)
@@ -1080,11 +1082,17 @@ fn RecordStoresObjectsAndProbeRestoreRepairsAnotherWorktreeRoot() {
 
 	assert!(Restored.Is_Hit());
 
-	assert_eq!(std::fs::read(&Second_Output).expect("restored output"), Content);
+	assert_eq!(
+		std::fs::read(&Second_Output).expect("restored output"),
+		Content
+	);
 
 	// A corrupt object never restores and never hits.
-	std::fs::write(Manager.Root().join(Objects_Directory).join(&Digest), b"poisoned")
-		.expect("corrupt object");
+	std::fs::write(
+		Manager.Root().join(Objects_Directory).join(&Digest),
+		b"poisoned",
+	)
+	.expect("corrupt object");
 
 	std::fs::remove_file(&Second_Output).expect("remove restored output");
 
@@ -1103,10 +1111,12 @@ fn RecordStoresObjectsAndProbeRestoreRepairsAnotherWorktreeRoot() {
 	// Re-recording heals the corrupt object; restore hits again.
 	assert!(Record(&Manager, &First_Root, &Identity, &Marker));
 
-	assert!(Probe_Restore(&Other, &Second_Root, &Identity, |Outputs| {
-		Files_Current_At(&Second_Root, Outputs)
-	})
-	.Is_Hit());
+	assert!(
+		Probe_Restore(&Other, &Second_Root, &Identity, |Outputs| {
+			Files_Current_At(&Second_Root, Outputs)
+		})
+		.Is_Hit()
+	);
 
 	assert_eq!(std::fs::read(&Second_Output).expect("healed output"), Content);
 
@@ -1132,8 +1142,11 @@ fn CollectRemovesOrphanObjectsAndRespectsLeases() {
 
 	let Limits = Hosted::Cache::Limits {
 		Max_Entries:0,
+
 		Max_Age:None,
+
 		Max_Bytes:Some(1),
+
 		Temp_Grace:Duration::ZERO,
 		..Hosted::Cache::Limits::default()
 	};
@@ -1238,11 +1251,8 @@ fn SweepObjectsRemovesOnlyOldUnreferencedCanonicalAndTempFiles() {
 
 	Referenced_Set.insert(Referenced.clone());
 
-	let Removed = Sweep_Objects(
-		&Manager,
-		&Referenced_Set,
-		Duration::from_secs(300),
-	);
+	let Removed =
+		Sweep_Objects(&Manager, &Referenced_Set, Duration::from_secs(300));
 
 	assert_eq!(2, Removed);
 
@@ -1275,11 +1285,8 @@ fn RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot() {
 
 	std::fs::create_dir_all(&Second_Root).expect("second root");
 
-	std::fs::write(
-		Workspace.join("Cargo.toml"),
-		"[workspace]\nmembers = []\n",
-	)
-	.expect("workspace manifest");
+	std::fs::write(Workspace.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.expect("workspace manifest");
 
 	let At = "Documentation/Manual";
 
@@ -1287,8 +1294,7 @@ fn RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot() {
 
 	std::fs::create_dir_all(First_Dir.join("Pages")).expect("manual tree");
 
-	std::fs::write(First_Dir.join("README.md"), b"# Manual\n")
-		.expect("readme");
+	std::fs::write(First_Dir.join("README.md"), b"# Manual\n").expect("readme");
 
 	std::fs::write(First_Dir.join("Pages").join("Guide.md"), b"# Guide\n")
 		.expect("guide");
@@ -1305,11 +1311,7 @@ fn RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot() {
 
 	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
 
-	let Outputs = vec![Output {
-		At:At.to_string(),
-
-		Digest:Digest.clone(),
-	}];
+	let Outputs = vec![Output { At:At.to_string(), Digest:Digest.clone() }];
 
 	let Marker = Marker_Of(&Identity, Outputs);
 
@@ -1327,9 +1329,7 @@ fn RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot() {
 		2
 	);
 
-	assert!(Tree_Object_Path(&Manager, &Digest)
-		.expect("tree path")
-		.is_file());
+	assert!(Tree_Object_Path(&Manager, &Digest).expect("tree path").is_file());
 
 	assert_eq!(Read_Object(&Manager, &Digest), None);
 
@@ -1362,9 +1362,7 @@ fn RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot() {
 	);
 
 	assert_eq!(
-		Hosted::Digest::Tree::Directory(&Second_Dir)
-			.expect("restored tree")
-			.0,
+		Hosted::Digest::Tree::Directory(&Second_Dir).expect("restored tree").0,
 		Digest
 	);
 
@@ -1500,10 +1498,12 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 
 	let Restored = std::cell::Cell::new(false);
 
-	let Current = |_Outputs:&[Output]| match Present.get() {
-		true => Output_State::Current,
+	let Current = |_Outputs:&[Output]| {
+		match Present.get() {
+			true => Output_State::Current,
 
-		false => Output_State::Missing,
+			false => Output_State::Missing,
+		}
 	};
 
 	let Hook = |Output:&Output, Verified:&[u8]| {
@@ -1519,7 +1519,8 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 	};
 
 	assert!(
-		Probe_Restore_With(&Manager, &Root, &Identity, &Current, &Hook).Is_Hit()
+		Probe_Restore_With(&Manager, &Root, &Identity, &Current, &Hook)
+			.Is_Hit()
 	);
 
 	assert!(!Restored.get());
@@ -1557,7 +1558,8 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 	.expect("corrupt section");
 
 	assert!(
-		!Probe_Restore_With(&Manager, &Root, &Identity, &Current, &Hook).Is_Hit()
+		!Probe_Restore_With(&Manager, &Root, &Identity, &Current, &Hook)
+			.Is_Hit()
 	);
 
 	assert!(!Restored.get());
@@ -1569,11 +1571,13 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 	}));
 
 	assert!(
-		Probe_Restore_With(&Manager, &Root, &Identity, &Current, &Hook).Is_Hit()
+		Probe_Restore_With(&Manager, &Root, &Identity, &Current, &Hook)
+			.Is_Hit()
 	);
 
 	// A reader whose bytes do not hash to the recorded digest stores nothing.
-	let Other_Identity = Identity_Of("generator/1", "input-b", "configuration-a");
+	let Other_Identity =
+		Identity_Of("generator/1", "input-b", "configuration-a");
 
 	std::fs::remove_file(Object_Path(&Manager, &Digest).expect("object path"))
 		.expect("remove section object");
@@ -1653,7 +1657,8 @@ fn RecordStoresFileSectionSelectorAndRestoresWholeFile() {
 
 	let Manager = Manager_Of(&Root);
 
-	let At = "Element/Cocoon/Source/Protocol/Generated/ReversePolicy.ts#RouteFacts";
+	let At =
+		"Element/Cocoon/Source/Protocol/Generated/ReversePolicy.ts#RouteFacts";
 
 	let Path = "Element/Cocoon/Source/Protocol/Generated/ReversePolicy.ts";
 
@@ -1759,9 +1764,8 @@ fn CollectKeepsDirectoryChildrenAndSectionObjects() {
 
 	std::fs::write(Dir.join("B.txt"), b"beta").expect("write b");
 
-	let Dir_Digest = Hosted::Digest::Tree::Directory(&Dir)
-		.expect("tree digest")
-		.0;
+	let Dir_Digest =
+		Hosted::Digest::Tree::Directory(&Dir).expect("tree digest").0;
 
 	let Section_At = "Target/Knowledge.redb#DerivedStateAuthority";
 
@@ -1791,7 +1795,6 @@ fn CollectKeepsDirectoryChildrenAndSectionObjects() {
 
 	let Outputs = vec![
 		Output { At:String::from("Generated/Tree"), Digest:Dir_Digest.clone() },
-
 		Output { At:Section_At.to_string(), Digest:Section_Digest.clone() },
 	];
 
@@ -1805,14 +1808,12 @@ fn CollectKeepsDirectoryChildrenAndSectionObjects() {
 
 	let Beta = Hosted::Digest::Bytes::Fn(b"beta");
 
-	assert!(Tree_Object_Path(&Manager, &Dir_Digest)
-		.expect("tree path")
-		.is_file());
+	assert!(
+		Tree_Object_Path(&Manager, &Dir_Digest).expect("tree path").is_file()
+	);
 
 	for Digest in [&Alpha, &Beta, &Section_Digest] {
-		assert!(Object_Path(&Manager, Digest)
-			.expect("object path")
-			.is_file());
+		assert!(Object_Path(&Manager, Digest).expect("object path").is_file());
 	}
 
 	let Key = Identity.Key().expect("identity key");
@@ -1833,14 +1834,12 @@ fn CollectKeepsDirectoryChildrenAndSectionObjects() {
 
 	assert!(!Object_Path(&Manager, &Orphan).expect("orphan path").exists());
 
-	assert!(Tree_Object_Path(&Manager, &Dir_Digest)
-		.expect("tree path")
-		.is_file());
+	assert!(
+		Tree_Object_Path(&Manager, &Dir_Digest).expect("tree path").is_file()
+	);
 
 	for Digest in [&Alpha, &Beta, &Section_Digest] {
-		assert!(Object_Path(&Manager, Digest)
-			.expect("object path")
-			.is_file());
+		assert!(Object_Path(&Manager, Digest).expect("object path").is_file());
 	}
 
 	drop(Lease);
@@ -1851,14 +1850,12 @@ fn CollectKeepsDirectoryChildrenAndSectionObjects() {
 
 	assert_eq!(Evicted.Entries, 0);
 
-	assert!(!Tree_Object_Path(&Manager, &Dir_Digest)
-		.expect("tree path")
-		.exists());
+	assert!(
+		!Tree_Object_Path(&Manager, &Dir_Digest).expect("tree path").exists()
+	);
 
 	for Digest in [&Alpha, &Beta, &Section_Digest] {
-		assert!(!Object_Path(&Manager, Digest)
-			.expect("object path")
-			.exists());
+		assert!(!Object_Path(&Manager, Digest).expect("object path").exists());
 	}
 
 	let _ = std::fs::remove_dir_all(&Root);
@@ -1969,13 +1966,11 @@ fn OutputsCurrentAtChecksFilesFileSectionsAndDirectories() {
 
 			Digest:Hosted::Digest::Bytes::Fn(b"file"),
 		},
-
 		Output {
 			At:Section_At.to_string(),
 
 			Digest:Hosted::Digest::Bytes::Fn(b"policy"),
 		},
-
 		Output {
 			At:Dir_At.to_string(),
 
@@ -1985,18 +1980,13 @@ fn OutputsCurrentAtChecksFilesFileSectionsAndDirectories() {
 		},
 	];
 
-	assert_eq!(
-		Outputs_Current_At(&Root, &Outputs),
-		Output_State::Current
-	);
+	assert_eq!(Outputs_Current_At(&Root, &Outputs), Output_State::Current);
 
 	assert_eq!(
 		Outputs_Current_At(
 			&Root,
 			&[Output {
-				At:String::from(
-					"Target/Knowledge.redb#DerivedStateAuthority"
-				),
+				At:String::from("Target/Knowledge.redb#DerivedStateAuthority"),
 
 				Digest:Hosted::Digest::Bytes::Fn(b"x"),
 			}]
@@ -2018,20 +2008,14 @@ fn OutputsCurrentAtChecksFilesFileSectionsAndDirectories() {
 
 	std::fs::write(Root.join(File_At), b"other").expect("change file");
 
-	assert_eq!(
-		Outputs_Current_At(&Root, &Outputs),
-		Output_State::Changed
-	);
+	assert_eq!(Outputs_Current_At(&Root, &Outputs), Output_State::Changed);
 
 	std::fs::write(Root.join(File_At), b"file").expect("restore file");
 
 	std::fs::write(Root.join("Generated").join("Policy.ts"), b"other")
 		.expect("change policy");
 
-	assert_eq!(
-		Outputs_Current_At(&Root, &Outputs),
-		Output_State::Changed
-	);
+	assert_eq!(Outputs_Current_At(&Root, &Outputs), Output_State::Changed);
 
 	std::fs::write(Root.join("Generated").join("Policy.ts"), b"policy")
 		.expect("restore policy");
@@ -2039,18 +2023,12 @@ fn OutputsCurrentAtChecksFilesFileSectionsAndDirectories() {
 	std::fs::write(Root.join(Dir_At).join("Item.txt"), b"other")
 		.expect("change item");
 
-	assert_eq!(
-		Outputs_Current_At(&Root, &Outputs),
-		Output_State::Changed
-	);
+	assert_eq!(Outputs_Current_At(&Root, &Outputs), Output_State::Changed);
 
 	std::fs::remove_file(Root.join(Dir_At).join("Item.txt"))
 		.expect("remove item");
 
-	assert_eq!(
-		Outputs_Current_At(&Root, &Outputs),
-		Output_State::Missing
-	);
+	assert_eq!(Outputs_Current_At(&Root, &Outputs), Output_State::Missing);
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
@@ -2083,33 +2061,38 @@ use std::{
 	time::Duration,
 };
 
-use Hosted::Cache::{
-	Manager::{Evict, Manager, Read},
-	Policy::Struct as Policy,
+use Hosted::{
+	Cache::{
+		Manager::{Evict, Manager, Read},
+		Policy::Struct as Policy,
+	},
+	Stage::{
+		Cache::{
+			Collect,
+			Digest_Outputs,
+			Files_Current,
+			Files_Current_At,
+			Identity,
+			Marker,
+			Objects_Directory,
+			Output,
+			Output_State,
+			Outputs_Current_At,
+			Probe,
+			Probe_Restore,
+			Probe_Restore_With,
+			Read_Object,
+			Read_Tree_Object,
+			Record,
+			Record_With,
+			Store_Object,
+			Store_Tree_Object,
+			Sweep_Objects,
+			Sweep_Trees,
+			Tree_Object_Path,
+			Trees_Directory,
+		},
+		Cache_Status,
+		Why_Rebuilt,
+	},
 };
-use Hosted::Stage::Cache::{
-	Collect,
-	Digest_Outputs,
-	Files_Current,
-	Files_Current_At,
-	Identity,
-	Marker,
-	Objects_Directory,
-	Output,
-	Output_State,
-	Outputs_Current_At,
-	Probe,
-	Probe_Restore,
-	Probe_Restore_With,
-	Read_Object,
-	Read_Tree_Object,
-	Record,
-	Record_With,
-	Sweep_Objects,
-	Sweep_Trees,
-	Store_Object,
-	Store_Tree_Object,
-	Tree_Object_Path,
-	Trees_Directory,
-};
-use Hosted::Stage::{Cache_Status, Why_Rebuilt};

@@ -1250,14 +1250,14 @@ fn Variant_Separates_Checked_And_Unchecked_Keys() {
 
 	let Input = "{\"A\":1}\n";
 
-	let Unchecked = Key_Of(&At, Input, "Test", &Context).expect("unchecked key");
+	let Unchecked =
+		Key_Of(&At, Input, "Test", &Context).expect("unchecked key");
 
 	let Checked = Key_Of_Variant(&At, Input, "Test", "checked/1", &Context)
 		.expect("checked key");
 
-	let Other =
-		Key_Of_Variant(&At, Input, "Test", "checked/2", &Context)
-			.expect("other key");
+	let Other = Key_Of_Variant(&At, Input, "Test", "checked/2", &Context)
+		.expect("other key");
 
 	assert_ne!(Checked.Input, Unchecked.Input);
 

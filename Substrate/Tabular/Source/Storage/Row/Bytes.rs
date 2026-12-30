@@ -28,4 +28,9 @@ pub fn Fn(
 }
 
 use rayon::prelude::*;
-use redb::{ReadTransaction, ReadableTable, ReadableTableMetadata, TableDefinition};
+use redb::{
+	ReadTransaction,
+	ReadableTable,
+	ReadableTableMetadata,
+	TableDefinition,
+};

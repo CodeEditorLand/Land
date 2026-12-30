@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Writing the same diagnostics twice returns `0` on the second write
-//!   (an unchanged rewrite writes zero rows) and leaves the rows unchanged.
+//! - Writing the same diagnostics twice returns `0` on the second write (an
+//!   unchanged rewrite writes zero rows) and leaves the rows unchanged.
 //! - Changing one diagnostic writes one row; removing one inserts nothing and
 //!   drops the stale row; the stored rows equal the incoming set after every
 //!   write.
@@ -60,11 +60,7 @@ fn Fn() {
 
 	assert_eq!(Read(), vec![First.clone(), Mutated.clone()]);
 
-	assert_eq!(
-		Write(&[Mutated.clone()]),
-		0,
-		"removing a row inserts nothing"
-	);
+	assert_eq!(Write(&[Mutated.clone()]), 0, "removing a row inserts nothing");
 
 	assert_eq!(Read(), vec![Mutated]);
 

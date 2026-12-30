@@ -9,8 +9,8 @@
 //!   registry and the resolver share one default. `LAND_FACT_CACHE_DIR`
 //!   overrides the directory; `LAND_FACT_CACHE_MAX_BYTES` overrides the byte
 //!   budget; `LAND_FACT_SCAN_THREADS` sets the scan thread count (clamped
-//!   `1..=64`, `0` or invalid = the global rayon pool); the commit batch
-//!   bounds keep the Hosted defaults (`Default_Batch_Records` and
+//!   `1..=64`, `0` or invalid = the global rayon pool); the commit batch bounds
+//!   keep the Hosted defaults (`Default_Batch_Records` and
 //!   `Default_Batch_Bytes`).
 //! - `MUST` default the directory to `$CARGO_TARGET_DIR/fact-cache` when that
 //!   variable is set, else `Fallback_Directory` (the caller's build-output

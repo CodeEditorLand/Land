@@ -12,8 +12,8 @@
 //!
 //! ## Limits
 //!
-//! - Clears every producer's records in the configured cache database; keys
-//!   are content-addressed, so other producers only pay recomputation.
+//! - Clears every producer's records in the configured cache database; keys are
+//!   content-addressed, so other producers only pay recomputation.
 
 /// Remove every record of the cache database.
 pub fn Fn(

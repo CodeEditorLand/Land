@@ -21,12 +21,11 @@ hosts the vanilla extension host in-process; [`Grove`][Grove] 🌳 is the
 workspace; [`Maintain`][Maintain] 💪🏻 owns generation (`Codegen Protocol`,
 `Codegen Surface`, `Codegen LanguageFeatureSurface`, `Codegen Reverse` and
 `Codegen MainThreadProtocol`) and provides the `Rust` CLI verbs. Telemetry is
-`OTLP`-only and a development
-opt-in; [`Vine`][Vine] 🌿 gRPC is loopback with a token and optional `TLS`;
-`Maintain Build` selects a `--Profile <name>` (for example `debug`,
-`debug-electron`, `production`, `release`, `web-browser`, `bundler-preparation`,
-`oxc-bundle`, `swc-bundle`, and route profiles such as `debug-electron-bundled`)
-and a shell `--Variant <name>`.
+`OTLP`-only and a development opt-in; [`Vine`][Vine] 🌿 gRPC is loopback with a
+token and optional `TLS`; `Maintain Build` selects a `--Profile <name>` (for
+example `debug`, `debug-electron`, `production`, `release`, `web-browser`,
+`bundler-preparation`, `oxc-bundle`, `swc-bundle`, and route profiles such as
+`debug-electron-bundled`) and a shell `--Variant <name>`.
 
 ---
 
@@ -520,8 +519,8 @@ flowchart TD
 
 [`Mountain`][Mountain] ⛰️'s telemetry layer sends spans from `Rust` directly to
 the `OTLP` collector through the host-neutral `Console::Telemetry` pipe
-(`Console::Telemetry::Emit::Traces::Span_Gated`). Its build-time constants
-live in
+(`Console::Telemetry::Emit::Traces::Span_Gated`). Its build-time constants live
+in
 `Element/Mountain/Configuration/Source/Binary/Build/Support/Telemetry/Constants.rs`.
 
 ### Telemetry Kill Switch ⚙️

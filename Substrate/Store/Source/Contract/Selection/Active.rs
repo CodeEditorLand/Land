@@ -4,9 +4,7 @@
 pub fn Fn(Store:&std::path::Path) -> Result<Type, String> {
 	crate::Foundation::Family::Read_Row::Fn::<Type>(
 		Store,
-
 		Tabular::Storage::Table::Structure::Flow::Selection::Const,
-
 		"Active",
 	)?
 	.ok_or_else(|| {

@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn(<Store>) -> Result<Type, String>` MUST join the active write
-//!   transaction, then an active read scope, before opening the store
-//!   read-only once and holding one read transaction for every family table.
+//!   transaction, then an active read scope, before opening the store read-only
+//!   once and holding one read transaction for every family table.
 //! - `Digest(<Name>)` MUST compute the family's canonical table digest by
 //!   streaming the table in key order, without materializing its rows.
 //! - `Count(<Name>)` MUST answer redb's stored row count without decoding any
@@ -29,7 +29,7 @@
 /// A single-open read snapshot over every declared family table.
 #[derive(Clone)]
 pub struct Type {
-	Tables:Rc<
+	Tables: Rc<
 		std::collections::BTreeMap<
 			String,
 			TableDefinition<'static, &'static str, &'static [u8]>,
@@ -132,10 +132,12 @@ fn Tables() -> Rc<
 
 fn Shared_Read() -> Option<Rc<Read_State>> {
 	Read_Active.with(|Cell| {
-		Cell.borrow().as_ref().and_then(|Snapshot| match &Snapshot.Source {
-			Source::Read(State) => Some(Rc::clone(State)),
+		Cell.borrow().as_ref().and_then(|Snapshot| {
+			match &Snapshot.Source {
+				Source::Read(State) => Some(Rc::clone(State)),
 
-			Source::Active => None,
+				Source::Active => None,
+			}
 		})
 	})
 }
@@ -196,9 +198,7 @@ pub fn Rows(
 		});
 	}
 
-	With_Read(Store, |Read| {
-		Tabular::Storage::Row::Bytes::Fn(Read, At)
-	})
+	With_Read(Store, |Read| Tabular::Storage::Row::Bytes::Fn(Read, At))
 }
 
 impl Type {
@@ -220,26 +220,8 @@ impl Type {
 		let At = self.Table(Name)?;
 
 		match &self.Source {
-			Source::Read(State) => match State.Read.open_table(At) {
-				Ok(Table) => Table_Digest::From_Table(&Table),
-
-				Err(redb::TableError::TableDoesNotExist(_)) => {
-					Ok(String::new())
-				},
-
-				Err(Problem) => {
-					Err(format!("open family table `{Name}`: {Problem}"))
-				},
-			},
-
-			Source::Active => Active.with(|Cell| {
-				let Borrow = Cell.borrow();
-
-				let Some(Write) = Borrow.as_ref() else {
-					return Err(String::from("active transaction unavailable"));
-				};
-
-				match Write.open_table(At) {
+			Source::Read(State) => {
+				match State.Read.open_table(At) {
 					Ok(Table) => Table_Digest::From_Table(&Table),
 
 					Err(redb::TableError::TableDoesNotExist(_)) => {
@@ -250,7 +232,33 @@ impl Type {
 						Err(format!("open family table `{Name}`: {Problem}"))
 					},
 				}
-			}),
+			},
+
+			Source::Active => {
+				Active.with(|Cell| {
+					let Borrow = Cell.borrow();
+
+					let Some(Write) = Borrow.as_ref() else {
+						return Err(String::from(
+							"active transaction unavailable",
+						));
+					};
+
+					match Write.open_table(At) {
+						Ok(Table) => Table_Digest::From_Table(&Table),
+
+						Err(redb::TableError::TableDoesNotExist(_)) => {
+							Ok(String::new())
+						},
+
+						Err(Problem) => {
+							Err(format!(
+								"open family table `{Name}`: {Problem}"
+							))
+						},
+					}
+				})
+			},
 		}
 	}
 
@@ -259,33 +267,13 @@ impl Type {
 		let At = self.Table(Name)?;
 
 		match &self.Source {
-			Source::Read(State) => match State.Read.open_table(At) {
-				Ok(Table) => Ok(Table
-					.len()
-					.map_err(|Problem| {
-						format!("count family table `{Name}`: {Problem}")
-					})? as usize),
-
-				Err(redb::TableError::TableDoesNotExist(_)) => Ok(0),
-
-				Err(Problem) => {
-					Err(format!("open family table `{Name}`: {Problem}"))
-				},
-			},
-
-			Source::Active => Active.with(|Cell| {
-				let Borrow = Cell.borrow();
-
-				let Some(Write) = Borrow.as_ref() else {
-					return Err(String::from("active transaction unavailable"));
-				};
-
-				match Write.open_table(At) {
-					Ok(Table) => Ok(Table
-						.len()
-						.map_err(|Problem| {
+			Source::Read(State) => {
+				match State.Read.open_table(At) {
+					Ok(Table) => {
+						Ok(Table.len().map_err(|Problem| {
 							format!("count family table `{Name}`: {Problem}")
-						})? as usize),
+						})? as usize)
+					},
 
 					Err(redb::TableError::TableDoesNotExist(_)) => Ok(0),
 
@@ -293,7 +281,37 @@ impl Type {
 						Err(format!("open family table `{Name}`: {Problem}"))
 					},
 				}
-			}),
+			},
+
+			Source::Active => {
+				Active.with(|Cell| {
+					let Borrow = Cell.borrow();
+
+					let Some(Write) = Borrow.as_ref() else {
+						return Err(String::from(
+							"active transaction unavailable",
+						));
+					};
+
+					match Write.open_table(At) {
+						Ok(Table) => {
+							Ok(Table.len().map_err(|Problem| {
+								format!(
+									"count family table `{Name}`: {Problem}"
+								)
+							})? as usize)
+						},
+
+						Err(redb::TableError::TableDoesNotExist(_)) => Ok(0),
+
+						Err(Problem) => {
+							Err(format!(
+								"open family table `{Name}`: {Problem}"
+							))
+						},
+					}
+				})
+			},
 		}
 	}
 
@@ -334,42 +352,46 @@ impl Type {
 				Ok(Out)
 			},
 
-			Source::Active => Active.with(|Cell| {
-				let Borrow = Cell.borrow();
+			Source::Active => {
+				Active.with(|Cell| {
+					let Borrow = Cell.borrow();
 
-				let Some(Write) = Borrow.as_ref() else {
-					return Err(String::from("active transaction unavailable"));
-				};
-
-				let Table = match Write.open_table(At) {
-					Ok(Table) => Table,
-
-					Err(redb::TableError::TableDoesNotExist(_)) => {
-						return Ok(Vec::new());
-					},
-
-					Err(Problem) => {
-						return Err(format!(
-							"open family table `{Name}`: {Problem}"
+					let Some(Write) = Borrow.as_ref() else {
+						return Err(String::from(
+							"active transaction unavailable",
 						));
-					},
-				};
+					};
 
-				let mut Out:Vec<String> =
-					Vec::with_capacity(Table.len().unwrap_or(0) as usize);
+					let Table = match Write.open_table(At) {
+						Ok(Table) => Table,
 
-				for Each in Table.iter().map_err(|Problem| {
-					format!("iterate family table `{Name}`: {Problem}")
-				})? {
-					let (Key, _) = Each.map_err(|Problem| {
-						format!("read family table `{Name}`: {Problem}")
-					})?;
+						Err(redb::TableError::TableDoesNotExist(_)) => {
+							return Ok(Vec::new());
+						},
 
-					Out.push(Key.value().to_string());
-				}
+						Err(Problem) => {
+							return Err(format!(
+								"open family table `{Name}`: {Problem}"
+							));
+						},
+					};
 
-				Ok(Out)
-			}),
+					let mut Out:Vec<String> =
+						Vec::with_capacity(Table.len().unwrap_or(0) as usize);
+
+					for Each in Table.iter().map_err(|Problem| {
+						format!("iterate family table `{Name}`: {Problem}")
+					})? {
+						let (Key, _) = Each.map_err(|Problem| {
+							format!("read family table `{Name}`: {Problem}")
+						})?;
+
+						Out.push(Key.value().to_string());
+					}
+
+					Ok(Out)
+				})
+			},
 		}
 	}
 
@@ -394,14 +416,17 @@ impl Type {
 				Stored_Digest::Of(&Meta, Name)
 			},
 
-			Source::Active => Active.with(|Cell| {
-				let Borrow = Cell.borrow();
+			Source::Active => {
+				Active.with(|Cell| {
+					let Borrow = Cell.borrow();
 
-				let Some(Write) = Borrow.as_ref() else {
-					return Err(String::from("active transaction unavailable"));
-				};
+					let Some(Write) = Borrow.as_ref() else {
+						return Err(String::from(
+							"active transaction unavailable",
+						));
+					};
 
-				let Meta = match Write.open_table(
+					let Meta = match Write.open_table(
 					Tabular::Storage::Table::Foundation::Identity::Metadata::Const,
 				) {
 					Ok(Meta) => Meta,
@@ -415,8 +440,9 @@ impl Type {
 					},
 				};
 
-				Stored_Digest::Of(&Meta, Name)
-			}),
+					Stored_Digest::Of(&Meta, Name)
+				})
+			},
 		}
 	}
 }

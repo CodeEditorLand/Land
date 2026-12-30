@@ -118,7 +118,9 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 
 	Out.push_str(&format!("pub const COUNT:usize = {Count}usize;\n\n"));
 
-	Out.push_str("/// Shared command id string pool.\nconst STRINGS:&[&'static str] = &[\n");
+	Out.push_str(
+		"/// Shared command id string pool.\nconst STRINGS:&[&'static str] = &[\n",
+	);
 
 	for Value in &Pool {
 		Out.push_str(&format!("\t{:?},\n", Value));
@@ -126,7 +128,9 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 
 	Out.push_str("];\n\n");
 
-	Out.push_str("/// Shared command side string pool.\nconst SIDES:&[&'static str] = &[\n");
+	Out.push_str(
+		"/// Shared command side string pool.\nconst SIDES:&[&'static str] = &[\n",
+	);
 
 	for Value in &Sides {
 		Out.push_str(&format!("\t{:?},\n", Value));
@@ -134,20 +138,26 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 
 	Out.push_str("];\n\n");
 
-	Out.push_str("/// Row index into the command id pool.\nconst ID_INDEX:&[u16] = &[\n");
+	Out.push_str(
+		"/// Row index into the command id pool.\nconst ID_INDEX:&[u16] = &[\n",
+	);
 
 	for Chunk in ID_Index.chunks(16) {
-		let Line:Vec<String> = Chunk.iter().map(|Each| Each.to_string()).collect();
+		let Line:Vec<String> =
+			Chunk.iter().map(|Each| Each.to_string()).collect();
 
 		Out.push_str(&format!("\t{},\n", Line.join(", ")));
 	}
 
 	Out.push_str("];\n\n");
 
-	Out.push_str("/// Row index into the command side pool.\nconst SIDE_INDEX:&[u8] = &[\n");
+	Out.push_str(
+		"/// Row index into the command side pool.\nconst SIDE_INDEX:&[u8] = &[\n",
+	);
 
 	for Chunk in Side_Index.chunks(16) {
-		let Line:Vec<String> = Chunk.iter().map(|Each| Each.to_string()).collect();
+		let Line:Vec<String> =
+			Chunk.iter().map(|Each| Each.to_string()).collect();
 
 		Out.push_str(&format!("\t{},\n", Line.join(", ")));
 	}
@@ -172,6 +182,7 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 
 	Ok(Out)
 }
+
 /// The canonical acronym casing owner: mapping tables, boundary rule and
 /// normalization shared by the command registry generator and Maintain's
 /// naming validator.

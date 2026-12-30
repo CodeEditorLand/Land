@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Authored_Dir>, <Out_Directory>, <Roots>) -> Result<Tree::Summary::Struct,
-//!   String>`: expands one crate's authored source directory into
-//!   `$OUT_DIR/Factory` with no build-time provider.
+//! - `Fn(<Authored_Dir>, <Out_Directory>, <Roots>) ->
+//!   Result<Tree::Summary::Struct, String>`: expands one crate's authored
+//!   source directory into `$OUT_DIR/Factory` with no build-time provider.
 //!
 //! ## Limits
 //!

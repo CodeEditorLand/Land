@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `File::WriteChanged::Fn` MUST create missing parents, report `true`
-//!   and persist the bytes for a new or differing target, report `false` and
-//!   leave an identical target untouched (mtime preserved), and leave no
-//!   temporary sibling behind.
+//! - `File::WriteChanged::Fn` MUST create missing parents, report `true` and
+//!   persist the bytes for a new or differing target, report `false` and leave
+//!   an identical target untouched (mtime preserved), and leave no temporary
+//!   sibling behind.
 
 /// `File::WriteChanged::Fn` skips an identical rewrite without touching
 /// the target, then replaces differing bytes atomically.

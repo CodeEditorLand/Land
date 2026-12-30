@@ -237,13 +237,14 @@ fn Target_Paths_From(
 		return Ok(Vec::new());
 	}
 
-	let Out_Directory = Out_Directory.ok_or_else(|| "OUT_DIR is not set".to_string())?;
+	let Out_Directory =
+		Out_Directory.ok_or_else(|| "OUT_DIR is not set".to_string())?;
 
 	Ok(Target_Paths_In(Expanded, Path::new(Out_Directory)))
 }
 
-/// Resolve every expanded target under one `Out_Directory`: `Expanded/<File>` in
-/// expanded input order, matching `Output::Write_Target::Fn`.
+/// Resolve every expanded target under one `Out_Directory`: `Expanded/<File>`
+/// in expanded input order, matching `Output::Write_Target::Fn`.
 fn Target_Paths_In(
 	Expanded:&[(String, String)],
 
@@ -264,8 +265,8 @@ fn Write_Targets(Expanded:&[(String, String)]) -> Result<Vec<bool>, String> {
 		.map_err(|Each| Each.to_string())
 }
 
-/// `Write_Targets` under an explicit `Out_Directory` and worker count: the testable
-/// core without reading `OUT_DIR` or `LAND_REACTOR_BUILD_PARALLEL`.
+/// `Write_Targets` under an explicit `Out_Directory` and worker count: the
+/// testable core without reading `OUT_DIR` or `LAND_REACTOR_BUILD_PARALLEL`.
 fn Write_Targets_Under(
 	Expanded:&[(String, String)],
 
