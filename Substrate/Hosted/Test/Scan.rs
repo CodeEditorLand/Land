@@ -928,6 +928,17 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 
 	assert!(Metrics.Gc_Kept >= 3);
 
+	// The changed file is reparsed on its next read and its fresh persistent
+	// row is what the cold-cache assertion below reuses.
+	let Reparsed_Graph = Scan::File::Parsed::<String>(
+		"common-asset-graph",
+		&Graph,
+		|_| String::from("graph-v2"),
+	)
+	.expect("reparsed graph");
+
+	assert_eq!(&*Reparsed_Graph, "graph-v2");
+
 	// A cross-owner write hook evicts both process and persistent rows.
 	let _ = Scan::Cache::Note_Write(&Root, &[Tauri.clone()]);
 
