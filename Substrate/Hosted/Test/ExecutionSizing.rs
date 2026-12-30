@@ -207,3 +207,87 @@ fn Workload_Calibration_Estimate_Matches_Measured_Hook_And_Stays_Bounded() {
 		}
 	}
 }
+
+#[test]
+fn Parallel_Map_Preserves_Order_Across_Worker_Counts() {
+	use Hosted::Derivation::Incremental::Parallel_Map;
+
+	let Items:Vec<usize> = (0..257).collect();
+
+	let Sequential:Vec<usize> = Items.iter().map(|Each| Each * 5 + 2).collect();
+
+	for Workers in [0usize, 1, 2, 4, 8] {
+		let Mapped =
+			Parallel_Map(&Items, Workers, |Index, Each| (Index, Each * 5 + 2));
+
+		assert_eq!(
+			Mapped.into_iter().map(|(_, Value)| Value).collect::<Vec<_>>(),
+			Sequential,
+			"Parallel_Map with {Workers} workers equals the sequential pass"
+		);
+	}
+
+	let Empty:Vec<usize> = Vec::new();
+
+	assert!(Parallel_Map(&Empty, 4, |_, Each| Each + 1).is_empty());
+}
+
+#[test]
+fn Parallel_Try_Map_Keeps_Lowest_Index_Error_And_Cancellation() {
+	use std::sync::atomic::{AtomicBool, Ordering};
+
+	use Hosted::Derivation::Incremental::{Map_Outcome, Parallel_Try_Map};
+
+	let Items:Vec<usize> = (0..64).collect();
+
+	match Parallel_Try_Map(
+		&Items,
+		4,
+		|_, Each| Ok::<usize, String>(Each * 2),
+		None,
+	) {
+		Map_Outcome::Completed(Values) => {
+			assert_eq!(
+				Values,
+				Items.iter().map(|Each| Each * 2).collect::<Vec<_>>()
+			);
+		},
+
+		_ => panic!("all-ok map must complete"),
+	}
+
+	match Parallel_Try_Map(
+		&Items,
+		4,
+		|Index, _| match Index {
+			3 => Err(String::from("three")),
+
+			7 => Err(String::from("seven")),
+
+			_ => Ok(Index),
+		},
+		None,
+	) {
+		Map_Outcome::Failed(Why) => {
+			assert_eq!(Why, "three", "lowest index error wins")
+		},
+
+		_ => panic!("expected the lowest-index failure"),
+	}
+
+	let Cancel = AtomicBool::new(true);
+
+	let Cancelled = Parallel_Try_Map(
+		&Items,
+		4,
+		|_, Each| Ok::<usize, String>(*Each),
+		Some(&Cancel),
+	);
+
+	assert!(
+		matches!(Cancelled, Map_Outcome::Cancelled),
+		"pre-set cancel yields Cancelled"
+	);
+
+	let _ = Ordering::Relaxed;
+}

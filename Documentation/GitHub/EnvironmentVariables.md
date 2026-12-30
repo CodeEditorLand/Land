@@ -180,7 +180,7 @@ The resolver is
 `Substrate/Compositional/Source/Environment/Resolve/Resolve_Files.rs`;
 `Maintain Script Environment` and `Maintain Build` call it through
 `Codegen::Product::Environment`
-(`Element/Maintain/Codegen/Source/Product/Environment/Fn.rs`). Each file is
+(`Element/Maintain/CodegenProduct/Source/Product/Environment/Fn.rs`). Each file is
 merged in order, so later files override earlier ones for the same key.
 
 ### Sourcing Order 📊
@@ -541,7 +541,7 @@ directly by `Element/Cocoon/Source/`. The default hosting path is single-process
 ## 5. Tier-Gating Feature Mapping 🏗️
 
 Tier values from `.env.Land*` are runtime `Tier*` environment constants.
-`Element/Maintain/Codegen/Source/Output/Tier/CargoFeatures.rs` is empty: no
+`Element/Maintain/CodegenOutput/Source/Output/Tier/CargoFeatures.rs` is empty: no
 `Tier*` value activates a `Cargo` feature in a consumer crate. The compile-time
 defaults are emitted by
 `Substrate/Compositional/Source/Environment/Emit/Emit_Tier_Defaults.rs`;
@@ -591,7 +591,7 @@ environment wins over the baked value), [`Wind`][Wind] 🍃 reads
 ### Notes 📋
 
 - The capability table lives in
-  `Element/Maintain/Codegen/Source/Output/Tier/Table/Capabilities.rs`.
+  `Element/Maintain/CodegenOutput/Source/Output/Tier/Table/Capabilities.rs`.
   `TierSchemeAssets` defaults to `Embedded` in that table and in
   [`Wind`][Wind] 🍃's fallback; `.env.Land.Sample` sets `FileSystem` for
   development, and `.env.Land.Production` sets `Embedded`.

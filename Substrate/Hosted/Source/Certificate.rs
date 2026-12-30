@@ -487,27 +487,24 @@ fn Verify_Rows(
 	Problems:&mut Vec<Problem>,
 	Regen:&str,
 ) {
-	let mut Seen:BBTreeSet<&str> = BBTreeSet::new();
+	// Per-row shape/kind/digest/policy checks are independent; check rows
+	// concurrently on the shared Hosted Rayon pool (wasm sequential) and fold
+	// in row order below while tracking duplicate paths sequentially, so the
+	// problem rows and their order are identical to a sequential pass.
+	let Check_Row = |Row:&DigestRow| -> (bool, Vec<Problem>) {
+		let mut Local:Vec<Problem> = Vec::new();
 
-	for Row in Rows {
 		if Row.Path.is_empty() {
-			Problems.push(Problem::New(
+			Local.push(Problem::New(
 				"EmptyPath",
 				Section,
 				format!("{Section} has a row without a path"),
 				Regen,
 			));
-		} else if !Seen.insert(Row.Path.as_str()) {
-			Problems.push(Problem::New(
-				"DuplicateRow",
-				&Row.Path,
-				format!("{Section} records `{}` more than once", Row.Path),
-				Regen,
-			));
 		}
 
 		if !Kinds.contains(&Row.Kind.as_str()) {
-			Problems.push(Problem::New(
+			Local.push(Problem::New(
 				"InvalidKind",
 				&Row.Path,
 				format!(
@@ -517,7 +514,7 @@ fn Verify_Rows(
 				Regen,
 			));
 		} else if !Row.Is_Well_Formed() {
-			Problems.push(Problem::New(
+			Local.push(Problem::New(
 				"InvalidDigest",
 				&Row.Path,
 				format!(
@@ -532,7 +529,7 @@ fn Verify_Rows(
 		if !Row.Policy.is_empty()
 			&& !matches!(Row.Policy.as_str(), "CheckedIn" | "BuildOnly")
 		{
-			Problems.push(Problem::New(
+			Local.push(Problem::New(
 				"InvalidPolicy",
 				&Row.Path,
 				format!(
@@ -543,6 +540,31 @@ fn Verify_Rows(
 				Regen,
 			));
 		}
+
+		(Row.Path.is_empty(), Local)
+	};
+
+	#[cfg(not(target_family = "wasm"))]
+	let Checked:Vec<(bool, Vec<Problem>)> =
+		crate::Execution::Rayon::Map(Rows, |Row| Check_Row(Row));
+
+	#[cfg(target_family = "wasm")]
+	let Checked:Vec<(bool, Vec<Problem>)> =
+		Rows.iter().map(|Row| Check_Row(Row)).collect();
+
+	let mut Seen:BBTreeSet<&str> = BBTreeSet::new();
+
+	for (Row, (Path_Empty, Local)) in Rows.iter().zip(Checked) {
+		if !Path_Empty && !Seen.insert(Row.Path.as_str()) {
+			Problems.push(Problem::New(
+				"DuplicateRow",
+				&Row.Path,
+				format!("{Section} records `{}` more than once", Row.Path),
+				Regen,
+			));
+		}
+
+		Problems.extend(Local);
 	}
 }
 
@@ -1254,11 +1276,131 @@ pub fn Verify_Artifact_Batch(
 	let Items:Vec<String> =
 		Relatives.iter().map(|Each| (*Each).to_string()).collect();
 
-	crate::Derivation::Incremental::Parallel_Map(
-		&Items,
-		crate::Derivation::Incremental::Workers(),
-		|_, Relative| Verify_Artifact(Root, Relative),
-	)
+	// Read and structurally verify every certificate concurrently, then verify
+	// all readable certificates' digest rows in one bounded worker pass
+	// instead of spawning a nested worker team per certificate.
+	let Loaded:Vec<Result<(Certificate, Vec<Problem>), String>> =
+		crate::Derivation::Incremental::Parallel_Map(
+			&Items,
+			crate::Derivation::Incremental::Workers(),
+			|_, Relative| {
+				let Certificate = Read(Root, Relative)?;
+
+				let Problems = Verify(&Certificate);
+
+				Ok((Certificate, Problems))
+			},
+		);
+
+	let mut Certificates:Vec<Option<Certificate>> =
+		Vec::with_capacity(Loaded.len());
+
+	let mut Problems:Vec<Vec<Problem>> = Vec::with_capacity(Loaded.len());
+
+	let mut Failed:Vec<Option<String>> = Vec::with_capacity(Loaded.len());
+
+	for Each in Loaded {
+		match Each {
+			Ok((Certificate, Structural)) => {
+				Certificates.push(Some(Certificate));
+
+				Problems.push(Structural);
+
+				Failed.push(None);
+			},
+
+			Err(Why) => {
+				Certificates.push(None);
+
+				Problems.push(Vec::new());
+
+				Failed.push(Some(Why));
+			},
+		}
+	}
+
+	let Regens:Vec<Option<String>> = Certificates
+		.iter()
+		.map(|Each| {
+			Each.as_ref()
+				.map(|Certificate| Regen_Of(Certificate).to_string())
+		})
+		.collect();
+
+	let Fresh:Vec<(usize, Vec<Problem>)> = {
+		let mut Per_Cert_Tasks:Vec<Vec<Task<'_>>> = Vec::new();
+
+		let mut Cert_Index:Vec<usize> = Vec::new();
+
+		for (Index, Certificate) in Certificates.iter().enumerate() {
+			let Some(Certificate) = Certificate else {
+				continue;
+			};
+
+			let Regen = Regens[Index].as_deref().unwrap_or("");
+
+			let mut Tasks:Vec<Task<'_>> = Vec::new();
+
+			let mut Static:Vec<Problem> = Vec::new();
+
+			Fresh_Tasks(Certificate, Regen, &mut Tasks, &mut Static);
+
+			Problems[Index].extend(Static);
+
+			Per_Cert_Tasks.push(Tasks);
+
+			Cert_Index.push(Index);
+		}
+
+		let Flat:Vec<(usize, Task<'_>)> = Per_Cert_Tasks
+			.iter()
+			.zip(Cert_Index.iter())
+			.flat_map(|(Tasks, Index)| {
+				Tasks.iter().map(move |Task| (*Index, *Task))
+			})
+			.collect();
+
+		let Resolve = |_:&DigestRow, _:&Path| -> Option<
+			Result<(String, u64), String>,
+		> { None };
+
+		crate::Derivation::Incremental::Parallel_Map(
+			&Flat,
+			crate::Derivation::Incremental::Workers(),
+			|_, (Index, Task)| {
+				let Regen = Regens[*Index].as_deref().unwrap_or("");
+
+				(*Index, Verify_Task(*Task, Root, Regen, &Resolve))
+			},
+		)
+	};
+
+	for (Index, Found) in Fresh {
+		Problems[Index].extend(Found);
+	}
+
+	let mut Out:Vec<Result<Vec<Problem>, String>> =
+		Vec::with_capacity(Problems.len());
+
+	let mut Problem_Iter = Problems.into_iter();
+
+	for Why in Failed {
+		let mut Each = Problem_Iter.next().unwrap_or_default();
+
+		match Why {
+			Some(Why) => Out.push(Err(Why)),
+
+			None => {
+				Each.sort();
+
+				Each.dedup();
+
+				Out.push(Ok(Each));
+			},
+		}
+	}
+
+	Out
 }
 
 /// Copy the provenance fields from a parsed domain certificate onto the

@@ -1580,38 +1580,7 @@ fn Store_Path_Object(
 
 	Digest:&str,
 ) -> bool {
-	let Some(At) = Object_Path(Manager, Digest) else {
-		return false;
-	};
-
-	if crate::Digest::Stream::Read(&At)
-		.map(|(SHA, _)| SHA == Digest)
-		.unwrap_or(false)
-	{
-		return crate::Digest::Stream::Read(Path)
-			.map(|(SHA, _)| SHA == Digest)
-			.unwrap_or(false);
-	}
-
-	let Ok(File) = std::fs::File::open(Path) else {
-		return false;
-	};
-
-	let mut Reader = crate::Digest::Stream::Reader::New(File);
-
-	if crate::File::WriteAtomicStream::Fn(&At, &mut Reader).is_err() {
-		return false;
-	}
-
-	let (Stored, _) = Reader.Finish();
-
-	if Stored != Digest {
-		let _ = std::fs::remove_file(&At);
-
-		return false;
-	}
-
-	true
+	crate::Cache::Object::Store_Path(Manager.Root(), Digest, Path)
 }
 
 /// Store one file or file-section output as a verified object.

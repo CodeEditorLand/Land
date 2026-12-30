@@ -13,6 +13,12 @@
 //!   left untouched (verified by streaming its bytes through
 //!   `Hosted::Digest::Stream::Read`); a missing or corrupt object is atomically
 //!   replaced through `Hosted::File::WriteAtomicBytes`.
+//! - `Store_Path(Root, Digest, Path) -> bool`: streams the file at `Path` into
+//!   the verified object without loading it whole; an existing verified object
+//!   is left untouched after the source digest is re-streamed, otherwise the
+//!   file is copied through `Hosted::Digest::Stream::Reader` into
+//!   `Hosted::File::WriteAtomicStream` and an object whose copied bytes no
+//!   longer hash to `Digest` is removed.
 //! - `Read(Root, Digest) -> Option<Vec<u8>>`: reads and re-verifies the
 //!   SHA-256; a missing, unreadable or corrupt object is `None` (always a cache
 //!   miss).
@@ -111,6 +117,44 @@ pub fn Store_In(Root:&Path, Directory_Name:&str, Digest:&str, Bytes:&[u8]) -> bo
 	}
 
 	crate::File::WriteAtomicBytes::Fn(&At, Bytes).is_ok()
+}
+
+/// Store the file at `Path` as the verified content-addressed object `Digest`
+/// without loading the file whole; an existing verified object is left
+/// untouched after the source digest is re-streamed.
+pub fn Store_Path(Root:&Path, Digest:&str, Path:&Path) -> bool {
+	let Some(At) = Path(Root, Digest) else {
+		return false;
+	};
+
+	if crate::Digest::Stream::Read(&At)
+		.map(|(SHA, _)| SHA == Digest)
+		.unwrap_or(false)
+	{
+		return crate::Digest::Stream::Read(Path)
+			.map(|(SHA, _)| SHA == Digest)
+			.unwrap_or(false);
+	}
+
+	let Ok(File) = std::fs::File::open(Path) else {
+		return false;
+	};
+
+	let mut Reader = crate::Digest::Stream::Reader::New(File);
+
+	if crate::File::WriteAtomicStream::Fn(&At, &mut Reader).is_err() {
+		return false;
+	}
+
+	let (Stored, _) = Reader.Finish();
+
+	if Stored != Digest {
+		let _ = std::fs::remove_file(&At);
+
+		return false;
+	}
+
+	true
 }
 
 /// Read the verified bytes of `Digest` from `Root/objects`.

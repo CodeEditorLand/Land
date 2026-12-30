@@ -123,7 +123,7 @@ graph TB
 - `Tier*` values are compile-time `env!` constants (emitted by the build script
   from the `.env.Land*` files) with runtime `std::env::var` overrides. No
   `Tier*` value currently activates a `Cargo` feature:
-  `Element/Maintain/Codegen/Source/Output/Tier/CargoFeatures.rs` is empty.
+  `Element/Maintain/CodegenOutput/Source/Output/Tier/CargoFeatures.rs` is empty.
 - `Rest Compile` and `Rest Bundle` consume the provider-owned defines in
   `Element/Common/Configuration/Source/Runtime/Build/Define/Table.rs`:
   `__DEV__`, `__INCREMENT__`, `__TRACK_DISPOSABLES__`,

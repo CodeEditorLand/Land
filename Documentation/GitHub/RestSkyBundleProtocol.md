@@ -589,7 +589,7 @@ CopyRestBundle(State, TargetDir) -> void
   (manifest-mode page shell), `Element/Sky/astro.config.ts` (manifest mode
   switch, `astro:build:done` copy, modulepreload filtering).
 - **Tauri/Mountain**:
-  `Element/Maintain/Configuration/Source/Build/Transaction/Mountain/Tauri.rs`
+  `Element/Mountain/Composition/Configuration/Source/Tauri.rs`
   (`Materialize_Static_Application_At`) copies every non-`Static` [Sky][Sky] 🌌
   output entry, including `RestBundle/`, into `Target/frontend`.
 

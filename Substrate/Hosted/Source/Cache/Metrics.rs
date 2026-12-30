@@ -4,16 +4,17 @@
 //!
 //! - `Counters`: one fixed-size atomic counter set shared by every cache
 //!   consumer instead of a private copy per cache: `Hit()`, `Miss()`,
-//!   `Repair()`, `Skip()`, `Write()`, `Pruned(Evicted, Temps, Objects)` and
-//!   `Snapshot()` / `Load()` returning the plain `Snapshot`.
+//!   `Repair()`, `Skip()`, `Write()`, `Observe_Corrupt()`,
+//!   `Pruned(Evicted, Temps, Objects)` and `Snapshot()` / `Load()` returning the
+//!   plain `Snapshot`.
 //! - `Snapshot`: `Hits`, `Misses`, `Repairs`, `Skips`, `Pruned`, `Writes`,
 //!   `Evicted`, `Expired`, `Corrupt`, `Corrupt_Removed`, `Temps`, `Objects`,
 //!   `Leased_Refused` and `Locked_Refused`; `Pruned` is always the sum `Evicted
 //!   + Temps + Objects`.
 //! - `Snapshot::Line(&self) -> String`: one tab-free `key=value` diagnostic
 //!   line.
-//! - `Counters::default()` starts every counter at zero; clones share nothing
-//!   (consumers wrap them in `Arc` for process-wide sharing).
+//! - `Counters::default()` starts every counter at zero; use `Shared_Arc()`
+//!   for the one process-wide instance or a fresh instance in isolated tests.
 //! - `Compaction_Verdict`: `Skipped`, `Compacted`, `No_Progress` or `Failed`;
 //!   `Counters::Compaction(Verdict, Reclaimable_Bytes, Reclaimed_Bytes)`
 //!   records one redb compaction scheduler decision and its measured bytes,
@@ -21,8 +22,11 @@
 //!   `Compaction_No_Progress`, `Compaction_Skipped`, `Compaction_Failed`,
 //!   `Compaction_Reclaimed_Bytes`, `Compaction_Last_Reclaimable_Bytes` and
 //!   `Compaction_Last_Reclaimed_Bytes`.
-//! - `Shared() -> &'static Counters`: the one process-global counters instance
-//!   the Store compaction scheduler records into.
+//! - `Shared() -> &'static Counters` / `Shared_Arc() -> Arc<Counters>`: the one
+//!   process-global counters instance every cache consumer, the Store
+//!   compaction scheduler and the fact-cache shard owners record into, so
+//!   `Performance::Metrics` observes one aggregate snapshot; tests may pass a
+//!   fresh `Counters` instance explicitly for isolation.
 //! - Fact-cache shard/migration metrics: `Counters::{Garbage, Migration,
 //!   Migration_Repair, Isolated}` add aggregate `Garbage_Removed`,
 //!   `Garbage_Errors`, `Migration_Migrated`, `Migration_Kept`,
@@ -242,6 +246,9 @@ impl Counters {
 	/// Record one repair.
 	pub fn Repair(&self) { self.Repairs.fetch_add(1, Ordering::Relaxed); }
 
+	/// Record one corrupt cache entry, object or archive observed by a consumer.
+	pub fn Observe_Corrupt(&self) { self.Corrupt.fetch_add(1, Ordering::Relaxed); }
+
 	/// Record one uncacheable skip.
 	pub fn Skip(&self) { self.Skips.fetch_add(1, Ordering::Relaxed); }
 
@@ -447,13 +454,20 @@ impl Counters {
 	}
 }
 
-/// The one process-global counters instance the compaction scheduler records
-/// into.
-pub fn Shared() -> &'static Counters {
-	static Instance:OnceLock<Counters> = OnceLock::new();
+/// The one process-global counters instance shared by cache consumers and the
+/// compaction/fact-cache shard owners.
+fn Shared_Instance() -> &'static Arc<Counters> {
+	static Instance:OnceLock<Arc<Counters>> = OnceLock::new();
 
-	Instance.get_or_init(Counters::default)
+	Instance.get_or_init(|| Arc::new(Counters::default()))
 }
+
+/// Borrow the one process-global counters instance.
+pub fn Shared() -> &'static Counters { Shared_Instance().as_ref() }
+
+/// Clone the one process-global counters handle for consumers that store an
+/// `Arc<Counters>` in their context.
+pub fn Shared_Arc() -> Arc<Counters> { Shared_Instance().clone() }
 
 /// Per-shard fact-cache compaction, garbage-collection and migration counters.
 #[derive(Default)]

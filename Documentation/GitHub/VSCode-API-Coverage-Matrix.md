@@ -73,7 +73,7 @@
 >   `Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/`
 >   has 7 provider dispatch paths and 9 modules.
 > - **Overrides**: the typed `Maintain.Codegen.Surface` policy
->   (`Element/Maintain/Codegen/Source/Generator/Surface/Policy.rs`) authors 195
+>   (`Element/Maintain/CodegenSurface/Source/Surface/Policy.rs`) authors 195
 >   override rows (108 `Discard` / 46 `Native` / 41 `Relay`), emitted into
 >   `Element/Mountain/Configuration/Override/Surface/Surfaces.rs`. Override rows
 >   win over generated rows. `Element/Mountain/Configuration/Source/Tile.rs` has

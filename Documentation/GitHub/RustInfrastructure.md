@@ -769,7 +769,7 @@ members = [
 	"Element/Exchange",
 	"Element/Grove",
 	"Element/Maintain",
-	"Element/Maintain/Codegen",
+	# ... 23 Codegen* and 13 Derive* split leaf crates
 	"Element/Maintain/Derive",
 	"Element/Maintain/FeatureCore",
 	"Element/Maintain/Generator",

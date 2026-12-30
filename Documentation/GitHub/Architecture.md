@@ -626,7 +626,7 @@ rpc OpenChannelFromCocoon(stream Envelope) returns (stream Envelope);
 > Surface dispatch precedence is manual tile -> `RPC::Family` -> Override ->
 > generated `Native` replay -> `Relay` `Passthrough` fallback. The typed
 > `Maintain.Codegen.Surface` policy
-> (`Element/Maintain/Codegen/Source/Generator/Surface/Policy.rs`) authors 195
+> (`Element/Maintain/CodegenSurface/Source/Surface/Policy.rs`) authors 195
 > override rows (108 `Discard` / 46 `Native` / 41 `Relay`), emitted into
 > `Element/Mountain/Configuration/Override/Surface/Surfaces.rs`.
 > `Element/Mountain/Configuration/Source/Tile.rs` has 51 manual tiles, including
