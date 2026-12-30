@@ -170,16 +170,9 @@ impl Context {
 			Limits:Hosted::Cache::Layout::Limits(
 				Hosted::Cache::Layout::Kind::Emit,
 			),
-			Counters:Global_Counters(),
+			Counters:Hosted::Cache::Metrics::Shared_Arc(),
 		})
 	}
-}
-
-/// Process-wide counters used by contexts resolved from the environment.
-fn Global_Counters() -> Arc<Counters> {
-	static GLOBAL:OnceLock<Arc<Counters>> = OnceLock::new();
-
-	GLOBAL.get_or_init(|| Arc::new(Counters::default())).clone()
 }
 
 /// The shared process-local decision counters (see
@@ -303,7 +296,7 @@ fn Source_Fingerprint(Workspace:&Path) -> std::result::Result<String, String> {
 		for Rel in &Files {
 			let At = Root.join(Rel);
 
-			let Bytes = std::fs::read(&At)
+			let (Digest, _) = Hosted::Digest::Stream::Read(&At)
 				.map_err(|Why| format!("{}: {Why}", At.display()))?;
 
 			Material.extend_from_slice(Crate.as_bytes());
@@ -314,9 +307,7 @@ fn Source_Fingerprint(Workspace:&Path) -> std::result::Result<String, String> {
 
 			Material.push(0);
 
-			Material.extend_from_slice(
-				Hosted::Digest::Bytes::Fn(&Bytes).as_bytes(),
-			);
+			Material.extend_from_slice(Digest.as_bytes());
 
 			Material.push(b'\n');
 		}
