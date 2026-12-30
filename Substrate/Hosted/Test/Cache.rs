@@ -1260,3 +1260,136 @@ fn Write_Streams_Large_Envelope_And_Skips_Identical_Rewrite() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+#[test]
+fn Layout_Names_Mountain_Script_And_Shared_Limits() {
+	assert_eq!(
+		Hosted::Cache::Layout::Kind::Mountain_Script.Directory(),
+		"land-build-reactor"
+	);
+
+	assert_eq!(
+		Hosted::Cache::Layout::Kind::Mountain_Script.Namespace(),
+		Some("mountain-script")
+	);
+
+	assert_eq!(
+		Hosted::Cache::Layout::Kind::Mountain_Script.Limits_Prefix(),
+		Some("LAND_MOUNTAIN_SCRIPT_CACHE")
+	);
+
+	assert!(
+		Hosted::Cache::Layout::All()
+			.contains(&Hosted::Cache::Layout::Kind::Mountain_Script)
+	);
+
+	let Default = Hosted::Cache::Limits::default();
+
+	let Fact = Hosted::Cache::Layout::Limits(Hosted::Cache::Layout::Kind::Fact);
+
+	assert_eq!(Fact.Max_Entries, Default.Max_Entries);
+
+	let Script =
+		Hosted::Cache::Layout::Limits(Hosted::Cache::Layout::Kind::Mountain_Script);
+
+	assert_eq!(Script.Max_Entries, Default.Max_Entries);
+
+	let Root = Root_Of("layout-mountain-script");
+
+	std::fs::create_dir_all(&Root).expect("scratch root");
+
+	assert_eq!(
+		Hosted::Cache::Layout::Directory(
+			&Root,
+			Hosted::Cache::Layout::Kind::Mountain_Script,
+		),
+		Hosted::Cache::Shared::Root(&Root).join("land-build-reactor")
+	);
+
+	Scratch::Clean::Fn(&Root);
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+struct Script_Row {
+	Unit:String,
+
+	Output:String,
+}
+
+#[test]
+fn Collect_Evicts_Stale_Manifest_Rows_And_Writes_Shared_Metadata() {
+	let Root = Root_Of("mountain-script-manifest");
+
+	let Limits =
+		Hosted::Cache::Layout::Limits(Hosted::Cache::Layout::Kind::Mountain_Script);
+
+	let Manager = Manager::New(&Root, Policy::Persistent().With_Limits(Limits));
+
+	let Unit = Hosted::Digest::Bytes::Fn(b"unit");
+
+	let Output = Hosted::Digest::Bytes::Fn(b"output");
+
+	let Keep_Key = Key::Of("mountain-script", "a.ts", "land-script-reactor/2", &Unit)
+		.expect("keep key");
+
+	let Stale_Key = Key::Of("mountain-script", "b.ts", "land-script-reactor/2", &Unit)
+		.expect("stale key");
+
+	Manager
+		.Write(&Keep_Key, &Script_Row { Unit:Unit.clone(), Output:Output.clone() })
+		.expect("keep");
+
+	Manager
+		.Write(&Stale_Key, &Script_Row { Unit, Output })
+		.expect("stale");
+
+	let Dead = |Envelope:&Envelope| {
+		Envelope.Namespace == "mountain-script" && Envelope.Name != "a.ts"
+	};
+
+	let Content = |_Entries:&[Envelope]| {
+		Hosted::Cache::Collect::Content::default()
+	};
+
+	let Dead_Ref:&dyn Fn(&Envelope) -> bool = &Dead;
+
+	let Content_Ref:&dyn Fn(&[Envelope]) -> Hosted::Cache::Collect::Content = &Content;
+
+	let Report = Hosted::Cache::Collect::Run(
+		&Manager,
+
+		Hosted::Cache::Collect::Options {
+			Label:Hosted::Cache::Layout::Kind::Mountain_Script.Directory(),
+
+			Keep:None,
+
+			Dead:Some(Dead_Ref),
+
+			Content:Content_Ref,
+
+			Sweep_Objects:false,
+
+			Sweep_Trees:false,
+		},
+	);
+
+	assert_eq!(Report.Evicted, 1);
+
+	assert_eq!(Report.Snapshot.Entries, 1);
+
+	assert!(matches!(Manager.Read::<Script_Row>(&Keep_Key), Read::Hit(_)));
+
+	assert!(matches!(Manager.Read::<Script_Row>(&Stale_Key), Read::Miss));
+
+	let Metadata = Hosted::Cache::Metadata::Read(&Root).expect("metadata");
+
+	assert_eq!(Metadata.Label, "land-build-reactor");
+
+	assert_eq!(Metadata.Collects, 1);
+
+	assert_eq!(Metadata.Entries, 1);
+
+	assert_eq!(Metadata.Last_Evicted, 1);
+
+	Scratch::Clean::Fn(&Root);
+}

@@ -136,6 +136,16 @@
 //!   referenced-byte cap eviction (oldest first, leases and `Keep` respected),
 //!   orphan object and tree sweep plus shared metadata update; leased entries
 //!   and their objects are never removed and non-canonical names are untouched.
+//!   Canonical digests of virtual output rows are counted as referenced so a
+//!   verification report object recorded under a `derivation:VerificationReport`
+//!   row stays alive while its marker survives.
+//! - `Collect_With_Dead(Manager, Keep, Dead: &dyn Fn(&Entry) -> bool) ->
+//!   Hosted::Cache::Collect::Report`: the same one collection pass with an
+//!   owner-supplied dead-entry predicate evicted first through guarded
+//!   `Manager::Evict`; `Collect` delegates with a never-true predicate. The
+//!   shared verification ledger uses it to prune removed validators, gate
+//!   checks, certificates, scenarios and stages, invalidated generators and
+//!   corrupt verification rows without a second cache or GC policy.
 //! - `Probe::Cache`, `Probe::Why`, `Probe::Is_Hit`, `Probe::Marker`: read the
 //!   decision for `Hosted::Stage::Detail`.
 //!
@@ -205,6 +215,10 @@
 //!   storage, locks and retention; `Hosted::Stage` owns telemetry;
 //!   `Hosted::Digest` owns hashing.
 
+// `Stage/Cache.rs` is declared through `#[path = "Stage/Cache.rs"]` from
+// `Stage.rs`, so a plain `pub mod Verification;` would resolve to
+// `Stage/Verification.rs`; name the real sibling file explicitly.
+#[path = "Cache/Verification.rs"]
 pub mod Verification;
 
 /// Schema tag of one stage-cache marker.
@@ -1409,6 +1423,24 @@ pub fn Collect(
 
 	Keep:Option<&crate::Cache::Key::Key>,
 ) -> crate::Cache::Stats::Snapshot {
+	Collect_With_Dead(Manager, Keep, &|_| false).Snapshot
+}
+
+/// Bounded collection with an owner-specific dead-entry predicate.
+///
+/// Runs the same `Hosted::Cache::Collect::Run` pass as `Collect` (stage-cache
+/// label, content closure over decoded `Marker` rows, object and tree sweeps,
+/// guarded eviction of leased entries) after evicting every entry named by
+/// `Dead`. Used by the shared verification ledger to prune removed
+/// validators, gate checks, certificates, scenarios and stages, invalidated
+/// generators and corrupt verification rows through the one cache owner.
+pub fn Collect_With_Dead(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Keep:Option<&crate::Cache::Key::Key>,
+
+	Dead:&dyn Fn(&crate::Cache::Entry::Entry) -> bool,
+) -> crate::Cache::Collect::Report {
 	let Root = Manager.Root().to_path_buf();
 
 	let Content = |Entries:&[crate::Cache::Entry::Entry]| {
@@ -1419,14 +1451,14 @@ pub fn Collect(
 		&[crate::Cache::Entry::Entry],
 	) -> crate::Cache::Collect::Content = &Content;
 
-	let Report = crate::Cache::Collect::Run(
+	crate::Cache::Collect::Run(
 		Manager,
 		crate::Cache::Collect::Options {
 			Label:crate::Cache::Layout::Kind::Stage.Directory(),
 
 			Keep,
 
-			Dead:None,
+			Dead:Some(Dead),
 
 			Content:Content_Ref,
 
@@ -1434,9 +1466,7 @@ pub fn Collect(
 
 			Sweep_Trees:true,
 		},
-	);
-
-	Report.Snapshot
+	)
 }
 
 /// Referenced content digests and total on-disk bytes across file/section
@@ -1475,7 +1505,13 @@ fn Referenced_Content(
 			}
 
 			match Classify(&Each.At) {
-				Output_Class::Virtual => {},
+				// Virtual rows are never object-stored themselves, but a report
+				// row (derivation:VerificationReport.*#Output) records the digest
+				// of the report object stored under objects/<digest>; referencing
+				// it keeps that object alive while the marker survives.
+				Output_Class::Virtual => {
+					Object_Refs.insert(Each.Digest.clone());
+				},
 
 				Output_Class::Section | Output_Class::File_Section => {
 					Object_Refs.insert(Each.Digest.clone());

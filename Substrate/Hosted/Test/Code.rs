@@ -60,22 +60,15 @@ fn Fn() {
 fn Env_Keys_Read_Streams_Equivalently() {
 	use bbtree::unsync::BBTreeSet;
 
-	let Dir = std::env::temp_dir().join(format!(
-		"hosted-envkeys-{}",
-		std::process::id()
-	));
+	let Dir = TestSupport::Scratch::Dir::Fn("hosted-envkeys", "root");
 
-	let _ = std::fs::remove_dir_all(&Dir);
-
-	std::fs::create_dir_all(&Dir).expect("scratch");
-
-	let File = Dir.join("source.ts");
+	let File = TestSupport::Scratch::Write::Fn(&Dir, "source.ts", "");
 
 	let Prefixes = ["Tier", "Product", "Network"];
 
 	let Tricky = "option_env!(\"TierOne\") env!(\"ProductA\") env::var(\"NetworkB\") process.env[\"ProductC\"] process.env.ProductD env!(\"env!(\"TierInner\") env!(\"TierOpen\nProductX\") env!(\"TierAfter\")\nprocess.env.ProductTail";
 
-	std::fs::write(&File, Tricky).expect("tricky source");
+	TestSupport::Scratch::Write::Fn(&Dir, "source.ts", Tricky);
 
 	let mut Expected:BBTreeSet<String> = BBTreeSet::new();
 
@@ -95,7 +88,7 @@ fn Env_Keys_Read_Streams_Equivalently() {
 
 	Large.push_str("env!(\"TierTail\")\nprocess.env.ProductTail\n");
 
-	std::fs::write(&File, &Large).expect("large source");
+	TestSupport::Scratch::Write::Fn(&Dir, "source.ts", &Large);
 
 	let mut Expected:BBTreeSet<String> = BBTreeSet::new();
 
@@ -118,6 +111,6 @@ fn Env_Keys_Read_Streams_Equivalently() {
 
 	assert_eq!(Unchanged.len(), 1);
 
-	let _ = std::fs::remove_dir_all(&Dir);
+	TestSupport::Scratch::Clean::Fn(&Dir);
 }
 use Hosted::Code;

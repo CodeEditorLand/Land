@@ -146,11 +146,11 @@ fn Routing_And_Single_Cache_Equivalence() {
 
 	assert_eq!(Single.Flush(), Ok(Records.len()));
 
-	for Shard in Shard::All::Fn() {
+	for Each_Shard in Shard::All::Fn() {
 		assert!(
-			Shard::Path::Fn(&Sharded_Config, Shard).is_file(),
+			Shard::Path::Fn(&Sharded_Config, Each_Shard).is_file(),
 			"shard {} database exists",
-			Shard.Name()
+			Each_Shard.Name()
 		);
 	}
 
@@ -418,9 +418,9 @@ fn Advisory_Read_Only_Per_Shard() {
 
 	let Held_All:Vec<_> = Shard::All::Fn()
 		.into_iter()
-		.map(|Shard| {
+		.map(|Each_Shard| {
 			LibraryStore::Cache::FactScan::Session::Open(
-				&Shard::Configuration::Fn(&Config, Shard),
+				&Shard::Configuration::Fn(&Config, Each_Shard),
 			)
 			.expect("hold every shard");
 		})
@@ -677,8 +677,8 @@ fn Parallel_Workers_Write_Distinct_Shards() {
 
 	assert_eq!(Session.Count(), Ok(64));
 
-	for (Shard, Group) in Groups {
-		assert!(Shard::Path::Fn(&Config, Shard).is_file());
+	for (Each_Shard, Group) in Groups {
+		assert!(Shard::Path::Fn(&Config, Each_Shard).is_file());
 
 		for Index in 0..16 {
 			let Relative = format!("src/vs/{Group}/common/p{Index:02}.ts");

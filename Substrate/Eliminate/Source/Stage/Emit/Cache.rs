@@ -167,7 +167,9 @@ impl Context {
 			Dir,
 			CWD,
 			Workspace,
-			Limits:Limits::From_Env("LAND_REACTOR_EMIT_CACHE"),
+			Limits:Hosted::Cache::Layout::Limits(
+				Hosted::Cache::Layout::Kind::Emit,
+			),
 			Counters:Global_Counters(),
 		})
 	}

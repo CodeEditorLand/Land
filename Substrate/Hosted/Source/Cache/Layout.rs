@@ -5,27 +5,31 @@
 //! - `Kind`: the typed shared cache family: `Stage`, `Emit`, `Fact`,
 //!   `Rest_Build`, `Rest_Test_Compile`, `Frontend`, `Bundle`, `Registry` and
 //!   `Scan` (the shared `Hosted::Scan` collector parsed-metadata and
-//!   directory-manifest cache).
+//!   directory-manifest cache) and `Mountain_Script` (the Mountain build
+//!   script's incremental script-transpile manifest cache).
 //! - `Directory(Kind)`: the family's child directory below the shared cache
 //!   base: `stage-cache`, `emit-cache`, `fact-cache`, `rest-build-cache`,
 //!   `rest-test-compile`, `frontend-cache`, `bundle-cache`,
-//!   `registry-cache` and `scan-cache`.
+//!   `registry-cache`, `scan-cache` and `land-build-reactor`.
 //! - `Namespace(Kind)`: the family's fixed `Hosted::Cache::Manager` namespace
 //!   when it owns one (`eliminate-emit`, `rest-test-compile`,
 //!   `maintain-frontend`, `maintain-bundle`, `maintain-registry`,
-//!   `collector-scan`); `None` for
+//!   `collector-scan`, `mountain-script`); `None` for
 //!   families whose namespaces are caller-chosen or that store a redb database
 //!   (`Stage`, `Fact`, `Rest_Build`).
 //! - `Limits_Prefix(Kind)`: the environment prefix `Limits::From_Env` reads for
 //!   the family (`LAND_STAGE_CACHE`, `LAND_REACTOR_EMIT_CACHE`,
 //!   `LAND_REACTOR_REST_CACHE`, `LAND_REACTOR_FRONTEND_CACHE`,
-//!   `LAND_REACTOR_BUNDLE_CACHE`, `LAND_SCAN_CACHE`); `Fact` keeps its own
+//!   `LAND_REACTOR_BUNDLE_CACHE`, `LAND_SCAN_CACHE`,
+//!   `LAND_MOUNTAIN_SCRIPT_CACHE`); `Fact` keeps its own
 //!   `LAND_FACT_CACHE_MAX_BYTES` budget and `Registry` keeps its legacy
 //!   `LAND_REACTOR_REGISTRY_*` knob names, so both return `None`.
 //! - `Override_Env(Kind)`: the typed location override variable when the family
 //!   has one (`LAND_REACTOR_BUILD_CACHE`, `LAND_REACTOR_REST_CACHE`,
 //!   `LAND_REACTOR_FRONTEND_CACHE`, `LAND_REACTOR_BUNDLE_CACHE`,
 //!   `LAND_REACTOR_REGISTRY_CACHE`).
+//! - `Limits(Kind) -> Limits`: the family's shared limits policy: `From_Env` of
+//!   `Limits_Prefix(Kind)` when the family has one, otherwise `Limits::default`.
 //! - `Root(Root) -> PathBuf`: alias of `Shared::Root`, the one shared cache
 //!   base for the checkout owning `Root`.
 //! - `Directory(Root, Kind) -> PathBuf`: the default family directory,
@@ -65,6 +69,8 @@ pub enum Kind {
 	Registry,
 
 	Scan,
+
+	Mountain_Script,
 }
 
 impl Kind {
@@ -88,6 +94,8 @@ impl Kind {
 			Kind::Registry => "registry-cache",
 
 			Kind::Scan => "scan-cache",
+
+			Kind::Mountain_Script => "land-build-reactor",
 		}
 	}
 
@@ -105,6 +113,8 @@ impl Kind {
 			Kind::Registry => Some("maintain-registry"),
 
 			Kind::Scan => Some("collector-scan"),
+
+			Kind::Mountain_Script => Some("mountain-script"),
 
 			Kind::Stage | Kind::Fact | Kind::Rest_Build => None,
 		}
@@ -127,6 +137,8 @@ impl Kind {
 
 			Kind::Scan => Some("LAND_SCAN_CACHE"),
 
+			Kind::Mountain_Script => Some("LAND_MOUNTAIN_SCRIPT_CACHE"),
+
 			Kind::Fact | Kind::Registry => None,
 		}
 	}
@@ -144,7 +156,11 @@ impl Kind {
 
 			Kind::Registry => Some("LAND_REACTOR_REGISTRY_CACHE"),
 
-			Kind::Stage | Kind::Fact | Kind::Rest_Test_Compile | Kind::Scan => None,
+			Kind::Stage
+			| Kind::Fact
+			| Kind::Rest_Test_Compile
+			| Kind::Scan
+			| Kind::Mountain_Script => None,
 		}
 	}
 }
@@ -160,13 +176,23 @@ pub fn All() -> &'static [Kind] {
 		Kind::Frontend,
 		Kind::Bundle,
 		Kind::Registry,
-
 		Kind::Scan,
+
+		Kind::Mountain_Script,
 	]
 }
 
 /// The shared cache base for the checkout owning `Root`.
 pub fn Root(Root:&Path) -> PathBuf { super::Shared::Root(Root) }
+
+/// The shared limits policy for `Kind` from its layout environment prefix.
+pub fn Limits(Kind:Kind) -> super::Limits {
+	match Kind.Limits_Prefix() {
+		Some(Prefix) => super::Limits::From_Env(Prefix),
+
+		None => super::Limits::default(),
+	}
+}
 
 /// The default directory of `Kind` for the checkout owning `Root`.
 pub fn Directory(Root:&Path, Kind:Kind) -> PathBuf {

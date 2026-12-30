@@ -190,9 +190,6 @@ export default {
 
 		// TOML support
 		"prettier-plugin-toml",
-
-		// MUST BE LAST
-		"prettier-plugin-tailwindcss",
 	],
 
 	// Max line length before wrapping.

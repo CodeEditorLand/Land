@@ -64,7 +64,6 @@ ruff==0.17.7
 # Primary root workspace dependencies (installed by pnpm install):
 #   @tauri-apps/cli         - Tauri application lifecycle / build
 #   prettier + plugins      - code formatter for TS/JS/JSON/Markdown
-#   tailwindcss             - CSS utility engine
 #   turbo                   - task runner behind the package.json scripts
 #   typescript              - TS compiler / language services
 #

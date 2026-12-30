@@ -94,7 +94,7 @@ pub fn Fn(
 	// Package-scoped semantic tree: every semantic package file at `HEAD`,
 	// keyed by package-relative path and hashed by content. The commit hash and
 	// reference name are provenance only and never enter the tree.
-	let mut Base:BTreeMap<String, super::super::Digest::Type> = BTreeMap::new();
+	let mut Base:BBTreeMap<String, super::super::Digest::Type> = BBTreeMap::new();
 
 	match Handle.head() {
 		Ok(Head) => {
@@ -243,7 +243,7 @@ fn Collect_Head(
 
 	Inventory:&super::super::Inventory::Struct,
 
-	Out:&mut BTreeMap<String, super::super::Digest::Type>,
+	Out:&mut BBTreeMap<String, super::super::Digest::Type>,
 ) -> super::super::Error::Result::Type<()> {
 	if let Some((First, Rest)) = Parts.split_first() {
 		let Some(Entry) = Tree.get_name(First) else {
@@ -314,10 +314,9 @@ fn Collect_Head(
 	Ok(())
 }
 
-use std::collections::BTreeMap;
-
 use std::path::{Path, PathBuf};
 
+use bbtree::unsync::BBTreeMap;
 use git2::{Repository, Status, StatusOptions};
 
 use super::Struct;

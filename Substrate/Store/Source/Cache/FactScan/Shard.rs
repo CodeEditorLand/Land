@@ -25,7 +25,11 @@
 //! - `Migrate::Fn` copies a legacy `<Configuration.Directory>/records.redb`
 //!   database into the shards (decodable records by `Relative`, undecodable or
 //!   foreign records into Other), flushes every shard and removes the legacy
-//!   file; an absent legacy is untouched and the migration is idempotent.
+//!   file; shard databases newly created by a failed copy/flush are rolled back
+//!   while pre-existing shards and the legacy file stay for an idempotent retry;
+//!   an absent legacy is untouched and the migration is idempotent. Rest's
+//!   `Cache::Migration::Migrate`/`Verify` additionally repair per-shard index
+//!   records and the manifest from valid legacy/shard expectations.
 //! - `Prune::Fn`, `Clear::Fn`, `Garbage_Collect::Fn` are the stateless sharded
 //!   leaves; each compacts only the shards with removals or bloat through
 //!   `Derived::Compact::Schedule::Fn(path, label, policy)` and never creates a

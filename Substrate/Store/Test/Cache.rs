@@ -97,6 +97,9 @@ pub mod Compact_Skips_No_Op;
 #[path = "Cache/Shard_Session.rs"]
 pub mod Shard_Session;
 
+#[path = "Cache/Shard_Migration.rs"]
+pub mod Shard_Migration;
+
 #[path = "Cache/Session_Remove.rs"]
 pub mod Session_Remove;
 

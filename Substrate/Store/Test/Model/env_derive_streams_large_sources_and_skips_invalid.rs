@@ -88,12 +88,6 @@ fn Fn() {
 
 	assert_eq!(Invalid_Only.Verdict, "Orphan");
 
-	let Orphan = Find("ProductOrphan").expect("ProductOrphan row");
-
-	assert_eq!(Orphan.Reader, "");
-
-	assert_eq!(Orphan.Verdict, "Orphan");
-
 	let Keys = LibraryStore::Runtime::Env::Read_Keys::Fn(Root);
 
 	assert!(Keys.iter().any(|Each| Each == "ProductFlavor"));

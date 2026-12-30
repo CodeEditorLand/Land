@@ -5,10 +5,12 @@
 //! - `Fn(<From>, <To>) -> Result<bool, Fault>`: copies `<From>` to `<To>` in
 //!   bounded chunks when their bytes differ; creates `<To>`'s parent directory,
 //!   writes through `Hosted::File::WriteAtomicStream` (unique sibling temporary,
-//!   existing target permissions preserved, atomic rename) and returns `true`
-//!   when the target changed and `false` when the target already holds the
-//!   identical bytes (left untouched, mtime preserved). An unreadable or absent
-//!   target counts as different.
+//!   atomic rename) and returns `true` when the target changed and `false` when
+//!   the target already holds the identical bytes (left untouched, mtime
+//!   preserved). An unreadable or absent target counts as different. An existing
+//!   target keeps its own permissions (`WriteAtomicStream` rule); a newly
+//!   created target receives the source file's permissions, matching
+//!   `std::fs::copy` for new files.
 //! - `Text(<From>, <To>) -> Result<bool, Fault>`: the same copy, additionally
 //!   validating that `<From>` is UTF-8 in streaming chunks (multi-byte
 //!   sequences split across chunks are carried, never decoded lossily); invalid
@@ -77,6 +79,11 @@ fn Copy(From:&Path, To:&Path, Utf8:bool) -> Result<bool, Fault> {
 		return Ok(false);
 	}
 
+	let Source_Permissions =
+		std::fs::metadata(From).ok().map(|Meta| Meta.permissions());
+
+	let Target_Existed = To.exists();
+
 	let File = std::fs::File::open(From).map_err(|Why| Fault::Read {
 		Path:From.to_path_buf(),
 
@@ -90,7 +97,21 @@ fn Copy(From:&Path, To:&Path, Utf8:bool) -> Result<bool, Fault> {
 	};
 
 	match crate::File::WriteAtomicStream::Fn(To, &mut Reader) {
-		Ok(_) => Ok(true),
+		Ok(_) => {
+			if !Target_Existed {
+				if let Some(Permissions) = Source_Permissions {
+					std::fs::set_permissions(To, Permissions).map_err(
+						|Why| Fault::Write {
+							Path:To.to_path_buf(),
+
+							Why:format!("set permissions: {Why}"),
+						},
+					)?;
+				}
+			}
+
+			Ok(true)
+		},
 
 		Err(Why) => {
 			if let Some(At) = Why.find(UTF8_SENTINEL) {

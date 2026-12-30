@@ -174,3 +174,43 @@ fn Fn() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+#[cfg(unix)]
+#[test]
+fn CopyChanged_New_Target_Inherits_Source_Permissions_And_Existing_Keeps_Target_Permissions() {
+	use std::os::unix::fs::PermissionsExt;
+
+	let Root = crate::Support::Root::Fn("HostedCopyChangedPermissions");
+
+	let Source = Root.join("script.sh");
+
+	let Target = Root.join("nested").join("out.sh");
+
+	std::fs::write(&Source, b"#!/bin/sh\necho hi\n").unwrap();
+
+	std::fs::set_permissions(&Source, std::fs::Permissions::from_mode(0o755))
+		.unwrap();
+
+	assert!(Hosted::File::CopyChanged::Fn(&Source, &Target).expect("new copy"));
+
+	assert_eq!(
+		std::fs::metadata(&Target).unwrap().permissions().mode() & 0o777,
+		0o755,
+		"a new target inherits the source permissions"
+	);
+
+	std::fs::set_permissions(&Target, std::fs::Permissions::from_mode(0o600))
+		.unwrap();
+
+	std::fs::write(&Source, b"#!/bin/sh\necho changed\n").unwrap();
+
+	assert!(Hosted::File::CopyChanged::Fn(&Source, &Target).expect("changed copy"));
+
+	assert_eq!(
+		std::fs::metadata(&Target).unwrap().permissions().mode() & 0o777,
+		0o600,
+		"an existing target keeps its own permissions"
+	);
+
+	let _ = std::fs::remove_dir_all(&Root);
+}

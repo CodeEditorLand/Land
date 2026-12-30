@@ -208,8 +208,8 @@ fn Closure_Rows(Packages:&[Lock_Package], Root_Name:&str) -> Option<Vec<String>>
 		};
 	}
 
-	let mut Visited:std::collections::BTreeSet<usize> =
-		std::collections::BTreeSet::new();
+	let mut Visited:bbtree::unsync::BBTreeSet<usize> =
+		bbtree::unsync::BBTreeSet::new();
 
 	let mut Pending:Vec<usize> = Roots.clone();
 

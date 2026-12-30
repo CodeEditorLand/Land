@@ -21,6 +21,10 @@
 //!   `<Schema>|<Collector_Version>|<Codec_Version>` composition: deterministic,
 //!   free of any executable size/mtime stamp, and changed by a collector or
 //!   codec bump.
+//! - `FactSnapshot::Manifest::Add_Table_File` and `Add_Input_File` stream a
+//!   large multi-chunk table/input to the same rows and digests as the
+//!   in-memory `Add_Table`/`Add_Input`, and `Verify_Tables`/`Verify_Inputs`
+//!   accept them.
 //!
 //! ## Limits
 //!
@@ -869,4 +873,79 @@ fn Configuration_Resolve_Reads_Gate_And_Overrides() {
 			}
 		}
 	}
+}
+
+#[test]
+fn FactSnapshot_Streams_Large_Table_And_Input_Files() {
+	use Hosted::FactSnapshot::Manifest;
+
+	let Dir = Scratch::Dir::Fn("hosted-factsnapshot", "stream");
+
+	let Table_Bytes:Vec<u8> = (0..(3 * 64 * 1024 + 123))
+		.map(|Index| (Index % 251) as u8)
+		.collect();
+
+	let Input_Bytes:Vec<u8> = (0..(2 * 64 * 1024 + 17))
+		.map(|Index| (Index % 241) as u8)
+		.collect();
+
+	let Table = Dir.join("table.json");
+
+	let Input = Dir.join("input.bin");
+
+	std::fs::write(&Table, &Table_Bytes).expect("table");
+
+	std::fs::write(&Input, &Input_Bytes).expect("input");
+
+	let mut Manifest = Manifest::New("Test", "1");
+
+	Manifest
+		.Add_Table_File("table.json", 1, &Table)
+		.expect("stream table");
+
+	Manifest
+		.Add_Input_File("input.bin", &Input)
+		.expect("stream input");
+
+	let Expected_Table = Hosted::Digest::Bytes::Fn(&Table_Bytes);
+
+	let Expected_Input = Hosted::Digest::Bytes::Fn(&Input_Bytes);
+
+	let Table_Row = Manifest
+		.Tables
+		.get(&String::from("table.json"))
+		.expect("table row");
+
+	assert_eq!(Table_Row.Rows, 1);
+
+	assert_eq!(Table_Row.SHA256, Expected_Table);
+
+	assert_eq!(
+		Manifest.Inputs.get(&String::from("input.bin")).map(String::as_str),
+		Some(Expected_Input.as_str())
+	);
+
+	let mut Memory = Manifest::New("Test", "1");
+
+	Memory.Add_Table("table.json", 1, &Table_Bytes);
+
+	Memory.Add_Input("input.bin", &Input_Bytes);
+
+	assert_eq!(Memory, Manifest);
+
+	let (Problems, Checked) = Manifest.Verify_Tables(&Dir);
+
+	assert!(Problems.is_empty(), "tables current: {Problems:?}");
+
+	assert_eq!(Checked, 1);
+
+	assert!(Manifest.Verify_Inputs(&Dir).is_empty());
+
+	assert!(
+		Manifest
+			.Add_Table_File("absent.json", 0, &Dir.join("absent.json"))
+			.is_err()
+	);
+
+	let _ = std::fs::remove_dir_all(&Dir);
 }

@@ -21,9 +21,9 @@ use Hosted::Stage::{
 
 use TestSupport::Stage::{
 	Bumped_Configuration,
-	Capture,
 	Bumped_Generator,
 	Bumped_Input,
+	Capture,
 	Marker_Count,
 	Marker_For,
 	Probe_Why,

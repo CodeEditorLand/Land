@@ -8,7 +8,8 @@
 //!   for a scratch root and restores both on drop.
 //! - `Serial::Fn` acquires the per-binary serialization mutex.
 //! - `Scratch::Write::Fn` creates parent directories, writes the file and
-//!   returns its path.
+//!   returns its path; `Scratch::Temp::Fn` returns a scratch directory guard
+//!   removed on drop.
 //!
 //! ## Limits
 //!

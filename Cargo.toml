@@ -58,9 +58,25 @@ members = [
 	"Element/Exchange",
 	"Element/Grove",
 	"Element/Maintain",
-	"Element/Maintain/Codegen",
+	"Element/Maintain/CodegenContract",
+	"Element/Maintain/CodegenEngine",
+	"Element/Maintain/CodegenGenerator",
+	"Element/Maintain/CodegenOutput",
+	"Element/Maintain/CodegenProduct",
+	"Element/Maintain/CodegenSync",
 	"Element/Maintain/Compile",
 	"Element/Maintain/Derive",
+	"Element/Maintain/DeriveChannel",
+	"Element/Maintain/DeriveDiscard",
+	"Element/Maintain/DeriveDTO",
+	"Element/Maintain/DeriveEditor",
+	"Element/Maintain/DeriveFactKeys",
+	"Element/Maintain/DeriveImplementation",
+	"Element/Maintain/DeriveReverse",
+	"Element/Maintain/DeriveRun",
+	"Element/Maintain/DeriveRuntime",
+	"Element/Maintain/DeriveTrack",
+	"Element/Maintain/DeriveTransport",
 	"Element/Maintain/FeatureCore",
 	"Element/Maintain/Format",
 	"Element/Maintain/Generator",
@@ -101,10 +117,26 @@ resolver = "3"
 # --- Workspace elements ------------------------------------------------------
 Air = { package = "Air", path = "Element/Air" }
 Cache = { path = "Element/Cache" }
-Codegen = { path = "Element/Maintain/Codegen" }
+CodegenContract = { path = "Element/Maintain/CodegenContract" }
+CodegenEngine = { path = "Element/Maintain/CodegenEngine" }
+CodegenGenerator = { path = "Element/Maintain/CodegenGenerator" }
+CodegenOutput = { path = "Element/Maintain/CodegenOutput" }
+CodegenProduct = { path = "Element/Maintain/CodegenProduct" }
+CodegenSync = { path = "Element/Maintain/CodegenSync" }
 Common = { path = "Element/Common" }
 Compile = { path = "Element/Maintain/Compile" }
 Derive = { path = "Element/Maintain/Derive" }
+DeriveChannel = { path = "Element/Maintain/DeriveChannel" }
+DeriveDiscard = { path = "Element/Maintain/DeriveDiscard" }
+DeriveDTO = { path = "Element/Maintain/DeriveDTO" }
+DeriveEditor = { path = "Element/Maintain/DeriveEditor" }
+DeriveFactKeys = { path = "Element/Maintain/DeriveFactKeys" }
+DeriveImplementation = { path = "Element/Maintain/DeriveImplementation" }
+DeriveReverse = { path = "Element/Maintain/DeriveReverse" }
+DeriveRun = { path = "Element/Maintain/DeriveRun" }
+DeriveRuntime = { path = "Element/Maintain/DeriveRuntime" }
+DeriveTrack = { path = "Element/Maintain/DeriveTrack" }
+DeriveTransport = { path = "Element/Maintain/DeriveTransport" }
 Echo = { path = "Element/Echo" }
 FeatureCore = { path = "Element/Maintain/FeatureCore" }
 Format = { path = "Element/Maintain/Format" }
@@ -116,7 +148,6 @@ Implementation = { path = "Element/Maintain/Implementation" }
 Intake = { path = "Element/Maintain/Intake" }
 Knowledge = { path = "Element/Maintain/Knowledge" }
 Lower = { path = "Element/Mountain/Lower" }
-Maintain = { package = "Maintain", path = "Element/Maintain" }
 Mist = { path = "Element/Mist" }
 MountainComposition = { package = "MountainComposition", path = "Element/Mountain/Composition" }
 Oracle = { path = "Element/Maintain/Oracle" }

@@ -698,7 +698,12 @@ pub fn Invalidate_Any(Path:&Path) -> usize {
 /// Bind `Root`, invalidate each written path and its immediate parent directory,
 /// and return the evicted record count.
 pub fn Note_Write(Root:&Path, Paths:&[PathBuf]) -> usize {
-	Bind(Root);
+	let Shared =
+		crate::Cache::Layout::Resolve(Root, crate::Cache::Layout::Kind::Scan);
+
+	if Bound_Root().as_deref() != Some(Shared.as_path()) {
+		Bind(Root);
+	}
 
 	let mut Removed = 0usize;
 
