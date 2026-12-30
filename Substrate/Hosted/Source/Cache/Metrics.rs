@@ -23,6 +23,18 @@
 //!   `Compaction_Last_Reclaimed_Bytes`.
 //! - `Shared() -> &'static Counters`: the one process-global counters instance
 //!   the Store compaction scheduler records into.
+//! - Fact-cache shard/migration metrics: `Counters::{Garbage, Migration,
+//!   Migration_Repair, Isolated}` add aggregate `Garbage_Removed`,
+//!   `Garbage_Errors`, `Migration_Migrated`, `Migration_Kept`,
+//!   `Migration_Undecodable`, `Migration_Rolled_Back`,
+//!   `Migration_Index_Repaired`, `Migration_Index_Removed`,
+//!   `Migration_Manifest_Repaired` and `Corruption_Isolated`; `Shard(Label)`
+//!   returns the per-shard counter set keyed by the shard label and
+//!   `Shards() -> Vec<Shard_Snapshot>` snapshots every shard in label order.
+//! - `Shard_Counters`: per-shard compaction (compacted/skipped/no-progress/
+//!   failed/reclaimed), garbage-collection removed/errors and migration/repair/
+//!   rollback/isolation counters; `Shard_Snapshot` is its plain-data view with
+//!   `Line()`.
 //!
 //! ## Limits
 //!
@@ -30,9 +42,11 @@
 //! - Relaxed atomics: snapshots are approximate under concurrent updates.
 
 use std::sync::{
-	OnceLock,
+	Arc, Mutex, OnceLock,
 	atomic::{AtomicU64, Ordering},
 };
+
+use bbtree::unsync::BBTreeMap;
 
 /// Verdict of one redb compaction scheduler decision.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -94,6 +108,26 @@ pub struct Counters {
 	Compaction_Last_Reclaimable_Bytes:AtomicU64,
 
 	Compaction_Last_Reclaimed_Bytes:AtomicU64,
+
+	Garbage_Removed:AtomicU64,
+
+	Garbage_Errors:AtomicU64,
+
+	Migration_Migrated:AtomicU64,
+
+	Migration_Kept:AtomicU64,
+
+	Migration_Undecodable:AtomicU64,
+
+	Migration_Rolled_Back:AtomicU64,
+
+	Migration_Index_Repaired:AtomicU64,
+
+	Migration_Index_Removed:AtomicU64,
+
+	Migration_Manifest_Repaired:AtomicU64,
+
+	Corruption_Isolated:AtomicU64,
 }
 
 /// Plain-data view of one counter set.
@@ -166,6 +200,36 @@ pub struct Snapshot {
 
 	/// Last measured reclaimed bytes after a compaction decision.
 	pub Compaction_Last_Reclaimed_Bytes:u64,
+
+	/// Records removed by sharded fact-cache garbage collection.
+	pub Garbage_Removed:u64,
+
+	/// Shard garbage-collection errors isolated from the other shards.
+	pub Garbage_Errors:u64,
+
+	/// Legacy rows migrated into shard databases.
+	pub Migration_Migrated:u64,
+
+	/// Legacy rows already present identically in their shard (idempotent keep).
+	pub Migration_Kept:u64,
+
+	/// Undecodable/foreign legacy rows kept in the Other shard.
+	pub Migration_Undecodable:u64,
+
+	/// Newly created shard databases removed by migration rollback.
+	pub Migration_Rolled_Back:u64,
+
+	/// Valid legacy index records rewritten into their shards.
+	pub Migration_Index_Repaired:u64,
+
+	/// Corrupt current-version index records removed from their shards.
+	pub Migration_Index_Removed:u64,
+
+	/// Manifest records rebuilt from valid shard index records.
+	pub Migration_Manifest_Repaired:u64,
+
+	/// Shard errors isolated while other shards continued.
+	pub Corruption_Isolated:u64,
 }
 
 impl Counters {
@@ -255,6 +319,32 @@ impl Counters {
 			Compaction_Last_Reclaimed_Bytes:self
 				.Compaction_Last_Reclaimed_Bytes
 				.load(Ordering::Relaxed),
+
+			Garbage_Removed:self.Garbage_Removed.load(Ordering::Relaxed),
+
+			Garbage_Errors:self.Garbage_Errors.load(Ordering::Relaxed),
+
+			Migration_Migrated:self.Migration_Migrated.load(Ordering::Relaxed),
+
+			Migration_Kept:self.Migration_Kept.load(Ordering::Relaxed),
+
+			Migration_Undecodable:self.Migration_Undecodable.load(Ordering::Relaxed),
+
+			Migration_Rolled_Back:self.Migration_Rolled_Back.load(Ordering::Relaxed),
+
+			Migration_Index_Repaired:self
+				.Migration_Index_Repaired
+				.load(Ordering::Relaxed),
+
+			Migration_Index_Removed:self
+				.Migration_Index_Removed
+				.load(Ordering::Relaxed),
+
+			Migration_Manifest_Repaired:self
+				.Migration_Manifest_Repaired
+				.load(Ordering::Relaxed),
+
+			Corruption_Isolated:self.Corruption_Isolated.load(Ordering::Relaxed),
 		}
 	}
 
@@ -300,6 +390,61 @@ impl Counters {
 		self.Compaction_Last_Reclaimed_Bytes
 			.store(Reclaimed_Bytes, Ordering::Relaxed);
 	}
+
+	/// Record one sharded garbage-collection pass (removed records and errors).
+	pub fn Garbage(&self, Removed:u64, Errors:u64) {
+		self.Garbage_Removed.fetch_add(Removed, Ordering::Relaxed);
+
+		self.Garbage_Errors.fetch_add(Errors, Ordering::Relaxed);
+	}
+
+	/// Record one legacy-cache migration pass and its rollback count.
+	pub fn Migration(
+		&self,
+
+		Migrated:u64,
+
+		Kept:u64,
+
+		Undecodable:u64,
+
+		Rolled_Back:u64,
+	) {
+		self.Migration_Migrated.fetch_add(Migrated, Ordering::Relaxed);
+
+		self.Migration_Kept.fetch_add(Kept, Ordering::Relaxed);
+
+		self.Migration_Undecodable
+			.fetch_add(Undecodable, Ordering::Relaxed);
+
+		self.Migration_Rolled_Back
+			.fetch_add(Rolled_Back, Ordering::Relaxed);
+	}
+
+	/// Record one migration verification/repair pass.
+	pub fn Migration_Repair(
+		&self,
+
+		Index_Repaired:u64,
+
+		Index_Removed:u64,
+
+		Manifest_Repaired:u64,
+	) {
+		self.Migration_Index_Repaired
+			.fetch_add(Index_Repaired, Ordering::Relaxed);
+
+		self.Migration_Index_Removed
+			.fetch_add(Index_Removed, Ordering::Relaxed);
+
+		self.Migration_Manifest_Repaired
+			.fetch_add(Manifest_Repaired, Ordering::Relaxed);
+	}
+
+	/// Record one or more shard errors isolated while other shards continued.
+	pub fn Isolated(&self, Count:u64) {
+		self.Corruption_Isolated.fetch_add(Count, Ordering::Relaxed);
+	}
 }
 
 /// The one process-global counters instance the compaction scheduler records
@@ -314,7 +459,7 @@ impl Snapshot {
 	/// Render one tab-free `key=value` diagnostic line.
 	pub fn Line(&self) -> String {
 		format!(
-			"hits={} misses={} repairs={} skips={} writes={} evicted={} expired={} corrupt={} corrupt_removed={} temps={} objects={} leased_refused={} locked_refused={} pruned={} compaction_evaluations={} compaction_compacted={} compaction_no_progress={} compaction_skipped={} compaction_failed={} compaction_reclaimed_bytes={} compaction_reclaimable_bytes={} compaction_reclaimed_last={}",
+			"hits={} misses={} repairs={} skips={} writes={} evicted={} expired={} corrupt={} corrupt_removed={} temps={} objects={} leased_refused={} locked_refused={} pruned={} compaction_evaluations={} compaction_compacted={} compaction_no_progress={} compaction_skipped={} compaction_failed={} compaction_reclaimed_bytes={} compaction_reclaimable_bytes={} compaction_reclaimed_last={} garbage_removed={} garbage_errors={} migration_migrated={} migration_kept={} migration_undecodable={} migration_rolled_back={} migration_index_repaired={} migration_index_removed={} migration_manifest_repaired={} corruption_isolated={}",
 			self.Hits,
 			self.Misses,
 			self.Repairs,
@@ -337,6 +482,26 @@ impl Snapshot {
 			self.Compaction_Reclaimed_Bytes,
 			self.Compaction_Last_Reclaimable_Bytes,
 			self.Compaction_Last_Reclaimed_Bytes,
+
+			self.Garbage_Removed,
+
+			self.Garbage_Errors,
+
+			self.Migration_Migrated,
+
+			self.Migration_Kept,
+
+			self.Migration_Undecodable,
+
+			self.Migration_Rolled_Back,
+
+			self.Migration_Index_Repaired,
+
+			self.Migration_Index_Removed,
+
+			self.Migration_Manifest_Repaired,
+
+			self.Corruption_Isolated,
 		)
 	}
 }

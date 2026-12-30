@@ -58,6 +58,7 @@ members = [
 	"Element/Exchange",
 	"Element/Grove",
 	"Element/Maintain",
+	"Element/Maintain/Boundary",
 	"Element/Maintain/CodegenContract",
 	"Element/Maintain/CodegenEngine",
 	"Element/Maintain/CodegenGenerator",
@@ -65,6 +66,8 @@ members = [
 	"Element/Maintain/CodegenProduct",
 	"Element/Maintain/CodegenSync",
 	"Element/Maintain/Compile",
+	"Element/Maintain/Container",
+	"Element/Maintain/DecisionPolicy",
 	"Element/Maintain/Derive",
 	"Element/Maintain/DeriveChannel",
 	"Element/Maintain/DeriveDiscard",
@@ -78,6 +81,7 @@ members = [
 	"Element/Maintain/DeriveTrack",
 	"Element/Maintain/DeriveTransport",
 	"Element/Maintain/FeatureCore",
+	"Element/Maintain/Fixture",
 	"Element/Maintain/Format",
 	"Element/Maintain/Generator",
 	"Element/Maintain/GeneratorRegistry",
@@ -86,12 +90,24 @@ members = [
 	"Element/Maintain/Implementation",
 	"Element/Maintain/Intake",
 	"Element/Maintain/Knowledge",
+	"Element/Maintain/Manifest",
+	"Element/Maintain/Mine",
 	"Element/Maintain/Oracle",
+	"Element/Maintain/Plan",
 	"Element/Maintain/Query",
+	"Element/Maintain/Receipt",
+	"Element/Maintain/Reconcile",
 	"Element/Maintain/Release",
 	"Element/Maintain/Repository",
+	"Element/Maintain/Resolve",
 	"Element/Maintain/Runtime",
 	"Element/Maintain/Scenario",
+	"Element/Maintain/Serve",
+	"Element/Maintain/StateAuthority",
+	"Element/Maintain/Transfer",
+	"Element/Maintain/Verify",
+	"Element/Maintain/Viewer",
+	"Element/Maintain/Watch",
 	"Element/Mist",
 	"Element/Mountain",
 	"Element/Mountain/Composition",
@@ -116,6 +132,7 @@ resolver = "3"
 
 # --- Workspace elements ------------------------------------------------------
 Air = { package = "Air", path = "Element/Air" }
+Boundary = { path = "Element/Maintain/Boundary" }
 Cache = { path = "Element/Cache" }
 CodegenContract = { path = "Element/Maintain/CodegenContract" }
 CodegenEngine = { path = "Element/Maintain/CodegenEngine" }
@@ -125,6 +142,8 @@ CodegenProduct = { path = "Element/Maintain/CodegenProduct" }
 CodegenSync = { path = "Element/Maintain/CodegenSync" }
 Common = { path = "Element/Common" }
 Compile = { path = "Element/Maintain/Compile" }
+Container = { path = "Element/Maintain/Container" }
+DecisionPolicy = { path = "Element/Maintain/DecisionPolicy" }
 Derive = { path = "Element/Maintain/Derive" }
 DeriveChannel = { path = "Element/Maintain/DeriveChannel" }
 DeriveDiscard = { path = "Element/Maintain/DeriveDiscard" }
@@ -139,6 +158,7 @@ DeriveTrack = { path = "Element/Maintain/DeriveTrack" }
 DeriveTransport = { path = "Element/Maintain/DeriveTransport" }
 Echo = { path = "Element/Echo" }
 FeatureCore = { path = "Element/Maintain/FeatureCore" }
+Fixture = { path = "Element/Maintain/Fixture" }
 Format = { path = "Element/Maintain/Format" }
 Generator = { path = "Element/Maintain/Generator" }
 GeneratorRegistry = { path = "Element/Maintain/GeneratorRegistry" }
@@ -148,16 +168,28 @@ Implementation = { path = "Element/Maintain/Implementation" }
 Intake = { path = "Element/Maintain/Intake" }
 Knowledge = { path = "Element/Maintain/Knowledge" }
 Lower = { path = "Element/Mountain/Lower" }
+Manifest = { path = "Element/Maintain/Manifest" }
+Mine = { path = "Element/Maintain/Mine" }
 Mist = { path = "Element/Mist" }
 MountainComposition = { package = "MountainComposition", path = "Element/Mountain/Composition" }
 Oracle = { path = "Element/Maintain/Oracle" }
+Plan = { path = "Element/Maintain/Plan" }
 Query = { path = "Element/Maintain/Query" }
+Receipt = { path = "Element/Maintain/Receipt" }
+Reconcile = { path = "Element/Maintain/Reconcile" }
 Release = { path = "Element/Maintain/Release" }
 Repository = { path = "Element/Maintain/Repository" }
+Resolve = { path = "Element/Maintain/Resolve" }
 Rest = { package = "Rest", path = "Element/Rest" }
 Runtime = { path = "Element/Maintain/Runtime" }
 Scenario = { path = "Element/Maintain/Scenario" }
+Serve = { path = "Element/Maintain/Serve" }
+StateAuthority = { path = "Element/Maintain/StateAuthority" }
+Transfer = { path = "Element/Maintain/Transfer" }
+Verify = { path = "Element/Maintain/Verify" }
+Viewer = { path = "Element/Maintain/Viewer" }
 Vine = { path = "Element/Vine" }
+Watch = { path = "Element/Maintain/Watch" }
 
 # --- Shared crates -----------------------------------------------------------
 Composite = { path = "Substrate/Composite" }

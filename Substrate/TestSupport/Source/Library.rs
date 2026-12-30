@@ -55,11 +55,11 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
+pub mod Environment;
+
 pub mod RoundTrip;
 
 pub mod Scratch;
-
-pub mod Environment;
 
 pub mod Serial;
 

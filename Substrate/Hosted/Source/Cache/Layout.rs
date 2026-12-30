@@ -30,6 +30,10 @@
 //!   `LAND_REACTOR_REGISTRY_CACHE`).
 //! - `Limits(Kind) -> Limits`: the family's shared limits policy: `From_Env` of
 //!   `Limits_Prefix(Kind)` when the family has one, otherwise `Limits::default`.
+//! - `Knob(Kind, Suffix) -> Option<u64>`: one family-specific numeric knob read
+//!   as `{Limits_Prefix(Kind)}_{Suffix}` (for example `TEMP_GRACE_SECS` or
+//!   `MAX_RECORDS`), so cache owners never spell a family environment prefix
+//!   themselves; malformed or unset values are `None`.
 //! - `Root(Root) -> PathBuf`: alias of `Shared::Root`, the one shared cache
 //!   base for the checkout owning `Root`.
 //! - `Directory(Root, Kind) -> PathBuf`: the default family directory,
@@ -192,6 +196,16 @@ pub fn Limits(Kind:Kind) -> super::Limits {
 
 		None => super::Limits::default(),
 	}
+}
+
+/// Read one numeric family knob as `{Limits_Prefix(Kind)}_{Suffix}`.
+pub fn Knob(Kind:Kind, Suffix:&str) -> Option<u64> {
+	let Prefix = Kind.Limits_Prefix()?;
+
+	crate::Environment::Read::String(&format!("{Prefix}_{Suffix}"))?
+		.trim()
+		.parse::<u64>()
+		.ok()
 }
 
 /// The default directory of `Kind` for the checkout owning `Root`.
