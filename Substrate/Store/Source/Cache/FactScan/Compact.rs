@@ -14,7 +14,9 @@
 //!   refuses compaction while a read or write transaction is open, and the
 //!   shared single-writer open refuses a second writer in the same process.
 //! - `MUST` record the why-compacted verdict in `Derived::Compact::Metrics` and
-//!   `Hosted::Cache::Metrics`.
+//!   the aggregate `Hosted::Cache::Metrics` counters with label `fact-cache`;
+//!   per-shard rows under `fact-cache/<shard>` are recorded by the sharded
+//!   `Shard::Compact` owner.
 //!
 //! ## Limits
 //!

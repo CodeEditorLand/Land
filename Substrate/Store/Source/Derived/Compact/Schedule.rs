@@ -15,8 +15,9 @@
 //!   decrease; a redb `Ok(false)` with no shrink is `Reason::No_Progress`,
 //!   which is remembered per path and measured usage so the same state is not
 //!   retried.
-//! - A failed writer open or compaction MUST record `Reason::Failed` and return
-//!   `Err`; every outcome is recorded through `Metrics::Record`.
+//! - A failed measurement/evaluation, writer open or compaction MUST record
+//!   `Reason::Failed` and return `Err`; every outcome is recorded through
+//!   `Metrics::Record`.
 //! - `Label` names the caller's database role (`store`, `fact-cache` or a shard
 //!   name) and is carried in the outcome and metrics.
 //!
@@ -33,7 +34,31 @@ pub fn Fn(
 
 	Policy:&Policy::Struct,
 ) -> Result<Outcome::Struct, String> {
-	let Decision = Evaluate::Fn(Store, Policy)?;
+	let Decision = match Evaluate::Fn(Store, Policy) {
+		Ok(Decision) => Decision,
+
+		Err(Problem) => {
+			let Outcome = Outcome::Struct {
+				Path:Store.display().to_string(),
+
+				Label:Label.to_string(),
+
+				Reason:Reason::Failed,
+
+				Compacted:false,
+
+				Reclaimed_Bytes:0,
+
+				Before:Usage::Struct::default(),
+
+				After:None,
+			};
+
+			Metrics::Record(&Outcome);
+
+			return Err(Problem);
+		},
+	};
 
 	let Path = Store.display().to_string();
 
@@ -152,4 +177,4 @@ pub fn Fn(
 
 use std::path::Path;
 
-use super::{Decision::Reason, Evaluate, Measure, Metrics, Outcome, Policy};
+use super::{Decision::Reason, Evaluate, Measure, Metrics, Outcome, Policy, Usage};

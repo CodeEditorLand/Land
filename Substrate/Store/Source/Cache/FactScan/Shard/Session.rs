@@ -12,7 +12,8 @@
 //!   opens each shard through the existing `Session::Open_Advisory`, so a shard
 //!   whose writer is held falls back read-only while the other shards stay
 //!   writable; a failed shard open is skipped (its reads miss and writes return
-//!   an error), and only when no shard can be opened is it an error.
+//!   an error) and recorded as `Shard::Metrics::Isolated`, and only when no
+//!   shard can be opened is it an error.
 //! - `Read(Relative, Key)` / `Read_Raw(Relative, Key)` route to
 //!   `Of::Relative(Relative)`; `Write(Record)` routes by `Record.Relative`;
 //!   `Write_Raw(Relative, Key, Bytes)` and `Remove(Relative, Key)` route by
@@ -139,6 +140,8 @@ pub fn Open_Advisory(
 			},
 
 			Err(Why) => {
+				super::Metrics::Isolated(Shard, 1);
+
 				Errors.push(format!("{}: {Why}", Shard.Name()));
 			},
 		}

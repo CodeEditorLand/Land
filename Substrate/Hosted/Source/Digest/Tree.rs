@@ -70,11 +70,13 @@ pub fn Parse_Manifest(Bytes:&[u8]) -> Result<Vec<(String, String)>, String> {
 		return Err(String::from("manifest: empty row"));
 	}
 
-	let mut Out:Vec<(String, String)> = Vec::new();
+	let Lines:Vec<&str> = Body.split('\n').collect();
 
-	let mut Previous:Option<String> = None;
-
-	for Line in Body.split('\n') {
+	// Every row's separator, safe-path and canonical-digest validation is
+	// independent; validate rows concurrently on the shared Hosted Rayon pool
+	// (wasm sequential) and fold in row order below so the first error and the
+	// strict sorted check match a sequential pass.
+	let Check_Line = |Line:&str| -> Result<(String, String), String> {
 		let (Relative, SHA) = Line
 			.split_once('\0')
 			.ok_or_else(|| String::from("manifest: row has no separator"))?;
@@ -87,6 +89,24 @@ pub fn Parse_Manifest(Bytes:&[u8]) -> Result<Vec<(String, String)>, String> {
 			return Err(format!("manifest: invalid digest for `{Relative}`"));
 		}
 
+		Ok((Relative.to_string(), SHA.to_string()))
+	};
+
+	#[cfg(not(target_family = "wasm"))]
+	let Parsed:Vec<Result<(String, String), String>> =
+		crate::Execution::Rayon::Map(&Lines, |Line| Check_Line(Line));
+
+	#[cfg(target_family = "wasm")]
+	let Parsed:Vec<Result<(String, String), String>> =
+		Lines.iter().map(|Line| Check_Line(Line)).collect();
+
+	let mut Out:Vec<(String, String)> = Vec::new();
+
+	let mut Previous:Option<String> = None;
+
+	for Each in Parsed {
+		let (Relative, SHA) = Each?;
+
 		if let Some(Last) = &Previous {
 			if Relative <= Last.as_str() {
 				return Err(format!(
@@ -95,9 +115,9 @@ pub fn Parse_Manifest(Bytes:&[u8]) -> Result<Vec<(String, String)>, String> {
 			}
 		}
 
-		Previous = Some(Relative.to_string());
+		Previous = Some(Relative.clone());
 
-		Out.push((Relative.to_string(), SHA.to_string()));
+		Out.push((Relative, SHA));
 	}
 
 	Ok(Out)

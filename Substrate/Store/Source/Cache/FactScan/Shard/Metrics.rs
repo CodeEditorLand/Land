@@ -20,6 +20,10 @@
 //!
 //! ## Limits
 //!
+//! - Per-shard `Compaction_Skipped` also counts existing shards that
+//!   `Shard::Compact::Fn` did not select (no removals/bloat); the aggregate
+//!   `Hosted::Cache::Metrics::Shared()` compaction counters count scheduler
+//!   evaluations only.
 //! - Process-local counters only; a fresh process starts at zero.
 
 /// The one label of a source-group shard in metrics and scheduler reports.

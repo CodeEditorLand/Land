@@ -508,6 +508,28 @@ fn Prune_And_Clear_Isolate_Corrupt_Shards() {
 
 	std::fs::write(&Platform_Path, b"not a redb database").expect("corrupt platform");
 
+	// Advisory open skips the corrupt shard, records it isolated, and keeps
+	// the other shards readable/writable.
+	let Advisory_Before = Shard_Snapshot(Shard::Enum::Platform);
+
+	let Advisory =
+		Shard::Session::Open_Advisory(&Config).expect("advisory skips corrupt shard");
+
+	assert!(Advisory.Is_Writable());
+
+	assert!(Advisory
+		.Read("src/vs/editor/common/b.ts", "editor-live")
+		.is_some());
+
+	drop(Advisory);
+
+	let Advisory_After = Shard_Snapshot(Shard::Enum::Platform);
+
+	assert!(
+		Advisory_After.Corruption_Isolated
+			>= Advisory_Before.Corruption_Isolated + 1
+	);
+
 	let Platform_Before = Shard_Snapshot(Shard::Enum::Platform);
 
 	let Global_Before = Global();

@@ -177,27 +177,42 @@ impl Provider::Trait for Struct {
 
 				let Files = crate::Walk::Files::Fn(&Root, None);
 
-				let mut Matches:Vec<PathBuf> = Vec::new();
+				// Each walked file's relative-segment match is independent; match
+				// concurrently on the shared Hosted Rayon pool (wasm sequential)
+				// and sort below as before.
+				let Match_One =
+					|File:&std::path::PathBuf| -> Option<std::path::PathBuf> {
+						let Relative = File.strip_prefix(&Root).ok()?;
 
-				for File in Files {
-					let Ok(Relative) = File.strip_prefix(&Root) else {
-						continue;
+						let Text = Relative.to_string_lossy().replace('\\', "/");
+
+						let Segments:Vec<&str> = Text
+							.split('/')
+							.filter(|Each| !Each.is_empty())
+							.collect();
+
+						match crate::Glob::Match_Segments::Fn(
+							&Pattern_Segments,
+							&Segments,
+						) {
+							true => Some(File.clone()),
+
+							false => None,
+						}
 					};
 
-					let Text = Relative.to_string_lossy().replace('\\', "/");
-
-					let Segments:Vec<&str> = Text
-						.split('/')
-						.filter(|Each| !Each.is_empty())
+				#[cfg(not(target_family = "wasm"))]
+				let Matches:Vec<std::path::PathBuf> =
+					crate::Execution::Rayon::Map(&Files, |File| Match_One(File))
+						.into_iter()
+						.flatten()
 						.collect();
 
-					if crate::Glob::Match_Segments::Fn(
-						&Pattern_Segments,
-						&Segments,
-					) {
-						Matches.push(File);
-					}
-				}
+				#[cfg(target_family = "wasm")]
+				let Matches:Vec<std::path::PathBuf> =
+					Files.iter().filter_map(|File| Match_One(File)).collect();
+
+				let mut Matches = Matches;
 
 				Matches.sort();
 
