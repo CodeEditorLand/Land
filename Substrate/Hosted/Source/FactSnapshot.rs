@@ -233,69 +233,101 @@ impl Manifest {
 
 	/// Check every recorded table against its recorded digest.
 	pub fn Verify_Tables(&self, Dir:&Path) -> (Vec<Problem>, usize) {
-		let mut Problems:Vec<Problem> = Vec::new();
-
-		let mut Checked = 0usize;
-
-		for (Name, Table) in &self.Tables {
-			Checked += 1;
-
+		let Check_Table = |Name:&String, Table:&Table| -> Option<Problem> {
 			let Path = Dir.join(Name);
 
 			match crate::Derivation::Incremental::File_Digest_IO(&Path) {
 				Ok((Actual, _)) => {
-					if !Actual.eq_ignore_ascii_case(&Table.SHA256) {
-						Problems.push(Problem::New(
+					if Actual.eq_ignore_ascii_case(&Table.SHA256) {
+						None
+					} else {
+						Some(Problem::New(
 							"table-digest",
 							format!(
 								"{Name}: manifest={} actual={Actual}",
 								Table.SHA256
 							),
-						));
+						))
 					}
 				},
 
-				Err(Why) => {
-					Problems.push(Problem::New(
-						"table-missing",
-						format!("{Name}: {Why}"),
-					))
-				},
+				Err(Why) => Some(Problem::New(
+					"table-missing",
+					format!("{Name}: {Why}"),
+				)),
 			}
-		}
+		};
 
-		(Problems, Checked)
+		let Entries:Vec<(&String, &Table)> =
+			(&self.Tables).into_iter().collect();
+
+		// Every table file is read and digested independently; native targets
+		// hash them concurrently on the shared Hosted Rayon pool and the wasm
+		// fallback keeps the sequential pass. Results are folded in BBTreeMap
+		// key order so the problem order is identical to the sequential pass.
+		#[cfg(not(target_family = "wasm"))]
+		let Found:Vec<Option<Problem>> = crate::Execution::Rayon::Map(
+			&Entries,
+			|Each| Check_Table(Each.0, Each.1),
+		);
+
+		#[cfg(target_family = "wasm")]
+		let Found:Vec<Option<Problem>> = Entries
+			.iter()
+			.map(|Each| Check_Table(Each.0, Each.1))
+			.collect();
+
+		let Problems:Vec<Problem> = Found.into_iter().flatten().collect();
+
+		(Problems, self.Tables.len())
 	}
 
 	/// Check every recorded side-pass input against its recorded digest.
 	pub fn Verify_Inputs(&self, Root:&Path) -> Vec<Problem> {
-		let mut Problems:Vec<Problem> = Vec::new();
-
-		for (Relative, Recorded) in &self.Inputs {
+		let Check_Input = |Relative:&String, Recorded:&String| -> Option<Problem> {
 			let Path = Root.join(Relative);
 
 			match crate::Derivation::Incremental::File_Digest_IO(&Path) {
 				Ok((Actual, _)) => {
-					if !Actual.eq_ignore_ascii_case(Recorded) {
-						Problems.push(Problem::New(
+					if Actual.eq_ignore_ascii_case(Recorded) {
+						None
+					} else {
+						Some(Problem::New(
 							"input-digest",
 							format!(
 								"{Relative}: manifest={Recorded} actual={Actual}"
 							),
-						));
+						))
 					}
 				},
 
-				Err(Why) => {
-					Problems.push(Problem::New(
-						"input-missing",
-						format!("{Relative}: {Why}"),
-					))
-				},
+				Err(Why) => Some(Problem::New(
+					"input-missing",
+					format!("{Relative}: {Why}"),
+				)),
 			}
-		}
+		};
 
-		Problems
+		let Entries:Vec<(&String, &String)> =
+			(&self.Inputs).into_iter().collect();
+
+		// Every input file is read and digested independently; native targets
+		// hash them concurrently on the shared Hosted Rayon pool and the wasm
+		// fallback keeps the sequential pass. Results are folded in BBTreeMap
+		// key order so the problem order is identical to the sequential pass.
+		#[cfg(not(target_family = "wasm"))]
+		let Found:Vec<Option<Problem>> = crate::Execution::Rayon::Map(
+			&Entries,
+			|Each| Check_Input(Each.0, Each.1),
+		);
+
+		#[cfg(target_family = "wasm")]
+		let Found:Vec<Option<Problem>> = Entries
+			.iter()
+			.map(|Each| Check_Input(Each.0, Each.1))
+			.collect();
+
+		Found.into_iter().flatten().collect()
 	}
 
 	/// Check the upstream commit recorded in the manifest against the current
