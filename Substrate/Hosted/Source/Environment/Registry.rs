@@ -21,6 +21,12 @@
 //!   owned by Cargo and the Wind defines generator.
 //! - The TypeScript projection covers `Scope::Runtime` and `Scope::Process`
 //!   rows only; build/test rows stay Rust-only.
+//! - `Scope::Baked` rows are the only rows
+//!   `Compositional::Environment::Prewarm` bakes into the runtime snapshot
+//!   (`Hosted::Environment::Baked::Snapshot`): build-only inputs that a
+//!   packaged binary still needs at launch. Tier capabilities
+//!   (`Tier<Capability>`) and product identity (`Product*`) resolve through
+//!   `FeatureCore::Runtime` and the product identity owner instead.
 //!
 //! Schema index: `Registry` declares the environment-variable row shape, its
 //! enums and the one authored row table.
@@ -49,6 +55,11 @@ pub enum Kind {
 pub enum Scope {
 	/// Build tooling, Cargo and codegen processes.
 	Build,
+
+	/// Build-time resolved input baked into the runtime snapshot
+	/// (`Hosted::Environment::Baked::Snapshot`) because a packaged binary can
+	/// launch without the build environment; a runtime value still wins.
+	Baked,
 
 	/// Compile-time build define (`import.meta.env`/`option_env!`), documented
 	/// only.
@@ -243,10 +254,13 @@ pub fn Rows() -> &'static [Row] {
 				| "Mist"
 				| Enum
 				| "Disabled"
-				| Build
+				| Baked
 				| ["Enabled", "Disabled"]
 				| "Mist DNS server enablement; runtime value wins over the compile-time value."
-				| ["Element/Mist/Configuration/Source/Function/Enabled.rs"]
+				| [
+					"Element/Mist/Configuration/Source/Function/Enabled.rs",
+					"Element/Mountain/Configuration/Source/Binary/Main/Entry/Setup.rs"
+				]
 		),
 		row!(
 			"LAND_REACTOR_BUILD_CACHE"
@@ -1763,11 +1777,16 @@ pub fn Rows() -> &'static [Row] {
 				| "Disabled"
 				| "WebSocket tier."
 		),
-		tier!(
+		row!(
 			"TierCommandEventBroadcast"
 				| ReadTierCommandEventBroadcast
+				| "Mountain"
+				| String
 				| "Off"
-				| "Command event broadcast tier."
+				| Baked
+				| []
+				| "Command event broadcast tier; runtime value wins over the baked build-only input."
+				| ["Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Commands/CreateEffect.rs"]
 		),
 		// --- Toolchain executable and version overrides ---
 		row!(

@@ -36,7 +36,7 @@
 //! - `Rust()` renders documentation and symbol names from the registry; a doc
 //!   string must stay single-line and free of quotes.
 //! - `TypeScript()` skips `Scope::Build`, `Scope::BuildDefine` and
-//!   `Scope::Test` rows.
+//!   `Scope::Test` rows; `Scope::Baked` rows are Rust-only build inputs too.
 
 /// Header shared by both generated projections.
 const Header:&str =

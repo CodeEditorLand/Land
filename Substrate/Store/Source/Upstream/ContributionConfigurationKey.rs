@@ -3,7 +3,9 @@
 //! ## Contract
 //!
 //! - `ContributionConfigurationKey` rows MUST record one configuration key
-//!   declared in the pinned VS Code source: `Key`, `Type`, `Module` and `Line`.
+//!   declared in the selected upstream VS Code source: `Key`, `Type`,
+//!   `Module`, `Line` and the resolved upstream `Symbol` expression when the
+//!   key was computed from one (empty for a literal key).
 //! - The row key MUST be `Key@Module@Line`: the same key may be declared by two
 //!   modules and each declaration is its own row.
 //! - A row without a key or module MUST be refused.
@@ -34,6 +36,12 @@ Family! {
 
 		/// The declaring line.
 		Line: u32,
+
+		/// The resolved upstream constant expression when the key was computed
+		/// from one; empty for a literal key. Defaults empty so older rows
+		/// remain readable.
+		#[serde(default)]
+		Symbol: String,
 	},
 
 	Key: |Each: &Type| format!(
