@@ -18,8 +18,6 @@
 //! - Constant-time comparison covers equal-length tags only; a length
 //!   mismatch is rejected before comparing bytes.
 
-use sha2::{Digest as _, Sha256};
-
 /// HMAC-SHA256 tag of `Bytes` under `Key`.
 pub fn Sign(Key:&[u8], Bytes:&[u8]) -> [u8; 32] {
 	let mut Block = [0u8; 64];
@@ -77,3 +75,5 @@ pub fn Verify(Key:&[u8], Bytes:&[u8], Tag:&[u8]) -> bool {
 		.fold(0u8, |Difference, (Left, Right)| Difference | (Left ^ Right))
 		== 0
 }
+
+use sha2::{Digest as _, Sha256};

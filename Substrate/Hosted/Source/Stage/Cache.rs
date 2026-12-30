@@ -170,8 +170,11 @@
 //!   `Hosted::Digest::Tree::Directory` (for example the package `app/` tree
 //!   digest owned by `Build::Package::Digest::Output`, which keeps package
 //!   directories the generic tree walk prunes) are not object-stored because
-//!   the generic manifest cannot reproduce their digest; redb section
-//!   selectors other than `Derived<Kind>` (family tables, upstream facts and
+//!   the generic manifest cannot reproduce their digest; directory outputs
+//!   recorded with an absolute `At` stay local-verified because the absolute
+//!   path is worktree-specific and can never resolve in another worktree's
+//!   root; redb section selectors other than `Derived<Kind>` (family tables,
+//!   upstream facts and
 //!   build-plan selectors) have no typed restore hook in Maintain and stay
 //!   local-verified on a miss; and a legacy absolute output path outside
 //!   `Root` is `Missing` in `Files_Current_At`/`Outputs_Current_At`, so a
@@ -878,6 +881,10 @@ fn Restore_Plain_Output(
 	};
 
 	if At.is_dir() {
+		if std::path::Path::new(&Each.At).is_absolute() {
+			return false;
+		}
+
 		return Restore_Directory(Manager, Each, &At);
 	}
 
@@ -1600,7 +1607,7 @@ fn Store_Directory_Objects(
 			return false;
 		};
 
-		if crate::Digest::Bytes::Fn(&Bytes) != *Child
+		if crate::Digest::Bytes::Fn(&Bytes) != Child.as_str()
 			|| !Store_Object(Manager, Child, &Bytes)
 		{
 			return false;
@@ -1645,6 +1652,10 @@ where
 			};
 
 			if At.is_dir() {
+				if std::path::Path::new(&Each.At).is_absolute() {
+					return false;
+				}
+
 				Store_Directory_Objects(Manager, &At, &Each.Digest)
 			} else if At.is_file() {
 				Store_File_Object(Manager, Root, Each)

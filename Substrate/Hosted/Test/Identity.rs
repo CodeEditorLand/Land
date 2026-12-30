@@ -243,11 +243,13 @@ fn Digest_HMAC_Matches_RFC4231_Vectors_And_Verifies_Only_The_Match() {
 
 	let Long_Key = [0xAAu8; 131];
 
+	let Short_Key = [0x0Bu8; 20];
+
 	let Long_Data = b"This is a test using a larger than block-size key and a larger than block-size data. The key needs to be hashed before being used by the HMAC algorithm.";
 
 	for (Key, Data, Expected) in [
 		(
-			[0x0Bu8; 20].as_slice(),
+			Short_Key.as_slice(),
 			b"Hi There".as_slice(),
 			"b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7",
 		),

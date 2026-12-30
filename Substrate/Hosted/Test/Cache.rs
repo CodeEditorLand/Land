@@ -14,6 +14,9 @@
 //!   unleased entries once the session closes.
 //! - Lock contention is reported as `Locked_Refused` / `Refused_Locked` and
 //!   changes nothing; stats snapshot counters and on-disk counts.
+//! - `Collect_Sources` collects `.rs` relative paths, skips `Test`/`Tests`
+//!   trees and refuses an unreadable directory instead of returning a partial
+//!   list.
 //!
 //! ## Limits
 //!
@@ -230,6 +233,57 @@ fn Write_Read_Hit_Miss_Stale_And_Corruption() {
 	assert!(Stats.Line().contains("hits=2"));
 
 	assert!(Stats.Line().contains("entries=0"));
+
+	Scratch::Clean::Fn(&Root);
+}
+
+#[test]
+fn Collect_Sources_Skips_Tests_And_Refuses_An_Absent_Directory() {
+	let Root = Root_Of("collect-sources");
+
+	fs::create_dir_all(Root.join("Source/Test")).expect("create test dir");
+
+	fs::create_dir_all(Root.join("Source/Nested")).expect("create nested dir");
+
+	fs::write(Root.join("Source/One.rs"), "pub fn One() {}\n")
+		.expect("write source");
+
+	fs::write(Root.join("Source/Nested/Two.rs"), "pub fn Two() {}\n")
+		.expect("write source");
+
+	fs::write(
+		Root.join("Source/Test/Ignored.rs"),
+		"pub fn Ignored() {}\n",
+	)
+	.expect("write test source");
+
+	let mut Files:Vec<String> = Vec::new();
+
+	Hosted::Cache::Collect_Sources::Fn(&Root, &Root.join("Source"), &mut Files)
+		.expect("collect sources");
+
+	Files.sort();
+
+	assert_eq!(
+		Files,
+		vec![
+			"Source/Nested/Two.rs".to_string(),
+			"Source/One.rs".to_string(),
+		]
+	);
+
+	let mut Missing:Vec<String> = Vec::new();
+
+	assert!(
+		Hosted::Cache::Collect_Sources::Fn(
+			&Root,
+			&Root.join("Absent"),
+			&mut Missing
+		)
+		.is_err()
+	);
+
+	assert!(Missing.is_empty());
 
 	Scratch::Clean::Fn(&Root);
 }

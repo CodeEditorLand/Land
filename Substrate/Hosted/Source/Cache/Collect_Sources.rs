@@ -10,7 +10,8 @@
 //!
 //! ## Limits
 //!
-//! - Only `.rs` files; no symlink following policy beyond `read_dir`/`is_dir`.
+//! - Only `.rs` files; path metadata follows symlinks, and an unreadable
+//!   path's metadata is refused rather than treated as a non-source.
 
 use std::path::Path;
 
@@ -18,8 +19,8 @@ use std::path::Path;
 ///
 /// # Errors
 ///
-/// Returns `<path>: <error>` when a directory cannot be read or one of its
-/// entries cannot be enumerated.
+/// Returns `<path>: <error>` when a directory cannot be read, one of its
+/// entries cannot be enumerated or a path's metadata cannot be read.
 pub fn Fn(
 	Root:&Path,
 
@@ -40,7 +41,10 @@ pub fn Fn(
 
 		let Name = Name.to_string_lossy();
 
-		if Path.is_dir() {
+		let Meta = std::fs::metadata(&Path)
+			.map_err(|Why| format!("{}: {Why}", Path.display()))?;
+
+		if Meta.is_dir() {
 			if Name == "Test" || Name == "Tests" {
 				continue;
 			}

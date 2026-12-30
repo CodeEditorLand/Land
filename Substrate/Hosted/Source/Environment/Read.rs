@@ -2,10 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `String(<Name>) -> Option<String>`, `OS(<Name>) -> Option<OsString>` and
-//!   `Vars() -> Vec<(String, String)>` are the only raw `std::env::var`/
-//!   `std::env::var_os`/`std::env::vars` calls in first-party Rust; every typed
-//!   accessor in `Environment::Typed` delegates here.
+//! - `String(<Name>) -> Option<String>`, `OS(<Name>) -> Option<OsString>`,
+//!   `Vars() -> Vec<(String, String)>` and `Variables_OS() -> Vec<(OsString,
+//!   OsString)>` are the only raw `std::env::var`/`std::env::var_os`/
+//!   `std::env::vars`/`std::env::vars_os` calls in first-party Rust; every
+//!   typed accessor in `Environment::Typed` delegates here.
 //! - `Boolean(<Name>, <Default>) -> bool`: trims and folds ASCII case;
 //!   `1`/`true`/`on`/`yes`/`enabled` are true,
 //!   `0`/`false`/`off`/`no`/`disabled` are false, anything else is `Default`.
@@ -31,6 +32,12 @@ pub fn OS(Name:&str) -> Option<std::ffi::OsString> { std::env::var_os(Name) }
 
 /// Every process environment entry as name/value pairs.
 pub fn Vars() -> Vec<(String, String)> { std::env::vars().collect() }
+
+/// Every process environment entry as raw OS name/value pairs, preserving
+/// non-Unicode values for callers that lossy-convert themselves.
+pub fn Variables_OS() -> Vec<(std::ffi::OsString, std::ffi::OsString)> {
+	std::env::vars_os().collect()
+}
 
 /// A boolean switch: recognised true/false spellings, else `Default`.
 pub fn Boolean(Name:&str, Default:bool) -> bool {

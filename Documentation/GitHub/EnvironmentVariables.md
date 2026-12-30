@@ -20,9 +20,12 @@ The single typed row owner for environment variables is
 `Substrate/Hosted/Source/Environment/Registry.rs`. The
 `Maintain Codegen EnvironmentRegistry` owner projects those rows to the Rust
 accessors in `Substrate/Hosted/Source/Environment/Typed.rs` and the TypeScript
-accessors in `Element/Common/TypeScript/Generated/EnvironmentRegistry.ts` plus
-the per-owner modules under
-`Element/Common/TypeScript/Generated/EnvironmentRegistry/`; the
+projections in `Element/Common/TypeScript/Generated/EnvironmentRegistry.ts` plus
+the modules under `Element/Common/TypeScript/Generated/EnvironmentRegistry/`:
+the only raw `process.env` access lives in `EnvironmentRegistry/Reader.ts`, which
+exposes the read helpers (`ReadEnvironment`, `ReadEnvironmentText`) and the write
+helpers (`WriteEnvironmentText`, `ReplaceEnvironment`); per-owner typed accessors
+live in `EnvironmentRegistry/<Owner>.ts` and the main module re-exports both. The
 `environment-registry` validator checks row uniqueness and projection freshness
 and reports the current row count. This document is the domain reference for
 the `.env.Land*` layers and runtime knobs; it does not pin a row count.

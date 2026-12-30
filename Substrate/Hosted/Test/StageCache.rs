@@ -1488,7 +1488,7 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 	);
 
 	assert!(Record_With(&Manager, &Root, &Identity, &Marker, |Output| {
-		(Output.At == At).then(|| Bytes.to_vec())
+		(Output.At.as_str() == At).then(|| Bytes.to_vec())
 	}));
 
 	assert_eq!(
@@ -1500,7 +1500,7 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 
 	let Restored = std::cell::Cell::new(false);
 
-	let Current = |Outputs:&[Output]| match Present.get() {
+	let Current = |_Outputs:&[Output]| match Present.get() {
 		true => Output_State::Current,
 
 		false => Output_State::Missing,
@@ -1565,7 +1565,7 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 	assert!(!Present.get());
 
 	assert!(Record_With(&Manager, &Root, &Identity, &Marker, |Output| {
-		(Output.At == At).then(|| Bytes.to_vec())
+		(Output.At.as_str() == At).then(|| Bytes.to_vec())
 	}));
 
 	assert!(
@@ -1798,7 +1798,7 @@ fn CollectKeepsDirectoryChildrenAndSectionObjects() {
 	let Marker = Marker_Of(&Identity, Outputs);
 
 	assert!(Record_With(&Manager, &Root, &Identity, &Marker, |Output| {
-		(Output.At == Section_At).then(|| Section_Bytes.to_vec())
+		(Output.At.as_str() == Section_At).then(|| Section_Bytes.to_vec())
 	}));
 
 	let Alpha = Hosted::Digest::Bytes::Fn(b"alpha");

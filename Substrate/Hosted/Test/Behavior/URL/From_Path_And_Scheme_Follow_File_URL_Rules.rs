@@ -1,5 +1,18 @@
-//! # Hosted::Test::Behavior::URL::From_Path_And_Scheme_Follow_File_URL_Rules
+//! # Hosted::Test::Behavior::URL::From_Path_And_Scheme_Follow_File_URL_Rules: file-URL conversion rules
+//!
+//! ## Contract
+//!
+//! - `URL::From_Path::Fn` MUST render a canonical `file:///` URL with
+//!   percent-encoded spaces and `URL::Try_From_Path::Fn` MUST refuse a relative
+//!   path.
+//! - `URL::Is_File::Fn` MUST accept an upper-case `FILE:` URL only when it
+//!   converts to a native path: `FILE:///tmp/a%20b` on non-Windows targets and
+//!   `FILE:///C:/tmp/a%20b` on Windows targets, while a `file:` URL without a
+//!   drive letter or host is rejected on Windows.
+//! - `URL::Scheme::Fn` MUST fold ASCII case and refuse a Windows drive prefix.
 
+/// File-URL conversion follows platform path rules and scheme extraction folds
+/// ASCII case.
 #[test]
 fn Fn() {
 	#[cfg(windows)]
@@ -16,6 +29,14 @@ fn Fn() {
 
 	assert_eq!(Try_From_Path(std::path::Path::new("relative/a.txt")), None);
 
+	#[cfg(windows)]
+	{
+		assert!(Is_File("FILE:///C:/tmp/a%20b"));
+
+		assert!(!Is_File("FILE:///tmp/a%20b"));
+	}
+
+	#[cfg(not(windows))]
 	assert!(Is_File("FILE:///tmp/a%20b"));
 
 	assert!(!Is_File("untitled:Untitled-1"));
