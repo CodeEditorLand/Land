@@ -3,9 +3,12 @@
 //! ## Contract
 //!
 //! - `Await(&Specification, &Cancellation) -> Result<Outcome, Error>`: spawns
-//!   the child with `kill_on_drop`, hidden console on Windows and its own
-//!   process group on Unix, then reads stdout and stderr concurrently while
-//!   selecting on cancellation, the one total deadline and the child's exit.
+//!   the child through the shared command builder with `kill_on_drop`, hidden
+//!   console on Windows, its own process group on Unix when `Process_Group` is
+//!   set (the default) and any `Memory_Limit_Bytes`/`Parent_Death_Signal`/
+//!   `Sandbox_Profile` sandbox policy, then reads stdout and stderr
+//!   concurrently while selecting on cancellation, the one total deadline and
+//!   the child's exit.
 //! - `Await_Observed(&Specification, &Cancellation, &Observer)`: the same run
 //!   with a synchronous `Observer(PID)` called immediately after a successful
 //!   spawn and before any tree guard, lease or IO forwarding, so a supervisor
@@ -80,7 +83,8 @@ pub async fn Await_Observed(
 	#[cfg(all(unix, not(target_family = "wasm")))]
 	let Before_Children = crate::Platform::Process::Usage::Read_Children();
 
-	let mut Spawn = Command::from(super::Spawn::Build_Command(Specification));
+	let mut Spawn =
+		Command::from(super::Spawn::Build_Command(Specification)?);
 
 	Spawn.kill_on_drop(true);
 

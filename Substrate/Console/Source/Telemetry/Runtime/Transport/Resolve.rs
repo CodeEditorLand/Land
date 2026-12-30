@@ -10,14 +10,15 @@ pub(in crate::Telemetry) fn Fn(
 
 	let Host = HostPort.to_string();
 
-	std::thread::spawn(move || {
+	let _ = Hosted::Execution::Spawn::Thread("telemetry-resolve", 0, move || {
 		let _ = Sender.send(
 			Host.as_str()
 				.to_socket_addrs()
 				.ok()
 				.map(|Each| Each.collect::<Vec<_>>()),
 		);
-	});
+	})
+	.expect("telemetry resolve thread");
 
 	Receiver.recv_timeout(Timeout).ok().flatten()
 }

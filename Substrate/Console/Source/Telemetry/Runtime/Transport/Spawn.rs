@@ -8,7 +8,10 @@ pub fn Fn<Job:FnOnce() + Send + 'static>(Job:Job) {
 
 	Guard.retain(|Each| !Each.is_finished());
 
-	Guard.push(std::thread::spawn(Job));
+	Guard.push(
+		Hosted::Execution::Spawn::Thread("telemetry-export", 0, Job)
+			.expect("telemetry export thread"),
+	);
 }
 
 use std::{

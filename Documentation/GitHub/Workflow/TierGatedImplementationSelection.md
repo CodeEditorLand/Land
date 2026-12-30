@@ -59,7 +59,7 @@ sequenceDiagram
 
     DevFile->>Build: Base tier set
     Overlay->>Build: --Flavor overlays joined by +
-    Build->>Codegen: Codegen::Sync -> Codegen Tier
+    Build->>Codegen: Maintain Codegen Sync -> Maintain Codegen Tier
     Codegen->>Wind: write generated Utility/Tier.ts
     Build->>Script: resolve Tier / Product / Network sections
     Script->>Script: emit CocoonTierDefine JSON

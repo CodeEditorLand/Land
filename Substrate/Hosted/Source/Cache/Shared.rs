@@ -64,7 +64,7 @@ fn Main_Workspace(Workspace:&Path) -> Option<PathBuf> {
 		return None;
 	}
 
-	let Text = std::fs::read_to_string(&Dot_Git).ok()?;
+	let Text = crate::Scan::File::Text(&Dot_Git).ok()?;
 
 	let Pointer = Text.lines().find_map(|Line| {
 		Line.trim().strip_prefix("gitdir:").map(|Rest| Rest.trim().to_string())
@@ -72,7 +72,7 @@ fn Main_Workspace(Workspace:&Path) -> Option<PathBuf> {
 
 	let Git_Dir = Join(Workspace, &Pointer);
 
-	let Common = match std::fs::read_to_string(Git_Dir.join("commondir")) {
+	let Common = match crate::Scan::File::Text(&Git_Dir.join("commondir")) {
 		Ok(Text) if !Text.trim().is_empty() => Join(&Git_Dir, Text.trim()),
 
 		_ => {

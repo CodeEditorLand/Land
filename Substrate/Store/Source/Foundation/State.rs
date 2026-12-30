@@ -2,6 +2,9 @@
 //!
 //! Router for the state children; each child owns its contract.
 
+#[path = "Codec.rs"]
+pub mod Codec;
+
 #[path = "Discard.rs"]
 pub mod Discard;
 

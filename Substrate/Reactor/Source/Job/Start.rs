@@ -77,11 +77,12 @@ where
 				Err(tokio::sync::mpsc::error::TrySendError::Full(pending)) => {
 					// At most `max_in_flight` completions can need this
 					// bounded fallback: each admitted operation settles once.
-					if let Ok(runtime) = tokio::runtime::Handle::try_current() {
-						runtime.spawn(async move {
+					let _ = Hosted::Execution::Spawn::Owned(
+						Hosted::Execution::Lane::Enum::Background,
+						async move {
 							let _ = retry.send(pending).await;
-						});
-					}
+						},
+					);
 				},
 
 				Err(tokio::sync::mpsc::error::TrySendError::Closed(_)) => {},

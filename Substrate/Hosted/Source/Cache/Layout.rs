@@ -50,6 +50,10 @@
 //! - Layout is a location scheme only, never an identity: cache keys and
 //!   digests never include the resolved directory.
 //! - `Resolve` never creates directories and reads the environment afresh.
+//! - `Kind::Fact` supplies the shared fallback directory for the Store-owned
+//!   redb fact cache; the Rest resolver passes it to
+//!   `Hosted::FactScan::Configuration::Resolve`, which keeps its own
+//!   `LAND_FACT_CACHE_DIR` and `$CARGO_TARGET_DIR/fact-cache` overrides.
 
 use std::path::{Path, PathBuf};
 

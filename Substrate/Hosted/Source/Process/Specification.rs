@@ -4,13 +4,22 @@
 //!
 //! - `New(Program)` starts from the safe defaults: no arguments, inherited
 //!   working directory and environment, null stdin, captured stdout/stderr, no
-//!   deadline, a 1 MiB per-stream capture limit, a 250 ms kill grace and a
-//!   hidden console on Windows. `Stdin` may be set to `Null`, `Inherit`,
-//!   `Bytes` (written to a piped stdin and then closed) or `Piped` (piped and
-//!   kept open, nothing written).
+//!   deadline, a 1 MiB per-stream capture limit, a 250 ms kill grace, a
+//!   hidden console on Windows, its own Unix process group, and no memory
+//!   limit, parent-death signal or macOS sandbox profile. `Stdin` may be set
+//!   to `Null`, `Inherit`, `Bytes` (written to a piped stdin and then
+//!   closed) or `Piped` (piped and kept open, nothing written).
 //! - `With_Arguments`, `With_WorkingDirectory`, `With_Environment`,
-//!   `With_Stdin`, `With_Stdout`, `With_Stderr`, `With_Timeout` and
-//!   `With_OutputLimit` return the specification with that field replaced.
+//!   `With_Stdin`, `With_Stdout`, `With_Stderr`, `With_Timeout`,
+//!   `With_OutputLimit`, `With_Process_Group`, `With_Memory_Limit`,
+//!   `With_Parent_Death_Signal` and `With_Sandbox_Profile` return the
+//!   specification with that field replaced.
+//! - `Process_Group` (default `true`) makes the Unix command builder call
+//!   `process_group(0)`; `Memory_Limit_Bytes` applies `RLIMIT_AS` in the child
+//!   before `exec` on Unix; `Parent_Death_Signal` applies
+//!   `PR_SET_PDEATHSIG(SIGKILL)` on Linux/Android; `Sandbox_Profile` makes
+//!   the macOS command builder wrap the program in
+//!   `/usr/bin/sandbox-exec -p <profile> <program>`.
 //! - `Stdout` and `Stderr` are `Capture`, `Inherit`, `Null`, `Discard` or
 //!   `Stream`. `Run::Await` executes those modes itself; `Spawn::Live` creates
 //!   the same pipes and either exposes them through `Child::Take_Stdout` /
@@ -27,7 +36,13 @@
 //! ## Limits
 //!
 //! - The program is executed directly, never through a shell; arguments are
-//!   passed verbatim.
+//!   passed verbatim. On macOS with `Sandbox_Profile` set the Hosted command
+//!   builder invokes `/usr/bin/sandbox-exec` with the profile, program and
+//!   arguments; setting a profile on a non-macOS target is a configuration
+//!   error reported as `Error::Spawn` before any child starts.
+//! - `Process_Group`, `Memory_Limit_Bytes` and `Parent_Death_Signal` are Unix
+//!   policies; Windows ignores them (it uses `HideConsole` and the post-spawn
+//!   Job Object owner instead).
 //! - `Run::Await` writes `Stdin::Bytes` once and closes it, or holds
 //!   `Stdin::Piped` open without writing. `Spawn::Live` exposes a piped stdin
 //!   to the caller for interactive duplex protocols; `Stdin::Bytes` is treated
@@ -77,6 +92,20 @@ pub struct Specification {
 
 	/// Suppress a console window on Windows.
 	pub HideConsole:bool,
+
+	/// Start the child in its own Unix process group (`process_group(0)`).
+	pub Process_Group:bool,
+
+	/// Unix address-space limit in bytes applied through `RLIMIT_AS` before
+	/// `exec`; `None` leaves the inherited limit.
+	pub Memory_Limit_Bytes:Option<u64>,
+
+	/// Send `SIGKILL` to the child when its parent dies
+	/// (`PR_SET_PDEATHSIG`) on Linux/Android.
+	pub Parent_Death_Signal:bool,
+
+	/// macOS `sandbox-exec` SBPL profile text.
+	pub Sandbox_Profile:Option<String>,
 }
 
 impl Specification {
@@ -106,6 +135,14 @@ impl Specification {
 			KillGrace:DEFAULT_KILL_GRACE,
 
 			HideConsole:true,
+
+			Process_Group:true,
+
+			Memory_Limit_Bytes:None,
+
+			Parent_Death_Signal:false,
+
+			Sandbox_Profile:None,
 		}
 	}
 
@@ -175,6 +212,34 @@ impl Specification {
 	/// Sets the per-stream capture limit.
 	pub fn With_OutputLimit(mut self, OutputLimit:usize) -> Self {
 		self.OutputLimit = OutputLimit;
+
+		self
+	}
+
+	/// Replaces whether the child starts in its own Unix process group.
+	pub fn With_Process_Group(mut self, Process_Group:bool) -> Self {
+		self.Process_Group = Process_Group;
+
+		self
+	}
+
+	/// Replaces the Unix address-space limit in bytes.
+	pub fn With_Memory_Limit(mut self, Bytes:Option<u64>) -> Self {
+		self.Memory_Limit_Bytes = Bytes;
+
+		self
+	}
+
+	/// Replaces the Linux/Android parent-death signal policy.
+	pub fn With_Parent_Death_Signal(mut self, Parent_Death_Signal:bool) -> Self {
+		self.Parent_Death_Signal = Parent_Death_Signal;
+
+		self
+	}
+
+	/// Replaces the macOS `sandbox-exec` profile.
+	pub fn With_Sandbox_Profile(mut self, Profile:Option<String>) -> Self {
+		self.Sandbox_Profile = Profile;
 
 		self
 	}

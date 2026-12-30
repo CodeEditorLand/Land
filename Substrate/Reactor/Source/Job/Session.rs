@@ -458,11 +458,12 @@ where
 			}
 
 			if let Some(operations) = operations.clone() {
-				if let Ok(runtime) = tokio::runtime::Handle::try_current() {
-					runtime.spawn(async move {
+				let _ = Hosted::Execution::Spawn::Owned(
+					Hosted::Execution::Lane::Enum::Background,
+					async move {
 						let _ = operations.cancel(flight.op).await;
-					});
-				}
+					},
+				);
 			}
 		}
 
@@ -477,18 +478,17 @@ where
 			return;
 		};
 
-		match tokio::runtime::Handle::try_current() {
-			Ok(runtime) => {
-				runtime.spawn(async move {
+		if Hosted::Execution::Runtime::Available() {
+			let _ = Hosted::Execution::Spawn::Owned(
+				Hosted::Execution::Lane::Enum::Background,
+				async move {
 					let won = operations.cancel(op).await;
 
 					let _ = reply.send(won);
-				});
-			},
-
-			Err(_) => {
-				let _ = reply.send(false);
-			},
+				},
+			);
+		} else {
+			let _ = reply.send(false);
 		}
 	}
 
@@ -500,18 +500,17 @@ where
 			return;
 		};
 
-		match tokio::runtime::Handle::try_current() {
-			Ok(runtime) => {
-				runtime.spawn(async move {
+		if Hosted::Execution::Runtime::Available() {
+			let _ = Hosted::Execution::Spawn::Owned(
+				Hosted::Execution::Lane::Enum::Background,
+				async move {
 					let count = operations.cancel_all().await;
 
 					let _ = reply.send(count);
-				});
-			},
-
-			Err(_) => {
-				let _ = reply.send(0);
-			},
+				},
+			);
+		} else {
+			let _ = reply.send(0);
 		}
 	}
 }

@@ -10,6 +10,10 @@
 //! - Every `Registry!` table MUST sort rows by their first column (tie-broken
 //!   by the full row) before rendering `ALL`, the `$Template` text and the
 //!   digest, so output is independent of input order.
+//! - Every `Registry!` template MUST intern each `&'static str` column that
+//!   repeats any value into one shared `STRINGS` pool with `u16` index columns,
+//!   leaving all-unique string columns inline and preserving row values, row
+//!   order and digests.
 //!
 //! ## Limits
 //!
@@ -78,6 +82,9 @@ pub mod Terminal_Header_Text;
 ///   column declarations plus a const `Build_All` builder and a `Table!`
 ///   invocation holding `Rows = Build_All()`, the digest and the lookup kind -
 ///   what the build writes into `Generated/` beside the `include!` sites.
+///   Repeated string values in any column are interned once in one shared
+///   `STRINGS` pool and referenced through `u16` index columns; all-unique
+///   string columns remain inline.
 macro_rules! Registry {
 
 	(
@@ -290,32 +297,16 @@ macro_rules! Registry {
 				let mut Pooled:Vec<bool> = Vec::new();
 
 				for (Position, Cells) in Column_Cells.iter().enumerate() {
-					let mut Pooled_Column = false;
+					let Repeated = Cells
+						.iter()
+						.enumerate()
+						.any(|(Index, Cell)| {
+							Cells[..Index].iter().any(|Other| Other == Cell)
+						});
 
-					if Column_Types[Position] == "&'static str" {
-						let mut Unique:Vec<&String> = Vec::new();
-
-						for Cell in Cells {
-							if !Unique.iter().any(|Each| *Each == Cell) {
-								Unique.push(Cell);
-							}
-						}
-
-						let Direct:usize =
-							Cells.iter().map(|Each| Each.len() + 6).sum();
-
-						let Pooled_Cost:usize = Unique
-							.iter()
-							.map(|Each| Each.len() + 6)
-							.sum::<usize>()
-
-							+ Count
-								* (Unique.len().max(1).to_string().len() + 2);
-
-						Pooled_Column = Unique.len() > 1 && Pooled_Cost < Direct;
-					}
-
-					Pooled.push(Pooled_Column);
+					Pooled.push(
+						Column_Types[Position] == "&'static str" && Repeated
+					);
 				}
 
 				let mut Pool:Vec<String> = Vec::new();

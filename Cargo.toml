@@ -58,7 +58,17 @@ members = [
 	"Element/Exchange",
 	"Element/Grove",
 	"Element/Maintain",
+	"Element/Maintain/AssetTables",
 	"Element/Maintain/Boundary",
+	"Element/Maintain/BuildArgument",
+	"Element/Maintain/BuildEnvironment",
+	"Element/Maintain/BuildError",
+	"Element/Maintain/BuildFallback",
+	"Element/Maintain/BuildManifest",
+	"Element/Maintain/BuildTarget",
+	"Element/Maintain/BuildVariable",
+	"Element/Maintain/Census",
+	"Element/Maintain/CLIEliminate",
 	"Element/Maintain/CodegenContract",
 	"Element/Maintain/CodegenDTO",
 	"Element/Maintain/CodegenDTOModel",
@@ -87,6 +97,8 @@ members = [
 	"Element/Maintain/CodegenURISchemeRegistry",
 	"Element/Maintain/CodegenValueConverters",
 	"Element/Maintain/Compile",
+	"Element/Maintain/ConfigurationCore",
+	"Element/Maintain/ContributionGraph",
 	"Element/Maintain/Container",
 	"Element/Maintain/DecisionPolicy",
 	"Element/Maintain/Dependency",
@@ -104,7 +116,10 @@ members = [
 	"Element/Maintain/DeriveSkyChannel",
 	"Element/Maintain/DeriveTrack",
 	"Element/Maintain/DeriveTransport",
+	"Element/Maintain/DocumentationCore",
+	"Element/Maintain/Facts",
 	"Element/Maintain/FeatureCore",
+	"Element/Maintain/FeatureMatrix",
 	"Element/Maintain/Fixture",
 	"Element/Maintain/Format",
 	"Element/Maintain/Generator",
@@ -114,9 +129,15 @@ members = [
 	"Element/Maintain/Implementation",
 	"Element/Maintain/Intake",
 	"Element/Maintain/Knowledge",
+	"Element/Maintain/KnowledgeCore",
+	"Element/Maintain/LanguageAssociations",
+	"Element/Maintain/MaintainDeclaration",
 	"Element/Maintain/Manifest",
+	"Element/Maintain/Manual",
 	"Element/Maintain/Mine",
 	"Element/Maintain/Oracle",
+	"Element/Maintain/PerformanceCore",
+	"Element/Maintain/PerformanceDocumentation",
 	"Element/Maintain/Plan",
 	"Element/Maintain/Query",
 	"Element/Maintain/Receipt",
@@ -124,13 +145,30 @@ members = [
 	"Element/Maintain/Release",
 	"Element/Maintain/Repository",
 	"Element/Maintain/Resolve",
+	"Element/Maintain/RunArgument",
+	"Element/Maintain/RunConfig",
+	"Element/Maintain/RunError",
+	"Element/Maintain/RunFallback",
+	"Element/Maintain/RunLog",
+	"Element/Maintain/RunMerge",
+	"Element/Maintain/RunProfile",
+	"Element/Maintain/RunProfileModel",
+	"Element/Maintain/RunRender",
+	"Element/Maintain/RunResolve",
+	"Element/Maintain/RunSwitch",
+	"Element/Maintain/RunVariable",
+	"Element/Maintain/RunWatcher",
+	"Element/Maintain/RunWorkbench",
 	"Element/Maintain/Runtime",
 	"Element/Maintain/Scenario",
 	"Element/Maintain/Serve",
 	"Element/Maintain/ServiceGraph",
 	"Element/Maintain/StateAuthority",
+	"Element/Maintain/TemplateCore",
+	"Element/Maintain/ToolsCore",
 	"Element/Maintain/Transfer",
 	"Element/Maintain/ValidateModel",
+	"Element/Maintain/VerificationMatrix",
 	"Element/Maintain/Verify",
 	"Element/Maintain/Viewer",
 	"Element/Maintain/Watch",
@@ -158,8 +196,18 @@ resolver = "3"
 
 # --- Workspace elements ------------------------------------------------------
 Air = { package = "Air", path = "Element/Air" }
+AssetTables = { path = "Element/Maintain/AssetTables" }
 Boundary = { path = "Element/Maintain/Boundary" }
+BuildArgument = { path = "Element/Maintain/BuildArgument" }
+BuildEnvironment = { path = "Element/Maintain/BuildEnvironment" }
+BuildError = { path = "Element/Maintain/BuildError" }
+BuildFallback = { path = "Element/Maintain/BuildFallback" }
+BuildManifest = { path = "Element/Maintain/BuildManifest" }
+BuildTarget = { path = "Element/Maintain/BuildTarget" }
+BuildVariable = { path = "Element/Maintain/BuildVariable" }
 Cache = { path = "Element/Cache" }
+Census = { path = "Element/Maintain/Census" }
+CLIEliminate = { path = "Element/Maintain/CLIEliminate" }
 CodegenContract = { path = "Element/Maintain/CodegenContract" }
 CodegenDTO = { path = "Element/Maintain/CodegenDTO" }
 CodegenDTOModel = { path = "Element/Maintain/CodegenDTOModel" }
@@ -189,6 +237,8 @@ CodegenURISchemeRegistry = { path = "Element/Maintain/CodegenURISchemeRegistry" 
 CodegenValueConverters = { path = "Element/Maintain/CodegenValueConverters" }
 Common = { path = "Element/Common" }
 Compile = { path = "Element/Maintain/Compile" }
+ConfigurationCore = { path = "Element/Maintain/ConfigurationCore" }
+ContributionGraph = { path = "Element/Maintain/ContributionGraph" }
 Container = { path = "Element/Maintain/Container" }
 DecisionPolicy = { path = "Element/Maintain/DecisionPolicy" }
 Dependency = { path = "Element/Maintain/Dependency" }
@@ -206,8 +256,11 @@ DeriveRuntime = { path = "Element/Maintain/DeriveRuntime" }
 DeriveSkyChannel = { path = "Element/Maintain/DeriveSkyChannel" }
 DeriveTrack = { path = "Element/Maintain/DeriveTrack" }
 DeriveTransport = { path = "Element/Maintain/DeriveTransport" }
+DocumentationCore = { path = "Element/Maintain/DocumentationCore" }
 Echo = { path = "Element/Echo" }
+Facts = { path = "Element/Maintain/Facts" }
 FeatureCore = { path = "Element/Maintain/FeatureCore" }
+FeatureMatrix = { path = "Element/Maintain/FeatureMatrix" }
 Fixture = { path = "Element/Maintain/Fixture" }
 Format = { path = "Element/Maintain/Format" }
 Generator = { path = "Element/Maintain/Generator" }
@@ -217,12 +270,18 @@ Icon = { path = "Element/Maintain/Icon" }
 Implementation = { path = "Element/Maintain/Implementation" }
 Intake = { path = "Element/Maintain/Intake" }
 Knowledge = { path = "Element/Maintain/Knowledge" }
+KnowledgeCore = { path = "Element/Maintain/KnowledgeCore" }
+LanguageAssociations = { path = "Element/Maintain/LanguageAssociations" }
 Lower = { path = "Element/Mountain/Lower" }
+MaintainDeclaration = { path = "Element/Maintain/MaintainDeclaration" }
 Manifest = { path = "Element/Maintain/Manifest" }
+Manual = { path = "Element/Maintain/Manual" }
 Mine = { path = "Element/Maintain/Mine" }
 Mist = { path = "Element/Mist" }
 MountainComposition = { package = "MountainComposition", path = "Element/Mountain/Composition" }
 Oracle = { path = "Element/Maintain/Oracle" }
+PerformanceCore = { path = "Element/Maintain/PerformanceCore" }
+PerformanceDocumentation = { path = "Element/Maintain/PerformanceDocumentation" }
 Plan = { path = "Element/Maintain/Plan" }
 Query = { path = "Element/Maintain/Query" }
 Receipt = { path = "Element/Maintain/Receipt" }
@@ -231,13 +290,29 @@ Release = { path = "Element/Maintain/Release" }
 Repository = { path = "Element/Maintain/Repository" }
 Resolve = { path = "Element/Maintain/Resolve" }
 Rest = { package = "Rest", path = "Element/Rest" }
+RunArgument = { path = "Element/Maintain/RunArgument" }
+RunConfig = { path = "Element/Maintain/RunConfig" }
+RunError = { path = "Element/Maintain/RunError" }
+RunFallback = { path = "Element/Maintain/RunFallback" }
+RunLog = { path = "Element/Maintain/RunLog" }
+RunMerge = { path = "Element/Maintain/RunMerge" }
+RunProfile = { path = "Element/Maintain/RunProfile" }
+RunProfileModel = { path = "Element/Maintain/RunProfileModel" }
+RunResolve = { path = "Element/Maintain/RunResolve" }
+RunSwitch = { path = "Element/Maintain/RunSwitch" }
+RunVariable = { path = "Element/Maintain/RunVariable" }
+RunWatcher = { path = "Element/Maintain/RunWatcher" }
+RunWorkbench = { path = "Element/Maintain/RunWorkbench" }
 Runtime = { path = "Element/Maintain/Runtime" }
 Scenario = { path = "Element/Maintain/Scenario" }
 Serve = { path = "Element/Maintain/Serve" }
 ServiceGraph = { path = "Element/Maintain/ServiceGraph" }
 StateAuthority = { path = "Element/Maintain/StateAuthority" }
+TemplateCore = { path = "Element/Maintain/TemplateCore" }
+ToolsCore = { path = "Element/Maintain/ToolsCore" }
 Transfer = { path = "Element/Maintain/Transfer" }
 ValidateModel = { path = "Element/Maintain/ValidateModel" }
+VerificationMatrix = { path = "Element/Maintain/VerificationMatrix" }
 Verify = { path = "Element/Maintain/Verify" }
 Viewer = { path = "Element/Maintain/Viewer" }
 Vine = { path = "Element/Vine" }

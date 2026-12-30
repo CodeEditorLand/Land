@@ -413,5 +413,9 @@ pub fn Glob(Root:&Path, Pattern:&str) -> Result<(String, u64), String> {
 
 	Matched.sort_by(|A, B| A.0.cmp(&B.0));
 
+	if Matched.is_empty() {
+		return Ok((String::new(), 0));
+	}
+
 	Rows(&Matched)
 }

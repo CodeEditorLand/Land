@@ -135,7 +135,7 @@ the boot sequence.
 - `Capture.rs`: `env!("Capture")`, default `true`.
 - `Trace.rs`: `env!("Trace")`, default `all`.
 
-`Element/Maintain/Configuration/Source/Build/Transaction/Mountain/Pipeline/Run.rs`
+`Element/Mountain/Composition/Configuration/Source/Pipeline/Run.rs`
 emits those constants from the resolved environment through
 `Substrate/Compositional/Source/Environment/Emit/Emit_Telemetry.rs`. The
 `EmitOTLPSpan` module is compiled under

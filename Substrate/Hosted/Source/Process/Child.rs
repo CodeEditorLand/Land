@@ -4,7 +4,10 @@
 //!
 //! - `Spawn::Live` returns a `Child` for one long-lived or duplex process.
 //!   `PID()` is the direct child process ID captured at spawn; `Ownership()`
-//!   reports `Policy::Owned` or `Policy::Detached`.
+//!   reports `Policy::Owned` or `Policy::Detached`; on Windows `Raw_Handle()`
+//!   exposes the direct child process handle for post-spawn Job Object
+//!   attachment while the child is live; `Debug` renders the PID, ownership
+//!   and kill grace.
 //! - `Take_Stdin`, `Take_Stdout` and `Take_Stderr` move out the blocking pipe
 //!   ends; `Take_Stdin_Async`, `Take_Stdout_Async` and `Take_Stderr_Async`
 //!   convert the same pipe to the Tokio asynchronous pipe type. A pipe can be
@@ -222,6 +225,14 @@ impl Child {
 
 	/// Ownership policy of this child.
 	pub fn Ownership(&self) -> Policy { self.Ownership }
+
+	/// Windows direct child process handle for post-spawn job attachment.
+	#[cfg(windows)]
+	pub fn Raw_Handle(&self) -> Option<std::os::windows::io::RawHandle> {
+		use std::os::windows::io::AsRawHandle;
+
+		self.Process.as_ref().map(|Process| Process.as_raw_handle())
+	}
 
 	/// Moves out the blocking stdin write end.
 	pub fn Take_Stdin(&mut self) -> Option<std::process::ChildStdin> {
@@ -595,6 +606,17 @@ impl Child {
 
 			None => false,
 		}
+	}
+}
+
+impl std::fmt::Debug for Child {
+	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+		Formatter
+			.debug_struct("Child")
+			.field("PID", &self.PID)
+			.field("Ownership", &self.Ownership)
+			.field("KillGrace", &self.KillGrace)
+			.finish()
 	}
 }
 

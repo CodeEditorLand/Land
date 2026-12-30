@@ -449,7 +449,7 @@ impl Inner {
 			});
 		}
 
-		let Text = std::fs::read_to_string(&self.Path).map_err(|Cause| {
+		let Text = crate::Scan::File::Text(&self.Path).map_err(|Cause| {
 			Error::FileSystemIO {
 				Description:format!(
 					"read persisted record '{}': {Cause}",

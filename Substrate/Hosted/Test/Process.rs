@@ -28,6 +28,13 @@
 //!   async pipe handles, MUST bound captured output for untaken pipes in
 //!   `Child::Wait`, MUST kill the whole tree on cancellation, timeout and drop
 //!   of an owned child, and MUST leave a detached child running after drop.
+//! - `Specification` sandbox policy MUST default to `Process_Group` true and no
+//!   `Memory_Limit_Bytes`, `Parent_Death_Signal` or `Sandbox_Profile`;
+//!   `Spawn::Live` MUST reject a non-`None` `Sandbox_Profile` on non-macOS as
+//!   `Error::Spawn`, and on Unix the command builder MUST apply
+//!   `Process_Group`, `Memory_Limit_Bytes` (`RLIMIT_AS`) and
+//!   `Parent_Death_Signal` (`PR_SET_PDEATHSIG` on Linux/Android) in the child
+//!   before exec.
 //!
 //! ## Limits
 //!
@@ -1036,4 +1043,95 @@ async fn Detached_Live_Drop_Leaves_Child_Running() {
 	let _ = Hosted::Process::Terminate::Tree(PID, Duration::from_millis(100));
 
 	let _ = Wait_Dead(PID);
+}
+
+#[test]
+fn Sandbox_Policy_Defaults_Builders_And_Profile_Platform_Rule() {
+	let Defaults = Specification::New("cmd");
+
+	assert!(Defaults.Process_Group, "default Unix process group is enabled");
+
+	assert_eq!(Defaults.Memory_Limit_Bytes, None);
+
+	assert!(!Defaults.Parent_Death_Signal);
+
+	assert_eq!(Defaults.Sandbox_Profile, None);
+
+	let Configured = Specification::New("cmd")
+		.With_Process_Group(false)
+		.With_Memory_Limit(Some(64 * 1024 * 1024))
+		.With_Parent_Death_Signal(true)
+		.With_Sandbox_Profile(Some(String::from("(version 1)")));
+
+	assert!(!Configured.Process_Group);
+
+	assert_eq!(Configured.Memory_Limit_Bytes, Some(64 * 1024 * 1024));
+
+	assert!(Configured.Parent_Death_Signal);
+
+	assert_eq!(Configured.Sandbox_Profile.as_deref(), Some("(version 1)"));
+
+	#[cfg(not(target_os = "macos"))]
+	{
+		let Refused = Spawn::Live(&Configured, Policy::Owned, None)
+			.expect_err("a sandbox profile requires macOS");
+
+		match Refused {
+			Error::Spawn { Message, .. } => {
+				assert!(
+					Message.contains("sandbox profile"),
+					"profile refusal message was {Message:?}"
+				);
+			},
+
+			Other => panic!("expected Error::Spawn, got {Other:?}"),
+		}
+	}
+}
+
+#[cfg(unix)]
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn Unix_Sandbox_Policy_Applies_Process_Group_And_Memory_Limit() {
+	let Limit = 512u64 * 1024 * 1024;
+
+	let Spec = Specification::New("sh")
+		.With_Arguments(["-c", "echo $$ $(ps -o pgid= -p $$); ulimit -v"])
+		.With_Memory_Limit(Some(Limit))
+		.With_Parent_Death_Signal(true)
+		.With_Stdout(Output::Capture);
+
+	let Outcome = Run::Await(&Spec, &Cancellation::New())
+		.await
+		.expect("sandboxed shell runs");
+
+	assert!(Outcome.Success, "sandboxed shell exits zero: {Outcome:?}");
+
+	let Text = Outcome.Stdout.Text();
+
+	let mut Lines = Text.lines();
+
+	let IDs:Vec<&str> = Lines
+		.next()
+		.unwrap_or_default()
+		.split_whitespace()
+		.collect();
+
+	assert_eq!(IDs.len(), 2, "pid and pgid output: {Text:?}");
+
+	assert_eq!(
+		IDs[0], IDs[1],
+		"the child leads its own process group: {Text:?}"
+	);
+
+	let KiB:u64 = Lines
+		.next()
+		.unwrap_or_default()
+		.trim()
+		.parse()
+		.unwrap_or(0);
+
+	assert!(
+		KiB > 0 && KiB <= Limit / 1024,
+		"RLIMIT_AS is visible through ulimit -v: {Text:?}"
+	);
 }

@@ -9,6 +9,9 @@
 //! - `Strip_Suffix::Fn` MUST remove one trailing suffix when present.
 //! - `Slug::Fn` MUST replace each listed character with `_`.
 //! - `Module::Fn` MUST turn `\` into `/` and drop leading `./` segments.
+//! - `Normalize::Fn` MUST drop empty and `.` segments, pop on `..` (leading
+//!   `..` on an empty stack is a no-op), and join the remaining segments with
+//!   `/`.
 //! - `Drive_End::Fn` MUST locate a leading `/X:` URI drive root;
 //!   `Strip_Drive_Root::Fn` MUST drop its leading `/`.
 //! - `Native::Fn` MUST convert `/` to the compile target's native separator and
@@ -43,3 +46,5 @@ pub mod Native;
 pub mod Ignore_Case;
 
 pub mod Fold_Case;
+
+pub mod Normalize;

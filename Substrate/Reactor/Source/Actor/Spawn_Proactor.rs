@@ -4,8 +4,9 @@
 //!
 //! - `spawn_proactor(proactor, capacity, sink)` MUST mirror `spawn`: create a
 //!   bounded completion port of `capacity` (at least one), spawn the batching
-//!   runner on Tokio, call `proactor.completed` for each completion, then pass
-//!   the batch's outbox events to `sink` in order.
+//!   runner through `Hosted::Execution::Spawn::Owned` on the current Tokio
+//!   runtime, call `proactor.completed` for each completion, then pass the
+//!   batch's outbox events to `sink` in order.
 //!
 //! ## Limits
 //!
@@ -30,12 +31,16 @@ where
 
 	(
 		ProactorHandle::<P::Completion> { port },
-		tokio::spawn(super::Runner::run::<P::Completion, P::Event, _, _>(
-			move |completion:P::Completion, out:&mut Outbox<P::Event>| {
-				proactor.completed(completion, out)
-			},
-			receiver,
-			sink,
-		)),
+		Hosted::Execution::Spawn::Owned(
+			Hosted::Execution::Lane::Enum::Normal,
+			super::Runner::run::<P::Completion, P::Event, _, _>(
+				move |completion:P::Completion, out:&mut Outbox<P::Event>| {
+					proactor.completed(completion, out)
+				},
+				receiver,
+				sink,
+			),
+		)
+		.expect("Reactor proactor spawn requires a Tokio runtime"),
 	)
 }

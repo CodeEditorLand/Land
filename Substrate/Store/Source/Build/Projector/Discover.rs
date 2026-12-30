@@ -6,7 +6,7 @@ pub(super) fn Fn(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 	let Manifest = Root.join("Cargo.toml");
 
 	let Text =
-		S!(Context(std::fs::read_to_string(&Manifest), Manifest.display()))?;
+		S!(Context(Hosted::Scan::File::Text(&Manifest), Manifest.display()))?;
 
 	let Parsed:toml::Value =
 		S!(Context(toml::from_str(&Text), Manifest.display()))?;

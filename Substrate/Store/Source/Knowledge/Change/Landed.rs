@@ -24,13 +24,13 @@ pub fn Fn(
 ) -> Result<usize, String> {
 	let At_Path = Root.join(Path);
 
-	let Text =
-		S!(Context(std::fs::read_to_string(&At_Path), At_Path.display()))?;
+	let (After, _) = Hosted::Digest::Stream::Read_Text(&At_Path)
+		.map_err(|Why| format!("{}: {Why}", At_Path.display()))?;
 
 	Write(
 		Store,
 		&[Type {
-			After:Projective::File::Digest_Of::Fn(&Text),
+			After,
 
 			At:At.to_string(),
 

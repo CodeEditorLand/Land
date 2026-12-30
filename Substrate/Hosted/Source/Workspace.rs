@@ -16,8 +16,6 @@
 //!   equals or lies below an excluded path at a path boundary.
 //! - `Excludes_Path(Root, Excluded, At) -> bool`: the same check for a path
 //!   below `Root`.
-//! - `Relative_Path(Root, At) -> String`: Land-relative POSIX path for `At`
-//!   below `Root`.
 //! - `Element_Directories(Root) -> Vec<PathBuf>`: sorted non-hidden direct
 //!   child directories of `Root/Element` that are not excluded from the Cargo
 //!   workspace, enumerated through `Hosted::Walk::Entries`; excluded research
@@ -90,14 +88,18 @@ pub fn Exclude_List(Root:&Path) -> Vec<String> {
 
 /// Whether a Land-relative POSIX path equals or lies below an excluded path.
 pub fn Excludes(Excluded:&[String], Relative:&str) -> bool {
-	let Normalized = Normalize(Relative);
+	let Mutated = crate::Path::Module::Fn(Relative);
+
+	let Normalized = Mutated.trim_end_matches('/');
 
 	if Normalized.is_empty() {
 		return false;
 	}
 
 	Excluded.iter().any(|Each| {
-		let Entry = Normalize(Each);
+		let Mutated = crate::Path::Module::Fn(Each);
+
+		let Entry = Mutated.trim_end_matches('/');
 
 		!Entry.is_empty()
 			&& (Normalized == Entry
@@ -107,12 +109,7 @@ pub fn Excludes(Excluded:&[String], Relative:&str) -> bool {
 
 /// Whether a path below `Root` is excluded from the Cargo workspace.
 pub fn Excludes_Path(Root:&Path, Excluded:&[String], At:&Path) -> bool {
-	Excludes(Excluded, &Relative_Path(Root, At))
-}
-
-/// Land-relative POSIX path for `At` below `Root`.
-pub fn Relative_Path(Root:&Path, At:&Path) -> String {
-	At.strip_prefix(Root).unwrap_or(At).to_string_lossy().replace('\\', "/")
+	Excludes(Excluded, &crate::Path::Relative_Or::Fn(Root, At))
 }
 
 /// Sorted non-hidden direct child directories of `Root/Element` that are not
@@ -159,14 +156,6 @@ fn String_List(Value:Option<&toml::Value>) -> Vec<String> {
 				.collect()
 		})
 		.unwrap_or_default()
-}
-
-fn Normalize(Path:&str) -> String {
-	let Mutated = Path.replace('\\', "/");
-
-	let Trimmed = Mutated.trim_start_matches("./");
-
-	Trimmed.trim_end_matches('/').to_string()
 }
 
 use std::path::{Path, PathBuf};

@@ -1,7 +1,10 @@
 //! # LibraryStore::Runtime::Env::Derive
 
 /// Read every `.env.Land*` file at `Root` into one row per key, then walk the
-/// source once to find the first reader of each key.
+/// source once to find the first reader of each key. The source scan reads
+/// files concurrently on native targets through `Hosted::Execution::Rayon::Map`
+/// (wasm sequential) and folds hits in source order, so rows are identical to
+/// a sequential pass.
 pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 	let Ok(Entries) = std::fs::read_dir(Root) else {
 		return Ok(Vec::new());
@@ -103,59 +106,63 @@ pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	let Source:Vec<std::path::PathBuf> = super::Sources::Fn(Root);
 
-	for At in Source {
-		let Ok(File) = std::fs::File::open(&At) else {
-			continue;
+	// Every source file is read independently; native targets scan the files
+	// concurrently on the shared Hosted Rayon pool (wasm sequential) and fold
+	// the hits in Source order below, so the first reader of each key and the
+	// derived rows are identical to the sequential pass.
+	let Scan = |At:&std::path::PathBuf| -> Vec<(String, String)> {
+		let Ok(File) = std::fs::File::open(At) else {
+			return Vec::new();
 		};
 
-		let Relative = Spatial::Path::Relative_Or::Fn(Root, &At);
+		let Relative = Spatial::Path::Relative_Or::Fn(Root, At);
 
 		let mut Reader = std::io::BufReader::new(File);
-	
+
 		let mut Found:Vec<String> = Vec::new();
-	
+
 		let mut Line = String::new();
-	
-		let mut Failed = false;
-	
+
 		loop {
 			Line.clear();
-	
+
 			match std::io::BufRead::read_line(&mut Reader, &mut Line) {
 				Ok(0) => break,
-	
+
 				Ok(_) => {},
-	
-				Err(_) => {
-					Failed = true;
-	
-					break;
-				},
+
+				Err(_) => return Vec::new(),
 			}
-	
+
 			for Key in Row.keys() {
-				if Readers.contains_key(Key)
-					|| Found.iter().any(|Each| Each == Key)
-				{
+				if Found.iter().any(|Each| Each == Key) {
 					continue;
 				}
-	
+
 				if Line.contains(Key.as_str()) {
 					Found.push(Key.clone());
 				}
 			}
 		}
-	
-		if Failed {
-			continue;
-		}
-	
-		for Key in Found {
+
+		Found.into_iter().map(|Key| (Key, Relative.clone())).collect()
+	};
+
+	#[cfg(not(target_family = "wasm"))]
+	let Scanned:Vec<Vec<(String, String)>> =
+		Hosted::Execution::Rayon::Map(&Source, |At| Scan(At));
+
+	#[cfg(target_family = "wasm")]
+	let Scanned:Vec<Vec<(String, String)>> =
+		Source.iter().map(|At| Scan(At)).collect();
+
+	for Hits in Scanned {
+		for (Key, Relative) in Hits {
 			if Readers.contains_key(&Key) {
 				continue;
 			}
 
-			Readers.insert(Key, Relative.clone());
+			Readers.insert(Key, Relative);
 		}
 	}
 

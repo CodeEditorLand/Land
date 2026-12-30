@@ -29,14 +29,14 @@ target-dir = "Target"
 rustdocflags = ["-Zunstable-options", "--enable-index-page"]
 # One bounded Cargo job for the single build child; a lane with headroom
 # overrides it per shell with CARGO_BUILD_JOBS / --jobs.
-jobs = 8
+jobs = 1
 
 [env]
 # Common / Mountain: pin the macOS deployment target for C dependencies.
 MACOSX_DEPLOYMENT_TARGET = { value = "10.13", force = true }
 # Bounded worker default for the Maintain and Rest rayon/tokio pools; the
 # shell overrides it when a lane has more headroom.
-MAINTAIN_WORKERS = "6"
+MAINTAIN_WORKERS = "2"
 # Mountain: Miri needs OS-call isolation disabled so Tauri's
 # `_NSGetExecutablePath` / `std::env::current_exe()` calls succeed.
 MIRIFLAGS = { value = "-Zmiri-disable-isolation", force = false }

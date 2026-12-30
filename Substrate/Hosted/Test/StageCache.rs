@@ -79,6 +79,25 @@
 //!   checker accepts current file, file-section and directory rows, reports
 //!   changed/missing states, and returns `Missing` for section/virtual rows it
 //!   cannot verify.
+//! - `CollectWithDeadRespectsLeasesKeepAndVirtualReportObjectRetention`: a
+//!   verification report marker with a virtual report output keeps its report
+//!   object alive through `Collect`; a `Collect_With_Dead` predicate refuses a
+//!   leased slot and a `Keep` slot, then evicts the unleased/unkept marker and
+//!   sweeps the now-unreferenced report object with zero temp grace.
+//! - `CollectWithDeadKeepsMultiOutputVirtualReportObjects`: a two-output
+//!   scenario-style marker (pass virtual row + `ScenarioReport` virtual row)
+//!   keeps its stored report object through `Collect` and through leased/Keep
+//!   `Collect_With_Dead` passes, then evicts the marker and sweeps the report
+//!   object after lease release and without Keep.
+//! - `CollectWithDeadKeepSlotDoesNotBlockOtherDeadEntries`: with two entries
+//!   whose Dead predicate is true, `Keep` protects only the kept slot; the
+//!   other dead entry and its zero-grace object are removed, and the kept
+//!   entry/object survive until a later unkept `Collect_With_Dead`.
+//! - `CollectWithDeadRespectsLeaseAndKeepTogether`: three entries all matching
+//!   the Dead predicate; a held lease and `Keep` protect their two slots while
+//!   the third is removed with its zero-grace object; releasing the lease lets
+//!   the next kept pass remove the formerly leased slot, and an unkept pass
+//!   removes the final kept slot/object.
 //! - `MUST` use temporary directories only; tests serialize environment
 //!   mutation through one guard and restore every value.
 
@@ -2180,6 +2199,710 @@ fn Parallel_Output_Verification_Matches_Sequential_States() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
+#[test]
+fn CollectWithDeadRespectsLeasesKeepAndVirtualReportObjectRetention() {
+	let _Serial = TestSupport::Serial::Fn();
+
+	let Root = Temporary("collect-dead-verification");
+
+	let Manager = Manager::New(
+		Root.join("cache"),
+		Policy::Persistent().With_Limits(Zero_Grace_Limits()),
+	);
+
+	let Report_Bytes = b"verification report object";
+
+	let Report_Digest = Hosted::Digest::Bytes::Fn(Report_Bytes);
+
+	assert!(Store_Object(&Manager, &Report_Digest, Report_Bytes));
+
+	let Identity = Identity::New("maintain-validate", "Validator_Report", "generator/1")
+		.With_Input("input-a")
+		.With_Configuration("configuration-a");
+
+	let Outputs = vec![Output {
+		At:Hosted::Derivation::Output_Identity_At(
+			"VerificationReport.Maintain.Validate.Validator_Report",
+		),
+
+		Digest:Report_Digest.clone(),
+	}];
+
+	let Marker = Marker::New(
+		"Maintain.Validate",
+		&Identity,
+		&Digest_Outputs(&Outputs),
+		Outputs,
+	);
+
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
+
+	assert!(Object_Path(&Manager, &Report_Digest)
+		.expect("report object path")
+		.is_file());
+
+	let Collected = Collect(&Manager, None);
+
+	assert_eq!(Collected.Entries, 1);
+
+	assert!(Read_Object(&Manager, &Report_Digest).is_some());
+
+	let Key = Identity.Key().expect("identity key");
+
+	let Dead = |Entry:&Hosted::Cache::Entry::Entry| {
+		Entry.Namespace == "maintain-validate" && Entry.Name == "Validator_Report"
+	};
+
+	let Dead_Ref:&dyn Fn(&Hosted::Cache::Entry::Entry) -> bool = &Dead;
+
+	let Lease = Manager.Lease(&Key).expect("slot lease");
+
+	let Leased = Collect_With_Dead(&Manager, None, Dead_Ref);
+
+	assert_eq!(Leased.Dead, 0);
+
+	assert_eq!(Leased.Snapshot.Entries, 1);
+
+	assert!(Read_Object(&Manager, &Report_Digest).is_some());
+
+	drop(Lease);
+
+	let Kept = Collect_With_Dead(&Manager, Some(&Key), Dead_Ref);
+
+	assert_eq!(Kept.Dead, 0);
+
+	assert_eq!(Kept.Snapshot.Entries, 1);
+
+	assert!(Read_Object(&Manager, &Report_Digest).is_some());
+
+	let Removed = Collect_With_Dead(&Manager, None, Dead_Ref);
+
+	assert_eq!(Removed.Dead, 1);
+
+	assert_eq!(Removed.Snapshot.Entries, 0);
+
+	assert!(!Object_Path(&Manager, &Report_Digest)
+		.expect("report object path")
+		.exists());
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn ProbeRecordAndProbeRestoreRecordSharedMetrics() {
+	let _Serial = TestSupport::Serial::Fn();
+
+	let Root = Temporary("shared-metrics");
+
+	std::fs::create_dir_all(&Root).expect("root");
+
+	let Manager = Manager::New(
+		Root.join("cache"),
+		Policy::Persistent().With_Limits(Zero_Grace_Limits()),
+	);
+
+	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
+
+	let At = "output.txt";
+
+	let Content = b"shared metrics output\n";
+
+	std::fs::write(Root.join(At), Content).expect("output");
+
+	let Digest = Hosted::Digest::Bytes::Fn(Content);
+
+	let Outputs = vec![Output { At:At.to_string(), Digest }];
+
+	let Marker = Marker_Of(&Identity, Outputs);
+
+	let Before = Hosted::Cache::Metrics::Shared().Snapshot();
+
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
+
+	let After_Record = Hosted::Cache::Metrics::Shared().Snapshot();
+
+	assert!(After_Record.Writes >= Before.Writes + 1);
+
+	let Hit = Probe(&Manager, &Identity, |Outputs| {
+		Files_Current_At(&Root, Outputs)
+	});
+
+	assert!(Hit.Is_Hit());
+
+	let After_Hit = Hosted::Cache::Metrics::Shared().Snapshot();
+
+	assert!(After_Hit.Hits >= Before.Hits + 1);
+
+	std::fs::remove_file(Root.join(At)).expect("remove output");
+
+	let Miss = Probe(&Manager, &Identity, |Outputs| {
+		Files_Current_At(&Root, Outputs)
+	});
+
+	assert_eq!(Miss.Why(), Why_Rebuilt::Output_Missing);
+
+	let After_Miss = Hosted::Cache::Metrics::Shared().Snapshot();
+
+	assert!(After_Miss.Misses >= Before.Misses + 1);
+
+	let Restored = Probe_Restore(&Manager, &Root, &Identity, |Outputs| {
+		Files_Current_At(&Root, Outputs)
+	});
+
+	assert!(Restored.Is_Hit());
+
+	let After_Restore = Hosted::Cache::Metrics::Shared().Snapshot();
+
+	assert!(After_Restore.Repairs >= Before.Repairs + 1);
+
+	assert_eq!(Files_Current_At(&Root, &Marker.Outputs), Output_State::Current);
+
+	let Key = Identity.Key().expect("identity key");
+
+	std::fs::write(Manager.Root().join(Key.Relative_Path()), b"corrupt entry")
+		.expect("corrupt entry");
+
+	let Before_Corrupt = Hosted::Cache::Metrics::Shared().Snapshot();
+
+	let Corrupt = Probe(&Manager, &Identity, |Outputs| {
+		Files_Current_At(&Root, Outputs)
+	});
+
+	assert!(!Corrupt.Is_Hit());
+
+	assert_eq!(Corrupt.Why(), Why_Rebuilt::Cold);
+
+	let After_Corrupt = Hosted::Cache::Metrics::Shared().Snapshot();
+
+	assert!(After_Corrupt.Corrupt >= Before_Corrupt.Corrupt + 1);
+
+	assert!(After_Corrupt.Misses >= Before_Corrupt.Misses + 1);
+
+	let Saved = std::env::var_os("LAND_REACTOR_BUILD");
+
+	let _Restore = Environment_Restore { Name:"LAND_REACTOR_BUILD", Saved };
+
+	// SAFETY: every test in this binary holds TestSupport::Serial::Fn and the RAII guard
+	// restores the exact previous value before the next test can run.
+	unsafe {
+		std::env::set_var("LAND_REACTOR_BUILD", "0");
+	}
+
+	let Before_Skip = Hosted::Cache::Metrics::Shared().Snapshot();
+
+	let Disabled = Probe(&Manager, &Identity, |Outputs| {
+		Files_Current_At(&Root, Outputs)
+	});
+
+	assert_eq!(Disabled.Cache(), Cache_Status::Uncached);
+
+	let After_Skip = Hosted::Cache::Metrics::Shared().Snapshot();
+
+	assert!(After_Skip.Skips >= Before_Skip.Skips + 1);
+
+	drop(_Restore);
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn CollectWithDeadWritesStageCacheMetadataAndUsage() {
+	let _Serial = TestSupport::Serial::Fn();
+
+	let Root = Temporary("collect-metadata");
+
+	std::fs::create_dir_all(&Root).expect("root");
+
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.expect("workspace manifest");
+
+	let Manager = Hosted::Stage::Cache::Manager_Of(&Root);
+
+	assert_eq!(
+		Manager.Root(),
+		Hosted::Cache::Layout::Directory(&Root, Hosted::Cache::Layout::Kind::Stage)
+	);
+
+	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
+
+	let At = "output.txt";
+
+	let Content = b"collect metadata output\n";
+
+	std::fs::write(Root.join(At), Content).expect("output");
+
+	let Digest = Hosted::Digest::Bytes::Fn(Content);
+
+	let Outputs = vec![Output { At:At.to_string(), Digest }];
+
+	let Marker = Marker_Of(&Identity, Outputs);
+
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
+
+	let Dead = |_Entry:&Hosted::Cache::Entry::Entry| true;
+
+	let Dead_Ref:&dyn Fn(&Hosted::Cache::Entry::Entry) -> bool = &Dead;
+
+	let Removed = Collect_With_Dead(&Manager, None, Dead_Ref);
+
+	assert_eq!(Removed.Dead, 1);
+
+	assert_eq!(Removed.Snapshot.Entries, 0);
+
+	assert!(Removed.Objects_Removed >= 1);
+
+	let Metadata = Hosted::Cache::Metadata::Read(Manager.Root()).expect("metadata");
+
+	assert_eq!(Metadata.Label, "stage-cache");
+
+	assert!(Metadata.Collects >= 1);
+
+	assert!(Metadata.Last_Evicted >= 1);
+
+	assert!(Metadata.Last_Objects_Removed >= 1);
+
+	assert_eq!(Metadata.Entries, 0);
+
+	assert_eq!(Metadata.Objects, 0);
+
+	let Usage = Hosted::Cache::Usage::Scan(Manager.Root());
+
+	assert_eq!(Usage.Entries, 0);
+
+	assert_eq!(Usage.Objects, 0);
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn CollectWithDeadKeepsMultiOutputVirtualReportObjects() {
+	let _Serial = TestSupport::Serial::Fn();
+
+	let Root = Temporary("collect-dead-multi-output");
+
+	let Manager = Manager::New(
+		Root.join("cache"),
+		Policy::Persistent().With_Limits(Zero_Grace_Limits()),
+	);
+
+	let Report_Bytes = b"scenario report object";
+
+	let Report_Digest = Hosted::Digest::Bytes::Fn(Report_Bytes);
+
+	assert!(Store_Object(&Manager, &Report_Digest, Report_Bytes));
+
+	let Identity = Identity::New("maintain-test", "scenario:hosted-probe", "generator/1")
+		.With_Input("input-a")
+		.With_Configuration("configuration-a");
+
+	let Outputs = vec![
+		Output {
+			At:Hosted::Derivation::Output_Identity_At(
+				"Verification.Maintain.Test.scenario:hosted-probe",
+			),
+
+			Digest:Hosted::Digest::Bytes::Fn(b"pass-row"),
+		},
+		Output {
+			At:Hosted::Derivation::Output_Identity_At(
+				"ScenarioReport.scenario:hosted-probe",
+			),
+
+			Digest:Report_Digest.clone(),
+		},
+	];
+
+	let Marker = Marker::New(
+		"Maintain.Test",
+		&Identity,
+		&Digest_Outputs(&Outputs),
+		Outputs,
+	);
+
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
+
+	assert!(Read_Object(&Manager, &Report_Digest).is_some());
+
+	let Collected = Collect(&Manager, None);
+
+	assert_eq!(Collected.Entries, 1);
+
+	assert!(Read_Object(&Manager, &Report_Digest).is_some());
+
+	let Key = Identity.Key().expect("identity key");
+
+	let Dead = |Entry:&Hosted::Cache::Entry::Entry| {
+		Entry.Namespace == "maintain-test" && Entry.Name == "scenario:hosted-probe"
+	};
+
+	let Dead_Ref:&dyn Fn(&Hosted::Cache::Entry::Entry) -> bool = &Dead;
+
+	let Lease = Manager.Lease(&Key).expect("slot lease");
+
+	let Leased = Collect_With_Dead(&Manager, None, Dead_Ref);
+
+	assert_eq!(Leased.Dead, 0);
+
+	assert_eq!(Leased.Snapshot.Entries, 1);
+
+	assert!(Read_Object(&Manager, &Report_Digest).is_some());
+
+	drop(Lease);
+
+	let Kept = Collect_With_Dead(&Manager, Some(&Key), Dead_Ref);
+
+	assert_eq!(Kept.Dead, 0);
+
+	assert_eq!(Kept.Snapshot.Entries, 1);
+
+	assert!(Read_Object(&Manager, &Report_Digest).is_some());
+
+	let Removed = Collect_With_Dead(&Manager, None, Dead_Ref);
+
+	assert_eq!(Removed.Dead, 1);
+
+	assert_eq!(Removed.Snapshot.Entries, 0);
+
+	assert!(!Object_Path(&Manager, &Report_Digest)
+		.expect("report object path")
+		.exists());
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn CollectWithDeadRecordsSharedPrunedAndCorruptRemovals() {
+	let _Serial = TestSupport::Serial::Fn();
+
+	let Root = Temporary("collect-shared-pruned");
+
+	std::fs::create_dir_all(&Root).expect("root");
+
+	let Manager = Manager::New(
+		Root.join("cache"),
+		Policy::Persistent().With_Limits(Zero_Grace_Limits()),
+	);
+
+	let Identity_A = Identity::New("test-stage", "slot-a", "generator/1")
+		.With_Input("input-a")
+		.With_Configuration("configuration-a");
+
+	let Identity_B = Identity::New("test-stage", "slot-b", "generator/1")
+		.With_Input("input-b")
+		.With_Configuration("configuration-a");
+
+	let At_A = "a.txt";
+
+	let At_B = "b.txt";
+
+	let Content_A = b"pruned output a\n";
+
+	let Content_B = b"corrupt output b\n";
+
+	std::fs::write(Root.join(At_A), Content_A).expect("a");
+
+	std::fs::write(Root.join(At_B), Content_B).expect("b");
+
+	let Outputs_A = vec![Output {
+		At:At_A.to_string(),
+		Digest:Hosted::Digest::Bytes::Fn(Content_A),
+	}];
+
+	let Outputs_B = vec![Output {
+		At:At_B.to_string(),
+		Digest:Hosted::Digest::Bytes::Fn(Content_B),
+	}];
+
+	let Marker_A = Marker_Of(&Identity_A, Outputs_A);
+
+	let Marker_B = Marker_Of(&Identity_B, Outputs_B);
+
+	assert!(Record(&Manager, &Root, &Identity_A, &Marker_A));
+
+	assert!(Record(&Manager, &Root, &Identity_B, &Marker_B));
+
+	let Key_B = Identity_B.Key().expect("b key");
+
+	std::fs::write(Manager.Root().join(Key_B.Relative_Path()), b"corrupt entry")
+		.expect("corrupt entry");
+
+	let Before = Hosted::Cache::Metrics::Shared().Snapshot();
+
+	let Dead = |Entry:&Hosted::Cache::Entry::Entry| {
+		Entry.Namespace == "test-stage" && Entry.Name == "slot-a"
+	};
+
+	let Dead_Ref:&dyn Fn(&Hosted::Cache::Entry::Entry) -> bool = &Dead;
+
+	let Report = Collect_With_Dead(&Manager, None, Dead_Ref);
+
+	assert_eq!(Report.Dead, 1);
+
+	assert_eq!(Report.Corrupt_Removed, 1);
+
+	assert_eq!(Report.Snapshot.Entries, 0);
+
+	assert!(Report.Objects_Removed >= 2);
+
+	let After = Hosted::Cache::Metrics::Shared().Snapshot();
+
+	assert!(After.Evicted >= Before.Evicted + 2);
+
+	assert!(After.Corrupt_Removed >= Before.Corrupt_Removed + 1);
+
+	assert!(After.Pruned >= Before.Pruned + Report.Pruned);
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn CollectWithDeadKeepSlotDoesNotBlockOtherDeadEntries() {
+	let _Serial = TestSupport::Serial::Fn();
+
+	let Root = Temporary("collect-dead-keep-other");
+
+	let Manager = Manager::New(
+		Root.join("cache"),
+		Policy::Persistent().With_Limits(Zero_Grace_Limits()),
+	);
+
+	let At_A = Root.join("kept.txt");
+
+	std::fs::write(&At_A, b"kept output").expect("write kept output");
+
+	let Digest_A = Hosted::Digest::File::Fn(&At_A).expect("kept digest");
+
+	let Identity_Keep = Identity::New("test-stage", "kept-slot", "generator/keep")
+		.With_Input("input-a")
+		.With_Configuration("configuration-a");
+
+	let Marker_Keep = Marker_Of(&Identity_Keep, vec![Output_At(&At_A, &Digest_A)]);
+
+	assert!(Record(&Manager, &Root, &Identity_Keep, &Marker_Keep));
+
+	let At_B = Root.join("dead.txt");
+
+	std::fs::write(&At_B, b"dead output").expect("write dead output");
+
+	let Digest_B = Hosted::Digest::File::Fn(&At_B).expect("dead digest");
+
+	let Identity_Dead = Identity::New("test-stage", "dead-slot", "generator/dead")
+		.With_Input("input-b")
+		.With_Configuration("configuration-b");
+
+	let Marker_Dead = Marker_Of(&Identity_Dead, vec![Output_At(&At_B, &Digest_B)]);
+
+	assert!(Record(&Manager, &Root, &Identity_Dead, &Marker_Dead));
+
+	let Keep_Key = Identity_Keep.Key().expect("keep key");
+
+	let Dead = |Entry:&Hosted::Cache::Entry::Entry| {
+		Entry.Namespace == "test-stage"
+			&& (Entry.Name == "kept-slot" || Entry.Name == "dead-slot")
+	};
+
+	let Dead_Ref:&dyn Fn(&Hosted::Cache::Entry::Entry) -> bool = &Dead;
+
+	let Removed = Collect_With_Dead(&Manager, Some(&Keep_Key), Dead_Ref);
+
+	assert_eq!(Removed.Dead, 1);
+
+	assert_eq!(Removed.Snapshot.Entries, 1);
+
+	let Entries = Manager.Entries();
+
+	assert!(Entries.iter().any(|Entry| Entry.Name == "kept-slot"));
+
+	assert!(!Entries.iter().any(|Entry| Entry.Name == "dead-slot"));
+
+	assert!(Read_Object(&Manager, &Digest_A).is_some());
+
+	assert!(!Object_Path(&Manager, &Digest_B)
+		.expect("dead object path")
+		.exists());
+
+	let All = Collect_With_Dead(&Manager, None, Dead_Ref);
+
+	assert_eq!(All.Dead, 1);
+
+	assert_eq!(All.Snapshot.Entries, 0);
+
+	assert!(!Object_Path(&Manager, &Digest_A)
+		.expect("kept object path")
+		.exists());
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn CollectWithDeadRespectsLeaseAndKeepTogether() {
+	let _Serial = TestSupport::Serial::Fn();
+
+	let Root = Temporary("collect-dead-lease-keep");
+
+	let Manager = Manager::New(
+		Root.join("cache"),
+		Policy::Persistent().With_Limits(Zero_Grace_Limits()),
+	);
+
+	let Record_Entry = |Name:&str, Generator:&str, File:&str, Bytes:&[u8]| {
+		let At = Root.join(File);
+
+		std::fs::write(&At, Bytes).expect("write entry output");
+
+		let Digest = Hosted::Digest::File::Fn(&At).expect("entry digest");
+
+		let Identity = Identity::New("test-stage", Name, Generator)
+			.With_Input(Name)
+			.With_Configuration("config");
+
+		let Marker = Marker_Of(&Identity, vec![Output_At(&At, &Digest)]);
+
+		assert!(Record(&Manager, &Root, &Identity, &Marker));
+
+		(Identity, Digest)
+	};
+
+	let (Leased_Identity, Leased_Digest) =
+		Record_Entry("leased-slot", "generator/leased", "leased.txt", b"leased");
+
+	let (Kept_Identity, Kept_Digest) =
+		Record_Entry("kept-slot", "generator/kept", "kept.txt", b"kept");
+
+	let (_Dead_Identity, Dead_Digest) =
+		Record_Entry("dead-slot", "generator/dead", "dead.txt", b"dead");
+
+	let Leased_Key = Leased_Identity.Key().expect("leased key");
+
+	let Kept_Key = Kept_Identity.Key().expect("kept key");
+
+	let Lease = Manager.Lease(&Leased_Key).expect("leased slot lease");
+
+	let Dead = |Entry:&Hosted::Cache::Entry::Entry| {
+		Entry.Namespace == "test-stage"
+			&& matches!(
+				Entry.Name.as_str(),
+				"leased-slot" | "kept-slot" | "dead-slot"
+			)
+	};
+
+	let Dead_Ref:&dyn Fn(&Hosted::Cache::Entry::Entry) -> bool = &Dead;
+
+	let First = Collect_With_Dead(&Manager, Some(&Kept_Key), Dead_Ref);
+
+	assert_eq!(First.Dead, 1);
+
+	assert_eq!(First.Snapshot.Entries, 2);
+
+	let Entries = Manager.Entries();
+
+	assert!(Entries.iter().any(|Entry| Entry.Name == "leased-slot"));
+
+	assert!(Entries.iter().any(|Entry| Entry.Name == "kept-slot"));
+
+	assert!(!Entries.iter().any(|Entry| Entry.Name == "dead-slot"));
+
+	assert!(Read_Object(&Manager, &Leased_Digest).is_some());
+
+	assert!(Read_Object(&Manager, &Kept_Digest).is_some());
+
+	assert!(!Object_Path(&Manager, &Dead_Digest)
+		.expect("dead object path")
+		.exists());
+
+	drop(Lease);
+
+	let Second = Collect_With_Dead(&Manager, Some(&Kept_Key), Dead_Ref);
+
+	assert_eq!(Second.Dead, 1);
+
+	assert_eq!(Second.Snapshot.Entries, 1);
+
+	let Entries = Manager.Entries();
+
+	assert!(Entries.iter().any(|Entry| Entry.Name == "kept-slot"));
+
+	assert!(!Entries.iter().any(|Entry| Entry.Name == "leased-slot"));
+
+	assert!(!Object_Path(&Manager, &Leased_Digest)
+		.expect("leased object path")
+		.exists());
+
+	assert!(Read_Object(&Manager, &Kept_Digest).is_some());
+
+	let Third = Collect_With_Dead(&Manager, None, Dead_Ref);
+
+	assert_eq!(Third.Dead, 1);
+
+	assert_eq!(Third.Snapshot.Entries, 0);
+
+	assert!(!Object_Path(&Manager, &Kept_Digest)
+		.expect("kept object path")
+		.exists());
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn CollectWithDeadRecordsSharedExpired() {
+	let _Serial = TestSupport::Serial::Fn();
+
+	let Root = Temporary("collect-shared-expired");
+
+	std::fs::create_dir_all(&Root).expect("root");
+
+	let Limits = Hosted::Cache::Limits {
+		Max_Entries:0,
+
+		Max_Age:Some(Duration::from_millis(1)),
+
+		Max_Bytes:None,
+
+		Temp_Grace:Duration::ZERO,
+		..Hosted::Cache::Limits::default()
+	};
+
+	let Manager = Manager::New(
+		Root.join("cache"),
+		Policy::Persistent().With_Limits(Limits),
+	);
+
+	let Identity = Identity_Of("generator/1", "input-expired", "configuration-a");
+
+	let At = "expired.txt";
+
+	let Content = b"expired output\n";
+
+	std::fs::write(Root.join(At), Content).expect("output");
+
+	let Outputs = vec![Output {
+		At:At.to_string(),
+		Digest:Hosted::Digest::Bytes::Fn(Content),
+	}];
+
+	let Marker = Marker_Of(&Identity, Outputs);
+
+	assert!(Record(&Manager, &Root, &Identity, &Marker));
+
+	std::thread::sleep(Duration::from_millis(20));
+
+	let Before = Hosted::Cache::Metrics::Shared().Snapshot();
+
+	let Report = Collect_With_Dead(&Manager, None, &|_| false);
+
+	assert_eq!(Report.Expired, 1);
+
+	assert_eq!(Report.Snapshot.Entries, 0);
+
+	let After = Hosted::Cache::Metrics::Shared().Snapshot();
+
+	assert!(After.Expired >= Before.Expired + 1);
+
+	assert!(After.Pruned >= Before.Pruned + Report.Pruned);
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
 struct Environment_Restore {
 	Name:&'static str,
 
@@ -2214,11 +2937,13 @@ use Hosted::{
 	Stage::{
 		Cache::{
 			Collect,
+			Collect_With_Dead,
 			Digest_Outputs,
 			Files_Current,
 			Files_Current_At,
 			Identity,
 			Marker,
+			Object_Path,
 			Objects_Directory,
 			Output,
 			Output_State,

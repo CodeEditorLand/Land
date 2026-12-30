@@ -29,6 +29,15 @@ fn Fn() {
 		"pub fn Fn() {\n\tstd::process::exit(0);\n}\n",
 	);
 
+	// A large source file without exit-shaped calls is scanned but adds no
+	// diagnostics.
+	let Padding = "x".repeat(200_000);
+
+	Fixture.File(
+		"Element/Mountain/Configuration/Source/Binary/Main/Entry/Large/Run.rs",
+		&format!("// {Padding}\nfn Fn() {{}}\n"),
+	);
+
 	// Positive control: an ordinary exit site is still reported.
 	let Trigger = "Element/Mountain/Configuration/Source/Binary/Main/Entry/Parse/Run.rs:2";
 

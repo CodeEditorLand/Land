@@ -30,7 +30,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 				let At = Vs.join(Module);
 
-				let Count = std::fs::read_to_string(&At)
+				let Count = Hosted::Scan::File::Text(&At)
 					.ok()
 					.map(|Text| Text.lines().count());
 

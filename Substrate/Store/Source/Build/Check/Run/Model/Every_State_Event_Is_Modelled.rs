@@ -26,7 +26,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Cache
 				.entry(Each.Module.clone())
 				.or_insert_with(|| {
-					S!(std::fs::read_to_string(Vs.join(&Each.Module))
+					S!(Hosted::Scan::File::Text(&Vs.join(&Each.Module))
 					.map(|Text| {
 						Text.lines().map(|Line| Line.to_string()).collect()
 					})

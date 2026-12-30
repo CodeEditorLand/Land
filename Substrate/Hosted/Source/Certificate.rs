@@ -475,7 +475,7 @@ pub fn Read(Root:&Path, Relative:&str) -> Result<Certificate, String> {
 		}
 	}
 
-	let Text = std::fs::read_to_string(&At)
+	let Text = crate::Scan::File::Text(&At)
 		.map_err(|Why| format!("{Relative}: {Why}"))?;
 
 	Parse(&Text).map_err(|Why| format!("{Relative}: {Why}"))
@@ -796,7 +796,8 @@ fn Read_Path(
 	}
 }
 
-fn Row_Path(Row:&DigestRow) -> &str {
+/// The file path of one digest row (the part before `#` for Section rows).
+pub(crate) fn Row_Path(Row:&DigestRow) -> &str {
 	if Row.Kind == "Section" {
 		Row.Path
 			.split_once('#')

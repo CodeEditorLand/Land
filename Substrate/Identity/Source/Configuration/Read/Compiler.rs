@@ -14,16 +14,19 @@
 pub(super) fn Fn(
 	Program:&str,
 ) -> super::super::super::Error::Result::Type<String> {
-	let Output = std::process::Command::new(Program)
-		.arg("-vV")
-		.output()
+	let Specification =
+		Hosted::Process::Specification::New(Program).With_Arguments(["-vV"]);
+
+	let Cancel = Hosted::Process::Cancellation::New();
+
+	let Outcome = Hosted::Process::Run::Block(&Specification, &Cancel)
 		.map_err(|Each| {
 			super::super::super::Error::Enum::Command(format!(
 				"{Program} -vV: {Each}"
 			))
 		})?;
 
-	let Text = String::from_utf8_lossy(&Output.stdout);
+	let Text = Outcome.Stdout.Text();
 
 	let mut Release = String::new();
 

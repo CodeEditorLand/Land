@@ -18,6 +18,9 @@
 //!   vectors and stay deterministic.
 //! - `Digest::Fnv64::Value` MUST equal the numeric value of
 //!   `Digest::Fnv64::Fn`.
+//! - `Digest::Fnv64::Struct`, `Read_Into` and `Format` MUST stream files and
+//!   ordered chunks to the same lowercase hex digest as `Fn` over the
+//!   concatenated bytes.
 //! - `Digest::HMAC::Sign` MUST match the RFC 4231 HMAC-SHA256 vectors
 //!   (including a key longer than the 64-byte block) and `Digest::HMAC::Verify`
 //!   MUST accept only the matching tag.
@@ -286,6 +289,52 @@ fn Digest_HMAC_Matches_RFC4231_Vectors_And_Verifies_Only_The_Match() {
 
 		assert!(!Digest::HMAC::Verify(Key, b"other", &Tag));
 	}
+}
+
+#[test]
+fn Digest_Fnv64_Streams_Large_Files_And_Chunks() {
+	let Root = TestSupport::Scratch::Dir::Fn("land-hosted-fnv64", "root");
+
+	let At = Root.join("large.bin");
+
+	let Bytes:Vec<u8> = (0..200_000usize)
+		.map(|Index| ((Index * 29) % 251) as u8)
+		.collect();
+
+	std::fs::write(&At, &Bytes).expect("write large");
+
+	let Expected = Digest::Fnv64::Fn(&Bytes);
+
+	assert_eq!(
+		Expected,
+		Digest::Fnv64::Format(Digest::Fnv64::Value::Fn(&Bytes))
+	);
+
+	let mut Stream = Digest::Fnv64::Struct::New();
+
+	let Read =
+		Digest::Fnv64::Read_Into(&At, &mut Stream).expect("stream large file");
+
+	assert_eq!(Read, Bytes.len() as u64);
+
+	assert_eq!(Expected, Digest::Fnv64::Format(Stream.Finish()));
+
+	let mut Split = Digest::Fnv64::Struct::New();
+
+	for Chunk in Bytes.chunks(97) {
+		Split.Update(Chunk);
+	}
+
+	assert_eq!(Expected, Digest::Fnv64::Format(Split.Finish()));
+
+	let mut Missing = Digest::Fnv64::Struct::New();
+
+	assert!(
+		Digest::Fnv64::Read_Into(&Root.join("missing.bin"), &mut Missing)
+			.is_err()
+	);
+
+	TestSupport::Scratch::Clean::Fn(&Root);
 }
 
 use std::{str::FromStr, sync::Arc, thread};

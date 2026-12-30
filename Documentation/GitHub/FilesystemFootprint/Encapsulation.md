@@ -155,9 +155,9 @@ handling so settings do not reset.
 - `Element/Mountain/tauri.conf.json` (identifier seed).
 - `Element/Maintain/Configuration/Source/Build/Transaction/Process.rs`
   (identifier composer).
-- `Element/Maintain/Configuration/Source/Build/Contract/Argument/Variable/Identity/PrefixEnvironmentVariable.rs`
+- `Element/Maintain/BuildVariable/Source/Identity/PrefixEnvironmentVariable.rs`
   (identifier prefix).
-- `Element/Maintain/Configuration/Source/Build/Contract/Fallback/Prefix.rs`
+- `Element/Maintain/BuildFallback/Source/Prefix.rs`
   (fallback prefix).
 
 ---

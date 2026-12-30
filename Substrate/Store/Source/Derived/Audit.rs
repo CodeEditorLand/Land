@@ -10,6 +10,11 @@
 //!   `Derived*` tables; a healthy store yields an empty vector.
 //! - Family projection schema drift from `Build::Migration::Drift` MUST be
 //!   reported too, so one audit covers both halves of the store.
+//! - Every derived kind MUST be audited concurrently over one read-only
+//!   transaction on native targets through `Hosted::Execution::Rayon::Map`
+//!   (wasm keeps the sequential loop); per-kind reports are folded in
+//!   `Kind::All()` order so messages and the first error are identical to a
+//!   sequential pass.
 //!
 //! ## Limits
 //!
@@ -63,7 +68,16 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 		}
 	}
 
-	for Kind in Kind::All() {
+	// Every derived kind is audited independently over the one read-only
+	// transaction (redb read transactions allow concurrent readers, as in
+	// Derived::Read::All): decode, validate and hash each kind's rows, check its
+	// metadata, and return that kind's problems. Native targets run the kinds
+	// concurrently on the shared Hosted Rayon pool (wasm sequential) and the
+	// results are folded in Kind::All() order below, so the report messages and
+	// the first error are identical to the sequential pass.
+	let Audit_Kind = |Kind:&Kind::Enum| -> Result<Vec<String>, String> {
+		let mut Local:Vec<String> = Vec::new();
+
 		let Key = format!("Metadata/derived/{}", Kind.Name());
 
 		let Metadata_Bytes = if Table_Names.contains("Metadata") {
@@ -103,8 +117,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 
 				match Codec::Decode_View(Raw) {
 					Ok(Row) => {
-						if Row.Kind != Kind {
-							Out.push(format!(
+						if Row.Kind != *Kind {
+							Local.push(format!(
 								"derived table `{}` holds a `{}` row at `{Row_Key}`",
 								Kind.Name(),
 								Row.Kind.Name()
@@ -112,7 +126,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 						}
 
 						if Row.Key != Row_Key {
-							Out.push(format!(
+							Local.push(format!(
 								"derived table `{}` key `{Row_Key}` does not match row key `{}`",
 								Kind.Name(),
 								Row.Key
@@ -120,7 +134,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 						}
 
 						if let Err(Problem) = Schema::Validate::Inspect(&Row) {
-							Out.push(format!(
+							Local.push(format!(
 								"derived kind `{}` row `{Row_Key}`: {Problem}",
 								Kind.Name()
 							));
@@ -128,7 +142,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 					},
 
 					Err(Problem) => {
-						Out.push(format!(
+						Local.push(format!(
 							"derived table `{}` row `{Row_Key}` does not decode: {Problem}",
 							Kind.Name()
 						))
@@ -144,7 +158,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 		match Metadata_Bytes {
 			None => {
 				if Rows_Count > 0 {
-					Out.push(format!(
+					Local.push(format!(
 						"derived kind `{}` has {} row(s) without `{Key}` metadata",
 						Kind.Name(),
 						Rows_Count
@@ -155,7 +169,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 			Some(Bytes) => {
 				match serde_json::from_slice::<serde_json::Value>(&Bytes) {
 					Err(Problem) => {
-						Out.push(format!(
+						Local.push(format!(
 							"derived kind `{}` metadata does not decode: {Problem}",
 							Kind.Name()
 						))
@@ -170,7 +184,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 						let Current_Schema = Kind.Schema();
 
 						if Stored != Current_Schema.as_str() {
-							Out.push(format!(
+							Local.push(format!(
 								"derived kind `{}` schema drift: stored `{Stored}` current `{}`",
 								Kind.Name(),
 								Current_Schema
@@ -182,7 +196,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 							.and_then(|Each| Each.as_str())
 						{
 							if Algorithm != Digest::Algorithm {
-								Out.push(format!(
+								Local.push(format!(
 									"derived kind `{}` digest algorithm `{Algorithm}` is not `{}`",
 									Kind.Name(),
 									Digest::Algorithm
@@ -194,7 +208,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 							Metadata.get("Rows").and_then(|Each| Each.as_u64())
 						{
 							if Expected != Rows_Count as u64 {
-								Out.push(format!(
+								Local.push(format!(
 									"derived kind `{}` metadata rows {Expected} does not match {} stored row(s)",
 
 									Kind.Name(),
@@ -211,7 +225,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 							let Computed = Hasher.Finish();
 
 							if Stored_Digest != Computed.as_str() {
-								Out.push(format!(
+								Local.push(format!(
 									"derived kind `{}` metadata digest `{Stored_Digest}` does not match stored rows `{Computed}`",
 
 									Kind.Name()
@@ -222,6 +236,21 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 				}
 			},
 		}
+		Ok(Local)
+	};
+
+	let Kinds = Kind::All();
+
+	#[cfg(not(target_family = "wasm"))]
+	let Audited:Vec<Result<Vec<String>, String>> =
+		Hosted::Execution::Rayon::Map(&Kinds[..], |Kind| Audit_Kind(Kind));
+
+	#[cfg(target_family = "wasm")]
+	let Audited:Vec<Result<Vec<String>, String>> =
+		Kinds.iter().map(|Kind| Audit_Kind(Kind)).collect();
+
+	for Each in Audited {
+		Out.extend(Each?);
 	}
 
 	for Key in &Metadata_Keys {

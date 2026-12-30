@@ -100,6 +100,33 @@ fn Fn() {
 		!Keys.iter().any(|Each| Each == "ProductInvalidOnly"),
 		"invalid UTF-8 source must contribute no keys"
 	);
+
+	// The source scan runs concurrently on native targets; repeated and
+	// concurrent derivations must return the identical ordered rows.
+	assert_eq!(
+		LibraryStore::Runtime::Env::Derive::Fn(Root).expect("repeated derive env"),
+		Rows,
+		"repeated env derivation equals the first pass"
+	);
+
+	let Handles:Vec<_> = (0..4)
+		.map(|_| {
+			let Root = Root.to_path_buf();
+
+			std::thread::spawn(move || {
+				LibraryStore::Runtime::Env::Derive::Fn(&Root)
+					.expect("concurrent derive env")
+			})
+		})
+		.collect();
+
+	for Handle in Handles {
+		assert_eq!(
+			Handle.join().expect("env derive worker"),
+			Rows,
+			"concurrent env derivation equals the sequential rows"
+		);
+	}
 }
 
 use crate::Support::Shared::Fixture::Struct as Fixture;

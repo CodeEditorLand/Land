@@ -6,23 +6,42 @@
 //!   (including `Start` itself) whose `Cargo.toml` contains a line whose
 //!   trimmed text is exactly `[workspace]`, or `None` when no ancestor declares
 //!   a workspace.
-//! - `MUST` treat unreadable or missing `Cargo.toml` files as absent
-//!   (mechanism: ignored `read_to_string` errors).
+//! - `MUST` stream each `Cargo.toml` line-by-line in bounded chunks and treat
+//!   unreadable, missing or invalid-UTF-8 files as absent (mechanism:
+//!   `File::open` + `BufReader::lines`, `Valid` cleared on a line error).
 //!
 //! ## Limits
 //!
 //! - Reads only the literal `[workspace]` line; it does not parse TOML, follow
 //!   `package.workspace` paths or inspect `Cargo.lock`.
 
-use std::path::{Path, PathBuf};
-
 /// The nearest ancestor of `Start` whose `Cargo.toml` declares a workspace.
 pub fn Fn(Start:&Path) -> Option<PathBuf> {
 	let mut Current = Some(Start);
 
 	while let Some(Dir) = Current {
-		if let Ok(Text) = std::fs::read_to_string(Dir.join("Cargo.toml")) {
-			if Text.lines().any(|Line| Line.trim() == "[workspace]") {
+		if let Ok(Handle) = std::fs::File::open(Dir.join("Cargo.toml")) {
+			let mut Found = false;
+
+			let mut Valid = true;
+
+			for Line in std::io::BufReader::new(Handle).lines() {
+				match Line {
+					Ok(Line) => {
+						if Line.trim() == "[workspace]" {
+							Found = true;
+						}
+					},
+
+					Err(_) => {
+						Valid = false;
+
+						break;
+					},
+				}
+			}
+
+			if Valid && Found {
 				return Some(Dir.to_path_buf());
 			}
 		}
@@ -32,3 +51,7 @@ pub fn Fn(Start:&Path) -> Option<PathBuf> {
 
 	None
 }
+
+use std::io::BufRead;
+
+use std::path::{Path, PathBuf};

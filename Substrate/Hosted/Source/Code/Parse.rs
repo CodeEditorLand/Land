@@ -11,11 +11,12 @@
 //! ## Limits
 //!
 //! - Returns a single-element error vector, not a list of diagnostics.
-//! - Reads the whole file into memory.
+//! - Reads the file through the shared bounded `Hosted::Scan::File::Text`
+//!   cache; the text is cached, not streamed.
 
 /// Reads and parses one Rust file, naming the path in every error.
 pub fn Fn(Path:&std::path::Path) -> Result<syn::File, Vec<String>> {
-	let Text = match std::fs::read_to_string(Path) {
+	let Text = match crate::Scan::File::Text(Path) {
 		Ok(Text) => Text,
 
 		Err(Error) => {

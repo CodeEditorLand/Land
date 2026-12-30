@@ -197,37 +197,42 @@ pub fn Render_TypeScript_Constants() -> String {
 		"export type DiagnosticEventCode = (typeof DiagnosticEvent)[keyof typeof DiagnosticEvent];\n\n",
 	);
 
-	Out.push_str("/** Default severity for every stable event code, in authored registry order. */\n");
+	Out.push_str("/** Default severity values in authored registry order (same order as `DiagnosticEvent`). */\n");
 
-	Out.push_str("export const DiagnosticEventSeverity = {\n");
+	Out.push_str("const DiagnosticEventSeverityValues: readonly DiagnosticSeverity[] = [\n");
 
 	for Entry in super::REGISTRY {
+		Out.push_str(&format!("\t{:?},\n", Entry.Severity.As_Str()));
+	}
+
+	Out.push_str("];\n\n");
+
+	Out.push_str("/** Default message template values in authored registry order (same order as `DiagnosticEvent`). */\n");
+
+	Out.push_str("const DiagnosticDefaultTemplateValues: readonly string[] = [\n");
+
+	for Entry in super::REGISTRY {
+		let Template = super::MessageCatalog::Find(Entry.Text)
+			.map(|Row| Row.Default_Template)
+			.unwrap_or("");
+
 		Out.push_str(&format!(
-			"\t{}: {:?},\n",
-			crate::ErrorTaxonomy::TS_String(Entry.Text),
-			Entry.Severity.As_Str()
+			"\t{},\n",
+			crate::ErrorTaxonomy::TS_String(Template)
 		));
 	}
 
-	Out.push_str(
-		"} as const satisfies Readonly<Record<DiagnosticEventCode, DiagnosticSeverity>>;\n\n",
-	);
+	Out.push_str("];\n\n");
+
+	Out.push_str("const DiagnosticEventCodes: readonly DiagnosticEventCode[] = Object.values(DiagnosticEvent);\n\n");
+
+	Out.push_str("/** Default severity for every stable event code, in authored registry order. */\n");
+
+	Out.push_str("export const DiagnosticEventSeverity: Readonly<Record<DiagnosticEventCode, DiagnosticSeverity>> = Object.fromEntries(\n\tDiagnosticEventCodes.map((Code, Index): [DiagnosticEventCode, DiagnosticSeverity] => [Code, DiagnosticEventSeverityValues[Index]!]),\n);\n\n");
 
 	Out.push_str("/** Default message template for every stable event code, in authored registry order. */\n");
 
-	Out.push_str("export const DiagnosticDefaultTemplate = {\n");
-
-	for Row in super::MessageCatalog::Diagnostic_Rows() {
-		Out.push_str(&format!(
-			"\t{}: {},\n",
-			crate::ErrorTaxonomy::TS_String(Row.Code),
-			crate::ErrorTaxonomy::TS_String(Row.Default_Template)
-		));
-	}
-
-	Out.push_str(
-		"} as const satisfies Readonly<Record<DiagnosticEventCode, string>>;\n\n",
-	);
+	Out.push_str("export const DiagnosticDefaultTemplate: Readonly<Record<DiagnosticEventCode, string>> = Object.fromEntries(\n\tDiagnosticEventCodes.map((Code, Index): [DiagnosticEventCode, string] => [Code, DiagnosticDefaultTemplateValues[Index]!]),\n);\n\n");
 
 	Out.push_str(r#"/** Render one diagnostic code's default template; unknown codes return the code itself. */
 export function RenderDiagnosticMessage(Code: string, Values: Readonly<Record<string, string | number | boolean>> = {}): string {

@@ -425,16 +425,59 @@ fn Prune_Process() -> usize {
 	let Directory_Keys:Vec<PathBuf> = State.Directories.keys().cloned().collect();
 
 	for Path in Directory_Keys {
-		if !Path.is_dir() && State.Directories.remove(&Path).is_some() {
+		let Keep = if !Path.is_dir() {
+			false
+		} else {
+			match State.Directories.get(&Path) {
+				Some(Record) => match super::Tree::Fingerprint_Of(&Path) {
+					Ok(Some(Current)) => Current == Record.Fingerprint,
+
+					Ok(None) => false,
+
+					Err(_) => true,
+				},
+
+				None => false,
+			}
+		};
+
+		if !Keep && State.Directories.remove(&Path).is_some() {
 			Removed += 1;
 		}
 	}
 
-	State.File_Order = State.Files.keys().cloned().collect();
+	{
+		let Order = std::mem::take(&mut State.File_Order);
 
-	State.Directory_Order = State.Directories.keys().cloned().collect();
+		let Kept:VecDeque<PathBuf> = Order
+			.into_iter()
+			.filter(|Path| State.Files.contains_key(Path))
+			.collect();
 
-	State.Parsed_Order = State.Parsed.keys().cloned().collect();
+		State.File_Order = Kept;
+	}
+
+	{
+		let Order = std::mem::take(&mut State.Directory_Order);
+
+		let Kept:VecDeque<PathBuf> = Order
+			.into_iter()
+			.filter(|Path| State.Directories.contains_key(Path))
+			.collect();
+
+		State.Directory_Order = Kept;
+	}
+
+	{
+		let Order = std::mem::take(&mut State.Parsed_Order);
+
+		let Kept:VecDeque<(&'static str, PathBuf)> = Order
+			.into_iter()
+			.filter(|Key| State.Parsed.contains_key(Key))
+			.collect();
+
+		State.Parsed_Order = Kept;
+	}
 
 	Removed
 }
@@ -484,9 +527,11 @@ fn Evict_Persistent(Path:&Path, Prefix:bool) -> usize {
 
 /// Collect stale scan-cache entries and enforce the shared cache bounds.
 ///
-/// Process records whose file stamp changed or vanished are dropped; persistent
-/// parsed rows whose file stamp changed/vanished and directory manifests whose
-/// fingerprint changed/vanished are evicted through the shared manager; the
+/// Process file/parsed records whose stamp changed or vanished and process
+/// directory records whose fingerprint changed or vanished are dropped;
+/// persistent parsed rows whose file stamp changed/vanished and directory
+/// manifests whose fingerprint changed/vanished are evicted through the shared
+/// manager; the
 /// manager's own bounded collection removes corrupt, aged, over-count and
 /// over-byte entries. The pass is bounded by `Max_Collect_Entries`.
 ///
@@ -495,7 +540,9 @@ fn Evict_Persistent(Path:&Path, Prefix:bool) -> usize {
 /// policy; this function is the single `Kind::Scan` entry and adds only the
 /// scan-specific stale-record eviction on top of the manager's bounded GC (the
 /// scan family stores no referenced blobs, so the shared referenced-byte sweep
-/// does not apply).
+/// does not apply). `Gc_Removed` counts scan-specific evictions plus entries
+/// removed by the shared manager's collection pass; `Report.Bounds` remains
+/// the cumulative manager snapshot.
 pub fn Collect() -> Collect_Report {
 	let mut Report = Collect_Report {
 		Process_Pruned:Prune_Process(),
@@ -518,7 +565,18 @@ pub fn Collect() -> Collect_Report {
 
 	Report.Bound = true;
 
+	let Before = Manager.Stats();
+
 	Report.Bounds = Manager.Collect();
+
+	// Entries removed by the shared manager's own collection (over-bound,
+	// expired or corrupt envelopes) count toward `Gc_Removed`; `Report.Bounds`
+	// remains the cumulative manager snapshot.
+	let Manager_Removed = Report.Bounds.Evicted.saturating_sub(Before.Evicted)
+		+ Report.Bounds.Expired.saturating_sub(Before.Expired)
+		+ Report.Bounds
+			.Corrupt_Removed
+			.saturating_sub(Before.Corrupt_Removed);
 
 	let Entries = Manager.Entries();
 
@@ -575,7 +633,8 @@ pub fn Collect() -> Collect_Report {
 		(Report.Process_Pruned
 			+ Report.File_Evicted
 			+ Report.Directory_Evicted
-			+ Report.Invalid_Evicted) as u64,
+			+ Report.Invalid_Evicted) as u64
+			+ Manager_Removed,
 	);
 
 	Add(&Metrics.Gc_Kept, Report.Kept as u64);
@@ -613,11 +672,38 @@ pub fn Invalidate_Path(Path:&Path) -> usize {
 			}
 		}
 
-		State.File_Order = State.Files.keys().cloned().collect();
+		{
+			let Order = std::mem::take(&mut State.File_Order);
 
-		State.Directory_Order = State.Directories.keys().cloned().collect();
+			let Kept:VecDeque<PathBuf> = Order
+				.into_iter()
+				.filter(|Path| State.Files.contains_key(Path))
+				.collect();
 
-		State.Parsed_Order = State.Parsed.keys().cloned().collect();
+			State.File_Order = Kept;
+		}
+
+		{
+			let Order = std::mem::take(&mut State.Directory_Order);
+
+			let Kept:VecDeque<PathBuf> = Order
+				.into_iter()
+				.filter(|Path| State.Directories.contains_key(Path))
+				.collect();
+
+			State.Directory_Order = Kept;
+		}
+
+		{
+			let Order = std::mem::take(&mut State.Parsed_Order);
+
+			let Kept:VecDeque<(&'static str, PathBuf)> = Order
+				.into_iter()
+				.filter(|Key| State.Parsed.contains_key(Key))
+				.collect();
+
+			State.Parsed_Order = Kept;
+		}
 	}
 
 	Removed += Evict_Persistent(Path, false);
@@ -671,11 +757,38 @@ pub fn Invalidate_Prefix(Prefix:&Path) -> usize {
 			}
 		}
 
-		State.File_Order = State.Files.keys().cloned().collect();
+		{
+			let Order = std::mem::take(&mut State.File_Order);
 
-		State.Directory_Order = State.Directories.keys().cloned().collect();
+			let Kept:VecDeque<PathBuf> = Order
+				.into_iter()
+				.filter(|Path| State.Files.contains_key(Path))
+				.collect();
 
-		State.Parsed_Order = State.Parsed.keys().cloned().collect();
+			State.File_Order = Kept;
+		}
+
+		{
+			let Order = std::mem::take(&mut State.Directory_Order);
+
+			let Kept:VecDeque<PathBuf> = Order
+				.into_iter()
+				.filter(|Path| State.Directories.contains_key(Path))
+				.collect();
+
+			State.Directory_Order = Kept;
+		}
+
+		{
+			let Order = std::mem::take(&mut State.Parsed_Order);
+
+			let Kept:VecDeque<(&'static str, PathBuf)> = Order
+				.into_iter()
+				.filter(|Key| State.Parsed.contains_key(Key))
+				.collect();
+
+			State.Parsed_Order = Kept;
+		}
 	}
 
 	Removed += Evict_Persistent(Prefix, true);

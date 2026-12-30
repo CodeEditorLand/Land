@@ -374,3 +374,37 @@ fn domain_is_callable_through_shared_machine() {
 
 	assert!(Problems.is_empty(), "certificate problems: {Problems:?}");
 }
+
+#[test]
+fn large_platform_source_is_streamed_through_scan_text() {
+	let Root = TestSupport::Scratch::Dir::Fn("land-platform-freeze-large", "root");
+
+	let At = Root.join(Rows::SourcePath);
+
+	if let Some(Parent) = At.parent() {
+		std::fs::create_dir_all(Parent).expect("parents");
+	}
+
+	let Padding = "x".repeat(200_000);
+
+	std::fs::write(&At, format!("// {Padding}\n{Sample}")).expect("write platform.ts");
+
+	let Input = Input {
+		Root:Root.clone(),
+
+		Variant:"V".to_string(),
+
+		Env:Env(&[("PlatformOS", "windows")]),
+	};
+
+	let Output =
+		PlatformFreeze::Compute(&Input).expect("compute large platform source");
+
+	assert_eq!(Flag(&Output.Flags, "isWindows").expect("isWindows").Value, true);
+
+	assert!(Output.Source.is_some());
+
+	assert!(Output.Source_Digest.is_some());
+
+	TestSupport::Scratch::Clean::Fn(&Root);
+}

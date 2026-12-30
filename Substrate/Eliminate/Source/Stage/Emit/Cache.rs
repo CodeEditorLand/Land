@@ -551,8 +551,22 @@ fn Begin_At_Variant(
 	let Manager = Manager_For(Context);
 
 	let Existing = match Manager.Read_Entry(&Manager_Key) {
-		Hosted::Cache::Manager::Read::Hit(Envelope) => {
-			Decode_Envelope(&Envelope).filter(|Entry| Entry.Input == Key.Input)
+		Hosted::Cache::Manager::Read::Hit(Envelope) => match Decode_Envelope(&Envelope) {
+			Some(Entry) if Entry.Input == Key.Input => Some(Entry),
+
+			Some(_) => None,
+
+			None => {
+				Context.Counters.Observe_Corrupt();
+
+				None
+			},
+		},
+
+		Hosted::Cache::Manager::Read::Corrupt => {
+			Context.Counters.Observe_Corrupt();
+
+			None
 		},
 
 		_ => None,

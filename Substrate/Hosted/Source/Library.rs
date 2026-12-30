@@ -14,7 +14,7 @@
 //!   (`Async`) and the filtered watch scope (`Watch`).
 //! - `Workspace` owns root Cargo workspace declarations (`Declaration`,
 //!   `Parse`, `Read`) and the shared excluded-directory filter (`Exclude_List`,
-//!   `Excludes`, `Excludes_Path`, `Relative_Path`, `Element_Directories`)
+//!   `Excludes`, `Excludes_Path`, `Element_Directories`)
 //!   consumed by Element scanners, template writers and Exchange tests.
 //! - `Escape` owns canonical HTML, XML, Rust-string and one-line record
 //!   escaping (leaves `HTML` with `Entity`/`With_Apostrophe`, `Record`, `XML`,
@@ -163,8 +163,9 @@
 //!   `main` used by the CLI binaries.
 //! - `Path` re-exports `Spatial::Path` (`Slash`, `Relative`, `Relative_Or`,
 //!   `Slug`, `Strip_Suffix`, `Module`, `Drive_End`, `Strip_Drive_Root`,
-//!   `Native`, `Ignore_Case`, `Fold_Case`) so every filesystem consumer shares
-//!   one path-normalisation and compile-time platform-policy owner.
+//!   `Native`, `Ignore_Case`, `Fold_Case`, `Normalize`) so every filesystem
+//!   consumer shares one path-normalisation and compile-time platform-policy
+//!   owner.
 //! - `Stdio` owns best-effort standard stream writes and flushes (`Stderr`,
 //!   `Stdout`, `Flush`, `Warn`) and the `BestEffort_Stderr!` /
 //!   `BestEffort_Stdout!` macros.

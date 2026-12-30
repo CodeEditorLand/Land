@@ -16,10 +16,11 @@
 //!   enabled for an owner that needs a private synchronous executor.
 //! - `Current()` returns the current Tokio handle when one exists;
 //!   `Available()` is `Current().is_some()`.
-//! - `Tauri_Handle()` returns the handle of the process-wide shared runtime and
-//!   `Tauri_Handle_Of(Runtime)` returns the handle of an owned runtime; these
-//!   are the only handles Mountain passes to `tauri::async_runtime::set` before
-//!   Tauri's first async use.
+//! - `Tauri_Handle_Of(Runtime)` returns the handle of an owned runtime for
+//!   `tauri::async_runtime::set` and records it once as the process Tauri
+//!   handle; `Tauri_Handle()` returns that recorded handle, or the shared
+//!   runtime handle before registration. `Spawn::Tauri`/`Spawn::Tauri_Blocking`
+//!   schedule on `Tauri_Handle()` without requiring a current runtime context.
 //! - `MUST` not build a second process-wide runtime; every shared runtime
 //!   consumer uses `Shared()`.
 //!
@@ -31,6 +32,9 @@
 //! - `Build` does not register the handle with Tauri; Mountain performs the
 //!   `set` call with `Tauri_Handle_Of`.
 //! - `Hosted` cannot depend on Tauri; only the handle contract lives here.
+//! - `Tauri_Handle_Of` records the first handle only; the registering runtime
+//!   must outlive every `Tauri_Handle`/`Spawn::Tauri` caller (Mountain keeps
+//!   its runtime for the process lifetime).
 
 /// Applies `Shape` to a multi-thread Tokio builder.
 pub fn Configure(
@@ -75,15 +79,28 @@ pub fn Shared() -> &'static tokio::runtime::Runtime {
 /// A clone of the shared runtime's handle.
 pub fn Handle() -> tokio::runtime::Handle { Shared().handle().clone() }
 
-/// The handle Mountain registers with Tauri's async runtime.
-pub fn Tauri_Handle() -> tokio::runtime::Handle { Handle() }
+/// The handle registered with Tauri's async runtime, or the shared handle
+/// before `Tauri_Handle_Of` was called.
+pub fn Tauri_Handle() -> tokio::runtime::Handle {
+	TAURI_HANDLE.get().cloned().unwrap_or_else(Handle)
+}
 
 /// The handle of an owned runtime, for `tauri::async_runtime::set`.
+///
+/// Records the handle once so `Tauri_Handle` and `Spawn::Tauri` schedule on the
+/// same runtime Tauri uses.
 pub fn Tauri_Handle_Of(
 	Runtime:&tokio::runtime::Runtime,
 ) -> tokio::runtime::Handle {
-	Runtime.handle().clone()
+	let Handle = Runtime.handle().clone();
+
+	let _ = TAURI_HANDLE.set(Handle.clone());
+
+	Handle
 }
+
+/// The runtime handle registered with Tauri's async runtime, once set.
+static TAURI_HANDLE:OnceLock<tokio::runtime::Handle> = OnceLock::new();
 
 /// The current Tokio handle, when this thread is inside a runtime.
 pub fn Current() -> Option<tokio::runtime::Handle> {

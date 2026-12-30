@@ -51,11 +51,11 @@ pub fn Fn(
 
 			Fn(Root, &Path, Out)?;
 		} else if Name.ends_with(".rs") {
-			let Relative = Path
-				.strip_prefix(Root)
-				.map_err(|Why| format!("{}: {Why}", Path.display()))?;
+			let Some(Relative) = crate::Path::Relative::Fn(Root, &Path) else {
+				return Err(format!("{}: path is outside root", Path.display()));
+			};
 
-			Out.push(crate::Path::Slash::Fn(&Relative.to_string_lossy()));
+			Out.push(Relative);
 		}
 	}
 

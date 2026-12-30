@@ -6,6 +6,12 @@
 //!   equal `Bytes`; a missing, unreadable or differing target answers `false`.
 //! - `Files(<Left>, <Right>) -> bool`: `true` exactly when two files hold
 //!   identical raw bytes; a missing or unreadable side answers `false`.
+//! - `Text(<Path>, <Text>) -> io::Result<bool>`: streams the file in bounded
+//!   chunks through UTF-8 validation and SHA-256; `Ok(true)` exactly when the
+//!   file holds valid UTF-8 whose bytes equal `Text` (same length and digest),
+//!   `Ok(false)` for differing valid UTF-8, and `Err` with the open/read or
+//!   invalid-UTF-8 error (a missing path is `NotFound`); never loads the file
+//!   whole.
 //! - `MUST` compare in bounded chunks and never load either side whole into
 //!   memory, so large unchanged artifacts are proven equal without buffering.
 //!
@@ -14,6 +20,8 @@
 //! - Reads until the first difference; a target longer than `Bytes` is detected
 //!   on the first extra chunk.
 //! - A transient read error answers `false`, so the caller replaces the target.
+//! - `Text` compares content by SHA-256 digest and byte length and requires
+//!   valid UTF-8; invalid UTF-8 refuses with the `read_to_string` error text.
 
 /// Whether `Path` currently holds exactly `Bytes`, compared in bounded chunks.
 pub fn Fn(Path:&Path, Bytes:&[u8]) -> bool {
@@ -46,6 +54,17 @@ pub fn Fn(Path:&Path, Bytes:&[u8]) -> bool {
 			},
 		}
 	}
+}
+
+/// Whether `Path` holds valid UTF-8 text equal to `Text`, streamed in bounded
+/// chunks; a missing path returns the open `NotFound` error, another read
+/// error or invalid UTF-8 returns its error, and differing valid text answers
+/// `Ok(false)`.
+pub fn Text(Path:&Path, Text:&str) -> std::io::Result<bool> {
+	let (Digest, Length) = crate::Digest::Stream::Read_Text(Path)?;
+
+	Ok(Length == Text.len() as u64
+		&& Digest == crate::Digest::Bytes::Fn(Text.as_bytes()))
 }
 
 /// Whether two files hold identical bytes, compared in bounded chunks; a

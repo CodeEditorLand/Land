@@ -116,13 +116,34 @@ fn Fn() {
 
 	assert!(Problem.contains("newer"), "problem was: {Problem}");
 
+	let Issues = Audit::Fn(&Store).expect("audits");
+
 	assert!(
-		Audit::Fn(&Store)
-			.expect("audits")
-			.iter()
-			.any(|Each| Each.contains("schema drift")),
+		Issues.iter().any(|Each| Each.contains("schema drift")),
 		"audit reports derived schema drift"
 	);
+
+	// The per-kind audit runs concurrently on native targets; repeated and
+	// concurrent calls must return the identical ordered report.
+	assert_eq!(Audit::Fn(&Store).expect("repeated audit"), Issues);
+
+	let Handles:Vec<_> = (0..4)
+		.map(|_| {
+			let Store = Store.clone();
+
+			std::thread::spawn(move || {
+				Audit::Fn(&Store).expect("concurrent audit")
+			})
+		})
+		.collect();
+
+	for Handle in Handles {
+		assert_eq!(
+			Handle.join().expect("audit worker"),
+			Issues,
+			"concurrent audit equals the sequential report"
+		);
+	}
 
 	let _ = std::fs::remove_file(&Store);
 }

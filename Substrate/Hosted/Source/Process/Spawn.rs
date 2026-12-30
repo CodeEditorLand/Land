@@ -2,10 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `Build_Command(&Specification)` is the one command builder for both
-//!   `Run::Await` and `Spawn::Live`: program, arguments, working directory,
-//!   environment, stdin/stdout/stderr mapping, Windows hidden console and Unix
-//!   process group are applied in one place.
+//! - `Build_Command(&Specification) -> Result<std::process::Command, Error>` is
+//!   the one command builder for both `Run::Await` and `Spawn::Live`: program,
+//!   arguments, working directory, environment, stdin/stdout/stderr mapping,
+//!   Windows hidden console, Unix process group and the sandbox policy
+//!   (`Memory_Limit_Bytes` `RLIMIT_AS` and `Parent_Death_Signal`
+//!   `PR_SET_PDEATHSIG` in an async-signal-safe `pre_exec` hook on Unix, the
+//!   macOS `/usr/bin/sandbox-exec -p <profile> <program>` wrapper when
+//!   `Sandbox_Profile` is set) are applied in one place. A profile on a
+//!   non-macOS target is `Error::Spawn`.
 //! - `Creation_Flags(HideConsole) -> u32` returns `CREATE_NO_WINDOW` on Windows
 //!   when hiding is requested and zero on every other platform or when the
 //!   console is not hidden.
@@ -31,6 +36,9 @@
 //!   `Specification` carries a timeout or cancellation token.
 //! - `Stdin::Bytes` is exposed as a piped stdin on a live child because the
 //!   live caller owns the write end; one-shot writing stays with `Run::Await`.
+//! - Unix sandbox hooks run in the child between fork and exec and only call
+//!   async-signal-safe `setrlimit`/`prctl`; a hook failure surfaces as
+//!   `Error::Spawn` from the spawn call.
 //! - `Specification::New` defaults remain null stdin and captured
 //!   stdout/stderr; a caller migrating a child that previously inherited stdio
 //!   sets `Stdin::Inherit`, `Output::Inherit` or `Output::Null` explicitly.
@@ -53,8 +61,35 @@ pub fn Creation_Flags(HideConsole:bool) -> u32 {
 /// Builds the one `std::process::Command` shared by `Run` and `Spawn`.
 pub(crate) fn Build_Command(
 	Specification:&Specification,
-) -> std::process::Command {
-	let mut Command = std::process::Command::new(&Specification.Program);
+) -> Result<std::process::Command, Error> {
+	#[cfg(target_os = "macos")]
+	let mut Command = match &Specification.Sandbox_Profile {
+		Some(Profile) => {
+			let mut Command =
+				std::process::Command::new("/usr/bin/sandbox-exec");
+
+			Command.arg("-p").arg(Profile).arg(&Specification.Program);
+
+			Command
+		},
+
+		None => std::process::Command::new(&Specification.Program),
+	};
+
+	#[cfg(not(target_os = "macos"))]
+	let mut Command = {
+		if Specification.Sandbox_Profile.is_some() {
+			return Err(Error::Spawn {
+				Program:Specification.Program.display().to_string(),
+
+				Message:String::from(
+					"sandbox profile requires macOS sandbox-exec",
+				),
+			});
+		}
+
+		std::process::Command::new(&Specification.Program)
+	};
 
 	Command
 		.args(&Specification.Arguments)
@@ -92,10 +127,60 @@ pub(crate) fn Build_Command(
 	{
 		use std::os::unix::process::CommandExt;
 
-		Command.process_group(0);
+		if Specification.Process_Group {
+			Command.process_group(0);
+		}
+
+		let Memory_Limit = Specification.Memory_Limit_Bytes;
+
+		let Parent_Death_Signal = Specification.Parent_Death_Signal;
+
+		if Memory_Limit.is_some() || Parent_Death_Signal {
+			// SAFETY: the closure runs in the child between fork and exec and
+			// only calls async-signal-safe libc limit/prctl functions on values
+			// captured by copy.
+			unsafe {
+				Command.pre_exec(move || {
+					#[cfg(any(target_os = "linux", target_os = "android"))]
+					{
+						if Parent_Death_Signal
+							&& libc::prctl(
+								libc::PR_SET_PDEATHSIG,
+								libc::SIGKILL,
+							) != 0
+						{
+							return Err(std::io::Error::last_os_error());
+						}
+					}
+
+					#[cfg(not(any(target_os = "linux", target_os = "android")))]
+					{
+						let _ = Parent_Death_Signal;
+					}
+
+					if let Some(Bytes) = Memory_Limit {
+						let Limit = if Bytes > libc::rlim_t::MAX as u64 {
+							libc::rlim_t::MAX
+						} else {
+							Bytes as libc::rlim_t
+						};
+
+						if libc::setrlimit(
+							libc::RLIMIT_AS,
+							&libc::rlimit { rlim_cur:Limit, rlim_max:Limit },
+						) != 0
+						{
+							return Err(std::io::Error::last_os_error());
+						}
+					}
+
+					Ok(())
+				});
+			}
+		}
 	}
 
-	Command
+	Ok(Command)
 }
 
 /// Maps a stdin mode to `Stdio`.
@@ -130,7 +215,7 @@ pub fn Live(
 ) -> Result<Child, Error> {
 	let Started = Instant::now();
 
-	let mut Command = Build_Command(Specification);
+	let mut Command = Build_Command(Specification)?;
 
 	let Process = Command.spawn().map_err(|Cause| {
 		Error::Spawn {

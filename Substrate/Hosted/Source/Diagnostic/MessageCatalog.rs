@@ -493,12 +493,15 @@ pub fn Render_TypeScript_Additions() -> String {
 
 	Out.push_str(TYPESCRIPT_CATALOG_TYPES);
 
-	Out.push_str("export const DiagnosticMessageDefinitions: Readonly<Record<string, DiagnosticMessageDefinition>> = {\n");
+	Out.push_str("const DiagnosticMessageFieldKinds: readonly MessageFieldKind[] = [\"string\", \"integer\", \"boolean\"];\n\n");
+
+	Out.push_str("const DecodeDiagnosticMessageField = ([Name, Kind, Required]: readonly [string, 0 | 1 | 2, boolean]): MessageFieldDescriptor => ({ Name, Kind: DiagnosticMessageFieldKinds[Kind]!, Required });\n\n");
+
+	Out.push_str("const DiagnosticMessageDefinitionRows: readonly (readonly [string, readonly (readonly [string, 0 | 1 | 2, boolean])[]])[] = [\n");
 
 	for Row in Diagnostic_Rows() {
 		Out.push_str(&format!(
-			"\t{}: {{ DefaultTemplate: DiagnosticDefaultTemplate[{}], Fields: [",
-			crate::ErrorTaxonomy::TS_String(Row.Code),
+			"\t[{}, [",
 			crate::ErrorTaxonomy::TS_String(Row.Code)
 		));
 
@@ -507,18 +510,39 @@ pub fn Render_TypeScript_Additions() -> String {
 				Out.push_str(", ");
 			}
 
+			let Kind = match Field.Kind.As_Str() {
+				"string" => 0,
+
+				"integer" => 1,
+
+				_ => 2,
+			};
+
 			Out.push_str(&format!(
-				"{{ Name: {}, Kind: {}, Required: {} }}",
+				"[{}, {Kind}, {}]",
 				crate::ErrorTaxonomy::TS_String(Field.Name),
-				crate::ErrorTaxonomy::TS_String(Field.Kind.As_Str()),
 				Field.Required
 			));
 		}
 
-		Out.push_str("] },\n");
+		Out.push_str("]],\n");
 	}
 
-	Out.push_str("};\n\n");
+	Out.push_str("];\n\n");
+
+	Out.push_str("/** Generated diagnostic message definitions, keyed by stable code. */\n");
+
+	Out.push_str("export const DiagnosticMessageDefinitions: Readonly<Record<string, DiagnosticMessageDefinition>> = Object.fromEntries(\n");
+
+	Out.push_str("\tDiagnosticMessageDefinitionRows.map(([Code, Fields]): [string, DiagnosticMessageDefinition] => [\n");
+
+	Out.push_str("\t\tCode,\n");
+
+	Out.push_str("\t\t{ DefaultTemplate: DiagnosticDefaultTemplate[Code as keyof typeof DiagnosticDefaultTemplate], Fields: Fields.map(DecodeDiagnosticMessageField) },\n");
+
+	Out.push_str("\t]),\n");
+
+	Out.push_str(");\n\n");
 
 	Out.push_str(TYPESCRIPT_CATALOG_FUNCTIONS);
 
@@ -566,7 +590,6 @@ export interface DiagnosticMessageDefinition {
 	readonly Fields: readonly MessageFieldDescriptor[];
 }
 
-/** Generated diagnostic message definitions, keyed by stable code. */
 "#;
 
 const TYPESCRIPT_CATALOG_FUNCTIONS:&str = r#"const VariantByCode: Record<string, string> = {};
@@ -816,15 +839,30 @@ mod Test {
 
 		assert!(Constants.contains("export function RenderDiagnosticMessage"));
 
-		assert!(
-			Constants.contains("export const DiagnosticDefaultTemplate = {")
-		);
+		assert!(Constants.contains(
+			"export const DiagnosticDefaultTemplate: Readonly<Record<DiagnosticEventCode, string>> = Object.fromEntries("
+		));
+
+		assert!(Additions.contains(
+			"const DiagnosticMessageFieldKinds: readonly MessageFieldKind[] = [\"string\", \"integer\", \"boolean\"];"
+		));
+
+		assert!(Additions.contains("const DiagnosticMessageDefinitionRows:"));
+
+		assert!(Additions.contains(
+			"export const DiagnosticMessageDefinitions: Readonly<Record<string, DiagnosticMessageDefinition>> = Object.fromEntries("
+		));
+
+		assert!(Additions.contains(
+			"DiagnosticDefaultTemplate[Code as keyof typeof DiagnosticDefaultTemplate]"
+		));
+
+		assert!(!Additions.contains("DefaultTemplate: DiagnosticDefaultTemplate[\""));
 
 		for Row in Diagnostic_Rows() {
 			assert!(
 				Additions.contains(&format!(
-					"{}: {{ DefaultTemplate: DiagnosticDefaultTemplate[{}],",
-					crate::ErrorTaxonomy::TS_String(Row.Code),
+					"\t[{}, [",
 					crate::ErrorTaxonomy::TS_String(Row.Code)
 				)),
 				"{}",
@@ -833,9 +871,17 @@ mod Test {
 
 			assert!(
 				Constants.contains(&format!(
-					"\t{}: {},",
-					crate::ErrorTaxonomy::TS_String(Row.Code),
+					"\t{},\n",
 					crate::ErrorTaxonomy::TS_String(Row.Default_Template)
+				)),
+				"{}",
+				Row.Code
+			);
+
+			assert!(
+				Constants.contains(&format!(
+					"{},",
+					crate::ErrorTaxonomy::TS_String(Row.Code)
 				)),
 				"{}",
 				Row.Code

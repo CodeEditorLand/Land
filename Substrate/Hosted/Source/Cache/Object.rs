@@ -291,7 +291,7 @@ pub fn Sweep_Temps(Root:&Path, Grace:Duration) -> u64 {
 }
 
 /// Whether `At` was modified at least `Grace` ago.
-fn Older_Than(At:&Path, Grace:Duration) -> bool {
+pub(super) fn Older_Than(At:&Path, Grace:Duration) -> bool {
 	std::fs::metadata(At)
 		.ok()
 		.and_then(|Meta| Meta.modified().ok())

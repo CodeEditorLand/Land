@@ -12,9 +12,11 @@
 //!   `Lease_Bytes`, `Other`, `Other_Bytes`, `Total_Files`, `Total_Bytes`) and
 //!   the last collection's removal counts (`Last_Evicted`, `Last_Expired`,
 //!   `Last_Corrupt_Removed`, `Last_Temps_Removed`, `Last_Objects_Removed`).
-//! - `Read(Root) -> Option<Struct>`: parses `<Root>/metadata`; a missing,
-//!   malformed, foreign-schema, unknown-key, duplicate-key or missing-key
-//!   record is `None` (a corrupt summary is ignored, never trusted).
+//! - `Read(Root) -> Option<Struct>`: parses `<Root>/metadata` through the
+//!   shared bounded `Hosted::Scan::File::Text` cache; a missing, unreadable,
+//!   invalid-UTF-8, malformed, foreign-schema, unknown-key, duplicate-key or
+//!   missing-key record is `None` (a corrupt summary is ignored, never
+//!   trusted).
 //! - `Write(Root, &Struct) -> bool`: atomically writes the record through
 //!   `Hosted::File::WriteAtomicBytes`; best effort (`false` on failure).
 //! - `Record(Root, Label, Last) -> bool`: reads the previous summary (or starts
@@ -244,7 +246,7 @@ pub fn Path(Root:&Path) -> PathBuf { Root.join(File) }
 
 /// Read the persisted summary; missing or corrupt is `None`.
 pub fn Read(Root:&Path) -> Option<Struct> {
-	let Text = std::fs::read_to_string(Path(Root)).ok()?;
+	let Text = crate::Scan::File::Text(&Path(Root)).ok()?;
 
 	Struct::Decode(&Text)
 }
@@ -310,4 +312,43 @@ pub fn Record(Root:&Path, Label:&str, Last:&Last) -> bool {
 	};
 
 	Write(Root, &Value)
+}
+
+#[cfg(test)]
+mod Tests {
+	use super::{Path, Read, Schema, Struct, Write};
+
+	#[test]
+	fn reads_large_metadata_and_refuses_invalid_utf8() {
+		let Root = std::env::temp_dir().join(format!(
+			"land-hosted-cache-metadata-{}",
+			std::process::id()
+		));
+
+		let _ = std::fs::remove_dir_all(&Root);
+
+		std::fs::create_dir_all(&Root).expect("temp root");
+
+		let Value = Struct {
+			Schema:Schema.to_string(),
+
+			Label:"x".repeat(200_000),
+
+			..Struct::default()
+		};
+
+		assert!(Write(&Root, &Value));
+
+		let Read_Back = Read(&Root).expect("read metadata");
+
+		assert_eq!(Read_Back.Schema, Schema);
+
+		assert_eq!(Read_Back.Label.len(), 200_000);
+
+		std::fs::write(Path(&Root), [0xffu8, b'\n']).expect("write invalid");
+
+		assert!(Read(&Root).is_none());
+
+		let _ = std::fs::remove_dir_all(&Root);
+	}
 }

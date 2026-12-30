@@ -34,7 +34,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					continue;
 				}
 
-				let Ok(Text) = std::fs::read_to_string(&File) else {
+				let Ok(Text) = Hosted::Scan::File::Text(&File) else {
 					continue;
 				};
 

@@ -120,7 +120,7 @@ pub fn Fn(
 /// Unreadable, non-UTF-8 and unparseable lock content is not a dead holder:
 /// the caller keeps the modification-time age fallback for those locks.
 fn Has_Dead_Holder(Path:&Path) -> bool {
-	let Ok(Text) = std::fs::read_to_string(Path) else {
+	let Ok(Text) = crate::Scan::File::Text(Path) else {
 		return false;
 	};
 

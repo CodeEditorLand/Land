@@ -56,7 +56,10 @@
 //!   the output list is empty, or an output differs), `Unknown` (a poisoned
 //!   marker whose identity or output digest does not match the key/rows),
 //!   `Uncacheable` (incomplete or invalid identity) or `Cache_Disabled`
-//!   (`Hosted::Cache::Enabled::Fn` is off).
+//!   (`Hosted::Cache::Enabled::Fn` is off). `Probe` records the decision in
+//!   the shared process-local `Hosted::Cache::Metrics::Shared()` (`Hit`,
+//!   `Miss`, or `Skip` for disabled/uncached; a corrupt read also records
+//!   `Observe_Corrupt`).
 //! - `Record(Manager, Root, Identity, Marker) -> bool` and
 //!   `Record_With(Manager, Root, Identity, Marker, Read_Section) -> bool`:
 //!   validate that the cache is enabled, the marker matches the identity,
@@ -71,6 +74,8 @@
 //!   stored as the canonical section bytes `Read_Section(&Output)` returns at
 //!   `objects/<section-sha256>` when those bytes hash to the recorded digest.
 //!   `Record` is `Record_With` with a section reader that returns `None`.
+//!   `Record_With` records `Write` in `Hosted::Cache::Metrics::Shared()` when
+//!   the marker is written.
 //! - `Digest_Outputs(&[Output]) -> String`: the one canonical digest over the
 //!   recorded output rows (`At\tDigest` lines in recorded order through
 //!   `Hosted::Stage::Digest_Parts`), recorded in `Marker.Output_Digest`.
@@ -117,6 +122,9 @@
 //!   `Probe_Restore_With(Manager, Root, Identity, Outputs_Current,
 //!   Restore_Section) -> Probe`: `Probe` under a slot lease that, on an
 //!   `Output_Missing`/`Output_Changed` miss with a valid matching marker,
+//!   records `Repair` in `Hosted::Cache::Metrics::Shared()` when a verified
+//!   restore makes the outputs current, otherwise records the final probe
+//!   decision once (the internal unrecorded probe avoids double counting),
 //!   restores verified plain-file, file-section and directory objects into
 //!   `Root` and calls `Restore_Section(&Output, &Verified_Bytes)` for each
 //!   section row whose content-addressed object verified, then re-checks
@@ -138,7 +146,12 @@
 //!   and their objects are never removed and non-canonical names are untouched.
 //!   Canonical digests of virtual output rows are counted as referenced so a
 //!   verification report object recorded under a `derivation:VerificationReport`
-//!   row stays alive while its marker survives.
+//!   row stays alive while its marker survives. Every pass records
+//!   `Pruned(Evicted, Temps_Removed, Objects_Removed)` in
+//!   `Hosted::Cache::Metrics::Shared()`, and removed corrupt entries are
+//!   recorded by `Hosted::Cache::Collect::Run` through
+//!   `Observe_Corrupt_Removed`, so stage, package, verification and
+//!   documentation GC all feed the one aggregate cache snapshot.
 //! - `Collect_With_Dead(Manager, Keep, Dead: &dyn Fn(&Entry) -> bool) ->
 //!   Hosted::Cache::Collect::Report`: the same one collection pass with an
 //!   owner-supplied dead-entry predicate evicted first through guarded
@@ -1164,13 +1177,45 @@ pub fn Outputs_Current_At(
 	Fold_States(States)
 }
 
-/// Probe the shared stage cache for `Identity`.
+/// Probe the shared stage cache for `Identity` and record the decision in
+/// `Hosted::Cache::Metrics::Shared()` (`Hit`, `Miss`, or `Skip` for a disabled
+/// cache; a corrupt read also records `Observe_Corrupt`).
 ///
 /// Returns `Probe::Hit` only when the full key identity matches, the decoded
 /// marker repeats the identity fields, records a non-empty output list whose
 /// `Output_Digest` equals `Digest_Outputs(&Outputs)`, and `Outputs_Current`
 /// accepts every recorded output. Never writes and never panics.
 pub fn Probe(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Identity:&Identity,
+
+	Outputs_Current:impl Fn(&[Output]) -> Output_State,
+) -> Probe {
+	let Outcome = Probe_Unrecorded(Manager, Identity, Outputs_Current);
+
+	Record_Probe(&Outcome);
+
+	Outcome
+}
+
+/// Record one probe decision in the shared process-local cache metrics.
+fn Record_Probe(Outcome:&Probe) {
+	match Outcome.Cache() {
+		super::Cache_Status::Hit => crate::Cache::Metrics::Shared().Hit(),
+
+		super::Cache_Status::Repair => crate::Cache::Metrics::Shared().Repair(),
+
+		super::Cache_Status::Miss => crate::Cache::Metrics::Shared().Miss(),
+
+		super::Cache_Status::Skip | super::Cache_Status::Uncached => {
+			crate::Cache::Metrics::Shared().Skip()
+		},
+	}
+}
+
+/// Probe without recording process-local decision counters.
+fn Probe_Unrecorded(
 	Manager:&crate::Cache::Manager::Manager,
 
 	Identity:&Identity,
@@ -1275,6 +1320,8 @@ pub fn Probe(
 		},
 
 		crate::Cache::Manager::Read::Corrupt => {
+			crate::Cache::Metrics::Shared().Observe_Corrupt();
+
 			Probe::Miss {
 				Cache:super::Cache_Status::Miss,
 
@@ -1347,6 +1394,38 @@ pub fn Probe_Restore_With<F>(
 ) -> Probe
 where
 	F: Fn(&Output, &[u8]) -> bool, {
+	let (Outcome, Repaired) = Probe_Restore_Unrecorded(
+		Manager,
+		Root,
+		Identity,
+		Outputs_Current,
+		Restore_Section,
+	);
+
+	if Repaired && Outcome.Is_Hit() {
+		crate::Cache::Metrics::Shared().Repair();
+	} else {
+		Record_Probe(&Outcome);
+	}
+
+	Outcome
+}
+
+/// `Probe_Restore_With` without recording process-local decision counters;
+/// returns whether a verified restore made the outputs current.
+fn Probe_Restore_Unrecorded<F>(
+	Manager:&crate::Cache::Manager::Manager,
+
+	Root:&std::path::Path,
+
+	Identity:&Identity,
+
+	Outputs_Current:impl Fn(&[Output]) -> Output_State,
+
+	Restore_Section:F,
+) -> (Probe, bool)
+where
+	F: Fn(&Output, &[u8]) -> bool, {
 	let Key = match (crate::Cache::Enabled::Fn(), Identity.Key()) {
 		(true, Ok(Key)) => Some(Key),
 
@@ -1355,10 +1434,10 @@ where
 
 	let _Lease = Key.as_ref().and_then(|Each| Manager.Lease(Each));
 
-	let First = Probe(Manager, Identity, &Outputs_Current);
+	let First = Probe_Unrecorded(Manager, Identity, &Outputs_Current);
 
 	if First.Is_Hit() {
-		return First;
+		return (First, false);
 	}
 
 	let Why = First.Why();
@@ -1367,11 +1446,11 @@ where
 		Why,
 		super::Why_Rebuilt::Output_Missing | super::Why_Rebuilt::Output_Changed
 	) {
-		return First;
+		return (First, false);
 	}
 
 	let Some(Key) = Key else {
-		return First;
+		return (First, false);
 	};
 
 	let Record = match Manager.Read::<Marker>(&Key) {
@@ -1383,30 +1462,36 @@ where
 			Record
 		},
 
-		_ => return First,
+		_ => return (First, false),
 	};
 
 	if Restore_Outputs(Manager, Root, &Record.Outputs, &Restore_Section) == 0 {
-		return First;
+		return (First, false);
 	}
 
 	match Outputs_Current(&Record.Outputs) {
-		Output_State::Current => Probe::Hit(Record),
+		Output_State::Current => (Probe::Hit(Record), true),
 
 		Output_State::Missing => {
-			Probe::Miss {
-				Cache:super::Cache_Status::Miss,
+			(
+				Probe::Miss {
+					Cache:super::Cache_Status::Miss,
 
-				Why:super::Why_Rebuilt::Output_Missing,
-			}
+					Why:super::Why_Rebuilt::Output_Missing,
+				},
+				false,
+			)
 		},
 
 		Output_State::Changed => {
-			Probe::Miss {
-				Cache:super::Cache_Status::Miss,
+			(
+				Probe::Miss {
+					Cache:super::Cache_Status::Miss,
 
-				Why:super::Why_Rebuilt::Output_Changed,
-			}
+					Why:super::Why_Rebuilt::Output_Changed,
+				},
+				false,
+			)
 		},
 	}
 }
@@ -1435,6 +1520,9 @@ pub fn Collect(
 /// `Dead`. Used by the shared verification ledger to prune removed
 /// validators, gate checks, certificates, scenarios and stages, invalidated
 /// generators and corrupt verification rows through the one cache owner.
+/// Records the removed entries, temp files and objects in
+/// `Hosted::Cache::Metrics::Shared().Pruned(...)`, so every stage, package,
+/// verification and documentation GC feeds the one aggregate cache snapshot.
 pub fn Collect_With_Dead(
 	Manager:&crate::Cache::Manager::Manager,
 
@@ -1452,7 +1540,7 @@ pub fn Collect_With_Dead(
 		&[crate::Cache::Entry::Entry],
 	) -> crate::Cache::Collect::Content = &Content;
 
-	crate::Cache::Collect::Run(
+	let Report = crate::Cache::Collect::Run(
 		Manager,
 		crate::Cache::Collect::Options {
 			Label:crate::Cache::Layout::Kind::Stage.Directory(),
@@ -1467,7 +1555,15 @@ pub fn Collect_With_Dead(
 
 			Sweep_Trees:true,
 		},
-	)
+	);
+
+	crate::Cache::Metrics::Shared().Pruned(
+		Report.Evicted,
+		Report.Temps_Removed,
+		Report.Objects_Removed,
+	);
+
+	Report
 }
 
 /// Referenced content digests and total on-disk bytes across file/section
@@ -1758,6 +1854,8 @@ where
 	let Written = Manager.Write(&Key, Marker).is_ok();
 
 	if Written {
+		crate::Cache::Metrics::Shared().Write();
+
 		// swallow-policy: justified: best-effort prune after write; failure is
 		// retried on the next collection
 		let _ = Collect(Manager, Some(&Key));

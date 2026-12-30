@@ -96,18 +96,17 @@ where
 
 		let (reply, _response) = oneshot::channel();
 
-		match tokio::runtime::Handle::try_current() {
-			Ok(runtime) => {
-				let actor = self.actor.clone();
+		if Hosted::Execution::Runtime::Available() {
+			let actor = self.actor.clone();
 
-				runtime.spawn(async move {
+			let _ = Hosted::Execution::Spawn::Owned(
+				Hosted::Execution::Lane::Enum::Background,
+				async move {
 					let _ = actor.send(Command::Shutdown { reply }).await;
-				});
-			},
-
-			Err(_) => {
-				let _ = self.actor.try_send(Command::Shutdown { reply });
-			},
+				},
+			);
+		} else {
+			let _ = self.actor.try_send(Command::Shutdown { reply });
 		}
 	}
 }

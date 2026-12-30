@@ -4,6 +4,8 @@
 //!
 //! - `File::Workspace_Root::Fn` MUST return the nearest ancestor whose
 //!   `Cargo.toml` declares `[workspace]`, including from a nested directory.
+//! - `File::Workspace_Root::Fn` MUST stream a large manifest line-by-line and
+//!   ignore a manifest containing invalid UTF-8 (falling back to the parent).
 
 /// `File::Workspace_Root::Fn` walks up to the `[workspace]` manifest.
 #[test]
@@ -19,5 +21,32 @@ fn Fn() {
 
 	assert_eq!(Hosted::File::Workspace_Root::Fn(&Nested), Some(Root.clone()));
 
-	let _ = std::fs::remove_dir_all(&Root);
+	let Padding = "x".repeat(200_000);
+
+	std::fs::write(
+		Root.join("Cargo.toml"),
+		format!("# {Padding}\n[workspace]\nmembers = []\n"),
+	)
+	.expect("write large workspace manifest");
+
+	assert_eq!(Hosted::File::Workspace_Root::Fn(&Nested), Some(Root.clone()));
+
+	let mut Invalid = b"[workspace]\n".to_vec();
+
+	Invalid.extend_from_slice(&[0xffu8; 4]);
+
+	std::fs::write(Nested.join("Cargo.toml"), Invalid)
+		.expect("write invalid nested manifest");
+
+	assert_eq!(Hosted::File::Workspace_Root::Fn(&Nested), Some(Root.clone()));
+
+	std::fs::write(
+		Nested.join("Cargo.toml"),
+		"[workspace.dependencies]\nfoo = \"1\"\n",
+	)
+	.expect("write dependency-only nested manifest");
+
+	assert_eq!(Hosted::File::Workspace_Root::Fn(&Nested), Some(Root.clone()));
+
+	TestSupport::Scratch::Clean::Fn(&Root);
 }

@@ -21,6 +21,9 @@
 //! - `Owned(Lane, Operation)` spawns on the current runtime without a lane
 //!   permit for owners that already bound their own work (per-sidecar queues);
 //!   it returns `None` outside a runtime and counts `Direct` when it spawns.
+//! - `Owned_On(Lane, &tokio::runtime::Handle, Operation)` is the
+//!   explicit-handle counterpart used by `Spawn::Tauri`: it spawns on the given
+//!   handle without a current runtime and counts `Direct` when it spawns.
 //! - A settle guard counts exactly one of `Completed`, `Panicked` or `Dropped`
 //!   when the task settles and decrements `Tracked` on every path.
 //! - `Submit_With(Lane, Backpressure, Operation)` applies the typed
@@ -34,7 +37,8 @@
 //!   spawns nothing.
 //! - `Submit`, `Try_Submit`, `Submit_Blocking` and `Detached` require a current
 //!   Tokio runtime (`tokio::spawn`'s own contract); only `Owned` reports `None`
-//!   outside one.
+//!   outside one, while `Owned_On` takes an explicit handle and needs no
+//!   current runtime.
 //! - `Try_Submit` panics outside a runtime after acquiring a permit; callers
 //!   that may run without a runtime use `Owned` or check `Runtime::Available`.
 //! - Dropping the returned `JoinHandle` detaches the task; it does not abort
@@ -265,6 +269,28 @@ impl Handle {
 		self.State.Lanes[Lane.Index()].Direct.fetch_add(1, Ordering::Relaxed);
 
 		Some(Runtime.spawn(super::InLane::Scope(Operation)))
+	}
+
+	/// Spawns on an explicit runtime handle without a lane permit.
+	///
+	/// Used by `Hosted::Execution::Spawn::Tauri` for work scheduled on the runtime
+	/// handle registered with Tauri's async runtime, which may be called outside a
+	/// current Tokio context.
+	pub fn Owned_On<F>(
+		&self,
+
+		Lane:Lane,
+
+		Runtime:&tokio::runtime::Handle,
+
+		Operation:F,
+	) -> JoinHandle<F::Output>
+	where
+		F: Future + Send + 'static,
+		F::Output: Send + 'static, {
+		self.State.Lanes[Lane.Index()].Direct.fetch_add(1, Ordering::Relaxed);
+
+		Runtime.spawn(super::InLane::Scope(Operation))
 	}
 
 	/// Applies `Backpressure` to one submission on `Lane`.

@@ -12,6 +12,8 @@
 //! - `Strip_Suffix(<Text>, <Suffix>)` MUST remove only a trailing suffix.
 //! - `Slug(<Text>, <Replaced>)` MUST replace each listed character with `_`.
 //! - `Module(<Text>)` MUST replace `\` with `/` and drop leading `./`.
+//! - `Normalize(<Text>)` MUST drop empty and `.` segments, pop on `..`
+//!   (leading `..` is a no-op), and join with `/`.
 //! - `Drive_End` and `Strip_Drive_Root` MUST recognise only `/X:` drive roots.
 //! - `Native` MUST follow the compile target's separator and `Ignore_Case` MUST
 //!   follow its case policy.
@@ -56,3 +58,6 @@ pub mod Ignore_Case_Follows_Compile_Target;
 
 #[path = "Path/Fold_Case_Follows_Compile_Target.rs"]
 pub mod Fold_Case_Follows_Compile_Target;
+
+#[path = "Path/Normalize_Collapses_Dot_Segments_And_Empty_Parts.rs"]
+pub mod Normalize_Collapses_Dot_Segments_And_Empty_Parts;

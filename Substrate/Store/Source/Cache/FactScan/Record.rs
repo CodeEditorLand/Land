@@ -83,21 +83,21 @@ pub fn Encode(Record:&Envelope) -> Result<Vec<u8>, String> {
 
 	Out.extend_from_slice(Magic);
 
-	Put_Text(&mut Out, &Record.Schema)?;
+	Put_Text(&mut Out, &Record.Schema, "cache record")?;
 
-	Put_Text(&mut Out, &Record.Key)?;
+	Put_Text(&mut Out, &Record.Key, "cache record")?;
 
-	Put_Text(&mut Out, &Record.Version)?;
+	Put_Text(&mut Out, &Record.Version, "cache record")?;
 
-	Put_Text(&mut Out, &Record.Relative)?;
+	Put_Text(&mut Out, &Record.Relative, "cache record")?;
 
-	Put_Text(&mut Out, &Record.Content_SHA256)?;
+	Put_Text(&mut Out, &Record.Content_SHA256, "cache record")?;
 
-	Put_Text(&mut Out, &Record.Kinds_SHA256)?;
+	Put_Text(&mut Out, &Record.Kinds_SHA256, "cache record")?;
 
-	Put_Text(&mut Out, &Record.Enums_SHA256)?;
+	Put_Text(&mut Out, &Record.Enums_SHA256, "cache record")?;
 
-	Put_Count(&mut Out, Record.Payload.len())?;
+	Put_Count(&mut Out, Record.Payload.len(), "cache record")?;
 
 	Out.extend_from_slice(&Record.Payload);
 
@@ -152,7 +152,7 @@ pub fn Record_Version<'a>(Bytes:&'a [u8], Key:&str) -> Option<&'a str> {
 /// Parse the shared `LFC1` prefix (magic, schema, stored key, version) and
 /// return the cursor positioned after the version plus the borrowed version.
 fn Header<'a>(Bytes:&'a [u8], Key:&str) -> Option<(Cursor<'a>, &'a str)> {
-	let mut Cursor = Cursor::New(Bytes);
+	let mut Cursor = Cursor::New(Bytes, "cache record");
 
 	if Cursor.Take(4).ok()? != Magic.as_slice() {
 		return None;
@@ -200,71 +200,4 @@ pub fn Record_Bytes(Value:&[u8]) -> Option<&[u8]> {
 	Unwrap(Value).map(|(_, Bytes)| Bytes)
 }
 
-fn Put_Count(Out:&mut Vec<u8>, Count:usize) -> Result<(), String> {
-	let Count = u32::try_from(Count)
-		.map_err(|_| String::from("cache record: length exceeds u32"))?;
-
-	Out.extend_from_slice(&Count.to_le_bytes());
-
-	Ok(())
-}
-
-fn Put_Text(Out:&mut Vec<u8>, Text:&str) -> Result<(), String> {
-	Put_Count(Out, Text.len())?;
-
-	Out.extend_from_slice(Text.as_bytes());
-
-	Ok(())
-}
-
-struct Cursor<'a> {
-	Bytes:&'a [u8],
-
-	Position:usize,
-}
-
-impl<'a> Cursor<'a> {
-	fn New(Bytes:&'a [u8]) -> Self { Cursor { Bytes, Position:0 } }
-
-	fn Remaining(&self) -> usize { self.Bytes.len() - self.Position }
-
-	fn Take(&mut self, Count:usize) -> Result<&'a [u8], ()> {
-		let End = self.Position.checked_add(Count).ok_or(())?;
-
-		if End > self.Bytes.len() {
-			return Err(());
-		}
-
-		let Slice = &self.Bytes[self.Position..End];
-
-		self.Position = End;
-
-		Ok(Slice)
-	}
-
-	fn U32(&mut self) -> Result<u32, ()> {
-		let Slice = self.Take(4)?;
-
-		Ok(u32::from_le_bytes([Slice[0], Slice[1], Slice[2], Slice[3]]))
-	}
-
-	fn Count(&mut self) -> Result<usize, ()> {
-		let Count = self.U32()? as usize;
-
-		if Count > self.Remaining() {
-			return Err(());
-		}
-
-		Ok(Count)
-	}
-
-	fn Slice(&mut self) -> Result<&'a [u8], ()> {
-		let Count = self.Count()?;
-
-		self.Take(Count)
-	}
-
-	fn Text(&mut self) -> Result<String, ()> {
-		String::from_utf8(self.Slice()?.to_vec()).map_err(|_| ())
-	}
-}
+use crate::Foundation::Codec::{Cursor, Put_Count, Put_Text};

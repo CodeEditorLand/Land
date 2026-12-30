@@ -107,9 +107,7 @@ impl Lock {
 
 impl Drop for Lock {
 	fn drop(&mut self) {
-		if std::fs::read_to_string(&self.At).ok().as_deref()
-			== Some(self.Token.as_str())
-		{
+		if crate::File::Same::Fn(&self.At, self.Token.as_bytes()) {
 			let _ = std::fs::remove_file(&self.At);
 		}
 	}

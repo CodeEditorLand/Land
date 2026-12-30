@@ -65,3 +65,6 @@ pub mod command_registry_keeps_case_colliding_constants_distinct;
 
 #[path = "Emit/table_template_emits_static_lifetimes.rs"]
 pub mod table_template_emits_static_lifetimes;
+
+#[path = "Emit/table_template_interns_repeated_string_columns.rs"]
+pub mod table_template_interns_repeated_string_columns;

@@ -11,12 +11,13 @@ pub(super) fn Fn(Store:&Path, Element:&str, Files:&[PathBuf]) {
 	for At in Files {
 		let Name = S!(At |> Name |> Or("Model"));
 
-		Parts.push(format!(
-			"{Name}={}",
-			Projective::File::Digest_Of::Fn(
-				&S!(std::fs::read_to_string(At) |> Default)
-			)
-		));
+		let Digest = match Hosted::Digest::Stream::Read_Text(At) {
+			Ok((Digest, _)) => Digest,
+
+			Err(_) => Projective::File::Digest_Of::Fn(""),
+		};
+
+		Parts.push(format!("{Name}={Digest}"));
 	}
 
 	// The receipt records the selection it was projected under: the same files

@@ -613,33 +613,7 @@ fn Push_Correlation_JSON(Out:&mut String, Key:&str, Value:&Option<String>) {
 }
 
 fn Quote(Value:&str) -> String {
-	let mut Out = String::with_capacity(Value.len() + 2);
-
-	Out.push('"');
-
-	for Character in Value.chars() {
-		match Character {
-			'"' => Out.push_str("\\\""),
-
-			'\\' => Out.push_str("\\\\"),
-
-			'\n' => Out.push_str("\\n"),
-
-			'\r' => Out.push_str("\\r"),
-
-			'\t' => Out.push_str("\\t"),
-
-			Control if (Control as u32) < 0x20 => {
-				Out.push_str(&format!("\\u{:04x}", Control as u32));
-			},
-
-			Other => Out.push(Other),
-		}
-	}
-
-	Out.push('"');
-
-	Out
+	serde_json::to_string(Value).unwrap_or_else(|_| String::from("\"\""))
 }
 
 #[cfg(test)]
@@ -750,11 +724,36 @@ mod Test {
 
 		assert!(
 			Rendered_Constants
-				.contains("export const DiagnosticEventSeverity = {")
+				.contains("const DiagnosticEventSeverityValues: readonly DiagnosticSeverity[] = [")
 		);
 
 		assert!(
 			Rendered_Constants
+				.contains("const DiagnosticDefaultTemplateValues: readonly string[] = [")
+		);
+
+		assert!(
+			Rendered_Constants
+				.contains("const DiagnosticEventCodes: readonly DiagnosticEventCode[] = Object.values(DiagnosticEvent);")
+		);
+
+		assert!(
+			Rendered_Constants
+				.contains("export const DiagnosticEventSeverity: Readonly<Record<DiagnosticEventCode, DiagnosticSeverity>> = Object.fromEntries(")
+		);
+
+		assert!(
+			Rendered_Constants
+				.contains("export const DiagnosticDefaultTemplate: Readonly<Record<DiagnosticEventCode, string>> = Object.fromEntries(")
+		);
+
+		assert!(
+			!Rendered_Constants
+				.contains("export const DiagnosticEventSeverity = {")
+		);
+
+		assert!(
+			!Rendered_Constants
 				.contains("export const DiagnosticDefaultTemplate = {")
 		);
 
@@ -796,8 +795,7 @@ mod Test {
 			)));
 
 			assert!(Rendered_Constants.contains(&format!(
-				"{:?}: {:?},",
-				Entry.Text,
+				"\t{:?},\n",
 				Entry.Severity.As_Str()
 			)));
 		}

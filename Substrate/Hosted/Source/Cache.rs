@@ -51,7 +51,11 @@
 //! - `Layout`: the one shared cache root and child scheme: typed `Kind`
 //!   families with their child `Directory`, fixed `Namespace`, `Limits_Prefix`
 //!   and `Override_Env`; `Directory(Root, Kind)` and `Resolve(Root, Kind)`
-//!   return the shared default and the override-resolved family directory.
+//!   return the shared default and the override-resolved family directory;
+//!   `Limits(Kind)`/`Knob(Kind, Suffix)` read family limits through the one
+//!   prefix owner and `All()` lists every family in stable order. Fact keeps
+//!   its own `LAND_FACT_CACHE_*` resolver and Registry its legacy
+//!   `LAND_REACTOR_REGISTRY_*` adapter as documented exceptions.
 //! - `Object`: the one content-addressed object store (`objects/` output bytes,
 //!   `trees/` directory manifests): verified `Store`/`Read`, healing corrupt
 //!   objects, and `Sweep`/`Sweep_Trees` removing unreferenced canonical files
@@ -69,7 +73,13 @@
 //!   directly below the root.
 //! - `Metrics::{Counters, Snapshot}`: the one process-local decision counter
 //!   set shared by cache consumers (`Hit`, `Miss`, `Repair`, `Skip`, `Write`,
-//!   `Pruned`, `Snapshot`/`Load`, tab-free `Line`).
+//!   `Observe_Corrupt`, `Observe_Corrupt_Removed`, `Observe_Expired`,
+//!   `Refused_Lease`, `Refused_Lock`, `Pruned`, compaction/GC/migration/shard
+//!   counters,
+//!   `Snapshot`/`Load`, tab-free `Line`); `Shared()`/`Shared_Arc()` expose the
+//!   one process-global instance that consumers, `Hosted::Stage::Cache` and
+//!   the Store compaction/fact-shard owners record into, while tests may use
+//!   a fresh `Counters` instance for isolation.
 //!
 //! ## Limits
 //!

@@ -48,7 +48,7 @@ fn Fn() {
 	);
 
 	assert_eq!(
-		Hosted::Workspace::Relative_Path(
+		Hosted::Path::Relative_Or::Fn(
 			&Root,
 			&Element.join("Water").join("Core")
 		),

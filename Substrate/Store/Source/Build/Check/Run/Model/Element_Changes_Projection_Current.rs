@@ -33,7 +33,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 			let File = At.join("Model").join("Changes.md");
 
-			let Ok(Text) = std::fs::read_to_string(&File) else {
+			let Ok(Text) = Hosted::Scan::File::Text(&File) else {
 				Out.push(One(
 					"Element_Changes_Projection_Current",
 					&format!("Element/{Name}/Model/Changes.md"),
@@ -68,7 +68,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 			let Store_Heading = "# Store - Changes";
 
-			let Ok(Text) = std::fs::read_to_string(&Store_File) else {
+			let Ok(Text) = Hosted::Scan::File::Text(&Store_File) else {
 				Out.push(One(
 					"Element_Changes_Projection_Current",
 					"Substrate/Store/Model/Changes.md",

@@ -28,6 +28,10 @@
 //!      `Object::Sweep_In`, and stale atomic-write temp files directly below
 //!      the root through `Object::Sweep_Temps`;
 //!   5. records the shared `Metadata` summary for the root (best effort).
+//! - Every pass records corrupt entries removed by collection in the shared
+//!   process-local `Hosted::Cache::Metrics::Shared()` (`Observe_Corrupt_Removed`)
+//!   and expired entries (`Observe_Expired`) so corruption and expiry removals
+//!   are observable across every cache family.
 //! - Leased entries and the `Keep` entry are never evicted by any step;
 //!   non-canonical files are never touched; collection is best effort and a
 //!   contended lock leaves the cache intact.
@@ -264,6 +268,14 @@ pub fn Run(Manager:&Manager, Options:Options<'_>) -> Report {
 			Objects_Removed,
 		},
 	);
+
+	if Snapshot.Corrupt_Removed > 0 {
+		crate::Cache::Metrics::Shared().Observe_Corrupt_Removed(Snapshot.Corrupt_Removed);
+	}
+
+	if Snapshot.Expired > 0 {
+		crate::Cache::Metrics::Shared().Observe_Expired(Snapshot.Expired);
+	}
 
 	Report {
 		Snapshot:Manager.Stats(),

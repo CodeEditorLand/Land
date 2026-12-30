@@ -3,7 +3,9 @@
 //! ## Contract
 //!
 //! - `Spawn { Program, Message }`: the child could not be started (missing
-//!   executable, refused permissions, invalid working directory).
+//!   executable, refused permissions, invalid working directory, invalid
+//!   sandbox configuration such as a macOS profile on another target, or a
+//!   failed sandbox `pre_exec` hook).
 //! - `Wait { Message }`: the operating system refused to report the child's
 //!   exit status.
 //! - `Runtime { Message }`: the blocking form could not create its private

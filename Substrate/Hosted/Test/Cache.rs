@@ -683,6 +683,8 @@ fn Lock_Contention_Refuses_Mutation_Without_Changes() {
 	)
 	.expect("hold lock");
 
+	let Shared_Before = Hosted::Cache::Metrics::Shared().Snapshot();
+
 	let After = Manager.Collect();
 
 	assert_eq!(After.Locked_Refused, 1);
@@ -696,6 +698,10 @@ fn Lock_Contention_Refuses_Mutation_Without_Changes() {
 	assert_eq!(After.Locked_Refused, 3);
 
 	assert_eq!(After.Entries, 1);
+
+	let Shared_After = Hosted::Cache::Metrics::Shared().Snapshot();
+
+	assert!(Shared_After.Locked_Refused >= Shared_Before.Locked_Refused + 3);
 
 	assert!(matches!(Manager.Read::<Sample>(&Key), Read::Hit(_)));
 
@@ -891,6 +897,151 @@ fn Layout_Names_Every_Shared_Family_Under_The_Shared_Root() {
 	assert_eq!(Hosted::Cache::Layout::Kind::Registry.Limits_Prefix(), None);
 
 	assert!(Hosted::Cache::Layout::All().len() >= 8);
+
+	Scratch::Clean::Fn(&Root);
+}
+
+#[test]
+fn Layout_Maps_Every_Family_And_Resolves_Through_Shared_Root() {
+	let Root = Root_Of("layout-map");
+
+	std::fs::create_dir_all(&Root).expect("scratch root");
+
+	let Shared = Hosted::Cache::Shared::Root(&Root);
+
+	let Expected = [
+		(
+			Hosted::Cache::Layout::Kind::Stage,
+			"stage-cache",
+			None,
+			Some("LAND_STAGE_CACHE"),
+			None,
+		),
+		(
+			Hosted::Cache::Layout::Kind::Emit,
+			"emit-cache",
+			Some("eliminate-emit"),
+			Some("LAND_REACTOR_EMIT_CACHE"),
+			Some("LAND_REACTOR_BUILD_CACHE"),
+		),
+		(
+			Hosted::Cache::Layout::Kind::Fact,
+			"fact-cache",
+			None,
+			None,
+			None,
+		),
+		(
+			Hosted::Cache::Layout::Kind::Rest_Build,
+			"rest-build-cache",
+			None,
+			Some("LAND_REACTOR_REST_CACHE"),
+			Some("LAND_REACTOR_REST_CACHE"),
+		),
+		(
+			Hosted::Cache::Layout::Kind::Rest_Test_Compile,
+			"rest-test-compile",
+			Some("rest-test-compile"),
+			Some("LAND_REACTOR_REST_CACHE"),
+			None,
+		),
+		(
+			Hosted::Cache::Layout::Kind::Frontend,
+			"frontend-cache",
+			Some("maintain-frontend"),
+			Some("LAND_REACTOR_FRONTEND_CACHE"),
+			Some("LAND_REACTOR_FRONTEND_CACHE"),
+		),
+		(
+			Hosted::Cache::Layout::Kind::Bundle,
+			"bundle-cache",
+			Some("maintain-bundle"),
+			Some("LAND_REACTOR_BUNDLE_CACHE"),
+			Some("LAND_REACTOR_BUNDLE_CACHE"),
+		),
+		(
+			Hosted::Cache::Layout::Kind::Registry,
+			"registry-cache",
+			Some("maintain-registry"),
+			None,
+			Some("LAND_REACTOR_REGISTRY_CACHE"),
+		),
+		(
+			Hosted::Cache::Layout::Kind::Scan,
+			"scan-cache",
+			Some("collector-scan"),
+			Some("LAND_SCAN_CACHE"),
+			None,
+		),
+		(
+			Hosted::Cache::Layout::Kind::Mountain_Script,
+			"land-build-reactor",
+			Some("mountain-script"),
+			Some("LAND_MOUNTAIN_SCRIPT_CACHE"),
+			None,
+		),
+	];
+
+	assert_eq!(Hosted::Cache::Layout::All().len(), Expected.len());
+
+	let mut Directories = bbtree::unsync::BBTreeSet::new();
+
+	let mut Namespaces = bbtree::unsync::BBTreeSet::new();
+
+	for (Kind, Directory, Namespace, Prefix, Override) in Expected {
+		assert!(Hosted::Cache::Layout::All().contains(&Kind));
+
+		assert_eq!(Kind.Directory(), Directory);
+
+		assert_eq!(Kind.Namespace(), Namespace);
+
+		assert_eq!(Kind.Limits_Prefix(), Prefix);
+
+		assert_eq!(Kind.Override_Env(), Override);
+
+		assert_eq!(
+			Hosted::Cache::Layout::Directory(&Root, Kind),
+			Shared.join(Directory)
+		);
+
+		assert!(Directories.insert(Directory));
+
+		if let Some(Namespace) = Namespace {
+			assert!(Namespaces.insert(Namespace));
+		}
+
+		if Override.is_none() {
+			assert_eq!(
+				Hosted::Cache::Layout::Resolve(&Root, Kind),
+				Hosted::Cache::Layout::Directory(&Root, Kind)
+			);
+		}
+
+		if let Some(Prefix) = Prefix {
+			assert_eq!(
+				Hosted::Cache::Layout::Limits(Kind),
+				Hosted::Cache::Limits::From_Env(Prefix)
+			);
+		} else {
+			assert_eq!(
+				Hosted::Cache::Layout::Limits(Kind),
+				Hosted::Cache::Limits::default()
+			);
+		}
+	}
+
+	assert_eq!(
+		Hosted::Cache::Layout::Knob(Hosted::Cache::Layout::Kind::Fact, "MAX_BYTES"),
+		None
+	);
+
+	assert_eq!(
+		Hosted::Cache::Layout::Knob(
+			Hosted::Cache::Layout::Kind::Registry,
+			"MAX_RECORDS"
+		),
+		None
+	);
 
 	Scratch::Clean::Fn(&Root);
 }
@@ -1415,6 +1566,14 @@ fn Metrics_Shared_Arc_And_Corrupt_Observation() {
 
 	Shared.Observe_Corrupt();
 
+	Shared.Observe_Corrupt_Removed(1);
+
+	Shared.Observe_Expired(1);
+
+	Shared.Refused_Lease();
+
+	Shared.Refused_Lock();
+
 	let After = Hosted::Cache::Metrics::Shared().Snapshot();
 
 	assert!(After.Hits >= Before.Hits + 1);
@@ -1426,6 +1585,41 @@ fn Metrics_Shared_Arc_And_Corrupt_Observation() {
 	assert!(After.Writes >= Before.Writes + 1);
 
 	assert!(After.Corrupt >= Before.Corrupt + 1);
+
+	assert!(After.Corrupt_Removed >= Before.Corrupt_Removed + 1);
+
+	assert!(After.Expired >= Before.Expired + 1);
+
+	assert!(After.Leased_Refused >= Before.Leased_Refused + 1);
+
+	assert!(After.Locked_Refused >= Before.Locked_Refused + 1);
+}
+
+#[test]
+fn Manager_Refusals_Reach_Shared_Metrics() {
+	let Root = Root_Of("manager-refusals");
+
+	let Manager = Manager::New(&Root, Policy::Persistent());
+
+	let Key = Key_Of("refusal-test", "leased", "producer", "source");
+
+	Manager
+		.Write(&Key, &Sample_Of("leased", 1))
+		.expect("write");
+
+	let Lease = Manager.Lease(&Key).expect("lease");
+
+	let Before = Hosted::Cache::Metrics::Shared().Snapshot();
+
+	assert!(matches!(Manager.Evict(&Key), Evict::Refused_Leased));
+
+	let After = Hosted::Cache::Metrics::Shared().Snapshot();
+
+	assert!(After.Leased_Refused >= Before.Leased_Refused + 1);
+
+	drop(Lease);
+
+	Scratch::Clean::Fn(&Root);
 }
 
 #[test]

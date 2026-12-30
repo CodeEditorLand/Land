@@ -65,18 +65,18 @@ pub fn Encode(Row:&Row::Type) -> Result<Vec<u8>, String> {
 
 	Out.push(Kind_Tag(Row.Kind));
 
-	Put_Text(&mut Out, &Row.Key)?;
+	Put_Text(&mut Out, &Row.Key, "derived row")?;
 
-	Put_Count(&mut Out, Row.Values.len())?;
+	Put_Count(&mut Out, Row.Values.len(), "derived row")?;
 
 	for Column in &Row.Values {
-		Put_Text(&mut Out, &Column.Name)?;
+		Put_Text(&mut Out, &Column.Name, "derived row")?;
 
 		match &Column.Value {
 			Value::Enum::Text(Text) => {
 				Out.push(1);
 
-				Put_Text(&mut Out, Text)?;
+				Put_Text(&mut Out, Text, "derived row")?;
 			},
 
 			Value::Enum::Flag(Flag) => {
@@ -94,25 +94,25 @@ pub fn Encode(Row:&Row::Type) -> Result<Vec<u8>, String> {
 			Value::Enum::TextList(Items) => {
 				Out.push(4);
 
-				Put_Count(&mut Out, Items.len())?;
+				Put_Count(&mut Out, Items.len(), "derived row")?;
 
 				for Item in Items {
-					Put_Text(&mut Out, Item)?;
+					Put_Text(&mut Out, Item, "derived row")?;
 				}
 			},
 		}
 	}
 
-	Put_Text(&mut Out, &Row.Provenance)?;
+	Put_Text(&mut Out, &Row.Provenance, "derived row")?;
 
-	Put_Text(&mut Out, &Row.Source_Digest)?;
+	Put_Text(&mut Out, &Row.Source_Digest, "derived row")?;
 
 	Ok(Out)
 }
 
 /// Decode one typed row from its versioned binary value.
 pub fn Decode(Bytes:&[u8]) -> Result<Row::Type, String> {
-	let mut Cursor = Cursor::New(Bytes);
+	let mut Cursor = Cursor::New(Bytes, "derived row");
 
 	if Cursor.Take(4)? != Magic.as_slice() {
 		return Err(String::from("derived row: bad magic, expected LDK1"));
@@ -284,7 +284,7 @@ impl<'a> View<'a> {
 
 /// Decode one typed row as a borrowed view over its encoded bytes.
 pub fn Decode_View(Bytes:&[u8]) -> Result<View<'_>, String> {
-	let mut Cursor = Cursor::New(Bytes);
+	let mut Cursor = Cursor::New(Bytes, "derived row");
 
 	if Cursor.Take(4)? != Magic.as_slice() {
 		return Err(String::from("derived row: bad magic, expected LDK1"));
@@ -436,99 +436,6 @@ fn Kind_From_Tag(Tag:u8) -> Result<Kind::Enum, String> {
 	}
 }
 
-fn Put_Count(Out:&mut Vec<u8>, Count:usize) -> Result<(), String> {
-	let Count = u32::try_from(Count)
-		.map_err(|_| String::from("derived row: count exceeds u32"))?;
-
-	Out.extend_from_slice(&Count.to_le_bytes());
-
-	Ok(())
-}
-
-fn Put_Text(Out:&mut Vec<u8>, Text:&str) -> Result<(), String> {
-	Put_Count(Out, Text.len())?;
-
-	Out.extend_from_slice(Text.as_bytes());
-
-	Ok(())
-}
-
-struct Cursor<'a> {
-	Bytes:&'a [u8],
-
-	Position:usize,
-}
-
-impl<'a> Cursor<'a> {
-	fn New(Bytes:&'a [u8]) -> Self { Cursor { Bytes, Position:0 } }
-
-	fn Remaining(&self) -> usize { self.Bytes.len() - self.Position }
-
-	fn Take(&mut self, Count:usize) -> Result<&'a [u8], String> {
-		let End = self
-			.Position
-			.checked_add(Count)
-			.ok_or_else(|| String::from("derived row: length overflow"))?;
-
-		if End > self.Bytes.len() {
-			return Err(String::from("derived row: truncated"));
-		}
-
-		let Slice = &self.Bytes[self.Position..End];
-
-		self.Position = End;
-
-		Ok(Slice)
-	}
-
-	fn Byte(&mut self) -> Result<u8, String> { Ok(self.Take(1)?[0]) }
-
-	fn U32(&mut self) -> Result<u32, String> {
-		let Slice = self.Take(4)?;
-
-		Ok(u32::from_le_bytes([Slice[0], Slice[1], Slice[2], Slice[3]]))
-	}
-
-	fn U64(&mut self) -> Result<u64, String> {
-		let Slice = self.Take(8)?;
-
-		let mut Bytes = [0u8; 8];
-
-		Bytes.copy_from_slice(Slice);
-
-		Ok(u64::from_le_bytes(Bytes))
-	}
-
-	fn Count(&mut self) -> Result<usize, String> {
-		let Count = self.U32()? as usize;
-
-		if Count > self.Remaining() {
-			return Err(String::from(
-				"derived row: count exceeds remaining bytes",
-			));
-		}
-
-		Ok(Count)
-	}
-
-	fn Text(&mut self) -> Result<String, String> {
-		let Count = self.Count()?;
-
-		let Slice = self.Take(Count)?;
-
-		std::str::from_utf8(Slice)
-			.map(str::to_owned)
-			.map_err(|_| String::from("derived row: invalid UTF-8"))
-	}
-
-	fn Borrowed_Text(&mut self) -> Result<&'a str, String> {
-		let Count = self.Count()?;
-
-		let Slice = self.Take(Count)?;
-
-		std::str::from_utf8(Slice)
-			.map_err(|_| String::from("derived row: invalid UTF-8"))
-	}
-}
-
 use super::{Column, Kind, Row, Value};
+
+use crate::Foundation::Codec::{Cursor, Put_Count, Put_Text};

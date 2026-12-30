@@ -101,7 +101,7 @@ The `otel_span!` and `otel_event!` bodies are behind
 not in `default`, so a plain release build compiles both macros to nothing.
 
 The `DevLog` feature is emitted only for the `debug` Cargo profile by
-`Element/Maintain/Configuration/Source/Build/Transaction/Mountain/Pipeline/Run.rs`;
+`Element/Mountain/Composition/Configuration/Source/Pipeline/Run.rs`;
 `Element/Mountain/Configuration/Source/IPC/DevLog/EmitOTLPSpan.rs` is compiled
 under `any(feature = "DevLog", feature = "Telemetry")`, so a release build has
 no IPC span module either.

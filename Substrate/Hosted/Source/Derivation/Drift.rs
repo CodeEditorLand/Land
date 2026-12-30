@@ -7,9 +7,9 @@
 //!   `Scopes`, declared input `DigestRow`s and/or redb `RowSet`s in a
 //!   `Declaration`; `Verify(&Declaration) -> Report` compares that declaration
 //!   with what is on disk and in the store without writing anything.
-//! - `Digest_Bytes`/`Digest_Text`/`Digest_Path`/`Digest_Row` delegate every
-//!   digest to `Hosted::Digest` (`Bytes`, `Tree::File`, `Tree::Directory`,
-//!   `Tree::Glob`); this module never implements a hash.
+//! - `Digest_Row` delegates every digest to `Hosted::Digest` (`Tree::File`,
+//!   `Tree::Directory`, `Tree::Glob`); byte/text digests use
+//!   `Hosted::Digest::Bytes` directly and this module never implements a hash.
 //! - `Kind` is the closed finding vocabulary: `StaleInput`, `MissingInput`,
 //!   `ExtraInput`, `StaleOutput`, `MissingOutput`, `ExtraOutput`, `StaleRows`,
 //!   `MissingRows`, `ExtraRows`, `FindingError`, `CertificateProblem`,
@@ -250,9 +250,6 @@ impl RowSet {
 		self
 	}
 
-	/// Digest one row value through `Hosted::Digest::Bytes`.
-	pub fn Digest_Of(Value:&str) -> String { Digest_Text(Value) }
-
 	/// Digest one row map as sorted `Key NUL value-digest LF` rows.
 	pub fn Digest(Rows:&BBTreeMap<String, String>) -> String {
 		let mut Stream = String::new();
@@ -262,12 +259,12 @@ impl RowSet {
 
 			Stream.push('\0');
 
-			Stream.push_str(&Digest_Text(Value));
+			Stream.push_str(&crate::Digest::Bytes::Fn(Value.as_bytes()));
 
 			Stream.push('\n');
 		}
 
-		Digest_Text(&Stream)
+		crate::Digest::Bytes::Fn(Stream.as_bytes())
 	}
 
 	/// Digest of the expected fresh rows.
@@ -421,21 +418,6 @@ impl Report {
 	}
 }
 
-/// Lowercase SHA-256 of raw bytes through `Hosted::Digest::Bytes`.
-pub fn Digest_Bytes(Bytes:&[u8]) -> String { crate::Digest::Bytes::Fn(Bytes) }
-
-/// Lowercase SHA-256 of UTF-8 text through `Hosted::Digest::Bytes`.
-pub fn Digest_Text(Text:&str) -> String { Digest_Bytes(Text.as_bytes()) }
-
-/// SHA-256 and byte length of one file through `Hosted::Digest::Tree::File`.
-///
-/// # Errors
-///
-/// Returns the `Hosted::Digest::Tree` message when the file cannot be read.
-pub fn Digest_Path(Path:&Path) -> Result<(String, u64), String> {
-	crate::Digest::Tree::File(Path)
-}
-
 /// Recompute one declared digest row below `Root` through `Hosted::Digest`.
 /// Returns `Ok(None)` when the row's path is missing, `Ok(Some((SHA, Bytes)))`
 /// when it is present, and `Err(message)` when it is unreadable.
@@ -454,7 +436,7 @@ pub fn Digest_Row(
 		"Missing" => Ok(None),
 
 		"File" | "Section" => {
-			let At = Root.join(Row_Path(Row));
+			let At = Root.join(crate::Certificate::Row_Path(Row));
 
 			if !At.exists() {
 				return Ok(None);
@@ -485,70 +467,6 @@ pub fn Digest_Row(
 	}
 }
 
-fn Row_Path(Row:&DigestRow) -> &str {
-	if Row.Kind == "Section" {
-		Row.Path
-			.split_once('#')
-			.map(|(Path, _)| Path)
-			.unwrap_or(Row.Path.as_str())
-	} else {
-		Row.Path.as_str()
-	}
-}
-
-fn Normalize(Text:&str) -> String { Text.replace('\\', "/") }
-
-fn Relative_Path(Root:&Path, Path:&Path) -> Option<String> {
-	let Relative = Path.strip_prefix(Root).ok()?;
-
-	let Parts:Vec<String> = Relative
-		.components()
-		.map(|Each| Each.as_os_str().to_string_lossy().into_owned())
-		.collect();
-
-	Some(Parts.join("/"))
-}
-
-fn Display_Path(Root:&Path, Path:&Path) -> String {
-	match Relative_Path(Root, Path) {
-		Some(Relative) => Relative,
-
-		None => Normalize(&Path.display().to_string()),
-	}
-}
-
-fn Collect_Files(At:&Path, Out:&mut Vec<PathBuf>) {
-	let Entries = match std::fs::read_dir(At) {
-		Ok(Entries) => Entries,
-
-		Err(_) => return,
-	};
-
-	let mut Paths:Vec<PathBuf> = Entries
-		.filter_map(|Each| Each.ok().map(|Entry| Entry.path()))
-		.collect();
-
-	Paths.sort();
-
-	for Path in Paths {
-		let Meta = match std::fs::symlink_metadata(&Path) {
-			Ok(Meta) => Meta,
-
-			Err(_) => continue,
-		};
-
-		if Meta.file_type().is_symlink() {
-			continue;
-		}
-
-		if Meta.is_dir() {
-			Collect_Files(&Path, Out);
-		} else if Meta.is_file() {
-			Out.push(Path);
-		}
-	}
-}
-
 fn Scope_Files(Root:&Path, Scope:&str) -> Vec<String> {
 	let Has_Glob =
 		Scope.contains('*') || Scope.contains('?') || Scope.contains('[');
@@ -560,12 +478,10 @@ fn Scope_Files(Root:&Path, Scope:&str) -> Vec<String> {
 			return Vec::new();
 		}
 
-		let mut Files:Vec<PathBuf> = Vec::new();
-
-		Collect_Files(&Base, &mut Files);
+		let Files = crate::Walk::FilesAny::Fn(&Base, &[]);
 
 		let mut Out:Vec<String> =
-			Files.iter().filter_map(|Path| Relative_Path(Root, Path)).collect();
+			Files.iter().filter_map(|Path| crate::Path::Relative::Fn(Root, Path)).collect();
 
 		Out.sort();
 
@@ -598,13 +514,11 @@ fn Scope_Files(Root:&Path, Scope:&str) -> Vec<String> {
 		return Vec::new();
 	}
 
-	let mut Files:Vec<PathBuf> = Vec::new();
-
-	Collect_Files(&Base, &mut Files);
+	let Files = crate::Walk::FilesAny::Fn(&Base, &[]);
 
 	let mut Out:Vec<String> = Files
 		.iter()
-		.filter_map(|Path| Relative_Path(Root, Path))
+		.filter_map(|Path| crate::Path::Relative::Fn(Root, Path))
 		.filter(|Relative| Matcher.is_match(Relative.as_str()))
 		.collect();
 
@@ -615,7 +529,7 @@ fn Scope_Files(Root:&Path, Scope:&str) -> Vec<String> {
 
 /// Compare one fresh rendered artifact with the bytes on disk.
 fn Compare_One(Each:&Artifact) -> ArtifactState {
-	let Fresh_Digest = Digest_Text(&Each.Text);
+	let Fresh_Digest = crate::Digest::Bytes::Fn(Each.Text.as_bytes());
 
 	match crate::Digest::Stream::Read(&Each.Path) {
 		Ok((Committed_Digest, Committed_Bytes)) => {
@@ -736,7 +650,7 @@ pub fn Verify_Outputs(
 	let mut Declared:BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in Outputs {
-		Declared.insert(Normalize(&Display_Path(Root, &Each.Path)));
+		Declared.insert(crate::Path::Relative_Or::Fn(Root, &Each.Path));
 	}
 
 	let Label = match Label.is_empty() {
@@ -746,7 +660,7 @@ pub fn Verify_Outputs(
 	};
 
 	for Each in Compare_Outputs(Outputs) {
-		let Display = Display_Path(Root, &Each.Path);
+		let Display = crate::Path::Relative_Or::Fn(Root, &Each.Path);
 
 		match &Each.State {
 			State::Fresh => {},
@@ -792,7 +706,7 @@ pub fn Verify_Outputs(
 
 	for Files in Scope_Files_By_Scope {
 		for Relative in Files {
-			if !Declared.contains(&Normalize(&Relative)) {
+			if !Declared.contains(&Relative) {
 				Findings.push(Finding::New(
 					Kind::ExtraOutput,
 					Relative.clone(),
@@ -852,7 +766,7 @@ where
 			"Symbolic" => {},
 
 			"Missing" => {
-				let At = Root.join(Row_Path(Row));
+				let At = Root.join(crate::Certificate::Row_Path(Row));
 
 				if At.exists() {
 					Local.push(Finding::New(
@@ -960,7 +874,7 @@ fn Verify_Row_Set(Set:&RowSet, Regen:&str) -> Vec<Finding> {
 	let mut Findings:Vec<Finding> = Vec::new();
 
 	for (Key, Expected) in &Set.Expected {
-		let Expected_Digest = Digest_Text(Expected);
+		let Expected_Digest = crate::Digest::Bytes::Fn(Expected.as_bytes());
 
 		let Subject = format!("{}#{}", Set.Table, Key);
 
@@ -979,7 +893,7 @@ fn Verify_Row_Set(Set:&RowSet, Regen:&str) -> Vec<Finding> {
 			},
 
 			Some(Actual) => {
-				let Actual_Digest = Digest_Text(Actual);
+				let Actual_Digest = crate::Digest::Bytes::Fn(Actual.as_bytes());
 
 				if Actual_Digest != Expected_Digest {
 					Findings.push(Finding::New(
@@ -1235,7 +1149,7 @@ where
 
 	let Fresh_Text = crate::Provenance::Emit::JSON(Fresh).ok()?;
 
-	let Fresh_Digest = Digest_Text(&Fresh_Text);
+	let Fresh_Digest = crate::Digest::Bytes::Fn(Fresh_Text.as_bytes());
 
 	let Inputs =
 		crate::Certificate::Current_Section_Root(Root, &Committed.Inputs, Resolve);
@@ -1484,16 +1398,6 @@ mod Test {
 	}
 
 	#[test]
-	fn Digest_Delegates_To_Hosted_Digest() {
-		assert_eq!(Digest_Text("abc"), crate::Digest::Bytes::Fn(b"abc"));
-
-		assert_eq!(
-			Digest_Bytes(b"abc"),
-			"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
-		);
-	}
-
-	#[test]
 	fn Verify_Reports_Fresh_Stale_Missing_And_Extra_Outputs() {
 		let Root = Scratch("outputs");
 
@@ -1624,7 +1528,7 @@ mod Test {
 
 			Kind:String::from("File"),
 
-			SHA256:Digest_Text("x"),
+			SHA256:crate::Digest::Bytes::Fn(b"x"),
 
 			Bytes:1,
 
@@ -1720,7 +1624,7 @@ mod Test {
 
 		let Resolved_Bytes = b"resolved-section-bytes";
 
-		let SHA = Digest_Bytes(Resolved_Bytes);
+		let SHA = crate::Digest::Bytes::Fn(Resolved_Bytes);
 
 		let Row = DigestRow {
 			Path:Section.clone(),
@@ -1783,7 +1687,7 @@ mod Test {
 		assert!(Resolved.Is_Fresh(), "{:?}", Resolved.Findings);
 
 		let Wrong = Verify_With(&Declaration, |_, _| {
-			Some(Ok((Digest_Text("wrong"), 5)))
+			Some(Ok((crate::Digest::Bytes::Fn(b"wrong"), 5)))
 		});
 
 		assert!(

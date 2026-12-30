@@ -4,10 +4,13 @@
 //!
 //! - `Specification::Struct`: the program, arguments, working directory,
 //!   environment, stdin/stdout/stderr modes, optional total `Timeout`, bounded
-//!   per-stream `OutputLimit`, `KillGrace` and `HideConsole`. `New(Program)`
-//!   starts from safe defaults: null stdin, captured stdout/stderr, no
-//!   deadline, a 1 MiB capture limit, a 250 ms kill grace and a hidden console
-//!   on Windows.
+//!   per-stream `OutputLimit`, `KillGrace`, `HideConsole` and the sandbox
+//!   policy fields `Process_Group`, `Memory_Limit_Bytes`,
+//!   `Parent_Death_Signal` and `Sandbox_Profile`. `New(Program)` starts from
+//!   safe defaults: null stdin, captured stdout/stderr, no deadline, a 1 MiB
+//!   capture limit, a 250 ms kill grace, a hidden console on Windows, its own
+//!   Unix process group and no memory limit, parent-death signal or macOS
+//!   sandbox profile.
 //! - `Cancellation`: the one `Hosted::Time::Scope` cancellation/disposal tree
 //!   (re-exported, not a second token). `Cancel()` is idempotent and reports
 //!   whether this call requested cancellation; `Is_Cancelled()` reads the flag;
@@ -47,7 +50,9 @@
 //!   stream to the null device.
 //! - `Spawn::Live(&Specification, Policy, Option<&Cancellation>) ->
 //!   Result<Child, Error>`: synchronously spawns one live child through the
-//!   same command builder as `Run`, attaches an owned or detached
+//!   same fallible command builder as `Run` (applying `Process_Group`,
+//!   `Memory_Limit_Bytes`, `Parent_Death_Signal` and the macOS
+//!   `Sandbox_Profile` wrapper), attaches an owned or detached
 //!   `Platform::Process::Lease` in the named `Registry` (owned leases are
 //!   killed with the tree on drop, cancellation, timeout or host exit; detached
 //!   leases are never signalled), arms an optional timeout/cancellation watcher
@@ -55,7 +60,8 @@
 //! - `Spawn::Detached(&Specification) -> Result<(), Error>`: spawn-and-forget
 //!   form with synchronous spawn-error reporting; the child outlives the
 //!   caller.
-//! - `Child`: live child handle exposing `PID`, `Ownership`,
+//! - `Child`: live child handle exposing `PID`, `Ownership` (and on Windows
+//!   `Raw_Handle` for post-spawn Job Object attachment),
 //!   `Take_Stdin`/`Take_Stdout`/`Take_Stderr` and their `_Async` Tokio pipe
 //!   forms, `Try_Wait`, `Wait` (async, draining untaken piped output with the
 //!   same bounded `Capture`/`Discard`/`Stream` rules as `Run`), `Wait_Blocking`
@@ -83,6 +89,11 @@
 //!   an owned writer task and then closed, or `Stdin::Piped` (piped and held
 //!   open without writing until the run ends) for `Run::Await`. Interactive
 //!   duplex conversations use `Spawn::Live` and the `Child` pipe handles.
+//! - Unix sandbox policy is applied in the child before `exec`: `Process_Group`
+//!   calls `process_group(0)`, `Memory_Limit_Bytes` sets `RLIMIT_AS`, and
+//!   `Parent_Death_Signal` sets `PR_SET_PDEATHSIG(SIGKILL)` on Linux/Android;
+//!   `Sandbox_Profile` wraps the program in `/usr/bin/sandbox-exec -p
+//!   <profile> <program>` on macOS and is a configuration error elsewhere.
 //! - On Windows `Run::Await` attaches the child to a kill-on-close job lease
 //!   from `Hosted::Platform::Process`; closing the lease at the end of the run
 //!   terminates descendants that outlived a natural exit, and cancellation,

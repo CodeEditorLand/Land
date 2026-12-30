@@ -596,3 +596,55 @@ pub fn Check_Manifest(
 		Files,
 	}
 }
+
+#[cfg(test)]
+mod Tests {
+	use super::Manifest;
+
+	#[test]
+	fn add_table_file_and_input_file_stream_large_files_equivalently() {
+		let Root = std::env::temp_dir().join(format!(
+			"land-hosted-fact-snapshot-{}",
+			std::process::id()
+		));
+
+		let _ = std::fs::remove_dir_all(&Root);
+
+		std::fs::create_dir_all(&Root).expect("temp root");
+
+		let File = Root.join("large.json");
+
+		let Bytes:Vec<u8> = (0..200_000usize)
+			.map(|Index| ((Index * 19) % 251) as u8)
+			.collect();
+
+		std::fs::write(&File, &Bytes).expect("large write");
+
+		let mut Streamed = Manifest::New("Rest Fact", "1");
+
+		Streamed
+			.Add_Table_File("large.json", 3, &File)
+			.expect("streamed table");
+
+		Streamed
+			.Add_Input_File("large.json", &File)
+			.expect("streamed input");
+
+		let mut In_Memory = Manifest::New("Rest Fact", "1");
+
+		In_Memory.Add_Table("large.json", 3, &Bytes);
+
+		In_Memory.Add_Input("large.json", &Bytes);
+
+		assert_eq!(Streamed.Tables, In_Memory.Tables);
+
+		assert_eq!(Streamed.Inputs, In_Memory.Inputs);
+
+		assert_eq!(
+			Streamed.Tables["large.json"].SHA256,
+			crate::Digest::Bytes::Fn(&Bytes)
+		);
+
+		let _ = std::fs::remove_dir_all(&Root);
+	}
+}

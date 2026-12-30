@@ -26,6 +26,10 @@
 //!   regardless of how the bytes are split across `Update` calls; its `Writer`
 //!   adapter MUST hash every written chunk and its `Reader` adapter MUST hash
 //!   every read chunk into the same digest with the byte count.
+//! - `Digest::Stream::Read_Text` MUST stream valid UTF-8 text to the same
+//!   digest and byte length as `Digest::Bytes` over its bytes, accept
+//!   multibyte characters split across chunk boundaries, and refuse invalid
+//!   UTF-8 with `InvalidData`.
 //! - `Digest::Is_Canonical` MUST accept only lowercase 64-digit hex while
 //!   `Digest::Is_Valid` MUST accept either case and reject wrong shapes.
 //! - `Poison::Recover::Fn` MUST return the guard carried by a `PoisonError`
@@ -44,7 +48,8 @@
 //!
 //! ## Limits
 //!
-//! - Pure, in-memory cases only: no filesystem, clock or network.
+//! - Pure, in-memory cases except the streaming digest file tests, which use
+//!   temporary files; no clock or network.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
@@ -670,6 +675,62 @@ fn Digest_Stream_Equals_Bytes_For_Every_Chunking() {
 	assert_eq!(Rest, b"c");
 
 	assert_eq!(Reader.Finish(), (Digest::Bytes::Fn(b"abc"), 3));
+}
+
+#[test]
+fn Digest_Stream_Read_Text_Streams_Valid_Utf8_And_Refuses_Invalid() {
+	let Root = TestSupport::Scratch::Dir::Fn("land-hosted-stream-text", "root");
+
+	let Text = "éü😀abc\n".repeat(30_000);
+
+	let At = Root.join("large.txt");
+
+	std::fs::write(&At, &Text).expect("write text");
+
+	let (Digest_Text, Bytes) =
+		Digest::Stream::Read_Text(&At).expect("stream text");
+
+	assert_eq!(Digest_Text, Digest::Bytes::Fn(Text.as_bytes()));
+
+	assert_eq!(Bytes, Text.len() as u64);
+
+	let Split = Root.join("split.txt");
+
+	let mut Split_Bytes = vec![b'a'; 65_535];
+
+	Split_Bytes.extend_from_slice("é".as_bytes());
+
+	Split_Bytes.extend_from_slice(&vec![b'b'; 70_000]);
+
+	std::fs::write(&Split, &Split_Bytes).expect("write split");
+
+	let (Split_Digest, Split_Bytes_Count) =
+		Digest::Stream::Read_Text(&Split).expect("split multibyte text");
+
+	assert_eq!(Split_Digest, Digest::Bytes::Fn(&Split_Bytes));
+
+	assert_eq!(Split_Bytes_Count, Split_Bytes.len() as u64);
+
+	let Invalid = Root.join("invalid.txt");
+
+	let mut Bad = vec![b'a'; 190_000];
+
+	Bad.push(0xff);
+
+	Bad.extend_from_slice(b"tail");
+
+	std::fs::write(&Invalid, &Bad).expect("write invalid");
+
+	let Error = Digest::Stream::Read_Text(&Invalid)
+		.expect_err("invalid UTF-8 refused");
+
+	assert_eq!(Error.kind(), std::io::ErrorKind::InvalidData);
+
+	assert!(Error.to_string().contains("valid UTF-8"));
+
+	assert!(Digest::Stream::Read_Text(&Root.join("missing.txt")).is_err());
+
+	TestSupport::Scratch::Clean::Fn(&Root);
 }
 
 #[test]

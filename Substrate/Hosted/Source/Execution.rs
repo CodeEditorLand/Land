@@ -21,12 +21,13 @@
 //!   estimates, plus explicit overrides clamped to CPU parallelism; no pool
 //!   oversubscribes CPU or memory by default.
 //! - `Spawn::Async`, `Spawn::Try_Async`, `Spawn::Blocking`,
-//!   `Spawn::Try_Blocking`, `Spawn::Scoped`, `Spawn::Detached`, `Spawn::Owned`,
-//!   `Spawn::Cancellable`, `Spawn::Timed` and `Spawn::Submit` are the only
-//!   first-party spawn entry points; raw `tokio::spawn`,
-//!   `tokio::task::spawn_blocking`, Tokio runtime builders and Rayon pool
-//!   builders belong here. The `Execution_Spawn` ratchet enforces this for
-//!   every file outside `Substrate/Hosted/Source/Execution*`.
+//!   `Spawn::Try_Blocking`, `Spawn::Scoped`, `Spawn::Thread`,
+//!   `Spawn::Detached`, `Spawn::Owned`, `Spawn::Tauri`,
+//!   `Spawn::Tauri_Blocking`, `Spawn::Cancellable`, `Spawn::Timed` and
+//!   `Spawn::Submit` are the only first-party spawn entry points; raw
+//!   `tokio::spawn`, `tokio::task::spawn_blocking`, Tokio runtime builders
+//!   and Rayon pool builders belong here. The `Execution_Spawn` ratchet
+//!   enforces this for every file outside `Substrate/Hosted/Source/Execution*`.
 //! - Cancellation is cooperative through the one `Hosted::Time::Scope` tree
 //!   (aliased `Cancellation`), so spawn policies inherit typed reasons,
 //!   parent/child propagation and monotonic deadlines; backpressure is explicit
@@ -38,7 +39,10 @@
 //!   its `AttemptPolicy` hook for it instead of keeping a second policy or
 //!   re-export facade.
 //! - `Tauri_Handle` / `Tauri_Handle_Of` name the only Tokio handle Mountain
-//!   passes to `tauri::async_runtime::set` before Tauri's first async use.
+//!   passes to `tauri::async_runtime::set` before Tauri's first async use;
+//!   `Tauri_Handle_Of` records that handle once so `Spawn::Tauri` and
+//!   `Spawn::Tauri_Blocking` schedule on the same runtime without a current
+//!   runtime context.
 //!
 //! ## Limits
 //!
@@ -49,6 +53,9 @@
 //! - A dropped `JoinHandle` detaches an admitted task; it does not abort it.
 //! - `Hosted` cannot depend on Tauri; Mountain performs the `set` call with the
 //!   handle this owner returns.
+//! - `Tauri_Handle_Of` records the first handle only; Mountain registers its
+//!   process-lifetime runtime so `Spawn::Tauri`/`Spawn::Tauri_Blocking` remain
+//!   valid for every caller.
 //!
 //! Schema index: this file declares its children and owns no definition of its
 //! own.

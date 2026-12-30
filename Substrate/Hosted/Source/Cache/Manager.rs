@@ -42,6 +42,12 @@
 //!   referenced by their typed payloads.
 //! - `Clear() -> Stats::Snapshot`: under the cache lock removes every unleased
 //!   entry (`Cleared`), corrupt entries (`Corrupt_Removed`) and stale temps.
+//! - Lease and lock refusals also increment the shared process-local
+//!   `Hosted::Cache::Metrics::Shared()` counters (`Refused_Lease`,
+//!   `Refused_Lock`), and collection passes record expired/corrupt removals
+//!   through `Hosted::Cache::Collect::Run` (`Observe_Expired`,
+//!   `Observe_Corrupt_Removed`) so `Performance::Metrics` sees aggregate cache
+//!   behavior without a second cache or policy.
 //! - `Close_Session() -> Stats::Snapshot`: removes the owning session marker
 //!   then runs `Collect`; entries still leased are refused until the lease
 //!   drops or expires.
@@ -400,7 +406,7 @@ impl Manager {
 	pub fn Entries(&self) -> Vec<Envelope> {
 		let mut Files = Vec::new();
 
-		Walk_Files(&self.Inner.Root.join("entries"), &mut Files);
+		Files.extend(crate::Walk::FilesAny::Fn(&self.Inner.Root.join("entries"), &[]));
 
 		let mut Out = Vec::new();
 
@@ -488,6 +494,8 @@ impl Manager {
 		let Some(_Guard) = self.Lock() else {
 			self.Inner.Counters.Locked_Refused.fetch_add(1, Ordering::Relaxed);
 
+			crate::Cache::Metrics::Shared().Refused_Lock();
+
 			return Evict::Refused_Locked;
 		};
 
@@ -495,6 +503,8 @@ impl Manager {
 
 		if Lease::Active(&self.Inner.Root, &Slot, self.Inner.Policy.Lease_Ttl) {
 			self.Inner.Counters.Leased_Refused.fetch_add(1, Ordering::Relaxed);
+
+			crate::Cache::Metrics::Shared().Refused_Lease();
 
 			return Evict::Refused_Leased;
 		}
@@ -564,7 +574,7 @@ impl Manager {
 
 		let mut Files = Vec::new();
 
-		Walk_Files(&self.Inner.Root.join("entries"), &mut Files);
+		Files.extend(crate::Walk::FilesAny::Fn(&self.Inner.Root.join("entries"), &[]));
 
 		for Path in Files {
 			if Path.extension().and_then(|Value| Value.to_str())
@@ -612,12 +622,14 @@ impl Manager {
 		let Some(_Guard) = self.Lock() else {
 			self.Inner.Counters.Locked_Refused.fetch_add(1, Ordering::Relaxed);
 
+			crate::Cache::Metrics::Shared().Refused_Lock();
+
 			return;
 		};
 
 		let mut Files = Vec::new();
 
-		Walk_Files(&self.Inner.Root.join("entries"), &mut Files);
+		Files.extend(crate::Walk::FilesAny::Fn(&self.Inner.Root.join("entries"), &[]));
 
 		let mut Kept:Vec<Candidate> = Vec::new();
 
@@ -690,6 +702,8 @@ impl Manager {
 						.Counters
 						.Leased_Refused
 						.fetch_add(1, Ordering::Relaxed);
+
+					crate::Cache::Metrics::Shared().Refused_Lease();
 				} else {
 					if std::fs::remove_file(&Path).is_ok() {
 						self.Inner
@@ -755,6 +769,8 @@ impl Manager {
 						.Counters
 						.Leased_Refused
 						.fetch_add(1, Ordering::Relaxed);
+
+					crate::Cache::Metrics::Shared().Refused_Lease();
 				}
 
 				continue;
@@ -786,12 +802,14 @@ impl Manager {
 		let Some(_Guard) = self.Lock() else {
 			self.Inner.Counters.Locked_Refused.fetch_add(1, Ordering::Relaxed);
 
+			crate::Cache::Metrics::Shared().Refused_Lock();
+
 			return;
 		};
 
 		let mut Files = Vec::new();
 
-		Walk_Files(&self.Inner.Root.join("entries"), &mut Files);
+		Files.extend(crate::Walk::FilesAny::Fn(&self.Inner.Root.join("entries"), &[]));
 
 		for Path in Files {
 			let Some(Name) = Path.file_name().and_then(|Value| Value.to_str())
@@ -842,6 +860,8 @@ impl Manager {
 					.Leased_Refused
 					.fetch_add(1, Ordering::Relaxed);
 
+				crate::Cache::Metrics::Shared().Refused_Lease();
+
 				continue;
 			}
 
@@ -884,25 +904,6 @@ impl Manager {
 
 /// Current time in milliseconds since the UNIX epoch.
 fn Now_Millis() -> u64 { crate::Time::Now_Millis::Fn() }
-
-/// Collect every regular file below `Directory` into `Out`.
-fn Walk_Files(Directory:&Path, Out:&mut Vec<PathBuf>) {
-	let Ok(Entries) = std::fs::read_dir(Directory) else {
-		return;
-	};
-
-	for Each in Entries.flatten() {
-		let Path = Each.path();
-
-		match Each.file_type() {
-			Ok(Kind) if Kind.is_dir() => Walk_Files(&Path, Out),
-
-			Ok(Kind) if Kind.is_file() => Out.push(Path),
-
-			_ => {},
-		}
-	}
-}
 
 /// Collect `Directory` and every subdirectory below it into `Out`.
 fn Walk_Directories(Directory:&Path, Out:&mut Vec<PathBuf>) {

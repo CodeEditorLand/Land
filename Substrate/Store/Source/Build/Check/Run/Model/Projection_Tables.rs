@@ -60,7 +60,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			.map(|File:&std::path::PathBuf| -> Vec<Diagnostic> {
 				let mut Found:Vec<Diagnostic> = Vec::new();
 
-				let Ok(Text) = std::fs::read_to_string(File) else {
+				let Ok(Text) = Hosted::Scan::File::Text(File) else {
 					return Found;
 				};
 

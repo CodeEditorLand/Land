@@ -22,8 +22,8 @@
 //!   digests, cache outcome, why-rebuilt reason, changed and success flags.
 //!   `Detail` carries the caller-supplied outcome fields and `Record::From`
 //!   joins it with `Measured`.
-//! - `Digest_Rows`, `Digest_Text`, `Digest_Parts`, `Digest_Bytes`: SHA-256 over
-//!   canonical stage input/output material through `Hosted::Digest::Bytes`.
+//! - `Digest_Rows`, `Digest_Text`, `Digest_Parts`: SHA-256 over canonical
+//!   stage input/output material through `Hosted::Digest::Bytes`.
 //!   `Digest_Rows` hashes `Hosted::Certificate::DigestRow` rows in sorted order
 //!   so row input order never changes the digest.
 //! - `Emit(Record) -> Record`: stores the record in a bounded process-local
@@ -606,9 +606,6 @@ fn Process_Usage() -> (Option<u64>, Option<u64>) {
 
 #[cfg(target_family = "wasm")]
 fn Process_Usage() -> (Option<u64>, Option<u64>) { (None, None) }
-
-/// SHA-256 of raw bytes through the shared digest owner.
-pub fn Digest_Bytes(Bytes:&[u8]) -> String { crate::Digest::Bytes::Fn(Bytes) }
 
 /// SHA-256 of UTF-8 text through the shared digest owner.
 pub fn Digest_Text(Text:&str) -> String {

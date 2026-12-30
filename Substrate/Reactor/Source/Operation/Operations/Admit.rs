@@ -69,15 +69,19 @@ where
 
 	let handle = OperationHandle::new(key, receiver, cancel.clone());
 
-	tokio::spawn(Run_Impl::run(
-		inner.clone(),
-		key,
-		permit,
-		cancel,
-		factory,
-		policy,
-		timeout,
-	));
+	let _ = Hosted::Execution::Spawn::Owned(
+		Hosted::Execution::Lane::Enum::Normal,
+		Run_Impl::run(
+			inner.clone(),
+			key,
+			permit,
+			cancel,
+			factory,
+			policy,
+			timeout,
+		),
+	)
+	.expect("Reactor operation admission requires a Tokio runtime");
 
 	handle
 }

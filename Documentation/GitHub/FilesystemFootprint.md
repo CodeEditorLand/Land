@@ -206,7 +206,7 @@ Source of truth:
 - [`Element/Mountain/tauri.conf.json`](https://github.com/CodeEditorLand/Mountain/tree/Current/tauri.conf.json).
 - [`Element/Maintain/Configuration/Source/Build/Transaction/Process.rs`](https://github.com/CodeEditorLand/Maintain/tree/Current/Configuration/Source/Build/Transaction/Process.rs)
   composes the identifier from the flavour arguments.
-- [`Element/Maintain/Configuration/Source/Build/Contract/Fallback/Prefix.rs`](https://github.com/CodeEditorLand/Maintain/tree/Current/Configuration/Source/Build/Contract/Fallback/Prefix.rs)
+- [`Element/Maintain/BuildFallback/Source/Prefix.rs`](https://github.com/CodeEditorLand/Maintain/tree/Current/BuildFallback/Source/Prefix.rs)
   holds the fallback prefix `land.editor.binary`.
 
 The current build pipeline compiles and bundles through `Rest Compile` (`OXC`)

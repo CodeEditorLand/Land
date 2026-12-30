@@ -5,8 +5,9 @@
 //! - `Counters`: one fixed-size atomic counter set shared by every cache
 //!   consumer instead of a private copy per cache: `Hit()`, `Miss()`,
 //!   `Repair()`, `Skip()`, `Write()`, `Observe_Corrupt()`,
-//!   `Pruned(Evicted, Temps, Objects)` and `Snapshot()` / `Load()` returning the
-//!   plain `Snapshot`.
+//!   `Observe_Corrupt_Removed(Count)`, `Observe_Expired(Count)`,
+//!   `Refused_Lease()`, `Refused_Lock()`, `Pruned(Evicted, Temps, Objects)`
+//!   and `Snapshot()` / `Load()` returning the plain `Snapshot`.
 //! - `Snapshot`: `Hits`, `Misses`, `Repairs`, `Skips`, `Pruned`, `Writes`,
 //!   `Evicted`, `Expired`, `Corrupt`, `Corrupt_Removed`, `Temps`, `Objects`,
 //!   `Leased_Refused` and `Locked_Refused`; `Pruned` is always the sum `Evicted
@@ -248,6 +249,26 @@ impl Counters {
 
 	/// Record one corrupt cache entry, object or archive observed by a consumer.
 	pub fn Observe_Corrupt(&self) { self.Corrupt.fetch_add(1, Ordering::Relaxed); }
+
+	/// Record corrupt entries removed by collection or GC.
+	pub fn Observe_Corrupt_Removed(&self, Count:u64) {
+		self.Corrupt_Removed.fetch_add(Count, Ordering::Relaxed);
+	}
+
+	/// Record entries expired by age or closed-session collection.
+	pub fn Observe_Expired(&self, Count:u64) {
+		self.Expired.fetch_add(Count, Ordering::Relaxed);
+	}
+
+	/// Record one mutation refused because an active lease holds the slot.
+	pub fn Refused_Lease(&self) {
+		self.Leased_Refused.fetch_add(1, Ordering::Relaxed);
+	}
+
+	/// Record one mutation refused because the cache lock was contended.
+	pub fn Refused_Lock(&self) {
+		self.Locked_Refused.fetch_add(1, Ordering::Relaxed);
+	}
 
 	/// Record one uncacheable skip.
 	pub fn Skip(&self) { self.Skips.fetch_add(1, Ordering::Relaxed); }

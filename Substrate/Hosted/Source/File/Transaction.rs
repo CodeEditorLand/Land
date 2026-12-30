@@ -257,8 +257,6 @@ struct Journal {
 
 static NEXT:AtomicU64 = AtomicU64::new(0);
 
-/// One queued multi-file write batch.
-#[derive(Clone, Debug)]
 /// One queued target's independent classification outcome.
 enum Classified_Target {
 	Unchanged,
@@ -268,6 +266,8 @@ enum Classified_Target {
 	Fail(String),
 }
 
+/// One queued multi-file write batch.
+#[derive(Clone, Debug)]
 pub struct Transaction {
 	ID:String,
 

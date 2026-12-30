@@ -23,12 +23,20 @@
 //!   operation wins and `None` when `Token` wins; `Timed(Lane, Limit,
 //!   Operation)` returns `Ok(output)` or `Err(Elapsed)`.
 //! - `Available()` reports whether a Tokio runtime is current.
+//! - `Tauri(Lane, Operation)` and `Tauri_Blocking(Lane, Work)` schedule on the
+//!   runtime handle registered through `Runtime::Tauri_Handle_Of` (falling back
+//!   to the shared runtime handle), so Tauri commands and app-lifecycle hooks
+//!   that run outside a current Tokio context still go through the owner.
 //! - `Scoped(Stack_Bytes, Work)` runs `Work` on a scoped thread with an
 //!   explicit stack size and joins it before returning: `Ok(Ok(value))` when
 //!   the thread ran, `Ok(Err(_))` when `Work` panicked, and `Err(_)` when the
 //!   OS refused the thread. It is the owner entry point for a blocking library
 //!   that must stay off the caller's pool threads (for example a compiler that
 //!   installs its own worker pool) and still needs a custom stack size.
+//! - `Thread(Name, Stack_Bytes, Work)` spawns one named OS thread with an
+//!   optional explicit stack size (zero keeps the platform default) and returns
+//!   its join handle; it is the owner entry for a long-lived blocking watcher
+//!   thread that the caller keeps and joins on shutdown.
 //!
 //! ## Limits
 //!
@@ -37,8 +45,9 @@
 //! - A timeout bounds only the spawned future; a blocking closure started
 //!   before the deadline keeps running and its late result is discarded by the
 //!   caller.
-//! - `Async`/`Blocking`/`Detached` require a current runtime; `Owned` and
-//!   `Available` are the only entry points that report the absence of one.
+//! - `Async`/`Blocking`/`Detached` require a current runtime; `Owned` reports
+//!   its absence as `Unavailable`, and `Tauri`/`Tauri_Blocking` use the
+//!   registered Tauri handle without requiring a current runtime.
 //! - Lane admission happens in the caller before the task starts; a dropped
 //!   caller spawns nothing.
 
@@ -315,6 +324,35 @@ where
 	})
 }
 
+/// Spawns one named OS thread and returns its join handle.
+///
+/// `Stack_Bytes` zero keeps the platform default stack; a positive value sets
+/// the explicit stack size. The caller owns the join handle and decides when
+/// to join; this is the owner entry for a long-lived blocking watcher thread
+/// that must stay off the Tokio and Rayon pools.
+///
+/// # Errors
+///
+/// Returns the OS error when the thread cannot be created.
+pub fn Thread<F, T>(
+	Name:&str,
+
+	Stack_Bytes:usize,
+
+	Work:F,
+) -> std::io::Result<std::thread::JoinHandle<T>>
+where
+	F: FnOnce() -> T + Send + 'static,
+	T: Send + 'static, {
+	let mut Builder = std::thread::Builder::new().name(Name.to_string());
+
+	if Stack_Bytes > 0 {
+		Builder = Builder.stack_size(Stack_Bytes);
+	}
+
+	Builder.spawn(Work)
+}
+
 /// Refuses-or-runs `Work` on the blocking pool.
 pub fn Try_Blocking<F, T>(
 	Lane:Lane,
@@ -344,6 +382,34 @@ where
 	F: Future + Send + 'static,
 	F::Output: Send + 'static, {
 	super::Global::Fn().Owned(Lane, Operation).ok_or(Unavailable)
+}
+
+/// Spawns `Operation` on the process-wide Tauri/shared runtime handle.
+///
+/// Tauri commands and app-lifecycle hooks may run outside a current Tokio
+/// runtime context; this entry schedules on the handle registered through
+/// `Runtime::Tauri_Handle_Of` (falling back to the shared runtime handle), so
+/// no current-runtime check is required and it never panics for lack of a
+/// runtime context.
+pub fn Tauri<F>(Lane:Lane, Operation:F) -> JoinHandle<F::Output>
+where
+	F: Future + Send + 'static,
+	F::Output: Send + 'static, {
+	super::Global::Fn().Owned_On(Lane, &super::Runtime::Tauri_Handle(), Operation)
+}
+
+/// Runs `Work` on the blocking pool of the Tauri/shared runtime handle.
+///
+/// The blocking counterpart of `Tauri`: uses the registered handle's blocking
+/// pool (bounded by the Tokio runtime topology) without needing a current
+/// runtime context.
+pub fn Tauri_Blocking<F, T>(Lane:Lane, Work:F) -> JoinHandle<T>
+where
+	F: FnOnce() -> T + Send + 'static,
+	T: Send + 'static, {
+	let _ = Lane;
+
+	super::Runtime::Tauri_Handle().spawn_blocking(Work)
 }
 
 /// Awaits lane admission and races `Operation` against `Token`.
@@ -391,6 +457,7 @@ pub fn Available() -> bool { super::Runtime::Available() }
 
 #[cfg(test)]
 mod Test {
+	use std::sync::Arc;
 	use std::time::Duration;
 
 	use super::{Outcome, Policy, Submit, Unavailable};

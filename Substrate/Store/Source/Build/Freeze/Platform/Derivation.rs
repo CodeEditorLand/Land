@@ -161,7 +161,7 @@ impl PlatformFreeze {
 		let Text = match Input.Root.as_os_str().is_empty() {
 			true => None,
 
-			false => std::fs::read_to_string(&Source_Path).ok(),
+			false => Hosted::Scan::File::Text(&Source_Path).ok(),
 		};
 
 		let Target = super::Target::Target::Fn(&Input.Env);
@@ -173,7 +173,7 @@ impl PlatformFreeze {
 
 		let Source_Digest = Text
 			.as_ref()
-			.map(|Each| Operational::Seal::Digest::Fn(&[Each.as_str()]));
+			.map(|Each| Operational::Seal::Digest::Fn(&[Each.as_ref()]));
 
 		let Source = match Text.is_some() {
 			true => Some(Source_Path.to_string_lossy().to_string()),
@@ -434,11 +434,11 @@ impl DomainTrait for PlatformFreeze {
 			},
 
 			false => {
-				match std::fs::read_to_string(&Source_Path) {
+				match Hosted::Scan::File::Text(&Source_Path) {
 					Ok(Text) => {
 						Fp.Text("platform.ts");
 
-						Fp.Text(Text.as_str());
+						Fp.Text(Text.as_ref());
 					},
 
 					Err(_) => {
