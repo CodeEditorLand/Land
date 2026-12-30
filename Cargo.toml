@@ -172,6 +172,7 @@ members = [
 	"Element/Maintain/Verify",
 	"Element/Maintain/Viewer",
 	"Element/Maintain/Watch",
+	"Element/Maintain/WorkspaceTopology",
 	"Element/Mist",
 	"Element/Mountain",
 	"Element/Mountain/Composition",
@@ -317,6 +318,7 @@ Verify = { path = "Element/Maintain/Verify" }
 Viewer = { path = "Element/Maintain/Viewer" }
 Vine = { path = "Element/Vine" }
 Watch = { path = "Element/Maintain/Watch" }
+WorkspaceTopology = { path = "Element/Maintain/WorkspaceTopology" }
 
 # --- Shared crates -----------------------------------------------------------
 Composite = { path = "Substrate/Composite" }

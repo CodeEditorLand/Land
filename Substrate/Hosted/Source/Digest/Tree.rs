@@ -108,7 +108,7 @@ pub fn Parse_Manifest(Bytes:&[u8]) -> Result<Vec<(String, String)>, String> {
 		let (Relative, SHA) = Each?;
 
 		if let Some(Last) = &Previous {
-			if Relative <= Last.as_str() {
+			if Relative.as_str() <= Last.as_str() {
 				return Err(format!(
 					"manifest: rows not strictly sorted at `{Relative}`"
 				));
