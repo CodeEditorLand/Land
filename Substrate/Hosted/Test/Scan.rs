@@ -76,6 +76,25 @@ fn DigestTextAndParsedReuseStampCache() {
 
 	assert_eq!(*Cached, 5);
 
+	let Before = Scan::Metrics::Snapshot();
+
+	let _ = Scan::File::Digest(&File).expect("cached digest");
+
+	let _ = Scan::File::Text(&File).expect("cached text");
+
+	let _ = Scan::File::Parsed::<usize>("scan-test-length", &File, |_| {
+		panic!("cached parsed")
+	})
+	.expect("cached parsed");
+
+	let After = Scan::Metrics::Snapshot();
+
+	assert!(After.File_Hits > Before.File_Hits);
+
+	assert!(After.Text_Hits > Before.Text_Hits);
+
+	assert!(After.Parsed_Hits > Before.Parsed_Hits);
+
 	// A changed file invalidates digest, text and parsed metadata.
 	std::fs::write(&File, "beta!!").unwrap();
 
@@ -789,6 +808,44 @@ fn CollectUnboundPrunesStaleProcessRecordsAndCountsMetrics() {
 		})
 		.is_err()
 	);
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
+fn ParsedAutoBindsWorkspaceRootAndReusesPersistentRecord() {
+	let _Guard = Lock();
+
+	let Root = crate::Support::Root::Fn("HostedScanAutoBind");
+
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+
+	let File = Root.join("source.rs");
+
+	std::fs::write(&File, "alpha").unwrap();
+
+	// No explicit Bind: Parsed resolves the workspace root and binds itself.
+	let First = Scan::File::Parsed::<String>("scan-test-autobind", &File, |Text| {
+		Text.to_string()
+	})
+	.expect("first");
+
+	assert_eq!(&*First, "alpha");
+
+	assert!(Scan::Cache::Bound_Root().is_some());
+
+	Scan::Cache::Clear();
+
+	let Cached = Scan::File::Parsed::<String>(
+		"scan-test-autobind",
+		&File,
+		|_| panic!("auto-bound persistent parsed metadata must be reused"),
+	)
+	.expect("cached");
+
+	assert_eq!(&*Cached, "alpha");
+
+	Scan::Cache::Unbind();
 
 	let _ = std::fs::remove_dir_all(&Root);
 }

@@ -1077,21 +1077,16 @@ pub fn Fresh(Certificate:&Certificate, Root:&Path) -> Vec<Problem> {
 /// `Resolve(Row, Root)` returns `Some(Ok((SHA256, Bytes)))` for a row the
 /// caller owns, `Some(Err(message))` when that custom digest cannot be
 /// computed, or `None` to let the canonical verifier handle the row.
-pub fn Fresh_With<F>(
-	Certificate:&Certificate,
+/// Collect one certificate's digest tasks and static missing-row problems.
+fn Fresh_Tasks<'a>(
+	Certificate:&'a Certificate,
 
-	Root:&Path,
+	Regen:&str,
 
-	Resolve:F,
-) -> Vec<Problem>
-where
-	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
-	let Regen = Regen_Of(Certificate);
+	Tasks:&mut Vec<Task<'a>>,
 
-	let mut Problems:Vec<Problem> = Vec::new();
-
-	let mut Tasks:Vec<Task<'_>> = Vec::new();
-
+	Problems:&mut Vec<Problem>,
+) {
 	for Row in &Certificate.Inputs {
 		match Row.Kind.as_str() {
 			"File" | "Section" | "Directory" | "Glob" => {
@@ -1131,6 +1126,24 @@ where
 			_ => {},
 		}
 	}
+}
+
+pub fn Fresh_With<F>(
+	Certificate:&Certificate,
+
+	Root:&Path,
+
+	Resolve:F,
+) -> Vec<Problem>
+where
+	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
+	let Regen = Regen_Of(Certificate);
+
+	let mut Problems:Vec<Problem> = Vec::new();
+
+	let mut Tasks:Vec<Task<'_>> = Vec::new();
+
+	Fresh_Tasks(Certificate, Regen, &mut Tasks, &mut Problems);
 
 	let Results = crate::Derivation::Incremental::Parallel_Map(
 		&Tasks,
@@ -1153,7 +1166,59 @@ pub fn Fresh_Batch(
 
 	Root:&Path,
 ) -> Vec<Vec<Problem>> {
-	Certificates.iter().map(|Each| Fresh(Each, Root)).collect()
+	let Regens:Vec<&str> =
+		Certificates.iter().map(|Each| Regen_Of(Each)).collect();
+
+	let mut Per_Cert_Tasks:Vec<Vec<Task<'_>>> = Vec::new();
+
+	let mut Problems:Vec<Vec<Problem>> = Vec::new();
+
+	for (Certificate, Regen) in Certificates.iter().zip(Regens.iter()) {
+		let mut Tasks:Vec<Task<'_>> = Vec::new();
+
+		let mut Static:Vec<Problem> = Vec::new();
+
+		Fresh_Tasks(Certificate, Regen, &mut Tasks, &mut Static);
+
+		Per_Cert_Tasks.push(Tasks);
+
+		Problems.push(Static);
+	}
+
+	// Verify every certificate's rows in one bounded pass instead of one
+	// worker team per certificate; results are regrouped per certificate in
+	// input order and sorted/deduplicated exactly like Fresh_With.
+	let Flat:Vec<(usize, Task<'_>)> = Per_Cert_Tasks
+		.iter()
+		.enumerate()
+		.flat_map(|(Index, Tasks)| {
+			Tasks.iter().map(move |Task| (Index, *Task))
+		})
+		.collect();
+
+	let Resolve = |_:&DigestRow, _:&Path| -> Option<
+		Result<(String, u64), String>,
+	> { None };
+
+	let Results = crate::Derivation::Incremental::Parallel_Map(
+		&Flat,
+		crate::Derivation::Incremental::Workers(),
+		|_, (Index, Task)| {
+			(*Index, Verify_Task(*Task, Root, Regens[*Index], &Resolve))
+		},
+	);
+
+	for (Index, Found) in Results {
+		Problems[Index].extend(Found);
+	}
+
+	for Each in &mut Problems {
+		Each.sort();
+
+		Each.dedup();
+	}
+
+	Problems
 }
 
 /// Read, structurally verify and freshness-check one checked-in certificate.

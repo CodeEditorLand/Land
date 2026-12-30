@@ -58,7 +58,7 @@ pub mod Configuration;
 
 pub mod Directory;
 
-#[path = "Enum.rs"]
+#[path = "Shard/Enum.rs"]
 mod Kind;
 
 pub use Kind::Enum;
