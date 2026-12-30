@@ -17,6 +17,7 @@
 /// before the line's own brace delta is applied, which is what makes the
 /// relative depth of a `{` opened by the same line zero.
 pub fn Fn(State:&mut super::State::Struct, Scan:&super::Scan::Struct) {
+
 	let Close = max(0, -Scan.Paren);
 
 	for _ in 0..Close {

@@ -27,6 +27,7 @@ pub const OVERRIDE_INVALID:&str = "toolchain.override.invalid";
 /// One typed toolchain diagnostic.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Diagnostic {
+
 	/// Stable diagnostic code.
 	pub Code:&'static str,
 
@@ -41,13 +42,18 @@ pub struct Diagnostic {
 }
 
 impl Diagnostic {
+
 	/// Render one stable line.
 	pub fn Render(&self) -> String {
 		format!(
 			"{}: {}: {}: {}",
+
 			self.Severity.As_Str(),
+
 			self.Code,
+
 			self.Tool.As_Str(),
+
 			self.Message
 		)
 	}
@@ -61,6 +67,7 @@ pub fn Missing(
 
 	Overrides:&[&'static str],
 ) -> Diagnostic {
+
 	let Override_Text = match Overrides.is_empty() {
 		true => String::from("no environment override is registered"),
 
@@ -80,6 +87,7 @@ pub fn Missing(
 
 /// The failed-probe diagnostic.
 pub fn Probe_Failed(Tool:Tool, Program:&str, Detail:&str) -> Diagnostic {
+
 	Diagnostic {
 		Code:PROBE_FAILED,
 
@@ -99,6 +107,7 @@ pub fn Version_Mismatch(
 
 	Required:Requirement,
 ) -> Diagnostic {
+
 	Diagnostic {
 		Code:VERSION_MISMATCH,
 
@@ -108,6 +117,7 @@ pub fn Version_Mismatch(
 
 		Message:format!(
 			"observed `{Observed}` does not satisfy required `{}`",
+
 			Required.Text()
 		),
 	}
@@ -115,6 +125,7 @@ pub fn Version_Mismatch(
 
 /// The invalid-override diagnostic.
 pub fn Override_Invalid(Tool:Tool, Name:&str, Value:&str) -> Diagnostic {
+
 	Diagnostic {
 		Code:OVERRIDE_INVALID,
 
@@ -127,4 +138,5 @@ pub fn Override_Invalid(Tool:Tool, Name:&str, Value:&str) -> Diagnostic {
 }
 
 use super::{Requirement::Requirement, Tool::Tool};
+
 use crate::Diagnostic::Severity;

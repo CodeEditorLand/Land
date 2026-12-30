@@ -18,6 +18,7 @@
 /// preserving one trailing newline; content after the closing fence is
 /// ignored. Unfenced text is trimmed with one newline.
 pub fn Fn(Text:&str) -> String {
+
 	let Trimmed = Text.trim_start_matches('\n');
 
 	let Body = match Trimmed.strip_prefix("```") {
@@ -34,7 +35,9 @@ pub fn Fn(Text:&str) -> String {
 						let Fence = Content.trim_start();
 
 						if Fence.starts_with("```")
+
 							&& Fence.chars().all(|Each| Each == '`')
+
 						{
 							End = Offset;
 

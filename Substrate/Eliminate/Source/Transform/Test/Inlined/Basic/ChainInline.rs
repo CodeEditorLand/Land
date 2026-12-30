@@ -2,8 +2,10 @@
 
 #[test]
 fn ChainInline() {
+
 	AssertEliminates(
 		"fn f() { let A = 1; let B = A; g(B); }",
+
 		"fn f() { g(1); }",
 	);
 }

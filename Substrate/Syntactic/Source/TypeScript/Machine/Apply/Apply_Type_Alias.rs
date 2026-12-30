@@ -8,6 +8,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 	Allocator:&'a Allocator,
 ) -> Result<(), String> {
+
 	Decl.type_annotation = match &Declaration.Type {
 		Some(Type) => Parse_Type(Type, Allocator)?,
 
@@ -20,6 +21,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 use std::{collections::BTreeSet, path::Path};
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -45,7 +47,9 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
+
 use oxc_codegen::Codegen;
+
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

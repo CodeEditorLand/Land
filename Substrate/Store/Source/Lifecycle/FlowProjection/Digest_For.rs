@@ -2,6 +2,7 @@
 
 /// SHA-256 over the projection's identity, rails, output and status.
 pub fn Fn(Each:&Type) -> String {
+
 	let mut Rails = Each.Rails.clone();
 
 	Rails.sort();
@@ -10,11 +11,17 @@ pub fn Fn(Each:&Type) -> String {
 
 	Operational::Seal::Digest::Fn(&[
 		&Each.ID,
+
 		&Each.Template,
+
 		&Each.Selection,
+
 		&Rails,
+
 		&Each.Output_Digest,
+
 		&Each.Output_Kind,
+
 		&Each.Status,
 	])
 }

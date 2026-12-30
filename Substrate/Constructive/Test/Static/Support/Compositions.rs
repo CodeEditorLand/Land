@@ -1,6 +1,7 @@
 //! # Constructive::Test::Static::Support::Compositions
 
 pub fn Fn() -> Vec<Composition::Type> {
+
 	vec![Composition::Type {
 		ID:String::from("C"),
 

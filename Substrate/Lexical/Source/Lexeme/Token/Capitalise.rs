@@ -2,6 +2,7 @@
 
 /// Capitalises the first character and keeps the rest unchanged.
 pub fn Fn(Text:&str) -> String {
+
 	let mut Chars = Text.chars();
 
 	match Chars.next() {

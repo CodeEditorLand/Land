@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Each = Host::Declaration::Template::Defaults().remove(0);
 
 	Each.State = String::from("Enabled");

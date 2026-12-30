@@ -4,6 +4,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_unchanged(
 		r#"fn f(Path: &str) -> String {
             let Base = "Element/WindServiceHandlers";

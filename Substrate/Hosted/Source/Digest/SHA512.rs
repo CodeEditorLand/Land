@@ -16,6 +16,7 @@ use sha2::Digest as _;
 
 /// Lowercase SHA-512 hex digest of `Bytes`.
 pub fn Fn(Bytes:&[u8]) -> String {
+
 	let Hash = sha2::Sha512::digest(Bytes);
 
 	crate::Hex::Fn(&Hash)

@@ -6,6 +6,7 @@ pub fn Fn<'a>(
 
 	Parts:&[&str],
 ) -> Result<Vec<&'a S2::Family::Shape::Type>, String> {
+
 	Spatial::Query::Filter::In_Path::Fn(Shapes, Parts)
 }
 

@@ -10,6 +10,7 @@
 //! - Takes `&self`; the handle is not consumed.
 
 impl<C> super::ReactorHandle<C> {
+
 	/// Enqueue `command`, waiting for capacity.
 	pub async fn send(
 		&self,

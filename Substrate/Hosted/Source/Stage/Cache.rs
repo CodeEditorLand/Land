@@ -19,7 +19,15 @@
 //!   non-file row such as `Hosted::Derivation`'s `derivation:<Domain>#Output`
 //!   verified digest. Section rows are stored as canonical section bytes and
 //!   restored only through a caller-supplied section hook; virtual rows are
-//!   never object-stored or restored.
+//!   never object-stored or restored. `Outcome_Section(At)` names the
+//!   stage-owned outcome sections `gate:<Name>#Outcome` and
+//!   `validate:<Name>#Report`: they are Section class, so `Record_With` stores
+//!   their canonical bytes through the caller's section reader, `Collect`
+//!   references those objects, and only the owning caller's output checker
+//!   verifies them (the generic `Outputs_Current_At` reports `Missing` and
+//!   `Restore` leaves them untouched). `Virtual_Identity(At)` names the
+//!   caller-verified identity rows `derivation:<Domain>#Output` and
+//!   `fact:<Name>#Output`: they are never object-stored or restored.
 //! - `Marker`: the typed `land.stage-cache/1` payload stored through
 //!   `Hosted::Cache::Manager`: stage id, full identity fields, output digest
 //!   and the recorded `Output` rows. A marker must record at least one output
@@ -196,6 +204,7 @@ pub const Schema:&str = "land.stage-cache/1";
 /// One recorded stage output and its digest.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Output {
+
 	/// Output location: a repository-relative or absolute path,
 	/// `Target/Knowledge.redb#<Section>` for derived rows, or a virtual
 	/// non-file row such as `derivation:<Domain>#Output` for a verified
@@ -209,6 +218,7 @@ pub struct Output {
 /// Canonical digest of the recorded output rows: one `At\tDigest` part per
 /// output in recorded order through `Hosted::Stage::Digest_Parts`.
 pub fn Digest_Outputs(Outputs:&[Output]) -> String {
+
 	let Parts:Vec<String> = Outputs
 		.iter()
 		.map(|Each| format!("{}\t{}", Each.At, Each.Digest))
@@ -222,6 +232,7 @@ pub fn Digest_Outputs(Outputs:&[Output]) -> String {
 /// Typed stage-cache record stored under the stage's manager slot.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Marker {
+
 	/// Schema tag (`Schema`).
 	pub Schema:String,
 
@@ -245,6 +256,7 @@ pub struct Marker {
 }
 
 impl Marker {
+
 	/// Build one marker for `Identity` from a successful stage run.
 	///
 	/// `Output_Digest` must equal `Digest_Outputs(&Outputs)`; `Probe` and
@@ -288,6 +300,7 @@ impl Marker {
 /// and relevant configuration digest.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Identity {
+
 	/// Safe cache namespace (lowercase ASCII letters, digits, `-`, `_`, `.`).
 	pub Namespace:String,
 
@@ -305,6 +318,7 @@ pub struct Identity {
 }
 
 impl Identity {
+
 	/// Start an identity for `Namespace`/`Name` with a generator identity;
 	/// input and configuration digests start empty and must be set with
 	/// `With_Input` and `With_Configuration`.
@@ -339,10 +353,15 @@ impl Identity {
 	/// Whether every identity field is present and the namespace is safe.
 	pub fn Valid(&self) -> bool {
 		crate::Cache::Key::Valid_Identifier(&self.Namespace)
+
 			&& !self.Name.is_empty()
+
 			&& !self.Name.contains('\0')
+
 			&& !self.Generator.is_empty()
+
 			&& !self.Input_Digest.is_empty()
+
 			&& !self.Configuration_Digest.is_empty()
 	}
 
@@ -351,27 +370,36 @@ impl Identity {
 		if !self.Valid() {
 			return Err(format!(
 				"invalid stage cache identity {}/{}",
+
 				self.Namespace, self.Name
 			));
 		}
 
 		let Producer = super::Digest_Parts(&[
 			"land.stage-cache-producer/1",
+
 			&self.Namespace,
+
 			&self.Name,
+
 			&self.Generator,
 		]);
 
 		let Source = super::Digest_Parts(&[
 			"land.stage-cache-source/1",
+
 			&self.Input_Digest,
+
 			&self.Configuration_Digest,
 		]);
 
 		crate::Cache::Key::Key::Of(
 			&self.Namespace,
+
 			&self.Name,
+
 			&Producer,
+
 			&Source,
 		)
 	}
@@ -380,6 +408,7 @@ impl Identity {
 /// Result of checking recorded outputs against the current tree.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Output_State {
+
 	/// Every recorded output exists and matches its recorded digest.
 	Current,
 
@@ -393,6 +422,7 @@ pub enum Output_State {
 /// Result of one stage-cache probe.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Probe {
+
 	/// Key matched and every recorded output is current: skip the stage body.
 	Hit(Marker),
 
@@ -401,6 +431,7 @@ pub enum Probe {
 }
 
 impl Probe {
+
 	/// Cache outcome of the probe.
 	pub fn Cache(&self) -> super::Cache_Status {
 		match self {
@@ -434,8 +465,10 @@ impl Probe {
 
 /// The stage-cache manager for one Land root.
 pub fn Manager_Of(Root:&std::path::Path) -> crate::Cache::Manager::Manager {
+
 	crate::Cache::Manager::Manager::New(
 		crate::Cache::Shared::Root(Root).join("stage-cache"),
+
 		crate::Cache::Policy::Struct::Persistent()
 			.With_Limits(crate::Cache::Limits::From_Env("LAND_STAGE_CACHE")),
 	)
@@ -455,6 +488,7 @@ fn Content_Path(
 
 	Digest:&str,
 ) -> Option<std::path::PathBuf> {
+
 	crate::Digest::Is_Canonical::Fn(Digest)
 		.then(|| Manager.Root().join(Directory).join(Digest))
 }
@@ -468,6 +502,7 @@ fn Store_Content(
 
 	Bytes:&[u8],
 ) -> bool {
+
 	let Some(At) = Content_Path(Manager, Directory, Digest) else {
 		return false;
 	};
@@ -492,6 +527,7 @@ fn Read_Content(
 
 	Digest:&str,
 ) -> Option<Vec<u8>> {
+
 	let At = Content_Path(Manager, Directory, Digest)?;
 
 	let Bytes = std::fs::read(&At).ok()?;
@@ -505,6 +541,7 @@ pub fn Object_Path(
 
 	Digest:&str,
 ) -> Option<std::path::PathBuf> {
+
 	Content_Path(Manager, Objects_Directory, Digest)
 }
 
@@ -521,6 +558,7 @@ pub fn Store_Object(
 
 	Bytes:&[u8],
 ) -> bool {
+
 	Store_Content(Manager, Objects_Directory, Digest, Bytes)
 }
 
@@ -531,6 +569,7 @@ pub fn Read_Object(
 
 	Digest:&str,
 ) -> Option<Vec<u8>> {
+
 	Read_Content(Manager, Objects_Directory, Digest)
 }
 
@@ -540,6 +579,7 @@ pub fn Tree_Object_Path(
 
 	Digest:&str,
 ) -> Option<std::path::PathBuf> {
+
 	Content_Path(Manager, Trees_Directory, Digest)
 }
 
@@ -555,6 +595,7 @@ pub fn Store_Tree_Object(
 
 	Bytes:&[u8],
 ) -> bool {
+
 	Store_Content(Manager, Trees_Directory, Digest, Bytes)
 }
 
@@ -565,6 +606,7 @@ pub fn Read_Tree_Object(
 
 	Digest:&str,
 ) -> Option<Vec<u8>> {
+
 	Read_Content(Manager, Trees_Directory, Digest)
 }
 
@@ -577,6 +619,7 @@ fn Sweep_Content_Directory(
 
 	Grace:std::time::Duration,
 ) -> u64 {
+
 	let Objects = Manager.Root().join(Directory);
 
 	let Now = crate::Time::Now_Millis::Fn();
@@ -638,6 +681,7 @@ pub fn Sweep_Objects(
 
 	Grace:std::time::Duration,
 ) -> u64 {
+
 	Sweep_Content_Directory(Manager, Objects_Directory, Referenced, Grace)
 }
 
@@ -651,6 +695,7 @@ pub fn Sweep_Trees(
 
 	Grace:std::time::Duration,
 ) -> u64 {
+
 	Sweep_Content_Directory(Manager, Trees_Directory, Referenced, Grace)
 }
 
@@ -661,8 +706,10 @@ pub fn Sweep_Trees(
 /// section (`#`), empty, parent-traversal and outside-root paths.
 pub fn Output_Path(
 	Root:&std::path::Path,
+
 	At:&str,
 ) -> Option<std::path::PathBuf> {
+
 	if At.is_empty() || At.contains('#') {
 		return None;
 	}
@@ -703,6 +750,7 @@ pub fn Output_Path(
 /// Output location class derived from the recorded `At` selector.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Output_Class {
+
 	File,
 
 	File_Section,
@@ -712,12 +760,64 @@ enum Output_Class {
 	Virtual,
 }
 
-fn Classify(At:&str) -> Output_Class {
+/// Whether `At` names a stage-owned outcome section row:
+/// `gate:<Name>#Outcome` or `validate:<Name>#Report`. Outcome sections are
+/// Section class: canonical bytes are stored through `Record_With`'s section
+/// reader and referenced by `Collect`, and only the owning caller's output
+/// checker verifies them; they are never restored generically.
+pub fn Outcome_Section(At:&str) -> bool {
+
+	let Some((Head, Field)) = At.split_once('#') else {
+		return false;
+	};
+
+	if Field.is_empty() || Head.contains('/') || Head.contains('\\') {
+		return false;
+	}
+
+	let Some((Kind, Name)) = Head.split_once(':') else {
+		return false;
+	};
+
+	if Name.is_empty() || Name.contains(':') || Name.contains('/') {
+		return false;
+	}
+
+	matches!((Kind, Field), ("gate", "Outcome") | ("validate", "Report"))
+}
+
+/// Whether `At` names a caller-verified virtual identity row:
+/// `derivation:<Domain>#Output` or `fact:<Name>#Output`. Virtual rows are
+/// never object-stored or restored; the owning caller verifies their digest
+/// against current state on every probe.
+pub fn Virtual_Identity(At:&str) -> bool {
+
 	if crate::Derivation::Output_Identity_Domain(At).is_some() {
+		return true;
+	}
+
+	let Some((Head, Field)) = At.split_once('#') else {
+		return false;
+	};
+
+	if Field != "Output" || Head.contains('/') || Head.contains('\\') {
+		return false;
+	}
+
+	let Some((Kind, Name)) = Head.split_once(':') else {
+		return false;
+	};
+
+	Kind == "fact" && !Name.is_empty() && !Name.contains(':')
+}
+
+fn Classify(At:&str) -> Output_Class {
+
+	if Virtual_Identity(At) {
 		return Output_Class::Virtual;
 	}
 
-	if At.starts_with("Target/Knowledge.redb#") {
+	if At.starts_with("Target/Knowledge.redb#") || Outcome_Section(At) {
 		return Output_Class::Section;
 	}
 
@@ -730,6 +830,7 @@ fn Classify(At:&str) -> Output_Class {
 
 /// The plain file path of a file or file-section output below `Root`.
 fn File_Path(Root:&std::path::Path, At:&str) -> Option<std::path::PathBuf> {
+
 	match Classify(At) {
 		Output_Class::File => Output_Path(Root, At),
 
@@ -751,12 +852,18 @@ fn File_Path(Root:&std::path::Path, At:&str) -> Option<std::path::PathBuf> {
 /// absolute, drive, backslash and empty components.
 fn Safe_Join(
 	Base:&std::path::Path,
+
 	Relative:&str,
 ) -> Option<std::path::PathBuf> {
+
 	if Relative.is_empty()
+
 		|| Relative.starts_with('/')
+
 		|| Relative.contains('\\')
+
 		|| Relative.contains(':')
+
 	{
 		return None;
 	}
@@ -783,12 +890,15 @@ fn Restore_File(
 
 	Each:&Output,
 ) -> bool {
+
 	let Some(Path) = File_Path(Root, &Each.At) else {
 		return false;
 	};
 
 	if crate::Digest::File::Fn(&Path).ok().as_deref()
+
 		== Some(Each.Digest.as_str())
+
 	{
 		return false;
 	}
@@ -813,6 +923,7 @@ fn Restore_Directory(
 
 	Dir:&std::path::Path,
 ) -> bool {
+
 	let Some(Manifest) = Read_Tree_Object(Manager, &Each.Digest) else {
 		return false;
 	};
@@ -835,6 +946,7 @@ fn Restore_Directory(
 		};
 
 		if crate::Digest::File::Fn(&At).ok().as_deref() == Some(Digest.as_str())
+
 		{
 			continue;
 		}
@@ -848,6 +960,7 @@ fn Restore_Directory(
 		}
 
 		if crate::Digest::File::Fn(&At).ok().as_deref() != Some(Digest.as_str())
+
 		{
 			return false;
 		}
@@ -870,6 +983,7 @@ fn Restore_Plain_Output(
 
 	Each:&Output,
 ) -> bool {
+
 	let Some(At) = Output_Path(Root, &Each.At) else {
 		return false;
 	};
@@ -914,6 +1028,7 @@ fn Restore_Outputs<F>(
 ) -> usize
 where
 	F: Fn(&Output, &[u8]) -> bool, {
+
 	let mut Restored = 0usize;
 
 	for Each in Outputs {
@@ -967,11 +1082,13 @@ pub fn Restore(
 
 	Outputs:&[Output],
 ) -> usize {
+
 	Restore_Outputs(Manager, Root, Outputs, &|_, _| false)
 }
 
 /// Whether every recorded plain file output exists and matches its digest.
 pub fn Files_Current(Outputs:&[Output]) -> Output_State {
+
 	if Outputs.is_empty() {
 		return Output_State::Missing;
 	}
@@ -1009,6 +1126,7 @@ pub fn Files_Current_At(
 
 	Outputs:&[Output],
 ) -> Output_State {
+
 	if Outputs.is_empty() {
 		return Output_State::Missing;
 	}
@@ -1061,6 +1179,7 @@ pub fn Outputs_Current_At(
 
 	Outputs:&[Output],
 ) -> Output_State {
+
 	if Outputs.is_empty() {
 		return Output_State::Missing;
 	}
@@ -1135,6 +1254,7 @@ pub fn Probe(
 
 	Outputs_Current:impl Fn(&[Output]) -> Output_State,
 ) -> Probe {
+
 	if !crate::Cache::Enabled::Fn() {
 		return Probe::Miss {
 			Cache:super::Cache_Status::Uncached,
@@ -1249,6 +1369,7 @@ fn Previous(
 
 	Identity:&Identity,
 ) -> Option<Marker> {
+
 	Manager
 		.Entries()
 		.into_iter()
@@ -1279,6 +1400,7 @@ pub fn Probe_Restore(
 
 	Outputs_Current:impl Fn(&[Output]) -> Output_State,
 ) -> Probe {
+
 	Probe_Restore_With(Manager, Root, Identity, Outputs_Current, |_, _| false)
 }
 
@@ -1304,6 +1426,7 @@ pub fn Probe_Restore_With<F>(
 ) -> Probe
 where
 	F: Fn(&Output, &[u8]) -> bool, {
+
 	let Key = match (crate::Cache::Enabled::Fn(), Identity.Key()) {
 		(true, Ok(Key)) => Some(Key),
 
@@ -1322,6 +1445,7 @@ where
 
 	if !matches!(
 		Why,
+
 		super::Why_Rebuilt::Output_Missing | super::Why_Rebuilt::Output_Changed
 	) {
 		return First;
@@ -1333,8 +1457,11 @@ where
 
 	let Record = match Manager.Read::<Marker>(&Key) {
 		crate::Cache::Manager::Read::Hit(Record)
+
 			if Record.Matches(Identity)
+
 				&& !Record.Outputs.is_empty()
+
 				&& Record.Output_Digest == Digest_Outputs(&Record.Outputs) =>
 		{
 			Record
@@ -1383,6 +1510,7 @@ pub fn Collect(
 
 	Keep:Option<&crate::Cache::Key::Key>,
 ) -> crate::Cache::Stats::Snapshot {
+
 	// swallow-policy: justified: cache collection is best-effort maintenance; a failed collect is retried next run
 	let _ = match Keep {
 		Some(Key) => Manager.Collect_Keeping(Key),
@@ -1394,13 +1522,16 @@ pub fn Collect(
 
 	let mut Records:Vec<(
 		crate::Cache::Key::Key,
+
 		crate::Cache::Entry::Entry,
+
 		Marker,
 	)> = Vec::new();
 
 	for Entry in Manager.Entries() {
 		let Ok(Record) =
 			serde_json::from_value::<Marker>(Entry.Payload.clone())
+
 		else {
 			continue;
 		};
@@ -1411,8 +1542,11 @@ pub fn Collect(
 
 		let Ok(Key) = crate::Cache::Key::Key::Of(
 			&Entry.Namespace,
+
 			&Entry.Name,
+
 			&Entry.Producer,
+
 			&Entry.Source,
 		) else {
 			continue;
@@ -1475,7 +1609,9 @@ fn Referenced_Content(
 
 	Records:&[(crate::Cache::Key::Key, crate::Cache::Entry::Entry, Marker)],
 ) -> (std::collections::BTreeSet<String>, std::collections::BTreeSet<String>, u64)
+
 {
+
 	let Objects = Manager.Root().join(Objects_Directory);
 
 	let Trees = Manager.Root().join(Trees_Directory);
@@ -1506,9 +1642,11 @@ fn Referenced_Content(
 
 						if let Some(Manifest) =
 							Read_Tree_Object(Manager, &Each.Digest)
+
 						{
 							if let Ok(Rows) =
 								crate::Digest::Tree::Parse_Manifest(&Manifest)
+
 							{
 								for (_, Child) in Rows {
 									Object_Refs.insert(Child);
@@ -1548,6 +1686,7 @@ fn Store_File_Object(
 
 	Each:&Output,
 ) -> bool {
+
 	let Some(Path) = File_Path(Root, &Each.At) else {
 		return false;
 	};
@@ -1571,6 +1710,7 @@ fn Store_Directory_Objects(
 
 	Digest:&str,
 ) -> bool {
+
 	let Ok(Manifest) = crate::Digest::Tree::Manifest(Dir) else {
 		return false;
 	};
@@ -1593,7 +1733,9 @@ fn Store_Directory_Objects(
 		};
 
 		if crate::Digest::Bytes::Fn(&Bytes) != Child.as_str()
+
 			|| !Store_Object(Manager, Child, &Bytes)
+
 		{
 			return false;
 		}
@@ -1613,6 +1755,7 @@ fn Store_Output_Object<F>(
 ) -> bool
 where
 	F: Fn(&Output) -> Option<Vec<u8>>, {
+
 	match Classify(&Each.At) {
 		Output_Class::Virtual => false,
 
@@ -1667,6 +1810,7 @@ pub fn Record(
 
 	Marker:&Marker,
 ) -> bool {
+
 	Record_With(Manager, Root, Identity, Marker, |_| None)
 }
 
@@ -1692,6 +1836,7 @@ pub fn Record_With<F>(
 ) -> bool
 where
 	F: Fn(&Output) -> Option<Vec<u8>>, {
+
 	if !crate::Cache::Enabled::Fn() {
 		return false;
 	}
@@ -1707,7 +1852,9 @@ where
 	}
 
 	if Marker.Outputs.is_empty()
+
 		|| Marker.Output_Digest != Digest_Outputs(&Marker.Outputs)
+
 	{
 		return false;
 	}

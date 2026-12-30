@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("terminal-matching");
 
 	let Store = Fixture.Dir("Target").join("Knowledge.redb");
@@ -15,6 +16,7 @@ fn Fn() {
 
 	Fixture.File(
 		"Element/SideCar/Configuration/Source/Serve.rs",
+
 		"fn main() {\n\tlet Cause = 1;\n\tstd::process::exit(1);\n}\n",
 	);
 
@@ -27,12 +29,18 @@ fn Fn() {
 	// A row naming another line of the same file does not clear the site.
 	Terminal::Write(
 		&Store,
+
 		&[Row(
 			"WrongLineExit",
+
 			"SideCar",
+
 			"ExitCode",
+
 			"Element/SideCar/Configuration/Source/Serve.rs:2",
+
 			"1",
+
 			&[],
 		)],
 	)
@@ -42,7 +50,9 @@ fn Fn() {
 
 	assert_eq!(
 		Still.len(),
+
 		1,
+
 		"a non-matching trigger leaves the diagnostic: {Still:?}"
 	);
 
@@ -51,12 +61,18 @@ fn Fn() {
 	// The exact path:line trigger clears the diagnostic.
 	Terminal::Write(
 		&Store,
+
 		&[Row(
 			"ServeExit",
+
 			"SideCar",
+
 			"ExitCode",
+
 			Trigger,
+
 			"1",
+
 			&[],
 		)],
 	)
@@ -66,6 +82,7 @@ fn Fn() {
 
 	assert!(
 		After.is_empty(),
+
 		"a matching trigger clears the diagnostic: {After:?}"
 	);
 }

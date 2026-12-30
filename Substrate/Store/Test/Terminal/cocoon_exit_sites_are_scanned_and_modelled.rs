@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("terminal-cocoon");
 
 	let Store = Fixture.Dir("Target").join("Knowledge.redb");
@@ -15,6 +16,7 @@ fn Fn() {
 
 	Fixture.File(
 		"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts",
+
 		"const Fn = () => {\n\tprocess.exit(0);\n};\n",
 	);
 
@@ -22,7 +24,9 @@ fn Fn() {
 
 	assert_eq!(
 		Diagnostics.len(),
+
 		1,
+
 		"Cocoon exit sites are scanned: {Diagnostics:?}"
 	);
 
@@ -30,12 +34,18 @@ fn Fn() {
 
 	Terminal::Write(
 		&Store,
+
 		&[Row(
 			"CocoonMainExit",
+
 			"Cocoon",
+
 			"Shutdown",
+
 			Trigger,
+
 			"0",
+
 			&[],
 		)],
 	)
@@ -45,6 +55,7 @@ fn Fn() {
 
 	assert!(
 		Cleared.is_empty(),
+
 		"the Cocoon trigger clears the diagnostic: {Cleared:?}"
 	);
 }

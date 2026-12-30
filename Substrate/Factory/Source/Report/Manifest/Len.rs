@@ -9,6 +9,7 @@
 //! - Counts the entries as held.
 
 impl Struct {
+
 	/// Number of records.
 	pub fn Len(&self) -> usize { self.Entries.len() }
 }

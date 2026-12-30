@@ -34,10 +34,13 @@
 //!   buffered records before the database.
 //! - `Flush()` commits the buffered records in one redb write transaction and
 //!   returns how many records were committed; an empty batch commits nothing.
-//! - `Prune(Max_Bytes, Clock)` commits the buffered records, then removes the
-//!   oldest records (stored write timestamp, key as tie-break) until the total
-//!   record bytes fit the budget and returns the number removed; `Max_Bytes ==
-//!   0` removes nothing.
+//! - `Prune(Max_Bytes, Clock)` commits the buffered records; when `Max_Bytes >
+//!   0` it first removes every record whose envelope `Version` differs from the
+//!   configuration `Version` the session was opened with (stale collector
+//!   generations), then removes the oldest remaining records (stored write
+//!   timestamp, key as tie-break) until the total record bytes fit the budget,
+//!   and returns the number removed. `Max_Bytes == 0` disables the prune and
+//!   removes nothing.
 //! - `Clear()` commits the buffered records, removes every record and returns
 //!   the number removed.
 //! - `Count()` commits the buffered records and returns the number of stored
@@ -54,7 +57,11 @@
 //! - Write timestamps come from `Hosted::Time::System_Clock` when a batch is
 //!   committed (one stamp per committed batch); the injected `Clock` of `Prune`
 //!   is accepted for the shared GC contract, while eviction order uses the
-//!   stored write timestamps.
+//!   stored write timestamps. Stale-generation eviction compares the envelope
+//!   `Version` with the configuration `Version` the session was opened with;
+//!   records whose header is not a well-formed envelope for the key (corrupt,
+//!   foreign or raw bytes) carry no version and are evicted only by the byte
+//!   budget.
 //! - A failed commit loses the uncommitted batch; a lost record only costs one
 //!   recomputation.
 //! - A session never compacts the file: callers that removed records drop the
@@ -62,6 +69,7 @@
 
 /// The held handle of one fact-scan cache database.
 pub struct Struct {
+
 	Inner:Inner,
 
 	Pending:Mutex<Pending>,
@@ -69,21 +77,26 @@ pub struct Struct {
 	Batch_Records:usize,
 
 	Batch_Bytes:usize,
+
+	Version:String,
 }
 
 enum Inner {
+
 	Write(Tabular::Storage::Open::Access::Write_Db::Struct),
 
 	Read(redb::ReadOnlyDatabase),
 }
 
 struct Pending {
+
 	Records:BTreeMap<String, Vec<u8>>,
 
 	Bytes:usize,
 }
 
 impl Pending {
+
 	fn New() -> Self { Pending { Records:BTreeMap::new(), Bytes:0 } }
 }
 
@@ -91,6 +104,7 @@ impl Pending {
 pub fn Open(
 	Configuration:&Hosted::FactScan::Configuration::Struct,
 ) -> Result<Struct, String> {
+
 	if Configuration.Directory.as_os_str().is_empty() {
 		return Err(String::from(
 			"fact cache directory is empty; cannot open the cache database",
@@ -100,6 +114,7 @@ pub fn Open(
 	std::fs::create_dir_all(&Configuration.Directory).map_err(|Why| {
 		format!(
 			"fact cache directory {}: {Why}",
+
 			Configuration.Directory.display()
 		)
 	})?;
@@ -116,6 +131,7 @@ pub fn Open(
 pub fn Open_Advisory(
 	Configuration:&Hosted::FactScan::Configuration::Struct,
 ) -> Result<Struct, String> {
+
 	match Open(Configuration) {
 		Ok(Session) => Ok(Session),
 
@@ -143,12 +159,15 @@ pub fn Open_Advisory(
 				Batch_Records:Configuration.Batch_Records,
 
 				Batch_Bytes:Configuration.Batch_Bytes,
+
+				Version:Configuration.Version.clone(),
 			})
 		},
 	}
 }
 
 impl Struct {
+
 	fn From_Write(
 		Inner:Tabular::Storage::Open::Access::Write_Db::Struct,
 
@@ -162,6 +181,8 @@ impl Struct {
 			Batch_Records:Configuration.Batch_Records,
 
 			Batch_Bytes:Configuration.Batch_Bytes,
+
+			Version:Configuration.Version.clone(),
 		}
 	}
 
@@ -228,6 +249,7 @@ impl Struct {
 
 		let Table = match Read
 			.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
+
 		{
 			Ok(Table) => Table,
 
@@ -285,6 +307,7 @@ impl Struct {
 		if let Some(Stored) = self.Stored_Raw(Key) {
 			if super::Record::Record_Bytes(&Stored)
 				.is_some_and(|Stored| Stored == Bytes)
+
 			{
 				return Ok(false);
 			}
@@ -303,6 +326,7 @@ impl Struct {
 
 	fn Batch_Full(&self, Pending:&Pending) -> bool {
 		(self.Batch_Records > 0 && Pending.Records.len() >= self.Batch_Records)
+
 			|| (self.Batch_Bytes > 0 && Pending.Bytes >= self.Batch_Bytes)
 	}
 
@@ -380,7 +404,7 @@ impl Struct {
 				.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
 				.map_err(|Why| format!("cache open table: {Why}"))?;
 
-			let mut Entries:Vec<(String, u64, u64)> = Vec::new();
+			let mut Entries:Vec<(String, u64, u64, bool)> = Vec::new();
 
 			let mut Total:u64 = 0;
 
@@ -399,35 +423,50 @@ impl Struct {
 
 				let Length = Bytes.len() as u64;
 
+				let Stale = super::Record::Record_Version(Bytes, &Key)
+					.is_some_and(|Version| Version != self.Version.as_str());
+
 				Total = Total.saturating_add(Length);
 
-				Entries.push((Key, Written, Length));
+				Entries.push((Key, Written, Length, Stale));
 			}
 
-			if Total <= Max_Bytes {
-				drop(Table);
-
-				return Ok(0);
-			}
-
-			Entries.sort_by(|Left, Right| {
-				Left.1.cmp(&Right.1).then_with(|| Left.0.cmp(&Right.0))
-			});
+			let mut Remaining:Vec<(String, u64, u64)> = Vec::new();
 
 			let mut Removed = 0usize;
 
-			for (Key, _, Length) in Entries {
-				if Total <= Max_Bytes {
-					break;
+			for (Key, Written, Length, Stale) in Entries {
+				if Stale {
+					Table
+						.remove(Key.as_str())
+						.map_err(|Why| format!("cache remove {Key}: {Why}"))?;
+
+					Total = Total.saturating_sub(Length);
+
+					Removed += 1;
+				} else {
+					Remaining.push((Key, Written, Length));
 				}
+			}
 
-				Table
-					.remove(Key.as_str())
-					.map_err(|Why| format!("cache remove {Key}: {Why}"))?;
+			if Total > Max_Bytes {
+				Remaining.sort_by(|Left, Right| {
+					Left.1.cmp(&Right.1).then_with(|| Left.0.cmp(&Right.0))
+				});
 
-				Total = Total.saturating_sub(Length);
+				for (Key, _, Length) in Remaining {
+					if Total <= Max_Bytes {
+						break;
+					}
 
-				Removed += 1;
+					Table
+						.remove(Key.as_str())
+						.map_err(|Why| format!("cache remove {Key}: {Why}"))?;
+
+					Total = Total.saturating_sub(Length);
+
+					Removed += 1;
+				}
 			}
 
 			Removed
@@ -487,6 +526,7 @@ impl Struct {
 
 		let Table = match Read
 			.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
+
 		{
 			Ok(Table) => Table,
 
@@ -509,6 +549,7 @@ impl Struct {
 
 		let Table = match Read
 			.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
+
 		{
 			Ok(Table) => Table,
 
@@ -535,6 +576,7 @@ impl Struct {
 }
 
 impl Drop for Struct {
+
 	fn drop(&mut self) { let _ = self.Flush(); }
 }
 
@@ -544,4 +586,5 @@ use std::{
 };
 
 use redb::{ReadableDatabase, ReadableTable, ReadableTableMetadata};
+
 use Hosted::Time::Clock;

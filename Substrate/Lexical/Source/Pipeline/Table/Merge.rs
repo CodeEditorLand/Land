@@ -1,6 +1,7 @@
 //! # Lexical::Pipeline::Table::Merge: Merge
 
 impl super::Struct {
+
 	/// Return this base table with one local table laid over it.
 	///
 	/// Local atoms and shapes win on name; every base row not shadowed stays

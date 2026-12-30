@@ -12,6 +12,7 @@
 
 /// Seconds since the Unix epoch for an ISO-8601 instant.
 pub fn Fn(At:&str) -> Option<i64> {
+
 	let Text = At.trim();
 
 	let Sign_At = Text
@@ -40,7 +41,9 @@ pub fn Fn(At:&str) -> Option<i64> {
 			if Hours_Text.len() != 2
 				|| Minutes_Text.len() != 2
 				|| !Hours_Text.bytes().all(|Byte| Byte.is_ascii_digit())
+
 				|| !Minutes_Text.bytes().all(|Byte| Byte.is_ascii_digit())
+
 			{
 				return None;
 			}
@@ -92,9 +95,13 @@ pub fn Fn(At:&str) -> Option<i64> {
 	};
 
 	if Clock.next().is_some()
+
 		|| !(0..=23).contains(&Hour)
+
 		|| !(0..=59).contains(&Minute)
+
 		|| !(0..=59).contains(&Second)
+
 	{
 		return None;
 	}

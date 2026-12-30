@@ -17,6 +17,7 @@
 //!   stays with `LibraryStore::Derived::Repair`.
 
 pub fn Fn(Store:&Path) -> Result<bool, String> {
+
 	let Key = Canonical(Store);
 
 	if Open_Set().lock().map(|Set| Set.contains(&Key)).unwrap_or(false) {

@@ -1,6 +1,7 @@
 //! # LibraryStore::Build::Generation::Effect::Validate
 
 impl Enum {
+
 	pub fn Validate(&self) -> Result<(), String> {
 		match self {
 			Enum::Write { Path, Producer, .. } => {

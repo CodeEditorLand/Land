@@ -2,6 +2,7 @@
 
 /// Flush the pending duplicate count when one is held.
 pub fn Fn() {
+
 	match Dedup.lock() {
 		Ok(mut State) => {
 			if State.Count > 1 {

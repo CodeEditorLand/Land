@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Contract = Host::Declaration::Contract::Defaults()
 		.into_iter()
 		.next()

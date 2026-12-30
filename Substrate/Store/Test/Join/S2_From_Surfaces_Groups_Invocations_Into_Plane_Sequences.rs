@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Row = |Plane:&str, Mechanism:&str, Key:&str, Method:&str| {
 		let Plane = String::from(Plane);
 
@@ -45,7 +46,9 @@ fn Fn() {
 
 	let Surfaces = vec![
 		Row("RendererMain", "ipcRenderer", "vscode:message", "invoke"),
+
 		Row("RendererMain", "channel-call", "statusbar:set", ""),
+
 		Row("RendererExtHost", "vscode-api", "workspace.openTextDocument", ""),
 	];
 
@@ -66,9 +69,11 @@ fn Fn() {
 	assert!(
 		LibraryStore::Inventory::S2::Family::Sequence::Validate(
 			Path::new(""),
+
 			Main
 		)
 		.is_ok(),
+
 		"the derived sequence validates"
 	);
 
@@ -85,15 +90,18 @@ fn Fn() {
 
 	assert_eq!(
 		Invocation.Args,
+
 		vec![String::from("vscode:message"), String::from("invoke")]
 	);
 
 	assert!(
 		LibraryStore::Inventory::S2::Family::Invocation::Validate(
 			Path::new(""),
+
 			Invocation
 		)
 		.is_ok(),
+
 		"the derived invocation validates"
 	);
 
@@ -116,9 +124,11 @@ fn Fn() {
 	assert!(
 		LibraryStore::Inventory::S2::Family::Flow::Validate(
 			Path::new(""),
+
 			Flow
 		)
 		.is_ok(),
+
 		"the derived flow validates"
 	);
 }

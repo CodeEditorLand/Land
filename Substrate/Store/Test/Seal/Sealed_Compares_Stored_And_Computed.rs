@@ -6,11 +6,13 @@
 
 #[test]
 fn Fn() {
+
 	assert!(Operational::Seal::Sealed::Fn("rule", "R", "abc", "abc").is_ok());
 
 	assert_eq!(
 		Operational::Seal::Sealed::Fn("rule", "R", "abc", "def")
 			.expect_err("a mismatched digest refuses"),
+
 		"rule `R` digest `abc` != computed `def`"
 	);
 }

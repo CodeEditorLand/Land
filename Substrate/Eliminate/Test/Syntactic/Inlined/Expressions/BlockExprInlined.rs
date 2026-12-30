@@ -2,8 +2,10 @@
 
 #[test]
 fn Fn() {
+
 	assert_eliminates(
 		"fn f() { let V = { compute() }; g(V); }",
+
 		"fn f() { g({ compute() }); }",
 	);
 }

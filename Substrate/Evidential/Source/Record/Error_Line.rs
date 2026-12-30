@@ -3,6 +3,7 @@
 /// Render the structured boundary record:
 /// `error	<code>	<message-id>	<subject>	<detail>`.
 pub fn Fn(Code:&str, Message:&str, Subject:&str, Detail:&str) -> String {
+
 	Join::Fn(Enum::Error.Name(), &[Code, Message, Subject, Detail])
 }
 

@@ -1,6 +1,7 @@
 //! # Lexical::Declare::Index::Atom: Atom
 
 impl<'a> super::Struct<'a> {
+
 	/// Find an atom by name and argument arity.
 	pub fn Atom(&self, Name:&str, Arity:usize) -> Option<&'a Declaration> {
 		self.Atom.get(Name).and_then(|List| {

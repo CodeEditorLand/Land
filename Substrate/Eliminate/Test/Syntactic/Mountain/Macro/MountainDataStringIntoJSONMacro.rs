@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_unchanged(
 		r#"pub async fn Fn(
             Service: &CocoonServiceImpl,

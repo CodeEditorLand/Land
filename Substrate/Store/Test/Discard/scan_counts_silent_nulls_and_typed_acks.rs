@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Scan = Discard::Scan_Source::Fn(
 		r#"
 		fn F() {
@@ -37,6 +38,7 @@ fn Fn() {
 		)
 		.expect("macro scan")
 		.Silent,
+
 		1
 	);
 
@@ -56,6 +58,7 @@ fn Fn() {
 
 	assert_eq!(
 		Expression_Macro.Silent, 0,
+
 		"expression macro bodies are outside the AST scan"
 	);
 

@@ -7,6 +7,7 @@ pub fn Fn(
 
 	Table:&[String],
 ) -> Result<Vec<Snapshot>, String> {
+
 	let mut Out:Vec<Snapshot> = Vec::new();
 
 	let Family_Snapshot = crate::Foundation::Family::Snapshot::Fn(Store)?;

@@ -12,6 +12,7 @@
 
 /// Read every derived kind, sorted by kind then key.
 pub fn Fn(Store:&Path) -> Result<Vec<Row::Type>, String> {
+
 	let Snapshot = super::Snapshot::Fn(Store)?;
 
 	let mut Out:Vec<Row::Type> = Vec::new();

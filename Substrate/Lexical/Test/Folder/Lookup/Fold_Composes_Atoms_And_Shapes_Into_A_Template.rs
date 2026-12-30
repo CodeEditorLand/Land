@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Parsed = Parse(
 		r#"
 		atom Key(Key) = quote { #Input.get(#Key) };
@@ -16,16 +17,19 @@ fn Fn() {
 
 	assert_eq!(
 		Render::Text::Fn(&Folder.Fold(Shape[0]).expect("inner folds")),
+
 		"(#X).get(\"inner\")"
 	);
 
 	assert_eq!(
 		Render::Text::Fn(&Folder.Fold(Shape[1]).expect("outer folds")),
+
 		"(#X).get(\"inner\").get(#K)"
 	);
 }
 
 use proc_macro2::{Span, TokenStream};
+
 use Lexical::{
 	Declare::{
 		Block as Block_Module,

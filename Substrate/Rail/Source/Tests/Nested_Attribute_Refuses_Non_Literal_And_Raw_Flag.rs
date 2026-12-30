@@ -11,6 +11,7 @@
 
 #[test]
 fn Fn() {
+
 	let NonLiteral:TokenStream2 = quote::quote! { Rail::when(Window) };
 
 	let Why = Nested_Attribute(&NonLiteral)
@@ -30,6 +31,7 @@ fn Fn() {
 
 	assert_eq!(
 		Nested_Attribute(&BadPath),
+
 		Err(String::from("expected a `Capability/<Name>` path"))
 	);
 

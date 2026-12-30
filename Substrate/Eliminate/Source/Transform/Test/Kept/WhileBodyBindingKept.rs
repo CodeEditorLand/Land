@@ -2,6 +2,7 @@
 
 #[test]
 fn WhileBodyBindingKept() {
+
 	AssertUnchanged(
 		r#"fn f() {
 			let X = expensive();

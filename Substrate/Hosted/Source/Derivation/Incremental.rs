@@ -138,12 +138,14 @@ const SHARD_FLUSH_EVERY:usize = 32;
 const READ_CHUNK:usize = 64;
 
 fn Lock<T>(Value:&Mutex<T>) -> MutexGuard<'_, T> {
+
 	Value.lock().unwrap_or_else(crate::Poison::Recover::Fn)
 }
 
 /// Incremental-cache mode.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Mode {
+
 	/// No cache is read or written; the raw path runs unchanged.
 	Off,
 
@@ -155,6 +157,7 @@ pub enum Mode {
 }
 
 impl Mode {
+
 	/// Parse `LAND_DERIVER_CACHE`; anything unrecognised is `Off`.
 	pub fn From_Env() -> Mode {
 		match crate::Environment::Read::String(CACHE_ENV) {
@@ -178,8 +181,10 @@ pub fn Enabled() -> bool { Mode::From_Env() != Mode::Off }
 
 /// Bounded worker count for parallel reads, walks and hashing.
 pub fn Workers() -> usize {
+
 	crate::Execution::Worker::Resolve_Environment(
 		crate::Execution::Worker::Workload::Derivation,
+
 		crate::Environment::Typed::ReadLandDeriverWorkers(),
 	)
 }
@@ -187,6 +192,7 @@ pub fn Workers() -> usize {
 /// One resolved cache configuration.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Policy {
+
 	/// Cache mode.
 	pub Mode:Mode,
 
@@ -198,6 +204,7 @@ pub struct Policy {
 }
 
 impl Policy {
+
 	/// The uncached raw path.
 	pub fn Off() -> Self { Policy { Mode:Mode::Off, Root:None, Workers:1 } }
 
@@ -229,10 +236,12 @@ thread_local! {
 
 /// RAII guard restoring the enclosing machine version when a fingerprint ends.
 pub(super) struct Machine_Scope {
+
 	Previous:Option<String>,
 }
 
 impl Drop for Machine_Scope {
+
 	fn drop(&mut self) {
 		let Previous = self.Previous.take();
 
@@ -245,6 +254,7 @@ impl Drop for Machine_Scope {
 /// Enter a machine fingerprint scope for `Version`; the base-key cache is
 /// only consulted while a scope is active.
 pub(super) fn Enter_Machine(Version:&str) -> Machine_Scope {
+
 	let Previous = MACHINE_VERSION
 		.with(|Slot| Slot.borrow_mut().replace(Version.to_string()));
 
@@ -252,12 +262,14 @@ pub(super) fn Enter_Machine(Version:&str) -> Machine_Scope {
 }
 
 fn Current_Machine() -> Option<String> {
+
 	MACHINE_VERSION.with(|Slot| Slot.borrow().clone())
 }
 
 /// One ordered part of a raw-byte fingerprint.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Part {
+
 	/// Literal bytes appended as one length-prefixed part
 	/// (`Fingerprint::Bytes`).
 	Bytes(Vec<u8>),
@@ -269,6 +281,7 @@ pub enum Part {
 }
 
 impl Part {
+
 	/// One length-prefixed UTF-8 text part (`Fingerprint::Text`).
 	pub fn Text(Text:&str) -> Self { Part::Bytes(Text.as_bytes().to_vec()) }
 
@@ -298,6 +311,7 @@ impl Part {
 /// One file's metadata stamp; every field participates in the cache signature.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Stamp {
+
 	/// File size in bytes.
 	pub Size:u64,
 
@@ -338,6 +352,7 @@ pub struct Stamp {
 /// Read the metadata stamp of one path.
 #[cfg(unix)]
 fn Stamp_Of(Path:&Path) -> io::Result<Stamp> {
+
 	use std::os::unix::fs::MetadataExt;
 
 	let Meta = std::fs::metadata(Path)?;
@@ -381,6 +396,7 @@ fn Stamp_Of(Path:&Path) -> io::Result<Stamp> {
 /// Read the Windows change time (FILETIME ticks) of an open file handle.
 #[cfg(windows)]
 fn Change_Time(File:&std::fs::File) -> Option<i64> {
+
 	use std::os::windows::io::AsRawHandle;
 
 	#[repr(C)]
@@ -425,8 +441,11 @@ fn Change_Time(File:&std::fs::File) -> Option<i64> {
 	let Succeeded = unsafe {
 		GetFileInformationByHandleEx(
 			File.as_raw_handle() as *mut std::ffi::c_void,
+
 			0,
+
 			&mut Info as *mut File_Basic_Info as *mut std::ffi::c_void,
+
 			std::mem::size_of::<File_Basic_Info>() as u32,
 		)
 	};
@@ -437,6 +456,7 @@ fn Change_Time(File:&std::fs::File) -> Option<i64> {
 /// Read the Windows NTFS file index and volume serial of an open file handle.
 #[cfg(windows)]
 fn File_Identity(File:&std::fs::File) -> Option<(u64, u64)> {
+
 	use std::os::windows::io::AsRawHandle;
 
 	#[repr(C)]
@@ -503,12 +523,14 @@ fn File_Identity(File:&std::fs::File) -> Option<(u64, u64)> {
 	let Succeeded = unsafe {
 		GetFileInformationByHandle(
 			File.as_raw_handle() as *mut std::ffi::c_void,
+
 			&mut Info,
 		)
 	};
 
 	(Succeeded != 0).then(|| {
 		let File_ID = (u64::from(Info.File_Index_High) << 32)
+
 			| u64::from(Info.File_Index_Low);
 
 		(File_ID, u64::from(Info.Volume_Serial_Number))
@@ -519,6 +541,7 @@ fn File_Identity(File:&std::fs::File) -> Option<(u64, u64)> {
 /// time and file identity through an open handle).
 #[cfg(windows)]
 fn Stamp_Of(Path:&Path) -> io::Result<Stamp> {
+
 	use std::os::windows::fs::MetadataExt;
 
 	let Meta = std::fs::metadata(Path)?;
@@ -571,6 +594,7 @@ fn Stamp_Of(Path:&Path) -> io::Result<Stamp> {
 /// Read the metadata stamp of one path (other platforms: untrusted).
 #[cfg(not(any(unix, windows)))]
 fn Stamp_Of(Path:&Path) -> io::Result<Stamp> {
+
 	let Meta = std::fs::metadata(Path)?;
 
 	let (Modified, Modified_Nanos) = Meta
@@ -611,10 +635,12 @@ fn Stamp_Of(Path:&Path) -> io::Result<Stamp> {
 }
 
 fn Normalized_Path(Path:&Path) -> PathBuf {
+
 	std::path::absolute(Path).unwrap_or_else(|_| Path.to_path_buf())
 }
 
 fn Raw_Digest(Path:&Path) -> io::Result<(String, u64)> {
+
 	let Bytes = std::fs::read(Path)?;
 
 	let SHA = crate::Digest::Bytes::Fn(&Bytes);
@@ -628,6 +654,7 @@ fn Raw_Digest(Path:&Path) -> io::Result<(String, u64)> {
 ///
 /// Returns the underlying I/O error when the file cannot be read.
 pub fn File_Digest_IO(Path:&Path) -> io::Result<(String, u64)> {
+
 	File_Digest_Policy(&Policy::From_Env(), Path)
 }
 
@@ -641,6 +668,7 @@ pub fn File_Digest_With(
 
 	Path:&Path,
 ) -> io::Result<(String, u64)> {
+
 	File_Digest_Policy(Policy, Path)
 }
 
@@ -650,12 +678,14 @@ pub fn File_Digest_With(
 ///
 /// Returns `read <path>: <error>` when the file cannot be read.
 pub fn File_Digest(Path:&Path) -> Result<(String, u64), String> {
+
 	File_Digest_IO(Path)
 		.map_err(|Why| format!("read {}: {Why}", Path.display()))
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 struct Digest_Record {
+
 	#[serde(flatten)]
 	Stamp:Stamp,
 
@@ -665,6 +695,7 @@ struct Digest_Record {
 }
 
 impl Digest_Record {
+
 	fn Of(Stamp:&Stamp, SHA256:&str, Bytes:u64) -> Self {
 		Digest_Record { Stamp:*Stamp, SHA256:SHA256.to_string(), Bytes }
 	}
@@ -672,6 +703,7 @@ impl Digest_Record {
 
 #[derive(Serialize, Deserialize)]
 struct Shard_File {
+
 	Schema:String,
 
 	Entries:HashMap<String, Digest_Record>,
@@ -679,18 +711,21 @@ struct Shard_File {
 
 #[derive(Serialize)]
 struct Shard_Out<'a> {
+
 	Schema:&'a str,
 
 	Entries:&'a HashMap<String, Digest_Record>,
 }
 
 struct Shard_State {
+
 	Entries:HashMap<String, Digest_Record>,
 
 	Dirty:usize,
 }
 
 struct Digest_Memo {
+
 	Stamp:Stamp,
 
 	SHA256:String,
@@ -699,6 +734,7 @@ struct Digest_Memo {
 }
 
 struct Digest_State {
+
 	Root:Option<PathBuf>,
 
 	Entries:HashMap<PathBuf, Digest_Memo>,
@@ -707,6 +743,7 @@ struct Digest_State {
 }
 
 impl Digest_State {
+
 	fn Empty() -> Self {
 		Digest_State {
 			Root:None,
@@ -775,6 +812,7 @@ impl Digest_State {
 
 		self.Entries.insert(
 			File_Path.clone(),
+
 			Digest_Memo { Stamp:*Stamp, SHA256:SHA256.to_string(), Bytes },
 		);
 
@@ -811,12 +849,14 @@ impl Digest_State {
 }
 
 fn Digest_State() -> &'static Mutex<Digest_State> {
+
 	static STATE:OnceLock<Mutex<Digest_State>> = OnceLock::new();
 
 	STATE.get_or_init(|| Mutex::new(Digest_State::Empty()))
 }
 
 fn Shard_Of(Path:&Path) -> u8 {
+
 	let Text = Path.to_string_lossy();
 
 	let Hash = crate::Digest::Bytes::Fn(Text.as_bytes());
@@ -825,10 +865,12 @@ fn Shard_Of(Path:&Path) -> u8 {
 }
 
 fn Shard_Path(Root:&Path, Shard:u8) -> PathBuf {
+
 	Root.join("digests").join(format!("{Shard:02x}.json"))
 }
 
 fn Flush_Shard(Root:&Path, Shard:u8, State:&mut Shard_State) {
+
 	let Ok(Text) = serde_json::to_string(&Shard_Out {
 		Schema:DIGEST_RECORD_SCHEMA,
 
@@ -851,6 +893,7 @@ fn Flush_Shard(Root:&Path, Shard:u8, State:&mut Shard_State) {
 
 /// Flush every dirty digest shard of the current cache root (best effort).
 pub fn Flush() {
+
 	let mut State = Lock(Digest_State());
 
 	if let Some(Root) = State.Root.clone() {
@@ -863,6 +906,7 @@ pub fn Flush() {
 /// Dirty digest shards of the current root are flushed first so a concurrent
 /// reader/test that shares the process memo does not lose its pending record.
 pub fn Clear(Root:&Path) {
+
 	{
 		let mut State = Lock(Digest_State());
 
@@ -889,6 +933,7 @@ pub fn Clear(Root:&Path) {
 }
 
 fn File_Digest_Policy(Policy:&Policy, Path:&Path) -> io::Result<(String, u64)> {
+
 	if Policy.Mode == Mode::Off {
 		return Raw_Digest(Path);
 	}
@@ -943,6 +988,7 @@ fn File_Digest_Policy(Policy:&Policy, Path:&Path) -> io::Result<(String, u64)> {
 
 			State.Entries.insert(
 				Path_Key.clone(),
+
 				Digest_Memo { Stamp, SHA256:SHA256.clone(), Bytes },
 			);
 
@@ -970,6 +1016,7 @@ fn File_Digest_Policy(Policy:&Policy, Path:&Path) -> io::Result<(String, u64)> {
 
 /// Seed the digest cache from bytes already read for a raw fingerprint.
 fn Seed_Digest(Policy:&Policy, Path:&Path, Stamp:&Stamp, Bytes:&[u8]) {
+
 	if Policy.Mode == Mode::Off || !Stamp.Is_File || !Stamp.Trusted {
 		return;
 	}
@@ -996,15 +1043,20 @@ fn Seed_Digest(Policy:&Policy, Path:&Path, Stamp:&Stamp, Bytes:&[u8]) {
 
 	State.Insert(
 		Path_Key,
+
 		Stamp,
+
 		&SHA256,
+
 		Bytes.len() as u64,
+
 		Policy.Root.as_deref(),
 	);
 }
 
 #[derive(Serialize, Deserialize)]
 struct Key_Record {
+
 	Schema:String,
 
 	Machine:String,
@@ -1019,12 +1071,14 @@ struct Key_Record {
 }
 
 struct Key_Memo {
+
 	Entries:HashMap<String, Key>,
 
 	Order:VecDeque<String>,
 }
 
 fn Key_Memo() -> &'static Mutex<Key_Memo> {
+
 	static MEMO:OnceLock<Mutex<Key_Memo>> = OnceLock::new();
 
 	MEMO.get_or_init(|| {
@@ -1033,10 +1087,12 @@ fn Key_Memo() -> &'static Mutex<Key_Memo> {
 }
 
 fn Key_Memo_Get(Slot:&str) -> Option<Key> {
+
 	Lock(Key_Memo()).Entries.get(Slot).cloned()
 }
 
 fn Key_Memo_Put(Slot:String, Value:Key) {
+
 	let mut Memo = Lock(Key_Memo());
 
 	if Memo.Entries.contains_key(&Slot) {
@@ -1059,10 +1115,12 @@ fn Key_Memo_Put(Slot:String, Value:Key) {
 }
 
 fn Slot_Of(Machine:&str, Domain:&str, Version:&str, Descriptor:&str) -> String {
+
 	format!("{Machine}\u{1f}{Domain}\u{1f}{Version}\u{1f}{Descriptor}")
 }
 
 fn Key_Record_Path(Root:&Path, Slot:&str) -> PathBuf {
+
 	Root.join("keys")
 		.join(format!("{}.json", crate::Digest::Bytes::Fn(Slot.as_bytes())))
 }
@@ -1080,6 +1138,7 @@ fn Read_Key_Record(
 
 	Signature:&str,
 ) -> Option<Key> {
+
 	let Text = std::fs::read_to_string(Key_Record_Path(Root, Slot)).ok()?;
 
 	let Record:Key_Record = serde_json::from_str(&Text).ok()?;
@@ -1117,6 +1176,7 @@ fn Write_Key_Record(
 
 	Value:&Key,
 ) {
+
 	let Record = Key_Record {
 		Schema:KEY_RECORD_SCHEMA.to_string(),
 
@@ -1136,6 +1196,7 @@ fn Write_Key_Record(
 	};
 
 	if crate::File::WriteAtomic::Fn(&Key_Record_Path(Root, Slot), &Text).is_ok()
+
 	{
 		Prune_Key_Dir(&Root.join("keys"));
 	}
@@ -1144,6 +1205,7 @@ fn Write_Key_Record(
 /// Keep the key directory bounded: when it exceeds `KEY_FILES_BOUND` records,
 /// delete the oldest files (by mtime) until only the bound remains.
 fn Prune_Key_Dir(Directory:&Path) {
+
 	let Ok(Entries) = std::fs::read_dir(Directory) else {
 		return;
 	};
@@ -1179,20 +1241,24 @@ fn Prune_Key_Dir(Directory:&Path) {
 }
 
 fn Feed(Stream:&mut crate::Digest::Stream::Struct, Bytes:&[u8]) {
+
 	Stream.Update(&(Bytes.len() as u64).to_le_bytes());
 
 	Stream.Update(Bytes);
 }
 
 fn Feed_I64(Stream:&mut crate::Digest::Stream::Struct, Value:i64) {
+
 	Stream.Update(&(Value as u64).to_le_bytes());
 }
 
 fn Feed_U32(Stream:&mut crate::Digest::Stream::Struct, Value:u32) {
+
 	Stream.Update(&Value.to_le_bytes());
 }
 
 fn Feed_Stamp(Stream:&mut crate::Digest::Stream::Struct, Stamp:&Stamp) {
+
 	Stream.Update(&[u8::from(Stamp.Is_File), u8::from(Stamp.Trusted)]);
 
 	Stream.Update(&Stamp.Size.to_le_bytes());
@@ -1229,6 +1295,7 @@ fn Signature_Of(
 
 	Stamps:&[Stamp],
 ) -> String {
+
 	let mut Stream = crate::Digest::Stream::Struct::New();
 
 	Feed(&mut Stream, b"land.derivation-fingerprint-signature/1");
@@ -1291,6 +1358,7 @@ fn Build_Raw(
 
 	Seed:Option<(&Policy, &[Stamp])>,
 ) -> Result<Fingerprint, Error> {
+
 	let Total_Files =
 		Parts.iter().filter(|Each| matches!(Each, Part::File { .. })).count();
 
@@ -1316,6 +1384,7 @@ fn Build_Raw(
 					let Bytes = std::fs::read(Path).map_err(|Why| {
 						Error::Input(
 							"Fingerprint",
+
 							format!("{}: {Why}", Path.display()),
 						)
 					})?;
@@ -1377,6 +1446,7 @@ fn Build_Raw(
 				let Read = match Chunk_Reads
 					.get_mut(Ordinal - Chunk_Start)
 					.and_then(Option::take)
+
 				{
 					Some(Read) => Read,
 
@@ -1386,6 +1456,7 @@ fn Build_Raw(
 				let Bytes = Read.map_err(|Why| {
 					Error::Input(
 						"Fingerprint",
+
 						format!("{}: {Why}", Path.display()),
 					)
 				})?;
@@ -1426,6 +1497,7 @@ pub fn Fingerprint_Of(
 
 	Parts:&[Part],
 ) -> Result<Fingerprint, Error> {
+
 	Fingerprint_With(&Policy::From_Env(), Domain, Version, Descriptor, Parts)
 }
 
@@ -1452,6 +1524,7 @@ pub fn Fingerprint_With(
 
 	Parts:&[Part],
 ) -> Result<Fingerprint, Error> {
+
 	let Machine = Current_Machine();
 
 	let Machine = match Machine.as_deref() {
@@ -1555,8 +1628,11 @@ pub fn Fingerprint_With(
 
 	let Raw_Key = Key::Of(&[
 		Machine.as_bytes(),
+
 		Domain.as_bytes(),
+
 		Version.as_bytes(),
+
 		Fp.As_Bytes(),
 	]);
 
@@ -1576,6 +1652,7 @@ pub fn Fingerprint_With(
 /// Outcome of one cancellable ordered parallel map.
 #[derive(Debug)]
 pub enum Map_Outcome<R, E> {
+
 	/// Every item produced a value, in item order.
 	Completed(Vec<R>),
 
@@ -1597,7 +1674,9 @@ pub fn Parallel_Map<T, R>(
 ) -> Vec<R>
 where
 	T: Sync,
+
 	R: Send, {
+
 	let Count = Items.len();
 
 	let Workers = Workers
@@ -1635,6 +1714,7 @@ where
 
 	for (Index, Value) in
 		Collected.into_inner().unwrap_or_else(|Each| Each.into_inner())
+
 	{
 		if let Some(Slot) = Ordered.get_mut(Index) {
 			*Slot = Some(Value);
@@ -1669,8 +1749,11 @@ pub fn Parallel_Try_Map<T, R, E>(
 ) -> Map_Outcome<R, E>
 where
 	T: Sync,
+
 	R: Send,
+
 	E: Send, {
+
 	let Count = Items.len();
 
 	let Cancelled = || Cancel.is_some_and(|Flag| Flag.load(Ordering::Relaxed));
@@ -1739,6 +1822,7 @@ where
 
 	for (Index, Value) in
 		Collected.into_inner().unwrap_or_else(|Each| Each.into_inner())
+
 	{
 		if let Some(Slot) = Ordered.get_mut(Index) {
 			*Slot = Some(Value);
@@ -1789,6 +1873,7 @@ fn Visit_Directories(
 
 	Follow_Links:bool,
 ) {
+
 	loop {
 		let Directory = { Lock(Queue).pop() };
 
@@ -1846,6 +1931,7 @@ pub fn Walk_Files(
 
 	Workers:usize,
 ) -> Vec<PathBuf> {
+
 	let Queue:Mutex<Vec<PathBuf>> = Mutex::new(Vec::new());
 
 	let Out:Mutex<Vec<PathBuf>> = Mutex::new(Vec::new());

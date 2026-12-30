@@ -7,13 +7,18 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("variant");
 
 	LibraryStore::Runtime::Publish::Fn(
 		&Fixture.Store(),
+
 		"Rest",
+
 		"Tree",
+
 		&Fixture.Tree(),
+
 		"Static",
 	)
 	.expect("publishes");

@@ -9,6 +9,7 @@
 //! - Only `Completed` passes.
 
 impl super::Struct {
+
 	/// Whether the invocation succeeded.
 	pub fn Passed(&self) -> bool {
 		self.Outcome == super::super::Outcome::Enum::Completed

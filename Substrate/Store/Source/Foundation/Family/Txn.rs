@@ -9,6 +9,7 @@ pub fn Fn<T>(
 
 	Work:impl FnOnce() -> Result<T, String>,
 ) -> Result<T, String> {
+
 	if Active.with(|Cell| Cell.borrow().is_some()) {
 		return Work();
 	}

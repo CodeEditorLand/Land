@@ -22,6 +22,7 @@ pub fn Fn(
 
 	Input:&str,
 ) -> Result<Vec<crate::Workflow::Step::Type>, String> {
+
 	if Profile.is_empty() {
 		return Err(String::from("a procedure plan needs a profile"));
 	}

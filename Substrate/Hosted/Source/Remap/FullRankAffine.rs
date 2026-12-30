@@ -16,12 +16,14 @@
 /// A full-rank integer affine map over fixed-size vectors.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct FullRankAffine<const N: usize> {
+
 	Matrix:[[i64; N]; N],
 
 	Offset:[i64; N],
 }
 
 impl<const N: usize> FullRankAffine<N> {
+
 	/// Builds `A * k + b` when `A` has full column rank.
 	pub fn New(
 		Matrix:[[i64; N]; N],
@@ -44,6 +46,7 @@ impl<const N: usize> FullRankAffine<N> {
 }
 
 impl<const N: usize> RemapDescriptor for FullRankAffine<N> {
+
 	type SourceKey = [i64; N];
 
 	type DestinationKey = [i64; N];
@@ -75,12 +78,14 @@ impl<const N: usize> RemapDescriptor for FullRankAffine<N> {
 }
 
 impl<const N: usize> StructuralInjectivity for FullRankAffine<N> {
+
 	fn Structural_Proof(&self) -> Result<StructuralProof, Refusal> {
 		Ok(StructuralProof::FullRankAffine)
 	}
 }
 
 fn Determinant<const N: usize>(Matrix:&[[i64; N]; N]) -> Option<i128> {
+
 	if N == 0 {
 		return Some(1);
 	}

@@ -10,6 +10,7 @@
 //! - Decreases as values are queued and rises as they are received.
 
 impl<T> super::Port<T> {
+
 	/// Return the remaining buffer capacity.
 	pub fn capacity(&self) -> usize { self.sender.capacity() }
 }

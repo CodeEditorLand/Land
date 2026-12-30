@@ -11,6 +11,7 @@
 
 /// Renders the `Replay` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
+
 	let State = crate::Foundation::Replay::Fn(Store)?;
 
 	Ok(Model::Replay::Fn(Element, "working-tree", &State))

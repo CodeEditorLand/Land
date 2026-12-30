@@ -15,5 +15,6 @@ pub fn Fn<T>(
 
 	Parts:&[&str],
 ) -> Result<Vec<T>, String> {
+
 	super::Cells_In::Fn(Read, crate::Cell::Embed::Cell_Of_Path::Fn(Parts)?)
 }

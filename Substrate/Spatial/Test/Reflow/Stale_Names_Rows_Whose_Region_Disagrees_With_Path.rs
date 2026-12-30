@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Dirty = Record::New("dirty", &format!("{Root_Key}>{Child_Key}"), "");
 
 	let Wrong = Record::New("wrong", Root_Key, Child_Key);
@@ -18,6 +19,7 @@ fn Fn() {
 
 	assert_eq!(
 		Stale(&[Record::New("empty", "", "nonempty")]),
+
 		vec![String::from("empty")]
 	);
 }

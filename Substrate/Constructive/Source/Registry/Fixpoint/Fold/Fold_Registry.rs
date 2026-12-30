@@ -26,6 +26,7 @@
 /// and `DIGEST` matches the `|`-joined cells. A mismatch is a failed
 /// settlement.
 pub fn Fn(Text:&str) -> Result<(usize, String, Vec<Vec<String>>), String> {
+
 	let File = syn::parse_file(Text).map_err(|Each| {
 		format!("fold: generated text does not parse: {Each}")
 	})?;
@@ -232,6 +233,7 @@ pub fn Fn(Text:&str) -> Result<(usize, String, Vec<Vec<String>>), String> {
 	if Count != Rows.len() {
 		return Err(format!(
 			"fold: COUNT {Count} does not match {} folded rows",
+
 			Rows.len()
 		));
 	}
@@ -268,9 +270,12 @@ mod Tests {
 
 		assert_eq!(
 			Rows,
+
 			vec![vec![
 				String::from("a"),
+
 				String::from("1"),
+
 				String::from("true")
 			]]
 		);
@@ -295,6 +300,7 @@ mod Tests {
 
 		assert!(
 			Fault.contains("neither a string, an integer nor a bool"),
+
 			"{Fault}"
 		);
 	}
@@ -344,7 +350,9 @@ mod Tests {
 
 		for (Name, Extra) in [
 			("COUNT", "pub const COUNT:usize = 0;\n"),
+
 			("DIGEST", "pub const DIGEST:&str = \"x\";\n"),
+
 			("ALL", "pub const ALL:&[(&str, &str)] = &[];\n"),
 		] {
 			let Fault = super::Fn(&format!("{Base}{Extra}"))
@@ -352,6 +360,7 @@ mod Tests {
 
 			assert!(
 				Fault.contains(Name) && Fault.contains("more than once"),
+
 				"{Name}: {Fault}"
 			);
 		}
@@ -373,6 +382,7 @@ mod Tests {
 
 		assert_eq!(
 			Digest,
+
 			"936516b60d7b5f6268f5cdd86d65c30a3bb259bff5334e3968e5b5c918b62ed7"
 		);
 

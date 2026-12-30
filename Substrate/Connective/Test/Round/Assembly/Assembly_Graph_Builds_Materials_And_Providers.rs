@@ -2,11 +2,16 @@
 
 #[test]
 fn Fn() {
+
 	let Graph = Compositional::Graph::Fold::Assembly_Graph::Fn(
 		"Core",
+
 		&["Seal".to_string()],
+
 		&["clock".to_string()],
+
 		&["table".to_string()],
+
 		&[],
 	)
 	.expect("assembly graph");
@@ -37,6 +42,7 @@ use Compositional::Graph::{
 		Port_Kind::Enum as Port_Kind,
 	},
 };
+
 use Operational::Activation::{
 	Activation,
 	Cue,

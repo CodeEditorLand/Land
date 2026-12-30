@@ -20,6 +20,7 @@
 /// Why a job submission or control request did not yield a value.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum JobError<E> {
+
 	/// The job returned an error or settled `Failed`.
 	Failed(E),
 

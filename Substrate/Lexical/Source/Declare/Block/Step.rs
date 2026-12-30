@@ -3,6 +3,7 @@
 /// One step of a pipe: a name and its raw argument pieces.
 #[derive(Debug, Clone)]
 pub struct Struct {
+
 	/// The atom or shape name.
 	pub Name:String,
 

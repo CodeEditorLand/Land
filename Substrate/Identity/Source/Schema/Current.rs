@@ -9,6 +9,7 @@
 //! - Fixed at 2.
 
 impl Type {
+
 	/// The schema a new capture writes.
 	pub const Current:Type = Type(2);
 }

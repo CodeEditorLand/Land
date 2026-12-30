@@ -2,20 +2,28 @@
 
 #[test]
 fn Fn() {
+
 	let One = Provider::New(
 		"Archive.Store.Redb",
+
 		"Archive/Store",
+
 		"Shared::Store::Ledger",
+
 		Qualification::New("Archive/Store", "receipt:Archive.Store#1"),
 	);
 
 	assert!(
 		Providers_Qualified(&[
 			One.clone(),
+
 			Provider::New(
 				"Archive.Store.Memory",
+
 				"Archive/Store",
+
 				"Shared::Store::Memory",
+
 				Qualification::New("Archive/Store", "receipt:Archive.Store#2"),
 			)
 			.clone()
@@ -28,10 +36,14 @@ fn Fn() {
 	assert!(
 		Providers_Qualified(&[
 			One,
+
 			Provider::New(
 				"Archive.Store.Memory",
+
 				"Archive/Store",
+
 				"Shared::Store::Memory",
+
 				Qualification::default(),
 			)
 		])

@@ -18,6 +18,7 @@
 pub fn Fn(
 	Steps:&[crate::Workflow::Step::Type],
 ) -> Result<crate::Workflow::Receipt::Type, String> {
+
 	if Steps.is_empty() {
 		return Err(String::from("a procedure receipt needs steps"));
 	}
@@ -26,6 +27,7 @@ pub fn Fn(
 		if Step.Outcome != "Settled" {
 			return Err(format!(
 				"step `{}` is {}: only a settled plan has a receipt",
+
 				Step.ID, Step.Outcome
 			));
 		}

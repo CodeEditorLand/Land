@@ -1,12 +1,14 @@
 //! # Reactor::Conformance::Certificate: earned fidelity for one surface family
 
 use crate::Routing::Fidelity;
+
 use super::OracleKind;
 
 /// Fidelity evidence aggregated for one `(surface, family)` pair, identified
 /// ASCII case-insensitively.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Certificate {
+
 	/// Surface the certificate covers.
 	pub surface:String,
 
@@ -37,11 +39,13 @@ pub struct Certificate {
 }
 
 impl Certificate {
+
 	/// Whether this certificate earns `Exact`: it has at least one check,
 	/// every check passed, and at least one contributing suite is
 	/// behavioural.
 	pub fn is_exact(&self) -> bool {
 		self.oracle.can_certify_exact()
+
 			&& self.checks > 0
 			&& self.passed == self.checks
 			&& self.failed == 0

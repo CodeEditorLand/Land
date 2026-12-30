@@ -20,11 +20,13 @@ use super::{Descriptor, Mechanism, Plane, SchemaSummary};
 /// Sorted, duplicate-free collection of schema descriptors.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Schema {
+
 	/// Descriptors sorted by `id`, unique by `id`.
 	descriptors:Vec<Descriptor>,
 }
 
 impl Schema {
+
 	/// Build a schema: sort by id, keeping the first descriptor per duplicate
 	/// id.
 	pub fn new(mut Descriptors:Vec<Descriptor>) -> Self {

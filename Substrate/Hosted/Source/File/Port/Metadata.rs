@@ -20,6 +20,7 @@
 /// Adapter-independent metadata for one path.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Struct {
+
 	/// The target kind, or `Symbolic_Link` for an unfollowed link.
 	pub Kind:Entry_Kind,
 
@@ -40,6 +41,7 @@ pub struct Struct {
 }
 
 impl Struct {
+
 	/// Maps OS metadata and a separate symlink flag.
 	pub fn From_Std(Metadata:&std::fs::Metadata, Symlink:bool) -> Self {
 		let Kind = if Metadata.is_dir() {
@@ -81,6 +83,7 @@ impl Struct {
 }
 
 fn Millis(Time:Option<SystemTime>) -> u64 {
+
 	Time.and_then(|Each| Each.duration_since(SystemTime::UNIX_EPOCH).ok())
 		.map_or(0, |Duration| Duration.as_millis() as u64)
 }

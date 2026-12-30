@@ -23,12 +23,14 @@
 use std::sync::Arc;
 
 use ::Reactor::Operation::{OperationError, Outcome, SubmitError};
+
 use tokio::sync::Notify;
 
 use super::Operation_Support::{eventually, forward, next, runtime};
 
 #[test]
 fn Delivers_Success_And_Failure_By_Key() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(64, 8);
 
@@ -50,6 +52,7 @@ fn Delivers_Success_And_Failure_By_Key() {
 
 		assert_eq!(
 			failure.wait().await,
+
 			Err(OperationError::Failed("boom".to_owned()))
 		);
 
@@ -63,6 +66,7 @@ fn Delivers_Success_And_Failure_By_Key() {
 				.find(|(key, _)| *key == success_key)
 				.expect("success completion keyed by the submitted key")
 				.1,
+
 			Outcome::Completed(7)
 		);
 
@@ -72,6 +76,7 @@ fn Delivers_Success_And_Failure_By_Key() {
 				.find(|(key, _)| *key == failure_key)
 				.expect("failure completion keyed by the submitted key")
 				.1,
+
 			Outcome::Failed("boom".to_owned())
 		);
 
@@ -101,6 +106,7 @@ fn Delivers_Success_And_Failure_By_Key() {
 
 #[test]
 fn Routes_Completions_In_Settlement_Order() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(64, 8);
 
@@ -124,6 +130,7 @@ fn Routes_Completions_In_Settlement_Order() {
 
 		assert_eq!(
 			next(&mut events).await,
+
 			(immediate.key(), Outcome::Completed(2))
 		);
 
@@ -135,6 +142,7 @@ fn Routes_Completions_In_Settlement_Order() {
 
 		assert_eq!(
 			next(&mut events).await,
+
 			(waiting_key, Outcome::Completed(1))
 		);
 
@@ -152,6 +160,7 @@ fn Routes_Completions_In_Settlement_Order() {
 
 #[test]
 fn Detach_Lets_Completion_Route_Without_Caller() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(64, 4);
 
@@ -182,6 +191,7 @@ fn Detach_Lets_Completion_Route_Without_Caller() {
 
 #[test]
 fn Closed_Mailbox_Refuses_Admission() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(8, 4);
 
@@ -198,6 +208,7 @@ fn Closed_Mailbox_Refuses_Admission() {
 				_ => panic!("a closed mailbox refuses try_submit"),
 			})
 			.await,
+
 			Ok(1)
 		);
 
@@ -208,6 +219,7 @@ fn Closed_Mailbox_Refuses_Admission() {
 				_ => panic!("a closed mailbox refuses submit"),
 			})
 			.await,
+
 			Ok(2)
 		);
 

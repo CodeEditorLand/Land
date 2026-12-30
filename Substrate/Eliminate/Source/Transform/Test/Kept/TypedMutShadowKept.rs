@@ -2,6 +2,7 @@
 
 #[test]
 fn TypedMutShadowKept() {
+
 	AssertUnchanged("fn f() { let X = 5; { let mut X: i32 = 2; g(X); } }");
 }
 

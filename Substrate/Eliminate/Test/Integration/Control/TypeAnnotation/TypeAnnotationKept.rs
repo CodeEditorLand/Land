@@ -4,8 +4,10 @@
 
 #[test]
 fn TypeAnnotationKept() {
+
 	crate::Support::TransformSupport::AssertEliminates::Fn(
 		"fn f() { let X: i32 = 5; g(X); }",
+
 		"fn f() { g({ let Eliminated: i32 = 5; Eliminated }); }",
 	);
 }

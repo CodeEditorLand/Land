@@ -14,6 +14,7 @@
 /// The recovery action chosen for a failed operation.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Action {
+
 	/// Try the operation again under the policy budget.
 	Retry,
 
@@ -34,13 +35,19 @@ pub enum Action {
 }
 
 impl Action {
+
 	/// Every action in declaration order.
 	pub const ALL:[Self; 6] = [
 		Self::Retry,
+
 		Self::Fallback,
+
 		Self::Degrade,
+
 		Self::Refuse,
+
 		Self::Report,
+
 		Self::Fatal,
 	];
 
@@ -83,6 +90,7 @@ impl Action {
 }
 
 impl std::fmt::Display for Action {
+
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter.write_str(self.as_str())
 	}

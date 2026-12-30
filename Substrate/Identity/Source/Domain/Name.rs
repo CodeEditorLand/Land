@@ -38,6 +38,7 @@ pub fn Fn(
 
 	Profile:Profile::Enum,
 ) -> Type::Type {
+
 	let Name = match (Schema.Value(), Profile) {
 		(1, Profile::Enum::Declared) => {
 			format!("Land.Identity.{}.v1", Question.Text())
@@ -46,7 +47,9 @@ pub fn Fn(
 		(Value, Profile) => {
 			format!(
 				"Land.Identity.{}.v{Value}.{}",
+
 				Question.Text(),
+
 				Profile.Name()
 			)
 		},

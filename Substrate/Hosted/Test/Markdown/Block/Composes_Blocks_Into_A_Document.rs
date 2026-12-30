@@ -18,8 +18,10 @@
 /// expected text.
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		Markdown::Block::Heading::Fn(1, "Water overrides"),
+
 		"# Water overrides"
 	);
 
@@ -27,36 +29,52 @@ fn Fn() {
 
 	assert_eq!(
 		Markdown::Block::Paragraph::Fn("  First line\nsecond line  "),
+
 		"First line\nsecond line"
 	);
 
 	assert_eq!(
 		Markdown::Block::Bullet::Fn(&["alpha", "beta"]),
+
 		concat!("- alpha\n", "- beta")
 	);
 
 	assert_eq!(
 		Markdown::Block::CodeBlock::Fn("rust", "fn main() {}\n\n"),
+
 		concat!("```rust\n", "fn main() {}\n", "```")
 	);
 
 	assert_eq!(
 		Markdown::Block::Document::Fn(&[
 			Markdown::Block::Heading::Fn(1, "Title"),
+
 			Markdown::Block::Paragraph::Fn("Body"),
+
 			Markdown::Block::Bullet::Fn(&["one", "two"]),
+
 			Markdown::Block::CodeBlock::Fn("rust", "let x = 1;\n"),
 		]),
+
 		concat!(
 			"# Title\n",
+
 			"\n",
+
 			"Body\n",
+
 			"\n",
+
 			"- one\n",
+
 			"- two\n",
+
 			"\n",
+
 			"```rust\n",
+
 			"let x = 1;\n",
+
 			"```\n"
 		)
 	);

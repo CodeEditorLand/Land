@@ -1,6 +1,7 @@
 //! # Spatial::Test::Reflow::Support::Record::New
 
 impl super::Struct {
+
 	pub fn New(ID:&str, Path:&str, Region:&str) -> Self {
 		Self {
 			ID:ID.to_string(),

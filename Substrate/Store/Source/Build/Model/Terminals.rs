@@ -8,6 +8,7 @@ pub fn Fn(
 
 	Rows:&[crate::Lifecycle::Terminal::Type],
 ) -> String {
+
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -24,9 +25,13 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
+
 		"Terminals",
+
 		Revision,
+
 		&["ID", "Owner", "Kind", "Trigger", "Code", "Cleanup"],
+
 		&Table,
 	)
 }

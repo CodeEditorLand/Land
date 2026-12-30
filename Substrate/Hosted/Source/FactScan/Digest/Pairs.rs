@@ -12,6 +12,7 @@
 
 /// The digest of a key-sorted `(String, String)` table.
 pub fn Fn(Table:&bbtree::unsync::BBTreeMap<String, String>) -> String {
+
 	let mut Material = String::new();
 
 	for (Key, Value) in Table {

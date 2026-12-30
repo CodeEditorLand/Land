@@ -29,13 +29,16 @@ use std::{
 };
 
 use ::Hosted::Execution::BestEffort::RetryPolicy;
+
 use ::Reactor::Operation::{OperationError, Outcome};
+
 use tokio::sync::oneshot;
 
 use super::Operation_Support::{eventually, forward, next, runtime};
 
 #[test]
 fn Cancels_Pending_Operation_And_Replies_Once() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(64, 4);
 
@@ -99,6 +102,7 @@ fn Cancels_Pending_Operation_And_Replies_Once() {
 
 #[test]
 fn Cancel_After_Completion_Is_Stale() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(64, 4);
 
@@ -133,12 +137,14 @@ fn Cancel_After_Completion_Is_Stale() {
 
 #[test]
 fn Times_Out_Pending_Operation() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(64, 4);
 
 		let handle = operations
 			.submit_timeout(
 				std::future::pending::<Result<u32, String>>(),
+
 				Duration::from_millis(20),
 			)
 			.await
@@ -186,6 +192,7 @@ fn Times_Out_Pending_Operation() {
 
 #[test]
 fn Timeout_Bounds_Retries_And_Backoff() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(64, 4);
 
@@ -204,7 +211,9 @@ fn Timeout_Bounds_Retries_And_Backoff() {
 						Err::<u32, String>("again".to_owned())
 					}
 				},
+
 				RetryPolicy::with_backoff(100, Duration::from_millis(50)),
+
 				Some(Duration::from_millis(25)),
 			)
 			.await
@@ -236,6 +245,7 @@ fn Timeout_Bounds_Retries_And_Backoff() {
 
 #[test]
 fn Cancel_All_Settles_Every_Live_Operation() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(64, 8);
 
@@ -311,6 +321,7 @@ fn Cancel_All_Settles_Every_Live_Operation() {
 
 #[test]
 fn Dropping_Handle_Cancels_And_Cleans_Up() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(16, 1);
 
@@ -354,6 +365,7 @@ fn Dropping_Handle_Cancels_And_Cleans_Up() {
 		// The only permit is free again: a waiting submit is admitted.
 		let after = tokio::time::timeout(
 			Duration::from_secs(5),
+
 			operations.submit(async { Ok::<u32, String>(6) }),
 		)
 		.await
@@ -376,6 +388,7 @@ fn Dropping_Handle_Cancels_And_Cleans_Up() {
 
 #[test]
 fn Cancelled_Task_Drops_Future_And_Releases_Permit() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(16, 1);
 
@@ -404,6 +417,7 @@ fn Cancelled_Task_Drops_Future_And_Releases_Permit() {
 
 		assert!(matches!(
 			refused,
+
 			Err(::Reactor::Operation::SubmitError::Overloaded(_))
 		));
 
@@ -419,6 +433,7 @@ fn Cancelled_Task_Drops_Future_And_Releases_Permit() {
 
 		let next_handle = tokio::time::timeout(
 			Duration::from_secs(5),
+
 			operations.submit(async { Ok::<u32, String>(3) }),
 		)
 		.await
@@ -453,6 +468,7 @@ fn Cancelled_Task_Drops_Future_And_Releases_Permit() {
 
 #[test]
 fn Huge_Timeout_Is_Treated_As_No_Deadline() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(16, 2);
 

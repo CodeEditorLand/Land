@@ -1,6 +1,7 @@
 //! # Constructive::Test::Static::Support::Routes
 
 pub fn Fn() -> Vec<Route::Type> {
+
 	vec![
 		Route::Type {
 			Command:String::from("a.b"),
@@ -13,6 +14,7 @@ pub fn Fn() -> Vec<Route::Type> {
 
 			State:String::from("Routed"),
 		},
+
 		Route::Type {
 			Command:String::from("c.d"),
 

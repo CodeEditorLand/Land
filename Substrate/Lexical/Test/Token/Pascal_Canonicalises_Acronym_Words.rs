@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(Pascal("aiEmbeddingVector"), "AIEmbeddingVector");
 
 	assert_eq!(Pascal("aiRelatedInformation"), "AIRelatedInformation");

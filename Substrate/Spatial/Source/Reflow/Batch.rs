@@ -13,6 +13,7 @@
 pub fn Fn<T:super::Row::Trait + Clone + PartialEq>(
 	Rows:&[T],
 ) -> (Vec<T>, usize) {
+
 	let mut Changed = 0usize;
 
 	let Out = Rows

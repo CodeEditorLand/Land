@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Routes = LibraryStore::Contract::Route::Defaults();
 
 	let Capabilities = LibraryStore::Contract::Capability::Defaults();
@@ -54,6 +55,7 @@ fn Fn() {
 	// Deterministic: same rows, same bytes.
 	assert_eq!(
 		Text,
+
 		Emit::Route_Dispatch::Fn(&Routes, &Capabilities).expect("emits again")
 	);
 }

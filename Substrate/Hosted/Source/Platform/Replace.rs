@@ -24,6 +24,7 @@
 
 /// Atomically replaces `At` with `Bytes`.
 pub fn Fn(At:&Path, Bytes:&[u8]) -> Result<(), String> {
+
 	if let Some(Parent) = At.parent() {
 		if !Parent.as_os_str().is_empty() {
 			std::fs::create_dir_all(Parent).map_err(|Error| {
@@ -45,7 +46,9 @@ pub fn Fn(At:&Path, Bytes:&[u8]) -> Result<(), String> {
 
 			Ok(())
 		},
+
 		super::Retry_Lock::Is_Transient,
+
 		super::Retry_Lock::Policy::default(),
 	);
 
@@ -57,7 +60,9 @@ pub fn Fn(At:&Path, Bytes:&[u8]) -> Result<(), String> {
 
 	let Renamed = super::Retry_Lock::Fn(
 		|| Replace_Once(&Temp, At),
+
 		super::Retry_Lock::Is_Transient,
+
 		super::Retry_Lock::Policy::default(),
 	);
 
@@ -74,12 +79,14 @@ pub fn Fn(At:&Path, Bytes:&[u8]) -> Result<(), String> {
 
 /// Atomically replaces `At` with `Text`.
 pub fn Write(At:&Path, Text:&str) -> Result<(), String> {
+
 	Fn(At, Text.as_bytes())
 }
 
 /// Renames `Temp` over `At`, falling back to one remove-then-rename attempt
 /// for a non-transient refusal.
 fn Replace_Once(Temp:&Path, At:&Path) -> std::io::Result<()> {
+
 	match std::fs::rename(Temp, At) {
 		Ok(()) => Ok(()),
 
@@ -92,11 +99,13 @@ fn Replace_Once(Temp:&Path, At:&Path) -> std::io::Result<()> {
 				Ok(()) => {},
 
 				Err(Remove)
+
 					if Remove.kind() == std::io::ErrorKind::NotFound => {},
 
 				Err(Remove) => {
 					return Err(std::io::Error::new(
 						Remove.kind(),
+
 						format!(
 							"rename failed: {First}; remove existing failed: \
 							 {Remove}"
@@ -108,6 +117,7 @@ fn Replace_Once(Temp:&Path, At:&Path) -> std::io::Result<()> {
 			std::fs::rename(Temp, At).map_err(|Second| {
 				std::io::Error::new(
 					Second.kind(),
+
 					format!("rename failed: {First}; retry: {Second}"),
 				)
 			})
@@ -117,6 +127,7 @@ fn Replace_Once(Temp:&Path, At:&Path) -> std::io::Result<()> {
 
 /// A collision-free temporary sibling beside `At`.
 fn Temp_Path(At:&Path) -> PathBuf {
+
 	static NEXT:AtomicU64 = AtomicU64::new(0);
 
 	let Name = At

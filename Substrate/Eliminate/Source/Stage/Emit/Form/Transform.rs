@@ -10,6 +10,7 @@ pub(super) fn Fn(
 
 	Producer:&str,
 ) -> Result::Type<String> {
+
 	let Options = Options::Struct::Default();
 
 	let FilePath = At.to_string_lossy();
@@ -47,7 +48,9 @@ pub(super) fn Fn(
 	if At.extension().and_then(|Each| Each.to_str()) == Some("ts") {
 		Syntactic::TypeScript::Validate::Gate::Fn(
 			"Eliminate::Stage::Emit",
+
 			&Formed,
+
 			At,
 		)
 		.map_err(|Why| {

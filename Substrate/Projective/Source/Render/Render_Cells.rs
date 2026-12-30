@@ -25,6 +25,7 @@ pub fn Fn(
 
 	Rows:&[Vec<super::Cell::Enum>],
 ) -> String {
+
 	let mut Table = Hosted::Markdown::Table::Table::Struct::New(Headers);
 
 	// A column whose cells are all numbers is right-aligned; every other
@@ -52,6 +53,7 @@ pub fn Fn(
 
 					Number
 				}))
+
 				&& Numeric
 			{
 				true => "---:",
@@ -100,7 +102,9 @@ pub fn Fn(
 							// A chord's continuation (`| ...`) sits one
 							// tab deeper than the part it continues.
 							let Depth = match Column == Some("Key")
+
 								&& Line.starts_with('|')
+
 							{
 								true => *Level + 1,
 
@@ -111,6 +115,7 @@ pub fn Fn(
 
 							format!(
 								"{Pad}{}",
+
 								Hosted::Markdown::Inline::InlineCode::Fn(
 									&Line.replace('|', "\\|")
 								)

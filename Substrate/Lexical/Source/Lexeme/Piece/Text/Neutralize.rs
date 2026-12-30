@@ -4,6 +4,7 @@
 /// site. A table cached across proc-macro invocations must not hold spans
 /// from an earlier invocation; call-site spans are valid everywhere.
 pub fn Fn(Pieces:&[Piece]) -> Vec<Piece> {
+
 	Pieces
 		.iter()
 		.map(|Each| {

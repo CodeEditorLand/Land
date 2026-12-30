@@ -15,6 +15,7 @@
 use super::Operations;
 
 impl<T, E> Operations<T, E> {
+
 	/// Whether the completion mailbox refuses new completions.
 	pub fn is_closed(&self) -> bool { self.inner.mailbox.is_closed() }
 }

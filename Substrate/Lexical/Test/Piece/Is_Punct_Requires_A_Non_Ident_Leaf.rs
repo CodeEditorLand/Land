@@ -2,17 +2,20 @@
 
 #[test]
 fn Fn() {
+
 	assert!(Is_Punct(&Punct("="), "="));
 
 	assert!(!Is_Punct(&Word("="), "="));
 
 	assert!(!Is_Punct(
 		&Piece::Group(Group_Of(Delimiter::Parenthesis, Vec::new())),
+
 		"="
 	));
 }
 
 use proc_macro2::{Span, TokenStream, TokenTree};
+
 use Lexical::Lexeme::{
 	Piece::{
 		Convert::{

@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Position::New(5);
 
 	assert_eq!(At.Offset(2), Some(Position::New(7)));

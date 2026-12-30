@@ -3,6 +3,7 @@
 pub fn Fn(
 	Block:&Block_Module::Struct,
 ) -> (Vec<Declaration>, Vec<&Declaration>) {
+
 	(
 		{
 			let Eliminated:Vec<Declaration> = Block
@@ -14,6 +15,7 @@ pub fn Fn(
 
 			Eliminated
 		},
+
 		{
 			let Eliminated:Vec<&Declaration> =
 				Block.Entry.iter().filter(|Each| !Each.Is_Atom).collect();
@@ -24,6 +26,7 @@ pub fn Fn(
 }
 
 use proc_macro2::{Span, TokenStream};
+
 use Lexical::{
 	Declare::{
 		Block as Block_Module,

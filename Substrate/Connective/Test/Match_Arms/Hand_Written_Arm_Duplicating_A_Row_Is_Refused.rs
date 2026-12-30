@@ -2,6 +2,7 @@
 
 #[test]
 fn Hand_Written_Arm_Duplicating_A_Row_Is_Refused() {
+
 	let Duplicates = Check_Source(
 		r#"
 fn Route(k: &str) -> i32 {
@@ -24,8 +25,11 @@ fn Hand(k: &str) -> i32 {
 
 	assert_eq!(
 		Duplicates.len(),
+
 		2,
+
 		"expected two duplicates, got {:?}",
+
 		Duplicates
 	);
 

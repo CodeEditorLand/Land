@@ -6,8 +6,10 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		Fix(0u32, 5, |Current, _Pass| Ok::<u32, String>(*Current)),
+
 		Ok((0, 1))
 	);
 }

@@ -7,12 +7,14 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("terminal-unmodelled");
 
 	let Store = Fixture.Dir("Target").join("Knowledge.redb");
 
 	Fixture.File(
 		"Element/Mountain/Configuration/Source/Binary/Main/Entry/Parse/Run.rs",
+
 		"fn Fn() {\n\tstd::process::exit(1);\n}\n",
 	);
 
@@ -20,7 +22,9 @@ fn Fn() {
 
 	assert_eq!(
 		Diagnostics.len(),
+
 		1,
+
 		"one unmodelled site is reported: {Diagnostics:?}"
 	);
 
@@ -30,6 +34,7 @@ fn Fn() {
 
 	assert_eq!(
 		Diagnostics[0].Subject,
+
 		"Element/Mountain/Configuration/Source/Binary/Main/Entry/Parse/Run.rs:2"
 	);
 
@@ -37,7 +42,9 @@ fn Fn() {
 		Diagnostics[0]
 			.Message
 			.contains("exit boundary is not modelled"),
+
 		"the diagnostic explains the missing Terminal row: {}",
+
 		Diagnostics[0].Message
 	);
 }

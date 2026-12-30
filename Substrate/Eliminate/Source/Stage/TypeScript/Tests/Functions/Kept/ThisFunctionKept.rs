@@ -2,9 +2,11 @@
 
 #[test]
 fn Fn() {
+
 	assert!(
 		Run("function F(): number {\n	return this.X;\n}\nconst Out = F();\n")
 			.is_none(),
+
 		"this body must not inline"
 	);
 }

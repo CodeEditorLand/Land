@@ -14,6 +14,7 @@
 //!   of the concatenated input of length `min(total, capacity)`.
 
 impl super::ByteRing {
+
 	/// Append `bytes`, dropping the oldest bytes when full.
 	pub fn push_slice(&mut self, bytes:&[u8]) {
 		if self.capacity == 0 {

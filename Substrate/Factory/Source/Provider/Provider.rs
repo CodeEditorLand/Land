@@ -16,6 +16,7 @@
 
 /// A build-time source of named token values.
 pub trait Trait {
+
 	/// Resolve one key to token pieces; `Ok(None)` means the key is unknown.
 	fn Resolve(&self, Key:&str) -> Result<Option<Vec<Piece>>, String> {
 		let _ = Key;

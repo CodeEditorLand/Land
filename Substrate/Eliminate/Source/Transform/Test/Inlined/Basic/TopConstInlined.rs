@@ -2,8 +2,10 @@
 
 #[test]
 fn TopConstInlined() {
+
 	AssertEliminates(
 		"const N: usize = 5;\n\nfn f() { g(N); }",
+
 		"fn f() { g({ let Eliminated: usize = 5; Eliminated }); }",
 	);
 }

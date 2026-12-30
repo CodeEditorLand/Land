@@ -10,6 +10,7 @@
 //! - Fixed bytes: `0x0A` for `Declared`, `0x00` for `Sorted`.
 
 impl Enum {
+
 	/// The one byte between the domain and the canonical value.
 	pub fn Separator(&self) -> u8 {
 		match self {

@@ -28,6 +28,7 @@ use ::Reactor::{
 
 #[tokio::test]
 async fn Byte_Port_Enforces_Count_And_Byte_Budget() {
+
 	let (port, mut receiver):(BytePort<Vec<u8>>, BytePortReceiver<Vec<u8>>) =
 		byte_bounded(4, 8, |value:&Vec<u8>| value.len());
 
@@ -75,6 +76,7 @@ async fn Byte_Port_Enforces_Count_And_Byte_Budget() {
 	// A zero-cost value still fits while the budget is not exhausted.
 	let (zero_port, mut zero_receiver):(
 		BytePort<Vec<u8>>,
+
 		BytePortReceiver<Vec<u8>>,
 	) = byte_bounded(1, 4, |value:&Vec<u8>| value.len());
 
@@ -106,6 +108,7 @@ async fn Byte_Port_Enforces_Count_And_Byte_Budget() {
 
 #[tokio::test]
 async fn Zero_Byte_Budget_Only_Admits_Zero_Cost_Values() {
+
 	let (port, mut receiver):(BytePort<Vec<u8>>, BytePortReceiver<Vec<u8>>) =
 		byte_bounded(2, 0, |value:&Vec<u8>| value.len());
 
@@ -138,6 +141,7 @@ async fn Zero_Byte_Budget_Only_Admits_Zero_Cost_Values() {
 
 #[tokio::test]
 async fn Async_Send_Waits_For_Bytes_Then_Delivers() {
+
 	let (port, mut receiver):(BytePort<Vec<u8>>, BytePortReceiver<Vec<u8>>) =
 		byte_bounded(4, 4, |value:&Vec<u8>| value.len());
 
@@ -176,6 +180,7 @@ async fn Async_Send_Waits_For_Bytes_Then_Delivers() {
 
 #[tokio::test]
 async fn Cancelled_Send_Returns_Its_Reservation_And_Does_Not_Enqueue() {
+
 	let (port, mut receiver):(BytePort<u32>, BytePortReceiver<u32>) =
 		byte_bounded(1, 4, |_value:&u32| 2);
 
@@ -211,6 +216,7 @@ async fn Cancelled_Send_Returns_Its_Reservation_And_Does_Not_Enqueue() {
 
 #[tokio::test]
 async fn Oversized_Items_And_Closure_Are_Rejected_With_Value() {
+
 	let (port, mut receiver):(BytePort<Vec<u8>>, BytePortReceiver<Vec<u8>>) =
 		byte_bounded(4, 3, |value:&Vec<u8>| value.len());
 
@@ -282,6 +288,7 @@ async fn Oversized_Items_And_Closure_Are_Rejected_With_Value() {
 
 #[tokio::test]
 async fn Dropping_Receiver_Wakes_A_Blocked_Sender_With_Closed() {
+
 	let (port, receiver):(BytePort<u32>, BytePortReceiver<u32>) =
 		byte_bounded(1, 2, |_value:&u32| 2);
 
@@ -305,6 +312,7 @@ async fn Dropping_Receiver_Wakes_A_Blocked_Sender_With_Closed() {
 		.await
 		.expect("blocked sender wakes when the receiver drops")
 		.unwrap()
+
 	{
 		Err(ByteSendError::Closed(value)) => assert_eq!(value, 2),
 
@@ -318,6 +326,7 @@ async fn Dropping_Receiver_Wakes_A_Blocked_Sender_With_Closed() {
 
 #[tokio::test]
 async fn Receiver_Close_Refuses_Sends_And_Drains_Queued_Values() {
+
 	let (port, mut receiver):(BytePort<u32>, BytePortReceiver<u32>) =
 		byte_bounded(2, 4, |_value:&u32| 1);
 
@@ -348,6 +357,7 @@ async fn Receiver_Close_Refuses_Sends_And_Drains_Queued_Values() {
 
 #[tokio::test]
 async fn Absurd_Port_Capacities_Are_Clamped_Not_A_Panic() {
+
 	let expected_capacity = tokio::sync::Semaphore::MAX_PERMITS;
 
 	let expected_bytes = expected_capacity.min(u32::MAX as usize);

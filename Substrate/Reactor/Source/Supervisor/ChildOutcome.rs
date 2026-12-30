@@ -17,6 +17,7 @@
 /// How one supervised child task ended.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ChildOutcome<T> {
+
 	/// The child returned its value normally.
 	Completed(T),
 
@@ -28,6 +29,7 @@ pub enum ChildOutcome<T> {
 }
 
 impl<T> ChildOutcome<T> {
+
 	/// Whether the child returned a value.
 	pub fn is_completed(&self) -> bool { matches!(self, Self::Completed(_)) }
 

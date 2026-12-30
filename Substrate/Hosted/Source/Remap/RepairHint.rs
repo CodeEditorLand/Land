@@ -17,6 +17,7 @@
 /// The closed repair menu for a refusal.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum RepairHint {
+
 	/// Retain the source key as a residue.
 	Widen,
 

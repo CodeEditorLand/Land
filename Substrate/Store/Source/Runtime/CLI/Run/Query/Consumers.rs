@@ -12,11 +12,13 @@
 /// List the consumer rows: the total and the top services with their context
 /// mix.
 pub fn Fn(Arguments:&[String]) {
+
 	if Arguments.len() < 2 {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
 
 	match crate::Projection::Consumer::Read(std::path::Path::new(&Arguments[1]))
+
 	{
 		Ok(Rows) => {
 			let Filter = Arguments.get(2).map(|Each| Each.as_str());

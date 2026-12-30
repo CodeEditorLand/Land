@@ -9,6 +9,7 @@
 //! - `Some` becomes `Full`, `None` becomes `Empty`.
 
 impl<T> Enum<T> {
+
 	/// Build from an optional value.
 	pub fn New(Value:Option<T>) -> Self {
 		match Value {

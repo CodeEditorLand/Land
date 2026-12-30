@@ -27,6 +27,24 @@
 //! - Pure ledger tests only: no wall clock, sleep or Tokio runtime; caller
 //!   wiring owns the actual timer and cancellation select.
 
+#![allow(
+	non_snake_case,
+	non_camel_case_types,
+	non_upper_case_globals,
+	dead_code,
+	unused_imports,
+	unused_variables,
+	unused_assignments,
+	unused_mut,
+	clippy::single_match,
+	clippy::collapsible_match,
+	clippy::match_like_matches_macro,
+	clippy::needless_match,
+	clippy::question_mark,
+	clippy::tabs_in_doc_comments,
+	clippy::unnecessary_lazy_evaluations
+)]
+
 use std::time::Duration;
 
 use Hosted::{
@@ -638,7 +656,9 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 	] {
 		assert_eq!(
 			Class_Ceilings.iter().filter(|Each| Each.Class == Class).count(),
+
 			1,
+
 			"one authored ceiling per class"
 		);
 
@@ -653,6 +673,7 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 
 		assert_eq!(
 			Resolved.AttemptTimeout,
+
 			Ms(Ceiling.Attempt_Timeout_Milliseconds)
 		);
 
@@ -662,6 +683,7 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 
 		assert_eq!(
 			Resolved.BackoffMaximum,
+
 			Ms(Ceiling.Backoff_Maximum_Milliseconds)
 		);
 	}
@@ -704,6 +726,7 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 
 	assert_eq!(
 		Operation_Timeout_Milliseconds("Rpc.Request"),
+
 		Timeout("Rpc.Request")
 	);
 
@@ -717,6 +740,7 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 
 	assert_eq!(
 		Operation_Retry_Milliseconds("Bridge.WiringRetry"),
+
 		Retry("Bridge.WiringRetry")
 	);
 
@@ -729,16 +753,19 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 
 	assert_eq!(
 		Interactive.Attempt_Timeout_Milliseconds,
+
 		Timeout("Rpc.Notification")
 	);
 
 	assert_eq!(
 		Interactive.Backoff_Base_Milliseconds,
+
 		Retry("Rpc.ReactorBestEffort.Backoff")
 	);
 
 	assert_eq!(
 		Interactive.Backoff_Maximum_Milliseconds,
+
 		Retry("Telemetry.RetryBase")
 	);
 
@@ -751,11 +778,13 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 
 	assert_eq!(
 		Background.Backoff_Base_Milliseconds,
+
 		Retry("Telemetry.RetryBase")
 	);
 
 	assert_eq!(
 		Background.Backoff_Maximum_Milliseconds,
+
 		Retry("Telemetry.RetryCap")
 	);
 
@@ -766,12 +795,14 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 
 	assert_eq!(
 		Activation.Backoff_Base_Milliseconds,
+
 		Retry("Telemetry.RetryBase")
 	);
 }
 
 #[test]
 fn Manual_Clock_Drives_Governor_Deadline_And_Wall_Jump_Does_Not_Extend_It() {
+
 	let Clock = Manual_Clock::New(1_700_000_000_000);
 
 	let Policy = Policy {
@@ -792,6 +823,7 @@ fn Manual_Clock_Drives_Governor_Deadline_And_Wall_Jump_Does_Not_Extend_It() {
 
 	assert_eq!(
 		Ledger.Next(None, Clock.Uptime_Millis()),
+
 		Decision::Run { Attempt:1, Timeout:Ms(60) }
 	);
 
@@ -808,6 +840,7 @@ fn Manual_Clock_Drives_Governor_Deadline_And_Wall_Jump_Does_Not_Extend_It() {
 
 	assert_eq!(
 		Ledger.Next(Some(AttemptOutcome::TimedOut), Clock.Uptime_Millis()),
+
 		Decision::Wait { Delay:Ms(10) }
 	);
 
@@ -815,6 +848,7 @@ fn Manual_Clock_Drives_Governor_Deadline_And_Wall_Jump_Does_Not_Extend_It() {
 
 	assert_eq!(
 		Ledger.Next(None, Clock.Uptime_Millis()),
+
 		Decision::Run { Attempt:2, Timeout:Ms(50) }
 	);
 
@@ -878,12 +912,15 @@ mod Recovery {
 
 			assert_eq!(
 				Resolved.Budget,
+
 				Backoff_Policy::Resolve(Policies[Index].Backoff_Class)
 			);
 
 			assert!(
 				ErrorTaxonomy::Find(Policies[Index].Diagnostic_Code).is_some(),
+
 				"{}",
+
 				Policies[Index].Diagnostic_Code
 			);
 
@@ -990,9 +1027,13 @@ mod Recovery {
 
 		let Exhausted = Decide(
 			&Policy,
+
 			Failure_Class::Transient,
+
 			Policy.Max_Attempts(),
+
 			Ms(120_000),
+
 			1,
 		);
 
@@ -1093,21 +1134,25 @@ mod Recovery {
 
 		assert_eq!(
 			Recovery_Outcome::Describe(&Degraded).as_deref(),
+
 			Some("fallback route (kind=degraded)")
 		);
 
 		assert_eq!(
 			Recovery_Outcome::Describe(&Dropped).as_deref(),
+
 			Some("lane full (kind=dropped)")
 		);
 
 		assert_eq!(
 			Recovery_Outcome::Describe(&Skipped).as_deref(),
+
 			Some("disabled (kind=skipped)")
 		);
 
 		assert_eq!(
 			Recovery_Outcome::Describe(&Failed).as_deref(),
+
 			Some("boom (kind=failed)")
 		);
 
@@ -1117,11 +1162,13 @@ mod Recovery {
 
 		assert_eq!(
 			Recovery_Outcome::Failure_Detail(&Degraded, "fallback").as_deref(),
+
 			Some("fallback route")
 		);
 
 		assert_eq!(
 			Recovery_Outcome::Failure_Detail(&Failed, "fallback").as_deref(),
+
 			Some("boom")
 		);
 
@@ -1131,21 +1178,25 @@ mod Recovery {
 
 		assert_eq!(
 			Recovery_Outcome::Classify(OutcomeKind::Degraded),
+
 			Some(Failure_Class::Transient)
 		);
 
 		assert_eq!(
 			Recovery_Outcome::Classify(OutcomeKind::Skipped),
+
 			Some(Failure_Class::Permanent)
 		);
 
 		assert_eq!(
 			Recovery_Outcome::Classify(OutcomeKind::Dropped),
+
 			Some(Failure_Class::Overloaded)
 		);
 
 		assert_eq!(
 			Recovery_Outcome::Classify(OutcomeKind::Failed),
+
 			Some(Failure_Class::Internal)
 		);
 
@@ -1153,6 +1204,7 @@ mod Recovery {
 
 		let Bounded = Recovery_Outcome::Describe_Bounded(
 			&BestEffort_Outcome::degraded((), Long),
+
 			160,
 		)
 		.expect("degraded outcome must be described");
@@ -1167,6 +1219,7 @@ mod Recovery {
 
 		let Clipped = Recovery_Outcome::Describe_Clipped(
 			&BestEffort_Outcome::failed("é".repeat(160), 1),
+
 			160,
 		)
 		.expect("failed outcome must be described");
@@ -1188,32 +1241,40 @@ mod Recovery {
 		assert_eq!(
 			Failure_Class::Of_IO(&std::io::Error::new(
 				std::io::ErrorKind::TimedOut,
+
 				"t"
 			)),
+
 			Failure_Class::Timeout
 		);
 
 		assert_eq!(
 			Failure_Class::Of_IO(&std::io::Error::new(
 				std::io::ErrorKind::ConnectionReset,
+
 				"r"
 			)),
+
 			Failure_Class::Transient
 		);
 
 		assert_eq!(
 			Failure_Class::Of_IO(&std::io::Error::new(
 				std::io::ErrorKind::NotFound,
+
 				"n"
 			)),
+
 			Failure_Class::Permanent
 		);
 
 		assert_eq!(
 			Failure_Class::Of_IO(&std::io::Error::new(
 				std::io::ErrorKind::InvalidInput,
+
 				"i"
 			)),
+
 			Failure_Class::Permanent
 		);
 
@@ -1225,31 +1286,37 @@ mod Recovery {
 
 		assert_eq!(
 			Failure_Class::Of_Code("common.transport.timeout"),
+
 			Failure_Class::Timeout
 		);
 
 		assert_eq!(
 			Failure_Class::Of_Code("common.transport.cancelled"),
+
 			Failure_Class::Cancelled
 		);
 
 		assert_eq!(
 			Failure_Class::Of_Code("common.transport.unavailable"),
+
 			Failure_Class::Transient
 		);
 
 		assert_eq!(
 			Failure_Class::Of_Code("common.filesystem.not-found"),
+
 			Failure_Class::Permanent
 		);
 
 		assert_eq!(
 			Failure_Class::Of_Code("common.internal.unknown"),
+
 			Failure_Class::Internal
 		);
 
 		assert_eq!(
 			Failure_Class::Of_Code("common.no-such-code"),
+
 			Failure_Class::Internal
 		);
 	}

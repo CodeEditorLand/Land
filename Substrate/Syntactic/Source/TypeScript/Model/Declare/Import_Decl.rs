@@ -3,6 +3,7 @@
 /// One typed import declaration.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
+
 	/// The imported binding names.
 	pub Names:Vec<String>,
 

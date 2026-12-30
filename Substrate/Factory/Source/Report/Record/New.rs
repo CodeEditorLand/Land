@@ -10,6 +10,7 @@
 //! - Copies the string fields as given.
 
 impl Struct {
+
 	/// Build one expansion record.
 	pub fn New(
 		Word:Evidential::Record::Word::Enum::Enum,

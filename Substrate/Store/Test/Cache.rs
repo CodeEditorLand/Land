@@ -17,7 +17,9 @@
 //!   scan-facing `Session::Open_Advisory` falls back to a read-only session
 //!   over the existing database when the writer is refused, reusing stored
 //!   records, skipping writes and prune, and following later writer commits.
-//! - `Prune` removes the oldest records (stored write timestamp, key as
+//! - `Prune` removes stale-generation records (envelope `Version` different
+//!   from the configuration `Version`) before applying the budget, then
+//!   removes the oldest remaining records (stored write timestamp, key as
 //!   tie-break) until the record bytes fit the budget; `Clear` removes every
 //!   record; both return `Ok(0)` and create nothing when the database is
 //!   absent.
@@ -61,6 +63,9 @@ pub mod Session_Read_Write_Heal;
 
 #[path = "Cache/Prune_Oldest_First.rs"]
 pub mod Prune_Oldest_First;
+
+#[path = "Cache/Prune_Stale_Generation.rs"]
+pub mod Prune_Stale_Generation;
 
 #[path = "Cache/Parallel_Workers_Share_Session.rs"]
 pub mod Parallel_Workers_Share_Session;

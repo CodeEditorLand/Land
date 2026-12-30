@@ -27,8 +27,11 @@ pub fn Fn<S, D, V, C>(
 ) -> Result<BTreeMap<D, V>, RemapError<S, D>>
 where
 	D: Ord,
+
 	S: Ord,
+
 	C: Combine<Value = V>, {
+
 	let mut Tracked:BTreeMap<D, Option<V>> = BTreeMap::new();
 
 	for Group in Groups {

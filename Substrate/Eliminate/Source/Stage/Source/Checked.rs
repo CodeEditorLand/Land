@@ -15,10 +15,12 @@ pub fn Fn(
 
 	Validate:TypeScript::Validator::Type,
 ) -> Result::Type<Option<String>> {
+
 	match crate::Contract::Language::Of::Fn(std::path::Path::new(FilePath)) {
 		Some(crate::Contract::Language::Enum::Rust) => {
 			super::Stamp::Fn(
 				FilePath,
+
 				crate::Transform::Apply::Preserve::Fn(Source, Options),
 			)
 		},

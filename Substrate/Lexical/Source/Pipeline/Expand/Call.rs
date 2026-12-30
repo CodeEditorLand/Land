@@ -10,6 +10,7 @@ pub(in crate::Pipeline::Expand) fn Fn(
 
 	Argument:&[Vec<Piece>],
 ) -> Result<Vec<Piece>, String> {
+
 	let Some(Shape) = Table.Shape.iter().find(|Each| Each.Name == Name) else {
 		let Known:Vec<String> = Table
 			.Shape
@@ -19,6 +20,7 @@ pub(in crate::Pipeline::Expand) fn Fn(
 
 		return Err(format!(
 			"unknown shape `{Name}`; known shapes: {}",
+
 			Known.join(", ")
 		));
 	};
@@ -26,7 +28,9 @@ pub(in crate::Pipeline::Expand) fn Fn(
 	if Argument.len() != Shape.Parameter.len() {
 		return Err(format!(
 			"shape `{Name}` expects {} arguments, got {}",
+
 			Shape.Parameter.len(),
+
 			Argument.len()
 		));
 	}

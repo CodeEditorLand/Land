@@ -38,12 +38,14 @@ use std::{
 };
 
 use ::Hosted::Execution::BestEffort::{RetryPolicy, Retryable};
+
 use ::Reactor::Operation::{AttemptPolicy, OperationError, Outcome};
 
 use super::Operation_Support::{forward, next, runtime};
 
 #[test]
 fn Counts_Every_Outcome_Kind() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(32, 4);
 
@@ -59,6 +61,7 @@ fn Counts_Every_Outcome_Kind() {
 
 		assert_eq!(
 			failed.wait().await,
+
 			Err(OperationError::Failed("bad".to_owned()))
 		);
 
@@ -74,6 +77,7 @@ fn Counts_Every_Outcome_Kind() {
 		let timed_out = operations
 			.submit_timeout(
 				std::future::pending::<Result<u32, String>>(),
+
 				Duration::from_millis(20),
 			)
 			.await
@@ -84,7 +88,9 @@ fn Counts_Every_Outcome_Kind() {
 		let degraded = operations
 			.submit_with(
 				|_attempt| async { Err::<u32, String>("soft".to_owned()) },
+
 				RetryPolicy::new(2).best_effort(),
+
 				None,
 			)
 			.await
@@ -92,6 +98,7 @@ fn Counts_Every_Outcome_Kind() {
 
 		assert_eq!(
 			degraded.wait().await,
+
 			Err(OperationError::Degraded("soft".to_owned()))
 		);
 
@@ -141,6 +148,7 @@ fn Counts_Every_Outcome_Kind() {
 
 #[test]
 fn Retries_Until_Success_And_Counts_Attempts() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(16, 2);
 
@@ -163,7 +171,9 @@ fn Retries_Until_Success_And_Counts_Attempts() {
 						}
 					}
 				},
+
 				RetryPolicy::with_backoff(4, Duration::from_millis(2)),
+
 				None,
 			)
 			.await
@@ -199,6 +209,7 @@ fn Retries_Until_Success_And_Counts_Attempts() {
 
 #[test]
 fn Best_Effort_Exhaustion_Is_Degraded_And_Hard_Exhaustion_Is_Failed() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(16, 2);
 
@@ -207,7 +218,9 @@ fn Best_Effort_Exhaustion_Is_Degraded_And_Hard_Exhaustion_Is_Failed() {
 				|attempt| {
 					async move { Err::<u32, String>(format!("soft-{attempt}")) }
 				},
+
 				RetryPolicy::new(3).best_effort(),
+
 				None,
 			)
 			.await
@@ -217,11 +230,13 @@ fn Best_Effort_Exhaustion_Is_Degraded_And_Hard_Exhaustion_Is_Failed() {
 
 		assert_eq!(
 			soft.wait().await,
+
 			Err(OperationError::Degraded("soft-3".to_owned()))
 		);
 
 		assert_eq!(
 			next(&mut events).await,
+
 			(soft_key, Outcome::Degraded("soft-3".to_owned()))
 		);
 
@@ -230,7 +245,9 @@ fn Best_Effort_Exhaustion_Is_Degraded_And_Hard_Exhaustion_Is_Failed() {
 				|attempt| {
 					async move { Err::<u32, String>(format!("hard-{attempt}")) }
 				},
+
 				RetryPolicy::new(2),
+
 				None,
 			)
 			.await
@@ -240,11 +257,13 @@ fn Best_Effort_Exhaustion_Is_Degraded_And_Hard_Exhaustion_Is_Failed() {
 
 		assert_eq!(
 			hard.wait().await,
+
 			Err(OperationError::Failed("hard-2".to_owned()))
 		);
 
 		assert_eq!(
 			next(&mut events).await,
+
 			(hard_key, Outcome::Failed("hard-2".to_owned()))
 		);
 
@@ -266,6 +285,7 @@ fn Best_Effort_Exhaustion_Is_Degraded_And_Hard_Exhaustion_Is_Failed() {
 
 #[test]
 fn Caller_Policy_Classifies_Errors() {
+
 	runtime().block_on(async {
 		struct TransientOnly;
 
@@ -282,7 +302,9 @@ fn Caller_Policy_Classifies_Errors() {
 		let permanent = operations
 			.submit_with(
 				|_attempt| async { Err::<u32, String>("permanent".to_owned()) },
+
 				TransientOnly,
+
 				None,
 			)
 			.await
@@ -292,11 +314,13 @@ fn Caller_Policy_Classifies_Errors() {
 
 		assert_eq!(
 			permanent.wait().await,
+
 			Err(OperationError::Failed("permanent".to_owned()))
 		);
 
 		assert_eq!(
 			next(&mut events).await,
+
 			(permanent_key, Outcome::Failed("permanent".to_owned()))
 		);
 
@@ -305,7 +329,9 @@ fn Caller_Policy_Classifies_Errors() {
 		let transient = operations
 			.submit_with(
 				|_attempt| async { Err::<u32, String>("transient".to_owned()) },
+
 				TransientOnly,
+
 				None,
 			)
 			.await
@@ -315,11 +341,13 @@ fn Caller_Policy_Classifies_Errors() {
 
 		assert_eq!(
 			transient.wait().await,
+
 			Err(OperationError::Failed("transient".to_owned()))
 		);
 
 		assert_eq!(
 			next(&mut events).await,
+
 			(transient_key, Outcome::Failed("transient".to_owned()))
 		);
 
@@ -343,6 +371,7 @@ fn Caller_Policy_Classifies_Errors() {
 struct IOBestEffort(RetryPolicy);
 
 impl AttemptPolicy<Arc<std::io::Error>> for IOBestEffort {
+
 	fn max_attempts(&self) -> u32 { self.0.max_attempts() }
 
 	fn backoff(&self) -> Duration { self.0.backoff() }
@@ -360,10 +389,13 @@ impl AttemptPolicy<Arc<std::io::Error>> for IOBestEffort {
 
 #[test]
 fn BestEffort_Adapter_Plugs_Into_AttemptPolicy() {
+
 	runtime().block_on(async {
 		let Exponential = IOBestEffort(RetryPolicy::with_exponential_backoff(
 			4,
+
 			Duration::from_millis(5),
+
 			Duration::from_millis(15),
 		));
 
@@ -410,12 +442,15 @@ fn BestEffort_Adapter_Plugs_Into_AttemptPolicy() {
 						Err::<u32, Arc<std::io::Error>>(Arc::new(
 							std::io::Error::new(
 								std::io::ErrorKind::ConnectionReset,
+
 								"reset",
 							),
 						))
 					}
 				},
+
 				policy,
+
 				None,
 			)
 			.await
@@ -457,6 +492,7 @@ fn BestEffort_Adapter_Plugs_Into_AttemptPolicy() {
 
 #[test]
 fn Hosted_Retry_Policy_Forwards_Attempt_Policy() {
+
 	let Base = Duration::from_millis(10);
 
 	let Maximum = Duration::from_millis(35);
@@ -470,11 +506,13 @@ fn Hosted_Retry_Policy_Forwards_Attempt_Policy() {
 		<RetryPolicy as AttemptPolicy<String>>::max_attempts(
 			&Exponential
 		),
+
 		16
 	);
 
 	assert_eq!(
 		<RetryPolicy as AttemptPolicy<String>>::backoff(&Exponential),
+
 		Base
 	);
 
@@ -482,6 +520,7 @@ fn Hosted_Retry_Policy_Forwards_Attempt_Policy() {
 		<RetryPolicy as AttemptPolicy<String>>::backoff_for_attempt(
 			&Exponential, 1
 		),
+
 		Base
 	);
 
@@ -489,6 +528,7 @@ fn Hosted_Retry_Policy_Forwards_Attempt_Policy() {
 		<RetryPolicy as AttemptPolicy<String>>::backoff_for_attempt(
 			&Exponential, 2
 		),
+
 		Duration::from_millis(20)
 	);
 
@@ -496,6 +536,7 @@ fn Hosted_Retry_Policy_Forwards_Attempt_Policy() {
 		<RetryPolicy as AttemptPolicy<String>>::backoff_for_attempt(
 			&Exponential, 3
 		),
+
 		Maximum
 	);
 
@@ -503,6 +544,7 @@ fn Hosted_Retry_Policy_Forwards_Attempt_Policy() {
 		<RetryPolicy as AttemptPolicy<String>>::backoff_for_attempt(
 			&Exponential, 4
 		),
+
 		Maximum
 	);
 
@@ -511,6 +553,7 @@ fn Hosted_Retry_Policy_Forwards_Attempt_Policy() {
 	assert!(
 		<RetryPolicy as AttemptPolicy<String>>::should_retry(
 			&Exponential,
+
 			&"permanent".to_owned()
 		)
 	);
@@ -529,11 +572,13 @@ fn Hosted_Retry_Policy_Forwards_Attempt_Policy() {
 
 	assert_eq!(
 		<RetryPolicy as AttemptPolicy<String>>::max_attempts(&BestEffort),
+
 		16
 	);
 
 	assert_eq!(
 		<RetryPolicy as AttemptPolicy<String>>::backoff(&BestEffort),
+
 		Base
 	);
 
@@ -541,6 +586,7 @@ fn Hosted_Retry_Policy_Forwards_Attempt_Policy() {
 		<RetryPolicy as AttemptPolicy<String>>::backoff_for_attempt(
 			&BestEffort, 2
 		),
+
 		Duration::from_millis(20)
 	);
 
@@ -548,27 +594,32 @@ fn Hosted_Retry_Policy_Forwards_Attempt_Policy() {
 
 	assert_eq!(
 		<RetryPolicy as AttemptPolicy<String>>::max_attempts(&Fixed),
+
 		4
 	);
 
 	assert_eq!(
 		<RetryPolicy as AttemptPolicy<String>>::backoff(&Fixed),
+
 		Base
 	);
 
 	assert_eq!(
 		<RetryPolicy as AttemptPolicy<String>>::backoff_for_attempt(&Fixed, 1),
+
 		Base
 	);
 
 	assert_eq!(
 		<RetryPolicy as AttemptPolicy<String>>::backoff_for_attempt(&Fixed, 6),
+
 		Base
 	);
 
 	assert!(
 		<RetryPolicy as AttemptPolicy<String>>::should_retry(
 			&Fixed,
+
 			&"transient".to_owned()
 		)
 	);
@@ -594,6 +645,7 @@ fn Hosted_Retry_Policy_Forwards_Attempt_Policy() {
 		<FixedOnly as AttemptPolicy<String>>::backoff_for_attempt(
 			&FixedOnly, 1
 		),
+
 		Duration::from_millis(7)
 	);
 
@@ -601,6 +653,7 @@ fn Hosted_Retry_Policy_Forwards_Attempt_Policy() {
 		<FixedOnly as AttemptPolicy<String>>::backoff_for_attempt(
 			&FixedOnly, 4
 		),
+
 		Duration::from_millis(7)
 	);
 
@@ -611,6 +664,7 @@ fn Hosted_Retry_Policy_Forwards_Attempt_Policy() {
 
 #[test]
 fn Exponential_Retry_Succeeds_And_Bounds_Exhaustion() {
+
 	runtime().block_on(async {
 		let (operations, mut events, task) = forward::<u32, String>(16, 2);
 
@@ -633,12 +687,16 @@ fn Exponential_Retry_Succeeds_And_Bounds_Exhaustion() {
 						}
 					}
 				},
+
 				RetryPolicy::with_exponential_backoff(
 					4,
+
 					Duration::from_millis(1),
+
 					Duration::from_millis(3),
 				)
 				.best_effort(),
+
 				None,
 			)
 			.await
@@ -673,12 +731,16 @@ fn Exponential_Retry_Succeeds_And_Bounds_Exhaustion() {
 				|attempt| {
 					async move { Err::<u32, String>(format!("soft-{attempt}")) }
 				},
+
 				RetryPolicy::with_exponential_backoff(
 					3,
+
 					Duration::from_millis(1),
+
 					Duration::from_millis(2),
 				)
 				.best_effort(),
+
 				None,
 			)
 			.await
@@ -688,11 +750,13 @@ fn Exponential_Retry_Succeeds_And_Bounds_Exhaustion() {
 
 		assert_eq!(
 			exhausted.wait().await,
+
 			Err(OperationError::Degraded("soft-3".to_owned()))
 		);
 
 		assert_eq!(
 			next(&mut events).await,
+
 			(exhausted_key, Outcome::Degraded("soft-3".to_owned()))
 		);
 

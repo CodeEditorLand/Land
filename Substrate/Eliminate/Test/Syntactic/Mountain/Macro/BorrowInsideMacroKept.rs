@@ -5,6 +5,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_unchanged(
 		r#"fn Fn(Root: &Path) -> Result<(), String> {
             let Parsed = Read(&Root.join(SOURCE))?;

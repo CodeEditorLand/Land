@@ -4,6 +4,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eliminates(
 		r#"async fn f() -> Result<(), E> {
             let DocURI = parse_uri()?;

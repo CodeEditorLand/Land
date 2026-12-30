@@ -2,10 +2,12 @@
 
 #[test]
 fn Fn() {
+
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
 	assert!(
 		!Root.join("Substrate/Composition").exists(),
+
 		"Substrate/Composition must not exist: cfg comes from rails, not \
 		 a crate"
 	);
@@ -14,6 +16,7 @@ fn Fn() {
 		!B!(std::fs::read_to_string(Root.join("Element/Mountain/Cargo.toml"))
 			|> Default)
 		.contains("Substrate/Composition"),
+
 		"Mountain must not depend on Substrate/Composition"
 	);
 
@@ -31,12 +34,14 @@ fn Fn() {
 
 	assert!(
 		!Build.contains("LAND_COMPOSITION"),
+
 		"Mountain/Build.rs must not read LAND_COMPOSITION: the Selection \
 		 record is the input"
 	);
 
 	assert!(
 		Build.contains("Maintain::Build::Mountain::Fn"),
+
 		"Mountain/Build.rs must delegate generation to the Maintain-owned \
 		 Mountain build composition"
 	);
@@ -49,6 +54,7 @@ fn Fn() {
 		Composition.contains("EmitCfgFlags")
 			&& (Cfg.contains("Emit_Cfg_Flags")
 				|| Cfg.contains("Cfg_Flags_From")),
+
 		"Mountain must emit cfg from rails via the store query \
 		 (Cfg::EmitCfgFlags -> Constructive::Emit::Cfg::Emit_Cfg_Flags::Fn / \
 		 Cfg_Flags_From)"

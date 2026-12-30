@@ -2,6 +2,7 @@
 
 /// Render the Receipts projection for one owner.
 pub fn Fn(Element:&str, Revision:&str, Rows:&[Receipt::Type]) -> String {
+
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -18,9 +19,13 @@ pub fn Fn(Element:&str, Revision:&str, Rows:&[Receipt::Type]) -> String {
 
 	Projective::Render::Render::Fn(
 		Element,
+
 		"Receipts",
+
 		Revision,
+
 		&["ID", "Rule", "Revision", "Output", "Gate", "Verdict"],
+
 		&Table,
 	)
 }

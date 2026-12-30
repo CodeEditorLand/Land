@@ -1842,6 +1842,7 @@ mod Tests {
 			Spans:vec![SpanRow {
 				Attributes:vec![(
 					String::from("repl.phase"),
+
 					String::from("compile"),
 				)],
 
@@ -1871,8 +1872,10 @@ mod Tests {
 		assert_eq!(
 			Error_Value(&[(
 				String::from("error"),
+
 				String::from("connection refused")
 			)]),
+
 			Some(String::from("connection refused"))
 		);
 	}
@@ -1881,6 +1884,7 @@ mod Tests {
 	fn session_href_encodes_filter_metacharacters() {
 		assert_eq!(
 			Session_Href("abc123", "build & test#1"),
+
 			"/?session=abc123&filter=build%20%26%20test%231"
 		);
 	}

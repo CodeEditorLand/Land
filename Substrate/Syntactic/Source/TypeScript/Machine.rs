@@ -104,6 +104,7 @@ pub mod Render;
 
 /// One TypeScript source machine over one module.
 pub struct Struct {
+
 	/// The current lifecycle state.
 	pub State:State,
 
@@ -126,6 +127,7 @@ pub struct Struct {
 use std::{collections::BTreeSet, path::Path};
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -151,7 +153,9 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
+
 use oxc_codegen::Codegen;
+
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{Machine::Contract::State::Enum as State, Model};

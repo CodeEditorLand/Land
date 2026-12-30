@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Table = Compile_Source(
 		r#"
 		atom Key(Key) = quote { #Input.get(#Key) };
@@ -64,6 +65,7 @@ fn Fn() {
 }
 
 use proc_macro2::TokenStream;
+
 use Lexical::{
 	Lexeme::Render,
 	Pipeline::{Compile, Expand, Table},

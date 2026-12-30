@@ -10,6 +10,7 @@
 //! - Cumulative across the ring's lifetime; `clear` does not reset it.
 
 impl<T> super::Ring<T> {
+
 	/// Return the cumulative number of dropped values.
 	pub fn dropped(&self) -> u64 { self.dropped }
 }

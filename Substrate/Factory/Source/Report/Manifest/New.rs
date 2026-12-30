@@ -9,6 +9,7 @@
 //! - Empty only.
 
 impl Struct {
+
 	/// Build an empty manifest.
 	pub fn New() -> Self { Self::default() }
 }

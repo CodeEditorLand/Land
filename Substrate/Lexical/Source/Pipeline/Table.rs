@@ -35,6 +35,7 @@ pub mod Shape;
 /// A compiled lexicon block.
 #[derive(Debug, Clone)]
 pub struct Struct {
+
 	/// True for `L! { local ... }`.
 	pub Local:bool,
 

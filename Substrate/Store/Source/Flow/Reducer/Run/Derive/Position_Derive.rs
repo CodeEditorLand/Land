@@ -12,6 +12,7 @@
 
 /// Derive Position rows and record the reduction.
 pub fn Fn(Store:&Path) -> Result<String, String> {
+
 	let Rows = crate::Lifecycle::Position::Derive::Fn(Store)?;
 
 	crate::Lifecycle::Position::Write(Store, &Rows)?;
@@ -22,6 +23,7 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 			.map(|Each| {
 				format!(
 					"{}|{}|{}|{}",
+
 					Each.Family, Each.Discovered, Each.Implemented, Each.Gap
 				)
 			})
@@ -31,11 +33,16 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	Ok(format!(
 		"derive Position::Derive -> {} family(ies), reduction {:?}",
+
 		Rows.len(),
+
 		crate::Flow::Reduction::Append::Fn(
 			Store,
+
 			"Position::Derive",
+
 			&Digest,
+
 			&[]
 		)?
 	))

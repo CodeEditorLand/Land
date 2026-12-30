@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Each = S2::Family::Sequence::Defaults().remove(0);
 
 	Each.Path = format!("{Root}>{Child}");
@@ -15,6 +16,7 @@ fn Fn() {
 
 	assert_eq!(
 		S2::Address::Reflow::Stale_Sequences::Fn(&[Each.clone()]),
+
 		vec![String::from("S2Sequence/Boot.Advance")]
 	);
 
@@ -26,6 +28,7 @@ fn Fn() {
 
 	assert!(
 		S2::Family::Sequence::Validate(Path::new(""), &Out).is_ok(),
+
 		"the reflowed row validates"
 	);
 

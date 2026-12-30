@@ -14,6 +14,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	Validate:Option<crate::Stage::TypeScript::Validator::Type>,
 ) -> crate::Contract::Result::Type<(Option<String>, usize)> {
+
 	match Validate {
 		None => super::Loop::Fn(Source, FilePath, Options, None),
 
@@ -47,8 +48,11 @@ pub(in crate::Stage::TypeScript) fn Fn(
 						false => {
 							super::Loop::Fn(
 								Source,
+
 								FilePath,
+
 								Options,
+
 								Some(Check),
 							)
 						},

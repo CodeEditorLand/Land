@@ -2,11 +2,13 @@
 
 #[test]
 fn Fn() {
+
 	// `&var` between the two is a borrow, not a move.
 	let Between = ParseStmts("fn f() { let _r = &var; }");
 
 	assert!(crate::Transform::Analyze::Live::Fn::Fn(
 		&ParseExpr("var.clone()"),
+
 		&Between
 	));
 }

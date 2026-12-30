@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Out = Expand_Only(r#"fn f() -> i32 { Lexeme::T!(Or(Some(1), 0)) }"#);
 
 	assert!(!Out.contains("T!("), "{Out}");

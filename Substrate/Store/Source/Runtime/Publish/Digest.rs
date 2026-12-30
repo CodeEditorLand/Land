@@ -31,9 +31,11 @@
 /// sorted order**, so the digest stays a function of the bytes rather than of
 /// the schedule.
 pub fn Fn(At:&Path) -> Result<String, String> {
+
 	if At.is_file() {
 		return Ok(Kernel::Identity::DigestBytes::Fn(&S!(Context(
 			std::fs::read(At),
+
 			At.display()
 		))?));
 	}

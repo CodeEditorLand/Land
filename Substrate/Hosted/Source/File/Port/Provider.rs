@@ -20,6 +20,7 @@
 
 /// The one typed file-operation contract.
 pub trait Trait {
+
 	/// Executes one typed request.
 	fn Execute(
 		&self,
@@ -216,6 +217,7 @@ pub trait Trait {
 }
 
 fn Unexpected(Operation:Kind::Enum, Expected:&'static str) -> Error::Enum {
+
 	Error::Enum::Unexpected_Response { Operation, Expected }
 }
 

@@ -3,6 +3,7 @@
 /// The typed reason a registration operation was refused.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Refusal_Kind {
+
 	/// The key is already registered.
 	Duplicate,
 
@@ -20,6 +21,7 @@ pub enum Refusal_Kind {
 }
 
 impl Refusal_Kind {
+
 	/// Stable dotted diagnostic code shared with the TypeScript adapter.
 	pub const fn Code(self) -> &'static str {
 		match self {

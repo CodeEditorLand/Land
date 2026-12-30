@@ -2,6 +2,7 @@
 
 /// Counts silent null returns and typed null acks in Rust source.
 pub fn Fn(Source:&str) -> Result<Scan, String> {
+
 	let File = S!((syn::parse_file(Source)) |> Context("invalid Rust source"))?;
 
 	let mut Counter = Counter::default();

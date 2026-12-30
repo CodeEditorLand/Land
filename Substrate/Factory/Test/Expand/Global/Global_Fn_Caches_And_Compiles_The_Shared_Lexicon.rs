@@ -8,6 +8,7 @@
 
 #[test]
 fn Fn() {
+
 	Factory::Global::Clear::Fn();
 
 	let First = Factory::Global::Load::Fn().expect("global lexicon compiles");
@@ -15,8 +16,10 @@ fn Fn() {
 	assert!(
 		Rc::ptr_eq(
 			&First,
+
 			&Factory::Global::Load::Fn().expect("cached lexicon")
 		),
+
 		"second call must reuse the cached table"
 	);
 
@@ -36,6 +39,7 @@ fn Fn() {
 
 	assert_eq!(
 		Shape_Rows(&Factory::Global::Compile::Fn().expect("compile again")),
+
 		Expected
 	);
 
@@ -57,6 +61,7 @@ fn Fn() {
 
 		assert!(Rc::ptr_eq(
 			&A,
+
 			&Factory::Global::Load::Fn().expect("thread cached lexicon")
 		));
 

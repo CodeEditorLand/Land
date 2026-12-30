@@ -1,6 +1,7 @@
 //! # Spatial::Test::Query::Support::PathItem::ImplPathRow
 
 impl Spatial::Query::Row::Path_Row::Trait for super::Struct {
+
 	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }

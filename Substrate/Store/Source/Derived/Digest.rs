@@ -22,6 +22,7 @@ pub const Algorithm:&str = "Land.Derived.Digest/1";
 
 /// The canonical digest over encoded `(key, bytes)` rows.
 pub fn Rows(Encoded:&[(String, Vec<u8>)]) -> String {
+
 	let mut Order:Vec<usize> = (0..Encoded.len()).collect();
 
 	Order.sort_by(|A, B| Encoded[*A].0.cmp(&Encoded[*B].0));
@@ -37,10 +38,12 @@ pub fn Rows(Encoded:&[(String, Vec<u8>)]) -> String {
 
 /// Incremental canonical digest over rows already in key order.
 pub struct Builder {
+
 	Hasher:Hosted::Digest::Stream::Struct,
 }
 
 impl Builder {
+
 	/// Start an empty canonical digest.
 	pub fn New() -> Self {
 		Builder { Hasher:Hosted::Digest::Stream::Struct::New() }
@@ -62,5 +65,6 @@ impl Builder {
 }
 
 impl Default for Builder {
+
 	fn default() -> Self { Self::New() }
 }

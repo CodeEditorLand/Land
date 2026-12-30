@@ -1,6 +1,7 @@
 //! # Graph::Structure::Connective::Subgraph: Connective::Subgraph
 
 impl Connective {
+
 	/// The induced subgraph over `Keep`: the kept nodes and every connection
 	/// whose both endpoints are kept, folded and validated.
 	pub fn Subgraph(&self, Keep:&[Node]) -> Result<Self, Fold_Error> {
@@ -22,12 +23,14 @@ impl Connective {
 
 				Eliminated
 			},
+
 			Connections,
 		)
 	}
 }
 
 use super::Struct as Connective;
+
 use crate::Graph::{
 	Structure::{
 		Connection::Struct as Connection,

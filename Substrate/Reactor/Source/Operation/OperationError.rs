@@ -15,6 +15,7 @@
 /// Why an operation handle did not yield a value.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum OperationError<E> {
+
 	/// The operation failed on its final attempt.
 	Failed(E),
 

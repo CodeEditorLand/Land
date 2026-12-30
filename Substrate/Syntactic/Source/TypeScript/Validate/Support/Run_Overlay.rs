@@ -9,6 +9,7 @@ pub(in crate::TypeScript::Validate) fn Fn(
 
 	mut Arguments:Vec<String>,
 ) -> Result<Report, String> {
+
 	let CWD = Current()?;
 
 	let Absolute = match Path.is_absolute() {
@@ -47,12 +48,14 @@ pub(in crate::TypeScript::Validate) fn Fn(
 
 	let Wrapped = wrapvfs::wrap(
 		Inner,
+
 		wrapvfs::Replacements {
 			directory_exists:Some({
 				let ParentKey = Parent.clone();
 
 				Box::new(move |Name:&str| {
 					(!ParentKey.is_empty() && Normalise(Name) == ParentKey)
+
 						|| Inner.directory_exists(Name)
 				})
 			}),
@@ -67,6 +70,7 @@ pub(in crate::TypeScript::Validate) fn Fn(
 
 					Clean == OverlayKey
 						|| (!CanonicalKey.is_empty() && Clean == CanonicalKey)
+
 						|| Inner.file_exists(Name)
 				})
 			}),
@@ -83,6 +87,7 @@ pub(in crate::TypeScript::Validate) fn Fn(
 
 					match Clean == OverlayKey
 						|| (!CanonicalKey.is_empty() && Clean == CanonicalKey)
+
 					{
 						true => Some(Replacement.clone()),
 
@@ -103,6 +108,7 @@ pub(in crate::TypeScript::Validate) fn Fn(
 
 					match Clean == OverlayKey
 						|| (!CanonicalKey.is_empty() && Clean == CanonicalKey)
+
 					{
 						true => {
 							match Inner.stat(Name_At) {
@@ -144,12 +150,16 @@ use std::{
 };
 
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;
+
 use tsrs_core::P;
+
 use tsrs_diagnostics::Category;
+
 use tsrs_execute::{
 	execute,
 	tsc::{ReadWriteCloser, System},
 };
+
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
 use crate::TypeScript::Validate::{

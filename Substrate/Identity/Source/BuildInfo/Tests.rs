@@ -3,6 +3,7 @@
 /// Collect normalizes features and fills declared defaults.
 #[test]
 fn Collect_Normalizes_And_Sorts_Features() {
+
 	let Input = super::Input::Struct {
 		Product:String::from("FIDDEE"),
 
@@ -20,8 +21,11 @@ fn Collect_Normalizes_And_Sorts_Features() {
 
 		Features:vec![
 			String::from("Reactor"),
+
 			String::from(" MistWebSocket "),
+
 			String::from("Reactor"),
+
 			String::new(),
 		],
 	};
@@ -36,6 +40,7 @@ fn Collect_Normalizes_And_Sorts_Features() {
 
 	assert_eq!(
 		Info.Platform,
+
 		format!("{}-{}", std::env::consts::OS, std::env::consts::ARCH)
 	);
 
@@ -45,6 +50,7 @@ fn Collect_Normalizes_And_Sorts_Features() {
 /// Collect refuses an empty required field and names it.
 #[test]
 fn Collect_Refuses_Empty_Required_Fields() {
+
 	let Input = super::Input::Struct {
 		Product:String::from("FIDDEE"),
 
@@ -72,12 +78,14 @@ fn Collect_Refuses_Empty_Required_Fields() {
 /// Every renderer is deterministic and carries the record values.
 #[test]
 fn Render_Is_Deterministic_And_Carries_Every_Field() {
+
 	let Info = Fixture();
 
 	assert_eq!(super::Render::Rust::Fn(&Info), super::Render::Rust::Fn(&Info));
 
 	assert_eq!(
 		super::Render::TypeScript::Fn(&Info),
+
 		super::Render::TypeScript::Fn(&Info)
 	);
 
@@ -87,12 +95,19 @@ fn Render_Is_Deterministic_And_Carries_Every_Field() {
 
 	for Expected in [
 		"pub const Version:&str = \"1.118.0\";",
+
 		"pub const Channel:&str = \"stable\";",
+
 		"pub const Commit:&str = \"abc123\";",
+
 		"pub const Build_Kind:&str = \"product\";",
+
 		"pub const Platform:&str = \"windows-x86_64\";",
+
 		"\t\"Reactor\",",
+
 		"(\"service.version\", Version)",
+
 		"pub const Update_Version:&str = Version;",
 	] {
 		assert!(Rust.contains(Expected), "rust projection misses {Expected}");
@@ -102,14 +117,20 @@ fn Render_Is_Deterministic_And_Carries_Every_Field() {
 
 	for Expected in [
 		"export const BuildInfo = {",
+
 		"Version: \"1.118.0\"",
+
 		"Channel: \"stable\"",
+
 		"Features: [\"Reactor\"] as readonly string[]",
+
 		"export const BuildInfoTelemetryAttributes",
+
 		"export const BuildInfoUpdateVersion = BuildInfo.Version;",
 	] {
 		assert!(
 			TypeScript.contains(Expected),
+
 			"typescript projection misses {Expected}"
 		);
 	}
@@ -129,6 +150,7 @@ fn Render_Is_Deterministic_And_Carries_Every_Field() {
 /// Tauri, HTML, telemetry, update and docs projections carry the record.
 #[test]
 fn Target_Projections_Carry_The_Record() {
+
 	let Info = Fixture();
 
 	let Tauri:serde_json::Value =
@@ -173,6 +195,7 @@ fn Target_Projections_Carry_The_Record() {
 /// HTML escaping keeps a hostile commit or product from breaking the tag.
 #[test]
 fn HTML_Escapes_Attribute_Values() {
+
 	let mut Info = Fixture();
 
 	Info.Commit = String::from("a\"b<c>&d");
@@ -185,6 +208,7 @@ fn HTML_Escapes_Attribute_Values() {
 }
 
 fn Fixture() -> super::Model::Struct {
+
 	super::Model::Struct {
 		Schema:String::from("land.build-info/1"),
 

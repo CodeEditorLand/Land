@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Parsed = Build::Parse(
 		"\n  cargo:rerun-if-changed=Source/Build.rs  \n\n  \
 		 cargo:warning=hello  \n",

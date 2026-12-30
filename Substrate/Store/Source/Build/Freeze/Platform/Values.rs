@@ -31,21 +31,32 @@ pub const Core:&[&str] =
 /// The flags emitted when the pinned source is absent (scratch stores).
 pub const Fallback:&[&str] = &[
 	"isWindows",
+
 	"isMacintosh",
+
 	"isLinux",
+
 	"isLinuxSnap",
+
 	"isChromeOS",
+
 	"isNative",
+
 	"isElectron",
+
 	"isWeb",
+
 	"isIOS",
+
 	"isMobile",
+
 	"isCI",
 ];
 
 /// One frozen platform flag.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Flag {
+
 	/// The `platform.ts` export name.
 	pub Key:String,
 
@@ -69,6 +80,7 @@ pub fn Fn(
 
 	_Variant:&str,
 ) -> Result<Vec<Flag>, String> {
+
 	let Label = Target.Label();
 
 	match Source {
@@ -89,6 +101,7 @@ pub fn Fn(
 			for Export in Exports {
 				if let Some(Value) =
 					Decide(&Export.Name, &Export.Expression, Target)
+
 				{
 					Out.push(Flag {
 						Key:Export.Name,
@@ -123,6 +136,7 @@ pub fn Fn(
 }
 
 fn Decide(Name:&str, Expression:&str, Target:&Target) -> Option<bool> {
+
 	if Name == "isWebWorker" && Expression.contains("importScripts") {
 		return Some(Target.Worker);
 	}
@@ -135,6 +149,7 @@ fn Decide(Name:&str, Expression:&str, Target:&Target) -> Option<bool> {
 }
 
 fn By_Name(Name:&str, Target:&Target) -> Option<bool> {
+
 	match Name {
 		"isWindows" => Some(Target.OS == "windows"),
 
@@ -179,6 +194,7 @@ fn By_Name(Name:&str, Target:&Target) -> Option<bool> {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 enum Token {
+
 	Ident(String),
 
 	And,
@@ -193,6 +209,7 @@ enum Token {
 }
 
 fn Tokenize(Text:&str) -> Option<Vec<Token>> {
+
 	let Bytes = Text.as_bytes();
 
 	let mut Index = 0usize;
@@ -282,6 +299,7 @@ fn Tokenize(Text:&str) -> Option<Vec<Token>> {
 }
 
 struct Parser<'a> {
+
 	Tokens:&'a [Token],
 
 	At:usize,
@@ -290,6 +308,7 @@ struct Parser<'a> {
 }
 
 impl Parser<'_> {
+
 	fn Or(&mut self) -> Option<bool> {
 		let mut Left = self.And()?;
 
@@ -390,6 +409,7 @@ impl Parser<'_> {
 }
 
 fn Evaluate(Expression:&str, Target:&Target) -> Option<bool> {
+
 	let Tokens = Tokenize(Expression)?;
 
 	if Tokens.is_empty() {

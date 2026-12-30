@@ -6,13 +6,18 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("seal");
 
 	let Good = Row(
 		"macos-arm64-desktop",
+
 		"Platform",
+
 		"vs/base/common/platform",
+
 		"isMacintosh",
+
 		"true",
 	);
 
@@ -24,6 +29,7 @@ fn Fn() {
 
 	assert!(
 		Freeze::Write(&At, &[Bad]).is_err(),
+
 		"a tampered value breaks the seal"
 	);
 

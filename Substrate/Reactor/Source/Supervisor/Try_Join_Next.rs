@@ -21,7 +21,9 @@ use super::ChildExit;
 impl<T> super::Supervisor<T>
 where
 	T: Send + 'static,
+
 {
+
 	/// Return the next already-finished terminal child exit, if any.
 	pub fn try_join_next(&mut self) -> Option<ChildExit<T>> {
 		while let Some(joined) = self.tasks.try_join_next_with_id() {

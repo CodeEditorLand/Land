@@ -27,9 +27,13 @@ pub fn Fn<S, D, V, C>(
 ) -> Result<BTreeMap<D, V>, RemapError<S, D>>
 where
 	D: Ord + Send,
+
 	S: Ord + Send,
+
 	V: Send,
+
 	C: Combine<Value = V> + Sync, {
+
 	#[cfg(not(target_family = "wasm"))]
 	{
 		if Pool.is_none() {
@@ -59,9 +63,13 @@ fn FoldGrouped_Parallel<S, D, V, C>(
 ) -> Result<BTreeMap<D, V>, RemapError<S, D>>
 where
 	D: Ord + Send,
+
 	S: Ord + Send,
+
 	V: Send,
+
 	C: Combine<Value = V> + Sync, {
+
 	let Partials:Vec<Result<Option<(D, Option<V>)>, RemapError<S, D>>> = Groups
 		.into_par_iter()
 		.map(|Group| Fold_Group(Group, Combine, Order))
@@ -106,8 +114,11 @@ fn Fold_Group<S, D, V, C>(
 ) -> Result<Option<(D, Option<V>)>, RemapError<S, D>>
 where
 	D: Ord,
+
 	S: Ord,
+
 	C: Combine<Value = V>, {
+
 	if Group.Items.is_empty() {
 		return Ok(Some((Group.Destination, None)));
 	}

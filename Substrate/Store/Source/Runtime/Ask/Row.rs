@@ -5,6 +5,7 @@
 /// The one parser of an artefact row: `Row::Parse_Rows`, `Row::Fn` and
 /// `Row::One` all call it, so a record cannot mean two things to two readers.
 pub fn Parse(Key:&str, Bytes:&[u8]) -> Result<Published, String> {
+
 	let Text = S!(Try(std::str::from_utf8(Bytes)))?.to_string();
 
 	let Value:serde_json::Value = S!(Try(serde_json::from_str(&Text)))?;
@@ -20,8 +21,11 @@ pub fn Parse(Key:&str, Bytes:&[u8]) -> Result<Published, String> {
 	if Schema != crate::Runtime::Publish::SCHEMA::Const {
 		return Err(format!(
 			"artefact `{}` carries schema `{}`, this build writes `{}`",
+
 			Key,
+
 			Schema,
+
 			crate::Runtime::Publish::SCHEMA::Const
 		));
 	}
@@ -52,6 +56,7 @@ pub fn Parse(Key:&str, Bytes:&[u8]) -> Result<Published, String> {
 pub fn Parse_Rows(
 	Row:Vec<(String, Vec<u8>)>,
 ) -> Result<Vec<Published>, String> {
+
 	let mut Out:Vec<Published> = Tabular::Storage::Row::Parse::Fn(Row, Parse)?;
 
 	Out.sort_by(|A, B| (&A.Element, &A.Kind).cmp(&(&B.Element, &B.Kind)));
@@ -61,10 +66,12 @@ pub fn Parse_Rows(
 
 /// Read every published artefact from an already-open read transaction.
 pub fn Fn(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
+
 	// An absent table and an empty table are the same answer: nothing
 	// published, which `Row::Bytes` already answers with an empty list.
 	Parse_Rows(Tabular::Storage::Row::Bytes::Fn(
 		Read,
+
 		Table::Structure::Record::Artefact::Const,
 	)?)
 }
@@ -81,6 +88,7 @@ pub fn One(
 
 	Kind:&str,
 ) -> Result<Option<Published>, String> {
+
 	let Opened =
 		match Read.open_table(Table::Structure::Record::Artefact::Const) {
 			Ok(Opened) => Opened,

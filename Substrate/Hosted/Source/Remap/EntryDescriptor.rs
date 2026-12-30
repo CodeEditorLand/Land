@@ -15,6 +15,7 @@
 
 /// A pure key-and-value projection.
 pub trait EntryDescriptor {
+
 	/// The source key type.
 	type SourceKey: Key;
 

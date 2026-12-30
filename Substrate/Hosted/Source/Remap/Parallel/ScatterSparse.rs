@@ -23,26 +23,37 @@ pub fn Verified<R, V>(
 	Pool:super::Pool<'_>,
 ) -> Result<
 	BTreeMap<R::DestinationKey, V>,
+
 	RemapError<R::SourceKey, R::DestinationKey>,
+
 >
 where
 	R: RemapDescriptor + StructuralInjectivity + Sync,
+
 	R::DestinationKey: Ord + Send,
+
 	R::SourceKey: Ord + Send,
+
 	V: Clone + Send + Sync, {
+
 	super::GroupByKey::Fn(
 		Entries.to_vec(),
+
 		Plan.Plan(),
+
 		CollisionPolicy::<NeverCombine<V>>::Reject,
+
 		Pool,
 	)
 }
 
 struct NeverCombine<V> {
+
 	Marker:PhantomData<fn() -> V>,
 }
 
 impl<V> Combine for NeverCombine<V> {
+
 	type Value = V;
 
 	fn Combine(&self, _Left:V, _Right:V) -> V {

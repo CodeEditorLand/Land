@@ -2,6 +2,7 @@
 
 /// Emit the OTLP telemetry sentinel values as `cargo:rustc-env` with defaults.
 pub fn Fn(Directives:&mut Build, Environment:&BBTreeMap<String, String>) {
+
 	let Get = |Key:&str, Default:&str| {
 		Environment.get(Key).cloned().unwrap_or_else(|| Default.to_string())
 	};
@@ -26,6 +27,7 @@ pub fn Fn(Directives:&mut Build, Environment:&BBTreeMap<String, String>) {
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
+
 use quote::quote;
 
 use crate::Build::Build::Struct as Build;

@@ -8,8 +8,10 @@
 /// `Workspace::Excludes` matches excluded paths at a path boundary only.
 #[test]
 fn Fn() {
+
 	let Excluded = vec![
 		String::from("Element/Water"),
+
 		String::from("Dependency/Development/Dependency/node"),
 	];
 

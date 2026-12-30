@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Build = Compositional::Build::Build::Struct::New();
 
 	Build
@@ -43,6 +44,7 @@ use Compositional::Graph::{
 		Port_Kind::Enum as Port_Kind,
 	},
 };
+
 use Operational::Activation::{
 	Activation,
 	Cue,

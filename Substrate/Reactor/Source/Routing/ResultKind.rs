@@ -3,6 +3,7 @@
 /// What happened when a selected route ran.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum ResultKind {
+
 	/// The operation completed normally.
 	Delivered,
 
@@ -17,6 +18,7 @@ pub enum ResultKind {
 }
 
 impl ResultKind {
+
 	/// Stable label for reports and diagnostics.
 	pub const fn as_str(self) -> &'static str {
 		match self {

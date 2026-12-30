@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert!(Same("lens", "lens"));
 
 	assert!(Same("lens", "lenses"));

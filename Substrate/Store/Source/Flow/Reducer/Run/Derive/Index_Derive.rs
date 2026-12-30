@@ -11,6 +11,7 @@
 
 /// Derive Index rows.
 pub fn Fn(Store:&Path) -> Result<String, String> {
+
 	let Rows = crate::Projection::Index::Derive::Fn(Store)?;
 
 	let Count = crate::Projection::Index::Write(Store, &Rows)?;

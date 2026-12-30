@@ -29,11 +29,15 @@
 /// A single-open read snapshot over every declared family table.
 #[derive(Clone)]
 pub struct Type {
+
 	Tables: Rc<
 		std::collections::BTreeMap<
 			String,
+
 			TableDefinition<'static, &'static str, &'static [u8]>,
+
 		>,
+
 	>,
 
 	Source:Source,
@@ -41,12 +45,14 @@ pub struct Type {
 
 #[derive(Clone)]
 enum Source {
+
 	Read(Rc<Read_State>),
 
 	Active,
 }
 
 struct Read_State {
+
 	// Keeps the database's transaction tracker alive beside the read
 	// transaction.
 	_Database:redb::ReadOnlyDatabase,
@@ -57,12 +63,14 @@ struct Read_State {
 /// Open the store read-only once and index every declared family table, or
 /// join the active write transaction/read scope.
 pub fn Fn(Store:&Path) -> Result<Type, String> {
+
 	if Active.with(|Cell| Cell.borrow().is_some()) {
 		return Ok(Type { Source:Source::Active, Tables:Tables() });
 	}
 
 	if let Some(Shared) =
 		Read_Active.with(|Cell| Cell.borrow().as_ref().cloned())
+
 	{
 		return Ok(Shared);
 	}
@@ -85,12 +93,14 @@ pub fn Fn(Store:&Path) -> Result<Type, String> {
 /// transaction every read already joins that transaction, so no read handle is
 /// opened.
 pub struct Read_Scope {
+
 	Previous:Option<Type>,
 
 	Installed:bool,
 }
 
 impl Read_Scope {
+
 	pub fn Enter(Store:&Path) -> Result<Read_Scope, String> {
 		if Active.with(|Cell| Cell.borrow().is_some()) {
 			return Ok(Read_Scope { Installed:false, Previous:None });
@@ -106,6 +116,7 @@ impl Read_Scope {
 }
 
 impl Drop for Read_Scope {
+
 	fn drop(&mut self) {
 		if self.Installed {
 			Read_Active.with(|Cell| {
@@ -118,9 +129,13 @@ impl Drop for Read_Scope {
 fn Tables() -> Rc<
 	std::collections::BTreeMap<
 		String,
+
 		TableDefinition<'static, &'static str, &'static [u8]>,
+
 	>,
+
 > {
+
 	let mut Tables = std::collections::BTreeMap::new();
 
 	for One in All::Fn() {
@@ -131,6 +146,7 @@ fn Tables() -> Rc<
 }
 
 fn Shared_Read() -> Option<Rc<Read_State>> {
+
 	Read_Active.with(|Cell| {
 		Cell.borrow().as_ref().and_then(|Snapshot| {
 			match &Snapshot.Source {
@@ -149,6 +165,7 @@ pub(super) fn With_Read<T>(
 
 	Work:impl FnOnce(&redb::ReadTransaction) -> Result<T, String>,
 ) -> Result<T, String> {
+
 	if let Some(State) = Shared_Read() {
 		return Work(&State.Read);
 	}
@@ -167,6 +184,7 @@ pub fn Rows(
 
 	At:TableDefinition<'static, &'static str, &'static [u8]>,
 ) -> Result<Vec<(String, Vec<u8>)>, String> {
+
 	if Active.with(|Cell| Cell.borrow().is_some()) {
 		return Active.with(|Cell| {
 			let Borrow = Cell.borrow();
@@ -202,6 +220,7 @@ pub fn Rows(
 }
 
 impl Type {
+
 	fn Table(
 		&self,
 

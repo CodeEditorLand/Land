@@ -10,6 +10,7 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
+
 	// Store change <store> <path> <before> <after> <predicate> <gate> <verdict>
 	// <at>
 	if Arguments.len() < 9 {
@@ -34,6 +35,7 @@ pub fn Fn(Arguments:&[String]) {
 
 	match crate::Knowledge::Change::Write(
 		std::path::Path::new(&Arguments[1]),
+
 		&[One],
 	) {
 		Ok(Count) => println!("change\t{Count} record(s) written"),

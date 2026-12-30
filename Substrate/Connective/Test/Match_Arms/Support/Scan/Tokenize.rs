@@ -1,6 +1,7 @@
 //! # Connective::Test::Match_Arms::Support::Tokenize
 
 pub fn Fn(Source:&str) -> Vec<Token> {
+
 	let Chars:Vec<char> = Source.chars().collect();
 
 	let mut Tokens = Vec::new();
@@ -73,7 +74,9 @@ pub fn Fn(Source:&str) -> Vec<Token> {
 		// Raw string: r"..." / r#"..."#.
 		if c == 'r'
 			&& i + 1 < Chars.len()
+
 			&& (Chars[i + 1] == '"' || Chars[i + 1] == '#')
+
 		{
 			let mut j = i + 1;
 
@@ -99,6 +102,7 @@ pub fn Fn(Source:&str) -> Vec<Token> {
 						let mut Count = 0usize;
 
 						while k < Chars.len()
+
 							&& Chars[k] == '#'
 							&& Count < Hashes
 						{
@@ -186,6 +190,7 @@ pub fn Fn(Source:&str) -> Vec<Token> {
 			let mut Is_Char = false;
 
 			if i + 2 < Chars.len()
+
 				&& Chars[i + 1] != '\\'
 				&& Chars[i + 2] == '\''
 			{
@@ -247,7 +252,9 @@ pub fn Fn(Source:&str) -> Vec<Token> {
 			let mut Text = String::new();
 
 			while i < Chars.len()
+
 				&& (Chars[i].is_alphanumeric() || Chars[i] == '_')
+
 			{
 				Text.push(Chars[i]);
 
@@ -263,9 +270,11 @@ pub fn Fn(Source:&str) -> Vec<Token> {
 			let mut Text = String::new();
 
 			while i < Chars.len()
+
 				&& (Chars[i].is_alphanumeric()
 					|| Chars[i] == '_'
 					|| Chars[i] == '.')
+
 			{
 				Text.push(Chars[i]);
 

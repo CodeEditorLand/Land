@@ -66,6 +66,7 @@ static CHILD_SEQUENCE:crate::Identity::Counter =
 
 /// Live handle for one spawned child process.
 pub struct Child {
+
 	/// Direct child process.
 	Process:Option<std::process::Child>,
 
@@ -113,6 +114,7 @@ pub struct Child {
 }
 
 impl Child {
+
 	/// Adopts a freshly spawned process under `Ownership`.
 	pub(crate) fn Adopt(
 		Process:std::process::Child,
@@ -172,7 +174,9 @@ impl Child {
 		};
 
 		if matches!(Ownership, Policy::Owned)
+
 			&& (Specification.Timeout.is_some() || Cancellation.is_some())
+
 		{
 			let Watcher_Cancel = Cancellation.cloned();
 
@@ -190,14 +194,21 @@ impl Child {
 
 			let Task = crate::Execution::Spawn::Owned(
 				crate::Execution::Lane::Enum::Background,
+
 				async move {
 					Watch(
 						Watcher_PID,
+
 						Watcher_Grace,
+
 						Watcher_Lease,
+
 						Watcher_Timeout,
+
 						Watcher_Cancel,
+
 						Watcher_Reason,
+
 						Watcher_Finished,
 					)
 					.await;
@@ -467,6 +478,7 @@ impl Child {
 
 		if !matches!(
 			&Mode,
+
 			Output::Capture | Output::Discard | Output::Stream(_)
 		) {
 			return Ok(None);
@@ -477,6 +489,7 @@ impl Child {
 		if Stdout {
 			let Some(Pipe) =
 				self.Process.as_mut().and_then(|Process| Process.stdout.take())
+
 			else {
 				return Ok(None);
 			};
@@ -487,6 +500,7 @@ impl Child {
 
 			let Task = crate::Execution::Spawn::Owned(
 				crate::Execution::Lane::Enum::Background,
+
 				async move {
 					Run::Read_All(Reader, Mode, Limit, Capture).await;
 				},
@@ -503,6 +517,7 @@ impl Child {
 		} else {
 			let Some(Pipe) =
 				self.Process.as_mut().and_then(|Process| Process.stderr.take())
+
 			else {
 				return Ok(None);
 			};
@@ -513,6 +528,7 @@ impl Child {
 
 			let Task = crate::Execution::Spawn::Owned(
 				crate::Execution::Lane::Enum::Background,
+
 				async move {
 					Run::Read_All(Reader, Mode, Limit, Capture).await;
 				},
@@ -597,6 +613,7 @@ impl Child {
 }
 
 impl Drop for Child {
+
 	fn drop(&mut self) {
 		self.Finished.store(true, Ordering::SeqCst);
 
@@ -637,10 +654,12 @@ impl Drop for Child {
 					// swallow-policy: justified: detached reaping task spawn is best-effort during teardown
 					let _ = crate::Execution::Spawn::Owned(
 						crate::Execution::Lane::Enum::Background,
+
 						async move {
 							// swallow-policy: justified: blocking reap spawn is best-effort inside the detached teardown task
 							let _ = crate::Execution::Spawn::Blocking(
 								crate::Execution::Lane::Enum::Background,
+
 								move || {
 									let mut Process = Process;
 
@@ -659,6 +678,7 @@ impl Drop for Child {
 
 /// Attaches and registers one lease under a unique live-child name.
 fn Attach_Lease(PID:u32, Ownership:Policy, Grace:Duration) -> Option<String> {
+
 	let Name = format!("HostedProcessChild:{}:{PID}", CHILD_SEQUENCE.Next());
 
 	match Lease::Attach(PID, Ownership, Grace) {
@@ -689,6 +709,7 @@ async fn Watch(
 
 	Finished:Arc<AtomicBool>,
 ) {
+
 	let Deadline = Timeout
 		.and_then(|Limit| tokio::time::Instant::now().checked_add(Limit));
 
@@ -762,6 +783,7 @@ use super::{
 	Status,
 	Terminate,
 };
+
 use crate::{
 	Platform::Process::{Lease, Policy, Registry},
 	Poison::Recover::Fn as Recover,

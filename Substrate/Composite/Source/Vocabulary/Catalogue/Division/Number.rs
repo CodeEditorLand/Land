@@ -1,6 +1,7 @@
 //! # Composite::Vocabulary::Catalogue::Division::Number: Division::Number
 
 impl Division {
+
 	/// The two-digit division number.
 	pub fn Number(self) -> &'static str {
 		match self {

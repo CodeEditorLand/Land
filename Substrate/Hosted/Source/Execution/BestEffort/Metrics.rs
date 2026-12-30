@@ -21,6 +21,7 @@
 /// Typed counters for best-effort attempts and outcomes.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Metrics {
+
 	/// Total attempts spent by retried operations.
 	pub attempts:u64,
 
@@ -44,6 +45,7 @@ pub struct Metrics {
 }
 
 impl Metrics {
+
 	/// Build zeroed counters.
 	pub const fn new() -> Self {
 		Self {

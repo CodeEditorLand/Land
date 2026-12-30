@@ -8,6 +8,7 @@
 
 #[test]
 fn Fn() {
+
 	let Out = Expand_Only(
 		r#"use Factory::T;
 

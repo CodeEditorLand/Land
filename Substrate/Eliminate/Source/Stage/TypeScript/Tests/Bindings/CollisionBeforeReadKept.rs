@@ -2,12 +2,14 @@
 
 #[test]
 fn Fn() {
+
 	assert!(
 		Run(r#"function f(A: any) {
 	const X = A.b;
 	g(A, X);
 }"#)
 		.is_none(),
+
 		"A is read before X"
 	);
 }

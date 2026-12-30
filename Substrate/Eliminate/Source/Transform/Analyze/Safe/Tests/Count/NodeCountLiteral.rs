@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(NodeCount::Fn(&ParseExpr("1")), 1);
 }
 

@@ -17,6 +17,7 @@
 /// Coarse observable shape of a signature's return type.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum ReturnKind {
+
 	/// A plain value.
 	Value,
 
@@ -40,6 +41,7 @@ pub enum ReturnKind {
 }
 
 impl ReturnKind {
+
 	/// Classify a return type text.
 	pub fn Classify(Type:&str) -> Self {
 		let Trimmed = Type.trim();
@@ -65,8 +67,11 @@ impl ReturnKind {
 		}
 
 		if Trimmed.starts_with("AsyncIterable<")
+
 			|| Trimmed.starts_with("Iterable<")
+
 			|| Trimmed.starts_with("ReadableStream<")
+
 		{
 			return Self::Stream;
 		}

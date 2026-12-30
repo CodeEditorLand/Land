@@ -17,6 +17,7 @@
 /// Optional flags applied when compiling one bounded regular expression.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Struct {
+
 	/// Match ASCII letters case-insensitively (`i`).
 	pub Case_Insensitive:bool,
 
@@ -28,6 +29,7 @@ pub struct Struct {
 }
 
 impl Struct {
+
 	/// Builds a flag set from the three boolean options.
 	pub fn New(
 		Case_Insensitive:bool,

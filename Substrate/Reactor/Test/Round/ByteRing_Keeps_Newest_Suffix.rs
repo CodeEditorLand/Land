@@ -15,6 +15,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut ring = ByteRing::new(5);
 
 	assert_eq!(ring.capacity(), 5);
@@ -86,6 +87,7 @@ fn Fn() {
 
 #[test]
 fn Zero_Capacity_Counts_Every_Byte() {
+
 	let mut ring = ByteRing::new(0);
 
 	ring.push_slice(b"xyz");

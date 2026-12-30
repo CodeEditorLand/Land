@@ -23,6 +23,7 @@
 
 #[derive(Default)]
 struct State {
+
 	Files:BTreeMap<PathBuf, Vec<u8>>,
 
 	Directories:BTreeSet<PathBuf>,
@@ -31,10 +32,12 @@ struct State {
 /// The in-memory adapter.
 #[derive(Default)]
 pub struct Struct {
+
 	State:RwLock<State>,
 }
 
 impl Struct {
+
 	/// Builds an empty in-memory adapter.
 	pub fn New() -> Self { Self::default() }
 
@@ -52,6 +55,7 @@ impl Struct {
 }
 
 impl Provider::Trait for Struct {
+
 	fn Execute(
 		&self,
 
@@ -80,6 +84,7 @@ impl Provider::Trait for Struct {
 				if Path.as_os_str().is_empty() {
 					return Err(Invalid(
 						&Path,
+
 						"cannot write the virtual root",
 					));
 				}
@@ -87,7 +92,9 @@ impl Provider::Trait for Struct {
 				let mut State = Lock_Write(&self.State);
 
 				if Is_Directory(&State, &Path)
+
 					&& !State.Files.contains_key(&Path)
+
 				{
 					return Err(Error::Enum::Is_A_Directory(Path));
 				}
@@ -161,6 +168,7 @@ impl Provider::Trait for Struct {
 							Key.file_name()
 								.map(|Each| Each.to_string_lossy().into_owned())
 								.unwrap_or_default(),
+
 							Entry_Kind::Enum::File,
 						);
 					}
@@ -172,6 +180,7 @@ impl Provider::Trait for Struct {
 							Key.file_name()
 								.map(|Each| Each.to_string_lossy().into_owned())
 								.unwrap_or_default(),
+
 							Entry_Kind::Enum::Directory,
 						);
 					}
@@ -219,6 +228,7 @@ impl Provider::Trait for Struct {
 
 					if crate::Glob::Match_Segments::Fn(
 						&Pattern_Segments,
+
 						&Segments,
 					) {
 						Matches.push(Key.clone());
@@ -236,7 +246,9 @@ impl Provider::Trait for Struct {
 				let State = Lock_Read(&self.State);
 
 				if State.Files.contains_key(&Path)
+
 					|| Is_Directory(&State, &Path)
+
 				{
 					return Ok(Response::Enum::Canonical(Path));
 				}
@@ -250,6 +262,7 @@ impl Provider::Trait for Struct {
 				let State = Lock_Read(&self.State);
 
 				let Exists = State.Files.contains_key(&Path)
+
 					|| Is_Directory(&State, &Path);
 
 				Ok(Response::Enum::Exists(Exists))
@@ -275,7 +288,9 @@ impl Provider::Trait for Struct {
 				if !Recursive {
 					if let Some(Parent) = Path.parent() {
 						if !Parent.as_os_str().is_empty()
+
 							&& !Is_Directory(&State, Parent)
+
 						{
 							return Err(Error::Enum::Not_Found(
 								Parent.to_path_buf(),
@@ -325,7 +340,9 @@ impl Provider::Trait for Struct {
 				let mut State = Lock_Write(&self.State);
 
 				if !State.Files.contains_key(&Source)
+
 					&& !Is_Directory(&State, &Source)
+
 				{
 					return Err(Error::Enum::Not_Found(Source));
 				}
@@ -333,12 +350,15 @@ impl Provider::Trait for Struct {
 				if Destination.as_os_str().is_empty() {
 					return Err(Invalid(
 						&Destination,
+
 						"cannot rename to the virtual root",
 					));
 				}
 
 				if State.Files.contains_key(&Destination)
+
 					|| Is_Directory(&State, &Destination)
+
 				{
 					if !Overwrite {
 						return Err(Error::Enum::Already_Exists(Destination));
@@ -362,7 +382,9 @@ impl Provider::Trait for Struct {
 				let mut State = Lock_Write(&self.State);
 
 				if !State.Files.contains_key(&Source)
+
 					&& !Is_Directory(&State, &Source)
+
 				{
 					return Err(Error::Enum::Not_Found(Source));
 				}
@@ -370,12 +392,15 @@ impl Provider::Trait for Struct {
 				if Destination.as_os_str().is_empty() {
 					return Err(Invalid(
 						&Destination,
+
 						"cannot copy to the virtual root",
 					));
 				}
 
 				if State.Files.contains_key(&Destination)
+
 					|| Is_Directory(&State, &Destination)
+
 				{
 					if !Overwrite {
 						return Err(Error::Enum::Already_Exists(Destination));
@@ -395,6 +420,7 @@ impl Provider::Trait for Struct {
 }
 
 fn Normalize(Path:&Path) -> Result<PathBuf, Error::Enum> {
+
 	let Text = Path.to_string_lossy().replace('\\', "/");
 
 	let mut Parts:Vec<String> = Vec::new();
@@ -406,6 +432,7 @@ fn Normalize(Path:&Path) -> Result<PathBuf, Error::Enum> {
 			".." => {
 				return Err(Invalid(
 					Path,
+
 					"parent traversal is not allowed in the virtual adapter",
 				));
 			},
@@ -418,6 +445,7 @@ fn Normalize(Path:&Path) -> Result<PathBuf, Error::Enum> {
 }
 
 fn Invalid(Path:&Path, Reason:&str) -> Error::Enum {
+
 	Error::Enum::Invalid_Path {
 		Path:Path.to_path_buf(),
 
@@ -426,14 +454,17 @@ fn Invalid(Path:&Path, Reason:&str) -> Error::Enum {
 }
 
 fn Lock_Read(State:&RwLock<State>) -> std::sync::RwLockReadGuard<'_, State> {
+
 	State.read().unwrap_or_else(|Poisoned| Poisoned.into_inner())
 }
 
 fn Lock_Write(State:&RwLock<State>) -> std::sync::RwLockWriteGuard<'_, State> {
+
 	State.write().unwrap_or_else(|Poisoned| Poisoned.into_inner())
 }
 
 fn Is_Directory(State:&State, Path:&Path) -> bool {
+
 	if Path.as_os_str().is_empty() {
 		return true;
 	}
@@ -443,6 +474,7 @@ fn Is_Directory(State:&State, Path:&Path) -> bool {
 	}
 
 	State.Files.keys().any(|Key| Key.starts_with(Path) && Key.as_path() != Path)
+
 		|| State
 			.Directories
 			.iter()
@@ -450,7 +482,9 @@ fn Is_Directory(State:&State, Path:&Path) -> bool {
 }
 
 fn Has_Children(State:&State, Path:&Path) -> bool {
+
 	State.Files.keys().any(|Key| Key.starts_with(Path) && Key.as_path() != Path)
+
 		|| State
 			.Directories
 			.iter()
@@ -458,6 +492,7 @@ fn Has_Children(State:&State, Path:&Path) -> bool {
 }
 
 fn Ensure_Parents(State:&mut State, Path:&Path) {
+
 	let mut Current = Path.parent();
 
 	while let Some(Parent) = Current {
@@ -472,6 +507,7 @@ fn Ensure_Parents(State:&mut State, Path:&Path) {
 }
 
 fn Remove_Subtree(State:&mut State, Path:&Path) {
+
 	let Files:Vec<PathBuf> = State
 		.Files
 		.keys()
@@ -496,6 +532,7 @@ fn Remove_Subtree(State:&mut State, Path:&Path) {
 }
 
 fn Remap_Subtree(State:&mut State, Source:&Path, Destination:&Path, Copy:bool) {
+
 	let Files:Vec<(PathBuf, Vec<u8>)> = State
 		.Files
 		.iter()
@@ -534,6 +571,7 @@ fn Remap_Subtree(State:&mut State, Source:&Path, Destination:&Path, Copy:bool) {
 }
 
 fn Remap(Source:&Path, Destination:&Path, Path:&Path) -> PathBuf {
+
 	match Path.strip_prefix(Source) {
 		Ok(Suffix) if Suffix.as_os_str().is_empty() => {
 			Destination.to_path_buf()

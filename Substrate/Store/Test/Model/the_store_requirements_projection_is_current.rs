@@ -10,6 +10,7 @@
 #[test]
 #[ignore = "historical requirement projection check; Water is a retired research archive"]
 fn Fn() {
+
 	let CrateDir = Path::new(env!("CARGO_MANIFEST_DIR"));
 
 	LibraryStore::Foundation::Spec::Emit::Fn(CrateDir, "working-tree")
@@ -17,10 +18,14 @@ fn Fn() {
 
 	Projective::File::Gate::Fn(
 		CrateDir,
+
 		"Requirement.md",
+
 		&LibraryStore::Build::Model::Requirement::Fn(
 			"Store",
+
 			"working-tree",
+
 			&LibraryStore::Foundation::Spec::Record::Fn(),
 		),
 	)
@@ -40,8 +45,11 @@ fn Fn() {
 
 	LibraryStore::Projection::Requirement::Write_With(
 		&Store,
+
 		&LibraryStore::Foundation::Spec::Record::Fn(),
+
 		"store:requirement",
+
 		"Substrate/Store/Model/Requirement.md",
 	)
 	.expect("writes store requirements");
@@ -51,6 +59,7 @@ fn Fn() {
 			.expect("reads requirements")
 			.iter()
 			.any(|Each| Each.Element == "Store" && Each.ID == "Rail_Coverage"),
+
 		"store requirements are rows in the Requirement table"
 	);
 
@@ -69,7 +78,9 @@ fn Fn() {
 
 		let Text = LibraryStore::Build::Model::Changes::Fn(
 			"Land",
+
 			"working-tree",
+
 			&Row,
 		);
 
@@ -95,7 +106,9 @@ fn Fn() {
 
 		let Text = LibraryStore::Build::Model::Machines::Fn(
 			"Store",
+
 			"working-tree",
+
 			&Row,
 		);
 
@@ -107,7 +120,9 @@ fn Fn() {
 
 		let Text = LibraryStore::Build::Model::States::Fn(
 			"Store",
+
 			"working-tree",
+
 			&Row,
 		);
 
@@ -129,8 +144,11 @@ fn Fn() {
 
 		let Text = Projective::Render::Family::Fn(
 			"Store",
+
 			"working-tree",
+
 			&LibraryStore::Knowledge::Tree::Descriptor(),
+
 			&Tree_Row,
 		);
 
@@ -151,7 +169,9 @@ fn Fn() {
 
 		let Text = LibraryStore::Build::Model::Capabilities::Fn(
 			"Store",
+
 			"working-tree",
+
 			&Capabilities,
 		);
 
@@ -166,6 +186,7 @@ fn Fn() {
 		// exists).
 		LibraryStore::Contract::Route::Write(
 			&Store,
+
 			&LibraryStore::Contract::Route::Defaults(),
 		)
 		.expect("writes routes");
@@ -175,7 +196,9 @@ fn Fn() {
 
 		let Text = LibraryStore::Build::Model::Routes::Fn(
 			"Store",
+
 			"working-tree",
+
 			&Row,
 		);
 
@@ -187,6 +210,7 @@ fn Fn() {
 
 		LibraryStore::Contract::Composition::Write(
 			&Store,
+
 			&LibraryStore::Contract::Composition::Defaults(),
 		)
 		.expect("writes compositions");
@@ -196,7 +220,9 @@ fn Fn() {
 
 		let Text = LibraryStore::Build::Model::Compositions::Fn(
 			"Store",
+
 			"working-tree",
+
 			&Compositions,
 		);
 
@@ -216,17 +242,24 @@ fn Fn() {
 					.map(|One| {
 						let (Rails, _) = LibraryStore::Flow::Rail::Reduce::Fn(
 							&Capabilities,
+
 							&Compositions,
+
 							&Routes,
+
 							&One.ID,
+
 							&[],
 						)
 						.expect("reduces rails");
 
 						LibraryStore::Build::Manifest::Derive_From_Rails::Fn(
 							One,
+
 							&Rails,
+
 							&Capabilities,
+
 							&Routes,
 						)
 					})
@@ -241,7 +274,9 @@ fn Fn() {
 
 		let Text = LibraryStore::Build::Model::Manifests::Fn(
 			"Store",
+
 			"working-tree",
+
 			&Row,
 		);
 
@@ -254,18 +289,21 @@ fn Fn() {
 		// Rails: selections, subscriptions, reducer, journal.
 		LibraryStore::Contract::Constraint::Write(
 			&Store,
+
 			&LibraryStore::Contract::Constraint::Defaults(),
 		)
 		.expect("writes constraints");
 
 		LibraryStore::Contract::Selection::Write(
 			&Store,
+
 			&LibraryStore::Contract::Selection::Defaults(),
 		)
 		.expect("writes selections");
 
 		LibraryStore::Projection::Subscription::Write(
 			&Store,
+
 			&LibraryStore::Projection::Subscription::Derive::Fn(&Capabilities),
 		)
 		.expect("writes subscriptions");
@@ -278,9 +316,13 @@ fn Fn() {
 
 		let (Rails, Touches) = LibraryStore::Flow::Rail::Reduce::Fn(
 			&Capabilities,
+
 			&Compositions,
+
 			&Routes,
+
 			&Active.Composition,
+
 			&Existing,
 		)
 		.expect("reduces rails");
@@ -294,7 +336,9 @@ fn Fn() {
 
 		let Text = LibraryStore::Build::Model::Rails::Fn(
 			"Store",
+
 			"working-tree",
+
 			&Row,
 		);
 
@@ -309,7 +353,9 @@ fn Fn() {
 
 		let Text = LibraryStore::Build::Model::Touches::Fn(
 			"Store",
+
 			"working-tree",
+
 			&Row,
 		);
 
@@ -324,7 +370,9 @@ fn Fn() {
 
 		let Text = LibraryStore::Build::Model::Subscriptions::Fn(
 			"Store",
+
 			"working-tree",
+
 			&Row,
 		);
 
@@ -339,7 +387,9 @@ fn Fn() {
 
 		let Text = LibraryStore::Build::Model::Selections::Fn(
 			"Store",
+
 			"working-tree",
+
 			&Row,
 		);
 
@@ -352,6 +402,7 @@ fn Fn() {
 		// Checks, diagnostics and the reduction journal.
 		LibraryStore::Build::Check::Write(
 			&Store,
+
 			&LibraryStore::Build::Check::Defaults(),
 		)
 		.expect("writes checks");
@@ -367,26 +418,32 @@ fn Fn() {
 
 		LibraryStore::Flow::Reduction::Append::Fn(
 			&Store,
+
 			"Rail::Reduce",
+
 			&Digest,
+
 			&[],
 		)
 		.expect("appends reduction");
 
 		LibraryStore::Workflow::Need::Write(
 			&Store,
+
 			&LibraryStore::Workflow::Need::Defaults(),
 		)
 		.expect("writes needs");
 
 		LibraryStore::Lifecycle::Terminal::Write(
 			&Store,
+
 			&LibraryStore::Lifecycle::Terminal::Defaults(),
 		)
 		.expect("writes terminals");
 
 		LibraryStore::Flow::Connection::Write(
 			&Store,
+
 			&LibraryStore::Flow::Connection::Defaults(),
 		)
 		.expect("writes connections");
@@ -396,6 +453,7 @@ fn Fn() {
 
 		LibraryStore::Projection::View::Write(
 			&Store,
+
 			&LibraryStore::Projection::View::Derive::Fn(&Store)
 				.expect("derives views"),
 		)
@@ -403,6 +461,7 @@ fn Fn() {
 
 		LibraryStore::Projection::Column::Write(
 			&Store,
+
 			&LibraryStore::Projection::Column::Derive::Fn(&Store)
 				.expect("derives columns"),
 		)
@@ -410,6 +469,7 @@ fn Fn() {
 
 		LibraryStore::Projection::Index::Write(
 			&Store,
+
 			&LibraryStore::Projection::Index::Derive::Fn(&Store)
 				.expect("derives indexes"),
 		)
@@ -417,6 +477,7 @@ fn Fn() {
 
 		LibraryStore::Projection::Listener::Write(
 			&Store,
+
 			&LibraryStore::Projection::Listener::Derive::Fn(&Store)
 				.expect("derives listeners"),
 		)
@@ -424,6 +485,7 @@ fn Fn() {
 
 		LibraryStore::Foundation::Error::Write(
 			&Store,
+
 			&LibraryStore::Foundation::Error::Defaults(),
 		)
 		.expect("writes errors");
@@ -433,10 +495,12 @@ fn Fn() {
 
 		for Each in LibraryStore::Lifecycle::StateFamily::From_Machines(&Store)
 			.unwrap_or_default()
+
 		{
 			if !Families
 				.iter()
 				.any(|One| One.Name == Each.Name && One.Module == Each.Module)
+
 			{
 				Families.push(Each);
 			}
@@ -447,6 +511,7 @@ fn Fn() {
 
 		LibraryStore::Lifecycle::Position::Write(
 			&Store,
+
 			&LibraryStore::Lifecycle::Position::Derive::Fn(&Store)
 				.expect("derives positions"),
 		)
@@ -454,6 +519,7 @@ fn Fn() {
 
 		LibraryStore::Runtime::Env::Write(
 			&Store,
+
 			&LibraryStore::Runtime::Env::Derive::Fn(&Land)
 				.expect("derives env keys"),
 		)
@@ -461,6 +527,7 @@ fn Fn() {
 
 		LibraryStore::Runtime::Require::Write(
 			&Store,
+
 			&LibraryStore::Runtime::Require::Derive(&Land)
 				.expect("derives requirements"),
 		)
@@ -468,30 +535,35 @@ fn Fn() {
 
 		LibraryStore::Foundation::Reference::Write(
 			&Store,
+
 			&LibraryStore::Foundation::Reference::Defaults(),
 		)
 		.expect("writes references");
 
 		LibraryStore::Workflow::Decision::Write(
 			&Store,
+
 			&LibraryStore::Workflow::Decision::Defaults(),
 		)
 		.expect("writes decisions");
 
 		LibraryStore::Interface::Host::Write(
 			&Store,
+
 			&LibraryStore::Interface::Host::Defaults(),
 		)
 		.expect("writes hosts");
 
 		LibraryStore::Interface::Host::Declaration::Entry::Write(
 			&Store,
+
 			&LibraryStore::Interface::Host::Declaration::Entry::Defaults(),
 		)
 		.expect("writes host entries");
 
 		LibraryStore::Interface::Boundary::Write(
 			&Store,
+
 			&LibraryStore::Interface::Boundary::Derive(&Store)
 				.expect("derives boundaries"),
 		)
@@ -499,6 +571,7 @@ fn Fn() {
 
 		LibraryStore::Interface::Substitution::Write(
 			&Store,
+
 			&LibraryStore::Interface::Substitution::Defaults(),
 		)
 		.expect("writes substitutions");
@@ -511,6 +584,7 @@ fn Fn() {
 
 		LibraryStore::Flow::Reducer::Write(
 			&Store,
+
 			&LibraryStore::Flow::Reducer::Defaults(),
 		)
 		.expect("writes reducers before checks");
@@ -534,7 +608,9 @@ fn Fn() {
 
 		let Text = LibraryStore::Build::Model::Checks::Fn(
 			"Store",
+
 			"working-tree",
+
 			&Row,
 		);
 
@@ -549,7 +625,9 @@ fn Fn() {
 
 		let Text = LibraryStore::Build::Model::Diagnostics::Fn(
 			"Store",
+
 			"working-tree",
+
 			&Row,
 		);
 
@@ -564,7 +642,9 @@ fn Fn() {
 
 		let Text = LibraryStore::Build::Model::Reductions::Fn(
 			"Store",
+
 			"working-tree",
+
 			&Row,
 		);
 
@@ -577,6 +657,7 @@ fn Fn() {
 		// Reducers and features: the registries the Console and gates read.
 		LibraryStore::Flow::Reducer::Write(
 			&Store,
+
 			&LibraryStore::Flow::Reducer::Defaults(),
 		)
 		.expect("writes reducers");
@@ -586,7 +667,9 @@ fn Fn() {
 
 		let Text = LibraryStore::Build::Model::Reducers::Fn(
 			"Store",
+
 			"working-tree",
+
 			&Row,
 		);
 
@@ -599,20 +682,33 @@ fn Fn() {
 		assert_eq!(
 			LibraryStore::Flow::Cascade::Run::Order::Fn(&Store)
 				.expect("derives the cascade order"),
+
 			vec![
 				"Tree::Derive",
+
 				"Capability::Derive",
+
 				"Subscription::Derive",
+
 				"Position::Derive",
+
 				"Selection::Derive",
+
 				"Rail::Reduce",
+
 				"Manifest::Derive_From_Rails",
+
 				"Feature::Derive",
+
 				"Check::Run",
+
 				"S2::Reflow",
+
 				"Freeze::Run",
+
 				"Lock::Verify"
 			],
+
 			"the cascade order is derived from the Reducer graph"
 		);
 
@@ -621,6 +717,7 @@ fn Fn() {
 		if LibraryStore::Contract::Feature::Read(&Store)
 			.map(|Row| Row.is_empty())
 			.unwrap_or(true)
+
 		{
 			let Seeded = LibraryStore::Contract::Feature::Derive::Fn(&Store)
 				.expect("derives features");
@@ -634,7 +731,9 @@ fn Fn() {
 
 		let Text = LibraryStore::Build::Model::Features::Fn(
 			"Store",
+
 			"working-tree",
+
 			&Row,
 		);
 
@@ -646,6 +745,7 @@ fn Fn() {
 
 		LibraryStore::Workflow::Port::Write(
 			&Store,
+
 			&LibraryStore::Workflow::Port::Defaults(),
 		)
 		.expect("writes ports");
@@ -655,37 +755,64 @@ fn Fn() {
 		// bound and cannot be committed.
 		for Family in [
 			LibraryStore::Knowledge::Adapter::Descriptor(),
+
 			LibraryStore::Knowledge::Candidate::Descriptor(),
+
 			LibraryStore::Knowledge::Tool::Descriptor(),
+
 			LibraryStore::Knowledge::Session::Descriptor(),
+
 			LibraryStore::Knowledge::Turn::Descriptor(),
+
 			LibraryStore::Knowledge::FactKind::Descriptor(),
+
 			LibraryStore::Knowledge::Mined::Descriptor(),
+
 			LibraryStore::Workflow::Port::Descriptor(),
+
 			LibraryStore::Workflow::Step::Descriptor(),
+
 			LibraryStore::Contract::Constraint::Descriptor(),
+
 			LibraryStore::Interface::Boundary::Descriptor(),
+
 			LibraryStore::Interface::Host::Descriptor(),
+
 			LibraryStore::Interface::Host::Declaration::Entry::Descriptor(),
+
 			LibraryStore::Projection::Consumer::Descriptor(),
+
 			LibraryStore::Flow::Schedule::Descriptor(),
+
 			LibraryStore::Flow::Connection::Descriptor(),
+
 			LibraryStore::Build::Freeze::Descriptor(),
+
 			LibraryStore::Build::Lock::Descriptor(),
+
 			LibraryStore::Projection::View::Descriptor(),
+
 			LibraryStore::Knowledge::ProducedBy::Descriptor(),
+
 			LibraryStore::Knowledge::Concept::Descriptor(),
+
 			LibraryStore::Projection::Column::Descriptor(),
+
 			LibraryStore::Projection::Filter::Descriptor(),
+
 			LibraryStore::Projection::Listener::Descriptor(),
+
 			LibraryStore::Projection::Index::Descriptor(),
 		] {
 			let Row = (Family.Rows)(&Store).expect("reads family rows");
 
 			let Text = Projective::Render::Family::Fn(
 				"Store",
+
 				"working-tree",
+
 				&Family,
+
 				&Row,
 			);
 
@@ -703,7 +830,9 @@ fn Fn() {
 
 		let Text = LibraryStore::Build::Model::Replay::Fn(
 			"Store",
+
 			"working-tree",
+
 			&State,
 		);
 

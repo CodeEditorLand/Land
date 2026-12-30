@@ -20,6 +20,7 @@
 /// Creates parent directories and writes `Bytes` to `Path` when they differ;
 /// answers whether the file changed.
 pub fn Fn(Path:&Path, Bytes:&[u8]) -> Result<bool, String> {
+
 	if Same(Path, Bytes) {
 		return Ok(false);
 	}
@@ -32,6 +33,7 @@ pub fn Fn(Path:&Path, Bytes:&[u8]) -> Result<bool, String> {
 /// Whether `Path` currently holds exactly `Bytes`, compared in bounded
 /// chunks; a missing, unreadable or differing target answers `false`.
 fn Same(Path:&Path, Bytes:&[u8]) -> bool {
+
 	let Ok(mut File) = std::fs::File::open(Path) else {
 		return false;
 	};
@@ -48,6 +50,7 @@ fn Same(Path:&Path, Bytes:&[u8]) -> bool {
 
 			Ok(Read) => {
 				if Offset + Read > Bytes.len()
+
 					|| &Bytes[Offset..Offset + Read] != &Buffer[..Read]
 				{
 					return false;

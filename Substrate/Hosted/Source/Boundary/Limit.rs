@@ -14,6 +14,7 @@
 /// What a record check does with keys outside its allowed list.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum UnknownFieldPolicy {
+
 	/// Refuse an unknown key with `ErrorCode::UnknownField`.
 	Reject,
 
@@ -24,6 +25,7 @@ pub enum UnknownFieldPolicy {
 /// Bounds applied to one boundary value or JSON text.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BoundaryLimit {
+
 	pub MaxBytes:usize,
 
 	pub MaxDepth:usize,
@@ -43,6 +45,7 @@ pub struct BoundaryLimit {
 
 /// Returns the shared default bounds.
 pub fn Default() -> BoundaryLimit {
+
 	BoundaryLimit {
 		MaxBytes:8 * 1024 * 1024,
 
@@ -58,7 +61,9 @@ pub fn Default() -> BoundaryLimit {
 
 		ForbiddenKeys:vec![
 			"__proto__".to_string(),
+
 			"constructor".to_string(),
+
 			"prototype".to_string(),
 		],
 

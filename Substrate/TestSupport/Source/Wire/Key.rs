@@ -11,6 +11,7 @@
 
 /// Assert the canonical wire key exists and return its value.
 pub fn Fn(JSON:&Value, Key:&str) -> Value {
+
 	JSON.get(Key)
 		.unwrap_or_else(|| panic!("missing wire key `{Key}` in {JSON}"))
 		.clone()

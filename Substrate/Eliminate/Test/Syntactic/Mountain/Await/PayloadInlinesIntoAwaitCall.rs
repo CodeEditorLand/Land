@@ -4,6 +4,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eliminates(
 		r#"async fn f(uri: &URL) {
             let payload = json!([uri.to_string()]);

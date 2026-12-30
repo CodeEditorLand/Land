@@ -7,6 +7,7 @@ pub fn Fn<'a>(
 
 	Substitutions:&'a [Type],
 ) -> Result<Option<&'a Type>, String> {
+
 	let Active:Vec<&Type> = Substitutions
 		.iter()
 		.filter(|Each| Each.Contract == Contract && Each.State == "Active")
@@ -14,8 +15,11 @@ pub fn Fn<'a>(
 
 	Ok(Kernel::Identity::Unique::Fn(
 		&Active,
+
 		|Each| Each.ID.as_str(),
+
 		&format!("contract `{Contract}`"),
+
 		"active substitutions",
 	)?
 	.copied())

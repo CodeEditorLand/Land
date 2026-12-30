@@ -2,6 +2,7 @@
 
 /// Replace the long app-data prefix with `$APP`.
 pub fn Fn(Input:&str) -> String {
+
 	match AppDataPrefix() {
 		Some(Prefix) => Input.replace(Prefix.as_str(), "$APP"),
 

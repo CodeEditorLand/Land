@@ -21,8 +21,11 @@ pub fn Fn<R, V>(
 ) -> Result<(), RemapError<R::SourceKey, R::DestinationKey>>
 where
 	R: RemapDescriptor,
+
 	R::DestinationKey: Ord,
+
 	R::SourceKey: Ord, {
+
 	let mut Pairs:Vec<(R::DestinationKey, R::SourceKey)> =
 		Vec::with_capacity(Entries.len());
 
@@ -41,7 +44,9 @@ where
 		if Pair[0].0 == Pair[1].0 {
 			return Err(RemapError::Collision(Collision::New(
 				Pair[0].0.clone(),
+
 				Pair[0].1.clone(),
+
 				Pair[1].1.clone(),
 			)));
 		}

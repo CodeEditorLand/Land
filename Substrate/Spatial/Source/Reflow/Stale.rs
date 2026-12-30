@@ -11,9 +11,11 @@
 
 /// IDs of rows whose region disagrees with the cover of their path.
 pub fn Fn<T:super::Row::Trait>(Rows:&[T]) -> Vec<String> {
+
 	Rows.iter()
 		.filter(|Each| {
 			Each.Region()
+
 				!= crate::Cell::Region::Cover::Fn(
 					&crate::Cell::Region::Path_Cells::Fn(Each.Path()),
 				)

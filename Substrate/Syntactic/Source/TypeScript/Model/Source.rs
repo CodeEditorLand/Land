@@ -11,6 +11,7 @@ pub mod Find;
 /// The parsed inventory of one module.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Struct {
+
 	/// The module's imports.
 	pub Imports:Vec<Import>,
 

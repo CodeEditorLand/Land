@@ -4,12 +4,16 @@
 /// name maps to the VSCode type that carries the same meaning.
 pub const Const:&[(&str, &[&str])] = &[
 	("CommandRelay", &["ICommandService"]),
+
 	(
 		"DocumentService",
+
 		&["IFileService", "ITextFileService", "IDocumentService"],
 	),
+
 	(
 		"Window",
+
 		&["IWindowsMainService", "IWindowState", "IWindowConfiguration"],
 	),
 ];

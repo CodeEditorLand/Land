@@ -11,7 +11,8 @@
 //!   metadata row. `Write_Rows` MUST insert only rows whose stored bytes
 //!   differ, remove keys the write no longer owns and leave unchanged rows
 //!   untouched, while keeping the canonical digest, projection metadata and
-//!   commitlog write set identical to a full replace.
+//!   commitlog write set identical to a full replace. The canonical digest
+//!   streams the encoded rows in sorted-index order without cloning the table.
 //! - `Family::Replace_Encoded::Fn` MUST replace one table's encoded rows inside
 //!   the active transaction, touching only changed rows and removing keys the
 //!   rows no longer own.
@@ -372,4 +373,5 @@ macro_rules! Family {
 use std::{cell::RefCell, path::Path, sync::OnceLock};
 
 use redb::{ReadableDatabase, ReadableTable, TableDefinition};
+
 use serde::{Serialize, de::DeserializeOwned};

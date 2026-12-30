@@ -22,6 +22,7 @@
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 fn Next(State:&mut u64) -> u64 {
+
 	*State = State
 		.wrapping_mul(6_364_136_223_846_793_005)
 		.wrapping_add(1_442_695_040_888_963_407);
@@ -30,6 +31,7 @@ fn Next(State:&mut u64) -> u64 {
 }
 
 fn RandomValue(State:&mut u64, Depth:usize) -> serde_json::Value {
+
 	let Pick = Next(State) % if Depth == 0 { 5 } else { 8 };
 
 	match Pick {
@@ -72,14 +74,20 @@ fn RandomValue(State:&mut u64, Depth:usize) -> serde_json::Value {
 
 #[test]
 fn RoundTripsAndRejectsMalformed() {
+
 	let Limit = Limit::Default();
 
 	for Value in [
 		serde_json::json!(null),
+
 		serde_json::json!(true),
+
 		serde_json::json!(12.5),
+
 		serde_json::json!("héllo 😀"),
+
 		serde_json::json!([1, "two", null, { "Nested": [true, false] }]),
+
 		serde_json::json!({ "a": 1, "b": [2, 3], "c": { "d": "e" } }),
 	] {
 		let Text = Encode::Fn(&Value, &Limit).unwrap();
@@ -99,37 +107,44 @@ fn RoundTripsAndRejectsMalformed() {
 
 	assert_eq!(
 		Encode::Fn(&serde_json::json!({ "a": 1 }), &Limit).unwrap(),
+
 		"{\"a\":1}"
 	);
 }
 
 #[test]
 fn EnforcesLimitsAndForbiddenKeys() {
+
 	let Limit = Limit::Default();
 
 	assert_eq!(
 		Decode::Fn(
 			"1234567890",
+
 			&Limit::BoundaryLimit { MaxBytes:4, ..Limit.clone() }
 		)
 		.unwrap_err()
 		.Code,
+
 		Error::ErrorCode::SizeExceeded
 	);
 
 	assert_eq!(
 		Decode::Fn(
 			"[[[]]]",
+
 			&Limit::BoundaryLimit { MaxDepth:1, ..Limit.clone() }
 		)
 		.unwrap_err()
 		.Code,
+
 		Error::ErrorCode::DepthExceeded
 	);
 
 	assert!(
 		Decode::Fn(
 			"[[1]]",
+
 			&Limit::BoundaryLimit { MaxDepth:1, ..Limit.clone() }
 		)
 		.is_ok()
@@ -138,50 +153,61 @@ fn EnforcesLimitsAndForbiddenKeys() {
 	assert_eq!(
 		Decode::Fn(
 			"{\"a\":{\"b\":1}}",
+
 			&Limit::BoundaryLimit { MaxNodes:2, ..Limit.clone() }
 		)
 		.unwrap_err()
 		.Code,
+
 		Error::ErrorCode::NodeCountExceeded
 	);
 
 	assert_eq!(
 		Encode::Fn(
 			&serde_json::json!("abcd"),
+
 			&Limit::BoundaryLimit { MaxStringLength:3, ..Limit.clone() }
 		)
 		.unwrap_err()
 		.Code,
+
 		Error::ErrorCode::SizeExceeded
 	);
 
 	assert_eq!(
 		Encode::Fn(
 			&serde_json::json!([1, 2]),
+
 			&Limit::BoundaryLimit { MaxArrayLength:1, ..Limit.clone() }
 		)
 		.unwrap_err()
 		.Code,
+
 		Error::ErrorCode::SizeExceeded
 	);
 
 	assert_eq!(
 		Encode::Fn(
 			&serde_json::json!({ "a": 1, "b": 2 }),
+
 			&Limit::BoundaryLimit { MaxObjectKeys:1, ..Limit.clone() }
 		)
 		.unwrap_err()
 		.Code,
+
 		Error::ErrorCode::SizeExceeded
 	);
 
 	for Text in [
 		"{\"__proto__\":{}}",
+
 		"{\"constructor\":1}",
+
 		"{\"a\":{\"prototype\":1}}",
 	] {
 		assert_eq!(
 			Decode::Fn(Text, &Limit).unwrap_err().Code,
+
 			Error::ErrorCode::ForbiddenKey
 		);
 	}
@@ -189,6 +215,7 @@ fn EnforcesLimitsAndForbiddenKeys() {
 	assert!(
 		Decode::Fn(
 			"{\"__proto__\":1}",
+
 			&Limit::BoundaryLimit { ForbiddenKeys:vec![], ..Limit.clone() }
 		)
 		.is_ok()
@@ -197,6 +224,7 @@ fn EnforcesLimitsAndForbiddenKeys() {
 	assert!(
 		Encode::Fn(
 			&serde_json::json!(1),
+
 			&Limit::BoundaryLimit { MaxBytes:0, ..Limit.clone() }
 		)
 		.is_err()
@@ -205,12 +233,14 @@ fn EnforcesLimitsAndForbiddenKeys() {
 
 #[test]
 fn ChecksRecordPolicy() {
+
 	let Limit = Limit::Default();
 
 	let Value = serde_json::json!({ "Extra": 2, "Known": 1 });
 
 	assert_eq!(
 		Record::Fn(&Value, "DTO", Some(&["Known"]), &Limit).unwrap_err().Code,
+
 		Error::ErrorCode::UnknownField
 	);
 
@@ -221,6 +251,7 @@ fn ChecksRecordPolicy() {
 
 	assert_eq!(
 		Record::Fn(&Value, "DTO", Some(&["Known"]), &Allow).unwrap().len(),
+
 		2
 	);
 
@@ -230,29 +261,39 @@ fn ChecksRecordPolicy() {
 		Record::Fn(&serde_json::json!([1]), "DTO", None, &Limit)
 			.unwrap_err()
 			.Code,
+
 		Error::ErrorCode::InvalidType
 	);
 
 	assert_eq!(
 		Record::Fn(
 			&serde_json::json!({ "constructor": 1 }),
+
 			"DTO",
+
 			Some(&["constructor"]),
+
 			&Limit
 		)
 		.unwrap_err()
 		.Code,
+
 		Error::ErrorCode::ForbiddenKey
 	);
 }
 
 #[test]
 fn ScansRawTokens() {
+
 	let Source = [
 		"const Parsed = JSON.parse(Text);",
+
 		"// JSON.parse(Text) in a comment",
+
 		"const Allow = JSON.parse(Text); // boundary-runtime",
+
 		"let Value = serde_json::json!({});",
+
 		"let Decoded = serde_json::from_str::<Value>(Text)?;",
 	]
 	.join("\n");
@@ -278,6 +319,7 @@ fn ScansRawTokens() {
 
 #[test]
 fn FuzzRoundTripAndHostileText() {
+
 	let Limit = Limit::Default();
 
 	let mut State = 0x5EED_1234_u64;

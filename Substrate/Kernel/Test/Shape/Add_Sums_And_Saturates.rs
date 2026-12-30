@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(Shape::Empty.Add(Shape::Empty), Shape::Empty);
 
 	assert_eq!(Shape::One.Add(Shape::One), Shape::Many(2));
@@ -14,6 +15,7 @@ fn Fn() {
 
 	assert_eq!(
 		Shape::Many(usize::MAX).Add(Shape::One),
+
 		Shape::Many(usize::MAX)
 	);
 }

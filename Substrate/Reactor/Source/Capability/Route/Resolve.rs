@@ -12,6 +12,7 @@
 //! - The decision depends only on availability and the declared policy.
 
 impl super::Route {
+
 	/// Resolve the route for one requirement.
 	pub const fn Resolve(
 		available:bool,

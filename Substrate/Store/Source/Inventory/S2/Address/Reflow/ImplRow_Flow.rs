@@ -1,6 +1,7 @@
 //! # LibraryStore::Inventory::S2::Address::Reflow::ImplRow_Flow: the reflow row adapter for Flow
 
 impl Spatial::Reflow::Row::Trait for S2::Family::Flow::Type {
+
 	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }

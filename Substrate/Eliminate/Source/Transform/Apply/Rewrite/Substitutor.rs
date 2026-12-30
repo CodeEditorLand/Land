@@ -2,6 +2,7 @@
 
 /// The visitor that replaces one identifier with one expression.
 pub(super) struct Struct<'a> {
+
 	/// The identifier to replace.
 	pub(super) Target:&'a str,
 

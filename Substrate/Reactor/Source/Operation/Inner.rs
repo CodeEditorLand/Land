@@ -19,10 +19,12 @@ use std::sync::{Arc, Mutex};
 use tokio::sync::Semaphore;
 
 use super::{Completion, Metrics, Registry};
+
 use crate::Port;
 
 /// State shared by every `Operations` clone and every spawned operation task.
 pub(super) struct Inner<T, E> {
+
 	/// Live operations, keyed by the generational slab.
 	pub(super) registry:Mutex<Registry<T, E>>,
 

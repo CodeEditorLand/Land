@@ -11,17 +11,24 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		By_Key(
 			vec![
 				("b", "second"),
+
 				("a", "first"),
+
 				("b", "duplicate"),
+
 				("c", "third"),
+
 				("a", "duplicate"),
 			],
+
 			|Row| Row.0
 		),
+
 		vec![("a", "first"), ("b", "second"), ("c", "third")]
 	);
 }

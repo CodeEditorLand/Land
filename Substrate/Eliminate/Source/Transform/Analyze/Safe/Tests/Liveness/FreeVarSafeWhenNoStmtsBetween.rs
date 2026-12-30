@@ -2,9 +2,11 @@
 
 #[test]
 fn Fn() {
+
 	// `var.clone()` with nothing between declaration and use is safe.
 	assert!(crate::Transform::Analyze::Live::Fn::Fn(
 		&ParseExpr("var.clone()"),
+
 		&[]
 	));
 }

@@ -6,6 +6,7 @@
 
 /// One capability fixture row.
 pub fn Fn(ID:&str, Tree:&str) -> LibraryStore::Contract::Capability::Type {
+
 	LibraryStore::Contract::Capability::Type {
 		Compiled:false,
 

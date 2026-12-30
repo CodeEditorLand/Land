@@ -12,6 +12,7 @@
 
 #[test]
 fn Fn() {
+
 	let Rows = vec![LibraryStore::Contract::Proxy::Type {
 		ID: String::from("MainThreadCommands"),
 
@@ -35,6 +36,7 @@ fn Fn() {
 		Text.contains(
 			"const fn Build_All() -> [(&'static str, &'static str, &'static str, &'static str); 1] {"
 		),
+
 		"{Text}"
 	);
 
@@ -42,6 +44,7 @@ fn Fn() {
 		Text.contains(
 			"let mut Out:[(&'static str, &'static str, &'static str, &'static str); 1] = [(\"\", \"\", \"\", \"\"); 1];"
 		),
+
 		"{Text}"
 	);
 
@@ -49,11 +52,13 @@ fn Fn() {
 		Text.contains(
 			"Tuple = (&'static str, &'static str, &'static str, &'static str),"
 		),
+
 		"{Text}"
 	);
 
 	assert!(
 		!Text.contains("(&str"),
+
 		"elided lifetime leaked into the table template: {Text}"
 	);
 
@@ -64,11 +69,13 @@ fn Fn() {
 		Empty.contains(
 			"const fn Build_All() -> [(&'static str, &'static str, &'static str, bool); 0] {"
 		),
+
 		"{Empty}"
 	);
 
 	assert!(
 		!Empty.contains("(&str"),
+
 		"elided lifetime leaked into the empty table template: {Empty}"
 	);
 
@@ -79,20 +86,25 @@ fn Fn() {
 		Compact.contains(
 			"pub const ALL:&[(&'static str, &'static str, &'static str, &'static str)] = &[];"
 		),
+
 		"{Compact}"
 	);
 }
 
 #[test]
 fn Long_Tuple() {
+
 	let Header = Emit::Table_Header::Fn(
 		"Hooks",
+
 		"(&'static str, &'static str, &'static str, &'static str, &'static str,\n&'static str, u32)",
+
 		"Known",
 	);
 
 	assert!(
 		Header.lines().all(|Line| Line.starts_with("//")),
+
 		"newline escaped the header comment: {Header}"
 	);
 
@@ -100,6 +112,7 @@ fn Long_Tuple() {
 		Header.contains(
 			"ALL` as `&[(&'static str, &'static str, &'static str, &'static str, &'static str, &'static str, u32)]`"
 		),
+
 		"{Header}"
 	);
 
@@ -108,7 +121,9 @@ fn Long_Tuple() {
 
 	assert_eq!(
 		Hooks.lines().take_while(|Line| Line.starts_with("//")).count(),
+
 		19,
+
 		"header lines must stay comments: {Hooks}"
 	);
 
@@ -116,6 +131,7 @@ fn Long_Tuple() {
 		Hooks.contains(
 			"const fn Build_All() -> [(&'static str, &'static str, &'static str, &'static str, &'static str, &'static str, u32); 0] {"
 		),
+
 		"{Hooks}"
 	);
 
@@ -123,11 +139,13 @@ fn Long_Tuple() {
 		Hooks.contains(
 			"Tuple = (&'static str, &'static str, &'static str, &'static str, &'static str, &'static str, u32),"
 		),
+
 		"{Hooks}"
 	);
 
 	assert!(
 		!Hooks.contains("str,\n&'static"),
+
 		"tuple wrapped in hook template: {Hooks}"
 	);
 
@@ -136,7 +154,9 @@ fn Long_Tuple() {
 
 	assert_eq!(
 		Freezes.lines().take_while(|Line| Line.starts_with("//")).count(),
+
 		19,
+
 		"header lines must stay comments: {Freezes}"
 	);
 
@@ -144,6 +164,7 @@ fn Long_Tuple() {
 		Freezes.contains(
 			"const fn Build_All() -> [(&'static str, &'static str, &'static str, &'static str, &'static str, &'static str, &'static str, &'static str); 0] {"
 		),
+
 		"{Freezes}"
 	);
 }

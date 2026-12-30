@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("s2-stores");
 
 	S2::Family::Shape::Write(&At, &S2::Family::Shape::Defaults())
@@ -28,11 +29,13 @@ fn Fn() {
 
 	assert_eq!(
 		S2::Family::Invocation::Read(&At).expect("reads invocations").len(),
+
 		1
 	);
 
 	assert_eq!(
 		S2::Family::Sequence::Read(&At).expect("reads sequences").len(),
+
 		1
 	);
 

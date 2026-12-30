@@ -44,12 +44,14 @@ use ::Hosted::Execution::BestEffort::{
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum TestError {
+
 	Transient,
 
 	Permanent,
 }
 
 impl std::fmt::Display for TestError {
+
 	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		match self {
 			Self::Transient => formatter.write_str("transient"),
@@ -60,11 +62,13 @@ impl std::fmt::Display for TestError {
 }
 
 impl Retryable for TestError {
+
 	fn is_retryable(&self) -> bool { matches!(self, Self::Transient) }
 }
 
 #[tokio::test]
 async fn Delivers_On_First_Success() {
+
 	let calls = AtomicU32::new(0);
 
 	let attempted = Attempt::run(RetryPolicy::new(3), |attempt| {
@@ -91,10 +95,12 @@ async fn Delivers_On_First_Success() {
 
 #[tokio::test]
 async fn Retries_Then_Succeeds_With_Backoff() {
+
 	let calls = AtomicU32::new(0);
 
 	let attempted = Attempt::run(
 		RetryPolicy::with_backoff(3, Duration::from_millis(1)),
+
 		|attempt| {
 			calls.fetch_add(1, Ordering::SeqCst);
 
@@ -120,6 +126,7 @@ async fn Retries_Then_Succeeds_With_Backoff() {
 
 #[tokio::test]
 async fn Retry_Exhaustion_Fails_With_Attempts() {
+
 	let calls = AtomicU32::new(0);
 
 	let attempted = Attempt::run(RetryPolicy::new(3), |_attempt| {
@@ -144,6 +151,7 @@ async fn Retry_Exhaustion_Fails_With_Attempts() {
 
 #[tokio::test]
 async fn Cancellation_Stops_Retry_Backoff_Through_Shared_Sleep() {
+
 	let Cancellation = Hosted::Time::Cancellation::New();
 
 	Cancellation.Cancel();
@@ -152,8 +160,11 @@ async fn Cancellation_Stops_Retry_Backoff_Through_Shared_Sleep() {
 
 	let attempted = Attempt::run_with_cancellation(
 		RetryPolicy::with_backoff(3, Duration::from_millis(30)),
+
 		&Cancellation,
+
 		|_error:&TestError| true,
+
 		|_attempt| {
 			calls.fetch_add(1, Ordering::SeqCst);
 
@@ -173,6 +184,7 @@ async fn Cancellation_Stops_Retry_Backoff_Through_Shared_Sleep() {
 
 #[tokio::test]
 async fn Scope_Deadline_Stops_Retry_Backoff_Through_Shared_Sleep() {
+
 	use std::sync::Arc;
 
 	use Hosted::Time::{Manual_Clock, Scope};
@@ -187,8 +199,11 @@ async fn Scope_Deadline_Stops_Retry_Backoff_Through_Shared_Sleep() {
 
 	let attempted = Attempt::run_with_cancellation(
 		RetryPolicy::with_backoff(3, Duration::from_millis(30)),
+
 		&Cancellation,
+
 		|_error:&TestError| true,
+
 		|_attempt| {
 			calls.fetch_add(1, Ordering::SeqCst);
 
@@ -208,6 +223,7 @@ async fn Scope_Deadline_Stops_Retry_Backoff_Through_Shared_Sleep() {
 
 #[tokio::test]
 async fn Non_Retryable_Error_Stops_After_One_Attempt() {
+
 	let calls = AtomicU32::new(0);
 
 	let attempted = Attempt::run(RetryPolicy::new(5), |_attempt| {
@@ -230,11 +246,14 @@ async fn Non_Retryable_Error_Stops_After_One_Attempt() {
 
 #[tokio::test]
 async fn Run_With_Uses_Explicit_Classifier() {
+
 	let calls = AtomicU32::new(0);
 
 	let attempted = Attempt::run_with(
 		RetryPolicy::new(4),
+
 		|error:&&'static str| *error == "retry",
+
 		|attempt| {
 			calls.fetch_add(1, Ordering::SeqCst);
 
@@ -251,7 +270,9 @@ async fn Run_With_Uses_Explicit_Classifier() {
 
 	let stopped = Attempt::run_with(
 		RetryPolicy::new(4),
+
 		|_error:&&'static str| false,
+
 		|_attempt| async move { Err::<u32, &'static str>("permanent") },
 	)
 	.await;
@@ -263,6 +284,7 @@ async fn Run_With_Uses_Explicit_Classifier() {
 
 #[tokio::test]
 async fn Zero_Attempt_Policy_Is_Clamped_To_One() {
+
 	let calls = AtomicU32::new(0);
 
 	let attempted = Attempt::run(RetryPolicy::new(0), |_attempt| {
@@ -281,35 +303,42 @@ async fn Zero_Attempt_Policy_Is_Clamped_To_One() {
 
 #[test]
 fn Skip_Predicate_Decides_Delivered_Or_Skipped() {
+
 	assert_eq!(
 		Skip::guard(true, 5u32, "disabled"),
+
 		Outcome::Delivered { value:5 }
 	);
 
 	assert_eq!(
 		Skip::guard(false, 5u32, "disabled"),
+
 		Outcome::Skipped { reason:"disabled".into() }
 	);
 
 	assert_eq!(
 		Skip::filter(vec![1u32, 2], |value| value.len() == 2, "wrong shape"),
+
 		Outcome::Delivered { value:vec![1u32, 2] }
 	);
 
 	assert_eq!(
 		Skip::filter(vec![1u32, 2], |value| value.len() == 3, "wrong shape"),
+
 		Outcome::Skipped { reason:"wrong shape".into() }
 	);
 }
 
 #[test]
 fn Outcome_Helpers_Classify_Values_Details_And_Loss() {
+
 	assert_eq!(Outcome::delivered(1u32).kind(), OutcomeKind::Delivered);
 
 	assert_eq!(Outcome::queued(1u32).kind(), OutcomeKind::Queued);
 
 	assert_eq!(
 		Outcome::degraded(1u32, "fallback").kind(),
+
 		OutcomeKind::Degraded
 	);
 
@@ -376,6 +405,7 @@ fn Outcome_Helpers_Classify_Values_Details_And_Loss() {
 
 #[tokio::test]
 async fn Metrics_Count_Outcomes_And_Attempts() {
+
 	let mut metrics = Metrics::new();
 
 	assert!(metrics.is_empty());
@@ -452,14 +482,18 @@ async fn Metrics_Count_Outcomes_And_Attempts() {
 
 #[tokio::test]
 async fn Exponential_Policy_Retries_Then_Succeeds_And_Stays_Bounded() {
+
 	let calls = AtomicU32::new(0);
 
 	let attempted = Attempt::run(
 		RetryPolicy::with_exponential_backoff(
 			3,
+
 			Duration::from_millis(1),
+
 			Duration::from_millis(2),
 		),
+
 		|attempt| {
 			calls.fetch_add(1, Ordering::SeqCst);
 
@@ -485,9 +519,12 @@ async fn Exponential_Policy_Retries_Then_Succeeds_And_Stays_Bounded() {
 	let exhausted = Attempt::run(
 		RetryPolicy::with_exponential_backoff(
 			3,
+
 			Duration::from_millis(1),
+
 			Duration::from_millis(2),
 		),
+
 		|_attempt| {
 			exhausted_calls.fetch_add(1, Ordering::SeqCst);
 
@@ -510,9 +547,12 @@ async fn Exponential_Policy_Retries_Then_Succeeds_And_Stays_Bounded() {
 	let permanent = Attempt::run(
 		RetryPolicy::with_exponential_backoff(
 			5,
+
 			Duration::from_millis(1),
+
 			Duration::from_millis(2),
 		),
+
 		|_attempt| {
 			permanent_calls.fetch_add(1, Ordering::SeqCst);
 

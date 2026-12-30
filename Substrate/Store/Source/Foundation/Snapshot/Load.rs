@@ -2,6 +2,7 @@
 
 /// Load the snapshot from one open of the store.
 pub fn Fn(Store:&Path) -> Result<Type, String> {
+
 	#[cfg(feature = "Console")]
 	let Started = Console::Telemetry::Emit::Timestamp::Fn();
 
@@ -15,7 +16,9 @@ pub fn Fn(Store:&Path) -> Result<Type, String> {
 			Ok(Snap) => {
 				(
 					Snap.Services.len().to_string(),
+
 					Snap.Claims.len().to_string(),
+
 					Snap.Artefacts.len().to_string(),
 				)
 			},
@@ -25,15 +28,23 @@ pub fn Fn(Store:&Path) -> Result<Type, String> {
 
 		Console::Telemetry::Emit::Traces::Span::Fn(
 			"store.snapshot.load",
+
 			"store",
+
 			Started,
+
 			Console::Telemetry::Emit::Timestamp::Fn(),
+
 			&[
 				("store.path", Path_Attr.as_str()),
+
 				("store.services", ServicesAttr.as_str()),
+
 				("store.claims", ClaimsAttr.as_str()),
+
 				("store.artefacts", ArtefactsAttr.as_str()),
 			],
+
 			Outcome.as_ref().err().map(|Each| Each.as_str()),
 		);
 	}

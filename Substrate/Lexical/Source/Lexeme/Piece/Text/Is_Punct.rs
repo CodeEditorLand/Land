@@ -2,6 +2,7 @@
 
 /// Whether a piece is a punctuation leaf with this spelling.
 pub fn Fn(Piece:&Piece, Text:&str) -> bool {
+
 	match Piece {
 		Piece::Leaf(Leaf) => Leaf.Kind != Kind::Ident && Leaf.Text == Text,
 

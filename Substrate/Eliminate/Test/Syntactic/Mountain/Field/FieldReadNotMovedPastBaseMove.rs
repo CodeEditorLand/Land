@@ -4,6 +4,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_unchanged(
 		r#"fn f() {
             let X = Options.CanPickMany;

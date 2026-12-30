@@ -1,6 +1,7 @@
 //! # Syntactic::TypeScript::Machine::Impl::Module_At: Module_At
 
 impl super::super::super::Struct {
+
 	/// Render one whole module and type-check it as if it were written at `At`.
 	///
 	/// # Errors

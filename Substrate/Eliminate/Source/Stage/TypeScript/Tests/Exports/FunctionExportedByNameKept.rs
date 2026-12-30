@@ -2,8 +2,10 @@
 
 #[test]
 fn Fn() {
+
 	assert!(
 		Run("function F(): number {\n	return 1;\n}\nexport { F };\n").is_none(),
+
 		"exported name must not inline"
 	);
 }

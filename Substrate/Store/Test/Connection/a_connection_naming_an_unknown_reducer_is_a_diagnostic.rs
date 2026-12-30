@@ -7,10 +7,12 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("unknown");
 
 	Connection::Write(
 		&At,
+
 		&[Row("Ghost", "Freeze::Run", "Ghost::Reducer", "Compose", 1)],
 	)
 	.expect("write connection");
@@ -22,6 +24,7 @@ fn Fn() {
 			.expect("check run")
 			.iter()
 			.any(|Each| Each.Check == "Every_Connection_Names_A_Reducer"),
+
 		"unknown reducer is reported"
 	);
 

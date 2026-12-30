@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Each = S2::Family::Shape::Defaults().remove(0);
 
 	Each.Kind = String::from("Macro");

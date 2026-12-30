@@ -15,5 +15,6 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 
 	Widths:&[usize],
 ) -> String {
+
 	crate::Markdown::Table::Row::Fn(Row, Widths)
 }

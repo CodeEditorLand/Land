@@ -20,6 +20,7 @@ use std::fmt::{Display, Formatter, Result as Format_Result};
 pub struct Owner(String);
 
 impl Owner {
+
 	/// Creates an owner from its stable text.
 	pub fn New(Text:&str) -> Self { Self(Text.to_string()) }
 
@@ -29,19 +30,23 @@ impl Owner {
 	/// Reports whether the owner text is non-empty and printable.
 	pub fn Is_Valid(&self) -> bool {
 		!self.0.trim().is_empty()
+
 			&& !self.0.chars().any(|Character| Character.is_control())
 	}
 }
 
 impl From<&str> for Owner {
+
 	fn from(Text:&str) -> Self { Self::New(Text) }
 }
 
 impl From<String> for Owner {
+
 	fn from(Text:String) -> Self { Self(Text) }
 }
 
 impl Display for Owner {
+
 	fn fmt(&self, Output:&mut Formatter<'_>) -> Format_Result {
 		Output.write_str(&self.0)
 	}

@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR"))
 		.join("../..")
 		.canonicalize()
@@ -27,13 +28,17 @@ fn Fn() {
 	for Each in &Rows {
 		assert!(
 			IDs.insert(Each.ID.clone()),
+
 			"duplicate terminal id: {}",
+
 			Each.ID
 		);
 
 		assert!(
 			Triggers.insert(Each.Trigger.clone()),
+
 			"duplicate terminal trigger: {}",
+
 			Each.Trigger
 		);
 
@@ -55,8 +60,11 @@ fn Fn() {
 
 		assert!(
 			Number <= Lines.len(),
+
 			"trigger line {} is past the end of {File} ({} lines)",
+
 			Each.Trigger,
+
 			Lines.len()
 		);
 
@@ -64,15 +72,20 @@ fn Fn() {
 
 		assert!(
 			!Source_Line.trim().is_empty(),
+
 			"trigger line is blank: {}",
+
 			Each.Trigger
 		);
 
 		if !Boundary_Only.contains(&Each.ID.as_str()) {
 			assert!(
 				Is_Exit_Shaped(Source_Line),
+
 				"trigger line is not an exit-shaped call: {} -> {}",
+
 				Each.ID,
+
 				Each.Trigger
 			);
 		}

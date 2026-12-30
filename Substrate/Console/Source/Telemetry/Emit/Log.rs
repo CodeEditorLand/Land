@@ -3,6 +3,7 @@
 /// Emit one log record for any Element/tier. `Level` is `debug`, `info`,
 /// `warn` or `error`.
 pub fn Fn(Message:&str, Tier:&str, Level:&str, Attributes:&[(&str, &str)]) {
+
 	let CaptureWord = match Level.to_lowercase().as_str() {
 		"error" | "warn" | "warning" => {
 			Evidential::Record::Word::Enum::Enum::Warn

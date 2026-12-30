@@ -32,6 +32,7 @@ pub mod Snapshot;
 
 /// Read one derived kind, sorted by key.
 pub fn Fn(Store:&Path, Kind:Kind::Enum) -> Result<Vec<Row::Type>, String> {
+
 	Snapshot::Fn(Store)?.Read(Kind)
 }
 
@@ -41,6 +42,7 @@ pub(super) fn Read_Kind(
 
 	Kind:Kind::Enum,
 ) -> Result<Vec<Row::Type>, String> {
+
 	let Metadata_Key = format!("Metadata/derived/{}", Kind.Name());
 
 	let Metadata_Bytes = match Read.open_table(
@@ -85,6 +87,7 @@ pub(super) fn Read_Kind(
 			if Version > Current {
 				return Err(format!(
 					"derived kind `{}` metadata schema `{Stored}` is newer than `{Expected}`",
+
 					Kind.Name()
 				));
 			}
@@ -95,6 +98,7 @@ pub(super) fn Read_Kind(
 				if Steps.is_empty() {
 					return Err(format!(
 						"derived kind `{}` metadata schema `{Stored}` is behind `{Expected}` and has no migration step",
+
 						Kind.Name()
 					));
 				}
@@ -103,6 +107,7 @@ pub(super) fn Read_Kind(
 			} else {
 				return Err(format!(
 					"derived kind `{}` metadata schema `{Stored}` is not `{Expected}`",
+
 					Kind.Name()
 				));
 			}
@@ -110,11 +115,14 @@ pub(super) fn Read_Kind(
 
 		if let Some(Algorithm) =
 			Metadata.get("DigestAlgorithm").and_then(|Each| Each.as_str())
+
 		{
 			if Algorithm != Digest::Algorithm {
 				return Err(format!(
 					"derived kind `{}` metadata digest algorithm `{Algorithm}` is not `{}`",
+
 					Kind.Name(),
+
 					Digest::Algorithm
 				));
 			}
@@ -150,7 +158,9 @@ pub(super) fn Read_Kind(
 				let Row = Codec::Decode(Raw).map_err(|Problem| {
 					format!(
 						"derived table `{}` row `{}`: {Problem}",
+
 						Kind.Name(),
+
 						Key
 					)
 				})?;
@@ -158,8 +168,11 @@ pub(super) fn Read_Kind(
 				if Row.Kind != Kind {
 					return Err(format!(
 						"derived table `{}` holds a `{}` row at `{}`",
+
 						Kind.Name(),
+
 						Row.Kind.Name(),
+
 						Key
 					));
 				}
@@ -167,8 +180,11 @@ pub(super) fn Read_Kind(
 				if Row.Key != Key {
 					return Err(format!(
 						"derived table `{}` key `{}` does not match row key `{}`",
+
 						Kind.Name(),
+
 						Key,
+
 						Row.Key
 					));
 				}
@@ -186,6 +202,7 @@ pub(super) fn Read_Kind(
 		Err(Problem) => {
 			return Err(format!(
 				"open derived table `{}`: {Problem}",
+
 				Kind.Name()
 			));
 		},
@@ -194,7 +211,9 @@ pub(super) fn Read_Kind(
 	if !Out.is_empty() && !Metadata_Checked {
 		return Err(format!(
 			"derived kind `{}` has {} row(s) but no `{Metadata_Key}` metadata",
+
 			Kind.Name(),
+
 			Out.len()
 		));
 	}
@@ -204,7 +223,9 @@ pub(super) fn Read_Kind(
 			if Expected_Rows != Out.len() as u64 {
 				return Err(format!(
 					"derived kind `{}` metadata rows {Expected_Rows} does not match {} stored row(s)",
+
 					Kind.Name(),
+
 					Out.len()
 				));
 			}
@@ -216,6 +237,7 @@ pub(super) fn Read_Kind(
 			if Stored_Digest != &Computed {
 				return Err(format!(
 					"derived kind `{}` metadata digest `{Stored_Digest}` does not match stored rows `{Computed}`",
+
 					Kind.Name()
 				));
 			}

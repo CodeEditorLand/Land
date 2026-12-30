@@ -6,9 +6,12 @@
 
 #[test]
 fn Fn() {
+
 	let Why = Expand::Entry::Fn(
 		"fn f(P:&serde_json::Value) { let _ = T!(Texted(P, \"k\")); }",
+
 		&[],
+
 		"test.rs",
 	)
 	.expect_err("wrong arity must refuse");

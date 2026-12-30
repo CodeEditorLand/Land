@@ -6,12 +6,15 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("cycle");
 
 	Connection::Write(
 		&At,
+
 		&[
 			Row("A", "Freeze::Run", "Lock::Write", "After", 1),
+
 			Row("B", "Lock::Write", "Freeze::Run", "After", 2),
 		],
 	)
@@ -24,6 +27,7 @@ fn Fn() {
 			.expect("check run")
 			.iter()
 			.any(|Each| Each.Check == "Connection_Acyclic"),
+
 		"cycle is reported"
 	);
 

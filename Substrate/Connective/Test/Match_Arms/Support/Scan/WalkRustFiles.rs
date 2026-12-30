@@ -1,6 +1,7 @@
 //! # Connective::Test::Match_Arms::Support::WalkRustFiles
 
 pub fn Fn(Dir:&Path, Out:&mut Vec<PathBuf>) {
+
 	let Ok(Entries) = std::fs::read_dir(Dir) else {
 		return;
 	};
@@ -13,6 +14,7 @@ pub fn Fn(Dir:&Path, Out:&mut Vec<PathBuf>) {
 		if Path.is_dir() {
 			if matches!(
 				Name.as_str(),
+
 				"Target"
 					| "Dependency"
 					| "node_modules"

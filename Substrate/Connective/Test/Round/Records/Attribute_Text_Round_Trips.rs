@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Attribute = Attribute::New("mode", "fast");
 
 	assert_eq!(Attribute.Text(), "attr\tmode\tfast");
@@ -42,6 +43,7 @@ use Compositional::Graph::{
 		Port_Kind::Enum as Port_Kind,
 	},
 };
+
 use Operational::Activation::{
 	Activation,
 	Cue,

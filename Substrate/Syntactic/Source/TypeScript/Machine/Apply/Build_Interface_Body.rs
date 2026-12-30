@@ -6,6 +6,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 	Allocator:&'a Allocator,
 ) -> Result<oxc_allocator::Box<'a, TSInterfaceBody<'a>>, String> {
+
 	let Builder = AstBuilder::new(Allocator);
 
 	let mut Body:oxc_allocator::Vec<'a, TSSignature<'a>> =
@@ -14,22 +15,31 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 	for Member in Members {
 		let Annotation = TSTypeAnnotation::boxed(
 			SPAN,
+
 			Build_Type(&Member.Type, Allocator)?,
+
 			&Builder,
 		);
 
 		let Key = PropertyKey::new_static_identifier(
 			SPAN,
+
 			Allocator.alloc_str(&Member.Name),
+
 			&Builder,
 		);
 
 		Body.push(TSSignature::new_ts_property_signature(
 			SPAN,
+
 			Member.Optional,
+
 			false,
+
 			Key,
+
 			Some(Annotation),
+
 			&Builder,
 		));
 	}
@@ -40,6 +50,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 use std::{collections::BTreeSet, path::Path};
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -65,7 +76,9 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
+
 use oxc_codegen::Codegen;
+
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{Machine::Build::Build_Type::Fn as Build_Type, Model};

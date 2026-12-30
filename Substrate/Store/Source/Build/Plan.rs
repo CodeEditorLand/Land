@@ -69,12 +69,14 @@ pub fn Ingest(
 
 	Derivation:&str,
 ) -> Result<usize, String> {
+
 	let Text = S!(Context(std::fs::read_to_string(File), File.display()))?;
 
 	let Digest = Projective::File::Digest_Of::Fn(&Text);
 
 	Write(
 		Store,
+
 		&[Type {
 			Derivation:Derivation.to_string(),
 

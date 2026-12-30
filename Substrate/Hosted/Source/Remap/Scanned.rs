@@ -15,6 +15,7 @@
 
 /// A runtime-scanned descriptor bound to its entries.
 pub struct Scanned<'a, R:RemapDescriptor, V> {
+
 	Entries:&'a [Entry<R::SourceKey, V>],
 
 	Plan:R,
@@ -23,9 +24,13 @@ pub struct Scanned<'a, R:RemapDescriptor, V> {
 impl<'a, R, V> Scanned<'a, R, V>
 where
 	R: RemapDescriptor,
+
 	R::DestinationKey: Ord,
+
 	R::SourceKey: Ord,
+
 {
+
 	/// Verifies the exact entries and binds the token to them.
 	pub fn Verify(
 		Entries:&'a [Entry<R::SourceKey, V>],

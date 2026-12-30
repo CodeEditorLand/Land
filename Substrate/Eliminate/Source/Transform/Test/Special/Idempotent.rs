@@ -2,10 +2,12 @@
 
 #[test]
 fn Idempotent() {
+
 	let ResolvedOptions = Options::Struct::Default();
 
 	let First = crate::Transform::Apply::Run::Fn(
 		r#"fn f() { let X = 5; g(X); }"#,
+
 		&ResolvedOptions,
 	)
 	.unwrap()
@@ -15,7 +17,9 @@ fn Idempotent() {
 		crate::Transform::Apply::Run::Fn(&First, &ResolvedOptions)
 			.unwrap()
 			.is_none(),
+
 		"second pass must be a no-op:\n{}",
+
 		First
 	);
 }

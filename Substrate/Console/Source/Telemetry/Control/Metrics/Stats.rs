@@ -2,6 +2,7 @@
 
 /// `(sent, failed)` raw HTTP posts since start.
 pub fn Fn() -> (u64, u64) {
+
 	(SENT.load(Ordering::Relaxed), FAILED.load(Ordering::Relaxed))
 }
 

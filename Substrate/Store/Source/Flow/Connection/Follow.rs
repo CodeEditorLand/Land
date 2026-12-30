@@ -9,6 +9,7 @@ pub fn Fn(
 
 	From:&str,
 ) -> Result<Vec<(String, String)>, String> {
+
 	let Outgoing:Vec<Type> = Edges::Fn(Store, From)?
 		.into_iter()
 		.filter(|Each| Each.Kind == "Compose" || Each.Kind == "After")

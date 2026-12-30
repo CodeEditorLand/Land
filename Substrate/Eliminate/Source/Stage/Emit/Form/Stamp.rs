@@ -3,10 +3,14 @@
 /// Prepend the provenance banner for the file kind in place.
 pub(super) fn Fn(
 	At:&Path,
+
 	mut Text:String,
+
 	Producer:&str,
+
 	Code:bool,
 ) -> String {
+
 	match Code {
 		true => {
 			let Banner = Hosted::Provenance::Line::Fn(Producer);

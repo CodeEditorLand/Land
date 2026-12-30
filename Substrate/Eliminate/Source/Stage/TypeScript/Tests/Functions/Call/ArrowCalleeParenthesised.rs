@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Out = Run("const F = (X: number) => X + 1;\nexport const Y = F(2);\n")
 		.expect("inlined");
 

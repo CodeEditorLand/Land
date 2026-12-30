@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Each = S2::Family::Policy::Defaults().remove(0);
 
 	Each.Cell = String::from("not-a-cell");

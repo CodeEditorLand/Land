@@ -8,8 +8,9 @@
 /// write whose incoming canonical digest already equals the stored projection
 /// digest and whose projection metadata exists skips the table entirely; a
 /// changed table inserts only rows whose stored bytes differ and removes keys
-/// the write no longer owns. Returns the removed keys and the number of rows
-/// inserted or replaced.
+/// the write no longer owns. The incoming canonical digest streams the encoded
+/// rows in sorted-index order without cloning the table. Returns the removed
+/// keys and the number of rows inserted or replaced.
 pub(super) fn Fn(
 	At:TableDefinition<'static, &'static str, &'static [u8]>,
 
@@ -21,6 +22,7 @@ pub(super) fn Fn(
 
 	Append:bool,
 ) -> Result<(Vec<String>, usize), String> {
+
 	Active.with(|Cell| {
 		let Borrow = Cell.borrow();
 
@@ -32,11 +34,7 @@ pub(super) fn Fn(
 		// before it touches the table.
 		let Incoming_Digest =
 			if Projection.is_some() && !Append && Owners.is_none() {
-				let mut Sorted = Encoded.to_vec();
-
-				Sorted.sort_by(|A, B| A.0.cmp(&B.0));
-
-				Some(Digest_Rows::Fn(Sorted))
+				Some(Digest_Rows::Fn(Encoded))
 			} else {
 				None
 			};
@@ -46,6 +44,7 @@ pub(super) fn Fn(
 		// holds exactly these rows.
 		if let (Some((Projection_Name, _)), Some(Incoming_Digest)) =
 			(Projection, Incoming_Digest.as_deref())
+
 		{
 			let Metadata_Key =
 				Tabular::Storage::Table::Metadata_For::Fn(Projection_Name);
@@ -232,6 +231,7 @@ pub(super) fn Fn(
 				if let Some(Prior) = Stored_Digest {
 					S!(Try(Meta.insert(
 						format!("Metadata/{Projection_Name}/previous").as_str(),
+
 						Prior.as_slice(),
 					)))?;
 

@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Row = S2::Family::Cell::Defaults();
 
 	assert_eq!(Row.len(), 6, "one root per S2 face");
@@ -13,7 +14,9 @@ fn Fn() {
 	for Each in &Row {
 		assert!(
 			S2::Family::Cell::Validate(Path::new(""), Each).is_ok(),
+
 			"root `{}` validates",
+
 			Each.Cell
 		);
 

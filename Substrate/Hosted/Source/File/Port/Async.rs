@@ -28,6 +28,7 @@ pub type Box_Future<'a, Value> =
 
 /// The asynchronous form of the one typed file-operation contract.
 pub trait Trait: Send + Sync {
+
 	/// Executes one typed request.
 	fn Execute<'a>(
 		&'a self,
@@ -306,13 +307,16 @@ pub trait Trait: Send + Sync {
 
 /// The asynchronous adapter over any synchronous provider.
 pub struct Adapter<Provider_Type> {
+
 	Inner:Arc<Provider_Type>,
 }
 
 impl<Provider_Type> Adapter<Provider_Type>
 where
 	Provider_Type: Provider::Trait + Send + Sync + 'static,
+
 {
+
 	/// Wraps one synchronous provider.
 	pub fn New(Inner:Provider_Type) -> Self { Self { Inner:Arc::new(Inner) } }
 
@@ -323,7 +327,9 @@ where
 impl<Provider_Type> Trait for Adapter<Provider_Type>
 where
 	Provider_Type: Provider::Trait + Send + Sync + 'static,
+
 {
+
 	fn Execute<'a>(
 		&'a self,
 
@@ -353,6 +359,7 @@ where
 
 /// One asynchronous remote transport.
 pub trait Transport_Trait: Send + Sync {
+
 	/// Executes one typed request against the remote provider.
 	fn Execute<'a>(
 		&'a self,
@@ -363,10 +370,12 @@ pub trait Transport_Trait: Send + Sync {
 
 /// The asynchronous remote adapter.
 pub struct Remote {
+
 	Transport:Arc<dyn Transport_Trait>,
 }
 
 impl Remote {
+
 	/// Builds an asynchronous remote adapter over one transport.
 	pub fn New(Transport:Arc<dyn Transport_Trait>) -> Self {
 		Self { Transport }
@@ -374,6 +383,7 @@ impl Remote {
 }
 
 impl Trait for Remote {
+
 	fn Execute<'a>(
 		&'a self,
 
@@ -384,6 +394,7 @@ impl Trait for Remote {
 }
 
 fn Unexpected(Operation:Kind::Enum, Expected:&'static str) -> Error::Enum {
+
 	Error::Enum::Unexpected_Response { Operation, Expected }
 }
 

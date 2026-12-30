@@ -23,13 +23,17 @@ use super::{
 	super::{CompletionStatus, Outcome, Settle_Impl},
 	Operations,
 };
+
 use crate::RequestKey;
 
 impl<T, E> Operations<T, E>
 where
 	T: Clone + Send + 'static,
+
 	E: Clone + Send + 'static,
+
 {
+
 	/// Deliver an externally produced outcome for `key`.
 	pub async fn complete(
 		&self,

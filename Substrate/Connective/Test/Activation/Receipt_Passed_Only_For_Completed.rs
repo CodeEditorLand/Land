@@ -2,8 +2,10 @@
 
 #[test]
 fn Fn() {
+
 	let Attempt = Invocation::Struct::New(Activation::Struct::New(
 		Cue::Struct::New("build.cell", Machine::Enum::Build),
+
 		Guard::Struct::New("allowed", true),
 	));
 

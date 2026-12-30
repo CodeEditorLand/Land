@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Root = Scratch("root");
 
 	let Store = Root.join("Substrate").join("Store").join("Knowledge.redb");

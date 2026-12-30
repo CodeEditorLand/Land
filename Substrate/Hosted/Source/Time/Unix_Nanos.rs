@@ -14,10 +14,12 @@
 
 /// Whole nanoseconds since the Unix epoch for `Time`, or `0` pre-epoch.
 pub fn Fn(Time:std::time::SystemTime) -> u128 {
+
 	Time.duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_nanos()
 }
 
 /// Whole nanoseconds since the Unix epoch for `Time`, or `None` pre-epoch.
 pub fn Checked(Time:std::time::SystemTime) -> Option<u128> {
+
 	Time.duration_since(std::time::UNIX_EPOCH).ok().map(|Each| Each.as_nanos())
 }

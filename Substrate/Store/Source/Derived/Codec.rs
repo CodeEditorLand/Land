@@ -21,6 +21,7 @@ const Magic:&[u8; 4] = b"LDK1";
 
 /// Encode one typed row to its versioned binary value.
 pub fn Encode(Row:&Row::Type) -> Result<Vec<u8>, String> {
+
 	Row.Validate()?;
 
 	let mut Out:Vec<u8> = Vec::with_capacity(64);
@@ -76,6 +77,7 @@ pub fn Encode(Row:&Row::Type) -> Result<Vec<u8>, String> {
 
 /// Decode one typed row from its versioned binary value.
 pub fn Decode(Bytes:&[u8]) -> Result<Row::Type, String> {
+
 	let mut Cursor = Cursor::New(Bytes);
 
 	if Cursor.Take(4)? != Magic.as_slice() {
@@ -139,6 +141,7 @@ pub fn Decode(Bytes:&[u8]) -> Result<Row::Type, String> {
 	if Cursor.Remaining() != 0 {
 		return Err(format!(
 			"derived row: {} trailing byte(s)",
+
 			Cursor.Remaining()
 		));
 	}
@@ -151,6 +154,7 @@ pub fn Decode(Bytes:&[u8]) -> Result<Row::Type, String> {
 }
 
 fn Kind_Tag(Kind:Kind::Enum) -> u8 {
+
 	match Kind {
 		Kind::Enum::DecisionPolicy => 1,
 
@@ -189,6 +193,7 @@ fn Kind_Tag(Kind:Kind::Enum) -> u8 {
 }
 
 fn Kind_From_Tag(Tag:u8) -> Result<Kind::Enum, String> {
+
 	match Tag {
 		1 => Ok(Kind::Enum::DecisionPolicy),
 
@@ -229,6 +234,7 @@ fn Kind_From_Tag(Tag:u8) -> Result<Kind::Enum, String> {
 }
 
 fn Put_Count(Out:&mut Vec<u8>, Count:usize) -> Result<(), String> {
+
 	let Count = u32::try_from(Count)
 		.map_err(|_| String::from("derived row: count exceeds u32"))?;
 
@@ -238,6 +244,7 @@ fn Put_Count(Out:&mut Vec<u8>, Count:usize) -> Result<(), String> {
 }
 
 fn Put_Text(Out:&mut Vec<u8>, Text:&str) -> Result<(), String> {
+
 	Put_Count(Out, Text.len())?;
 
 	Out.extend_from_slice(Text.as_bytes());
@@ -246,12 +253,14 @@ fn Put_Text(Out:&mut Vec<u8>, Text:&str) -> Result<(), String> {
 }
 
 struct Cursor<'a> {
+
 	Bytes:&'a [u8],
 
 	Position:usize,
 }
 
 impl<'a> Cursor<'a> {
+
 	fn New(Bytes:&'a [u8]) -> Self { Cursor { Bytes, Position:0 } }
 
 	fn Remaining(&self) -> usize { self.Bytes.len() - self.Position }

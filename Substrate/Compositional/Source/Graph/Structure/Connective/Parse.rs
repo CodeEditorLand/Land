@@ -1,6 +1,7 @@
 //! # Graph::Structure::Connective::Parse: Connective::Parse
 
 impl Connective {
+
 	/// Parse canonical graph text back into a folded graph.
 	pub fn Parse(Text:&str) -> Result<Self, Fold_Error> {
 		let mut Nodes = Vec::new();
@@ -38,6 +39,7 @@ impl Connective {
 }
 
 use super::Struct as Connective;
+
 use crate::Graph::{
 	Structure::{
 		Connection::Struct as Connection,

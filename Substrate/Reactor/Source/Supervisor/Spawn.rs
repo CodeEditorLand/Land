@@ -23,7 +23,9 @@ use super::{ChildID, ChildRecord, Factory};
 impl<T> super::Supervisor<T>
 where
 	T: Send + 'static,
+
 {
+
 	/// Spawn one plain child task and return its supervisor-local id.
 	pub fn spawn<F>(&mut self, future:F) -> ChildID
 	where
@@ -49,8 +51,11 @@ where
 
 		self.track(
 			abort.id(),
+
 			id,
+
 			ChildRecord { id, factory, restarts:0, max_restarts },
+
 			abort,
 		);
 

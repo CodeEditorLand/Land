@@ -11,6 +11,7 @@ pub fn Fn(
 
 	Touches:&[String],
 ) -> Result<Option<u64>, String> {
+
 	if Reducer.is_empty() {
 		return Err(String::from("a reduction needs a reducer id"));
 	}
@@ -32,6 +33,7 @@ pub fn Fn(
 
 	Write(
 		Store,
+
 		&[Type {
 			Output_Digest:Output_Digest.to_string(),
 

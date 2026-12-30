@@ -7,8 +7,10 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		Expand_Pipeline(r#"Param |> Key("commandID") |> Texted |> Or("")"#),
+
 		Expand(r#"Texted(Param, "commandID", "")"#)
 	);
 }

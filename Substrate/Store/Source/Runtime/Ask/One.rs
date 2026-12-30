@@ -26,10 +26,13 @@ pub fn Fn(
 
 	Kind:&str,
 ) -> Result<Option<Published>, String> {
+
 	S!(Guard(
 		Store.is_file(),
+
 		format!(
 			"store absent: `{}` - nothing has published yet",
+
 			Store.display()
 		)
 	));
@@ -46,4 +49,5 @@ use std::path::Path;
 use redb::ReadableDatabase;
 
 use crate::Runtime::Publish::Published::Struct as Published;
+
 use super::Row;

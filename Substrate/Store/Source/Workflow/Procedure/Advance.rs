@@ -34,6 +34,7 @@ pub fn Fn(
 
 	Receipt:&str,
 ) -> Result<Vec<crate::Workflow::Step::Type>, String> {
+
 	let First = S!(Let_Some(Steps.first(), First, {
 		return Err(String::from("a procedure plan needs steps"));
 	}));
@@ -46,12 +47,14 @@ pub fn Fn(
 		S!(Let_Some(Updated.iter_mut().find(|Each| Each.ID == ID), Step, {
 			return Err(format!(
 				"procedure plan `{}` has no step for hook `{Hook}`",
+
 				First.Procedure
 			));
 		}));
 
 	S!(Guard(
 		matches!(Outcome, "Ran" | "Refused" | "Settled"),
+
 		format!("step `{}` has unknown outcome `{Outcome}`", Step.ID)
 	));
 
@@ -65,8 +68,10 @@ pub fn Fn(
 
 	S!(Guard(
 		Allowed,
+
 		format!(
 			"step `{}` cannot move from `{}` to `{Outcome}`",
+
 			Step.ID, Step.Outcome
 		)
 	));

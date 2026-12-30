@@ -12,6 +12,7 @@
 /// One destination group.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Grouped<SourceKey, DestinationKey, V> {
+
 	/// The destination key.
 	pub Destination:DestinationKey,
 
@@ -20,6 +21,7 @@ pub struct Grouped<SourceKey, DestinationKey, V> {
 }
 
 impl<SourceKey, DestinationKey, V> Grouped<SourceKey, DestinationKey, V> {
+
 	/// Builds one group.
 	pub fn New(Destination:DestinationKey, Items:Vec<(SourceKey, V)>) -> Self {
 		Self { Destination, Items }

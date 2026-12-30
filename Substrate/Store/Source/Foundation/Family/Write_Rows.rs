@@ -31,6 +31,7 @@ pub fn Fn<T:Serialize>(
 
 	Event:bool,
 ) -> Result<usize, String> {
+
 	// Validate before opening the write transaction: a cross-table validation
 	// reads other tables, and redb refuses a second handle on the same file
 	// while one is open.
@@ -39,31 +40,38 @@ pub fn Fn<T:Serialize>(
 	}
 
 	// Two rows with the same key would silently overwrite one another: refused
-	// before the write transaction opens.
+	// before the write transaction opens. Keys are computed once and reused for
+	// the duplicate check, the commitlog write set and the encoded rows.
 	let mut Seen:bbtree::unsync::BBTreeSet<String> =
 		bbtree::unsync::BBTreeSet::new();
+
+	let mut Keys:Vec<String> = Vec::with_capacity(Rows.len());
 
 	for Each in Rows {
 		let At = Key(Each);
 
 		S!(Guard(
 			Seen.insert(At.clone()),
+
 			format!(
 				"duplicate key `{At}`: a family table holds one row per key"
 			)
 		));
+
+		Keys.push(At);
 	}
 
 	let Count = Rows.len();
 
-	let Added:Vec<String> = Rows.iter().map(|Each| Key(Each)).collect();
+	let Added = Keys.join("\u{2}");
 
 	// Serialize every row before the transaction opens: JSON encoding of a
 	// large table is a real share of a write, and doing it inside the
 	// transaction would hold the single-writer lock for that whole time.
 	let Encoded:Vec<(String, Vec<u8>)> = Rows
 		.iter()
-		.map(|Each| Ok((Key(Each), S!(Try(serde_json::to_vec(Each)))?)))
+		.zip(Keys)
+		.map(|(Each, Key)| Ok((Key, S!(Try(serde_json::to_vec(Each)))?)))
 		.collect::<Result<Vec<_>, String>>()?;
 
 	// `Scope` names a field whose value is the key's first segment: only rows
@@ -88,8 +96,8 @@ pub fn Fn<T:Serialize>(
 		// row writes are skipped for unchanged rows.
 		Pending_Writes.with(|Cell| {
 			Cell.borrow_mut().push(format!(
-				"{Name}:{Count}\u{1}{}\u{1}{}",
-				Added.join("\u{2}"),
+				"{Name}:{Count}\u{1}{Added}\u{1}{}",
+
 				Removed.join("\u{2}")
 			));
 		});

@@ -10,6 +10,7 @@
 //! - Accepts only what `Type::Parse` accepts.
 
 impl<'De> Deserialize<'De> for Type {
+
 	fn deserialize<Each:Deserializer<'De>>(
 		Deserializer:Each,
 	) -> Result<Type, Each::Error> {

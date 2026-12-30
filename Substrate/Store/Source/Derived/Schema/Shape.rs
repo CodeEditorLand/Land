@@ -15,6 +15,7 @@
 /// One declared column shape.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
+
 	/// One text value.
 	Text,
 
@@ -30,6 +31,7 @@ pub enum Enum {
 
 /// The shape of one column value.
 pub fn Of(Each:&Value::Enum) -> Enum {
+
 	match Each {
 		Value::Enum::Text(_) => Enum::Text,
 
@@ -43,6 +45,7 @@ pub fn Of(Each:&Value::Enum) -> Enum {
 
 /// The stable name of one shape.
 pub fn Name(Shape:Enum) -> &'static str {
+
 	match Shape {
 		Enum::Text => "Text",
 

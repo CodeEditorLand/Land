@@ -12,6 +12,7 @@
 
 /// Derive Tree rows and record the reduction.
 pub fn Fn(Store:&Path) -> Result<String, String> {
+
 	let Rows = crate::Knowledge::Tree::Derive::Fn(Store)?;
 
 	crate::Knowledge::Tree::Write(Store, &Rows)?;
@@ -28,11 +29,16 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	Ok(format!(
 		"derive Tree::Derive -> {} tree(s), reduction {:?}",
+
 		Rows.len(),
+
 		crate::Flow::Reduction::Append::Fn(
 			Store,
+
 			"Tree::Derive",
+
 			&Digest,
+
 			&[]
 		)?
 	))

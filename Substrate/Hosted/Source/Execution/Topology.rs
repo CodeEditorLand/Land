@@ -55,6 +55,7 @@ pub const RAYON_STACK_BYTES:usize = 64 * 1024 * 1024;
 /// A multi-thread Tokio runtime topology.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Tokio {
+
 	/// Number of async worker threads.
 	pub WorkerThreads:usize,
 
@@ -66,6 +67,7 @@ pub struct Tokio {
 }
 
 impl Tokio {
+
 	/// Tokio's stock multi-thread shape under the canonical thread name.
 	pub fn Stock() -> Self {
 		Self {
@@ -110,6 +112,7 @@ impl Tokio {
 
 			MaxBlockingThreads:Parse_Override(
 				MaxBlockingEnv,
+
 				MAX_BLOCKING_THREADS,
 			)
 			.unwrap_or(DEFAULT_MAX_BLOCKING_THREADS),
@@ -128,7 +131,9 @@ impl Tokio {
 
 			MaxBlockingThreads:clamp(
 				self.MaxBlockingThreads,
+
 				1,
+
 				MAX_BLOCKING_THREADS,
 			),
 
@@ -140,6 +145,7 @@ impl Tokio {
 /// A Rayon pool topology.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Rayon {
+
 	/// Number of Rayon worker threads.
 	pub Workers:usize,
 
@@ -148,6 +154,7 @@ pub struct Rayon {
 }
 
 impl Rayon {
+
 	/// The default Rayon topology: machine worker count, 64 MiB stack.
 	pub fn Default() -> Self {
 		Self {
@@ -172,6 +179,7 @@ impl Rayon {
 		let Workers = match WorkersEnv
 			.map(str::trim)
 			.and_then(|Raw| Raw.parse::<usize>().ok())
+
 		{
 			Some(0) | None => Machine,
 
@@ -194,6 +202,7 @@ impl Rayon {
 /// The paired Tokio and Rayon topology for one execution owner.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Topology {
+
 	/// Tokio runtime shape.
 	pub Tokio:Tokio,
 
@@ -202,6 +211,7 @@ pub struct Topology {
 }
 
 impl Topology {
+
 	/// Stock Tokio shape plus the default Rayon shape.
 	pub fn Stock() -> Self {
 		Self { Tokio:Tokio::Stock(), Rayon:Rayon::Default() }
@@ -238,6 +248,7 @@ impl Topology {
 
 /// Parses one integer override and clamps it to `[1, Max]`.
 fn Parse_Override(Raw:Option<&str>, Max:usize) -> Option<usize> {
+
 	let Parsed = Raw?.trim().parse::<usize>().ok()?;
 
 	Some(Parsed.clamp(1, Max))
@@ -245,6 +256,7 @@ fn Parse_Override(Raw:Option<&str>, Max:usize) -> Option<usize> {
 
 /// Clamps `Value` into `[Min, Max]`.
 const fn clamp(Value:usize, Min:usize, Max:usize) -> usize {
+
 	if Value < Min {
 		Min
 	} else if Value > Max {
@@ -288,6 +300,7 @@ mod Test {
 
 		assert_eq!(
 			Tokio::Resolve(Some("6"), Some("12"), 8).MaxBlockingThreads,
+
 			12
 		);
 
@@ -295,11 +308,13 @@ mod Test {
 
 		assert_eq!(
 			Tokio::Resolve(Some("999999"), None, 8).WorkerThreads,
+
 			MAX_WORKER_THREADS
 		);
 
 		assert_eq!(
 			Tokio::Resolve(None, Some("999999"), 8).MaxBlockingThreads,
+
 			MAX_BLOCKING_THREADS
 		);
 
@@ -310,6 +325,7 @@ mod Test {
 
 			assert_eq!(
 				Resolved.MaxBlockingThreads,
+
 				DEFAULT_MAX_BLOCKING_THREADS
 			);
 		}

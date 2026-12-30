@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("plan");
 
 	let Store = Fixture.Store();
@@ -18,7 +19,9 @@ fn Fn() {
 
 	let Steps = LibraryStore::Workflow::Procedure::Plan::Fn(
 		&Port,
+
 		"debug-mountain",
+
 		"input-abc",
 	)
 	.expect("plans the export steps");
@@ -34,7 +37,9 @@ fn Fn() {
 	for Each in &Steps {
 		assert!(
 			Rows.iter().any(|Row| Row == Each),
+
 			"planned step `{}` round-trips",
+
 			Each.ID
 		);
 	}

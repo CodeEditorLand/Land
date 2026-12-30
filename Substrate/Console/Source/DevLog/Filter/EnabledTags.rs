@@ -1,6 +1,7 @@
 //! # DevLog::Filter::EnabledTags: the sampled enabled tags
 
 pub(in crate::DevLog) fn Fn() -> &'static Vec<String> {
+
 	TagCache.get_or_init(|| {
 		match Hosted::Environment::Typed::ReadTrace() {
 			Some(Val) => {

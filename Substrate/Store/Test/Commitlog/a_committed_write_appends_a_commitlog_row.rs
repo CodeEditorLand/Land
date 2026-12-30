@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("commit");
 
 	LibraryStore::Interface::Host::Declaration::Entry::Write(&At, &[Entry()])
@@ -20,7 +21,9 @@ fn Fn() {
 
 	assert!(
 		Row[0].Writes.iter().any(|Each| Each.starts_with("Host_Entry:1")),
+
 		"the write set entry names the table and count: {:?}",
+
 		Row[0].Writes
 	);
 

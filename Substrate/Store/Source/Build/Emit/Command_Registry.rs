@@ -4,6 +4,7 @@
 /// `ID::*`, with `ALL` and the `ID::*` constants decoded from one shared id
 /// pool and side/row index columns.
 pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
+
 	let mut IDs:Vec<(String, String)> = Rows
 		.iter()
 		.filter(|Each| !Each.ID.is_empty())
@@ -75,6 +76,7 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 			.next()
 			.map(|Each| Each.is_ascii_digit())
 			.unwrap_or(true)
+
 		{
 			format!("_{Name}")
 		} else {

@@ -11,6 +11,7 @@
 
 /// The slash-normalised relative path of `Path` under `Root`, if any.
 pub fn Fn(Root:&Path, Path:&Path) -> Option<String> {
+
 	Path.strip_prefix(Root)
 		.ok()
 		.map(|Item| super::Slash::Fn(&Item.to_string_lossy()))

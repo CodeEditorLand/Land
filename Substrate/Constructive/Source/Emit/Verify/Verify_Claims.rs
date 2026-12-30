@@ -2,6 +2,7 @@
 
 /// Refuse when the store still waits for another Element's artefact.
 pub fn Fn(Knowledge:&Path) -> Result<(), String> {
+
 	if !Knowledge.is_file() {
 		return Ok(());
 	}
@@ -25,6 +26,7 @@ pub fn Fn(Knowledge:&Path) -> Result<(), String> {
 
 	B!(Guard(
 		Readiness.Ready,
+
 		format!("Mountain waits for: {}", Readiness.Waiting.join(", "))
 	));
 

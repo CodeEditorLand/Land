@@ -6,6 +6,7 @@
 
 /// One active native provider row, sealed with its digest.
 pub fn Fn() -> Provider::Type {
+
 	let mut Each = Provider::Type {
 		Channel:String::from("statusbar:set"),
 

@@ -9,6 +9,7 @@
 //! - Reads the stored namespace; does not parse it.
 
 impl Type {
+
 	/// The domain string itself.
 	pub fn Text(&self) -> &str { &self.0 }
 }

@@ -10,5 +10,6 @@
 
 /// Whether a digest matches the SHA-256 of the given text.
 pub fn Fn(Text:&str, Digest:&str) -> bool {
+
 	super::DigestOf::Fn(Text) == Digest
 }

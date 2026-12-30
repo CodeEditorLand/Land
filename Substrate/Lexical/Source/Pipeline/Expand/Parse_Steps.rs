@@ -4,6 +4,7 @@
 pub(in crate::Pipeline::Expand) fn Fn(
 	Steps:&[Piece],
 ) -> Result<Vec<Step>, String> {
+
 	let mut Cursor = Cursor::Struct::New(Steps);
 
 	let mut Output = Vec::new();
@@ -37,6 +38,7 @@ pub(in crate::Pipeline::Expand) fn Fn(
 		Output.push(Step { Argument, Name, Span });
 
 		let Is_Bar = Cursor.Peek_Text("|")
+
 			&& matches!(
 				Cursor.Peek_N(1),
 

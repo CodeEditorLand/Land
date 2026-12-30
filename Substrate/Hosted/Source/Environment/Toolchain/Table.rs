@@ -12,6 +12,7 @@
 
 /// Every toolchain descriptor in authored order.
 pub fn Rows() -> &'static [Descriptor] {
+
 	static ROWS:&[Descriptor] = &[
 		Descriptor {
 			Tool:Tool::Cargo,
@@ -32,6 +33,7 @@ pub fn Rows() -> &'static [Descriptor] {
 
 			Docs:"Cargo build driver; RUSTUP_TOOLCHAIN overrides the selected channel.",
 		},
+
 		Descriptor {
 			Tool:Tool::Rustc,
 
@@ -51,6 +53,7 @@ pub fn Rows() -> &'static [Descriptor] {
 
 			Docs:"Rust compiler; RUSTUP_TOOLCHAIN overrides the selected channel.",
 		},
+
 		Descriptor {
 			Tool:Tool::Rustdoc,
 
@@ -70,6 +73,7 @@ pub fn Rows() -> &'static [Descriptor] {
 
 			Docs:"Rust documentation renderer; RUSTUP_TOOLCHAIN overrides the selected channel.",
 		},
+
 		Descriptor {
 			Tool:Tool::Node,
 
@@ -89,6 +93,7 @@ pub fn Rows() -> &'static [Descriptor] {
 
 			Docs:"Node.js runtime; LAND_NODE_VERSION overrides the host version.",
 		},
+
 		Descriptor {
 			Tool:Tool::Npm,
 
@@ -108,6 +113,7 @@ pub fn Rows() -> &'static [Descriptor] {
 
 			Docs:"npm package manager; LAND_NPM_VERSION overrides the host version.",
 		},
+
 		Descriptor {
 			Tool:Tool::Pnpm,
 
@@ -127,6 +133,7 @@ pub fn Rows() -> &'static [Descriptor] {
 
 			Docs:"pnpm package manager.",
 		},
+
 		Descriptor {
 			Tool:Tool::Linker,
 
@@ -146,6 +153,7 @@ pub fn Rows() -> &'static [Descriptor] {
 
 			Docs:"Native linker; rust-lld is the workspace Windows linker.",
 		},
+
 		Descriptor {
 			Tool:Tool::Protoc,
 
@@ -165,6 +173,7 @@ pub fn Rows() -> &'static [Descriptor] {
 
 			Docs:"Protocol Buffer compiler.",
 		},
+
 		Descriptor {
 			Tool:Tool::TauriCLI,
 
@@ -184,6 +193,7 @@ pub fn Rows() -> &'static [Descriptor] {
 
 			Docs:"Tauri CLI invoked through pnpm tauri.",
 		},
+
 		Descriptor {
 			Tool:Tool::MSVC,
 
@@ -203,6 +213,7 @@ pub fn Rows() -> &'static [Descriptor] {
 
 			Docs:"Microsoft Visual C++ toolchain; VCINSTALLDIR, VSINSTALLDIR or VCToolsInstallDir names the installation root.",
 		},
+
 		Descriptor {
 			Tool:Tool::LLVM,
 
@@ -229,6 +240,7 @@ pub fn Rows() -> &'static [Descriptor] {
 
 /// The descriptor row for one tool.
 pub fn Find(Tool:Tool) -> Option<&'static Descriptor> {
+
 	Rows().iter().find(|Each| Each.Tool == Tool)
 }
 

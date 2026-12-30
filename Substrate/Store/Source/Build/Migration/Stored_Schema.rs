@@ -2,11 +2,14 @@
 
 /// The schema string recorded for one projection, when the store has one.
 pub fn Fn(Store:&Path, Projection:&str) -> Result<Option<String>, String> {
+
 	let Key = Tabular::Storage::Table::Metadata_For::Fn(Projection);
 
 	let Bytes = S!(Let_Some(
 		crate::Foundation::Family::Read_Metadata::Fn(Store, &Key)?,
+
 		Bytes,
+
 		{
 			return Ok(None);
 		}

@@ -21,6 +21,7 @@ pub mod Text;
 /// One expansion record.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
+
 	/// The record word (`expanded`, `error`, `shape`, ...).
 	pub Word:Evidential::Record::Word::Enum::Enum,
 

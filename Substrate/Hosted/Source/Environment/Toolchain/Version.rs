@@ -15,6 +15,7 @@
 /// One parsed tool version.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Version {
+
 	/// Major component.
 	pub Major:u32,
 
@@ -29,6 +30,7 @@ pub struct Version {
 }
 
 impl Version {
+
 	/// Parse the first version-like token of one probe line.
 	pub fn Parse(Text:&str) -> Option<Version> {
 		let Start = Text.find(|Each:char| Each.is_ascii_digit())?;
@@ -81,6 +83,7 @@ impl Version {
 			false => {
 				format!(
 					"{}.{}.{}-{}",
+
 					self.Major, self.Minor, self.Patch, self.Pre
 				)
 			},
@@ -89,6 +92,7 @@ impl Version {
 }
 
 impl fmt::Display for Version {
+
 	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result {
 		Formatter.write_str(&self.Text())
 	}

@@ -14,6 +14,7 @@
 
 /// Why one attempt stopped waiting.
 pub(super) enum Step<T, E> {
+
 	/// The attempt produced a result.
 	Settled(Result<T, E>),
 

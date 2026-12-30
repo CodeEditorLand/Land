@@ -10,6 +10,7 @@
 //! - Borrows the ring; does not change `len`, `dropped` or order.
 
 impl<T> super::Ring<T> {
+
 	/// Borrow the newest retained value without removing it.
 	pub fn peek_back(&self) -> Option<&T> { self.entries.back() }
 }

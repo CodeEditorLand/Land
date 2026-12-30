@@ -5,6 +5,7 @@
 //! - `Producer::Trait` publishes the fixture tree and counts calls.
 
 impl Producer_Trait for Struct {
+
 	fn Produce(
 		&self,
 

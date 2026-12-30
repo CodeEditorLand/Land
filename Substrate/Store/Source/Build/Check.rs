@@ -74,5 +74,7 @@ pub mod Read_Diagnostics;
 use std::path::Path;
 
 use redb::{ReadableDatabase, ReadableTable};
+
 use serde::{Deserialize, Serialize};
+
 use Tabular::Storage::Table;

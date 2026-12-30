@@ -1,6 +1,7 @@
 //! # LibraryStore::Test::Derived::atomic_replace_keeps_prior_state: a refused replace leaves rows and metadata intact
 
 fn Make(Key:&str) -> Row::Type {
+
 	Row::Type {
 		Kind:Kind::Enum::DecisionPolicy,
 
@@ -12,11 +13,13 @@ fn Make(Key:&str) -> Row::Type {
 
 				Value:Value::Enum::Text(String::from("OperationClass")),
 			},
+
 			Column::Type {
 				Name:String::from("Key"),
 
 				Value:Value::Enum::Text(Key.to_string()),
 			},
+
 			Column::Type {
 				Name:String::from("Reason"),
 
@@ -32,6 +35,7 @@ fn Make(Key:&str) -> Row::Type {
 
 #[test]
 fn Fn() {
+
 	let Store = crate::Support::Shared::Scratch::Fn("derived-atomic");
 
 	let First = vec![Make("one"), Make("two")];
@@ -72,6 +76,7 @@ fn Fn() {
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::Enum::DecisionPolicy).expect("reads"),
+
 		First
 	);
 
@@ -103,12 +108,14 @@ fn Fn() {
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::Enum::DecisionPolicy).expect("reads"),
+
 		First
 	);
 
 	// Replacing with an empty set clears the table and seals zero-row metadata.
 	assert_eq!(
 		Replace::Fn(&Store, Kind::Enum::DecisionPolicy, &[]).expect("clears"),
+
 		0
 	);
 
@@ -124,6 +131,7 @@ fn Fn() {
 }
 
 use redb::{ReadableDatabase, ReadableTable};
+
 use LibraryStore::Derived::{
 	Audit,
 	Column,

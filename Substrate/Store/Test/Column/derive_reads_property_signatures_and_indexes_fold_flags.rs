@@ -7,10 +7,12 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("derive");
 
 	Schema::Write(
 		&At,
+
 		&[Schema::Type {
 			Derivation:"test".to_string(),
 			Extends:vec![],

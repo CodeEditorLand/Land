@@ -25,6 +25,7 @@ pub fn Fn(
 
 	Roots:&[&str],
 ) -> Result<super::Summary::Struct, String> {
+
 	super::OutWith::Fn(Authored, Out, Roots, &Empty::Struct)
 }
 

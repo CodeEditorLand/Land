@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Rows = Mechanism::Defaults();
 
 	assert!(!Rows.is_empty(), "the mechanism universe is declared");
@@ -14,19 +15,25 @@ fn Fn() {
 	for Each in &Rows {
 		assert!(
 			Mechanism::Validate(Path::new(""), Each).is_ok(),
+
 			"mechanism `{}` validates",
+
 			Each.ID
 		);
 
 		assert!(
 			Mechanism::Planes::Const.contains(&Each.Plane.as_str()),
+
 			"mechanism `{}` names a declared plane",
+
 			Each.ID
 		);
 
 		assert!(
 			!Each.Collector.is_empty(),
+
 			"mechanism `{}` names a collector or Pending",
+
 			Each.ID
 		);
 	}
@@ -36,6 +43,7 @@ fn Fn() {
 	{
 		assert!(
 			Rows.iter().any(|Each| Each.ID == Needed),
+
 			"the universe names `{Needed}`"
 		);
 	}

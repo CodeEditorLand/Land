@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let A = Version::Parse("0.1").expect("parse");
 
 	let B = Version::Parse("0.1.0").expect("parse");

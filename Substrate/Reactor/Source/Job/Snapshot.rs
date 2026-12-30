@@ -20,11 +20,13 @@
 //!   independently and are not a transactional snapshot across counters.
 
 use super::{Counters_Impl::Counters, Record_Impl::Record};
+
 use crate::MetricsSnapshot;
 
 /// Immutable point-in-time view published through `Latest`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Snapshot<K, E = ()> {
+
 	/// Current session generation.
 	pub generation:u64,
 

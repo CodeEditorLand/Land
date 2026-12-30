@@ -4,7 +4,7 @@
 //!
 //! - `Struct`: whether the cache is enabled, its directory (the Store-owned
 //!   redb cache database lives below it), its byte budget (`0` disables
-//!   pruning), the collector version every key carries, the scan thread count
+//!   pruning), the semantic version every key carries, the scan thread count
 //!   (`0` = the process-wide rayon pool), and the bounded cache commit batch
 //!   (`Batch_Records` records and `Batch_Bytes` record bytes; `0` disables that
 //!   bound). The batch bounds keep the portable defaults so one held scan
@@ -57,6 +57,7 @@ pub const Max_Threads:usize = 64;
 /// Configuration of one scan's per-file cache.
 #[derive(Clone, Debug)]
 pub struct Struct {
+
 	/// Whether records are read and written.
 	pub Enabled:bool,
 
@@ -82,6 +83,7 @@ pub struct Struct {
 }
 
 impl Default for Struct {
+
 	fn default() -> Self {
 		Struct {
 			Enabled:false,

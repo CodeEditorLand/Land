@@ -4,6 +4,7 @@ use LibraryStore::Cache::FactScan::Record;
 
 #[test]
 fn Fn() {
+
 	let Value = crate::Build_Envelope("key-1");
 
 	let Bytes = Record::Encode(&Value).expect("encodes");
@@ -56,13 +57,17 @@ fn Fn() {
 
 	let Schema_Len = u32::from_le_bytes([
 		Foreign_Bytes[4],
+
 		Foreign_Bytes[5],
+
 		Foreign_Bytes[6],
+
 		Foreign_Bytes[7],
 	]) as usize;
 
 	assert_eq!(
 		&Foreign_Bytes[Schema_At..Schema_At + Schema_Len],
+
 		Hosted::FactScan::Schema.as_bytes()
 	);
 

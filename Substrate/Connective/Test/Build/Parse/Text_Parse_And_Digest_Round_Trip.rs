@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Original = Build::New();
 
 	Original.Watch("Source/Build.rs");
@@ -38,6 +39,7 @@ fn Fn() {
 
 	assert_eq!(
 		Parsed.Digest(),
+
 		Compositional::Graph::Fold::Digest_Of::Fn(&Text)
 	);
 }

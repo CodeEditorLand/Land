@@ -12,9 +12,13 @@
 //!   the environment gate and overrides with safe defaults (on, the configured
 //!   target's `fact-cache` directory, 512 MiB, the supplied version, the global
 //!   pool and the portable batch bounds).
-//! - `Version::Fn(Collector_Version, Package_Version)` stamps the collector
-//!   constant, package version and running executable size/mtime so a rebuilt
-//!   binary stops matching older records without deleting them.
+//! - `Version::Fn(Collector_Version, Codec_Version)` stamps the purely semantic
+//!   `<Schema>|<Collector_Version>|<Codec_Version>` version: the record schema
+//!   tag, the producer's collector version and payload codec version. It never
+//!   reads the executable size/mtime or package version, so rebuilding a
+//!   producer with unchanged extraction semantics keeps warm records valid; a
+//!   collector, codec or schema bump changes every key and the prune evicts the
+//!   stale generation.
 //! - `Key::Of(Schema, Kind, Version, Relative, Content_SHA256, Extras)` is the
 //!   one NUL-separated content-addressed key owner; `Digest::JSON` and
 //!   `Digest::Pairs` are the shared digest helpers for structured key material.
@@ -49,8 +53,8 @@
 //! ## Limits
 //!
 //! - No fsync: a lost record only costs one recomputation.
-//! - The key trusts `Version`; a collector change without a version bump or
-//!   binary rebuild is not detected.
+//! - The key trusts `Version`; a collector, codec or schema change without a
+//!   version bump is not detected.
 //! - The lock is advisory: it serializes cooperative users of this primitive,
 //!   not arbitrary external writers. A lock older than the caller's stale
 //!   threshold may be taken over by another process.

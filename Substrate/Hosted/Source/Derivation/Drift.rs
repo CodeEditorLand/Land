@@ -1253,6 +1253,7 @@ mod Test {
 				.iter()
 				.filter(|Each| Each.Kind == Kind::StaleOutput)
 				.count(),
+
 			1
 		);
 
@@ -1402,6 +1403,7 @@ mod Test {
 			Drifted_Fresh
 				.iter()
 				.any(|Each| Each.Kind == Kind::CertificateDrift),
+
 			"{Drifted_Fresh:?}"
 		);
 
@@ -1412,6 +1414,7 @@ mod Test {
 
 		assert!(
 			Drifted.iter().any(|Each| Each.Kind == Kind::CertificateProblem),
+
 			"{Drifted:?}"
 		);
 
@@ -1475,7 +1478,9 @@ mod Test {
 				Each.Kind == Kind::CertificateProblem
 					&& Each.Detail.contains("MissingInput")
 			}),
+
 			"without a resolver a section row is a missing file: {:?}",
+
 			Canonical.Findings
 		);
 
@@ -1498,7 +1503,9 @@ mod Test {
 				Each.Kind == Kind::CertificateProblem
 					&& Each.Detail.contains("StaleInput")
 			}),
+
 			"{:?}",
+
 			Wrong.Findings
 		);
 
@@ -1510,9 +1517,12 @@ mod Test {
 			Unreadable.Findings.iter().any(|Each| {
 				Each.Kind == Kind::CertificateProblem
 					&& Each.Detail.contains("UnreadableInput")
+
 					&& Each.Detail.contains("contribution fact is absent")
 			}),
+
 			"{:?}",
+
 			Unreadable.Findings
 		);
 
@@ -1526,7 +1536,9 @@ mod Test {
 				.Findings
 				.iter()
 				.any(|Each| Each.Kind == Kind::MissingInput),
+
 			"{:?}",
+
 			Canonical_Input.Findings
 		);
 
@@ -1543,7 +1555,9 @@ mod Test {
 
 		assert!(
 			Resolved_Input.Is_Fresh(),
+
 			"{:?}",
+
 			Resolved_Input.Findings
 		);
 

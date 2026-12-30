@@ -1,6 +1,7 @@
 //! # Syntactic::TypeScript::Model::Source::Check_All: Check_All
 
 impl super::Struct {
+
 	/// Refuse every patch in one pass.
 	///
 	/// # Errors

@@ -1,6 +1,7 @@
 //! # Composite::Structure::Atlas::Atlas::Children: Atlas::Children
 
 impl Atlas {
+
 	/// Direct children of `ID`, sorted by id.
 	pub fn Children(&self, ID:&str) -> Vec<&Node> {
 		self.Nodes
@@ -11,4 +12,5 @@ impl Atlas {
 }
 
 use super::Struct as Atlas;
+
 use crate::Structure::Atlas::Node::Struct as Node;

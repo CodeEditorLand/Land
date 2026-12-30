@@ -24,11 +24,14 @@
 //!   healed. Buffered records commit together in one redb write transaction
 //!   when the configured batch bound is reached, on `Session::Flush`, on
 //!   `Prune`/`Clear`/`Count`/`Keys`, and best-effort when the session drops.
-//! - `Session::Prune(Max_Bytes, Clock)` commits the buffered records, then
-//!   removes the oldest records (stored write timestamp, key as tie-break)
-//!   until the total record bytes fit the budget; `Max_Bytes == 0` disables the
-//!   budget; it returns the number of removed records. `Session::Clear` commits
-//!   the buffered records, removes every record and returns the number removed.
+//! - `Session::Prune(Max_Bytes, Clock)` commits the buffered records; when
+//!   `Max_Bytes > 0` it first removes every record whose envelope `Version`
+//!   differs from the configuration `Version` the session was opened with
+//!   (stale collector generations), then removes the oldest remaining records
+//!   (stored write timestamp, key as tie-break) until the total record bytes
+//!   fit the budget; `Max_Bytes == 0` disables the prune and removes nothing;
+//!   it returns the number of removed records. `Session::Clear` commits the
+//!   buffered records, removes every record and returns the number removed.
 //! - `Compact::Fn(Configuration)` compacts the existing cache database through
 //!   the shared `Derived::Compact` owner after the session is dropped, returning
 //!   freed pages to the filesystem; an absent database is `Ok(false)` and
@@ -54,7 +57,10 @@
 //!   bounded by `Configuration::Batch_Records` and `Configuration::Batch_Bytes`
 //!   (portable Hosted defaults).
 //! - Pruning orders by the stored write timestamp; a fresh copy of a cache
-//!   keeps its original write timestamps.
+//!   keeps its original write timestamps. Stale-generation eviction runs only
+//!   when pruning is enabled (`Max_Bytes > 0`); records whose header is not a
+//!   well-formed envelope for the key (corrupt, foreign or raw bytes) carry no
+//!   version and are evicted only by the byte budget.
 
 pub mod Clear;
 

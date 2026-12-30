@@ -6,6 +6,7 @@ use std::path::PathBuf;
 use Hosted::FactScan::Configuration;
 
 fn Configuration(Directory:PathBuf) -> Configuration::Struct {
+
 	Configuration::Struct {
 		Enabled:true,
 
@@ -25,6 +26,7 @@ fn Configuration(Directory:PathBuf) -> Configuration::Struct {
 
 #[test]
 fn Fn() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "advisory");
 
 	let Cache = Root.join("cache");
@@ -67,6 +69,7 @@ fn Fn() {
 	assert!(
 		LibraryStore::Cache::FactScan::Write::Fn(
 			&Config,
+
 			&crate::Build_Envelope("stateless"),
 		)
 		.is_err()
@@ -101,12 +104,15 @@ fn Fn() {
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Count::Fn(&Config),
+
 		Ok(1),
+
 		"read-only writes persisted nothing"
 	);
 
 	assert!(
 		Reader.Read("stored").is_some(),
+
 		"a read-only write did not corrupt the stored record"
 	);
 
@@ -117,6 +123,7 @@ fn Fn() {
 
 	assert!(
 		Reader.Read("later").is_some(),
+
 		"the read-only handle follows writer commits"
 	);
 

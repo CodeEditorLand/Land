@@ -5,6 +5,7 @@
 //! - `Fn` provides the `Rail_Row` fixture.
 
 pub fn Fn(ID:&str, State:&str) -> Rail::Type {
+
 	Rail::Type {
 		Digest:String::from("seed"),
 

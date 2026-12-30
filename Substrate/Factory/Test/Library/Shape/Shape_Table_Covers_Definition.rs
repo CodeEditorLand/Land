@@ -8,8 +8,10 @@
 
 #[test]
 fn Fn() {
+
 	let Source = std::fs::read_to_string(concat!(
 		env!("CARGO_MANIFEST_DIR"),
+
 		"/Source/Definition.rs"
 	))
 	.expect("read Definition.rs");
@@ -40,7 +42,9 @@ fn Fn() {
 
 	assert_eq!(
 		Declared.len(),
+
 		Unique.len(),
+
 		"duplicate shape declaration in Definition.rs"
 	);
 
@@ -53,12 +57,15 @@ fn Fn() {
 
 	assert_eq!(
 		Compiled, Unique,
+
 		"compiled shape table must equal the Definition.rs shape declarations"
 	);
 
 	assert!(
 		Compiled.len() >= 50,
+
 		"expected at least 50 declared shapes, compiled {}",
+
 		Compiled.len()
 	);
 }

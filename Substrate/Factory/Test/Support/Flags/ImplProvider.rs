@@ -6,6 +6,7 @@
 //!   every other key is unknown; `Watch`: `Feature.txt`.
 
 impl Provider::Trait for Struct {
+
 	fn Resolve(&self, Key:&str) -> Result<Option<Vec<Piece>>, String> {
 		match Key {
 			"enabled" => Ok(Some(vec![Piece::Leaf(Leaf::Ident("true"))])),
@@ -20,6 +21,7 @@ impl Provider::Trait for Struct {
 }
 
 use Factory::Provider::Provider;
+
 use Lexical::Lexeme::Piece::{Enum as Piece, Token::Leaf::Struct as Leaf};
 
 use super::Struct;

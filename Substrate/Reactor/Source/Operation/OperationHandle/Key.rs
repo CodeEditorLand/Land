@@ -10,6 +10,7 @@
 //!   operation is live; afterwards it is stale.
 
 impl<T, E> super::OperationHandle<T, E> {
+
 	/// The generational key of this operation.
 	pub fn key(&self) -> crate::RequestKey { self.key }
 }

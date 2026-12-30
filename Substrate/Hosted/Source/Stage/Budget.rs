@@ -66,6 +66,7 @@ pub const DEFAULT_MINIMUM_SAMPLES:usize = 3;
 /// Relative-only performance budget policy.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Policy {
+
 	/// Relative growth above the baseline that counts as a regression, in
 	/// basis points.
 	pub Regression_Basis_Points:u32,
@@ -79,6 +80,7 @@ pub struct Policy {
 }
 
 impl Default for Policy {
+
 	fn default() -> Self {
 		Policy {
 			Regression_Basis_Points:DEFAULT_REGRESSION_BASIS_POINTS,
@@ -91,6 +93,7 @@ impl Default for Policy {
 }
 
 impl Policy {
+
 	/// Build a relative-only policy with explicit tolerances and sample floor.
 	pub const fn New(
 		Regression_Basis_Points:u32,
@@ -115,8 +118,11 @@ impl Policy {
 	pub fn Evaluate(&self, Baseline:u64, Measured:u64) -> Evaluation {
 		Evaluate_With_Tolerance(
 			Baseline,
+
 			Measured,
+
 			self.Regression_Basis_Points,
+
 			self.Improvement_Basis_Points,
 		)
 	}
@@ -168,6 +174,7 @@ impl Policy {
 /// Relative budget verdict.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Verdict {
+
 	/// Measured value is below the baseline beyond the improvement tolerance.
 	Improved,
 
@@ -183,6 +190,7 @@ pub enum Verdict {
 }
 
 impl Verdict {
+
 	/// Canonical kebab-case word used in JSON and text renderings.
 	pub fn As_Str(self) -> &'static str {
 		match self {
@@ -198,6 +206,7 @@ impl Verdict {
 }
 
 impl serde::Serialize for Verdict {
+
 	fn serialize<S>(&self, Serializer:S) -> Result<S::Ok, S::Error>
 	where
 		S: serde::Serializer, {
@@ -206,6 +215,7 @@ impl serde::Serialize for Verdict {
 }
 
 impl<'de> serde::Deserialize<'de> for Verdict {
+
 	fn deserialize<D>(Deserializer:D) -> Result<Self, D::Error>
 	where
 		D: serde::Deserializer<'de>, {
@@ -223,6 +233,7 @@ impl<'de> serde::Deserialize<'de> for Verdict {
 			Other => {
 				Err(serde::de::Error::unknown_variant(
 					Other,
+
 					&["improved", "within", "regressed", "incomparable"],
 				))
 			},
@@ -233,6 +244,7 @@ impl<'de> serde::Deserialize<'de> for Verdict {
 /// Result of one relative budget comparison.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Evaluation {
+
 	/// Relative verdict under the policy.
 	pub Verdict:Verdict,
 
@@ -259,6 +271,7 @@ pub struct Evaluation {
 }
 
 impl Evaluation {
+
 	/// Whether the comparison reports a meaningful regression.
 	pub fn Is_Regression(&self) -> bool { self.Verdict == Verdict::Regressed }
 }
@@ -271,21 +284,27 @@ pub fn Evaluate(
 
 	Tolerance_Basis_Points:u32,
 ) -> Evaluation {
+
 	Evaluate_With_Tolerance(
 		Baseline,
+
 		Measured,
+
 		Tolerance_Basis_Points,
+
 		Tolerance_Basis_Points,
 	)
 }
 
 /// Relative ratio in basis points; `None` when `Baseline` is zero.
 pub fn Ratio_Basis_Points(Baseline:u64, Measured:u64) -> Option<u32> {
+
 	if Baseline == 0 {
 		return None;
 	}
 
 	let Scaled = u128::from(Measured).saturating_mul(u128::from(BASIS_POINTS))
+
 		/ u128::from(Baseline);
 
 	u32::try_from(Scaled).ok()
@@ -294,6 +313,7 @@ pub fn Ratio_Basis_Points(Baseline:u64, Measured:u64) -> Option<u32> {
 /// Integer median of a sample set: the middle value, or the floor of the
 /// mean of the two middle values for an even count.
 pub fn Median(Samples:&[u64]) -> Option<u64> {
+
 	if Samples.is_empty() {
 		return None;
 	}
@@ -324,6 +344,7 @@ fn Evaluate_With_Tolerance(
 
 	Improvement_Basis_Points:u32,
 ) -> Evaluation {
+
 	if Baseline == 0 {
 		let Outcome =
 			if Measured == 0 { Verdict::Within } else { Verdict::Incomparable };
@@ -391,6 +412,7 @@ fn Evaluate_With_Tolerance(
 /// One named benchmark's recorded values and provenance.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Sample {
+
 	/// Stable benchmark identifier.
 	pub Benchmark:String,
 
@@ -410,6 +432,7 @@ pub struct Sample {
 /// One benchmark's relative evaluation inside a structured report.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Evaluation_Row {
+
 	/// Stable benchmark identifier.
 	pub Benchmark:String,
 
@@ -432,6 +455,7 @@ pub struct Evaluation_Row {
 /// One structured `land.performance.report/1` document.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Report {
+
 	/// Report schema tag (`REPORT_SCHEMA`).
 	pub Schema:String,
 
@@ -446,6 +470,7 @@ pub struct Report {
 }
 
 impl Report {
+
 	/// Build one report from baseline samples, measured samples and rows.
 	pub fn New(
 		Baseline:Vec<Sample>,
@@ -484,6 +509,7 @@ impl Report {
 			.Evaluations
 			.iter()
 			.any(|Each| Each.Evaluation.Verdict == Verdict::Improved)
+
 		{
 			return Verdict::Improved;
 		}
@@ -511,6 +537,7 @@ impl Report {
 		if Report.Schema.as_str() != REPORT_SCHEMA {
 			return Err(format!(
 				"performance report schema `{}` is not `{REPORT_SCHEMA}`",
+
 				Report.Schema
 			));
 		}
@@ -571,16 +598,19 @@ mod Test {
 
 		assert_eq!(
 			Policy.Evaluate_Samples(&[100, 101], &[100, 101, 102]).Verdict,
+
 			Verdict::Incomparable
 		);
 
 		assert_eq!(
 			Policy.Evaluate_Samples(&[100, 100, 100], &[101, 101, 101]).Verdict,
+
 			Verdict::Within
 		);
 
 		assert_eq!(
 			Policy.Evaluate_Samples(&[100, 100, 100], &[120, 120, 120]).Verdict,
+
 			Verdict::Regressed
 		);
 

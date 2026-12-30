@@ -7,6 +7,7 @@
 
 /// The shared lexicon table for this thread, compiled on first use.
 pub(crate) fn Fn() -> Result<Rc<Table>, String> {
+
 	SHARED.with(|Cell| {
 		if let Some(Table) = Cell.borrow().as_ref() {
 			return Ok(Rc::clone(Table));

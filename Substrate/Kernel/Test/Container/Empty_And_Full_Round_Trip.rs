@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Empty:Container<u8> = Container::Empty();
 
 	assert!(Empty.Is_Empty());

@@ -21,6 +21,7 @@
 pub fn Fn(
 	Configuration:&Hosted::FactScan::Configuration::Struct,
 ) -> Result<bool, String> {
+
 	let Path = super::Path::Fn(Configuration);
 
 	if !Path.is_file() {

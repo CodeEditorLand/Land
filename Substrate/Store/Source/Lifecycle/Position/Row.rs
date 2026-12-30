@@ -11,6 +11,7 @@ pub(super) fn Fn(
 
 	Implemented:usize,
 ) -> Type {
+
 	let Discovered = Discovered as u64;
 
 	let Implemented = Implemented as u64;

@@ -12,6 +12,7 @@
 use super::{super::MetricsSnapshot, Operations};
 
 impl<T, E> Operations<T, E> {
+
 	/// Copy the runtime's counters into a snapshot.
 	pub fn metrics(&self) -> MetricsSnapshot { self.inner.metrics.snapshot() }
 }

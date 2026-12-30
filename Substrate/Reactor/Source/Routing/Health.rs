@@ -3,6 +3,7 @@
 /// Consecutive-failure circuit state for one implementation id.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Health {
+
 	/// Consecutive failures since the last success or reset.
 	failures:u32,
 
@@ -17,6 +18,7 @@ pub struct Health {
 }
 
 impl Health {
+
 	/// Build closed health state with a failure threshold (minimum 1).
 	pub const fn new(threshold:u32) -> Self {
 		Self {

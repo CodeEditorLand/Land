@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Each = Native();
 
 	Each.Kind = String::from("Magic");
@@ -33,6 +34,7 @@ fn Fn() {
 
 	assert!(
 		Provider::Validate(Path::new(""), &Each).is_err(),
+
 		"an Emulated provider needs a mock"
 	);
 

@@ -15,6 +15,7 @@
 
 /// Reads and parses one Rust file, naming the path in every error.
 pub fn Fn(Path:&std::path::Path) -> Result<syn::File, Vec<String>> {
+
 	let Text = match std::fs::read_to_string(Path) {
 		Ok(Text) => Text,
 

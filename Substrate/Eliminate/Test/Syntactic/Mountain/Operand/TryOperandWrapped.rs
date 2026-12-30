@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eliminates(
 		r#"fn f() -> Result<i32, ()> {
             let X = &a;

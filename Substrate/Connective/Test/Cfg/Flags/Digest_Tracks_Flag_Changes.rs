@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Set = Cfg::From_Names(&["alpha"]);
 
 	let Before = Set.Digest();

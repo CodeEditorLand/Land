@@ -12,5 +12,6 @@
 //!   their next poll.
 
 impl<T> std::ops::Drop for super::BytePortReceiver<T> {
+
 	fn drop(&mut self) { self.bytes.close(); }
 }

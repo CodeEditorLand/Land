@@ -1,10 +1,13 @@
 //! # LibraryStore::Foundation::Snapshot::Load_Inner
 
 pub(super) fn Fn(Store:&Path) -> Result<Type, String> {
+
 	S!(Guard(
 		Store.is_file(),
+
 		format!(
 			"store absent: `{}` - nothing has published yet",
+
 			Store.display()
 		)
 	));
@@ -14,8 +17,10 @@ pub(super) fn Fn(Store:&Path) -> Result<Type, String> {
 	let Services:Vec<Service::Type> = Tabular::Storage::Row::Parse::Fn(
 		crate::Foundation::Family::Snapshot::Rows(
 			Store,
+
 			Table::Contract::Service::Service::Const,
 		)?,
+
 		|Key, Bytes| {
 			S!(Spanned(serde_json::from_slice(Bytes), "service `{}`: {}", Key))
 		},
@@ -24,8 +29,10 @@ pub(super) fn Fn(Store:&Path) -> Result<Type, String> {
 	let Claims:Vec<Claim::Type> = Tabular::Storage::Row::Parse::Fn(
 		crate::Foundation::Family::Snapshot::Rows(
 			Store,
+
 			Table::Structure::Record::Claim::Const,
 		)?,
+
 		|Key, Bytes| {
 			serde_json::from_slice(Bytes)
 				.map_err(|Problem| format!("claim `{}`: {Problem}", Key))
@@ -36,6 +43,7 @@ pub(super) fn Fn(Store:&Path) -> Result<Type, String> {
 		Artefacts:Ask::Row::Parse_Rows(
 			crate::Foundation::Family::Snapshot::Rows(
 				Store,
+
 				Table::Structure::Record::Artefact::Const,
 			)?,
 		)?,

@@ -17,6 +17,7 @@
 /// The admission lane of a bounded execution task.
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub enum Enum {
+
 	/// Direct user-facing work; bounded by `Capacity::Interactive` (64).
 	Interactive,
 
@@ -28,6 +29,7 @@ pub enum Enum {
 }
 
 impl Enum {
+
 	/// Fixed slot index of this lane in the registry.
 	pub const fn Index(self) -> usize {
 		match self {

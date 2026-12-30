@@ -5,6 +5,7 @@
 //! - `Fn` provides the `Start` fixture.
 
 pub fn Fn() -> State::Type {
+
 	State::Type {
 		ContentDigest:String::from("d0"),
 

@@ -24,13 +24,19 @@ pub fn Fn<R, V, C>(
 	Policy:CollisionPolicy<C>,
 ) -> Result<
 	BTreeMap<R::DestinationKey, V>,
+
 	RemapError<R::SourceKey, R::DestinationKey>,
+
 >
 where
 	R: RemapDescriptor,
+
 	R::DestinationKey: Ord,
+
 	R::SourceKey: Ord,
+
 	C: Combine<Value = V>, {
+
 	if matches!(&Policy, CollisionPolicy::LastWinsSequential) {
 		let mut Out:BTreeMap<R::DestinationKey, V> = BTreeMap::new();
 
@@ -60,7 +66,9 @@ where
 
 					return Err(RemapError::Collision(Collision::New(
 						Destination,
+
 						First,
+
 						Second,
 					)));
 				}

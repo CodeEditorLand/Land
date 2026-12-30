@@ -13,6 +13,7 @@
 
 /// Media type for a path's final extension, or `None` when unknown.
 pub fn Fn(Path:&Path) -> Option<&'static str> {
+
 	let Extension = Path.extension()?.to_str()?;
 
 	super::FromExtension::Fn(Extension)

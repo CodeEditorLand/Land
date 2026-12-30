@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let _Guard = R!(Locked(Lock));
 
 	Set(false);
@@ -12,7 +13,9 @@ fn Fn() {
 
 	assert_eq!(
 		Stats(),
+
 		Before,
+
 		"a disabled pipe records nothing and spawns nothing"
 	);
 }

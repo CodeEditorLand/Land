@@ -5,6 +5,7 @@ pub(super) fn Fn(
 
 	Each:&Type,
 ) -> Result<Snapshot, String> {
+
 	let Family_Snapshot = crate::Foundation::Family::Snapshot::Fn(Store)?;
 
 	From_Snapshot(&Family_Snapshot, Each)
@@ -16,6 +17,7 @@ pub(super) fn From_Snapshot(
 
 	Each:&Type,
 ) -> Result<Snapshot, String> {
+
 	let Known:Vec<&str> = crate::Foundation::Family::All::Fn()
 		.iter()
 		.map(|One| One.Name)
@@ -26,6 +28,7 @@ pub(super) fn From_Snapshot(
 	for Table in &Each.Reads {
 		S!(Guard(
 			Known.iter().any(|Name| *Name == Table.as_str()),
+
 			format!("view `{}` reads `{Table}`, which no family owns", Each.ID)
 		));
 

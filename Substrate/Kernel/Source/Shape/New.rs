@@ -10,6 +10,7 @@
 //! - Never produces `Many(0)` or `Many(1)`.
 
 impl Enum {
+
 	/// Build the shape for `Count`.
 	pub fn New(Count:usize) -> Self {
 		match Count {

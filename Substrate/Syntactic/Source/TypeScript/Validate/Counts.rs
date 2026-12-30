@@ -9,6 +9,7 @@ pub fn Fn(
 
 	Path:&Path,
 ) -> Option<bbtree::unsync::BBTreeMap<String, usize>> {
+
 	match Text(Source, Path, false, true) {
 		Ok(Report) => {
 			let mut Counts = bbtree::unsync::BBTreeMap::new();
@@ -38,12 +39,16 @@ use std::{
 };
 
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;
+
 use tsrs_core::P;
+
 use tsrs_diagnostics::Category;
+
 use tsrs_execute::{
 	execute,
 	tsc::{ReadWriteCloser, System},
 };
+
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
 use crate::TypeScript::Validate::{Report::Struct as Report, Text::Fn as Text};

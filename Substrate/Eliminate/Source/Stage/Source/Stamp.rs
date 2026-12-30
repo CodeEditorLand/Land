@@ -7,6 +7,7 @@ pub(super) fn Fn(
 
 	Result:Result::Type<Option<String>>,
 ) -> Result::Type<Option<String>> {
+
 	Result.map_err(|Each| {
 		match Each {
 			crate::Contract::Error::Enum::Parse { Source, .. } => {

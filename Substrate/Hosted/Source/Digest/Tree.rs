@@ -38,6 +38,7 @@ const SKIP_DIRECTORIES:&[&str] =
 
 /// SHA-256 and byte length of one file.
 pub fn File(Path:&Path) -> Result<(String, u64), String> {
+
 	crate::Derivation::Incremental::File_Digest_IO(Path)
 		.map_err(|Why| format!("{}: {Why}", Path.display()))
 }
@@ -49,6 +50,7 @@ fn Visit(
 
 	Out:&mut Vec<(String, PathBuf)>,
 ) -> Result<(), String> {
+
 	let Entries = std::fs::read_dir(At)
 		.map_err(|Why| format!("{}: {Why}", At.display()))?;
 
@@ -99,6 +101,7 @@ fn Visit(
 }
 
 fn Files_Of(Base:&Path) -> Result<Vec<(String, PathBuf)>, String> {
+
 	let mut Out:Vec<(String, PathBuf)> = Vec::new();
 
 	Visit(Base, Base, &mut Out)?;
@@ -111,6 +114,7 @@ fn Files_Of(Base:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 fn Manifest_Bytes(
 	Files:&[(String, PathBuf)],
 ) -> Result<(Vec<u8>, u64), String> {
+
 	// Hash files with the bounded worker pool, then aggregate the canonical
 	// rows strictly in sorted `Files` order: the digest bytes are identical to
 	// the sequential loop regardless of scheduling or worker count.
@@ -118,8 +122,11 @@ fn Manifest_Bytes(
 
 	let Digests = match crate::Derivation::Incremental::Parallel_Try_Map(
 		Files,
+
 		Workers,
+
 		|_, Each| File(&Each.1),
+
 		None,
 	) {
 		crate::Derivation::Incremental::Map_Outcome::Completed(Values) => {
@@ -155,6 +162,7 @@ fn Manifest_Bytes(
 }
 
 fn Rows(Files:&[(String, PathBuf)]) -> Result<(String, u64), String> {
+
 	let (Buffer, Total) = Manifest_Bytes(Files)?;
 
 	Ok((crate::Digest::Bytes::Fn(&Buffer), Total))
@@ -162,6 +170,7 @@ fn Rows(Files:&[(String, PathBuf)]) -> Result<(String, u64), String> {
 
 /// Digest one directory tree.
 pub fn Directory(Dir:&Path) -> Result<(String, u64), String> {
+
 	let Files = Files_Of(Dir)?;
 
 	Rows(&Files)
@@ -171,6 +180,7 @@ pub fn Directory(Dir:&Path) -> Result<(String, u64), String> {
 /// `Directory` hashes. A content-addressed object keyed by the directory
 /// digest therefore stores the manifest itself.
 pub fn Manifest(Dir:&Path) -> Result<Vec<u8>, String> {
+
 	let Files = Files_Of(Dir)?;
 
 	Ok(Manifest_Bytes(&Files)?.0)
@@ -179,6 +189,7 @@ pub fn Manifest(Dir:&Path) -> Result<Vec<u8>, String> {
 /// Parse canonical directory manifest bytes into sorted `(relative-path,
 /// file-sha256)` rows; strict inverse of `Manifest`.
 pub fn Parse_Manifest(Bytes:&[u8]) -> Result<Vec<(String, String)>, String> {
+
 	if Bytes.is_empty() {
 		return Ok(Vec::new());
 	}
@@ -229,11 +240,17 @@ pub fn Parse_Manifest(Bytes:&[u8]) -> Result<Vec<(String, String)>, String> {
 
 /// Whether a manifest row names one safe forward-slashed relative path.
 fn Safe_Relative(Relative:&str) -> bool {
+
 	if Relative.is_empty()
+
 		|| Relative.starts_with('/')
+
 		|| Relative.contains('\\')
+
 		|| Relative.contains(':')
+
 		|| Relative.contains('\0')
+
 	{
 		return false;
 	}
@@ -245,6 +262,7 @@ fn Safe_Relative(Relative:&str) -> bool {
 
 /// Digest the files matched by one root-relative glob pattern.
 pub fn Glob(Root:&Path, Pattern:&str) -> Result<(String, u64), String> {
+
 	let Glob = globset::Glob::new(Pattern)
 		.map_err(|Why| format!("glob `{Pattern}`: {Why}"))?;
 

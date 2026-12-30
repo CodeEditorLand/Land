@@ -4,6 +4,7 @@
 /// whose result cannot borrow the receiver, so a receiver borrow does not
 /// outlive the statement.
 pub(in super::super::super) fn Fn(E:&Expr) -> bool {
+
 	match E {
 		Expr::MethodCall(Call) => OwnedMethod::Fn(&Call.method.to_string()),
 

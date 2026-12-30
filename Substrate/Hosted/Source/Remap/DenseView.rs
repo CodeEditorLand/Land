@@ -15,12 +15,14 @@
 /// A borrowed dense view.
 #[derive(Clone, Debug)]
 pub struct DenseView<'a, T> {
+
 	Data:&'a [T],
 
 	Layout:Layout,
 }
 
 impl<'a, T> DenseView<'a, T> {
+
 	/// Binds data to a layout when the whole span is in bounds.
 	pub fn New(Data:&'a [T], Layout:Layout) -> Result<Self, ProjectError> {
 		let End = Layout

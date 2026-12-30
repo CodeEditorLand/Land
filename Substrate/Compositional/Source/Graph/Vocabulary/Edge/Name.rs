@@ -1,6 +1,7 @@
 //! # Graph::Vocabulary::Edge::Name: Edge::Name
 
 impl Edge {
+
 	/// The variant's declared literal.
 	pub fn Name(&self) -> &'static str {
 		match self {

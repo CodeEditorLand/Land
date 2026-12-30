@@ -24,8 +24,11 @@ use super::{
 impl<T, E> Operations<T, E>
 where
 	T: Clone + Send + 'static,
+
 	E: Clone + Send + 'static,
+
 {
+
 	/// Cancel every operation that is live at the moment of the call.
 	pub async fn cancel_all(&self) -> usize {
 		let drained = {

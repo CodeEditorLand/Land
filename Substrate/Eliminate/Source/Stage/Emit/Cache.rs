@@ -122,9 +122,11 @@ pub(super) fn Enabled() -> bool { Hosted::Cache::Enabled::Fn() }
 
 /// Print one emit-cache decision or collection summary when tracing is on.
 fn Trace(Context:&Context, What:&str) {
+
 	if Context.Limits.Trace {
 		Hosted::BestEffort_Stderr!(
 			"[land-reactor-build] emit-cache {}\n",
+
 			What
 		);
 	}
@@ -133,6 +135,7 @@ fn Trace(Context:&Context, What:&str) {
 /// Where the cache lives and how output paths are normalized.
 #[derive(Clone)]
 pub(super) struct Context {
+
 	/// Cache directory holding manager `entries/` and the lock file.
 	Dir:PathBuf,
 
@@ -150,6 +153,7 @@ pub(super) struct Context {
 }
 
 impl Context {
+
 	/// Resolve the cache context from the environment and current directory.
 	pub(super) fn Of() -> Option<Self> {
 		let CWD = std::env::current_dir().ok()?;
@@ -158,6 +162,7 @@ impl Context {
 			.unwrap_or_else(|| CWD.clone());
 
 		let Dir = match Hosted::Environment::Typed::ReadLandReactorBuildCache()
+
 		{
 			Some(Explicit) if !Explicit.trim().is_empty() => {
 				let Given = PathBuf::from(Explicit.trim());
@@ -180,6 +185,7 @@ impl Context {
 
 /// Process-wide counters used by contexts resolved from the environment.
 fn Global_Counters() -> Arc<Counters> {
+
 	static GLOBAL:OnceLock<Arc<Counters>> = OnceLock::new();
 
 	GLOBAL.get_or_init(|| Arc::new(Counters::default())).clone()
@@ -188,6 +194,7 @@ fn Global_Counters() -> Arc<Counters> {
 /// Fixed-size process counters: bounded memory regardless of cache size.
 #[derive(Default)]
 struct Counters {
+
 	Hits:AtomicU64,
 
 	Misses:AtomicU64,
@@ -202,6 +209,7 @@ struct Counters {
 /// One point-in-time copy of the counters.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 struct Stats {
+
 	/// Emits served from a verified manifest row without running
 	/// `Form`/`Save`.
 	Hits:u64,
@@ -224,6 +232,7 @@ struct Stats {
 }
 
 impl Counters {
+
 	/// Record one verified hit.
 	fn Hit(&self) { self.Hits.fetch_add(1, Ordering::Relaxed); }
 
@@ -267,6 +276,7 @@ impl Counters {
 
 /// One output's key: normalized path plus the digest of every input factor.
 struct Key {
+
 	Path:String,
 
 	Input:String,
@@ -276,6 +286,7 @@ struct Key {
 /// `Output` at this path.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 struct Payload {
+
 	Input:String,
 
 	Output:String,
@@ -286,6 +297,7 @@ struct Payload {
 /// `Updated` stamp).
 #[derive(Clone, Debug, PartialEq, Eq)]
 struct Entry {
+
 	Input:String,
 
 	Output:String,
@@ -295,6 +307,7 @@ struct Entry {
 
 /// What one `Write_At` call decided before doing any inlining.
 struct Plan {
+
 	Key:Key,
 
 	Context:Context,
@@ -306,13 +319,18 @@ struct Plan {
 /// `Options` that affect output, and a best-effort fingerprint of the inliner,
 /// formatting and validation source trees.
 fn Version_Tag(Workspace:&Path) -> std::result::Result<String, String> {
+
 	let Options = crate::Contract::Options::Struct::Default();
 
 	Ok(format!(
 		"{FORMAT}\0{INLINER}\0{}\0MaxSize={}\0InlineComments={}\0{}",
+
 		env!("CARGO_PKG_VERSION"),
+
 		Options.MaxSize,
+
 		Options.InlineComments,
+
 		Source_Tag(Workspace)?,
 	))
 }
@@ -321,6 +339,7 @@ fn Version_Tag(Workspace:&Path) -> std::result::Result<String, String> {
 /// source trees, cached per process; empty when those trees are not beside
 /// the workspace, `Err` when a present source tree cannot be read.
 fn Source_Tag(Workspace:&Path) -> std::result::Result<String, String> {
+
 	static Cached:OnceLock<(PathBuf, std::result::Result<String, String>)> =
 		OnceLock::new();
 
@@ -340,20 +359,27 @@ fn Source_Tag(Workspace:&Path) -> std::result::Result<String, String> {
 /// codegen stage source trees. An absent source tree contributes no material;
 /// a present tree that cannot be collected or read returns `Err`.
 fn Source_Fingerprint(Workspace:&Path) -> std::result::Result<String, String> {
+
 	let mut Material = Vec::new();
 
 	for (Crate, Root) in [
 		(
 			"Eliminate",
+
 			Workspace.join("Substrate").join("Eliminate").join("Source"),
 		),
+
 		("Hosted", Workspace.join("Substrate").join("Hosted").join("Source")),
+
 		(
 			"Syntactic",
+
 			Workspace.join("Substrate").join("Syntactic").join("Source"),
 		),
+
 		(
 			"Generator",
+
 			Workspace
 				.join("Element")
 				.join("Maintain")
@@ -365,6 +391,7 @@ fn Source_Fingerprint(Workspace:&Path) -> std::result::Result<String, String> {
 
 		if let Err(Why) =
 			Hosted::Cache::Collect_Sources::Fn(&Root, &Root, &mut Files)
+
 		{
 			let Absent = std::fs::metadata(&Root).err().is_some_and(|Error| {
 				Error.kind() == std::io::ErrorKind::NotFound
@@ -411,6 +438,7 @@ fn Source_Fingerprint(Workspace:&Path) -> std::result::Result<String, String> {
 /// The key of one emit: `At` normalized against the workspace, and the digest
 /// of path, producer, variant tag, version tag and the exact input text bytes.
 fn Key_Of(At:&Path, Text:&str, Producer:&str, Context:&Context) -> Option<Key> {
+
 	Key_Of_Variant(At, Text, Producer, VARIANT_FORM, Context)
 }
 
@@ -426,6 +454,7 @@ fn Key_Of_Variant(
 
 	Context:&Context,
 ) -> Option<Key> {
+
 	let Path = Key_Path(At, &Context.CWD, &Context.Workspace)?;
 
 	let Tag = Version_Tag(&Context.Workspace).ok()?;
@@ -461,6 +490,7 @@ fn Key_Of_Variant(
 
 /// Normalize `At` to a stable workspace-relative, forward-slash key path.
 fn Key_Path(At:&Path, CWD:&Path, Workspace:&Path) -> Option<String> {
+
 	let Absolute =
 		if At.is_absolute() { At.to_path_buf() } else { CWD.join(At) };
 
@@ -474,10 +504,15 @@ fn Key_Path(At:&Path, CWD:&Path, Workspace:&Path) -> Option<String> {
 	let Text = Hosted::Path::Slash::Fn(&Shown.to_string_lossy());
 
 	if Text.is_empty()
+
 		|| Text.contains('\t')
+
 		|| Text.contains('\n')
+
 		|| Text.contains('\r')
+
 		|| Text.contains('\0')
+
 	{
 		return None;
 	}
@@ -487,6 +522,7 @@ fn Key_Path(At:&Path, CWD:&Path, Workspace:&Path) -> Option<String> {
 
 /// Resolve a record key path to the emitted file it describes.
 fn Output_Path(Workspace:&Path, Path:&str) -> PathBuf {
+
 	let Given = PathBuf::from(Path);
 
 	if Given.is_absolute() { Given } else { Workspace.join(Given) }
@@ -494,6 +530,7 @@ fn Output_Path(Workspace:&Path, Path:&str) -> PathBuf {
 
 /// The shared manager over this context's cache directory and limits.
 fn Manager_For(Context:&Context) -> Hosted::Cache::Manager::Manager {
+
 	Manager_With_Limits(Context, Context.Limits)
 }
 
@@ -503,14 +540,17 @@ fn Manager_With_Limits(
 
 	Limits:Limits,
 ) -> Hosted::Cache::Manager::Manager {
+
 	Hosted::Cache::Manager::Manager::New(
 		&Context.Dir,
+
 		Hosted::Cache::Policy::Struct::Persistent().With_Limits(Limits),
 	)
 }
 
 /// The manager key of one emit record.
 fn Manager_Key(Key:&Key) -> Option<Hosted::Cache::Key::Key> {
+
 	Hosted::Cache::Key::Key::Of(NAMESPACE, &Key.Path, FORMAT, &Key.Input).ok()
 }
 
@@ -518,10 +558,14 @@ fn Manager_Key(Key:&Key) -> Option<Hosted::Cache::Key::Key> {
 fn Manager_Key_Of_Envelope(
 	Envelope:&Hosted::Cache::Entry::Entry,
 ) -> Option<Hosted::Cache::Key::Key> {
+
 	Hosted::Cache::Key::Key::Of(
 		&Envelope.Namespace,
+
 		&Envelope.Name,
+
 		&Envelope.Producer,
+
 		&Envelope.Source,
 	)
 	.ok()
@@ -531,6 +575,7 @@ fn Manager_Key_Of_Envelope(
 /// digests or a payload whose input differs from the envelope source are
 /// ignored.
 fn Decode_Envelope(Envelope:&Hosted::Cache::Entry::Entry) -> Option<Entry> {
+
 	if Envelope.Producer != FORMAT || Envelope.Namespace != NAMESPACE {
 		return None;
 	}
@@ -539,7 +584,9 @@ fn Decode_Envelope(Envelope:&Hosted::Cache::Entry::Entry) -> Option<Entry> {
 		serde_json::from_value(Envelope.Payload.clone()).ok()?;
 
 	if !Is_Digest(&Payload.Input)
+
 		|| !Is_Digest(&Payload.Output)
+
 		|| Payload.Input != Envelope.Source
 	{
 		return None;
@@ -557,8 +604,10 @@ fn Decode_Envelope(Envelope:&Hosted::Cache::Entry::Entry) -> Option<Entry> {
 /// Read every valid record as a path map (tests and inspection).
 #[cfg(test)]
 fn Read(Dir:&Path) -> BBTreeMap<String, Entry> {
+
 	let Manager = Hosted::Cache::Manager::Manager::New(
 		Dir,
+
 		Hosted::Cache::Policy::Struct::Persistent()
 			.With_Limits(Limits::default()),
 	);
@@ -576,6 +625,7 @@ fn Read(Dir:&Path) -> BBTreeMap<String, Entry> {
 
 /// A 64-character lower-case hex SHA-256.
 fn Is_Digest(Value:&str) -> bool {
+
 	Value.len() == 64
 		&& Value
 			.bytes()
@@ -585,6 +635,7 @@ fn Is_Digest(Value:&str) -> bool {
 /// A hit needs the recorded input digest to match this key and the existing
 /// output file's digest to match the recorded output digest.
 fn Fresh(Entry:Option<&Entry>, Key:&Key, Output:Option<&str>) -> bool {
+
 	match (Entry, Output) {
 		(Some(Entry), Some(Digest)) => {
 			Entry.Input == Key.Input && Entry.Output == Digest
@@ -604,6 +655,7 @@ fn Refresh(
 
 	Seen:&Entry,
 ) {
+
 	let Now = Hosted::Time::Now_Millis::Fn();
 
 	let Interval =
@@ -627,6 +679,7 @@ fn Begin_At(
 
 	Producer:&str,
 ) -> Option<Plan> {
+
 	Begin_At_Variant(Context, At, Text, Producer, VARIANT_FORM, true)
 }
 
@@ -645,6 +698,7 @@ fn Begin_At_Variant(
 
 	Refresh_Hit:bool,
 ) -> Option<Plan> {
+
 	let Key = Key_Of_Variant(At, Text, Producer, Variant, Context)?;
 
 	let Manager_Key = Manager_Key(&Key)?;
@@ -694,6 +748,7 @@ fn Begin_At_Variant(
 
 /// What one collection pass removed.
 struct Collected {
+
 	Evicted:u64,
 
 	Temps:u64,
@@ -712,6 +767,7 @@ fn Collect(
 
 	Keep:&Key,
 ) -> Collected {
+
 	let Limits = Context.Limits;
 
 	let mut Evicted = 0u64;
@@ -744,6 +800,7 @@ fn Collect(
 	for Dead_Key in Dead {
 		if matches!(
 			Manager.Evict(&Dead_Key),
+
 			Hosted::Cache::Manager::Evict::Removed
 				| Hosted::Cache::Manager::Evict::Absent
 		) {
@@ -787,6 +844,7 @@ fn Collect(
 
 			let Size = std::fs::metadata(Output_Path(
 				&Context.Workspace,
+
 				&Envelope.Name,
 			))
 			.ok()
@@ -796,8 +854,11 @@ fn Collect(
 
 			Survivors.push((
 				Envelope.Name.clone(),
+
 				Envelope.Updated,
+
 				Size,
+
 				Record_Key,
 			));
 		}
@@ -821,6 +882,7 @@ fn Collect(
 
 				if matches!(
 					Manager.Evict(&Each.3),
+
 					Hosted::Cache::Manager::Evict::Removed
 						| Hosted::Cache::Manager::Evict::Absent
 				) {
@@ -838,6 +900,7 @@ fn Collect(
 /// Record `Final`'s digest for a miss through the shared manager, then collect.
 /// Every cache I/O failure is ignored; the emitted output is already written.
 fn Commit(Plan:&Plan, Final:&str) {
+
 	if Plan.Hit {
 		return;
 	}
@@ -857,8 +920,10 @@ fn Commit(Plan:&Plan, Final:&str) {
 	if Manager.Write(&Manager_Key, &Row).is_err() {
 		Trace(
 			Context,
+
 			&format!(
 				"miss (cache write failed; not recorded): {}",
+
 				Plan.Key.Path
 			),
 		);
@@ -875,13 +940,20 @@ fn Commit(Plan:&Plan, Final:&str) {
 
 		Trace(
 			Context,
+
 			&format!(
 				"gc: pruned {} row(s) and {} temp file(s); totals hits={} misses={} repairs={} pruned={}",
+
 				Report.Evicted,
+
 				Report.Temps,
+
 				Totals.Hits,
+
 				Totals.Misses,
+
 				Totals.Repairs,
+
 				Totals.Pruned,
 			),
 		);
@@ -898,6 +970,7 @@ pub(super) fn Write_At(
 
 	Producer:&str,
 ) -> Result::Type<bool> {
+
 	let Some(Plan) = Begin_At(Context, At, Text, Producer) else {
 		return Direct(At, Text, Producer);
 	};
@@ -918,12 +991,14 @@ pub(super) fn Write_At(
 /// One caller-owned emit decision: `Hit` skips the caller's form/validate/save
 /// work; a miss runs it and records the final output digest through `Commit`.
 pub struct Decision {
+
 	Plan:Option<Plan>,
 
 	DryRun:bool,
 }
 
 impl Decision {
+
 	/// Whether the recorded input digest and the existing output digest both
 	/// match, so the caller may report unchanged without forming or saving.
 	pub fn Hit(&self) -> bool { matches!(&self.Plan, Some(Plan) if Plan.Hit) }
@@ -956,6 +1031,7 @@ pub fn Decide(
 
 	DryRun:bool,
 ) -> Option<Decision> {
+
 	if !Enabled() {
 		return None;
 	}
@@ -970,6 +1046,7 @@ pub fn Decide(
 
 /// The existing uncached path: form, then save when the bytes changed.
 fn Direct(At:&Path, Text:&str, Producer:&str) -> Result::Type<bool> {
+
 	let Final = super::Form::Fn(At, Text, Producer)?;
 
 	super::Save::Fn(At, &Final)

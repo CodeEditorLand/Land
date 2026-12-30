@@ -30,6 +30,7 @@ pub mod Text;
 /// One invocation attempt of an activation.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
+
 	/// The activation being invoked.
 	pub Activation:super::super::Lifecycle::Activation::Struct,
 

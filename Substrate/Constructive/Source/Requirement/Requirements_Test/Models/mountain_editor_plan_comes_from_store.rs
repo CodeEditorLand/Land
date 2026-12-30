@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
 	assert!(
@@ -9,12 +10,14 @@ fn Fn() {
 		"Element/Mountain/Configuration/Build.rs"
 	)) |> Default)
 		.contains("Editor.json"),
+
 		"Mountain/Build.rs must read the Editor plan from Knowledge.redb, \
 		 not Plan/Editor.json"
 	);
 
 	assert!(
 		!Root.join("Element/Mountain/Plan/Editor.json").exists(),
+
 		"Element/Mountain/Plan/Editor.json must be deleted (the plan \
 		 lives in redb)"
 	);

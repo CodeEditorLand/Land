@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let M =
 		Material::New("Seal", Division::Notation, "Seal", "token", "digest");
 

@@ -523,6 +523,11 @@ unused_workspace_package_fields = "allow"
 missing_lints_inheritance = "allow"
 unused_dependencies = "allow"
 
+[workspace.lints.rust]
+non_camel_case_types = "allow"
+non_snake_case = "allow"
+non_upper_case_globals = "allow"
+
 [workspace.package]
 authors = ["Source 🖋️ Open 👐🏻 <Source/Open@Editor.Land>"]
 edition = "2024"

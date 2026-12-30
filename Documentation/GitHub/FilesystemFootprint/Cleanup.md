@@ -322,7 +322,7 @@ Cross-OS summary of what a complete cleanup touches.
 | OS-managed defaults      | `~/Library/Preferences/<bundle>.plist` and equivalents                        | -                                                                                                                  |
 | Saved app state          | `Saved Application State/<bundle>.savedState/`                                | -                                                                                                                  |
 | Crash reports            | [`Land`][Land] 🏞️ does not write these directly                               | OS-managed retention applies (macOS: 30 days; Linux: distro-dependent; Windows: per WER policy)                    |
-| [`Air`][Air] 🪁 daemon   | NOT touched by the recipes above                                              | `<config_dir>/Air/`, `<config_dir>/FIDDEE/`, `<data_local_dir>/FIDDEE/`, `~/.config/land/`, `~/.local/share/land/` |
+| [`Air`][Air] 🪁 daemon    | NOT touched by the recipes above                                              | `<config_dir>/Air/`, `<config_dir>/FIDDEE/`, `<data_local_dir>/FIDDEE/`, `~/.config/land/`, `~/.local/share/land/` |
 | Foreign-tool dirs        | NOT touched by default                                                        | `~/.claude/agents/`, `~/.copilot/agents/` - delete only if [`Land`][Land] 🏞️ was sole creator                      |
 | In-tree build artefacts  | `Element/*/Target/` (developer machines only)                                 | Source tree itself                                                                                                 |
 

@@ -11,6 +11,7 @@ pub(super) fn Fn(
 
 	Files:&[std::path::PathBuf],
 ) -> Result<Vec<(String, String)>, String> {
+
 	if Files.is_empty() {
 		return Ok(Vec::new());
 	}

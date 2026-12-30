@@ -3,10 +3,12 @@
 //! ## Contract
 //!
 //! - `Fn(<Configuration>, <Clock>) -> Result<usize, String>`: when the cache
-//!   database exists, removes the oldest records (stored write timestamp, key
-//!   as tie-break) until the total record bytes fit `Max_Bytes`; `Max_Bytes ==
-//!   0` disables the budget and removes nothing; returns the number of records
-//!   removed.
+//!   database exists and `Max_Bytes > 0`, removes every record whose envelope
+//!   `Version` differs from `Configuration.Version` (stale collector
+//!   generations), then removes the oldest remaining records (stored write
+//!   timestamp, key as tie-break) until the total record bytes fit
+//!   `Max_Bytes`; `Max_Bytes == 0` disables the prune and removes nothing;
+//!   returns the number of records removed.
 //! - `MUST` return `Ok(0)` and create nothing when the cache database is
 //!   absent.
 //! - `MUST` commit any buffered session records first, then run the removal in
@@ -21,6 +23,10 @@
 //! - The stored write timestamp is the only age signal; a cache copied from
 //!   another tree keeps its timestamps and may evict an old but still-useful
 //!   record, which only costs one recomputation.
+//! - Stale-generation eviction compares the envelope header `Version` with
+//!   `Configuration.Version`; records whose header is not a well-formed
+//!   envelope for the key (corrupt, foreign or raw bytes) have no version and
+//!   are evicted only by the byte budget.
 
 /// Prune the cache database to its record-byte budget and reclaim freed pages.
 pub fn Fn(
@@ -28,6 +34,7 @@ pub fn Fn(
 
 	Clock:&dyn Hosted::Time::Clock,
 ) -> Result<usize, String> {
+
 	if !super::Path::Fn(Configuration).is_file() {
 		return Ok(0);
 	}

@@ -39,6 +39,7 @@ pub const Header_Bytes:usize = 8;
 
 /// One typed cache record: identity fields plus the producer's payload bytes.
 pub struct Envelope {
+
 	/// Record schema tag (`Hosted::FactScan::Schema`).
 	pub Schema:String,
 
@@ -66,11 +67,15 @@ pub struct Envelope {
 
 /// Encode one typed record envelope.
 pub fn Encode(Record:&Envelope) -> Result<Vec<u8>, String> {
+
 	if Record.Schema != Hosted::FactScan::Schema {
 		return Err(format!(
 			"cache record {} has schema {} not {}",
+
 			Record.Key,
+
 			Record.Schema,
+
 			Hosted::FactScan::Schema
 		));
 	}
@@ -106,6 +111,7 @@ pub fn Encode(Record:&Envelope) -> Result<Vec<u8>, String> {
 
 /// Decode one typed record envelope, or miss on any structural failure.
 pub fn Decode(Bytes:&[u8], Key:&str) -> Option<Envelope> {
+
 	let (mut Cursor, Version) = Header(Bytes, Key)?;
 
 	let Relative = Cursor.Text().ok()?;
@@ -146,12 +152,14 @@ pub fn Decode(Bytes:&[u8], Key:&str) -> Option<Envelope> {
 /// The stored envelope `Version` of one record when its magic, schema and key
 /// match, borrowed from the record bytes without decoding the payload.
 pub fn Record_Version<'a>(Bytes:&'a [u8], Key:&str) -> Option<&'a str> {
+
 	Header(Bytes, Key).map(|(_, Version)| Version)
 }
 
 /// Parse the shared `LFC1` prefix (magic, schema, stored key, version) and
 /// return the cursor positioned after the version plus the borrowed version.
 fn Header<'a>(Bytes:&'a [u8], Key:&str) -> Option<(Cursor<'a>, &'a str)> {
+
 	let mut Cursor = Cursor::New(Bytes);
 
 	if Cursor.Take(4).ok()? != Magic.as_slice() {
@@ -173,6 +181,7 @@ fn Header<'a>(Bytes:&'a [u8], Key:&str) -> Option<(Cursor<'a>, &'a str)> {
 
 /// Prefix record bytes with the stored write timestamp.
 pub fn Wrap(Record_Bytes:&[u8], Written_Millis:u64) -> Vec<u8> {
+
 	let mut Out:Vec<u8> = Vec::with_capacity(Header_Bytes + Record_Bytes.len());
 
 	Out.extend_from_slice(&Written_Millis.to_le_bytes());
@@ -184,6 +193,7 @@ pub fn Wrap(Record_Bytes:&[u8], Written_Millis:u64) -> Vec<u8> {
 
 /// Split one stored value into its write timestamp and record bytes.
 pub fn Unwrap(Value:&[u8]) -> Option<(u64, &[u8])> {
+
 	if Value.len() < Header_Bytes {
 		return None;
 	}
@@ -197,10 +207,12 @@ pub fn Unwrap(Value:&[u8]) -> Option<(u64, &[u8])> {
 
 /// The record bytes of one stored value, without the timestamp header.
 pub fn Record_Bytes(Value:&[u8]) -> Option<&[u8]> {
+
 	Unwrap(Value).map(|(_, Bytes)| Bytes)
 }
 
 fn Put_Count(Out:&mut Vec<u8>, Count:usize) -> Result<(), String> {
+
 	let Count = u32::try_from(Count)
 		.map_err(|_| String::from("cache record: length exceeds u32"))?;
 
@@ -210,6 +222,7 @@ fn Put_Count(Out:&mut Vec<u8>, Count:usize) -> Result<(), String> {
 }
 
 fn Put_Text(Out:&mut Vec<u8>, Text:&str) -> Result<(), String> {
+
 	Put_Count(Out, Text.len())?;
 
 	Out.extend_from_slice(Text.as_bytes());
@@ -218,12 +231,14 @@ fn Put_Text(Out:&mut Vec<u8>, Text:&str) -> Result<(), String> {
 }
 
 struct Cursor<'a> {
+
 	Bytes:&'a [u8],
 
 	Position:usize,
 }
 
 impl<'a> Cursor<'a> {
+
 	fn New(Bytes:&'a [u8]) -> Self { Cursor { Bytes, Position:0 } }
 
 	fn Remaining(&self) -> usize { self.Bytes.len() - self.Position }

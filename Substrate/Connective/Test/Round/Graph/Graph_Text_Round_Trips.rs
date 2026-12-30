@@ -2,17 +2,22 @@
 
 #[test]
 fn Fn() {
+
 	let Connections = vec![Connection::New(
 		Node::Cell("Build".to_string()),
+
 		Edge::Uses,
+
 		Node::Material("Seal".to_string()),
 	)];
 
 	let Graph = Connective_Type::Fold(
 		vec![
 			Node::Material("Seal".to_string()),
+
 			Node::Cell("Build".to_string()),
 		],
+
 		Connections,
 	)
 	.expect("fold");
@@ -47,6 +52,7 @@ use Compositional::Graph::{
 		Port_Kind::Enum as Port_Kind,
 	},
 };
+
 use Operational::Activation::{
 	Activation,
 	Cue,

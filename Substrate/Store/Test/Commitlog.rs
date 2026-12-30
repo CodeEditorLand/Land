@@ -13,6 +13,10 @@
 //!   commitlog write set still records the full logical replacement.
 //! - `Write_Diagnostics` MUST replace only changed or removed diagnostic rows;
 //!   an unchanged rewrite MUST write zero rows.
+//! - Incremental family and derived publishes MUST end with the same rows,
+//!   canonical digests and metadata bytes as a full publish of the final set
+//!   (present, identical, added, changed, removed and empty cases), and the
+//!   commitlog write set MUST keep the full logical replacement.
 //! - `Family::Snapshot` MUST answer the same digest, count, keys and stored
 //!   digest as the table reads, while `Count_Rows`, `Read_Keys` and `Read_Row`
 //!   read without decoding the whole table.
@@ -61,3 +65,6 @@ pub mod snapshot_matches_table_reads;
 
 #[path = "Commitlog/diagnostics_rewrite_writes_only_changed_rows.rs"]
 pub mod diagnostics_rewrite_writes_only_changed_rows;
+
+#[path = "Commitlog/incremental_publish_equals_full_publish.rs"]
+pub mod incremental_publish_equals_full_publish;
