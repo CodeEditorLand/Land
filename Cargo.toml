@@ -60,6 +60,8 @@ members = [
 	"Element/Maintain",
 	"Element/Maintain/Boundary",
 	"Element/Maintain/CodegenContract",
+	"Element/Maintain/CodegenDTO",
+	"Element/Maintain/CodegenDTOModel",
 	"Element/Maintain/CodegenDiagnosticRegistry",
 	"Element/Maintain/CodegenDirectoryFence",
 	"Element/Maintain/CodegenEndpoint",
@@ -79,6 +81,8 @@ members = [
 	"Element/Maintain/CodegenSkyBridgeAdapters",
 	"Element/Maintain/CodegenSurface",
 	"Element/Maintain/CodegenSync",
+	"Element/Maintain/CodegenTier",
+	"Element/Maintain/CodegenTransport",
 	"Element/Maintain/CodegenTerminalRegistry",
 	"Element/Maintain/CodegenURISchemeRegistry",
 	"Element/Maintain/CodegenValueConverters",
@@ -155,6 +159,8 @@ Air = { package = "Air", path = "Element/Air" }
 Boundary = { path = "Element/Maintain/Boundary" }
 Cache = { path = "Element/Cache" }
 CodegenContract = { path = "Element/Maintain/CodegenContract" }
+CodegenDTO = { path = "Element/Maintain/CodegenDTO" }
+CodegenDTOModel = { path = "Element/Maintain/CodegenDTOModel" }
 CodegenDiagnosticRegistry = { path = "Element/Maintain/CodegenDiagnosticRegistry" }
 CodegenDirectoryFence = { path = "Element/Maintain/CodegenDirectoryFence" }
 CodegenEndpoint = { path = "Element/Maintain/CodegenEndpoint" }
@@ -174,6 +180,8 @@ CodegenServices = { path = "Element/Maintain/CodegenServices" }
 CodegenSkyBridgeAdapters = { path = "Element/Maintain/CodegenSkyBridgeAdapters" }
 CodegenSurface = { path = "Element/Maintain/CodegenSurface" }
 CodegenSync = { path = "Element/Maintain/CodegenSync" }
+CodegenTier = { path = "Element/Maintain/CodegenTier" }
+CodegenTransport = { path = "Element/Maintain/CodegenTransport" }
 CodegenTerminalRegistry = { path = "Element/Maintain/CodegenTerminalRegistry" }
 CodegenURISchemeRegistry = { path = "Element/Maintain/CodegenURISchemeRegistry" }
 CodegenValueConverters = { path = "Element/Maintain/CodegenValueConverters" }

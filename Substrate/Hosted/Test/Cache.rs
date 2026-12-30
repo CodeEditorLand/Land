@@ -1521,3 +1521,144 @@ fn Corruption_Healing_Works_Across_Every_Shared_Cache_Family() {
 
 	Scratch::Clean::Fn(&Root);
 }
+
+#[test]
+fn Collect_Gc_Reports_Usage_Metadata_Across_Every_Family() {
+	let Root = Root_Of("collect-families");
+
+	std::fs::create_dir_all(&Root).expect("scratch root");
+
+	for Kind in Hosted::Cache::Layout::All() {
+		let Directory = Hosted::Cache::Layout::Directory(&Root, *Kind);
+
+		let Limits = Hosted::Cache::Limits {
+			Max_Entries:0,
+
+			Max_Age:None,
+
+			Max_Bytes:Some(1),
+
+			Temp_Grace:Duration::ZERO,
+			..Hosted::Cache::Limits::default()
+		};
+
+		let Manager = Manager::New(
+			&Directory,
+			Policy::Persistent().With_Limits(Limits),
+		);
+
+		let One = Hosted::Digest::Bytes::Fn(b"one");
+
+		let Two = Hosted::Digest::Bytes::Fn(b"two");
+
+		assert!(Hosted::Cache::Object::Store(&Directory, &One, b"one"));
+
+		assert!(Hosted::Cache::Object::Store(&Directory, &Two, b"two"));
+
+		let First = Key::Of(
+			"collect-test",
+			"first",
+			"producer",
+			Kind.Directory(),
+		)
+		.expect("first");
+
+		let Second = Key::Of(
+			"collect-test",
+			"second",
+			"producer",
+			Kind.Directory(),
+		)
+		.expect("second");
+
+		Manager
+			.Write(&First, &Held { Digest:One.clone() })
+			.expect("first");
+
+		thread::sleep(Duration::from_millis(10));
+
+		Manager
+			.Write(&Second, &Held { Digest:Two.clone() })
+			.expect("second");
+
+		let Content = |Entries:&[Envelope]| {
+			let mut Objects = bbtree::unsync::BBTreeSet::new();
+
+			let mut Bytes = 0u64;
+
+			for Entry in Entries {
+				let Ok(Held { Digest }) =
+					serde_json::from_value::<Held>(Entry.Payload.clone())
+				else {
+					continue;
+				};
+
+				if Objects.insert(Digest.clone()) {
+					Bytes = Bytes.saturating_add(
+						Hosted::Cache::Object::Path(&Directory, &Digest)
+							.and_then(|At| std::fs::metadata(At).ok())
+							.map(|Meta| Meta.len())
+							.unwrap_or(0),
+					);
+				}
+			}
+
+			Hosted::Cache::Collect::Content { Objects, Bytes, ..Default::default() }
+		};
+
+		let Content_Ref:&dyn Fn(&[Envelope]) -> Hosted::Cache::Collect::Content =
+			&Content;
+
+		let Report = Hosted::Cache::Collect::Run(
+			&Manager,
+
+			Hosted::Cache::Collect::Options {
+				Label:Kind.Directory(),
+
+				Keep:Some(&Second),
+
+				Dead:None,
+
+				Content:Content_Ref,
+
+				Sweep_Objects:true,
+
+				Sweep_Trees:false,
+			},
+		);
+
+		assert_eq!(Report.Evicted, 1);
+
+		assert_eq!(Report.Objects_Removed, 1);
+
+		assert_eq!(Report.Pruned, 2);
+
+		assert_eq!(Report.Snapshot.Entries, 1);
+
+		let Metadata = Hosted::Cache::Metadata::Read(&Directory).expect("metadata");
+
+		assert_eq!(Metadata.Label, Kind.Directory());
+
+		assert_eq!(Metadata.Collects, 1);
+
+		assert_eq!(Metadata.Entries, 1);
+
+		assert_eq!(Metadata.Objects, 1);
+
+		assert_eq!(Metadata.Last_Evicted, 1);
+
+		assert_eq!(Metadata.Last_Objects_Removed, 1);
+
+		assert!(Metadata.Total_Bytes > 0);
+
+		let Usage = Hosted::Cache::Usage::Scan(&Directory);
+
+		assert_eq!(Usage.Entries, 1);
+
+		assert_eq!(Usage.Objects, 1);
+
+		assert!(Usage.Total_Bytes >= Usage.Entry_Bytes + Usage.Object_Bytes);
+	}
+
+	Scratch::Clean::Fn(&Root);
+}

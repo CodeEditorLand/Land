@@ -214,3 +214,37 @@ fn CopyChanged_New_Target_Inherits_Source_Permissions_And_Existing_Keeps_Target_
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+#[test]
+fn Text_Refuses_Large_Invalid_Utf8_At_Absolute_Index() {
+	let Root = crate::Support::Root::Fn("HostedCopyChangedInvalidLarge");
+
+	let Source = Root.join("large-invalid.bin");
+
+	let Target = Root.join("large-invalid-target.bin");
+
+	let mut Bytes = vec![b'a'; 190_000];
+
+	Bytes.push(0xff);
+
+	Bytes.extend_from_slice(b"tail");
+
+	std::fs::write(&Source, &Bytes).unwrap();
+
+	std::fs::write(&Target, b"keep").unwrap();
+
+	match Hosted::File::CopyChanged::Text::Fn(&Source, &Target) {
+		Err(Hosted::File::CopyChanged::Fault::Not_Utf8 { Why, .. }) => {
+			assert!(
+				Why.contains("from index 190000"),
+				"absolute UTF-8 index must span chunks: {Why}"
+			);
+		},
+
+		Other => panic!("expected Not_Utf8, got {Other:?}"),
+	}
+
+	assert_eq!(std::fs::read(&Target).unwrap(), b"keep");
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
