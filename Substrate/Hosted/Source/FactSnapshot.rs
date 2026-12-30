@@ -13,6 +13,10 @@
 //!   drift or missing table, upstream commit drift, input digest drift, and
 //!   per-row `SourceSHA256` drift against the current upstream source for the
 //!   tables named in `Sources.Tables`.
+//! - `Verify_Tables` and `Verify_Inputs` hash every recorded file concurrently
+//!   on native targets through `Hosted::Execution::Rayon::Map` (wasm keeps the
+//!   sequential loop) and report problems in BBTreeMap key order, identical to
+//!   a sequential pass.
 //! - `MUST` compare digests over raw bytes; no line-ending or whitespace
 //!   normalisation. `Add_Table_File` and `Add_Input_File` stream one file's
 //!   digest through `Hosted::Digest::Stream::Read` without loading it whole;

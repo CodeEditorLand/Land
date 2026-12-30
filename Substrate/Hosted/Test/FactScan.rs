@@ -24,7 +24,9 @@
 //! - `FactSnapshot::Manifest::Add_Table_File` and `Add_Input_File` stream a
 //!   large multi-chunk table/input to the same rows and digests as the
 //!   in-memory `Add_Table`/`Add_Input`, and `Verify_Tables`/`Verify_Inputs`
-//!   accept them.
+//!   accept them. Both verify recorded files concurrently through the shared
+//!   Hosted Rayon pool (wasm sequential) and report problems in BBTreeMap key
+//!   order on repeated and concurrent calls.
 //!
 //! ## Limits
 //!
@@ -946,6 +948,124 @@ fn FactSnapshot_Streams_Large_Table_And_Input_Files() {
 			.Add_Table_File("absent.json", 0, &Dir.join("absent.json"))
 			.is_err()
 	);
+
+	let _ = std::fs::remove_dir_all(&Dir);
+}
+
+#[test]
+fn FactSnapshot_Parallel_Table_And_Input_Verification_Is_Ordered_And_Repeats() {
+	use Hosted::FactSnapshot::Manifest;
+
+	let Dir = Scratch::Dir::Fn("hosted-factsnapshot", "parallel");
+
+	let Root = Dir.join("root");
+
+	std::fs::create_dir_all(&Root).expect("root");
+
+	let Tables = ["alpha.json", "beta.json", "gamma.json"];
+
+	for Name in Tables {
+		std::fs::write(Dir.join(Name), format!("[{{\"Name\":\"{Name}\"}}]\n"))
+			.expect("table");
+	}
+
+	let Inputs = ["first.bin", "second.bin", "third.bin"];
+
+	for Name in Inputs {
+		std::fs::write(Root.join(Name), format!("input:{Name}")).expect("input");
+	}
+
+	let mut Manifest = Manifest::New("Test", "1");
+
+	for Name in Tables {
+		Manifest
+			.Add_Table_File(Name, 1, &Dir.join(Name))
+			.expect("stream table");
+	}
+
+	for Name in Inputs {
+		Manifest
+			.Add_Input_File(Name, &Root.join(Name))
+			.expect("stream input");
+	}
+
+	let (Problems, Checked) = Manifest.Verify_Tables(&Dir);
+
+	assert!(Problems.is_empty(), "current tables: {Problems:?}");
+
+	assert_eq!(Checked, Tables.len());
+
+	assert!(Manifest.Verify_Inputs(&Root).is_empty());
+
+	// Drift one table digest, remove one table, drift one input and remove one
+	// input; the problems must come back in BBTreeMap key order both on
+	// repeated calls and under concurrent callers.
+	std::fs::write(Dir.join("alpha.json"), b"[{\"Name\":\"drifted\"}]\n")
+		.expect("drift table");
+
+	std::fs::remove_file(Dir.join("gamma.json")).expect("remove table");
+
+	std::fs::write(Root.join("first.bin"), b"changed").expect("drift input");
+
+	std::fs::remove_file(Root.join("third.bin")).expect("remove input");
+
+	let Sequential = Manifest.Verify_Tables(&Dir);
+
+	let Input_Problems = Manifest.Verify_Inputs(&Root);
+
+	assert_eq!(Sequential.1, Tables.len());
+
+	let Codes:Vec<&str> =
+		Sequential.0.iter().map(|Each| Each.Code.as_str()).collect();
+
+	assert_eq!(Codes, vec!["table-digest", "table-missing"]);
+
+	assert!(
+		Sequential.0[0].Detail.starts_with("alpha.json:")
+			&& Sequential.0[1].Detail.starts_with("gamma.json:"),
+		"table problems keep BBTreeMap key order: {:?}",
+		Sequential.0
+	);
+
+	let Input_Codes:Vec<&str> =
+		Input_Problems.iter().map(|Each| Each.Code.as_str()).collect();
+
+	assert_eq!(Input_Codes, vec!["input-digest", "input-missing"]);
+
+	assert!(
+		Input_Problems[0].Detail.starts_with("first.bin:")
+			&& Input_Problems[1].Detail.starts_with("third.bin:"),
+		"input problems keep BBTreeMap key order: {:?}",
+		Input_Problems
+	);
+
+	let Handles:Vec<_> = (0..4)
+		.map(|_| {
+			let Manifest = Manifest.clone();
+
+			let Dir = Dir.clone();
+
+			let Root = Root.clone();
+
+			std::thread::spawn(move || {
+				(Manifest.Verify_Tables(&Dir), Manifest.Verify_Inputs(&Root))
+			})
+		})
+		.collect();
+
+	for Handle in Handles {
+		let (Tables, Inputs) = Handle.join().expect("verify worker");
+
+		assert_eq!(
+			Tables, Sequential,
+			"concurrent table verification equals the sequential pass"
+		);
+
+		assert_eq!(
+			Inputs, Input_Problems,
+			"concurrent input verification equals the sequential pass"
+		);
+	}
 
 	let _ = std::fs::remove_dir_all(&Dir);
 }
