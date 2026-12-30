@@ -88,7 +88,7 @@ flip is picked up by every Element through its own build system.
 | [`Echo`][Echo] 📣         | `Rust`           | `build.rs` + `Cargo`                                | `rustc-env` + `--cfg` feature flags                                                                                                 |
 | [`Exchange`][Exchange] 🔁 | `Rust`           | `build.rs` + `Cargo`                                | Identity build: `rustc-env` `LAND_BUILD_IDENTITY`, no tier env                                                                      |
 | [`Grove`][Grove] 🌳       | `Rust`           | `build.rs` + `Cargo`                                | `rustc-env` + `--cfg` feature flags                                                                                                 |
-| [`Maintain`][Maintain] 💪🏻 | `Rust`           | `build.rs` + `Cargo`                                | Resolves `.env.Land*` at runtime through `Codegen::Product::Environment`; `LAND_BUILD_IDENTITY`                                     |
+| [`Maintain`][Maintain] 💪🏻 | `Rust`           | `build.rs` + `Cargo`                                | Resolves `.env.Land*` at runtime through `CodegenProduct::Product::Environment`; `LAND_BUILD_IDENTITY`                                     |
 | [`Mist`][Mist] 🌫️         | `Rust`           | `build.rs` + `Cargo`                                | Runtime env (`MistDNS`, ports)                                                                                                      |
 | [`Mountain`][Mountain] ⛰️ | `Rust`           | `Element/Mountain/Configuration/Build.rs` + `Cargo` | `LandPreset` at build; `Tier*`/`Product*` via the generated `LandFixTier` table and runtime env; `Network*` via `option_env!`       |
 | [`Rest`][Rest] ⛱️         | `Rust`           | `build.rs` + `Cargo`                                | Runtime `Product`, `ProductFlavor`, `Clean`, `Disable`, `DisableUIFixes`, `SourceMaps`, `Minify`, `StripComments`, `Mangle`, `Lean` |
@@ -116,7 +116,7 @@ graph TB
     Resolve --> Vine["Vine"]
 ```
 
-- `Maintain Build` resolves the files through `Codegen::Product::Environment`,
+- `Maintain Build` resolves the files through `CodegenProduct::Product::Environment`,
   which calls `Compositional::Environment::Resolve::Resolve_Map`. The resolver
   merges the root file, the production root, each domain overlay and its
   production sibling, then the accepted caller variables.

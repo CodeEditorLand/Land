@@ -124,6 +124,7 @@ members = [
 	"Element/Maintain/Serve",
 	"Element/Maintain/StateAuthority",
 	"Element/Maintain/Transfer",
+	"Element/Maintain/ValidateModel",
 	"Element/Maintain/Verify",
 	"Element/Maintain/Viewer",
 	"Element/Maintain/Watch",
@@ -224,6 +225,7 @@ Scenario = { path = "Element/Maintain/Scenario" }
 Serve = { path = "Element/Maintain/Serve" }
 StateAuthority = { path = "Element/Maintain/StateAuthority" }
 Transfer = { path = "Element/Maintain/Transfer" }
+ValidateModel = { path = "Element/Maintain/ValidateModel" }
 Verify = { path = "Element/Maintain/Verify" }
 Viewer = { path = "Element/Maintain/Viewer" }
 Vine = { path = "Element/Vine" }

@@ -179,7 +179,7 @@ overlay in section 4.6. The tier flavor overlays are selected by
 The resolver is
 `Substrate/Compositional/Source/Environment/Resolve/Resolve_Files.rs`;
 `Maintain Script Environment` and `Maintain Build` call it through
-`Codegen::Product::Environment`
+`CodegenProduct::Product::Environment`
 (`Element/Maintain/CodegenProduct/Source/Product/Environment/Fn.rs`). Each file is
 merged in order, so later files override earlier ones for the same key.
 

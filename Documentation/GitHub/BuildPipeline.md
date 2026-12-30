@@ -396,7 +396,7 @@ graph TB
 defaults into `cargo:rustc-env`. [`Mountain`][Mountain] ⛰️ reads them through
 the generated `Element/Mountain/Configuration/Generated/Rest/Environment.rs`
 table (`LandFixTier::Resolve`), with the runtime environment winning over the
-baked value. `Codegen::Output::Tier::CargoFeatures` is empty: no `Tier*` value
+baked value. `CodegenTier::Output::Tier::CargoFeatures` is empty: no `Tier*` value
 activates a `Cargo` feature.
 
 | Mechanism                    | Exact form                           | Purpose                 |

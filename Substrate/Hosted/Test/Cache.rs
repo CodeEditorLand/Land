@@ -1398,10 +1398,10 @@ fn Collect_Evicts_Stale_Manifest_Rows_And_Writes_Shared_Metadata() {
 fn Metrics_Shared_Arc_And_Corrupt_Observation() {
 	let Shared = Hosted::Cache::Metrics::Shared_Arc();
 
-	assert!(std::ptr::eq(
-		Shared.as_ref(),
-		Hosted::Cache::Metrics::Shared()
-	));
+	assert_eq!(
+		Shared.as_ref() as *const Hosted::Cache::Metrics::Counters,
+		Hosted::Cache::Metrics::Shared() as *const Hosted::Cache::Metrics::Counters
+	);
 
 	let Before = Shared.Snapshot();
 

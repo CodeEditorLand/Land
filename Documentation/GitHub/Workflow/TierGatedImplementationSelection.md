@@ -248,7 +248,7 @@ tables above show which set applies to each variable.
       `.env.Land.<Flavor>` overlays.
     - The resolved environment is passed to the build transaction.
     - `Maintain Script Environment` resolves the tier environment through
-      `Codegen::Product::Environment`, prints the `Tier`, `Product` and
+      `CodegenProduct::Product::Environment`, prints the `Tier`, `Product` and
       `Network` sections, and prints `CargoFeatures` and `CocoonTierDefine`.
     - A one-off command such as `TierStorage=Node Maintain Build ...` wins for
       the keys the caller supplies.
@@ -256,7 +256,7 @@ tables above show which set applies to each variable.
       the exact configuration for each run.
 
 2. **Cargo feature derivation.**
-    - `Codegen::Output::Tier::Features::Fn` derives the comma-joined
+    - `CodegenTier::Output::Tier::Features::Fn` derives the comma-joined
       `CargoFeatures` from the resolved environment.
     - `CargoFeatures::Const` maps no tier value to a Cargo feature; tier values
       are runtime `Tier*` environment constants. The feature mapping table is
