@@ -63,9 +63,15 @@ ruff==0.17.7
 #
 # Primary root workspace dependencies (installed by pnpm install):
 #   @tauri-apps/cli         - Tauri application lifecycle / build
+#   @types/node             - Node type definitions for TypeScript projects
 #   prettier + plugins      - code formatter for TS/JS/JSON/Markdown
 #   turbo                   - task runner behind the package.json scripts
 #   typescript              - TS compiler / language services
 #
-# Element packages carry their own build and test tooling (esbuild, vite,
-# vitest, jsdom) in their package manifests.
+# Test-only root devDependencies pin the upstream test harness packages (mocha,
+# sinon, sinon-test, @xterm/xterm, @vscode/iconv-lite-umd, @vscode/diff,
+# jschardet, asar, @anthropic-ai/claude-agent-sdk) and link the
+# @codeeditorland/common and @codeeditorland/rest workspace packages.
+#
+# Element packages carry their own build and test tooling (vite in Sky;
+# vitest in Cocoon, Common, Wind and Worker) in their package manifests.
