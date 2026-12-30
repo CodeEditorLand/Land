@@ -463,7 +463,7 @@ fn Shared_Instance() -> &'static Arc<Counters> {
 }
 
 /// Borrow the one process-global counters instance.
-pub fn Shared() -> &'static Counters { Shared_Instance().as_ref() }
+pub fn Shared() -> &'static Counters { &**Shared_Instance() }
 
 /// Clone the one process-global counters handle for consumers that store an
 /// `Arc<Counters>` in their context.

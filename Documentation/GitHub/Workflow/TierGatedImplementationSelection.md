@@ -89,7 +89,7 @@ sequenceDiagram
       tracked `.env.Land.*` overlays carry the team and flavor baselines.
     - The generated `Tier` object in `Element/Wind/Source/Utility/Tier.ts` is
       derived from the one capability table in
-      `Element/Maintain/CodegenOutput/Source/Output/Tier/Table/Capabilities.rs`.
+      `Element/Maintain/CodegenTier/Source/Output/Tier/Table/Capabilities.rs`.
 
     **Infrastructure tiers** select compile-time implementation variants.
 
@@ -403,8 +403,8 @@ tables above show which set applies to each variable.
     - On first import, the module logs `[LandFix:Tier] Wind tier set resolved:`
       with the resolved object.
     - The source of truth is
-      `Element/Maintain/CodegenOutput/Source/Output/Tier/Table/Capabilities.rs`; the
-      generator is `Element/Maintain/CodegenOutput/Source/Output/Tier.rs`.
+      `Element/Maintain/CodegenTier/Source/Output/Tier/Table/Capabilities.rs`; the
+      generator is `Element/Maintain/CodegenTier/Source/Output/Tier.rs`.
 
 2. **[`Sky`][Sky] 🌌 define forwarding (`Element/Sky/astro.config.ts`).**
     - `ResolveDefines(process.env)` supplies the shared build defines.
@@ -430,7 +430,7 @@ tables above show which set applies to each variable.
 1. **Declare the capability.**
     - Add a row to `.env.Land.Sample` and `.env.Land` with the default value.
     - Add the capability to the `Capabilities` table in
-      `Element/Maintain/CodegenOutput/Source/Output/Tier/Table/Capabilities.rs` with
+      `Element/Maintain/CodegenTier/Source/Output/Tier/Table/Capabilities.rs` with
       its allowed values and default.
     - The generated `Wind/Source/Utility/Tier.ts` is produced by
       `Maintain Codegen Tier` from that table; do not edit the generated file by
@@ -448,7 +448,7 @@ tables above show which set applies to each variable.
     - If the new tier should gate a Cargo feature:
         - Add the feature to `Mountain/Cargo.toml [features]`.
         - Add the matching `(Key, Value, Feature)` row to
-          `Element/Maintain/CodegenOutput/Source/Output/Tier/CargoFeatures.rs`.
+          `Element/Maintain/CodegenTier/Source/Output/Tier/CargoFeatures.rs`.
     - Add the runtime dispatch arm in `MountainIPCInvoke` using
       `TierRoutesToNode` and a baked `Tier<Name>` constant.
 
@@ -525,8 +525,8 @@ tables above show which set applies to each variable.
 | [Maintain][Maintain] 💪🏻 | `Element/Maintain/Configuration/Source/CLI/Build/Argument.rs`                                                  | `--Variant`, `--Profile`, `--Flavor`                   |
 | [Maintain][Maintain] 💪🏻 | `Element/Maintain/Configuration/Source/Build/Resolution/Variant/Flavor/Flavors.rs`                             | Flavor overlay vocabulary                              |
 | [Maintain][Maintain] 💪🏻 | `Element/Maintain/Configuration/Source/Build/Resolution/Variant/Flavor/Default_Flavor.rs`                      | Per-shell default overlays                             |
-| [Maintain][Maintain] 💪🏻 | `Element/Maintain/CodegenOutput/Source/Output/Tier/Table/Capabilities.rs`                                            | One tier capability table                              |
-| [Maintain][Maintain] 💪🏻 | `Element/Maintain/CodegenOutput/Source/Output/Tier.rs`                                                               | [Wind][Wind] 🍃 tier mirror generator                  |
+| [Maintain][Maintain] 💪🏻 | `Element/Maintain/CodegenTier/Source/Output/Tier/Table/Capabilities.rs`                                            | One tier capability table                              |
+| [Maintain][Maintain] 💪🏻 | `Element/Maintain/CodegenTier/Source/Output/Tier.rs`                                                               | [Wind][Wind] 🍃 tier mirror generator                  |
 | [Maintain][Maintain] 💪🏻 | `Element/Maintain/Configuration/Source/Script/Build/Environment/Render/Define.rs`                              | `CocoonTierDefine` renderer                            |
 | [Mountain][Mountain] ⛰️ | `Element/Mountain/Configuration/Build.rs`                                                                      | Build script entry                                     |
 | [Mountain][Mountain] ⛰️ | `Element/Mountain/Configuration/Generated/Rest/Environment.rs`                                                 | Generated tier environment table                       |
