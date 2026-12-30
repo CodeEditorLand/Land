@@ -1,7 +1,6 @@
 //! # Eliminate::Transform::Analyze::Live::Move::MoveDetector::Visit: the move walk
 
 impl<'ast> Visit<'ast> for Struct<'ast> {
-
 	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
 		match self.Found {
 			true => {},
@@ -46,23 +45,14 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 			true => {
 				match Node.op {
 					syn::BinOp::AddAssign(_)
-
 					| syn::BinOp::SubAssign(_)
-
 					| syn::BinOp::MulAssign(_)
-
 					| syn::BinOp::DivAssign(_)
-
 					| syn::BinOp::RemAssign(_)
-
 					| syn::BinOp::BitXorAssign(_)
-
 					| syn::BinOp::BitAndAssign(_)
-
 					| syn::BinOp::BitOrAssign(_)
-
 					| syn::BinOp::ShlAssign(_)
-
 					| syn::BinOp::ShrAssign(_) => {
 						syn::visit::visit_expr_binary(self, Node);
 					},
@@ -173,5 +163,4 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 use syn::visit::Visit;
 
 use crate::Transform::Analyze::Splice::BorrowMethod;
-
 use super::Struct;
