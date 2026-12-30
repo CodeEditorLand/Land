@@ -48,6 +48,41 @@
 //!   different `Relative` would live in another shard (keys embed `Relative`,
 //!   so normal producers never do this).
 
+/// Proportional per-shard prune budgets from measured record bytes; the sum of
+/// budgets is at most `Max_Bytes` and every shard with `Max_Bytes > 0` gets at
+/// least one byte so stale-generation eviction still runs.
+pub(super) fn Budgets(
+	Bytes_By_Shard:&BBTreeMap<Enum, u64>,
+
+	Max_Bytes:u64,
+) -> BBTreeMap<Enum, u64> {
+	let Total_Bytes:u64 = Bytes_By_Shard
+		.values()
+		.copied()
+		.fold(0u64, u64::saturating_add);
+
+	let mut Budgets:BBTreeMap<Enum, u64> = BBTreeMap::new();
+
+	for Shard in super::All::Fn() {
+		let Bytes = Bytes_By_Shard.get(&Shard).copied().unwrap_or(0);
+
+		let Budget = if Max_Bytes == 0 {
+			0u64
+		} else if Total_Bytes == 0 {
+			1u64
+		} else {
+			let Scaled = u128::from(Max_Bytes)
+				.saturating_mul(u128::from(Bytes))
+				/ u128::from(Total_Bytes);
+
+			u64::try_from(Scaled).unwrap_or(u64::MAX).max(1)
+		};
+
+		Budgets.insert(Shard, Budget);
+	}
+
+	Budgets
+}
 /// One held session per upstream source-group shard.
 pub struct Struct {
 	Shards:BBTreeMap<Enum, Shard_Session>,
@@ -245,8 +280,6 @@ impl Struct {
 
 		let mut Bytes_By_Shard:BBTreeMap<Enum, u64> = BBTreeMap::new();
 
-		let mut Total_Bytes:u64 = 0;
-
 		for Shard in super::All::Fn() {
 			let Bytes = match self.Shards.get(&Shard) {
 				Some(Session) => Session.Record_Bytes()?,
@@ -254,25 +287,13 @@ impl Struct {
 				None => 0,
 			};
 
-			Total_Bytes = Total_Bytes.saturating_add(Bytes);
-
 			Bytes_By_Shard.insert(Shard, Bytes);
 		}
 
+		let Shares = Budgets(&Bytes_By_Shard, Max_Bytes);
+
 		for Shard in super::All::Fn() {
-			let Bytes = Bytes_By_Shard.get(&Shard).copied().unwrap_or(0);
-
-			let Share = if Total_Bytes == 0 {
-				0u64
-			} else {
-				let Scaled = u128::from(Max_Bytes)
-					.saturating_mul(u128::from(Bytes))
-					/ u128::from(Total_Bytes);
-
-				u64::try_from(Scaled).unwrap_or(u64::MAX)
-			};
-
-			let Budget = Share.max(1);
+			let Budget = Shares.get(&Shard).copied().unwrap_or(0);
 
 			let Count = match self.Shards.get(&Shard) {
 				Some(Session) => Session.Prune(Budget, Clock)?,
