@@ -13,6 +13,10 @@
 //!   without counting the skipped wait.
 //! - `Policy::Resolve` MUST expose one bounded default per operation class and
 //!   `Narrow` MUST clamp overrides instead of widening them.
+//! - `RetryPolicy` MUST clamp attempts to `1..=16`, default to `none()`, keep
+//!   fixed and deterministic exponential `backoff_for_attempt` schedules,
+//!   report `max_backoff`, and carry the `best_effort` flag without changing
+//!   attempts or backoff.
 //! - `Operation_Classes` MUST be the single authored timeout/retry table:
 //!   `Class_Ceilings` reads its shared rows and `Policy::Resolve` reads
 //!   `Class_Ceilings`, so budgets and backoff values cannot drift from the
@@ -27,6 +31,7 @@ use std::time::Duration;
 
 use Hosted::{
 	Backoff::Policy::*,
+	Execution::BestEffort::RetryPolicy,
 	Time::{Clock, Manual_Clock},
 };
 
@@ -461,6 +466,145 @@ fn Resolve_Classes_Have_Bounded_Defaults_And_Narrow_Clamps() {
 	assert_eq!(Background.Backoff(10), Ms(2_000));
 
 	assert_eq!(Stream.Backoff(1), Duration::ZERO);
+}
+
+#[test]
+fn Retry_Policy_Clamps_Defaults_Backoff_And_Best_Effort() {
+	let Base = Duration::from_millis(10);
+
+	let Maximum = Duration::from_millis(35);
+
+	// Attempt budgets clamp to 1..=16 across every constructor; none() and
+	// Default are a single attempt with no backoff.
+	assert_eq!(RetryPolicy::new(0).max_attempts(), 1);
+
+	assert_eq!(
+		RetryPolicy::with_backoff(0, Duration::from_millis(1)).max_attempts(),
+		1
+	);
+
+	assert_eq!(RetryPolicy::none().max_attempts(), 1);
+
+	assert_eq!(RetryPolicy::default(), RetryPolicy::none());
+
+	assert_eq!(RetryPolicy::new(16).max_attempts(), 16);
+
+	assert_eq!(RetryPolicy::new(u32::MAX).max_attempts(), 16);
+
+	assert_eq!(
+		RetryPolicy::with_exponential_backoff(0, Base, Maximum).max_attempts(),
+		1
+	);
+
+	assert_eq!(
+		RetryPolicy::with_exponential_backoff(1_000, Base, Maximum)
+			.max_attempts(),
+		16
+	);
+
+	assert_eq!(RetryPolicy::none().backoff(), Duration::ZERO);
+
+	assert_eq!(RetryPolicy::none().max_backoff(), Duration::ZERO);
+
+	assert!(!RetryPolicy::none().is_best_effort());
+
+	assert_eq!(
+		RetryPolicy::with_backoff(2, Duration::from_millis(5)).backoff(),
+		Duration::from_millis(5)
+	);
+
+	// An exponential policy keeps the base and maximum delays, exposes the
+	// clamped bound, and does not set best_effort.
+	let Policy = RetryPolicy::with_exponential_backoff(100, Base, Maximum);
+
+	assert_eq!(Policy.max_attempts(), 16);
+
+	assert_eq!(Policy.backoff(), Base);
+
+	assert_eq!(Policy.max_backoff(), Maximum);
+
+	assert!(!Policy.is_best_effort());
+
+	// The best-effort flag is metadata only: it does not change attempts,
+	// backoff or max_backoff.
+	let BestEffort = Policy.best_effort();
+
+	assert!(BestEffort.is_best_effort());
+
+	assert_eq!(BestEffort.max_attempts(), Policy.max_attempts());
+
+	assert_eq!(BestEffort.backoff(), Base);
+
+	assert_eq!(BestEffort.max_backoff(), Maximum);
+
+	assert!(RetryPolicy::new(2).best_effort().is_best_effort());
+
+	// The first retry waits the base delay, then the delay doubles and is
+	// clamped to the maximum.
+	assert_eq!(Policy.backoff_for_attempt(1), Base);
+
+	assert_eq!(Policy.backoff_for_attempt(2), Duration::from_millis(20));
+
+	assert_eq!(Policy.backoff_for_attempt(3), Maximum);
+
+	assert_eq!(Policy.backoff_for_attempt(4), Maximum);
+
+	assert_eq!(Policy.backoff_for_attempt(u32::MAX), Maximum);
+
+	// The schedule is exactly Hosted::Backoff::Exponential arithmetic and is
+	// deterministic: repeated evaluation returns the same delay (no jitter).
+	for Attempt in [1u32, 2, 3, 4, 30, 31, u32::MAX] {
+		assert_eq!(
+			Policy.backoff_for_attempt(Attempt),
+			Hosted::Backoff::Exponential::Fn(
+				Attempt.saturating_sub(1),
+				Base,
+				Maximum,
+			)
+		);
+
+		assert_eq!(
+			Policy.backoff_for_attempt(Attempt),
+			Policy.backoff_for_attempt(Attempt)
+		);
+	}
+
+	// Total edge cases delegated to Hosted::Backoff::Exponential: zero base
+	// or maximum sleeps zero; a base at or above the maximum sleeps the
+	// maximum.
+	assert_eq!(
+		RetryPolicy::with_exponential_backoff(3, Duration::ZERO, Maximum)
+			.backoff_for_attempt(2),
+		Duration::ZERO
+	);
+
+	assert_eq!(
+		RetryPolicy::with_exponential_backoff(3, Base, Duration::ZERO)
+			.backoff_for_attempt(2),
+		Duration::ZERO
+	);
+
+	assert_eq!(
+		RetryPolicy::with_exponential_backoff(3, Maximum, Base)
+			.backoff_for_attempt(1),
+		Base
+	);
+
+	// A fixed policy keeps its fixed delay for every attempt and reports it as
+	// the maximum.
+	let Fixed = RetryPolicy::with_backoff(4, Base);
+
+	assert_eq!(Fixed.max_attempts(), 4);
+
+	assert_eq!(Fixed.backoff(), Base);
+
+	assert_eq!(Fixed.max_backoff(), Base);
+
+	assert_eq!(Fixed.backoff_for_attempt(1), Base);
+
+	assert_eq!(Fixed.backoff_for_attempt(6), Base);
+
+	assert_eq!(Fixed.backoff_for_attempt(7), Base);
 }
 
 #[test]

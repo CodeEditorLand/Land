@@ -4,14 +4,12 @@
 //!
 //! - `Attempt::run` MUST deliver on first success, retry a retryable error and
 //!   then succeed, and fail with the attempt count after exhausting the bound.
-//! - A non-retryable error MUST stop after one attempt; a zero-attempt policy
-//!   MUST be clamped to one; a policy over `MAX_ATTEMPTS` MUST be clamped to
-//!   `MAX_ATTEMPTS`.
-//! - `RetryPolicy::with_exponential_backoff` MUST clamp attempts to `1..=16`,
-//!   double from the base delay up to the maximum delay through
-//!   `Hosted::Backoff::Exponential`, and stay deterministic (no jitter).
-//! - `RetryPolicy::best_effort` MUST mark the policy and `is_best_effort` MUST
-//!   report it without changing attempts or backoff.
+//! - A non-retryable error MUST stop after one attempt; `Attempt::run` MUST
+//!   honor the policy's clamped attempt bound (zero becomes one and anything
+//!   over `MAX_ATTEMPTS` becomes `MAX_ATTEMPTS`).
+//! - `Attempt::run` MUST honor the shared `RetryPolicy` fixed and exponential
+//!   schedules within the clamped attempt bound; the canonical clamp, default,
+//!   backoff and best-effort assertions are owned by `Hosted::Test::Policy`.
 //! - `Attempt::run_with` MUST honour its classifier closure instead of the
 //!   `Retryable` trait.
 //! - `Attempt::run_with_cancellation` MUST stop a retry backoff through
@@ -265,21 +263,6 @@ async fn Run_With_Uses_Explicit_Classifier() {
 
 #[tokio::test]
 async fn Zero_Attempt_Policy_Is_Clamped_To_One() {
-	assert_eq!(RetryPolicy::new(0).max_attempts(), 1);
-
-	assert_eq!(
-		RetryPolicy::with_backoff(0, Duration::from_millis(1)).max_attempts(),
-		1
-	);
-
-	assert_eq!(RetryPolicy::none().max_attempts(), 1);
-
-	assert_eq!(RetryPolicy::default(), RetryPolicy::none());
-
-	assert_eq!(RetryPolicy::new(u32::MAX).max_attempts(), 16);
-
-	assert_eq!(RetryPolicy::new(16).max_attempts(), 16);
-
 	let calls = AtomicU32::new(0);
 
 	let attempted = Attempt::run(RetryPolicy::new(0), |_attempt| {
@@ -465,96 +448,6 @@ async fn Metrics_Count_Outcomes_And_Attempts() {
 	assert_eq!(attempts, 2);
 
 	assert_eq!(last_error, Some(TestError::Transient));
-}
-
-#[test]
-fn Exponential_Backoff_Is_Clamped_Capped_And_Deterministic() {
-	let Base = Duration::from_millis(10);
-
-	let Maximum = Duration::from_millis(35);
-
-	let Policy = RetryPolicy::with_exponential_backoff(100, Base, Maximum);
-
-	assert_eq!(Policy.max_attempts(), 16);
-
-	assert_eq!(Policy.backoff(), Base);
-
-	assert_eq!(Policy.max_backoff(), Maximum);
-
-	assert!(!Policy.is_best_effort());
-
-	assert!(Policy.best_effort().is_best_effort());
-
-	assert_eq!(Policy.best_effort().backoff(), Base);
-
-	assert_eq!(
-		RetryPolicy::with_exponential_backoff(0, Base, Maximum).max_attempts(),
-		1
-	);
-
-	assert_eq!(
-		RetryPolicy::with_exponential_backoff(1_000, Base, Maximum)
-			.max_attempts(),
-		16
-	);
-
-	// The first retry waits the base delay, then the delay doubles and is
-	// clamped to the maximum.
-	assert_eq!(Policy.backoff_for_attempt(1), Base);
-
-	assert_eq!(Policy.backoff_for_attempt(2), Duration::from_millis(20));
-
-	assert_eq!(Policy.backoff_for_attempt(3), Maximum);
-
-	assert_eq!(Policy.backoff_for_attempt(u32::MAX), Maximum);
-
-	// The schedule is exactly Hosted::Backoff::Exponential arithmetic and is
-	// deterministic: repeated evaluation returns the same delay (no jitter).
-	for Each in [1u32, 2, 3, 4, 30, u32::MAX] {
-		assert_eq!(
-			Policy.backoff_for_attempt(Each),
-			Hosted::Backoff::Exponential::Fn(
-				Each.saturating_sub(1),
-				Base,
-				Maximum,
-			)
-		);
-
-		assert_eq!(
-			Policy.backoff_for_attempt(Each),
-			Policy.backoff_for_attempt(Each)
-		);
-	}
-
-	// Total edge cases delegated to Hosted::Backoff::Exponential: zero
-	// base or maximum sleeps zero; a base at or above the maximum sleeps the
-	// maximum.
-	assert_eq!(
-		RetryPolicy::with_exponential_backoff(3, Duration::ZERO, Maximum)
-			.backoff_for_attempt(2),
-		Duration::ZERO
-	);
-
-	assert_eq!(
-		RetryPolicy::with_exponential_backoff(3, Base, Duration::ZERO)
-			.backoff_for_attempt(2),
-		Duration::ZERO
-	);
-
-	assert_eq!(
-		RetryPolicy::with_exponential_backoff(3, Maximum, Base)
-			.backoff_for_attempt(1),
-		Base
-	);
-
-	// A fixed policy keeps its fixed delay for every attempt.
-	let Fixed = RetryPolicy::with_backoff(4, Base);
-
-	assert_eq!(Fixed.backoff_for_attempt(1), Base);
-
-	assert_eq!(Fixed.backoff_for_attempt(6), Base);
-
-	assert_eq!(Fixed.max_backoff(), Base);
 }
 
 #[tokio::test]
